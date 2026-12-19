@@ -1,0 +1,6 @@
+id,name,model_id,group_id/id,operation,domain
+access_ai_conversation_own,AI percakapan milik sendiri,clickerp.ai.conversation,base.group_user,crd,"[('user_id', '=', user.id)]"
+access_ai_message_own,AI pesan milik sendiri,clickerp.ai.message,base.group_user,r,"[('conversation_id.user_id', '=', user.id)]"
+access_ai_action_own,AI usulan milik sendiri,clickerp.ai.action,base.group_user,r,"[('user_id', '=', user.id)]"
+access_ai_log_own,AI log milik sendiri,clickerp.ai.log,base.group_user,r,"[('user_id', '=', user.id)]"
+access_ai_log_admin,AI log semua (admin),clickerp.ai.log,base.group_system,r,

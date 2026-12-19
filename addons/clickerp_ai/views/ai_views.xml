@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ai_log_list" model="ir.ui.view">
+        <field name="name">clickerp.ai.log.list</field>
+        <field name="model">clickerp.ai.log</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="create_date" string="Waktu"/>
+                <field name="user_id"/>
+                <field name="kind" widget="badge"/>
+                <field name="tool"/>
+                <field name="args" optional="hide"/>
+                <field name="result"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_ai_log_search" model="ir.ui.view">
+        <field name="name">clickerp.ai.log.search</field>
+        <field name="model">clickerp.ai.log</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="tool"/>
+                <field name="user_id"/>
+                <field name="result"/>
+                <filter name="writes" string="Perubahan data" domain="[('kind', 'in', ('action_approved', 'action_rejected', 'action_failed', 'action_proposed'))]"/>
+                <filter name="errors" string="Galat/ditolak" domain="[('kind', 'in', ('tool_error', 'llm_error', 'action_failed'))]"/>
+                <group>
+                    <filter name="by_user" string="Pengguna" context="{'group_by': 'user_id'}"/>
+                    <filter name="by_kind" string="Jenis" context="{'group_by': 'kind'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_ai_log" model="ir.actions.act_window">
+        <field name="name">Log Audit AI</field>
+        <field name="res_model">clickerp.ai.log</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="view_ai_action_list" model="ir.ui.view">
+        <field name="name">clickerp.ai.action.list</field>
+        <field name="model">clickerp.ai.action</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="create_date" string="Diusulkan"/>
+                <field name="user_id"/>
+                <field name="summary"/>
+                <field name="model"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'" decoration-danger="state == 'failed'" decoration-warning="state == 'pending'"/>
+                <field name="result"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_ai_action" model="ir.actions.act_window">
+        <field name="name">Usulan Tindakan AI</field>
+        <field name="res_model">clickerp.ai.action</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="view_ai_settings" model="ir.ui.view">
+        <field name="name">clickerp.ai.settings</field>
+        <field name="model">res.config.settings</field>
+        <field name="arch" type="xml">
+            <form string="Pengaturan AI" class="oe_form_configuration">
+                <header>
+                    <button name="execute" string="Simpan" type="object" class="btn-primary"/>
+                </header>
+                <group string="AI ClickERP">
+                    <field name="clickerp_ai_enabled"/>
+                    <field name="clickerp_ai_model"/>
+                    <field name="clickerp_ai_api_key" password="True"/>
+                </group>
+                <div class="text-muted">
+                    Kunci API milik Anda sendiri (BYOK). Lebih aman: setel variabel lingkungan <code>ANTHROPIC_API_KEY</code> di server,
+                    yang diprioritaskan atas kolom ini. AI hanya bekerja dengan hak akses pengguna yang sedang login, dan setiap
+                    perubahan data membutuhkan persetujuan eksplisit.
+                </div>
+            </form>
+        </field>
+    </record>
+    <record id="action_ai_settings" model="ir.actions.act_window">
+        <field name="name">Pengaturan AI</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_ai_settings"/>
+    </record>
+
+    <menuitem id="menu_ai_root" name="AI" sequence="90" web_icon="clickerp_ai,static/description/icon.png"/>
+    <menuitem id="menu_ai_actions" name="Usulan Tindakan" parent="menu_ai_root" action="action_ai_action" sequence="10"/>
+    <menuitem id="menu_ai_log" name="Log Audit" parent="menu_ai_root" action="action_ai_log" sequence="20"/>
+    <menuitem id="menu_ai_settings" name="Pengaturan" parent="menu_ai_root" action="action_ai_settings" sequence="90" groups="base.group_system"/>
+</odoo>

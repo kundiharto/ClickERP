@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="clickerp_ai.Systray">
+        <button class="o_nav_entry clickerp_ai_systray" t-on-click="this.open" data-tooltip="Tanya ClickERP" aria-label="Tanya ClickERP">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9z"/>
+                <path d="M19 14l.9 2.6 2.6.9-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9z" opacity=".7"/>
+            </svg>
+            <span class="ms-1 d-none d-md-inline">Tanya AI</span>
+        </button>
+    </t>
+
+    <t t-name="clickerp_ai.ChatDialog">
+        <Dialog size="'lg'" title="'ClickERP AI'" footer="false" bodyClass="'p-0'">
+            <div class="clickerp_ai_chat d-flex flex-column">
+                <div class="clickerp_ai_list flex-grow-1 px-4 py-3" t-ref="this.list">
+                    <t t-if="!this.state.conv">
+                        <div class="text-muted text-center py-5">Memuat…</div>
+                    </t>
+                    <t t-elif="!this.state.conv.messages.length">
+                        <div class="clickerp_ai_empty text-center py-4">
+                            <h4 class="mb-1">Apa yang ingin Anda ketahui atau kerjakan?</h4>
+                            <p class="text-muted">Ketik pertanyaan. Saya membaca data sesuai hak akses Anda dan mengusulkan tindakan yang baru berjalan setelah Anda setujui.</p>
+                            <div class="d-flex flex-wrap justify-content-center gap-2">
+                                <t t-foreach="this.suggestions" t-as="s" t-key="s">
+                                    <button class="btn btn-sm btn-outline-secondary rounded-pill" t-on-click="() => this.useSuggestion(s)" t-out="s"/>
+                                </t>
+                            </div>
+                            <p t-if="!this.state.conv.configured" class="alert alert-warning mt-4 mb-0 text-start">
+                                AI belum dikonfigurasi. Admin dapat mengisi kunci API di menu AI ▸ Pengaturan.
+                            </p>
+                        </div>
+                    </t>
+                    <t t-foreach="this.state.conv?.messages or []" t-as="m" t-key="m.id">
+                        <div t-attf-class="clickerp_ai_msg clickerp_ai_{{m.role}} mb-3">
+                            <div t-if="m.tools and m.tools.length" class="clickerp_ai_tools mb-1">
+                                <t t-foreach="m.tools" t-as="tool" t-key="tool_index">
+                                    <span class="badge rounded-pill text-bg-light border me-1" t-out="this.toolLabel(tool)"/>
+                                </t>
+                            </div>
+                            <div t-if="m.text" class="clickerp_ai_bubble" t-out="m.text"/>
+                            <t t-foreach="m.actions or []" t-as="a" t-key="a.id">
+                                <div t-attf-class="clickerp_ai_action card mt-2 clickerp_ai_state_{{a.state}}">
+                                    <div class="card-body py-2 px-3">
+                                        <div class="d-flex align-items-start gap-2">
+                                            <div class="flex-grow-1">
+                                                <div class="fw-semibold" t-out="a.summary"/>
+                                                <div class="small text-muted">
+                                                    <span t-out="this.stateLabel(a.state)"/>
+                                                    <t t-if="a.result"> · <span t-out="a.result"/></t>
+                                                    <t t-if="a.detail"> · <a href="#" t-on-click.prevent="() => this.toggleDetail(a.id)">rincian</a></t>
+                                                </div>
+                                            </div>
+                                            <div t-if="a.state === 'pending'" class="d-flex gap-1 flex-shrink-0">
+                                                <button class="btn btn-sm btn-primary" t-att-disabled="this.state.busy" t-on-click="() => this.approve(a)">Setujui</button>
+                                                <button class="btn btn-sm btn-outline-secondary" t-att-disabled="this.state.busy" t-on-click="() => this.reject(a)">Tolak</button>
+                                            </div>
+                                        </div>
+                                        <pre t-if="a.detail and this.state.openDetail[a.id]" class="small mt-2 mb-0" t-out="a.detail"/>
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+                    </t>
+                    <div t-if="this.state.busy" class="clickerp_ai_msg clickerp_ai_assistant mb-3">
+                        <div class="clickerp_ai_bubble text-muted">Sedang bekerja…</div>
+                    </div>
+                    <div t-if="this.state.error" class="alert alert-danger" t-out="this.state.error"/>
+                </div>
+                <div class="clickerp_ai_composer border-top px-4 py-3 d-flex gap-2 align-items-end">
+                    <textarea class="form-control clickerp_ai_input" rows="2" placeholder="Tanya atau perintahkan sesuatu…  (Enter kirim, Shift+Enter baris baru)"
+                              t-att-value="this.state.input" t-on-input="this.onInput" t-on-keydown="this.onKeydown"
+                              t-att-disabled="this.state.busy"/>
+                    <div class="d-flex flex-column gap-1">
+                        <button class="btn btn-primary" t-att-disabled="this.state.busy or !this.state.input.trim()" t-on-click="this.send">Kirim</button>
+                        <button class="btn btn-sm btn-link text-muted" t-on-click="this.newChat">Obrolan baru</button>
+                    </div>
+                </div>
+            </div>
+        </Dialog>
+    </t>
+
+</templates>

@@ -1,0 +1,22 @@
+.clickerp_ai_chat {
+    height: 70vh;
+    max-height: 640px;
+    .clickerp_ai_list { overflow-y: auto; background: #f8fafc; }
+    .clickerp_ai_bubble {
+        display: inline-block;
+        max-width: 92%;
+        padding: .6rem .9rem;
+        border-radius: 1rem;
+        white-space: pre-wrap;
+        line-height: 1.5;
+    }
+    .clickerp_ai_user { text-align: right; }
+    .clickerp_ai_user .clickerp_ai_bubble { background: #4f46e5; color: #fff; border-bottom-right-radius: .25rem; text-align: left; }
+    .clickerp_ai_assistant .clickerp_ai_bubble { background: #fff; border: 1px solid #e2e8f0; border-bottom-left-radius: .25rem; }
+    .clickerp_ai_action { border-radius: .75rem; border-color: #c7d2fe; background: #eef2ff; max-width: 92%; }
+    .clickerp_ai_state_done { background: #f0fdf4; border-color: #bbf7d0; }
+    .clickerp_ai_state_failed { background: #fff1f2; border-color: #fecdd3; }
+    .clickerp_ai_state_rejected { background: #f1f5f9; border-color: #e2e8f0; opacity: .8; }
+    .clickerp_ai_input { resize: none; border-radius: .75rem; }
+}
+.clickerp_ai_systray { color: #4f46e5 !important; font-weight: 500; }
