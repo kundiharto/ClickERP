@@ -1,0 +1,62 @@
+# ClickERP (basis Odoo Community) — dokumen desain
+
+Status: disetujui pemilik secara lisan pada 2026-12-19 (urutan 1–3 dikerjakan dulu, sisanya menyusul).
+
+## Maksud
+ERP yang tidak hanya mencatat: ia **menganalisis, merekomendasikan, dan mengeksekusi** (AI-native), dengan tampilan modern, lapang, canggih, dan seluruh kemampuan setara edisi Enterprise Odoo. Dasarnya Odoo Community 20.0 yang dirombak dan diganti merek menjadi **ClickERP**.
+
+## Tujuan / bukan tujuan / anti-tujuan
+- Tujuan: merek ClickERP utuh; tema baru; lapisan AI inti; umpan rekomendasi; Workflow Studio; modul setara Enterprise (bergelombang); lokalisasi Indonesia.
+- Bukan tujuan: kompatibel dengan modul Enterprise Odoo; menyalin aset/merek Odoo.
+- Anti-tujuan: kode Enterprise (proprietary) masuk ke repo; AI yang bertindak melampaui izin penggunanya; fork inti yang tidak bisa diperbarui.
+
+## Pendekatan (dipilih pemilik: C — hibrida)
+- A. Lapisan merek/tema di atas Odoo asli — mudah diperbarui, tak bisa mengubah hal yang tertanam di inti.
+- B. Hard fork — bebas penuh, tetapi penggabungan rilis baru menyakitkan.
+- **C. Hibrida (dipilih):** inti Odoo 20.0 dikunci sebagai submodule (`./odoo`, commit tercatat); semua merek, tema, dan fitur ada di `./addons`; aset bermerek ditimpa saat build image (`./brand-assets`); hal yang mustahil lewat modul disimpan sebagai patch tercatat di `./patches` (belum ada).
+
+## Keputusan teknis (pilihan saya, bukan kesepakatan)
+Odoo 20.0 via Docker (Python 3.12, PostgreSQL 16); UI bawaan Bahasa Indonesia; dokumen/komentar Bahasa Indonesia, identifier Inggris; modul berawalan `clickerp_`; AI: penyedia bisa diganti, kunci milik sendiri, bawaan Claude.
+
+## Urutan kerja
+1. Fondasi + merek (`clickerp_brand`) · 2. Tema (`clickerp_theme`) · 3. Lapisan AI inti (kotak perintah, alat terhadap ORM) · 4. Umpan rekomendasi proaktif · 5. Workflow Studio · 6. Modul setara Enterprise (gelombang) · 7. Lokalisasi Indonesia (porting dari proyek TypeScript lama, yang tidak disentuh).
+
+## Pagar pengaman AI (berlaku mulai tahap 3)
+AI hanya boleh apa yang boleh dilakukan penggunanya (ORM dengan hak pengguna, bukan sudo); tindakan berisiko/tak terbalikkan butuh persetujuan eksplisit; semua tindakan masuk log audit; ada mode "hanya saran".
+
+## Yang diserahkan ke pembangun
+Palet dan logo final (logo sekarang placeholder orisinal), daftar string "Odoo" tersisa di terjemahan, gelombang modul Enterprise.
+
+## Mekanisme merek (tahap 1, dirapikan 2026-12-19)
+- `addons/clickerp_brand`: templat QWeb (judul, login, footer email/portal/digest, halaman luring), nama aplikasi, bot sistem **ClickBot**.
+- `brand-assets/` + `tools/gen_brand_assets.py`: logo/ikon/avatar bot ditimpa saat build image.
+- `tools/rebrand_po.py`: terjemahan Indonesia ("Odoo" → "ClickERP") saat build; msgid tidak diubah, jadi aman saat inti diperbarui; idempoten.
+- **Sengaja dipertahankan:** pemberitahuan hak cipta "Odoo S.A. GNU LGPL" (syarat lisensi) dan entri berkonteks hukum/komersial (Odoo S.A., Odoo.sh, Enterprise, Online, Apps, Studio).
+- **Belum:** UI berbahasa Inggris masih menampilkan "Odoo" pada string tanpa terjemahan; blok promosi "Odoo Mobile" di email digest.
+
+## Tahap 3 — AI inti (`clickerp_ai`), selesai 2026-12-19
+- **Kotak perintah:** tombol "Tanya AI" di navbar → dialog chat. Pesan → `clickerp.ai.conversation.send_message` → loop agen (maks 8 langkah, 6 alat/langkah, 60 panggilan/jam/pengguna).
+- **Alat baca (langsung jalan):** list_models, describe_model, search_records, get_record, aggregate. **Alat usul (butuh persetujuan):** propose_create, propose_update, propose_action (daftar putih metode: konfirmasi SO/PO, posting faktur, validasi picking, menang lead).
+- **Pagar:** semua alat memakai env pengguna (tanpa sudo; ACL + aturan rekaman Odoo 20 `ir.access` berlaku); model sistem/keamanan & kolom rahasia diblokir; hanya pemilik yang dapat menyetujui; eksekusi di savepoint dan klaim `running` anti-ganda; log audit tak dapat diubah pengguna.
+- **Penyedia:** Anthropic (Claude) lewat kunci milik sendiri: env `ANTHROPIC_API_KEY` (diprioritaskan) atau AI ▸ Pengaturan. Model bawaan `claude-sonnet-5-5`. Belum ada kunci → pesan petunjuk, tanpa galat.
+- **Tes:** 18 tes Odoo (`--test-tags /clickerp_ai`): ACL, model terblokir, usulan tak berjalan sebelum disetujui, pemilik-saja, rollback, anti-tamper log, loop agen, batas langkah. UI diverifikasi di browser (setujui → kontak terbuat → log).
+- **Belum diuji:** panggilan nyata ke Claude (tak ada kunci di mesin ini); kualitas jawaban/ pemilihan alat oleh model; UI bahasa Inggris.
+- Catatan Odoo 20: `ir.model.access`+`ir.rule` digabung menjadi `ir.access` (`security/ir.access.csv`); `get_param` → `get_str/get_bool`; `groups_id` → `group_ids`; action `target='inline'` dihapus.
+
+## Tahap 4 — Umpan rekomendasi proaktif (`clickerp_insights`), selesai 2026-12-19
+- **Cara kerja:** aturan pendeteksi (`models/insight_rules.py`, didaftarkan dengan `@rule`) dihitung **dengan hak pengguna** (tanpa sudo) → hasilnya disimpan per pengguna di `clickerp.insight`. Aturan dilewati bila modul/model tak terpasang atau pengguna tak berhak membaca modelnya, sehingga tiap orang hanya melihat rekomendasi atas data yang boleh dilihatnya.
+- **Aturan awal:** PO menunggu approval · invoice pelanggan lewat jatuh tempo (kritis bila >30 hari) · tagihan vendor jatuh tempo ≤7 hari · stok bergerak lambat (30 hari) · penawaran basi (>14 hari) · peluang CRM diam (>14 hari).
+- **Penyegaran:** saat panel dibuka bila data >10 menit, tombol "Segarkan", dan cron tiap jam untuk semua pengguna internal. Satu aturan yang galat tidak menghentikan yang lain (savepoint per aturan).
+- **Tunda:** 7 hari, atau sampai jumlahnya bertambah (lalu muncul lagi). Pemilik saja yang boleh menunda.
+- **UI:** ikon bola lampu di navbar dengan lencana (kritis+perlu perhatian); kartu berisi Tinjau (buka daftar terfilter), Tanya AI (membuka chat dengan pertanyaan terisi; AI hanya mengusulkan, manusia menyetujui), Tunda.
+- **Tes:** 13 tes (aturan dengan data nyata termasuk invoice via bagan akun `l10n_id`, ACL, tunda, isolasi galat, urutan umpan, cron). Diverifikasi di browser dengan data contoh berawalan "Contoh:".
+- **Belum:** aturan "batas budget" (butuh modul anggaran, bagian gelombang modul setara Enterprise); notifikasi push/email untuk rekomendasi kritis; aturan khusus per peran; "belajar pola bisnis" (saat ini aturan tetap, belum statistik/ML).
+- Perusahaan contoh diubah ke Indonesia/IDR dengan `l10n_id` (bagan akun) agar uji invoice nyata.
+
+## Tahap 5 — Workflow Studio v1 (`clickerp_studio`), selesai 2026-12-19
+- **Prinsip:** AI tidak menulis kode. Ia menghasilkan **definisi deklaratif (JSON)** yang divalidasi ketat lalu dijalankan mesin kita dengan **hak pengguna** (tanpa sudo). Cara memperluas AI: `register_tool(...)` di `clickerp_ai.models.ai_tools`.
+- **Laporan:** `preview_report` (coba) → `create_report` (simpan; hanya-baca & pribadi, jadi langsung tersimpan, tercatat di log audit). Jenis: daftar (kolom+urutan) atau agregat (groupby ≤2, measures ≤4, granularitas tanggal), tampilan tabel/grafik batang, total, ekspor CSV (anti-injeksi rumus), tombol "Analisis dengan AI". Definisi divalidasi ulang tiap dijalankan (ACL bisa berubah).
+- **Otomasi:** `propose_automation` → kartu persetujuan berisi ringkasan manusiawi + jumlah rekaman yang cocok sekarang → setelah disetujui menjadi `clickerp.studio.automation` milik pemberi persetujuan. Pemicu: terjadwal (15 menit/jam/hari; cron tiap 15 menit), mode `once_per_record` (disarankan) atau `each_run`. Aksi: `notify`, `create_activity`, `post_message`, `set_values`.
+- **Pagar otomasi:** berjalan sebagai PEMILIK (env pemilik; bukan sudo; ACL divalidasi ulang tiap putaran), maks 100 rekaman/putaran, maks 3 aksi, maks 20 otomasi aktif/pengguna, `each_run` minimal per jam, otomatis dihentikan setelah 5 putaran gagal berturut-turut, dijeda bila pemilik nonaktif, model sistem diblokir, pengguna tak punya hak membuat/mengubah definisi lewat ORM (hanya jalur persetujuan), riwayat tiap putaran + log audit.
+- **Tes:** 21 tes Studio (total 52 bersama AI & rekomendasi). Diverifikasi di browser lewat alur agen berskrip: 2 laporan dibuat, otomasi disetujui lewat kartu, dijalankan → 4 notifikasi masuk inbox.
+- **Belum (Studio v2):** pemicu berbasis peristiwa (saat dibuat/diubah) — v1 memakai polling; **kolom & tampilan kustom** (Studio ala Odoo: menambah field/form lewat AI; butuh hak admin + persetujuan); membuat/ubah laporan lewat form manual; grafik garis/pai; mengedit otomasi (saat ini: buat baru & hapus lama); terjemahan `id.po` untuk label modul AI/Rekomendasi/Studio (beberapa label masih Inggris, mis. "Name", "State").
