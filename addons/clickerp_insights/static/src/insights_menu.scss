@@ -1,0 +1,11 @@
+.clickerp_insights_btn { color: #475569 !important; }
+.clickerp_insights_badge {
+    position: absolute; top: 6px; right: 0; font-size: .65rem; padding: .15rem .38rem;
+}
+.clickerp_insights_menu { padding: 0 !important; border-radius: 1rem !important; overflow: hidden; }
+.clickerp_insights_panel { width: 400px; max-width: 92vw; background: #fff; }
+.clickerp_insights_list { max-height: 70vh; overflow-y: auto; }
+.clickerp_insights_item { border-bottom: 1px solid #f1f5f9; border-left: 4px solid transparent; }
+.clickerp_insights_critical { border-left-color: #e11d48; .clickerp_insights_sev { color: #e11d48; } }
+.clickerp_insights_warning { border-left-color: #f59e0b; .clickerp_insights_sev { color: #b45309; } }
+.clickerp_insights_info { border-left-color: #4f46e5; .clickerp_insights_sev { color: #4f46e5; } }

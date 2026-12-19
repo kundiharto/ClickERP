@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="clickerp_insights.Menu">
+        <Dropdown state="this.dropdown" position="'bottom-end'" beforeOpen.bind="this.onBeforeOpen"
+                  menuClass="'clickerp_insights_menu'" bottomSheet="false">
+            <button class="o_nav_entry clickerp_insights_btn position-relative" data-tooltip="Rekomendasi untuk Anda" aria-label="Rekomendasi">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/>
+                </svg>
+                <span t-if="this.badge" t-attf-class="clickerp_insights_badge badge rounded-pill {{this.badgeClass}}" t-out="this.badge"/>
+            </button>
+            <t t-set-slot="content">
+                <div class="clickerp_insights_panel">
+                    <div class="d-flex align-items-center px-3 py-2 border-bottom">
+                        <div class="fw-semibold flex-grow-1">Yang perlu Anda ketahui</div>
+                        <button class="btn btn-sm btn-link text-muted p-0" t-on-click="this.refresh">Segarkan</button>
+                    </div>
+                    <div class="clickerp_insights_list">
+                        <div t-if="this.state.loaded and !this.state.items.length" class="text-center text-muted py-5 px-3">
+                            Semua aman. Tidak ada yang perlu perhatian saat ini. ✓
+                        </div>
+                        <t t-foreach="this.state.items" t-as="item" t-key="item.id">
+                            <div t-attf-class="clickerp_insights_item clickerp_insights_{{item.severity}} px-3 py-3">
+                                <div class="small text-uppercase fw-semibold clickerp_insights_sev" t-out="this.severityLabel(item.severity)"/>
+                                <div class="fw-semibold" t-out="item.title"/>
+                                <div class="small text-muted mt-1" t-out="item.body"/>
+                                <div class="d-flex gap-2 mt-2">
+                                    <button class="btn btn-sm btn-primary" t-on-click="() => this.openList(item)">Tinjau</button>
+                                    <button t-if="item.prompt" class="btn btn-sm btn-outline-primary" t-on-click="() => this.askAi(item)">Tanya AI</button>
+                                    <button class="btn btn-sm btn-link text-muted ms-auto" t-on-click="() => this.dismiss(item)" title="Sembunyikan 7 hari, atau sampai bertambah">Tunda</button>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </t>
+        </Dropdown>
+    </t>
+
+</templates>
