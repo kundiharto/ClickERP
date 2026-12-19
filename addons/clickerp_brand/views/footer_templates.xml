@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Footer email notifikasi: "Powered by Odoo" -> teks polos ClickERP (tanpa tautan keluar) -->
+    <template id="mail_notification_layout" inherit_id="mail.mail_notification_layout">
+        <xpath expr="//a[contains(@href, 'odoo.com')]" position="replace">ClickERP</xpath>
+    </template>
+    <template id="mail_notification_light" inherit_id="mail.mail_notification_light">
+        <xpath expr="//a[contains(@href, 'odoo.com')]" position="replace">ClickERP</xpath>
+    </template>
+
+    <!-- Footer portal -->
+    <template id="portal_record_sidebar" inherit_id="portal.portal_record_sidebar">
+        <xpath expr="//a[contains(@href, 'odoo.com')]" position="replace">
+            <img src="/web/static/img/logo.png" alt="ClickERP" height="15"/>
+        </xpath>
+    </template>
+
+    <!-- Email digest: dua footer ("Sent by", "Powered by") -->
+    <template id="digest_mail_main" inherit_id="digest.digest_mail_main">
+        <xpath expr="//div[hasclass('by_odoo')]/a[contains(@href, 'odoo.com')]" position="replace">ClickERP</xpath>
+        <xpath expr="//p[@id='powered']/a[contains(@href, 'odoo.com')]" position="replace">ClickERP</xpath>
+    </template>
+
+    <!-- Halaman luring -->
+    <template id="webclient_offline" inherit_id="web.webclient_offline">
+        <xpath expr="//div[hasclass('card')]/img" position="attributes">
+            <attribute name="alt">ClickERP logo</attribute>
+        </xpath>
+    </template>
+</odoo>

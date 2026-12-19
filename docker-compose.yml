@@ -1,0 +1,25 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?isi POSTGRES_PASSWORD di .env}
+    volumes:
+      - clickerp-db:/var/lib/postgresql/data
+  web:
+    build: .
+    depends_on: [db]
+    ports:
+      - "127.0.0.1:8069:8069"
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    command: >
+      --db_host=db --db_user=odoo --db_password=${POSTGRES_PASSWORD}
+      -d clickerp --dev=xml,reload
+    volumes:
+      - clickerp-data:/var/lib/odoo
+      - ./addons:/mnt/clickerp-addons
+volumes:
+  clickerp-db:
+  clickerp-data:

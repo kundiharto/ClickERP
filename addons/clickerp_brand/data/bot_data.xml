@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Bot sistem (sebelumnya OdooBot) -->
+    <record id="base.partner_root" model="res.partner">
+        <field name="name">ClickBot</field>
+    </record>
+</odoo>

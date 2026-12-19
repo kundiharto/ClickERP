@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Judul tab dan nama situs -->
+    <template id="layout" inherit_id="web.layout">
+        <xpath expr="//title" position="replace">
+            <title t-out="title or 'ClickERP'"/>
+        </xpath>
+    </template>
+
+    <!-- "Powered by Odoo" di halaman portal/publik -->
+    <template id="brand_promotion_message" inherit_id="web.brand_promotion_message">
+        <xpath expr="//t[@t-set='odoo_logo']" position="replace">
+            <t t-set="odoo_logo"><strong>ClickERP</strong></t>
+        </xpath>
+        <xpath expr="//t[@t-set='final_message']" position="replace">
+            <t t-set="final_message">Didukung oleh %s%s</t>
+        </xpath>
+    </template>
+
+    <!-- Tautan odoo.com di bawah kartu login -->
+    <template id="login_layout" inherit_id="web.login_layout">
+        <xpath expr="//a[contains(@href, 'odoo.com')]" position="replace"/>
+    </template>
+
+    <template id="login" inherit_id="web.login">
+        <xpath expr="//meta[@property='og:site_name']" position="attributes">
+            <attribute name="content">ClickERP</attribute>
+        </xpath>
+    </template>
+</odoo>

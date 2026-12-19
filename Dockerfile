@@ -1,0 +1,26 @@
+# ClickERP — image dibangun dari inti Odoo 20.0 Community yang dikunci (submodule ./odoo)
+FROM python:3.12-slim-bookworm
+
+ENV DEBIAN_FRONTEND=noninteractive PYTHONUNBUFFERED=1
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      build-essential libpq-dev libldap2-dev libsasl2-dev libxml2-dev libxslt1-dev \
+      libjpeg-dev zlib1g-dev libfreetype6-dev libffi-dev libssl-dev \
+      fonts-noto-core fonts-noto-mono xfonts-75dpi xfonts-base \
+      node-less npm curl ca-certificates postgresql-client git \
+    && npm install -g rtlcss \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY odoo/requirements.txt /tmp/requirements.txt
+RUN pip install --no-cache-dir -r /tmp/requirements.txt && pip install --no-cache-dir psycopg2-binary || true
+
+COPY odoo /opt/odoo
+COPY addons /mnt/clickerp-addons
+COPY brand-assets/ /opt/odoo/
+COPY tools/rebrand_po.py /tmp/rebrand_po.py
+RUN python /tmp/rebrand_po.py /opt/odoo
+COPY config/odoo.conf /etc/odoo/odoo.conf
+RUN useradd -m -d /var/lib/odoo -s /bin/bash odoo \
+    && mkdir -p /var/lib/odoo && chown -R odoo /var/lib/odoo /etc/odoo
+USER odoo
+EXPOSE 8069 8072
+ENTRYPOINT ["python", "/opt/odoo/odoo-bin", "-c", "/etc/odoo/odoo.conf"]
