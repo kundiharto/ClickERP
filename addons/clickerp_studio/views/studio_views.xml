@@ -63,7 +63,7 @@
                 </header>
                 <sheet>
                     <h2><field name="name"/></h2>
-                    <group><field name="summary"/><field name="user_id"/><field name="last_run"/></group>
+                    <group><field name="summary"/><field name="user_id"/><field name="last_run"/><field name="fail_count"/></group>
                     <notebook>
                         <page string="Riwayat">
                             <field name="run_ids">

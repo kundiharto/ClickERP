@@ -19,16 +19,16 @@ class StudioAutomation(models.Model):
     _description = 'Otomasi Studio'
     _order = 'id desc'
 
-    name = fields.Char(required=True)
+    name = fields.Char('Nama', required=True)
     user_id = fields.Many2one('res.users', string='Pemilik', required=True, index=True, ondelete='cascade', readonly=True)
     definition = fields.Json(required=True)
     definition_text = fields.Text(compute='_compute_texts', string='Definisi')
     summary = fields.Text(compute='_compute_texts', string='Ringkasan')
     state = fields.Selection([('active', 'Aktif'), ('paused', 'Dijeda'), ('failed', 'Dihentikan (gagal berulang)')],
-                             default='active', required=True, index=True)
-    last_run = fields.Datetime(readonly=True)
-    fail_count = fields.Integer(readonly=True)
-    run_ids = fields.One2many('clickerp.studio.run', 'automation_id')
+                             default='active', required=True, index=True, string='Status')
+    last_run = fields.Datetime('Terakhir dijalankan', readonly=True)
+    fail_count = fields.Integer('Gagal berturut-turut', readonly=True)
+    run_ids = fields.One2many('clickerp.studio.run', 'automation_id', string='Riwayat')
 
     @api.depends('definition')
     def _compute_texts(self):
@@ -49,6 +49,14 @@ class StudioAutomation(models.Model):
             raise UserError(f'Batas {MAX_ACTIVE_PER_USER} otomasi aktif per pengguna tercapai.')
         # sudo hanya untuk menulis pembukuan; pemilik dikunci ke pengguna yang menyetujui
         return self.sudo().create({'name': clean['name'], 'user_id': user.id, 'definition': clean})
+
+    def _apply_update(self, definition):
+        """Dipanggil dari usulan yang SUDAH disetujui pemilik; definisi divalidasi ulang dengan hak pemilik."""
+        self.ensure_one()
+        self._check_owner()
+        clean = clean_automation(self.env, definition)
+        self.sudo().write({'name': clean['name'], 'definition': clean, 'fail_count': 0,
+                           'state': 'active' if self.state == 'failed' else self.state})
 
     # ---- kontrol pemilik --------------------------------------------------------------------
     def _check_owner(self):

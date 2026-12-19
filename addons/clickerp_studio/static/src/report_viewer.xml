@@ -16,14 +16,46 @@
                     <div t-if="r.chart" class="clickerp_report_chart card mb-3">
                         <div class="card-body">
                             <div class="small text-muted mb-2" t-out="r.chart.label"/>
-                            <t t-foreach="r.chart.labels" t-as="label" t-key="label_index">
-                                <div class="d-flex align-items-center gap-2 mb-1">
-                                    <div class="clickerp_bar_label text-truncate" t-att-title="label" t-out="label"/>
+                            <t t-if="r.chart.type === 'line'">
+                                <t t-set="ln" t-value="this.line"/>
+                                <svg viewBox="0 0 640 220" class="w-100 clickerp_line">
+                                    <line t-att-x1="ln.P" t-att-x2="ln.W - ln.P" t-att-y1="ln.baseY" t-att-y2="ln.baseY" stroke="#cbd5e1"/>
+                                    <polyline fill="none" stroke="#4f46e5" stroke-width="2.5" t-att-points="ln.points"/>
+                                    <t t-foreach="ln.pts" t-as="p" t-key="p_index">
+                                        <circle t-att-cx="p.x" t-att-cy="p.y" r="4" fill="#4f46e5"><title t-out="p.label + ': ' + this.fmt(p.value, {numeric: true})"/></circle>
+                                        <text t-if="ln.pts.length &lt;= 14" t-att-x="p.x" y="212" text-anchor="middle" font-size="11" fill="#64748b" t-out="p.label"/>
+                                    </t>
+                                </svg>
+                            </t>
+                            <t t-elif="r.chart.type === 'pie'">
+                                <div class="d-flex flex-wrap align-items-center gap-4">
+                                    <svg viewBox="0 0 200 200" width="220" height="220">
+                                        <t t-foreach="this.pie" t-as="sl" t-key="sl_index">
+                                            <path t-att-d="sl.d" t-att-fill="sl.color" stroke="#fff" stroke-width="1.5"><title t-out="sl.label + ': ' + sl.pct + '%'"/></path>
+                                        </t>
+                                    </svg>
                                     <div class="flex-grow-1">
-                                        <div class="clickerp_bar" t-attf-style="width: {{this.barWidth(r.chart.values[label_index])}}%"/>
+                                        <t t-foreach="this.pie" t-as="sl" t-key="sl_index">
+                                            <div class="d-flex align-items-center gap-2 mb-1">
+                                                <span class="clickerp_swatch" t-attf-style="background: {{sl.color}}"/>
+                                                <span class="flex-grow-1 text-truncate" t-out="sl.label"/>
+                                                <span class="text-muted small" t-out="sl.pct + '%'"/>
+                                                <span class="text-end clickerp_bar_value" t-out="this.fmt(sl.value, {numeric: true})"/>
+                                            </div>
+                                        </t>
                                     </div>
-                                    <div class="clickerp_bar_value text-end" t-out="this.fmt(r.chart.values[label_index], {numeric: true})"/>
                                 </div>
+                            </t>
+                            <t t-else="">
+                                <t t-foreach="r.chart.labels" t-as="label" t-key="label_index">
+                                    <div class="d-flex align-items-center gap-2 mb-1">
+                                        <div class="clickerp_bar_label text-truncate" t-att-title="label" t-out="label"/>
+                                        <div class="flex-grow-1">
+                                            <div class="clickerp_bar" t-attf-style="width: {{this.barWidth(r.chart.values[label_index])}}%"/>
+                                        </div>
+                                        <div class="clickerp_bar_value text-end" t-out="this.fmt(r.chart.values[label_index], {numeric: true})"/>
+                                    </div>
+                                </t>
                             </t>
                         </div>
                     </div>

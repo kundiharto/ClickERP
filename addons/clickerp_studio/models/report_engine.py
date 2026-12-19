@@ -11,6 +11,7 @@ MAX_GROUPS = 500
 MAX_FIELDS = 10
 NUMERIC = ('integer', 'float', 'monetary')
 EMPTY = 'Tanpa nilai'
+GRAN_LABEL = {'day': 'hari', 'week': 'minggu', 'month': 'bulan', 'quarter': 'kuartal', 'year': 'tahun'}
 
 
 def clean_report(env, d):
@@ -23,8 +24,8 @@ def clean_report(env, d):
     visible = _visible_fields(Model)
     out = {'name': name, 'model': Model._name, 'domain': [list(l) if isinstance(l, tuple) else l for l in _clean_domain(d.get('domain'))]}
     out['chart'] = d.get('chart') or 'table'
-    if out['chart'] not in ('table', 'bar'):
-        raise ToolError("chart harus 'table' atau 'bar'.")
+    if out['chart'] not in ('table', 'bar', 'line', 'pie'):
+        raise ToolError("chart harus 'table', 'bar', 'line', atau 'pie'.")
     groupby = d.get('groupby') or []
     measures = d.get('measures') or []
     if len(groupby) > 2 or len(measures) > 4:
@@ -128,7 +129,7 @@ def run_report(env, clean):
         rows.sort(key=lambda r: r[2][vi], reverse=(sort == 'value_desc'))
     truncated = len(rows) > clean['limit']
     rows = rows[:clean['limit']]
-    cols = [{'key': g, 'label': (visible[g.partition(':')[0]]['string'] + (f" ({g.partition(':')[2]})" if ':' in g else '')), 'numeric': False}
+    cols = [{'key': g, 'label': (visible[g.partition(':')[0]]['string'] + (f" ({GRAN_LABEL[g.partition(':')[2]]})" if ':' in g else '')), 'numeric': False}
             for g in groupby]
     cols.append({'key': '__count', 'label': 'Jumlah', 'numeric': True})
     op_label = {'sum': '', 'avg': 'Rata-rata ', 'min': 'Min ', 'max': 'Maks ', 'count_distinct': 'Unik '}
@@ -140,10 +141,16 @@ def run_report(env, clean):
         totals = [''] * ng + [sum(r[ng + i] for r in table) if i == 0 or measures[i - 1]['op'] == 'sum' else None
                               for i in range(len(cols) - ng)]
     chart = None
-    if clean['chart'] == 'bar' and table:
+    if clean['chart'] in ('bar', 'line', 'pie') and table:
         vi = ng + (1 if measures else 0)
-        chart = {'labels': [' / '.join(r[:ng]) for r in table] if ng else ['Total'],
-                 'values': [r[vi] for r in table], 'label': cols[vi]['label']}
+        labels = [' / '.join(r[:ng]) for r in table] if ng else ['Total']
+        values = [r[vi] for r in table]
+        if clean['chart'] == 'pie':
+            pairs = sorted(((l, v) for l, v in zip(labels, values) if v > 0), key=lambda x: -x[1])
+            if len(pairs) > 8:
+                pairs = pairs[:7] + [('Lainnya', sum(v for _l, v in pairs[7:]))]
+            labels, values = [p[0] for p in pairs], [p[1] for p in pairs]
+        chart = {'type': clean['chart'], 'labels': labels, 'values': values, 'label': cols[vi]['label']} if values else None
     return {'kind': 'grouped', 'columns': cols, 'rows': table, 'chart': chart, 'total_rows': len(raw),
             'truncated': truncated, 'totals': totals}
 

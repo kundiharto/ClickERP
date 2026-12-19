@@ -11,7 +11,8 @@ from odoo.addons.clickerp_ai.models.ai_core import AiConversation
 from odoo.addons.clickerp_ai.models.ai_provider import ScriptedProvider
 from odoo.addons.clickerp_ai.models.ai_tools import TOOL_SPECS, ToolError, run_tool
 from odoo.addons.clickerp_studio.models.automation_engine import clean_automation
-from odoo.addons.clickerp_studio.models.report_engine import clean_report
+from odoo.addons.clickerp_studio.models.customize import clean_custom_field
+from odoo.addons.clickerp_studio.models.report_engine import clean_report, run_report
 
 
 def notify_def(tag, **extra):
@@ -81,7 +82,7 @@ class TestStudio(TransactionCase):
             {'name': 'x', 'model': 'res.partner', 'measures': [{'field': 'name', 'op': 'sum'}]},
             {'name': 'x', 'model': 'res.partner', 'measures': [{'field': 'id', 'op': 'DROP'}]},
             {'name': 'x', 'model': 'res.partner', 'fields': ['display_name'], 'order': 'ngawur desc'},
-            {'name': 'x', 'model': 'res.partner', 'chart': 'pie'},
+            {'name': 'x', 'model': 'res.partner', 'chart': 'radar'},
             {'name': 'x', 'model': 'res.users'},
             {'name': '', 'model': 'res.partner'},
             {'name': 'x', 'model': 'res.partner', 'domain': [['name', 'DROP', 'x']]},
@@ -286,3 +287,146 @@ class TestStudio(TransactionCase):
         with self.assertRaises(AccessError):
             auto.with_user(self.admin).write({'definition': {}})
         self.assertTrue(json.loads(json.dumps(auto.definition)))
+
+    # ================================================================ Studio v2
+    # ---- kolom kustom
+    def _custom(self, user, **d):
+        base = {'model': 'res.partner', 'label': 'Kode Uji Tes', 'type': 'char'}
+        base.update(d)
+        conv = self.env['clickerp.ai.conversation'].with_user(user).create({})
+        text, err = run_tool(self.env(user=user), conv, 'propose_custom_field', {'definition': base, 'reason': 'tes'}, 'tu_cf')
+        return conv, text, err
+
+    def test_custom_field_requires_approval_then_appears_in_form(self):
+        conv, text, err = self._custom(self.admin)
+        self.assertFalse(err, text)
+        self.assertNotIn('x_studio_kode_uji_tes', self.env['res.partner']._fields)
+        action = conv.action_ids
+        self.assertEqual((action.kind, action.state), ('custom_field', 'pending'))
+        action.with_user(self.admin).action_approve()
+        self.assertEqual(action.state, 'done', action.result)
+        self.assertIn('x_studio_kode_uji_tes', self.env['res.partner']._fields)
+        arch = self.env['res.partner'].get_view(view_type='form')['arch']
+        self.assertIn('x_studio_kode_uji_tes', arch)
+        p = self.env['res.partner'].create({'name': 'Berkolom', 'x_studio_kode_uji_tes': 'PLG-001'})
+        self.assertEqual(p.x_studio_kode_uji_tes, 'PLG-001')
+        # kolom kedua ikut tampil di view yang sama
+        conv2, _t, _e = self._custom(self.admin, label='Tingkat Prioritas', type='selection', options=['Rendah', 'Tinggi'])
+        conv2.action_ids.with_user(self.admin).action_approve()
+        self.assertEqual(conv2.action_ids.state, 'done', conv2.action_ids.result)
+        arch = self.env['res.partner'].get_view(view_type='form')['arch']
+        self.assertIn('x_studio_kode_uji_tes', arch)
+        self.assertIn('x_studio_tingkat_prioritas', arch)
+        self.assertEqual(self.env['ir.model.fields'].search_count(
+            [('model', '=', 'res.partner'), ('name', '=', 'x_studio_tingkat_prioritas')]), 1)
+
+    def test_custom_field_denied_for_non_admin_at_proposal_and_execution(self):
+        conv, text, err = self._custom(self.plain)
+        self.assertTrue(err)
+        self.assertIn('administrator', text)
+        self.assertFalse(conv.action_ids)
+        # usulan dipalsukan langsung (melewati alat) tetap gagal saat dieksekusi: tanpa sudo
+        action = self.env['clickerp.ai.action'].sudo().create({
+            'conversation_id': conv.id, 'user_id': self.plain.id, 'kind': 'custom_field', 'model': 'res.partner',
+            'summary': 'palsu', 'values': {'model': 'res.partner', 'label': 'Palsu', 'type': 'char'}})
+        action.with_user(self.plain).action_approve()
+        self.assertEqual(action.state, 'failed')
+        self.assertNotIn('x_studio_palsu', self.env['res.partner']._fields)
+
+    def test_custom_field_validation(self):
+        env = self.env(user=self.admin)
+        bad = [
+            {'model': 'clickerp.studio.report', 'label': 'x', 'type': 'char'},
+            {'model': 'res.users', 'label': 'x', 'type': 'char'},
+            {'model': 'res.partner', 'label': '', 'type': 'char'},
+            {'model': 'res.partner', 'label': 'x', 'type': 'many2one'},
+            {'model': 'res.partner', 'label': 'x', 'type': 'char', 'options': ['a', 'b']},
+            {'model': 'res.partner', 'label': 'x', 'type': 'selection', 'options': ['satu']},
+            {'model': 'res.partner', 'label': 'x', 'type': 'selection', 'options': ['a', 'a']},
+            {'model': 'res.partner', 'label': 'x', 'type': 'char', 'name': 'x_nama; drop table'},
+            {'model': 'res.partner', 'label': 'x', 'type': 'char', 'name': 'salah_awalan'},
+            {'model': 'res.partner', 'label': 'x', 'type': 'char', 'name': 'x_studio_a'},
+        ]
+        for d in bad:
+            with self.assertRaises(ToolError, msg=str(d)):
+                clean_custom_field(env, d)
+        from odoo.addons.clickerp_studio.models import customize  # noqa: PLC0415
+        with patch.object(customize, 'MAX_CUSTOM_PER_MODEL', 0), self.assertRaises(ToolError):
+            clean_custom_field(env, {'model': 'res.partner', 'label': 'Batas', 'type': 'char'})
+
+    # ---- ubah laporan / otomasi lewat AI
+    def test_update_report_and_ownership(self):
+        env = self.env(user=self.admin)
+        conv = self.env['clickerp.ai.conversation'].with_user(self.admin).create({})
+        rep = self.Report.with_user(self.admin).create_from_definition({'name': 'Awal', 'model': 'res.partner'})
+        text, err = run_tool(env, conv, 'update_report', {'id': rep.id, 'definition': {
+            'name': 'Sesudah', 'model': 'res.partner', 'groupby': ['country_id'], 'chart': 'pie'}})
+        self.assertFalse(err, text)
+        self.assertEqual((rep.name, rep.definition['chart']), ('Sesudah', 'pie'))
+        text, err = run_tool(env, conv, 'update_report', {'id': rep.id, 'definition': {'name': 'x', 'model': 'res.users'}})
+        self.assertTrue(err)
+        self.assertEqual(rep.name, 'Sesudah')
+        other_env = self.env(user=self.other)
+        conv_o = self.env['clickerp.ai.conversation'].with_user(self.other).create({})
+        text, err = run_tool(other_env, conv_o, 'update_report', {'id': rep.id, 'definition': {'name': 'curi', 'model': 'res.partner'}})
+        self.assertTrue(err)
+        self.assertEqual(rep.name, 'Sesudah')
+
+    def test_pause_automation_tool(self):
+        auto = self._auto(notify_def('Pause1'))
+        conv = self.env['clickerp.ai.conversation'].with_user(self.admin).create({})
+        text, err = run_tool(self.env(user=self.admin), conv, 'pause_automation', {'id': auto.id})
+        self.assertFalse(err, text)
+        self.assertEqual(auto.state, 'paused')
+        conv_o = self.env['clickerp.ai.conversation'].with_user(self.other).create({})
+        auto2 = self._auto(notify_def('Pause2'))
+        text, err = run_tool(self.env(user=self.other), conv_o, 'pause_automation', {'id': auto2.id})
+        self.assertTrue(err)
+        self.assertEqual(auto2.state, 'active')
+
+    def test_automation_update_needs_approval(self):
+        auto = self._auto(notify_def('Upd1'))
+        auto.sudo().write({'fail_count': 3})
+        conv = self.env['clickerp.ai.conversation'].with_user(self.admin).create({})
+        new_def = notify_def('Upd1', name='Nama Baru', schedule='daily')
+        text, err = run_tool(self.env(user=self.admin), conv, 'propose_automation_update',
+                             {'id': auto.id, 'definition': new_def, 'reason': 'tes'}, 'tu_u')
+        self.assertFalse(err, text)
+        self.assertEqual(auto.name, 'Uji Upd1')  # belum berubah
+        action = conv.action_ids
+        self.assertEqual(action.kind, 'automation_update')
+        self.assertIn('Ubah otomasi', action.summary)
+        action.with_user(self.admin).action_approve()
+        self.assertEqual(action.state, 'done', action.result)
+        self.assertEqual((auto.name, auto.definition['schedule'], auto.fail_count), ('Nama Baru', 'daily', 0))
+
+    def test_automation_update_rejects_foreign_automation(self):
+        auto = self._auto(notify_def('Upd2'))
+        conv = self.env['clickerp.ai.conversation'].with_user(self.other).create({})
+        text, err = run_tool(self.env(user=self.other), conv, 'propose_automation_update',
+                             {'id': auto.id, 'definition': notify_def('Upd2'), 'reason': 'x'})
+        self.assertTrue(err)
+        self.assertFalse(conv.action_ids)
+
+    # ---- grafik
+    def test_pie_merges_small_slices_and_line_type(self):
+        for i in range(10):
+            self.env['res.partner'].create({'name': f'PieTes {i:02d}'})
+        env = self.env(user=self.admin)
+        pie = run_report(env, clean_report(env, {'name': 'Pai', 'model': 'res.partner', 'domain': [['name', 'ilike', 'PieTes']],
+                                               'groupby': ['name'], 'chart': 'pie'}))
+        self.assertEqual(pie['chart']['type'], 'pie')
+        self.assertEqual(len(pie['chart']['labels']), 8)
+        self.assertEqual(pie['chart']['labels'][-1], 'Lainnya')
+        self.assertEqual(sum(pie['chart']['values']), 10)
+        line = run_report(env, clean_report(env, {'name': 'Garis', 'model': 'res.partner', 'groupby': ['create_date:month'],
+                                                'chart': 'line'}))
+        self.assertEqual(line['chart']['type'], 'line')
+        with self.assertRaises(ToolError):
+            clean_report(env, {'name': 'x', 'model': 'res.partner', 'chart': 'radar'})
+
+    def test_v2_tools_and_prompt(self):
+        names = {t['name'] for t in TOOL_SPECS}
+        self.assertTrue({'update_report', 'pause_automation', 'propose_automation_update', 'propose_custom_field'} <= names)
+        conv = self.env['clickerp.ai.conversation'].with_user(self.admin).create({})
+        self.assertIn('propose_custom_field', conv._system_prompt())

@@ -33,6 +33,8 @@ class TestInsights(TransactionCase):
         self.env.cr.execute("UPDATE sale_order SET date_order = now() at time zone 'utc' WHERE state IN ('draft', 'sent')")
         self.env.cr.execute("UPDATE purchase_order SET state = 'draft' WHERE state = 'to approve'")
         self.env.cr.execute("UPDATE crm_lead SET date_last_stage_update = now() at time zone 'utc'")
+        # rekomendasi nyata milik admin (mis. yang sudah ditunda di UI) tak boleh memengaruhi tes
+        self.env['clickerp.insight'].sudo().search([('user_id', 'in', (self.admin | self.plain).ids)]).unlink()
         self.env.invalidate_all()
 
     def _codes(self, user=None):

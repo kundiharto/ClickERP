@@ -36,7 +36,7 @@ class AiConversation(models.Model):
     _description = 'Percakapan AI'
     _order = 'write_date desc, id desc'
 
-    name = fields.Char(default='Percakapan baru')
+    name = fields.Char('Judul', default='Percakapan baru')
     user_id = fields.Many2one('res.users', required=True, index=True, ondelete='cascade',
                               default=lambda self: self.env.uid, readonly=True)
     message_ids = fields.One2many('clickerp.ai.message', 'conversation_id')
@@ -162,18 +162,18 @@ class AiAction(models.Model):
     _order = 'id desc'
 
     conversation_id = fields.Many2one('clickerp.ai.conversation', required=True, ondelete='cascade', index=True)
-    user_id = fields.Many2one('res.users', required=True, index=True, ondelete='cascade')
+    user_id = fields.Many2one('res.users', 'Pengguna', required=True, index=True, ondelete='cascade')
     tool_use_id = fields.Char(index=True)
     kind = fields.Selection([('create', 'Buat'), ('write', 'Ubah'), ('method', 'Aksi')], required=True)
-    model = fields.Char(required=True)
+    model = fields.Char('Model', required=True)
     res_ids = fields.Json()
     values = fields.Json()
     method = fields.Char()
-    summary = fields.Char()
+    summary = fields.Char('Ringkasan')
     state = fields.Selection(
         [('pending', 'Menunggu'), ('running', 'Berjalan'), ('done', 'Terlaksana'),
-         ('rejected', 'Ditolak'), ('failed', 'Gagal')], default='pending', required=True, index=True)
-    result = fields.Char()
+         ('rejected', 'Ditolak'), ('failed', 'Gagal')], default='pending', required=True, index=True, string='Status')
+    result = fields.Char('Hasil')
     executed_at = fields.Datetime()
 
     def _ui(self):
@@ -239,16 +239,16 @@ class AiLog(models.Model):
     _description = 'Log audit AI'
     _order = 'id desc'
 
-    user_id = fields.Many2one('res.users', index=True, ondelete='set null')
+    user_id = fields.Many2one('res.users', 'Pengguna', index=True, ondelete='set null')
     conversation_id = fields.Many2one('clickerp.ai.conversation', index=True, ondelete='set null')
     kind = fields.Selection([
         ('llm_call', 'Panggilan AI'), ('llm_error', 'Galat AI'), ('tool_read', 'Baca data'),
         ('tool_error', 'Alat ditolak/galat'), ('action_proposed', 'Usulan dibuat'),
         ('action_approved', 'Usulan disetujui'), ('action_rejected', 'Usulan ditolak'), ('action_failed', 'Eksekusi gagal'),
-    ], required=True, index=True)
-    tool = fields.Char()
-    args = fields.Text()
-    result = fields.Text()
+    ], required=True, index=True, string='Jenis')
+    tool = fields.Char('Alat')
+    args = fields.Text('Argumen')
+    result = fields.Text('Hasil')
 
     @api.model
     def _record(self, conversation, kind, tool, args, result):

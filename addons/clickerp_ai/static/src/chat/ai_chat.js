@@ -16,6 +16,10 @@ const TOOL_LABELS = {
     create_report: "Menyimpan laporan",
     list_studio_items: "Melihat isi Studio",
     propose_automation: "Mengusulkan otomasi",
+    update_report: "Memperbarui laporan",
+    pause_automation: "Menjeda otomasi",
+    propose_automation_update: "Mengusulkan perubahan otomasi",
+    propose_custom_field: "Mengusulkan kolom kustom",
 };
 const STATE_LABELS = {
     pending: "Menunggu persetujuan",

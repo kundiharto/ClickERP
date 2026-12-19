@@ -13,8 +13,8 @@ class StudioReport(models.Model):
     _description = 'Laporan Studio'
     _order = 'id desc'
 
-    name = fields.Char(required=True)
-    user_id = fields.Many2one('res.users', required=True, index=True, ondelete='cascade',
+    name = fields.Char('Nama', required=True)
+    user_id = fields.Many2one('res.users', 'Pemilik', required=True, index=True, ondelete='cascade',
                               default=lambda self: self.env.uid, readonly=True)
     definition = fields.Json(required=True)
     definition_text = fields.Text(compute='_compute_definition_text', string='Definisi')

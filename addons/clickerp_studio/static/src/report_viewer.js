@@ -5,6 +5,7 @@ import { standardActionServiceProps } from "@web/webclient/actions/action_plugin
 import { AiChatDialog } from "@clickerp_ai/chat/ai_chat";
 
 const nf = new Intl.NumberFormat("id-ID", { maximumFractionDigits: 2 });
+const PALETTE = ["#4f46e5", "#0ea5e9", "#16a34a", "#f59e0b", "#e11d48", "#8b5cf6", "#14b8a6", "#64748b"];
 
 export class ReportViewer extends Component {
     static template = "clickerp_studio.ReportViewer";
@@ -34,6 +35,42 @@ export class ReportViewer extends Component {
         } finally {
             this.state.loading = false;
         }
+    }
+
+    get line() {
+        const c = this.state.report.chart;
+        const W = 640, H = 220, P = 34;
+        const v = c.values;
+        const min = Math.min(0, ...v);
+        const max = Math.max(...v, 1);
+        const span = max - min || 1;
+        const n = v.length;
+        const y = (val) => H - P - ((val - min) / span) * (H - 2 * P);
+        const pts = v.map((val, i) => ({
+            x: P + (n > 1 ? (i * (W - 2 * P)) / (n - 1) : (W - 2 * P) / 2),
+            y: y(val),
+            label: c.labels[i],
+            value: val,
+        }));
+        return { W, H, P, pts, baseY: y(0), points: pts.map((p) => `${p.x},${p.y}`).join(" ") };
+    }
+    get pie() {
+        const c = this.state.report.chart;
+        const total = c.values.reduce((a, b) => a + b, 0) || 1;
+        const cx = 100, cy = 100, r = 90;
+        let a = -Math.PI / 2;
+        return c.values.map((val, i) => {
+            const frac = val / total;
+            const a2 = a + frac * 2 * Math.PI;
+            const d =
+                frac >= 0.9999
+                    ? `M ${cx - r} ${cy} A ${r} ${r} 0 1 1 ${cx + r} ${cy} A ${r} ${r} 0 1 1 ${cx - r} ${cy} Z`
+                    : `M ${cx} ${cy} L ${cx + r * Math.cos(a)} ${cy + r * Math.sin(a)} A ${r} ${r} 0 ${
+                          frac > 0.5 ? 1 : 0
+                      } 1 ${cx + r * Math.cos(a2)} ${cy + r * Math.sin(a2)} Z`;
+            a = a2;
+            return { d, color: PALETTE[i % PALETTE.length], label: c.labels[i], value: val, pct: (frac * 100).toFixed(1) };
+        });
     }
 
     fmt(value, col) {
