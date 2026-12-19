@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="clickerp_studio.ReportViewer">
+        <div class="clickerp_report o_action">
+            <div class="d-flex align-items-center gap-2 px-4 py-3 border-bottom bg-white">
+                <h4 class="mb-0 flex-grow-1" t-out="this.state.report?.name or 'Laporan'"/>
+                <button class="btn btn-sm btn-outline-secondary" t-on-click="this.load">Segarkan</button>
+                <button class="btn btn-sm btn-outline-secondary" t-att-disabled="!this.state.report" t-on-click="this.exportCsv">Ekspor CSV</button>
+                <button class="btn btn-sm btn-primary" t-att-disabled="!this.state.report" t-on-click="this.askAi">Analisis dengan AI</button>
+            </div>
+            <div class="px-4 py-3 clickerp_report_body">
+                <div t-if="this.state.loading" class="text-muted">Memuat…</div>
+                <div t-elif="this.state.error" class="alert alert-danger" t-out="this.state.error"/>
+                <t t-elif="this.state.report">
+                    <t t-set="r" t-value="this.state.report"/>
+                    <div t-if="r.chart" class="clickerp_report_chart card mb-3">
+                        <div class="card-body">
+                            <div class="small text-muted mb-2" t-out="r.chart.label"/>
+                            <t t-foreach="r.chart.labels" t-as="label" t-key="label_index">
+                                <div class="d-flex align-items-center gap-2 mb-1">
+                                    <div class="clickerp_bar_label text-truncate" t-att-title="label" t-out="label"/>
+                                    <div class="flex-grow-1">
+                                        <div class="clickerp_bar" t-attf-style="width: {{this.barWidth(r.chart.values[label_index])}}%"/>
+                                    </div>
+                                    <div class="clickerp_bar_value text-end" t-out="this.fmt(r.chart.values[label_index], {numeric: true})"/>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="table-responsive">
+                            <table class="table table-sm mb-0 clickerp_report_table">
+                                <thead>
+                                    <tr>
+                                        <t t-foreach="r.columns" t-as="col" t-key="col.key">
+                                            <th t-attf-class="{{col.numeric ? 'text-end' : ''}}" t-out="col.label"/>
+                                        </t>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="r.rows" t-as="row" t-key="row_index">
+                                        <tr>
+                                            <t t-foreach="r.columns" t-as="col" t-key="col.key">
+                                                <td t-attf-class="{{col.numeric ? 'text-end' : ''}}" t-out="this.fmt(row[col_index], col)"/>
+                                            </t>
+                                        </tr>
+                                    </t>
+                                    <tr t-if="!r.rows.length"><td t-att-colspan="r.columns.length" class="text-center text-muted py-4">Tidak ada data.</td></tr>
+                                </tbody>
+                                <tfoot t-if="r.totals">
+                                    <tr class="fw-semibold">
+                                        <t t-foreach="r.columns" t-as="col" t-key="col.key">
+                                            <td t-attf-class="{{col.numeric ? 'text-end' : ''}}">
+                                                <t t-if="col_index === 0">Total</t>
+                                                <t t-elif="r.totals[col_index] !== null" t-out="this.fmt(r.totals[col_index], col)"/>
+                                            </td>
+                                        </t>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="small text-muted mt-2">
+                        <t t-out="r.rows.length"/> dari <t t-out="r.total_rows"/> baris<t t-if="r.truncated"> (dipotong; persempit filter)</t>.
+                        Data sesuai hak akses Anda.
+                    </div>
+                </t>
+            </div>
+        </div>
+    </t>
+</templates>

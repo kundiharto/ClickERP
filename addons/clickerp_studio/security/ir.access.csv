@@ -1,0 +1,6 @@
+id,name,model_id,group_id/id,operation,domain
+access_studio_report_own,Studio laporan milik sendiri,clickerp.studio.report,base.group_user,crud,"[('user_id', '=', user.id)]"
+access_studio_automation_own,Studio otomasi milik sendiri,clickerp.studio.automation,base.group_user,rd,"[('user_id', '=', user.id)]"
+access_studio_automation_admin,Studio otomasi semua (admin),clickerp.studio.automation,base.group_system,r,
+access_studio_run_own,Studio riwayat milik sendiri,clickerp.studio.run,base.group_user,r,"[('automation_id.user_id', '=', user.id)]"
+access_studio_run_admin,Studio riwayat semua (admin),clickerp.studio.run,base.group_system,r,

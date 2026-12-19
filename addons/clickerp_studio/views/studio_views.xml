@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Laporan -->
+    <record id="view_studio_report_list" model="ir.ui.view">
+        <field name="name">clickerp.studio.report.list</field>
+        <field name="model">clickerp.studio.report</field>
+        <field name="arch" type="xml">
+            <list create="0" open_form_view="0" action="action_open" type="object">
+                <field name="name"/>
+                <field name="model_name"/>
+                <field name="create_date" string="Dibuat"/>
+                <button name="action_open" type="object" string="Buka" class="btn btn-link"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_studio_report_form" model="ir.ui.view">
+        <field name="name">clickerp.studio.report.form</field>
+        <field name="model">clickerp.studio.report</field>
+        <field name="arch" type="xml">
+            <form create="0">
+                <header><button name="action_open" type="object" string="Buka laporan" class="btn-primary"/></header>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="model_name"/>
+                    </group>
+                    <group string="Definisi (dibuat oleh AI)"><field name="definition_text" nolabel="1" readonly="1"/></group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_studio_report" model="ir.actions.act_window">
+        <field name="name">Laporan</field>
+        <field name="res_model">clickerp.studio.report</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Belum ada laporan</p><p>Buka "Tanya AI" lalu minta, misalnya: “buat laporan penjualan per bulan tahun ini”.</p></field>
+    </record>
+
+    <!-- Otomasi -->
+    <record id="view_studio_automation_list" model="ir.ui.view">
+        <field name="name">clickerp.studio.automation.list</field>
+        <field name="model">clickerp.studio.automation</field>
+        <field name="arch" type="xml">
+            <list create="0" decoration-muted="state != 'active'" decoration-danger="state == 'failed'">
+                <field name="name"/>
+                <field name="user_id" optional="show"/>
+                <field name="state" widget="badge"/>
+                <field name="last_run"/>
+                <field name="fail_count" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_studio_automation_form" model="ir.ui.view">
+        <field name="name">clickerp.studio.automation.form</field>
+        <field name="model">clickerp.studio.automation</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0">
+                <header>
+                    <button name="action_run_now" type="object" string="Jalankan sekarang" invisible="state != 'active'"/>
+                    <button name="action_pause" type="object" string="Jeda" invisible="state != 'active'"/>
+                    <button name="action_resume" type="object" string="Aktifkan lagi" class="btn-primary" invisible="state == 'active'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <h2><field name="name"/></h2>
+                    <group><field name="summary"/><field name="user_id"/><field name="last_run"/></group>
+                    <notebook>
+                        <page string="Riwayat">
+                            <field name="run_ids">
+                                <list><field name="create_date" string="Waktu"/><field name="matched"/><field name="processed"/><field name="errors"/><field name="message"/></list>
+                            </field>
+                        </page>
+                        <page string="Definisi"><field name="definition_text" nolabel="1"/></page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_studio_automation" model="ir.actions.act_window">
+        <field name="name">Otomasi</field>
+        <field name="res_model">clickerp.studio.automation</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Belum ada otomasi</p><p>Minta AI, misalnya: “ingatkan saya tiap ada PO di atas 10 juta yang menunggu approval”. Anda yang memutuskan menyetujuinya.</p></field>
+    </record>
+
+    <menuitem id="menu_studio_root" name="Studio" sequence="85" web_icon="clickerp_studio,static/description/icon.png"/>
+    <menuitem id="menu_studio_reports" name="Laporan" parent="menu_studio_root" action="action_studio_report" sequence="10"/>
+    <menuitem id="menu_studio_automations" name="Otomasi" parent="menu_studio_root" action="action_studio_automation" sequence="20"/>
+</odoo>
