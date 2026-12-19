@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_neraca" model="ir.actions.client">
+        <field name="name">Neraca</field><field name="tag">clickerp_account_reports.viewer</field>
+        <field name="context" eval="{'report_id': ref('report_neraca')}"/>
+    </record>
+    <menuitem id="menu_report_neraca" name="Neraca" parent="account.account_reports_legal_statements_menu" action="action_report_neraca" sequence="1"/>
+    <record id="action_report_laba_rugi" model="ir.actions.client">
+        <field name="name">Laba Rugi</field><field name="tag">clickerp_account_reports.viewer</field>
+        <field name="context" eval="{'report_id': ref('report_laba_rugi')}"/>
+    </record>
+    <menuitem id="menu_report_laba_rugi" name="Laba Rugi" parent="account.account_reports_legal_statements_menu" action="action_report_laba_rugi" sequence="2"/>
+    <record id="action_report_trial_balance" model="ir.actions.client">
+        <field name="name">Neraca Saldo</field><field name="tag">clickerp_account_reports.viewer</field>
+        <field name="context" eval="{'report_id': ref('report_trial_balance')}"/>
+    </record>
+    <menuitem id="menu_report_trial_balance" name="Neraca Saldo" parent="account.account_reports_legal_statements_menu" action="action_report_trial_balance" sequence="3"/>
+    <record id="action_report_general_ledger" model="ir.actions.client">
+        <field name="name">Buku Besar</field><field name="tag">clickerp_account_reports.viewer</field>
+        <field name="context" eval="{'report_id': ref('report_general_ledger')}"/>
+    </record>
+    <menuitem id="menu_report_general_ledger" name="Buku Besar" parent="account.account_reports_legal_statements_menu" action="action_report_general_ledger" sequence="4"/>
+    <record id="action_report_partner_ledger" model="ir.actions.client">
+        <field name="name">Buku Besar Mitra</field><field name="tag">clickerp_account_reports.viewer</field>
+        <field name="context" eval="{'report_id': ref('report_partner_ledger')}"/>
+    </record>
+    <menuitem id="menu_report_partner_ledger" name="Buku Besar Mitra" parent="account.account_reports_partners_reports_menu" action="action_report_partner_ledger" sequence="1"/>
+    <record id="action_report_aged_receivable" model="ir.actions.client">
+        <field name="name">Umur Piutang</field><field name="tag">clickerp_account_reports.viewer</field>
+        <field name="context" eval="{'report_id': ref('report_aged_receivable')}"/>
+    </record>
+    <menuitem id="menu_report_aged_receivable" name="Umur Piutang" parent="account.account_reports_partners_reports_menu" action="action_report_aged_receivable" sequence="2"/>
+    <record id="action_report_aged_payable" model="ir.actions.client">
+        <field name="name">Umur Hutang</field><field name="tag">clickerp_account_reports.viewer</field>
+        <field name="context" eval="{'report_id': ref('report_aged_payable')}"/>
+    </record>
+    <menuitem id="menu_report_aged_payable" name="Umur Hutang" parent="account.account_reports_partners_reports_menu" action="action_report_aged_payable" sequence="3"/>
+    <record id="action_report_ringkasan" model="ir.actions.client">
+        <field name="name">Ringkasan Eksekutif</field><field name="tag">clickerp_account_reports.viewer</field>
+        <field name="context" eval="{'report_id': ref('report_ringkasan')}"/>
+    </record>
+    <menuitem id="menu_report_ringkasan" name="Ringkasan Eksekutif" parent="account.account_reports_management_menu" action="action_report_ringkasan" sequence="1"/>
+</odoo>

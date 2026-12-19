@@ -1,0 +1,18 @@
+.clickerp_acc_report { background: #f8fafc; height: 100%; overflow-y: auto; }
+.clickerp_acc_toolbar { background: #fff; border-bottom: 1px solid #e2e8f0; }
+.clickerp_acc_report .card { border-radius: 1rem; border-color: #e2e8f0; }
+.clickerp_acc_table { th { color: #475569; font-weight: 600; white-space: nowrap; } td { vertical-align: middle; } }
+.clickerp_row.clickerp_bold > td { font-weight: 600; background: #f8fafc; }
+.clickerp_num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.clickerp_neg { color: #be123c; }
+.clickerp_link { cursor: pointer; &:hover { text-decoration: underline; color: #4f46e5; } }
+.clickerp_caret { display: inline-block; width: 1.1rem; cursor: pointer; color: #64748b; user-select: none; }
+.clickerp_caret_pad { display: inline-block; width: 1.1rem; }
+.clickerp_loading { opacity: .55; }
+.clickerp_more td { font-size: .85rem; }
+@media print {
+    .o_main_navbar, .o_control_panel, .d-print-none { display: none !important; }
+    .clickerp_acc_report { background: #fff; overflow: visible; }
+    .clickerp_acc_body { padding: 0 !important; }
+}
+.clickerp_foldable { cursor: pointer; user-select: none; }

@@ -1,0 +1,529 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Dihasilkan dari spesifikasi ringkas; sunting dengan hati-hati. -->
+    <record id="report_neraca" model="account.report">
+        <field name="name">Neraca</field>
+        <field name="clickerp_key">neraca</field>
+        <field name="availability_condition">always</field>
+        <field name="filter_date_range" eval="False"/>
+        <field name="default_opening_date_filter">today</field>
+        <field name="filter_period_comparison" eval="True"/>
+        <field name="filter_show_draft" eval="True"/>
+    </record>
+    <record id="report_neraca_col" model="account.report.column">
+        <field name="name">Saldo</field><field name="expression_label">balance</field>
+        <field name="report_id" ref="report_neraca"/>
+    </record>
+    <record id="report_neraca_bs_a" model="account.report.line">
+        <field name="name">ASET</field><field name="code">BS_A</field><field name="sequence">1</field>
+        <field name="report_id" ref="report_neraca"/>
+    </record>
+    <record id="report_neraca_bs_a_balance" model="account.report.expression">
+        <field name="report_line_id" ref="report_neraca_bs_a"/><field name="label">balance</field><field name="engine">aggregation</field>
+        <field name="formula">sum_children</field>
+        <field name="date_scope">strict_range</field>
+    </record>
+    <record id="report_neraca_bs_ca" model="account.report.line">
+        <field name="name">Aset Lancar</field><field name="code">BS_CA</field><field name="sequence">2</field>
+        <field name="report_id" ref="report_neraca"/>
+        <field name="parent_id" ref="report_neraca_bs_a"/>
+    </record>
+    <record id="report_neraca_bs_ca_balance" model="account.report.expression">
+        <field name="report_line_id" ref="report_neraca_bs_ca"/><field name="label">balance</field><field name="engine">aggregation</field>
+        <field name="formula">sum_children</field>
+        <field name="date_scope">strict_range</field>
+    </record>
+    <record id="report_neraca_bs_cash" model="account.report.line">
+        <field name="name">Kas dan Bank</field><field name="code">BS_CASH</field><field name="sequence">3</field>
+        <field name="report_id" ref="report_neraca"/>
+        <field name="parent_id" ref="report_neraca_bs_ca"/>
+        <field name="groupby">account_id</field>
+    </record>
+    <record id="report_neraca_bs_cash_balance" model="account.report.expression">
+        <field name="report_line_id" ref="report_neraca_bs_cash"/><field name="label">balance</field><field name="engine">domain</field>
+        <field name="formula">[('account_id.account_type', 'in', ['asset_cash'])]</field>
+        <field name="subformula">sum</field>
+        <field name="date_scope">from_beginning</field>
+    </record>
+    <record id="report_neraca_bs_ar" model="account.report.line">
+        <field name="name">Piutang Usaha</field><field name="code">BS_AR</field><field name="sequence">4</field>
+        <field name="report_id" ref="report_neraca"/>
+        <field name="parent_id" ref="report_neraca_bs_ca"/>
+        <field name="groupby">account_id</field>
+    </record>
+    <record id="report_neraca_bs_ar_balance" model="account.report.expression">
+        <field name="report_line_id" ref="report_neraca_bs_ar"/><field name="label">balance</field><field name="engine">domain</field>
+        <field name="formula">[('account_id.account_type', 'in', ['asset_receivable'])]</field>
+        <field name="subformula">sum</field>
+        <field name="date_scope">from_beginning</field>
+    </record>
+    <record id="report_neraca_bs_oca" model="account.report.line">
+        <field name="name">Aset Lancar Lainnya</field><field name="code">BS_OCA</field><field name="sequence">5</field>
+        <field name="report_id" ref="report_neraca"/>
+        <field name="parent_id" ref="report_neraca_bs_ca"/>
+        <field name="groupby">account_id</field>
+    </record>
+    <record id="report_neraca_bs_oca_balance" model="account.report.expression">
+        <field name="report_line_id" ref="report_neraca_bs_oca"/><field name="label">balance</field><field name="engine">domain</field>
+        <field name="formula">[('account_id.account_type', 'in', ['asset_current'])]</field>
+        <field name="subformula">sum</field>
+        <field name="date_scope">from_beginning</field>
+    </record>
+    <record id="report_neraca_bs_pre" model="account.report.line">
+        <field name="name">Biaya Dibayar di Muka</field><field name="code">BS_PRE</field><field name="sequence">6</field>
+        <field name="report_id" ref="report_neraca"/>
+        <field name="parent_id" ref="report_neraca_bs_ca"/>
+        <field name="groupby">account_id</field>
+    </record>
+    <record id="report_neraca_bs_pre_balance" model="account.report.expression">
+        <field name="report_line_id" ref="report_neraca_bs_pre"/><field name="label">balance</field><field name="engine">domain</field>
+        <field name="formula">[('account_id.account_type', 'in', ['asset_prepayments'])]</field>
+        <field name="subformula">sum</field>
+        <field name="date_scope">from_beginning</field>
+    </record>
+    <record id="report_neraca_bs_nca" model="account.report.line">
+        <field name="name">Aset Tidak Lancar</field><field name="code">BS_NCA</field><field name="sequence">7</field>
+        <field name="report_id" ref="report_neraca"/>
+        <field name="parent_id" ref="report_neraca_bs_a"/>
+    </record>
+    <record id="report_neraca_bs_nca_balance" model="account.report.expression">
+        <field name="report_line_id" ref="report_neraca_bs_nca"/><field name="label">balance</field><field name="engine">aggregation</field>
+        <field name="formula">sum_children</field>
+        <field name="date_scope">strict_range</field>
+    </record>
+    <record id="report_neraca_bs_fix" model="account.report.line">
+        <field name="name">Aset Tetap</field><field name="code">BS_FIX</field><field name="sequence">8</field>
+        <field name="report_id" ref="report_neraca"/>
+        <field name="parent_id" ref="report_neraca_bs_nca"/>
+        <field name="groupby">account_id</field>
+    </record>
+    <record id="report_neraca_bs_fix_balance" model="account.report.expression">
+        <field name="report_line_id" ref="report_neraca_bs_fix"/><field name="label">balance</field><field name="engine">domain</field>
+        <field name="formula">[('account_id.account_type', 'in', ['asset_fixed'])]</field>
+        <field name="subformula">sum</field>
+        <field name="date_scope">from_beginning</field>
+    </record>
+    <record id="report_neraca_bs_onc" model="account.report.line">
+        <field name="name">Aset Tidak Lancar Lainnya</field><field name="code">BS_ONC</field><field name="sequence">9</field>
+        <field name="report_id" ref="report_neraca"/>
+        <field name="parent_id" ref="report_neraca_bs_nca"/>
+        <field name="groupby">account_id</field>
+    </record>
+    <record id="report_neraca_bs_onc_balance" model="account.report.expression">
+        <field name="report_line_id" ref="report_neraca_bs_onc"/><field name="label">balance</field><field name="engine">domain</field>
+        <field name="formula">[('account_id.account_type', 'in', ['asset_non_current'])]</field>
+        <field name="subformula">sum</field>
+        <field name="date_scope">from_beginning</field>
+    </record>
+    <record id="report_neraca_bs_l" model="account.report.line">
+        <field name="name">KEWAJIBAN</field><field name="code">BS_L</field><field name="sequence">10</field>
+        <field name="report_id" ref="report_neraca"/>
+    </record>
+    <record id="report_neraca_bs_l_balance" model="account.report.expression">
+        <field name="report_line_id" ref="report_neraca_bs_l"/><field name="label">balance</field><field name="engine">aggregation</field>
+        <field name="formula">sum_children</field>
+        <field name="date_scope">strict_range</field>
+    </record>
+    <record id="report_neraca_bs_cl" model="account.report.line">
+        <field name="name">Kewajiban Lancar</field><field name="code">BS_CL</field><field name="sequence">11</field>
+        <field name="report_id" ref="report_neraca"/>
+        <field name="parent_id" ref="report_neraca_bs_l"/>
+    </record>
+    <record id="report_neraca_bs_cl_balance" model="account.report.expression">
+        <field name="report_line_id" ref="report_neraca_bs_cl"/><field name="label">balance</field><field name="engine">aggregation</field>
+        <field name="formula">sum_children</field>
+        <field name="date_scope">strict_range</field>
+    </record>
+    <record id="report_neraca_bs_ap" model="account.report.line">
+        <field name="name">Utang Usaha</field><field name="code">BS_AP</field><field name="sequence">12</field>
+        <field name="report_id" ref="report_neraca"/>
+        <field name="parent_id" ref="report_neraca_bs_cl"/>
+        <field name="groupby">account_id</field>
+    </record>
+    <record id="report_neraca_bs_ap_balance" model="account.report.expression">
+        <field name="report_line_id" ref="report_neraca_bs_ap"/><field name="label">balance</field><field name="engine">domain</field>
+        <field name="formula">[('account_id.account_type', 'in', ['liability_payable'])]</field>
+        <field name="subformula">-sum</field>
+        <field name="date_scope">from_beginning</field>
+    </record>
+    <record id="report_neraca_bs_cc" model="account.report.line">
+        <field name="name">Kartu Kredit</field><field name="code">BS_CC</field><field name="sequence">13</field>
+        <field name="report_id" ref="report_neraca"/>
+        <field name="parent_id" ref="report_neraca_bs_cl"/>
+        <field name="groupby">account_id</field>
+    </record>
+    <record id="report_neraca_bs_cc_balance" model="account.report.expression">
+        <field name="report_line_id" ref="report_neraca_bs_cc"/><field name="label">balance</field><field name="engine">domain</field>
+        <field name="formula">[('account_id.account_type', 'in', ['liability_credit_card'])]</field>
+        <field name="subformula">-sum</field>
+        <field name="date_scope">from_beginning</field>
+    </record>
+    <record id="report_neraca_bs_ocl" model="account.report.line">
+        <field name="name">Kewajiban Lancar Lainnya</field><field name="code">BS_OCL</field><field name="sequence">14</field>
+        <field name="report_id" ref="report_neraca"/>
+        <field name="parent_id" ref="report_neraca_bs_cl"/>
+        <field name="groupby">account_id</field>
+    </record>
+    <record id="report_neraca_bs_ocl_balance" model="account.report.expression">
+        <field name="report_line_id" ref="report_neraca_bs_ocl"/><field name="label">balance</field><field name="engine">domain</field>
+        <field name="formula">[('account_id.account_type', 'in', ['liability_current'])]</field>
+        <field name="subformula">-sum</field>
+        <field name="date_scope">from_beginning</field>
+    </record>
+    <record id="report_neraca_bs_ncl" model="account.report.line">
+        <field name="name">Kewajiban Tidak Lancar</field><field name="code">BS_NCL</field><field name="sequence">15</field>
+        <field name="report_id" ref="report_neraca"/>
+        <field name="parent_id" ref="report_neraca_bs_l"/>
+        <field name="groupby">account_id</field>
+    </record>
+    <record id="report_neraca_bs_ncl_balance" model="account.report.expression">
+        <field name="report_line_id" ref="report_neraca_bs_ncl"/><field name="label">balance</field><field name="engine">domain</field>
+        <field name="formula">[('account_id.account_type', 'in', ['liability_non_current'])]</field>
+        <field name="subformula">-sum</field>
+        <field name="date_scope">from_beginning</field>
+    </record>
+    <record id="report_neraca_bs_e" model="account.report.line">
+        <field name="name">EKUITAS</field><field name="code">BS_E</field><field name="sequence">16</field>
+        <field name="report_id" ref="report_neraca"/>
+    </record>
+    <record id="report_neraca_bs_e_balance" model="account.report.expression">
+        <field name="report_line_id" ref="report_neraca_bs_e"/><field name="label">balance</field><field name="engine">aggregation</field>
+        <field name="formula">sum_children</field>
+        <field name="date_scope">strict_range</field>
+    </record>
+    <record id="report_neraca_bs_cap" model="account.report.line">
+        <field name="name">Modal dan Ekuitas</field><field name="code">BS_CAP</field><field name="sequence">17</field>
+        <field name="report_id" ref="report_neraca"/>
+        <field name="parent_id" ref="report_neraca_bs_e"/>
+        <field name="groupby">account_id</field>
+    </record>
+    <record id="report_neraca_bs_cap_balance" model="account.report.expression">
+        <field name="report_line_id" ref="report_neraca_bs_cap"/><field name="label">balance</field><field name="engine">domain</field>
+        <field name="formula">[('account_id.account_type', 'in', ['equity'])]</field>
+        <field name="subformula">-sum</field>
+        <field name="date_scope">from_beginning</field>
+    </record>
+    <record id="report_neraca_bs_re" model="account.report.line">
+        <field name="name">Laba Ditahan (akun)</field><field name="code">BS_RE</field><field name="sequence">18</field>
+        <field name="report_id" ref="report_neraca"/>
+        <field name="parent_id" ref="report_neraca_bs_e"/>
+        <field name="groupby">account_id</field>
+    </record>
+    <record id="report_neraca_bs_re_balance" model="account.report.expression">
+        <field name="report_line_id" ref="report_neraca_bs_re"/><field name="label">balance</field><field name="engine">domain</field>
+        <field name="formula">[('account_id.account_type', 'in', ['equity_retained', 'equity_unaffected'])]</field>
+        <field name="subformula">-sum</field>
+        <field name="date_scope">from_beginning</field>
+    </record>
+    <record id="report_neraca_bs_cye" model="account.report.line">
+        <field name="name">Laba Tahun Berjalan</field><field name="code">BS_CYE</field><field name="sequence">19</field>
+        <field name="report_id" ref="report_neraca"/>
+        <field name="parent_id" ref="report_neraca_bs_e"/>
+    </record>
+    <record id="report_neraca_bs_cye_balance" model="account.report.expression">
+        <field name="report_line_id" ref="report_neraca_bs_cye"/><field name="label">balance</field><field name="engine">domain</field>
+        <field name="formula">[('account_id.account_type', 'in', ['income', 'income_other', 'expense', 'expense_other', 'expense_depreciation', 'expense_direct_cost'])]</field>
+        <field name="subformula">-sum</field>
+        <field name="date_scope">from_fiscalyear</field>
+    </record>
+    <record id="report_neraca_bs_pye" model="account.report.line">
+        <field name="name">Laba Tahun-Tahun Sebelumnya</field><field name="code">BS_PYE</field><field name="sequence">20</field>
+        <field name="report_id" ref="report_neraca"/>
+        <field name="parent_id" ref="report_neraca_bs_e"/>
+    </record>
+    <record id="report_neraca_bs_pye_balance" model="account.report.expression">
+        <field name="report_line_id" ref="report_neraca_bs_pye"/><field name="label">balance</field><field name="engine">domain</field>
+        <field name="formula">[('account_id.account_type', 'in', ['income', 'income_other', 'expense', 'expense_other', 'expense_depreciation', 'expense_direct_cost'])]</field>
+        <field name="subformula">-sum</field>
+        <field name="date_scope">to_beginning_of_fiscalyear</field>
+    </record>
+    <record id="report_neraca_bs_le" model="account.report.line">
+        <field name="name">TOTAL KEWAJIBAN DAN EKUITAS</field><field name="code">BS_LE</field><field name="sequence">21</field>
+        <field name="report_id" ref="report_neraca"/>
+    </record>
+    <record id="report_neraca_bs_le_balance" model="account.report.expression">
+        <field name="report_line_id" ref="report_neraca_bs_le"/><field name="label">balance</field><field name="engine">aggregation</field>
+        <field name="formula">BS_L.balance + BS_E.balance</field>
+        <field name="date_scope">strict_range</field>
+    </record>
+    <record id="report_laba_rugi" model="account.report">
+        <field name="name">Laba Rugi</field>
+        <field name="clickerp_key">laba_rugi</field>
+        <field name="availability_condition">always</field>
+        <field name="filter_date_range" eval="True"/>
+        <field name="default_opening_date_filter">this_year</field>
+        <field name="filter_period_comparison" eval="True"/>
+        <field name="filter_show_draft" eval="True"/>
+    </record>
+    <record id="report_laba_rugi_col" model="account.report.column">
+        <field name="name">Saldo</field><field name="expression_label">balance</field>
+        <field name="report_id" ref="report_laba_rugi"/>
+    </record>
+    <record id="report_laba_rugi_pl_inc" model="account.report.line">
+        <field name="name">Pendapatan</field><field name="code">PL_INC</field><field name="sequence">1</field>
+        <field name="report_id" ref="report_laba_rugi"/>
+    </record>
+    <record id="report_laba_rugi_pl_inc_balance" model="account.report.expression">
+        <field name="report_line_id" ref="report_laba_rugi_pl_inc"/><field name="label">balance</field><field name="engine">aggregation</field>
+        <field name="formula">sum_children</field>
+        <field name="date_scope">strict_range</field>
+    </record>
+    <record id="report_laba_rugi_pl_rev" model="account.report.line">
+        <field name="name">Pendapatan Usaha</field><field name="code">PL_REV</field><field name="sequence">2</field>
+        <field name="report_id" ref="report_laba_rugi"/>
+        <field name="parent_id" ref="report_laba_rugi_pl_inc"/>
+        <field name="groupby">account_id</field>
+    </record>
+    <record id="report_laba_rugi_pl_rev_balance" model="account.report.expression">
+        <field name="report_line_id" ref="report_laba_rugi_pl_rev"/><field name="label">balance</field><field name="engine">domain</field>
+        <field name="formula">[('account_id.account_type', 'in', ['income'])]</field>
+        <field name="subformula">-sum</field>
+        <field name="date_scope">strict_range</field>
+    </record>
+    <record id="report_laba_rugi_pl_cogs" model="account.report.line">
+        <field name="name">Beban Pokok Pendapatan</field><field name="code">PL_COGS</field><field name="sequence">3</field>
+        <field name="report_id" ref="report_laba_rugi"/>
+        <field name="groupby">account_id</field>
+    </record>
+    <record id="report_laba_rugi_pl_cogs_balance" model="account.report.expression">
+        <field name="report_line_id" ref="report_laba_rugi_pl_cogs"/><field name="label">balance</field><field name="engine">domain</field>
+        <field name="formula">[('account_id.account_type', 'in', ['expense_direct_cost'])]</field>
+        <field name="subformula">sum</field>
+        <field name="date_scope">strict_range</field>
+    </record>
+    <record id="report_laba_rugi_pl_gp" model="account.report.line">
+        <field name="name">LABA KOTOR</field><field name="code">PL_GP</field><field name="sequence">4</field>
+        <field name="report_id" ref="report_laba_rugi"/>
+    </record>
+    <record id="report_laba_rugi_pl_gp_balance" model="account.report.expression">
+        <field name="report_line_id" ref="report_laba_rugi_pl_gp"/><field name="label">balance</field><field name="engine">aggregation</field>
+        <field name="formula">PL_INC.balance - PL_COGS.balance</field>
+        <field name="date_scope">strict_range</field>
+    </record>
+    <record id="report_laba_rugi_pl_opex" model="account.report.line">
+        <field name="name">Beban Operasional</field><field name="code">PL_OPEX</field><field name="sequence">5</field>
+        <field name="report_id" ref="report_laba_rugi"/>
+    </record>
+    <record id="report_laba_rugi_pl_opex_balance" model="account.report.expression">
+        <field name="report_line_id" ref="report_laba_rugi_pl_opex"/><field name="label">balance</field><field name="engine">aggregation</field>
+        <field name="formula">sum_children</field>
+        <field name="date_scope">strict_range</field>
+    </record>
+    <record id="report_laba_rugi_pl_exp" model="account.report.line">
+        <field name="name">Beban Usaha</field><field name="code">PL_EXP</field><field name="sequence">6</field>
+        <field name="report_id" ref="report_laba_rugi"/>
+        <field name="parent_id" ref="report_laba_rugi_pl_opex"/>
+        <field name="groupby">account_id</field>
+    </record>
+    <record id="report_laba_rugi_pl_exp_balance" model="account.report.expression">
+        <field name="report_line_id" ref="report_laba_rugi_pl_exp"/><field name="label">balance</field><field name="engine">domain</field>
+        <field name="formula">[('account_id.account_type', 'in', ['expense'])]</field>
+        <field name="subformula">sum</field>
+        <field name="date_scope">strict_range</field>
+    </record>
+    <record id="report_laba_rugi_pl_dep" model="account.report.line">
+        <field name="name">Penyusutan</field><field name="code">PL_DEP</field><field name="sequence">7</field>
+        <field name="report_id" ref="report_laba_rugi"/>
+        <field name="parent_id" ref="report_laba_rugi_pl_opex"/>
+        <field name="groupby">account_id</field>
+    </record>
+    <record id="report_laba_rugi_pl_dep_balance" model="account.report.expression">
+        <field name="report_line_id" ref="report_laba_rugi_pl_dep"/><field name="label">balance</field><field name="engine">domain</field>
+        <field name="formula">[('account_id.account_type', 'in', ['expense_depreciation'])]</field>
+        <field name="subformula">sum</field>
+        <field name="date_scope">strict_range</field>
+    </record>
+    <record id="report_laba_rugi_pl_op" model="account.report.line">
+        <field name="name">LABA OPERASI</field><field name="code">PL_OP</field><field name="sequence">8</field>
+        <field name="report_id" ref="report_laba_rugi"/>
+    </record>
+    <record id="report_laba_rugi_pl_op_balance" model="account.report.expression">
+        <field name="report_line_id" ref="report_laba_rugi_pl_op"/><field name="label">balance</field><field name="engine">aggregation</field>
+        <field name="formula">PL_GP.balance - PL_OPEX.balance</field>
+        <field name="date_scope">strict_range</field>
+    </record>
+    <record id="report_laba_rugi_pl_oi" model="account.report.line">
+        <field name="name">Pendapatan Lain</field><field name="code">PL_OI</field><field name="sequence">9</field>
+        <field name="report_id" ref="report_laba_rugi"/>
+        <field name="groupby">account_id</field>
+    </record>
+    <record id="report_laba_rugi_pl_oi_balance" model="account.report.expression">
+        <field name="report_line_id" ref="report_laba_rugi_pl_oi"/><field name="label">balance</field><field name="engine">domain</field>
+        <field name="formula">[('account_id.account_type', 'in', ['income_other'])]</field>
+        <field name="subformula">-sum</field>
+        <field name="date_scope">strict_range</field>
+    </record>
+    <record id="report_laba_rugi_pl_oe" model="account.report.line">
+        <field name="name">Beban Lain</field><field name="code">PL_OE</field><field name="sequence">10</field>
+        <field name="report_id" ref="report_laba_rugi"/>
+        <field name="groupby">account_id</field>
+    </record>
+    <record id="report_laba_rugi_pl_oe_balance" model="account.report.expression">
+        <field name="report_line_id" ref="report_laba_rugi_pl_oe"/><field name="label">balance</field><field name="engine">domain</field>
+        <field name="formula">[('account_id.account_type', 'in', ['expense_other'])]</field>
+        <field name="subformula">sum</field>
+        <field name="date_scope">strict_range</field>
+    </record>
+    <record id="report_laba_rugi_pl_np" model="account.report.line">
+        <field name="name">LABA BERSIH</field><field name="code">PL_NP</field><field name="sequence">11</field>
+        <field name="report_id" ref="report_laba_rugi"/>
+    </record>
+    <record id="report_laba_rugi_pl_np_balance" model="account.report.expression">
+        <field name="report_line_id" ref="report_laba_rugi_pl_np"/><field name="label">balance</field><field name="engine">aggregation</field>
+        <field name="formula">PL_OP.balance + PL_OI.balance - PL_OE.balance</field>
+        <field name="date_scope">strict_range</field>
+    </record>
+    <record id="report_ringkasan" model="account.report">
+        <field name="name">Ringkasan Eksekutif</field>
+        <field name="clickerp_key">ringkasan_eksekutif</field>
+        <field name="availability_condition">always</field>
+        <field name="filter_date_range" eval="True"/>
+        <field name="default_opening_date_filter">this_month</field>
+        <field name="filter_period_comparison" eval="True"/>
+        <field name="filter_show_draft" eval="False"/>
+    </record>
+    <record id="report_ringkasan_col" model="account.report.column">
+        <field name="name">Saldo</field><field name="expression_label">balance</field>
+        <field name="report_id" ref="report_ringkasan"/>
+    </record>
+    <record id="report_ringkasan_es_cash" model="account.report.line">
+        <field name="name">Kas dan bank</field><field name="code">ES_CASH</field><field name="sequence">1</field>
+        <field name="report_id" ref="report_ringkasan"/>
+    </record>
+    <record id="report_ringkasan_es_cash_balance" model="account.report.expression">
+        <field name="report_line_id" ref="report_ringkasan_es_cash"/><field name="label">balance</field><field name="engine">domain</field>
+        <field name="formula">[('account_id.account_type', 'in', ['asset_cash'])]</field>
+        <field name="subformula">sum</field>
+        <field name="date_scope">from_beginning</field>
+    </record>
+    <record id="report_ringkasan_es_ar" model="account.report.line">
+        <field name="name">Piutang usaha</field><field name="code">ES_AR</field><field name="sequence">2</field>
+        <field name="report_id" ref="report_ringkasan"/>
+    </record>
+    <record id="report_ringkasan_es_ar_balance" model="account.report.expression">
+        <field name="report_line_id" ref="report_ringkasan_es_ar"/><field name="label">balance</field><field name="engine">domain</field>
+        <field name="formula">[('account_id.account_type', 'in', ['asset_receivable'])]</field>
+        <field name="subformula">sum</field>
+        <field name="date_scope">from_beginning</field>
+    </record>
+    <record id="report_ringkasan_es_ap" model="account.report.line">
+        <field name="name">Utang usaha</field><field name="code">ES_AP</field><field name="sequence">3</field>
+        <field name="report_id" ref="report_ringkasan"/>
+    </record>
+    <record id="report_ringkasan_es_ap_balance" model="account.report.expression">
+        <field name="report_line_id" ref="report_ringkasan_es_ap"/><field name="label">balance</field><field name="engine">domain</field>
+        <field name="formula">[('account_id.account_type', 'in', ['liability_payable'])]</field>
+        <field name="subformula">-sum</field>
+        <field name="date_scope">from_beginning</field>
+    </record>
+    <record id="report_ringkasan_es_rev" model="account.report.line">
+        <field name="name">Pendapatan periode</field><field name="code">ES_REV</field><field name="sequence">4</field>
+        <field name="report_id" ref="report_ringkasan"/>
+    </record>
+    <record id="report_ringkasan_es_rev_balance" model="account.report.expression">
+        <field name="report_line_id" ref="report_ringkasan_es_rev"/><field name="label">balance</field><field name="engine">domain</field>
+        <field name="formula">[('account_id.account_type', 'in', ['income', 'income_other'])]</field>
+        <field name="subformula">-sum</field>
+        <field name="date_scope">strict_range</field>
+    </record>
+    <record id="report_ringkasan_es_np" model="account.report.line">
+        <field name="name">Laba bersih periode</field><field name="code">ES_NP</field><field name="sequence">5</field>
+        <field name="report_id" ref="report_ringkasan"/>
+    </record>
+    <record id="report_ringkasan_es_np_balance" model="account.report.expression">
+        <field name="report_line_id" ref="report_ringkasan_es_np"/><field name="label">balance</field><field name="engine">domain</field>
+        <field name="formula">[('account_id.account_type', 'in', ['income', 'income_other', 'expense', 'expense_other', 'expense_depreciation', 'expense_direct_cost'])]</field>
+        <field name="subformula">-sum</field>
+        <field name="date_scope">strict_range</field>
+    </record>
+    <record id="report_ringkasan_es_margin" model="account.report.line">
+        <field name="name">Margin laba bersih</field><field name="code">ES_MARGIN</field><field name="sequence">6</field>
+        <field name="report_id" ref="report_ringkasan"/>
+    </record>
+    <record id="report_ringkasan_es_margin_balance" model="account.report.expression">
+        <field name="report_line_id" ref="report_ringkasan_es_margin"/><field name="label">balance</field><field name="engine">aggregation</field>
+        <field name="formula">ES_NP.balance / ES_REV.balance * 100</field>
+        <field name="date_scope">strict_range</field>
+        <field name="figure_type">percentage</field>
+    </record>
+    <record id="report_ringkasan_es_ca" model="account.report.line">
+        <field name="name">Aset lancar</field><field name="code">ES_CA</field><field name="sequence">7</field>
+        <field name="report_id" ref="report_ringkasan"/>
+    </record>
+    <record id="report_ringkasan_es_ca_balance" model="account.report.expression">
+        <field name="report_line_id" ref="report_ringkasan_es_ca"/><field name="label">balance</field><field name="engine">domain</field>
+        <field name="formula">[('account_id.account_type', 'in', ['asset_cash', 'asset_receivable', 'asset_current', 'asset_prepayments'])]</field>
+        <field name="subformula">sum</field>
+        <field name="date_scope">from_beginning</field>
+    </record>
+    <record id="report_ringkasan_es_cl" model="account.report.line">
+        <field name="name">Kewajiban lancar</field><field name="code">ES_CL</field><field name="sequence">8</field>
+        <field name="report_id" ref="report_ringkasan"/>
+    </record>
+    <record id="report_ringkasan_es_cl_balance" model="account.report.expression">
+        <field name="report_line_id" ref="report_ringkasan_es_cl"/><field name="label">balance</field><field name="engine">domain</field>
+        <field name="formula">[('account_id.account_type', 'in', ['liability_payable', 'liability_credit_card', 'liability_current'])]</field>
+        <field name="subformula">-sum</field>
+        <field name="date_scope">from_beginning</field>
+    </record>
+    <record id="report_ringkasan_es_cr" model="account.report.line">
+        <field name="name">Rasio lancar (aset lancar / kewajiban lancar)</field><field name="code">ES_CR</field><field name="sequence">9</field>
+        <field name="report_id" ref="report_ringkasan"/>
+    </record>
+    <record id="report_ringkasan_es_cr_balance" model="account.report.expression">
+        <field name="report_line_id" ref="report_ringkasan_es_cr"/><field name="label">balance</field><field name="engine">aggregation</field>
+        <field name="formula">ES_CA.balance / ES_CL.balance</field>
+        <field name="date_scope">strict_range</field>
+        <field name="figure_type">float</field>
+    </record>
+    <record id="report_trial_balance" model="account.report">
+        <field name="name">Neraca Saldo</field>
+        <field name="clickerp_key">neraca_saldo</field>
+        <field name="clickerp_handler">trial_balance</field>
+        <field name="availability_condition">always</field>
+        <field name="filter_date_range" eval="True"/>
+        <field name="default_opening_date_filter">this_year</field>
+        <field name="filter_period_comparison" eval="False"/>
+        <field name="filter_show_draft" eval="True"/>
+    </record>
+    <record id="report_general_ledger" model="account.report">
+        <field name="name">Buku Besar</field>
+        <field name="clickerp_key">buku_besar</field>
+        <field name="clickerp_handler">general_ledger</field>
+        <field name="availability_condition">always</field>
+        <field name="filter_date_range" eval="True"/>
+        <field name="default_opening_date_filter">this_month</field>
+        <field name="filter_period_comparison" eval="False"/>
+        <field name="filter_show_draft" eval="True"/>
+    </record>
+    <record id="report_partner_ledger" model="account.report">
+        <field name="name">Buku Besar Mitra</field>
+        <field name="clickerp_key">buku_besar_mitra</field>
+        <field name="clickerp_handler">partner_ledger</field>
+        <field name="availability_condition">always</field>
+        <field name="filter_date_range" eval="True"/>
+        <field name="default_opening_date_filter">this_month</field>
+        <field name="filter_period_comparison" eval="False"/>
+        <field name="filter_show_draft" eval="True"/>
+    </record>
+    <record id="report_aged_receivable" model="account.report">
+        <field name="name">Umur Piutang</field>
+        <field name="clickerp_key">umur_piutang</field>
+        <field name="clickerp_handler">aged_receivable</field>
+        <field name="availability_condition">always</field>
+        <field name="filter_date_range" eval="False"/>
+        <field name="default_opening_date_filter">today</field>
+        <field name="filter_period_comparison" eval="False"/>
+        <field name="filter_show_draft" eval="False"/>
+    </record>
+    <record id="report_aged_payable" model="account.report">
+        <field name="name">Umur Hutang</field>
+        <field name="clickerp_key">umur_hutang</field>
+        <field name="clickerp_handler">aged_payable</field>
+        <field name="availability_condition">always</field>
+        <field name="filter_date_range" eval="False"/>
+        <field name="default_opening_date_filter">today</field>
+        <field name="filter_period_comparison" eval="False"/>
+        <field name="filter_show_draft" eval="False"/>
+    </record>
+</odoo>

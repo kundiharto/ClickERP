@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="clickerp_account_reports.Viewer">
+        <div class="clickerp_acc_report o_action">
+            <div class="clickerp_acc_toolbar d-print-none">
+                <div class="d-flex align-items-center gap-2 flex-wrap px-4 py-3">
+                    <h4 class="mb-0 me-auto" t-out="this.state.data?.report.name or 'Laporan'"/>
+                    <button class="btn btn-sm btn-outline-secondary" t-att-disabled="!this.state.data" t-on-click="this.unfoldAll">
+                        <t t-out="this.state.opts.unfold_all ? 'Ciutkan semua' : 'Buka semua'"/>
+                    </button>
+                    <button class="btn btn-sm btn-outline-secondary" t-att-disabled="!this.state.data" t-on-click="this.print">Cetak</button>
+                    <button class="btn btn-sm btn-outline-secondary" t-att-disabled="!this.state.data" t-on-click="this.exportXlsx">Ekspor XLSX</button>
+                    <button class="btn btn-sm btn-primary" t-att-disabled="!this.state.data" t-on-click="this.askAi">Analisis dengan AI</button>
+                </div>
+                <div t-if="this.state.data" class="d-flex align-items-end gap-3 flex-wrap px-4 pb-3">
+                    <div>
+                        <label class="small text-muted d-block">Periode cepat</label>
+                        <select class="form-select form-select-sm" t-on-change="this.applyPreset">
+                            <option value="">Pilih…</option>
+                            <t t-foreach="this.state.data.presets" t-as="p" t-key="p.key"><option t-att-value="p.key" t-out="p.label"/></t>
+                        </select>
+                    </div>
+                    <div t-if="this.state.data.options.mode === 'range'">
+                        <label class="small text-muted d-block">Dari</label>
+                        <input type="date" class="form-control form-control-sm" t-att-value="this.state.opts.date_from" t-on-change="(ev) => this.onDate('date_from', ev)"/>
+                    </div>
+                    <div>
+                        <label class="small text-muted d-block"><t t-out="this.state.data.options.mode === 'range' ? 'Sampai' : 'Per tanggal'"/></label>
+                        <input type="date" class="form-control form-control-sm" t-att-value="this.state.opts.date_to" t-on-change="(ev) => this.onDate('date_to', ev)"/>
+                    </div>
+                    <button class="btn btn-sm btn-outline-primary" t-on-click="this.apply">Terapkan</button>
+                    <div t-if="this.state.data.options.can_compare">
+                        <label class="small text-muted d-block">Bandingkan</label>
+                        <div class="d-flex gap-1">
+                            <select class="form-select form-select-sm" t-on-change="this.setComparisonNumber">
+                                <t t-foreach="[0, 1, 2, 3]" t-as="n" t-key="n">
+                                    <option t-att-value="n" t-att-selected="this.state.opts.comparison.number === n" t-out="n ? n + ' periode' : 'Tidak'"/>
+                                </t>
+                            </select>
+                            <select t-if="this.state.opts.comparison.number" class="form-select form-select-sm" t-on-change="this.setComparisonType">
+                                <option value="previous_period" t-att-selected="this.state.opts.comparison.type === 'previous_period'">Periode sebelumnya</option>
+                                <option value="previous_year" t-att-selected="this.state.opts.comparison.type === 'previous_year'">Tahun lalu</option>
+                            </select>
+                        </div>
+                    </div>
+                    <label t-if="this.state.data.report.can_draft" class="form-check small mb-1">
+                        <input type="checkbox" class="form-check-input" t-att-checked="this.state.opts.include_draft" t-on-change="this.toggleDraft"/>
+                        <span class="form-check-label">Sertakan draf</span>
+                    </label>
+                </div>
+            </div>
+            <div class="clickerp_acc_body px-4 py-3">
+                <div t-if="this.state.error" class="alert alert-danger" t-out="this.state.error"/>
+                <div t-if="this.state.loading and !this.state.data" class="text-muted">Memuat…</div>
+                <t t-if="this.state.data">
+                    <div class="clickerp_acc_title d-none d-print-block mb-2">
+                        <h4 t-out="this.state.data.report.name"/>
+                        <div class="text-muted" t-out="this.state.data.options.date_from ? this.state.data.options.date_from + ' s/d ' + this.state.data.options.date_to : 'Per ' + this.state.data.options.date_to"/>
+                    </div>
+                    <div class="card" t-att-class="{'clickerp_loading': this.state.loading}">
+                        <div class="table-responsive">
+                            <table class="table table-sm mb-0 clickerp_acc_table">
+                                <thead>
+                                    <tr>
+                                        <th/>
+                                        <t t-foreach="this.state.data.columns" t-as="col" t-key="col_index">
+                                            <th class="text-end">
+                                                <div t-out="col.label"/>
+                                                <div class="small fw-normal text-muted" t-if="this.headerSub(col)" t-out="this.headerSub(col)"/>
+                                            </th>
+                                        </t>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="this.visibleLines" t-as="line" t-key="line.id">
+                                        <tr t-attf-class="clickerp_row {{line.bold ? 'clickerp_bold' : ''}} {{line.kind === 'load_more' ? 'clickerp_more' : ''}}">
+                                            <td t-attf-style="padding-left: {{0.75 + line.level * 1.4}}rem" t-attf-class="{{line.foldable ? 'clickerp_foldable' : ''}}" t-on-click="() => this.toggle(line)">
+                                                <button t-if="line.kind === 'load_more'" class="btn btn-link btn-sm p-0" t-att-disabled="this.state.busy[line.id]" t-on-click="() => this.loadMore(line)" t-out="line.name"/>
+                                                <t t-else="">
+                                                    <span t-if="line.foldable" class="clickerp_caret">
+                                                        <t t-if="this.state.busy[line.id]">…</t>
+                                                        <t t-else="" t-out="this.isCollapsed(line) ? '▸' : '▾'"/>
+                                                    </span>
+                                                    <span t-else="" class="clickerp_caret_pad"/>
+                                                    <span t-out="line.name"/>
+                                                </t>
+                                            </td>
+                                            <t t-foreach="line.columns" t-as="cell" t-key="cell_index">
+                                                <td t-attf-class="text-end clickerp_num {{this.cellClass(cell)}}" t-on-click="() => this.drill(cell)" t-out="cell.text"/>
+                                            </t>
+                                        </tr>
+                                    </t>
+                                    <tr t-if="!this.state.data.lines.length"><td t-att-colspan="this.state.data.columns.length + 1" class="text-center text-muted py-4">Tidak ada data pada periode ini.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="small text-muted mt-2 d-print-none">
+                        Mata uang: <t t-out="this.state.data.currency"/>. Data sesuai hak akses Anda<t t-if="!this.state.opts.include_draft">, hanya entri terposting</t>. Klik angka untuk melihat jurnalnya.
+                    </div>
+                </t>
+            </div>
+        </div>
+    </t>
+</templates>
