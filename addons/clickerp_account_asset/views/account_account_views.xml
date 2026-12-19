@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_account_form_asset" model="ir.ui.view">
+        <field name="name">account.account.form.asset</field>
+        <field name="model">account.account</field>
+        <field name="inherit_id" ref="account.view_account_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="Aset Tetap" invisible="account_type not in ('asset_fixed', 'asset_non_current')">
+                    <field name="create_asset"/>
+                    <field name="asset_model_id" invisible="create_asset == 'no'"/>
+                    <field name="multiple_assets_per_line" invisible="create_asset == 'no'"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

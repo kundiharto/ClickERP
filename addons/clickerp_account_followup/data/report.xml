@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="report_followup" model="account.report">
+        <field name="name">Laporan Tindak Lanjut</field>
+        <field name="clickerp_key">tindak_lanjut</field>
+        <field name="clickerp_handler">followup</field>
+        <field name="availability_condition">always</field>
+        <field name="filter_date_range" eval="False"/>
+        <field name="default_opening_date_filter">today</field>
+    </record>
+    <record id="action_report_followup" model="ir.actions.client">
+        <field name="name">Laporan Tindak Lanjut</field>
+        <field name="tag">clickerp_account_reports.viewer</field>
+        <field name="context" eval="{'report_id': ref('report_followup')}"/>
+    </record>
+    <menuitem id="menu_report_followup" name="Laporan Tindak Lanjut" parent="account.account_reports_partners_reports_menu" action="action_report_followup" sequence="10"/>
+</odoo>

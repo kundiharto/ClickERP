@@ -1,0 +1,17 @@
+{
+    'name': 'ClickERP — Aset Tetap dan Penyusutan',
+    'summary': 'Aset tetap/tidak lancar, model penyusutan (garis lurus, menurun, menurun lalu garis lurus), papan penyusutan, penjualan/pelepasan',
+    'version': '20.0.0.1.0',
+    'category': 'Accounting/Accounting',
+    'author': 'ClickERP',
+    'license': 'LGPL-3',
+    'depends': ['account'],
+    'data': [
+        'security/ir.access.csv',
+        'data/cron.xml',
+        'views/wizard_views.xml',
+        'views/account_asset_views.xml',
+        'views/account_account_views.xml',
+    ],
+    'installable': True,
+}

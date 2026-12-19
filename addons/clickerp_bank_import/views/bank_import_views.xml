@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_clickerp_bank_import_form" model="ir.ui.view">
+        <field name="name">clickerp.bank.import.form</field>
+        <field name="model">clickerp.bank.import</field>
+        <field name="arch" type="xml">
+            <form string="Impor mutasi bank">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="journal_id" options="{'no_create': True}"/>
+                            <field name="file" filename="filename"/>
+                            <field name="filename" invisible="1"/>
+                            <field name="file_format"/>
+                        </group>
+                    </group>
+                    <group string="Opsi CSV / XLSX" invisible="file_format not in ('auto', 'csv', 'xlsx')">
+                        <group>
+                            <field name="has_header"/>
+                            <field name="delimiter"/>
+                            <field name="date_format"/>
+                            <field name="decimal"/>
+                        </group>
+                        <group string="Pemetaan kolom (kosongkan untuk deteksi otomatis; isi nama judul kolom atau nomor kolom)">
+                            <field name="col_date"/><field name="col_label"/><field name="col_partner"/><field name="col_amount"/>
+                            <field name="col_debit"/><field name="col_credit"/><field name="col_balance"/><field name="col_ref"/><field name="col_account"/>
+                        </group>
+                    </group>
+                    <group invisible="not result"><field name="result" nolabel="1" colspan="2"/></group>
+                </sheet>
+                <footer>
+                    <button name="action_test" type="object" string="Uji"/>
+                    <button name="action_import" type="object" string="Impor" class="btn-primary"/>
+                    <button string="Batal" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_clickerp_bank_import" model="ir.actions.act_window">
+        <field name="name">Impor Mutasi Bank</field>
+        <field name="res_model">clickerp.bank.import</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="view_clickerp_bank_duplicate_form" model="ir.ui.view">
+        <field name="name">clickerp.bank.duplicate.form</field>
+        <field name="model">clickerp.bank.duplicate</field>
+        <field name="arch" type="xml">
+            <form string="Temukan Transaksi Duplikat">
+                <sheet>
+                    <group>
+                        <field name="journal_id" options="{'no_create': True}"/>
+                        <field name="date_from" string="Tanggal Mulai"/>
+                    </group>
+                    <p class="text-muted">Transaksi dianggap duplikat bila jumlah, tanggal, dan nomor rekeningnya sama. Pilih yang akan dihapus; transaksi yang sudah direkonsiliasi tidak dapat dihapus.</p>
+                    <field name="line_ids" readonly="0">
+                        <list editable="bottom" create="0" delete="0" decoration-muted="is_reconciled">
+                            <field name="selected"/>
+                            <field name="group_no"/>
+                            <field name="date"/>
+                            <field name="payment_ref"/>
+                            <field name="amount"/>
+                            <field name="currency_id" column_invisible="1"/>
+                            <field name="is_reconciled"/>
+                        </list>
+                    </field>
+                </sheet>
+                <footer>
+                    <button name="action_find" type="object" string="Cari" class="btn-primary"/>
+                    <button name="action_delete_selected" type="object" string="Hapus yang Dipilih" class="btn-secondary"
+                            confirm="Hapus transaksi yang dipilih? Tindakan ini tidak dapat dibatalkan."/>
+                    <button string="Tutup" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_clickerp_bank_duplicate" model="ir.actions.act_window">
+        <field name="name">Temukan Transaksi Duplikat</field>
+        <field name="res_model">clickerp.bank.duplicate</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_clickerp_bank_import" name="Impor Mutasi Bank" parent="account.account_transactions_menu"
+              action="action_clickerp_bank_import" sequence="50"/>
+    <menuitem id="menu_clickerp_bank_duplicate" name="Temukan Transaksi Duplikat" parent="account.account_transactions_menu"
+              action="action_clickerp_bank_duplicate" sequence="51"/>
+
+    <!-- Tombol Impor file di form jurnal -->
+    <record id="view_account_journal_form_clickerp_import" model="ir.ui.view">
+        <field name="name">account.journal.form.clickerp.import</field>
+        <field name="model">account.journal</field>
+        <field name="inherit_id" ref="account.view_account_journal_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <header invisible="type not in ('bank', 'cash', 'credit')">
+                    <button name="action_clickerp_import_file" type="object" string="Impor file" class="btn-primary"/>
+                </header>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,208 @@
+import { Component, proxy, onMounted, useProps } from "@odoo/owl";
+import { registry } from "@web/core/registry";
+import { useService } from "@web/core/utils/hooks";
+import { standardActionServiceProps } from "@web/webclient/actions/action_plugin";
+
+const ST = "account.bank.statement.line";
+const nf = new Intl.NumberFormat("id-ID", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+export class BankMatching extends Component {
+    static template = "clickerp_bank_reconcile.Matching";
+    props = useProps({ ...standardActionServiceProps });
+
+    setup() {
+        this.orm = useService("orm");
+        this.action = useService("action");
+        this.state = proxy({
+            journals: [], journalId: null, onlyOpen: true, lines: [], total: 0, openTotal: 0,
+            loading: true, error: "", notice: "", expanded: null,
+            panel: { suggestions: [], results: [], batches: [], term: "", selected: [], models: [], accounts: [], accountQuery: "", account: null, label: "", modelId: "" },
+        });
+        onMounted(() => this.init());
+    }
+
+    fmt(v) {
+        return nf.format(v || 0);
+    }
+    fail(e) {
+        this.state.error = e.data?.message || e.message || "Terjadi kesalahan.";
+    }
+
+    async init() {
+        try {
+            this.state.journals = await this.orm.call(ST, "clickerp_journals", []);
+            const want = this.props.action.context?.journal_id;
+            const first = this.state.journals.find((j) => j.id === want) || this.state.journals.find((j) => j.open) || this.state.journals[0];
+            if (first) {
+                this.state.journalId = first.id;
+                await this.loadLines();
+            }
+        } catch (e) {
+            this.fail(e);
+        } finally {
+            this.state.loading = false;
+        }
+    }
+
+    async loadLines() {
+        this.state.expanded = null;
+        const d = await this.orm.call(ST, "clickerp_get_lines", [this.state.journalId, this.state.onlyOpen, 0, 60]);
+        this.state.lines = d.lines;
+        this.state.total = d.total;
+        this.state.openTotal = d.open_total;
+        const j = this.state.journals.find((x) => x.id === this.state.journalId);
+        if (j) {
+            j.open = d.open_total;
+        }
+    }
+    async pickJournal(id) {
+        this.state.journalId = id;
+        this.state.error = "";
+        await this.loadLines();
+    }
+    async toggleFilter() {
+        this.state.onlyOpen = !this.state.onlyOpen;
+        await this.loadLines();
+    }
+
+    // ---- panel rekonsiliasi
+    async expand(line) {
+        if (this.state.expanded === line.id) {
+            this.state.expanded = null;
+            return;
+        }
+        const p = this.state.panel;
+        Object.assign(p, { suggestions: [], results: [], batches: [], term: "", selected: [], models: [], accounts: [], accountQuery: "", account: null, label: "", modelId: "" });
+        this.state.expanded = line.id;
+        try {
+            [p.suggestions, p.models, p.batches] = await Promise.all([
+                this.orm.call(ST, "clickerp_suggest", [[line.id]]),
+                this.orm.call(ST, "clickerp_models", [[line.id]]),
+                this.orm.call(ST, "clickerp_batches", [[line.id]]),
+            ]);
+        } catch (e) {
+            this.fail(e);
+        }
+    }
+    async search(line) {
+        this.state.panel.results = await this.orm.call(ST, "clickerp_search_items", [[line.id], this.state.panel.term]);
+    }
+    isSelected(item) {
+        return this.state.panel.selected.some((s) => s.id === item.id);
+    }
+    toggleItem(item) {
+        const sel = this.state.panel.selected;
+        const i = sel.findIndex((s) => s.id === item.id);
+        if (i >= 0) {
+            sel.splice(i, 1);
+        } else {
+            sel.push({ ...item, amount: "", full: false });
+        }
+    }
+    remainder(line) {
+        let left = line.residual !== undefined && line.residual !== null ? Math.abs(line.residual) * Math.sign(line.amount) : line.amount;
+        left = line.amount;
+        for (const s of this.state.panel.selected) {
+            const want = s.amount !== "" ? Math.abs(parseFloat(s.amount) || 0) : Math.abs(s.residual);
+            const part = Math.sign(s.residual) * (s.full ? Math.abs(s.residual) : Math.min(Math.abs(s.residual), want));
+            left -= part;
+        }
+        return left;
+    }
+    onAccountInput(ev) {
+        this.state.panel.accountQuery = ev.target.value;
+        this.state.panel.account = null;
+        return this.searchAccounts();
+    }
+    async searchAccounts() {
+        const q = this.state.panel.accountQuery.trim();
+        if (!q) {
+            this.state.panel.accounts = [];
+            return;
+        }
+        this.state.panel.accounts = await this.orm.searchRead("account.account", ["|", ["code", "=ilike", q + "%"], ["name", "ilike", q]], ["id", "code", "name"], { limit: 8 });
+    }
+    pickAccount(a) {
+        this.state.panel.account = a;
+        this.state.panel.accounts = [];
+        this.state.panel.accountQuery = `${a.code} ${a.name}`;
+    }
+    async validate(line) {
+        const p = this.state.panel;
+        const matches = p.selected.map((s) => ({ aml_id: s.id, amount: s.amount !== "" ? parseFloat(s.amount) : null, full: s.full }));
+        const writeoff = p.account ? { account_id: p.account.id, label: p.label || null } : null;
+        const model_id = !p.account && p.modelId ? parseInt(p.modelId, 10) : null;
+        await this.run(line, () => this.orm.call(ST, "clickerp_reconcile", [[line.id], matches, writeoff, model_id]));
+    }
+    async applyModel(line, m) {
+        await this.run(line, () => this.orm.call(ST, "clickerp_apply_model", [[line.id], m.id]));
+    }
+    async applyBatch(line, b) {
+        await this.run(line, () => this.orm.call(ST, "clickerp_reconcile_batch", [[line.id], b.id]));
+    }
+    async undo(line) {
+        await this.run(line, () => this.orm.call(ST, "clickerp_undo", [[line.id]]));
+    }
+    async remove(line) {
+        if (!window.confirm("Hapus transaksi bank ini?")) {
+            return;
+        }
+        this.state.error = "";
+        try {
+            await this.orm.call(ST, "clickerp_delete", [[line.id]]);
+            await this.loadLines();
+        } catch (e) {
+            this.fail(e);
+        }
+    }
+    async run(line, fn) {
+        this.state.error = "";
+        try {
+            const info = await fn();
+            const i = this.state.lines.findIndex((l) => l.id === line.id);
+            if (i >= 0) {
+                if (info.is_reconciled && this.state.onlyOpen) {
+                    this.state.lines.splice(i, 1);
+                    this.state.openTotal -= 1;
+                    const j = this.state.journals.find((x) => x.id === this.state.journalId);
+                    if (j) {
+                        j.open = Math.max(0, j.open - 1);
+                    }
+                    this.state.expanded = null;
+                } else {
+                    this.state.lines[i] = info;
+                    if (info.is_reconciled) {
+                        this.state.expanded = null;
+                    } else {
+                        await this.expand({ id: -1 });
+                        this.state.expanded = null;
+                        await this.expand(info);
+                    }
+                }
+            }
+        } catch (e) {
+            this.fail(e);
+        }
+    }
+    async autoReconcile() {
+        this.state.error = "";
+        try {
+            const r = await this.orm.call(ST, "clickerp_auto_reconcile", [this.state.journalId]);
+            this.state.notice = `${r.reconciled} transaksi direkonsiliasi otomatis${r.failed ? `, ${r.failed} gagal` : ""}.`;
+            await this.loadLines();
+        } catch (e) {
+            this.fail(e);
+        }
+    }
+    importFile() {
+        this.action.doAction({ type: "ir.actions.act_window", name: "Impor file", res_model: "clickerp.bank.import", views: [[false, "form"]], target: "new", context: { default_journal_id: this.state.journalId } });
+    }
+    findDuplicates() {
+        this.action.doAction("clickerp_bank_import.action_clickerp_bank_duplicate");
+    }
+    openEntry(line) {
+        this.action.doAction({ type: "ir.actions.act_window", res_model: "account.move", res_id: line.move_id, views: [[false, "form"]] });
+    }
+}
+
+registry.category("actions").add("clickerp_bank_reconcile.matching", BankMatching);

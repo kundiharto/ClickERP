@@ -153,6 +153,18 @@ export class ReportViewer extends Component {
         const action = await this.orm.call("account.report", "clickerp_audit", [[this.reportId], { ...this.state.opts }, cell.audit]);
         await this.action.doAction(action);
     }
+    async runCustom(a) {
+        this.state.error = "";
+        try {
+            const res = await this.orm.call("account.report", "clickerp_custom_action", [[this.reportId], { ...this.state.opts }, a.key]);
+            if (res) {
+                await this.action.doAction(res);
+            }
+            await this.load();
+        } catch (e) {
+            this.state.error = e.data?.message || e.message;
+        }
+    }
     async exportXlsx() {
         const res = await this.orm.call("account.report", "clickerp_export_xlsx", [[this.reportId], { ...this.state.opts }]);
         const bytes = Uint8Array.from(atob(res.data), (c) => c.charCodeAt(0));

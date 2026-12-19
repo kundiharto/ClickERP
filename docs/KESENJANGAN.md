@@ -36,18 +36,18 @@ Cabang `20.0` ada di semua repositori OCA, **tetapi hanya sedikit modul yang sud
 | # | Modul usulan | Fitur (rujukan dokumen) | Bukti belum ada | Ukuran | Catatan |
 |---|---|---|---|---|---|
 | A1 ✅ | `clickerp_account_reports` | Neraca, Laba Rugi, Buku Besar, Neraca Saldo, Arus Kas, Umur Piutang/Hutang, Buku Besar Mitra, Ringkasan Eksekutif, perbandingan periode, drill-down, ekspor XLSX/PDF | `account_reports` tidak ada; menu kosong | L | Memakai mesin `account.report` yang sudah ada → risiko rendah, nilai tertinggi. Fondasi untuk A5–A8 |
-| A2 | `clickerp_bank_reconcile` | Widget rekonsiliasi bank, saran otomatis dari model rekonsiliasi, Ringkasan Rekonsiliasi Bank | `bank_rec_widget` tidak ada | L | Model rekonsiliasi & `account.bank.statement.line` sudah ada |
-| A3 | `clickerp_bank_import` | Impor mutasi: CSV, XLSX, OFX, QIF, CAMT.053, CODA; deteksi duplikat; **format bank Indonesia (BCA/Mandiri/BNI/BRI) via templat** | `account_bank_statement_import_*` tidak ada | M | Sinkronisasi bank otomatis (Plaid/Yodlee/Basiq…) = layanan pihak ketiga berbayar → **di luar cakupan** (alternatif: impor + AI) |
-| A4 | `clickerp_account_asset` | Aset tetap & tidak lancar, model penyusutan, jurnal penyusutan otomatis, pelepasan, dari tagihan vendor | `account_asset` tidak ada | M | Penyusutan fiskal ID ⚠ butuh validasi pajak |
-| A5 | `clickerp_account_deferred` | Pendapatan ditangguhkan & beban dibayar di muka, jadwal pengakuan, laporan | hanya kolom akun deferred di COA | M | |
-| A6 | `clickerp_account_followup` | Tindak lanjut piutang: level, email/WA/SMS/surat, aktivitas, proses massal | field `followup` ada, fiturnya tidak | M | **Nilai tambah AI:** draf pesan penagihan oleh AI (persetujuan manusia) |
-| A7 | `clickerp_payment_batch` | Pembayaran batch, file bank keluar (CSV/ISO 20022; templat BCA/Mandiri/BNI/BRI), slip setoran, rekonsiliasi per batch | `account_batch_payment` tidak ada | M | Pernah dirancang di proyek TypeScript lama (T614) |
-| A8 | `clickerp_account_budget` | Anggaran per akun/analitik, realisasi vs anggaran | `account_budget` tidak ada | M | Sekaligus membuka aturan rekomendasi "batas budget" yang ditunda |
-| A9 | `clickerp_year_end` | Tahun fiskal, penutupan akhir tahun, laba ditahan, pemeriksaan sebelum tutup | kunci tanggal ada; penutupan tidak | S–M | Lihat T195 proyek lama |
+| A2 ✅ | `clickerp_bank_reconcile` | Widget rekonsiliasi bank, saran otomatis dari model rekonsiliasi, Ringkasan Rekonsiliasi Bank | `bank_rec_widget` tidak ada | L | Model rekonsiliasi & `account.bank.statement.line` sudah ada |
+| A3 ✅ | `clickerp_bank_import` | Impor mutasi: CSV, XLSX, OFX, QIF, CAMT.053, CODA; deteksi duplikat; **format bank Indonesia (BCA/Mandiri/BNI/BRI) via templat** | `account_bank_statement_import_*` tidak ada | M | Sinkronisasi bank otomatis (Plaid/Yodlee/Basiq…) = layanan pihak ketiga berbayar → **di luar cakupan** (alternatif: impor + AI) |
+| A4 ✅ | `clickerp_account_asset` | Aset tetap & tidak lancar, model penyusutan, jurnal penyusutan otomatis, pelepasan, dari tagihan vendor | `account_asset` tidak ada | M | Penyusutan fiskal ID ⚠ butuh validasi pajak |
+| A5 ✅ | `clickerp_account_deferred` | Pendapatan ditangguhkan & beban dibayar di muka, jadwal pengakuan, laporan | hanya kolom akun deferred di COA | M | |
+| A6 ✅ | `clickerp_account_followup` | Tindak lanjut piutang: level, email/WA/SMS/surat, aktivitas, proses massal | field `followup` ada, fiturnya tidak | M | **Nilai tambah AI:** draf pesan penagihan oleh AI (persetujuan manusia) |
+| A7 ✅ | `clickerp_payment_batch` | Pembayaran batch, file bank keluar (CSV/ISO 20022; templat BCA/Mandiri/BNI/BRI), slip setoran, rekonsiliasi per batch | `account_batch_payment` tidak ada | M | Pernah dirancang di proyek TypeScript lama (T614) |
+| A8 ✅ | `clickerp_account_budget` | Anggaran per akun/analitik, realisasi vs anggaran | `account_budget` tidak ada | M | Sekaligus membuka aturan rekomendasi "batas budget" yang ditunda |
+| A9 ✅ | `clickerp_account_closing` (dulu `clickerp_year_end`) | Tahun fiskal, penutupan akhir tahun, laba ditahan, pemeriksaan sebelum tutup | kunci tanggal ada; penutupan tidak | S–M | Lihat T195 proyek lama |
 | A10 | `clickerp_tax_id` | Laporan PPN masa (SPT), PPh 21/22/23/4(2), bukti potong, kompensasi pajak | `l10n_id_reports` tidak ada | L | ⚠ **NEEDS TAX VALIDATION**; butuh konsultan pajak sebelum dianggap siap produksi |
-| A11 | `clickerp_invoice_ai` | Digitalisasi faktur/tagihan dari PDF/foto (bisa lewat email alias) | OCR Odoo = IAP berbayar | M | **Diganti AI kita (Claude vision)**, hasil jadi draf tagihan, tetap butuh persetujuan |
+| A11 ✅ | `clickerp_invoice_ai` | Digitalisasi faktur/tagihan dari PDF/foto (bisa lewat email alias) | OCR Odoo = IAP berbayar | M | **Diganti AI kita (Claude vision)**, hasil jadi draf tagihan, tetap butuh persetujuan |
 | A12 | `clickerp_consolidation` | Konsolidasi multi-perusahaan | mixin ada, fiturnya tidak | L | Tunda sampai ada kebutuhan grup |
-| A13 | `clickerp_loans` ⚠ | Manajemen pinjaman bank | tidak ada | S | Rendah |
+| A13 ✅ | `clickerp_account_loan` | Manajemen pinjaman bank | tidak ada | S | Rendah |
 | — | (tidak dikerjakan) | Intrastat, Avalara, VIES, Silverfin, snailmail, ESG | n/a Indonesia / layanan eksternal | — | |
 
 ## B. Produktivitas & Layanan (nilai tinggi, lintas fungsi)
@@ -94,3 +94,15 @@ Timesheets, Project, CRM, Penjualan, POS (+restoran), eCommerce, eLearning, Foru
 
 ## Usulan urutan
 1. **A1 Laporan keuangan** → 2. A2+A3 Bank → 3. A4+A5 Aset & deferred → 4. A6+A7 Follow-up & batch → 5. A8+A9 Anggaran & tutup tahun → 6. A11 Faktur AI → 7. B1 Approvals → 8. B2→B3 Documents/Sign → … → A10 & C1 (pajak/payroll) dikerjakan dengan konsultan.
+
+
+## Status pembangunan modul akuntansi (diperbarui 2026-12-19)
+Selesai & lulus tes (195 tes seluruh proyek): A1 laporan (+ `clickerp_account_reports_extra`: **Laporan Arus Kas** metode langsung & **Laporan Pajak** per kode pajak), A2 rekonsiliasi bank, A3 impor mutasi (CSV/XLSX/OFX/QIF/CAMT.053 + duplikat), A4 aset tetap, A5 beban/pendapatan ditangguhkan, A6 tindak lanjut piutang, A7 pembayaran batch (ISO 20022 pain.001 + CSV), A8 anggaran analitik, A9 penutupan tahunan, A11 digitalisasi faktur Claude vision, A13 pinjaman.
+
+**Belum / sengaja ditunda (jujur):**
+- **A10 pajak Indonesia** (PPN masa/SPT, PPh 21/22/23/4(2), bukti potong, kompensasi): ⚠ butuh validasi konsultan pajak. Yang ada baru Laporan Pajak generik per kode pajak.
+- **A12 konsolidasi** multi-perusahaan: ditunda sampai ada kebutuhan grup.
+- **Sinkronisasi bank otomatis** (Plaid/Yodlee), PDF laporan (wkhtmltopdf tidak ada di image; memakai cetak browser/qweb-html), format CODA, templat file bank per bank (BCA/Mandiri/BNI/BRI) untuk batch.
+- **Batas v1 yang diketahui:** rekonsiliasi bank belum mendukung mata uang asing; Arus Kas mengklasifikasikan pelunasan lewat akun transit sebagai Operasi; komitmen anggaran hanya dari PO yang belum ditagih (butuh modul pembelian); Laporan Ringkasan Eksekutif belum memuat ROI/DSO/DPO/prakiraan kas.
+- **Kecocokan label dengan dokumentasi Odoo:** diambil dari ringkasan daftar isi + model halaman dokumentasi oleh agen pembaca, bukan salinan tampilan Enterprise; label dapat sedikit berbeda dan perlu diperiksa dengan membandingkan layar langsung.
+- **Adopsi OCA** (credit-control, dms, helpdesk_mgmt, document_page) belum dilakukan; A6 dibangun sendiri agar tidak menyentuh kode AGPL.

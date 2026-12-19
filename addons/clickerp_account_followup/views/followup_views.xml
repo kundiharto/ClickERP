@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_followup_line_list" model="ir.ui.view">
+        <field name="name">clickerp.followup.line.list</field>
+        <field name="model">clickerp.followup.line</field>
+        <field name="arch" type="xml">
+            <list><field name="name"/><field name="delay"/><field name="send_email"/><field name="create_activity"/><field name="company_id" groups="base.group_multi_company"/></list>
+        </field>
+    </record>
+    <record id="view_followup_line_form" model="ir.ui.view">
+        <field name="name">clickerp.followup.line.form</field>
+        <field name="model">clickerp.followup.line</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                        <field name="delay" string="Ingatkan (hari setelah jatuh tempo)"/>
+                    </group>
+                    <group string="Aksi Notifikasi">
+                        <field name="send_email"/>
+                        <field name="mail_template_id" invisible="not send_email"/>
+                    </group>
+                    <group string="Jadwalkan Aktivitas">
+                        <field name="create_activity"/>
+                        <field name="activity_type_id" invisible="not create_activity"/>
+                        <field name="activity_user_id" invisible="not create_activity"/>
+                        <field name="activity_summary" invisible="not create_activity"/>
+                        <field name="activity_note" invisible="not create_activity"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_followup_line" model="ir.actions.act_window">
+        <field name="name">Kelola pengingat otomatis</field>
+        <field name="res_model">clickerp.followup.line</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Pengaturan: Faktur Pelanggan -->
+    <record id="res_config_settings_view_form_followup" model="ir.ui.view">
+        <field name="name">res.config.settings.form.followup</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='invoicing_settings']" position="inside">
+                <setting string="Pengingat Faktur Otomatis" help="Kirim pengingat pembayaran otomatis untuk faktur yang melewati jatuh tempo.">
+                    <field name="clickerp_followup_enabled"/>
+                    <div class="mt8" invisible="not clickerp_followup_enabled">
+                        <button name="%(action_followup_line)d" type="action" class="oe_link" icon="oi-arrow-right" string="Kelola pengingat otomatis"/>
+                    </div>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Form pelanggan: tab Akuntansi -->
+    <record id="view_partner_form_followup" model="ir.ui.view">
+        <field name="name">res.partner.form.followup</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='accounting']" position="inside">
+                <group string="Tindak Lanjut Faktur" groups="account.group_account_invoice" name="clickerp_followup">
+                    <group>
+                        <field name="followup_line_id"/>
+                        <field name="followup_reminder_type"/>
+                        <field name="followup_next_action_date"/>
+                        <field name="followup_responsible_id"/>
+                        <field name="followup_status"/>
+                    </group>
+                    <group>
+                        <button name="action_clickerp_overdue_invoices" type="object" string="Faktur Jatuh Tempo" class="btn btn-link"/>
+                        <button name="action_clickerp_followup_send" type="object" string="Kirim Pengingat" class="btn btn-secondary"/>
+                        <button name="clickerp_followup_process" type="object" string="Proses Tindak Lanjut" class="btn btn-secondary"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Filter di daftar pelanggan -->
+    <record id="view_partner_search_followup" model="ir.ui.view">
+        <field name="name">res.partner.search.followup</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <filter name="followup_overdue" string="Faktur Jatuh Tempo" domain="[('followup_status', 'in', ('in_need_of_action', 'with_overdue_invoices'))]"/>
+                <filter name="followup_need_action" string="Memerlukan Tindak Lanjut" domain="[('followup_status', '=', 'in_need_of_action')]"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_clickerp_followup_process" model="ir.actions.server">
+        <field name="name">Proses Tindak Lanjut</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="binding_model_id" ref="base.model_res_partner"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">
+n = records.clickerp_followup_process()
+action = {'type': 'ir.actions.client', 'tag': 'display_notification', 'params': {'title': 'Tindak Lanjut', 'message': '%s pelanggan diproses.' % n, 'type': 'success'}}
+        </field>
+    </record>
+    <record id="action_partner_followup" model="ir.actions.act_window">
+        <field name="name">Tindak Lanjut</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('followup_status', '!=', 'no_action_needed')]</field>
+        <field name="context">{'search_default_followup_need_action': 1}</field>
+    </record>
+    <menuitem id="menu_followup_partners" name="Tindak Lanjut" parent="account.menu_finance_receivables" action="action_partner_followup" sequence="30"/>
+
+    <record id="view_followup_send_form" model="ir.ui.view">
+        <field name="name">clickerp.followup.send.form</field>
+        <field name="model">clickerp.followup.send</field>
+        <field name="arch" type="xml">
+            <form>
+                <group><field name="partner_id" readonly="1"/><field name="subject"/></group>
+                <field name="body"/>
+                <footer>
+                    <button name="action_send" type="object" string="Kirim" class="btn-primary"/>
+                    <button special="cancel" string="Batal"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_deferred" model="ir.ui.view">
+        <field name="name">res.config.settings.form.deferred</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='analytic']" position="before">
+                <block title="Pendapatan dan Beban Ditangguhkan" id="clickerp_deferred" groups="account.group_account_manager">
+                    <setting string="Penangguhan Pengeluaran" help="Beban yang sudah dibayar untuk periode mendatang dicatat di akun aset lancar ini.">
+                        <div class="content-group">
+                            <div class="row mt8"><label class="col-lg-4 o_light_label" for="deferred_expense_account_id" string="Akun"/><field name="deferred_expense_account_id"/></div>
+                            <div class="row"><label class="col-lg-4 o_light_label" for="deferred_expense_journal_id" string="Jurnal"/><field name="deferred_expense_journal_id"/></div>
+                            <div class="row"><label class="col-lg-4 o_light_label" for="generate_deferred_expense_entries_method" string="Buat Entri"/><field name="generate_deferred_expense_entries_method"/></div>
+                            <div class="row"><label class="col-lg-4 o_light_label" for="deferred_expense_amount_computation_method" string="Berdasarkan pada"/><field name="deferred_expense_amount_computation_method"/></div>
+                        </div>
+                    </setting>
+                    <setting string="Penangguhan Pendapatan" help="Pendapatan yang sudah ditagih untuk periode mendatang dicatat di akun kewajiban lancar ini.">
+                        <div class="content-group">
+                            <div class="row mt8"><label class="col-lg-4 o_light_label" for="deferred_revenue_account_id" string="Akun"/><field name="deferred_revenue_account_id"/></div>
+                            <div class="row"><label class="col-lg-4 o_light_label" for="deferred_revenue_journal_id" string="Jurnal"/><field name="deferred_revenue_journal_id"/></div>
+                            <div class="row"><label class="col-lg-4 o_light_label" for="generate_deferred_revenue_entries_method" string="Buat Entri"/><field name="generate_deferred_revenue_entries_method"/></div>
+                            <div class="row"><label class="col-lg-4 o_light_label" for="deferred_revenue_amount_computation_method" string="Berdasarkan pada"/><field name="deferred_revenue_amount_computation_method"/></div>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_account_asset_list" model="ir.ui.view">
+        <field name="name">account.asset.list</field>
+        <field name="model">account.asset</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state in ('close', 'cancelled')" decoration-info="state == 'draft'">
+                <field name="name"/>
+                <field name="acquisition_date"/>
+                <field name="original_value" sum="Total"/>
+                <field name="depreciated_value" sum="Total"/>
+                <field name="book_value" sum="Total"/>
+                <field name="method" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="state" widget="badge" decoration-success="state == 'open'" decoration-info="state == 'draft'" decoration-warning="state == 'paused'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_account_asset_form" model="ir.ui.view">
+        <field name="name">account.asset.form</field>
+        <field name="model">account.asset</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="validate" string="Konfirmasi" type="object" class="oe_highlight" invisible="state != 'draft'"/>
+                    <button name="compute_depreciation_board" string="Hitung Penyusutan" type="object" invisible="state not in ('draft', 'open')"/>
+                    <button name="action_post_due" string="Posting Penyusutan Jatuh Tempo" type="object" invisible="state != 'open'"/>
+                    <button name="%(action_account_asset_modify)d" string="Ubah Penyusutan" type="action" context="{'default_asset_id': id, 'default_method_number': method_number, 'default_salvage_value': salvage_value}" invisible="state != 'open'"/>
+                    <button name="%(action_account_asset_sell)d" string="Jual / Lepas" type="action" context="{'default_asset_id': id}" invisible="state not in ('open', 'paused')"/>
+                    <button name="action_pause" string="Jeda" type="object" invisible="state != 'open'"/>
+                    <button name="action_resume" string="Lanjutkan Penyusutan" type="object" invisible="state != 'paused'"/>
+                    <button name="action_set_to_draft" string="Set ke Draft" type="object" invisible="state not in ('open', 'paused')"/>
+                    <button name="action_cancel" string="Batalkan" type="object" invisible="state not in ('draft', 'open', 'paused')" confirm="Batalkan aset ini?"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,open,close"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" string="Nama Aset"/>
+                        <h1><field name="name" placeholder="mis. Laptop kantor" readonly="state != 'draft'"/></h1>
+                    </div>
+                    <group>
+                        <group string="Nilai Aset">
+                            <field name="original_value" readonly="state != 'draft'"/>
+                            <field name="acquisition_date" readonly="state != 'draft'"/>
+                            <field name="code"/>
+                            <field name="model_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+                        </group>
+                        <group string="Nilai Saat Ini">
+                            <field name="salvage_value" readonly="state != 'draft'"/>
+                            <field name="depreciated_value"/>
+                            <field name="book_value"/>
+                            <field name="disposal_date" invisible="not disposal_date"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Metode Penyusutan">
+                            <field name="method" readonly="state != 'draft'"/>
+                            <label for="method_number" string="Durasi"/>
+                            <div class="o_row"><field name="method_number" readonly="state != 'draft'"/><field name="method_period" readonly="state != 'draft'" nolabel="1"/></div>
+                            <field name="method_progress_factor" invisible="method not in ('degressive', 'degressive_then_linear')" readonly="state != 'draft'"/>
+                            <field name="prorata_computation_type" readonly="state != 'draft'"/>
+                            <field name="prorata_date" invisible="prorata_computation_type != 'daily_computation'" readonly="state != 'draft'"/>
+                        </group>
+                        <group string="Akuntansi">
+                            <field name="account_asset_id" readonly="state != 'draft'"/>
+                            <field name="account_depreciation_id" readonly="state != 'draft'"/>
+                            <field name="account_depreciation_expense_id" readonly="state != 'draft'"/>
+                            <field name="journal_id" readonly="state != 'draft'"/>
+                            <field name="analytic_distribution" widget="analytic_distribution" groups="analytic.group_analytic_accounting" options="{'account_field': 'account_depreciation_expense_id'}"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Papan Penyusutan" name="board">
+                            <field name="depreciation_move_ids" readonly="1">
+                                <list decoration-muted="state == 'draft'" create="0" delete="0">
+                                    <field name="date"/>
+                                    <field name="ref"/>
+                                    <field name="asset_move_type" optional="show"/>
+                                    <field name="amount_total" string="Penyusutan"/>
+                                    <field name="state" widget="badge" decoration-success="state == 'posted'"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Tagihan" name="bills">
+                            <field name="original_move_line_ids" readonly="1">
+                                <list create="0"><field name="date"/><field name="move_id"/><field name="name"/><field name="account_id"/><field name="balance"/></list>
+                            </field>
+                        </page>
+                        <page string="Catatan"><field name="note" nolabel="1"/></page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_account_asset_search" model="ir.ui.view">
+        <field name="name">account.asset.search</field>
+        <field name="model">account.asset</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/><field name="code"/><field name="account_asset_id"/>
+                <filter name="draft" string="Draf" domain="[('state', '=', 'draft')]"/>
+                <filter name="open" string="Berjalan" domain="[('state', '=', 'open')]"/>
+                <filter name="paused" string="Ditahan" domain="[('state', '=', 'paused')]"/>
+                <filter name="close" string="Ditutup" domain="[('state', '=', 'close')]"/>
+                <group>
+                    <filter name="g_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="g_account" string="Akun Aset" context="{'group_by': 'account_asset_id'}"/>
+                    <filter name="g_year" string="Tahun Perolehan" context="{'group_by': 'acquisition_date:year'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_account_asset_pivot" model="ir.ui.view">
+        <field name="name">account.asset.pivot</field>
+        <field name="model">account.asset</field>
+        <field name="arch" type="xml">
+            <pivot string="Daftar Aktiva Tetap">
+                <field name="account_asset_id" type="row"/>
+                <field name="state" type="col"/>
+                <field name="original_value" type="measure"/>
+                <field name="depreciated_value" type="measure"/>
+                <field name="book_value" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_account_asset" model="ir.actions.act_window">
+        <field name="name">Aset</field>
+        <field name="res_model">account.asset</field>
+        <field name="view_mode">list,form,pivot</field>
+        <field name="domain">[('state', '!=', 'model')]</field>
+        <field name="context">{'default_state': 'draft', 'search_default_open': 1}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Belum ada aset</p><p>Aset dibuat manual, dari item jurnal ("Buat Aset"), atau otomatis dari tagihan vendor pada akun yang diatur "Buat Aset".</p></field>
+    </record>
+
+    <!-- Model Penyusutan -->
+    <record id="view_account_asset_model_list" model="ir.ui.view">
+        <field name="name">account.asset.model.list</field>
+        <field name="model">account.asset</field>
+        <field name="arch" type="xml">
+            <list><field name="name"/><field name="method"/><field name="method_number"/><field name="method_period"/><field name="account_asset_id"/><field name="journal_id"/></list>
+        </field>
+    </record>
+    <record id="view_account_asset_model_form" model="ir.ui.view">
+        <field name="name">account.asset.model.form</field>
+        <field name="model">account.asset</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <field name="state" invisible="1"/>
+                    <div class="oe_title"><label for="name" string="Nama Model Penyusutan"/><h1><field name="name"/></h1></div>
+                    <group>
+                        <group string="Metode Penyusutan">
+                            <field name="method"/>
+                            <label for="method_number" string="Durasi"/>
+                            <div class="o_row"><field name="method_number"/><field name="method_period" nolabel="1"/></div>
+                            <field name="method_progress_factor" invisible="method not in ('degressive', 'degressive_then_linear')"/>
+                            <field name="prorata_computation_type"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group string="Akuntansi">
+                            <field name="account_asset_id"/>
+                            <field name="account_depreciation_id"/>
+                            <field name="account_depreciation_expense_id"/>
+                            <field name="journal_id"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_account_asset_model" model="ir.actions.act_window">
+        <field name="name">Model Penyusutan</field>
+        <field name="res_model">account.asset</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('state', '=', 'model')]</field>
+        <field name="context">{'default_state': 'model'}</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_account_asset_model_list')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('view_account_asset_model_form')})]"/>
+    </record>
+
+    <menuitem id="menu_account_asset" name="Aset" parent="account.menu_finance_entries" action="action_account_asset" sequence="30" groups="account.group_account_readonly"/>
+    <menuitem id="menu_account_asset_model" name="Model Penyusutan" parent="account.account_account_menu" action="action_account_asset_model" sequence="30" groups="account.group_account_manager"/>
+
+    <!-- Buat Aset dari item jurnal -->
+    <record id="action_clickerp_create_asset_from_lines" model="ir.actions.server">
+        <field name="name">Buat Aset</field>
+        <field name="model_id" ref="account.model_account_move_line"/>
+        <field name="binding_model_id" ref="account.model_account_move_line"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">action = records.action_clickerp_create_asset()</field>
+    </record>
+</odoo>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="report_cash_flow" model="account.report">
+        <field name="name">Laporan Arus Kas</field>
+        <field name="clickerp_key">arus_kas</field>
+        <field name="clickerp_handler">cash_flow</field>
+        <field name="availability_condition">always</field>
+        <field name="filter_date_range" eval="True"/>
+        <field name="default_opening_date_filter">this_year</field>
+        <field name="filter_period_comparison" eval="False"/>
+        <field name="filter_show_draft" eval="False"/>
+    </record>
+    <record id="action_report_cash_flow" model="ir.actions.client">
+        <field name="name">Laporan Arus Kas</field>
+        <field name="tag">clickerp_account_reports.viewer</field>
+        <field name="context" eval="{'report_id': ref('report_cash_flow')}"/>
+    </record>
+    <menuitem id="menu_report_cash_flow" name="Laporan Arus Kas" parent="account.account_reports_legal_statements_menu" action="action_report_cash_flow" sequence="5"/>
+
+    <record id="report_tax" model="account.report">
+        <field name="name">Laporan Pajak</field>
+        <field name="clickerp_key">laporan_pajak</field>
+        <field name="clickerp_handler">tax_report</field>
+        <field name="availability_condition">always</field>
+        <field name="filter_date_range" eval="True"/>
+        <field name="default_opening_date_filter">this_month</field>
+        <field name="filter_period_comparison" eval="False"/>
+        <field name="filter_show_draft" eval="False"/>
+    </record>
+    <record id="action_report_tax" model="ir.actions.client">
+        <field name="name">Laporan Pajak</field>
+        <field name="tag">clickerp_account_reports.viewer</field>
+        <field name="context" eval="{'report_id': ref('report_tax')}"/>
+    </record>
+    <menuitem id="menu_report_tax" name="Laporan Pajak" parent="account.account_reports_legal_statements_menu" action="action_report_tax" sequence="6"/>
+</odoo>

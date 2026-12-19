@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_asset_user,account.asset user,account.asset,account.group_account_user,crud,
+access_asset_readonly,account.asset readonly,account.asset,account.group_account_readonly,r,
+access_asset_sell_user,account.asset.sell,account.asset.sell,account.group_account_user,crud,
+access_asset_modify_user,account.asset.modify,account.asset.modify,account.group_account_user,crud,

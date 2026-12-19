@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_account_asset_sell_form" model="ir.ui.view">
+        <field name="name">account.asset.sell.form</field>
+        <field name="model">account.asset.sell</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="asset_id"/>
+                    <field name="action" widget="radio" options="{'horizontal': true}"/>
+                    <field name="date"/>
+                    <field name="invoice_id" invisible="action != 'sell'"/>
+                    <field name="invoice_line_id" invisible="action != 'sell'"/>
+                    <field name="gain_account_id"/>
+                    <field name="loss_account_id"/>
+                    <field name="note"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Konfirmasi" class="btn-primary"/>
+                    <button special="cancel" string="Batal"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_account_asset_sell" model="ir.actions.act_window">
+        <field name="name">Jual / Lepas Aset</field>
+        <field name="res_model">account.asset.sell</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="view_account_asset_modify_form" model="ir.ui.view">
+        <field name="name">account.asset.modify.form</field>
+        <field name="model">account.asset.modify</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="asset_id"/>
+                    <field name="date"/>
+                    <field name="method_number"/>
+                    <field name="salvage_value"/>
+                    <field name="currency_id" invisible="1"/>
+                    <field name="note"/>
+                </group>
+                <footer>
+                    <button name="action_modify" type="object" string="Ubah" class="btn-primary"/>
+                    <button special="cancel" string="Batal"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_account_asset_modify" model="ir.actions.act_window">
+        <field name="name">Ubah Penyusutan</field>
+        <field name="res_model">account.asset.modify</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

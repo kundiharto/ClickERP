@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="mail_template_followup" model="mail.template">
+        <field name="name">Pengingat Pembayaran</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="subject">Pengingat pembayaran dari {{ object.company_id.name or user.company_id.name }}</field>
+        <field name="email_from">{{ user.email_formatted }}</field>
+        <field name="partner_to">{{ object.id }}</field>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html" type="html">
+<div style="font-family: Arial, sans-serif; font-size: 14px;">
+    <p>Yth. <t t-out="object.name or ''">Pelanggan</t>,</p>
+    <p>Berdasarkan catatan kami, faktur berikut telah melewati tanggal jatuh tempo. Mohon segera melakukan pembayaran. Jika sudah membayar, abaikan pesan ini.</p>
+    <t t-out="ctx.get('followup_table') or ''"/>
+    <p>Terima kasih atas kerja samanya.</p>
+    <p><t t-out="user.name or ''">Admin</t><br/><t t-out="object.company_id.name or user.company_id.name or ''">Perusahaan</t></p>
+</div>
+        </field>
+    </record>
+</odoo>

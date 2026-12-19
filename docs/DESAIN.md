@@ -79,3 +79,11 @@ Palet dan logo final (logo sekarang placeholder orisinal), daftar string "Odoo" 
 - **Hak akses:** semua kueri dengan env pengguna (tanpa sudo); pengguna tanpa hak akuntansi ditolak. **Alat AI:** `financial_report` (hanya baca).
 - **Tes:** 17 tes dengan jurnal sungguhan (faktur, tagihan, pembayaran) pada rentang tahun terisolasi: konsistensi L/R–Neraca, persamaan akuntansi, laba tahun lalu, bandingkan, draf, neraca saldo seimbang, saldo berjalan & paginasi, umur & pelunasan sebagai-dari, drill-down tepat, parser aritmetika, rumus melingkar, ACL, alat AI.
 - **Batas v1:** mata uang perusahaan terpilih harus sama; PDF belum (ada Cetak browser); filter jurnal/analitik/mitra belum di UI; Arus Kas, Laporan Pajak (butuh `tax_tags` + validasi pajak) dan Anggaran adalah modul lanjutan (A8, A10).
+
+
+## Tahap 7 — Modul akuntansi lanjutan, selesai 2026-12-19 (belum di-commit)
+Semua modul LGPL-3, di atas model bawaan Community 20, tes dengan jurnal sungguhan pada tahun terisolasi (2030–2045):
+- `clickerp_bank_import` (16 tes), `clickerp_bank_reconcile` (17; antarmuka OWL "Bank Matching"), `clickerp_account_asset` (18), `clickerp_account_deferred` (10), `clickerp_payment_batch` (10), `clickerp_account_followup` (11), `clickerp_account_budget` (8), `clickerp_account_closing` (6), `clickerp_account_loan` (9), `clickerp_account_reports_extra` (3), `clickerp_invoice_ai` (9).
+- **Keputusan:** `clickerp_year_end` dinamai `clickerp_account_closing`; Penutupan Tahunan memakai kunci tanggal bawaan (`fiscalyear_lock_date`) setelah semua pemeriksaan bebas galat — Odoo sendiri menolak penguncian bila masih ada mutasi bank belum direkonsiliasi. Digitalisasi faktur mengirim lampiran ke penyedia AI yang sama dengan `clickerp_ai`; isi dokumen diperlakukan sebagai data (instruksi anti-injeksi + tes), hasil selalu draf, posting otomatis hanya bila mode "otomatis" aktif dan mitra diset "Selalu".
+- **Jebakan Odoo 20 baru:** `res.bank` dihapus; Binary → `BinaryBytes`/`.content`; `account.payment.state` = draft/paid/reconciled/canceled/rejected (gunakan `is_matched` untuk "sudah dicocokkan bank"); kolom analitik per rencana (`plan._column_name()`), bukan `account_id`; `search` pada field non-stored menerima OrderedSet; `read_group` → `_read_group`.
+- **Total tes seluruh proyek:** 195, semuanya lulus pada jalankan gabungan.

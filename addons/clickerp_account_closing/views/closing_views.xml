@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_closing_list" model="ir.ui.view">
+        <field name="name">clickerp.closing.list</field>
+        <field name="model">clickerp.closing</field>
+        <field name="arch" type="xml">
+            <list><field name="name"/><field name="date_from"/><field name="date_to"/><field name="profit"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'" decoration-warning="state in ('reviewed','validated')" decoration-success="state == 'submitted'"/></list>
+        </field>
+    </record>
+    <record id="view_closing_form" model="ir.ui.view">
+        <field name="name">clickerp.closing.form</field>
+        <field name="model">clickerp.closing</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_review" type="object" string="Tinjau" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_refresh_checks" type="object" string="Periksa Ulang" invisible="state not in ('draft','reviewed')"/>
+                    <button name="action_validate" type="object" string="Validasi" class="btn-primary" invisible="state != 'reviewed'"/>
+                    <button name="action_closing_entry" type="object" string="Buat Entri Penutup" invisible="closing_move_id or state == 'submitted'"/>
+                    <button name="action_submit" type="object" string="Tandai sebagai Diajukan" class="btn-primary" invisible="state != 'validated'"/>
+                    <button name="action_reset" type="object" string="Setel Ulang ke Draf" invisible="state in ('draft','submitted')"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company" readonly="state != 'draft'"/>
+                            <field name="date_from" readonly="state != 'draft'"/>
+                            <field name="date_to" readonly="state != 'draft'"/>
+                            <field name="journal_id"/>
+                        </group>
+                        <group>
+                            <field name="receivable_total"/>
+                            <field name="payable_total"/>
+                            <field name="profit"/>
+                            <field name="closing_move_id"/>
+                        </group>
+                    </group>
+                    <field name="has_errors" invisible="1"/>
+                    <notebook>
+                        <page string="Pemeriksaan Penutupan" name="checks">
+                            <field name="check_ids">
+                                <list decoration-danger="state == 'error'" decoration-warning="state == 'warning'" decoration-success="state == 'ok'" create="0" delete="0">
+                                    <field name="name"/><field name="count"/><field name="amount"/><field name="note"/><field name="state" widget="badge"/>
+                                    <button name="action_open" type="object" string="Lihat" icon="fa-search" invisible="count == 0"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_closing" model="ir.actions.act_window">
+        <field name="name">Penutupan Tahunan</field>
+        <field name="res_model">clickerp.closing</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_closing" name="Penutupan Tahunan" parent="account.account_audit_menu" action="action_closing" sequence="30" groups="account.group_account_manager"/>
+</odoo>

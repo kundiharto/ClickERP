@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_loan_list" model="ir.ui.view">
+        <field name="name">account.loan.list</field>
+        <field name="model">account.loan</field>
+        <field name="arch" type="xml">
+            <list><field name="name"/><field name="date"/><field name="amount" sum="Total"/><field name="interest_rate"/><field name="duration"/><field name="outstanding" sum="Total"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'" decoration-success="state == 'running'"/></list>
+        </field>
+    </record>
+    <record id="view_loan_form" model="ir.ui.view">
+        <field name="name">account.loan.form</field>
+        <field name="model">account.loan</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_compute" type="object" string="Hitung" invisible="state != 'draft'"/>
+                    <button name="action_confirm" type="object" string="Validasi" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_close" type="object" string="Close" invisible="state != 'running'"/>
+                    <button name="action_draft" type="object" string="Setel Ulang ke Draf" invisible="state not in ('running','canceled')"/>
+                    <button name="action_cancel" type="object" string="Batalkan" invisible="state != 'draft'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_moves" type="object" class="oe_stat_button" icon="fa-bars" invisible="move_count == 0">
+                            <field name="move_count" widget="statinfo" string="Entri"/>
+                        </button>
+                    </div>
+                    <div class="oe_title"><h1><field name="name" placeholder="KPR Gedung Kantor" readonly="state != 'draft'"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="amount" readonly="state != 'draft'"/>
+                            <field name="interest_rate" readonly="state != 'draft'"/>
+                            <field name="duration" readonly="state != 'draft'"/>
+                            <field name="method" readonly="state != 'draft'"/>
+                            <field name="date" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="partner_id" readonly="state != 'draft'"/>
+                            <field name="journal_id" readonly="state != 'draft'"/>
+                            <field name="loan_account_id" readonly="state != 'draft'"/>
+                            <field name="interest_account_id" readonly="state != 'draft'"/>
+                            <field name="payment_account_id" readonly="state != 'draft'"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Jadwal Angsuran" name="schedule">
+                            <field name="line_ids" readonly="1">
+                                <list decoration-success="state == 'posted'" decoration-info="state == 'draft'">
+                                    <field name="sequence"/><field name="date"/><field name="principal"/><field name="interest"/><field name="payment"/><field name="remaining"/>
+                                    <field name="move_id"/><field name="state" widget="badge"/>
+                                </list>
+                            </field>
+                            <group class="oe_subtotal_footer"><field name="total_interest"/><field name="total_payment"/><field name="outstanding"/></group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_loan" model="ir.actions.act_window">
+        <field name="name">Pinjaman</field>
+        <field name="res_model">account.loan</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Analisis Pinjaman -->
+    <record id="view_loan_line_pivot" model="ir.ui.view">
+        <field name="name">account.loan.line.pivot</field>
+        <field name="model">account.loan.line</field>
+        <field name="arch" type="xml">
+            <pivot><field name="loan_id" type="row"/><field name="date" interval="month" type="col"/><field name="principal" type="measure"/><field name="interest" type="measure"/><field name="payment" type="measure"/></pivot>
+        </field>
+    </record>
+    <record id="view_loan_line_list" model="ir.ui.view">
+        <field name="name">account.loan.line.list</field>
+        <field name="model">account.loan.line</field>
+        <field name="arch" type="xml">
+            <list><field name="loan_id"/><field name="sequence"/><field name="date"/><field name="principal" sum="Total"/><field name="interest" sum="Total"/><field name="payment" sum="Total"/><field name="state"/></list>
+        </field>
+    </record>
+    <record id="view_loan_line_search" model="ir.ui.view">
+        <field name="name">account.loan.line.search</field>
+        <field name="model">account.loan.line</field>
+        <field name="arch" type="xml">
+            <search><field name="loan_id"/><filter name="running" string="Pinjaman Berjalan" domain="[('loan_state','=','running')]"/>
+                <group><filter name="by_loan" string="Pinjaman" context="{'group_by':'loan_id'}"/><filter name="by_month" string="Bulan" context="{'group_by':'date:month'}"/></group></search>
+        </field>
+    </record>
+    <record id="action_loan_analysis" model="ir.actions.act_window">
+        <field name="name">Analisis Pinjaman</field>
+        <field name="res_model">account.loan.line</field>
+        <field name="view_mode">pivot,list</field>
+        <field name="context">{'search_default_running': 1}</field>
+    </record>
+
+    <record id="ir_cron_loan_installments" model="ir.cron">
+        <field name="name">Pinjaman: posting angsuran jatuh tempo</field>
+        <field name="model_id" ref="model_account_loan"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_post_installments()</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+
+    <menuitem id="menu_loan" name="Pinjaman" parent="account.menu_finance_entries" action="action_loan" sequence="50" groups="account.group_account_user"/>
+    <menuitem id="menu_loan_analysis" name="Analisis Pinjaman" parent="account.account_reports_management_menu" action="action_loan_analysis" sequence="40" groups="account.group_account_readonly"/>
+</odoo>

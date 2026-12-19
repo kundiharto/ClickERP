@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="report_budget" model="account.report">
+        <field name="name">Laporan Anggaran</field>
+        <field name="clickerp_key">laporan_anggaran</field>
+        <field name="clickerp_handler">budget</field>
+        <field name="availability_condition">always</field>
+        <field name="filter_date_range" eval="True"/>
+        <field name="default_opening_date_filter">this_year</field>
+    </record>
+    <record id="action_report_budget" model="ir.actions.client">
+        <field name="name">Laporan Anggaran</field>
+        <field name="tag">clickerp_account_reports.viewer</field>
+        <field name="context" eval="{'report_id': ref('report_budget')}"/>
+    </record>
+    <menuitem id="menu_report_budget" name="Laporan Anggaran" parent="account.account_reports_management_menu" action="action_report_budget" sequence="30"/>
+</odoo>

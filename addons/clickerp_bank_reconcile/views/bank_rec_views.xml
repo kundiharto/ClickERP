@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_clickerp_bank_matching" model="ir.actions.client">
+        <field name="name">Rekonsiliasi</field>
+        <field name="tag">clickerp_bank_reconcile.matching</field>
+    </record>
+    <menuitem id="menu_clickerp_bank_matching" name="Rekonsiliasi" parent="account.account_transactions_menu"
+              action="action_clickerp_bank_matching" sequence="10"/>
+
+    <!-- Netting item jurnal (tanpa transaksi bank): daftar Item Jurnal > Tindakan > Rekonsiliasi -->
+    <record id="action_clickerp_reconcile_lines" model="ir.actions.server">
+        <field name="name">Rekonsiliasi</field>
+        <field name="model_id" ref="account.model_account_move_line"/>
+        <field name="binding_model_id" ref="account.model_account_move_line"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">action = records.action_clickerp_reconcile_selected()</field>
+    </record>
+</odoo>

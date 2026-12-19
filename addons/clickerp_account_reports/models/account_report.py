@@ -126,7 +126,7 @@ class AccountReport(models.Model):
             'options': self._clickerp_public(options),
             'presets': [{'key': k, 'label': lbl, **{f: v.isoformat() for f, v in zip(('date_from', 'date_to'), preset_range(k, today, self.env.company))}}
                         for k, lbl in PRESETS],
-            'columns': ev.column_defs(), 'lines': ev.build_lines(),
+            'columns': ev.column_defs(), 'lines': ev.build_lines(), 'actions': ev.custom_actions(),
             'currency': self.env.company.currency_id.name,
         }
 
@@ -136,6 +136,13 @@ class AccountReport(models.Model):
         if not hasattr(ev, 'unfold'):
             raise UserError('Baris ini tidak dapat dibuka.')
         return ev.unfold(token)
+
+    def clickerp_custom_action(self, user_options, key):
+        self.ensure_one()
+        ev = make_report(self, self._clickerp_options(user_options))
+        if key not in {a['key'] for a in ev.custom_actions()}:
+            raise UserError('Aksi tidak tersedia untuk laporan ini.')
+        return getattr(ev, f'do_{key}')()
 
     def clickerp_audit(self, user_options, token):
         self.ensure_one()

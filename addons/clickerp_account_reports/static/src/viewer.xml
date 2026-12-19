@@ -5,6 +5,9 @@
             <div class="clickerp_acc_toolbar d-print-none">
                 <div class="d-flex align-items-center gap-2 flex-wrap px-4 py-3">
                     <h4 class="mb-0 me-auto" t-out="this.state.data?.report.name or 'Laporan'"/>
+                    <t t-foreach="this.state.data?.actions or []" t-as="a" t-key="a.key">
+                        <button class="btn btn-sm btn-outline-primary" t-on-click="() => this.runCustom(a)" t-out="a.label"/>
+                    </t>
                     <button class="btn btn-sm btn-outline-secondary" t-att-disabled="!this.state.data" t-on-click="this.unfoldAll">
                         <t t-out="this.state.opts.unfold_all ? 'Ciutkan semua' : 'Buka semua'"/>
                     </button>

@@ -292,6 +292,10 @@ class Evaluator:
         return {'total': safe_arith(REF.sub(sub, formula)), 'groups': {}, 'domain': None}
 
     # ---------------------------------------------------------------- keluaran
+    def custom_actions(self):
+        """Tombol aksi khusus laporan: [{'key','label'}]; dijalankan lewat do_<key>() pada kelas laporan."""
+        return []
+
     def column_defs(self):
         cols = self.report.column_ids
         out = []
