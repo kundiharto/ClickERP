@@ -76,7 +76,8 @@
     <record id="view_role_list" model="ir.ui.view">
         <field name="name">clickerp.sign.role.list</field>
         <field name="model">clickerp.sign.role</field>
-        <field name="arch" type="xml"><list editable="bottom"><field name="sequence" widget="handle"/><field name="name"/><field name="color" widget="color_picker"/></list></field>
+        <field name="arch" type="xml">
+<list editable="bottom"><field name="sequence" widget="handle"/><field name="name"/><field name="color" widget="color_picker"/></list></field>
     </record>
     <record id="action_tag" model="ir.actions.act_window">
         <field name="name">Label</field>
@@ -86,6 +87,7 @@
     <record id="view_tag_list" model="ir.ui.view">
         <field name="name">clickerp.sign.tag.list</field>
         <field name="model">clickerp.sign.tag</field>
-        <field name="arch" type="xml"><list editable="bottom"><field name="name"/><field name="color" widget="color_picker"/></list></field>
+        <field name="arch" type="xml">
+<list editable="bottom"><field name="name"/><field name="color" widget="color_picker"/></list></field>
     </record>
 </odoo>

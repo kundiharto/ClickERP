@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_root" name="Langganan" web_icon="clickerp_subscriptions,static/description/icon.png" sequence="44" groups="sales_team.group_sale_salesman"/>
+    <menuitem id="menu_subscriptions" name="Langganan" parent="menu_root" sequence="10"/>
+    <menuitem id="menu_sub_all" name="Langganan" parent="menu_subscriptions" action="action_subscription_all" sequence="10"/>
+    <menuitem id="menu_sub_quotes" name="Penawaran" parent="menu_subscriptions" action="action_subscription_quotes" sequence="20"/>
+    <menuitem id="menu_reporting" name="Laporan" parent="menu_root" sequence="50"/>
+    <menuitem id="menu_mrr_snapshot" name="Rincian MRR" parent="menu_reporting" action="action_mrr_snapshot" sequence="10"/>
+    <menuitem id="menu_mrr_analysis" name="Analisis MRR" parent="menu_reporting" action="action_mrr_analysis" sequence="20"/>
+    <menuitem id="menu_retention" name="Retensi &amp; Churn" parent="menu_reporting" action="action_retention" sequence="30"/>
+    <menuitem id="menu_config" name="Konfigurasi" parent="menu_root" sequence="90" groups="group_subscription_manager"/>
+    <menuitem id="menu_plan" name="Plan Berulang" parent="menu_config" action="action_plan" sequence="10"/>
+    <menuitem id="menu_reason" name="Alasan Penutupan" parent="menu_config" action="action_reason" sequence="20"/>
+</odoo>

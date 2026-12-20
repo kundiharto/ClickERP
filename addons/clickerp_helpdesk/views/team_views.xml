@@ -88,7 +88,8 @@
     <record id="view_team_list" model="ir.ui.view">
         <field name="name">clickerp.helpdesk.team.list</field>
         <field name="model">clickerp.helpdesk.team</field>
-        <field name="arch" type="xml"><list><field name="sequence" widget="handle"/><field name="name"/><field name="visibility"/><field name="assign_method"/><field name="open_count"/></list></field>
+        <field name="arch" type="xml">
+<list><field name="sequence" widget="handle"/><field name="name"/><field name="visibility"/><field name="assign_method"/><field name="open_count"/></list></field>
     </record>
     <record id="action_team_dashboard" model="ir.actions.act_window">
         <field name="name">Helpdesk</field>
@@ -104,19 +105,23 @@
     <record id="view_stage_list" model="ir.ui.view">
         <field name="name">clickerp.helpdesk.stage.list</field>
         <field name="model">clickerp.helpdesk.stage</field>
-        <field name="arch" type="xml"><list editable="bottom"><field name="sequence" widget="handle"/><field name="name"/><field name="fold"/><field name="rating_request"/><field name="template_id"/><field name="team_ids" widget="many2many_tags"/></list></field>
+        <field name="arch" type="xml">
+<list editable="bottom"><field name="sequence" widget="handle"/><field name="name"/><field name="fold"/><field name="rating_request"/><field name="template_id"/><field name="team_ids" widget="many2many_tags"/></list></field>
     </record>
     <record id="action_stage" model="ir.actions.act_window"><field name="name">Tahap</field><field name="res_model">clickerp.helpdesk.stage</field><field name="view_mode">list</field></record>
 
     <record id="view_sla_list" model="ir.ui.view">
         <field name="name">clickerp.helpdesk.sla.list</field>
         <field name="model">clickerp.helpdesk.sla</field>
-        <field name="arch" type="xml"><list editable="bottom"><field name="name"/><field name="team_id"/><field name="priority"/><field name="tag_ids" widget="many2many_tags"/><field name="stage_id"/><field name="time_hours"/></list></field>
+        <field name="arch" type="xml">
+<list editable="bottom"><field name="name"/><field name="team_id"/><field name="priority"/><field name="tag_ids" widget="many2many_tags"/><field name="stage_id"/><field name="time_hours"/></list></field>
     </record>
     <record id="action_sla" model="ir.actions.act_window"><field name="name">Kebijakan SLA</field><field name="res_model">clickerp.helpdesk.sla</field><field name="view_mode">list</field></record>
 
-    <record id="view_type_list" model="ir.ui.view"><field name="name">clickerp.helpdesk.type.list</field><field name="model">clickerp.helpdesk.type</field><field name="arch" type="xml"><list editable="bottom"><field name="name"/></list></field></record>
+    <record id="view_type_list" model="ir.ui.view"><field name="name">clickerp.helpdesk.type.list</field><field name="model">clickerp.helpdesk.type</field><field name="arch" type="xml">
+<list editable="bottom"><field name="name"/></list></field></record>
     <record id="action_type" model="ir.actions.act_window"><field name="name">Tipe Tiket</field><field name="res_model">clickerp.helpdesk.type</field><field name="view_mode">list</field></record>
-    <record id="view_tag_list" model="ir.ui.view"><field name="name">clickerp.helpdesk.tag.list</field><field name="model">clickerp.helpdesk.tag</field><field name="arch" type="xml"><list editable="bottom"><field name="name"/><field name="color" widget="color_picker"/></list></field></record>
+    <record id="view_tag_list" model="ir.ui.view"><field name="name">clickerp.helpdesk.tag.list</field><field name="model">clickerp.helpdesk.tag</field><field name="arch" type="xml">
+<list editable="bottom"><field name="name"/><field name="color" widget="color_picker"/></list></field></record>
     <record id="action_tag" model="ir.actions.act_window"><field name="name">Label</field><field name="res_model">clickerp.helpdesk.tag</field><field name="view_mode">list</field></record>
 </odoo>

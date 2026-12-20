@@ -56,3 +56,20 @@ class TestBundles(HttpCase):
     def test_spreadsheet_bundle_has_editor(self):
         content = self._bundle('spreadsheet.o_spreadsheet')
         self.assertIn('clickerp_spreadsheet_editor', content)
+
+
+@tagged('post_install', '-at_install', 'clickerp_roles')
+class TestXmlConventions(TransactionCase):
+
+    def test_arch_field_is_followed_by_whitespace(self):
+        """Odoo 20 gagal membaca arch dari berkas bila `<field name="arch" type="xml">` langsung diikuti tag (TypeError NoneType + str)."""
+        base = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        offenders = []
+        for module in os.listdir(base):
+            if not module.startswith('clickerp_'):
+                continue
+            for root, _dirs, files in os.walk(os.path.join(base, module)):
+                for f in files:
+                    if f.endswith('.xml') and re.search(r'<field name="arch" type="xml">(?=<)', open(os.path.join(root, f)).read()):
+                        offenders.append(os.path.join(module, f))
+        self.assertEqual(offenders, [])

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="plan_monthly" model="clickerp.subscription.plan"><field name="name">Bulanan</field><field name="billing_number">1</field><field name="billing_unit">month</field><field name="sequence">10</field></record>
+    <record id="plan_yearly" model="clickerp.subscription.plan"><field name="name">Tahunan</field><field name="billing_number">1</field><field name="billing_unit">year</field><field name="sequence">20</field></record>
+
+    <record id="reason_renewed" model="clickerp.subscription.close.reason"><field name="name">Diperpanjang (otomatis oleh sistem)</field><field name="is_system" eval="True"/><field name="sequence">1</field></record>
+    <record id="reason_unpaid" model="clickerp.subscription.close.reason"><field name="name">Faktur tidak dibayar</field><field name="is_system" eval="True"/><field name="sequence">2</field></record>
+    <record id="reason_other" model="clickerp.subscription.close.reason"><field name="name">Lainnya</field><field name="sequence">90</field></record>
+    <record id="reason_expensive" model="clickerp.subscription.close.reason"><field name="name">Terlalu mahal</field><field name="sequence">10</field></record>
+    <record id="reason_unused" model="clickerp.subscription.close.reason"><field name="name">Tidak lagi dipakai</field><field name="sequence">20</field></record>
+    <record id="reason_competitor" model="clickerp.subscription.close.reason"><field name="name">Pindah ke pesaing</field><field name="sequence">30</field></record>
+
+    <record id="cron_invoice" model="ir.cron">
+        <field name="name">Langganan: tagih otomatis</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_invoice_subscriptions()</field>
+        <field name="interval_number">1</field><field name="interval_type">days</field>
+    </record>
+    <record id="cron_close" model="ir.cron">
+        <field name="name">Langganan: penutupan terjadwal &amp; otomatis</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_auto_close_and_scheduled()</field>
+        <field name="interval_number">1</field><field name="interval_type">days</field>
+    </record>
+</odoo>

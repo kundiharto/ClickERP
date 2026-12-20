@@ -1,0 +1,12 @@
+id,name,model_id,group_id/id,operation,domain
+access_plan_user,plan.user,clickerp.subscription.plan,sales_team.group_sale_salesman,r,
+access_plan_manager,plan.manager,clickerp.subscription.plan,group_subscription_manager,crud,
+access_planprice_user,planprice.user,clickerp.subscription.plan.price,sales_team.group_sale_salesman,r,
+access_planprice_manager,planprice.manager,clickerp.subscription.plan.price,group_subscription_manager,crud,
+access_reason_user,reason.user,clickerp.subscription.close.reason,sales_team.group_sale_salesman,r,
+access_reason_manager,reason.manager,clickerp.subscription.close.reason,group_subscription_manager,crud,
+access_log_user,log.user,clickerp.subscription.log,sales_team.group_sale_salesman,r,
+access_log_manager,log.manager,clickerp.subscription.log,group_subscription_manager,crud,
+access_company_clickerp_subscription_plan,clickerp.subscription.plan.company,clickerp.subscription.plan,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_company_clickerp_subscription_log,clickerp.subscription.log.company,clickerp.subscription.log,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_wizard_user,wizard.user,clickerp.subscription.close.wizard,sales_team.group_sale_salesman,crud,

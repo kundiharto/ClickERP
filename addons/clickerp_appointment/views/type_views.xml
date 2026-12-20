@@ -92,7 +92,8 @@
     <record id="view_type_list" model="ir.ui.view">
         <field name="name">clickerp.appointment.type.list</field>
         <field name="model">clickerp.appointment.type</field>
-        <field name="arch" type="xml"><list><field name="sequence" widget="handle"/><field name="name"/><field name="book_on"/><field name="duration" widget="float_time"/><field name="published"/><field name="booking_count"/></list></field>
+        <field name="arch" type="xml">
+<list><field name="sequence" widget="handle"/><field name="name"/><field name="book_on"/><field name="duration" widget="float_time"/><field name="published"/><field name="booking_count"/></list></field>
     </record>
     <record id="action_type" model="ir.actions.act_window">
         <field name="name">Janji Temu</field>
@@ -102,7 +103,8 @@
     <record id="view_resource_list" model="ir.ui.view">
         <field name="name">clickerp.appointment.resource.list</field>
         <field name="model">clickerp.appointment.resource</field>
-        <field name="arch" type="xml"><list editable="bottom"><field name="name"/><field name="capacity"/><field name="appointment_type_ids" widget="many2many_tags"/></list></field>
+        <field name="arch" type="xml">
+<list editable="bottom"><field name="name"/><field name="capacity"/><field name="appointment_type_ids" widget="many2many_tags"/></list></field>
     </record>
     <record id="action_resource" model="ir.actions.act_window"><field name="name">Resource</field><field name="res_model">clickerp.appointment.resource</field><field name="view_mode">list</field></record>
 </odoo>

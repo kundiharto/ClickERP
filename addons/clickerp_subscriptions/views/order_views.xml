@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- wizard penutupan -->
+    <record id="view_close_wizard" model="ir.ui.view">
+        <field name="name">clickerp.subscription.close.wizard.form</field>
+        <field name="model">clickerp.subscription.close.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="order_id" invisible="1"/>
+                    <field name="reason_id" required="1" options="{'no_create': True}" domain="[('is_system', '=', False)]"/>
+                    <field name="at_end_of_period"/>
+                </group>
+                <footer>
+                    <button name="action_close" type="object" string="Tutup Langganan" class="btn-primary"/>
+                    <button string="Batal" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_close_wizard" model="ir.actions.act_window">
+        <field name="name">Tutup Langganan</field>
+        <field name="res_model">clickerp.subscription.close.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="sale.model_sale_order"/>
+        <field name="binding_view_types">form</field>
+    </record>
+    <record id="view_order_form_subscription" model="ir.ui.view">
+        <field name="name">sale.order.form.subscription</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_sub_renew" type="object" string="Perpanjang" invisible="not plan_id or sub_state not in ('progress', 'paused')"/>
+                <button name="action_sub_upsell" type="object" string="Upsell" invisible="not plan_id or sub_state != 'progress'"/>
+                <button name="action_invoice_now" type="object" string="Tagih Sekarang" invisible="not plan_id or sub_state != 'progress'" groups="clickerp_subscriptions.group_subscription_user"/>
+                <button name="action_sub_pause" type="object" string="Jeda" invisible="not plan_id or sub_state != 'progress'"/>
+                <button name="action_sub_resume" type="object" string="Lanjutkan" invisible="not plan_id or sub_state != 'paused'"/>
+                <button name="%(action_close_wizard)d" type="action" string="Tutup Langganan" invisible="not plan_id or sub_state not in ('progress', 'paused')"/>
+                <button name="action_sub_reopen" type="object" string="Buka Kembali" invisible="not plan_id or sub_state not in ('churn', 'closed')" groups="clickerp_subscriptions.group_subscription_manager"/>
+                <button name="action_mark_payment_failed" type="object" string="Tandai Pembayaran Gagal" invisible="not plan_id or sub_state != 'progress' or sub_payment_failed" groups="clickerp_subscriptions.group_subscription_manager"/>
+                <button name="action_clear_exception" type="object" string="Keluarkan dari Pengecualian" invisible="not sub_exception" groups="clickerp_subscriptions.group_subscription_manager"/>
+                <field name="sub_state" widget="statusbar" statusbar_visible="progress,paused,churn" invisible="not plan_id"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_sub_invoices" type="object" class="oe_stat_button" icon="fa-money" invisible="not plan_id or sub_invoice_count == 0">
+                    <field name="sub_invoice_count" widget="statinfo" string="Faktur Langganan"/>
+                </button>
+                <button name="action_open_sub_children" type="object" class="oe_stat_button" icon="fa-history" invisible="sub_child_count == 0">
+                    <field name="sub_child_count" widget="statinfo" string="Riwayat"/>
+                </button>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="plan_id" readonly="sub_state not in ('draft',)"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Langganan" name="subscription" invisible="not plan_id">
+                    <group>
+                        <group>
+                            <field name="sub_kind"/>
+                            <field name="sub_origin_id"/>
+                            <field name="sub_start_date"/>
+                            <field name="sub_next_invoice_date"/>
+                            <field name="sub_close_date"/>
+                            <field name="sub_close_reason_id"/>
+                        </group>
+                        <group>
+                            <field name="sub_mrr"/>
+                            <field name="sub_arr"/>
+                            <field name="sub_exception"/>
+                            <field name="sub_payment_failed"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_order_list_subscription" model="ir.ui.view">
+        <field name="name">sale.order.list.subscription</field>
+        <field name="model">sale.order</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="plan_id"/>
+                <field name="sub_start_date"/>
+                <field name="sub_next_invoice_date"/>
+                <field name="sub_mrr" sum="MRR"/>
+                <field name="sub_arr" sum="ARR"/>
+                <field name="sub_state" widget="badge" decoration-success="sub_state == 'progress'" decoration-warning="sub_state == 'paused'" decoration-danger="sub_state == 'churn'"/>
+                <field name="currency_id" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_order_search_subscription" model="ir.ui.view">
+        <field name="name">sale.order.search.subscription</field>
+        <field name="model">sale.order</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/><field name="partner_id"/><field name="plan_id"/>
+                <filter name="progress" string="Dalam Proses" domain="[('sub_state', '=', 'progress')]"/>
+                <filter name="churn" string="Berhenti" domain="[('sub_state', '=', 'churn')]"/>
+                <filter name="exception" string="Pengecualian" domain="[('sub_exception', '=', True)]"/>
+                <group>
+                    <filter name="g_plan" string="Plan" context="{'group_by': 'plan_id'}"/>
+                    <filter name="g_state" string="Status" context="{'group_by': 'sub_state'}"/>
+                    <filter name="g_reason" string="Alasan Penutupan" context="{'group_by': 'sub_close_reason_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_subscription_all" model="ir.actions.act_window">
+        <field name="name">Langganan</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+        <field name="domain">[('plan_id', '!=', False), ('sub_state', 'not in', ('draft', 'merged'))]</field>
+        <field name="context">{'search_default_progress': 1}</field>
+        <field name="search_view_id" ref="view_order_search_subscription"/>
+    </record>
+    <record id="action_subscription_all_list" model="ir.actions.act_window.view">
+        <field name="sequence">1</field><field name="view_mode">list</field>
+        <field name="view_id" ref="view_order_list_subscription"/>
+        <field name="act_window_id" ref="action_subscription_all"/>
+    </record>
+    <record id="action_subscription_quotes" model="ir.actions.act_window">
+        <field name="name">Penawaran Langganan</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('plan_id', '!=', False), ('sub_state', '=', 'draft')]</field>
+        <field name="context">{'default_sub_kind': 'new'}</field>
+    </record>
+
+    <record id="view_product_form_recurring" model="ir.ui.view">
+        <field name="name">product.template.form.recurring</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='sale_ok']/.." position="after">
+                <span class="d-inline-block"><field name="clickerp_recurring"/><label for="clickerp_recurring"/></span>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

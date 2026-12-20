@@ -3,26 +3,30 @@
     <record id="view_role_list" model="ir.ui.view">
         <field name="name">clickerp.planning.role.list</field>
         <field name="model">clickerp.planning.role</field>
-        <field name="arch" type="xml"><list editable="bottom"><field name="sequence" widget="handle"/><field name="name"/><field name="color" widget="color_picker"/></list></field>
+        <field name="arch" type="xml">
+<list editable="bottom"><field name="sequence" widget="handle"/><field name="name"/><field name="color" widget="color_picker"/></list></field>
     </record>
     <record id="view_role_form" model="ir.ui.view">
         <field name="name">clickerp.planning.role.form</field>
         <field name="model">clickerp.planning.role</field>
-        <field name="arch" type="xml"><form><sheet><group><field name="name"/><field name="color" widget="color_picker"/><field name="employee_ids" widget="many2many_tags"/><field name="resource_ids" widget="many2many_tags"/></group></sheet></form></field>
+        <field name="arch" type="xml">
+<form><sheet><group><field name="name"/><field name="color" widget="color_picker"/><field name="employee_ids" widget="many2many_tags"/><field name="resource_ids" widget="many2many_tags"/></group></sheet></form></field>
     </record>
     <record id="action_role" model="ir.actions.act_window"><field name="name">Peran</field><field name="res_model">clickerp.planning.role</field><field name="view_mode">list,form</field></record>
 
     <record id="view_template_list" model="ir.ui.view">
         <field name="name">clickerp.planning.template.list</field>
         <field name="model">clickerp.planning.template</field>
-        <field name="arch" type="xml"><list editable="bottom"><field name="name"/><field name="role_id"/><field name="start_time" widget="float_time"/><field name="duration" widget="float_time"/><field name="span_days"/></list></field>
+        <field name="arch" type="xml">
+<list editable="bottom"><field name="name"/><field name="role_id"/><field name="start_time" widget="float_time"/><field name="duration" widget="float_time"/><field name="span_days"/></list></field>
     </record>
     <record id="action_template" model="ir.actions.act_window"><field name="name">Templat Shift</field><field name="res_model">clickerp.planning.template</field><field name="view_mode">list</field></record>
 
     <record id="view_resource_material_list" model="ir.ui.view">
         <field name="name">resource.resource.material.list</field>
         <field name="model">resource.resource</field>
-        <field name="arch" type="xml"><list editable="bottom"><field name="name"/><field name="resource_type"/><field name="calendar_id"/><field name="company_id" groups="base.group_multi_company"/></list></field>
+        <field name="arch" type="xml">
+<list editable="bottom"><field name="name"/><field name="resource_type"/><field name="calendar_id"/><field name="company_id" groups="base.group_multi_company"/></list></field>
     </record>
     <record id="action_material" model="ir.actions.act_window">
         <field name="name">Material</field>

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_log_pivot" model="ir.ui.view">
+        <field name="name">clickerp.subscription.log.pivot</field>
+        <field name="model">clickerp.subscription.log</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="event" type="col"/>
+                <field name="date" interval="month" type="row"/>
+                <field name="mrr_change" type="measure"/>
+                <field name="arr_change" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="view_log_graph" model="ir.ui.view">
+        <field name="name">clickerp.subscription.log.graph</field>
+        <field name="model">clickerp.subscription.log</field>
+        <field name="arch" type="xml">
+            <graph type="bar" stacked="1">
+                <field name="date" interval="month"/>
+                <field name="event"/>
+                <field name="mrr_change" type="measure"/>
+            </graph>
+        </field>
+    </record>
+    <record id="view_log_list" model="ir.ui.view">
+        <field name="name">clickerp.subscription.log.list</field>
+        <field name="model">clickerp.subscription.log</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0">
+                <field name="date"/><field name="order_id"/><field name="partner_id"/><field name="plan_id"/>
+                <field name="event"/><field name="mrr_change" sum="Total"/><field name="mrr_after"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_log_search" model="ir.ui.view">
+        <field name="name">clickerp.subscription.log.search</field>
+        <field name="model">clickerp.subscription.log</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="partner_id"/><field name="order_id"/><field name="plan_id"/>
+                <filter name="f_churn" string="Churn" domain="[('event', '=', 'churn')]"/>
+                <filter name="f_new" string="Baru" domain="[('event', '=', 'new')]"/>
+                <group>
+                    <filter name="g_event" string="Peristiwa" context="{'group_by': 'event'}"/>
+                    <filter name="g_plan" string="Plan" context="{'group_by': 'plan_id'}"/>
+                    <filter name="g_month" string="Bulan" context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_mrr_analysis" model="ir.actions.act_window">
+        <field name="name">Analisis MRR</field>
+        <field name="res_model">clickerp.subscription.log</field>
+        <field name="view_mode">graph,pivot,list</field>
+        <field name="context">{'search_default_g_month': 1}</field>
+    </record>
+
+    <record id="view_order_pivot_sub" model="ir.ui.view">
+        <field name="name">sale.order.pivot.subscription</field>
+        <field name="model">sale.order</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="plan_id" type="row"/>
+                <field name="sub_state" type="col"/>
+                <field name="sub_mrr" type="measure"/>
+                <field name="sub_arr" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="action_retention" model="ir.actions.act_window">
+        <field name="name">Retensi &amp; Churn</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">pivot,list</field>
+        <field name="domain">[('plan_id', '!=', False), ('sub_state', 'in', ('churn', 'progress', 'paused', 'closed'))]</field>
+        <field name="context">{'pivot_measures': ['__count'], 'pivot_row_groupby': ['sub_close_reason_id'], 'pivot_column_groupby': ['plan_id']}</field>
+        <field name="search_view_id" ref="view_order_search_subscription"/>
+    </record>
+    <record id="action_mrr_snapshot" model="ir.actions.act_window">
+        <field name="name">Rincian MRR</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">pivot,list</field>
+        <field name="domain">[('plan_id', '!=', False), ('sub_state', 'in', ('progress', 'paused'))]</field>
+    </record>
+    <record id="action_mrr_snapshot_pivot" model="ir.actions.act_window.view">
+        <field name="sequence">1</field><field name="view_mode">pivot</field>
+        <field name="view_id" ref="view_order_pivot_sub"/>
+        <field name="act_window_id" ref="action_mrr_snapshot"/>
+    </record>
+</odoo>

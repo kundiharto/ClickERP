@@ -121,12 +121,14 @@
     <record id="view_ticket_pivot" model="ir.ui.view">
         <field name="name">clickerp.helpdesk.ticket.pivot</field>
         <field name="model">clickerp.helpdesk.ticket</field>
-        <field name="arch" type="xml"><pivot><field name="team_id" type="row"/><field name="stage_id" type="col"/><field name="hours_to_close" type="measure"/><field name="hours_to_first_response" type="measure"/></pivot></field>
+        <field name="arch" type="xml">
+<pivot><field name="team_id" type="row"/><field name="stage_id" type="col"/><field name="hours_to_close" type="measure"/><field name="hours_to_first_response" type="measure"/></pivot></field>
     </record>
     <record id="view_ticket_graph" model="ir.ui.view">
         <field name="name">clickerp.helpdesk.ticket.graph</field>
         <field name="model">clickerp.helpdesk.ticket</field>
-        <field name="arch" type="xml"><graph type="bar"><field name="team_id"/><field name="stage_id"/></graph></field>
+        <field name="arch" type="xml">
+<graph type="bar"><field name="team_id"/><field name="stage_id"/></graph></field>
     </record>
     <record id="action_ticket" model="ir.actions.act_window">
         <field name="name">Semua Tiket</field>
@@ -152,7 +154,8 @@
     <record id="view_ticket_rating_list" model="ir.ui.view">
         <field name="name">clickerp.helpdesk.ticket.rating.list</field>
         <field name="model">clickerp.helpdesk.ticket</field>
-        <field name="arch" type="xml"><list><field name="code"/><field name="name"/><field name="partner_id"/><field name="user_id"/><field name="rating_score"/><field name="rating_comment"/><field name="rating_date"/></list></field>
+        <field name="arch" type="xml">
+<list><field name="code"/><field name="name"/><field name="partner_id"/><field name="user_id"/><field name="rating_score"/><field name="rating_comment"/><field name="rating_date"/></list></field>
     </record>
     <record id="action_ticket_rating" model="ir.actions.act_window">
         <field name="name">Rating Pelanggan</field>
@@ -165,22 +168,26 @@
     <record id="view_ticket_sla_list" model="ir.ui.view">
         <field name="name">clickerp.helpdesk.ticket.sla.list</field>
         <field name="model">clickerp.helpdesk.ticket.sla</field>
-        <field name="arch" type="xml"><list decoration-success="status == 'success'" decoration-danger="status == 'failed'"><field name="ticket_id"/><field name="sla_id"/><field name="team_id"/><field name="deadline"/><field name="reached_on"/><field name="hours_to_reach"/><field name="status"/></list></field>
+        <field name="arch" type="xml">
+<list decoration-success="status == 'success'" decoration-danger="status == 'failed'"><field name="ticket_id"/><field name="sla_id"/><field name="team_id"/><field name="deadline"/><field name="reached_on"/><field name="hours_to_reach"/><field name="status"/></list></field>
     </record>
     <record id="view_ticket_sla_pivot" model="ir.ui.view">
         <field name="name">clickerp.helpdesk.ticket.sla.pivot</field>
         <field name="model">clickerp.helpdesk.ticket.sla</field>
-        <field name="arch" type="xml"><pivot><field name="team_id" type="row"/><field name="status" type="col"/><field name="hours_to_reach" type="measure"/></pivot></field>
+        <field name="arch" type="xml">
+<pivot><field name="team_id" type="row"/><field name="status" type="col"/><field name="hours_to_reach" type="measure"/></pivot></field>
     </record>
     <record id="view_ticket_sla_graph" model="ir.ui.view">
         <field name="name">clickerp.helpdesk.ticket.sla.graph</field>
         <field name="model">clickerp.helpdesk.ticket.sla</field>
-        <field name="arch" type="xml"><graph type="bar"><field name="team_id"/><field name="status"/></graph></field>
+        <field name="arch" type="xml">
+<graph type="bar"><field name="team_id"/><field name="status"/></graph></field>
     </record>
     <record id="view_ticket_sla_search" model="ir.ui.view">
         <field name="name">clickerp.helpdesk.ticket.sla.search</field>
         <field name="model">clickerp.helpdesk.ticket.sla</field>
-        <field name="arch" type="xml"><search><field name="ticket_id"/><field name="sla_id"/>
+        <field name="arch" type="xml">
+<search><field name="ticket_id"/><field name="sla_id"/>
             <filter name="failed" string="Gagal" domain="[('status', '=', 'failed')]"/><filter name="ongoing" string="Berjalan" domain="[('status', '=', 'ongoing')]"/><filter name="success" string="Berhasil" domain="[('status', '=', 'success')]"/>
             <group><filter name="g_team" string="Tim" context="{'group_by': 'team_id'}"/><filter name="g_sla" string="Kebijakan" context="{'group_by': 'sla_id'}"/></group></search></field>
     </record>

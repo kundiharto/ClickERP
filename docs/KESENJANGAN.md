@@ -25,7 +25,7 @@ Cabang `20.0` ada di semua repositori OCA, **tetapi hanya sedikit modul yang sud
 | Dokumen | `dms` **ada** (+ klasifikasi otomatis, field) | LGPL | **Adopsi** sebagai dasar Documents (B2) |
 | Knowledge/wiki | `document_page` (+ akses grup, referensi) **ada** | (AGPL, cek) | **Adopsi** sebagai dasar (B4) |
 | Helpdesk | `helpdesk_mgmt` (+ `_project`) **ada** | AGPL | **Adopsi** (B5), tambah SLA/AI bila perlu |
-| Kontrak/langganan | `contract` **belum** | — | Bangun sendiri (E1) |
+| Kontrak/langganan | `clickerp_subscriptions` ✅ | — | Plan, penagihan otomatis, perpanjang, upsell, tutup/churn, MRR/ARR |
 | Payroll / kontrak karyawan | `payroll`, `hr_contract` **belum** (repo `hr` kosong di 20.0) | — | Bangun sendiri (C0, C1) |
 | e-Faktur ID | `l10n_id_efaktur_oca` **belum** (Community sudah punya `l10n_id_efaktur_coretax`) | — | Tidak perlu |
 
@@ -82,7 +82,7 @@ Cabang `20.0` ada di semua repositori OCA, **tetapi hanya sedikit modul yang sud
 ## E. Penjualan & Pemasaran
 | # | Modul | Fitur | Ukuran | Catatan |
 |---|---|---|---|---|
-| E1 | `clickerp_subscriptions` | Paket berulang, penagihan otomatis, perpanjang, upsell, laporan MRR | L | Memakai A-modul untuk faktur |
+| E1 | `clickerp_subscriptions` | Paket berulang, penagihan otomatis, perpanjang, upsell, laporan MRR | L | ✅ Selesai (18 tes). **Belum:** pembayaran otomatis via token kartu (payment provider), eCommerce/portal self-service penuh, kohort retensi |
 | E2 | `clickerp_rental` | Produk sewa, jadwal ambil/kembali, deposit, harga per durasi | L | |
 | E3 ✅ | `clickerp_marketing_automation` | Kampanye bercabang (email/SMS), pemicu, laporan | L | Dibangun; lihat 'Status pembangunan: Otomasi Pemasaran' |
 | E4 | `clickerp_whatsapp` | WhatsApp Business (Meta Cloud API), templat, percakapan | M | Dokumen menyebut Enterprise-only; butuh akun Meta pengguna |

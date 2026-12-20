@@ -71,12 +71,14 @@
     <record id="view_slot_pivot" model="ir.ui.view">
         <field name="name">clickerp.planning.slot.pivot</field>
         <field name="model">clickerp.planning.slot</field>
-        <field name="arch" type="xml"><pivot><field name="resource_id" type="row"/><field name="start_datetime" interval="week" type="col"/><field name="allocated_hours" type="measure"/></pivot></field>
+        <field name="arch" type="xml">
+<pivot><field name="resource_id" type="row"/><field name="start_datetime" interval="week" type="col"/><field name="allocated_hours" type="measure"/></pivot></field>
     </record>
     <record id="view_slot_graph" model="ir.ui.view">
         <field name="name">clickerp.planning.slot.graph</field>
         <field name="model">clickerp.planning.slot</field>
-        <field name="arch" type="xml"><graph type="bar"><field name="role_id"/><field name="allocated_hours" type="measure"/></graph></field>
+        <field name="arch" type="xml">
+<graph type="bar"><field name="role_id"/><field name="allocated_hours" type="measure"/></graph></field>
     </record>
     <record id="view_slot_search" model="ir.ui.view">
         <field name="name">clickerp.planning.slot.search</field>

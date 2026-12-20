@@ -40,17 +40,20 @@
     <record id="view_booking_calendar" model="ir.ui.view">
         <field name="name">clickerp.appointment.booking.calendar</field>
         <field name="model">clickerp.appointment.booking</field>
-        <field name="arch" type="xml"><calendar date_start="start" date_stop="stop" color="type_id" mode="week"><field name="name"/><field name="type_id"/></calendar></field>
+        <field name="arch" type="xml">
+<calendar date_start="start" date_stop="stop" color="type_id" mode="week"><field name="name"/><field name="type_id"/></calendar></field>
     </record>
     <record id="view_booking_pivot" model="ir.ui.view">
         <field name="name">clickerp.appointment.booking.pivot</field>
         <field name="model">clickerp.appointment.booking</field>
-        <field name="arch" type="xml"><pivot><field name="type_id" type="row"/><field name="state" type="col"/><field name="guests" type="measure"/></pivot></field>
+        <field name="arch" type="xml">
+<pivot><field name="type_id" type="row"/><field name="state" type="col"/><field name="guests" type="measure"/></pivot></field>
     </record>
     <record id="view_booking_graph" model="ir.ui.view">
         <field name="name">clickerp.appointment.booking.graph</field>
         <field name="model">clickerp.appointment.booking</field>
-        <field name="arch" type="xml"><graph type="bar"><field name="type_id"/><field name="state"/></graph></field>
+        <field name="arch" type="xml">
+<graph type="bar"><field name="type_id"/><field name="state"/></graph></field>
     </record>
     <record id="view_booking_search" model="ir.ui.view">
         <field name="name">clickerp.appointment.booking.search</field>
