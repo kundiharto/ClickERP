@@ -119,3 +119,17 @@ def bank_unreconciled_old(env):
                    'Mutasi lama yang menggantung mengganggu ketepatan laporan kas. Rekonsiliasi atau cari penyebabnya.',
                    'warning', 'account.bank.statement.line', domain, len(lines), None,
                    'Analisis mutasi bank yang belum direkonsiliasi lebih dari 30 hari dan sarankan pencocokan.')
+
+
+@rule('barcode_unknown_scans', ['clickerp.barcode.scan.log'])
+def barcode_unknown_scans(env):
+    """Banyak pindaian tak dikenal dalam 24 jam: biasanya barcode produk/lokasi belum diisi di master data."""
+    limit = fields.Datetime.now() - timedelta(hours=24)
+    domain = [('status', '=', 'unknown'), ('date', '>=', limit)]
+    count = env['clickerp.barcode.scan.log'].search_count(domain)
+    if count < 5:
+        return None
+    return _result(f'{count} pindaian barcode tidak dikenal dalam 24 jam',
+                   'Kemungkinan barcode produk, kemasan, atau lokasi belum terisi di data master. Lengkapi agar pemindaian tidak tersendat.',
+                   'warning', 'clickerp.barcode.scan.log', domain, count, None,
+                   'Analisis log pindaian barcode yang tidak dikenal dan sebutkan kode yang paling sering muncul beserta dugaan produk/lokasinya.')

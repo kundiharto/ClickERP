@@ -13,13 +13,14 @@ MATRIX = {
         ['account.group_account_user', 'base.group_allow_export', 'clickerp_sign.group_sign_user'],
         ['clickerp_payroll.group_payroll_user', 'hr.group_hr_user', 'mrp.group_mrp_user', 'account.group_account_manager']),
     'role_supply': (
-        ['purchase.group_purchase_user', 'stock.group_stock_user'],
-        ['purchase.group_purchase_manager', 'stock.group_stock_manager', 'account.group_account_user']),
+        ['purchase.group_purchase_user', 'stock.group_stock_user', 'clickerp_barcode.group_barcode_user'],
+        ['purchase.group_purchase_manager', 'stock.group_stock_manager', 'account.group_account_user', 'clickerp_barcode.group_barcode_manager']),
     'role_production': (
         ['mrp.group_mrp_user', 'stock.group_stock_user', 'clickerp_quality.group_quality_user', 'clickerp_planning.group_planning_user'],
         ['mrp.group_mrp_manager', 'clickerp_quality.group_quality_manager', 'hr.group_hr_user']),
     'role_production_manager': (
-        ['mrp.group_mrp_user', 'mrp.group_mrp_manager', 'clickerp_quality.group_quality_manager', 'stock.group_stock_manager'],
+        ['mrp.group_mrp_user', 'mrp.group_mrp_manager', 'clickerp_quality.group_quality_manager', 'stock.group_stock_manager',
+         'clickerp_barcode.group_barcode_manager'],
         ['hr.group_hr_manager', 'account.group_account_user']),
     'role_hr': (
         ['hr.group_hr_user', 'hr_holidays.group_hr_holidays_user', 'clickerp_payroll.group_payroll_user',

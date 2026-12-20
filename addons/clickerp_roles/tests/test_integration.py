@@ -12,7 +12,7 @@ COMPANY_RULE_MODELS = [
     'clickerp.appointment.booking', 'clickerp.appointment.type', 'clickerp.approval.approver', 'clickerp.approval.category',
     'clickerp.budget', 'clickerp.budget.line', 'clickerp.closing', 'clickerp.documents.folder', 'clickerp.followup.line',
     'clickerp.helpdesk.sla', 'clickerp.helpdesk.team', 'clickerp.planning.template', 'clickerp.quality.alert',
-    'clickerp.quality.point', 'clickerp.quality.team', 'clickerp.sign.template',
+    'clickerp.quality.point', 'clickerp.quality.team', 'clickerp.sign.template', 'clickerp.barcode.scan.log',
 ]
 
 

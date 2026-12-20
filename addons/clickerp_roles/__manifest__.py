@@ -14,7 +14,7 @@
         'clickerp_mrp_panel', 'clickerp_plm', 'clickerp_mrp_mps', 'clickerp_documents', 'clickerp_sign',
         'clickerp_spreadsheet', 'clickerp_approvals', 'clickerp_knowledge', 'clickerp_helpdesk', 'clickerp_appointment',
         'clickerp_field_service', 'clickerp_marketing_automation', 'clickerp_insights', 'clickerp_studio',
-        'sale_management', 'purchase', 'stock', 'crm',
+        'clickerp_barcode', 'sale_management', 'purchase', 'stock', 'crm',
     ],
     'data': [
         'security/roles.xml',

@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_barcode_log_user_r,clickerp.barcode.scan.log.user.r,clickerp.barcode.scan.log,group_barcode_user,r,
+access_barcode_log_manager_r,clickerp.barcode.scan.log.manager.r,clickerp.barcode.scan.log,group_barcode_manager,r,
+access_barcode_log_manager_d,clickerp.barcode.scan.log.manager.d,clickerp.barcode.scan.log,group_barcode_manager,d,
+access_company_clickerp_barcode_log,clickerp.barcode.scan.log.company,clickerp.barcode.scan.log,,crud,"[('company_id', 'in', company_ids)]"

@@ -27,7 +27,8 @@
         <field name="sequence">20</field>
         <field name="privilege_id" ref="privilege_roles"/>
         <field name="implied_ids" eval="[(4, ref('base.group_user')), (4, ref('base.group_partner_manager')),
-            (4, ref('purchase.group_purchase_user')), (4, ref('stock.group_stock_user'))]"/>
+            (4, ref('purchase.group_purchase_user')), (4, ref('stock.group_stock_user')),
+            (4, ref('clickerp_barcode.group_barcode_user'))]"/>
     </record>
 
     <!-- Keuangan -->
@@ -45,14 +46,15 @@
         <field name="sequence">40</field>
         <field name="privilege_id" ref="privilege_roles"/>
         <field name="implied_ids" eval="[(4, ref('base.group_user')), (4, ref('mrp.group_mrp_user')), (4, ref('stock.group_stock_user')),
-            (4, ref('clickerp_quality.group_quality_user')), (4, ref('clickerp_planning.group_planning_user'))]"/>
+            (4, ref('clickerp_quality.group_quality_user')), (4, ref('clickerp_planning.group_planning_user')),
+            (4, ref('clickerp_barcode.group_barcode_user'))]"/>
     </record>
     <record id="role_production_manager" model="res.groups">
         <field name="name">Manajer Produksi</field>
         <field name="sequence">45</field>
         <field name="privilege_id" ref="privilege_roles"/>
         <field name="implied_ids" eval="[(4, ref('role_production')), (4, ref('mrp.group_mrp_manager')), (4, ref('stock.group_stock_manager')),
-            (4, ref('clickerp_quality.group_quality_manager'))]"/>
+            (4, ref('clickerp_quality.group_quality_manager')), (4, ref('clickerp_barcode.group_barcode_manager'))]"/>
     </record>
 
     <!-- SDM -->

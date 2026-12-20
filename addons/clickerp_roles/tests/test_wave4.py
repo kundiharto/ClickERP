@@ -12,7 +12,7 @@ from odoo.addons.clickerp_ai.models.ai_tools import METHOD_WHITELIST, run_tool
 from odoo.addons.clickerp_insights.models.insight_rules import RULES
 
 NEW_RULES = {'helpdesk_sla_failed', 'helpdesk_unassigned', 'approvals_waiting_me', 'sign_expiring', 'planning_open_shifts',
-             'appointments_pending', 'fsm_overdue', 'payslips_unpaid', 'bank_unreconciled_old'}
+             'appointments_pending', 'fsm_overdue', 'payslips_unpaid', 'bank_unreconciled_old', 'barcode_unknown_scans'}
 
 
 def scripted(payload):
@@ -165,3 +165,17 @@ class TestAiAndBridges(TransactionCase):
         slot = appt.get_slots(monday, monday)[0]
         appt.book(slot['start'], 'Tamu Bridge', 'tamubridge@example.com')
         self.assertEqual(c2.total_count, 1)
+
+
+@tagged('post_install', '-at_install', 'clickerp_roles')
+class TestBarcodeInsight(TransactionCase):
+
+    def test_barcode_unknown_scans_rule(self):
+        fn = next(r['fn'] for r in RULES if r['code'] == 'barcode_unknown_scans')
+        self.assertIsNone(fn(self.env))
+        Log = self.env['clickerp.barcode.scan.log']
+        for i in range(5):
+            Log.create({'barcode': 'GAIB-%d' % i, 'status': 'unknown', 'kind': 'unknown'})
+        res = fn(self.env)
+        self.assertEqual(res['count'], 5)
+        self.assertEqual(res['res_model'], 'clickerp.barcode.scan.log')

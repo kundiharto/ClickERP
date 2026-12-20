@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_barcode_root" name="Barcode" sequence="47" action="action_barcode_app"
+              web_icon="clickerp_barcode,static/description/icon.png" groups="group_barcode_user"/>
+    <menuitem id="menu_barcode_config" name="Konfigurasi" parent="menu_barcode_root" sequence="90" groups="group_barcode_manager"/>
+    <menuitem id="menu_barcode_settings" name="Pengaturan" parent="menu_barcode_config" action="action_barcode_settings" sequence="10"/>
+    <menuitem id="menu_barcode_log" name="Log Pindaian" parent="menu_barcode_config" action="action_barcode_scan_log" sequence="20"/>
+</odoo>
