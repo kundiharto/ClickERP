@@ -1,0 +1,15 @@
+id,name,model_id,group_id/id,operation,domain
+access_alias_user,alias.user,partner.alias,base.group_user,r,
+access_alias_pm,alias.pm,partner.alias,base.group_partner_manager,crud,
+access_candidate_pm,candidate.pm,partner.duplicate.candidate,base.group_partner_manager,r,
+access_candidate_mgr,candidate.mgr,partner.duplicate.candidate,group_partner_dedupe_manager,crud,
+access_company_partner_alias,alias.company,partner.alias,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_company_partner_candidate,candidate.company,partner.duplicate.candidate,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_mergelog_pm,mergelog.pm,partner.merge.log,base.group_partner_manager,r,
+access_mergelog_mgr,mergelog.mgr,partner.merge.log,group_partner_dedupe_manager,crud,
+access_company_partner_merge_log,mergelog.company,partner.merge.log,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_mergeline_pm,mergeline.pm,partner.merge.log.line,base.group_partner_manager,r,
+access_mergeline_mgr,mergeline.mgr,partner.merge.log.line,group_partner_dedupe_manager,crud,
+access_wiz_mgr,wiz.mgr,partner.safe.merge.wizard,group_partner_dedupe_manager,crud,
+access_wizline_mgr,wizline.mgr,partner.safe.merge.wizard.line,group_partner_dedupe_manager,crud,
+access_wizcount_mgr,wizcount.mgr,partner.safe.merge.wizard.count,group_partner_dedupe_manager,crud,

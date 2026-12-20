@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="clickerp_address.AddressInput">
+        <div class="o_clickerp_addr">
+            <div class="d-flex align-items-center gap-2 mb-2">
+                <span class="badge" t-att-class="this.statusClass" t-out="this.statusLabel"/>
+                <button t-if="!this.readonly" type="button" class="btn btn-sm btn-outline-primary" t-on-click="() => this.togglePaste()">
+                    <i class="fa fa-clipboard me-1"/>Tempel alamat
+                </button>
+            </div>
+            <t t-if="this.readonly">
+                <pre class="o_clickerp_addr_preview" t-out="this.readonlyText"/>
+            </t>
+            <t t-else="">
+                <div t-if="this.state.pasteOpen" class="border rounded p-2 mb-2 bg-light">
+                    <textarea class="form-control mb-2" rows="4" placeholder="Tempel alamat (mis. dari WhatsApp)…"
+                              t-att-value="this.state.pasteText" t-on-input="(ev) => this.onPasteInput(ev)"/>
+                    <button type="button" class="btn btn-sm btn-primary me-1" t-on-click="() => this.parsePaste()" t-att-disabled="this.state.parsing">Urai</button>
+                    <button t-if="this.state.global.external_parser" type="button" class="btn btn-sm btn-outline-secondary" t-on-click="() => this.parseExternal()">Parser eksternal</button>
+                    <div t-if="this.state.parsed" class="mt-2">
+                        <div class="d-flex align-items-center gap-2">
+                            <span>Keyakinan:</span>
+                            <span class="badge" t-att-class="this.confidenceClass" t-out="Math.round(this.state.parsed.confidence * 100) + '%'"/>
+                        </div>
+                        <table class="table table-sm mt-2 mb-1">
+                            <tr t-foreach="this.parsedRows" t-as="row" t-key="row.label">
+                                <td t-out="row.label"/>
+                                <td t-out="row.text"/>
+                                <td><span t-if="row.ok" class="text-success">cocok</span><span t-else="" class="text-danger">tidak cocok master</span></td>
+                            </tr>
+                        </table>
+                        <div t-foreach="this.state.parsed.warnings" t-as="w" t-key="w_index" class="text-warning small" t-out="w"/>
+                        <button type="button" class="btn btn-sm btn-success mt-1" t-on-click="() => this.applyParsed()">Terapkan</button>
+                    </div>
+                </div>
+                <div class="mb-2">
+                    <label class="form-label mb-0">Negara</label>
+                    <select class="form-select form-select-sm" t-on-change="(ev) => this.onCountryChange(ev)">
+                        <option value="">—</option>
+                        <option t-foreach="this.state.countries" t-as="c" t-key="c.id" t-att-value="c.id"
+                                t-att-selected="this.countryId === c.id" t-out="c.name"/>
+                    </select>
+                </div>
+                <div class="mb-2" t-if="this.has('street')">
+                    <label class="form-label mb-0">Jalan</label>
+                    <input class="form-control form-control-sm" t-att-value="this.val('street')" t-on-change="(ev) => this.onText('street', ev)" placeholder="Jl./Gg. dan nomor"/>
+                </div>
+                <div class="mb-2" t-if="this.has('street2')">
+                    <input class="form-control form-control-sm" t-att-value="this.val('street2')" t-on-change="(ev) => this.onText('street2', ev)" placeholder="Jalan 2 / patokan"/>
+                </div>
+                <div class="row g-2 mb-2" t-if="this.showRtRw">
+                    <div class="col-6"><input class="form-control form-control-sm" placeholder="RT" t-att-value="this.val('rt')" t-on-change="(ev) => this.onText('rt', ev)"/></div>
+                    <div class="col-6"><input class="form-control form-control-sm" placeholder="RW" t-att-value="this.val('rw')" t-on-change="(ev) => this.onText('rw', ev)"/></div>
+                </div>
+                <div t-foreach="this.levels" t-as="lv" t-key="lv.key" class="mb-2 position-relative">
+                    <label class="form-label mb-0" t-out="lv.label"/>
+                    <div class="input-group input-group-sm">
+                        <input class="form-control" t-att-class="{'is-invalid': this.isUnmatched(lv), 'border-warning': this.isManual(lv)}"
+                               t-att-value="this.state.open === lv.key ? this.state.query : this.displayOf(lv)"
+                               placeholder="Ketik untuk mencari (alias dan salah ketik dikenali)…"
+                               t-on-focus="() => this.onFocusLevel(lv)" t-on-input="(ev) => this.onInputLevel(lv, ev)" t-on-blur="() => this.onBlurLevel(lv)"/>
+                        <button type="button" class="btn btn-outline-secondary" t-on-click="() => this.clearLevel(lv)" title="Kosongkan">×</button>
+                    </div>
+                    <small t-if="this.isManual(lv)" class="text-warning">Diisi manual — perlu ditinjau</small>
+                    <ul t-if="this.state.open === lv.key" class="list-group position-absolute w-100 shadow o_clickerp_addr_dropdown" style="z-index: 1050; max-height: 240px; overflow: auto;">
+                        <li t-foreach="this.state.hits" t-as="h" t-key="h.id" class="list-group-item list-group-item-action py-1"
+                            t-on-mousedown.prevent="() => this.pick(lv, h)">
+                            <span t-out="h.display_name"/>
+                            <small class="text-muted ms-1" t-if="h.matched_by !== 'exact' and h.matched_by !== 'list'" t-out="'(' + h.matched_by + ')'"/>
+                        </li>
+                        <li t-if="this.state.query" class="list-group-item list-group-item-action py-1 text-primary"
+                            t-on-mousedown.prevent="() => this.fillManual(lv)">
+                            Isi manual: “<t t-out="this.state.query"/>” (perlu ditinjau)
+                        </li>
+                    </ul>
+                </div>
+                <div class="mb-2" t-if="this.has('zip')">
+                    <label class="form-label mb-0" t-out="this.labels.zip"/>
+                    <input class="form-control form-control-sm" t-att-class="{'is-invalid': this.state.issues.zip}" t-att-value="this.val('zip')" t-on-change="(ev) => this.onZip(ev)"/>
+                </div>
+                <div t-foreach="this.state.errors" t-as="e" t-key="e_index" class="small" t-att-class="e.code.includes('conflict') or e.code === 'zip_format' ? 'text-danger' : 'text-warning'" t-out="e.message"/>
+                <div t-if="this.state.duplicates.length" class="alert alert-warning py-1 small mb-2">
+                    Kemungkinan duplikat:
+                    <span t-foreach="this.state.duplicates" t-as="d" t-key="d.address_id"><t t-out="d.partner_name"/> (<t t-out="Math.round(d.similarity * 100)"/>%) </span>
+                </div>
+                <div class="small text-muted">Pratinjau cetak:</div>
+                <pre class="o_clickerp_addr_preview border rounded p-2 bg-white mb-0" t-out="this.previewText"/>
+            </t>
+        </div>
+    </t>
+
+    <t t-name="clickerp_address.AddressSnapshot">
+        <div class="o_clickerp_addr_snapshot">
+            <div t-if="!this.blocks.length" class="text-muted">Belum ada snapshot (dibuat saat dokumen dikonfirmasi).</div>
+            <div t-foreach="this.blocks" t-as="b" t-key="b.role" class="border rounded p-2 mb-2">
+                <div class="fw-bold" t-out="b.title"/>
+                <pre class="mb-1" t-out="b.formatted"/>
+                <span class="badge text-bg-secondary" t-out="'Dibekukan ' + b.captured"/>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="clickerp_address.Hygiene">
+        <div class="o_action p-3 o_clickerp_hygiene">
+            <div class="d-flex align-items-center gap-2 mb-3">
+                <h4 class="mb-0">Address Hygiene</h4>
+                <span class="flex-grow-1"/>
+                <button class="btn btn-sm btn-outline-secondary" t-on-click="() => this.load()">Muat ulang</button>
+                <button class="btn btn-sm btn-primary" t-on-click="() => this.autoResolve()">Cocokkan otomatis</button>
+            </div>
+            <div t-if="this.state.error" class="alert alert-danger" t-out="this.state.error"/>
+            <div t-if="this.state.msg" class="alert alert-info" t-out="this.state.msg"/>
+            <div t-if="this.state.summary" class="row g-2 mb-3">
+                <div class="col-md-3" t-foreach="this.cards" t-as="c" t-key="c.label">
+                    <div class="border rounded p-2"><div class="text-muted small" t-out="c.label"/><div class="fs-4" t-out="c.value"/></div>
+                </div>
+            </div>
+            <h6>Perlu ditinjau</h6>
+            <table class="table table-sm">
+                <thead><tr><th>Kontak</th><th>Tipe</th><th>Alamat</th><th/></tr></thead>
+                <tbody>
+                    <tr t-foreach="this.state.review" t-as="r" t-key="r.id">
+                        <td t-out="r.partner_name"/><td t-out="r.type"/><td><pre class="mb-0" t-out="r.formatted"/></td>
+                        <td><button class="btn btn-sm btn-outline-primary" t-on-click="() => this.open(r.id)">Buka</button></td>
+                    </tr>
+                </tbody>
+            </table>
+            <h6>Kemungkinan duplikat</h6>
+            <table class="table table-sm">
+                <thead><tr><th>Kode pos</th><th>Jalan</th><th>ID alamat</th></tr></thead>
+                <tbody><tr t-foreach="this.state.dups" t-as="d" t-key="d_index"><td t-out="d.zip"/><td t-out="d.street"/><td t-out="d.address_ids.join(', ')"/></tr></tbody>
+            </table>
+        </div>
+    </t>
+</templates>

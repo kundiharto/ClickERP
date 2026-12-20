@@ -1,0 +1,2 @@
+SG	079903	Anson Road	Singapore		Singapore				1.27	103.84	4
+SG	238801	Orchard Road							1.30	103.83	4

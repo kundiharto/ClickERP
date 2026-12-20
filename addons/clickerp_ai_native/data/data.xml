@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="cron_anomaly_scan" model="ir.cron">
+        <field name="name">AI-Native: pindai anomali</field>
+        <field name="model_id" ref="model_clickerp_anomaly"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_scan()</field>
+        <field name="interval_number">1</field><field name="interval_type">days</field>
+    </record>
+    <record id="cron_agent_run" model="ir.cron">
+        <field name="name">AI-Native: jalankan kebijakan agen</field>
+        <field name="model_id" ref="model_clickerp_agent_policy"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_run()</field>
+        <field name="interval_number">1</field><field name="interval_type">hours</field>
+    </record>
+</odoo>

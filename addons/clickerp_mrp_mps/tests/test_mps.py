@@ -1,4 +1,4 @@
-from datetime import timedelta
+from datetime import datetime, time, timedelta
 
 from odoo import fields
 from odoo.tests import tagged
@@ -70,7 +70,7 @@ class TestMps(TransactionCase):
         move = self.env['stock.move'].create({
             'product_id': self.fin.id, 'product_uom_qty': 8, 'uom_id': self.fin.uom_id.id,
             'location_id': self.wh.lot_stock_id.id, 'location_dest_id': customer.id,
-            'date': fields.Datetime.now() + timedelta(hours=1), 'description_picking': 'x'})
+            'date': datetime.combine(self.today, time(12, 0)), 'description_picking': 'x'})   # tengah hari: tidak lompat periode di sekitar tengah malam UTC
         move._action_confirm()
         row = self._data()[0][self.l_fin.id]['rows'][0]
         self.assertEqual(row['actual'], 8)

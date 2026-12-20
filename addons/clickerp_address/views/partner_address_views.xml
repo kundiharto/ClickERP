@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_address_list" model="ir.ui.view">
+        <field name="name">clickerp.partner.address.list</field>
+        <field name="model">clickerp.partner.address</field>
+        <field name="arch" type="xml">
+            <list decoration-warning="status == 'needs_review'" decoration-muted="status == 'legacy'">
+                <field name="partner_id"/><field name="type"/><field name="name"/><field name="formatted_cache"/>
+                <field name="is_default"/><field name="status" widget="badge"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_partner_address_form" model="ir.ui.view">
+        <field name="name">clickerp.partner.address.form</field>
+        <field name="model">clickerp.partner.address</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="partner_id"/><field name="type"/><field name="name"/><field name="is_default"/>
+                        <field name="scope" groups="hr.group_hr_user"/><field name="employee_id" groups="hr.group_hr_user" invisible="scope != 'private'"/>
+                    </group>
+                    <field name="street" widget="clickerp_address_input" nolabel="1"
+                           options="{'map': {'city': 'city', 'state_text': 'state_text', 'district_text': 'district_text', 'subdistrict_text': 'subdistrict_text',
+                                             'district_id': 'district_id', 'subdistrict_id': 'subdistrict_id', 'rt': 'rt', 'rw': 'rw',
+                                             'status': 'status', 'raw': 'raw_input'}}"/>
+                    <field name="street2" invisible="1"/><field name="zip" invisible="1"/><field name="country_id" invisible="1"/>
+                    <field name="state_id" invisible="1"/><field name="city_id" invisible="1"/><field name="city" invisible="1"/>
+                    <field name="district_id" invisible="1"/><field name="subdistrict_id" invisible="1"/>
+                    <field name="state_text" invisible="1"/><field name="district_text" invisible="1"/><field name="subdistrict_text" invisible="1"/>
+                    <field name="rt" invisible="1"/><field name="rw" invisible="1"/><field name="status" invisible="1"/><field name="raw_input" invisible="1"/>
+                    <group string="Status"><field name="status" readonly="1" widget="badge"/><field name="legacy_source" readonly="1"/></group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_partner_address_search" model="ir.ui.view">
+        <field name="name">clickerp.partner.address.search</field>
+        <field name="model">clickerp.partner.address</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="partner_id"/><field name="street"/><field name="zip"/>
+                <filter name="needs_review" string="Perlu ditinjau" domain="[('status', '=', 'needs_review')]"/>
+                <filter name="legacy" string="Lama" domain="[('status', '=', 'legacy')]"/>
+                <filter name="verified" string="Terverifikasi" domain="[('status', '=', 'verified')]"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_partner_address" model="ir.actions.act_window">
+        <field name="name">Alamat</field>
+        <field name="res_model">clickerp.partner.address</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('scope', '=', 'general')]</field>
+    </record>
+</odoo>

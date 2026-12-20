@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_plans" name="Paket Tindakan" parent="clickerp_ai.menu_ai_root" action="action_plans" sequence="12"/>
+    <menuitem id="menu_anomaly" name="Anomali" parent="clickerp_ai.menu_ai_root" action="action_anomaly" sequence="30" groups="group_analyst"/>
+    <menuitem id="menu_policy" name="Kebijakan Agen" parent="clickerp_ai.menu_ai_root" action="action_policy" sequence="40" groups="group_analyst"/>
+</odoo>

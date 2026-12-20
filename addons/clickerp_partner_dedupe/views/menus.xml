@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_dedupe_root" name="Kebersihan Duplikat" parent="contacts.menu_contacts" sequence="90"
+              groups="clickerp_partner_dedupe.group_partner_dedupe_manager"/>
+    <menuitem id="menu_dedupe_candidates" name="Kandidat Duplikat" parent="menu_dedupe_root" action="action_candidates" sequence="10"/>
+    <menuitem id="menu_dedupe_logs" name="Jejak Penggabungan" parent="menu_dedupe_root" action="action_merge_logs" sequence="20"/>
+</odoo>

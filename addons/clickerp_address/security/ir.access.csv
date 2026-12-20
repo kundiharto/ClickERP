@@ -1,0 +1,14 @@
+id,name,model_id,group_id/id,operation,domain
+access_addr_user,address.user,clickerp.partner.address,base.group_user,r,"['|', ('scope', '=', 'general'), ('employee_id.user_id', '=', user.id)]"
+access_addr_partner_mgr,address.partner_manager,clickerp.partner.address,base.group_partner_manager,crud,"[('scope', '=', 'general')]"
+access_addr_hr,address.hr,clickerp.partner.address,hr.group_hr_user,crud,
+access_addr_admin,address.admin,clickerp.partner.address,group_address_admin,crud,"[('scope', '=', 'general')]"
+access_company_clickerp_partner_address,address.company,clickerp.partner.address,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_district_user,district.user,clickerp.address.district,base.group_user,r,
+access_district_admin,district.admin,clickerp.address.district,group_address_admin,crud,
+access_subdistrict_user,subdistrict.user,clickerp.address.subdistrict,base.group_user,r,
+access_subdistrict_admin,subdistrict.admin,clickerp.address.subdistrict,group_address_admin,crud,
+access_postal_user,postal.user,clickerp.address.postal.code,base.group_user,r,
+access_postal_admin,postal.admin,clickerp.address.postal.code,group_address_admin,crud,
+access_alias_user,alias.user,clickerp.address.alias,base.group_user,r,
+access_alias_admin,alias.admin,clickerp.address.alias,group_address_admin,crud,

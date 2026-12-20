@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Kontak: halaman Alamat (multi-alamat) + AddressInput untuk alamat utama. Blok alamat bawaan Odoo tetap ada. -->
+    <record id="view_partner_form_address" model="ir.ui.view">
+        <field name="name">res.partner.form.clickerp.address</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <!-- AddressInput menggantikan blok alamat bawaan di formulir utama (kolom bawaan tetap ada, disembunyikan, dan tetap sinkron) -->
+            <xpath expr="//div[hasclass('o_address_format')]" position="before">
+                <field name="street" widget="clickerp_address_input" nolabel="1" colspan="2"/>
+                <field name="clickerp_rt" invisible="1"/><field name="clickerp_rw" invisible="1"/>
+                <field name="clickerp_district_id" invisible="1"/><field name="clickerp_subdistrict_id" invisible="1"/>
+                <field name="clickerp_address_status" invisible="1"/><field name="clickerp_address_raw" invisible="1"/>
+            </xpath>
+            <xpath expr="//div[hasclass('o_address_format')]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Alamat Lain" name="clickerp_address">
+                    <field name="clickerp_address_ids" context="{'default_partner_id': id}">
+                        <list><field name="type"/><field name="name"/><field name="formatted_cache"/><field name="is_default"/><field name="status" widget="badge"/></list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Form kontak anak (alamat penagihan/pengiriman di tab Kontak & Alamat) -->
+    <record id="view_partner_address_form_clickerp" model="ir.ui.view">
+        <field name="name">res.partner.address.form.clickerp</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_address_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('o_address_format')]" position="before">
+                <field name="street" widget="clickerp_address_input" nolabel="1" colspan="2"/>
+                <field name="city_id" invisible="1"/>
+                <field name="clickerp_rt" invisible="1"/><field name="clickerp_rw" invisible="1"/>
+                <field name="clickerp_district_id" invisible="1"/><field name="clickerp_subdistrict_id" invisible="1"/>
+                <field name="clickerp_address_status" invisible="1"/><field name="clickerp_address_raw" invisible="1"/>
+            </xpath>
+            <xpath expr="//div[hasclass('o_address_format')]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Profil Saya (preferensi pengguna): alamat pribadi karyawan -->
+    <record id="view_users_preferences_address" model="ir.ui.view">
+        <field name="name">res.users.preferences.clickerp.address</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="hr.res_users_view_form_preferences"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('o_address_format')]" position="before">
+                <field name="private_street" widget="clickerp_address_input" nolabel="1" colspan="2"
+                       options="{'map': {'street': 'private_street', 'street2': 'private_street2', 'city': 'private_city', 'zip': 'private_zip',
+                                         'state_id': 'private_state_id', 'country_id': 'private_country_id', 'city_id': 'clickerp_private_city_id',
+                                         'district_id': 'clickerp_private_district_id', 'subdistrict_id': 'clickerp_private_subdistrict_id',
+                                         'rt': 'clickerp_private_rt', 'rw': 'clickerp_private_rw', 'status': 'clickerp_private_address_status',
+                                         'raw': 'clickerp_private_address_raw'}}"/>
+                <field name="clickerp_private_city_id" invisible="1"/><field name="clickerp_private_district_id" invisible="1"/>
+                <field name="clickerp_private_subdistrict_id" invisible="1"/><field name="clickerp_private_rt" invisible="1"/>
+                <field name="clickerp_private_rw" invisible="1"/><field name="clickerp_private_address_status" invisible="1"/>
+                <field name="clickerp_private_address_raw" invisible="1"/>
+            </xpath>
+            <xpath expr="//div[hasclass('o_address_format')]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Wizard onboarding akuntansi: alamat perusahaan -->
+    <record id="view_company_onboarding_address" model="ir.ui.view">
+        <field name="name">res.company.onboarding.clickerp.address</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="account.res_company_form_view_onboarding"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('o_address_format')]" position="before">
+                <field name="street" widget="clickerp_address_input" nolabel="1" colspan="2" options="{'map': {'city_id': 'clickerp_city_id'}}"/>
+                <field name="clickerp_city_id" invisible="1"/>
+                <field name="clickerp_rt" invisible="1"/><field name="clickerp_rw" invisible="1"/>
+                <field name="clickerp_district_id" invisible="1"/><field name="clickerp_subdistrict_id" invisible="1"/>
+                <field name="clickerp_address_status" invisible="1"/><field name="clickerp_address_raw" invisible="1"/>
+            </xpath>
+            <xpath expr="//div[hasclass('o_address_format')]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_lead_form_address" model="ir.ui.view">
+        <field name="name">crm.lead.form.clickerp.address</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('o_address_format')]" position="before">
+                <field name="street" widget="clickerp_address_input" nolabel="1" colspan="2"
+                       options="{'partial': True, 'map': {'city_id': 'clickerp_city_id'}}"/>
+                <field name="clickerp_city_id" invisible="1"/>
+                <field name="clickerp_rt" invisible="1"/><field name="clickerp_rw" invisible="1"/>
+                    <field name="clickerp_district_id" invisible="1"/><field name="clickerp_subdistrict_id" invisible="1"/>
+                    <field name="clickerp_address_status" invisible="1"/><field name="clickerp_address_raw" invisible="1"/>
+            </xpath>
+            <xpath expr="//div[hasclass('o_address_format')]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_company_form_address" model="ir.ui.view">
+        <field name="name">res.company.form.clickerp.address</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('o_address_format')]" position="before">
+                <field name="street" widget="clickerp_address_input" nolabel="1" colspan="2" options="{'map': {'city_id': 'clickerp_city_id'}}"/>
+                <field name="clickerp_city_id" invisible="1"/>
+                <field name="clickerp_rt" invisible="1"/><field name="clickerp_rw" invisible="1"/>
+                    <field name="clickerp_district_id" invisible="1"/><field name="clickerp_subdistrict_id" invisible="1"/>
+                    <field name="clickerp_address_status" invisible="1"/><field name="clickerp_address_raw" invisible="1"/>
+            </xpath>
+            <xpath expr="//div[hasclass('o_address_format')]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_warehouse_form_address" model="ir.ui.view">
+        <field name="name">stock.warehouse.form.clickerp.address</field>
+        <field name="model">stock.warehouse</field>
+        <field name="inherit_id" ref="stock.view_warehouse"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="Alamat gudang (Mesin Alamat)" invisible="not partner_id">
+                    <field name="clickerp_street" widget="clickerp_address_input" nolabel="1" colspan="2"
+                           options="{'map': {'street': 'clickerp_street', 'street2': 'clickerp_street2', 'zip': 'clickerp_zip', 'city': 'clickerp_city',
+                                             'country_id': 'clickerp_country_id', 'state_id': 'clickerp_state_id', 'city_id': 'clickerp_city_id',
+                                             'district_id': 'clickerp_district_id', 'subdistrict_id': 'clickerp_subdistrict_id',
+                                             'rt': 'clickerp_rt', 'rw': 'clickerp_rw', 'status': 'clickerp_address_status', 'raw': 'clickerp_address_raw'}}"/>
+                    <field name="clickerp_street2" invisible="1"/><field name="clickerp_zip" invisible="1"/><field name="clickerp_city" invisible="1"/>
+                    <field name="clickerp_city_id" invisible="1"/><field name="clickerp_state_id" invisible="1"/><field name="clickerp_country_id" invisible="1"/>
+                    <field name="clickerp_rt" invisible="1"/><field name="clickerp_rw" invisible="1"/>
+                    <field name="clickerp_district_id" invisible="1"/><field name="clickerp_subdistrict_id" invisible="1"/>
+                    <field name="clickerp_address_status" invisible="1"/><field name="clickerp_address_raw" invisible="1"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_employee_form_address" model="ir.ui.view">
+        <field name="name">hr.employee.form.clickerp.address</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <!-- Alamat pribadi (hanya Petugas SDM, kolom private_* bawaan) memakai AddressInput -->
+            <xpath expr="//div[hasclass('o_hr_address')]" position="before">
+                <field name="private_street" widget="clickerp_address_input" nolabel="1" colspan="2" groups="hr.group_hr_user"
+                       options="{'map': {'street': 'private_street', 'street2': 'private_street2', 'city': 'private_city', 'zip': 'private_zip',
+                                         'state_id': 'private_state_id', 'country_id': 'private_country_id', 'city_id': 'clickerp_private_city_id',
+                                         'district_id': 'clickerp_private_district_id', 'subdistrict_id': 'clickerp_private_subdistrict_id',
+                                         'rt': 'clickerp_private_rt', 'rw': 'clickerp_private_rw', 'status': 'clickerp_private_address_status',
+                                         'raw': 'clickerp_private_address_raw'}}"/>
+                <field name="clickerp_private_city_id" invisible="1" groups="hr.group_hr_user"/>
+                <field name="clickerp_private_district_id" invisible="1" groups="hr.group_hr_user"/>
+                <field name="clickerp_private_subdistrict_id" invisible="1" groups="hr.group_hr_user"/>
+                <field name="clickerp_private_rt" invisible="1" groups="hr.group_hr_user"/><field name="clickerp_private_rw" invisible="1" groups="hr.group_hr_user"/>
+                <field name="clickerp_private_address_status" invisible="1" groups="hr.group_hr_user"/>
+                <field name="clickerp_private_address_raw" invisible="1" groups="hr.group_hr_user"/>
+            </xpath>
+            <xpath expr="//div[hasclass('o_hr_address')]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Snapshot alamat (read-only) pada dokumen yang sudah dikonfirmasi -->
+    <record id="view_sale_order_snapshot" model="ir.ui.view">
+        <field name="name">sale.order.form.clickerp.snapshot</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="Snapshot alamat (dibekukan saat konfirmasi)" invisible="not address_snapshot_json">
+                    <field name="address_snapshot_json" widget="clickerp_address_snapshot" nolabel="1" colspan="2" readonly="1"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_purchase_order_snapshot" model="ir.ui.view">
+        <field name="name">purchase.order.form.clickerp.snapshot</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="Snapshot alamat (dibekukan saat konfirmasi)" invisible="not address_snapshot_json">
+                    <field name="address_snapshot_json" widget="clickerp_address_snapshot" nolabel="1" colspan="2" readonly="1"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_move_snapshot" model="ir.ui.view">
+        <field name="name">account.move.form.clickerp.snapshot</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="Snapshot alamat (dibekukan saat diposting)" invisible="not address_snapshot_json">
+                    <field name="address_snapshot_json" widget="clickerp_address_snapshot" nolabel="1" colspan="2" readonly="1"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_picking_snapshot" model="ir.ui.view">
+        <field name="name">stock.picking.form.clickerp.snapshot</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="Snapshot alamat (dibekukan saat konfirmasi)" invisible="not address_snapshot_json">
+                    <field name="address_snapshot_json" widget="clickerp_address_snapshot" nolabel="1" colspan="2" readonly="1"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

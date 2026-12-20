@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_policy_list" model="ir.ui.view">
+        <field name="name">clickerp.agent.policy.list</field>
+        <field name="model">clickerp.agent.policy</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/><field name="code"/><field name="mode" widget="badge"/><field name="owner_id"/>
+                <field name="max_amount"/><field name="max_records"/><field name="last_run"/><field name="last_result"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_policy_form" model="ir.ui.view">
+        <field name="name">clickerp.agent.policy.form</field>
+        <field name="model">clickerp.agent.policy</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_preview" type="object" string="Pratinjau Kandidat"/>
+                    <button name="action_run_now" type="object" string="Jalankan Sekarang" class="btn-primary" invisible="mode == 'off'"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-warning" role="alert" invisible="mode != 'auto'">
+                        Mode otomatis hanya berjalan bila parameter sistem <b>clickerp_agent.auto_enabled</b> bernilai True.
+                        Langkah dijalankan dengan hak pengguna layanan; aturan persetujuan dan gerbang tetap berlaku.
+                    </div>
+                    <group>
+                        <group string="Skenario">
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="mode"/>
+                            <field name="owner_id"/>
+                            <field name="service_user_id" required="mode == 'auto'"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="active"/>
+                        </group>
+                        <group string="Batas Keselamatan">
+                            <field name="max_amount"/>
+                            <field name="max_records"/>
+                            <field name="daily_cap"/>
+                            <field name="last_run"/>
+                            <field name="last_result"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_policy" model="ir.actions.act_window">
+        <field name="name">Kebijakan Agen</field>
+        <field name="res_model">clickerp.agent.policy</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_plan_list" model="ir.ui.view">
+        <field name="name">clickerp.ai.action.plan.list</field>
+        <field name="model">clickerp.ai.action</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0" decoration-success="state == 'done'" decoration-danger="state == 'failed'">
+                <field name="create_date" string="Dibuat"/>
+                <field name="summary"/>
+                <field name="policy_id"/>
+                <field name="auto_run" string="Otomatis"/>
+                <field name="state" widget="badge"/>
+                <field name="undone" string="Dibatalkan"/>
+                <button name="action_approve" type="object" string="Setujui" icon="fa-check" invisible="state != 'pending'"/>
+                <button name="action_reject" type="object" string="Tolak" icon="fa-times" invisible="state != 'pending'"/>
+                <button name="action_undo_plan" type="object" string="Batalkan" icon="fa-undo" invisible="state != 'done' or undone"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_plans" model="ir.actions.act_window">
+        <field name="name">Paket Tindakan</field>
+        <field name="res_model">clickerp.ai.action</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[('kind', '=', 'plan')]</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('view_plan_list')})]"/>
+    </record>
+</odoo>

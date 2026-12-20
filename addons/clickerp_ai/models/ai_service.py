@@ -63,7 +63,7 @@ class AiService(models.AbstractModel):
     def _log(self, kind, purpose, meta, result):
         """Catat di transaksi terpisah: log tetap tersimpan walau transaksi pemanggil dibatalkan (mis. UserError)."""
         uid = self.env.uid
-        if config['test_enable'] or self.env.registry.in_test_mode():
+        if config['test_enable']:
             # mode uji: satu transaksi bersama (kursor terpisah tidak melihat data uji yang belum di-commit)
             self.env['clickerp.ai.log'].sudo().with_context(log_user_id=uid)._record(None, kind, purpose, meta, result)
             return

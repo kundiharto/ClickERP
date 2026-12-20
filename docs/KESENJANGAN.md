@@ -102,6 +102,7 @@ Timesheets, Project, CRM, Penjualan, POS (+restoran), eCommerce, eLearning, Foru
 | `clickerp_mrp_shopfloor`, `clickerp_mrp_planning`, `clickerp_mrp_panel` | Shop Floor, Gantt produksi, Panel Kontrol (M1, M3, M4) | ✅ |
 | `clickerp_spreadsheet` | Editor Spreadsheet di Dokumen (A–E) | ✅ server; UI belum dicek browser |
 | `clickerp_account_reports_extra` | Arus Kas dan Laporan Pajak generik | ✅ |
+| `clickerp_ai_native` | Analitik anomali yang belajar, prakiraan (penjualan/arus kas/stok/kebiasaan bayar), 9 aturan Insight baru, 6 alat AI, paket tindakan satu-persetujuan, kebijakan agen otonom terbatas, tombol Tanya AI | ✅ server (36 tes); UI belum dicek browser — lihat `docs/ai-native.md` |
 | `clickerp_roles` | Paket peran, adopsi mixin lintas modul (persetujuan, tanda tangan, sentralisasi), aturan Insight modul baru, jembatan AI/Pemasaran/Knowledge, 55 tes (izin, isolasi, E2E, uji asap view) | ✅ gelombang 1–6 audit; lihat AUDIT_INTEGRASI.md |
 
 ## H. Yang belum dikerjakan (ringkasan 2026-12-20)

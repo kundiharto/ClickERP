@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_district_list" model="ir.ui.view">
+        <field name="name">clickerp.address.district.list</field>
+        <field name="model">clickerp.address.district</field>
+        <field name="arch" type="xml">
+            <list><field name="name"/><field name="city_id"/><field name="state_id"/><field name="country_id"/><field name="source"/><field name="external_ref"/></list>
+        </field>
+    </record>
+    <record id="view_district_form" model="ir.ui.view">
+        <field name="name">clickerp.address.district.form</field>
+        <field name="model">clickerp.address.district</field>
+        <field name="arch" type="xml">
+            <form><sheet><group><field name="name"/><field name="city_id"/><field name="source"/><field name="external_ref"/><field name="active"/></group></sheet></form>
+        </field>
+    </record>
+    <record id="view_subdistrict_list" model="ir.ui.view">
+        <field name="name">clickerp.address.subdistrict.list</field>
+        <field name="model">clickerp.address.subdistrict</field>
+        <field name="arch" type="xml">
+            <list><field name="name"/><field name="district_id"/><field name="city_id"/><field name="state_id"/><field name="source"/><field name="external_ref"/></list>
+        </field>
+    </record>
+    <record id="view_subdistrict_form" model="ir.ui.view">
+        <field name="name">clickerp.address.subdistrict.form</field>
+        <field name="model">clickerp.address.subdistrict</field>
+        <field name="arch" type="xml">
+            <form><sheet><group><field name="name"/><field name="district_id"/><field name="source"/><field name="external_ref"/><field name="active"/></group></sheet></form>
+        </field>
+    </record>
+    <record id="view_postal_list" model="ir.ui.view">
+        <field name="name">clickerp.address.postal.code.list</field>
+        <field name="model">clickerp.address.postal.code</field>
+        <field name="arch" type="xml">
+            <list><field name="zip"/><field name="place_name"/><field name="city_id"/><field name="state_id"/><field name="country_id"/><field name="source"/><field name="priority"/></list>
+        </field>
+    </record>
+    <record id="view_postal_form" model="ir.ui.view">
+        <field name="name">clickerp.address.postal.code.form</field>
+        <field name="model">clickerp.address.postal.code</field>
+        <field name="arch" type="xml">
+            <form><sheet><group>
+                <field name="zip"/><field name="place_name"/><field name="country_id"/><field name="state_id"/><field name="city_id"/>
+                <field name="district_id"/><field name="subdistrict_id"/><field name="source"/><field name="priority"/><field name="dedupe_key"/><field name="active"/>
+            </group></sheet></form>
+        </field>
+    </record>
+    <record id="view_postal_search" model="ir.ui.view">
+        <field name="name">clickerp.address.postal.code.search</field>
+        <field name="model">clickerp.address.postal.code</field>
+        <field name="arch" type="xml">
+            <search><field name="zip"/><field name="place_name"/><field name="country_id"/><group><filter name="by_source" string="Sumber" context="{'group_by': 'source'}"/></group></search>
+        </field>
+    </record>
+    <record id="view_alias_list" model="ir.ui.view">
+        <field name="name">clickerp.address.alias.list</field>
+        <field name="model">clickerp.address.alias</field>
+        <field name="arch" type="xml">
+            <list editable="bottom"><field name="alias"/><field name="canonical"/><field name="level"/><field name="country_id"/><field name="active"/></list>
+        </field>
+    </record>
+    <record id="view_country_form_address" model="ir.ui.view">
+        <field name="name">res.country.form.clickerp.address</field>
+        <field name="model">res.country</field>
+        <field name="inherit_id" ref="base.view_country_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="Mesin Alamat ClickERP">
+                    <group>
+                        <field name="zip_regex"/><field name="zip_required"/><field name="has_districts"/><field name="has_subdistricts"/>
+                    </group>
+                    <group>
+                        <field name="label_state"/><field name="label_city"/><field name="label_district"/><field name="label_subdistrict"/><field name="label_zip"/>
+                    </group>
+                    <field name="clickerp_address_format"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_district" model="ir.actions.act_window"><field name="name">Kecamatan</field><field name="res_model">clickerp.address.district</field><field name="view_mode">list,form</field></record>
+    <record id="action_subdistrict" model="ir.actions.act_window"><field name="name">Kelurahan/Desa</field><field name="res_model">clickerp.address.subdistrict</field><field name="view_mode">list,form</field></record>
+    <record id="action_postal" model="ir.actions.act_window"><field name="name">Kode Pos</field><field name="res_model">clickerp.address.postal.code</field><field name="view_mode">list,form</field></record>
+    <record id="action_alias" model="ir.actions.act_window"><field name="name">Alias Wilayah</field><field name="res_model">clickerp.address.alias</field><field name="view_mode">list</field></record>
+    <record id="action_state" model="ir.actions.act_window"><field name="name">Provinsi</field><field name="res_model">res.country.state</field><field name="view_mode">list,form</field></record>
+    <record id="action_city" model="ir.actions.act_window"><field name="name">Kota/Kabupaten</field><field name="res_model">res.city</field><field name="view_mode">list,form</field></record>
+</odoo>

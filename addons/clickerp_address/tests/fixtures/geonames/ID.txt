@@ -1,0 +1,3 @@
+ID	12920	Karet	DKI Jakarta		Kota Adm. Jakarta Selatan		Setiabudi		-6.2	106.8	4
+ID	12950	Kuningan Timur	DKI Jakarta		Kota Adm. Jakarta Selatan		Setiabudi		-6.23	106.83	4
+ID	1234	Salah Format							0	0	

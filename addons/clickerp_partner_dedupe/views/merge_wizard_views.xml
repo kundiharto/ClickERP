@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_safe_merge_wizard" model="ir.ui.view">
+        <field name="name">partner.safe.merge.wizard.form</field>
+        <field name="model">partner.safe.merge.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <div class="alert alert-info" role="alert">
+                    Penggabungan aman: kontak yang kalah <b>diarsipkan</b> (tidak dihapus), seluruh transaksi dipindah ke pemenang,
+                    nama/telepon/email lama disimpan sebagai alias, dan snapshot dokumen final tetap utuh. Semua dalam satu transaksi.
+                </div>
+                <group>
+                    <group><field name="partner_a_id" readonly="1"/><field name="partner_b_id" readonly="1"/></group>
+                    <group><field name="survivor_id" domain="[('id', 'in', [partner_a_id, partner_b_id])]" options="{'no_create': True}"/></group>
+                </group>
+                <field name="line_ids">
+                    <list editable="bottom" create="0" delete="0" decoration-info="differs">
+                        <field name="label" readonly="1"/><field name="value_a" readonly="1"/><field name="value_b" readonly="1"/>
+                        <field name="winner"/><field name="differs" column_invisible="1"/>
+                    </list>
+                </field>
+                <field name="count_ids">
+                    <list create="0" delete="0"><field name="label"/><field name="count_a"/><field name="count_b"/></list>
+                </field>
+                <group><field name="confirm"/></group>
+                <footer>
+                    <button name="action_merge" type="object" string="Gabungkan" class="btn-primary" invisible="state != 'preview'"/>
+                    <button string="Batal" special="cancel"/>
+                </footer>
+                <field name="state" invisible="1"/>
+            </form>
+        </field>
+    </record>
+    <record id="action_safe_merge_selected" model="ir.actions.act_window">
+        <field name="name">Gabungkan Kontak (Aman)</field>
+        <field name="res_model">partner.safe.merge.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>
