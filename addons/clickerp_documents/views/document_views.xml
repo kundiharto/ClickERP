@@ -109,7 +109,7 @@
                     <button name="action_duplicate" type="object" string="Duplikat"/>
                     <button name="action_create_shortcut" type="object" string="Buat Pintasan"/>
                     <button name="%(action_pdf_wizard)d" type="action" string="Pisah PDF"
-                            invisible="type != 'binary' or mimetype != 'application/pdf'"/>
+                            invisible="type != 'binary' or not is_pdf"/>
                     <button name="action_send_reminder" type="object" string="Kirim Pengingat" invisible="type != 'request'"/>
                     <button name="action_trash" type="object" string="Pindah ke Sampah" invisible="not active"/>
                     <button name="action_restore" type="object" string="Pulihkan" invisible="active"/>
@@ -153,8 +153,9 @@
                     </group>
                     <notebook>
                         <page string="Pratinjau" name="preview" invisible="type != 'binary' or not datas">
-                            <field name="datas" widget="pdf_viewer" invisible="mimetype != 'application/pdf'" nolabel="1"/>
-                            <field name="datas" widget="image" invisible="not mimetype or not mimetype.startswith('image/')" nolabel="1"/>
+                            <field name="is_pdf" invisible="1"/><field name="is_image" invisible="1"/>
+                            <field name="datas" widget="pdf_viewer" invisible="not is_pdf" nolabel="1"/>
+                            <field name="datas" widget="image" invisible="not is_image" nolabel="1"/>
                         </page>
                         <page string="Berbagi &amp; Akses" name="sharing">
                             <group>

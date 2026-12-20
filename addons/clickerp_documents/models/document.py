@@ -69,7 +69,16 @@ class Document(models.Model):
     version_count = fields.Integer(compute='_compute_version_count')
     available_action_ids = fields.Many2many('ir.actions.server', 'clickerp_doc_avail_action_rel', 'document_id', 'action_id', compute='_compute_available_actions')
 
+    is_pdf = fields.Boolean(compute='_compute_preview_kind')
+    is_image = fields.Boolean(compute='_compute_preview_kind')
+
     # ------------------------------------------------------------------ compute
+    @api.depends('mimetype')
+    def _compute_preview_kind(self):
+        for rec in self:
+            rec.is_pdf = rec.mimetype == 'application/pdf'
+            rec.is_image = bool(rec.mimetype and rec.mimetype.startswith('image/'))
+
     @api.depends('datas', 'name')
     def _compute_file(self):
         for rec in self:
