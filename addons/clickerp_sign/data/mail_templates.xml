@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="mail_template_signer_request" model="mail.template">
+        <field name="name">Sign: permintaan tanda tangan</field>
+        <field name="model_id" ref="model_clickerp_sign_request"/>
+        <field name="subject">{{ ctx.get('subject_prefix') or '' }}Permintaan tanda tangan: {{ object.name }}</field>
+        <field name="description">Dikirim ke penandatangan (juga sebagai pengingat). Variabel: ctx.link, ctx.signer_name.</field>
+        <field name="body_html"><![CDATA[
+<p>Halo <t t-out="ctx.get('signer_name')"/>,</p>
+<p><t t-out="object.create_uid.name"/> meminta Anda menandatangani dokumen <b><t t-out="object.name"/></b>.</p>
+<p t-if="object.message"><t t-out="object.message"/></p>
+<p><a t-att-href="ctx.get('link')">Buka dan tandatangani</a></p>
+<p t-if="object.valid_until">Berlaku sampai <t t-out="object.valid_until"/>.</p>
+]]></field>
+    </record>
+    <record id="mail_template_otp" model="mail.template">
+        <field name="name">Sign: kode verifikasi</field>
+        <field name="model_id" ref="model_clickerp_sign_signer"/>
+        <field name="subject">Kode verifikasi tanda tangan</field>
+        <field name="description">Kode 6 digit untuk penandatangan. Variabel: ctx.code, ctx.minutes.</field>
+        <field name="body_html"><![CDATA[
+<p>Kode verifikasi Anda: <b t-out="ctx.get('code')"/> (berlaku <t t-out="ctx.get('minutes')"/> menit).</p>
+]]></field>
+    </record>
+    <record id="mail_template_completed" model="mail.template">
+        <field name="name">Sign: dokumen selesai ditandatangani</field>
+        <field name="model_id" ref="model_clickerp_sign_request"/>
+        <field name="subject">Dokumen ditandatangani: {{ object.name }}</field>
+        <field name="description">Dikirim ke semua penandatangan dan CC dengan dokumen dan sertifikat terlampir.</field>
+        <field name="body_html"><![CDATA[
+<p>Semua pihak telah menandatangani <b><t t-out="object.name"/></b>. Salinan dan sertifikat penyelesaian terlampir.</p>
+]]></field>
+    </record>
+</odoo>

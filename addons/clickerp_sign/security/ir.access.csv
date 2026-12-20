@@ -18,3 +18,4 @@ access_log_user,sign.log.user,clickerp.sign.log,group_sign_user,r,"[('request_id
 access_log_manager,sign.log.manager,clickerp.sign.log,group_sign_manager,r,
 access_wiz_user,sign.wizard.user,clickerp.sign.send.wizard,group_sign_user,crud,
 access_wizline_user,sign.wizard.line.user,clickerp.sign.send.wizard.line,group_sign_user,crud,
+access_company_clickerp_sign_template,clickerp.sign.template.company,clickerp.sign.template,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"

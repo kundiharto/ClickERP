@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="mail_template_schedule" model="mail.template">
+        <field name="name">Planning: jadwal kerja karyawan</field>
+        <field name="model_id" ref="hr.model_hr_employee"/>
+        <field name="subject">Jadwal kerja Anda</field>
+        <field name="description">Dikirim saat jadwal diterbitkan. Variabel: ctx.slot_ids (daftar id shift).</field>
+        <field name="body_html"><![CDATA[
+<p>Halo <t t-out="object.name"/>, berikut jadwal kerja Anda:</p>
+<ul>
+    <li t-foreach="object.env['clickerp.planning.slot'].browse(ctx.get('slot_ids') or [])" t-as="slot">
+        <t t-out="slot.start_datetime"/> – <t t-out="slot.end_datetime"/><t t-if="slot.role_id"> (<t t-out="slot.role_id.name"/>)</t>
+    </li>
+</ul>
+]]></field>
+    </record>
+</odoo>

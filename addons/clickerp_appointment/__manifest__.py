@@ -6,11 +6,12 @@
     'category': 'Services/Appointment',
     'author': 'ClickERP',
     'license': 'LGPL-3',
-    'depends': ['calendar', 'hr', 'resource', 'mail'],
+    'depends': ['calendar', 'hr', 'resource', 'mail', 'clickerp_brand'],
     'data': [
         'security/appointment_security.xml',
         'security/ir.access.csv',
         'data/appointment_data.xml',
+        'data/mail_templates.xml',
         'views/type_views.xml',
         'views/booking_views.xml',
         'views/menus.xml',

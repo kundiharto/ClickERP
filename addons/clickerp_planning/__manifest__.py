@@ -6,11 +6,12 @@
     'category': 'Services/Planning',
     'author': 'ClickERP',
     'license': 'LGPL-3',
-    'depends': ['hr', 'resource', 'mail'],
+    'depends': ['hr', 'resource', 'mail', 'clickerp_brand'],
     'data': [
         'security/planning_security.xml',
         'security/ir.access.csv',
         'data/planning_data.xml',
+        'data/mail_templates.xml',
         'wizard/wizard_views.xml',
         'views/planning_views.xml',
         'views/config_views.xml',

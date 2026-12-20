@@ -6,11 +6,12 @@
     'category': 'Services/Helpdesk',
     'author': 'ClickERP',
     'license': 'LGPL-3',
-    'depends': ['mail', 'portal', 'resource'],
+    'depends': ['mail', 'portal', 'resource', 'clickerp_brand'],
     'data': [
         'security/helpdesk_security.xml',
         'security/ir.access.csv',
         'data/helpdesk_data.xml',
+        'data/mail_templates.xml',
         'wizard/wizard_views.xml',
         'views/team_views.xml',
         'views/ticket_views.xml',

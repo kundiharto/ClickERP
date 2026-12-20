@@ -254,7 +254,7 @@ class AiLog(models.Model):
     def _record(self, conversation, kind, tool, args, result):
         """Satu-satunya jalur menulis log (catatan pembukuan sistem; pengguna tidak punya hak tulis)."""
         self.sudo().create({
-            'user_id': self.env.uid, 'conversation_id': conversation.id if conversation else False,
+            'user_id': self.env.context.get('log_user_id') or self.env.uid, 'conversation_id': conversation.id if conversation else False,
             'kind': kind, 'tool': tool or '',
             'args': json.dumps(args, ensure_ascii=False, default=str)[:2000] if args else '',
             'result': (result or '')[:1000],

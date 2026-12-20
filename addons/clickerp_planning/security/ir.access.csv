@@ -8,3 +8,4 @@ access_tpl_user,template.user,clickerp.planning.template,group_planning_user,r,
 access_tpl_manager,template.manager,clickerp.planning.template,group_planning_manager,crud,
 access_send_manager,send.manager,clickerp.planning.send.wizard,group_planning_manager,crud,
 access_settings_manager,settings.manager,clickerp.planning.settings,group_planning_manager,crud,
+access_company_clickerp_planning_template,clickerp.planning.template.company,clickerp.planning.template,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"

@@ -358,8 +358,5 @@ class PlanningSlot(models.Model):
 
     # ------------------------------------------------------------------ kirim jadwal
     def _send_schedule_mail(self, employee, slots):
-        rows = ''.join('<li>%s – %s%s</li>' % (fields.Datetime.to_string(s.start_datetime), fields.Datetime.to_string(s.end_datetime),
-                                                (' (%s)' % html_escape(s.role_id.name)) if s.role_id else '') for s in slots.sorted('start_datetime'))
-        self.env['mail.mail'].sudo().create({
-            'subject': self.env._('Jadwal kerja Anda'), 'email_to': employee.work_email, 'auto_delete': True,
-            'body_html': '<p>Halo %s, berikut jadwal kerja Anda:</p><ul>%s</ul>' % (html_escape(employee.name), rows)})
+        self.env.ref('clickerp_planning.mail_template_schedule').clickerp_send(
+            employee, employee.work_email, slot_ids=slots.sorted('start_datetime').ids)

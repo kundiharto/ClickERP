@@ -10,3 +10,5 @@ access_approver_user,approval.approver.user,clickerp.approval.approver,base.grou
 access_approver_officer,approval.approver.officer,clickerp.approval.approver,group_approval_user,crud,
 access_line_user,approval.line.user,clickerp.approval.product.line,base.group_user,crud,"['|', ('request_id.request_owner_id', '=', user.id), ('request_id.approver_ids.user_id', '=', user.id)]"
 access_line_officer,approval.line.officer,clickerp.approval.product.line,group_approval_user,crud,
+access_company_clickerp_approval_approver,clickerp.approval.approver.company,clickerp.approval.approver,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_company_clickerp_approval_category,clickerp.approval.category.company,clickerp.approval.category,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"

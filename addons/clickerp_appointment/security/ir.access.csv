@@ -11,3 +11,5 @@ access_booking_user,booking.user,clickerp.appointment.booking,group_appointment_
 access_booking_manager,booking.manager,clickerp.appointment.booking,group_appointment_manager,crud,
 access_answer_user,answer.user,clickerp.appointment.answer,group_appointment_user,r,"[('booking_id.user_id', '=', user.id)]"
 access_answer_manager,answer.manager,clickerp.appointment.answer,group_appointment_manager,crud,
+access_company_clickerp_appointment_booking,clickerp.appointment.booking.company,clickerp.appointment.booking,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_company_clickerp_appointment_type,clickerp.appointment.type.company,clickerp.appointment.type,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"

@@ -12,6 +12,7 @@
         'security/sign_security.xml',
         'security/ir.access.csv',
         'data/sign_data.xml',
+        'data/mail_templates.xml',
         'views/template_views.xml',
         'views/request_views.xml',
         'views/document_views.xml',

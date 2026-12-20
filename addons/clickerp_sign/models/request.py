@@ -120,15 +120,10 @@ class SignRequest(models.Model):
 
     def _send_signer_mail(self, signer, reminder=False):
         self.ensure_one()
-        link = '%s/sign/%s' % (self._base_url(), signer.token)
-        body = '<p>Halo %s,</p><p>%s meminta Anda menandatangani dokumen <b>%s</b>.</p>%s<p><a href="%s">Buka dan tandatangani</a></p>%s' % (
-            html_escape(signer.name), html_escape(self.create_uid.name or ''), html_escape(self.name),
-            ('<p>%s</p>' % html_escape(self.message)) if self.message else '', link,
-            ('<p>Berlaku sampai %s.</p>' % self.valid_until) if self.valid_until else '')
-        self.env['mail.mail'].sudo().create({
-            'subject': ('Pengingat: ' if reminder else '') + self.env._('Permintaan tanda tangan: %s', self.name),
-            'body_html': body, 'email_to': signer.email, 'auto_delete': True,
-            'model': self._name, 'res_id': self.id, 'email_from': self.env.user.email_formatted or False})
+        self.env.ref('clickerp_sign.mail_template_signer_request').clickerp_send(
+            self, signer.email, email_from=self.env.user.email_formatted or None,
+            link='%s/sign/%s' % (self._base_url(), signer.token), signer_name=signer.name,
+            subject_prefix=self.env._('Pengingat: ') if reminder else '')
         self._log('mail_reminder' if reminder else 'mail_sent', signer, signer.email)
 
     def action_cancel(self):
@@ -235,11 +230,9 @@ class SignRequest(models.Model):
         self.message_post(body=self.env._('Semua penandatangan selesai. Dokumen dan sertifikat terlampir.'),
                           attachment_ids=attachments.ids)
         recipients = self.signer_ids.partner_id | self.cc_partner_ids
+        template = self.env.ref('clickerp_sign.mail_template_completed')
         for partner in recipients.filtered('email'):
-            self.env['mail.mail'].sudo().create({
-                'subject': self.env._('Dokumen ditandatangani: %s', self.name),
-                'body_html': '<p>Semua pihak telah menandatangani <b>%s</b>. Salinan dan sertifikat penyelesaian terlampir.</p>' % html_escape(self.name),
-                'email_to': partner.email, 'attachment_ids': [(6, 0, attachments.ids)], 'auto_delete': True})
+            template.clickerp_send(self, partner.email, attachment_ids=attachments.ids)
         if self.res_model and self.res_id and self.res_model in self.env:
             record = self.env[self.res_model].sudo().browse(self.res_id).exists()
             if record and hasattr(record, 'message_post'):
@@ -391,10 +384,7 @@ class SignSigner(models.Model):
         code = '%06d' % secrets.randbelow(10 ** 6)
         self.write({'otp_hash': sha('%s:%s:%s' % (self.id, self.token, code)),
                     'otp_expires': fields.Datetime.now() + timedelta(minutes=OTP_MINUTES), 'otp_tries': 0})
-        self.env['mail.mail'].sudo().create({
-            'subject': self.env._('Kode verifikasi tanda tangan'),
-            'body_html': '<p>Kode verifikasi Anda: <b>%s</b> (berlaku %s menit).</p>' % (code, OTP_MINUTES),
-            'email_to': self.email, 'auto_delete': True})
+        self.env.ref('clickerp_sign.mail_template_otp').clickerp_send(self, self.email, code=code, minutes=OTP_MINUTES)
         self.request_id._log('otp_sent', self, '', ip)
         return True
 

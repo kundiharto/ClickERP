@@ -22,3 +22,6 @@ access_quality_team_stock,quality.team.stock,clickerp.quality.team,stock.group_s
 access_quality_stage_stock,quality.stage.stock,clickerp.quality.alert.stage,stock.group_stock_user,r,
 access_quality_reason_stock,quality.reason.stock,clickerp.quality.reason,stock.group_stock_user,r,
 access_quality_multi_company_check,quality.check.company,clickerp.quality.check,,crud,"[('company_id', 'in', company_ids)]"
+access_company_clickerp_quality_alert,clickerp.quality.alert.company,clickerp.quality.alert,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_company_clickerp_quality_point,clickerp.quality.point.company,clickerp.quality.point,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_company_clickerp_quality_team,clickerp.quality.team.company,clickerp.quality.team,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"

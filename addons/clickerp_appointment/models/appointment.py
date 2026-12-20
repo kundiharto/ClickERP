@@ -352,13 +352,15 @@ class AppointmentBooking(models.Model):
         lead.message_post(body=self.env._('Dibuat dari janji temu pada %s.', self.start))
         self.lead_res_id = lead.id
 
+    def get_booking_url(self):
+        """Tautan halaman pemesanan (bertoken); dipakai templat email."""
+        self.ensure_one()
+        return '%s/appointment/booking/%s' % (self.env['ir.config_parameter'].sudo().get_str('web.base.url'), self.token)
+
     def _send_mail(self, subject, intro):
         self.ensure_one()
-        base = self.env['ir.config_parameter'].sudo().get_str('web.base.url')
-        body = '<p>Halo %s,</p><p>%s</p><p><b>%s</b><br/>Waktu: %s – %s UTC<br/>Lokasi: %s</p><p><a href="%s/appointment/booking/%s">Lihat atau batalkan</a></p>' % (
-            html_escape(self.name), html_escape(intro), html_escape(self.type_id.name), self.start, self.stop,
-            html_escape(self.type_id.location or '-'), base, self.token)
-        self.env['mail.mail'].sudo().create({'subject': subject, 'body_html': body, 'email_to': self.email, 'auto_delete': True})
+        self.env.ref('clickerp_appointment.mail_template_booking').clickerp_send(
+            self, self.email, subject_text=subject, intro=intro)
 
     def action_confirm(self):
         for rec in self:

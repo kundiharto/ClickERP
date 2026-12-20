@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="mail_template_booking" model="mail.template">
+        <field name="name">Janji Temu: pemberitahuan pemesanan</field>
+        <field name="model_id" ref="model_clickerp_appointment_booking"/>
+        <field name="subject">{{ ctx.get('subject_text') }}</field>
+        <field name="description">Konfirmasi, penolakan, pembatalan, dan pengingat. Variabel: ctx.subject_text, ctx.intro.</field>
+        <field name="body_html"><![CDATA[
+<p>Halo <t t-out="object.name"/>,</p>
+<p><t t-out="ctx.get('intro')"/></p>
+<p><b><t t-out="object.type_id.name"/></b><br/>
+   Waktu: <t t-out="object.start"/> – <t t-out="object.stop"/> UTC<br/>
+   Lokasi: <t t-out="object.type_id.location or '-'"/></p>
+<p><a t-att-href="object.get_booking_url()">Lihat atau batalkan</a></p>
+]]></field>
+    </record>
+</odoo>

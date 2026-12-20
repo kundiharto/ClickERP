@@ -102,15 +102,7 @@ class CampaignAiWizard(models.TransientModel):
     prompt = fields.Text('Jelaskan kampanye yang Anda inginkan', required=True)
 
     def _ask(self):
-        provider = self.env['clickerp.ai.conversation']._get_provider()
-        if not provider:
-            raise UserError(self.env._('AI belum dikonfigurasi. Isi kunci API di menu AI ▸ Pengaturan.'))
-        resp = provider.complete(AI_SYSTEM, [{'role': 'user', 'content': [{'type': 'text', 'text': self.prompt}]}], [], max_tokens=3000)
-        text = ''.join(b.get('text', '') for b in resp.get('content', []) if b.get('type') == 'text')
-        match = re.search(r'\{.*\}', text, re.S)
-        if not match:
-            raise UserError(self.env._('AI tidak mengembalikan rancangan yang bisa dibaca. Coba perjelas permintaan.'))
-        return json.loads(match.group(0))
+        return self.env['clickerp.ai.service'].ask_json('marketing.ai_campaign', AI_SYSTEM, self.prompt, max_tokens=3000)
 
     def action_generate(self):
         self.ensure_one()

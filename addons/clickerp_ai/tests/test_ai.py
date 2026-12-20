@@ -192,3 +192,84 @@ class TestClickerpAi(TransactionCase):
         conv = self._conv(self.plain)
         with self.assertRaises(AccessError):
             conv.with_user(self.other).send_message('intip')
+
+
+@tagged('post_install', '-at_install', 'clickerp_ai')
+class TestAiService(TransactionCase):
+
+    def _provider(self, n=1, stop='end_turn'):
+        return ScriptedProvider([text('{"ok": 1}') for _ in range(n)])
+
+    def test_01_logs_call_without_content(self):
+        provider = self._provider()
+        with patch.object(AiConversation, '_get_provider', return_value=provider):
+            out = self.env['clickerp.ai.service'].ask_json('uji.log', 'sistem', 'rahasia pelanggan')
+        self.assertEqual(out, {'ok': 1})
+        log = self.env['clickerp.ai.log'].sudo().search([('tool', '=', 'uji.log')])
+        self.assertEqual(log.kind, 'llm_call')
+        self.assertNotIn('rahasia', (log.args or '') + (log.result or ''))
+        self.assertIn('chars', log.args)
+
+    def test_02_redaction(self):
+        from odoo.addons.clickerp_ai.models.ai_service import redact_text
+        clean, n = redact_text('Hubungi budi@example.com atau 0812-3456-7890, NPWP 01.234.567.8-901.000, NIK 3201234567890001, bayar Rp 1500000')
+        self.assertNotIn('budi@example.com', clean)
+        self.assertNotIn('3201234567890001', clean)
+        self.assertNotIn('0812', clean)
+        self.assertNotIn('01.234.567.8', clean)
+        self.assertIn('1500000', clean, 'nominal biasa tidak boleh disamarkan')
+        self.assertGreaterEqual(n, 4)
+        provider = self._provider()
+        with patch.object(AiConversation, '_get_provider', return_value=provider):
+            self.env['clickerp.ai.service'].ask_text('uji.redact', 's', 'email budi@example.com')
+        sent = provider.calls[0]['messages'][0]['content'][0]['text']
+        self.assertEqual(sent, 'email [EMAIL]')
+        log = self.env['clickerp.ai.log'].sudo().search([('tool', '=', 'uji.redact')])
+        self.assertIn('"redacted": 1', log.args)
+        # dapat dimatikan
+        provider = self._provider()
+        with patch.object(AiConversation, '_get_provider', return_value=provider):
+            self.env['clickerp.ai.service'].ask_text('uji.redact', 's', 'email budi@example.com', redact=False)
+        self.assertIn('budi@example.com', provider.calls[0]['messages'][0]['content'][0]['text'])
+
+    def test_03_images_are_not_touched(self):
+        provider = self._provider()
+        block = {'type': 'image', 'source': {'type': 'base64', 'media_type': 'image/png', 'data': 'A' * 40}}
+        with patch.object(AiConversation, '_get_provider', return_value=provider):
+            self.env['clickerp.ai.service'].complete('uji.img', 's', [{'role': 'user', 'content': [block, {'type': 'text', 'text': 'x@y.com'}]}])
+        content = provider.calls[0]['messages'][0]['content']
+        self.assertEqual(content[0], block)
+        self.assertEqual(content[1]['text'], '[EMAIL]')
+
+    def test_04_errors_and_quota(self):
+        service = self.env['clickerp.ai.service']
+        with patch.object(AiConversation, '_get_provider', return_value=None):
+            with self.assertRaises(UserError):
+                service.ask_text('uji', 's', 'x')
+        from odoo.addons.clickerp_ai.models.ai_provider import AiProviderError
+
+        class Boom:
+            def complete(self, *a, **k):
+                raise AiProviderError('gagal jaringan')
+        with patch.object(AiConversation, '_get_provider', return_value=Boom()):
+            try:
+                service.ask_text('uji.err', 's', 'x')
+                self.fail('UserError seharusnya muncul')
+            except UserError:
+                pass
+        entry = self.env['clickerp.ai.log'].sudo().search([('tool', '=', 'uji.err')])
+        self.assertEqual(entry.kind, 'llm_error')
+        self.assertEqual(entry.user_id, self.env.user)
+        with patch.object(AiConversation, '_get_provider', return_value=ScriptedProvider([text('bukan json')])):
+            with self.assertRaises(UserError):
+                service.ask_json('uji', 's', 'x')
+        # kuota: pengguna biasa dibatasi, superuser tidak
+        user = self.env['res.users'].create({'name': 'Kuota', 'login': 'kuota_ai', 'group_ids': [(6, 0, [self.env.ref('base.group_user').id])]})
+        self.env['ir.config_parameter'].sudo().set_int('clickerp_ai.max_calls_per_hour', 2)
+        svc = service.with_user(user)
+        with patch.object(AiConversation, '_get_provider', return_value=self._provider(5)):
+            svc.ask_text('uji.q', 's', 'a')
+            svc.ask_text('uji.q', 's', 'b')
+            with self.assertRaises(UserError):
+                svc.ask_text('uji.q', 's', 'c')
+            service.ask_text('uji.q', 's', 'd')  # superuser/sudo lolos

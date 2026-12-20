@@ -1,0 +1,33 @@
+# Izin dan Peran ClickERP
+
+Dibuat pada gelombang 1 perbaikan audit (temuan I-03, C-02). Modul: `clickerp_roles`.
+
+## Konvensi grup
+
+1. Setiap aplikasi ClickERP yang punya tingkat izin memakai dua grup: `group_<app>_user` dan `group_<app>_manager` (manajer mengimplikasikan pengguna).
+2. Aplikasi yang dapat dipakai semua karyawan (Dokumen, Knowledge, Persetujuan—mengajukan) bertumpu pada `base.group_user`; grup khusus hanya untuk pengelolaan (`group_documents_manager`, `group_approval_user` = petugas yang boleh menyetujui semua).
+3. Akses data multi-perusahaan **wajib** punya aturan global `company_id in company_ids` untuk setiap model ber-`company_id` (diuji otomatis oleh `clickerp_roles`).
+4. Jangan menambahkan pengguna ke banyak grup satu per satu; berikan **peran**.
+
+## Paket peran (Pengaturan ▸ Pengguna ▸ kelompok "Peran ClickERP")
+
+| Peran | Mengaktifkan |
+|---|---|
+| **Staf Penjualan & Pemasaran** | Penjualan (semua dokumen), pembuatan kontak, Otomasi Pemasaran, Email Massal, Sign, Janji Temu |
+| **Staf Pembelian & Gudang** | Pembelian (pengguna), Inventori (pengguna), pembuatan kontak |
+| **Akuntan** | Akuntansi penuh (laporan, bank, aset, anggaran, ...), ekspor data, Sign, pembuatan kontak |
+| **Supervisor Produksi** | Manufaktur, Inventori, Mutu (petugas), Planning (pengguna) |
+| **Manajer Produksi** | Supervisor + manajer Manufaktur, Inventori, Mutu |
+| **Staf SDM** | Karyawan (officer), Cuti (officer), Payroll (petugas), Appraisal (petugas), Planning, Sign |
+| **Manajer SDM** | Staf SDM + manajer Karyawan, Cuti, Payroll, Appraisal, Planning |
+| **Agen Layanan Pelanggan** | Helpdesk (agen), Proyek/Layanan Lapangan (pengguna), Planning, Janji Temu, pembuatan kontak |
+| **Manajer Layanan** | Agen + manajer Helpdesk, Proyek, Planning, Janji Temu |
+| **Administrator ClickERP** | Seluruh peran di atas + manajer Penjualan, Pembelian, Akuntansi, Pemasaran, Persetujuan, Dokumen, Sign, Survei. **Tanpa** hak teknis (`base.group_system`, `base.group_erp_manager`). Pengguna `admin` otomatis memilikinya. |
+
+Mencabut peran mencabut seluruh paketnya (diuji). Pengguna yang butuh hak tambahan tetap dapat diberi grup modul secara langsung.
+
+## Jaminan yang diuji (`clickerp_roles`)
+
+- Matriks peran: grup yang harus dan tidak boleh dimiliki tiap peran.
+- Akses fungsional: mis. Agen Layanan tidak dapat membaca faktur/batch gaji; Akuntan tidak dapat membaca tiket Helpdesk; Staf SDM tidak dapat membaca pesanan penjualan.
+- Isolasi perusahaan: 16 model yang sebelumnya terbuka kini punya aturan perusahaan; diuji perilakunya pada Helpdesk, Planning, dan Mutu.

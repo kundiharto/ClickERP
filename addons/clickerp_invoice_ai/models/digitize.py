@@ -5,7 +5,6 @@ import logging
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
-from odoo.addons.clickerp_ai.models.ai_provider import AiProviderError
 
 _logger = logging.getLogger(__name__)
 
@@ -68,19 +67,13 @@ class AccountMove(models.Model):
         return atts[:1]
 
     def _clickerp_call_ai(self, att):
-        provider = self.env['clickerp.ai.conversation']._get_provider()
-        if provider is None:
-            raise UserError('AI belum dikonfigurasi. Isi kunci API di Pengaturan ▸ ClickERP AI.')
         raw = att.raw
         raw = getattr(raw, 'content', raw) or b''      # Odoo 20: BinaryValue, bukan bytes
         if len(raw) > MAX_BYTES:
             raise UserError('Lampiran lebih dari 5 MB; kecilkan dokumen sebelum didigitalkan.')
         block = {'type': MIMES[att.mimetype], 'source': {'type': 'base64', 'media_type': att.mimetype, 'data': base64.b64encode(raw).decode()}}
         messages = [{'role': 'user', 'content': [block, {'type': 'text', 'text': 'Ekstrak tagihan vendor ini.'}]}]
-        try:
-            res = provider.complete(SYSTEM, messages, [EXTRACT_TOOL], max_tokens=2048)
-        except AiProviderError as exc:
-            raise UserError(str(exc)) from exc
+        res = self.env['clickerp.ai.service'].complete('invoice_ai.digitize', SYSTEM, messages, [EXTRACT_TOOL], max_tokens=2048)
         for part in res.get('content', []):
             if part.get('type') == 'tool_use' and part.get('name') == 'extract_bill':
                 return part.get('input') or {}

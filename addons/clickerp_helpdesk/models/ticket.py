@@ -178,19 +178,15 @@ class HelpdeskTicket(models.Model):
         return super().message_new(msg_dict, custom_values=values)
 
     # ------------------------------------------------------------------ rating
-    def _rating_url(self, score):
+    def get_rating_url(self, score):
+        """Tautan rating (publik, bertoken); dipakai templat email."""
         self.ensure_one()
         base = self.env['ir.config_parameter'].sudo().get_str('web.base.url')
         return '%s/helpdesk/rate/%s/%s' % (base, self.rating_token, score)
 
     def _send_rating_request(self):
         self.ensure_one()
-        links = ''.join('<a href="%s">%s</a> &nbsp; ' % (self._rating_url(score), label) for score, label in RATINGS)
-        self.env['mail.mail'].sudo().create({
-            'subject': self.env._('Bagaimana layanan kami? [%s]', self.code), 'email_to': self.partner_email, 'auto_delete': True,
-            'body_html': '<p>Tiket <b>%s</b> (%s) telah ditangani. Bagaimana pengalaman Anda?</p><p>%s</p>' % (
-                html_escape(self.code), html_escape(self.name), links),
-            'model': self._name, 'res_id': self.id})
+        self.env.ref('clickerp_helpdesk.mail_template_rating_request').clickerp_send(self, self.partner_email)
 
     def submit_rating(self, score, comment=''):
         self.ensure_one()

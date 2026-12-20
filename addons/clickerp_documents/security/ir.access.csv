@@ -23,3 +23,4 @@ access_upload_wizard,upload.wizard,clickerp.documents.upload.wizard,base.group_u
 access_pdf_wizard,pdf.wizard,clickerp.documents.pdf.wizard,base.group_user,crud,
 access_req_wizard,request.wizard,clickerp.documents.request.wizard,base.group_user,crud,
 access_action_wizard,action.wizard,clickerp.documents.action.wizard,base.group_user,crud,
+access_company_clickerp_documents_folder,clickerp.documents.folder.company,clickerp.documents.folder,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"

@@ -396,11 +396,7 @@ class Document(models.Model):
 
     # ------------------------------------------------------------------ AI (D)
     def _sheet_ai_ask(self, system, user_text):
-        provider = self.env['clickerp.ai.conversation']._get_provider()
-        if not provider:
-            raise UserError(self.env._('AI belum dikonfigurasi. Isi kunci API di menu AI ▸ Pengaturan.'))
-        resp = provider.complete(system, [{'role': 'user', 'content': [{'type': 'text', 'text': user_text}]}], [], max_tokens=4000)
-        return ''.join(b.get('text', '') for b in resp.get('content', []) if b.get('type') == 'text')
+        return self.env['clickerp.ai.service'].ask_text('spreadsheet.ai', system, user_text, max_tokens=4000)
 
     @staticmethod
     def _sheet_ai_json(text):

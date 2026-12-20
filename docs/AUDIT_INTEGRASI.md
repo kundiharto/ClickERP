@@ -2,6 +2,16 @@
 
 Tanggal: 2026-12-20 · Cakupan: seluruh 34 modul di `addons/` (dari `clickerp_brand` sampai `clickerp_field_service`) · **Tidak ada kode yang diubah** oleh audit ini.
 
+## 0. Status perbaikan
+
+**Gelombang 1 selesai (2026-12-20)** — 477 tes seluruh modul lulus (sebelumnya 461):
+- **C-02**: 16 model kini punya aturan perusahaan global; tes struktural (setiap model ClickERP ber-`company_id` wajib punya aturan) dan tes perilaku isolasi.
+- **I-03**: modul `clickerp_roles` — 10 paket peran + matriks izin yang diuji (lihat `docs/IZIN_DAN_PERAN.md`).
+- **I-02**: layanan `clickerp.ai.service` (log audit di transaksi terpisah agar tidak hilang saat galat, batas pemakaian per jam, penyamaran email/telepon/NPWP/nomor panjang, opsi dimatikan); 4 pemanggil (Dokumen, Spreadsheet, Pemasaran, Invoice AI) dialihkan; pagar tes melarang pemanggilan `_get_provider` langsung di modul lain. 9 baris log uji yang sempat tersimpan di database dev dibersihkan.
+- **C-04**: 6 templat `mail.template` (Sign ×3, Helpdesk, Appointment, Planning) dengan layout bermerek lewat pembantu `mail.template.clickerp_send`; pagar tes melarang `mail.mail.create` tertulis di modul (kecuali isi kupon Pemasaran yang memang buatan pengguna). **Cacat merek yang ditemukan saat verifikasi dan diperbaiki:** footer "Powered by" di email dan portal tampil kosong (penggantian teks tanpa elemen); kini menampilkan "ClickERP".
+
+Belum: gelombang 2–6 (lihat bagian 7).
+
 ## 1. Ringkasan eksekutif
 
 **Kesimpulan: ClickERP saat ini adalah kumpulan modul yang masing-masing sehat, dengan beberapa rantai integrasi yang benar-benar terhubung, tetapi belum menjadi satu ekosistem utuh.**
@@ -126,19 +136,19 @@ Setiap temuan: **modul terdampak → masalah → dampak bisnis → solusi.**
 - Dampak: tidak ada satu kotak masuk "perlu saya setujui"; pengeluaran uang (batch bayar, gaji) dapat berjalan tanpa persetujuan berjenjang.
 - Solusi: `approval.mixin` (kategori otomatis + penguncian aksi sampai disetujui), lalu adopsi berurutan: batch pembayaran → payroll (pay run) → PO → ECO. Aksi AI tetap terpisah tetapi tampil di kotak masuk yang sama.
 
-**I-02 · Pemanggilan AI di 4 modul tanpa log audit dan kontrol.** [K]
+**I-02 · Pemanggilan AI di 4 modul tanpa log audit dan kontrol.** [K] ✅ **Selesai (gelombang 1, 2026-12-20)**
 - Modul: `documents` (urut AI), `spreadsheet` (Tanya AI), `marketing_automation` (Tanya AI), `invoice_ai`, terhadap `clickerp_ai` (punya `clickerp.ai.log` dengan jenis `llm_call`/`llm_error`).
 - Masalah: keempatnya memanggil `_get_provider().complete()` langsung; tidak mencatat log, tidak ada batas pemakaian, tidak ada penyaringan data sensitif sebelum dikirim ke penyedia AI.
 - Dampak: audit AI tidak lengkap; biaya dan kebocoran data tidak terpantau; kebijakan privasi tidak dapat ditegakkan terpusat.
 - Solusi: satu layanan `clickerp.ai.service` (`complete`, `ask_json`) yang mencatat log, menerapkan kuota/penyamaran, lalu ganti keempat pemanggil.
 
-**I-03 · Paket peran dan izin tidak terpadu.** [DB]
+**I-03 · Paket peran dan izin tidak terpadu.** [DB] ✅ **Selesai (gelombang 1, 2026-12-20)**
 - Modul: seluruh aplikasi.
 - Masalah: 19 grup di 10 modul; modul dan pola berbeda: Sign/Helpdesk/Planning/Appointment/Approvals memakai grup sendiri; Documents/Knowledge memakai `base.group_user`. Tidak ada hierarki antar-modul, tidak ada paket peran ("Akuntan", "Staf SDM", "Agen CS", "Supervisor Produksi"). Admin menerima grup lewat daftar `user_ids` yang ditulis di tiap modul.
 - Dampak: menambah pengguna butuh puluhan klik lintas grup; mudah terlewat (aplikasi tidak muncul) atau berlebih; tidak ada pengujian matriks hak.
 - Solusi: modul `clickerp_roles` berisi paket peran (grup implied) + konvensi penamaan grup; tes matriks "peran × aplikasi × aksi".
 
-**C-02 · 16 model berkolom `company_id` tanpa aturan perusahaan.** [DB]
+**C-02 · 16 model berkolom `company_id` tanpa aturan perusahaan.** [DB] ✅ **Selesai (gelombang 1, 2026-12-20)**
 - Model: `appointment.booking/type`, `approval.approver/category`, `budget`, `budget.line`, `closing`, `documents.folder`, `followup.line`, `helpdesk.sla/team`, `planning.template`, `quality.alert/point/team`, `sign.template`.
 - Dampak: pada instalasi multi-perusahaan, pengguna perusahaan A dapat membaca/menulis data perusahaan B (anggaran, penutupan buku, tim helpdesk, folder dokumen).
 - Solusi: aturan global `company_id in company_ids` per model + tes isolasi perusahaan.
@@ -207,7 +217,7 @@ Setiap temuan: **modul terdampak → masalah → dampak bisnis → solusi.**
 - `res.config.settings` (AI, Deferred, Follow-up, Invoice AI) vs model transien sendiri (Dokumen, Planning) vs parameter sistem langsung; tidak ada satu tempat "Pengaturan ClickERP".
 - Solusi: konvensi + halaman pengaturan terpadu.
 
-**C-04 · Email ditulis dalam kode.** [K]
+**C-04 · Email ditulis dalam kode.** [K] ✅ **Selesai (gelombang 1, 2026-12-20)**
 - Sign, Helpdesk, Appointment, Planning, Pemasaran membuat `mail.mail` dengan HTML tertulis; hanya Follow-up memakai `mail.template`. Tidak dapat disunting, tidak diterjemahkan, tidak memakai layout merek.
 - Solusi: templat email sebagai data + layout `clickerp_brand`.
 

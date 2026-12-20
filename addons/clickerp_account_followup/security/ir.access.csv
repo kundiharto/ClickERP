@@ -2,3 +2,4 @@ id,name,model_id,group_id/id,operation,domain
 access_followup_line_user,clickerp.followup.line user,clickerp.followup.line,account.group_account_user,crud,
 access_followup_line_ro,clickerp.followup.line readonly,clickerp.followup.line,account.group_account_readonly,r,
 access_followup_send_user,clickerp.followup.send,clickerp.followup.send,account.group_account_user,crud,
+access_company_clickerp_followup_line,clickerp.followup.line.company,clickerp.followup.line,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"

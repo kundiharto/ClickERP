@@ -220,9 +220,6 @@ class DocumentFolder(models.Model):
         return ''
 
     def _ai_sort_ask(self, docs, candidates):
-        provider = self.env['clickerp.ai.conversation']._get_provider()
-        if not provider:
-            raise UserError(self.env._('AI belum dikonfigurasi. Isi kunci API di menu AI ▸ Pengaturan.'))
         system = ('Anda membantu merapikan dokumen perusahaan. Pilih folder tujuan dari daftar kandidat untuk tiap dokumen '
                   'dan (opsional) label dari daftar label. Jawab HANYA JSON: '
                   '{"items": [{"id": <id dokumen>, "folder_id": <id folder atau null bila ragu>, "tags": ["label"], "reason": "singkat"}]}.')
@@ -231,13 +228,7 @@ class DocumentFolder(models.Model):
             'tags': self.env['clickerp.documents.tag'].search([]).mapped('name'),
             'documents': [{'id': d.id, 'nama': d.name, 'tipe': d.mimetype or '', 'cuplikan': self._ai_snippet(d)} for d in docs],
         }
-        resp = provider.complete(system, [{'role': 'user', 'content': [{'type': 'text', 'text': json.dumps(payload, ensure_ascii=False)}]}],
-                                 [], max_tokens=3000)
-        text = ''.join(b.get('text', '') for b in resp.get('content', []) if b.get('type') == 'text')
-        match = re.search(r'\{.*\}', text, re.S)
-        if not match:
-            raise UserError(self.env._('AI tidak mengembalikan jawaban yang bisa dibaca.'))
-        return json.loads(match.group(0))
+        return self.env['clickerp.ai.service'].ask_json('documents.ai_sort', system, json.dumps(payload, ensure_ascii=False), max_tokens=3000)
 
     def action_ai_sort(self):
         """Pindahkan dokumen di folder ini ke folder yang cocok dan beri label, memakai AI."""
