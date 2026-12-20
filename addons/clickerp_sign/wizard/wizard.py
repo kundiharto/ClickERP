@@ -6,7 +6,7 @@ class SendWizard(models.TransientModel):
     _name = 'clickerp.sign.send.wizard'
     _description = 'Minta Tanda Tangan'
 
-    template_id = fields.Many2one('clickerp.sign.template', 'Templat', required=True)
+    template_id = fields.Many2one('clickerp.sign.template', 'Templat')
     name = fields.Char('Nama Dokumen', required=True)
     line_ids = fields.One2many('clickerp.sign.send.wizard.line', 'wizard_id', 'Penandatangan')
     signing_order = fields.Boolean('Penandatanganan Berurutan')
@@ -34,15 +34,33 @@ class SendWizard(models.TransientModel):
                     vals.setdefault('valid_until', fields.Date.add(fields.Date.context_today(self), days=tpl.valid_days))
                 vals.setdefault('line_ids', [(0, 0, {'role_id': r.id, 'order': i + 1}) for i, r in enumerate(tpl.item_ids.role_id.sorted('sequence'))])
             res_model, res_id = self.env.context.get('default_res_model'), self.env.context.get('default_res_id')
-            if res_model == 'res.partner' and res_id:
-                for cmd in vals.get('line_ids', [])[:1]:
-                    cmd[2]['partner_id'] = res_id
+            if res_model and res_id and res_model in self.env:
+                record = self.env[res_model].browse(res_id).exists()
+                partner = record._clickerp_sign_partner() if record and hasattr(record, '_clickerp_sign_partner') else False
+                if partner:
+                    for cmd in vals.get('line_ids', [])[:1]:
+                        cmd[2]['partner_id'] = partner.id
                 vals.setdefault('res_model', res_model)
                 vals.setdefault('res_id', res_id)
+                if record:
+                    vals.setdefault('name', record.display_name)
         return super().create(vals_list)
+
+    @api.onchange('template_id')
+    def _onchange_template_id(self):
+        tpl = self.template_id
+        if tpl:
+            self.name = self.name or tpl.name
+            if tpl.valid_days:
+                self.valid_until = fields.Date.add(fields.Date.context_today(self), days=tpl.valid_days)
+            partner = self.line_ids[:1].partner_id
+            self.line_ids = [(5, 0, 0)] + [(0, 0, {'role_id': r.id, 'order': i + 1, 'partner_id': partner.id if i == 0 else False})
+                                           for i, r in enumerate(tpl.item_ids.role_id.sorted('sequence'))]
 
     def _make_request(self):
         self.ensure_one()
+        if not self.template_id:
+            raise UserError(self.env._('Pilih templat tanda tangan.'))
         if not self.line_ids or any(not l.partner_id for l in self.line_ids):
             raise UserError(self.env._('Isi kontak untuk setiap penandatangan.'))
         return self.env['clickerp.sign.request'].create({

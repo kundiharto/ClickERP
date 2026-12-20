@@ -1,0 +1,30 @@
+# Konvensi Integrasi ClickERP
+
+Aturan yang membuat modul ClickERP bekerja sebagai satu sistem (hasil audit integrasi, gelombang 2–6).
+
+## 1. Prinsip
+- Modul inti (Persetujuan, Sign, Dokumen, Planning, Helpdesk, ...) **tidak saling mengimpor**. Penghubung lintas modul tinggal di `clickerp_roles` ("Peran & Integrasi Lintas Modul"), yang boleh bergantung pada semuanya.
+- Integrasi memakai **mixin + hook**, bukan menyalin kode.
+- Setiap integrasi baru wajib punya tes (di `clickerp_roles/tests`) dan, bila lintas banyak langkah, satu tes end-to-end.
+
+## 2. Mixin dan layanan bersama
+| Kebutuhan | Pakai | Catatan |
+|---|---|---|
+| Menjaga aksi transaksi sampai disetujui | `clickerp.approval.mixin` (`_approval_check()` di awal aksi) + aturan di Persetujuan ▸ Konfigurasi ▸ Gerbang | Nonaktif bawaan (opt-in). Nominal memakai nilai mutlak. Hook `_clickerp_on_approval(request, state)` |
+| Meminta tanda tangan dari rekaman | `clickerp.sign.mixin` (`action_request_signature()`) | Hook `_clickerp_on_signed(request)`; `_clickerp_sign_partner()` menentukan penandatangan pertama |
+| Memasukkan lampiran ke Dokumen | Aturan di `clickerp.documents.central` (Pengaturan ▸ ClickERP ▸ Sentralisasi File) | Sub-folder dari `group_field` |
+| Mencari/membuat kontak dari email | `res.partner._clickerp_find_or_create(email, name, **vals)` | Jangan `search/create` partner manual |
+| Memanggil model AI | `clickerp.ai.service.complete / ask_text / ask_json(purpose, ...)` | Wajib: log audit, kuota, penyamaran data pribadi. Tes melarang `_get_provider` langsung |
+| Mengirim email | `mail.template` + `template.clickerp_send(record, email_to, **ctx)` | Layout bermerek; tes melarang `mail.mail.create` tertulis |
+| Rekomendasi proaktif | `@rule(code, [model...])` dari `clickerp_insights` | Lihat `clickerp_roles/models/insight_rules.py` |
+| Aksi yang boleh diusulkan AI | `METHOD_WHITELIST` (diperluas di `clickerp_roles/models/bridges.py`) | AI tidak boleh menyetujui/menolak persetujuan |
+| Peristiwa untuk Otomasi Pemasaran | `marketing.campaign._trigger_event(kind, partner)` + `event_type` via `selection_add` | Bawaan: langganan, keranjang, pembelian, tiket ditutup, janji temu dikonfirmasi, dokumen ditandatangani |
+
+## 3. Izin
+Lihat `docs/IZIN_DAN_PERAN.md`. Ringkas: berikan **peran**, bukan grup satu per satu; setiap model ber-`company_id` wajib punya aturan perusahaan.
+
+## 4. Penamaan hook
+`_clickerp_on_<peristiwa>(...)` untuk hook yang bisa ditimpa modul lain; metode publik (tanpa awalan `_`) untuk yang dipanggil templat email/UI.
+
+## 5. Pengaturan
+Semua pengaturan dapat dijangkau dari **Pengaturan ▸ ClickERP** (pengguna & peran, AI, gerbang persetujuan, dokumen, sentralisasi, planning). Pengaturan baru dipasang sebagai item menu di sana.

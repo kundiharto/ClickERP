@@ -6,7 +6,7 @@
     'category': 'Services/Helpdesk',
     'author': 'ClickERP',
     'license': 'LGPL-3',
-    'depends': ['mail', 'portal', 'resource', 'clickerp_brand'],
+    'depends': ['mail', 'portal', 'resource', 'clickerp_brand', 'clickerp_ai'],
     'data': [
         'security/helpdesk_security.xml',
         'security/ir.access.csv',

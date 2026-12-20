@@ -12,3 +12,6 @@ access_line_user,approval.line.user,clickerp.approval.product.line,base.group_us
 access_line_officer,approval.line.officer,clickerp.approval.product.line,group_approval_user,crud,
 access_company_clickerp_approval_approver,clickerp.approval.approver.company,clickerp.approval.approver,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
 access_company_clickerp_approval_category,clickerp.approval.category.company,clickerp.approval.category,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_gate_user,gate.user,clickerp.approval.gate,base.group_user,r,
+access_gate_manager,gate.manager,clickerp.approval.gate,group_approval_manager,crud,
+access_company_clickerp_approval_gate,clickerp.approval.gate.company,clickerp.approval.gate,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"

@@ -1,6 +1,7 @@
 from html import escape
 
 from odoo import http
+from werkzeug.exceptions import NotFound
 from odoo.http import request
 
 CSS = ('<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;color:#222}'
@@ -30,7 +31,7 @@ class HelpdeskController(http.Controller):
     def form(self, team_id, **kw):
         team = self._team(team_id)
         if not team:
-            return request.not_found()
+            raise NotFound()
         body = ('<h1>%s</h1><p class="muted">%s</p><form method="post" action="/helpdesk/%s/submit">%s'
                 '<label>Nama</label><input name="customer_name" required maxlength="120"/>'
                 '<label>Email</label><input name="email" type="email" required maxlength="200"/>'
@@ -44,16 +45,13 @@ class HelpdeskController(http.Controller):
     def submit(self, team_id, customer_name='', email='', subject='', description='', website='', **kw):
         team = self._team(team_id)
         if not team:
-            return request.not_found()
+            raise NotFound()
         if website:  # honeypot
             return render('Terima kasih', '<h1>Terima kasih</h1>')
         email, subject = (email or '').strip()[:200], (subject or '').strip()[:200]
         if not email or '@' not in email or not subject or not (description or '').strip():
             return render('Data kurang', '<h1>Lengkapi data</h1><p><a href="/helpdesk/%s">Kembali</a></p>' % team.id)
-        Partner = request.env['res.partner'].sudo()
-        partner = Partner.search([('email', '=ilike', email)], limit=1)
-        if not partner:
-            partner = Partner.create({'name': (customer_name or email)[:120], 'email': email})
+        partner = request.env['res.partner']._clickerp_find_or_create(email, customer_name)
         ticket = request.env['clickerp.helpdesk.ticket'].sudo().create({
             'name': subject, 'description': '<p>%s</p>' % escape((description or '')[:5000]).replace('\n', '<br/>'),
             'team_id': team.id, 'partner_id': partner.id, 'partner_email': email})
@@ -67,7 +65,7 @@ class HelpdeskController(http.Controller):
     def rate(self, token, score, **kw):
         ticket = self._by_rating_token(token)
         if not ticket or str(score) not in ('5', '3', '1') or not ticket.team_id.use_rating:
-            return request.not_found()
+            raise NotFound()
         ticket.submit_rating(str(score))
         body = ('<h1>Terima kasih atas penilaian Anda</h1><p class="muted">Tambahkan komentar (opsional):</p>'
                 '<form method="post" action="/helpdesk/rate/%s/comment">%s<textarea name="comment" rows="4" maxlength="2000"></textarea>'
@@ -78,7 +76,7 @@ class HelpdeskController(http.Controller):
     def rate_comment(self, token, comment='', **kw):
         ticket = self._by_rating_token(token)
         if not ticket or not ticket.rating_score:
-            return request.not_found()
+            raise NotFound()
         ticket.submit_rating(ticket.rating_score, comment)
         return render('Terima kasih', '<h1>Komentar tersimpan</h1>')
 
@@ -98,7 +96,7 @@ class HelpdeskController(http.Controller):
     def my_ticket(self, ticket_id, **kw):
         ticket = self._my_tickets().filtered(lambda t: t.id == ticket_id)
         if not ticket:
-            return request.not_found()
+            raise NotFound()
         messages = ''.join('<div class="card"><b>%s</b> <span class="muted">%s</span><div>%s</div></div>' % (
             escape(m.author_id.name or ''), m.date, m.body or '') for m in ticket.message_ids.filtered(
                 lambda m: m.message_type == 'comment').sorted('id'))
@@ -114,7 +112,7 @@ class HelpdeskController(http.Controller):
     def my_reply(self, ticket_id, message='', **kw):
         ticket = self._my_tickets().filtered(lambda t: t.id == ticket_id)
         if not ticket or not message.strip():
-            return request.not_found()
+            raise NotFound()
         ticket.with_context(mail_post_autofollow=True).message_post(
             body=escape(message[:5000]).replace('\n', '<br/>'), message_type='comment', subtype_xmlid='mail.mt_comment',
             author_id=request.env.user.partner_id.id)
@@ -124,6 +122,6 @@ class HelpdeskController(http.Controller):
     def my_close(self, ticket_id, **kw):
         ticket = self._my_tickets().filtered(lambda t: t.id == ticket_id)
         if not ticket:
-            return request.not_found()
+            raise NotFound()
         ticket.action_customer_close()
         return request.redirect('/my/tickets/%s' % ticket.id)

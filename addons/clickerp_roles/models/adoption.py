@@ -1,0 +1,184 @@
+"""Adopsi mixin lintas modul (gelombang 2/3 audit integrasi).
+
+Modul ini sengaja menjadi satu-satunya tempat yang "mengenal" banyak modul sekaligus, sehingga modul inti
+(Persetujuan, Sign, Planning, ...) tetap tidak saling bergantung."""
+from odoo import api, fields, models
+from odoo.exceptions import UserError
+
+
+# --------------------------------------------------------------------------- persetujuan transaksi
+class PurchaseOrder(models.Model):
+    _name = 'purchase.order'
+    _inherit = ['purchase.order', 'clickerp.approval.mixin']
+
+    def button_confirm(self):
+        self._approval_check()
+        return super().button_confirm()
+
+
+class BatchPayment(models.Model):
+    _name = 'account.batch.payment'
+    _inherit = ['account.batch.payment', 'clickerp.approval.mixin']
+
+    def action_generate_file(self):
+        self._approval_check()
+        return super().action_generate_file()
+
+
+class PayslipRun(models.Model):
+    _name = 'hr.payslip.run'
+    _inherit = ['hr.payslip.run', 'clickerp.approval.mixin']
+
+    def action_validate(self):
+        self._approval_check()
+        return super().action_validate()
+
+
+class Eco(models.Model):
+    _name = 'clickerp.eco'
+    _inherit = ['clickerp.eco', 'clickerp.approval.mixin']
+
+    def action_apply(self):
+        self._approval_check()
+        return super().action_apply()
+
+
+# --------------------------------------------------------------------------- tanda tangan dari rekaman
+class SaleOrder(models.Model):
+    _name = 'sale.order'
+    _inherit = ['sale.order', 'clickerp.sign.mixin']
+
+    def _clickerp_on_signed(self, request):
+        """Setelah ditandatangani: konfirmasi pesanan otomatis bila diaktifkan (Pengaturan Sign)."""
+        if self.env['ir.config_parameter'].sudo().get_bool('clickerp_sign.confirm_order_on_signed') \
+                and self.state in ('draft', 'sent'):
+            self.action_confirm()
+
+
+class HrEmployee(models.Model):
+    _name = 'hr.employee'
+    _inherit = ['hr.employee', 'clickerp.sign.mixin']
+
+    def _clickerp_sign_partner(self):
+        self.ensure_one()
+        return self.sudo().work_contact_id
+
+
+class ResPartner(models.Model):
+    _name = 'res.partner'
+    _inherit = ['res.partner', 'clickerp.sign.mixin']
+
+    def _clickerp_sign_partner(self):
+        self.ensure_one()
+        return self
+
+
+class ProjectTask(models.Model):
+    _name = 'project.task'
+    _inherit = ['project.task', 'clickerp.sign.mixin']
+
+
+# --------------------------------------------------------------------------- cuti → shift Planning
+class HrLeave(models.Model):
+    _inherit = 'hr.leave'
+
+    def write(self, vals):
+        res = super().write(vals)
+        if vals.get('state') == 'validate':
+            self._clickerp_handle_planning_conflicts()
+        return res
+
+    def _clickerp_handle_planning_conflicts(self):
+        """Cuti disetujui: shift Planning yang bertabrakan menjadi shift terbuka (bila diaktifkan) dan dicatat."""
+        opens = self.env['ir.config_parameter'].sudo().get_bool('clickerp_planning.leave_opens_shifts', True)
+        Slot = self.env['clickerp.planning.slot'].sudo()
+        for leave in self.filtered(lambda l: l.state == 'validate'):
+            resource = leave.employee_id.resource_id
+            if not resource:
+                continue
+            slots = Slot.search([('resource_id', '=', resource.id), ('start_datetime', '<', leave.date_to), ('end_datetime', '>', leave.date_from)])
+            for slot in slots:
+                if opens:
+                    slot.write({'resource_id': False, 'request_to_switch': False})
+                    slot.message_post(body=self.env._('Dibuka kembali karena cuti %s disetujui.', leave.employee_id.name))
+                else:
+                    slot.message_post(body=self.env._('Bertabrakan dengan cuti %s yang disetujui.', leave.employee_id.name))
+
+
+# --------------------------------------------------------------------------- Janji Temu ↔ Planning
+class AppointmentType(models.Model):
+    _inherit = 'clickerp.appointment.type'
+
+    planning_mode = fields.Selection([
+        ('none', 'Abaikan Planning'), ('in_shift', 'Hanya saat tuan rumah sedang shift'),
+        ('out_of_shift', 'Hanya saat tuan rumah tidak sedang shift')], 'Jadwal Planning', default='none', required=True,
+        help='Gabungkan ketersediaan janji temu dengan shift Planning tuan rumah (pengguna).')
+
+    def _is_available(self, assignee, start, stop, guests=1):
+        ok = super()._is_available(assignee, start, stop, guests)
+        if not ok or self.book_on != 'user' or self.planning_mode == 'none':
+            return ok
+        employee = self.env['hr.employee'].sudo().search([('user_id', '=', assignee.id)], limit=1)
+        if not employee.resource_id:
+            return self.planning_mode == 'out_of_shift'
+        Slot = self.env['clickerp.planning.slot'].sudo()
+        covering = Slot.search_count([('resource_id', '=', employee.resource_id.id), ('state', '=', 'published'),
+                                      ('start_datetime', '<=', start), ('end_datetime', '>=', stop)])
+        overlapping = Slot.search_count([('resource_id', '=', employee.resource_id.id), ('state', '=', 'published'),
+                                         ('start_datetime', '<', stop), ('end_datetime', '>', start)])
+        return bool(covering) if self.planning_mode == 'in_shift' else not overlapping
+
+
+# --------------------------------------------------------------------------- Payroll → batch pembayaran
+class HrPayslip(models.Model):
+    _inherit = 'hr.payslip'
+
+    payment_id = fields.Many2one('account.payment', 'Pembayaran Gaji', copy=False, readonly=True)
+
+
+class PayslipRunPayment(models.Model):
+    _inherit = 'hr.payslip.run'
+
+    payment_batch_id = fields.Many2one('account.batch.payment', 'Batch Pembayaran Gaji', copy=False, readonly=True)
+
+    def _salary_payment_journal(self):
+        self.ensure_one()
+        param = self.env['ir.config_parameter'].sudo().get_int('clickerp_payroll.payment_journal_id', 0)
+        journal = self.env['account.journal'].sudo().browse(param).exists() if param else self.env['account.journal']
+        return journal or self.env['account.journal'].sudo().search(
+            [('type', '=', 'bank'), ('company_id', '=', self.company_id.id if 'company_id' in self._fields else self.env.company.id)], limit=1)
+
+    def action_create_payment_batch(self):
+        """Buat pembayaran keluar per slip yang divalidasi lalu kumpulkan dalam satu batch pembayaran (file bank)."""
+        self.ensure_one()
+        if not self.env.user.has_group('clickerp_payroll.group_payroll_manager'):
+            raise UserError(self.env._('Hanya Administrator Payroll yang dapat membuat batch pembayaran gaji.'))
+        if self.payment_batch_id:
+            raise UserError(self.env._('Batch pembayaran sudah dibuat: %s.', self.payment_batch_id.display_name))
+        slips = self.slip_ids.filtered(lambda s: s.state == 'validated' and s.net_wage > 0 and not s.payment_id)
+        if not slips:
+            raise UserError(self.env._('Tidak ada slip gaji berstatus Divalidasi dengan gaji bersih positif.'))
+        missing = slips.filtered(lambda s: not s.employee_id.sudo().work_contact_id)
+        if missing:
+            raise UserError(self.env._('Karyawan tanpa kontak kerja: %s.', ', '.join(missing.employee_id.mapped('name'))))
+        journal = self._salary_payment_journal()
+        if not journal:
+            raise UserError(self.env._('Belum ada jurnal bank untuk membayar gaji.'))
+        method = journal.outbound_payment_method_line_ids[:1]
+        if not method:
+            raise UserError(self.env._('Jurnal "%s" belum punya metode pembayaran keluar.', journal.name))
+        Payment = self.env['account.payment'].sudo()
+        payments = Payment
+        for slip in slips:
+            payment = Payment.create({
+                'payment_type': 'outbound', 'partner_type': 'supplier', 'partner_id': slip.employee_id.sudo().work_contact_id.id,
+                'amount': slip.net_wage, 'journal_id': journal.id, 'payment_method_line_id': method.id,
+                'memo': self.env._('Gaji %(who)s %(p)s', who=slip.employee_id.name, p=slip.date_to), 'date': fields.Date.context_today(self)})
+            payment.action_post()
+            slip.sudo().payment_id = payment
+            payments |= payment
+        batch = self.env['account.batch.payment'].sudo().create({
+            'batch_type': 'outbound', 'journal_id': journal.id, 'payment_method_line_id': method.id, 'payment_ids': [(6, 0, payments.ids)]})
+        self.sudo().payment_batch_id = batch
+        self.message_post(body=self.env._('Batch pembayaran gaji %(b)s dibuat untuk %(n)s slip.', b=batch.display_name, n=len(slips)))
+        return {'type': 'ir.actions.act_window', 'res_model': batch._name, 'res_id': batch.id, 'view_mode': 'form'}

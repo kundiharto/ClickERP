@@ -1,5 +1,5 @@
 {
-    'name': 'ClickERP — Peran & Uji Integrasi',
+    'name': 'ClickERP — Peran & Integrasi Lintas Modul',
     'summary': 'Paket peran pengguna lintas modul (Akuntan, Staf Penjualan, Staf SDM, Agen Layanan, dst.) dan uji integrasi lintas modul',
     'description': 'Satu grup peran mengaktifkan kumpulan grup modul yang sesuai sehingga pengguna baru cukup diberi satu peran. '
                    'Modul ini juga memuat tes integrasi lintas modul (matriks izin, isolasi perusahaan, audit AI).',
@@ -18,6 +18,10 @@
     ],
     'data': [
         'security/roles.xml',
+        'data/integration_data.xml',
+        'data/portal_entries.xml',
+        'views/adoption_views.xml',
+        'views/settings_menu.xml',
     ],
     'installable': True,
     'application': False,

@@ -38,15 +38,15 @@ class ApprovalRequest(models.Model):
     product_line_ids = fields.One2many('clickerp.approval.product.line', 'request_id', 'Produk')
     request_properties = fields.Properties('Properti', definition='category_id.request_properties_definition', copy=True)
 
-    has_date = fields.Selection(related='category_id.has_date')
-    has_period = fields.Selection(related='category_id.has_period')
-    has_item = fields.Selection(related='category_id.has_item')
-    has_quantity = fields.Selection(related='category_id.has_quantity')
-    has_amount = fields.Selection(related='category_id.has_amount')
-    has_reference = fields.Selection(related='category_id.has_reference')
-    has_partner = fields.Selection(related='category_id.has_partner')
-    has_location = fields.Selection(related='category_id.has_location')
-    has_document = fields.Selection(related='category_id.has_document')
+    has_date = fields.Selection(related='category_id.has_date', string='Aturan Tanggal')
+    has_period = fields.Selection(related='category_id.has_period', string='Aturan Periode')
+    has_item = fields.Selection(related='category_id.has_item', string='Aturan Barang')
+    has_quantity = fields.Selection(related='category_id.has_quantity', string='Aturan Jumlah')
+    has_amount = fields.Selection(related='category_id.has_amount', string='Aturan Nominal')
+    has_reference = fields.Selection(related='category_id.has_reference', string='Aturan Referensi')
+    has_partner = fields.Selection(related='category_id.has_partner', string='Aturan Kontak')
+    has_location = fields.Selection(related='category_id.has_location', string='Aturan Lokasi')
+    has_document = fields.Selection(related='category_id.has_document', string='Aturan Dokumen')
 
     approver_ids = fields.One2many('clickerp.approval.approver', 'request_id', 'Approver',
                                    compute='_compute_approver_ids', store=True, readonly=False)
@@ -56,9 +56,11 @@ class ApprovalRequest(models.Model):
     user_status = fields.Selection(APPROVER_STATUS, 'Status Saya', compute='_compute_user_status')
     can_approve = fields.Boolean(compute='_compute_user_status')
     is_officer = fields.Boolean(compute='_compute_user_status')
-    attachment_count = fields.Integer('Dokumen', compute='_compute_attachment_count')
+    attachment_count = fields.Integer('Jumlah Dokumen', compute='_compute_attachment_count')
     forced = fields.Boolean('Disetujui Paksa', copy=False, readonly=True)
     rfq_id = fields.Many2one('purchase.order', 'RFQ', copy=False, readonly=True)
+    res_model = fields.Char('Model Terkait', copy=False, index=True)
+    res_id = fields.Many2oneReference('Rekaman Terkait', model_field='res_model', copy=False)
 
     # ------------------------------------------------------------------ compute
     @api.depends('category_id', 'request_owner_id')
@@ -183,11 +185,28 @@ class ApprovalRequest(models.Model):
         self.ensure_one()
         self.state = state
         self._clear_activities()
+        record = self._linked_record()
+        if record is not None and hasattr(record, '_clickerp_on_approval'):
+            record._clickerp_on_approval(self, state)
         if state == 'approved':
             self.message_post(body=self.env._('Permintaan disetujui.'))
             self._on_approved()
         else:
             self.message_post(body=self.env._('Permintaan ditolak.'))
+
+    def _linked_record(self):
+        self.ensure_one()
+        if self.res_model and self.res_id and self.res_model in self.env:
+            rec = self.env[self.res_model].sudo().browse(self.res_id).exists()
+            return rec or None
+        return None
+
+    def action_open_linked(self):
+        self.ensure_one()
+        rec = self._linked_record()
+        if rec is None:
+            raise UserError(self.env._('Permintaan ini tidak tertaut ke rekaman mana pun.'))
+        return {'type': 'ir.actions.act_window', 'res_model': rec._name, 'res_id': rec.id, 'view_mode': 'form'}
 
     def _clear_activities(self):
         self.sudo().activity_ids.filtered(lambda a: a.activity_type_id == self.env.ref(TODO)).unlink()

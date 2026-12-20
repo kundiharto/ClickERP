@@ -7,7 +7,7 @@
     'category': 'Services/Field Service',
     'author': 'ClickERP',
     'license': 'LGPL-3',
-    'depends': ['project', 'sale', 'clickerp_planning', 'clickerp_helpdesk'],
+    'depends': ['project', 'project_account', 'sale', 'stock', 'clickerp_planning', 'clickerp_helpdesk'],
     'data': [
         'security/ir.access.csv',
         'data/fsm_data.xml',

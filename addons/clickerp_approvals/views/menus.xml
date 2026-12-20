@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <menuitem id="menu_approval_root" name="Persetujuan" sequence="66"
+    <menuitem id="menu_approval_root" name="Persetujuan" sequence="74"
               web_icon="clickerp_approvals,static/description/icon.png" action="action_category_dashboard"
               groups="base.group_user"/>
     <menuitem id="menu_my" name="Persetujuan Saya" parent="menu_approval_root" sequence="10"/>
@@ -13,4 +13,5 @@
     <menuitem id="menu_report" name="Analisis" parent="menu_report_root" action="action_request_report" sequence="10"/>
     <menuitem id="menu_config" name="Konfigurasi" parent="menu_approval_root" sequence="90" groups="group_approval_manager"/>
     <menuitem id="menu_category" name="Kategori Persetujuan" parent="menu_config" action="action_category" sequence="10"/>
+    <menuitem id="menu_gate" name="Gerbang Persetujuan" parent="menu_config" action="action_gate" sequence="20"/>
 </odoo>

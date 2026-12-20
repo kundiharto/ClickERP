@@ -1,6 +1,7 @@
 from html import escape
 
 from odoo import fields, http
+from werkzeug.exceptions import NotFound
 from odoo.exceptions import UserError
 from odoo.http import request
 
@@ -33,7 +34,7 @@ class AppointmentController(http.Controller):
     def page(self, type_id, **kw):
         appt = self._type(type_id)
         if not appt:
-            return request.not_found()
+            raise NotFound()
         questions = ''
         for q in appt.question_ids:
             tag = ('<textarea data-q="%s" rows="3"></textarea>' if q.kind == 'text' else '<input data-q="%s" type="text"/>') % q.id
@@ -89,7 +90,7 @@ class AppointmentController(http.Controller):
     def booking(self, token, **kw):
         booking = self._booking(token)
         if not booking:
-            return request.not_found()
+            raise NotFound()
         labels = dict(booking._fields['state'].selection)
         msg = booking.type_id.confirmation_message or ''
         cancel = ''

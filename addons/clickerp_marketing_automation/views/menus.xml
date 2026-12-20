@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <menuitem id="menu_ma_root" name="Otomasi Pemasaran" sequence="62" web_icon="clickerp_marketing_automation,static/description/icon.png"
+    <menuitem id="menu_ma_root" name="Otomasi Pemasaran" sequence="38" web_icon="clickerp_marketing_automation,static/description/icon.png"
               groups="group_marketing_automation_user"/>
     <menuitem id="menu_ma_campaign" name="Kampanye" parent="menu_ma_root" action="action_campaign" sequence="10"/>
     <menuitem id="menu_ma_report" name="Pelaporan" parent="menu_ma_root" sequence="20"/>

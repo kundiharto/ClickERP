@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <menuitem id="menu_documents_root" name="Dokumen" sequence="62"
+    <menuitem id="menu_documents_root" name="Dokumen" sequence="72"
               web_icon="clickerp_documents,static/description/icon.png" action="action_document" groups="base.group_user"/>
     <menuitem id="menu_documents" name="Dokumen" parent="menu_documents_root" action="action_document" sequence="10"/>
     <menuitem id="menu_upload" name="Unggah" parent="menu_documents_root" action="action_upload_wizard" sequence="15"/>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <menuitem id="menu_appointment_root" name="Janji Temu" sequence="69" web_icon="clickerp_appointment,static/description/icon.png"
+    <menuitem id="menu_appointment_root" name="Janji Temu" sequence="42" web_icon="clickerp_appointment,static/description/icon.png"
               action="action_type" groups="group_appointment_user"/>
     <menuitem id="menu_types" name="Janji Temu" parent="menu_appointment_root" action="action_type" sequence="10"/>
     <menuitem id="menu_bookings" name="Pemesanan" parent="menu_appointment_root" action="action_booking" sequence="20"/>

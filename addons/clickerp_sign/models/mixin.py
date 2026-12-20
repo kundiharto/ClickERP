@@ -1,0 +1,42 @@
+from odoo import fields, models
+from odoo.exceptions import UserError
+
+
+class SignMixin(models.AbstractModel):
+    """Tambahkan permintaan tanda tangan ke model mana pun: `_inherit = ['clickerp.sign.mixin']`.
+
+    - `action_request_signature()` membuka wizard Minta Tanda Tangan dengan rekaman ini sebagai konteks;
+    - hasil (dokumen + sertifikat) otomatis dilampirkan di chatter rekaman;
+    - hook `_clickerp_on_signed(request)` dipanggil saat semua pihak selesai (timpa untuk aksi lanjutan);
+    - `_clickerp_sign_partner()` menentukan kontak penandatangan pertama (bawaan: `partner_id`)."""
+    _name = 'clickerp.sign.mixin'
+    _description = 'Mixin Tanda Tangan'
+
+    sign_request_count = fields.Integer(compute='_compute_sign_request_count', string='Permintaan Tanda Tangan')
+
+    def _compute_sign_request_count(self):
+        data = self.env['clickerp.sign.request'].sudo()._read_group(
+            [('res_model', '=', self._name), ('res_id', 'in', self.ids)], ['res_id'], ['__count'])
+        counts = dict(data)
+        for rec in self:
+            rec.sign_request_count = counts.get(rec.id, 0)
+
+    def _clickerp_sign_partner(self):
+        self.ensure_one()
+        return self.partner_id if 'partner_id' in self._fields else self.env['res.partner']
+
+    def _clickerp_on_signed(self, request):
+        """Hook: dipanggil setelah semua penandatangan selesai. Bawaan: tidak melakukan apa-apa."""
+        return None
+
+    def action_request_signature(self):
+        self.ensure_one()
+        if not self.env.user.has_group('clickerp_sign.group_sign_user'):
+            raise UserError(self.env._('Anda memerlukan hak Sign (Pengguna) untuk meminta tanda tangan.'))
+        wiz = self.env['clickerp.sign.send.wizard'].with_context(default_res_model=self._name, default_res_id=self.id).create({})
+        return {'type': 'ir.actions.act_window', 'res_model': wiz._name, 'res_id': wiz.id, 'view_mode': 'form', 'target': 'new'}
+
+    def action_open_sign_requests(self):
+        self.ensure_one()
+        return {'type': 'ir.actions.act_window', 'name': self.env._('Tanda Tangan'), 'res_model': 'clickerp.sign.request',
+                'view_mode': 'list,form', 'domain': [('res_model', '=', self._name), ('res_id', '=', self.id)]}

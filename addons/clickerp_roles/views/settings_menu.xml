@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Satu tempat untuk semua pengaturan ClickERP (audit C-03): Pengaturan ▸ ClickERP -->
+    <menuitem id="menu_clickerp_settings" name="ClickERP" parent="base.menu_administration" sequence="5" groups="base.group_system"/>
+    <menuitem id="menu_clickerp_settings_users" name="Pengguna &amp; Peran" parent="menu_clickerp_settings" action="base.action_res_users" sequence="10"/>
+    <menuitem id="menu_clickerp_settings_ai" name="AI" parent="menu_clickerp_settings" action="clickerp_ai.action_ai_settings" sequence="20"/>
+    <menuitem id="menu_clickerp_settings_approvals" name="Gerbang Persetujuan" parent="menu_clickerp_settings" action="clickerp_approvals.action_gate" sequence="30"/>
+    <menuitem id="menu_clickerp_settings_documents" name="Dokumen" parent="menu_clickerp_settings" action="clickerp_documents.action_settings" sequence="40"/>
+    <menuitem id="menu_clickerp_settings_central" name="Sentralisasi File" parent="menu_clickerp_settings" action="clickerp_documents.action_central" sequence="50"/>
+    <menuitem id="menu_clickerp_settings_planning" name="Planning" parent="menu_clickerp_settings" action="clickerp_planning.action_settings" sequence="60"/>
+</odoo>

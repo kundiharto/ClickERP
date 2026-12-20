@@ -1,6 +1,7 @@
 from html import escape
 
 from odoo import http
+from werkzeug.exceptions import NotFound
 from odoo.exceptions import UserError
 from odoo.http import request
 
@@ -78,7 +79,7 @@ class SignController(http.Controller):
     def sign_pdf(self, token, **kw):
         signer = self._signer(token)
         if not signer or not signer.request_id.datas:
-            return request.not_found()
+            raise NotFound()
         content = signer.request_id.datas.content
         return request.make_response(content, [('Content-Type', 'application/pdf'), ('Content-Length', str(len(content))),
                                                ('Content-Disposition', 'inline; filename="dokumen.pdf"'),

@@ -199,6 +199,53 @@ class HelpdeskTicket(models.Model):
                                                  score=dict(RATINGS)[score], comment=(comment or '')[:500]))
         return True
 
+    # ------------------------------------------------------------------ AI (klasifikasi & draf balasan)
+    def _knowledge_suggestions(self):
+        """Hook: daftar artikel bantu [{'name','url','snippet'}]. Diisi modul jembatan (Knowledge); bawaan kosong."""
+        return []
+
+    def _ai_ticket_text(self):
+        self.ensure_one()
+        from odoo.tools import html2plaintext
+        return 'Subjek: %s\nDeskripsi: %s' % (self.name, html2plaintext(self.description or '')[:3000])
+
+    def action_ai_classify(self):
+        """AI mengusulkan label, tipe, dan prioritas dari isi tiket; hanya nilai yang sudah ada yang diterapkan."""
+        self.ensure_one()
+        tags = self.env['clickerp.helpdesk.tag'].search([])
+        types = self.env['clickerp.helpdesk.type'].search([])
+        system = ('Klasifikasikan tiket dukungan pelanggan. Jawab HANYA JSON: {"tags": ["nama label"], "type": "nama tipe atau null", '
+                  '"priority": "0|1|2|3", "reason": "singkat"}. Pilih label/tipe HANYA dari daftar berikut. '
+                  'Label: %s. Tipe: %s. Prioritas 0 rendah, 3 mendesak.') % (', '.join(tags.mapped('name')) or '-', ', '.join(types.mapped('name')) or '-')
+        spec = self.env['clickerp.ai.service'].ask_json('helpdesk.classify', system, self._ai_ticket_text(), max_tokens=500)
+        by_tag = {t.name.lower(): t for t in tags}
+        by_type = {t.name.lower(): t for t in types}
+        vals = {}
+        picked = [by_tag[str(n).lower()].id for n in spec.get('tags') or [] if str(n).lower() in by_tag]
+        if picked:
+            vals['tag_ids'] = [(4, i) for i in picked]
+        ttype = by_type.get(str(spec.get('type') or '').lower())
+        if ttype:
+            vals['ticket_type_id'] = ttype.id
+        if str(spec.get('priority')) in dict(PRIORITIES):
+            vals['priority'] = str(spec['priority'])
+        if vals:
+            self.write(vals)
+        self.message_post(body=self.env._('Klasifikasi AI diterapkan. %s', html_escape(str(spec.get('reason') or ''))[:500]))
+        return vals
+
+    def action_ai_draft_reply(self):
+        """AI menulis DRAF balasan sebagai catatan internal; agen menyunting lalu mengirim sendiri."""
+        self.ensure_one()
+        articles = self._knowledge_suggestions()
+        context = '\n'.join('- %s: %s' % (a['name'], a.get('snippet', '')) for a in articles[:3])
+        system = ('Anda agen dukungan pelanggan yang sopan. Tulis draf balasan singkat dalam Bahasa Indonesia untuk tiket berikut. '
+                  'Jangan menjanjikan hal yang tidak pasti. Gunakan artikel bantuan bila relevan.')
+        text = self.env['clickerp.ai.service'].ask_text('helpdesk.reply', system, '%s\n\nArtikel bantuan:\n%s' % (self._ai_ticket_text(), context or '-'), max_tokens=800)
+        self.message_post(body=self.env._('<b>Draf balasan AI (belum dikirim ke pelanggan):</b><br/>%s', html_escape(text).replace('\n', '<br/>')),
+                          message_type='comment', subtype_xmlid='mail.mt_note')
+        return text
+
     # ------------------------------------------------------------------ aksi
     def action_close(self):
         for rec in self:

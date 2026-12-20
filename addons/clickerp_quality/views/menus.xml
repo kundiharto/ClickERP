@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <menuitem id="menu_quality_root" name="Mutu" sequence="146" web_icon="clickerp_quality,static/description/icon.png"
+    <menuitem id="menu_quality_root" name="Mutu" sequence="147" web_icon="clickerp_quality,static/description/icon.png"
               groups="group_quality_user,mrp.group_mrp_user,stock.group_stock_user"/>
     <menuitem id="menu_quality_control" name="Kontrol" parent="menu_quality_root" sequence="10"/>
     <menuitem id="menu_quality_check" name="Pemeriksaan Mutu" parent="menu_quality_control" action="action_quality_check" sequence="10"/>

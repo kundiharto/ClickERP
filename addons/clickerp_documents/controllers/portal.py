@@ -1,5 +1,6 @@
 from odoo import fields, http
 from odoo.http import request
+from werkzeug.exceptions import NotFound
 from odoo.http.stream import content_disposition
 
 
@@ -26,11 +27,11 @@ class DocumentsPortal(http.Controller):
     def my_document_download(self, doc_id, **kw):
         doc = self._my_docs().filtered(lambda d: d.id == doc_id)
         if not doc:
-            return request.not_found()
+            raise NotFound()
         if doc.type == 'url' and doc.url:
             return request.redirect(doc.url, local=False)
         if not doc.datas:
-            return request.not_found()
+            raise NotFound()
         content = doc.datas.content
         return request.make_response(content, [
             ('Content-Type', doc.mimetype or 'application/octet-stream'), ('Content-Length', str(len(content))),

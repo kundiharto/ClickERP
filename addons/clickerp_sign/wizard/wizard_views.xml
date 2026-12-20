@@ -7,7 +7,7 @@
             <form>
                 <group>
                     <group>
-                        <field name="template_id" readonly="1"/>
+                        <field name="template_id" options="{'no_create': True}" required="1"/>
                         <field name="name"/>
                         <field name="signing_order"/>
                     </group>

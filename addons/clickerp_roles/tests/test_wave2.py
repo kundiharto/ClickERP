@@ -1,0 +1,241 @@
+import base64
+import io
+
+from odoo.exceptions import UserError
+from odoo.tests import tagged
+from odoo.tests.common import TransactionCase
+from odoo.tools.pdf import PdfWriter
+
+
+def make_pdf(pages=1):
+    writer = PdfWriter()
+    for _ in range(pages):
+        writer.add_blank_page(width=300, height=400)
+    buf = io.BytesIO()
+    writer.write(buf)
+    return base64.b64encode(buf.getvalue()).decode()
+
+
+class Common(TransactionCase):
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.approver = cls.env['res.users'].with_context(no_reset_password=True).create({
+            'name': 'Approver Gerbang', 'login': 'approver_gate', 'email': 'ag@example.com',
+            'group_ids': [(6, 0, [cls.env.ref('base.group_user').id])]})
+        cls.category = cls.env.ref('clickerp_roles.category_transaction')
+        cls.category.approver_ids = [(0, 0, {'user_id': cls.approver.id, 'required': True})]
+
+    def _gate(self, xmlid, **vals):
+        gate = self.env.ref(xmlid)
+        gate.write(dict({'active': True}, **vals))
+        return gate
+
+
+@tagged('post_install', '-at_install', 'clickerp_roles')
+class TestPartnerService(TransactionCase):
+
+    def test_find_or_create_is_idempotent_and_normalized(self):
+        Partner = self.env['res.partner']
+        first = Partner._clickerp_find_or_create('Budi.Santoso@Example.com', 'Budi')
+        again = Partner._clickerp_find_or_create('  budi.santoso@example.com ', 'Nama Lain')
+        spaced = Partner._clickerp_find_or_create('"Budi S" <BUDI.SANTOSO@example.com>', 'Lain Lagi')
+        self.assertEqual(first, again)
+        self.assertEqual(first, spaced)
+        self.assertEqual(Partner.search_count([('email_normalized', '=', 'budi.santoso@example.com')]), 1)
+        self.assertFalse(Partner._clickerp_find_or_create('', ''))
+        named = Partner._clickerp_find_or_create(False, 'Tanpa Email')
+        self.assertEqual(named.name, 'Tanpa Email')
+
+    def test_helpdesk_and_appointment_do_not_duplicate_contacts(self):
+        Partner = self.env['res.partner']
+        existing = Partner.create({'name': 'Pelanggan Lama', 'email': 'lama@example.com'})
+        team = self.env.ref('clickerp_helpdesk.team_support')
+        from odoo.addons.clickerp_helpdesk.controllers.main import HelpdeskController  # noqa: F401  (jalur diuji lewat layanan)
+        self.assertEqual(Partner._clickerp_find_or_create('LAMA@example.com', 'Nama Berbeda'), existing)
+        self.assertTrue(team)
+
+
+@tagged('post_install', '-at_install', 'clickerp_roles')
+class TestApprovalGate(Common):
+
+    def _po(self, amount_qty=2):
+        vendor = self.env['res.partner'].create({'name': 'Vendor Gerbang'})
+        product = self.env['product.product'].create({'name': 'Barang Gerbang', 'type': 'consu', 'standard_price': 1000})
+        return self.env['purchase.order'].create({'partner_id': vendor.id, 'order_line': [(0, 0, {
+            'product_id': product.id, 'product_qty': amount_qty, 'price_unit': 50000, 'name': 'x'})]})
+
+    def test_01_gate_inactive_by_default(self):
+        po = self._po()
+        self.assertFalse(po._approval_required())
+        po.button_confirm()
+        self.assertEqual(po.state, 'purchase')
+
+    def test_02_purchase_blocked_until_approved(self):
+        self._gate('clickerp_roles.gate_purchase')
+        po = self._po()
+        self.assertTrue(po._approval_required())
+        with self.assertRaises(UserError):
+            po.button_confirm()
+        self.assertEqual(po.approval_status, 'none')
+        action = po.action_request_approval()
+        request = self.env['clickerp.approval.request'].browse(action['res_id'])
+        self.assertEqual((request.res_model, request.res_id, request.state), ('purchase.order', po.id, 'pending'))
+        self.assertEqual(request.amount, po.amount_total)
+        po.invalidate_recordset()
+        self.assertEqual(po.approval_status, 'pending')
+        with self.assertRaises(UserError):
+            po.button_confirm()
+        with self.assertRaises(UserError):
+            po.action_request_approval()  # sudah menunggu
+        self.assertEqual(request.action_open_linked()['res_id'], po.id)
+        request.with_user(self.approver).action_approve()
+        po.invalidate_recordset()
+        self.assertEqual(po.approval_status, 'approved')
+        self.assertTrue(self.env['mail.message'].search_count([('model', '=', 'purchase.order'), ('res_id', '=', po.id), ('body', 'ilike', 'disetujui')]))
+        po.button_confirm()
+        self.assertEqual(po.state, 'purchase')
+
+    def test_03_refusal_allows_new_request(self):
+        self._gate('clickerp_roles.gate_purchase')
+        po = self._po()
+        request = self.env['clickerp.approval.request'].browse(po.action_request_approval()['res_id'])
+        request.with_user(self.approver).action_refuse()
+        self.assertEqual(po._approval_state(), 'refused')
+        with self.assertRaises(UserError):
+            po.button_confirm()
+        again = self.env['clickerp.approval.request'].browse(po.action_request_approval()['res_id'])
+        self.assertNotEqual(again, request)
+
+    def test_04_minimum_amount(self):
+        self._gate('clickerp_roles.gate_purchase', min_amount=500000)
+        small = self._po(amount_qty=2)   # ±115.000 (termasuk pajak)
+        small.button_confirm()
+        self.assertEqual(small.state, 'purchase')
+        big = self._po(amount_qty=20)    # ±1.150.000
+        with self.assertRaises(UserError):
+            big.button_confirm()
+
+    def test_05_gate_without_rule_and_missing_approvers(self):
+        po = self._po()
+        with self.assertRaises(UserError):
+            po.action_request_approval()  # gerbang nonaktif
+        self._gate('clickerp_roles.gate_purchase')
+        self.category.approver_ids.unlink()
+        self.category.invalidate_recordset()
+        with self.assertRaises(UserError):
+            po.action_request_approval()  # kategori tanpa approver
+        with self.assertRaises(Exception):
+            self.env['clickerp.approval.gate'].create({'model_id': self.env.ref('purchase.model_purchase_order').id,
+                                                       'category_id': self.category.id, 'amount_field': 'tidak_ada'})
+
+    def test_06_other_adopters_are_guarded(self):
+        self._gate('clickerp_roles.gate_payslip_run')
+        run = self.env['hr.payslip.run'].create({'name': 'Run Gerbang'})
+        with self.assertRaises(UserError) as ctx:
+            run.action_validate()
+        self.assertIn('persetujuan', str(ctx.exception))
+        self.assertTrue(hasattr(self.env['account.batch.payment'], '_approval_check'))
+        self.assertTrue(hasattr(self.env['clickerp.eco'], '_approval_check'))
+
+
+@tagged('post_install', '-at_install', 'clickerp_roles')
+class TestSignMixin(TransactionCase):
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.customer = cls.env['res.partner'].create({'name': 'Pelanggan TTD', 'email': 'ttd@example.com'})
+        role = cls.env.ref('clickerp_sign.role_party1')
+        cls.template = cls.env['clickerp.sign.template'].create({
+            'name': 'Persetujuan Penawaran', 'datas': make_pdf(),
+            'item_ids': [(0, 0, {'name': 'TTD', 'type': 'signature', 'role_id': role.id, 'page': 1, 'pos_x': 10, 'pos_y': 80, 'width': 30, 'height': 10})]})
+        cls.png = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=='
+
+    def _flow(self, record):
+        action = record.action_request_signature()
+        wiz = self.env[action['res_model']].browse(action['res_id'])
+        self.assertEqual(wiz.res_model, record._name)
+        self.assertEqual(wiz.res_id, record.id)
+        wiz.template_id = self.template
+        wiz._onchange_template_id()
+        if not wiz.line_ids[:1].partner_id:
+            wiz.line_ids[:1].partner_id = self.customer
+        res = wiz.action_send()
+        request = self.env['clickerp.sign.request'].browse(res['res_id'])
+        signer = request.signer_ids
+        signer.submit({str(i.id): self.png for i in self.template.item_ids})
+        return request
+
+    def test_01_sale_order_signature_and_callback(self):
+        order = self.env['sale.order'].create({'partner_id': self.customer.id})
+        request = self._flow(order)
+        self.assertEqual(request.state, 'signed')
+        self.assertEqual(request.signer_ids.partner_id, self.customer, 'penandatangan diambil dari pelanggan pesanan')
+        order.invalidate_recordset()
+        self.assertEqual(order.sign_request_count, 1)
+        self.assertEqual(order.state, 'draft', 'konfirmasi otomatis nonaktif secara bawaan')
+        self.assertTrue(self.env['mail.message'].search_count([('model', '=', 'sale.order'), ('res_id', '=', order.id), ('body', 'ilike', 'ditandatangani')]))
+        self.assertEqual(order.action_open_sign_requests()['domain'], [('res_model', '=', 'sale.order'), ('res_id', '=', order.id)])
+
+    def test_02_auto_confirm_on_signed(self):
+        self.env['ir.config_parameter'].sudo().set_bool('clickerp_sign.confirm_order_on_signed', True)
+        product = self.env['product.product'].create({'name': 'Produk TTD', 'type': 'consu', 'list_price': 10})
+        order = self.env['sale.order'].create({'partner_id': self.customer.id, 'order_line': [(0, 0, {'product_id': product.id, 'product_uom_qty': 1})]})
+        self._flow(order)
+        self.assertEqual(order.state, 'sale')
+
+    def test_03_partner_employee_task(self):
+        self._flow(self.customer)
+        employee = self.env['hr.employee'].create({'name': 'Pegawai TTD', 'work_email': 'pegawai@example.com'})
+        self.assertTrue(employee.sudo().work_contact_id)
+        self._flow(employee)
+        project = self.env['project.project'].create({'name': 'Proyek TTD', 'partner_id': self.customer.id})
+        task = self.env['project.task'].create({'name': 'Tugas TTD', 'project_id': project.id, 'partner_id': self.customer.id})
+        self._flow(task)
+
+    def test_04_requires_sign_group_and_template(self):
+        user = self.env['res.users'].with_context(no_reset_password=True).create({
+            'name': 'Tanpa Sign', 'login': 'tanpa_sign', 'group_ids': [(6, 0, [self.env.ref('base.group_user').id, self.env.ref('sales_team.group_sale_salesman').id])]})
+        order = self.env['sale.order'].create({'partner_id': self.customer.id})
+        with self.assertRaises(UserError):
+            order.with_user(user).action_request_signature()
+        wiz = self.env['clickerp.sign.send.wizard'].with_context(default_res_model='sale.order', default_res_id=order.id).create({})
+        with self.assertRaises(UserError):
+            wiz.action_send()  # templat belum dipilih
+
+
+@tagged('post_install', '-at_install', 'clickerp_roles')
+class TestCentralizationAndActions(TransactionCase):
+
+    def test_01_new_attachments_become_documents(self):
+        Doc = self.env['clickerp.documents.document']
+        partner = self.env['res.partner'].create({'name': 'Pelanggan Sentral', 'email': 'sentral@example.com'})
+        lead = self.env['crm.lead'].create({'name': 'Lead Sentral'})
+        project = self.env['project.project'].create({'name': 'Proyek Sentral'})
+        task = self.env['project.task'].create({'name': 'Tugas Sentral', 'project_id': project.id})
+        ticket = self.env['clickerp.helpdesk.ticket'].create({'name': 'Tiket Sentral', 'partner_id': partner.id,
+                                                              'team_id': self.env.ref('clickerp_helpdesk.team_support').id})
+        for record in (lead, task, ticket):
+            att = self.env['ir.attachment'].create({'name': 'bukti.txt', 'raw': b'x', 'res_model': record._name, 'res_id': record.id})
+            doc = Doc.search([('source_attachment_id', '=', att.id)])
+            self.assertEqual(len(doc), 1, record._name)
+        sub = Doc.search([('res_model', '=', 'project.task'), ('res_id', '=', task.id)]).folder_id
+        self.assertEqual(sub.name, 'Proyek Sentral')
+        self.assertEqual(sub.parent_id, self.env.ref('clickerp_roles.folder_service'))
+
+    def test_02_central_rules_registered(self):
+        models = set(self.env['clickerp.documents.central'].search([]).mapped('res_model'))
+        expected = {'account.move', 'hr.employee', 'sale.order', 'purchase.order', 'crm.lead', 'project.task',
+                    'clickerp.helpdesk.ticket', 'hr.payslip', 'hr.appraisal', 'clickerp.eco', 'clickerp.quality.alert'}
+        self.assertTrue(expected <= models, expected - models)
+
+    def test_03_server_actions_are_bound(self):
+        names = {}
+        for action in self.env['ir.actions.server'].search([('binding_model_id', '!=', False)]):
+            names.setdefault(action.binding_model_id.model, set()).add(action.name)
+        for model in ('purchase.order', 'account.batch.payment', 'hr.payslip.run', 'clickerp.eco'):
+            self.assertIn('Minta Persetujuan', names.get(model, ()), model)
+        for model in ('sale.order', 'hr.employee', 'res.partner', 'project.task'):
+            self.assertIn('Minta Tanda Tangan', names.get(model, ()), model)

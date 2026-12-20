@@ -119,6 +119,8 @@ class Project(models.Model):
     fsm_require_signature = fields.Boolean('Wajib Tanda Tangan Pelanggan')
     fsm_worksheet_template_id = fields.Many2one('clickerp.fsm.worksheet.template', 'Templat Lembar Kerja Bawaan')
     fsm_labor_product_id = fields.Many2one('product.product', 'Produk Jasa untuk Jam Kerja', domain=[('type', '=', 'service')])
+    fsm_confirm_order = fields.Boolean('Konfirmasi Pesanan Otomatis', help='Pesanan penjualan dari tugas langsung dikonfirmasi.')
+    fsm_track_stock = fields.Boolean('Catat Pemakaian Material di Stok', help='Saat tugas selesai, buat pengiriman stok untuk material ke pelanggan.')
 
 
 class Task(models.Model):
@@ -131,7 +133,7 @@ class Task(models.Model):
     fsm_navigation_url = fields.Char(compute='_compute_fsm_address')
     fsm_time_ids = fields.One2many('clickerp.fsm.time', 'task_id', 'Waktu')
     fsm_hours = fields.Float('Jam Terpakai', compute='_compute_fsm_hours', store=True)
-    fsm_timer_running = fields.Boolean(compute='_compute_fsm_hours')
+    fsm_timer_running = fields.Boolean(compute='_compute_fsm_timer_running')
     fsm_material_ids = fields.One2many('clickerp.fsm.material', 'task_id', 'Material')
     fsm_material_total = fields.Float(compute='_compute_material_total')
     fsm_worksheet_id = fields.Many2one('clickerp.fsm.worksheet', 'Lembar Kerja', copy=False)
@@ -141,6 +143,7 @@ class Task(models.Model):
     fsm_signed_on = fields.Datetime(copy=False)
     fsm_done_date = fields.Datetime('Diselesaikan Pada', copy=False)
     fsm_sale_order_id = fields.Many2one('sale.order', 'Pesanan Penjualan', copy=False)
+    fsm_picking_id = fields.Many2one('stock.picking', 'Pengiriman Material', copy=False)
     fsm_slot_ids = fields.One2many('clickerp.planning.slot', 'task_id', 'Shift Planning')
     fsm_ticket_ids = fields.One2many('clickerp.helpdesk.ticket', 'fsm_task_id', 'Tiket')
 
@@ -157,10 +160,14 @@ class Task(models.Model):
                 dest = rec.fsm_address
             rec.fsm_navigation_url = 'https://www.google.com/maps/dir/?api=1&destination=%s' % quote_plus(dest) if dest else False
 
-    @api.depends('fsm_time_ids.hours', 'fsm_time_ids.stop')
+    @api.depends('fsm_time_ids.hours')
     def _compute_fsm_hours(self):
         for rec in self:
             rec.fsm_hours = sum(rec.fsm_time_ids.mapped('hours'))
+
+    @api.depends('fsm_time_ids.stop')
+    def _compute_fsm_timer_running(self):
+        for rec in self:
             rec.fsm_timer_running = bool(rec.fsm_time_ids.filtered(lambda t: not t.stop))
 
     @api.depends('fsm_material_ids.subtotal')
@@ -220,6 +227,7 @@ class Task(models.Model):
             if not running:
                 raise UserError(self.env._('Tidak ada timer berjalan untuk Anda.'))
             running.stop = fields.Datetime.now()
+            rec._fsm_book_analytic(running)
         return True
 
     # ------------------------------------------------------------------ navigasi, tanda tangan, validasi
@@ -251,10 +259,46 @@ class Task(models.Model):
                 raise UserError(self.env._('Lengkapi lembar kerja: %s.', ', '.join(missing.mapped('name'))))
             for timer in rec.fsm_time_ids.filtered(lambda t: not t.stop):
                 timer.stop = fields.Datetime.now()
+                rec._fsm_book_analytic(timer)
+            if rec.project_id.fsm_track_stock and rec.fsm_material_ids and not rec.fsm_picking_id:
+                rec._fsm_create_picking()
             rec.write({'state': '1_done', 'fsm_done_date': fields.Datetime.now()})
             for ticket in rec.fsm_ticket_ids:
                 ticket.message_post(body=self.env._('Tugas lapangan "%s" selesai.', rec.name))
         return True
+
+    # ------------------------------------------------------------------ biaya (analitik) dan stok
+    def _fsm_book_analytic(self, timer):
+        """Catat jam kerja sebagai baris analitik pada akun analitik proyek (bila ada) agar masuk laporan biaya proyek."""
+        self.ensure_one()
+        account = self.project_id.account_id
+        if not account or not timer.hours:
+            return False
+        employee = self.env['hr.employee'].sudo().search([('user_id', '=', timer.user_id.id)], limit=1)
+        cost = getattr(employee, 'hourly_cost', 0.0) or 0.0
+        return self.env['account.analytic.line'].sudo().create({
+            'name': '%s — %s' % (self.name, timer.user_id.name), 'account_id': account.id, 'date': fields.Date.context_today(self),
+            'unit_amount': timer.hours, 'amount': -cost * timer.hours, 'user_id': timer.user_id.id,
+            'partner_id': self.partner_id.id, 'company_id': self.company_id.id})
+
+    def _fsm_create_picking(self):
+        self.ensure_one()
+        picking_type = self.env['stock.picking.type'].search([('code', '=', 'outgoing'), ('company_id', '=', self.company_id.id)], limit=1)
+        if not picking_type:
+            raise UserError(self.env._('Tidak ada tipe operasi pengiriman untuk mencatat pemakaian material.'))
+        goods = self.fsm_material_ids.filtered(lambda m: m.product_id.is_storable or m.product_id.type == 'consu')
+        if not goods:
+            return False
+        dest = self.partner_id.property_stock_customer or self.env.ref('stock.stock_location_customers')
+        picking = self.env['stock.picking'].create({
+            'picking_type_id': picking_type.id, 'partner_id': self.partner_id.id or False, 'origin': self.name,
+            'location_id': picking_type.default_location_src_id.id, 'location_dest_id': dest.id,
+            'move_ids': [(0, 0, {'product_id': m.product_id.id, 'product_uom_qty': m.quantity,
+                                 'location_id': picking_type.default_location_src_id.id, 'location_dest_id': dest.id}) for m in goods]})
+        picking.action_confirm()
+        self.fsm_picking_id = picking
+        self.message_post(body=self.env._('Pengiriman material %s dibuat.', picking.name))
+        return picking
 
     # ------------------------------------------------------------------ faktur
     def action_fsm_create_invoice(self):
@@ -274,6 +318,8 @@ class Task(models.Model):
             raise UserError(self.env._('Tidak ada material atau jam kerja yang dapat ditagihkan.'))
         order = self.env['sale.order'].create({'partner_id': self.partner_id.id, 'origin': self.name, 'order_line': lines})
         self.fsm_sale_order_id = order
+        if self.project_id.fsm_confirm_order:
+            order.action_confirm()
         self.message_post(body=self.env._('Pesanan penjualan %s dibuat dari tugas ini.', order.name))
         return {'type': 'ir.actions.act_window', 'res_model': 'sale.order', 'res_id': order.id, 'view_mode': 'form'}
 

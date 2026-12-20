@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_employee_form_planning" model="ir.ui.view">
+        <field name="name">hr.employee.form.planning</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Planning" name="planning_info" groups="hr.group_hr_user">
+                    <group>
+                        <field name="planning_role_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                        <field name="default_planning_role_id" options="{'no_create': True}"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

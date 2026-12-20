@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <menuitem id="menu_helpdesk_root" name="Helpdesk" sequence="67" web_icon="clickerp_helpdesk,static/description/icon.png"
+    <menuitem id="menu_helpdesk_root" name="Helpdesk" sequence="40" web_icon="clickerp_helpdesk,static/description/icon.png"
               action="action_team_dashboard" groups="group_helpdesk_user"/>
     <menuitem id="menu_tickets" name="Tiket" parent="menu_helpdesk_root" sequence="10"/>
     <menuitem id="menu_my_tickets" name="Tiket Saya" parent="menu_tickets" action="action_ticket_mine" sequence="10"/>

@@ -102,7 +102,7 @@ Timesheets, Project, CRM, Penjualan, POS (+restoran), eCommerce, eLearning, Foru
 | `clickerp_mrp_shopfloor`, `clickerp_mrp_planning`, `clickerp_mrp_panel` | Shop Floor, Gantt produksi, Panel Kontrol (M1, M3, M4) | ✅ |
 | `clickerp_spreadsheet` | Editor Spreadsheet di Dokumen (A–E) | ✅ server; UI belum dicek browser |
 | `clickerp_account_reports_extra` | Arus Kas dan Laporan Pajak generik | ✅ |
-| `clickerp_roles` | Paket peran lintas modul + uji integrasi (izin, isolasi perusahaan, audit AI, email bermerek) | ✅ gelombang 1 audit |
+| `clickerp_roles` | Paket peran, adopsi mixin lintas modul (persetujuan, tanda tangan, sentralisasi), aturan Insight modul baru, jembatan AI/Pemasaran/Knowledge, 55 tes (izin, isolasi, E2E, uji asap view) | ✅ gelombang 1–6 audit; lihat AUDIT_INTEGRASI.md |
 
 ## H. Yang belum dikerjakan (ringkasan 2026-12-20)
 A10 pajak Indonesia ⚠ · A12 konsolidasi · C3 referral · C4 frontdesk · D2 barcode · E1 langganan · E2 sewa · E4 WhatsApp (ditunda pemilik) · E5 marketplace ⚠.

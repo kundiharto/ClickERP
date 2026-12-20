@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <menuitem id="menu_appraisal_root" name="Appraisal" sequence="64" web_icon="clickerp_appraisals,static/description/icon.png"
+    <menuitem id="menu_appraisal_root" name="Appraisal" sequence="46" web_icon="clickerp_appraisals,static/description/icon.png"
               groups="base.group_user"/>
     <menuitem id="menu_appraisal" name="Appraisal" parent="menu_appraisal_root" action="action_appraisal" sequence="10"/>
     <menuitem id="menu_campaign" name="Luncurkan Kampanye" parent="menu_appraisal_root" action="action_campaign" sequence="15" groups="group_appraisal_user,hr.group_hr_user"/>

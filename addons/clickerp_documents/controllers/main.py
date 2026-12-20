@@ -3,6 +3,7 @@ import zipfile
 from html import escape
 
 from odoo import fields, http
+from werkzeug.exceptions import NotFound
 from odoo.http import request
 from odoo.http.stream import content_disposition
 
@@ -21,7 +22,7 @@ class DocumentsController(http.Controller):
         if doc.type == 'url' and doc.url:
             return request.redirect(doc.url, local=False)
         if not doc.datas:
-            return request.not_found()
+            raise NotFound()
         content = doc.datas.content
         headers = [('Content-Type', doc.mimetype or 'application/octet-stream'),
                    ('Content-Length', str(len(content))),
@@ -43,23 +44,25 @@ class DocumentsController(http.Controller):
             body = '<html><head><meta charset="utf-8"><title>%s</title></head><body><h1>%s</h1><ul>%s</ul></body></html>' % (
                 escape(folder.name), escape(folder.name), rows or '<li>Folder kosong.</li>')
             return request.make_response(body, [('Content-Type', 'text/html; charset=utf-8')])
-        return request.not_found()
+        raise NotFound()
 
     @http.route('/documents/share/<string:token>/<int:doc_id>', type='http', auth='public', website=False)
     def share_file(self, token, doc_id, **kw):
         _doc, folder = self._share_target(token)
         if not folder:
-            return request.not_found()
+            raise NotFound()
         env = request.env(su=True)
         doc = env['clickerp.documents.document'].search([
             ('id', '=', doc_id), ('folder_id', '=', folder.id), ('access_internal', '!=', 'none')], limit=1)
-        return self._serve(doc) if doc else request.not_found()
+        if not doc:
+            raise NotFound()
+        return self._serve(doc)
 
     @http.route('/documents/zip/<int:folder_id>', type='http', auth='user')
     def zip_folder(self, folder_id, **kw):
         folder = request.env['clickerp.documents.folder'].browse(folder_id).exists()
         if not folder:
-            return request.not_found()
+            raise NotFound()
         docs = request.env['clickerp.documents.document'].search(
             [('folder_id', 'child_of', folder.id), ('type', '=', 'binary')])
         buf = io.BytesIO()

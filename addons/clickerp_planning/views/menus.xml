@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <menuitem id="menu_planning_root" name="Planning" sequence="68" web_icon="clickerp_planning,static/description/icon.png"
+    <menuitem id="menu_planning_root" name="Planning" sequence="43" web_icon="clickerp_planning,static/description/icon.png"
               action="action_grid" groups="group_planning_user"/>
     <menuitem id="menu_schedule" name="Jadwal" parent="menu_planning_root" sequence="10"/>
     <menuitem id="menu_grid" name="Jadwal per Sumber Daya" parent="menu_schedule" action="action_grid" sequence="10"/>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_appointment_type_form_planning" model="ir.ui.view">
+        <field name="name">clickerp.appointment.type.form.planning</field>
+        <field name="model">clickerp.appointment.type</field>
+        <field name="inherit_id" ref="clickerp_appointment.view_type_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='employee_schedule']" position="after">
+                <field name="planning_mode" invisible="book_on != 'user'"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="action_server_payslip_run_batch" model="ir.actions.server">
+        <field name="name">Buat Batch Pembayaran Gaji</field>
+        <field name="model_id" ref="clickerp_payroll.model_hr_payslip_run"/><field name="binding_model_id" ref="clickerp_payroll.model_hr_payslip_run"/>
+        <field name="state">code</field><field name="code">action = records[:1].action_create_payment_batch()</field>
+    </record>
+    <record id="view_ticket_form_knowledge" model="ir.ui.view">
+        <field name="name">clickerp.helpdesk.ticket.form.knowledge</field>
+        <field name="model">clickerp.helpdesk.ticket</field>
+        <field name="inherit_id" ref="clickerp_helpdesk.view_ticket_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_ai_classify']" position="before">
+                <button name="action_suggest_articles" type="object" string="Artikel Bantu" invisible="closed or not active"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

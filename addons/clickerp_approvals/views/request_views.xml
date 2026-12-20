@@ -9,6 +9,7 @@
                     <field name="can_approve" invisible="1"/>
                     <field name="is_officer" invisible="1"/>
                     <field name="user_status" invisible="1"/>
+                    <button name="action_open_linked" string="Buka Rekaman" type="object" invisible="not res_id"/>
                     <button name="action_confirm" string="Kirim" type="object" class="btn-primary"
                             invisible="state != 'new'"/>
                     <button name="action_approve" string="Setujui" type="object" class="btn-primary"

@@ -15,6 +15,7 @@
         'wizard/wizard_views.xml',
         'views/planning_views.xml',
         'views/config_views.xml',
+        'views/employee_views.xml',
         'views/menus.xml',
     ],
     'assets': {

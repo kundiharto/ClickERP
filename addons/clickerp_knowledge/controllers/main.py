@@ -1,6 +1,7 @@
 from html import escape
 
 from odoo import http
+from werkzeug.exceptions import NotFound
 from odoo.http import request
 from markupsafe import Markup
 
@@ -21,13 +22,13 @@ class KnowledgeController(http.Controller):
         art = request.env['clickerp.knowledge.article'].sudo().search(
             [('share_token', '=', token), ('share_to_web', '=', True), ('trashed', '=', False), ('is_template', '=', False)], limit=1)
         if not art:
-            return request.not_found()
+            raise NotFound()
         return render(art.name, '<h1>%s %s</h1>%s' % (escape(art.icon or ''), escape(art.name), art.body or Markup('')))
 
     @http.route('/my/knowledge/<int:article_id>', type='http', auth='user', methods=['GET'])
     def portal_article(self, article_id, **kw):
         art = request.env['clickerp.knowledge.article'].search([('id', '=', article_id), ('trashed', '=', False)], limit=1)
         if not art:
-            return request.not_found()
+            raise NotFound()
         art = art.sudo()
         return render(art.name, '<h1>%s %s</h1>%s' % (escape(art.icon or ''), escape(art.name), art.body or Markup('')))

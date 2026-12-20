@@ -10,7 +10,29 @@ Tanggal: 2026-12-20 · Cakupan: seluruh 34 modul di `addons/` (dari `clickerp_br
 - **I-02**: layanan `clickerp.ai.service` (log audit di transaksi terpisah agar tidak hilang saat galat, batas pemakaian per jam, penyamaran email/telepon/NPWP/nomor panjang, opsi dimatikan); 4 pemanggil (Dokumen, Spreadsheet, Pemasaran, Invoice AI) dialihkan; pagar tes melarang pemanggilan `_get_provider` langsung di modul lain. 9 baris log uji yang sempat tersimpan di database dev dibersihkan.
 - **C-04**: 6 templat `mail.template` (Sign ×3, Helpdesk, Appointment, Planning) dengan layout bermerek lewat pembantu `mail.template.clickerp_send`; pagar tes melarang `mail.mail.create` tertulis di modul (kecuali isi kupon Pemasaran yang memang buatan pengguna). **Cacat merek yang ditemukan saat verifikasi dan diperbaiki:** footer "Powered by" di email dan portal tampil kosong (penggantian teks tanpa elemen); kini menampilkan "ClickERP".
 
-Belum: gelombang 2–6 (lihat bagian 7).
+**Gelombang 2–6 selesai (2026-12-20)** — 520 tes seluruh modul lulus (dari 461 pada awal audit), termasuk 3 alur end-to-end dan uji kompilasi seluruh view.
+
+| Temuan | Hasil |
+|---|---|
+| I-01 / I-04 persetujuan | `clickerp.approval.mixin` + gerbang per transaksi (opt-in) diadopsi pada **Pembelian (konfirmasi), Batch Pembayaran (validasi/file bank), Pay Run (validasi), ECO (terapkan)**; permintaan tertaut ke rekaman, hook hasil, tombol "Buka Rekaman". E2E menemukan dan memperbaiki cacat: nominal batch keluar bertanda negatif sehingga gerbang tidak aktif (kini nilai mutlak). |
+| I-06 sentralisasi | 11 model (tambahan: prospek, tugas, tiket, slip gaji, appraisal, ECO, peringatan mutu) |
+| I-07 tanda tangan | `clickerp.sign.mixin` + tindakan "Minta Tanda Tangan" di Penjualan, Karyawan, Kontak, Tugas; callback (opsional konfirmasi pesanan otomatis); lampiran hasil di chatter |
+| I-08 Planning ↔ SDM | peran Planning tampil di form karyawan; cuti disetujui membuka shift bertabrakan (atau hanya mencatat, bisa diatur). **Belum:** shift → entri kerja/lembur Payroll |
+| I-09 Janji Temu ↔ Planning | opsi per jenis: abaikan / hanya saat shift / hanya di luar shift |
+| I-10 kontak | `res.partner._clickerp_find_or_create` dipakai Helpdesk dan Janji Temu |
+| I-11 Field Service | jam kerja → baris analitik proyek; material → pengiriman stok (opsi); pesanan dikonfirmasi otomatis (opsi). **Belum:** timesheet resmi (`hr_timesheet` tak terpasang), realisasi Anggaran |
+| I-12 Helpdesk | Klasifikasi AI (label/tipe/prioritas, hanya nilai yang ada), Draf Balasan AI (catatan internal, bukan pesan ke pelanggan), Artikel Bantu dari Knowledge. **Belum:** rating inti, tautan Mutu |
+| I-13 Pemasaran | 3 peristiwa baru: tiket ditutup, janji temu dikonfirmasi, dokumen ditandatangani |
+| I-14 Payroll | "Buat Batch Pembayaran Gaji" dari Pay Run (hanya Administrator Payroll) |
+| I-05 / I-16 Insight & AI | 9 aturan Insight baru (total 20); daftar putih aksi AI diperluas selektif (menyetujui permintaan tidak diizinkan) |
+| C-05 UX | 37 ikon unik, urutan menu aplikasi unik, kartu portal "Tiket Dukungan" & "Dokumen Dibagikan" di beranda portal |
+| C-03 pengaturan | menu terpadu Pengaturan ▸ ClickERP (pola penyimpanan tetap campuran) |
+| C-06 peringatan | peringatan ORM (compute FSM, label ganda) dan `HTTPException returned` dihapus |
+| C-08 konvensi | `docs/KONVENSI_INTEGRASI.md` |
+| C-09 pengujian | E2E: Procure-to-Pay (persetujuan → PO → tagihan → bayar → batch → file bank), Support-to-Cash (tiket → tugas → Planning → stok/analitik → SO → faktur → bayar → survei), Hire-to-Pay (payroll → persetujuan → batch gaji); uji kompilasi >150 view; uji aksi klien & bundel JS. **Tidak mungkin di lingkungan ini:** uji browser/tour (container tanpa browser) |
+
+### Masih terbuka (jujur)
+Shift → entri kerja/lembur Payroll · operator Shop Floor ↔ shift · Field Service → timesheet resmi & Anggaran · rating Helpdesk vs `rating` inti · Mutu ↔ Helpdesk/Field Service · lampiran langkah Shop Floor → Dokumen · tanda tangan canvas FSM tetap terpisah dari Sign · tiga dasbor terpisah · kode sampah/versi/favorit di Dokumen & Knowledge masih ditulis dua kali · pengelompokan menu aplikasi · pengaturan belum seluruhnya `res.config.settings` · **seluruh antarmuka JavaScript belum dijalankan di browser**.
 
 ## 1. Ringkasan eksekutif
 

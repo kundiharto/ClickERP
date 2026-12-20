@@ -75,7 +75,7 @@ class HelpdeskTeam(models.Model):
 
     use_sla = fields.Boolean('Kebijakan SLA', default=True)
     resource_calendar_id = fields.Many2one('resource.calendar', 'Jam Kerja SLA')
-    sla_ids = fields.One2many('clickerp.helpdesk.sla', 'team_id', 'Kebijakan SLA')
+    sla_ids = fields.One2many('clickerp.helpdesk.sla', 'team_id', 'Daftar Kebijakan SLA')
     use_rating = fields.Boolean('Rating Pelanggan', default=True)
     use_website_form = fields.Boolean('Formulir Web', default=True)
     use_auto_close = fields.Boolean('Tutup Otomatis Tiket Tidak Aktif')

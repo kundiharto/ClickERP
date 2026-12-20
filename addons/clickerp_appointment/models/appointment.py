@@ -319,10 +319,7 @@ class AppointmentBooking(models.Model):
     # ------------------------------------------------------------------ siklus
     def _after_create(self):
         self.ensure_one()
-        partner = self.env['res.partner'].sudo().search([('email', '=ilike', self.email)], limit=1)
-        if not partner:
-            partner = self.env['res.partner'].sudo().create({'name': self.name, 'email': self.email, 'phone': self.phone})
-        self.partner_id = partner
+        self.partner_id = self.env['res.partner']._clickerp_find_or_create(self.email, self.name, phone=self.phone)
         if self.state == 'confirmed':
             self._make_event()
         self._make_lead()

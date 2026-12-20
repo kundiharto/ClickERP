@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Folder tujuan sentralisasi tambahan -->
+    <record id="folder_service" model="clickerp.documents.folder">
+        <field name="name">Layanan Pelanggan</field><field name="sequence">60</field><field name="access_internal">view</field>
+    </record>
+    <record id="folder_production" model="clickerp.documents.folder">
+        <field name="name">Produksi</field><field name="sequence">70</field><field name="access_internal">view</field>
+    </record>
+
+    <!-- Aturan sentralisasi lampiran (audit I-06) -->
+    <record id="central_lead" model="clickerp.documents.central">
+        <field name="name">Prospek CRM</field><field name="res_model">crm.lead</field><field name="folder_id" ref="clickerp_documents.folder_sales"/>
+    </record>
+    <record id="central_task" model="clickerp.documents.central">
+        <field name="name">Tugas Proyek / Lapangan</field><field name="res_model">project.task</field><field name="folder_id" ref="folder_service"/><field name="group_field">project_id</field>
+    </record>
+    <record id="central_ticket" model="clickerp.documents.central">
+        <field name="name">Tiket Helpdesk</field><field name="res_model">clickerp.helpdesk.ticket</field><field name="folder_id" ref="folder_service"/><field name="group_field">team_id</field>
+    </record>
+    <record id="central_payslip" model="clickerp.documents.central">
+        <field name="name">Slip Gaji</field><field name="res_model">hr.payslip</field><field name="folder_id" ref="clickerp_documents.folder_hr"/><field name="group_field">employee_id</field>
+    </record>
+    <record id="central_appraisal" model="clickerp.documents.central">
+        <field name="name">Appraisal</field><field name="res_model">hr.appraisal</field><field name="folder_id" ref="clickerp_documents.folder_hr"/><field name="group_field">employee_id</field>
+    </record>
+    <record id="central_eco" model="clickerp.documents.central">
+        <field name="name">Perubahan Teknik (ECO)</field><field name="res_model">clickerp.eco</field><field name="folder_id" ref="folder_production"/>
+    </record>
+    <record id="central_quality" model="clickerp.documents.central">
+        <field name="name">Peringatan Mutu</field><field name="res_model">clickerp.quality.alert</field><field name="folder_id" ref="folder_production"/>
+    </record>
+
+    <!-- Gerbang persetujuan transaksi (NONAKTIF sampai approver diisi; opt-in) -->
+    <record id="category_transaction" model="clickerp.approval.category">
+        <field name="name">Persetujuan Transaksi</field>
+        <field name="description">Dipakai gerbang persetujuan otomatis (pembelian, batch pembayaran, gaji, ECO).</field>
+        <field name="sequence">100</field>
+        <field name="has_amount">optional</field>
+        <field name="has_reference">optional</field>
+        <field name="has_document">optional</field>
+    </record>
+    <record id="gate_purchase" model="clickerp.approval.gate">
+        <field name="model_id" ref="purchase.model_purchase_order"/><field name="category_id" ref="category_transaction"/>
+        <field name="amount_field">amount_total</field><field name="min_amount">0</field><field name="active" eval="False"/>
+    </record>
+    <record id="gate_batch" model="clickerp.approval.gate">
+        <field name="model_id" ref="clickerp_payment_batch.model_account_batch_payment"/><field name="category_id" ref="category_transaction"/>
+        <field name="amount_field">amount</field><field name="min_amount">0</field><field name="active" eval="False"/>
+    </record>
+    <record id="gate_payslip_run" model="clickerp.approval.gate">
+        <field name="model_id" ref="clickerp_payroll.model_hr_payslip_run"/><field name="category_id" ref="category_transaction"/>
+        <field name="amount_field"></field><field name="active" eval="False"/>
+    </record>
+    <record id="gate_eco" model="clickerp.approval.gate">
+        <field name="model_id" ref="clickerp_plm.model_clickerp_eco"/><field name="category_id" ref="category_transaction"/>
+        <field name="amount_field"></field><field name="active" eval="False"/>
+    </record>
+
+    <!-- Tindakan "Minta Persetujuan" dan "Minta Tanda Tangan" di menu Tindakan -->
+    <record id="action_server_request_approval_po" model="ir.actions.server">
+        <field name="name">Minta Persetujuan</field>
+        <field name="model_id" ref="purchase.model_purchase_order"/><field name="binding_model_id" ref="purchase.model_purchase_order"/>
+        <field name="state">code</field><field name="code">action = records[:1].action_request_approval()</field>
+    </record>
+    <record id="action_server_request_approval_batch" model="ir.actions.server">
+        <field name="name">Minta Persetujuan</field>
+        <field name="model_id" ref="clickerp_payment_batch.model_account_batch_payment"/><field name="binding_model_id" ref="clickerp_payment_batch.model_account_batch_payment"/>
+        <field name="state">code</field><field name="code">action = records[:1].action_request_approval()</field>
+    </record>
+    <record id="action_server_request_approval_run" model="ir.actions.server">
+        <field name="name">Minta Persetujuan</field>
+        <field name="model_id" ref="clickerp_payroll.model_hr_payslip_run"/><field name="binding_model_id" ref="clickerp_payroll.model_hr_payslip_run"/>
+        <field name="state">code</field><field name="code">action = records[:1].action_request_approval()</field>
+    </record>
+    <record id="action_server_request_approval_eco" model="ir.actions.server">
+        <field name="name">Minta Persetujuan</field>
+        <field name="model_id" ref="clickerp_plm.model_clickerp_eco"/><field name="binding_model_id" ref="clickerp_plm.model_clickerp_eco"/>
+        <field name="state">code</field><field name="code">action = records[:1].action_request_approval()</field>
+    </record>
+    <record id="action_server_sign_order" model="ir.actions.server">
+        <field name="name">Minta Tanda Tangan</field>
+        <field name="model_id" ref="sale.model_sale_order"/><field name="binding_model_id" ref="sale.model_sale_order"/>
+        <field name="state">code</field><field name="code">action = records[:1].action_request_signature()</field>
+    </record>
+    <record id="action_server_sign_employee" model="ir.actions.server">
+        <field name="name">Minta Tanda Tangan</field>
+        <field name="model_id" ref="hr.model_hr_employee"/><field name="binding_model_id" ref="hr.model_hr_employee"/>
+        <field name="state">code</field><field name="code">action = records[:1].action_request_signature()</field>
+    </record>
+    <record id="action_server_sign_partner" model="ir.actions.server">
+        <field name="name">Minta Tanda Tangan</field>
+        <field name="model_id" ref="base.model_res_partner"/><field name="binding_model_id" ref="base.model_res_partner"/>
+        <field name="state">code</field><field name="code">action = records[:1].action_request_signature()</field>
+    </record>
+    <record id="action_server_sign_task" model="ir.actions.server">
+        <field name="name">Minta Tanda Tangan</field>
+        <field name="model_id" ref="project.model_project_task"/><field name="binding_model_id" ref="project.model_project_task"/>
+        <field name="state">code</field><field name="code">action = records[:1].action_request_signature()</field>
+    </record>
+</odoo>

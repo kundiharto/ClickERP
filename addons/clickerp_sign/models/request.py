@@ -238,6 +238,8 @@ class SignRequest(models.Model):
             if record and hasattr(record, 'message_post'):
                 record.message_post(body=self.env._('Dokumen "%s" selesai ditandatangani.', self.name),
                                     attachment_ids=attachments.ids)
+            if record and hasattr(record, '_clickerp_on_signed'):
+                record._clickerp_on_signed(self)
 
     def _compose_signed_pdf(self, original):
         from reportlab.lib.utils import ImageReader, simpleSplit

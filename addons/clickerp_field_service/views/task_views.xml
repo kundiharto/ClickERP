@@ -23,6 +23,7 @@
                             <field name="fsm_hours" widget="float_time"/>
                             <field name="fsm_done_date" invisible="not fsm_done_date"/>
                             <field name="fsm_sale_order_id" invisible="not fsm_sale_order_id"/>
+                            <field name="fsm_picking_id" invisible="not fsm_picking_id"/>
                         </group>
                         <group string="Tanda Tangan Pelanggan">
                             <field name="fsm_signed_by"/>
@@ -120,6 +121,8 @@
                             <field name="fsm_require_signature"/>
                             <field name="fsm_worksheet_template_id"/>
                             <field name="fsm_labor_product_id"/>
+                            <field name="fsm_confirm_order"/>
+                            <field name="fsm_track_stock"/>
                         </group>
                     </group>
                 </sheet>

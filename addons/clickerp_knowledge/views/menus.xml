@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <menuitem id="menu_knowledge_root" name="Knowledge" sequence="61" web_icon="clickerp_knowledge,static/description/icon.png"
+    <menuitem id="menu_knowledge_root" name="Knowledge" sequence="71" web_icon="clickerp_knowledge,static/description/icon.png"
               action="action_article" groups="base.group_user"/>
     <menuitem id="menu_articles" name="Artikel" parent="menu_knowledge_root" action="action_article" sequence="10"/>
     <menuitem id="menu_templates" name="Templat" parent="menu_knowledge_root" action="action_template" sequence="20"/>
