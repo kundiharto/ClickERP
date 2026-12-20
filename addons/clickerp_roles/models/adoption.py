@@ -34,6 +34,12 @@ class PayslipRun(models.Model):
         return super().action_validate()
 
 
+class VatPeriod(models.Model):
+    _name = 'clickerp.tax.vat.period'
+    _inherit = ['clickerp.tax.vat.period', 'clickerp.approval.mixin']
+    # action_close memanggil _approval_check() bila mixin tersedia (gerbang `gate_vat_period`, nonaktif bawaan)
+
+
 class Eco(models.Model):
     _name = 'clickerp.eco'
     _inherit = ['clickerp.eco', 'clickerp.approval.mixin']

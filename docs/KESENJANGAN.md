@@ -44,7 +44,7 @@ Cabang `20.0` ada di semua repositori OCA, **tetapi hanya sedikit modul yang sud
 | A7 ✅ | `clickerp_payment_batch` | Pembayaran batch, file bank keluar (CSV/ISO 20022; templat BCA/Mandiri/BNI/BRI), slip setoran, rekonsiliasi per batch | `account_batch_payment` tidak ada | M | Pernah dirancang di proyek TypeScript lama (T614) |
 | A8 ✅ | `clickerp_account_budget` | Anggaran per akun/analitik, realisasi vs anggaran | `account_budget` tidak ada | M | Sekaligus membuka aturan rekomendasi "batas budget" yang ditunda |
 | A9 ✅ | `clickerp_account_closing` (dulu `clickerp_year_end`) | Tahun fiskal, penutupan akhir tahun, laba ditahan, pemeriksaan sebelum tutup | kunci tanggal ada; penutupan tidak | S–M | Lihat T195 proyek lama |
-| A10 | `clickerp_tax_id` | Laporan PPN masa (SPT), PPh 21/22/23/4(2), bukti potong, kompensasi pajak | `l10n_id_reports` tidak ada | L | ⚠ **NEEDS TAX VALIDATION**; butuh konsultan pajak sebelum dianggap siap produksi |
+| A10 ✅ | `clickerp_l10n_id_tax` | Masa PPN & rekap (keluaran/masukan, kredit pajak masukan, PPN dipungut pemungut, kompensasi lebih bayar, jurnal penutup idempoten), PPh 21 (bukan pegawai)/22/23/4(2) otomatis pada tagihan vendor, bukti potong (PDF), laporan & ekspor CSV/XLSX, NPWP/NIK/NITKU pada mitra | `l10n_id` + `l10n_id_efaktur_coretax` (CoA, tarif PPN, XML Faktur Pajak keluaran) ada; PPh, bukti potong, rekap masa tidak ada | L | ⚠ **Tarif/kode objek WAJIB diverifikasi terhadap regulasi berlaku** (riset 2026-12-20, sebagian dari sumber sekunder; lihat `docs/pajak-indonesia.md`). Belum: ekspor impor Coretax resmi (XML bupot/faktur masukan), PPh 21 pegawai (ada di payroll), PPh dipotong pihak lain, SPT resmi, uji UI browser |
 | A11 ✅ | `clickerp_invoice_ai` | Digitalisasi faktur/tagihan dari PDF/foto (bisa lewat email alias) | OCR Odoo = IAP berbayar | M | **Diganti AI kita (Claude vision)**, hasil jadi draf tagihan, tetap butuh persetujuan |
 | A12 | `clickerp_consolidation` | Konsolidasi multi-perusahaan | mixin ada, fiturnya tidak | L | Tunda sampai ada kebutuhan grup |
 | A13 ✅ | `clickerp_account_loan` | Manajemen pinjaman bank | tidak ada | S | Rendah |
@@ -105,7 +105,7 @@ Timesheets, Project, CRM, Penjualan, POS (+restoran), eCommerce, eLearning, Foru
 | `clickerp_roles` | Paket peran, adopsi mixin lintas modul (persetujuan, tanda tangan, sentralisasi), aturan Insight modul baru, jembatan AI/Pemasaran/Knowledge, 55 tes (izin, isolasi, E2E, uji asap view) | ✅ gelombang 1–6 audit; lihat AUDIT_INTEGRASI.md |
 
 ## H. Yang belum dikerjakan (ringkasan 2026-12-20)
-A10 pajak Indonesia ⚠ · A12 konsolidasi · C3 referral · C4 frontdesk · D2 barcode · E1 langganan · E2 sewa · E4 WhatsApp (ditunda pemilik) · E5 marketplace ⚠.
+A12 konsolidasi · C3 referral · C4 frontdesk · D2 barcode · E1 langganan · E2 sewa · E4 WhatsApp (ditunda pemilik) · E5 marketplace ⚠.
 Dan hasil **audit integrasi** (`docs/AUDIT_INTEGRASI.md`, 28 temuan): persetujuan terpecah, AI tanpa log di 4 modul, paket peran, aturan multi-perusahaan, sentralisasi/Sign/Insight yang parsial.
 
 ## Usulan urutan
@@ -116,7 +116,7 @@ Dan hasil **audit integrasi** (`docs/AUDIT_INTEGRASI.md`, 28 temuan): persetujua
 Selesai & lulus tes (195 tes seluruh proyek): A1 laporan (+ `clickerp_account_reports_extra`: **Laporan Arus Kas** metode langsung & **Laporan Pajak** per kode pajak), A2 rekonsiliasi bank, A3 impor mutasi (CSV/XLSX/OFX/QIF/CAMT.053 + duplikat), A4 aset tetap, A5 beban/pendapatan ditangguhkan, A6 tindak lanjut piutang, A7 pembayaran batch (ISO 20022 pain.001 + CSV), A8 anggaran analitik, A9 penutupan tahunan, A11 digitalisasi faktur Claude vision, A13 pinjaman.
 
 **Belum / sengaja ditunda (jujur):**
-- **A10 pajak Indonesia** (PPN masa/SPT, PPh 21/22/23/4(2), bukti potong, kompensasi): ⚠ butuh validasi konsultan pajak. Yang ada baru Laporan Pajak generik per kode pajak.
+- **A10 pajak Indonesia** ✅ dibangun (`clickerp_l10n_id_tax`, 2026-12-20) dengan batasan jujur: tarif/kode objek dari riset web yang belum divalidasi konsultan (pemilik memutuskan membangun lebih dulu) — wajib diverifikasi; tidak mengirim ke Coretax; PDF perlu wkhtmltopdf; UI belum diuji di browser. Rincian di `docs/pajak-indonesia.md`.
 - **A12 konsolidasi** multi-perusahaan: ditunda sampai ada kebutuhan grup.
 - **Sinkronisasi bank otomatis** (Plaid/Yodlee), PDF laporan (wkhtmltopdf tidak ada di image; memakai cetak browser/qweb-html), format CODA, templat file bank per bank (BCA/Mandiri/BNI/BRI) untuk batch.
 - **Batas v1 yang diketahui:** rekonsiliasi bank belum mendukung mata uang asing; Arus Kas mengklasifikasikan pelunasan lewat akun transit sebagai Operasi; komitmen anggaran hanya dari PO yang belum ditagih (butuh modul pembelian); Laporan Ringkasan Eksekutif belum memuat ROI/DSO/DPO/prakiraan kas.

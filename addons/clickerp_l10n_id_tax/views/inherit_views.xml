@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_tax_id" model="ir.ui.view">
+        <field name="name">res.partner.form.clickerp.tax</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='vat']" position="after">
+                <field name="clickerp_nik" placeholder="16 digit (orang pribadi)"/>
+                <field name="clickerp_npwp"/>
+                <field name="clickerp_nitku"/>
+                <field name="clickerp_has_npwp" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_move_form_tax_id" model="ir.ui.view">
+        <field name="name">account.move.form.clickerp.tax</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='invoice_line_ids']/list/field[@name='tax_ids']" position="after">
+                <field name="clickerp_tax_object_id" optional="show" options="{'no_create': True}" column_invisible="parent.move_type != 'in_invoice'"/>
+            </xpath>
+            <xpath expr="//page[@name='other_info']" position="after">
+                <page name="clickerp_tax" string="Pajak (Indonesia)" invisible="move_type == 'entry'">
+                    <group>
+                        <group string="Faktur Pajak">
+                            <field name="clickerp_fp_number"/><field name="clickerp_fp_date"/>
+                            <field name="clickerp_credit_status" invisible="move_type not in ('in_invoice', 'in_refund')"/>
+                            <field name="clickerp_credit_reason" invisible="move_type not in ('in_invoice', 'in_refund') or clickerp_credit_status != 'not_creditable'"/>
+                        </group>
+                    </group>
+                    <field name="clickerp_withholding_ids" readonly="1" invisible="move_type != 'in_invoice'">
+                        <list><field name="name"/><field name="tax_object_id"/><field name="dpp"/><field name="rate"/><field name="amount"/><field name="state"/></list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_tax_form_tax_id" model="ir.ui.view">
+        <field name="name">account.tax.form.clickerp.tax</field>
+        <field name="model">account.tax</field>
+        <field name="inherit_id" ref="account.view_tax_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='type_tax_use']" position="after">
+                <field name="clickerp_ppn_kind"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

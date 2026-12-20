@@ -1,0 +1,58 @@
+from odoo import api, fields, models
+from odoo.exceptions import UserError
+
+
+class TaxConfig(models.Model):
+    _name = 'clickerp.tax.config'
+    _description = 'Konfigurasi Pajak Indonesia per Perusahaan'
+    _rec_name = 'company_id'
+
+    company_id = fields.Many2one('res.company', 'Perusahaan', required=True, default=lambda s: s.env.company)
+    journal_id = fields.Many2one('account.journal', 'Jurnal Pajak', domain="[('type', '=', 'general'), ('company_id', '=', company_id)]",
+                                 help='Jurnal untuk entri utang PPh dan penutupan masa PPN. Kosong = jurnal umum pertama.')
+    withholding_account_id = fields.Many2one('account.account', 'Akun Utang PPh (bawaan)', domain="[('company_ids', 'in', company_id)]",
+                                             help='Dipakai bila objek pajak tidak punya akun sendiri.')
+    ppn_output_account_id = fields.Many2one('account.account', 'Akun PPN Keluaran', domain="[('company_ids', 'in', company_id)]")
+    ppn_input_account_id = fields.Many2one('account.account', 'Akun PPN Masukan', domain="[('company_ids', 'in', company_id)]")
+    ppn_payable_account_id = fields.Many2one('account.account', 'Akun Utang PPN (Kurang Bayar)', domain="[('company_ids', 'in', company_id)]")
+    ppn_overpaid_account_id = fields.Many2one('account.account', 'Akun PPN Lebih Bayar / Kompensasi', domain="[('company_ids', 'in', company_id)]")
+
+    _company_unique = models.Constraint('unique(company_id)', 'Konfigurasi pajak untuk perusahaan ini sudah ada.')
+
+    @api.model
+    def _get(self, company=None):
+        company = company or self.env.company
+        conf = self.sudo().search([('company_id', '=', company.id)], limit=1)
+        if not conf:
+            conf = self.sudo().create({'company_id': company.id})
+        return conf.with_env(self.env)
+
+    def _journal(self):
+        self.ensure_one()
+        journal = self.journal_id or self.env['account.journal'].search(
+            [('type', '=', 'general'), ('company_id', '=', self.company_id.id)], limit=1)
+        if not journal:
+            raise UserError(self.env._('Belum ada jurnal umum untuk %s. Isi Jurnal Pajak di Pajak ▸ Konfigurasi.', self.company_id.name))
+        return journal
+
+    def _account(self, field):
+        self.ensure_one()
+        acc = self[field]
+        if not acc:
+            raise UserError(self.env._('Akun "%(f)s" belum diisi di Pajak ▸ Konfigurasi (%(c)s).',
+                                       f=self._fields[field].string, c=self.company_id.name))
+        return acc
+
+    def action_autofill_ppn(self):
+        """Isi akun PPN keluaran/masukan dari pengaturan distribusi pajak PPN (l10n_id) bila ditemukan."""
+        for conf in self:
+            taxes = self.env['account.tax'].search([('company_id', '=', conf.company_id.id), ('clickerp_ppn_kind', '=', 'ppn'), ('amount', '>', 0)])
+            for tax in taxes:
+                accounts = tax.invoice_repartition_line_ids.filtered(lambda r: r.repartition_type == 'tax' and r.account_id).account_id[:1]
+                if not accounts:
+                    continue
+                if tax.type_tax_use == 'sale' and not conf.ppn_output_account_id:
+                    conf.ppn_output_account_id = accounts
+                elif tax.type_tax_use == 'purchase' and not conf.ppn_input_account_id:
+                    conf.ppn_input_account_id = accounts
+        return True

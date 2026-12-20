@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="obj_pph23_jasa_teknik" model="clickerp.tax.object">
+        <field name="name">Jasa teknik</field>
+        <field name="code">24-104-01</field>
+        <field name="kind">pph23</field>
+        <field name="sequence">10</field>
+        <field name="rate">2</field>
+        <field name="rate_no_npwp">4</field>
+        <field name="dpp_percent">100</field>
+        <field name="legal_basis">UU PPh Ps. 23; PMK 141/PMK.03/2015</field>
+    </record>
+    <record id="obj_pph23_jasa_manajemen" model="clickerp.tax.object">
+        <field name="name">Jasa manajemen</field>
+        <field name="code">24-104-02</field>
+        <field name="kind">pph23</field>
+        <field name="sequence">20</field>
+        <field name="rate">2</field>
+        <field name="rate_no_npwp">4</field>
+        <field name="dpp_percent">100</field>
+        <field name="legal_basis">UU PPh Ps. 23; PMK 141/PMK.03/2015</field>
+    </record>
+    <record id="obj_pph23_jasa_konsultan" model="clickerp.tax.object">
+        <field name="name">Jasa konsultan</field>
+        <field name="code">24-104-03</field>
+        <field name="kind">pph23</field>
+        <field name="sequence">30</field>
+        <field name="rate">2</field>
+        <field name="rate_no_npwp">4</field>
+        <field name="dpp_percent">100</field>
+        <field name="legal_basis">UU PPh Ps. 23; PMK 141/PMK.03/2015</field>
+    </record>
+    <record id="obj_pph23_jasa_akuntansi" model="clickerp.tax.object">
+        <field name="name">Jasa akuntansi, pembukuan, atestasi</field>
+        <field name="code">24-104-06</field>
+        <field name="kind">pph23</field>
+        <field name="sequence">40</field>
+        <field name="rate">2</field>
+        <field name="rate_no_npwp">4</field>
+        <field name="dpp_percent">100</field>
+        <field name="legal_basis">UU PPh Ps. 23; PMK 141/PMK.03/2015</field>
+    </record>
+    <record id="obj_pph23_jasa_hukum" model="clickerp.tax.object">
+        <field name="name">Jasa hukum</field>
+        <field name="code">24-104-07</field>
+        <field name="kind">pph23</field>
+        <field name="sequence">50</field>
+        <field name="rate">2</field>
+        <field name="rate_no_npwp">4</field>
+        <field name="dpp_percent">100</field>
+        <field name="legal_basis">UU PPh Ps. 23; PMK 141/PMK.03/2015</field>
+    </record>
+    <record id="obj_pph23_jasa_perawatan" model="clickerp.tax.object">
+        <field name="name">Jasa perawatan/perbaikan selain konstruksi</field>
+        <field name="code">24-104-29</field>
+        <field name="kind">pph23</field>
+        <field name="sequence">60</field>
+        <field name="rate">2</field>
+        <field name="rate_no_npwp">4</field>
+        <field name="dpp_percent">100</field>
+        <field name="legal_basis">UU PPh Ps. 23; PMK 141/PMK.03/2015</field>
+    </record>
+    <record id="obj_pph23_jasa_event" model="clickerp.tax.object">
+        <field name="name">Jasa penyelenggara kegiatan (event organizer)</field>
+        <field name="code">24-104-33</field>
+        <field name="kind">pph23</field>
+        <field name="sequence">70</field>
+        <field name="rate">2</field>
+        <field name="rate_no_npwp">4</field>
+        <field name="dpp_percent">100</field>
+        <field name="legal_basis">UU PPh Ps. 23; PMK 141/PMK.03/2015</field>
+    </record>
+    <record id="obj_pph23_jasa_pelatihan" model="clickerp.tax.object">
+        <field name="name">Jasa pelatihan</field>
+        <field name="code">24-104-60</field>
+        <field name="kind">pph23</field>
+        <field name="sequence">80</field>
+        <field name="rate">2</field>
+        <field name="rate_no_npwp">4</field>
+        <field name="dpp_percent">100</field>
+        <field name="legal_basis">UU PPh Ps. 23; PMK 141/PMK.03/2015</field>
+    </record>
+    <record id="obj_pph23_sewa_harta" model="clickerp.tax.object">
+        <field name="name">Sewa dan penghasilan lain atas harta (selain tanah/bangunan)</field>
+        <field name="code">24-100-02</field>
+        <field name="kind">pph23</field>
+        <field name="sequence">90</field>
+        <field name="rate">2</field>
+        <field name="rate_no_npwp">4</field>
+        <field name="dpp_percent">100</field>
+        <field name="legal_basis">UU PPh Ps. 23 ayat (1) huruf c</field>
+    </record>
+    <record id="obj_pph23_hadiah" model="clickerp.tax.object">
+        <field name="name">Hadiah, penghargaan, bonus (selain PPh 21)</field>
+        <field name="code">24-100-01</field>
+        <field name="kind">pph23</field>
+        <field name="sequence">100</field>
+        <field name="rate">15</field>
+        <field name="rate_no_npwp">30</field>
+        <field name="dpp_percent">100</field>
+        <field name="legal_basis">UU PPh Ps. 23 ayat (1) huruf a</field>
+    </record>
+    <record id="obj_pph23_dividen" model="clickerp.tax.object">
+        <field name="name">Dividen</field>
+        <field name="code">24-101-01</field>
+        <field name="kind">pph23</field>
+        <field name="sequence">110</field>
+        <field name="rate">15</field>
+        <field name="rate_no_npwp">30</field>
+        <field name="dpp_percent">100</field>
+        <field name="legal_basis">UU PPh Ps. 23 ayat (1) huruf a</field>
+        <field name="note">Dividen kepada WP DN tertentu dapat dikecualikan (Ps. 4 ayat 3 f); periksa.</field>
+    </record>
+    <record id="obj_pph23_bunga" model="clickerp.tax.object">
+        <field name="name">Bunga (selain bunga yang dikenai PPh final)</field>
+        <field name="code">24-102-01</field>
+        <field name="kind">pph23</field>
+        <field name="sequence">120</field>
+        <field name="rate">15</field>
+        <field name="rate_no_npwp">30</field>
+        <field name="dpp_percent">100</field>
+        <field name="legal_basis">UU PPh Ps. 23 ayat (1) huruf a</field>
+    </record>
+    <record id="obj_pph23_royalti" model="clickerp.tax.object">
+        <field name="name">Royalti</field>
+        <field name="code">24-103-01</field>
+        <field name="kind">pph23</field>
+        <field name="sequence">130</field>
+        <field name="rate">15</field>
+        <field name="rate_no_npwp">30</field>
+        <field name="dpp_percent">100</field>
+        <field name="legal_basis">UU PPh Ps. 23 ayat (1) huruf a</field>
+    </record>
+    <record id="obj_pph21_tenaga_ahli" model="clickerp.tax.object">
+        <field name="name">Imbalan tenaga ahli bukan pegawai (pengacara, akuntan, arsitek, dokter, konsultan, notaris, dll.)</field>
+        <field name="code">21-100-07</field>
+        <field name="kind">pph21</field>
+        <field name="sequence">140</field>
+        <field name="rate">5</field>
+        <field name="rate_no_npwp">6</field>
+        <field name="dpp_percent">50</field>
+        <field name="legal_basis">PMK 168/2023; UU PPh Ps. 17 ayat (1), Ps. 21 ayat (5a)</field>
+        <field name="note">DPP 50% dari bruto. Tarif 5% = lapisan terendah Pasal 17 (tanpa penghitungan kumulatif). Bila penghasilan setahun melewati Rp60 juta, sesuaikan tarif/atur manual. Imbalan kepada badan usaha = PPh 23, bukan objek ini. PPh 21 pegawai dihitung di modul Payroll Indonesia.</field>
+    </record>
+    <record id="obj_pph22_pemungut_barang" model="clickerp.tax.object">
+        <field name="name">Pembelian barang oleh pemungut PPh 22 (instansi pemerintah/BUMN) — TARIF PERLU DIVERIFIKASI</field>
+        <field name="kind">pph22</field>
+        <field name="sequence">150</field>
+        <field name="rate">1.5</field>
+        <field name="rate_no_npwp">3</field>
+        <field name="dpp_percent">100</field>
+        <field name="legal_basis">PMK 81/2024 Pasal 217–219</field>
+        <field name="note">Tarif 1,5% berasal dari aturan terdahulu (PMK 34/2017) dan belum terverifikasi terhadap Pasal 218 PMK 81/2024. Periksa sebelum dipakai.</field>
+    </record>
+    <record id="obj_pph22_emas_batangan" model="clickerp.tax.object">
+        <field name="name">Pembelian emas batangan oleh LJK bulion</field>
+        <field name="kind">pph22</field>
+        <field name="sequence">160</field>
+        <field name="rate">0.25</field>
+        <field name="rate_no_npwp">0.5</field>
+        <field name="dpp_percent">100</field>
+        <field name="legal_basis">PMK 51/2025</field>
+        <field name="note">DPP = harga beli tidak termasuk PPN. Pemisahan kode objek belum diverifikasi.</field>
+    </record>
+    <record id="obj_pph4a2_sewa_tanah" model="clickerp.tax.object">
+        <field name="name">Sewa tanah dan/atau bangunan (final)</field>
+        <field name="kind">pph4a2</field>
+        <field name="sequence">170</field>
+        <field name="rate">10</field>
+        <field name="rate_no_npwp">10</field>
+        <field name="dpp_percent">100</field>
+        <field name="legal_basis">PP 34/2016 (belum diverifikasi)</field>
+        <field name="note">Kode objek pajak belum diverifikasi.</field>
+    </record>
+    <record id="obj_pph4a2_konstruksi_kecil" model="clickerp.tax.object">
+        <field name="name">Jasa konstruksi — pelaksana kualifikasi kecil (final)</field>
+        <field name="kind">pph4a2</field>
+        <field name="sequence">180</field>
+        <field name="rate">1.75</field>
+        <field name="rate_no_npwp">1.75</field>
+        <field name="dpp_percent">100</field>
+        <field name="legal_basis">PP 9/2022</field>
+        <field name="note">Kode 28-409-xx belum diverifikasi per kategori.</field>
+    </record>
+    <record id="obj_pph4a2_konstruksi_besar" model="clickerp.tax.object">
+        <field name="name">Jasa konstruksi — pelaksana menengah/besar/spesialis bersertifikat (final)</field>
+        <field name="kind">pph4a2</field>
+        <field name="sequence">190</field>
+        <field name="rate">2.65</field>
+        <field name="rate_no_npwp">2.65</field>
+        <field name="dpp_percent">100</field>
+        <field name="legal_basis">PP 9/2022</field>
+    </record>
+    <record id="obj_pph4a2_konstruksi_nosert" model="clickerp.tax.object">
+        <field name="name">Jasa konstruksi — pelaksana tanpa sertifikat (final)</field>
+        <field name="kind">pph4a2</field>
+        <field name="sequence">200</field>
+        <field name="rate">4</field>
+        <field name="rate_no_npwp">4</field>
+        <field name="dpp_percent">100</field>
+        <field name="legal_basis">PP 9/2022</field>
+    </record>
+    <record id="obj_pph4a2_konsultansi_sert" model="clickerp.tax.object">
+        <field name="name">Jasa konsultansi konstruksi bersertifikat (final)</field>
+        <field name="kind">pph4a2</field>
+        <field name="sequence">210</field>
+        <field name="rate">3.5</field>
+        <field name="rate_no_npwp">3.5</field>
+        <field name="dpp_percent">100</field>
+        <field name="legal_basis">PP 9/2022</field>
+    </record>
+    <record id="obj_pph4a2_konsultansi_nosert" model="clickerp.tax.object">
+        <field name="name">Jasa konsultansi konstruksi tanpa sertifikat (final)</field>
+        <field name="kind">pph4a2</field>
+        <field name="sequence">220</field>
+        <field name="rate">6</field>
+        <field name="rate_no_npwp">6</field>
+        <field name="dpp_percent">100</field>
+        <field name="legal_basis">PP 9/2022</field>
+    </record>
+    <record id="obj_pph4a2_umkm" model="clickerp.tax.object">
+        <field name="name">Penghasilan usaha WP UMKM bersurat keterangan (final 0,5%)</field>
+        <field name="code">28-423-02</field>
+        <field name="kind">pph4a2</field>
+        <field name="sequence">230</field>
+        <field name="rate">0.5</field>
+        <field name="rate_no_npwp">0.5</field>
+        <field name="dpp_percent">100</field>
+        <field name="legal_basis">PP 55/2022 sebagaimana diubah PP 20/2026</field>
+        <field name="note">Hanya bila penerima menyerahkan surat keterangan/pernyataan UMKM. Ketentuan peralihan PP 20/2026 perlu dicek.</field>
+    </record>
+</odoo>

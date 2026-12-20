@@ -1,0 +1,17 @@
+id,name,model_id,group_id/id,operation,domain
+access_tax_object_user,clickerp.tax.object user,clickerp.tax.object,group_tax_user,r,
+access_tax_object_manager,clickerp.tax.object manager,clickerp.tax.object,group_tax_manager,crud,
+access_tax_object_acc_ro,clickerp.tax.object readonly akuntansi,clickerp.tax.object,account.group_account_invoice,r,
+access_tax_config_user,clickerp.tax.config user,clickerp.tax.config,group_tax_user,r,
+access_tax_config_manager,clickerp.tax.config manager,clickerp.tax.config,group_tax_manager,crud,
+access_tax_wh_user,clickerp.tax.withholding user,clickerp.tax.withholding,group_tax_user,crud,
+access_tax_wh_acc_ro,clickerp.tax.withholding readonly akuntansi,clickerp.tax.withholding,account.group_account_readonly,r,
+access_tax_vat_user,clickerp.tax.vat.period user,clickerp.tax.vat.period,group_tax_user,crud,
+access_tax_vat_acc_ro,clickerp.tax.vat.period readonly akuntansi,clickerp.tax.vat.period,account.group_account_readonly,r,
+access_tax_vat_line_user,clickerp.tax.vat.line user,clickerp.tax.vat.line,group_tax_user,crud,
+access_tax_vat_line_acc_ro,clickerp.tax.vat.line readonly akuntansi,clickerp.tax.vat.line,account.group_account_readonly,r,
+access_tax_wizard_user,clickerp.tax.report.wizard user,clickerp.tax.report.wizard,group_tax_user,crud,
+access_company_tax_config,clickerp.tax.config company,clickerp.tax.config,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_company_tax_wh,clickerp.tax.withholding company,clickerp.tax.withholding,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_company_tax_vat,clickerp.tax.vat.period company,clickerp.tax.vat.period,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_company_tax_vat_line,clickerp.tax.vat.line company,clickerp.tax.vat.line,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"

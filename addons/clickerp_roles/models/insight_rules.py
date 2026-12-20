@@ -119,3 +119,28 @@ def bank_unreconciled_old(env):
                    'Mutasi lama yang menggantung mengganggu ketepatan laporan kas. Rekonsiliasi atau cari penyebabnya.',
                    'warning', 'account.bank.statement.line', domain, len(lines), None,
                    'Analisis mutasi bank yang belum direkonsiliasi lebih dari 30 hari dan sarankan pencocokan.')
+
+
+@rule('tax_vat_period_overdue', ['clickerp.tax.vat.period'])
+def tax_vat_period_overdue(env):
+    domain = [('state', '=', 'draft'), ('due_report', '<', fields.Date.context_today(env['clickerp.tax.vat.period']))]
+    periods = env['clickerp.tax.vat.period'].search(domain)
+    if not periods:
+        return None
+    return _result(f'{len(periods)} Masa PPN belum ditutup padahal batas lapor/setor umum sudah lewat',
+                   'Periksa rekap PPN, tutup masa, lalu laporkan melalui Coretax agar terhindar dari sanksi administrasi.',
+                   'critical', 'clickerp.tax.vat.period', domain, len(periods), None,
+                   'Ringkas Masa PPN yang belum ditutup: selisih kurang/lebih bayar dan faktur bermasalah per masa.')
+
+
+@rule('tax_withholding_draft_old', ['clickerp.tax.withholding'])
+def tax_withholding_draft_old(env):
+    limit = fields.Date.context_today(env['clickerp.tax.withholding']) - timedelta(days=20)
+    domain = [('state', '=', 'draft'), ('date', '<', limit)]
+    rows = env['clickerp.tax.withholding'].search(domain)
+    if not rows:
+        return None
+    return _result(f'{len(rows)} bukti potong PPh masih draf lebih dari 20 hari',
+                   'Bukti potong perlu diterbitkan di Coretax/e-Bupot paling lambat batas lapor SPT Masa PPh (umumnya tanggal 20 bulan berikutnya).',
+                   'warning', 'clickerp.tax.withholding', domain, len(rows), None,
+                   'Tampilkan bukti potong PPh draf yang sudah lama, dikelompokkan per masa pajak dan penerima.')
