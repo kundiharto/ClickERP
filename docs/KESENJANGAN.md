@@ -57,7 +57,7 @@ Cabang `20.0` ada di semua repositori OCA, **tetapi hanya sedikit modul yang sud
 | B2 ✅ | `clickerp_documents` | Gudang dokumen: folder, berbagi, versi, tag, alias email, pisah/gabung PDF, sortir AI | L | Fondasi untuk Sign, Knowledge, digitalisasi faktur |
 | B3 ✅ | `clickerp_sign` | Tanda tangan elektronik: templat, amplop, bidang auto-isi | L | Klaim keabsahan hukum ID perlu telaah (PSrE) ⚠ |
 | B4 ✅ | `clickerp_knowledge` | Artikel bersarang, template, hak akses, berbagi web | M | |
-| B5 ✅ | `clickerp_helpdesk` | Tim, tiket, SLA, penugasan otomatis, merge, jadi peluang CRM | L | AI: klasifikasi & draf jawaban |
+| B5 ✅ | `clickerp_helpdesk` | Tim, tiket, SLA, penugasan otomatis, merge, jadi peluang CRM | L | AI: klasifikasi & draf jawaban **(BELUM dibangun; lihat AUDIT_INTEGRASI I-12)** |
 | B6 ✅ | `clickerp_planning` | Shift/peran/material, Gantt, jadwal terbuka, tukar shift | L | |
 | B7 ✅ | `clickerp_appointment` | Halaman pemesanan janji temu, ketersediaan kalender | M | Kalender (Community) ada |
 | B8 ✅ | `clickerp_field_service` ⚠ | Layanan lapangan di atas Project + Planning | L | Setelah B6 |
@@ -65,8 +65,8 @@ Cabang `20.0` ada di semua repositori OCA, **tetapi hanya sedikit modul yang sud
 ## C. SDM
 | # | Modul | Fitur | Ukuran | Catatan |
 |---|---|---|---|---|
-| C0 | `clickerp_hr_contract` | Kontrak karyawan (**`hr_contract` tidak ada di Community 20.0**; prasyarat Payroll) | S–M | |
-| C1 | `clickerp_payroll_id` | Slip gaji, struktur gaji, BPJS, PPh 21 (TER), THR, aturan berlaku-per-tanggal | L | ⚠ **NEEDS TAX VALIDATION**; keputusan lama B2: aturan konfigurable |
+| C0 ✅ | `clickerp_hr_contract` | Kontrak karyawan (**`hr_contract` tidak ada di Community 20.0**; prasyarat Payroll) | S–M | **Terpenuhi tanpa modul sendiri:** Odoo 20 memakai `hr.version` (kontrak berversi) sebagai pengganti; Payroll dibangun di atasnya |
+| C1 ✅ | `clickerp_payroll_id` | Slip gaji, struktur gaji, BPJS, PPh 21 (TER), THR, aturan berlaku-per-tanggal | L | ⚠ **NEEDS TAX VALIDATION**; keputusan lama B2: aturan konfigurable |
 | C2 ✅ | `clickerp_appraisals` | Penilaian kinerja, 360°, tujuan | M | Dibangun; lihat 'Status pembangunan: Appraisal' |
 | C3 | `clickerp_referral` | Referral karyawan (butuh Recruitment, ada) | S | |
 | C4 | `clickerp_frontdesk` | Kiosk tamu & notifikasi tuan rumah | S–M | |
@@ -74,10 +74,10 @@ Cabang `20.0` ada di semua repositori OCA, **tetapi hanya sedikit modul yang sud
 ## D. Supply chain
 | # | Modul | Fitur | Ukuran |
 |---|---|---|---|
-| D1 | `clickerp_quality` | Titik kontrol, pemeriksaan, peringatan mutu | M |
+| D1 ✅ | `clickerp_quality` | Titik kontrol, pemeriksaan, peringatan mutu | M |
 | D2 | `clickerp_barcode` | Antarmuka pemindaian operasi stok (kamera/pemindai) | L |
-| D3 | `clickerp_plm` | ECO, revisi BoM, persetujuan | M |
-| D4 | `clickerp_mrp_mps` ⚠ | Jadwal induk produksi, shop floor | L |
+| D3 ✅ | `clickerp_plm` | ECO, revisi BoM, persetujuan | M |
+| D4 ✅ | `clickerp_mrp_mps` ⚠ | Jadwal induk produksi, shop floor | L |
 
 ## E. Penjualan & Pemasaran
 | # | Modul | Fitur | Ukuran | Catatan |
@@ -91,6 +91,21 @@ Cabang `20.0` ada di semua repositori OCA, **tetapi hanya sedikit modul yang sud
 
 ## F. Sudah ada di Community (BUKAN PR)
 Timesheets, Project, CRM, Penjualan, POS (+restoran), eCommerce, eLearning, Forum, Blog, Live Chat, Event, Survei, Email & SMS massal, Inventory (+landed cost, valuation), Manufaktur (+subkontrak), Pembelian, Perbaikan, Maintenance, Fleet, Recruitment, Cuti, Absensi, Lunch, Pengeluaran, Kalender, Diskusi, To-do, Spreadsheet & Dashboard, Daur ulang data, l10n_id + e-Faktur Coretax, Peppol.
+
+## G. Modul pendukung di luar peta awal (sudah dibangun)
+| Modul | Isi | Status |
+|---|---|---|
+| `clickerp_brand`, `clickerp_theme` | Identitas merek, tema antarmuka | ✅ (tanpa tes otomatis) |
+| `clickerp_ai` | Asisten AI (alat baca, usulan aksi dengan persetujuan, log audit) | ✅ |
+| `clickerp_insights` | Umpan rekomendasi proaktif (11 aturan: 6 inti + 5 manufaktur) | ✅ — perlu aturan untuk modul baru (audit I-05) |
+| `clickerp_studio` | Workflow Studio: laporan & otomasi dari AI | ✅ |
+| `clickerp_mrp_shopfloor`, `clickerp_mrp_planning`, `clickerp_mrp_panel` | Shop Floor, Gantt produksi, Panel Kontrol (M1, M3, M4) | ✅ |
+| `clickerp_spreadsheet` | Editor Spreadsheet di Dokumen (A–E) | ✅ server; UI belum dicek browser |
+| `clickerp_account_reports_extra` | Arus Kas dan Laporan Pajak generik | ✅ |
+
+## H. Yang belum dikerjakan (ringkasan 2026-12-20)
+A10 pajak Indonesia ⚠ · A12 konsolidasi · C3 referral · C4 frontdesk · D2 barcode · E1 langganan · E2 sewa · E4 WhatsApp (ditunda pemilik) · E5 marketplace ⚠.
+Dan hasil **audit integrasi** (`docs/AUDIT_INTEGRASI.md`, 28 temuan): persetujuan terpecah, AI tanpa log di 4 modul, paket peran, aturan multi-perusahaan, sentralisasi/Sign/Insight yang parsial.
 
 ## Usulan urutan
 1. **A1 Laporan keuangan** → 2. A2+A3 Bank → 3. A4+A5 Aset & deferred → 4. A6+A7 Follow-up & batch → 5. A8+A9 Anggaran & tutup tahun → 6. A11 Faktur AI → 7. B1 Approvals → 8. B2→B3 Documents/Sign → … → A10 & C1 (pajak/payroll) dikerjakan dengan konsultan.
