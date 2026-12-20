@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_type_form" model="ir.ui.view">
+        <field name="name">clickerp.appointment.type.form</field>
+        <field name="model">clickerp.appointment.type</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="published" invisible="1"/>
+                    <button name="action_toggle_published" type="object" string="Publikasikan" class="btn-primary" invisible="published"/>
+                    <button name="action_toggle_published" type="object" string="Batalkan Publikasi" invisible="not published"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_bookings" type="object" class="oe_stat_button" icon="fa-calendar">
+                            <field name="booking_count" widget="statinfo" string="Pemesanan"/>
+                        </button>
+                    </div>
+                    <div class="oe_title"><label for="name"/><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="duration" widget="float_time"/>
+                            <field name="location"/>
+                            <field name="video_link"/>
+                            <field name="book_on"/>
+                            <field name="user_ids" widget="many2many_tags_avatar" invisible="book_on != 'user'"/>
+                            <field name="resource_ids" widget="many2many_tags" invisible="book_on != 'resource'"/>
+                            <field name="assign_method"/>
+                        </group>
+                        <group>
+                            <field name="tz"/>
+                            <field name="share_url" widget="CopyClipboardChar" invisible="not share_url"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Ketersediaan" name="availability">
+                            <field name="slot_ids">
+                                <list editable="bottom"><field name="weekday"/><field name="start_hour" widget="float_time"/><field name="end_hour" widget="float_time"/></list>
+                            </field>
+                            <group>
+                                <field name="slot_interval" widget="float_time"/>
+                                <field name="employee_schedule" invisible="book_on != 'user'"/>
+                            </group>
+                        </page>
+                        <page string="Pertanyaan" name="questions">
+                            <field name="question_ids">
+                                <list editable="bottom"><field name="sequence" widget="handle"/><field name="name"/><field name="kind"/><field name="options"/><field name="required"/></list>
+                            </field>
+                        </page>
+                        <page string="Komunikasi" name="communication">
+                            <group><field name="reminder_hours" widget="float_time"/></group>
+                            <group string="Halaman Pengantar"><field name="intro_message" nolabel="1"/></group>
+                            <group string="Halaman Konfirmasi"><field name="confirmation_message" nolabel="1"/></group>
+                        </page>
+                        <page string="Opsi" name="options">
+                            <group>
+                                <field name="auto_confirm"/>
+                                <field name="min_schedule_hours" widget="float_time"/>
+                                <field name="max_schedule_days"/>
+                                <field name="min_cancellation_hours" widget="float_time"/>
+                                <field name="create_lead"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_type_kanban" model="ir.ui.view">
+        <field name="name">clickerp.appointment.type.kanban</field>
+        <field name="model">clickerp.appointment.type</field>
+        <field name="arch" type="xml">
+            <kanban sample="1">
+                <field name="published"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between"><span class="fw-bold fs-4"><field name="name"/></span>
+                            <span t-if="record.published.raw_value" class="badge text-bg-success">Terbit</span></div>
+                        <div class="text-muted"><field name="location"/></div>
+                        <div class="mt-2 d-flex gap-2">
+                            <button type="object" name="action_open_bookings" class="btn btn-primary btn-sm"><field name="booking_count"/> Pemesanan</button>
+                        </div>
+                        <field name="share_url" widget="CopyClipboardChar" class="small mt-2"/>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="view_type_list" model="ir.ui.view">
+        <field name="name">clickerp.appointment.type.list</field>
+        <field name="model">clickerp.appointment.type</field>
+        <field name="arch" type="xml"><list><field name="sequence" widget="handle"/><field name="name"/><field name="book_on"/><field name="duration" widget="float_time"/><field name="published"/><field name="booking_count"/></list></field>
+    </record>
+    <record id="action_type" model="ir.actions.act_window">
+        <field name="name">Janji Temu</field>
+        <field name="res_model">clickerp.appointment.type</field>
+        <field name="view_mode">kanban,list,form</field>
+    </record>
+    <record id="view_resource_list" model="ir.ui.view">
+        <field name="name">clickerp.appointment.resource.list</field>
+        <field name="model">clickerp.appointment.resource</field>
+        <field name="arch" type="xml"><list editable="bottom"><field name="name"/><field name="capacity"/><field name="appointment_type_ids" widget="many2many_tags"/></list></field>
+    </record>
+    <record id="action_resource" model="ir.actions.act_window"><field name="name">Resource</field><field name="res_model">clickerp.appointment.resource</field><field name="view_mode">list</field></record>
+</odoo>

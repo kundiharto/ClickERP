@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ticket_form" model="ir.ui.view">
+        <field name="name">clickerp.helpdesk.ticket.form</field>
+        <field name="model">clickerp.helpdesk.ticket</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="active" invisible="1"/><field name="closed" invisible="1"/>
+                    <button name="action_close" type="object" string="Tutup Tiket" class="btn-primary" invisible="closed or not active"/>
+                    <button name="action_open_merge" type="object" string="Gabungkan"/>
+                    <button name="action_convert_to_lead" type="object" string="Jadikan Peluang" invisible="not active"/>
+                    <field name="stage_id" widget="statusbar" options="{'clickable': '1'}"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h2 class="text-muted"><field name="code"/></h2>
+                        <h1><field name="name" placeholder="Subjek tiket"/></h1>
+                        <field name="priority" widget="priority"/>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="team_id"/>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                            <field name="ticket_type_id"/>
+                            <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                        </group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="partner_email"/>
+                            <field name="sla_deadline"/>
+                            <field name="sla_failed" invisible="not sla_failed"/>
+                            <field name="merged_into_id" invisible="not merged_into_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Deskripsi" name="description"><field name="description"/></page>
+                        <page string="SLA" name="sla">
+                            <field name="sla_ids" readonly="1">
+                                <list decoration-success="status == 'success'" decoration-danger="status == 'failed'">
+                                    <field name="sla_id"/><field name="deadline"/><field name="reached_on"/><field name="status"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Rating" name="rating" invisible="not rating_score">
+                            <group><field name="rating_score"/><field name="rating_comment"/><field name="rating_date"/></group>
+                        </page>
+                        <page string="Waktu" name="times">
+                            <group>
+                                <field name="assign_date"/><field name="first_response_date"/><field name="close_date"/>
+                                <field name="hours_to_first_response"/><field name="hours_to_close"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_ticket_kanban" model="ir.ui.view">
+        <field name="name">clickerp.helpdesk.ticket.kanban</field>
+        <field name="model">clickerp.helpdesk.ticket</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="stage_id" sample="1">
+                <field name="sla_failed"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between"><span class="text-muted small"><field name="code"/></span><field name="priority" widget="priority"/></div>
+                        <div class="fw-bold"><field name="name"/></div>
+                        <div class="text-muted small"><field name="partner_id"/></div>
+                        <div class="d-flex justify-content-between align-items-center mt-1">
+                            <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                        </div>
+                        <div t-if="record.sla_failed.raw_value" class="badge text-bg-danger mt-1">SLA gagal</div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="view_ticket_list" model="ir.ui.view">
+        <field name="name">clickerp.helpdesk.ticket.list</field>
+        <field name="model">clickerp.helpdesk.ticket</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="sla_failed" decoration-muted="closed">
+                <field name="closed" column_invisible="1"/>
+                <field name="code"/><field name="name"/><field name="partner_id"/><field name="team_id"/>
+                <field name="user_id" widget="many2one_avatar_user"/><field name="priority" widget="priority"/>
+                <field name="sla_deadline" optional="show"/><field name="sla_failed" optional="hide"/>
+                <field name="stage_id"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_ticket_search" model="ir.ui.view">
+        <field name="name">clickerp.helpdesk.ticket.search</field>
+        <field name="model">clickerp.helpdesk.ticket</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" string="Subjek / nomor" filter_domain="['|', ('name', 'ilike', self), ('code', 'ilike', self)]"/>
+                <field name="partner_id"/><field name="user_id"/><field name="tag_ids"/><field name="team_id"/>
+                <filter name="mine" string="Tiket Saya" domain="[('user_id', '=', uid)]"/>
+                <filter name="unassigned" string="Belum Ditugaskan" domain="[('user_id', '=', False)]"/>
+                <filter name="open" string="Terbuka" domain="[('closed', '=', False)]"/>
+                <filter name="closed_f" string="Tertutup" domain="[('closed', '=', True)]"/>
+                <filter name="sla_late" string="SLA Gagal" domain="[('sla_failed', '=', True)]"/>
+                <filter name="urgent" string="Prioritas Tinggi" domain="[('priority', 'in', ('2', '3'))]"/>
+                <filter name="archived" string="Diarsipkan" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="g_team" string="Tim" context="{'group_by': 'team_id'}"/>
+                    <filter name="g_stage" string="Tahap" context="{'group_by': 'stage_id'}"/>
+                    <filter name="g_user" string="Penanggung Jawab" context="{'group_by': 'user_id'}"/>
+                    <filter name="g_priority" string="Prioritas" context="{'group_by': 'priority'}"/>
+                    <filter name="g_partner" string="Pelanggan" context="{'group_by': 'partner_id'}"/>
+                    <filter name="g_month" string="Bulan" context="{'group_by': 'create_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="view_ticket_pivot" model="ir.ui.view">
+        <field name="name">clickerp.helpdesk.ticket.pivot</field>
+        <field name="model">clickerp.helpdesk.ticket</field>
+        <field name="arch" type="xml"><pivot><field name="team_id" type="row"/><field name="stage_id" type="col"/><field name="hours_to_close" type="measure"/><field name="hours_to_first_response" type="measure"/></pivot></field>
+    </record>
+    <record id="view_ticket_graph" model="ir.ui.view">
+        <field name="name">clickerp.helpdesk.ticket.graph</field>
+        <field name="model">clickerp.helpdesk.ticket</field>
+        <field name="arch" type="xml"><graph type="bar"><field name="team_id"/><field name="stage_id"/></graph></field>
+    </record>
+    <record id="action_ticket" model="ir.actions.act_window">
+        <field name="name">Semua Tiket</field>
+        <field name="res_model">clickerp.helpdesk.ticket</field>
+        <field name="view_mode">kanban,list,form,pivot,graph</field>
+        <field name="search_view_id" ref="view_ticket_search"/>
+        <field name="context">{'search_default_open': 1}</field>
+    </record>
+    <record id="action_ticket_mine" model="ir.actions.act_window">
+        <field name="name">Tiket Saya</field>
+        <field name="res_model">clickerp.helpdesk.ticket</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="view_ticket_search"/>
+        <field name="context">{'search_default_mine': 1, 'search_default_open': 1}</field>
+    </record>
+    <record id="action_ticket_analysis" model="ir.actions.act_window">
+        <field name="name">Analisis Tiket</field>
+        <field name="res_model">clickerp.helpdesk.ticket</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="search_view_id" ref="view_ticket_search"/>
+        <field name="context">{'search_default_g_team': 1}</field>
+    </record>
+    <record id="view_ticket_rating_list" model="ir.ui.view">
+        <field name="name">clickerp.helpdesk.ticket.rating.list</field>
+        <field name="model">clickerp.helpdesk.ticket</field>
+        <field name="arch" type="xml"><list><field name="code"/><field name="name"/><field name="partner_id"/><field name="user_id"/><field name="rating_score"/><field name="rating_comment"/><field name="rating_date"/></list></field>
+    </record>
+    <record id="action_ticket_rating" model="ir.actions.act_window">
+        <field name="name">Rating Pelanggan</field>
+        <field name="res_model">clickerp.helpdesk.ticket</field>
+        <field name="view_mode">list,graph,pivot</field>
+        <field name="domain">[('rating_score', '!=', False)]</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('view_ticket_rating_list')}), (0, 0, {'view_mode': 'graph', 'view_id': ref('view_ticket_graph')}), (0, 0, {'view_mode': 'pivot', 'view_id': ref('view_ticket_pivot')})]"/>
+    </record>
+
+    <record id="view_ticket_sla_list" model="ir.ui.view">
+        <field name="name">clickerp.helpdesk.ticket.sla.list</field>
+        <field name="model">clickerp.helpdesk.ticket.sla</field>
+        <field name="arch" type="xml"><list decoration-success="status == 'success'" decoration-danger="status == 'failed'"><field name="ticket_id"/><field name="sla_id"/><field name="team_id"/><field name="deadline"/><field name="reached_on"/><field name="hours_to_reach"/><field name="status"/></list></field>
+    </record>
+    <record id="view_ticket_sla_pivot" model="ir.ui.view">
+        <field name="name">clickerp.helpdesk.ticket.sla.pivot</field>
+        <field name="model">clickerp.helpdesk.ticket.sla</field>
+        <field name="arch" type="xml"><pivot><field name="team_id" type="row"/><field name="status" type="col"/><field name="hours_to_reach" type="measure"/></pivot></field>
+    </record>
+    <record id="view_ticket_sla_graph" model="ir.ui.view">
+        <field name="name">clickerp.helpdesk.ticket.sla.graph</field>
+        <field name="model">clickerp.helpdesk.ticket.sla</field>
+        <field name="arch" type="xml"><graph type="bar"><field name="team_id"/><field name="status"/></graph></field>
+    </record>
+    <record id="view_ticket_sla_search" model="ir.ui.view">
+        <field name="name">clickerp.helpdesk.ticket.sla.search</field>
+        <field name="model">clickerp.helpdesk.ticket.sla</field>
+        <field name="arch" type="xml"><search><field name="ticket_id"/><field name="sla_id"/>
+            <filter name="failed" string="Gagal" domain="[('status', '=', 'failed')]"/><filter name="ongoing" string="Berjalan" domain="[('status', '=', 'ongoing')]"/><filter name="success" string="Berhasil" domain="[('status', '=', 'success')]"/>
+            <group><filter name="g_team" string="Tim" context="{'group_by': 'team_id'}"/><filter name="g_sla" string="Kebijakan" context="{'group_by': 'sla_id'}"/></group></search></field>
+    </record>
+    <record id="action_ticket_sla" model="ir.actions.act_window">
+        <field name="name">Analisis SLA</field>
+        <field name="res_model">clickerp.helpdesk.ticket.sla</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="search_view_id" ref="view_ticket_sla_search"/>
+    </record>
+</odoo>

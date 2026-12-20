@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_appointment_root" name="Janji Temu" sequence="69" web_icon="clickerp_appointment,static/description/icon.png"
+              action="action_type" groups="group_appointment_user"/>
+    <menuitem id="menu_types" name="Janji Temu" parent="menu_appointment_root" action="action_type" sequence="10"/>
+    <menuitem id="menu_bookings" name="Pemesanan" parent="menu_appointment_root" action="action_booking" sequence="20"/>
+    <menuitem id="menu_reporting" name="Pelaporan" parent="menu_appointment_root" sequence="30" groups="group_appointment_manager"/>
+    <menuitem id="menu_analysis" name="Analisis" parent="menu_reporting" action="action_booking_report" sequence="10"/>
+    <menuitem id="menu_config" name="Konfigurasi" parent="menu_appointment_root" sequence="90" groups="group_appointment_manager"/>
+    <menuitem id="menu_resources" name="Resource" parent="menu_config" action="action_resource" sequence="10"/>
+</odoo>

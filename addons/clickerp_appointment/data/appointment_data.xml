@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="type_demo" model="clickerp.appointment.type">
+        <field name="name">Konsultasi 30 Menit</field>
+        <field name="duration">0.5</field>
+        <field name="slot_interval">0.5</field>
+        <field name="intro_message"><![CDATA[<p>Pilih waktu yang sesuai untuk berbincang dengan tim kami.</p>]]></field>
+        <field name="confirmation_message"><![CDATA[<p>Terima kasih! Kami menantikan pertemuan ini.</p>]]></field>
+    </record>
+    <record id="slot_demo_1" model="clickerp.appointment.slot"><field name="type_id" ref="type_demo"/><field name="weekday">0</field><field name="start_hour">9</field><field name="end_hour">16</field></record>
+    <record id="slot_demo_2" model="clickerp.appointment.slot"><field name="type_id" ref="type_demo"/><field name="weekday">1</field><field name="start_hour">9</field><field name="end_hour">16</field></record>
+    <record id="slot_demo_3" model="clickerp.appointment.slot"><field name="type_id" ref="type_demo"/><field name="weekday">2</field><field name="start_hour">9</field><field name="end_hour">16</field></record>
+    <record id="slot_demo_4" model="clickerp.appointment.slot"><field name="type_id" ref="type_demo"/><field name="weekday">3</field><field name="start_hour">9</field><field name="end_hour">16</field></record>
+    <record id="slot_demo_5" model="clickerp.appointment.slot"><field name="type_id" ref="type_demo"/><field name="weekday">4</field><field name="start_hour">9</field><field name="end_hour">16</field></record>
+
+    <record id="cron_reminders" model="ir.cron">
+        <field name="name">Janji Temu: kirim pengingat</field>
+        <field name="model_id" ref="model_clickerp_appointment_type"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_reminders()</field>
+        <field name="interval_number">30</field>
+        <field name="interval_type">minutes</field>
+    </record>
+</odoo>

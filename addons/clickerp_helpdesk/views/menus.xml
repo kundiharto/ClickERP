@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_helpdesk_root" name="Helpdesk" sequence="67" web_icon="clickerp_helpdesk,static/description/icon.png"
+              action="action_team_dashboard" groups="group_helpdesk_user"/>
+    <menuitem id="menu_tickets" name="Tiket" parent="menu_helpdesk_root" sequence="10"/>
+    <menuitem id="menu_my_tickets" name="Tiket Saya" parent="menu_tickets" action="action_ticket_mine" sequence="10"/>
+    <menuitem id="menu_all_tickets" name="Semua Tiket" parent="menu_tickets" action="action_ticket" sequence="20"/>
+    <menuitem id="menu_reporting" name="Pelaporan" parent="menu_helpdesk_root" sequence="30"/>
+    <menuitem id="menu_analysis" name="Analisis Tiket" parent="menu_reporting" action="action_ticket_analysis" sequence="10"/>
+    <menuitem id="menu_sla_analysis" name="Analisis Status SLA" parent="menu_reporting" action="action_ticket_sla" sequence="20"/>
+    <menuitem id="menu_rating" name="Rating Pelanggan" parent="menu_reporting" action="action_ticket_rating" sequence="30"/>
+    <menuitem id="menu_config" name="Konfigurasi" parent="menu_helpdesk_root" sequence="90" groups="group_helpdesk_manager"/>
+    <menuitem id="menu_teams" name="Tim Helpdesk" parent="menu_config" action="action_team" sequence="10"/>
+    <menuitem id="menu_stages" name="Tahap" parent="menu_config" action="action_stage" sequence="20"/>
+    <menuitem id="menu_slas" name="Kebijakan SLA" parent="menu_config" action="action_sla" sequence="30"/>
+    <menuitem id="menu_types" name="Tipe Tiket" parent="menu_config" action="action_type" sequence="40"/>
+    <menuitem id="menu_tags" name="Label" parent="menu_config" action="action_tag" sequence="50"/>
+</odoo>

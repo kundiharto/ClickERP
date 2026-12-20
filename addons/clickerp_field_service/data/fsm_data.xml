@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="worksheet_service" model="clickerp.fsm.worksheet.template">
+        <field name="name">Laporan Servis Umum</field>
+    </record>
+    <record id="wsl_1" model="clickerp.fsm.worksheet.template.line"><field name="template_id" ref="worksheet_service"/><field name="sequence">10</field><field name="name">Kondisi awal</field><field name="kind">text</field></record>
+    <record id="wsl_2" model="clickerp.fsm.worksheet.template.line"><field name="template_id" ref="worksheet_service"/><field name="sequence">20</field><field name="name">Pekerjaan yang dilakukan</field><field name="kind">text</field><field name="required" eval="True"/></record>
+    <record id="wsl_3" model="clickerp.fsm.worksheet.template.line"><field name="template_id" ref="worksheet_service"/><field name="sequence">30</field><field name="name">Hasil</field><field name="kind">select</field><field name="options">Selesai, Perlu tindak lanjut</field><field name="required" eval="True"/></record>
+
+    <record id="project_fsm" model="project.project">
+        <field name="name">Layanan Lapangan</field>
+        <field name="is_fsm" eval="True"/>
+        <field name="fsm_worksheet_template_id" ref="worksheet_service"/>
+    </record>
+</odoo>

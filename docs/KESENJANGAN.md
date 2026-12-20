@@ -55,12 +55,12 @@ Cabang `20.0` ada di semua repositori OCA, **tetapi hanya sedikit modul yang sud
 |---|---|---|---|---|
 | B1 ✅ | `clickerp_approvals` | Permintaan persetujuan umum (kategori, approver wajib/minimum, lampiran, paksa/tarik) | M | Selaras infrastruktur persetujuan AI kita |
 | B2 ✅ | `clickerp_documents` | Gudang dokumen: folder, berbagi, versi, tag, alias email, pisah/gabung PDF, sortir AI | L | Fondasi untuk Sign, Knowledge, digitalisasi faktur |
-| B3 | `clickerp_sign` | Tanda tangan elektronik: templat, amplop, bidang auto-isi | L | Klaim keabsahan hukum ID perlu telaah (PSrE) ⚠ |
-| B4 | `clickerp_knowledge` | Artikel bersarang, template, hak akses, berbagi web | M | |
-| B5 | `clickerp_helpdesk` | Tim, tiket, SLA, penugasan otomatis, merge, jadi peluang CRM | L | AI: klasifikasi & draf jawaban |
-| B6 | `clickerp_planning` | Shift/peran/material, Gantt, jadwal terbuka, tukar shift | L | |
-| B7 | `clickerp_appointment` | Halaman pemesanan janji temu, ketersediaan kalender | M | Kalender (Community) ada |
-| B8 | `clickerp_field_service` ⚠ | Layanan lapangan di atas Project + Planning | L | Setelah B6 |
+| B3 ✅ | `clickerp_sign` | Tanda tangan elektronik: templat, amplop, bidang auto-isi | L | Klaim keabsahan hukum ID perlu telaah (PSrE) ⚠ |
+| B4 ✅ | `clickerp_knowledge` | Artikel bersarang, template, hak akses, berbagi web | M | |
+| B5 ✅ | `clickerp_helpdesk` | Tim, tiket, SLA, penugasan otomatis, merge, jadi peluang CRM | L | AI: klasifikasi & draf jawaban |
+| B6 ✅ | `clickerp_planning` | Shift/peran/material, Gantt, jadwal terbuka, tukar shift | L | |
+| B7 ✅ | `clickerp_appointment` | Halaman pemesanan janji temu, ketersediaan kalender | M | Kalender (Community) ada |
+| B8 ✅ | `clickerp_field_service` ⚠ | Layanan lapangan di atas Project + Planning | L | Setelah B6 |
 
 ## C. SDM
 | # | Modul | Fitur | Ukuran | Catatan |
@@ -259,3 +259,16 @@ Yang tidak ada hanyalah *editor* (dimiliki `spreadsheet_edition` + `documents_sp
 
 **BELUM DIUJI DI BROWSER.** Server (logika, keamanan, protokol, bundel JS bisa dikompilasi) diuji; **seluruh antarmuka editor dan kolaborasi waktu nyata belum pernah dijalankan**. Perilaku mesin spreadsheet (misalnya apakah format data yang ditulis server diterima persis oleh versi pustaka ini, tampilan kursor pengguna lain) baru terbukti setelah dicoba.
 Belum ada: impor .xlsx, sisip data langsung dari tombol di daftar mana pun (diganti wizard), filter global dan grafik lewat antarmuka sisip kita (tetap bisa dari fitur bawaan pustaka), pratinjau lembar di kanban.
+
+## Status pembangunan: B3–B8 (Sign, Knowledge, Helpdesk, Planning, Appointment, Field Service)
+
+**Semua server-side teruji (tes modul B3–B8 + B1–B2: 141 tes lulus); antarmuka JavaScript/tampilan BELUM dicek di browser.** Sumber dokumentasi: ringkasan model (bukan kutipan); halaman Field Service **gagal dibaca** (0 karakter), sehingga modul B8 mengikuti halaman Planning, Helpdesk (after-sales), dan pengetahuan umum — label dan alur belum dicocokkan.
+
+| Modul | Isi | Tes | Belum ada / batas |
+|---|---|---|---|
+| `clickerp_sign` (B3) | Templat PDF + bidang berposisi (tanda tangan, inisial, teks, banyak baris, centang, pilihan, tanggal; isi otomatis dari kontak), peran, banyak penandatangan (berurutan opsional), halaman penandatanganan publik bertoken (kanvas tanda tangan/ketik nama), kode OTP email, tolak + alasan, pengingat & kedaluwarsa, ganti penandatangan, jejak audit berantai hash, hash penandatangan, PDF bertanda tangan (overlay reportlab) + sertifikat penyelesaian, salinan ke Dokumen, tombol dari Dokumen | 15 | **Bukan TTE tersertifikasi (PSrE)**: kekuatan pembuktian perlu telaah hukum per jenis dokumen; penempatan bidang lewat koordinat persen (tanpa editor seret-lepas di atas PDF); tanpa SMS/Aadhaar/itsme, tanpa tanda tangan kriptografis .p12, tanpa delegasi, tanpa integrasi Penjualan/HR |
+| `clickerp_knowledge` (B4) | Artikel bersarang, ruang kerja/dibagikan/pribadi, akses umum (edit/baca/hanya anggota) + anggota + blokir eksplisit, pewarisan, favorit, templat (4 bawaan), riwayat versi + pulihkan, properti artikel anak, arsip & sampah 30 hari, berbagi web publik, akses pembaca portal, pencarian judul/isi | 13 | Tanpa perintah slash khusus Knowledge (Index, Item Kanban/Kartu, Clipboard), sematan view dari aplikasi lain, sampul/Unsplash, pencarian semantik |
+| `clickerp_helpdesk` (B5) | Tim (visibilitas, anggota, pengikut), tahap (terlipat = tertutup, templat email, minta rating), prioritas bintang, tag, tipe, SLA (kriteria prioritas/tag/pelanggan, tahap target, jam kerja, berhasil/gagal/berjalan), penugasan manual/bergiliran/seimbang/keahlian, alias email, formulir web publik (anti-spam honeypot), rating 3 tingkat via tautan, tutup otomatis, pelanggan menutup sendiri, portal tiket (lihat/balas/tutup), gabung tiket, jadikan peluang (bila CRM), laporan tiket/SLA/rating | 17 | Waktu cuti belum diperhitungkan saat penugasan; tahap yang dikecualikan SLA belum menahan waktu; live chat; pisah tiket; after-sales (refund/retur/perbaikan) |
+| `clickerp_planning` (B6) | Peran, templat shift, shift (karyawan/material/terbuka), alokasi %, bentrok dicegah, pengulangan (lewati bentrok), draf/terbit, terbitkan & kirim jadwal (email), tukar shift, pelepasan shift ("tidak bisa hadir"), ambil shift terbuka, rencana otomatis (peran, bebas, jam kerja, cuti bila ada, beban terendah), tampilan Jadwal per sumber daya (Owl) + kalender + pivot | 14 | Tampilan Jadwal (grid) belum diuji di browser dan **bukan Gantt** (Gantt Community tidak ada); jadwal dari pesanan penjualan; portal "Planning Saya" |
+| `clickerp_appointment` (B7) | Jenis janji temu (pengguna/resource, kapasitas, jadwal mingguan, interval slot, batas pesan, pertanyaan, konfirmasi otomatis/manual, pengingat, zona waktu), halaman publik (pilih tanggal → slot → pesan), event kalender, notifikasi email, pembatalan oleh tamu (batas waktu), peluang CRM bila terpasang, laporan | 15 | Pembayaran di muka, undangan pengguna, sinkron Google/Outlook, SMS, batasan negara |
+| `clickerp_field_service` (B8) | Proyek Layanan Lapangan, jadwal tugas, pekerja, alamat + tautan navigasi, timer, material, lembar kerja bertemplat, tanda tangan pelanggan, validasi (tanda tangan/lembar wajib), pesanan penjualan dari material + jam kerja, jadwal ke Planning, tiket Helpdesk → tugas, laporan kerja (HTML), rute hari ini | 9 | Peta/rute bermap (view peta Enterprise tidak ada), PDF laporan (memakai HTML), timesheet resmi |

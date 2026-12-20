@@ -1,0 +1,8 @@
+id,name,model_id,group_id/id,operation,domain
+access_art_read,article.read,clickerp.knowledge.article,base.group_user,r,"['|', '&', ('effective_internal', '!=', 'none'), ('denied_ids', 'not in', [user.id]), ('viewer_ids', '=', user.id)]"
+access_art_write,article.write,clickerp.knowledge.article,base.group_user,ud,"['|', '&', ('effective_internal', '=', 'write'), ('denied_ids', 'not in', [user.id]), ('editor_ids', '=', user.id)]"
+access_art_create,article.create,clickerp.knowledge.article,base.group_user,c,
+access_art_portal,article.portal,clickerp.knowledge.article,base.group_portal,r,"[('viewer_ids', '=', user.id)]"
+access_art_company,article.company,clickerp.knowledge.article,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_member_user,member.user,clickerp.knowledge.member,base.group_user,crud,"[('article_id.viewer_ids', '=', user.id)]"
+access_version_user,version.user,clickerp.knowledge.version,base.group_user,r,"[('article_id.viewer_ids', '=', user.id)]"

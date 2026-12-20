@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_article_form" model="ir.ui.view">
+        <field name="name">clickerp.knowledge.article.form</field>
+        <field name="model">clickerp.knowledge.article</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="can_edit" invisible="1"/><field name="active" invisible="1"/><field name="trashed" invisible="1"/>
+                    <field name="is_template" invisible="1"/>
+                    <button name="action_toggle_favorite" type="object" string="Favorit"/>
+                    <button name="action_new_child" type="object" string="Artikel Anak Baru" invisible="not can_edit or is_template"/>
+                    <button name="action_use_template" type="object" string="Gunakan Templat" class="btn-primary" invisible="not is_template"/>
+                    <button name="action_add_to_templates" type="object" string="Tambah ke Templat" invisible="is_template"/>
+                    <button name="action_save_version" type="object" string="Simpan Versi" invisible="not can_edit"/>
+                    <button name="action_archive_article" type="object" string="Arsipkan" invisible="not active or not can_edit"/>
+                    <button name="action_unarchive_article" type="object" string="Pulihkan dari Arsip" invisible="active"/>
+                    <button name="action_trash" type="object" string="Pindah ke Sampah" invisible="trashed or not can_edit"
+                            confirm="Artikel dan turunannya dihapus permanen setelah 30 hari. Lanjutkan?"/>
+                    <button name="action_restore" type="object" string="Pulihkan dari Sampah" invisible="not trashed"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_children" type="object" class="oe_stat_button" icon="fa-sitemap" invisible="not child_count">
+                            <field name="child_count" widget="statinfo" string="Artikel Anak"/>
+                        </button>
+                        <button name="action_open_versions" type="object" class="oe_stat_button" icon="fa-history" invisible="not version_count">
+                            <field name="version_count" widget="statinfo" string="Versi"/>
+                        </button>
+                    </div>
+                    <field name="cover" widget="image" class="oe_avatar" options="{'preview_image': 'cover'}"/>
+                    <div class="oe_title">
+                        <h1 class="d-flex gap-2">
+                            <field name="icon" placeholder="🙂" class="w-auto" style="max-width: 70px" readonly="not can_edit"/>
+                            <field name="name" placeholder="Judul artikel" readonly="not can_edit"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="parent_id" options="{'no_create': True}" readonly="not can_edit"/>
+                            <field name="category"/>
+                        </group>
+                        <group>
+                            <field name="owner_id" readonly="not can_edit"/>
+                            <field name="user_permission"/>
+                        </group>
+                    </group>
+                    <field name="body" widget="html" readonly="not can_edit" placeholder="Tulis di sini… ketik / untuk perintah editor"/>
+                    <notebook>
+                        <page string="Properti" name="properties" invisible="not parent_id and not child_properties_definition">
+                            <field name="article_properties" invisible="not parent_id" columns="2"/>
+                            <field name="child_properties_definition" widget="properties_definition" invisible="not can_edit"/>
+                        </page>
+                        <page string="Berbagi" name="sharing">
+                            <group>
+                                <field name="internal_permission" readonly="not can_edit"/>
+                                <field name="effective_internal"/>
+                                <field name="share_to_web" readonly="not can_edit"/>
+                                <field name="share_url" widget="CopyClipboardChar" invisible="not share_to_web"/>
+                            </group>
+                            <field name="member_ids" readonly="not can_edit">
+                                <list editable="bottom"><field name="partner_id"/><field name="permission"/></list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_article_list" model="ir.ui.view">
+        <field name="name">clickerp.knowledge.article.list</field>
+        <field name="model">clickerp.knowledge.article</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="icon"/><field name="name"/><field name="parent_id" optional="show"/>
+                <field name="category"/><field name="owner_id" widget="many2one_avatar_user" optional="show"/>
+                <field name="write_date" string="Diubah"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_article_kanban" model="ir.ui.view">
+        <field name="name">clickerp.knowledge.article.kanban</field>
+        <field name="model">clickerp.knowledge.article</field>
+        <field name="arch" type="xml">
+            <kanban sample="1">
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex gap-2 align-items-center">
+                            <span class="fs-3"><field name="icon"/></span>
+                            <div class="flex-grow-1"><field name="name" class="fw-bold"/>
+                                <div class="text-muted small"><field name="parent_id"/></div></div>
+                            <field name="owner_id" widget="many2one_avatar_user"/>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_article_search" model="ir.ui.view">
+        <field name="name">clickerp.knowledge.article.search</field>
+        <field name="model">clickerp.knowledge.article</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" string="Judul / isi" filter_domain="['|', ('name', 'ilike', self), ('body', 'ilike', self)]"/>
+                <field name="owner_id"/>
+                <filter name="favorites" string="Favorit" domain="[('favorite_user_ids', 'in', [uid])]"/>
+                <filter name="mine" string="Milik Saya" domain="[('owner_id', '=', uid)]"/>
+                <filter name="recent" string="Terbaru" domain="[('write_date', '&gt;=', (context_today() - relativedelta(days=7)).strftime('%Y-%m-%d'))]"/>
+                <separator/>
+                <filter name="archived" string="Diarsipkan" domain="[('active', '=', False)]"/>
+                <filter name="trash" string="Sampah" domain="[('trashed', '=', True)]"/>
+                <group>
+                    <filter name="g_category" string="Kategori" context="{'group_by': 'category'}"/>
+                    <filter name="g_parent" string="Artikel Induk" context="{'group_by': 'parent_id'}"/>
+                </group>
+                <searchpanel>
+                    <field name="category" icon="fa-folder-open" enable_counters="1"/>
+                    <field name="parent_id" icon="fa-file-text-o" hierarchize="1" enable_counters="1" limit="0"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_article" model="ir.actions.act_window">
+        <field name="name">Knowledge</field>
+        <field name="res_model">clickerp.knowledge.article</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="domain">[('is_template', '=', False), ('trashed', '=', False)]</field>
+        <field name="search_view_id" ref="view_article_search"/>
+    </record>
+    <record id="action_article_trash" model="ir.actions.act_window">
+        <field name="name">Sampah</field>
+        <field name="res_model">clickerp.knowledge.article</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('trashed', '=', True)]</field>
+        <field name="context">{'active_test': False}</field>
+    </record>
+    <record id="action_template" model="ir.actions.act_window">
+        <field name="name">Templat</field>
+        <field name="res_model">clickerp.knowledge.article</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('is_template', '=', True)]</field>
+        <field name="context">{'default_is_template': True}</field>
+    </record>
+
+    <record id="view_version_list" model="ir.ui.view">
+        <field name="name">clickerp.knowledge.version.list</field>
+        <field name="model">clickerp.knowledge.version</field>
+        <field name="arch" type="xml">
+            <list><field name="date"/><field name="name"/><field name="user_id"/>
+                <button name="action_restore" type="object" string="Pulihkan" icon="fa-undo" confirm="Kembalikan isi artikel ke versi ini?"/></list>
+        </field>
+    </record>
+    <record id="view_version_form" model="ir.ui.view">
+        <field name="name">clickerp.knowledge.version.form</field>
+        <field name="model">clickerp.knowledge.version</field>
+        <field name="arch" type="xml">
+            <form><sheet><group><field name="article_id"/><field name="name"/><field name="user_id"/><field name="date"/></group>
+                <field name="body" widget="html" readonly="1"/></sheet></form>
+        </field>
+    </record>
+</odoo>

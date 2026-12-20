@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_slot_form" model="ir.ui.view">
+        <field name="name">clickerp.planning.slot.form</field>
+        <field name="model">clickerp.planning.slot</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="mine" invisible="1"/><field name="is_open" invisible="1"/><field name="request_to_switch" invisible="1"/><field name="repeat" invisible="1"/>
+                    <button name="action_publish" type="object" string="Terbitkan" class="btn-primary" invisible="state == 'published'" groups="clickerp_planning.group_planning_manager"/>
+                    <button name="action_unpublish" type="object" string="Jadikan Draf" invisible="state == 'draft'" groups="clickerp_planning.group_planning_manager"/>
+                    <button name="action_auto_plan" type="object" string="Rencana Otomatis" invisible="not is_open" groups="clickerp_planning.group_planning_manager"/>
+                    <button name="action_take_open" type="object" string="Saya Ambil" invisible="not is_open or state != 'published'"/>
+                    <button name="action_ask_switch" type="object" string="Minta Tukar" invisible="not mine or request_to_switch"/>
+                    <button name="action_cancel_switch" type="object" string="Batalkan Permintaan Tukar" invisible="not mine or not request_to_switch"/>
+                    <button name="action_take_switch" type="object" string="Saya Ambil (Tukar)" invisible="not request_to_switch or mine"/>
+                    <button name="action_unassign" type="object" string="Saya Tidak Bisa Hadir" invisible="not mine"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-warning" role="alert" invisible="not leave_conflict">Karyawan memiliki cuti yang bertabrakan dengan shift ini.</div>
+                    <field name="leave_conflict" invisible="1"/>
+                    <group>
+                        <group>
+                            <field name="resource_id" options="{'no_create': True}" placeholder="Kosong = shift terbuka"/>
+                            <field name="role_id" options="{'no_create': True}"/>
+                            <field name="template_id" options="{'no_create': True}"/>
+                            <field name="start_datetime"/>
+                            <field name="end_datetime"/>
+                        </group>
+                        <group>
+                            <field name="allocated_percentage"/>
+                            <field name="allocated_hours"/>
+                            <field name="name" placeholder="Catatan"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <group string="Pengulangan" groups="clickerp_planning.group_planning_manager">
+                        <field name="repeat" string="Ulangi"/>
+                        <field name="repeat_interval" invisible="not repeat"/>
+                        <field name="repeat_unit" invisible="not repeat"/>
+                        <field name="repeat_until" invisible="not repeat"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_slot_list" model="ir.ui.view">
+        <field name="name">clickerp.planning.slot.list</field>
+        <field name="model">clickerp.planning.slot</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'draft'" decoration-warning="is_open">
+                <header><button name="action_publish" type="object" string="Terbitkan" groups="clickerp_planning.group_planning_manager"/>
+                    <button name="action_auto_plan" type="object" string="Rencana Otomatis" groups="clickerp_planning.group_planning_manager"/></header>
+                <field name="is_open" column_invisible="1"/>
+                <field name="resource_id"/><field name="role_id"/><field name="start_datetime"/><field name="end_datetime"/>
+                <field name="allocated_hours" sum="Total"/><field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_slot_calendar" model="ir.ui.view">
+        <field name="name">clickerp.planning.slot.calendar</field>
+        <field name="model">clickerp.planning.slot</field>
+        <field name="arch" type="xml">
+            <calendar date_start="start_datetime" date_stop="end_datetime" string="Jadwal" color="role_id" mode="week" quick_create="0">
+                <field name="display"/><field name="role_id" filters="1"/><field name="resource_id" filters="1"/>
+            </calendar>
+        </field>
+    </record>
+    <record id="view_slot_pivot" model="ir.ui.view">
+        <field name="name">clickerp.planning.slot.pivot</field>
+        <field name="model">clickerp.planning.slot</field>
+        <field name="arch" type="xml"><pivot><field name="resource_id" type="row"/><field name="start_datetime" interval="week" type="col"/><field name="allocated_hours" type="measure"/></pivot></field>
+    </record>
+    <record id="view_slot_graph" model="ir.ui.view">
+        <field name="name">clickerp.planning.slot.graph</field>
+        <field name="model">clickerp.planning.slot</field>
+        <field name="arch" type="xml"><graph type="bar"><field name="role_id"/><field name="allocated_hours" type="measure"/></graph></field>
+    </record>
+    <record id="view_slot_search" model="ir.ui.view">
+        <field name="name">clickerp.planning.slot.search</field>
+        <field name="model">clickerp.planning.slot</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="resource_id"/><field name="role_id"/>
+                <filter name="mine" string="Shift Saya" domain="[('employee_id.user_id', '=', uid)]"/>
+                <filter name="open" string="Shift Terbuka" domain="[('resource_id', '=', False)]"/>
+                <filter name="draft" string="Draf" domain="[('state', '=', 'draft')]"/>
+                <filter name="published" string="Terbit" domain="[('state', '=', 'published')]"/>
+                <filter name="switch" string="Minta Tukar" domain="[('request_to_switch', '=', True)]"/>
+                <group><filter name="g_res" string="Sumber Daya" context="{'group_by': 'resource_id'}"/>
+                    <filter name="g_role" string="Peran" context="{'group_by': 'role_id'}"/>
+                    <filter name="g_day" string="Hari" context="{'group_by': 'start_datetime:day'}"/></group>
+            </search>
+        </field>
+    </record>
+    <record id="action_slot" model="ir.actions.act_window">
+        <field name="name">Semua Shift</field>
+        <field name="res_model">clickerp.planning.slot</field>
+        <field name="view_mode">calendar,list,form,pivot,graph</field>
+        <field name="search_view_id" ref="view_slot_search"/>
+    </record>
+    <record id="action_slot_mine" model="ir.actions.act_window">
+        <field name="name">Jadwal Saya</field>
+        <field name="res_model">clickerp.planning.slot</field>
+        <field name="view_mode">calendar,list,form</field>
+        <field name="search_view_id" ref="view_slot_search"/>
+        <field name="context">{'search_default_mine': 1}</field>
+    </record>
+    <record id="action_slot_open" model="ir.actions.act_window">
+        <field name="name">Shift Terbuka</field>
+        <field name="res_model">clickerp.planning.slot</field>
+        <field name="view_mode">list,calendar,form</field>
+        <field name="search_view_id" ref="view_slot_search"/>
+        <field name="context">{'search_default_open': 1}</field>
+    </record>
+    <record id="action_slot_analysis" model="ir.actions.act_window">
+        <field name="name">Analisis Planning</field>
+        <field name="res_model">clickerp.planning.slot</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="search_view_id" ref="view_slot_search"/>
+    </record>
+    <record id="action_grid" model="ir.actions.client">
+        <field name="name">Jadwal</field>
+        <field name="tag">clickerp_planning_grid</field>
+    </record>
+</odoo>

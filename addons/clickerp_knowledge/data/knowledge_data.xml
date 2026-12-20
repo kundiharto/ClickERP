@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="template_meeting" model="clickerp.knowledge.article">
+        <field name="name">Notulen Rapat</field><field name="icon">📝</field><field name="is_template" eval="True"/><field name="internal_permission">write</field>
+        <field name="body"><![CDATA[<h2>Notulen Rapat</h2><p><b>Tanggal:</b> </p><p><b>Peserta:</b> </p><h3>Agenda</h3><ol><li><br></li></ol><h3>Keputusan</h3><ul><li><br></li></ul><h3>Tindak Lanjut</h3><ul><li>[Penanggung jawab] — [tugas] — [tenggat]</li></ul>]]></field>
+    </record>
+    <record id="template_sop" model="clickerp.knowledge.article">
+        <field name="name">Prosedur Operasional Standar (SOP)</field><field name="icon">📋</field><field name="is_template" eval="True"/><field name="internal_permission">write</field>
+        <field name="body"><![CDATA[<h2>SOP: [nama prosedur]</h2><p><b>Tujuan:</b> </p><p><b>Ruang lingkup:</b> </p><h3>Langkah-langkah</h3><ol><li><br></li></ol><h3>Penanggung jawab</h3><p><br></p><h3>Dokumen terkait</h3><ul><li><br></li></ul>]]></field>
+    </record>
+    <record id="template_onboarding" model="clickerp.knowledge.article">
+        <field name="name">Panduan Karyawan Baru</field><field name="icon">👋</field><field name="is_template" eval="True"/><field name="internal_permission">write</field>
+        <field name="body"><![CDATA[<h2>Selamat bergabung!</h2><h3>Hari pertama</h3><ul><li>Perkenalan dengan tim</li><li>Akun dan perangkat</li></ul><h3>Minggu pertama</h3><ul><li>Pelatihan produk</li><li>Tujuan 30-60-90 hari</li></ul>]]></field>
+    </record>
+    <record id="template_project" model="clickerp.knowledge.article">
+        <field name="name">Rencana Proyek</field><field name="icon">🗂️</field><field name="is_template" eval="True"/><field name="internal_permission">write</field>
+        <field name="body"><![CDATA[<h2>Rencana Proyek: [nama]</h2><h3>Latar belakang</h3><p><br></p><h3>Tujuan dan indikator</h3><ul><li><br></li></ul><h3>Jadwal</h3><p><br></p><h3>Risiko</h3><ul><li><br></li></ul>]]></field>
+    </record>
+    <record id="article_welcome" model="clickerp.knowledge.article">
+        <field name="name">Selamat Datang di Knowledge</field><field name="icon">📚</field><field name="internal_permission">write</field>
+        <field name="body"><![CDATA[<p>Tempat menyimpan pengetahuan perusahaan. Buat artikel bersarang, atur hak akses lewat tab <b>Berbagi</b>, tandai favorit, dan gunakan templat.</p>]]></field>
+    </record>
+
+    <record id="cron_purge_trash" model="ir.cron">
+        <field name="name">Knowledge: hapus permanen sampah lama</field>
+        <field name="model_id" ref="model_clickerp_knowledge_article"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_purge_trash()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+</odoo>

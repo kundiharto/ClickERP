@@ -1,0 +1,94 @@
+from odoo import api, fields, models
+from odoo.exceptions import UserError
+
+
+class SendWizard(models.TransientModel):
+    _name = 'clickerp.sign.send.wizard'
+    _description = 'Minta Tanda Tangan'
+
+    template_id = fields.Many2one('clickerp.sign.template', 'Templat', required=True)
+    name = fields.Char('Nama Dokumen', required=True)
+    line_ids = fields.One2many('clickerp.sign.send.wizard.line', 'wizard_id', 'Penandatangan')
+    signing_order = fields.Boolean('Penandatanganan Berurutan')
+    valid_until = fields.Date('Berlaku Sampai')
+    reminder_days = fields.Integer('Pengingat Tiap (hari)', default=0)
+    message = fields.Text('Pesan')
+    cc_partner_ids = fields.Many2many('res.partner', 'clickerp_sign_wiz_cc_rel', 'wizard_id', 'partner_id', string='Tembusan (CC)')
+    folder_id = fields.Many2one('clickerp.documents.folder', 'Simpan Hasil di Folder')
+    res_model = fields.Char()
+    res_id = fields.Integer()
+
+    @api.model
+    def _open(self):
+        wiz = self.create({})
+        return {'type': 'ir.actions.act_window', 'res_model': self._name, 'res_id': wiz.id, 'view_mode': 'form', 'target': 'new'}
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            tpl = self.env['clickerp.sign.template'].browse(vals.get('template_id') or self.env.context.get('default_template_id'))
+            if tpl:
+                vals.setdefault('template_id', tpl.id)
+                vals.setdefault('name', tpl.name)
+                if tpl.valid_days:
+                    vals.setdefault('valid_until', fields.Date.add(fields.Date.context_today(self), days=tpl.valid_days))
+                vals.setdefault('line_ids', [(0, 0, {'role_id': r.id, 'order': i + 1}) for i, r in enumerate(tpl.item_ids.role_id.sorted('sequence'))])
+            res_model, res_id = self.env.context.get('default_res_model'), self.env.context.get('default_res_id')
+            if res_model == 'res.partner' and res_id:
+                for cmd in vals.get('line_ids', [])[:1]:
+                    cmd[2]['partner_id'] = res_id
+                vals.setdefault('res_model', res_model)
+                vals.setdefault('res_id', res_id)
+        return super().create(vals_list)
+
+    def _make_request(self):
+        self.ensure_one()
+        if not self.line_ids or any(not l.partner_id for l in self.line_ids):
+            raise UserError(self.env._('Isi kontak untuk setiap penandatangan.'))
+        return self.env['clickerp.sign.request'].create({
+            'name': self.name, 'template_id': self.template_id.id, 'signing_order': self.signing_order,
+            'valid_until': self.valid_until, 'reminder_days': self.reminder_days, 'message': self.message,
+            'cc_partner_ids': [(6, 0, self.cc_partner_ids.ids)], 'folder_id': self.folder_id.id,
+            'res_model': self.res_model or False, 'res_id': self.res_id or False,
+            'signer_ids': [(0, 0, {'role_id': l.role_id.id, 'partner_id': l.partner_id.id, 'order': l.order,
+                                   'extra_auth': l.extra_auth}) for l in self.line_ids],
+        })
+
+    def _open_request(self, req):
+        return {'type': 'ir.actions.act_window', 'res_model': req._name, 'res_id': req.id, 'view_mode': 'form'}
+
+    def action_send(self):
+        req = self._make_request()
+        req.action_send()
+        return self._open_request(req)
+
+    def action_save_draft(self):
+        return self._open_request(self._make_request())
+
+
+class SendWizardLine(models.TransientModel):
+    _name = 'clickerp.sign.send.wizard.line'
+    _description = 'Penandatangan (Wizard)'
+
+    wizard_id = fields.Many2one('clickerp.sign.send.wizard', required=True, ondelete='cascade')
+    role_id = fields.Many2one('clickerp.sign.role', 'Peran', required=True)
+    partner_id = fields.Many2one('res.partner', 'Kontak')
+    order = fields.Integer('Urutan', default=1)
+    extra_auth = fields.Selection([('none', 'Tautan email saja'), ('email_code', 'Tautan + kode email')], 'Verifikasi', default='none')
+
+
+class Document(models.Model):
+    _inherit = 'clickerp.documents.document'
+
+    def action_request_signature(self):
+        """Dari Dokumen: PDF dijadikan templat sekali pakai dengan satu kolom tanda tangan di halaman terakhir."""
+        self.ensure_one()
+        if self.type != 'binary' or self.mimetype != 'application/pdf' or not self.datas:
+            raise UserError(self.env._('Hanya berkas PDF yang dapat dimintakan tanda tangan.'))
+        role = self.env.ref('clickerp_sign.role_party1')
+        tpl = self.env['clickerp.sign.template'].create({
+            'name': self.name, 'datas': self.datas, 'file_name': self.name,
+            'item_ids': [(0, 0, {'name': self.env._('Tanda tangan'), 'type': 'signature', 'role_id': role.id,
+                                 'page': 1, 'pos_x': 60.0, 'pos_y': 85.0, 'width': 30.0, 'height': 8.0})]})
+        wiz = self.env['clickerp.sign.send.wizard'].with_context(default_template_id=tpl.id).create({'folder_id': self.folder_id.id})
+        return {'type': 'ir.actions.act_window', 'res_model': wiz._name, 'res_id': wiz.id, 'view_mode': 'form', 'target': 'new'}

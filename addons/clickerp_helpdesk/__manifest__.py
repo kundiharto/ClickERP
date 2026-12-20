@@ -1,0 +1,21 @@
+{
+    'name': 'ClickERP — Helpdesk',
+    'summary': 'Tiket dukungan: tim, tahap, SLA, penugasan otomatis, rating, penggabungan, alias email, formulir web, portal',
+    'description': 'Setara aplikasi Helpdesk Odoo 20 (Enterprise), dibangun dari nol di atas mail, resource, dan portal Community.',
+    'version': '20.0.0.1.0',
+    'category': 'Services/Helpdesk',
+    'author': 'ClickERP',
+    'license': 'LGPL-3',
+    'depends': ['mail', 'portal', 'resource'],
+    'data': [
+        'security/helpdesk_security.xml',
+        'security/ir.access.csv',
+        'data/helpdesk_data.xml',
+        'wizard/wizard_views.xml',
+        'views/team_views.xml',
+        'views/ticket_views.xml',
+        'views/menus.xml',
+    ],
+    'installable': True,
+    'application': True,
+}

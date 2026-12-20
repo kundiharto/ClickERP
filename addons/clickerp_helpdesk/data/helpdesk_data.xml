@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="seq_ticket" model="ir.sequence">
+        <field name="name">Tiket Helpdesk</field>
+        <field name="code">clickerp.helpdesk.ticket</field>
+        <field name="prefix">TKT-</field>
+        <field name="padding">5</field>
+    </record>
+
+    <record id="stage_new" model="clickerp.helpdesk.stage"><field name="name">Baru</field><field name="sequence">10</field></record>
+    <record id="stage_progress" model="clickerp.helpdesk.stage"><field name="name">Sedang Dikerjakan</field><field name="sequence">20</field></record>
+    <record id="stage_solved" model="clickerp.helpdesk.stage"><field name="name">Selesai</field><field name="sequence">30</field><field name="fold" eval="True"/><field name="rating_request" eval="True"/></record>
+    <record id="stage_cancel" model="clickerp.helpdesk.stage"><field name="name">Dibatalkan</field><field name="sequence">40</field><field name="fold" eval="True"/></record>
+
+    <record id="team_support" model="clickerp.helpdesk.team">
+        <field name="name">Dukungan Pelanggan</field>
+        <field name="description">Tim dukungan pelanggan kami siap membantu.</field>
+        <field name="visibility">portal</field>
+        <field name="stage_ids" eval="[(6, 0, [ref('stage_new'), ref('stage_progress'), ref('stage_solved'), ref('stage_cancel')])]"/>
+        <field name="auto_close_stage_id" ref="stage_solved"/>
+    </record>
+
+    <record id="type_question" model="clickerp.helpdesk.type"><field name="name">Pertanyaan</field></record>
+    <record id="type_incident" model="clickerp.helpdesk.type"><field name="name">Gangguan</field></record>
+    <record id="type_request" model="clickerp.helpdesk.type"><field name="name">Permintaan</field></record>
+
+    <record id="cron_sla" model="ir.cron">
+        <field name="name">Helpdesk: tandai SLA lewat tenggat</field>
+        <field name="model_id" ref="model_clickerp_helpdesk_ticket"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_sla()</field>
+        <field name="interval_number">15</field>
+        <field name="interval_type">minutes</field>
+    </record>
+    <record id="cron_auto_close" model="ir.cron">
+        <field name="name">Helpdesk: tutup otomatis tiket tidak aktif</field>
+        <field name="model_id" ref="model_clickerp_helpdesk_team"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_auto_close()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+</odoo>

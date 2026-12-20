@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="clickerp_planning.Grid">
+        <div class="o_action o_cp_grid">
+            <div class="o_cp_grid_bar">
+                <h4 class="mb-0">Jadwal</h4>
+                <div class="btn-group btn-group-sm">
+                    <button class="btn btn-outline-secondary" t-on-click="() => this.shift(-1)"><i class="fa fa-chevron-left"/></button>
+                    <button class="btn btn-outline-secondary" t-on-click="this.today">Hari Ini</button>
+                    <button class="btn btn-outline-secondary" t-on-click="() => this.shift(1)"><i class="fa fa-chevron-right"/></button>
+                </div>
+                <span class="text-muted" t-out="this.title"/>
+                <span class="flex-grow-1"/>
+                <button t-if="this.state.data and this.state.data.can_manage" class="btn btn-sm btn-primary" t-on-click="this.openSendWizard">Terbitkan &amp; Kirim</button>
+                <button class="btn btn-sm btn-outline-secondary" t-on-click="this.openList">Daftar</button>
+            </div>
+            <div t-if="this.state.loading and !this.state.data" class="p-3 text-muted">Memuat…</div>
+            <div t-if="this.state.error" class="alert alert-danger m-3" t-out="this.state.error"/>
+            <div t-if="this.state.data" class="o_cp_grid_scroll">
+                <table class="o_cp_grid_table">
+                    <thead>
+                        <tr>
+                            <th class="o_cp_grid_name">Sumber Daya</th>
+                            <th t-foreach="this.columns" t-as="col" t-key="col.key" t-out="col.label"/>
+                            <th class="o_cp_grid_total">Jam</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="this.state.data.rows" t-as="row" t-key="row.id" t-att-class="row.id ? '' : 'o_cp_open_row'">
+                            <td class="o_cp_grid_name" t-out="row.name"/>
+                            <td t-foreach="this.columns" t-as="col" t-key="col.key" class="o_cp_grid_cell" t-on-dblclick="() => this.addSlot(row, col.key)">
+                                <div t-foreach="this.slotsFor(row, col.key)" t-as="slot" t-key="slot.id"
+                                     class="o_cp_chip" t-att-class="'o_cp_color_' + (slot.color % 12) + (slot.state === 'draft' ? ' o_cp_draft' : '') + (slot.conflict ? ' o_cp_conflict' : '')"
+                                     t-on-click="() => this.openSlot(slot)" t-att-title="slot.note">
+                                    <b t-out="this.slotLabel(slot)"/>
+                                    <span t-if="slot.role" t-out="' ' + slot.role"/>
+                                    <i t-if="slot.switch" class="fa fa-exchange ms-1"/>
+                                </div>
+                            </td>
+                            <td class="o_cp_grid_total" t-out="this.rowTotal(row)"/>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="text-muted small p-2" t-if="this.state.data.can_manage">Klik dua kali pada sel kosong untuk menambah shift. Garis putus-putus = draf.</p>
+            </div>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_request_form" model="ir.ui.view">
+        <field name="name">clickerp.sign.request.form</field>
+        <field name="model">clickerp.sign.request</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_send" type="object" string="Kirim" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_resend" type="object" string="Kirim Ulang / Ingatkan" invisible="state != 'sent'"/>
+                    <button name="action_cancel" type="object" string="Batalkan" invisible="state not in ('draft', 'sent')"/>
+                    <button name="action_back_to_draft" type="object" string="Kembali ke Draf" invisible="state not in ('cancel', 'refused', 'expired')"/>
+                    <button name="action_open_signed" type="object" string="Unduh Dokumen" invisible="state != 'signed'"/>
+                    <button name="action_open_certificate" type="object" string="Unduh Sertifikat" invisible="state != 'signed'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,sent,signed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><label for="name"/><h1><field name="name" readonly="state != 'draft'"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="template_id" readonly="state != 'draft'"/>
+                            <field name="signing_order" readonly="state != 'draft'"/>
+                            <field name="valid_until" readonly="state not in ('draft', 'sent')"/>
+                            <field name="reminder_days" readonly="state not in ('draft', 'sent')"/>
+                            <field name="folder_id" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="signer_summary" string="Selesai"/>
+                            <field name="doc_hash"/>
+                            <field name="signed_hash" invisible="not signed_hash"/>
+                            <field name="completed_on" invisible="not completed_on"/>
+                            <field name="cc_partner_ids" widget="many2many_tags" readonly="state != 'draft'"/>
+                        </group>
+                    </group>
+                    <field name="message" placeholder="Pesan untuk penandatangan…" readonly="state != 'draft'"/>
+                    <notebook>
+                        <page string="Penandatangan" name="signers">
+                            <field name="signer_ids" readonly="state != 'draft'">
+                                <list editable="bottom" decoration-success="state == 'completed'" decoration-danger="state == 'refused'">
+                                    <field name="order"/>
+                                    <field name="role_id" options="{'no_create': True}"/>
+                                    <field name="partner_id"/>
+                                    <field name="email"/>
+                                    <field name="extra_auth"/>
+                                    <field name="state" readonly="1"/>
+                                    <field name="signed_on" readonly="1"/>
+                                    <field name="sign_url" widget="CopyClipboardChar" readonly="1" optional="hide"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Jejak Audit" name="audit">
+                            <field name="log_ids" readonly="1">
+                                <list><field name="date"/><field name="action"/><field name="signer_id"/><field name="detail"/><field name="ip"/><field name="hash" optional="hide"/></list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_request_list" model="ir.ui.view">
+        <field name="name">clickerp.sign.request.list</field>
+        <field name="model">clickerp.sign.request</field>
+        <field name="arch" type="xml">
+            <list decoration-success="state == 'signed'" decoration-danger="state in ('refused', 'expired')" decoration-muted="state == 'cancel'">
+                <field name="name"/><field name="template_id"/><field name="signer_summary" string="Selesai"/>
+                <field name="valid_until"/><field name="create_uid"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_request_search" model="ir.ui.view">
+        <field name="name">clickerp.sign.request.search</field>
+        <field name="model">clickerp.sign.request</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/><field name="template_id"/><field name="signer_ids"/>
+                <filter name="to_sign" string="Untuk Ditandatangani" domain="[('state', '=', 'sent')]"/>
+                <filter name="signed" string="Ditandatangani" domain="[('state', '=', 'signed')]"/>
+                <filter name="draft" string="Draf" domain="[('state', '=', 'draft')]"/>
+                <filter name="problem" string="Ditolak / Kedaluwarsa" domain="[('state', 'in', ('refused', 'expired'))]"/>
+                <group><filter name="g_state" string="Status" context="{'group_by': 'state'}"/><filter name="g_tpl" string="Templat" context="{'group_by': 'template_id'}"/></group>
+            </search>
+        </field>
+    </record>
+    <record id="action_request" model="ir.actions.act_window">
+        <field name="name">Dokumen Tanda Tangan</field>
+        <field name="res_model">clickerp.sign.request</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_request_search"/>
+    </record>
+</odoo>

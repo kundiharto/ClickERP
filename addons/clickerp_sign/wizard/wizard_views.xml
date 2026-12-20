@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_send_wizard_form" model="ir.ui.view">
+        <field name="name">clickerp.sign.send.wizard.form</field>
+        <field name="model">clickerp.sign.send.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group>
+                        <field name="template_id" readonly="1"/>
+                        <field name="name"/>
+                        <field name="signing_order"/>
+                    </group>
+                    <group>
+                        <field name="valid_until"/>
+                        <field name="reminder_days"/>
+                        <field name="folder_id"/>
+                    </group>
+                </group>
+                <field name="line_ids">
+                    <list editable="bottom">
+                        <field name="order"/><field name="role_id" options="{'no_create': True}"/><field name="partner_id"/><field name="extra_auth"/>
+                    </list>
+                </field>
+                <group><field name="cc_partner_ids" widget="many2many_tags"/><field name="message"/></group>
+                <footer>
+                    <button name="action_send" type="object" string="Kirim" class="btn-primary"/>
+                    <button name="action_save_draft" type="object" string="Simpan Draf"/>
+                    <button special="cancel" string="Batal"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_send_wizard" model="ir.actions.act_window">
+        <field name="name">Minta Tanda Tangan</field>
+        <field name="res_model">clickerp.sign.send.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

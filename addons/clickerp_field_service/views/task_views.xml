@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_task_form_fsm" model="ir.ui.view">
+        <field name="name">project.task.form.fsm</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <field name="is_fsm" invisible="1"/><field name="fsm_timer_running" invisible="1"/><field name="fsm_navigation_url" invisible="1"/>
+                <button name="action_fsm_timer_start" type="object" string="Mulai Timer" class="btn-primary" invisible="not is_fsm or fsm_timer_running or state in ('1_done', '1_canceled')"/>
+                <button name="action_fsm_timer_stop" type="object" string="Hentikan Timer" invisible="not is_fsm or not fsm_timer_running"/>
+                <button name="action_fsm_navigate" type="object" string="Navigasi" invisible="not is_fsm or not fsm_navigation_url"/>
+                <button name="action_fsm_validate" type="object" string="Tandai Selesai" class="btn-success" invisible="not is_fsm or state in ('1_done', '1_canceled')"/>
+                <button name="action_fsm_create_invoice" type="object" string="Buat Pesanan/Faktur" invisible="not is_fsm or fsm_sale_order_id or not partner_id"/>
+                <button name="action_schedule_planning" type="object" string="Jadwalkan di Planning" invisible="not is_fsm or not fsm_start"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Layanan Lapangan" name="fsm" invisible="not is_fsm">
+                    <group>
+                        <group string="Jadwal &amp; Lokasi">
+                            <field name="fsm_start"/><field name="fsm_end"/>
+                            <field name="fsm_address"/>
+                            <field name="fsm_hours" widget="float_time"/>
+                            <field name="fsm_done_date" invisible="not fsm_done_date"/>
+                            <field name="fsm_sale_order_id" invisible="not fsm_sale_order_id"/>
+                        </group>
+                        <group string="Tanda Tangan Pelanggan">
+                            <field name="fsm_signed_by"/>
+                            <field name="fsm_signature" widget="signature"/>
+                            <field name="fsm_signed_on" invisible="not fsm_signed_on"/>
+                        </group>
+                    </group>
+                    <separator string="Material"/>
+                    <field name="fsm_material_ids">
+                        <list editable="bottom"><field name="product_id"/><field name="quantity"/><field name="price_unit"/><field name="subtotal" sum="Total"/></list>
+                    </field>
+                    <separator string="Lembar Kerja"/>
+                    <field name="fsm_worksheet_id" invisible="1"/>
+                    <button name="action_fill_worksheet" type="object" string="Isi dari Templat" class="btn-link" invisible="fsm_worksheet_id"/>
+                    <field name="fsm_worksheet_line_ids" invisible="not fsm_worksheet_id" nolabel="1">
+                        <list editable="bottom" create="0" delete="0"><field name="name" readonly="1"/><field name="value"/><field name="required" readonly="1"/></list>
+                    </field>
+                    <separator string="Catatan Waktu"/>
+                    <field name="fsm_time_ids" readonly="1"><list><field name="user_id"/><field name="start"/><field name="stop"/><field name="hours" widget="float_time" sum="Total"/></list></field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_worksheet_form" model="ir.ui.view">
+        <field name="name">clickerp.fsm.worksheet.form</field>
+        <field name="model">clickerp.fsm.worksheet</field>
+        <field name="arch" type="xml">
+            <form><sheet><group><field name="task_id"/><field name="template_id"/></group>
+                <field name="line_ids"><list editable="bottom" create="0" delete="0"><field name="name" readonly="1"/><field name="value"/><field name="required" readonly="1"/></list></field></sheet></form>
+        </field>
+    </record>
+
+    <record id="view_task_fsm_list" model="ir.ui.view">
+        <field name="name">project.task.fsm.list</field>
+        <field name="model">project.task</field>
+        <field name="arch" type="xml">
+            <list decoration-success="state == '1_done'" decoration-muted="state == '1_canceled'">
+                <field name="fsm_start"/><field name="fsm_end" optional="hide"/><field name="name"/><field name="partner_id"/><field name="fsm_address" optional="show"/>
+                <field name="user_ids" widget="many2many_avatar_user"/><field name="fsm_hours" widget="float_time" optional="show"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_task_fsm_calendar" model="ir.ui.view">
+        <field name="name">project.task.fsm.calendar</field>
+        <field name="model">project.task</field>
+        <field name="arch" type="xml"><calendar date_start="fsm_start" date_stop="fsm_end" mode="week" color="user_ids"><field name="name"/><field name="partner_id"/></calendar></field>
+    </record>
+    <record id="view_task_fsm_search" model="ir.ui.view">
+        <field name="name">project.task.fsm.search</field>
+        <field name="model">project.task</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/><field name="partner_id"/><field name="user_ids"/>
+                <filter name="mine" string="Tugas Saya" domain="[('user_ids', 'in', [uid])]"/>
+                <filter name="today" string="Hari Ini" domain="[('fsm_start', '&gt;=', context_today().strftime('%Y-%m-%d 00:00:00')), ('fsm_start', '&lt;', (context_today() + relativedelta(days=1)).strftime('%Y-%m-%d 00:00:00'))]"/>
+                <filter name="todo" string="Belum Selesai" domain="[('state', 'not in', ('1_done', '1_canceled'))]"/>
+                <filter name="done" string="Selesai" domain="[('state', '=', '1_done')]"/>
+                <filter name="unscheduled" string="Belum Dijadwalkan" domain="[('fsm_start', '=', False)]"/>
+                <group><filter name="g_user" string="Pekerja" context="{'group_by': 'user_ids'}"/><filter name="g_partner" string="Pelanggan" context="{'group_by': 'partner_id'}"/>
+                    <filter name="g_day" string="Hari" context="{'group_by': 'fsm_start:day'}"/></group>
+            </search>
+        </field>
+    </record>
+    <record id="action_fsm_task" model="ir.actions.act_window">
+        <field name="name">Tugas Lapangan</field>
+        <field name="res_model">project.task</field>
+        <field name="view_mode">list,kanban,calendar,form</field>
+        <field name="domain">[('is_fsm', '=', True)]</field>
+        <field name="search_view_id" ref="view_task_fsm_search"/>
+        <field name="context">{'search_default_todo': 1, 'default_project_id': False}</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('view_task_fsm_list')}), (0, 0, {'view_mode': 'calendar', 'view_id': ref('view_task_fsm_calendar')})]"/>
+    </record>
+    <record id="action_fsm_route" model="ir.actions.act_window">
+        <field name="name">Rute Hari Ini</field>
+        <field name="res_model">project.task</field>
+        <field name="view_mode">list,calendar,form</field>
+        <field name="domain">[('is_fsm', '=', True)]</field>
+        <field name="search_view_id" ref="view_task_fsm_search"/>
+        <field name="context">{'search_default_today': 1, 'search_default_g_user': 1}</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('view_task_fsm_list')}), (0, 0, {'view_mode': 'calendar', 'view_id': ref('view_task_fsm_calendar')})]"/>
+    </record>
+
+    <record id="view_fsm_project_form" model="ir.ui.view">
+        <field name="name">project.project.fsm.form</field>
+        <field name="model">project.project</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title"><label for="name"/><h1><field name="name"/></h1></div>
+                    <group>
+                        <group><field name="is_fsm"/><field name="partner_id"/><field name="user_id"/></group>
+                        <group>
+                            <field name="fsm_require_signature"/>
+                            <field name="fsm_worksheet_template_id"/>
+                            <field name="fsm_labor_product_id"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_fsm_project_list" model="ir.ui.view">
+        <field name="name">project.project.fsm.list</field>
+        <field name="model">project.project</field>
+        <field name="arch" type="xml"><list><field name="name"/><field name="partner_id"/><field name="user_id"/><field name="fsm_require_signature"/><field name="fsm_worksheet_template_id"/></list></field>
+    </record>
+    <record id="action_fsm_project" model="ir.actions.act_window">
+        <field name="name">Proyek Layanan Lapangan</field>
+        <field name="res_model">project.project</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('is_fsm', '=', True)]</field>
+        <field name="context">{'default_is_fsm': True}</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('view_fsm_project_list')}), (0, 0, {'view_mode': 'form', 'view_id': ref('view_fsm_project_form')})]"/>
+    </record>
+
+    <record id="view_wtpl_form" model="ir.ui.view">
+        <field name="name">clickerp.fsm.worksheet.template.form</field>
+        <field name="model">clickerp.fsm.worksheet.template</field>
+        <field name="arch" type="xml">
+            <form><sheet><group><field name="name"/></group>
+                <field name="line_ids"><list editable="bottom"><field name="sequence" widget="handle"/><field name="name"/><field name="kind"/><field name="options"/><field name="required"/></list></field></sheet></form>
+        </field>
+    </record>
+    <record id="view_wtpl_list" model="ir.ui.view">
+        <field name="name">clickerp.fsm.worksheet.template.list</field>
+        <field name="model">clickerp.fsm.worksheet.template</field>
+        <field name="arch" type="xml"><list><field name="name"/></list></field>
+    </record>
+    <record id="action_wtpl" model="ir.actions.act_window"><field name="name">Templat Lembar Kerja</field><field name="res_model">clickerp.fsm.worksheet.template</field><field name="view_mode">list,form</field></record>
+
+    <record id="view_ticket_form_fsm" model="ir.ui.view">
+        <field name="name">clickerp.helpdesk.ticket.form.fsm</field>
+        <field name="model">clickerp.helpdesk.ticket</field>
+        <field name="inherit_id" ref="clickerp_helpdesk.view_ticket_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_convert_to_lead']" position="after">
+                <button name="action_create_fsm_task" type="object" string="Buat Tugas Lapangan" invisible="fsm_task_id or not active"/>
+            </xpath>
+            <xpath expr="//field[@name='merged_into_id']" position="after">
+                <field name="fsm_task_id" invisible="not fsm_task_id"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

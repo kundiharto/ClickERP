@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_document_form_sign" model="ir.ui.view">
+        <field name="name">clickerp.documents.document.form.sign</field>
+        <field name="model">clickerp.documents.document</field>
+        <field name="inherit_id" ref="clickerp_documents.view_document_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_download']" position="before">
+                <button name="action_request_signature" type="object" string="Minta Tanda Tangan"
+                        invisible="type != 'binary' or not is_pdf" groups="clickerp_sign.group_sign_user"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

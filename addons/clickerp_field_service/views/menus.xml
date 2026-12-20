@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_fsm_root" name="Layanan Lapangan" sequence="70" web_icon="clickerp_field_service,static/description/icon.png"
+              action="action_fsm_task" groups="project.group_project_user"/>
+    <menuitem id="menu_fsm_tasks" name="Tugas" parent="menu_fsm_root" action="action_fsm_task" sequence="10"/>
+    <menuitem id="menu_fsm_route" name="Rute Hari Ini" parent="menu_fsm_root" action="action_fsm_route" sequence="20"/>
+    <menuitem id="menu_fsm_config" name="Konfigurasi" parent="menu_fsm_root" sequence="90" groups="project.group_project_manager"/>
+    <menuitem id="menu_fsm_projects" name="Proyek" parent="menu_fsm_config" action="action_fsm_project" sequence="10"/>
+    <menuitem id="menu_fsm_wtpl" name="Templat Lembar Kerja" parent="menu_fsm_config" action="action_wtpl" sequence="20"/>
+</odoo>

@@ -1,0 +1,13 @@
+id,name,model_id,group_id/id,operation,domain
+access_type_user,type.user,clickerp.appointment.type,group_appointment_user,r,
+access_type_manager,type.manager,clickerp.appointment.type,group_appointment_manager,crud,
+access_slot_user,slot.user,clickerp.appointment.slot,group_appointment_user,r,
+access_slot_manager,slot.manager,clickerp.appointment.slot,group_appointment_manager,crud,
+access_question_user,question.user,clickerp.appointment.question,group_appointment_user,r,
+access_question_manager,question.manager,clickerp.appointment.question,group_appointment_manager,crud,
+access_resource_user,resource.user,clickerp.appointment.resource,group_appointment_user,r,
+access_resource_manager,resource.manager,clickerp.appointment.resource,group_appointment_manager,crud,
+access_booking_user,booking.user,clickerp.appointment.booking,group_appointment_user,crud,"['|', ('user_id', '=', user.id), ('create_uid', '=', user.id)]"
+access_booking_manager,booking.manager,clickerp.appointment.booking,group_appointment_manager,crud,
+access_answer_user,answer.user,clickerp.appointment.answer,group_appointment_user,r,"[('booking_id.user_id', '=', user.id)]"
+access_answer_manager,answer.manager,clickerp.appointment.answer,group_appointment_manager,crud,

@@ -1,0 +1,9 @@
+id,name,model_id,group_id/id,operation,domain
+access_wtpl_user,wtpl.user,clickerp.fsm.worksheet.template,project.group_project_user,r,
+access_wtpl_manager,wtpl.manager,clickerp.fsm.worksheet.template,project.group_project_manager,crud,
+access_wtplline_user,wtplline.user,clickerp.fsm.worksheet.template.line,project.group_project_user,r,
+access_wtplline_manager,wtplline.manager,clickerp.fsm.worksheet.template.line,project.group_project_manager,crud,
+access_ws_user,ws.user,clickerp.fsm.worksheet,project.group_project_user,crud,
+access_wsline_user,wsline.user,clickerp.fsm.worksheet.line,project.group_project_user,crud,
+access_time_user,time.user,clickerp.fsm.time,project.group_project_user,crud,
+access_material_user,material.user,clickerp.fsm.material,project.group_project_user,crud,

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="role_general" model="clickerp.planning.role"><field name="name">Staf Umum</field><field name="color">1</field><field name="sequence">10</field></record>
+    <record id="role_cashier" model="clickerp.planning.role"><field name="name">Kasir</field><field name="color">2</field><field name="sequence">20</field></record>
+    <record id="role_technician" model="clickerp.planning.role"><field name="name">Teknisi</field><field name="color">3</field><field name="sequence">30</field></record>
+    <record id="role_security" model="clickerp.planning.role"><field name="name">Keamanan</field><field name="color">4</field><field name="sequence">40</field></record>
+
+    <record id="tpl_morning" model="clickerp.planning.template"><field name="start_time">7.0</field><field name="duration">8.0</field></record>
+    <record id="tpl_afternoon" model="clickerp.planning.template"><field name="start_time">15.0</field><field name="duration">8.0</field></record>
+    <record id="tpl_night" model="clickerp.planning.template"><field name="start_time">23.0</field><field name="duration">8.0</field></record>
+</odoo>

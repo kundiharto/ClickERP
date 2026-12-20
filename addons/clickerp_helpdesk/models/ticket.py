@@ -1,0 +1,252 @@
+import secrets
+
+from odoo import api, fields, models
+from odoo.exceptions import AccessError, UserError
+from odoo.tools import html_escape
+
+PRIORITIES = [('0', 'Rendah'), ('1', 'Penting'), ('2', 'Tinggi'), ('3', 'Mendesak')]
+RATINGS = [('5', 'Puas'), ('3', 'Biasa Saja'), ('1', 'Tidak Puas')]
+
+
+class HelpdeskTicket(models.Model):
+    _name = 'clickerp.helpdesk.ticket'
+    _description = 'Tiket Helpdesk'
+    _inherit = ['mail.thread', 'mail.activity.mixin', 'portal.mixin']
+    _order = 'priority desc, id desc'
+    _primary_email = 'partner_email'
+
+    code = fields.Char('Nomor', readonly=True, copy=False, index=True)
+    name = fields.Char('Subjek', required=True, tracking=True)
+    description = fields.Html('Deskripsi')
+    active = fields.Boolean(default=True)
+    team_id = fields.Many2one('clickerp.helpdesk.team', 'Tim', required=True, index=True, tracking=True,
+                              default=lambda s: s.env['clickerp.helpdesk.team'].search([], limit=1))
+    stage_id = fields.Many2one('clickerp.helpdesk.stage', 'Tahap', tracking=True, index=True, group_expand='_read_group_stage_ids',
+                               domain="[('team_ids', 'in', team_id)]", compute='_compute_stage_id', store=True, readonly=False, copy=False)
+    user_id = fields.Many2one('res.users', 'Penanggung Jawab', tracking=True, domain=[('share', '=', False)])
+    partner_id = fields.Many2one('res.partner', 'Pelanggan', tracking=True)
+    partner_email = fields.Char('Email Pelanggan', compute='_compute_partner_email', store=True, readonly=False)
+    priority = fields.Selection(PRIORITIES, 'Prioritas', default='0', tracking=True)
+    tag_ids = fields.Many2many('clickerp.helpdesk.tag', 'clickerp_hd_ticket_tag_rel', 'ticket_id', 'tag_id', string='Label')
+    ticket_type_id = fields.Many2one('clickerp.helpdesk.type', 'Tipe Tiket')
+    company_id = fields.Many2one(related='team_id.company_id', store=True)
+
+    closed = fields.Boolean('Tertutup', compute='_compute_closed', store=True)
+    close_date = fields.Datetime('Ditutup Pada', copy=False)
+    assign_date = fields.Datetime('Ditugaskan Pada', copy=False)
+    first_response_date = fields.Datetime('Respons Pertama', copy=False)
+    hours_to_close = fields.Float('Jam hingga Ditutup', compute='_compute_hours', store=True)
+    hours_to_first_response = fields.Float('Jam hingga Respons Pertama', compute='_compute_hours', store=True)
+
+    sla_ids = fields.One2many('clickerp.helpdesk.ticket.sla', 'ticket_id', 'SLA')
+    sla_deadline = fields.Datetime('Tenggat SLA', compute='_compute_sla', store=True)
+    sla_failed = fields.Boolean('SLA Gagal', compute='_compute_sla', store=True)
+
+    rating_token = fields.Char(copy=False, default=lambda s: secrets.token_urlsafe(16), index=True)
+    rating_score = fields.Selection(RATINGS, 'Rating', copy=False, tracking=True)
+    rating_comment = fields.Text('Komentar Rating', copy=False)
+    rating_date = fields.Datetime(copy=False)
+    rating_value = fields.Integer(compute='_compute_rating_value', store=True)
+    merged_into_id = fields.Many2one('clickerp.helpdesk.ticket', 'Digabung ke', copy=False)
+    can_customer_close = fields.Boolean(related='team_id.allow_customer_close')
+
+    # ------------------------------------------------------------------ compute
+    @api.model
+    def _read_group_stage_ids(self, stages, domain):
+        team_id = self.env.context.get('default_team_id')
+        if team_id:
+            return self.env['clickerp.helpdesk.team'].browse(team_id).stage_ids
+        return stages.search([])
+
+    @api.depends('team_id')
+    def _compute_stage_id(self):
+        for rec in self:
+            if not rec.stage_id or rec.stage_id not in rec.team_id.stage_ids:
+                rec.stage_id = rec.team_id._first_stage()
+
+    @api.depends('partner_id')
+    def _compute_partner_email(self):
+        for rec in self:
+            if rec.partner_id and not rec.partner_email:
+                rec.partner_email = rec.partner_id.email
+
+    @api.depends('stage_id.fold')
+    def _compute_closed(self):
+        for rec in self:
+            rec.closed = rec.stage_id.fold
+
+    @api.depends('close_date', 'first_response_date', 'create_date')
+    def _compute_hours(self):
+        for rec in self:
+            start = rec.create_date or fields.Datetime.now()
+            rec.hours_to_close = (rec.close_date - start).total_seconds() / 3600 if rec.close_date else 0.0
+            rec.hours_to_first_response = (rec.first_response_date - start).total_seconds() / 3600 if rec.first_response_date else 0.0
+
+    @api.depends('sla_ids.status', 'sla_ids.deadline')
+    def _compute_sla(self):
+        for rec in self:
+            ongoing = rec.sla_ids.filtered(lambda s: s.status == 'ongoing' and s.deadline)
+            rec.sla_deadline = min(ongoing.mapped('deadline')) if ongoing else False
+            rec.sla_failed = any(s.status == 'failed' for s in rec.sla_ids)
+
+    @api.depends('rating_score')
+    def _compute_rating_value(self):
+        for rec in self:
+            rec.rating_value = int(rec.rating_score) if rec.rating_score else 0
+
+    # ------------------------------------------------------------------ CRUD
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            vals.setdefault('code', self.env['ir.sequence'].next_by_code('clickerp.helpdesk.ticket') or '/')
+        tickets = super().create(vals_list)
+        for ticket in tickets:
+            if not ticket.user_id:
+                user = ticket.team_id._pick_assignee(ticket)
+                if user:
+                    ticket.user_id = user
+            if ticket.partner_id:
+                ticket.message_subscribe(partner_ids=ticket.partner_id.ids)
+            ticket._sla_sync()
+            ticket._on_stage_entered()
+        return tickets
+
+    def write(self, vals):
+        stage_changed = 'stage_id' in vals
+        before = {t.id: t.stage_id for t in self} if stage_changed else {}
+        if 'user_id' in vals and vals['user_id']:
+            vals = dict(vals, assign_date=fields.Datetime.now())
+        res = super().write(vals)
+        if stage_changed:
+            for ticket in self:
+                if before.get(ticket.id) != ticket.stage_id:
+                    ticket._on_stage_entered()
+        if {'priority', 'tag_ids', 'partner_id', 'team_id'} & set(vals):
+            self._sla_sync()
+        return res
+
+    # ------------------------------------------------------------------ SLA
+    def _sla_sync(self):
+        for ticket in self:
+            slas = ticket.team_id.sla_ids if ticket.team_id.use_sla else ticket.env['clickerp.helpdesk.sla']
+            matching = slas.filtered(lambda s: s._matches(ticket))
+            existing = ticket.sla_ids
+            # hapus yang tidak lagi cocok dan belum selesai/gagal
+            stale = existing.filtered(lambda l: l.sla_id not in matching and l.status == 'ongoing')
+            kept_slas = (existing - stale).sla_id
+            stale.unlink()
+            for sla in matching - kept_slas:
+                start = fields.Datetime.now()
+                reached = ticket.stage_id.sequence >= sla.stage_id.sequence and ticket.stage_id in ticket.team_id.stage_ids and ticket.closed
+                self.env['clickerp.helpdesk.ticket.sla'].create({
+                    'ticket_id': ticket.id, 'sla_id': sla.id, 'deadline': sla._deadline_from(start),
+                    'status': 'success' if reached else 'ongoing', 'reached_on': start if reached else False})
+
+    def _on_stage_entered(self):
+        self.ensure_one()
+        now = fields.Datetime.now()
+        stage = self.stage_id
+        if stage.fold and not self.close_date:
+            self.close_date = now
+        elif not stage.fold and self.close_date:
+            self.close_date = False
+        for line in self.sla_ids.filtered(lambda l: l.status == 'ongoing'):
+            if stage.sequence >= line.sla_id.stage_id.sequence:
+                line.write({'status': 'failed' if line.deadline and line.deadline < now else 'success', 'reached_on': now})
+        if stage.template_id and self.partner_email:
+            stage.template_id.send_mail(self.id, force_send=False)
+        if stage.rating_request and self.team_id.use_rating and self.partner_email:
+            self._send_rating_request()
+
+    # ------------------------------------------------------------------ respons pertama
+    def message_post(self, **kwargs):
+        message = super().message_post(**kwargs)
+        if kwargs.get('message_type', 'notification') == 'comment' and not self.env.user.share:
+            for rec in self.sudo().filtered(lambda t: not t.first_response_date):
+                rec.first_response_date = fields.Datetime.now()
+        return message
+
+    # ------------------------------------------------------------------ email masuk
+    @api.model
+    def message_new(self, msg_dict, custom_values=None):
+        values = dict(custom_values or {})
+        values.setdefault('name', msg_dict.get('subject') or self.env._('Tiket Tanpa Subjek'))
+        values.setdefault('description', msg_dict.get('body') or '')
+        if msg_dict.get('author_id'):
+            values.setdefault('partner_id', msg_dict['author_id'])
+        values.setdefault('partner_email', msg_dict.get('email_from') or False)
+        return super().message_new(msg_dict, custom_values=values)
+
+    # ------------------------------------------------------------------ rating
+    def _rating_url(self, score):
+        self.ensure_one()
+        base = self.env['ir.config_parameter'].sudo().get_str('web.base.url')
+        return '%s/helpdesk/rate/%s/%s' % (base, self.rating_token, score)
+
+    def _send_rating_request(self):
+        self.ensure_one()
+        links = ''.join('<a href="%s">%s</a> &nbsp; ' % (self._rating_url(score), label) for score, label in RATINGS)
+        self.env['mail.mail'].sudo().create({
+            'subject': self.env._('Bagaimana layanan kami? [%s]', self.code), 'email_to': self.partner_email, 'auto_delete': True,
+            'body_html': '<p>Tiket <b>%s</b> (%s) telah ditangani. Bagaimana pengalaman Anda?</p><p>%s</p>' % (
+                html_escape(self.code), html_escape(self.name), links),
+            'model': self._name, 'res_id': self.id})
+
+    def submit_rating(self, score, comment=''):
+        self.ensure_one()
+        if score not in dict(RATINGS):
+            raise UserError(self.env._('Nilai rating tidak valid.'))
+        if not self.team_id.use_rating:
+            raise UserError(self.env._('Rating tidak aktif untuk tim ini.'))
+        self.sudo().write({'rating_score': score, 'rating_comment': (comment or '')[:2000], 'rating_date': fields.Datetime.now()})
+        self.sudo().message_post(body=self.env._('Rating pelanggan: %(score)s. %(comment)s',
+                                                 score=dict(RATINGS)[score], comment=(comment or '')[:500]))
+        return True
+
+    # ------------------------------------------------------------------ aksi
+    def action_close(self):
+        for rec in self:
+            stage = rec.team_id._close_stage()
+            if not stage:
+                raise UserError(self.env._('Tim "%s" belum punya tahap penutup (terlipat).', rec.team_id.name))
+            rec.stage_id = stage
+        return True
+
+    def action_customer_close(self):
+        """Dipanggil dari portal: pelanggan menutup tiketnya sendiri bila diizinkan tim."""
+        self.ensure_one()
+        if not self.team_id.allow_customer_close:
+            raise AccessError(self.env._('Tim ini tidak mengizinkan pelanggan menutup tiket.'))
+        stage = self.team_id._close_stage()
+        if not stage:
+            raise UserError(self.env._('Tidak ada tahap penutup.'))
+        self.sudo().stage_id = stage
+        self.sudo().message_post(body=self.env._('Tiket ditutup oleh pelanggan.'))
+        return True
+
+    def action_convert_to_lead(self):
+        """Ubah menjadi peluang CRM (bila CRM terpasang); tiket diarsipkan dan tertaut di chatter."""
+        self.ensure_one()
+        if 'crm.lead' not in self.env:
+            raise UserError(self.env._('Aplikasi CRM belum terpasang.'))
+        lead = self.env['crm.lead'].create({
+            'name': self.name, 'partner_id': self.partner_id.id, 'email_from': self.partner_email,
+            'description': self.description})
+        lead.message_post(body=self.env._('Dibuat dari tiket helpdesk %s.', self.code))
+        self.message_post(body=self.env._('Diubah menjadi peluang: %s', lead.name))
+        self.active = False
+        return {'type': 'ir.actions.act_window', 'res_model': 'crm.lead', 'res_id': lead.id, 'view_mode': 'form'}
+
+    def action_open_merge(self):
+        wiz = self.env['clickerp.helpdesk.merge.wizard'].create({
+            'ticket_ids': [(6, 0, self.ids)], 'target_id': self[:1].id})
+        return {'type': 'ir.actions.act_window', 'res_model': wiz._name, 'res_id': wiz.id, 'view_mode': 'form', 'target': 'new'}
+
+    def _compute_access_url(self):
+        super()._compute_access_url()
+        for rec in self:
+            rec.access_url = '/my/tickets/%s' % rec.id
+
+    @api.model
+    def _cron_sla(self):
+        return self.env['clickerp.helpdesk.ticket.sla']._cron_fail_overdue()

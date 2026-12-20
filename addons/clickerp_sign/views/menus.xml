@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_sign_root" name="Sign" sequence="63" web_icon="clickerp_sign,static/description/icon.png"
+              action="action_request" groups="group_sign_user"/>
+    <menuitem id="menu_requests" name="Dokumen" parent="menu_sign_root" action="action_request" sequence="10"/>
+    <menuitem id="menu_templates" name="Templat" parent="menu_sign_root" action="action_template" sequence="20"/>
+    <menuitem id="menu_config" name="Konfigurasi" parent="menu_sign_root" sequence="90" groups="group_sign_manager"/>
+    <menuitem id="menu_roles" name="Peran" parent="menu_config" action="action_role" sequence="10"/>
+    <menuitem id="menu_tags" name="Label" parent="menu_config" action="action_tag" sequence="20"/>
+</odoo>

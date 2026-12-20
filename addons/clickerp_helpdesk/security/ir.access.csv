@@ -1,0 +1,17 @@
+id,name,model_id,group_id/id,operation,domain
+access_team_user,team.user,clickerp.helpdesk.team,group_helpdesk_user,r,"['|', ('visibility', '!=', 'invited'), ('member_ids', 'in', [user.id])]"
+access_team_manager,team.manager,clickerp.helpdesk.team,group_helpdesk_manager,crud,
+access_stage_user,stage.user,clickerp.helpdesk.stage,group_helpdesk_user,r,
+access_stage_manager,stage.manager,clickerp.helpdesk.stage,group_helpdesk_manager,crud,
+access_tag_user,tag.user,clickerp.helpdesk.tag,group_helpdesk_user,crud,
+access_type_user,type.user,clickerp.helpdesk.type,group_helpdesk_user,r,
+access_type_manager,type.manager,clickerp.helpdesk.type,group_helpdesk_manager,crud,
+access_exp_manager,expertise.manager,clickerp.helpdesk.expertise,group_helpdesk_manager,crud,
+access_exp_user,expertise.user,clickerp.helpdesk.expertise,group_helpdesk_user,r,
+access_sla_user,sla.user,clickerp.helpdesk.sla,group_helpdesk_user,r,
+access_sla_manager,sla.manager,clickerp.helpdesk.sla,group_helpdesk_manager,crud,
+access_ticket_user,ticket.user,clickerp.helpdesk.ticket,group_helpdesk_user,crud,"['|', ('team_id.visibility', '!=', 'invited'), ('team_id.member_ids', 'in', [user.id])]"
+access_ticket_portal,ticket.portal,clickerp.helpdesk.ticket,base.group_portal,r,"[('partner_id', 'child_of', user.partner_id.commercial_partner_id.id)]"
+access_ticket_company,ticket.company,clickerp.helpdesk.ticket,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_ticket_sla_user,ticketsla.user,clickerp.helpdesk.ticket.sla,group_helpdesk_user,crud,
+access_merge_user,merge.user,clickerp.helpdesk.merge.wizard,group_helpdesk_user,crud,

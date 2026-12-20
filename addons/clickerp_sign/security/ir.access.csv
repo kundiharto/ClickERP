@@ -1,0 +1,20 @@
+id,name,model_id,group_id/id,operation,domain
+access_tpl_read,sign.template.read,clickerp.sign.template,group_sign_user,r,"['|', ('group_ids', '=', False), ('group_ids', 'in', user.group_ids.ids)]"
+access_tpl_write,sign.template.write,clickerp.sign.template,group_sign_user,cud,"['|', ('owner_id', '=', user.id), ('create_uid', '=', user.id)]"
+access_tpl_manager,sign.template.manager,clickerp.sign.template,group_sign_manager,crud,
+access_item_user,sign.item.user,clickerp.sign.item,group_sign_user,crud,
+access_role_user,sign.role.user,clickerp.sign.role,group_sign_user,r,
+access_role_manager,sign.role.manager,clickerp.sign.role,group_sign_manager,crud,
+access_tag_user,sign.tag.user,clickerp.sign.tag,group_sign_user,r,
+access_tag_manager,sign.tag.manager,clickerp.sign.tag,group_sign_manager,crud,
+access_req_user,sign.request.user,clickerp.sign.request,group_sign_user,crud,"[('create_uid', '=', user.id)]"
+access_req_manager,sign.request.manager,clickerp.sign.request,group_sign_manager,crud,
+access_req_company,sign.request.company,clickerp.sign.request,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_signer_user,sign.signer.user,clickerp.sign.signer,group_sign_user,crud,"[('request_id.create_uid', '=', user.id)]"
+access_signer_manager,sign.signer.manager,clickerp.sign.signer,group_sign_manager,crud,
+access_value_user,sign.value.user,clickerp.sign.value,group_sign_user,r,"[('signer_id.request_id.create_uid', '=', user.id)]"
+access_value_manager,sign.value.manager,clickerp.sign.value,group_sign_manager,crud,
+access_log_user,sign.log.user,clickerp.sign.log,group_sign_user,r,"[('request_id.create_uid', '=', user.id)]"
+access_log_manager,sign.log.manager,clickerp.sign.log,group_sign_manager,r,
+access_wiz_user,sign.wizard.user,clickerp.sign.send.wizard,group_sign_user,crud,
+access_wizline_user,sign.wizard.line.user,clickerp.sign.send.wizard.line,group_sign_user,crud,

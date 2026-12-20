@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_fsm" model="ir.actions.report">
+        <field name="name">Laporan Kerja Lapangan</field>
+        <field name="model">project.task</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">clickerp_field_service.report_fsm_document</field>
+        <field name="binding_model_id" ref="project.model_project_task"/>
+        <field name="binding_type">report</field>
+    </record>
+    <template id="report_fsm_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Laporan Kerja Lapangan</h2>
+                        <p><b><t t-out="o.name"/></b></p>
+                        <table class="table table-sm">
+                            <tr><td>Pelanggan</td><td><t t-out="o.partner_id.name"/></td></tr>
+                            <tr><td>Alamat</td><td><t t-out="o.fsm_address"/></td></tr>
+                            <tr><td>Jadwal</td><td><t t-out="o.fsm_start"/> – <t t-out="o.fsm_end"/></td></tr>
+                            <tr><td>Jam terpakai</td><td><t t-out="'%.2f' % o.fsm_hours"/></td></tr>
+                        </table>
+                        <h4 t-if="o.fsm_material_ids">Material</h4>
+                        <table class="table table-sm" t-if="o.fsm_material_ids">
+                            <thead><tr><th>Produk</th><th>Kuantitas</th><th>Harga</th><th>Subtotal</th></tr></thead>
+                            <tbody><tr t-foreach="o.fsm_material_ids" t-as="m"><td t-out="m.product_id.display_name"/><td t-out="m.quantity"/><td t-out="m.price_unit"/><td t-out="m.subtotal"/></tr></tbody>
+                        </table>
+                        <h4 t-if="o.fsm_worksheet_id.line_ids">Lembar Kerja</h4>
+                        <table class="table table-sm" t-if="o.fsm_worksheet_id.line_ids">
+                            <tbody><tr t-foreach="o.fsm_worksheet_id.line_ids" t-as="l"><td t-out="l.name"/><td t-out="l.value"/></tr></tbody>
+                        </table>
+                        <div t-if="o.fsm_signature">
+                            <p>Ditandatangani oleh: <t t-out="o.fsm_signed_by"/> pada <t t-out="o.fsm_signed_on"/></p>
+                            <img t-att-src="image_data_uri(o.fsm_signature)" style="max-height:120px"/>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
