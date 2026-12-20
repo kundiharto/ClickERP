@@ -1,0 +1,9 @@
+id,name,model_id,group_id/id,operation,domain
+access_anomaly_analyst,anomaly.analyst,clickerp.anomaly,group_analyst,ru,
+access_anomaly_manager,anomaly.manager,clickerp.anomaly,group_agent_manager,crud,
+access_anomaly_mute_manager,anomaly.mute.manager,clickerp.anomaly.mute,group_agent_manager,crud,
+access_policy_manager,agent.policy.manager,clickerp.agent.policy,group_agent_manager,crud,
+access_policy_analyst,agent.policy.analyst,clickerp.agent.policy,group_analyst,r,
+access_company_clickerp_anomaly,clickerp.anomaly.company,clickerp.anomaly,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_company_clickerp_anomaly_mute,clickerp.anomaly.mute.company,clickerp.anomaly.mute,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_company_clickerp_agent_policy,clickerp.agent.policy.company,clickerp.agent.policy,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_groups_privilege_ai_native" model="res.groups.privilege">
+        <field name="name">Analitik &amp; Agen AI</field>
+        <field name="sequence">91</field>
+        <field name="category_id" ref="base.module_category_productivity"/>
+    </record>
+    <record id="group_analyst" model="res.groups">
+        <field name="name">Analis</field>
+        <field name="sequence">10</field>
+        <field name="privilege_id" ref="res_groups_privilege_ai_native"/>
+    </record>
+    <record id="group_agent_manager" model="res.groups">
+        <field name="name">Pengelola Agen</field>
+        <field name="sequence">20</field>
+        <field name="privilege_id" ref="res_groups_privilege_ai_native"/>
+        <field name="implied_ids" eval="[(4, ref('group_analyst'))]"/>
+        <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+    <!-- peran yang sudah ada otomatis menjadi analis -->
+    <record id="account.group_account_user" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('group_analyst'))]"/>
+    </record>
+    <record id="purchase.group_purchase_manager" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('group_analyst'))]"/>
+    </record>
+    <record id="sales_team.group_sale_manager" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('group_analyst'))]"/>
+    </record>
+</odoo>

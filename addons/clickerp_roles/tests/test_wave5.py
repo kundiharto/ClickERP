@@ -57,3 +57,13 @@ class TestPortalHome(HttpCase):
         self.assertEqual(page.status_code, 200)
         self.assertIn('/my/tickets', page.text)
         self.assertIn('/my/documents', page.text)
+
+
+@tagged('post_install', '-at_install', 'clickerp_roles')
+class TestAiNativeIntegration(TransactionCase):
+
+    def test_admin_role_gets_agent_manager_and_accountant_gets_analyst(self):
+        admin_role = self.env.ref('clickerp_roles.role_admin')
+        self.assertIn(self.env.ref('clickerp_ai_native.group_agent_manager'), admin_role.all_implied_ids)
+        self.assertIn(self.env.ref('clickerp_ai_native.group_analyst'), self.env.ref('clickerp_roles.role_accountant').all_implied_ids)
+        self.assertNotIn(self.env.ref('clickerp_ai_native.group_agent_manager'), self.env.ref('clickerp_roles.role_accountant').all_implied_ids)
