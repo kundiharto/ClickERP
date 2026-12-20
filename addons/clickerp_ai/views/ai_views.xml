@@ -67,13 +67,26 @@
                 </header>
                 <group string="AI ClickERP">
                     <field name="clickerp_ai_enabled"/>
-                    <field name="clickerp_ai_model"/>
-                    <field name="clickerp_ai_api_key" password="True"/>
+                    <field name="clickerp_ai_provider"/>
+                    <field name="clickerp_ai_model" placeholder="kosong = model bawaan penyedia"/>
+                    <field name="clickerp_ai_api_key" password="True" invisible="clickerp_ai_no_key"/>
+                    <field name="clickerp_ai_base_url" placeholder="kosong = URL resmi penyedia" required="clickerp_ai_needs_base_url"/>
+                    <field name="clickerp_ai_api_version" invisible="not clickerp_ai_is_azure"/>
+                    <field name="clickerp_ai_needs_base_url" invisible="1"/>
+                    <field name="clickerp_ai_is_azure" invisible="1"/>
+                    <field name="clickerp_ai_no_key" invisible="1"/>
+                </group>
+                <group>
+                    <button name="action_clickerp_ai_test" type="object" string="Uji Koneksi" class="btn-secondary"/>
+                </group>
+                <group string="Keterangan penyedia terpilih" col="1">
+                    <field name="clickerp_ai_hint" nolabel="1" readonly="1" style="white-space: pre-line;" colspan="1"/>
                 </group>
                 <div class="text-muted">
-                    Kunci API milik Anda sendiri (BYOK). Lebih aman: setel variabel lingkungan <code>ANTHROPIC_API_KEY</code> di server,
-                    yang diprioritaskan atas kolom ini. AI hanya bekerja dengan hak akses pengguna yang sedang login, dan setiap
-                    perubahan data membutuhkan persetujuan eksplisit.
+                    Kunci API milik Anda sendiri (BYOK) disimpan terpisah per penyedia. Lebih aman: setel variabel lingkungan kunci
+                    di server (mis. <code>ANTHROPIC_API_KEY</code>, <code>OPENAI_API_KEY</code>, <code>GEMINI_API_KEY</code>), yang
+                    diprioritaskan atas kolom ini. Data yang dikirim ke penyedia melewati penyamaran data pribadi dan dibatasi per jam.
+                    AI hanya bekerja dengan hak akses pengguna yang sedang login, dan setiap perubahan data membutuhkan persetujuan eksplisit.
                 </div>
             </form>
         </field>

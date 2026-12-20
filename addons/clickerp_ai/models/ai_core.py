@@ -1,11 +1,10 @@
 import json
-import os
 from datetime import timedelta
 
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 
-from .ai_provider import AiProviderError, AnthropicProvider
+from .ai_provider import AiProviderError, provider_from_config
 from .ai_tools import BLOCKED_MODELS, METHOD_WHITELIST, TOOL_SPECS, run_tool
 
 MAX_STEPS = 8
@@ -14,8 +13,8 @@ MAX_HISTORY = 30
 MAX_CALLS_PER_HOUR = 60
 
 NOT_CONFIGURED = (
-    'AI belum dikonfigurasi. Admin dapat mengisi kunci API di menu AI ▸ Pengaturan, '
-    'atau menyetel variabel lingkungan ANTHROPIC_API_KEY pada server.'
+    'AI belum dikonfigurasi. Admin dapat memilih penyedia AI (Claude, GPT, Gemini, Mistral, dll.) dan mengisi kunci API di menu AI ▸ Pengaturan, '
+    'atau menyetel variabel lingkungan kunci penyedia pada server.'
 )
 
 SYSTEM_PROMPT = """Kamu adalah asisten ClickERP: ERP yang menganalisis, merekomendasikan, dan membantu mengeksekusi.
@@ -91,13 +90,11 @@ class AiConversation(models.Model):
 
     # ---- inti agen
     def _get_provider(self):
-        icp = self.env['ir.config_parameter'].sudo()
-        if not icp.get_bool('clickerp_ai.enabled', True):
+        """Penyedia AI aktif (Anthropic, OpenAI, Gemini, dst. — lihat AI ▸ Pengaturan); None bila belum dikonfigurasi."""
+        try:
+            return provider_from_config(self.env['ir.config_parameter'].sudo())
+        except AiProviderError:
             return None
-        key = os.environ.get('ANTHROPIC_API_KEY') or icp.get_str('clickerp_ai.api_key')
-        if not key:
-            return None
-        return AnthropicProvider(key, icp.get_str('clickerp_ai.model') or 'claude-sonnet-5-5')
 
     def _add_message(self, role, content):
         return self.env['clickerp.ai.message'].sudo().create(
@@ -128,7 +125,7 @@ class AiConversation(models.Model):
                 log._record(self, 'llm_error', '', {}, str(exc))
                 self._add_message('assistant', [{'type': 'text', 'text': f'⚠️ {exc}'}])
                 return
-            log._record(self, 'llm_call', '', {}, resp.get('stop_reason') or '')
+            log._record(self, 'llm_call', '', {'provider': getattr(provider, 'code', 'uji'), 'model': getattr(provider, 'model', '')}, resp.get('stop_reason') or '')
             content = resp.get('content') or []
             self._add_message('assistant', content)
             uses = [b for b in content if b.get('type') == 'tool_use']
