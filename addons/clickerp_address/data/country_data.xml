@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Konfigurasi alamat per negara (zip_regex, label, format cetak). Negara lain memakai bawaan umum. -->
+    <record id="base.id" model="res.country">
+        <field name="zip_regex">^\d{5}$</field>
+        <field name="zip_required" eval="True"/>
+        <field name="has_districts" eval="True"/>
+        <field name="has_subdistricts" eval="True"/>
+        <field name="clickerp_address_format">{street_line}
+{street2}
+{area_line}
+{city}, {state} {zip}
+{country}</field>
+        <field name="label_state">Provinsi</field>
+        <field name="label_city">Kota/Kabupaten</field>
+        <field name="label_district">Kecamatan</field>
+        <field name="label_subdistrict">Kelurahan/Desa</field>
+        <field name="label_zip">Kode Pos</field>
+    </record>
+    <record id="base.sg" model="res.country">
+        <field name="zip_regex">^\d{6}$</field>
+        <field name="zip_required" eval="True"/>
+        <field name="has_districts" eval="False"/>
+        <field name="has_subdistricts" eval="False"/>
+        <field name="clickerp_address_format">{street}
+{street2}
+{country} {zip}</field>
+        <field name="label_state">Wilayah</field>
+        <field name="label_city">Kota</field>
+        <field name="label_district"></field>
+        <field name="label_subdistrict"></field>
+        <field name="label_zip">Kode Pos</field>
+    </record>
+    <record id="base.my" model="res.country">
+        <field name="zip_regex">^\d{5}$</field>
+        <field name="zip_required" eval="True"/>
+        <field name="has_districts" eval="False"/>
+        <field name="has_subdistricts" eval="False"/>
+        <field name="clickerp_address_format">{street}
+{street2}
+{zip} {city}
+{state}
+{country}</field>
+        <field name="label_state">Negeri</field>
+        <field name="label_city">Kota</field>
+        <field name="label_district"></field>
+        <field name="label_subdistrict"></field>
+        <field name="label_zip">Poskod</field>
+    </record>
+    <record id="base.us" model="res.country">
+        <field name="zip_regex">^\d{5}(-\d{4})?$</field>
+        <field name="zip_required" eval="True"/>
+        <field name="has_districts" eval="False"/>
+        <field name="has_subdistricts" eval="False"/>
+        <field name="clickerp_address_format">{street}
+{street2}
+{city}, {state_code} {zip}
+{country}</field>
+        <field name="label_state">Negara Bagian</field>
+        <field name="label_city">Kota</field>
+        <field name="label_district"></field>
+        <field name="label_subdistrict"></field>
+        <field name="label_zip">ZIP Code</field>
+    </record>
+    <record id="base.uk" model="res.country">
+        <field name="zip_regex">^[A-Za-z]{1,2}\d[A-Za-z\d]?\s*\d[A-Za-z]{2}$</field>
+        <field name="zip_required" eval="True"/>
+        <field name="has_districts" eval="False"/>
+        <field name="has_subdistricts" eval="False"/>
+        <field name="clickerp_address_format">{street}
+{street2}
+{city}
+{state}
+{zip}
+{country}</field>
+        <field name="label_state">County</field>
+        <field name="label_city">Kota</field>
+        <field name="label_district"></field>
+        <field name="label_subdistrict"></field>
+        <field name="label_zip">Postcode</field>
+    </record>
+    <record id="base.au" model="res.country">
+        <field name="zip_regex">^\d{4}$</field>
+        <field name="zip_required" eval="True"/>
+        <field name="has_districts" eval="False"/>
+        <field name="has_subdistricts" eval="False"/>
+        <field name="clickerp_address_format">{street}
+{street2}
+{city} {state_code} {zip}
+{country}</field>
+        <field name="label_state">Negara Bagian</field>
+        <field name="label_city">Kota/Suburb</field>
+        <field name="label_district"></field>
+        <field name="label_subdistrict"></field>
+        <field name="label_zip">Postcode</field>
+    </record>
+    <record id="base.jp" model="res.country">
+        <field name="zip_regex">^\d{3}-?\d{4}$</field>
+        <field name="zip_required" eval="True"/>
+        <field name="has_districts" eval="False"/>
+        <field name="has_subdistricts" eval="False"/>
+        <field name="clickerp_address_format">〒{zip}
+{state}{city}
+{street}
+{street2}
+{country}</field>
+        <field name="label_state">Prefektur</field>
+        <field name="label_city">Kota</field>
+        <field name="label_district"></field>
+        <field name="label_subdistrict"></field>
+        <field name="label_zip">Kode Pos</field>
+    </record>
+    <record id="base.cn" model="res.country">
+        <field name="zip_regex">^\d{6}$</field>
+        <field name="zip_required" eval="True"/>
+        <field name="has_districts" eval="False"/>
+        <field name="has_subdistricts" eval="False"/>
+        <field name="clickerp_address_format">{country}
+{state} {city}
+{street}
+{street2}
+{zip}</field>
+        <field name="label_state">Provinsi</field>
+        <field name="label_city">Kota</field>
+        <field name="label_district"></field>
+        <field name="label_subdistrict"></field>
+        <field name="label_zip">Kode Pos</field>
+    </record>
+    <record id="base.de" model="res.country">
+        <field name="zip_regex">^\d{5}$</field>
+        <field name="zip_required" eval="True"/>
+        <field name="has_districts" eval="False"/>
+        <field name="has_subdistricts" eval="False"/>
+        <field name="clickerp_address_format">{street}
+{street2}
+{zip} {city}
+{country}</field>
+        <field name="label_state">Negara Bagian</field>
+        <field name="label_city">Kota</field>
+        <field name="label_district"></field>
+        <field name="label_subdistrict"></field>
+        <field name="label_zip">PLZ</field>
+    </record>
+    <record id="base.nl" model="res.country">
+        <field name="zip_regex">^\d{4}\s?[A-Za-z]{2}$</field>
+        <field name="zip_required" eval="True"/>
+        <field name="has_districts" eval="False"/>
+        <field name="has_subdistricts" eval="False"/>
+        <field name="clickerp_address_format">{street}
+{street2}
+{zip} {city}
+{country}</field>
+        <field name="label_state">Provinsi</field>
+        <field name="label_city">Kota</field>
+        <field name="label_district"></field>
+        <field name="label_subdistrict"></field>
+        <field name="label_zip">Kode Pos</field>
+    </record>
+</odoo>

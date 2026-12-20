@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_address_root" name="Mesin Alamat" parent="base.menu_administration" sequence="6" groups="group_address_admin"/>
+    <menuitem id="menu_address_hygiene" name="Address Hygiene" parent="menu_address_root" action="action_hygiene" sequence="10"/>
+    <menuitem id="menu_address_all" name="Semua Alamat" parent="menu_address_root" action="action_partner_address" sequence="20"/>
+    <menuitem id="menu_address_state" name="Provinsi" parent="menu_address_root" action="action_state" sequence="30"/>
+    <menuitem id="menu_address_city" name="Kota/Kabupaten" parent="menu_address_root" action="action_city" sequence="40"/>
+    <menuitem id="menu_address_district" name="Kecamatan" parent="menu_address_root" action="action_district" sequence="50"/>
+    <menuitem id="menu_address_subdistrict" name="Kelurahan/Desa" parent="menu_address_root" action="action_subdistrict" sequence="60"/>
+    <menuitem id="menu_address_postal" name="Kode Pos" parent="menu_address_root" action="action_postal" sequence="70"/>
+    <menuitem id="menu_address_alias" name="Alias Wilayah" parent="menu_address_root" action="action_alias" sequence="80"/>
+    <menuitem id="menu_address_settings" name="Pengaturan Alamat" parent="menu_address_root" action="action_address_settings" sequence="90"/>
+</odoo>

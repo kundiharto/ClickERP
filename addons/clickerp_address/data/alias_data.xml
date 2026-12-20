@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Alias wilayah populer. "kanonik" dicocokkan sebagai kata utuh terhadap nama wilayah ternormalisasi. -->
+    <record id="alias_jkt" model="clickerp.address.alias"><field name="alias">jkt</field><field name="canonical">jakarta</field><field name="level">any</field><field name="country_id" ref="base.id"/></record>
+    <record id="alias_jaksel" model="clickerp.address.alias"><field name="alias">jaksel</field><field name="canonical">jakarta selatan</field><field name="level">city</field><field name="country_id" ref="base.id"/></record>
+    <record id="alias_jakpus" model="clickerp.address.alias"><field name="alias">jakpus</field><field name="canonical">jakarta pusat</field><field name="level">city</field><field name="country_id" ref="base.id"/></record>
+    <record id="alias_jakbar" model="clickerp.address.alias"><field name="alias">jakbar</field><field name="canonical">jakarta barat</field><field name="level">city</field><field name="country_id" ref="base.id"/></record>
+    <record id="alias_jakut" model="clickerp.address.alias"><field name="alias">jakut</field><field name="canonical">jakarta utara</field><field name="level">city</field><field name="country_id" ref="base.id"/></record>
+    <record id="alias_jaktim" model="clickerp.address.alias"><field name="alias">jaktim</field><field name="canonical">jakarta timur</field><field name="level">city</field><field name="country_id" ref="base.id"/></record>
+    <record id="alias_jogja" model="clickerp.address.alias"><field name="alias">jogja</field><field name="canonical">yogyakarta</field><field name="level">any</field><field name="country_id" ref="base.id"/></record>
+    <record id="alias_yogya" model="clickerp.address.alias"><field name="alias">yogya</field><field name="canonical">yogyakarta</field><field name="level">any</field><field name="country_id" ref="base.id"/></record>
+    <record id="alias_jogjakarta" model="clickerp.address.alias"><field name="alias">jogjakarta</field><field name="canonical">yogyakarta</field><field name="level">any</field><field name="country_id" ref="base.id"/></record>
+    <record id="alias_sby" model="clickerp.address.alias"><field name="alias">sby</field><field name="canonical">surabaya</field><field name="level">city</field><field name="country_id" ref="base.id"/></record>
+    <record id="alias_bdg" model="clickerp.address.alias"><field name="alias">bdg</field><field name="canonical">bandung</field><field name="level">city</field><field name="country_id" ref="base.id"/></record>
+    <record id="alias_smg" model="clickerp.address.alias"><field name="alias">smg</field><field name="canonical">semarang</field><field name="level">city</field><field name="country_id" ref="base.id"/></record>
+    <record id="alias_pwt" model="clickerp.address.alias"><field name="alias">pwt</field><field name="canonical">banyumas</field><field name="level">city</field><field name="country_id" ref="base.id"/></record>
+    <record id="alias_purwokerto" model="clickerp.address.alias"><field name="alias">purwokerto</field><field name="canonical">banyumas</field><field name="level">city</field><field name="country_id" ref="base.id"/></record>
+    <record id="alias_tangsel" model="clickerp.address.alias"><field name="alias">tangsel</field><field name="canonical">tangerang selatan</field><field name="level">city</field><field name="country_id" ref="base.id"/></record>
+    <record id="alias_bks" model="clickerp.address.alias"><field name="alias">bks</field><field name="canonical">bekasi</field><field name="level">city</field><field name="country_id" ref="base.id"/></record>
+    <record id="alias_dpk" model="clickerp.address.alias"><field name="alias">dpk</field><field name="canonical">depok</field><field name="level">city</field><field name="country_id" ref="base.id"/></record>
+    <record id="alias_mlg" model="clickerp.address.alias"><field name="alias">mlg</field><field name="canonical">malang</field><field name="level">city</field><field name="country_id" ref="base.id"/></record>
+    <record id="alias_mdn" model="clickerp.address.alias"><field name="alias">mdn</field><field name="canonical">medan</field><field name="level">city</field><field name="country_id" ref="base.id"/></record>
+    <record id="alias_plg" model="clickerp.address.alias"><field name="alias">plg</field><field name="canonical">palembang</field><field name="level">city</field><field name="country_id" ref="base.id"/></record>
+    <record id="alias_mks" model="clickerp.address.alias"><field name="alias">mks</field><field name="canonical">makassar</field><field name="level">city</field><field name="country_id" ref="base.id"/></record>
+    <record id="alias_ujung_pandang" model="clickerp.address.alias"><field name="alias">ujung pandang</field><field name="canonical">makassar</field><field name="level">city</field><field name="country_id" ref="base.id"/></record>
+    <record id="alias_batam" model="clickerp.address.alias"><field name="alias">batam</field><field name="canonical">batam</field><field name="level">city</field><field name="country_id" ref="base.id"/></record>
+    <record id="alias_denpasar" model="clickerp.address.alias"><field name="alias">denpasar</field><field name="canonical">denpasar</field><field name="level">city</field><field name="country_id" ref="base.id"/></record>
+</odoo>

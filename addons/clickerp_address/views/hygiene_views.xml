@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_hygiene" model="ir.actions.client">
+        <field name="name">Address Hygiene</field>
+        <field name="tag">clickerp_address.hygiene</field>
+    </record>
+    <record id="view_address_settings" model="ir.ui.view">
+        <field name="name">res.config.settings.clickerp.address</field>
+        <field name="model">res.config.settings</field>
+        <field name="arch" type="xml">
+            <form string="Pengaturan Mesin Alamat" js_class="base_settings">
+                <group string="Mesin Alamat">
+                    <field name="clickerp_address_trgm_threshold"/>
+                    <field name="clickerp_address_external_parser"/>
+                </group>
+                <div class="text-muted">Parser eksternal hanya aktif bila modul penyedia parser terpasang; bawaan semuanya lokal tanpa layanan luar.</div>
+            </form>
+        </field>
+    </record>
+    <record id="action_address_settings" model="ir.actions.act_window">
+        <field name="name">Pengaturan Alamat</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_address_settings"/>
+    </record>
+</odoo>

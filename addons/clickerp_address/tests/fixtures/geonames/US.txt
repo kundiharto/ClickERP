@@ -1,0 +1,2 @@
+US	90001	Los Angeles	California	CA	Los Angeles	037			33.97	-118.24	4
+US	10001	New York	New York	NY	New York	061			40.75	-73.99	4
