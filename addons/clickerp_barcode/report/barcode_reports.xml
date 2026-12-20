@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_barcode_product" model="ir.actions.report">
+        <field name="name">Label Barcode Produk</field>
+        <field name="model">product.product</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">clickerp_barcode.report_barcode_product</field>
+        <field name="print_report_name">'Label Barcode Produk - %s' % (object.display_name)</field>
+    </record>
+    <template id="report_barcode_product">
+        <t t-call="web.basic_layout">
+            <div class="page">
+                <t t-foreach="docs" t-as="o">
+                    <div style="display:inline-block; width:62mm; height:34mm; margin:2mm; padding:2mm; border:1px dashed #999; text-align:center; page-break-inside:avoid; overflow:hidden;">
+                        <div style="font-size:9pt; font-weight:bold; line-height:1.1; max-height:8mm; overflow:hidden;" t-out="o.display_name"/>
+                        <t t-if="o.barcode">
+                            <img t-att-src="'/report/barcode/?barcode_type=Code128&amp;value=%s&amp;width=600&amp;height=150&amp;humanreadable=0' % o.barcode"
+                                 style="width:56mm; height:14mm;"/>
+                            <div style="font-size:8pt; font-family:monospace;" t-out="o.barcode"/>
+                        </t>
+                        <t t-else=""><div style="color:#b00; font-size:8pt;">Belum ada barcode</div></t>
+                        <div style="font-size:7pt; color:#555;" t-out="o.default_code or ''"/>
+                    </div>
+                </t>
+            </div>
+        </t>
+    </template>
+    <record id="action_report_barcode_location" model="ir.actions.report">
+        <field name="name">Label Barcode Lokasi</field>
+        <field name="model">stock.location</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">clickerp_barcode.report_barcode_location</field>
+        <field name="print_report_name">'Label Barcode Lokasi - %s' % (object.display_name)</field>
+    </record>
+    <template id="report_barcode_location">
+        <t t-call="web.basic_layout">
+            <div class="page">
+                <t t-foreach="docs" t-as="o">
+                    <div style="display:inline-block; width:62mm; height:34mm; margin:2mm; padding:2mm; border:1px dashed #999; text-align:center; page-break-inside:avoid; overflow:hidden;">
+                        <div style="font-size:9pt; font-weight:bold; line-height:1.1; max-height:8mm; overflow:hidden;" t-out="o.complete_name"/>
+                        <t t-if="o.barcode">
+                            <img t-att-src="'/report/barcode/?barcode_type=Code128&amp;value=%s&amp;width=600&amp;height=150&amp;humanreadable=0' % o.barcode"
+                                 style="width:56mm; height:14mm;"/>
+                            <div style="font-size:8pt; font-family:monospace;" t-out="o.barcode"/>
+                        </t>
+                        <t t-else=""><div style="color:#b00; font-size:8pt;">Belum ada barcode</div></t>
+                        <div style="font-size:7pt; color:#555;" t-out="''"/>
+                    </div>
+                </t>
+            </div>
+        </t>
+    </template>
+    <record id="action_report_barcode_lot" model="ir.actions.report">
+        <field name="name">Label Barcode Lot/Serial</field>
+        <field name="model">stock.lot</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">clickerp_barcode.report_barcode_lot</field>
+        <field name="print_report_name">'Label Barcode Lot/Serial - %s' % (object.display_name)</field>
+    </record>
+    <template id="report_barcode_lot">
+        <t t-call="web.basic_layout">
+            <div class="page">
+                <t t-foreach="docs" t-as="o">
+                    <div style="display:inline-block; width:62mm; height:34mm; margin:2mm; padding:2mm; border:1px dashed #999; text-align:center; page-break-inside:avoid; overflow:hidden;">
+                        <div style="font-size:9pt; font-weight:bold; line-height:1.1; max-height:8mm; overflow:hidden;" t-out="o.product_id.display_name"/>
+                        <t t-if="o.name">
+                            <img t-att-src="'/report/barcode/?barcode_type=Code128&amp;value=%s&amp;width=600&amp;height=150&amp;humanreadable=0' % o.name"
+                                 style="width:56mm; height:14mm;"/>
+                            <div style="font-size:8pt; font-family:monospace;" t-out="o.name"/>
+                        </t>
+                        <t t-else=""><div style="color:#b00; font-size:8pt;">Belum ada barcode</div></t>
+                        <div style="font-size:7pt; color:#555;" t-out="o.name"/>
+                    </div>
+                </t>
+            </div>
+        </t>
+    </template>
+    <record id="action_report_barcode_picking" model="ir.actions.report">
+        <field name="name">Cetak Operasi (barcode)</field>
+        <field name="model">stock.picking</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">clickerp_barcode.report_barcode_picking</field>
+        <field name="print_report_name">'Cetak Operasi (barcode) - %s' % (object.display_name)</field>
+    </record>
+    <template id="report_barcode_picking">
+        <t t-call="web.basic_layout">
+            <div class="page">
+                <t t-foreach="docs" t-as="o">
+                    <div style="display:inline-block; width:62mm; height:34mm; margin:2mm; padding:2mm; border:1px dashed #999; text-align:center; page-break-inside:avoid; overflow:hidden;">
+                        <div style="font-size:9pt; font-weight:bold; line-height:1.1; max-height:8mm; overflow:hidden;" t-out="o.name"/>
+                        <t t-if="o.name">
+                            <img t-att-src="'/report/barcode/?barcode_type=Code128&amp;value=%s&amp;width=600&amp;height=150&amp;humanreadable=0' % o.name"
+                                 style="width:56mm; height:14mm;"/>
+                            <div style="font-size:8pt; font-family:monospace;" t-out="o.name"/>
+                        </t>
+                        <t t-else=""><div style="color:#b00; font-size:8pt;">Belum ada barcode</div></t>
+                        <div style="font-size:7pt; color:#555;" t-out="o.picking_type_id.display_name"/>
+                    </div>
+                </t>
+            </div>
+        </t>
+    </template>
+</odoo>

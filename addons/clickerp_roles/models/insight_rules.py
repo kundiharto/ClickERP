@@ -144,3 +144,17 @@ def tax_withholding_draft_old(env):
                    'Bukti potong perlu diterbitkan di Coretax/e-Bupot paling lambat batas lapor SPT Masa PPh (umumnya tanggal 20 bulan berikutnya).',
                    'warning', 'clickerp.tax.withholding', domain, len(rows), None,
                    'Tampilkan bukti potong PPh draf yang sudah lama, dikelompokkan per masa pajak dan penerima.')
+
+
+@rule('barcode_unknown_scans', ['clickerp.barcode.scan.log'])
+def barcode_unknown_scans(env):
+    """Banyak pindaian tak dikenal dalam 24 jam: biasanya barcode produk/lokasi belum diisi di master data."""
+    limit = fields.Datetime.now() - timedelta(hours=24)
+    domain = [('status', '=', 'unknown'), ('date', '>=', limit)]
+    count = env['clickerp.barcode.scan.log'].search_count(domain)
+    if count < 5:
+        return None
+    return _result(f'{count} pindaian barcode tidak dikenal dalam 24 jam',
+                   'Kemungkinan barcode produk, kemasan, atau lokasi belum terisi di data master. Lengkapi agar pemindaian tidak tersendat.',
+                   'warning', 'clickerp.barcode.scan.log', domain, count, None,
+                   'Analisis log pindaian barcode yang tidak dikenal dan sebutkan kode yang paling sering muncul beserta dugaan produk/lokasinya.')

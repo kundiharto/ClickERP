@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Aplikasi (client action Owl) -->
+    <record id="action_barcode_app" model="ir.actions.client">
+        <field name="name">Barcode</field>
+        <field name="tag">clickerp_barcode.main</field>
+    </record>
+
+    <!-- Log pindaian -->
+    <record id="view_barcode_scan_log_list" model="ir.ui.view">
+        <field name="name">clickerp.barcode.scan.log.list</field>
+        <field name="model">clickerp.barcode.scan.log</field>
+        <field name="arch" type="xml">
+            <list create="false" edit="false" default_order="id desc">
+                <field name="date"/>
+                <field name="user_id"/>
+                <field name="barcode"/>
+                <field name="kind"/>
+                <field name="status" decoration-danger="status in ('error','unknown')" decoration-warning="status == 'warning'" decoration-success="status == 'ok'" widget="badge"/>
+                <field name="res_model"/>
+                <field name="res_id"/>
+                <field name="message"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_barcode_scan_log_search" model="ir.ui.view">
+        <field name="name">clickerp.barcode.scan.log.search</field>
+        <field name="model">clickerp.barcode.scan.log</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="barcode"/>
+                <field name="user_id"/>
+                <filter name="bad" string="Gagal / tak dikenal" domain="[('status', 'in', ('error', 'unknown'))]"/>
+                <filter name="mine" string="Saya" domain="[('user_id', '=', uid)]"/>
+                <group>
+                    <filter name="by_user" string="Pengguna" context="{'group_by': 'user_id'}"/>
+                    <filter name="by_status" string="Status" context="{'group_by': 'status'}"/>
+                    <filter name="by_day" string="Hari" context="{'group_by': 'date:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_barcode_scan_log" model="ir.actions.act_window">
+        <field name="name">Log Pindaian</field>
+        <field name="res_model">clickerp.barcode.scan.log</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <!-- Pengaturan per perusahaan -->
+    <record id="view_company_barcode_settings" model="ir.ui.view">
+        <field name="name">res.company.clickerp.barcode.settings</field>
+        <field name="model">res.company</field>
+        <field name="arch" type="xml">
+            <form string="Pengaturan Barcode" create="false" delete="false">
+                <sheet>
+                    <h1><field name="name" readonly="1"/></h1>
+                    <group>
+                        <group string="Pemindaian">
+                            <field name="clickerp_barcode_gs1"/>
+                            <field name="clickerp_barcode_manual"/>
+                            <field name="clickerp_barcode_overscan"/>
+                        </group>
+                        <group string="Umpan balik">
+                            <field name="clickerp_barcode_sound"/>
+                        </group>
+                    </group>
+                    <p class="text-muted">GS1-128 mendukung AI 01, 02, 00, 10, 11, 13, 15, 17, 21, 30, 37, dan 310x–315x.
+                    Pemisah FNC1 (karakter GS) harus diteruskan oleh pemindai agar lot/serial panjang-variabel terurai benar.</p>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_barcode_settings" model="ir.actions.server">
+        <field name="name">Pengaturan Barcode</field>
+        <field name="model_id" ref="base.model_res_company"/>
+        <field name="state">code</field>
+        <field name="code">
+action = {
+    'type': 'ir.actions.act_window', 'name': 'Pengaturan Barcode', 'res_model': 'res.company',
+    'res_id': env.company.id, 'view_mode': 'form', 'views': [(env.ref('clickerp_barcode.view_company_barcode_settings').id, 'form')],
+    'target': 'current',
+}
+        </field>
+    </record>
+
+    <!-- Tipe operasi: tampil di aplikasi -->
+    <record id="view_picking_type_form_barcode" model="ir.ui.view">
+        <field name="name">stock.picking.type.form.clickerp.barcode</field>
+        <field name="model">stock.picking.type</field>
+        <field name="inherit_id" ref="stock.view_picking_type_form"/>
+        <field name="arch" type="xml">
+            <field name="sequence_code" position="after">
+                <field name="clickerp_barcode_show"/>
+            </field>
+        </field>
+    </record>
+</odoo>

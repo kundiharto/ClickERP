@@ -72,12 +72,12 @@ Cabang `20.0` ada di semua repositori OCA, **tetapi hanya sedikit modul yang sud
 | C4 | `clickerp_frontdesk` | Kiosk tamu & notifikasi tuan rumah | S–M | |
 
 ## D. Supply chain
-| # | Modul | Fitur | Ukuran |
-|---|---|---|---|
-| D1 ✅ | `clickerp_quality` | Titik kontrol, pemeriksaan, peringatan mutu | M |
-| D2 | `clickerp_barcode` | Antarmuka pemindaian operasi stok (kamera/pemindai) | L |
-| D3 ✅ | `clickerp_plm` | ECO, revisi BoM, persetujuan | M |
-| D4 ✅ | `clickerp_mrp_mps` ⚠ | Jadwal induk produksi, shop floor | L |
+| # | Modul | Fitur | Ukuran | Catatan |
+|---|---|---|---|---|
+| D1 ✅ | `clickerp_quality` | Titik kontrol, pemeriksaan, peringatan mutu | M | |
+| D2 ✅ | `clickerp_barcode` | Antarmuka pemindaian operasi stok (kamera/pemindai) | L | Dibangun; server teruji, **UI Owl belum diverifikasi di peramban**; lihat 'Status pembangunan: Barcode' dan `docs/barcode.md` |
+| D3 ✅ | `clickerp_plm` | ECO, revisi BoM, persetujuan | M | |
+| D4 ✅ | `clickerp_mrp_mps` ⚠ | Jadwal induk produksi, shop floor | L | |
 
 ## E. Penjualan & Pemasaran
 | # | Modul | Fitur | Ukuran | Catatan |
@@ -105,7 +105,7 @@ Timesheets, Project, CRM, Penjualan, POS (+restoran), eCommerce, eLearning, Foru
 | `clickerp_roles` | Paket peran, adopsi mixin lintas modul (persetujuan, tanda tangan, sentralisasi), aturan Insight modul baru, jembatan AI/Pemasaran/Knowledge, 55 tes (izin, isolasi, E2E, uji asap view) | ✅ gelombang 1–6 audit; lihat AUDIT_INTEGRASI.md |
 
 ## H. Yang belum dikerjakan (ringkasan 2026-12-20)
-A12 konsolidasi · C3 referral · C4 frontdesk · D2 barcode · E1 langganan · E2 sewa · E4 WhatsApp (ditunda pemilik) · E5 marketplace ⚠.
+A12 konsolidasi · C3 referral · C4 frontdesk · E2 sewa · E4 WhatsApp (ditunda pemilik) · E5 marketplace ⚠.
 Dan hasil **audit integrasi** (`docs/AUDIT_INTEGRASI.md`, 28 temuan): persetujuan terpecah, AI tanpa log di 4 modul, paket peran, aturan multi-perusahaan, sentralisasi/Sign/Insight yang parsial.
 
 ## Usulan urutan
@@ -288,3 +288,10 @@ Belum ada: impor .xlsx, sisip data langsung dari tombol di daftar mana pun (diga
 | `clickerp_planning` (B6) | Peran, templat shift, shift (karyawan/material/terbuka), alokasi %, bentrok dicegah, pengulangan (lewati bentrok), draf/terbit, terbitkan & kirim jadwal (email), tukar shift, pelepasan shift ("tidak bisa hadir"), ambil shift terbuka, rencana otomatis (peran, bebas, jam kerja, cuti bila ada, beban terendah), tampilan Jadwal per sumber daya (Owl) + kalender + pivot | 14 | Tampilan Jadwal (grid) belum diuji di browser dan **bukan Gantt** (Gantt Community tidak ada); jadwal dari pesanan penjualan; portal "Planning Saya" |
 | `clickerp_appointment` (B7) | Jenis janji temu (pengguna/resource, kapasitas, jadwal mingguan, interval slot, batas pesan, pertanyaan, konfirmasi otomatis/manual, pengingat, zona waktu), halaman publik (pilih tanggal → slot → pesan), event kalender, notifikasi email, pembatalan oleh tamu (batas waktu), peluang CRM bila terpasang, laporan | 15 | Pembayaran di muka, undangan pengguna, sinkron Google/Outlook, SMS, batasan negara |
 | `clickerp_field_service` (B8) | Proyek Layanan Lapangan, jadwal tugas, pekerja, alamat + tautan navigasi, timer, material, lembar kerja bertemplat, tanda tangan pelanggan, validasi (tanda tangan/lembar wajib), pesanan penjualan dari material + jam kerja, jadwal ke Planning, tiket Helpdesk → tugas, laporan kerja (HTML), rute hari ini | 9 | Peta/rute bermap (view peta Enterprise tidak ada), PDF laporan (memakai HTML), timesheet resmi |
+
+## Status pembangunan: Barcode (D2, `clickerp_barcode`)
+Ringkas; rincian dan checklist uji manual di `docs/barcode.md`.
+- **Selesai & teruji di server** (tes `clickerp_barcode`): resolusi semua jenis barcode, GS1-128 dasar, penerimaan/pengiriman/transfer internal penuh lewat layanan, backorder, lot/serial, paket, batch, konsumsi komponen MO, hitung stok + penyesuaian inventaris, izin, isolasi perusahaan, laporan label, rute JSON-RPC, bundel aset (SCSS & templat terbangun).
+- **Belum diverifikasi:** layar Owl 3 (home, operasi, hitung, cetak), pemindai keyboard-wedge, kamera `BarcodeDetector`, bunyi/getar — peramban tidak tersedia di container. Wajib uji manual sebelum dipakai di gudang.
+- **Batasan jujur:** GS1 hanya AI 00/01/02/10/11/13/15/17/21/30/37/310x–315x (tanpa AI harga/kontainer/lokasi 41x); pemisah FNC1 (GS) harus diteruskan pemindai, bila tidak lot/serial panjang-variabel yang diikuti AI lain bisa salah urai; tanpa mode offline/antrean saat jaringan putus; tanpa "scrap", tanpa kartu "wave" khusus (wave diperlakukan sebagai batch), tanpa cluster picking, tanpa RFID, tanpa penugasan tugas hitung per pengguna, tanpa barcode lookup database eksternal, tanpa opsi "Mandatory Scan" per tipe operasi (hanya opsi perusahaan "Izinkan masukan manual"), konsumsi MO tidak mencatat produk jadi per lot.
+

@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="clickerp_barcode.App">
+        <div class="cbc_root o_action" t-att-class="{'cbc_fb_ok': this.state.fb.status === 'ok', 'cbc_fb_warning': this.state.fb.status === 'warning', 'cbc_fb_error': this.state.fb.status === 'error' or this.state.fb.status === 'unknown'}">
+            <div t-if="this.state.loading" class="cbc_center"><i class="fa fa-spinner fa-spin fa-2x"/></div>
+
+            <!-- Banner umpan balik -->
+            <div t-if="this.state.fb.status" class="cbc_banner" t-att-class="'cbc_banner_' + this.state.fb.status">
+                <i class="fa" t-att-class="this.state.fb.status === 'ok' ? 'fa-check-circle' : (this.state.fb.status === 'warning' ? 'fa-exclamation-triangle' : 'fa-times-circle')"/>
+                <span t-out="this.state.fb.message"/>
+            </div>
+
+            <!-- ========== LAYAR UTAMA ========== -->
+            <t t-if="this.state.screen === 'home' and this.state.home">
+                <header class="cbc_top">
+                    <h2 class="cbc_title"><i class="fa fa-barcode"/> Barcode</h2>
+                    <span class="text-muted ms-2" t-out="this.state.cfg.company"/>
+                    <span class="flex-grow-1"/>
+                    <span t-if="this.state.cfg.gs1" class="badge text-bg-info me-2">GS1 aktif</span>
+                    <button class="btn btn-light" t-on-click="this.toggleCamera"><i class="fa fa-camera"/> Kamera</button>
+                </header>
+                <div t-if="this.state.cam.error" class="alert alert-warning m-3" t-out="this.state.cam.error"/>
+                <div t-if="this.state.cam.on" class="cbc_cam"><video t-ref="this.video" playsinline="" muted="" autoplay=""/></div>
+                <div class="cbc_hint">Pindai nomor operasi, MO, atau barcode tipe operasi untuk langsung membukanya.</div>
+                <div class="cbc_grid">
+                    <button t-foreach="this.state.home.types" t-as="card" t-key="card.id" class="cbc_card"
+                            t-on-click="() => this.openList('picking', card.id, card.name)">
+                        <div class="cbc_card_title" t-out="card.name"/>
+                        <div class="cbc_card_sub" t-out="card.warehouse"/>
+                        <div class="cbc_card_nums">
+                            <span class="cbc_num cbc_num_ready"><b t-out="card.ready"/> siap</span>
+                            <span class="cbc_num"><b t-out="card.waiting"/> menunggu</span>
+                        </div>
+                    </button>
+                    <button t-if="this.state.home.batches" class="cbc_card" t-on-click="() => this.openList('batch', false, 'Batch / Wave')">
+                        <div class="cbc_card_title">Batch / Wave</div>
+                        <div class="cbc_card_nums"><span class="cbc_num cbc_num_ready"><b t-out="this.state.home.batches"/> aktif</span></div>
+                    </button>
+                    <button class="cbc_card" t-on-click="() => this.openList('production', false, 'Konsumsi Komponen MO')">
+                        <div class="cbc_card_title">Produksi (konsumsi MO)</div>
+                        <div class="cbc_card_nums"><span class="cbc_num cbc_num_ready"><b t-out="this.state.home.productions"/> MO</span></div>
+                    </button>
+                    <button class="cbc_card cbc_card_count" t-on-click="this.openCount">
+                        <div class="cbc_card_title">Penyesuaian Inventaris</div>
+                        <div class="cbc_card_sub">Hitung stok dengan pemindaian</div>
+                        <div class="cbc_card_nums"><span class="cbc_num"><b t-out="this.state.home.count_pending"/> hitungan tertunda</span></div>
+                    </button>
+                    <button class="cbc_card cbc_card_print" t-on-click="this.openPrint">
+                        <div class="cbc_card_title">Cetak Label</div>
+                        <div class="cbc_card_sub">Produk, lokasi, lot/serial, operasi</div>
+                    </button>
+                </div>
+            </t>
+
+            <!-- ========== DAFTAR DOKUMEN ========== -->
+            <t t-if="this.state.screen === 'list'">
+                <header class="cbc_top">
+                    <button class="btn btn-light" t-on-click="this.goHome"><i class="fa fa-arrow-left"/></button>
+                    <h2 class="cbc_title ms-2" t-out="this.state.list.title"/>
+                    <span class="flex-grow-1"/>
+                    <input type="search" class="form-control cbc_search" placeholder="Cari nomor atau mitra…" t-att-value="this.state.list.search" t-on-input="this.onListSearch"/>
+                </header>
+                <div class="cbc_list">
+                    <div t-if="!this.state.list.items.length" class="cbc_empty">Tidak ada dokumen yang menunggu.</div>
+                    <button t-foreach="this.state.list.items" t-as="it" t-key="it.model + it.id" class="cbc_row" t-on-click="() => this.openDoc(it.model, it.id)">
+                        <b t-out="it.name"/>
+                        <span class="cbc_row_mid" t-out="it.partner"/>
+                        <span class="text-muted" t-out="it.origin"/>
+                        <span class="badge text-bg-secondary ms-auto" t-out="this.label(it.state)"/>
+                    </button>
+                </div>
+            </t>
+
+            <!-- ========== LAYAR OPERASI ========== -->
+            <t t-if="this.state.screen === 'op' and this.state.doc">
+                <header class="cbc_top">
+                    <button class="btn btn-light" t-on-click="this.backFromOp"><i class="fa fa-arrow-left"/></button>
+                    <div class="ms-2">
+                        <h2 class="cbc_title" t-out="this.state.doc.name"/>
+                        <div class="text-muted small">
+                            <span t-out="this.state.doc.partner"/>
+                            <span t-if="this.state.doc.origin"> · <t t-out="this.state.doc.origin"/></span>
+                        </div>
+                    </div>
+                    <span class="badge text-bg-secondary ms-3" t-out="this.label(this.state.doc.state)"/>
+                    <span class="flex-grow-1"/>
+                    <button t-if="this.state.doc.editable" class="btn btn-light me-1" t-on-click="this.openAdd"><i class="fa fa-plus"/> Produk</button>
+                    <button t-if="this.state.doc.editable and this.state.doc.model !== 'mrp.production'" class="btn btn-light me-1" t-on-click="this.putInPack"><i class="fa fa-archive"/> Paket</button>
+                    <button class="btn btn-light me-1" t-on-click="this.toggleCamera"><i class="fa fa-camera"/></button>
+                    <button t-if="this.state.doc.model === 'stock.picking'" class="btn btn-light me-1" t-on-click="this.printDoc"><i class="fa fa-print"/></button>
+                    <button t-if="this.state.doc.editable and this.state.doc.model !== 'mrp.production'" class="btn btn-outline-danger me-1" t-on-click="this.cancelDoc">Batal</button>
+                    <button t-if="this.state.doc.editable" class="btn btn-success btn-lg" t-att-disabled="this.state.busy" t-on-click="() => this.validate()">
+                        <i class="fa fa-check"/> <t t-out="this.state.doc.model === 'mrp.production' ? 'Selesaikan MO' : 'Validasi'"/>
+                    </button>
+                </header>
+                <div t-if="this.state.cam.error" class="alert alert-warning mx-3 mt-2" t-out="this.state.cam.error"/>
+                <div t-if="this.state.cam.on" class="cbc_cam"><video t-ref="this.video" playsinline="" muted="" autoplay=""/></div>
+                <div class="cbc_chips" t-if="this.ctxChips.length">
+                    <span t-foreach="this.ctxChips" t-as="chip" t-key="chip.key" class="cbc_chip">
+                        <t t-out="chip.text"/>
+                        <i class="fa fa-times ms-2" t-on-click="() => this.clearChip(chip.key)"/>
+                    </span>
+                </div>
+                <div t-if="this.state.doc.backorders.length" class="alert alert-info mx-3 mt-2">Backorder: <t t-out="this.state.doc.backorders.join(', ')"/></div>
+                <div class="cbc_moves">
+                    <div t-if="!this.state.doc.moves.length" class="cbc_empty">Belum ada barang. Pindai produk untuk menambahkan.</div>
+                    <div t-foreach="this.state.doc.moves" t-as="mv" t-key="mv.id" class="cbc_move" t-att-class="{'cbc_move_done': mv.demand and mv.done >= mv.demand, 'cbc_move_over': mv.demand and mv.done > mv.demand}">
+                        <div class="cbc_move_head">
+                            <div>
+                                <b t-out="mv.product.name"/>
+                                <div class="small text-muted">
+                                    <span t-if="mv.product.barcode" t-out="mv.product.barcode"/>
+                                    <span t-if="mv.picking"> · <t t-out="mv.picking"/></span>
+                                    <span t-if="mv.product.tracking !== 'none'" class="badge text-bg-info ms-1" t-out="mv.product.tracking === 'serial' ? 'serial' : 'lot'"/>
+                                </div>
+                            </div>
+                            <div class="cbc_qty"><b t-out="this.fmt(mv.done)"/> / <t t-out="this.fmt(mv.demand)"/> <small t-out="mv.uom"/></div>
+                        </div>
+                        <div class="progress cbc_progress"><div class="progress-bar" t-att-style="'width:' + this.pct(mv) + '%'"/></div>
+                        <div t-foreach="mv.lines" t-as="ln" t-key="ln.id" class="cbc_line" t-att-class="{'cbc_line_picked': ln.picked}" t-on-click="() => this.editLine(mv, ln)">
+                            <i class="fa" t-att-class="ln.picked ? 'fa-check-square-o text-success' : 'fa-square-o text-muted'"/>
+                            <span t-if="ln.lot" class="cbc_tag"><i class="fa fa-tag"/> <t t-out="ln.lot"/></span>
+                            <span class="cbc_loc" t-if="ln.location"><t t-out="ln.location.name"/> → <t t-out="ln.location_dest ? ln.location_dest.name : ''"/></span>
+                            <span t-if="ln.package or ln.result_package" class="cbc_tag"><i class="fa fa-archive"/> <t t-out="ln.package"/> <t t-if="ln.result_package">→ <t t-out="ln.result_package"/></t></span>
+                            <b class="ms-auto" t-out="this.fmt(ln.quantity)"/>
+                            <i class="fa fa-pencil text-muted ms-2"/>
+                        </div>
+                    </div>
+                </div>
+            </t>
+
+            <!-- ========== HITUNG STOK ========== -->
+            <t t-if="this.state.screen === 'count'">
+                <header class="cbc_top">
+                    <button class="btn btn-light" t-on-click="this.goHome"><i class="fa fa-arrow-left"/></button>
+                    <h2 class="cbc_title ms-2">Penyesuaian Inventaris</h2>
+                    <span class="flex-grow-1"/>
+                    <button class="btn btn-light me-1" t-on-click="this.toggleCamera"><i class="fa fa-camera"/></button>
+                    <button class="btn btn-light me-1" t-on-click="this.toggleExpected"><t t-out="this.state.count.showExpected ? 'Sembunyikan jumlah sistem' : 'Tampilkan jumlah sistem'"/></button>
+                    <button class="btn btn-outline-danger me-1" t-on-click="this.countDiscardAll">Buang</button>
+                    <button t-if="this.state.cfg.manager" class="btn btn-success btn-lg" t-on-click="this.countApply"><i class="fa fa-check"/> Terapkan</button>
+                </header>
+                <div t-if="this.state.cam.error" class="alert alert-warning mx-3 mt-2" t-out="this.state.cam.error"/>
+                <div t-if="this.state.cam.on" class="cbc_cam"><video t-ref="this.video" playsinline="" muted="" autoplay=""/></div>
+                <div class="cbc_hint">
+                    Pindai barcode <b>lokasi</b> lebih dulu, lalu pindai tiap barang (setiap pindai +1). Ketuk baris untuk mengubah jumlah.
+                    <t t-if="!this.state.cfg.manager"> Penerapan hitungan hanya oleh Administrator Barcode.</t>
+                </div>
+                <div class="cbc_chips" t-if="this.state.count.ctx.location_id"><span class="cbc_chip">Lokasi hitung aktif</span></div>
+                <div class="cbc_moves">
+                    <div t-if="!this.state.count.rows.length" class="cbc_empty">Belum ada hitungan.</div>
+                    <div t-foreach="this.state.count.rows" t-as="row" t-key="row.id" class="cbc_move" t-on-click="() => this.countSet(row)">
+                        <div class="cbc_move_head">
+                            <div>
+                                <b t-out="row.product.name"/>
+                                <div class="small text-muted">
+                                    <t t-out="row.location ? row.location.name : ''"/>
+                                    <span t-if="row.lot" class="cbc_tag ms-1"><i class="fa fa-tag"/> <t t-out="row.lot"/></span>
+                                </div>
+                            </div>
+                            <div class="cbc_qty">
+                                <b t-out="this.fmt(row.counted)"/>
+                                <t t-if="this.state.count.showExpected"> / <t t-out="this.fmt(row.expected)"/> <span t-att-class="row.diff &lt; 0 ? 'text-danger' : 'text-success'">(<t t-out="this.fmt(row.diff)"/>)</span></t>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+
+            <!-- ========== CETAK ========== -->
+            <t t-if="this.state.screen === 'print'">
+                <header class="cbc_top">
+                    <button class="btn btn-light" t-on-click="this.goHome"><i class="fa fa-arrow-left"/></button>
+                    <h2 class="cbc_title ms-2">Cetak Label Barcode</h2>
+                    <span class="flex-grow-1"/>
+                    <button class="btn btn-primary btn-lg" t-att-disabled="!this.printCount" t-on-click="this.doPrint"><i class="fa fa-print"/> Cetak (<t t-out="this.printCount"/>)</button>
+                </header>
+                <div class="cbc_tabs">
+                    <button t-foreach="this.printKinds" t-as="k" t-key="k.key" class="btn" t-att-class="this.state.print.kind === k.key ? 'btn-primary' : 'btn-light'" t-on-click="() => this.setPrintKind(k.key)" t-out="k.label"/>
+                    <input type="search" class="form-control cbc_search ms-3" placeholder="Cari…" t-att-value="this.state.print.q" t-on-input="this.onPrintSearch"/>
+                </div>
+                <div class="cbc_list">
+                    <div t-if="!this.state.print.results.length" class="cbc_empty">Tidak ada data.</div>
+                    <label t-foreach="this.state.print.results" t-as="r" t-key="r.id" class="cbc_row">
+                        <input type="checkbox" t-att-checked="!!this.state.print.sel[r.id]" t-on-change="() => this.togglePrint(r.id)"/>
+                        <b class="ms-2" t-out="r.name"/>
+                        <span class="text-muted ms-auto" t-out="r.barcode or 'tanpa barcode'"/>
+                    </label>
+                </div>
+            </t>
+
+            <!-- Masukan manual / petunjuk pemindai (satu footer untuk semua layar kecuali cetak) -->
+            <footer t-if="this.state.screen !== 'print' and this.state.cfg.manual" class="cbc_manual">
+                <i class="fa fa-keyboard-o"/>
+                <input type="text" class="form-control" autocomplete="off" placeholder="Pindai atau ketik kode lalu Enter…"
+                       t-att-value="this.state.manual" t-on-input="this.onManualInput" t-on-keydown="this.onManualKey"/>
+                <button class="btn btn-primary" t-on-click="this.submitManual">OK</button>
+            </footer>
+            <footer t-if="this.state.screen !== 'print' and !this.state.cfg.manual" class="cbc_manual"><i class="fa fa-barcode"/> Pindai kode dengan pemindai atau kamera.</footer>
+
+            <!-- ========== DIALOG ========== -->
+            <div t-if="this.state.lineDlg" class="cbc_dlg_bg" t-on-click="(ev) => this.bgClose(ev, 'lineDlg')">
+                <div class="cbc_dlg">
+                    <h4 t-out="this.state.lineDlg.move.product.name"/>
+                    <div class="cbc_stepper">
+                        <button class="btn btn-light btn-lg" t-on-click="() => this.bump(-1)">−1</button>
+                        <input type="number" step="any" class="form-control form-control-lg text-center" t-att-value="this.state.lineDlg.qty" t-on-input="this.setLineQty"/>
+                        <button class="btn btn-light btn-lg" t-on-click="() => this.bump(1)">+1</button>
+                    </div>
+                    <div t-if="this.state.lineDlg.move.product.tracking !== 'none' and !this.state.lineDlg.line.lot_id" class="mt-3">
+                        <label class="form-label">Nomor lot/serial</label>
+                        <input type="text" class="form-control" t-att-value="this.state.lineDlg.lot" t-on-input="this.setLineLot"/>
+                    </div>
+                    <div class="cbc_dlg_btns">
+                        <button class="btn btn-outline-danger me-auto" t-on-click="this.deleteLine">Hapus baris</button>
+                        <button class="btn btn-light" t-on-click="this.closeLineDlg">Tutup</button>
+                        <button class="btn btn-primary" t-on-click="this.saveLine">Simpan</button>
+                    </div>
+                </div>
+            </div>
+
+            <div t-if="this.state.backorder" class="cbc_dlg_bg">
+                <div class="cbc_dlg">
+                    <h4>Buat backorder?</h4>
+                    <p>Sebagian barang belum dipindai lengkap. Sisanya dapat dibuat menjadi backorder atau diabaikan.</p>
+                    <div class="cbc_dlg_btns">
+                        <button class="btn btn-light me-auto" t-on-click="this.closeBackorder">Kembali memindai</button>
+                        <button class="btn btn-outline-secondary" t-on-click="() => this.validate('no')">Tanpa backorder</button>
+                        <button class="btn btn-success" t-on-click="() => this.validate('create')">Buat backorder</button>
+                    </div>
+                </div>
+            </div>
+
+            <div t-if="this.state.addDlg" class="cbc_dlg_bg" t-on-click="(ev) => this.bgClose(ev, 'addDlg')">
+                <div class="cbc_dlg">
+                    <h4>Tambah produk</h4>
+                    <input type="search" class="form-control mb-2" placeholder="Cari nama, kode, atau barcode…" t-att-value="this.state.addDlg.q" t-on-input="this.onAddSearch"/>
+                    <div class="d-flex gap-2 mb-2">
+                        <input type="number" step="any" class="form-control" placeholder="Jumlah" t-att-value="this.state.addDlg.qty" t-on-input="this.setAddQty"/>
+                        <input type="text" class="form-control" placeholder="Lot/serial (bila perlu)" t-att-value="this.state.addDlg.lot" t-on-input="this.setAddLot"/>
+                    </div>
+                    <div class="cbc_list cbc_list_small">
+                        <button t-foreach="this.state.addDlg.results" t-as="p" t-key="p.id" class="cbc_row" t-on-click="() => this.addProduct(p)">
+                            <b t-out="p.name"/>
+                            <span class="text-muted ms-auto" t-out="p.barcode"/>
+                        </button>
+                    </div>
+                    <div class="cbc_dlg_btns"><button class="btn btn-light" t-on-click="this.closeAdd">Tutup</button></div>
+                </div>
+            </div>
+        </div>
+    </t>
+
+</templates>
