@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_dedupe" model="ir.ui.view">
+        <field name="name">res.partner.form.dedupe</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <widget name="partner_dedupe_radar" invisible="id"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Identitas &amp; Duplikat" name="dedupe">
+                    <group>
+                        <group string="Identitas lokal">
+                            <field name="nitku_code"/>
+                            <field name="clickerp_nik" groups="clickerp_partner_dedupe.group_partner_dedupe_manager"/>
+                            <field name="entity_type"/>
+                        </group>
+                        <group string="Lokasi Maps (ID tempat)">
+                            <field name="external_place_id"/>
+                            <field name="external_place_provider"/>
+                        </group>
+                    </group>
+                    <group string="Override duplikat">
+                        <field name="duplicate_override_reason"/>
+                        <field name="duplicate_override_note" invisible="not duplicate_override_reason"/>
+                        <field name="merged_into_id" invisible="not merged_into_id"/>
+                    </group>
+                    <field name="partner_alias_ids">
+                        <list editable="bottom">
+                            <field name="kind"/><field name="value"/><field name="value_normalized" optional="show"/><field name="source"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_lead_form_dedupe" model="ir.ui.view">
+        <field name="name">crm.lead.form.dedupe</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <widget name="partner_dedupe_radar" options="{'source': 'lead'}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

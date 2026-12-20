@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="clickerp_partner_dedupe.Radar">
+        <div class="o_dedupe_radar mb-3" t-if="!this.props.readonly">
+            <div t-if="this.state.draftNote" class="alert alert-warning py-2 mb-2">
+                <i class="fa fa-exclamation-triangle me-1"/><t t-out="this.state.draftNote"/>
+            </div>
+            <div t-if="this.hasMatches" class="card border-warning mb-2">
+                <div class="card-header py-1 d-flex align-items-center">
+                    <b><i class="fa fa-radar me-1"/>Duplicate Radar</b>
+                    <span class="ms-2 text-muted small">Kontak serupa sudah ada — periksa sebelum membuat baru.</span>
+                    <span t-if="this.state.busy" class="ms-auto fa fa-spinner fa-spin"/>
+                </div>
+                <div class="list-group list-group-flush">
+                    <div t-foreach="this.state.candidates" t-as="c" t-key="c.partner_id" class="list-group-item border-start border-4" t-att-class="this.levelClass(c)">
+                        <div class="d-flex align-items-center gap-2 flex-wrap">
+                            <b t-out="c.name"/>
+                            <span t-if="c.parent_name" class="text-muted small">di bawah <t t-out="c.parent_name"/></span>
+                            <span class="text-muted small">skor <t t-out="Math.round(c.score * 100)"/>%</span>
+                            <span t-foreach="c.reason_labels" t-as="lbl" t-key="lbl" class="badge" t-att-class="this.badgeClass(lbl)" t-out="lbl"/>
+                        </div>
+                        <div t-if="c.suggestion" class="small text-info mt-1">
+                            Saran: <t t-if="c.suggestion === 'branch'">buat sebagai cabang/lokasi di bawah kontak ini.</t>
+                            <t t-else="">buat sebagai PIC (kontak) di bawah perusahaan ini.</t>
+                        </div>
+                        <div class="mt-2 d-flex gap-2 flex-wrap">
+                            <button type="button" class="btn btn-sm btn-primary" t-on-click="() => this.useExisting(c)">Pakai data yang ada</button>
+                            <button t-if="this.isPartner" type="button" class="btn btn-sm btn-outline-primary" t-on-click="() => this.addAsChild(c)">Tambah sebagai Cabang/PIC di bawahnya</button>
+                            <button t-if="this.isPartner" type="button" class="btn btn-sm btn-outline-secondary" t-on-click="() => this.askOverride(c)">Tetap buat baru</button>
+                        </div>
+                        <div t-if="this.state.overrideFor === c.partner_id" class="mt-2 border rounded p-2 bg-light">
+                            <label class="form-label small mb-1">Alasan (wajib)</label>
+                            <select class="form-select form-select-sm mb-1" t-on-change="(ev) => this.state.reason = ev.target.value">
+                                <option value="">— pilih alasan —</option>
+                                <option t-foreach="this.reasons" t-as="r" t-key="r[0]" t-att-value="r[0]" t-att-selected="this.state.reason === r[0]" t-out="r[1]"/>
+                            </select>
+                            <input class="form-control form-control-sm mb-1" placeholder="Catatan (wajib bila 'Lainnya')" t-att-value="this.state.note"
+                                   t-on-input="(ev) => this.state.note = ev.target.value"/>
+                            <button type="button" class="btn btn-sm btn-warning" t-att-disabled="!this.state.reason" t-on-click="() => this.confirmOverride()">Simpan alasan</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div t-if="this.state.place.enabled" class="d-flex align-items-center gap-2">
+                <button type="button" class="btn btn-sm" t-att-class="this.state.loaded and !this.hasMatches ? 'btn-primary' : 'btn-outline-secondary'" t-on-click="() => this.openMaps()">
+                    <i class="fa fa-map-marker me-1"/>Cari di Maps
+                </button>
+                <span t-if="this.state.loaded and !this.hasMatches" class="text-muted small">Tidak ada kecocokan di data internal.</span>
+            </div>
+            <div t-if="this.state.mapsOpen" class="border rounded p-2 mt-2 bg-light">
+                <input class="form-control form-control-sm mb-2" placeholder="Ketik nama usaha (min. 3 huruf)…" t-att-value="this.state.mapsQuery" t-on-input="(ev) => this.onMapsInput(ev)"/>
+                <div t-if="this.state.mapsBusy" class="small text-muted"><i class="fa fa-spinner fa-spin"/> Mencari…</div>
+                <div t-if="this.state.mapsMsg" class="small text-warning" t-out="this.state.mapsMsg"/>
+                <div class="list-group">
+                    <button t-foreach="this.state.mapsResults" t-as="r" t-key="r.place_id" type="button" class="list-group-item list-group-item-action py-1" t-on-click="() => this.pickPlace(r)">
+                        <b t-out="r.primary_text"/> <span class="text-muted small" t-out="r.secondary_text"/>
+                    </button>
+                </div>
+                <div class="small text-muted mt-1">Hasil hanya menjadi draf; hanya ID tempat yang disimpan permanen.</div>
+            </div>
+        </div>
+    </t>
+</templates>

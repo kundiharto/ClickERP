@@ -12,6 +12,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 COPY odoo/requirements.txt /tmp/requirements.txt
 RUN pip install --no-cache-dir -r /tmp/requirements.txt && pip install --no-cache-dir psycopg2-binary || true
+# phonenumbers: validasi/normalisasi telepon E.164 untuk clickerp_partner_dedupe (opsional; tanpa ini dipakai fallback ID)
+RUN pip install --no-cache-dir phonenumbers
 
 COPY odoo /opt/odoo
 COPY addons /mnt/clickerp-addons

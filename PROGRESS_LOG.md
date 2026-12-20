@@ -1,0 +1,51 @@
+# PROGRESS_LOG — ClickERP
+
+(Dibuat bersama modul Mesin Alamat; riwayat sebelumnya ada di `git log` dan `docs/KESENJANGAN.md`.)
+
+## 2026-12-20 — Mesin Alamat (`clickerp_address`), branch `feat/address-engine`
+
+### Fase 0 — Audit repo
+- Tidak ada `CLAUDE.md`, `MASTER_ROADMAP.md`, `PROGRESS_LOG.md`, `PR_TERAKHIR.md` sebelumnya (dibuat sekarang); acuan: `docs/KONVENSI_INTEGRASI.md`, `docs/IZIN_DAN_PERAN.md`, `docs/KESENJANGAN.md`.
+- Core Odoo 20: `res.partner` punya `street/street2/zip/city/state_id/country_id/city_id`; `base_address_extended` terpasang (`res.city`, **0 baris**); `res.country.state` 2130 baris bawaan; `res.country` tanpa `zip_regex/has_districts`. PostgreSQL 16: **pg_trgm tersedia dan terpasang**, `unaccent` tersedia (tidak dipakai).
+- Odoo 20: `ir.rule` sudah digantikan `ir.access` (baris tanpa grup = pembatas global, dengan grup = izin berdomain) — hak akses ditulis di `security/ir.access.csv`.
+- Peta file: modul baru `addons/clickerp_address/` — `models/{region,partner_address,service,seeder,hosts,snapshot,settings}.py`, `lib/{text,parser}.py`, `cli/seed_addresses.py`, `controllers/main.py`, `data/{country,alias}_data.xml`, `views/*`, `static/src/{components,hygiene}`, `tests/`.
+
+### Fase 1 — Skema non-destruktif ✅
+Semua kolom/data lama dipertahankan. Model: kecamatan, kelurahan, kode pos (`dedupe_key`, `priority`), alias, alamat terpadu, snapshot (SO/PO/faktur/pengiriman), kolom bantu partner/lead/perusahaan/gudang, alamat pribadi karyawan (aturan akses HR). Backfill `legacy` idempoten (`post_init_hook`). Instal bersih di DB `clickerp`.
+
+### Fase 2 — Seeder ✅
+CLI `seed_addresses` (+ `--source-dir/--countries/--only/--dry-run/--download/--batch-size`), UPSERT idempoten, ringkasan inserted/updated/skipped/rejected. Dry-run via CLI diuji terhadap fixture.
+
+### Fase 3 — AddressService ✅
+Lookup bertingkat (exact→alias→prefix→contains→pg_trgm), reverse lookup, validasi, format, snapshot, duplikat lunak, parser Indonesia, hook parser eksternal (nonaktif), API Hygiene admin, controller `jsonrpc`.
+
+### Fase 4 — Komponen Owl ⚠️
+`AddressInput`, `AddressSnapshot`, halaman Address Hygiene ditulis dan dipasang di kontak, perusahaan, gudang, lead, alamat terpadu, dokumen. **Belum dieksekusi di browser** (hanya cek sintaks JS dengan `node --check` dan validasi view saat instal).
+
+### Fase 5 — Tes & dokumen ✅
+`/clickerp_address`: 27 tes lulus. Regresi `/clickerp_roles` + `/clickerp_subscriptions`: 118 tes lulus (0 gagal). Dokumen: `docs/address-engine.md`, `ATTRIBUTIONS.md`, `PR_TERAKHIR.md`.
+
+## 2026-12-20 — Anti-Duplicate Engine 4 Lapis + adapter Places (`clickerp_partner_dedupe`), branch `feat/partner-dedupe-places`
+
+### Fase 0 — Audit repo ✅
+- Branch dibuat dari `feat/address-engine` (HEAD = `7366eef`, E1 langganan). **`clickerp_address` belum di-commit/digabung** (folder untracked di working tree yang sama) → integrasi dibuat **opsional** (tanpa `depends`; dicek lewat `'clickerp.address.service' in env`) dan dicatat di `PR_TERAKHIR.md`.
+- Dokumen acuan: tidak ada `CLAUDE.md`/`MASTER_ROADMAP.md`; dipakai `docs/KONVENSI_INTEGRASI.md`, `docs/IZIN_DAN_PERAN.md`, `docs/address-engine.md`. Aturan: tiap model ber-`company_id` wajib baris `ir.access.csv` tanpa grup (aturan perusahaan); grup perlu `privilege_id`.
+- Stack: Odoo 20.0 Community (submodule `./odoo`, tidak diedit), Python 3.12.16, PostgreSQL 16 (**pg_trgm tersedia & terpasang** di DB `clickerp`). **Library `phonenumbers` TIDAK terpasang** di image → normalizer memakai fallback deterministik ID (otomatis memakai `phonenumbers` bila nanti dipasang; dicatat di PR_TERAKHIR). `requests` 2.31 tersedia.
+- Field identitas lokal di `res.partner` Odoo 20: hanya `vat`, `phone`, `email` (tidak ada `mobile`, `company_registry`; modul `l10n_id` **tidak** menambah field NPWP/NIK/NITKU/PKP di partner). Maka: NPWP bersumber dari `vat`; `NIK` dan `NITKU` ditambah sebagai field sumber baru (`clickerp_nik` terbatas RBAC, `nitku_code`). `mobile_e164` diturunkan dari `phone` bila berupa nomor seluler (+628…).
+- Wizard merge bawaan `base.partner.merge.automatic.wizard`: memindah FK (`_update_foreign_keys`, `_update_reference_fields`, `_merge_bank_accounts`) lewat SQL generik yang aman-unik, tetapi lalu **`unlink()` partner sumber** (hard-delete) dan maks 3 partner, butuh email sama. → `partner.safe.merge.wizard` MEMBUNGKUS tiga metode pemindah FK itu (bukan `_merge`), lalu **arsip** loser + `merged_into_id`, bukan hapus.
+- Model yang merujuk partner (dihitung di preview merge): `sale.order`, `purchase.order`, `account.move` (faktur), `account.payment`, `stock.picking`, `crm.lead`, `res.partner` (anak), `hr.employee` (`work_contact_id`), `mail.activity`, `mail.message` (chatter); model custom ClickERP ikut terpindah lewat penelusuran FK generik. Modul terpasang di DB dev: account, crm, hr, purchase, sale, stock, contacts, l10n_id, clickerp_address.
+- RBAC: grup baru `group_partner_dedupe_manager` (dimasukkan ke `base.group_system`). Multi-company: semua model baru ber-`company_id` + aturan perusahaan; pencarian kandidat dibatasi `company_id in (False, perusahaan)`. Chatter: `res.partner` mewarisi `mail.thread` → alasan override & ringkasan merge ditulis di chatter.
+
+### Peta file (modul baru `addons/clickerp_partner_dedupe/`)
+`services/normalizer.py` (murni Python) · `services/place_providers/{base,google,photon,session}.py` · `models/{res_partner,partner_alias,dedupe_service,duplicate_candidate,merge_wizard,merge_log,place_service,settings,crm_lead}.py` · `controllers/main.py` · `security/*` · `views/*` · `data/*` · `static/src/radar/*` (Owl) · `tests/*`. Dokumen: `docs/partner-dedupe-and-places.md`.
+
+### Fase 1 — Normalisasi + field bayangan ✅
+`services/normalizer.py` murni Python; field bayangan turunan-tersimpan di `res.partner` (nama/telepon/email/NPWP/NIK/alamat), `nitku_code`, `clickerp_nik` (RBAC), `external_place_*`, `partner_alias_ids`, `duplicate_override_*`, `merged_into_id`. `post_init_hook`: `CREATE EXTENSION IF NOT EXISTS pg_trgm` (fallback anggun) + indeks GIN `name_normalized`; backfill idempoten. **Temuan:** `is_company` Odoo 20 diturunkan dari NPWP → deteksi perusahaan berbasis badan hukum (`normalize_name_auto`); bug ini ketahuan lewat tes dan diperbaiki.
+### Fase 2 — Service dedupe ✅
+`partner.dedupe.service`: HARD BLOCK (NPWP/NIK/ID tempat, tanpa UNIQUE pada email/telepon/nama), `find_candidates`, `evaluate_incoming_partner`, override `warn|require_reason` (+chatter), petunjuk hierarki, fallback difflib tanpa pg_trgm.
+### Fase 3 — Radar, kandidat, Safe Merge ✅ (UI Owl ⚠️ belum dijalankan di browser)
+`partner.duplicate.candidate` (+cron berbatch berkursor), menu Kebersihan Duplikat, `partner.safe.merge.wizard` (savepoint, FK bawaan Odoo tanpa unlink, alias, jejak/snapshot, arsip), guard unlink, grup `group_partner_dedupe_manager`.
+### Fase 4 — Adapter Places ✅ (default `none`)
+`GooglePlacesProvider` (Places API New, diverifikasi dokumentasi resmi), `OsmPhotonProvider`, `SessionTokenStore`, `partner.place.service` (rate limit, degradasi anggun, draf saja), pengaturan BYOK.
+### Fase 5 — Tes & dokumen ✅
+`/clickerp_partner_dedupe`: 31 tes lulus (normalizer, adapter dengan HTTP mock, integrasi). Dokumen: `docs/partner-dedupe-and-places.md`.
