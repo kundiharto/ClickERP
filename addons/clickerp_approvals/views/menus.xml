@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_approval_root" name="Persetujuan" sequence="66"
+              web_icon="clickerp_approvals,static/description/icon.png" action="action_category_dashboard"
+              groups="base.group_user"/>
+    <menuitem id="menu_my" name="Persetujuan Saya" parent="menu_approval_root" sequence="10"/>
+    <menuitem id="menu_my_requests" name="Permintaan Saya" parent="menu_my" action="action_request_mine" sequence="10"/>
+    <menuitem id="menu_manager" name="Manajer" parent="menu_approval_root" sequence="20"/>
+    <menuitem id="menu_review" name="Persetujuan untuk Ditinjau" parent="menu_manager" action="action_request_review" sequence="10"/>
+    <menuitem id="menu_all" name="Semua Persetujuan" parent="menu_manager" action="action_request_all" sequence="20"
+              groups="group_approval_user"/>
+    <menuitem id="menu_report_root" name="Pelaporan" parent="menu_approval_root" sequence="30" groups="group_approval_user"/>
+    <menuitem id="menu_report" name="Analisis" parent="menu_report_root" action="action_request_report" sequence="10"/>
+    <menuitem id="menu_config" name="Konfigurasi" parent="menu_approval_root" sequence="90" groups="group_approval_manager"/>
+    <menuitem id="menu_category" name="Kategori Persetujuan" parent="menu_config" action="action_category" sequence="10"/>
+</odoo>

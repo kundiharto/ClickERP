@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="mail_activity_data_approval" model="mail.activity.type">
+        <field name="name">Persetujuan</field>
+        <field name="icon">fa-check-square-o</field>
+        <field name="res_model">clickerp.approval.request</field>
+        <field name="delay_count">0</field>
+    </record>
+    <record id="category_general" model="clickerp.approval.category">
+        <field name="name">Persetujuan Umum</field>
+        <field name="description">Permintaan yang tidak masuk kategori lain.</field>
+        <field name="sequence">10</field>
+        <field name="has_date">optional</field><field name="has_period">optional</field>
+        <field name="has_item">optional</field><field name="has_amount">optional</field>
+        <field name="has_reference">optional</field><field name="has_partner">optional</field>
+        <field name="has_location">optional</field>
+        <field name="has_document">required</field>
+    </record>
+    <record id="category_trip" model="clickerp.approval.category">
+        <field name="name">Perjalanan Dinas</field>
+        <field name="description">Perjalanan terkait pekerjaan.</field>
+        <field name="sequence">20</field>
+        <field name="has_period">required</field><field name="has_location">required</field>
+        <field name="manager_approval" eval="True"/>
+    </record>
+    <record id="category_borrow" model="clickerp.approval.category">
+        <field name="name">Pinjam Barang</field>
+        <field name="description">Peminjaman barang fisik milik perusahaan.</field>
+        <field name="sequence">30</field>
+        <field name="has_item">required</field><field name="has_period">required</field>
+    </record>
+    <record id="category_contract" model="clickerp.approval.category">
+        <field name="name">Persetujuan Kontrak</field>
+        <field name="description">Kontrak dengan pihak luar (bukan kontrak karyawan).</field>
+        <field name="sequence">40</field>
+        <field name="has_partner">required</field><field name="has_amount">required</field>
+        <field name="has_reference">optional</field><field name="has_document">required</field>
+    </record>
+    <record id="category_payment" model="clickerp.approval.category">
+        <field name="name">Pengajuan Pembayaran</field>
+        <field name="description">Persetujuan awal biaya yang dibayar perusahaan (bukan penggantian biaya karyawan).</field>
+        <field name="sequence">50</field>
+        <field name="has_date">required</field><field name="has_partner">required</field>
+        <field name="has_amount">required</field>
+    </record>
+    <record id="category_car" model="clickerp.approval.category">
+        <field name="name">Sewa Mobil</field>
+        <field name="description">Permintaan sewa kendaraan.</field>
+        <field name="sequence">60</field>
+        <field name="has_period">required</field>
+        <field name="manager_approval" eval="True"/>
+    </record>
+    <record id="category_referral" model="clickerp.approval.category">
+        <field name="name">Hadiah Rujukan Pekerjaan</field>
+        <field name="description">Penghargaan atas rujukan kandidat.</field>
+        <field name="sequence">70</field>
+        <field name="has_partner">required</field><field name="has_amount">required</field>
+    </record>
+    <record id="category_procurement" model="clickerp.approval.category">
+        <field name="name">Pengadaan</field>
+        <field name="description">Permintaan pengadaan barang.</field>
+        <field name="sequence">80</field>
+        <field name="has_quantity">required</field><field name="has_amount">required</field>
+    </record>
+    <record id="category_rfq" model="clickerp.approval.category">
+        <field name="name">Buat RFQ</field>
+        <field name="description">Setelah disetujui, otomatis membuat RFQ ke pemasok.</field>
+        <field name="sequence">90</field>
+        <field name="has_item">required</field><field name="has_partner">required</field>
+        <field name="create_rfq" eval="True"/>
+    </record>
+</odoo>

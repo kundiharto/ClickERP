@@ -53,7 +53,7 @@ Cabang `20.0` ada di semua repositori OCA, **tetapi hanya sedikit modul yang sud
 ## B. Produktivitas & Layanan (nilai tinggi, lintas fungsi)
 | # | Modul | Fitur | Ukuran | Catatan |
 |---|---|---|---|---|
-| B1 | `clickerp_approvals` | Permintaan persetujuan umum (kategori, approver wajib/minimum, lampiran, paksa/tarik) | M | Selaras infrastruktur persetujuan AI kita |
+| B1 ✅ | `clickerp_approvals` | Permintaan persetujuan umum (kategori, approver wajib/minimum, lampiran, paksa/tarik) | M | Selaras infrastruktur persetujuan AI kita |
 | B2 | `clickerp_documents` | Gudang dokumen: folder, berbagi, versi, tag, alias email, pisah/gabung PDF, sortir AI | L | Fondasi untuk Sign, Knowledge, digitalisasi faktur |
 | B3 | `clickerp_sign` | Tanda tangan elektronik: templat, amplop, bidang auto-isi | L | Klaim keabsahan hukum ID perlu telaah (PSrE) ⚠ |
 | B4 | `clickerp_knowledge` | Artikel bersarang, template, hak akses, berbagi web | M | |
@@ -203,3 +203,23 @@ penawaran, Produk Dibeli = pesanan dikonfirmasi; dengan filter daftar/produk), a
 
 Belum dibangun: aktivitas **Kirim WhatsApp** (ditunda; menunggu konsep integrasi WhatsApp–ClickERP dari pemilik), peristiwa **Halaman Dikunjungi** dan **Formulir Dikirim**
 (butuh modul Website, belum terpasang), peristiwa untuk target Prospek (CRM), seret-lepas node pada diagram. Tampilan belum dicek di browser.
+
+## Status pembangunan: Persetujuan (gelombang B1)
+
+**Sumber:** halaman `documentation/20.0/applications/hr/approvals.html` (jalur `productivity/approvals` memberi 404). Isinya terbaca sebagai
+**ringkasan model, bukan kutipan**; label tombol dan nilai Wajib/Opsional/Tidak ada diikuti sebaik mungkin dan belum dicocokkan di instans Odoo.
+
+`clickerp_approvals` (depends hr, product, purchase, mail; **13 tes lulus**, view terbaca):
+- Kategori persetujuan: field Tanggal/Periode/Barang/Jumlah/Nominal/Referensi/Kontak/Lokasi (Wajib/Opsional/Tidak ada), Dokumen (Wajib/Opsional),
+  urutan otomatis + kode awalan, Manajer Karyawan (approver wajib otomatis), daftar approver default (+Wajib), Persetujuan Minimum (+peringatan), Buat RFQ.
+  Sembilan kategori bawaan (Umum, Perjalanan Dinas, Pinjam Barang, Kontrak, Pembayaran, Sewa Mobil, Hadiah Rujukan, Pengadaan, Buat RFQ).
+- Permintaan: Ajukan, Setujui, Tolak, Tarik Keputusan, Batalkan, Kembali ke Draf, Setujui Paksa (petugas); approver bertindak dalam urutan bebas;
+  disetujui bila semua approver wajib setuju dan jumlah mencapai minimum; satu penolakan = Ditolak; aktivitas untuk approver; chatter; dokumen.
+- Saat disetujui + kategori "Buat RFQ": RFQ dibuat dari baris produk untuk kontak (pemasok).
+- Hak akses: pemilik/approver hanya melihat permintaannya; petugas melihat semua; approver non-pemilik tidak bisa mengubah isi permintaan.
+- Menu: Persetujuan Saya, Manajer (Perlu Ditinjau, Semua), Pelaporan ▸ Analisis (pivot/grafik), Konfigurasi ▸ Kategori. Dasbor kanban kategori.
+
+- Properti kustom per kategori (Edit Properti). Aktivitas "Persetujuan" di chatter: menandainya selesai = menyetujui (Tolak tetap lewat formulir; tombol Setujui/Tolak khusus di chatter butuh JS, belum dibuat). Label disamakan dengan dokumentasi (Kirim, Terkirim, Untuk Disetujui, Kembali ke Draft).
+
+Belum dibangun: integrasi Pengeluaran/Pembelian (blokir konfirmasi PO tanpa persetujuan),
+aturan persetujuan Studio. Tampilan belum dicek di browser.

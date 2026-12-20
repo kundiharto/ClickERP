@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_category_form" model="ir.ui.view">
+        <field name="name">clickerp.approval.category.form</field>
+        <field name="model">clickerp.approval.category</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <field name="image" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="mis. Perjalanan Dinas"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="description"/>
+                            <field name="create_rfq"/>
+                            <field name="automated_sequence"/>
+                            <field name="sequence_code" invisible="not automated_sequence" required="automated_sequence"/>
+                        </group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Opsi" name="options">
+                            <group string="Konfigurasi">
+                                <group>
+                                    <field name="has_date" widget="radio" options="{'horizontal': true}"/>
+                                    <field name="has_period" widget="radio" options="{'horizontal': true}"/>
+                                    <field name="has_item" widget="radio" options="{'horizontal': true}"/>
+                                    <field name="has_quantity" widget="radio" options="{'horizontal': true}"/>
+                                </group>
+                                <group>
+                                    <field name="has_amount" widget="radio" options="{'horizontal': true}"/>
+                                    <field name="has_reference" widget="radio" options="{'horizontal': true}"/>
+                                    <field name="has_partner" widget="radio" options="{'horizontal': true}"/>
+                                    <field name="has_location" widget="radio" options="{'horizontal': true}"/>
+                                    <field name="has_document" widget="radio" options="{'horizontal': true}"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Properti" name="properties">
+                            <div class="text-muted mb-2">Field kustom tambahan untuk semua permintaan di kategori ini.</div>
+                            <field name="request_properties_definition" widget="properties_definition"/>
+                        </page>
+                        <page string="Approver" name="approvers">
+                            <group>
+                                <field name="manager_approval"/>
+                                <label for="approval_minimum"/>
+                                <div>
+                                    <field name="approval_minimum" class="oe_inline"/>
+                                    <field name="invalid_minimum" invisible="1"/>
+                                    <span class="text-warning ms-2" invisible="not invalid_minimum">
+                                        Minimum melebihi jumlah approver default.</span>
+                                </div>
+                            </group>
+                            <field name="approver_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="user_id"/>
+                                    <field name="required"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_category_list" model="ir.ui.view">
+        <field name="name">clickerp.approval.category.list</field>
+        <field name="model">clickerp.approval.category</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="description"/>
+                <field name="approval_minimum"/>
+                <field name="create_rfq" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_category_kanban" model="ir.ui.view">
+        <field name="name">clickerp.approval.category.kanban</field>
+        <field name="model">clickerp.approval.category</field>
+        <field name="arch" type="xml">
+            <kanban create="0" class="o_kanban_mobile" sample="1">
+                <field name="name"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex flex-column gap-2">
+                            <div class="fw-bold fs-4"><field name="name"/></div>
+                            <div class="text-muted"><field name="description"/></div>
+                            <div class="d-flex flex-wrap gap-2 mt-2">
+                                <button type="object" name="action_new_request" class="btn btn-primary btn-sm">Permintaan Baru</button>
+                                <button type="object" name="action_open_to_review" class="btn btn-secondary btn-sm"
+                                        groups="clickerp_approvals.group_approval_user">
+                                    <field name="to_review_count"/> Perlu Ditinjau
+                                </button>
+                                <button type="object" name="action_open_requests" class="btn btn-link btn-sm"
+                                        invisible="my_pending_count == 0">
+                                    <field name="my_pending_count"/> Menunggu
+                                </button>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="action_category_dashboard" model="ir.actions.act_window">
+        <field name="name">Persetujuan</field>
+        <field name="res_model">clickerp.approval.category</field>
+        <field name="view_mode">kanban</field>
+    </record>
+
+    <record id="action_category" model="ir.actions.act_window">
+        <field name="name">Kategori Persetujuan</field>
+        <field name="res_model">clickerp.approval.category</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

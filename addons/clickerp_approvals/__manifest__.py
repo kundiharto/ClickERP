@@ -1,0 +1,20 @@
+{
+    'name': 'ClickERP — Persetujuan (Approvals)',
+    'summary': 'Permintaan persetujuan umum: kategori, approver wajib/minimum, lampiran, paksa setujui, buat RFQ',
+    'description': 'Setara aplikasi Approvals Odoo 20 (Enterprise), dibangun dari nol di atas hr, product, purchase, dan mail Community.',
+    'version': '20.0.0.1.0',
+    'category': 'Human Resources/Approvals',
+    'author': 'ClickERP',
+    'license': 'LGPL-3',
+    'depends': ['hr', 'product', 'purchase', 'mail'],
+    'data': [
+        'security/approval_security.xml',
+        'security/ir.access.csv',
+        'data/approval_data.xml',
+        'views/category_views.xml',
+        'views/request_views.xml',
+        'views/menus.xml',
+    ],
+    'installable': True,
+    'application': True,
+}

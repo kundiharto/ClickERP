@@ -1,0 +1,357 @@
+from odoo import api, fields, models
+from odoo.exceptions import AccessError, UserError
+
+STATES = [('new', 'Baru'), ('pending', 'Terkirim'), ('approved', 'Disetujui'),
+          ('refused', 'Ditolak'), ('cancel', 'Dibatalkan')]
+APPROVER_STATUS = [('new', 'Baru'), ('pending', 'Untuk Disetujui'), ('approved', 'Disetujui'),
+                   ('refused', 'Ditolak'), ('cancel', 'Dibatalkan')]
+TODO = 'clickerp_approvals.mail_activity_data_approval'
+# field bisnis yang tidak boleh diubah oleh approver non-pemilik
+BUSINESS_FIELDS = {'name', 'category_id', 'request_owner_id', 'partner_id', 'date', 'date_start', 'date_end',
+                   'quantity', 'amount', 'reference', 'location', 'reason', 'product_line_ids', 'approver_ids'}
+
+
+class ApprovalRequest(models.Model):
+    _name = 'clickerp.approval.request'
+    _description = 'Permintaan Persetujuan'
+    _inherit = ['mail.thread', 'mail.activity.mixin']
+    _order = 'id desc'
+
+    name = fields.Char('Subjek Persetujuan', tracking=True)
+    category_id = fields.Many2one('clickerp.approval.category', 'Kategori', required=True, tracking=True)
+    company_id = fields.Many2one('res.company', 'Perusahaan', default=lambda s: s.env.company, required=True)
+    request_owner_id = fields.Many2one('res.users', 'Pemilik Permintaan', required=True,
+                                       default=lambda s: s.env.user, tracking=True,
+                                       domain=[('share', '=', False)])
+    state = fields.Selection(STATES, 'Status', default='new', tracking=True, copy=False, index=True)
+    reason = fields.Html('Deskripsi')
+
+    # field dinamis menurut kategori
+    partner_id = fields.Many2one('res.partner', 'Kontak')
+    date = fields.Datetime('Tanggal')
+    date_start = fields.Datetime('Tanggal Mulai')
+    date_end = fields.Datetime('Tanggal Selesai')
+    quantity = fields.Float('Jumlah')
+    amount = fields.Float('Nominal')
+    reference = fields.Char('Referensi')
+    location = fields.Char('Lokasi')
+    product_line_ids = fields.One2many('clickerp.approval.product.line', 'request_id', 'Produk')
+    request_properties = fields.Properties('Properti', definition='category_id.request_properties_definition', copy=True)
+
+    has_date = fields.Selection(related='category_id.has_date')
+    has_period = fields.Selection(related='category_id.has_period')
+    has_item = fields.Selection(related='category_id.has_item')
+    has_quantity = fields.Selection(related='category_id.has_quantity')
+    has_amount = fields.Selection(related='category_id.has_amount')
+    has_reference = fields.Selection(related='category_id.has_reference')
+    has_partner = fields.Selection(related='category_id.has_partner')
+    has_location = fields.Selection(related='category_id.has_location')
+    has_document = fields.Selection(related='category_id.has_document')
+
+    approver_ids = fields.One2many('clickerp.approval.approver', 'request_id', 'Approver',
+                                   compute='_compute_approver_ids', store=True, readonly=False)
+    approval_minimum = fields.Integer('Persetujuan Minimum', compute='_compute_minimum', store=True)
+    approver_count = fields.Integer(compute='_compute_approver_summary')
+    approved_count = fields.Integer(compute='_compute_approver_summary')
+    user_status = fields.Selection(APPROVER_STATUS, 'Status Saya', compute='_compute_user_status')
+    can_approve = fields.Boolean(compute='_compute_user_status')
+    is_officer = fields.Boolean(compute='_compute_user_status')
+    attachment_count = fields.Integer('Dokumen', compute='_compute_attachment_count')
+    forced = fields.Boolean('Disetujui Paksa', copy=False, readonly=True)
+    rfq_id = fields.Many2one('purchase.order', 'RFQ', copy=False, readonly=True)
+
+    # ------------------------------------------------------------------ compute
+    @api.depends('category_id', 'request_owner_id')
+    def _compute_approver_ids(self):
+        for rec in self:
+            if rec.state not in ('new', False) or not rec.category_id:
+                continue
+            cmds = [(5, 0, 0)]
+            seen = set()
+            cat = rec.category_id
+            if cat.manager_approval:
+                manager_user = rec.request_owner_id.sudo().employee_id.parent_id.user_id \
+                    if rec.request_owner_id else self.env['res.users']
+                if manager_user and manager_user != rec.request_owner_id:
+                    cmds.append((0, 0, {'user_id': manager_user.id, 'required': True}))
+                    seen.add(manager_user.id)
+            for line in cat.approver_ids:
+                if line.user_id.id not in seen:
+                    cmds.append((0, 0, {'user_id': line.user_id.id, 'required': line.required}))
+                    seen.add(line.user_id.id)
+            rec.approver_ids = cmds
+
+    @api.depends('category_id.approval_minimum')
+    def _compute_minimum(self):
+        for rec in self:
+            if rec.state in ('new', False):
+                rec.approval_minimum = rec.category_id.approval_minimum
+
+    @api.depends('approver_ids.status')
+    def _compute_approver_summary(self):
+        for rec in self:
+            rec.approver_count = len(rec.approver_ids)
+            rec.approved_count = len(rec.approver_ids.filtered(lambda a: a.status == 'approved'))
+
+    @api.depends_context('uid')
+    @api.depends('approver_ids.status', 'approver_ids.user_id', 'state')
+    def _compute_user_status(self):
+        officer = self.env.user.has_group('clickerp_approvals.group_approval_user')
+        for rec in self:
+            mine = rec.approver_ids.filtered(lambda a: a.user_id == self.env.user)
+            rec.user_status = mine[:1].status if mine else False
+            rec.can_approve = bool(mine.filtered(lambda a: a.status == 'pending')) and rec.state == 'pending'
+            rec.is_officer = officer
+
+    def _compute_attachment_count(self):
+        data = self.env['ir.attachment']._read_group(
+            [('res_model', '=', self._name), ('res_id', 'in', self.ids)], ['res_id'], ['__count'])
+        counts = dict(data)
+        for rec in self:
+            rec.attachment_count = counts.get(rec.id, 0)
+
+    # ------------------------------------------------------------------ CRUD
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if not vals.get('name') and vals.get('category_id'):
+                cat = self.env['clickerp.approval.category'].browse(vals['category_id'])
+                if cat.automated_sequence:
+                    cat._ensure_sequence()
+                    vals['name'] = cat.sequence_id.sudo().next_by_id()
+                else:
+                    vals['name'] = cat.name
+        return super().create(vals_list)
+
+    def write(self, vals):
+        if not self.env.su and BUSINESS_FIELDS & set(vals) \
+                and not self.env.user.has_group('clickerp_approvals.group_approval_user'):
+            for rec in self:
+                if rec.request_owner_id != self.env.user:
+                    raise AccessError(self.env._('Hanya pemilik permintaan yang dapat mengubahnya.'))
+        for rec in self:
+            if rec.state not in ('new',) and ({'category_id', 'request_owner_id'} & set(vals)):
+                raise UserError(self.env._('Kategori dan pemilik tidak dapat diubah setelah dikirim.'))
+        return super().write(vals)
+
+    def unlink(self):
+        if any(r.state == 'approved' for r in self):
+            raise UserError(self.env._('Permintaan yang sudah disetujui tidak dapat dihapus, hanya diarsipkan.'))
+        return super().unlink()
+
+    # ------------------------------------------------------------------ validasi
+    def _check_ready(self):
+        _ = self.env._
+        for rec in self:
+            cat = rec.category_id
+            missing = []
+            checks = [('has_date', rec.date, 'Tanggal'), ('has_item', rec.product_line_ids, 'Barang'),
+                      ('has_quantity', rec.quantity, 'Jumlah'), ('has_amount', rec.amount, 'Nominal'),
+                      ('has_reference', rec.reference, 'Referensi'), ('has_partner', rec.partner_id, 'Kontak'),
+                      ('has_location', rec.location, 'Lokasi')]
+            for fname, value, label in checks:
+                if cat[fname] == 'required' and not value:
+                    missing.append(label)
+            if cat.has_period == 'required' and not (rec.date_start and rec.date_end):
+                missing.append('Periode')
+            if cat.has_document == 'required' and not rec.attachment_count:
+                raise UserError(_('Operasi tidak valid: kategori "%s" mewajibkan sedikitnya satu dokumen terlampir.', cat.name))
+            if cat.create_rfq and not rec.partner_id:
+                missing.append('Kontak (pemasok untuk RFQ)')
+            if missing:
+                raise UserError(_('Lengkapi dulu isian wajib: %s.', ', '.join(missing)))
+            if rec.date_start and rec.date_end and rec.date_end < rec.date_start:
+                raise UserError(_('Tanggal selesai tidak boleh sebelum tanggal mulai.'))
+            if not rec.approver_ids:
+                raise UserError(_('Tambahkan setidaknya satu approver sebelum mengirim.'))
+
+    # ------------------------------------------------------------------ alur
+    def _update_state(self):
+        for rec in self:
+            if rec.state != 'pending':
+                continue
+            lines = rec.approver_ids
+            if lines.filtered(lambda a: a.status == 'refused'):
+                rec._finish('refused')
+                continue
+            required_ok = all(a.status == 'approved' for a in lines if a.required)
+            minimum = min(rec.approval_minimum, len(lines))
+            if required_ok and len(lines.filtered(lambda a: a.status == 'approved')) >= minimum:
+                rec._finish('approved')
+
+    def _finish(self, state):
+        self.ensure_one()
+        self.state = state
+        self._clear_activities()
+        if state == 'approved':
+            self.message_post(body=self.env._('Permintaan disetujui.'))
+            self._on_approved()
+        else:
+            self.message_post(body=self.env._('Permintaan ditolak.'))
+
+    def _clear_activities(self):
+        self.sudo().activity_ids.filtered(lambda a: a.activity_type_id == self.env.ref(TODO)).unlink()
+
+    def _on_approved(self):
+        self.ensure_one()
+        if self.category_id.create_rfq and self.partner_id and not self.rfq_id:
+            lines = [(0, 0, {
+                'product_id': l.product_id.id, 'name': l.description or l.product_id.display_name,
+                'product_qty': l.quantity, 'uom_id': (l.uom_id or l.product_id.uom_id).id,
+            }) for l in self.product_line_ids if l.product_id]
+            rfq = self.env['purchase.order'].sudo().create({
+                'partner_id': self.partner_id.id, 'origin': self.name,
+                'company_id': self.company_id.id, 'order_line': lines,
+            })
+            self.rfq_id = rfq
+            self.message_post(body=self.env._('RFQ %s dibuat dari permintaan ini.', rfq.name))
+
+    def action_confirm(self):
+        """Kirim (Submit)."""
+        for rec in self:
+            if rec.state != 'new':
+                raise UserError(self.env._('Hanya permintaan berstatus Baru yang dapat dikirim.'))
+        self._check_ready()
+        for rec in self:
+            rec.approver_ids.write({'status': 'pending'})
+            rec.state = 'pending'
+            for ap in rec.approver_ids:
+                rec.activity_schedule(TODO, user_id=ap.user_id.id,
+                                      summary=self.env._('Tinjau persetujuan: %s', rec.name or rec.category_id.name))
+        return True
+
+    def _my_lines(self, status):
+        self.ensure_one()
+        return self.approver_ids.filtered(lambda a: a.user_id == self.env.user and a.status in status)
+
+    def action_approve(self):
+        for rec in self:
+            if rec.state != 'pending':
+                raise UserError(self.env._('Permintaan tidak sedang menunggu persetujuan.'))
+            lines = rec._my_lines(['pending'])
+            if not lines:
+                raise UserError(self.env._('Anda bukan approver yang menunggu pada permintaan ini.'))
+            lines.sudo().write({'status': 'approved'})
+            rec.with_context(approval_skip_activity=True).activity_feedback([TODO], user_id=self.env.uid)
+            rec.sudo()._update_state()
+        return True
+
+    def action_refuse(self):
+        for rec in self:
+            if rec.state != 'pending':
+                raise UserError(self.env._('Permintaan tidak sedang menunggu persetujuan.'))
+            lines = rec._my_lines(['pending'])
+            if not lines:
+                raise UserError(self.env._('Anda bukan approver yang menunggu pada permintaan ini.'))
+            lines.sudo().write({'status': 'refused'})
+            rec.sudo()._update_state()
+        return True
+
+    def action_withdraw(self):
+        """Tarik keputusan sendiri; kembali ke Menunggu."""
+        for rec in self:
+            if rec.state not in ('pending', 'refused'):
+                raise UserError(self.env._('Keputusan hanya dapat ditarik saat permintaan berjalan atau ditolak.'))
+            lines = rec._my_lines(['approved', 'refused'])
+            if not lines:
+                raise UserError(self.env._('Anda belum mengambil keputusan pada permintaan ini.'))
+            if rec.state == 'refused':
+                rec.sudo().state = 'pending'
+            lines.sudo().write({'status': 'pending'})
+            rec.sudo().activity_schedule(TODO, user_id=self.env.uid,
+                                         summary=self.env._('Tinjau persetujuan: %s', rec.name or ''))
+        return True
+
+    def action_cancel(self):
+        for rec in self:
+            if rec.state not in ('pending', 'approved', 'refused'):
+                raise UserError(self.env._('Hanya permintaan yang sudah dikirim yang dapat dibatalkan.'))
+            if rec.state == 'approved' and rec.rfq_id and rec.rfq_id.state not in ('draft', 'cancel'):
+                raise UserError(self.env._('RFQ sudah diproses; batalkan RFQ lebih dulu.'))
+            if rec.request_owner_id != self.env.user and not rec.is_officer:
+                raise AccessError(self.env._('Hanya pemilik atau petugas yang dapat membatalkan.'))
+            rec.sudo().approver_ids.write({'status': 'cancel'})
+            rec.sudo()._clear_activities()
+            rec.sudo().state = 'cancel'
+        return True
+
+    def action_draft(self):
+        for rec in self:
+            if rec.state not in ('cancel', 'refused'):
+                raise UserError(self.env._('Hanya permintaan dibatalkan atau ditolak yang dapat dikembalikan ke draf.'))
+            rec.sudo().approver_ids.write({'status': 'new'})
+            rec.sudo().write({'state': 'new', 'forced': False})
+        return True
+
+    def action_force_approve(self):
+        if not self.env.user.has_group('clickerp_approvals.group_approval_user'):
+            raise AccessError(self.env._('Hanya petugas persetujuan yang dapat memaksa persetujuan.'))
+        for rec in self:
+            if rec.state != 'pending':
+                raise UserError(self.env._('Hanya permintaan berstatus Terkirim yang dapat disetujui paksa.'))
+            rec.sudo().forced = True
+            rec.sudo().approver_ids.filtered(lambda a: a.status == 'pending').write({'status': 'approved'})
+            rec.sudo()._finish('approved')
+            rec.message_post(body=self.env._('Disetujui paksa oleh %s.', self.env.user.name))
+        return True
+
+    def action_open_attachments(self):
+        self.ensure_one()
+        return {
+            'type': 'ir.actions.act_window', 'name': self.env._('Dokumen'), 'res_model': 'ir.attachment',
+            'view_mode': 'list,form',
+            'domain': [('res_model', '=', self._name), ('res_id', '=', self.id)],
+            'context': {'default_res_model': self._name, 'default_res_id': self.id},
+        }
+
+
+class ApprovalApprover(models.Model):
+    _name = 'clickerp.approval.approver'
+    _description = 'Approver Permintaan'
+    _order = 'sequence, id'
+
+    request_id = fields.Many2one('clickerp.approval.request', required=True, ondelete='cascade', index=True)
+    sequence = fields.Integer(default=10)
+    user_id = fields.Many2one('res.users', 'Pengguna', required=True, domain=[('share', '=', False)])
+    status = fields.Selection(APPROVER_STATUS, 'Status', default='new', required=True)
+    required = fields.Boolean('Wajib')
+    company_id = fields.Many2one(related='request_id.company_id', store=True)
+
+    _unique_user = models.Constraint('unique(request_id, user_id)', 'Pengguna ini sudah menjadi approver permintaan.')
+
+
+class ApprovalProductLine(models.Model):
+    _name = 'clickerp.approval.product.line'
+    _description = 'Baris Produk Permintaan'
+
+    request_id = fields.Many2one('clickerp.approval.request', required=True, ondelete='cascade')
+    product_id = fields.Many2one('product.product', 'Produk')
+    description = fields.Char('Deskripsi', compute='_compute_description', store=True, readonly=False)
+    quantity = fields.Float('Kuantitas', default=1.0)
+    uom_id = fields.Many2one('uom.uom', 'Satuan', compute='_compute_uom', store=True, readonly=False)
+
+    @api.depends('product_id')
+    def _compute_description(self):
+        for rec in self:
+            if rec.product_id:
+                rec.description = rec.product_id.display_name
+
+    @api.depends('product_id')
+    def _compute_uom(self):
+        for rec in self:
+            rec.uom_id = rec.product_id.uom_id
+
+
+class MailActivity(models.Model):
+    _inherit = 'mail.activity'
+
+    def _action_done(self, feedback=False, attachment_ids=None):
+        """Menandai aktivitas "Persetujuan" selesai oleh approver = menyetujui permintaan."""
+        if not self.env.context.get('approval_skip_activity'):
+            approval_type = self.env.ref('clickerp_approvals.mail_activity_data_approval', raise_if_not_found=False)
+            for act in self.filtered(lambda a: a.activity_type_id == approval_type
+                                     and a.res_model == 'clickerp.approval.request' and not a.date_done):
+                req = self.env['clickerp.approval.request'].browse(act.res_id)
+                if req.state == 'pending' and req._my_lines(['pending']):
+                    req.with_context(approval_skip_activity=True).action_approve()
+        return super()._action_done(feedback=feedback, attachment_ids=attachment_ids)

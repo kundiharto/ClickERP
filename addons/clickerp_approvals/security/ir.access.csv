@@ -1,0 +1,12 @@
+id,name,model_id,group_id/id,operation,domain
+access_cat_user,approval.category.user,clickerp.approval.category,base.group_user,r,
+access_cat_manager,approval.category.manager,clickerp.approval.category,group_approval_manager,crud,
+access_cat_approver_user,approval.cat.approver.user,clickerp.approval.category.approver,base.group_user,r,
+access_cat_approver_manager,approval.cat.approver.manager,clickerp.approval.category.approver,group_approval_manager,crud,
+access_request_user,approval.request.user,clickerp.approval.request,base.group_user,crud,"['|', ('request_owner_id', '=', user.id), ('approver_ids.user_id', '=', user.id)]"
+access_request_officer,approval.request.officer,clickerp.approval.request,group_approval_user,crud,
+access_request_company,approval.request.company,clickerp.approval.request,,crud,"[('company_id', 'in', company_ids)]"
+access_approver_user,approval.approver.user,clickerp.approval.approver,base.group_user,crud,"['|', ('request_id.request_owner_id', '=', user.id), ('request_id.approver_ids.user_id', '=', user.id)]"
+access_approver_officer,approval.approver.officer,clickerp.approval.approver,group_approval_user,crud,
+access_line_user,approval.line.user,clickerp.approval.product.line,base.group_user,crud,"['|', ('request_id.request_owner_id', '=', user.id), ('request_id.approver_ids.user_id', '=', user.id)]"
+access_line_officer,approval.line.officer,clickerp.approval.product.line,group_approval_user,crud,

@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_request_form" model="ir.ui.view">
+        <field name="name">clickerp.approval.request.form</field>
+        <field name="model">clickerp.approval.request</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="can_approve" invisible="1"/>
+                    <field name="is_officer" invisible="1"/>
+                    <field name="user_status" invisible="1"/>
+                    <button name="action_confirm" string="Kirim" type="object" class="btn-primary"
+                            invisible="state != 'new'"/>
+                    <button name="action_approve" string="Setujui" type="object" class="btn-primary"
+                            invisible="not can_approve"/>
+                    <button name="action_refuse" string="Tolak" type="object"
+                            invisible="not can_approve"/>
+                    <button name="action_withdraw" string="Tarik Keputusan" type="object"
+                            invisible="state not in ('pending', 'refused') or user_status not in ('approved', 'refused')"/>
+                    <button name="action_force_approve" string="Setujui Paksa" type="object"
+                            invisible="state != 'pending' or not is_officer"
+                            confirm="Setujui permintaan ini tanpa menunggu approver?"/>
+                    <button name="action_cancel" string="Batalkan" type="object"
+                            invisible="state not in ('pending', 'approved', 'refused')"/>
+                    <button name="action_draft" string="Kembali ke Draft" type="object"
+                            invisible="state not in ('cancel', 'refused')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="new,pending,approved"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_attachments" type="object" class="oe_stat_button" icon="fa-file-text-o">
+                            <field name="attachment_count" widget="statinfo" string="Dokumen"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Subjek persetujuan" readonly="state != 'new'"/></h1>
+                    </div>
+                    <group>
+                        <group name="main">
+                            <field name="category_id" readonly="state != 'new'" options="{'no_create': True}"/>
+                            <field name="request_owner_id" readonly="state != 'new'"/>
+                            <field name="partner_id" invisible="has_partner == 'no'" required="has_partner == 'required'"
+                                   readonly="state != 'new'"/>
+                            <field name="date" invisible="has_date == 'no'" required="has_date == 'required'"
+                                   readonly="state != 'new'"/>
+                            <label for="date_start" string="Periode" invisible="has_period == 'no'"/>
+                            <div class="o_row" invisible="has_period == 'no'">
+                                <field name="date_start" required="has_period == 'required'" readonly="state != 'new'"/>
+                                <span>→</span>
+                                <field name="date_end" required="has_period == 'required'" readonly="state != 'new'"/>
+                            </div>
+                        </group>
+                        <group name="extra">
+                            <field name="quantity" invisible="has_quantity == 'no'" required="has_quantity == 'required'"
+                                   readonly="state != 'new'"/>
+                            <field name="amount" invisible="has_amount == 'no'" required="has_amount == 'required'"
+                                   readonly="state != 'new'"/>
+                            <field name="reference" invisible="has_reference == 'no'" required="has_reference == 'required'"
+                                   readonly="state != 'new'"/>
+                            <field name="location" invisible="has_location == 'no'" required="has_location == 'required'"
+                                   readonly="state != 'new'"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="state != 'new'"/>
+                            <field name="rfq_id" invisible="not rfq_id"/>
+                            <field name="forced" invisible="not forced"/>
+                            <field name="has_date" invisible="1"/><field name="has_period" invisible="1"/>
+                            <field name="has_item" invisible="1"/><field name="has_quantity" invisible="1"/>
+                            <field name="has_amount" invisible="1"/><field name="has_reference" invisible="1"/>
+                            <field name="has_partner" invisible="1"/><field name="has_location" invisible="1"/>
+                            <field name="has_document" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Produk" name="products" invisible="has_item == 'no'">
+                            <field name="product_line_ids" readonly="state != 'new'">
+                                <list editable="bottom">
+                                    <field name="product_id"/>
+                                    <field name="description"/>
+                                    <field name="quantity"/>
+                                    <field name="uom_id" optional="show"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Deskripsi" name="description">
+                            <field name="reason" placeholder="Jelaskan permintaan Anda…" readonly="state != 'new'"/>
+                            <field name="request_properties" nolabel="0" columns="2" readonly="state != 'new'"/>
+                        </page>
+                        <page string="Approver" name="approvers">
+                            <div class="text-muted mb-2">
+                                Disetujui bila semua approver wajib setuju dan jumlah persetujuan mencapai minimum
+                                (<field name="approval_minimum" class="oe_inline"/>). Satu penolakan menolak permintaan.
+                            </div>
+                            <field name="approver_ids" readonly="state != 'new'">
+                                <list editable="bottom" decoration-success="status == 'approved'" decoration-danger="status == 'refused'">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="user_id"/>
+                                    <field name="required"/>
+                                    <field name="status" readonly="1"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_request_list" model="ir.ui.view">
+        <field name="name">clickerp.approval.request.list</field>
+        <field name="model">clickerp.approval.request</field>
+        <field name="arch" type="xml">
+            <list decoration-success="state == 'approved'" decoration-danger="state == 'refused'" decoration-muted="state == 'cancel'">
+                <field name="name"/>
+                <field name="request_owner_id" widget="many2one_avatar_user"/>
+                <field name="category_id"/>
+                <field name="create_date" string="Dibuat"/>
+                <field name="amount" optional="hide"/>
+                <field name="approved_count" optional="hide"/>
+                <field name="approver_count" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+                <field name="state" widget="badge" decoration-success="state == 'approved'"
+                       decoration-danger="state == 'refused'" decoration-info="state == 'pending'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_request_kanban" model="ir.ui.view">
+        <field name="name">clickerp.approval.request.kanban</field>
+        <field name="model">clickerp.approval.request</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" group_create="0" sample="1">
+                <field name="state"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="fw-bold"><field name="name"/></div>
+                        <div class="text-muted"><field name="category_id"/></div>
+                        <div class="d-flex justify-content-between align-items-center mt-2">
+                            <field name="amount" invisible="not amount"/>
+                            <field name="request_owner_id" widget="many2one_avatar_user"/>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_request_search" model="ir.ui.view">
+        <field name="name">clickerp.approval.request.search</field>
+        <field name="model">clickerp.approval.request</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="category_id"/>
+                <field name="request_owner_id"/>
+                <filter name="mine" string="Permintaan Saya" domain="[('request_owner_id', '=', uid)]"/>
+                <filter name="to_review" string="Perlu Saya Tinjau"
+                        domain="[('state', '=', 'pending'), ('approver_ids.user_id', '=', uid), ('approver_ids.status', '=', 'pending')]"/>
+                <separator/>
+                <filter name="f_new" string="Baru" domain="[('state', '=', 'new')]"/>
+                <filter name="f_pending" string="Terkirim" domain="[('state', '=', 'pending')]"/>
+                <filter name="f_approved" string="Disetujui" domain="[('state', '=', 'approved')]"/>
+                <filter name="f_refused" string="Ditolak" domain="[('state', '=', 'refused')]"/>
+                <group>
+                    <filter name="g_category" string="Kategori" context="{'group_by': 'category_id'}"/>
+                    <filter name="g_owner" string="Pemilik" context="{'group_by': 'request_owner_id'}"/>
+                    <filter name="g_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="g_month" string="Bulan" context="{'group_by': 'create_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_request_pivot" model="ir.ui.view">
+        <field name="name">clickerp.approval.request.pivot</field>
+        <field name="model">clickerp.approval.request</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="category_id" type="row"/>
+                <field name="state" type="col"/>
+                <field name="amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_request_graph" model="ir.ui.view">
+        <field name="name">clickerp.approval.request.graph</field>
+        <field name="model">clickerp.approval.request</field>
+        <field name="arch" type="xml">
+            <graph type="bar">
+                <field name="category_id"/>
+                <field name="state"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_request_all" model="ir.actions.act_window">
+        <field name="name">Semua Persetujuan</field>
+        <field name="res_model">clickerp.approval.request</field>
+        <field name="view_mode">list,kanban,form,pivot,graph</field>
+        <field name="search_view_id" ref="view_request_search"/>
+    </record>
+    <record id="action_request_review" model="ir.actions.act_window">
+        <field name="name">Persetujuan untuk Ditinjau</field>
+        <field name="res_model">clickerp.approval.request</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="search_view_id" ref="view_request_search"/>
+        <field name="context">{'search_default_to_review': 1}</field>
+    </record>
+    <record id="action_request_mine" model="ir.actions.act_window">
+        <field name="name">Permintaan Saya</field>
+        <field name="res_model">clickerp.approval.request</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="search_view_id" ref="view_request_search"/>
+        <field name="context">{'search_default_mine': 1}</field>
+    </record>
+    <record id="action_request_report" model="ir.actions.act_window">
+        <field name="name">Analisis Persetujuan</field>
+        <field name="res_model">clickerp.approval.request</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="search_view_id" ref="view_request_search"/>
+    </record>
+</odoo>
