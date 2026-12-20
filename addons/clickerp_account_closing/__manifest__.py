@@ -6,6 +6,8 @@
     'author': 'ClickERP',
     'license': 'LGPL-3',
     'depends': ['account'],
-    'data': ['security/ir.access.csv', 'views/closing_views.xml'],
+    'data': ['security/ir.access.csv', 'views/closing_views.xml',
+        'data/guide.xml',
+    ],
     'installable': True,
 }

@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_guide_rule_user,guide.rule.user,clickerp.guide.rule,base.group_user,r,
+access_guide_rule_admin,guide.rule.admin,clickerp.guide.rule,base.group_system,crud,

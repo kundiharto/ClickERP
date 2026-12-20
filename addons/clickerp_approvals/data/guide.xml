@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Panduan pengguna (standar: docs/STANDAR_PANDUAN_PENGGUNA.md) -->
+    <record id="guide_appr_new" model="clickerp.guide.rule">
+        <field name="code">guide_appr_new</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.approval.request')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'new')]</field>
+        <field name="level">action</field>
+        <field name="sequence">10</field>
+        <field name="title">Permintaan belum dikirim</field>
+        <field name="body">Isi data lalu kirim agar para penyetuju diberi tahu.</field>
+        <field name="steps">Lengkapi kategori, judul, dan lampiran bila perlu.
+Klik “Kirim”.</field>
+        <field name="highlight_buttons">action_confirm</field>
+    </record>
+    <record id="guide_appr_pending_me" model="clickerp.guide.rule">
+        <field name="code">guide_appr_pending_me</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.approval.request')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'pending'), ('approver_ids.user_id', '=', uid)]</field>
+        <field name="level">action</field>
+        <field name="sequence">10</field>
+        <field name="title">Menunggu persetujuan Anda</field>
+        <field name="body">Anda terdaftar sebagai penyetuju permintaan ini.</field>
+        <field name="steps">Periksa isi dan lampiran (tombol “Buka Rekaman” menunjukkan dokumen asalnya).
+Klik “Setujui” atau “Tolak” — beri alasan bila menolak.</field>
+        <field name="highlight_buttons">action_approve,action_refuse,action_open_linked</field>
+    </record>
+    <record id="guide_appr_pending_other" model="clickerp.guide.rule">
+        <field name="code">guide_appr_pending_other</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.approval.request')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'pending'), ('approver_ids.user_id', '!=', uid)]</field>
+        <field name="level">info</field>
+        <field name="sequence">10</field>
+        <field name="title">Menunggu penyetuju</field>
+        <field name="body">Permintaan sedang ditinjau penyetuju. Anda akan diberi tahu hasilnya.</field>
+        <field name="steps">Terlalu lama? Ingatkan penyetuju atau “Batalkan” lalu ajukan ulang.</field>
+    </record>
+    <record id="guide_appr_approved" model="clickerp.guide.rule">
+        <field name="code">guide_appr_approved</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.approval.request')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'approved')]</field>
+        <field name="level">success</field>
+        <field name="sequence">10</field>
+        <field name="title">Disetujui</field>
+        <field name="body">Permintaan sudah disetujui. Bila terkait dokumen, kembali ke dokumennya dan lanjutkan prosesnya.</field>
+        <field name="steps">Klik “Buka Rekaman” untuk melanjutkan.</field>
+        <field name="highlight_buttons">action_open_linked</field>
+    </record>
+    <record id="guide_appr_refused" model="clickerp.guide.rule">
+        <field name="code">guide_appr_refused</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.approval.request')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'refused')]</field>
+        <field name="level">warning</field>
+        <field name="sequence">10</field>
+        <field name="title">Ditolak</field>
+        <field name="body">Lihat alasan penolakan di catatan (chatter) di bawah.</field>
+        <field name="steps">Perbaiki sesuai alasan, lalu ajukan permintaan baru.</field>
+    </record>
+    <record id="guide_appr_screen" model="clickerp.guide.rule">
+        <field name="code">guide_appr_screen</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.approval.request')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="sequence">10</field>
+        <field name="title">Belum ada permintaan persetujuan</field>
+        <field name="body">Permintaan muncul di sini ketika Anda mengajukan sesuatu atau ada yang menunggu persetujuan Anda.</field>
+        <field name="steps">Klik “Baru”, pilih kategori, lalu “Kirim”.</field>
+    </record>
+</odoo>

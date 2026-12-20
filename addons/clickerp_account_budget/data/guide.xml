@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Panduan pengguna (standar: docs/STANDAR_PANDUAN_PENGGUNA.md) -->
+    <record id="guide_budget_draft" model="clickerp.guide.rule">
+        <field name="code">guide_budget_draft</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.budget')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'draft')]</field>
+        <field name="level">action</field>
+        <field name="sequence">10</field>
+        <field name="title">Anggaran masih draf</field>
+        <field name="body">Anggaran belum berlaku sebagai batas pengendalian.</field>
+        <field name="steps">Isi baris anggaran per akun/analitik (atau klik “Hasilkan”).
+Klik “Buka” untuk mengaktifkan.</field>
+        <field name="highlight_buttons">action_budget_confirm,action_open_generate</field>
+    </record>
+    <record id="guide_budget_confirmed" model="clickerp.guide.rule">
+        <field name="code">guide_budget_confirmed</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.budget')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'confirmed')]</field>
+        <field name="level">success</field>
+        <field name="sequence">10</field>
+        <field name="title">Anggaran aktif</field>
+        <field name="body">Realisasi dibandingkan otomatis dengan anggaran. Perlu mengubah angka? Klik “Revisi” (versi lama tersimpan).</field>
+    </record>
+</odoo>

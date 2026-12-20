@@ -16,6 +16,7 @@
         'views/team_views.xml',
         'views/ticket_views.xml',
         'views/menus.xml',
+        'data/guide.xml',
     ],
     'installable': True,
     'application': True,

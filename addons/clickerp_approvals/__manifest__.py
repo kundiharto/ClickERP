@@ -14,6 +14,7 @@
         'views/category_views.xml',
         'views/request_views.xml',
         'views/menus.xml',
+        'data/guide.xml',
     ],
     'installable': True,
     'application': True,

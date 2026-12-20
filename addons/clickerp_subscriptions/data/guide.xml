@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Panduan pengguna (standar: docs/STANDAR_PANDUAN_PENGGUNA.md) -->
+    <record id="guide_sub_exception" model="clickerp.guide.rule">
+        <field name="code">guide_sub_exception</field>
+        <field name="model_id" search="[('model', '=', 'sale.order')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('plan_id', '!=', False), ('sub_exception', '=', True)]</field>
+        <field name="level">warning</field>
+        <field name="sequence">10</field>
+        <field name="title">Penagihan langganan terhenti</field>
+        <field name="body">Kontrak ditandai pengecualian atau pembayaran gagal, jadi tidak ditagih otomatis.</field>
+        <field name="steps">Selesaikan masalahnya (pembayaran/kontrak).
+Klik “Keluarkan dari Pengecualian”.</field>
+        <field name="highlight_buttons">action_clear_exception</field>
+    </record>
+    <record id="guide_sub_draft" model="clickerp.guide.rule">
+        <field name="code">guide_sub_draft</field>
+        <field name="model_id" search="[('model', '=', 'sale.order')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('plan_id', '!=', False), ('sub_state', '=', 'draft'), ('state', 'in', ('draft', 'sent'))]</field>
+        <field name="level">action</field>
+        <field name="sequence">10</field>
+        <field name="title">Penawaran langganan</field>
+        <field name="body">Langganan dimulai setelah penawaran dikonfirmasi.</field>
+        <field name="steps">Pilih Plan Berulang dan produk berlangganan.
+Klik “Konfirmasi”.</field>
+        <field name="highlight_buttons">action_confirm</field>
+        <field name="highlight_fields">plan_id</field>
+    </record>
+    <record id="guide_sub_progress" model="clickerp.guide.rule">
+        <field name="code">guide_sub_progress</field>
+        <field name="model_id" search="[('model', '=', 'sale.order')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('plan_id', '!=', False), ('sub_state', '=', 'progress'), ('sub_exception', '=', False)]</field>
+        <field name="level">success</field>
+        <field name="sequence">10</field>
+        <field name="title">Langganan berjalan</field>
+        <field name="body">Faktur dibuat otomatis tiap periode.</field>
+        <field name="steps">Ingin menagih sekarang? Klik “Tagih Sekarang”.
+Pelanggan menambah produk? Klik “Upsell”. Mau memperpanjang? Klik “Perpanjang”.</field>
+        <field name="highlight_buttons">action_invoice_now</field>
+    </record>
+</odoo>

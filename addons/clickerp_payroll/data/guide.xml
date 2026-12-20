@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Panduan pengguna (standar: docs/STANDAR_PANDUAN_PENGGUNA.md) -->
+    <record id="guide_payslip_draft" model="clickerp.guide.rule">
+        <field name="code">guide_payslip_draft</field>
+        <field name="model_id" search="[('model', '=', 'hr.payslip')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'draft')]</field>
+        <field name="level">action</field>
+        <field name="sequence">10</field>
+        <field name="title">Slip gaji masih draf</field>
+        <field name="body">Angka belum final sampai Anda menghitung dan memvalidasi.</field>
+        <field name="steps">Klik “Hitung” dan periksa baris rinciannya.
+Sudah benar? Klik “Validasi” — slip dikunci dan jurnal dibuat.</field>
+        <field name="highlight_buttons">action_compute_sheet,action_validate</field>
+    </record>
+    <record id="guide_payslip_validated" model="clickerp.guide.rule">
+        <field name="code">guide_payslip_validated</field>
+        <field name="model_id" search="[('model', '=', 'hr.payslip')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'validated')]</field>
+        <field name="level">action</field>
+        <field name="sequence">10</field>
+        <field name="title">Slip tervalidasi — siap dibayar</field>
+        <field name="body">Gaji belum dibayarkan ke karyawan.</field>
+        <field name="steps">Klik “Bayar” untuk mencatat pembayarannya.
+Banyak karyawan? Lebih mudah lewat Batch Slip (Pay Run).</field>
+        <field name="highlight_buttons">action_open_pay_wizard</field>
+    </record>
+    <record id="guide_payslip_paid" model="clickerp.guide.rule">
+        <field name="code">guide_payslip_paid</field>
+        <field name="model_id" search="[('model', '=', 'hr.payslip')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'paid')]</field>
+        <field name="level">success</field>
+        <field name="sequence">10</field>
+        <field name="title">Sudah dibayar</field>
+        <field name="body">Slip ini selesai.</field>
+    </record>
+    <record id="guide_payrun_draft" model="clickerp.guide.rule">
+        <field name="code">guide_payrun_draft</field>
+        <field name="model_id" search="[('model', '=', 'hr.payslip.run')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'draft')]</field>
+        <field name="level">action</field>
+        <field name="sequence">10</field>
+        <field name="title">Batch slip masih draf</field>
+        <field name="body">Semua slip di dalamnya belum divalidasi.</field>
+        <field name="steps">Klik “Tambah Karyawan” bila belum lengkap, lalu “Hitung Ulang Slip”.
+Periksa, lalu “Validasi”.</field>
+        <field name="highlight_buttons">action_generate_slips,action_recompute,action_validate</field>
+    </record>
+    <record id="guide_payrun_validated" model="clickerp.guide.rule">
+        <field name="code">guide_payrun_validated</field>
+        <field name="model_id" search="[('model', '=', 'hr.payslip.run')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'validated')]</field>
+        <field name="level">action</field>
+        <field name="sequence">10</field>
+        <field name="title">Batch tervalidasi — siap dibayar</field>
+        <field name="body">Slip sudah dikunci; pembayaran belum dicatat.</field>
+        <field name="steps">Klik “Bayar”, atau gunakan “Buat Batch Pembayaran Gaji” (Tindakan) untuk file transfer bank.</field>
+        <field name="highlight_buttons">action_open_pay_wizard</field>
+    </record>
+    <record id="guide_payslip_screen" model="clickerp.guide.rule">
+        <field name="code">guide_payslip_screen</field>
+        <field name="model_id" search="[('model', '=', 'hr.payslip')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="sequence">10</field>
+        <field name="title">Belum ada slip gaji</field>
+        <field name="body">Slip gaji dihitung per karyawan per periode.</field>
+        <field name="steps">Cara cepat: buat “Batch Slip” untuk satu periode lalu tambahkan semua karyawan.</field>
+    </record>
+    <record id="guide_salatt_open" model="clickerp.guide.rule">
+        <field name="code">guide_salatt_open</field>
+        <field name="model_id" search="[('model', '=', 'hr.salary.attachment')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'open')]</field>
+        <field name="level">info</field>
+        <field name="sequence">10</field>
+        <field name="title">Potongan/tunjangan gaji aktif</field>
+        <field name="body">Jumlah ini ikut masuk ke slip gaji karyawan setiap periode sampai selesai.</field>
+        <field name="steps">Selesai dibayar? Klik “Selesai”.</field>
+        <field name="highlight_buttons">action_done</field>
+    </record>
+</odoo>

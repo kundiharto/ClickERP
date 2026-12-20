@@ -10,6 +10,7 @@
         'security/ir.access.csv',
         'report/batch_report.xml',
         'views/batch_views.xml',
+        'data/guide.xml',
     ],
     'installable': True,
 }

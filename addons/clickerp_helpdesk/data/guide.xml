@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Panduan pengguna (standar: docs/STANDAR_PANDUAN_PENGGUNA.md) -->
+    <record id="guide_ticket_sla" model="clickerp.guide.rule">
+        <field name="code">guide_ticket_sla</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.helpdesk.ticket')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('closed', '=', False), ('sla_failed', '=', True)]</field>
+        <field name="level">warning</field>
+        <field name="sequence">10</field>
+        <field name="title">Tiket melewati batas SLA</field>
+        <field name="body">Tenggat respons atau penyelesaian sudah terlewat.</field>
+        <field name="steps">Balas pelanggan sekarang.
+Tidak ada penanggung jawab? Isi “Ditugaskan ke”.</field>
+        <field name="highlight_fields">user_id</field>
+    </record>
+    <record id="guide_ticket_unassigned" model="clickerp.guide.rule">
+        <field name="code">guide_ticket_unassigned</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.helpdesk.ticket')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('closed', '=', False), ('user_id', '=', False)]</field>
+        <field name="level">action</field>
+        <field name="sequence">10</field>
+        <field name="title">Tiket belum ada penanggung jawab</field>
+        <field name="body">Tiket tanpa penanggung jawab cenderung terlambat.</field>
+        <field name="steps">Isi “Ditugaskan ke”.
+Klik “Klasifikasi AI” untuk menebak tipe, label, dan prioritas.</field>
+        <field name="highlight_buttons">action_ai_classify</field>
+        <field name="highlight_fields">user_id</field>
+    </record>
+    <record id="guide_ticket_open" model="clickerp.guide.rule">
+        <field name="code">guide_ticket_open</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.helpdesk.ticket')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('closed', '=', False), ('user_id', '!=', False)]</field>
+        <field name="level">action</field>
+        <field name="sequence">10</field>
+        <field name="title">Tiket sedang ditangani</field>
+        <field name="body">Balas pelanggan lewat catatan di bawah; pindahkan tahapnya seiring kemajuan.</field>
+        <field name="steps">Butuh draf jawaban? Klik “Draf Balasan AI” (muncul sebagai catatan internal, bukan terkirim).
+Masalah beres? Klik “Tutup Tiket”.</field>
+        <field name="highlight_buttons">action_ai_draft_reply,action_close</field>
+    </record>
+    <record id="guide_ticket_closed" model="clickerp.guide.rule">
+        <field name="code">guide_ticket_closed</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.helpdesk.ticket')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('closed', '=', True)]</field>
+        <field name="level">success</field>
+        <field name="sequence">10</field>
+        <field name="title">Tiket sudah ditutup</field>
+        <field name="body">Balasan baru dari pelanggan akan membuka kembali pembicaraan lewat email.</field>
+    </record>
+    <record id="guide_ticket_screen" model="clickerp.guide.rule">
+        <field name="code">guide_ticket_screen</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.helpdesk.ticket')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="sequence">10</field>
+        <field name="title">Belum ada tiket</field>
+        <field name="body">Tiket masuk dari portal pelanggan atau email, atau dibuat manual.</field>
+        <field name="steps">Klik “Baru” untuk mencatat keluhan pelanggan.</field>
+    </record>
+</odoo>

@@ -1,0 +1,64 @@
+.o_clickerp_guide {
+    margin: 0.75rem 1rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.o_clickerp_card {
+    border: 1px solid var(--border-color, #dee2e6);
+    border-left-width: 4px;
+    border-radius: 0.5rem;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+
+    &_action { border-left-color: #6366f1; .o_clickerp_card_icon, .o_clickerp_card_label { color: #4f46e5; } }
+    &_warning { border-left-color: #f59e0b; background: #fffbeb; .o_clickerp_card_icon, .o_clickerp_card_label { color: #b45309; } }
+    &_success { border-left-color: #10b981; .o_clickerp_card_icon, .o_clickerp_card_label { color: #047857; } }
+    &_info { border-left-color: #0ea5e9; .o_clickerp_card_icon, .o_clickerp_card_label { color: #0369a1; } }
+
+    &_head {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 0.9rem;
+        cursor: pointer;
+    }
+    &_label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+    &_title { font-weight: 600; }
+    &_body { padding: 0 0.9rem 0.7rem 2.2rem; }
+    &_text { margin-bottom: 0.4rem; white-space: pre-line; }
+    &_steps { margin: 0 0 0.5rem; padding-left: 1.2rem; li { margin-bottom: 0.15rem; } }
+    &_actions { display: flex; }
+}
+
+.o_clickerp_guide_chip {
+    display: inline-block;
+    margin: 0.5rem 1rem 0;
+    padding: 0.15rem 0.6rem;
+    font-size: 0.8rem;
+    color: #4f46e5;
+    border: 1px dashed #a5b4fc;
+    border-radius: 1rem;
+    cursor: pointer;
+}
+
+@keyframes o_clickerp_pulse_anim {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.55); }
+    50% { box-shadow: 0 0 0 6px rgba(99, 102, 241, 0); }
+}
+
+.o_clickerp_pulse {
+    outline: 2px solid #6366f1;
+    outline-offset: 2px;
+    border-radius: 0.35rem;
+    animation: o_clickerp_pulse_anim 1.6s ease-in-out infinite;
+}
+
+.o_clickerp_hint_field::after {
+    content: "👉 " attr(data-clickerp-hint);
+    display: block;
+    margin-top: 0.2rem;
+    font-size: 0.78rem;
+    color: #4f46e5;
+}

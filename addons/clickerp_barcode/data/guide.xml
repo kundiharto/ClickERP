@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Panduan pengguna (standar: docs/STANDAR_PANDUAN_PENGGUNA.md) -->
+    <record id="guide_scanlog_unknown" model="clickerp.guide.rule">
+        <field name="code">guide_scanlog_unknown</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.barcode.scan.log')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('status', '=', 'unknown')]</field>
+        <field name="level">warning</field>
+        <field name="sequence">10</field>
+        <field name="title">Kode ini tidak dikenal sistem</field>
+        <field name="body">Barcode yang dipindai belum terdaftar sebagai produk, kemasan, lot, paket, atau lokasi.</field>
+        <field name="steps">Buka data master produk/lokasi dan isi kolom Barcode dengan kode ini.</field>
+    </record>
+</odoo>

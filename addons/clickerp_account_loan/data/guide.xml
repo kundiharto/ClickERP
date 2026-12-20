@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Panduan pengguna (standar: docs/STANDAR_PANDUAN_PENGGUNA.md) -->
+    <record id="guide_loan_draft" model="clickerp.guide.rule">
+        <field name="code">guide_loan_draft</field>
+        <field name="model_id" search="[('model', '=', 'account.loan')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'draft')]</field>
+        <field name="level">action</field>
+        <field name="sequence">10</field>
+        <field name="title">Pinjaman masih draf</field>
+        <field name="body">Jadwal angsuran dibuat dari data pinjaman.</field>
+        <field name="steps">Isi pokok, bunga, dan tenor.
+Klik “Hitung”, periksa jadwalnya, lalu “Validasi”.</field>
+        <field name="highlight_buttons">action_compute,action_confirm</field>
+    </record>
+    <record id="guide_loan_running" model="clickerp.guide.rule">
+        <field name="code">guide_loan_running</field>
+        <field name="model_id" search="[('model', '=', 'account.loan')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'running')]</field>
+        <field name="level">success</field>
+        <field name="sequence">10</field>
+        <field name="title">Pinjaman berjalan</field>
+        <field name="body">Angsuran jatuh tempo dijurnal sesuai jadwal. Lunas lebih awal? Klik “Tutup”.</field>
+    </record>
+</odoo>

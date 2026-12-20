@@ -31,6 +31,14 @@ METHOD_WHITELIST = {
     'stock.picking': {'button_validate'},
     'crm.lead': {'action_set_won'},
 }
+# Nama awam untuk metode di daftar putih (dipakai uraian usulan di layar; metode lain tampil dengan nama teknisnya).
+METHOD_LABELS = {
+    'action_confirm': 'Konfirmasi', 'action_cancel': 'Batalkan', 'button_confirm': 'Konfirmasi pesanan', 'button_cancel': 'Batalkan',
+    'button_approve': 'Setujui', 'action_post': 'Posting ke pembukuan', 'button_validate': 'Validasi (pindahkan stok)',
+    'action_set_won': 'Tandai menang', 'action_close': 'Tutup', 'action_publish': 'Terbitkan', 'action_send': 'Kirim',
+    'action_invoice_now': 'Tagih sekarang', 'action_sub_pause': 'Jeda langganan', 'action_sub_resume': 'Lanjutkan langganan',
+    'action_sub_renew': 'Perpanjang langganan', 'action_mark_verified': 'Tandai terverifikasi',
+}
 DEFAULT_FIELDS = ('name', 'state', 'partner_id', 'amount_total', 'date_order', 'date', 'stage_id', 'email',
                   'phone', 'list_price', 'qty_available', 'user_id')
 

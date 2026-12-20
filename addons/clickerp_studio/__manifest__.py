@@ -10,6 +10,7 @@
         'security/ir.access.csv',
         'data/cron.xml',
         'views/studio_views.xml',
+        'data/guide.xml',
     ],
     'assets': {
         'web.assets_backend': ['clickerp_studio/static/src/**/*'],

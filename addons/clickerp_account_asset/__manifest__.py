@@ -12,6 +12,7 @@
         'views/wizard_views.xml',
         'views/account_asset_views.xml',
         'views/account_account_views.xml',
+        'data/guide.xml',
     ],
     'installable': True,
 }

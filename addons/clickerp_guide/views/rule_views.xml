@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_guide_rule_list" model="ir.ui.view">
+        <field name="name">clickerp.guide.rule.list</field>
+        <field name="model">clickerp.guide.rule</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="model_id"/>
+                <field name="scope"/>
+                <field name="level" widget="badge"/>
+                <field name="title"/>
+                <field name="code" optional="hide"/>
+                <field name="active" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_guide_rule_form" model="ir.ui.view">
+        <field name="name">clickerp.guide.rule.form</field>
+        <field name="model">clickerp.guide.rule</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="alert alert-info" role="alert">
+                        Panduan tampil sebagai banner "Langkah Anda" di atas form. Tulis dengan bahasa awam: apa yang terjadi, apa yang harus dilakukan,
+                        dan nama tombol persis seperti di layar. Standar lengkap: docs/STANDAR_PANDUAN_PENGGUNA.md.
+                    </div>
+                    <group>
+                        <group string="Kapan tampil">
+                            <field name="model_id"/>
+                            <field name="scope"/>
+                            <field name="domain" placeholder='[("state", "=", "draft")]' invisible="scope != 'record'"/>
+                            <field name="group_ids" widget="many2many_tags"/>
+                            <field name="code"/>
+                        </group>
+                        <group string="Tampilan">
+                            <field name="level"/>
+                            <field name="sequence"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <group string="Isi">
+                        <field name="title"/>
+                        <field name="body"/>
+                        <field name="steps" placeholder="Satu langkah per baris"/>
+                    </group>
+                    <group string="Penyorotan (opsional)" invisible="scope == 'screen'">
+                        <field name="highlight_buttons" placeholder="action_confirm,action_cancel"/>
+                        <field name="highlight_fields" placeholder="partner_id,date_order"/>
+                        <field name="field_hints" placeholder="partner_id|Pilih pelanggan"/>
+                        <field name="ai_prompt"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_guide_rule_search" model="ir.ui.view">
+        <field name="name">clickerp.guide.rule.search</field>
+        <field name="model">clickerp.guide.rule</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="title"/><field name="model_id"/><field name="code"/>
+                <filter name="g_model" string="Model" context="{'group_by': 'model_id'}"/>
+                <filter name="g_scope" string="Cakupan" context="{'group_by': 'scope'}"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_guide_rule" model="ir.actions.act_window">
+        <field name="name">Panduan Pengguna</field>
+        <field name="res_model">clickerp.guide.rule</field>
+        <field name="view_mode">list,form</field>
+        <field name="help">Belum ada aturan panduan. Setiap modul ClickERP membawa panduannya sendiri; Anda juga dapat menambah atau mengubah teks panduan di sini.</field>
+    </record>
+    <menuitem id="menu_guide_rule" name="Panduan Pengguna" parent="base.menu_users" action="action_guide_rule" sequence="95" groups="base.group_system"/>
+</odoo>

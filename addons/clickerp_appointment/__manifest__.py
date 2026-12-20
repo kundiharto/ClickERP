@@ -15,6 +15,7 @@
         'views/type_views.xml',
         'views/booking_views.xml',
         'views/menus.xml',
+        'data/guide.xml',
     ],
     'installable': True,
     'application': True,

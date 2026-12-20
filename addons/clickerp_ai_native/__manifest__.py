@@ -15,6 +15,7 @@
         'views/anomaly_views.xml',
         'views/agent_views.xml',
         'views/menus.xml',
+        'data/guide.xml',
     ],
     'assets': {
         'web.assets_backend': ['clickerp_ai_native/static/src/**/*'],

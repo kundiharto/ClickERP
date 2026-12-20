@@ -18,6 +18,7 @@
         'views/merge_wizard_views.xml',
         'views/settings_views.xml',
         'views/menus.xml',
+        'data/guide.xml',
     ],
     'assets': {
         'web.assets_backend': [

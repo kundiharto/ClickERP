@@ -7,3 +7,4 @@ from . import test_wave5
 from . import test_e2e
 from . import test_ui_smoke
 from . import test_tax_id
+from . import test_guide_standard

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Panduan pengguna (standar: docs/STANDAR_PANDUAN_PENGGUNA.md) -->
+    <record id="guide_closing_draft" model="clickerp.guide.rule">
+        <field name="code">guide_closing_draft</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.closing')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'draft')]</field>
+        <field name="level">action</field>
+        <field name="sequence">10</field>
+        <field name="title">Tutup periode: mulai dari peninjauan</field>
+        <field name="body">Sistem memeriksa hal yang biasanya terlewat sebelum periode ditutup.</field>
+        <field name="steps">Klik “Tinjau” dan baca daftar pemeriksaan.
+Selesaikan temuan (mis. jurnal draf), lalu “Periksa Ulang”.</field>
+        <field name="highlight_buttons">action_review,action_refresh_checks</field>
+    </record>
+    <record id="guide_closing_reviewed" model="clickerp.guide.rule">
+        <field name="code">guide_closing_reviewed</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.closing')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'reviewed')]</field>
+        <field name="level">action</field>
+        <field name="sequence">10</field>
+        <field name="title">Peninjauan selesai</field>
+        <field name="body">Bila semua pemeriksaan hijau, periode siap divalidasi.</field>
+        <field name="steps">Klik “Validasi”; buat “Entri Penutup” bila perlu.</field>
+        <field name="highlight_buttons">action_validate,action_closing_entry</field>
+    </record>
+</odoo>

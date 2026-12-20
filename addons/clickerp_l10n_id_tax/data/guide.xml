@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Panduan pengguna (standar: docs/STANDAR_PANDUAN_PENGGUNA.md) -->
+    <record id="guide_vat_draft" model="clickerp.guide.rule">
+        <field name="code">guide_vat_draft</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.tax.vat.period')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'draft')]</field>
+        <field name="level">action</field>
+        <field name="sequence">10</field>
+        <field name="title">Masa PPN belum ditutup</field>
+        <field name="body">Rekap dihitung dari faktur terposting pada masa pajak ini.</field>
+        <field name="steps">Klik “Hitung Ulang dari Pembukuan”.
+Periksa rekap (keluaran, masukan, kurang/lebih bayar).
+Klik “Tutup Masa PPN” lalu laporkan di Coretax.</field>
+        <field name="highlight_buttons">action_compute,action_close</field>
+    </record>
+    <record id="guide_vat_closed" model="clickerp.guide.rule">
+        <field name="code">guide_vat_closed</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.tax.vat.period')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'closed')]</field>
+        <field name="level">success</field>
+        <field name="sequence">10</field>
+        <field name="title">Masa PPN sudah ditutup</field>
+        <field name="body">Angka final. Salah hitung? Klik “Buka Kembali”.</field>
+        <field name="steps">Cetak atau ekspor rekap untuk pelaporan.</field>
+        <field name="highlight_buttons">action_print</field>
+    </record>
+    <record id="guide_wh_draft" model="clickerp.guide.rule">
+        <field name="code">guide_wh_draft</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.tax.withholding')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'draft')]</field>
+        <field name="level">action</field>
+        <field name="sequence">10</field>
+        <field name="title">Bukti potong masih draf</field>
+        <field name="body">Bukti potong belum diterbitkan kepada penerima penghasilan.</field>
+        <field name="steps">Periksa NPWP/NIK, tarif, dan dasar pemotongan.
+Klik “Terbitkan” lalu “Cetak PDF”.</field>
+        <field name="highlight_buttons">action_issue</field>
+    </record>
+</odoo>

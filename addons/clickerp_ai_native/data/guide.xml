@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Panduan pengguna (standar: docs/STANDAR_PANDUAN_PENGGUNA.md) -->
+    <record id="guide_anomaly_open" model="clickerp.guide.rule">
+        <field name="code">guide_anomaly_open</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.anomaly')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'open')]</field>
+        <field name="level">action</field>
+        <field name="sequence">10</field>
+        <field name="title">Ada kejanggalan — mohon dinilai</field>
+        <field name="body">Sistem menemukan data yang menyimpang dari kebiasaan. Penilaian Anda membuat deteksi makin tepat.</field>
+        <field name="steps">Klik “Buka Rekaman” untuk melihat transaksinya.
+Memang janggal? Klik “Konfirmasi”.
+Wajar (mis. memang ada pembelian besar)? Klik “Bukan Anomali” — kelompok ini dibisukan 90 hari.
+Bingung? Klik “Tanya AI”.</field>
+        <field name="highlight_buttons">action_confirm,action_false_positive,action_open_record</field>
+    </record>
+    <record id="guide_anomaly_done" model="clickerp.guide.rule">
+        <field name="code">guide_anomaly_done</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.anomaly')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '!=', 'open')]</field>
+        <field name="level">success</field>
+        <field name="sequence">10</field>
+        <field name="title">Sudah dinilai</field>
+        <field name="body">Keputusan Anda tercatat dan dipakai sistem untuk belajar. Salah menilai? Klik “Buka Kembali”.</field>
+    </record>
+    <record id="guide_anomaly_screen" model="clickerp.guide.rule">
+        <field name="code">guide_anomaly_screen</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.anomaly')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="sequence">10</field>
+        <field name="title">Tidak ada kejanggalan terbuka</field>
+        <field name="body">Sistem memindai tagihan, harga beli, diskon, dan beban setiap hari. Hasil yang mencurigakan muncul di sini.</field>
+        <field name="steps">Ingin memindai sekarang? Pilih “Pindai Anomali Sekarang” dari menu Tindakan pada daftar ini.</field>
+    </record>
+    <record id="guide_policy_off" model="clickerp.guide.rule">
+        <field name="code">guide_policy_off</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.agent.policy')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('mode', '=', 'off')]</field>
+        <field name="level">action</field>
+        <field name="sequence">10</field>
+        <field name="title">Kebijakan ini masih mati</field>
+        <field name="body">Agen belum melakukan apa pun untuk kebijakan ini.</field>
+        <field name="steps">Pilih Mode “Usulkan paket” — agen menyiapkan paket dan Anda yang menyetujui (disarankan untuk mulai).
+Klik “Pratinjau Kandidat” untuk melihat apa yang akan diusulkan.</field>
+        <field name="highlight_fields">mode</field>
+        <field name="field_hints">mode|Mulai dari “Usulkan paket”.</field>
+    </record>
+    <record id="guide_policy_propose" model="clickerp.guide.rule">
+        <field name="code">guide_policy_propose</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.agent.policy')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('mode', '=', 'propose')]</field>
+        <field name="level">action</field>
+        <field name="sequence">10</field>
+        <field name="title">Mode usulan: Anda tetap yang memutuskan</field>
+        <field name="body">Agen menyiapkan paket tindakan; tidak ada yang berubah sebelum Anda menyetujui di AI ▸ Paket Tindakan.</field>
+        <field name="steps">Klik “Jalankan Sekarang” untuk membuat paket.
+Buka AI ▸ Paket Tindakan, periksa, lalu “Setujui”.</field>
+        <field name="highlight_buttons">action_run_now,action_preview</field>
+    </record>
+    <record id="guide_policy_auto" model="clickerp.guide.rule">
+        <field name="code">guide_policy_auto</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.agent.policy')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('mode', '=', 'auto')]</field>
+        <field name="level">warning</field>
+        <field name="sequence">10</field>
+        <field name="title">Mode otomatis — hati-hati</field>
+        <field name="body">Agen menjalankan langkah sendiri dengan hak “Pengguna layanan”. Hanya aktif bila parameter sistem clickerp_agent.auto_enabled = True.</field>
+        <field name="steps">Pastikan batas nominal dan batas harian masuk akal.
+Pastikan Pengguna layanan bukan administrator dan haknya secukupnya.
+Pantau hasilnya di AI ▸ Paket Tindakan; langkah tertentu bisa dibatalkan.</field>
+        <field name="highlight_fields">service_user_id,max_amount,daily_cap</field>
+    </record>
+    <record id="guide_policy_screen" model="clickerp.guide.rule">
+        <field name="code">guide_policy_screen</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.agent.policy')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="sequence">10</field>
+        <field name="title">Belum ada kebijakan agen</field>
+        <field name="body">Kebijakan menentukan pekerjaan rutin apa yang boleh disiapkan atau dijalankan agen, beserta batasnya.</field>
+        <field name="steps">Klik “Baru”, pilih skenario, biarkan Mode “Mati” dulu, lalu coba “Pratinjau Kandidat”.</field>
+    </record>
+</odoo>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Panduan pengguna (standar: docs/STANDAR_PANDUAN_PENGGUNA.md) -->
+    <record id="guide_auto_failed" model="clickerp.guide.rule">
+        <field name="code">guide_auto_failed</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.studio.automation')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'failed')]</field>
+        <field name="level">warning</field>
+        <field name="sequence">10</field>
+        <field name="title">Otomasi berhenti karena galat</field>
+        <field name="body">Otomasi tidak berjalan sampai diaktifkan lagi.</field>
+        <field name="steps">Baca pesan galat di riwayat.
+Perbaiki, lalu klik “Aktifkan lagi”.</field>
+        <field name="highlight_buttons">action_resume</field>
+    </record>
+    <record id="guide_auto_paused" model="clickerp.guide.rule">
+        <field name="code">guide_auto_paused</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.studio.automation')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'paused')]</field>
+        <field name="level">action</field>
+        <field name="sequence">10</field>
+        <field name="title">Otomasi dijeda</field>
+        <field name="body">Tidak berjalan sampai diaktifkan lagi.</field>
+        <field name="steps">Klik “Aktifkan lagi” bila siap.</field>
+        <field name="highlight_buttons">action_resume</field>
+    </record>
+</odoo>

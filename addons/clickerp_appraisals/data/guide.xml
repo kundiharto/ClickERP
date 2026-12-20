@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Panduan pengguna (standar: docs/STANDAR_PANDUAN_PENGGUNA.md) -->
+    <record id="guide_appr_draft" model="clickerp.guide.rule">
+        <field name="code">guide_appr_draft</field>
+        <field name="model_id" search="[('model', '=', 'hr.appraisal')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'draft')]</field>
+        <field name="level">action</field>
+        <field name="sequence">10</field>
+        <field name="title">Penilaian belum dimulai</field>
+        <field name="body">Penilaian belum terlihat oleh karyawan.</field>
+        <field name="steps">Lengkapi penilai dan tujuan.
+Klik “Konfirmasi”.</field>
+        <field name="highlight_buttons">action_confirm</field>
+    </record>
+    <record id="guide_appr_pending" model="clickerp.guide.rule">
+        <field name="code">guide_appr_pending</field>
+        <field name="model_id" search="[('model', '=', 'hr.appraisal')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'pending')]</field>
+        <field name="level">action</field>
+        <field name="sequence">10</field>
+        <field name="title">Penilaian berjalan</field>
+        <field name="body">Kumpulkan umpan balik lalu lakukan pembahasan.</field>
+        <field name="steps">Klik “Minta Umpan Balik” dan “Jadwalkan Rapat”.
+Setelah rapat, klik “Tandai Selesai”.</field>
+        <field name="highlight_buttons">action_done,action_schedule_meeting</field>
+    </record>
+</odoo>

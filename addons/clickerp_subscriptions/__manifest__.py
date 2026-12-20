@@ -16,6 +16,7 @@
         'views/plan_views.xml',
         'views/report_views.xml',
         'views/menus.xml',
+        'data/guide.xml',
     ],
     'installable': True,
     'application': True,

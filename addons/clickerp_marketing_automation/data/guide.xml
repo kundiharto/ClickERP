@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Panduan pengguna (standar: docs/STANDAR_PANDUAN_PENGGUNA.md) -->
+    <record id="guide_campaign_draft" model="clickerp.guide.rule">
+        <field name="code">guide_campaign_draft</field>
+        <field name="model_id" search="[('model', '=', 'marketing.campaign')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'draft')]</field>
+        <field name="level">action</field>
+        <field name="sequence">10</field>
+        <field name="title">Kampanye belum berjalan</field>
+        <field name="body">Rancang alur dulu, uji, baru mulai.</field>
+        <field name="steps">Tambah aktivitas (email/SMS/jeda/cabang).
+Klik “Tes” pada satu rekaman untuk mencoba.
+Klik “Mulai”.</field>
+        <field name="highlight_buttons">action_open_test_wizard,action_start</field>
+    </record>
+    <record id="guide_campaign_running" model="clickerp.guide.rule">
+        <field name="code">guide_campaign_running</field>
+        <field name="model_id" search="[('model', '=', 'marketing.campaign')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'running')]</field>
+        <field name="level">success</field>
+        <field name="sequence">10</field>
+        <field name="title">Kampanye berjalan</field>
+        <field name="body">Peserta diproses otomatis. Memantau: tab Peserta dan Pelaporan.</field>
+        <field name="steps">Butuh jeda? Klik “Hentikan”.</field>
+    </record>
+</odoo>

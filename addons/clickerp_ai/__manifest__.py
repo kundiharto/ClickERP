@@ -10,6 +10,7 @@
     'data': [
         'security/ir.access.csv',
         'views/ai_views.xml',
+        'data/guide.xml',
     ],
     'assets': {
         'web.assets_backend': ['clickerp_ai/static/src/**/*'],

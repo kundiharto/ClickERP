@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Panduan pengguna (standar: docs/STANDAR_PANDUAN_PENGGUNA.md) -->
+    <record id="guide_so_draft" model="clickerp.guide.rule">
+        <field name="code">guide_so_draft</field>
+        <field name="model_id" search="[('model', '=', 'sale.order')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', 'in', ('draft', 'sent')), ('plan_id', '=', False)]</field>
+        <field name="level">action</field>
+        <field name="sequence">10</field>
+        <field name="title">Penawaran belum dikonfirmasi</field>
+        <field name="body">Stok dan faktur belum terpengaruh sampai pesanan dikonfirmasi.</field>
+        <field name="steps">Isi pelanggan dan baris produk.
+Klik “Kirim” untuk mengirim ke pelanggan, atau “Konfirmasi” bila sudah deal.</field>
+        <field name="highlight_buttons">action_quotation_send,action_confirm</field>
+        <field name="highlight_fields">partner_id</field>
+    </record>
+    <record id="guide_so_sale" model="clickerp.guide.rule">
+        <field name="code">guide_so_sale</field>
+        <field name="model_id" search="[('model', '=', 'sale.order')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'sale'), ('invoice_status', '=', 'to invoice'), ('plan_id', '=', False)]</field>
+        <field name="level">action</field>
+        <field name="sequence">10</field>
+        <field name="title">Pesanan terkonfirmasi</field>
+        <field name="body">Langkah berikutnya: kirim barang/jasa dan tagih.</field>
+        <field name="steps">Klik “Buat Faktur”.
+Barang fisik: proses pengiriman dari menu Inventaris.</field>
+    </record>
+    <record id="guide_po_draft" model="clickerp.guide.rule">
+        <field name="code">guide_po_draft</field>
+        <field name="model_id" search="[('model', '=', 'purchase.order')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', 'in', ('draft', 'sent'))]</field>
+        <field name="level">action</field>
+        <field name="sequence">10</field>
+        <field name="title">Permintaan pembelian belum dikonfirmasi</field>
+        <field name="body">Pemasok belum menerima pesanan.</field>
+        <field name="steps">Isi pemasok dan produk, lalu “Kirim RFQ” atau langsung “Konfirmasi Pesanan”.
+Bila perlu persetujuan, ajukan lewat “Minta Persetujuan” (Tindakan).</field>
+        <field name="highlight_buttons">button_confirm</field>
+    </record>
+    <record id="guide_po_toapprove" model="clickerp.guide.rule">
+        <field name="code">guide_po_toapprove</field>
+        <field name="model_id" search="[('model', '=', 'purchase.order')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'to approve')]</field>
+        <field name="level">action</field>
+        <field name="sequence">10</field>
+        <field name="title">Menunggu persetujuan</field>
+        <field name="body">Nilai pembelian melewati batas persetujuan.</field>
+        <field name="steps">Penyetuju: klik “Setujui”.</field>
+        <field name="highlight_buttons">button_approve</field>
+    </record>
+    <record id="guide_move_draft" model="clickerp.guide.rule">
+        <field name="code">guide_move_draft</field>
+        <field name="model_id" search="[('model', '=', 'account.move')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'draft')]</field>
+        <field name="level">action</field>
+        <field name="sequence">10</field>
+        <field name="title">Dokumen akuntansi masih draf</field>
+        <field name="body">Belum masuk pembukuan sampai diposting.</field>
+        <field name="steps">Periksa pihak, tanggal, baris, dan pajak.
+Klik “Konfirmasi”/“Posting”.</field>
+        <field name="highlight_buttons">action_post</field>
+    </record>
+    <record id="guide_move_unpaid" model="clickerp.guide.rule">
+        <field name="code">guide_move_unpaid</field>
+        <field name="model_id" search="[('model', '=', 'account.move')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'posted'), ('move_type', 'in', ('out_invoice', 'in_invoice')), ('payment_state', 'in', ('not_paid', 'partial'))]</field>
+        <field name="level">action</field>
+        <field name="sequence">10</field>
+        <field name="title">Faktur belum lunas</field>
+        <field name="body">Catat pembayaran saat uang diterima/dibayar.</field>
+        <field name="steps">Klik “Daftarkan Pembayaran”.</field>
+        <field name="highlight_buttons">action_register_payment</field>
+    </record>
+    <record id="guide_picking_ready" model="clickerp.guide.rule">
+        <field name="code">guide_picking_ready</field>
+        <field name="model_id" search="[('model', '=', 'stock.picking')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'assigned')]</field>
+        <field name="level">action</field>
+        <field name="sequence">10</field>
+        <field name="title">Barang siap diproses</field>
+        <field name="body">Stok sudah dialokasikan.</field>
+        <field name="steps">Isi jumlah yang benar-benar diproses.
+Klik “Validasi” untuk memindahkan stok.</field>
+        <field name="highlight_buttons">button_validate</field>
+    </record>
+    <record id="guide_picking_wait" model="clickerp.guide.rule">
+        <field name="code">guide_picking_wait</field>
+        <field name="model_id" search="[('model', '=', 'stock.picking')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', 'in', ('confirmed', 'waiting'))]</field>
+        <field name="level">warning</field>
+        <field name="sequence">10</field>
+        <field name="title">Menunggu stok</field>
+        <field name="body">Stok belum cukup untuk memenuhi transfer ini.</field>
+        <field name="steps">Cek ketersediaan di tab Operasi, atau buat pembelian/produksi untuk produknya.</field>
+    </record>
+    <record id="guide_mo_confirmed" model="clickerp.guide.rule">
+        <field name="code">guide_mo_confirmed</field>
+        <field name="model_id" search="[('model', '=', 'mrp.production')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'confirmed')]</field>
+        <field name="level">action</field>
+        <field name="sequence">10</field>
+        <field name="title">Perintah produksi siap dikerjakan</field>
+        <field name="steps">Klik “Mulai” lalu catat konsumsi dan hasil.
+Atau gunakan layar Shop Floor.</field>
+    </record>
+    <record id="guide_so_screen" model="clickerp.guide.rule">
+        <field name="code">guide_so_screen</field>
+        <field name="model_id" search="[('model', '=', 'sale.order')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="sequence">10</field>
+        <field name="title">Belum ada penawaran atau pesanan</field>
+        <field name="body">Mulai dengan membuat penawaran untuk pelanggan.</field>
+        <field name="steps">Klik “Baru”, pilih pelanggan dan produk.</field>
+    </record>
+</odoo>

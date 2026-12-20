@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Panduan pengguna (standar: docs/STANDAR_PANDUAN_PENGGUNA.md) -->
+    <record id="guide_batch_draft" model="clickerp.guide.rule">
+        <field name="code">guide_batch_draft</field>
+        <field name="model_id" search="[('model', '=', 'account.batch.payment')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'draft')]</field>
+        <field name="level">action</field>
+        <field name="sequence">10</field>
+        <field name="title">Batch pembayaran masih draf</field>
+        <field name="body">File ke bank belum dibuat.</field>
+        <field name="steps">Periksa daftar pembayaran dan rekening tujuan.
+Klik “Validasi” — file ekspor bank dibuat (bisa butuh persetujuan).</field>
+        <field name="highlight_buttons">validate_batch</field>
+    </record>
+    <record id="guide_batch_sent" model="clickerp.guide.rule">
+        <field name="code">guide_batch_sent</field>
+        <field name="model_id" search="[('model', '=', 'account.batch.payment')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'sent')]</field>
+        <field name="level">action</field>
+        <field name="sequence">10</field>
+        <field name="title">File sudah dibuat — kirim ke bank</field>
+        <field name="body">Unggah file ekspor ke internet banking. Setelah bank memproses, mutasi bank akan merekonsiliasinya.</field>
+        <field name="steps">Unduh file di lampiran.
+Ada kesalahan? Klik “Kembali ke Draf”.</field>
+        <field name="highlight_buttons">action_print</field>
+    </record>
+</odoo>

@@ -5,7 +5,7 @@ from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 
 from .ai_provider import AiProviderError, provider_from_config
-from .ai_tools import BLOCKED_MODELS, METHOD_WHITELIST, TOOL_SPECS, run_tool
+from .ai_tools import BLOCKED_MODELS, METHOD_LABELS, METHOD_WHITELIST, TOOL_SPECS, run_tool
 
 MAX_STEPS = 8
 MAX_TOOLS_PER_STEP = 6
@@ -157,6 +157,7 @@ class AiAction(models.Model):
     _name = 'clickerp.ai.action'
     _description = 'Usulan tindakan AI (butuh persetujuan)'
     _order = 'id desc'
+    _rec_name = 'summary'
 
     conversation_id = fields.Many2one('clickerp.ai.conversation', required=True, ondelete='cascade', index=True)
     user_id = fields.Many2one('res.users', 'Pengguna', required=True, index=True, ondelete='cascade')
@@ -171,7 +172,37 @@ class AiAction(models.Model):
         [('pending', 'Menunggu'), ('running', 'Berjalan'), ('done', 'Terlaksana'),
          ('rejected', 'Ditolak'), ('failed', 'Gagal')], default='pending', required=True, index=True, string='Status')
     result = fields.Char('Hasil')
-    executed_at = fields.Datetime()
+    executed_at = fields.Datetime('Dijalankan pada')
+    is_owner = fields.Boolean(compute='_compute_is_owner')
+    detail_html = fields.Html('Yang akan dilakukan', compute='_compute_detail_html', sanitize=False)
+
+    def _compute_is_owner(self):
+        for rec in self:
+            rec.is_owner = rec.user_id == self.env.user
+
+    @api.depends('kind', 'model', 'res_ids', 'values', 'method', 'summary')
+    def _compute_detail_html(self):
+        for rec in self:
+            rec.detail_html = rec._detail_html()
+
+    def _detail_html(self):
+        """Uraian awam tentang isi usulan (tanpa JSON). Modul lain menambah jenis baru dengan menimpa metode ini."""
+        self.ensure_one()
+        from markupsafe import Markup, escape
+        label = {'create': 'Membuat rekaman baru', 'write': 'Mengubah rekaman', 'method': 'Menjalankan aksi'}.get(self.kind)
+        if not label:
+            return Markup('')
+        parts = [Markup('<p><b>%s</b> pada <code>%s</code>') % (label, self.model)]
+        if self.method:
+            parts.append(Markup(' — aksi <b>%s</b>') % METHOD_LABELS.get(self.method, self.method))
+        if self.res_ids:
+            names = self.env[self.model].browse(self.res_ids).exists().mapped('display_name') if self.model in self.env else []
+            parts.append(Markup(' pada: %s') % ', '.join(names[:10]))
+        parts.append(Markup('</p>'))
+        if self.values:
+            rows = Markup('').join(Markup('<tr><td>%s</td><td>%s</td></tr>') % (k, v) for k, v in self.values.items())
+            parts.append(Markup('<table class="table table-sm w-auto"><thead><tr><th>Kolom</th><th>Nilai baru</th></tr></thead><tbody>%s</tbody></table>') % rows)
+        return Markup('').join(parts)
 
     def _ui(self):
         self.ensure_one()

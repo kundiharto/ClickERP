@@ -10,6 +10,7 @@
         'security/ir.access.csv',
         'views/budget_views.xml',
         'data/report.xml',
+        'data/guide.xml',
     ],
     'installable': True,
 }

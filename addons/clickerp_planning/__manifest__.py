@@ -17,6 +17,7 @@
         'views/config_views.xml',
         'views/employee_views.xml',
         'views/menus.xml',
+        'data/guide.xml',
     ],
     'assets': {
         'web.assets_backend': [

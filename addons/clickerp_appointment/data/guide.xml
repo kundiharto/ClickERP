@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Panduan pengguna (standar: docs/STANDAR_PANDUAN_PENGGUNA.md) -->
+    <record id="guide_booking_pending" model="clickerp.guide.rule">
+        <field name="code">guide_booking_pending</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.appointment.booking')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'pending')]</field>
+        <field name="level">action</field>
+        <field name="sequence">10</field>
+        <field name="title">Janji temu menunggu konfirmasi</field>
+        <field name="body">Pelanggan sudah memesan; belum ada kepastian dari Anda.</field>
+        <field name="steps">Cek jadwal Anda.
+Klik “Konfirmasi” bila bisa atau “Tolak” bila tidak.</field>
+        <field name="highlight_buttons">action_confirm,action_decline</field>
+    </record>
+    <record id="guide_booking_confirmed" model="clickerp.guide.rule">
+        <field name="code">guide_booking_confirmed</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.appointment.booking')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'confirmed')]</field>
+        <field name="level">success</field>
+        <field name="sequence">10</field>
+        <field name="title">Janji temu dikonfirmasi</field>
+        <field name="body">Pelanggan sudah mendapat kepastian. Berhalangan? Klik “Batalkan”.</field>
+    </record>
+    <record id="guide_booking_screen" model="clickerp.guide.rule">
+        <field name="code">guide_booking_screen</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.appointment.booking')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="sequence">10</field>
+        <field name="title">Belum ada janji temu</field>
+        <field name="body">Pemesanan dari halaman publik atau yang Anda buat sendiri muncul di sini.</field>
+    </record>
+</odoo>

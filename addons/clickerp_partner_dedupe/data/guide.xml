@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Panduan pengguna (standar: docs/STANDAR_PANDUAN_PENGGUNA.md) -->
+    <record id="guide_dup_pending" model="clickerp.guide.rule">
+        <field name="code">guide_dup_pending</field>
+        <field name="model_id" search="[('model', '=', 'partner.duplicate.candidate')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('status', '=', 'pending')]</field>
+        <field name="level">action</field>
+        <field name="sequence">10</field>
+        <field name="title">Dua kontak ini diduga sama</field>
+        <field name="body">Skor kemiripan dan alasannya ada di bawah.</field>
+        <field name="steps">Klik “Bandingkan &amp; Gabung” untuk melihat berdampingan.
+Memang berbeda? Klik “Tandai Bukan Duplikat”.</field>
+        <field name="highlight_buttons">action_compare_merge,action_mark_not_duplicate</field>
+    </record>
+</odoo>

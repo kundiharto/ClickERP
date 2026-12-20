@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Panduan pengguna (standar: docs/STANDAR_PANDUAN_PENGGUNA.md) -->
+    <record id="guide_asset_draft" model="clickerp.guide.rule">
+        <field name="code">guide_asset_draft</field>
+        <field name="model_id" search="[('model', '=', 'account.asset')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'draft')]</field>
+        <field name="level">action</field>
+        <field name="sequence">10</field>
+        <field name="title">Aset masih draf</field>
+        <field name="body">Penyusutan belum berjalan.</field>
+        <field name="steps">Isi nilai perolehan, tanggal, dan metode.
+Klik “Konfirmasi” — jadwal penyusutan dibuat.</field>
+        <field name="highlight_buttons">validate</field>
+    </record>
+    <record id="guide_asset_open" model="clickerp.guide.rule">
+        <field name="code">guide_asset_open</field>
+        <field name="model_id" search="[('model', '=', 'account.asset')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'open')]</field>
+        <field name="level">action</field>
+        <field name="sequence">10</field>
+        <field name="title">Aset berjalan</field>
+        <field name="body">Penyusutan diposting sesuai jadwal. Anda juga bisa memposting yang sudah jatuh tempo sekarang.</field>
+        <field name="steps">“Posting Penyusutan Jatuh Tempo” untuk mengejar jadwal.
+Aset dijual atau dihentikan? Klik “Jual / Lepas”.</field>
+        <field name="highlight_buttons">action_post_due</field>
+    </record>
+    <record id="guide_asset_screen" model="clickerp.guide.rule">
+        <field name="code">guide_asset_screen</field>
+        <field name="model_id" search="[('model', '=', 'account.asset')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="sequence">10</field>
+        <field name="title">Belum ada aset tetap</field>
+        <field name="body">Catat aset agar penyusutannya dihitung dan dijurnal otomatis.</field>
+        <field name="steps">Klik “Baru”, isi nilai dan masa manfaat, lalu “Konfirmasi”.</field>
+    </record>
+</odoo>

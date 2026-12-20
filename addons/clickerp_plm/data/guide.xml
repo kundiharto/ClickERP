@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Panduan pengguna (standar: docs/STANDAR_PANDUAN_PENGGUNA.md) -->
+    <record id="guide_eco_draft" model="clickerp.guide.rule">
+        <field name="code">guide_eco_draft</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.eco')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'draft')]</field>
+        <field name="level">action</field>
+        <field name="sequence">10</field>
+        <field name="title">Perubahan rekayasa (ECO) masih draf</field>
+        <field name="body">BoM asli tidak berubah sampai ECO diterapkan.</field>
+        <field name="steps">Klik “Buat / Buka Revisi BoM”, ubah komponen/operasi.
+Klik “Bandingkan Perubahan”, lalu “Tahap Berikutnya”.</field>
+        <field name="highlight_buttons">action_new_revision,action_compute_changes,action_next_stage</field>
+    </record>
+    <record id="guide_eco_progress" model="clickerp.guide.rule">
+        <field name="code">guide_eco_progress</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.eco')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'progress')]</field>
+        <field name="level">action</field>
+        <field name="sequence">10</field>
+        <field name="title">ECO dalam proses</field>
+        <field name="body">Tinjau dan setujui sesuai tahapnya.</field>
+        <field name="steps">Bila tahap terakhir sudah disetujui, klik “Terapkan Perubahan”.</field>
+        <field name="highlight_buttons">action_apply</field>
+    </record>
+</odoo>

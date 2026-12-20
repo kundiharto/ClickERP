@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Panduan pengguna (standar: docs/STANDAR_PANDUAN_PENGGUNA.md) -->
+    <record id="guide_sign_draft" model="clickerp.guide.rule">
+        <field name="code">guide_sign_draft</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.sign.request')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'draft')]</field>
+        <field name="level">action</field>
+        <field name="sequence">10</field>
+        <field name="title">Permintaan tanda tangan masih draf</field>
+        <field name="body">Belum ada yang menerima dokumen ini.</field>
+        <field name="steps">Pastikan penandatangan dan kolom tanda tangan sudah benar.
+Klik “Kirim” — penandatangan menerima tautan lewat email.</field>
+        <field name="highlight_buttons">action_send</field>
+    </record>
+    <record id="guide_sign_sent" model="clickerp.guide.rule">
+        <field name="code">guide_sign_sent</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.sign.request')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'sent')]</field>
+        <field name="level">action</field>
+        <field name="sequence">10</field>
+        <field name="title">Menunggu penandatangan</field>
+        <field name="body">Dokumen sudah dikirim, belum semua pihak menandatangani.</field>
+        <field name="steps">Belum ada respons? Klik “Kirim Ulang / Ingatkan”.
+Salah kirim? Klik “Batalkan”.</field>
+        <field name="highlight_buttons">action_resend,action_cancel</field>
+    </record>
+    <record id="guide_sign_signed" model="clickerp.guide.rule">
+        <field name="code">guide_sign_signed</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.sign.request')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'signed')]</field>
+        <field name="level">success</field>
+        <field name="sequence">10</field>
+        <field name="title">Sudah ditandatangani semua pihak</field>
+        <field name="body">Dokumen final dan sertifikat penyelesaian tersedia. Catatan: ini bukan tanda tangan elektronik tersertifikasi PSrE.</field>
+        <field name="steps">Klik “Unduh Dokumen” untuk menyimpan salinannya.</field>
+        <field name="highlight_buttons">action_open_signed</field>
+    </record>
+    <record id="guide_sign_refused" model="clickerp.guide.rule">
+        <field name="code">guide_sign_refused</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.sign.request')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', 'in', ('refused', 'expired', 'cancel'))]</field>
+        <field name="level">warning</field>
+        <field name="sequence">10</field>
+        <field name="title">Ditolak oleh penandatangan</field>
+        <field name="body">Lihat alasan di catatan di bawah.</field>
+        <field name="steps">Perbaiki dokumen lalu klik “Kembali ke Draf” dan kirim ulang.</field>
+        <field name="highlight_buttons">action_back_to_draft</field>
+    </record>
+    <record id="guide_sign_screen" model="clickerp.guide.rule">
+        <field name="code">guide_sign_screen</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.sign.request')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="sequence">10</field>
+        <field name="title">Belum ada permintaan tanda tangan</field>
+        <field name="body">Kirim dokumen untuk ditandatangani secara online dan lacak statusnya di sini.</field>
+        <field name="steps">Buka Templat, pilih dokumen, lalu “Minta Tanda Tangan”.</field>
+    </record>
+</odoo>

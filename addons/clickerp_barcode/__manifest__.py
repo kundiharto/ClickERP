@@ -14,6 +14,7 @@
         'report/barcode_reports.xml',
         'views/barcode_views.xml',
         'views/menus.xml',
+        'data/guide.xml',
     ],
     'assets': {
         'web.assets_backend': [

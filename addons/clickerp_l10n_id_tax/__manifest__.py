@@ -19,6 +19,7 @@
         'views/inherit_views.xml',
         'views/menus.xml',
         'report/reports.xml',
+        'data/guide.xml',
     ],
     'installable': True,
 }

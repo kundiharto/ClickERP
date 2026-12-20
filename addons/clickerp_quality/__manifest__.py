@@ -14,6 +14,7 @@
         'views/quality_views.xml',
         'views/integration_views.xml',
         'views/menus.xml',
+        'data/guide.xml',
     ],
     'installable': True,
     'application': True,

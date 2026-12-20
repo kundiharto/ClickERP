@@ -51,10 +51,48 @@
             </list>
         </field>
     </record>
+
+    <record id="view_ai_action_form" model="ir.ui.view">
+        <field name="name">clickerp.ai.action.form</field>
+        <field name="model">clickerp.ai.action</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0">
+                <header>
+                    <button name="action_approve" type="object" string="Setujui &amp; Jalankan" class="btn-primary"
+                            invisible="state != 'pending' or not is_owner"
+                            confirm="Tindakan di bawah akan dijalankan sekarang dengan hak akses Anda. Lanjutkan?"/>
+                    <button name="action_reject" type="object" string="Tolak" invisible="state != 'pending' or not is_owner"/>
+                    <field name="state" widget="statusbar" statusbar_visible="pending,done"/>
+                </header>
+                <sheet>
+                    <h2><field name="summary" readonly="1" nolabel="1"/></h2>
+                    <group>
+                        <group>
+                            <field name="user_id" string="Pemilik (yang memutuskan)"/>
+                            <field name="kind" string="Jenis usulan"/>
+                            <field name="create_date" string="Diusulkan pada"/>
+                            <field name="is_owner" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="executed_at"/>
+                            <field name="conversation_id" string="Percakapan"/>
+                        </group>
+                    </group>
+                    <separator string="Yang akan dilakukan"/>
+                    <field name="detail_html" readonly="1" nolabel="1"/>
+                    <separator string="Hasil" invisible="not result"/>
+                    <field name="result" readonly="1" nolabel="1" invisible="not result"/>
+                    <group string="Data teknis (untuk audit)" invisible="1">
+                        <field name="model"/><field name="method"/><field name="res_ids"/><field name="values"/><field name="tool_use_id"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
     <record id="action_ai_action" model="ir.actions.act_window">
         <field name="name">Usulan Tindakan AI</field>
         <field name="res_model">clickerp.ai.action</field>
-        <field name="view_mode">list</field>
+        <field name="view_mode">list,form</field>
     </record>
 
     <record id="view_ai_settings" model="ir.ui.view">

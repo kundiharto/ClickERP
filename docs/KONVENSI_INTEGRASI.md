@@ -28,3 +28,6 @@ Lihat `docs/IZIN_DAN_PERAN.md`. Ringkas: berikan **peran**, bukan grup satu per 
 
 ## 5. Pengaturan
 Semua pengaturan dapat dijangkau dari **Pengaturan ▸ ClickERP** (pengguna & peran, AI, gerbang persetujuan, dokumen, sentralisasi, planning). Pengaturan baru dipasang sebagai item menu di sana.
+
+## 6. Panduan pengguna (wajib)
+Setiap modul/fitur baru wajib mengikuti **`docs/STANDAR_PANDUAN_PENGGUNA.md`**: panduan per status (`data/guide.xml`), bantuan layar kosong, penyorotan tombol, `help=` pada field penting, form sendiri dengan nama rekaman yang bermakna, dan galat yang menyebut langkah perbaikan. Ditegakkan oleh `clickerp_roles/tests/test_guide_standard.py`.

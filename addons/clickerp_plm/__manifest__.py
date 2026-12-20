@@ -12,6 +12,7 @@
         'data/plm_data.xml',
         'views/plm_views.xml',
         'views/menus.xml',
+        'data/guide.xml',
     ],
     'installable': True,
 }

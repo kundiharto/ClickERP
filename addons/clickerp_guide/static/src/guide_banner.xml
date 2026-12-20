@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="clickerp_guide.Banner">
+        <t t-if="this.state.guides.length">
+            <div t-if="this.state.off" class="o_clickerp_guide_chip" role="button" t-on-click="() => this.setOff(false)">
+                <i class="fa fa-lightbulb-o me-1"/>Tampilkan panduan
+            </div>
+            <div t-else="" class="o_clickerp_guide">
+                <div t-foreach="this.state.guides" t-as="g" t-key="g.code" t-attf-class="o_clickerp_card o_clickerp_card_{{g.level}}">
+                    <div class="o_clickerp_card_head" role="button" t-on-click="this.toggleCollapsed">
+                        <i t-attf-class="fa {{this.icon(g.level)}} o_clickerp_card_icon"/>
+                        <span class="o_clickerp_card_label" t-out="this.label(g.level)"/>
+                        <span class="o_clickerp_card_title" t-out="g.title"/>
+                        <i t-attf-class="fa {{this.state.collapsed ? 'fa-chevron-down' : 'fa-chevron-up'}} ms-auto text-muted"/>
+                    </div>
+                    <div t-if="!this.state.collapsed" class="o_clickerp_card_body">
+                        <p t-if="g.body" class="o_clickerp_card_text" t-out="g.body"/>
+                        <ol t-if="g.steps.length" class="o_clickerp_card_steps">
+                            <li t-foreach="g.steps" t-as="s" t-key="s_index" t-out="s"/>
+                        </ol>
+                        <div class="o_clickerp_card_actions">
+                            <button t-if="this.hasAi and g_index === 0" type="button" class="btn btn-sm btn-link p-0 me-3" t-on-click="() => this.askAi(g)">
+                                <i class="fa fa-magic me-1"/>Tanya AI
+                            </button>
+                            <button t-if="g_index === 0" type="button" class="btn btn-sm btn-link p-0 text-muted" t-on-click="() => this.setOff(true)">
+                                Sembunyikan panduan
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </t>
+
+    <t t-inherit="web.FormView" t-inherit-mode="extension">
+        <xpath expr="(//t[@t-component='this.props.Renderer'])[last()]" position="before">
+            <t t-if="!this.env.inDialog">
+                <GuideBanner record="this.model.root" model="this.model"/>
+            </t>
+        </xpath>
+    </t>
+</templates>

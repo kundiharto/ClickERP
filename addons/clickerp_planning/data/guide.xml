@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Panduan pengguna (standar: docs/STANDAR_PANDUAN_PENGGUNA.md) -->
+    <record id="guide_slot_draft" model="clickerp.guide.rule">
+        <field name="code">guide_slot_draft</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.planning.slot')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'draft')]</field>
+        <field name="level">action</field>
+        <field name="sequence">10</field>
+        <field name="title">Shift masih draf — karyawan belum melihatnya</field>
+        <field name="body">Shift baru terlihat oleh karyawan setelah diterbitkan.</field>
+        <field name="steps">Periksa jam dan peran.
+Klik “Terbitkan” (atau “Terbitkan &amp; Kirim” dari daftar untuk memberi tahu karyawan).</field>
+        <field name="highlight_buttons">action_publish</field>
+    </record>
+    <record id="guide_slot_published" model="clickerp.guide.rule">
+        <field name="code">guide_slot_published</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.planning.slot')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'published')]</field>
+        <field name="level">success</field>
+        <field name="sequence">10</field>
+        <field name="title">Shift sudah diterbitkan</field>
+        <field name="body">Karyawan dapat melihat shift ini. Perlu perubahan? Klik “Jadikan Draf”, ubah, lalu terbitkan lagi.</field>
+    </record>
+    <record id="guide_slot_screen" model="clickerp.guide.rule">
+        <field name="code">guide_slot_screen</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.planning.slot')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="sequence">10</field>
+        <field name="title">Belum ada shift</field>
+        <field name="body">Atur jadwal kerja tim di sini.</field>
+        <field name="steps">Gunakan tampilan Grid: klik sel untuk menambah shift, atau “Rencana Otomatis”.</field>
+    </record>
+</odoo>

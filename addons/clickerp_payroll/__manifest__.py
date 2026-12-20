@@ -22,6 +22,7 @@
         'wizard/payslip_wizard_views.xml',
         'report/payslip_report.xml',
         'views/menus.xml',
+        'data/guide.xml',
     ],
     'installable': True,
     'application': True,

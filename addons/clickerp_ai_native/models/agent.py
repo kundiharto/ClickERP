@@ -13,7 +13,7 @@ from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 
 from odoo.addons.clickerp_ai.models.ai_tools import (
-    METHOD_WHITELIST, ToolError, _blocked, _check_values, _get_model, _propose, register_tool)
+    METHOD_LABELS, METHOD_WHITELIST, ToolError, _blocked, _check_values, _get_model, _propose, register_tool)
 
 _logger = logging.getLogger(__name__)
 
@@ -102,6 +102,25 @@ class AiAction(models.Model):
     policy_id = fields.Many2one('clickerp.agent.policy', string='Kebijakan agen', ondelete='set null', index=True)
     auto_run = fields.Boolean('Dijalankan otomatis oleh agen', readonly=True)
     undone = fields.Boolean('Sudah dibatalkan', readonly=True)
+
+    @api.depends('steps')
+    def _compute_detail_html(self):
+        super()._compute_detail_html()
+
+    def _detail_html(self):
+        from markupsafe import Markup, escape
+        if self.kind != 'plan':
+            return super()._detail_html()
+        rows = Markup('')
+        for i, s in enumerate(self.steps or [], 1):
+            names = ''
+            if s.get('model') in self.env and s.get('res_ids'):
+                names = ', '.join(self.env[s['model']].browse(s['res_ids']).exists().mapped('display_name')[:5])
+            what = {'method': METHOD_LABELS.get(s.get('method'), 'Jalankan %s' % s.get('method')), 'write': 'Ubah data', 'create': 'Buat data baru'}.get(s.get('kind'), '?')
+            rows += Markup('<tr><td>%s</td><td><b>%s</b> pada <code>%s</code> %s</td><td>%s</td></tr>') % (
+                i, what, s.get('model'), names, s.get('reason') or '')
+        return Markup('<p>Semua langkah dijalankan <b>berurutan dalam satu transaksi</b>: jika satu gagal, tidak ada yang berubah.</p>'
+                      '<table class="table table-sm"><thead><tr><th>#</th><th>Tindakan</th><th>Alasan</th></tr></thead><tbody>%s</tbody></table>') % rows
 
     def _ui(self):
         res = super()._ui()

@@ -22,6 +22,7 @@
         'data/portal_entries.xml',
         'views/adoption_views.xml',
         'views/settings_menu.xml',
+        'data/guide.xml',
     ],
     'installable': True,
     'application': False,

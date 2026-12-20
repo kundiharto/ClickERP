@@ -5,7 +5,7 @@
     'category': 'Hidden',
     'author': 'ClickERP',
     'license': 'LGPL-3',
-    'depends': ['web', 'mail', 'portal', 'digest'],
+    'depends': ['web', 'mail', 'portal', 'digest', 'clickerp_guide'],
     'data': [
         'views/webclient_templates.xml',
         'views/footer_templates.xml',

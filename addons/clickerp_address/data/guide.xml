@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Panduan pengguna (standar: docs/STANDAR_PANDUAN_PENGGUNA.md) -->
+    <record id="guide_addr_review" model="clickerp.guide.rule">
+        <field name="code">guide_addr_review</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.partner.address')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('status', '=', 'needs_review')]</field>
+        <field name="level">warning</field>
+        <field name="sequence">10</field>
+        <field name="title">Alamat perlu ditinjau</field>
+        <field name="body">Alamat diisi manual atau tidak cocok dengan master wilayah — bisa mengganggu pengiriman dan faktur pajak.</field>
+        <field name="steps">Pilih provinsi, kota, dan kecamatan dari daftar.
+Cocok? Klik “Tandai Terverifikasi”.</field>
+    </record>
+</odoo>

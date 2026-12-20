@@ -19,6 +19,7 @@
         'views/host_views.xml',
         'views/hygiene_views.xml',
         'views/menus.xml',
+        'data/guide.xml',
     ],
     'assets': {
         'web.assets_backend': [

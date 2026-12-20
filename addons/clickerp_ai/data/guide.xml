@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Panduan pengguna (standar: docs/STANDAR_PANDUAN_PENGGUNA.md) -->
+    <record id="guide_ai_action_pending" model="clickerp.guide.rule">
+        <field name="code">guide_ai_action_pending</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.ai.action')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'pending'), ('user_id', '=', uid)]</field>
+        <field name="level">action</field>
+        <field name="sequence">10</field>
+        <field name="title">Menunggu keputusan Anda — belum ada yang berubah</field>
+        <field name="body">AI mengusulkan tindakan di bawah. Data baru berubah setelah Anda menyetujuinya.</field>
+        <field name="steps">Baca bagian “Yang akan dilakukan” di bawah ini.
+Setuju? Klik “Setujui &amp; Jalankan”.
+Ragu atau tidak sesuai? Klik “Tolak” — tidak ada yang berubah.</field>
+        <field name="highlight_buttons">action_approve,action_reject</field>
+    </record>
+    <record id="guide_ai_action_pending_other" model="clickerp.guide.rule">
+        <field name="code">guide_ai_action_pending_other</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.ai.action')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'pending'), ('user_id', '!=', uid)]</field>
+        <field name="level">info</field>
+        <field name="sequence">10</field>
+        <field name="title">Usulan ini milik pengguna lain</field>
+        <field name="body">Hanya pemilik usulan yang dapat menyetujui atau menolaknya.</field>
+    </record>
+    <record id="guide_ai_action_done" model="clickerp.guide.rule">
+        <field name="code">guide_ai_action_done</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.ai.action')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'done')]</field>
+        <field name="level">success</field>
+        <field name="sequence">10</field>
+        <field name="title">Sudah dijalankan</field>
+        <field name="body">Tindakan ini sudah terlaksana. Lihat bagian “Hasil” untuk rinciannya.</field>
+    </record>
+    <record id="guide_ai_action_failed" model="clickerp.guide.rule">
+        <field name="code">guide_ai_action_failed</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.ai.action')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'failed')]</field>
+        <field name="level">warning</field>
+        <field name="sequence">10</field>
+        <field name="title">Gagal dijalankan — data tidak berubah</field>
+        <field name="body">Sistem menolak salah satu langkah, dan semua perubahan dibatalkan. Alasannya ada di bagian “Hasil”.</field>
+        <field name="steps">Baca alasan di “Hasil”.
+Perbaiki masalahnya (mis. data belum lengkap atau butuh persetujuan), lalu minta AI mengusulkan ulang.</field>
+    </record>
+    <record id="guide_ai_action_screen" model="clickerp.guide.rule">
+        <field name="code">guide_ai_action_screen</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.ai.action')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="sequence">10</field>
+        <field name="title">Belum ada usulan tindakan</field>
+        <field name="body">Saat AI atau agen mengusulkan perubahan data, usulannya muncul di sini menunggu keputusan Anda.</field>
+        <field name="steps">Buka “Tanya AI” di bilah atas lalu minta sesuatu, mis. “konfirmasi semua penawaran kecil”.</field>
+    </record>
+    <record id="guide_ai_log_screen" model="clickerp.guide.rule">
+        <field name="code">guide_ai_log_screen</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.ai.log')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="sequence">10</field>
+        <field name="title">Belum ada catatan audit</field>
+        <field name="body">Setiap pemakaian AI (pertanyaan, alat yang dipanggil, usulan) tercatat di sini tanpa menyimpan isi percakapan.</field>
+    </record>
+</odoo>

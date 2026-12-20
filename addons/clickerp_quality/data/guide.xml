@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Panduan pengguna (standar: docs/STANDAR_PANDUAN_PENGGUNA.md) -->
+    <record id="guide_qalert_open" model="clickerp.guide.rule">
+        <field name="code">guide_qalert_open</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.quality.alert')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[]</field>
+        <field name="level">action</field>
+        <field name="sequence">10</field>
+        <field name="title">Peringatan mutu perlu ditangani</field>
+        <field name="body">Masalah mutu sudah tercatat; belum ada jaminan penyebabnya sudah diperbaiki.</field>
+        <field name="steps">Isi penyebab utama dan tindakan korektif/pencegahan.
+Pindahkan ke tahap berikutnya seiring kemajuan; tutup bila terbukti beres.</field>
+        <field name="highlight_fields">stage_id</field>
+    </record>
+</odoo>

@@ -16,6 +16,7 @@
         'views/activity_views.xml',
         'views/report_views.xml',
         'views/menus.xml',
+        'data/guide.xml',
     ],
     'assets': {'web.assets_backend': ['clickerp_marketing_automation/static/src/**/*']},
     'installable': True,
