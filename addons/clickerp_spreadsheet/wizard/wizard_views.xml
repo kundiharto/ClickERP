@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_insert_wizard_form" model="ir.ui.view">
+        <field name="name">clickerp.spreadsheet.insert.wizard.form</field>
+        <field name="model">clickerp.spreadsheet.insert.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="document_id" invisible="context.get('default_document_id')"/>
+                    <field name="kind" widget="radio" options="{'horizontal': true}"/>
+                    <field name="model_id" options="{'no_create': True}"/>
+                    <field name="model_name" invisible="1"/>
+                    <field name="name" placeholder="mis. Penjualan Bulan Ini"/>
+                    <field name="domain" widget="domain" options="{'model': 'model_name'}" invisible="not model_id"/>
+                    <field name="limit" invisible="kind != 'list'"/>
+                </group>
+                <group invisible="not model_id">
+                    <field name="field_ids" widget="many2many_tags" invisible="kind != 'list'" required="kind == 'list'"/>
+                    <field name="row_field_ids" widget="many2many_tags" invisible="kind != 'pivot'"/>
+                    <field name="col_field_ids" widget="many2many_tags" invisible="kind != 'pivot'"/>
+                    <field name="measure_ids" widget="many2many_tags" invisible="kind != 'pivot'"/>
+                </group>
+                <div class="text-muted" invisible="kind != 'pivot'">Tanpa ukuran, pivot menghitung jumlah rekaman. Kolom tanggal dikelompokkan per bulan.</div>
+                <footer>
+                    <button name="action_insert" type="object" string="Sisipkan" class="btn-primary"/>
+                    <button special="cancel" string="Batal"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_insert_wizard" model="ir.actions.act_window">
+        <field name="name">Sisipkan Data ke Spreadsheet</field>
+        <field name="res_model">clickerp.spreadsheet.insert.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="view_new_wizard_form" model="ir.ui.view">
+        <field name="name">clickerp.spreadsheet.new.wizard.form</field>
+        <field name="model">clickerp.spreadsheet.new.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="name" placeholder="Otomatis dari templat"/>
+                    <field name="folder_id" options="{'no_create': True}"/>
+                    <field name="template"/>
+                    <field name="description" readonly="1"/>
+                </group>
+                <footer>
+                    <button name="action_create" type="object" string="Buat dan Buka" class="btn-primary"/>
+                    <button special="cancel" string="Batal"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_new_wizard" model="ir.actions.act_window">
+        <field name="name">Spreadsheet Baru</field>
+        <field name="res_model">clickerp.spreadsheet.new.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="view_ai_wizard_form" model="ir.ui.view">
+        <field name="name">clickerp.spreadsheet.ai.wizard.form</field>
+        <field name="model">clickerp.spreadsheet.ai.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="document_id" invisible="context.get('default_document_id')"/>
+                    <field name="mode" widget="radio"/>
+                    <field name="prompt" placeholder="mis. Buat RAB renovasi dapur dengan PPN 11%"/>
+                    <field name="result" invisible="not result"/>
+                </group>
+                <footer>
+                    <button name="action_run" type="object" string="Jalankan" class="btn-primary"/>
+                    <button special="cancel" string="Tutup"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_ai_wizard" model="ir.actions.act_window">
+        <field name="name">Tanya AI</field>
+        <field name="res_model">clickerp.spreadsheet.ai.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

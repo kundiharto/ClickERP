@@ -1,0 +1,6 @@
+id,name,model_id,group_id/id,operation,domain
+access_revision_user,revision.user,clickerp.spreadsheet.revision,base.group_user,r,"[('document_id.viewer_ids', '=', user.id)]"
+access_revision_manager,revision.manager,clickerp.spreadsheet.revision,clickerp_documents.group_documents_manager,crud,
+access_insert_wizard,insert.wizard,clickerp.spreadsheet.insert.wizard,base.group_user,crud,
+access_new_wizard,new.wizard,clickerp.spreadsheet.new.wizard,base.group_user,crud,
+access_ai_wizard,ai.wizard,clickerp.spreadsheet.ai.wizard,base.group_user,crud,

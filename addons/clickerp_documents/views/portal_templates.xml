@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_my_documents" name="Dokumen Saya">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <h3>Dokumen yang Dibagikan kepada Anda</h3>
+            <t t-if="not documents"><p class="text-muted">Belum ada dokumen yang dibagikan.</p></t>
+            <table t-else="" class="table table-sm">
+                <thead><tr><th>Nama</th><th>Folder</th><th></th></tr></thead>
+                <tbody>
+                    <tr t-foreach="documents" t-as="doc">
+                        <td><span t-field="doc.name"/></td>
+                        <td><span t-out="doc.sudo().folder_id.name"/></td>
+                        <td><a t-attf-href="/my/documents/#{doc.id}/download" class="btn btn-sm btn-primary">Unduh</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </t>
+    </template>
+</odoo>

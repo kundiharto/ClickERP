@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_new_sheet" name="Spreadsheet Baru" parent="clickerp_documents.menu_documents_root"
+              action="action_new_wizard" sequence="17"/>
+</odoo>

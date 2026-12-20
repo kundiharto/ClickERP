@@ -1,0 +1,25 @@
+id,name,model_id,group_id/id,operation,domain
+access_folder_read,folder.read,clickerp.documents.folder,base.group_user,r,"['|', ('effective_internal', '!=', 'none'), ('viewer_ids', '=', user.id)]"
+access_folder_write,folder.write,clickerp.documents.folder,base.group_user,ud,"['|', ('effective_internal', '=', 'edit'), ('editor_ids', '=', user.id)]"
+access_folder_create,folder.create,clickerp.documents.folder,base.group_user,c,
+access_folder_portal,folder.portal,clickerp.documents.folder,base.group_portal,r,"[('viewer_ids', '=', user.id)]"
+access_folder_manager,folder.manager,clickerp.documents.folder,group_documents_manager,crud,
+access_doc_read,document.read,clickerp.documents.document,base.group_user,r,"['|', ('effective_internal', '!=', 'none'), ('viewer_ids', '=', user.id)]"
+access_doc_write,document.write,clickerp.documents.document,base.group_user,ud,"['|', ('effective_internal', '=', 'edit'), ('editor_ids', '=', user.id)]"
+access_doc_create,document.create,clickerp.documents.document,base.group_user,c,
+access_doc_portal,document.portal,clickerp.documents.document,base.group_portal,r,"[('viewer_ids', '=', user.id)]"
+access_doc_manager,document.manager,clickerp.documents.document,group_documents_manager,crud,
+access_doc_company,document.company,clickerp.documents.document,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_tag_user,tag.user,clickerp.documents.tag,base.group_user,r,
+access_tag_manager,tag.manager,clickerp.documents.tag,group_documents_manager,crud,
+access_perm_user,permission.user,clickerp.documents.permission,base.group_user,crud,
+access_version_user,version.user,clickerp.documents.version,base.group_user,r,"[('document_id.viewer_ids', '=', user.id)]"
+access_version_write,version.write,clickerp.documents.version,base.group_user,ud,"[('document_id.editor_ids', '=', user.id)]"
+access_version_manager,version.manager,clickerp.documents.version,group_documents_manager,crud,
+access_settings_manager,settings.manager,clickerp.documents.settings,group_documents_manager,crud,
+access_central_user,central.user,clickerp.documents.central,base.group_user,r,
+access_central_manager,central.manager,clickerp.documents.central,group_documents_manager,crud,
+access_upload_wizard,upload.wizard,clickerp.documents.upload.wizard,base.group_user,crud,
+access_pdf_wizard,pdf.wizard,clickerp.documents.pdf.wizard,base.group_user,crud,
+access_req_wizard,request.wizard,clickerp.documents.request.wizard,base.group_user,crud,
+access_action_wizard,action.wizard,clickerp.documents.action.wizard,base.group_user,crud,

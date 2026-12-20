@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="folder_inbox" model="clickerp.documents.folder">
+        <field name="name">Kotak Masuk</field>
+        <field name="sequence">1</field>
+        <field name="access_internal">edit</field>
+        <field name="description">Tempat file masuk (unggahan cepat dan alias email).</field>
+    </record>
+    <record id="folder_finance" model="clickerp.documents.folder">
+        <field name="name">Keuangan</field><field name="sequence">10</field><field name="access_internal">view</field>
+    </record>
+    <record id="folder_hr" model="clickerp.documents.folder">
+        <field name="name">SDM</field><field name="sequence">20</field><field name="access_internal">view</field>
+    </record>
+    <record id="folder_sales" model="clickerp.documents.folder">
+        <field name="name">Penjualan</field><field name="sequence">30</field><field name="access_internal">view</field>
+    </record>
+    <record id="folder_purchase" model="clickerp.documents.folder">
+        <field name="name">Pembelian</field><field name="sequence">40</field><field name="access_internal">view</field>
+    </record>
+    <record id="folder_legal" model="clickerp.documents.folder">
+        <field name="name">Legal</field><field name="sequence">50</field><field name="access_internal">view</field>
+    </record>
+
+    <record id="tag_draft" model="clickerp.documents.tag"><field name="name">Draf</field><field name="color">3</field></record>
+    <record id="tag_final" model="clickerp.documents.tag"><field name="name">Final</field><field name="color">10</field></record>
+    <record id="tag_confidential" model="clickerp.documents.tag"><field name="name">Rahasia</field><field name="color">1</field></record>
+
+    <record id="central_account" model="clickerp.documents.central">
+        <field name="name">Faktur &amp; Jurnal</field><field name="res_model">account.move</field>
+        <field name="folder_id" ref="folder_finance"/><field name="group_field">journal_id</field>
+    </record>
+    <record id="central_employee" model="clickerp.documents.central">
+        <field name="name">Karyawan</field><field name="res_model">hr.employee</field>
+        <field name="folder_id" ref="folder_hr"/><field name="group_field">__self__</field>
+    </record>
+    <record id="central_sale" model="clickerp.documents.central">
+        <field name="name">Penjualan</field><field name="res_model">sale.order</field><field name="folder_id" ref="folder_sales"/>
+    </record>
+    <record id="central_purchase" model="clickerp.documents.central">
+        <field name="name">Pembelian</field><field name="res_model">purchase.order</field><field name="folder_id" ref="folder_purchase"/>
+    </record>
+
+    <record id="cron_purge_trash" model="ir.cron">
+        <field name="name">Dokumen: hapus permanen sampah lama</field>
+        <field name="model_id" ref="model_clickerp_documents_folder"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_purge_trash()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+    <record id="cron_expired_permissions" model="ir.cron">
+        <field name="name">Dokumen: hapus izin kedaluwarsa</field>
+        <field name="model_id" ref="model_clickerp_documents_permission"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_remove_expired()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+</odoo>

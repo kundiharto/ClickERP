@@ -1,0 +1,22 @@
+.o_clickerp_sheet {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    .o_clickerp_sheet_bar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 12px;
+        border-bottom: 1px solid var(--border-color, #dee2e6);
+        background: var(--body-bg, #fff);
+        .o_clickerp_sheet_name {
+            max-width: 320px;
+            font-weight: 600;
+        }
+    }
+    .o_clickerp_sheet_body {
+        flex: 1 1 auto;
+        min-height: 0;
+        position: relative;
+    }
+}

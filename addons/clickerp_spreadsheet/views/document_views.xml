@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_document_form_sheet" model="ir.ui.view">
+        <field name="name">clickerp.documents.document.form.spreadsheet</field>
+        <field name="model">clickerp.documents.document</field>
+        <field name="inherit_id" ref="clickerp_documents.view_document_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_download']" position="before">
+                <button name="action_open_spreadsheet" type="object" string="Buka Spreadsheet" class="btn-primary"
+                        invisible="type != 'spreadsheet'"/>
+                <button name="%(action_insert_wizard)d" type="action" string="Sisipkan Data" invisible="type != 'spreadsheet'"
+                        context="{'default_document_id': id}"/>
+                <button name="%(action_ai_wizard)d" type="action" string="Tanya AI" invisible="type != 'spreadsheet'"
+                        context="{'default_document_id': id}"/>
+                <button name="sheet_save_version" type="object" string="Simpan Versi" invisible="type != 'spreadsheet'"/>
+                <button name="action_toggle_collab" type="object" string="Aktif/Nonaktifkan Edit Bersama"
+                        invisible="type != 'spreadsheet'"
+                        confirm="Mengubah mode edit bersama akan memulai riwayat revisi baru. Lanjutkan?"/>
+            </xpath>
+            <xpath expr="//field[@name='tag_ids']" position="after">
+                <field name="collab_enabled" readonly="1" invisible="type != 'spreadsheet'"/>
+            </xpath>
+            <xpath expr="//page[@name='preview']" position="attributes">
+                <attribute name="invisible">type != 'binary' or not datas</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_document_search_sheet" model="ir.ui.view">
+        <field name="name">clickerp.documents.document.search.spreadsheet</field>
+        <field name="model">clickerp.documents.document</field>
+        <field name="inherit_id" ref="clickerp_documents.view_document_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='t_url']" position="after">
+                <filter name="t_spreadsheet" string="Spreadsheet" domain="[('type', '=', 'spreadsheet')]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

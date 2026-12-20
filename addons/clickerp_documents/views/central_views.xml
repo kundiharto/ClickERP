@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_central_list" model="ir.ui.view">
+        <field name="name">clickerp.documents.central.list</field>
+        <field name="model">clickerp.documents.central</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="name"/><field name="res_model"/><field name="folder_id"/><field name="group_field"/><field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_central" model="ir.actions.act_window">
+        <field name="name">Sentralisasi File</field>
+        <field name="res_model">clickerp.documents.central</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="view_upload_wizard_form" model="ir.ui.view">
+        <field name="name">clickerp.documents.upload.wizard.form</field>
+        <field name="model">clickerp.documents.upload.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="folder_id" options="{'no_create': True}"/>
+                    <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                    <field name="attachment_ids" widget="many2many_binary" string="File"/>
+                </group>
+                <footer>
+                    <button name="action_upload" type="object" string="Unggah" class="btn-primary"/>
+                    <button special="cancel" string="Batal"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_upload_wizard" model="ir.actions.act_window">
+        <field name="name">Unggah File</field>
+        <field name="res_model">clickerp.documents.upload.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

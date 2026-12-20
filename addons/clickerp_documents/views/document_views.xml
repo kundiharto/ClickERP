@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_document_search" model="ir.ui.view">
+        <field name="name">clickerp.documents.document.search</field>
+        <field name="model">clickerp.documents.document</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="tag_ids"/>
+                <field name="owner_id"/>
+                <field name="folder_id"/>
+                <filter name="mine" string="Milik Saya" domain="[('owner_id', '=', uid)]"/>
+                <filter name="shared" string="Dibagikan ke Saya"
+                        domain="[('owner_id', '!=', uid), ('permission_ids.partner_id.user_ids', 'in', [uid])]"/>
+                <filter name="starred" string="Berbintang" domain="[('favorite_user_ids', 'in', [uid])]"/>
+                <filter name="recent" string="Terbaru" domain="[('write_date', '&gt;=', (context_today() - relativedelta(days=7)).strftime('%Y-%m-%d'))]"/>
+                <filter name="locked" string="Terkunci" domain="[('lock_user_id', '!=', False)]"/>
+                <separator/>
+                <filter name="t_binary" string="File" domain="[('type', '=', 'binary')]"/>
+                <filter name="t_url" string="Tautan" domain="[('type', '=', 'url')]"/>
+                <filter name="t_request" string="Permintaan" domain="[('type', '=', 'request')]"/>
+                <filter name="t_shortcut" string="Pintasan" domain="[('type', '=', 'shortcut')]"/>
+                <separator/>
+                <filter name="trash" string="Sampah" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="g_folder" string="Folder" context="{'group_by': 'folder_id'}"/>
+                    <filter name="g_type" string="Tipe" context="{'group_by': 'type'}"/>
+                    <filter name="g_owner" string="Pemilik" context="{'group_by': 'owner_id'}"/>
+                </group>
+                <searchpanel>
+                    <field name="folder_id" icon="fa-folder" hierarchize="1" enable_counters="1" limit="0"/>
+                    <field name="tag_ids" icon="fa-tag" select="multi" enable_counters="1"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_document_kanban" model="ir.ui.view">
+        <field name="name">clickerp.documents.document.kanban</field>
+        <field name="model">clickerp.documents.document</field>
+        <field name="arch" type="xml">
+            <kanban sample="1">
+                <field name="type"/>
+                <field name="mimetype"/>
+                <field name="is_locked"/>
+                <field name="is_favorite"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex align-items-center gap-2">
+                            <i t-if="record.type.raw_value == 'url'" class="fa fa-link fa-2x text-primary"/>
+                            <i t-elif="record.type.raw_value == 'shortcut'" class="fa fa-external-link fa-2x text-info"/>
+                            <i t-elif="record.type.raw_value == 'request'" class="fa fa-hourglass-half fa-2x text-warning"/>
+                            <i t-else="" class="fa fa-file-o fa-2x text-secondary"/>
+                            <div class="flex-grow-1 text-truncate">
+                                <field name="name" class="fw-bold"/>
+                                <div class="text-muted small"><field name="folder_id"/></div>
+                            </div>
+                            <i t-if="record.is_locked.raw_value" class="fa fa-lock text-danger" title="Terkunci"/>
+                            <i t-if="record.is_favorite.raw_value" class="fa fa-star text-warning"/>
+                        </div>
+                        <div class="mt-2 d-flex justify-content-between align-items-center">
+                            <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                            <field name="owner_id" widget="many2one_avatar_user"/>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_document_list" model="ir.ui.view">
+        <field name="name">clickerp.documents.document.list</field>
+        <field name="model">clickerp.documents.document</field>
+        <field name="arch" type="xml">
+            <list multi_edit="1">
+                <header>
+                    <button name="action_trash" type="object" string="Pindah ke Sampah"/>
+                    <button name="%(action_pdf_wizard)d" type="action" string="Gabung / Pisah PDF"/>
+                    <button name="%(action_action_wizard)d" type="action" string="Jalankan Aksi"/>
+                </header>
+                <field name="name"/>
+                <field name="type" optional="show"/>
+                <field name="folder_id"/>
+                <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}" optional="show"/>
+                <field name="owner_id" widget="many2one_avatar_user" optional="show"/>
+                <field name="lock_user_id" optional="hide"/>
+                <field name="file_size" optional="hide"/>
+                <field name="write_date" string="Diubah" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_document_form" model="ir.ui.view">
+        <field name="name">clickerp.documents.document.form</field>
+        <field name="model">clickerp.documents.document</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="can_edit" invisible="1"/>
+                    <field name="active" invisible="1"/>
+                    <field name="is_locked" invisible="1"/>
+                    <field name="is_favorite" invisible="1"/>
+                    <button name="action_download" type="object" string="Unduh" invisible="type != 'binary' or not datas"/>
+                    <button name="action_open_url" type="object" string="Buka Tautan" invisible="type != 'url'"/>
+                    <button name="action_open_target" type="object" string="Buka Dokumen Asal" invisible="type != 'shortcut'"/>
+                    <button name="action_lock" type="object" string="Kunci" invisible="is_locked or type == 'shortcut'"/>
+                    <button name="action_unlock" type="object" string="Buka Kunci" invisible="not is_locked"/>
+                    <button name="action_toggle_favorite" type="object" string="Beri / Hapus Bintang"/>
+                    <button name="action_duplicate" type="object" string="Duplikat"/>
+                    <button name="action_create_shortcut" type="object" string="Buat Pintasan"/>
+                    <button name="%(action_pdf_wizard)d" type="action" string="Pisah PDF"
+                            invisible="type != 'binary' or mimetype != 'application/pdf'"/>
+                    <button name="action_send_reminder" type="object" string="Kirim Pengingat" invisible="type != 'request'"/>
+                    <button name="action_trash" type="object" string="Pindah ke Sampah" invisible="not active"/>
+                    <button name="action_restore" type="object" string="Pulihkan" invisible="active"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_versions" type="object" class="oe_stat_button" icon="fa-history"
+                                invisible="type != 'binary'">
+                            <field name="version_count" widget="statinfo" string="Versi"/>
+                        </button>
+                        <button name="action_open_linked" type="object" class="oe_stat_button" icon="fa-link"
+                                invisible="not res_id">
+                            <div class="o_stat_info"><span class="o_stat_text">Rekaman Tertaut</span></div>
+                        </button>
+                    </div>
+                    <div class="alert alert-warning" role="alert" invisible="not is_locked">
+                        Dikunci oleh <field name="lock_user_id" readonly="1" class="oe_inline"/>.
+                    </div>
+                    <div class="oe_title"><label for="name"/><h1><field name="name" placeholder="Nama dokumen"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="type" readonly="id and type in ('shortcut', 'request')"/>
+                            <field name="folder_id" options="{'no_create': True}"/>
+                            <field name="datas" filename="name" invisible="type not in ('binary', 'request')"/>
+                            <field name="url" widget="url" invisible="type != 'url'" required="type == 'url'"/>
+                            <field name="shortcut_target_id" invisible="type != 'shortcut'" readonly="1"/>
+                            <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                        </group>
+                        <group>
+                            <field name="owner_id"/>
+                            <field name="partner_id"/>
+                            <field name="linked_name" invisible="not linked_name"/>
+                            <field name="file_size" invisible="type != 'binary'"/>
+                            <field name="mimetype" invisible="type != 'binary'"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="res_model" invisible="1"/><field name="res_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <group string="Permintaan" invisible="type != 'request'">
+                        <field name="request_to_id"/><field name="due_date"/><field name="request_message"/>
+                    </group>
+                    <notebook>
+                        <page string="Pratinjau" name="preview" invisible="type != 'binary' or not datas">
+                            <field name="datas" widget="pdf_viewer" invisible="mimetype != 'application/pdf'" nolabel="1"/>
+                            <field name="datas" widget="image" invisible="not mimetype or not mimetype.startswith('image/')" nolabel="1"/>
+                        </page>
+                        <page string="Berbagi &amp; Akses" name="sharing">
+                            <group>
+                                <group>
+                                    <field name="access_internal"/>
+                                    <field name="effective_internal"/>
+                                    <field name="link_access"/>
+                                    <field name="share_url" widget="CopyClipboardChar" invisible="not share_url"/>
+                                </group>
+                            </group>
+                            <field name="permission_ids">
+                                <list editable="bottom">
+                                    <field name="partner_id"/>
+                                    <field name="role"/>
+                                    <field name="expire_date"/>
+                                    <field name="notify"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_version_list" model="ir.ui.view">
+        <field name="name">clickerp.documents.version.list</field>
+        <field name="model">clickerp.documents.version</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="number"/><field name="name"/><field name="user_id"/><field name="date"/>
+                <button name="action_download" type="object" string="Unduh" icon="fa-download"/>
+                <button name="action_restore" type="object" string="Pulihkan" icon="fa-undo"
+                        confirm="Jadikan versi ini sebagai file saat ini?"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_version_form" model="ir.ui.view">
+        <field name="name">clickerp.documents.version.form</field>
+        <field name="model">clickerp.documents.version</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="document_id"/><field name="name"/><field name="datas" filename="name"/>
+                        <field name="user_id"/><field name="date"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_document" model="ir.actions.act_window">
+        <field name="name">Dokumen</field>
+        <field name="res_model">clickerp.documents.document</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="view_document_search"/>
+    </record>
+    <record id="action_document_trash" model="ir.actions.act_window">
+        <field name="name">Sampah</field>
+        <field name="res_model">clickerp.documents.document</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('active', '=', False)]</field>
+        <field name="context">{'active_test': False}</field>
+    </record>
+</odoo>

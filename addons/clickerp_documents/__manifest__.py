@@ -1,0 +1,23 @@
+{
+    'name': 'ClickERP — Dokumen',
+    'summary': 'Gudang dokumen: folder, berbagi & hak akses, versi, kunci, tag, permintaan file, alias email, pisah/gabung PDF, sampah',
+    'description': 'Setara aplikasi Documents Odoo 20 (Enterprise), dibangun dari nol di atas mail dan ir.attachment Community.',
+    'version': '20.0.0.1.0',
+    'category': 'Productivity/Documents',
+    'author': 'ClickERP',
+    'license': 'LGPL-3',
+    'depends': ['mail', 'portal', 'clickerp_ai'],
+    'data': [
+        'security/documents_security.xml',
+        'security/ir.access.csv',
+        'data/documents_data.xml',
+        'wizard/wizard_views.xml',
+        'views/document_views.xml',
+        'views/folder_views.xml',
+        'views/central_views.xml',
+        'views/portal_templates.xml',
+        'views/menus.xml',
+    ],
+    'installable': True,
+    'application': True,
+}

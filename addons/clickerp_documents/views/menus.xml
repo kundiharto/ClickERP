@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_documents_root" name="Dokumen" sequence="62"
+              web_icon="clickerp_documents,static/description/icon.png" action="action_document" groups="base.group_user"/>
+    <menuitem id="menu_documents" name="Dokumen" parent="menu_documents_root" action="action_document" sequence="10"/>
+    <menuitem id="menu_upload" name="Unggah" parent="menu_documents_root" action="action_upload_wizard" sequence="15"/>
+    <menuitem id="menu_request" name="Minta File" parent="menu_documents_root" action="action_request_wizard" sequence="20"/>
+    <menuitem id="menu_trash" name="Sampah" parent="menu_documents_root" action="action_document_trash" sequence="30"/>
+    <menuitem id="menu_config" name="Konfigurasi" parent="menu_documents_root" sequence="90"/>
+    <menuitem id="menu_folder" name="Folder" parent="menu_config" action="action_folder" sequence="10"/>
+    <menuitem id="menu_central" name="Sentralisasi File" parent="menu_config" action="action_central" sequence="15" groups="group_documents_manager"/>
+    <menuitem id="menu_tag" name="Label" parent="menu_config" action="action_tag" sequence="20" groups="group_documents_manager"/>
+    <menuitem id="menu_settings" name="Pengaturan" parent="menu_config" action="action_settings" sequence="30" groups="group_documents_manager"/>
+</odoo>

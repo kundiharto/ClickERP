@@ -54,7 +54,7 @@ Cabang `20.0` ada di semua repositori OCA, **tetapi hanya sedikit modul yang sud
 | # | Modul | Fitur | Ukuran | Catatan |
 |---|---|---|---|---|
 | B1 ✅ | `clickerp_approvals` | Permintaan persetujuan umum (kategori, approver wajib/minimum, lampiran, paksa/tarik) | M | Selaras infrastruktur persetujuan AI kita |
-| B2 | `clickerp_documents` | Gudang dokumen: folder, berbagi, versi, tag, alias email, pisah/gabung PDF, sortir AI | L | Fondasi untuk Sign, Knowledge, digitalisasi faktur |
+| B2 ✅ | `clickerp_documents` | Gudang dokumen: folder, berbagi, versi, tag, alias email, pisah/gabung PDF, sortir AI | L | Fondasi untuk Sign, Knowledge, digitalisasi faktur |
 | B3 | `clickerp_sign` | Tanda tangan elektronik: templat, amplop, bidang auto-isi | L | Klaim keabsahan hukum ID perlu telaah (PSrE) ⚠ |
 | B4 | `clickerp_knowledge` | Artikel bersarang, template, hak akses, berbagi web | M | |
 | B5 | `clickerp_helpdesk` | Tim, tiket, SLA, penugasan otomatis, merge, jadi peluang CRM | L | AI: klasifikasi & draf jawaban |
@@ -223,3 +223,39 @@ Belum dibangun: aktivitas **Kirim WhatsApp** (ditunda; menunggu konsep integrasi
 
 Belum dibangun: integrasi Pengeluaran/Pembelian (blokir konfirmasi PO tanpa persetujuan),
 aturan persetujuan Studio. Tampilan belum dicek di browser.
+
+## Status pembangunan: Dokumen (gelombang B2)
+
+**Sumber:** `documentation/20.0/applications/productivity/documents.html` (tanpa sub-halaman). Judul bagian terbaca persis, isinya **ringkasan model, bukan kutipan**;
+label UI belum dicocokkan di instans Odoo.
+
+`clickerp_documents` (depends mail, portal; **26 tes lulus**, view terbaca):
+- Folder bersarang (bagian Perusahaan dan Drive Saya yang privat per pengguna), sub-folder, pindah dengan pencegahan siklus, bintang, sampah (kaskade ke isi) dengan jeda hapus permanen (cron, default 30 hari, bisa diatur).
+- Dokumen bertipe File, Tautan URL, Pintasan, Permintaan; label; pemilik; rekaman tertaut; duplikat; kunci (hanya pengunci atau manajer); versi (kelola, unduh, pulihkan).
+- Berbagi: akses pengguna internal per folder/dokumen (mewarisi dari folder induk), izin per kontak/pengguna dengan peran Penampil/Editor + kedaluwarsa (cron) + beri tahu, tautan publik (token) untuk dokumen dan folder (halaman daftar), hanya yang punya hak edit boleh berbagi.
+- Meminta file: dokumen placeholder + aktivitas ke peminta; unggahan mengubahnya menjadi file dan menutup aktivitas; pengingat.
+- Alias email per folder (email masuk menjadi dokumen, label bawaan; perlu domain alias terkonfigurasi), simpan lampiran ke Dokumen (`save_attachment_to_documents`).
+- Pisah PDF per rentang halaman dan gabung PDF (PyPDF2 bawaan Odoo); aksi pilihan (server action) per folder lewat wizard "Jalankan Aksi"; unduh folder .zip.
+- Tampilan: kanban/daftar dengan panel pencarian pohon folder + label, filter Dibagikan ke Saya / Berbintang / Terbaru / Terkunci / Sampah.
+
+Ditambahkan setelahnya: **Sentralisasi File** (lampiran di Faktur/Jurnal, Karyawan, Penjualan, Pembelian otomatis menjadi dokumen di folder & sub-folder yang diatur; dihapus di aplikasi sumber = dokumen ke Sampah; aturan bisa ditambah di Konfigurasi),
+**Urutkan dengan AI** (AI memilih folder tujuan + label dari cuplikan teks; hasil divalidasi, hanya folder yang boleh Anda edit), **Unggah** banyak file sekaligus, tab **Pratinjau** (PDF/gambar),
+halaman portal **/my/documents** untuk dokumen yang dibagikan ke kontak (tanpa kartu di beranda portal).
+
+Belum dibangun: penjelajah khusus (seret-lepas unggah, pemisah halaman visual), Spreadsheet sebagai tipe dokumen (rencana: lihat catatan di bawah), kata sandi pada tautan,
+aturan otomasi per folder (butuh Studio), tombol "Tambah ke Dokumen" di chatter, kartu Dokumen di beranda portal. Tampilan belum dicek di browser.
+
+**Catatan Spreadsheet:** Community memuat mesin `spreadsheet` (pustaka o_spreadsheet, `spreadsheet.mixin`, pivot/list/grafik/filter, rumus ODOO.*) dan dasbor baca-saja `spreadsheet_dashboard`.
+Yang tidak ada hanyalah *editor* (dimiliki `spreadsheet_edition` + `documents_spreadsheet` Enterprise). Editor dapat dibangun sendiri di atas komponen Community.
+
+## Status pembangunan: Spreadsheet (lanjutan B2, tahap A–E)
+
+`clickerp_spreadsheet` (depends clickerp_documents, spreadsheet, bus, clickerp_ai; **19 tes lulus**, bundel JS terbaca): memakai mesin spreadsheet **Community** (pustaka o_spreadsheet, pivot/list/grafik/rumus `ODOO.*`); yang dibangun sendiri adalah aplikasi editornya.
+- **A. Editor:** dokumen bertipe Spreadsheet; aksi klien `clickerp_spreadsheet_editor` (komponen Owl yang membungkus `SpreadsheetComponent`), simpan otomatis 1,5 detik dengan deteksi bentrok per nomor revisi, ganti nama, Simpan Versi (+versi otomatis tiap 10 menit), pulihkan versi, kunci/hak akses dokumen, mode baca, unduh .xlsx (aksi bawaan `action_download_spreadsheet`).
+- **B. Data ClickERP:** wizard "Sisipkan Data" (model, filter domain, kolom; daftar `=ODOO.LIST` atau pivot `=PIVOT`, kolom tanggal per bulan) menulis definisi ke berkas lembar di server, divalidasi (model/field ada, hak baca, tipe didukung); data hidup dievaluasi mesin Community.
+- **C. Templat:** Kosong, RAB Sederhana, Anggaran vs Realisasi (rumus), serta Penjualan per Pelanggan, Faktur Belum Lunas, Pembelian per Pemasok, Stok per Produk, Karyawan per Departemen (muncul hanya bila aplikasi terpasang dan Anda berhak membaca modelnya).
+- **D. AI:** "Buat Sheet dari Deskripsi" (isi divalidasi ketat: maks 200 baris x 26 kolom, sel teks/angka/rumus, blok data lewat validator yang sama), "Tulis Rumus", "Jelaskan Rumus". Perlu kunci API AI.
+- **E. Edit bersama:** per dokumen, dinyalakan manual (tombol di form). Protokol revisi mengikuti sesi kolaborasi pustaka (REMOTE_REVISION/UNDONE/REDONE/SNAPSHOT, CLIENT_*), disimpan di `clickerp.spreadsheet.revision`, disiarkan lewat bus pada kanal bertoken tak tertebak; revisi basi ditolak; perubahan dari server (sisip data, AI, pulihkan versi) memulai riwayat baru.
+
+**BELUM DIUJI DI BROWSER.** Server (logika, keamanan, protokol, bundel JS bisa dikompilasi) diuji; **seluruh antarmuka editor dan kolaborasi waktu nyata belum pernah dijalankan**. Perilaku mesin spreadsheet (misalnya apakah format data yang ditulis server diterima persis oleh versi pustaka ini, tampilan kursor pengguna lain) baru terbukti setelah dicoba.
+Belum ada: impor .xlsx, sisip data langsung dari tombol di daftar mana pun (diganti wizard), filter global dan grafik lewat antarmuka sisip kita (tetap bisa dari fitur bawaan pustaka), pratinjau lembar di kanban.

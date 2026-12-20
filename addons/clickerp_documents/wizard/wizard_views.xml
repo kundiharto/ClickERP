@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pdf_wizard_form" model="ir.ui.view">
+        <field name="name">clickerp.documents.pdf.wizard.form</field>
+        <field name="model">clickerp.documents.pdf.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="mode" widget="radio" options="{'horizontal': true}"/>
+                    <field name="document_ids" widget="many2many_tags"/>
+                    <field name="page_count" invisible="mode != 'split'"/>
+                    <field name="ranges" invisible="mode != 'split'" placeholder="1-2; 3; 4-"/>
+                    <field name="merged_name" invisible="mode != 'merge'"/>
+                    <field name="delete_original"/>
+                </group>
+                <footer>
+                    <button name="action_apply" type="object" string="Terapkan" class="btn-primary"/>
+                    <button special="cancel" string="Batal"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_pdf_wizard" model="ir.actions.act_window">
+        <field name="name">Pisah / Gabung PDF</field>
+        <field name="res_model">clickerp.documents.pdf.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="model_clickerp_documents_document"/>
+        <field name="binding_view_types">list,form</field>
+    </record>
+
+    <record id="view_request_wizard_form" model="ir.ui.view">
+        <field name="name">clickerp.documents.request.wizard.form</field>
+        <field name="model">clickerp.documents.request.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="name"/><field name="request_to_id"/><field name="due_date"/>
+                    <field name="folder_id"/><field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                    <field name="message"/>
+                </group>
+                <footer>
+                    <button name="action_request" type="object" string="Kirim Permintaan" class="btn-primary"/>
+                    <button special="cancel" string="Batal"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_request_wizard" model="ir.actions.act_window">
+        <field name="name">Minta File</field>
+        <field name="res_model">clickerp.documents.request.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="view_action_wizard_form" model="ir.ui.view">
+        <field name="name">clickerp.documents.action.wizard.form</field>
+        <field name="model">clickerp.documents.action.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="document_ids" widget="many2many_tags"/>
+                    <field name="available_action_ids" invisible="1"/>
+                    <field name="action_id"/>
+                </group>
+                <footer>
+                    <button name="action_run" type="object" string="Jalankan" class="btn-primary"/>
+                    <button special="cancel" string="Batal"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_action_wizard" model="ir.actions.act_window">
+        <field name="name">Jalankan Aksi</field>
+        <field name="res_model">clickerp.documents.action.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>
