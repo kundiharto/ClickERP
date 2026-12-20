@@ -1,0 +1,23 @@
+id,name,model_id,group_id/id,operation,domain
+access_appraisal_employee,appraisal.employee,hr.appraisal,base.group_user,crud,"['|', '|', ('employee_id.user_id', '=', user.id), ('manager_ids.user_id', '=', user.id), ('employee_id.parent_id.user_id', '=', user.id)]"
+access_appraisal_officer,appraisal.officer,hr.appraisal,group_appraisal_user,crud,
+access_appraisal_company,appraisal.company,hr.appraisal,,crud,"[('company_id', 'in', company_ids)]"
+access_appraisal_skill_employee,appraisal.skill.employee,hr.appraisal.skill,base.group_user,crud,"['|', '|', ('appraisal_id.employee_id.user_id', '=', user.id), ('appraisal_id.manager_ids.user_id', '=', user.id), ('appraisal_id.employee_id.parent_id.user_id', '=', user.id)]"
+access_appraisal_skill_officer,appraisal.skill.officer,hr.appraisal.skill,group_appraisal_user,crud,
+access_goal_employee,appraisal.goal.employee,hr.appraisal.goal,base.group_user,crud,"['|', '|', ('employee_id.user_id', '=', user.id), ('manager_id.user_id', '=', user.id), ('employee_id.parent_id.user_id', '=', user.id)]"
+access_goal_officer,appraisal.goal.officer,hr.appraisal.goal,group_appraisal_user,crud,
+access_goal_company,appraisal.goal.company,hr.appraisal.goal,,crud,"[('company_id', 'in', company_ids)]"
+access_goal_tag_user,appraisal.goal.tag.user,hr.appraisal.goal.tag,base.group_user,r,
+access_goal_tag_officer,appraisal.goal.tag.officer,hr.appraisal.goal.tag,group_appraisal_user,crud,
+access_goal_tag_employee_create,appraisal.goal.tag.create,hr.appraisal.goal.tag,base.group_user,c,
+access_goal_template_user,appraisal.goal.template.user,hr.appraisal.goal.template,base.group_user,r,
+access_goal_template_officer,appraisal.goal.template.officer,hr.appraisal.goal.template,group_appraisal_user,crud,
+access_note_user,appraisal.note.user,hr.appraisal.note,base.group_user,r,
+access_note_manager,appraisal.note.manager,hr.appraisal.note,group_appraisal_manager,crud,
+access_template_user,appraisal.template.user,hr.appraisal.template,base.group_user,r,
+access_template_manager,appraisal.template.manager,hr.appraisal.template,group_appraisal_manager,crud,
+access_wizard_campaign,appraisal.campaign,hr.appraisal.campaign,group_appraisal_user,crud,
+access_wizard_campaign_user,appraisal.campaign.user,hr.appraisal.campaign,base.group_user,crud,
+access_wizard_feedback,appraisal.feedback.wizard,hr.appraisal.feedback.wizard,base.group_user,crud,
+access_wizard_goal_assign,appraisal.goal.assign,hr.appraisal.goal.assign,base.group_user,crud,
+access_wizard_settings,appraisal.settings,hr.appraisal.settings,group_appraisal_user,crud,

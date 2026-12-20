@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_mps_line_user,mps.line.user,clickerp.mps.line,mrp.group_mrp_user,r,
+access_mps_line_manager,mps.line.manager,clickerp.mps.line,mrp.group_mrp_manager,crud,
+access_mps_forecast_user,mps.forecast.user,clickerp.mps.forecast,mrp.group_mrp_user,crud,
+access_mps_line_company,mps.line.company,clickerp.mps.line,,crud,"[('company_id', 'in', company_ids)]"

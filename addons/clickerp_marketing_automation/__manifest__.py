@@ -1,0 +1,23 @@
+{
+    'name': 'ClickERP — Otomasi Pemasaran',
+    'summary': 'Kampanye otomatis bercabang: pemicu, jeda, email/SMS, pemisahan If/Else, tindakan, peserta, jejak, dan laporan',
+    'description': 'Setara aplikasi Marketing Automation Odoo 20 (Enterprise), dibangun dari nol di atas Mass Mailing, SMS, dan Link Tracker Community.',
+    'version': '20.0.0.1.0',
+    'category': 'Marketing/Marketing Automation',
+    'author': 'ClickERP',
+    'license': 'LGPL-3',
+    'depends': ['mass_mailing', 'mass_mailing_sms', 'utm', 'mail', 'sms', 'sale', 'loyalty', 'resource', 'clickerp_ai'],
+    'data': [
+        'security/automation_security.xml',
+        'security/ir.access.csv',
+        'data/automation_data.xml',
+        'wizard/wizard_views.xml',
+        'views/campaign_views.xml',
+        'views/activity_views.xml',
+        'views/report_views.xml',
+        'views/menus.xml',
+    ],
+    'assets': {'web.assets_backend': ['clickerp_marketing_automation/static/src/**/*']},
+    'installable': True,
+    'application': True,
+}

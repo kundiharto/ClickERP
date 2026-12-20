@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_activity_form" model="ir.ui.view">
+        <field name="name">marketing.activity.form</field>
+        <field name="model">marketing.activity</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <field name="model_id" invisible="1"/>
+                    <field name="model_name" invisible="1"/>
+                    <div class="oe_title"><h1><field name="name" placeholder="Nama aktivitas"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="campaign_id" readonly="1"/>
+                            <field name="activity_type"/>
+                            <field name="parent_id"/>
+                            <field name="branch" invisible="not parent_id"/>
+                        </group>
+                        <group>
+                            <field name="sequence"/>
+                            <field name="success_count"/>
+                            <field name="rejected_count"/>
+                            <field name="scheduled_count"/>
+                        </group>
+                    </group>
+                    <group string="Email" invisible="activity_type != 'send_email'">
+                        <field name="subject"/>
+                        <field name="email_from"/>
+                        <button name="action_design_email" type="object" string="Rancang Email (editor drag and drop)" class="btn-secondary" colspan="2"/>
+                        <field name="body_html" colspan="2" widget="html"/>
+                    </group>
+                    <group string="Kupon" invisible="activity_type != 'coupon'">
+                        <field name="loyalty_program_id" options="{'no_create': True}"/>
+                        <field name="subject"/>
+                        <field name="email_from"/>
+                        <field name="body_html" colspan="2" widget="html" placeholder="Gunakan {coupon_code} untuk menyisipkan kode kupon."/>
+                    </group>
+                    <group string="SMS" invisible="activity_type != 'send_sms'">
+                        <field name="sms_body" colspan="2"/>
+                    </group>
+                    <group string="Catatan" invisible="activity_type != 'log_note'">
+                        <field name="note_body" colspan="2"/>
+                    </group>
+                    <group string="Jeda" invisible="activity_type != 'wait'">
+                        <field name="interval_number"/>
+                        <field name="interval_type"/>
+                    </group>
+                    <group string="Syarat" invisible="activity_type not in ('split', 'wait_condition')">
+                        <field name="condition_mode"/>
+                        <field name="interaction" invisible="condition_mode != 'interaction'"/>
+                        <field name="source_activity_id" invisible="condition_mode != 'interaction'"/>
+                        <field name="activity_domain" invisible="condition_mode != 'filter'" widget="domain" options="{'model': 'model_name'}"/>
+                    </group>
+                    <group string="Batas Waktu" invisible="activity_type != 'wait_condition'">
+                        <field name="timeout_number"/>
+                        <field name="timeout_type"/>
+                    </group>
+                    <group string="Langganan" invisible="activity_type != 'update_subscription'">
+                        <field name="subscription_action"/>
+                        <field name="list_ids" widget="many2many_tags"/>
+                    </group>
+                    <group string="Aktivitas" invisible="activity_type != 'create_activity'">
+                        <field name="mail_activity_type_id"/>
+                        <field name="activity_summary"/>
+                        <field name="activity_deadline_days"/>
+                    </group>
+                    <group string="Perbarui Rekaman" invisible="activity_type != 'update_record'">
+                        <field name="update_field_id" options="{'no_create': True}"/>
+                        <field name="update_value"/>
+                    </group>
+                    <group string="Tindakan Server" invisible="activity_type != 'server_action'">
+                        <field name="server_action_id"/>
+                    </group>
+                    <group string="Filter Aktivitas" invisible="activity_type in ('split', 'wait_condition', 'wait', 'new_path')">
+                        <field name="activity_domain" widget="domain" options="{'model': 'model_name'}"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_activity_list" model="ir.ui.view">
+        <field name="name">marketing.activity.list</field>
+        <field name="model">marketing.activity</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="campaign_id"/>
+                <field name="name"/>
+                <field name="activity_type"/>
+                <field name="stat_sent"/>
+                <field name="stat_opened"/>
+                <field name="stat_clicked"/>
+                <field name="stat_replied"/>
+                <field name="stat_bounced"/>
+                <field name="success_count"/>
+                <field name="rejected_count"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_participant_form" model="ir.ui.view">
+        <field name="name">marketing.participant.form</field>
+        <field name="model">marketing.participant</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_reset" type="object" string="Reset"/>
+                    <field name="state" widget="statusbar" statusbar_visible="running,completed"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="campaign_id"/>
+                        <field name="model_name" invisible="1"/>
+                        <field name="res_id"/>
+                        <field name="is_test"/>
+                    </group>
+                    <field name="trace_ids">
+                        <list create="0" decoration-success="state == 'processed'" decoration-danger="state in ('rejected', 'error')" decoration-muted="state == 'canceled'">
+                            <field name="activity_id"/>
+                            <field name="schedule_date"/>
+                            <field name="done_date"/>
+                            <field name="state" widget="badge"/>
+                            <field name="state_msg"/>
+                            <button name="action_execute" type="object" string="Jalankan" icon="fa-play" invisible="state != 'scheduled'"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_participant_list" model="ir.ui.view">
+        <field name="name">marketing.participant.list</field>
+        <field name="model">marketing.participant</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="campaign_id"/>
+                <field name="model_name" optional="hide"/>
+                <field name="create_date"/>
+                <field name="state" widget="badge" decoration-info="state == 'running'" decoration-success="state == 'completed'" decoration-danger="state in ('rejected', 'unsubscribed')"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_participant_search" model="ir.ui.view">
+        <field name="name">marketing.participant.search</field>
+        <field name="model">marketing.participant</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="campaign_id"/>
+                <filter name="running" string="Berjalan" domain="[('state', '=', 'running')]"/>
+                <filter name="completed" string="Selesai" domain="[('state', '=', 'completed')]"/>
+                <filter name="tests" string="Uji" domain="[('is_test', '=', True)]"/>
+                <group>
+                    <filter name="by_campaign" string="Kampanye" context="{'group_by': 'campaign_id'}"/>
+                    <filter name="by_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_participant" model="ir.actions.act_window">
+        <field name="name">Peserta</field>
+        <field name="res_model">marketing.participant</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('is_test', '=', False)]</field>
+    </record>
+</odoo>

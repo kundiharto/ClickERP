@@ -87,3 +87,41 @@ Semua modul LGPL-3, di atas model bawaan Community 20, tes dengan jurnal sungguh
 - **Keputusan:** `clickerp_year_end` dinamai `clickerp_account_closing`; Penutupan Tahunan memakai kunci tanggal bawaan (`fiscalyear_lock_date`) setelah semua pemeriksaan bebas galat — Odoo sendiri menolak penguncian bila masih ada mutasi bank belum direkonsiliasi. Digitalisasi faktur mengirim lampiran ke penyedia AI yang sama dengan `clickerp_ai`; isi dokumen diperlakukan sebagai data (instruksi anti-injeksi + tes), hasil selalu draf, posting otomatis hanya bila mode "otomatis" aktif dan mitra diset "Selalu".
 - **Jebakan Odoo 20 baru:** `res.bank` dihapus; Binary → `BinaryBytes`/`.content`; `account.payment.state` = draft/paid/reconciled/canceled/rejected (gunakan `is_matched` untuk "sudah dicocokkan bank"); kolom analitik per rencana (`plan._column_name()`), bukan `account_id`; `search` pada field non-stored menerima OrderedSet; `read_group` → `_read_group`.
 - **Total tes seluruh proyek:** 195, semuanya lulus pada jalankan gabungan.
+
+
+## Tahap 8 — Payroll
+
+Modul `clickerp_payroll` (inti, 20 tes) dan `clickerp_payroll_id` (lokalisasi Indonesia, 9 tes).
+
+Keputusan dan jebakan Odoo 20 yang ditemukan:
+- Kontrak ada di `hr.version` (Community); slip gaji memakai versi yang berlaku tiap hari di periode.
+- Aturan baris (record rule) kini ditulis di `ir.access.csv` (kolom `domain`; baris tanpa grup = aturan global); `ir.rule` tidak ada lagi.
+- `safe_eval(expr, context, mode=...)`: tidak ada `nocopy`; konteks harus `dict` murni dan diubah di tempat.
+- Model `mail.tracking.value` tidak ada; jejak audit memakai `mail.message`.
+- Kanban: field yang dipakai di `record.x.raw_value` harus dideklarasikan sebagai `<field>`.
+- `t-esc` di QWeb sudah diganti `t-out`.
+- Kalender kerja tidak punya field `tz`; pakai zona waktu perusahaan.
+- Mesin aturan: `payslip.rule_parameter(kode)` (nilai berversi tanggal) dan `payslip.ytd(kode)` (akumulasi setahun berjalan dari slip tervalidasi).
+
+## Tahap 9 — Manufaktur (M1–M6)
+
+Modul: `clickerp_mrp_shopfloor`, `clickerp_quality`, `clickerp_mrp_planning`, `clickerp_mrp_panel`, `clickerp_mrp_mps`, `clickerp_plm`.
+
+Keputusan:
+- Shop Floor memakai *catatan waktu* bawaan (`mrp.workcenter.productivity`) — tidak ada model waktu baru; hanya `employee_id`
+  ditambahkan. Langkah instruksi = `clickerp.mrp.step` (master per operasi BoM) + `clickerp.mrp.step.result` (hasil per work order).
+  Modul lain menambah jenis langkah dengan menimpa `_fill_info`, `_sf_payload`, `_apply` (dipakai `clickerp_quality`).
+- Pemeriksaan mutu gagal pada work order **tidak** memblokir penyelesaian (peringatan dibuat); yang belum diperiksa memblokir.
+- Penjadwalan memakai mesin bawaan (`_action_plan`, `_get_first_available_slot` maju/mundur, `_get_conflicted_workorder_ids`);
+  yang ditambahkan hanya API data Gantt, pemindahan, jadwal mundur dari tenggat, dan UI.
+- MPS memakai `stock.rule.run` (Procurement) untuk Replenish sehingga rute manufaktur/beli berlaku otomatis.
+- ECO menerapkan revisi dengan menukar `active` BoM lama/baru; versi disimpan di `mrp.bom.version`.
+
+Jebakan Odoo 20 (tambahan):
+- `ir.access.csv`: kolom `model_id` berisi **nama model** (mis. `hr.payslip`), bukan xmlid `model_...`.
+- `stock.move.uom_id` (bukan `product_uom`), `mrp.bom.uom_id` / `mrp.bom.line.uom_id`; `mrp.bom` tidak punya `production_ids`.
+- Domain tidak mendukung operator `not child_of`; ambil id turunan lalu pakai `not in`.
+- Rute Manufacture tidak `product_selectable` secara bawaan (tes harus mengaktifkannya sebelum menautkan ke produk).
+- Template OWL: hindari `Math.*` dan fungsi panah berblok di atribut; pindahkan ke metode komponen.
+- Pasang ulang modul yang instalasi pertamanya gagal pakai `-i` (bukan `-u`); modul berstatus `uninstalled` diam-diam tidak diuji.
+- Cron yang sedang dieksekusi server hidup bisa membuat pembaruan modul gagal sementara ("cron task is currently being executed"); ulangi.

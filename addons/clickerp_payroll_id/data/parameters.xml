@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="param_id_ter" model="hr.rule.parameter">
+            <field name="name">Tabel TER PPh 21 (PP 58/2023 Lampiran A–C)</field>
+            <field name="code">id_ter</field>
+            <field name="country_id" ref="base.id"/>
+            <field name="description">Batas atas bruto bulanan dan tarif (%). Baris terakhir (None) berlaku di atas batas tertinggi.</field>
+        </record>
+        <record id="param_id_ter_20240101" model="hr.rule.parameter.value">
+            <field name="rule_parameter_id" ref="param_id_ter"/>
+            <field name="date_from">2024-01-01</field>
+            <field name="parameter_value">{'A': [[5400000, 0], [5650000, 0.25], [5950000, 0.5], [6300000, 0.75], [6750000, 1], [7500000, 1.25], [8550000, 1.5], [9650000, 1.75], [10050000, 2], [10350000, 2.25], [10700000, 2.5], [11050000, 3], [11600000, 3.5], [12500000, 4], [13750000, 5], [15100000, 6], [16950000, 7], [19750000, 8], [24150000, 9], [26450000, 10], [28000000, 11], [30050000, 12], [32400000, 13], [35400000, 14], [39100000, 15], [43850000, 16], [47800000, 17], [51400000, 18], [56300000, 19], [62200000, 20], [68600000, 21], [77500000, 22], [89000000, 23], [103000000, 24], [125000000, 25], [157000000, 26], [206000000, 27], [337000000, 28], [454000000, 29], [550000000, 30], [695000000, 31], [910000000, 32], [1400000000, 33], [None, 34]], 'B': [[6200000, 0], [6500000, 0.25], [6850000, 0.5], [7300000, 0.75], [9200000, 1], [10750000, 1.5], [11250000, 2], [11600000, 2.5], [12600000, 3], [13600000, 4], [14950000, 5], [16400000, 6], [18450000, 7], [21850000, 8], [26000000, 9], [27700000, 10], [29350000, 11], [31450000, 12], [33950000, 13], [37100000, 14], [41100000, 15], [45800000, 16], [49500000, 17], [53800000, 18], [58500000, 19], [64000000, 20], [71000000, 21], [80000000, 22], [93000000, 23], [109000000, 24], [129000000, 25], [163000000, 26], [211000000, 27], [374000000, 28], [459000000, 29], [555000000, 30], [704000000, 31], [957000000, 32], [1405000000, 33], [None, 34]], 'C': [[6600000, 0], [6950000, 0.25], [7350000, 0.5], [7800000, 0.75], [8850000, 1], [9800000, 1.25], [10950000, 1.5], [11200000, 1.75], [12050000, 2], [12950000, 3], [14150000, 4], [15550000, 5], [17050000, 6], [19500000, 7], [22700000, 8], [26600000, 9], [28100000, 10], [30100000, 11], [32600000, 12], [35400000, 13], [38900000, 14], [43000000, 15], [47400000, 16], [51200000, 17], [55800000, 18], [60400000, 19], [66700000, 20], [74500000, 21], [83200000, 22], [95600000, 23], [110000000, 24], [134000000, 25], [169000000, 26], [221000000, 27], [390000000, 28], [463000000, 29], [561000000, 30], [709000000, 31], [965000000, 32], [1419000000, 33], [None, 34]]}</field>
+        </record>
+        <record id="param_id_ter_category" model="hr.rule.parameter">
+            <field name="name">Pemetaan PTKP ke kategori TER</field>
+            <field name="code">id_ter_category</field>
+            <field name="country_id" ref="base.id"/>
+            <field name="description">PP 58/2023 Pasal 2 ayat 4.</field>
+        </record>
+        <record id="param_id_ter_category_20240101" model="hr.rule.parameter.value">
+            <field name="rule_parameter_id" ref="param_id_ter_category"/>
+            <field name="date_from">2024-01-01</field>
+            <field name="parameter_value">{'TK/0': 'A', 'TK/1': 'A', 'K/0': 'A', 'TK/2': 'B', 'TK/3': 'B', 'K/1': 'B', 'K/2': 'B', 'K/3': 'C'}</field>
+        </record>
+        <record id="param_id_ptkp" model="hr.rule.parameter">
+            <field name="name">PTKP per tahun</field>
+            <field name="code">id_ptkp</field>
+            <field name="country_id" ref="base.id"/>
+            <field name="description">UU PPh Pasal 7 / PMK 101/2016. Sumber sekunder; validasi dengan konsultan pajak.</field>
+        </record>
+        <record id="param_id_ptkp_20160101" model="hr.rule.parameter.value">
+            <field name="rule_parameter_id" ref="param_id_ptkp"/>
+            <field name="date_from">2016-01-01</field>
+            <field name="parameter_value">{'TK/0': 54000000, 'TK/1': 58500000, 'TK/2': 63000000, 'TK/3': 67500000, 'K/0': 58500000, 'K/1': 63000000, 'K/2': 67500000, 'K/3': 72000000}</field>
+        </record>
+        <record id="param_id_pph_pasal17" model="hr.rule.parameter">
+            <field name="name">Tarif progresif PPh Pasal 17</field>
+            <field name="code">id_pph_pasal17</field>
+            <field name="country_id" ref="base.id"/>
+            <field name="description">Batas atas kumulatif PKP dan tarif (%). UU 7/2021 (HPP). Validasi dengan teks UU.</field>
+        </record>
+        <record id="param_id_pph_pasal17_20220101" model="hr.rule.parameter.value">
+            <field name="rule_parameter_id" ref="param_id_pph_pasal17"/>
+            <field name="date_from">2022-01-01</field>
+            <field name="parameter_value">[[60000000, 5], [250000000, 15], [500000000, 25], [5000000000, 30], [None, 35]]</field>
+        </record>
+        <record id="param_id_biaya_jabatan" model="hr.rule.parameter">
+            <field name="name">Biaya jabatan</field>
+            <field name="code">id_biaya_jabatan</field>
+            <field name="country_id" ref="base.id"/>
+            <field name="description">PMK 168/2023 Pasal 10 ayat 2.</field>
+        </record>
+        <record id="param_id_biaya_jabatan_20240101" model="hr.rule.parameter.value">
+            <field name="rule_parameter_id" ref="param_id_biaya_jabatan"/>
+            <field name="date_from">2024-01-01</field>
+            <field name="parameter_value">{'rate': 5.0, 'max_month': 500000, 'max_year': 6000000}</field>
+        </record>
+        <record id="param_id_npwp_surcharge" model="hr.rule.parameter">
+            <field name="name">Tambahan tarif tanpa NPWP (%)</field>
+            <field name="code">id_npwp_surcharge</field>
+            <field name="country_id" ref="base.id"/>
+            <field name="description">Tanpa NPWP dikenai 120% dari tarif.</field>
+        </record>
+        <record id="param_id_npwp_surcharge_20220101" model="hr.rule.parameter.value">
+            <field name="rule_parameter_id" ref="param_id_npwp_surcharge"/>
+            <field name="date_from">2022-01-01</field>
+            <field name="parameter_value">20.0</field>
+        </record>
+        <record id="param_id_bpjs_kes" model="hr.rule.parameter">
+            <field name="name">BPJS Kesehatan</field>
+            <field name="code">id_bpjs_kes</field>
+            <field name="country_id" ref="base.id"/>
+            <field name="description">Tarif % dan batas atas upah. Sumber sekunder (Perpres 64/2020, 59/2024).</field>
+        </record>
+        <record id="param_id_bpjs_kes_20200101" model="hr.rule.parameter.value">
+            <field name="rule_parameter_id" ref="param_id_bpjs_kes"/>
+            <field name="date_from">2020-01-01</field>
+            <field name="parameter_value">{'company': 4.0, 'employee': 1.0, 'cap': 12000000}</field>
+        </record>
+        <record id="param_id_bpjs_jht" model="hr.rule.parameter">
+            <field name="name">BPJS JHT</field>
+            <field name="code">id_bpjs_jht</field>
+            <field name="country_id" ref="base.id"/>
+            <field name="description">Tarif % tanpa batas upah.</field>
+        </record>
+        <record id="param_id_bpjs_jht_20150701" model="hr.rule.parameter.value">
+            <field name="rule_parameter_id" ref="param_id_bpjs_jht"/>
+            <field name="date_from">2015-07-01</field>
+            <field name="parameter_value">{'company': 3.7, 'employee': 2.0}</field>
+        </record>
+        <record id="param_id_bpjs_jp" model="hr.rule.parameter">
+            <field name="name">BPJS Jaminan Pensiun</field>
+            <field name="code">id_bpjs_jp</field>
+            <field name="country_id" ref="base.id"/>
+            <field name="description">Batas upah JP berlaku Maret 2025.</field>
+        </record>
+        <record id="param_id_bpjs_jp_20250301" model="hr.rule.parameter.value">
+            <field name="rule_parameter_id" ref="param_id_bpjs_jp"/>
+            <field name="date_from">2025-03-01</field>
+            <field name="parameter_value">{'company': 2.0, 'employee': 1.0, 'cap': 10547400}</field>
+        </record>
+        <record id="param_id_bpjs_jp_20260301" model="hr.rule.parameter.value">
+            <field name="rule_parameter_id" ref="param_id_bpjs_jp"/>
+            <field name="date_from">2026-03-01</field>
+            <field name="parameter_value">{'company': 2.0, 'employee': 1.0, 'cap': 11086300}</field>
+        </record>
+        <record id="param_id_bpjs_jkk" model="hr.rule.parameter">
+            <field name="name">BPJS JKK per kelompok risiko</field>
+            <field name="code">id_bpjs_jkk</field>
+            <field name="country_id" ref="base.id"/>
+            <field name="description">Tarif % ditanggung pemberi kerja (PP 6/2025).</field>
+        </record>
+        <record id="param_id_bpjs_jkk_20250101" model="hr.rule.parameter.value">
+            <field name="rule_parameter_id" ref="param_id_bpjs_jkk"/>
+            <field name="date_from">2025-01-01</field>
+            <field name="parameter_value">{'1': 0.24, '2': 0.54, '3': 0.89, '4': 1.27, '5': 1.74}</field>
+        </record>
+        <record id="param_id_bpjs_jkm" model="hr.rule.parameter">
+            <field name="name">BPJS JKM</field>
+            <field name="code">id_bpjs_jkm</field>
+            <field name="country_id" ref="base.id"/>
+            <field name="description">Tarif % ditanggung pemberi kerja.</field>
+        </record>
+        <record id="param_id_bpjs_jkm_20150701" model="hr.rule.parameter.value">
+            <field name="rule_parameter_id" ref="param_id_bpjs_jkm"/>
+            <field name="date_from">2015-07-01</field>
+            <field name="parameter_value">0.3</field>
+        </record>
+    </data>
+</odoo>

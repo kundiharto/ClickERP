@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_payslip_run_kanban" model="ir.ui.view">
+        <field name="name">hr.payslip.run.kanban</field>
+        <field name="model">hr.payslip.run</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_mobile" default_order="date_end desc">
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between">
+                            <field name="name" class="fw-bold fs-5"/>
+                            <field name="state" widget="badge" decoration-info="state == 'draft'" decoration-success="state in ('validated','paid')"/>
+                        </div>
+                        <div class="text-muted"><field name="date_start"/> → <field name="date_end"/></div>
+                        <div class="mt-2">
+                            <div><span class="text-muted">Karyawan:</span> <field name="slip_count"/></div>
+                            <div><span class="text-muted">Total Biaya:</span> <field name="total_cost"/></div>
+                            <div><span class="text-muted">Neto:</span> <field name="total_net"/></div>
+                            <div class="text-warning" t-if="record.warning_count.raw_value"><i class="fa fa-warning"/> <field name="warning_count"/> peringatan</div>
+                        </div>
+                        <div class="mt-2 d-flex gap-2">
+                            <button t-if="record.state.raw_value == 'draft'" name="action_open_slips" type="object" class="btn btn-sm btn-secondary">Lanjutkan</button>
+                            <button t-if="record.state.raw_value == 'draft'" name="action_validate" type="object" class="btn btn-sm btn-primary">Validasi</button>
+                            <button t-if="record.state.raw_value == 'validated'" name="action_open_pay_wizard" type="object" class="btn btn-sm btn-primary">Bayar</button>
+                            <button t-if="record.state.raw_value == 'paid'" name="action_mark_unpaid" type="object" class="btn btn-sm btn-secondary">Tandai Belum Dibayar</button>
+                        </div>
+                        <field name="currency_id" invisible="1"/>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="view_payslip_run_list" model="ir.ui.view">
+        <field name="name">hr.payslip.run.list</field>
+        <field name="model">hr.payslip.run</field>
+        <field name="arch" type="xml">
+            <list><field name="name"/><field name="date_start"/><field name="date_end"/><field name="slip_count"/><field name="total_cost" sum="Total"/><field name="total_net" sum="Total"/><field name="state" widget="badge"/></list>
+        </field>
+    </record>
+    <record id="view_payslip_run_form" model="ir.ui.view">
+        <field name="name">hr.payslip.run.form</field>
+        <field name="model">hr.payslip.run</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_generate_slips" string="Tambah Karyawan" type="object" invisible="state != 'draft'"/>
+                    <button name="action_recompute" string="Hitung Ulang Slip" type="object" invisible="state != 'draft'"/>
+                    <button name="action_validate" string="Validasi" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_open_pay_wizard" string="Bayar" type="object" class="btn-primary" invisible="state != 'validated'"/>
+                    <button name="action_draft" string="Setel ke Draf" type="object" invisible="state != 'validated'"/>
+                    <button name="action_mark_unpaid" string="Tandai Belum Dibayar" type="object" invisible="state != 'paid'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_work_times" type="object" class="oe_stat_button" icon="fa-clock-o" string="Waktu Kerja"/>
+                        <button name="action_open_payroll_journal" type="object" class="oe_stat_button" icon="fa-table" string="Jurnal Payroll"/>
+                    </div>
+                    <group>
+                        <group><field name="name"/><field name="struct_id" readonly="state != 'draft'"/>
+                            <field name="employee_type_ids" widget="many2many_tags" readonly="state != 'draft'"/></group>
+                        <group><field name="date_start" readonly="state != 'draft'"/><field name="date_end" readonly="state != 'draft'"/>
+                            <field name="total_cost"/><field name="total_net"/><field name="company_id" groups="base.group_multi_company"/>
+                            <field name="currency_id" invisible="1"/></group>
+                    </group>
+                    <field name="slip_ids" readonly="state != 'draft'">
+                        <list><field name="employee_id"/><field name="worked_days_total"/><field name="employer_cost"/><field name="basic_wage"/><field name="net_wage"/><field name="state" widget="badge"/><field name="warning_text"/></list>
+                    </field>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_payslip_run" model="ir.actions.act_window">
+        <field name="name">Pay Run</field><field name="res_model">hr.payslip.run</field><field name="view_mode">kanban,list,form</field>
+    </record>
+</odoo>

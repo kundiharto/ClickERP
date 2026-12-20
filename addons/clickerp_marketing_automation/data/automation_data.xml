@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="cron_sync_participants" model="ir.cron">
+        <field name="name">Otomasi Pemasaran: sinkronkan peserta</field>
+        <field name="model_id" ref="model_marketing_campaign"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_sync_participants()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">hours</field>
+    </record>
+    <record id="cron_execute_traces" model="ir.cron">
+        <field name="name">Otomasi Pemasaran: jalankan aktivitas terjadwal</field>
+        <field name="model_id" ref="model_marketing_trace"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_execute()</field>
+        <field name="interval_number">15</field>
+        <field name="interval_type">minutes</field>
+    </record>
+</odoo>

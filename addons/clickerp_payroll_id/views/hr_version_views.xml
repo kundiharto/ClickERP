@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_employee_form_payroll_id" model="ir.ui.view">
+        <field name="name">hr.employee.form.payroll.id</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='schedule']" position="after">
+                <group name="l10n_id" string="Pajak &amp; BPJS (Indonesia)" groups="hr.group_hr_manager">
+                    <field name="l10n_id_ptkp"/>
+                    <field name="l10n_id_ter_category"/>
+                    <field name="l10n_id_has_npwp"/>
+                    <field name="l10n_id_npwp" invisible="not l10n_id_has_npwp"/>
+                    <field name="l10n_id_bpjs_kes"/>
+                    <field name="l10n_id_bpjs_kes_no" invisible="not l10n_id_bpjs_kes"/>
+                    <field name="l10n_id_bpjs_tk"/>
+                    <field name="l10n_id_bpjs_tk_no" invisible="not l10n_id_bpjs_tk"/>
+                    <field name="l10n_id_jp" invisible="not l10n_id_bpjs_tk"/>
+                    <field name="l10n_id_jkk_class" invisible="not l10n_id_bpjs_tk"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

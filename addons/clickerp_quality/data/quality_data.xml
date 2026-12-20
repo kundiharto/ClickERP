@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="seq_quality_point" model="ir.sequence">
+        <field name="name">Titik Kontrol Mutu</field><field name="code">clickerp.quality.point</field>
+        <field name="prefix">QP</field><field name="padding">5</field>
+    </record>
+    <record id="seq_quality_check" model="ir.sequence">
+        <field name="name">Pemeriksaan Mutu</field><field name="code">clickerp.quality.check</field>
+        <field name="prefix">QC</field><field name="padding">5</field>
+    </record>
+    <record id="seq_quality_alert" model="ir.sequence">
+        <field name="name">Peringatan Mutu</field><field name="code">clickerp.quality.alert</field>
+        <field name="prefix">QA</field><field name="padding">5</field>
+    </record>
+    <record id="stage_alert_new" model="clickerp.quality.alert.stage"><field name="name">Baru</field><field name="sequence">1</field></record>
+    <record id="stage_alert_confirmed" model="clickerp.quality.alert.stage"><field name="name">Dikonfirmasi</field><field name="sequence">2</field></record>
+    <record id="stage_alert_progress" model="clickerp.quality.alert.stage"><field name="name">Sedang Ditangani</field><field name="sequence">3</field></record>
+    <record id="stage_alert_done" model="clickerp.quality.alert.stage"><field name="name">Selesai</field><field name="sequence">4</field><field name="done">True</field></record>
+    <record id="reason_material" model="clickerp.quality.reason"><field name="name">Bahan baku cacat</field></record>
+    <record id="reason_machine" model="clickerp.quality.reason"><field name="name">Mesin/peralatan</field></record>
+    <record id="reason_operator" model="clickerp.quality.reason"><field name="name">Kesalahan operator</field></record>
+    <record id="reason_process" model="clickerp.quality.reason"><field name="name">Prosedur tidak sesuai</field></record>
+    <record id="team_default" model="clickerp.quality.team"><field name="name">Tim Mutu</field></record>
+</odoo>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_test_wizard_form" model="ir.ui.view">
+        <field name="name">marketing.campaign.test.wizard.form</field>
+        <field name="model">marketing.campaign.test.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="campaign_id" invisible="1"/>
+                    <field name="model_name" invisible="1"/>
+                    <field name="res_id"/>
+                </group>
+                <p class="text-muted">Satu record diuji sekali. Di tampilan uji, jalankan tiap langkah dengan tombol Jalankan; langkah tidak berjalan otomatis.</p>
+                <footer>
+                    <button name="action_launch" type="object" string="Luncurkan" class="btn-primary"/>
+                    <button string="Batal" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="view_enroll_wizard_form" model="ir.ui.view">
+        <field name="name">marketing.campaign.enroll.wizard.form</field>
+        <field name="model">marketing.campaign.enroll.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="campaign_id" invisible="1"/>
+                    <field name="model_name" invisible="1"/>
+                    <field name="domain" widget="domain" options="{'model': 'model_name'}"/>
+                    <field name="count"/>
+                </group>
+                <footer>
+                    <button name="action_enroll" type="object" string="Daftarkan" class="btn-primary"/>
+                    <button string="Batal" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="view_template_wizard_form" model="ir.ui.view">
+        <field name="name">marketing.campaign.template.wizard.form</field>
+        <field name="model">marketing.campaign.template.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="campaign_id" invisible="1"/>
+                    <field name="template" widget="radio"/>
+                    <field name="description"/>
+                </group>
+                <p class="text-warning">Aktivitas yang sudah ada di kampanye ini akan diganti.</p>
+                <footer>
+                    <button name="action_apply" type="object" string="Gunakan Templat Ini" class="btn-primary"/>
+                    <button string="Batal" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="view_ai_wizard_form" model="ir.ui.view">
+        <field name="name">marketing.campaign.ai.wizard.form</field>
+        <field name="model">marketing.campaign.ai.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="campaign_id" invisible="1"/>
+                    <field name="prompt" placeholder="mis. Kirim email sambutan ke kontak baru, tunggu 3 hari, lalu kirim email kedua hanya jika belum membuka yang pertama."/>
+                </group>
+                <p class="text-warning">Aktivitas yang sudah ada di kampanye ini akan diganti. Periksa rancangan sebelum memulai kampanye.</p>
+                <footer>
+                    <button name="action_generate" type="object" string="Buat Kampanye" class="btn-primary"/>
+                    <button string="Batal" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

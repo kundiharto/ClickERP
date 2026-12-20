@@ -16,7 +16,7 @@
                 <header>
                     <button name="action_compute" type="object" string="Hitung" invisible="state != 'draft'"/>
                     <button name="action_confirm" type="object" string="Validasi" class="btn-primary" invisible="state != 'draft'"/>
-                    <button name="action_close" type="object" string="Close" invisible="state != 'running'"/>
+                    <button name="action_close" type="object" string="Tutup" invisible="state != 'running'"/>
                     <button name="action_draft" type="object" string="Setel Ulang ke Draf" invisible="state not in ('running','canceled')"/>
                     <button name="action_cancel" type="object" string="Batalkan" invisible="state != 'draft'"/>
                     <field name="state" widget="statusbar"/>

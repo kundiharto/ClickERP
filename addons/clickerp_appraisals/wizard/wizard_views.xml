@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_campaign_form" model="ir.ui.view">
+        <field name="name">hr.appraisal.campaign.form</field>
+        <field name="model">hr.appraisal.campaign</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="employee_ids" widget="many2many_tags"/>
+                    <field name="manager_mode" widget="radio" groups="clickerp_appraisals.group_appraisal_manager"/>
+                    <field name="manager_id" invisible="manager_mode != 'other'" required="manager_mode == 'other'"/>
+                    <field name="template_id"/>
+                    <field name="date_close"/>
+                </group>
+                <div class="alert alert-warning" role="alert" invisible="not warning"><field name="warning" readonly="1" nolabel="1"/></div>
+                <footer>
+                    <button name="action_schedule" type="object" string="Jadwalkan" class="btn-primary"/>
+                    <button string="Batal" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_campaign" model="ir.actions.act_window">
+        <field name="name">Kampanye Appraisal</field>
+        <field name="res_model">hr.appraisal.campaign</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="view_feedback_wizard_form" model="ir.ui.view">
+        <field name="name">hr.appraisal.feedback.wizard.form</field>
+        <field name="model">hr.appraisal.feedback.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="appraisal_id" invisible="1"/>
+                    <field name="survey_id"/>
+                    <field name="deadline"/>
+                    <field name="partner_ids" widget="many2many_tags"/>
+                    <field name="subject"/>
+                    <field name="body"/>
+                </group>
+                <footer>
+                    <button name="action_send" type="object" string="Kirim" class="btn-primary"/>
+                    <button string="Batal" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_feedback_wizard" model="ir.actions.act_window">
+        <field name="name">Minta Umpan Balik</field>
+        <field name="res_model">hr.appraisal.feedback.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

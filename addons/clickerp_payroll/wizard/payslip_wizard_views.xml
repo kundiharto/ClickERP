@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_run_wizard_form" model="ir.ui.view">
+        <field name="name">hr.payslip.run.wizard.form</field>
+        <field name="model">hr.payslip.run.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Pay Run Baru">
+                <div class="alert alert-warning" invisible="not warning_text"><field name="warning_text" nolabel="1"/></div>
+                <group>
+                    <field name="employee_type_ids" widget="many2many_tags"/>
+                    <field name="struct_id" options="{'no_create': True}"/>
+                    <label for="date_start" string="Periode"/>
+                    <div class="o_row"><field name="date_start" nolabel="1"/> <span>→</span> <field name="date_end" nolabel="1"/></div>
+                </group>
+                <footer><button name="action_create" string="Lanjutkan" type="object" class="btn-primary"/><button string="Batal" special="cancel"/></footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_run_wizard" model="ir.actions.act_window">
+        <field name="name">Pay Run Baru</field><field name="res_model">hr.payslip.run.wizard</field><field name="view_mode">form</field><field name="target">new</field>
+    </record>
+
+    <record id="view_pay_wizard_form" model="ir.ui.view">
+        <field name="name">hr.payslip.pay.wizard.form</field>
+        <field name="model">hr.payslip.pay.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Bayar">
+                <group>
+                    <field name="payslip_ids" invisible="1"/>
+                    <field name="mode" invisible="file"/>
+                    <field name="payment_date" invisible="file"/>
+                    <field name="include_unpaid" invisible="mode != 'csv' or file"/>
+                    <field name="filename" invisible="1"/>
+                    <field name="file" filename="filename" readonly="1" invisible="not file"/>
+                </group>
+                <footer>
+                    <button name="action_pay" string="Bayar" type="object" class="btn-primary" invisible="file"/>
+                    <button string="Tutup" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_correction_wizard_form" model="ir.ui.view">
+        <field name="name">hr.payslip.correction.wizard.form</field>
+        <field name="model">hr.payslip.correction.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Koreksi Slip Gaji">
+                <p>Cuti disetujui setelah slip gaji divalidasi. Pilih cara mengoreksinya:</p>
+                <group><field name="payslip_ids" invisible="1"/><field name="scope" widget="radio"/></group>
+                <footer>
+                    <button name="action_correct" string="Koreksi" type="object" class="btn-primary"/>
+                    <button name="action_revert" string="Hanya Balikkan" type="object"/>
+                    <button name="action_keep" string="Biarkan" type="object"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

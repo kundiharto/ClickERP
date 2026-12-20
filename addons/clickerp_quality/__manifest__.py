@@ -1,0 +1,20 @@
+{
+    'name': 'ClickERP — Mutu (Quality)',
+    'summary': 'Titik kontrol mutu, pemeriksaan otomatis di penerimaan & produksi, peringatan mutu, terhubung ke Shop Floor',
+    'description': 'Setara aplikasi Quality (Odoo Enterprise), dibangun dari nol. Pemeriksaan muncul sebagai langkah di layar Shop Floor.',
+    'version': '20.0.0.1.0',
+    'category': 'Manufacturing/Quality',
+    'author': 'ClickERP',
+    'license': 'LGPL-3',
+    'depends': ['stock', 'mrp', 'mail', 'clickerp_mrp_shopfloor'],
+    'data': [
+        'security/quality_security.xml',
+        'security/ir.access.csv',
+        'data/quality_data.xml',
+        'views/quality_views.xml',
+        'views/integration_views.xml',
+        'views/menus.xml',
+    ],
+    'installable': True,
+    'application': True,
+}

@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_payslip_list" model="ir.ui.view">
+        <field name="name">hr.payslip.list</field>
+        <field name="model">hr.payslip</field>
+        <field name="arch" type="xml">
+            <list decoration-info="state == 'draft'" decoration-muted="state == 'cancel'" decoration-danger="warning_text">
+                <field name="number" optional="show"/>
+                <field name="employee_id"/>
+                <field name="department_id" optional="hide"/>
+                <field name="date_from"/><field name="date_to"/>
+                <field name="payslip_run_id" optional="show"/>
+                <field name="worked_days_total" string="Hari Dibayar" optional="show"/>
+                <field name="employer_cost" optional="show" sum="Total"/>
+                <field name="basic_wage" optional="show"/>
+                <field name="net_wage" sum="Total"/>
+                <field name="state" widget="badge" decoration-success="state in ('validated','paid')" decoration-info="state == 'draft'"/>
+                <field name="warning_text" string="Peringatan" optional="hide"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_payslip_search" model="ir.ui.view">
+        <field name="name">hr.payslip.search</field>
+        <field name="model">hr.payslip</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/><field name="number"/><field name="payslip_run_id"/><field name="struct_id"/>
+                <filter name="draft" string="Draf" domain="[('state', '=', 'draft')]"/>
+                <filter name="validated" string="Divalidasi" domain="[('state', '=', 'validated')]"/>
+                <filter name="paid" string="Dibayar" domain="[('state', '=', 'paid')]"/>
+                <separator/>
+                <filter name="off_cycle" string="Di Luar Siklus" domain="[('payslip_run_id', '=', False)]"/>
+                <group>
+                    <filter name="g_employee" string="Karyawan" context="{'group_by': 'employee_id'}"/>
+                    <filter name="g_run" string="Pay Run" context="{'group_by': 'payslip_run_id'}"/>
+                    <filter name="g_dept" string="Departemen" context="{'group_by': 'department_id'}"/>
+                    <filter name="g_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="g_month" string="Bulan" context="{'group_by': 'date_to:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="view_payslip_form" model="ir.ui.view">
+        <field name="name">hr.payslip.form</field>
+        <field name="model">hr.payslip</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_compute_sheet" string="Hitung" type="object" invisible="state != 'draft'" class="btn-secondary"/>
+                    <button name="action_validate" string="Validasi" type="object" class="btn-primary" invisible="state != 'draft'"
+                            confirm="Validasi slip gaji ini? Slip tidak bisa diubah lagi."/>
+                    <button name="action_open_pay_wizard" string="Bayar" type="object" class="btn-primary" invisible="state != 'validated'"/>
+                    <button name="action_open_correction" string="Perbarui Slip Gaji" type="object" invisible="not leave_modified"/>
+                    <button name="action_print_payslip" string="Cetak" type="object" invisible="state == 'draft'"/>
+                    <button name="action_mark_unpaid" string="Tandai Belum Dibayar" type="object" invisible="state != 'paid'"/>
+                    <button name="action_payslip_draft" string="Setel ke Draf" type="object" invisible="state not in ('validated', 'cancel')"/>
+                    <button name="action_payslip_cancel" string="Batalkan" type="object" invisible="state not in ('draft', 'validated')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,validated,paid"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-warning" role="alert" invisible="not warning_text"><field name="warning_text" nolabel="1"/></div>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_worked_days" type="object" class="oe_stat_button" icon="fa-calendar" string="Kalender"/>
+                        <button name="action_open_move" type="object" class="oe_stat_button" icon="fa-book" string="Entri Jurnal" invisible="not move_id"/>
+                    </div>
+                    <div class="oe_title">
+                        <label for="employee_id"/>
+                        <h1><field name="employee_id" placeholder="Karyawan..." readonly="state != 'draft'" options="{'no_create': True}"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <label for="date_from" string="Periode"/>
+                            <div class="o_row"><field name="date_from" readonly="state != 'draft'" nolabel="1"/> <span>→</span> <field name="date_to" readonly="state != 'draft'" nolabel="1"/></div>
+                            <field name="name" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="net_wage" widget="monetary"/>
+                            <field name="worked_days_total"/>
+                            <field name="currency_id" invisible="1"/><field name="move_id" invisible="1"/><field name="leave_modified" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Waktu Kerja &amp; Input" name="worked_days_input">
+                            <field name="worked_days_line_ids" readonly="state != 'draft'">
+                                <list editable="bottom">
+                                    <field name="work_entry_type_id"/><field name="number_of_days" sum="Hari"/>
+                                    <field name="number_of_hours" sum="Jam"/><field name="amount" sum="Jumlah"/><field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                            <separator string="Input Gaji"/>
+                            <field name="input_line_ids" readonly="state != 'draft'" context="{'default_payslip_id': id}">
+                                <list editable="bottom">
+                                    <field name="salary_rule_id" domain="[('struct_id', '=', parent.struct_id), ('input_usage', 'in', ('payslip', 'both'))]" options="{'no_create': True}"/>
+                                    <field name="description"/><field name="amount"/><field name="attachment_id" optional="show"/><field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Perhitungan Gaji" name="salary_computation">
+                            <field name="line_ids" readonly="state != 'draft'">
+                                <list editable="bottom" decoration-bf="manual" create="0" delete="0">
+                                    <field name="name" readonly="1"/><field name="code" readonly="1"/><field name="category_id" readonly="1"/>
+                                    <field name="quantity" readonly="1"/><field name="rate" readonly="1"/><field name="amount" readonly="1"/>
+                                    <field name="total"/><field name="manual" column_invisible="1"/><field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Info Lain" name="other_info">
+                            <group>
+                                <group>
+                                    <field name="payslip_run_id"/><field name="struct_id" readonly="state != 'draft'"/>
+                                    <field name="version_id"/><field name="bank_account_id"/>
+                                </group>
+                                <group>
+                                    <field name="number"/><field name="paid_date"/><field name="date"/><field name="journal_id" readonly="state != 'draft'"/>
+                                    <field name="company_id" groups="base.group_multi_company"/>
+                                </group>
+                            </group>
+                            <field name="note" placeholder="Catatan yang dicetak pada slip gaji..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_payslip" model="ir.actions.act_window">
+        <field name="name">Slip Gaji</field><field name="res_model">hr.payslip</field><field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_payslip_search"/>
+    </record>
+    <record id="server_action_payslip_validate" model="ir.actions.server">
+        <field name="name">Validasi</field><field name="model_id" ref="model_hr_payslip"/><field name="binding_model_id" ref="model_hr_payslip"/>
+        <field name="state">code</field><field name="code">records.action_validate()</field>
+    </record>
+    <record id="server_action_payslip_compute" model="ir.actions.server">
+        <field name="name">Hitung Ulang</field><field name="model_id" ref="model_hr_payslip"/><field name="binding_model_id" ref="model_hr_payslip"/>
+        <field name="state">code</field><field name="code">records.action_compute_sheet()</field>
+    </record>
+    <record id="server_action_payslip_offcycle" model="ir.actions.server">
+        <field name="name">Keluarkan dari Pay Run (Off-Cycle)</field><field name="model_id" ref="model_hr_payslip"/><field name="binding_model_id" ref="model_hr_payslip"/>
+        <field name="state">code</field><field name="code">records.filtered(lambda s: s.state == 'draft').write({'payslip_run_id': False})</field>
+    </record>
+</odoo>

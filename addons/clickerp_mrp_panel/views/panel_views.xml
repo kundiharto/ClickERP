@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_clickerp_mrp_panel" model="ir.actions.client">
+        <field name="name">Panel Kontrol Produksi</field>
+        <field name="tag">clickerp_mrp_panel</field>
+    </record>
+    <menuitem id="menu_clickerp_mrp_panel" name="Panel Kontrol" parent="mrp.menu_mrp_reporting"
+              action="action_clickerp_mrp_panel" sequence="1" groups="mrp.group_mrp_user"/>
+</odoo>

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Aset hr: tipe waktu, jadwal kerja, libur umum; tindakan di bawah memakai tindakan Community -->
+    <record id="action_time_type" model="ir.actions.act_window">
+        <field name="name">Tipe Waktu</field><field name="res_model">hr.work.entry.type</field><field name="view_mode">list,form</field>
+    </record>
+    <record id="action_working_schedule" model="ir.actions.act_window">
+        <field name="name">Jadwal Kerja</field><field name="res_model">resource.calendar</field><field name="view_mode">list,form</field>
+    </record>
+    <record id="action_company_holidays" model="ir.actions.act_window">
+        <field name="name">Hari Libur Perusahaan</field><field name="res_model">resource.calendar.leaves</field><field name="view_mode">list,form</field>
+        <field name="domain">[('resource_id', '=', False)]</field><field name="context">{'default_resource_id': False}</field>
+    </record>
+    <record id="action_payroll_employees" model="ir.actions.act_window">
+        <field name="name">Karyawan</field><field name="res_model">hr.employee</field><field name="view_mode">list,form</field>
+    </record>
+    <record id="action_payroll_leaves" model="ir.actions.act_window">
+        <field name="name">Cuti</field><field name="res_model">hr.leave</field><field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_payroll_root" name="Payroll" web_icon="clickerp_payroll,static/description/icon.png"
+              groups="clickerp_payroll.group_payroll_user" sequence="45"/>
+    <menuitem id="menu_payroll_dashboard" name="Dashboard" parent="menu_payroll_root" action="action_dashboard" sequence="1"/>
+    <menuitem id="menu_payroll_employees_root" name="Karyawan" parent="menu_payroll_root" sequence="5"/>
+    <menuitem id="menu_payroll_employees" name="Karyawan" parent="menu_payroll_employees_root" action="action_payroll_employees" sequence="1"/>
+    <menuitem id="menu_payroll_payslips_root" name="Slip Gaji" parent="menu_payroll_root" sequence="10"/>
+    <menuitem id="menu_payroll_runs" name="Pay Run" parent="menu_payroll_payslips_root" action="action_payslip_run" sequence="0"/>
+    <menuitem id="menu_payroll_run_new" name="Mulai Pay Run" parent="menu_payroll_payslips_root" action="action_run_wizard" sequence="1"/>
+    <menuitem id="menu_payroll_payslips" name="Slip Gaji" parent="menu_payroll_payslips_root" action="action_payslip" sequence="2"/>
+    <menuitem id="menu_payroll_attachments" name="Penyesuaian Slip Gaji" parent="menu_payroll_payslips_root" action="action_attachment" sequence="3"/>
+    <menuitem id="menu_payroll_leaves" name="Cuti" parent="menu_payroll_root" action="action_payroll_leaves" sequence="15"/>
+
+    <menuitem id="menu_payroll_reporting" name="Laporan" parent="menu_payroll_root" sequence="20"/>
+    <menuitem id="menu_report_payslip_root" name="Slip Gaji" parent="menu_payroll_reporting" sequence="1"/>
+    <menuitem id="menu_report_payslips" name="Slip Gaji" parent="menu_report_payslip_root" action="action_report_payslip_lines" sequence="1"/>
+    <menuitem id="menu_report_worked_days" name="Hari Kerja" parent="menu_report_payslip_root" action="action_report_worked_days" sequence="2"/>
+    <menuitem id="menu_report_inputs" name="Input Lain" parent="menu_report_payslip_root" action="action_report_inputs" sequence="3"/>
+    <menuitem id="menu_report_logs" name="Log" parent="menu_payroll_reporting" sequence="5"/>
+    <menuitem id="menu_audit_trail" name="Jejak Audit" parent="menu_report_logs" action="action_audit_trail" sequence="1" groups="clickerp_payroll.group_payroll_manager"/>
+
+    <menuitem id="menu_payroll_config" name="Konfigurasi" parent="menu_payroll_root" sequence="90" groups="clickerp_payroll.group_payroll_manager"/>
+    <menuitem id="menu_config_dashboard" name="Dashboard" parent="menu_payroll_config" sequence="5"/>
+    <menuitem id="menu_config_warnings" name="Peringatan" parent="menu_config_dashboard" action="action_warning" sequence="1"/>
+    <menuitem id="menu_config_salary" name="Gaji" parent="menu_payroll_config" sequence="10"/>
+    <menuitem id="menu_config_structure_types" name="Tipe Struktur" parent="menu_config_salary" action="action_structure_type" sequence="1"/>
+    <menuitem id="menu_config_structures" name="Struktur" parent="menu_config_salary" action="action_structure" sequence="2"/>
+    <menuitem id="menu_config_rules" name="Aturan" parent="menu_config_salary" action="action_salary_rule" sequence="3"/>
+    <menuitem id="menu_config_categories" name="Kategori Aturan" parent="menu_config_salary" action="action_category" sequence="4"/>
+    <menuitem id="menu_config_parameters" name="Parameter Aturan" parent="menu_config_salary" action="action_rule_parameter" sequence="5"/>
+    <menuitem id="menu_config_time" name="Manajemen Waktu" parent="menu_payroll_config" sequence="20"/>
+    <menuitem id="menu_config_time_types" name="Tipe Waktu" parent="menu_config_time" action="action_time_type" sequence="1"/>
+    <menuitem id="menu_config_schedules" name="Jadwal Kerja" parent="menu_config_time" action="action_working_schedule" sequence="2"/>
+    <menuitem id="menu_config_holidays" name="Hari Libur Perusahaan" parent="menu_config_time" action="action_company_holidays" sequence="3"/>
+    <menuitem id="menu_config_contracts" name="Kontrak" parent="menu_payroll_config" sequence="30"/>
+    <menuitem id="menu_config_employee_types" name="Tipe Karyawan" parent="menu_config_contracts" action="action_employee_type" sequence="1"/>
+
+    <record id="view_employee_form_payroll" model="ir.ui.view">
+        <field name="name">hr.employee.form.payroll</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='wage']" position="after">
+                <field name="wage_type" groups="hr.group_hr_manager"/>
+                <label for="hourly_wage" invisible="wage_type != 'hourly'"/>
+                <div class="o_row" invisible="wage_type != 'hourly'"><field name="hourly_wage" nolabel="1"/></div>
+                <field name="schedule_pay" groups="hr.group_hr_manager"/>
+                <field name="employer_cost" groups="hr.group_hr_manager"/>
+            </xpath>
+            <xpath expr="//page[@name='payroll_information']" position="after">
+                <page name="payslip_adjustments" string="Penyesuaian Slip Gaji" groups="clickerp_payroll.group_payroll_user">
+                    <field name="salary_attachment_ids" context="{'default_employee_id': id}">
+                        <list><field name="is_recurring"/><field name="date_start"/><field name="description"/><field name="salary_rule_id"/><field name="amount"/><field name="remaining_amount"/><field name="state" widget="badge"/><field name="currency_id" column_invisible="1"/></list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

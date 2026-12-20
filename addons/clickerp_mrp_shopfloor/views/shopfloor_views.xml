@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_clickerp_shopfloor" model="ir.actions.client">
+        <field name="name">Shop Floor</field>
+        <field name="tag">clickerp_shopfloor</field>
+        <field name="target">fullscreen</field>
+    </record>
+    <menuitem id="menu_clickerp_shopfloor" name="Shop Floor" parent="mrp.menu_mrp_manufacturing"
+              action="action_clickerp_shopfloor" sequence="5" groups="mrp.group_mrp_user"/>
+</odoo>

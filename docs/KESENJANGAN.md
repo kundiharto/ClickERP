@@ -67,7 +67,7 @@ Cabang `20.0` ada di semua repositori OCA, **tetapi hanya sedikit modul yang sud
 |---|---|---|---|---|
 | C0 | `clickerp_hr_contract` | Kontrak karyawan (**`hr_contract` tidak ada di Community 20.0**; prasyarat Payroll) | S–M | |
 | C1 | `clickerp_payroll_id` | Slip gaji, struktur gaji, BPJS, PPh 21 (TER), THR, aturan berlaku-per-tanggal | L | ⚠ **NEEDS TAX VALIDATION**; keputusan lama B2: aturan konfigurable |
-| C2 | `clickerp_appraisals` | Penilaian kinerja, 360°, tujuan | M | |
+| C2 ✅ | `clickerp_appraisals` | Penilaian kinerja, 360°, tujuan | M | Dibangun; lihat 'Status pembangunan: Appraisal' |
 | C3 | `clickerp_referral` | Referral karyawan (butuh Recruitment, ada) | S | |
 | C4 | `clickerp_frontdesk` | Kiosk tamu & notifikasi tuan rumah | S–M | |
 
@@ -84,7 +84,7 @@ Cabang `20.0` ada di semua repositori OCA, **tetapi hanya sedikit modul yang sud
 |---|---|---|---|---|
 | E1 | `clickerp_subscriptions` | Paket berulang, penagihan otomatis, perpanjang, upsell, laporan MRR | L | Memakai A-modul untuk faktur |
 | E2 | `clickerp_rental` | Produk sewa, jadwal ambil/kembali, deposit, harga per durasi | L | |
-| E3 | `clickerp_marketing_automation` | Kampanye bercabang (email/SMS), pemicu, laporan | L | Email & SMS massal ada di Community |
+| E3 ✅ | `clickerp_marketing_automation` | Kampanye bercabang (email/SMS), pemicu, laporan | L | Dibangun; lihat 'Status pembangunan: Otomasi Pemasaran' |
 | E4 | `clickerp_whatsapp` | WhatsApp Business (Meta Cloud API), templat, percakapan | M | Dokumen menyebut Enterprise-only; butuh akun Meta pengguna |
 | E5 | Konektor marketplace (Shopee/Tokopedia/…) ⚠ | Sinkron pesanan/stok | L | Dokumen Penjualan menyebutnya; modul belum diverifikasi |
 | — | (tidak dikerjakan) | Social Marketing (API pihak ketiga), VoIP (butuh penyedia), IoT (perangkat keras) | — | |
@@ -106,3 +106,100 @@ Selesai & lulus tes (195 tes seluruh proyek): A1 laporan (+ `clickerp_account_re
 - **Batas v1 yang diketahui:** rekonsiliasi bank belum mendukung mata uang asing; Arus Kas mengklasifikasikan pelunasan lewat akun transit sebagai Operasi; komitmen anggaran hanya dari PO yang belum ditagih (butuh modul pembelian); Laporan Ringkasan Eksekutif belum memuat ROI/DSO/DPO/prakiraan kas.
 - **Kecocokan label dengan dokumentasi Odoo:** diambil dari ringkasan daftar isi + model halaman dokumentasi oleh agen pembaca, bukan salinan tampilan Enterprise; label dapat sedikit berbeda dan perlu diperiksa dengan membandingkan layar langsung.
 - **Adopsi OCA** (credit-control, dms, helpdesk_mgmt, document_page) belum dilakukan; A6 dibangun sendiri agar tidak menyentuh kode AGPL.
+
+---
+
+## Status pembangunan: Payroll (gelombang B)
+
+Dasar: dokumentasi Odoo 20 *Payroll* (dashboard, kontrak, gaji-gaji, aturan gaji, waktu kerja, jadwal kerja,
+cuti & slip gaji, penyesuaian slip gaji, slip gaji, pay run, komisi, laporan, lokalisasi) dan halaman aplikasi Payroll.
+Dibangun dari nol (LGPL-3), memakai fondasi Community Odoo 20: `hr.version` (kontrak berversi), tipe waktu
+(`hr.work.entry.type`), jadwal kerja, dan cuti.
+
+| Modul | Isi | Tes |
+|---|---|---|
+| `clickerp_payroll` | Tipe struktur, struktur, aturan gaji (kondisi/perhitungan: tetap, persentase, input, kode Python), kategori, parameter aturan berversi tanggal, slip gaji (waktu kerja dari jadwal + libur umum + cuti, input, perhitungan, ubah total manual), pay run (kanban, wizard, validasi, bayar, setel ke draf), penyesuaian slip gaji (sekali/berulang, massal), koreksi slip gaji bila cuti disetujui setelah validasi, jurnal akuntansi per aturan, file transfer bank (CSV), peringatan dashboard, laporan pivot (slip, hari kerja, input), jejak audit, cetak PDF, hak akses per karyawan | 20 |
+| `clickerp_payroll_id` | Lokalisasi Indonesia: BPJS Kesehatan, JHT, JP, JKK, JKM; PPh 21 dengan TER (PP 58/2023) untuk masa Januari–November dan penghitungan Pasal 17 untuk masa pajak terakhir (Desember / berhenti kerja), tambahan 20% tanpa NPWP, pro-rata untuk karyawan masuk di tengah tahun; THR sebagai input; status PTKP, NPWP, nomor BPJS di data karyawan | 9 |
+
+**Wajib divalidasi konsultan pajak sebelum dipakai untuk penggajian sungguhan.** Status sumber data:
+- Terverifikasi dari teks resmi: tabel TER A/B/C dan pemetaan PTKP→kategori (PP 58/2023), biaya jabatan (PMK 168/2023),
+  aturan masa pajak terakhir, tarif JHT/JP/JKK/JKM (situs BPJS Ketenagakerjaan).
+- Sumber sekunder (perlu dicek ke teks resmi): nilai PTKP, lapisan tarif Pasal 17, tarif/plafon BPJS Kesehatan,
+  batas upah JP (Rp 10.547.400 sejak Maret 2025; Rp 11.086.300 sejak Maret 2026).
+- Semua angka disimpan sebagai **Parameter Aturan** berversi tanggal (Payroll ▸ Konfigurasi ▸ Gaji ▸ Parameter Aturan),
+  jadi bisa diperbarui tanpa mengubah kode.
+
+Belum dibangun / batasan v1:
+- Aturan gaji terhubung ke satu struktur (di Odoo bisa banyak struktur).
+- Pengaturan jadwal gaji (bulan pertama, tanggal penutupan), kartu "Mulai Pay Run" di dashboard, tata letak slip gaji
+  yang bisa diatur, kirim slip gaji otomatis ke email, anonimkan jurnal per pay run, kolom Year-to-Date di slip.
+- Laporan jumlah karyawan (headcount), integrasi absensi/kehadiran, komisi dari modul Penjualan.
+- Indonesia: THR dihitung manual lewat input; tidak ada pelaporan SPT/e-Bupot, PPh 21 pegawai tidak tetap harian
+  (Lampiran D), bukti potong 1721-A1, pesangon, lembur otomatis, pajak bonus/THR di luar TER, JKP.
+- Tampilan dicek di browser untuk dashboard, pay run, daftar/form slip gaji, dan tab karyawan; layar konfigurasi
+  (aturan, parameter, struktur) belum dicek visual.
+- Label dan menu mengikuti dokumentasi sebaik mungkin, belum dibandingkan satu per satu.
+
+## Status pembangunan: Manufaktur (gelombang D)
+
+Dasar Community Odoo 20: `mrp` (BoM, MO, work order, work center, kapasitas, catatan waktu, OEE dasar, ketergantungan
+work order, penjadwalan kapasitas terbatas), `mrp_account`, `maintenance`, `mrp_subcontracting`. Yang **tidak ada** di Community
+dan dibangun dari nol (LGPL-3) — enam modul, 38 tes:
+
+| Modul | Padanan Enterprise | Isi | Tes |
+|---|---|---|---|
+| `clickerp_mrp_shopfloor` (M1) | Shop Floor | Dirancang ulang mengikuti dokumentasi Odoo (ringkasan dokumentasi, bukan kutipan): bilah tab **Ringkasan** / **WO Saya** / satu tab per work center (+ aktifkan work center, tersimpan per workstation), pencarian MO/produk/barcode work center dengan filter **MO Siap**; panel operator kiri (login PIN keypad, pindah operator, Edit Operator); kartu MO (status, baris WO, Tutup Produksi); kartu WO (klik judul = mulai/jeda, timer, baris langkah, jumlah dikerjakan, Tandai Selesai, tombol Jeda/Lanjutkan, menu Opsi: Blokir, Peringatan Mutu, Minta Perawatan, Tambah Komponen, Tambah By-product, Ubah Rute, Perbarui Instruksi, Scrap, Catat, Buka Pesanan Produksi; Tambah Work Order dan Registrasi Produksi lot/serial di kartu MO; Catat Lot komponen; pencarian barcode produk/WO/work center); dialog langkah (instruksi, gambar, ukur, unggah foto, validasi/lewati/ulangi, lanjut otomatis ke langkah berikutnya) | 15 |
+| `clickerp_quality` (M2) | Quality | Titik kontrol (produk/kategori, tipe operasi stok, operasi produksi; lulus-gagal, ukur dengan toleransi, foto, teks), pemeriksaan otomatis saat konfirmasi transfer & pembuatan work order, validasi transfer diblokir bila ada pemeriksaan wajib belum selesai, peringatan mutu (kanban tahap), tim, penyebab, analisis. Pemeriksaan tampil sebagai langkah di Shop Floor | 6 |
+| `clickerp_mrp_planning` (M3) | Planning (Gantt) | Gantt per work center (hari/minggu/bulan), seret-lepas antar work center asli/alternatif, deteksi bentrok mesin, pelanggaran urutan pendahulu, melewati tenggat, beban work center, jadwal otomatis maju & mundur dari tenggat, "Selesaikan Bentrok", daftar belum terjadwal | 7 |
+| `clickerp_mrp_panel` (M4) | Dasbor produksi | KPI (terlambat, bahan belum tersedia, berjalan, terblokir, lewat jadwal, OEE, selesai), throughput, waktu henti per alasan, tabel work center, pesanan terlambat, mutu; aturan rekomendasi proaktif manufaktur ke `clickerp_insights`; tombol "Analisis dengan AI" | 4 |
+| `clickerp_mrp_mps` (M5) | Master Production Schedule | Periode harian/mingguan/bulanan, peramalan, permintaan aktual (gerakan keluar terbuka), kebutuhan tidak langsung dari BoM antar-tingkat, pasokan terjadwal, stok pengaman, usulan dengan min/maks, replenish manual, tombol Replenish membuat MO/pembelian lewat aturan rute | 6 |
+| `clickerp_plm` (M6) | PLM | ECO (tipe, tahap, persetujuan wajib/opsional/komentar), revisi BoM berversi (salinan nonaktif), perbandingan komponen & operasi, penerapan segera atau terjadwal (cron), tombol ECO di BoM | 7 |
+
+Batasan / belum dibangun:
+- **Antarmuka OWL (Shop Floor, Gantt, Panel, MPS) belum pernah dijalankan di browser**: sesi pengujian tidak punya akses login ke
+  peramban; yang terverifikasi hanya logika sisi server (38 tes), sintaks JS, dan XML. Perlu uji visual & interaksi oleh pengguna.
+- Shop Floor: pemindaian barcode hanya lewat pemindai gaya keyboard di kolom cari/dialog (tanpa kamera ponsel); tanpa Tambah Work Order dari tab
+  work center (hanya dari kartu MO); lot komponen dicatat manual tanpa validasi ketersediaan stok per lot; tanpa perangkat IoT.
+- Quality: tanpa sampling statistik, tanpa pemeriksaan per lot/serial otomatis, tanpa SPC.
+- Planning: tanpa garis ketergantungan antar bar, tanpa pengelompokan per produk/MO.
+- MPS: periode pertama memakai stok saat ini (bukan stok historis); tanpa peramalan otomatis dari penjualan lampau.
+- PLM: hanya ECO + revisi BoM (tanpa dokumen/CAD, tanpa ECO untuk rute terpisah, tanpa perbandingan visual).
+
+## Status pembangunan: Appraisal (gelombang C2)
+
+Dasar: halaman aplikasi Appraisals dan dokumentasi Odoo 20 (jadwal appraisal, appraisal baru, templat, 360, sasaran, analisis).
+**Sumber:** isi halaman dokumentasi terbaca sebagai ringkasan model, bukan kutipan; label UI diikuti sebaik mungkin dan belum
+dicocokkan di instans Odoo. Halaman "Evolusi keterampilan" tidak terbaca.
+
+| Modul | Isi | Tes |
+|---|---|---|
+| `clickerp_appraisals` | Appraisal (Draft → Sedang Berlangsung → Selesai; Konfirmasi, Tandai Selesai, Buka Kembali, Reset, Jadwalkan Rapat, Kirim Melalui Email, aksi massal), penilai ganda, umpan balik karyawan & manajer yang saling tersembunyi sampai dibagikan, rating akhir (Skala Evaluasi) dan catatan pribadi tak terlihat karyawan, tab Keterampilan (level saat ini, target pekerjaan, justifikasi, rekomendasi sasaran, level baru diterapkan ke karyawan saat selesai), Sasaran (progres 0-100%, sub-sasaran dengan rata-rata, Perpustakaan templat, tetapkan ke banyak karyawan, simpan sebagai templat, tag), Kampanye, siklus otomatis (rencana bulan: pertama/kedua/seterusnya; cron harian membuat & mengonfirmasi appraisal 8 hari setelah Tanggal Appraisal Berikutnya), Umpan Balik 360 via Survey (Minta Umpan Balik, kirim ulang, hitungan selesai/total), Analisis Appraisal (graph/pivot per departemen & rating; filter Selesai, Tim Saya, 365 hari), Pengaturan, Templat per departemen | 16 |
+
+Keputusan perancangan (dokumentasi tidak menjelaskan; ini pilihan ClickERP):
+- Hak akses: karyawan melihat appraisal sendiri; penilai & atasan langsung melihat bawahannya; Petugas Appraisal melihat semua; Administrator Appraisal mengatur konfigurasi.
+  Penyembunyian rating/catatan pribadi/umpan balik belum dibagikan ditegakkan di sisi server (`_read_format`), bukan hanya di tampilan.
+- Karyawan hanya boleh mengubah umpan balik & toggle bagikan miliknya; penilai hanya umpan balik manajer, rating, catatan, keterampilan.
+- Appraisal selesai terkunci kecuali oleh Petugas; "Buka Kembali" untuk mengubah.
+- 360: survei dikirim lewat pesan di appraisal; anonimitas, pengingat otomatis, dan hasil untuk karyawan tidak dijelaskan dokumentasi — tidak dibangun.
+
+Belum dibangun: laporan Evolusi Keterampilan, tampilan hierarki sasaran, pengingat otomatis 360, statistik Dashboard khusus, pemilihan responden otomatis menurut hierarki,
+formulir PDF cetak, status Dibatalkan. Tampilan belum dicek di browser.
+
+## Status pembangunan: Otomasi Pemasaran (gelombang E3)
+
+Dasar: halaman aplikasi Marketing Automation dan dokumentasi Odoo 20 (kampanye, target audiens, aktivitas workflow, uji & menjalankan,
+metrik, templat Double Opt-in). **Sumber:** badan dokumentasi terbaca sebagai ringkasan model, bukan kutipan; halaman Konfigurasi dan
+indeks templat kampanye tidak dibuka. Label UI mengikuti sebaik mungkin dan belum dicocokkan di instans Odoo.
+
+| Modul | Isi | Tes |
+|---|---|---|
+| `clickerp_marketing_automation` | Kampanye (Baru/Berjalan/Dihentikan; Mulai, Hentikan, Tes, Muat Templat, Daftarkan Peserta); pemicu **Filter** (+Daftar Dinamis = filter favorit), **Tanggal** (kolom+jeda), **Hari Jadi**, **Manual**, **Webhook** (URL token); opsi daftar ulang & Deduplikasi via; aktivitas **Kirim Email**, **Kirim SMS** (lewat mass mailing/SMS Community sehingga buka/klik/balas/bounce dilacak), **Log Catatan**, **Jeda**, **Jalur Baru**, **Pemisahan If/Else** (filter atau interaksi buka/klik/balas/bounce), **Jeda Kondisi** (+batas waktu), **Perbarui Langganan**, **Buat Aktivitas**, **Perbarui Rekaman**, **Tindakan Server**; filter per aktivitas; peserta (Berjalan/Selesai/Ditolak/Berhenti Berlangganan/Uji) + Reset; jejak per langkah (Sukses/Ditolak/Terjadwal/Galat) dengan satu kegagalan tidak menghentikan peserta lain; Uji satu record dengan tombol Jalankan per langkah; alur kerja visual (pohon, metrik Terkirim/Dibuka/Dibalas/Klik/Bounce, Sukses/Ditolak per langkah, tambah/ubah/hapus langkah); 6 templat (Alur Sambutan, Double Opt-in, Tandai Kontak Hangat, Panggilan Terjadwal, Prioritaskan Prospek Hangat, Ucapan Hari Jadi); Pelaporan (Pelacak Tautan, Jejak pivot/grafik, Peserta, Statistik Email dan SMS); Filter Favorit; cron sinkron peserta (1 jam) & eksekusi (15 menit) | 23 |
+
+Ditambahkan kemudian (34 tes total): pemicu **Peristiwa** untuk target Kontak (Berlangganan ke Daftar, Produk di Keranjang = produk ditambahkan ke
+penawaran, Produk Dibeli = pesanan dikonfirmasi; dengan filter daftar/produk), aktivitas **Kupon** (program kupon Loyalty, kode disisipkan lewat `{coupon_code}`),
+**Gunakan Kalender** (jejak digeser ke jam kerja berikutnya), **Rancang Email** (membuka editor drag-and-drop mass mailing; subjek & isi tersinkron dua arah),
+**Tanya AI** (rancangan dari `clickerp_ai`, divalidasi ketat: hanya tipe aman, maks 20 langkah, tanpa tindakan server/pembaruan rekaman), templat eCommerce
+(Diskon Ulang Tahun, Tindak Lanjut Pembelian, Ciptakan Pelanggan Berulang), tampilan **Diagram** bergaya kanvas selain Daftar.
+
+Belum dibangun: aktivitas **Kirim WhatsApp** (ditunda; menunggu konsep integrasi WhatsApp–ClickERP dari pemilik), peristiwa **Halaman Dikunjungi** dan **Formulir Dikirim**
+(butuh modul Website, belum terpasang), peristiwa untuk target Prospek (CRM), seret-lepas node pada diagram. Tampilan belum dicek di browser.

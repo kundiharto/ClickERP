@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_clickerp_mrp_step_form" model="ir.ui.view">
+        <field name="name">clickerp.mrp.step.form</field>
+        <field name="model">clickerp.mrp.step</field>
+        <field name="arch" type="xml">
+            <form string="Langkah Instruksi">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="kind"/>
+                            <field name="required"/>
+                            <field name="sequence"/>
+                        </group>
+                        <group invisible="kind != 'measure'">
+                            <field name="unit"/>
+                            <field name="norm"/>
+                            <field name="tolerance_min"/>
+                            <field name="tolerance_max"/>
+                        </group>
+                    </group>
+                    <field name="instruction" placeholder="Petunjuk untuk operator…"/>
+                    <field name="image" widget="image" class="oe_avatar"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_mrp_routing_workcenter_form_steps" model="ir.ui.view">
+        <field name="name">mrp.routing.workcenter.form.steps</field>
+        <field name="model">mrp.routing.workcenter</field>
+        <field name="inherit_id" ref="mrp.mrp_routing_workcenter_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/group" position="after">
+                <notebook>
+                    <page string="Instruksi Kerja" name="clickerp_steps">
+                        <field name="step_ids">
+                            <list string="Langkah" editable="bottom">
+                                <field name="sequence" widget="handle"/>
+                                <field name="name"/>
+                                <field name="kind"/>
+                                <field name="required"/>
+                                <field name="unit" optional="show"/>
+                                <field name="norm" optional="show"/>
+                                <field name="tolerance_min" optional="show"/>
+                                <field name="tolerance_max" optional="show"/>
+                            </list>
+                        </field>
+                    </page>
+                </notebook>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_mrp_workorder_form_steps" model="ir.ui.view">
+        <field name="name">mrp.workorder.form.steps</field>
+        <field name="model">mrp.workorder</field>
+        <field name="inherit_id" ref="mrp.mrp_production_workorder_form_view_inherit"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <notebook>
+                    <page string="Hasil Instruksi Kerja" name="clickerp_step_results">
+                        <field name="step_result_ids" readonly="1">
+                            <list>
+                                <field name="name"/>
+                                <field name="kind"/>
+                                <field name="state" widget="badge"/>
+                                <field name="value"/>
+                                <field name="note"/>
+                                <field name="done_by_id"/>
+                                <field name="done_date"/>
+                            </list>
+                        </field>
+                        <field name="blocked_reason" readonly="1" invisible="not blocked_reason"/>
+                    </page>
+                </notebook>
+            </xpath>
+        </field>
+    </record>
+</odoo>

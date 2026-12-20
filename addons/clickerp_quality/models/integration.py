@@ -1,0 +1,192 @@
+from odoo import api, fields, models
+from odoo.exceptions import UserError
+
+
+class QualityIntegrationMixin(models.AbstractModel):
+    _name = 'clickerp.quality.mixin'
+    _description = 'Bantuan pembuatan pemeriksaan'
+
+    @api.model
+    def _quality_check_vals(self, point, product, **extra):
+        return {
+            'point_id': point.id, 'title': point.title, 'product_id': product.id,
+            'test_type': point.test_type, 'required': point.required,
+            'norm': point.norm, 'tolerance_min': point.tolerance_min, 'tolerance_max': point.tolerance_max,
+            'unit': point.unit, 'team_id': point.team_id.id, 'user_id': point.user_id.id,
+            'company_id': point.company_id.id or self.env.company.id, **extra,
+        }
+
+
+class StockPicking(models.Model):
+    _inherit = 'stock.picking'
+
+    quality_check_ids = fields.One2many('clickerp.quality.check', 'picking_id', 'Pemeriksaan Mutu')
+    quality_check_count = fields.Integer(compute='_compute_quality_counts')
+    quality_pending_count = fields.Integer(compute='_compute_quality_counts')
+
+    @api.depends('quality_check_ids.quality_state')
+    def _compute_quality_counts(self):
+        for p in self:
+            p.quality_check_count = len(p.quality_check_ids)
+            p.quality_pending_count = len(p.quality_check_ids.filtered(lambda c: c.quality_state == 'none' and c.required))
+
+    def _create_quality_checks(self):
+        Mixin = self.env['clickerp.quality.mixin']
+        Point = self.env['clickerp.quality.point']
+        for picking in self:
+            if picking.state in ('done', 'cancel'):
+                continue
+            existing = picking.quality_check_ids.mapped(lambda c: (c.point_id.id, c.product_id.id))
+            points = Point.search([('picking_type_ids', 'in', picking.picking_type_id.id)])
+            vals = []
+            for point in points:
+                for product in picking.move_ids.product_id:
+                    if point._matches_product(product) and (point.id, product.id) not in existing:
+                        vals.append(Mixin._quality_check_vals(point, product, picking_id=picking.id))
+            if vals:
+                self.env['clickerp.quality.check'].create(vals)
+
+    def action_confirm(self):
+        res = super().action_confirm()
+        self._create_quality_checks()
+        return res
+
+    def button_validate(self):
+        self._create_quality_checks()
+        for picking in self:
+            pending = picking.quality_check_ids.filtered(lambda c: c.required and c.quality_state == 'none')
+            if pending:
+                raise UserError(self.env._(
+                    'Transfer %(p)s belum bisa divalidasi. Pemeriksaan mutu wajib yang belum dilakukan: %(c)s',
+                    p=picking.name, c=', '.join(pending.mapped('title'))))
+        return super().button_validate()
+
+    def action_open_quality_checks(self):
+        self.ensure_one()
+        self._create_quality_checks()
+        return {'type': 'ir.actions.act_window', 'name': self.env._('Pemeriksaan Mutu'), 'res_model': 'clickerp.quality.check',
+                'view_mode': 'list,form', 'domain': [('picking_id', '=', self.id)]}
+
+
+class MrpWorkorder(models.Model):
+    _inherit = 'mrp.workorder'
+
+    quality_check_ids = fields.One2many('clickerp.quality.check', 'workorder_id', 'Pemeriksaan Mutu')
+    quality_check_count = fields.Integer(compute='_compute_quality_check_count')
+
+    @api.depends('quality_check_ids')
+    def _compute_quality_check_count(self):
+        for wo in self:
+            wo.quality_check_count = len(wo.quality_check_ids)
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        orders = super().create(vals_list)
+        orders._create_quality_checks()
+        return orders
+
+    def _create_quality_checks(self):
+        Mixin = self.env['clickerp.quality.mixin']
+        Point = self.env['clickerp.quality.point']
+        vals = []
+        for wo in self:
+            if not wo.operation_id:
+                continue
+            have = wo.quality_check_ids.point_id
+            for point in Point.search([('operation_ids', 'in', wo.operation_id.id)]) - have:
+                if point._matches_product(wo.product_id):
+                    vals.append(Mixin._quality_check_vals(point, wo.product_id, workorder_id=wo.id))
+        if vals:
+            self.env['clickerp.quality.check'].create(vals)
+
+    def action_open_quality_checks(self):
+        self.ensure_one()
+        self._create_quality_checks()
+        return {'type': 'ir.actions.act_window', 'name': self.env._('Pemeriksaan Mutu'), 'res_model': 'clickerp.quality.check',
+                'view_mode': 'list,form', 'domain': [('workorder_id', '=', self.id)]}
+
+    # --- Shop Floor ---
+    def _sf_ensure_steps(self):
+        super()._sf_ensure_steps()
+        self._create_quality_checks()
+        for wo in self:
+            have = wo.step_result_ids.check_id
+            missing = wo.quality_check_ids - have
+            if missing:
+                self.env['clickerp.mrp.step.result'].create(
+                    [{'workorder_id': wo.id, 'check_id': c.id, 'sequence': 900} for c in missing])
+
+    @api.model
+    def sf_capabilities(self):
+        res = super().sf_capabilities()
+        res['quality'] = True
+        return res
+
+    def sf_create_alert(self, note=''):
+        """Buat peringatan mutu dari layar Shop Floor."""
+        self.ensure_one()
+        stage = self.env['clickerp.quality.alert.stage'].search([], limit=1)
+        alert = self.env['clickerp.quality.alert'].create({
+            'title': self.env._('Masalah di %(wo)s (%(mo)s)', wo=self.name, mo=self.production_id.name),
+            'description': note or '', 'product_id': self.product_id.id, 'workorder_id': self.id,
+            'stage_id': stage.id, 'user_id': self.env.user.id,
+        })
+        return alert.id
+
+    def _sf_pending_required(self):
+        pending = super()._sf_pending_required()
+        # pemeriksaan mutu yang gagal tidak menghalangi (peringatan sudah dibuat); yang belum diperiksa menghalangi
+        return pending.filtered(lambda r: not (r.check_id and r.state == 'fail'))
+
+
+class StepResult(models.Model):
+    _inherit = 'clickerp.mrp.step.result'
+
+    check_id = fields.Many2one('clickerp.quality.check', 'Pemeriksaan Mutu', ondelete='cascade')
+
+    def _fill_info(self):
+        if not self.check_id:
+            return super()._fill_info()
+        c = self.check_id
+        self.name = c.title
+        self.kind = {'passfail': 'checklist', 'measure': 'measure', 'picture': 'photo', 'text': 'checklist'}[c.test_type]
+        self.required = c.required
+
+    @api.depends('step_id', 'check_id')
+    def _compute_info(self):
+        super()._compute_info()
+
+    def _sf_payload(self):
+        if not self.check_id:
+            return super()._sf_payload()
+        c = self.check_id
+        return {
+            'id': self.id, 'name': c.title, 'kind': self.kind, 'required': c.required,
+            'state': self.state, 'value': c.measure, 'note': self.note or '', 'unit': c.unit or '',
+            'norm': c.norm, 'min': c.tolerance_min, 'max': c.tolerance_max,
+            'instruction': c.point_id.note or '', 'has_image': False, 'step_id': 0,
+            'has_photo': bool(c.picture), 'source': 'quality',
+        }
+
+    def _apply(self, action, value=None, note=None, employee_id=False, photo=None):
+        if not self.check_id:
+            return super()._apply(action, value=value, note=note, employee_id=employee_id, photo=photo)
+        self.ensure_one()
+        c = self.check_id
+        if action == 'reset':
+            c.do_reset()
+            self.write({'state': 'todo', 'done_date': False})
+        elif action == 'skip':
+            raise UserError(self.env._('Pemeriksaan mutu tidak bisa dilewati.'))
+        else:
+            if note:
+                c.note = note
+            if photo:
+                c.picture = photo
+            if c.test_type == 'measure':
+                c.do_measure(value or 0.0)
+            else:
+                c.do_pass()
+            self.write({'state': {'pass': 'done', 'fail': 'fail'}[c.quality_state], 'value': c.measure,
+                        'done_date': fields.Datetime.now(), 'done_by_id': employee_id or False, 'note': note or self.note})
+        return self.state

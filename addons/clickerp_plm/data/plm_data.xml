@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="seq_eco" model="ir.sequence">
+            <field name="name">ECO</field><field name="code">clickerp.eco</field><field name="prefix">ECO</field><field name="padding">5</field>
+        </record>
+        <record id="eco_type_bom" model="clickerp.eco.type"><field name="name">Perubahan BoM</field></record>
+        <record id="eco_stage_new" model="clickerp.eco.stage"><field name="name">Baru</field><field name="sequence">1</field></record>
+        <record id="eco_stage_review" model="clickerp.eco.stage"><field name="name">Tinjauan Teknis</field><field name="sequence">2</field></record>
+        <record id="eco_stage_approval" model="clickerp.eco.stage"><field name="name">Persetujuan</field><field name="sequence">3</field><field name="final">True</field></record>
+        <record id="eco_tmpl_engineering" model="clickerp.eco.approval.template">
+            <field name="name">Persetujuan Teknik</field><field name="stage_id" ref="eco_stage_approval"/><field name="approval_type">mandatory</field>
+        </record>
+    </data>
+    <record id="cron_eco_apply" model="ir.cron">
+        <field name="name">PLM: terapkan ECO terjadwal</field>
+        <field name="model_id" ref="model_clickerp_eco"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_apply_scheduled()</field>
+        <field name="interval_number">1</field><field name="interval_type">hours</field>
+    </record>
+</odoo>

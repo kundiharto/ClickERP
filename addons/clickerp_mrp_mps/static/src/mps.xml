@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="clickerp_mrp_mps.Mps">
+        <div class="mps_root o_action">
+            <div class="mps_top">
+                <h4 class="mb-0 flex-grow-1">Jadwal Induk Produksi</h4>
+                <div class="btn-group btn-group-sm">
+                    <button class="btn btn-outline-secondary" t-on-click="() => this.shift(-1)"><i class="fa fa-chevron-left"/></button>
+                    <button class="btn btn-outline-secondary" t-on-click="this.reset">Sekarang</button>
+                    <button class="btn btn-outline-secondary" t-on-click="() => this.shift(1)"><i class="fa fa-chevron-right"/></button>
+                </div>
+                <div class="btn-group btn-group-sm">
+                    <button t-foreach="this.periods" t-as="p" t-key="p.key" class="btn" t-att-class="this.state.period === p.key ? 'btn-primary' : 'btn-outline-secondary'" t-on-click="() => this.setPeriod(p.key)" t-out="p.label"/>
+                </div>
+                <button class="btn btn-sm btn-outline-secondary" t-on-click="this.configure">Atur Produk</button>
+                <button class="btn btn-sm btn-primary" t-att-disabled="this.state.busy" t-on-click="() => this.replenish(null)">Replenish Semua</button>
+            </div>
+            <div class="mps_body">
+                <div t-if="this.state.loading and !this.state.data" class="text-muted p-3">Memuat…</div>
+                <div t-if="this.state.data and !this.state.data.lines.length" class="alert alert-info">
+                    Belum ada produk di jadwal induk. Klik <strong>Atur Produk</strong> untuk menambahkan produk, stok pengaman, dan batas replenish.
+                </div>
+                <t t-if="this.state.data and this.state.data.lines.length">
+                    <table class="table table-sm mps_table">
+                        <thead>
+                            <tr>
+                                <th class="mps_name">Produk</th>
+                                <th class="mps_rowlabel"></th>
+                                <th t-foreach="this.state.data.periods" t-as="pd" t-key="pd.start" class="text-end" t-out="pd.label"/>
+                            </tr>
+                        </thead>
+                        <t t-foreach="this.state.data.lines" t-as="line" t-key="line.id">
+                            <tbody class="mps_group">
+                                <tr>
+                                    <td class="mps_name" rowspan="8">
+                                        <div class="fw-bold" t-out="line.product"/>
+                                        <div class="small text-muted"><t t-out="line.warehouse"/> · <t t-out="line.uom"/></div>
+                                        <div class="small text-muted">Stok pengaman: <t t-out="this.fmt(line.safety_stock)"/></div>
+                                        <span t-if="line.level" class="badge text-bg-secondary">Komponen (tingkat <t t-out="line.level"/>)</span>
+                                        <div class="mt-1"><button class="btn btn-sm btn-outline-primary" t-att-disabled="this.state.busy" t-on-click="() => this.replenishLine(line)">Replenish</button></div>
+                                    </td>
+                                    <td class="mps_rowlabel">Peramalan</td>
+                                    <td t-foreach="line.rows" t-as="r" t-key="r.start" class="mps_edit"><input class="mps_input" t-att-value="r.forecast || ''" t-on-change="(ev) => this.save(line, r, 'forecast_qty', ev)"/></td>
+                                </tr>
+                                <tr><td class="mps_rowlabel">Permintaan aktual</td><td t-foreach="line.rows" t-as="r" t-key="r.start" class="text-end" t-out="this.fmt(r.actual)"/></tr>
+                                <tr><td class="mps_rowlabel">Kebutuhan tidak langsung</td><td t-foreach="line.rows" t-as="r" t-key="r.start" class="text-end" t-out="this.fmt(r.indirect)"/></tr>
+                                <tr><td class="mps_rowlabel">Pasokan terjadwal</td><td t-foreach="line.rows" t-as="r" t-key="r.start" class="text-end" t-out="this.fmt(r.supply)"/></tr>
+                                <tr><td class="mps_rowlabel">Stok awal</td><td t-foreach="line.rows" t-as="r" t-key="r.start" class="text-end" t-out="this.fmt(r.start_inv)"/></tr>
+                                <tr><td class="mps_rowlabel text-muted">Usulan</td><td t-foreach="line.rows" t-as="r" t-key="r.start" class="text-end text-muted" t-out="this.fmt(r.suggested)"/></tr>
+                                <tr class="mps_replenish"><td class="mps_rowlabel fw-bold">Replenish</td>
+                                    <td t-foreach="line.rows" t-as="r" t-key="r.start" class="mps_edit">
+                                        <input class="mps_input" t-att-class="{'mps_manual': r.manual !== null}" t-att-value="this.fmt(r.to_replenish)" t-att-title="r.done ? 'Sudah dibuat: ' + this.fmt(r.done) : (r.manual !== null ? 'Diisi manual (kosongkan untuk kembali ke usulan)' : 'Mengikuti usulan')" t-on-change="(ev) => this.save(line, r, 'replenish_qty', ev)"/>
+                                        <div t-if="r.done" class="mps_done">✓ <t t-out="this.fmt(r.done)"/></div>
+                                    </td>
+                                </tr>
+                                <tr><td class="mps_rowlabel fw-bold">Stok akhir</td><td t-foreach="line.rows" t-as="r" t-key="r.start" class="text-end fw-bold" t-att-class="{'text-danger': r.short}" t-out="this.fmt(r.end_inv)"/></tr>
+                            </tbody>
+                        </t>
+                    </table>
+                </t>
+            </div>
+        </div>
+    </t>
+</templates>

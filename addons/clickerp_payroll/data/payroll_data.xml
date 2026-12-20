@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="seq_payslip" model="ir.sequence">
+            <field name="name">Slip Gaji</field>
+            <field name="code">hr.payslip</field>
+            <field name="prefix">SLIP/%(year)s/</field>
+            <field name="padding">5</field>
+        </record>
+
+        <!-- Kategori aturan gaji -->
+        <record id="categ_basic" model="hr.salary.rule.category"><field name="name">Gaji Pokok</field><field name="code">BASIC</field><field name="sequence">1</field></record>
+        <record id="categ_alw" model="hr.salary.rule.category"><field name="name">Tunjangan</field><field name="code">ALW</field><field name="sequence">10</field></record>
+        <record id="categ_gross" model="hr.salary.rule.category"><field name="name">Gaji Kotor</field><field name="code">GROSS</field><field name="sequence">50</field></record>
+        <record id="categ_ded" model="hr.salary.rule.category"><field name="name">Potongan</field><field name="code">DED</field><field name="sequence">60</field></record>
+        <record id="categ_comp" model="hr.salary.rule.category"><field name="name">Iuran Perusahaan</field><field name="code">COMP</field><field name="sequence">70</field></record>
+        <record id="categ_net" model="hr.salary.rule.category"><field name="name">Gaji Bersih</field><field name="code">NET</field><field name="sequence">99</field></record>
+
+        <!-- Struktur generik (tanpa negara) -->
+        <record id="structure_type_employee" model="hr.payroll.structure.type">
+            <field name="name">Karyawan</field>
+            <field name="country_id" eval="False"/>
+            <field name="wage_type">monthly</field>
+            <field name="default_schedule_pay">monthly</field>
+        </record>
+        <record id="structure_regular" model="hr.payroll.structure">
+            <field name="name">Gaji Reguler</field>
+            <field name="type_id" ref="structure_type_employee"/>
+            <field name="payslip_name">Slip Gaji</field>
+        </record>
+        <record id="structure_type_employee" model="hr.payroll.structure.type">
+            <field name="default_struct_id" ref="structure_regular"/>
+        </record>
+
+        <record id="rule_basic" model="hr.salary.rule">
+            <field name="name">Gaji Pokok</field><field name="code">BASIC</field><field name="sequence">1</field>
+            <field name="struct_id" ref="structure_regular"/><field name="category_id" ref="categ_basic"/>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = sum(w.amount for w in worked_days.values())</field>
+            <field name="appears_on_payslip">always</field>
+        </record>
+        <record id="rule_alw" model="hr.salary.rule">
+            <field name="name">Tunjangan</field><field name="code">ALW</field><field name="sequence">10</field>
+            <field name="struct_id" ref="structure_regular"/><field name="category_id" ref="categ_alw"/>
+            <field name="input_usage">both</field><field name="condition_select">input</field><field name="amount_select">input</field>
+            <field name="input_instructions">Tunjangan tambahan yang dikenai pajak seperti gaji.</field>
+        </record>
+        <record id="rule_bonus" model="hr.salary.rule">
+            <field name="name">Bonus</field><field name="code">BONUS</field><field name="sequence">11</field>
+            <field name="struct_id" ref="structure_regular"/><field name="category_id" ref="categ_alw"/>
+            <field name="input_usage">both</field><field name="condition_select">input</field><field name="amount_select">input</field>
+        </record>
+        <record id="rule_commission" model="hr.salary.rule">
+            <field name="name">Komisi</field><field name="code">COMMISSION</field><field name="sequence">12</field>
+            <field name="struct_id" ref="structure_regular"/><field name="category_id" ref="categ_alw"/>
+            <field name="input_usage">both</field><field name="condition_select">input</field><field name="amount_select">input</field>
+        </record>
+        <record id="rule_gross" model="hr.salary.rule">
+            <field name="name">Gaji Kotor</field><field name="code">GROSS</field><field name="sequence">50</field>
+            <field name="struct_id" ref="structure_regular"/><field name="category_id" ref="categ_gross"/>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = categories['BASIC'] + categories['ALW']</field>
+            <field name="appears_on_payslip">always</field>
+        </record>
+        <record id="rule_deduction" model="hr.salary.rule">
+            <field name="name">Potongan</field><field name="code">DEDUCTION</field><field name="sequence">60</field>
+            <field name="struct_id" ref="structure_regular"/><field name="category_id" ref="categ_ded"/>
+            <field name="input_usage">both</field><field name="condition_select">input</field><field name="amount_select">code</field>
+            <field name="amount_python_compute">result = -inputs['DEDUCTION'].amount</field>
+            <field name="input_instructions">Isi dengan nilai positif; aturan ini mengurangi gaji bersih.</field>
+        </record>
+        <record id="rule_net" model="hr.salary.rule">
+            <field name="name">Gaji Bersih</field><field name="code">NET</field><field name="sequence">99</field>
+            <field name="struct_id" ref="structure_regular"/><field name="category_id" ref="categ_net"/>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = categories['GROSS'] + categories['DED']</field>
+            <field name="appears_on_payslip">always</field>
+        </record>
+
+        <!-- Peringatan dashboard -->
+        <record id="warning_no_contract" model="hr.payroll.warning">
+            <field name="name">Karyawan Tanpa Kontrak Berjalan</field>
+            <field name="description">Karyawan tanpa kontrak berjalan tidak akan masuk pay run.</field>
+            <field name="check_key">no_contract</field><field name="color_class">warning</field><field name="sequence">10</field>
+        </record>
+        <record id="warning_no_bank" model="hr.payroll.warning">
+            <field name="name">Rekening Bank Belum Diisi</field>
+            <field name="description">Karyawan tanpa rekening bank tidak bisa dibayar lewat transfer.</field>
+            <field name="check_key">no_bank</field><field name="color_class">warning</field><field name="sequence">20</field>
+        </record>
+        <record id="warning_no_structure" model="hr.payroll.warning">
+            <field name="name">Karyawan Tanpa Kategori Gaji</field>
+            <field name="description">Karyawan tanpa kategori gaji (tipe struktur) dikecualikan dari pay run.</field>
+            <field name="check_key">no_structure</field><field name="color_class">warning</field><field name="sequence">30</field>
+        </record>
+        <record id="warning_duplicate" model="hr.payroll.warning">
+            <field name="name">Slip Gaji Ganda</field>
+            <field name="description">Ada karyawan dengan lebih dari satu slip gaji pada periode yang tumpang tindih.</field>
+            <field name="check_key">duplicate</field><field name="color_class">danger</field><field name="sequence">40</field>
+        </record>
+        <record id="warning_leave_modified" model="hr.payroll.warning">
+            <field name="name">Slip Gaji Perlu Dikoreksi</field>
+            <field name="description">Cuti disetujui setelah slip gaji divalidasi.</field>
+            <field name="check_key">leave_modified</field><field name="color_class">danger</field><field name="sequence">50</field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_quality_root" name="Mutu" sequence="146" web_icon="clickerp_quality,static/description/icon.png"
+              groups="group_quality_user,mrp.group_mrp_user,stock.group_stock_user"/>
+    <menuitem id="menu_quality_control" name="Kontrol" parent="menu_quality_root" sequence="10"/>
+    <menuitem id="menu_quality_check" name="Pemeriksaan Mutu" parent="menu_quality_control" action="action_quality_check" sequence="10"/>
+    <menuitem id="menu_quality_alert" name="Peringatan Mutu" parent="menu_quality_control" action="action_quality_alert" sequence="20"/>
+    <menuitem id="menu_quality_report" name="Pelaporan" parent="menu_quality_root" sequence="20"/>
+    <menuitem id="menu_quality_report_check" name="Analisis Pemeriksaan" parent="menu_quality_report" action="action_quality_check_report" sequence="10"/>
+    <menuitem id="menu_quality_config" name="Konfigurasi" parent="menu_quality_root" sequence="90" groups="group_quality_manager"/>
+    <menuitem id="menu_quality_point" name="Titik Kontrol" parent="menu_quality_config" action="action_quality_point" sequence="10"/>
+    <menuitem id="menu_quality_team" name="Tim Mutu" parent="menu_quality_config" action="action_quality_team" sequence="20"/>
+    <menuitem id="menu_quality_reason" name="Penyebab Masalah" parent="menu_quality_config" action="action_quality_reason" sequence="30"/>
+    <menuitem id="menu_quality_stage" name="Tahap Peringatan" parent="menu_quality_config" action="action_quality_stage" sequence="40"/>
+</odoo>

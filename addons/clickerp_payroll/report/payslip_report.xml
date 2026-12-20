@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_payslip" model="ir.actions.report">
+        <field name="name">Slip Gaji</field>
+        <field name="model">hr.payslip</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">clickerp_payroll.report_payslip_document</field>
+        <field name="print_report_name">'Slip Gaji - %s' % (object.employee_id.name)</field>
+        <field name="binding_model_id" ref="model_hr_payslip"/>
+        <field name="binding_type">report</field>
+    </record>
+    <template id="report_payslip_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h3><t t-out="o.struct_id.payslip_name or 'Slip Gaji'"/> <small t-out="o.number"/></h3>
+                        <table class="table table-sm">
+                            <tr><td><b>Karyawan</b></td><td t-out="o.employee_id.name"/><td><b>Periode</b></td><td><span t-field="o.date_from"/> – <span t-field="o.date_to"/></td></tr>
+                            <tr><td><b>Departemen</b></td><td t-out="o.department_id.name"/><td><b>Jabatan</b></td><td t-out="o.job_id.name"/></tr>
+                        </table>
+                        <table class="table table-sm" t-if="o.worked_days_line_ids">
+                            <thead><tr><th>Waktu Kerja</th><th class="text-end">Hari</th><th class="text-end">Jam</th><th class="text-end">Jumlah</th></tr></thead>
+                            <tbody><tr t-foreach="o.worked_days_line_ids" t-as="w">
+                                <td t-out="w.work_entry_type_id.name"/><td class="text-end" t-out="'%.2f' % w.number_of_days"/>
+                                <td class="text-end" t-out="'%.2f' % w.number_of_hours"/><td class="text-end"><span t-field="w.amount"/></td></tr></tbody>
+                        </table>
+                        <table class="table table-sm">
+                            <thead><tr><th>Rincian</th><th>Kategori</th><th class="text-end">Total</th></tr></thead>
+                            <tbody>
+                                <t t-foreach="o.line_ids" t-as="l">
+                                    <tr t-if="l.appears_on_payslip == 'always' or (l.appears_on_payslip == 'nonzero' and l.total)"
+                                        t-att-class="'fw-bold' if l.code in ('GROSS', 'NET') else ''">
+                                        <td t-out="l.name"/><td t-out="l.category_id.name"/><td class="text-end"><span t-field="l.total"/></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                        <p t-if="o.note" t-out="o.note"/>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

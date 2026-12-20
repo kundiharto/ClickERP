@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="clickerp_mrp_shopfloor.ShopFloor">
+        <div class="sf_root o_action">
+            <!-- Bilah atas -->
+            <header class="sf_top">
+                <nav class="sf_tabs">
+                    <button class="sf_tab" t-att-class="{'active': this.state.tab === 'overview'}" t-on-click="() => this.selectTab('overview')">Ringkasan</button>
+                    <button class="sf_tab" t-att-class="{'active': this.state.tab === 'mine'}" t-on-click="() => this.selectTab('mine')">WO Saya</button>
+                    <button t-foreach="this.tabs" t-as="wc" t-key="wc.id" class="sf_tab" t-att-class="{'active': this.state.tab === wc.id}" t-on-click="() => this.selectTab(wc.id)">
+                        <span class="sf_dot" t-att-class="'sf_dot_' + wc.state"/>
+                        <t t-out="wc.name"/>
+                        <span class="sf_badge" t-out="wc.count"/>
+                    </button>
+                    <button class="sf_tab sf_tab_add" title="Aktifkan work center" t-on-click="this.openWcDialog"><i class="fa fa-plus"/></button>
+                </nav>
+                <div class="sf_search">
+                    <span t-if="this.state.onlyReady" class="sf_facet">MO Siap <i class="fa fa-times" t-on-click="this.toggleReady"/></span>
+                    <input type="search" placeholder="Cari MO, produk, atau pindai barcode…" t-att-value="this.state.search" t-on-input="this.onSearchInput" t-on-keydown="this.onSearchKey"/>
+                    <button t-if="this.state.search" class="sf_clear" t-on-click="this.clearSearch"><i class="fa fa-times"/></button>
+                </div>
+                <button class="btn btn-sm btn-light" t-on-click="this.load" title="Segarkan"><i class="fa fa-refresh"/></button>
+                <button class="btn btn-sm btn-light" t-on-click="this.exit">Tutup</button>
+            </header>
+
+            <div class="sf_body">
+                <!-- Panel operator -->
+                <aside class="sf_operators">
+                    <div class="sf_ops_title">Operator</div>
+                    <div class="sf_ops_list">
+                        <div t-if="!this.operators.length" class="sf_ops_empty">Belum ada operator. Klik <b>Edit Operator</b>.</div>
+                        <button t-foreach="this.operators" t-as="op" t-key="op.id" class="sf_op" t-att-class="{'active': this.state.operatorId === op.id}" t-on-click="() => this.chooseOperator(op)">
+                            <span class="sf_avatar" t-out="this.initials(op.name)"/>
+                            <span class="sf_op_name" t-out="op.name"/>
+                            <i t-if="op.has_pin" class="fa fa-lock sf_lock"/>
+                        </button>
+                    </div>
+                    <button class="btn btn-outline-secondary btn-sm sf_ops_edit" t-on-click="this.openOpsDialog">Edit Operator</button>
+                </aside>
+
+                <main class="sf_main">
+                    <div t-if="this.state.loading and !this.state.cards.length and !this.state.overview.length" class="text-muted p-4">Memuat…</div>
+
+                    <!-- RINGKASAN: kartu MO -->
+                    <t t-if="this.state.tab === 'overview'">
+                        <div t-if="!this.state.overview.length" class="sf_empty">
+                            Tidak ada pesanan produksi<t t-if="this.state.onlyReady"> yang siap. Hapus filter <b>MO Siap</b> di kolom pencarian untuk melihat semuanya</t>.
+                        </div>
+                        <div class="sf_grid">
+                            <article t-foreach="this.state.overview" t-as="mo" t-key="mo.id" class="sf_card sf_mo">
+                                <div class="sf_card_head">
+                                    <div>
+                                        <div class="sf_ref" t-out="mo.name"/>
+                                        <div class="sf_prod"><t t-out="mo.product"/> · <t t-out="mo.qty"/> <t t-out="mo.uom"/></div>
+                                    </div>
+                                    <span class="sf_status" t-att-class="'sf_st_' + mo.state" t-out="this.moStateLabel(mo.state)"/>
+                                </div>
+                                <div class="sf_rows">
+                                    <div t-foreach="mo.workorders" t-as="w" t-key="w.id" class="sf_row" t-att-class="{'sf_row_done': w.state === 'done' or w.state === 'cancel'}"
+                                         t-on-click="() => this.gotoWo(w)">
+                                        <i class="fa" t-att-class="w.state === 'done' ? 'fa-check-circle text-success' : 'fa-circle-o'"/>
+                                        <span class="flex-grow-1"><t t-out="w.name"/> <span class="text-muted small">· <t t-out="w.workcenter"/></span></span>
+                                        <span class="small text-muted" t-out="this.stateLabel(w.state)"/>
+                                        <i t-if="w.state !== 'done' and w.state !== 'cancel'" class="fa fa-chevron-right text-muted"/>
+                                    </div>
+                                </div>
+                                <div class="sf_rows" t-if="mo.tracking">
+                                    <div class="sf_row" t-on-click="() => this.openForm('prodlot', {mo: mo})">
+                                        <i class="fa fa-barcode"/>
+                                        <span class="flex-grow-1">Registrasi Produksi · <t t-if="mo.lots.length" t-out="mo.lots.join(', ')"/><span t-else="" class="text-muted">belum ada lot/serial</span></span>
+                                        <i class="fa fa-chevron-right text-muted"/>
+                                    </div>
+                                </div>
+                                <div class="sf_card_foot">
+                                    <button class="btn btn-light" t-on-click="() => this.openForm('addwo', {mo: mo})"><i class="fa fa-plus"/> Work Order</button>
+                                    <button t-if="mo.can_close" class="btn btn-success" t-att-disabled="this.state.busy" t-on-click="() => this.closeMo(mo)">Tutup Produksi</button>
+                                </div>
+                            </article>
+                        </div>
+                    </t>
+
+                    <!-- WO SAYA & per work center: kartu WO -->
+                    <t t-if="this.state.tab === 'mine' or this.isWc">
+                        <t t-set="list" t-value="this.state.tab === 'mine' ? this.mineCards : this.wcCards"/>
+                        <div t-if="!list.length" class="sf_empty">
+                            <t t-if="this.state.tab === 'mine'">Anda belum mengerjakan work order apa pun. Pilih operator di panel kiri, lalu mulai work order.</t>
+                            <t t-else="">Tidak ada work order di <t t-out="this.tabWc?.name"/>.</t>
+                        </div>
+                        <div class="sf_grid">
+                            <article t-foreach="list" t-as="c" t-key="c.id" class="sf_card sf_wo" t-att-class="{'sf_working': c.is_working, 'sf_blocked': c.state === 'blocked' or c.blocked_reason}">
+                                <div class="sf_card_head" t-on-click="() => this.toggleTimer(c)">
+                                    <div>
+                                        <div class="sf_ref"><t t-out="c.mo"/> · <t t-out="c.name"/></div>
+                                        <div class="sf_prod"><t t-out="c.product"/> · <t t-out="c.qty_production"/> <t t-out="c.uom"/></div>
+                                        <div class="small text-muted" t-if="this.state.tab === 'mine'"><i class="fa fa-cogs"/> <t t-out="c.workcenter"/></div>
+                                    </div>
+                                    <div class="sf_head_right">
+                                        <button t-if="!c.is_working and c.state !== 'blocked'" class="btn btn-primary btn-sm" t-att-disabled="this.state.busy" t-on-click.stop="() => this.start(c)">
+                                            <t t-out="c.state === 'progress' ? 'Lanjutkan' : 'Mulai'"/>
+                                        </button>
+                                        <button t-if="c.is_working" class="btn btn-warning btn-sm" t-att-disabled="this.state.busy" t-on-click.stop="() => this.pause(c)"><i class="fa fa-pause"/> Jeda</button>
+                                        <span t-if="c.is_working or c.state === 'progress'" class="sf_timer" t-att-class="{'running': c.is_working}"><i class="fa" t-att-class="c.is_working ? 'fa-pause' : 'fa-play'"/> <t t-out="this.elapsed(c)"/></span>
+                                        <span t-if="c.state === 'blocked'" class="sf_status sf_st_blocked">Terblokir</span>
+                                    </div>
+                                </div>
+                                <div class="sf_alert" t-if="c.blocked_reason"><i class="fa fa-ban"/> <t t-out="c.blocked_reason"/> <button class="btn btn-link btn-sm p-0 ms-2" t-on-click="() => this.unblock(c)">Buka blokir</button></div>
+                                <div class="sf_alert sf_alert_warn" t-if="c.state === 'blocked' and c.blocked_by.length"><i class="fa fa-lock"/> Menunggu: <t t-out="c.blocked_by.join(', ')"/></div>
+                                <div class="sf_alert sf_alert_warn" t-if="c.availability === 'confirmed'"><i class="fa fa-exclamation-triangle"/> Bahan belum tersedia</div>
+                                <div class="sf_rows">
+                                    <div t-foreach="c.steps" t-as="st" t-key="st.id" class="sf_row sf_step" t-att-class="{'sf_row_done': st.state === 'done'}" t-on-click="() => this.openStep(c, st)">
+                                        <i class="fa" t-att-class="this.stepIcon(st)"/>
+                                        <span class="flex-grow-1" t-out="st.name"/>
+                                        <span class="small text-muted" t-out="this.kindLabel(st.kind)"/>
+                                        <i class="fa fa-chevron-right text-muted"/>
+                                    </div>
+                                    <div t-if="!c.steps.length" class="sf_row text-muted small">Tidak ada langkah instruksi.</div>
+                                </div>
+                                <div class="sf_rows sf_comps" t-if="c.components.length">
+                                    <div class="sf_sub">Komponen</div>
+                                    <div t-foreach="c.components" t-as="cp" t-key="cp.id" class="sf_row sf_comp">
+                                        <span class="flex-grow-1"><t t-out="cp.product"/> <span class="text-muted small" t-if="cp.lots.length">· lot <t t-out="cp.lots.join(', ')"/></span></span>
+                                        <span class="small text-muted"><t t-out="cp.qty"/> <t t-out="cp.uom"/></span>
+                                        <button t-if="cp.tracking" class="btn btn-sm btn-outline-primary" t-on-click="() => this.openForm('complot', {card: c, comp: cp})">Catat Lot</button>
+                                    </div>
+                                </div>
+                                <div class="sf_qtyrow">
+                                    <label>Jumlah dikerjakan</label>
+                                    <input type="number" step="any" class="form-control form-control-sm sf_qty" t-att-value="c.qty_producing" t-on-change="(ev) => this.setQty(c, ev)"/>
+                                    <span class="small text-muted">/ <t t-out="c.qty_remaining"/> <t t-out="c.uom"/> tersisa</span>
+                                </div>
+                                <div class="sf_card_foot">
+                                    <button class="btn btn-success" t-att-disabled="this.state.busy or c.state === 'ready' or c.state === 'blocked'" t-on-click="() => this.finish(c)">Tandai Selesai</button>
+                                    <div class="sf_menu_wrap">
+                                        <button class="btn btn-light" t-on-click="(ev) => this.toggleMenu(c, ev)"><i class="fa fa-ellipsis-v"/> Opsi</button>
+                                        <div t-if="this.state.menuFor === c.id" class="sf_menu">
+                                            <button t-on-click="() => this.openNote('block', c)"><i class="fa fa-ban"/> Blokir</button>
+                                            <button t-if="this.state.caps.quality" t-on-click="() => this.openNote('alert', c)"><i class="fa fa-bell"/> Buat Peringatan Mutu</button>
+                                            <button t-if="this.state.caps.maintenance" t-on-click="() => this.openNote('maint', c)"><i class="fa fa-wrench"/> Minta Perawatan</button>
+                                            <button t-on-click="() => this.openForm('addcomp', {card: c})"><i class="fa fa-cube"/> Tambah Komponen</button>
+                                            <button t-on-click="() => this.openForm('addbp', {card: c})"><i class="fa fa-cubes"/> Tambah By-product</button>
+                                            <button t-on-click="() => this.openForm('route', {card: c})"><i class="fa fa-random"/> Ubah Rute</button>
+                                            <button t-on-click="() => this.openOperation(c)"><i class="fa fa-list-ol"/> Perbarui Instruksi</button>
+                                            <button t-on-click="() => this.scrap(c)"><i class="fa fa-trash"/> Scrap</button>
+                                            <button t-on-click="() => this.openNote('note', c)"><i class="fa fa-pencil"/> Catat</button>
+                                            <button t-on-click="() => this.openMo(c)"><i class="fa fa-external-link"/> Buka Pesanan Produksi</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                    </t>
+                </main>
+            </div>
+
+            <!-- Dialog: aktifkan work center -->
+            <div t-if="this.state.dlgWc" class="sf_modal">
+                <div class="sf_dialog">
+                    <h5>Aktifkan Work Center</h5>
+                    <p class="text-muted small">Pilih work center yang dioperasikan di workstation ini. Masing-masing tampil sebagai tab.</p>
+                    <div class="sf_pick">
+                        <label t-foreach="this.state.workcenters" t-as="w" t-key="w.id" class="sf_pick_item">
+                            <input type="checkbox" t-att-checked="this.state.wcPick.includes(w.id)" t-on-change="() => this.toggleWcPick(w.id)"/> <t t-out="w.name"/>
+                        </label>
+                    </div>
+                    <div class="sf_dlg_foot"><button class="btn btn-light" t-on-click="this.closeWcDialog">Batal</button><button class="btn btn-primary" t-on-click="this.confirmWc">Konfirmasi</button></div>
+                </div>
+            </div>
+
+            <!-- Dialog: edit operator -->
+            <div t-if="this.state.dlgOps" class="sf_modal">
+                <div class="sf_dialog">
+                    <h5>Edit Operator</h5>
+                    <div class="sf_pick">
+                        <label t-foreach="this.state.employees" t-as="e" t-key="e.id" class="sf_pick_item">
+                            <input type="checkbox" t-att-checked="this.state.opPick.includes(e.id)" t-on-change="() => this.toggleOpPick(e.id)"/> <t t-out="e.name"/> <i t-if="e.has_pin" class="fa fa-lock text-muted"/>
+                        </label>
+                    </div>
+                    <div class="sf_dlg_foot"><button class="btn btn-light" t-on-click="this.closeOpsDialog">Batal</button><button class="btn btn-primary" t-on-click="this.confirmOps">Selesai</button></div>
+                </div>
+            </div>
+
+            <!-- Dialog: PIN -->
+            <div t-if="this.state.pinFor" class="sf_modal">
+                <div class="sf_dialog sf_pin">
+                    <h5>Masukkan PIN Anda</h5>
+                    <div class="text-muted mb-2" t-out="this.state.pinFor.name"/>
+                    <div class="sf_pin_display"><t t-out="this.pinMask"/></div>
+                    <div class="sf_keypad">
+                        <button t-foreach="this.keys" t-as="k" t-key="k" class="btn btn-light"
+                                t-on-click="() => this.press(k)">
+                            <t t-if="k === 'del'"><i class="fa fa-backward"/></t><t t-elif="k === 'ok'"><i class="fa fa-check"/></t><t t-else="" t-out="k"/>
+                        </button>
+                    </div>
+                    <div class="sf_dlg_foot"><button class="btn btn-light" t-on-click="this.cancelPin">Batal</button><button class="btn btn-primary" t-on-click="this.confirmPin">Konfirmasi</button></div>
+                </div>
+            </div>
+
+            <!-- Dialog: langkah instruksi -->
+            <div t-if="this.state.step" class="sf_modal">
+                <div class="sf_dialog sf_stepdlg">
+                    <t t-set="d" t-value="this.state.step"/>
+                    <div class="small text-muted"><t t-out="d.card.mo"/> · <t t-out="d.card.name"/> · <t t-out="this.kindLabel(d.step.kind)"/></div>
+                    <h4 t-out="d.step.name"/>
+                    <div class="sf_instr" t-if="d.step.instruction" t-out="d.html"/>
+                    <button t-if="d.step.has_image" class="btn btn-link p-0 mb-2" t-on-click="() => this.showImage(d.step)"><i class="fa fa-image"/> Lihat gambar</button>
+                    <div t-if="d.step.kind === 'measure'" class="mb-3">
+                        <div class="small text-muted">Acuan <t t-out="d.step.norm"/> <t t-out="d.step.unit"/> (batas <t t-out="d.step.min"/> – <t t-out="d.step.max"/>)</div>
+                        <input type="number" step="any" class="form-control form-control-lg" placeholder="Nilai ukur" t-model.proxy="d.value"/>
+                    </div>
+                    <div t-if="d.step.kind === 'photo'" class="mb-3">
+                        <input type="file" accept="image/*" capture="environment" class="form-control" t-on-change="this.onPhoto"/>
+                        <div class="small text-success" t-if="d.photoName">Foto dipilih: <t t-out="d.photoName"/></div>
+                    </div>
+                    <textarea class="form-control mb-3" rows="2" placeholder="Catatan (opsional)" t-model.proxy="d.note"/>
+                    <div class="small mb-2" t-if="d.step.state === 'fail'"><span class="text-danger">Hasil sebelumnya tidak sesuai.</span></div>
+                    <div class="sf_dlg_foot">
+                        <button class="btn btn-light" t-on-click="this.closeStep">Kembali ke Shop Floor</button>
+                        <button t-if="!d.step.required and d.step.source === 'step' and d.step.state === 'todo'" class="btn btn-outline-secondary" t-on-click="() => this.stepAction('skip')">Lewati</button>
+                        <button t-if="d.step.state !== 'todo'" class="btn btn-outline-secondary" t-on-click="() => this.stepAction('reset')">Ulangi</button>
+                        <button class="btn btn-primary" t-att-disabled="this.state.busy" t-on-click="() => this.stepAction('done')"><t t-out="d.step.kind === 'measure' ? 'Catat' : 'Validasi'"/></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dialog: catatan / blokir / peringatan / perawatan -->
+            <div t-if="this.state.noteDlg" class="sf_modal">
+                <div class="sf_dialog">
+                    <t t-set="n" t-value="this.state.noteDlg"/>
+                    <h5 t-out="this.noteTitle(n.kind)"/>
+                    <div class="small text-muted mb-2"><t t-out="n.card.mo"/> · <t t-out="n.card.name"/></div>
+                    <select t-if="n.kind === 'block'" class="form-select mb-2" t-model.proxy="n.loss">
+                        <option t-foreach="this.state.losses" t-as="l" t-key="l.id" t-att-value="l.id" t-out="l.name"/>
+                    </select>
+                    <textarea class="form-control mb-3" rows="3" placeholder="Keterangan" t-model.proxy="n.text"/>
+                    <div class="sf_dlg_foot"><button class="btn btn-light" t-on-click="this.closeNote">Batal</button><button class="btn btn-primary" t-att-disabled="this.state.busy" t-on-click="this.submitNote">Kirim</button></div>
+                </div>
+            </div>
+
+            <div t-if="this.state.fm" class="sf_modal">
+                <div class="sf_dialog">
+                    <t t-set="fm" t-value="this.state.fm"/>
+                    <h5 t-out="this.formTitle(fm.kind)"/>
+                    <div class="small text-muted mb-2">
+                        <t t-if="fm.card"><t t-out="fm.card.mo"/> · <t t-out="fm.card.name"/></t>
+                        <t t-if="fm.mo and !fm.card"><t t-out="fm.mo.name"/> · <t t-out="fm.mo.product"/></t>
+                    </div>
+                    <t t-if="fm.kind === 'addcomp' or fm.kind === 'addbp'">
+                        <input class="form-control mb-1" placeholder="Cari produk atau pindai barcode…" t-att-value="fm.q" t-on-input="this.searchProducts"/>
+                        <div class="sf_results" t-if="fm.results.length">
+                            <button t-foreach="fm.results" t-as="p" t-key="p.id" t-on-click="() => this.pickProduct(p)"><t t-out="p.name"/> <span class="text-muted small" t-out="p.uom"/></button>
+                        </div>
+                        <div class="mb-2 fw-bold" t-if="fm.product">Dipilih: <t t-out="fm.product.name"/></div>
+                        <label class="small text-muted">Jumlah</label>
+                        <input type="number" step="any" class="form-control mb-3" t-model.proxy="fm.qty"/>
+                    </t>
+                    <t t-if="fm.kind === 'addwo'">
+                        <label class="small text-muted">Nama operasi</label>
+                        <input class="form-control mb-2" placeholder="mis. Pengemasan" t-model.proxy="fm.name"/>
+                        <label class="small text-muted">Work center</label>
+                        <select class="form-select mb-2" t-model.proxy="fm.wc">
+                            <option t-foreach="this.state.workcenters" t-as="w" t-key="w.id" t-att-value="w.id" t-out="w.name"/>
+                        </select>
+                        <label class="small text-muted">Durasi yang diharapkan (menit)</label>
+                        <input type="number" step="any" class="form-control mb-3" t-model.proxy="fm.duration"/>
+                    </t>
+                    <t t-if="fm.kind === 'route'">
+                        <label class="small text-muted">Work center</label>
+                        <select class="form-select mb-2" t-model.proxy="fm.wc">
+                            <option t-foreach="this.state.workcenters" t-as="w" t-key="w.id" t-att-value="w.id" t-out="w.name"/>
+                        </select>
+                        <label class="small text-muted">Durasi yang diharapkan (menit)</label>
+                        <input type="number" step="any" class="form-control mb-3" t-model.proxy="fm.duration"/>
+                    </t>
+                    <t t-if="fm.kind === 'prodlot'">
+                        <div class="small text-muted mb-1"><t t-if="fm.mo.tracking === 'serial'">Satu nomor serial per baris.</t><t t-else="">Satu nomor lot.</t></div>
+                        <textarea class="form-control mb-3" rows="4" placeholder="Nomor lot/serial" t-model.proxy="fm.lots"/>
+                    </t>
+                    <t t-if="fm.kind === 'complot'">
+                        <div class="fw-bold mb-2" t-out="fm.comp.product"/>
+                        <input class="form-control mb-2" placeholder="Nomor lot/serial (boleh dipindai)" t-model.proxy="fm.lot"/>
+                        <label class="small text-muted">Jumlah</label>
+                        <input type="number" step="any" class="form-control mb-3" t-model.proxy="fm.qty"/>
+                    </t>
+                    <div class="sf_dlg_foot"><button class="btn btn-light" t-on-click="this.closeForm">Batal</button><button class="btn btn-primary" t-att-disabled="this.state.busy" t-on-click="this.submitForm">Simpan</button></div>
+                </div>
+            </div>
+
+            <div t-if="this.state.image" class="sf_modal" t-on-click="this.closeImage"><img class="sf_image" t-att-src="this.state.image"/></div>
+        </div>
+    </t>
+</templates>

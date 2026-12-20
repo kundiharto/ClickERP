@@ -1,0 +1,35 @@
+id,name,model_id,group_id/id,operation,domain
+access_payslip_user,hr.payslip user,hr.payslip,group_payroll_user,crud,
+access_payslip_self,hr.payslip self,hr.payslip,base.group_user,r,"[('employee_id.user_id', '=', user.id), ('state', 'in', ['validated', 'paid'])]"
+access_payslip_line_user,hr.payslip.line user,hr.payslip.line,group_payroll_user,crud,
+access_payslip_line_self,hr.payslip.line self,hr.payslip.line,base.group_user,r,"[('slip_id.employee_id.user_id', '=', user.id), ('slip_id.state', 'in', ['validated', 'paid'])]"
+access_payslip_wd_user,hr.payslip.worked.days user,hr.payslip.worked.days,group_payroll_user,crud,
+access_payslip_wd_self,hr.payslip.worked.days self,hr.payslip.worked.days,base.group_user,r,"[('payslip_id.employee_id.user_id', '=', user.id), ('payslip_id.state', 'in', ['validated', 'paid'])]"
+access_payslip_input_user,hr.payslip.input user,hr.payslip.input,group_payroll_user,crud,
+access_payslip_input_self,hr.payslip.input self,hr.payslip.input,base.group_user,r,"[('payslip_id.employee_id.user_id', '=', user.id), ('payslip_id.state', 'in', ['validated', 'paid'])]"
+access_payslip_run_user,hr.payslip.run user,hr.payslip.run,group_payroll_user,crud,
+access_structure_user,hr.payroll.structure user,hr.payroll.structure,group_payroll_user,r,
+access_structure_manager,hr.payroll.structure manager,hr.payroll.structure,group_payroll_manager,crud,
+access_structure_all,hr.payroll.structure all,hr.payroll.structure,base.group_user,r,
+access_category_user,hr.salary.rule.category user,hr.salary.rule.category,group_payroll_user,r,
+access_category_manager,hr.salary.rule.category manager,hr.salary.rule.category,group_payroll_manager,crud,
+access_category_all,hr.salary.rule.category all,hr.salary.rule.category,base.group_user,r,
+access_rule_user,hr.salary.rule user,hr.salary.rule,group_payroll_user,r,
+access_rule_manager,hr.salary.rule manager,hr.salary.rule,group_payroll_manager,crud,
+access_rule_all,hr.salary.rule all,hr.salary.rule,base.group_user,r,
+access_param_user,hr.rule.parameter user,hr.rule.parameter,group_payroll_user,r,
+access_param_manager,hr.rule.parameter manager,hr.rule.parameter,group_payroll_manager,crud,
+access_param_all,hr.rule.parameter all,hr.rule.parameter,base.group_user,r,
+access_param_value_user,hr.rule.parameter.value user,hr.rule.parameter.value,group_payroll_user,r,
+access_param_value_manager,hr.rule.parameter.value manager,hr.rule.parameter.value,group_payroll_manager,crud,
+access_param_value_all,hr.rule.parameter.value all,hr.rule.parameter.value,base.group_user,r,
+access_attachment_user,hr.salary.attachment user,hr.salary.attachment,group_payroll_user,crud,
+access_warning_user,hr.payroll.warning user,hr.payroll.warning,group_payroll_user,r,
+access_warning_manager,hr.payroll.warning manager,hr.payroll.warning,group_payroll_manager,crud,
+access_wiz_run_user,hr.payslip.run.wizard user,hr.payslip.run.wizard,group_payroll_user,crud,
+access_wiz_pay_user,hr.payslip.pay.wizard user,hr.payslip.pay.wizard,group_payroll_user,crud,
+access_wiz_corr_user,hr.payslip.correction.wizard user,hr.payslip.correction.wizard,group_payroll_user,crud,
+access_wiz_adj_user,hr.salary.attachment.wizard user,hr.salary.attachment.wizard,group_payroll_user,crud,
+rule_payslip_company,Slip gaji multi-perusahaan,hr.payslip,,crud,"[('company_id', 'in', company_ids)]"
+rule_payslip_run_company,Pay run multi-perusahaan,hr.payslip.run,,crud,"[('company_id', 'in', company_ids)]"
+rule_attachment_company,Penyesuaian multi-perusahaan,hr.salary.attachment,,crud,"[('company_id', 'in', company_ids)]"

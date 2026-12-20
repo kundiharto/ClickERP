@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Titik kontrol -->
+    <record id="view_quality_point_list" model="ir.ui.view">
+        <field name="name">clickerp.quality.point.list</field>
+        <field name="model">clickerp.quality.point</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="title"/>
+                <field name="test_type"/>
+                <field name="product_ids" widget="many2many_tags" optional="show"/>
+                <field name="picking_type_ids" widget="many2many_tags" optional="show"/>
+                <field name="operation_ids" widget="many2many_tags" optional="show"/>
+                <field name="team_id" optional="show"/>
+                <field name="required" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_quality_point_form" model="ir.ui.view">
+        <field name="name">clickerp.quality.point.form</field>
+        <field name="model">clickerp.quality.point</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_checks" type="object" class="oe_stat_button" icon="fa-check-square-o">
+                            <field name="check_count" widget="statinfo" string="Pemeriksaan"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="title"/>
+                        <h1><field name="title" placeholder="mis. Periksa dimensi"/></h1>
+                        <h3><field name="name"/></h3>
+                    </div>
+                    <group>
+                        <group string="Kapan Berlaku">
+                            <field name="product_ids" widget="many2many_tags"/>
+                            <field name="category_ids" widget="many2many_tags"/>
+                            <field name="picking_type_ids" widget="many2many_tags"/>
+                            <field name="operation_ids" widget="many2many_tags"/>
+                        </group>
+                        <group string="Pengujian">
+                            <field name="test_type"/>
+                            <field name="required"/>
+                            <field name="unit" invisible="test_type != 'measure'"/>
+                            <field name="norm" invisible="test_type != 'measure'"/>
+                            <field name="tolerance_min" invisible="test_type != 'measure'"/>
+                            <field name="tolerance_max" invisible="test_type != 'measure'"/>
+                            <field name="team_id"/>
+                            <field name="user_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Petunjuk"><field name="note"/></page>
+                        <page string="Pesan Jika Gagal"><field name="failure_message"/></page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_quality_point_search" model="ir.ui.view">
+        <field name="name">clickerp.quality.point.search</field>
+        <field name="model">clickerp.quality.point</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="title"/>
+                <field name="name"/>
+                <field name="product_ids"/>
+                <field name="team_id"/>
+                <filter name="archived" string="Diarsipkan" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="by_type" string="Jenis Uji" context="{'group_by': 'test_type'}"/>
+                    <filter name="by_team" string="Tim" context="{'group_by': 'team_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_quality_point" model="ir.actions.act_window">
+        <field name="name">Titik Kontrol</field>
+        <field name="res_model">clickerp.quality.point</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Pemeriksaan -->
+    <record id="view_quality_check_list" model="ir.ui.view">
+        <field name="name">clickerp.quality.check.list</field>
+        <field name="model">clickerp.quality.check</field>
+        <field name="arch" type="xml">
+            <list decoration-success="quality_state == 'pass'" decoration-danger="quality_state == 'fail'">
+                <field name="name"/>
+                <field name="title"/>
+                <field name="product_id"/>
+                <field name="picking_id" optional="show"/>
+                <field name="workorder_id" optional="show"/>
+                <field name="test_type" optional="hide"/>
+                <field name="measure" optional="hide"/>
+                <field name="team_id" optional="show"/>
+                <field name="control_date" optional="show"/>
+                <field name="quality_state" widget="badge" decoration-success="quality_state == 'pass'" decoration-danger="quality_state == 'fail'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_quality_check_form" model="ir.ui.view">
+        <field name="name">clickerp.quality.check.form</field>
+        <field name="model">clickerp.quality.check</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="do_pass" type="object" string="Lulus" class="btn-success" invisible="quality_state != 'none' or test_type == 'measure'"/>
+                    <button name="do_pass" type="object" string="Konfirmasi Hasil Ukur" class="btn-success" invisible="quality_state != 'none' or test_type != 'measure'"/>
+                    <button name="do_fail" type="object" string="Gagal" class="btn-danger" invisible="quality_state != 'none'"/>
+                    <button name="do_reset" type="object" string="Periksa Ulang" invisible="quality_state == 'none'"/>
+                    <field name="quality_state" widget="statusbar" statusbar_visible="none,pass,fail"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_alerts" type="object" class="oe_stat_button" icon="fa-bell" invisible="alert_count == 0">
+                            <field name="alert_count" widget="statinfo" string="Peringatan"/>
+                        </button>
+                    </div>
+                    <div class="oe_title"><h1><field name="title"/></h1><h3><field name="name"/></h3></div>
+                    <group>
+                        <group>
+                            <field name="point_id"/>
+                            <field name="product_id"/>
+                            <field name="picking_id"/>
+                            <field name="workorder_id"/>
+                            <field name="lot_id"/>
+                        </group>
+                        <group>
+                            <field name="test_type"/>
+                            <field name="required"/>
+                            <field name="team_id"/>
+                            <field name="user_id"/>
+                            <field name="control_date"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <group string="Pengukuran" invisible="test_type != 'measure'">
+                        <field name="measure"/>
+                        <field name="unit"/>
+                        <field name="norm"/>
+                        <field name="tolerance_min"/>
+                        <field name="tolerance_max"/>
+                        <field name="measure_success"/>
+                    </group>
+                    <group string="Foto" invisible="test_type != 'picture'"><field name="picture" widget="image" nolabel="1"/></group>
+                    <field name="note" placeholder="Catatan pemeriksa…"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_quality_check_search" model="ir.ui.view">
+        <field name="name">clickerp.quality.check.search</field>
+        <field name="model">clickerp.quality.check</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="title"/>
+                <field name="product_id"/>
+                <field name="picking_id"/>
+                <field name="workorder_id"/>
+                <filter name="todo" string="Belum Diperiksa" domain="[('quality_state', '=', 'none')]"/>
+                <filter name="pass" string="Lulus" domain="[('quality_state', '=', 'pass')]"/>
+                <filter name="fail" string="Gagal" domain="[('quality_state', '=', 'fail')]"/>
+                <group>
+                    <filter name="by_product" string="Produk" context="{'group_by': 'product_id'}"/>
+                    <filter name="by_point" string="Titik Kontrol" context="{'group_by': 'point_id'}"/>
+                    <filter name="by_state" string="Status" context="{'group_by': 'quality_state'}"/>
+                    <filter name="by_team" string="Tim" context="{'group_by': 'team_id'}"/>
+                    <filter name="by_date" string="Bulan" context="{'group_by': 'control_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="view_quality_check_pivot" model="ir.ui.view">
+        <field name="name">clickerp.quality.check.pivot</field>
+        <field name="model">clickerp.quality.check</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="product_id" type="row"/>
+                <field name="quality_state" type="col"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="view_quality_check_graph" model="ir.ui.view">
+        <field name="name">clickerp.quality.check.graph</field>
+        <field name="model">clickerp.quality.check</field>
+        <field name="arch" type="xml">
+            <graph type="bar" stacked="1">
+                <field name="control_date" interval="month"/>
+                <field name="quality_state"/>
+            </graph>
+        </field>
+    </record>
+    <record id="action_quality_check" model="ir.actions.act_window">
+        <field name="name">Pemeriksaan Mutu</field>
+        <field name="res_model">clickerp.quality.check</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+        <field name="context">{'search_default_todo': 1}</field>
+    </record>
+    <record id="action_quality_check_report" model="ir.actions.act_window">
+        <field name="name">Analisis Pemeriksaan</field>
+        <field name="res_model">clickerp.quality.check</field>
+        <field name="view_mode">pivot,graph,list</field>
+    </record>
+
+    <!-- Peringatan -->
+    <record id="view_quality_alert_kanban" model="ir.ui.view">
+        <field name="name">clickerp.quality.alert.kanban</field>
+        <field name="model">clickerp.quality.alert</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="stage_id" group_create="false">
+                <field name="color"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="fw-bold"><field name="title"/></div>
+                        <div class="text-muted small"><field name="name"/> · <field name="product_id"/></div>
+                        <div class="d-flex justify-content-between mt-2">
+                            <field name="priority" widget="priority"/>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="view_quality_alert_list" model="ir.ui.view">
+        <field name="name">clickerp.quality.alert.list</field>
+        <field name="model">clickerp.quality.alert</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/><field name="title"/><field name="product_id"/><field name="reason_id"/>
+                <field name="team_id"/><field name="user_id"/><field name="priority" widget="priority"/><field name="stage_id"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_quality_alert_form" model="ir.ui.view">
+        <field name="name">clickerp.quality.alert.form</field>
+        <field name="model">clickerp.quality.alert</field>
+        <field name="arch" type="xml">
+            <form>
+                <header><field name="stage_id" widget="statusbar" options="{'clickable': '1'}"/></header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="title"/></h1><h3><field name="name"/></h3></div>
+                    <group>
+                        <group>
+                            <field name="check_id"/>
+                            <field name="product_id"/>
+                            <field name="lot_id"/>
+                            <field name="workorder_id"/>
+                            <field name="picking_id"/>
+                        </group>
+                        <group>
+                            <field name="reason_id"/>
+                            <field name="team_id"/>
+                            <field name="user_id"/>
+                            <field name="priority" widget="priority"/>
+                            <field name="date_assign"/>
+                            <field name="date_close"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Deskripsi"><field name="description"/></page>
+                        <page string="Tindakan Korektif"><field name="action_corrective"/></page>
+                        <page string="Tindakan Pencegahan"><field name="action_preventive"/></page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_quality_alert_search" model="ir.ui.view">
+        <field name="name">clickerp.quality.alert.search</field>
+        <field name="model">clickerp.quality.alert</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="title"/><field name="name"/><field name="product_id"/><field name="team_id"/>
+                <filter name="mine" string="Tugas Saya" domain="[('user_id', '=', uid)]"/>
+                <group>
+                    <filter name="by_reason" string="Penyebab" context="{'group_by': 'reason_id'}"/>
+                    <filter name="by_product" string="Produk" context="{'group_by': 'product_id'}"/>
+                    <filter name="by_team" string="Tim" context="{'group_by': 'team_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_quality_alert" model="ir.actions.act_window">
+        <field name="name">Peringatan Mutu</field>
+        <field name="res_model">clickerp.quality.alert</field>
+        <field name="view_mode">kanban,list,form</field>
+    </record>
+
+    <!-- Konfigurasi sederhana -->
+    <record id="view_quality_team_list" model="ir.ui.view">
+        <field name="name">clickerp.quality.team.list</field><field name="model">clickerp.quality.team</field>
+        <field name="arch" type="xml">
+            <list editable="bottom"><field name="name"/><field name="user_ids" widget="many2many_tags"/></list></field>
+    </record>
+    <record id="view_quality_reason_list" model="ir.ui.view">
+        <field name="name">clickerp.quality.reason.list</field><field name="model">clickerp.quality.reason</field>
+        <field name="arch" type="xml">
+            <list editable="bottom"><field name="name"/></list></field>
+    </record>
+    <record id="view_quality_stage_list" model="ir.ui.view">
+        <field name="name">clickerp.quality.alert.stage.list</field><field name="model">clickerp.quality.alert.stage</field>
+        <field name="arch" type="xml">
+            <list editable="bottom"><field name="sequence" widget="handle"/><field name="name"/><field name="done"/><field name="fold"/></list></field>
+    </record>
+    <record id="action_quality_team" model="ir.actions.act_window"><field name="name">Tim Mutu</field><field name="res_model">clickerp.quality.team</field><field name="view_mode">list</field></record>
+    <record id="action_quality_reason" model="ir.actions.act_window"><field name="name">Penyebab Masalah</field><field name="res_model">clickerp.quality.reason</field><field name="view_mode">list</field></record>
+    <record id="action_quality_stage" model="ir.actions.act_window"><field name="name">Tahap Peringatan</field><field name="res_model">clickerp.quality.alert.stage</field><field name="view_mode">list</field></record>
+</odoo>

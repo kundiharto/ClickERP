@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_structure_type_list" model="ir.ui.view">
+        <field name="name">hr.payroll.structure.type.list</field>
+        <field name="model">hr.payroll.structure.type</field>
+        <field name="arch" type="xml">
+            <list><field name="name"/><field name="country_id"/><field name="wage_type"/><field name="default_schedule_pay"/><field name="default_struct_id"/></list>
+        </field>
+    </record>
+    <record id="view_structure_type_form" model="ir.ui.view">
+        <field name="name">hr.payroll.structure.type.form</field>
+        <field name="model">hr.payroll.structure.type</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" string="Tipe Struktur"/>
+                            <field name="country_id"/>
+                            <field name="wage_type"/>
+                            <field name="default_schedule_pay"/>
+                        </group>
+                        <group>
+                            <field name="default_resource_calendar_id"/>
+                            <field name="default_struct_id"/>
+                            <field name="default_work_entry_type_id"/>
+                        </group>
+                    </group>
+                    <notebook><page string="Struktur Gaji"><field name="struct_ids"><list><field name="name"/><field name="schedule_pay"/></list></field></page></notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_structure_type" model="ir.actions.act_window">
+        <field name="name">Tipe Struktur</field><field name="res_model">hr.payroll.structure.type</field><field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_structure_list" model="ir.ui.view">
+        <field name="name">hr.payroll.structure.list</field>
+        <field name="model">hr.payroll.structure</field>
+        <field name="arch" type="xml">
+            <list><field name="sequence" widget="handle"/><field name="name"/><field name="type_id"/><field name="schedule_pay"/><field name="country_id"/></list></field>
+    </record>
+    <record id="view_structure_form" model="ir.ui.view">
+        <field name="name">hr.payroll.structure.form</field>
+        <field name="model">hr.payroll.structure</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="type_id"/>
+                            <field name="employee_type_ids" widget="many2many_tags"/>
+                            <field name="country_id"/>
+                            <field name="schedule_pay"/>
+                        </group>
+                        <group>
+                            <field name="use_worked_day_lines"/>
+                            <field name="ytd"/>
+                            <field name="payslip_name"/>
+                            <field name="hide_basic_on_pdf"/>
+                            <field name="journal_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Aturan Gaji" name="rules">
+                            <field name="rule_ids" context="{'default_struct_id': id}">
+                                <list><field name="sequence" widget="handle"/><field name="name"/><field name="code"/><field name="category_id"/><field name="appears_on_payslip"/></list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_structure" model="ir.actions.act_window">
+        <field name="name">Struktur</field><field name="res_model">hr.payroll.structure</field><field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_category_list" model="ir.ui.view">
+        <field name="name">hr.salary.rule.category.list</field>
+        <field name="model">hr.salary.rule.category</field>
+        <field name="arch" type="xml">
+            <list editable="bottom"><field name="sequence" widget="handle"/><field name="name"/><field name="code"/><field name="parent_id"/></list></field>
+    </record>
+    <record id="action_category" model="ir.actions.act_window">
+        <field name="name">Kategori Aturan</field><field name="res_model">hr.salary.rule.category</field><field name="view_mode">list</field>
+    </record>
+
+    <record id="view_employee_type_payroll_action_dummy" model="ir.ui.view">
+        <field name="name">hr.employee.type.list.payroll</field>
+        <field name="model">hr.employee.type</field>
+        <field name="arch" type="xml">
+            <list editable="bottom"><field name="name"/></list></field>
+    </record>
+    <record id="action_employee_type" model="ir.actions.act_window">
+        <field name="name">Tipe Karyawan</field><field name="res_model">hr.employee.type</field><field name="view_mode">list,form</field>
+    </record>
+</odoo>

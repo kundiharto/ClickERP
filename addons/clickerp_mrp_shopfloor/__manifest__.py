@@ -1,0 +1,20 @@
+{
+    'name': 'ClickERP — Shop Floor',
+    'summary': 'Layar kios operator lantai produksi: work order, timer, instruksi kerja bertahap, pencatatan hasil, hambatan',
+    'description': 'Setara fitur Shop Floor (Odoo Enterprise) yang dibangun dari nol di atas Manufaktur Community.',
+    'version': '20.0.0.1.0',
+    'category': 'Manufacturing/Manufacturing',
+    'author': 'ClickERP',
+    'license': 'LGPL-3',
+    'depends': ['mrp', 'hr'],
+    'data': [
+        'security/ir.access.csv',
+        'views/step_views.xml',
+        'views/shopfloor_views.xml',
+    ],
+    'assets': {
+        'web.assets_backend': ['clickerp_mrp_shopfloor/static/src/**/*'],
+    },
+    'application': False,
+    'installable': True,
+}

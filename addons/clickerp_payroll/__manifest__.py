@@ -1,0 +1,28 @@
+{
+    'name': 'ClickERP — Payroll',
+    'summary': 'Penggajian: struktur & aturan gaji, slip gaji, pay run, penyesuaian, jurnal akuntansi, laporan',
+    'description': 'Setara fitur aplikasi Payroll Odoo (Enterprise), dibangun dari nol di atas hr.version, tipe waktu, '
+                   'jadwal kerja dan cuti milik Community. Aturan khusus negara ada di modul lokalisasi terpisah.',
+    'version': '20.0.0.1.0',
+    'category': 'Human Resources/Payroll',
+    'author': 'ClickERP',
+    'license': 'LGPL-3',
+    'depends': ['hr', 'hr_work_entry', 'hr_holidays', 'account', 'mail'],
+    'data': [
+        'security/payroll_security.xml',
+        'security/ir.access.csv',
+        'data/payroll_data.xml',
+        'views/structure_views.xml',
+        'views/salary_rule_views.xml',
+        'views/payslip_views.xml',
+        'views/payslip_run_views.xml',
+        'views/attachment_views.xml',
+        'views/warning_views.xml',
+        'views/report_views.xml',
+        'wizard/payslip_wizard_views.xml',
+        'report/payslip_report.xml',
+        'views/menus.xml',
+    ],
+    'installable': True,
+    'application': True,
+}

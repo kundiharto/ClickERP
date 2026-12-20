@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_appraisal_root" name="Appraisal" sequence="64" web_icon="clickerp_appraisals,static/description/icon.png"
+              groups="base.group_user"/>
+    <menuitem id="menu_appraisal" name="Appraisal" parent="menu_appraisal_root" action="action_appraisal" sequence="10"/>
+    <menuitem id="menu_campaign" name="Luncurkan Kampanye" parent="menu_appraisal_root" action="action_campaign" sequence="15" groups="group_appraisal_user,hr.group_hr_user"/>
+    <menuitem id="menu_goal" name="Sasaran" parent="menu_appraisal_root" action="action_goal" sequence="20"/>
+    <menuitem id="menu_report_root" name="Pelaporan" parent="menu_appraisal_root" sequence="30" groups="group_appraisal_user"/>
+    <menuitem id="menu_report" name="Analisis Appraisal" parent="menu_report_root" action="action_appraisal_report" sequence="10"/>
+    <menuitem id="menu_config" name="Konfigurasi" parent="menu_appraisal_root" sequence="90" groups="group_appraisal_manager"/>
+    <menuitem id="menu_settings" name="Pengaturan" parent="menu_config" action="action_settings" sequence="10"/>
+    <menuitem id="menu_template" name="Templat Appraisal" parent="menu_config" action="action_template" sequence="20"/>
+    <menuitem id="menu_360" name="Umpan Balik 360" parent="menu_config" action="action_feedback_surveys" sequence="30"/>
+    <menuitem id="menu_feedback_requests" name="Permintaan Umpan Balik" parent="menu_config" action="action_feedback_inputs" sequence="35"/>
+    <menuitem id="menu_note" name="Skala Evaluasi" parent="menu_config" action="action_note" sequence="40"/>
+    <menuitem id="menu_library" name="Perpustakaan Sasaran" parent="menu_config" action="action_goal_template" sequence="50"/>
+    <menuitem id="menu_tag" name="Tag Sasaran" parent="menu_config" action="action_goal_tag" sequence="60"/>
+</odoo>

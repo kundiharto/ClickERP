@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_eco" name="Perubahan Teknik (ECO)" parent="mrp.menu_mrp_bom" action="action_eco" sequence="30" groups="mrp.group_mrp_user"/>
+    <menuitem id="menu_eco_config" name="PLM" parent="mrp.menu_mrp_configuration" sequence="70" groups="mrp.group_mrp_manager"/>
+    <menuitem id="menu_eco_type" name="Tipe ECO" parent="menu_eco_config" action="action_eco_type" sequence="10"/>
+    <menuitem id="menu_eco_stage" name="Tahap dan Persetujuan ECO" parent="menu_eco_config" action="action_eco_stage" sequence="20"/>
+</odoo>

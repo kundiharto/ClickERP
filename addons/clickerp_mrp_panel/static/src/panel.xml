@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="clickerp_mrp_panel.Panel">
+        <div class="mp_root o_action">
+            <div class="mp_top">
+                <h4 class="mb-0 flex-grow-1">Panel Kontrol Produksi</h4>
+                <div class="btn-group btn-group-sm">
+                    <button t-foreach="[7, 30, 90]" t-as="d" t-key="d" class="btn" t-att-class="this.state.days === d ? 'btn-primary' : 'btn-outline-secondary'" t-on-click="() => this.setDays(d)"><t t-out="d"/> hari</button>
+                </div>
+                <button class="btn btn-sm btn-outline-secondary" t-on-click="this.openShopfloor">Shop Floor</button>
+                <button class="btn btn-sm btn-outline-secondary" t-on-click="this.openPlanning">Jadwal</button>
+                <button class="btn btn-sm btn-outline-secondary" t-on-click="this.load"><i class="fa fa-refresh"/></button>
+                <button class="btn btn-sm btn-primary" t-att-disabled="!this.state.data" t-on-click="this.askAi">Analisis dengan AI</button>
+            </div>
+            <div class="mp_body">
+                <div t-if="this.state.loading and !this.state.data" class="text-muted">Memuat…</div>
+                <div t-if="this.state.error" class="alert alert-danger" t-out="this.state.error"/>
+                <t t-if="this.state.data">
+                    <t t-set="d" t-value="this.state.data"/>
+                    <div class="mp_kpis">
+                        <button t-foreach="d.kpis" t-as="k" t-key="k.key" class="mp_kpi" t-att-class="'mp_' + k.tone + (k.value ? '' : ' mp_zero')" t-on-click="() => this.openKpi(k)">
+                            <span class="mp_kpi_value" t-out="k.value"/>
+                            <span class="mp_kpi_label" t-out="k.label"/>
+                        </button>
+                        <div class="mp_kpi mp_static">
+                            <span class="mp_kpi_value"><t t-out="this.fmt(d.oee_avg)"/>%</span>
+                            <span class="mp_kpi_label">OEE rata-rata</span>
+                        </div>
+                        <div class="mp_kpi mp_static">
+                            <span class="mp_kpi_value" t-out="d.done_total"/>
+                            <span class="mp_kpi_label">Pesanan selesai (<t t-out="d.days > 30 ? 30 : d.days"/> hari)</span>
+                        </div>
+                    </div>
+
+                    <div class="mp_insights" t-if="d.insights.length">
+                        <div t-foreach="d.insights" t-as="i" t-key="i.code" class="mp_insight" t-att-class="'border-' + this.sev(i.severity)" t-on-click="() => this.openInsight(i)">
+                            <div class="fw-bold" t-out="i.title"/>
+                            <div class="small text-muted" t-out="i.body"/>
+                            <div class="small text-primary mt-1">Tanya AI →</div>
+                        </div>
+                    </div>
+
+                    <div class="mp_grid">
+                        <section class="mp_card">
+                            <h6>Throughput (pesanan selesai per hari)</h6>
+                            <div class="mp_chart">
+                                <div t-foreach="d.throughput" t-as="t" t-key="t.date" class="mp_col" t-att-title="t.label + ': ' + t.count + ' pesanan (' + this.fmt(t.qty) + ' unit)'">
+                                    <div class="mp_bar" t-att-style="'height:' + this.barHeight(t) + '%'"/>
+                                    <div class="mp_lbl" t-out="t.label"/>
+                                </div>
+                            </div>
+                        </section>
+                        <section class="mp_card">
+                            <h6>Waktu Henti <span class="text-muted small">(total <t t-out="this.fmtMinutes(d.downtime_total)"/>)</span></h6>
+                            <div t-if="!d.downtime.length" class="text-muted small">Tidak ada waktu henti tercatat.</div>
+                            <div t-foreach="d.downtime" t-as="x" t-key="x.name" class="mp_hbar">
+                                <div class="d-flex justify-content-between small"><span t-out="x.name"/><span t-out="this.fmtMinutes(x.minutes)"/></div>
+                                <div class="mp_hbar_track"><div class="mp_hbar_fill" t-att-style="'width:' + this.downtimePct(x) + '%'"/></div>
+                            </div>
+                        </section>
+                        <section class="mp_card mp_wide">
+                            <h6>Work Center</h6>
+                            <table class="table table-sm mb-0">
+                                <thead><tr><th>Nama</th><th>Status</th><th class="text-end">OEE</th><th class="text-end">Beban 7 hari</th><th class="text-end">Berjalan</th><th class="text-end">Antre</th><th class="text-end">Terblokir</th></tr></thead>
+                                <tbody>
+                                    <tr t-foreach="d.workcenters" t-as="w" t-key="w.id">
+                                        <td t-out="w.name"/>
+                                        <td><span class="badge" t-att-class="w.state === 'blocked' ? 'text-bg-danger' : w.state === 'done' ? 'text-bg-success' : 'text-bg-secondary'"><t t-out="w.state === 'blocked' ? 'Terhambat' : w.state === 'done' ? 'Bekerja' : 'Tersedia'"/></span></td>
+                                        <td class="text-end"><t t-out="this.fmt(w.oee)"/>%</td>
+                                        <td class="text-end"><t t-out="w.load"/>%</td>
+                                        <td class="text-end" t-out="w.running"/>
+                                        <td class="text-end" t-out="w.ready"/>
+                                        <td class="text-end" t-out="w.blocked"/>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </section>
+                        <section class="mp_card">
+                            <h6>Pesanan Terlambat</h6>
+                            <div t-if="!d.late_orders.length" class="text-success small">Tidak ada pesanan terlambat. 👍</div>
+                            <div t-foreach="d.late_orders" t-as="o" t-key="o.id" class="mp_late" t-on-click="() => this.openMo(o)">
+                                <div class="fw-bold" t-out="o.name"/>
+                                <div class="small text-muted"><t t-out="o.product"/> · <t t-out="o.qty"/> unit</div>
+                                <div class="small text-danger">Terlambat <t t-out="o.days_late"/> hari</div>
+                            </div>
+                        </section>
+                        <section class="mp_card" t-if="d.quality">
+                            <h6>Mutu</h6>
+                            <div class="d-flex gap-4">
+                                <div><div class="fs-3" t-out="d.quality.pass_rate === null ? '-' : d.quality.pass_rate + '%'"/><div class="small text-muted">Tingkat lulus</div></div>
+                                <div><div class="fs-3" t-out="d.quality.failed"/><div class="small text-muted">Gagal</div></div>
+                                <div><div class="fs-3" t-out="d.quality.alerts_open"/><div class="small text-muted">Peringatan terbuka</div></div>
+                                <div><div class="fs-3" t-out="d.quality.pending"/><div class="small text-muted">Belum diperiksa</div></div>
+                            </div>
+                        </section>
+                    </div>
+                </t>
+            </div>
+        </div>
+    </t>
+</templates>

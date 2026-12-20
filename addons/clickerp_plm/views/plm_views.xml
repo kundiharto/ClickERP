@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_eco_kanban" model="ir.ui.view">
+        <field name="name">clickerp.eco.kanban</field><field name="model">clickerp.eco</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="stage_id" group_create="false">
+                <field name="color"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="fw-bold"><field name="title"/></div>
+                        <div class="text-muted small"><field name="name"/> · <field name="product_tmpl_id"/></div>
+                        <div class="d-flex justify-content-between mt-2">
+                            <field name="state" widget="badge"/>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="view_eco_list" model="ir.ui.view">
+        <field name="name">clickerp.eco.list</field><field name="model">clickerp.eco</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/><field name="title"/><field name="product_tmpl_id"/><field name="type_id"/>
+                <field name="stage_id"/><field name="user_id"/><field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_eco_form" model="ir.ui.view">
+        <field name="name">clickerp.eco.form</field><field name="model">clickerp.eco</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_new_revision" type="object" string="Buat / Buka Revisi BoM" class="btn-primary" invisible="state in ('done', 'cancel')"/>
+                    <button name="action_compute_changes" type="object" string="Bandingkan Perubahan" invisible="not new_bom_id"/>
+                    <button name="action_next_stage" type="object" string="Tahap Berikutnya" invisible="state in ('done', 'cancel') or stage_id.final"/>
+                    <button name="action_apply" type="object" string="Terapkan Perubahan" class="btn-success" invisible="not can_apply"/>
+                    <button name="action_cancel" type="object" string="Batalkan" invisible="state in ('done', 'cancel')"/>
+                    <button name="action_reset" type="object" string="Kembalikan ke Draf" invisible="state != 'cancel'"/>
+                    <field name="stage_id" widget="statusbar" options="{'clickable': '0'}"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="title"/></h1><h3><field name="name"/></h3></div>
+                    <group>
+                        <group>
+                            <field name="type_id"/>
+                            <field name="product_tmpl_id"/>
+                            <field name="bom_id"/>
+                            <field name="new_bom_id"/>
+                        </group>
+                        <group>
+                            <field name="user_id"/>
+                            <field name="state"/>
+                            <field name="effectivity"/>
+                            <field name="effectivity_date" invisible="effectivity != 'date'"/>
+                            <field name="date_applied"/>
+                            <field name="approvals_pending"/>
+                            <field name="can_apply" invisible="1"/>
+                            <field name="approvals_rejected" invisible="1"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Persetujuan">
+                            <field name="approval_ids">
+                                <list create="0" delete="0">
+                                    <field name="name"/><field name="approval_type"/><field name="status" widget="badge"/>
+                                    <field name="user_id"/><field name="date"/>
+                                    <button name="action_approve" type="object" string="Setujui" icon="fa-check" invisible="status == 'approved'"/>
+                                    <button name="action_reject" type="object" string="Tolak" icon="fa-times" invisible="status == 'rejected'"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Perubahan">
+                            <field name="change_ids">
+                                <list create="0" delete="0" decoration-success="kind == 'added'" decoration-danger="kind == 'removed'" decoration-warning="kind == 'changed'">
+                                    <field name="kind"/><field name="object_type"/><field name="name"/><field name="old_value"/><field name="new_value"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Deskripsi"><field name="note"/></page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_eco_search" model="ir.ui.view">
+        <field name="name">clickerp.eco.search</field><field name="model">clickerp.eco</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/><field name="title"/><field name="product_tmpl_id"/>
+                <filter name="open" string="Belum Selesai" domain="[('state', 'in', ('draft', 'progress'))]"/>
+                <filter name="mine" string="Tanggung Jawab Saya" domain="[('user_id', '=', uid)]"/>
+                <group>
+                    <filter name="by_product" string="Produk" context="{'group_by': 'product_tmpl_id'}"/>
+                    <filter name="by_stage" string="Tahap" context="{'group_by': 'stage_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_eco" model="ir.actions.act_window">
+        <field name="name">Perubahan Teknik (ECO)</field><field name="res_model">clickerp.eco</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="context">{'search_default_open': 1}</field>
+    </record>
+
+    <record id="view_eco_type_list" model="ir.ui.view"><field name="name">clickerp.eco.type.list</field><field name="model">clickerp.eco.type</field>
+        <field name="arch" type="xml">
+            <list editable="bottom"><field name="sequence" widget="handle"/><field name="name"/></list></field></record>
+    <record id="action_eco_type" model="ir.actions.act_window"><field name="name">Tipe ECO</field><field name="res_model">clickerp.eco.type</field><field name="view_mode">list</field></record>
+    <record id="view_eco_stage_list" model="ir.ui.view"><field name="name">clickerp.eco.stage.list</field><field name="model">clickerp.eco.stage</field>
+        <field name="arch" type="xml">
+            <list><field name="sequence" widget="handle"/><field name="name"/><field name="final"/><field name="fold"/></list></field></record>
+    <record id="view_eco_stage_form" model="ir.ui.view"><field name="name">clickerp.eco.stage.form</field><field name="model">clickerp.eco.stage</field>
+        <field name="arch" type="xml">
+            <form><sheet><group><field name="name"/><field name="sequence"/><field name="final"/><field name="fold"/></group>
+            <field name="approval_template_ids"><list editable="bottom"><field name="sequence" widget="handle"/><field name="name"/><field name="approval_type"/><field name="user_ids" widget="many2many_tags"/></list></field></sheet></form></field></record>
+    <record id="action_eco_stage" model="ir.actions.act_window"><field name="name">Tahap ECO</field><field name="res_model">clickerp.eco.stage</field><field name="view_mode">list,form</field></record>
+
+    <record id="view_bom_form_plm" model="ir.ui.view">
+        <field name="name">mrp.bom.form.plm</field><field name="model">mrp.bom</field>
+        <field name="inherit_id" ref="mrp.mrp_bom_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_ecos" type="object" class="oe_stat_button" icon="fa-pencil-square-o">
+                    <field name="eco_count" widget="statinfo" string="ECO"/>
+                </button>
+                <button name="action_new_eco" type="object" class="oe_stat_button" icon="fa-plus-square" string="Ajukan ECO" invisible="eco_locked"/>
+            </xpath>
+            <xpath expr="//field[@name='code']" position="after">
+                <field name="version"/>
+                <field name="previous_bom_id" invisible="not previous_bom_id"/>
+                <field name="eco_locked" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_ma_root" name="Otomasi Pemasaran" sequence="62" web_icon="clickerp_marketing_automation,static/description/icon.png"
+              groups="group_marketing_automation_user"/>
+    <menuitem id="menu_ma_campaign" name="Kampanye" parent="menu_ma_root" action="action_campaign" sequence="10"/>
+    <menuitem id="menu_ma_report" name="Pelaporan" parent="menu_ma_root" sequence="20"/>
+    <menuitem id="menu_ma_links" name="Pelacak Tautan" parent="menu_ma_report" action="action_link_tracker" sequence="10"/>
+    <menuitem id="menu_ma_traces" name="Jejak" parent="menu_ma_report" action="action_trace" sequence="20"/>
+    <menuitem id="menu_ma_participants" name="Peserta" parent="menu_ma_report" action="action_participant" sequence="30"/>
+    <menuitem id="menu_ma_stats" name="Statistik Email dan SMS" parent="menu_ma_report" action="action_activity_stats" sequence="40"/>
+    <menuitem id="menu_ma_config" name="Konfigurasi" parent="menu_ma_root" sequence="90" groups="group_marketing_automation_manager"/>
+    <menuitem id="menu_ma_filters" name="Filter Favorit" parent="menu_ma_config" action="action_favorite_filters" sequence="10"/>
+</odoo>

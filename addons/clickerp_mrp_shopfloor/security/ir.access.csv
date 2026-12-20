@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_clickerp_mrp_step_user,clickerp.mrp.step.user,clickerp.mrp.step,mrp.group_mrp_user,r,
+access_clickerp_mrp_step_manager,clickerp.mrp.step.manager,clickerp.mrp.step,mrp.group_mrp_manager,crud,
+access_clickerp_mrp_step_result_user,clickerp.mrp.step.result.user,clickerp.mrp.step.result,mrp.group_mrp_user,crud,

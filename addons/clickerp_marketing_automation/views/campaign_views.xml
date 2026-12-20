@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_campaign_form" model="ir.ui.view">
+        <field name="name">marketing.campaign.form</field>
+        <field name="model">marketing.campaign</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_start" type="object" string="Mulai" class="btn-primary" invisible="state == 'running'"/>
+                    <button name="action_stop" type="object" string="Hentikan" invisible="state != 'running'"/>
+                    <button name="action_open_test_wizard" type="object" string="Tes" invisible="not activity_ids"/>
+                    <button name="action_open_enroll_wizard" type="object" string="Daftarkan Peserta" invisible="state != 'running'"/>
+                    <button name="action_open_template_wizard" type="object" string="Muat Templat" invisible="state == 'running'"/>
+                    <button name="action_open_ai_wizard" type="object" string="Tanya AI" invisible="state == 'running'"/>
+                    <button name="action_open_workflow" type="object" string="Alur Kerja"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,running,stopped"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_participants" type="object" class="oe_stat_button" icon="fa-users">
+                            <field name="total_count" widget="statinfo" string="Peserta"/>
+                        </button>
+                        <button name="action_view_tests" type="object" class="oe_stat_button" icon="fa-flask" invisible="test_count == 0">
+                            <field name="test_count" widget="statinfo" string="Tes"/>
+                        </button>
+                        <button name="action_view_mailings" type="object" class="oe_stat_button" icon="fa-envelope-o" invisible="mailing_count == 0">
+                            <field name="mailing_count" widget="statinfo" string="Mailing"/>
+                        </button>
+                        <button name="action_view_sms" type="object" class="oe_stat_button" icon="fa-mobile" invisible="sms_count == 0">
+                            <field name="sms_count" widget="statinfo" string="SMS"/>
+                        </button>
+                        <button name="action_view_clicks" type="object" class="oe_stat_button" icon="fa-mouse-pointer" invisible="click_count == 0">
+                            <field name="click_count" widget="statinfo" string="Klik"/>
+                        </button>
+                        <button name="action_view_traces" type="object" class="oe_stat_button" icon="fa-history" string="Jejak"/>
+                    </div>
+                    <div class="oe_title"><h1><field name="name" placeholder="Nama kampanye"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="model_id" readonly="state == 'running'" options="{'no_create': True}"/>
+                            <field name="model_name" invisible="1"/>
+                            <field name="user_id"/>
+                        </group>
+                        <group>
+                            <field name="running_count"/>
+                            <field name="completed_count"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Pendaftaran" name="enrollment">
+                            <group>
+                                <group>
+                                    <field name="trigger_type"/>
+                                    <field name="date_field_id" invisible="trigger_type not in ('date', 'anniversary')" required="trigger_type in ('date', 'anniversary')" options="{'no_create': True}"/>
+                                    <field name="date_offset_days" invisible="trigger_type not in ('date', 'anniversary')"/>
+                                    <field name="event_type" invisible="trigger_type != 'event'" required="trigger_type == 'event'"/>
+                                    <field name="event_list_ids" widget="many2many_tags" invisible="trigger_type != 'event' or event_type != 'subscribe'"/>
+                                    <field name="event_product_ids" widget="many2many_tags" invisible="trigger_type != 'event' or event_type not in ('cart', 'purchase')"/>
+                                    <field name="webhook_url" invisible="trigger_type != 'webhook'" widget="CopyClipboardChar"/>
+                                    <field name="webhook_token" invisible="1"/>
+                                </group>
+                                <group invisible="trigger_type == 'webhook'">
+                                    <field name="filter_id" options="{'no_create': True}"/>
+                                    <field name="domain" widget="domain" options="{'model': 'model_name'}" invisible="filter_id"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Opsi" name="options">
+                            <group>
+                                <field name="re_enroll"/>
+                                <field name="unique_field_id" options="{'no_create': True}"/>
+                                <field name="use_calendar"/>
+                                <field name="calendar_id" invisible="not use_calendar" required="use_calendar"/>
+                                <field name="last_sync_date"/>
+                            </group>
+                        </page>
+                        <page string="Aktivitas" name="activities">
+                            <field name="activity_ids" context="{'default_campaign_id': id}">
+                                <list>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="activity_type"/>
+                                    <field name="parent_id"/>
+                                    <field name="branch"/>
+                                    <field name="success_count"/>
+                                    <field name="rejected_count"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_campaign_list" model="ir.ui.view">
+        <field name="name">marketing.campaign.list</field>
+        <field name="model">marketing.campaign</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="model_id"/>
+                <field name="trigger_type"/>
+                <field name="running_count"/>
+                <field name="completed_count"/>
+                <field name="state" widget="badge" decoration-info="state == 'running'" decoration-warning="state == 'stopped'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_campaign_kanban" model="ir.ui.view">
+        <field name="name">marketing.campaign.kanban</field>
+        <field name="model">marketing.campaign</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" group_create="false" records_draggable="false">
+                <templates>
+                    <t t-name="card">
+                        <div class="fw-bold"><field name="name"/></div>
+                        <div class="text-muted small"><field name="model_id"/> · <field name="trigger_type"/></div>
+                        <div class="d-flex gap-3 mt-2 small">
+                            <span>Berjalan <b><field name="running_count"/></b></span>
+                            <span>Selesai <b><field name="completed_count"/></b></span>
+                            <span>Total <b><field name="total_count"/></b></span>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_campaign_search" model="ir.ui.view">
+        <field name="name">marketing.campaign.search</field>
+        <field name="model">marketing.campaign</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="model_id"/>
+                <filter name="running" string="Berjalan" domain="[('state', '=', 'running')]"/>
+                <filter name="mine" string="Saya Penanggung Jawab" domain="[('user_id', '=', uid)]"/>
+                <group>
+                    <filter name="by_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="by_trigger" string="Pemicu" context="{'group_by': 'trigger_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_campaign" model="ir.actions.act_window">
+        <field name="name">Kampanye</field>
+        <field name="res_model">marketing.campaign</field>
+        <field name="view_mode">kanban,list,form</field>
+    </record>
+</odoo>

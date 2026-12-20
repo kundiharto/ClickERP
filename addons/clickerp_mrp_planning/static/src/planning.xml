@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="clickerp_mrp_planning.Planning">
+        <div class="pl_root o_action">
+            <div class="pl_toolbar">
+                <div class="btn-group btn-group-sm">
+                    <button class="btn btn-outline-secondary" t-on-click="() => this.shift(-1)"><i class="fa fa-chevron-left"/></button>
+                    <button class="btn btn-outline-secondary" t-on-click="this.today">Hari ini</button>
+                    <button class="btn btn-outline-secondary" t-on-click="() => this.shift(1)"><i class="fa fa-chevron-right"/></button>
+                </div>
+                <strong class="pl_range" t-out="this.rangeLabel"/>
+                <div class="btn-group btn-group-sm">
+                    <button t-foreach="this.zooms" t-as="zm" t-key="zm.key" class="btn" t-att-class="this.state.zoom === zm.key ? 'btn-primary' : 'btn-outline-secondary'" t-on-click="() => this.setZoom(zm.key)" t-out="zm.label"/>
+                </div>
+                <div class="flex-grow-1"/>
+                <label class="small d-flex align-items-center gap-1 mb-0">
+                    <input type="checkbox" t-model.proxy="this.state.onlyConflicts"/> Hanya bentrok
+                </label>
+                <span t-if="this.conflictCount" class="badge text-bg-danger"><t t-out="this.conflictCount"/> bermasalah</span>
+                <button class="btn btn-sm btn-primary" t-att-disabled="this.state.busy" t-on-click="() => this.auto('forward')">Jadwalkan Otomatis (Maju)</button>
+                <button class="btn btn-sm btn-outline-primary" t-att-disabled="this.state.busy" t-on-click="() => this.auto('backward')">Jadwalkan Mundur dari Tenggat</button>
+                <button class="btn btn-sm btn-outline-danger" t-att-disabled="this.state.busy or !this.conflictCount" t-on-click="this.resolve">Selesaikan Bentrok</button>
+                <button class="btn btn-sm btn-outline-secondary" t-on-click="this.load"><i class="fa fa-refresh"/></button>
+            </div>
+
+            <div class="pl_main">
+                <div class="pl_grid">
+                    <div class="pl_labels">
+                        <div class="pl_corner">Work Center</div>
+                        <t t-foreach="this.rows()" t-as="row" t-key="row.wc.id">
+                            <div class="pl_label" t-att-style="'height:' + row.height + 'px'">
+                                <div class="fw-bold text-truncate" t-out="row.wc.name"/>
+                                <div class="pl_load"><div class="pl_load_fill" t-att-class="this.loadClass(row.wc.load)" t-att-style="'width:' + this.loadWidth(row.wc.load) + '%'"/></div>
+                                <div class="small text-muted">Beban <t t-out="row.wc.load"/>%</div>
+                            </div>
+                        </t>
+                    </div>
+                    <div class="pl_scroll">
+                        <div class="pl_canvas" t-att-style="'width:' + this.width + 'px'">
+                            <div class="pl_head">
+                                <div t-foreach="this.days" t-as="day" t-key="day.key" class="pl_day" t-att-class="{'pl_weekend': day.weekend}" t-att-style="'left:' + day.left + 'px;width:' + day.width + 'px'" t-out="day.label"/>
+                                <div t-foreach="this.hours" t-as="h" t-key="h.key" class="pl_hour" t-att-style="'left:' + h.left + 'px'" t-out="h.label"/>
+                            </div>
+                            <t t-foreach="this.rows()" t-as="row" t-key="row.wc.id">
+                                <div class="pl_row" t-att-data-wc="row.wc.id" t-att-style="'height:' + row.height + 'px'">
+                                    <div t-foreach="this.days" t-as="day" t-key="day.key" class="pl_cell" t-att-class="{'pl_weekend': day.weekend}" t-att-style="'left:' + day.left + 'px;width:' + day.width + 'px'"/>
+                                    <div t-if="this.nowLeft !== null" class="pl_now" t-att-style="'left:' + this.nowLeft + 'px'"/>
+                                    <t t-foreach="row.bars" t-as="bar" t-key="bar.o.id">
+                                        <div t-att-class="this.barClass(bar.o)" t-att-style="this.dragStyle(bar)" t-att-title="this.barTitle(bar.o)"
+                                             t-on-pointerdown="(ev) => this.onPointerDown(ev, bar)"
+                                             t-on-pointermove="this.onPointerMove"
+                                             t-on-pointerup="(ev) => this.onPointerUp(ev, bar)">
+                                            <span class="pl_bar_title"><t t-out="bar.o.mo"/> · <t t-out="bar.o.name"/></span>
+                                            <span t-if="bar.o.conflicts.length" class="pl_warn"><i class="fa fa-exclamation-triangle"/></span>
+                                        </div>
+                                    </t>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+
+                <aside class="pl_side">
+                    <h6>Belum Dijadwalkan <span class="badge text-bg-secondary" t-out="this.state.unscheduled.length"/></h6>
+                    <div t-if="!this.state.unscheduled.length" class="text-muted small">Semua work order sudah terjadwal.</div>
+                    <div t-foreach="this.state.unscheduled" t-as="u" t-key="u.id" class="pl_unsched">
+                        <div class="fw-bold" t-out="u.mo + ' · ' + u.name"/>
+                        <div class="small text-muted" t-out="u.product"/>
+                        <div class="small"><i class="fa fa-cogs"/> <t t-out="this.wcName(u.workcenter_id)"/> · <t t-out="this.minutes(u.duration_expected)"/> menit</div>
+                        <div class="small text-warning" t-if="u.blocked_by.length">Menunggu: <t t-out="u.blocked_by.join(', ')"/></div>
+                        <div class="d-flex gap-1 mt-1">
+                            <button class="btn btn-sm btn-outline-primary" t-on-click="() => this.scheduleOne(u, 'forward')">Jadwalkan</button>
+                            <button class="btn btn-sm btn-link" t-on-click="() => this.openMo(u)">Buka MO</button>
+                        </div>
+                    </div>
+                    <div class="pl_legend mt-3 small">
+                        <div><span class="pl_sw pl_ready"/> Siap</div>
+                        <div><span class="pl_sw pl_blocked"/> Terblokir</div>
+                        <div><span class="pl_sw pl_progress"/> Berjalan</div>
+                        <div><span class="pl_sw pl_done"/> Selesai</div>
+                        <div><span class="pl_sw pl_conflict_sw"/> Bermasalah</div>
+                    </div>
+                </aside>
+            </div>
+            <div t-if="this.state.loading" class="pl_loading">Memuat…</div>
+        </div>
+    </t>
+</templates>

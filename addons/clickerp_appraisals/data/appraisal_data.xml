@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="note_needs_improvement" model="hr.appraisal.note"><field name="name">Perlu perbaikan</field><field name="sequence">1</field></record>
+        <record id="note_meets" model="hr.appraisal.note"><field name="name">Memenuhi ekspektasi</field><field name="sequence">2</field></record>
+        <record id="note_exceeds" model="hr.appraisal.note"><field name="name">Melebihi ekspektasi</field><field name="sequence">3</field></record>
+        <record id="note_outstanding" model="hr.appraisal.note"><field name="name">Sangat melebihi ekspektasi</field><field name="sequence">4</field></record>
+        <record id="template_default" model="hr.appraisal.template">
+            <field name="name">Default</field>
+            <field name="employee_feedback_template"><![CDATA[<h4>Pekerjaan saya</h4><p><br></p><h4>Masa depan saya</h4><p><br></p><h4>Perasaan saya</h4><p><br></p>]]></field>
+            <field name="manager_feedback_template"><![CDATA[<h4>Umpan Balik</h4><p><br></p><h4>Evaluasi</h4><p><br></p><h4>Perbaikan</h4><p><br></p>]]></field>
+        </record>
+    </data>
+    <record id="cron_appraisals" model="ir.cron">
+        <field name="name">Appraisal: buat appraisal terjadwal</field>
+        <field name="model_id" ref="model_hr_appraisal"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_create_appraisals()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+</odoo>

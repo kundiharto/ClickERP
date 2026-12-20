@@ -27,5 +27,5 @@
         <field name="context" eval="{'report_id': ref('report_deferred_revenue')}"/>
     </record>
     <menuitem id="menu_report_deferred_expense" name="Beban Dibayar di Muka" parent="account.account_reports_management_menu" action="action_report_deferred_expense" sequence="20"/>
-    <menuitem id="menu_report_deferred_revenue" name="Pendapatan Diterima di Muka" parent="account.account_audit_menu" action="action_report_deferred_revenue" sequence="30"/>
+    <menuitem id="menu_report_deferred_revenue" name="Pendapatan Diterima di Muka" parent="account.account_reports_management_menu" action="action_report_deferred_revenue" sequence="30"/>
 </odoo>

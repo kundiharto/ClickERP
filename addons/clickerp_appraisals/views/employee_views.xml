@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_employee_form_appraisal" model="ir.ui.view">
+        <field name="name">hr.employee.form.appraisal</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_appraisals" type="object" class="oe_stat_button" icon="fa-star-o" groups="base.group_user">
+                    <field name="appraisal_count" widget="statinfo" string="Appraisal"/>
+                </button>
+                <button name="action_open_goals" type="object" class="oe_stat_button" icon="fa-bullseye" groups="base.group_user">
+                    <field name="goal_count" widget="statinfo" string="Sasaran"/>
+                </button>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Appraisal" name="appraisal_info" groups="clickerp_appraisals.group_appraisal_user">
+                    <group>
+                        <field name="next_appraisal_date" placeholder="Sesuai permintaan"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
