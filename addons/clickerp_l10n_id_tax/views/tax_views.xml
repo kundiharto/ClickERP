@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Objek pajak -->
+    <record id="view_tax_object_list" model="ir.ui.view">
+        <field name="name">clickerp.tax.object.list</field>
+        <field name="model">clickerp.tax.object</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="kind"/><field name="code"/><field name="name"/>
+                <field name="dpp_percent"/><field name="rate"/><field name="rate_no_npwp"/><field name="legal_basis" optional="show"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_tax_object_form" model="ir.ui.view">
+        <field name="name">clickerp.tax.object.form</field>
+        <field name="model">clickerp.tax.object</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/><field name="kind"/><field name="code"/><field name="active"/>
+                        </group>
+                        <group>
+                            <field name="dpp_percent"/><field name="rate"/><field name="rate_no_npwp"/>
+                            <field name="payable_account_id" options="{'no_create': True}"/>
+                        </group>
+                    </group>
+                    <group><field name="legal_basis"/><field name="note"/></group>
+                    <p class="text-muted">Tarif dan kode objek adalah data awal yang WAJIB diverifikasi terhadap regulasi yang berlaku sebelum dipakai (lihat docs/pajak-indonesia.md).</p>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_tax_object_search" model="ir.ui.view">
+        <field name="name">clickerp.tax.object.search</field>
+        <field name="model">clickerp.tax.object</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/><field name="code"/>
+                <filter name="inactive" string="Diarsipkan" domain="[('active', '=', False)]"/>
+                <group><filter name="g_kind" string="Jenis Pajak" context="{'group_by': 'kind'}"/></group>
+            </search>
+        </field>
+    </record>
+    <record id="action_tax_object" model="ir.actions.act_window">
+        <field name="name">Objek Pajak PPh</field>
+        <field name="res_model">clickerp.tax.object</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Konfigurasi -->
+    <record id="view_tax_config_form" model="ir.ui.view">
+        <field name="name">clickerp.tax.config.form</field>
+        <field name="model">clickerp.tax.config</field>
+        <field name="arch" type="xml">
+            <form>
+                <header><button name="action_autofill_ppn" string="Isi Akun PPN dari Pajak l10n_id" type="object"/></header>
+                <sheet>
+                    <group>
+                        <group string="Umum">
+                            <field name="company_id" options="{'no_create': True}"/>
+                            <field name="journal_id" options="{'no_create': True}"/>
+                            <field name="withholding_account_id" options="{'no_create': True}"/>
+                        </group>
+                        <group string="PPN">
+                            <field name="ppn_output_account_id" options="{'no_create': True}"/>
+                            <field name="ppn_input_account_id" options="{'no_create': True}"/>
+                            <field name="ppn_payable_account_id" options="{'no_create': True}"/>
+                            <field name="ppn_overpaid_account_id" options="{'no_create': True}"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_tax_config_list" model="ir.ui.view">
+        <field name="name">clickerp.tax.config.list</field>
+        <field name="model">clickerp.tax.config</field>
+        <field name="arch" type="xml">
+            <list><field name="company_id"/><field name="journal_id"/></list></field>
+    </record>
+    <record id="action_tax_config" model="ir.actions.act_window">
+        <field name="name">Konfigurasi Pajak</field>
+        <field name="res_model">clickerp.tax.config</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Bukti potong -->
+    <record id="view_tax_withholding_list" model="ir.ui.view">
+        <field name="name">clickerp.tax.withholding.list</field>
+        <field name="model">clickerp.tax.withholding</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'cancel'" decoration-warning="higher_rate">
+                <field name="name"/><field name="date"/><field name="period_label"/><field name="kind"/><field name="tax_object_id"/>
+                <field name="partner_id"/><field name="partner_npwp" optional="show"/><field name="move_id"/>
+                <field name="dpp" sum="Total"/><field name="rate"/><field name="amount" sum="Total"/>
+                <field name="higher_rate" column_invisible="1"/><field name="currency_id" column_invisible="1"/>
+                <field name="state" widget="badge" decoration-success="state == 'issued'" decoration-info="state == 'draft'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_tax_withholding_form" model="ir.ui.view">
+        <field name="name">clickerp.tax.withholding.form</field>
+        <field name="model">clickerp.tax.withholding</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_issue" string="Terbitkan" type="object" class="oe_highlight" invisible="state != 'draft'"/>
+                    <button name="action_print" string="Cetak PDF" type="object" invisible="state == 'cancel'"/>
+                    <button name="action_cancel" string="Batalkan" type="object" invisible="state == 'cancel'" confirm="Batalkan bukti potong dan jurnal utang pajaknya?"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="partner_id" readonly="state != 'draft' or move_id" options="{'no_create': True}"/>
+                            <field name="partner_npwp" readonly="state != 'draft'"/>
+                            <field name="has_npwp" readonly="state != 'draft'"/>
+                            <field name="tax_object_id" readonly="state != 'draft' or tax_move_id" options="{'no_create': True}"/>
+                            <field name="kind"/><field name="object_code"/>
+                        </group>
+                        <group>
+                            <field name="date" readonly="state != 'draft'"/><field name="period_label"/>
+                            <field name="gross" readonly="state != 'draft' or tax_move_id"/>
+                            <field name="dpp"/><field name="rate"/><field name="amount"/>
+                            <field name="higher_rate"/>
+                            <field name="coretax_number"/>
+                            <field name="currency_id" invisible="1"/><field name="company_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="move_id"/><field name="payment_state"/><field name="payment_id"/><field name="tax_move_id"/><field name="description"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_tax_withholding_search" model="ir.ui.view">
+        <field name="name">clickerp.tax.withholding.search</field>
+        <field name="model">clickerp.tax.withholding</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/><field name="partner_id"/><field name="tax_object_id"/><field name="move_id"/>
+                <filter name="draft" string="Draf" domain="[('state', '=', 'draft')]"/>
+                <filter name="issued" string="Diterbitkan" domain="[('state', '=', 'issued')]"/>
+                <filter name="higher" string="Tarif tanpa NPWP" domain="[('higher_rate', '=', True)]"/>
+                <group>
+                    <filter name="g_kind" string="Jenis Pajak" context="{'group_by': 'kind'}"/>
+                    <filter name="g_period" string="Masa" context="{'group_by': 'period_label'}"/>
+                    <filter name="g_partner" string="Penerima" context="{'group_by': 'partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="view_tax_withholding_pivot" model="ir.ui.view">
+        <field name="name">clickerp.tax.withholding.pivot</field>
+        <field name="model">clickerp.tax.withholding</field>
+        <field name="arch" type="xml">
+            <pivot><field name="kind" type="row"/><field name="period_label" type="col"/><field name="amount" type="measure"/></pivot>
+        </field>
+    </record>
+    <record id="action_tax_withholding" model="ir.actions.act_window">
+        <field name="name">Bukti Potong</field>
+        <field name="res_model">clickerp.tax.withholding</field>
+        <field name="view_mode">list,form,pivot</field>
+        <field name="search_view_id" ref="view_tax_withholding_search"/>
+    </record>
+
+    <!-- Masa PPN -->
+    <record id="view_tax_vat_line_list" model="ir.ui.view">
+        <field name="name">clickerp.tax.vat.line.list</field>
+        <field name="model">clickerp.tax.vat.line</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="issue and credit != 'creditable'" decoration-warning="issue">
+                <field name="direction"/><field name="fp_date"/><field name="fp_number"/><field name="kode_transaksi"/>
+                <field name="partner_id"/><field name="move_id"/>
+                <field name="dpp" sum="Total"/><field name="vat" sum="Total"/><field name="collected" sum="Total" optional="hide"/>
+                <field name="credit"/><field name="issue"/><field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_tax_vat_period_list" model="ir.ui.view">
+        <field name="name">clickerp.tax.vat.period.list</field>
+        <field name="model">clickerp.tax.vat.period</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/><field name="out_vat" sum="Total"/><field name="in_vat_creditable" sum="Total"/>
+                <field name="underpaid" sum="Total"/><field name="overpaid" sum="Total"/><field name="due_report"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="state" widget="badge" decoration-success="state == 'closed'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_tax_vat_period_form" model="ir.ui.view">
+        <field name="name">clickerp.tax.vat.period.form</field>
+        <field name="model">clickerp.tax.vat.period</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_compute" string="Hitung Ulang dari Pembukuan" type="object" class="oe_highlight" invisible="state == 'closed'"/>
+                    <button name="action_close" string="Tutup Masa PPN" type="object" invisible="state == 'closed'"
+                            confirm="Tutup masa dan buat jurnal penutup PPN?" groups="clickerp_l10n_id_tax.group_tax_manager"/>
+                    <button name="action_reopen" string="Buka Kembali" type="object" invisible="state != 'closed'" groups="clickerp_l10n_id_tax.group_tax_manager"/>
+                    <button name="action_print" string="Cetak Rekap" type="object"/>
+                    <button name="action_export_xlsx" string="Ekspor XLSX" type="object"/>
+                    <button name="action_export_csv" string="Ekspor CSV" type="object"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="company_id" options="{'no_create': True}" readonly="state == 'closed'"/>
+                            <field name="year" readonly="state == 'closed'"/><field name="month" readonly="state == 'closed'"/>
+                            <field name="overpaid_action" readonly="state == 'closed'"/>
+                            <field name="due_report"/>
+                        </group>
+                        <group>
+                            <field name="out_dpp"/><field name="out_vat"/><field name="out_collected"/>
+                            <field name="in_dpp"/><field name="in_vat_creditable"/><field name="in_vat_not_creditable"/>
+                            <field name="carry_in"/>
+                            <field name="underpaid"/><field name="overpaid"/>
+                            <field name="move_id"/><field name="issue_count"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Faktur Pajak"><field name="line_ids" readonly="1"/></page>
+                    </notebook>
+                    <p class="text-muted">Rekap kerja dari pembukuan, bukan SPT Masa PPN resmi (pelaporan lewat Coretax).</p>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_tax_vat_period" model="ir.actions.act_window">
+        <field name="name">Masa PPN</field>
+        <field name="res_model">clickerp.tax.vat.period</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_tax_vat_line" model="ir.actions.act_window">
+        <field name="name">Faktur Pajak (semua masa)</field>
+        <field name="res_model">clickerp.tax.vat.line</field>
+        <field name="view_mode">list,pivot</field>
+    </record>
+
+    <!-- Wizard laporan PPh -->
+    <record id="view_tax_report_wizard_form" model="ir.ui.view">
+        <field name="name">clickerp.tax.report.wizard.form</field>
+        <field name="model">clickerp.tax.report.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group><field name="company_id" options="{'no_create': True}"/><field name="kind"/></group>
+                    <group><field name="date_from"/><field name="date_to"/><field name="include_draft"/></group>
+                </group>
+                <footer>
+                    <button name="action_print_list" string="Daftar Bukti Potong (PDF)" type="object" class="btn-primary"/>
+                    <button name="action_print_recap" string="Rekap PPh per Jenis (PDF)" type="object"/>
+                    <button name="action_export_xlsx" string="Ekspor XLSX" type="object"/>
+                    <button name="action_export_csv" string="Ekspor CSV" type="object"/>
+                    <button string="Tutup" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_tax_report_wizard" model="ir.actions.act_window">
+        <field name="name">Laporan PPh</field>
+        <field name="res_model">clickerp.tax.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

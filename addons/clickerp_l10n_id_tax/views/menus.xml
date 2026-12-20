@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_tax_id_root" name="Pajak Indonesia" parent="account.menu_finance" sequence="45" groups="group_tax_user"/>
+    <menuitem id="menu_tax_vat_period" name="Masa PPN" parent="menu_tax_id_root" action="action_tax_vat_period" sequence="10"/>
+    <menuitem id="menu_tax_vat_line" name="Faktur Pajak" parent="menu_tax_id_root" action="action_tax_vat_line" sequence="20"/>
+    <menuitem id="menu_tax_withholding" name="Bukti Potong PPh" parent="menu_tax_id_root" action="action_tax_withholding" sequence="30"/>
+    <menuitem id="menu_tax_report" name="Laporan PPh" parent="menu_tax_id_root" action="action_tax_report_wizard" sequence="40"/>
+    <menuitem id="menu_tax_object" name="Objek Pajak PPh" parent="menu_tax_id_root" action="action_tax_object" sequence="90"/>
+    <menuitem id="menu_tax_config" name="Konfigurasi" parent="menu_tax_id_root" action="action_tax_config" sequence="100" groups="group_tax_manager"/>
+</odoo>

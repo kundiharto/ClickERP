@@ -44,6 +44,10 @@
         <field name="model_id" ref="purchase.model_purchase_order"/><field name="category_id" ref="category_transaction"/>
         <field name="amount_field">amount_total</field><field name="min_amount">0</field><field name="active" eval="False"/>
     </record>
+    <record id="gate_vat_period" model="clickerp.approval.gate">
+        <field name="model_id" ref="clickerp_l10n_id_tax.model_clickerp_tax_vat_period"/><field name="category_id" ref="category_transaction"/>
+        <field name="amount_field">amount_total</field><field name="min_amount">0</field><field name="active" eval="False"/>
+    </record>
     <record id="gate_batch" model="clickerp.approval.gate">
         <field name="model_id" ref="clickerp_payment_batch.model_account_batch_payment"/><field name="category_id" ref="category_transaction"/>
         <field name="amount_field">amount</field><field name="min_amount">0</field><field name="active" eval="False"/>
