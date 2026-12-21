@@ -1,0 +1,26 @@
+{
+    'name': 'ClickERP — Product Intelligence (Inti)',
+    'summary': 'Siklus hidup produk, versi penawaran, mesin masa berlaku, kelayakan penawaran (mode pengamatan) dan peristiwa domain',
+    'description': 'Fondasi ekosistem Product Intelligence: satu pintu kelayakan `pi.commercial.service`, versi penawaran yang tak dapat diubah '
+                   'setelah disetujui, delapan jenis masa berlaku, outbox peristiwa, peran dan penegakan bertahap (pengamatan → peringatan → blokir).',
+    'version': '20.0.0.1.0',
+    'category': 'Sales/Product Intelligence',
+    'author': 'ClickERP',
+    'license': 'LGPL-3',
+    'depends': ['product', 'sale', 'purchase', 'project', 'mail', 'clickerp_approvals', 'clickerp_documents',
+                'clickerp_guide', 'clickerp_ai', 'clickerp_insights', 'clickerp_brand'],
+    'data': [
+        'security/pi_security.xml',
+        'security/ir.access.csv',
+        'data/pi_data.xml',
+        'views/validity_views.xml',
+        'views/offer_views.xml',
+        'views/product_views.xml',
+        'views/config_views.xml',
+        'views/menus.xml',
+        'data/guide.xml',
+    ],
+    'post_init_hook': 'post_init_hook',
+    'installable': True,
+    'application': True,
+}

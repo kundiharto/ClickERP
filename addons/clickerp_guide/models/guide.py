@@ -104,7 +104,8 @@ class GuideService(models.AbstractModel):
 
     @api.model
     def _rules(self, model, scope):
-        user_groups = self.env.user.group_ids
+        # termasuk grup turunan dari paket peran; group_no_one hanya berlaku dalam mode debug sehingga dikecualikan
+        user_groups = self.env.user.all_group_ids - self.env.ref('base.group_no_one')
         rules = self.env['clickerp.guide.rule'].sudo().search([('model', '=', model), ('scope', '=', scope)])
         return rules.filtered(lambda r: not r.group_ids or (r.group_ids & user_groups))
 

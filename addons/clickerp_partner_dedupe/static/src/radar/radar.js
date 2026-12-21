@@ -19,6 +19,10 @@ const SOURCES = {
         model: "crm.lead",
         map: { name: "partner_name", email: "email_from", phone: "phone", street: "street", street2: "street2", zip: "zip", city: "city" },
     },
+    inquiry: {
+        model: "pi.inquiry",
+        map: { name: "customer_name", email: "email_from", phone: "phone" },
+    },
 };
 const BADGE = { NPWP: "text-bg-danger", NIK: "text-bg-danger", "Maps Pin": "text-bg-danger", Telepon: "text-bg-warning",
     Email: "text-bg-warning", Domain: "text-bg-info", Alamat: "text-bg-warning", "Nama Mirip": "text-bg-secondary",
@@ -76,7 +80,7 @@ export class PartnerDedupeRadar extends Component {
             }
             p[key] = v === false ? "" : v;
         }
-        if (this.props.source === "lead") {
+        if (this.props.source !== "partner") {
             p.is_company = Boolean(p.name);
         }
         return p;

@@ -18,7 +18,8 @@
         <field name="implied_ids" eval="[(4, ref('base.group_user')), (4, ref('base.group_partner_manager')),
             (4, ref('sales_team.group_sale_salesman_all_leads')), (4, ref('clickerp_marketing_automation.group_marketing_automation_user')),
             (4, ref('mass_mailing.group_mass_mailing_user')), (4, ref('clickerp_sign.group_sign_user')),
-            (4, ref('clickerp_appointment.group_appointment_user'))]"/>
+            (4, ref('clickerp_appointment.group_appointment_user')),
+            (4, ref('clickerp_pi_core.group_pi_sales'))]"/>
     </record>
 
     <!-- Pembelian & Gudang -->
@@ -28,7 +29,8 @@
         <field name="privilege_id" ref="privilege_roles"/>
         <field name="implied_ids" eval="[(4, ref('base.group_user')), (4, ref('base.group_partner_manager')),
             (4, ref('purchase.group_purchase_user')), (4, ref('stock.group_stock_user')),
-            (4, ref('clickerp_barcode.group_barcode_user'))]"/>
+            (4, ref('clickerp_barcode.group_barcode_user')),
+            (4, ref('clickerp_pi_core.group_pi_purchasing'))]"/>
     </record>
 
     <!-- Keuangan -->
@@ -38,7 +40,8 @@
         <field name="privilege_id" ref="privilege_roles"/>
         <field name="implied_ids" eval="[(4, ref('base.group_user')), (4, ref('base.group_partner_manager')),
             (4, ref('account.group_account_user')), (4, ref('base.group_allow_export')), (4, ref('clickerp_sign.group_sign_user')),
-            (4, ref('clickerp_l10n_id_tax.group_tax_user'))]"/>
+            (4, ref('clickerp_l10n_id_tax.group_tax_user')),
+            (4, ref('clickerp_pi_core.group_pi_finance'))]"/>
     </record>
 
     <!-- Produksi -->
@@ -105,7 +108,8 @@
             (4, ref('clickerp_marketing_automation.group_marketing_automation_manager')), (4, ref('clickerp_approvals.group_approval_manager')),
             (4, ref('clickerp_documents.group_documents_manager')), (4, ref('clickerp_sign.group_sign_manager')),
             (4, ref('survey.group_survey_manager')), (4, ref('clickerp_l10n_id_tax.group_tax_manager')),
-            (4, ref('clickerp_ai_native.group_agent_manager'))]"/>
+            (4, ref('clickerp_ai_native.group_agent_manager')),
+            (4, ref('clickerp_pi_core.group_pi_product_admin')), (4, ref('clickerp_pi_core.group_pi_governance_admin'))]"/>
         <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
     </record>
 </odoo>

@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pi_line_form" model="ir.ui.view">
+        <field name="name">pi.inquiry.line.form</field>
+        <field name="model">pi.inquiry.line</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_match" type="object" string="Cocokkan Produk" class="oe_highlight" invisible="not id"/>
+                    <button name="action_ai_suggest" type="object" string="Usulan AI" invisible="not id"/>
+                    <button name="action_request_discovery" type="object" string="Minta Discovery" invisible="not id or product_tmpl_id or discovery_task_id"/>
+                    <button name="action_request_revalidation" type="object" string="Minta Revalidasi" invisible="match_status not in ('expired', 'incomplete') or not product_tmpl_id"/>
+                    <button name="action_refresh" type="object" string="Perbarui Status" invisible="not id"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h2><field name="name" placeholder="mis. Anemometer 0-60 m/s IP65"/></h2></div>
+                    <group>
+                        <group>
+                            <field name="qty"/>
+                            <field name="uom_id"/>
+                            <field name="target_price"/>
+                            <field name="budget"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="product_tmpl_id" options="{'no_create': True}"/>
+                            <field name="match_status" widget="badge" decoration-success="match_status == 'ready'" decoration-warning="match_status in ('pending', 'incomplete', 'expired')" decoration-danger="match_status in ('unmatched', 'unfulfillable')"/>
+                            <field name="eligibility_status" widget="badge" invisible="not eligibility_status" decoration-success="eligibility_status == 'eligible'" decoration-warning="eligibility_status == 'conditional'" decoration-danger="eligibility_status in ('blocked', 'no_offer')"/>
+                            <field name="next_action" readonly="1"/>
+                            <field name="discovery_task_id" invisible="not discovery_task_id"/>
+                            <field name="sale_line_id" invisible="not sale_line_id"/>
+                            <field name="quoted" invisible="not sale_line_id"/>
+                        </group>
+                    </group>
+                    <field name="eligibility_note" readonly="1" invisible="not eligibility_note" nolabel="1"/>
+                    <notebook>
+                        <page string="Kecocokan" name="matches">
+                            <field name="match_ids" nolabel="1">
+                                <list editable="bottom" create="0" delete="0">
+                                    <field name="product_tmpl_id" readonly="1"/>
+                                    <field name="score" readonly="1"/>
+                                    <field name="eligibility_status" widget="badge" decoration-success="eligibility_status == 'eligible'" decoration-warning="eligibility_status == 'conditional'" decoration-danger="eligibility_status in ('blocked', 'no_offer')"/>
+                                    <field name="matched_by" readonly="1"/>
+                                    <field name="reasons" readonly="1"/>
+                                    <field name="rejected_reason"/>
+                                    <field name="chosen"/>
+                                    <button name="action_choose" type="object" string="Pilih" class="btn-link" invisible="chosen"/>
+                                    <button name="action_reject" type="object" string="Tolak" class="btn-link"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Persyaratan" name="requirements">
+                            <field name="requirement_ids" nolabel="1">
+                                <list editable="bottom"><field name="name"/><field name="operator"/><field name="value"/><field name="unit"/><field name="mandatory"/></list>
+                            </field>
+                        </page>
+                        <page string="Catatan" name="notes">
+                            <field name="unfulfillable_reason" placeholder="Isi bila tidak bisa dipenuhi"/>
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_pi_line_list" model="ir.ui.view">
+        <field name="name">pi.inquiry.line.list</field>
+        <field name="model">pi.inquiry.line</field>
+        <field name="arch" type="xml">
+            <list create="0">
+                <field name="inquiry_id"/><field name="origin"/><field name="partner_id" optional="show"/><field name="name"/><field name="qty" sum="Total"/>
+                <field name="product_tmpl_id" optional="show"/>
+                <field name="match_status" widget="badge" decoration-success="match_status == 'ready'" decoration-warning="match_status in ('pending', 'incomplete', 'expired')" decoration-danger="match_status in ('unmatched', 'unfulfillable')"/>
+                <field name="discovery_task_id" optional="show"/>
+                <button name="action_request_discovery" type="object" string="Minta Discovery" class="btn-link" invisible="product_tmpl_id or discovery_task_id"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_pi_line_search" model="ir.ui.view">
+        <field name="name">pi.inquiry.line.search</field>
+        <field name="model">pi.inquiry.line</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <filter name="unmet" string="Tak terpenuhi" domain="[('match_status', 'in', ('unmatched', 'unfulfillable'))]"/>
+                <filter name="customer" string="Permintaan pelanggan" domain="[('origin', '=', 'customer')]"/>
+                <filter name="internal" string="Inisiatif internal" domain="[('origin', '=', 'internal')]"/>
+                <group>
+                    <filter name="by_origin" string="Asal" context="{'group_by': 'origin'}"/>
+                    <filter name="by_status" string="Kesiapan" context="{'group_by': 'match_status'}"/>
+                    <filter name="by_month" string="Bulan" context="{'group_by': 'create_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="view_pi_line_pivot" model="ir.ui.view">
+        <field name="name">pi.inquiry.line.pivot</field>
+        <field name="model">pi.inquiry.line</field>
+        <field name="arch" type="xml">
+            <pivot><field name="origin" type="row"/><field name="match_status" type="col"/><field name="qty" type="measure"/></pivot>
+        </field>
+    </record>
+    <record id="action_pi_unmet" model="ir.actions.act_window">
+        <field name="name">Permintaan Tak Terpenuhi</field>
+        <field name="res_model">pi.inquiry.line</field>
+        <field name="view_mode">list,pivot,form</field>
+        <field name="context">{'search_default_unmet': 1, 'search_default_by_origin': 1}</field>
+    </record>
+
+    <record id="view_pi_inquiry_form" model="ir.ui.view">
+        <field name="name">pi.inquiry.form</field>
+        <field name="model">pi.inquiry</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_analyze" type="object" string="Cocokkan Produk" class="oe_highlight" invisible="not id or state in ('won', 'lost', 'cancelled')"/>
+                    <button name="action_quick_quote" type="object" string="Penawaran Cepat" invisible="origin != 'customer' or ready_count == 0 or state in ('won', 'lost', 'cancelled')" groups="clickerp_pi_core.group_pi_sales"/>
+                    <button name="action_share_result" type="object" string="Bagikan Hasil" invisible="origin != 'internal' or not id"/>
+                    <button name="action_lost" type="object" string="Tandai Kalah" invisible="origin != 'customer' or state in ('won', 'lost', 'cancelled') or not id"/>
+                    <button name="action_cancel" type="object" string="Batalkan" invisible="state in ('won', 'lost', 'cancelled') or not id" confirm="Batalkan inquiry ini?"/>
+                    <button name="action_reopen" type="object" string="Buka Kembali" invisible="state not in ('lost', 'cancelled')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="new,analyzing,matched,quoted,won"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_orders" type="object" class="oe_stat_button" icon="fa-file-text-o" invisible="sale_order_count == 0"><field name="sale_order_count" widget="statinfo" string="Penawaran"/></button>
+                        <button name="action_open_similar" type="object" class="oe_stat_button" icon="fa-clone" invisible="similar_count == 0"><field name="similar_count" widget="statinfo" string="Serupa"/></button>
+                    </div>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <widget name="partner_dedupe_radar" options="{'source': 'inquiry'}" invisible="partner_id or origin != 'customer'"/>
+                    <group>
+                        <group string="Peminta">
+                            <field name="origin" widget="radio" options="{'horizontal': true}" readonly="id"/>
+                            <field name="lead_id" invisible="origin != 'customer'" placeholder="Kosong = dibuat otomatis" options="{'no_create': True}" readonly="id"/>
+                            <field name="partner_id" invisible="origin != 'customer'"/>
+                            <field name="contact_id" invisible="origin != 'customer' or not partner_id"/>
+                            <field name="customer_name" invisible="origin != 'customer' or partner_id"/>
+                            <field name="email_from" invisible="origin != 'customer'" widget="email"/>
+                            <field name="phone" invisible="origin != 'customer'" widget="phone"/>
+                            <field name="requester_id" invisible="origin != 'internal'" required="origin == 'internal' and id"/>
+                            <field name="department_id" invisible="origin != 'internal'" required="origin == 'internal' and id"/>
+                            <field name="purpose_kind" invisible="origin != 'internal'" required="origin == 'internal'"/>
+                            <field name="purpose_text" invisible="origin != 'internal'" required="origin == 'internal'"/>
+                        </group>
+                        <group string="Penanganan">
+                            <field name="channel_id" options="{'no_create': True}"/>
+                            <field name="channel_ref"/>
+                            <field name="owner_id"/>
+                            <field name="priority" widget="priority"/>
+                            <field name="deadline"/>
+                            <field name="budget"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="location"/>
+                            <field name="ready_count" invisible="1"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Kebutuhan" name="lines">
+                            <field name="line_ids" nolabel="1">
+                                <list>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="qty"/>
+                                    <field name="product_tmpl_id"/>
+                                    <field name="match_status" widget="badge" decoration-success="match_status == 'ready'" decoration-warning="match_status in ('pending', 'incomplete', 'expired')" decoration-danger="match_status in ('unmatched', 'unfulfillable')"/>
+                                    <field name="eligibility_status" widget="badge" decoration-success="eligibility_status == 'eligible'" decoration-warning="eligibility_status == 'conditional'" decoration-danger="eligibility_status in ('blocked', 'no_offer')"/>
+                                    <field name="next_action"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Catatan" name="note"><field name="note"/><field name="lost_reason" invisible="state not in ('lost', 'cancelled')"/></page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_pi_inquiry_list" model="ir.ui.view">
+        <field name="name">pi.inquiry.list</field>
+        <field name="model">pi.inquiry</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state in ('lost', 'cancelled')">
+                <field name="name"/><field name="origin"/><field name="partner_id"/><field name="department_id" optional="hide"/><field name="owner_id" widget="many2one_avatar_user"/>
+                <field name="channel_id" optional="show"/><field name="deadline"/><field name="line_count" string="Baris"/><field name="ready_count"/>
+                <field name="state" widget="badge" decoration-success="state in ('matched', 'won')" decoration-warning="state in ('analyzing', 'sourcing')" decoration-danger="state == 'unfulfillable'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_pi_inquiry_kanban" model="ir.ui.view">
+        <field name="name">pi.inquiry.kanban</field>
+        <field name="model">pi.inquiry</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" quick_create="false" group_create="false" records_draggable="false">
+                <field name="origin"/>
+                <templates>
+                    <t t-name="card">
+                        <field name="name" class="fw-bold"/>
+                        <field name="partner_id"/>
+                        <field name="department_id"/>
+                        <div class="d-flex justify-content-between"><field name="deadline"/><field name="owner_id" widget="many2one_avatar_user"/></div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="view_pi_inquiry_search" model="ir.ui.view">
+        <field name="name">pi.inquiry.search</field>
+        <field name="model">pi.inquiry</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/><field name="partner_id"/>
+                <filter name="open" string="Masih berjalan" domain="[('state', 'not in', ('won', 'lost', 'cancelled'))]"/>
+                <filter name="mine" string="Saya" domain="['|', ('owner_id', '=', uid), ('requester_id', '=', uid)]"/>
+                <filter name="customer" string="Pelanggan" domain="[('origin', '=', 'customer')]"/>
+                <filter name="internal" string="Internal" domain="[('origin', '=', 'internal')]"/>
+                <group>
+                    <filter name="by_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="by_origin" string="Asal" context="{'group_by': 'origin'}"/>
+                    <filter name="by_channel" string="Kanal" context="{'group_by': 'channel_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_pi_workspace" model="ir.actions.act_window">
+        <field name="name">Ruang Kerja Inquiry</field>
+        <field name="res_model">pi.inquiry</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="context">{'search_default_open': 1, 'search_default_mine': 1}</field>
+    </record>
+    <record id="action_pi_inquiry" model="ir.actions.act_window">
+        <field name="name">Semua Inquiry</field>
+        <field name="res_model">pi.inquiry</field>
+        <field name="view_mode">list,kanban,form</field>
+    </record>
+
+    <record id="view_pi_channel_list" model="ir.ui.view">
+        <field name="name">pi.inquiry.channel.list</field>
+        <field name="model">pi.inquiry.channel</field>
+        <field name="arch" type="xml">
+            <list editable="bottom"><field name="sequence" widget="handle"/><field name="name"/><field name="code"/><field name="connector"/><field name="active" widget="boolean_toggle"/></list>
+        </field>
+    </record>
+    <record id="action_pi_channel" model="ir.actions.act_window">
+        <field name="name">Kanal Inquiry</field>
+        <field name="res_model">pi.inquiry.channel</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>

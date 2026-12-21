@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="module_category_pi" model="ir.module.category">
+        <field name="name">Product Intelligence</field>
+        <field name="sequence">6</field>
+    </record>
+    <record id="privilege_pi_user" model="res.groups.privilege">
+        <field name="name">PI — Pengguna Dasar</field>
+        <field name="sequence">1</field>
+        <field name="category_id" ref="module_category_pi"/>
+    </record>
+    <record id="group_pi_user" model="res.groups">
+        <field name="name">PI — Pengguna Dasar</field>
+        <field name="privilege_id" ref="privilege_pi_user"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+    <record id="privilege_pi_cost" model="res.groups.privilege">
+        <field name="name">PI — Boleh Melihat Harga Beli &amp; Margin</field>
+        <field name="sequence">6</field>
+        <field name="category_id" ref="module_category_pi"/>
+    </record>
+    <record id="group_pi_cost" model="res.groups">
+        <field name="name">PI — Boleh Melihat Harga Beli &amp; Margin</field>
+        <field name="privilege_id" ref="privilege_pi_cost"/>
+        <field name="implied_ids" eval="[(4, ref('group_pi_user'))]"/>
+    </record>
+    <record id="privilege_pi_sales" model="res.groups.privilege">
+        <field name="name">PI — Penjualan &amp; Pemasaran</field>
+        <field name="sequence">11</field>
+        <field name="category_id" ref="module_category_pi"/>
+    </record>
+    <record id="group_pi_sales" model="res.groups">
+        <field name="name">PI — Penjualan &amp; Pemasaran</field>
+        <field name="privilege_id" ref="privilege_pi_sales"/>
+        <field name="implied_ids" eval="[(4, ref('group_pi_user')), (4, ref('sales_team.group_sale_salesman'))]"/>
+    </record>
+    <record id="privilege_pi_purchasing" model="res.groups.privilege">
+        <field name="name">PI — Purchasing (Sumber &amp; Biaya)</field>
+        <field name="sequence">21</field>
+        <field name="category_id" ref="module_category_pi"/>
+    </record>
+    <record id="group_pi_purchasing" model="res.groups">
+        <field name="name">PI — Purchasing (Sumber &amp; Biaya)</field>
+        <field name="privilege_id" ref="privilege_pi_purchasing"/>
+        <field name="implied_ids" eval="[(4, ref('group_pi_user')), (4, ref('group_pi_cost')), (4, ref('purchase.group_purchase_user'))]"/>
+    </record>
+    <record id="privilege_pi_technical" model="res.groups.privilege">
+        <field name="name">PI — Verifikator Teknis</field>
+        <field name="sequence">31</field>
+        <field name="category_id" ref="module_category_pi"/>
+    </record>
+    <record id="group_pi_technical" model="res.groups">
+        <field name="name">PI — Verifikator Teknis</field>
+        <field name="privilege_id" ref="privilege_pi_technical"/>
+        <field name="implied_ids" eval="[(4, ref('group_pi_user'))]"/>
+    </record>
+    <record id="privilege_pi_finance" model="res.groups.privilege">
+        <field name="name">PI — Finance (Biaya &amp; Margin)</field>
+        <field name="sequence">41</field>
+        <field name="category_id" ref="module_category_pi"/>
+    </record>
+    <record id="group_pi_finance" model="res.groups">
+        <field name="name">PI — Finance (Biaya &amp; Margin)</field>
+        <field name="privilege_id" ref="privilege_pi_finance"/>
+        <field name="implied_ids" eval="[(4, ref('group_pi_user')), (4, ref('group_pi_cost'))]"/>
+    </record>
+    <record id="privilege_pi_pricing_approver" model="res.groups.privilege">
+        <field name="name">PI — Penyetuju Harga</field>
+        <field name="sequence">51</field>
+        <field name="category_id" ref="module_category_pi"/>
+    </record>
+    <record id="group_pi_pricing_approver" model="res.groups">
+        <field name="name">PI — Penyetuju Harga</field>
+        <field name="privilege_id" ref="privilege_pi_pricing_approver"/>
+        <field name="implied_ids" eval="[(4, ref('group_pi_user')), (4, ref('group_pi_cost'))]"/>
+    </record>
+    <record id="privilege_pi_override_approver" model="res.groups.privilege">
+        <field name="name">PI — Penyetuju Pengecualian</field>
+        <field name="sequence">61</field>
+        <field name="category_id" ref="module_category_pi"/>
+    </record>
+    <record id="group_pi_override_approver" model="res.groups">
+        <field name="name">PI — Penyetuju Pengecualian</field>
+        <field name="privilege_id" ref="privilege_pi_override_approver"/>
+        <field name="implied_ids" eval="[(4, ref('group_pi_user'))]"/>
+    </record>
+    <record id="privilege_pi_product_admin" model="res.groups.privilege">
+        <field name="name">PI — Admin Produk</field>
+        <field name="sequence">71</field>
+        <field name="category_id" ref="module_category_pi"/>
+    </record>
+    <record id="privilege_pi_create_product" model="res.groups.privilege">
+        <field name="name">PI — Boleh Membuat Produk Jalur Biasa</field>
+        <field name="sequence">72</field>
+        <field name="category_id" ref="module_category_pi"/>
+    </record>
+    <record id="group_pi_create_product" model="res.groups">
+        <field name="name">PI — Boleh Membuat Produk Jalur Biasa</field>
+        <field name="privilege_id" ref="privilege_pi_create_product"/>
+        <field name="implied_ids" eval="[(4, ref('group_pi_user'))]"/>
+        <field name="comment">Izin membuat produk yang langsung aktif (tanpa jalur kandidat). Bawaan: hanya Admin Produk. Berikan ke peran atau pengguna lain lewat pengaturan hak akses.</field>
+    </record>
+    <record id="group_pi_product_admin" model="res.groups">
+        <field name="name">PI — Admin Produk</field>
+        <field name="privilege_id" ref="privilege_pi_product_admin"/>
+        <field name="implied_ids" eval="[(4, ref('group_pi_user')), (4, ref('group_pi_cost')), (4, ref('product.group_product_manager')), (4, ref('group_pi_create_product'))]"/>
+    </record>
+    <record id="privilege_pi_governance_admin" model="res.groups.privilege">
+        <field name="name">PI — Admin Tata Kelola</field>
+        <field name="sequence">81</field>
+        <field name="category_id" ref="module_category_pi"/>
+    </record>
+    <record id="group_pi_governance_admin" model="res.groups">
+        <field name="name">PI — Admin Tata Kelola</field>
+        <field name="privilege_id" ref="privilege_pi_governance_admin"/>
+        <field name="implied_ids" eval="[(4, ref('group_pi_user'))]"/>
+    </record>
+    <record id="privilege_pi_creative" model="res.groups.privilege">
+        <field name="name">PI — Kreatif (Markom)</field>
+        <field name="sequence">91</field>
+        <field name="category_id" ref="module_category_pi"/>
+    </record>
+    <record id="group_pi_creative" model="res.groups">
+        <field name="name">PI — Kreatif (Markom)</field>
+        <field name="privilege_id" ref="privilege_pi_creative"/>
+        <field name="implied_ids" eval="[(4, ref('group_pi_user'))]"/>
+    </record>
+    <record id="privilege_pi_content" model="res.groups.privilege">
+        <field name="name">PI — Konten &amp; Web</field>
+        <field name="sequence">101</field>
+        <field name="category_id" ref="module_category_pi"/>
+    </record>
+    <record id="group_pi_content" model="res.groups">
+        <field name="name">PI — Konten &amp; Web</field>
+        <field name="privilege_id" ref="privilege_pi_content"/>
+        <field name="implied_ids" eval="[(4, ref('group_pi_user'))]"/>
+    </record>
+</odoo>

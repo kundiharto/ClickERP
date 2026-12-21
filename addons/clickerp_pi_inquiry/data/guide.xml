@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Panduan pengguna (standar: docs/STANDAR_PANDUAN_PENGGUNA.md) -->
+    <record id="guide_pi_inquiry_new" model="clickerp.guide.rule">
+        <field name="code">guide_pi_inquiry_new</field>
+        <field name="model_id" search="[('model', '=', 'pi.inquiry')]"/>
+        <field name="scope">record</field>
+        <field name="level">action</field>
+        <field name="domain">[('state', '=', 'new')]</field>
+        <field name="title">Inquiry baru — cocokkan produknya</field>
+        <field name="body">Permintaan sudah dicatat tetapi belum ada produk yang dipastikan.</field>
+        <field name="steps">Isi tiap kebutuhan di tab “Kebutuhan” (tulis seperti permintaan aslinya).
+Klik “Cocokkan Produk”.
+Buka tiap baris lalu “Pilih” produk yang tepat.</field>
+        <field name="highlight_buttons">action_analyze</field>
+        <field name="highlight_fields">line_ids</field>
+    </record>
+    <record id="guide_pi_inquiry_analyzing" model="clickerp.guide.rule">
+        <field name="code">guide_pi_inquiry_analyzing</field>
+        <field name="model_id" search="[('model', '=', 'pi.inquiry')]"/>
+        <field name="scope">record</field>
+        <field name="level">action</field>
+        <field name="domain">[('state', '=', 'analyzing')]</field>
+        <field name="title">Sedang dianalisis — selesaikan baris yang belum siap</field>
+        <field name="body">Lihat kolom “Langkah Berikutnya” pada tiap baris.</field>
+        <field name="steps">Buka baris, pilih produk yang cocok.
+Bila tidak ada, klik “Minta Discovery”.
+Bila perlu revalidasi, klik “Minta Revalidasi”.</field>
+        <field name="highlight_buttons">action_analyze</field>
+        <field name="highlight_fields">line_ids</field>
+    </record>
+    <record id="guide_pi_inquiry_matched" model="clickerp.guide.rule">
+        <field name="code">guide_pi_inquiry_matched</field>
+        <field name="model_id" search="[('model', '=', 'pi.inquiry')]"/>
+        <field name="scope">record</field>
+        <field name="level">action</field>
+        <field name="domain">[('state', '=', 'matched'), ('origin', '=', 'customer')]</field>
+        <field name="title">Semua baris siap — buat penawaran</field>
+        <field name="body">Produk memenuhi syarat kelayakan saat ini; diperiksa ulang saat penawaran dibuat.</field>
+        <field name="steps">Klik “Penawaran Cepat”.</field>
+        <field name="highlight_buttons">action_quick_quote</field>
+    </record>
+    <record id="guide_pi_inquiry_matched_internal" model="clickerp.guide.rule">
+        <field name="code">guide_pi_inquiry_matched_internal</field>
+        <field name="model_id" search="[('model', '=', 'pi.inquiry')]"/>
+        <field name="scope">record</field>
+        <field name="level">action</field>
+        <field name="domain">[('state', '=', 'matched'), ('origin', '=', 'internal')]</field>
+        <field name="title">Hasil sudah siap — sampaikan ke pemohon</field>
+        <field name="body">Inquiry internal tidak membuat penawaran pelanggan.</field>
+        <field name="steps">Klik “Bagikan Hasil”.</field>
+        <field name="highlight_buttons">action_share_result</field>
+    </record>
+    <record id="guide_pi_inquiry_sourcing" model="clickerp.guide.rule">
+        <field name="code">guide_pi_inquiry_sourcing</field>
+        <field name="model_id" search="[('model', '=', 'pi.inquiry')]"/>
+        <field name="scope">record</field>
+        <field name="level">info</field>
+        <field name="domain">[('state', '=', 'sourcing')]</field>
+        <field name="title">Menunggu Purchasing mencari sumber produk</field>
+        <field name="body">Ada baris tanpa produk; tugas Discovery sudah dibuat.</field>
+        <field name="steps">Pantau tugas pada baris.
+Setelah produk tersedia, klik “Cocokkan Produk” lagi.</field>
+        <field name="highlight_buttons">action_analyze</field>
+    </record>
+    <record id="guide_pi_inquiry_quoted" model="clickerp.guide.rule">
+        <field name="code">guide_pi_inquiry_quoted</field>
+        <field name="model_id" search="[('model', '=', 'pi.inquiry')]"/>
+        <field name="scope">record</field>
+        <field name="level">success</field>
+        <field name="domain">[('state', '=', 'quoted')]</field>
+        <field name="title">Penawaran sudah terbit</field>
+        <field name="body">Tunggu keputusan pelanggan.</field>
+        <field name="steps">Buka penawaran lewat tombol “Penawaran”.</field>
+        <field name="highlight_buttons">action_open_orders</field>
+    </record>
+    <record id="guide_pi_inquiry_won" model="clickerp.guide.rule">
+        <field name="code">guide_pi_inquiry_won</field>
+        <field name="model_id" search="[('model', '=', 'pi.inquiry')]"/>
+        <field name="scope">record</field>
+        <field name="level">success</field>
+        <field name="domain">[('state', '=', 'won')]</field>
+        <field name="title">Menang — pesanan dikonfirmasi</field>
+        <field name="steps">Tidak ada tindakan yang diperlukan.</field>
+    </record>
+    <record id="guide_pi_inquiry_lost" model="clickerp.guide.rule">
+        <field name="code">guide_pi_inquiry_lost</field>
+        <field name="model_id" search="[('model', '=', 'pi.inquiry')]"/>
+        <field name="scope">record</field>
+        <field name="level">info</field>
+        <field name="domain">[('state', '=', 'lost')]</field>
+        <field name="title">Kalah</field>
+        <field name="body">Tetap tersimpan untuk analisis permintaan.</field>
+        <field name="steps">Klik “Buka Kembali” bila pelanggan kembali.</field>
+        <field name="highlight_buttons">action_reopen</field>
+    </record>
+    <record id="guide_pi_inquiry_cancelled" model="clickerp.guide.rule">
+        <field name="code">guide_pi_inquiry_cancelled</field>
+        <field name="model_id" search="[('model', '=', 'pi.inquiry')]"/>
+        <field name="scope">record</field>
+        <field name="level">info</field>
+        <field name="domain">[('state', '=', 'cancelled')]</field>
+        <field name="title">Dibatalkan</field>
+        <field name="steps">Klik “Buka Kembali” bila masih dibutuhkan.</field>
+        <field name="highlight_buttons">action_reopen</field>
+    </record>
+    <record id="guide_pi_inquiry_unfulfillable" model="clickerp.guide.rule">
+        <field name="code">guide_pi_inquiry_unfulfillable</field>
+        <field name="model_id" search="[('model', '=', 'pi.inquiry')]"/>
+        <field name="scope">record</field>
+        <field name="level">warning</field>
+        <field name="domain">[('state', '=', 'unfulfillable')]</field>
+        <field name="title">Tidak bisa dipenuhi</field>
+        <field name="body">Semua baris tidak dapat dipenuhi; tetap dihitung di permintaan tak terpenuhi.</field>
+        <field name="steps">Tawarkan alternatif kepada pemohon, atau “Batalkan”.</field>
+    </record>
+    <record id="guide_pi_inquiry_new_form" model="clickerp.guide.rule">
+        <field name="code">guide_pi_inquiry_new_form</field>
+        <field name="model_id" search="[('model', '=', 'pi.inquiry')]"/>
+        <field name="scope">new</field>
+        <field name="level">info</field>
+        <field name="title">Catat permintaan produk</field>
+        <field name="body">Pilih asal dulu: Pelanggan (terhubung ke lead) atau Internal (tanpa pelanggan).</field>
+        <field name="steps">Pelanggan: isi nama, kontak, dan kanal.
+Internal: isi tujuan dan uraiannya.
+Tambahkan kebutuhan di tab “Kebutuhan”, lalu simpan.</field>
+    </record>
+    <record id="guide_pi_inquiry_screen" model="clickerp.guide.rule">
+        <field name="code">guide_pi_inquiry_screen</field>
+        <field name="model_id" search="[('model', '=', 'pi.inquiry')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada inquiry</field>
+        <field name="body">Inquiry mencatat permintaan produk dari pelanggan atau dari tim sendiri.</field>
+        <field name="steps">Klik “Baru”, atau buka sebuah lead lalu klik “Buat Inquiry”.</field>
+    </record>
+    <record id="guide_pi_line_screen" model="clickerp.guide.rule">
+        <field name="code">guide_pi_line_screen</field>
+        <field name="model_id" search="[('model', '=', 'pi.inquiry.line')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Tidak ada permintaan yang tak terpenuhi</field>
+        <field name="body">Baris tanpa produk atau tak bisa dipenuhi muncul di sini.</field>
+        <field name="steps">Tidak ada yang perlu dilakukan.</field>
+    </record>
+    <record id="guide_pi_channel_screen" model="clickerp.guide.rule">
+        <field name="code">guide_pi_channel_screen</field>
+        <field name="model_id" search="[('model', '=', 'pi.inquiry.channel')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada kanal</field>
+        <field name="body">Kanal menandai dari mana permintaan datang.</field>
+        <field name="steps">Tambahkan satu baris kanal.</field>
+    </record>
+    <record id="guide_pi_lead" model="clickerp.guide.rule">
+        <field name="code">guide_pi_lead</field>
+        <field name="model_id" search="[('model', '=', 'crm.lead')]"/>
+        <field name="scope">record</field>
+        <field name="level">info</field>
+        <field name="domain">[('active', '=', True)]</field>
+        <field name="title">Cek produk sebelum menawarkan</field>
+        <field name="body">Produk belum tentu boleh ditawarkan.</field>
+        <field name="steps">Produk belum dicek? Klik “Buat Inquiry”.
+Produk sudah layak? Klik “Penawaran Cepat”.</field>
+        <field name="highlight_buttons">action_pi_new_inquiry,action_pi_quick_quote</field>
+        <field name="group_ids" eval="[(4, ref('clickerp_pi_core.group_pi_sales'))]"/>
+    </record>
+</odoo>
