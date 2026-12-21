@@ -28,6 +28,7 @@ Fase 2, 3, dan 4 dapat berjalan **paralel** setelah Fase 1 selesai (tim berbeda)
 ## 3. Rincian fase
 
 ### Fase 0 — Prasyarat & keputusan (S)
+**Lembar isian:** [FASE_0_LEMBAR_ISIAN.md](FASE_0_LEMBAR_ISIAN.md) (peran, matriks persetujuan, kategori & kebijakan, ambang, website, data produk).
 **Tujuan:** menghilangkan ketidakpastian yang akan memaksa pengerjaan ulang.
 **Kegiatan:**
 1. Konfirmasi keputusan DK yang disebut (Master Blueprint §12); terutama DK-01 (inquiry di CRM), DK-02 (kandidat), DK-03 (sumber harga), DK-04 (semantik akhir), DK-21 (zona waktu), DK-23 (mode peluncuran).
