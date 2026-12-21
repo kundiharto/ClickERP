@@ -27,11 +27,13 @@ class Document(models.Model):
 
 class Verification(models.Model):
     _name = 'pi.verification'
-    _description = 'Verifikasi Teknis Produk'
+    _description = 'Verifikasi'
     _order = 'id desc'
 
     name = fields.Char(compute='_compute_name', store=True)
-    product_tmpl_id = fields.Many2one('product.template', 'Produk', required=True, ondelete='cascade', index=True)
+    kind = fields.Selection([('technical', 'Teknis (produk)')], 'Jenis', default='technical', required=True, readonly=True, index=True,
+                            help='Teknis = pemeriksaan spesifikasi produk (dipakai R03). Modul Sourcing menambah jenis Pemasok dan Komersial.')
+    product_tmpl_id = fields.Many2one('product.template', 'Produk', ondelete='cascade', index=True)
     result = fields.Selection([('pending', 'Menunggu'), ('passed', 'Lulus'), ('passed_with_conditions', 'Lulus Bersyarat'),
                                ('failed', 'Gagal')], 'Hasil', default='pending', required=True, readonly=True)
     notes = fields.Text('Catatan / Bukti', help='Ringkas apa yang diperiksa (spesifikasi, datasheet, uji sampel).')
@@ -40,10 +42,20 @@ class Verification(models.Model):
     valid_until_date = fields.Date('Verifikasi Berlaku Sampai', help='Kosong = tidak kedaluwarsa.')
     company_id = fields.Many2one('res.company', 'Perusahaan', default=lambda s: s.env.company)
 
-    @api.depends('product_tmpl_id', 'create_date')
+    @api.depends('product_tmpl_id', 'create_date', 'kind')
     def _compute_name(self):
         for rec in self:
             rec.name = 'Verifikasi: %s' % (rec.product_tmpl_id.name or '')
+
+    @api.constrains('kind', 'product_tmpl_id')
+    def _check_product_required(self):
+        for rec in self:
+            if rec.kind == 'technical' and not rec.product_tmpl_id:
+                raise UserError(self.env._('Pilih produk yang diverifikasi.'))
+
+    def _decide_group(self):
+        """Grup yang boleh memutuskan verifikasi jenis ini (modul lain menambah jenis dan grupnya)."""
+        return 'clickerp_pi_core.group_pi_technical'
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -74,18 +86,19 @@ class Verification(models.Model):
         return at < local_end_of_day_inclusive(self.valid_until_date, pi_timezone(self.env, self.company_id))
 
     def _decide(self, result):
-        if not self.env.user.has_group('clickerp_pi_core.group_pi_technical'):
-            raise AccessError(self.env._('Hanya peran Verifikator Teknis yang dapat memutuskan verifikasi.'))
         self.check_access('write')
         for rec in self:
+            if not self.env.user.has_group(rec._decide_group()):
+                raise AccessError(self.env._('Peran Anda tidak boleh memutuskan verifikasi jenis ini (diperlukan: %s).',
+                                             self.env.ref(rec._decide_group()).name))
             if rec.result != 'pending':
                 raise UserError(self.env._('Verifikasi ini sudah diputuskan.'))
             internal(rec).write({'result': result, 'verifier_id': self.env.uid, 'verified_at': self.env.cr.now()})
-            self.env['pi.decision']._log('verification', rec, result, self.env._('%(p)s: %(r)s', p=rec.product_tmpl_id.name,
+            self.env['pi.decision']._log('verification', rec, result, self.env._('%(p)s: %(r)s', p=rec.display_name,
                                          r=dict(self._fields['result'].selection)[result]), reason=rec.notes)
             self.env['clickerp.domain.event']._emit(
                 'pi.verification.failed' if result == 'failed' else 'pi.verification.passed', rec,
-                {'product_tmpl_id': rec.product_tmpl_id.id}, key=f'pi.verification:{rec.id}')
+                {'product_tmpl_id': rec.product_tmpl_id.id, 'kind': rec.kind}, key=f'pi.verification:{rec.id}')
         self.product_tmpl_id._pi_refresh_eligibility()
         return True
 

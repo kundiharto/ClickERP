@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pi_supplier_form" model="ir.ui.view">
+        <field name="name">pi.supplier.profile.form</field>
+        <field name="model">pi.supplier.profile</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_start_review" type="object" string="Mulai Tinjauan" class="oe_highlight" invisible="state not in ('draft', 'suspended', 'rejected') or not id" groups="clickerp_pi_core.group_pi_purchasing"/>
+                    <button name="action_open_verification" type="object" string="Buka Verifikasi" invisible="state != 'under_review'" groups="clickerp_pi_core.group_pi_purchasing"/>
+                    <button name="action_submit_approval" type="object" string="Ajukan Persetujuan" class="oe_highlight" invisible="state != 'under_review' or latest_verification_result not in ('passed', 'passed_with_conditions')" groups="clickerp_pi_core.group_pi_purchasing"/>
+                    <button name="action_open_approval" type="object" string="Buka Persetujuan" invisible="not approval_request_id or state != 'under_review'"/>
+                    <button name="action_suspend" type="object" string="Tangguhkan" invisible="state != 'approved'" groups="clickerp_pi_core.group_pi_purchasing" confirm="Kutipan pemasok ini tidak lagi layak jadi dasar penawaran baru. Lanjutkan?"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,under_review,approved"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-warning" role="alert" invisible="not duplicate_note">
+                        <strong>Kemungkinan duplikat kontak:</strong> <field name="duplicate_note" readonly="1" nolabel="1"/>
+                    </div>
+                    <div class="oe_title"><h1><field name="partner_id" readonly="id" placeholder="Pilih kontak pemasok"/></h1></div>
+                    <group>
+                        <group string="Peran &amp; merek">
+                            <field name="role_ids" widget="many2many_tags"/>
+                            <field name="manufacturer_ids" widget="many2many_tags"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="id"/>
+                        </group>
+                        <group string="Syarat &amp; risiko">
+                            <field name="default_payment_term_id"/>
+                            <field name="default_currency_id"/>
+                            <field name="risk_level"/>
+                            <field name="latest_verification_result"/>
+                            <field name="quotation_count"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Risiko &amp; Catatan" name="risk">
+                            <field name="risk_notes" placeholder="Ketergantungan, riwayat keterlambatan, legalitas…"/>
+                            <field name="state_reason" invisible="not state_reason"/>
+                        </page>
+                        <page string="Kinerja (dihitung)" name="performance">
+                            <group>
+                                <field name="perf_receipts"/>
+                                <field name="perf_otd_pct"/>
+                                <field name="perf_quality_pct"/>
+                                <field name="perf_price_accuracy_pct"/>
+                                <field name="perf_note"/>
+                            </group>
+                        </page>
+                        <page string="Verifikasi" name="verification">
+                            <field name="verification_ids" readonly="1">
+                                <list><field name="verified_at"/><field name="result" widget="badge"/><field name="verifier_id"/><field name="item_summary"/></list>
+                            </field>
+                        </page>
+                        <page string="Jejak" name="audit">
+                            <group>
+                                <field name="submitter_id"/><field name="approval_request_id"/><field name="approved_by"/><field name="approved_at"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_pi_supplier_list" model="ir.ui.view">
+        <field name="name">pi.supplier.profile.list</field>
+        <field name="model">pi.supplier.profile</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="partner_id"/>
+                <field name="role_ids" widget="many2many_tags" optional="show"/>
+                <field name="risk_level" optional="show"/>
+                <field name="perf_otd_pct" optional="show"/>
+                <field name="state" widget="badge" decoration-success="state == 'approved'" decoration-warning="state == 'under_review'" decoration-danger="state in ('suspended', 'rejected')"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_pi_supplier_search" model="ir.ui.view">
+        <field name="name">pi.supplier.profile.search</field>
+        <field name="model">pi.supplier.profile</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="partner_id"/>
+                <field name="manufacturer_ids"/>
+                <filter name="approved" string="Disetujui" domain="[('state', '=', 'approved')]"/>
+                <filter name="review" string="Perlu tindakan" domain="[('state', 'in', ('draft', 'under_review'))]"/>
+                <filter name="high_risk" string="Risiko tinggi" domain="[('risk_level', '=', 'high')]"/>
+                <group><filter name="by_state" string="Status" context="{'group_by': 'state'}"/></group>
+            </search>
+        </field>
+    </record>
+    <record id="action_pi_supplier" model="ir.actions.act_window">
+        <field name="name">Profil Pemasok</field>
+        <field name="res_model">pi.supplier.profile</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_pi_supplier_role" model="ir.actions.act_window">
+        <field name="name">Peran Pemasok</field>
+        <field name="res_model">pi.supplier.role</field>
+        <field name="view_mode">list</field>
+    </record>
+    <record id="view_pi_supplier_role_list" model="ir.ui.view">
+        <field name="name">pi.supplier.role.list</field>
+        <field name="model">pi.supplier.role</field>
+        <field name="arch" type="xml">
+            <list editable="bottom"><field name="sequence" widget="handle"/><field name="name"/><field name="code"/></list></field>
+    </record>
+</odoo>

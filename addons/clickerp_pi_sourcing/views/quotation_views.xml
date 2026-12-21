@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pi_quotation_form" model="ir.ui.view">
+        <field name="name">pi.supplier.quotation.form</field>
+        <field name="model">pi.supplier.quotation</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_verify" type="object" string="Verifikasi" class="oe_highlight" invisible="state != 'received' or not id" groups="clickerp_pi_core.group_pi_purchasing"/>
+                    <button name="action_extract_ai" type="object" string="Ekstrak dengan AI" invisible="state != 'received' or not id" groups="clickerp_pi_core.group_pi_purchasing"/>
+                    <button name="action_open_cost_analyses" type="object" string="Analisis Biaya" invisible="state not in ('verified', 'valid', 'expiring', 'expired')"/>
+                    <button name="action_revise" type="object" string="Buat Revisi" invisible="state in ('received', 'withdrawn', 'superseded')" groups="clickerp_pi_core.group_pi_purchasing"/>
+                    <button name="action_withdraw" type="object" string="Tarik" invisible="state not in ('verified', 'valid', 'expiring', 'expired')" groups="clickerp_pi_core.group_pi_purchasing" confirm="Harga beli dari kutipan ini ditutup dan versi penawaran yang memakainya diminta revalidasi. Lanjutkan?"/>
+                    <field name="effective_state" widget="statusbar" statusbar_visible="received,verified,valid,expiring"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-warning" role="alert" invisible="not warning_text"><field name="warning_text" readonly="1" nolabel="1"/></div>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                        <group string="Pemasok">
+                            <field name="partner_id" readonly="state != 'received'"/>
+                            <field name="supplier_reference" readonly="state != 'received'"/>
+                            <field name="supplier_state"/>
+                            <field name="owner_id"/>
+                            <field name="received_at" readonly="state != 'received'"/>
+                        </group>
+                        <group string="Masa berlaku &amp; syarat">
+                            <field name="valid_from_date" readonly="state != 'received'"/>
+                            <field name="valid_until_date" readonly="state != 'received'"/>
+                            <field name="period_label"/>
+                            <field name="currency_id" readonly="state != 'received'"/>
+                            <field name="incoterm_id" readonly="state != 'received'"/>
+                            <field name="payment_term_id" readonly="state != 'received'"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Baris Harga" name="lines">
+                            <field name="line_ids" readonly="state != 'received'">
+                                <list editable="bottom" decoration-warning="ai_suggested and not ai_checked">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="product_tmpl_id" context="{'default_pi_state': 'candidate'}"/>
+                                    <field name="description_supplier"/>
+                                    <field name="supplier_sku" optional="show"/>
+                                    <field name="min_qty"/>
+                                    <field name="moq" optional="show"/>
+                                    <field name="unit_price"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="lead_time_days" optional="show"/>
+                                    <field name="warranty_months" optional="show"/>
+                                    <field name="availability_note" optional="hide"/>
+                                    <field name="ai_suggested" column_invisible="1"/>
+                                    <field name="ai_checked" string="Sudah Saya Periksa" invisible="not ai_suggested"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Catatan &amp; Jejak" name="notes">
+                            <group>
+                                <field name="notes"/>
+                                <field name="withdraw_reason" invisible="state not in ('verified', 'valid', 'expiring', 'expired', 'withdrawn')" readonly="state == 'withdrawn'"/>
+                                <field name="supersedes_id"/><field name="superseded_by_id"/>
+                                <field name="verified_by"/><field name="verified_at"/><field name="revision_no"/>
+                                <field name="state" string="Status tersimpan"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_pi_quotation_list" model="ir.ui.view">
+        <field name="name">pi.supplier.quotation.list</field>
+        <field name="model">pi.supplier.quotation</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="supplier_reference" optional="show"/>
+                <field name="valid_until_date"/>
+                <field name="currency_id" optional="show"/>
+                <field name="effective_state" widget="badge" decoration-success="effective_state == 'valid'" decoration-warning="effective_state == 'expiring'" decoration-danger="effective_state in ('expired', 'withdrawn')"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_pi_quotation_search" model="ir.ui.view">
+        <field name="name">pi.supplier.quotation.search</field>
+        <field name="model">pi.supplier.quotation</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/><field name="partner_id"/><field name="supplier_reference"/><field name="line_ids" string="Produk" filter_domain="[('line_ids.product_tmpl_id', 'ilike', self)]"/>
+                <filter name="to_verify" string="Perlu diverifikasi" domain="[('state', '=', 'received')]"/>
+                <filter name="running" string="Berjalan" domain="[('state', 'in', ('verified', 'valid', 'expiring'))]"/>
+                <filter name="expiring" string="Segera berakhir" domain="[('state', '=', 'expiring')]"/>
+                <filter name="expired" string="Berakhir" domain="[('state', '=', 'expired')]"/>
+                <group><filter name="by_partner" string="Pemasok" context="{'group_by': 'partner_id'}"/><filter name="by_state" string="Status" context="{'group_by': 'state'}"/></group>
+            </search>
+        </field>
+    </record>
+    <record id="action_pi_quotation" model="ir.actions.act_window">
+        <field name="name">Kutipan Pemasok</field>
+        <field name="res_model">pi.supplier.quotation</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_pi_quotation_line_list" model="ir.ui.view">
+        <field name="name">pi.supplier.quotation.line.list</field>
+        <field name="model">pi.supplier.quotation.line</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="quotation_id"/><field name="partner_id"/><field name="product_tmpl_id"/><field name="min_qty"/>
+                <field name="unit_price"/><field name="currency_id" column_invisible="1"/><field name="lead_time_days" optional="show"/>
+                <field name="warranty_months" optional="show"/><field name="quotation_state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_pi_quotation_line_form" model="ir.ui.view">
+        <field name="name">pi.supplier.quotation.line.form</field>
+        <field name="model">pi.supplier.quotation.line</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <sheet>
+                    <group>
+                        <group><field name="quotation_id"/><field name="partner_id"/><field name="product_tmpl_id"/><field name="description_supplier"/></group>
+                        <group><field name="min_qty"/><field name="unit_price"/><field name="currency_id" invisible="1"/><field name="moq"/><field name="lead_time_days"/><field name="warranty_months"/></group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_pi_quotation_line" model="ir.actions.act_window">
+        <field name="name">Harga Beli per Produk</field>
+        <field name="res_model">pi.supplier.quotation.line</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

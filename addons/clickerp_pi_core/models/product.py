@@ -143,7 +143,7 @@ class ProductTemplate(models.Model):
     def action_pi_request_verification(self):
         """Buat verifikasi teknis (menunggu keputusan Verifikator Teknis)."""
         self.ensure_one()
-        pending = self.env['pi.verification'].search([('product_tmpl_id', '=', self.id), ('result', '=', 'pending')], limit=1)
+        pending = self.env['pi.verification'].search([('product_tmpl_id', '=', self.id), ('kind', '=', 'technical'), ('result', '=', 'pending')], limit=1)
         verification = pending or self.env['pi.verification'].create({'product_tmpl_id': self.id})
         return {'type': 'ir.actions.act_window', 'res_model': 'pi.verification', 'res_id': verification.id, 'view_mode': 'form'}
 
@@ -174,7 +174,7 @@ class ProductTemplate(models.Model):
 
     def action_pi_approve(self):
         for rec in self:
-            latest = self.env['pi.verification'].sudo().search([('product_tmpl_id', '=', rec.id), ('result', '!=', 'pending')],
+            latest = self.env['pi.verification'].sudo().search([('product_tmpl_id', '=', rec.id), ('kind', '=', 'technical'), ('result', '!=', 'pending')],
                                                                order='verified_at desc, id desc', limit=1)
             if not latest or not latest._is_valid_at(self.env.cr.now()):
                 raise UserError(self.env._('%s belum lulus verifikasi teknis. Klik "Verifikasi Teknis" dan minta Verifikator Teknis memutuskan.',

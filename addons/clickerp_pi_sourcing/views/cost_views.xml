@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pi_cost_form" model="ir.ui.view">
+        <field name="name">pi.cost.analysis.form</field>
+        <field name="model">pi.cost.analysis</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_submit" type="object" string="Ajukan ke Finance" class="oe_highlight" invisible="state != 'draft' or not id" groups="clickerp_pi_core.group_pi_purchasing"/>
+                    <button name="action_open_approval" type="object" string="Buka Persetujuan" class="oe_highlight" invisible="state != 'in_review'"/>
+                    <button name="action_create_version" type="object" string="Pakai di Versi Penawaran" class="oe_highlight" invisible="state != 'approved' or basis_changed" groups="clickerp_pi_core.group_pi_purchasing"/>
+                    <button name="action_new_analysis" type="object" string="Buat Analisis Baru" invisible="state not in ('approved', 'superseded') or not id" groups="clickerp_pi_core.group_pi_purchasing"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,in_review,approved"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-danger" role="alert" invisible="not basis_changed">Dasar biaya sudah berubah (harga kutipan, kutipan ditarik, atau kurs bergeser). Buat analisis baru sebelum dipakai ulang.</div>
+                    <div class="alert alert-warning" role="alert" invisible="not fx_warning"><field name="fx_warning" readonly="1" nolabel="1"/></div>
+                    <div class="alert alert-info" role="alert" invisible="assumption_count == 0 or state == 'approved'">
+                        <field name="assumption_count" readonly="1" class="oe_inline"/> komponen masih berlabel <strong>asumsi</strong> (tarif/pajak belum divalidasi Finance). Hasil perhitungan ini adalah perkiraan.
+                    </div>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                        <group string="Sumber harga">
+                            <field name="quotation_line_id" readonly="state != 'draft'"/>
+                            <field name="partner_id"/>
+                            <field name="product_tmpl_id"/>
+                            <field name="quote_unit_price"/>
+                            <field name="quote_currency_id" invisible="1"/>
+                            <field name="qty" readonly="state != 'draft'"/>
+                        </group>
+                        <group string="Kurs &amp; masa berlaku biaya">
+                            <field name="fx_mode" readonly="state != 'draft'"/>
+                            <field name="fx_date" readonly="state != 'draft'"/>
+                            <field name="fx_rate" readonly="state != 'draft' or fx_mode == 'odoo'"/>
+                            <field name="fx_manual_reason" invisible="fx_mode != 'manual'" readonly="state != 'draft'"/>
+                            <field name="fx_source"/>
+                            <field name="fx_drift_pct"/>
+                            <field name="valid_until_date" readonly="state != 'draft'"/>
+                            <field name="validity_status"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Komponen Biaya" name="components">
+                            <field name="component_ids" readonly="state != 'draft'">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="kind"/>
+                                    <field name="label"/>
+                                    <field name="basis"/>
+                                    <field name="amount"/>
+                                    <field name="currency_id" optional="show"/>
+                                    <field name="rate_pct"/>
+                                    <field name="include_in_cost"/>
+                                    <field name="is_assumption"/>
+                                    <field name="amount_company" sum="Total"/>
+                                    <field name="note" optional="hide"/>
+                                    <field name="analysis_state" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Hasil" name="result">
+                            <group>
+                                <group string="Biaya mendarat (dasar versi penawaran)">
+                                    <field name="goods_value"/>
+                                    <field name="cif_value"/>
+                                    <field name="import_value"/>
+                                    <field name="landed_total"/>
+                                    <field name="landed_per_unit" decoration-bf="1"/>
+                                    <field name="detail_level"/>
+                                </group>
+                                <group string="Kas keluar (termasuk pajak yang dapat dikreditkan)">
+                                    <field name="cash_total"/>
+                                    <field name="cash_per_unit"/>
+                                    <field name="currency_id" invisible="1"/>
+                                </group>
+                            </group>
+                            <field name="note" placeholder="Asumsi, dasar tarif HS, kontak forwarder…"/>
+                        </page>
+                        <page string="Jejak" name="audit">
+                            <group>
+                                <field name="submitter_id"/><field name="approval_request_id"/><field name="approved_by"/><field name="approved_at"/>
+                                <field name="company_id" groups="base.group_multi_company"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_pi_cost_list" model="ir.ui.view">
+        <field name="name">pi.cost.analysis.list</field>
+        <field name="model">pi.cost.analysis</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="basis_changed">
+                <field name="name"/><field name="product_tmpl_id"/><field name="partner_id"/>
+                <field name="landed_per_unit"/><field name="currency_id" column_invisible="1"/>
+                <field name="detail_level" optional="show"/><field name="valid_until_date" optional="show"/>
+                <field name="basis_changed" optional="hide"/>
+                <field name="state" widget="badge" decoration-success="state == 'approved'" decoration-warning="state == 'in_review'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_pi_cost_search" model="ir.ui.view">
+        <field name="name">pi.cost.analysis.search</field>
+        <field name="model">pi.cost.analysis</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/><field name="product_tmpl_id"/><field name="partner_id"/>
+                <filter name="draft" string="Draf" domain="[('state', '=', 'draft')]"/>
+                <filter name="review" string="Menunggu Finance" domain="[('state', '=', 'in_review')]"/>
+                <filter name="approved" string="Disetujui" domain="[('state', '=', 'approved')]"/>
+                <filter name="changed" string="Dasar berubah" domain="[('basis_changed', '=', True)]"/>
+                <group><filter name="by_product" string="Produk" context="{'group_by': 'product_tmpl_id'}"/><filter name="by_state" string="Status" context="{'group_by': 'state'}"/></group>
+            </search>
+        </field>
+    </record>
+    <record id="action_pi_cost" model="ir.actions.act_window">
+        <field name="name">Analisis Biaya</field>
+        <field name="res_model">pi.cost.analysis</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

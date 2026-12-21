@@ -1,0 +1,341 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Panduan pengguna (standar: docs/STANDAR_PANDUAN_PENGGUNA.md) -->
+    <record id="clickerp_pi_core.guide_pi_verification_pending" model="clickerp.guide.rule">
+        <field name="domain">[('result', '=', 'pending'), ('kind', '=', 'technical')]</field>
+    </record>
+    <record id="guide_pi_supplier_draft" model="clickerp.guide.rule">
+        <field name="code">guide_pi_supplier_draft</field>
+        <field name="model_id" search="[('model', '=', 'pi.supplier.profile')]"/>
+        <field name="scope">record</field>
+        <field name="level">action</field>
+        <field name="domain">[('state', '=', 'draft')]</field>
+        <field name="title">Pemasok belum ditinjau — kutipannya baru peringatan, belum layak jadi dasar penawaran</field>
+        <field name="body">Profil menyimpan peran, merek yang resmi dilayani, dan risiko. Persetujuan pemasok dimulai dari tinjauan.</field>
+        <field name="steps">Isi peran dan merek yang dilayani.
+Klik “Mulai Tinjauan”.</field>
+        <field name="highlight_buttons">action_start_review</field>
+        <field name="highlight_fields">role_ids,manufacturer_ids</field>
+        <field name="field_hints">manufacturer_ids|Merek yang resmi boleh dijual pemasok ini.</field>
+    </record>
+    <record id="guide_pi_supplier_review_verify" model="clickerp.guide.rule">
+        <field name="code">guide_pi_supplier_review_verify</field>
+        <field name="model_id" search="[('model', '=', 'pi.supplier.profile')]"/>
+        <field name="scope">record</field>
+        <field name="level">action</field>
+        <field name="domain">[('state', '=', 'under_review'), ('latest_verification_result', 'not in', ('passed', 'passed_with_conditions'))]</field>
+        <field name="title">Tinjauan berjalan — selesaikan daftar periksa verifikasi pemasok</field>
+        <field name="body">Pemasok baru dapat diajukan untuk persetujuan setelah verifikasinya lulus.</field>
+        <field name="steps">Klik “Buka Verifikasi”.
+Periksa tiap butir (legalitas, otorisasi merek, referensi) dan isi buktinya.
+Klik “Nyatakan Lulus”.</field>
+        <field name="highlight_buttons">action_open_verification</field>
+    </record>
+    <record id="guide_pi_supplier_review_submit" model="clickerp.guide.rule">
+        <field name="code">guide_pi_supplier_review_submit</field>
+        <field name="model_id" search="[('model', '=', 'pi.supplier.profile')]"/>
+        <field name="scope">record</field>
+        <field name="level">action</field>
+        <field name="domain">[('state', '=', 'under_review'), ('latest_verification_result', 'in', ('passed', 'passed_with_conditions'))]</field>
+        <field name="title">Verifikasi lulus — ajukan persetujuan Manajer Purchasing</field>
+        <field name="body">Setelah disetujui, kutipan pemasok ini layak menjadi dasar penawaran.</field>
+        <field name="steps">Klik “Ajukan Persetujuan”.</field>
+        <field name="highlight_buttons">action_submit_approval</field>
+    </record>
+    <record id="guide_pi_supplier_approved" model="clickerp.guide.rule">
+        <field name="code">guide_pi_supplier_approved</field>
+        <field name="model_id" search="[('model', '=', 'pi.supplier.profile')]"/>
+        <field name="scope">record</field>
+        <field name="level">success</field>
+        <field name="domain">[('state', '=', 'approved')]</field>
+        <field name="title">Pemasok disetujui</field>
+        <field name="body">Kutipannya layak jadi dasar penawaran. Kinerja dihitung dari penerimaan barang.</field>
+        <field name="steps">Ada masalah serius? Isi “Alasan Status Terakhir” di tab Risiko lalu klik “Tangguhkan”.</field>
+        <field name="highlight_buttons">action_suspend</field>
+    </record>
+    <record id="guide_pi_supplier_blocked" model="clickerp.guide.rule">
+        <field name="code">guide_pi_supplier_blocked</field>
+        <field name="model_id" search="[('model', '=', 'pi.supplier.profile')]"/>
+        <field name="scope">record</field>
+        <field name="level">warning</field>
+        <field name="domain">[('state', 'in', ('suspended', 'rejected'))]</field>
+        <field name="title">Pemasok ditangguhkan atau ditolak</field>
+        <field name="body">Kutipan baru dari pemasok ini sebaiknya tidak dipakai sebagai dasar penawaran.</field>
+        <field name="steps">Klik “Mulai Tinjauan” bila ingin menilai ulang.</field>
+        <field name="highlight_buttons">action_start_review</field>
+    </record>
+    <record id="guide_pi_supplier_screen" model="clickerp.guide.rule">
+        <field name="code">guide_pi_supplier_screen</field>
+        <field name="model_id" search="[('model', '=', 'pi.supplier.profile')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada profil pemasok</field>
+        <field name="body">Profil melengkapi kontak pemasok dengan peran, merek yang dilayani, risiko, dan persetujuan.</field>
+        <field name="steps">Klik “Baru” dan pilih kontak pemasok.</field>
+    </record>
+    <record id="guide_pi_quotation_received" model="clickerp.guide.rule">
+        <field name="code">guide_pi_quotation_received</field>
+        <field name="model_id" search="[('model', '=', 'pi.supplier.quotation')]"/>
+        <field name="scope">record</field>
+        <field name="level">action</field>
+        <field name="domain">[('state', '=', 'received')]</field>
+        <field name="title">Kutipan baru — isi baris harga, lalu verifikasi</field>
+        <field name="body">Harga baru menjadi harga beli yang sah setelah diverifikasi.</field>
+        <field name="steps">Isi baris produk, harga, dan lead time (atau “Ekstrak dengan AI” lalu periksa tiap baris).
+Pastikan “Berlaku Sampai” sesuai dokumen pemasok.
+Klik “Verifikasi”.</field>
+        <field name="highlight_buttons">action_verify</field>
+        <field name="highlight_fields">valid_until_date</field>
+        <field name="field_hints">valid_until_date|Sampai tanggal ini (23:59) harga masih dipegang pemasok.</field>
+    </record>
+    <record id="guide_pi_quotation_valid" model="clickerp.guide.rule">
+        <field name="code">guide_pi_quotation_valid</field>
+        <field name="model_id" search="[('model', '=', 'pi.supplier.quotation')]"/>
+        <field name="scope">record</field>
+        <field name="level">success</field>
+        <field name="domain">[('state', 'in', ('verified', 'valid'))]</field>
+        <field name="title">Kutipan berlaku — harga beli sudah tercatat di Odoo</field>
+        <field name="body">Harga dipakai pembelian selama masa berlakunya. Isi kutipan terkunci.</field>
+        <field name="steps">Hitung biaya mendarat lewat “Analisis Biaya”.
+Harga berubah? Klik “Buat Revisi”.</field>
+        <field name="highlight_buttons">action_open_cost_analyses</field>
+    </record>
+    <record id="guide_pi_quotation_expiring" model="clickerp.guide.rule">
+        <field name="code">guide_pi_quotation_expiring</field>
+        <field name="model_id" search="[('model', '=', 'pi.supplier.quotation')]"/>
+        <field name="scope">record</field>
+        <field name="level">warning</field>
+        <field name="domain">[('state', '=', 'expiring')]</field>
+        <field name="title">Kutipan segera berakhir</field>
+        <field name="body">Setelah berakhir harga beli tidak dapat dipegang dan versi penawaran terkait perlu revalidasi.</field>
+        <field name="steps">Minta kutipan terbaru ke pemasok.
+Klik “Buat Revisi”, isi harga baru, lalu verifikasi.</field>
+        <field name="highlight_buttons">action_revise</field>
+    </record>
+    <record id="guide_pi_quotation_expired" model="clickerp.guide.rule">
+        <field name="code">guide_pi_quotation_expired</field>
+        <field name="model_id" search="[('model', '=', 'pi.supplier.quotation')]"/>
+        <field name="scope">record</field>
+        <field name="level">warning</field>
+        <field name="domain">[('state', '=', 'expired')]</field>
+        <field name="title">Kutipan sudah berakhir</field>
+        <field name="body">Harga beli tidak berlaku lagi.</field>
+        <field name="steps">Minta kutipan baru: klik “Buat Revisi”.</field>
+        <field name="highlight_buttons">action_revise</field>
+    </record>
+    <record id="guide_pi_quotation_closed" model="clickerp.guide.rule">
+        <field name="code">guide_pi_quotation_closed</field>
+        <field name="model_id" search="[('model', '=', 'pi.supplier.quotation')]"/>
+        <field name="scope">record</field>
+        <field name="level">info</field>
+        <field name="domain">[('state', 'in', ('withdrawn', 'superseded'))]</field>
+        <field name="title">Kutipan ditarik atau digantikan</field>
+        <field name="body">Disimpan sebagai riwayat harga.</field>
+        <field name="steps">Lihat kutipan terbaru di kolom “Digantikan Oleh”.</field>
+    </record>
+    <record id="guide_pi_quotation_screen" model="clickerp.guide.rule">
+        <field name="code">guide_pi_quotation_screen</field>
+        <field name="model_id" search="[('model', '=', 'pi.supplier.quotation')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada kutipan pemasok</field>
+        <field name="body">Kutipan mencatat harga, MOQ, lead time, dan masa berlaku dari pemasok.</field>
+        <field name="steps">Klik “Baru”, pilih pemasok, isi masa berlaku dan baris harga.</field>
+    </record>
+    <record id="guide_pi_quotation_line_screen" model="clickerp.guide.rule">
+        <field name="code">guide_pi_quotation_line_screen</field>
+        <field name="model_id" search="[('model', '=', 'pi.supplier.quotation.line')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada harga beli dari kutipan</field>
+        <field name="body">Daftar ini muncul dari baris kutipan pemasok.</field>
+        <field name="steps">Buka “Kutipan Pemasok”, buat kutipan, dan tambahkan baris harga.</field>
+    </record>
+    <record id="guide_pi_cost_draft" model="clickerp.guide.rule">
+        <field name="code">guide_pi_cost_draft</field>
+        <field name="model_id" search="[('model', '=', 'pi.cost.analysis')]"/>
+        <field name="scope">record</field>
+        <field name="level">action</field>
+        <field name="domain">[('state', '=', 'draft')]</field>
+        <field name="title">Analisis biaya masih draf — lengkapi komponen lalu ajukan ke Finance</field>
+        <field name="body">Biaya mendarat dihitung dari harga kutipan × kurs ditambah komponen. Tarif pajak yang belum pasti tetap berlabel asumsi.</field>
+        <field name="steps">Pilih sumber kurs (tabel Odoo atau manual).
+Tambah komponen: freight, bea, PPN impor, PPh 22, biaya lokal.
+Klik “Ajukan ke Finance”.</field>
+        <field name="highlight_buttons">action_submit</field>
+        <field name="highlight_fields">quotation_line_id,qty</field>
+        <field name="field_hints">fx_mode|Kurs manual wajib diberi alasan.</field>
+    </record>
+    <record id="guide_pi_cost_review_me" model="clickerp.guide.rule">
+        <field name="code">guide_pi_cost_review_me</field>
+        <field name="model_id" search="[('model', '=', 'pi.cost.analysis')]"/>
+        <field name="scope">record</field>
+        <field name="level">action</field>
+        <field name="domain">[('state', '=', 'in_review'), ('approval_request_id.approver_ids.user_id', '=', uid)]</field>
+        <field name="title">Menunggu keputusan Anda — biaya belum berlaku sebelum disetujui</field>
+        <field name="body">Anda salah satu penyetuju Finance untuk analisis ini.</field>
+        <field name="steps">Periksa kurs, tarif, dan komponen berlabel asumsi.
+Klik “Buka Persetujuan”, lalu “Setujui” atau “Tolak”.</field>
+        <field name="highlight_buttons">action_open_approval</field>
+    </record>
+    <record id="guide_pi_cost_review_other" model="clickerp.guide.rule">
+        <field name="code">guide_pi_cost_review_other</field>
+        <field name="model_id" search="[('model', '=', 'pi.cost.analysis')]"/>
+        <field name="scope">record</field>
+        <field name="level">info</field>
+        <field name="domain">[('state', '=', 'in_review'), ('approval_request_id.approver_ids.user_id', '!=', uid)]</field>
+        <field name="title">Menunggu persetujuan Finance</field>
+        <field name="body">Analisis terkunci selama ditinjau.</field>
+        <field name="steps">Terlalu lama? Ingatkan Finance.</field>
+        <field name="highlight_buttons">action_open_approval</field>
+    </record>
+    <record id="guide_pi_cost_approved" model="clickerp.guide.rule">
+        <field name="code">guide_pi_cost_approved</field>
+        <field name="model_id" search="[('model', '=', 'pi.cost.analysis')]"/>
+        <field name="scope">record</field>
+        <field name="level">success</field>
+        <field name="domain">[('state', '=', 'approved'), ('basis_changed', '=', False)]</field>
+        <field name="title">Biaya disetujui</field>
+        <field name="body">Biaya ini dapat menjadi dasar versi penawaran.</field>
+        <field name="steps">Klik “Pakai di Versi Penawaran”, isi harga jual.</field>
+        <field name="highlight_buttons">action_create_version</field>
+    </record>
+    <record id="guide_pi_cost_changed" model="clickerp.guide.rule">
+        <field name="code">guide_pi_cost_changed</field>
+        <field name="model_id" search="[('model', '=', 'pi.cost.analysis')]"/>
+        <field name="scope">record</field>
+        <field name="level">warning</field>
+        <field name="domain">[('state', '=', 'approved'), ('basis_changed', '=', True)]</field>
+        <field name="title">Dasar biaya berubah — analisis ini tidak boleh dipakai ulang</field>
+        <field name="body">Harga kutipan, penarikan kutipan, atau kurs berubah.</field>
+        <field name="steps">Klik “Buat Analisis Baru”.
+Ajukan dan setujui, lalu perbarui versi penawaran.</field>
+        <field name="highlight_buttons">action_new_analysis</field>
+    </record>
+    <record id="guide_pi_cost_superseded" model="clickerp.guide.rule">
+        <field name="code">guide_pi_cost_superseded</field>
+        <field name="model_id" search="[('model', '=', 'pi.cost.analysis')]"/>
+        <field name="scope">record</field>
+        <field name="level">info</field>
+        <field name="domain">[('state', '=', 'superseded')]</field>
+        <field name="title">Analisis digantikan</field>
+        <field name="body">Disimpan sebagai riwayat biaya.</field>
+        <field name="steps">Lihat analisis terbaru pada kutipan yang sama.</field>
+    </record>
+    <record id="guide_pi_cost_screen" model="clickerp.guide.rule">
+        <field name="code">guide_pi_cost_screen</field>
+        <field name="model_id" search="[('model', '=', 'pi.cost.analysis')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada analisis biaya</field>
+        <field name="body">Analisis biaya menghitung biaya mendarat dari baris kutipan pemasok.</field>
+        <field name="steps">Buka kutipan terverifikasi lalu klik “Analisis Biaya”, atau klik “Baru”.</field>
+    </record>
+    <record id="guide_pi_discovery_new" model="clickerp.guide.rule">
+        <field name="code">guide_pi_discovery_new</field>
+        <field name="model_id" search="[('model', '=', 'pi.discovery.request')]"/>
+        <field name="scope">record</field>
+        <field name="level">action</field>
+        <field name="domain">[('state', '=', 'new')]</field>
+        <field name="title">Permintaan baru dari Inquiry — mulai mencari</field>
+        <field name="body">Beberapa inquiry serupa digabung ke satu permintaan.</field>
+        <field name="steps">Klik “Mulai Cari”.</field>
+        <field name="highlight_buttons">action_start_search</field>
+    </record>
+    <record id="guide_pi_discovery_searching" model="clickerp.guide.rule">
+        <field name="code">guide_pi_discovery_searching</field>
+        <field name="model_id" search="[('model', '=', 'pi.discovery.request')]"/>
+        <field name="scope">record</field>
+        <field name="level">action</field>
+        <field name="domain">[('state', '=', 'searching')]</field>
+        <field name="title">Mencari — catat kandidat produk dan kutipannya</field>
+        <field name="body">Setiap kandidat dibuat sebagai produk Kandidat (belum dapat dijual).</field>
+        <field name="steps">Di tab “Kandidat &amp; Perbandingan” tambahkan produk kandidat, kutipan, dan analisis biayanya.
+Klik “Kandidat Ditemukan”.</field>
+        <field name="highlight_buttons">action_candidates_found</field>
+    </record>
+    <record id="guide_pi_discovery_found" model="clickerp.guide.rule">
+        <field name="code">guide_pi_discovery_found</field>
+        <field name="model_id" search="[('model', '=', 'pi.discovery.request')]"/>
+        <field name="scope">record</field>
+        <field name="level">action</field>
+        <field name="domain">[('state', '=', 'candidates_found')]</field>
+        <field name="title">Kandidat ditemukan — bandingkan lalu verifikasi teknis</field>
+        <field name="body">Sel hijau menandai yang termurah, tercepat, dan garansi terlama.</field>
+        <field name="steps">Bandingkan harga, lead time, garansi, dan kecocokan spesifikasi.
+Klik “Mulai Verifikasi Teknis”.</field>
+        <field name="highlight_buttons">action_start_verification</field>
+    </record>
+    <record id="guide_pi_discovery_verifying" model="clickerp.guide.rule">
+        <field name="code">guide_pi_discovery_verifying</field>
+        <field name="model_id" search="[('model', '=', 'pi.discovery.request')]"/>
+        <field name="scope">record</field>
+        <field name="level">action</field>
+        <field name="domain">[('state', '=', 'verifying')]</field>
+        <field name="title">Verifikasi berjalan — pilih kandidat dan selesaikan</field>
+        <field name="body">Kandidat yang gagal verifikasi teknis ditolak otomatis.</field>
+        <field name="steps">Klik “Pilih” pada kandidat terbaik dan isi “Hasil”.
+Klik “Selesaikan”.</field>
+        <field name="highlight_buttons">action_resolve</field>
+        <field name="highlight_fields">resolution</field>
+    </record>
+    <record id="guide_pi_discovery_done" model="clickerp.guide.rule">
+        <field name="code">guide_pi_discovery_done</field>
+        <field name="model_id" search="[('model', '=', 'pi.discovery.request')]"/>
+        <field name="scope">record</field>
+        <field name="level">success</field>
+        <field name="domain">[('state', '=', 'resolved')]</field>
+        <field name="title">Discovery selesai</field>
+        <field name="body">Inquiry asal sudah diberi tahu dan dicocokkan ulang.</field>
+        <field name="steps">Lanjutkan di Inquiry.</field>
+    </record>
+    <record id="guide_pi_discovery_closed" model="clickerp.guide.rule">
+        <field name="code">guide_pi_discovery_closed</field>
+        <field name="model_id" search="[('model', '=', 'pi.discovery.request')]"/>
+        <field name="scope">record</field>
+        <field name="level">info</field>
+        <field name="domain">[('state', 'in', ('cannot_fulfill', 'cancelled'))]</field>
+        <field name="title">Discovery ditutup tanpa hasil</field>
+        <field name="body">Alasan tercatat di “Catatan Hasil”.</field>
+        <field name="steps">Tidak ada tindakan yang diperlukan.</field>
+    </record>
+    <record id="guide_pi_discovery_screen" model="clickerp.guide.rule">
+        <field name="code">guide_pi_discovery_screen</field>
+        <field name="model_id" search="[('model', '=', 'pi.discovery.request')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada permintaan discovery</field>
+        <field name="body">Permintaan muncul saat Sales meminta Discovery dari baris Inquiry yang belum ada produknya.</field>
+        <field name="steps">Tunggu permintaan dari Inquiry, atau klik “Baru” untuk mencari produk atas inisiatif Purchasing.</field>
+    </record>
+    <record id="guide_pi_verification_pending_other" model="clickerp.guide.rule">
+        <field name="code">guide_pi_verification_pending_other</field>
+        <field name="model_id" search="[('model', '=', 'pi.verification')]"/>
+        <field name="scope">record</field>
+        <field name="level">action</field>
+        <field name="domain">[('result', '=', 'pending'), ('kind', '!=', 'technical')]</field>
+        <field name="title">Menunggu keputusan penilai — isi butir pemeriksaan</field>
+        <field name="body">Verifikasi pemasok diputuskan Purchasing; evaluasi komersial diputuskan Finance.</field>
+        <field name="steps">Isi hasil dan bukti tiap butir.
+Klik “Nyatakan Lulus”, “Lulus Bersyarat” (dengan catatan), atau “Nyatakan Gagal”.</field>
+        <field name="highlight_fields">notes</field>
+    </record>
+    <record id="guide_pi_vtemplate_screen" model="clickerp.guide.rule">
+        <field name="code">guide_pi_vtemplate_screen</field>
+        <field name="model_id" search="[('model', '=', 'pi.verification.template')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada daftar periksa verifikasi</field>
+        <field name="body">Daftar periksa menjadi butir otomatis pada verifikasi pemasok dan evaluasi komersial.</field>
+        <field name="steps">Klik “Baru”, pilih jenis, dan tambahkan butir.</field>
+    </record>
+    <record id="guide_pi_supplier_role_screen" model="clickerp.guide.rule">
+        <field name="code">guide_pi_supplier_role_screen</field>
+        <field name="model_id" search="[('model', '=', 'pi.supplier.role')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada peran pemasok</field>
+        <field name="body">Peran: pemasok, distributor, agen, penjual resmi.</field>
+        <field name="steps">Klik “Baru”.</field>
+    </record>
+</odoo>

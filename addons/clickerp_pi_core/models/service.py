@@ -198,7 +198,7 @@ class CommercialService(models.AbstractModel):
                     'revoked': f'{label} dicabut.', 'scheduled': f'{label} belum mulai berlaku.'}.get(state, f'{label} tidak berlaku.')
 
         if not self.env['pi.verification'].sudo().search([
-                ('product_tmpl_id', '=', template.id), ('result', '!=', 'pending')],
+                ('product_tmpl_id', '=', template.id), ('kind', '=', 'technical'), ('result', '!=', 'pending')],
                 order='verified_at desc, id desc', limit=1).filtered(lambda v: v._is_valid_at(now)):
             add('R03', 'Verifikasi teknis belum lulus atau sudah kedaluwarsa.')
         request = version.approval_request_id

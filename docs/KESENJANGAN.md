@@ -302,3 +302,10 @@ Rincian, daftar uji manual, dan penyimpangan dari blueprint: `docs/product-intel
 - **Selesai & teruji di server:** siklus produk, versi penawaran terkunci, delapan jenis masa berlaku, kelayakan R01–R15, penegakan bertahap pada baris penjualan (bawaan `observe`), outbox peristiwa, peran, inquiry pelanggan/internal, pencocokan lokal, Penawaran Cepat.
 - **Belum dibangun:** snapshot & dampak penawaran, kait kirim/konfirmasi/faktur/pricelist, sinkron pricelist/`supplierinfo`, pengecualian (override), matriks persetujuan, sourcing, dossier/Product 360°, kreatif, konten, analitik, konektor WhatsApp/CMS.
 - **Belum diverifikasi:** konkurensi dua koneksi, kinerja evaluasi massal, mode `enforce` pada operasi nyata (tidak diaktifkan).
+
+## Status pembangunan: Product Intelligence — Sourcing, verifikasi & biaya (`clickerp_pi_sourcing`)
+Rincian, daftar uji manual, dan penyimpangan dari blueprint: `docs/product-intelligence-sourcing.md`.
+- **Selesai & teruji di server:** profil pemasok + persetujuan, kutipan pemasok bermasa berlaku yang menulis/menutup `product.supplierinfo`, analisis biaya mendarat deterministik (kurs tabel Odoo/manual, freight, bea, PPN impor, PPh 22 — berlabel asumsi) dengan persetujuan Finance dan pemisahan Biaya↔Harga, jembatan ke versi penawaran, perubahan dasar biaya memicu revalidasi, Discovery dari Inquiry dengan perbandingan kandidat, verifikasi pemasok/komersial, ekstraksi kutipan oleh AI sebagai draf, peringatan PO bagi kutipan kedaluwarsa.
+- **Belum dibangun:** snapshot & dampak penawaran pelanggan (`pi.quote.*`), sinkron pricelist, matriks persetujuan berjenjang, hubungan ke `clickerp_l10n_id_tax`, responsivitas pemasok, ekstraksi dari lampiran/PDF.
+- **Belum diverifikasi:** konkurensi dua koneksi, kinerja data besar, ekstraksi AI dengan penyedia nyata, persetujuan lewat layar Persetujuan di peramban, peran selain Administrator di peramban.
+

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_pi_sourcing" name="Sourcing" parent="clickerp_pi_core.menu_pi_root" sequence="25" groups="clickerp_pi_core.group_pi_purchasing,clickerp_pi_core.group_pi_finance,clickerp_pi_core.group_pi_pricing_approver,clickerp_pi_core.group_pi_product_admin"/>
+    <menuitem id="menu_pi_discovery" parent="menu_pi_sourcing" action="action_pi_discovery" sequence="10" groups="clickerp_pi_core.group_pi_user"/>
+    <menuitem id="menu_pi_quotation" parent="menu_pi_sourcing" action="action_pi_quotation" sequence="20" groups="clickerp_pi_core.group_pi_cost"/>
+    <menuitem id="menu_pi_quotation_line" parent="menu_pi_sourcing" action="action_pi_quotation_line" sequence="25" groups="clickerp_pi_core.group_pi_cost"/>
+    <menuitem id="menu_pi_cost" parent="menu_pi_sourcing" action="action_pi_cost" sequence="30" groups="clickerp_pi_core.group_pi_cost"/>
+    <menuitem id="menu_pi_supplier" parent="menu_pi_sourcing" action="action_pi_supplier" sequence="40" groups="clickerp_pi_core.group_pi_cost"/>
+    <menuitem id="menu_pi_sourcing_settings" parent="menu_pi_sourcing" action="action_pi_sourcing_settings" sequence="90" groups="clickerp_pi_core.group_pi_governance_admin,clickerp_pi_core.group_pi_finance"/>
+    <menuitem id="menu_pi_supplier_role" parent="clickerp_pi_core.menu_pi_config" action="action_pi_supplier_role" sequence="40"/>
+    <menuitem id="menu_pi_vtemplate" parent="clickerp_pi_core.menu_pi_config" action="action_pi_vtemplate" sequence="45"/>
+</odoo>

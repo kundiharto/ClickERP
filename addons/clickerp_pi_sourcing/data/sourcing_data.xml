@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="param_require_approved_supplier" model="ir.config_parameter">
+            <field name="key">clickerp_pi_sourcing.require_approved_supplier</field>
+            <field name="value">0</field>
+        </record>
+        <record id="param_fx_drift_pct" model="ir.config_parameter">
+            <field name="key">clickerp_pi_sourcing.fx_drift_pct</field>
+            <field name="value">0</field>
+        </record>
+        <record id="param_sod_min_amount" model="ir.config_parameter">
+            <field name="key">clickerp_pi_sourcing.sod_min_amount</field>
+            <field name="value">0</field>
+        </record>
+        <record id="param_default_ppn_pct" model="ir.config_parameter">
+            <field name="key">clickerp_pi_sourcing.default_ppn_pct</field>
+            <field name="value">11</field>
+        </record>
+        <record id="param_default_pph22_pct" model="ir.config_parameter">
+            <field name="key">clickerp_pi_sourcing.default_pph22_pct</field>
+            <field name="value">2.5</field>
+        </record>
+
+        <record id="pi_category_supplier" model="clickerp.approval.category">
+            <field name="name">PI — Persetujuan Pemasok</field>
+            <field name="has_amount">no</field>
+            <field name="has_reference">optional</field>
+            <field name="approval_minimum">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        <record id="pi_category_cost" model="clickerp.approval.category">
+            <field name="name">PI — Persetujuan Biaya</field>
+            <field name="has_amount">optional</field>
+            <field name="has_reference">optional</field>
+            <field name="approval_minimum">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="supplier_role_supplier" model="pi.supplier.role"><field name="name">Pemasok</field><field name="code">supplier</field><field name="sequence">10</field></record>
+        <record id="supplier_role_distributor" model="pi.supplier.role"><field name="name">Distributor</field><field name="code">distributor</field><field name="sequence">20</field></record>
+        <record id="supplier_role_agent" model="pi.supplier.role"><field name="name">Agen</field><field name="code">agent</field><field name="sequence">30</field></record>
+        <record id="supplier_role_reseller" model="pi.supplier.role"><field name="name">Penjual Resmi Merek</field><field name="code">authorized_reseller</field><field name="sequence">40</field></record>
+
+        <record id="seq_quotation" model="ir.sequence">
+            <field name="name">Kutipan Pemasok</field><field name="code">pi.supplier.quotation</field>
+            <field name="prefix">KP/%(year)s/</field><field name="padding">4</field><field name="company_id" eval="False"/>
+        </record>
+        <record id="seq_cost_analysis" model="ir.sequence">
+            <field name="name">Analisis Biaya</field><field name="code">pi.cost.analysis</field>
+            <field name="prefix">AB/%(year)s/</field><field name="padding">4</field><field name="company_id" eval="False"/>
+        </record>
+        <record id="seq_discovery" model="ir.sequence">
+            <field name="name">Permintaan Discovery</field><field name="code">pi.discovery.request</field>
+            <field name="prefix">DSC-</field><field name="padding">4</field><field name="company_id" eval="False"/>
+        </record>
+
+        <record id="template_supplier" model="pi.verification.template">
+            <field name="name">Daftar periksa pemasok standar</field>
+            <field name="kind">supplier</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        <record id="template_supplier_1" model="pi.verification.template.item"><field name="template_id" ref="template_supplier"/><field name="sequence">10</field><field name="criterion">Legalitas usaha (NPWP, NIB/SIUP) sah dan sesuai kontak</field></record>
+        <record id="template_supplier_2" model="pi.verification.template.item"><field name="template_id" ref="template_supplier"/><field name="sequence">20</field><field name="criterion">Otorisasi merek/distributor dari pabrikan terbukti</field></record>
+        <record id="template_supplier_3" model="pi.verification.template.item"><field name="template_id" ref="template_supplier"/><field name="sequence">30</field><field name="criterion">Referensi pelanggan atau riwayat transaksi diperiksa</field></record>
+        <record id="template_supplier_4" model="pi.verification.template.item"><field name="template_id" ref="template_supplier"/><field name="sequence">40</field><field name="criterion">Rekening bank atas nama badan usaha yang sama</field></record>
+        <record id="template_supplier_5" model="pi.verification.template.item"><field name="template_id" ref="template_supplier"/><field name="sequence">50</field><field name="criterion">Risiko (ketergantungan, keterlambatan, sanksi) dinilai</field><field name="mandatory" eval="False"/></record>
+
+        <record id="template_commercial" model="pi.verification.template">
+            <field name="name">Evaluasi komersial standar</field>
+            <field name="kind">commercial</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        <record id="template_commercial_1" model="pi.verification.template.item"><field name="template_id" ref="template_commercial"/><field name="sequence">10</field><field name="criterion">Biaya mendarat dihitung dari kutipan terverifikasi</field></record>
+        <record id="template_commercial_2" model="pi.verification.template.item"><field name="template_id" ref="template_commercial"/><field name="sequence">20</field><field name="criterion">Margin target tercapai pada harga jual yang diusulkan</field></record>
+        <record id="template_commercial_3" model="pi.verification.template.item"><field name="template_id" ref="template_commercial"/><field name="sequence">30</field><field name="criterion">Risiko kurs dinilai (selisih kurs dan masa berlaku biaya)</field></record>
+        <record id="template_commercial_4" model="pi.verification.template.item"><field name="template_id" ref="template_commercial"/><field name="sequence">40</field><field name="criterion">Garansi dan ketentuan khusus pemasok dapat diteruskan ke pelanggan</field></record>
+    </data>
+
+    <record id="ir_cron_pi_quotation_sync" model="ir.cron">
+        <field name="name">PI: selaraskan status kutipan pemasok</field>
+        <field name="model_id" ref="model_pi_supplier_quotation"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_sync_states()</field>
+        <field name="interval_number">15</field>
+        <field name="interval_type">minutes</field>
+    </record>
+    <record id="ir_cron_pi_fx_drift" model="ir.cron">
+        <field name="name">PI: periksa selisih kurs analisis biaya</field>
+        <field name="model_id" ref="model_pi_cost_analysis"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_check_fx_drift()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+</odoo>

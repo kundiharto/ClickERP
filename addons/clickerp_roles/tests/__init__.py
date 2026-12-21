@@ -10,3 +10,4 @@ from . import test_tax_id
 from . import test_guide_standard
 from . import test_sales_quality
 from . import test_pi_e2e
+from . import test_pi_sourcing_e2e
