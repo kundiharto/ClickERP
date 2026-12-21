@@ -31,9 +31,11 @@ class StockPicking(models.Model):
             p.quality_pending_count = len(p.quality_check_ids.filtered(lambda c: c.quality_state == 'none' and c.required))
 
     def _create_quality_checks(self):
-        Mixin = self.env['clickerp.quality.mixin']
-        Point = self.env['clickerp.quality.point']
-        for picking in self:
+        # sudo: pembuatan pemeriksaan adalah efek samping otomatis dari konfirmasi transfer/pesanan; pengguna yang
+        # mengonfirmasi (mis. Staf Penjualan) belum tentu berhak membaca titik kontrol mutu.
+        Mixin = self.env['clickerp.quality.mixin'].sudo()
+        Point = self.env['clickerp.quality.point'].sudo()
+        for picking in self.sudo():
             if picking.state in ('done', 'cancel'):
                 continue
             existing = picking.quality_check_ids.mapped(lambda c: (c.point_id.id, c.product_id.id))
@@ -44,7 +46,7 @@ class StockPicking(models.Model):
                     if point._matches_product(product) and (point.id, product.id) not in existing:
                         vals.append(Mixin._quality_check_vals(point, product, picking_id=picking.id))
             if vals:
-                self.env['clickerp.quality.check'].create(vals)
+                self.env['clickerp.quality.check'].sudo().create(vals)
 
     def action_confirm(self):
         res = super().action_confirm()

@@ -174,11 +174,12 @@ class GuideService(models.AbstractModel):
 
 
 def _help_is_empty(help_html):
-    """Kosong, atau hanya teks bawaan Odoo ("Buat dokumen baru") yang tidak memberi petunjuk apa pun."""
+    """Kosong, atau hanya teks bawaan Odoo yang tidak memberi petunjuk apa pun. Teks bawaan dikenali dalam bahasa Indonesia
+    maupun Inggris, karena database baru belum tentu memuat terjemahan Indonesia."""
     if not help_html:
         return True
     from odoo.tools import html2plaintext
-    return html2plaintext(str(help_html)).strip().lower() in ('buat dokumen baru', 'create a new document')
+    return html2plaintext(str(help_html)).strip().lower() in ('buat dokumen baru', 'create a new document', 'create new document')
 
 
 class Base(models.AbstractModel):

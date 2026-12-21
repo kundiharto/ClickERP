@@ -105,15 +105,18 @@ class TestEmptyHelp(TransactionCase):
         text = str(self.env['clickerp.guide.rule'].get_empty_list_help(''))
         self.assertIn('Baru', text)
         self.assertNotIn('Buat dokumen baru', text)
+        self.assertNotIn('Create new document', text)
 
     def test_default_odoo_text_is_replaced_but_custom_text_is_kept(self):
         Rule = self.env['clickerp.guide.rule']
-        default = '<p class="o_view_nocontent_smiling_face">Buat dokumen baru</p>'
-        self.assertNotIn('Buat dokumen baru', str(Rule.get_empty_list_help(default)))
+        for default_text in ('Buat dokumen baru', 'Create new document'):     # teks bawaan Odoo, dengan/tanpa terjemahan Indonesia
+            default = '<p class="o_view_nocontent_smiling_face">%s</p>' % default_text
+            self.assertNotIn(default_text, str(Rule.get_empty_list_help(default)))
         self.assertIn('Teks khusus saya', str(Rule.get_empty_list_help('<p>Teks khusus saya</p>')))
 
     def test_core_models_untouched_without_screen_rule(self):
-        self.assertIn('Buat dokumen baru', str(self.env['res.users'].get_empty_list_help('')))   # teks bawaan Odoo tidak diganti
+        text = str(self.env['res.users'].get_empty_list_help(''))
+        self.assertTrue('Buat dokumen baru' in text or 'Create new document' in text)   # teks bawaan Odoo tidak diganti
 
     def test_screen_rule_feeds_empty_help_even_for_core_models(self):
         self.env['clickerp.guide.rule'].create({
@@ -126,7 +129,9 @@ class TestEmptyHelp(TransactionCase):
     def test_actions_report_it_through_read(self):
         action = self.env.ref('clickerp_guide.action_guide_rule')
         action.help = False
-        self.assertNotIn('Buat dokumen baru', str(action.read(['help', 'res_model'])[0]['help']))
+        help_text = str(action.read(['help', 'res_model'])[0]['help'])
+        self.assertNotIn('Buat dokumen baru', help_text)
+        self.assertNotIn('Create new document', help_text)
 
 
 @tagged('post_install', '-at_install', 'clickerp_guide')

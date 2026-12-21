@@ -145,8 +145,9 @@ class TestInsights(TransactionCase):
         def boom(env):
             raise RuntimeError('aturan rusak')
         first = insight_rules.RULES[0]
-        with patch.dict(first, {'fn': boom}):
+        with patch.dict(first, {'fn': boom}), self.assertLogs('odoo.addons.clickerp_insights.models.insight', 'ERROR') as logs:
             self.Insight._refresh_for(self.admin)
+        self.assertTrue(any(first['code'] in line for line in logs.output))     # galat dicatat, tetapi aturan lain tetap jalan
         self.assertIn('stale_quotations', self._codes())
 
     def test_feed_sorted_by_severity_and_counts(self):
