@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pi_quotation_extract_form" model="ir.ui.view">
+        <field name="name">pi.quotation.extract.form</field>
+        <field name="model">pi.quotation.extract</field>
+        <field name="arch" type="xml">
+            <form>
+                <div class="alert alert-warning" role="alert">AI hanya menyusun <strong>draf</strong>. Semua baris hasilnya bertanda kuning dan harus Anda cocokkan dengan dokumen pemasok sebelum kutipan dapat diverifikasi. Data pribadi disamarkan sebelum dikirim.</div>
+                <group><field name="quotation_id"/><field name="source_text" placeholder="Tempel isi kutipan di sini"/></group>
+                <footer>
+                    <button name="action_extract" type="object" string="Ekstrak Baris" class="btn-primary"/>
+                    <button special="cancel" string="Batal"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="view_pi_cost_to_version_form" model="ir.ui.view">
+        <field name="name">pi.cost.to.version.form</field>
+        <field name="model">pi.cost.to.version</field>
+        <field name="arch" type="xml">
+            <form>
+                <div class="alert alert-info" role="alert">Dibuat versi penawaran berstatus Draf. Biaya mendarat per unit, pemasok, dan masa berlaku kutipan/biaya ikut terbawa. Setelah itu Anda masih perlu menambahkan konfirmasi ketersediaan dan mengajukan persetujuan harga.</div>
+                <group>
+                    <field name="analysis_id"/>
+                    <field name="currency_id" groups="base.group_multi_currency"/>
+                    <field name="selling_price"/>
+                    <field name="valid_until_date"/>
+                    <field name="warranty_months"/>
+                </group>
+                <footer>
+                    <button name="action_create" type="object" string="Buat Versi Draf" class="btn-primary"/>
+                    <button special="cancel" string="Batal"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

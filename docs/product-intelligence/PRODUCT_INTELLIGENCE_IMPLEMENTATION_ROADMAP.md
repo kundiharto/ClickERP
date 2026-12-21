@@ -67,6 +67,7 @@ Fase 2, 3, dan 4 dapat berjalan **paralel** setelah Fase 1 selesai (tim berbeda)
 **Risiko:** akurasi pencocokan (mitigasi: hasil selalu usulan + alasan; manusia memilih); data produk lama tanpa merek/model (mitigasi: tugas pelengkapan).
 
 ### Fase 3 — Sourcing, verifikasi & biaya: `clickerp_pi_sourcing` (L)
+**Status (2026-12-22):** dibangun; rincian, penyimpangan, dan yang belum terverifikasi: [../product-intelligence-sourcing.md](../product-intelligence-sourcing.md).
 **Lingkup:** `pi.supplier.profile`, `pi.supplier.quotation(+line)` + sinkron `product.supplierinfo`, `pi.cost.analysis` (kurs, freight, bea, PPN impor, PPh 22 — tingkat detail sesuai DK-13), `pi.discovery.request`, perbandingan pemasok & spesifikasi, `pi.verification` (pemasok/teknis/komersial), persetujuan Supplier/Technical/Cost, kinerja pemasok (dari penerimaan/mutu/ketepatan), Bangku Kerja Sourcing (UI/UX §5), bantuan AI (ekstraksi kutipan dengan status "draf — periksa").
 **Acceptance:** satu produk banyak pemasok/kutipan berbeda validitas; kutipan `valid` ⇒ `supplierinfo` sesuai (dan sebaliknya saat habis); perubahan harga kutipan memicu `pi.cost.changed` dan dampak; verifikasi gagal ⇒ produk tidak dapat `approved`; SoD pada Cost vs Price; biaya mendarat dihitung deterministik dan teruji (kasus kurs berubah); pemasok baru terdeteksi duplikat; panduan & uji browser.
 **Risiko:** akurasi pajak impor (mitigasi: rincian bertahap, label "asumsi", validasi finance); sumber kurs (DK-12).

@@ -1,6 +1,8 @@
 from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
 
+from odoo.addons.clickerp_pi_core.models.events import on_event
+
 from .matching import THRESHOLD
 
 MATCH_STATUS = [('pending', 'Belum Diputuskan'), ('ready', 'Siap Ditawarkan'), ('incomplete', 'Data Belum Lengkap'),
@@ -181,7 +183,8 @@ class InquiryLine(models.Model):
         return True
 
     def _create_discovery_task(self):
-        """Sementara (modul sourcing belum ada): tugas di proyek Discovery. Idempoten per baris."""
+        """Tugas di proyek Discovery (idempoten per baris) dan peristiwa `pi.discovery.requested` yang diterima modul Sourcing
+        (bila terpasang) untuk membuat/menggabungkan Permintaan Discovery."""
         self.ensure_one()
         line = self.sudo()
         if line.discovery_task_id and not line.discovery_task_id.is_closed:
@@ -195,7 +198,35 @@ class InquiryLine(models.Model):
             'user_ids': [(5, 0, 0)],
             'pi_origin_model': self._name, 'pi_origin_id': line.id, 'pi_task_code': 'pi.discovery'})
         super(InquiryLine, line).write({'discovery_task_id': task.id})
+        event = self.env['clickerp.domain.event']._emit(
+            'pi.discovery.requested', line, {
+                'name': line.name, 'summary': '\n'.join(description), 'qty': line.qty,
+                'deadline': str(line.inquiry_id.deadline) if line.inquiry_id.deadline else False,
+                'priority': '1' if line.inquiry_id.priority != '0' else '0',
+                'origin_model': self._name, 'origin_id': line.id, 'task_id': task.id},
+            key=f'pi.discovery.requested:{line.id}:{task.id}')
+        event._process()
         return task
+
+    @on_event('pi.discovery.resolved')
+    def _handle_discovery_resolved(self, event, payload):
+        """Purchasing menutup Discovery: baris dicocokkan ulang (produk baru) atau ditandai tidak bisa dipenuhi."""
+        for origin in payload.get('origins') or []:
+            if origin.get('model') != 'pi.inquiry.line':
+                continue
+            line = self.sudo().browse(origin['id']).exists()
+            if not line:
+                continue
+            state = payload.get('state')
+            if state == 'resolved':
+                line._match()
+                note = self.env._('Discovery selesai: produk ditemukan. Baris dicocokkan ulang; periksa kecocokannya.')
+            elif state == 'cannot_fulfill':
+                line.write({'unfulfillable_reason': (payload.get('note') or self.env._('Purchasing tidak menemukan produk.'))[:200]})
+                note = self.env._('Discovery ditutup: tidak bisa dipenuhi (%s).', payload.get('note') or '-')
+            else:
+                note = self.env._('Discovery dibatalkan: %s', payload.get('note') or '-')
+            line.inquiry_id.message_post(body=self.env._('Baris "%(l)s": %(n)s', l=line.name, n=note))
 
     def action_request_revalidation(self):
         for line in self:

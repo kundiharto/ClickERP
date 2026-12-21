@@ -80,6 +80,6 @@ Temuan: (a) menutup dialog baris dengan tombol ✕ tidak menyegarkan form inquir
 | 11 | SoD | Hanya "pemohon ≠ penyetuju"; aturan ambang biaya≠harga menunggu matriks |
 
 ## 7. Belum dibangun (ditunda, sesuai lingkup)
-Sinkron pricelist/`supplierinfo` & cermin `list_price`; snapshot penawaran & analisis dampak; kait kirim/konfirmasi/faktur manual/pricelist/portal khusus; pemeriksa konsistensi harian; `pi.offer.exception` (override); matriks `clickerp.approval.rule`; sourcing & analisis biaya; dossier; kreatif; konten; konektor WhatsApp/CMS; uji konkurensi dua koneksi; uji kinerja 200 baris.
+Sinkron pricelist/`supplierinfo` & cermin `list_price`; snapshot penawaran & analisis dampak; kait kirim/konfirmasi/faktur manual/pricelist/portal khusus; pemeriksa konsistensi harian; `pi.offer.exception` (override); matriks `clickerp.approval.rule`; ~~sourcing & analisis biaya~~ (sudah dibangun: `docs/product-intelligence-sourcing.md`); dossier; kreatif; konten; konektor WhatsApp/CMS; uji konkurensi dua koneksi; uji kinerja 200 baris.
 
 > Catatan penting: selama mode `enforce` belum diaktifkan, sistem **tidak menghalangi** penawaran yang melanggar — hanya mencatat. Kait saat ini juga hanya pada baris penjualan: penawaran yang berubah kedaluwarsa setelah baris dibuat belum diperiksa ulang saat kirim/konfirmasi.

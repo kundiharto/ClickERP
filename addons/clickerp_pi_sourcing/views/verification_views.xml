@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pi_verification_form_sourcing" model="ir.ui.view">
+        <field name="name">pi.verification.form.sourcing</field>
+        <field name="model">pi.verification</field>
+        <field name="inherit_id" ref="clickerp_pi_core.view_pi_verification_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_pass']" position="attributes">
+                <attribute name="groups">clickerp_pi_core.group_pi_technical,clickerp_pi_core.group_pi_purchasing,clickerp_pi_core.group_pi_finance</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_pass_conditional']" position="attributes">
+                <attribute name="groups">clickerp_pi_core.group_pi_technical,clickerp_pi_core.group_pi_purchasing,clickerp_pi_core.group_pi_finance</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_fail']" position="attributes">
+                <attribute name="groups">clickerp_pi_core.group_pi_technical,clickerp_pi_core.group_pi_purchasing,clickerp_pi_core.group_pi_finance</attribute>
+                <attribute name="confirm">Hasil Gagal tidak dapat diubah dan menghalangi kemajuan (produk tidak dapat disetujui / pemasok ditolak). Lanjutkan?</attribute>
+            </xpath>
+            <xpath expr="//field[@name='product_tmpl_id']" position="attributes">
+                <attribute name="invisible">kind == 'supplier'</attribute>
+                <attribute name="required">kind in ('technical', 'commercial')</attribute>
+            </xpath>
+            <xpath expr="//field[@name='product_tmpl_id']" position="after">
+                <field name="supplier_profile_id" readonly="id" invisible="kind != 'supplier'" required="kind == 'supplier'"/>
+            </xpath>
+            <xpath expr="//field[@name='valid_until_date']" position="before">
+                <field name="kind"/>
+                <field name="quotation_id" invisible="kind != 'commercial'" readonly="result != 'pending'"/>
+                <field name="template_id" invisible="kind == 'technical'" readonly="1"/>
+            </xpath>
+            <xpath expr="//field[@name='notes']" position="before">
+                <field name="item_ids" invisible="kind == 'technical'" readonly="result != 'pending'">
+                    <list editable="bottom" decoration-danger="result == 'failed'" decoration-success="result == 'passed'">
+                        <field name="sequence" widget="handle"/>
+                        <field name="criterion"/>
+                        <field name="mandatory"/>
+                        <field name="result"/>
+                        <field name="evidence"/>
+                        <field name="document_id" optional="hide"/>
+                    </list>
+                </field>
+                <field name="item_summary" invisible="not item_summary"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_pi_verification_list_sourcing" model="ir.ui.view">
+        <field name="name">pi.verification.list.sourcing</field>
+        <field name="model">pi.verification</field>
+        <field name="inherit_id" ref="clickerp_pi_core.view_pi_verification_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='product_tmpl_id']" position="before"><field name="kind" optional="show"/></xpath>
+            <xpath expr="//field[@name='product_tmpl_id']" position="after"><field name="partner_id" optional="show"/></xpath>
+        </field>
+    </record>
+    <record id="clickerp_pi_core.action_pi_verification" model="ir.actions.act_window">
+        <field name="name">Verifikasi</field>
+        <field name="domain">[]</field>
+        <field name="context">{'search_default_group_kind': 1}</field>
+    </record>
+    <record id="view_pi_verification_search" model="ir.ui.view">
+        <field name="name">pi.verification.search</field>
+        <field name="model">pi.verification</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="product_tmpl_id"/><field name="partner_id"/>
+                <filter name="pending" string="Menunggu keputusan" domain="[('result', '=', 'pending')]"/>
+                <filter name="technical" string="Teknis" domain="[('kind', '=', 'technical')]"/>
+                <filter name="supplier" string="Pemasok" domain="[('kind', '=', 'supplier')]"/>
+                <filter name="commercial" string="Komersial" domain="[('kind', '=', 'commercial')]"/>
+                <group><filter name="group_kind" string="Jenis" context="{'group_by': 'kind'}"/></group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_pi_vtemplate_form" model="ir.ui.view">
+        <field name="name">pi.verification.template.form</field>
+        <field name="model">pi.verification.template</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" placeholder="Nama daftar periksa"/></h1></div>
+                    <group><field name="kind"/><field name="sequence"/><field name="company_id" groups="base.group_multi_company"/><field name="active"/></group>
+                    <field name="item_ids"><list editable="bottom"><field name="sequence" widget="handle"/><field name="criterion"/><field name="mandatory"/></list></field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_pi_vtemplate_list" model="ir.ui.view">
+        <field name="name">pi.verification.template.list</field>
+        <field name="model">pi.verification.template</field>
+        <field name="arch" type="xml">
+            <list><field name="name"/><field name="kind"/><field name="sequence"/></list></field>
+    </record>
+    <record id="action_pi_vtemplate" model="ir.actions.act_window">
+        <field name="name">Daftar Periksa Verifikasi</field>
+        <field name="res_model">pi.verification.template</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_product_pi_sourcing" model="ir.ui.view">
+        <field name="name">product.template.form.pi.sourcing</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="clickerp_pi_core.view_pi_product_template_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_pi_check_eligibility']" position="before">
+                <button name="action_pi_request_commercial_evaluation" type="object" string="Evaluasi Komersial" invisible="not id" groups="clickerp_pi_core.group_pi_purchasing,clickerp_pi_core.group_pi_finance"/>
+            </xpath>
+            <xpath expr="//button[@name='action_pi_open_offers']" position="after">
+                <button name="action_pi_open_quotations" type="object" class="oe_stat_button" icon="fa-file-text-o" invisible="not id" groups="clickerp_pi_core.group_pi_cost">
+                    <field name="pi_quotation_count" widget="statinfo" string="Kutipan Pemasok"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

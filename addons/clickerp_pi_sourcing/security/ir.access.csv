@@ -1,0 +1,58 @@
+id,name,model_id,group_id/id,operation,domain
+access_pi_supplier_role_user,pi.supplier.role.user,pi.supplier.role,clickerp_pi_core.group_pi_user,r,
+access_pi_supplier_role_purchasing,pi.supplier.role.purchasing,pi.supplier.role,clickerp_pi_core.group_pi_purchasing,cru,
+access_pi_supplier_role_governance_admin,pi.supplier.role.governance_admin,pi.supplier.role,clickerp_pi_core.group_pi_governance_admin,crud,
+access_pi_supplier_role_product_admin,pi.supplier.role.product_admin,pi.supplier.role,clickerp_pi_core.group_pi_product_admin,crud,
+access_pi_supplier_profile_cost,pi.supplier.profile.cost,pi.supplier.profile,clickerp_pi_core.group_pi_cost,r,
+access_pi_supplier_profile_purchasing,pi.supplier.profile.purchasing,pi.supplier.profile,clickerp_pi_core.group_pi_purchasing,cru,
+access_pi_supplier_profile_product_admin,pi.supplier.profile.product_admin,pi.supplier.profile,clickerp_pi_core.group_pi_product_admin,crud,
+access_pi_supplier_profile_company,pi.supplier.profile.company,pi.supplier.profile,,crud,"[('company_id', 'in', company_ids)]"
+access_pi_supplier_quotation_cost,pi.supplier.quotation.cost,pi.supplier.quotation,clickerp_pi_core.group_pi_cost,r,
+access_pi_supplier_quotation_purchasing,pi.supplier.quotation.purchasing,pi.supplier.quotation,clickerp_pi_core.group_pi_purchasing,crud,
+access_pi_supplier_quotation_product_admin,pi.supplier.quotation.product_admin,pi.supplier.quotation,clickerp_pi_core.group_pi_product_admin,crud,
+access_pi_supplier_quotation_company,pi.supplier.quotation.company,pi.supplier.quotation,,crud,"[('company_id', 'in', company_ids)]"
+access_pi_supplier_quotation_line_cost,pi.supplier.quotation.line.cost,pi.supplier.quotation.line,clickerp_pi_core.group_pi_cost,r,
+access_pi_supplier_quotation_line_purchasing,pi.supplier.quotation.line.purchasing,pi.supplier.quotation.line,clickerp_pi_core.group_pi_purchasing,crud,
+access_pi_supplier_quotation_line_product_admin,pi.supplier.quotation.line.product_admin,pi.supplier.quotation.line,clickerp_pi_core.group_pi_product_admin,crud,
+access_pi_supplier_quotation_line_company,pi.supplier.quotation.line.company,pi.supplier.quotation.line,,crud,"[('company_id', 'in', company_ids)]"
+access_pi_cost_analysis_cost,pi.cost.analysis.cost,pi.cost.analysis,clickerp_pi_core.group_pi_cost,r,
+access_pi_cost_analysis_purchasing,pi.cost.analysis.purchasing,pi.cost.analysis,clickerp_pi_core.group_pi_purchasing,crud,
+access_pi_cost_analysis_product_admin,pi.cost.analysis.product_admin,pi.cost.analysis,clickerp_pi_core.group_pi_product_admin,crud,
+access_pi_cost_analysis_company,pi.cost.analysis.company,pi.cost.analysis,,crud,"[('company_id', 'in', company_ids)]"
+access_pi_cost_component_cost,pi.cost.component.cost,pi.cost.component,clickerp_pi_core.group_pi_cost,r,
+access_pi_cost_component_purchasing,pi.cost.component.purchasing,pi.cost.component,clickerp_pi_core.group_pi_purchasing,crud,
+access_pi_cost_component_product_admin,pi.cost.component.product_admin,pi.cost.component,clickerp_pi_core.group_pi_product_admin,crud,
+access_pi_cost_component_company,pi.cost.component.company,pi.cost.component,,crud,"[('company_id', 'in', company_ids)]"
+access_pi_discovery_request_user,pi.discovery.request.user,pi.discovery.request,clickerp_pi_core.group_pi_user,r,
+access_pi_discovery_request_purchasing,pi.discovery.request.purchasing,pi.discovery.request,clickerp_pi_core.group_pi_purchasing,crud,
+access_pi_discovery_request_product_admin,pi.discovery.request.product_admin,pi.discovery.request,clickerp_pi_core.group_pi_product_admin,crud,
+access_pi_discovery_request_company,pi.discovery.request.company,pi.discovery.request,,crud,"[('company_id', 'in', company_ids)]"
+access_pi_discovery_origin_user,pi.discovery.origin.user,pi.discovery.origin,clickerp_pi_core.group_pi_user,r,
+access_pi_discovery_origin_purchasing,pi.discovery.origin.purchasing,pi.discovery.origin,clickerp_pi_core.group_pi_purchasing,cru,
+access_pi_discovery_origin_product_admin,pi.discovery.origin.product_admin,pi.discovery.origin,clickerp_pi_core.group_pi_product_admin,crud,
+access_pi_discovery_origin_company,pi.discovery.origin.company,pi.discovery.origin,,crud,"[('company_id', 'in', company_ids)]"
+access_pi_discovery_option_cost,pi.discovery.option.cost,pi.discovery.option,clickerp_pi_core.group_pi_cost,r,
+access_pi_discovery_option_purchasing,pi.discovery.option.purchasing,pi.discovery.option,clickerp_pi_core.group_pi_purchasing,crud,
+access_pi_discovery_option_product_admin,pi.discovery.option.product_admin,pi.discovery.option,clickerp_pi_core.group_pi_product_admin,crud,
+access_pi_discovery_option_company,pi.discovery.option.company,pi.discovery.option,,crud,"[('company_id', 'in', company_ids)]"
+access_pi_verification_item_cost,pi.verification.item.cost,pi.verification.item,clickerp_pi_core.group_pi_cost,r,
+access_pi_verification_item_purchasing,pi.verification.item.purchasing,pi.verification.item,clickerp_pi_core.group_pi_purchasing,crud,
+access_pi_verification_item_technical,pi.verification.item.technical,pi.verification.item,clickerp_pi_core.group_pi_technical,crud,
+access_pi_verification_item_finance,pi.verification.item.finance,pi.verification.item,clickerp_pi_core.group_pi_finance,crud,
+access_pi_verification_item_product_admin,pi.verification.item.product_admin,pi.verification.item,clickerp_pi_core.group_pi_product_admin,crud,
+access_pi_verification_item_company,pi.verification.item.company,pi.verification.item,,crud,"[('company_id', 'in', company_ids)]"
+access_pi_verification_template_cost,pi.verification.template.cost,pi.verification.template,clickerp_pi_core.group_pi_cost,r,
+access_pi_verification_template_governance_admin,pi.verification.template.governance_admin,pi.verification.template,clickerp_pi_core.group_pi_governance_admin,crud,
+access_pi_verification_template_product_admin,pi.verification.template.product_admin,pi.verification.template,clickerp_pi_core.group_pi_product_admin,crud,
+access_pi_verification_template_company,pi.verification.template.company,pi.verification.template,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_pi_verification_template_item_cost,pi.verification.template.item.cost,pi.verification.template.item,clickerp_pi_core.group_pi_cost,r,
+access_pi_verification_template_item_governance_admin,pi.verification.template.item.governance_admin,pi.verification.template.item,clickerp_pi_core.group_pi_governance_admin,crud,
+access_pi_verification_template_item_product_admin,pi.verification.template.item.product_admin,pi.verification.template.item,clickerp_pi_core.group_pi_product_admin,crud,
+access_pi_verification_template_item_company,pi.verification.template.item.company,pi.verification.template.item,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_pi_verification_finance,pi.verification.finance,pi.verification,clickerp_pi_core.group_pi_finance,cru,
+access_pi_quotation_extract_purchasing,pi.quotation.extract.purchasing,pi.quotation.extract,clickerp_pi_core.group_pi_purchasing,crud,
+access_pi_cost_to_version_purchasing,pi.cost.to.version.purchasing,pi.cost.to.version,clickerp_pi_core.group_pi_purchasing,crud,
+access_pi_verification_purchasing_sourcing,pi.verification.purchasing_sourcing,pi.verification,clickerp_pi_core.group_pi_purchasing,cru,
+access_pi_sourcing_settings_governance,pi.sourcing.settings.governance,pi.sourcing.settings,clickerp_pi_core.group_pi_governance_admin,crud,
+access_pi_sourcing_settings_finance,pi.sourcing.settings.finance,pi.sourcing.settings,clickerp_pi_core.group_pi_finance,crud,
+access_pi_verification_cost_sourcing,pi.verification.cost_sourcing,pi.verification,clickerp_pi_core.group_pi_cost,r,

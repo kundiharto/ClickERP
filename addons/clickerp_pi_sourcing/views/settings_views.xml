@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pi_sourcing_settings_form" model="ir.ui.view">
+        <field name="name">pi.sourcing.settings.form</field>
+        <field name="model">pi.sourcing.settings</field>
+        <field name="arch" type="xml">
+            <form>
+                <group string="Pemasok &amp; kutipan">
+                    <field name="require_approved_supplier"/>
+                </group>
+                <group string="Biaya &amp; kurs">
+                    <field name="fx_drift_pct"/>
+                    <field name="sod_min_amount"/>
+                    <field name="default_ppn_pct"/>
+                    <field name="default_pph22_pct"/>
+                </group>
+                <div class="text-muted">Kurs diambil dari tabel kurs Odoo yang diisi Finance (tanpa tarik otomatis). Tarif pajak hanyalah usulan awal dan tetap berlabel asumsi sampai divalidasi.</div>
+                <footer>
+                    <button name="action_save" type="object" string="Simpan" class="btn-primary"/>
+                    <button special="cancel" string="Batal"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_pi_sourcing_settings" model="ir.actions.act_window">
+        <field name="name">Pengaturan Sourcing</field>
+        <field name="res_model">pi.sourcing.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>
