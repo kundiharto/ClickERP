@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pi_validity_list" model="ir.ui.view">
+        <field name="name">pi.validity.list</field>
+        <field name="model">pi.validity</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="status in ('expired', 'revoked')" decoration-warning="status == 'expiring'" decoration-muted="status == 'renewed'">
+                <field name="product_tmpl_id"/>
+                <field name="kind"/>
+                <field name="target_name" optional="show"/>
+                <field name="start_date"/>
+                <field name="period_label"/>
+                <field name="status" widget="badge" decoration-success="status == 'valid'" decoration-warning="status == 'expiring'" decoration-danger="status in ('expired', 'revoked')"/>
+                <field name="responsible_id" optional="show"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_pi_validity_form" model="ir.ui.view">
+        <field name="name">pi.validity.form</field>
+        <field name="model">pi.validity</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_open_renew" type="object" string="Perbarui" class="oe_highlight" invisible="kind not in ('availability', 'lead_time', 'document') or status in ('revoked', 'renewed')" groups="clickerp_pi_core.group_pi_purchasing,clickerp_pi_core.group_pi_product_admin"/>
+                    <button name="action_revoke" type="object" string="Cabut" confirm="Data ini langsung dianggap tidak berlaku. Lanjutkan?" invisible="status in ('revoked', 'renewed')"/>
+                    <field name="status" widget="statusbar" statusbar_visible="scheduled,valid,expiring,expired"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="kind" readonly="id"/></h1><field name="target_name"/></div>
+                    <group>
+                        <group string="Masa berlaku">
+                            <field name="end_mode"/>
+                            <field name="start_date"/>
+                            <field name="end_date" invisible="end_mode == 'exact'" required="end_mode != 'exact'"/>
+                            <field name="valid_from" invisible="end_mode != 'exact'"/>
+                            <field name="valid_until" invisible="end_mode != 'exact'" required="end_mode == 'exact'"/>
+                            <field name="period_label" invisible="not id"/>
+                        </group>
+                        <group string="Tanggung jawab">
+                            <field name="source"/>
+                            <field name="responsible_id"/>
+                            <field name="renewal_rule"/>
+                            <field name="reminder_schedule"/>
+                            <field name="revoke_reason" invisible="not revoke_reason"/>
+                            <field name="superseded_by_id" invisible="not superseded_by_id"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_pi_validity_search" model="ir.ui.view">
+        <field name="name">pi.validity.search</field>
+        <field name="model">pi.validity</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="product_tmpl_id"/>
+                <filter name="current" string="Aktif" domain="[('is_current', '=', True)]"/>
+                <filter name="expiring" string="Segera berakhir" domain="[('status', '=', 'expiring')]"/>
+                <filter name="expired" string="Berakhir/Dicabut" domain="[('status', 'in', ('expired', 'revoked'))]"/>
+                <filter name="mine" string="Tanggungan saya" domain="[('responsible_id', '=', uid)]"/>
+                <group>
+                    <filter name="by_kind" string="Jenis" context="{'group_by': 'kind'}"/>
+                    <filter name="by_status" string="Status" context="{'group_by': 'status'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="view_pi_validity_renew" model="ir.ui.view">
+        <field name="name">pi.validity.renew.form</field>
+        <field name="model">pi.validity.renew</field>
+        <field name="arch" type="xml">
+            <form>
+                <p>Konfirmasi baru dicatat sebagai catatan pengganti; catatan lama disimpan sebagai riwayat.</p>
+                <group><field name="validity_id"/><field name="end_date"/><field name="source"/></group>
+                <footer><button name="action_renew" type="object" string="Simpan" class="btn-primary"/><button special="cancel" string="Batal"/></footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_pi_validity" model="ir.actions.act_window">
+        <field name="name">Masa Berlaku &amp; Revalidasi</field>
+        <field name="res_model">pi.validity</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_current': 1}</field>
+    </record>
+</odoo>

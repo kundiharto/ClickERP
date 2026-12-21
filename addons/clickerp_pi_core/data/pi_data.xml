@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="param_enforcement_mode" model="ir.config_parameter">
+            <field name="key">clickerp_pi.enforcement_mode</field>
+            <field name="value">observe</field>
+        </record>
+        <record id="param_timezone" model="ir.config_parameter">
+            <field name="key">clickerp_pi.timezone</field>
+            <field name="value">Asia/Jakarta</field>
+        </record>
+        <record id="param_legacy_days" model="ir.config_parameter">
+            <field name="key">clickerp_pi.legacy_deadline_days</field>
+            <field name="value">90</field>
+        </record>
+
+        <!-- Matriks persetujuan KOSONG sampai manajemen mengisi: penyetuju = semua anggota peran Penyetuju Harga (selain pemohon) -->
+        <record id="pi_category_selling_price" model="clickerp.approval.category">
+            <field name="name">PI — Persetujuan Harga Jual</field>
+            <field name="has_amount">optional</field>
+            <field name="has_reference">optional</field>
+            <field name="approval_minimum">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="pi_project_revalidation" model="project.project">
+            <field name="name">PI — Revalidasi Komersial</field>
+            <field name="company_id" eval="False"/>
+        </record>
+    </data>
+
+    <record id="ir_cron_pi_validity_tick" model="ir.cron">
+        <field name="name">PI: periksa masa berlaku (H-30/14/7/1)</field>
+        <field name="model_id" ref="model_pi_validity"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_tick()</field>
+        <field name="interval_number">15</field>
+        <field name="interval_type">minutes</field>
+    </record>
+    <record id="ir_cron_pi_events" model="ir.cron">
+        <field name="name">PI: proses peristiwa domain</field>
+        <field name="model_id" ref="model_clickerp_domain_event"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_process()</field>
+        <field name="interval_number">5</field>
+        <field name="interval_type">minutes</field>
+    </record>
+</odoo>

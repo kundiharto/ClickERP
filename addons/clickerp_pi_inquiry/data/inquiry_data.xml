@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="seq_pi_inquiry" model="ir.sequence">
+            <field name="name">Inquiry Produk</field>
+            <field name="code">pi.inquiry</field>
+            <field name="prefix">INQ-</field>
+            <field name="padding">4</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        <record id="channel_email" model="pi.inquiry.channel"><field name="name">Email</field><field name="code">email</field><field name="sequence">10</field></record>
+        <record id="channel_phone" model="pi.inquiry.channel"><field name="name">Telepon / tatap muka</field><field name="code">phone</field><field name="sequence">20</field></record>
+        <record id="channel_web" model="pi.inquiry.channel"><field name="name">Formulir web</field><field name="code">web_form</field><field name="sequence">30</field></record>
+        <record id="channel_whatsapp" model="pi.inquiry.channel"><field name="name">WhatsApp (dicatat manual)</field><field name="code">whatsapp</field><field name="sequence">40</field></record>
+        <record id="channel_event" model="pi.inquiry.channel"><field name="name">Pameran / acara</field><field name="code">event</field><field name="sequence">50</field></record>
+        <record id="channel_other" model="pi.inquiry.channel"><field name="name">Lainnya</field><field name="code">other</field><field name="sequence">90</field></record>
+
+        <record id="pi_project_discovery" model="project.project">
+            <field name="name">PI — Discovery Produk</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="folder_pi_inquiry" model="clickerp.documents.folder">
+            <field name="name">Lampiran Inquiry</field>
+            <field name="owner_id" eval="False"/>
+            <field name="company_id" eval="False"/>
+        </record>
+        <record id="central_pi_inquiry" model="clickerp.documents.central">
+            <field name="name">Lampiran Inquiry Produk</field>
+            <field name="res_model">pi.inquiry</field>
+            <field name="folder_id" ref="folder_pi_inquiry"/>
+            <field name="group_field">__self__</field>
+        </record>
+    </data>
+</odoo>

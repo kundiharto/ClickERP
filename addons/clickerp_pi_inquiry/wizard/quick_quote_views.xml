@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pi_quick_quote_form" model="ir.ui.view">
+        <field name="name">pi.quick.quote.form</field>
+        <field name="model">pi.quick.quote</field>
+        <field name="arch" type="xml">
+            <form>
+                <p>Hanya produk berstatus <b>Siap</b> atau <b>Bersyarat</b> yang dapat ditawarkan. Produk lain menyebutkan alasannya saat Anda menekan tombol.</p>
+                <group><field name="lead_id"/><field name="partner_id" required="1"/></group>
+                <field name="line_ids">
+                    <list editable="bottom">
+                        <field name="product_tmpl_id"/>
+                        <field name="qty"/>
+                        <field name="eligibility_status" widget="badge" decoration-success="eligibility_status == 'eligible'" decoration-warning="eligibility_status == 'conditional'" decoration-danger="eligibility_status in ('blocked', 'no_offer')"/>
+                        <field name="inquiry_line_id" column_invisible="1"/>
+                    </list>
+                </field>
+                <footer>
+                    <button name="action_create" type="object" string="Buat Penawaran" class="btn-primary"/>
+                    <button special="cancel" string="Batal"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -9,3 +9,4 @@ from . import test_ui_smoke
 from . import test_tax_id
 from . import test_guide_standard
 from . import test_sales_quality
+from . import test_pi_e2e

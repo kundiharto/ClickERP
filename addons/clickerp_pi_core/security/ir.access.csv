@@ -1,0 +1,44 @@
+id,name,model_id,group_id/id,operation,domain
+access_pi_manufacturer_base_group_user,pi.manufacturer.base.group_user,pi.manufacturer,base.group_user,r,
+access_pi_manufacturer_purchasing,pi.manufacturer.purchasing,pi.manufacturer,group_pi_purchasing,cru,
+access_pi_manufacturer_product_admin,pi.manufacturer.product_admin,pi.manufacturer,group_pi_product_admin,crud,
+access_pi_manufacturer_company,pi.manufacturer.company,pi.manufacturer,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_pi_product_document_type_user,pi.product.document.type.user,pi.product.document.type,group_pi_user,r,
+access_pi_product_document_type_product_admin,pi.product.document.type.product_admin,pi.product.document.type,group_pi_product_admin,crud,
+access_pi_product_document_type_company,pi.product.document.type.company,pi.product.document.type,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_pi_validity_user,pi.validity.user,pi.validity,group_pi_user,r,
+access_pi_validity_purchasing,pi.validity.purchasing,pi.validity,group_pi_purchasing,cru,
+access_pi_validity_pricing_approver,pi.validity.pricing_approver,pi.validity,group_pi_pricing_approver,crud,
+access_pi_validity_product_admin,pi.validity.product_admin,pi.validity,group_pi_product_admin,cru,
+access_pi_validity_company,pi.validity.company,pi.validity,,crud,"[('company_id', 'in', company_ids)]"
+access_pi_offer_user,pi.offer.user,pi.offer,group_pi_user,r,
+access_pi_offer_purchasing,pi.offer.purchasing,pi.offer,group_pi_purchasing,cru,
+access_pi_offer_pricing_approver,pi.offer.pricing_approver,pi.offer,group_pi_pricing_approver,cru,
+access_pi_offer_product_admin,pi.offer.product_admin,pi.offer,group_pi_product_admin,crud,
+access_pi_offer_company,pi.offer.company,pi.offer,,crud,"[('company_id', 'in', company_ids)]"
+access_pi_offer_version_user,pi.offer.version.user,pi.offer.version,group_pi_user,r,
+access_pi_offer_version_purchasing,pi.offer.version.purchasing,pi.offer.version,group_pi_purchasing,crud,
+access_pi_offer_version_pricing_approver,pi.offer.version.pricing_approver,pi.offer.version,group_pi_pricing_approver,cru,
+access_pi_offer_version_product_admin,pi.offer.version.product_admin,pi.offer.version,group_pi_product_admin,crud,
+access_pi_offer_version_company,pi.offer.version.company,pi.offer.version,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_pi_offer_version_tier_user,pi.offer.version.tier.user,pi.offer.version.tier,group_pi_user,r,
+access_pi_offer_version_tier_purchasing,pi.offer.version.tier.purchasing,pi.offer.version.tier,group_pi_purchasing,crud,
+access_pi_offer_version_tier_product_admin,pi.offer.version.tier.product_admin,pi.offer.version.tier,group_pi_product_admin,crud,
+access_pi_offer_version_tier_company,pi.offer.version.tier.company,pi.offer.version.tier,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_pi_verification_user,pi.verification.user,pi.verification,group_pi_user,r,
+access_pi_verification_purchasing,pi.verification.purchasing,pi.verification,group_pi_purchasing,cr,
+access_pi_verification_technical,pi.verification.technical,pi.verification,group_pi_technical,cru,
+access_pi_verification_product_admin,pi.verification.product_admin,pi.verification,group_pi_product_admin,crud,
+access_pi_verification_company,pi.verification.company,pi.verification,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_pi_eligibility_policy_user,pi.eligibility.policy.user,pi.eligibility.policy,group_pi_user,r,
+access_pi_eligibility_policy_governance_admin,pi.eligibility.policy.governance_admin,pi.eligibility.policy,group_pi_governance_admin,crud,
+access_pi_eligibility_policy_company,pi.eligibility.policy.company,pi.eligibility.policy,,crud,"[('company_id', 'in', company_ids)]"
+access_pi_eligibility_log_user,pi.eligibility.log.user,pi.eligibility.log,group_pi_user,r,
+access_pi_eligibility_log_company,pi.eligibility.log.company,pi.eligibility.log,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_pi_decision_user,pi.decision.user,pi.decision,group_pi_user,r,
+access_pi_decision_company,pi.decision.company,pi.decision,,crud,"[('company_id', 'in', company_ids)]"
+access_clickerp_domain_event_governance_admin,clickerp.domain.event.governance_admin,clickerp.domain.event,group_pi_governance_admin,ru,
+access_clickerp_domain_event_company,clickerp.domain.event.company,clickerp.domain.event,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_clickerp_domain_event_handled_governance_admin,clickerp.domain.event.handled.governance_admin,clickerp.domain.event.handled,group_pi_governance_admin,r,
+access_pi_validity_renew_user,pi.validity.renew.user,pi.validity.renew,group_pi_purchasing,crud,
+access_pi_validity_renew_admin,pi.validity.renew.admin,pi.validity.renew,group_pi_product_admin,crud,

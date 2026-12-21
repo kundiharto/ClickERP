@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_pi_root" name="Produk Intelijen" sequence="39" web_icon="clickerp_pi_core,static/description/icon.png" groups="group_pi_user"/>
+
+    <menuitem id="menu_pi_product" name="Produk" parent="menu_pi_root" sequence="20"/>
+    <menuitem id="menu_pi_products" parent="menu_pi_product" action="action_pi_products" sequence="10"/>
+    <menuitem id="menu_pi_candidates" parent="menu_pi_product" action="action_pi_candidates" sequence="20"/>
+    <menuitem id="menu_pi_verification" parent="menu_pi_product" action="action_pi_verification" sequence="30"/>
+    <menuitem id="menu_pi_manufacturer" parent="menu_pi_product" action="action_pi_manufacturer" sequence="40"/>
+
+    <menuitem id="menu_pi_commercial" name="Komersial" parent="menu_pi_root" sequence="30"/>
+    <menuitem id="menu_pi_offer" parent="menu_pi_commercial" action="action_pi_offer" sequence="10"/>
+    <menuitem id="menu_pi_version" parent="menu_pi_commercial" action="action_pi_version" sequence="20"/>
+    <menuitem id="menu_pi_validity" parent="menu_pi_commercial" action="action_pi_validity" sequence="30"/>
+    <menuitem id="menu_pi_log" parent="menu_pi_commercial" action="action_pi_log" sequence="40"/>
+    <menuitem id="menu_pi_decision" parent="menu_pi_commercial" action="action_pi_decision" sequence="50"/>
+
+    <menuitem id="menu_pi_config" name="Konfigurasi" parent="menu_pi_root" sequence="90" groups="group_pi_governance_admin,group_pi_product_admin"/>
+    <menuitem id="menu_pi_policy" parent="menu_pi_config" action="action_pi_policy" sequence="10"/>
+    <menuitem id="menu_pi_doctype" parent="menu_pi_config" action="action_pi_doctype" sequence="20"/>
+    <menuitem id="menu_pi_event" parent="menu_pi_config" action="action_pi_event" sequence="30" groups="group_pi_governance_admin"/>
+</odoo>

@@ -1,0 +1,26 @@
+id,name,model_id,group_id/id,operation,domain
+access_pi_inquiry_channel_user,pi.inquiry.channel.user,pi.inquiry.channel,clickerp_pi_core.group_pi_user,r,
+access_pi_inquiry_channel_governance_admin,pi.inquiry.channel.governance_admin,pi.inquiry.channel,clickerp_pi_core.group_pi_governance_admin,crud,
+access_pi_inquiry_channel_product_admin,pi.inquiry.channel.product_admin,pi.inquiry.channel,clickerp_pi_core.group_pi_product_admin,crud,
+access_pi_inquiry_user,pi.inquiry.user,pi.inquiry,clickerp_pi_core.group_pi_user,cru,"[('requester_id', '=', user.id), ('origin', '=', 'internal')]"
+access_pi_inquiry_sales,pi.inquiry.sales,pi.inquiry,clickerp_pi_core.group_pi_sales,crud,
+access_pi_inquiry_purchasing,pi.inquiry.purchasing,pi.inquiry,clickerp_pi_core.group_pi_purchasing,r,
+access_pi_inquiry_product_admin,pi.inquiry.product_admin,pi.inquiry,clickerp_pi_core.group_pi_product_admin,r,
+access_pi_inquiry_company,pi.inquiry.company,pi.inquiry,,crud,"[('company_id', 'in', company_ids)]"
+access_pi_inquiry_line_user,pi.inquiry.line.user,pi.inquiry.line,clickerp_pi_core.group_pi_user,crud,"[('requester_id', '=', user.id), ('origin', '=', 'internal')]"
+access_pi_inquiry_line_sales,pi.inquiry.line.sales,pi.inquiry.line,clickerp_pi_core.group_pi_sales,crud,
+access_pi_inquiry_line_purchasing,pi.inquiry.line.purchasing,pi.inquiry.line,clickerp_pi_core.group_pi_purchasing,ru,
+access_pi_inquiry_line_product_admin,pi.inquiry.line.product_admin,pi.inquiry.line,clickerp_pi_core.group_pi_product_admin,r,
+access_pi_inquiry_line_company,pi.inquiry.line.company,pi.inquiry.line,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_pi_inquiry_requirement_user,pi.inquiry.requirement.user,pi.inquiry.requirement,clickerp_pi_core.group_pi_user,crud,"[('requester_id', '=', user.id)]"
+access_pi_inquiry_requirement_sales,pi.inquiry.requirement.sales,pi.inquiry.requirement,clickerp_pi_core.group_pi_sales,crud,
+access_pi_inquiry_requirement_purchasing,pi.inquiry.requirement.purchasing,pi.inquiry.requirement,clickerp_pi_core.group_pi_purchasing,r,
+access_pi_inquiry_requirement_product_admin,pi.inquiry.requirement.product_admin,pi.inquiry.requirement,clickerp_pi_core.group_pi_product_admin,r,
+access_pi_inquiry_requirement_company,pi.inquiry.requirement.company,pi.inquiry.requirement,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_pi_inquiry_match_user,pi.inquiry.match.user,pi.inquiry.match,clickerp_pi_core.group_pi_user,ru,"[('requester_id', '=', user.id)]"
+access_pi_inquiry_match_sales,pi.inquiry.match.sales,pi.inquiry.match,clickerp_pi_core.group_pi_sales,ru,
+access_pi_inquiry_match_purchasing,pi.inquiry.match.purchasing,pi.inquiry.match,clickerp_pi_core.group_pi_purchasing,r,
+access_pi_inquiry_match_product_admin,pi.inquiry.match.product_admin,pi.inquiry.match,clickerp_pi_core.group_pi_product_admin,r,
+access_pi_inquiry_match_company,pi.inquiry.match.company,pi.inquiry.match,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_pi_quick_quote_sales,pi.quick.quote.sales,pi.quick.quote,clickerp_pi_core.group_pi_sales,crud,
+access_pi_quick_quote_line_sales,pi.quick.quote.line.sales,pi.quick.quote.line,clickerp_pi_core.group_pi_sales,crud,

@@ -24,6 +24,8 @@ Dibuat pada gelombang 1 perbaikan audit (temuan I-03, C-02). Modul: `clickerp_ro
 | **Manajer Layanan** | Agen + manajer Helpdesk, Proyek, Planning, Janji Temu |
 | **Administrator ClickERP** | Seluruh peran di atas + manajer Penjualan, Pembelian, Akuntansi, Pemasaran, Persetujuan, Dokumen, Sign, Survei. **Tanpa** hak teknis (`base.group_system`, `base.group_erp_manager`). Pengguna `admin` otomatis memilikinya. |
 
+Product Intelligence menambah grup **PI — …** (Penjualan, Purchasing, Verifikator Teknis, Finance, Penyetuju Harga, Penyetuju Pengecualian, Admin Produk, Admin Tata Kelola, Kreatif, Konten). Paket peran menambahkan: Staf Penjualan → PI Penjualan; Staf Pembelian → PI Purchasing; Akuntan → PI Finance; Administrator ClickERP → PI Admin Produk & Tata Kelola. **Membuat produk lewat jalur biasa** (langsung aktif) adalah izin tersendiri, grup **PI — Boleh Membuat Produk Jalur Biasa**: bawaannya hanya dimiliki Admin Produk (penyetuju kandidat), dan dapat diberikan ke peran atau pengguna mana pun lewat pengaturan hak akses. Pengguna tanpa izin ditolak dengan pesan yang menyebut siapa yang bisa dimintai, dan diarahkan ke menu Kandidat Produk (tidak dibatasi). **Penyetuju Harga, Penyetuju Pengecualian, dan Verifikator Teknis tidak otomatis** — berikan ke orang yang ditunjuk. Harga beli dan margin hanya terlihat oleh grup biaya.
+
 Mencabut peran mencabut seluruh paketnya (diuji). Pengguna yang butuh hak tambahan tetap dapat diberi grup modul secara langsung.
 
 ## Jaminan yang diuji (`clickerp_roles`)

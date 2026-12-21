@@ -1,0 +1,243 @@
+from markupsafe import Markup
+
+from odoo import api, fields, models
+from odoo.exceptions import AccessError, UserError, ValidationError
+
+ORIGINS = [('customer', 'Pelanggan'), ('internal', 'Internal')]
+PURPOSES = [('price_check', 'Cek harga/ketersediaan terbaru'), ('product_exploration', 'Eksplorasi produk baru / riset pasar'),
+            ('content_info', 'Kebutuhan informasi pemasaran/konten'), ('internal_procurement', 'Pengadaan untuk kebutuhan internal')]
+STATES = [('new', 'Baru'), ('analyzing', 'Menganalisis'), ('matched', 'Produk Cocok'), ('sourcing', 'Mencari Sumber'),
+          ('quoted', 'Sudah Ditawarkan'), ('won', 'Menang'), ('lost', 'Kalah'), ('unfulfillable', 'Tidak Bisa Dipenuhi'),
+          ('cancelled', 'Dibatalkan')]
+CLOSED = ('won', 'lost', 'cancelled')
+SALES = 'clickerp_pi_core.group_pi_sales'
+
+
+class InquiryChannel(models.Model):
+    _name = 'pi.inquiry.channel'
+    _description = 'Kanal Inquiry'
+    _order = 'sequence, id'
+
+    name = fields.Char('Kanal', required=True, translate=True)
+    code = fields.Char('Kode', required=True)
+    connector = fields.Selection([('none', 'Dicatat manual'), ('email_alias', 'Email masuk'), ('web_form', 'Formulir web'), ('api', 'API')],
+                                 'Cara Masuk', default='none', required=True,
+                                 help='Kanal baru cukup ditambahkan di sini; konektor otomatis dibuat terpisah.')
+    sequence = fields.Integer(default=10)
+    active = fields.Boolean(default=True)
+
+    _code_unique = models.Constraint('unique(code)', 'Kode kanal harus unik.')
+
+
+class Inquiry(models.Model):
+    _name = 'pi.inquiry'
+    _description = 'Inquiry Produk'
+    _inherit = ['mail.thread', 'mail.activity.mixin']
+    _order = 'id desc'
+
+    name = fields.Char('Nomor', readonly=True, copy=False, default='Baru')
+    origin = fields.Selection(ORIGINS, 'Asal', required=True, default='customer', tracking=True,
+                              help='Internal = tanpa pelanggan (mis. cek harga); tidak pernah menghasilkan penawaran pelanggan.')
+    state = fields.Selection(STATES, 'Status', default='new', required=True, readonly=True, copy=False, tracking=True, index=True)
+    lead_id = fields.Many2one('crm.lead', 'Lead / Peluang', ondelete='restrict', index=True, copy=False,
+                              help='Untuk inquiry pelanggan. Bila kosong, sistem membuat lead otomatis.')
+    partner_id = fields.Many2one('res.partner', 'Pelanggan', tracking=True, index=True)
+    contact_id = fields.Many2one('res.partner', 'Kontak Orang', domain="[('parent_id', '=', partner_id)]")
+    customer_name = fields.Char('Nama Pelanggan Baru', help='Isi bila pelanggan belum ada di daftar kontak.')
+    email_from = fields.Char('Email')
+    phone = fields.Char('Telepon')
+    requester_id = fields.Many2one('res.users', 'Pemohon', domain=[('share', '=', False)],
+                                   help='Wajib untuk inquiry internal.')
+    department_id = fields.Many2one('hr.department', 'Departemen')
+    purpose_kind = fields.Selection(PURPOSES, 'Tujuan')
+    purpose_text = fields.Text('Uraian Tujuan')
+    channel_id = fields.Many2one('pi.inquiry.channel', 'Kanal', ondelete='restrict')
+    channel_ref = fields.Char('Referensi Pesan', help='Mis. nomor WhatsApp, subjek email, atau tautan pesan asli.')
+    priority = fields.Selection([('0', 'Normal'), ('1', 'Tinggi'), ('2', 'Mendesak')], 'Prioritas', default='0')
+    owner_id = fields.Many2one('res.users', 'PIC', default=lambda s: s.env.user, domain=[('share', '=', False)], tracking=True)
+    deadline = fields.Date('Tenggat')
+    currency_id = fields.Many2one('res.currency', default=lambda s: s.env.company.currency_id, required=True)
+    budget = fields.Monetary('Anggaran')
+    location = fields.Char('Lokasi Kebutuhan')
+    note = fields.Text('Catatan')
+    lost_reason = fields.Char('Alasan Kalah/Batal')
+    company_id = fields.Many2one('res.company', 'Perusahaan', required=True, default=lambda s: s.env.company)
+    line_ids = fields.One2many('pi.inquiry.line', 'inquiry_id', 'Kebutuhan', copy=True)
+    line_count = fields.Integer(compute='_compute_counts')
+    ready_count = fields.Integer('Baris Siap', compute='_compute_counts')
+    sale_order_ids = fields.Many2many('sale.order', compute='_compute_orders', string='Penawaran')
+    sale_order_count = fields.Integer(compute='_compute_orders')
+    similar_count = fields.Integer(compute='_compute_similar')
+
+    @api.depends('line_ids.match_status')
+    def _compute_counts(self):
+        for rec in self:
+            rec.line_count = len(rec.line_ids)
+            rec.ready_count = len(rec.line_ids.filtered(lambda l: l.match_status == 'ready'))
+
+    @api.depends('line_ids.sale_line_id')
+    def _compute_orders(self):
+        for rec in self:
+            orders = rec.line_ids.sudo().sale_line_id.order_id
+            orders = self.env['sale.order'].browse(orders.ids) if self.env['sale.order'].has_access('read') else self.env['sale.order']
+            rec.sale_order_ids = orders
+            rec.sale_order_count = len(orders)
+
+    @api.depends('partner_id', 'state', 'origin')
+    def _compute_similar(self):
+        for rec in self:
+            domain = [('id', '!=', rec._origin.id), ('state', 'not in', CLOSED), ('partner_id', '=', rec.partner_id.id)]
+            rec.similar_count = self.search_count(domain) if rec.partner_id else 0
+
+    # ------------------------------------------------------------------ aturan asal
+    @api.constrains('origin', 'lead_id', 'partner_id', 'requester_id', 'department_id', 'purpose_kind', 'purpose_text')
+    def _check_origin(self):
+        for rec in self:
+            if rec.origin == 'internal':
+                if rec.lead_id or rec.partner_id:
+                    raise ValidationError(self.env._('Inquiry internal tidak boleh punya pelanggan atau lead. Buat inquiry asal Pelanggan.'))
+                missing = [label for value, label in ((rec.requester_id, 'Pemohon'), (rec.department_id, 'Departemen'),
+                                                      (rec.purpose_kind, 'Tujuan'), ((rec.purpose_text or '').strip(), 'Uraian Tujuan'))
+                           if not value]
+                if missing:
+                    raise ValidationError(self.env._('Inquiry internal wajib mengisi: %s.', ', '.join(missing)))
+            elif not rec.lead_id:
+                raise ValidationError(self.env._('Inquiry pelanggan harus terhubung ke lead.'))
+
+    def _check_customer_rights(self):
+        if not (self.env.su or self.env.user.has_group(SALES)):
+            raise AccessError(self.env._('Inquiry pelanggan hanya dapat dibuat oleh peran Penjualan & Pemasaran. '
+                                         'Pilih asal "Internal" bila ini kebutuhan internal.'))
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            origin = vals.get('origin') or self.default_get(['origin']).get('origin')
+            if vals.get('name', 'Baru') == 'Baru':
+                vals['name'] = self.env['ir.sequence'].sudo().next_by_code('pi.inquiry') or 'Baru'
+            vals.pop('state', None)
+            if origin == 'customer':
+                self._check_customer_rights()
+                if vals.get('lead_id') and not vals.get('partner_id'):
+                    lead = self.env['crm.lead'].browse(vals['lead_id'])
+                    vals['partner_id'] = lead.partner_id.commercial_partner_id.id or False
+                if not vals.get('lead_id'):
+                    self._ensure_lead(vals)
+            else:
+                vals.setdefault('requester_id', self.env.uid)
+                if not vals.get('department_id'):
+                    user = self.env['res.users'].browse(vals['requester_id'])
+                    vals['department_id'] = user.sudo().employee_id.department_id.id or False
+        return super().create(vals_list)
+
+    def _ensure_lead(self, vals):
+        """Cek duplikat pelanggan, lalu buat lead (asumsi kerja: setiap permintaan pelanggan punya lead)."""
+        partner = self.env['res.partner'].browse(vals.get('partner_id')) if vals.get('partner_id') else self.env['res.partner']
+        name = vals.get('customer_name') or partner.name
+        if not name:
+            raise ValidationError(self.env._('Isi "Pelanggan" atau "Nama Pelanggan Baru" (atau pilih lead) lebih dulu.'))
+        candidates = []
+        if not partner:
+            candidates = self.env['partner.dedupe.service'].find_candidates(
+                {'name': name, 'email': vals.get('email_from'), 'phone': vals.get('phone'), 'is_company': True},
+                company_id=vals.get('company_id') or self.env.company.id, limit=5)
+            strong = [c for c in candidates if set(c.get('matched_reasons') or []) & {'email', 'phone', 'npwp'}]
+            if len(strong) == 1:
+                partner = self.env['res.partner'].browse(strong[0]['partner_id']).commercial_partner_id
+                vals['partner_id'] = partner.id
+        lead = self.env['crm.lead'].create({
+            'name': self.env._('Permintaan produk — %s', partner.name or name), 'type': 'lead', 'partner_id': partner.id or False,
+            'partner_name': False if partner else name, 'email_from': vals.get('email_from'), 'phone': vals.get('phone'),
+            'user_id': vals.get('owner_id') or self.env.uid, 'company_id': vals.get('company_id') or self.env.company.id})
+        vals['lead_id'] = lead.id
+        if candidates and not partner:
+            lead.message_post(body=self.env._(
+                'Periksa kemungkinan pelanggan yang sama: %s.', ', '.join(c['name'] for c in candidates[:3])))
+
+    def write(self, vals):
+        if 'state' in vals and not self.env.su:
+            raise UserError(self.env._('Status inquiry berubah otomatis atau lewat tombol (mis. "Batalkan").'))
+        if vals.get('origin') == 'customer':
+            self._check_customer_rights()
+        return super().write(vals)
+
+    def unlink(self):
+        if any(r.state != 'new' or r.line_ids.sale_line_id for r in self):
+            raise UserError(self.env._('Hanya inquiry Baru tanpa penawaran yang dapat dihapus. Gunakan "Batalkan".'))
+        return super().unlink()
+
+    def _set_state(self, state):
+        for rec in self:
+            if rec.state != state:
+                super(Inquiry, rec.sudo()).write({'state': state})
+
+    def _update_state(self):
+        """Turunkan status dari baris. `quoted`/`won` hanya ditetapkan oleh penawaran yang lolos kelayakan."""
+        for rec in self:
+            if rec.state in CLOSED + ('quoted',) or not rec.line_ids:
+                continue
+            statuses = set(rec.line_ids.mapped('match_status'))
+            if rec.line_ids.filtered('discovery_task_id').filtered(lambda l: l.match_status == 'unmatched'):
+                rec._set_state('sourcing')
+            elif statuses == {'ready'}:
+                rec._set_state('matched')
+            elif statuses == {'unfulfillable'}:
+                rec._set_state('unfulfillable')
+            elif any(l.matched_at for l in rec.line_ids):
+                rec._set_state('analyzing')
+
+    # ------------------------------------------------------------------ tindakan
+    def action_analyze(self):
+        for rec in self:
+            if not rec.line_ids:
+                raise UserError(self.env._('Tambahkan minimal satu kebutuhan produk di tab "Kebutuhan".'))
+            rec.line_ids.filtered(lambda l: not l.sale_line_id)._match()
+        return True
+
+    def action_cancel(self):
+        self.check_access('write')
+        self._set_state('cancelled')
+        return True
+
+    def action_lost(self):
+        self.check_access('write')
+        for rec in self:
+            if rec.origin != 'customer':
+                raise UserError(self.env._('Inquiry internal tidak punya status Kalah; gunakan "Batalkan".'))
+        self._set_state('lost')
+        return True
+
+    def action_reopen(self):
+        self.check_access('write')
+        for rec in self.filtered(lambda r: r.state in ('cancelled', 'lost')):
+            rec._set_state('new')
+            rec._update_state()
+        return True
+
+    def action_share_result(self):
+        """Inquiry internal: kirim ringkasan hasil ke pemohon."""
+        for rec in self:
+            if rec.origin != 'internal':
+                raise UserError(self.env._('"Bagikan Hasil" hanya untuk inquiry internal.'))
+            labels = dict(rec.line_ids._fields['match_status']._description_selection(self.env))
+            rows = Markup('').join(Markup('<li>%s: %s (%s)</li>') % (l.name, l.product_tmpl_id.name or '-', labels[l.match_status])
+                                   for l in rec.line_ids)
+            rec.message_post(body=Markup('<p>Hasil inquiry:</p><ul>%s</ul>') % rows, partner_ids=rec.requester_id.partner_id.ids,
+                             message_type='comment', subtype_xmlid='mail.mt_comment')
+        return True
+
+    def action_quick_quote(self):
+        self.ensure_one()
+        order = self.env['pi.quote.builder']._from_inquiry(self)
+        return {'type': 'ir.actions.act_window', 'res_model': 'sale.order', 'res_id': order.id, 'view_mode': 'form'}
+
+    def action_open_orders(self):
+        self.ensure_one()
+        return {'type': 'ir.actions.act_window', 'name': self.env._('Penawaran'), 'res_model': 'sale.order', 'view_mode': 'list,form',
+                'domain': [('id', 'in', self.sale_order_ids.ids)]}
+
+    def action_open_similar(self):
+        self.ensure_one()
+        return {'type': 'ir.actions.act_window', 'name': self.env._('Inquiry serupa'), 'res_model': self._name,
+                'view_mode': 'list,form',
+                'domain': [('id', '!=', self.id), ('state', 'not in', list(CLOSED)), ('partner_id', '=', self.partner_id.id)]}

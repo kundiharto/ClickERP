@@ -296,3 +296,9 @@ Ringkas; rincian dan checklist uji manual di `docs/barcode.md`.
 - **Belum diverifikasi:** layar Owl 3 (home, operasi, hitung, cetak), pemindai keyboard-wedge, kamera `BarcodeDetector`, bunyi/getar — peramban tidak tersedia di container. Wajib uji manual sebelum dipakai di gudang.
 - **Batasan jujur:** GS1 hanya AI 00/01/02/10/11/13/15/17/21/30/37/310x–315x (tanpa AI harga/kontainer/lokasi 41x); pemisah FNC1 (GS) harus diteruskan pemindai, bila tidak lot/serial panjang-variabel yang diikuti AI lain bisa salah urai; tanpa mode offline/antrean saat jaringan putus; tanpa "scrap", tanpa kartu "wave" khusus (wave diperlakukan sebagai batch), tanpa cluster picking, tanpa RFID, tanpa penugasan tugas hitung per pengguna, tanpa barcode lookup database eksternal, tanpa opsi "Mandatory Scan" per tipe operasi (hanya opsi perusahaan "Izinkan masukan manual"), konsumsi MO tidak mencatat produk jadi per lot.
 
+
+## Status pembangunan: Product Intelligence — inti & inquiry (`clickerp_pi_core`, `clickerp_pi_inquiry`)
+Rincian, daftar uji manual, dan penyimpangan dari blueprint: `docs/product-intelligence-inti-inquiry.md`.
+- **Selesai & teruji di server:** siklus produk, versi penawaran terkunci, delapan jenis masa berlaku, kelayakan R01–R15, penegakan bertahap pada baris penjualan (bawaan `observe`), outbox peristiwa, peran, inquiry pelanggan/internal, pencocokan lokal, Penawaran Cepat.
+- **Belum dibangun:** snapshot & dampak penawaran, kait kirim/konfirmasi/faktur/pricelist, sinkron pricelist/`supplierinfo`, pengecualian (override), matriks persetujuan, sourcing, dossier/Product 360°, kreatif, konten, analitik, konektor WhatsApp/CMS.
+- **Belum diverifikasi:** konkurensi dua koneksi, kinerja evaluasi massal, mode `enforce` pada operasi nyata (tidak diaktifkan).

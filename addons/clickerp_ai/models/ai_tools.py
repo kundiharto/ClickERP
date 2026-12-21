@@ -19,6 +19,9 @@ BLOCKED_MODELS = ('ir.', 'res.users', 'res.groups', 'base.', 'bus.', 'clickerp.a
                   'auth_', 'res.device', 'change.password', 'payment.token')
 SECRET_FIELDS = {'password', 'password_crypt', 'totp_secret', 'api_key', 'oauth_access_token', 'signature_image',
                  'access_token', 'key', 'secret'}
+# Model/kolom yang tidak boleh DITULIS lewat AI (boleh dibaca). Modul lain menambahkan isinya.
+WRITE_DENIED_MODELS = set()
+WRITE_DENIED_FIELDS = {}
 DOMAIN_OPS = {'=', '!=', '>', '>=', '<', '<=', 'like', 'ilike', 'not like', 'not ilike', '=like', '=ilike',
               'in', 'not in', 'child_of', 'parent_of'}
 AGG_OPS = {'sum', 'avg', 'min', 'max', 'count_distinct'}
@@ -183,9 +186,20 @@ def tool_aggregate(env, args, ctx):
 
 
 # ---------------------------------------------------------------- alat usul (butuh persetujuan)
+def write_denied(model, values=()):
+    """Pesan penolakan bila AI tidak boleh menulis model/kolom ini; False bila boleh."""
+    if model in WRITE_DENIED_MODELS:
+        return f"AI tidak boleh mengubah '{model}'. Lakukan sendiri lewat tombol di layar."
+    denied = set(values or ()) & WRITE_DENIED_FIELDS.get(model, set())
+    return f"AI tidak boleh mengubah kolom {sorted(denied)} pada '{model}'." if denied else False
+
+
 def _check_values(Model, values):
     if not isinstance(values, dict) or not values:
         raise ToolError('values harus objek berisi minimal satu kolom.')
+    denied = write_denied(Model._name, values)
+    if denied:
+        raise ToolError(denied)
     visible = _visible_fields(Model)
     for k in values:
         if k not in visible or visible[k].get('readonly') and not Model._fields[k].store:

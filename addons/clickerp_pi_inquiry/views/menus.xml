@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_pi_inquiry_root" name="Inquiry" parent="clickerp_pi_core.menu_pi_root" sequence="10"/>
+    <menuitem id="menu_pi_workspace" parent="menu_pi_inquiry_root" action="action_pi_workspace" sequence="10"/>
+    <menuitem id="menu_pi_inquiry_all" parent="menu_pi_inquiry_root" action="action_pi_inquiry" sequence="20"/>
+    <menuitem id="menu_pi_unmet" parent="menu_pi_inquiry_root" action="action_pi_unmet" sequence="30"/>
+    <menuitem id="menu_pi_channel" parent="clickerp_pi_core.menu_pi_config" action="action_pi_channel" sequence="15"/>
+</odoo>

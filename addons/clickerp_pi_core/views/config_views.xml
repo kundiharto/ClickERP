@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pi_policy_list" model="ir.ui.view">
+        <field name="name">pi.eligibility.policy.list</field>
+        <field name="model">pi.eligibility.policy</field>
+        <field name="arch" type="xml">
+            <list><field name="requirement_code"/><field name="category_id"/><field name="severity"/><field name="margin_floor_pct" optional="show"/></list>
+        </field>
+    </record>
+    <record id="view_pi_policy_form" model="ir.ui.view">
+        <field name="name">pi.eligibility.policy.form</field>
+        <field name="model">pi.eligibility.policy</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="requirement_code"/>
+                        <field name="category_id"/>
+                        <field name="severity" readonly="mandatory_locked"/>
+                        <field name="mandatory_locked"/>
+                        <field name="margin_floor_pct" invisible="requirement_code != 'R14'"/>
+                        <field name="required_clause" invisible="severity != 'warn'"/>
+                        <field name="message_template"/>
+                        <field name="active"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_pi_policy" model="ir.actions.act_window">
+        <field name="name">Kebijakan Kelayakan</field>
+        <field name="res_model">pi.eligibility.policy</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_pi_doctype_list" model="ir.ui.view">
+        <field name="name">pi.product.document.type.list</field>
+        <field name="model">pi.product.document.type</field>
+        <field name="arch" type="xml">
+            <list editable="bottom"><field name="name"/><field name="required"/><field name="has_validity"/><field name="category_ids" widget="many2many_tags"/></list>
+        </field>
+    </record>
+    <record id="action_pi_doctype" model="ir.actions.act_window">
+        <field name="name">Jenis Dokumen Produk</field>
+        <field name="res_model">pi.product.document.type</field>
+        <field name="view_mode">list</field>
+    </record>
+    <record id="view_pi_document_form" model="ir.ui.view">
+        <field name="name">clickerp.documents.document.form.pi</field>
+        <field name="model">clickerp.documents.document</field>
+        <field name="inherit_id" ref="clickerp_documents.view_document_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="pi_document_type_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_pi_manufacturer_list" model="ir.ui.view">
+        <field name="name">pi.manufacturer.list</field>
+        <field name="model">pi.manufacturer</field>
+        <field name="arch" type="xml">
+            <list><field name="name"/><field name="country_id"/><field name="website"/></list>
+        </field>
+    </record>
+    <record id="view_pi_manufacturer_form" model="ir.ui.view">
+        <field name="name">pi.manufacturer.form</field>
+        <field name="model">pi.manufacturer</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" placeholder="Nama produsen"/></h1></div>
+                    <group>
+                        <group><field name="country_id"/><field name="website"/><field name="partner_id"/></group>
+                        <group><field name="aliases"/></group>
+                    </group>
+                    <field name="notes" placeholder="Catatan"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_pi_manufacturer" model="ir.actions.act_window">
+        <field name="name">Produsen</field>
+        <field name="res_model">pi.manufacturer</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_pi_log_list" model="ir.ui.view">
+        <field name="name">pi.eligibility.log.list</field>
+        <field name="model">pi.eligibility.log</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="evaluated_at"/><field name="product_tmpl_id"/><field name="result" widget="badge"/><field name="would_block"/>
+                <field name="reason_codes"/><field name="context_label"/><field name="mode"/><field name="user_id"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_pi_log_search" model="ir.ui.view">
+        <field name="name">pi.eligibility.log.search</field>
+        <field name="model">pi.eligibility.log</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="product_tmpl_id"/>
+                <field name="reason_codes"/>
+                <filter name="would_block" string="Akan diblokir" domain="[('would_block', '=', True)]"/>
+                <group><filter name="by_product" string="Produk" context="{'group_by': 'product_tmpl_id'}"/></group>
+            </search>
+        </field>
+    </record>
+    <record id="action_pi_log" model="ir.actions.act_window">
+        <field name="name">Hasil Pengamatan (Log Kelayakan)</field>
+        <field name="res_model">pi.eligibility.log</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_pi_decision_list" model="ir.ui.view">
+        <field name="name">pi.decision.list</field>
+        <field name="model">pi.decision</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0"><field name="decided_at"/><field name="decision_type"/><field name="summary"/><field name="outcome"/><field name="decided_by"/></list>
+        </field>
+    </record>
+    <record id="action_pi_decision" model="ir.actions.act_window">
+        <field name="name">Jejak Keputusan</field>
+        <field name="res_model">pi.decision</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_pi_event_list" model="ir.ui.view">
+        <field name="name">clickerp.domain.event.list</field>
+        <field name="model">clickerp.domain.event</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0" decoration-danger="state == 'dead'">
+                <field name="occurred_at"/><field name="code"/><field name="res_model"/><field name="state" widget="badge"/><field name="attempts"/><field name="last_error"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_pi_event_form" model="ir.ui.view">
+        <field name="name">clickerp.domain.event.form</field>
+        <field name="model">clickerp.domain.event</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <header>
+                    <button name="action_retry" type="object" string="Coba Lagi" class="oe_highlight" invisible="state not in ('dead', 'failed')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="pending,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="code"/></h1></div>
+                    <group>
+                        <field name="res_model"/><field name="res_id"/><field name="occurred_at"/><field name="attempts"/>
+                        <field name="next_attempt_at"/><field name="last_error"/><field name="payload_json"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_pi_event" model="ir.actions.act_window">
+        <field name="name">Peristiwa Sistem</field>
+        <field name="res_model">clickerp.domain.event</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

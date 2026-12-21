@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pi_crm_lead_form" model="ir.ui.view">
+        <field name="name">crm.lead.form.pi</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form/header/field[@name='stage_id']" position="before">
+                <button name="action_pi_new_inquiry" type="object" string="Buat Inquiry" invisible="not id or not active" groups="clickerp_pi_core.group_pi_sales"/>
+                <button name="action_pi_quick_quote" type="object" string="Penawaran Cepat" invisible="not id or not active" groups="clickerp_pi_core.group_pi_sales"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_pi_open_inquiries" type="object" class="oe_stat_button" icon="fa-search" invisible="pi_inquiry_count == 0" groups="clickerp_pi_core.group_pi_user">
+                    <field name="pi_inquiry_count" widget="statinfo" string="Inquiry"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>
