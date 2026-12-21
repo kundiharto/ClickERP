@@ -1,7 +1,15 @@
 # Fase 0 — Lembar Isian (Product Intelligence)
 
-> Tujuan: mengumpulkan **angka, daftar, dan nama pejabat** yang dibutuhkan sebelum Fase 1 dimulai. Semua isian ini disimpan sebagai **data yang dapat diubah kapan saja** (bukan kode), sehingga tidak perlu sempurna — isi perkiraan terbaik, tandai yang belum pasti.
-> Cara mengisi: ganti `____` dengan jawaban; centang `[x]` pada pilihan. Kolom **Saran awal** hanyalah usulan yang boleh Anda terima atau ubah. Bagian bertanda **(WAJIB)** harus terisi sebelum penegakan diaktifkan; sisanya sebelum fase terkait.
+> **Penting — kapan lembar ini dibutuhkan:** isian di sini **bukan syarat untuk mulai membangun**. Sistem dibangun dengan peran sebagai *grup hak akses* dan matriks/kebijakan sebagai *data kosong yang dapat diisi lewat layar admin*; nama orang dan angka dapat diisi **kapan saja**, termasuk setelah modul jadi. Yang membuat isian ini penting adalah **go-live**: sebelum aturan "tidak boleh menawarkan" benar-benar **memblokir**, matriks persetujuan, peran penyetuju, dan kebijakan kategori harus terisi. Selama belum terisi, sistem berjalan dalam **mode pengamatan** (hanya mencatat apa yang akan diblokir, tidak menghalangi siapa pun) — sesuai keputusan DK-23.
+>
+> | Kapan dibutuhkan | Bagian |
+> |---|---|
+> | **Sebelum membangun** | tidak ada (keputusan arah sudah final; hanya perlu persetujuan blueprint) |
+> | **Sebelum mode peringatan/blokir diaktifkan (go-live penegakan)** | B (peran & pemilik), C (matriks persetujuan), D (kategori & kebijakan), E1–E4, F4–F8 |
+> | **Sebelum modul terkait dipakai** | G (kanal/lead) saat Inquiry dipakai · H (kurs/biaya) saat Sourcing · I (website/analitik) saat Konten · J (profil data) saat migrasi produk lama · K (baseline) kapan saja |
+> | **Boleh diisi bertahap, diubah kapan saja** | semuanya — disimpan sebagai data, bukan kode |
+>
+> Cara mengisi: ganti `____` dengan jawaban; centang `[x]` pada pilihan. Kolom **Saran awal** hanyalah usulan yang boleh Anda terima atau ubah. Tulisan **(WAJIB)** di bawah berarti "wajib sebelum penegakan diaktifkan", **bukan** sebelum pembangunan.
 > Rujukan: [Master Blueprint §12](PRODUCT_INTELLIGENCE_MASTER_BLUEPRINT.md) · [Roadmap §3 Fase 0 & §8](PRODUCT_INTELLIGENCE_IMPLEMENTATION_ROADMAP.md).
 
 **Diisi oleh:** ____________  **Tanggal:** ____________  **Peninjau:** ____________
@@ -17,7 +25,7 @@
 | A4 | Hari & jam kerja (untuk SLA & pengingat) | ____ | Senin–Jumat 08.00–17.00 WIB |
 | A5 | Alamat email pengirim notifikasi | ____ | surel perusahaan yang sudah ada |
 
-## B. Peran dan pemilik **(WAJIB)**
+## B. Peran dan pemilik **(WAJIB sebelum go-live penegakan)**
 Tulis **nama orang** (dan penggantinya) untuk setiap peran. Satu orang boleh memegang beberapa peran kecuali dilarang aturan pemisahan tugas (kolom terakhir).
 | Peran | Tanggung jawab singkat | Nama utama | Pengganti | Catatan pemisahan tugas |
 |---|---|---|---|---|
@@ -34,8 +42,8 @@ Tulis **nama orang** (dan penggantinya) untuk setiap peran. Satu orang boleh mem
 | Content Reviewer / Web Manager | persetujuan publikasi, registri website | ____ | ____ | penulis ≠ penyetuju |
 | Pemilik proses PI (eskalasi akhir) | keputusan akhir bila macet | ____ | ____ | |
 
-## C. Matriks persetujuan **(WAJIB — DK-07, DK-22)**
-Penegakan tidak diaktifkan sebelum tabel C1–C3 terisi. Angka boleh diubah belakangan.
+## C. Matriks persetujuan **(WAJIB sebelum go-live penegakan — DK-07, DK-22)**
+Penegakan tidak diaktifkan sebelum tabel C1–C3 terisi; membangun modulnya tidak menunggu ini. Angka boleh diubah belakangan.
 
 ### C1. Persetujuan Harga Jual (Selling Price Approval)
 Penyetuju ditentukan oleh **margin** dan **nilai transaksi** (per baris penawaran atau total versi — pilih satu: [ ] per unit/baris  [ ] total nilai potensial).
@@ -66,7 +74,7 @@ Penyetuju ditentukan oleh **margin** dan **nilai transaksi** (per baris penawara
 **Ambang pemisahan tugas (DK-22):** di atas nilai Rp ____ penyetuju Biaya dan Harga Jual **wajib dua orang berbeda**. (Saran: sama dengan batas pita 2 di C1.)
 **Eskalasi bila penyetuju tidak merespons:** setelah ____ hari → atasan; setelah ____ hari → pemilik proses.
 
-## D. Kategori produk dan kebijakan kelayakan **(WAJIB minimal untuk kategori pilot — DK-05)**
+## D. Kategori produk dan kebijakan kelayakan **(WAJIB sebelum go-live, minimal kategori pilot — DK-05)**
 Daftarkan kategori produk (mulai dari 2–3 kategori **pilot**). Untuk tiap kategori, tentukan tindakan sistem bila persyaratan tidak terpenuhi: **B** = blokir, **P** = peringatan (Bersyarat), **—** = abaikan.
 > Persyaratan **terkunci** (tidak dapat diturunkan): produk aktif, tidak diblokir, verifikasi teknis, persetujuan komersial, harga jual & penawaran produk berlaku, ketentuan khusus, lantai margin.
 | Kategori | Jenis (barang/jasa/langganan) | Kutipan pemasok kedaluwarsa (R07) | Biaya kedaluwarsa (R08) | Garansi wajib? (R09) | Dokumen wajib (R10) — sebutkan | Stok belum terkonfirmasi (R11) | Lead time belum terkonfirmasi (R12) |

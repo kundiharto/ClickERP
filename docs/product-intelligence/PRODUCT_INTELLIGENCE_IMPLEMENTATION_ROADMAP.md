@@ -28,6 +28,7 @@ Fase 2, 3, dan 4 dapat berjalan **paralel** setelah Fase 1 selesai (tim berbeda)
 ## 3. Rincian fase
 
 ### Fase 0 — Prasyarat & keputusan (S)
+**Catatan (2026-12-22):** isian Fase 0 (nama peran, matriks, kategori, angka) **tidak menghalangi pembangunan**; sistem dibangun dengan peran sebagai grup dan konfigurasi sebagai data kosong, dan hanya **go-live penegakan** yang menunggu isian tersebut (mode pengamatan berlaku sebelum itu).
 **Lembar isian:** [FASE_0_LEMBAR_ISIAN.md](FASE_0_LEMBAR_ISIAN.md) (peran, matriks persetujuan, kategori & kebijakan, ambang, website, data produk).
 **Tujuan:** menghilangkan ketidakpastian yang akan memaksa pengerjaan ulang.
 **Kegiatan:**
