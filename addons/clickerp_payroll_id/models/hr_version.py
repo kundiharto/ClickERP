@@ -1,7 +1,7 @@
-import re
-
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
+
+from odoo.addons.clickerp_smartfill.lib.identifiers import digits
 
 PTKP_STATUS = [
     ('TK/0', 'TK/0 — Tidak Kawin, 0 tanggungan'), ('TK/1', 'TK/1 — Tidak Kawin, 1 tanggungan'),
@@ -39,8 +39,6 @@ class HrVersion(models.Model):
 
     @api.constrains(*IDENTITY_NUMBERS)
     def _check_identity_numbers(self):
-        def digits(value):
-            return re.sub(r'\D', '', value or '')
         for v in self.sudo():
             for field, (label, lengths) in IDENTITY_NUMBERS.items():
                 number = digits(v[field])

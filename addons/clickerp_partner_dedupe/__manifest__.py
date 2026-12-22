@@ -8,7 +8,7 @@
     'category': 'Contacts',
     'author': 'ClickERP',
     'license': 'LGPL-3',
-    'depends': ['base', 'mail', 'contacts', 'crm', 'clickerp_brand'],
+    'depends': ['base', 'mail', 'contacts', 'crm', 'clickerp_brand', 'clickerp_smartfill'],
     'data': [
         'security/dedupe_security.xml',
         'security/ir.access.csv',

@@ -9,7 +9,7 @@
     'category': 'Accounting/Localizations',
     'author': 'ClickERP',
     'license': 'LGPL-3',
-    'depends': ['account', 'l10n_id', 'l10n_id_efaktur_coretax'],
+    'depends': ['account', 'l10n_id', 'l10n_id_efaktur_coretax', 'clickerp_smartfill'],
     'data': [
         'security/security.xml',
         'security/ir.access.csv',

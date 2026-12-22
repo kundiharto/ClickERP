@@ -5,11 +5,13 @@
             <t t-set="d" t-value="this.state.data"/>
             <div class="d-flex flex-wrap gap-2 align-items-center mb-1">
                 <h3 class="mb-0 flex-grow-1">Analitik <t t-if="d" t-out="d.label"/></h3>
+                <div class="d-flex gap-2 align-items-center">
                 <label class="small text-muted" for="pi_analytics_days">Periode</label>
                 <select id="pi_analytics_days" class="form-select form-select-sm w-auto" t-on-change="(ev) => this.setDays(ev)">
                     <option t-foreach="[30, 90, 180, 365]" t-as="p" t-key="p" t-att-value="p" t-att-selected="p === this.state.days"><t t-out="p"/> hari terakhir</option>
                 </select>
                 <button class="btn btn-sm btn-outline-secondary" t-on-click="() => this.load()" title="Muat ulang"><i class="oi" data-icon="refresh"/></button>
+                </div>
             </div>
             <p class="text-muted">Klik angka untuk melihat datanya, atau tanda tanya untuk melihat arti dan sumbernya.
                 <t t-if="d">Dihitung <t t-out="d.computed_at"/>, sesuai hak akses Anda.</t></p>

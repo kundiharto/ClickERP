@@ -1,11 +1,7 @@
-import re
-
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
 
-
-def digits(value):
-    return re.sub(r'\D', '', value or '')
+from odoo.addons.clickerp_smartfill.lib.identifiers import digits
 
 
 # NPWP bisa berasal dari NIK, jadi nomornya hanya untuk akuntansi; statusnya (punya/tidak, salah panjang) boleh dibaca semua

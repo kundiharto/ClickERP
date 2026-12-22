@@ -9,6 +9,7 @@
     'depends': ['mrp', 'hr'],
     'data': [
         'security/ir.access.csv',
+        'wizard/copy_steps_views.xml',
         'views/step_views.xml',
         'views/shopfloor_views.xml',
     ],

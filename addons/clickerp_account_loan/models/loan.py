@@ -29,8 +29,18 @@ def compute_schedule(amount, annual_rate, months, start, method='annuity'):
 class AccountLoan(models.Model):
     _name = 'account.loan'
     _description = 'Pinjaman'
-    _inherit = ['mail.thread']
+    _inherit = ['mail.thread', 'clickerp.smartfill.mixin']
     _order = 'date desc, id desc'
+
+    _zf_ui_tier = {'name': 'primary', 'amount': 'primary', 'interest_rate': 'primary', 'duration': 'primary', 'partner_id': 'primary',
+                   'date': 'primary', 'method': 'secondary', 'journal_id': 'secondary', 'loan_account_id': 'secondary',
+                   'interest_account_id': 'secondary', 'payment_account_id': 'secondary'}
+    _zf_required_on_stage = {'confirm': ['loan_account_id', 'interest_account_id', 'payment_account_id']}
+    _zf_derived = {'loan_account_id': 'pinjaman terakhir', 'interest_account_id': 'pinjaman terakhir', 'payment_account_id': 'pinjaman terakhir'}
+    _zf_preset_fields = ['method', 'duration', 'journal_id', 'loan_account_id', 'interest_account_id', 'payment_account_id']
+
+    def _zf_preset_scope(self):
+        return {'partner_id': self.partner_id.id}
 
     name = fields.Char('Nama Pinjaman', required=True, tracking=True)
     company_id = fields.Many2one('res.company', 'Perusahaan', required=True, default=lambda s: s.env.company)
@@ -93,9 +103,7 @@ class AccountLoan(models.Model):
         for l in self:
             if l.state != 'draft':
                 raise UserError('Hanya pinjaman Draf yang bisa divalidasi.')
-            missing = [l._fields[f].string for f in ('loan_account_id', 'interest_account_id', 'payment_account_id') if not l[f]]
-            if missing:
-                raise UserError('Lengkapi dulu sebelum validasi: %s.' % ', '.join(missing))
+            l.zf_check_stage('confirm')
             if not l.line_ids:
                 l.action_compute()
             disb = self.env['account.move'].create({

@@ -11,4 +11,12 @@
     }
     .pi360_bar { top: 3px; height: 12px; border-radius: 3px; opacity: 0.9; }
     .pi360_today { top: -2px; bottom: -2px; width: 2px; background: #dc3545; }
+
+    // Layar HP: label, batang, dan status bertumpuk supaya tidak ada yang terpotong.
+    @media (max-width: 767.98px) {
+        .pi360_row { flex-direction: column; align-items: stretch !important; margin-bottom: 0.75rem !important; }
+        .pi360_label, .pi360_status { width: auto; }
+        .pi360_track { flex: none !important; margin: 0.25rem 0; }
+        .pi360_status { margin-left: 0 !important; }
+    }
 }

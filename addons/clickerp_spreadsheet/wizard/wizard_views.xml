@@ -71,6 +71,7 @@
                     <field name="prompt" placeholder="mis. Buat RAB renovasi dapur dengan PPN 11%"/>
                     <field name="result" invisible="not result"/>
                 </group>
+                <p class="text-muted">Tanpa kunci AI pun bisa: sheet diambil dari templat yang cocok, dan rumus sederhana (mis. “jumlahkan kolom B”, “11% dari E5”) dibuat dengan aturan.</p>
                 <footer>
                     <button name="action_run" type="object" string="Jalankan" class="btn-primary"/>
                     <button special="cancel" string="Tutup"/>

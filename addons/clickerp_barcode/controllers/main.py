@@ -6,7 +6,7 @@ from werkzeug.exceptions import NotFound
 PUBLIC_METHODS = {
     'get_config', 'get_home', 'list_documents', 'get_document', 'resolve', 'scan', 'update_line', 'delete_line',
     'add_product', 'search_products', 'validate', 'cancel', 'put_in_pack', 'count_get', 'count_scan', 'count_set',
-    'count_discard', 'count_apply', 'search_records', 'print_action',
+    'count_discard', 'count_apply', 'search_records', 'print_action', 'link_barcode',
 }
 
 

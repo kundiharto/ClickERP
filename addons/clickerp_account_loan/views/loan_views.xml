@@ -19,6 +19,9 @@
                     <button name="action_close" type="object" string="Tutup" invisible="state != 'running'"/>
                     <button name="action_draft" type="object" string="Setel Ulang ke Draf" invisible="state not in ('running','canceled')"/>
                     <button name="action_cancel" type="object" string="Batalkan" invisible="state != 'draft'"/>
+                    <button name="action_zf_apply_preset" type="object" string="Terapkan Preset" invisible="not id or state != 'draft'"/>
+                    <button name="action_zf_save_preset" type="object" string="Simpan sebagai Preset" invisible="not id or state != 'draft'"/>
+                    <field name="zf_meta" invisible="1"/>
                     <field name="state" widget="statusbar"/>
                 </header>
                 <sheet>

@@ -7,7 +7,7 @@
     'category': 'Supply Chain/Inventory',
     'author': 'ClickERP',
     'license': 'LGPL-3',
-    'depends': ['stock', 'mrp', 'barcodes'],
+    'depends': ['stock', 'mrp', 'barcodes', 'clickerp_smartfill'],
     'data': [
         'security/barcode_security.xml',
         'security/ir.access.csv',

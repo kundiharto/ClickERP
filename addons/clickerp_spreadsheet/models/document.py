@@ -6,7 +6,9 @@ from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 from odoo.tools import BinaryBytes
 
-from . import templates as tpl
+from odoo.addons.clickerp_ai.models.ai_core import NOT_CONFIGURED
+
+from . import rules, templates as tpl
 
 START_REVISION = 'START_REVISION'
 WRITE_TYPES = ('REMOTE_REVISION', 'REVISION_UNDONE', 'REVISION_REDONE', 'SNAPSHOT')
@@ -441,7 +443,13 @@ class Document(models.Model):
             '{"type":"pivot","model":"sale.order","rows":["partner_id"],"cols":[],"measures":["amount_total"],"domain":[],"title":"..."}]}. '
             'Sel berisi teks, angka, atau rumus yang diawali "=" (fungsi spreadsheet standar, bahasa Inggris, pemisah koma). '
             '"blocks" opsional untuk menarik data ClickERP; hanya pakai model dan field yang umum. Maksimal 200 baris dan 26 kolom.')
-        spec = self._sheet_ai_json(self._sheet_ai_ask(system, prompt))
+        try:
+            answer = self._sheet_ai_ask(system, prompt)
+        except UserError as exc:
+            if exc.args[0] != NOT_CONFIGURED:
+                raise
+            return self._sheet_build_by_rule(prompt)
+        spec = self._sheet_ai_json(answer)
         data = self._sheet_data()
         title = str(spec.get('title') or self.env._('Lembar AI'))[:60]
         if spec.get('rows'):
@@ -473,12 +481,32 @@ class Document(models.Model):
         self.message_post(body=self.env._('Sheet dibuat oleh AI dari permintaan: %s', prompt[:300]))
         return True
 
+    def _sheet_build_by_rule(self, prompt):
+        """Tanpa kunci AI: tambahkan templat bawaan yang paling cocok dengan deskripsi."""
+        options = {t['key']: (t['name'], t['description']) for t in self.sheet_templates() if t['key'] != 'blank'}
+        key = rules.best_match(prompt, options)
+        if not key:
+            raise UserError(self.env._('AI belum aktif dan tidak ada templat yang jelas cocok. Sebutkan salah satu: %s.',
+                                       ', '.join(name for name, _desc in options.values())))
+        data = getattr(self, tpl.TEMPLATES[key][3])(self._sheet_data())
+        self._sheet_write(data)
+        self._sheet_reset_collab()
+        self.message_post(body=self.env._('Tanpa AI: templat "%s" ditambahkan.', options[key][0]))
+        return True
+
     def sheet_ai_formula(self, prompt, context=''):
         """Tulis rumus dari deskripsi; mengembalikan teks rumus (tidak menulis ke lembar)."""
         self._sheet_check()
         system = ('Anda ahli rumus spreadsheet. Jawab HANYA JSON: {"formula": "=...", "explanation": "penjelasan singkat bahasa Indonesia"}. '
                   'Gunakan fungsi standar (bahasa Inggris, pemisah koma).')
-        spec = self._sheet_ai_json(self._sheet_ai_ask(system, '%s\nKonteks: %s' % (prompt, context)))
+        try:
+            answer = self._sheet_ai_ask(system, '%s\nKonteks: %s' % (prompt, context))
+        except UserError as exc:
+            found = rules.formula(prompt) if exc.args[0] == NOT_CONFIGURED else None
+            if not found:
+                raise
+            return found
+        spec = self._sheet_ai_json(answer)
         formula = str(spec.get('formula') or '')
         if not formula.startswith('=') or len(formula) > MAX_FORMULA:
             raise UserError(self.env._('AI tidak memberi rumus yang valid.'))
@@ -487,4 +515,10 @@ class Document(models.Model):
     def sheet_ai_explain(self, formula):
         self._sheet_check()
         system = 'Jelaskan rumus spreadsheet berikut secara singkat dalam bahasa Indonesia, langkah demi langkah. Jawab teks biasa.'
-        return self._sheet_ai_ask(system, str(formula)[:MAX_FORMULA])[:3000]
+        try:
+            return self._sheet_ai_ask(system, str(formula)[:MAX_FORMULA])[:3000]
+        except UserError as exc:
+            found = rules.explain(str(formula)) if exc.args[0] == NOT_CONFIGURED else None
+            if not found:
+                raise
+            return found

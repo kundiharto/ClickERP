@@ -2,6 +2,8 @@
 import re
 from datetime import date
 
+from odoo.addons.clickerp_smartfill.lib.identifiers import digits
+
 MONTHS = {m: i for i, names in enumerate((
     ('jan', 'januari', 'january'), ('feb', 'februari', 'february'), ('mar', 'maret', 'march'), ('apr', 'april'), ('mei', 'may'),
     ('jun', 'juni', 'june'), ('jul', 'juli', 'july'), ('agu', 'agt', 'agustus', 'aug', 'august'), ('sep', 'sept', 'september'),
@@ -13,16 +15,12 @@ COMPANY = re.compile(r'^(?:PT|CV|UD|PD|Firma|Koperasi|Yayasan)\b\.?\s+\S.*', re.
 RECIPIENT = re.compile(r'^\s*(?:kepada|bill\s+to|ditagihkan|pembeli|customer|pelanggan)\b', re.I)
 
 
-def _digits(value):
-    return re.sub(r'\D', '', value or '')
-
-
 def parse_amount(text):
     """'1.110.000,00' → 1110000.0 ; '1,110,000.00' → 1110000.0 ; '110.000' → 110000.0."""
     s = text.strip('.,')
     m = re.fullmatch(r'(.*)[.,](\d{1,2})', s)
     whole, cents = (m.group(1), m.group(2)) if m else (s, '0')
-    return float('%s.%s' % (_digits(whole) or '0', cents))
+    return float('%s.%s' % (digits(whole) or '0', cents))
 
 
 def parse_date(text):
@@ -49,9 +47,9 @@ def parse_bill_text(text, own_tax_id=None, own_name=None):
     """Kunci hasil sama dengan alat AI `extract_bill` (tanpa `lines`)."""
     text = text or ''
     out = {}
-    own = _digits(own_tax_id)
+    own = digits(own_tax_id)
     for m in re.finditer(r'NPWP[^\d\n]*(\d[\d. -]{13,28})', text, re.I):
-        number = _digits(m.group(1))
+        number = digits(m.group(1))
         if len(number) in (15, 16, 22) and number != own:
             out['vendor_tax_id'] = number
             break

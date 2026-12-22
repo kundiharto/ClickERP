@@ -4,6 +4,8 @@ import re
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
+from odoo.addons.clickerp_ai.models.ai_core import NOT_CONFIGURED
+
 from ..models.campaign import eval_domain
 from ..models.templates import TEMPLATES
 
@@ -63,6 +65,12 @@ class CampaignTemplateWizard(models.TransientModel):
     template = fields.Selection(selection='_get_templates', string='Templat', required=True)
     description = fields.Text(compute='_compute_description')
     side_effects = fields.Text('Ikut dibuat', compute='_compute_description')
+    uses_program = fields.Boolean(compute='_compute_description')
+    uses_list = fields.Boolean(compute='_compute_description')
+    loyalty_program_id = fields.Many2one('loyalty.program', 'Program Kupon', domain=[('program_type', '=', 'coupons')],
+                                         help='Kosongkan untuk memakai program bernama sama dengan templat, atau membuatnya bila belum ada.')
+    discount = fields.Float('Diskon Program Baru (%)', default=10)
+    list_id = fields.Many2one('mailing.list', 'Daftar Mailing', help='Kosongkan untuk memakai daftar bawaan templat.')
 
     @api.model
     def _get_templates(self):
@@ -74,18 +82,24 @@ class CampaignTemplateWizard(models.TransientModel):
         for w in self:
             w.has_activities = bool(w.campaign_id.activity_ids)
 
-    @api.depends('template')
+    @api.depends('template', 'loyalty_program_id', 'list_id', 'discount')
     def _compute_description(self):
         for w in self:
+            nodes = TEMPLATES.get(w.template, {}).get('activities', [])
+            w.uses_program = any(n.get('program') for n in nodes)
+            w.uses_list = any(n.get('lists') for n in nodes)
             w.description = TEMPLATES.get(w.template, {}).get('description', '')
-            w.side_effects = '\n'.join(self.env['marketing.campaign.templates'].side_effects(TEMPLATES.get(w.template)))
+            w.side_effects = '\n'.join(self.env['marketing.campaign.templates'].side_effects(
+                TEMPLATES.get(w.template), w.loyalty_program_id, w.list_id, w.discount))
 
     def action_apply(self):
         self.ensure_one()
         if self.campaign_id.state == 'running':
             raise UserError(self.env._('Hentikan kampanye sebelum memuat templat.'))
+        if self.uses_program and not self.loyalty_program_id and not 0 < self.discount <= 100:
+            raise UserError(self.env._('Diskon program kupon harus lebih dari 0 dan paling banyak 100 persen.'))
         campaign = self.campaign_id.with_context(campaign_replace_activities=self.replace_existing)
-        self.env['marketing.campaign.templates'].apply(campaign, self.template)
+        self.env['marketing.campaign.templates'].apply(campaign, self.template, program=self.loyalty_program_id, lists=self.list_id, discount=self.discount)
         return {'type': 'ir.actions.act_window', 'res_model': 'marketing.campaign', 'res_id': self.campaign_id.id,
                 'view_mode': 'form', 'target': 'current'}
 
@@ -121,14 +135,31 @@ class CampaignAiWizard(models.TransientModel):
     def _ask(self):
         return self.env['clickerp.ai.service'].ask_json('marketing.ai_campaign', AI_SYSTEM, self.prompt, max_tokens=3000)
 
+    def _generate_by_rule(self, target):
+        """Tanpa kunci AI: pakai templat bawaan yang paling cocok dengan deskripsi."""
+        Templates = self.env['marketing.campaign.templates']
+        key = Templates.match(self.prompt)
+        if not key:
+            raise UserError(self.env._('AI belum aktif dan deskripsinya tidak jelas cocok dengan satu templat. Pilih lewat "Muat Templat".'))
+        Templates.apply(target, key)
+        target.message_post(body=self.env._('Tanpa AI: templat "%s" dipakai karena paling cocok dengan deskripsi.', TEMPLATES[key]['name']))
+        return {'type': 'ir.actions.act_window', 'res_model': 'marketing.campaign', 'res_id': target.id, 'view_mode': 'form', 'target': 'current'}
+
     def action_generate(self):
         self.ensure_one()
         if self.campaign_id.state == 'running':
             raise UserError(self.env._('Hentikan kampanye sebelum membuat ulang aktivitasnya dengan AI.'))
         target = self.campaign_id.with_context(campaign_replace_activities=self.replace_existing)
         target._check_replace_activities()   # sebelum memanggil AI agar kuota tidak terbuang
+        Templates = self.env['marketing.campaign.templates']
         try:
-            spec = self.env['marketing.campaign.templates'].validate_ai_spec(self._ask())
+            answer = self._ask()
+        except UserError as exc:
+            if exc.args[0] != NOT_CONFIGURED:
+                raise
+            return self._generate_by_rule(target)
+        try:
+            spec = Templates.validate_ai_spec(answer)
         except (ValueError, KeyError, TypeError) as exc:
             raise UserError(self.env._('Rancangan AI tidak valid: %s', exc))
         campaign = self.env['marketing.campaign.templates'].apply_spec(target, spec)

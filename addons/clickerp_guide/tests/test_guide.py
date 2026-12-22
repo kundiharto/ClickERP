@@ -91,6 +91,8 @@ class TestGuideRules(TransactionCase):
         self.assertEqual(guides[0]['steps'], [])   # nilai bawaan dilengkapi
 
     def test_07_new_and_screen_scopes(self):
+        # panduan bawaan modul lain tidak ikut dihitung
+        self.env['clickerp.guide.rule'].search([('model', '=', 'res.partner')]).unlink()
         self._rule('baru', scope='new')
         self._rule('layar', scope='screen', title='Belum ada kontak', body='Klik Baru')
         self.assertEqual([g['code'] for g in self.service.for_new('res.partner')], ['baru'])

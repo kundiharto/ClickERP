@@ -41,7 +41,7 @@ class Product360(models.AbstractModel):
             sections.append(self._tbl(
                 self.env._('Permintaan kreatif yang berjalan'), [self.env._('Permintaan'), self.env._('Jenis'), self.env._('Status'), self.env._('Tenggat'), self.env._('Penghalang')],
                 [[cell(r.title, None, r._name, r.id), dict(r._fields['type'].selection)[r.type], cell(rlabels[r.state], 'warning' if r.blocker else 'info'),
-                  str(r.due_date or ''), (r.blocker or '').replace('\n', ' ')] for r in requests], self.env._('Tidak ada permintaan kreatif yang sedang berjalan.')))
+                  self._day(r.due_date, template), (r.blocker or '').replace('\n', ' ')] for r in requests], self.env._('Tidak ada permintaan kreatif yang sedang berjalan.')))
         Cat = self.env['pi.catalog']
         if Cat.has_access('read'):
             lines = self.env['pi.catalog.line'].search([('product_tmpl_id', '=', template.id)], limit=20)

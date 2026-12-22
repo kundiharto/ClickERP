@@ -28,6 +28,17 @@ SHADOW_FIELDS = ['name_normalized', 'entity_type', 'phone_e164', 'mobile_e164', 
 class ResPartner(models.Model):
     _inherit = 'res.partner'
 
+    @api.model
+    def _get_view(self, view_id=None, view_type='form', **options):
+        """NIK juga ditampilkan modul pajak di samping NPWP; bila begitu, jangan ulangi di tab Identitas & Duplikat."""
+        arch, view = super()._get_view(view_id, view_type, **options)
+        if view_type == 'form':
+            nodes = arch.xpath("//field[@name='clickerp_nik']")
+            for node in nodes[1:] if len(nodes) > 1 else []:
+                if node.xpath("ancestor::page[@name='dedupe']"):
+                    node.getparent().remove(node)
+        return arch, view
+
     # ---- sumber baru (bukan turunan)
     nitku_code = fields.Char('NITKU', index='btree_not_null', copy=False, help='NPWP 16 digit + 6 digit identitas cabang (22 digit).')
     clickerp_nik = fields.Char('NIK', copy=False, groups=NIK_GROUPS, help='16 digit. Hanya terlihat oleh Manajer Duplikat Kontak.')

@@ -7,6 +7,7 @@ from odoo import api, fields, models
 from odoo.exceptions import UserError
 
 from odoo.addons.clickerp_ai.models.ai_core import NOT_CONFIGURED
+from odoo.addons.clickerp_smartfill.lib.identifiers import normalize_tax_id
 
 from .rules import parse_bill_text
 
@@ -120,8 +121,9 @@ class AccountMove(models.Model):
         Partner = self.env['res.partner']
         vat = ''.join(ch for ch in (data.get('vendor_tax_id') or '') if ch.isalnum())
         if vat:
+            key = normalize_tax_id(vat)   # NPWP 15 digit lama = 16 digit berawalan 0
             for p in Partner.search([('vat', '!=', False)]):
-                if ''.join(ch for ch in p.vat if ch.isalnum()) == vat:
+                if ''.join(ch for ch in p.vat if ch.isalnum()) == vat or (key and normalize_tax_id(p.vat) == key):
                     return p, []
         name = (data.get('vendor_name') or '').strip()
         if not name:

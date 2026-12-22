@@ -48,6 +48,7 @@ export class BarcodeApp extends Component {
             lineDlg: null, // { line, move, qty }
             backorder: false,
             addDlg: null, // { q, results, qty }
+            linkDlg: null, // { code, q, results }
             cam: { on: false, error: "" },
             count: { rows: [], ctx: {}, showExpected: false },
             print: { kind: "product", q: "", results: [], sel: {} },
@@ -253,11 +254,17 @@ export class BarcodeApp extends Component {
             if (s.screen === "op" && s.doc) {
                 const res = await this.call("scan", { model: s.doc.model, res_id: s.doc.id, barcode: code, ctx: { ...s.ctx } });
                 this.afterScan(res);
+                if (res.status === "unknown") {
+                    await this.offerLink(code);
+                }
             } else if (s.screen === "count") {
                 const res = await this.call("count_scan", { barcode: code, ctx: { ...s.count.ctx } });
                 s.count.ctx = res.ctx || {};
                 s.count.rows = res.rows || [];
                 this.feedback(res);
+                if (res.status === "unknown") {
+                    await this.offerLink(code);
+                }
             } else {
                 await this.homeScan(code);
             }
@@ -304,7 +311,11 @@ export class BarcodeApp extends Component {
             return this.openList("picking", res.picking_type.id, res.picking_type.name);
         }
         if (res.type === "unknown") {
-            return this.feedback({ status: "unknown", message: `Kode "${code}" tidak dikenal.`, sound: "error" });
+            this.feedback({ status: "unknown", message: `Kode "${code}" tidak dikenal.`, sound: "error" });
+            if (res.can_link) {
+                this.state.linkDlg = { code, q: "", results: [] };
+            }
+            return;
         }
         this.feedback({ status: "warning", message: "Buka dokumen operasi dulu, lalu pindai barang.", sound: "warn" });
     }
@@ -500,6 +511,30 @@ export class BarcodeApp extends Component {
     }
     setAddLot(ev) {
         this.state.addDlg.lot = ev.target.value;
+    }
+    // Kode belum dikenal → tautkan ke produk yang sudah ada (hanya bila pengguna boleh mengubah produk).
+    async offerLink(code) {
+        const res = await this.call("resolve", { barcode: code });
+        if (res.type === "unknown" && res.can_link) {
+            this.state.linkDlg = { code, q: "", results: [] };
+        }
+    }
+    async onLinkSearch(ev) {
+        const dlg = this.state.linkDlg;
+        dlg.q = ev.target.value;
+        dlg.results = dlg.q.length >= 2 ? await this.call("search_products", { query: dlg.q }) : [];
+    }
+    async linkProduct(p) {
+        const code = this.state.linkDlg.code;
+        await this.call("link_barcode", { barcode: code, product_id: p.id });
+        this.state.linkDlg = null;
+        this.feedback({ status: "ok", message: `Kode "${code}" ditautkan ke ${p.name}.`, sound: "ok" });
+        if (this.state.screen !== "home") {
+            await this.handleCode(code);
+        }
+    }
+    closeLink() {
+        this.state.linkDlg = null;
     }
     closeAdd() {
         this.state.addDlg = null;

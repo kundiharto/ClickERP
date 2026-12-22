@@ -4,10 +4,12 @@ Bentuk jawaban generik supaya satu komponen tampilan dapat merendernya:
   bagian  = {'title', 'type': kv|table|timeline|note|alerts, ...}
   sel     = teks, atau {'text', 'badge': success|warning|danger|info|secondary, 'open': {'model', 'id'}}
 Bagian biaya/margin hanya dibangun untuk pemegang grup biaya; peran lain tidak pernah menerimanya."""
-from datetime import timedelta
+from datetime import datetime, timedelta
 
 from odoo import api, models
 from odoo.exceptions import AccessError
+from odoo.tools import format_date
+from odoo.tools.misc import formatLang
 
 COST = 'clickerp_pi_core.group_pi_cost'
 BASE = 'clickerp_pi_core.group_pi_user'
@@ -65,7 +67,7 @@ class Product360(models.AbstractModel):
             'eligibility': result['status'], 'eligibility_label': status_label.get(result['status'], ''),
             'eligibility_badge': ELIGIBILITY_BADGE.get(result['status'], 'secondary'),
             'eligible_until': self._local(until, template) if until else '',
-            'score': dossier['score'], 'spec_revision': template.pi_spec_revision, 'blocked': template.pi_blocked,
+            'score': dossier['score'], 'score_display': self._number(dossier['score']), 'spec_revision': template.pi_spec_revision, 'blocked': template.pi_blocked,
             'block_reason': template.pi_block_reason or '', 'tabs': self._visible_tabs(),
             'suggestions': self._suggestions(template, result, dossier, now),
             'actions': self._actions(template),
@@ -85,7 +87,25 @@ class Product360(models.AbstractModel):
     def _local(self, value, template):
         from odoo.addons.clickerp_pi_core.models.util import pi_timezone, utc_to_local
         local = utc_to_local(value - timedelta(seconds=1), pi_timezone(self.env, template.company_id or self.env.company))
-        return local.strftime('%d %b %Y') + ' 23:59 ' + local.tzname()
+        return '%s 23:59 %s' % (format_date(self.env, local.date()), local.tzname())
+
+    def _day(self, value, template=None):
+        """Tanggal menurut format bahasa pengguna; datetime UTC diubah ke tanggal lokal dulu."""
+        if not value:
+            return ''
+        if isinstance(value, datetime):
+            from odoo.addons.clickerp_pi_core.models.util import pi_timezone, utc_to_local
+            value = utc_to_local(value, pi_timezone(self.env, template and template.company_id or self.env.company)).date()
+        return format_date(self.env, value)
+
+    def _number(self, value):
+        """Angka menurut format bahasa pengguna, tanpa nol di belakang koma yang tidak perlu (maksimal 3 desimal)."""
+        digits = next(d for d in range(4) if d == 3 or round(value, d) == round(value, 3))
+        return formatLang(self.env, value, digits=digits)
+
+    def _price(self, value, currency):
+        """Memakai kode mata uang, bukan simbol: "$" bisa berarti USD atau SGD."""
+        return '%s %s' % (formatLang(self.env, value, digits=currency.decimal_places), currency.name)
 
     def _actions(self, template):
         out = [{'label': self.env._('Buka Produk'), 'action': {'type': 'ir.actions.act_window', 'res_model': 'product.template',
@@ -126,8 +146,8 @@ class Product360(models.AbstractModel):
         reasons = [[cell(r['code'], SEVERITY_BADGE.get(r['severity'])), r['message'], r.get('next_action') or ''] for r in result['reasons']]
         sections.append(self._tbl(self.env._('Kelayakan penawaran: alasan'), [self.env._('Kode'), self.env._('Alasan'), self.env._('Langkah')], reasons,
                                     self.env._('Tidak ada hambatan: semua persyaratan terpenuhi.')))
-        rows = [[p['label'], '%s' % p['weight'], '%s' % p['earned'], '; '.join(p['missing']) or cell('Lengkap', 'success')] for p in dossier['parts']]
-        sections.append(self._tbl(self.env._('Kelengkapan dossier: %s dari 100', dossier['score']),
+        rows = [[p['label'], self._number(p['weight']), self._number(p['earned']), '; '.join(p['missing']) or cell('Lengkap', 'success')] for p in dossier['parts']]
+        sections.append(self._tbl(self.env._('Kelengkapan dossier: %s dari 100', self._number(dossier['score'])),
                                     [self.env._('Bagian'), self.env._('Bobot'), self.env._('Nilai'), self.env._('Yang kurang')], rows, ''))
         return sections
 
@@ -183,7 +203,7 @@ class Product360(models.AbstractModel):
         else:
             lines = Line.search([('product_tmpl_id', '=', template.id)], order='id desc', limit=30)
             rows = [[cell(l.quotation_id.partner_id.display_name), cell(l.quotation_id.display_name, None, 'pi.supplier.quotation', l.quotation_id.id),
-                     '%s' % l.min_qty, '%s %s' % (l.unit_price, l.quotation_id.currency_id.name),
+                     self._number(l.min_qty), self._price(l.unit_price, l.quotation_id.currency_id),
                      cell(dict(l.quotation_id._fields['state'].selection).get(l.quotation_id.state, ''),
                           {'valid': 'success', 'verified': 'success', 'expiring': 'warning', 'expired': 'danger'}.get(l.quotation_id.state, 'secondary')),
                      self._local(l.quotation_id.valid_until, template) if l.quotation_id.valid_until else ''] for l in lines]
@@ -191,7 +211,7 @@ class Product360(models.AbstractModel):
                                                                         self.env._('Status'), self.env._('Berlaku sampai')], rows,
                                         self.env._('Belum ada kutipan pemasok untuk produk ini. Catat di Sourcing ▸ Kutipan Pemasok.')))
         infos = self.env['product.supplierinfo'].sudo().search([('product_tmpl_id', '=', template.id)], limit=30)
-        rows = [[cell(i.partner_id.display_name), '%s' % i.min_qty, '%s %s' % (i.price, i.currency_id.name), i.date_start and str(i.date_start) or '', i.date_end and str(i.date_end) or ''] for i in infos]
+        rows = [[cell(i.partner_id.display_name), self._number(i.min_qty), self._price(i.price, i.currency_id), self._day(i.date_start), self._day(i.date_end)] for i in infos]
         sections.append(self._tbl(self.env._('Harga beli di Odoo (product.supplierinfo)'),
                                     [self.env._('Pemasok'), self.env._('Jml min'), self.env._('Harga'), self.env._('Mulai'), self.env._('Akhir')], rows,
                                     self.env._('Belum ada harga beli tercatat.')))
@@ -210,9 +230,9 @@ class Product360(models.AbstractModel):
         rows = []
         for v in versions:
             row = [cell(v.display_name, None, 'pi.offer.version', v.id), cell(state_labels.get(v.state, v.state), {'active': 'success', 'approved': 'info', 'in_review': 'warning'}.get(v.state, 'secondary')),
-                   '%s %s' % (v.selling_price, v.currency_id.name), '%s' % v.warranty_months, '%s' % v.lead_time_days, str(v.valid_until_date or '')]
+                   self._price(v.selling_price, v.currency_id), self._number(v.warranty_months), self._number(v.lead_time_days), self._day(v.valid_until_date)]
             if has_cost:
-                row.append('%.1f' % v.margin_pct)
+                row.append(formatLang(self.env, v.margin_pct, digits=1))
             rows.append(row)
         sections.append(self._tbl(self.env._('Versi penawaran'), columns, rows, self.env._('Belum ada versi penawaran. Buat di Komersial ▸ Penawaran Komersial.'),
                                     [self._window(self.env._('Buka Penawaran'), template.action_pi_open_offers())]))
@@ -240,7 +260,7 @@ class Product360(models.AbstractModel):
                 items.append({'label': v['label'], 'status': 'missing', 'badge': 'secondary', 'status_label': self.env._('Belum dicatat'),
                               'left': 0, 'width': 0, 'text': ''})
         sections.append({'title': self.env._('Linimasa masa berlaku (8 jenis)'), 'type': 'timeline', 'items': items, 'today': round(pct(now), 2),
-                         'from': str(lo.date()), 'to': str(hi.date())})
+                         'from': self._day(lo, template), 'to': self._day(hi, template)})
         impacts = self.env['pi.spec.impact'].search([('product_tmpl_id', '=', template.id), ('res_model', '=', 'sale.order')], order='id desc', limit=20)
         sections.append(self._tbl(self.env._('Penawaran pelanggan terdampak perubahan spesifikasi'),
                                     [self.env._('Dokumen'), self.env._('Revisi'), self.env._('Status'), self.env._('Keterangan')],
@@ -289,7 +309,7 @@ class Product360(models.AbstractModel):
             lines = SaleLine.search([('product_id.product_tmpl_id', '=', template.id)], order='id desc', limit=20)
             sections.append(self._tbl(self.env._('Penawaran & pesanan penjualan'), [self.env._('Dokumen'), self.env._('Status'), self.env._('Jumlah'), self.env._('Harga')],
                                         [[cell(l.order_id.name, None, 'sale.order', l.order_id.id), dict(l.order_id._fields['state'].selection).get(l.order_id.state, ''),
-                                          '%s' % l.product_uom_qty, '%s' % l.price_unit] for l in lines], self.env._('Belum dipakai di penawaran/pesanan.')))
+                                          self._number(l.product_uom_qty), self._price(l.price_unit, l.currency_id)] for l in lines], self.env._('Belum dipakai di penawaran/pesanan.')))
         tasks = self.env['project.task'].search([('pi_origin_model', '=', 'product.template'), ('pi_origin_id', '=', template.id)], order='id desc', limit=10) \
             if self.env['project.task'].has_access('read') else self.env['project.task']
         sections.append(self._tbl(self.env._('Tugas lintas departemen'), [self.env._('Tugas'), self.env._('Penanggung jawab')],
@@ -325,4 +345,4 @@ class Product360(models.AbstractModel):
             return ''
         from odoo.addons.clickerp_pi_core.models.util import pi_timezone, utc_to_local
         local = utc_to_local(value, pi_timezone(self.env, template.company_id or self.env.company))
-        return local.strftime('%d %b %Y %H:%M')
+        return '%s %s' % (format_date(self.env, local.date()), local.strftime('%H:%M'))

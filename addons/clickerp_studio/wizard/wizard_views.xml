@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_report_wizard_form" model="ir.ui.view">
+        <field name="name">clickerp.studio.report.wizard.form</field>
+        <field name="model">clickerp.studio.report.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group>
+                        <field name="name" placeholder="mis. Penjualan per bulan"/>
+                        <field name="model_name"/>
+                        <field name="chart"/>
+                    </group>
+                    <group invisible="not model_name">
+                        <field name="group_field" widget="clickerp_studio_column"/>
+                        <field name="group_is_date" invisible="1"/>
+                        <field name="granularity" invisible="not group_is_date"/>
+                        <field name="measure_field" widget="clickerp_studio_column"/>
+                        <div class="text-muted small" colspan="2" invisible="measure_field">Kosong: menghitung banyaknya data.</div>
+                        <field name="operation" invisible="not measure_field"/>
+                    </group>
+                </group>
+                <field name="domain" widget="domain" options="{'model': 'model_name'}" invisible="not model_name"/>
+                <footer>
+                    <button name="action_create" type="object" string="Buat dan Buka" class="btn-primary"/>
+                    <button string="Batal" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_report_wizard" model="ir.actions.act_window">
+        <field name="name">Laporan Baru</field>
+        <field name="res_model">clickerp.studio.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+    <record id="view_automation_wizard_form" model="ir.ui.view">
+        <field name="name">clickerp.studio.automation.wizard.form</field>
+        <field name="model">clickerp.studio.automation.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group string="Kapan">
+                        <field name="name" placeholder="mis. Ingatkan PO besar"/>
+                        <field name="model_name"/>
+                        <field name="schedule"/>
+                        <field name="mode"/>
+                    </group>
+                    <group string="Apa yang Dilakukan">
+                        <field name="action_type"/>
+                        <field name="to" invisible="action_type == 'post_message'"/>
+                        <field name="text" placeholder="mis. Perlu dicek: {display_name}"/>
+                        <field name="days" invisible="action_type != 'create_activity'"/>
+                    </group>
+                </group>
+                <field name="domain" widget="domain" options="{'model': 'model_name'}" invisible="not model_name"/>
+                <div class="alert alert-info" role="status" invisible="not preview"><field name="preview" nolabel="1"/></div>
+                <footer>
+                    <button name="action_create" type="object" string="Aktifkan Otomasi" class="btn-primary"/>
+                    <button string="Batal" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_automation_wizard" model="ir.actions.act_window">
+        <field name="name">Otomasi Baru</field>
+        <field name="res_model">clickerp.studio.automation.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

@@ -40,8 +40,12 @@ class QualityAlertStage(models.Model):
 class QualityPoint(models.Model):
     _name = 'clickerp.quality.point'
     _description = 'Titik Kontrol Mutu'
-    _inherit = ['mail.thread']
+    _inherit = ['mail.thread', 'clickerp.smartfill.mixin']
     _order = 'sequence, id'
+
+    _zf_ui_tier = {'title': 'primary', 'test_type': 'primary', 'picking_type_ids': 'primary', 'operation_ids': 'primary',
+                   'product_ids': 'primary', 'category_ids': 'secondary', 'team_id': 'secondary', 'user_id': 'secondary', 'company_id': 'advanced'}
+    _zf_preset_fields = ['test_type', 'unit', 'norm', 'tolerance_min', 'tolerance_max', 'team_id', 'user_id']
 
     name = fields.Char('Referensi', default='Baru', copy=False, readonly=True)
     title = fields.Char('Judul', required=True, tracking=True)
