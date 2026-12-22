@@ -24,7 +24,7 @@ class Product360(models.AbstractModel):
         return [self._tbl(
             self.env._('Konten edukasi & artikel'), [self.env._('Konten'), self.env._('Jenis'), self.env._('Status'), self.env._('Rencana terbit')],
             [[cell(c.title, None, 'pi.content', c.id), self._label(c, 'type'), cell(self._label(c, 'state'), CONTENT_BADGE.get(c.state)),
-              str(c.planned_date or '')] for c in contents],
+              self._day(c.planned_date, template)] for c in contents],
             self.env._('Belum ada konten untuk produk ini. Buat dari Konten ▸ Ide Konten.'),
             [self._window(self.env._('Konten Produk'), template.action_pi_open_contents())])]
 
@@ -54,7 +54,7 @@ class Product360(models.AbstractModel):
             pub_rows.append([
                 cell(p.content_id.title, None, 'pi.publication', p.id), p.website_id.name, p.url or '',
                 cell(self._label(p, 'state'), PUB_BADGE.get(p.state)), 'V%s' % p.content_version_id.version_no,
-                str((p.last_updated_at or p.planned_date or ''))[:10], seo.get('title') or '',
+                self._day(p.last_updated_at or p.planned_date, template), seo.get('title') or '',
                 '%s' % p.http_status if p.http_status else ''])
         sections.append(self._tbl(
             self.env._('Publikasi konten'), [self.env._('Konten'), self.env._('Website'), self.env._('URL'), self.env._('Status'), self.env._('Versi'),

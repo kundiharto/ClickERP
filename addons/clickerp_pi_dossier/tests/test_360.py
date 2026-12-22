@@ -1,7 +1,8 @@
-from datetime import timedelta
+from datetime import date, datetime, timedelta
 
 from odoo.exceptions import AccessError
 from odoo.tests import tagged
+from odoo.tools.misc import formatLang
 
 from .common import DossierCommon
 
@@ -68,8 +69,10 @@ class Test360(DossierCommon):
         commercial = service.get_tab(product.id, 'commercial')['sections']
         self.assertNotIn('Margin %', texts(commercial))
         everything = str(header) + ''.join(str(service.get_tab(product.id, t['id'])) for t in header['tabs'])
-        self.assertIn('2000.0', everything, 'harga jual terlihat')
-        self.assertNotIn('1200.0', everything, 'harga beli tidak boleh bocor ke Sales')
+        forms = lambda value: [str(value), formatLang(self.env, value, digits=2), service._number(value)]
+        self.assertIn(formatLang(service.env, 2000.0, digits=2), everything, 'harga jual terlihat')
+        for form in forms(1200.0) + ['1.200', '1,200', '1200']:
+            self.assertNotIn(form, everything, 'harga beli tidak boleh bocor ke Sales')
         self.assertIn('Margin %', texts(self.svc(self.buyer).get_tab(product.id, 'commercial')['sections']))
 
     def test_sales_sees_selling_price_warranty_and_lead_time(self):
@@ -130,3 +133,22 @@ class Test360(DossierCommon):
             'line_ids': [(0, 0, {'product_tmpl_id': product.id, 'min_qty': 1.0, 'unit_price': 55.0})]})
         rows = self.svc().get_tab(product.id, 'sourcing')['sections'][0]['rows']
         self.assertEqual(len(rows), 1)
+
+    def test_numbers_and_dates_follow_the_user_language(self):
+        self.env['res.lang']._activate_lang('id_ID')
+        self.buyer.lang = 'id_ID'
+        product, version = self.ready('Format Indonesia')
+        service = self.svc().with_context(lang='id_ID')
+        self.assertEqual([service._number(v) for v in (13.3, 5.0, 1234.5)], ['13,3', '5', '1.234,5'])
+        header = service.get_header(product.id)
+        self.assertEqual(header['score_display'], service._number(header['score']))
+        sections = service.get_tab(product.id, 'commercial')['sections']
+        price = sections[0]['rows'][0][2]
+        self.assertTrue(price.endswith(' ' + version.currency_id.name), price)
+        self.assertRegex(price, r'^[\d.]+(,\d+)? ')
+        self.assertRegex(sections[1]['from'], r'^\d{2}/\d{2}/\d{4}$')
+
+    def test_datetime_is_shown_as_local_date(self):
+        """22:00 UTC tanggal 1 sudah tanggal 2 di Jakarta."""
+        self.env.company.tz = 'Asia/Jakarta'
+        self.assertEqual(self.svc()._day(datetime(2026, 3, 1, 22, 0)), self.svc()._day(date(2026, 3, 2)))
