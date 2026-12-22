@@ -1,3 +1,22 @@
+# PR_TERAKHIR — Dashboard utama dan design system (`clickerp_dashboard`, `clickerp_theme`)
+
+Di cabang `feat/dashboard` (worktree `dashboard`). Sudah di-commit, belum digabung, belum di-push. Rincian: `docs/dashboard.md`.
+
+## Yang selesai
+- Modul baru `clickerp_dashboard`: halaman Ringkasan dengan tujuh sudut pandang menurut hak akses, sidebar aplikasi permanen, pencarian global, rentang tanggal. Tanpa tabel baru; tiap angka membuka laporan sumbernya.
+- `clickerp_theme`: token warna, tema gelap (menu profil), huruf Inter, ikon Lucide. Warna utama semua modul bergeser ke ungu.
+- Modul lain: warna tetap di 14 berkas SCSS diganti token; `clickerp_insights` tidak lagi galat saat dua permintaan menyegarkan rekomendasi bersamaan; `clickerp_roles` (dependensi dan tes).
+
+## Belum
+- `clickerp_pi_dossier`, `clickerp_pi_analytics`, `clickerp_spreadsheet` belum disesuaikan untuk tema gelap.
+- Kinerja pada data besar; peran Supervisor Produksi dan Layanan di peramban; pembaca layar.
+- **Masalah lama, belum diperbaiki:** pengguna yang bukan Administrator sistem atau Manajer Duplikat Kontak mendapat "Akses Eror" (`clickerp_nik`) saat membuka formulir kontak tanpa NPWP. Penyebab: `clickerp_l10n_id_tax/models/res_partner.py` membaca NIK tanpa `sudo`, sedangkan `clickerp_partner_dedupe` membatasi field itu.
+
+## Hasil tes
+`0 failed, 0 error(s)` dari **1.187 tes** (571 + 616): regresi penuh seluruh modul ClickERP dalam dua bagian bersamaan. Setelah itu ada perbaikan kecil (tanggal yang belum diterapkan, ukuran laporan yang dibuka, warna gelap); yang diulang 57 tes: dashboard, tema, insights, uji asap tampilan, standar panduan, dan ikon, semua lulus. Satu tes render di peramban otomatis dilewati karena image Docker tidak punya `websocket-client` dan Chrome; tampilan diperiksa langsung di peramban.
+
+---
+
 # PR_TERAKHIR — Product Intelligence Fase 7: Analitik & Bantuan AI (`clickerp_pi_analytics`)
 
 Di cabang `feat/pi-analytics` (worktree `pi-analytics`). Sudah digabung ke `master`, belum di-push.

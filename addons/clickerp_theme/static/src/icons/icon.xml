@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="clickerp_theme.LucideIcon">
+        <svg class="ck-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+             aria-hidden="true" focusable="false"
+             t-att-width="this.props.size" t-att-height="this.props.size" t-att-stroke-width="this.props.stroke">
+            <t t-foreach="this.nodes" t-as="node" t-key="node_index">
+                <path t-if="node[0] === 'path'" t-att="node[1]"/>
+                <circle t-elif="node[0] === 'circle'" t-att="node[1]"/>
+                <rect t-elif="node[0] === 'rect'" t-att="node[1]"/>
+                <line t-elif="node[0] === 'line'" t-att="node[1]"/>
+                <polyline t-elif="node[0] === 'polyline'" t-att="node[1]"/>
+                <polygon t-elif="node[0] === 'polygon'" t-att="node[1]"/>
+                <ellipse t-elif="node[0] === 'ellipse'" t-att="node[1]"/>
+            </t>
+        </svg>
+    </t>
+</templates>

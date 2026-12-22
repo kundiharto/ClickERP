@@ -1,21 +1,21 @@
 .o_zf_zone {
-    border: 2px dashed var(--bs-border-color, #ced4da);
+    border: 2px dashed var(--bs-border-color, var(--ck-border-strong));
     border-radius: 8px;
     padding: 10px 12px;
     margin: 8px 0;
-    background: var(--bs-light, #f8f9fa);
+    background: var(--bs-light, var(--ck-surface-2));
     outline: none;
-    &:focus-within, &.o_zf_zone_drag { border-color: #714b67; background: #f4eef3; }
+    &:focus-within, &.o_zf_zone_drag { border-color: var(--ck-primary); background: var(--ck-surface-2); }
     .o_zf_head { margin-bottom: 6px; }
     .o_zf_text { resize: vertical; }
     .o_zf_actions { display: flex; gap: 8px; align-items: center; margin-top: 6px; }
     .o_zf_plan { margin-top: 10px; }
     .o_zf_table td, .o_zf_table th { vertical-align: middle; }
-    .o_zf_legend { color: #8a5a00; margin-bottom: 4px; }
+    .o_zf_legend { color: var(--ck-amber-ink); margin-bottom: 4px; }
 }
 // Sorotan keyakinan rendah (juga dipakai Field/daftar lewat patch)
-.o_zf_low { background-color: #fff3cd !important; }
-tr.o_zf_low > td { background-color: #fff3cd; }
+.o_zf_low { background-color: var(--ck-amber-soft) !important; }
+tr.o_zf_low > td { background-color: var(--ck-amber-soft); }
 .o_zf_badge_low { background: #f0ad4e; color: #fff; }
 .o_zf_badge_medium { background: #6c9bd1; color: #fff; }
 .o_zf_badge_high { background: #5cb85c; color: #fff; }

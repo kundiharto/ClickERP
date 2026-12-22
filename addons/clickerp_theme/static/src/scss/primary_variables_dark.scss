@@ -1,0 +1,58 @@
+// Variabel SCSS tema gelap. Dimuat paling depan di bundel *_dark sehingga mengalahkan nilai terang yang ber-!default.
+// Dirancang untuk ClickERP dari nama variabel di web/static/src/scss (Community); tidak memakai berkas Enterprise.
+$o-webclient-color-scheme: dark;
+
+// "Putih" = permukaan kartu dan "hitam" = teks terkuat, mengikuti cara Odoo memakai kedua variabel ini
+$o-white: #1d2030;
+$o-black: #ffffff;
+$o-gray-100: #13151f;
+$o-gray-200: #242839;
+$o-gray-300: #323750;
+$o-gray-400: #434966;
+$o-gray-500: #6f7593;
+$o-gray-600: #a0a4bd;
+$o-gray-700: #b9bdd2;
+$o-gray-800: #d6d9e8;
+$o-gray-900: #eceef8;
+$o-border-color: #30354c;
+
+$o-community-color: #8f7ce6;
+$o-brand-odoo: #8f7ce6;
+$o-brand-primary: #8f7ce6;
+$o-brand-secondary: #9aa0ba;
+$o-action: #a596f0;
+$o-main-link-color: #b3a5f5;
+
+$o-success: #37a583;
+$o-info: #4a9fd4;
+$o-warning: #e0a03c;
+$o-danger: #ea5a76;
+$o-theme-text-colors: ("success": #7fd6b8, "info": #86c6ee, "warning": #f2bf72, "danger": #f79aab);
+
+$o-view-background-color: #1d2030;
+$o-shadow-color: #000000;
+$o-form-lightsecondary: #323750;
+$o-component-active-color: #ffffff;
+$o-component-active-bg: #37315f;
+$o-list-group-active-bg: #37315f;
+
+// Label dan lencana berwarna: latar gelap, teks terang
+$o-colors-border: #8f8f8f, #d76a58, #cc7724, #c09910, #179dc5, #b271c6, #af8563, #17a49d, #5d8ee4, #d06792, #4ca65a, #8f7ede;
+$o-colors-bg-subtle: #3a3d4d, #4a2a26, #47301c, #41371a, #17394a, #402b4a, #40342b, #16403e, #25375c, #4a2838, #1f3f28, #332d57;
+$o-colors-text-emphasis: #d7d7d7, #fedbd5, #fedec5, #f4dc9d, #c2ecfe, #ebcaf6, #f2e1d4, #aef4ee, #c3d9fe, #fec5d9, #bae5bd, #e4e1fe;
+
+$o-navbar-background: #181a27;
+$o-navbar-entry-color: #b9bdd2;
+$o-navbar-entry-color--hover: #ffffff;
+$o-navbar-entry-bg--hover: rgba(143, 124, 230, .16);
+$o-navbar-entry-color--active: #cfc6fb;
+$o-navbar-entry-bg--active: rgba(143, 124, 230, .24);
+$o-navbar-brand-color: #eceef8;
+
+// Tombol utama: latar ungu, teks putih (bukan $o-white, yang di tema ini adalah permukaan)
+$o-btns-bs-override: ("primary": (
+    background: #7965d8, border: #7965d8, color: #ffffff,
+    hover-background: #8673e0, hover-border: #8673e0, hover-color: #ffffff,
+    active-background: #37315f, active-border: #8f7ce6, active-color: #ffffff,
+    disabled-background: #7965d8, disabled-border: #7965d8, disabled-color: #ffffff,
+));

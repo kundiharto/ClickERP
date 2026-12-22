@@ -1,0 +1,47 @@
+// Nilai token untuk tema gelap: permukaan bertingkat (makin dekat makin terang), aksen dinaikkan terangnya.
+:root {
+    --ck-bg: #13151f;
+    --ck-sidebar: #181a27;
+    --ck-surface: #1d2030;
+    --ck-surface-2: #242839;
+    --ck-border: #2b2f43;
+    --ck-border-strong: #3a3f58;
+
+    --ck-text: #eceef8;
+    --ck-text-2: #a6aac2;
+
+    --ck-primary: #8f7ce6;
+    --ck-primary-strong: #b3a5f5;
+    --ck-primary-soft: #2e2a4d;
+    --ck-on-primary: #ffffff;
+    --ck-solid: #7965d8;
+    --ck-nav-active: #2e2a4d;
+
+    --ck-violet-soft: #2e2a4d; --ck-violet-ink: #b9adf7;
+    --ck-mint-soft: #1b3a33;   --ck-mint-ink: #83d5b7;
+    --ck-coral-soft: #432b28;  --ck-coral-ink: #f5ac97;
+    --ck-blue-soft: #233253;   --ck-blue-ink: #9db7f7;
+    --ck-amber-soft: #3e3222;  --ck-amber-ink: #f2bf72;
+    --ck-rose-soft: #452634;   --ck-rose-ink: #f7a1b3;
+
+    --ck-chart-1: #8f7ce6;
+    --ck-chart-2: #dd7a60;
+    --ck-chart-3: #5b83e8;
+    --ck-chart-4: #37a583;
+    --ck-chart-5: #c98a2a;
+    --ck-chart-other: #5d6280;
+    --ck-chart-compare: #7f84a0;
+    --ck-chart-grid: #282c3f;
+
+    --ck-shadow: 0 1px 2px rgba(0, 0, 0, .25), 0 8px 20px rgba(0, 0, 0, .18);
+    --ck-shadow-hover: 0 2px 4px rgba(0, 0, 0, .3), 0 14px 30px rgba(0, 0, 0, .3);
+    --ck-shadow-pop: 0 10px 36px rgba(0, 0, 0, .5);
+    --ck-highlight: inset 0 1px 0 rgba(255, 255, 255, .04);
+}
+
+// Kotak peringatan Bootstrap tetap berlatar terang di bundel gelap Odoo; samakan dengan token
+@each $name, $tone in (warning: amber, info: blue, danger: rose, success: mint) {
+    .alert-#{$name} { background-color: var(--ck-#{$tone}-soft); color: var(--ck-#{$tone}-ink); border-color: transparent; }
+    .bg-#{$name}-subtle { background-color: var(--ck-#{$tone}-soft) !important; }
+    .text-#{$name}-emphasis { color: var(--ck-#{$tone}-ink) !important; }
+}
