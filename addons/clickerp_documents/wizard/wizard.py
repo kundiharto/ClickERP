@@ -198,6 +198,32 @@ class UploadWizard(models.TransientModel):
                                     'clickerp_documents.folder_inbox', raise_if_not_found=False))
     tag_ids = fields.Many2many('clickerp.documents.tag', 'clickerp_doc_upwiz_tag_rel', 'wizard_id', 'tag_id', string='Label')
     attachment_ids = fields.Many2many('ir.attachment', 'clickerp_doc_upwiz_att_rel', 'wizard_id', 'attachment_id', string='File')
+    sort_by_name = fields.Boolean('Rapikan otomatis', default=True,
+                                  help='Berkas yang namanya menyebut nama sebuah folder langsung disimpan di folder itu; sisanya di folder di atas.')
+    duplicate_note = fields.Text(compute='_compute_duplicate_note')
+
+    @api.depends('attachment_ids')
+    def _compute_duplicate_note(self):
+        """Berkas terpilih yang isinya sama persis dengan dokumen yang boleh dilihat pengguna."""
+        Doc, Att = self.env['clickerp.documents.document'], self.env['ir.attachment'].sudo()
+        for w in self:
+            lines = []
+            for att in w.attachment_ids:
+                src = att._origin.sudo()
+                twins = Att.search([('res_model', '=', Doc._name), ('res_field', '=', 'datas'), ('checksum', '=', src.checksum)]) if src.checksum else Att
+                docs = Doc.search([('id', 'in', twins.mapped('res_id'))], limit=3)
+                if docs:
+                    lines.append(self.env._('%(file)s sama persis dengan: %(docs)s', file=att.name, docs=', '.join(docs.mapped('name'))))
+            w.duplicate_note = '\n'.join(lines) or False
+
+    def _sort_by_name(self, docs):
+        Folder = self.env['clickerp.documents.folder']
+        candidates = Folder.search([('section', '=', 'company'), ('id', '!=', self.folder_id.id)]).filtered(
+            lambda f: f.effective_internal == 'edit' or self.env.user in f.editor_ids)
+        for item in Folder._rule_sort(docs, candidates)['items']:
+            doc = docs.browse(item['id'])
+            doc.folder_id = item['folder_id']
+            doc.message_post(body=self.env._('Diurutkan dengan aturan. %s', item['reason']))
 
     def action_upload(self):
         self.ensure_one()
@@ -211,5 +237,7 @@ class UploadWizard(models.TransientModel):
                 'folder_id': self.folder_id.id, 'tag_ids': [(6, 0, self.tag_ids.ids)],
             })
         self.attachment_ids.sudo().unlink()
+        if self.sort_by_name:
+            self._sort_by_name(docs)
         return {'type': 'ir.actions.act_window', 'name': self.env._('Dokumen'), 'res_model': Doc._name,
                 'view_mode': 'list,form', 'domain': [('id', 'in', docs.ids)]}

@@ -5,3 +5,5 @@
 .clickerp_bar_value { width: 120px; flex: 0 0 120px; font-variant-numeric: tabular-nums; font-size: .85rem; }
 .clickerp_bar { height: 14px; border-radius: 7px; background: linear-gradient(90deg, var(--ck-solid), #818cf8); }
 .clickerp_swatch { width: 12px; height: 12px; border-radius: 3px; flex: 0 0 12px; }
+.o_field_clickerp_studio_column .o_model_field_selector { cursor: pointer; min-height: 2rem; border-bottom: 1px solid var(--ck-border); }
+.o_field_clickerp_studio_column .o_model_field_selector_value:empty::before { content: "Pilih kolom…"; color: var(--ck-text-2); }

@@ -45,6 +45,11 @@
                     <field name="campaign_id" invisible="1"/>
                     <field name="template" widget="radio"/>
                     <field name="description"/>
+                    <field name="uses_program" invisible="1"/>
+                    <field name="uses_list" invisible="1"/>
+                    <field name="loyalty_program_id" invisible="not uses_program" options="{'no_create': True}" placeholder="Pakai yang sudah ada…"/>
+                    <field name="discount" invisible="not uses_program or loyalty_program_id"/>
+                    <field name="list_id" invisible="not uses_list" options="{'no_create': True}" placeholder="Pakai yang sudah ada…"/>
                     <field name="side_effects" invisible="not side_effects"/>
                 </group>
                 <field name="has_activities" invisible="1"/>

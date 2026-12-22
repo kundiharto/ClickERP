@@ -24,6 +24,11 @@
         <field name="model">clickerp.quality.point</field>
         <field name="arch" type="xml">
             <form>
+                <header>
+                    <button name="action_zf_apply_preset" type="object" string="Terapkan Preset" invisible="not id"/>
+                    <button name="action_zf_save_preset" type="object" string="Simpan sebagai Preset" invisible="not id"/>
+                    <field name="zf_meta" invisible="1"/>
+                </header>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
                         <button name="action_view_checks" type="object" class="oe_stat_button" icon="check_box">

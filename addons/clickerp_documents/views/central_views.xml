@@ -24,7 +24,9 @@
                     <field name="folder_id" options="{'no_create': True}"/>
                     <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
                     <field name="attachment_ids" widget="many2many_binary" string="File"/>
+                    <field name="sort_by_name"/>
                 </group>
+                <div class="alert alert-warning" role="alert" invisible="not duplicate_note"><field name="duplicate_note" nolabel="1"/></div>
                 <footer>
                     <button name="action_upload" type="object" string="Unggah" class="btn-primary"/>
                     <button special="cancel" string="Batal"/>

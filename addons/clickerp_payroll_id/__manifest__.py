@@ -8,7 +8,7 @@
     'category': 'Human Resources/Payroll',
     'author': 'ClickERP',
     'license': 'LGPL-3',
-    'depends': ['clickerp_payroll'],
+    'depends': ['clickerp_payroll', 'clickerp_smartfill'],
     'data': [
         'data/parameters.xml',
         'data/structure.xml',

@@ -22,18 +22,24 @@
                             <span>Keyakinan:</span>
                             <span class="badge" t-att-class="this.confidenceClass" t-out="Math.round(this.state.parsed.confidence * 100) + '%'"/>
                         </div>
-                        <table class="table table-sm mt-2 mb-1">
-                            <tr t-foreach="this.parsedRows" t-as="row" t-key="row.label">
-                                <td t-out="row.label"/>
-                                <td t-out="row.text"/>
-                                <td><span t-if="row.ok" class="text-success">cocok</span><span t-else="" class="text-danger">tidak cocok master</span></td>
-                            </tr>
+                        <div t-if="!this.state.rows.length" class="small text-muted">Tidak ada yang berubah dari alamat sekarang.</div>
+                        <table t-else="" class="table table-sm mt-2 mb-1">
+                            <thead><tr><th>Pakai</th><th>Bagian</th><th>Sekarang</th><th>Menjadi</th><th/></tr></thead>
+                            <tbody>
+                                <tr t-foreach="this.state.rows" t-as="row" t-key="row.key">
+                                    <td><input type="checkbox" class="form-check-input" t-att-checked="row.use" t-att-aria-label="row.label" t-on-change="(ev) => { row.use = ev.target.checked; }"/></td>
+                                    <td t-out="row.label"/>
+                                    <td class="text-muted" t-out="row.now || '—'"/>
+                                    <td t-out="row.next || '(dikosongkan)'"/>
+                                    <td><span t-if="row.confidence === 'high'" class="text-success">yakin</span><span t-elif="row.confidence === 'low'" class="text-danger">perlu dicek</span><span t-else="" class="text-warning">mungkin</span></td>
+                                </tr>
+                            </tbody>
                         </table>
                         <div t-foreach="this.state.parsed.warnings" t-as="w" t-key="w_index" class="text-warning small" t-out="w"/>
-                        <div t-if="this.val('street') or this.val('zip')" class="small text-warning">Akan mengganti alamat sekarang: <t t-out="this.readonlyText"/></div>
-                        <button type="button" class="btn btn-sm btn-success mt-1" t-on-click="() => this.applyParsed()">Terapkan</button>
+                        <button type="button" class="btn btn-sm btn-success mt-1" t-att-disabled="!this.state.rows.some((r) => r.use)" t-on-click="() => this.applyParsed()">Terapkan yang dicentang</button>
                     </div>
                 </div>
+                <div t-if="this.state.undo" class="mb-2 small">Alamat diisi dari teks tempelan. <button type="button" class="btn btn-sm btn-link p-0" t-on-click="() => this.undoParsed()">Urungkan</button></div>
                 <div class="mb-2">
                     <label class="form-label mb-0">Negara</label>
                     <select class="form-select form-select-sm" t-on-change="(ev) => this.onCountryChange(ev)">

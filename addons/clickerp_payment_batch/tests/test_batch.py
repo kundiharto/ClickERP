@@ -158,3 +158,16 @@ class TestBatch(TransactionCase):
         user = self.env['res.users'].create({'name': 'Biasa', 'login': 'biasa_pb', 'group_ids': [(6, 0, [self.env.ref('base.group_user').id])]})
         with self.assertRaises(AccessError):
             self.env['account.batch.payment'].with_user(user).search([])
+
+    def test_batches_ranked_with_reason(self):
+        """Beberapa batch berjumlah sama: yang nomornya tertulis di mutasi berada di atas dan bertanda yakin (ZF-026)."""
+        a = self.env['account.batch.payment'].browse(self._inbound().action_clickerp_create_batch()['res_id'])
+        b = self.env['account.batch.payment'].browse(self._inbound().action_clickerp_create_batch()['res_id'])
+        (a | b).validate_batch()
+        st = self.env['account.bank.statement.line'].create({'journal_id': self.journal.id, 'date': D, 'payment_ref': f'TRSF {b.name}', 'amount': a.amount})
+        got = st.clickerp_batches()
+        self.assertEqual([x['id'] for x in got], [b.id, a.id])
+        self.assertEqual([x['confidence'] for x in got], ['high', 'low'])
+        self.assertIn('Nomor', got[0]['why'])
+        st.payment_ref = 'TRSF'
+        self.assertEqual({x['confidence'] for x in st.clickerp_batches()}, {'low'})

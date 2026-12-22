@@ -6,7 +6,7 @@
     'category': 'Manufacturing/Quality',
     'author': 'ClickERP',
     'license': 'LGPL-3',
-    'depends': ['stock', 'mrp', 'mail', 'clickerp_mrp_shopfloor'],
+    'depends': ['stock', 'mrp', 'mail', 'clickerp_mrp_shopfloor', 'clickerp_smartfill'],
     'data': [
         'security/quality_security.xml',
         'security/ir.access.csv',

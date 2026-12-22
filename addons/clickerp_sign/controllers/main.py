@@ -69,6 +69,9 @@ class SignController(http.Controller):
             else:
                 control = '<input type="text" %s placeholder="%s" value="%s"%s>' % (attrs, escape(item.placeholder or ''), escape(auto), ro)
             fields_html.append(label + tip + control)
+        if any(i.type in ('signature', 'initial') for i in signer._items()):
+            fields_html.append('<label><input type="checkbox" id="remember"> Ingat tanda tangan saya di peramban ini</label>'
+                               '<div class="small">Tersimpan hanya di perangkat ini, tidak dikirim ke server. Jangan dicentang di komputer bersama.</div>')
         form = ('<div class="card" id="form"><h3>Isian Anda</h3>%s<div id="msg"></div>'
                 '<button type="button" id="submit">Tandatangani</button><button type="button" class="secondary" id="decline">Tolak</button></div>') % ''.join(fields_html)
         script = '<script>window.SIGN_TOKEN=%r;window.SIGN_NEEDS_OTP=%s;</script><script src="/clickerp_sign/static/src/public/sign_page.js"></script>' % (

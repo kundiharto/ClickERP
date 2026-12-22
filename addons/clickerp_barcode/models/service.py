@@ -100,6 +100,35 @@ class ClickerpBarcodeService(models.AbstractModel):
 
     @api.model
     def resolve(self, barcode, context=None):
+        """Arti sebuah kode, dengan asal dan tingkat keyakinannya (kontrak SmartFill: source, confidence).
+        Kode yang tidak dikenal membawa `can_link`: pengguna ini boleh menautkannya ke produk."""
+        out = self._resolve(barcode, context)
+        kind = out['type']
+        if kind == 'unknown':
+            out['can_link'] = bool(out['barcode']) and self.env['product.product'].has_access('write')
+            return out
+        sure = not (kind == 'gs1' and not out.get('product')) and len(out.get('lots') or [1]) == 1
+        return {**out, 'source': 'rule' if kind in ('command', 'gs1') else 'lookup', 'confidence': 'high' if sure else 'medium'}
+
+    @api.model
+    def link_barcode(self, barcode, product_id):
+        """Tautkan kode yang belum dikenal ke produk yang sudah ada. Barcode yang sudah terisi tidak pernah diganti."""
+        self._check_access()
+        code = (barcode or '').strip()
+        product = self.env['product.product'].browse(int(product_id)).exists()
+        if not product or not code:
+            raise UserError(self.env._('Pilih produk dan pindai kodenya dulu.'))
+        product.check_access('write')
+        if self._resolve(code)['type'] != 'unknown':
+            raise UserError(self.env._('Kode "%s" sudah dipakai.', code))
+        if product.barcode:
+            raise UserError(self.env._('%(product)s sudah punya barcode %(code)s. Ubah lewat form produk bila memang diganti.',
+                                       product=product.display_name, code=product.barcode))
+        product.barcode = code
+        return self.resolve(code)
+
+    @api.model
+    def _resolve(self, barcode, context=None):
         """Resolusi dasar sebuah kode (tanpa mengubah apa pun). Urutan: perintah, GS1 (bila aktif), produk,
         kemasan, lokasi, paket, tipe paket, lot, tipe operasi, dokumen (operasi/batch/MO), tidak dikenal."""
         self._check_access()

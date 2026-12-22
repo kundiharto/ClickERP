@@ -80,8 +80,20 @@ class AppraisalFeedbackWizard(models.TransientModel):
         if appraisal:
             survey = appraisal.template_id.survey_id or self.env['survey.survey'].search([], limit=1)
             res.update(survey_id=survey.id, deadline=appraisal.date_close,
-                       subject=self.env._('Mohon umpan balik untuk %s', appraisal.employee_id.name))
+                       subject=self.env._('Mohon umpan balik untuk %s', appraisal.employee_id.name),
+                       partner_ids=[(6, 0, self._default_recipients(appraisal).ids)])
         return res
+
+    @api.model
+    def _default_recipients(self, appraisal, limit=10):
+        """Usulan penerima: bawahan langsung dan rekan satu atasan yang punya akun. Bisa diubah sebelum dikirim."""
+        emp = appraisal.employee_id
+        Emp = self.env['hr.employee'].sudo()
+        people = Emp.search([('parent_id', '=', emp.id)], limit=limit)
+        if emp.sudo().parent_id:
+            people |= Emp.search([('parent_id', '=', emp.sudo().parent_id.id), ('id', '!=', emp.id)], limit=limit)
+        people = people.filtered(lambda e: e.user_id and e.company_id == emp.sudo().company_id)[:limit]
+        return people.user_id.partner_id.sudo(False)
 
     @api.model
     def _notify(self, answer):

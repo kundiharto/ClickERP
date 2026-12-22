@@ -5,6 +5,8 @@ Dipakai oleh SmartFillService dan oleh profil modul lain. Setiap hasil berbentuk
 """
 import re
 
+from ..lib.identifiers import normalize_phone_e164
+
 SOURCES = ('rule', 'lookup', 'ai')
 CONFIDENCES = ('high', 'medium', 'low')
 
@@ -51,14 +53,8 @@ def to_number(text):
 
 def normalize_phone(raw):
     """Nomor telepon Indonesia → bentuk +62…; kembalikan None bila tampak bukan nomor."""
-    digits = re.sub(r'[^\d+]', '', raw or '')
-    if digits.startswith('+'):
-        digits = digits[1:]
-    if digits.startswith('0'):
-        digits = '62' + digits[1:]
-    if not (digits.startswith('62') and 10 <= len(digits) <= 15):
-        return None
-    return '+' + digits
+    phone = normalize_phone_e164(raw)
+    return phone if phone.startswith('+62') else None
 
 
 def parse_contact(text):

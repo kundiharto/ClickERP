@@ -82,7 +82,9 @@
                                                     <div class="fw-semibold small mb-1">Batch</div>
                                                     <t t-foreach="this.state.panel.batches" t-as="b" t-key="b.id">
                                                         <div class="clickerp_item d-flex align-items-center gap-2">
-                                                            <div class="flex-grow-1"><b t-out="b.name"/> · <t t-out="b.count"/> pembayaran · <t t-out="b.date"/></div>
+                                                            <div class="flex-grow-1"><b t-out="b.name"/> · <t t-out="b.count"/> pembayaran · <t t-out="b.date"/> <span class="small text-muted" t-out="b.why"/></div>
+                                                            <span t-if="b.confidence === 'high'" class="badge text-bg-success">Yakin</span>
+                                                            <span t-elif="b.confidence === 'low'" class="badge text-bg-warning">Perlu dicek</span>
                                                             <div class="text-end" t-out="this.fmt(b.amount)"/>
                                                             <button class="btn btn-sm btn-outline-primary" t-on-click="() => this.applyBatch(line, b)">Cocokkan batch</button>
                                                         </div>

@@ -1,5 +1,9 @@
 """Templat kampanye bawaan ("Muat Templat"). Setiap templat: target, pemicu, dan pohon aktivitas."""
+import re
+
 from odoo import models
+
+STOP = {'kirim', 'email', 'kontak', 'lalu', 'setelah', 'jika', 'hari', 'yang', 'untuk', 'kepada', 'tunggu', 'setiap', 'pada', 'buat', 'kampanye'}
 
 TEMPLATES = {
     'welcome': {
@@ -110,37 +114,48 @@ class MarketingTemplates(models.AbstractModel):
         """Templat yang bisa dipakai: model targetnya harus terpasang."""
         return {k: v for k, v in TEMPLATES.items() if v['model'] in self.env}
 
-    def side_effects(self, spec):
+    def side_effects(self, spec, program=None, lists=None, discount=10):
         """Catatan di luar kampanye yang akan ikut dibuat (daftar mailing, program kupon), agar terlihat sebelum diterapkan."""
         out = []
         for node in (spec or {}).get('activities', []):
-            for name in node.get('lists') or []:
+            for name in (node.get('lists') or []) if not lists else []:
                 if not self.env['mailing.list'].search_count([('name', '=', name)], limit=1):
                     out.append(self.env._('Daftar mailing "%s"', name))
-            if node.get('program') and not self.env['loyalty.program'].search_count([('name', '=', node['program'])], limit=1):
-                out.append(self.env._('Program kupon "%s" (diskon 10%%)', node['program']))
+            if node.get('program') and not program and not self.env['loyalty.program'].search_count([('name', '=', node['program'])], limit=1):
+                out.append(self.env._('Program kupon "%(name)s" (diskon %(pct)g%%)', name=node['program'], pct=discount))
         return list(dict.fromkeys(out))
 
-    def apply(self, campaign, key):
+    def match(self, text):
+        """Kunci templat yang paling cocok dengan deskripsi bebas (tanpa AI), atau None bila tidak jelas."""
+        def words(value):
+            return {w for w in re.findall(r'\w+', (value or '').lower()) if len(w) > 3 and w not in STOP}
+        have = words(text)
+        scores = {k: 2 * len(words(v['name']) & have) + len((words(v['description']) - words(v['name'])) & have) for k, v in self.get_available().items()}
+        best = max(scores.values(), default=0)
+        top = [k for k, v in scores.items() if v == best]
+        return top[0] if best >= 2 and len(top) == 1 else None
+
+    def apply(self, campaign, key, **choices):
         tpl = TEMPLATES[key]
         if tpl['model'] not in self.env:
             raise ValueError(tpl['model'])
-        return self.apply_spec(campaign, tpl)
+        return self.apply_spec(campaign, tpl, **choices)
 
-    def _coupon_program(self, name):
+    def _coupon_program(self, name, discount=10):
         Program = self.env['loyalty.program']
         program = Program.search([('name', '=', name)], limit=1)
         if program:
             return program
         return Program.create({
             'name': name, 'program_type': 'coupons',
-            'reward_ids': [(0, 0, {'reward_type': 'discount', 'discount': 10, 'discount_mode': 'percent', 'discount_applicability': 'order'})],
+            'reward_ids': [(0, 0, {'reward_type': 'discount', 'discount': discount, 'discount_mode': 'percent', 'discount_applicability': 'order'})],
         })
 
-    def apply_spec(self, campaign, tpl):
-        """Terapkan spesifikasi (templat bawaan atau hasil AI yang sudah divalidasi) ke kampanye."""
+    def apply_spec(self, campaign, tpl, program=None, lists=None, discount=10):
+        """Terapkan spesifikasi (templat bawaan atau hasil AI yang sudah divalidasi) ke kampanye.
+        `program`/`lists` = pilihan pengguna, dipakai sebagai ganti membuat yang baru."""
         campaign._check_replace_activities()
-        made_outside = self.side_effects(tpl)
+        made_outside = self.side_effects(tpl, program, lists, discount)
         model = self.env['ir.model']._get(tpl['model'])
         vals = {'model_id': model.id, 'trigger_type': tpl['trigger'], 'domain': tpl.get('domain', '[]')}
         if tpl.get('date_field'):
@@ -169,12 +184,12 @@ class MarketingTemplates(models.AbstractModel):
             if node.get('update_field'):
                 a['update_field_id'] = self.env['ir.model.fields']._get(tpl['model'], node['update_field']).id
             if node.get('lists'):
-                lists = self.env['mailing.list']
-                for n in node['lists']:
-                    lists |= self.env['mailing.list'].search([('name', '=', n)], limit=1) or self.env['mailing.list'].create({'name': n})
-                a['list_ids'] = [(6, 0, lists.ids)]
+                targets = lists or self.env['mailing.list']
+                for n in node['lists'] if not lists else []:
+                    targets |= targets.search([('name', '=', n)], limit=1) or targets.create({'name': n})
+                a['list_ids'] = [(6, 0, targets.ids)]
             if node.get('program'):
-                a['loyalty_program_id'] = self._coupon_program(node['program']).id
+                a['loyalty_program_id'] = (program or self._coupon_program(node['program'], discount)).id
             made[node['key']] = Act.create(a)
         for node in tpl['activities']:
             if node.get('source'):
