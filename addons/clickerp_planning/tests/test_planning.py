@@ -2,7 +2,7 @@ from datetime import datetime, timedelta
 
 from odoo import fields
 from odoo.exceptions import AccessError, UserError, ValidationError
-from odoo.tests import HttpCase, tagged
+from odoo.tests import Form, HttpCase, tagged
 from odoo.tests.common import TransactionCase
 
 S = 'clickerp.planning.slot'
@@ -206,3 +206,32 @@ class TestPlanningBundle(HttpCase):
         content = ''.join(self.url_open(u).text for u in urls)
         self.assertIn('clickerp_planning_grid', content)
         self.assertIn('clickerp_planning.Grid', content)
+
+
+@tagged('post_install', '-at_install', 'clickerp_planning', 'zf_gate')
+class TestTemplateOnchange(TransactionCase):
+    """Templat shift memakai zona waktu pengguna dan tidak menimpa koreksi manual (ZF-029)."""
+
+    def setUp(self):
+        super().setUp()
+        self.env.user.tz = 'Asia/Jakarta'
+        self.role = self.env.ref('clickerp_planning.role_cashier')
+        self.role2 = self.env.ref('clickerp_planning.role_technician')
+        self.tpl = self.env['clickerp.planning.template'].create({'name': 'Pagi Uji', 'start_time': 8.0, 'duration': 8.0, 'role_id': self.role.id})
+
+    def test_template_hour_is_local(self):
+        f = Form(self.env['clickerp.planning.slot'])
+        f.start_datetime = datetime(2035, 3, 5, 3, 0)
+        f.template_id = self.tpl
+        self.assertEqual(f.start_datetime, datetime(2035, 3, 5, 1, 0))   # 08:00 WIB = 01:00 UTC
+        self.assertEqual(f.end_datetime, datetime(2035, 3, 5, 9, 0))
+
+    def test_manual_time_and_role_are_kept(self):
+        f = Form(self.env['clickerp.planning.slot'])
+        f.start_datetime = datetime(2035, 3, 5, 3, 0)
+        f.role_id = self.role2
+        f.template_id = self.tpl
+        self.assertEqual(f.role_id, self.role2)
+        f.start_datetime = datetime(2035, 3, 6, 4, 30)
+        self.assertEqual(f.start_datetime, datetime(2035, 3, 6, 4, 30))
+        self.assertGreater(f.end_datetime, f.start_datetime)

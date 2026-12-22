@@ -27,12 +27,13 @@ class TestDigitize(TransactionCase):
     def setUpClass(cls):
         super().setUpClass()
         cls.company = cls.env.company
+        cls.env.ref('base.IDR').active = True
         cls.company.clickerp_digitize_mode = 'manual'
         cls.vendor = cls.env['res.partner'].create({'name': 'PT Pemasok Digital', 'vat': '012345678999000'})
         cls.tax = cls.env['account.tax'].create({'name': 'PPN 11% Uji Digitalisasi', 'amount': 11, 'amount_type': 'percent', 'type_tax_use': 'purchase'})
 
     def _bill(self, attach=True):
-        m = self.env['account.move'].create({'move_type': 'in_invoice', 'invoice_date': date(2035, 1, 1)})
+        m = self.env['account.move'].create({'move_type': 'in_invoice'})
         if attach:
             self.env['ir.attachment'].create({'name': 'tagihan.png', 'raw': PNG, 'mimetype': 'image/png', 'res_model': 'account.move', 'res_id': m.id})
         return m
@@ -145,3 +146,39 @@ class TestDigitize(TransactionCase):
     def test_manual_mode_does_not_queue(self):
         self.company.clickerp_digitize_mode = 'manual'
         self.assertFalse(self._bill().clickerp_digitize_pending)
+
+    # ------------------------------------------------------------ tidak menimpa isian manual (ZF-007)
+    def test_keeps_manual_header_and_lines(self):
+        other = self.env['res.partner'].create({'name': 'Vendor Pilihan Manual'})
+        m = self._bill()
+        m.write({'partner_id': other.id, 'ref': 'MANUAL-1', 'invoice_line_ids': [(0, 0, {'name': 'Baris manual', 'quantity': 2, 'price_unit': 5})]})
+        self._run(m, extraction())
+        self.assertEqual((m.partner_id, m.ref), (other, 'MANUAL-1'))
+        self.assertEqual(m.invoice_line_ids.mapped('name'), ['Baris manual'])
+        body = ' '.join(m.message_ids.mapped('body'))
+        self.assertIn('INV-AI-001', body)                                        # hasil baca ditampilkan sebagai saran
+
+    def test_partial_vendor_name_is_only_a_suggestion(self):
+        self.env['res.partner'].create({'name': 'PT Maju Jaya Abadi'})
+        m = self._bill()
+        self._run(m, extraction(vendor_name='PT Maju', vendor_tax_id=''))
+        self.assertFalse(m.partner_id)
+        self.assertIn('PT Maju Jaya Abadi', ' '.join(m.message_ids.mapped('body')))
+
+    def test_auto_mode_does_not_post_in_wrong_currency(self):
+        self.company.clickerp_digitize_mode = 'auto'
+        self.vendor.clickerp_autopost = 'always'
+        m = self._bill()
+        with patch.object(AiConversation, '_get_provider', return_value=ScriptedProvider([extraction(currency='XXZ')])):
+            self.env['account.move']._cron_clickerp_digitize()
+        self.assertEqual(m.state, 'draft')
+        self.company.clickerp_digitize_mode = 'manual'
+
+    def test_auto_mode_does_not_post_when_total_differs(self):
+        self.company.clickerp_digitize_mode = 'auto'
+        self.vendor.clickerp_autopost = 'always'
+        m = self._bill()
+        with patch.object(AiConversation, '_get_provider', return_value=ScriptedProvider([extraction(total=5000000.0)])):
+            self.env['account.move']._cron_clickerp_digitize()
+        self.assertEqual(m.state, 'draft')
+        self.company.clickerp_digitize_mode = 'manual'

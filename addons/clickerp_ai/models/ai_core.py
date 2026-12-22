@@ -252,7 +252,7 @@ class AiAction(models.Model):
             if denied:
                 raise UserError(denied)
         if self.kind == 'create':
-            rec = Model.create(self.values or {})
+            rec = Model.with_context(partner_dedupe_enforce=True).create(self.values or {})
             return f'Dibuat: {rec.display_name} (id {rec.id})'
         recs = Model.browse(self.res_ids or []).exists()
         if len(recs) != len(self.res_ids or []):

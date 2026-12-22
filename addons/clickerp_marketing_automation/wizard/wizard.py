@@ -58,6 +58,8 @@ class CampaignTemplateWizard(models.TransientModel):
     _description = 'Muat Templat Kampanye'
 
     campaign_id = fields.Many2one('marketing.campaign', required=True)
+    has_activities = fields.Boolean(compute='_compute_has_activities')
+    replace_existing = fields.Boolean('Ganti aktivitas yang sudah ada')
     template = fields.Selection(selection='_get_templates', string='Templat', required=True)
     description = fields.Text(compute='_compute_description')
 
@@ -65,6 +67,11 @@ class CampaignTemplateWizard(models.TransientModel):
     def _get_templates(self):
         avail = self.env['marketing.campaign.templates'].get_available()
         return [(k, f"{v['group']} — {v['name']}") for k, v in avail.items()]
+
+    @api.depends('campaign_id')
+    def _compute_has_activities(self):
+        for w in self:
+            w.has_activities = bool(w.campaign_id.activity_ids)
 
     @api.depends('template')
     def _compute_description(self):
@@ -75,7 +82,8 @@ class CampaignTemplateWizard(models.TransientModel):
         self.ensure_one()
         if self.campaign_id.state == 'running':
             raise UserError(self.env._('Hentikan kampanye sebelum memuat templat.'))
-        self.env['marketing.campaign.templates'].apply(self.campaign_id, self.template)
+        campaign = self.campaign_id.with_context(campaign_replace_activities=self.replace_existing)
+        self.env['marketing.campaign.templates'].apply(campaign, self.template)
         return {'type': 'ir.actions.act_window', 'res_model': 'marketing.campaign', 'res_id': self.campaign_id.id,
                 'view_mode': 'form', 'target': 'current'}
 
@@ -99,7 +107,14 @@ class CampaignAiWizard(models.TransientModel):
     _description = 'Buat Kampanye dengan AI'
 
     campaign_id = fields.Many2one('marketing.campaign', required=True)
+    has_activities = fields.Boolean(compute='_compute_has_activities')
+    replace_existing = fields.Boolean('Ganti aktivitas yang sudah ada')
     prompt = fields.Text('Jelaskan kampanye yang Anda inginkan', required=True)
+
+    @api.depends('campaign_id')
+    def _compute_has_activities(self):
+        for w in self:
+            w.has_activities = bool(w.campaign_id.activity_ids)
 
     def _ask(self):
         return self.env['clickerp.ai.service'].ask_json('marketing.ai_campaign', AI_SYSTEM, self.prompt, max_tokens=3000)
@@ -108,11 +123,13 @@ class CampaignAiWizard(models.TransientModel):
         self.ensure_one()
         if self.campaign_id.state == 'running':
             raise UserError(self.env._('Hentikan kampanye sebelum membuat ulang aktivitasnya dengan AI.'))
+        target = self.campaign_id.with_context(campaign_replace_activities=self.replace_existing)
+        target._check_replace_activities()   # sebelum memanggil AI agar kuota tidak terbuang
         try:
             spec = self.env['marketing.campaign.templates'].validate_ai_spec(self._ask())
         except (ValueError, KeyError, TypeError) as exc:
             raise UserError(self.env._('Rancangan AI tidak valid: %s', exc))
-        campaign = self.env['marketing.campaign.templates'].apply_spec(self.campaign_id, spec)
+        campaign = self.env['marketing.campaign.templates'].apply_spec(target, spec)
         if spec.get('name') and campaign.name in (False, '', 'Baru'):
             campaign.name = spec['name']
         campaign.message_post(body=self.env._('Aktivitas dibuat oleh AI dari permintaan: %s', self.prompt[:300]))

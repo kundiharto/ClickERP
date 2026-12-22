@@ -40,7 +40,7 @@ Mode (`clickerp_dedupe.override_mode`): `warn` (hanya tampilkan) | `require_reas
 
 | Kunci (`clickerp_dedupe.`) | Bawaan | Keterangan |
 |---|---|---|
-| `override_mode` | `warn` | `warn`/`require_reason` |
+| `override_mode` | `require_reason` | `warn`/`require_reason` |
 | `warn_threshold` / `high_threshold` | 0.60 / 0.78 | ambang kemiripan nama |
 | `public_email_domains` | kosong | tambahan domain publik (koma) |
 | `scan_batch_size` / `scan_max_batches` | 200 / 25 | cron kandidat |
@@ -92,5 +92,7 @@ res = env['partner.dedupe.service'].evaluate_incoming_partner({
 - Queue WhatsApp eksternal belum ada (lihat `PR_TERAKHIR.md`).
 
 ## 7. Aktivasi
-- **Lokal/dev & produksi:** instal modul → penyedia Maps tetap `none`. Aktifkan hanya dengan mengisi Pengaturan ▸ Duplikat Kontak (Photon: URL; Google: API key milik sendiri). Sarankan `override_mode=warn` dahulu, naikkan ke `require_reason` setelah tim terbiasa dengan Radar.
+- **Lokal/dev & produksi:** instal modul → penyedia Maps tetap `none`. Aktifkan hanya dengan mengisi Pengaturan ▸ Duplikat Kontak (Photon: URL; Google: API key milik sendiri). Bawaan `override_mode=require_reason`; turunkan ke `warn` bila tim hanya ingin peringatan.
+
+**Gerbang jalur cepat:** quick-create (`name_create`) yang mirip kontak lama ditolak sehingga form lengkap (dengan Radar) terbuka; konversi lead berhenti sampai pengguna memilih kontak atau mencentang "Tetap buat kontak baru"; form publik hanya menautkan otomatis lewat email (selain itu kontak baru + antrean tinjauan); usulan/agen AI ikut ditegakkan. `find_or_create` (surel masuk) dan proses superuser tidak diganggu.
 - Instal pada DB produksi: field bayangan dihitung saat instal (hook); pada DB sangat besar jalankan instal di jendela sepi atau salin DB dahulu.

@@ -128,6 +128,7 @@ class MarketingTemplates(models.AbstractModel):
 
     def apply_spec(self, campaign, tpl):
         """Terapkan spesifikasi (templat bawaan atau hasil AI yang sudah divalidasi) ke kampanye."""
+        campaign._check_replace_activities()
         model = self.env['ir.model']._get(tpl['model'])
         vals = {'model_id': model.id, 'trigger_type': tpl['trigger'], 'domain': tpl.get('domain', '[]')}
         if tpl.get('date_field'):

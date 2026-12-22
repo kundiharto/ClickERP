@@ -233,3 +233,21 @@ class TestAsset(TransactionCase):
         user = self.env['res.users'].create({'name': 'Biasa', 'login': 'biasa_as', 'group_ids': [(6, 0, [self.env.ref('base.group_user').id])]})
         with self.assertRaises(AccessError):
             self.env['account.asset'].with_user(user).create({'name': 'x'})
+
+
+@tagged('post_install', '-at_install', 'clickerp_account_asset', 'zf_gate')
+class TestModelDoesNotOverwrite(TransactionCase):
+    """Memilih model aset hanya mengisi yang belum diisi pengguna (ZF-026)."""
+
+    def test_keeps_manual_account_and_method_number(self):
+        A = self.env['account.account']
+        mine = A.create({'code': '999201', 'name': 'Aset Pilihan Manual', 'account_type': 'asset_fixed'})
+        theirs = A.create({'code': '999202', 'name': 'Aset Model', 'account_type': 'asset_fixed'})
+        journal = self.env['account.journal'].search([('type', '=', 'general'), ('company_id', '=', self.env.company.id)], limit=1)
+        model = self.env['account.asset'].create({'name': 'Model Uji', 'state': 'model', 'method_number': 48, 'account_asset_id': theirs.id,
+                                                  'account_depreciation_id': theirs.id, 'journal_id': journal.id})
+        asset = self.env['account.asset'].new({'name': 'x', 'account_asset_id': mine.id, 'method_number': 7})
+        asset.model_id = model
+        asset._onchange_model_id()
+        self.assertEqual((asset.account_asset_id.id, asset.method_number), (mine.id, 7))
+        self.assertEqual(asset.account_depreciation_id.id, theirs.id)

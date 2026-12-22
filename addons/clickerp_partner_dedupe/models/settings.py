@@ -5,7 +5,7 @@ class ResConfigSettings(models.TransientModel):
     _inherit = 'res.config.settings'
 
     dedupe_override_mode = fields.Selection([('warn', 'Peringatan saja'), ('require_reason', 'Wajib alasan bila ada kandidat')],
-                                            string='Mode override duplikat', config_parameter='clickerp_dedupe.override_mode', default='warn')
+                                            string='Mode override duplikat', config_parameter='clickerp_dedupe.override_mode', default='require_reason')
     dedupe_warn_threshold = fields.Float('Ambang peringatan (kemiripan nama)', config_parameter='clickerp_dedupe.warn_threshold', default=0.60)
     dedupe_high_threshold = fields.Float('Ambang kemiripan tinggi', config_parameter='clickerp_dedupe.high_threshold', default=0.78)
     dedupe_public_email_domains = fields.Char('Domain email publik tambahan', config_parameter='clickerp_dedupe.public_email_domains',

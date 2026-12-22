@@ -562,3 +562,18 @@ class TestAdvancedFeatures(AutomationCase):
         wiz = self.env['marketing.campaign.ai.wizard'].create({'campaign_id': self.campaign.id, 'prompt': 'x'})
         with self.assertRaises(UserError):
             wiz.action_generate()
+
+
+@tagged('post_install', '-at_install', 'clickerp_marketing_automation', 'zf_gate')
+class TestTemplateDoesNotWipe(AutomationCase):
+    """Templat tidak menghapus aktivitas buatan pengguna tanpa persetujuan (ZF-036)."""
+
+    def test_template_requires_explicit_replace(self):
+        mine = self._activity(activity_type='log_note')
+        wiz = self.env['marketing.campaign.template.wizard'].create({'campaign_id': self.campaign.id, 'template': 'welcome'})
+        with self.assertRaises(UserError):
+            wiz.action_apply()
+        self.assertTrue(mine.exists())
+        wiz.replace_existing = True
+        wiz.action_apply()
+        self.assertFalse(mine.exists())

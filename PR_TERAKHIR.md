@@ -402,3 +402,21 @@ Detail modul: `docs/product-intelligence-creative.md`. **Belum di-commit.**
 - **Tanpa API AI:** 100% rule + lookup internal; tidak ada pemanggilan AI. Tidak menimpa input manual (nilai yang diubah di wizard tidak diklaim otomatis; "Isi dari Produk" hanya kolom kosong).
 - **Fondasi bersama:** `clickerp_smartfill` belum ada di master; logika sederhana dibuat di `models/smartfill.py` dengan bentuk {value, source, confidence} yang sama agar mudah dipindah.
 - **Celah UX belum selesai:** drop zone PDF/gambar & tempel baris Excel belum ada; permintaan dari Inquiry (carry-over pelanggan/lampiran) belum — modul Inquiry tidak boleh jadi dependensi, perlu pengait di `pi_inquiry`; quick-create master produk dari wizard belum ada (karenanya tidak melewati gatekeeper anti-duplikat karena tidak membuat master); pengurai tanggal hanya format dd/mm/yyyy dan "5 Januari [2027]"; belum ada pemilih preset; wizard belum menolak teks sangat panjang; tampilan wizard di layar ponsel belum dicoba.
+
+---
+
+## Status perbaikan Sprint 0 Zero-Friction (cabang `claude/zf-sprint0`)
+
+- **Selesai:** ZF-001, ZF-007, ZF-029, ZF-036.
+- **Sebagian:**
+  - ZF-002: mode bawaan kini `require_reason`; payload Radar lead belum disamakan.
+  - ZF-006: kedua eksekutor AI kini lewat gerbang; duplikasi kodenya belum disatukan.
+  - ZF-012 / ZF-017: quick-create kontak/pemasok lewat gerbang; quick-create **produk** kandidat belum (lihat ZF-015).
+  - ZF-026: hanya onchange model aset.
+  - ZF-028: tidak menimpa lagi; jalur tanpa-AI belum ada.
+  - ZF-039: harga manual tidak ditimpa; prefill/duplikat harga plan belum.
+- **Belum:** ZF-038 (enroll kampanye tidak membuat kontak; dikerjakan terpisah).
+- **Koreksi audit:** ZF-036 — wizard kampanye sebenarnya sudah menampilkan peringatan sebelum menimpa; kini ditambah centang wajib.
+- **Temuan tambahan yang ikut tertutup:** digitalisasi faktur dalam mata uang yang tidak aktif dulu bisa **terposting** dalam mata uang bawaan (Rp1.000.000 menjadi $1.000.000); kini ditahan sebagai draf.
+- **Perubahan perilaku:** mode duplikat bawaan `require_reason` juga berlaku pada impor; kontak baru yang mirip butuh alasan.
+- **Belum diverifikasi di browser:** dialog yang terbuka setelah quick-create ditolak, centang di wizard kampanye, checkbox di form lead, onchange shift.
