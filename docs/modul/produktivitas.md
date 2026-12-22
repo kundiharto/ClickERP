@@ -1,0 +1,149 @@
+# Produktivitas dan Kolaborasi
+
+Dokumen, tanda tangan, persetujuan, pengetahuan, dan jadwal tim di satu tempat.
+
+[← Kembali ke README](../../README.md) · [Semua dokumen](../README.md)
+
+| Modul | Kegunaan |
+|---|---|
+| [Dokumen](#dokumen) | Gudang dokumen perusahaan dengan hak akses dan versi. |
+| [Spreadsheet](#spreadsheet) | Spreadsheet yang terhubung langsung ke data ClickERP. |
+| [Tanda tangan elektronik](#tanda-tangan-elektronik) | Mengirim dokumen untuk ditandatangani dan melacak statusnya. |
+| [Persetujuan](#persetujuan) | Permintaan persetujuan umum dan gerbang persetujuan pada transaksi. |
+| [Knowledge](#knowledge) | Basis pengetahuan internal dengan artikel bersarang. |
+| [Planning](#planning) | Jadwal shift karyawan dan pemakaian material. |
+
+## Dokumen
+
+`clickerp_documents` — Gudang dokumen perusahaan dengan hak akses dan versi.
+
+**Letak:** Dokumen ▸ Dokumen · Dokumen ▸ Unggah · Dokumen ▸ Minta File
+
+**Cara memakai**
+
+1. Susun folder dan tentukan siapa yang boleh membukanya.
+2. Klik **Unggah**; berkas dapat dirapikan otomatis ke folder yang namanya disebut di nama berkas.
+3. Bagikan, kunci, atau minta berkas dari orang lain.
+
+**Kemampuan**
+
+- Versi, kunci, label, dan sampah
+- Tautan berbagi dan halaman portal
+- Gabung dan pisah PDF
+- Lampiran transaksi otomatis masuk ke folder (Sentralisasi File)
+
+**Batasan saat ini**
+
+- Area seret-lepas di daftar dokumen dan kata sandi pada tautan belum tersedia.
+
+## Spreadsheet
+
+`clickerp_spreadsheet` — Spreadsheet yang terhubung langsung ke data ClickERP.
+
+**Letak:** Dokumen ▸ Spreadsheet Baru
+
+**Cara memakai**
+
+1. Pilih templat atau mulai dari kosong.
+2. Klik **Sisipkan Data** untuk menarik daftar atau pivot dari ClickERP.
+3. Nyalakan edit bersama bila dikerjakan beberapa orang.
+
+**Kemampuan**
+
+- Simpan otomatis dan versi
+- Templat RAB, anggaran, penjualan, stok, dan lainnya
+- Bantuan AI untuk membuat lembar dan rumus
+
+**Batasan saat ini**
+
+- Impor XLSX belum tersedia.
+- Edit bersama perlu dicoba lebih dulu sebelum diandalkan.
+
+## Tanda tangan elektronik
+
+`clickerp_sign` — Mengirim dokumen untuk ditandatangani dan melacak statusnya.
+
+**Letak:** Sign ▸ Dokumen · Sign ▸ Templat
+
+**Cara memakai**
+
+1. Siapkan templat PDF dan letak bidangnya.
+2. Tentukan penandatangan dan urutannya, lalu klik **Kirim**.
+3. Unduh dokumen final dan sertifikat penyelesaiannya.
+
+**Kemampuan**
+
+- Banyak penandatangan berurutan
+- Kode OTP lewat email
+- Jejak audit berantai hash
+
+**Batasan saat ini**
+
+- **Bukan tanda tangan tersertifikasi PSrE.** Kekuatan pembuktiannya perlu ditelaah untuk tiap jenis dokumen.
+- Letak bidang diatur dengan koordinat, belum dengan seret-lepas.
+
+## Persetujuan
+
+`clickerp_approvals` — Permintaan persetujuan umum dan gerbang persetujuan pada transaksi.
+
+**Letak:** Persetujuan ▸ Persetujuan Saya · Persetujuan ▸ Manajer ▸ Persetujuan untuk Ditinjau · Persetujuan ▸ Konfigurasi ▸ Gerbang Persetujuan
+
+**Cara memakai**
+
+1. Pilih kategori, isi data, lalu klik **Kirim**.
+2. Penyetuju membuka daftar tinjauan, lalu **Setujui** atau **Tolak**.
+3. Administrator dapat memasang gerbang agar transaksi tertentu menunggu persetujuan.
+
+**Kemampuan**
+
+- Penyetuju wajib dan jumlah minimum
+- Sembilan kategori siap pakai
+- Permintaan penawaran pembelian dibuat otomatis
+
+**Batasan saat ini**
+
+- Gerbang persetujuan nonaktif sampai diatur.
+
+## Knowledge
+
+`clickerp_knowledge` — Basis pengetahuan internal dengan artikel bersarang.
+
+**Letak:** Knowledge ▸ Artikel · Knowledge ▸ Templat
+
+**Cara memakai**
+
+1. Buat artikel, atau pakai templat.
+2. Susun artikel anak dan atur siapa yang boleh membaca atau menyunting.
+3. Simpan versi penting; bagikan ke web bila perlu.
+
+**Kemampuan**
+
+- Hak akses per artikel
+- Riwayat versi
+- Favorit, templat, dan berbagi web
+
+**Batasan saat ini**
+
+- Pencarian masih berdasarkan kata pada judul dan isi.
+
+## Planning
+
+`clickerp_planning` — Jadwal shift karyawan dan pemakaian material.
+
+**Letak:** Planning ▸ Jadwal
+
+**Cara memakai**
+
+1. Siapkan peran dan templat shift.
+2. Susun jadwal sendiri atau klik **Rencana Otomatis**.
+3. Klik **Terbitkan & Kirim** agar karyawan melihat jadwalnya.
+
+**Kemampuan**
+
+- Bentrok jadwal dicegah
+- Shift terbuka, tukar, dan lepas shift
+- Pengulangan jadwal
+
+**Batasan saat ini**
+
+- Jadwal dari pesanan penjualan dan halaman portal karyawan belum tersedia.

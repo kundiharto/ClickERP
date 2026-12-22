@@ -10,6 +10,9 @@
                     <button name="action_publish" type="object" string="Terbitkan" class="btn-primary" invisible="state == 'published'" groups="clickerp_planning.group_planning_manager"/>
                     <button name="action_unpublish" type="object" string="Jadikan Draf" invisible="state == 'draft'" groups="clickerp_planning.group_planning_manager"/>
                     <button name="action_auto_plan" type="object" string="Rencana Otomatis" invisible="not is_open" groups="clickerp_planning.group_planning_manager"/>
+                    <button name="action_zf_apply_preset" type="object" string="Terapkan Preset" invisible="not id or state != 'draft'" groups="clickerp_planning.group_planning_manager"/>
+                    <button name="action_zf_save_preset" type="object" string="Simpan sebagai Preset" invisible="not id or state != 'draft'" groups="clickerp_planning.group_planning_manager"/>
+                    <field name="zf_meta" invisible="1"/>
                     <button name="action_take_open" type="object" string="Saya Ambil" invisible="not is_open or state != 'published'"/>
                     <button name="action_ask_switch" type="object" string="Minta Tukar" invisible="not mine or request_to_switch"/>
                     <button name="action_cancel_switch" type="object" string="Batalkan Permintaan Tukar" invisible="not mine or not request_to_switch"/>

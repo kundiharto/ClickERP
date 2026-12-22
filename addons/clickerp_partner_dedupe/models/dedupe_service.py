@@ -12,6 +12,8 @@ PARAM = 'clickerp_dedupe.'
 STRONG = ('npwp', 'nik', 'maps')
 REASON_LABELS = {'npwp': 'NPWP', 'nik': 'NIK', 'maps': 'Maps Pin', 'phone': 'Telepon', 'email': 'Email', 'domain': 'Domain',
                  'address': 'Alamat', 'name': 'Nama Mirip', 'alias': 'Alias', 'city': 'Kota', 'parent': 'Induk Sama', 'hierarchy': 'Hierarki'}
+# tingkat kecocokan → keyakinan baku SmartFill
+CONFIDENCE = {'exact': 'high', 'high': 'high', 'warn': 'medium', 'hierarchy': 'medium', 'low': 'low'}
 
 
 class PartnerDedupeService(models.AbstractModel):
@@ -210,7 +212,7 @@ class PartnerDedupeService(models.AbstractModel):
                 level = 'low'
             out.append({'partner_id': pid, 'name': p.display_name if not p.parent_id else p.name, 'is_company': p.is_company,
                         'parent_name': p.parent_id.name or '', 'score': score, 'match_level': level,
-                        'matched_reasons': reasons, 'suggestion': h['suggestion'],
+                        'matched_reasons': reasons, 'suggestion': h['suggestion'], 'source': 'lookup', 'confidence': CONFIDENCE[level],
                         'reason_labels': [REASON_LABELS.get(r, r) for r in reasons]})
         out.sort(key=lambda c: (-c['score'], c['partner_id']))
         return out[:limit]

@@ -5,8 +5,13 @@ UI Owl hanya menampilkan hasil dan meneruskan kode. Setiap metode publik mengemb
 yang dapat diserialisasi JSON dan TIDAK memakai sudo untuk dokumen stok: izin & aturan perusahaan
 Inventori Community berlaku apa adanya.
 """
+
+import re
+
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
+
+from odoo.addons.clickerp_smartfill.models.parsers import to_number
 
 from . import gs1
 
@@ -18,6 +23,8 @@ COMMANDS = {
     'O-CMD.DISCARD': 'discard',
 }
 DOC_MODELS = ('stock.picking', 'stock.picking.batch', 'mrp.production')
+PASTE_LIMIT = 1000
+PASTE_LINE = re.compile(r'^(.+?)\s*[;,\s]\s*(\d+(?:[.,]\d+)?|\d{1,3}(?:[.,]\d{3})+(?:[.,]\d+)?)$')    # "kode<pemisah>jumlah"
 LINE_EDITABLE = {'quantity', 'lot_name', 'lot_id', 'location_id', 'location_dest_id', 'result_package_id', 'picked'}
 PRINT_KINDS = {
     'product': ('product.product', 'clickerp_barcode.action_report_barcode_product'),
@@ -888,7 +895,67 @@ class ClickerpBarcodeService(models.AbstractModel):
         return res
 
     @api.model
-    def _count_scan(self, code, ctx):
+    def count_paste(self, text, ctx=None):
+        """Daftar kode sekaligus: satu kode per baris, boleh diikuti jumlah (dipisah tab, titik koma, koma, atau spasi).
+        Baris yang bermasalah dilewati dan dilaporkan; baris lain tetap dihitung."""
+        self._check_access()
+        env = self.env
+        ctx = dict(ctx or {})
+        counted, problems = 0, []
+        lines = [ln.strip() for ln in (text or '').splitlines() if ln.strip()]
+        if len(lines) > PASTE_LIMIT:
+            raise UserError(env._('Maksimal %s baris sekali tempel.', PASTE_LIMIT))
+        waiting = None      # produk berlot yang menunggu nomor lotnya
+        retry = []          # baris asli yang gagal, didahului kode lokasinya, supaya bisa dikirim ulang
+        Location = env['stock.location']
+
+        def fail(line, code, message, location_id):
+            problems.append({'code': code, 'message': message})
+            place = Location.browse(location_id).barcode if location_id else False
+            if place and (not retry or retry[-1][0] != place):
+                retry.append((place, place))
+            retry.append((place, line))
+        for line in lines:
+            m = PASTE_LINE.match(line)
+            code, times = line, None
+            if m and self.resolve(line)['type'] == 'unknown':
+                code, times = m.group(1), to_number(m.group(2))
+            # jumlah pada baris produk berlot hanya untuk nomor lot di bawahnya, bukan untuk barang lain
+            inherited = waiting['times'] if waiting and self.resolve(code)['type'] in ('lot', 'unknown') else 1.0
+            before = dict(ctx)
+            try:
+                with env.cr.savepoint():
+                    res = self._count_scan(code, ctx, times if times is not None else inherited)
+            except (UserError, ValidationError, AccessError) as exc:
+                ctx = before
+                res = self._res('error', exc.args[0] if exc.args else str(exc))
+            # produk berlot yang barisnya tidak diikuti nomor lot tidak boleh hilang diam-diam
+            if waiting and (res['status'] == 'need_lot' or ctx.get('product_id') != before.get('product_id')):
+                if res.get('quant_id') and env['stock.quant'].browse(res['quant_id']).product_id.id == before.get('product_id'):
+                    waiting = None
+                else:
+                    fail(waiting['line'], waiting['code'], waiting['message'], before.get('location_id'))
+                    waiting = None
+            if res['status'] == 'need_lot':
+                waiting = {'line': line, 'code': code, 'message': res['message'], 'times': times if times is not None else 1.0}
+            elif res['status'] != 'ok':
+                if waiting:     # lot yang gagal dilaporkan bersama produknya
+                    fail(waiting['line'], waiting['code'], waiting['message'], ctx.get('location_id'))
+                    waiting = None
+                    ctx.pop('product_id', None)
+                fail(line, code, res['message'], ctx.get('location_id'))
+            elif res.get('quant_id'):
+                counted += 1
+            self._log(code, res.get('kind', 'count'), res)
+        if waiting:
+            fail(waiting['line'], waiting['code'], waiting['message'], ctx.get('location_id'))
+        ctx.pop('product_id', None)
+        loc = env['stock.location'].browse(int(ctx['location_id'])) if ctx.get('location_id') else None
+        return self._res('warning' if problems else 'ok', env._('%(ok)s baris dihitung, %(bad)s perlu dicek.', ok=counted, bad=len(problems)),
+                         ctx=ctx, counted=counted, problems=problems, retry='\n'.join(ln for _place, ln in retry), rows=self._count_rows(loc))
+
+    @api.model
+    def _count_scan(self, code, ctx, times=1.0):
         env = self.env
         rs = self.resolve(code)
         kind = rs['type']
@@ -930,7 +997,10 @@ class ClickerpBarcodeService(models.AbstractModel):
             return self._res('need_lot', env._('Pindai nomor %s untuk "%s".',
                              'serial' if product.tracking == 'serial' else 'lot', product.display_name), ctx=ctx, kind='product')
         ctx.pop('product_id', None)
+        qty *= times
         if product.tracking == 'serial':
+            if times != 1:
+                raise UserError(env._('Serial "%s" hanya bisa dihitung satu kali.', lot_name))
             qty = 1.0
         loc = env['stock.location'].browse(int(ctx['location_id'])) if ctx.get('location_id') else self._default_count_location()
         if not loc:

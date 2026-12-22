@@ -4,27 +4,14 @@ Semua fungsi deterministik dan aman dipanggil dengan nilai kosong/None. Hasil no
 hanya dipakai untuk pencocokan; field tampilan tidak pernah diubah.
 """
 import re
-import unicodedata
 from typing import NamedTuple
 
 from odoo.addons.clickerp_smartfill.lib.identifiers import (  # noqa: F401  (diekspor ulang untuk pemakai `nz.*`)
-    normalize_nik, normalize_nitku, normalize_phone_e164, normalize_tax_id)
+    normalize_nik, normalize_nitku, normalize_phone_e164, normalize_tax_id, plain_text, strip_accents)
 
 # --------------------------------------------------------------------- umum
 
-
-def strip_accents(text):
-    text = unicodedata.normalize('NFKD', text or '')
-    return ''.join(c for c in text if not unicodedata.combining(c))
-
-
-def _plain(text):
-    """Huruf kecil, tanpa aksen, tanda baca → spasi (titik di dalam singkatan dibuang dulu), spasi tunggal."""
-    text = strip_accents(str(text or '')).lower()
-    text = text.replace('&', ' dan ')
-    text = re.sub(r"(?<=\w)\.(?=\w)", '', text)  # "s.t." → "st", "p.t" → "pt"
-    text = re.sub(r"[^a-z0-9]+", ' ', text)
-    return re.sub(r'\s+', ' ', text).strip()
+_plain = plain_text
 
 
 # --------------------------------------------------------------- badan hukum

@@ -6,3 +6,4 @@ access_studio_run_own,Studio riwayat milik sendiri,clickerp.studio.run,base.grou
 access_studio_run_admin,Studio riwayat semua (admin),clickerp.studio.run,base.group_system,r,
 access_studio_report_wizard,Studio formulir laporan,clickerp.studio.report.wizard,base.group_user,crud,
 access_studio_automation_wizard,Studio formulir otomasi,clickerp.studio.automation.wizard,base.group_user,crud,
+access_studio_field_wizard,Studio formulir kolom,clickerp.studio.field.wizard,base.group_system,crud,

@@ -11,6 +11,7 @@
         'data/cron.xml',
         'wizard/wizard_views.xml',
         'views/studio_views.xml',
+        'views/field_views.xml',
         'data/guide.xml',
     ],
     'assets': {

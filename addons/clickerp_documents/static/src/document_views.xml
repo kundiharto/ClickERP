@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="clickerp_documents.UploadButton">
+        <button t-if="this.canUpload" type="button" class="btn btn-secondary o_clickerp_doc_upload" title="Pilih berkas, atau jatuhkan berkas ke layar ini" t-on-click="() => this.openUpload()">Unggah File</button>
+    </t>
+    <t t-name="clickerp_documents.KanbanButtons" t-inherit="web.KanbanView.Buttons" t-inherit-mode="primary">
+        <xpath expr="." position="inside"><t t-call="clickerp_documents.UploadButton"/></xpath>
+    </t>
+    <t t-name="clickerp_documents.ListButtons" t-inherit="web.ListView.Buttons" t-inherit-mode="primary">
+        <xpath expr="." position="inside"><t t-call="clickerp_documents.UploadButton"/></xpath>
+    </t>
+</templates>

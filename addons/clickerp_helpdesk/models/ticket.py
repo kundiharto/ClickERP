@@ -19,9 +19,17 @@ RATINGS = [('5', 'Puas'), ('3', 'Biasa Saja'), ('1', 'Tidak Puas')]
 class HelpdeskTicket(models.Model):
     _name = 'clickerp.helpdesk.ticket'
     _description = 'Tiket Helpdesk'
-    _inherit = ['mail.thread', 'mail.activity.mixin', 'portal.mixin']
+    _inherit = ['mail.thread', 'mail.activity.mixin', 'portal.mixin', 'clickerp.smartfill.mixin']
     _order = 'priority desc, id desc'
     _primary_email = 'partner_email'
+
+    _zf_ui_tier = {'name': 'primary', 'partner_id': 'primary', 'description': 'primary', 'team_id': 'primary', 'user_id': 'secondary',
+                   'ticket_type_id': 'secondary', 'priority': 'secondary', 'tag_ids': 'secondary', 'partner_email': 'secondary', 'company_id': 'advanced'}
+    _zf_derived = {'stage_id': 'tim', 'partner_email': 'pelanggan', 'company_id': 'tim'}
+    _zf_preset_fields = ['ticket_type_id', 'priority', 'user_id']
+
+    def _zf_preset_scope(self):
+        return {'partner_id': self.partner_id.id}
 
     code = fields.Char('Nomor', readonly=True, copy=False, index=True)
     name = fields.Char('Subjek', required=True, tracking=True)

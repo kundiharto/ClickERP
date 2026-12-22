@@ -21,6 +21,11 @@
             <xpath expr="//header" position="inside">
                 <button name="action_clickerp_digitize" type="object" string="Digitalisasi Dokumen" invisible="move_type != 'in_invoice' or state != 'draft'"/>
             </xpath>
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-info mb-0" role="status" invisible="not clickerp_check_fields">
+                    Cocokkan dengan dokumen sebelum memposting: <field name="clickerp_check_fields" class="fw-bold"/>
+                </div>
+            </xpath>
         </field>
     </record>
     <record id="view_partner_form_digitize" model="ir.ui.view">

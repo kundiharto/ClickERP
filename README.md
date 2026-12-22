@@ -1,314 +1,253 @@
-# ClickERP
+<div align="center">
 
-**ERP berbasis AI yang tidak hanya mencatat: ia menganalisis, merekomendasikan, dan mengeksekusi dengan persetujuan manusia.**
+<img src="docs/assets/hero.svg" alt="ClickERP: ERP yang menunjukkan langkah berikutnya" width="100%">
 
-ClickERP dibangun di atas **Odoo 20.0 Community** dengan antarmuka berbahasa Indonesia, lokalisasi Indonesia, dan 51 modul tambahan (`clickerp_*`) yang ditulis sendiri.
+<img alt="Status: pengembangan aktif" src="https://img.shields.io/badge/Status-pengembangan%20aktif-6552c8?style=flat-square">
+<img alt="Modul: 55" src="https://img.shields.io/badge/Modul-55-6552c8?style=flat-square">
+<img alt="Tes otomatis: 1.266" src="https://img.shields.io/badge/Tes%20otomatis-1.266-1d7a5c?style=flat-square">
+<img alt="Bahasa: Indonesia" src="https://img.shields.io/badge/Bahasa-Indonesia-3a62c8?style=flat-square">
+<img alt="Lisensi: LGPL-3" src="https://img.shields.io/badge/Lisensi-LGPL--3-5f6377?style=flat-square">
+
+**[Aplikasi](#aplikasi)** · **[Product Intelligence](#product-intelligence)** · **[Memulai](#memulai)** · **[Dokumentasi](docs/README.md)** · **[Status](#status-dan-batasan)**
+
+</div>
+
+---
+
+ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah berikutnya:** menemukan hal yang janggal, menyarankan tindakan, lalu menjalankannya setelah Anda setujui. Semuanya berbahasa Indonesia, dengan pajak, penggajian, dan alamat Indonesia di dalamnya.
+
+## Mengapa ClickERP
+
+<table>
+<tr>
+<td width="33%" valign="top"><b>🧭 Selalu ada petunjuk</b><br><br>Formulir menunjukkan keadaannya, langkah berikutnya, dan tombol yang perlu ditekan.<br><br><a href="docs/STANDAR_PANDUAN_PENGGUNA.md">Standar panduan</a></td>
+<td width="33%" valign="top"><b>⚡ Sedikit mengetik</b><br><br>Paling banyak lima isian wajib saat membuat draf. Sisanya ditempel, diseret, atau terisi dari data yang ada.<br><br><a href="docs/STANDAR_ZERO_FRICTION.md">Standar Zero-Friction</a></td>
+<td width="33%" valign="top"><b>🤖 AI yang meminta izin</b><br><br>AI memakai hak akses pengguna dan mengusulkan perubahan. Manusia yang memutuskan.<br><br><a href="docs/ai-native.md">Cara kerja AI</a></td>
+</tr>
+<tr>
+<td valign="top"><b>🇮🇩 Dibuat untuk Indonesia</b><br><br>PPN, PPh, BPJS, THR, dan wilayah sampai kelurahan.<br><br><a href="docs/pajak-indonesia.md">Pajak Indonesia</a></td>
+<td valign="top"><b>🔗 Satu sistem</b><br><br>Penawaran, stok, faktur, tiket, dan dokumen saling terhubung tanpa entri ulang.<br><br><a href="docs/KONVENSI_INTEGRASI.md">Integrasi antarmodul</a></td>
+<td valign="top"><b>🔒 Aman sejak awal</b><br><br>Hak akses per peran, data terpisah per perusahaan, dan persetujuan untuk tindakan berisiko.<br><br><a href="docs/IZIN_DAN_PERAN.md">Izin dan peran</a></td>
+</tr>
+</table>
+
+## Aplikasi
+
+55 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
+
+<details open>
+<summary><b>💰&nbsp; Keuangan dan akuntansi</b> · 12 modul</summary>
+<br>
+
+| Modul | Fungsi | Dokumen |
+|:---|:---|:---:|
+| **Laporan Keuangan**<br><sub><code>clickerp_account_reports</code></sub> | Neraca, Laba Rugi, Buku Besar, Umur Piutang/Hutang, Ringkasan Eksekutif | [Baca](docs/modul/keuangan.md#laporan-keuangan) |
+| **Arus Kas & Laporan Pajak**<br><sub><code>clickerp_account_reports_extra</code></sub> | Arus kas metode langsung dan rekap pajak per kode | [Baca](docs/modul/keuangan.md#arus-kas-dan-laporan-pajak) |
+| **Aset Tetap**<br><sub><code>clickerp_account_asset</code></sub> | Pencatatan aset, penyusutan, dan pelepasan | [Baca](docs/modul/keuangan.md#aset-tetap-dan-penyusutan) |
+| **Anggaran**<br><sub><code>clickerp_account_budget</code></sub> | Dianggarkan, tercapai, teoritis, dan revisi | [Baca](docs/modul/keuangan.md#anggaran-analitik) |
+| **Penutupan Tahunan**<br><sub><code>clickerp_account_closing</code></sub> | Daftar periksa, entri penutup, penguncian periode | [Baca](docs/modul/keuangan.md#penutupan-tahun-buku) |
+| **Penangguhan**<br><sub><code>clickerp_account_deferred</code></sub> | Pendapatan diterima di muka dan beban dibayar di muka | [Baca](docs/modul/keuangan.md#pendapatan-dan-beban-ditangguhkan) |
+| **Tindak Lanjut Piutang**<br><sub><code>clickerp_account_followup</code></sub> | Pengingat bertingkat untuk faktur jatuh tempo | [Baca](docs/modul/keuangan.md#tindak-lanjut-piutang) |
+| **Pinjaman**<br><sub><code>clickerp_account_loan</code></sub> | Jadwal angsuran dan jurnal otomatis | [Baca](docs/modul/keuangan.md#pinjaman) |
+| **Impor Mutasi Bank**<br><sub><code>clickerp_bank_import</code></sub> | CAMT.053, CSV, XLSX, OFX, dan QIF | [Baca](docs/modul/keuangan.md#impor-mutasi-bank) |
+| **Rekonsiliasi Bank**<br><sub><code>clickerp_bank_reconcile</code></sub> | Pencocokan transaksi bank dengan faktur dan pembayaran | [Baca](docs/modul/keuangan.md#rekonsiliasi-bank) |
+| **Pembayaran Batch**<br><sub><code>clickerp_payment_batch</code></sub> | Pembayaran berkelompok dan berkas untuk bank | [Baca](docs/modul/keuangan.md#pembayaran-batch) |
+| **Digitalisasi Faktur**<br><sub><code>clickerp_invoice_ai</code></sub> | Tagihan vendor dari PDF atau gambar menjadi draf | [Baca](docs/modul/keuangan.md#digitalisasi-faktur) |
+
+[Panduan lengkap Keuangan dan akuntansi →](docs/modul/keuangan.md)
+
+</details>
+
+<details>
+<summary><b>🇮🇩&nbsp; Lokalisasi Indonesia</b> · 3 modul</summary>
+<br>
+
+| Modul | Fungsi | Dokumen |
+|:---|:---|:---:|
+| **Pajak Indonesia**<br><sub><code>clickerp_l10n_id_tax</code></sub> | PPN masa, PPh 21/22/23/4(2), dan bukti potong | [Baca](docs/pajak-indonesia.md) |
+| **Payroll Indonesia**<br><sub><code>clickerp_payroll_id</code></sub> | BPJS, PPh 21 (TER), dan THR | [Baca](docs/modul/sdm.md#payroll-indonesia) |
+| **Mesin Alamat**<br><sub><code>clickerp_address</code></sub> | Wilayah sampai kelurahan dan kode pos, tempel alamat | [Baca](docs/address-engine.md) |
+
+[Panduan lengkap Lokalisasi Indonesia →](docs/pajak-indonesia.md)
+
+</details>
+
+<details>
+<summary><b>🤝&nbsp; Penjualan, pemasaran, dan layanan</b> · 6 modul</summary>
+<br>
+
+| Modul | Fungsi | Dokumen |
+|:---|:---|:---:|
+| **Langganan**<br><sub><code>clickerp_subscriptions</code></sub> | Penagihan berulang, perpanjangan, MRR dan churn | [Baca](docs/modul/penjualan-layanan.md#langganan) |
+| **Otomasi Pemasaran**<br><sub><code>clickerp_marketing_automation</code></sub> | Kampanye bercabang lewat email dan SMS | [Baca](docs/modul/penjualan-layanan.md#otomasi-pemasaran) |
+| **Anti-Duplikat Kontak**<br><sub><code>clickerp_partner_dedupe</code></sub> | Pencegahan empat lapis dan penggabungan aman | [Baca](docs/partner-dedupe-and-places.md) |
+| **Helpdesk**<br><sub><code>clickerp_helpdesk</code></sub> | Tiket, SLA, penugasan otomatis, dan portal | [Baca](docs/modul/penjualan-layanan.md#helpdesk) |
+| **Layanan Lapangan**<br><sub><code>clickerp_field_service</code></sub> | Jadwal, material, lembar kerja, tanda tangan pelanggan | [Baca](docs/modul/penjualan-layanan.md#layanan-lapangan) |
+| **Janji Temu**<br><sub><code>clickerp_appointment</code></sub> | Halaman pemesanan dan pengingat | [Baca](docs/modul/penjualan-layanan.md#janji-temu) |
+
+[Panduan lengkap Penjualan, pemasaran, dan layanan →](docs/modul/penjualan-layanan.md)
+
+</details>
+
+<details>
+<summary><b>🗂️&nbsp; Produktivitas dan kolaborasi</b> · 6 modul</summary>
+<br>
+
+| Modul | Fungsi | Dokumen |
+|:---|:---|:---:|
+| **Dokumen**<br><sub><code>clickerp_documents</code></sub> | Gudang dokumen, versi, hak akses, gabung/pisah PDF | [Baca](docs/modul/produktivitas.md#dokumen) |
+| **Spreadsheet**<br><sub><code>clickerp_spreadsheet</code></sub> | Lembar kerja yang terhubung ke data ClickERP | [Baca](docs/modul/produktivitas.md#spreadsheet) |
+| **Tanda Tangan Elektronik**<br><sub><code>clickerp_sign</code></sub> | Penandatangan berurutan, OTP, dan jejak audit | [Baca](docs/modul/produktivitas.md#tanda-tangan-elektronik) |
+| **Persetujuan**<br><sub><code>clickerp_approvals</code></sub> | Permintaan dan gerbang persetujuan transaksi | [Baca](docs/modul/produktivitas.md#persetujuan) |
+| **Knowledge**<br><sub><code>clickerp_knowledge</code></sub> | Basis pengetahuan dengan artikel bersarang | [Baca](docs/modul/produktivitas.md#knowledge) |
+| **Planning**<br><sub><code>clickerp_planning</code></sub> | Jadwal shift karyawan dan material | [Baca](docs/modul/produktivitas.md#planning) |
+
+[Panduan lengkap Produktivitas dan kolaborasi →](docs/modul/produktivitas.md)
+
+</details>
+
+<details>
+<summary><b>👥&nbsp; Sumber daya manusia</b> · 2 modul</summary>
+<br>
+
+| Modul | Fungsi | Dokumen |
+|:---|:---|:---:|
+| **Payroll**<br><sub><code>clickerp_payroll</code></sub> | Struktur gaji, slip gaji, pay run, dan jurnal | [Baca](docs/modul/sdm.md#payroll) |
+| **Penilaian Kinerja**<br><sub><code>clickerp_appraisals</code></sub> | Siklus penilaian, sasaran, umpan balik 360° | [Baca](docs/modul/sdm.md#penilaian-kinerja) |
+
+[Panduan lengkap Sumber daya manusia →](docs/modul/sdm.md)
+
+</details>
+
+<details>
+<summary><b>🏭&nbsp; Manufaktur, gudang, dan mutu</b> · 7 modul</summary>
+<br>
+
+| Modul | Fungsi | Dokumen |
+|:---|:---|:---:|
+| **Shop Floor**<br><sub><code>clickerp_mrp_shopfloor</code></sub> | Layar kerja operator produksi | [Baca](docs/modul/manufaktur-mutu.md#shop-floor) |
+| **Jadwal Produksi**<br><sub><code>clickerp_mrp_planning</code></sub> | Gantt, deteksi bentrok, penjadwalan otomatis | [Baca](docs/modul/manufaktur-mutu.md#jadwal-produksi) |
+| **Jadwal Induk Produksi**<br><sub><code>clickerp_mrp_mps</code></sub> | Rencana pasokan dari ramalan dan kebutuhan | [Baca](docs/modul/manufaktur-mutu.md#jadwal-induk-produksi) |
+| **Panel Kontrol**<br><sub><code>clickerp_mrp_panel</code></sub> | OEE, keterlambatan, dan waktu henti | [Baca](docs/modul/manufaktur-mutu.md#panel-kontrol-manufaktur) |
+| **Perubahan Teknik**<br><sub><code>clickerp_plm</code></sub> | ECO dan revisi BoM berversi | [Baca](docs/modul/manufaktur-mutu.md#perubahan-teknik-plm) |
+| **Mutu**<br><sub><code>clickerp_quality</code></sub> | Titik kontrol, pemeriksaan, peringatan mutu | [Baca](docs/modul/manufaktur-mutu.md#mutu) |
+| **Barcode**<br><sub><code>clickerp_barcode</code></sub> | Pemindaian operasi stok dan hitung stok | [Baca](docs/barcode.md) |
+
+[Panduan lengkap Manufaktur, gudang, dan mutu →](docs/modul/manufaktur-mutu.md)
+
+</details>
+
+<details>
+<summary><b>✨&nbsp; AI, analitik, dan fondasi</b> · 10 modul</summary>
+<br>
+
+| Modul | Fungsi | Dokumen |
+|:---|:---|:---:|
+| **Dashboard Utama**<br><sub><code>clickerp_dashboard</code></sub> | Ringkasan per peran dan sidebar aplikasi | [Baca](docs/dashboard.md) |
+| **Asisten AI**<br><sub><code>clickerp_ai</code></sub> | Tanya data dan usulkan tindakan, multi-penyedia | [Baca](docs/penyedia-ai.md) |
+| **AI-Native**<br><sub><code>clickerp_ai_native</code></sub> | Anomali, prakiraan, dan agen berbatas risiko | [Baca](docs/ai-native.md) |
+| **Rekomendasi Proaktif**<br><sub><code>clickerp_insights</code></sub> | Hal penting yang perlu ditindaklanjuti | [Baca](docs/modul/fondasi.md#rekomendasi-proaktif) |
+| **Studio**<br><sub><code>clickerp_studio</code></sub> | Laporan dan otomasi tanpa menulis kode | [Baca](docs/modul/fondasi.md#studio) |
+| **Panduan Pengguna**<br><sub><code>clickerp_guide</code></sub> | “Langkah Anda” di setiap formulir | [Baca](docs/modul/fondasi.md#panduan-pengguna) |
+| **Isian Cepat**<br><sub><code>clickerp_smartfill</code></sub> | Tempel, seret, dan preset | [Baca](docs/modul/fondasi.md#isian-cepat) |
+| **Peran & Integrasi**<br><sub><code>clickerp_roles</code></sub> | Satu peran untuk seluruh hak yang dibutuhkan | [Baca](docs/modul/fondasi.md#peran-dan-integrasi) |
+| **Merek**<br><sub><code>clickerp_brand</code></sub> | Identitas ClickERP di seluruh layar | [Baca](docs/modul/fondasi.md#merek-dan-tema) |
+| **Tema**<br><sub><code>clickerp_theme</code></sub> | Design system, tema terang dan gelap | [Baca](docs/dashboard.md) |
+
+[Panduan lengkap AI, analitik, dan fondasi →](docs/modul/fondasi.md)
+
+</details>
+
+> [!IMPORTANT]
+> Tarif pajak dan penggajian adalah data awal hasil riset. Verifikasi terhadap peraturan yang berlaku sebelum dipakai untuk pelaporan atau penggajian.
+
+## Product Intelligence
+
+Memastikan sebuah produk **layak ditawarkan** sebelum sampai ke pelanggan: sumbernya jelas, biayanya diketahui, harganya disetujui, dan penawarannya masih berlaku.
+
+```mermaid
+flowchart LR
+    I([Inquiry]) --> S[Sourcing dan<br/>verifikasi]
+    S --> C[Analisis<br/>biaya]
+    C --> P[Versi penawaran<br/>disetujui]
+    P --> Q([Penawaran ke<br/>pelanggan])
+    P --> D[Dossier dan<br/>Product 360°]
+    D --> K[Konten dan<br/>katalog]
+    K --> A[Analitik]
+```
+
+| Modul | Fungsi | Dokumen |
+|:---|:---|:---:|
+| **Inti**<br><sub><code>clickerp_pi_core</code></sub> | Siklus hidup produk, versi penawaran, masa berlaku, kelayakan | [Baca](docs/product-intelligence-inti-inquiry.md) |
+| **Inquiry**<br><sub><code>clickerp_pi_inquiry</code></sub> | Permintaan produk dan pencocokan beralasan | [Baca](docs/product-intelligence-inti-inquiry.md) |
+| **Sourcing & Biaya**<br><sub><code>clickerp_pi_sourcing</code></sub> | Profil pemasok, kutipan bermasa berlaku, biaya mendarat | [Baca](docs/product-intelligence-sourcing.md) |
+| **Mesin Harga**<br><sub><code>clickerp_pi_pricing</code></sub> | Harga lantai, rekomendasi, dan daftar otomatis di Inquiry | [Baca](docs/product-intelligence-pricing.md) |
+| **Dossier & Product 360°**<br><sub><code>clickerp_pi_dossier</code></sub> | Spesifikasi terstruktur dan skor kelengkapan | [Baca](docs/product-intelligence-dossier.md) |
+| **Studio Komunikasi Pemasaran**<br><sub><code>clickerp_pi_creative</code></sub> | Brief kreatif, aset berversi, katalog PDF | [Baca](docs/product-intelligence-creative.md) |
+| **Jembatan Inquiry–Studio**<br><sub><code>clickerp_pi_creative_inquiry</code></sub> | Permintaan kreatif langsung dari Inquiry | [Baca](docs/product-intelligence-creative.md) |
+| **Konten & Kehadiran Digital**<br><sub><code>clickerp_pi_content</code></sub> | Kalender konten, publikasi, pemeriksa tautan | [Baca](docs/product-intelligence-content.md) |
+| **Analitik**<br><sub><code>clickerp_pi_analytics</code></sub> | Metrik berdefinisi, prakiraan permintaan, anomali harga | [Baca](docs/product-intelligence-analytics.md) |
+
+Pemeriksaan kelayakan diterapkan bertahap: **amati → peringatkan → tegakkan**. Bawaannya *amati*, jadi pekerjaan yang berjalan tidak terganggu. Rancangan lengkapnya ada di [Master Blueprint](docs/product-intelligence/PRODUCT_INTELLIGENCE_MASTER_BLUEPRINT.md).
+
+## AI dengan pagar pengaman
 
 | | |
-|---|---|
-| Basis | Odoo 20.0 Community (submodule, dikunci pada satu commit) |
-| Modul ClickERP | 51 |
-| Bahasa | Bahasa Indonesia (UI dan dokumentasi) |
-| Teknologi | Python 3.12, PostgreSQL 16, Owl 3, Docker |
-| Pengujian | 1.070 tes otomatis, 0 gagal (regresi penuh di database kosong, 22 Desember 2026) |
-| Lisensi modul | LGPL-3 |
-| Status | Pengembangan aktif, belum dipakai untuk produksi |
-
----
-
-## Daftar isi
-
-1. [Apa itu ClickERP](#apa-itu-clickerp)
-2. [Prinsip rancangan](#prinsip-rancangan)
-3. [Arsitektur](#arsitektur)
-4. [Fitur dan modul](#fitur-dan-modul)
-5. [Product Intelligence](#product-intelligence)
-6. [AI dan pagar pengaman](#ai-dan-pagar-pengaman)
-7. [Memulai](#memulai)
-8. [Pengujian](#pengujian)
-9. [Struktur repositori](#struktur-repositori)
-10. [Dokumentasi](#dokumentasi)
-11. [Status, batasan, dan rencana](#status-batasan-dan-rencana)
-12. [Lisensi dan atribusi](#lisensi-dan-atribusi)
-
----
-
-## Apa itu ClickERP
-
-ERP pada umumnya berhenti di pencatatan. ClickERP ditujukan untuk membantu pengguna **mengambil langkah berikutnya**:
-
-- **Menganalisis:** anomali transaksi, prakiraan arus kas, stok, dan penjualan.
-- **Merekomendasikan:** rekomendasi proaktif sesuai hak akses tiap pengguna.
-- **Mengeksekusi:** asisten AI dan otomasi yang berjalan setelah disetujui.
-- **Membimbing:** setiap formulir menunjukkan apa yang harus dilakukan berikutnya.
-
-Fungsi yang umumnya hanya ada di edisi berbayar (akuntansi lengkap, payroll, helpdesk, dokumen, tanda tangan, dan lain-lain) **dibangun sendiri** di atas inti Community. Tidak ada kode Odoo Enterprise di repositori ini.
-
-## Prinsip rancangan
-
-| Prinsip | Wujudnya |
-|---|---|
-| Mudah dipakai dan informatif | Banner "Langkah Anda", penyorotan tombol berikutnya, bantuan layar kosong ([standar](docs/STANDAR_PANDUAN_PENGGUNA.md)) |
-| Isian seringan mungkin | Maksimal 5 isian wajib saat membuat draf, data tidak diketik ulang, jalur tempel/seret ([standar](docs/STANDAR_ZERO_FRICTION.md)) |
-| Satu sistem terpadu | Penghubung lintas modul memakai mixin dan hook ([konvensi](docs/KONVENSI_INTEGRASI.md)) |
-| Aman secara bawaan | Hak akses per peran, aturan per perusahaan, persetujuan untuk tindakan berisiko ([izin dan peran](docs/IZIN_DAN_PERAN.md)) |
-| Inti tetap bisa diperbarui | Semua perubahan ada di `addons/`; inti Odoo tidak disunting |
+|:---|:---|
+| **Kunci milik sendiri** | Anthropic, OpenAI, Gemini, DeepSeek, Ollama lokal, dan lainnya ([daftar penyedia](docs/penyedia-ai.md)) |
+| **Hak pengguna berlaku** | AI hanya melihat dan mengusulkan yang boleh dilakukan pengguna tersebut |
+| **Manusia memutuskan** | Perubahan data menunggu persetujuan dan dicatat |
+| **Data pribadi dijaga** | Disamarkan sebelum dikirim, dengan batas pemakaian |
+| **Tidak wajib** | Fungsi inti berjalan tanpa AI; beberapa fitur, seperti membaca tagihan berupa gambar, membutuhkannya |
 
 ## Arsitektur
 
 ```mermaid
 flowchart TB
-    U[Pengguna] --> UI[Antarmuka ClickERP<br/>tema, panduan, isian cepat]
-    UI --> M[Modul clickerp_*<br/>keuangan, operasi, SDM, penjualan, layanan]
-    M --> PI[Product Intelligence]
-    M --> AI[Lapisan AI<br/>multi-penyedia, kunci sendiri]
-    M --> O[Inti Odoo 20.0 Community<br/>submodule terkunci]
-    PI --> O
-    AI --> O
-    O --> DB[(PostgreSQL 16)]
+    U([Pengguna]) --> UI[Antarmuka ClickERP<br/>dashboard, panduan, isian cepat]
+    UI --> M[Aplikasi bisnis<br/>keuangan, penjualan, produksi, SDM, layanan]
+    UI --> PI[Product Intelligence]
+    M --> F[Fondasi bersama<br/>peran, persetujuan, dokumen, AI]
+    PI --> F
+    F --> K[Inti ERP sumber terbuka]
+    K --> DB[(PostgreSQL)]
 ```
 
-Merek dan tampilan diterapkan lewat modul (`clickerp_brand`, `clickerp_theme`) dan penimpaan aset saat membangun image. Keputusan rancangan dicatat di [docs/DESAIN.md](docs/DESAIN.md).
-
-## Fitur dan modul
-
-### Keuangan dan akuntansi
-
-| Modul | Fungsi |
-|---|---|
-| `clickerp_account_reports` | Neraca, Laba Rugi, Neraca Saldo, Buku Besar, Umur Piutang/Hutang, Ringkasan Eksekutif |
-| `clickerp_account_reports_extra` | Laporan Arus Kas dan Laporan Pajak |
-| `clickerp_account_asset` | Aset tetap dan penyusutan |
-| `clickerp_account_budget` | Anggaran analitik: dianggarkan, tercapai, teoritis, revisi |
-| `clickerp_account_closing` | Penutupan tahun buku dan penguncian periode |
-| `clickerp_account_deferred` | Pendapatan dan beban ditangguhkan |
-| `clickerp_account_followup` | Pengingat piutang bertingkat |
-| `clickerp_account_loan` | Pinjaman dan jadwal angsuran |
-| `clickerp_bank_import` | Impor mutasi bank (CAMT.053, CSV, XLSX, OFX, QIF) |
-| `clickerp_bank_reconcile` | Rekonsiliasi bank |
-| `clickerp_payment_batch` | Pembayaran batch dan file bank |
-| `clickerp_invoice_ai` | Digitalisasi faktur vendor dengan AI |
-
-### Lokalisasi Indonesia
-
-| Modul | Fungsi |
-|---|---|
-| `clickerp_l10n_id_tax` | PPN masa, PPh 21/22/23/4(2), bukti potong ([dokumen](docs/pajak-indonesia.md)) |
-| `clickerp_payroll_id` | BPJS, PPh 21 (TER), THR |
-| `clickerp_address` | Master wilayah sampai kelurahan dan kode pos ([dokumen](docs/address-engine.md)) |
-
-> Tarif dan aturan pajak adalah data awal hasil riset dan **harus diverifikasi terhadap regulasi yang berlaku** sebelum dipakai untuk pelaporan.
-
-### Penjualan, pemasaran, dan layanan
-
-| Modul | Fungsi |
-|---|---|
-| `clickerp_subscriptions` | Langganan dan penagihan berulang |
-| `clickerp_marketing_automation` | Kampanye bercabang: email, SMS, kondisi, laporan |
-| `clickerp_partner_dedupe` | Anti-duplikat kontak 4 lapis dan penggabungan aman ([dokumen](docs/partner-dedupe-and-places.md)) |
-| `clickerp_helpdesk` | Tiket, SLA, penugasan otomatis, portal |
-| `clickerp_field_service` | Tugas lapangan, material, lembar kerja, tanda tangan pelanggan |
-| `clickerp_appointment` | Halaman pemesanan janji temu |
-
-### Produktivitas dan kolaborasi
-
-| Modul | Fungsi |
-|---|---|
-| `clickerp_documents` | Gudang dokumen, versi, hak akses, pisah/gabung PDF |
-| `clickerp_spreadsheet` | Spreadsheet dengan data ClickERP dan edit bersama |
-| `clickerp_sign` | Tanda tangan elektronik dengan OTP dan jejak audit berantai |
-| `clickerp_approvals` | Permintaan dan gerbang persetujuan |
-| `clickerp_knowledge` | Basis pengetahuan |
-| `clickerp_planning` | Jadwal shift karyawan dan material |
-
-### SDM
-
-| Modul | Fungsi |
-|---|---|
-| `clickerp_payroll` | Struktur gaji, slip gaji, pay run, jurnal |
-| `clickerp_appraisals` | Penilaian kinerja, sasaran, umpan balik 360° |
-
-### Manufaktur, gudang, dan mutu
-
-| Modul | Fungsi |
-|---|---|
-| `clickerp_mrp_shopfloor` | Layar operator lantai produksi |
-| `clickerp_mrp_planning` | Penjadwalan produksi dalam tampilan Gantt |
-| `clickerp_mrp_mps` | Jadwal induk produksi |
-| `clickerp_mrp_panel` | Dasbor manufaktur dan OEE |
-| `clickerp_plm` | Perubahan teknik (ECO) dan revisi BoM |
-| `clickerp_quality` | Titik kontrol dan pemeriksaan mutu |
-| `clickerp_barcode` | Pemindaian operasi stok dan hitung stok ([dokumen](docs/barcode.md)) |
-
-### AI, analitik, dan fondasi
-
-| Modul | Fungsi |
-|---|---|
-| `clickerp_ai` | Asisten AI multi-penyedia ([dokumen](docs/penyedia-ai.md)) |
-| `clickerp_ai_native` | Deteksi anomali, prakiraan, agen ([dokumen](docs/ai-native.md)) |
-| `clickerp_insights` | Rekomendasi proaktif |
-| `clickerp_studio` | Laporan dan otomasi yang dibuat dengan bantuan AI |
-| `clickerp_guide` | Panduan pengguna kontekstual |
-| `clickerp_smartfill` | Isian cepat: tempel/seret, preset, penanda keyakinan |
-| `clickerp_roles` | Paket peran dan integrasi lintas modul |
-| `clickerp_dashboard` | Halaman Ringkasan per peran dan sidebar aplikasi ([dokumen](docs/dashboard.md)) |
-| `clickerp_brand`, `clickerp_theme` | Merek, design system, tema terang dan gelap |
-
-## Product Intelligence
-
-Ekosistem yang memastikan produk **layak ditawarkan** sebelum sampai ke pelanggan: ada sumbernya, biayanya diketahui, harganya disetujui, dan masih berlaku.
-
-```mermaid
-flowchart LR
-    I[Inquiry] --> S[Sourcing dan<br/>verifikasi pemasok]
-    S --> C[Analisis biaya]
-    C --> P[Versi penawaran<br/>dan persetujuan]
-    P --> Q[Penawaran penjualan]
-    P --> D[Dossier dan<br/>Product 360°]
-    D --> K[Studio Komunikasi<br/>Pemasaran]
-```
-
-| Fase | Modul | Isi | Status | Dokumen |
-|---|---|---|---|---|
-| 1 | `clickerp_pi_core` | Siklus hidup produk, versi penawaran, masa berlaku, kelayakan | Tersedia | [Inti & Inquiry](docs/product-intelligence-inti-inquiry.md) |
-| 2 | `clickerp_pi_inquiry` | Permintaan produk dan pencocokan beralasan | Tersedia | [Inti & Inquiry](docs/product-intelligence-inti-inquiry.md) |
-| 3 | `clickerp_pi_sourcing` | Profil pemasok, kutipan bermasa berlaku, biaya mendarat | Tersedia | [Sourcing](docs/product-intelligence-sourcing.md) |
-| 4 | `clickerp_pi_dossier` | Spesifikasi terstruktur, skor kelengkapan, Product 360° | Tersedia | [Dossier](docs/product-intelligence-dossier.md) |
-| 5 | `clickerp_pi_creative`, `clickerp_pi_creative_inquiry` | Brief kreatif, aset berversi, katalog PDF, tinjauan A/B, tugas lintas departemen | Tersedia | [Creative](docs/product-intelligence-creative.md) |
-| 6 | `clickerp_pi_content` | Konten berversi, kalender, URL publikasi website, pemeriksa tautan, Peta Kehadiran | Tersedia (alur terbit belum diuji di peramban) | [Konten](docs/product-intelligence-content.md) |
-| 7 | `clickerp_pi_analytics` | Dasbor berdefinisi (permintaan, sourcing, komersial, konten, kehadiran), prakiraan permintaan, anomali harga dan margin, alat AI baca-saja | Tersedia | [Analitik](docs/product-intelligence-analytics.md) |
-
-Penegakan kelayakan pada penawaran penjualan diluncurkan bertahap: **amati → peringatkan → tegakkan**. Bawaannya *amati*, sehingga pekerjaan yang berjalan tidak terganggu.
-
-## AI dan pagar pengaman
-
-- **Kunci milik sendiri.** Pilih penyedia (Anthropic, OpenAI, Gemini, DeepSeek, Ollama lokal, dan lainnya) di **AI ▸ Pengaturan**.
-- **Hak pengguna berlaku.** AI bekerja dengan hak akses pengguna yang sedang masuk, tanpa hak istimewa.
-- **Perubahan data butuh persetujuan.** AI mengusulkan, manusia memutuskan.
-- **Privasi dan kendali.** Data pribadi disamarkan, pemakaian dibatasi, dan tindakan dicatat.
-- **Opsional.** Fungsi inti berjalan tanpa kunci AI; sebagian fitur khusus AI (misalnya digitalisasi faktur) membutuhkannya.
+Dibangun dengan Python, PostgreSQL, dan Docker. Keputusan teknisnya dicatat di [dokumen desain](docs/DESAIN.md).
 
 ## Memulai
 
-**Prasyarat:** Git, Docker, dan Docker Compose.
+Anda membutuhkan Git, Docker, dan Docker Compose.
 
 ```bash
 git clone https://github.com/kundiharto/ClickERP.git && cd ClickERP
 git submodule update --init --depth 1
-cp .env.example .env            # isi POSTGRES_PASSWORD
+cp .env.example .env     # isi POSTGRES_PASSWORD
 docker-compose build
-docker-compose up -d db
 ```
 
-Buat database dan pasang seluruh modul ClickERP (sekali saja):
-
-```bash
-set -a && . ./.env && set +a
-MODS=$(ls addons | grep '^clickerp_' | paste -sd, -)
-docker-compose run --rm web -d clickerp --db_host=db --db_user=odoo \
-  --db_password="$POSTGRES_PASSWORD" -i "$MODS" \
-  --load-language=id_ID --without-demo=all --stop-after-init
-```
-
-Jalankan:
-
-```bash
-docker-compose up -d web
-```
-
-Buka <http://127.0.0.1:8069>. Database baru memakai akun awal bawaan Odoo (`admin` / `admin`); **segera ganti kata sandinya**.
-
-> Konfigurasi Compose yang disertakan ditujukan untuk **pengembangan** (muat ulang otomatis, hanya mendengarkan di `127.0.0.1`). Untuk produksi, siapkan konfigurasi tersendiri: proxy HTTPS, pencadangan, dan tanpa mode `--dev`.
-
-Data wilayah untuk mesin alamat tidak disertakan; cara mengunduh dan mengisinya ada di [docs/address-engine.md](docs/address-engine.md).
-
-### Versi Odoo
-
-Inti Odoo dikunci pada satu commit agar hasil pasang selalu sama. **Jangan jalankan `git submodule update --remote`.** Naikkan versi secara sengaja, lalu jalankan regresi penuh sebelum menggabungkannya.
-
-## Pengujian
-
-Regresi penuh memasang semua modul ke database kosong lalu menjalankan tesnya:
-
-```bash
-set -a && . ./.env && set +a
-MODS=$(ls addons | grep '^clickerp_' | paste -sd, -)
-TAGS=$(ls addons | grep '^clickerp_' | sed 's#^#/#' | paste -sd, -)
-docker-compose run --rm web -d clickerp_test --db_host=db --db_user=odoo \
-  --db_password="$POSTGRES_PASSWORD" -i "$MODS" --load-language=id_ID \
-  --test-enable --test-tags "$TAGS" --stop-after-init
-```
-
-Selain tes fungsi, ada tes yang menegakkan standar: panduan pengguna, isian cepat, ikon modul, dan hak akses lintas modul (`addons/clickerp_roles/tests/`).
-
-## Struktur repositori
-
-```
-ClickERP/
-├── addons/              Modul clickerp_*
-├── odoo/                Inti Odoo 20.0 Community (submodule)
-├── docs/                Rancangan, standar, dan dokumen modul
-├── brand-assets/        Logo dan ikon yang ditimpa saat build
-├── config/              Konfigurasi server
-├── tools/               Skrip bantu (aset merek, terjemahan)
-├── Dockerfile
-└── docker-compose.yml
-```
+Lanjutkan ke **[Panduan Instalasi](docs/INSTALASI.md)** untuk membuat database, menjalankan server, dan masuk pertama kali.
 
 ## Dokumentasi
 
-### Rancangan dan standar
+| Untuk | Mulai dari |
+|:---|:---|
+| **Pengguna** | [Keuangan](docs/modul/keuangan.md) · [Penjualan & Layanan](docs/modul/penjualan-layanan.md) · [Produktivitas](docs/modul/produktivitas.md) · [SDM](docs/modul/sdm.md) · [Manufaktur & Mutu](docs/modul/manufaktur-mutu.md) |
+| **Administrator** | [Instalasi](docs/INSTALASI.md) · [Izin dan Peran](docs/IZIN_DAN_PERAN.md) · [Penyedia AI](docs/penyedia-ai.md) · [Analitik & Fondasi](docs/modul/fondasi.md) |
+| **Pengembang** | [Desain](docs/DESAIN.md) · [Konvensi Integrasi](docs/KONVENSI_INTEGRASI.md) · [Standar Panduan](docs/STANDAR_PANDUAN_PENGGUNA.md) · [Standar Zero-Friction](docs/STANDAR_ZERO_FRICTION.md) |
 
-| Dokumen | Isi |
-|---|---|
-| [DESAIN](docs/DESAIN.md) | Maksud, pendekatan, dan keputusan teknis |
-| [KONVENSI_INTEGRASI](docs/KONVENSI_INTEGRASI.md) | Aturan integrasi antarmodul |
-| [IZIN_DAN_PERAN](docs/IZIN_DAN_PERAN.md) | Peran, grup, dan hak akses |
-| [STANDAR_PANDUAN_PENGGUNA](docs/STANDAR_PANDUAN_PENGGUNA.md) | Kewajiban petunjuk di layar |
-| [STANDAR_ZERO_FRICTION](docs/STANDAR_ZERO_FRICTION.md) | Kewajiban isian ringan |
-| [KESENJANGAN](docs/KESENJANGAN.md) | Peta fitur terhadap dokumentasi Odoo dan status pembangunan |
-| [AUDIT_INTEGRASI](docs/AUDIT_INTEGRASI.md) | Audit integrasi lintas modul |
-| [AUDIT_ZERO_FRICTION](AUDIT_ZERO_FRICTION.md) | Audit kemudahan isian seluruh modul |
+Daftar lengkapnya ada di **[Pusat Dokumentasi](docs/README.md)**.
 
-### Dokumen modul
+## Status dan batasan
 
-[Dashboard](docs/dashboard.md) · [AI-Native](docs/ai-native.md) · [Penyedia AI](docs/penyedia-ai.md) · [Mesin Alamat](docs/address-engine.md) · [Barcode](docs/barcode.md) · [Anti-Duplikat](docs/partner-dedupe-and-places.md) · [Pajak Indonesia](docs/pajak-indonesia.md)
+> [!WARNING]
+> ClickERP masih dikembangkan dan **belum siap dipakai untuk produksi**.
 
-### Product Intelligence
+- Tes otomatis terutama menguji sisi server; sebagian layar belum diuji di peramban atau ponsel.
+- Kualitas jawaban tiap penyedia AI dan kinerja pada data besar belum diukur.
+- WhatsApp belum terintegrasi.
+- Pekerjaan yang masih terbuka dicatat di [PR_TERAKHIR](PR_TERAKHIR.md); riwayatnya di [PROGRESS_LOG](PROGRESS_LOG.md).
 
-| Blueprint | Isi |
-|---|---|
-| [Master Blueprint](docs/product-intelligence/PRODUCT_INTELLIGENCE_MASTER_BLUEPRINT.md) | Gambaran utuh dan register keputusan bisnis |
-| [Audit Kondisi Awal](docs/product-intelligence/PRODUCT_INTELLIGENCE_CURRENT_STATE_AUDIT.md) | Kondisi sebelum dibangun |
-| [Arsitektur Data](docs/product-intelligence/PRODUCT_INTELLIGENCE_DATA_ARCHITECTURE.md) | Model dan relasi |
-| [Alur Kerja](docs/product-intelligence/PRODUCT_INTELLIGENCE_WORKFLOW_BLUEPRINT.md) | Tahapan proses |
-| [Matriks Integrasi](docs/product-intelligence/PRODUCT_INTELLIGENCE_INTEGRATION_MATRIX.md) | Hubungan antarmodul |
-| [Rancangan UI/UX](docs/product-intelligence/PRODUCT_INTELLIGENCE_UI_UX_BLUEPRINT.md) | Tampilan |
-| [Mesin Validitas Komersial](docs/product-intelligence/COMMERCIAL_VALIDITY_ENGINE_SPEC.md) | Aturan kelayakan dan masa berlaku |
-| [Roadmap](docs/product-intelligence/PRODUCT_INTELLIGENCE_IMPLEMENTATION_ROADMAP.md) | Fase pembangunan |
-| [Lembar Isian Fase 0](docs/product-intelligence/FASE_0_LEMBAR_ISIAN.md) | Keputusan operasional sebelum penegakan |
+## Lisensi
 
-### Catatan pengembangan
-
-[PROGRESS_LOG](PROGRESS_LOG.md) · [PR_TERAKHIR](PR_TERAKHIR.md) (daftar pekerjaan terbuka) · [ATTRIBUTIONS](ATTRIBUTIONS.md)
-
-## Status, batasan, dan rencana
-
-ClickERP **belum siap produksi**. Yang perlu diketahui:
-
-- Tes otomatis terutama menguji sisi server. Sebagian layar belum diuji di peramban, termasuk tampilan ponsel dan tema gelap.
-- Fitur AI diuji dengan penyedia tiruan; kualitas jawaban tiap penyedia belum diukur.
-- Tarif pajak dan payroll wajib diverifikasi sebelum dipakai.
-- Kinerja pada data besar belum diukur.
-- WhatsApp belum terintegrasi; kanal itu dicatat secara manual.
-- Rincian hal yang belum selesai ada di [PR_TERAKHIR](PR_TERAKHIR.md) dan bagian "belum terverifikasi" tiap dokumen modul.
-
-**Berikutnya:** menyelesaikan temuan [audit kemudahan isian](AUDIT_ZERO_FRICTION.md) dan uji alur terbit Fase 6 di peramban. Product Intelligence Fase 8 (konektor CMS, Google Search Console/Analytics) bersifat opsional.
-
-## Lisensi dan atribusi
-
-- Modul `clickerp_*` berlisensi **LGPL-3** (tercantum di manifest tiap modul).
-- Inti Odoo Community mengikuti lisensinya sendiri (LGPL-3); pemberitahuan hak ciptanya dipertahankan.
-- Sumber data pihak ketiga dan lisensinya: [ATTRIBUTIONS.md](ATTRIBUTIONS.md).
-
-"Odoo" adalah merek dagang Odoo S.A. ClickERP adalah proyek independen, tidak berafiliasi dengan atau didukung oleh Odoo S.A.
+Modul ClickERP berlisensi **LGPL-3**. Komponen sumber terbuka yang dipakai beserta hak ciptanya tercantum di [NOTICE](NOTICE.md), dan sumber data pihak ketiga di [ATTRIBUTIONS](ATTRIBUTIONS.md).

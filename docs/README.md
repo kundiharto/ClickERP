@@ -1,0 +1,122 @@
+# Pusat Dokumentasi ClickERP
+
+[← Kembali ke README](../README.md)
+
+## Mulai
+
+| Dokumen | Isi |
+|---|---|
+| [Panduan Instalasi](INSTALASI.md) | Memasang, menjalankan, dan menguji ClickERP |
+| [Izin dan Peran](IZIN_DAN_PERAN.md) | Peran siap pakai dan hak aksesnya |
+| [Penyedia AI](penyedia-ai.md) | Memilih penyedia dan memasang kunci |
+
+## Keuangan dan akuntansi
+
+| Modul | Dokumen |
+|---|---|
+| `clickerp_account_reports` | [Laporan Keuangan](modul/keuangan.md#laporan-keuangan) |
+| `clickerp_account_reports_extra` | [Arus Kas & Laporan Pajak](modul/keuangan.md#arus-kas-dan-laporan-pajak) |
+| `clickerp_account_asset` | [Aset Tetap](modul/keuangan.md#aset-tetap-dan-penyusutan) |
+| `clickerp_account_budget` | [Anggaran](modul/keuangan.md#anggaran-analitik) |
+| `clickerp_account_closing` | [Penutupan Tahunan](modul/keuangan.md#penutupan-tahun-buku) |
+| `clickerp_account_deferred` | [Penangguhan](modul/keuangan.md#pendapatan-dan-beban-ditangguhkan) |
+| `clickerp_account_followup` | [Tindak Lanjut Piutang](modul/keuangan.md#tindak-lanjut-piutang) |
+| `clickerp_account_loan` | [Pinjaman](modul/keuangan.md#pinjaman) |
+| `clickerp_bank_import` | [Impor Mutasi Bank](modul/keuangan.md#impor-mutasi-bank) |
+| `clickerp_bank_reconcile` | [Rekonsiliasi Bank](modul/keuangan.md#rekonsiliasi-bank) |
+| `clickerp_payment_batch` | [Pembayaran Batch](modul/keuangan.md#pembayaran-batch) |
+| `clickerp_invoice_ai` | [Digitalisasi Faktur](modul/keuangan.md#digitalisasi-faktur) |
+
+## Lokalisasi Indonesia
+
+| Modul | Dokumen |
+|---|---|
+| `clickerp_l10n_id_tax` | [Pajak Indonesia](pajak-indonesia.md) |
+| `clickerp_payroll_id` | [Payroll Indonesia](modul/sdm.md#payroll-indonesia) |
+| `clickerp_address` | [Mesin Alamat](address-engine.md) |
+
+## Penjualan, pemasaran, dan layanan
+
+| Modul | Dokumen |
+|---|---|
+| `clickerp_subscriptions` | [Langganan](modul/penjualan-layanan.md#langganan) |
+| `clickerp_marketing_automation` | [Otomasi Pemasaran](modul/penjualan-layanan.md#otomasi-pemasaran) |
+| `clickerp_partner_dedupe` | [Anti-Duplikat Kontak](partner-dedupe-and-places.md) |
+| `clickerp_helpdesk` | [Helpdesk](modul/penjualan-layanan.md#helpdesk) |
+| `clickerp_field_service` | [Layanan Lapangan](modul/penjualan-layanan.md#layanan-lapangan) |
+| `clickerp_appointment` | [Janji Temu](modul/penjualan-layanan.md#janji-temu) |
+
+## Produktivitas dan kolaborasi
+
+| Modul | Dokumen |
+|---|---|
+| `clickerp_documents` | [Dokumen](modul/produktivitas.md#dokumen) |
+| `clickerp_spreadsheet` | [Spreadsheet](modul/produktivitas.md#spreadsheet) |
+| `clickerp_sign` | [Tanda Tangan Elektronik](modul/produktivitas.md#tanda-tangan-elektronik) |
+| `clickerp_approvals` | [Persetujuan](modul/produktivitas.md#persetujuan) |
+| `clickerp_knowledge` | [Knowledge](modul/produktivitas.md#knowledge) |
+| `clickerp_planning` | [Planning](modul/produktivitas.md#planning) |
+
+## Sumber daya manusia
+
+| Modul | Dokumen |
+|---|---|
+| `clickerp_payroll` | [Payroll](modul/sdm.md#payroll) |
+| `clickerp_appraisals` | [Penilaian Kinerja](modul/sdm.md#penilaian-kinerja) |
+
+## Manufaktur, gudang, dan mutu
+
+| Modul | Dokumen |
+|---|---|
+| `clickerp_mrp_shopfloor` | [Shop Floor](modul/manufaktur-mutu.md#shop-floor) |
+| `clickerp_mrp_planning` | [Jadwal Produksi](modul/manufaktur-mutu.md#jadwal-produksi) |
+| `clickerp_mrp_mps` | [Jadwal Induk Produksi](modul/manufaktur-mutu.md#jadwal-induk-produksi) |
+| `clickerp_mrp_panel` | [Panel Kontrol](modul/manufaktur-mutu.md#panel-kontrol-manufaktur) |
+| `clickerp_plm` | [Perubahan Teknik](modul/manufaktur-mutu.md#perubahan-teknik-plm) |
+| `clickerp_quality` | [Mutu](modul/manufaktur-mutu.md#mutu) |
+| `clickerp_barcode` | [Barcode](barcode.md) |
+
+## AI, analitik, dan fondasi
+
+| Modul | Dokumen |
+|---|---|
+| `clickerp_dashboard` | [Dashboard Utama](dashboard.md) |
+| `clickerp_ai` | [Asisten AI](penyedia-ai.md) |
+| `clickerp_ai_native` | [AI-Native](ai-native.md) |
+| `clickerp_insights` | [Rekomendasi Proaktif](modul/fondasi.md#rekomendasi-proaktif) |
+| `clickerp_studio` | [Studio](modul/fondasi.md#studio) |
+| `clickerp_guide` | [Panduan Pengguna](modul/fondasi.md#panduan-pengguna) |
+| `clickerp_smartfill` | [Isian Cepat](modul/fondasi.md#isian-cepat) |
+| `clickerp_roles` | [Peran & Integrasi](modul/fondasi.md#peran-dan-integrasi) |
+| `clickerp_brand` | [Merek](modul/fondasi.md#merek-dan-tema) |
+| `clickerp_theme` | [Tema](dashboard.md) |
+
+## Product Intelligence
+
+| Modul | Dokumen |
+|---|---|
+| `clickerp_pi_core` | [Inti](product-intelligence-inti-inquiry.md) |
+| `clickerp_pi_inquiry` | [Inquiry](product-intelligence-inti-inquiry.md) |
+| `clickerp_pi_sourcing` | [Sourcing & Biaya](product-intelligence-sourcing.md) |
+| `clickerp_pi_pricing` | [Mesin Harga](product-intelligence-pricing.md) |
+| `clickerp_pi_dossier` | [Dossier & Product 360°](product-intelligence-dossier.md) |
+| `clickerp_pi_creative` | [Studio Komunikasi Pemasaran](product-intelligence-creative.md) |
+| `clickerp_pi_creative_inquiry` | [Jembatan Inquiry–Studio](product-intelligence-creative.md) |
+| `clickerp_pi_content` | [Konten & Kehadiran Digital](product-intelligence-content.md) |
+| `clickerp_pi_analytics` | [Analitik](product-intelligence-analytics.md) |
+
+**Rancangan:** [Master Blueprint](product-intelligence/PRODUCT_INTELLIGENCE_MASTER_BLUEPRINT.md) · [Audit Kondisi Awal](product-intelligence/PRODUCT_INTELLIGENCE_CURRENT_STATE_AUDIT.md) · [Arsitektur Data](product-intelligence/PRODUCT_INTELLIGENCE_DATA_ARCHITECTURE.md) · [Alur Kerja](product-intelligence/PRODUCT_INTELLIGENCE_WORKFLOW_BLUEPRINT.md) · [Matriks Integrasi](product-intelligence/PRODUCT_INTELLIGENCE_INTEGRATION_MATRIX.md) · [Rancangan UI/UX](product-intelligence/PRODUCT_INTELLIGENCE_UI_UX_BLUEPRINT.md) · [Mesin Validitas Komersial](product-intelligence/COMMERCIAL_VALIDITY_ENGINE_SPEC.md) · [Roadmap](product-intelligence/PRODUCT_INTELLIGENCE_IMPLEMENTATION_ROADMAP.md) · [Lembar Isian Fase 0](product-intelligence/FASE_0_LEMBAR_ISIAN.md)
+
+## Untuk pengembang
+
+| Dokumen | Isi |
+|---|---|
+| [Desain](DESAIN.md) | Pendekatan dan keputusan teknis |
+| [Konvensi Integrasi](KONVENSI_INTEGRASI.md) | Aturan penghubung antarmodul |
+| [Standar Panduan Pengguna](STANDAR_PANDUAN_PENGGUNA.md) | Kewajiban petunjuk di layar |
+| [Standar Zero-Friction](STANDAR_ZERO_FRICTION.md) | Kewajiban isian ringan |
+| [Peta Cakupan Fitur](KESENJANGAN.md) | Fitur yang sudah dan belum dibangun, beserta batasannya |
+| [Audit Integrasi](AUDIT_INTEGRASI.md) | Pemeriksaan hubungan antarmodul |
+| [Audit Zero-Friction](../AUDIT_ZERO_FRICTION.md) | Pemeriksaan kemudahan isian |
+| [Catatan Pekerjaan](../PR_TERAKHIR.md) · [Riwayat](../PROGRESS_LOG.md) | Pekerjaan terbuka dan yang sudah selesai |
+| [Komponen Sumber Terbuka](../NOTICE.md) · [Atribusi Data](../ATTRIBUTIONS.md) | Lisensi dan hak cipta |

@@ -170,5 +170,5 @@ register_tool('propose_automation_update', tool_propose_automation_update,
 register_tool('propose_custom_field', tool_propose_custom_field,
               'USULKAN menambah kolom kustom pada sebuah model dan menampilkannya di form. Hanya administrator; butuh persetujuan; bersifat struktural.',
               {'type': 'object', 'properties': {'definition': {'type': 'object', 'description':
-               'model, label, type (' + ', '.join(sorted(FIELD_TYPES)) + '), options (daftar teks untuk selection), help'},
+               'model, label, type (' + ', '.join(sorted(FIELD_TYPES)) + '), options (daftar teks untuk selection), place (form atau tab untuk kolom yang jarang diisi), help'},
                'reason': {'type': 'string'}}, 'required': ['definition', 'reason']}, proposes=True)

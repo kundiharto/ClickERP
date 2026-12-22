@@ -68,7 +68,7 @@ class TestDedupeEngine(TransactionCase):
         self.assertEqual(hit['match_level'], 'low')  # nama saja = peringatan ringan
         self.assertEqual(hit['matched_reasons'], ['name'])
         self.assertEqual(set(hit), {'partner_id', 'name', 'is_company', 'parent_name', 'score', 'match_level', 'matched_reasons',
-                                    'suggestion', 'reason_labels'})
+                                    'suggestion', 'reason_labels', 'source', 'confidence'})
         # nama + telepon naik level
         bs.phone = '0812-1111-2222'
         res = self.svc.find_candidates({'name': 'Budi Santso', 'phone': '+62 812 1111 2222'})

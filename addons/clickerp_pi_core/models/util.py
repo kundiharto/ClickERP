@@ -2,18 +2,14 @@
 
 `INTERNAL` adalah objek unik di memori; konteks yang berasal dari RPC/AI berupa JSON sehingga tidak dapat memalsukannya.
 Field yang dilindungi (status versi, validitas, keputusan) hanya dapat diubah oleh kode yang memegang objek ini."""
-import re
 from datetime import datetime, time, timedelta
 
 import pytz
 
+from odoo.addons.clickerp_smartfill.lib.identifiers import compact  # noqa: F401  (diekspor ulang untuk modul PI)
+
 INTERNAL = object()
 DEFAULT_TZ = 'Asia/Jakarta'
-
-
-def compact(text):
-    """Untuk nomor part dan model: tanpa spasi dan tanda baca."""
-    return re.sub(r'[^a-z0-9]', '', (text or '').lower())
 
 
 def internal(records):

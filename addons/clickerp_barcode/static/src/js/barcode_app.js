@@ -51,6 +51,7 @@ export class BarcodeApp extends Component {
             linkDlg: null, // { code, q, results }
             cam: { on: false, error: "" },
             count: { rows: [], ctx: {}, showExpected: false },
+            pasteDlg: null, // { text, problems }
             print: { kind: "product", q: "", results: [], sel: {} },
         });
         this.buffer = "";
@@ -193,7 +194,7 @@ export class BarcodeApp extends Component {
 
     // ------------------------------------------------------------ pemindai
     onKey(ev) {
-        if (ev.ctrlKey || ev.metaKey || ev.altKey) {
+        if (this.state.pasteDlg || ev.ctrlKey || ev.metaKey || ev.altKey) {
             return;
         }
         const tag = ev.target?.tagName;
@@ -593,6 +594,35 @@ export class BarcodeApp extends Component {
         }
     }
     // ------------------------------------------------------------ hitung stok
+    openPaste() {
+        this.state.pasteDlg = { text: "", problems: [], busy: false };
+    }
+    closePaste() {
+        this.state.pasteDlg = null;
+    }
+    async submitPaste() {
+        const dlg = this.state.pasteDlg;
+        if (!dlg || dlg.busy) {
+            return; // klik ganda tidak boleh menghitung dua kali
+        }
+        dlg.busy = true;
+        let res;
+        try {
+            res = await this.call("count_paste", { text: dlg.text, ctx: { ...this.state.count.ctx } });
+        } finally {
+            dlg.busy = false;
+        }
+        this.state.count.ctx = res.ctx || {};
+        this.state.count.rows = res.rows || [];
+        this.feedback(res);
+        if (res.problems.length) {
+            // yang sudah dihitung tidak boleh terkirim dua kali: sisakan hanya baris yang bermasalah
+            dlg.problems = res.problems;
+            dlg.text = res.retry;
+        } else {
+            this.closePaste();
+        }
+    }
     async countSet(row) {
         const v = window.prompt(`Jumlah terhitung untuk ${row.product.name}:`, String(row.counted));
         if (v === null) {

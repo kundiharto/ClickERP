@@ -18,6 +18,9 @@
         'views/portal_templates.xml',
         'views/menus.xml',
     ],
+    'assets': {
+        'web.assets_backend': ['clickerp_documents/static/src/**/*'],
+    },
     'installable': True,
     'application': True,
 }

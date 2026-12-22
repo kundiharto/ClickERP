@@ -11,6 +11,9 @@
                     <button name="action_open_merge" type="object" string="Gabungkan"/>
                     <button name="action_ai_classify" type="object" string="Klasifikasi AI" invisible="closed or not active"/>
                     <button name="action_ai_draft_reply" type="object" string="Draf Balasan AI" invisible="closed or not active"/>
+                    <button name="action_zf_apply_preset" type="object" string="Terapkan Preset" invisible="not id or closed or not active"/>
+                    <button name="action_zf_save_preset" type="object" string="Simpan sebagai Preset" invisible="not id or closed or not active"/>
+                    <field name="zf_meta" invisible="1"/>
                     <button name="action_convert_to_lead" type="object" string="Jadikan Peluang" invisible="not active"/>
                     <field name="stage_id" widget="statusbar" options="{'clickable': '1'}"/>
                 </header>

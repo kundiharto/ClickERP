@@ -16,7 +16,7 @@
                     <field name="clickerp_address_trgm_threshold"/>
                     <field name="clickerp_address_external_parser"/>
                 </group>
-                <div class="text-muted">Parser eksternal hanya aktif bila modul penyedia parser terpasang; bawaan semuanya lokal tanpa layanan luar.</div>
+                <div class="text-muted">Bawaan: semua alamat diurai di server ini tanpa layanan luar. Pengurai AI memerlukan kunci AI.</div>
             </form>
         </field>
     </record>

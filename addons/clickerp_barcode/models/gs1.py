@@ -8,6 +8,8 @@ import calendar
 import re
 from datetime import date
 
+from odoo.addons.clickerp_smartfill.lib.identifiers import gtin_candidates, is_gtin  # noqa: F401  (diekspor ulang untuk pemakai `gs1.*`)
+
 GS = '\x1d'
 SYMBOLOGY_PREFIXES = (']C1', ']e0', ']d2', ']Q3', ']J1')
 
@@ -149,22 +151,3 @@ def parse(code):
             return None
         items.append(item)
     return items or None
-
-
-def is_gtin(code):
-    """Kode polos dengan panjang GTIN dan digit pemeriksa yang benar."""
-    if not code.isdigit() or len(code) not in (8, 12, 13, 14):
-        return False
-    total = sum(int(d) * (3 if i % 2 == 0 else 1) for i, d in enumerate(reversed(code[:-1])))
-    return (10 - total % 10) % 10 == int(code[-1])
-
-
-def gtin_candidates(gtin):
-    """Variasi barcode produk yang setara dengan GTIN-14 (EAN-13, UPC-12, EAN-8 dengan nol di depan)."""
-    stripped = gtin.lstrip('0')
-    cands = {gtin, stripped}
-    for width in (8, 12, 13, 14):
-        if len(stripped) <= width:
-            cands.add(stripped.rjust(width, '0'))
-    cands.discard('')
-    return cands
