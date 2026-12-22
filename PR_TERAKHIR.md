@@ -1,6 +1,6 @@
 # PR_TERAKHIR — Zero-Friction Sprint 2 (cabang `claude/zf-sprint2`)
 
-Disetujui pemilik untuk digabung ke `master` dan dipasang di database `clickerp`; belum di-push.
+Digabung ke `master` dan dipasang di database `clickerp` pada 23 Desember 2026 (cadangan: `~/ClickERP-backups/20261223-050847-sebelum-zf-sprint2`); belum di-push.
 
 ## Yang selesai
 - **Fondasi:** satu sumber normalisasi telepon, NPWP, NIK, dan NITKU. Vendor dengan NPWP 15 digit kini cocok dengan tulisan 16 digitnya pada tagihan.
