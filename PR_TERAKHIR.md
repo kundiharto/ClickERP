@@ -1,6 +1,6 @@
 # PR_TERAKHIR — Zero-Friction Sprint 3 (cabang `claude/zf-sprint3`)
 
-**Belum di-commit, belum dipasang, belum di-push.** Menyelesaikan sisa temuan: ZF-003, 004, 032, 033, 042, 043, 044.
+Digabung ke `master` dan dipasang di database `clickerp` pada 23 Desember 2026 (cadangan: `~/ClickERP-backups/20261223-063046-sebelum-zf-sprint3`); belum di-push. Menyelesaikan sisa temuan: ZF-003, 004, 032, 033, 042, 043, 044.
 
 ## Yang selesai
 - **Dokumen:** jatuhkan berkas ke layar, periksa di formulir Unggah, simpan.
