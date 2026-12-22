@@ -49,15 +49,13 @@
                 </table>
 
                 <table t-if="this.state.plan.rows.length" class="table table-sm o_zf_table o_zf_rows">
-                    <thead><tr><th>Ikut</th><th>Kebutuhan</th><th>Jumlah</th><th>Satuan</th><th>Keyakinan</th></tr></thead>
+                    <thead><tr><th>Ikut</th><th t-foreach="this.columnList" t-as="c" t-key="c.key" t-out="c.label"/><th>Keyakinan</th></tr></thead>
                     <tbody>
                         <tr t-foreach="this.state.plan.rows" t-as="r" t-key="r.idx" t-att-class="{'o_zf_low': r.low}">
                             <td><input type="checkbox" class="o_zf_cb_row" t-att-checked="r.include" t-on-change="(ev) => this.toggle(r, 'include', ev)"/></td>
-                            <td t-out="this.cellText(r, 'name')"/>
-                            <td t-out="this.cellText(r, 'qty')"/>
-                            <td t-out="this.cellText(r, 'uom_text')"/>
+                            <td t-foreach="this.columnList" t-as="c" t-key="c.key" t-out="this.cellText(r, c.key)"/>
                             <td>
-                                <span t-if="r.low" class="badge o_zf_badge o_zf_badge_low" t-att-title="(r.cells.qty and r.cells.qty.note) or (r.cells.name and r.cells.name.note) or ''">Perlu dicek</span>
+                                <span t-if="r.low" class="badge o_zf_badge o_zf_badge_low" t-att-title="this.rowNote(r)">Perlu dicek</span>
                                 <span t-else="" class="badge o_zf_badge o_zf_badge_high">Yakin</span>
                             </td>
                         </tr>

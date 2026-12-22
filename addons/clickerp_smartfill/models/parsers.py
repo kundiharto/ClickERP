@@ -187,6 +187,8 @@ def _row_from_free_text(line):
     s = _BULLET.sub('', line).strip()
     if len(s) < 3 or _GREETING.match(s):
         return None
+    if s.endswith(':'):  # kalimat pengantar ("mau tanya:"), bukan barang
+        return None
     if EMAIL_RE.search(s) and len(s.split()) <= 4:
         return None
     if re.match(r'^(?:wa|hp|telp|tel|phone|email|e-mail|alamat|up|attn)\b\s*[:.]', s, re.I):

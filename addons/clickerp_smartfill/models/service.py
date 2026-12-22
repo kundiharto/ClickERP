@@ -77,8 +77,11 @@ class SmartFillService(models.AbstractModel):
         if not key or 'uom.uom' not in self.env:
             return None
         canonical = parsers.UNIT_WORDS.get(key, key)
-        uom = self.env['uom.uom'].search([('name', '=ilike', canonical)], limit=1) or \
-            self.env['uom.uom'].search([('name', '=ilike', key)], limit=1)
+        # Kode baku ("Units") berbahasa Inggris; nama di layar bisa sudah diterjemahkan.
+        Uom = self.env['uom.uom']
+        uom = Uom.with_context(lang='en_US').search([('name', '=ilike', canonical)], limit=1) or \
+            Uom.search([('name', '=ilike', key)], limit=1)
+        uom = uom.with_env(self.env)
         if uom:
             return hasil(uom.id, 'lookup', 'high' if uom.name.lower() == key else 'medium', display=uom.display_name)
         return None
