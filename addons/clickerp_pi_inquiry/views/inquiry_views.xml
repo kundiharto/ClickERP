@@ -13,7 +13,7 @@
                     <button name="action_refresh" type="object" string="Perbarui Status" invisible="not id"/>
                 </header>
                 <sheet>
-                    <div class="oe_title"><h2><field name="name" placeholder="mis. Anemometer 0-60 m/s IP65"/></h2></div>
+                    <div class="oe_title"><h2><field name="name" placeholder="mis. Anemometer 0-60 m/s IP65"/></h2><field name="zf_meta" invisible="1" force_save="1"/></div>
                     <group>
                         <group>
                             <field name="qty"/>
@@ -116,6 +116,8 @@
                 <header>
                     <button name="action_analyze" type="object" string="Cocokkan Produk" class="oe_highlight" invisible="not id or state in ('won', 'lost', 'cancelled')"/>
                     <button name="action_quick_quote" type="object" string="Penawaran Cepat" invisible="origin != 'customer' or ready_count == 0 or state in ('won', 'lost', 'cancelled')" groups="clickerp_pi_core.group_pi_sales"/>
+                    <button name="action_zf_apply_preset" type="object" string="Terapkan Preset" invisible="state in ('won', 'lost', 'cancelled')"/>
+                    <button name="action_zf_save_preset" type="object" string="Simpan sebagai Preset" invisible="not id"/>
                     <button name="action_share_result" type="object" string="Bagikan Hasil" invisible="origin != 'internal' or not id"/>
                     <button name="action_lost" type="object" string="Tandai Kalah" invisible="origin != 'customer' or state in ('won', 'lost', 'cancelled') or not id"/>
                     <button name="action_cancel" type="object" string="Batalkan" invisible="state in ('won', 'lost', 'cancelled') or not id" confirm="Batalkan inquiry ini?"/>
@@ -128,6 +130,11 @@
                         <button name="action_open_similar" type="object" class="oe_stat_button" icon="fa-clone" invisible="similar_count == 0"><field name="similar_count" widget="statinfo" string="Serupa"/></button>
                     </div>
                     <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <widget name="clickerp_paste_zone" profile="pi.inquiry" invisible="origin != 'customer' or state in ('won', 'lost', 'cancelled')"
+                            hint="Tempel pesan WhatsApp/email dari pelanggan (atau baris Excel): kontak dan daftar kebutuhan terisi otomatis untuk Anda periksa."/>
+                    <widget name="clickerp_paste_zone" profile="pi.inquiry.lines" invisible="origin != 'internal' or state in ('won', 'lost', 'cancelled')"
+                            hint="Tempel daftar kebutuhan (satu per baris, atau baris dari Excel): kebutuhan terisi otomatis untuk Anda periksa."/>
+                    <field name="zf_meta" invisible="1" force_save="1"/>
                     <widget name="partner_dedupe_radar" options="{'source': 'inquiry'}" invisible="partner_id or origin != 'customer'"/>
                     <group>
                         <group string="Peminta">
@@ -159,8 +166,10 @@
                     <notebook>
                         <page string="Kebutuhan" name="lines">
                             <field name="line_ids" nolabel="1">
-                                <list>
+                                <list decoration-warning="zf_low_count > 0">
                                     <field name="sequence" widget="handle"/>
+                                    <field name="zf_meta" column_invisible="1"/>
+                                    <field name="zf_low_count" column_invisible="1"/>
                                     <field name="name"/>
                                     <field name="qty"/>
                                     <field name="product_tmpl_id"/>

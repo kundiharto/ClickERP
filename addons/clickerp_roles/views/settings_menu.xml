@@ -8,4 +8,6 @@
     <menuitem id="menu_clickerp_settings_documents" name="Dokumen" parent="menu_clickerp_settings" action="clickerp_documents.action_settings" sequence="40"/>
     <menuitem id="menu_clickerp_settings_central" name="Sentralisasi File" parent="menu_clickerp_settings" action="clickerp_documents.action_central" sequence="50"/>
     <menuitem id="menu_clickerp_settings_planning" name="Planning" parent="menu_clickerp_settings" action="clickerp_planning.action_settings" sequence="60"/>
+    <menuitem id="menu_clickerp_settings_smartfill" name="Isian Cepat" parent="menu_clickerp_settings" action="clickerp_smartfill.action_smartfill_settings" sequence="70"/>
+    <menuitem id="menu_clickerp_settings_presets" name="Preset Isian" parent="menu_clickerp_settings" action="clickerp_smartfill.action_smartfill_preset" sequence="75" groups="clickerp_smartfill.group_smartfill_manager,base.group_system"/>
 </odoo>

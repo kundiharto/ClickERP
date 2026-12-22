@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Panduan pengguna (standar: docs/STANDAR_PANDUAN_PENGGUNA.md) -->
+    <record id="guide_smartfill_preset_screen" model="clickerp.guide.rule">
+        <field name="code">guide_smartfill_preset_screen</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.smartfill.preset')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada preset isian</field>
+        <field name="body">Preset menghemat ketikan: kolom yang biasanya sama terisi sekali klik, dan tidak pernah menimpa yang sudah Anda isi.</field>
+        <field name="steps">Buka dokumen yang sudah Anda isi (mis. Inquiry).
+Klik “Simpan sebagai Preset”.
+Dokumen baru: klik “Terapkan Preset”.</field>
+    </record>
+    <record id="guide_smartfill_preset_new" model="clickerp.guide.rule">
+        <field name="code">guide_smartfill_preset_new</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.smartfill.preset')]"/>
+        <field name="scope">new</field>
+        <field name="level">info</field>
+        <field name="title">Preset baru — isi nama, dokumen, dan isiannya</field>
+        <field name="body">Hanya kolom yang diizinkan dokumennya yang bisa diisi preset. Preset khusus mitra diutamakan atas preset umum.</field>
+        <field name="steps">Isi “Nama” dan “Model” (nama teknis dokumen, mis. pi.inquiry).
+Pilih “Berlaku untuk”.
+Tulis isian dalam bentuk JSON, mis. {"priority": "1"}.</field>
+    </record>
+</odoo>

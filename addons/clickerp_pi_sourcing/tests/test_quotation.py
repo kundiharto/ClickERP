@@ -1,3 +1,4 @@
+import json
 from datetime import timedelta
 from unittest.mock import patch
 
@@ -172,3 +173,46 @@ class TestQuotation(SourcingCommon):
         order.button_confirm()
         self.assertEqual(order.state, 'purchase', 'DK-05: kutipan kedaluwarsa hanya peringatan, tidak memblokir')
         self.assertIn('Peringatan Product Intelligence', ' '.join(order.message_ids.mapped('body')))
+
+
+@tagged('post_install', '-at_install', 'clickerp_pi_sourcing')
+class TestQuotationSmartFill(SourcingCommon):
+
+    def test_duplicate_modify_creates_independent_received_quotation(self):
+        quotation = self.make_quotation(price=100.0, days=60, verify=True, supplier_reference='REF-1')
+        action = quotation.with_user(self.buyer).action_duplicate_modify()
+        new = self.env['pi.supplier.quotation'].browse(action['res_id'])
+        self.assertNotEqual(new, quotation)
+        self.assertEqual(new.state, 'received')
+        self.assertFalse(new.supplier_reference)                       # bukan revisi: nomor pemasok kosong
+        self.assertFalse(new.supersedes_id)
+        self.assertEqual(new.partner_id, quotation.partner_id)
+        self.assertEqual(len(new.line_ids), 1)
+        self.assertEqual(new.valid_from_date, self.today)
+        self.assertEqual((new.valid_until_date - new.valid_from_date).days, 60)
+        meta = new._zf_meta()
+        self.assertEqual(meta['valid_until_date']['confidence'], 'low')  # perlu dicek → disorot
+        quotation.invalidate_recordset()
+        self.assertEqual(quotation.state, 'valid', 'kutipan lama tidak berubah')
+        self.assertFalse(new.line_ids.supplierinfo_id)                  # belum menulis harga beli sebelum diverifikasi
+        with self.assertRaises(AccessError):
+            quotation.with_user(self.sales).action_duplicate_modify()
+
+    def test_preset_per_supplier_applies_terms(self):
+        term = self.env['account.payment.term'].create({'name': 'Net 14 Uji'})
+        self.env['clickerp.smartfill.preset'].create({'name': 'Syarat pemasok', 'res_model': 'pi.supplier.quotation', 'scope_kind': 'partner', 'shared': True,
+                                                      'partner_id': self.supplier.id, 'values_json': '{"payment_term_id": %d}' % term.id})
+        quotation = self.make_quotation(verify=False)
+        quotation.with_user(self.buyer).action_zf_apply_preset()
+        self.assertEqual(quotation.payment_term_id, term)
+        other = self.make_quotation(partner=self.supplier2)
+        with self.assertRaises(UserError):
+            other.with_user(self.buyer).action_zf_apply_preset()        # tak ada preset untuk pemasok ini → pesan jelas
+
+    def test_carry_over_terms_from_last_quotation(self):
+        term = self.env['account.payment.term'].create({'name': 'Net 30 Uji'})
+        self.make_quotation(payment_term_id=term.id)
+        form = self.env['pi.supplier.quotation'].new({'partner_id': self.supplier.id})
+        form._onchange_partner_carry_over()
+        self.assertEqual(form.payment_term_id, term)
+        self.assertEqual(json.loads(form.zf_meta)['payment_term_id']['confidence'], 'medium')

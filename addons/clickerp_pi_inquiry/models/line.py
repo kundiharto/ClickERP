@@ -12,8 +12,12 @@ EXPIRY_CODES = {'R05', 'R06', 'R07', 'R13'}
 
 class InquiryLine(models.Model):
     _name = 'pi.inquiry.line'
+    _inherit = ['clickerp.smartfill.mixin']
     _description = 'Kebutuhan Produk pada Inquiry'
     _order = 'inquiry_id, sequence, id'
+
+    _zf_ui_tier = {'name': 'primary', 'qty': 'primary', 'uom_id': 'secondary', 'target_price': 'secondary', 'budget': 'advanced', 'notes': 'advanced'}
+    _zf_derived = {'uom_id': 'dibaca dari teks tempelan (lookup satuan)', 'currency_id': 'inquiry induk', 'partner_id': 'inquiry induk'}
 
     inquiry_id = fields.Many2one('pi.inquiry', 'Inquiry', required=True, ondelete='cascade', index=True)
     company_id = fields.Many2one(related='inquiry_id.company_id', store=True)

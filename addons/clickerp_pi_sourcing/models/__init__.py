@@ -9,3 +9,4 @@ from . import events
 from . import settings
 from . import insight_rules
 from . import ai_guard
+from . import smartfill

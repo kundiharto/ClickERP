@@ -13,7 +13,7 @@ PURCHASING = 'clickerp_pi_core.group_pi_purchasing'
 STATES = [('received', 'Diterima'), ('verified', 'Terverifikasi'), ('valid', 'Berlaku'), ('expiring', 'Segera Berakhir'),
           ('expired', 'Berakhir'), ('withdrawn', 'Ditarik'), ('superseded', 'Digantikan')]
 SYSTEM_FIELDS = {'state', 'verified_by', 'verified_at', 'name'}
-EDITABLE_AFTER_VERIFY = {'owner_id', 'withdraw_reason', 'notes', 'message_follower_ids', 'activity_ids', 'message_ids', 'message_main_attachment_id', 'attachment_ids'}
+EDITABLE_AFTER_VERIFY = {'zf_meta', 'owner_id', 'withdraw_reason', 'notes', 'message_follower_ids', 'activity_ids', 'message_ids', 'message_main_attachment_id', 'attachment_ids'}
 LINE_SYSTEM_FIELDS = {'supplierinfo_id', 'ai_checked'}
 
 

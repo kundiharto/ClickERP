@@ -1,3 +1,36 @@
+# PR_TERAKHIR — Zero-Friction Data Entry (`clickerp_smartfill` + jalur cepat PI)
+
+## Ringkasan
+Modul baru **`clickerp_smartfill`** (depends `web, mail, clickerp_guide`; AI opsional lewat `clickerp.ai.service`, tanpa dependensi keras): `SmartFillService` (kontrak `{value, source, confidence}`, profil penguraian pluggable `@smartfill_profile`), `clickerp.smartfill.preset` (mitra → kategori → umum → pemakaian terakhir; pribadi bawaan), `clickerp.smartfill.mixin` (`_zf_ui_tier`, `_zf_required_on_stage`, `_zf_derived`, `_zf_preset_fields`, `_zf_draft_required`, `zf_meta`), widget Owl **`clickerp_paste_zone`** (PasteOrDropZone), sorotan keyakinan rendah (patch `Field` + `ListRenderer`), `clickerp.smartfill.audit` (anggaran gesekan). Standar: `docs/STANDAR_ZERO_FRICTION.md` (+ KONVENSI §7, IZIN_DAN_PERAN). Penegak: `clickerp_roles/tests/test_zero_friction_standard.py` (mode laporan + `ZERO_FRICTION_ENFORCED_MODULES/MODELS`). Menu Pengaturan ▸ ClickERP ▸ Isian Cepat / Preset Isian ditambahkan di `clickerp_roles/views/settings_menu.xml`.
+
+## Laporan Definition of Done
+- **Field wajib saat draf** (audit statis): `pi.inquiry` pelanggan **1**, internal **2**; `pi.inquiry.line` 1; `pi.supplier.quotation` 2; `pi.offer.version` 2 (+1 bersyarat); modul smartfill (`preset`) 2. Tidak ada model PI di atas 5 sejak awal — **saya tidak menurunkan satu pun field wajib PI** (lihat "Keputusan").
+- **Field auto-isi + sumber:** Inquiry — `email_from`, `phone` (rule), `customer_name` (rule; medium), `partner_id` (lookup via `partner.dedupe.service`), baris: `name`/`qty` (rule), `uom_id` (lookup `uom.uom`), `target_price` (rule, dari kolom Excel). Kutipan — `incoterm_id`, `payment_term_id`, `currency_id` (carry-over kutipan terakhir pemasok, medium), `valid_from_date` (medium) dan `valid_until_date` (**low**, digeser dari kutipan asal) pada Duplikat & Ubah; preset: kanal/prioritas/tujuan/lokasi/departemen (Inquiry), mata uang/incoterm/syarat bayar (Kutipan).
+- **Jalur cepat + tes:** tempel/seret di Inquiry (`clickerp_pi_inquiry/tests/test_smartfill.py`, 8 tes), Duplikat & Ubah + preset per pemasok + carry-over di Kutipan (`TestQuotationSmartFill`, 3 tes), fondasi (`clickerp_smartfill/tests`, parser/servis/AI-opsional/preset/mixin), penegak (`test_zero_friction_standard.py`, 4 tes).
+- **Highlight low-confidence:** diuji di browser dev (port 8071, DB kosong terpasang bersih): pratinjau kuning "Perlu dicek", sel daftar kuning, field form `o_zf_low` (Berlaku Sampai pada hasil Duplikat & Ubah), `o_zf_auto` bagi yang yakin; konflik "Sudah terisi … Timpa" diuji; drop berkas (.tsv + gambar) menambah baris dan melampirkan berkas.
+- **Tanpa kunci AI:** seluruh fitur jalan dengan aturan; AI hanya bila admin menyalakan "Izinkan AI sebagai cadangan" dan pengguna menekan "Coba dengan AI"; hasil AI selalu `low` (diuji dengan mock).
+
+## Keputusan yang saya ambil (mohon dikoreksi bila keliru)
+- Kewajiban **`valid_until_date`** pada Kutipan Pemasok **tidak** diturunkan ke required_on_stage: ia bagian semantik masa berlaku (mesin validitas), DK tidak membolehkan kutipan tanpa batas waktu. Dibantu Duplikat & Ubah.
+- Preset pribadi bawaan (hanya pemilik); berbagi butuh grup **Isian Cepat — Pengelola Preset**.
+- `clickerp_pi_sourcing.EDITABLE_AFTER_VERIFY` diberi `zf_meta` agar sorotan dapat dibersihkan pada kutipan terkunci. Tidak ada perubahan lain pada aturan bisnis PI; tidak ada pelemahan syarat Submit/Approve (verifikasi kutipan, kelayakan, DK-01..23 tak disentuh).
+
+## Celah UX / yang BELUM diselesaikan
+- **Audit statis hanya batas bawah:** tidak melihat kewajiban di `@api.constrains`/`create`, field wizard, kewajiban per baris. Hanya `account.loan` (6) yang melampaui anggaran di seluruh sistem (Lampiran C di dokumen standar) — gesekan terbesar kemungkinan bukan di hitungan field wajib melainkan form padat (`primary` belum dikurasi) dan data yang diketik ulang antar-dokumen.
+- **Modul PI lain belum diberi jalur cepat:** Dossier (tempel tabel spesifikasi/FAQ), Discovery (prefill dari baris inquiry), Cost Analysis (turunan dari baris kutipan) — jalur pembuatan dan pengisian otomatisnya belum diaudit. Penawaran (`pi.offer.version`) belum disentuh.
+- **Gambar & PDF pindaian tidak dibaca** (tidak ada OCR di lapisan aturan); hanya dilampirkan. Ekstraksi gambar via AI vision belum dibuat.
+- Pratinjau paste: tak ada pembatalan setelah "Terapkan" selain menghapus baris/Ctrl+Z manual; data kontak yang ditemukan untuk Inquiry *internal* sengaja diabaikan.
+- Zona tempel tidak menawarkan **quick-create inline pelanggan baru** di pratinjau: pelanggan baru tetap lewat "Nama Pelanggan Baru" (gatekeeper `partner.dedupe.service` di `_ensure_lead`/`res.partner.create` tetap berlaku). `quick_create_partner()` (dengan gerbang anti-duplikat + tes) tersedia tetapi belum dipasang ke tombol UI.
+- Penyorotan daftar hanya untuk sel mode baca; sorotan di baris x2many yang sedang diedit mengandalkan patch `Field` (diuji di form, bukan semua widget).
+- Peran: grup Pengelola Preset belum dimasukkan ke paket peran "Administrator ClickERP" (ada di `base.group_system`).
+- `_zf_required_on_stage` tersedia tetapi belum dipakai model PI mana pun (penegakan tahap PI sudah di aksi masing-masing).
+- Diuji hanya di Chrome pane bawaan; paste via `ClipboardEvent` sintetis (tombol "Baca Teks" dan drop sintetis juga), bukan clipboard sistem sungguhan.
+
+## Cara menjalankan tes
+`set -a && . ./.env && set +a && docker-compose -p clickerp-odoo run --rm web -d <db> --db_host=db --db_user=odoo --db_password="$POSTGRES_PASSWORD" -i clickerp_roles --load-language=id_ID --test-enable --test-tags "/clickerp_smartfill,/clickerp_pi_core,/clickerp_pi_inquiry,/clickerp_pi_sourcing,/clickerp_pi_dossier,/clickerp_guide,/clickerp_roles" --stop-after-init`
+
+---
+
 # PR_TERAKHIR — Anti-Duplicate Engine 4 Lapis + Lookup Maps (`feat/partner-dedupe-places`)
 
 ## Ringkasan

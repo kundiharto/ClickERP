@@ -31,3 +31,13 @@ Semua pengaturan dapat dijangkau dari **Pengaturan ▸ ClickERP** (pengguna & pe
 
 ## 6. Panduan pengguna (wajib)
 Setiap modul/fitur baru wajib mengikuti **`docs/STANDAR_PANDUAN_PENGGUNA.md`**: panduan per status (`data/guide.xml`), bantuan layar kosong, penyorotan tombol, `help=` pada field penting, form sendiri dengan nama rekaman yang bermakna, dan galat yang menyebut langkah perbaikan. Ditegakkan oleh `clickerp_roles/tests/test_guide_standard.py`.
+
+## 7. Zero-Friction Data Entry (wajib)
+Setiap modul/fitur baru mengikuti **`docs/STANDAR_ZERO_FRICTION.md`**: maks 5 field wajib saat draf (sisanya `required_on_stage`), tier tampilan, hierarki derived → preset → lookup → parse → manual, minimal satu jalur cepat (tempel/seret, Duplikat & Ubah, Terapkan Preset, quick-create lewat gatekeeper anti-duplikat), keluaran `{value, source, confidence}` dengan sorotan keyakinan rendah. Pakai `clickerp.smartfill.service` / `clickerp.smartfill.mixin` — jangan membuat mekanisme sendiri. Ditegakkan oleh `clickerp_roles/tests/test_zero_friction_standard.py` (laporan untuk modul lama, gagal-keras untuk yang ditandai).
+
+| Kebutuhan | Pakai |
+|---|---|
+| Menguraikan teks tempelan/berkas | `env['clickerp.smartfill.service'].parse_text(profil, teks)` + `@smartfill_profile` |
+| Penanda tier/tahap/preset | `clickerp.smartfill.mixin` (`_zf_ui_tier`, `_zf_required_on_stage`, `_zf_preset_fields`) |
+| Isian per mitra/kategori | `clickerp.smartfill.preset` |
+| Membuat master baru cepat | `service.quick_create_partner()` (melewati `partner.dedupe.service`) |

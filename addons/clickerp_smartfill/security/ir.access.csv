@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_smartfill_preset_user_read,smartfill.preset.user_read,clickerp.smartfill.preset,base.group_user,r,"['|', ('shared', '=', True), ('user_id', '=', user.id)]"
+access_smartfill_preset_user_own,smartfill.preset.user_own,clickerp.smartfill.preset,base.group_user,cru,"[('user_id', '=', user.id), ('shared', '=', False)]"
+access_smartfill_preset_manager,smartfill.preset.manager,clickerp.smartfill.preset,group_smartfill_manager,crud,
+access_smartfill_preset_company,smartfill.preset.company,clickerp.smartfill.preset,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
