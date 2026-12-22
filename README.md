@@ -2,15 +2,15 @@
 
 **ERP berbasis AI yang tidak hanya mencatat: ia menganalisis, merekomendasikan, dan mengeksekusi dengan persetujuan manusia.**
 
-ClickERP dibangun di atas **Odoo 20.0 Community** dengan antarmuka berbahasa Indonesia, lokalisasi Indonesia, dan 50 modul tambahan (`clickerp_*`) yang ditulis sendiri.
+ClickERP dibangun di atas **Odoo 20.0 Community** dengan antarmuka berbahasa Indonesia, lokalisasi Indonesia, dan 51 modul tambahan (`clickerp_*`) yang ditulis sendiri.
 
 | | |
 |---|---|
 | Basis | Odoo 20.0 Community (submodule, dikunci pada satu commit) |
-| Modul ClickERP | 50 |
+| Modul ClickERP | 51 |
 | Bahasa | Bahasa Indonesia (UI dan dokumentasi) |
 | Teknologi | Python 3.12, PostgreSQL 16, Owl 3, Docker |
-| Pengujian | 1.054 tes otomatis, 0 gagal (regresi penuh di database kosong, 22 Desember 2026) |
+| Pengujian | 1.070 tes otomatis, 0 gagal (regresi penuh di database kosong, 22 Desember 2026) |
 | Lisensi modul | LGPL-3 |
 | Status | Pengembangan aktif, belum dipakai untuk produksi |
 
@@ -173,7 +173,7 @@ flowchart LR
 | 2 | `clickerp_pi_inquiry` | Permintaan produk dan pencocokan beralasan | Tersedia | [Inti & Inquiry](docs/product-intelligence-inti-inquiry.md) |
 | 3 | `clickerp_pi_sourcing` | Profil pemasok, kutipan bermasa berlaku, biaya mendarat | Tersedia | [Sourcing](docs/product-intelligence-sourcing.md) |
 | 4 | `clickerp_pi_dossier` | Spesifikasi terstruktur, skor kelengkapan, Product 360° | Tersedia | [Dossier](docs/product-intelligence-dossier.md) |
-| 5 | `clickerp_pi_creative` | Brief kreatif, aset berversi, katalog | Tersedia | [Creative](docs/product-intelligence-creative.md) |
+| 5 | `clickerp_pi_creative`, `clickerp_pi_creative_inquiry` | Brief kreatif, aset berversi, katalog PDF, tinjauan A/B, tugas lintas departemen | Tersedia | [Creative](docs/product-intelligence-creative.md) |
 | 6 | Konten dan kehadiran digital | Kalender konten, publikasi website, pemantauan tautan | Direncanakan | [Roadmap](docs/product-intelligence/PRODUCT_INTELLIGENCE_IMPLEMENTATION_ROADMAP.md) |
 | 7 | Analitik dan bantuan AI | Dasbor permintaan, sourcing, komersial | Direncanakan | [Roadmap](docs/product-intelligence/PRODUCT_INTELLIGENCE_IMPLEMENTATION_ROADMAP.md) |
 
