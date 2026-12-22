@@ -55,7 +55,7 @@ Paket peran: Staf Penjualan & Pemasaran → PI Konten; Administrator ClickERP �
 
 ## 6. Belum dibangun / keterbatasan
 - Konektor CMS, Search Console/Analytics, pengiriman otomatis ke website (Fase 8); performa/trafik tampil "belum tersedia".
-- Bantuan AI menyusun tulisan (Fase 7).
+- Bantuan AI menyusun tulisan. Fase 7 hanya menyediakan alat ide konten baca-saja.
 - Pemeriksa tautan hanya memeriksa apakah halaman bisa dibuka, bukan apakah isinya sama dengan versi yang disetujui.
 - Pemeriksa tautan **tidak memakai proxy**; server yang hanya bisa keluar lewat proxy akan melihat semua tautan gagal.
 - Pencarian DNS memakai batas waktu sistem operasi, bukan batas waktu modul.
@@ -63,7 +63,9 @@ Paket peran: Staf Penjualan & Pemasaran → PI Konten; Administrator ClickERP �
 - Konten yang ditandai Perlu Diperbarui tetap perlu versi baru walau penyebabnya kemudian hilang (mis. blokir produk dibuka).
 - Belum diukur: kinerja Peta Kehadiran pada ribuan produk.
 
-## 7. Uji manual di peramban — **BELUM DIJALANKAN**
+## 7. Uji manual di peramban — **SEBAGIAN**
+Pada 2026-12-22 semua layar modul ini dibuka di peramban dan tampil tanpa galat server (tanpa menyimpan data). Alur tulis → setujui → terbit dan pemeriksaan tautan sungguhan belum dicoba.
+
 | # | Langkah | Yang harus terlihat |
 |---|---|---|
 | 1 | Kehadiran Digital ▸ Website (kosong), sebagai Manajer Konten | "Belum ada website terdaftar"; Baru → simpan `https://…`; `http://localhost` ditolak dengan pesan |
@@ -79,7 +81,7 @@ Paket peran: Staf Penjualan & Pemasaran → PI Konten; Administrator ClickERP �
 | 11 | Peta Kehadiran: cari, saring, klik sel | matriks, lencana, panel rincian; konsol tanpa galat merah |
 | 12 | Periksa Tautan Sekarang pada website sungguhan | status HTTP terisi; URL salah menjadi Tautan Rusak |
 
-Butir 11 dan 12 paling penting: komponen Peta Kehadiran (Owl) dan sambungan HTTPS sungguhan **belum** pernah dijalankan.
+Butir 11 dan 12 paling penting: Peta Kehadiran sudah tampil dalam keadaan kosong; sambungan HTTPS sungguhan **belum** pernah dijalankan.
 
 ## 8. Hasil uji otomatis (2026-12-22)
 `0 failed, 0 error(s) of 1119 tests` (regresi penuh seluruh modul ClickERP, database kosong `clickerp_c6_full3`, bahasa Indonesia).

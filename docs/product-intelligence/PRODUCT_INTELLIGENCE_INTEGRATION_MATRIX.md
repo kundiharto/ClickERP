@@ -13,7 +13,7 @@
 | `clickerp_pi_dossier` | `pi_core`, `clickerp_documents`, `clickerp_knowledge` | spesifikasi, relasi, FAQ/aplikasi, skor dossier, Product 360° (layanan agregasi) | creative, content, analytics |
 | `clickerp_pi_creative` | `pi_core`, `clickerp_documents`, `clickerp_planning` (opsional) | request/brief/aset/katalog | content |
 | `clickerp_pi_content` | `pi_core`, `pi_creative`, `clickerp_knowledge`, `utm`, `link_tracker` | konten, versi, website, pemetaan, publikasi, pemeriksa tautan | analytics |
-| `clickerp_pi_analytics` | semua `pi_*`, `clickerp_ai_native`, `clickerp_studio`, `clickerp_insights` | definisi metrik, tampilan laporan, alat AI | — |
+| `clickerp_pi_analytics` | semua `pi_*`, `clickerp_ai_native`, `clickerp_insights` | definisi metrik, tampilan laporan, alat AI | — |
 **Aturan arah:** panah ketergantungan selalu menuju `pi_core`; tidak ada modul PI yang diimpor oleh `pi_core`. Interaksi sebaliknya memakai peristiwa. Jembatan lintas modul tinggal di `clickerp_roles` **atau** di modul PI yang paling hilir (mengikuti konvensi KONVENSI_INTEGRASI).
 
 ## 2. Modul inti Odoo (terpasang) ↔ PI

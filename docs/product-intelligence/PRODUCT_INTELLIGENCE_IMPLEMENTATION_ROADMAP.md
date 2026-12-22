@@ -87,11 +87,12 @@ Fase 2, 3, dan 4 dapat berjalan **paralel** setelah Fase 1 selesai (tim berbeda)
 **Lingkup:** `pi.content(+version)`, kalender, ide dari Product Knowledge Base, review editorial, jadwal & **pemeriksaan ulang saat publikasi**, republish/unpublish, registri `pi.website`, `pi.product.website`, `pi.publication`, pemeriksa tautan, deteksi konten usang, SEO metadata, antrean publikasi (`project.task`), Peta Kehadiran (UI/UX §12). **Tahap awal: pencatatan manual URL + pemeriksaan tautan** (DK-10).
 **Acceptance:** setiap produk menampilkan semua website + URL di Product 360°; publikasi ditolak bila versi sumber tidak lagi sah; perubahan spesifikasi/penawaran menandai konten `update_needed`; tautan rusak terdeteksi terjadwal (aman dari SSRF: hanya domain terdaftar, batas waktu & ukuran); URL tidak berupa teks bebas; panduan; uji browser.
 **Risiko:** variasi CMS (mitigasi: adaptor di Fase 8); performa tautan (mitigasi: antrean & batas).
-**Status (2026-12-22):** dibangun (uji peramban belum dijalankan); rincian dan penyimpangan: [../product-intelligence-content.md](../product-intelligence-content.md).
+**Status (2026-12-22):** dibangun (alur terbit belum diuji di peramban); rincian dan penyimpangan: [../product-intelligence-content.md](../product-intelligence-content.md).
 
 ### Fase 7 — Analitik & bantuan AI: `clickerp_pi_analytics` (M, bertahap)
 **Lingkup:** katalog metrik (definisi, sumber, formula, pemilik), dasbor Permintaan/Sourcing/Komersial/Konten/Kehadiran, tren biaya & harga jual, analisis margin, kedaluwarsa, cakupan publikasi, kinerja pemasok & konten, anomali (harga beli/margin/diskon) memakai `ai_native`, alat AI baca-saja (pencarian produk, perbandingan spesifikasi, ringkasan pemasok, ide konten), prakiraan permintaan produk.
 **Acceptance:** setiap metrik punya definisi & sumber tampil di UI; metrik tanpa sumber (mis. traffic) tampil "tidak tersedia", bukan angka palsu; tidak ada alat AI yang mengubah validitas/persetujuan; tiap rekomendasi mencantumkan alasan & sumber; tes akurasi pada data uji.
+**Status (2026-12-22):** dibangun; rincian dan penyimpangan: [../product-intelligence-analytics.md](../product-intelligence-analytics.md).
 
 ### Fase 8 — Integrasi lanjutan (opsional, per keputusan)
 Konektor CMS (mis. dorong publikasi), Search Console/analitik (DK-11), marketplace/sewa (bila modulnya ada & memakai `check_offer_eligibility`), produk jasa/langganan (DK-20). Masing-masing **proyek terpisah** dengan kontrak penegakan.

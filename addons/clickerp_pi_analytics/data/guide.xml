@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Panduan pengguna (standar: docs/STANDAR_PANDUAN_PENGGUNA.md) -->
+    <record id="guide_pi_metric" model="clickerp.guide.rule">
+        <field name="code">guide_pi_metric</field>
+        <field name="model_id" search="[('model', '=', 'pi.metric')]"/>
+        <field name="scope">record</field>
+        <field name="level">info</field>
+        <field name="domain">[]</field>
+        <field name="title">Definisi resmi sebuah angka di dasbor</field>
+        <field name="body">Definisi dan rumus menyatu dengan cara menghitungnya, jadi tidak dapat diubah. Admin Tata Kelola dapat menetapkan penanggung jawab dan menyembunyikan metrik.</field>
+    </record>
+    <record id="guide_screen_pi_metric" model="clickerp.guide.rule">
+        <field name="code">guide_screen_pi_metric</field>
+        <field name="model_id" search="[('model', '=', 'pi.metric')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Tidak ada metrik pada saringan ini</field>
+        <field name="steps">Hapus saringan pada kotak pencarian untuk melihat semua metrik.</field>
+    </record>
+</odoo>

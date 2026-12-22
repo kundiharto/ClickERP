@@ -1,0 +1,36 @@
+.pi_analytics {
+    .pi_metric_grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+        gap: 0.75rem;
+    }
+
+    .pi_chart {
+        display: flex;
+        align-items: flex-end;
+        gap: 0.25rem;
+        height: 9rem;
+
+        .pi_chart_col {
+            flex: 1;
+            min-width: 0;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            text-align: center;
+        }
+
+        .pi_chart_track {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+
+        .pi_chart_bar {
+            background: var(--primary, #4f46e5);
+            border-radius: 3px 3px 0 0;
+        }
+    }
+}
