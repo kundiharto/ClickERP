@@ -68,9 +68,10 @@ Dua pendeteksi baru pada mesin anomali yang ada (ambang belajar, umpan balik, pe
 | 2 | Pelanggaran kelayakan | Menghitung pemeriksaan "akan diblokir", termasuk saat mode amati |
 | 3 | Perubahan harga pemasok | Hanya dibandingkan untuk pemasok, produk, mata uang, dan tingkat jumlah yang sama; kurs tidak ikut |
 | 4 | Penurunan margin | Dibanding versi terakhir yang disetujui pada penawaran yang sama |
-| 5 | Produk tampil | Ada URL halaman yang tidak rusak, atau publikasi yang masih tayang |
-| 6 | Dependensi | `clickerp_studio` (Integration Matrix) tidak dipakai; dasbor memakai layar sendiri agar definisi dan status "tidak tersedia" selalu tampil |
-| 7 | Bantuan AI menulis | Hanya ide konten; asisten tidak menyusun atau menyimpan tulisan |
+| 5 | Margin | Hanya versi yang disetujui; versi otomatis dari data lama dilewati dan jumlahnya disebutkan |
+| 6 | Produk tampil | Ada URL halaman yang tidak rusak, atau publikasi yang masih tayang |
+| 7 | Dependensi | `clickerp_studio` (Integration Matrix) tidak dipakai; dasbor memakai layar sendiri agar definisi dan status "tidak tersedia" selalu tampil |
+| 8 | Bantuan AI menulis | Hanya ide konten; asisten tidak menyusun atau menyimpan tulisan |
 
 ## 9. Belum dibangun / keterbatasan
 - Sambungan Google Search Console dan Google Analytics (Fase 8).
@@ -94,4 +95,4 @@ Dijalankan pada 2026-12-22 di salinan terpisah dengan data contoh, sebagai Admin
 Belum dicoba di peramban: peran selain Administrator, tab Product 360°, mengganti periode, tombol **Buka** pada saran, tampilan ponsel, tema gelap, dan percakapan asisten AI dengan penyedia sungguhan.
 
 ## 11. Hasil uji otomatis (2026-12-22)
-`0 failed, 0 error(s)` dari **1.154 tes** (421 + 733): regresi penuh seluruh modul ClickERP pada pemasangan bersih, bahasa Indonesia, dijalankan dalam dua bagian bersamaan. Modul ini: 31 tes, ditambah 2 tes ujung ke ujung di `clickerp_roles`.
+`0 failed, 0 error(s)` dari **1.154 tes** (421 + 733): regresi penuh seluruh modul ClickERP pada pemasangan bersih, bahasa Indonesia, dijalankan dalam dua bagian bersamaan. Modul ini: 31 tes, ditambah 2 tes ujung ke ujung di `clickerp_roles`. Setelah itu metrik margin diperbaiki (+1 tes); yang diulang hanya tes modul ini, tes ujung ke ujungnya, dan uji asap tampilan: 38 tes, semua lulus.

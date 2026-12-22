@@ -11,7 +11,7 @@ Di cabang `feat/pi-analytics` (worktree `pi-analytics`). Sudah digabung ke `mast
 - Kinerja pada data besar, tampilan ponsel, dan peran selain Administrator di peramban.
 
 ## Hasil tes
-`0 failed, 0 error(s)` dari **1.154 tes** (421 + 733): regresi penuh seluruh modul ClickERP pada pemasangan bersih, bahasa Indonesia, dijalankan dalam dua bagian bersamaan. Modul ini: 31 tes, ditambah 2 tes ujung ke ujung di `clickerp_roles`.
+`0 failed, 0 error(s)` dari **1.154 tes** (421 + 733): regresi penuh seluruh modul ClickERP pada pemasangan bersih, bahasa Indonesia, dijalankan dalam dua bagian bersamaan. Modul ini: 31 tes, ditambah 2 tes ujung ke ujung di `clickerp_roles`. Setelah itu metrik margin diperbaiki (+1 tes); yang diulang hanya tes modul ini, tes ujung ke ujungnya, dan uji asap tampilan: 38 tes, semua lulus.
 
 ---
 

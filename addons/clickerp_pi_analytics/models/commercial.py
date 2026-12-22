@@ -75,11 +75,17 @@ class Analytics(models.AbstractModel):
                 'action': self._open(self.env._('Dossier di Bawah Ambang'), 'product.template', low)}
 
     def _priced_versions(self):
-        return self.env[VERSION].search([('state', '=', 'active'), ('purchase_cost', '>', 0), ('selling_price', '>', 0)])
+        """Versi berlaku yang sudah disetujui. Versi otomatis dari data lama menyalin harga produk apa adanya (sering masih Rp1)."""
+        return self.env[VERSION].search([('state', '=', 'active'), ('approved_at', '!=', False), ('purchase_cost', '>', 0), ('selling_price', '>', 0)])
+
+    def _unapproved_note(self):
+        count = self.env[VERSION].search_count([('state', '=', 'active'), ('approved_at', '=', False)])
+        return self.env._('%s versi otomatis dari data lama tidak dihitung karena harganya belum disetujui.', count) if count else ''
 
     def _m_com_margin(self, ctx):
         versions = self._priced_versions()
-        return {'value': median(versions.mapped('margin_pct')), 'note': self.env._('Dari %s versi berlaku yang biayanya terisi.', len(versions))}
+        return {'value': median(versions.mapped('margin_pct')), 'note': ' '.join(filter(None, [
+            self.env._('Dari %s versi yang disetujui dan biayanya terisi.', len(versions)) if versions else '', self._unapproved_note()]))}
 
     def _previous_version(self, version):
         """Versi sebelumnya yang pernah disetujui pada penawaran yang sama dan biayanya terisi."""
@@ -120,7 +126,7 @@ class Analytics(models.AbstractModel):
                              cell(self._format(v.margin_pct, 'percent'), 'danger' if v.margin_pct <= 0 else None),
                              _('Versi pertama') if change is None else cell(_('%s poin', self._signed(change)), 'danger' if change < -0.05 else 'success' if change > 0.05 else 'secondary')])
             tables.append(self._grid(_('Margin paling tipis'), [_('Produk'), _('Harga jual'), _('Margin'), _('Dibanding versi sebelumnya')], rows,
-                                      _('Belum ada versi berlaku yang biayanya terisi.')))
+                                      _('Belum ada versi berlaku yang disetujui dan biayanya terisi.'), self._unapproved_note()))
         return tables
 
     def _charts_commercial(self, ctx):

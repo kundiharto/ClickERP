@@ -163,6 +163,19 @@ class TestMetrics(AnalyticsCommon):
         self.make_version(product, price=1000.0, purchase_cost=800.0, approve=True)
         self.assertEqual(self.metric('com_margin_drop', self.pricer)['value'], before + 1)
 
+    def test_unapproved_legacy_versions_do_not_distort_margin(self):
+        self.make_version(self.make_product('Disetujui'), price=1000.0, purchase_cost=600.0, approve=True)
+        before = self.metric('com_margin', self.pricer)
+        product = self.make_product('Harga Bawaan', list_price=1.0, standard_price=50000.0)
+        self.env['pi.commercial.service']._backfill_legacy()
+        legacy = self.env['pi.offer.version'].search([('product_tmpl_id', '=', product.id), ('state', '=', 'active')])
+        self.assertTrue(legacy.legacy)
+        after = self.metric('com_margin', self.pricer)
+        self.assertEqual(after['value'], before['value'])
+        self.assertIn('versi otomatis', after['note'])
+        margins = [t for t in self.service(self.pricer).get_dashboard('commercial')['tables'] if 'Margin' in t['title']]
+        self.assertNotIn('Harga Bawaan', str(margins[0]['rows']))
+
     def test_presence_coverage(self):
         self.env['pi.product.website'].search([]).unlink()
         self.assertEqual(self.metric('prs_coverage')['status'], 'no_data')
