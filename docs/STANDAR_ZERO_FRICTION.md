@@ -92,6 +92,7 @@ Dihitung sekali per field: `required=True` di Python tanpa default, bukan hanya-
 |---|---|---|
 | `clickerp_pi_inquiry` | **Tempel WA/email/Excel/PDF teks** di Inquiry (pelanggan: kontak + baris; internal: baris), lookup pelanggan & satuan, sorotan baris ber-jumlah-tak-pasti, lampiran, teks asli di chatter; **Terapkan/Simpan Preset** | `clickerp_pi_inquiry/tests/test_smartfill.py` |
 | `clickerp_pi_sourcing` | **Duplikat & Ubah** Kutipan Pemasok (kutipan baru, masa berlaku digeser, harga ditandai harus disesuaikan); **Preset per pemasok**; syarat dibawa dari kutipan terakhir pemasok (`onchange`, keyakinan sedang) | `TestQuotationSmartFill` |
+| `clickerp_pi_dossier` | **Tempel tabel spesifikasi** di produk (atribut dicocokkan master; yang belum ada dilewati) | `TestDossierSmartFill` |
 | `clickerp_smartfill` | Preset, parser, mixin, audit | `clickerp_smartfill/tests` |
 
 ## 6. Uji manual (teks panduan yang seharusnya muncul)
@@ -111,8 +112,8 @@ Field wajib saat draf (audit statis, model utama; baris/anak tak dihitung). Semu
 | `pi.supplier.quotation` | 2 (`partner_id`, `valid_until_date`) | **tidak diturunkan**: masa berlaku kutipan adalah semantik komersial inti (DK masa berlaku); dibantu Duplikat & Ubah/preset |
 | `pi.offer.version` | 2 + 1 bersyarat (`offer_id`, `selling_price`; `recurring_price` hanya langganan) | tidak diubah (harga jual = keputusan persetujuan harga) |
 | `pi.supplier.quotation.line` | 1 (`unit_price`) | baris |
-| `pi.cost.analysis` | 1 (`quotation_line_id`) | tidak diubah; apakah jalur pembuatannya dari baris kutipan sudah mengisinya otomatis **belum diaudit** (celah) |
-| `pi.discovery.request` | 1 (`requirement_summary`) | tidak diubah; pengisian otomatis dari baris inquiry **belum diaudit** (celah) |
+| `pi.cost.analysis` | 1 (`quotation_line_id`) | diaudit: dibuat per baris kutipan; tidak diubah |
+| `pi.discovery.request` | 1 (`requirement_summary`) | diaudit: ringkasan turun otomatis dari baris inquiry lewat peristiwa discovery; tidak diubah |
 | `pi.spec.attribute`, `pi.manufacturer`, `pi.product.document.type`, `pi.eligibility.policy` | 1 | master konfigurasi |
 | lainnya (`pi.validity`, `pi.verification`, `pi.decision`, …) | 0–1 (+bersyarat) | sistem/proses |
 

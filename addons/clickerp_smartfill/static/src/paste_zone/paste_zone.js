@@ -27,6 +27,7 @@ export class PasteOrDropZone extends Component {
         ...standardWidgetProps,
         profile: t.string(),
         hint: t.string().optional(),
+        columns: t.string().optional(),
     });
 
     setup() {
@@ -50,6 +51,13 @@ export class PasteOrDropZone extends Component {
     }
     confLabel(conf) {
         return CONF_LABELS[conf] || conf;
+    }
+    get columnList() {
+        const spec = this.props.columns || "name:Kebutuhan,qty:Jumlah,uom_text:Satuan";
+        return spec.split(",").map((c) => {
+            const [key, label] = c.split(":");
+            return { key: key.trim(), label: (label || key).trim() };
+        });
     }
     get hintText() {
         return this.props.hint || "Tempel (Ctrl+V) pesan WhatsApp/email atau baris dari Excel di sini, atau seret berkas PDF/gambar ke kotak ini.";
@@ -151,7 +159,7 @@ export class PasteOrDropZone extends Component {
                 };
             })
             .filter((f) => !f.same);
-        const rows = (res.rows || []).map((row, idx) => ({ ...row, idx, include: true }));
+        const rows = (res.rows || []).map((row, idx) => ({ ...row, idx, include: !row.skip }));
         return { fields, rows, warnings: res.warnings || [], unreadable: res.unreadable || [], aiUsed: !!res.ai_used, sourceText: text, low: res.summary?.low || 0 };
     }
     sameValue(name, current, item) {
@@ -169,6 +177,9 @@ export class PasteOrDropZone extends Component {
             return current.display_name ?? current[1] ?? "";
         }
         return String(current);
+    }
+    rowNote(row) {
+        return Object.values(row.cells).map((c) => c.note).filter(Boolean).join("; ");
     }
     cellText(row, key) {
         const c = row.cells[key];
@@ -235,6 +246,6 @@ export class PasteOrDropZone extends Component {
 
 export const pasteOrDropZone = {
     component: PasteOrDropZone,
-    extractProps: ({ attrs }) => ({ profile: attrs.profile, hint: attrs.hint }),
+    extractProps: ({ attrs }) => ({ profile: attrs.profile, hint: attrs.hint, columns: attrs.columns }),
 };
 registry.category("view_widgets").add("clickerp_paste_zone", pasteOrDropZone);

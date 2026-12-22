@@ -4,3 +4,4 @@ from . import test_dossier
 from . import test_impact
 from . import test_360
 from . import test_security
+from . import test_smartfill

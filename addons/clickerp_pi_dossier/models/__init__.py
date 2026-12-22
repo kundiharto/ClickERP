@@ -10,3 +10,4 @@ from . import commercial_hook
 from . import events
 from . import insight_rules
 from . import ai_guard
+from . import smartfill

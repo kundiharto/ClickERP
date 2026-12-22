@@ -9,7 +9,7 @@
     'category': 'Sales/Product Intelligence',
     'author': 'ClickERP',
     'license': 'LGPL-3',
-    'depends': ['clickerp_pi_core', 'clickerp_documents'],
+    'depends': ['clickerp_pi_core', 'clickerp_documents', 'clickerp_smartfill'],
     'data': [
         'security/ir.access.csv',
         'data/dossier_data.xml',

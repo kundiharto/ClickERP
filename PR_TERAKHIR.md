@@ -15,16 +15,20 @@ Modul baru **`clickerp_smartfill`** (depends `web, mail, clickerp_guide`; AI ops
 - Preset pribadi bawaan (hanya pemilik); berbagi butuh grup **Isian Cepat — Pengelola Preset**.
 - `clickerp_pi_sourcing.EDITABLE_AFTER_VERIFY` diberi `zf_meta` agar sorotan dapat dibersihkan pada kutipan terkunci. Tidak ada perubahan lain pada aturan bisnis PI; tidak ada pelemahan syarat Submit/Approve (verifikasi kutipan, kelayakan, DK-01..23 tak disentuh).
 
-## Celah UX / yang BELUM diselesaikan
-- **Audit statis hanya batas bawah:** tidak melihat kewajiban di `@api.constrains`/`create`, field wizard, kewajiban per baris. Hanya `account.loan` (6) yang melampaui anggaran di seluruh sistem (Lampiran C di dokumen standar) — gesekan terbesar kemungkinan bukan di hitungan field wajib melainkan form padat (`primary` belum dikurasi) dan data yang diketik ulang antar-dokumen.
-- **Modul PI lain belum diberi jalur cepat:** Dossier (tempel tabel spesifikasi/FAQ), Discovery (prefill dari baris inquiry), Cost Analysis (turunan dari baris kutipan) — jalur pembuatan dan pengisian otomatisnya belum diaudit. Penawaran (`pi.offer.version`) belum disentuh.
-- **Gambar & PDF pindaian tidak dibaca** (tidak ada OCR di lapisan aturan); hanya dilampirkan. Ekstraksi gambar via AI vision belum dibuat.
-- Pratinjau paste: tak ada pembatalan setelah "Terapkan" selain menghapus baris/Ctrl+Z manual; data kontak yang ditemukan untuk Inquiry *internal* sengaja diabaikan.
-- Zona tempel tidak menawarkan **quick-create inline pelanggan baru** di pratinjau: pelanggan baru tetap lewat "Nama Pelanggan Baru" (gatekeeper `partner.dedupe.service` di `_ensure_lead`/`res.partner.create` tetap berlaku). `quick_create_partner()` (dengan gerbang anti-duplikat + tes) tersedia tetapi belum dipasang ke tombol UI.
-- Penyorotan daftar hanya untuk sel mode baca; sorotan di baris x2many yang sedang diedit mengandalkan patch `Field` (diuji di form, bukan semua widget).
-- Peran: grup Pengelola Preset belum dimasukkan ke paket peran "Administrator ClickERP" (ada di `base.group_system`).
-- `_zf_required_on_stage` tersedia tetapi belum dipakai model PI mana pun (penegakan tahap PI sudah di aksi masing-masing).
-- Diuji hanya di Chrome pane bawaan; paste via `ClipboardEvent` sintetis (tombol "Baca Teks" dan drop sintetis juga), bukan clipboard sistem sungguhan.
+## Celah UX — status setelah putaran kedua
+**Selesai:**
+- **Dossier:** tempel tabel spesifikasi (profil `pi.product.specs`, widget di tab Product Intelligence produk): atribut dicocokkan ke master (lookup), nilai angka/rentang/Ya-Tidak/pilihan dibaca menurut jenis atribut, satuan beda → kuning; atribut yang belum ada **tidak dibuat otomatis** (master tata kelola) dan baris dilewati dengan penjelasan; hasil tidak terverifikasi; hanya Purchasing/Verifikator/Admin Produk. Tes `TestDossierSmartFill` (3) + diuji di browser.
+- **Discovery:** diaudit — ringkasan permintaan sudah turun otomatis dari baris inquiry lewat peristiwa `pi.discovery.requested` (tak perlu ketik ulang). **Cost Analysis:** diaudit — 1 field wajib (baris kutipan), dibuat dari daftar analisis kutipan; tak ada jalur pengisian ulang yang perlu diubah.
+- **Pengelola Preset** kini masuk paket peran "Administrator ClickERP".
+- Widget paste menerima atribut `columns` (kolom pratinjau bebas per profil).
+- **Quick-create pelanggan:** pelanggan baru di Inquiry tidak membuat `res.partner` langsung (lewat "Nama Pelanggan Baru" → lead, pencocokan anti-duplikat di `_ensure_lead`), jadi tombol quick-create di pratinjau tidak diperlukan; `quick_create_partner()` tetap tersedia + teruji untuk modul lain.
+
+**Masih terbuka (keputusan/di luar jangkauan aturan):**
+- **OCR gambar & PDF pindaian** — butuh mesin OCR atau AI vision (BYOK); hanya dilampirkan. Perlu keputusan pemilik soal penyedia.
+- **`pi.offer.version`** (harga jual) sengaja tidak disentuh: keputusan harga/persetujuan.
+- **Audit statis hanya batas bawah** (constrains/create, wizard, kewajiban per baris tak terlihat); kurasi `primary` form padat per modul non-PI adalah pekerjaan UX tersendiri.
+- `_zf_required_on_stage` belum dipakai model PI mana pun (penegakan tahap sudah di aksinya).
+- Tidak ada "urungkan" setelah Terapkan selain hapus baris manual; paste diuji dengan peristiwa sintetis, bukan clipboard sistem.
 
 ## Cara menjalankan tes
 `set -a && . ./.env && set +a && docker-compose -p clickerp-odoo run --rm web -d <db> --db_host=db --db_user=odoo --db_password="$POSTGRES_PASSWORD" -i clickerp_roles --load-language=id_ID --test-enable --test-tags "/clickerp_smartfill,/clickerp_pi_core,/clickerp_pi_inquiry,/clickerp_pi_sourcing,/clickerp_pi_dossier,/clickerp_guide,/clickerp_roles" --stop-after-init`
