@@ -12,6 +12,20 @@ class AccountMoveLine(models.Model):
         help='Pilih bila baris tagihan vendor ini dipotong PPh (21/22/23/4(2)). Saat tagihan diposting, utang pajak dan bukti potong dibuat otomatis.')
 
 
+    @api.onchange('product_id', 'account_id')
+    def _onchange_clickerp_tax_object(self):
+        """Objek pajak bawaan = yang dipakai pada tagihan terakhir vendor yang sama untuk produk/akun yang sama. Hanya bila kosong."""
+        for line in self:
+            move = line.move_id
+            if line.clickerp_tax_object_id or move.move_type != 'in_invoice' or not move.partner_id or not (line.product_id or line.account_id):
+                continue
+            same = [('product_id', '=', line.product_id.id)] if line.product_id else [('product_id', '=', False), ('account_id', '=', line.account_id.id)]
+            last = self.search([('move_id.move_type', '=', 'in_invoice'), ('parent_state', '=', 'posted'), ('display_type', '=', 'product'),
+                                ('move_id.commercial_partner_id', '=', move.partner_id.commercial_partner_id.id),
+                                ('company_id', '=', move.company_id.id), *same], order='date desc, id desc', limit=1)
+            line.clickerp_tax_object_id = last.clickerp_tax_object_id
+
+
 class AccountMove(models.Model):
     _inherit = 'account.move'
 
@@ -46,10 +60,28 @@ class AccountMove(models.Model):
 
     # ------------------------------------------------------------------ pemotongan otomatis
     def _post(self, soft=True):
+        self.filtered(lambda m: m.move_type == 'in_invoice')._clickerp_check_before_post()
         posted = super()._post(soft)
         for move in posted.filtered(lambda m: m.move_type == 'in_invoice'):
             move._clickerp_create_withholdings()
         return posted
+
+    def _clickerp_check_before_post(self):
+        for move in self:
+            partner = move.commercial_partner_id
+            objects = move.invoice_line_ids.clickerp_tax_object_id
+            if partner.clickerp_npwp_warning and objects.filtered(lambda o: o.rate_no_npwp and o.rate_no_npwp != o.rate):
+                raise UserError(self.env._('%(p)s: %(w)s Perbaiki NPWP, atau kosongkan bila memang tidak punya, lalu posting lagi.',
+                                           p=partner.display_name, w=partner.clickerp_npwp_warning))
+            number = digits(move.clickerp_fp_number)
+            if number:
+                others = self.search([('id', '!=', move.id), ('move_type', '=', 'in_invoice'), ('state', '=', 'posted'),
+                                      ('clickerp_fp_number', '!=', False), ('company_id', '=', move.company_id.id),
+                                      ('commercial_partner_id', '=', partner.id)])
+                twin = others.filtered(lambda m: digits(m.clickerp_fp_number) == number)[:1]
+                if twin:
+                    raise UserError(self.env._('Nomor Faktur Pajak %(n)s dari %(p)s sudah dipakai pada tagihan %(m)s.',
+                                               n=move.clickerp_fp_number, p=partner.display_name, m=twin.display_name))
 
     def _clickerp_create_withholdings(self):
         """Buat bukti potong (draf) + jurnal utang pajak per objek pajak. Idempoten: lewati bila sudah ada yang aktif."""

@@ -45,6 +45,7 @@
                     <field name="campaign_id" invisible="1"/>
                     <field name="template" widget="radio"/>
                     <field name="description"/>
+                    <field name="side_effects" invisible="not side_effects"/>
                 </group>
                 <field name="has_activities" invisible="1"/>
                 <group invisible="not has_activities">

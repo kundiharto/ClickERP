@@ -83,6 +83,26 @@ class MarketingCampaign(models.Model):
     sms_count = fields.Integer('SMS', compute='_compute_mail_counts')
     click_count = fields.Integer('Klik', compute='_compute_mail_counts')
 
+    # ---------- satu alamat email = satu peserta (bawaan) ----------
+    @api.model
+    def _default_unique_field(self, model_name):
+        if model_name in self.env and 'email_normalized' in self.env[model_name]._fields and self.env[model_name]._fields['email_normalized'].store:
+            return self.env['ir.model.fields']._get(model_name, 'email_normalized')
+        return self.env['ir.model.fields']
+
+    @api.onchange('model_id')
+    def _onchange_model_unique_field(self):
+        if self.unique_field_id.model_id != self.model_id:
+            self.unique_field_id = self._default_unique_field(self.model_id.model)
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if 'unique_field_id' not in vals:
+                model = self.env['ir.model'].browse(vals['model_id']) if vals.get('model_id') else self.env['ir.model']._get('res.partner')
+                vals['unique_field_id'] = self._default_unique_field(model.model).id
+        return super().create(vals_list)
+
     # ---------- komputasi ----------
     def _compute_webhook_url(self):
         base = self.env['ir.config_parameter'].sudo().get_str('web.base.url') or ''

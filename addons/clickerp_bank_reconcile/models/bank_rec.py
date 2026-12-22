@@ -49,6 +49,21 @@ class AccountBankStatementLine(models.Model):
         return {'name': aml.move_id.name or aml.name or self.payment_ref, 'account_id': aml.account_id.id, 'partner_id': aml.partner_id.id,
                 'currency_id': cc.id, 'amount_currency': balance, 'debit': max(balance, 0.0), 'credit': max(-balance, 0.0)}
 
+    @api.model
+    def _clickerp_label_has(self, label, number):
+        """Label memuat nomor dokumen secara utuh. Pemisah boleh beda ("INV 2031 00012" = "INV/2031/00012"); nomor yang terlalu pendek
+        (mis. "1") atau hanya potongan nomor lain tidak dianggap cocok."""
+        parts = re.findall(r'[a-z0-9]+', (number or '').lower())
+        if len(''.join(parts)) < 4 or not any(ch.isdigit() for ch in ''.join(parts)):
+            return False
+        pattern = r'[\W_]*'.join(parts)
+        start = r'(?<!\d)' if parts[0][0].isdigit() else ''
+        end = r'(?!\d)' if parts[-1][-1].isdigit() else r'(?![a-z])'
+        return bool(re.search(start + pattern + end, (label or '').lower()))
+
+    def _clickerp_label_matches(self, aml):
+        return any(self._clickerp_label_has(self.payment_ref, n) for n in (aml.move_id.name, aml.move_id.payment_reference, aml.move_id.ref))
+
     # ------------------------------------------------------------------ saran & pencarian
     def clickerp_suggest(self):
         """Saran item untuk dicocokkan: skor dari label (nomor/rujukan), jumlah sama, dan mitra."""
@@ -59,16 +74,13 @@ class AccountBankStatementLine(models.Model):
         cands = AML.search(self._clickerp_dom([('amount_residual', '=', self.amount)]), limit=30)
         if self.partner_id:
             cands |= AML.search(self._clickerp_dom([('partner_id', '=', self.partner_id.id)]), limit=50)
-        label = (self.payment_ref or '').lower()
-        if label:
+        if self.payment_ref:
             cands |= AML.search(self._clickerp_dom([('account_id.account_type', 'in', RECV_PAY)]), order='date desc, id desc', limit=300).filtered(
-                lambda a: (a.move_id.name and a.move_id.name.lower() in label) or (a.move_id.payment_reference and a.move_id.payment_reference.lower() in label)
-                or (a.move_id.ref and a.move_id.ref.lower() in label))
+                self._clickerp_label_matches)
         scored = []
         for a in cands:
             score, why = 0, []
-            names = [x.lower() for x in (a.move_id.name, a.move_id.payment_reference, a.move_id.ref) if x]
-            if label and any(n in label for n in names):
+            if self._clickerp_label_matches(a):
                 score += 50
                 why.append('Label memuat nomor/rujukan')
             if abs(a.amount_residual - self.amount) < EPS:
@@ -80,7 +92,8 @@ class AccountBankStatementLine(models.Model):
             if score:
                 scored.append((score, a, why))
         scored.sort(key=lambda x: (-x[0], x[1].date_maturity or x[1].date))
-        return [{**self._clickerp_item(a), 'score': s, 'why': ' · '.join(w)} for s, a, w in scored[:10]]
+        return [{**self._clickerp_item(a), 'score': s, 'why': ' · '.join(w), 'confidence': 'high' if s >= 80 else 'medium' if s >= 50 else 'low'}
+                for s, a, w in scored[:10]]
 
     def clickerp_search_items(self, term='', limit=30):
         self.ensure_one()
@@ -262,33 +275,64 @@ class AccountBankStatementLine(models.Model):
             extra.append(('partner_id', '=', self.partner_id.id))
         return AML.search(self._clickerp_dom(extra), limit=5)
 
-    def clickerp_try_auto(self, auto_models):
-        """Satu transaksi: model otomatis dulu; lalu aturan bawaan (jumlah sama + nomor/rujukan ada di label)."""
+    def _clickerp_auto_plan(self, auto_models, used=None):
+        """Rencana untuk satu transaksi tanpa menulis apa pun: {'model': ...} atau {'aml': ...}; kosong bila tidak ada yang cocok.
+        Model otomatis dulu; lalu aturan bawaan (jumlah sama + nomor/rujukan ada di label). `used` = item yang sudah direncanakan."""
         self.ensure_one()
+        used = used if used is not None else self.env['account.move.line']
         for model in auto_models:
             if not self._clickerp_model_applies(model):
                 continue
             if model.rule_type == 'reco_model':
-                self.clickerp_reconcile(model_id=model.id)
-                return True
-            cands = self._clickerp_auto_candidates(model)
+                return {'model': model}
+            cands = self._clickerp_auto_candidates(model) - used
             if len(cands) == 1:
-                self.clickerp_reconcile(matches=[{'aml_id': cands.id}])
-                return True
-        label = (self.payment_ref or '').lower()
-        cands = self._clickerp_auto_candidates().filtered(
-            lambda a: any(x and x.lower() in label for x in (a.move_id.name, a.move_id.payment_reference, a.move_id.ref)))
+                return {'aml': cands, 'model': model}
+        cands = self._clickerp_auto_candidates().filtered(self._clickerp_label_matches) - used
         if len(cands) == 1 and abs(cands.amount_residual - self.amount) < EPS:
-            self.clickerp_reconcile(matches=[{'aml_id': cands.id}])
-            return True
-        return False
+            return {'aml': cands}
+        return {}
+
+    def clickerp_try_auto(self, auto_models):
+        self.ensure_one()
+        plan = self._clickerp_auto_plan(auto_models)
+        if plan.get('aml'):
+            self.clickerp_reconcile(matches=[{'aml_id': plan['aml'].id}])
+        elif plan.get('model'):
+            self.clickerp_reconcile(model_id=plan['model'].id)
+        return bool(plan)
 
     @api.model
-    def clickerp_auto_reconcile(self, journal_id=None, limit=500):
+    def _clickerp_auto_scope(self, journal_id=None, limit=500, line_ids=None):
         dom = [('is_reconciled', '=', False)] + ([('journal_id', '=', int(journal_id))] if journal_id else [])
+        if line_ids is not None:
+            dom.append(('id', 'in', [int(i) for i in line_ids]))
         auto_models = self.env['account.reconcile.model'].search([('trigger', '=', 'auto_reconcile')], order='sequence, id')
+        return self.search(dom, order='date, id', limit=limit), auto_models
+
+    @api.model
+    def clickerp_auto_preview(self, journal_id=None, limit=500):
+        """Daftar yang AKAN direkonsiliasi otomatis, tanpa menulis apa pun; pengguna memilih sebelum menjalankan."""
+        lines, auto_models = self._clickerp_auto_scope(journal_id, limit)
+        used, out = self.env['account.move.line'], []
+        for st in lines:
+            plan = st._clickerp_auto_plan(auto_models, used)
+            if not plan:
+                continue
+            aml, model = plan.get('aml'), plan.get('model')
+            if aml:
+                used |= aml
+            exact = bool(aml) and st._clickerp_label_matches(aml) and abs(aml.amount_residual - st.amount) < EPS
+            out.append({'id': st.id, 'date': str(st.date), 'label': st.payment_ref or '', 'amount': st.amount,
+                        'target': aml.move_id.name if aml else model.name, 'partner': aml.partner_id.display_name or '' if aml else '',
+                        'why': 'Nomor dan jumlah sama' if exact else f'Aturan “{model.name}”', 'confidence': 'high' if exact else 'medium'})
+        return out
+
+    @api.model
+    def clickerp_auto_reconcile(self, journal_id=None, limit=500, line_ids=None):
+        lines, auto_models = self._clickerp_auto_scope(journal_id, limit, line_ids)
         done = failed = 0
-        for st in self.search(dom, order='date, id', limit=limit):
+        for st in lines:
             try:
                 with self.env.cr.savepoint():
                     done += 1 if st.clickerp_try_auto(auto_models) else 0
@@ -302,6 +346,7 @@ class AccountBankStatementLine(models.Model):
         liquidity, _susp, other = self._seek_for_lines()
         return {
             'id': self.id, 'date': str(self.date), 'label': self.payment_ref or '', 'partner': self.partner_id.display_name or self.partner_name or '',
+            'partner_unsure': self.clickerp_partner_confidence == 'medium' and not self.is_reconciled,
             'partner_id': self.partner_id.id or False, 'amount': self.amount, 'currency': self.currency_id.name,
             'is_reconciled': self.is_reconciled, 'residual': self.amount_residual,
             'counterparts': [{'id': l.id, 'name': l.name or l.move_id.name, 'account': f'{l.account_id.code} {l.account_id.name}', 'balance': l.balance}

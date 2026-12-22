@@ -18,6 +18,7 @@ const SOURCES = {
     lead: {
         model: "crm.lead",
         map: { name: "partner_name", email: "email_from", phone: "phone", street: "street", street2: "street2", zip: "zip", city: "city" },
+        personField: "contact_name",   // sama dengan _dedupe_payload di server: lead tanpa perusahaan memakai nama orangnya
     },
     inquiry: {
         model: "pi.inquiry",
@@ -82,6 +83,9 @@ export class PartnerDedupeRadar extends Component {
         }
         if (this.props.source !== "partner") {
             p.is_company = Boolean(p.name);
+            if (!p.name && this.cfg.personField) {
+                p.name = this.props.record.data[this.cfg.personField] || "";
+            }
         }
         return p;
     }

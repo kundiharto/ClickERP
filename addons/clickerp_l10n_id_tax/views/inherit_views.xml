@@ -10,6 +10,7 @@
                 <field name="clickerp_npwp"/>
                 <field name="clickerp_nitku"/>
                 <field name="clickerp_has_npwp" invisible="1"/>
+                <field name="clickerp_npwp_warning" nolabel="1" colspan="2" class="text-danger" invisible="not clickerp_npwp_warning"/>
             </xpath>
         </field>
     </record>

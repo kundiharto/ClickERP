@@ -67,6 +67,19 @@ class QualityPoint(models.Model):
     check_ids = fields.One2many('clickerp.quality.check', 'point_id')
     check_count = fields.Integer(compute='_compute_check_count')
 
+    scope_warning = fields.Char(compute='_compute_scope_warning')
+
+    @api.depends('product_ids', 'category_ids', 'picking_type_ids', 'operation_ids', 'required')
+    def _compute_scope_warning(self):
+        for p in self:
+            if not p.picking_type_ids and not p.operation_ids:
+                p.scope_warning = self.env._('Titik ini belum berlaku di mana pun. Pilih tipe operasi stok atau operasi produksi.')
+            elif not p.product_ids and not p.category_ids:
+                p.scope_warning = self.env._('Tanpa produk atau kategori, titik ini berlaku untuk SEMUA produk pada operasi yang dipilih.') + (
+                    ' ' + self.env._('Karena wajib, semuanya tertahan sampai diperiksa.') if p.required else '')
+            else:
+                p.scope_warning = False
+
     @api.depends('check_ids')
     def _compute_check_count(self):
         data = dict(self.env['clickerp.quality.check']._read_group([('point_id', 'in', self.ids)], ['point_id'], ['__count']))

@@ -15,7 +15,7 @@ export class BankMatching extends Component {
         this.action = useService("action");
         this.state = proxy({
             journals: [], journalId: null, onlyOpen: true, lines: [], total: 0, openTotal: 0,
-            loading: true, error: "", notice: "", expanded: null,
+            loading: true, error: "", notice: "", expanded: null, preview: null,
             panel: { suggestions: [], results: [], batches: [], term: "", selected: [], models: [], accounts: [], accountQuery: "", account: null, label: "", modelId: "" },
         });
         onMounted(() => this.init());
@@ -57,6 +57,7 @@ export class BankMatching extends Component {
     }
     async pickJournal(id) {
         this.state.journalId = id;
+        this.state.preview = null;
         this.state.error = "";
         await this.loadLines();
     }
@@ -187,7 +188,31 @@ export class BankMatching extends Component {
     async autoReconcile() {
         this.state.error = "";
         try {
-            const r = await this.orm.call(ST, "clickerp_auto_reconcile", [this.state.journalId]);
+            const rows = await this.orm.call(ST, "clickerp_auto_preview", [this.state.journalId]);
+            if (!rows.length) {
+                this.state.notice = "Tidak ada transaksi yang cocok untuk direkonsiliasi otomatis.";
+                return;
+            }
+            this.state.preview = rows.map((r) => ({ ...r, selected: r.confidence === "high" }));
+        } catch (e) {
+            this.fail(e);
+        }
+    }
+    get previewCount() {
+        return this.state.preview.filter((r) => r.selected).length;
+    }
+    togglePreview(row) {
+        row.selected = !row.selected;
+    }
+    cancelPreview() {
+        this.state.preview = null;
+    }
+    async runPreview() {
+        const ids = this.state.preview.filter((r) => r.selected).map((r) => r.id);
+        this.state.preview = null;
+        this.state.error = "";
+        try {
+            const r = await this.orm.call(ST, "clickerp_auto_reconcile", [this.state.journalId], { line_ids: ids });
             this.state.notice = `${r.reconciled} transaksi direkonsiliasi otomatis${r.failed ? `, ${r.failed} gagal` : ""}.`;
             await this.loadLines();
         } catch (e) {

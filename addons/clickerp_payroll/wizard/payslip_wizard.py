@@ -15,7 +15,8 @@ class HrPayslipRunWizard(models.TransientModel):
     date_start = fields.Date('Mulai', required=True, default=lambda s: fields.Date.today().replace(day=1))
     date_end = fields.Date('Akhir', required=True,
                            default=lambda s: (fields.Date.today().replace(day=1) + timedelta(days=32)).replace(day=1) - timedelta(days=1))
-    struct_id = fields.Many2one('hr.payroll.structure', string='Struktur Gaji', required=True)
+    struct_id = fields.Many2one('hr.payroll.structure', string='Struktur Gaji', required=True,
+                                default=lambda s: s.env['hr.payslip.run'].search([('struct_id', '!=', False), ('company_id', '=', s.env.company.id)], order='id desc', limit=1).struct_id)
     employee_type_ids = fields.Many2many('hr.employee.type', string='Tipe Karyawan',
                                          help='Kosong: semua tipe karyawan.')
     warning_text = fields.Text('Peringatan', compute='_compute_warning_text')

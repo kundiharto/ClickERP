@@ -110,6 +110,17 @@ class MarketingTemplates(models.AbstractModel):
         """Templat yang bisa dipakai: model targetnya harus terpasang."""
         return {k: v for k, v in TEMPLATES.items() if v['model'] in self.env}
 
+    def side_effects(self, spec):
+        """Catatan di luar kampanye yang akan ikut dibuat (daftar mailing, program kupon), agar terlihat sebelum diterapkan."""
+        out = []
+        for node in (spec or {}).get('activities', []):
+            for name in node.get('lists') or []:
+                if not self.env['mailing.list'].search_count([('name', '=', name)], limit=1):
+                    out.append(self.env._('Daftar mailing "%s"', name))
+            if node.get('program') and not self.env['loyalty.program'].search_count([('name', '=', node['program'])], limit=1):
+                out.append(self.env._('Program kupon "%s" (diskon 10%%)', node['program']))
+        return list(dict.fromkeys(out))
+
     def apply(self, campaign, key):
         tpl = TEMPLATES[key]
         if tpl['model'] not in self.env:
@@ -129,6 +140,7 @@ class MarketingTemplates(models.AbstractModel):
     def apply_spec(self, campaign, tpl):
         """Terapkan spesifikasi (templat bawaan atau hasil AI yang sudah divalidasi) ke kampanye."""
         campaign._check_replace_activities()
+        made_outside = self.side_effects(tpl)
         model = self.env['ir.model']._get(tpl['model'])
         vals = {'model_id': model.id, 'trigger_type': tpl['trigger'], 'domain': tpl.get('domain', '[]')}
         if tpl.get('date_field'):
@@ -167,6 +179,8 @@ class MarketingTemplates(models.AbstractModel):
         for node in tpl['activities']:
             if node.get('source'):
                 made[node['key']].source_activity_id = made[node['source']]
+        if made_outside:
+            campaign.message_post(body=self.env._('Ikut dibuat: %s.', ', '.join(made_outside)))
         return campaign
 
     # ---------- validasi spesifikasi dari AI ----------

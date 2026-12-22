@@ -5,7 +5,7 @@ from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 
 from .ai_provider import AiProviderError, provider_from_config
-from .ai_tools import BLOCKED_MODELS, METHOD_LABELS, METHOD_WHITELIST, TOOL_SPECS, run_tool, write_denied
+from .ai_tools import METHOD_LABELS, TOOL_SPECS, execute_step, run_tool
 
 MAX_STEPS = 8
 MAX_TOOLS_PER_STEP = 6
@@ -244,26 +244,7 @@ class AiAction(models.Model):
     def _execute(self):
         """Dijalankan dengan env PENGGUNA (hak akses & aturan rekaman berlaku)."""
         self.ensure_one()
-        if any(self.model == b or self.model.startswith(b) for b in BLOCKED_MODELS) or self.model not in self.env:
-            raise UserError('Model tidak diizinkan.')
-        Model = self.env[self.model]
-        if self.kind in ('create', 'write'):
-            denied = write_denied(self.model, self.values)
-            if denied:
-                raise UserError(denied)
-        if self.kind == 'create':
-            rec = Model.with_context(partner_dedupe_enforce=True).create(self.values or {})
-            return f'Dibuat: {rec.display_name} (id {rec.id})'
-        recs = Model.browse(self.res_ids or []).exists()
-        if len(recs) != len(self.res_ids or []):
-            raise UserError('Sebagian rekaman sudah tidak ada.')
-        if self.kind == 'write':
-            recs.write(self.values or {})
-            return f'Diubah: {", ".join(recs.mapped("display_name")[:5])}'
-        if self.method not in METHOD_WHITELIST.get(self.model, ()):
-            raise UserError('Metode tidak diizinkan.')
-        getattr(recs, self.method)()
-        return f'Dijalankan {self.method} pada {", ".join(recs.mapped("display_name")[:5])}'
+        return execute_step(self.env, {'kind': self.kind, 'model': self.model, 'values': self.values, 'res_ids': self.res_ids, 'method': self.method})
 
 
 class AiLog(models.Model):

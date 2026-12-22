@@ -194,6 +194,38 @@ def write_denied(model, values=()):
     return f"AI tidak boleh mengubah kolom {sorted(denied)} pada '{model}'." if denied else False
 
 
+def execute_step(env, step):
+    """Jalankan satu langkah dengan env pemanggil (hak akses berlaku). Melempar galat bila gagal atau tidak tuntas."""
+    kind, model = step.get('kind'), step.get('model')
+    if model not in env or _blocked(model):
+        raise UserError(env._('Model tidak diizinkan.'))
+    Model = env[model]
+    denied = write_denied(model, step.get('values')) if kind in ('create', 'write') else False
+    if denied:
+        raise UserError(denied)
+    if kind == 'create':
+        rec = Model.with_context(partner_dedupe_enforce=True).create(step.get('values') or {})
+        return env._('Dibuat: %s', rec.display_name)
+    ids = step.get('res_ids') or []
+    recs = Model.browse(ids).exists()
+    if not ids or len(recs) != len(ids):
+        raise UserError(env._('Sebagian rekaman sudah tidak ada.'))
+    if kind == 'write':
+        recs.write(step.get('values') or {})
+        return env._('Diubah: %s', ', '.join(recs.mapped('display_name')[:3]))
+    if kind == 'method':
+        if step.get('method') not in METHOD_WHITELIST.get(model, ()):
+            raise UserError(env._('Metode tidak diizinkan.'))
+        getattr(recs, step['method'])()
+        expect = step.get('expect')
+        if expect:
+            recs.invalidate_recordset([expect['field']])
+            if any(r[expect['field']] not in expect['in'] for r in recs):
+                raise UserError(env._('Langkah %(m)s pada %(r)s tidak tuntas.', m=step['method'], r=', '.join(recs.mapped('display_name')[:3])))
+        return env._('%(m)s: %(r)s', m=step['method'], r=', '.join(recs.mapped('display_name')[:3]))
+    raise UserError(env._('Jenis langkah tidak dikenal.'))
+
+
 def _check_values(Model, values):
     if not isinstance(values, dict) or not values:
         raise ToolError('values harus objek berisi minimal satu kolom.')

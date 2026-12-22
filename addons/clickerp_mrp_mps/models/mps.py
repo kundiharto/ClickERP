@@ -45,6 +45,14 @@ class MpsLine(models.Model):
 
     _product_wh_uniq = models.Constraint('unique(product_id, warehouse_id)', 'Produk ini sudah ada di jadwal induk untuk gudang tersebut.')
 
+    @api.onchange('product_id', 'warehouse_id')
+    def _onchange_product_reorder(self):
+        """Stok pengaman kosong diisi dari batas minimum aturan pemesanan ulang yang sudah ada."""
+        if self.product_id and self.warehouse_id and not self.safety_stock:
+            rule = self.env['stock.warehouse.orderpoint'].search(
+                [('product_id', '=', self.product_id.id), ('warehouse_id', '=', self.warehouse_id.id)], limit=1)
+            self.safety_stock = rule.product_min_qty
+
     # ---------- rentang periode ----------
     @api.model
     def _periods(self, date_from, count, period):

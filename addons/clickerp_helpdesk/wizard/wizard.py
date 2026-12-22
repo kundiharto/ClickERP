@@ -20,6 +20,9 @@ class MergeWizard(models.TransientModel):
         sources = self.ticket_ids - target
         for src in sources:
             self.env['mail.message'].sudo().search([('model', '=', src._name), ('res_id', '=', src.id)]).write({'res_id': target.id})
+            self.env['ir.attachment'].sudo().search([('res_model', '=', src._name), ('res_id', '=', src.id)]).write({'res_id': target.id})
+            target.message_subscribe(src.message_partner_ids.ids)
+            target.tag_ids |= src.tag_ids
             if src.description:
                 target.description = (target.description or '') + '<hr/><p><b>%s</b></p>%s' % (src.code, src.description)
             src.write({'active': False, 'merged_into_id': target.id})

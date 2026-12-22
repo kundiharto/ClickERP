@@ -357,7 +357,9 @@ class SaleOrder(models.Model):
             raise UserError(self.env._('Pesanan langganan harus sudah ditagih sebelum dapat di-upsell.'))
         new = self.env['sale.order'].create({
             'partner_id': self.partner_id.id, 'plan_id': self.plan_id.id, 'sub_kind': 'upsell', 'sub_origin_id': self.id,
-            'pricelist_id': self.pricelist_id.id, 'payment_term_id': self.payment_term_id.id, 'company_id': self.company_id.id})
+            'pricelist_id': self.pricelist_id.id, 'payment_term_id': self.payment_term_id.id, 'company_id': self.company_id.id,
+            'partner_invoice_id': self.partner_invoice_id.id, 'partner_shipping_id': self.partner_shipping_id.id,
+            'fiscal_position_id': self.fiscal_position_id.id, 'team_id': self.team_id.id, 'user_id': self.user_id.id})
         return {'type': 'ir.actions.act_window', 'res_model': 'sale.order', 'res_id': new.id, 'view_mode': 'form'}
 
     def _sub_confirm_upsell(self):

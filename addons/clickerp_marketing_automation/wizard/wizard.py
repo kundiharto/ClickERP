@@ -62,6 +62,7 @@ class CampaignTemplateWizard(models.TransientModel):
     replace_existing = fields.Boolean('Ganti aktivitas yang sudah ada')
     template = fields.Selection(selection='_get_templates', string='Templat', required=True)
     description = fields.Text(compute='_compute_description')
+    side_effects = fields.Text('Ikut dibuat', compute='_compute_description')
 
     @api.model
     def _get_templates(self):
@@ -77,6 +78,7 @@ class CampaignTemplateWizard(models.TransientModel):
     def _compute_description(self):
         for w in self:
             w.description = TEMPLATES.get(w.template, {}).get('description', '')
+            w.side_effects = '\n'.join(self.env['marketing.campaign.templates'].side_effects(TEMPLATES.get(w.template)))
 
     def action_apply(self):
         self.ensure_one()

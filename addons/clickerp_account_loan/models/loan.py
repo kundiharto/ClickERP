@@ -45,15 +45,21 @@ class AccountLoan(models.Model):
     partner_id = fields.Many2one('res.partner', 'Pemberi Pinjaman')
     journal_id = fields.Many2one('account.journal', 'Jurnal', required=True, domain="[('type', '=', 'general'), ('company_id', '=', company_id)]",
                                  default=lambda s: s.env['account.journal'].search([('type', '=', 'general'), ('company_id', '=', s.env.company.id)], limit=1))
-    loan_account_id = fields.Many2one('account.account', 'Akun Hutang Pinjaman', required=True, domain="[('account_type', 'in', ('liability_non_current', 'liability_current'))]")
-    interest_account_id = fields.Many2one('account.account', 'Akun Beban Bunga', required=True, domain="[('account_type', 'in', ('expense', 'expense_other'))]")
-    payment_account_id = fields.Many2one('account.account', 'Akun Pembayaran (Bank/Kas)', required=True,
+    loan_account_id = fields.Many2one('account.account', 'Akun Hutang Pinjaman', default=lambda s: s._last_used('loan_account_id'), domain="[('account_type', 'in', ('liability_non_current', 'liability_current'))]")
+    interest_account_id = fields.Many2one('account.account', 'Akun Beban Bunga', default=lambda s: s._last_used('interest_account_id'), domain="[('account_type', 'in', ('expense', 'expense_other'))]")
+    payment_account_id = fields.Many2one('account.account', 'Akun Pembayaran (Bank/Kas)', default=lambda s: s._last_used('payment_account_id'),
                                          domain="[('account_type', 'in', ('asset_cash', 'liability_credit_card'))]")
     line_ids = fields.One2many('account.loan.line', 'loan_id', 'Jadwal Angsuran', copy=False)
     total_interest = fields.Monetary('Total Bunga', compute='_compute_totals', currency_field='currency_id')
     total_payment = fields.Monetary('Total Pembayaran', compute='_compute_totals', currency_field='currency_id')
     outstanding = fields.Monetary('Sisa Pokok', compute='_compute_totals', currency_field='currency_id')
     move_count = fields.Integer(compute='_compute_move_count')
+
+    @api.model
+    def _last_used(self, field):
+        """Akun dari pinjaman terakhir perusahaan ini yang sudah divalidasi."""
+        return self.search([('company_id', '=', self.env.company.id), ('state', 'in', ('running', 'closed')), (field, '!=', False)],
+                           order='id desc', limit=1)[field]
 
     @api.constrains('amount', 'duration', 'interest_rate')
     def _check_values(self):
@@ -87,6 +93,9 @@ class AccountLoan(models.Model):
         for l in self:
             if l.state != 'draft':
                 raise UserError('Hanya pinjaman Draf yang bisa divalidasi.')
+            missing = [l._fields[f].string for f in ('loan_account_id', 'interest_account_id', 'payment_account_id') if not l[f]]
+            if missing:
+                raise UserError('Lengkapi dulu sebelum validasi: %s.' % ', '.join(missing))
             if not l.line_ids:
                 l.action_compute()
             disb = self.env['account.move'].create({

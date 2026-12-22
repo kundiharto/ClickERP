@@ -298,6 +298,8 @@ class AppointmentBooking(models.Model):
     partner_id = fields.Many2one('res.partner', 'Kontak')
     start = fields.Datetime('Mulai', required=True, tracking=True, index=True)
     stop = fields.Datetime('Selesai', required=True)
+    last_start = fields.Datetime(store=False)   # bantu onchange: mulai & durasi yang terakhir dipakai mengisi `stop`
+    last_hours = fields.Float(store=False)
     guests = fields.Integer('Jumlah Tamu', default=1)
     user_id = fields.Many2one('res.users', 'Tuan Rumah', index=True, tracking=True)
     resource_id = fields.Many2one('clickerp.appointment.resource', 'Resource', index=True)
@@ -310,6 +312,37 @@ class AppointmentBooking(models.Model):
     reminded = fields.Boolean(copy=False)
     company_id = fields.Many2one(related='type_id.company_id', store=True)
     assignee_name = fields.Char(compute='_compute_assignee_name')
+
+    @api.onchange('partner_id')
+    def _onchange_partner_contact(self):
+        for name in ('name', 'email', 'phone'):
+            if not self[name]:
+                self[name] = self.partner_id[name]
+
+    @api.onchange('start', 'type_id')
+    def _onchange_start_set_stop(self):
+        """Selesai = mulai + durasi jenis; bila pengguna sudah mengatur lamanya sendiri, lama itu yang dipertahankan."""
+        if not self.start:
+            return
+        length = timedelta(hours=self.type_id.duration or 1.0)
+        before = self.last_start or self._origin.start
+        if self.stop and before and self.stop > before and self.stop - before != timedelta(hours=self.last_hours):
+            length = self.stop - before
+        else:
+            self.last_hours = self.type_id.duration or 1.0
+        self.stop = self.start + length
+        self.last_start = self.start
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            partner = self.env['res.partner'].browse(vals.get('partner_id'))
+            for name in ('name', 'email', 'phone'):
+                if partner and not vals.get(name):
+                    vals[name] = partner[name]
+            if vals.get('start') and not vals.get('stop') and vals.get('type_id'):
+                vals['stop'] = fields.Datetime.to_datetime(vals['start']) + timedelta(hours=self.env['clickerp.appointment.type'].browse(vals['type_id']).duration)
+        return super().create(vals_list)
 
     @api.depends('user_id', 'resource_id')
     def _compute_assignee_name(self):

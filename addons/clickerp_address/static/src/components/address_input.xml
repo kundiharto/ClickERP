@@ -30,6 +30,7 @@
                             </tr>
                         </table>
                         <div t-foreach="this.state.parsed.warnings" t-as="w" t-key="w_index" class="text-warning small" t-out="w"/>
+                        <div t-if="this.val('street') or this.val('zip')" class="small text-warning">Akan mengganti alamat sekarang: <t t-out="this.readonlyText"/></div>
                         <button type="button" class="btn btn-sm btn-success mt-1" t-on-click="() => this.applyParsed()">Terapkan</button>
                     </div>
                 </div>

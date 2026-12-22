@@ -1,10 +1,18 @@
+import re
 import secrets
+from datetime import timedelta
+
+from markupsafe import Markup
 
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 from odoo.tools import html_escape
+from odoo.tools.sql import escape_psql
+
+from odoo.addons.clickerp_ai.models.ai_core import NOT_CONFIGURED
 
 PRIORITIES = [('0', 'Rendah'), ('1', 'Penting'), ('2', 'Tinggi'), ('3', 'Mendesak')]
+URGENT = re.compile(r'\b(?:urgent|mendesak|darurat|emergency)\b', re.I)
 RATINGS = [('5', 'Puas'), ('3', 'Biasa Saja'), ('1', 'Tidak Puas')]
 
 
@@ -209,6 +217,17 @@ class HelpdeskTicket(models.Model):
         from odoo.tools import html2plaintext
         return 'Subjek: %s\nDeskripsi: %s' % (self.name, html2plaintext(self.description or '')[:3000])
 
+    def _rule_classify(self, tags, types):
+        """Tanpa AI: tipe/label yang namanya disebut utuh di tiket, dan prioritas dari kata mendesak."""
+        self.ensure_one()
+        text = self._ai_ticket_text()
+
+        def named(records):
+            return [r.name for r in records if re.search(r'(?<!\w)%s(?!\w)' % re.escape(r.name), text, re.I)]
+        type_names = named(types)
+        return {'tags': named(tags), 'type': type_names[0] if len(type_names) == 1 else None,
+                'priority': '3' if URGENT.search(text) else None, 'reason': self.env._('Berdasarkan kata yang tertulis di tiket.')}
+
     def action_ai_classify(self):
         """AI mengusulkan label, tipe, dan prioritas dari isi tiket; hanya nilai yang sudah ada yang diterapkan."""
         self.ensure_one()
@@ -217,7 +236,13 @@ class HelpdeskTicket(models.Model):
         system = ('Klasifikasikan tiket dukungan pelanggan. Jawab HANYA JSON: {"tags": ["nama label"], "type": "nama tipe atau null", '
                   '"priority": "0|1|2|3", "reason": "singkat"}. Pilih label/tipe HANYA dari daftar berikut. '
                   'Label: %s. Tipe: %s. Prioritas 0 rendah, 3 mendesak.') % (', '.join(tags.mapped('name')) or '-', ', '.join(types.mapped('name')) or '-')
-        spec = self.env['clickerp.ai.service'].ask_json('helpdesk.classify', system, self._ai_ticket_text(), max_tokens=500)
+        by_rule = False
+        try:
+            spec = self.env['clickerp.ai.service'].ask_json('helpdesk.classify', system, self._ai_ticket_text(), max_tokens=500)
+        except UserError as exc:
+            if exc.args[0] != NOT_CONFIGURED:
+                raise
+            spec, by_rule = self._rule_classify(tags, types), True
         by_tag = {t.name.lower(): t for t in tags}
         by_type = {t.name.lower(): t for t in types}
         vals = {}
@@ -238,7 +263,11 @@ class HelpdeskTicket(models.Model):
                 kept.append(self.env._('prioritas "%s"', dict(PRIORITIES)[priority]))
         if vals:
             self.write(vals)
-        body = self.env._('Klasifikasi AI diterapkan. %s', html_escape(str(spec.get('reason') or ''))[:500])
+        reason = html_escape(str(spec.get('reason') or ''))[:500]
+        if by_rule:
+            body = self.env._('Klasifikasi tanpa AI diterapkan. %s', reason) if vals or kept else self.env._('Tidak ada tipe, label, atau kata mendesak yang dikenali di tiket ini.')
+        else:
+            body = self.env._('Klasifikasi AI diterapkan. %s', reason)
         if kept:
             body += ' ' + self.env._('Saran yang tidak diterapkan (sudah Anda isi): %s.', html_escape(', '.join(kept)))
         self.message_post(body=body)
@@ -255,6 +284,20 @@ class HelpdeskTicket(models.Model):
         self.message_post(body=self.env._('<b>Draf balasan AI (belum dikirim ke pelanggan):</b><br/>%s', html_escape(text).replace('\n', '<br/>')),
                           message_type='comment', subtype_xmlid='mail.mt_note')
         return text
+
+    # ------------------------------------------------------------------ formulir publik
+    @api.model
+    def _clickerp_public_ticket(self, team, partner, email, subject, description):
+        """Tiket dari formulir publik. Kiriman ulang (email + subjek sama, masih terbuka, 7 hari terakhir) masuk ke tiket yang ada."""
+        subject = (subject or '').strip()
+        body = '<p>%s</p>' % str(html_escape(description or '')).replace('\n', '<br/>')
+        recent = self.sudo().search([
+            ('team_id', '=', team.id), ('partner_email', '=ilike', escape_psql(email)), ('name', '=ilike', escape_psql(subject)),
+            ('stage_id.fold', '=', False), ('create_date', '>=', fields.Datetime.now() - timedelta(days=7))], limit=1)
+        if recent:
+            recent.message_post(body=Markup('<p>%s</p>%s') % (self.env._('Pelanggan mengirim ulang formulir:'), Markup(body)))
+            return recent
+        return self.sudo().create({'name': subject, 'description': body, 'team_id': team.id, 'partner_id': partner.id, 'partner_email': email})
 
     # ------------------------------------------------------------------ aksi
     def action_close(self):

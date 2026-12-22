@@ -20,6 +20,22 @@
             <div class="px-4 py-3">
                 <div t-if="this.state.error" class="alert alert-danger" t-out="this.state.error"/>
                 <div t-if="this.state.notice" class="alert alert-success" t-out="this.state.notice"/>
+                <div t-if="this.state.preview" class="border rounded bg-white p-3 mb-3">
+                    <div class="fw-semibold mb-1">Pratinjau rekonsiliasi otomatis</div>
+                    <div class="small text-muted mb-2">Belum ada yang dibukukan. Yang nomor dan jumlahnya sama sudah dicentang; periksa sisanya.</div>
+                    <t t-foreach="this.state.preview" t-as="r" t-key="r.id">
+                        <label class="clickerp_item d-flex align-items-center gap-2">
+                            <input type="checkbox" t-att-checked="r.selected" t-on-change="() => this.togglePreview(r)"/>
+                            <div class="flex-grow-1"><t t-out="r.date"/> · <t t-out="r.label"/> → <b t-out="r.target"/> <span class="small text-muted" t-out="r.why"/></div>
+                            <span t-if="r.confidence !== 'high'" class="badge text-bg-warning">Perlu dicek</span>
+                            <div class="text-end" t-out="this.fmt(r.amount)"/>
+                        </label>
+                    </t>
+                    <div class="d-flex gap-2 mt-2">
+                        <button class="btn btn-sm btn-primary" t-att-disabled="!this.previewCount" t-on-click="this.runPreview">Rekonsiliasi <t t-out="this.previewCount"/> transaksi</button>
+                        <button class="btn btn-sm btn-outline-secondary" t-on-click="this.cancelPreview">Batal</button>
+                    </div>
+                </div>
                 <div t-if="this.state.loading" class="text-muted">Memuat…</div>
                 <t t-elif="!this.state.journalId"><div class="text-muted">Belum ada jurnal bank atau kas.</div></t>
                 <t t-else="">
@@ -40,7 +56,7 @@
                                             <div t-out="line.label"/>
                                             <div t-foreach="line.counterparts" t-as="c" t-key="c.id" class="small text-muted">↳ <t t-out="c.name"/> · <t t-out="c.account"/> · <t t-out="this.fmt(Math.abs(c.balance))"/></div>
                                         </td>
-                                        <td t-out="line.partner"/>
+                                        <td><t t-out="line.partner"/> <span t-if="line.partner_unsure" class="badge text-bg-warning" title="Mitra ditebak dari nama pada mutasi, bukan dari nomor rekening">Cek mitra</span></td>
                                         <td t-attf-class="text-end clickerp_amt {{line.amount &lt; 0 ? 'clickerp_neg' : ''}}"><t t-out="this.fmt(line.amount)"/></td>
                                         <td class="text-end text-nowrap">
                                             <t t-if="line.is_reconciled">
@@ -78,6 +94,8 @@
                                                     <div class="clickerp_item d-flex align-items-center gap-2" t-on-click="() => this.toggleItem(s)">
                                                         <input type="checkbox" t-att-checked="this.isSelected(s)"/>
                                                         <div class="flex-grow-1"><b t-out="s.move_name"/> · <t t-out="s.partner"/> <span class="small text-muted" t-out="s.why"/></div>
+                                                        <span t-if="s.confidence === 'high'" class="badge text-bg-success">Yakin</span>
+                                                        <span t-elif="s.confidence === 'low'" class="badge text-bg-warning">Perlu dicek</span>
                                                         <div class="text-end" t-out="this.fmt(s.residual)"/>
                                                     </div>
                                                 </t>

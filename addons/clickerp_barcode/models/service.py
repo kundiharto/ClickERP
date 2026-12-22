@@ -87,6 +87,15 @@ class ClickerpBarcodeService(models.AbstractModel):
         if pack:
             qty = pack.uom_id._compute_quantity(1.0, pack.product_id.uom_id)
             return pack.product_id, qty
+        if gs1.is_gtin(code):
+            # UPC-12 yang dibaca pemindai sebagai EAN-13 (atau sebaliknya): kode sama, beda nol di depan
+            cands = [c for c in gs1.gtin_candidates(code) if len(c) in (8, 12, 13, 14) and c != code]
+            product = Product.search([('barcode', 'in', cands)], limit=2)
+            if len(product) == 1:
+                return product, 1.0
+            pack = self.env['product.uom'].search([('barcode', 'in', cands)], limit=2)
+            if not product and len(pack) == 1:
+                return pack.product_id, pack.uom_id._compute_quantity(1.0, pack.product_id.uom_id)
         return Product, 0.0
 
     @api.model

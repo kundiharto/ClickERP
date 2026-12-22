@@ -1,10 +1,14 @@
 import base64
+import io
 import json
 import logging
 
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
+from odoo.addons.clickerp_ai.models.ai_core import NOT_CONFIGURED
+
+from .rules import parse_bill_text
 
 _logger = logging.getLogger(__name__)
 
@@ -80,6 +84,37 @@ class AccountMove(models.Model):
                 return part.get('input') or {}
         raise UserError('AI tidak mengembalikan data tagihan. Coba lagi atau isi manual.')
 
+    def _clickerp_pdf_text(self, raw):
+        try:
+            from odoo.tools.pdf import PdfReader  # noqa: PLC0415
+            reader = PdfReader(io.BytesIO(raw))
+            return '\n'.join((page.extract_text() or '') for page in reader.pages[:5])
+        except Exception:  # noqa: BLE001
+            _logger.info('Teks PDF tagihan tidak terbaca', exc_info=True)
+            return ''
+
+    def _clickerp_read_rules(self, att):
+        """Jalur tanpa AI: kepala tagihan dari teks PDF. Hasil pindaian/gambar tidak punya teks sehingga tetap butuh AI atau isian manual."""
+        self.ensure_one()
+        raw = att.raw
+        raw = getattr(raw, 'content', raw) or b''
+        if len(raw) > MAX_BYTES:
+            raise UserError('Lampiran lebih dari 5 MB; kecilkan dokumen sebelum didigitalkan.')
+        text = self._clickerp_pdf_text(raw) if att.mimetype == 'application/pdf' else ''
+        data = parse_bill_text(text, own_tax_id=self.company_id.vat, own_name=self.company_id.name)
+        if not data:
+            raise UserError('Dokumen ini tidak punya teks yang bisa dibaca tanpa AI (misalnya hasil pindai). Isi manual, atau aktifkan kunci AI.')
+        return data
+
+    def _clickerp_read(self, att):
+        """(data, sumber): AI bila tersedia; bila kunci AI belum diatur, aturan. Galat AI lain tetap ditampilkan."""
+        try:
+            return self._clickerp_call_ai(att), 'ai'
+        except UserError as exc:
+            if exc.args[0] != NOT_CONFIGURED:
+                raise
+        return self._clickerp_read_rules(att), 'rules'
+
     def _clickerp_find_partner(self, data):
         """(vendor pasti, nama kandidat mirip). Hanya NPWP sama atau nama persis (tunggal) yang dianggap pasti."""
         Partner = self.env['res.partner']
@@ -104,7 +139,7 @@ class AccountMove(models.Model):
         except (ValueError, TypeError):
             return False
 
-    def _clickerp_apply(self, data):
+    def _clickerp_apply(self, data, source='ai'):
         """Isi HANYA yang masih kosong. Perbedaan dengan isian pengguna dicatat sebagai saran, tidak ditimpa."""
         self.ensure_one()
         notes = []
@@ -156,12 +191,17 @@ class AccountMove(models.Model):
             notes.append('Tagihan sudah punya baris; baris dari dokumen tidak dimasukkan.')
         self.write(vals)
         total = data.get('total')
-        if total and abs(self.amount_total - float(total)) > max(1.0, abs(float(total)) * 0.005):
+        if source == 'rules':
+            notes.append('Dibaca tanpa AI: hanya kepala tagihan; lengkapi baris barang/jasa dan pajaknya.')
+        elif total and abs(self.amount_total - float(total)) > max(1.0, abs(float(total)) * 0.005):
             notes.append(f'Total hasil baca ({self.amount_total:,.2f}) berbeda dari total di dokumen ({float(total):,.2f}); periksa baris dan pajak.')
         self.clickerp_digitized = True
         self.clickerp_needs_review = bool(notes)
-        self.clickerp_snapshot = json.dumps(self._clickerp_state(), sort_keys=True)
-        body = 'Dokumen dibaca AI. Mohon periksa sebelum memposting.' + ''.join(f'<br/>⚠ {n}' for n in notes)
+        # hasil aturan pasti dilengkapi pengguna, jadi tidak ikut hitungan "validasi tanpa perubahan"
+        self.clickerp_snapshot = json.dumps(self._clickerp_state(), sort_keys=True) if source == 'ai' else False
+        if source == 'rules' and total:
+            notes.append(f'Total di dokumen: {float(total):,.2f}.')
+        body = ('Dokumen dibaca AI.' if source == 'ai' else 'Dokumen dibaca dengan aturan (tanpa AI).') + ' Mohon periksa sebelum memposting.' + ''.join(f'<br/>⚠ {n}' for n in notes)
         self.message_post(body=body)
         return notes
 
@@ -174,7 +214,8 @@ class AccountMove(models.Model):
             att = m._clickerp_pick_attachment()
             if not att:
                 raise UserError('Lampirkan PDF atau gambar tagihan terlebih dahulu.')
-            m._clickerp_apply(m._clickerp_call_ai(att))
+            data, source = m._clickerp_read(att)
+            m._clickerp_apply(data, source)
             m.clickerp_digitize_pending = False
         return True
 

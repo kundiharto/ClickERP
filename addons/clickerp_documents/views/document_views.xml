@@ -128,6 +128,9 @@
                     <div class="alert alert-warning" role="alert" invisible="not is_locked">
                         Dikunci oleh <field name="lock_user_id" readonly="1" class="oe_inline"/>.
                     </div>
+                    <div class="alert alert-info" role="alert" invisible="not duplicate_names">
+                        Berkas dengan isi yang sama sudah ada: <field name="duplicate_names" readonly="1" class="oe_inline"/>.
+                    </div>
                     <div class="oe_title"><label for="name"/><h1><field name="name" placeholder="Nama dokumen"/></h1></div>
                     <group>
                         <group>
