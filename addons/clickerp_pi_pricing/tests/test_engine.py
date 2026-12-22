@@ -30,6 +30,18 @@ class TestEngine(PricingCommon):
             self.assertEqual(res['requires_reconfirm_cost'], level == 'low')
             self.assertEqual(res['cost']['unit'], Dec(10_000_000) if level == 'high' else Dec(10_200_000))
 
+    def test_today_follows_the_company_not_utc(self):
+        """Dini hari WIB tanggal UTC masih kemarin. Zona dipilih supaya kedua tanggal selalu berbeda, kapan pun tes dijalankan."""
+        now = self.env.cr.now()
+        self.company.tz = 'Pacific/Kiritimati' if now.hour >= 10 else 'Pacific/Pago_Pago'
+        today = self.Service._today(self.company)
+        self.assertNotEqual(today, now.date())
+        product = self.make_product()
+        sheet = self.sheet(product, effective_date=today)
+        self.assertEqual(self.calc(product)['cost']['id'], sheet.id)
+        sheet.effective_date = today + timedelta(days=1)
+        self.assertEqual(self.calc(product)['status'], 'pending_sourcing')
+
     def test_expired_cost_is_low(self):
         product = self.make_product()
         self.sheet(product, age=10, expires_at=self.today - timedelta(days=1))

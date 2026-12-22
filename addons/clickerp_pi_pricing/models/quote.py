@@ -28,7 +28,7 @@ class QuoteBuilder(models.AbstractModel):
         if not rec.selected_unit_price:
             raise UserError(self.env._('Baris "%s" belum punya harga.', rec.name))
         price, own = rec.selected_unit_price, rec.pricing_currency_id
-        values['price_unit'] = price if own == currency else own._convert(price, currency, company, self.env.cr.now().date())
+        values['price_unit'] = price if own == currency else own._convert(price, currency, company, self.env['pi.pricing.service']._today(company))
         if rec.pricing_status == 'approved_override':
             values['pi_price_override_id'] = rec.price_override_id.id
         return values

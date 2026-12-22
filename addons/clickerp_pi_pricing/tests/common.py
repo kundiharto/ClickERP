@@ -18,6 +18,7 @@ class PricingCommon(SourcingCommon):
                            'cost_of_money_monthly_pct': 1, 'rounding_step': 100_000, 'fx_buffer_pct': 2, 'stale_buffer_pct': 2,
                            'cost_fresh_days': 30, 'cost_stale_days': 90, 'fx_spike_threshold_pct': 5})
         cls.Service = cls.env['pi.pricing.service']
+        cls.today = cls.Service._today(cls.company)   # hari perusahaan; `context_today` bisa berbeda antara 00.00 dan 07.00 WIB
         cls.term45 = cls.env['account.payment.term'].create({'name': '45 hari', 'line_ids': [(0, 0, {
             'value': 'percent', 'value_amount': 100, 'nb_days': 45, 'delay_type': 'days_after'})]})
         l1 = cls.env.ref('clickerp_pi_pricing.group_pricing_approve_l1')

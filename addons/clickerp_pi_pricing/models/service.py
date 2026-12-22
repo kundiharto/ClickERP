@@ -91,7 +91,7 @@ class PricingService(models.AbstractModel):
             'currency': company.sudo().currency_id, 'partner': (partner or self.env['res.partner']).sudo(),
             'payment_term': (payment_term or self.env['account.payment.term']).sudo(), 'priority': priority or '0',
             'inquiry': (inquiry or self.env['pi.inquiry']).sudo(), 'addons': (addons or self.env['pi.pricing.rule']).sudo(),
-            'today': utc_to_local(self.env.cr.now(), pi_timezone(self.env, company.sudo())).date()}
+            'today': self._today(company)}
         ctx['top_days'] = self._top_days(ctx['payment_term'])
         ctx['stock_status'] = 'ready'
         if product and product.type != 'service':
@@ -106,12 +106,18 @@ class PricingService(models.AbstractModel):
 
     # ------------------------------------------------------------------ kurs
     @api.model
+    def _today(self, company):
+        """Hari ini menurut zona perusahaan. JANGAN pakai `context_today` di mesin ini: bila zona pengguna kosong ia jatuh ke UTC,
+        sehingga dini hari biaya bertanggal hari ini dianggap belum berlaku dan harga di bawah batas lolos."""
+        return self._local_date(self.env.cr.now(), company.sudo())
+
+    @api.model
     def _rate(self, currency, company, date):
         """Kurs ke mata uang perusahaan sebagai float; None bila tabel kurs belum punya data (bukan 1:1 karangan)."""
         target = company.currency_id
         if not currency or currency == target:
             return 1.0
-        date = date or fields.Date.context_today(self)
+        date = date or self._today(company)
         known = self.env['res.currency.rate'].sudo().search_count([
             ('currency_id', 'in', (currency.id, target.id)), ('name', '<=', date), ('company_id', 'in', (False, company.id, company.root_id.id))], limit=1)
         # Odoo memakai kurs SEBELUM tanggal yang diminta; +1 hari supaya kurs yang dicatat hari ini langsung menjaga lantai harga.
@@ -147,7 +153,7 @@ class PricingService(models.AbstractModel):
                 expires=analysis.valid_until_date, foreign=foreign / qty, currency=analysis.quote_currency_id, base_rate=rate, company=company,
                 flags=['basis_changed'] if analysis.basis_changed else [], parts=parts))
         sheet = self.env['pi.landed.cost.sheet'].sudo().search(
-            [('product_tmpl_id', '=', product.id), ('company_id', '=', company.id), ('effective_date', '<=', fields.Date.context_today(self))], limit=1)
+            [('product_tmpl_id', '=', product.id), ('company_id', '=', company.id), ('effective_date', '<=', self._today(company))], limit=1)
         if sheet:
             goods, local = sheet._parts()
             out.append(self._candidate(
@@ -210,7 +216,7 @@ class PricingService(models.AbstractModel):
         infos = product.seller_ids.filtered(lambda s: s.price > 0 and (not s.company_id or s.company_id == company))
         infos = infos.filtered(lambda s: D(s.min_qty) <= qty) or infos
         if infos:
-            info = infos.sorted(lambda s: (bool(s.date_end) and s.date_end < fields.Date.context_today(self), s.sequence, -s.min_qty, s.id))[:1]
+            info = infos.sorted(lambda s: (bool(s.date_end) and s.date_end < self._today(company), s.sequence, -s.min_qty, s.id))[:1]
             price = D(info.price_discounted) * D(product.uom_id.factor) / D((info.uom_id or product.uom_id).factor)
             sellers.append(raw('supplier_info', info, price, info.currency_id, info.date_start or self._local_date(info.write_date, company),
                                info.date_end, info.partner_id.display_name))
@@ -221,7 +227,7 @@ class PricingService(models.AbstractModel):
         """(kandidat terpilih atau None, [kandidat tanpa kurs]). Urutan: dokumen biaya → stok → kutipan → harga pemasok → kartu produk.
         Biaya yang masih berlaku didahulukan atas yang kedaluwarsa; di antara dokumen, yang terbaru menang."""
         product = product.sudo().with_company(company)
-        today = fields.Date.context_today(self)
+        today = self._today(company)
         quotes, sellers = self._supplier_costs(product, company, qty)
         tiers = [sorted(self._document_costs(product, company), key=lambda c: (c['date'] or today, c['source'] == 'sourcing_quote'), reverse=True),
                  self._stock_costs(product, company, True), quotes, sellers, self._stock_costs(product, company, False)]

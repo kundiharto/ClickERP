@@ -40,7 +40,7 @@ class LandedCostSheet(models.Model):
     qc_calibration = fields.Monetary('QC & Kalibrasi', currency_field='company_currency_id', tracking=True)
     warranty_provision = fields.Monetary('Cadangan Garansi', currency_field='company_currency_id', tracking=True)
     total_landed_cost = fields.Monetary('Total Biaya Mendarat / Satuan', currency_field='company_currency_id', compute='_compute_total', store=True)
-    effective_date = fields.Date('Tanggal Efektif', default=fields.Date.context_today, required=True, tracking=True,
+    effective_date = fields.Date('Tanggal Efektif', default=lambda self: self.env['pi.pricing.service']._today(self.env.company), required=True, tracking=True,
                                  help='Umur biaya dihitung dari tanggal ini.')
     expires_at = fields.Date('Kedaluwarsa', tracking=True, help='Kosong = mengikuti batas umur pada profil harga.')
     note = fields.Text('Catatan')
