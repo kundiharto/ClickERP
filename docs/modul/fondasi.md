@@ -1,0 +1,125 @@
+# Analitik dan Fondasi
+
+Bagian yang dipakai bersama oleh seluruh aplikasi. Asisten AI dibahas di [Penyedia AI](../penyedia-ai.md) dan [AI-Native](../ai-native.md).
+
+[← Kembali ke README](../../README.md) · [Semua dokumen](../README.md)
+
+| Modul | Kegunaan |
+|---|---|
+| [Rekomendasi proaktif](#rekomendasi-proaktif) | Menyaring hal penting dan menyarankan langkah berikutnya. |
+| [Studio](#studio) | Membuat laporan dan otomasi tanpa menulis kode. |
+| [Panduan pengguna](#panduan-pengguna) | Petunjuk di layar: apa keadaan dokumen ini dan apa langkah berikutnya. |
+| [Isian cepat](#isian-cepat) | Mengurangi ketikan: tempel, seret, atau terapkan preset. |
+| [Peran dan integrasi](#peran-dan-integrasi) | Satu peran mengaktifkan seluruh hak yang dibutuhkan suatu jabatan. |
+| [Merek dan tema](#merek-dan-tema) | Identitas dan tampilan ClickERP (`clickerp_brand` dan `clickerp_theme`). |
+
+## Rekomendasi proaktif
+
+`clickerp_insights` — Menyaring hal penting dan menyarankan langkah berikutnya.
+
+**Letak:** Ikon rekomendasi di bilah atas
+
+**Cara memakai**
+
+1. Buka daftar rekomendasi.
+2. Buka rekaman terkait dan tindak lanjuti, atau abaikan.
+
+**Kemampuan**
+
+- Mengikuti hak akses tiap pengguna
+- Disegarkan terjadwal
+- Mencakup persetujuan tertunda, faktur jatuh tempo, stok lambat, dan lainnya
+
+## Studio
+
+`clickerp_studio` — Membuat laporan dan otomasi tanpa menulis kode.
+
+**Letak:** Studio ▸ Laporan · Studio ▸ Otomasi
+
+**Cara memakai**
+
+1. Klik **Laporan Baru** atau **Otomasi Baru**, atau minta lewat AI.
+2. Tinjau ringkasan dan jumlah data yang cocok.
+3. Simpan. Otomasi berjalan dengan hak pembuatnya dan dapat dijeda.
+
+**Kemampuan**
+
+- Tersedia lewat formulir, tanpa kunci AI
+- Tabel dan grafik
+- Otomasi berhenti dan memberi tahu bila galat
+
+**Batasan saat ini**
+
+- Kolom kustom masih membutuhkan AI.
+
+## Panduan pengguna
+
+`clickerp_guide` — Petunjuk di layar: apa keadaan dokumen ini dan apa langkah berikutnya.
+
+**Letak:** Pengaturan ▸ User & Perusahaan ▸ Panduan Pengguna
+
+**Cara memakai**
+
+1. Buka formulir apa pun; banner menampilkan langkah berikutnya dan menyorot tombolnya.
+2. Administrator dapat menambah atau mengubah panduan per dokumen dan status.
+
+**Kemampuan**
+
+- Banner per status dan hak pengguna
+- Bantuan pada layar kosong
+- [Standar penulisan panduan](../STANDAR_PANDUAN_PENGGUNA.md)
+
+## Isian cepat
+
+`clickerp_smartfill` — Mengurangi ketikan: tempel, seret, atau terapkan preset.
+
+**Letak:** Pengaturan ▸ ClickERP ▸ Isian Cepat · Pengaturan ▸ ClickERP ▸ Preset Isian
+
+**Cara memakai**
+
+1. Tempel teks atau seret berkas pada zona yang tersedia.
+2. Periksa isian yang ditandai berkeyakinan rendah.
+3. Simpan kombinasi yang sering dipakai sebagai preset.
+
+**Kemampuan**
+
+- Berjalan tanpa kunci AI
+- Preset tidak menimpa isian yang sudah ada
+- [Standar Zero-Friction](../STANDAR_ZERO_FRICTION.md)
+
+## Peran dan integrasi
+
+`clickerp_roles` — Satu peran mengaktifkan seluruh hak yang dibutuhkan suatu jabatan.
+
+**Letak:** Pengaturan ▸ ClickERP ▸ Pengguna & Peran
+
+**Cara memakai**
+
+1. Buka pengguna dan pilih perannya.
+2. Hak pada semua aplikasi terkait ikut aktif; mencabut peran mencabut semuanya.
+
+**Kemampuan**
+
+- Sepuluh peran siap pakai
+- Penghubung antarmodul
+- [Rincian izin](../IZIN_DAN_PERAN.md) dan [konvensi integrasi](../KONVENSI_INTEGRASI.md)
+
+## Merek dan tema
+
+`clickerp_brand` — Identitas dan tampilan ClickERP (`clickerp_brand` dan `clickerp_theme`).
+
+**Letak:** Menu profil ▸ Tema gelap
+
+**Cara memakai**
+
+1. Buka menu profil di kanan atas, lalu nyalakan atau matikan **Tema gelap**.
+
+**Kemampuan**
+
+- Warna, huruf, dan ikon yang seragam
+- Halaman masuk bertema
+- [Design system](../dashboard.md)
+
+**Batasan saat ini**
+
+- Sebagian layar Product Intelligence dan Spreadsheet belum disesuaikan untuk tema gelap.
