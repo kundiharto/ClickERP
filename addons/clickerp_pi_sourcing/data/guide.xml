@@ -81,7 +81,7 @@ Klik “Nyatakan Lulus”.</field>
         <field name="domain">[('state', '=', 'received')]</field>
         <field name="title">Kutipan baru — isi baris harga, lalu verifikasi</field>
         <field name="body">Harga baru menjadi harga beli yang sah setelah diverifikasi.</field>
-        <field name="steps">Isi baris produk, harga, dan lead time (atau “Ekstrak dengan AI” lalu periksa tiap baris).
+        <field name="steps">Pilih pemasok, tempel teks penawarannya di “Isian Cepat” lalu klik “Terapkan” (tanpa kunci AI), atau isi baris sendiri. Periksa sel berwarna kuning.
 Pastikan “Berlaku Sampai” sesuai dokumen pemasok.
 Klik “Verifikasi”.</field>
         <field name="highlight_buttons">action_verify</field>
@@ -96,7 +96,7 @@ Klik “Verifikasi”.</field>
         <field name="domain">[('state', 'in', ('verified', 'valid'))]</field>
         <field name="title">Kutipan berlaku — harga beli sudah tercatat di Odoo</field>
         <field name="body">Harga dipakai pembelian selama masa berlakunya. Isi kutipan terkunci.</field>
-        <field name="steps">Hitung biaya mendarat lewat “Analisis Biaya”.
+        <field name="steps">Hitung biaya mendarat: klik “Analisis Biaya” di baris harga (jumlah dan berkas kutipan ikut terbawa).
 Harga berubah? Klik “Buat Revisi”.</field>
         <field name="highlight_buttons">action_open_cost_analyses</field>
     </record>
@@ -229,7 +229,7 @@ Ajukan dan setujui, lalu perbarui versi penawaran.</field>
         <field name="level">info</field>
         <field name="title">Belum ada analisis biaya</field>
         <field name="body">Analisis biaya menghitung biaya mendarat dari baris kutipan pemasok.</field>
-        <field name="steps">Buka kutipan terverifikasi lalu klik “Analisis Biaya”, atau klik “Baru”.</field>
+        <field name="steps">Buka kutipan terverifikasi lalu klik “Analisis Biaya” pada baris harganya, atau klik “Baru”.</field>
     </record>
     <record id="guide_pi_discovery_new" model="clickerp.guide.rule">
         <field name="code">guide_pi_discovery_new</field>

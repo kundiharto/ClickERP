@@ -216,6 +216,9 @@ class DiscoveryRequest(models.Model):
                                          'company_id': company_id, 'task_id': payload.get('task_id') or False})
         Origin.create({'discovery_id': record.id, 'res_model': origin_model, 'res_id': origin_id, 'label': payload.get('name') or text[:80],
                        'task_id': payload.get('task_id') or False})
+        origin = self.env[origin_model].sudo().browse(origin_id).exists() if origin_model in self.env else None
+        if origin and hasattr(origin, '_pi_source_record'):   # lampiran permintaan ikut, tanpa dependensi ke modul asal
+            self.env['clickerp.smartfill.service'].sudo().copy_attachments(origin._pi_source_record(), record.sudo())
         record.message_post(body=self.env._('Permintaan baru dari %s: %s', origin_model or '-', payload.get('name') or ''))
 
     # ------------------------------------------------------------------ keterlambatan
@@ -344,6 +347,20 @@ class DiscoveryOption(models.Model):
         for rec in self:
             rec.product_tmpl_id.action_pi_request_verification()
         return True
+
+    def action_create_quotation(self):
+        """Kandidat → Kutipan Pemasok: produk dan uraian terbawa; Anda tinggal memilih pemasok dan harga (atau tempel teksnya)."""
+        self.ensure_one()
+        if not self.env.user.has_group(PURCHASING):
+            raise AccessError(self.env._('Hanya peran Purchasing yang dapat mencatat kutipan.'))
+        action = {'type': 'ir.actions.act_window', 'res_model': 'pi.supplier.quotation', 'view_mode': 'form', 'views': [(False, 'form')]}
+        if self.quotation_line_id:
+            return dict(action, res_id=self.quotation_line_id.quotation_id.id, context={})
+        discovery = self.discovery_id
+        return dict(action, name=self.env._('Kutipan untuk %s', self.product_tmpl_id.display_name), context={
+            'pi_discovery_option_id': self.id, 'default_notes': discovery.requirement_summary,
+            'default_line_ids': [(0, 0, {'product_tmpl_id': self.product_tmpl_id.id, 'min_qty': 1.0,
+                                         'description_supplier': discovery._first_line(discovery.requirement_summary)[:200]})]})
 
     def action_select(self):
         for rec in self:

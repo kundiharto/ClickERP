@@ -1,6 +1,8 @@
 """Penawaran Cepat: hanya dari baris yang layak; penawaran tetap melewati kait sale.order.line."""
 from datetime import timedelta
 
+from markupsafe import Markup
+
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 
@@ -43,9 +45,19 @@ class QuoteBuilder(models.AbstractModel):
         now = self.env.cr.now()
         pricelist = partner.with_company(company).property_product_pricelist
         order_currency = pricelist.currency_id or company.currency_id
-        order_lines, limits, rejected, clauses = [], [], [], []
+        order_lines, limits, rejected, clauses, uom_notes = [], [], [], [], []
         for item in items:
             product, qty = item['product'], item['qty']
+            asked = item['inquiry_line'].uom_id if item.get('inquiry_line') else self.env['uom.uom']
+            uom = product.uom_id
+            if asked and asked != uom:
+                if asked._has_common_reference(uom):
+                    uom = asked
+                else:
+                    uom_notes.append(self.env._('Satuan diminta "%(a)s" tidak bisa dikonversi ke satuan produk %(p)s (%(u)s). '
+                                                'Periksa jumlahnya.', a=asked.name, p=product.name, u=product.uom_id.name))
+            line_qty = qty
+            qty = uom._compute_quantity(line_qty, product.uom_id) if uom != product.uom_id else line_qty
             result = Service.check_offer_eligibility(product, context='quotation', qty=qty)[product.id]
             if result['status'] not in ALLOWED:
                 rejected.append(f"{product.name}: " + ' '.join(r['message'] for r in result['reasons']))
@@ -60,7 +72,10 @@ class QuoteBuilder(models.AbstractModel):
             if result['customer_quotation_max_valid_until']:
                 limits.append(result['customer_quotation_max_valid_until'])
             clauses += result['clauses']
-            order_lines.append((item, {'product_id': product.product_variant_id.id, 'product_uom_qty': qty, 'price_unit': price}))
+            if uom != product.uom_id:
+                price = product.uom_id._compute_price(price, uom)
+            order_lines.append((item, {'product_id': product.product_variant_id.id, 'product_uom_qty': line_qty,
+                                       'product_uom_id': uom.id, 'price_unit': price}))
         if rejected:
             raise UserError(self.env._('Penawaran tidak dibuat karena ada produk yang tidak layak:\n%s', '\n'.join(rejected)))
         values = {'partner_id': partner.id, 'company_id': company.id, 'opportunity_id': lead.id if lead else False,
@@ -68,13 +83,36 @@ class QuoteBuilder(models.AbstractModel):
         if limits:
             tz = pi_timezone(self.env, company)
             values['validity_date'] = utc_to_local(min(limits) - timedelta(seconds=1), tz).date()
+        inquiries = self.env['pi.inquiry']
+        for item, _values in order_lines:
+            if item.get('inquiry_line'):
+                inquiries |= item['inquiry_line'].inquiry_id
+        if inquiries:
+            values['origin'] = ', '.join(inquiries.mapped('name'))
         order = self.env['sale.order'].with_company(company).create(values)
+        self._carry_inquiry_info(order, inquiries, [i['inquiry_line'] for i, _v in order_lines if i.get('inquiry_line')], uom_notes)
         if clauses:
             order.message_post(body=self.env._('Syarat penawaran: %s', '; '.join(dict.fromkeys(clauses))))
         for (item, _v), line in zip(order_lines, order.order_line.sorted('id')):
             if item.get('inquiry_line'):
                 item['inquiry_line'].sudo().sale_line_id = line.id
         return order
+
+
+    @api.model
+    def _carry_inquiry_info(self, order, inquiries, lines, warnings):
+        """Catatan INTERNAL (bukan `note` yang tercetak ke pelanggan) dan lampiran inquiry ikut ke penawaran."""
+        rows = list(warnings)
+        for line in lines:
+            info = line._pi_context_lines()
+            if info:
+                rows.append(f'{line.name} — ' + '; '.join(info))
+        if rows:
+            order.message_post(subtype_xmlid='mail.mt_note', body=Markup('<p>%s</p><ul>%s</ul>') % (
+                self.env._('Dibawa dari inquiry (tidak tercetak di penawaran):'),
+                Markup('').join(Markup('<li>%s</li>') % row for row in rows)))
+        for inquiry in inquiries:
+            self.env['clickerp.smartfill.service'].copy_attachments(inquiry, order)
 
 
 class SaleOrder(models.Model):

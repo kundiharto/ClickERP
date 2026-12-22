@@ -92,8 +92,12 @@ Dihitung sekali per field: `required=True` di Python tanpa default, bukan hanya-
 |---|---|---|
 | `clickerp_pi_inquiry` | **Tempel WA/email/Excel/PDF teks** di Inquiry (pelanggan: kontak + baris; internal: baris), lookup pelanggan & satuan, sorotan baris ber-jumlah-tak-pasti, lampiran, teks asli di chatter; **Terapkan/Simpan Preset** | `clickerp_pi_inquiry/tests/test_smartfill.py` |
 | `clickerp_pi_sourcing` | **Duplikat & Ubah** Kutipan Pemasok (kutipan baru, masa berlaku digeser, harga ditandai harus disesuaikan); **Preset per pemasok**; syarat dibawa dari kutipan terakhir pemasok (`onchange`, keyakinan sedang) | `TestQuotationSmartFill` |
+| `clickerp_pi_sourcing` | **Tempel penawaran pemasok** (profil `pi.quotation`, aturan tanpa AI, keyakinan per nilai; baris idempoten); Kandidat Discovery → **Buat Kutipan**; baris kutipan → **Analisis Biaya**; wizard Versi Penawaran terisi masa berlaku/garansi/mata uang (harga jual tetap diisi sendiri) | `test_quotation_parse.py`, `test_carry_over.py` |
+| `clickerp_pi_inquiry` (carry-over) | Lead → Inquiry (kontak, tenggat, prioritas, PIC, catatan, kanal, lampiran); Inquiry → penawaran (satuan; target harga/anggaran/catatan sebagai catatan **internal**; lampiran) dan → Discovery | `test_carry_over.py` |
 | `clickerp_pi_dossier` | **Tempel tabel spesifikasi** di produk (atribut dicocokkan master; yang belum ada dilewati) | `TestDossierSmartFill` |
 | `clickerp_smartfill` | Preset, parser, mixin, audit | `clickerp_smartfill/tests` |
+
+Lampiran disalin lewat `clickerp.smartfill.service.copy_attachments(sumber, tujuan)` (idempoten). Berkas/harga pemasok **tidak** disalin ke Versi Penawaran karena terlihat oleh Sales.
 
 ## 6. Uji manual (teks panduan yang seharusnya muncul)
 - Inquiry baru ▸ kotak **"Isian Cepat — Tempel pesan WhatsApp/email…"** di atas form. Tempel pesan → tabel pratinjau; baris tanpa jumlah **kuning "Perlu dicek"**; "Terapkan" → baris masuk, daftar menyorot sel kuning; kolom yang sudah Anda isi muncul **"Sudah terisi … tidak diubah kecuali Anda centang Timpa"**.

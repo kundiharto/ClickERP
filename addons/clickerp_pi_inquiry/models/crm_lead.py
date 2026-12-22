@@ -1,4 +1,5 @@
 from odoo import api, fields, models
+from odoo.tools import html2plaintext
 
 
 class CrmLead(models.Model):
@@ -13,21 +14,36 @@ class CrmLead(models.Model):
         for lead in self:
             lead.pi_inquiry_count = len(lead.pi_inquiry_ids) if allowed else 0
 
+    def _pi_inquiry_defaults(self):
+        """Satu-satunya pemetaan Lead → Inquiry (tombol, onchange, dan create memakai ini). Hanya nilai yang memang ada."""
+        self.ensure_one()
+        partner = self.partner_id.commercial_partner_id
+        channel = self.env['pi.inquiry.channel']
+        for label in (self.medium_id.name, self.source_id.name):
+            if label and not channel:
+                channel = channel.search([('name', '=ilike', label)], limit=1)
+        values = {
+            'partner_id': partner.id, 'customer_name': False if partner else self.partner_name or self.contact_name,
+            'email_from': self.email_from, 'phone': self.phone, 'deadline': self.date_deadline,
+            'priority': str(min(int(self.priority or 0), 2)), 'owner_id': self.user_id.id,
+            'note': html2plaintext(self.description).strip() if self.description else False, 'channel_id': channel.id}
+        return {k: v for k, v in values.items() if v and v != '0'}
+
     def action_pi_new_inquiry(self):
         self.ensure_one()
         return {'type': 'ir.actions.act_window', 'name': self.env._('Inquiry Baru'), 'res_model': 'pi.inquiry', 'view_mode': 'form',
                 'views': [(False, 'form')],
-                'context': {'default_lead_id': self.id, 'default_origin': 'customer',
-                            'default_partner_id': self.partner_id.commercial_partner_id.id,
-                            'default_email_from': self.email_from, 'default_phone': self.phone,
-                            'default_customer_name': False if self.partner_id else self.partner_name or self.contact_name}}
+                'context': self._pi_inquiry_context()}
+
+    def _pi_inquiry_context(self):
+        context = {f'default_{k}': v for k, v in self._pi_inquiry_defaults().items()}
+        return dict(context, default_lead_id=self.id, default_origin='customer')
 
     def action_pi_open_inquiries(self):
         self.ensure_one()
         return {'type': 'ir.actions.act_window', 'name': self.env._('Inquiry'), 'res_model': 'pi.inquiry', 'view_mode': 'list,form',
                 'domain': [('lead_id', '=', self.id)],
-                'context': {'default_lead_id': self.id, 'default_origin': 'customer',
-                            'default_partner_id': self.partner_id.commercial_partner_id.id}}
+                'context': self._pi_inquiry_context()}
 
     def action_pi_quick_quote(self):
         self.ensure_one()
