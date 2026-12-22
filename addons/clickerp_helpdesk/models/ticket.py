@@ -225,13 +225,23 @@ class HelpdeskTicket(models.Model):
         if picked:
             vals['tag_ids'] = [(4, i) for i in picked]
         ttype = by_type.get(str(spec.get('type') or '').lower())
-        if ttype:
+        kept = []      # pilihan agen tidak ditimpa; hasil AI yang berbeda hanya disarankan
+        if ttype and not self.ticket_type_id:
             vals['ticket_type_id'] = ttype.id
-        if str(spec.get('priority')) in dict(PRIORITIES):
-            vals['priority'] = str(spec['priority'])
+        elif ttype and ttype != self.ticket_type_id:
+            kept.append(self.env._('tipe "%s"', ttype.name))
+        priority = str(spec.get('priority'))
+        if priority in dict(PRIORITIES):
+            if self.priority in (False, '0'):
+                vals['priority'] = priority
+            elif priority != self.priority:
+                kept.append(self.env._('prioritas "%s"', dict(PRIORITIES)[priority]))
         if vals:
             self.write(vals)
-        self.message_post(body=self.env._('Klasifikasi AI diterapkan. %s', html_escape(str(spec.get('reason') or ''))[:500]))
+        body = self.env._('Klasifikasi AI diterapkan. %s', html_escape(str(spec.get('reason') or ''))[:500])
+        if kept:
+            body += ' ' + self.env._('Saran yang tidak diterapkan (sudah Anda isi): %s.', html_escape(', '.join(kept)))
+        self.message_post(body=body)
         return vals
 
     def action_ai_draft_reply(self):

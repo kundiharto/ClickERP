@@ -2,8 +2,9 @@ import logging
 
 from markupsafe import Markup, escape
 
-from odoo import api, fields, models
+from odoo import api, fields, models, tools
 from odoo.exceptions import UserError, ValidationError
+from odoo.tools import email_normalize
 
 from ..services import normalizer as nz
 
@@ -158,6 +159,46 @@ class ResPartner(models.Model):
             body += Markup('<p>%s</p>') % escape(self.duplicate_override_note)
         body += Markup('<ul>%s</ul>') % rows
         self.sudo().message_post(body=body, subtype_xmlid='mail.mt_note')
+
+    # ---------------------------------------------------- gerbang jalur cepat
+    @api.model
+    def _dedupe_blockers(self, payload, exclude_ids=()):
+        """Kandidat yang membuat jalur cepat harus berhenti: sinyal kuat/serupa, telepon/email/alias sama, atau nama persis sama."""
+        svc = self.env['partner.dedupe.service']
+        name = svc.normalize_payload(payload)['name_normalized']
+        return [c for c in svc.find_candidates(payload, company_id=payload.get('company_id') or None)
+                if c['partner_id'] not in exclude_ids
+                and (c['match_level'] in ('exact', 'high', 'warn') or set(c['matched_reasons']) & {'phone', 'email', 'alias'}
+                     or (name and self.sudo().browse(c['partner_id']).name_normalized == name))]
+
+    @api.model
+    def name_create(self, name):
+        """Quick-create many2one. Bila mirip kontak yang ada, tolak: klien web lalu membuka form lengkap (ada Radar)."""
+        ctx = self.env.context
+        if not (self.env.su or ctx.get('dedupe_no_gate') or ctx.get('skip_dedupe_check') or ctx.get('import_file')):
+            parsed, email = tools.parse_contact_from_email(name)
+            blockers = self._dedupe_blockers({'name': parsed or email, 'email': email, 'is_company': bool(ctx.get('default_is_company'))})
+            if blockers:
+                raise ValidationError(self.env._('Kontak mirip sudah ada (%s). Pilih kontak itu, atau lanjutkan di form lengkap.',
+                                                 ', '.join(c['name'] for c in blockers[:3])))
+        return super().name_create(name)
+
+    @api.model
+    def find_or_create(self, email, assert_valid_email=False):
+        # jalur sistem (surel masuk/pengikut): pencocokan email sudah dilakukan inti, jangan digagalkan gerbang
+        partner = super(ResPartner, self.with_context(dedupe_no_gate=True)).find_or_create(email, assert_valid_email=assert_valid_email)
+        return partner.with_env(self.env)
+
+    @api.model
+    def _clickerp_find_or_create(self, email, name=None, **vals):
+        """Form publik: hanya email yang menautkan otomatis. Telepon/nama sama → kontak baru + antrean tinjauan duplikat."""
+        normalized = email_normalize(email or '')
+        if normalized and self.sudo().search_count([('email_normalized', '=', normalized)], limit=1):
+            return super()._clickerp_find_or_create(email, name, **vals)
+        partner = super()._clickerp_find_or_create(email, name, **vals)
+        if partner:
+            self.env['partner.duplicate.candidate'].sudo()._scan_partner(partner.sudo(), self.env['partner.dedupe.service'].sudo())
+        return partner
 
     # --------------------------------------------------------------- unlink guard
     def _dedupe_transaction_counts(self):

@@ -117,7 +117,15 @@ class SaleOrder(models.Model):
         for order in self.filtered('plan_id'):
             prices = {p.product_id.id: p.price for p in order.plan_id.price_ids}
             for line in order.order_line.filtered(lambda l: l.product_id.id in prices):
-                line.price_unit = prices[line.product_id.id]
+                if order._is_price_untouched(line):
+                    line.price_unit = prices[line.product_id.id]
+
+    def _is_price_untouched(self, line):
+        """Harga boleh diganti harga plan hanya bila masih harga otomatis (daftar harga/produk/plan), bukan ketikan pengguna."""
+        self.ensure_one()
+        automatic = [0.0, line.product_id.lst_price, line._get_display_price()]
+        automatic += self.env['clickerp.subscription.plan.price'].sudo().search([('product_id', '=', line.product_id.id)]).mapped('price')
+        return any(self.currency_id.compare_amounts(line.price_unit, p) == 0 for p in automatic)
 
     @api.model_create_multi
     def create(self, vals_list):

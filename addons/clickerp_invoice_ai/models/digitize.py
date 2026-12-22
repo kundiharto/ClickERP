@@ -58,6 +58,7 @@ class AccountMove(models.Model):
 
     clickerp_digitized = fields.Boolean('Didigitalkan AI', copy=False, readonly=True)
     clickerp_digitize_pending = fields.Boolean(copy=False)
+    clickerp_needs_review = fields.Boolean('Hasil baca perlu ditinjau', copy=False, readonly=True)
     clickerp_snapshot = fields.Text(copy=False)
 
     # ------------------------------------------------------------------ ekstraksi
@@ -80,17 +81,21 @@ class AccountMove(models.Model):
         raise UserError('AI tidak mengembalikan data tagihan. Coba lagi atau isi manual.')
 
     def _clickerp_find_partner(self, data):
+        """(vendor pasti, nama kandidat mirip). Hanya NPWP sama atau nama persis (tunggal) yang dianggap pasti."""
         Partner = self.env['res.partner']
-        vat = (data.get('vendor_tax_id') or '').strip()
+        vat = ''.join(ch for ch in (data.get('vendor_tax_id') or '') if ch.isalnum())
         if vat:
-            digits = ''.join(ch for ch in vat if ch.isalnum())
             for p in Partner.search([('vat', '!=', False)]):
-                if ''.join(ch for ch in p.vat if ch.isalnum()) == digits:
-                    return p
+                if ''.join(ch for ch in p.vat if ch.isalnum()) == vat:
+                    return p, []
         name = (data.get('vendor_name') or '').strip()
-        if name:
-            return Partner.search([('name', '=ilike', name)], limit=1) or Partner.search([('name', 'ilike', name)], limit=1)
-        return Partner
+        if not name:
+            return Partner, []
+        escaped = name.replace('\\', '\\\\').replace('%', '\\%').replace('_', '\\_')
+        exact = Partner.search([('name', '=ilike', escaped)], limit=2)
+        if len(exact) == 1:
+            return exact, []
+        return Partner, (exact or Partner.search([('name', 'ilike', name)], limit=3)).mapped('display_name')
 
     @staticmethod
     def _clickerp_date(value):
@@ -100,25 +105,37 @@ class AccountMove(models.Model):
             return False
 
     def _clickerp_apply(self, data):
+        """Isi HANYA yang masih kosong. Perbedaan dengan isian pengguna dicatat sebagai saran, tidak ditimpa."""
         self.ensure_one()
         notes = []
         vals = {}
-        partner = self._clickerp_find_partner(data)
+        has_lines = bool(self.invoice_line_ids.filtered(lambda x: x.display_type == 'product'))
+
+        def offer(field, value, label, shown, empty):
+            if empty:
+                vals[field] = value
+            elif (self[field].id if field.endswith('_id') else self[field]) != value:
+                notes.append(f'{label} di dokumen: {shown}. Isian Anda tidak diubah.')
+
+        partner, similar = self._clickerp_find_partner(data)
         if partner:
-            vals['partner_id'] = partner.id
-        elif data.get('vendor_name'):
-            notes.append(f'Vendor “{data["vendor_name"]}” tidak ditemukan; pilih atau buat mitra secara manual.')
+            offer('partner_id', partner.id, 'Vendor', partner.display_name, not self.partner_id)
+        elif data.get('vendor_name') and not self.partner_id:
+            hint = f' Yang mirip: {", ".join(similar)}.' if similar else ''
+            notes.append(f'Vendor “{data["vendor_name"]}” tidak ditemukan; pilih atau buat mitra secara manual.{hint}')
         if data.get('invoice_number'):
-            vals['ref'] = data['invoice_number']
+            offer('ref', data['invoice_number'], 'Nomor tagihan', data['invoice_number'], not self.ref)
         d = self._clickerp_date(data.get('invoice_date'))
         if d:
-            vals['invoice_date'] = d
+            offer('invoice_date', d, 'Tanggal tagihan', d, not self.invoice_date)
         due = self._clickerp_date(data.get('due_date'))
-        if due:
-            vals['invoice_date_due'] = due
+        if due:  # jatuh tempo selalu punya nilai bawaan; anggap kosong bila masih bawaan
+            default_due = not self.invoice_payment_term_id and (
+                not self.invoice_date_due or self.invoice_date_due in (self.invoice_date, fields.Date.context_today(self)))
+            offer('invoice_date_due', due, 'Jatuh tempo', due, default_due)
         cur = self.env['res.currency'].search([('name', '=', (data.get('currency') or '').upper())], limit=1)
         if cur:
-            vals['currency_id'] = cur.id
+            offer('currency_id', cur.id, 'Mata uang', cur.name, not has_lines)
         elif data.get('currency'):
             notes.append(f'Mata uang “{data["currency"]}” tidak aktif; dipakai mata uang bawaan.')
         lines = []
@@ -133,13 +150,16 @@ class AccountMove(models.Model):
                 else:
                     notes.append(f'Pajak {pct}% tidak ditemukan untuk “{lv["name"]}”.')
             lines.append((0, 0, lv))
-        if lines:
-            vals['invoice_line_ids'] = [(5, 0, 0)] + lines
+        if lines and not has_lines:
+            vals['invoice_line_ids'] = lines
+        elif lines:
+            notes.append('Tagihan sudah punya baris; baris dari dokumen tidak dimasukkan.')
         self.write(vals)
         total = data.get('total')
         if total and abs(self.amount_total - float(total)) > max(1.0, abs(float(total)) * 0.005):
             notes.append(f'Total hasil baca ({self.amount_total:,.2f}) berbeda dari total di dokumen ({float(total):,.2f}); periksa baris dan pajak.')
         self.clickerp_digitized = True
+        self.clickerp_needs_review = bool(notes)
         self.clickerp_snapshot = json.dumps(self._clickerp_state(), sort_keys=True)
         body = 'Dokumen dibaca AI. Mohon periksa sebelum memposting.' + ''.join(f'<br/>⚠ {n}' for n in notes)
         self.message_post(body=body)
@@ -190,7 +210,7 @@ class AccountMove(models.Model):
                         continue
                     m.action_clickerp_digitize()
                     partner = m.partner_id.commercial_partner_id
-                    if partner and partner.clickerp_autopost == 'always' and m.partner_id and m.invoice_line_ids and m.invoice_date:
+                    if partner and partner.clickerp_autopost == 'always' and not m.clickerp_needs_review and m.invoice_line_ids and m.invoice_date:
                         m.action_post()
             except Exception as exc:  # noqa: BLE001
                 _logger.warning('Digitalisasi gagal untuk %s: %s', m.id, type(exc).__name__)

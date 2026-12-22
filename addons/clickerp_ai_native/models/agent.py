@@ -29,7 +29,7 @@ def execute_step(env, step):
         raise UserError(env._('Model tidak diizinkan.'))
     Model = env[model]
     if kind == 'create':
-        rec = Model.create(step.get('values') or {})
+        rec = Model.with_context(partner_dedupe_enforce=True).create(step.get('values') or {})
         return env._('Dibuat: %s', rec.display_name)
     ids = step.get('res_ids') or []
     recs = Model.browse(ids).exists()

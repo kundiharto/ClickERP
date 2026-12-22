@@ -44,6 +44,9 @@
             <xpath expr="//sheet" position="before">
                 <widget name="partner_dedupe_radar" options="{'source': 'lead'}"/>
             </xpath>
+            <xpath expr="(//field[@name='partner_id'])[1]" position="after">
+                <field name="dedupe_confirm_new" invisible="partner_id"/>
+            </xpath>
         </field>
     </record>
 </odoo>

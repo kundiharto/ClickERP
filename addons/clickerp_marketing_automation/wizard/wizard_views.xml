@@ -46,7 +46,11 @@
                     <field name="template" widget="radio"/>
                     <field name="description"/>
                 </group>
-                <p class="text-warning">Aktivitas yang sudah ada di kampanye ini akan diganti.</p>
+                <field name="has_activities" invisible="1"/>
+                <group invisible="not has_activities">
+                    <field name="replace_existing"/>
+                </group>
+                <p class="text-warning" invisible="not has_activities">Kampanye ini sudah berisi aktivitas. Menggantinya akan menghapus aktivitas tersebut.</p>
                 <footer>
                     <button name="action_apply" type="object" string="Gunakan Templat Ini" class="btn-primary"/>
                     <button string="Batal" special="cancel"/>
@@ -63,7 +67,11 @@
                     <field name="campaign_id" invisible="1"/>
                     <field name="prompt" placeholder="mis. Kirim email sambutan ke kontak baru, tunggu 3 hari, lalu kirim email kedua hanya jika belum membuka yang pertama."/>
                 </group>
-                <p class="text-warning">Aktivitas yang sudah ada di kampanye ini akan diganti. Periksa rancangan sebelum memulai kampanye.</p>
+                <field name="has_activities" invisible="1"/>
+                <group invisible="not has_activities">
+                    <field name="replace_existing"/>
+                </group>
+                <p class="text-warning" invisible="not has_activities">Kampanye ini sudah berisi aktivitas. Menggantinya akan menghapus aktivitas tersebut.</p>
                 <footer>
                     <button name="action_generate" type="object" string="Buat Kampanye" class="btn-primary"/>
                     <button string="Batal" special="cancel"/>

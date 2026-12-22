@@ -1,8 +1,24 @@
-from odoo import models
+from odoo import fields, models
+from odoo.exceptions import ValidationError
 
 
 class CrmLead(models.Model):
     _inherit = 'crm.lead'
+
+    dedupe_confirm_new = fields.Boolean('Tetap buat kontak baru (sudah dicek)', copy=False)
+
+    def _create_customer(self):
+        """Konversi lead: jangan membuat kontak kembar. Proses sistem (superuser) tidak diganggu."""
+        name = self.contact_name or self.partner_name
+        creates = self.contact_name or not self.partner_id
+        if name and creates and not (self.env.su or self.dedupe_confirm_new or self.env.context.get('skip_dedupe_check')):
+            payload = dict(self._dedupe_payload(), name=name, is_company=not self.contact_name)
+            blockers = self.env['res.partner']._dedupe_blockers(payload, exclude_ids=self.partner_id.ids)
+            if blockers:
+                raise ValidationError(self.env._(
+                    'Kontak mirip sudah ada (%s). Pilih kontak itu sebagai Pelanggan, atau centang "Tetap buat kontak baru" di lead.',
+                    ', '.join(c['name'] for c in blockers[:3])))
+        return super()._create_customer()
 
     def _dedupe_payload(self):
         """Peta lead → payload layanan dedupe (dipakai Radar di form lead & konversi)."""
