@@ -66,9 +66,10 @@ class Appraisal(models.Model):
         Template = self.env['hr.appraisal.template']
         for a in self:
             if a.state == 'draft' and not a.template_id:
+                # yang paling khusus menang: departemen, lalu perusahaan, lalu urutan
                 a.template_id = Template.search([
                     '|', ('department_id', '=', False), ('department_id', '=', a.department_id.id),
-                    '|', ('company_id', '=', False), ('company_id', '=', a.company_id.id)], limit=1)
+                    '|', ('company_id', '=', False), ('company_id', '=', a.company_id.id)]).sorted(lambda t: (not t.department_id, not t.company_id))[:1]
 
     @api.depends('feedback_ids.state')
     def _compute_feedback_counts(self):

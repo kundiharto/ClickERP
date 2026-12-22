@@ -1,4 +1,5 @@
 import ast
+from datetime import timedelta
 
 from odoo import Command, api, fields, models
 from odoo.exceptions import UserError, ValidationError
@@ -13,8 +14,8 @@ class ClickerpClosing(models.Model):
     name = fields.Char('Nama', compute='_compute_name', store=True)
     company_id = fields.Many2one('res.company', 'Perusahaan', required=True, default=lambda s: s.env.company)
     currency_id = fields.Many2one(related='company_id.currency_id')
-    date_from = fields.Date('Awal Tahun Buku', required=True)
-    date_to = fields.Date('Akhir Tahun Buku', required=True)
+    date_from = fields.Date('Awal Tahun Buku', required=True, default=lambda s: s._last_fiscal_year()['date_from'])
+    date_to = fields.Date('Akhir Tahun Buku', required=True, default=lambda s: s._last_fiscal_year()['date_to'])
     state = fields.Selection([('draft', 'Draf'), ('reviewed', 'Ditinjau'), ('validated', 'Divalidasi'), ('submitted', 'Diajukan')], 'Status',
                              default='draft', required=True, tracking=True, copy=False)
     check_ids = fields.One2many('clickerp.closing.check', 'closing_id', 'Pemeriksaan', readonly=True)
@@ -24,6 +25,12 @@ class ClickerpClosing(models.Model):
     payable_total = fields.Monetary('Total Hutang', compute='_compute_totals', currency_field='currency_id')
     profit = fields.Monetary('Laba/Rugi Tahun Berjalan', compute='_compute_totals', currency_field='currency_id')
     has_errors = fields.Boolean(compute='_compute_has_errors')
+
+    @api.model
+    def _last_fiscal_year(self):
+        """Tahun buku terakhir yang sudah berakhir: itulah yang ditutup."""
+        company = self.env.company
+        return company.compute_fiscalyear_dates(company.compute_fiscalyear_dates(fields.Date.context_today(self))['date_from'] - timedelta(days=1))
 
     @api.depends('date_to')
     def _compute_name(self):

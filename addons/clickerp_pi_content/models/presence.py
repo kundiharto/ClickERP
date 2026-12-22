@@ -44,7 +44,7 @@ class PresenceMap(models.AbstractModel):
                 if product_domain is not None and product.id not in product_domain:
                     continue
                 date = p.published_at or p.planned_date
-                add((product.id, p.website_id.id), PUB_CELL[p.state], str(date or '')[:10])
+                add((product.id, p.website_id.id), PUB_CELL[p.state], self.env['pi.product.360']._day(date, product))
         return data
 
     @api.model
@@ -93,7 +93,7 @@ class PresenceMap(models.AbstractModel):
         return {
             'product': product.name, 'website': website.name,
             'mapping': {'id': mapping.id, 'url': mapping.url or '', 'http_status': mapping.http_status or '',
-                        'checked': str(mapping.last_checked_at or '')[:16], 'error': mapping.last_error or ''} if mapping else None,
+                        'checked': self.env['pi.product.360']._fmt_dt(mapping.last_checked_at, product), 'error': mapping.last_error or ''} if mapping else None,
             'publications': [{'id': p.id, 'title': p.content_id.title, 'url': p.url or '', 'state': labels.get(p.state, ''),
-                              'version': p.content_version_id.version_no, 'date': str(p.published_at or p.planned_date or '')[:10],
+                              'version': p.content_version_id.version_no, 'date': self.env['pi.product.360']._day(p.published_at or p.planned_date, product),
                               'http_status': p.http_status or '', 'reason': p.block_reason or p.last_error or ''} for p in pubs]}

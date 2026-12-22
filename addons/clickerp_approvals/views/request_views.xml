@@ -41,25 +41,25 @@
                         <group name="main">
                             <field name="category_id" readonly="state != 'new'" options="{'no_create': True}"/>
                             <field name="request_owner_id" readonly="state != 'new'"/>
-                            <field name="partner_id" invisible="has_partner == 'no'" required="has_partner == 'required'"
+                            <field name="partner_id" invisible="has_partner == 'no'"
                                    readonly="state != 'new'"/>
-                            <field name="date" invisible="has_date == 'no'" required="has_date == 'required'"
+                            <field name="date" invisible="has_date == 'no'"
                                    readonly="state != 'new'"/>
                             <label for="date_start" string="Periode" invisible="has_period == 'no'"/>
                             <div class="o_row" invisible="has_period == 'no'">
-                                <field name="date_start" required="has_period == 'required'" readonly="state != 'new'"/>
+                                <field name="date_start" readonly="state != 'new'"/>
                                 <span>→</span>
-                                <field name="date_end" required="has_period == 'required'" readonly="state != 'new'"/>
+                                <field name="date_end" readonly="state != 'new'"/>
                             </div>
                         </group>
                         <group name="extra">
-                            <field name="quantity" invisible="has_quantity == 'no'" required="has_quantity == 'required'"
+                            <field name="quantity" invisible="has_quantity == 'no'"
                                    readonly="state != 'new'"/>
-                            <field name="amount" invisible="has_amount == 'no'" required="has_amount == 'required'"
+                            <field name="amount" invisible="has_amount == 'no'"
                                    readonly="state != 'new'"/>
-                            <field name="reference" invisible="has_reference == 'no'" required="has_reference == 'required'"
+                            <field name="reference" invisible="has_reference == 'no'"
                                    readonly="state != 'new'"/>
-                            <field name="location" invisible="has_location == 'no'" required="has_location == 'required'"
+                            <field name="location" invisible="has_location == 'no'"
                                    readonly="state != 'new'"/>
                             <field name="company_id" groups="base.group_multi_company" readonly="state != 'new'"/>
                             <field name="rfq_id" invisible="not rfq_id"/>

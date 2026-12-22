@@ -68,12 +68,56 @@
         return values;
     }
 
+    // --- tanda tangan tersimpan: hanya di peramban ini, hanya bila penandatangan mencentangnya
+    var KEY = "clickerp_sign_saved";
+    function saved() {
+        try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; }
+    }
+    function store(data) {
+        try {
+            if (Object.keys(data).length) { localStorage.setItem(KEY, JSON.stringify(data)); } else { localStorage.removeItem(KEY); }
+        } catch { /* penyimpanan peramban dimatikan: fitur ini dilewati */ }
+    }
+    function useSaved(canvas, image) {
+        var img = new Image();
+        img.onload = function () {
+            var ctx = canvas.getContext("2d");
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            drawn[canvas.dataset.item] = true;
+        };
+        img.src = image;
+    }
+    var remember = document.getElementById("remember");
+    document.querySelectorAll("canvas[data-item]").forEach(function (canvas) {
+        var image = saved()[canvas.dataset.type];
+        if (typeof image !== "string" || image.indexOf("data:image/png;base64,") !== 0) { return; }
+        var use = document.createElement("button"), drop = document.createElement("button");
+        use.type = drop.type = "button"; use.className = drop.className = "secondary";
+        use.textContent = "Pakai yang tersimpan"; drop.textContent = "Lupakan yang tersimpan";
+        use.addEventListener("click", function () { useSaved(canvas, image); });
+        drop.addEventListener("click", function () {
+            store({}); document.querySelectorAll("[data-saved]").forEach(function (b) { b.remove(); });
+        });
+        use.dataset.saved = drop.dataset.saved = "1";
+        canvas.after(use, drop);
+    });
+    function rememberSignatures(values) {
+        if (!remember || !remember.checked) { return; }
+        var data = saved();
+        document.querySelectorAll("canvas[data-item]").forEach(function (c) {
+            if (values[c.dataset.item]) { data[c.dataset.type] = values[c.dataset.item]; }
+        });
+        store(data);
+    }
+
     var submit = document.getElementById("submit");
     if (submit) {
         submit.addEventListener("click", function () {
             submit.disabled = true;
-            rpc("/submit", { values: collect() }).then(function (res) {
-                if (res.ok) { document.getElementById("form").innerHTML = '<div class="msg ok">Terima kasih, tanda tangan Anda tersimpan. Salinan dokumen akan dikirim lewat email setelah semua pihak selesai.</div>'; }
+            var values = collect();
+            rpc("/submit", { values: values }).then(function (res) {
+                if (res.ok) { rememberSignatures(values); document.getElementById("form").innerHTML = '<div class="msg ok">Terima kasih, tanda tangan Anda tersimpan. Salinan dokumen akan dikirim lewat email setelah semua pihak selesai.</div>'; }
                 else { show(res.error, false); submit.disabled = false; }
             }).catch(function (e) { show(e.message, false); submit.disabled = false; });
         });

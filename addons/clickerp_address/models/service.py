@@ -8,6 +8,8 @@ from collections import Counter
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 
+from odoo.addons.clickerp_smartfill.models.parsers import hasil
+
 from ..lib.parser import parse_indonesian_address
 from ..lib.text import normalize
 
@@ -464,7 +466,21 @@ class AddressService(models.AbstractModel):
         v = self.validate(values)
         for e in v['errors']:
             warnings.append(e['message'])
-        return {'values': values, 'labels': labels, 'resolved': resolved, 'unmatched': unmatched, 'confidence': confidence,
+        level_of = {'state_id': 'state', 'city_id': 'city', 'district_id': 'district', 'subdistrict_id': 'subdistrict'}
+        fields_out = {}
+        for key, value in values.items():
+            if key == 'raw_input':
+                continue
+            hit = resolved.get(level_of.get(key))
+            if key == 'country_id':
+                got = hasil(value, 'rule' if f.get('country_code') else 'lookup', 'high' if f.get('country_code') else 'medium')
+            elif key in level_of:        # tanpa `hit` = diturunkan dari tingkat lain atau kode pos
+                got = hasil(value, 'lookup', 'high' if hit and (hit['score'] or 0) >= 0.9 else 'medium')
+            else:
+                text_level = {'city': 'city', 'state_text': 'state', 'district_text': 'district', 'subdistrict_text': 'subdistrict'}.get(key)
+                got = hasil(value, 'rule', 'low' if text_level in unmatched else 'medium' if parsed['confidence'] < 0.75 else 'high')
+            fields_out[key] = got
+        return {'values': values, 'fields': fields_out, 'labels': labels, 'resolved': resolved, 'unmatched': unmatched, 'confidence': confidence,
                 'level': 'high' if confidence >= 0.75 else ('medium' if confidence >= 0.5 else 'low'),
                 'matched_by': parsed['matched_by'], 'warnings': warnings, 'text_fields': f,
                 'formatted': self.format_address(values), 'validation': v}

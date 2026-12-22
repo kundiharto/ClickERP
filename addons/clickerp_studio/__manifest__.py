@@ -1,6 +1,6 @@
 {
     'name': 'ClickERP — Workflow Studio',
-    'summary': 'Minta AI membuat laporan dan otomasi terjadwal; semua berjalan dengan hak pengguna dan disetujui manusia',
+    'summary': 'Laporan dan otomasi terjadwal, lewat formulir atau diminta ke AI; semua berjalan dengan hak pengguna dan disetujui manusia',
     'version': '20.0.0.1.0',
     'category': 'Productivity',
     'author': 'ClickERP',
@@ -9,6 +9,7 @@
     'data': [
         'security/ir.access.csv',
         'data/cron.xml',
+        'wizard/wizard_views.xml',
         'views/studio_views.xml',
         'data/guide.xml',
     ],

@@ -28,6 +28,88 @@ Mode gelap (ClickERP di cabang ini belum memilikinya), tampilan peran Finance da
 - **SPE-06** Impor massal harga pesaing dan sinkron otomatis ke Decision Engine belum ada.
 - **SPE-07** `_compute_orders` di `clickerp_pi_inquiry` menolak pengguna tanpa hak baca Sales Order (kode lama, tidak diubah; paket peran yang ada tidak terkena).
 
+# PR_TERAKHIR — Halaman masuk mengikuti design system (`clickerp_theme`)
+
+Digabung ke `master` dan dipasang di database `clickerp` pada 23 Desember 2026; belum di-push.
+
+- Halaman masuk, daftar, dan atur ulang kata sandi memakai warna, huruf, dan logo ClickERP, terang dan gelap (mengikuti pilihan tema terakhir di peramban itu).
+- Gaya terkurung di `.ck-login`; portal pelanggan (`/my`) tidak berubah dan masih memakai warna bawaan Odoo.
+- Nilai token gelap pindah ke `tokens_dark_values.scss` agar dipakai bersama bundel gelap dan halaman masuk.
+- Tes: tema dan UI smoke, 11 tes lulus. Dicoba di peramban pada salinan data: masuk, sandi salah, pilih pengguna, daftar, atur ulang sandi. **Belum dilihat:** verifikasi dua langkah dan konfirmasi kata sandi (memakai kerangka yang sama).
+
+---
+
+# PR_TERAKHIR — Zero-Friction Sprint 2 (cabang `claude/zf-sprint2`)
+
+Digabung ke `master` dan dipasang di database `clickerp` pada 23 Desember 2026 (cadangan: `~/ClickERP-backups/20261223-050847-sebelum-zf-sprint2`); belum di-push.
+
+## Yang selesai
+- **Fondasi:** satu sumber normalisasi telepon, NPWP, NIK, dan NITKU. Vendor dengan NPWP 15 digit kini cocok dengan tulisan 16 digitnya pada tagihan.
+- **Jalan tanpa kunci AI:** laporan dan otomasi Studio, spreadsheet, dan kampanye.
+- **Tidak ketik ulang / tidak tertimpa:** alamat tempelan dipilih per bagian dan bisa diurungkan, barcode tak dikenal ditautkan ke produk, langkah kerja disalin, tanda tangan diingat, preset pinjaman dan titik mutu.
+
+## Perubahan perilaku yang perlu diketahui
+- Formulir Unggah secara bawaan memindahkan berkas ke folder yang namanya disebut di nama berkas ("Rapikan otomatis" bisa dimatikan).
+- Otomasi yang dibuat lewat formulir langsung aktif dengan hak pembuatnya; ringkasan dan jumlah data yang cocok tampil lebih dulu.
+- `clickerp_smartfill` kini menjadi dependensi delapan modul lain.
+
+## Belum
+- Sebagian: ZF-003, 004, 032, 033, 042, 043 (rincian di bawah tiap temuan). Belum: ZF-044.
+- Pengguna pemasaran tanpa hak penjualan tidak bisa membaca program kupon, jadi templat kampanye berkupon tetap butuh hak penjualan (keadaan lama).
+
+## Hasil tes
+Regresi penuh semua modul ClickERP pada pemasangan bersih, di atas `master` b506474: **1.266 tes, 1 gagal, 0 error**. Yang gagal adalah tes panduan lama yang menganggap kontak belum punya panduan bawaan; tesnya diisolasi dari data bawaan, lalu seluruh tes `clickerp_guide` dan `clickerp_roles` diulang: 110 tes, 0 gagal. Regresi penuh tidak diulang setelah itu karena hanya berkas tes yang berubah.
+
+Upgrade pada salinan database `clickerp` berhasil; jumlah kontak, jurnal, mutasi stok, dan pesanan tidak berubah.
+
+Dicoba di peramban (database uji): laporan Studio sampai grafik, tautkan barcode, tempel alamat (centang dan Urungkan), tanda tangan tersimpan, panduan kontak baru. Hanya dibuka: formulir Unggah dan Otomasi Baru. **Belum dicoba di peramban:** batch pada rekonsiliasi, salin langkah, preset, templat kampanye, spreadsheet tanpa AI.
+
+---
+
+# PR_TERAKHIR — Zero-Friction Sprint 1 (cabang `claude/zf-sprint1`)
+
+Digabung ke `master` bersama dashboard utama, dipasang di database `clickerp`, dan sudah di-push.
+
+## Yang selesai
+- **Risiko data:** NPWP salah panjang menahan posting bila tarif PPh-nya jadi lebih tinggi, Faktur Pajak ganda per vendor ditolak (ZF-022); rekonsiliasi otomatis lewat pratinjau, dan nomor pendek seperti "1" tidak lagi cocok dengan "21 Januari" (ZF-024); mitra pada impor bank tidak ditebak bila rekeningnya dipakai bersama (ZF-023); layanan lapangan tidak lagi mengeluarkan stok dua kali (ZF-030); titik mutu tanpa cakupan diberi peringatan (ZF-040).
+- **Bug yang ditemukan saat mengerjakan:** staf akuntansi tidak bisa membuka kontak bila modul pajak dan modul duplikat kontak terpasang bersama (AccessError pada NIK); larangan tulis AI tidak diperiksa ulang saat langkah paket dijalankan.
+- **Tidak ketik ulang:** akun pinjaman, janji temu, langganan, kampanye, lampiran persetujuan, struktur gaji, templat appraisal, ECO/BoM, stok pengaman MPS, tahun buku, penandatangan.
+- **Jalan tanpa kunci AI:** kepala tagihan dari PDF berteks, klasifikasi tiket, pengurutan dokumen.
+
+## Perubahan perilaku yang perlu diketahui
+- NPWP/NIK karyawan harus 15/16 digit, BPJS Kesehatan 13, BPJS Ketenagakerjaan 11, dan tidak boleh dipakai dua karyawan. Data lama baru diperiksa ketika kolomnya diubah.
+- Kolom NPWP 16 digit dan NITKU pada kontak hanya terlihat oleh pengguna akuntansi (bisa berasal dari NIK).
+- Rekonsiliasi otomatis tidak langsung membukukan; pengguna menekan tombol sekali lagi.
+- Formulir tiket publik dengan email dan subjek sama dalam 7 hari masuk ke tiket yang masih terbuka.
+- Tagihan yang dibaca tanpa AI selalu perlu ditinjau dan tidak pernah terposting otomatis.
+
+## Belum
+Dilanjutkan di Sprint 2 (di atas).
+
+## Hasil tes
+`0 failed, 0 error(s)` dari **1.230 tes** (308 + 307 + 308 + 307) atas kode gabungan dengan dashboard, semua modul ClickERP pada pemasangan bersih, dijalankan dalam empat bagian bersamaan; upgrade pada salinan database `clickerp` juga berhasil. Tes perbaikan inti ditulis dan dilihat gagal lebih dulu.
+
+Dicoba di peramban (database uji): pratinjau rekonsiliasi (Batal dan jalankan) dan Radar pada lead yang hanya berisi nama orang. **Belum dicoba di peramban:** peringatan pada tempel alamat, layar lain yang berubah (hanya dipastikan tampilannya termuat), serta sisa UI Sprint 0. PDF tagihan sungguhan belum dicoba; pembacaan diuji dengan teks contoh.
+
+---
+
+# PR_TERAKHIR — Dashboard utama dan design system (`clickerp_dashboard`, `clickerp_theme`)
+
+Di cabang `feat/dashboard` (worktree `dashboard`). Sudah digabung ke `master` dan dipasang di database `clickerp`, sudah di-push. Rincian: `docs/dashboard.md`.
+
+## Yang selesai
+- Modul baru `clickerp_dashboard`: halaman Ringkasan dengan tujuh sudut pandang menurut hak akses, sidebar aplikasi permanen, pencarian global, rentang tanggal. Tanpa tabel baru; tiap angka membuka laporan sumbernya.
+- `clickerp_theme`: token warna, tema gelap (menu profil), huruf Inter, ikon Lucide. Warna utama semua modul bergeser ke ungu.
+- Modul lain: warna tetap di 14 berkas SCSS diganti token; `clickerp_insights` tidak lagi galat saat dua permintaan menyegarkan rekomendasi bersamaan; `clickerp_roles` (dependensi dan tes).
+
+## Belum
+- `clickerp_pi_dossier`, `clickerp_pi_analytics`, `clickerp_spreadsheet` belum disesuaikan untuk tema gelap.
+- Kinerja pada data besar; peran Supervisor Produksi dan Layanan di peramban; pembaca layar.
+- **Masalah lama, sudah diperbaiki di Zero-Friction Sprint 1:** pengguna yang bukan Administrator sistem atau Manajer Duplikat Kontak mendapat "Akses Eror" (`clickerp_nik`) saat membuka formulir kontak tanpa NPWP. Penyebab: `clickerp_l10n_id_tax/models/res_partner.py` membaca NIK tanpa `sudo`, sedangkan `clickerp_partner_dedupe` membatasi field itu.
+
+## Hasil tes
+`0 failed, 0 error(s)` dari **1.187 tes** (571 + 616): regresi penuh seluruh modul ClickERP dalam dua bagian bersamaan. Setelah itu ada perbaikan kecil (tanggal yang belum diterapkan, ukuran laporan yang dibuka, warna gelap); yang diulang 57 tes: dashboard, tema, insights, uji asap tampilan, standar panduan, dan ikon, semua lulus. Satu tes render di peramban otomatis dilewati karena image Docker tidak punya `websocket-client` dan Chrome; tampilan diperiksa langsung di peramban.
+
 ---
 
 # PR_TERAKHIR — Product Intelligence Fase 7: Analitik & Bantuan AI (`clickerp_pi_analytics`)
@@ -182,42 +264,42 @@ Tidak ada browser di container. Belum diuji manual: render/interaksi `AddressInp
 ## Audit Zero-Friction Data Entry Standard — 2026-12-22
 > Sumber lengkap: `AUDIT_ZERO_FRICTION.md`. Urutkan pengerjaan dari Fondasi/Core lalu P0 -> P1 -> P2 -> P3. Catatan: ZF-001 memperluas butir lama *Anti-Duplicate* "Penegakan alasan hanya saat pembuatan lewat UI/impor" dan "Queue WhatsApp eksternal: `evaluate_incoming_partner` siap dipakai" (tidak ada ID lama).
 
-- [ ] **[ZF-001] [P0]** `clickerp_partner_dedupe + clickerp_brand + clickerp_ai (+ai_native)` — Gatekeeper anti-duplikat tidak menutup jalur cepat pembuatan kontak
+- [x] **[ZF-001] [P0]** `clickerp_partner_dedupe + clickerp_brand + clickerp_ai (+ai_native)` — Gatekeeper anti-duplikat tidak menutup jalur cepat pembuatan kontak
   - **Bukti:** `clickerp_partner_dedupe/models/res_partner.py:106-138` (enforce hanya bila ctx `partner_dedupe_enforce`/`import_file`, disetel hanya di `web_save`); tidak ada override `name_create` di addons; `odoo/addons/crm/models/crm_lead.py:1966-1987` (konversi lead->partner hanya cocok email); `clickerp_brand/models/partner.py:9-20` (`_clickerp_find_or_create` hanya cocok email, `create` sudo; dipakai `clickerp_appointment/models/appointment.py:322` dan `clickerp_helpdesk/controllers/main.py:54`); `clickerp_ai/models/ai_core.py:255` dan `clickerp_ai_native/models/agent.py:31-34` (`Model.create(values)` tanpa dedupe); `partner_dedupe/models/dedupe_service.py:285` (`evaluate_incoming_partner` tanpa satu pun pemanggil di addons)
   - **Masalah:** Kontak ganda lahir lewat jalur paling sering dipakai: ketik nama di many2one lalu 'Buat', konversi lead, booking/tiket publik beda email tapi HP/nama sama, usulan AI 'Buat Kontak'. Hanya form utama (`web_save`) dan impor yang dijaga.
   - **Target Perbaikan:** Lapis 2/4: pasang `evaluate_incoming_partner` sebagai gatekeeper tunggal di `res.partner.name_create`, `crm.lead._create_customer`, `_clickerp_find_or_create` (pindahkan helper ke modul dedupe atau balik arah dependensi), dan `execute_step`/`propose_create` (kartu persetujuan menampilkan kandidat). `exact_match` -> pakai yang ada; `review_required` -> buka form lengkap dengan Radar. Aktifkan enforce secara default untuk semua `create` non-sistem (kecuali `skip_dedupe_check`).
   - **Dependensi:** `Mandiri (modul dedupe); lalu dipakai Engine`
   - **Status Bukti:** `[VERIFIED-CODE]`
 
-- [ ] **[ZF-007] [P0]** `clickerp_invoice_ai` — Digitalisasi menimpa isian manual diam-diam dan memilih vendor fuzzy sebelum auto-post
+- [x] **[ZF-007] [P0]** `clickerp_invoice_ai` — Digitalisasi menimpa isian manual diam-diam dan memilih vendor fuzzy sebelum auto-post
   - **Bukti:** `clickerp_invoice_ai/models/digitize.py:106-138` (menulis `partner_id`, `ref`, tanggal; `invoice_line_ids=[(5,0,0)]+lines` di baris 137); `:82-93` (loop semua partner ber-VAT lalu `=ilike`/`ilike` ambil satu); `:182-194` (cron `auto` + `autopost=always` -> `action_post`)
   - **Masalah:** Koreksi user pada draf hilang; 'PT Maju' bisa cocok 'PT Maju Jaya Abadi' lalu tagihan terposting ke vendor salah tanpa jejak per-field.
   - **Target Perbaikan:** Lapis 0/3: isi hanya field kosong, field terisi jadi saran per-field (Apply/Undo); jangan hapus baris bila sudah ada; vendor dicari via `partner.dedupe.service.find_candidates` - hanya `exact_match` diisi otomatis (`source=lookup, confidence=high`), sisanya low-confidence; tolak auto-post bila confidence < high.
   - **Dependensi:** `ZF-003`
   - **Status Bukti:** `[VERIFIED-CODE]`
 
-- [ ] **[ZF-012] [P0]** `clickerp_pi_inquiry` — Pelanggan baru tidak pernah menjadi kontak lewat jalur anti-duplikat; `partner_id` quick-create terbuka
+- [x] **[ZF-012] [P0]** `clickerp_pi_inquiry` — Pelanggan baru tidak pernah menjadi kontak lewat jalur anti-duplikat; `partner_id` quick-create terbuka
   - **Bukti:** `clickerp_pi_inquiry/models/quote.py:38`; `wizard/quick_quote.py` (buntu bila partner kosong); `partner_id` pada inquiry dan wizard Penawaran Cepat tanpa `no_quick_create`; enforce dedupe hanya lewat `web_save` (`partner_dedupe/models/res_partner.py:106-138`); `inquiry.py:141-150` (`_ensure_lead` sudah memakai `find_candidates` - pola yang benar)
   - **Masalah:** Quick-create nama-saja menghasilkan kontak ganda; di sisi lain pelanggan baru terpaksa keluar alur untuk membuat kontak.
   - **Target Perbaikan:** Lapis 4: quick-create kontak dari inquiry lewat gatekeeper (ZF-001) dengan prefill dari lead/WA; pengikatan otomatis `inquiry.py:144` ditampilkan transparan (`source=lookup, confidence`).
   - **Dependensi:** `ZF-001`
   - **Status Bukti:** `[VERIFIED-CODE] / [NEEDS-RUNTIME-CHECK] (UI)`
 
-- [ ] **[ZF-017] [P0]** `clickerp_pi_sourcing` — Quick-create pemasok dan produk kandidat dari baris kutipan/discovery tidak lewat gatekeeper
+- [x] **[ZF-017] [P0]** `clickerp_pi_sourcing` — Quick-create pemasok dan produk kandidat dari baris kutipan/discovery tidak lewat gatekeeper
   - **Bukti:** `clickerp_pi_sourcing` view `partner_id` tanpa `no_create` pada profil pemasok/kutipan; `product_tmpl_id` kandidat quick-create di dua view; `models/supplier.py:102-107` (`duplicate_note` baru muncul setelah simpan); `partner_dedupe/dedupe_service.py:27` (mode `warn`)
   - **Masalah:** Pemasok/produk ganda dibuat saat entri kutipan; peringatan datang terlambat.
   - **Target Perbaikan:** Lapis 4 + gatekeeper: quick-create via ZF-001/ZF-015; cek brand+model+part number pada produk kandidat sebelum buat.
   - **Dependensi:** `ZF-001, ZF-015`
   - **Status Bukti:** `[VERIFIED-CODE] / [NEEDS-RUNTIME-CHECK] (UI)`
 
-- [ ] **[ZF-036] [P0]** `clickerp_marketing_automation` — Wizard Templat dan wizard AI menimpa kampanye diam-diam dan menghapus semua aktivitas
+- [x] **[ZF-036] [P0]** `clickerp_marketing_automation` — Wizard Templat dan wizard AI menimpa kampanye diam-diam dan menghapus semua aktivitas
   - **Bukti:** `clickerp_marketing_automation/models/templates.py:132-138` (`campaign.write(model_id, trigger_type, domain)` lalu `campaign.activity_ids.unlink()`); `views/campaign_views.xml:13-14` (tombol hanya disembunyikan saat kampanye berjalan)
   - **Masalah:** Kampanye yang sudah disusun user hilang tanpa konfirmasi.
   - **Target Perbaikan:** Konfirmasi dengan ringkasan diff; terapkan sebagai kampanye baru (Duplicate & Modify) atau hanya pada kampanye kosong.
   - **Dependensi:** `Mandiri`
   - **Status Bukti:** `[VERIFIED-CODE]`
 
-- [ ] **[ZF-002] [P1]** `clickerp_partner_dedupe` — Mode default `warn` tidak menahan apa pun; Radar tidak ada di quick-create
+- [x] **[ZF-002] [P1]** `clickerp_partner_dedupe` — Mode default `warn` tidak menahan apa pun; Radar tidak ada di quick-create
   - **Bukti:** `partner_dedupe/models/dedupe_service.py:27` (mode default `warn`), `:303-307` (`_enforce_override` return awal bila bukan `require_reason`); `views/res_partner_views.xml:10` (Radar `invisible="id"`, hanya form utama); `static/src/radar/radar.js:23` (payload lead memakai `partner_name` saja, server `crm_lead.py:10-11` memakai `partner_name or contact_name`)
   - **Masalah:** Peringatan bisa diabaikan sehingga 'gatekeeper' tidak menjaga; lead tanpa nama perusahaan tidak memicu Radar di UI.
   - **Target Perbaikan:** Default `require_reason` hanya untuk kandidat `high`/exact (`warn` tetap lunak); samakan peta payload lead di `radar.js`; verifikasi Radar pada dialog 'Buat dan Edit'.
@@ -225,139 +307,142 @@ Tidak ada browser di container. Belum diuji manual: render/interaksi `AddressInp
   - **Status Bukti:** `[VERIFIED-CODE] / [NEEDS-RUNTIME-CHECK] (dialog)`
 
 - [ ] **[ZF-003] [P1]** `fondasi (lintas modul)` — Kontrak seragam {value, source, confidence} belum ada - 4 dialek berbeda
+  - **Status (Sprint 2):** SEBAGIAN — alamat dan barcode kini mengembalikan asal dan keyakinan memakai kontrak `clickerp_smartfill`. Belum: skor anti-duplikat kontak dan pembaca tagihan masih memakai bentuk sendiri.
   - **Bukti:** address: `clickerp_address/models/service.py:461-468` (float + `level`); dedupe: `dedupe_service.py:205-207` (`score` + `match_level`); barcode: `clickerp_barcode/models/service.py:93-154` (`type`/`status`); invoice_ai: `clickerp_invoice_ai/models/digitize.py:144-145` (tidak ada); PI inquiry `find_matches` mengembalikan `{product, score, matched_by, reasons}`
   - **Masalah:** Tiap modul menafsirkan keyakinan sendiri; UI tidak bisa menyorot low-confidence secara seragam; `clickerp.ai.service` hanya mengembalikan respons mentah (`clickerp_ai/models/ai_service.py:94-126`).
   - **Target Perbaikan:** Definisikan satu kontrak di SmartFillService (`{value, source: rule|lookup|ai, confidence: high|medium|low}`) dengan adaptor untuk lima dialek di atas; tambah `ask_fields(schema, text)` di `clickerp.ai.service` yang membungkus hasil `source=ai`. Ambil `parse_raw_address` sebagai kontrak referensi.
   - **Dependensi:** `Butuh Smart Entry Engine`
   - **Status Bukti:** `[VERIFIED-CODE]`
 
-- [ ] **[ZF-005] [P1]** `clickerp_partner_dedupe + clickerp_l10n_id_tax` — Field `clickerp_nik` didefinisikan dua kali dan tampil dua kali di form kontak
+- [x] **[ZF-005] [P1]** `clickerp_partner_dedupe + clickerp_l10n_id_tax` — Field `clickerp_nik` didefinisikan dua kali dan tampil dua kali di form kontak
+  - **Status (Sprint 2):** SELESAI — NIK tampil sekali. Definisinya tetap ada di dua modul karena keduanya bisa dipasang terpisah; hak aksesnya sudah disamakan di Sprint 1.
   - **Bukti:** `clickerp_partner_dedupe/models/res_partner.py:32` (dengan `groups`) vs `clickerp_l10n_id_tax/models/res_partner.py:14` (tanpa grup, tanpa saling depend); `l10n_id_tax/views/inherit_views.xml:8-12` (NIK/NPWP/NITKU di tab utama bawah `vat`) vs `partner_dedupe/views/res_partner_views.xml:13`
   - **Masalah:** Pembatasan akses NIK tidak konsisten; tiga field identitas pajak menumpuk di halaman utama kontak.
   - **Target Perbaikan:** Satu pemilik field; modul lain `_inherit` tanpa redefinisi; pindahkan NIK/NITKU ke grup/tab sekunder (`ui_tier=secondary`).
   - **Dependensi:** `Mandiri`
   - **Status Bukti:** `[NEEDS-RUNTIME-CHECK]`
 
-- [ ] **[ZF-006] [P1]** `clickerp_ai + clickerp_ai_native` — Dua eksekutor aksi AI kembar; `create` mode auto tanpa gatekeeper
+- [x] **[ZF-006] [P1]** `clickerp_ai + clickerp_ai_native` — Dua eksekutor aksi AI kembar; `create` mode auto tanpa gatekeeper
   - **Bukti:** `clickerp_ai/models/ai_core.py:244-266` vs `clickerp_ai_native/models/agent.py:25-52`
   - **Masalah:** Perbaikan (mis. dedupe, konfirmasi) harus dibuat dua kali; otonomi `auto` bisa membuat master duplikat.
   - **Target Perbaikan:** Satu `execute_step` bersama di `clickerp_ai`; blok/rute `create` master lewat ZF-001.
   - **Dependensi:** `ZF-001`
   - **Status Bukti:** `[VERIFIED-CODE]`
 
-- [ ] **[ZF-008] [P1]** `clickerp_invoice_ai` — Fitur wajib API key AI: tanpa fallback rule-based dan tanpa confidence per field
+- [x] **[ZF-008] [P1]** `clickerp_invoice_ai` — Fitur wajib API key AI: tanpa fallback rule-based dan tanpa confidence per field
   - **Bukti:** `clickerp_invoice_ai/models/digitize.py:69-80` (`_clickerp_call_ai` -> `ai.service.complete`, `NOT_CONFIGURED`), `:144-145` (hanya catatan chatter)
   - **Masalah:** Melanggar syarat 100% jalan tanpa AI; user tidak tahu field mana hasil tebakan; vendor baru harus diketik ulang dari dokumen (`:109-110`).
   - **Target Perbaikan:** Lapis 3: ekstraksi teks PDF + regex (NPWP, tanggal, total, nomor faktur) dulu, AI BYOK hanya fallback; tool-schema AI menambah `confidence`; tombol Lapis 4 'Buat vendor dari dokumen' melalui gatekeeper (ZF-001).
   - **Dependensi:** `Butuh Smart Entry Engine`
   - **Status Bukti:** `[VERIFIED-CODE]`
 
-- [ ] **[ZF-009] [P1]** `clickerp_barcode` — Pindai kode tak dikenal berhenti buntu; resolver tanpa confidence/source
+- [x] **[ZF-009] [P1]** `clickerp_barcode` — Pindai kode tak dikenal berhenti buntu; resolver tanpa confidence/source
+  - **Status (Sprint 2):** SELESAI — kode tak dikenal bisa ditautkan ke produk yang ada dari layar pindai (perlu hak ubah produk; barcode yang sudah terisi tidak pernah diganti).
   - **Bukti:** `clickerp_barcode/models/service.py:154,390,887`; `clickerp_barcode/static/src/js/barcode_app.js:306-307`; `service.py:80-97` (`_find_product` hanya `strip()`, normalisasi GTIN baru lewat GS1 opsional `gs1.py:154`)
   - **Masalah:** Operator gudang harus keluar aplikasi untuk menautkan barcode ke produk.
   - **Target Perbaikan:** Lapis 4: aksi 'Tempel ke produk' / quick-create produk minimal lewat gatekeeper produk; bungkus hasil `{type, source: lookup|rule, confidence}`; terapkan `gtin_candidates` juga untuk kode polos 8/12/13/14 digit.
   - **Dependensi:** `ZF-003, ZF-015`
   - **Status Bukti:** `[VERIFIED-CODE]`
 
-- [ ] **[ZF-013] [P1]** `clickerp_pi_inquiry` — Tidak ada tempel/parse teks WA/email; `lead.description` tidak dibawa
+- [x] **[ZF-013] [P1]** `clickerp_pi_inquiry` — Tidak ada tempel/parse teks WA/email; `lead.description` tidak dibawa
   - **Bukti:** `clickerp_pi_inquiry/models/crm_lead.py:16-23` (hanya partner/email/telepon/nama dibawa); tidak ada JS di `static/src` modul
   - **Masalah:** Permintaan mentah pelanggan diketik ulang menjadi baris & requirement.
   - **Target Perbaikan:** Lapis 3: `PasteOrDropZone` di form inquiry: parser rule-based (qty, satuan, merek/model, part number) -> baris dengan confidence; AI BYOK hanya fallback; kecocokan memakai `find_matches`.
   - **Dependensi:** `Butuh Smart Entry Engine`
   - **Status Bukti:** `[VERIFIED-CODE]`
 
-- [ ] **[ZF-014] [P1]** `clickerp_pi_inquiry` — Carry-over Lead->Inquiry->SO/Sourcing putus (satuan, target harga, anggaran, catatan, kanal, lampiran)
+- [x] **[ZF-014] [P1]** `clickerp_pi_inquiry` — Carry-over Lead->Inquiry->SO/Sourcing putus (satuan, target harga, anggaran, catatan, kanal, lampiran)
   - **Bukti:** `clickerp_pi_inquiry/models/quote.py:29,63` (field tidak masuk `sale.order`); `models/line.py:193` + `clickerp_pi_sourcing/models/discovery.py:195-216` (persyaratan diratakan jadi teks); `crm_lead.py:16-23` (owner, deadline, kanal tidak dibawa)
   - **Masalah:** Info yang sudah ada di dokumen induk diketik ulang pada Quotation dan Sourcing.
   - **Target Perbaikan:** Lapis 0: perluas pemetaan derived (uom_id, target_price, budget, notes, channel_ref, lampiran) dan bawa lampiran lewat `clickerp.documents.central`; satukan default turunan lead->inquiry (kini ditulis di dua tempat).
   - **Dependensi:** `Mandiri`
   - **Status Bukti:** `[VERIFIED-CODE]`
 
-- [ ] **[ZF-015] [P1]** `clickerp_pi_core` — Produk baru tidak melewati gatekeeper SKU/part number/merek+model; `pi_part_number` tidak unik
+- [x] **[ZF-015] [P1]** `clickerp_pi_core` — Produk baru tidak melewati gatekeeper SKU/part number/merek+model; `pi_part_number` tidak unik
   - **Bukti:** `clickerp_pi_core/models/product.py` (`pi_part_number`); `models/manufacturer.py` (cek duplikat produsen tidak memeriksa alias)
   - **Masalah:** Produk kembar karena beda kapitalisasi/format SKU; tidak ada deteksi saat quick-create produk kandidat.
   - **Target Perbaikan:** Lapis 2: gatekeeper produk (normalizer ZF-004 + `pi.matching.service.find_matches`) pada `product.template.create` jalur cepat; peringatan lalu blok `exact`.
   - **Dependensi:** `ZF-004`
   - **Status Bukti:** `[VERIFIED-CODE]`
 
-- [ ] **[ZF-016] [P1]** `clickerp_pi_core` — Penawaran + Versi harga butuh dua form terpisah
+- [x] **[ZF-016] [P1]** `clickerp_pi_core` — Penawaran + Versi harga butuh dua form terpisah
   - **Bukti:** `clickerp_pi_core/models/offer.py` (`pi.offer.product_tmpl_id`) dan `pi.offer.version` (`offer_id`, `selling_price` wajib)
   - **Masalah:** Membuat penawaran pertama = dua kali simpan/navigasi.
   - **Target Perbaikan:** Lapis 4/0: buat versi pertama inline (one2many editable) atau wizard 'Buat Penawaran' yang menurunkan `valid_until` dari preset.
   - **Dependensi:** `Mandiri`
   - **Status Bukti:** `[VERIFIED-CODE]`
 
-- [ ] **[ZF-018] [P1]** `clickerp_pi_sourcing` — Parser kutipan pemasok hanya AI, tanpa rule-based dan tanpa confidence per nilai
+- [x] **[ZF-018] [P1]** `clickerp_pi_sourcing` — Parser kutipan pemasok hanya AI, tanpa rule-based dan tanpa confidence per nilai
   - **Bukti:** `clickerp_pi_sourcing/wizard/extract.py` (`pi.quotation.extract`, `ask_json`); gerbang hanya `ai_suggested`/`ai_checked` per baris; `wizard/extract.py:37`
   - **Masalah:** Tanpa API key tidak ada jalur tempel teks penawaran; ekstraksi ulang menggandakan baris; user harus memeriksa semua sel tanpa sorotan.
   - **Target Perbaikan:** Lapis 3: parser rule-based (tabel/CSV/teks 'qty x harga') dengan `{value, source, confidence}`, AI fallback; sorot low-confidence; ekstraksi idempoten (kunci baris).
   - **Dependensi:** `Butuh Smart Entry Engine`
   - **Status Bukti:** `[VERIFIED-CODE]`
 
-- [ ] **[ZF-019] [P1]** `clickerp_pi_sourcing` — Estafet Discovery -> Kutipan -> Biaya putus; wizard `cost_to_version` meminta ketik ulang masa berlaku & garansi
+- [x] **[ZF-019] [P1]** `clickerp_pi_sourcing` — Estafet Discovery -> Kutipan -> Biaya putus; wizard `cost_to_version` meminta ketik ulang masa berlaku & garansi
   - **Bukti:** `clickerp_pi_sourcing/models/*` dan `wizard/*` tidak memuat aksi 'buat kutipan dari kandidat', 'buat analisis dari baris kutipan', 'buat profil dari kutipan'; wizard `pi.cost.to.version` mewajibkan `selling_price`, `valid_until_date`
   - **Masalah:** Data yang sudah ada di kutipan/biaya diketik ulang saat menuju versi penawaran.
   - **Target Perbaikan:** Lapis 0: tombol estafet tiga arah yang membawa data+lampiran; default `valid_until_date` = batas kutipan/biaya, `warranty_months` dari kutipan.
   - **Dependensi:** `Mandiri`
   - **Status Bukti:** `[VERIFIED-CODE]`
 
-- [ ] **[ZF-020] [P1]** `clickerp_pi_dossier` — Tidak ada preset spesifikasi inti per kategori dan tidak ada tempel/impor dari datasheet
+- [x] **[ZF-020] [P1]** `clickerp_pi_dossier` — Tidak ada preset spesifikasi inti per kategori dan tidak ada tempel/impor dari datasheet
   - **Bukti:** `clickerp_pi_dossier/models/spec.py` (`pi.product.spec` butuh `product_tmpl_id`, `attribute_id`; `_applicable` hanya dipakai skor, `:136` nilai 0 dianggap kosong)
   - **Masalah:** Spesifikasi produk diketik atribut demi atribut.
   - **Target Perbaikan:** Lapis 1/3: Apply Preset per kategori (atribut inti terisi baris kosong) + PasteOrDropZone datasheet (rule-based dulu).
   - **Dependensi:** `Butuh Smart Entry Engine`
   - **Status Bukti:** `[VERIFIED-CODE]`
 
-- [ ] **[ZF-022] [P1]** `clickerp_l10n_id_tax` — NPWP salah panjang diam-diam dianggap 'tanpa NPWP' sehingga tarif PPh naik; objek pajak baris tanpa default
+- [x] **[ZF-022] [P1]** `clickerp_l10n_id_tax` — NPWP salah panjang diam-diam dianggap 'tanpa NPWP' sehingga tarif PPh naik; objek pajak baris tanpa default
   - **Bukti:** `clickerp_l10n_id_tax/models/res_partner.py:22-34`; `models/withholding.py:66`; `clickerp_tax_object_id` pada baris tagihan tanpa default dari vendor/akun
   - **Masalah:** Bukti potong bisa memakai tarif tinggi tanpa peringatan; objek pajak diketik berulang per baris.
   - **Target Perbaikan:** Lapis 1/2: peringatan (confidence low) untuk NPWP 14/17 digit tidak valid, bukan diam-diam; default `tax_object` dari vendor/akun terakhir (SmartPreset).
   - **Dependensi:** `Mandiri`
   - **Status Bukti:** `[VERIFIED-CODE]`
 
-- [ ] **[ZF-023] [P1]** `clickerp_bank_import` — Pencocokan partner tanpa source/confidence dan wildcard `=ilike`; pemetaan kolom tidak tersimpan
+- [x] **[ZF-023] [P1]** `clickerp_bank_import` — Pencocokan partner tanpa source/confidence dan wildcard `=ilike`; pemetaan kolom tidak tersimpan
   - **Bukti:** `clickerp_bank_import/models/bank_import.py:89-116` (pencocokan partner), `:61-76` + `duplicates.py` (deteksi duplikat baris sudah baik)
   - **Masalah:** Partner bisa salah cocok tanpa sorotan; `%`/`_` di nama dianggap wildcard; pemetaan kolom diulang tiap impor.
   - **Target Perbaikan:** Lapis 2/3: `{value, source: lookup, confidence}` via dedupe service; escape wildcard; simpan pemetaan kolom sebagai preset per jurnal; PasteOrDropZone untuk file/teks mutasi.
   - **Dependensi:** `Butuh Smart Entry Engine`
   - **Status Bukti:** `[VERIFIED-CODE]`
 
-- [ ] **[ZF-024] [P1]** `clickerp_bank_reconcile` — Skor saran tidak dipetakan ke pita confidence; auto-reconcile massal tanpa pratinjau
+- [x] **[ZF-024] [P1]** `clickerp_bank_reconcile` — Skor saran tidak dipetakan ke pita confidence; auto-reconcile massal tanpa pratinjau
   - **Bukti:** `clickerp_bank_reconcile/models/bank_rec.py:53-83` (skor + `why`), `:287-298` (auto massal); `views/matching.xml:77-82`
   - **Masalah:** Rekonsiliasi massal bisa salah tanpa pratinjau/laporan rinci.
   - **Target Perbaikan:** Pita high/medium/low + sorot; wizard pratinjau sebelum auto-reconcile; normalisasi nomor dokumen pada label.
   - **Dependensi:** `Butuh Smart Entry Engine`
   - **Status Bukti:** `[VERIFIED-CODE]`
 
-- [ ] **[ZF-025] [P1]** `clickerp_account_loan` — Pinjaman: 5 field diketik manual (+`interest_rate` tanpa default eksplisit), akun tanpa default last-used, tanpa jalur cepat
+- [x] **[ZF-025] [P1]** `clickerp_account_loan` — Pinjaman: 5 field diketik manual (+`interest_rate` tanpa default eksplisit), akun tanpa default last-used, tanpa jalur cepat
   - **Bukti:** `clickerp_account_loan/models/loan.py` (`name`, `amount`, 3 akun wajib; `interest_rate` required)
   - **Masalah:** Hingga 6 field wajib saat draft; akun diketik tiap pinjaman.
   - **Target Perbaikan:** Pindahkan 3 akun ke `required_on_stage` (konfirmasi) dengan default last-used/jurnal; tambah Duplicate & Modify / Apply Preset.
   - **Dependensi:** `Butuh Smart Entry Engine`
   - **Status Bukti:** `[VERIFIED-CODE]`
 
-- [ ] **[ZF-027] [P1]** `clickerp_appointment` — Booking backend memaksa ketik ulang nama/email/akhir waktu (5 field wajib)
+- [x] **[ZF-027] [P1]** `clickerp_appointment` — Booking backend memaksa ketik ulang nama/email/akhir waktu (5 field wajib)
   - **Bukti:** `clickerp_appointment/views/booking_views.xml:15-24`; model `clickerp.appointment.booking` (`type_id`, `name`, `email`, `start`, `stop` wajib)
   - **Masalah:** Memilih kontak tidak mengisi nama/email; `stop` tidak dihitung dari `type.duration`.
   - **Target Perbaikan:** Lapis 0: onchange `partner_id` -> nama/email; `stop = start + durasi jenis`; field wajib turun jadi `type_id`, `start`, kontak.
   - **Dependensi:** `Mandiri`
   - **Status Bukti:** `[VERIFIED-CODE]`
 
-- [ ] **[ZF-028] [P1]** `clickerp_helpdesk` — Klasifikasi AI menimpa prioritas dan tipe diam-diam, tanpa confidence dan tanpa jalur rule-based
+- [x] **[ZF-028] [P1]** `clickerp_helpdesk` — Klasifikasi AI menimpa prioritas dan tipe diam-diam, tanpa confidence dan tanpa jalur rule-based
   - **Bukti:** `clickerp_helpdesk/models/ticket.py:228-233`; `clickerp_ai/models/ai_service.py:117-126` (error tanpa kunci)
   - **Masalah:** Pilihan manual agen tertimpa; tombol error tanpa API key.
   - **Target Perbaikan:** Lapis 3: klasifikasi rule-based (kata kunci/SLA/pelanggan) dulu; AI fallback; hanya isi bila kosong atau sebagai saran dengan confidence.
   - **Dependensi:** `Butuh Smart Entry Engine`
   - **Status Bukti:** `[VERIFIED-CODE]`
 
-- [ ] **[ZF-029] [P1]** `clickerp_planning` — Templat shift: jam templat ditambahkan ke UTC (08:00 jadi 15:00 WIB) dan `_onchange_template` menimpa jam/peran manual
+- [x] **[ZF-029] [P1]** `clickerp_planning` — Templat shift: jam templat ditambahkan ke UTC (08:00 jadi 15:00 WIB) dan `_onchange_template` menimpa jam/peran manual
   - **Bukti:** `clickerp_planning/models/planning.py:157-173`
   - **Masalah:** Jadwal salah zona waktu dan koreksi manual tertimpa.
   - **Target Perbaikan:** Konversi zona waktu user; hanya isi bila kosong; default peran dari `employee.default_planning_role_id` (`employee.py:9`, kini tidak dipakai).
   - **Dependensi:** `Mandiri`
   - **Status Bukti:** `[NEEDS-RUNTIME-CHECK]`
 
-- [ ] **[ZF-030] [P1]** `clickerp_field_service + clickerp_helpdesk` — Carry-over Tiket -> Tugas Lapangan -> Faktur tidak lengkap; risiko stok keluar ganda
+- [x] **[ZF-030] [P1]** `clickerp_field_service + clickerp_helpdesk` — Carry-over Tiket -> Tugas Lapangan -> Faktur tidak lengkap; risiko stok keluar ganda
   - **Bukti:** `clickerp_field_service/models/task.py:355-367,304-324` (lampiran, prioritas, jadwal, analytic, tautan tiket tidak terbawa; proyek FSM `limit=1`); `:263,319-322` (picking FSM dan SO dari material yang sama)
   - **Masalah:** Data diketik ulang di tugas dan faktur; potensi pengiriman ganda.
   - **Target Perbaikan:** Lapis 0: estafet membawa data+lampiran; proyek dari preset; cek idempotensi stok.
@@ -365,6 +450,7 @@ Tidak ada browser di container. Belum diuji manual: render/interaksi `AddressInp
   - **Status Bukti:** `[NEEDS-RUNTIME-CHECK]`
 
 - [ ] **[ZF-032] [P1]** `clickerp_documents` — Tidak ada drop zone / upload wizard / klasifikasi rule-based; auto-sort AI menimpa folder; tanpa deteksi duplikat file
+  - **Status (Sprint 2):** SEBAGIAN — formulir Unggah menandai berkas yang sudah ada dan menaruh berkas ke folder yang disebut namanya. Belum: area jatuhkan-berkas (drop zone).
   - **Bukti:** `clickerp_documents/views/document_views.xml:38-67` (kanban tanpa area unggah); `models/document.py:306` (`save_attachment_to_documents` tanpa pemanggil); `models/folder.py:233-258` (auto-sort AI memindahkan dokumen tanpa konfirmasi/confidence); `clickerp_ai/models/ai_service.py:92` (UserError tanpa kunci); `default_tag_ids` hanya dipakai alias email
   - **Masalah:** Unggah dokumen = banyak klik + klasifikasi manual; tanpa kunci AI auto-sort mati; berkas sama bisa diunggah ganda.
   - **Target Perbaikan:** Lapis 3/4: `PasteOrDropZone` di kanban + klasifikasi rule-based (nama berkas, tipe, pemasok) dengan confidence; auto-sort = saran, bukan pindah otomatis; hash berkas untuk anti-duplikat.
@@ -372,41 +458,43 @@ Tidak ada browser di container. Belum diuji manual: render/interaksi `AddressInp
   - **Status Bukti:** `[VERIFIED-CODE]`
 
 - [ ] **[ZF-033] [P1]** `clickerp_studio` — Seluruh pembuatan laporan/otomasi/kolom kustom bergantung pada AI
+  - **Status (Sprint 2):** SEBAGIAN — laporan dan otomasi bisa dibuat pengguna biasa lewat formulir. Belum: kolom kustom masih lewat AI.
   - **Bukti:** `clickerp_studio/models/ai_integration.py`; `views/studio_views.xml:27` (form manual hanya menampilkan definisi readonly); `models/customize.py:97-103` (semua kolom kustom di satu group tanpa tier)
   - **Masalah:** Tanpa API key modul tidak bisa dipakai.
   - **Target Perbaikan:** Form manual terbatas (preset otomasi/laporan) sebagai jalur utama, AI fallback; pola propose-confirm dipertahankan.
   - **Dependensi:** `Butuh Smart Entry Engine`
   - **Status Bukti:** `[VERIFIED-CODE]`
 
-- [ ] **[ZF-034] [P1]** `clickerp_approvals` — Permintaan persetujuan tidak membawa lampiran dari transaksi induk; aturan wajib ganda sejak Draft
+- [x] **[ZF-034] [P1]** `clickerp_approvals` — Permintaan persetujuan tidak membawa lampiran dari transaksi induk; aturan wajib ganda sejak Draft
   - **Bukti:** `clickerp_approvals/models/gate.py` (`action_request_approval`); `data/approval_data.xml` (kategori `contract`/`payment`: `has_document=required`); `views/request_views.xml:44-60` (`required=` di XML aktif sejak Draft padahal `_check_ready` sudah menjaga saat kirim)
   - **Masalah:** Pemohon unggah ulang berkas yang sudah ada di transaksi.
   - **Target Perbaikan:** Lapis 0: bawa lampiran induk via `res_model/res_id`; pindahkan `required` XML ke `required_on_stage` (Submit).
   - **Dependensi:** `Mandiri`
   - **Status Bukti:** `[VERIFIED-CODE]`
 
-- [ ] **[ZF-037] [P1]** `clickerp_marketing_automation` — Wizard AI tanpa fallback tanpa kunci; pembuatan mailing list dan program diskon 10% tanpa konfirmasi
+- [x] **[ZF-037] [P1]** `clickerp_marketing_automation` — Wizard AI tanpa fallback tanpa kunci; pembuatan mailing list dan program diskon 10% tanpa konfirmasi
+  - **Status (Sprint 2):** SELESAI — program kupon, besar diskon, dan daftar mailing bisa dipilih; tanpa kunci AI, deskripsi dicocokkan ke templat.
   - **Bukti:** `clickerp_ai/models/ai_service.py:90-92`; `templates.py:119-127,161`; tombol 'Tanya AI' selalu tampil
   - **Masalah:** Efek samping tak diminta; fitur mati tanpa API key.
   - **Target Perbaikan:** Templat rule-based dari Python dipindah ke data/preset; AI fallback; tampilkan efek samping sebagai opsi centang.
   - **Dependensi:** `Butuh Smart Entry Engine`
   - **Status Bukti:** `[VERIFIED-CODE]`
 
-- [ ] **[ZF-038] [P1]** `clickerp_marketing_automation` — Enroll kampanye tidak melewati gatekeeper kontak; dedupe sendiri
+- [x] **[ZF-038] [P1]** `clickerp_marketing_automation` — Enroll kampanye tidak melewati gatekeeper kontak; dedupe sendiri
   - **Bukti:** `clickerp_marketing_automation/models/campaign.py:179-200` (hanya `unique_field_id`, opsional dan default kosong); `events.py:11-12` (`email =ilike` `limit=1`); manifest tidak bergantung `clickerp_partner_dedupe`
   - **Masalah:** Kontak ganda ikut menerima pesan ganda; pemicu event memilih partner ambigu.
   - **Target Perbaikan:** Pakai `partner.dedupe.service` untuk resolusi kontak; default `unique_field_id` = email ternormalisasi.
   - **Dependensi:** `ZF-001`
   - **Status Bukti:** `[VERIFIED-CODE]`
 
-- [ ] **[ZF-039] [P1]** `clickerp_subscriptions` — `plan_id` menimpa `price_unit` manual pada baris SO; plan tak membawa harga/duplikat
+- [x] **[ZF-039] [P1]** `clickerp_subscriptions` — `plan_id` menimpa `price_unit` manual pada baris SO; plan tak membawa harga/duplikat
   - **Bukti:** `clickerp_subscriptions/models/subscription.py:112-126`; `plan.py:25` (harga `copy=False`); `subscription.py:346-353` (upsell tidak membawa alamat, fiscal position, team)
   - **Masalah:** Harga manual tertimpa; ketik ulang harga plan dan alamat saat upsell.
   - **Target Perbaikan:** Hanya isi harga bila kosong; prefill dari `list_price`; salin harga pada duplikat; carry-over alamat/FP/team.
   - **Dependensi:** `Mandiri`
   - **Status Bukti:** `[VERIFIED-CODE]`
 
-- [ ] **[ZF-040] [P1]** `clickerp_quality` — Titik kontrol tanpa scope berlaku untuk semua produk (default `required=True`) sehingga bisa memblokir validasi picking
+- [x] **[ZF-040] [P1]** `clickerp_quality` — Titik kontrol tanpa scope berlaku untuk semua produk (default `required=True`) sehingga bisa memblokir validasi picking
   - **Bukti:** `clickerp_quality/models/` `_matches_product` mengembalikan True bila scope kosong; tidak ada preset titik
   - **Masalah:** Titik baru tanpa scope diam-diam menjadi blokade global.
   - **Target Perbaikan:** Wajib scope atau konfirmasi eksplisit; preset titik per kategori.
@@ -414,55 +502,62 @@ Tidak ada browser di container. Belum diuji manual: render/interaksi `AddressInp
   - **Status Bukti:** `[NEEDS-RUNTIME-CHECK]`
 
 - [ ] **[ZF-004] [P2]** `fondasi (lintas modul)` — Normalisasi identifier tersebar >=7 salinan (HP, NPWP/NIK, rekening, GTIN, part number)
+  - **Status (Sprint 2):** SEBAGIAN — telepon, NPWP, NIK, dan NITKU kini satu sumber (`clickerp_smartfill/lib/identifiers.py`), dipakai anti-duplikat, pajak, tagihan, payroll, dan SmartFill. Belum: GTIN, nomor rekening, dan nomor part Product Intelligence.
   - **Bukti:** `clickerp_partner_dedupe/services/normalizer.py`; `clickerp_invoice_ai/models/digitize.py:85-89`; `clickerp_bank_import/models/bank_import.py:92`; `clickerp_l10n_id_tax/models/res_partner.py:22-38`; `clickerp_barcode/models/gs1.py:154`; `clickerp_address/lib/text.py:13-43`; part number PI: `pi_inquiry/models/matching.py` (memakai `nz._plain` privat), `pi_core` manufacturer.py, `pi_sourcing` discovery.py `normalize_key`, `pi_sourcing` extract.py:37 (pencarian `=` pada kode mentah)
   - **Masalah:** Aturan beda-beda menyebabkan duplikat karena kapitalisasi/format, dan perbaikan harus berkali-kali.
   - **Target Perbaikan:** Satu paket normalizer bersama (HP E.164, NPWP/NIK, rekening, GTIN, brand+model+part number) yang diimpor semua modul; migrasikan 4 versi part number PI dan loop `isalnum` di invoice_ai.
   - **Dependensi:** `Butuh Smart Entry Engine`
   - **Status Bukti:** `[VERIFIED-CODE]`
 
-- [ ] **[ZF-010] [P2]** `clickerp_address` — 'Terapkan' Smart Paste menimpa semua field alamat tanpa diff/undo; confidence per hasil, bukan per field
+- [x] **[ZF-010] [P2]** `clickerp_address` — 'Terapkan' Smart Paste menimpa semua field alamat tanpa diff/undo; confidence per hasil, bukan per field
+  - **Status (Sprint 2):** SELESAI — nilai sekarang dan hasil urai tampil berdampingan, dengan centang per bagian dan tombol Urungkan.
   - **Bukti:** `clickerp_address/static/src/components/address_input.js:316-335`; `models/service.py:461-468`; `lib/parser.py:157-164`
   - **Masalah:** User yang sudah mengetik jalan lalu menempel teks lain kehilangan nilai; ambang hard-coded sehingga tidak reusable.
   - **Target Perbaikan:** Kolom 'nilai sekarang' vs 'hasil parse' dengan centang per field + Undo; ekstrak sebagai `PasteOrDropZone`; keluarkan `fields:[{value, source, confidence}]` dari `parse_raw_address`.
   - **Dependensi:** `Butuh Smart Entry Engine`
   - **Status Bukti:** `[VERIFIED-CODE]`
 
-- [ ] **[ZF-011] [P2]** `clickerp_guide` — Aturan `scope=new` hanya dipakai satu modul; belum menjelaskan field minimum/required_on_stage
+- [x] **[ZF-011] [P2]** `clickerp_guide` — Aturan `scope=new` hanya dipakai satu modul; belum menjelaskan field minimum/required_on_stage
+  - **Status (Sprint 2):** SELESAI — petunjuk rekaman baru untuk penawaran, pembelian, kontak, prospek, dan produk.
   - **Bukti:** `clickerp_guide/models/guide.py:37-60,161-165`; hanya `clickerp_pi_inquiry/data/guide.xml` memakai `scope=new`
   - **Masalah:** Tidak ada petunjuk 'cukup isi ini dulu' pada kontak, lead, sale.order.
   - **Target Perbaikan:** Tambah rule `new` yang menyorot field minimum dan menampilkan sumber auto-fill lewat `field_hints`.
   - **Dependensi:** `Mandiri`
   - **Status Bukti:** `[VERIFIED-CODE]`
 
-- [ ] **[ZF-021] [P2]** `clickerp_pi_core + pi_inquiry + pi_sourcing + pi_dossier` — Detail UX PI: skor kecocokan tanpa pita high/medium/low, sumber default 'datasheet', tanpa preset komponen biaya
+- [x] **[ZF-021] [P2]** `clickerp_pi_core + pi_inquiry + pi_sourcing + pi_dossier` — Detail UX PI: skor kecocokan tanpa pita high/medium/low, sumber default 'datasheet', tanpa preset komponen biaya
   - **Bukti:** `pi_inquiry/models/matching.py:160` (`ai_suggest` mengirim 60 produk pertama tanpa urutan relevansi); `pi_dossier` `source` default `datasheet`; `pi_sourcing` `_onchange_kind` menimpa isian; tidak ada `ui_tier`/preset di keempat modul
   - **Masalah:** Kecocokan eksak 100 tetap perlu klik; label sumber menyatakan bukti yang belum ada; user mengetik ulang komponen biaya impor.
   - **Target Perbaikan:** Petakan skor ke pita confidence + sorot; kandidat AI = top-N lokal; `default source` kosong; SmartPreset komponen biaya.
   - **Dependensi:** `Butuh Smart Entry Engine`
   - **Status Bukti:** `[VERIFIED-CODE]`
 
-- [ ] **[ZF-026] [P2]** `clickerp_account_asset, budget, closing, deferred, payment_batch` — Penimpaan onchange dan default periode/akun yang belum cerdas
+- [x] **[ZF-026] [P2]** `clickerp_account_asset, budget, closing, deferred, payment_batch` — Penimpaan onchange dan default periode/akun yang belum cerdas
+  - **Status (Sprint 2):** SELESAI — tanggal akhir penangguhan diusulkan dari yang terakhir pada produk/akun yang sama; batch pembayaran diurutkan dengan alasan dan tingkat keyakinan.
   - **Bukti:** `clickerp_account_asset/models/account_asset.py:68-74` (`_onchange_model_id` menimpa 10 field tanpa konfirmasi); `account_budget` & `account_closing` (`date_from`/`date_to` tidak diturunkan dari tahun fiskal); `account_deferred` (tanggal per baris tanpa preset); `l10n_id_tax` nomor Faktur Pajak tak dicek duplikat per vendor; `payment_batch` cocok ke mutasi hanya berdasarkan jumlah
   - **Masalah:** Ketik ulang dan risiko menimpa isian manual saat ganti model aset.
   - **Target Perbaikan:** Hanya isi field kosong atau tampilkan diff; default periode dari tahun fiskal; preset penangguhan per akun/produk; cek unik nomor faktur pajak.
   - **Dependensi:** `Mandiri`
   - **Status Bukti:** `[VERIFIED-CODE]`
 
-- [ ] **[ZF-031] [P2]** `clickerp_payroll, payroll_id, appraisals, helpdesk` — Default dan normalisasi SDM/tiket yang belum ada
+- [x] **[ZF-031] [P2]** `clickerp_payroll, payroll_id, appraisals, helpdesk` — Default dan normalisasi SDM/tiket yang belum ada
+  - **Status (Sprint 2):** SELESAI — penerima umpan balik 360 terisi bawahan langsung dan rekan satu atasan; bisa diubah sebelum dikirim.
   - **Bukti:** `clickerp_payroll_id/models/hr_version.py:21-25` (NPWP/NIK/BPJS tanpa normalisasi/unik); `clickerp_payroll/wizard/payslip_wizard.py:18` (struktur tanpa default); `clickerp_appraisals/models/appraisal.py:69-71` + `clickerp_appraisals/wizard/wizard.py:17,72` (template `limit=1` tanpa urutan; penerima 360 tanpa default); `clickerp_helpdesk/controllers/main.py:44-58` (tiket publik tanpa anti-duplikat); `clickerp_helpdesk/wizard/wizard.py:22-26` (gabung tiket tak memindahkan lampiran/pengikut/tag)
   - **Masalah:** Salah ketik identifier tidak tertangkap; pilihan template tak deterministik.
   - **Target Perbaikan:** Normalizer bersama (ZF-004) + unik; last-used pada wizard; anti-duplikat tiket (HP+subjek).
   - **Dependensi:** `ZF-004`
   - **Status Bukti:** `[VERIFIED-CODE]`
 
-- [ ] **[ZF-035] [P2]** `clickerp_spreadsheet + clickerp_sign` — Spreadsheet: 3 mode AI tanpa fallback; Sign: tanda tangan tak dapat dipakai ulang dan estafet PDF belum penuh
+- [x] **[ZF-035] [P2]** `clickerp_spreadsheet + clickerp_sign` — Spreadsheet: 3 mode AI tanpa fallback; Sign: tanda tangan tak dapat dipakai ulang dan estafet PDF belum penuh
+  - **Status (Sprint 2):** SELESAI — tanda tangan bisa diingat di peramban penandatangan (pilihan sendiri, bisa dilupakan); spreadsheet tanpa AI memakai templat terdekat dan aturan rumus sederhana.
   - **Bukti:** `clickerp_spreadsheet/models/document.py:398-490` (8 template rule-based sudah ada untuk fallback; filter wizard sisip diketik sebagai teks Python); `clickerp_sign/static/src/public/sign_page.js:24-62`; `clickerp_sign/wizard/wizard.py:38-43` (hanya penandatangan pertama terisi), `_onchange_template_id` menimpa semua baris
   - **Masalah:** Ketik ulang filter/tanda tangan; kehilangan penandatangan saat ganti template.
   - **Target Perbaikan:** Fallback rule-based ke 8 template; simpan tanda tangan (opt-in); onchange hanya isi bila kosong.
   - **Dependensi:** `Butuh Smart Entry Engine`
   - **Status Bukti:** `[VERIFIED-CODE]`
 
-- [ ] **[ZF-041] [P2]** `clickerp_plm, mrp_mps, mrp_shopfloor, mrp_planning` — Pengisian silang dan penimpaan jadwal yang belum cerdas
+- [x] **[ZF-041] [P2]** `clickerp_plm, mrp_mps, mrp_shopfloor, mrp_planning` — Pengisian silang dan penimpaan jadwal yang belum cerdas
+  - **Status (Sprint 2):** SELESAI — langkah kerja bisa disalin dari operasi lain tanpa menggandakan yang sudah ada.
   - **Bukti:** `clickerp_plm` (ECO manual: `product_tmpl_id`/`bom_id` tak saling terisi, tanpa pembatas ECO ganda pada BoM); `clickerp_mrp_mps` (parameter tak diambil dari reorder rule, tanpa tambah massal); `clickerp_mrp_shopfloor` (tak bisa salin langkah antar operasi); `clickerp_mrp_planning` `plan_auto_all` mungkin menimpa jadwal manual
   - **Masalah:** Ketik ulang BoM/produk, parameter MPS, langkah operasi.
   - **Target Perbaikan:** Onchange dua arah; parameter MPS dari reorder rule; 'Salin langkah dari operasi'; jangan timpa jadwal manual.
@@ -470,6 +565,7 @@ Tidak ada browser di container. Belum diuji manual: render/interaksi `AddressInp
   - **Status Bukti:** `[NEEDS-RUNTIME-CHECK]`
 
 - [ ] **[ZF-042] [P2]** `fondasi (seluruh repo)` — Tidak ada klasifikasi `ui_tier`/`required_on_stage` sama sekali
+  - **Status (Sprint 2):** SEBAGIAN — diterapkan pada pinjaman dan titik mutu, selain Product Intelligence. Modul lain bertahap.
   - **Bukti:** Pencarian `ui_tier`/`required_on_stage` di `addons/` kosong; progressive disclosure hanya notebook/`invisible` kondisional (mis. `clickerp_address/views/host_views.xml:8-26`)
   - **Masalah:** Tiap modul menyusun sendiri; tidak bisa diaudit/diatur seragam.
   - **Target Perbaikan:** `FieldPolicy` di SmartFill (metadata `ui_tier` + `required_on_stage` per field, penerapan ke `required`/`invisible` view); adopsi bertahap mulai modul transaksional.
@@ -477,6 +573,7 @@ Tidak ada browser di container. Belum diuji manual: render/interaksi `AddressInp
   - **Status Bukti:** `[VERIFIED-CODE]`
 
 - [ ] **[ZF-043] [P2]** `fondasi (seluruh repo)` — Tidak ada SmartPreset / memori nilai terakhir
+  - **Status (Sprint 2):** SEBAGIAN — preset isian tersedia pada pinjaman dan titik mutu, selain Product Intelligence. Modul lain bertahap.
   - **Bukti:** Pencarian `ir.default`/`last_used`/preset di `addons/` (python) kosong; tiga cara preset berbeda ditulis sendiri (asset model, planning/worksheet template, subscription plan)
   - **Masalah:** Akun, pajak, template, struktur diketik ulang tiap dokumen.
   - **Target Perbaikan:** `SmartPreset` (last-used per user/perusahaan + preset bernama) dipakai loan, asset, payslip wizard, planning, quality, dll.
@@ -484,6 +581,7 @@ Tidak ada browser di container. Belum diuji manual: render/interaksi `AddressInp
   - **Status Bukti:** `[VERIFIED-CODE]`
 
 - [ ] **[ZF-044] [P3]** `clickerp_address, brand, barcode, roles` — Poles: parser alamat eksternal lewat `ai.service`, dependensi terbalik brand<->dedupe, PasteOrDrop daftar kode barcode, mixin sign pada partner
+  - **Status (Sprint 2):** BELUM — belum dikerjakan (poles, P3).
   - **Bukti:** `clickerp_address/models/service.py:475-483`; `clickerp_partner_dedupe` manifest `depends clickerp_brand`; `clickerp_barcode/static/src/xml/barcode_app.xml`; `clickerp_roles/models/adoption.py:74-77`
   - **Masalah:** Mikro-friksi dan pemeliharaan.
   - **Target Perbaikan:** Rute parser eksternal lewat `clickerp.ai.service`; pindahkan helper ke dedupe; verifikasi field mixin sign pada form kontak.

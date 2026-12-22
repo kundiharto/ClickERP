@@ -97,6 +97,15 @@ class TestApprovalGate(Common):
         po.button_confirm()
         self.assertEqual(po.state, 'purchase')
 
+    def test_attachments_follow_to_request(self):
+        """ZF-034: berkas pada transaksi terbawa, sehingga aturan "dokumen wajib" terpenuhi tanpa unggah ulang."""
+        self._gate('clickerp_roles.gate_purchase')
+        po = self._po()
+        po._approval_gate().category_id.has_document = 'required'
+        self.env['ir.attachment'].create({'name': 'penawaran.txt', 'res_model': po._name, 'res_id': po.id, 'raw': b'x'})
+        request = self.env['clickerp.approval.request'].browse(po.action_request_approval()['res_id'])
+        self.assertEqual((request.state, request.attachment_count), ('pending', 1))
+
     def test_03_refusal_allows_new_request(self):
         self._gate('clickerp_roles.gate_purchase')
         po = self._po()

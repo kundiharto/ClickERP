@@ -122,4 +122,69 @@ Atau gunakan layar Shop Floor.</field>
         <field name="body">Mulai dengan membuat penawaran untuk pelanggan.</field>
         <field name="steps">Klik “Baru”, pilih pelanggan dan produk.</field>
     </record>
+    <!-- Rekaman baru: apa yang wajib diisi dan apa yang terisi sendiri -->
+    <record id="guide_so_new" model="clickerp.guide.rule">
+        <field name="code">guide_so_new</field>
+        <field name="model_id" search="[('model', '=', 'sale.order')]"/>
+        <field name="scope">new</field>
+        <field name="level">info</field>
+        <field name="title">Penawaran baru: cukup pelanggan dan produk</field>
+        <field name="body">Alamat, harga, pajak, dan syarat bayar terisi dari data pelanggan dan produk; ubah hanya bila perlu.</field>
+        <field name="steps">Pilih pelanggan.
+Tambahkan produk dan jumlahnya.</field>
+        <field name="highlight_fields">partner_id</field>
+        <field name="field_hints">partner_id|Pilih dulu: daftar harga, syarat bayar, dan alamat ikut terisi.</field>
+    </record>
+    <record id="guide_po_new" model="clickerp.guide.rule">
+        <field name="code">guide_po_new</field>
+        <field name="model_id" search="[('model', '=', 'purchase.order')]"/>
+        <field name="scope">new</field>
+        <field name="level">info</field>
+        <field name="title">Pembelian baru: cukup pemasok dan produk</field>
+        <field name="body">Harga dan mata uang diambil dari daftar harga pemasok bila ada.</field>
+        <field name="steps">Pilih pemasok.
+Tambahkan produk dan jumlahnya.</field>
+        <field name="highlight_fields">partner_id</field>
+        <field name="field_hints">partner_id|Harga terakhir dan mata uang pemasok ikut terisi.
+partner_ref|Nomor penawaran pemasok, bila ada; memudahkan mencocokkan tagihan.</field>
+    </record>
+    <record id="guide_partner_new" model="clickerp.guide.rule">
+        <field name="code">guide_partner_new</field>
+        <field name="model_id" search="[('model', '=', 'res.partner')]"/>
+        <field name="scope">new</field>
+        <field name="level">info</field>
+        <field name="title">Kontak baru: isi nama, sisanya bisa ditempel</field>
+        <field name="body">Kontak yang mirip akan diperingatkan sebelum tersimpan ganda.</field>
+        <field name="steps">Isi nama.
+Klik “Tempel alamat” untuk mengisi alamat dari pesan WhatsApp.</field>
+        <field name="highlight_fields">name</field>
+        <field name="field_hints">vat|Diisi bila Anda menerbitkan faktur pajak untuk kontak ini.
+email|Tujuan pengiriman penawaran dan faktur.</field>
+    </record>
+    <record id="guide_lead_new" model="clickerp.guide.rule">
+        <field name="code">guide_lead_new</field>
+        <field name="model_id" search="[('model', '=', 'crm.lead')]"/>
+        <field name="scope">new</field>
+        <field name="level">info</field>
+        <field name="title">Prospek baru: judul dan satu cara menghubungi</field>
+        <field name="body">Data lain bisa dilengkapi setelah prospek ditanggapi.</field>
+        <field name="steps">Tulis kebutuhannya di judul.
+Isi telepon atau email.</field>
+        <field name="highlight_fields">name</field>
+        <field name="field_hints">name|Singkat: kebutuhan dan nama perusahaannya.
+phone|Isi telepon atau email agar prospek bisa ditindaklanjuti.</field>
+    </record>
+    <record id="guide_product_new" model="clickerp.guide.rule">
+        <field name="code">guide_product_new</field>
+        <field name="model_id" search="[('model', '=', 'product.template')]"/>
+        <field name="scope">new</field>
+        <field name="level">info</field>
+        <field name="title">Produk baru: nama dan harga jual sudah cukup</field>
+        <field name="body">Akun, pajak, dan satuan mengikuti kategori serta pengaturan perusahaan.</field>
+        <field name="steps">Isi nama dan harga jual.
+Pilih kategori yang sesuai.</field>
+        <field name="highlight_fields">name,list_price</field>
+        <field name="field_hints">categ_id|Menentukan akun dan cara penilaian stok.
+barcode|Pindai kodenya; pemindaian di gudang langsung mengenali produk ini.</field>
+    </record>
 </odoo>

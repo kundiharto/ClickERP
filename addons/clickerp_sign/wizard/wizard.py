@@ -46,6 +46,13 @@ class SendWizard(models.TransientModel):
                     vals.setdefault('name', record.display_name)
         return super().create(vals_list)
 
+    @api.model
+    def _lines_for_roles(self, roles, partner_by_role, first_partner_id=False):
+        """Baris penandatangan untuk peran templat; penandatangan yang sudah dipilih dipertahankan menurut perannya."""
+        kept = any(partner_by_role.get(r.id) for r in roles)
+        return [{'role_id': r.id, 'order': i + 1, 'partner_id': partner_by_role.get(r.id) or (first_partner_id if i == 0 and not kept else False)}
+                for i, r in enumerate(roles)]
+
     @api.onchange('template_id')
     def _onchange_template_id(self):
         tpl = self.template_id
@@ -53,9 +60,9 @@ class SendWizard(models.TransientModel):
             self.name = self.name or tpl.name
             if tpl.valid_days:
                 self.valid_until = fields.Date.add(fields.Date.context_today(self), days=tpl.valid_days)
-            partner = self.line_ids[:1].partner_id
-            self.line_ids = [(5, 0, 0)] + [(0, 0, {'role_id': r.id, 'order': i + 1, 'partner_id': partner.id if i == 0 else False})
-                                           for i, r in enumerate(tpl.item_ids.role_id.sorted('sequence'))]
+            chosen = {l.role_id.id: l.partner_id.id for l in self.line_ids if l.partner_id}
+            self.line_ids = [(5, 0, 0)] + [(0, 0, vals) for vals in self._lines_for_roles(
+                tpl.item_ids.role_id.sorted('sequence'), chosen, self.line_ids[:1].partner_id.id)]
 
     def _make_request(self):
         self.ensure_one()

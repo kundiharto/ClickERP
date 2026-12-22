@@ -5,6 +5,7 @@ from xml.sax.saxutils import escape
 
 from odoo import models
 from odoo.exceptions import UserError
+from odoo.tools.misc import formatLang
 
 CREATIVE = 'clickerp_pi_core.group_pi_creative'
 
@@ -47,7 +48,7 @@ class CatalogPdf(models.Model):
             if self.with_prices:
                 version = line.offer_version_id.sudo()
                 cells.append(Paragraph('%s %s<br/><font size="7" color="#555555">V%s</font>' % (
-                    escape(version.currency_id.name or ''), '{:,.2f}'.format(version.selling_price), version.version_no), body))
+                    escape(version.currency_id.name or ''), formatLang(self.env, version.selling_price, digits=version.currency_id.decimal_places), version.version_no), body))
             rows.append(cells)
         widths = [60 * mm, 90 * mm] + ([30 * mm] if self.with_prices else [])
         widths = [w * (180 * mm / sum(widths)) for w in widths]

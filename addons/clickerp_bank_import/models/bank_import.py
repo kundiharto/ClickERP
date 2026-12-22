@@ -1,10 +1,15 @@
 import hashlib
+import json
 from collections import Counter
 
 from odoo import api, fields, models
 from odoo.exceptions import UserError
+from odoo.tools.sql import escape_psql
 
 from .parsers import ParseError, parse_file
+
+OPTION_FIELDS = ('has_header', 'delimiter', 'date_format', 'decimal', 'col_date', 'col_label', 'col_partner',
+                 'col_amount', 'col_debit', 'col_credit', 'col_balance', 'col_ref', 'col_account')
 
 
 class AccountBankStatementLine(models.Model):
@@ -12,6 +17,8 @@ class AccountBankStatementLine(models.Model):
 
     clickerp_import_id = fields.Char('ID Impor', index=True, copy=False, readonly=True,
                                      help='Sidik jari transaksi hasil impor, dipakai untuk mencegah duplikat saat file yang sama diimpor ulang.')
+    clickerp_partner_confidence = fields.Selection([('high', 'Dari nomor rekening'), ('medium', 'Dari nama, perlu dicek')], 'Asal Mitra',
+                                                   copy=False, readonly=True, help='Bagaimana mitra ditemukan saat impor.')
 
 
 class ClickerpBankImport(models.TransientModel):
@@ -47,8 +54,17 @@ class ClickerpBankImport(models.TransientModel):
     result = fields.Text('Hasil uji', readonly=True)
 
     def _opts(self):
-        return {k: self[k] for k in ('has_header', 'delimiter', 'date_format', 'decimal', 'col_date', 'col_label', 'col_partner',
-                                     'col_amount', 'col_debit', 'col_credit', 'col_balance', 'col_ref', 'col_account')}
+        return {k: self[k] for k in OPTION_FIELDS}
+
+    @api.onchange('journal_id')
+    def _onchange_journal_options(self):
+        """Pakai lagi pemetaan kolom dari impor terakhir jurnal ini, kecuali pengguna sudah mengisi pemetaan sendiri."""
+        if any(self[k] for k in OPTION_FIELDS if k != 'has_header'):
+            return
+        saved = json.loads(self.journal_id.clickerp_import_options or '{}')
+        for key in OPTION_FIELDS:
+            if key in saved:
+                self[key] = saved[key]
 
     def _parse(self):
         self.ensure_one()
@@ -87,16 +103,17 @@ class ClickerpBankImport(models.TransientModel):
         return {'type': 'ir.actions.act_window', 'res_model': self._name, 'res_id': self.id, 'view_mode': 'form', 'target': 'new'}
 
     def _match_partner(self, row):
+        """{'partner', 'confidence'}: nomor rekening = yakin; nama persis dan unik = perlu dicek; ragu = tidak ditebak."""
         Partner = self.env['res.partner']
         if row.get('account_number'):
-            bank = self.env['res.partner.bank'].search([('sanitized_account_number', '=', ''.join(ch for ch in row['account_number'] if ch.isalnum()).upper())], limit=1)
-            if bank:
-                return bank.partner_id
+            bank = self.env['res.partner.bank'].search([('sanitized_account_number', '=', ''.join(ch for ch in row['account_number'] if ch.isalnum()).upper())])
+            if len(bank.partner_id) == 1:
+                return {'partner': bank.partner_id, 'confidence': 'high'}
         if row.get('partner_name'):
-            found = Partner.search([('name', '=ilike', row['partner_name'])], limit=2)
+            found = Partner.search([('name', '=ilike', escape_psql(row['partner_name'].strip()))], limit=2)
             if len(found) == 1:
-                return found
-        return Partner
+                return {'partner': found, 'confidence': 'medium'}
+        return {'partner': Partner, 'confidence': False}
 
     def action_import(self):
         self.ensure_one()
@@ -109,11 +126,14 @@ class ClickerpBankImport(models.TransientModel):
             'journal_id': self.journal_id.id, 'reference': self.filename or f'Impor {fmt.upper()}'})
         lines = self.env['account.bank.statement.line']
         for r, fp in new:
-            partner = self._match_partner(r)
+            match = self._match_partner(r)
             lines |= lines.create({
                 'journal_id': self.journal_id.id, 'statement_id': statement.id, 'date': r['date'], 'payment_ref': r['payment_ref'],
-                'amount': r['amount'], 'partner_id': partner.id or False, 'partner_name': r.get('partner_name'),
-                'clickerp_import_id': fp})
+                'amount': r['amount'], 'partner_id': match['partner'].id or False, 'partner_name': r.get('partner_name'),
+                'clickerp_partner_confidence': match['confidence'], 'clickerp_import_id': fp})
+        if fmt in ('csv', 'xlsx'):
+            # sudo: pengimpor belum tentu berhak mengubah jurnal; yang ditulis hanya ingatan pemetaan kolom.
+            self.journal_id.sudo().clickerp_import_options = json.dumps({k: v for k, v in self._opts().items() if v or k == 'has_header'})
         end = meta.get('balance_end')
         if end is None and new[-1][0].get('balance') is not None:
             end = new[-1][0]['balance']
@@ -126,6 +146,8 @@ class ClickerpBankImport(models.TransientModel):
 
 class AccountJournal(models.Model):
     _inherit = 'account.journal'
+
+    clickerp_import_options = fields.Text('Opsi Impor Terakhir', copy=False, readonly=True)
 
     def action_clickerp_import_file(self):
         self.ensure_one()

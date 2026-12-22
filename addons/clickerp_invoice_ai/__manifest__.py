@@ -5,7 +5,7 @@
     'category': 'Accounting/Accounting',
     'author': 'ClickERP',
     'license': 'LGPL-3',
-    'depends': ['account', 'clickerp_ai'],
+    'depends': ['account', 'clickerp_ai', 'clickerp_smartfill'],
     'data': ['data/cron.xml', 'views/digitize_views.xml'],
     'installable': True,
 }

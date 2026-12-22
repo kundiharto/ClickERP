@@ -30,6 +30,7 @@ class Document(models.Model):
 
     datas = fields.Binary('File', attachment=True, copy=True)
     file_size = fields.Integer('Ukuran (byte)', compute='_compute_file', store=True)
+    duplicate_names = fields.Char('Berkas Sama Persis', compute='_compute_duplicate_names')
     mimetype = fields.Char('Tipe MIME', compute='_compute_file', store=True)
     url = fields.Char('URL')
     shortcut_target_id = fields.Many2one('clickerp.documents.document', 'Dokumen Asal', ondelete='cascade')
@@ -149,6 +150,18 @@ class Document(models.Model):
     def _compute_available_actions(self):
         for rec in self:
             rec.available_action_ids = rec.folder_id.server_action_ids
+
+    def _compute_duplicate_names(self):
+        """Dokumen lain (yang boleh dilihat pengguna) dengan isi berkas identik; memakai checksum lampiran yang sudah ada."""
+        Att = self.env['ir.attachment'].sudo()
+        base = [('res_model', '=', self._name), ('res_field', '=', 'datas')]
+        own = {a.res_id: a.checksum for a in Att.search(base + [('res_id', 'in', self.ids)]) if a.checksum and a.file_size}
+        ids_by_sum = {}
+        for att in Att.search(base + [('checksum', 'in', list(set(own.values())))]) if own else []:
+            ids_by_sum.setdefault(att.checksum, []).append(att.res_id)
+        for rec in self:
+            twins = [i for i in ids_by_sum.get(own.get(rec._origin.id), []) if i != rec._origin.id]
+            rec.duplicate_names = ', '.join(self.search([('id', 'in', twins)], limit=5).mapped('name')) if twins else False
 
     # ------------------------------------------------------------------ CRUD
     @api.model_create_multi

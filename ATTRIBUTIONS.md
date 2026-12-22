@@ -10,3 +10,10 @@ Data wilayah **tidak disertakan** di repositori (hanya fixture mini buatan sendi
 | GeoNames Postal Codes | kode pos global | CC BY 4.0 — wajib mencantumkan "GeoNames" | https://download.geonames.org/export/zip/ |
 
 Catatan: lisensi di atas dicatat dari ingatan pengembang dan **belum diverifikasi ulang secara online** pada sesi ini; verifikasi sebelum mendistribusikan data hasil seed ke pihak lain. ODbL mewajibkan atribusi dan share-alike untuk basis data turunan yang didistribusikan; penggunaan internal tidak memicu kewajiban distribusi.
+
+## Perangkat lunak yang disertakan di `clickerp_theme`
+
+| Sumber | Dipakai untuk | Lisensi | Tautan |
+|---|---|---|---|
+| Inter | huruf antarmuka | SIL OFL 1.1 (`static/src/fonts/LICENSE-Inter.txt`) | https://github.com/rsms/inter |
+| Lucide | ikon sidebar dan dashboard | ISC (`static/src/icons/LICENSE-Lucide.txt`) | https://github.com/lucide-icons/lucide |

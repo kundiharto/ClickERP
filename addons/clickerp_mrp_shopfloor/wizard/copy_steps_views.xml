@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_step_copy_form" model="ir.ui.view">
+        <field name="name">clickerp.mrp.step.copy.form</field>
+        <field name="model">clickerp.mrp.step.copy</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="operation_id"/>
+                    <field name="source_id" options="{'no_create': True}"/>
+                    <field name="preview" invisible="not source_id"/>
+                </group>
+                <footer>
+                    <button name="action_copy" type="object" string="Salin Langkah" class="btn-primary"/>
+                    <button string="Batal" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_step_copy" model="ir.actions.act_window">
+        <field name="name">Salin Langkah dari Operasi Lain</field>
+        <field name="res_model">clickerp.mrp.step.copy</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_operation_id': active_id}</field>
+    </record>
+</odoo>

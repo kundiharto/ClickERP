@@ -283,7 +283,15 @@ class Task(models.Model):
 
     def _fsm_create_picking(self):
         self.ensure_one()
-        picking_type = self.env['stock.picking.type'].search([('code', '=', 'outgoing'), ('company_id', '=', self.company_id.id)], limit=1)
+        order = self.fsm_sale_order_id
+        if order.state == 'sale' and 'picking_ids' in order._fields:
+            delivery = order.picking_ids.filtered(lambda p: p.state != 'cancel' and p.picking_type_code == 'outgoing')[:1]
+            if delivery:   # pesanan penjualan sudah membuat pengiriman untuk material ini: jangan keluarkan stok dua kali
+                self.fsm_picking_id = delivery
+                self.message_post(body=self.env._('Material dikirim lewat %s dari pesanan penjualan.', delivery.name))
+                return delivery
+        company = self.company_id or self.env.company
+        picking_type = self.env['stock.picking.type'].search([('code', '=', 'outgoing'), ('company_id', '=', company.id)], limit=1)
         if not picking_type:
             raise UserError(self.env._('Tidak ada tipe operasi pengiriman untuk mencatat pemakaian material.'))
         goods = self.fsm_material_ids.filtered(lambda m: m.product_id.is_storable or m.product_id.type == 'consu')
@@ -295,10 +303,27 @@ class Task(models.Model):
             'location_id': picking_type.default_location_src_id.id, 'location_dest_id': dest.id,
             'move_ids': [(0, 0, {'product_id': m.product_id.id, 'product_uom_qty': m.quantity,
                                  'location_id': picking_type.default_location_src_id.id, 'location_dest_id': dest.id}) for m in goods]})
-        picking.action_confirm()
         self.fsm_picking_id = picking
+        self._fsm_link_moves_to_order()
+        picking.action_confirm()
         self.message_post(body=self.env._('Pengiriman material %s dibuat.', picking.name))
         return picking
+
+    def _fsm_link_moves_to_order(self):
+        """Tautkan pengiriman material ke baris pesanan penjualan, supaya konfirmasi pesanan tidak membuat pengiriman kedua dan
+        jumlah terkirim pada pesanan ikut benar. Tidak berlaku bila `sale_stock` tidak terpasang."""
+        self.ensure_one()
+        if 'sale_line_id' not in self.env['stock.move']._fields:
+            return
+        free = self.fsm_sale_order_id.order_line.filtered(lambda l: not l.move_ids)
+        for move in self.fsm_picking_id.move_ids.filtered(lambda m: not m.sale_line_id and m.state != 'cancel'):
+            line = free.filtered(lambda l: l.product_id == move.product_id and l.product_uom_qty == move.product_uom_qty)[:1]
+            if not line:
+                continue
+            # Odoo hanya menghitung pengiriman yang punya aturan stok saat menentukan sisa yang harus dikirim
+            rule = move.rule_id or line.warehouse_id.delivery_route_id.rule_ids.filtered(lambda r: r.picking_type_id.code == 'outgoing')[:1]
+            move.write({'sale_line_id': line.id, 'rule_id': rule.id})
+            free -= line
 
     # ------------------------------------------------------------------ faktur
     def action_fsm_create_invoice(self):
@@ -318,6 +343,7 @@ class Task(models.Model):
             raise UserError(self.env._('Tidak ada material atau jam kerja yang dapat ditagihkan.'))
         order = self.env['sale.order'].create({'partner_id': self.partner_id.id, 'origin': self.name, 'order_line': lines})
         self.fsm_sale_order_id = order
+        self._fsm_link_moves_to_order()
         if self.project_id.fsm_confirm_order:
             order.action_confirm()
         self.message_post(body=self.env._('Pesanan penjualan %s dibuat dari tugas ini.', order.name))
@@ -356,12 +382,16 @@ class HelpdeskTicket(models.Model):
         self.ensure_one()
         if self.fsm_task_id:
             raise UserError(self.env._('Tiket ini sudah punya tugas lapangan.'))
-        project = self.env['project.project'].search([('is_fsm', '=', True)], limit=1)
+        previous = self.search([('team_id', '=', self.team_id.id), ('fsm_task_id.project_id.is_fsm', '=', True)], order='id desc', limit=1)
+        project = previous.fsm_task_id.project_id or self.env['project.project'].search([('is_fsm', '=', True)], limit=1)
         if not project:
             raise UserError(self.env._('Belum ada proyek Layanan Lapangan.'))
         task = self.env['project.task'].create({
             'name': '%s: %s' % (self.code, self.name), 'project_id': project.id, 'partner_id': self.partner_id.id,
+            'priority': '1' if self.priority in ('2', '3') else '0',
             'description': self.description, 'user_ids': [(6, 0, self.user_id.ids)] if self.user_id else False})
         self.fsm_task_id = task
+        for attachment in self.env['ir.attachment'].search([('res_model', '=', self._name), ('res_id', '=', self.id), ('res_field', '=', False)]):
+            attachment.copy({'res_model': task._name, 'res_id': task.id})
         self.message_post(body=self.env._('Tugas lapangan dibuat: %s', task.name))
         return {'type': 'ir.actions.act_window', 'res_model': 'project.task', 'res_id': task.id, 'view_mode': 'form'}

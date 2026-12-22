@@ -151,7 +151,8 @@ Merek dan tampilan diterapkan lewat modul (`clickerp_brand`, `clickerp_theme`) d
 | `clickerp_guide` | Panduan pengguna kontekstual |
 | `clickerp_smartfill` | Isian cepat: tempel/seret, preset, penanda keyakinan |
 | `clickerp_roles` | Paket peran dan integrasi lintas modul |
-| `clickerp_brand`, `clickerp_theme` | Merek dan tema |
+| `clickerp_dashboard` | Halaman Ringkasan per peran dan sidebar aplikasi ([dokumen](docs/dashboard.md)) |
+| `clickerp_brand`, `clickerp_theme` | Merek, design system, tema terang dan gelap |
 
 ## Product Intelligence
 
@@ -271,7 +272,7 @@ ClickERP/
 
 ### Dokumen modul
 
-[AI-Native](docs/ai-native.md) · [Penyedia AI](docs/penyedia-ai.md) · [Mesin Alamat](docs/address-engine.md) · [Barcode](docs/barcode.md) · [Anti-Duplikat](docs/partner-dedupe-and-places.md) · [Pajak Indonesia](docs/pajak-indonesia.md)
+[Dashboard](docs/dashboard.md) · [AI-Native](docs/ai-native.md) · [Penyedia AI](docs/penyedia-ai.md) · [Mesin Alamat](docs/address-engine.md) · [Barcode](docs/barcode.md) · [Anti-Duplikat](docs/partner-dedupe-and-places.md) · [Pajak Indonesia](docs/pajak-indonesia.md)
 
 ### Product Intelligence
 

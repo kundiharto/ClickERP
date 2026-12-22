@@ -40,8 +40,12 @@ class QualityAlertStage(models.Model):
 class QualityPoint(models.Model):
     _name = 'clickerp.quality.point'
     _description = 'Titik Kontrol Mutu'
-    _inherit = ['mail.thread']
+    _inherit = ['mail.thread', 'clickerp.smartfill.mixin']
     _order = 'sequence, id'
+
+    _zf_ui_tier = {'title': 'primary', 'test_type': 'primary', 'picking_type_ids': 'primary', 'operation_ids': 'primary',
+                   'product_ids': 'primary', 'category_ids': 'secondary', 'team_id': 'secondary', 'user_id': 'secondary', 'company_id': 'advanced'}
+    _zf_preset_fields = ['test_type', 'unit', 'norm', 'tolerance_min', 'tolerance_max', 'team_id', 'user_id']
 
     name = fields.Char('Referensi', default='Baru', copy=False, readonly=True)
     title = fields.Char('Judul', required=True, tracking=True)
@@ -66,6 +70,19 @@ class QualityPoint(models.Model):
     company_id = fields.Many2one('res.company', 'Perusahaan', default=lambda s: s.env.company)
     check_ids = fields.One2many('clickerp.quality.check', 'point_id')
     check_count = fields.Integer(compute='_compute_check_count')
+
+    scope_warning = fields.Char(compute='_compute_scope_warning')
+
+    @api.depends('product_ids', 'category_ids', 'picking_type_ids', 'operation_ids', 'required')
+    def _compute_scope_warning(self):
+        for p in self:
+            if not p.picking_type_ids and not p.operation_ids:
+                p.scope_warning = self.env._('Titik ini belum berlaku di mana pun. Pilih tipe operasi stok atau operasi produksi.')
+            elif not p.product_ids and not p.category_ids:
+                p.scope_warning = self.env._('Tanpa produk atau kategori, titik ini berlaku untuk SEMUA produk pada operasi yang dipilih.') + (
+                    ' ' + self.env._('Karena wajib, semuanya tertahan sampai diperiksa.') if p.required else '')
+            else:
+                p.scope_warning = False
 
     @api.depends('check_ids')
     def _compute_check_count(self):

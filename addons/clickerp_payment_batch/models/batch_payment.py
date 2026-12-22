@@ -1,5 +1,6 @@
 import csv
 import io
+import re
 from xml.sax.saxutils import escape
 
 from odoo import api, fields, models
@@ -197,8 +198,20 @@ class AccountBankStatementLine(models.Model):
         if self.is_reconciled:
             return []
         batches = self.env['account.batch.payment'].search([('journal_id', '=', self.journal_id.id), ('state', '=', 'sent')])
-        return [{'id': b.id, 'name': b.name, 'count': b.payment_count, 'date': str(b.date), 'amount': b.amount}
-                for b in batches if abs(b.amount - self.amount) < EPS]
+        batches = batches.filtered(lambda b: abs(b.amount - self.amount) < EPS)
+
+        def compact(text):
+            return re.sub(r'[^a-z0-9]', '', (text or '').lower())
+        ref = compact(self.payment_ref)
+        items = []
+        for b in batches:
+            named = len(compact(b.name)) > 3 and compact(b.name) in ref
+            days = abs((b.date - self.date).days)
+            confidence = 'high' if named else 'medium' if len(batches) == 1 and days <= 7 else 'low'
+            why = self.env._('Nomor batch tertulis di mutasi') if named else self.env._('Jumlah sama, selisih %s hari', days)
+            items.append((not named, days, b.id, {'id': b.id, 'name': b.name, 'count': b.payment_count, 'date': str(b.date), 'amount': b.amount,
+                                                  'why': why, 'confidence': confidence}))
+        return [i[-1] for i in sorted(items, key=lambda i: i[:3])]
 
     def clickerp_reconcile_batch(self, batch_id):
         self.ensure_one()

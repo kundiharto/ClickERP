@@ -1,6 +1,8 @@
 from datetime import timedelta
 from unittest.mock import patch
 
+from psycopg2.errors import SerializationFailure, UniqueViolation
+
 from odoo import fields
 from odoo.exceptions import AccessError
 from odoo.tests import tagged
@@ -163,3 +165,11 @@ class TestInsights(TransactionCase):
         self._stale_so()
         self.Insight._cron_refresh_all()
         self.assertTrue(self._codes())
+
+    def test_99_simultaneous_refresh_is_retried_not_an_error(self):
+        """Dashboard dan lampu rekomendasi menyegarkan bersamaan: bentrok harus diulang Odoo, bukan jadi pesan galat."""
+        rule = {**insight_rules.RULES[0], 'requires': [], 'fn': lambda env: {
+            'title': 'x', 'body': '', 'severity': 'info', 'res_model': 'res.partner', 'domain': [], 'count': 1, 'amount': 0, 'prompt': ''}}
+        with patch('odoo.addons.clickerp_insights.models.insight.RULES', [rule]), \
+                patch.object(type(self.Insight), 'create', side_effect=UniqueViolation()), self.assertRaises(SerializationFailure):
+            self.Insight._refresh_for(self.plain)

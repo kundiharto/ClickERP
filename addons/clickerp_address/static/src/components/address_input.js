@@ -48,7 +48,7 @@ export class AddressInput extends Component {
         this.timer = null;
         this.state = proxy({
             countries: [], cfg: null, global: { external_parser: false }, pasteOpen: false, pasteText: "", parsing: false,
-            parsed: null, issues: {}, duplicates: [], preview: "", errors: [], busy: false, manual: {},
+            parsed: null, rows: [], undo: null, issues: {}, duplicates: [], preview: "", errors: [], busy: false, manual: {},
             open: "", query: "", hits: [],
         });
         onWillStart(async () => {
@@ -286,7 +286,9 @@ export class AddressInput extends Component {
         if (!raw) { return; }
         this.state.parsing = true;
         try {
-            this.state.parsed = await rpc("/clickerp/address/parse", { raw, country_id: this.countryId || false });
+            const parsed = await rpc("/clickerp/address/parse", { raw, country_id: this.countryId || false });
+            this.state.rows = this.buildRows(parsed);
+            this.state.parsed = parsed;
         } finally {
             this.state.parsing = false;
         }
@@ -298,16 +300,35 @@ export class AddressInput extends Component {
             this.state.parsed = { ...(this.state.parsed || {}), warnings: [res.message] };
         }
     }
-    get parsedRows() {
-        const p = this.state.parsed;
-        if (!p) { return []; }
-        const f = p.text_fields || {};
-        const rows = [
-            ["Jalan", f.street, true], ["RT/RW", [f.rt, f.rw].filter(Boolean).join("/"), true],
-            ["Kelurahan", f.subdistrict, p.resolved.subdistrict], ["Kecamatan", f.district, p.resolved.district],
-            ["Kota/Kab.", f.city, p.resolved.city], ["Provinsi", f.state, p.resolved.state], ["Kode pos", f.zip, true],
-        ];
-        return rows.filter((r) => r[1]).map(([label, text, ok]) => ({ label, text, ok: Boolean(ok) }));
+    // Satu baris per bagian alamat: nilai sekarang, nilai hasil urai, dan pilihan dipakai atau tidak.
+    buildRows(p) {
+        const v = p.values, labels = p.labels || {}, conf = p.fields || {};
+        const rows = [];
+        const add = (key, label, now, next, vals, confidence) => {
+            if (next === now || (!next && !now)) { return; }
+            rows.push({ key, label, now, next, vals, confidence, use: !now || confidence !== "low" });
+        };
+        const level = (key, label, textKey) => {
+            const idKey = `${key}_id`;
+            const next = labels[idKey] || v[textKey] || "";
+            const cur = this.m2o(idKey);
+            const now = cur ? cur.display_name : (this.val(textKey) || this.state.manual[key] || "");
+            const vals = { [idKey]: v[idKey] ? { id: v[idKey], display_name: labels[idKey] || "" } : false, [textKey]: next };
+            add(key, label, now, next, vals, (conf[idKey] || conf[textKey] || {}).confidence || "medium");
+        };
+        const text = (key, label) => {
+            if (v[key] !== undefined) { add(key, label, this.val(key) || "", v[key], { [key]: v[key] }, (conf[key] || {}).confidence); }
+        };
+        level("country", _t("Negara"), "country_text");
+        text("street", _t("Jalan"));
+        text("rt", "RT");
+        text("rw", "RW");
+        level("subdistrict", this.labels.subdistrict, "subdistrict_text");
+        level("district", this.labels.district, "district_text");
+        level("city", this.labels.city, "city");
+        level("state", this.labels.state, "state_text");
+        text("zip", this.labels.zip);
+        return rows;
     }
     get confidenceClass() {
         const lv = this.state.parsed && this.state.parsed.level;
@@ -315,23 +336,34 @@ export class AddressInput extends Component {
     }
     async applyParsed() {
         const p = this.state.parsed;
-        if (!p) { return; }
-        const v = p.values, labels = p.labels || {};
+        const rows = this.state.rows.filter((r) => r.use);
+        if (!p || !rows.length) { return; }
+        const before = { manual: { ...this.state.manual }, vals: { raw: this.val("raw") || "" } };
         const vals = { raw: this.state.pasteText };
-        for (const k of ["street", "zip", "rt", "rw"]) { if (v[k] !== undefined) { vals[k] = v[k]; } }
-        for (const k of Object.keys(M2O)) { vals[k] = v[k] ? { id: v[k], display_name: labels[k] || "" } : false; }
-        vals.city = v.city_id ? labels.city_id : (v.city || "");
-        for (const k of ["state_text", "district_text", "subdistrict_text"]) { if (v[k] && this.has(k)) { vals[k] = v[k]; } }
-        this.state.manual = {};
-        for (const [lv, key] of [["state", "state_text"], ["district", "district_text"], ["subdistrict", "subdistrict_text"]]) {
-            if (v[key] && !v[`${lv}_id`]) { this.state.manual[lv] = v[key]; }
+        for (const row of rows) {
+            for (const [key, value] of Object.entries(row.vals)) {
+                if (!this.has(key)) { continue; }
+                before.vals[key] = this.val(key) || (key.endsWith("_id") ? false : "");
+                vals[key] = value;
+            }
+            if (LEVELS.includes(row.key)) {
+                if (row.next && !row.vals[`${row.key}_id`]) { this.state.manual[row.key] = row.next; } else { delete this.state.manual[row.key]; }
+            }
         }
+        this.state.undo = before;
         await this.set(vals);
         await this.loadConfig();
-        // field tidak cocok disorot saat confidence rendah → pengguna dipaksa meninjau
-        const status = p.level === "high" && p.unmatched.length === 0 ? null : "needs_review";
-        if (status) { await this.markReview(); }
+        // bagian yang tidak cocok disorot saat keyakinan rendah → pengguna dipaksa meninjau
+        if (p.level !== "high" || p.unmatched.length) { await this.markReview(); }
         this.state.pasteOpen = false;
+    }
+    async undoParsed() {
+        const { vals, manual } = this.state.undo;
+        this.state.undo = null;
+        this.state.parsed = null;
+        this.state.manual = manual;
+        await this.set(vals);
+        await this.loadConfig();
     }
     isUnmatched(lv) {
         const p = this.state.parsed;

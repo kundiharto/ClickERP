@@ -115,6 +115,22 @@ class Eco(models.Model):
     company_id = fields.Many2one('res.company', default=lambda s: s.env.company)
     color = fields.Integer()
 
+    @api.onchange('product_tmpl_id')
+    def _onchange_product_tmpl_id(self):
+        if self.product_tmpl_id and self.bom_id.product_tmpl_id != self.product_tmpl_id:
+            self.bom_id = self.env['mrp.bom'].search([('product_tmpl_id', '=', self.product_tmpl_id.id)], limit=1)
+
+    @api.onchange('bom_id')
+    def _onchange_bom_id(self):
+        if not self.bom_id:
+            return None
+        self.product_tmpl_id = self.bom_id.product_tmpl_id
+        others = self.search([('bom_id', '=', self.bom_id.id), ('state', 'in', ('draft', 'progress')), ('id', '!=', self._origin.id)])
+        if others:
+            return {'warning': {'title': self.env._('BoM sedang diubah'),
+                                'message': self.env._('Masih ada ECO terbuka untuk BoM ini: %s.', ', '.join(others.mapped('title')))}}
+        return None
+
     @api.model
     def _read_group_stage_ids(self, stages, domain):
         return stages.search([], order=stages._order)

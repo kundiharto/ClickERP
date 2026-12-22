@@ -100,6 +100,10 @@ class ApprovalMixin(models.AbstractModel):
         if cat.has_reference != 'no':
             vals['reference'] = self.display_name
         request = self.env['clickerp.approval.request'].create(vals)
+        # lampiran transaksi ikut, supaya pemohon tidak mengunggah ulang dan penyetuju bisa membacanya
+        for attachment in self.env['ir.attachment'].search([('res_model', '=', self._name), ('res_id', '=', self.id), ('res_field', '=', False)]):
+            attachment.copy({'res_model': request._name, 'res_id': request.id})
+        request.invalidate_recordset(['attachment_count'])
         request.action_confirm()
         self.message_post(body=self.env._('Persetujuan diminta: %s', request.name)) if hasattr(self, 'message_post') else None
         return {'type': 'ir.actions.act_window', 'res_model': request._name, 'res_id': request.id, 'view_mode': 'form'}

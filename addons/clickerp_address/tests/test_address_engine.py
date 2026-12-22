@@ -172,6 +172,16 @@ class TestAddressEngine(TransactionCase):
         self.assertGreaterEqual(r['confidence'], 0.75)
         self.assertEqual(r['unmatched'], [])
 
+    def test_40b_parsed_fields_state_source_and_confidence(self):
+        """Kontrak SmartFill: tiap kolom hasil urai membawa asal dan tingkat keyakinannya (ZF-003/010)."""
+        res = self.svc.parse_raw_address('Jl. Sudirman No. 12, RT 03/RW 05, Kel. Karet, Kec. Setiabudi, Kota Jakarta Selatan, Prov. DKI Jakarta 12920')
+        got = res['fields']
+        self.assertEqual({k: v['value'] for k, v in got.items()}, {k: v for k, v in res['values'].items() if k != 'raw_input'})
+        self.assertEqual((got['city_id']['source'], got['city_id']['confidence']), ('lookup', 'high'))
+        self.assertEqual((got['street']['source'], got['street']['confidence']), ('rule', 'high'))
+        vague = self.svc.parse_raw_address('Kota Antahberantah')['fields']
+        self.assertNotEqual((vague.get('city') or {'confidence': 'low'})['confidence'], 'high')
+
     def test_41_parse_purwokerto(self):
         raw = 'Jl. Gatot Subroto No 5 RT 02 RW 04, Kel. Kranji, Kec. Purwokerto Timur, Kab. Banyumas, Jawa Tengah 53116'
         r = self.svc.parse_raw_address(raw)

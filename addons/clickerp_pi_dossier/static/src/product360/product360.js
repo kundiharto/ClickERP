@@ -26,7 +26,7 @@ export class Product360 extends Component {
     async init() {
         try {
             this.state.header = await this.orm.call(SERVICE, "get_header", [], { template_id: this.templateId });
-            await this.openTab("summary");
+            await this.openTab(this.state.tab);
         } catch (e) {
             this.fail(e);
         } finally {

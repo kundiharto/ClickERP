@@ -52,9 +52,7 @@ class HelpdeskController(http.Controller):
         if not email or '@' not in email or not subject or not (description or '').strip():
             return render('Data kurang', '<h1>Lengkapi data</h1><p><a href="/helpdesk/%s">Kembali</a></p>' % team.id)
         partner = request.env['res.partner']._clickerp_find_or_create(email, customer_name)
-        ticket = request.env['clickerp.helpdesk.ticket'].sudo().create({
-            'name': subject, 'description': '<p>%s</p>' % escape((description or '')[:5000]).replace('\n', '<br/>'),
-            'team_id': team.id, 'partner_id': partner.id, 'partner_email': email})
+        ticket = request.env['clickerp.helpdesk.ticket'].sudo()._clickerp_public_ticket(team, partner, email, subject, (description or '')[:5000])
         return render('Terima kasih', '<h1>Terima kasih</h1><p>Tiket Anda <b>%s</b> sudah kami terima.</p>' % escape(ticket.code))
 
     # ------------------------------------------------------------------ rating

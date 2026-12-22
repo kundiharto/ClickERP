@@ -7,6 +7,8 @@ import uuid
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 
+from odoo.addons.clickerp_ai.models.ai_core import NOT_CONFIGURED
+
 ACCESS = [('none', 'Tidak Ada'), ('view', 'Penampil'), ('edit', 'Editor')]
 
 
@@ -230,6 +232,21 @@ class DocumentFolder(models.Model):
         }
         return self.env['clickerp.ai.service'].ask_json('documents.ai_sort', system, json.dumps(payload, ensure_ascii=False), max_tokens=3000)
 
+    @api.model
+    def _rule_sort(self, docs, candidates):
+        """Tanpa AI: folder yang SEMUA kata namanya ada di nama berkas. Lebih dari satu yang sama cocok = tidak ditebak."""
+        def words(text):
+            return {w for w in re.split(r'[\W_]+', (text or '').lower()) if len(w) > 2}
+        items = []
+        for doc in docs:
+            have = words(doc.name)
+            hits = [(len(words(f.name)), f) for f in candidates if words(f.name) and words(f.name) <= have]
+            best = max((n for n, _f in hits), default=0)
+            top = [f for n, f in hits if n == best]
+            if len(top) == 1:
+                items.append({'id': doc.id, 'folder_id': top[0].id, 'tags': [], 'reason': self.env._('Nama berkas menyebut "%s".', top[0].name)})
+        return {'items': items}
+
     def action_ai_sort(self):
         """Pindahkan dokumen di folder ini ke folder yang cocok dan beri label, memakai AI."""
         self.ensure_one()
@@ -238,7 +255,15 @@ class DocumentFolder(models.Model):
         if not docs:
             raise UserError(self.env._('Tidak ada file di folder ini untuk diurutkan.'))
         candidates = self.search([('section', '=', 'company'), ('id', '!=', self.id)])
-        result = self._ai_sort_ask(docs, candidates)
+        by_rule = False
+        try:
+            result = self._ai_sort_ask(docs, candidates)
+        except UserError as exc:
+            if exc.args[0] != NOT_CONFIGURED:
+                raise
+            result, by_rule = self._rule_sort(docs, candidates), True
+            if not result['items']:
+                raise UserError(self.env._('Tidak ada nama berkas yang menyebut nama folder tujuan. Pindahkan manual, atau aktifkan kunci AI agar isi dokumen ikut dibaca.')) from exc
         tags = {t.name.lower(): t for t in self.env['clickerp.documents.tag'].search([])}
         moved = 0
         for item in result.get('items', []):
@@ -255,7 +280,7 @@ class DocumentFolder(models.Model):
             if vals:
                 doc.write(vals)
                 moved += 1
-                doc.message_post(body=self.env._('Diurutkan oleh AI. %s', item.get('reason') or ''))
+                doc.message_post(body=(self.env._('Diurutkan dengan aturan. %s', item.get('reason') or '') if by_rule else self.env._('Diurutkan oleh AI. %s', item.get('reason') or '')))
         return {'type': 'ir.actions.client', 'tag': 'display_notification', 'params': {
-            'title': self.env._('Urutkan dengan AI'), 'message': self.env._('%s dokumen dirapikan.', moved),
+            'title': self.env._('Urutkan tanpa AI') if by_rule else self.env._('Urutkan dengan AI'), 'message': self.env._('%s dokumen dirapikan.', moved),
             'type': 'success', 'sticky': False}}

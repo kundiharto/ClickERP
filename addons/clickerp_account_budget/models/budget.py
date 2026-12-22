@@ -13,8 +13,8 @@ class ClickerpBudget(models.Model):
     name = fields.Char('Nama Anggaran', required=True, tracking=True)
     company_id = fields.Many2one('res.company', 'Perusahaan', required=True, default=lambda s: s.env.company)
     currency_id = fields.Many2one(related='company_id.currency_id')
-    date_from = fields.Date('Mulai', required=True, tracking=True)
-    date_to = fields.Date('Selesai', required=True, tracking=True)
+    date_from = fields.Date('Mulai', required=True, tracking=True, default=lambda s: s._fiscal_year()['date_from'])
+    date_to = fields.Date('Selesai', required=True, tracking=True, default=lambda s: s._fiscal_year()['date_to'])
     budget_type = fields.Selection([('expense', 'Beban'), ('revenue', 'Pendapatan'), ('both', 'Keduanya')], 'Tipe Anggaran', required=True, default='expense')
     state = fields.Selection([('draft', 'Draf'), ('confirmed', 'Buka'), ('revised', 'Direvisi'), ('canceled', 'Dibatalkan')], 'Status',
                              default='draft', required=True, tracking=True, copy=False)
@@ -25,6 +25,10 @@ class ClickerpBudget(models.Model):
     achieved_amount = fields.Monetary('Tercapai', compute='_compute_totals', currency_field='currency_id')
     committed_amount = fields.Monetary('Berkomitmen', compute='_compute_totals', currency_field='currency_id')
     theoretical_amount = fields.Monetary('Teoritis', compute='_compute_totals', currency_field='currency_id')
+
+    @api.model
+    def _fiscal_year(self):
+        return self.env.company.compute_fiscalyear_dates(fields.Date.context_today(self))
 
     @api.constrains('date_from', 'date_to')
     def _check_dates(self):

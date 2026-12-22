@@ -35,6 +35,8 @@
             <xpath expr="//sheet/group" position="after">
                 <notebook>
                     <page string="Instruksi Kerja" name="clickerp_steps">
+                        <button name="%(clickerp_mrp_shopfloor.action_step_copy)d" type="action" string="Salin langkah dari operasi lain"
+                                class="btn btn-link" invisible="not id" groups="mrp.group_mrp_manager"/>
                         <field name="step_ids">
                             <list string="Langkah" editable="bottom">
                                 <field name="sequence" widget="handle"/>

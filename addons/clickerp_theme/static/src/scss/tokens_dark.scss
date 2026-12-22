@@ -1,0 +1,9 @@
+// Bundel tema gelap: nilai token ada di tokens_dark_values.scss.
+:root { @include ck-dark-tokens; }
+
+// Kotak peringatan Bootstrap tetap berlatar terang di bundel gelap Odoo; samakan dengan token
+@each $name, $tone in (warning: amber, info: blue, danger: rose, success: mint) {
+    .alert-#{$name} { background-color: var(--ck-#{$tone}-soft); color: var(--ck-#{$tone}-ink); border-color: transparent; }
+    .bg-#{$name}-subtle { background-color: var(--ck-#{$tone}-soft) !important; }
+    .text-#{$name}-emphasis { color: var(--ck-#{$tone}-ink) !important; }
+}

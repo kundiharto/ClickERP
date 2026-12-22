@@ -1,3 +1,5 @@
+from dateutil.relativedelta import relativedelta
+
 from odoo import Command, api, fields, models
 from odoo.exceptions import UserError
 
@@ -12,6 +14,30 @@ class AccountMoveLine(models.Model):
 
     deferred_start_date = fields.Date('Mulai Penangguhan', copy=False)
     deferred_end_date = fields.Date('Akhir Penangguhan', copy=False)
+
+    def _clickerp_suggest_deferred_end(self, start):
+        """Tanggal akhir dengan lama yang sama seperti penangguhan terakhir (produk yang sama, lalu akun yang sama)."""
+        self.ensure_one()
+        base = [('deferred_start_date', '!=', False), ('deferred_end_date', '!=', False), ('id', '!=', self._origin.id),
+                ('company_id', '=', self.company_id.id), ('parent_state', '!=', 'cancel')]
+        last = self.browse()
+        for field in ('product_id', 'account_id'):
+            if self[field]:
+                last = self.search(base + [(field, '=', self[field].id)], order='id desc', limit=1)
+            if last:
+                break
+        if not start or not last or last.deferred_end_date < last.deferred_start_date:
+            return False
+        first, after = last.deferred_start_date, last.deferred_end_date + relativedelta(days=1)
+        if first.day == after.day:
+            months = (after.year - first.year) * 12 + after.month - first.month
+            return start + relativedelta(months=months, days=-1)
+        return start + (last.deferred_end_date - first)
+
+    @api.onchange('deferred_start_date')
+    def _onchange_deferred_start_date(self):
+        if self.deferred_start_date and not self.deferred_end_date:
+            self.deferred_end_date = self._clickerp_suggest_deferred_end(self.deferred_start_date)
 
     def _clickerp_deferral_kind(self):
         """'expense' | 'revenue' | None sesuai jenis dokumen dan akun baris."""

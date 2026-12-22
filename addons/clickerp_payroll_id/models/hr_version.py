@@ -1,4 +1,7 @@
 from odoo import api, fields, models
+from odoo.exceptions import ValidationError
+
+from odoo.addons.clickerp_smartfill.lib.identifiers import digits
 
 PTKP_STATUS = [
     ('TK/0', 'TK/0 — Tidak Kawin, 0 tanggungan'), ('TK/1', 'TK/1 — Tidak Kawin, 1 tanggungan'),
@@ -6,6 +9,11 @@ PTKP_STATUS = [
     ('K/0', 'K/0 — Kawin, 0 tanggungan'), ('K/1', 'K/1 — Kawin, 1 tanggungan'),
     ('K/2', 'K/2 — Kawin, 2 tanggungan'), ('K/3', 'K/3 — Kawin, 3 tanggungan'),
 ]
+
+
+# kolom → (label, panjang digit yang sah)
+IDENTITY_NUMBERS = {'l10n_id_npwp': ('NPWP / NIK', (15, 16)), 'l10n_id_bpjs_kes_no': ('No. BPJS Kesehatan', (13,)),
+                    'l10n_id_bpjs_tk_no': ('No. BPJS Ketenagakerjaan', (11,))}
 
 
 class HrVersion(models.Model):
@@ -28,6 +36,21 @@ class HrVersion(models.Model):
         [('1', 'Kelompok I'), ('2', 'Kelompok II'), ('3', 'Kelompok III'), ('4', 'Kelompok IV'), ('5', 'Kelompok V')],
         string='Kelompok Risiko JKK', default='1', groups='hr.group_hr_manager',
         help='Tingkat risiko lingkungan kerja untuk tarif JKK.')
+
+    @api.constrains(*IDENTITY_NUMBERS)
+    def _check_identity_numbers(self):
+        for v in self.sudo():
+            for field, (label, lengths) in IDENTITY_NUMBERS.items():
+                number = digits(v[field])
+                if not v[field]:
+                    continue
+                if len(number) not in lengths:
+                    raise ValidationError(self.env._('%(label)s harus %(len)s digit; yang diisi %(n)s digit.',
+                                                     label=label, len=' atau '.join(map(str, lengths)), n=len(number)))
+                others = self.sudo().search([(field, '!=', False), ('employee_id', '!=', v.employee_id.id), ('company_id', '=', v.company_id.id)])
+                twin = others.filtered(lambda o: digits(o[field]) == number)[:1]
+                if twin:
+                    raise ValidationError(self.env._('%(label)s ini sudah dipakai %(emp)s.', label=label, emp=twin.employee_id.name))
 
     @api.depends('l10n_id_ptkp')
     def _compute_ter_category(self):

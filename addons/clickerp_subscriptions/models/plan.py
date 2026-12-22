@@ -22,7 +22,7 @@ class SubscriptionPlan(models.Model):
     send_invoice_email = fields.Boolean('Kirim Faktur Lewat Email', default=True)
     closable = fields.Boolean('Pelanggan Boleh Menutup', default=True)
     can_renew = fields.Boolean('Pelanggan Boleh Memperpanjang', default=True)
-    price_ids = fields.One2many('clickerp.subscription.plan.price', 'plan_id', 'Harga Berulang')
+    price_ids = fields.One2many('clickerp.subscription.plan.price', 'plan_id', 'Harga Berulang', copy=True)
     subscription_count = fields.Integer(compute='_compute_count')
 
     _check_number = models.Constraint('check(billing_number > 0)', 'Periode penagihan harus lebih dari 0.')
@@ -62,6 +62,11 @@ class SubscriptionPlanPrice(models.Model):
     plan_id = fields.Many2one('clickerp.subscription.plan', required=True, ondelete='cascade')
     product_id = fields.Many2one('product.product', 'Produk', required=True, domain=[('sale_ok', '=', True)])
     price = fields.Float('Harga Berulang', required=True)
+
+    @api.onchange('product_id')
+    def _onchange_product_price(self):
+        if self.product_id and not self.price:
+            self.price = self.product_id.lst_price
 
     _unique = models.Constraint('unique(plan_id, product_id)', 'Produk sudah punya harga pada plan ini.')
 
