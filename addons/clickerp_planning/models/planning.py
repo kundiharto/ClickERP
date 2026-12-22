@@ -2,6 +2,8 @@ from datetime import datetime, timedelta
 
 from dateutil.relativedelta import relativedelta
 
+import pytz
+
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tools import html_escape
@@ -154,14 +156,23 @@ class PlanningSlot(models.Model):
                 raise ValidationError(self.env._('%(who)s sudah punya shift yang bentrok pada waktu tersebut.', who=rec.resource_id.name))
 
     # ------------------------------------------------------------------ templat
-    @api.onchange('template_id', 'start_datetime')
+    @api.onchange('template_id')
     def _onchange_template(self):
         if self.template_id and self.start_datetime:
-            start = self.start_datetime.replace(hour=0, minute=0, second=0) + timedelta(hours=self.template_id.start_time)
+            # jam templat adalah jam setempat pengguna, bukan UTC
+            tz = pytz.timezone(self.env.user.tz or 'UTC')
+            day = pytz.utc.localize(self.start_datetime).astimezone(tz).replace(tzinfo=None, hour=0, minute=0, second=0)
+            start = tz.localize(day + timedelta(hours=self.template_id.start_time)).astimezone(pytz.utc).replace(tzinfo=None)
             self.start_datetime = start
             self.end_datetime = start + timedelta(hours=self.template_id.duration, days=self.template_id.span_days - 1)
-            if self.template_id.role_id:
+            if self.template_id.role_id and not self.role_id:
                 self.role_id = self.template_id.role_id
+
+    @api.onchange('start_datetime')
+    def _onchange_start_keeps_end_valid(self):
+        if self.start_datetime and self.end_datetime and self.end_datetime <= self.start_datetime:
+            tpl = self.template_id
+            self.end_datetime = self.start_datetime + timedelta(hours=tpl.duration or 8, days=(tpl.span_days or 1) - 1)
 
     # ------------------------------------------------------------------ CRUD
     @api.model_create_multi

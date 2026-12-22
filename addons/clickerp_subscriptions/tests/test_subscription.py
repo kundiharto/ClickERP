@@ -184,3 +184,29 @@ class TestSubscription(TransactionCase):
         self.assertFalse(order.is_subscription)
         self.assertEqual(order.sub_state, 'draft')
         self.assertEqual(order.sub_mrr, 0)
+
+
+@tagged('post_install', '-at_install', 'clickerp_subscriptions', 'zf_gate')
+class TestPlanKeepsManualPrice(TransactionCase):
+    """Harga yang diketik pengguna tidak ditimpa harga plan (ZF-039)."""
+
+    def setUp(self):
+        super().setUp()
+        self.plan = self.env.ref('clickerp_subscriptions.plan_monthly')
+        self.product = self.env['product.product'].create({'name': 'Langganan Uji Harga', 'type': 'service', 'list_price': 100000,
+                                                          'clickerp_recurring': True, 'invoice_policy': 'order'})
+        self.env['clickerp.subscription.plan.price'].create({'plan_id': self.plan.id, 'product_id': self.product.id, 'price': 80000})
+        self.customer = self.env['res.partner'].create({'name': 'Pelanggan Harga Manual'})
+
+    def _order(self, price):
+        line = {'product_id': self.product.id, 'product_uom_qty': 1}
+        if price is not None:
+            line['price_unit'] = price
+        return self.env['sale.order'].create({'partner_id': self.customer.id, 'plan_id': self.plan.id, 'order_line': [(0, 0, line)]})
+
+    def test_manual_price_is_kept(self):
+        self.assertEqual(self._order(95000).order_line.price_unit, 95000)
+
+    def test_default_price_gets_plan_price(self):
+        self.assertEqual(self._order(None).order_line.price_unit, 80000)
+        self.assertEqual(self._order(100000).order_line.price_unit, 80000)

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="privilege_pi_creative_manager" model="res.groups.privilege">
+        <field name="name">PI — Manajer Kreatif (Markom)</field>
+        <field name="sequence">92</field>
+        <field name="category_id" ref="clickerp_pi_core.module_category_pi"/>
+    </record>
+    <record id="group_pi_creative_manager" model="res.groups">
+        <field name="name">PI — Manajer Kreatif (Markom)</field>
+        <field name="privilege_id" ref="privilege_pi_creative_manager"/>
+        <field name="implied_ids" eval="[(4, ref('clickerp_pi_core.group_pi_creative'))]"/>
+        <field name="comment">Menyetujui hasil kreatif, menangani eskalasi putaran revisi, dan merilis katalog/brosur. Pembuat dan penyetuju tidak boleh orang yang sama.</field>
+    </record>
+</odoo>

@@ -1,3 +1,4 @@
 from . import test_normalizer
 from . import test_place_providers
 from . import test_dedupe_engine
+from . import test_gate

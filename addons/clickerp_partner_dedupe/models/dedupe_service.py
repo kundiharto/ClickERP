@@ -24,8 +24,8 @@ class PartnerDedupeService(models.AbstractModel):
         P = self.env['ir.config_parameter'].sudo()
         warn = min(max(P.get_float(PARAM + 'warn_threshold', 0.60), 0.05), 0.99)
         high = min(max(P.get_float(PARAM + 'high_threshold', 0.78), warn), 0.99)
-        mode = P.get_str(PARAM + 'override_mode', 'warn')
-        return {'warn': warn, 'high': high, 'mode': mode if mode in ('warn', 'require_reason') else 'warn',
+        mode = P.get_str(PARAM + 'override_mode', 'require_reason')
+        return {'warn': warn, 'high': high, 'mode': mode if mode in ('warn', 'require_reason') else 'require_reason',
                 'public_domains': nz.parse_public_domains(P.get_str(PARAM + 'public_email_domains')),
                 'default_country': (P.get_str(PARAM + 'place_default_country') or 'ID').upper()}
 

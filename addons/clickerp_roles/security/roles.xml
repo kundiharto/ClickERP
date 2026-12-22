@@ -19,7 +19,7 @@
             (4, ref('sales_team.group_sale_salesman_all_leads')), (4, ref('clickerp_marketing_automation.group_marketing_automation_user')),
             (4, ref('mass_mailing.group_mass_mailing_user')), (4, ref('clickerp_sign.group_sign_user')),
             (4, ref('clickerp_appointment.group_appointment_user')),
-            (4, ref('clickerp_pi_core.group_pi_sales'))]"/>
+            (4, ref('clickerp_pi_core.group_pi_sales')), (4, ref('clickerp_pi_core.group_pi_creative'))]"/>
     </record>
 
     <!-- Pembelian & Gudang -->
@@ -110,7 +110,8 @@
             (4, ref('survey.group_survey_manager')), (4, ref('clickerp_l10n_id_tax.group_tax_manager')),
             (4, ref('clickerp_ai_native.group_agent_manager')),
             (4, ref('clickerp_pi_core.group_pi_product_admin')), (4, ref('clickerp_pi_core.group_pi_governance_admin')),
-            (4, ref('clickerp_smartfill.group_smartfill_manager'))]"/>
+            (4, ref('clickerp_smartfill.group_smartfill_manager')),
+            (4, ref('clickerp_pi_creative.group_pi_creative_manager'))]"/>
         <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
     </record>
 </odoo>

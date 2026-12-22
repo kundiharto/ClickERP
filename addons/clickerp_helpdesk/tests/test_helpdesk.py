@@ -1,4 +1,5 @@
 import re
+from unittest.mock import patch
 
 from odoo import fields
 from odoo.exceptions import AccessError, UserError
@@ -237,3 +238,23 @@ class TestHelpdeskHttp(Common, HttpCase):
         self.url_open('/my/tickets/%s/close' % mine.id, data={'csrf_token': self._csrf()})
         mine.invalidate_recordset()
         self.assertTrue(mine.closed)
+
+
+@tagged('post_install', '-at_install', 'clickerp_helpdesk', 'zf_gate')
+class TestClassifyKeepsAgentChoice(TransactionCase):
+    """Klasifikasi AI tidak menimpa prioritas/tipe pilihan agen (ZF-028)."""
+
+    def _classify(self, ticket, spec):
+        with patch.object(type(self.env['clickerp.ai.service']), 'ask_json', return_value=spec):
+            ticket.action_ai_classify()
+
+    def test_keeps_chosen_values_and_fills_empty(self):
+        types = self.env['clickerp.helpdesk.type']
+        mine, other = types.create({'name': 'Tipe Agen Uji'}), types.create({'name': 'Tipe AI Uji'})
+        chosen = self.env['clickerp.helpdesk.ticket'].create({'name': 'Sudah dipilih', 'ticket_type_id': mine.id, 'priority': '3'})
+        self._classify(chosen, {'type': 'Tipe AI Uji', 'priority': '1'})
+        self.assertEqual((chosen.ticket_type_id, chosen.priority), (mine, '3'))
+        self.assertIn('Tipe AI Uji', ' '.join(chosen.message_ids.mapped('body')))
+        empty = self.env['clickerp.helpdesk.ticket'].create({'name': 'Belum dipilih'})
+        self._classify(empty, {'type': 'Tipe AI Uji', 'priority': '2'})
+        self.assertEqual((empty.ticket_type_id, empty.priority), (other, '2'))

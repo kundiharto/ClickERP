@@ -65,13 +65,24 @@ class AccountAsset(models.Model):
                 raise ValidationError('Nilai yang tidak dapat disusutkan tidak boleh melebihi nilai aset.')
 
     # ------------------------------------------------------------------ model → aset
+    applied_model_id = fields.Many2one('account.asset', store=False)   # model terakhir yang diterapkan di form
+
     @api.onchange('model_id')
     def _onchange_model_id(self):
+        """Isi hanya field yang belum diubah pengguna: kosong, masih bawaan, atau masih nilai model sebelumnya."""
         m = self.model_id
         if m:
-            for f in ('method', 'method_number', 'method_period', 'method_progress_factor', 'prorata_computation_type', 'account_asset_id',
-                      'account_depreciation_id', 'account_depreciation_expense_id', 'journal_id', 'analytic_distribution'):
-                self[f] = m[f]
+            names = ['method', 'method_number', 'method_period', 'method_progress_factor', 'prorata_computation_type', 'account_asset_id',
+                     'account_depreciation_id', 'account_depreciation_expense_id', 'journal_id', 'analytic_distribution']
+            defaults = self.default_get(names)
+            previous = self.applied_model_id or self._origin.model_id
+            for f in names:
+                value = self[f]
+                untouched = not value or (previous and value == previous[f]) or (
+                    f in defaults and self._fields[f].convert_to_cache(defaults[f], self) == self._fields[f].convert_to_cache(value, self))
+                if untouched:
+                    self[f] = m[f]
+            self.applied_model_id = m
 
     def _model_vals(self, model):
         return {f: (model[f].id if model._fields[f].type == 'many2one' else model[f]) for f in (

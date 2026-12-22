@@ -79,6 +79,7 @@ Fase 2, 3, dan 4 dapat berjalan **paralel** setelah Fase 1 selesai (tim berbeda)
 **Risiko:** bentuk spesifikasi berbeda tiap kategori (mitigasi: definisi atribut sebagai data, mulai dari 2–3 kategori pilot).
 
 ### Fase 5 — Studio Komunikasi Pemasaran: `clickerp_pi_creative` (M–L)
+**Status (2026-12-22):** dibangun; rincian, penyimpangan, dan yang belum terverifikasi: [../product-intelligence-creative.md](../product-intelligence-creative.md).
 **Lingkup:** Creative Request, Brief terstruktur, jenis permintaan (desain grafis, fotografi produk, produksi video, brosur & katalog, copy/ilustrasi), DAM (perluasan dokumen: jenis aset, hak guna, produk banyak, status kreatif, versi), katalog/brosur tersusun dengan penyematan versi penawaran, Creative Approval, versi aset, ketergantungan menurut jenis materi (Workflow §Tahap H), papan kanban.
 **Acceptance:** materi tanpa harga dapat mulai setelah persetujuan teknis; materi ber-harga tertahan sampai harga disetujui; aset ber-harga otomatis `retired` saat versi berakhir; satu aset banyak produk; revisi berversi dengan batas putaran & eskalasi; hak guna wajib; panduan; uji browser.
 

@@ -149,6 +149,12 @@ class MarketingCampaign(models.Model):
         return self.env[self.model_name].search(self._get_domain(), limit=limit)
 
     # ---------- siklus ----------
+    def _check_replace_activities(self):
+        """Templat/AI menghapus aktivitas lama; wajib disetujui eksplisit."""
+        self.ensure_one()
+        if self.activity_ids and not self.env.context.get('campaign_replace_activities'):
+            raise UserError(self.env._('Kampanye ini sudah berisi aktivitas. Centang "Ganti aktivitas yang sudah ada" untuk menimpanya.'))
+
     def action_start(self):
         for c in self:
             if not c.activity_ids:

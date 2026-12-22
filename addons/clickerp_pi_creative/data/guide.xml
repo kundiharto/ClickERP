@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Panduan pengguna (standar: docs/STANDAR_PANDUAN_PENGGUNA.md) -->
+    <record id="guide_creative_req_new" model="clickerp.guide.rule">
+        <field name="code">guide_creative_req_new</field>
+        <field name="model_id" search="[('model', '=', 'pi.creative.request')]"/>
+        <field name="scope">record</field>
+        <field name="level">action</field>
+        <field name="domain">[('state', '=', 'new')]</field>
+        <field name="title">Isi brief dulu supaya permintaan dapat dimulai</field>
+        <field name="body">Brief menjelaskan audiens dan pesan utama. Tanpa brief siap, produksi tidak bisa dimulai.</field>
+        <field name="steps">Pilih jenis materi dan produk.
+Klik “Buka Brief”, isi Audiens dan Pesan Utama.
+Klik “Brief Siap” di brief.</field>
+        <field name="highlight_buttons">action_new_brief</field>
+        <field name="highlight_fields">product_ids</field>
+    </record>
+    <record id="guide_creative_req_brief_ready" model="clickerp.guide.rule">
+        <field name="code">guide_creative_req_brief_ready</field>
+        <field name="model_id" search="[('model', '=', 'pi.creative.request')]"/>
+        <field name="scope">record</field>
+        <field name="level">action</field>
+        <field name="domain">[('state', '=', 'brief_ready')]</field>
+        <field name="title">Brief siap — mulai produksi bila tidak ada penghalang</field>
+        <field name="body">Syarat mulai bergantung pada jenis materi: foto/video menunggu produk disetujui, brosur menunggu persetujuan teknis, materi ber-harga menunggu harga jual disetujui.</field>
+        <field name="steps">Baca kotak “Penghalang” bila ada.
+Klik “Mulai Produksi”.</field>
+        <field name="highlight_buttons">action_start</field>
+    </record>
+    <record id="guide_creative_req_in_production" model="clickerp.guide.rule">
+        <field name="code">guide_creative_req_in_production</field>
+        <field name="model_id" search="[('model', '=', 'pi.creative.request')]"/>
+        <field name="scope">record</field>
+        <field name="level">action</field>
+        <field name="domain">[('state', '=', 'in_production')]</field>
+        <field name="title">Sedang diproduksi — unggah hasil lalu kirim ke review</field>
+        <field name="body">Hasil harus berupa aset di Pustaka Aset. Setelah kirim ke review, jenis dan produk permintaan terkunci.</field>
+        <field name="steps">Klik tombol “Aset” lalu unggah hasil.
+Isi “Jenis Aset” dan produk pada aset.
+Klik “Kirim ke Review”.</field>
+        <field name="highlight_buttons">action_submit_review</field>
+    </record>
+    <record id="guide_creative_req_review" model="clickerp.guide.rule">
+        <field name="code">guide_creative_req_review</field>
+        <field name="model_id" search="[('model', '=', 'pi.creative.request')]"/>
+        <field name="scope">record</field>
+        <field name="level">info</field>
+        <field name="domain">[('state', '=', 'review')]</field>
+        <field name="title">Menunggu keputusan Manajer Kreatif</field>
+        <field name="body">Hasil sedang ditinjau. Pelaksana dan pemohon review tidak dapat menyetujui hasilnya sendiri.</field>
+        <field name="steps">Tunggu keputusan di Persetujuan.
+Bila Anda Manajer Kreatif, buka permintaan persetujuannya dan putuskan.</field>
+    </record>
+    <record id="guide_creative_req_revision" model="clickerp.guide.rule">
+        <field name="code">guide_creative_req_revision</field>
+        <field name="model_id" search="[('model', '=', 'pi.creative.request')]"/>
+        <field name="scope">record</field>
+        <field name="level">action</field>
+        <field name="domain">[('state', '=', 'revision'), ('escalated', '=', False)]</field>
+        <field name="title">Review meminta revisi — perbaiki lalu kirim lagi</field>
+        <field name="body">Setiap penolakan menghitung satu putaran revisi. Melewati batas, permintaan dieskalasi ke Manajer Kreatif.</field>
+        <field name="steps">Perbaiki aset atau unggah versi baru.
+Klik “Kirim ke Review”.</field>
+        <field name="highlight_buttons">action_submit_review</field>
+    </record>
+    <record id="guide_creative_req_escalated" model="clickerp.guide.rule">
+        <field name="code">guide_creative_req_escalated</field>
+        <field name="model_id" search="[('model', '=', 'pi.creative.request')]"/>
+        <field name="scope">record</field>
+        <field name="level">warning</field>
+        <field name="domain">[('escalated', '=', True)]</field>
+        <field name="title">Putaran revisi melewati batas — menunggu Manajer Kreatif</field>
+        <field name="body">Pekerjaan berhenti sampai manajer memutuskan agar revisi tidak berputar tanpa ujung.</field>
+        <field name="steps">Manajer Kreatif: klik “Izinkan Putaran Tambahan”, atau batalkan permintaan.</field>
+        <field name="highlight_buttons">action_allow_more_revisions</field>
+    </record>
+    <record id="guide_creative_req_approved" model="clickerp.guide.rule">
+        <field name="code">guide_creative_req_approved</field>
+        <field name="model_id" search="[('model', '=', 'pi.creative.request')]"/>
+        <field name="scope">record</field>
+        <field name="level">action</field>
+        <field name="domain">[('state', '=', 'approved')]</field>
+        <field name="title">Disetujui — serahkan hasil</field>
+        <field name="body">Untuk materi ber-harga, sistem memeriksa lagi bahwa versi penawarannya masih aktif. Bila harga sudah berganti, materi harus diperbarui.</field>
+        <field name="steps">Klik “Serahkan Hasil”.</field>
+        <field name="highlight_buttons">action_deliver</field>
+    </record>
+    <record id="guide_creative_req_delivered" model="clickerp.guide.rule">
+        <field name="code">guide_creative_req_delivered</field>
+        <field name="model_id" search="[('model', '=', 'pi.creative.request')]"/>
+        <field name="scope">record</field>
+        <field name="level">success</field>
+        <field name="domain">[('state', '=', 'delivered')]</field>
+        <field name="title">Hasil sudah diserahkan</field>
+        <field name="body">Tidak ada tindakan lagi. Aset tetap di Pustaka Aset dan dapat dipakai selama berstatus Disetujui.</field>
+    </record>
+    <record id="guide_creative_req_cancelled" model="clickerp.guide.rule">
+        <field name="code">guide_creative_req_cancelled</field>
+        <field name="model_id" search="[('model', '=', 'pi.creative.request')]"/>
+        <field name="scope">record</field>
+        <field name="level">info</field>
+        <field name="domain">[('state', '=', 'cancelled')]</field>
+        <field name="title">Permintaan dibatalkan</field>
+        <field name="body">Riwayat tetap tersimpan. Buka kembali bila masih dibutuhkan.</field>
+        <field name="steps">Klik “Buka Kembali” untuk melanjutkan.</field>
+        <field name="highlight_buttons">action_reopen</field>
+    </record>
+    <record id="guide_creative_screen_req" model="clickerp.guide.rule">
+        <field name="code">guide_creative_screen_req</field>
+        <field name="model_id" search="[('model', '=', 'pi.creative.request')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada permintaan kreatif</field>
+        <field name="body">Permintaan kreatif meminta materi pemasaran untuk satu atau banyak produk.</field>
+        <field name="steps">Klik “Baru”, beri judul, pilih jenis materi dan produk.</field>
+    </record>
+    <record id="guide_creative_brief_draft" model="clickerp.guide.rule">
+        <field name="code">guide_creative_brief_draft</field>
+        <field name="model_id" search="[('model', '=', 'pi.creative.brief')]"/>
+        <field name="scope">record</field>
+        <field name="level">action</field>
+        <field name="domain">[('state', '=', 'draft')]</field>
+        <field name="title">Lengkapi brief lalu tandai siap</field>
+        <field name="body">Brief yang sudah siap terkunci; perubahan berikutnya menjadi revisi brief.</field>
+        <field name="steps">Isi Audiens dan Pesan Utama.
+Tambah klaim bila ada.
+Klik “Brief Siap”.</field>
+        <field name="highlight_buttons">action_mark_ready</field>
+        <field name="highlight_fields">audience,key_message</field>
+    </record>
+    <record id="guide_creative_brief_ready" model="clickerp.guide.rule">
+        <field name="code">guide_creative_brief_ready</field>
+        <field name="model_id" search="[('model', '=', 'pi.creative.brief')]"/>
+        <field name="scope">record</field>
+        <field name="level">info</field>
+        <field name="domain">[('state', '=', 'ready')]</field>
+        <field name="title">Brief siap dan terkunci</field>
+        <field name="body">Untuk mengubah isinya, buat revisi brief. Revisi lama tetap tersimpan.</field>
+        <field name="steps">Klik “Buat Revisi Brief” bila isi perlu diubah.</field>
+        <field name="highlight_buttons">action_new_revision</field>
+    </record>
+    <record id="guide_creative_brief_superseded" model="clickerp.guide.rule">
+        <field name="code">guide_creative_brief_superseded</field>
+        <field name="model_id" search="[('model', '=', 'pi.creative.brief')]"/>
+        <field name="scope">record</field>
+        <field name="level">info</field>
+        <field name="domain">[('state', '=', 'superseded')]</field>
+        <field name="title">Brief ini sudah digantikan revisi yang lebih baru</field>
+        <field name="body">Hanya revisi terbaru yang dipakai permintaan.</field>
+    </record>
+    <record id="guide_creative_cat_draft" model="clickerp.guide.rule">
+        <field name="code">guide_creative_cat_draft</field>
+        <field name="model_id" search="[('model', '=', 'pi.catalog')]"/>
+        <field name="scope">record</field>
+        <field name="level">action</field>
+        <field name="domain">[('state', '=', 'draft')]</field>
+        <field name="title">Pilih produk lalu susun katalog</field>
+        <field name="body">Sistem memeriksa kelayakan tiap produk, mengecualikan yang diblokir atau belum siap, dan menyematkan versi penawaran bila memuat harga.</field>
+        <field name="steps">Pilih produk di tab “Produk Dipilih”.
+Centang “Memuat Harga” bila perlu.
+Klik “Susun”.</field>
+        <field name="highlight_buttons">action_compile</field>
+        <field name="highlight_fields">product_ids</field>
+    </record>
+    <record id="guide_creative_cat_compiled" model="clickerp.guide.rule">
+        <field name="code">guide_creative_cat_compiled</field>
+        <field name="model_id" search="[('model', '=', 'pi.catalog')]"/>
+        <field name="scope">record</field>
+        <field name="level">action</field>
+        <field name="domain">[('state', '=', 'compiled')]</field>
+        <field name="title">Katalog tersusun — pilih berkas lalu minta rilis</field>
+        <field name="body">Rilis hanya dapat dilakukan Manajer Kreatif, dan berkasnya harus sudah disetujui.</field>
+        <field name="steps">Pilih “Berkas Katalog (Aset)” hasil desain.
+Pastikan berkas berstatus Disetujui.
+Manajer Kreatif: klik “Rilis”.</field>
+        <field name="highlight_buttons">action_release</field>
+        <field name="highlight_fields">asset_id</field>
+    </record>
+    <record id="guide_creative_cat_released" model="clickerp.guide.rule">
+        <field name="code">guide_creative_cat_released</field>
+        <field name="model_id" search="[('model', '=', 'pi.catalog')]"/>
+        <field name="scope">record</field>
+        <field name="level">success</field>
+        <field name="domain">[('state', '=', 'released')]</field>
+        <field name="title">Katalog dirilis</field>
+        <field name="body">Dipensiunkan otomatis bila versi penawaran tersemat berakhir atau diganti.</field>
+    </record>
+    <record id="guide_creative_cat_retired" model="clickerp.guide.rule">
+        <field name="code">guide_creative_cat_retired</field>
+        <field name="model_id" search="[('model', '=', 'pi.catalog')]"/>
+        <field name="scope">record</field>
+        <field name="level">warning</field>
+        <field name="domain">[('state', '=', 'retired')]</field>
+        <field name="title">Katalog dipensiunkan — susun ulang</field>
+        <field name="body">Katalog tidak boleh dipakai lagi. Buka kembali, susun ulang dengan versi penawaran terbaru, lalu rilis.</field>
+        <field name="steps">Klik “Buka Kembali sebagai Draf”.
+Klik “Susun”.</field>
+        <field name="highlight_buttons">action_reopen</field>
+    </record>
+    <record id="guide_creative_cat_stale" model="clickerp.guide.rule">
+        <field name="code">guide_creative_cat_stale</field>
+        <field name="model_id" search="[('model', '=', 'pi.catalog')]"/>
+        <field name="scope">record</field>
+        <field name="level">warning</field>
+        <field name="domain">[('spec_stale', '=', True), ('state', 'in', ('compiled', 'released'))]</field>
+        <field name="title">Spesifikasi produk berubah sejak katalog disusun</field>
+        <field name="body">Isi berkas mungkin sudah tidak sesuai.</field>
+        <field name="steps">Periksa isi berkas.
+Klik “Susun” ulang.</field>
+        <field name="highlight_buttons">action_compile</field>
+    </record>
+    <record id="guide_creative_screen_cat" model="clickerp.guide.rule">
+        <field name="code">guide_creative_screen_cat</field>
+        <field name="model_id" search="[('model', '=', 'pi.catalog')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada katalog atau brosur</field>
+        <field name="body">Katalog menyusun banyak produk dan menyematkan versi penawaran.</field>
+        <field name="steps">Klik “Baru”, pilih produk, lalu “Susun”.</field>
+    </record>
+    <record id="guide_creative_asset_stale" model="clickerp.guide.rule">
+        <field name="code">guide_creative_asset_stale</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.documents.document')]"/>
+        <field name="scope">record</field>
+        <field name="level">warning</field>
+        <field name="domain">[('pi_spec_stale', '=', True), ('pi_creative_state', '!=', 'retired')]</field>
+        <field name="title">Spesifikasi produk berubah — periksa aset ini</field>
+        <field name="body">Aset dibuat sebelum spesifikasi produk direvisi sehingga isinya mungkin sudah tidak benar.</field>
+        <field name="steps">Bandingkan isi aset dengan spesifikasi terbaru.
+Unggah versi baru bila perlu, atau klik “Tandai Sudah Diperiksa”.</field>
+        <field name="highlight_buttons">action_pi_spec_reviewed</field>
+    </record>
+    <record id="guide_creative_asset_draft" model="clickerp.guide.rule">
+        <field name="code">guide_creative_asset_draft</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.documents.document')]"/>
+        <field name="scope">record</field>
+        <field name="level">action</field>
+        <field name="domain">[('pi_is_asset', '=', True), ('pi_creative_state', 'in', ('draft', 'rejected')), ('pi_request_id', '=', False), ('pi_spec_stale', '=', False)]</field>
+        <field name="title">Aset kreatif masih draf</field>
+        <field name="body">Aset harus disetujui Manajer Kreatif sebelum dipakai. Aset yang memuat harga harus menyematkan versi penawaran aktif.</field>
+        <field name="steps">Pilih produk yang ditampilkan.
+Bila memuat harga, klik “Sematkan Versi Aktif”.
+Klik “Ajukan Persetujuan”.</field>
+        <field name="highlight_buttons">action_pi_submit_asset</field>
+        <field name="highlight_fields">pi_product_ids</field>
+    </record>
+    <record id="guide_creative_asset_retired" model="clickerp.guide.rule">
+        <field name="code">guide_creative_asset_retired</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.documents.document')]"/>
+        <field name="scope">record</field>
+        <field name="level">warning</field>
+        <field name="domain">[('pi_is_asset', '=', True), ('pi_creative_state', '=', 'retired')]</field>
+        <field name="title">Aset dipensiunkan — jangan dipakai</field>
+        <field name="body">Biasanya karena harga pada versi penawarannya berakhir atau diganti. Materi lama dapat menyesatkan pelanggan.</field>
+        <field name="steps">Klik “Buka Kembali sebagai Draf”.
+Unggah versi baru dengan harga terkini.
+Sematkan versi aktif dan ajukan lagi.</field>
+        <field name="highlight_buttons">action_pi_reopen</field>
+    </record>
+    <record id="guide_creative_asset_approved" model="clickerp.guide.rule">
+        <field name="code">guide_creative_asset_approved</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.documents.document')]"/>
+        <field name="scope">record</field>
+        <field name="level">success</field>
+        <field name="domain">[('pi_is_asset', '=', True), ('pi_creative_state', '=', 'approved'), ('pi_spec_stale', '=', False)]</field>
+        <field name="title">Aset disetujui dan boleh dipakai</field>
+        <field name="body">Mengunggah versi file baru mengembalikan status ke Draf dan perlu disetujui ulang.</field>
+    </record>
+    <record id="guide_creative_screen_asset_type" model="clickerp.guide.rule">
+        <field name="code">guide_creative_screen_asset_type</field>
+        <field name="model_id" search="[('model', '=', 'pi.asset.type')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada jenis aset</field>
+        <field name="body">Jenis aset mengelompokkan Pustaka Aset.</field>
+        <field name="steps">Klik “Baru”, beri nama jenis, centang “Memuat Informasi Teknis” bila perlu.</field>
+    </record>
+</odoo>

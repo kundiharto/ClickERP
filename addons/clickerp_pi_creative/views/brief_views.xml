@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pi_creative_brief_form" model="ir.ui.view">
+        <field name="name">pi.creative.brief.form</field>
+        <field name="model">pi.creative.brief</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_mark_ready" type="object" string="Brief Siap" class="oe_highlight" invisible="state != 'draft'"
+                            confirm="Brief akan terkunci. Perubahan berikutnya dibuat sebagai revisi brief baru."/>
+                    <button name="action_derive_from_products" type="object" string="Isi dari Produk" invisible="state != 'draft'"/>
+                    <button name="action_new_revision" type="object" string="Buat Revisi Brief" invisible="state != 'ready'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,ready"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-info" role="alert" invisible="state != 'draft'">
+                        Isi Audiens dan Pesan Utama, lalu klik "Brief Siap". Kata seperti "harga", "diskon", atau "garansi" otomatis menandai materi sebagai ber-harga/berketentuan komersial.
+                    </div>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="request_id" readonly="1"/>
+                            <field name="revision"/>
+                            <field name="detected_dependency"/>
+                        </group>
+                        <group>
+                            <field name="includes_price" readonly="state != 'draft'"/>
+                            <field name="channels" readonly="state != 'draft'"/>
+                            <field name="format_note" readonly="state != 'draft'"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Isi brief">
+                            <field name="audience" readonly="state != 'draft'"/>
+                            <field name="key_message" readonly="state != 'draft'"/>
+                        </group>
+                        <group string="Batasan">
+                            <field name="prohibitions" readonly="state != 'draft'"/>
+                            <field name="references" readonly="state != 'draft'"/>
+                            <field name="source_asset_ids" widget="many2many_tags" readonly="state != 'draft'"/>
+                        </group>
+                    </group>
+                    <field name="autofill_low" invisible="1"/>
+                    <div class="alert alert-warning" role="alert" invisible="not autofill_low">
+                        <strong><field name="autofill_low" readonly="1" class="oe_inline"/> isian otomatis berkeyakinan rendah</strong> — periksa sebelum menandai brief siap (lihat daftar di bawah).
+                    </div>
+                    <separator string="Terisi otomatis (sumber &amp; keyakinan)" invisible="not autofill_ids"/>
+                    <field name="autofill_ids" invisible="not autofill_ids">
+                        <list decoration-warning="confidence == 'low'" create="0" delete="0" edit="0">
+                            <field name="field_label"/>
+                            <field name="value"/>
+                            <field name="source"/>
+                            <field name="confidence" widget="badge" decoration-danger="confidence == 'low'" decoration-success="confidence == 'high'"/>
+                        </list>
+                    </field>
+                    <separator string="Klaim"/>
+                    <field name="claim_ids">
+                        <list editable="bottom">
+                            <field name="text"/>
+                            <field name="source"/>
+                            <field name="verified" widget="boolean"/>
+                            <field name="verified_by"/>
+                            <button name="action_verify" type="object" string="Verifikasi" icon="fa-check" invisible="verified" groups="clickerp_pi_core.group_pi_technical"/>
+                            <button name="action_unverify" type="object" string="Batalkan" icon="fa-undo" invisible="not verified" groups="clickerp_pi_core.group_pi_technical"/>
+                        </list>
+                    </field>
+                    <div class="text-muted small">Verifikasi klaim tidak diwajibkan untuk persetujuan, tetapi klaim yang belum diverifikasi diberi peringatan di permintaan dan review.</div>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_pi_creative_brief_list" model="ir.ui.view">
+        <field name="name">pi.creative.brief.list</field>
+        <field name="model">pi.creative.brief</field>
+        <field name="arch" type="xml">
+            <list create="0">
+                <field name="request_id"/>
+                <field name="revision"/>
+                <field name="state" widget="badge"/>
+                <field name="key_message"/>
+            </list>
+        </field>
+    </record>
+</odoo>
