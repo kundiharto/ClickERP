@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_pi_analytics" name="Analitik" parent="clickerp_pi_core.menu_pi_root" sequence="60" groups="clickerp_pi_core.group_pi_user"/>
+    <record id="action_pi_analytics_demand" model="ir.actions.client">
+        <field name="name">Analitik Permintaan</field>
+        <field name="tag">clickerp_pi_analytics</field>
+        <field name="params" eval="{'area': 'demand'}"/>
+    </record>
+    <menuitem id="menu_pi_analytics_demand" name="Permintaan" parent="menu_pi_analytics" action="action_pi_analytics_demand" sequence="10" groups="clickerp_pi_core.group_pi_sales,clickerp_pi_core.group_pi_purchasing,clickerp_pi_core.group_pi_product_admin"/>
+    <record id="action_pi_analytics_sourcing" model="ir.actions.client">
+        <field name="name">Analitik Sourcing</field>
+        <field name="tag">clickerp_pi_analytics</field>
+        <field name="params" eval="{'area': 'sourcing'}"/>
+    </record>
+    <menuitem id="menu_pi_analytics_sourcing" name="Sourcing" parent="menu_pi_analytics" action="action_pi_analytics_sourcing" sequence="20" groups="clickerp_pi_core.group_pi_cost"/>
+    <record id="action_pi_analytics_commercial" model="ir.actions.client">
+        <field name="name">Analitik Komersial</field>
+        <field name="tag">clickerp_pi_analytics</field>
+        <field name="params" eval="{'area': 'commercial'}"/>
+    </record>
+    <menuitem id="menu_pi_analytics_commercial" name="Komersial" parent="menu_pi_analytics" action="action_pi_analytics_commercial" sequence="30"/>
+    <record id="action_pi_analytics_content" model="ir.actions.client">
+        <field name="name">Analitik Konten</field>
+        <field name="tag">clickerp_pi_analytics</field>
+        <field name="params" eval="{'area': 'content'}"/>
+    </record>
+    <menuitem id="menu_pi_analytics_content" name="Konten" parent="menu_pi_analytics" action="action_pi_analytics_content" sequence="40"/>
+    <record id="action_pi_analytics_presence" model="ir.actions.client">
+        <field name="name">Analitik Kehadiran Digital</field>
+        <field name="tag">clickerp_pi_analytics</field>
+        <field name="params" eval="{'area': 'presence'}"/>
+    </record>
+    <menuitem id="menu_pi_analytics_presence" name="Kehadiran Digital" parent="menu_pi_analytics" action="action_pi_analytics_presence" sequence="50"/>
+    <menuitem id="menu_pi_metric" parent="menu_pi_analytics" action="action_pi_metric" sequence="90"/>
+</odoo>

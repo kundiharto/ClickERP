@@ -1,13 +1,30 @@
+# PR_TERAKHIR — Product Intelligence Fase 7: Analitik & Bantuan AI (`clickerp_pi_analytics`)
+
+Di cabang `feat/pi-analytics` (worktree `pi-analytics`). Sudah digabung ke `master`, belum di-push.
+
+## Yang selesai
+- Modul baru: katalog 45 metrik berdefinisi, lima dasbor (Permintaan, Sourcing, Komersial, Konten, Kehadiran Digital), saran beralasan dan bersumber, prakiraan permintaan, dua pendeteksi anomali (kutipan pemasok, margin), enam alat AI baca-saja, tambahan di Product 360°, Insight, panduan.
+- Modul lain: `clickerp_roles` (dependensi dan tes ujung ke ujung).
+
+## Belum
+- Data trafik dan posisi pencarian (Fase 8); metrik lama pembaruan harga dan pengecualian (sumbernya belum dicatat).
+- Kinerja pada data besar, tampilan ponsel, dan peran selain Administrator di peramban.
+
+## Hasil tes
+`0 failed, 0 error(s)` dari **1.154 tes** (421 + 733): regresi penuh seluruh modul ClickERP pada pemasangan bersih, bahasa Indonesia, dijalankan dalam dua bagian bersamaan. Modul ini: 31 tes, ditambah 2 tes ujung ke ujung di `clickerp_roles`.
+
+---
+
 # PR_TERAKHIR — Product Intelligence Fase 6: Konten & Kehadiran Digital (`clickerp_pi_content`)
 
-Di cabang `feat/pi-content` (worktree `pi-content`). **Belum di-commit.**
+Sudah digabung ke `master`, belum di-push.
 
 ## Yang selesai
 - Modul baru: konten berversi + persetujuan (penulis ≠ penyetuju), ide dari pengetahuan produk, kalender dan antrean publikasi, registri website, URL per produk, publikasi, pemeriksa tautan aman-SSRF terjadwal, penandaan "Perlu Diperbarui", Product 360° tab Digital, Peta Kehadiran, panduan, Insight, hak akses.
 - Modul lain: titik sambung konten di `clickerp_pi_creative/models/product360.py`; `clickerp_roles` (dependensi, grup pada dua paket peran, tes ujung ke ujung, penegakan zero-friction untuk empat model baru).
 
 ## Belum
-- Uji peramban (daftar di `docs/product-intelligence-content.md` §7), termasuk sambungan HTTPS sungguhan dari pemeriksa tautan.
+- Uji alur terbit di peramban (daftar di `docs/product-intelligence-content.md` §7), termasuk sambungan HTTPS sungguhan dari pemeriksa tautan.
 - Konektor CMS, Search Console, bantuan AI menulis.
 
 ## Hasil tes

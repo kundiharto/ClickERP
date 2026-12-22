@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="clickerp_pi_analytics.Dashboard">
+        <div class="pi_analytics o_action overflow-auto p-3">
+            <t t-set="d" t-value="this.state.data"/>
+            <div class="d-flex flex-wrap gap-2 align-items-center mb-1">
+                <h3 class="mb-0 flex-grow-1">Analitik <t t-if="d" t-out="d.label"/></h3>
+                <label class="small text-muted" for="pi_analytics_days">Periode</label>
+                <select id="pi_analytics_days" class="form-select form-select-sm w-auto" t-on-change="(ev) => this.setDays(ev)">
+                    <option t-foreach="[30, 90, 180, 365]" t-as="p" t-key="p" t-att-value="p" t-att-selected="p === this.state.days"><t t-out="p"/> hari terakhir</option>
+                </select>
+                <button class="btn btn-sm btn-outline-secondary" t-on-click="() => this.load()" title="Muat ulang"><i class="oi" data-icon="refresh"/></button>
+            </div>
+            <p class="text-muted">Klik angka untuk melihat datanya, atau tanda tanya untuk melihat arti dan sumbernya.
+                <t t-if="d">Dihitung <t t-out="d.computed_at"/>, sesuai hak akses Anda.</t></p>
+            <ul t-if="d" class="nav nav-tabs mb-3">
+                <li t-foreach="d.areas" t-as="a" t-key="a.id" class="nav-item">
+                    <a href="#" class="nav-link" t-att-class="a.id === this.state.area ? 'active' : ''" t-on-click.prevent="() => this.setArea(a.id)" t-out="a.label"/>
+                </li>
+            </ul>
+            <div t-if="this.state.error" class="alert alert-warning" role="alert" t-out="this.state.error"/>
+            <div t-if="this.state.loading and !d" class="text-muted">Menghitung angka…</div>
+            <div t-if="d" t-att-class="this.state.loading ? 'opacity-50' : ''">
+                <div class="pi_metric_grid mb-4">
+                    <div t-foreach="d.metrics" t-as="m" t-key="m.code" class="card">
+                        <div class="card-body p-3">
+                            <div class="d-flex">
+                                <span class="flex-grow-1 small fw-bold" t-out="m.name"/>
+                                <button class="btn btn-sm btn-link p-0" t-on-click="() => this.toggle(m.code)" title="Arti angka ini" t-att-aria-expanded="this.state.open === m.code ? 'true' : 'false'"><i class="oi" data-icon="help"/></button>
+                            </div>
+                            <div class="my-1">
+                                <a t-if="m.status === 'ok' and m.action" href="#" class="fs-2 fw-bold" t-on-click.prevent="() => this.run(m.action)" t-out="m.display"/>
+                                <span t-elif="m.status === 'ok'" class="fs-2 fw-bold" t-out="m.display"/>
+                                <span t-else="" class="fs-5 text-muted" t-out="m.display"/>
+                            </div>
+                            <div t-if="m.previous_display" class="small" t-att-class="m.trend === 'good' ? 'text-success' : m.trend === 'bad' ? 'text-danger' : 'text-muted'">
+                                <t t-if="m.trend === 'good'">Membaik. </t><t t-elif="m.trend === 'bad'">Memburuk. </t>Periode sebelumnya <t t-out="m.previous_display"/>
+                            </div>
+                            <div t-if="m.note" class="small text-muted" t-out="m.note"/>
+                            <div t-if="this.state.open === m.code" class="small border-top mt-2 pt-2">
+                                <div t-out="m.definition"/>
+                                <div class="mt-1"><b>Rumus:</b> <t t-out="m.formula"/></div>
+                                <div><b>Sumber:</b> <t t-out="m.source"/></div>
+                                <div><b>Penanggung jawab:</b> <t t-out="m.owner"/></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <h5>Saran</h5>
+                <p t-if="!d.recommendations.length" class="text-muted">Tidak ada saran pada periode ini.</p>
+                <div t-foreach="d.recommendations" t-as="r" t-key="r_index" class="alert d-flex align-items-center gap-3 mb-2" t-att-class="'alert-' + r.level" role="status">
+                    <div class="flex-grow-1">
+                        <div class="fw-bold" t-out="r.text"/>
+                        <div><t t-out="r.reason"/></div>
+                        <div class="small">Sumber: <t t-out="r.source"/></div>
+                    </div>
+                    <button t-if="r.action" class="btn btn-sm btn-primary" t-on-click="() => this.run(r.action)">Buka</button>
+                </div>
+                <div t-foreach="d.charts" t-as="c" t-key="c.title" class="card my-4">
+                    <div class="card-body">
+                        <h5 class="mb-0" t-out="c.title"/>
+                        <p class="small text-muted">Sumber: <t t-out="c.source"/>. Selalu 12 bulan; bulan ini belum lengkap.</p>
+                        <p t-if="c.empty" class="text-muted mb-0">Belum ada data dalam 12 bulan terakhir.</p>
+                        <div t-else="" class="pi_chart">
+                            <div t-foreach="c.points" t-as="p" t-key="p.label" class="pi_chart_col">
+                                <div class="pi_chart_track">
+                                    <div class="small" t-out="p.display"/>
+                                    <div class="pi_chart_bar" t-att-style="this.height(c, p)"/>
+                                </div>
+                                <div class="small text-muted" t-out="p.label"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div t-foreach="d.tables" t-as="t" t-key="t.title" class="my-4">
+                    <h5 class="mb-0" t-out="t.title"/>
+                    <p t-if="t.hint" class="small text-muted mb-2" t-out="t.hint"/>
+                    <p t-if="!t.rows.length" class="text-muted" t-out="t.empty"/>
+                    <div t-else="" class="table-responsive">
+                        <table class="table table-sm align-middle">
+                            <thead><tr><th t-foreach="t.columns" t-as="col" t-key="col_index" t-out="col"/></tr></thead>
+                            <tbody>
+                                <tr t-foreach="t.rows" t-as="row" t-key="row_index">
+                                    <td t-foreach="row" t-as="x" t-key="x_index">
+                                        <a t-if="x.open" href="#" t-on-click.prevent="() => this.openRecord(x.open)" t-out="x.text"/>
+                                        <span t-elif="x.badge" class="badge" t-att-class="'text-bg-' + x.badge" t-out="x.text"/>
+                                        <t t-elif="x.text !== undefined" t-out="x.text"/>
+                                        <t t-else="" t-out="x"/>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

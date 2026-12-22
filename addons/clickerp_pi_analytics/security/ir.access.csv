@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_pi_metric_user,pi.metric.user,pi.metric,clickerp_pi_core.group_pi_user,r,
+access_pi_metric_governance,pi.metric.governance,pi.metric,clickerp_pi_core.group_pi_governance_admin,ru,
+access_anomaly_pi_cost,clickerp.anomaly.pi.cost,clickerp.anomaly,,crud,"[] if user.has_group('clickerp_pi_core.group_pi_cost') else [('kind', 'not in', ('pi_quote_price', 'pi_margin_drop'))]"

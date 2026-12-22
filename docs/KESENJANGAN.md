@@ -311,4 +311,8 @@ Rincian, daftar uji manual, dan penyimpangan dari blueprint: `docs/product-intel
 
 ## Status pembangunan: Product Intelligence — Konten & Kehadiran Digital (`clickerp_pi_content`)
 
-Dibangun (Fase 6). Belum ada: konektor CMS, Search Console/Analytics, bantuan AI menulis, pemeriksaan isi halaman tayang, uji peramban. Rincian: [product-intelligence-content.md](product-intelligence-content.md).
+Dibangun (Fase 6). Belum ada: konektor CMS, Search Console/Analytics, bantuan AI menulis, pemeriksaan isi halaman tayang, uji alur terbit di peramban. Rincian: [product-intelligence-content.md](product-intelligence-content.md).
+
+## Status pembangunan: Product Intelligence — Analitik (`clickerp_pi_analytics`)
+
+Dibangun (Fase 7). Belum ada: data trafik dan posisi pencarian (Search Console/Analytics), metrik pengecualian dan lama pembaruan harga (sumbernya belum dicatat), pengukuran kinerja pada data besar. Rincian: [product-intelligence-analytics.md](product-intelligence-analytics.md).
