@@ -174,7 +174,7 @@ flowchart LR
 | 3 | `clickerp_pi_sourcing` | Profil pemasok, kutipan bermasa berlaku, biaya mendarat | Tersedia | [Sourcing](docs/product-intelligence-sourcing.md) |
 | 4 | `clickerp_pi_dossier` | Spesifikasi terstruktur, skor kelengkapan, Product 360° | Tersedia | [Dossier](docs/product-intelligence-dossier.md) |
 | 5 | `clickerp_pi_creative`, `clickerp_pi_creative_inquiry` | Brief kreatif, aset berversi, katalog PDF, tinjauan A/B, tugas lintas departemen | Tersedia | [Creative](docs/product-intelligence-creative.md) |
-| 6 | Konten dan kehadiran digital | Kalender konten, publikasi website, pemantauan tautan | Direncanakan | [Roadmap](docs/product-intelligence/PRODUCT_INTELLIGENCE_IMPLEMENTATION_ROADMAP.md) |
+| 6 | `clickerp_pi_content` | Konten berversi, kalender, URL publikasi website, pemeriksa tautan, Peta Kehadiran | Tersedia (uji peramban belum dijalankan) | [Konten](docs/product-intelligence-content.md) |
 | 7 | Analitik dan bantuan AI | Dasbor permintaan, sourcing, komersial | Direncanakan | [Roadmap](docs/product-intelligence/PRODUCT_INTELLIGENCE_IMPLEMENTATION_ROADMAP.md) |
 
 Penegakan kelayakan pada penawaran penjualan diluncurkan bertahap: **amati → peringatkan → tegakkan**. Bawaannya *amati*, sehingga pekerjaan yang berjalan tidak terganggu.
@@ -302,7 +302,7 @@ ClickERP **belum siap produksi**. Yang perlu diketahui:
 - WhatsApp belum terintegrasi; kanal itu dicatat secara manual.
 - Rincian hal yang belum selesai ada di [PR_TERAKHIR](PR_TERAKHIR.md) dan bagian "belum terverifikasi" tiap dokumen modul.
 
-**Berikutnya:** menyelesaikan temuan [audit kemudahan isian](AUDIT_ZERO_FRICTION.md), lalu Product Intelligence Fase 6 (konten dan kehadiran digital) dan Fase 7 (analitik).
+**Berikutnya:** menyelesaikan temuan [audit kemudahan isian](AUDIT_ZERO_FRICTION.md), uji peramban Fase 6, lalu Product Intelligence Fase 7 (analitik).
 
 ## Lisensi dan atribusi
 

@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pi_content_list" model="ir.ui.view">
+        <field name="name">pi.content.list</field>
+        <field name="model">pi.content</field>
+        <field name="arch" type="xml">
+            <list decoration-warning="state == 'update_needed'" decoration-muted="state == 'archived'">
+                <field name="name"/>
+                <field name="title"/>
+                <field name="type"/>
+                <field name="product_ids" widget="many2many_tags"/>
+                <field name="owner_id" widget="many2one_avatar_user"/>
+                <field name="planned_date"/>
+                <field name="state" widget="badge" decoration-success="state == 'published'" decoration-warning="state == 'update_needed'" decoration-info="state in ('drafting', 'review', 'approved', 'scheduled')"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_pi_content_kanban" model="ir.ui.view">
+        <field name="name">pi.content.kanban</field>
+        <field name="model">pi.content</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" records_draggable="false" group_create="false">
+                <field name="state"/>
+                <templates>
+                    <t t-name="card">
+                        <field name="title" class="fw-bold text-truncate"/>
+                        <div class="text-muted small"><field name="name"/> · <field name="type"/></div>
+                        <div class="mt-1"><field name="product_ids" widget="many2many_tags"/></div>
+                        <div t-if="record.state.raw_value === 'update_needed'" class="text-warning small mt-1"><i class="oi" data-icon="warning"/> Sumber berubah</div>
+                        <div class="d-flex justify-content-between align-items-center mt-2">
+                            <span class="small"><field name="planned_date"/></span>
+                            <field name="owner_id" widget="many2one_avatar_user"/>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="view_pi_content_calendar" model="ir.ui.view">
+        <field name="name">pi.content.calendar</field>
+        <field name="model">pi.content</field>
+        <field name="arch" type="xml">
+            <calendar date_start="planned_date" color="state" mode="month" string="Kalender Konten">
+                <field name="title"/>
+                <field name="type"/>
+                <field name="owner_id"/>
+                <field name="state" filters="1"/>
+                <field name="website_ids" widget="many2many_tags"/>
+            </calendar>
+        </field>
+    </record>
+    <record id="view_pi_content_search" model="ir.ui.view">
+        <field name="name">pi.content.search</field>
+        <field name="model">pi.content</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="title"/>
+                <field name="name"/>
+                <field name="product_ids"/>
+                <field name="website_ids"/>
+                <field name="owner_id"/>
+                <filter name="mine" string="Tulisan saya" domain="[('owner_id', '=', uid)]"/>
+                <filter name="stale" string="Perlu diperbarui" domain="[('state', '=', 'update_needed')]"/>
+                <filter name="open" string="Belum diarsipkan" domain="[('state', '!=', 'archived')]"/>
+                <group>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_type" string="Jenis" context="{'group_by': 'type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="view_pi_content_form" model="ir.ui.view">
+        <field name="name">pi.content.form</field>
+        <field name="model">pi.content</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_plan" type="object" string="Rencanakan" invisible="state != 'idea'" groups="clickerp_pi_core.group_pi_content"/>
+                    <button name="action_start" type="object" string="Mulai Menulis" class="oe_highlight" invisible="state not in ('idea', 'planned')" groups="clickerp_pi_core.group_pi_content"/>
+                    <button name="action_open_version" type="object" string="Buka Isi" class="oe_highlight" invisible="state != 'drafting'"/>
+                    <button name="action_submit" type="object" string="Ajukan" invisible="state != 'drafting'" groups="clickerp_pi_core.group_pi_content"
+                            confirm="Versi ini dikirim ke Manajer Konten. Selama ditinjau isinya terkunci."/>
+                    <button name="action_schedule" type="object" string="Jadwalkan" class="oe_highlight" invisible="state not in ('approved', 'published', 'unpublished')" groups="clickerp_pi_core.group_pi_content"/>
+                    <button name="action_open_publications" type="object" string="Buka Publikasi" invisible="state not in ('scheduled', 'published', 'update_needed')"/>
+                    <button name="action_new_version" type="object" string="Buat Versi Baru" invisible="state not in ('approved', 'scheduled', 'published', 'update_needed', 'unpublished')" groups="clickerp_pi_core.group_pi_content"
+                            confirm="Versi baru disalin dari yang disetujui. Halaman yang sudah tayang tidak berubah sampai versi baru diterbitkan."/>
+                    <button name="action_archive_content" type="object" string="Arsipkan" invisible="state == 'archived'" groups="clickerp_pi_core.group_pi_content"
+                            confirm="Arsipkan konten ini? Publikasi terjadwal dibatalkan."/>
+                    <button name="action_restore" type="object" string="Pulihkan" invisible="state != 'archived'" groups="clickerp_pi_core.group_pi_content"/>
+                    <field name="state" widget="statusbar" statusbar_visible="idea,planned,drafting,review,approved,scheduled,published"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_versions" type="object" class="oe_stat_button" icon="history" invisible="not id">
+                            <field name="version_count" widget="statinfo" string="Versi"/>
+                        </button>
+                        <button name="action_open_publications" type="object" class="oe_stat_button" icon="link" invisible="not id">
+                            <field name="publication_count" widget="statinfo" string="Publikasi"/>
+                        </button>
+                    </div>
+                    <div class="alert alert-warning" role="alert" invisible="not update_reason">
+                        <strong>Alasan perlu diperbarui:</strong> <field name="update_reason" readonly="1" nolabel="1"/>
+                    </div>
+                    <div class="oe_title"><label for="title"/><h1><field name="title" placeholder="mis. Cara kerja anemometer hot-wire"/></h1><h3><field name="name"/></h3></div>
+                    <group>
+                        <group string="Konten">
+                            <field name="type"/>
+                            <field name="product_ids" widget="many2many_tags" readonly="state not in ('idea', 'planned', 'drafting')"/>
+                            <field name="keywords"/>
+                            <field name="commercial_dependency"/>
+                        </group>
+                        <group string="Rencana terbit">
+                            <field name="website_ids" widget="many2many_tags"/>
+                            <field name="planned_date"/>
+                            <field name="due_date"/>
+                            <field name="owner_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="asset_ids" widget="many2many_tags" readonly="state not in ('idea', 'planned', 'drafting')"/>
+                        <field name="article_ids" widget="many2many_tags"/>
+                    </group>
+                    <notebook>
+                        <page string="Fakta Produk" name="facts">
+                            <field name="product_facts" readonly="1" nolabel="1"/>
+                        </page>
+                        <page string="Versi" name="versions">
+                            <field name="version_ids" readonly="1">
+                                <list>
+                                    <field name="version_no"/>
+                                    <field name="title"/>
+                                    <field name="state" widget="badge"/>
+                                    <field name="approved_by"/>
+                                    <field name="approved_at"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Publikasi" name="publications">
+                            <field name="publication_ids" readonly="1">
+                                <list>
+                                    <field name="website_id"/>
+                                    <field name="url" widget="url"/>
+                                    <field name="state" widget="badge"/>
+                                    <field name="published_at"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_pi_content" model="ir.actions.act_window">
+        <field name="name">Konten</field>
+        <field name="res_model">pi.content</field>
+        <field name="view_mode">kanban,list,form,calendar</field>
+        <field name="context">{'search_default_open': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada konten</p>
+            <p>Klik "Baru" dan isi judulnya, atau buka menu "Ide Konten" untuk mengambil ide dari pengetahuan produk.</p>
+        </field>
+    </record>
+    <record id="action_pi_content_calendar" model="ir.actions.act_window">
+        <field name="name">Kalender Konten</field>
+        <field name="res_model">pi.content</field>
+        <field name="view_mode">calendar,list,form</field>
+        <field name="context">{'search_default_open': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada konten terjadwal</p>
+            <p>Isi "Rencana Terbit" pada konten agar muncul di kalender.</p>
+        </field>
+    </record>
+
+    <record id="view_pi_content_version_list" model="ir.ui.view">
+        <field name="name">pi.content.version.list</field>
+        <field name="model">pi.content.version</field>
+        <field name="arch" type="xml">
+            <list create="false">
+                <field name="content_id"/>
+                <field name="version_no"/>
+                <field name="title"/>
+                <field name="state" widget="badge" decoration-success="state == 'approved'" decoration-danger="state == 'rejected'"/>
+                <field name="approved_by"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_pi_content_version_form" model="ir.ui.view">
+        <field name="name">pi.content.version.form</field>
+        <field name="model">pi.content.version</field>
+        <field name="arch" type="xml">
+            <form create="false">
+                <header>
+                    <button name="action_submit" type="object" string="Ajukan" class="oe_highlight" invisible="state not in ('draft', 'rejected')" groups="clickerp_pi_core.group_pi_content"
+                            confirm="Versi ini dikirim ke Manajer Konten. Selama ditinjau isinya terkunci."/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,in_review,approved"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h2><field name="content_id" readonly="1"/> · V<field name="version_no" class="oe_inline"/></h2></div>
+                    <group>
+                        <field name="title" readonly="state not in ('draft', 'rejected')"/>
+                        <field name="offer_version_ids" widget="many2many_tags" readonly="state not in ('draft', 'rejected')"/>
+                    </group>
+                    <notebook>
+                        <page string="Isi" name="body">
+                            <field name="body" readonly="state not in ('draft', 'rejected')"/>
+                        </page>
+                        <page string="SEO" name="seo">
+                            <div class="alert alert-info" role="alert" invisible="not seo_warnings">Saran: <field name="seo_warnings" nolabel="1" class="oe_inline"/></div>
+                            <group>
+                                <field name="seo_title" readonly="state not in ('draft', 'rejected')"/>
+                                <field name="seo_description" readonly="state not in ('draft', 'rejected')"/>
+                                <field name="seo_slug" readonly="state not in ('draft', 'rejected')"/>
+                            </group>
+                        </page>
+                        <page string="Jejak" name="trace">
+                            <group>
+                                <field name="submitter_id"/>
+                                <field name="approval_request_id"/>
+                                <field name="approved_by"/>
+                                <field name="approved_at"/>
+                                <field name="content_hash"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_pi_content_version" model="ir.actions.act_window">
+        <field name="name">Versi Konten</field>
+        <field name="res_model">pi.content.version</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada versi konten</p>
+            <p>Versi dibuat saat Anda klik "Mulai Menulis" pada sebuah konten.</p>
+        </field>
+    </record>
+</odoo>

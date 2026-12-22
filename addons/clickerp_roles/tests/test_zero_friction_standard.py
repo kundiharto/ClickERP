@@ -18,7 +18,7 @@ TIERS = {'primary', 'secondary', 'advanced'}
 # Modul baru: setiap model kerjanya wajib ≤ BUDGET field wajib saat draf. Jangan dikurangi.
 ZERO_FRICTION_ENFORCED_MODULES = {'clickerp_smartfill'}
 # Model dari modul lama yang sudah patuh dan dikunci agar tidak mundur.
-ZERO_FRICTION_ENFORCED_MODELS = {'pi.inquiry', 'pi.inquiry.line'}
+ZERO_FRICTION_ENFORCED_MODELS = {'pi.inquiry', 'pi.inquiry.line', 'pi.content', 'pi.website', 'pi.product.website', 'pi.publication'}
 
 
 @tagged('post_install', '-at_install', 'clickerp_roles')

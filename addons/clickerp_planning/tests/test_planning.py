@@ -203,7 +203,7 @@ class TestPlanningBundle(HttpCase):
         nodes = self.env['ir.qweb']._get_asset_nodes('web.assets_backend', js=True, css=False)
         urls = [attrs.get('src') for _tag, attrs in nodes if attrs.get('src')]
         self.assertTrue(urls)
-        content = ''.join(self.url_open(u).text for u in urls)
+        content = ''.join(self.url_open(u, timeout=120).text for u in urls)  # kompilasi aset pertama bisa lama
         self.assertIn('clickerp_planning_grid', content)
         self.assertIn('clickerp_planning.Grid', content)
 

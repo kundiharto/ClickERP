@@ -40,3 +40,5 @@ Mencabut peran mencabut seluruh paketnya (diuji). Pengguna yang butuh hak tambah
 - Matriks peran: grup yang harus dan tidak boleh dimiliki tiap peran.
 - Akses fungsional: mis. Agen Layanan tidak dapat membaca faktur/batch gaji; Akuntan tidak dapat membaca tiket Helpdesk; Staf SDM tidak dapat membaca pesanan penjualan.
 - Isolasi perusahaan: 16 model yang sebelumnya terbuka kini punya aturan perusahaan; diuji perilakunya pada Helpdesk, Planning, dan Mutu.
+
+**Konten & Kehadiran Digital** (`clickerp_pi_content`) menambah grup **PI — Manajer Konten & Web** (implisit memuat PI — Konten). Paket peran: Staf Penjualan & Pemasaran → PI Konten; Administrator ClickERP → Manajer Konten. Hanya Manajer Konten (dan Admin Tata Kelola) yang mendaftarkan website; **penulis tidak dapat menyetujui tulisannya sendiri**.

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="clickerp_pi_content.PresenceMap">
+        <div class="pi_presence o_action overflow-auto p-3">
+            <h3 class="mb-1">Peta Kehadiran Digital</h3>
+            <p class="text-muted">Produk di baris, website di kolom. Klik sebuah sel untuk melihat URL, versi, dan hasil pemeriksaan tautan.</p>
+            <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+                <input type="search" class="form-control pi_presence_search" placeholder="Cari nama atau kode produk" t-att-value="this.state.search" t-on-change="(ev) => this.onSearch(ev)"/>
+                <button class="btn btn-sm" t-att-class="this.state.only === 'all' ? 'btn-primary' : 'btn-outline-secondary'" t-on-click="() => this.filter('all')">Semua</button>
+                <t t-set="d" t-value="this.state.data"/>
+                <t t-if="d">
+                    <button class="btn btn-sm" t-att-class="this.state.only === 'broken' ? 'btn-primary' : 'btn-outline-secondary'" t-on-click="() => this.filter('broken')">Tautan rusak (<t t-out="d.counts.broken"/>)</button>
+                    <button class="btn btn-sm" t-att-class="this.state.only === 'stale' ? 'btn-primary' : 'btn-outline-secondary'" t-on-click="() => this.filter('stale')">Usang (<t t-out="d.counts.stale"/>)</button>
+                    <button class="btn btn-sm" t-att-class="this.state.only === 'missing' ? 'btn-primary' : 'btn-outline-secondary'" t-on-click="() => this.filter('missing')">Belum tampil (<t t-out="d.counts.missing"/>)</button>
+                </t>
+                <button class="btn btn-sm btn-outline-secondary" t-on-click="this.load" title="Muat ulang"><i class="oi" data-icon="refresh"/></button>
+            </div>
+            <div t-if="this.state.loading and !this.state.data" class="text-muted">Memuat Peta Kehadiran…</div>
+            <t t-if="this.state.data">
+                <div t-if="!this.state.data.websites.length" class="alert alert-info">Belum ada website terdaftar. Daftarkan di Kehadiran Digital, menu Website.</div>
+                <div t-elif="!this.state.data.rows.length" class="alert alert-info">Belum ada produk pada tampilan ini. Catat URL lewat menu "Tempel Daftar URL", atau cari produk di atas.</div>
+                <div t-else="" class="table-responsive">
+                    <table class="table table-sm table-bordered align-middle">
+                        <thead>
+                            <tr>
+                                <th>Produk</th>
+                                <th t-foreach="this.state.data.websites" t-as="w" t-key="w.id" class="text-center" t-att-title="w.host" t-out="w.name"/>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="this.state.data.rows" t-as="row" t-key="row.id">
+                                <td><a href="#" t-on-click.prevent="() => this.openRecord('product.template', row.id)" t-out="row.name"/> <span t-if="row.code" class="text-muted small" t-out="row.code"/></td>
+                                <td t-foreach="this.state.data.websites" t-as="w" t-key="w.id" class="text-center pi_presence_cell" t-on-click="() => this.openCell(row, w)">
+                                    <t t-set="c" t-value="this.cell(row, w)"/>
+                                    <t t-if="c.status !== 'none'">
+                                        <span class="badge" t-att-class="'text-bg-' + c.badge" t-out="c.label"/>
+                                        <div t-if="c.date" class="small text-muted" t-out="c.date"/>
+                                    </t>
+                                    <span t-else="" class="text-muted">—</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="d-flex gap-2 align-items-center">
+                        <span class="small text-muted"><t t-out="this.state.data.total"/> produk</span>
+                        <button t-if="this.state.data.offset" class="btn btn-sm btn-outline-secondary" t-on-click="() => this.page(-1)">Sebelumnya</button>
+                        <button t-if="this.state.data.offset + this.state.data.limit &lt; this.state.data.total" class="btn btn-sm btn-outline-secondary" t-on-click="() => this.page(1)">Berikutnya</button>
+                    </div>
+                </div>
+            </t>
+            <div t-if="this.state.detail" class="card mt-3">
+                <t t-set="x" t-value="this.state.detail"/>
+                <div class="card-header d-flex">
+                    <span class="fw-bold flex-grow-1"><t t-out="x.product"/> · <t t-out="x.website"/></span>
+                    <button class="btn btn-sm btn-link" t-on-click="() => this.state.detail = null" title="Tutup"><i class="oi" data-icon="close"/></button>
+                </div>
+                <div class="card-body">
+                    <div t-if="x.mapping">
+                        <div><b>Halaman produk:</b> <a t-if="x.mapping.url" t-att-href="x.mapping.url" target="_blank" rel="noopener noreferrer" t-out="x.mapping.url"/><span t-else="">URL belum dicatat</span></div>
+                        <div class="small text-muted">HTTP <t t-out="x.mapping.http_status"/> · diperiksa <t t-out="x.mapping.checked or '-'"/> <t t-out="x.mapping.error"/></div>
+                        <button class="btn btn-sm btn-outline-primary mt-1" t-on-click="() => this.openRecord('pi.product.website', x.mapping.id)">Buka halaman produk</button>
+                    </div>
+                    <button t-else="" class="btn btn-sm btn-outline-primary" t-on-click="this.newMapping">Catat halaman di website ini</button>
+                    <table t-if="x.publications.length" class="table table-sm mt-3 mb-0">
+                        <thead><tr><th>Konten</th><th>Versi</th><th>Status</th><th>Tanggal</th><th>URL</th><th>Catatan</th></tr></thead>
+                        <tbody>
+                            <tr t-foreach="x.publications" t-as="p" t-key="p.id">
+                                <td><a href="#" t-on-click.prevent="() => this.openRecord('pi.publication', p.id)" t-out="p.title"/></td>
+                                <td>V<t t-out="p.version"/></td>
+                                <td t-out="p.state"/>
+                                <td t-out="p.date"/>
+                                <td><a t-if="p.url" t-att-href="p.url" target="_blank" rel="noopener noreferrer" t-out="p.url"/></td>
+                                <td t-out="p.reason"/>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

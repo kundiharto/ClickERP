@@ -309,3 +309,6 @@ Rincian, daftar uji manual, dan penyimpangan dari blueprint: `docs/product-intel
 - **Belum dibangun:** snapshot & dampak penawaran pelanggan (`pi.quote.*`), sinkron pricelist, matriks persetujuan berjenjang, hubungan ke `clickerp_l10n_id_tax`, responsivitas pemasok, ekstraksi dari lampiran/PDF.
 - **Belum diverifikasi:** konkurensi dua koneksi, kinerja data besar, ekstraksi AI dengan penyedia nyata, persetujuan lewat layar Persetujuan di peramban, peran selain Administrator di peramban.
 
+## Status pembangunan: Product Intelligence — Konten & Kehadiran Digital (`clickerp_pi_content`)
+
+Dibangun (Fase 6). Belum ada: konektor CMS, Search Console/Analytics, bantuan AI menulis, pemeriksaan isi halaman tayang, uji peramban. Rincian: [product-intelligence-content.md](product-intelligence-content.md).

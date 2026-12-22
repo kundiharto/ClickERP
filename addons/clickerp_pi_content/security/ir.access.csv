@@ -1,0 +1,23 @@
+id,name,model_id,group_id/id,operation,domain
+access_pi_website_user,pi.website.user,pi.website,clickerp_pi_core.group_pi_user,r,
+access_pi_website_manager,pi.website.manager,pi.website,group_pi_content_manager,crud,
+access_pi_website_governance,pi.website.governance,pi.website,clickerp_pi_core.group_pi_governance_admin,crud,
+access_pi_website_company,pi.website.company,pi.website,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_pi_product_website_user,pi.product.website.user,pi.product.website,clickerp_pi_core.group_pi_user,r,
+access_pi_product_website_content,pi.product.website.content,pi.product.website,clickerp_pi_core.group_pi_content,crud,
+access_pi_product_website_company,pi.product.website.company,pi.product.website,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_pi_content_user,pi.content.user,pi.content,clickerp_pi_core.group_pi_user,r,
+access_pi_content_content,pi.content.content,pi.content,clickerp_pi_core.group_pi_content,crud,
+access_pi_content_company,pi.content.company,pi.content,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_pi_content_version_user,pi.content.version.user,pi.content.version,clickerp_pi_core.group_pi_user,r,
+access_pi_content_version_content,pi.content.version.content,pi.content.version,clickerp_pi_core.group_pi_content,crud,
+access_pi_content_version_company,pi.content.version.company,pi.content.version,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_pi_publication_user,pi.publication.user,pi.publication,clickerp_pi_core.group_pi_user,r,
+access_pi_publication_content,pi.publication.content,pi.publication,clickerp_pi_core.group_pi_content,crud,
+access_pi_publication_company,pi.publication.company,pi.publication,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_pi_link_check_user,pi.link.check.user,pi.link.check,clickerp_pi_core.group_pi_user,r,
+access_pi_link_check_company,pi.link.check.company,pi.link.check,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_pi_content_url_wizard_content,pi.content.url.wizard.content,pi.content.url.wizard,clickerp_pi_core.group_pi_content,crud,
+access_pi_content_url_line_content,pi.content.url.line.content,pi.content.url.line,clickerp_pi_core.group_pi_content,crud,
+access_pi_content_idea_wizard_content,pi.content.idea.wizard.content,pi.content.idea.wizard,clickerp_pi_core.group_pi_content,crud,
+access_pi_content_idea_line_content,pi.content.idea.line.content,pi.content.idea.line,clickerp_pi_core.group_pi_content,crud,

@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Panduan pengguna (standar: docs/STANDAR_PANDUAN_PENGGUNA.md) -->
+    <record id="guide_content_idea" model="clickerp.guide.rule">
+        <field name="code">guide_content_idea</field>
+        <field name="model_id" search="[('model', '=', 'pi.content')]"/>
+        <field name="scope">record</field>
+        <field name="level">action</field>
+        <field name="domain">[('state', '=', 'idea')]</field>
+        <field name="title">Ide baru — putuskan akan dikerjakan atau tidak</field>
+        <field name="body">Lengkapi produk dan website tujuan agar fakta produk dan jadwal tersedia.</field>
+        <field name="steps">Pilih "Produk" dan "Website Tujuan".
+Klik “Mulai Menulis”, atau isi "Rencana Terbit" lalu klik “Rencanakan”.</field>
+        <field name="highlight_buttons">action_start</field>
+        <field name="highlight_fields">product_ids</field>
+    </record>
+    <record id="guide_content_planned" model="clickerp.guide.rule">
+        <field name="code">guide_content_planned</field>
+        <field name="model_id" search="[('model', '=', 'pi.content')]"/>
+        <field name="scope">record</field>
+        <field name="level">action</field>
+        <field name="domain">[('state', '=', 'planned')]</field>
+        <field name="title">Sudah direncanakan — mulai menulis</field>
+        <field name="body">Kerangka awal dibuat dari spesifikasi terverifikasi.</field>
+        <field name="steps">Klik “Mulai Menulis”.</field>
+        <field name="highlight_buttons">action_start</field>
+    </record>
+    <record id="guide_content_drafting" model="clickerp.guide.rule">
+        <field name="code">guide_content_drafting</field>
+        <field name="model_id" search="[('model', '=', 'pi.content')]"/>
+        <field name="scope">record</field>
+        <field name="level">action</field>
+        <field name="domain">[('state', '=', 'drafting')]</field>
+        <field name="title">Sedang ditulis — lengkapi isi lalu ajukan</field>
+        <field name="body">Fakta produk terkini ada di tab “Fakta Produk”. Bila isi memuat harga, pilih versi penawaran yang dikutip.</field>
+        <field name="steps">Klik “Buka Isi” dan tulis.
+Kembali ke konten lalu klik “Ajukan”.</field>
+        <field name="highlight_buttons">action_open_version,action_submit</field>
+    </record>
+    <record id="guide_content_review" model="clickerp.guide.rule">
+        <field name="code">guide_content_review</field>
+        <field name="model_id" search="[('model', '=', 'pi.content')]"/>
+        <field name="scope">record</field>
+        <field name="level">info</field>
+        <field name="domain">[('state', '=', 'review')]</field>
+        <field name="title">Menunggu keputusan Manajer Konten</field>
+        <field name="body">Isi terkunci selama ditinjau. Penulis tidak dapat menyetujui tulisannya sendiri.</field>
+        <field name="steps">Tunggu keputusan di Persetujuan.
+Bila Anda Manajer Konten, buka permintaan persetujuannya dan putuskan.</field>
+    </record>
+    <record id="guide_content_approved" model="clickerp.guide.rule">
+        <field name="code">guide_content_approved</field>
+        <field name="model_id" search="[('model', '=', 'pi.content')]"/>
+        <field name="scope">record</field>
+        <field name="level">action</field>
+        <field name="domain">[('state', '=', 'approved')]</field>
+        <field name="title">Disetujui — jadwalkan ke website</field>
+        <field name="body">Sumber diperiksa ulang saat dijadwalkan dan saat terbit.</field>
+        <field name="steps">Pilih "Website Tujuan".
+Klik “Jadwalkan”.</field>
+        <field name="highlight_buttons">action_schedule</field>
+        <field name="highlight_fields">website_ids</field>
+    </record>
+    <record id="guide_content_scheduled" model="clickerp.guide.rule">
+        <field name="code">guide_content_scheduled</field>
+        <field name="model_id" search="[('model', '=', 'pi.content')]"/>
+        <field name="scope">record</field>
+        <field name="level">action</field>
+        <field name="domain">[('state', '=', 'scheduled')]</field>
+        <field name="title">Terjadwal — tayangkan halaman lalu catat URL-nya</field>
+        <field name="body">Sistem belum mengirim otomatis ke website; halaman ditayangkan manual.</field>
+        <field name="steps">Klik “Buka Publikasi”.
+Isi "URL" lalu klik “Catat Terbit”.</field>
+        <field name="highlight_buttons">action_open_publications</field>
+    </record>
+    <record id="guide_content_published" model="clickerp.guide.rule">
+        <field name="code">guide_content_published</field>
+        <field name="model_id" search="[('model', '=', 'pi.content')]"/>
+        <field name="scope">record</field>
+        <field name="level">success</field>
+        <field name="domain">[('state', '=', 'published')]</field>
+        <field name="title">Sudah terbit</field>
+        <field name="body">Perubahan spesifikasi, penawaran, atau aset akan menandai konten ini untuk diperbarui.</field>
+    </record>
+    <record id="guide_content_update_needed" model="clickerp.guide.rule">
+        <field name="code">guide_content_update_needed</field>
+        <field name="model_id" search="[('model', '=', 'pi.content')]"/>
+        <field name="scope">record</field>
+        <field name="level">warning</field>
+        <field name="domain">[('state', '=', 'update_needed')]</field>
+        <field name="title">Sumber informasi berubah — perbarui konten</field>
+        <field name="body">Halaman yang tayang mungkin memuat informasi lama. Baca “Alasan perlu diperbarui”.</field>
+        <field name="steps">Klik “Buat Versi Baru”.
+Perbaiki isinya, ajukan, lalu terbitkan lagi.</field>
+        <field name="highlight_buttons">action_new_version</field>
+    </record>
+    <record id="guide_content_unpublished" model="clickerp.guide.rule">
+        <field name="code">guide_content_unpublished</field>
+        <field name="model_id" search="[('model', '=', 'pi.content')]"/>
+        <field name="scope">record</field>
+        <field name="level">info</field>
+        <field name="domain">[('state', '=', 'unpublished')]</field>
+        <field name="title">Sudah ditarik dari semua website</field>
+        <field name="body"> Konten dapat diperbarui atau diarsipkan.</field>
+        <field name="steps">Klik “Buat Versi Baru” untuk menerbitkan lagi, atau “Arsipkan”.</field>
+    </record>
+    <record id="guide_content_archived" model="clickerp.guide.rule">
+        <field name="code">guide_content_archived</field>
+        <field name="model_id" search="[('model', '=', 'pi.content')]"/>
+        <field name="scope">record</field>
+        <field name="level">info</field>
+        <field name="domain">[('state', '=', 'archived')]</field>
+        <field name="title">Diarsipkan</field>
+        <field name="body">Klik “Pulihkan” bila ingin dikerjakan lagi.</field>
+        <field name="highlight_buttons">action_restore</field>
+    </record>
+    <record id="guide_version_draft" model="clickerp.guide.rule">
+        <field name="code">guide_version_draft</field>
+        <field name="model_id" search="[('model', '=', 'pi.content.version')]"/>
+        <field name="scope">record</field>
+        <field name="level">action</field>
+        <field name="domain">[('state', '=', 'draft')]</field>
+        <field name="title">Tulis isinya, lalu ajukan</field>
+        <field name="body">Setelah disetujui, versi ini tidak dapat diubah.</field>
+        <field name="steps">Isi "Isi" dan tab “SEO”.
+Klik “Ajukan”.</field>
+        <field name="highlight_buttons">action_submit</field>
+    </record>
+    <record id="guide_version_in_review" model="clickerp.guide.rule">
+        <field name="code">guide_version_in_review</field>
+        <field name="model_id" search="[('model', '=', 'pi.content.version')]"/>
+        <field name="scope">record</field>
+        <field name="level">info</field>
+        <field name="domain">[('state', '=', 'in_review')]</field>
+        <field name="title">Sedang ditinjau — isi terkunci</field>
+        <field name="body">Keputusan dibuat oleh Manajer Konten.</field>
+    </record>
+    <record id="guide_version_approved" model="clickerp.guide.rule">
+        <field name="code">guide_version_approved</field>
+        <field name="model_id" search="[('model', '=', 'pi.content.version')]"/>
+        <field name="scope">record</field>
+        <field name="level">success</field>
+        <field name="domain">[('state', '=', 'approved')]</field>
+        <field name="title">Disetujui — tidak dapat diubah</field>
+        <field name="body">Untuk mengubah, klik “Buat Versi Baru” di konten.</field>
+    </record>
+    <record id="guide_version_rejected" model="clickerp.guide.rule">
+        <field name="code">guide_version_rejected</field>
+        <field name="model_id" search="[('model', '=', 'pi.content.version')]"/>
+        <field name="scope">record</field>
+        <field name="level">action</field>
+        <field name="domain">[('state', '=', 'rejected')]</field>
+        <field name="title">Ditolak — perbaiki lalu ajukan lagi</field>
+        <field name="body">Baca alasan pada permintaan persetujuan.</field>
+        <field name="steps">Perbaiki isinya.
+Klik “Ajukan”.</field>
+        <field name="highlight_buttons">action_submit</field>
+    </record>
+    <record id="guide_version_superseded" model="clickerp.guide.rule">
+        <field name="code">guide_version_superseded</field>
+        <field name="model_id" search="[('model', '=', 'pi.content.version')]"/>
+        <field name="scope">record</field>
+        <field name="level">info</field>
+        <field name="domain">[('state', '=', 'superseded')]</field>
+        <field name="title">Sudah digantikan versi yang lebih baru</field>
+        <field name="body">Disimpan sebagai riwayat.</field>
+    </record>
+    <record id="guide_publication_scheduled" model="clickerp.guide.rule">
+        <field name="code">guide_publication_scheduled</field>
+        <field name="model_id" search="[('model', '=', 'pi.publication')]"/>
+        <field name="scope">record</field>
+        <field name="level">action</field>
+        <field name="domain">[('state', '=', 'scheduled')]</field>
+        <field name="title">Tayangkan halamannya, lalu catat URL</field>
+        <field name="body">Bila sumber sudah berubah, publikasi ditolak dan konten ditandai “Perlu Diperbarui”.</field>
+        <field name="steps">Tayangkan halaman di website.
+Isi "URL".
+Klik “Catat Terbit”.</field>
+        <field name="highlight_buttons">action_publish</field>
+        <field name="highlight_fields">url</field>
+    </record>
+    <record id="guide_publication_published" model="clickerp.guide.rule">
+        <field name="code">guide_publication_published</field>
+        <field name="model_id" search="[('model', '=', 'pi.publication')]"/>
+        <field name="scope">record</field>
+        <field name="level">success</field>
+        <field name="domain">[('state', '=', 'published')]</field>
+        <field name="title">Halaman tayang</field>
+        <field name="body">Tautan diperiksa otomatis tiap hari.</field>
+    </record>
+    <record id="guide_publication_stale" model="clickerp.guide.rule">
+        <field name="code">guide_publication_stale</field>
+        <field name="model_id" search="[('model', '=', 'pi.publication')]"/>
+        <field name="scope">record</field>
+        <field name="level">warning</field>
+        <field name="domain">[('state', '=', 'stale')]</field>
+        <field name="title">Halaman tayang memuat informasi lama</field>
+        <field name="body">Buat dan setujui versi baru di konten, lalu terbitkan menggantikan halaman ini.</field>
+        <field name="steps">Klik “Terbitkan Versi Terbaru”.</field>
+        <field name="highlight_buttons">action_publish_latest</field>
+    </record>
+    <record id="guide_publication_broken" model="clickerp.guide.rule">
+        <field name="code">guide_publication_broken</field>
+        <field name="model_id" search="[('model', '=', 'pi.publication')]"/>
+        <field name="scope">record</field>
+        <field name="level">warning</field>
+        <field name="domain">[('state', '=', 'broken')]</field>
+        <field name="title">Tautan tidak dapat dibuka</field>
+        <field name="body">Lihat “Hasil Pemeriksaan” untuk penyebabnya.</field>
+        <field name="steps">Perbaiki halaman di website atau perbaiki "URL".
+Klik “Periksa Sekarang”.</field>
+        <field name="highlight_buttons">action_recheck</field>
+        <field name="highlight_fields">url</field>
+    </record>
+    <record id="guide_publication_unpublish_requested" model="clickerp.guide.rule">
+        <field name="code">guide_publication_unpublish_requested</field>
+        <field name="model_id" search="[('model', '=', 'pi.publication')]"/>
+        <field name="scope">record</field>
+        <field name="level">warning</field>
+        <field name="domain">[('state', '=', 'unpublish_requested')]</field>
+        <field name="title">Halaman harus ditarik dari website</field>
+        <field name="body">Misalnya karena harga yang dikutip sudah berakhir.</field>
+        <field name="steps">Hapus atau sembunyikan halaman di website.
+Klik “Sudah Ditarik”.</field>
+        <field name="highlight_buttons">action_confirm_unpublished</field>
+    </record>
+    <record id="guide_publication_unpublished" model="clickerp.guide.rule">
+        <field name="code">guide_publication_unpublished</field>
+        <field name="model_id" search="[('model', '=', 'pi.publication')]"/>
+        <field name="scope">record</field>
+        <field name="level">info</field>
+        <field name="domain">[('state', '=', 'unpublished')]</field>
+        <field name="title">Sudah ditarik</field>
+        <field name="body">Disimpan sebagai riwayat.</field>
+    </record>
+    <record id="guide_screen_pi_content" model="clickerp.guide.rule">
+        <field name="code">guide_screen_pi_content</field>
+        <field name="model_id" search="[('model', '=', 'pi.content')]"/>
+        <field name="scope">screen</field>
+        <field name="level">action</field>
+        <field name="title">Belum ada konten</field>
+        <field name="steps">Klik “Baru” dan isi judulnya, atau buka menu "Ide Konten".</field>
+    </record>
+    <record id="guide_screen_pi_website" model="clickerp.guide.rule">
+        <field name="code">guide_screen_pi_website</field>
+        <field name="model_id" search="[('model', '=', 'pi.website')]"/>
+        <field name="scope">screen</field>
+        <field name="level">action</field>
+        <field name="title">Belum ada website terdaftar</field>
+        <field name="steps">Klik “Baru”, isi nama dan alamat dasar website.</field>
+    </record>
+</odoo>

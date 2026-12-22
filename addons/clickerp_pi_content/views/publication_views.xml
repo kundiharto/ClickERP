@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pi_publication_list" model="ir.ui.view">
+        <field name="name">pi.publication.list</field>
+        <field name="model">pi.publication</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="state == 'broken'" decoration-warning="state in ('stale', 'unpublish_requested')" decoration-muted="state == 'unpublished'">
+                <field name="content_id"/>
+                <field name="website_id"/>
+                <field name="url" widget="url"/>
+                <field name="planned_date"/>
+                <field name="published_at" optional="show"/>
+                <field name="state" widget="badge"/>
+                <field name="block_reason" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_pi_publication_form" model="ir.ui.view">
+        <field name="name">pi.publication.form</field>
+        <field name="model">pi.publication</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_publish" type="object" string="Catat Terbit" class="oe_highlight" invisible="state != 'scheduled'" groups="clickerp_pi_core.group_pi_content"
+                            confirm="Pastikan halamannya sudah tayang di website. Sumber diperiksa ulang sebelum dicatat."/>
+                    <button name="action_recheck" type="object" string="Periksa Sekarang" invisible="not url or state in ('scheduled', 'unpublished')" groups="clickerp_pi_core.group_pi_content"/>
+                    <button name="action_publish_latest" type="object" string="Terbitkan Versi Terbaru" class="oe_highlight" invisible="state != 'stale'" groups="clickerp_pi_core.group_pi_content"/>
+                    <button name="action_request_unpublish" type="object" string="Minta Ditarik" invisible="state not in ('published', 'stale', 'broken')" groups="clickerp_pi_core.group_pi_content"
+                            confirm="Catat bahwa halaman ini harus ditarik? Tugas dibuat untuk penanggung jawab website."/>
+                    <button name="action_confirm_unpublished" type="object" string="Sudah Ditarik" class="oe_highlight" invisible="state != 'unpublish_requested'" groups="clickerp_pi_core.group_pi_content"
+                            confirm="Pastikan halamannya sudah dihapus atau disembunyikan di website."/>
+                    <field name="state" widget="statusbar" statusbar_visible="scheduled,published,unpublished"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-warning" role="alert" invisible="not block_reason">
+                        <field name="block_reason" readonly="1" nolabel="1"/>
+                    </div>
+                    <group>
+                        <group string="Publikasi">
+                            <field name="content_version_id" readonly="state != 'scheduled'"/>
+                            <field name="website_id" readonly="state != 'scheduled'"/>
+                            <field name="url" widget="url" readonly="state == 'unpublished'" placeholder="https://www.contoh.co.id/artikel/..."/>
+                            <field name="planned_date"/>
+                            <field name="product_ids" widget="many2many_tags" readonly="1"/>
+                        </group>
+                        <group string="Jejak &amp; kesehatan">
+                            <field name="published_at"/>
+                            <field name="published_by"/>
+                            <field name="last_updated_at"/>
+                            <field name="http_status"/>
+                            <field name="last_checked_at"/>
+                            <field name="last_error"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_pi_publication_search" model="ir.ui.view">
+        <field name="name">pi.publication.search</field>
+        <field name="model">pi.publication</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="content_id"/>
+                <field name="website_id"/>
+                <field name="url"/>
+                <filter name="queue" string="Antrean (terjadwal / minta ditarik / usang)" domain="[('state', 'in', ('scheduled', 'unpublish_requested', 'stale'))]"/>
+                <filter name="broken" string="Tautan rusak" domain="[('state', '=', 'broken')]"/>
+                <group>
+                    <filter name="group_website" string="Website" context="{'group_by': 'website_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_pi_publication" model="ir.actions.act_window">
+        <field name="name">Publikasi</field>
+        <field name="res_model">pi.publication</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada publikasi</p>
+            <p>Setelah konten disetujui, pilih "Website Tujuan" lalu klik "Jadwalkan" pada konten.</p>
+        </field>
+    </record>
+    <record id="action_pi_publication_queue" model="ir.actions.act_window">
+        <field name="name">Antrean Publikasi</field>
+        <field name="res_model">pi.publication</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_queue': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada antrean publikasi</p>
+            <p>Halaman yang harus diterbitkan, diperbarui, atau ditarik muncul di sini.</p>
+        </field>
+    </record>
+</odoo>
