@@ -18,6 +18,19 @@ ASSET_FIELDS = {'pi_asset_type_id', 'pi_product_ids', 'pi_request_id', 'pi_usage
 LOCKED_WHEN_REVIEWED = {'pi_asset_type_id', 'pi_offer_version_ids'}
 
 
+def _pi_value_filled(value):
+    """Apakah nilai benar-benar terisi? Perintah x2many kosong (mis. [(6, 0, [])] dari Duplikat) dianggap kosong."""
+    if isinstance(value, (list, tuple)) and value and all(isinstance(c, (list, tuple)) for c in value):
+        for cmd in value:
+            if cmd[0] == 6 and not cmd[2]:
+                continue
+            if cmd[0] in (5, 3, 2, 1, 5):
+                continue
+            return True
+        return False
+    return bool(value)
+
+
 class Document(models.Model):
     _inherit = 'clickerp.documents.document'
 
@@ -93,13 +106,23 @@ class Document(models.Model):
     def _pi_can_create(self):
         return self.env.su or is_internal(self.env) or self.env.user.has_group(CREATIVE)
 
+    def copy_data(self, default=None):
+        """Duplikat dokumen biasa tidak boleh membawa kolom aset kreatif (mencegah galat hak akses
+        untuk pengguna non-Kreatif); duplikat aset sungguhan tetap membawanya."""
+        res = super().copy_data(default)
+        for rec, vals in zip(self, res):
+            if not rec.pi_is_asset:
+                for key in ASSET_FIELDS:
+                    vals.pop(key, None)
+        return res
+
     @api.model_create_multi
     def create(self, vals_list):
         for vals in vals_list:
             if not is_internal(self.env):
                 for key in SYSTEM_FIELDS:
                     vals.pop(key, None)
-                if (ASSET_FIELDS & set(vals)) and any(vals.get(k) for k in ASSET_FIELDS) and not self._pi_can_create():
+                if (ASSET_FIELDS & set(vals)) and any(_pi_value_filled(vals.get(k)) for k in ASSET_FIELDS) and not self._pi_can_create():
                     raise AccessError(self.env._('Hanya tim Kreatif (Markom) yang dapat membuat aset kreatif.'))
         return super().create(vals_list)
 
