@@ -28,6 +28,8 @@ Product Intelligence menambah grup **PI — …** (Penjualan, Purchasing, Verifi
 
 **Sourcing PI** (`clickerp_pi_sourcing`) memakai grup yang sama: Purchasing mengelola profil pemasok, kutipan, analisis biaya, discovery, dan verifikasi pemasok; Finance menyetujui biaya, memutuskan evaluasi komersial, dan mengatur Pengaturan Sourcing; **Manajer** Purchasing (grup Purchase) menyetujui pemasok; Verifikator Teknis memutuskan verifikasi teknis kandidat. Penjualan **tidak** membaca profil pemasok, kutipan, analisis biaya, kandidat perbandingan, atau verifikasi pemasok/komersial (hanya status Discovery). Pemisahan tugas: pemohon ≠ penyetuju, dan penyetuju biaya ≠ penyetuju harga jual versi yang sama.
 
+**Dossier PI** (`clickerp_pi_dossier`) memakai grup yang sama: Purchasing, Verifikator Teknis, dan Admin Produk menyunting spesifikasi, relasi, aplikasi, dan FAQ; hanya **Verifikator Teknis** yang memverifikasi spesifikasi; Penjualan membaca semuanya dan boleh menambah aplikasi/FAQ tetapi **tidak** menyunting spesifikasi atau relasi. **Product 360°** hanya untuk pemegang peran PI; tab Pemasok & Biaya (harga beli, kutipan) dan kolom margin hanya dikirim server kepada grup biaya, tidak sekadar disembunyikan di layar.
+
 Mencabut peran mencabut seluruh paketnya (diuji). Pengguna yang butuh hak tambahan tetap dapat diberi grup modul secara langsung.
 
 ## Jaminan yang diuji (`clickerp_roles`)

@@ -223,8 +223,7 @@ class CommercialService(models.AbstractModel):
         if version.special_terms and not usable('special_terms'):
             add('R13', why('special_terms', 'Ketentuan khusus'), validities.get('special_terms'))
         self._check_price(add, policies, version, price, qty, currency, company, now)
-        if not (template.name and template.uom_id and (template.pi_brand or template.pi_manufacturer_id or template.description_sale)):
-            add('R15', 'Informasi produk belum lengkap (merek/produsen atau deskripsi).')
+        self._check_dossier_minimum(add, template)
 
         limits = [validities[k].valid_until for k in ('selling_price', 'product_offer') if k in validities]
         if version.special_terms and 'special_terms' in validities:
@@ -232,6 +231,11 @@ class CommercialService(models.AbstractModel):
         severities = {r['severity'] for r in reasons}
         status = 'blocked' if 'block' in severities else 'conditional' if 'warn' in severities else 'eligible'
         return self._result(now, status, reasons, version, min(limits) if limits else None)
+
+    def _check_dossier_minimum(self, add, template):
+        """R15: kelengkapan informasi minimum untuk ditawarkan. Modul dossier menambah pemeriksaan spesifikasi inti."""
+        if not (template.name and template.uom_id and (template.pi_brand or template.pi_manufacturer_id or template.description_sale)):
+            add('R15', 'Informasi produk belum lengkap (merek/produsen atau deskripsi).')
 
     def _check_price(self, add, policies, version, price, qty, currency, company, now):
         approved = version._unit_price_for(qty)

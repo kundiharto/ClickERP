@@ -73,6 +73,7 @@ Fase 2, 3, dan 4 dapat berjalan **paralel** setelah Fase 1 selesai (tim berbeda)
 **Risiko:** akurasi pajak impor (mitigasi: rincian bertahap, label "asumsi", validasi finance); sumber kurs (DK-12).
 
 ### Fase 4 — Dossier & Product 360°: `clickerp_pi_dossier` (L)
+**Status (2026-12-22):** dibangun; rincian, penyimpangan, dan yang belum terverifikasi: [../product-intelligence-dossier.md](../product-intelligence-dossier.md).
 **Lingkup:** `pi.spec.attribute`/`pi.product.spec` per kategori (parameter ukur, rentang, akurasi, resolusi, satuan, kondisi operasi), relasi produk (aksesori/kompatibel/suku cadang/konsumabel/alternatif/pelengkap), aplikasi/FAQ, jenis dokumen produk + validitas dokumen, skor kelengkapan, **Product 360° lengkap** (UI/UX §6) sebagai layanan agregasi baca-saja, linimasa produk, sumber ide pengetahuan.
 **Acceptance:** 360° tidak menyimpan data duplikat (tes: tiap bagian membaca sumber); Sales tidak melihat harga beli/margin; relasi mencegah siklus tak masuk akal (mis. produk menjadi aksesori dirinya); `pi_spec_revision` naik saat spek berubah & konten/aset/penawaran terbuka ditandai; dokumen wajib kedaluwarsa memengaruhi R10; panduan; uji browser.
 **Risiko:** bentuk spesifikasi berbeda tiap kategori (mitigasi: definisi atribut sebagai data, mulai dari 2–3 kategori pilot).

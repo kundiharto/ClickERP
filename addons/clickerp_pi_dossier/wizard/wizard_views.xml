@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pi_document_validity_wizard" model="ir.ui.view">
+        <field name="name">pi.document.validity.wizard.form</field>
+        <field name="model">pi.document.validity.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <div class="alert alert-info" role="alert">
+                    Isi tanggal terakhir dokumen ini berlaku (mis. tanggal kedaluwarsa sertifikat kalibrasi). Sistem mengingatkan 30, 14, 7, dan 1 hari sebelumnya,
+                    dan produk yang wajib memiliki dokumen ini menjadi tidak layak ditawarkan setelah tanggal itu lewat.
+                </div>
+                <group>
+                    <field name="document_id"/>
+                    <field name="document_type_id"/>
+                    <field name="end_date"/>
+                    <field name="source"/>
+                    <field name="responsible_id"/>
+                </group>
+                <footer>
+                    <button name="action_apply" type="object" string="Simpan Masa Berlaku" class="btn-primary"/>
+                    <button string="Batal" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="view_pi_dossier_document_form" model="ir.ui.view">
+        <field name="name">clickerp.documents.document.form.pi.dossier</field>
+        <field name="model">clickerp.documents.document</field>
+        <field name="inherit_id" ref="clickerp_documents.view_document_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='pi_document_type_id']" position="after">
+                <button name="action_pi_set_validity" type="object" string="Atur Masa Berlaku" class="btn-link"
+                        invisible="not pi_document_type_id or res_model != 'product.template'" groups="clickerp_pi_core.group_pi_purchasing,clickerp_pi_core.group_pi_product_admin"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_pi_doctype_dossier_list" model="ir.ui.view">
+        <field name="name">pi.product.document.type.list.dossier</field>
+        <field name="model">pi.product.document.type</field>
+        <field name="inherit_id" ref="clickerp_pi_core.view_pi_doctype_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="group"/>
+            </xpath>
+            <xpath expr="//field[@name='category_ids']" position="after">
+                <field name="description" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

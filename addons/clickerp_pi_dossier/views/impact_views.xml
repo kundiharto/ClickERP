@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pi_spec_impact_list" model="ir.ui.view">
+        <field name="name">pi.spec.impact.list</field>
+        <field name="model">pi.spec.impact</field>
+        <field name="arch" type="xml">
+            <list create="0" decoration-warning="state == 'open'" decoration-muted="state == 'done'">
+                <field name="product_tmpl_id"/>
+                <field name="target_name"/>
+                <field name="revision"/>
+                <field name="note"/>
+                <field name="state" widget="badge"/>
+                <button name="action_open_target" type="object" string="Buka" icon="fa-external-link"/>
+                <button name="action_done" type="object" string="Sudah Diperiksa" icon="fa-check" invisible="state != 'open'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_pi_spec_impact_form" model="ir.ui.view">
+        <field name="name">pi.spec.impact.form</field>
+        <field name="model">pi.spec.impact</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0">
+                <header>
+                    <button name="action_open_target" type="object" string="Buka Penawaran" class="oe_highlight"/>
+                    <button name="action_done" type="object" string="Tandai Sudah Diperiksa" invisible="state != 'open'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group><field name="product_tmpl_id"/><field name="target_name"/><field name="revision"/></group>
+                        <group><field name="note"/><field name="resolved_by"/><field name="resolved_at"/></group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_pi_spec_impact_search" model="ir.ui.view">
+        <field name="name">pi.spec.impact.search</field>
+        <field name="model">pi.spec.impact</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="product_tmpl_id"/>
+                <field name="target_name"/>
+                <filter name="open" string="Perlu diperiksa" domain="[('state', '=', 'open')]"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_pi_spec_impact" model="ir.actions.act_window">
+        <field name="name">Dampak Perubahan Spesifikasi</field>
+        <field name="res_model">pi.spec.impact</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_open': 1}</field>
+    </record>
+</odoo>

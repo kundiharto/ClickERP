@@ -1,0 +1,37 @@
+id,name,model_id,group_id/id,operation,domain
+access_pi_spec_attribute_user,pi.spec.attribute.user,pi.spec.attribute,clickerp_pi_core.group_pi_user,r,
+access_pi_spec_attribute_purchasing,pi.spec.attribute.purchasing,pi.spec.attribute,clickerp_pi_core.group_pi_purchasing,cru,
+access_pi_spec_attribute_technical,pi.spec.attribute.technical,pi.spec.attribute,clickerp_pi_core.group_pi_technical,cru,
+access_pi_spec_attribute_product_admin,pi.spec.attribute.product_admin,pi.spec.attribute,clickerp_pi_core.group_pi_product_admin,crud,
+access_pi_spec_attribute_governance_admin,pi.spec.attribute.governance_admin,pi.spec.attribute,clickerp_pi_core.group_pi_governance_admin,crud,
+access_pi_spec_attribute_company,pi.spec.attribute.company,pi.spec.attribute,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_pi_product_spec_user,pi.product.spec.user,pi.product.spec,clickerp_pi_core.group_pi_user,r,
+access_pi_product_spec_purchasing,pi.product.spec.purchasing,pi.product.spec,clickerp_pi_core.group_pi_purchasing,crud,
+access_pi_product_spec_technical,pi.product.spec.technical,pi.product.spec,clickerp_pi_core.group_pi_technical,crud,
+access_pi_product_spec_product_admin,pi.product.spec.product_admin,pi.product.spec,clickerp_pi_core.group_pi_product_admin,crud,
+access_pi_product_spec_company,pi.product.spec.company,pi.product.spec,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_pi_product_relation_user,pi.product.relation.user,pi.product.relation,clickerp_pi_core.group_pi_user,r,
+access_pi_product_relation_purchasing,pi.product.relation.purchasing,pi.product.relation,clickerp_pi_core.group_pi_purchasing,crud,
+access_pi_product_relation_technical,pi.product.relation.technical,pi.product.relation,clickerp_pi_core.group_pi_technical,cru,
+access_pi_product_relation_product_admin,pi.product.relation.product_admin,pi.product.relation,clickerp_pi_core.group_pi_product_admin,crud,
+access_pi_product_relation_company,pi.product.relation.company,pi.product.relation,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_pi_product_application_user,pi.product.application.user,pi.product.application,clickerp_pi_core.group_pi_user,r,
+access_pi_product_application_sales,pi.product.application.sales,pi.product.application,clickerp_pi_core.group_pi_sales,cru,
+access_pi_product_application_purchasing,pi.product.application.purchasing,pi.product.application,clickerp_pi_core.group_pi_purchasing,crud,
+access_pi_product_application_technical,pi.product.application.technical,pi.product.application,clickerp_pi_core.group_pi_technical,crud,
+access_pi_product_application_product_admin,pi.product.application.product_admin,pi.product.application,clickerp_pi_core.group_pi_product_admin,crud,
+access_pi_product_application_creative,pi.product.application.creative,pi.product.application,clickerp_pi_core.group_pi_creative,cru,
+access_pi_product_application_content,pi.product.application.content,pi.product.application,clickerp_pi_core.group_pi_content,cru,
+access_pi_product_application_company,pi.product.application.company,pi.product.application,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_pi_product_faq_user,pi.product.faq.user,pi.product.faq,clickerp_pi_core.group_pi_user,r,
+access_pi_product_faq_sales,pi.product.faq.sales,pi.product.faq,clickerp_pi_core.group_pi_sales,cru,
+access_pi_product_faq_purchasing,pi.product.faq.purchasing,pi.product.faq,clickerp_pi_core.group_pi_purchasing,crud,
+access_pi_product_faq_technical,pi.product.faq.technical,pi.product.faq,clickerp_pi_core.group_pi_technical,crud,
+access_pi_product_faq_product_admin,pi.product.faq.product_admin,pi.product.faq,clickerp_pi_core.group_pi_product_admin,crud,
+access_pi_product_faq_creative,pi.product.faq.creative,pi.product.faq,clickerp_pi_core.group_pi_creative,cru,
+access_pi_product_faq_content,pi.product.faq.content,pi.product.faq,clickerp_pi_core.group_pi_content,cru,
+access_pi_product_faq_company,pi.product.faq.company,pi.product.faq,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_pi_spec_impact_user,pi.spec.impact.user,pi.spec.impact,clickerp_pi_core.group_pi_user,r,
+access_pi_spec_impact_company,pi.spec.impact.company,pi.spec.impact,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_pi_document_validity_wizard_purchasing,pi.document.validity.wizard.purchasing,pi.document.validity.wizard,clickerp_pi_core.group_pi_purchasing,crud,
+access_pi_document_validity_wizard_product_admin,pi.document.validity.wizard.product_admin,pi.document.validity.wizard,clickerp_pi_core.group_pi_product_admin,crud,

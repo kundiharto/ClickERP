@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_pi_dossier" parent="clickerp_pi_core.menu_pi_product" action="action_pi_dossier_products" sequence="15" groups="clickerp_pi_core.group_pi_user"/>
+    <menuitem id="menu_pi_spec" parent="clickerp_pi_core.menu_pi_product" action="action_pi_product_spec" sequence="50" groups="clickerp_pi_core.group_pi_user"/>
+    <menuitem id="menu_pi_relation" parent="clickerp_pi_core.menu_pi_product" action="action_pi_product_relation" sequence="55" groups="clickerp_pi_core.group_pi_user"/>
+    <menuitem id="menu_pi_spec_impact" parent="clickerp_pi_core.menu_pi_product" action="action_pi_spec_impact" sequence="60" groups="clickerp_pi_core.group_pi_user"/>
+    <menuitem id="menu_pi_application" parent="clickerp_pi_core.menu_pi_product" action="action_pi_product_application" sequence="65" groups="clickerp_pi_core.group_pi_user"/>
+    <menuitem id="menu_pi_faq" parent="clickerp_pi_core.menu_pi_product" action="action_pi_product_faq" sequence="70" groups="clickerp_pi_core.group_pi_user"/>
+    <menuitem id="menu_pi_spec_attribute" parent="clickerp_pi_core.menu_pi_config" action="action_pi_spec_attribute" sequence="15"/>
+</odoo>

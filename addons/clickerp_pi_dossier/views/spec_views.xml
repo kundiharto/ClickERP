@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Definisi atribut -->
+    <record id="view_pi_spec_attribute_list" model="ir.ui.view">
+        <field name="name">pi.spec.attribute.list</field>
+        <field name="model">pi.spec.attribute</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="group"/>
+                <field name="value_type"/>
+                <field name="unit"/>
+                <field name="category_ids" widget="many2many_tags"/>
+                <field name="required"/>
+                <field name="spec_count" string="Dipakai"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_pi_spec_attribute_form" model="ir.ui.view">
+        <field name="name">pi.spec.attribute.form</field>
+        <field name="model">pi.spec.attribute</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Diarsipkan" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title"><h1><field name="name" placeholder="Mis. Rentang kecepatan udara"/></h1></div>
+                    <group>
+                        <group string="Definisi">
+                            <field name="code"/>
+                            <field name="group"/>
+                            <field name="value_type"/>
+                            <field name="unit" invisible="value_type in ('text', 'enum', 'boolean')"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group string="Pemakaian">
+                            <field name="category_ids" widget="many2many_tags"/>
+                            <field name="required"/>
+                            <field name="spec_count"/>
+                        </group>
+                    </group>
+                    <group string="Pilihan" invisible="value_type != 'enum'">
+                        <field name="enum_options" nolabel="1" placeholder="Satu pilihan per baris"/>
+                    </group>
+                    <group string="Batas wajar" invisible="value_type not in ('number', 'range')">
+                        <field name="bounded"/>
+                        <field name="plausible_min" invisible="not bounded"/>
+                        <field name="plausible_max" invisible="not bounded"/>
+                    </group>
+                    <field name="description" placeholder="Arti atribut dan cara mengukurnya"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_pi_spec_attribute_search" model="ir.ui.view">
+        <field name="name">pi.spec.attribute.search</field>
+        <field name="model">pi.spec.attribute</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="category_ids"/>
+                <filter name="core" string="Spesifikasi inti" domain="[('required', '=', True)]"/>
+                <filter name="archived" string="Diarsipkan" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="by_group" string="Kelompok" context="{'group_by': 'group'}"/>
+                    <filter name="by_type" string="Jenis nilai" context="{'group_by': 'value_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_pi_spec_attribute" model="ir.actions.act_window">
+        <field name="name">Atribut Spesifikasi</field>
+        <field name="res_model">pi.spec.attribute</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Spesifikasi per produk -->
+    <record id="view_pi_product_spec_list" model="ir.ui.view">
+        <field name="name">pi.product.spec.list</field>
+        <field name="model">pi.product.spec</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" decoration-muted="not filled">
+                <field name="product_tmpl_id" readonly="id" column_invisible="context.get('default_product_tmpl_id')"/>
+                <field name="attribute_id" readonly="id" options="{'no_create': True}"/>
+                <field name="value_type" column_invisible="True"/>
+                <field name="filled" column_invisible="True"/>
+                <field name="value_number" invisible="value_type != 'number'"/>
+                <field name="value_min" invisible="value_type != 'range'"/>
+                <field name="value_max" invisible="value_type != 'range'"/>
+                <field name="value_text" invisible="value_type != 'text'"/>
+                <field name="value_enum" invisible="value_type != 'enum'"/>
+                <field name="value_bool" invisible="value_type != 'boolean'"/>
+                <field name="unit"/>
+                <field name="accuracy" optional="show"/>
+                <field name="resolution" optional="show"/>
+                <field name="operating_condition" optional="show"/>
+                <field name="source" optional="show"/>
+                <field name="verified" widget="boolean" optional="show"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_pi_product_spec_form" model="ir.ui.view">
+        <field name="name">pi.product.spec.form</field>
+        <field name="model">pi.product.spec</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_verify" type="object" string="Verifikasi" class="oe_highlight" invisible="verified or not id" groups="clickerp_pi_core.group_pi_technical"
+                            confirm="Spesifikasi ini dinyatakan sesuai datasheet/pengujian. Mengubah nilainya nanti membatalkan verifikasi. Lanjutkan?"/>
+                    <button name="action_unverify" type="object" string="Batalkan Verifikasi" invisible="not verified" groups="clickerp_pi_core.group_pi_technical"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="attribute_id" options="{'no_create': True}" readonly="id"/></h1></div>
+                    <group>
+                        <group string="Nilai">
+                            <field name="product_tmpl_id" readonly="id"/>
+                            <field name="value_type" invisible="1"/>
+                            <field name="filled" invisible="1"/>
+                            <field name="value_number" invisible="value_type != 'number'"/>
+                            <field name="value_min" invisible="value_type != 'range'"/>
+                            <field name="value_max" invisible="value_type != 'range'"/>
+                            <field name="value_text" invisible="value_type != 'text'"/>
+                            <field name="value_enum" invisible="value_type != 'enum'"/>
+                            <field name="value_bool" invisible="value_type != 'boolean'"/>
+                            <field name="unit"/>
+                        </group>
+                        <group string="Ketelitian &amp; kondisi">
+                            <field name="accuracy"/>
+                            <field name="resolution"/>
+                            <field name="operating_condition"/>
+                        </group>
+                    </group>
+                    <group string="Sumber &amp; verifikasi">
+                        <group><field name="source"/><field name="source_note"/></group>
+                        <group><field name="verified"/><field name="verified_by"/><field name="verified_at"/></group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_pi_product_spec_search" model="ir.ui.view">
+        <field name="name">pi.product.spec.search</field>
+        <field name="model">pi.product.spec</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="product_tmpl_id"/>
+                <field name="attribute_id"/>
+                <filter name="unverified" string="Belum diverifikasi" domain="[('verified', '=', False)]"/>
+                <filter name="verified" string="Terverifikasi" domain="[('verified', '=', True)]"/>
+                <group>
+                    <filter name="by_product" string="Produk" context="{'group_by': 'product_tmpl_id'}"/>
+                    <filter name="by_attr" string="Atribut" context="{'group_by': 'attribute_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_pi_product_spec" model="ir.actions.act_window">
+        <field name="name">Spesifikasi Produk</field>
+        <field name="res_model">pi.product.spec</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_unverified': 1}</field>
+    </record>
+</odoo>
