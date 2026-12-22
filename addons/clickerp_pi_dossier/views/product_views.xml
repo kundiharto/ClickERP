@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pi_dossier_product_form" model="ir.ui.view">
+        <field name="name">product.template.form.pi.dossier</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="clickerp_pi_core.view_pi_product_template_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header[@name='pi_header']" position="inside">
+                <button name="action_pi_open_360" type="object" string="Product 360°" invisible="not id" groups="clickerp_pi_core.group_pi_user"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_pi_open_specs" type="object" class="oe_stat_button" icon="fa-sliders" invisible="not id" groups="clickerp_pi_core.group_pi_user">
+                    <field name="pi_spec_count" widget="statinfo" string="Spesifikasi"/>
+                </button>
+                <button name="action_pi_open_relations" type="object" class="oe_stat_button" icon="fa-link" invisible="not id" groups="clickerp_pi_core.group_pi_user">
+                    <field name="pi_relation_count" widget="statinfo" string="Relasi"/>
+                </button>
+                <button name="action_pi_open_documents" type="object" class="oe_stat_button" icon="fa-file-text-o" invisible="not id" groups="clickerp_pi_core.group_pi_user">
+                    <field name="pi_document_count" widget="statinfo" string="Dokumen"/>
+                </button>
+            </xpath>
+            <xpath expr="//page[@name='pi']//group" position="after">
+                <group string="Dossier produk" groups="clickerp_pi_core.group_pi_user">
+                    <group>
+                        <field name="pi_dossier_score" widget="progressbar" options="{'max_value': 100, 'editable': false}"/>
+                        <field name="pi_dossier_checked_at"/>
+                    </group>
+                    <group>
+                        <button name="action_pi_open_applications" type="object" string="Aplikasi" class="btn-link"/>
+                        <button name="action_pi_open_faqs" type="object" string="FAQ" class="btn-link"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_pi_dossier_product_list" model="ir.ui.view">
+        <field name="name">product.template.list.pi.dossier</field>
+        <field name="model">product.template</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="default_code" optional="show"/>
+                <field name="pi_brand" optional="show"/>
+                <field name="pi_model" optional="show"/>
+                <field name="categ_id" optional="show"/>
+                <field name="pi_state" widget="badge"/>
+                <field name="pi_eligibility_status" widget="badge" decoration-success="pi_eligibility_status == 'eligible'" decoration-warning="pi_eligibility_status == 'conditional'" decoration-danger="pi_eligibility_status == 'blocked'"/>
+                <field name="pi_dossier_score" widget="progressbar" options="{'max_value': 100, 'editable': false}"/>
+                <field name="pi_spec_revision" optional="hide"/>
+                <button name="action_pi_open_360" type="object" string="Product 360°" icon="fa-eye"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_pi_dossier_product_search" model="ir.ui.view">
+        <field name="name">product.template.search.pi.dossier</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_search_view"/>
+        <field name="mode">primary</field>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <filter name="pi_dossier_low" string="Dossier kurang dari 50%" domain="[('pi_dossier_score', '&lt;', 50)]"/>
+                <filter name="pi_dossier_mid" string="Dossier 50–80%" domain="[('pi_dossier_score', '&gt;=', 50), ('pi_dossier_score', '&lt;', 80)]"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="action_pi_dossier_products" model="ir.actions.act_window">
+        <field name="name">Dossier Produk</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_pi_dossier_product_search"/>
+        <field name="domain">[('pi_state', '!=', 'archived')]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada produk</p>
+            <p>Dossier mengumpulkan spesifikasi, dokumen, relasi, aplikasi, dan FAQ satu produk. Buat produk atau kandidat dulu, lalu klik "Product 360°" untuk melihat apa yang masih kurang.</p>
+        </field>
+    </record>
+    <record id="action_pi_dossier_products_list" model="ir.actions.act_window.view">
+        <field name="act_window_id" ref="action_pi_dossier_products"/>
+        <field name="view_mode">list</field>
+        <field name="sequence">1</field>
+        <field name="view_id" ref="view_pi_dossier_product_list"/>
+    </record>
+    <record id="action_pi_product_360" model="ir.actions.client">
+        <field name="name">Product 360°</field>
+        <field name="tag">clickerp_pi_product360</field>
+    </record>
+</odoo>

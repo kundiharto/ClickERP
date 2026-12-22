@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pi_product_application_list" model="ir.ui.view">
+        <field name="name">pi.product.application.list</field>
+        <field name="model">pi.product.application</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="product_tmpl_id" column_invisible="context.get('default_product_tmpl_id')"/>
+                <field name="name"/>
+                <field name="industry"/>
+                <field name="description"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_pi_product_application" model="ir.actions.act_window">
+        <field name="name">Aplikasi Produk</field>
+        <field name="res_model">pi.product.application</field>
+        <field name="view_mode">list</field>
+    </record>
+    <record id="view_pi_product_faq_list" model="ir.ui.view">
+        <field name="name">pi.product.faq.list</field>
+        <field name="model">pi.product.faq</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="product_tmpl_id" column_invisible="context.get('default_product_tmpl_id')"/>
+                <field name="question"/>
+                <field name="answer"/>
+                <field name="reviewed"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_pi_product_faq" model="ir.actions.act_window">
+        <field name="name">FAQ Produk</field>
+        <field name="res_model">pi.product.faq</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>

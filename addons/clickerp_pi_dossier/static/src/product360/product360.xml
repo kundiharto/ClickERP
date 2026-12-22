@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="clickerp_pi_dossier.Product360">
+        <div class="pi360 o_action overflow-auto">
+            <div t-if="this.state.loading" class="text-muted p-4">Memuat Product 360°…</div>
+            <div t-if="this.state.error and !this.state.header" class="alert alert-danger m-3" t-out="this.state.error"/>
+            <t t-set="h" t-value="this.state.header"/>
+            <t t-if="h">
+                <div class="pi360_head d-flex flex-wrap align-items-start gap-3 p-3 border-bottom">
+                    <div class="flex-grow-1">
+                        <h3 class="mb-1" t-out="h.name"/>
+                        <div class="text-muted small">
+                            <span t-if="h.code">SKU <t t-out="h.code"/> · </span>
+                            <span t-if="h.brand">Merek <t t-out="h.brand"/> · </span>
+                            <span t-if="h.model">Model <t t-out="h.model"/> · </span>
+                            <span t-if="h.part_number">Part <t t-out="h.part_number"/> · </span>
+                            <span>Kategori: <t t-out="h.category or '-'"/></span>
+                        </div>
+                        <div class="mt-2 d-flex flex-wrap gap-2 align-items-center">
+                            <span class="badge text-bg-primary" title="Status Master">Status: <t t-out="h.state_label"/></span>
+                            <span class="badge" t-att-class="this.badgeClass(h.eligibility_badge)" title="Kelayakan penawaran">
+                                Kelayakan: <t t-out="h.eligibility_label"/><t t-if="h.eligible_until"> s.d. <t t-out="h.eligible_until"/></t>
+                            </span>
+                            <span class="badge text-bg-info" title="Kelengkapan dossier">Dossier: <t t-out="h.score"/>%</span>
+                            <span class="badge text-bg-secondary" title="Revisi spesifikasi">Rev. spesifikasi <t t-out="h.spec_revision"/></span>
+                            <span t-if="h.owner" class="small text-muted">Pemilik: <t t-out="h.owner"/></span>
+                            <span t-if="h.blocked" class="badge text-bg-danger">DIBLOKIR: <t t-out="h.block_reason"/></span>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button t-foreach="h.actions" t-as="a" t-key="a_index" class="btn btn-sm btn-outline-secondary" t-on-click="() => this.runAction(a)" t-out="a.label"/>
+                        <button class="btn btn-sm btn-outline-secondary" t-on-click="this.reload" title="Muat ulang"><i class="fa fa-refresh"/></button>
+                    </div>
+                </div>
+                <div t-if="h.suggestions.length" class="p-3 pb-0">
+                    <div class="card border-start border-4 border-primary">
+                        <div class="card-body py-2">
+                            <div class="fw-bold mb-1">Langkah Anda / Disarankan</div>
+                            <div t-foreach="h.suggestions" t-as="s" t-key="s_index" class="small">
+                                <i class="fa me-1" t-att-class="s.level === 'danger' ? 'fa-ban text-danger' : s.level === 'warning' ? 'fa-exclamation-triangle text-warning' : 'fa-lightbulb-o text-info'"/>
+                                <t t-out="s.text"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <ul class="nav nav-tabs px-3 mt-3">
+                    <li t-foreach="h.tabs" t-as="t" t-key="t.id" class="nav-item">
+                        <a class="nav-link" href="#" t-att-class="this.state.tab === t.id ? 'active' : ''" t-on-click.prevent="() => this.openTab(t.id)" t-out="t.label"/>
+                    </li>
+                </ul>
+                <div class="p-3">
+                    <div t-if="this.state.tabLoading and !this.sections.length" class="text-muted">Memuat…</div>
+                    <t t-foreach="this.sections" t-as="sec" t-key="sec_index">
+                        <div class="card mb-3">
+                            <div class="card-header d-flex align-items-center">
+                                <span class="fw-bold flex-grow-1" t-out="sec.title"/>
+                                <button t-foreach="sec.actions || []" t-as="b" t-key="b_index" class="btn btn-sm btn-outline-primary ms-2" t-on-click="() => this.runAction(b)" t-out="b.label"/>
+                            </div>
+                            <div class="card-body p-0">
+                                <t t-if="sec.type === 'kv'">
+                                    <table class="table table-sm mb-0">
+                                        <tr t-foreach="sec.rows" t-as="r" t-key="r_index">
+                                            <th class="w-25 text-muted fw-normal" t-out="r.label"/>
+                                            <td><span t-att-class="r.value.badge ? 'badge ' + this.badgeClass(r.value.badge) : ''" t-out="r.value.text"/></td>
+                                        </tr>
+                                    </table>
+                                </t>
+                                <t t-elif="sec.type === 'table'">
+                                    <div t-if="!sec.rows.length" class="p-3 text-muted" t-out="sec.empty"/>
+                                    <div t-else="" class="table-responsive">
+                                        <table class="table table-sm table-hover mb-0">
+                                            <thead><tr><th t-foreach="sec.columns" t-as="c" t-key="c_index" t-out="c"/></tr></thead>
+                                            <tbody>
+                                                <tr t-foreach="sec.rows" t-as="row" t-key="row_index">
+                                                    <td t-foreach="row" t-as="raw" t-key="raw_index">
+                                                        <t t-set="c" t-value="this.cellOf(raw)"/>
+                                                        <a t-if="c.open" href="#" t-on-click.prevent="() => this.openRecord(c)" t-out="c.text"/>
+                                                        <span t-elif="c.badge" class="badge" t-att-class="this.badgeClass(c.badge)" t-out="c.text"/>
+                                                        <t t-else="" t-out="c.text"/>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </t>
+                                <t t-elif="sec.type === 'timeline'">
+                                    <div class="p-3">
+                                        <div class="small text-muted mb-2">Garis merah = hari ini. Rentang <t t-out="sec.from"/> s.d. <t t-out="sec.to"/>.</div>
+                                        <div t-foreach="sec.items" t-as="it" t-key="it_index" class="d-flex align-items-center mb-1">
+                                            <div class="pi360_label small" t-out="it.label"/>
+                                            <div class="pi360_track position-relative flex-grow-1">
+                                                <div t-if="it.width" class="pi360_bar position-absolute" t-att-class="this.badgeClass(it.badge)"
+                                                     t-att-style="'left:' + it.left + '%;width:' + it.width + '%'"/>
+                                                <div class="pi360_today position-absolute" t-att-style="'left:' + sec.today + '%'"/>
+                                            </div>
+                                            <div class="pi360_status small ms-2">
+                                                <span class="badge" t-att-class="this.badgeClass(it.badge)" t-out="it.status_label"/>
+                                                <span class="text-muted ms-1" t-out="it.text"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </t>
+                                <t t-elif="sec.type === 'note'">
+                                    <div class="p-3 text-muted" t-out="sec.text"/>
+                                </t>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>

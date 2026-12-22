@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Panduan pengguna (standar: docs/STANDAR_PANDUAN_PENGGUNA.md) -->
+    <record id="guide_dossier_impact_open" model="clickerp.guide.rule">
+        <field name="code">guide_dossier_impact_open</field>
+        <field name="model_id" search="[('model', '=', 'pi.spec.impact')]"/>
+        <field name="scope">record</field>
+        <field name="level">warning</field>
+        <field name="domain">[('state', '=', 'open')]</field>
+        <field name="title">Spesifikasi produk berubah — periksa penawaran ini</field>
+        <field name="body">Penawaran masih terbuka dan memuat produk yang spesifikasinya direvisi. Pelanggan bisa menerima penawaran dengan data lama.</field>
+        <field name="steps">Klik “Buka Penawaran” dan bandingkan isinya dengan spesifikasi terbaru.
+Perbarui penawaran bila perlu.
+Kembali ke sini, klik “Tandai Sudah Diperiksa”.</field>
+        <field name="highlight_buttons">action_done</field>
+    </record>
+    <record id="guide_dossier_impact_done" model="clickerp.guide.rule">
+        <field name="code">guide_dossier_impact_done</field>
+        <field name="model_id" search="[('model', '=', 'pi.spec.impact')]"/>
+        <field name="scope">record</field>
+        <field name="level">success</field>
+        <field name="domain">[('state', '=', 'done')]</field>
+        <field name="title">Sudah diperiksa</field>
+        <field name="body">Tidak ada tindakan lagi untuk perubahan spesifikasi ini.</field>
+    </record>
+    <record id="guide_dossier_product_low" model="clickerp.guide.rule">
+        <field name="code">guide_dossier_product_low</field>
+        <field name="model_id" search="[('model', '=', 'product.template')]"/>
+        <field name="scope">record</field>
+        <field name="level">info</field>
+        <field name="domain">[('pi_state', '=', 'active'), ('pi_dossier_score', '&lt;', 50)]</field>
+        <field name="title">Dossier produk belum lengkap</field>
+        <field name="body">Spesifikasi, dokumen, atau aplikasi produk ini masih kurang sehingga sulit dicocokkan dan ditawarkan.</field>
+        <field name="steps">Klik “Product 360°” untuk melihat apa saja yang kurang.
+Lengkapi lewat tombol “Spesifikasi”, “Dokumen”, atau tab “Product Intelligence”.</field>
+        <field name="highlight_buttons">action_pi_open_360</field>
+    </record>
+    <record id="guide_dossier_screen_pi_spec_attribute" model="clickerp.guide.rule">
+        <field name="code">guide_dossier_screen_pi_spec_attribute</field>
+        <field name="model_id" search="[('model', '=', 'pi.spec.attribute')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada atribut spesifikasi</field>
+        <field name="body">Atribut menentukan parameter apa saja yang dicatat per kategori (mis. rentang kecepatan udara).</field>
+        <field name="steps">Klik “Baru”, beri nama atribut, pilih jenis nilai dan satuan, lalu pilih kategori yang memakainya.</field>
+    </record>
+    <record id="guide_dossier_screen_pi_product_spec" model="clickerp.guide.rule">
+        <field name="code">guide_dossier_screen_pi_product_spec</field>
+        <field name="model_id" search="[('model', '=', 'pi.product.spec')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada spesifikasi produk</field>
+        <field name="body">Spesifikasi terstruktur dipakai pencocokan inquiry, perbandingan pemasok, dan penawaran.</field>
+        <field name="steps">Buka produk, klik tombol “Spesifikasi”, lalu tambah baris: pilih atribut dan isi nilainya.</field>
+    </record>
+    <record id="guide_dossier_screen_pi_product_relation" model="clickerp.guide.rule">
+        <field name="code">guide_dossier_screen_pi_product_relation</field>
+        <field name="model_id" search="[('model', '=', 'pi.product.relation')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada relasi produk</field>
+        <field name="body">Relasi menghubungkan produk dengan aksesori, suku cadang, konsumabel, alternatif, dan pelengkapnya.</field>
+        <field name="steps">Klik “Baru”, pilih produk, jenis relasi, dan produk terkait.</field>
+    </record>
+    <record id="guide_dossier_screen_pi_product_application" model="clickerp.guide.rule">
+        <field name="code">guide_dossier_screen_pi_product_application</field>
+        <field name="model_id" search="[('model', '=', 'pi.product.application')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada aplikasi produk</field>
+        <field name="body">Aplikasi menjelaskan untuk apa produk dipakai; menjadi bahan penawaran dan konten.</field>
+        <field name="steps">Buka produk, klik “Aplikasi” di tab Product Intelligence, lalu tambah kasus penggunaan.</field>
+    </record>
+    <record id="guide_dossier_screen_pi_product_faq" model="clickerp.guide.rule">
+        <field name="code">guide_dossier_screen_pi_product_faq</field>
+        <field name="model_id" search="[('model', '=', 'pi.product.faq')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada FAQ produk</field>
+        <field name="body">FAQ menyimpan pertanyaan yang sering diajukan pelanggan beserta jawaban yang sudah diperiksa.</field>
+        <field name="steps">Buka produk, klik “FAQ” di tab Product Intelligence, lalu tambah pertanyaan dan jawaban.</field>
+    </record>
+    <record id="guide_dossier_screen_pi_spec_impact" model="clickerp.guide.rule">
+        <field name="code">guide_dossier_screen_pi_spec_impact</field>
+        <field name="model_id" search="[('model', '=', 'pi.spec.impact')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Tidak ada penawaran yang perlu diperiksa</field>
+        <field name="body">Daftar ini terisi otomatis ketika spesifikasi produk direvisi dan masih ada penawaran terbuka yang memuatnya.</field>
+        <field name="steps">Tidak ada yang perlu dilakukan sekarang.</field>
+    </record>
+</odoo>

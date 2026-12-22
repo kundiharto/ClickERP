@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Kategori percontohan (2–3 kategori dulu, Roadmap Fase 4). Dapat diganti/diperluas oleh Admin Produk tanpa kode. -->
+        <record id="categ_pilot_instrument" model="product.category">
+            <field name="name">Instrumen Ukur</field>
+        </record>
+        <record id="categ_pilot_airflow" model="product.category">
+            <field name="name">Aliran Udara</field>
+            <field name="parent_id" ref="categ_pilot_instrument"/>
+        </record>
+        <record id="categ_pilot_gas" model="product.category">
+            <field name="name">Detektor Gas</field>
+            <field name="parent_id" ref="categ_pilot_instrument"/>
+        </record>
+        <record id="categ_pilot_pump" model="product.category">
+            <field name="name">Pompa</field>
+        </record>
+
+        <!-- Atribut umum (semua kategori) -->
+        <record id="attr_power" model="pi.spec.attribute">
+            <field name="name">Catu daya</field><field name="code">POWER</field><field name="group">operating</field>
+            <field name="value_type">text</field><field name="sequence">10</field>
+            <field name="description">Jenis dan tegangan catu daya, mis. baterai AA 4 buah atau 220 V AC.</field>
+        </record>
+        <record id="attr_op_temp" model="pi.spec.attribute">
+            <field name="name">Suhu operasi</field><field name="code">OP_TEMP</field><field name="group">operating</field>
+            <field name="value_type">range</field><field name="unit">°C</field><field name="sequence">20</field>
+            <field name="bounded" eval="True"/><field name="plausible_min">-100</field><field name="plausible_max">1000</field>
+        </record>
+        <record id="attr_ip_rating" model="pi.spec.attribute">
+            <field name="name">Tingkat proteksi (IP)</field><field name="code">IP</field><field name="group">physical</field>
+            <field name="value_type">enum</field><field name="enum_options">IP20
+IP54
+IP65
+IP67
+IP68</field><field name="sequence">30</field>
+        </record>
+        <record id="attr_weight" model="pi.spec.attribute">
+            <field name="name">Berat</field><field name="code">WEIGHT</field><field name="group">physical</field>
+            <field name="value_type">number</field><field name="unit">kg</field><field name="sequence">40</field>
+        </record>
+
+        <!-- Aliran udara -->
+        <record id="attr_air_speed" model="pi.spec.attribute">
+            <field name="name">Rentang kecepatan udara</field><field name="code">AIR_SPEED</field><field name="group">measurement</field>
+            <field name="value_type">range</field><field name="unit">m/s</field><field name="required" eval="True"/><field name="sequence">100</field>
+            <field name="bounded" eval="True"/><field name="plausible_min">0</field><field name="plausible_max">100</field>
+            <field name="category_ids" eval="[(4, ref('categ_pilot_airflow'))]"/>
+            <field name="description">Batas bawah dan atas kecepatan udara yang dapat diukur alat.</field>
+        </record>
+        <record id="attr_air_volume" model="pi.spec.attribute">
+            <field name="name">Rentang debit udara</field><field name="code">AIR_VOLUME</field><field name="group">measurement</field>
+            <field name="value_type">range</field><field name="unit">m³/jam</field><field name="sequence">110</field>
+            <field name="category_ids" eval="[(4, ref('categ_pilot_airflow'))]"/>
+        </record>
+        <record id="attr_probe_type" model="pi.spec.attribute">
+            <field name="name">Jenis probe</field><field name="code">PROBE</field><field name="group">physical</field>
+            <field name="value_type">enum</field><field name="enum_options">Baling-baling
+Kawat panas
+Pitot
+Tanpa probe (dapat diganti)</field><field name="required" eval="True"/><field name="sequence">120</field>
+            <field name="category_ids" eval="[(4, ref('categ_pilot_airflow'))]"/>
+        </record>
+
+        <!-- Detektor gas -->
+        <record id="attr_gas_type" model="pi.spec.attribute">
+            <field name="name">Gas yang dideteksi</field><field name="code">GAS_TYPE</field><field name="group">measurement</field>
+            <field name="value_type">text</field><field name="required" eval="True"/><field name="sequence">100</field>
+            <field name="category_ids" eval="[(4, ref('categ_pilot_gas'))]"/>
+        </record>
+        <record id="attr_gas_range" model="pi.spec.attribute">
+            <field name="name">Rentang pengukuran gas</field><field name="code">GAS_RANGE</field><field name="group">measurement</field>
+            <field name="value_type">range</field><field name="unit">ppm</field><field name="required" eval="True"/><field name="sequence">110</field>
+            <field name="category_ids" eval="[(4, ref('categ_pilot_gas'))]"/>
+        </record>
+        <record id="attr_gas_sensor" model="pi.spec.attribute">
+            <field name="name">Jenis sensor</field><field name="code">SENSOR</field><field name="group">measurement</field>
+            <field name="value_type">enum</field><field name="enum_options">Elektrokimia
+Katalitik
+Inframerah (NDIR)
+Semikonduktor
+PID</field><field name="sequence">120</field>
+            <field name="category_ids" eval="[(4, ref('categ_pilot_gas'))]"/>
+        </record>
+        <record id="attr_atex" model="pi.spec.attribute">
+            <field name="name">Bersertifikat ATEX / Ex</field><field name="code">ATEX</field><field name="group">compliance</field>
+            <field name="value_type">boolean</field><field name="sequence">130</field>
+            <field name="category_ids" eval="[(4, ref('categ_pilot_gas'))]"/>
+        </record>
+
+        <!-- Pompa -->
+        <record id="attr_flow" model="pi.spec.attribute">
+            <field name="name">Debit maksimum</field><field name="code">FLOW_MAX</field><field name="group">measurement</field>
+            <field name="value_type">number</field><field name="unit">L/menit</field><field name="required" eval="True"/><field name="sequence">100</field>
+            <field name="category_ids" eval="[(4, ref('categ_pilot_pump'))]"/>
+        </record>
+        <record id="attr_head" model="pi.spec.attribute">
+            <field name="name">Head maksimum</field><field name="code">HEAD_MAX</field><field name="group">measurement</field>
+            <field name="value_type">number</field><field name="unit">m</field><field name="required" eval="True"/><field name="sequence">110</field>
+            <field name="category_ids" eval="[(4, ref('categ_pilot_pump'))]"/>
+        </record>
+        <record id="attr_pump_power" model="pi.spec.attribute">
+            <field name="name">Daya motor</field><field name="code">MOTOR_KW</field><field name="group">operating</field>
+            <field name="value_type">number</field><field name="unit">kW</field><field name="required" eval="True"/><field name="sequence">120</field>
+            <field name="category_ids" eval="[(4, ref('categ_pilot_pump'))]"/>
+        </record>
+        <record id="attr_pump_material" model="pi.spec.attribute">
+            <field name="name">Material bodi</field><field name="code">MATERIAL</field><field name="group">physical</field>
+            <field name="value_type">text</field><field name="sequence">130</field>
+            <field name="category_ids" eval="[(4, ref('categ_pilot_pump'))]"/>
+        </record>
+
+        <!-- Jenis dokumen produk (tidak wajib bawaan; Admin Produk menentukan mana yang wajib per kategori) -->
+        <record id="doctype_datasheet" model="pi.product.document.type">
+            <field name="name">Datasheet</field><field name="code">DATASHEET</field><field name="group">datasheet</field>
+            <field name="has_validity" eval="False"/><field name="sequence">10</field>
+            <field name="description">Lembar data teknis dari pabrikan (spesifikasi, dimensi, kondisi operasi).</field>
+        </record>
+        <record id="doctype_manual" model="pi.product.document.type">
+            <field name="name">Manual / Panduan Pengguna</field><field name="code">MANUAL</field><field name="group">manual</field>
+            <field name="has_validity" eval="False"/><field name="sequence">20</field>
+        </record>
+        <record id="doctype_calibration" model="pi.product.document.type">
+            <field name="name">Sertifikat Kalibrasi</field><field name="code">KALIBRASI</field><field name="group">certificate</field>
+            <field name="has_validity" eval="True"/><field name="sequence">30</field>
+            <field name="description">Sertifikat kalibrasi dari laboratorium terakreditasi. Atur masa berlaku lewat tombol "Atur Masa Berlaku" pada dokumen.</field>
+        </record>
+        <record id="doctype_certification" model="pi.product.document.type">
+            <field name="name">Sertifikat / Izin (SNI, ATEX, dll.)</field><field name="code">SERTIFIKAT</field><field name="group">certificate</field>
+            <field name="has_validity" eval="True"/><field name="sequence">40</field>
+        </record>
+        <record id="doctype_drawing" model="pi.product.document.type">
+            <field name="name">Gambar Teknis</field><field name="code">GAMBAR</field><field name="group">drawing</field>
+            <field name="has_validity" eval="False"/><field name="sequence">50</field>
+        </record>
+
+        <record id="param_enforce_core_specs" model="ir.config_parameter">
+            <field name="key">clickerp_pi.dossier_enforce_core_specs</field>
+            <field name="value">False</field>
+        </record>
+    </data>
+
+    <record id="ir_cron_pi_dossier_score" model="ir.cron">
+        <field name="name">PI: segarkan skor dossier produk</field>
+        <field name="model_id" ref="model_pi_dossier_service"/>
+        <field name="state">code</field>
+        <field name="code">model._refresh_all()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+</odoo>
