@@ -16,6 +16,13 @@ Modul baru **`clickerp_smartfill`** (depends `web, mail, clickerp_guide`; AI ops
 - `clickerp_pi_sourcing.EDITABLE_AFTER_VERIFY` diberi `zf_meta` agar sorotan dapat dibersihkan pada kutipan terkunci. Tidak ada perubahan lain pada aturan bisnis PI; tidak ada pelemahan syarat Submit/Approve (verifikasi kutipan, kelayakan, DK-01..23 tak disentuh).
 
 ## Celah UX — status setelah putaran kedua
+
+**Diperbaiki setelah uji ulang browser:**
+- Satuan "pcs"/"buah" hilang tanpa peringatan bila nama satuan diterjemahkan (Bahasa Indonesia). Bug ini sudah ada di `master`.
+- Kalimat pengantar berakhiran ":" (mis. "mau tanya:") ikut terbaca sebagai baris kebutuhan.
+
+Regresi akhir di atas gabungan percobaan dengan `master` (a51ef8f, termasuk Sprint 0): 383 tes, 0 gagal. Saat digabung, `roles.xml` bentrok satu baris: pertahankan grup `pi_creative` dan `smartfill`.
+
 **Selesai:**
 - **Dossier:** tempel tabel spesifikasi (profil `pi.product.specs`, widget di tab Product Intelligence produk): atribut dicocokkan ke master (lookup), nilai angka/rentang/Ya-Tidak/pilihan dibaca menurut jenis atribut, satuan beda → kuning; atribut yang belum ada **tidak dibuat otomatis** (master tata kelola) dan baris dilewati dengan penjelasan; hasil tidak terverifikasi; hanya Purchasing/Verifikator/Admin Produk. Tes `TestDossierSmartFill` (3) + diuji di browser.
 - **Discovery:** diaudit — ringkasan permintaan sudah turun otomatis dari baris inquiry lewat peristiwa `pi.discovery.requested` (tak perlu ketik ulang). **Cost Analysis:** diaudit — 1 field wajib (baris kutipan), dibuat dari daftar analisis kutipan; tak ada jalur pengisian ulang yang perlu diubah.

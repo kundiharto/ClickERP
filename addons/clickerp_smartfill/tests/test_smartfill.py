@@ -31,6 +31,11 @@ class TestParsers(TransactionCase):
         self.assertEqual(rows['Pompa air']['qty']['value'], 2.0)
         self.assertNotIn('Selamat siang pak,', rows)
 
+    def test_intro_sentence_ending_with_colon_is_not_a_need(self):
+        rows = self.rows("mau tanya:\n1. Anemometer digital 5 unit\nSpesifikasi 0-30 m/s:\n3. Lux meter")
+        self.assertNotIn('mau tanya', rows)
+        self.assertIn('Lux meter', rows)
+
     def test_number_formats(self):
         self.assertEqual(parsers.to_number('1.500'), 1500.0)
         self.assertEqual(parsers.to_number('2,5'), 2.5)
@@ -103,6 +108,16 @@ class TestService(TransactionCase):
     def test_unknown_profile_has_helpful_error(self):
         with self.assertRaises(UserError):
             self.svc.parse_text('tidak.ada', 'x')
+
+    def test_lookup_uom_in_indonesian(self):
+        """Nama satuan diterjemahkan; 'pcs' dan 'buah' tetap harus ketemu."""
+        self.env['res.lang']._activate_lang('id_ID')
+        self.env.ref('uom.product_uom_unit').update_field_translations('name', {'en_US': 'Units', 'id_ID': 'Buah Satuan'})
+        svc = self.svc.with_context(lang='id_ID')
+        for text in ('pcs', 'buah', 'unit'):
+            res = svc.lookup_uom(text)
+            self.assertTrue(res, text)
+            self.assertEqual(res['value'], self.env.ref('uom.product_uom_unit').id, text)
 
     def test_lookup_uom(self):
         res = self.svc.lookup_uom('pcs')
