@@ -1,4 +1,5 @@
 import { Component, proxy, t, useProps } from "@odoo/owl";
+import { deserializeDate, serializeDate } from "@web/core/l10n/dates";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { standardWidgetProps } from "@web/views/widgets/standard_widget_props";
@@ -144,8 +145,9 @@ export class PasteOrDropZone extends Component {
             .filter(([name]) => record.fields[name])
             .map(([name, item]) => {
                 const current = record.data[name];
-                const isEmpty = !current || (Array.isArray(current) && !current.length);
-                const same = !isEmpty && this.sameValue(name, current, item);
+                // bawaan yang disebut `replaceable` (mis. mata uang perusahaan) dianggap belum dipilih pengguna
+                const isEmpty = !current || (Array.isArray(current) && !current.length) || !!item.replaceable?.includes(current.id ?? current[0]);
+                const same = !!current && this.sameValue(name, current, item);
                 return {
                     name,
                     label: record.fields[name].string,
@@ -167,6 +169,9 @@ export class PasteOrDropZone extends Component {
         if (type === "many2one") {
             return (current.id ?? current[0]) === item.value;
         }
+        if (type === "date") {
+            return !!current && serializeDate(current) === item.value;
+        }
         return current === item.value;
     }
     displayCurrent(name, current) {
@@ -175,6 +180,9 @@ export class PasteOrDropZone extends Component {
         }
         if (this.props.record.fields[name].type === "many2one") {
             return current.display_name ?? current[1] ?? "";
+        }
+        if (this.props.record.fields[name].type === "date") {
+            return serializeDate(current);
         }
         return String(current);
     }
@@ -209,7 +217,10 @@ export class PasteOrDropZone extends Component {
                 continue;
             }
             const type = record.fields[f.name].type;
-            updates[f.name] = type === "many2one" ? { id: f.item.value, display_name: f.item.display || "" } : f.item.value;
+            updates[f.name] =
+                type === "many2one" ? { id: f.item.value, display_name: f.item.display || "" }
+                : type === "date" ? deserializeDate(f.item.value)
+                : f.item.value;
             applied[f.name] = { source: f.item.source, confidence: f.item.confidence };
         }
         if (Object.keys(updates).length) {

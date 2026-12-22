@@ -268,6 +268,28 @@ class SmartFillService(models.AbstractModel):
                 return dict(parsed['fields'][field], via='parse')
         return None
 
+    # ------------------------------------------------------------------ carry-over lampiran
+    @api.model
+    def copy_attachments(self, source, target):
+        """Salin lampiran `source` ke `target` supaya berkas tidak diunggah ulang. Idempoten (nama + isi sama dilewati).
+        Pemanggil wajib sudah boleh membaca `source`; penulisan memakai hak pengguna atas `target`."""
+        if not source or not target:
+            return self.env['ir.attachment']
+        source.check_access('read')
+        target.ensure_one()
+        Att = self.env['ir.attachment'].sudo()
+        domain = [('res_field', '=', False)]
+        have = {(a.name, a.checksum) for a in Att.search(domain + [('res_model', '=', target._name), ('res_id', '=', target.id)])}
+        made = self.env['ir.attachment']
+        for att in Att.search(domain + [('res_model', '=', source._name), ('res_id', 'in', source.ids)], order='id'):
+            if (att.name, att.checksum) in have:
+                continue
+            have.add((att.name, att.checksum))
+            vals = {'name': att.name, 'res_model': target._name, 'res_id': target.id, 'mimetype': att.mimetype, 'type': att.type}
+            vals.update({'url': att.url} if att.type == 'url' else {'raw': att.raw})
+            made |= self.env['ir.attachment'].create(vals)
+        return made
+
     @api.model
     def clean_name(self, text):
         return re.sub(r'\s+', ' ', text or '').strip()

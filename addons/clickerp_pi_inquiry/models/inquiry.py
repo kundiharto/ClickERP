@@ -122,6 +122,7 @@ class Inquiry(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
+        from_lead = []
         for vals in vals_list:
             origin = vals.get('origin') or self.default_get(['origin']).get('origin')
             if vals.get('name', 'Baru') == 'Baru':
@@ -129,17 +130,25 @@ class Inquiry(models.Model):
             vals.pop('state', None)
             if origin == 'customer':
                 self._check_customer_rights()
-                if vals.get('lead_id') and not vals.get('partner_id'):
-                    lead = self.env['crm.lead'].browse(vals['lead_id'])
-                    vals['partner_id'] = lead.partner_id.commercial_partner_id.id or False
+                if vals.get('lead_id'):
+                    for name, value in self.env['crm.lead'].browse(vals['lead_id'])._pi_inquiry_defaults().items():
+                        if not vals.get(name):
+                            vals[name] = value
+                    if vals.get('partner_id'):
+                        vals.pop('customer_name', None)
+                from_lead.append(vals.get('lead_id'))
                 if not vals.get('lead_id'):
                     self._ensure_lead(vals)
             else:
+                from_lead.append(False)
                 vals.setdefault('requester_id', self.env.uid)
                 if not vals.get('department_id'):
                     user = self.env['res.users'].browse(vals['requester_id'])
                     vals['department_id'] = user.sudo().employee_id.department_id.id or False
         records = super().create(vals_list)
+        for record, lead_id in zip(records, from_lead):
+            if lead_id:
+                self.env['clickerp.smartfill.service'].copy_attachments(self.env['crm.lead'].browse(lead_id), record)
         if not self.env.su:   # "pemakaian terakhir" untuk Terapkan Preset; gagal diam-diam tidak boleh mengganggu pembuatan
             for vals in vals_list[:1]:
                 try:
@@ -148,6 +157,14 @@ class Inquiry(models.Model):
                 except Exception:  # noqa: BLE001
                     pass
         return records
+
+    @api.onchange('lead_id')
+    def _onchange_lead_carry_over(self):
+        for rec in self:
+            if rec.lead_id and rec.origin == 'customer':
+                for name, value in rec.lead_id._origin._pi_inquiry_defaults().items():
+                    if not rec[name]:
+                        rec[name] = value
 
     def _zf_preset_scope(self):
         self.ensure_one()

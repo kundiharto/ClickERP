@@ -139,6 +139,12 @@ class SupplierQuotation(models.Model):
                 vals['name'] = self.env['ir.sequence'].next_by_code('pi.supplier.quotation') or 'Baru'
         records = super().create(vals_list)
         records._sync_validity()
+        option_id = self.env.context.get('pi_discovery_option_id')
+        if option_id and len(records) == 1:
+            option = self.env['pi.discovery.option'].browse(option_id).exists()
+            line = records.line_ids.filtered(lambda l: l.product_tmpl_id == option.product_tmpl_id)[:1]
+            if option and line and not option.quotation_line_id:
+                option.quotation_line_id = line
         return records
 
     def write(self, vals):
@@ -402,6 +408,22 @@ class SupplierQuotationLine(models.Model):
     def unlink(self):
         self._check_editable(self.quotation_id)
         return super().unlink()
+
+    def action_create_analysis(self):
+        """Baris kutipan → Analisis Biaya draf (jumlah dari MOQ/tingkat harga, berkas kutipan ikut). Tidak menduplikasi."""
+        self.ensure_one()
+        if not self.env.user.has_group(PURCHASING):
+            raise AccessError(self.env._('Hanya peran Purchasing yang dapat membuat analisis biaya.'))
+        if not self.product_tmpl_id:
+            raise UserError(self.env._('Pilih produk pada baris ini lebih dulu.'))
+        Analysis = self.env['pi.cost.analysis']
+        found = Analysis.search([('quotation_line_id', '=', self.id), ('state', '!=', 'superseded')], order='id desc')
+        analysis = found.filtered(lambda a: a.state == 'draft')[:1] or found[:1]
+        if not analysis:
+            analysis = Analysis.create({'quotation_line_id': self.id, 'qty': max(self.moq, self.min_qty, 1.0)})
+        self.env['clickerp.smartfill.service'].copy_attachments(self.quotation_id, analysis)
+        return {'type': 'ir.actions.act_window', 'res_model': 'pi.cost.analysis', 'res_id': analysis.id, 'view_mode': 'form',
+                'views': [(False, 'form')]}
 
     # ------------------------------------------------------------------ sinkron product.supplierinfo
     def _sync_supplierinfo(self):

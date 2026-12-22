@@ -1,5 +1,5 @@
 """Jembatan analisis biaya → versi penawaran (draf): biaya mendarat, dasar kutipan, dan masa berlakunya terbawa."""
-from odoo import fields, models
+from odoo import api, fields, models
 from odoo.exceptions import UserError
 
 from odoo.addons.clickerp_pi_core.models.util import internal
@@ -15,6 +15,23 @@ class CostToVersion(models.TransientModel):
     valid_until_date = fields.Date('Harga & Penawaran Berlaku Sampai', required=True,
                                    help='Tidak boleh melewati masa berlaku kutipan/biaya bila Anda ingin versi ini tetap layak sampai akhir.')
     warranty_months = fields.Integer('Garansi (bulan)')
+
+    @api.model
+    def default_get(self, fields_list):
+        """Yang sudah ada di kutipan/biaya tidak ditanyakan lagi: masa berlaku (batas tersempit), garansi, mata uang jual terakhir.
+        Harga jual sengaja TIDAK diisi: itu keputusan harga yang disetujui Penyetuju Harga."""
+        values = super().default_get(fields_list)
+        analysis = self.env['pi.cost.analysis'].browse(values.get('analysis_id') or self.env.context.get('default_analysis_id')).exists()
+        if not analysis:
+            return values
+        limits = [d for d in (analysis.valid_until_date, analysis.quotation_id.valid_until_date) if d]
+        previous = self.env['pi.offer.version'].search([('product_tmpl_id', '=', analysis.product_tmpl_id.id),
+                                                        ('company_id', '=', analysis.company_id.id)], order='id desc', limit=1)
+        found = {'valid_until_date': min(limits) if limits else False,
+                 'warranty_months': analysis.quotation_line_id.warranty_months,
+                 'currency_id': previous.currency_id.id}
+        values.update({k: v for k, v in found.items() if v and k in fields_list})
+        return values
 
     def action_create(self):
         self.ensure_one()

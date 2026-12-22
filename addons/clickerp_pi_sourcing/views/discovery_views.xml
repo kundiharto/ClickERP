@@ -51,6 +51,7 @@
                                     <field name="decision"/>
                                     <field name="reject_reason" required="decision == 'rejected'" optional="show"/>
                                     <field name="best_price" column_invisible="1"/><field name="best_lead" column_invisible="1"/><field name="best_warranty" column_invisible="1"/>
+                                    <button name="action_create_quotation" type="object" string="Buat Kutipan" class="btn-link" invisible="quotation_line_id" groups="clickerp_pi_core.group_pi_purchasing"/>
                                     <button name="action_request_technical" type="object" string="Minta Verifikasi Teknis" class="btn-link"/>
                                     <button name="action_select" type="object" string="Pilih" class="btn-link" invisible="decision == 'selected'"/>
                                 </list>

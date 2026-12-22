@@ -1,3 +1,22 @@
+# PR_TERAKHIR — Audit ZF-014, ZF-018, ZF-019 (data tidak diketik ulang)
+
+Sudah di-commit di cabang `claude/unruffled-noyce-c74832`. Sudah digabung ke `master`, belum di-push.
+
+## Yang selesai
+- **ZF-014 (Lead → Inquiry → Penawaran/Discovery):** kontak, tenggat, prioritas, PIC, catatan, kanal (bila nama medium/sumber lead sama dengan kanal inquiry) dan lampiran lead terbawa; nilai yang sudah diketik tidak ditimpa. Penawaran cepat memakai satuan yang diminta (harga dikonversi); satuan yang tak sepadan → satuan produk + peringatan di chatter. Target harga, anggaran, catatan, kanal masuk **catatan internal** (tidak tercetak); lampiran inquiry ikut. Tugas Discovery memuat satuan, target, anggaran, catatan.
+- **ZF-018 (parser kutipan pemasok):** profil `pi.quotation`, berbasis aturan, tanpa kunci AI, keyakinan per nilai: nomor, masa berlaku, mata uang, incoterm, syarat bayar; per baris uraian, kode, harga, MOQ, lead time, garansi. Tempel/ekstrak ulang tidak menggandakan baris. Ekstraksi AI kini juga tidak menggandakan.
+- **ZF-019 (Sourcing → Kutipan → Analisis → Versi):** lampiran permintaan ikut ke Discovery; tombol **Buat Kutipan** pada kandidat; tombol **Analisis Biaya** pada baris kutipan (jumlah dari MOQ, lampiran ikut); wizard versi terisi masa berlaku (yang tersempit), garansi, mata uang.
+
+## Belum selesai / keputusan yang perlu dikoreksi bila keliru
+- **Harga jual** pada versi penawaran tetap diisi manual (keputusan harga).
+- **Berkas pemasok tidak disalin** ke Versi Penawaran atau penawaran pelanggan (Sales tidak boleh melihat harga beli).
+- **Lampiran inquiry kini juga terlihat** oleh yang boleh melihat rekaman Discovery.
+- Penawaran pelanggan → kutipan pemasok tidak menyalin lampiran.
+- PDF hasil pindai/gambar belum dibaca (tidak ada OCR). Parser diuji pada contoh buatan, belum pada penawaran pemasok asli.
+- Di browser dicoba: tempel kutipan → terapkan → Analisis Biaya, dan Lead → Inquiry. Discovery → Kutipan, wizard versi, dan penawaran cepat hanya diuji lewat tes otomatis.
+
+---
+
 # PR_TERAKHIR — Zero-Friction Data Entry (`clickerp_smartfill` + jalur cepat PI)
 
 ## Ringkasan

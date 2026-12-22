@@ -1,5 +1,6 @@
 from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
+from odoo.tools.misc import formatLang
 
 from odoo.addons.clickerp_pi_core.models.events import on_event
 
@@ -186,6 +187,33 @@ class InquiryLine(models.Model):
         self.inquiry_id._update_state()
         return True
 
+    def _pi_context_lines(self):
+        """Target harga, anggaran, catatan, dan kanal yang sudah dicatat — dibawa ke hilir agar tidak ditanyakan/diketik ulang."""
+        self.ensure_one()
+        inquiry = self.inquiry_id
+
+        def money(value):
+            return formatLang(self.env, value, currency_obj=self.currency_id)
+
+        out = []
+        if self.target_price:
+            out.append(f'Target harga / unit: {money(self.target_price)}')
+        budget = self.budget or inquiry.budget
+        if budget:
+            out.append(f'Anggaran: {money(budget)}')
+        if self.notes:
+            out.append(f'Catatan baris: {self.notes}')
+        if inquiry.note:
+            out.append(f'Catatan inquiry: {inquiry.note}')
+        channel = ' · '.join(x for x in (inquiry.channel_id.name, inquiry.channel_ref) if x)
+        if channel:
+            out.append(f'Kanal: {channel}')
+        return out
+
+    def _pi_source_record(self):
+        """Rekaman pemilik lampiran permintaan (dipakai penerima peristiwa di modul hilir)."""
+        return self.inquiry_id
+
     def _create_discovery_task(self):
         """Tugas di proyek Discovery (idempoten per baris) dan peristiwa `pi.discovery.requested` yang diterima modul Sourcing
         (bila terpasang) untuk membuat/menggabungkan Permintaan Discovery."""
@@ -193,8 +221,9 @@ class InquiryLine(models.Model):
         line = self.sudo()
         if line.discovery_task_id and not line.discovery_task_id.is_closed:
             return line.discovery_task_id
-        description = [f'Diminta: {line.name}', f'Jumlah: {line.qty}']
+        description = [f'Diminta: {line.name}', f'Jumlah: {line.qty} {line.uom_id.name or ""}'.rstrip()]
         description += [f'Persyaratan: {r.name} {r.operator} {r.value} {r.unit or ""}' for r in line.requirement_ids]
+        description += line._pi_context_lines()
         task = self.env['project.task'].sudo().create({
             'name': self.env._('Discovery: %s', line.name), 'description': '\n'.join(description),
             'project_id': self.env.ref('clickerp_pi_inquiry.pi_project_discovery').id,
