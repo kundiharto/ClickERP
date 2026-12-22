@@ -5,7 +5,7 @@ Berbasis aturan + pencarian internal; berjalan 100% tanpa kunci API AI. Versi se
 agar mudah dipindah ke fondasi bersama (SmartFillService) bila nanti ada di master.
 Tidak pernah menimpa isian manual: dipakai hanya untuk kolom yang masih kosong, dan setiap nilai tercatat di `pi.creative.autofill`."""
 import re
-from datetime import date
+from datetime import date, timedelta
 
 from odoo import api, fields, models
 
@@ -36,7 +36,8 @@ class CreativeSmartFill(models.AbstractModel):
     @api.model
     def parse_text(self, text):
         """Teks tempelan (WA/email/catatan) → {kolom: {value, source, confidence}}. Tanpa AI."""
-        text = (text or '').strip()
+        text = (text or '').strip()[:5000]       # batas wajar; sisanya diabaikan
+        text = text.replace('\t', ' | ')        # baris tempelan dari Excel: sel dipisah tanda |
         out = {}
         if not text:
             return out
@@ -80,6 +81,9 @@ class CreativeSmartFill(models.AbstractModel):
                 return item(date(y, mo, d), 'rule', 'high')
             except ValueError:
                 return None
+        for word, days in (('besok', 1), ('lusa', 2), ('minggu depan', 7)):
+            if re.search(r'\b%s\b' % word, low):
+                return item(today + timedelta(days=days), 'rule', 'medium')
         m = re.search(r'\b(\d{1,2})\s+(%s)\w*\.?(?:\s+(\d{4}))?' % '|'.join(sorted(MONTHS, key=len, reverse=True)), low)
         if m:
             d, mo = int(m.group(1)), MONTHS[m.group(2)]

@@ -10,7 +10,7 @@
     'category': 'Marketing/Product Intelligence',
     'author': 'ClickERP',
     'license': 'LGPL-3',
-    'depends': ['clickerp_pi_core', 'clickerp_pi_dossier', 'clickerp_documents'],
+    'depends': ['clickerp_pi_core', 'clickerp_pi_dossier', 'clickerp_documents', 'clickerp_marketing_automation', 'clickerp_sign', 'clickerp_ai'],
     'data': [
         'security/pi_creative_security.xml',
         'security/ir.access.csv',
@@ -21,10 +21,12 @@
         'views/asset_views.xml',
         'views/catalog_views.xml',
         'views/product_views.xml',
+        'views/integration_views.xml',
         'wizard/wizard_views.xml',
         'views/menus.xml',
         'data/guide.xml',
     ],
+    'assets': {'web.assets_backend': ['clickerp_pi_creative/static/src/**/*']},
     'installable': True,
     'application': False,
 }

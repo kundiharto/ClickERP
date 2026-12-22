@@ -228,6 +228,21 @@ class CreativeRequest(models.Model):
     def _on_brief_ready(self, brief):
         if self.state == 'new':
             self._set_state('brief_ready', self.env._('Brief revisi %s siap.', brief.revision))
+        self._raise_blocker_tasks()
+
+    def _raise_blocker_tasks(self):
+        """Penghalang lintas departemen → tugas ke departemen yang bisa menyelesaikannya (Admin Produk / Penyetuju Harga)."""
+        self.ensure_one()
+        tasks = self.env['pi.creative.tasks']
+        service = self.env['pi.commercial.service']
+        for product in self.product_ids.sudo():
+            if product.pi_blocked:
+                continue
+            approved = product.pi_state in READY_PRODUCT_STATES
+            if not approved and not (self.commercial_dependency == 'none' and self.sample_available):
+                tasks.create_for('creative.request.need_product_approval', self, product=product, key=str(product.id), requester=self.requester_id)
+            elif approved and self.commercial_dependency in ('price', 'warranty_terms') and not self._active_version(product, service):
+                tasks.create_for('creative.request.need_price', self, product=product, key=str(product.id), requester=self.requester_id)
 
     def action_start(self):
         """Mulai produksi. Syarat mulai bergantung pada ketergantungan komersial; versi penawaran disematkan untuk materi ber-harga."""
@@ -308,10 +323,7 @@ class CreativeRequest(models.Model):
 
     def _escalate(self):
         self.ensure_one()
-        managers = self.env.ref(MANAGER).sudo().all_user_ids.filtered(lambda u: u.active and not u.share and self.company_id in u.company_ids)
-        for user in managers[:5]:
-            self.activity_schedule('mail.mail_activity_data_todo', user_id=user.id, summary=self.env._('Eskalasi revisi: %s', self.name),
-                                   note=self.env._('Putaran revisi melewati batas %s. Putuskan: izinkan putaran tambahan, setujui apa adanya, atau batalkan.', self.max_revisions))
+        self.env['pi.creative.tasks'].create_for('creative.request.escalated', self, key=str(self.revision_count))
         self.message_post(body=self.env._('Putaran revisi melewati batas (%s). Dieskalasi ke Manajer Kreatif.', self.max_revisions))
         self.env['clickerp.domain.event']._emit('pi.creative.escalated', self, {}, key=f'pi.creative.escalated:{self.id}:{self.revision_count}')
 

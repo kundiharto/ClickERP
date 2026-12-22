@@ -37,5 +37,42 @@
         <record id="asset_type_catalog" model="pi.asset.type"><field name="name">Katalog</field><field name="code">catalog</field><field name="sequence">60</field></record>
         <record id="asset_type_copy" model="pi.asset.type"><field name="name">Copy / Teks</field><field name="code">copy</field><field name="sequence">70</field></record>
         <record id="asset_type_other" model="pi.asset.type"><field name="name">Lainnya</field><field name="code">other</field><field name="sequence">90</field><field name="spec_sensitive" eval="False"/></record>
+
+        <record id="project_creative" model="project.project"><field name="name">PI — Kreatif</field><field name="company_id" eval="False"/></record>
+        <record id="project_product" model="project.project"><field name="name">PI — Produk (dari Kreatif)</field><field name="company_id" eval="False"/></record>
+        <record id="project_pricing" model="project.project"><field name="name">PI — Harga (dari Kreatif)</field><field name="company_id" eval="False"/></record>
+        <record id="tpl_asset_retired" model="pi.creative.task.template">
+            <field name="code">creative.asset.retired</field><field name="name">Perbarui aset yang dipensiunkan: {name}</field><field name="description">Aset {name} dipensiunkan (harga berakhir/berganti). Unggah versi baru dengan harga terkini, sematkan versi penawaran aktif, lalu ajukan persetujuan.</field>
+            <field name="project_id" ref="project_creative"/><field name="assignee_mode">owner</field><field name="deadline_days">3</field><field name="priority">1</field>
+        </record>
+        <record id="tpl_asset_stale" model="pi.creative.task.template">
+            <field name="code">creative.asset.spec_stale</field><field name="name">Periksa aset: spesifikasi {product} berubah ({name})</field><field name="description">Bandingkan isi {name} dengan spesifikasi terbaru. Unggah versi baru atau klik "Tandai Sudah Diperiksa".</field>
+            <field name="project_id" ref="project_creative"/><field name="assignee_mode">owner</field><field name="deadline_days">5</field><field name="priority">0</field>
+        </record>
+        <record id="tpl_catalog_stale" model="pi.creative.task.template">
+            <field name="code">creative.catalog.spec_stale</field><field name="name">Susun ulang katalog: spesifikasi {product} berubah ({name})</field><field name="description">Susun ulang katalog dan periksa isi berkasnya sebelum dirilis.</field>
+            <field name="project_id" ref="project_creative"/><field name="assignee_mode">owner</field><field name="deadline_days">5</field><field name="priority">0</field>
+        </record>
+        <record id="tpl_catalog_retired" model="pi.creative.task.template">
+            <field name="code">creative.catalog.retired</field><field name="name">Susun ulang katalog yang dipensiunkan: {name}</field><field name="description">Buka kembali sebagai Draf, susun ulang dengan versi penawaran terbaru, lalu rilis.</field>
+            <field name="project_id" ref="project_creative"/><field name="assignee_mode">owner</field><field name="deadline_days">3</field><field name="priority">1</field>
+        </record>
+        <record id="tpl_escalated" model="pi.creative.task.template">
+            <field name="code">creative.request.escalated</field><field name="name">Putuskan eskalasi revisi: {name}</field><field name="description">Putaran revisi melewati batas. Izinkan putaran tambahan, setujui apa adanya, atau batalkan.</field>
+            <field name="project_id" ref="project_creative"/><field name="assignee_mode">creative_manager</field><field name="deadline_days">1</field><field name="priority">1</field>
+        </record>
+        <record id="tpl_need_product" model="pi.creative.task.template">
+            <field name="code">creative.request.need_product_approval</field><field name="name">Setujui produk {product} untuk materi kreatif {name}</field><field name="description">Permintaan kreatif {name} menunggu produk {product} disetujui secara teknis (verifikasi teknis lalu Setujui Produk).</field>
+            <field name="project_id" ref="project_product"/><field name="assignee_mode">product_admin</field><field name="deadline_days">3</field><field name="priority">0</field>
+        </record>
+        <record id="tpl_need_price" model="pi.creative.task.template">
+            <field name="code">creative.request.need_price</field><field name="name">Aktifkan harga {product} untuk materi ber-harga {name}</field><field name="description">Permintaan kreatif {name} memuat harga dan menunggu versi penawaran aktif untuk {product}.</field>
+            <field name="project_id" ref="project_pricing"/><field name="assignee_mode">pricing_approver</field><field name="deadline_days">3</field><field name="priority">0</field>
+        </record>
+        <record id="tpl_campaign_stopped" model="pi.creative.task.template">
+            <field name="code">creative.campaign.stopped</field><field name="name">Ganti materi kampanye yang dihentikan: {name}</field>
+            <field name="description">Kampanye {name} dihentikan otomatis karena salah satu asetnya dipensiunkan. Pilih aset pengganti yang disetujui, lalu mulai lagi.</field>
+            <field name="project_id" ref="project_creative"/><field name="assignee_mode">owner</field><field name="deadline_days">1</field><field name="priority">1</field>
+        </record>
     </data>
 </odoo>

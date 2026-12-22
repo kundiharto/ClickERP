@@ -25,6 +25,10 @@
                 <header>
                     <button name="action_compile" type="object" string="Susun" class="oe_highlight" invisible="state not in ('draft', 'compiled')"
                             confirm="Sistem memeriksa kelayakan tiap produk, mengecualikan yang diblokir atau belum siap, dan menyematkan versi penawaran aktif bila katalog memuat harga."/>
+                    <button name="action_pdf_to_asset" type="object" string="Buat PDF sebagai Aset" invisible="state not in ('compiled', 'released')"
+                            groups="clickerp_pi_core.group_pi_creative"
+                            confirm="PDF dibuat dari isi katalog dan disimpan sebagai aset (Draf) lalu dipilih sebagai berkas katalog. Mengulang menambah versi file baru."/>
+                    <button name="action_download_pdf" type="object" string="Unduh PDF" invisible="state not in ('compiled', 'released')"/>
                     <button name="action_release" type="object" string="Rilis" class="oe_highlight" invisible="state != 'compiled'" groups="clickerp_pi_creative.group_pi_creative_manager"
                             confirm="Katalog dirilis dan isinya terkunci. Dipensiunkan otomatis bila versi penawaran tersemat berakhir."/>
                     <button name="action_retire" type="object" string="Pensiunkan" invisible="state not in ('compiled', 'released')" groups="clickerp_pi_creative.group_pi_creative_manager"

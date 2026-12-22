@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="clickerp_pi_creative.ImagePins">
+        <div class="o_pi_pins position-relative d-inline-block border rounded" style="max-width:100%;">
+            <t t-if="this.src">
+                <img t-att-src="this.src" class="img-fluid d-block" style="cursor:crosshair;max-height:420px;" t-on-click="(ev) => this.onClick(ev)" alt="Versi aset"/>
+                <span t-foreach="this.pins" t-as="pin" t-key="pin_index" class="position-absolute badge rounded-pill"
+                      t-att-class="pin.open ? 'text-bg-warning' : 'text-bg-secondary'"
+                      t-att-style="'left:' + pin.x + '%;top:' + pin.y + '%;transform:translate(-50%,-50%);pointer-events:none;'"
+                      t-att-title="pin.text" t-out="pin.n"/>
+                <span t-if="this.chosen" class="position-absolute badge rounded-pill text-bg-danger"
+                      t-att-style="'left:' + this.chosen.x + '%;top:' + this.chosen.y + '%;transform:translate(-50%,-50%);pointer-events:none;'">+</span>
+            </t>
+            <div t-else="" class="text-muted p-3">Pilih versi.</div>
+        </div>
+    </t>
+</templates>

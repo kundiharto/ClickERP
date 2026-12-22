@@ -22,4 +22,29 @@
             <p>Jenis aset (foto, brosur, video, dst.) mengelompokkan Pustaka Aset. Centang "Memuat Informasi Teknis" untuk jenis yang perlu diperiksa ulang saat spesifikasi produk berubah.</p>
         </field>
     </record>
+    <record id="view_pi_creative_task_template_list" model="ir.ui.view">
+        <field name="name">pi.creative.task.template.list</field>
+        <field name="model">pi.creative.task.template</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="project_id"/>
+                <field name="assignee_mode"/>
+                <field name="deadline_days"/>
+                <field name="priority"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_pi_creative_task_template" model="ir.actions.act_window">
+        <field name="name">Templat Tugas Kreatif</field>
+        <field name="res_model">pi.creative.task.template</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada templat tugas</p>
+            <p>Templat menentukan tugas lintas departemen yang dibuat otomatis saat aset dipensiunkan, spesifikasi berubah, revisi dieskalasi, atau permintaan tertahan produk/harga.</p>
+        </field>
+    </record>
 </odoo>

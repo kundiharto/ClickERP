@@ -30,3 +30,15 @@ access_pi_creative_paste_wizard_sales,pi.creative.paste.wizard.sales,pi.creative
 access_pi_creative_paste_wizard_creative,pi.creative.paste.wizard.creative,pi.creative.paste.wizard,clickerp_pi_core.group_pi_creative,crud,
 access_pi_creative_paste_finding_sales,pi.creative.paste.finding.sales,pi.creative.paste.finding,clickerp_pi_core.group_pi_sales,crud,
 access_pi_creative_paste_finding_creative,pi.creative.paste.finding.creative,pi.creative.paste.finding,clickerp_pi_core.group_pi_creative,crud,
+access_pi_creative_task_template_user,pi.creative.task.template.user,pi.creative.task.template,clickerp_pi_core.group_pi_user,r,
+access_pi_creative_task_template_admin,pi.creative.task.template.admin,pi.creative.task.template,clickerp_pi_core.group_pi_product_admin,crud,
+access_pi_creative_task_template_gov,pi.creative.task.template.gov,pi.creative.task.template,clickerp_pi_core.group_pi_governance_admin,crud,
+access_pi_creative_task_template_company,pi.creative.task.template.company,pi.creative.task.template,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_pi_asset_comment_user,pi.asset.comment.user,pi.asset.comment,clickerp_pi_core.group_pi_user,r,
+access_pi_asset_comment_sales,pi.asset.comment.sales,pi.asset.comment,clickerp_pi_core.group_pi_sales,cr,
+access_pi_asset_comment_creative,pi.asset.comment.creative,pi.asset.comment,clickerp_pi_core.group_pi_creative,crud,
+access_pi_asset_comment_company,pi.asset.comment.company,pi.asset.comment,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_pi_asset_review_sales,pi.asset.review.sales,pi.asset.review,clickerp_pi_core.group_pi_sales,crud,
+access_pi_asset_review_creative,pi.asset.review.creative,pi.asset.review,clickerp_pi_core.group_pi_creative,crud,
+access_pi_creative_ai_wizard_sales,pi.creative.ai.wizard.sales,pi.creative.ai.wizard,clickerp_pi_core.group_pi_sales,crud,
+access_pi_creative_ai_wizard_creative,pi.creative.ai.wizard.creative,pi.creative.ai.wizard,clickerp_pi_core.group_pi_creative,crud,
