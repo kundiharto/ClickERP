@@ -44,3 +44,5 @@ Mencabut peran mencabut seluruh paketnya (diuji). Pengguna yang butuh hak tambah
 **Konten & Kehadiran Digital** (`clickerp_pi_content`) menambah grup **PI — Manajer Konten & Web** (implisit memuat PI — Konten). Paket peran: Staf Penjualan & Pemasaran → PI Konten; Administrator ClickERP → Manajer Konten. Hanya Manajer Konten (dan Admin Tata Kelola) yang mendaftarkan website; **penulis tidak dapat menyetujui tulisannya sendiri**.
 
 **Analitik** (`clickerp_pi_analytics`) tidak menambah grup. Dasbor Permintaan untuk Penjualan/Purchasing/Admin Produk; Sourcing dan semua angka margin hanya untuk **PI — Boleh Melihat Harga Beli & Margin**; bidang lain untuk semua pengguna PI. Angka dihitung dengan hak akses pengguna. Anomali kutipan dan margin tersembunyi dari analis tanpa hak biaya.
+
+**Dashboard** (`clickerp_dashboard`) tidak menambah grup. Sudut pandang mengikuti hak yang sudah dimiliki: Staf Penjualan → Penjualan; Staf Pembelian & Gudang → Pembelian, Gudang; Akuntan → Keuangan; Staf SDM → SDM; Administrator ClickERP → semuanya termasuk Perusahaan. Semua pengguna internal memiliki Ruang Kerja Saya; portal ditolak. Angka dihitung dengan hak akses pengguna.

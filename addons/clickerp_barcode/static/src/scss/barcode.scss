@@ -1,16 +1,16 @@
 .cbc_root {
     --cbc-ok: #198754; --cbc-warn: #fd7e14; --cbc-err: #dc3545;
     position: relative; display: flex; flex-direction: column; height: 100%;
-    background: var(--bs-body-bg, #fff); overflow: hidden;
+    background: var(--bs-body-bg, var(--ck-surface)); overflow: hidden;
     transition: box-shadow .15s;
     &.cbc_fb_ok { box-shadow: inset 0 0 0 6px var(--cbc-ok); }
     &.cbc_fb_warning { box-shadow: inset 0 0 0 6px var(--cbc-warn); }
     &.cbc_fb_error { box-shadow: inset 0 0 0 6px var(--cbc-err); }
 
     .cbc_center { margin: auto; }
-    .cbc_top { display: flex; align-items: center; gap: .25rem; padding: .75rem 1rem; border-bottom: 1px solid var(--bs-border-color, #dee2e6); flex-wrap: wrap; }
+    .cbc_top { display: flex; align-items: center; gap: .25rem; padding: .75rem 1rem; border-bottom: 1px solid var(--bs-border-color, var(--ck-border)); flex-wrap: wrap; }
     .cbc_title { margin: 0; font-size: 1.25rem; }
-    .cbc_hint { padding: .5rem 1rem; color: var(--bs-secondary-color, #6c757d); font-size: .9rem; }
+    .cbc_hint { padding: .5rem 1rem; color: var(--bs-secondary-color, var(--ck-text-2)); font-size: .9rem; }
     .cbc_search { max-width: 22rem; }
     .cbc_banner { position: absolute; top: 4rem; left: 50%; transform: translateX(-50%); z-index: 20; max-width: 92%;
         padding: .6rem 1.1rem; border-radius: .5rem; color: #fff; font-weight: 600; box-shadow: 0 4px 14px rgba(0,0,0,.25);
@@ -19,11 +19,11 @@
         &.cbc_banner_error, &.cbc_banner_unknown { background: var(--cbc-err); }
     }
     .cbc_grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem; padding: 1rem; overflow: auto; flex: 1; align-content: start; }
-    .cbc_card { text-align: left; border: 1px solid var(--bs-border-color, #dee2e6); border-radius: .75rem; background: var(--bs-body-bg, #fff);
+    .cbc_card { text-align: left; border: 1px solid var(--bs-border-color, var(--ck-border)); border-radius: .75rem; background: var(--bs-body-bg, var(--ck-surface));
         padding: 1rem; min-height: 7rem; display: flex; flex-direction: column; gap: .25rem;
         &:hover { border-color: #26a69a; box-shadow: 0 2px 10px rgba(0,0,0,.1); }
         .cbc_card_title { font-weight: 700; font-size: 1.05rem; }
-        .cbc_card_sub { color: var(--bs-secondary-color, #6c757d); font-size: .85rem; }
+        .cbc_card_sub { color: var(--bs-secondary-color, var(--ck-text-2)); font-size: .85rem; }
         .cbc_card_nums { margin-top: auto; display: flex; gap: .75rem; font-size: .9rem; }
         .cbc_num_ready { color: var(--cbc-ok); }
     }
@@ -31,33 +31,33 @@
     .cbc_card_print { border-left: 6px solid #6f42c1; }
     .cbc_list { overflow: auto; flex: 1; padding: .5rem 1rem; display: flex; flex-direction: column; gap: .4rem; }
     .cbc_list_small { max-height: 16rem; flex: none; padding: 0; }
-    .cbc_row { display: flex; align-items: center; gap: .75rem; padding: .75rem 1rem; border: 1px solid var(--bs-border-color, #dee2e6);
-        border-radius: .5rem; background: var(--bs-body-bg, #fff); text-align: left; width: 100%;
-        &:hover { background: var(--bs-tertiary-bg, #f4f6f8); }
+    .cbc_row { display: flex; align-items: center; gap: .75rem; padding: .75rem 1rem; border: 1px solid var(--bs-border-color, var(--ck-border));
+        border-radius: .5rem; background: var(--bs-body-bg, var(--ck-surface)); text-align: left; width: 100%;
+        &:hover { background: var(--bs-tertiary-bg, var(--ck-surface-2)); }
         .cbc_row_mid { flex: 1; }
     }
-    .cbc_empty { text-align: center; color: var(--bs-secondary-color, #6c757d); padding: 3rem 1rem; }
+    .cbc_empty { text-align: center; color: var(--bs-secondary-color, var(--ck-text-2)); padding: 3rem 1rem; }
     .cbc_chips { padding: .5rem 1rem 0; display: flex; gap: .5rem; flex-wrap: wrap; }
-    .cbc_chip { background: #e0f2f1; color: #00695c; border-radius: 1rem; padding: .2rem .8rem; font-size: .85rem; i { cursor: pointer; } }
+    .cbc_chip { background: var(--ck-border); color: var(--ck-mint-ink); border-radius: 1rem; padding: .2rem .8rem; font-size: .85rem; i { cursor: pointer; } }
     .cbc_moves { overflow: auto; flex: 1; padding: .75rem 1rem; display: flex; flex-direction: column; gap: .75rem; }
-    .cbc_move { border: 1px solid var(--bs-border-color, #dee2e6); border-radius: .6rem; padding: .7rem .9rem; background: var(--bs-body-bg, #fff);
-        &.cbc_move_done { border-color: var(--cbc-ok); background: #f1faf4; }
-        &.cbc_move_over { border-color: var(--cbc-warn); background: #fff7ee; }
+    .cbc_move { border: 1px solid var(--bs-border-color, var(--ck-border)); border-radius: .6rem; padding: .7rem .9rem; background: var(--bs-body-bg, var(--ck-surface));
+        &.cbc_move_done { border-color: var(--cbc-ok); background: var(--ck-mint-soft); }
+        &.cbc_move_over { border-color: var(--cbc-warn); background: var(--ck-amber-soft); }
         .cbc_move_head { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start; }
         .cbc_qty { font-size: 1.15rem; white-space: nowrap; }
         .cbc_progress { height: .4rem; margin: .5rem 0; }
     }
     .cbc_line { display: flex; align-items: center; gap: .6rem; padding: .35rem .5rem; border-radius: .4rem; cursor: pointer; font-size: .9rem; flex-wrap: wrap;
-        &:hover { background: var(--bs-tertiary-bg, #f4f6f8); }
+        &:hover { background: var(--bs-tertiary-bg, var(--ck-surface-2)); }
         &.cbc_line_picked { font-weight: 500; }
-        .cbc_loc { color: var(--bs-secondary-color, #6c757d); }
+        .cbc_loc { color: var(--bs-secondary-color, var(--ck-text-2)); }
     }
-    .cbc_tag { background: #eef2ff; border-radius: .3rem; padding: 0 .4rem; font-size: .8rem; }
+    .cbc_tag { background: var(--ck-surface-2); border-radius: .3rem; padding: 0 .4rem; font-size: .8rem; }
     .cbc_cam { background: #000; max-height: 14rem; display: flex; justify-content: center; video { max-height: 14rem; max-width: 100%; } }
     .cbc_tabs { padding: .75rem 1rem 0; display: flex; gap: .4rem; align-items: center; flex-wrap: wrap; }
-    .cbc_manual { display: flex; align-items: center; gap: .6rem; padding: .6rem 1rem; border-top: 1px solid var(--bs-border-color, #dee2e6); background: var(--bs-tertiary-bg, #f4f6f8); }
+    .cbc_manual { display: flex; align-items: center; gap: .6rem; padding: .6rem 1rem; border-top: 1px solid var(--bs-border-color, var(--ck-border)); background: var(--bs-tertiary-bg, var(--ck-surface-2)); }
     .cbc_dlg_bg { position: absolute; inset: 0; background: rgba(0,0,0,.45); z-index: 30; display: flex; align-items: center; justify-content: center; padding: 1rem; }
-    .cbc_dlg { background: var(--bs-body-bg, #fff); border-radius: .75rem; padding: 1.25rem; width: 100%; max-width: 32rem; max-height: 90%; overflow: auto; }
+    .cbc_dlg { background: var(--bs-body-bg, var(--ck-surface)); border-radius: .75rem; padding: 1.25rem; width: 100%; max-width: 32rem; max-height: 90%; overflow: auto; }
     .cbc_dlg_btns { display: flex; gap: .5rem; margin-top: 1rem; flex-wrap: wrap; }
     .cbc_stepper { display: flex; gap: .5rem; align-items: center; }
 }

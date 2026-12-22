@@ -1,6 +1,6 @@
 # PR_TERAKHIR — Zero-Friction Sprint 1 (cabang `claude/zf-sprint1`)
 
-**Belum di-commit, belum digabung, belum dipasang ke server 8069.**
+Digabung ke `master` bersama dashboard utama dan dipasang di database `clickerp`; belum di-push.
 
 ## Yang selesai
 - **Risiko data:** NPWP salah panjang menahan posting bila tarif PPh-nya jadi lebih tinggi, Faktur Pajak ganda per vendor ditolak (ZF-022); rekonsiliasi otomatis lewat pratinjau, dan nomor pendek seperti "1" tidak lagi cocok dengan "21 Januari" (ZF-024); mitra pada impor bank tidak ditebak bila rekeningnya dipakai bersama (ZF-023); layanan lapangan tidak lagi mengeluarkan stok dua kali (ZF-030); titik mutu tanpa cakupan diberi peringatan (ZF-040).
@@ -20,9 +20,28 @@
 - Belum dikerjakan: ZF-003, 004, 042, 043 (fondasi lintas modul, perlu keputusan arah), ZF-033 (Studio tanpa AI, besar), ZF-011, ZF-044.
 
 ## Hasil tes
-`0 failed, 0 error(s)` dari **1.198 tes** (301 + 300 + 297 + 300), semua modul ClickERP pada pemasangan bersih, dijalankan dalam empat bagian bersamaan; upgrade dari kode sebelumnya juga berhasil. Tes perbaikan inti ditulis dan dilihat gagal lebih dulu.
+`0 failed, 0 error(s)` dari **1.230 tes** (308 + 307 + 308 + 307) atas kode gabungan dengan dashboard, semua modul ClickERP pada pemasangan bersih, dijalankan dalam empat bagian bersamaan; upgrade pada salinan database `clickerp` juga berhasil. Tes perbaikan inti ditulis dan dilihat gagal lebih dulu.
 
 Dicoba di peramban (database uji): pratinjau rekonsiliasi (Batal dan jalankan) dan Radar pada lead yang hanya berisi nama orang. **Belum dicoba di peramban:** peringatan pada tempel alamat, layar lain yang berubah (hanya dipastikan tampilannya termuat), serta sisa UI Sprint 0. PDF tagihan sungguhan belum dicoba; pembacaan diuji dengan teks contoh.
+
+---
+
+# PR_TERAKHIR — Dashboard utama dan design system (`clickerp_dashboard`, `clickerp_theme`)
+
+Di cabang `feat/dashboard` (worktree `dashboard`). Sudah digabung ke `master` dan dipasang di database `clickerp`, belum di-push. Rincian: `docs/dashboard.md`.
+
+## Yang selesai
+- Modul baru `clickerp_dashboard`: halaman Ringkasan dengan tujuh sudut pandang menurut hak akses, sidebar aplikasi permanen, pencarian global, rentang tanggal. Tanpa tabel baru; tiap angka membuka laporan sumbernya.
+- `clickerp_theme`: token warna, tema gelap (menu profil), huruf Inter, ikon Lucide. Warna utama semua modul bergeser ke ungu.
+- Modul lain: warna tetap di 14 berkas SCSS diganti token; `clickerp_insights` tidak lagi galat saat dua permintaan menyegarkan rekomendasi bersamaan; `clickerp_roles` (dependensi dan tes).
+
+## Belum
+- `clickerp_pi_dossier`, `clickerp_pi_analytics`, `clickerp_spreadsheet` belum disesuaikan untuk tema gelap.
+- Kinerja pada data besar; peran Supervisor Produksi dan Layanan di peramban; pembaca layar.
+- **Masalah lama, sudah diperbaiki di Zero-Friction Sprint 1:** pengguna yang bukan Administrator sistem atau Manajer Duplikat Kontak mendapat "Akses Eror" (`clickerp_nik`) saat membuka formulir kontak tanpa NPWP. Penyebab: `clickerp_l10n_id_tax/models/res_partner.py` membaca NIK tanpa `sudo`, sedangkan `clickerp_partner_dedupe` membatasi field itu.
+
+## Hasil tes
+`0 failed, 0 error(s)` dari **1.187 tes** (571 + 616): regresi penuh seluruh modul ClickERP dalam dua bagian bersamaan. Setelah itu ada perbaikan kecil (tanggal yang belum diterapkan, ukuran laporan yang dibuka, warna gelap); yang diulang 57 tes: dashboard, tema, insights, uji asap tampilan, standar panduan, dan ikon, semua lulus. Satu tes render di peramban otomatis dilewati karena image Docker tidak punya `websocket-client` dan Chrome; tampilan diperiksa langsung di peramban.
 
 ---
 

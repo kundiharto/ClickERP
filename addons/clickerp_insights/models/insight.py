@@ -1,6 +1,8 @@
 import logging
 from datetime import timedelta
 
+from psycopg2.errors import SerializationFailure, UniqueViolation
+
 from odoo import api, fields, models
 from odoo.exceptions import AccessError
 
@@ -67,7 +69,12 @@ class Insight(models.Model):
                     vals['state'] = 'open'
                 rec.write(vals)
             else:
-                store.create({'user_id': user.id, 'code': r['code'], **vals})
+                try:
+                    with self.env.cr.savepoint():
+                        store.create({'user_id': user.id, 'code': r['code'], **vals})
+                except UniqueViolation as e:
+                    # lampu rekomendasi dan dashboard menyegarkan bersamaan: minta Odoo mengulang permintaan dengan data terbaru
+                    raise SerializationFailure() from e
         self.env['ir.config_parameter'].sudo().set_str(f'clickerp_insights.last_refresh.{user.id}', fields.Datetime.to_string(fields.Datetime.now()))
 
     @api.model

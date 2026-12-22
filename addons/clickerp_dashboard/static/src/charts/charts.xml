@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="clickerp_dashboard.Sparkline">
+        <svg t-if="this.props.points.length > 1 and !this.flat" t-attf-class="ck-spark ck-ink-{{this.props.color}}" viewBox="0 0 240 56" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+                <linearGradient t-att-id="this.id" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="currentColor" stop-opacity=".22"/>
+                    <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+                </linearGradient>
+            </defs>
+            <path t-att-d="this.area" t-att-fill="'url(#' + this.id + ')'"/>
+            <path t-att-d="this.line" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linecap="round"/>
+        </svg>
+    </t>
+
+    <t t-name="clickerp_dashboard.AreaChart">
+        <div class="ck-chart" t-ref="this.root" t-attf-style="height:{{this.height}}px" tabindex="0" role="group"
+             t-attf-aria-label="Grafik {{this.props.name}}. Tekan panah kiri atau kanan untuk membaca tiap titik."
+             t-on-pointermove="this.onPointer" t-on-pointerdown="this.onPointer" t-on-pointerleave="this.onLeave" t-on-keydown="this.onKeydown" t-on-blur="this.onLeave">
+            <svg t-if="this.state.width" t-att-width="this.state.width" t-att-height="this.height" aria-hidden="true">
+                <defs>
+                    <linearGradient t-attf-id="{{this.id}}-fill" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="var(--ck-chart-1)" stop-opacity=".24"/>
+                        <stop offset="1" stop-color="var(--ck-chart-1)" stop-opacity=".02"/>
+                    </linearGradient>
+                </defs>
+                <g class="ck-chart-grid">
+                    <t t-foreach="this.yTicks" t-as="tick" t-key="tick.v">
+                        <line t-att-x1="this.box.left" t-att-x2="this.box.right" t-att-y1="tick.y" t-att-y2="tick.y" t-att-class="{ 'ck-zero': tick.v === 0 }"/>
+                        <text t-att-x="this.box.left - 10" t-att-y="tick.y + 4" text-anchor="end" t-out="tick.text"/>
+                    </t>
+                    <t t-foreach="this.xTicks" t-as="tick" t-key="tick.i">
+                        <text t-att-x="tick.x" t-att-y="this.height - 6" text-anchor="middle" t-out="tick.text"/>
+                    </t>
+                </g>
+                <g class="ck-chart-draw" t-key="this.props.name + this.props.points.length">
+                    <path t-if="this.props.showPrevious" class="ck-line-prev" t-att-d="this.previousLine"/>
+                    <t t-if="this.props.showCurrent">
+                        <path t-att-d="this.area" t-att-fill="'url(#' + this.id + '-fill)'"/>
+                        <path class="ck-line" t-att-d="this.line"/>
+                    </t>
+                </g>
+                <g t-if="this.hover">
+                    <line class="ck-crosshair" t-att-x1="this.hover.x" t-att-x2="this.hover.x" t-att-y1="this.box.top" t-att-y2="this.box.bottom"/>
+                    <circle t-if="this.props.showPrevious" class="ck-dot ck-dot-prev" r="4.5" t-att-cx="this.hover.x" t-att-cy="this.hover.py"/>
+                    <circle t-if="this.props.showCurrent" class="ck-dot" r="6" t-att-cx="this.hover.x" t-att-cy="this.hover.y"/>
+                </g>
+            </svg>
+            <div t-if="this.hover" class="ck-tip" t-att-style="this.hover.style" role="status">
+                <t t-if="this.props.showCurrent">
+                    <div class="ck-tip-date" t-out="this.hover.title"/>
+                    <div class="ck-tip-value" t-out="this.hover.value"/>
+                </t>
+                <div t-if="this.props.showPrevious and this.hover.prevTitle" class="ck-tip-prev">
+                    <span class="ck-key ck-key-prev"/>
+                    <span><t t-out="this.hover.prevTitle"/><br/><b t-out="this.hover.prevValue"/></span>
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="clickerp_dashboard.Donut">
+        <div class="ck-donut" t-on-pointerleave="() => this.state.active = -1">
+            <div class="ck-donut-figure">
+                <svg viewBox="0 0 180 180" aria-hidden="true">
+                    <path t-foreach="this.slices" t-as="s" t-key="s.id" t-att-d="s.path" t-att-style="'fill:' + s.color" fill-rule="evenodd"
+                          t-att-class="{ 'ck-dim': this.state.active !== -1 and this.state.active !== s.i }"
+                          t-on-pointerenter="() => this.state.active = s.i" t-on-click="() => this.props.onSelect(s)"/>
+                </svg>
+                <div class="ck-donut-center">
+                    <span t-out="this.center.label"/>
+                    <b t-out="this.center.value"/>
+                    <small t-if="this.center.sub" t-out="this.center.sub"/>
+                </div>
+            </div>
+            <ul class="ck-legend">
+                <li t-foreach="this.slices" t-as="s" t-key="s.id">
+                    <button type="button" t-att-class="{ 'ck-active': this.state.active === s.i }" t-attf-title="{{s.label}}: {{s.full}}"
+                            t-on-pointerenter="() => this.state.active = s.i" t-on-focus="() => this.state.active = s.i" t-on-blur="() => this.state.active = -1"
+                            t-on-click="() => this.props.onSelect(s)">
+                        <span class="ck-key" t-att-style="'background:' + s.color"/>
+                        <span class="ck-legend-name" t-out="s.label"/>
+                        <span class="ck-legend-value" t-out="s.short"/>
+                        <b t-out="s.percent"/>
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </t>
+</templates>

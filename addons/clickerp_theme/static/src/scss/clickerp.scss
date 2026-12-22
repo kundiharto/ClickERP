@@ -1,25 +1,27 @@
 // Penyempurnaan ClickERP di atas token. Hanya gaya yang tak bisa dicapai lewat variabel.
 .o_main_navbar {
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid var(--ck-border, #ececf3);
     box-shadow: none;
     .o_menu_brand { font-weight: 600; letter-spacing: -.01em; }
 }
 
 // Kartu/lembar lapang dengan bayangan lembut
 .o_form_view .o_form_sheet {
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--ck-border, #ececf3);
     border-radius: 1rem;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 8px 24px rgba(15, 23, 42, .04);
+    box-shadow: var(--ck-shadow, 0 1px 2px rgba(58, 48, 120, .04), 0 6px 18px rgba(58, 48, 120, .05));
 }
 
 .btn { font-weight: 500; }
-.btn-primary { box-shadow: 0 1px 2px rgba(79, 70, 229, .3); }
+.btn-primary { box-shadow: 0 1px 2px rgba(101, 82, 200, .3); }
 
-.o_list_view .o_list_table thead th { font-weight: 600; color: #475569; }
+.o_list_view .o_list_table thead th { font-weight: 600; color: var(--ck-text-2, #5f6377); }
 
-// Penunjuk tur onboarding: warna ungu Odoo bawaan -> indigo ClickERP
+.ck-icon { flex: none; display: block; }
+
+// Penunjuk tur onboarding mengikuti ungu ClickERP
 .o_tour_pointer_tip {
-    background: #4f46e5 !important;
+    background: #6552c8 !important;
     background-image: none !important;
-    box-shadow: 0 0 0 4px rgba(79, 70, 229, .25) !important;
+    box-shadow: 0 0 0 4px rgba(101, 82, 200, .25) !important;
 }

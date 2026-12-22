@@ -1,3 +1,4 @@
+from . import test_dashboard
 from . import test_roles
 from . import test_integration
 from . import test_wave2
