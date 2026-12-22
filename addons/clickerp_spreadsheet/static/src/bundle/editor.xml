@@ -3,7 +3,7 @@
     <t t-name="clickerp_spreadsheet.Editor">
         <div class="o_action o_clickerp_sheet">
             <div class="o_clickerp_sheet_bar">
-                <button class="btn btn-sm btn-light" t-on-click="this.onBack" title="Kembali ke dokumen"><i class="fa fa-arrow-left"/></button>
+                <button class="btn btn-sm btn-light" t-on-click="this.onBack" title="Kembali ke dokumen"><i class="oi" data-icon="arrow_back"/></button>
                 <input class="form-control form-control-sm o_clickerp_sheet_name" t-att-value="this.state.name"
                        t-att-disabled="!this.state.canEdit" t-on-change="this.onRename"/>
                 <span class="o_clickerp_sheet_status text-muted small" t-out="this.statusLabel"/>

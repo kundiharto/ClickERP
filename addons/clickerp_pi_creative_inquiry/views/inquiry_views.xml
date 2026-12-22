@@ -11,7 +11,7 @@
                         confirm="Buat permintaan kreatif dari inquiry ini? Produk terpilih, pelanggan, kebutuhan, tenggat, dan lampiran dibawa otomatis."/>
             </xpath>
             <xpath expr="//div[@name='button_box']" position="inside">
-                <button name="action_open_creative_requests" type="object" class="oe_stat_button" icon="fa-paint-brush" invisible="creative_request_count == 0">
+                <button name="action_open_creative_requests" type="object" class="oe_stat_button" icon="brush" invisible="creative_request_count == 0">
                     <field name="creative_request_count" widget="statinfo" string="Materi Kreatif"/>
                 </button>
             </xpath>

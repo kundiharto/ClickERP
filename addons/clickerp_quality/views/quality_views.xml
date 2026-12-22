@@ -26,7 +26,7 @@
             <form>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_view_checks" type="object" class="oe_stat_button" icon="fa-check-square-o">
+                        <button name="action_view_checks" type="object" class="oe_stat_button" icon="check_box">
                             <field name="check_count" widget="statinfo" string="Pemeriksaan"/>
                         </button>
                     </div>
@@ -120,7 +120,7 @@
                 </header>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_view_alerts" type="object" class="oe_stat_button" icon="fa-bell" invisible="alert_count == 0">
+                        <button name="action_view_alerts" type="object" class="oe_stat_button" icon="notifications" invisible="alert_count == 0">
                             <field name="alert_count" widget="statinfo" string="Peringatan"/>
                         </button>
                     </div>

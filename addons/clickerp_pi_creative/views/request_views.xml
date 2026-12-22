@@ -36,8 +36,8 @@
                         </div>
                         <div class="text-muted small"><field name="name"/> · <field name="type"/></div>
                         <div class="mt-1"><field name="product_ids" widget="many2many_tags"/></div>
-                        <div t-if="record.blocker.raw_value" class="text-warning small mt-1"><i class="fa fa-hourglass-half"/> Tertahan: <field name="blocker"/></div>
-                        <div t-if="record.escalated.raw_value" class="text-danger small mt-1"><i class="fa fa-exclamation-triangle"/> Dieskalasi ke manajer</div>
+                        <div t-if="record.blocker.raw_value" class="text-warning small mt-1"><i class="oi" data-icon="hourglass_top"/> Tertahan: <field name="blocker"/></div>
+                        <div t-if="record.escalated.raw_value" class="text-danger small mt-1"><i class="oi" data-icon="warning"/> Dieskalasi ke manajer</div>
                         <div class="d-flex justify-content-between align-items-center mt-2">
                             <span class="small"><field name="due_date"/> · revisi <field name="revision_count"/></span>
                             <field name="assignee_id" widget="many2one_avatar_user"/>
@@ -73,10 +73,10 @@
                     <field name="escalated" invisible="1"/>
                     <field name="brief_id" invisible="1"/>
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_open_assets" type="object" class="oe_stat_button" icon="fa-picture-o" invisible="not id">
+                        <button name="action_open_assets" type="object" class="oe_stat_button" icon="image" invisible="not id">
                             <field name="asset_count" widget="statinfo" string="Aset"/>
                         </button>
-                        <button name="action_open_catalogs" type="object" class="oe_stat_button" icon="fa-book" invisible="not id or type != 'brochure_catalog'">
+                        <button name="action_open_catalogs" type="object" class="oe_stat_button" icon="book" invisible="not id or type != 'brochure_catalog'">
                             <field name="catalog_count" widget="statinfo" string="Katalog"/>
                         </button>
                     </div>

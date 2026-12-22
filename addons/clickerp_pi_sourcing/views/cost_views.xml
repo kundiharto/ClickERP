@@ -41,6 +41,8 @@
                     </group>
                     <notebook>
                         <page string="Komponen Biaya" name="components">
+                            <button name="action_copy_last_components" type="object" string="Salin Komponen Terakhir" class="btn-secondary mb-2"
+                                    invisible="state != 'draft' or not id or component_ids" groups="clickerp_pi_core.group_pi_purchasing"/>
                             <field name="component_ids" readonly="state != 'draft'">
                                 <list editable="bottom">
                                     <field name="sequence" widget="handle"/>

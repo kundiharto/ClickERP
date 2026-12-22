@@ -1,12 +1,12 @@
 """MatchingService: lokal dulu (eksak → alias → kemiripan → spesifikasi); AI hanya usulan tambahan yang diminta manual."""
 import difflib
 import json
-import re
 
 from odoo import api, fields, models
 from odoo.exceptions import AccessError
 
 from odoo.addons.clickerp_partner_dedupe.services import normalizer as nz
+from odoo.addons.clickerp_pi_core.models.util import compact
 
 THRESHOLD = 60
 MAX_MATCHES = 5
@@ -17,21 +17,10 @@ def norm(text):
     return nz._plain(text)
 
 
-def compact(text):
-    """Untuk nomor part: tanpa spasi dan tanda baca."""
-    return re.sub(r'[^a-z0-9]', '', (text or '').lower())
-
-
 class ProductTemplate(models.Model):
     _inherit = 'product.template'
 
     pi_search_text = fields.Char(compute='_compute_pi_search_text', store=True, index='trigram')
-    pi_part_compact = fields.Char(compute='_compute_pi_part_compact', store=True, index=True)
-
-    @api.depends('pi_part_number')
-    def _compute_pi_part_compact(self):
-        for rec in self:
-            rec.pi_part_compact = compact(rec.pi_part_number) or False
 
     @api.depends('name', 'pi_brand', 'pi_model', 'pi_part_number', 'default_code', 'pi_manufacturer_id.name')
     def _compute_pi_search_text(self):
@@ -157,7 +146,10 @@ class MatchingService(models.AbstractModel):
     @api.model
     def ai_suggest(self, text, limit=3):
         """Usulan AI dari kandidat lokal; tidak pernah menambah produk di luar daftar yang boleh dibaca pengguna."""
-        candidates = self.env['product.template'].search([('pi_state', 'in', SEARCHABLE_STATES)], limit=60)
+        # yang paling mirip menurut pencocokan lokal didahulukan, sisanya mengisi sampai 60
+        candidates = self.env['product.template'].browse([m['product'].id for m in self.find_matches(text, limit=30)])
+        candidates |= self.env['product.template'].search(
+            [('pi_state', 'in', SEARCHABLE_STATES), ('id', 'not in', candidates.ids)], limit=60 - len(candidates))
         rows = [{'id': p.id, 'nama': p.name, 'merek': p.pi_brand or '', 'model': p.pi_model or ''} for p in candidates]
         answer = self.env['clickerp.ai.service'].ask_json(
             'pi.matching', 'Anda mencocokkan permintaan produk dengan daftar produk. Jawab HANYA JSON '

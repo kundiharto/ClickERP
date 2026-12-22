@@ -120,7 +120,7 @@
                             <field name="done_date"/>
                             <field name="state" widget="badge"/>
                             <field name="state_msg"/>
-                            <button name="action_execute" type="object" string="Jalankan" icon="fa-play" invisible="state != 'scheduled'"/>
+                            <button name="action_execute" type="object" string="Jalankan" icon="play_arrow" invisible="state != 'scheduled'"/>
                         </list>
                     </field>
                 </sheet>

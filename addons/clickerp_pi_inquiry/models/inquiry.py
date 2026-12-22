@@ -122,7 +122,7 @@ class Inquiry(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
-        from_lead = []
+        from_lead, notes = [], []
         for vals in vals_list:
             origin = vals.get('origin') or self.default_get(['origin']).get('origin')
             if vals.get('name', 'Baru') == 'Baru':
@@ -137,15 +137,18 @@ class Inquiry(models.Model):
                     if vals.get('partner_id'):
                         vals.pop('customer_name', None)
                 from_lead.append(vals.get('lead_id'))
-                if not vals.get('lead_id'):
-                    self._ensure_lead(vals)
+                notes.append(False if vals.get('lead_id') else self._ensure_lead(vals))
             else:
                 from_lead.append(False)
+                notes.append(False)
                 vals.setdefault('requester_id', self.env.uid)
                 if not vals.get('department_id'):
                     user = self.env['res.users'].browse(vals['requester_id'])
                     vals['department_id'] = user.sudo().employee_id.department_id.id or False
         records = super().create(vals_list)
+        for record, note in zip(records, notes):
+            if note:
+                record.message_post(body=note)
         for record, lead_id in zip(records, from_lead):
             if lead_id:
                 self.env['clickerp.smartfill.service'].copy_attachments(self.env['crm.lead'].browse(lead_id), record)
@@ -176,7 +179,7 @@ class Inquiry(models.Model):
         name = vals.get('customer_name') or partner.name
         if not name:
             raise ValidationError(self.env._('Isi "Pelanggan" atau "Nama Pelanggan Baru" (atau pilih lead) lebih dulu.'))
-        candidates = []
+        candidates, note = [], False
         if not partner:
             candidates = self.env['partner.dedupe.service'].find_candidates(
                 {'name': name, 'email': vals.get('email_from'), 'phone': vals.get('phone'), 'is_company': True},
@@ -185,6 +188,10 @@ class Inquiry(models.Model):
             if len(strong) == 1:
                 partner = self.env['res.partner'].browse(strong[0]['partner_id']).commercial_partner_id
                 vals['partner_id'] = partner.id
+                reasons = {'email': 'email', 'phone': 'nomor telepon', 'npwp': 'NPWP'}
+                note = self.env._('Pelanggan dikaitkan otomatis ke %(p)s karena %(r)s sama (sumber: data kontak, keyakinan tinggi). '
+                                  'Periksa dan ganti bila keliru.', p=partner.display_name,
+                                  r=', '.join(reasons[k] for k in reasons if k in strong[0]['matched_reasons']))
         lead = self.env['crm.lead'].create({
             'name': self.env._('Permintaan produk — %s', partner.name or name), 'type': 'lead', 'partner_id': partner.id or False,
             'partner_name': False if partner else name, 'email_from': vals.get('email_from'), 'phone': vals.get('phone'),
@@ -193,6 +200,7 @@ class Inquiry(models.Model):
         if candidates and not partner:
             lead.message_post(body=self.env._(
                 'Periksa kemungkinan pelanggan yang sama: %s.', ', '.join(c['name'] for c in candidates[:3])))
+        return note
 
     def write(self, vals):
         if 'state' in vals and not self.env.su:

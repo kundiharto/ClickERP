@@ -297,6 +297,22 @@ class CostAnalysis(models.Model):
             draft = self.copy({'fx_date': fields.Date.context_today(self), 'valid_until_date': self.quotation_id.valid_until_date})
         return {'type': 'ir.actions.act_window', 'res_model': self._name, 'res_id': draft.id, 'view_mode': 'form'}
 
+    def action_copy_last_components(self):
+        """Salin komponen biaya dari analisis terakhir (pemasok yang sama didahulukan) ke analisis draf yang masih kosong."""
+        self.ensure_one()
+        self.check_access('write')
+        if self.state != 'draft' or self.component_ids:
+            raise UserError(self.env._('Komponen hanya dapat disalin ke analisis draf yang masih kosong.'))
+        domain = [('id', '!=', self.id), ('component_ids', '!=', False), ('company_id', '=', self.company_id.id)]
+        source = (self.search(domain + [('partner_id', '=', self.partner_id.id)], order='id desc', limit=1)
+                  or self.search(domain, order='id desc', limit=1))
+        if not source:
+            raise UserError(self.env._('Belum ada analisis lain yang komponennya dapat disalin. Tambahkan komponen secara manual.'))
+        for component in source.component_ids:
+            component.copy({'analysis_id': self.id})
+        self.message_post(body=self.env._('Komponen biaya disalin dari %s. Periksa nominal dan tarifnya.', source.display_name))
+        return True
+
     def action_create_version(self):
         self.ensure_one()
         return {'type': 'ir.actions.act_window', 'name': self.env._('Pakai di Versi Penawaran'), 'res_model': 'pi.cost.to.version',
@@ -401,7 +417,9 @@ class CostComponent(models.Model):
                     'pph22': ('pct_import_value', params.get_float('clickerp_pi_sourcing.default_pph22_pct', 2.5))}
         for rec in self:
             if rec.kind in defaults:
-                rec.basis, rec.rate_pct = defaults[rec.kind]
+                basis, rate = defaults[rec.kind]
+                rec.basis = basis
+                rec.rate_pct = rec.rate_pct or rate   # isian pengguna tidak ditimpa
             elif rec.basis in ('pct_cif', 'pct_import_value'):
                 rec.basis = 'fixed'
 

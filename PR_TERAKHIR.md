@@ -455,3 +455,11 @@ Detail modul: `docs/product-intelligence-creative.md`. **Belum di-commit.**
 
 ## Tambahan Fase 5 (lanjutan): PDF katalog, A/B+komentar pin, tugas lintas departemen, marketing/sign/AI
 Rincian di `docs/product-intelligence-creative.md` §1d. `clickerp_pi_creative` kini bergantung pada `clickerp_marketing_automation`, `clickerp_sign`, `clickerp_ai`. **Belum:** PDF memakai tata letak tabel sederhana (tanpa gambar/templat desain); pembanding visual hanya untuk gambar; tanda tangan memakai templat Sign (bukan PDF katalog); wizard A/B dan kanvas pin hanya diuji di Chrome pane desktop; tampilan ponsel belum dicoba.
+
+## Penutupan celah Product Intelligence (ZF-012, 015, 016, 017, 020, 021) — 2026-12-22
+- **ZF-015/017:** gerbang produk ganda di `clickerp_pi_core` (nomor part, merek + model, kode internal; quick-create juga nama). Produk yang memang berbeda: isi "Alasan Bukan Produk Ganda". Proses sistem (sudo) tidak terkena; produk ganda yang sudah ada tidak dipindai.
+- **ZF-016:** versi pertama diisi di form Penawaran, sekali simpan. Masa berlaku **tidak** diberi bawaan: belum ada preset dan lamanya keputusan bisnis.
+- **ZF-012:** form kontak baru dari Inquiry/Penawaran Cepat terisi nama, email, telepon; pengaitan otomatis dicatat di Inquiry beserta alasannya.
+- **ZF-020:** tombol "Siapkan Spesifikasi Inti" (atribut Ya/Tidak tidak disiapkan).
+- **ZF-021:** pita keyakinan pada kecocokan, kandidat AI diambil dari yang paling mirip, sumber spesifikasi tanpa bawaan, "Salin Komponen Terakhir" pada analisis biaya. `ui_tier` tetap di ZF-042.
+- Uji: regresi penuh di database kosong 1.082 tes, 0 gagal. Layar belum diperiksa di browser.

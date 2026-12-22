@@ -6,7 +6,7 @@ import { FormController } from "@web/views/form/form_controller";
 
 const LS_OFF = "clickerp_guide.off";
 const LS_COLLAPSED = "clickerp_guide.collapsed";
-const ICONS = { action: "fa-hand-o-right", warning: "fa-exclamation-triangle", success: "fa-check-circle", info: "fa-info-circle" };
+const ICONS = { action: "arrow_forward", warning: "warning", success: "check_circle", info: "info" };
 const LABELS = { action: "Langkah Anda", warning: "Perhatian", success: "Aman", info: "Info" };
 
 /**

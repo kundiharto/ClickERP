@@ -16,7 +16,7 @@
                             <div><span class="text-muted">Karyawan:</span> <field name="slip_count"/></div>
                             <div><span class="text-muted">Total Biaya:</span> <field name="total_cost"/></div>
                             <div><span class="text-muted">Neto:</span> <field name="total_net"/></div>
-                            <div class="text-warning" t-if="record.warning_count.raw_value"><i class="fa fa-warning"/> <field name="warning_count"/> peringatan</div>
+                            <div class="text-warning" t-if="record.warning_count.raw_value"><i class="oi" data-icon="warning"/> <field name="warning_count"/> peringatan</div>
                         </div>
                         <div class="mt-2 d-flex gap-2">
                             <button t-if="record.state.raw_value == 'draft'" name="action_open_slips" type="object" class="btn btn-sm btn-secondary">Lanjutkan</button>
@@ -53,8 +53,8 @@
                 </header>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_open_work_times" type="object" class="oe_stat_button" icon="fa-clock-o" string="Waktu Kerja"/>
-                        <button name="action_open_payroll_journal" type="object" class="oe_stat_button" icon="fa-table" string="Jurnal Payroll"/>
+                        <button name="action_open_work_times" type="object" class="oe_stat_button" icon="schedule" string="Waktu Kerja"/>
+                        <button name="action_open_payroll_journal" type="object" class="oe_stat_button" icon="table" string="Jurnal Payroll"/>
                     </div>
                     <group>
                         <group><field name="name"/><field name="struct_id" readonly="state != 'draft'"/>

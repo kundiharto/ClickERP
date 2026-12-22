@@ -28,8 +28,8 @@
                     <filter name="g_owner" string="Pemilik" context="{'group_by': 'owner_id'}"/>
                 </group>
                 <searchpanel>
-                    <field name="folder_id" icon="fa-folder" hierarchize="1" enable_counters="1" limit="0"/>
-                    <field name="tag_ids" icon="fa-tag" select="multi" enable_counters="1"/>
+                    <field name="folder_id" icon="folder" hierarchize="1" enable_counters="1" limit="0"/>
+                    <field name="tag_ids" icon="sell" select="multi" enable_counters="1"/>
                 </searchpanel>
             </search>
         </field>
@@ -47,16 +47,16 @@
                 <templates>
                     <t t-name="card">
                         <div class="d-flex align-items-center gap-2">
-                            <i t-if="record.type.raw_value == 'url'" class="fa fa-link fa-2x text-primary"/>
-                            <i t-elif="record.type.raw_value == 'shortcut'" class="fa fa-external-link fa-2x text-info"/>
-                            <i t-elif="record.type.raw_value == 'request'" class="fa fa-hourglass-half fa-2x text-warning"/>
-                            <i t-else="" class="fa fa-file-o fa-2x text-secondary"/>
+                            <i t-if="record.type.raw_value == 'url'" class="oi oi-2x text-primary" data-icon="link"/>
+                            <i t-elif="record.type.raw_value == 'shortcut'" class="oi oi-2x text-info" data-icon="open_in_new"/>
+                            <i t-elif="record.type.raw_value == 'request'" class="oi oi-2x text-warning" data-icon="hourglass_top"/>
+                            <i t-else="" class="oi oi-2x text-secondary" data-icon="description"/>
                             <div class="flex-grow-1 text-truncate">
                                 <field name="name" class="fw-bold"/>
                                 <div class="text-muted small"><field name="folder_id"/></div>
                             </div>
-                            <i t-if="record.is_locked.raw_value" class="fa fa-lock text-danger" title="Terkunci"/>
-                            <i t-if="record.is_favorite.raw_value" class="fa fa-star text-warning"/>
+                            <i t-if="record.is_locked.raw_value" class="oi text-danger" data-icon="lock" title="Terkunci"/>
+                            <i t-if="record.is_favorite.raw_value" class="oi text-warning" data-icon="star"/>
                         </div>
                         <div class="mt-2 d-flex justify-content-between align-items-center">
                             <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
@@ -116,11 +116,11 @@
                 </header>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_open_versions" type="object" class="oe_stat_button" icon="fa-history"
+                        <button name="action_open_versions" type="object" class="oe_stat_button" icon="history"
                                 invisible="type != 'binary'">
                             <field name="version_count" widget="statinfo" string="Versi"/>
                         </button>
-                        <button name="action_open_linked" type="object" class="oe_stat_button" icon="fa-link"
+                        <button name="action_open_linked" type="object" class="oe_stat_button" icon="link"
                                 invisible="not res_id">
                             <div class="o_stat_info"><span class="o_stat_text">Rekaman Tertaut</span></div>
                         </button>
@@ -188,8 +188,8 @@
         <field name="arch" type="xml">
             <list>
                 <field name="number"/><field name="name"/><field name="user_id"/><field name="date"/>
-                <button name="action_download" type="object" string="Unduh" icon="fa-download"/>
-                <button name="action_restore" type="object" string="Pulihkan" icon="fa-undo"
+                <button name="action_download" type="object" string="Unduh" icon="download"/>
+                <button name="action_restore" type="object" string="Pulihkan" icon="undo"
                         confirm="Jadikan versi ini sebagai file saat ini?"/>
             </list>
         </field>

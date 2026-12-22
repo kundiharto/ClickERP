@@ -9,19 +9,21 @@
                 <button name="action_pi_open_360" type="object" string="Product 360°" invisible="not id" groups="clickerp_pi_core.group_pi_user"/>
             </xpath>
             <xpath expr="//div[@name='button_box']" position="inside">
-                <button name="action_pi_open_specs" type="object" class="oe_stat_button" icon="fa-sliders" invisible="not id" groups="clickerp_pi_core.group_pi_user">
+                <button name="action_pi_open_specs" type="object" class="oe_stat_button" icon="tune" invisible="not id" groups="clickerp_pi_core.group_pi_user">
                     <field name="pi_spec_count" widget="statinfo" string="Spesifikasi"/>
                 </button>
-                <button name="action_pi_open_relations" type="object" class="oe_stat_button" icon="fa-link" invisible="not id" groups="clickerp_pi_core.group_pi_user">
+                <button name="action_pi_open_relations" type="object" class="oe_stat_button" icon="link" invisible="not id" groups="clickerp_pi_core.group_pi_user">
                     <field name="pi_relation_count" widget="statinfo" string="Relasi"/>
                 </button>
-                <button name="action_pi_open_documents" type="object" class="oe_stat_button" icon="fa-file-text-o" invisible="not id" groups="clickerp_pi_core.group_pi_user">
+                <button name="action_pi_open_documents" type="object" class="oe_stat_button" icon="description" invisible="not id" groups="clickerp_pi_core.group_pi_user">
                     <field name="pi_document_count" widget="statinfo" string="Dokumen"/>
                 </button>
             </xpath>
             <xpath expr="//page[@name='pi']//group" position="after">
                 <widget name="clickerp_paste_zone" profile="pi.product.specs" columns="name:Atribut,value:Nilai,unit:Satuan" invisible="not id"
                         hint="Tempel tabel spesifikasi dari datasheet (satu per baris: “Rentang kecepatan: 0,4–60 m/s”) — atribut dicocokkan dengan master; yang belum ada dilewati."
+                        groups="clickerp_pi_core.group_pi_purchasing,clickerp_pi_core.group_pi_technical,clickerp_pi_core.group_pi_product_admin"/>
+                <button name="action_pi_prepare_core_specs" type="object" string="Siapkan Spesifikasi Inti" class="btn-secondary mb-2" invisible="not id"
                         groups="clickerp_pi_core.group_pi_purchasing,clickerp_pi_core.group_pi_technical,clickerp_pi_core.group_pi_product_admin"/>
                 <group string="Dossier produk" groups="clickerp_pi_core.group_pi_user">
                     <group>
@@ -51,7 +53,7 @@
                 <field name="pi_eligibility_status" widget="badge" decoration-success="pi_eligibility_status == 'eligible'" decoration-warning="pi_eligibility_status == 'conditional'" decoration-danger="pi_eligibility_status == 'blocked'"/>
                 <field name="pi_dossier_score" widget="progressbar" options="{'max_value': 100, 'editable': false}"/>
                 <field name="pi_spec_revision" optional="hide"/>
-                <button name="action_pi_open_360" type="object" string="Product 360°" icon="fa-eye"/>
+                <button name="action_pi_open_360" type="object" string="Product 360°" icon="visibility"/>
             </list>
         </field>
     </record>

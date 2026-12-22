@@ -114,7 +114,7 @@ class ProductSpec(models.Model):
     resolution = fields.Char('Resolusi', help='Langkah terkecil yang dapat dibaca, mis. 0,01 m/s.')
     operating_condition = fields.Char('Kondisi Operasi', help='Kondisi saat nilai ini berlaku, mis. 0–50 °C, non-kondensasi.')
     source = fields.Selection([('datasheet', 'Datasheet'), ('supplier', 'Pemasok'), ('test', 'Hasil uji'), ('other', 'Lainnya')],
-                              'Sumber', default='datasheet', required=True)
+                              'Sumber', help='Kosongkan bila belum ada bukti.')
     source_note = fields.Char('Rujukan Sumber', help='Mis. halaman datasheet atau nomor kutipan.')
     filled = fields.Boolean('Terisi', compute='_compute_filled', store=True)
     display_value = fields.Char('Nilai Tampil', compute='_compute_display_value')
@@ -179,7 +179,8 @@ class ProductSpec(models.Model):
                 for protected in ('verified', 'verified_by', 'verified_at'):
                     vals.pop(protected, None)
         records = super().create(vals_list)
-        records._after_change(self.env._('Spesifikasi ditambahkan'))
+        # baris kosong (disiapkan untuk diisi) belum mengubah spesifikasi produk
+        records.filtered('filled')._after_change(self.env._('Spesifikasi ditambahkan'))
         return records
 
     def write(self, vals):

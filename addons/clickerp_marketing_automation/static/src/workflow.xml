@@ -18,7 +18,7 @@
                     <button class="btn" t-att-class="this.state.view === 'diagram' ? 'btn-primary' : 'btn-outline-secondary'" t-on-click="() => this.setView('diagram')">Diagram</button>
                     <button class="btn" t-att-class="this.state.view === 'list' ? 'btn-primary' : 'btn-outline-secondary'" t-on-click="() => this.setView('list')">Daftar</button>
                 </div>
-                <button class="btn btn-outline-secondary btn-sm" t-on-click="this.load"><i class="fa fa-refresh"/></button>
+                <button class="btn btn-outline-secondary btn-sm" t-on-click="this.load"><i class="oi" data-icon="refresh"/></button>
                 <button class="btn btn-outline-secondary btn-sm" t-on-click="this.openCampaign">Formulir Kampanye</button>
             </div>
             <div class="mw_body">
@@ -26,7 +26,7 @@
                 <div t-if="this.state.error" class="alert alert-danger" t-out="this.state.error"/>
                 <t t-if="this.state.data">
                     <div class="mw_trigger">
-                        <i class="fa fa-bolt"/> Pemicu: <b t-out="this.state.data.trigger"/> pada <b t-out="this.state.data.target"/>
+                        <i class="oi" data-icon="flash_on"/> Pemicu: <b t-out="this.state.data.trigger"/> pada <b t-out="this.state.data.target"/>
                     </div>
                     <div t-if="!this.rows.length" class="mw_empty">Belum ada langkah. Tambahkan langkah pertama untuk memulai alur kerja.</div>
                     <div t-if="this.state.view === 'diagram' and this.rows.length" class="mw_canvas_wrap">
@@ -37,7 +37,7 @@
                             </svg>
                             <div t-foreach="dg.nodes" t-as="b" t-key="b.node.id" class="mw_dnode" t-att-class="'mw_t_' + b.node.type" t-att-style="this.nodeStyle(b)">
                                 <div class="mw_node_head">
-                                    <i class="fa mw_icon" t-att-class="this.icon(b.node.type)"/>
+                                    <i class="oi mw_icon" t-att-data-icon="this.icon(b.node.type)"/>
                                     <div class="flex-grow-1 mw_dtitle">
                                         <div class="fw-bold text-truncate" t-out="b.node.name"/>
                                         <div class="small text-muted text-truncate"><t t-out="b.node.type_label"/><t t-if="b.node.summary"> · <t t-out="b.node.summary"/></t></div>
@@ -45,12 +45,12 @@
                                     <span t-if="this.branchLabel(b.node.branch)" class="mw_branch" t-att-class="'mw_branch_' + b.node.branch" t-out="this.branchLabel(b.node.branch)"/>
                                 </div>
                                 <div class="mw_result mt-1">
-                                    <span class="mw_ok"><i class="fa fa-check"/> <t t-out="b.node.success"/></span>
-                                    <span class="mw_bad"><i class="fa fa-times"/> <t t-out="b.node.rejected"/></span>
-                                    <span class="mw_wait"><i class="fa fa-clock-o"/> <t t-out="b.node.scheduled"/></span>
+                                    <span class="mw_ok"><i class="oi" data-icon="check"/> <t t-out="b.node.success"/></span>
+                                    <span class="mw_bad"><i class="oi" data-icon="close"/> <t t-out="b.node.rejected"/></span>
+                                    <span class="mw_wait"><i class="oi" data-icon="schedule"/> <t t-out="b.node.scheduled"/></span>
                                     <t t-if="this.hasMetrics(b.node)">
-                                        <span title="Dibuka"><i class="fa fa-eye"/> <t t-out="b.node.opened"/></span>
-                                        <span title="Klik"><i class="fa fa-mouse-pointer"/> <t t-out="b.node.clicked"/></span>
+                                        <span title="Dibuka"><i class="oi" data-icon="visibility"/> <t t-out="b.node.opened"/></span>
+                                        <span title="Klik"><i class="oi" data-icon="arrow_selector_tool"/> <t t-out="b.node.clicked"/></span>
                                     </t>
                                 </div>
                                 <div class="mw_actions">
@@ -59,8 +59,8 @@
                                         <button class="btn btn-sm btn-outline-danger py-0" t-on-click="() => this.addChild(b.node, 'no')">+ Tidak</button>
                                     </t>
                                     <button t-else="" class="btn btn-sm btn-outline-primary py-0" t-on-click="() => this.addChild(b.node)">+ Langkah</button>
-                                    <button class="btn btn-sm btn-light py-0" t-on-click="() => this.edit(b.node)"><i class="fa fa-pencil"/></button>
-                                    <button class="btn btn-sm btn-light text-danger py-0" t-on-click="() => this.remove(b.node)"><i class="fa fa-trash"/></button>
+                                    <button class="btn btn-sm btn-light py-0" t-on-click="() => this.edit(b.node)"><i class="oi" data-icon="edit"/></button>
+                                    <button class="btn btn-sm btn-light text-danger py-0" t-on-click="() => this.remove(b.node)"><i class="oi" data-icon="delete"/></button>
                                 </div>
                             </div>
                         </div>
@@ -69,15 +69,15 @@
                         <span t-if="this.branchLabel(row.node.branch)" class="mw_branch" t-att-class="'mw_branch_' + row.node.branch" t-out="this.branchLabel(row.node.branch)"/>
                         <div class="mw_node" t-att-class="'mw_t_' + row.node.type">
                             <div class="mw_node_head">
-                                <i class="fa mw_icon" t-att-class="this.icon(row.node.type)"/>
+                                <i class="oi mw_icon" t-att-data-icon="this.icon(row.node.type)"/>
                                 <div class="flex-grow-1">
                                     <div class="fw-bold" t-out="row.node.name"/>
                                     <div class="small text-muted"><t t-out="row.node.type_label"/><t t-if="row.node.summary"> · <t t-out="row.node.summary"/></t></div>
                                 </div>
                                 <div class="mw_result">
-                                    <span class="mw_ok" title="Sukses"><i class="fa fa-check"/> <t t-out="row.node.success"/></span>
-                                    <span class="mw_bad" title="Ditolak"><i class="fa fa-times"/> <t t-out="row.node.rejected"/></span>
-                                    <span class="mw_wait" title="Terjadwal"><i class="fa fa-clock-o"/> <t t-out="row.node.scheduled"/></span>
+                                    <span class="mw_ok" title="Sukses"><i class="oi" data-icon="check"/> <t t-out="row.node.success"/></span>
+                                    <span class="mw_bad" title="Ditolak"><i class="oi" data-icon="close"/> <t t-out="row.node.rejected"/></span>
+                                    <span class="mw_wait" title="Terjadwal"><i class="oi" data-icon="schedule"/> <t t-out="row.node.scheduled"/></span>
                                 </div>
                             </div>
                             <div class="mw_metrics" t-if="this.hasMetrics(row.node)">
@@ -93,12 +93,12 @@
                                     <button class="btn btn-sm btn-outline-danger" t-on-click="() => this.addChild(row.node, 'no')">+ Jika Tidak</button>
                                 </t>
                                 <button t-else="" class="btn btn-sm btn-outline-primary" t-on-click="() => this.addChild(row.node)">+ Tambahkan langkah</button>
-                                <button class="btn btn-sm btn-light" t-on-click="() => this.edit(row.node)"><i class="fa fa-pencil"/> Ubah</button>
-                                <button class="btn btn-sm btn-light text-danger" t-on-click="() => this.remove(row.node)"><i class="fa fa-trash"/> Hapus</button>
+                                <button class="btn btn-sm btn-light" t-on-click="() => this.edit(row.node)"><i class="oi" data-icon="edit"/> Ubah</button>
+                                <button class="btn btn-sm btn-light text-danger" t-on-click="() => this.remove(row.node)"><i class="oi" data-icon="delete"/> Hapus</button>
                             </div>
                         </div>
                     </div>
-                    <button class="btn btn-primary mt-3" t-on-click="this.addRoot"><i class="fa fa-plus"/> <t t-out="this.rows.length ? 'Tambah Jalur Baru' : 'Tambahkan langkah'"/></button>
+                    <button class="btn btn-primary mt-3" t-on-click="this.addRoot"><i class="oi" data-icon="add"/> <t t-out="this.rows.length ? 'Tambah Jalur Baru' : 'Tambahkan langkah'"/></button>
                 </t>
             </div>
         </div>

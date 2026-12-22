@@ -21,10 +21,10 @@
                 </header>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_open_children" type="object" class="oe_stat_button" icon="fa-sitemap" invisible="not child_count">
+                        <button name="action_open_children" type="object" class="oe_stat_button" icon="account_tree" invisible="not child_count">
                             <field name="child_count" widget="statinfo" string="Artikel Anak"/>
                         </button>
-                        <button name="action_open_versions" type="object" class="oe_stat_button" icon="fa-history" invisible="not version_count">
+                        <button name="action_open_versions" type="object" class="oe_stat_button" icon="history" invisible="not version_count">
                             <field name="version_count" widget="statinfo" string="Versi"/>
                         </button>
                     </div>
@@ -119,8 +119,8 @@
                     <filter name="g_parent" string="Artikel Induk" context="{'group_by': 'parent_id'}"/>
                 </group>
                 <searchpanel>
-                    <field name="category" icon="fa-folder-open" enable_counters="1"/>
-                    <field name="parent_id" icon="fa-file-text-o" hierarchize="1" enable_counters="1" limit="0"/>
+                    <field name="category" icon="folder_open" enable_counters="1"/>
+                    <field name="parent_id" icon="description" hierarchize="1" enable_counters="1" limit="0"/>
                 </searchpanel>
             </search>
         </field>
@@ -153,7 +153,7 @@
         <field name="model">clickerp.knowledge.version</field>
         <field name="arch" type="xml">
             <list><field name="date"/><field name="name"/><field name="user_id"/>
-                <button name="action_restore" type="object" string="Pulihkan" icon="fa-undo" confirm="Kembalikan isi artikel ke versi ini?"/></list>
+                <button name="action_restore" type="object" string="Pulihkan" icon="undo" confirm="Kembalikan isi artikel ke versi ini?"/></list>
         </field>
     </record>
     <record id="view_version_form" model="ir.ui.view">

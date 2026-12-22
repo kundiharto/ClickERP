@@ -39,7 +39,7 @@
                 <sheet>
                     <field name="spec_stale" invisible="1"/>
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_open_asset" type="object" class="oe_stat_button" icon="fa-file-pdf-o" invisible="not asset_id">
+                        <button name="action_open_asset" type="object" class="oe_stat_button" icon="picture_as_pdf" invisible="not asset_id">
                             <div class="o_stat_info"><span class="o_stat_text">Berkas</span></div>
                         </button>
                     </div>

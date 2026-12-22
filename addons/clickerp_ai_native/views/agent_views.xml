@@ -63,9 +63,9 @@
                 <field name="auto_run" string="Otomatis"/>
                 <field name="state" widget="badge"/>
                 <field name="undone" string="Dibatalkan"/>
-                <button name="action_approve" type="object" string="Setujui" icon="fa-check" invisible="state != 'pending'"/>
-                <button name="action_reject" type="object" string="Tolak" icon="fa-times" invisible="state != 'pending'"/>
-                <button name="action_undo_plan" type="object" string="Batalkan" icon="fa-undo" invisible="state != 'done' or undone"/>
+                <button name="action_approve" type="object" string="Setujui" icon="check" invisible="state != 'pending'"/>
+                <button name="action_reject" type="object" string="Tolak" icon="close" invisible="state != 'pending'"/>
+                <button name="action_undo_plan" type="object" string="Batalkan" icon="undo" invisible="state != 'done' or undone"/>
             </list>
         </field>
     </record>

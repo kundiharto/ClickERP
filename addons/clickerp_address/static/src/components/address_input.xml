@@ -5,7 +5,7 @@
             <div class="d-flex align-items-center gap-2 mb-2">
                 <span class="badge" t-att-class="this.statusClass" t-out="this.statusLabel"/>
                 <button t-if="!this.readonly" type="button" class="btn btn-sm btn-outline-primary" t-on-click="() => this.togglePaste()">
-                    <i class="fa fa-clipboard me-1"/>Tempel alamat
+                    <i class="oi me-1" data-icon="content_paste"/>Tempel alamat
                 </button>
             </div>
             <t t-if="this.readonly">

@@ -321,7 +321,10 @@ export class ShopFloor extends Component {
         return MO_STATE[s] || s;
     }
     stepIcon(st) {
-        return st.state === "done" ? "fa-check-circle text-success" : st.state === "fail" ? "fa-exclamation-circle text-danger" : st.state === "skipped" ? "fa-minus-circle text-muted" : "fa-circle-o";
+        return { done: "check_circle", fail: "error", skipped: "remove_circle" }[st.state] || "radio_button_unchecked";
+    }
+    stepColor(st) {
+        return { done: "text-success", fail: "text-danger", skipped: "text-muted" }[st.state] || "";
     }
     kindLabel(k) {
         return { instruction: "Instruksi", checklist: "Ceklis", measure: "Ukur", photo: "Foto" }[k] || k;

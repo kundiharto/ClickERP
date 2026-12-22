@@ -19,7 +19,7 @@
                 </header>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_open_payslips" type="object" class="oe_stat_button" icon="fa-file-text-o"><field name="payslip_count" widget="statinfo" string="Slip Gaji"/></button>
+                        <button name="action_open_payslips" type="object" class="oe_stat_button" icon="description"><field name="payslip_count" widget="statinfo" string="Slip Gaji"/></button>
                     </div>
                     <group>
                         <group><field name="employee_id"/><field name="salary_rule_id" options="{'no_create': True}"/><field name="amount"/><field name="description"/></group>

@@ -1,6 +1,6 @@
 """Produk: spesifikasi, relasi, aplikasi/FAQ, skor dossier dan revisi spesifikasi yang menandai penawaran terbuka."""
 from odoo import api, fields, models
-from odoo.exceptions import AccessError
+from odoo.exceptions import AccessError, UserError
 
 from odoo.addons.clickerp_pi_core.models.util import internal, is_internal
 
@@ -78,6 +78,19 @@ class ProductTemplate(models.Model):
 
     def action_pi_open_specs(self):
         return self._pi_list_action(self.env._('Spesifikasi: %s', self.name), 'pi.product.spec')
+
+    def action_pi_prepare_core_specs(self):
+        """Buat baris kosong untuk semua Spesifikasi Inti kategori produk ini, tinggal diisi nilainya."""
+        self.ensure_one()
+        Spec = self.env['pi.product.spec']
+        core = self.env['pi.spec.attribute']._applicable(self).filtered('required')
+        if not core:
+            raise UserError(self.env._('Belum ada atribut bertanda "Spesifikasi Inti" untuk kategori ini. '
+                                       'Atur di Konfigurasi ▸ Atribut Spesifikasi.'))
+        # atribut Ya/Tidak tidak disiapkan: baris kosongnya akan terbaca sebagai jawaban "Tidak"
+        missing = core.sudo(False).filtered(lambda a: a.value_type != 'boolean') - self.pi_spec_ids.attribute_id
+        Spec.create([{'product_tmpl_id': self.id, 'attribute_id': a.id} for a in missing])
+        return self.action_pi_open_specs()
 
     def action_pi_open_relations(self):
         self.ensure_one()

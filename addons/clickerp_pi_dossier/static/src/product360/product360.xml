@@ -29,7 +29,7 @@
                     </div>
                     <div class="d-flex gap-2">
                         <button t-foreach="h.actions" t-as="a" t-key="a_index" class="btn btn-sm btn-outline-secondary" t-on-click="() => this.runAction(a)" t-out="a.label"/>
-                        <button class="btn btn-sm btn-outline-secondary" t-on-click="this.reload" title="Muat ulang"><i class="fa fa-refresh"/></button>
+                        <button class="btn btn-sm btn-outline-secondary" t-on-click="this.reload" title="Muat ulang"><i class="oi" data-icon="refresh"/></button>
                     </div>
                 </div>
                 <div t-if="h.suggestions.length" class="p-3 pb-0">
@@ -37,7 +37,7 @@
                         <div class="card-body py-2">
                             <div class="fw-bold mb-1">Langkah Anda / Disarankan</div>
                             <div t-foreach="h.suggestions" t-as="s" t-key="s_index" class="small">
-                                <i class="fa me-1" t-att-class="s.level === 'danger' ? 'fa-ban text-danger' : s.level === 'warning' ? 'fa-exclamation-triangle text-warning' : 'fa-lightbulb-o text-info'"/>
+                                <i class="oi me-1" t-att-data-icon="s.level === 'danger' ? 'block' : s.level === 'warning' ? 'warning' : 'lightbulb'" t-att-class="s.level === 'danger' ? 'text-danger' : s.level === 'warning' ? 'text-warning' : 'text-info'"/>
                                 <t t-out="s.text"/>
                             </div>
                         </div>

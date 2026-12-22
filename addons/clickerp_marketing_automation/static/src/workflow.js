@@ -5,18 +5,18 @@ import { ConfirmationDialog } from "@web/core/confirmation_dialog/confirmation_d
 import { standardActionServiceProps } from "@web/webclient/actions/action_plugin";
 
 const ICONS = {
-    send_email: "fa-envelope-o",
-    send_sms: "fa-mobile",
-    log_note: "fa-sticky-note-o",
-    wait: "fa-hourglass-half",
-    new_path: "fa-code-fork",
-    split: "fa-random",
-    wait_condition: "fa-hourglass-o",
-    update_subscription: "fa-list-ul",
-    coupon: "fa-ticket",
-    create_activity: "fa-calendar-check-o",
-    update_record: "fa-pencil-square-o",
-    server_action: "fa-cogs",
+    send_email: "mail",
+    send_sms: "smartphone",
+    log_note: "sticky_note_2",
+    wait: "hourglass_top",
+    new_path: "fork_right",
+    split: "shuffle",
+    wait_condition: "hourglass_empty",
+    update_subscription: "format_list_bulleted",
+    coupon: "confirmation_number",
+    create_activity: "event_available",
+    update_record: "edit_square",
+    server_action: "settings",
 };
 const BRANCH_LABEL = { yes: "Ya", no: "Tidak", default: "" };
 const NODE_W = 280;
@@ -45,7 +45,7 @@ export class MarketingWorkflow extends Component {
         return STATE_LABEL[s] || s;
     }
     icon(type) {
-        return ICONS[type] || "fa-circle-o";
+        return ICONS[type] || "radio_button_unchecked";
     }
     branchLabel(b) {
         return BRANCH_LABEL[b] || "";

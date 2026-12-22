@@ -19,7 +19,7 @@
                 </header>
             </xpath>
             <xpath expr="//div[@name='button_box']" position="inside">
-                <button name="action_pi_open_offers" type="object" class="oe_stat_button" icon="fa-tags" invisible="not id" groups="clickerp_pi_core.group_pi_user">
+                <button name="action_pi_open_offers" type="object" class="oe_stat_button" icon="sell" invisible="not id" groups="clickerp_pi_core.group_pi_user">
                     <field name="pi_offer_count" widget="statinfo" string="Penawaran"/>
                 </button>
             </xpath>
@@ -37,6 +37,7 @@
                             <field name="pi_brand"/>
                             <field name="pi_model"/>
                             <field name="pi_part_number"/>
+                            <field name="pi_duplicate_reason" placeholder="Hanya bila mirip produk lain tetapi memang berbeda"/>
                             <field name="pi_owner_id"/>
                             <field name="pi_spec_revision"/>
                         </group>

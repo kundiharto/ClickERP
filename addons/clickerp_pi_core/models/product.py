@@ -1,7 +1,7 @@
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 
-from .util import internal, is_internal
+from .util import compact, internal, is_internal
 
 BLOCKED_STATES = ('candidate', 'under_review')
 PI_STATES = [('candidate', 'Kandidat'), ('under_review', 'Ditinjau'), ('approved', 'Disetujui'), ('active', 'Aktif'),
@@ -10,6 +10,7 @@ ELIGIBILITY = [('eligible', 'Siap Ditawarkan'), ('conditional', 'Bersyarat'), ('
                ('no_offer', 'Belum Ada Penawaran')]
 SPEC_FIELDS = {'pi_brand', 'pi_model', 'pi_part_number', 'pi_manufacturer_id', 'description_sale'}
 PRODUCT_ADMIN = 'clickerp_pi_core.group_pi_product_admin'
+IDENTITY_FIELDS = {'pi_part_number', 'pi_brand', 'pi_model', 'default_code'}
 CREATE_GROUP = 'clickerp_pi_core.group_pi_create_product'
 
 
@@ -25,6 +26,11 @@ class ProductTemplate(models.Model):
     pi_brand = fields.Char('Merek')
     pi_model = fields.Char('Model / Tipe')
     pi_part_number = fields.Char('Nomor Part', index=True)
+    pi_part_compact = fields.Char(compute='_compute_pi_identity', store=True, index=True)
+    pi_model_key = fields.Char(compute='_compute_pi_identity', store=True, index=True)
+    pi_duplicate_reason = fields.Char('Alasan Bukan Produk Ganda', copy=False, tracking=True,
+                                      help='Isi hanya bila produk ini memang berbeda dari produk yang nomor part, '
+                                           'merek + model, atau kodenya sama.')
     pi_owner_id = fields.Many2one('res.users', 'Penanggung Jawab Produk', domain=[('share', '=', False)])
     pi_eligibility_status = fields.Selection(ELIGIBILITY, 'Kelayakan Penawaran', readonly=True, copy=False, index=True,
                                              help='Ringkasan terakhir (dapat tertinggal). Saat transaksi selalu dihitung ulang.')
@@ -36,6 +42,67 @@ class ProductTemplate(models.Model):
         for rec in self:
             rec.pi_offer_count = self.env['pi.offer'].search_count([('product_tmpl_id', '=', rec.id)]) \
                 if rec.id and self.env['pi.offer'].has_access('read') else 0
+
+    @api.depends('pi_part_number', 'pi_brand', 'pi_model')
+    def _compute_pi_identity(self):
+        for rec in self:
+            rec.pi_part_compact = compact(rec.pi_part_number) or False
+            brand, model = compact(rec.pi_brand), compact(rec.pi_model)
+            rec.pi_model_key = f'{brand}|{model}' if brand and model else False
+
+    # ------------------------------------------------------------------ gerbang produk ganda
+    @api.model
+    def _pi_duplicates(self, vals, exclude_ids=()):
+        """Produk (termasuk arsip) yang identitasnya sama persis: nomor part, merek + model, atau kode internal."""
+        Product = self.sudo().with_context(active_test=False)
+        base = [('id', 'not in', list(exclude_ids))]
+        part, brand, model = (compact(vals.get(k)) for k in ('pi_part_number', 'pi_brand', 'pi_model'))
+        found = Product.browse()
+        if len(part) >= 4:
+            found |= Product.search(base + [('pi_part_compact', '=', part)], limit=10).filtered(
+                lambda p: not brand or not compact(p.pi_brand) or compact(p.pi_brand) == brand)
+        if brand and model:
+            found |= Product.search(base + [('pi_model_key', '=', f'{brand}|{model}')], limit=10)
+        code = (vals.get('default_code') or '').strip()
+        if code:
+            found |= Product.search(base + [('default_code', '=ilike', code.replace('\\', '\\\\').replace('_', '\\_').replace('%', '\\%'))], limit=10)
+        return found
+
+    def _pi_block_duplicate(self, vals, exclude_ids=()):
+        found = self._pi_duplicates(vals, exclude_ids)
+        if found:
+            raise ValidationError(self.env._(
+                'Produk yang sama sudah ada: %s. Pakai produk itu, atau bila memang berbeda, isi "Alasan Bukan Produk Ganda" '
+                'di tab Product Intelligence.', ', '.join(found[:3].mapped('display_name'))))
+
+    def _pi_gate_off(self):
+        return self.env.su or self.env.context.get('pi_no_dedupe')
+
+    @api.model
+    def name_create(self, name):
+        """Quick-create dari many2one. Bila mirip produk yang ada, tolak: klien web lalu membuka form lengkap."""
+        if not self._pi_gate_off() and (name or '').strip():
+            Product = self.sudo().with_context(active_test=False)
+            text = name.strip()
+            safe = text.replace('\\', '\\\\').replace('_', '\\_').replace('%', '\\%')
+            tokens = [compact(w) for w in text.split() if any(c.isdigit() for c in w)]
+            found = Product.search(['|', '|', ('name', '=ilike', safe), ('default_code', '=ilike', safe),
+                                    ('pi_part_compact', 'in', [t for t in tokens if len(t) >= 4])], limit=3)
+            if found:
+                raise ValidationError(self.env._('Produk mirip sudah ada (%s). Pilih produk itu, atau lanjutkan di form lengkap.',
+                                                 ', '.join(found.mapped('display_name'))))
+        return super().name_create(name)
+
+    def copy(self, default=None):
+        return super(ProductTemplate, self.with_context(pi_no_dedupe=True)).copy(default).with_env(self.env)
+
+    @api.onchange('pi_part_number', 'pi_brand', 'pi_model', 'default_code')
+    def _onchange_pi_identity(self):
+        found = self._pi_duplicates({k: self[k] for k in IDENTITY_FIELDS}, self._origin.ids)
+        if found and not self.pi_duplicate_reason:
+            return {'warning': {'title': self.env._('Kemungkinan produk ganda'),
+                                'message': self.env._('Identitas yang sama sudah dipakai: %s.',
+                                                      ', '.join(found[:3].mapped('display_name')))}}
 
     # ------------------------------------------------------------------ CRUD
     @api.model_create_multi
@@ -50,6 +117,10 @@ class ProductTemplate(models.Model):
                 vals.update(sale_ok=False, purchase_ok=False)
             elif not is_internal(self.env):
                 self._pi_check_create_rights()
+        if not self._pi_gate_off():
+            for vals in vals_list:
+                if not (vals.get('pi_duplicate_reason') or '').strip():
+                    self._pi_block_duplicate(vals)
         return super().create(vals_list)
 
     def _pi_check_create_rights(self):
@@ -76,6 +147,14 @@ class ProductTemplate(models.Model):
                 self._pi_check_block_rights()
             if (vals.get('sale_ok') or vals.get('purchase_ok')) and any(r.pi_state in BLOCKED_STATES for r in self):
                 raise UserError(self.env._('Kandidat belum boleh dijual atau dibeli. Selesaikan tinjauan teknis dulu.'))
+        if IDENTITY_FIELDS & set(vals) and not self._pi_gate_off():
+            for rec in self:
+                changed = {k for k in IDENTITY_FIELDS & set(vals) if compact(rec[k]) != compact(vals[k])}
+                if changed and not (vals.get('pi_duplicate_reason', rec.pi_duplicate_reason) or '').strip():
+                    identity = {k: vals.get(k, rec[k]) for k in IDENTITY_FIELDS}
+                    if 'default_code' not in changed:
+                        identity.pop('default_code')
+                    self._pi_block_duplicate(identity, rec.ids)
         changed_block = self.filtered(lambda r: 'pi_blocked' in vals and r.pi_blocked != bool(vals['pi_blocked']))
         bump = self.filtered(lambda r: SPEC_FIELDS & set(vals) and any(
             (r[f].id if r._fields[f].type == 'many2one' else r[f] or False) != (vals[f] or False) for f in SPEC_FIELDS & set(vals)))

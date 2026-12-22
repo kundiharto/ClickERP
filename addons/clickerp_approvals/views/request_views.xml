@@ -29,7 +29,7 @@
                 </header>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_open_attachments" type="object" class="oe_stat_button" icon="fa-file-text-o">
+                        <button name="action_open_attachments" type="object" class="oe_stat_button" icon="description">
                             <field name="attachment_count" widget="statinfo" string="Dokumen"/>
                         </button>
                     </div>

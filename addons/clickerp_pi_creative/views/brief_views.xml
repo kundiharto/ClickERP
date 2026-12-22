@@ -60,8 +60,8 @@
                             <field name="source"/>
                             <field name="verified" widget="boolean"/>
                             <field name="verified_by"/>
-                            <button name="action_verify" type="object" string="Verifikasi" icon="fa-check" invisible="verified" groups="clickerp_pi_core.group_pi_technical"/>
-                            <button name="action_unverify" type="object" string="Batalkan" icon="fa-undo" invisible="not verified" groups="clickerp_pi_core.group_pi_technical"/>
+                            <button name="action_verify" type="object" string="Verifikasi" icon="check" invisible="verified" groups="clickerp_pi_core.group_pi_technical"/>
+                            <button name="action_unverify" type="object" string="Batalkan" icon="undo" invisible="not verified" groups="clickerp_pi_core.group_pi_technical"/>
                         </list>
                     </field>
                     <div class="text-muted small">Verifikasi klaim tidak diwajibkan untuk persetujuan, tetapi klaim yang belum diverifikasi diberi peringatan di permintaan dan review.</div>

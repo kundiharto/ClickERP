@@ -105,7 +105,7 @@
                 <button name="action_pi_request_commercial_evaluation" type="object" string="Evaluasi Komersial" invisible="not id" groups="clickerp_pi_core.group_pi_purchasing,clickerp_pi_core.group_pi_finance"/>
             </xpath>
             <xpath expr="//button[@name='action_pi_open_offers']" position="after">
-                <button name="action_pi_open_quotations" type="object" class="oe_stat_button" icon="fa-file-text-o" invisible="not id" groups="clickerp_pi_core.group_pi_cost">
+                <button name="action_pi_open_quotations" type="object" class="oe_stat_button" icon="description" invisible="not id" groups="clickerp_pi_core.group_pi_cost">
                     <field name="pi_quotation_count" widget="statinfo" string="Kutipan Pemasok"/>
                 </button>
             </xpath>

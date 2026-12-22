@@ -4,7 +4,7 @@
         <div class="o_zf_zone" t-att-class="{'o_zf_zone_drag': this.state.dragging}" tabindex="0"
              t-on-paste="this.onPaste" t-on-dragover="this.onDragOver" t-on-dragleave="this.onDragLeave" t-on-drop="this.onDrop">
             <div class="o_zf_head">
-                <i class="fa fa-magic me-2"/>
+                <i class="oi me-2" data-icon="wand_stars"/>
                 <strong>Isian Cepat</strong>
                 <span class="text-muted ms-2" t-out="this.hintText"/>
             </div>
@@ -12,13 +12,13 @@
                 <textarea class="form-control o_zf_text" rows="2" placeholder="atau ketik/tempel teks di sini lalu klik “Baca Teks”" t-att-value="this.state.text" t-on-input="this.onTextInput"/>
                 <div class="o_zf_actions">
                     <button type="button" class="btn btn-sm btn-primary o_zf_read" t-on-click="this.onReadText" t-att-disabled="this.state.busy">
-                        <i class="fa fa-search me-1"/>Baca Teks
+                        <i class="oi me-1" data-icon="search"/>Baca Teks
                     </button>
                     <label class="btn btn-sm btn-secondary mb-0">
-                        <i class="fa fa-paperclip me-1"/>Pilih Berkas
+                        <i class="oi me-1" data-icon="attach_file"/>Pilih Berkas
                         <input type="file" class="d-none o_zf_file" multiple="multiple" accept=".pdf,.txt,.csv,.tsv,.eml,image/*" t-on-change="this.onPickFiles"/>
                     </label>
-                    <span t-if="this.state.busy" class="text-muted"><i class="fa fa-spinner fa-spin me-1"/>Membaca…</span>
+                    <span t-if="this.state.busy" class="text-muted"><i class="oi oi-spin me-1" data-icon="progress_activity"/>Membaca…</span>
                 </div>
             </div>
 
@@ -61,12 +61,12 @@
                         </tr>
                     </tbody>
                 </table>
-                <div t-if="this.state.plan.low" class="o_zf_legend"><i class="fa fa-exclamation-triangle me-1"/><t t-out="this.state.plan.low"/> isian berkeyakinan rendah disorot kuning — periksa sebelum menerapkan.</div>
+                <div t-if="this.state.plan.low" class="o_zf_legend"><i class="oi me-1" data-icon="warning"/><t t-out="this.state.plan.low"/> isian berkeyakinan rendah disorot kuning — periksa sebelum menerapkan.</div>
                 <div class="o_zf_actions">
                     <button type="button" class="btn btn-sm btn-primary o_zf_apply" t-on-click="this.apply" t-att-disabled="!this.canApply">Terapkan</button>
                     <button type="button" class="btn btn-sm btn-secondary" t-on-click="this.cancel">Batal</button>
                     <button t-if="this.state.aiEnabled and !this.state.plan.aiUsed and !this.state.plan.rows.length" type="button" class="btn btn-sm btn-link" t-on-click="this.onRetryAi">
-                        <i class="fa fa-magic me-1"/>Coba dengan AI (opsional)
+                        <i class="oi me-1" data-icon="wand_stars"/>Coba dengan AI (opsional)
                     </button>
                 </div>
             </div>

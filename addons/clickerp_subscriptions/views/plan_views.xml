@@ -22,7 +22,7 @@
             <form>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
-                        <button name="%(action_subscription_all)d" type="action" class="oe_stat_button" icon="fa-refresh" invisible="subscription_count == 0">
+                        <button name="%(action_subscription_all)d" type="action" class="oe_stat_button" icon="refresh" invisible="subscription_count == 0">
                             <field name="subscription_count" widget="statinfo" string="Langganan"/>
                         </button>
                     </div>

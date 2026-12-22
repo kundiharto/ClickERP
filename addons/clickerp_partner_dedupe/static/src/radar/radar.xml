@@ -3,13 +3,13 @@
     <t t-name="clickerp_partner_dedupe.Radar">
         <div class="o_dedupe_radar mb-3" t-if="!this.props.readonly">
             <div t-if="this.state.draftNote" class="alert alert-warning py-2 mb-2">
-                <i class="fa fa-exclamation-triangle me-1"/><t t-out="this.state.draftNote"/>
+                <i class="oi me-1" data-icon="warning"/><t t-out="this.state.draftNote"/>
             </div>
             <div t-if="this.hasMatches" class="card border-warning mb-2">
                 <div class="card-header py-1 d-flex align-items-center">
-                    <b><i class="fa fa-radar me-1"/>Duplicate Radar</b>
+                    <b><i class="oi me-1" data-icon="my_location"/>Duplicate Radar</b>
                     <span class="ms-2 text-muted small">Kontak serupa sudah ada — periksa sebelum membuat baru.</span>
-                    <span t-if="this.state.busy" class="ms-auto fa fa-spinner fa-spin"/>
+                    <span t-if="this.state.busy" class="ms-auto oi oi-spin" data-icon="progress_activity"/>
                 </div>
                 <div class="list-group list-group-flush">
                     <div t-foreach="this.state.candidates" t-as="c" t-key="c.partner_id" class="list-group-item border-start border-4" t-att-class="this.levelClass(c)">
@@ -43,13 +43,13 @@
             </div>
             <div t-if="this.state.place.enabled" class="d-flex align-items-center gap-2">
                 <button type="button" class="btn btn-sm" t-att-class="this.state.loaded and !this.hasMatches ? 'btn-primary' : 'btn-outline-secondary'" t-on-click="() => this.openMaps()">
-                    <i class="fa fa-map-marker me-1"/>Cari di Maps
+                    <i class="oi me-1" data-icon="location_on"/>Cari di Maps
                 </button>
                 <span t-if="this.state.loaded and !this.hasMatches" class="text-muted small">Tidak ada kecocokan di data internal.</span>
             </div>
             <div t-if="this.state.mapsOpen" class="border rounded p-2 mt-2 bg-light">
                 <input class="form-control form-control-sm mb-2" placeholder="Ketik nama usaha (min. 3 huruf)…" t-att-value="this.state.mapsQuery" t-on-input="(ev) => this.onMapsInput(ev)"/>
-                <div t-if="this.state.mapsBusy" class="small text-muted"><i class="fa fa-spinner fa-spin"/> Mencari…</div>
+                <div t-if="this.state.mapsBusy" class="small text-muted"><i class="oi oi-spin" data-icon="progress_activity"/> Mencari…</div>
                 <div t-if="this.state.mapsMsg" class="small text-warning" t-out="this.state.mapsMsg"/>
                 <div class="list-group">
                     <button t-foreach="this.state.mapsResults" t-as="r" t-key="r.place_id" type="button" class="list-group-item list-group-item-action py-1" t-on-click="() => this.pickPlace(r)">

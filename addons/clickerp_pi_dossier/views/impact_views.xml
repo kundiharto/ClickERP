@@ -10,8 +10,8 @@
                 <field name="revision"/>
                 <field name="note"/>
                 <field name="state" widget="badge"/>
-                <button name="action_open_target" type="object" string="Buka" icon="fa-external-link"/>
-                <button name="action_done" type="object" string="Sudah Diperiksa" icon="fa-check" invisible="state != 'open'"/>
+                <button name="action_open_target" type="object" string="Buka" icon="open_in_new"/>
+                <button name="action_done" type="object" string="Sudah Diperiksa" icon="check" invisible="state != 'open'"/>
             </list>
         </field>
     </record>

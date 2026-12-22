@@ -23,11 +23,11 @@
                 </header>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_view_feedback" type="object" class="oe_stat_button" icon="fa-comments-o"
+                        <button name="action_view_feedback" type="object" class="oe_stat_button" icon="forum"
                                 invisible="feedback_total == 0 or is_employee_view">
                             <div class="o_stat_info"><span class="o_stat_value"><field name="feedback_done"/> / <field name="feedback_total"/></span><span class="o_stat_text">Umpan Balik</span></div>
                         </button>
-                        <button name="action_open_goals" type="object" class="oe_stat_button" icon="fa-bullseye">
+                        <button name="action_open_goals" type="object" class="oe_stat_button" icon="my_location">
                             <field name="goal_count" widget="statinfo" string="Sasaran"/>
                         </button>
                     </div>
@@ -71,7 +71,7 @@
                                     <field name="justification"/>
                                     <field name="goal_id" readonly="1"/>
                                     <field name="met" column_invisible="1"/>
-                                    <button name="action_recommend_goal" type="object" string="Rekomendasikan Sasaran" icon="fa-bullseye" invisible="met != 'low' or goal_id"/>
+                                    <button name="action_recommend_goal" type="object" string="Rekomendasikan Sasaran" icon="my_location" invisible="met != 'low' or goal_id"/>
                                 </list>
                             </field>
                         </page>
@@ -115,7 +115,7 @@
                         <div class="fw-bold"><field name="employee_id"/></div>
                         <div class="text-muted small"><field name="job_id"/> · <field name="department_id"/></div>
                         <div class="d-flex justify-content-between mt-2 align-items-center">
-                            <span><i class="fa fa-calendar"/> <field name="date_close"/></span>
+                            <span><i class="oi" data-icon="calendar_today"/> <field name="date_close"/></span>
                             <field name="manager_ids" widget="many2many_tags"/>
                         </div>
                     </t>

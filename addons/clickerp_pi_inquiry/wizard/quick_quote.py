@@ -8,6 +8,9 @@ class QuickQuote(models.TransientModel):
 
     lead_id = fields.Many2one('crm.lead', 'Lead', required=True, readonly=True)
     partner_id = fields.Many2one('res.partner', 'Pelanggan', compute='_compute_partner', store=True, readonly=False)
+    lead_partner_name = fields.Char(related='lead_id.partner_name')
+    lead_email = fields.Char(related='lead_id.email_from')
+    lead_phone = fields.Char(related='lead_id.phone')
     line_ids = fields.One2many('pi.quick.quote.line', 'wizard_id', 'Produk')
 
     @api.depends('lead_id')

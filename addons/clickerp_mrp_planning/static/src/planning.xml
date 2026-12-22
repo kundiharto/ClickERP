@@ -4,9 +4,9 @@
         <div class="pl_root o_action">
             <div class="pl_toolbar">
                 <div class="btn-group btn-group-sm">
-                    <button class="btn btn-outline-secondary" t-on-click="() => this.shift(-1)"><i class="fa fa-chevron-left"/></button>
+                    <button class="btn btn-outline-secondary" t-on-click="() => this.shift(-1)"><i class="oi" data-icon="chevron_left"/></button>
                     <button class="btn btn-outline-secondary" t-on-click="this.today">Hari ini</button>
-                    <button class="btn btn-outline-secondary" t-on-click="() => this.shift(1)"><i class="fa fa-chevron-right"/></button>
+                    <button class="btn btn-outline-secondary" t-on-click="() => this.shift(1)"><i class="oi" data-icon="chevron_right"/></button>
                 </div>
                 <strong class="pl_range" t-out="this.rangeLabel"/>
                 <div class="btn-group btn-group-sm">
@@ -20,7 +20,7 @@
                 <button class="btn btn-sm btn-primary" t-att-disabled="this.state.busy" t-on-click="() => this.auto('forward')">Jadwalkan Otomatis (Maju)</button>
                 <button class="btn btn-sm btn-outline-primary" t-att-disabled="this.state.busy" t-on-click="() => this.auto('backward')">Jadwalkan Mundur dari Tenggat</button>
                 <button class="btn btn-sm btn-outline-danger" t-att-disabled="this.state.busy or !this.conflictCount" t-on-click="this.resolve">Selesaikan Bentrok</button>
-                <button class="btn btn-sm btn-outline-secondary" t-on-click="this.load"><i class="fa fa-refresh"/></button>
+                <button class="btn btn-sm btn-outline-secondary" t-on-click="this.load"><i class="oi" data-icon="refresh"/></button>
             </div>
 
             <div class="pl_main">
@@ -51,7 +51,7 @@
                                              t-on-pointermove="this.onPointerMove"
                                              t-on-pointerup="(ev) => this.onPointerUp(ev, bar)">
                                             <span class="pl_bar_title"><t t-out="bar.o.mo"/> · <t t-out="bar.o.name"/></span>
-                                            <span t-if="bar.o.conflicts.length" class="pl_warn"><i class="fa fa-exclamation-triangle"/></span>
+                                            <span t-if="bar.o.conflicts.length" class="pl_warn"><i class="oi" data-icon="warning"/></span>
                                         </div>
                                     </t>
                                 </div>
@@ -66,7 +66,7 @@
                     <div t-foreach="this.state.unscheduled" t-as="u" t-key="u.id" class="pl_unsched">
                         <div class="fw-bold" t-out="u.mo + ' · ' + u.name"/>
                         <div class="small text-muted" t-out="u.product"/>
-                        <div class="small"><i class="fa fa-cogs"/> <t t-out="this.wcName(u.workcenter_id)"/> · <t t-out="this.minutes(u.duration_expected)"/> menit</div>
+                        <div class="small"><i class="oi" data-icon="settings"/> <t t-out="this.wcName(u.workcenter_id)"/> · <t t-out="this.minutes(u.duration_expected)"/> menit</div>
                         <div class="small text-warning" t-if="u.blocked_by.length">Menunggu: <t t-out="u.blocked_by.join(', ')"/></div>
                         <div class="d-flex gap-1 mt-1">
                             <button class="btn btn-sm btn-outline-primary" t-on-click="() => this.scheduleOne(u, 'forward')">Jadwalkan</button>

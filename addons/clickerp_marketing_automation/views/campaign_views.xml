@@ -17,22 +17,22 @@
                 </header>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_view_participants" type="object" class="oe_stat_button" icon="fa-users">
+                        <button name="action_view_participants" type="object" class="oe_stat_button" icon="group">
                             <field name="total_count" widget="statinfo" string="Peserta"/>
                         </button>
-                        <button name="action_view_tests" type="object" class="oe_stat_button" icon="fa-flask" invisible="test_count == 0">
+                        <button name="action_view_tests" type="object" class="oe_stat_button" icon="science" invisible="test_count == 0">
                             <field name="test_count" widget="statinfo" string="Tes"/>
                         </button>
-                        <button name="action_view_mailings" type="object" class="oe_stat_button" icon="fa-envelope-o" invisible="mailing_count == 0">
+                        <button name="action_view_mailings" type="object" class="oe_stat_button" icon="mail" invisible="mailing_count == 0">
                             <field name="mailing_count" widget="statinfo" string="Mailing"/>
                         </button>
-                        <button name="action_view_sms" type="object" class="oe_stat_button" icon="fa-mobile" invisible="sms_count == 0">
+                        <button name="action_view_sms" type="object" class="oe_stat_button" icon="smartphone" invisible="sms_count == 0">
                             <field name="sms_count" widget="statinfo" string="SMS"/>
                         </button>
-                        <button name="action_view_clicks" type="object" class="oe_stat_button" icon="fa-mouse-pointer" invisible="click_count == 0">
+                        <button name="action_view_clicks" type="object" class="oe_stat_button" icon="arrow_selector_tool" invisible="click_count == 0">
                             <field name="click_count" widget="statinfo" string="Klik"/>
                         </button>
-                        <button name="action_view_traces" type="object" class="oe_stat_button" icon="fa-history" string="Jejak"/>
+                        <button name="action_view_traces" type="object" class="oe_stat_button" icon="history" string="Jejak"/>
                     </div>
                     <div class="oe_title"><h1><field name="name" placeholder="Nama kampanye"/></h1></div>
                     <group>

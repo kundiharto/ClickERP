@@ -141,10 +141,11 @@
                         <field name="active_version_id"/>
                         <field name="company_id" groups="base.group_multi_company" readonly="id"/>
                     </group>
-                    <field name="version_ids" readonly="1">
-                        <list>
-                            <field name="version_no"/><field name="selling_price"/><field name="currency_id" column_invisible="1"/>
-                            <field name="state"/><field name="approved_by"/>
+                    <p class="text-muted" invisible="id">Isi harga versi pertama di bawah ini, lalu simpan sekali.</p>
+                    <field name="version_ids" readonly="id">
+                        <list editable="bottom">
+                            <field name="version_no" readonly="1"/><field name="selling_price"/><field name="valid_until_date" optional="show"/><field name="currency_id" column_invisible="1"/>
+                            <field name="state" readonly="1"/><field name="approved_by" readonly="1"/>
                         </list>
                     </field>
                 </sheet>

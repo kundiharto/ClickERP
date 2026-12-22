@@ -80,8 +80,8 @@
                 <templates>
                     <t t-name="card">
                         <div class="d-flex align-items-center gap-2">
-                            <i t-if="record.is_image.raw_value" class="fa fa-picture-o fa-2x text-primary"/>
-                            <i t-else="" class="fa fa-file-o fa-2x text-secondary"/>
+                            <i t-if="record.is_image.raw_value" class="oi oi-2x text-primary" data-icon="image"/>
+                            <i t-else="" class="oi oi-2x text-secondary" data-icon="description"/>
                             <div class="flex-grow-1 text-truncate">
                                 <field name="name" class="fw-bold"/>
                                 <div class="text-muted small"><field name="pi_asset_type_id"/> · <field name="pi_version_label"/></div>
@@ -89,7 +89,7 @@
                             <field name="pi_creative_state" widget="badge" decoration-success="pi_creative_state == 'approved'" decoration-warning="pi_creative_state in ('in_review', 'retired')" decoration-danger="pi_creative_state == 'rejected'"/>
                         </div>
                         <div class="mt-1"><field name="pi_product_ids" widget="many2many_tags"/></div>
-                        <div t-if="record.pi_spec_stale.raw_value" class="text-warning small mt-1"><i class="fa fa-exclamation-triangle"/> Spesifikasi berubah — periksa</div>
+                        <div t-if="record.pi_spec_stale.raw_value" class="text-warning small mt-1"><i class="oi" data-icon="warning"/> Spesifikasi berubah — periksa</div>
                         <div class="text-info small" t-if="record.pi_priced_label.raw_value">Ber-harga: <field name="pi_priced_label"/></div>
                     </t>
                 </templates>
@@ -190,7 +190,7 @@
                         <field name="pinned"/>
                         <field name="author_id"/>
                         <field name="state" widget="badge" decoration-warning="state == 'open'" decoration-success="state == 'resolved'"/>
-                        <button name="action_resolve" type="object" string="Selesai" icon="fa-check" invisible="state != 'open'" groups="clickerp_pi_core.group_pi_creative"/>
+                        <button name="action_resolve" type="object" string="Selesai" icon="check" invisible="state != 'open'" groups="clickerp_pi_core.group_pi_creative"/>
                     </list>
                 </field>
                 <footer>

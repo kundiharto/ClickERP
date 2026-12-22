@@ -301,6 +301,8 @@ class Match(models.Model):
     requester_id = fields.Many2one(related='line_id.requester_id', store=True)
     product_tmpl_id = fields.Many2one('product.template', 'Produk', required=True, ondelete='cascade', index=True)
     score = fields.Integer('Skor', help='0–100: seberapa cocok. Bukan jaminan; periksa alasannya.')
+    confidence = fields.Selection([('high', 'Tinggi'), ('medium', 'Sedang'), ('low', 'Rendah')], 'Keyakinan',
+                                  compute='_compute_confidence')
     matched_by = fields.Selection([('rule', 'Kecocokan pasti'), ('alias', 'Nama/merek'), ('fuzzy', 'Kemiripan teks'), ('ai', 'Usulan AI'),
                                    ('manual', 'Manual')], 'Cara Cocok', default='manual', required=True)
     reasons = fields.Text('Alasan')
@@ -311,6 +313,11 @@ class Match(models.Model):
 
     _score_range = models.Constraint('CHECK(score >= 0 AND score <= 100)', 'Skor 0–100.')
     _unique = models.Constraint('unique(line_id, product_tmpl_id)', 'Produk ini sudah ada di daftar kecocokan.')
+
+    @api.depends('score')
+    def _compute_confidence(self):
+        for rec in self:
+            rec.confidence = 'high' if rec.score >= 85 else 'medium' if rec.score >= 60 else 'low'
 
     @api.model_create_multi
     def create(self, vals_list):

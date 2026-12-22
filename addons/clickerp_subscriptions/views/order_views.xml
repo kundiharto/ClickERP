@@ -42,10 +42,10 @@
                 <field name="sub_state" widget="statusbar" statusbar_visible="progress,paused,churn" invisible="not plan_id"/>
             </xpath>
             <xpath expr="//div[@name='button_box']" position="inside">
-                <button name="action_open_sub_invoices" type="object" class="oe_stat_button" icon="fa-money" invisible="not plan_id or sub_invoice_count == 0">
+                <button name="action_open_sub_invoices" type="object" class="oe_stat_button" icon="payments" invisible="not plan_id or sub_invoice_count == 0">
                     <field name="sub_invoice_count" widget="statinfo" string="Faktur Langganan"/>
                 </button>
-                <button name="action_open_sub_children" type="object" class="oe_stat_button" icon="fa-history" invisible="sub_child_count == 0">
+                <button name="action_open_sub_children" type="object" class="oe_stat_button" icon="history" invisible="sub_child_count == 0">
                     <field name="sub_child_count" widget="statinfo" string="Riwayat"/>
                 </button>
             </xpath>

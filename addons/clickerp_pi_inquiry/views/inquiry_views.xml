@@ -39,6 +39,7 @@
                                 <list editable="bottom" create="0" delete="0">
                                     <field name="product_tmpl_id" readonly="1"/>
                                     <field name="score" readonly="1"/>
+                                    <field name="confidence" widget="badge" decoration-success="confidence == 'high'" decoration-warning="confidence == 'medium'" decoration-muted="confidence == 'low'"/>
                                     <field name="eligibility_status" widget="badge" decoration-success="eligibility_status == 'eligible'" decoration-warning="eligibility_status == 'conditional'" decoration-danger="eligibility_status in ('blocked', 'no_offer')"/>
                                     <field name="matched_by" readonly="1"/>
                                     <field name="reasons" readonly="1"/>
@@ -126,8 +127,8 @@
                 </header>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_open_orders" type="object" class="oe_stat_button" icon="fa-file-text-o" invisible="sale_order_count == 0"><field name="sale_order_count" widget="statinfo" string="Penawaran"/></button>
-                        <button name="action_open_similar" type="object" class="oe_stat_button" icon="fa-clone" invisible="similar_count == 0"><field name="similar_count" widget="statinfo" string="Serupa"/></button>
+                        <button name="action_open_orders" type="object" class="oe_stat_button" icon="description" invisible="sale_order_count == 0"><field name="sale_order_count" widget="statinfo" string="Penawaran"/></button>
+                        <button name="action_open_similar" type="object" class="oe_stat_button" icon="content_copy" invisible="similar_count == 0"><field name="similar_count" widget="statinfo" string="Serupa"/></button>
                     </div>
                     <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
                     <widget name="clickerp_paste_zone" profile="pi.inquiry" invisible="origin != 'customer' or state in ('won', 'lost', 'cancelled')"
@@ -140,7 +141,8 @@
                         <group string="Peminta">
                             <field name="origin" widget="radio" options="{'horizontal': true}" readonly="id"/>
                             <field name="lead_id" invisible="origin != 'customer'" placeholder="Kosong = dibuat otomatis" options="{'no_create': True}" readonly="id"/>
-                            <field name="partner_id" invisible="origin != 'customer'"/>
+                            <field name="partner_id" invisible="origin != 'customer'"
+                                   context="{'default_name': customer_name, 'default_email': email_from, 'default_phone': phone, 'default_is_company': True}"/>
                             <field name="contact_id" invisible="origin != 'customer' or not partner_id"/>
                             <field name="customer_name" invisible="origin != 'customer' or partner_id"/>
                             <field name="email_from" invisible="origin != 'customer'" widget="email"/>
