@@ -1,6 +1,6 @@
 # PR_TERAKHIR — Smart Pricing Engine (`clickerp_pi_pricing`)
 
-Di cabang `feat/pricing-engine` (worktree `pricing-engine`). Sudah di-commit dan disatukan dengan `master` a013cfc; **belum digabung ke `master`**. Rincian: `docs/product-intelligence-pricing.md`.
+Di cabang `feat/pricing-engine` (worktree `pricing-engine`). Sudah di-commit dan disatukan dengan `master` 68870d3; **belum digabung ke `master`**. Rincian: `docs/product-intelligence-pricing.md`.
 
 ## Yang selesai
 - Modul baru: tiga jangkar harga (Lantai, Rekomendasi, Daftar) otomatis di tiap baris Inquiry, asal dan keyakinan biaya, override dua tingkat lewat halaman Persetujuan yang ada, gerbang saat membuat penawaran, profil, aturan, lembar biaya, dan log yang tidak dapat diubah. Tanpa AI.
@@ -17,12 +17,14 @@ Cacat yang hanya terlihat di peramban, sudah diperbaiki: harga yang diketik hila
 Mode gelap (ClickERP di cabang ini belum memilikinya), tampilan peran Finance dan Purchasing, override tingkat 2, dan pesan galat saat server terputus. Tingkat 2 dan hak per peran diuji otomatis.
 
 ## Hasil tes
-`0 failed, 0 error(s)` dari **1.212 tes** (394 + 733 + 85): regresi penuh seluruh modul ClickERP, bahasa Indonesia, kunci AI dikosongkan, tiga bagian bersamaan. Setelah itu hanya hak tampil tombol "Buka Inquiry" yang berubah (+1 tes); modul ini (55) dan `clickerp_roles` (83, termasuk tes ujung ke ujung) diulang, semua lulus.
+`0 failed, 0 error(s)` dari **1.359 tes** (398 + 354 + 508 + 99): regresi penuh seluruh modul ClickERP di atas `master` 68870d3, bahasa Indonesia, kunci AI dikosongkan, empat bagian berurutan.
+
+Regresi ini menemukan cacat zona waktu yang sudah diperbaiki: antara 00.00 dan 07.00 WIB, bagi pengguna tanpa zona waktu, biaya bertanggal hari ini diabaikan sehingga harga di bawah batas bisa lolos. Kini tanggal mengikuti zona perusahaan.
 
 ## Pemasangan: gabung dan pasang harus bersamaan
 Jangan majukan `master` tanpa langsung memasang modul ini. `clickerp_roles` kini bergantung pada `clickerp_pi_pricing`; bila modul itu belum terpasang, Odoo **melewati seluruh `clickerp_roles`** saat server mulai ulang (terbukti di database uji), termasuk gerbang persetujuan PO, batch pembayaran, dan penggajian. Server 8069 memakai `--dev=reload`, jadi perubahan berkas `.py` di `master` langsung memicu mulai ulang.
 
-Urutan: cadangkan database → hentikan server → majukan `master` → `-i clickerp_pi_pricing -u clickerp_pi_core` → nyalakan server. Diuji pada database berisi `master` a013cfc: berhasil, tanpa galat.
+Urutan: cadangkan database → hentikan server → majukan `master` → `-i clickerp_pi_pricing -u clickerp_pi_core` → nyalakan server. Diuji pada database berisi `master` 68870d3: berhasil, tanpa galat.
 
 ## Item lanjutan
 - **SPE-01** Angka profil bawaan (margin lantai 15%, target 25%, daftar +10%, biaya modal 1%/bulan, administrasi 1%) adalah asumsi; perlu disahkan Finance.
