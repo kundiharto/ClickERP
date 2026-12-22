@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pi_campaign_form_assets" model="ir.ui.view">
+        <field name="name">marketing.campaign.form.pi.assets</field>
+        <field name="model">marketing.campaign</field>
+        <field name="inherit_id" ref="clickerp_marketing_automation.view_campaign_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="pi_asset_ids" widget="many2many_tags" readonly="state == 'running'" options="{'no_create': True}"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_pi_catalog_form_sign" model="ir.ui.view">
+        <field name="name">pi.catalog.form.sign</field>
+        <field name="model">pi.catalog</field>
+        <field name="inherit_id" ref="clickerp_pi_creative.view_pi_catalog_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_release']" position="before">
+                <button name="action_request_signature" type="object" string="Minta Tanda Tangan" invisible="state not in ('compiled', 'released')"
+                        groups="clickerp_sign.group_sign_user"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_sign_requests" type="object" class="oe_stat_button" icon="fa-pencil-square-o" invisible="sign_request_count == 0">
+                    <field name="sign_request_count" widget="statinfo" string="Tanda Tangan"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_pi_brief_form_ai" model="ir.ui.view">
+        <field name="name">pi.creative.brief.form.ai</field>
+        <field name="model">pi.creative.brief</field>
+        <field name="inherit_id" ref="clickerp_pi_creative.view_pi_creative_brief_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_derive_from_products']" position="after">
+                <button name="action_ai_suggest" type="object" string="Saran AI" invisible="state != 'draft'" groups="clickerp_pi_core.group_pi_creative"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_pi_creative_ai_wizard" model="ir.ui.view">
+        <field name="name">pi.creative.ai.wizard.form</field>
+        <field name="model">pi.creative.ai.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="brief_id" invisible="1"/>
+                <field name="generated" invisible="1"/>
+                <div class="alert alert-info" role="alert">
+                    AI hanya <strong>mengusulkan</strong>: Anda memilih mana yang dipakai. Yang dikirim ke AI hanya nama/merek/model produk, spesifikasi terverifikasi, dan aplikasinya —
+                    tanpa harga, biaya, margin, atau pemasok. Usulan dicatat berkeyakinan rendah (periksa sebelum menandai brief siap).
+                </div>
+                <group>
+                    <field name="instruction" readonly="generated"/>
+                </group>
+                <group invisible="not generated">
+                    <field name="audience"/><field name="apply_audience"/>
+                    <field name="key_message"/><field name="apply_key_message"/>
+                    <field name="prohibitions"/><field name="apply_prohibitions"/>
+                </group>
+                <footer>
+                    <button name="action_generate" type="object" string="Minta Saran" class="btn-primary" invisible="generated"/>
+                    <button name="action_generate" type="object" string="Minta Ulang" invisible="not generated"/>
+                    <button name="action_apply" type="object" string="Terapkan yang Dipilih" class="btn-primary" invisible="not generated"/>
+                    <button string="Batal" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

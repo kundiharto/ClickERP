@@ -450,3 +450,8 @@ Detail modul: `docs/product-intelligence-creative.md`. **Belum di-commit.**
 - **Temuan tambahan yang ikut tertutup:** digitalisasi faktur dalam mata uang yang tidak aktif dulu bisa **terposting** dalam mata uang bawaan (Rp1.000.000 menjadi $1.000.000); kini ditahan sebagai draf.
 - **Perubahan perilaku:** mode duplikat bawaan `require_reason` juga berlaku pada impor; kontak baru yang mirip butuh alasan.
 - **Belum diverifikasi di browser:** dialog yang terbuka setelah quick-create ditolak, centang di wizard kampanye, checkbox di form lead, onchange shift.
+
+- **Celah UX belum selesai:** drop zone PDF/gambar belum ada (tempel baris Excel dari papan klip sudah dibaca, sel dipisah tab); permintaan dari Inquiry **sudah ada** lewat modul jembatan auto-install `clickerp_pi_creative_inquiry` (produk, pelanggan, kebutuhan+syarat, prioritas, tenggat, lampiran; 4 tes); quick-create master produk dari wizard belum ada (karenanya tidak melewati gatekeeper anti-duplikat karena tidak membuat master); pengurai tanggal mengenal dd/mm/yyyy, "5 Januari [2027]", besok/lusa/minggu depan; belum ada pemilih preset; teks tempelan dipotong 5.000 karakter; tampilan wizard di layar ponsel belum dicoba.
+
+## Tambahan Fase 5 (lanjutan): PDF katalog, A/B+komentar pin, tugas lintas departemen, marketing/sign/AI
+Rincian di `docs/product-intelligence-creative.md` §1d. `clickerp_pi_creative` kini bergantung pada `clickerp_marketing_automation`, `clickerp_sign`, `clickerp_ai`. **Belum:** PDF memakai tata letak tabel sederhana (tanpa gambar/templat desain); pembanding visual hanya untuk gambar; tanda tangan memakai templat Sign (bukan PDF katalog); wizard A/B dan kanvas pin hanya diuji di Chrome pane desktop; tampilan ponsel belum dicoba.

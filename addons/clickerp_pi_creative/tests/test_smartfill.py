@@ -113,3 +113,12 @@ class TestSmartFill(CreativeCommon):
                         and f.type != 'many2one_reference' and n not in ('request_id', 'brief_id')]
             self.assertLessEqual(len(required), 5, f'{model}: {required}')
             self.assertEqual(sorted(set(required) - {'name'}), sorted(REQUIRED_AT_DRAFT[model]), model)
+
+    def test_excel_row_relative_dates_and_long_text(self):
+        product = self.make_product('Sensor Suhu Z', default_code='SZ-9')
+        parsed = self.sf().parse_text('Katalog\tSZ-9\tSensor Suhu Z\tbesok')
+        self.assertEqual([p['value'] for p in parsed['products']], [product.id])
+        today = self.env['pi.creative.smartfill']._parse_date('besok')['value']
+        self.assertEqual(parsed['due_date']['value'], today)
+        self.assertEqual(parsed['due_date']['confidence'], 'medium')
+        self.assertLessEqual(len(self.sf().parse_text('x' * 20000)['references']['value']), 5000)

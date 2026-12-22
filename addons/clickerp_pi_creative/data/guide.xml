@@ -275,4 +275,26 @@ Sematkan versi aktif dan ajukan lagi.</field>
         <field name="body">Jenis aset mengelompokkan Pustaka Aset.</field>
         <field name="steps">Klik “Baru”, beri nama jenis, centang “Memuat Informasi Teknis” bila perlu.</field>
     </record>
+    <record id="guide_creative_comment_open" model="clickerp.guide.rule">
+        <field name="code">guide_creative_comment_open</field>
+        <field name="model_id" search="[('model', '=', 'pi.asset.comment')]"/>
+        <field name="scope">record</field>
+        <field name="level">action</field>
+        <field name="domain">[('state', '=', 'open')]</field>
+        <field name="title">Komentar review menunggu ditindaklanjuti</field>
+        <field name="body">Perbaiki aset sesuai komentar ini (atau unggah versi baru), lalu tutup komentarnya.</field>
+        <field name="steps">Buka aset dan lihat letak pin pada gambar.
+Perbaiki lalu unggah versi baru.
+Klik “Selesai”.</field>
+        <field name="highlight_buttons">action_resolve</field>
+    </record>
+    <record id="guide_creative_comment_resolved" model="clickerp.guide.rule">
+        <field name="code">guide_creative_comment_resolved</field>
+        <field name="model_id" search="[('model', '=', 'pi.asset.comment')]"/>
+        <field name="scope">record</field>
+        <field name="level">success</field>
+        <field name="domain">[('state', '=', 'resolved')]</field>
+        <field name="title">Komentar sudah selesai</field>
+        <field name="body">Tidak ada tindakan lagi untuk komentar ini.</field>
+    </record>
 </odoo>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pi_inquiry_form_creative" model="ir.ui.view">
+        <field name="name">pi.inquiry.form.creative</field>
+        <field name="model">pi.inquiry</field>
+        <field name="inherit_id" ref="clickerp_pi_inquiry.view_pi_inquiry_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_cancel']" position="before">
+                <button name="action_new_creative_request" type="object" string="Permintaan Kreatif" invisible="not id or state in ('lost', 'cancelled')"
+                        groups="clickerp_pi_core.group_pi_sales"
+                        confirm="Buat permintaan kreatif dari inquiry ini? Produk terpilih, pelanggan, kebutuhan, tenggat, dan lampiran dibawa otomatis."/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_creative_requests" type="object" class="oe_stat_button" icon="fa-paint-brush" invisible="creative_request_count == 0">
+                    <field name="creative_request_count" widget="statinfo" string="Materi Kreatif"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_pi_creative_request_form_inquiry" model="ir.ui.view">
+        <field name="name">pi.creative.request.form.inquiry</field>
+        <field name="model">pi.creative.request</field>
+        <field name="inherit_id" ref="clickerp_pi_creative.view_pi_creative_request_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='due_date']" position="before">
+                <field name="inquiry_ids" widget="many2many_tags" invisible="not inquiry_ids" readonly="1"/>
+                <field name="customer_names" invisible="not customer_names"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -258,9 +258,7 @@ class Document(models.Model):
             rec.message_post(body=self.env._('Aset dipensiunkan: %s', reason))
             self.env['clickerp.domain.event']._emit('pi.asset.retired', rec, {'reason': reason}, key=f'pi.asset.retired:{rec.id}')
             owner = rec.owner_id if rec.owner_id and not rec.owner_id.share else rec.pi_request_id.assignee_id
-            if owner:
-                rec.activity_schedule('mail.mail_activity_data_todo', user_id=owner.id, summary=self.env._('Perbarui aset yang dipensiunkan: %s', rec.name),
-                                      note=reason)
+            self.env['pi.creative.tasks'].create_for('creative.asset.retired', rec, owner=owner, product=rec.pi_product_ids[:1])
 
     def action_pi_reopen(self):
         """Aset dipensiunkan dibuka kembali sebagai Draf supaya dapat diperbarui lalu disetujui ulang."""

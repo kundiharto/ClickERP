@@ -203,8 +203,7 @@ class Catalog(models.Model):
             self.env['pi.decision']._log('asset_retired', rec, 'retired', self.env._('Katalog %s dipensiunkan', rec.name), reason=reason)
             rec.message_post(body=self.env._('Katalog dipensiunkan: %s', reason))
             self.env['clickerp.domain.event']._emit('pi.catalog.retired', rec, {'reason': reason}, key=f'pi.catalog.retired:{rec.id}')
-            if rec.create_uid and not rec.create_uid.share:
-                rec.activity_schedule('mail.mail_activity_data_todo', user_id=rec.create_uid.id, summary=self.env._('Susun ulang katalog: %s', rec.name), note=reason)
+            self.env['pi.creative.tasks'].create_for('creative.catalog.retired', rec, owner=rec.create_uid)
 
     def action_reopen(self):
         for rec in self:

@@ -6,4 +6,5 @@
     <menuitem id="menu_pi_asset" parent="menu_pi_creative" action="action_pi_asset" sequence="20"/>
     <menuitem id="menu_pi_catalog" parent="menu_pi_creative" action="action_pi_catalog" sequence="30"/>
     <menuitem id="menu_pi_asset_type" parent="clickerp_pi_core.menu_pi_config" action="action_pi_asset_type" sequence="25"/>
+    <menuitem id="menu_pi_creative_task_template" parent="clickerp_pi_core.menu_pi_config" action="action_pi_creative_task_template" sequence="26"/>
 </odoo>

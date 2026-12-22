@@ -35,9 +35,7 @@ class CreativeEvents(models.AbstractModel):
             asset.message_post(body=self.env._('Spesifikasi %(p)s direvisi (revisi %(r)s). Periksa apakah isi aset masih benar; bila ya klik "Tandai Sudah Diperiksa", bila tidak unggah versi baru.',
                                                p=product.display_name, r=revision))
             owner = asset.owner_id if asset.owner_id and not asset.owner_id.share else asset.pi_request_id.assignee_id
-            if owner:
-                asset.activity_schedule('mail.mail_activity_data_todo', user_id=owner.id,
-                                        summary=self.env._('Periksa aset: spesifikasi %s berubah', product.display_name), note=reason)
+            self.env['pi.creative.tasks'].create_for('creative.asset.spec_stale', asset, owner=owner, key=str(revision), product=product)
         catalogs = self.env['pi.catalog'].sudo().search([('line_ids.product_tmpl_id', '=', product.id), ('line_ids.included', '=', True),
                                                          ('state', 'in', ('compiled', 'released')), ('compiled_at', '<=', event.occurred_at)])
         for catalog in catalogs:
@@ -46,6 +44,7 @@ class CreativeEvents(models.AbstractModel):
             internal(catalog).write({'spec_stale': True})
             catalog.message_post(body=self.env._('Spesifikasi %(p)s direvisi (revisi %(r)s). Susun ulang katalog dan periksa isi berkasnya.',
                                                  p=product.display_name, r=revision))
+            self.env['pi.creative.tasks'].create_for('creative.catalog.spec_stale', catalog, owner=catalog.create_uid, key=str(revision), product=product)
 
     # ------------------------------------------------------------------ versi penawaran berakhir
     def _retire_for_version(self, event, label):
