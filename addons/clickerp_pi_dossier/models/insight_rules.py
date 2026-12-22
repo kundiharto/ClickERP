@@ -1,7 +1,7 @@
 from odoo.addons.clickerp_insights.models.insight_rules import _result, rule
 
 
-@rule('pi_dossier_incomplete', ['product.template'])
+@rule('pi_dossier_incomplete', ['product.template', 'pi.product.spec'])
 def pi_dossier_incomplete(env):
     domain = [('pi_state', '=', 'active'), ('sale_ok', '=', True), ('pi_dossier_score', '<', 50)]
     count = env['product.template'].search_count(domain)
