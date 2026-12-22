@@ -391,3 +391,14 @@ Tidak ada browser di container. Belum diuji manual: render/interaksi `AddressInp
   - **Target Perbaikan:** Rute parser eksternal lewat `clickerp.ai.service`; pindahkan helper ke dedupe; verifikasi field mixin sign pada form kontak.
   - **Dependensi:** `Mandiri`
   - **Status Bukti:** `[NEEDS-RUNTIME-CHECK]`
+# PR_TERAKHIR — Product Intelligence Fase 5, Studio Kreatif (`clickerp_pi_creative`) — standar ZERO-FRICTION DATA ENTRY
+
+Detail modul: `docs/product-intelligence-creative.md`. **Belum di-commit.**
+
+## Audit standar zero-friction
+- **Field wajib saat Draft:** Creative Request **1** (`judul`; jenis, pemohon, perusahaan punya bawaan), Brief **0**, Katalog **1** (`judul`). Syarat lain baru pada tahap (Brief Siap: audiens+pesan; Mulai Produksi: brief siap+produk+syarat komersial; Kirim Review: ≥1 aset; Rilis katalog: berkas disetujui). Peta tahap & `ui_tier` (primary/secondary/advanced) di `models/ui_tiers.py`, dites.
+- **Auto-filled & sumbernya:** brief dari produk (permintaan dibuat dengan produk): Audiens ← aplikasi/industri produk (lookup, sedang); Pesan Utama ← deskripsi penjualan (lookup, sedang/rendah bila banyak produk); Klaim ← spesifikasi **terverifikasi** (lookup, tinggi, ditandai terverifikasi); Aset Sumber ← aset disetujui produk (lookup, sedang). Dari teks tempelan: jenis materi, prioritas, tenggat, harga (rule), produk (lookup: kode/part/model tinggi, nama lengkap tinggi, sebagian kata rendah), judul (rule, sedang), pesan utama (rule, **rendah**). Semua tercatat di `pi.creative.autofill` {nilai, sumber rule|lookup|ai, keyakinan}; tampil di tab brief; keyakinan rendah disorot (kuning/merah + peringatan "N isian berkeyakinan rendah").
+- **Jalur cepat yang berfungsi (+tes `tests/test_smartfill.py`, 9 tes):** (1) *Tempel Permintaan (WA/Email)* — wizard baca teks → tinjau/ubah → buat permintaan+brief; (2) tombol *Permintaan Kreatif* di produk (brief terisi dari dossier); (3) *Duplikat & Ubah* permintaan; (4) *Isi dari Produk* pada brief (hanya mengisi yang kosong).
+- **Tanpa API AI:** 100% rule + lookup internal; tidak ada pemanggilan AI. Tidak menimpa input manual (nilai yang diubah di wizard tidak diklaim otomatis; "Isi dari Produk" hanya kolom kosong).
+- **Fondasi bersama:** `clickerp_smartfill` belum ada di master; logika sederhana dibuat di `models/smartfill.py` dengan bentuk {value, source, confidence} yang sama agar mudah dipindah.
+- **Celah UX belum selesai:** drop zone PDF/gambar & tempel baris Excel belum ada; permintaan dari Inquiry (carry-over pelanggan/lampiran) belum — modul Inquiry tidak boleh jadi dependensi, perlu pengait di `pi_inquiry`; quick-create master produk dari wizard belum ada (karenanya tidak melewati gatekeeper anti-duplikat karena tidak membuat master); pengurai tanggal hanya format dd/mm/yyyy dan "5 Januari [2027]"; belum ada pemilih preset; wizard belum menolak teks sangat panjang; tampilan wizard di layar ponsel belum dicoba.

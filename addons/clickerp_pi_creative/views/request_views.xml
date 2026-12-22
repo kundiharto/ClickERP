@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pi_creative_request_list" model="ir.ui.view">
+        <field name="name">pi.creative.request.list</field>
+        <field name="model">pi.creative.request</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="escalated" decoration-warning="blocker and state in ('new', 'brief_ready')" decoration-muted="state in ('delivered', 'cancelled')">
+                <field name="name"/>
+                <field name="title"/>
+                <field name="type"/>
+                <field name="product_ids" widget="many2many_tags"/>
+                <field name="commercial_dependency" optional="show"/>
+                <field name="state" widget="badge" decoration-success="state in ('approved', 'delivered')" decoration-info="state in ('in_production', 'review')" decoration-warning="state == 'revision'"/>
+                <field name="due_date"/>
+                <field name="assignee_id" widget="many2one_avatar_user"/>
+                <field name="blocker" optional="hide"/>
+                <field name="escalated" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_pi_creative_request_kanban" model="ir.ui.view">
+        <field name="name">pi.creative.request.kanban</field>
+        <field name="model">pi.creative.request</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" records_draggable="false" group_create="false" sample="1">
+                <field name="blocker"/>
+                <field name="escalated"/>
+                <field name="priority"/>
+                <field name="color"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between">
+                            <field name="title" class="fw-bold text-truncate"/>
+                            <field name="priority" widget="priority"/>
+                        </div>
+                        <div class="text-muted small"><field name="name"/> · <field name="type"/></div>
+                        <div class="mt-1"><field name="product_ids" widget="many2many_tags"/></div>
+                        <div t-if="record.blocker.raw_value" class="text-warning small mt-1"><i class="fa fa-hourglass-half"/> Tertahan: <field name="blocker"/></div>
+                        <div t-if="record.escalated.raw_value" class="text-danger small mt-1"><i class="fa fa-exclamation-triangle"/> Dieskalasi ke manajer</div>
+                        <div class="d-flex justify-content-between align-items-center mt-2">
+                            <span class="small"><field name="due_date"/> · revisi <field name="revision_count"/></span>
+                            <field name="assignee_id" widget="many2one_avatar_user"/>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_pi_creative_request_form" model="ir.ui.view">
+        <field name="name">pi.creative.request.form</field>
+        <field name="model">pi.creative.request</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_start" type="object" string="Mulai Produksi" class="oe_highlight" invisible="state != 'brief_ready'"
+                            confirm="Produksi dimulai. Untuk materi ber-harga, versi penawaran aktif akan disematkan pada permintaan ini."/>
+                    <button name="action_submit_review" type="object" string="Kirim ke Review" class="oe_highlight" invisible="state not in ('in_production', 'revision') or escalated"
+                            confirm="Aset yang berstatus Draf atau Ditolak dikirim ke Manajer Kreatif untuk diputuskan."/>
+                    <button name="action_deliver" type="object" string="Serahkan Hasil" class="oe_highlight" invisible="state != 'approved'"
+                            confirm="Hasil diserahkan. Untuk materi ber-harga, sistem memeriksa lagi bahwa versi penawarannya masih aktif."/>
+                    <button name="action_allow_more_revisions" type="object" string="Izinkan Putaran Tambahan" class="oe_highlight" invisible="not escalated or not can_manage"
+                            confirm="Hitungan putaran revisi dimulai ulang dan permintaan dapat dikirim ke review lagi."/>
+                    <button name="action_new_brief" type="object" string="Buka Brief" invisible="state in ('approved', 'delivered', 'cancelled')"/>
+                    <button name="action_duplicate" type="object" string="Duplikat &amp; Ubah" invisible="not id"/>
+                    <button name="action_cancel" type="object" string="Batalkan" invisible="state in ('delivered', 'cancelled')" confirm="Batalkan permintaan ini? Riwayat tetap tersimpan."/>
+                    <button name="action_reopen" type="object" string="Buka Kembali" invisible="state != 'cancelled'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="new,brief_ready,in_production,review,approved,delivered"/>
+                </header>
+                <sheet>
+                    <field name="can_manage" invisible="1"/>
+                    <field name="escalated" invisible="1"/>
+                    <field name="brief_id" invisible="1"/>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_assets" type="object" class="oe_stat_button" icon="fa-picture-o" invisible="not id">
+                            <field name="asset_count" widget="statinfo" string="Aset"/>
+                        </button>
+                        <button name="action_open_catalogs" type="object" class="oe_stat_button" icon="fa-book" invisible="not id or type != 'brochure_catalog'">
+                            <field name="catalog_count" widget="statinfo" string="Katalog"/>
+                        </button>
+                    </div>
+                    <div class="alert alert-warning" role="alert" invisible="not blocker or state not in ('new', 'brief_ready', 'in_production', 'review', 'revision', 'approved')">
+                        <strong>Penghalang:</strong> <field name="blocker" readonly="1" nolabel="1" class="oe_inline"/>
+                    </div>
+                    <div class="alert alert-danger" role="alert" invisible="not escalated">
+                        Putaran revisi melewati batas (<field name="max_revisions" readonly="1" class="oe_inline"/>). Manajer Kreatif harus memutuskan sebelum pekerjaan dilanjutkan.
+                    </div>
+                    <div class="oe_title"><label for="title"/><h1><field name="title" placeholder="mis. Brosur seri anemometer" readonly="state in ('approved', 'delivered', 'cancelled')"/></h1><h3><field name="name"/></h3></div>
+                    <group>
+                        <group string="Materi">
+                            <field name="type" readonly="state not in ('new', 'brief_ready', 'in_production', 'revision')"/>
+                            <field name="product_ids" widget="many2many_tags" readonly="state not in ('new', 'brief_ready', 'in_production', 'revision')"/>
+                            <field name="due_date"/>
+                            <field name="priority" widget="priority"/>
+                        </group>
+                        <group string="Pelaksanaan">
+                            <field name="requester_id"/>
+                            <field name="assignee_id"/>
+                            <field name="revision_count"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <group string="Ketergantungan komersial (otomatis)">
+                        <group>
+                            <field name="commercial_dependency"/>
+                            <field name="dependency_manual" readonly="state not in ('new', 'brief_ready', 'in_production', 'revision')"/>
+                            <field name="sample_available" invisible="type not in ('photo', 'video')"/>
+                        </group>
+                        <group>
+                            <field name="offer_version_ids" widget="many2many_tags" invisible="not offer_version_ids"/>
+                            <field name="claims_unverified" invisible="not claims_unverified"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Aset Hasil" name="assets">
+                            <field name="asset_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="pi_asset_type_id"/>
+                                    <field name="pi_version_label"/>
+                                    <field name="pi_creative_state" widget="badge"/>
+                                    <field name="pi_spec_stale"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Riwayat Brief" name="briefs">
+                            <field name="brief_ids" readonly="1">
+                                <list>
+                                    <field name="revision"/>
+                                    <field name="state" widget="badge"/>
+                                    <field name="key_message"/>
+                                    <field name="detected_dependency"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_pi_creative_request_search" model="ir.ui.view">
+        <field name="name">pi.creative.request.search</field>
+        <field name="model">pi.creative.request</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="title"/>
+                <field name="name"/>
+                <field name="product_ids"/>
+                <field name="assignee_id"/>
+                <filter name="mine" string="Ditugaskan ke saya" domain="[('assignee_id', '=', uid)]"/>
+                <filter name="open" string="Masih berjalan" domain="[('state', 'not in', ('delivered', 'cancelled'))]"/>
+                <filter name="escalated" string="Dieskalasi" domain="[('escalated', '=', True)]"/>
+                <group>
+                    <filter name="group_type" string="Jenis" context="{'group_by': 'type'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_pi_creative_request" model="ir.actions.act_window">
+        <field name="name">Papan Permintaan Kreatif</field>
+        <field name="res_model">pi.creative.request</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="context">{'search_default_open': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada permintaan kreatif</p>
+            <p>Permintaan kreatif meminta materi pemasaran (desain, foto, video, brosur, copy) untuk satu atau banyak produk. Klik "Baru", pilih jenis materi dan produk, lalu isi briefnya.</p>
+        </field>
+    </record>
+</odoo>

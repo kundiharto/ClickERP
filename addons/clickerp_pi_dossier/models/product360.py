@@ -99,7 +99,7 @@ class Product360(models.AbstractModel):
                         'text': '%s — %s' % (reason['message'], reason.get('next_action') or '')})
         for part in dossier['causes'][:3]:
             out.append({'level': 'info', 'text': '%s: %s' % (part['label'], '; '.join(part['missing']))})
-        impacts = self.env['pi.spec.impact'].search_count([('product_tmpl_id', '=', template.id), ('state', '=', 'open')])
+        impacts = self.env['pi.spec.impact'].search_count([('product_tmpl_id', '=', template.id), ('state', '=', 'open'), ('res_model', '=', 'sale.order')])
         if impacts:
             out.append({'level': 'warning', 'text': self.env._('Spesifikasi berubah: %s penawaran terbuka perlu diperiksa (tab Komersial).', impacts)})
         return out
@@ -241,7 +241,7 @@ class Product360(models.AbstractModel):
                               'left': 0, 'width': 0, 'text': ''})
         sections.append({'title': self.env._('Linimasa masa berlaku (8 jenis)'), 'type': 'timeline', 'items': items, 'today': round(pct(now), 2),
                          'from': str(lo.date()), 'to': str(hi.date())})
-        impacts = self.env['pi.spec.impact'].search([('product_tmpl_id', '=', template.id)], order='id desc', limit=20)
+        impacts = self.env['pi.spec.impact'].search([('product_tmpl_id', '=', template.id), ('res_model', '=', 'sale.order')], order='id desc', limit=20)
         sections.append(self._tbl(self.env._('Penawaran pelanggan terdampak perubahan spesifikasi'),
                                     [self.env._('Dokumen'), self.env._('Revisi'), self.env._('Status'), self.env._('Keterangan')],
                                     [[cell(i.target_name, None, i.res_model, i.res_id), '%s' % i.revision,
@@ -260,10 +260,13 @@ class Product360(models.AbstractModel):
                         [self._window(self.env._('Kelola Aplikasi'), template.action_pi_open_applications())]),
             self._tbl(self.env._('FAQ'), [self.env._('Pertanyaan'), self.env._('Jawaban'), self.env._('Ditinjau')],
                         [[cell(f.question, None, 'pi.product.faq', f.id), f.answer, cell(self.env._('Ya'), 'success') if f.reviewed else cell(self.env._('Belum'), 'warning')] for f in faqs],
-                        self.env._('Belum ada FAQ.'), [self._window(self.env._('Kelola FAQ'), template.action_pi_open_faqs())]),
-            {'title': self.env._('Aset kreatif & konten'), 'type': 'note', 'level': 'info',
-             'text': self.env._('Gambar, brosur, video, dan konten edukasi muncul di sini setelah modul Studio Kreatif dan Konten dibangun (Fase 5–6). Belum tersedia.')}]
-        return sections
+                        self.env._('Belum ada FAQ.'), [self._window(self.env._('Kelola FAQ'), template.action_pi_open_faqs())])]
+        return sections + self._marketing_creative_sections(template)
+
+    def _marketing_creative_sections(self, template):
+        """Titik sambung: modul Studio Kreatif (Fase 5) mengganti bagian ini dengan aset, permintaan, dan katalog."""
+        return [{'title': self.env._('Aset kreatif & konten'), 'type': 'note', 'level': 'info',
+                 'text': self.env._('Gambar, brosur, video, dan konten edukasi muncul di sini setelah modul Studio Kreatif dan Konten dibangun (Fase 5–6). Belum tersedia.')}]
 
     def _tab_digital(self, template):
         return [{'title': self.env._('Kehadiran digital'), 'type': 'note', 'level': 'info',
