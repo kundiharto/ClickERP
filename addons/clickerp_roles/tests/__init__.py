@@ -12,3 +12,4 @@ from . import test_sales_quality
 from . import test_pi_e2e
 from . import test_pi_sourcing_e2e
 from . import test_pi_dossier_e2e
+from . import test_pi_creative_e2e

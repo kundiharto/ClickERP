@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pi_asset_type_list" model="ir.ui.view">
+        <field name="name">pi.asset.type.list</field>
+        <field name="model">pi.asset.type</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="spec_sensitive"/>
+                <field name="active" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_pi_asset_type" model="ir.actions.act_window">
+        <field name="name">Jenis Aset Kreatif</field>
+        <field name="res_model">pi.asset.type</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada jenis aset</p>
+            <p>Jenis aset (foto, brosur, video, dst.) mengelompokkan Pustaka Aset. Centang "Memuat Informasi Teknis" untuk jenis yang perlu diperiksa ulang saat spesifikasi produk berubah.</p>
+        </field>
+    </record>
+</odoo>

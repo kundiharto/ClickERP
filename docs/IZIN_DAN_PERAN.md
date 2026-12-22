@@ -30,6 +30,8 @@ Product Intelligence menambah grup **PI — …** (Penjualan, Purchasing, Verifi
 
 **Dossier PI** (`clickerp_pi_dossier`) memakai grup yang sama: Purchasing, Verifikator Teknis, dan Admin Produk menyunting spesifikasi, relasi, aplikasi, dan FAQ; hanya **Verifikator Teknis** yang memverifikasi spesifikasi; Penjualan membaca semuanya dan boleh menambah aplikasi/FAQ tetapi **tidak** menyunting spesifikasi atau relasi. **Product 360°** hanya untuk pemegang peran PI; tab Pemasok & Biaya (harga beli, kutipan) dan kolom margin hanya dikirim server kepada grup biaya, tidak sekadar disembunyikan di layar.
 
+**Studio Kreatif PI** (`clickerp_pi_creative`) menambah grup **PI — Manajer Kreatif (Markom)** (implisit memuat PI — Kreatif). Paket peran: Staf Penjualan & Pemasaran → PI Kreatif (membuat permintaan, brief, dan aset; menyusun katalog; mengajukan review); Administrator ClickERP → Manajer Kreatif. Manajer Kreatif menyetujui hasil kreatif, merilis katalog, memensiunkan aset, dan memutuskan eskalasi putaran revisi; **pembuat/pelaksana dan pemohon review tidak dapat menyetujui hasilnya sendiri** dan persetujuan paksa tidak berlaku. Peran PI Penjualan murni (tanpa PI Kreatif) hanya boleh membuat permintaan kreatif dan brief, serta melihat **aset yang disetujui** di Product 360°; tidak boleh mengubah aset kreatif. Verifikasi klaim pada brief hanya oleh Verifikator Teknis. Peran tanpa grup PI tidak membaca model Studio Kreatif.
+
 Mencabut peran mencabut seluruh paketnya (diuji). Pengguna yang butuh hak tambahan tetap dapat diberi grup modul secara langsung.
 
 ## Jaminan yang diuji (`clickerp_roles`)

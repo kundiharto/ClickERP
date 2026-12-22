@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pi_catalog_list" model="ir.ui.view">
+        <field name="name">pi.catalog.list</field>
+        <field name="model">pi.catalog</field>
+        <field name="arch" type="xml">
+            <list decoration-warning="spec_stale" decoration-muted="state == 'retired'">
+                <field name="name"/>
+                <field name="title"/>
+                <field name="kind"/>
+                <field name="with_prices"/>
+                <field name="included_count"/>
+                <field name="excluded_count"/>
+                <field name="valid_until_label"/>
+                <field name="state" widget="badge" decoration-success="state == 'released'" decoration-info="state == 'compiled'"/>
+                <field name="spec_stale" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_pi_catalog_form" model="ir.ui.view">
+        <field name="name">pi.catalog.form</field>
+        <field name="model">pi.catalog</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_compile" type="object" string="Susun" class="oe_highlight" invisible="state not in ('draft', 'compiled')"
+                            confirm="Sistem memeriksa kelayakan tiap produk, mengecualikan yang diblokir atau belum siap, dan menyematkan versi penawaran aktif bila katalog memuat harga."/>
+                    <button name="action_release" type="object" string="Rilis" class="oe_highlight" invisible="state != 'compiled'" groups="clickerp_pi_creative.group_pi_creative_manager"
+                            confirm="Katalog dirilis dan isinya terkunci. Dipensiunkan otomatis bila versi penawaran tersemat berakhir."/>
+                    <button name="action_retire" type="object" string="Pensiunkan" invisible="state not in ('compiled', 'released')" groups="clickerp_pi_creative.group_pi_creative_manager"
+                            confirm="Katalog tidak boleh dipakai lagi sampai dibuka kembali dan disusun ulang."/>
+                    <button name="action_reopen" type="object" string="Buka Kembali sebagai Draf" invisible="state != 'retired'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,compiled,released"/>
+                </header>
+                <sheet>
+                    <field name="spec_stale" invisible="1"/>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_asset" type="object" class="oe_stat_button" icon="fa-file-pdf-o" invisible="not asset_id">
+                            <div class="o_stat_info"><span class="o_stat_text">Berkas</span></div>
+                        </button>
+                    </div>
+                    <div class="alert alert-warning" role="alert" invisible="not spec_stale">
+                        Spesifikasi produk dalam katalog ini direvisi sesudah disusun. Susun ulang dan periksa isi berkasnya.
+                    </div>
+                    <div class="alert alert-warning" role="alert" invisible="state != 'retired'">Dipensiunkan: <field name="retired_reason" readonly="1" class="oe_inline"/></div>
+                    <div class="alert alert-info" role="alert" invisible="not excluded_summary">
+                        <field name="excluded_summary" readonly="1" class="oe_inline"/> Lihat alasannya di tab Isi Katalog.
+                    </div>
+                    <div class="oe_title"><label for="title"/><h1><field name="title" placeholder="mis. Katalog Alat Ukur 2027" readonly="state in ('released', 'retired')"/></h1><h3><field name="name"/></h3></div>
+                    <group>
+                        <group>
+                            <field name="kind" readonly="state in ('released', 'retired')"/>
+                            <field name="with_prices" readonly="state in ('released', 'retired') or kind == 'price_list'"/>
+                            <field name="request_id"/>
+                            <field name="asset_id" readonly="state == 'retired'" options="{'no_create': True}"/>
+                            <field name="asset_state" invisible="not asset_id"/>
+                        </group>
+                        <group>
+                            <field name="valid_until_label"/>
+                            <field name="compiled_at"/>
+                            <field name="released_by"/>
+                            <field name="released_at"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Produk Dipilih" name="products">
+                            <field name="product_ids" readonly="state in ('released', 'retired')" widget="many2many_tags"/>
+                        </page>
+                        <page string="Isi Katalog" name="lines">
+                            <field name="line_ids">
+                                <list decoration-muted="not included">
+                                    <field name="product_tmpl_id"/>
+                                    <field name="included"/>
+                                    <field name="exclusion_reason"/>
+                                    <field name="offer_version_id"/>
+                                    <field name="selling_price"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="spec_revision"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_pi_catalog_search" model="ir.ui.view">
+        <field name="name">pi.catalog.search</field>
+        <field name="model">pi.catalog</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="title"/>
+                <field name="name"/>
+                <field name="product_ids"/>
+                <filter name="released" string="Dirilis" domain="[('state', '=', 'released')]"/>
+                <filter name="stale" string="Spesifikasi berubah" domain="[('spec_stale', '=', True)]"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_pi_catalog" model="ir.actions.act_window">
+        <field name="name">Katalog &amp; Brosur</field>
+        <field name="res_model">pi.catalog</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada katalog atau brosur</p>
+            <p>Katalog menyusun banyak produk sekaligus. Klik "Baru", pilih produk, lalu "Susun": sistem memeriksa kelayakan tiap produk dan menyematkan versi penawaran bila memuat harga.</p>
+        </field>
+    </record>
+</odoo>

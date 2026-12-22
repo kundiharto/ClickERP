@@ -1,0 +1,32 @@
+id,name,model_id,group_id/id,operation,domain
+access_pi_asset_type_user,pi.asset.type.user,pi.asset.type,clickerp_pi_core.group_pi_user,r,
+access_pi_asset_type_product_admin,pi.asset.type.product_admin,pi.asset.type,clickerp_pi_core.group_pi_product_admin,crud,
+access_pi_asset_type_governance_admin,pi.asset.type.governance_admin,pi.asset.type,clickerp_pi_core.group_pi_governance_admin,crud,
+access_pi_asset_type_company,pi.asset.type.company,pi.asset.type,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_pi_creative_request_user,pi.creative.request.user,pi.creative.request,clickerp_pi_core.group_pi_user,r,
+access_pi_creative_request_sales,pi.creative.request.sales,pi.creative.request,clickerp_pi_core.group_pi_sales,cru,
+access_pi_creative_request_creative,pi.creative.request.creative,pi.creative.request,clickerp_pi_core.group_pi_creative,crud,
+access_pi_creative_request_manager,pi.creative.request.manager,pi.creative.request,group_pi_creative_manager,crud,
+access_pi_creative_request_company,pi.creative.request.company,pi.creative.request,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_pi_creative_brief_user,pi.creative.brief.user,pi.creative.brief,clickerp_pi_core.group_pi_user,r,
+access_pi_creative_brief_sales,pi.creative.brief.sales,pi.creative.brief,clickerp_pi_core.group_pi_sales,cru,
+access_pi_creative_brief_creative,pi.creative.brief.creative,pi.creative.brief,clickerp_pi_core.group_pi_creative,crud,
+access_pi_creative_brief_manager,pi.creative.brief.manager,pi.creative.brief,group_pi_creative_manager,crud,
+access_pi_creative_brief_company,pi.creative.brief.company,pi.creative.brief,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_pi_creative_claim_user,pi.creative.claim.user,pi.creative.claim,clickerp_pi_core.group_pi_user,r,
+access_pi_creative_claim_sales,pi.creative.claim.sales,pi.creative.claim,clickerp_pi_core.group_pi_sales,cru,
+access_pi_creative_claim_creative,pi.creative.claim.creative,pi.creative.claim,clickerp_pi_core.group_pi_creative,crud,
+access_pi_creative_claim_manager,pi.creative.claim.manager,pi.creative.claim,group_pi_creative_manager,crud,
+access_pi_creative_claim_company,pi.creative.claim.company,pi.creative.claim,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_pi_catalog_user,pi.catalog.user,pi.catalog,clickerp_pi_core.group_pi_user,r,
+access_pi_catalog_creative,pi.catalog.creative,pi.catalog,clickerp_pi_core.group_pi_creative,crud,
+access_pi_catalog_manager,pi.catalog.manager,pi.catalog,group_pi_creative_manager,crud,
+access_pi_catalog_company,pi.catalog.company,pi.catalog,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_pi_catalog_line_user,pi.catalog.line.user,pi.catalog.line,clickerp_pi_core.group_pi_user,r,
+access_pi_catalog_line_company,pi.catalog.line.company,pi.catalog.line,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_pi_creative_autofill_user,pi.creative.autofill.user,pi.creative.autofill,clickerp_pi_core.group_pi_user,r,
+access_pi_creative_autofill_company,pi.creative.autofill.company,pi.creative.autofill,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_pi_creative_paste_wizard_sales,pi.creative.paste.wizard.sales,pi.creative.paste.wizard,clickerp_pi_core.group_pi_sales,crud,
+access_pi_creative_paste_wizard_creative,pi.creative.paste.wizard.creative,pi.creative.paste.wizard,clickerp_pi_core.group_pi_creative,crud,
+access_pi_creative_paste_finding_sales,pi.creative.paste.finding.sales,pi.creative.paste.finding,clickerp_pi_core.group_pi_sales,crud,
+access_pi_creative_paste_finding_creative,pi.creative.paste.finding.creative,pi.creative.paste.finding,clickerp_pi_core.group_pi_creative,crud,

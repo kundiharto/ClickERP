@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Form dokumen standar diperluas dengan bagian Aset Kreatif -->
+    <record id="view_pi_asset_document_form" model="ir.ui.view">
+        <field name="name">clickerp.documents.document.form.pi.creative</field>
+        <field name="model">clickerp.documents.document</field>
+        <field name="inherit_id" ref="clickerp_documents.view_document_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <field name="pi_is_asset" invisible="1"/>
+                <field name="pi_request_id" invisible="1"/>
+                <field name="pi_spec_stale" invisible="1"/>
+                <button name="action_pi_embed_active_versions" type="object" string="Sematkan Versi Aktif" invisible="not pi_is_asset or pi_creative_state in ('in_review', 'approved', 'retired')"
+                        groups="clickerp_pi_core.group_pi_creative"/>
+                <button name="action_pi_submit_asset" type="object" string="Ajukan Persetujuan" class="oe_highlight"
+                        invisible="not pi_is_asset or pi_request_id or pi_creative_state not in ('draft', 'rejected')" groups="clickerp_pi_core.group_pi_creative"
+                        confirm="Aset dikirim ke Manajer Kreatif. Selama ditinjau, jenis dan versi penawarannya terkunci."/>
+                <button name="action_pi_spec_reviewed" type="object" string="Tandai Sudah Diperiksa" class="oe_highlight" invisible="not pi_spec_stale"
+                        groups="clickerp_pi_core.group_pi_creative"
+                        confirm="Konfirmasi bahwa isi aset sudah dicocokkan dengan spesifikasi terbaru produk."/>
+                <button name="action_pi_retire" type="object" string="Pensiunkan" invisible="not pi_is_asset or pi_creative_state == 'retired'"
+                        groups="clickerp_pi_creative.group_pi_creative_manager" confirm="Aset dipensiunkan dan tidak boleh dipakai lagi sampai dibuka kembali."/>
+                <button name="action_pi_reopen" type="object" string="Buka Kembali sebagai Draf" invisible="not pi_is_asset or pi_creative_state != 'retired'"
+                        groups="clickerp_pi_core.group_pi_creative"/>
+                <field name="pi_creative_state" widget="statusbar" statusbar_visible="draft,in_review,approved" invisible="not pi_is_asset"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="after">
+                <div class="alert alert-warning" role="alert" invisible="not pi_spec_stale">
+                    Spesifikasi produk direvisi (revisi <field name="pi_spec_stale_revision" readonly="1" class="oe_inline"/>) sesudah aset ini dibuat. Periksa isinya.
+                </div>
+                <div class="alert alert-warning" role="alert" invisible="pi_creative_state != 'retired'">
+                    Aset dipensiunkan: <field name="pi_retired_reason" readonly="1" class="oe_inline"/>
+                </div>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="pi_asset_type_id" groups="clickerp_pi_core.group_pi_creative" options="{'no_create': True}"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Aset Kreatif" name="pi_asset" invisible="not pi_asset_type_id">
+                    <group>
+                        <group string="Produk &amp; asal">
+                            <field name="pi_product_ids" widget="many2many_tags"/>
+                            <field name="pi_request_id" readonly="1"/>
+                            <field name="pi_version_label"/>
+                            <field name="pi_approved_by"/>
+                            <field name="pi_approved_at"/>
+                        </group>
+                        <group string="Hak guna (opsional)">
+                            <field name="pi_usage_rights"/>
+                            <field name="pi_usage_until"/>
+                            <field name="pi_usage_note"/>
+                            <field name="pi_rights_warning" invisible="not pi_rights_warning"/>
+                        </group>
+                    </group>
+                    <group string="Harga &amp; klaim">
+                        <group>
+                            <field name="pi_offer_version_ids" widget="many2many_tags" readonly="pi_creative_state in ('in_review', 'approved')"/>
+                            <field name="pi_priced_label" invisible="not pi_priced_label"/>
+                            <field name="pi_priced" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="pi_claims_text"/>
+                            <field name="pi_claims_checked"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_pi_asset_kanban" model="ir.ui.view">
+        <field name="name">clickerp.documents.document.kanban.pi.asset</field>
+        <field name="model">clickerp.documents.document</field>
+        <field name="arch" type="xml">
+            <kanban sample="1" group_create="false">
+                <field name="is_image"/>
+                <field name="pi_spec_stale"/>
+                <field name="pi_creative_state"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex align-items-center gap-2">
+                            <i t-if="record.is_image.raw_value" class="fa fa-picture-o fa-2x text-primary"/>
+                            <i t-else="" class="fa fa-file-o fa-2x text-secondary"/>
+                            <div class="flex-grow-1 text-truncate">
+                                <field name="name" class="fw-bold"/>
+                                <div class="text-muted small"><field name="pi_asset_type_id"/> · <field name="pi_version_label"/></div>
+                            </div>
+                            <field name="pi_creative_state" widget="badge" decoration-success="pi_creative_state == 'approved'" decoration-warning="pi_creative_state in ('in_review', 'retired')" decoration-danger="pi_creative_state == 'rejected'"/>
+                        </div>
+                        <div class="mt-1"><field name="pi_product_ids" widget="many2many_tags"/></div>
+                        <div t-if="record.pi_spec_stale.raw_value" class="text-warning small mt-1"><i class="fa fa-exclamation-triangle"/> Spesifikasi berubah — periksa</div>
+                        <div class="text-info small" t-if="record.pi_priced_label.raw_value">Ber-harga: <field name="pi_priced_label"/></div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="view_pi_asset_list" model="ir.ui.view">
+        <field name="name">clickerp.documents.document.list.pi.asset</field>
+        <field name="model">clickerp.documents.document</field>
+        <field name="arch" type="xml">
+            <list decoration-warning="pi_spec_stale" decoration-muted="pi_creative_state == 'retired'">
+                <field name="name"/>
+                <field name="pi_asset_type_id"/>
+                <field name="pi_product_ids" widget="many2many_tags"/>
+                <field name="pi_version_label"/>
+                <field name="pi_creative_state" widget="badge" decoration-success="pi_creative_state == 'approved'" decoration-danger="pi_creative_state == 'rejected'"/>
+                <field name="pi_priced_label" optional="show"/>
+                <field name="pi_spec_stale" optional="show"/>
+                <field name="pi_usage_rights" optional="hide"/>
+                <field name="owner_id" widget="many2one_avatar_user" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_pi_asset_search" model="ir.ui.view">
+        <field name="name">clickerp.documents.document.search.pi.asset</field>
+        <field name="model">clickerp.documents.document</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="pi_product_ids"/>
+                <field name="pi_asset_type_id"/>
+                <filter name="approved" string="Disetujui" domain="[('pi_creative_state', '=', 'approved')]"/>
+                <filter name="in_review" string="Sedang ditinjau" domain="[('pi_creative_state', '=', 'in_review')]"/>
+                <filter name="retired" string="Dipensiunkan" domain="[('pi_creative_state', '=', 'retired')]"/>
+                <filter name="stale" string="Spesifikasi berubah" domain="[('pi_spec_stale', '=', True)]"/>
+                <filter name="priced" string="Ber-harga" domain="[('pi_priced', '=', True)]"/>
+                <group>
+                    <filter name="group_state" string="Status" context="{'group_by': 'pi_creative_state'}"/>
+                    <filter name="group_type" string="Jenis" context="{'group_by': 'pi_asset_type_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_pi_asset" model="ir.actions.act_window">
+        <field name="name">Pustaka Aset</field>
+        <field name="res_model">clickerp.documents.document</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="domain">[('pi_asset_type_id', '!=', False)]</field>
+        <field name="search_view_id" ref="view_pi_asset_search"/>
+        <field name="context" eval="{'default_folder_id': ref('folder_pi_creative')}"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada aset kreatif</p>
+            <p>Aset adalah foto, desain, brosur, atau video produk. Klik "Baru", unggah berkasnya, pilih "Jenis Aset" dan produk yang ditampilkan, lalu ajukan persetujuan. Satu aset boleh menampilkan banyak produk.</p>
+        </field>
+    </record>
+    <record id="action_pi_asset_kanban" model="ir.actions.act_window.view">
+        <field name="act_window_id" ref="action_pi_asset"/>
+        <field name="view_mode">kanban</field>
+        <field name="sequence">1</field>
+        <field name="view_id" ref="view_pi_asset_kanban"/>
+    </record>
+    <record id="action_pi_asset_list" model="ir.actions.act_window.view">
+        <field name="act_window_id" ref="action_pi_asset"/>
+        <field name="view_mode">list</field>
+        <field name="sequence">2</field>
+        <field name="view_id" ref="view_pi_asset_list"/>
+    </record>
+</odoo>
