@@ -1,3 +1,14 @@
+# PR_TERAKHIR — Halaman masuk mengikuti design system (`clickerp_theme`)
+
+Digabung ke `master`; database perlu `-u clickerp_theme` karena ada templat baru.
+
+- Halaman masuk, daftar, dan atur ulang kata sandi memakai warna, huruf, dan logo ClickERP, terang dan gelap (mengikuti pilihan tema terakhir di peramban itu).
+- Gaya terkurung di `.ck-login`; portal pelanggan (`/my`) tidak berubah dan masih memakai warna bawaan Odoo.
+- Nilai token gelap pindah ke `tokens_dark_values.scss` agar dipakai bersama bundel gelap dan halaman masuk.
+- Tes: tema dan UI smoke, 11 tes lulus. Dicoba di peramban pada salinan data: masuk, sandi salah, pilih pengguna, daftar, atur ulang sandi. **Belum dilihat:** verifikasi dua langkah dan konfirmasi kata sandi (memakai kerangka yang sama).
+
+---
+
 # PR_TERAKHIR — Zero-Friction Sprint 1 (cabang `claude/zf-sprint1`)
 
 Digabung ke `master` bersama dashboard utama dan dipasang di database `clickerp`; belum di-push.

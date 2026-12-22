@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Berlaku untuk semua halaman yang memakai kerangka ini: masuk, daftar, atur ulang kata sandi, verifikasi dua langkah -->
+    <template id="login_layout" inherit_id="web.login_layout">
+        <xpath expr="//t[@t-call='web.frontend_layout']" position="attributes">
+            <attribute name="body_classname.f">ck-login {{ 'ck-login-dark' if request.httprequest.cookies.get('color_scheme') == 'dark' else '' }}</attribute>
+        </xpath>
+        <xpath expr="//div[contains(@t-attf-class, 'o_database_list')]" position="attributes">
+            <attribute name="style"/>
+            <attribute name="t-attf-class">card border-0 mx-auto {{login_card_classes}} o_database_list ck-login-card</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('card-body')]" position="before">
+            <div class="ck-login-brand">
+                <svg class="ck-login-logo" viewBox="0 0 100 100" aria-hidden="true">
+                    <rect width="100" height="100" rx="28"/>
+                    <polygon points="34,24 34,72 46,61 54,79 62,75 54,58 70,58"/>
+                    <path d="M19 24 A15 15 0 0 1 34 9"/>
+                </svg>
+                <span>ClickERP</span>
+            </div>
+        </xpath>
+        <!-- Tautan Odoo sudah dilepas clickerp_brand; tanpa ini tersisa garis kosong di bawah kartu -->
+        <xpath expr="//div[@t-if='not disable_footer']" position="attributes">
+            <attribute name="t-if">not disable_footer and not disable_database_manager</attribute>
+        </xpath>
+    </template>
+
+    <template id="login" inherit_id="web.login">
+        <xpath expr="//h1" position="replace">
+            <div class="ck-login-title">
+                <h1>Selamat datang</h1>
+                <p>Masuk untuk melanjutkan pekerjaan Anda.</p>
+            </div>
+        </xpath>
+    </template>
+</odoo>

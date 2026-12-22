@@ -42,8 +42,9 @@ Tiap widget berjalan dalam savepoint sendiri, sehingga satu yang gagal tidak men
 
 ## Design system
 
-- Token warna, jarak, dan radius `--ck-*` ada di `clickerp_theme/static/src/scss/tokens.scss`; pasangan gelapnya di `tokens_dark.scss`. **Pakai token, jangan menulis hex** di modul baru, supaya tema gelap ikut benar.
+- Token warna, jarak, dan radius `--ck-*` ada di `clickerp_theme/static/src/scss/tokens.scss`; pasangan gelapnya di `tokens_dark_values.scss`. **Pakai token, jangan menulis hex** di modul baru, supaya tema gelap ikut benar.
 - Tema gelap: menu profil ▸ **Tema gelap** (cookie `color_scheme`, per peramban).
+- Halaman masuk, daftar, dan atur ulang kata sandi (`login.scss`, `views/login_templates.xml`) mengikuti tema yang sama, termasuk gelap. Gayanya terkurung di `.ck-login`; halaman portal pelanggan tidak berubah.
 - Huruf Inter dan ikon Lucide disimpan lokal, tanpa CDN.
 - Grafik adalah SVG buatan sendiri di `static/src/charts`, dengan tooltip, navigasi panah, dan tabel data.
 

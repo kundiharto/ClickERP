@@ -1,0 +1,110 @@
+// Halaman masuk, daftar, dan atur ulang kata sandi. Sengaja terkurung di .ck-login: halaman portal lain tidak berubah.
+.ck-login {
+    background: var(--ck-bg) !important;
+    background-image: radial-gradient(60rem 36rem at 12% -8%, var(--ck-violet-soft), transparent 70%),
+        radial-gradient(48rem 32rem at 104% 108%, var(--ck-blue-soft), transparent 70%) !important;
+    background-attachment: fixed !important;
+    color: var(--ck-text);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 15px;
+    // Portal menyisipkan warna tombol dan tautan di <head> dengan !important; yang dapat diganti hanya variabelnya
+    --portal-primary-color: var(--ck-solid);
+    --portal-text-color: var(--ck-on-primary);
+    a, .text-primary { --portal-primary-color: var(--ck-primary-strong); }
+
+    #wrapwrap, main { background: transparent !important; color: inherit; }
+    main { display: flex; flex-direction: column; justify-content: center; }
+
+    .ck-login-card {
+        max-width: 420px;
+        padding: 28px 24px 20px;
+        background: var(--ck-surface);
+        color: var(--ck-text);
+        border-radius: 24px;
+        box-shadow: var(--ck-shadow-pop), var(--ck-highlight);
+    }
+    // portal memberi isi kartu latar putih dan judul hitam dengan !important
+    .card-body { padding: 0 8px 8px; color: var(--ck-text) !important; background: transparent !important; }
+
+    .ck-login-brand {
+        display: flex; align-items: center; gap: 12px;
+        padding: 0 8px; margin-bottom: 24px;
+        font-size: 20px; font-weight: 700; letter-spacing: -.02em;
+        .ck-login-logo { flex: none; width: 42px; height: 42px; border-radius: 13px; box-shadow: 0 4px 10px rgba(101, 82, 200, .28); }
+        rect { fill: #7965d8; } polygon { fill: #fff; } path { fill: none; stroke: #fff; stroke-width: 3.2; stroke-linecap: round; }
+    }
+    .ck-login-title {
+        margin-bottom: 22px;
+        h1 { margin: 0 0 4px; font-size: 24px; font-weight: 700; letter-spacing: -.02em; color: var(--ck-text) !important; font-family: inherit; }
+        p { margin: 0; color: var(--ck-text-2); }
+    }
+    h3 { color: var(--ck-text) !important; font-family: inherit; }
+    // kelas digandakan agar menang atas aturan portal yang juga !important
+    .ck-login-card.ck-login-card .card-body.card-body .text-muted.text-muted { color: var(--ck-text-2) !important; font-style: normal; }
+    .border-top, .border-bottom { border-color: var(--ck-border) !important; }
+
+    label, .form-label { font-size: 14px; font-weight: 600; color: var(--ck-text); }
+
+    .form-control {
+        min-height: 46px;
+        padding: 10px 14px;
+        font-size: 16px; // di bawah 16px iOS memperbesar halaman saat kolom dipilih
+        color: var(--ck-text);
+        background: var(--ck-surface-2);
+        border: 1px solid var(--ck-border-strong);
+        border-radius: var(--ck-radius-md);
+        transition: border-color .15s, box-shadow .15s;
+        &::placeholder { color: var(--ck-text-2); opacity: .85; }
+        &:focus { border-color: var(--ck-primary); box-shadow: 0 0 0 3px var(--ck-primary-soft); }
+        // isian otomatis peramban memaksa latar sendiri
+        &:-webkit-autofill { -webkit-text-fill-color: var(--ck-text); box-shadow: inset 0 0 0 100px var(--ck-surface-2); }
+        &:-webkit-autofill:focus { box-shadow: inset 0 0 0 100px var(--ck-surface-2), 0 0 0 3px var(--ck-primary-soft); }
+    }
+    .input-group {
+        .form-control:not(:last-child) { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+        .btn {
+            min-width: 46px;
+            color: var(--ck-text-2);
+            background: var(--ck-surface-2);
+            border-color: var(--ck-border-strong) !important;
+            border-radius: 0 var(--ck-radius-md) var(--ck-radius-md) 0;
+            &:hover { color: var(--ck-primary-strong); }
+        }
+    }
+
+    .btn-primary {
+        min-height: 46px;
+        font-size: 15px; font-weight: 600;
+        color: var(--ck-on-primary);
+        background: var(--ck-solid);
+        border-color: var(--ck-solid);
+        border-radius: var(--ck-radius-md);
+        &:hover, &:active, &:focus { color: var(--ck-on-primary); background: var(--ck-solid); border-color: var(--ck-solid); filter: brightness(1.08); }
+    }
+    a, .btn-link { color: var(--ck-primary-strong); text-decoration: none; &:hover { text-decoration: underline; } }
+    a:focus-visible, .btn:focus-visible, .list-group-item:focus-visible { outline: 2px solid var(--ck-primary); outline-offset: 2px; box-shadow: none; }
+
+    .list-group { gap: 8px; }
+    .list-group-item {
+        min-height: 46px;
+        color: var(--ck-text);
+        background: var(--ck-surface);
+        border: 1px solid var(--ck-border-strong) !important;
+        border-radius: var(--ck-radius-md) !important;
+        &:hover, &:focus { color: var(--ck-text); background: var(--ck-surface-2); text-decoration: none; }
+        .oi { color: var(--ck-primary-strong); }
+    }
+    .o_user_switch { margin: 0 !important; .o_user_avatar { width: 32px; height: 32px; } }
+
+    .alert { border: 0; border-radius: var(--ck-radius-md); }
+    .alert-danger { color: var(--ck-rose-ink); background: var(--ck-rose-soft); }
+    .alert-success { color: var(--ck-mint-ink); background: var(--ck-mint-soft); }
+    .alert-warning { color: var(--ck-amber-ink); background: var(--ck-amber-soft); }
+    .alert-info { color: var(--ck-blue-ink); background: var(--ck-blue-soft); }
+}
+.ck-login-dark { @include ck-dark-tokens; color-scheme: dark; }
+
+@media (max-width: 575.98px) {
+    .ck-login .ck-login-card { padding: 24px 12px 14px; border-radius: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .ck-login * { transition: none !important; } }

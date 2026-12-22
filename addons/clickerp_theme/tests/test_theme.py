@@ -24,8 +24,22 @@ class TestTheme(HttpCase):
 
     def test_03_light_and_dark_define_the_same_colors(self):
         names = {}
-        for name in ('tokens', 'tokens_dark'):
+        for name in ('tokens', 'tokens_dark_values'):
             with file_open(f'clickerp_theme/static/src/scss/{name}.scss') as f:
                 names[name] = set(re.findall(r'(--ck-[a-z0-9-]+):', f.read()))
         colors = {n for n in names['tokens'] if not re.search(r'radius|space|ease', n)}
-        self.assertEqual(colors - names['tokens_dark'], set(), 'token warna tanpa pasangan gelap')
+        self.assertEqual(colors - names['tokens_dark_values'], set(), 'token warna tanpa pasangan gelap')
+
+    def test_04_login_pages_follow_the_theme(self):
+        for url in ('/web/login', '/web/reset_password'):
+            page = self.url_open(url)
+            if page.status_code == 404:
+                continue
+            self.assertIn('ck-login', page.text, url)
+            self.assertIn('ck-login-brand', page.text, url)
+            self.assertNotIn('ck-login-dark', page.text, url)
+            dark = self.opener.get(self.base_url() + url, cookies={'color_scheme': 'dark'}).text
+            self.assertIn('ck-login-dark', dark, url)
+        css = self.env['ir.qweb']._get_asset_bundle('web.assets_frontend', css=True, js=False).css().raw.decode()
+        self.assertNotIn('css_error_message', css)
+        self.assertRegex(css, r'\.ck-login-dark[^{]*\{[^}]*--ck-bg:\s*#13151f')
