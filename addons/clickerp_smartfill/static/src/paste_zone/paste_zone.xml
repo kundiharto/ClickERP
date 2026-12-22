@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="clickerp_smartfill.PasteOrDropZone">
+        <div class="o_zf_zone" t-att-class="{'o_zf_zone_drag': this.state.dragging}" tabindex="0"
+             t-on-paste="this.onPaste" t-on-dragover="this.onDragOver" t-on-dragleave="this.onDragLeave" t-on-drop="this.onDrop">
+            <div class="o_zf_head">
+                <i class="fa fa-magic me-2"/>
+                <strong>Isian Cepat</strong>
+                <span class="text-muted ms-2" t-out="this.hintText"/>
+            </div>
+            <div t-if="!this.props.readonly" class="o_zf_inputs">
+                <textarea class="form-control o_zf_text" rows="2" placeholder="atau ketik/tempel teks di sini lalu klik “Baca Teks”" t-att-value="this.state.text" t-on-input="this.onTextInput"/>
+                <div class="o_zf_actions">
+                    <button type="button" class="btn btn-sm btn-primary o_zf_read" t-on-click="this.onReadText" t-att-disabled="this.state.busy">
+                        <i class="fa fa-search me-1"/>Baca Teks
+                    </button>
+                    <label class="btn btn-sm btn-secondary mb-0">
+                        <i class="fa fa-paperclip me-1"/>Pilih Berkas
+                        <input type="file" class="d-none o_zf_file" multiple="multiple" accept=".pdf,.txt,.csv,.tsv,.eml,image/*" t-on-change="this.onPickFiles"/>
+                    </label>
+                    <span t-if="this.state.busy" class="text-muted"><i class="fa fa-spinner fa-spin me-1"/>Membaca…</span>
+                </div>
+            </div>
+
+            <div t-if="this.hasPlan" class="o_zf_plan">
+                <div t-foreach="this.state.plan.warnings" t-as="w" t-key="w_index" class="alert alert-warning py-1 mb-2" t-out="w"/>
+                <div t-foreach="this.state.plan.unreadable" t-as="u" t-key="u_index" class="alert alert-info py-1 mb-2">
+                    <strong t-out="u.name"/>: <t t-out="u.reason"/>
+                </div>
+                <div t-if="this.state.plan.aiUsed" class="alert alert-warning py-1 mb-2">Hasil ini ditebak AI (cadangan) — semuanya ditandai “Perlu dicek”. Periksa sebelum menerapkan.</div>
+
+                <table t-if="this.state.plan.fields.length" class="table table-sm o_zf_table">
+                    <thead><tr><th>Terapkan</th><th>Isian</th><th>Hasil bacaan</th><th>Sumber</th><th>Keyakinan</th></tr></thead>
+                    <tbody>
+                        <tr t-foreach="this.state.plan.fields" t-as="f" t-key="f.name" t-att-class="{'o_zf_low': f.item.confidence === 'low'}" t-att-data-field="f.name">
+                            <td>
+                                <input t-if="!f.conflict" type="checkbox" class="o_zf_cb_apply" t-att-checked="f.apply" t-on-change="(ev) => this.toggle(f, 'apply', ev)"/>
+                                <label t-else="" class="small"><input type="checkbox" class="o_zf_cb_overwrite" t-att-checked="f.overwrite" t-on-change="(ev) => this.toggle(f, 'overwrite', ev)"/> Timpa</label>
+                            </td>
+                            <td t-out="f.label"/>
+                            <td>
+                                <span t-out="f.shown"/>
+                                <div t-if="f.conflict" class="small text-muted">Sudah terisi: <em t-out="f.current"/> — tidak diubah kecuali Anda centang “Timpa”.</div>
+                            </td>
+                            <td t-out="this.sourceLabel(f.item.source)"/>
+                            <td><span t-att-class="'badge o_zf_badge o_zf_badge_' + f.item.confidence" t-out="this.confLabel(f.item.confidence)"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <table t-if="this.state.plan.rows.length" class="table table-sm o_zf_table o_zf_rows">
+                    <thead><tr><th>Ikut</th><th>Kebutuhan</th><th>Jumlah</th><th>Satuan</th><th>Keyakinan</th></tr></thead>
+                    <tbody>
+                        <tr t-foreach="this.state.plan.rows" t-as="r" t-key="r.idx" t-att-class="{'o_zf_low': r.low}">
+                            <td><input type="checkbox" class="o_zf_cb_row" t-att-checked="r.include" t-on-change="(ev) => this.toggle(r, 'include', ev)"/></td>
+                            <td t-out="this.cellText(r, 'name')"/>
+                            <td t-out="this.cellText(r, 'qty')"/>
+                            <td t-out="this.cellText(r, 'uom_text')"/>
+                            <td>
+                                <span t-if="r.low" class="badge o_zf_badge o_zf_badge_low" t-att-title="(r.cells.qty and r.cells.qty.note) or (r.cells.name and r.cells.name.note) or ''">Perlu dicek</span>
+                                <span t-else="" class="badge o_zf_badge o_zf_badge_high">Yakin</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div t-if="this.state.plan.low" class="o_zf_legend"><i class="fa fa-exclamation-triangle me-1"/><t t-out="this.state.plan.low"/> isian berkeyakinan rendah disorot kuning — periksa sebelum menerapkan.</div>
+                <div class="o_zf_actions">
+                    <button type="button" class="btn btn-sm btn-primary o_zf_apply" t-on-click="this.apply" t-att-disabled="!this.canApply">Terapkan</button>
+                    <button type="button" class="btn btn-sm btn-secondary" t-on-click="this.cancel">Batal</button>
+                    <button t-if="this.state.aiEnabled and !this.state.plan.aiUsed and !this.state.plan.rows.length" type="button" class="btn btn-sm btn-link" t-on-click="this.onRetryAi">
+                        <i class="fa fa-magic me-1"/>Coba dengan AI (opsional)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

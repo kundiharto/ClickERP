@@ -30,6 +30,8 @@ Product Intelligence menambah grup **PI — …** (Penjualan, Purchasing, Verifi
 
 **Dossier PI** (`clickerp_pi_dossier`) memakai grup yang sama: Purchasing, Verifikator Teknis, dan Admin Produk menyunting spesifikasi, relasi, aplikasi, dan FAQ; hanya **Verifikator Teknis** yang memverifikasi spesifikasi; Penjualan membaca semuanya dan boleh menambah aplikasi/FAQ tetapi **tidak** menyunting spesifikasi atau relasi. **Product 360°** hanya untuk pemegang peran PI; tab Pemasok & Biaya (harga beli, kutipan) dan kolom margin hanya dikirim server kepada grup biaya, tidak sekadar disembunyikan di layar.
 
+**Isian Cepat** (`clickerp_smartfill`): semua pengguna internal memakai zona tempel/seret dan membuat **preset pribadi** (hanya terlihat pemiliknya). Grup **Isian Cepat — Pengelola Preset** (tidak otomatis; ada di `base.group_system`) membagikan preset ke semua pengguna. Preset hanya dapat mengisi field yang dideklarasikan model (`_zf_preset_fields`); tidak ada jalur menulis status, harga, atau persetujuan. AI tidak memanggil `smartfill_apply`.
+
 Mencabut peran mencabut seluruh paketnya (diuji). Pengguna yang butuh hak tambahan tetap dapat diberi grup modul secara langsung.
 
 ## Jaminan yang diuji (`clickerp_roles`)

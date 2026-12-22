@@ -32,8 +32,19 @@ class InquiryChannel(models.Model):
 class Inquiry(models.Model):
     _name = 'pi.inquiry'
     _description = 'Inquiry Produk'
-    _inherit = ['mail.thread', 'mail.activity.mixin']
+    _inherit = ['mail.thread', 'mail.activity.mixin', 'clickerp.smartfill.mixin']
     _order = 'id desc'
+
+    # Zero-Friction (docs/STANDAR_ZERO_FRICTION.md): penanda saja — tidak mengubah aturan bisnis
+    _zf_ui_tier = {
+        'origin': 'primary', 'partner_id': 'primary', 'customer_name': 'primary', 'requester_id': 'primary', 'purpose_kind': 'primary',
+        'purpose_text': 'primary', 'email_from': 'secondary', 'phone': 'secondary', 'channel_id': 'secondary', 'priority': 'secondary',
+        'deadline': 'secondary', 'budget': 'secondary', 'location': 'secondary', 'contact_id': 'advanced', 'channel_ref': 'advanced',
+        'department_id': 'advanced', 'owner_id': 'advanced', 'lead_id': 'advanced'}
+    _zf_derived = {'lead_id': 'dibuat otomatis dari pelanggan (create)', 'requester_id': 'pengguna saat ini', 'department_id': 'departemen pemohon',
+                   'partner_id': 'lead / pencocokan anti-duplikat', 'owner_id': 'pengguna saat ini'}
+    _zf_draft_required = {'asal Pelanggan': ['customer_name'], 'asal Internal': ['purpose_kind', 'purpose_text']}
+    _zf_preset_fields = ['purpose_kind', 'channel_id', 'priority', 'location', 'department_id']
 
     name = fields.Char('Nomor', readonly=True, copy=False, default='Baru')
     origin = fields.Selection(ORIGINS, 'Asal', required=True, default='customer', tracking=True,
@@ -128,7 +139,19 @@ class Inquiry(models.Model):
                 if not vals.get('department_id'):
                     user = self.env['res.users'].browse(vals['requester_id'])
                     vals['department_id'] = user.sudo().employee_id.department_id.id or False
-        return super().create(vals_list)
+        records = super().create(vals_list)
+        if not self.env.su:   # "pemakaian terakhir" untuk Terapkan Preset; gagal diam-diam tidak boleh mengganggu pembuatan
+            for vals in vals_list[:1]:
+                try:
+                    with self.env.cr.savepoint():
+                        self.env['clickerp.smartfill.preset'].remember(self._name, vals)
+                except Exception:  # noqa: BLE001
+                    pass
+        return records
+
+    def _zf_preset_scope(self):
+        self.ensure_one()
+        return {'partner_id': self.partner_id.id, 'category': self.origin}
 
     def _ensure_lead(self, vals):
         """Cek duplikat pelanggan, lalu buat lead (asumsi kerja: setiap permintaan pelanggan punya lead)."""

@@ -9,7 +9,7 @@
     'category': 'Purchase/Product Intelligence',
     'author': 'ClickERP',
     'license': 'LGPL-3',
-    'depends': ['clickerp_pi_core', 'purchase', 'purchase_stock', 'clickerp_partner_dedupe', 'clickerp_documents'],
+    'depends': ['clickerp_pi_core', 'purchase', 'purchase_stock', 'clickerp_partner_dedupe', 'clickerp_documents', 'clickerp_smartfill'],
     'data': [
         'security/ir.access.csv',
         'data/sourcing_data.xml',

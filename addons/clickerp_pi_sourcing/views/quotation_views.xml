@@ -10,12 +10,15 @@
                     <button name="action_extract_ai" type="object" string="Ekstrak dengan AI" invisible="state != 'received' or not id" groups="clickerp_pi_core.group_pi_purchasing"/>
                     <button name="action_open_cost_analyses" type="object" string="Analisis Biaya" invisible="state not in ('verified', 'valid', 'expiring', 'expired')"/>
                     <button name="action_revise" type="object" string="Buat Revisi" invisible="state in ('received', 'withdrawn', 'superseded')" groups="clickerp_pi_core.group_pi_purchasing"/>
+                    <button name="action_duplicate_modify" type="object" string="Duplikat &amp; Ubah" invisible="not id" groups="clickerp_pi_core.group_pi_purchasing"/>
+                    <button name="action_zf_apply_preset" type="object" string="Terapkan Preset" invisible="state != 'received' or not id" groups="clickerp_pi_core.group_pi_purchasing"/>
+                    <button name="action_zf_save_preset" type="object" string="Simpan sebagai Preset" invisible="not id" groups="clickerp_pi_core.group_pi_purchasing"/>
                     <button name="action_withdraw" type="object" string="Tarik" invisible="state not in ('verified', 'valid', 'expiring', 'expired')" groups="clickerp_pi_core.group_pi_purchasing" confirm="Harga beli dari kutipan ini ditutup dan versi penawaran yang memakainya diminta revalidasi. Lanjutkan?"/>
                     <field name="effective_state" widget="statusbar" statusbar_visible="received,verified,valid,expiring"/>
                 </header>
                 <sheet>
                     <div class="alert alert-warning" role="alert" invisible="not warning_text"><field name="warning_text" readonly="1" nolabel="1"/></div>
-                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1><field name="zf_meta" invisible="1" force_save="1"/></div>
                     <group>
                         <group string="Pemasok">
                             <field name="partner_id" readonly="state != 'received'"/>
