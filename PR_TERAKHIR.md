@@ -1,6 +1,6 @@
 # PR_TERAKHIR — Dashboard utama dan design system (`clickerp_dashboard`, `clickerp_theme`)
 
-Di cabang `feat/dashboard` (worktree `dashboard`). Sudah di-commit, belum digabung, belum di-push. Rincian: `docs/dashboard.md`.
+Di cabang `feat/dashboard` (worktree `dashboard`). Sudah digabung ke `master` dan dipasang di database `clickerp`, belum di-push. Rincian: `docs/dashboard.md`.
 
 ## Yang selesai
 - Modul baru `clickerp_dashboard`: halaman Ringkasan dengan tujuh sudut pandang menurut hak akses, sidebar aplikasi permanen, pencarian global, rentang tanggal. Tanpa tabel baru; tiap angka membuka laporan sumbernya.

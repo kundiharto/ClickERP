@@ -1,3 +1,4 @@
+from . import test_dashboard
 from . import test_roles
 from . import test_integration
 from . import test_wave2
@@ -16,4 +17,3 @@ from . import test_zero_friction_standard
 from . import test_pi_creative_e2e
 from . import test_pi_content_e2e
 from . import test_pi_analytics_e2e
-from . import test_dashboard
