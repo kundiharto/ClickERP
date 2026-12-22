@@ -51,9 +51,12 @@ class Product360(models.AbstractModel):
                 [[cell(l.catalog_id.display_name, None, 'pi.catalog', l.catalog_id.id), cell(clabels[l.catalog_id.state], 'success' if l.catalog_id.state == 'released' else 'secondary'),
                   self.env._('Ya') if l.included else self.env._('Dikecualikan'), l.catalog_id.valid_until_label or '', l.exclusion_reason or ''] for l in lines],
                 self.env._('Produk ini belum masuk katalog atau brosur mana pun.')))
-        sections.append({'title': self.env._('Konten edukasi & artikel'), 'type': 'note', 'level': 'info',
-                         'text': self.env._('Konten edukasi, artikel, dan jadwal publikasi tersedia setelah modul Konten & Kehadiran Digital dibangun (Fase 6). Belum tersedia.')})
-        return sections
+        return sections + self._content_sections(template)
+
+    def _content_sections(self, template):
+        """Titik sambung: modul Konten & Kehadiran Digital (Fase 6) menampilkan konten produk di sini."""
+        return [{'title': self.env._('Konten edukasi & artikel'), 'type': 'note', 'level': 'info',
+                 'text': self.env._('Konten edukasi, artikel, dan jadwal publikasi tersedia setelah modul Konten & Kehadiran Digital dipasang.')}]
 
     def _tab_commercial(self, template):
         sections = super()._tab_commercial(template)

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pi_content_url_wizard" model="ir.ui.view">
+        <field name="name">pi.content.url.wizard.form</field>
+        <field name="model">pi.content.url.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <p class="text-muted">Tempel daftar URL halaman produk yang sudah tayang, satu per baris. Klik "Baca", periksa hasilnya, lalu klik "Simpan yang Dicentang". URL yang sudah tercatat tidak ditimpa dan tidak ada website yang dihubungi.</p>
+                <group>
+                    <field name="product_id"/>
+                    <field name="text" placeholder="TST-425 https://www.contoh.co.id/produk/testo-425"/>
+                </group>
+                <field name="analyzed" invisible="1"/>
+                <field name="line_ids" invisible="not analyzed">
+                    <list editable="bottom" create="false" decoration-warning="note or confidence == 'low'">
+                        <field name="include"/>
+                        <field name="raw"/>
+                        <field name="product_id"/>
+                        <field name="website_id"/>
+                        <field name="url"/>
+                        <field name="confidence"/>
+                        <field name="note"/>
+                    </list>
+                </field>
+                <footer>
+                    <button name="action_analyze" type="object" string="Baca" class="btn-primary"/>
+                    <button name="action_apply" type="object" string="Simpan yang Dicentang" class="btn-primary" invisible="not analyzed"/>
+                    <button string="Tutup" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_pi_content_idea_wizard" model="ir.ui.view">
+        <field name="name">pi.content.idea.wizard.form</field>
+        <field name="model">pi.content.idea.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <p class="text-muted">Pilih produk, klik "Cari Ide", centang ide yang ingin dikerjakan, lalu klik "Buat Konten". Ide berasal dari aplikasi, FAQ, relasi produk, dan artikel pengetahuan.</p>
+                <group>
+                    <field name="product_ids" widget="many2many_tags"/>
+                </group>
+                <field name="loaded" invisible="1"/>
+                <field name="line_ids" invisible="not loaded">
+                    <list editable="bottom" create="false">
+                        <field name="include"/>
+                        <field name="title"/>
+                        <field name="type"/>
+                        <field name="source"/>
+                        <field name="product_id"/>
+                        <field name="article_id" column_invisible="1"/>
+                    </list>
+                </field>
+                <footer>
+                    <button name="action_load" type="object" string="Cari Ide" class="btn-primary"/>
+                    <button name="action_create" type="object" string="Buat Konten" class="btn-primary" invisible="not loaded"/>
+                    <button string="Tutup" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_pi_content_url_wizard" model="ir.actions.act_window">
+        <field name="name">Tempel Daftar URL</field>
+        <field name="res_model">pi.content.url.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+    <record id="action_pi_content_idea_wizard" model="ir.actions.act_window">
+        <field name="name">Ide Konten</field>
+        <field name="res_model">pi.content.idea.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

@@ -1,3 +1,22 @@
+# PR_TERAKHIR — Product Intelligence Fase 6: Konten & Kehadiran Digital (`clickerp_pi_content`)
+
+Di cabang `feat/pi-content` (worktree `pi-content`). **Belum di-commit.**
+
+## Yang selesai
+- Modul baru: konten berversi + persetujuan (penulis ≠ penyetuju), ide dari pengetahuan produk, kalender dan antrean publikasi, registri website, URL per produk, publikasi, pemeriksa tautan aman-SSRF terjadwal, penandaan "Perlu Diperbarui", Product 360° tab Digital, Peta Kehadiran, panduan, Insight, hak akses.
+- Modul lain: titik sambung konten di `clickerp_pi_creative/models/product360.py`; `clickerp_roles` (dependensi, grup pada dua paket peran, tes ujung ke ujung, penegakan zero-friction untuk empat model baru).
+
+## Belum
+- Uji peramban (daftar di `docs/product-intelligence-content.md` §7), termasuk sambungan HTTPS sungguhan dari pemeriksa tautan.
+- Konektor CMS, Search Console, bantuan AI menulis.
+
+## Hasil tes
+`0 failed, 0 error(s) of 1119 tests` (regresi penuh seluruh modul ClickERP, database kosong `clickerp_c6_full3`, bahasa Indonesia).
+
+Baris `ERROR: duplicate key ... / violates check constraint` di log berasal dari tes kendala yang memang disengaja. Pada regresi sebelumnya (`clickerp_c6_full2`), `clickerp_planning` `test_backend_bundle_contains_grid` sekali gagal karena kehabisan waktu memuat bundel aset; pada ulangan lulus.
+
+---
+
 # PR_TERAKHIR — Audit ZF-014, ZF-018, ZF-019 (data tidak diketik ulang)
 
 Sudah di-commit di cabang `claude/unruffled-noyce-c74832`. Sudah digabung ke `master`, belum di-push.

@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pi_website_list" model="ir.ui.view">
+        <field name="name">pi.website.list</field>
+        <field name="model">pi.website</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="health == 'problem'">
+                <field name="name"/>
+                <field name="base_url"/>
+                <field name="cms_type"/>
+                <field name="owner_id" widget="many2one_avatar_user"/>
+                <field name="health" widget="badge" decoration-danger="health == 'problem'" decoration-success="health == 'ok'"/>
+                <field name="broken_count"/>
+                <field name="check_links" optional="show"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_pi_website_form" model="ir.ui.view">
+        <field name="name">pi.website.form</field>
+        <field name="model">pi.website</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_check_links" type="object" string="Periksa Tautan Sekarang" invisible="not id" groups="clickerp_pi_core.group_pi_content"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Diarsipkan" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <div class="oe_title"><label for="name"/><h1><field name="name" placeholder="mis. Situs Utama"/></h1></div>
+                    <group>
+                        <group string="Website">
+                            <field name="base_url" placeholder="https://www.contoh.co.id"/>
+                            <field name="host"/>
+                            <field name="cms_type"/>
+                            <field name="language"/>
+                        </group>
+                        <group string="Pengelolaan">
+                            <field name="owner_id"/>
+                            <field name="check_links"/>
+                            <field name="health" widget="badge" decoration-danger="health == 'problem'" decoration-success="health == 'ok'"/>
+                            <field name="broken_count"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <field name="note" placeholder="Kebijakan publikasi: apa yang boleh tampil di website ini."/>
+                    <notebook>
+                        <page string="Halaman Produk" name="mappings">
+                            <field name="mapping_ids" readonly="1">
+                                <list>
+                                    <field name="product_tmpl_id"/>
+                                    <field name="url" widget="url"/>
+                                    <field name="intent"/>
+                                    <field name="link_state" widget="badge"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Publikasi" name="publications">
+                            <field name="publication_ids" readonly="1">
+                                <list>
+                                    <field name="content_id"/>
+                                    <field name="url" widget="url"/>
+                                    <field name="state" widget="badge"/>
+                                    <field name="published_at"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_pi_website" model="ir.actions.act_window">
+        <field name="name">Website</field>
+        <field name="res_model">pi.website</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada website terdaftar</p>
+            <p>Daftarkan website perusahaan lebih dulu: klik "Baru", isi nama dan alamat dasar (mis. https://www.contoh.co.id). Hanya Manajer Konten yang dapat mendaftarkan, dan hanya domain terdaftar yang boleh dicatat URL-nya.</p>
+        </field>
+    </record>
+
+    <record id="view_pi_product_website_list" model="ir.ui.view">
+        <field name="name">pi.product.website.list</field>
+        <field name="model">pi.product.website</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="link_state == 'broken'" editable="bottom">
+                <field name="product_tmpl_id"/>
+                <field name="website_id"/>
+                <field name="url" widget="url"/>
+                <field name="intent"/>
+                <field name="link_state" widget="badge" decoration-danger="link_state == 'broken'" decoration-success="link_state == 'ok'"/>
+                <field name="last_checked_at" optional="show"/>
+                <field name="http_status" optional="hide"/>
+                <button name="action_recheck" type="object" string="Periksa" class="btn-link" invisible="not url" groups="clickerp_pi_core.group_pi_content"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_pi_product_website_form" model="ir.ui.view">
+        <field name="name">pi.product.website.form</field>
+        <field name="model">pi.product.website</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_recheck" type="object" string="Periksa Sekarang" class="oe_highlight" invisible="not url" groups="clickerp_pi_core.group_pi_content"/>
+                </header>
+                <sheet>
+                    <field name="broken" invisible="1"/>
+                    <group>
+                        <group string="Halaman">
+                            <field name="product_tmpl_id"/>
+                            <field name="website_id"/>
+                            <field name="url" widget="url"/>
+                            <field name="intent"/>
+                        </group>
+                        <group string="Pemeriksaan tautan">
+                            <field name="link_state" widget="badge" decoration-danger="link_state == 'broken'" decoration-success="link_state == 'ok'"/>
+                            <field name="http_status"/>
+                            <field name="last_checked_at"/>
+                            <field name="last_error"/>
+                        </group>
+                        <group>
+                            <field name="slug"/>
+                            <field name="note"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_pi_product_website_search" model="ir.ui.view">
+        <field name="name">pi.product.website.search</field>
+        <field name="model">pi.product.website</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="product_tmpl_id"/>
+                <field name="website_id"/>
+                <field name="url"/>
+                <filter name="broken" string="Tautan rusak" domain="[('link_state', '=', 'broken')]"/>
+                <filter name="no_url" string="Belum ada URL" domain="[('url', '=', False), ('intent', '=', 'publish')]"/>
+                <group>
+                    <filter name="group_website" string="Website" context="{'group_by': 'website_id'}"/>
+                    <filter name="group_product" string="Produk" context="{'group_by': 'product_tmpl_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_pi_product_website" model="ir.actions.act_window">
+        <field name="name">Halaman Produk per Website</field>
+        <field name="res_model">pi.product.website</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada halaman produk tercatat</p>
+            <p>Catat di website mana tiap produk harus tampil dan URL halamannya. Klik "Baru", atau pakai menu "Tempel Daftar URL" untuk mencatat banyak sekaligus.</p>
+        </field>
+    </record>
+
+    <record id="view_pi_link_check_list" model="ir.ui.view">
+        <field name="name">pi.link.check.list</field>
+        <field name="model">pi.link.check</field>
+        <field name="arch" type="xml">
+            <list create="false" edit="false" decoration-danger="result == 'hard'" decoration-warning="result == 'soft'">
+                <field name="create_date"/>
+                <field name="website_id"/>
+                <field name="url" widget="url"/>
+                <field name="result" widget="badge"/>
+                <field name="http_status"/>
+                <field name="error"/>
+                <field name="duration_ms" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_pi_link_check_form" model="ir.ui.view">
+        <field name="name">pi.link.check.form</field>
+        <field name="model">pi.link.check</field>
+        <field name="arch" type="xml">
+            <form create="false" edit="false">
+                <sheet>
+                    <group>
+                        <field name="create_date"/>
+                        <field name="website_id"/>
+                        <field name="url" widget="url"/>
+                        <field name="result"/>
+                        <field name="http_status"/>
+                        <field name="error"/>
+                        <field name="duration_ms"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_pi_link_check" model="ir.actions.act_window">
+        <field name="name">Pemeriksa Tautan</field>
+        <field name="res_model">pi.link.check</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada pemeriksaan tautan</p>
+            <p>Tautan yang sudah dicatat diperiksa otomatis tiap hari. Untuk memeriksa sekarang, buka Website lalu klik "Periksa Tautan Sekarang".</p>
+        </field>
+    </record>
+</odoo>

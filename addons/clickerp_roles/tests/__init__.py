@@ -14,3 +14,4 @@ from . import test_pi_sourcing_e2e
 from . import test_pi_dossier_e2e
 from . import test_zero_friction_standard
 from . import test_pi_creative_e2e
+from . import test_pi_content_e2e

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_pi_content" name="Konten" parent="clickerp_pi_core.menu_pi_root" sequence="50" groups="clickerp_pi_core.group_pi_user"/>
+    <menuitem id="menu_pi_content_calendar" parent="menu_pi_content" action="action_pi_content_calendar" sequence="10"/>
+    <menuitem id="menu_pi_content_all" parent="menu_pi_content" action="action_pi_content" sequence="20"/>
+    <menuitem id="menu_pi_content_idea" parent="menu_pi_content" action="action_pi_content_idea_wizard" sequence="30" groups="clickerp_pi_core.group_pi_content"/>
+    <menuitem id="menu_pi_content_queue" parent="menu_pi_content" action="action_pi_publication_queue" sequence="40"/>
+
+    <record id="action_pi_presence_map" model="ir.actions.client">
+        <field name="name">Peta Kehadiran</field>
+        <field name="tag">clickerp_pi_presence_map</field>
+    </record>
+    <menuitem id="menu_pi_presence" name="Kehadiran Digital" parent="clickerp_pi_core.menu_pi_root" sequence="55" groups="clickerp_pi_core.group_pi_user"/>
+    <menuitem id="menu_pi_presence_map" parent="menu_pi_presence" action="action_pi_presence_map" sequence="10"/>
+    <menuitem id="menu_pi_website" parent="menu_pi_presence" action="action_pi_website" sequence="20"/>
+    <menuitem id="menu_pi_product_website" parent="menu_pi_presence" action="action_pi_product_website" sequence="30"/>
+    <menuitem id="menu_pi_content_url" parent="menu_pi_presence" action="action_pi_content_url_wizard" sequence="35" groups="clickerp_pi_core.group_pi_content"/>
+    <menuitem id="menu_pi_publication" parent="menu_pi_presence" action="action_pi_publication" sequence="40"/>
+    <menuitem id="menu_pi_link_check" parent="menu_pi_presence" action="action_pi_link_check" sequence="50"/>
+</odoo>
