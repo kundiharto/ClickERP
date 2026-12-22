@@ -41,6 +41,7 @@ class QuoteBuilder(models.AbstractModel):
             raise UserError(self.env._('Pilih pelanggan lebih dulu (pada lead atau inquiry).'))
         if not items:
             raise UserError(self.env._('Tidak ada produk untuk ditawarkan.'))
+        self._check_items(items)
         Service = self.env['pi.commercial.service'].with_company(company)
         now = self.env.cr.now()
         pricelist = partner.with_company(company).property_product_pricelist
@@ -74,8 +75,9 @@ class QuoteBuilder(models.AbstractModel):
             clauses += result['clauses']
             if uom != product.uom_id:
                 price = product.uom_id._compute_price(price, uom)
-            order_lines.append((item, {'product_id': product.product_variant_id.id, 'product_uom_qty': line_qty,
-                                       'product_uom_id': uom.id, 'price_unit': price}))
+            values = {'product_id': product.product_variant_id.id, 'product_uom_qty': line_qty, 'product_uom_id': uom.id, 'price_unit': price}
+            values.update(self._item_values(item, uom, order_currency, company))
+            order_lines.append((item, values))
         if rejected:
             raise UserError(self.env._('Penawaran tidak dibuat karena ada produk yang tidak layak:\n%s', '\n'.join(rejected)))
         values = {'partner_id': partner.id, 'company_id': company.id, 'opportunity_id': lead.id if lead else False,
@@ -89,6 +91,7 @@ class QuoteBuilder(models.AbstractModel):
                 inquiries |= item['inquiry_line'].inquiry_id
         if inquiries:
             values['origin'] = ', '.join(inquiries.mapped('name'))
+        values.update(self._order_values(inquiries))
         order = self.env['sale.order'].with_company(company).create(values)
         self._carry_inquiry_info(order, inquiries, [i['inquiry_line'] for i, _v in order_lines if i.get('inquiry_line')], uom_notes)
         if clauses:
@@ -98,6 +101,20 @@ class QuoteBuilder(models.AbstractModel):
                 item['inquiry_line'].sudo().sale_line_id = line.id
         return order
 
+    # ------------------------------------------------------------------ titik sambung (modul harga)
+    @api.model
+    def _check_items(self, items):
+        """Pemeriksaan sebelum penawaran dibuat; tolak dengan UserError yang menyebut baris bermasalah."""
+
+    @api.model
+    def _item_values(self, item, uom, currency, company):
+        """Nilai tambahan/pengganti baris penawaran, mis. harga pilihan pada baris inquiry."""
+        return {}
+
+    @api.model
+    def _order_values(self, inquiries):
+        """Nilai tambahan kepala penawaran."""
+        return {}
 
     @api.model
     def _carry_inquiry_info(self, order, inquiries, lines, warnings):
@@ -131,14 +148,8 @@ class SaleOrder(models.Model):
             lines = InquiryLine.search([('sale_line_id', 'in', order.order_line.ids)])
             if not lines:
                 continue
-            Service = self.env['pi.commercial.service'].sudo().with_company(order.company_id)
             for line in lines:
-                sale_line = line.sale_line_id
-                product = sale_line.product_id.product_tmpl_id
-                result = Service._evaluate(product, context_label='confirm', qty=sale_line.product_uom_qty,
-                                           price=sale_line.price_unit * (1 - sale_line.discount / 100),
-                                           currency=sale_line.currency_id)[product.id]
-                if result['status'] in ALLOWED:
+                if line.sale_line_id._pi_evaluate('confirm')['status'] in ALLOWED:
                     line.quoted = True
             for inquiry in lines.inquiry_id:
                 if inquiry.state not in ('lost', 'cancelled', 'won') and lines.filtered(

@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_override_form" model="ir.ui.view">
+        <field name="name">pi.price.override.form</field>
+        <field name="model">pi.price.override</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0">
+                <header>
+                    <field name="can_decide" invisible="1"/>
+                    <button name="action_approve" type="object" string="Setujui" class="oe_highlight" invisible="not can_decide"/>
+                    <button name="action_reject" type="object" string="Tolak" invisible="not can_decide"/>
+                    <button name="action_open_line" type="object" string="Buka Inquiry" invisible="not inquiry_id"
+                            groups="clickerp_pi_core.group_pi_sales,clickerp_pi_core.group_pi_purchasing,clickerp_pi_core.group_pi_product_admin"/>
+                    <field name="state" widget="statusbar" statusbar_visible="pending,approved"/>
+                </header>
+                <sheet>
+                    <field name="currency_id" invisible="1"/>
+                    <div class="oe_title"><h1><field name="display_name"/></h1></div>
+                    <group>
+                        <group string="Permintaan">
+                            <field name="inquiry_id"/><field name="partner_id"/><field name="product_tmpl_id"/><field name="qty"/><field name="uom_id"/>
+                            <field name="submitter_id"/><field name="reason_code"/><field name="competitor_ref" invisible="not competitor_ref"/>
+                        </group>
+                        <group string="Dampak">
+                            <field name="requested_price"/><field name="floor_price"/><field name="gap_amount"/><field name="gap_pct"/>
+                            <field name="cost_known" invisible="1" groups="clickerp_pi_core.group_pi_cost"/>
+                            <field name="projected_margin_pct" groups="clickerp_pi_core.group_pi_cost" invisible="not cost_known"/>
+                            <field name="projected_net_profit" groups="clickerp_pi_core.group_pi_cost" invisible="not cost_known" decoration-danger="projected_net_profit &lt; 0"/>
+                            <field name="approver_role_required"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-warning" role="alert" groups="clickerp_pi_core.group_pi_cost" invisible="cost_known">
+                        Biaya produk ini belum diketahui, jadi dampak laba tidak dapat dihitung.
+                    </div>
+                    <group>
+                        <field name="reason_note" invisible="not reason_note"/>
+                        <field name="decision_note" readonly="not can_decide" placeholder="Wajib diisi bila menolak"/>
+                        <field name="decided_by" invisible="not decided_by"/>
+                        <field name="decided_at" invisible="not decided_at"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_override_list" model="ir.ui.view">
+        <field name="name">pi.price.override.list</field>
+        <field name="model">pi.price.override</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0">
+                <field name="currency_id" column_invisible="1"/>
+                <field name="create_date" string="Diajukan"/><field name="inquiry_id"/><field name="partner_id"/><field name="product_tmpl_id"/>
+                <field name="requested_price" width="135px"/><field name="floor_price" width="135px"/><field name="gap_pct"/><field name="submitter_id" widget="many2one_avatar_user"/>
+                <field name="state" widget="badge" decoration-success="state == 'approved'" decoration-warning="state == 'pending'" decoration-danger="state == 'rejected'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_override_search" model="ir.ui.view">
+        <field name="name">pi.price.override.search</field>
+        <field name="model">pi.price.override</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="product_tmpl_id"/><field name="inquiry_id"/><field name="partner_id"/>
+                <filter name="pending" string="Menunggu Keputusan" domain="[('state', '=', 'pending')]"/>
+                <filter name="to_review" string="Perlu Saya Tinjau" domain="[('state', '=', 'pending'), ('approval_request_id.approver_ids', 'any', [('user_id', '=', uid), ('status', '=', 'pending')])]"/>
+                <filter name="mine" string="Pengajuan Saya" domain="[('submitter_id', '=', uid)]"/>
+                <group><filter name="by_state" string="Status" context="{'group_by': 'state'}"/></group>
+            </search>
+        </field>
+    </record>
+    <record id="action_override" model="ir.actions.act_window">
+        <field name="name">Override Harga</field>
+        <field name="res_model">pi.price.override</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Antrean penyetuju tetap di halaman Persetujuan yang sudah ada -->
+    <record id="view_request_form_pricing" model="ir.ui.view">
+        <field name="name">clickerp.approval.request.form.pricing</field>
+        <field name="model">clickerp.approval.request</field>
+        <field name="inherit_id" ref="clickerp_approvals.view_request_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/notebook" position="before">
+                <field name="price_override_id" invisible="1"/>
+                <group string="Override Harga" name="price_override" invisible="not price_override_id">
+                    <group>
+                        <field name="price_currency_id" invisible="1"/>
+                        <field name="price_partner_id"/><field name="price_reason_code"/><field name="price_reason_note" invisible="not price_reason_note"/>
+                        <field name="price_competitor_ref" invisible="not price_competitor_ref"/>
+                        <field name="price_decision_note" readonly="not can_approve" placeholder="Wajib diisi bila menolak"/>
+                    </group>
+                    <group>
+                        <field name="price_requested"/><field name="price_floor"/><field name="price_gap_pct"/>
+                        <field name="price_cost_known" invisible="1" groups="clickerp_pi_core.group_pi_cost"/>
+                        <field name="price_margin_pct" groups="clickerp_pi_core.group_pi_cost" invisible="not price_cost_known"/>
+                        <field name="price_net_profit" groups="clickerp_pi_core.group_pi_cost" invisible="not price_cost_known" decoration-danger="price_net_profit &lt; 0"/>
+                        <field name="price_tier"/>
+                    </group>
+                </group>
+            </xpath>
+            <xpath expr="//button[@name='action_force_approve']" position="attributes">
+                <attribute name="invisible">state != 'pending' or not is_officer or price_override_id</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_request_search_pricing" model="ir.ui.view">
+        <field name="name">clickerp.approval.request.search.pricing</field>
+        <field name="model">clickerp.approval.request</field>
+        <field name="inherit_id" ref="clickerp_approvals.view_request_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='to_review']" position="after">
+                <filter name="price_override" string="Override Harga" domain="[('res_model', '=', 'pi.price.override')]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

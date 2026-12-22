@@ -100,6 +100,14 @@ class SaleOrderLine(models.Model):
             return 'portal'
         return 'quotation'
 
+    def _pi_evaluate(self, context_label):
+        """Kelayakan satu baris pada harga bersihnya. Titik sambung modul harga (pengecualian yang disetujui)."""
+        self.ensure_one()
+        price = self.price_unit * (1 - (self.discount or 0.0) / 100)
+        return self.env['pi.commercial.service'].sudo().with_company(self.company_id)._evaluate(
+            self.product_id, context_label=context_label, price=price, qty=self.product_uom_qty or 1.0,
+            currency=self.currency_id)[self.product_id.id]
+
     def _pi_guard(self):
         """Periksa setiap baris produk. Mode observe tidak pernah mengganggu transaksi."""
         Service = self.env['pi.commercial.service'].sudo()
@@ -112,9 +120,7 @@ class SaleOrderLine(models.Model):
                 with self.env.cr.savepoint():
                     template = line.product_id.product_tmpl_id
                     price = line.price_unit * (1 - (line.discount or 0.0) / 100)
-                    result = Service.with_company(line.company_id)._evaluate(
-                        line.product_id, context_label=self._pi_context(), price=price, qty=line.product_uom_qty or 1.0,
-                        currency=line.currency_id)[line.product_id.id]
+                    result = line._pi_evaluate(self._pi_context())
                     if result['status'] != 'eligible':
                         Service._record_log(template, result, self._pi_context(), mode, line, price=price)
                     if mode != 'observe':

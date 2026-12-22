@@ -49,3 +49,13 @@ Lookup bertingkat (exact→alias→prefix→contains→pg_trgm), reverse lookup,
 `GooglePlacesProvider` (Places API New, diverifikasi dokumentasi resmi), `OsmPhotonProvider`, `SessionTokenStore`, `partner.place.service` (rate limit, degradasi anggun, draf saja), pengaturan BYOK.
 ### Fase 5 — Tes & dokumen ✅
 `/clickerp_partner_dedupe`: 31 tes lulus (normalizer, adapter dengan HTTP mock, integrasi). Dokumen: `docs/partner-dedupe-and-places.md`.
+
+## 2026-12-22 — Smart Pricing Engine (`clickerp_pi_pricing`), branch `feat/pricing-engine`
+
+- **Fase 0 — Pemetaan ✅** Tidak ada sumber kebenaran kedua: harga disetujui tetap di `pi.offer.version`, biaya di `pi.cost.analysis`, persetujuan di `clickerp_approvals`. Tabel di `docs/product-intelligence-pricing.md` §1. (`MASTER_ROADMAP.md` tidak ada di repo.)
+- **Fase 1 — Model dan layanan ✅** Profil, aturan, lembar biaya, log yang tidak dapat diubah, `lib/calculator.py` (`Decimal`, tanpa AI).
+- **Fase 2 — Izin, override, gerbang ✅** Dua tingkat persetujuan, persetujuan gugur bila masukannya berubah, penawaran ditahan bila ada harga di bawah batas.
+- **Fase 3 — Layar ✅** Kolom harga dan panel tiga jangkar di Inquiry, dialog override, antrean di halaman Persetujuan. Diperiksa di peramban (rincian di `PR_TERAKHIR.md`).
+- **Fase 4 — Tes ✅** Lihat `PR_TERAKHIR.md`.
+- **Fase 5 — Dokumen ✅**
+- **Pelajaran:** field yang `readonly` di daftar one2many membuat klien membuang nilai yang diketik di form barisnya, tanpa pesan. Tes server tidak menangkapnya; kini dijaga tes arsitektur tampilan.

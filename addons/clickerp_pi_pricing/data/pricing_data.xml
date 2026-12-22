@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="category_price_override" model="clickerp.approval.category">
+            <field name="name">PI — Override Harga</field>
+            <field name="has_amount">optional</field>
+            <field name="has_reference">optional</field>
+            <field name="approval_minimum">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+    </data>
+    <function model="pi.pricing.profile" name="_seed_default"/>
+</odoo>

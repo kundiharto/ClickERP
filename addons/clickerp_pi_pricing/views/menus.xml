@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_override" parent="clickerp_pi_core.menu_pi_commercial" action="action_override" sequence="35" groups="clickerp_pi_core.group_pi_sales,clickerp_pi_core.group_pi_cost"/>
+    <menuitem id="menu_pricing_profile" parent="clickerp_pi_core.menu_pi_commercial" action="action_pricing_profile" sequence="60" groups="clickerp_pi_core.group_pi_cost"/>
+    <menuitem id="menu_pricing_rule" parent="clickerp_pi_core.menu_pi_commercial" action="action_pricing_rule" sequence="61" groups="clickerp_pi_core.group_pi_cost"/>
+    <menuitem id="menu_cost_sheet" parent="clickerp_pi_core.menu_pi_commercial" action="action_cost_sheet" sequence="62" groups="clickerp_pi_core.group_pi_cost"/>
+    <menuitem id="menu_recommendation" parent="clickerp_pi_core.menu_pi_commercial" action="action_recommendation" sequence="63" groups="clickerp_pi_core.group_pi_cost"/>
+</odoo>

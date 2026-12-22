@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="clickerp_pi_pricing.PricePanelDialog">
+        <Dialog title="this.title" size="'lg'">
+            <PricePanel record="this.props.record" readonly="this.props.readonly" onChanged="this.props.onChanged"/>
+            <t t-set-slot="footer">
+                <button type="button" class="btn btn-secondary" t-on-click="() => this.props.close()">Tutup</button>
+            </t>
+        </Dialog>
+    </t>
+
+    <t t-name="clickerp_pi_pricing.PricePanel">
+        <div class="o_price_panel" t-att-aria-busy="this.state.loading or this.state.busy">
+            <div t-if="this.state.error" class="alert alert-danger d-flex align-items-center gap-2 py-2" role="alert">
+                <span class="flex-grow-1">Harga gagal dimuat. <t t-out="this.state.error"/></span>
+                <button type="button" class="btn btn-sm btn-secondary" t-on-click="() => this.load()">Coba Lagi</button>
+            </div>
+            <div t-if="!this.data and this.state.loading" class="text-muted py-3" role="status">
+                <i class="oi oi-spin me-1" data-icon="progress_activity"/>Menghitung harga…
+            </div>
+            <div t-elif="!this.data and !this.state.error" class="text-muted py-3">Pilih produk dulu; harganya dihitung otomatis.</div>
+            <t t-if="this.data">
+                <!-- Ringkasan -->
+                <div class="d-flex align-items-center flex-wrap gap-2 mb-2">
+                    <span class="fs-3 fw-bold" t-out="this.data.selected.display or 'Belum ada harga'"/>
+                    <span t-if="this.data.selected.display" class="text-muted">/ <t t-out="this.data.uom"/> · DPP</span>
+                    <span t-if="this.sourceLabel" class="badge text-bg-light border" t-out="this.sourceLabel"/>
+                    <span t-if="this.status" class="badge" t-att-class="this.status.cls"><i class="oi me-1" t-att-data-icon="this.status.icon"/><t t-out="this.status.label"/></span>
+                    <i t-if="this.state.loading" class="oi oi-spin text-muted" data-icon="progress_activity" title="Menghitung…"/>
+                    <button type="button" class="btn btn-sm btn-link ms-auto" t-att-disabled="this.state.busy" t-on-click="() => this.onRefresh()">Hitung Ulang</button>
+                </div>
+                <div t-if="this.pendingSave" class="small text-muted mb-2">Harga baris menjadi angka ini saat disimpan.</div>
+                <div t-if="this.data.message" class="alert alert-warning py-2" role="alert" t-out="this.data.message"/>
+
+                <!-- Di bawah batas -->
+                <div t-if="this.data.gap" class="alert py-2" t-att-class="this.data.status === 'approved_override' ? 'alert-info' : 'alert-danger'" role="alert">
+                    Harga ini <b t-out="this.data.gap.amount_display"/> (<t t-out="this.data.gap.pct"/>%) di bawah batas <b t-out="this.data.floor_display"/>.
+                    <t t-if="this.data.override and this.data.override.state !== 'cancelled'">
+                        <div class="mt-1">
+                            Pengajuan <t t-out="this.data.override.price_display"/>: <b t-out="this.data.override.state_label"/>
+                            <t t-if="this.data.override.decided_by"> oleh <t t-out="this.data.override.decided_by"/></t>
+                            <t t-if="this.data.override.approvers.length"> · <t t-out="this.data.override.approvers.join(', ')"/></t>
+                        </div>
+                        <div t-if="this.data.override.decision_note">Catatan: <t t-out="this.data.override.decision_note"/></div>
+                    </t>
+                    <div t-if="this.needsOverride" class="mt-2">
+                        <button type="button" class="btn btn-sm btn-danger" t-att-disabled="!this.isSaved or this.state.busy" t-on-click="() => this.onOverride()">Ajukan Override Approval</button>
+                        <span t-if="!this.isSaved" class="ms-2 small">Simpan inquiry dulu, lalu ajukan.</span>
+                    </div>
+                </div>
+
+                <!-- Tiga jangkar -->
+                <t t-if="this.data.anchors.length">
+                    <div class="o_price_band my-3" t-att-style="this.bandStyle" role="img" t-att-aria-label="'Posisi harga ' + this.data.selected.display">
+                        <span t-if="this.data.band.current !== null" class="o_price_marker" t-attf-style="left: {{this.data.band.current}}%" t-att-title="this.data.selected.display"/>
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div t-foreach="this.data.anchors" t-as="anchor" t-key="anchor.kind" class="col-12 col-md-4">
+                            <div class="o_price_card h-100 border rounded p-2 d-flex flex-column" t-attf-class="o_price_{{anchor.kind}}" t-att-class="{ o_price_active: this.isActive(anchor) }">
+                                <div class="text-muted" t-out="anchor.label"/>
+                                <div class="fs-4 fw-bold" t-out="anchor.display"/>
+                                <div t-if="anchor.tax_display" class="small text-muted">+ pajak <t t-out="anchor.tax_display"/> = <t t-out="anchor.total_display"/></div>
+                                <div t-if="anchor.net_profit_display" class="small mt-1">Margin <b><t t-out="anchor.margin_pct"/>%</b> · Laba bersih <b t-out="anchor.net_profit_display"/></div>
+                                <div t-if="this.canEdit" class="mt-auto pt-2">
+                                    <span t-if="this.isActive(anchor)" class="text-success"><i class="oi me-1" data-icon="check"/>Dipakai</span>
+                                    <button t-else="" type="button" class="btn btn-sm" t-att-class="anchor.kind === 'recommended' ? 'btn-primary' : 'btn-secondary'"
+                                            t-att-disabled="this.state.busy or this.state.loading" t-on-click="() => this.onApply(anchor.kind, anchor.price)">Terapkan</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div t-if="this.data.floor_from_approved" class="small text-muted mb-2">Batas mengikuti harga jual yang sudah disetujui (<t t-out="this.data.approved_display"/>).</div>
+                </t>
+
+                <!-- Tindakan biaya -->
+                <div class="d-flex flex-wrap gap-2 mb-2" t-if="this.canApplyApproved or this.data.status === 'pending_sourcing' or (this.data.anchors.length and this.canReconfirm)">
+                    <button t-if="this.canApplyApproved" type="button" class="btn btn-sm btn-primary" t-att-disabled="this.state.busy or !this.isSaved" t-on-click="() => this.onApply('approved', this.data.approved_price)">
+                        Terapkan Harga Disetujui (<t t-out="this.data.approved_display"/>)
+                    </button>
+                    <button t-if="this.data.status === 'pending_sourcing'" type="button" class="btn btn-sm btn-secondary" t-att-disabled="this.state.busy or !this.isSaved" t-on-click="() => this.onReconfirm()">Minta Sourcing</button>
+                    <button t-elif="this.data.anchors.length and this.canReconfirm" type="button" class="btn btn-sm btn-secondary" t-att-disabled="this.state.busy or !this.isSaved" t-on-click="() => this.onReconfirm()">Minta Re-confirm Purchasing</button>
+                    <span t-if="!this.isSaved" class="small text-muted align-self-center">Simpan inquiry dulu untuk memakai tombol ini.</span>
+                </div>
+
+                <!-- Rincian faktor -->
+                <details t-if="this.data.anchors.length" class="o_price_factors" open="open">
+                    <summary>Dari mana harga ini?</summary>
+                    <table class="table table-sm mb-0 mt-1">
+                        <tbody>
+                            <tr>
+                                <td>Biaya</td>
+                                <td>
+                                    <t t-out="this.data.cost.source"/><t t-if="this.data.cost.ref"> · <t t-out="this.data.cost.ref"/></t>
+                                    <span class="badge ms-1" t-att-class="this.confidence.cls" t-out="this.confidence.label"/>
+                                    <div t-foreach="this.data.confidence_reasons" t-as="reason" t-key="reason_index" class="small text-muted" t-out="reason"/>
+                                </td>
+                            </tr>
+                            <tr><td>Termin &amp; stok</td><td>Termin <t t-out="this.data.top_days"/> hari · <t t-out="this.stockLabel"/></td></tr>
+                            <tr t-foreach="this.data.factors" t-as="factor" t-key="factor_index" t-att-class="{ 'fw-bold': factor.strong }">
+                                <td t-out="factor.label"/><td t-out="factor.value"/>
+                            </tr>
+                            <tr>
+                                <td>Penyesuaian</td>
+                                <td>
+                                    <span t-if="!this.data.modifiers.length" class="text-muted">Tidak ada aturan yang berlaku.</span>
+                                    <div t-foreach="this.data.modifiers" t-as="mod" t-key="mod_index" t-att-class="{ 'text-muted text-decoration-line-through': !mod.applied }">
+                                        <t t-out="mod.name"/>
+                                        <t t-if="mod.delta_pct"> (<t t-out="mod.delta_pct"/> poin)</t>
+                                        <t t-if="mod.addon_display"> + <t t-out="mod.addon_display"/></t>
+                                        <t t-if="!this.data.can_view_cost and mod.direction !== 'none'"> — <t t-out="mod.direction === 'up' ? 'menaikkan harga' : 'menurunkan harga'"/></t>
+                                    </div>
+                                    <div t-if="this.data.cap_applied" class="small text-warning-emphasis">Batas total penyesuaian tercapai.</div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Riwayat menang/kalah</td>
+                                <td>
+                                    <t t-if="this.data.winloss.enough">
+                                        <t t-out="this.data.winloss.won"/> menang, <t t-out="this.data.winloss.lost"/> kalah dalam <t t-out="this.data.winloss.window"/> hari · median <t t-out="this.data.winloss.median_display"/>
+                                        <div class="small text-muted" t-out="this.data.winloss.used ? 'Dipakai 30% dalam Rekomendasi.' : 'Tidak dipakai: median di luar rentang Lantai–Daftar.'"/>
+                                    </t>
+                                    <span t-else="" class="text-muted">Data belum cukup: <t t-out="this.data.winloss.customers"/> dari minimal <t t-out="this.data.winloss.min_customers"/> pelanggan.</span>
+                                </td>
+                            </tr>
+                            <tr><td>Berlaku sampai</td><td><t t-out="this.data.valid_until_display"/> (<t t-out="this.data.validity_days"/> hari)</td></tr>
+                        </tbody>
+                    </table>
+                </details>
+            </t>
+        </div>
+    </t>
+
+    <t t-name="clickerp_pi_pricing.OverrideDialog">
+        <Dialog title="'Ajukan Override Approval'" size="'md'">
+            <div class="mb-3">
+                Harga <b t-out="this.props.data.selected.display"/> · batas <b t-out="this.props.data.floor_display"/>
+                <div class="text-danger">Selisih <t t-out="this.props.data.gap.amount_display"/> (<t t-out="this.props.data.gap.pct"/>%)</div>
+                <div t-if="this.props.data.selected.net_profit_display">Proyeksi laba bersih <b t-out="this.props.data.selected.net_profit_display"/> · margin <t t-out="this.props.data.selected.margin_pct"/>%</div>
+                <div t-else="" class="small text-muted">Dampak laba dihitung otomatis dan hanya terlihat oleh penyetuju.</div>
+            </div>
+            <label class="form-label" for="o_override_reason">Alasan</label>
+            <select id="o_override_reason" class="form-select mb-3" t-on-change="(ev) => this.state.reason_code = ev.target.value">
+                <option value="">Pilih alasan</option>
+                <option t-foreach="this.reasons" t-as="reason" t-key="reason[0]" t-att-value="reason[0]" t-att-selected="this.state.reason_code === reason[0]" t-out="reason[1]"/>
+            </select>
+            <label class="form-label" for="o_override_note">Catatan</label>
+            <textarea id="o_override_note" class="form-control mb-3" rows="2" t-att-value="this.state.reason_note" t-on-input="(ev) => this.state.reason_note = ev.target.value"/>
+            <label class="form-label" for="o_override_ref">Referensi pesaing (opsional)</label>
+            <input id="o_override_ref" class="form-control" type="text" placeholder="mis. nomor penawaran atau tautan" t-att-value="this.state.competitor_ref" t-on-input="(ev) => this.state.competitor_ref = ev.target.value"/>
+            <div t-if="this.state.error" class="alert alert-danger py-2 mt-3 mb-0" role="alert" t-out="this.state.error"/>
+            <t t-set-slot="footer">
+                <button type="button" class="btn btn-primary" t-att-disabled="this.missing or this.state.busy" t-on-click="() => this.onSubmit()">Kirim Pengajuan</button>
+                <button type="button" class="btn btn-secondary" t-on-click="() => this.props.close()">Batal</button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

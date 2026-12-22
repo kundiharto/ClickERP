@@ -1,3 +1,35 @@
+# PR_TERAKHIR — Smart Pricing Engine (`clickerp_pi_pricing`)
+
+Di cabang `feat/pricing-engine` (worktree `pricing-engine`). **Belum di-commit.** Rincian: `docs/product-intelligence-pricing.md`.
+
+## Yang selesai
+- Modul baru: tiga jangkar harga (Lantai, Rekomendasi, Daftar) otomatis di tiap baris Inquiry, asal dan keyakinan biaya, override dua tingkat lewat halaman Persetujuan yang ada, gerbang saat membuat penawaran, profil, aturan, lembar biaya, dan log yang tidak dapat diubah. Tanpa AI.
+- Modul lain: `clickerp_pi_core/models/enforcement.py` (evaluasi R14 dapat dipakai ulang), `clickerp_pi_inquiry/models/quote.py` (titik sambung harga), `clickerp_roles` (dependensi, tes ujung ke ujung, penegakan zero-friction).
+- Keputusan pemilik: harga versi penawaran yang disetujui menjadi batas bawah; di bawahnya wajib override.
+- Zero-Friction: **0** field wajib baru saat draf.
+
+## Diperiksa di peramban (server uji terisolasi, data contoh)
+Sebagai Penjualan: harga otomatis, panel, Terapkan, harga manual di bawah batas, penawaran ditahan, pengajuan override, pratinjau saat jumlah berubah, Minta Re-confirm, Minta Sourcing, layar 390 px. Sebagai Penyetuju Harga: Tolak tanpa alasan ditahan, Setujui, lalu penawaran terbentuk dengan harga yang disetujui; halaman admin.
+
+Cacat yang hanya terlihat di peramban, sudah diperbaiki: harga yang diketik hilang saat inquiry disimpan; kolom harga terpotong; tombol "Buka Inquiry" tampil bagi penyetuju yang tidak berhak.
+
+## Belum diperiksa di peramban
+Mode gelap (ClickERP di cabang ini belum memilikinya), tampilan peran Finance dan Purchasing, override tingkat 2, dan pesan galat saat server terputus. Tingkat 2 dan hak per peran diuji otomatis.
+
+## Hasil tes
+`0 failed, 0 error(s)` dari **1.212 tes** (394 + 733 + 85): regresi penuh seluruh modul ClickERP, bahasa Indonesia, kunci AI dikosongkan, tiga bagian bersamaan. Setelah itu hanya hak tampil tombol "Buka Inquiry" yang berubah (+1 tes); modul ini (55) dan `clickerp_roles` (83, termasuk tes ujung ke ujung) diulang, semua lulus.
+
+## Item lanjutan
+- **SPE-01** Angka profil bawaan (margin lantai 15%, target 25%, daftar +10%, biaya modal 1%/bulan, administrasi 1%) adalah asumsi; perlu disahkan Finance.
+- **SPE-02** Belum ada peran yang memegang hak setuju override. Tunjuk orangnya sebelum dipakai.
+- **SPE-03** Setelah penawaran terbentuk, mengubah harga di Sales Order hanya dijaga aturan R14 yang ada (bawaan: mengamati), bukan batas mesin.
+- **SPE-04** Umur biaya dihitung ulang saat panel dibuka dan saat konversi; belum ada pekerjaan terjadwal, jadi lencana di daftar bisa tertinggal.
+- **SPE-05** Pajak yang sudah termasuk harga (price-included) pada baris penjualan belum ditangani khusus.
+- **SPE-06** Impor massal harga pesaing dan sinkron otomatis ke Decision Engine belum ada.
+- **SPE-07** `_compute_orders` di `clickerp_pi_inquiry` menolak pengguna tanpa hak baca Sales Order (kode lama, tidak diubah; paket peran yang ada tidak terkena).
+
+---
+
 # PR_TERAKHIR — Product Intelligence Fase 7: Analitik & Bantuan AI (`clickerp_pi_analytics`)
 
 Di cabang `feat/pi-analytics` (worktree `pi-analytics`). Sudah digabung ke `master`, belum di-push.

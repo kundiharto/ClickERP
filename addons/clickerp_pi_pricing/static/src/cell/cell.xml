@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="clickerp_pi_pricing.PriceCell">
+        <div t-if="this.hasProduct" class="d-flex flex-column align-items-end gap-1 px-1" t-att-class="{ o_price_cell_below: this.statusKey === 'below_floor_pending_approval' }">
+            <div class="fw-bold">
+                <i t-if="this.state.loading" class="oi oi-spin me-1 text-muted" data-icon="progress_activity" title="Menghitung…"/>
+                <t t-out="this.price or '—'"/>
+            </div>
+            <div class="d-flex gap-1 flex-wrap justify-content-end">
+                <span t-if="this.source" class="badge text-bg-light border" t-out="this.source"/>
+                <span t-if="this.status" class="badge" t-att-class="this.status.cls" t-out="this.status.label"/>
+                <span t-if="this.state.failed" class="badge text-bg-danger">Pratinjau gagal</span>
+            </div>
+            <button type="button" class="btn btn-sm btn-link p-0" t-on-click.stop.prevent="() => this.onDetails()">Rincian Harga</button>
+        </div>
+        <span t-else="" class="text-muted">—</span>
+    </t>
+</templates>

@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Profil harga -->
+    <record id="view_pricing_profile_form" model="ir.ui.view">
+        <field name="name">pi.pricing.profile.form</field>
+        <field name="model">pi.pricing.profile</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Diarsipkan" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <div class="oe_title"><label for="name"/><h1><field name="name" placeholder="mis. Alat Ukur — Merek A"/></h1></div>
+                    <group>
+                        <group string="Berlaku Untuk">
+                            <field name="category_id" placeholder="Semua kategori"/>
+                            <field name="brand" placeholder="Semua merek"/>
+                            <field name="company_id" groups="base.group_multi_company" placeholder="Semua perusahaan"/>
+                        </group>
+                        <group string="Margin">
+                            <field name="floor_margin_pct"/>
+                            <field name="target_margin_pct"/>
+                            <field name="list_uplift_pct"/>
+                        </group>
+                        <group string="Biaya yang Ikut Harga Jual">
+                            <field name="cost_of_money_monthly_pct"/>
+                            <field name="admin_commission_pct"/>
+                        </group>
+                        <group string="Pembulatan &amp; Masa Berlaku">
+                            <field name="rounding_step"/>
+                            <field name="validity_days"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Pengaturan Lanjutan" name="advanced">
+                            <group>
+                                <group string="Umur Biaya &amp; Kurs">
+                                    <field name="cost_fresh_days"/>
+                                    <field name="cost_stale_days"/>
+                                    <field name="stale_buffer_pct"/>
+                                    <field name="fx_buffer_pct"/>
+                                    <field name="fx_spike_threshold_pct"/>
+                                </group>
+                                <group string="Batas Penyesuaian &amp; Riwayat">
+                                    <field name="max_negative_modifier_pct"/>
+                                    <field name="max_positive_modifier_pct"/>
+                                    <field name="winloss_window_days"/>
+                                    <field name="sequence"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_pricing_profile_list" model="ir.ui.view">
+        <field name="name">pi.pricing.profile.list</field>
+        <field name="model">pi.pricing.profile</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/><field name="category_id"/><field name="brand"/><field name="floor_margin_pct"/><field name="target_margin_pct"/>
+                <field name="list_uplift_pct"/><field name="rounding_step" optional="hide"/><field name="company_id" groups="base.group_multi_company" optional="show"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_pricing_profile" model="ir.actions.act_window">
+        <field name="name">Profil Harga</field>
+        <field name="res_model">pi.pricing.profile</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Aturan penyesuaian -->
+    <record id="view_pricing_rule_form" model="ir.ui.view">
+        <field name="name">pi.pricing.rule.form</field>
+        <field name="model">pi.pricing.rule</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Diarsipkan" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <field name="currency_id" invisible="1"/>
+                    <div class="oe_title"><label for="name"/><h1><field name="name" placeholder="mis. Pembelian 10 unit ke atas"/></h1></div>
+                    <group>
+                        <group string="Dampak">
+                            <field name="trigger" widget="radio"/>
+                            <field name="delta_margin_pct"/>
+                            <field name="fixed_addon_cost"/>
+                            <field name="addon_basis" invisible="not fixed_addon_cost"/>
+                        </group>
+                        <group string="Syarat (kosong = selalu berlaku)">
+                            <field name="cond_min_qty"/>
+                            <field name="cond_max_qty"/>
+                            <field name="cond_min_top_days"/>
+                            <field name="cond_max_top_days"/>
+                            <field name="cond_stock_status"/>
+                            <field name="cond_priority"/>
+                            <field name="cond_partner_ids" widget="many2many_tags"/>
+                            <field name="cond_partner_category_ids" widget="many2many_tags"/>
+                            <field name="cond_product_category_ids" widget="many2many_tags"/>
+                            <field name="cond_brands"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Pengaturan Lanjutan" name="advanced">
+                            <group>
+                                <group>
+                                    <field name="stacking_mode"/>
+                                    <field name="rule_group" required="stacking_mode == 'max_wins_in_group'"/>
+                                    <field name="sequence"/>
+                                </group>
+                                <group>
+                                    <field name="date_from"/>
+                                    <field name="date_to"/>
+                                    <field name="company_id" groups="base.group_multi_company" placeholder="Semua perusahaan"/>
+                                </group>
+                            </group>
+                            <field name="conditions_json" groups="base.group_no_one"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_pricing_rule_list" model="ir.ui.view">
+        <field name="name">pi.pricing.rule.list</field>
+        <field name="model">pi.pricing.rule</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/><field name="name"/><field name="trigger"/><field name="delta_margin_pct"/>
+                <field name="currency_id" column_invisible="1"/><field name="fixed_addon_cost" width="135px"/><field name="stacking_mode"/><field name="rule_group" optional="show"/>
+                <field name="date_from" optional="hide"/><field name="date_to" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_pricing_rule" model="ir.actions.act_window">
+        <field name="name">Aturan Penyesuaian Harga</field>
+        <field name="res_model">pi.pricing.rule</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Lembar biaya -->
+    <record id="view_cost_sheet_form" model="ir.ui.view">
+        <field name="name">pi.landed.cost.sheet.form</field>
+        <field name="model">pi.landed.cost.sheet</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Diarsipkan" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <field name="zf_meta" invisible="1" force_save="1"/>
+                    <field name="company_currency_id" invisible="1"/>
+                    <group>
+                        <group string="Biaya / Satuan">
+                            <field name="product_tmpl_id" options="{'no_create': True}"/>
+                            <field name="currency_id" options="{'no_create': True}"/>
+                            <field name="fob_unit"/>
+                            <field name="freight_insurance"/>
+                            <field name="import_duty"/>
+                            <field name="total_landed_cost"/>
+                        </group>
+                        <group string="Asal &amp; Masa Berlaku">
+                            <field name="source"/>
+                            <field name="source_ref"/>
+                            <field name="effective_date"/>
+                            <field name="expires_at"/>
+                            <field name="base_fx_rate" invisible="currency_id == company_currency_id"/>
+                            <field name="fx_buffer_pct" invisible="currency_id == company_currency_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Biaya Lain" name="advanced">
+                            <group><field name="qc_calibration"/><field name="warranty_provision"/></group>
+                        </page>
+                        <page string="Catatan" name="note"><field name="note"/></page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_cost_sheet_list" model="ir.ui.view">
+        <field name="name">pi.landed.cost.sheet.list</field>
+        <field name="model">pi.landed.cost.sheet</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="product_tmpl_id"/><field name="source"/><field name="currency_id"/><field name="company_currency_id" column_invisible="1"/>
+                <field name="fob_unit" width="135px"/><field name="total_landed_cost" width="135px"/><field name="effective_date"/><field name="expires_at"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_cost_sheet" model="ir.actions.act_window">
+        <field name="name">Lembar Biaya Mendarat</field>
+        <field name="res_model">pi.landed.cost.sheet</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Log perhitungan -->
+    <record id="view_recommendation_form" model="ir.ui.view">
+        <field name="name">pi.price.recommendation.form</field>
+        <field name="model">pi.price.recommendation</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <sheet>
+                    <field name="currency_id" invisible="1"/>
+                    <group>
+                        <group string="Permintaan">
+                            <field name="inquiry_id"/><field name="product_tmpl_id"/><field name="partner_id"/><field name="qty"/><field name="uom_id"/>
+                            <field name="calculated_at"/><field name="user_id"/>
+                        </group>
+                        <group string="Harga / Satuan (DPP)">
+                            <field name="floor_price"/><field name="recommended_price"/><field name="list_price"/><field name="approved_price"/>
+                            <field name="selected_price"/><field name="selected_source"/><field name="valid_until"/><field name="outcome_status"/>
+                        </group>
+                        <group string="Keyakinan">
+                            <field name="status"/><field name="confidence"/><field name="confidence_reason"/><field name="cost_source"/>
+                            <field name="requires_reconfirm_cost"/><field name="cap_applied_flag"/><field name="message" invisible="not message"/>
+                        </group>
+                        <group string="Biaya &amp; Margin" groups="clickerp_pi_core.group_pi_cost">
+                            <field name="profile_id"/><field name="unit_cost"/><field name="direct_cost"/><field name="variable_cost_pct"/><field name="effective_margin_pct"/>
+                            <field name="engine_floor_price"/><field name="floor_margin_pct"/><field name="recommended_margin_pct"/><field name="list_margin_pct"/>
+                            <field name="floor_net_profit"/><field name="recommended_net_profit"/><field name="list_net_profit"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Data Perhitungan" name="snapshot">
+                            <group>
+                                <field name="input_snapshot"/><field name="winloss_snapshot"/>
+                                <field name="cost_snapshot" groups="clickerp_pi_core.group_pi_cost"/><field name="modifiers_snapshot" groups="clickerp_pi_core.group_pi_cost"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_recommendation_list" model="ir.ui.view">
+        <field name="name">pi.price.recommendation.list</field>
+        <field name="model">pi.price.recommendation</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="currency_id" column_invisible="1"/>
+                <field name="calculated_at"/><field name="inquiry_id"/><field name="product_tmpl_id"/><field name="qty"/>
+                <field name="floor_price" width="135px"/><field name="recommended_price" width="135px"/><field name="list_price" width="135px"/><field name="selected_price" width="135px"/><field name="selected_source"/>
+                <field name="confidence" widget="badge" decoration-success="confidence == 'high'" decoration-warning="confidence == 'medium'" decoration-danger="confidence == 'low'"/>
+                <field name="outcome_status"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_recommendation" model="ir.actions.act_window">
+        <field name="name">Log Perhitungan Harga</field>
+        <field name="res_model">pi.price.recommendation</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

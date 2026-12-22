@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_inquiry_form_pricing" model="ir.ui.view">
+        <field name="name">pi.inquiry.form.pricing</field>
+        <field name="model">pi.inquiry</field>
+        <field name="inherit_id" ref="clickerp_pi_inquiry.view_pi_inquiry_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_quick_quote']" position="after">
+                <button name="action_pricing_recalculate" type="object" string="Hitung Ulang Harga" groups="clickerp_pi_core.group_pi_sales"
+                        invisible="not id or line_count == 0 or state in ('won', 'lost', 'cancelled')"/>
+                <field name="line_count" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="payment_term_id" invisible="origin != 'customer'" options="{'no_create': True}" placeholder="Dari data pelanggan"/>
+            </xpath>
+            <xpath expr="//field[@name='line_ids']/list/field[@name='product_tmpl_id']" position="after">
+                <field name="uom_id" column_invisible="1"/>
+                <field name="price_source" column_invisible="1"/>
+                <field name="pricing_status" column_invisible="1"/>
+                <field name="latest_recommendation_id" column_invisible="1"/>
+                <field name="pricing_addon_ids" column_invisible="1"/>
+                <field name="pricing_currency_id" column_invisible="1"/>
+                <field name="sale_line_id" column_invisible="1"/>
+                <field name="price_choice" column_invisible="1"/>
+                <!-- JANGAN beri readonly: klien akan membuang harga yang diketik di form baris saat inquiry disimpan. Widget ini memang hanya menampilkan. -->
+                <field name="selected_unit_price" string="Harga / Satuan" widget="pi_price_cell" width="190px"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_line_form_pricing" model="ir.ui.view">
+        <field name="name">pi.inquiry.line.form.pricing</field>
+        <field name="model">pi.inquiry.line</field>
+        <field name="inherit_id" ref="clickerp_pi_inquiry.view_pi_line_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='eligibility_note']" position="before">
+                <group string="Harga" name="pricing" groups="clickerp_pi_core.group_pi_sales,clickerp_pi_core.group_pi_cost" invisible="not product_tmpl_id">
+                    <group>
+                        <field name="pricing_currency_id" invisible="1"/>
+                        <field name="price_choice" invisible="1"/>
+                        <field name="latest_recommendation_id" invisible="1"/>
+                        <field name="selected_unit_price" readonly="sale_line_id" placeholder="Kosong = harga Rekomendasi"/>
+                    </group>
+                    <group>
+                        <field name="price_source" widget="badge" invisible="not price_source"/>
+                        <field name="pricing_status" invisible="1"/>
+                        <field name="pricing_addon_ids" widget="many2many_tags" options="{'no_create': True}" readonly="sale_line_id"/>
+                    </group>
+                    <widget name="pi_price_panel" colspan="2"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

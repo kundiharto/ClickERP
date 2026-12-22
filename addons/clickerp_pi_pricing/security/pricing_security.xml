@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="privilege_pricing_approve" model="res.groups.privilege">
+        <field name="name">PI — Persetujuan Override Harga</field>
+        <field name="sequence">52</field>
+        <field name="category_id" ref="clickerp_pi_core.module_category_pi"/>
+    </record>
+    <record id="group_pricing_approve_l1" model="res.groups">
+        <field name="name">PI — Override Harga Tingkat 1 (sampai 5% di bawah batas)</field>
+        <field name="privilege_id" ref="privilege_pricing_approve"/>
+        <field name="implied_ids" eval="[(4, ref('clickerp_pi_core.group_pi_cost'))]"/>
+    </record>
+    <record id="group_pricing_approve_l2" model="res.groups">
+        <field name="name">PI — Override Harga Tingkat 2 (lebih dari 5% atau rugi)</field>
+        <field name="privilege_id" ref="privilege_pricing_approve"/>
+        <field name="implied_ids" eval="[(4, ref('group_pricing_approve_l1'))]"/>
+    </record>
+    <!-- Penyetuju Harga yang sudah ada langsung berwenang untuk kedua tingkat. -->
+    <record id="clickerp_pi_core.group_pi_pricing_approver" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('group_pricing_approve_l2'))]"/>
+    </record>
+</odoo>

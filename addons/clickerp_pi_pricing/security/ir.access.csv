@@ -1,0 +1,18 @@
+id,name,model_id,group_id/id,operation,domain
+access_pricing_profile_cost,pi.pricing.profile.cost,pi.pricing.profile,clickerp_pi_core.group_pi_cost,r,
+access_pricing_profile_finance,pi.pricing.profile.finance,pi.pricing.profile,clickerp_pi_core.group_pi_finance,crud,
+access_pricing_profile_company,pi.pricing.profile.company,pi.pricing.profile,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_pricing_rule_cost,pi.pricing.rule.cost,pi.pricing.rule,clickerp_pi_core.group_pi_cost,r,
+access_pricing_rule_sales,pi.pricing.rule.sales,pi.pricing.rule,clickerp_pi_core.group_pi_sales,r,"[('trigger', '=', 'addon')]"
+access_pricing_rule_finance,pi.pricing.rule.finance,pi.pricing.rule,clickerp_pi_core.group_pi_finance,crud,
+access_pricing_rule_company,pi.pricing.rule.company,pi.pricing.rule,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_cost_sheet_cost,pi.landed.cost.sheet.cost,pi.landed.cost.sheet,clickerp_pi_core.group_pi_cost,r,
+access_cost_sheet_finance,pi.landed.cost.sheet.finance,pi.landed.cost.sheet,clickerp_pi_core.group_pi_finance,crud,
+access_cost_sheet_company,pi.landed.cost.sheet.company,pi.landed.cost.sheet,,crud,"[('company_id', 'in', company_ids)]"
+access_recommendation_sales,pi.price.recommendation.sales,pi.price.recommendation,clickerp_pi_core.group_pi_sales,r,
+access_recommendation_cost,pi.price.recommendation.cost,pi.price.recommendation,clickerp_pi_core.group_pi_cost,r,
+access_recommendation_company,pi.price.recommendation.company,pi.price.recommendation,,crud,"[('company_id', 'in', company_ids)]"
+access_override_sales,pi.price.override.sales,pi.price.override,clickerp_pi_core.group_pi_sales,r,
+access_override_cost,pi.price.override.cost,pi.price.override,clickerp_pi_core.group_pi_cost,r,
+access_override_l1,pi.price.override.l1,pi.price.override,group_pricing_approve_l1,ru,
+access_override_company,pi.price.override.company,pi.price.override,,crud,"[('company_id', 'in', company_ids)]"

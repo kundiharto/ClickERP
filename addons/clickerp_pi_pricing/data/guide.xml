@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Panduan pengguna (standar: docs/STANDAR_PANDUAN_PENGGUNA.md) -->
+    <record id="guide_pricing_inquiry_blocked" model="clickerp.guide.rule">
+        <field name="code">guide_pricing_inquiry_blocked</field>
+        <field name="model_id" search="[('model', '=', 'pi.inquiry')]"/>
+        <field name="scope">record</field>
+        <field name="level">warning</field>
+        <field name="sequence">5</field>
+        <field name="domain">[('pricing_blocked_count', '&gt;', 0), ('state', 'not in', ('won', 'lost', 'cancelled'))]</field>
+        <field name="title">Ada harga di bawah batas</field>
+        <field name="body">Penawaran belum dapat dibuat sampai harga itu dinaikkan atau disetujui.</field>
+        <field name="steps">Di tab “Kebutuhan”, klik “Rincian Harga” pada baris merah.
+Klik “Terapkan” pada harga yang lebih tinggi, atau “Ajukan Override Approval”.</field>
+        <field name="highlight_fields">line_ids</field>
+        <field name="group_ids" eval="[(4, ref('clickerp_pi_core.group_pi_sales'))]"/>
+    </record>
+    <record id="guide_override_pending_me" model="clickerp.guide.rule">
+        <field name="code">guide_override_pending_me</field>
+        <field name="model_id" search="[('model', '=', 'pi.price.override')]"/>
+        <field name="scope">record</field>
+        <field name="level">action</field>
+        <field name="domain">[('state', '=', 'pending'), ('submitter_id', '!=', uid), ('approval_request_id.approver_ids.user_id', '=', uid)]</field>
+        <field name="title">Putuskan harga ini</field>
+        <field name="body">Harga yang diminta di bawah batas. Periksa selisih dan dampak labanya.</field>
+        <field name="steps">Baca alasan pemohon dan proyeksi laba.
+Isi “Catatan Keputusan” (wajib bila menolak).
+Klik “Setujui” atau “Tolak”.</field>
+        <field name="highlight_buttons">action_approve,action_reject</field>
+        <field name="highlight_fields">decision_note</field>
+    </record>
+    <record id="guide_override_pending" model="clickerp.guide.rule">
+        <field name="code">guide_override_pending</field>
+        <field name="model_id" search="[('model', '=', 'pi.price.override')]"/>
+        <field name="scope">record</field>
+        <field name="level">info</field>
+        <field name="sequence">20</field>
+        <field name="domain">[('state', '=', 'pending')]</field>
+        <field name="title">Menunggu keputusan penyetuju</field>
+        <field name="body">Pemohon tidak dapat menyetujui pengajuannya sendiri.</field>
+        <field name="steps">Tunggu pemberitahuan keputusan.
+Bila mendesak, naikkan harga pada baris Inquiry.</field>
+    </record>
+    <record id="guide_override_approved" model="clickerp.guide.rule">
+        <field name="code">guide_override_approved</field>
+        <field name="model_id" search="[('model', '=', 'pi.price.override')]"/>
+        <field name="scope">record</field>
+        <field name="level">success</field>
+        <field name="domain">[('state', '=', 'approved')]</field>
+        <field name="title">Harga disetujui</field>
+        <field name="body">Berlaku untuk pelanggan, produk, dan jumlah yang sama, pada harga ini atau lebih tinggi.</field>
+        <field name="steps">Buka Inquiry, lalu klik “Penawaran Cepat”.</field>
+        <field name="highlight_buttons">action_open_line</field>
+    </record>
+    <record id="guide_override_rejected" model="clickerp.guide.rule">
+        <field name="code">guide_override_rejected</field>
+        <field name="model_id" search="[('model', '=', 'pi.price.override')]"/>
+        <field name="scope">record</field>
+        <field name="level">warning</field>
+        <field name="domain">[('state', '=', 'rejected')]</field>
+        <field name="title">Harga ditolak</field>
+        <field name="body">Alasannya ada di “Catatan Keputusan”.</field>
+        <field name="steps">Buka Inquiry dan naikkan harganya, atau ajukan ulang dengan harga lain.</field>
+        <field name="highlight_buttons">action_open_line</field>
+    </record>
+    <record id="guide_override_cancelled" model="clickerp.guide.rule">
+        <field name="code">guide_override_cancelled</field>
+        <field name="model_id" search="[('model', '=', 'pi.price.override')]"/>
+        <field name="scope">record</field>
+        <field name="level">info</field>
+        <field name="domain">[('state', '=', 'cancelled')]</field>
+        <field name="title">Pengajuan dibatalkan</field>
+        <field name="body">Pengajuan ini tidak berlaku.</field>
+        <field name="steps">Ajukan ulang dari “Rincian Harga” bila masih perlu.</field>
+    </record>
+    <record id="guide_override_invalidated" model="clickerp.guide.rule">
+        <field name="code">guide_override_invalidated</field>
+        <field name="model_id" search="[('model', '=', 'pi.price.override')]"/>
+        <field name="scope">record</field>
+        <field name="level">warning</field>
+        <field name="domain">[('state', '=', 'invalidated')]</field>
+        <field name="title">Tidak berlaku lagi</field>
+        <field name="body">Harga, jumlah, pelanggan, atau biaya berubah sejak diajukan.</field>
+        <field name="steps">Buka Inquiry dan ajukan ulang bila harganya masih di bawah batas.</field>
+        <field name="highlight_buttons">action_open_line</field>
+    </record>
+    <record id="guide_override_screen" model="clickerp.guide.rule">
+        <field name="code">guide_override_screen</field>
+        <field name="model_id" search="[('model', '=', 'pi.price.override')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada pengajuan harga</field>
+        <field name="body">Harga di bawah batas yang diajukan Penjualan muncul di sini.</field>
+        <field name="steps">Ajukan dari “Rincian Harga” pada baris Inquiry.</field>
+    </record>
+    <record id="guide_pricing_profile_screen" model="clickerp.guide.rule">
+        <field name="code">guide_pricing_profile_screen</field>
+        <field name="model_id" search="[('model', '=', 'pi.pricing.profile')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada profil harga</field>
+        <field name="body">Tanpa profil global, harga tidak dapat dihitung.</field>
+        <field name="steps">Klik “Baru”, isi Margin Lantai dan Margin Target, lalu simpan.</field>
+    </record>
+    <record id="guide_pricing_profile_new" model="clickerp.guide.rule">
+        <field name="code">guide_pricing_profile_new</field>
+        <field name="model_id" search="[('model', '=', 'pi.pricing.profile')]"/>
+        <field name="scope">new</field>
+        <field name="level">info</field>
+        <field name="title">Profil harga baru</field>
+        <field name="body">Profil paling khusus menang: kategori + merek, kategori, merek, lalu global.</field>
+        <field name="steps">Pilih kategori atau merek (kosong = semua).
+Isi Margin Lantai dan Margin Target.
+Simpan; angka lain sudah terisi.</field>
+    </record>
+    <record id="guide_pricing_rule_screen" model="clickerp.guide.rule">
+        <field name="code">guide_pricing_rule_screen</field>
+        <field name="model_id" search="[('model', '=', 'pi.pricing.rule')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada aturan penyesuaian</field>
+        <field name="body">Aturan menaikkan atau menurunkan margin, mis. untuk jumlah besar atau termin panjang.</field>
+        <field name="steps">Klik “Baru”. Tanpa aturan pun harga tetap dihitung.</field>
+    </record>
+    <record id="guide_pricing_rule_new" model="clickerp.guide.rule">
+        <field name="code">guide_pricing_rule_new</field>
+        <field name="model_id" search="[('model', '=', 'pi.pricing.rule')]"/>
+        <field name="scope">new</field>
+        <field name="level">info</field>
+        <field name="title">Aturan penyesuaian baru</field>
+        <field name="body">Nama aturan terlihat oleh Penjualan; jangan menulis angka biaya di namanya.</field>
+        <field name="steps">Isi nama dan perubahan margin (minus = diskon).
+Isi syaratnya; kosong berarti selalu berlaku.
+Simpan.</field>
+    </record>
+    <record id="guide_cost_sheet_screen" model="clickerp.guide.rule">
+        <field name="code">guide_cost_sheet_screen</field>
+        <field name="model_id" search="[('model', '=', 'pi.landed.cost.sheet')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada lembar biaya</field>
+        <field name="body">Pakai hanya untuk biaya yang tidak lewat Analisis Biaya di Sourcing.</field>
+        <field name="steps">Klik “Baru”, pilih produk, lalu isi harga beli.</field>
+    </record>
+    <record id="guide_cost_sheet_new" model="clickerp.guide.rule">
+        <field name="code">guide_cost_sheet_new</field>
+        <field name="model_id" search="[('model', '=', 'pi.landed.cost.sheet')]"/>
+        <field name="scope">new</field>
+        <field name="level">info</field>
+        <field name="title">Catat biaya mendarat per satuan</field>
+        <field name="body">Setelah disimpan, harga pada Inquiry yang masih terbuka dihitung ulang.</field>
+        <field name="steps">Pilih produk; harga beli terisi bila sistem sudah tahu.
+Tambahkan freight dan bea bila ada.
+Simpan.</field>
+    </record>
+    <record id="guide_recommendation_screen" model="clickerp.guide.rule">
+        <field name="code">guide_recommendation_screen</field>
+        <field name="model_id" search="[('model', '=', 'pi.price.recommendation')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada perhitungan</field>
+        <field name="body">Setiap hasil hitung harga tersimpan di sini dan tidak dapat diubah.</field>
+        <field name="steps">Isi produk pada baris Inquiry; harganya dihitung otomatis.</field>
+    </record>
+    <record id="guide_recommendation_record" model="clickerp.guide.rule">
+        <field name="code">guide_recommendation_record</field>
+        <field name="model_id" search="[('model', '=', 'pi.price.recommendation')]"/>
+        <field name="scope">record</field>
+        <field name="level">info</field>
+        <field name="title">Catatan perhitungan</field>
+        <field name="body">Potret angka saat harga dihitung; tidak dapat diubah.</field>
+        <field name="steps">Untuk harga baru, buka Inquiry lalu klik “Hitung Ulang Harga”.</field>
+    </record>
+</odoo>

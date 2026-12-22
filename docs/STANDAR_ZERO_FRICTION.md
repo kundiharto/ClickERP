@@ -94,6 +94,7 @@ Dihitung sekali per field: `required=True` di Python tanpa default, bukan hanya-
 | `clickerp_pi_sourcing` | **Duplikat & Ubah** Kutipan Pemasok (kutipan baru, masa berlaku digeser, harga ditandai harus disesuaikan); **Preset per pemasok**; syarat dibawa dari kutipan terakhir pemasok (`onchange`, keyakinan sedang) | `TestQuotationSmartFill` |
 | `clickerp_pi_sourcing` | **Tempel penawaran pemasok** (profil `pi.quotation`, aturan tanpa AI, keyakinan per nilai; baris idempoten); Kandidat Discovery → **Buat Kutipan**; baris kutipan → **Analisis Biaya**; wizard Versi Penawaran terisi masa berlaku/garansi/mata uang (harga jual tetap diisi sendiri) | `test_quotation_parse.py`, `test_carry_over.py` |
 | `clickerp_pi_inquiry` (carry-over) | Lead → Inquiry (kontak, tenggat, prioritas, PIC, catatan, kanal, lampiran); Inquiry → penawaran (satuan; target harga/anggaran/catatan sebagai catatan **internal**; lampiran) dan → Discovery | `test_carry_over.py` |
+| `clickerp_pi_pricing` | Harga baris Inquiry terisi sendiri begitu produk dipilih (0 field wajib baru), pratinjau langsung saat jumlah/harga berubah, **Terapkan** satu klik, harga manual tidak ditimpa, asal dan keyakinan ditampilkan | `test_inquiry_pricing.py`, `test_pi_pricing_e2e.py` |
 | `clickerp_pi_dossier` | **Tempel tabel spesifikasi** di produk (atribut dicocokkan master; yang belum ada dilewati) | `TestDossierSmartFill` |
 | `clickerp_smartfill` | Preset, parser, mixin, audit | `clickerp_smartfill/tests` |
 

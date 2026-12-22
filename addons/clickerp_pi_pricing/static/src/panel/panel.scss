@@ -1,0 +1,32 @@
+.o_price_panel {
+    // Transparan di atas latar, sehingga terbaca di tema terang dan gelap
+    --o-price-red: rgba(220, 53, 69, .55);
+    --o-price-yellow: rgba(255, 193, 7, .6);
+    --o-price-green: rgba(25, 135, 84, .55);
+    --o-price-over: rgba(108, 117, 125, .35);
+    width: 100%;
+
+    .o_price_band {
+        position: relative;
+        height: 12px;
+        border-radius: 6px;
+    }
+    .o_price_marker {
+        position: absolute;
+        top: -5px;
+        width: 4px;
+        height: 22px;
+        margin-left: -2px;
+        border-radius: 2px;
+        background: var(--body-color, currentColor);
+        box-shadow: 0 0 0 2px var(--body-bg, #fff);
+    }
+    .o_price_card { border-top-width: 4px !important; }
+    .o_price_floor { border-top-color: var(--o-price-red) !important; }
+    .o_price_recommended { border-top-color: var(--o-price-yellow) !important; }
+    .o_price_list { border-top-color: var(--o-price-green) !important; }
+    .o_price_active { background: rgba(25, 135, 84, .08); }
+    .o_price_factors td:first-child { width: 34%; }
+    .o_price_factors summary { cursor: pointer; }
+}
+.o_price_cell_below { background: rgba(220, 53, 69, .12); border-radius: 4px; }
