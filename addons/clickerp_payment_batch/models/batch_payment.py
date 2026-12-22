@@ -1,11 +1,12 @@
 import csv
 import io
-import re
 from xml.sax.saxutils import escape
 
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 from odoo.tools import BinaryBytes
+
+from odoo.addons.clickerp_smartfill.lib.identifiers import compact
 
 EPS = 0.005
 
@@ -199,9 +200,6 @@ class AccountBankStatementLine(models.Model):
             return []
         batches = self.env['account.batch.payment'].search([('journal_id', '=', self.journal_id.id), ('state', '=', 'sent')])
         batches = batches.filtered(lambda b: abs(b.amount - self.amount) < EPS)
-
-        def compact(text):
-            return re.sub(r'[^a-z0-9]', '', (text or '').lower())
         ref = compact(self.payment_ref)
         items = []
         for b in batches:

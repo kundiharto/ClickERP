@@ -136,6 +136,7 @@
                     <h2 class="cbc_title ms-2">Penyesuaian Inventaris</h2>
                     <span class="flex-grow-1"/>
                     <button class="btn btn-light me-1" t-on-click="this.toggleCamera"><i class="oi" data-icon="photo_camera"/></button>
+                    <button class="btn btn-light me-1" t-on-click="this.openPaste">Tempel daftar</button>
                     <button class="btn btn-light me-1" t-on-click="this.toggleExpected"><t t-out="this.state.count.showExpected ? 'Sembunyikan jumlah sistem' : 'Tampilkan jumlah sistem'"/></button>
                     <button class="btn btn-outline-danger me-1" t-on-click="this.countDiscardAll">Buang</button>
                     <button t-if="this.state.cfg.manager" class="btn btn-success btn-lg" t-on-click="this.countApply"><i class="oi" data-icon="check"/> Terapkan</button>
@@ -243,6 +244,22 @@
                         </button>
                     </div>
                     <div class="cbc_dlg_btns"><button class="btn btn-light" t-on-click="this.closeLink">Lewati</button></div>
+                </div>
+            </div>
+
+            <div t-if="this.state.pasteDlg" class="cbc_dlg_bg" t-on-click="(ev) => this.bgClose(ev, 'pasteDlg')">
+                <div class="cbc_dlg">
+                    <h4>Tempel daftar hitungan</h4>
+                    <p>Satu kode per baris, boleh diikuti jumlah. Kode lokasi ditulis sebelum barangnya; nomor lot tepat di bawah produknya.</p>
+                    <div t-if="this.state.pasteDlg.problems.length" class="alert alert-warning py-2">
+                        Baris lain sudah dihitung. Yang tersisa perlu dicek:
+                        <div t-foreach="this.state.pasteDlg.problems" t-as="p" t-key="p_index"><b t-out="p.code"/>: <t t-out="p.message"/></div>
+                    </div>
+                    <textarea class="form-control mb-2" rows="8" placeholder="8991001&#9;5&#10;8991002&#9;12" t-att-value="this.state.pasteDlg.text" t-on-input="(ev) => this.state.pasteDlg.text = ev.target.value"/>
+                    <div class="cbc_dlg_btns">
+                        <button class="btn btn-light" t-on-click="this.closePaste">Tutup</button>
+                        <button class="btn btn-primary" t-att-disabled="this.state.pasteDlg.busy or !this.state.pasteDlg.text.trim()" t-on-click="this.submitPaste">Hitung</button>
+                    </div>
                 </div>
             </div>
 

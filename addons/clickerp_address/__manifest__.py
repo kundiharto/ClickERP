@@ -8,7 +8,7 @@
     'category': 'Hidden/Tools',
     'author': 'ClickERP',
     'license': 'LGPL-3',
-    'depends': ['base_address_extended', 'sale', 'purchase', 'stock', 'account', 'crm', 'hr', 'clickerp_brand', 'clickerp_smartfill'],
+    'depends': ['base_address_extended', 'sale', 'purchase', 'stock', 'account', 'crm', 'hr', 'clickerp_brand', 'clickerp_smartfill', 'clickerp_ai'],
     'data': [
         'security/address_security.xml',
         'security/ir.access.csv',

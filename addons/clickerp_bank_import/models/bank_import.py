@@ -6,6 +6,8 @@ from odoo import api, fields, models
 from odoo.exceptions import UserError
 from odoo.tools.sql import escape_psql
 
+from odoo.addons.clickerp_smartfill.lib.identifiers import normalize_account
+
 from .parsers import ParseError, parse_file
 
 OPTION_FIELDS = ('has_header', 'delimiter', 'date_format', 'decimal', 'col_date', 'col_label', 'col_partner',
@@ -106,7 +108,7 @@ class ClickerpBankImport(models.TransientModel):
         """{'partner', 'confidence'}: nomor rekening = yakin; nama persis dan unik = perlu dicek; ragu = tidak ditebak."""
         Partner = self.env['res.partner']
         if row.get('account_number'):
-            bank = self.env['res.partner.bank'].search([('sanitized_account_number', '=', ''.join(ch for ch in row['account_number'] if ch.isalnum()).upper())])
+            bank = self.env['res.partner.bank'].search([('sanitized_account_number', '=', normalize_account(row['account_number']))])
             if len(bank.partner_id) == 1:
                 return {'partner': bank.partner_id, 'confidence': 'high'}
         if row.get('partner_name'):

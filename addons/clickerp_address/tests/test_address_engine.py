@@ -317,4 +317,4 @@ class TestAddressEngine(TransactionCase):
         summary = self.svc.hygiene_summary()
         self.assertIn('needs_review', summary['by_status'])
         self.assertFalse(self.svc.external_parser_enabled())
-        self.assertEqual(self.svc.external_parse('x'), {'enabled': False, 'message': 'Parser eksternal tidak aktif.'})
+        self.assertEqual(self.svc.external_parse('x'), {'enabled': False, 'message': 'Pengurai AI belum aktif. Nyalakan di Pengaturan dan isi kunci AI.'})

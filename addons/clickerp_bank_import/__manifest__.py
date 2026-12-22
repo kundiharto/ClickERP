@@ -5,7 +5,7 @@
     'category': 'Accounting/Accounting',
     'author': 'ClickERP',
     'license': 'LGPL-3',
-    'depends': ['account'],
+    'depends': ['account', 'clickerp_smartfill'],
     'data': [
         'security/ir.access.csv',
         'views/bank_import_views.xml',

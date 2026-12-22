@@ -5,7 +5,7 @@
     'category': 'Accounting/Accounting',
     'author': 'ClickERP',
     'license': 'LGPL-3',
-    'depends': ['account', 'clickerp_bank_reconcile'],
+    'depends': ['account', 'clickerp_bank_reconcile', 'clickerp_smartfill'],
     'data': [
         'security/ir.access.csv',
         'report/batch_report.xml',

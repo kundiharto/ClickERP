@@ -39,7 +39,7 @@
         <field name="name">clickerp.documents.document.kanban</field>
         <field name="model">clickerp.documents.document</field>
         <field name="arch" type="xml">
-            <kanban sample="1">
+            <kanban sample="1" js_class="clickerp_documents_kanban">
                 <field name="type"/>
                 <field name="mimetype"/>
                 <field name="is_locked"/>
@@ -72,7 +72,7 @@
         <field name="name">clickerp.documents.document.list</field>
         <field name="model">clickerp.documents.document</field>
         <field name="arch" type="xml">
-            <list multi_edit="1">
+            <list multi_edit="1" js_class="clickerp_documents_list">
                 <header>
                     <button name="action_trash" type="object" string="Pindah ke Sampah"/>
                     <button name="%(action_pdf_wizard)d" type="action" string="Gabung / Pisah PDF"/>

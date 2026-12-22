@@ -58,8 +58,13 @@ class PlanningTemplate(models.Model):
 class PlanningSlot(models.Model):
     _name = 'clickerp.planning.slot'
     _description = 'Shift'
-    _inherit = ['mail.thread']
+    _inherit = ['mail.thread', 'clickerp.smartfill.mixin']
     _order = 'start_datetime, id'
+
+    _zf_ui_tier = {'resource_id': 'primary', 'role_id': 'primary', 'template_id': 'primary', 'start_datetime': 'primary', 'end_datetime': 'primary',
+                   'allocated_percentage': 'secondary', 'name': 'secondary', 'repeat': 'secondary', 'company_id': 'advanced'}
+    _zf_derived = {'end_datetime': 'templat', 'role_id': 'templat'}
+    _zf_preset_fields = ['role_id', 'allocated_percentage', 'repeat', 'repeat_interval', 'repeat_unit']
 
     name = fields.Char('Catatan', tracking=False)
     display = fields.Char(compute='_compute_display', store=True)

@@ -8,7 +8,7 @@
     'author': 'ClickERP',
     'license': 'LGPL-3',
     'depends': ['product', 'sale', 'purchase', 'project', 'mail', 'clickerp_approvals', 'clickerp_documents',
-                'clickerp_guide', 'clickerp_ai', 'clickerp_insights', 'clickerp_brand'],
+                'clickerp_guide', 'clickerp_ai', 'clickerp_insights', 'clickerp_brand', 'clickerp_smartfill'],
     'data': [
         'security/pi_security.xml',
         'security/ir.access.csv',

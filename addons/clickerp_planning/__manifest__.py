@@ -6,7 +6,7 @@
     'category': 'Services/Planning',
     'author': 'ClickERP',
     'license': 'LGPL-3',
-    'depends': ['hr', 'resource', 'mail', 'clickerp_brand'],
+    'depends': ['hr', 'resource', 'mail', 'clickerp_brand', 'clickerp_smartfill'],
     'data': [
         'security/planning_security.xml',
         'security/ir.access.csv',

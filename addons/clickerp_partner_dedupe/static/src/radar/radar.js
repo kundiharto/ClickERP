@@ -132,6 +132,12 @@ export class PartnerDedupeRadar extends Component {
     badgeClass(label) {
         return BADGE[label] || "text-bg-secondary";
     }
+    confidenceClass(c) {
+        return { high: "text-bg-danger", medium: "text-bg-warning" }[c.confidence] || "text-bg-light border";
+    }
+    confidenceLabel(c) {
+        return { high: "Sangat mirip", medium: "Mungkin sama" }[c.confidence] || "Sedikit mirip";
+    }
     levelClass(c) {
         return { exact: "border-danger", high: "border-warning", warn: "border-warning", low: "border-secondary", hierarchy: "border-info" }[c.match_level] || "";
     }

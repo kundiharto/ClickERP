@@ -16,7 +16,7 @@
                     <textarea class="form-control mb-2" rows="4" placeholder="Tempel alamat (mis. dari WhatsApp)…"
                               t-att-value="this.state.pasteText" t-on-input="(ev) => this.onPasteInput(ev)"/>
                     <button type="button" class="btn btn-sm btn-primary me-1" t-on-click="() => this.parsePaste()" t-att-disabled="this.state.parsing">Urai</button>
-                    <button t-if="this.state.global.external_parser" type="button" class="btn btn-sm btn-outline-secondary" t-on-click="() => this.parseExternal()">Parser eksternal</button>
+                    <button t-if="this.state.global.external_parser" type="button" class="btn btn-sm btn-outline-secondary" t-on-click="() => this.parseExternal()" t-att-disabled="this.state.parsing">Urai dengan AI</button>
                     <div t-if="this.state.parsed" class="mt-2">
                         <div class="d-flex align-items-center gap-2">
                             <span>Keyakinan:</span>

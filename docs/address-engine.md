@@ -39,7 +39,7 @@ Kolom alamat `res.partner` **tidak dihapus** dan tetap dipakai laporan/faktur ba
 | `snapshot_for_document(roles)` (`snapshotForDocument`) | JSON + teks cetak untuk dokumen |
 | `detect_duplicate_addresses(vals)` (`detectDuplicateAddresses`) | duplikat **lunak** (negara+kode pos sama, jalan ≥90% mirip); hanya peringatan |
 | `parse_raw_address(raw, country_id)` (`parseRawAddress`) | parser rule-based Indonesia (Jl./Gg./No./RT/RW/Kel./Kec./Kab./Kota/Prov.) + pola Singapura; keluaran `values`, `confidence`, `level`, `matched_by`, `warnings`, `unmatched` |
-| `external_parse` | hook `clickerp.address.external.parser` (**nonaktif bawaan**; modul lain mewarisinya dan menimpa `_provider_available`/`parse`) |
+| `external_parse` | mengurai alamat lewat `clickerp.ai.service` (**nonaktif bawaan**; perlu kunci AI; teks alamat dikirim ke penyedia AI; hasil berkeyakinan paling tinggi `medium`). Penyedia lain: warisi `clickerp.address.external.parser` |
 | `hygiene_summary / review_list / duplicates / auto_resolve` | API Address Hygiene, **hanya** grup `Administrator Alamat` |
 
 Semua SQL terparameterisasi (nilai lewat parameter; hanya nama tabel/kolom dari konstanta internal yang diinterpolasi).
@@ -58,7 +58,7 @@ docker-compose run --rm --entrypoint python -v /path/ke/data:/data:ro web /opt/o
 Hapus `--dry-run` untuk menyimpan. Jalankan 2× aman (idempoten). **Cadangkan DB produksi lebih dulu**; seed hanya menambah/menyesuaikan master wilayah, tidak menghapus apa pun.
 
 ## UI (Owl)
-`AddressInput` (widget `clickerp_address_input`): negara → label dinamis per negara, cascade bertingkat dengan pencarian (alias & salah ketik), reverse lookup kode pos (hanya mengisi kolom kosong), "Isi manual" → `needs_review`, Smart Paste (pratinjau + confidence; kolom tak cocok disorot bila confidence rendah), tombol parser eksternal hanya bila hook aktif, pratinjau cetak + lencana status, peringatan duplikat. Dipasang di: kontak (halaman *Alamat*, plus daftar multi-alamat), perusahaan, gudang, lead CRM (parsial), form alamat terpadu; `clickerp_address_snapshot` (read-only) di SO, PO, faktur, pengiriman; halaman **Pengaturan ▸ Mesin Alamat ▸ Address Hygiene**.
+`AddressInput` (widget `clickerp_address_input`): negara → label dinamis per negara, cascade bertingkat dengan pencarian (alias & salah ketik), reverse lookup kode pos (hanya mengisi kolom kosong), "Isi manual" → `needs_review`, Smart Paste (pratinjau + confidence; kolom tak cocok disorot bila confidence rendah), tombol "Urai dengan AI" hanya bila diaktifkan dan AI terpasang, pratinjau cetak + lencana status, peringatan duplikat. Dipasang di: kontak (halaman *Alamat*, plus daftar multi-alamat), perusahaan, gudang, lead CRM (parsial), form alamat terpadu; `clickerp_address_snapshot` (read-only) di SO, PO, faktur, pengiriman; halaman **Pengaturan ▸ Mesin Alamat ▸ Address Hygiene**.
 
 ## Pengaturan
 `clickerp_address.trgm_threshold` (0.05–0.95) dan `clickerp_address.external_parser_enabled` di Mesin Alamat ▸ Pengaturan Alamat.

@@ -3,6 +3,8 @@ Berjalan dengan env PENGGUNA tanpa sudo: hanya yang berhak mengelola field (ir.m
 import re
 import unicodedata
 
+from lxml import etree
+
 from odoo import models
 from odoo.exceptions import UserError
 
@@ -12,6 +14,8 @@ FIELD_TYPES = {
     'char': 'Teks pendek', 'text': 'Teks panjang', 'integer': 'Bilangan bulat', 'float': 'Desimal',
     'boolean': 'Ya/Tidak', 'date': 'Tanggal', 'datetime': 'Tanggal & jam', 'selection': 'Pilihan',
 }
+PLACES = {'form': 'formulir utama', 'tab': 'tab Kolom Tambahan'}
+TAB = 'clickerp_studio_extra'
 PREFIX = 'x_studio_'
 NAME_RE = re.compile(r'^x_studio_[a-z0-9_]{2,40}$')
 MAX_CUSTOM_PER_MODEL = 30
@@ -55,7 +59,10 @@ def clean_custom_field(env, d):
         [('model', '=', model), ('state', '=', 'manual'), ('name', '=like', PREFIX + '%')])
     if existing >= MAX_CUSTOM_PER_MODEL:
         raise ToolError(f'Batas {MAX_CUSTOM_PER_MODEL} kolom kustom per model tercapai.')
-    return {'model': model, 'label': label, 'type': ftype, 'name': name, 'options': options,
+    place = d.get('place') or 'form'
+    if place not in PLACES:
+        raise ToolError(f'place harus salah satu dari {sorted(PLACES)}.')
+    return {'model': model, 'label': label, 'type': ftype, 'name': name, 'options': options, 'place': place,
             'help': str(d.get('help') or '')[:200]}
 
 
@@ -77,11 +84,12 @@ class StudioCustomizer(models.AbstractModel):
             vals['selection_ids'] = [(0, 0, {'value': slugify(o) or str(i), 'name': o, 'sequence': i})
                                      for i, o in enumerate(c['options'])]
         field = self.env['ir.model.fields'].create(vals)
-        placed = self._refresh_form_view(c['model'])
+        placed = self._refresh_form_view(c['model'], {c['name']} if c['place'] == 'tab' else set())
         return field, placed
 
-    def _refresh_form_view(self, model):
-        """Satu view warisan per model berisi semua kolom x_studio_*; dibuat ulang tiap penambahan."""
+    def _refresh_form_view(self, model, tabbed=()):
+        """Satu view warisan per model berisi semua kolom x_studio_*; dibuat ulang tiap penambahan.
+        `tabbed` = kolom baru untuk tab Kolom Tambahan; kolom lama tetap di tempatnya."""
         View = self.env['ir.ui.view']
         base = View.search([('model', '=', model), ('type', '=', 'form'), ('mode', '=', 'primary')],
                            order='priority, id', limit=1)
@@ -91,11 +99,22 @@ class StudioCustomizer(models.AbstractModel):
         anchor = '//sheet' if '<sheet' in arch else '//form'
         names = self.env['ir.model.fields'].search(
             [('model', '=', model), ('state', '=', 'manual'), ('name', '=like', PREFIX + '%')], order='id').mapped('name')
-        body = ''.join(f'<field name="{n}"/>' for n in names)
-        new_arch = (f'<data><xpath expr="{anchor}" position="inside">'
-                    f'<group string="Kolom kustom">{body}</group></xpath></data>')
         name = f'ClickERP Studio: kolom kustom ({model})'
         view = View.search([('name', '=', name), ('model', '=', model)], limit=1)
+        tabbed = set(tabbed)
+        if view:
+            tabbed |= set(etree.fromstring(view.arch_base).xpath(f"//*[@name='{TAB}']//field/@name"))
+
+        def tags(wanted):
+            return ''.join(f'<field name="{n}"/>' for n in names if (n in tabbed) == wanted)
+        new_arch = '<data>'
+        if tags(False):
+            new_arch += f'<xpath expr="{anchor}" position="inside"><group string="Kolom kustom">{tags(False)}</group></xpath>'
+        if tags(True) and '<notebook' in arch:
+            new_arch += f'<xpath expr="(//notebook)[1]" position="inside"><page string="Kolom Tambahan" name="{TAB}"><group>{tags(True)}</group></page></xpath>'
+        elif tags(True):    # form tanpa tab: kelompok tersendiri di bawah
+            new_arch += f'<xpath expr="{anchor}" position="inside"><group string="Kolom Tambahan" name="{TAB}">{tags(True)}</group></xpath>'
+        new_arch += '</data>'
         if view:
             view.write({'arch_base': new_arch})
         else:

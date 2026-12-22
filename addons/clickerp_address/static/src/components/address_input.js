@@ -45,6 +45,7 @@ export class AddressInput extends Component {
 
     setup() {
         this.orm = useService("orm");
+        this.notification = useService("notification");
         this.timer = null;
         this.state = proxy({
             countries: [], cfg: null, global: { external_parser: false }, pasteOpen: false, pasteText: "", parsing: false,
@@ -295,9 +296,18 @@ export class AddressInput extends Component {
     }
     async parseExternal() {
         const raw = this.state.pasteText.trim();
-        const res = await rpc("/clickerp/address/external_parse", { raw, country_id: this.countryId || false });
-        if (!res.enabled) {
-            this.state.parsed = { ...(this.state.parsed || {}), warnings: [res.message] };
+        if (!raw) { return; }
+        this.state.parsing = true;
+        try {
+            const res = await rpc("/clickerp/address/external_parse", { raw, country_id: this.countryId || false });
+            if (res.enabled) {
+                this.state.rows = this.buildRows(res.result);
+                this.state.parsed = res.result;
+            } else {
+                this.notification.add(res.message, { type: "warning" });
+            }
+        } finally {
+            this.state.parsing = false;
         }
     }
     // Satu baris per bagian alamat: nilai sekarang, nilai hasil urai, dan pilihan dipakai atau tidak.

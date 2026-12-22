@@ -1,9 +1,11 @@
-"""Normalisasi nomor pengenal: SATU sumber untuk semua modul ClickERP (telepon, NPWP, NIK, NITKU).
+"""Normalisasi nomor pengenal: SATU sumber untuk semua modul ClickERP (telepon, NPWP, NIK, NITKU,
+rekening, nomor part, GTIN) dan teks polos untuk pencocokan.
 
 Fungsi murni tanpa ORM; aman untuk nilai kosong. Hasilnya untuk pencocokan, bukan untuk mengubah tampilan.
 Modul lain cukup `depends` ke clickerp_smartfill; jangan menulis salinan baru.
 """
 import re
+import unicodedata
 
 try:  # opsional: bila terpasang, dipakai untuk validasi nomor internasional
     import phonenumbers
@@ -14,6 +16,51 @@ except ImportError:  # pragma: no cover - bergantung lingkungan
 def digits(value):
     """Hanya angkanya: '01.234-5' → '012345'."""
     return re.sub(r'\D', '', str(value or ''))
+
+
+def strip_accents(text):
+    text = unicodedata.normalize('NFKD', text or '')
+    return ''.join(c for c in text if not unicodedata.combining(c))
+
+
+def plain_text(text):
+    """Huruf kecil, tanpa aksen, tanda baca → spasi (titik di dalam singkatan dibuang dulu), spasi tunggal."""
+    text = strip_accents(str(text or '')).lower()
+    text = text.replace('&', ' dan ')
+    text = re.sub(r"(?<=\w)\.(?=\w)", '', text)  # "s.t." → "st", "p.t" → "pt"
+    text = re.sub(r"[^a-z0-9]+", ' ', text)
+    return re.sub(r'\s+', ' ', text).strip()
+
+
+def compact(text):
+    """Nomor part, model, dan nomor dokumen: huruf kecil dan angka saja ('6ES7 214-1AG40' → '6es72141ag40')."""
+    return re.sub(r'[^a-z0-9]', '', (text or '').lower())
+
+
+def normalize_account(raw):
+    """Nomor rekening/IBAN: huruf besar dan angka saja, sama seperti `sanitized_account_number` Odoo."""
+    return re.sub(r'\W+', '', str(raw or '')).upper()
+
+
+# ------------------------------------------------------------ GTIN (EAN/UPC)
+
+def is_gtin(code):
+    """Kode polos dengan panjang GTIN dan digit pemeriksa yang benar."""
+    if not code.isdigit() or len(code) not in (8, 12, 13, 14):
+        return False
+    total = sum(int(d) * (3 if i % 2 == 0 else 1) for i, d in enumerate(reversed(code[:-1])))
+    return (10 - total % 10) % 10 == int(code[-1])
+
+
+def gtin_candidates(gtin):
+    """Variasi barcode produk yang setara dengan GTIN-14 (EAN-13, UPC-12, EAN-8 dengan nol di depan)."""
+    stripped = gtin.lstrip('0')
+    cands = {gtin, stripped}
+    for width in (8, 12, 13, 14):
+        if len(stripped) <= width:
+            cands.add(stripped.rjust(width, '0'))
+    cands.discard('')
+    return cands
 
 
 # ------------------------------------------------------------------ telepon

@@ -12,8 +12,17 @@ PRORATA = [('none', 'Tanpa Prorata'), ('constant_periods', 'Periode Konstan'), (
 class AccountAsset(models.Model):
     _name = 'account.asset'
     _description = 'Aset / Model Penyusutan'
-    _inherit = ['mail.thread', 'mail.activity.mixin']
+    _inherit = ['mail.thread', 'mail.activity.mixin', 'clickerp.smartfill.mixin']
     _order = 'acquisition_date desc, id desc'
+
+    # Preset sengaja tidak dipakai: Model Penyusutan sudah berperan sebagai preset aset.
+    _zf_ui_tier = {'name': 'primary', 'original_value': 'primary', 'acquisition_date': 'primary', 'model_id': 'primary', 'salvage_value': 'secondary',
+                   'method': 'secondary', 'method_number': 'secondary', 'method_period': 'secondary', 'account_asset_id': 'secondary',
+                   'account_depreciation_id': 'secondary', 'account_depreciation_expense_id': 'secondary', 'journal_id': 'secondary',
+                   'prorata_date': 'advanced', 'prorata_computation_type': 'advanced', 'method_progress_factor': 'advanced', 'company_id': 'advanced'}
+    _zf_required_on_stage = {'confirm': ['account_asset_id', 'account_depreciation_id', 'account_depreciation_expense_id', 'journal_id']}
+    _zf_derived = {f: 'model penyusutan' for f in ('method', 'method_number', 'method_period', 'account_asset_id', 'account_depreciation_id',
+                                                   'account_depreciation_expense_id', 'journal_id')}
 
     name = fields.Char('Nama Aset', required=True, tracking=True)
     active = fields.Boolean(default=True)
@@ -107,8 +116,9 @@ class AccountAsset(models.Model):
 
     def _check_accounts(self):
         for a in self:
-            if not (a.account_asset_id and a.account_depreciation_id and a.account_depreciation_expense_id and a.journal_id):
-                raise UserError(f'Aset “{a.name}”: lengkapi Akun Aset, Akun Penyusutan, Akun Beban Penyusutan, dan Jurnal (atau pilih Model Penyusutan).')
+            missing = a.zf_missing('confirm')
+            if missing:
+                raise UserError(f'Aset “{a.name}”: lengkapi {", ".join(missing)} (atau pilih Model Penyusutan).')
 
     def _move_vals(self, date, amount):
         self.ensure_one()

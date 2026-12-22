@@ -7,7 +7,8 @@ from odoo import api, fields, models
 from odoo.exceptions import UserError
 
 from odoo.addons.clickerp_ai.models.ai_core import NOT_CONFIGURED
-from odoo.addons.clickerp_smartfill.lib.identifiers import normalize_tax_id
+from odoo.addons.clickerp_smartfill.lib.identifiers import compact, normalize_tax_id
+from odoo.addons.clickerp_smartfill.models.parsers import hasil
 
 from .rules import parse_bill_text
 
@@ -58,6 +59,10 @@ class ResPartner(models.Model):
     clickerp_unchanged_count = fields.Integer('Validasi tanpa perubahan berturut-turut', readonly=True, copy=False)
 
 
+# isian kepala tagihan yang diisi pembaca dokumen
+READ_FIELDS = {'partner_id': 'Vendor', 'ref': 'Nomor tagihan', 'invoice_date': 'Tanggal tagihan', 'invoice_date_due': 'Jatuh tempo', 'currency_id': 'Mata uang'}
+
+
 class AccountMove(models.Model):
     _inherit = 'account.move'
 
@@ -65,6 +70,29 @@ class AccountMove(models.Model):
     clickerp_digitize_pending = fields.Boolean(copy=False)
     clickerp_needs_review = fields.Boolean('Hasil baca perlu ditinjau', copy=False, readonly=True)
     clickerp_snapshot = fields.Text(copy=False)
+    clickerp_read_info = fields.Text(copy=False, readonly=True)   # {field: {value, source, confidence}} dari pembacaan terakhir
+    clickerp_check_fields = fields.Char('Perlu dicek', compute='_compute_clickerp_check_fields')
+
+    @api.depends('clickerp_read_info', 'state', *READ_FIELDS)
+    def _compute_clickerp_check_fields(self):
+        """Isian hasil baca yang belum pasti dan belum diubah pengguna."""
+        for m in self:
+            info = m._clickerp_read_info() if m.state == 'draft' else {}
+            m.clickerp_check_fields = ', '.join(
+                label for name, label in READ_FIELDS.items()
+                if name in info and info[name]['confidence'] != 'high' and info[name]['value'] == m._clickerp_plain_value(name)) or False
+
+    def _clickerp_plain_value(self, name):
+        value = self[name]
+        return value.id if self._fields[name].type == 'many2one' else str(value or '')
+
+    def _clickerp_read_info(self):
+        self.ensure_one()
+        return json.loads(self.clickerp_read_info or '{}')
+
+    def _clickerp_read_meta(self):
+        """{field: {source, confidence}} untuk tiap isian yang diisi pembaca dokumen."""
+        return {name: {'source': i['source'], 'confidence': i['confidence']} for name, i in self._clickerp_read_info().items()}
 
     # ------------------------------------------------------------------ ekstraksi
     def _clickerp_pick_attachment(self):
@@ -116,14 +144,18 @@ class AccountMove(models.Model):
                 raise
         return self._clickerp_read_rules(att), 'rules'
 
+    @staticmethod
+    def _clickerp_same_tax_id(one, other):
+        """Sama persis tanpa tanda baca, atau NPWP 15 digit lama = 16 digit berawalan 0."""
+        a, b = compact(one), compact(other)
+        return bool(a and b) and (a == b or bool(normalize_tax_id(a)) and normalize_tax_id(a) == normalize_tax_id(b))
+
     def _clickerp_find_partner(self, data):
         """(vendor pasti, nama kandidat mirip). Hanya NPWP sama atau nama persis (tunggal) yang dianggap pasti."""
         Partner = self.env['res.partner']
-        vat = ''.join(ch for ch in (data.get('vendor_tax_id') or '') if ch.isalnum())
-        if vat:
-            key = normalize_tax_id(vat)   # NPWP 15 digit lama = 16 digit berawalan 0
+        if compact(data.get('vendor_tax_id')):
             for p in Partner.search([('vat', '!=', False)]):
-                if ''.join(ch for ch in p.vat if ch.isalnum()) == vat or (key and normalize_tax_id(p.vat) == key):
+                if self._clickerp_same_tax_id(p.vat, data['vendor_tax_id']):
                     return p, []
         name = (data.get('vendor_name') or '').strip()
         if not name:
@@ -146,17 +178,20 @@ class AccountMove(models.Model):
         self.ensure_one()
         notes = []
         vals = {}
+        info = {}
         has_lines = bool(self.invoice_line_ids.filtered(lambda x: x.display_type == 'product'))
 
-        def offer(field, value, label, shown, empty):
+        def offer(field, value, label, shown, empty, got=None):
             if empty:
                 vals[field] = value
+                info[field] = got or hasil(value, 'ai' if source == 'ai' else 'rule', 'medium')
             elif (self[field].id if field.endswith('_id') else self[field]) != value:
                 notes.append(f'{label} di dokumen: {shown}. Isian Anda tidak diubah.')
 
         partner, similar = self._clickerp_find_partner(data)
         if partner:
-            offer('partner_id', partner.id, 'Vendor', partner.display_name, not self.partner_id)
+            offer('partner_id', partner.id, 'Vendor', partner.display_name, not self.partner_id,
+                  hasil(partner.id, 'lookup', 'high' if self._clickerp_same_tax_id(partner.vat, data.get('vendor_tax_id')) else 'medium'))
         elif data.get('vendor_name') and not self.partner_id:
             hint = f' Yang mirip: {", ".join(similar)}.' if similar else ''
             notes.append(f'Vendor “{data["vendor_name"]}” tidak ditemukan; pilih atau buat mitra secara manual.{hint}')
@@ -172,7 +207,7 @@ class AccountMove(models.Model):
             offer('invoice_date_due', due, 'Jatuh tempo', due, default_due)
         cur = self.env['res.currency'].search([('name', '=', (data.get('currency') or '').upper())], limit=1)
         if cur:
-            offer('currency_id', cur.id, 'Mata uang', cur.name, not has_lines)
+            offer('currency_id', cur.id, 'Mata uang', cur.name, not has_lines, hasil(cur.id, 'lookup', 'high'))
         elif data.get('currency'):
             notes.append(f'Mata uang “{data["currency"]}” tidak aktif; dipakai mata uang bawaan.')
         lines = []
@@ -192,6 +227,7 @@ class AccountMove(models.Model):
         elif lines:
             notes.append('Tagihan sudah punya baris; baris dari dokumen tidak dimasukkan.')
         self.write(vals)
+        self.clickerp_read_info = json.dumps({name: dict(got, value=self._clickerp_plain_value(name)) for name, got in info.items()}, default=str)
         total = data.get('total')
         if source == 'rules':
             notes.append('Dibaca tanpa AI: hanya kepala tagihan; lengkapi baris barang/jasa dan pajaknya.')

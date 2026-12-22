@@ -85,6 +85,11 @@ class AiService(models.AbstractModel):
             raise UserError(self.env._('Batas pemakaian AI per jam tercapai. Coba lagi nanti.'))
 
     @api.model
+    def is_configured(self):
+        """True bila AI aktif dan penyedianya sudah diatur; untuk menampilkan atau menyembunyikan tombol AI."""
+        return self.env['clickerp.ai.conversation']._get_provider() is not None
+
+    @api.model
     def complete(self, purpose, system, messages, tools=None, max_tokens=2048, redact=None):
         """Panggil model AI. `purpose` (mis. 'documents.ai_sort') dicatat di log. Mengembalikan respons mentah penyedia."""
         provider = self.env['clickerp.ai.conversation']._get_provider()

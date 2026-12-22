@@ -50,7 +50,7 @@ Bagian yang dipakai bersama oleh seluruh aplikasi. Asisten AI dibahas di [Penyed
 
 **Batasan saat ini**
 
-- Kolom kustom masih membutuhkan AI.
+- Kolom kustom hanya bisa ditambah administrator, dan tidak bisa dihapus dari Studio.
 
 ## Panduan pengguna
 

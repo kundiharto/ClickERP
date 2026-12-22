@@ -16,7 +16,7 @@
                         <div class="d-flex align-items-center gap-2 flex-wrap">
                             <b t-out="c.name"/>
                             <span t-if="c.parent_name" class="text-muted small">di bawah <t t-out="c.parent_name"/></span>
-                            <span class="text-muted small">skor <t t-out="Math.round(c.score * 100)"/>%</span>
+                            <span class="badge" t-att-class="this.confidenceClass(c)" t-att-title="'Skor ' + Math.round(c.score * 100) + '%'" t-out="this.confidenceLabel(c)"/>
                             <span t-foreach="c.reason_labels" t-as="lbl" t-key="lbl" class="badge" t-att-class="this.badgeClass(lbl)" t-out="lbl"/>
                         </div>
                         <div t-if="c.suggestion" class="small text-info mt-1">

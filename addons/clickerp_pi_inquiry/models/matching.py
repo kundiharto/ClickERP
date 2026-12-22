@@ -5,16 +5,14 @@ import json
 from odoo import api, fields, models
 from odoo.exceptions import AccessError
 
-from odoo.addons.clickerp_partner_dedupe.services import normalizer as nz
-from odoo.addons.clickerp_pi_core.models.util import compact
+from odoo.addons.clickerp_smartfill.lib.identifiers import compact, plain_text
 
 THRESHOLD = 60
 MAX_MATCHES = 5
 SEARCHABLE_STATES = ('candidate', 'under_review', 'approved', 'active', 'discontinued')
 
 
-def norm(text):
-    return nz._plain(text)
+norm = plain_text
 
 
 class ProductTemplate(models.Model):
