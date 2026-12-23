@@ -1,0 +1,69 @@
+---
+title: Membaca dashboard
+description: Membaca angka utama, membandingkan periode, dan menemukan hal yang perlu ditangani.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa membaca kondisi usaha dan menelusuri asal setiap angka."
+  peran="Semua orang, terutama pemilik usaha"
+  letak="Ringkasan"
+  waktu="5 menit"
+>
+- Anda masuk sebagai Ratna.
+- Angka di bab ini muncul setelah [studi kasus](../../kasus/1-permintaan/) selesai. Bila Anda baru mulai, angkanya masih kecil atau nol.
+</InfoBab>
+
+## Memilih yang ingin dilihat
+
+**Ringkasan** adalah halaman pertama setelah masuk.
+
+<Layar nama="mulai/03-dashboard" alt="Dashboard dengan sudut pandang, kartu angka utama, dan rentang waktu yang ditandai" ket="1: sudut pandang. 2: angka utama. 3: rentang waktu." />
+
+<Steps>
+1. Pilih sudut pandangnya, misalnya **Perusahaan** atau **Keuangan**.
+2. Pilih rentang waktunya. Awalnya **Bulan ini**.
+3. Klik angka mana pun untuk membuka dokumen yang membentuknya.
+</Steps>
+
+Sudut pandang yang muncul mengikuti peran Anda. Dimas hanya melihat **Penjualan** dan **Ruang Kerja Saya**.
+
+<Hasil>
+Mengeklik **Total Pendapatan** membuka daftar faktur dengan jumlah yang sama. Anda selalu bisa memeriksa dari mana sebuah angka berasal.
+</Hasil>
+
+## Membaca perbandingan
+
+Setiap angka dibandingkan dengan jumlah hari yang sama pada periode sebelumnya. Misalnya 1–23 Desember dibandingkan dengan 1–23 November. Tulisan **Belum ada pembanding** berarti periode sebelumnya masih kosong.
+
+Ikon **ⓘ** di sebelah judul kartu menyebutkan sumber datanya.
+
+## Melihat yang perlu ditangani
+
+Gulir ke bawah sampai **Perlu Perhatian**. Isinya hal yang sebaiknya ditangani lebih dulu, misalnya saldo kas yang diprakirakan negatif atau barang yang hampir habis.
+
+<Layar nama="mulai/04-perhatian" alt="Bagian bawah dashboard dengan kartu Perlu Perhatian" />
+
+## Melihat keuangan
+
+<Layar nama="mulai/05-keuangan" alt="Sudut pandang Keuangan dengan piutang, hutang, dan arus pembayaran" />
+
+Angka di sini berasal dari faktur, tagihan, dan pembayaran yang sudah dicatat. Untuk laba rugi dan neraca yang lengkap, buka [Laporan dan tutup buku](../../aplikasi/laporan-dan-tutup-buku/).
+
+<Aside title="Dashboard bukan tempat mengubah data">
+Anda bisa mengeklik apa saja tanpa takut mengubah angka. Untuk memperbaiki angka yang salah, perbaiki dokumennya.
+</Aside>
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| Angka tidak berubah setelah dokumen baru dibuat | Halaman belum dimuat ulang | Klik tombol muat ulang di sebelah rentang waktu |
+| Kotak **Oops!** muncul saat berganti sudut pandang | Gangguan tampilan yang sudah kami catat | Klik **Tutup**. Angkanya tetap benar |
+| Pendapatan masih nol padahal ada pesanan | Pendapatan dihitung dari faktur, bukan pesanan | Buat dan konfirmasi fakturnya |
+| Sudut pandang **Perusahaan** tidak ada | Perlu hak penjualan dan akuntansi sekaligus | Pakai sudut pandang bidang Anda |
+
+<LinkCard title="Lanjut: Panduan di layar dan isian cepat" description="ClickERP menunjukkan langkah berikutnya di setiap dokumen." href="../panduan-dan-isian-cepat/" />

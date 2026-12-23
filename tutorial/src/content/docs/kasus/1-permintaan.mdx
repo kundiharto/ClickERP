@@ -1,0 +1,96 @@
+---
+title: 1. Permintaan pelanggan masuk
+description: Pesan dari klinik diubah menjadi catatan permintaan yang bisa ditindaklanjuti.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini permintaan klinik tercatat, produknya sudah dicocokkan, dan peluangnya tampil di CRM."
+  peran="Staf Penjualan & Pemasaran"
+  letak="Produk Intelijen ▸ Inquiry ▸ Ruang Kerja Inquiry"
+  waktu="10 menit"
+>
+- Anda masuk sebagai Dimas.
+</InfoBab>
+
+Pagi ini Dimas menerima email dari Laras, Kepala Pengadaan PT Klinik Sehat Bersama:
+
+> Selamat pagi, saya Laras Anggraini dari PT Klinik Sehat Bersama.
+> Email: laras@kliniksehat.example.com
+> Kami butuh:
+> 4 unit AC Split 1 PK
+> 10 unit Pembersih Udara SK-200
+> Mohon penawarannya. Terima kasih.
+
+Dimas mencatatnya sebagai **Inquiry**, yaitu catatan tentang apa yang diminta pelanggan. Ia tidak perlu mengetik ulang.
+
+## Mencatat permintaan
+
+<Steps>
+1. Klik **Produk Intelijen** di menu kiri, lalu **Baru**.
+2. Salin seluruh pesan Laras, tempel di kotak **Isian Cepat** (1), lalu klik **Baca Teks** (2).
+
+   <Layar nama="prospek/01-tempel" alt="Formulir Inquiry baru dengan pesan Laras di kotak Isian Cepat dan tombol Baca Teks" />
+
+3. Periksa hasilnya. Baris kuning bertanda **Perlu dicek** (1) berarti ClickERP menebak. Pastikan pelanggannya memang PT Klinik Sehat Bersama.
+4. Klik **Terapkan** (2). Inquiry langsung tersimpan.
+
+   <Layar nama="prospek/02-hasil-bacaan" alt="Hasil bacaan berisi email, pelanggan, dan dua kebutuhan, dengan tanda Perlu dicek pada baris pelanggan" />
+</Steps>
+
+## Mencocokkan produk
+
+<Steps>
+1. Muat ulang halaman supaya kotak **Langkah Anda** menampilkan langkah terbaru.
+2. Klik **Cocokkan Produk** (1). Lead (2) dan pelanggan (3) sudah terisi sendiri.
+
+   <Layar nama="prospek/03-inquiry" alt="Inquiry INQ-0001 dengan tombol Cocokkan Produk, lead, dan pelanggan PT Klinik Sehat Bersama yang sudah terisi" />
+
+3. Di tab **Kebutuhan**, klik baris **AC Split 1 PK**. Klik **Pilih** (1) di samping produk yang tepat.
+
+   <Layar nama="prospek/04-kecocokan" alt="Jendela Kebutuhan menampilkan produk AC Split 1 PK dengan skor 92 dan tombol Pilih" />
+
+4. Baca **Langkah Berikutnya** (1). AC ini belum punya harga jual yang disetujui, jadi belum siap ditawarkan.
+
+   <Layar nama="prospek/05-harga" alt="Jendela Kebutuhan setelah produk dipilih, dengan langkah berikutnya membuat versi penawaran" />
+
+5. Klik **Simpan**, lalu ulangi langkah 3 untuk **Pembersih Udara SK-200**.
+</Steps>
+
+## Menampilkannya di CRM
+
+Lead dari Inquiry baru tampil di Pipeline setelah diubah menjadi peluang.
+
+<Steps>
+1. Klik nama lead di isian **Lead / Peluang**.
+2. Klik **Konversi Menjadi Peluang** (1).
+
+   <Layar nama="prospek/06-lead" alt="Lead permintaan produk dari klinik dengan tombol Konversi Menjadi Peluang" />
+
+3. Klik **CRM** di menu kiri. Peluangnya ada di kolom **Baru** (1).
+
+   <Layar nama="prospek/07-pipeline" alt="Pipeline CRM dengan kartu permintaan produk PT Klinik Sehat Bersama di kolom Baru" />
+</Steps>
+
+<Aside type="tip" title="Kotak Duplicate Radar">
+Kotak kuning di halaman lead memberi tahu bahwa kontak serupa sudah ada. Kali ini wajar, karena klinik memang sudah terdaftar. Klik **Pakai data yang ada** hanya bila Anda terlanjur membuat kontak baru.
+</Aside>
+
+<Hasil>
+- Inquiry **INQ-0001** berstatus **Menganalisis**, berisi dua kebutuhan yang produknya sudah dipilih.
+- Peluang untuk klinik tampil di Pipeline milik Dimas.
+- AC menunggu harga jual. Itu pekerjaan bab berikutnya.
+</Hasil>
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| Pelanggan tidak terbaca | Nama perusahaannya belum ada di Kontak | Isi **Nama Pelanggan Baru** |
+| Satu kebutuhan tidak terbaca | Jumlah dan nama barang tidak satu baris | Klik **Tambahkan baris** di tab **Kebutuhan** |
+| Tidak ada produk yang cocok | Barangnya belum pernah dijual | Klik **Minta Discovery** agar bagian pembelian mencarikan |
+
+<LinkCard title="Lanjut: Mencari pemasok dan menentukan harga" description="Bayu mencatat harga pemasok, Ratna menyetujui harga jualnya." href="../2-sourcing-harga/" />

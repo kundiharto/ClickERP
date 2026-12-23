@@ -1,0 +1,104 @@
+---
+title: 9. Purnajual, langganan, dan promosi
+description: Menangani keluhan klinik, menawarkan perawatan bulanan, dan menyiapkan email untuk pelanggan baru.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import TautanBab from '../../../components/TautanBab.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa mencatat keluhan, membuat langganan bulanan, dan menyiapkan kampanye email."
+  peran="Agen Layanan Pelanggan, lalu Staf Penjualan & Pemasaran"
+  letak="Helpdesk ▸ Tiket · Langganan · Otomasi Pemasaran"
+  waktu="15 menit"
+>
+- Pesanan klinik sudah dikirim, dipasang, dan difakturkan. Lihat [Faktur, pembayaran, dan pajak](../7-faktur-pajak/).
+- Anda masuk sebagai Fajar.
+</InfoBab>
+
+## Menangani keluhan
+
+Klinik menelepon: AC di ruang tunggu kurang dingin. Fajar mencatatnya sebagai tiket supaya tidak terlupa.
+
+<Steps>
+1. Klik **Helpdesk** di menu kiri, lalu **Tiket ▸ Semua Tiket**.
+2. Klik **Baru**. Di **Subjek tiket**, tulis `AC ruang tunggu kurang dingin`.
+3. Di **Pelanggan**, pilih **PT Klinik Sehat Bersama**. Di **Penanggung Jawab**, pilih **Fajar Nugroho**. Lalu simpan.
+
+   <Layar nama="purnajual/01-tiket" alt="Tiket TKT-00001 dengan Pelanggan, Buat Tugas Lapangan, dan Tutup Tiket yang ditandai" />
+
+4. Perlu datang ke lokasi? Klik **Buat Tugas Lapangan**. Judul dan pelanggannya ikut terisi.
+
+   <Layar nama="purnajual/02-tugas" alt="Tugas lapangan yang dibuat dari tiket TKT-00001" />
+
+5. Kerjakan tugasnya seperti saat [pemasangan](../6-pengiriman/#memasang-di-tempat-pelanggan).
+6. Kembali ke tiketnya, lalu klik **Tutup Tiket**.
+</Steps>
+
+<Hasil>
+Tiket **TKT-00001** ditutup. Semua orang di tim layanan bisa melihat apa keluhannya dan siapa yang menanganinya.
+</Hasil>
+
+## Menawarkan perawatan bulanan
+
+Klinik setuju AC-nya dirawat setiap bulan. Masuk sebagai Dimas.
+
+<Steps>
+1. Klik **Langganan** di menu kiri, lalu klik **Baru**.
+2. Di **Pelanggan**, pilih **PT Klinik Sehat Bersama**.
+3. Di **Plan Berulang**, pilih **Bulanan**. Isian inilah yang membuat penawaran menjadi langganan.
+4. Klik **Tambahkan Baris**, lalu pilih **Perawatan AC Berkala** sebanyak 1.
+5. Klik **Konfirmasi**.
+</Steps>
+
+<Layar nama="purnajual/03-langganan" alt="Penawaran S00003 dengan Plan Berulang Bulanan dan tombol Konfirmasi yang ditandai" />
+
+Buka tab **Langganan** untuk melihat jadwalnya.
+
+<Layar nama="purnajual/04-berjalan" alt="Tab Langganan pada S00003 dengan Faktur Berikutnya dan MRR yang ditandai" ket="1: kapan faktur berikutnya dibuat. 2: pendapatan tetap per bulan." />
+
+<Hasil>
+- Langganan **S00003** berstatus **Dalam Proses**, Rp 666.000,00 per bulan termasuk pajak.
+- **MRR** Rp 600.000,00 adalah pendapatan tetap per bulan. **ARR** Rp 7.200.000,00 adalah nilainya setahun.
+- Fakturnya dibuat otomatis setiap bulan. Pembayarannya tetap dicatat seperti faktur biasa.
+</Hasil>
+
+<Aside title="Fakturnya belum muncul di server latihan?">
+Pekerjaan otomatis sengaja dimatikan di server latihan supaya data contoh tidak berubah sendiri.
+</Aside>
+
+## Menyapa pelanggan baru
+
+Dimas ingin setiap pelanggan baru mendapat email sambutan, lalu email lanjutan bila email pertama dibuka.
+
+<Steps>
+1. Klik **Otomasi Pemasaran** di menu kiri, lalu klik **Baru**.
+2. Beri nama `Sapa pelanggan baru`, lalu klik **Muat Templat**.
+3. Pilih **Pemasaran — Alur Sambutan**, lalu klik **Gunakan Templat Ini**.
+
+   <Layar nama="purnajual/05-templat" alt="Jendela Muat Templat dengan Pemasaran — Alur Sambutan yang dipilih" />
+
+4. Buka tab **Aktivitas** dan baca urutannya: email sambutan, jeda 3 hari, lalu cabang menurut email yang dibuka.
+</Steps>
+
+<Layar nama="purnajual/06-kampanye" alt="Kampanye Sapa pelanggan baru dengan tombol Tes dan Mulai yang ditandai" ket="1: coba pada satu orang. 2: jalankan untuk semua yang cocok." />
+
+<Aside type="caution" title="Klik Tes dulu, jangan langsung Mulai">
+**Mulai** mendaftarkan semua kontak yang cocok dan mengirimkan emailnya. Ganti isi email bawaan dan persempit **Filter** di tab **Pendaftaran** sebelum memulainya. Caranya ada di <TautanBab id="aplikasi/otomasi-pemasaran" />.
+</Aside>
+
+Ingin mengirim lewat WhatsApp? Templatnya ada di jendela yang sama. Nomor dan izinnya perlu disiapkan lebih dulu, lihat <TautanBab id="aplikasi/whatsapp" />.
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| Tab **Langganan** tidak ada | **Plan Berulang** masih kosong | Isi sebelum mengeklik **Konfirmasi** |
+| Tombol **Tagih Sekarang** tidak ada | Perlu hak pengelola Langganan | Tunggu faktur otomatis, atau minta administrator mengisi **Langganan** di [Hak Akses](../../mulai/pengguna-dan-peran/) Anda |
+| Pelanggan berhenti berlangganan | – | Klik **Tutup Langganan**, lalu pilih alasannya |
+
+## Bab terkait
+
+<LinkCard title="Lanjut: Tim, gaji, dokumen, dan persetujuan" description="Pekerjaan di dalam perusahaan yang mendukung semua ini." href="../10-tim/" />

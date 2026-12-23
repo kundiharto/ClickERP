@@ -29,7 +29,7 @@ env.company.write({
     "phone": "+62 22 5550 0112", "email": "halo@sejukkarya.example.com", "website": "https://sejukkarya.example.com",
 })
 env.company.partner_id.tz = wib
-env.ref("base.user_admin").write({"tz": wib, "email": "admin@sejukkarya.example.com"})
+env.ref("base.user_admin").write({"tz": wib, "email": "admin@sejukkarya.example.com", "login": "admin@sejukkarya.example.com", "password": SANDI, "tour_enabled": False})
 
 # --- Orang ---------------------------------------------------------------------------------------------------------
 ORANG = [
@@ -39,7 +39,7 @@ ORANG = [
     ("wulan", "Wulan Handayani", "Staf Gudang", "Pembelian & Gudang", ["role_supply"]),
     ("agus", "Agus Setiawan", "Supervisor Produksi", "Produksi", ["role_production"]),
     ("maya", "Maya Puspita", "Akuntan", "Keuangan", ["role_accountant"]),
-    ("nina", "Nina Kartika", "Staf SDM", "SDM", ["role_hr"]),
+    ("nina", "Nina Kartika", "Kepala SDM", "SDM", ["role_hr_manager"]),
     ("fajar", "Fajar Nugroho", "Teknisi & Layanan", "Layanan", ["role_service"]),
 ]
 orang = {}
@@ -54,6 +54,9 @@ for kunci, nama, jabatan, bagian, peran in ORANG:
         "name": nama, "user_id": user.id, "department_id": dept.id, "job_title": jabatan, "work_email": user.email, "tz": wib,
     })
     orang[kunci] = user
+# Tidak ada paket peran yang memuat dua hak ini, jadi diberikan langsung kepada orangnya.
+orang["ratna"].write({"group_ids": [(4, env.ref("clickerp_pi_core.group_pi_pricing_approver").id)]})
+orang["fajar"].write({"group_ids": [(4, env.ref("clickerp_pi_core.group_pi_technical").id)]})
 
 # --- Pelanggan dan pemasok -----------------------------------------------------------------------------------------
 def mitra(kunci, nama, kota, jalan, telepon, surel, **lain):

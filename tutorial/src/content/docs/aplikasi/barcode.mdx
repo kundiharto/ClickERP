@@ -1,0 +1,108 @@
+---
+title: Barcode
+description: Menerima, mengirim, dan menghitung barang dengan alat pemindai di ClickERP.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa mencatat barang masuk, barang keluar, dan hitungan stok dengan memindai."
+  peran="Staf Pembelian & Gudang"
+  letak="Barcode"
+  waktu="10 menit"
+>
+- Data contoh gudang sudah dimuat, dan setiap barang contoh sudah punya nomor barcode.
+- Anda masuk sebagai Wulan. Hitungan stok diterapkan oleh Ratna.
+- Alat pemindai tidak wajib. Kodenya bisa diketik di kotak bagian bawah layar.
+</InfoBab>
+
+Truk PT Dingin Makmur Distribusi datang membawa 5 AC. Wulan berdiri di pintu gudang dengan alat pemindai di tangan, jadi ia tidak perlu bolak-balik ke meja komputer.
+
+## Mengenal layarnya
+
+Klik **Barcode** di menu kiri.
+
+<Layar nama="barcode/01-utama" alt="Layar utama Barcode dengan kotak Penerimaan, Penyesuaian Inventaris, dan kotak pindai di bagian bawah yang ditandai" ket="1: daftar tugas terima. 2: hitung stok. 3: hasil pindaian masuk ke sini, atau ketik kodenya lalu tekan Enter." />
+
+Alat pemindai bekerja seperti papan ketik yang sangat cepat. Sambungkan ke komputer, lalu langsung pakai. Tombol **Kamera** memakai kamera perangkat, tetapi hanya di peramban yang mendukungnya. Kamera dan alat pemindai sungguhan tidak kami coba di latihan ini. Semua kode di bab ini diketik.
+
+## Menerima barang
+
+Setiap barang dipindai satu kali. Tiap pindaian menambah satu.
+
+<Steps>
+1. Pindai nomor tugasnya, atau ketik `WH/IN/00003` lalu tekan **Enter**. Tugas penerimaan terbuka.
+2. Pindai barcode di dus AC, atau ketik `2000000000015` lalu tekan **Enter**. Angkanya menjadi 1 / 5.
+3. Ulangi untuk dus berikutnya sampai 5 / 5.
+
+   <Layar nama="barcode/02-pindai" alt="Tugas WH/IN/00003 setelah tiga pindaian: 3 dari 5 AC, dengan ikon pensil dan tombol Validasi yang ditandai" ket="1: sudah dipindai dari yang diminta. 2: ubah jumlahnya dengan tangan. 3: selesai." />
+
+4. Klik **Validasi**.
+</Steps>
+
+<Hasil>
+Label di samping nomor tugas menjadi **Selesai** dan angkanya **5 / 5**. Stok AC bertambah 5.
+</Hasil>
+
+Layar memberi tanda setelah setiap pindaian: hijau bila cocok, kuning bila perlu perhatian, dan merah bila kodenya tidak dikenal.
+
+<Aside type="tip" title="Barangnya banyak dalam satu dus?">
+Pindai sekali, lalu klik ikon pensil dan ketik jumlahnya. Klik **Simpan**.
+</Aside>
+
+Pengiriman ke pelanggan caranya sama. Pindai nomor tugas kirimnya, misalnya `WH/OUT/00002`, lalu pindai barangnya.
+
+## Menghitung stok
+
+<Steps>
+1. Klik **Barcode** untuk kembali, lalu klik **Penyesuaian Inventaris**.
+2. Pindai satu kipas, atau ketik `2000000000053`. Barisnya muncul dengan jumlah 1.
+3. Pindai satu per satu, atau klik barisnya dan ketik jumlah hasil hitungan. Isi 19.
+4. Klik **Tampilkan jumlah sistem** untuk membandingkan dengan catatan.
+</Steps>
+
+<Layar nama="barcode/03-hitung" alt="Penyesuaian Inventaris berisi Kipas 12 Inci dengan jumlah terhitung 19 dan jumlah sistem 20" ket="1: barang yang dihitung. 2: tampilkan atau sembunyikan jumlah menurut catatan." />
+
+Stok belum berubah. Wulan hanya mengusulkan hitungannya. Yang boleh menerapkan adalah Administrator Barcode. Di perusahaan contoh, itu Ratna.
+
+<Steps>
+1. Masuk sebagai Ratna, lalu buka **Barcode ▸ Penyesuaian Inventaris**. Hitungan Wulan sudah ada di sana.
+2. Klik **Terapkan**, lalu setujui pertanyaannya.
+</Steps>
+
+<Layar nama="barcode/04-terapkan" alt="Penyesuaian Inventaris di akun Ratna dengan tombol Terapkan yang ditandai" />
+
+<Hasil>
+Daftar menjadi kosong dengan tulisan **Belum ada hitungan.** Stok kipas sekarang 19.
+</Hasil>
+
+## Mencetak label
+
+**Cetak Label** di layar utama menyiapkan label produk, lokasi, lot/serial, dan operasi. Centang yang dibutuhkan, lalu klik **Cetak**. Produk bertanda **tanpa barcode** perlu diisi nomor barcodenya dulu di data produk.
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| Kode "…" tidak dikenal | Barcode itu belum dimiliki produk mana pun | Minta pengelola produk mengisi barcodenya |
+| "Produk tidak ada pada permintaan" | Barang itu tidak ada di tugas ini, tetapi tetap ditambahkan ke daftar | Klik ikon pensil di barisnya, lalu **Hapus baris** |
+| Jumlahnya melebihi permintaan dan barisnya menjadi kuning | Ada dus yang terpindai dua kali | Klik ikon pensil, lalu betulkan jumlahnya |
+| Muncul **Buat backorder?** saat **Validasi** | Belum semua barang dipindai | **Kembali memindai**, atau **Buat backorder** bila sisanya menyusul |
+| Tombol **Terapkan** tidak ada | Anda bukan Administrator Barcode | Minta pengelola gudang menerapkannya |
+
+## Latihan
+
+Buka pengiriman `WH/OUT/00002` untuk kafe dan pindai 1 AC serta 2 pembersih udara. Barcode pembersih udara `2000000000022`. Jangan divalidasi. Angka apa yang tampil?
+
+<details>
+<summary>Cocokkan jawabannya</summary>
+
+AC **1 / 1** dan pembersih udara **2 / 2**.
+
+</details>
+
+## Bab terkait
+
+<LinkCard title="Inventaris" description="Pekerjaan yang sama lewat layar biasa, ditambah pembuangan dan laporan stok." href="../inventaris/" />

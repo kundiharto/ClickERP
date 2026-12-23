@@ -1,0 +1,89 @@
+---
+title: Tanya jawab
+description: Jawaban singkat untuk pertanyaan yang paling sering muncul saat memakai ClickERP.
+---
+import TautanBab from '../../../components/TautanBab.astro';
+
+## Layar dan menu
+
+### Mengapa menu saya berbeda dengan gambar di tutorial?
+
+Menu mengikuti peran Anda. Dimas tidak melihat menu keuangan, dan Maya tidak melihat menu penjualan. Bila Anda memang membutuhkannya, minta administrator menambah peran. Lihat <TautanBab id="mulai/pengguna-dan-peran" />.
+
+### Ada menu yang tidak saya temukan di bagian atas
+
+Di layar yang sempit, sisa menunya tersimpan di balik tombol **+** di sebelah kanan. Contohnya **Pajak Indonesia** di **Penagihan**.
+
+### Kotak Langkah Anda masih menyebut langkah lama
+
+Muat ulang halamannya. Kotak itu belum berganti sendiri setelah sebuah tombol diklik.
+
+### Mengapa beberapa tombol berbahasa Inggris?
+
+Sebagian kecil layar belum diterjemahkan, misalnya **Create Payment** dan **Produce**. Tutorial ini menulis nama tombol persis seperti di layar supaya mudah dicari.
+
+## Penjualan dan gudang
+
+### Bolehkah menawarkan barang yang stoknya habis?
+
+Boleh. Stok baru berkurang saat gudang memvalidasi pengiriman. Lihat <TautanBab id="aplikasi/penawaran-dan-pesanan" />.
+
+### Pesanan terlanjur dikonfirmasi. Bagaimana membatalkannya?
+
+Buka pesanannya, klik **Batal**, pilih **Ya, batalkan pesanan**, lalu **Tetapkan jadi Penawaran** bila ingin memperbaikinya.
+
+### Lead dari Inquiry tidak muncul di CRM
+
+Pipeline hanya menampilkan peluang. Buka lead lewat tautan di Inquiry, lalu klik **Konversi Menjadi Peluang**. Lihat <TautanBab id="kasus/1-permintaan" />.
+
+### Muncul pertanyaan tentang SMS saat mengirim barang
+
+Pilih **Nonaktifkan SMS** bila Anda tidak ingin mengirim SMS ke pelanggan. Pengirimannya tetap selesai. Lihat <TautanBab id="kasus/6-pengiriman" />.
+
+## Keuangan dan pajak
+
+### Pelanggan sudah membayar. Mengapa saldo bank masih nol?
+
+Pembayarannya sudah dicatat, tetapi belum dicocokkan dengan mutasi bank. Lihat <TautanBab id="kasus/8-laporan" />.
+
+### Mengapa pajak tertulis 12%, tetapi hasilnya 11%?
+
+Untuk barang yang bukan barang mewah, dasar pengenaannya 11/12 dari harga jual. Hasilnya sama dengan 11% dari harga.
+
+### Apakah ClickERP melapor ke Coretax?
+
+Tidak. ClickERP menyiapkan rekapnya. Pelaporannya tetap Anda lakukan sendiri.
+
+### Faktur sudah diposting, tetapi ada yang salah
+
+Bila belum dibayar, klik **Reset ke Draft**, perbaiki, lalu konfirmasi lagi. Bila sudah dikirim ke pelanggan, pakai **Nota Kredit** supaya riwayatnya jelas.
+
+## Persetujuan
+
+### Mengapa saya tidak bisa menyetujui pengajuan saya sendiri?
+
+Harga dan biaya harus disetujui orang lain. Ini mencegah satu orang mengusulkan sekaligus mengesahkan.
+
+### Pengajuan harga tidak pernah sampai ke siapa pun
+
+Belum ada yang memegang hak **PI — Penyetuju Harga**. Hak ini tidak termasuk dalam peran bawaan, jadi administrator harus memberikannya langsung. Lihat <TautanBab id="kasus/2-sourcing-harga" />.
+
+## AI
+
+### Apakah saya perlu berlangganan AI?
+
+Tidak. **Isian Cepat** dan semua alur di studi kasus berjalan tanpa AI. Tombol seperti **Tanya AI** baru berfungsi setelah administrator menyiapkan kuncinya.
+
+### Apakah AI bisa mengubah data tanpa sepengetahuan saya?
+
+Bawaannya tidak. AI hanya mengusulkan, dan Anda yang memutuskan. Ada mode otomatis terbatas, tetapi mati sampai administrator menyalakannya, dan semua tindakannya tercatat. Lihat <TautanBab id="aplikasi/asisten-ai" />.
+
+## Berlatih
+
+### Apakah latihan memengaruhi data usaha saya?
+
+Tidak, selama Anda memakai database latihan. Lihat <TautanBab id="mulai/memuat-data-contoh" />.
+
+### Angka saya berbeda dengan tutorial
+
+Ada langkah yang terlewat atau dikerjakan dua kali. Bandingkan dengan [angka patokan](../../mulai/perusahaan-contoh/#angka-patokan), atau kembalikan data contoh ke keadaan awal.

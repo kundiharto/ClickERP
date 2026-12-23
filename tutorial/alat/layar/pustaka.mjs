@@ -19,7 +19,7 @@ export async function buka({ lebar = 1280, tinggi = 800 } = {}) {
   });
   if (GELAP) await konteks.addCookies([{ name: 'color_scheme', value: 'dark', url: ALAMAT }]);
   const hal = await konteks.newPage();
-  hal.setDefaultTimeout(6000);
+  hal.setDefaultTimeout(30000);
   const galat = [];
   hal.on('pageerror', (e) => galat.push(String(e)));
   return { browser, konteks, hal, galat };
@@ -27,12 +27,15 @@ export async function buka({ lebar = 1280, tinggi = 800 } = {}) {
 
 export async function masuk(hal, siapa) {
   await hal.goto(`${ALAMAT}/web/login`, { timeout: 60000 });
-  await hal.waitForTimeout(400);
   const lain = hal.getByText('Gunakan user lain'); // tampil bila beberapa akun pernah masuk di peramban ini
-  if (await lain.isVisible()) await lain.click();
+  const email = hal.locator('input[name=login]');
+  for (let i = 0; i < 40 && !(await email.isVisible()); i++) {
+    if (await lain.isVisible()) await lain.click().catch(() => {});
+    await hal.waitForTimeout(250);
+  }
   await hal.fill('input[name=login]', `${siapa}@sejukkarya.example.com`);
   await hal.fill('input[name=password]', SANDI);
-  await hal.click('.oe_login_form button[type=submit]');
+  await hal.click('.oe_login_form button[type=submit]', { timeout: 60000 });
   await hal.waitForSelector('.o_web_client', { timeout: 60000 });
   await tenang(hal);
 }
@@ -99,9 +102,15 @@ export async function ciutkanSidebar(hal) {
 
 /** Gagalkan skrip bila layar tidak menampilkan teks yang dijanjikan tutorial. */
 export async function pastikan(hal, pemilih, teks) {
-  const isi = (await hal.locator(pemilih).first().innerText()).replace(/\s+/g, ' ');
-  for (const t of [].concat(teks)) if (!isi.includes(t)) throw new Error(`Tidak ditemukan "${t}" di ${pemilih}. Isinya: ${isi.slice(0, 600)}`);
-  console.log(`cocok: ${[].concat(teks).join(' | ')}`);
+  const cari = [].concat(teks);
+  let isi, kurang;
+  for (let i = 0; i < 40; i++) { // menyimpan bisa lama bila komputer sibuk
+    isi = (await hal.locator(pemilih).first().innerText()).replace(/\s+/g, ' ');
+    kurang = cari.find((t) => !isi.includes(t));
+    if (!kurang) return console.log(`cocok: ${cari.join(' | ')}`);
+    await hal.waitForTimeout(500);
+  }
+  throw new Error(`Tidak ditemukan "${kurang}" di ${pemilih}. Isinya: ${isi.slice(0, 600)}`);
 }
 
 export const menuKiri = async (hal, nama) => { await hal.locator('.ck-nav a, .ck-nav button').filter({ has: hal.locator(`.ck-nav-label:text-is("${nama}")`) }).first().click(); await tenang(hal); };
@@ -109,8 +118,8 @@ export const tombol = (hal, nama, wadah = '.o_form_view') => hal.locator(wadah).
 export const simpanForm = async (hal) => { await hal.locator('.o_form_button_save').click(); await tenang(hal); };
 /** Kotak "Langkah Anda" baru berganti setelah halaman dimuat ulang. */
 export async function muatUlang(hal) {
-  await hal.reload();
-  await hal.waitForSelector('.o_form_view, .o_list_view, .o_kanban_view', { timeout: 20000 });
+  await hal.reload({ timeout: 60000 });
+  await hal.waitForSelector('.o_form_view, .o_list_view, .o_kanban_view', { timeout: 60000 });
   await tenang(hal);
 }
 export async function pilih(hal, kolom, cari, teks = cari) {
@@ -141,7 +150,7 @@ export async function alur(jalankan) {
     await jalankan(hal);
     console.log('galat peramban:', galat.length ? galat : 'tidak ada');
   } catch (e) {
-    await hal.screenshot({ path: '/tmp/gagal.png' });
+    await hal.screenshot({ path: `${process.env.KERJA ?? '/tmp'}/gagal.png` });
     throw e;
   } finally { await browser.close(); }
 }

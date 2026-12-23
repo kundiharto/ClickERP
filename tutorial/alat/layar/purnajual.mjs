@@ -1,0 +1,63 @@
+// Studi kasus 9: tiket keluhan, langganan perawatan, dan kampanye. Mulai dari titik simpan "dipajaki".
+import { alur, baru, ciutkanSidebar, isiBaris, keluar, masuk, menuAtas, menuKiri, muatUlang, pastikan, pilih, potret, simpanForm, tenang, tombol } from './pustaka.mjs';
+
+await alur(async (hal) => {
+  await masuk(hal, 'fajar');
+  await ciutkanSidebar(hal);
+  await menuKiri(hal, 'Helpdesk');
+  await menuAtas(hal, 'Tiket', 'Semua Tiket');
+  await baru(hal);
+  await hal.locator('div[name=name] input, div[name=name] textarea').first().fill('AC ruang tunggu kurang dingin');
+  await pilih(hal, 'partner_id', 'PT Klinik Sehat', 'PT Klinik Sehat Bersama');
+  await pilih(hal, 'user_id', 'Fajar');
+  await simpanForm(hal);
+  await pastikan(hal, '.o_form_view', 'TKT-00001');
+  await potret(hal, 'purnajual/01-tiket', { tanda: [[hal.locator('div[name=partner_id]').first(), 'kanan'], [tombol(hal, 'Buat Tugas Lapangan'), 'bawah'], [tombol(hal, 'Tutup Tiket'), 'atas']] });
+  await tombol(hal, 'Buat Tugas Lapangan').click();
+  await tombol(hal, 'Mulai Timer').waitFor();
+  await tenang(hal);
+  await potret(hal, 'purnajual/02-tugas', { tanda: [[tombol(hal, 'Mulai Timer'), 'bawah']] });
+  await hal.locator('.breadcrumb a, .o_breadcrumb a').getByText('AC ruang tunggu kurang dingin').first().click();
+  await tombol(hal, 'Tutup Tiket').click();
+  await tombol(hal, 'Tutup Tiket').waitFor({ state: 'hidden' });
+  await tenang(hal);
+
+  await keluar(hal);
+  await masuk(hal, 'dimas');
+  await ciutkanSidebar(hal);
+  await menuKiri(hal, 'Langganan');
+  await baru(hal);
+  await pilih(hal, 'partner_id', 'PT Klinik Sehat', 'PT Klinik Sehat Bersama');
+  await pilih(hal, 'plan_id', 'Bulanan');
+  await isiBaris(hal, 'Tambahkan Baris', [['Perawatan AC', 1]], 'product_uom_qty');
+  await simpanForm(hal);
+  await pastikan(hal, '.o_form_view', ['S00003', 'Rp 666.000,00']);
+  await potret(hal, 'purnajual/03-langganan', { tanda: [[hal.locator('div[name=plan_id]').first(), 'kanan'], [tombol(hal, 'Konfirmasi'), 'bawah']] });
+  await tombol(hal, 'Konfirmasi').click();
+  await tombol(hal, 'Tutup Langganan').waitFor();
+  await muatUlang(hal);
+  await hal.getByRole('tab', { name: 'Langganan' }).click();
+  await tenang(hal);
+  await pastikan(hal, 'div[name=sub_arr]', 'Rp 7.200.000,00');
+  await hal.locator('div[name=sub_arr]').evaluate((el) => el.scrollIntoView({ block: 'center' }));
+  await potret(hal, 'purnajual/04-berjalan', { tanda: [[hal.locator('div[name=sub_next_invoice_date]').first(), 'kanan'], [hal.locator('div[name=sub_mrr]').first(), 'kanan']] });
+
+  await menuKiri(hal, 'Otomasi Pemasaran');
+  await baru(hal);
+  await hal.locator('div[name=name] input, div[name=name] textarea').first().fill('Sapa pelanggan baru');
+  await tombol(hal, 'Muat Templat').click();
+  const jendela = hal.locator('.modal');
+  await jendela.waitFor();
+  await tenang(hal);
+  await jendela.getByLabel('Pemasaran — Alur Sambutan').check();
+  await tenang(hal);
+  const pakai = jendela.getByRole('button', { name: 'Gunakan Templat Ini' });
+  await potret(hal, 'purnajual/05-templat', { tanda: [[jendela.getByText('Pemasaran — Alur Sambutan'), 'kanan'], [pakai, 'bawah']] });
+  await pakai.click();
+  await jendela.waitFor({ state: 'hidden' });
+  await tenang(hal);
+  await hal.getByRole('tab', { name: 'Aktivitas' }).click();
+  await tenang(hal);
+  console.log('KAMPANYE', (await hal.locator('.o_form_view').innerText()).replace(/\s*\n+\s*/g, ' | ').slice(0, 1500));
+  await potret(hal, 'purnajual/06-kampanye', { tanda: [[tombol(hal, 'Tes'), 'bawah'], [tombol(hal, 'Mulai'), 'bawah']] });
+});

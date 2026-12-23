@@ -1,0 +1,124 @@
+---
+title: Inventaris
+description: Menerima dan mengirim barang, menghitung stok fisik, membuang barang rusak, dan membaca laporan stok di ClickERP.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import TautanBab from '../../../components/TautanBab.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa menjaga angka stok di ClickERP tetap sama dengan isi rak yang sebenarnya."
+  peran="Staf Pembelian & Gudang"
+  letak="Inventaris ▸ Overview"
+  waktu="15 menit"
+>
+- Data contoh gudang sudah dimuat: ada stok di rak, satu kiriman pemasok yang ditunggu, dan satu pesanan kafe yang siap dikirim.
+- Anda masuk sebagai Wulan, staf gudang. Laporan stok di akhir bab dibuka oleh Ratna.
+</InfoBab>
+
+Hari ini Wulan punya empat pekerjaan: menerima 5 AC, mengirim pesanan CV Kopi Sudut Kota, menghitung filter di rak, dan mengeluarkan satu kipas yang patah.
+
+## Menerima dan mengirim
+
+Layar pertama memperlihatkan tugas yang menunggu.
+
+<Layar nama="inventaris/01-ringkasan" alt="Gambaran Umum Inventaris dengan tombol 1 Untuk Diterima dan 1 Untuk Dikirim yang ditandai" ket="1: barang yang akan datang. 2: barang yang harus keluar." />
+
+<Steps>
+1. Klik **Inventaris** di menu kiri, lalu klik **1 Untuk Diterima**.
+2. Buka **WH/IN/00003**. Hitung barangnya dan cocokkan dengan kolom **Kuantitas**: 5 AC.
+3. Klik **Validasi**. Statusnya menjadi **Selesai**.
+4. Buka **Operasi ▸ Pengiriman**, lalu buka **WH/OUT/00002** untuk **CV Kopi Sudut Kota**.
+5. Cocokkan barangnya: 1 AC dan 2 pembersih udara. Klik **Validasi**.
+</Steps>
+
+<Hasil>
+Kedua tugas berstatus **Selesai**. AC di rak sekarang 3 + 5 − 1 = 7 unit.
+</Hasil>
+
+<Aside type="tip" title="Barang datang atau dikirim sebagian?">
+Ubah **Kuantitas** sebelum **Validasi**. ClickERP akan bertanya tentang sisanya. Pilihannya dijelaskan di <TautanBab id="aplikasi/pembelian" />.
+</Aside>
+
+## Menghitung stok fisik
+
+Stok di layar bisa berbeda dengan isi rak, misalnya karena barang hilang atau salah hitung. Hitung ulang secara berkala.
+
+<Steps>
+1. Klik **Operasi ▸ Inventaris Fisik**.
+2. Bila daftarnya tampak kosong, hapus saringan **Perhitungan Saya** dengan mengklik tanda silangnya. Saringan itu hanya menampilkan hitungan yang ditugaskan kepada Anda.
+3. Hitung filter HEPA di rak. Ternyata hanya ada 18.
+4. Di baris **Filter HEPA SK-200**, klik kolom **Dihitung** dan ketik 18.
+5. Klik **Simpan**. Kolom **Selisih** menunjukkan -2,00.
+
+   <Layar nama="inventaris/02-hitung" alt="Daftar Inventaris Fisik. Baris Filter HEPA SK-200 berisi Dihitung 18 dan Selisih -2, dengan tombol Terapkan yang ditandai" ket="1: jumlah yang Anda hitung. 2: bedanya dengan catatan. 3: pakai hitungan ini." />
+
+6. Hitung sekali lagi bila selisihnya mengejutkan. Setelah yakin, klik **Terapkan** di baris itu.
+</Steps>
+
+<Hasil>
+Kolom **Di Tangan** filter berubah menjadi 18,00. Klik **Riwayat** di baris yang sama untuk melihat kapan dan berapa stoknya disesuaikan.
+</Hasil>
+
+**Terapkan** hanya memakai baris itu. **Terapkan Semua** di atas memakai semua hitungan yang sudah diisi. **Bersihkan** membatalkan hitungan yang belum diterapkan.
+
+## Membuang barang rusak
+
+Satu kipas patah saat diturunkan. Barang ini masih ada di rak, tetapi tidak boleh dipakai.
+
+<Steps>
+1. Klik **Operasi ▸ Pembuangan**, lalu **Baru**.
+2. Di **Produk**, pilih **Kipas 12 Inci**. Isi **Kuantitas** 1.
+3. Di **Alasan Scrap**, ketik `Rusak`, lalu pilih **Buat "Rusak"**. Lain kali Anda tinggal memilihnya.
+4. Klik **Konfirmasi**.
+</Steps>
+
+<Layar nama="inventaris/03-buang" alt="Formulir Pembuangan untuk 1 Kipas 12 Inci dengan alasan Rusak dan tombol Konfirmasi yang ditandai" ket="1: barang yang rusak. 2: jumlahnya. 3: keluarkan dari stok." />
+
+<Hasil>
+Statusnya **Selesai** dan stok kipas menjadi 19.
+</Hasil>
+
+## Melihat laporan stok
+
+Menu **Laporan** hanya terlihat oleh pemegang peran pengelola, misalnya Ratna. Wulan melihat stok lewat **Produk ▸ Produk**.
+
+Sebagai Ratna, klik **Laporan ▸ Stok**.
+
+<Layar nama="inventaris/04-stok" alt="Laporan Stok berisi enam barang dengan kolom Di Tangan, Bebas untuk Digunakan, Biaya Satuan, Nilai Total, Masuk, dan Keluar" />
+
+| Kolom | Artinya |
+|---|---|
+| **Di Tangan** | Yang ada di gudang sekarang |
+| **Bebas untuk Digunakan** | Yang belum dijanjikan untuk pesanan lain |
+| **Nilai Total** | Jumlah dikali biaya satuan |
+| **Masuk** dan **Keluar** | Yang masih akan datang dan yang masih akan dikirim |
+
+**Laporan ▸ Riwayat Pergerakan** memperlihatkan setiap barang yang masuk dan keluar, lengkap dengan nomor dokumennya.
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| Inventaris Fisik menulis "Stok Anda saat ini kosong" | Saringan **Perhitungan Saya** aktif | Hapus saringannya |
+| Pelanggan mengembalikan barang | – | Buka pengirimannya, klik **Retur**, isi jumlahnya atau klik **Kembalikan Semua**, lalu **Validasi** |
+| Penyesuaian stok terlanjur salah | Penyesuaian yang sudah diterapkan tidak dihapus | Hitung lagi dengan angka yang benar, lalu **Terapkan** |
+| Menu **Laporan** tidak ada | Peran Anda bukan pengelola gudang | Minta laporannya kepada administrator |
+
+## Latihan
+
+Hitung **Panel Kontrol SK-200**. Anggap di rak ada 21, lalu terapkan. Berapa **Selisih** yang tampil?
+
+<details>
+<summary>Cocokkan jawabannya</summary>
+
+Selisihnya **1,00**, karena catatannya 20. Setelah diterapkan, **Di Tangan** menjadi 21,00.
+
+</details>
+
+## Bab terkait
+
+<LinkCard title="Barcode" description="Kerjakan hal yang sama dengan alat pemindai, tanpa mengetik angka." href="../barcode/" />
+<LinkCard title="Mengirim dan memasang" description="Pengiriman pertama ke klinik, termasuk pertanyaan tentang SMS." href="../../kasus/6-pengiriman/" />

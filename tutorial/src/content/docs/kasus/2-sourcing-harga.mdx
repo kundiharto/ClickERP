@@ -1,0 +1,146 @@
+---
+title: 2. Mencari pemasok dan menentukan harga
+description: Harga pemasok dihitung menjadi harga jual yang disetujui sebelum ditawarkan.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini AC punya harga jual yang disetujui, dan Dimas tahu batas terendah yang boleh ia tawarkan."
+  peran="Pembelian, Akuntan, pemilik usaha, dan teknisi"
+  letak="Produk Intelijen ▸ Sourcing"
+  waktu="20 menit"
+>
+- Anda sudah menyelesaikan [bab 1](../1-permintaan/).
+- Data contoh memberi Ratna hak **PI — Penyetuju Harga** dan Fajar hak **PI — Verifikator Teknis**. Di perusahaan Anda, Administrator perlu memberikannya lebih dulu, karena tidak ada peran bawaan yang memuatnya.
+</InfoBab>
+
+Lima orang terlibat, masing-masing dengan satu tugas:
+
+| Siapa | Tugasnya |
+|---|---|
+| Bayu | Mencatat harga pemasok, menghitung biaya, dan mengusulkan harga jual |
+| Maya | Menyetujui perhitungan biaya |
+| Ratna | Menyetujui harga jual |
+| Fajar | Memastikan produknya cocok secara teknis |
+| Dimas | Menerima harga yang siap ditawarkan |
+
+Orang yang mengajukan tidak bisa menyetujui pengajuannya sendiri.
+
+## Bayu mencatat harga pemasok
+
+PT Dingin Makmur Distribusi membalas permintaan harga dari Bayu:
+
+> Harga berlaku sampai 31 Januari 2027
+> AC Split 1 PK (kode: AC-1PK) Rp 3.200.000/unit, garansi 12 bulan, pengiriman 3 hari
+
+<Steps>
+1. Masuk sebagai Bayu. Buka **Produk Intelijen ▸ Sourcing ▸ Kutipan Pemasok**, lalu klik **Baru**.
+2. Pilih pemasok **PT Dingin Makmur Distribusi** (1). Tempel balasannya di **Isian Cepat** (2), lalu klik **Baca Teks**.
+3. Periksa harga dan tanggalnya, lalu klik **Terapkan** (3).
+
+   <Layar nama="harga/01-kutipan" alt="Kutipan pemasok baru dengan harga AC 3.200.000 yang terbaca dari teks balasan pemasok" />
+
+4. Klik **Verifikasi**. Mulai sekarang harga ini dipakai saat membeli.
+</Steps>
+
+<Aside title="Peringatan pemasok belum disetujui">
+Kotak kuning muncul karena pemasok ini belum punya profil. Pekerjaan tetap bisa dilanjutkan. Bila perusahaan Anda ingin memeriksa pemasok lebih dulu, buat profilnya di **Sourcing ▸ Profil Pemasok**.
+</Aside>
+
+## Menghitung biaya sebenarnya
+
+Harga dari pemasok belum tentu sama dengan biaya sampai di gudang. Barang impor, misalnya, masih ditambah ongkos kirim dan bea masuk. Semuanya dihitung di **Analisis Biaya**.
+
+<Steps>
+1. Di baris harga, klik **Analisis Biaya**.
+2. Tambahkan ongkos lain di tab **Komponen Biaya** bila ada. AC ini diantar gratis, jadi biarkan kosong.
+3. Buka tab **Hasil**. Biaya per unit (1) tetap Rp 3.200.000. Klik **Ajukan ke Finance** (2).
+
+   <Layar nama="harga/02-biaya" alt="Tab Hasil analisis biaya dengan biaya mendarat per unit 3.200.000 dan tombol Ajukan ke Finance" />
+
+4. Masuk sebagai Maya. Buka **Persetujuan ▸ Manajer ▸ Persetujuan untuk Ditinjau**, buka permintaannya, lalu klik **Setujui** (1).
+
+   <Layar nama="harga/03-setuju-biaya" alt="Permintaan persetujuan Analisis Biaya AB/2026/0001 dengan tombol Setujui" />
+</Steps>
+
+## Menetapkan harga jual
+
+<Steps>
+1. Masuk lagi sebagai Bayu. Buka **Produk Intelijen ▸ Sourcing ▸ Analisis Biaya**, lalu buka analisis tadi.
+2. Klik **Pakai di Versi Penawaran**. Isi **Harga Jual** `4000000`, lalu klik **Buat Versi Draf**.
+3. Periksa margin (2), lalu klik **Ajukan Persetujuan** (1).
+
+   <Layar nama="harga/04-versi" alt="Versi penawaran AC dengan harga jual 4.000.000, margin 20 persen, dan tombol Ajukan Persetujuan" />
+
+4. Masuk sebagai Ratna. Buka **Persetujuan ▸ Manajer ▸ Persetujuan untuk Ditinjau**, lalu klik **Setujui** (1).
+
+   <Layar nama="harga/05-setuju-harga" alt="Permintaan persetujuan harga jual AC Split 1 PK senilai 4.000.000 dengan tombol Setujui" />
+</Steps>
+
+Marginnya dihitung begini:
+
+| | Nilai |
+|---|--:|
+| Harga jual | 4.000.000 |
+| Biaya per unit | 3.200.000 |
+| Selisih | 800.000 |
+| Margin (800.000 ÷ 4.000.000) | 20% |
+
+## Memastikan produknya cocok
+
+<Steps>
+1. Masuk sebagai Fajar. Buka **Produk Intelijen ▸ Produk ▸ Verifikasi Teknis**, lalu klik **Baru**.
+2. Pilih **AC Split 1 PK**, tulis apa yang diperiksa, lalu simpan.
+3. Klik **Nyatakan Lulus** (1).
+
+   <Layar nama="harga/06-verifikasi" alt="Verifikasi teknis AC Split 1 PK dengan catatan pemeriksaan dan tombol Nyatakan Lulus" />
+</Steps>
+
+## Dimas menerima hasilnya
+
+<Steps>
+1. Masuk sebagai Dimas. Buka Inquiry klinik, lalu klik baris **AC Split 1 PK**.
+2. Klik **Perbarui Status**. Tandanya berubah menjadi **Siap Ditawarkan** (1).
+
+   <Layar nama="harga/07-siap" alt="Kebutuhan AC berstatus Siap Ditawarkan dengan harga lantai 4.000.000" />
+
+3. Klik **Simpan**.
+</Steps>
+
+Dimas melihat tiga harga:
+
+| Harga | Artinya |
+|---|---|
+| **Lantai** | Batas terendah. Di bawah ini perlu persetujuan |
+| **Rekomendasi** | Harga yang disarankan |
+| **Daftar** | Harga awal sebelum ditawar |
+
+Klinik adalah pelanggan baru yang membeli banyak, jadi Dimas memakai harga lantai, **Rp 4.000.000**.
+
+<Hasil>
+- Harga jual AC Rp 4.000.000 sudah disetujui dan berlaku sampai 31 Januari 2027.
+- Baris AC di Inquiry berstatus **Siap Ditawarkan**.
+</Hasil>
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| **Buka Persetujuan** tampil, tetapi tidak ada yang menerima permintaannya | Belum ada yang diberi hak penyetuju | Minta Administrator memberi hak **PI — Penyetuju Harga** |
+| Status tetap **Diblokir** | Verifikasi teknis belum ada | Minta teknisi menyatakan lulus, lalu klik **Perbarui Status** |
+| Status tertulis **Bersyarat** | Stok pemasok belum dipastikan | Penawaran tetap bisa dibuat. Sampaikan syaratnya ke pelanggan |
+
+## Latihan
+
+Pembersih Udara SK-200 dirakit sendiri, jadi biayanya dari komponen: rangka 450.000, kipas 350.000, filter 300.000, dan panel 250.000. Hitung marginnya bila dijual Rp 2.500.000.
+
+<details>
+<summary>Lihat jawaban</summary>
+
+Biayanya 1.350.000, selisihnya 1.150.000, jadi marginnya 46%.
+</details>
+
+<LinkCard title="Lanjut: Penawaran menjadi pesanan" description="Dimas mengirim penawaran, dan klinik menyetujuinya." href="../3-penawaran/" />
