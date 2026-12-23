@@ -33,6 +33,7 @@ export const CLICKERP = {
   clickerp_quality: ['Mutu', 'aplikasi/mutu'],
   clickerp_plm: ['Perubahan teknik (ECO)', 'aplikasi/perubahan-teknik'],
   clickerp_invoice_ai: ['Digitalisasi faktur', 'aplikasi/tagihan-vendor'],
+  clickerp_expense_ai: ['Baca struk pengeluaran', 'aplikasi/pengeluaran'],
   clickerp_purchase_match: ['Pencocokan tagihan vendor', 'aplikasi/tagihan-vendor'],
   clickerp_payment_batch: ['Pembayaran batch', 'aplikasi/tagihan-vendor'],
   clickerp_currency_rate: ['Kurs otomatis', 'aplikasi/kurs'],

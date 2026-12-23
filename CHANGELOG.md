@@ -10,13 +10,16 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 - **Sambungan Aplikasi AI.** Aplikasi AI yang sudah Anda pakai bisa membaca data ClickERP dengan hak akses Anda sendiri. Setiap perubahan hanya berupa usulan yang menunggu persetujuan Anda, dan sambungannya bisa dicabut kapan saja. [Panduan](docs/mcp.md)
 - **Kurs Otomatis.** Kurs harian Bank Indonesia masuk sendiri dan langsung dipakai faktur, biaya impor, dan Mesin Harga. Kurs yang Anda isi sendiri tidak ditimpa, dan lonjakan yang janggal ditahan dulu. [Panduan](docs/modul/keuangan.md#kurs-otomatis)
+- **Baca Struk Pengeluaran.** Karyawan memfoto struk, lalu tanggal, total, dan kategorinya terisi sebagai draf untuk dicocokkan sebelum diajukan. Perlu penyedia AI yang mendukung gambar; ketepatannya pada struk sungguhan belum diukur. [Panduan](docs/modul/keuangan.md#baca-struk-pengeluaran)
 - **Pencocokan Tagihan Vendor.** Tagihan dibandingkan per baris dengan order dan barang yang diterima, supaya barang yang belum datang atau harganya berbeda tidak telanjur dibayar. [Panduan](docs/modul/keuangan.md#pencocokan-tagihan-vendor)
 
 **Lebih baik**
 
 - **Modal dan margin tertutup** bagi peran yang tidak berhak, termasuk Staf Penjualan. Ada juga peran baru, Manajer Penjualan. [Izin dan peran](docs/IZIN_DAN_PERAN.md)
 - **Studio lewat AI menunggu persetujuan.** Laporan dan otomasi yang dibuat, diubah, atau dijeda dari chat AI baru berlaku setelah Anda setujui. [Panduan](docs/modul/fondasi.md#studio)
-- **Panduan formulir selalu mengikuti keadaan terbaru** setelah menekan tombol, menyimpan, atau pindah rekaman.
+- **Panduan formulir selalu mengikuti keadaan terbaru** setelah menekan tombol, menyimpan, atau pindah rekaman. Rekaman yang belum diberi nama kini juga mendapat panduan.
+- **DeepSeek bisa membaca gambar** dengan model `deepseek-flash`, termasuk foto tagihan vendor.
+- **Karyawan tanpa atasan bisa mengajukan pengeluaran.** Sebelumnya ditolak karena tidak punya hak membaca jurnal.
 - **Data perusahaan tidak keluar diam-diam.** Laporan mingguan ke penerbit perangkat lunak inti dimatikan total. Pengayaan lead lewat layanan luar mati secara bawaan.
 - **Permintaan dari Inquiry langsung tampil di Pipeline**, tanpa perlu dikonversi dulu.
 - **Lebih banyak yang berbahasa Indonesia.** Email pembelian, undangan akun, kode masuk, dan survei, serta label pembayaran, pengeluaran, dan manufaktur. Templat email yang sudah Anda ubah tidak ditimpa.

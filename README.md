@@ -3,7 +3,7 @@
 <img src="docs/assets/hero.svg" alt="ClickERP: ERP yang menunjukkan langkah berikutnya" width="100%">
 
 <img alt="Status: pengembangan aktif" src="https://img.shields.io/badge/Status-pengembangan%20aktif-6552c8?style=flat-square">
-<img alt="Modul: 63" src="https://img.shields.io/badge/Modul-63-6552c8?style=flat-square">
+<img alt="Modul: 64" src="https://img.shields.io/badge/Modul-64-6552c8?style=flat-square">
 <img alt="Tes otomatis: 1.700+" src="https://img.shields.io/badge/Tes%20otomatis-1.700%2B-1d7a5c?style=flat-square">
 <img alt="Bahasa: Indonesia" src="https://img.shields.io/badge/Bahasa-Indonesia-3a62c8?style=flat-square">
 <img alt="Lisensi: LGPL-3" src="https://img.shields.io/badge/Lisensi-LGPL--3-5f6377?style=flat-square">
@@ -39,16 +39,16 @@ Desember 2026:
 - **[Pencocokan Tagihan Vendor](docs/modul/keuangan.md#pencocokan-tagihan-vendor)**: tagihan yang tidak sesuai order atau barang diterima langsung ketahuan sebelum dibayar.
 - **[Penawaran bermerek](docs/modul/penjualan-layanan.md#penawaran)**: PDF berformat perusahaan, templat tiap salesperson, brosur, dan pengajuan diskon.
 - **[Mesin Harga](docs/product-intelligence-pricing.md)**: harga lantai, rekomendasi, dan daftar dihitung otomatis dari biaya nyata.
-- **[Modal dan margin tertutup](docs/IZIN_DAN_PERAN.md)**: hanya terlihat oleh peran yang berhak.
+- **[Baca Struk Pengeluaran](docs/modul/keuangan.md#baca-struk-pengeluaran)**: karyawan memfoto struk, lalu tanggal, total, dan kategorinya terisi untuk diperiksa.
 
 **[Lihat semua pembaruan →](CHANGELOG.md)**
 
 ## Aplikasi
 
-63 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
+64 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
 
 <details open>
-<summary><b>💰&nbsp; Keuangan dan akuntansi</b> · 14 modul</summary>
+<summary><b>💰&nbsp; Keuangan dan akuntansi</b> · 15 modul</summary>
 <br>
 
 | Modul | Fungsi | Dokumen |
@@ -67,6 +67,7 @@ Desember 2026:
 | **Pencocokan Tagihan Vendor**<br><sub><code>clickerp_purchase_match</code></sub> | Tagihan dibandingkan dengan order dan barang diterima | [Baca](docs/modul/keuangan.md#pencocokan-tagihan-vendor) |
 | **Kurs Otomatis**<br><sub><code>clickerp_currency_rate</code></sub> | Kurs harian Bank Indonesia masuk sendiri ke tabel kurs | [Baca](docs/modul/keuangan.md#kurs-otomatis) |
 | **Digitalisasi Faktur**<br><sub><code>clickerp_invoice_ai</code></sub> | Tagihan vendor dari PDF atau gambar menjadi draf | [Baca](docs/modul/keuangan.md#digitalisasi-faktur) |
+| **Baca Struk Pengeluaran**<br><sub><code>clickerp_expense_ai</code></sub> | Foto struk menjadi draf pengeluaran karyawan | [Baca](docs/modul/keuangan.md#baca-struk-pengeluaran) |
 
 [Panduan lengkap Keuangan dan akuntansi →](docs/modul/keuangan.md)
 

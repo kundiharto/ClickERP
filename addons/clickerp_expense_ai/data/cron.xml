@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Dipicu langsung saat struk masuk; jadwal per jam hanya untuk yang tertinggal. -->
+    <record id="ir_cron_read_receipts" model="ir.cron">
+        <field name="name">Pengeluaran: baca struk yang menunggu</field>
+        <field name="model_id" ref="hr_expense.model_hr_expense"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_clickerp_read_receipts()</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">hours</field>
+    </record>
+</odoo>

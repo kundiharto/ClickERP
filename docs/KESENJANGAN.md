@@ -122,16 +122,16 @@ Sumber: semua field `widget="upgrade_boolean"` di `./odoo/addons`, dicocokkan de
 | Pembayaran Batch, SEPA/ISO 20022 | `clickerp_payment_batch` (pain.001 dan CSV) |
 | Impor QIF | `clickerp_bank_import` |
 | Digitalisasi dokumen (tagihan vendor) | `clickerp_invoice_ai` |
+| Digitalisasi struk pengeluaran | `clickerp_expense_ai` |
 | Pencocokan 3 arah | `clickerp_purchase_match` |
 | Kurs otomatis | `clickerp_currency_rate` |
 
 ### Belum ada: calon PR, urut prioritas
-P1 ([pencocokan 3 arah](modul/keuangan.md#pencocokan-tagihan-vendor)) dan P2 ([kurs otomatis](modul/keuangan.md#kurs-otomatis)) sudah dibangun.
+P1 ([pencocokan 3 arah](modul/keuangan.md#pencocokan-tagihan-vendor)), P2 ([kurs otomatis](modul/keuangan.md#kurs-otomatis)), dan P4 ([baca struk](modul/keuangan.md#baca-struk-pengeluaran)) sudah dibangun.
 
 | PR | Fitur | Isi | Ukuran | Prasyarat |
 |---|---|---|---|---|
 | P3 | Komisi dan target sales | Target per sales/tim, skema komisi, perhitungan dari penjualan/faktur/pembayaran, persetujuan, masuk ke slip gaji | M–L | Aturan komisi perusahaan |
-| P4 | Digitalisasi struk pengeluaran | Foto struk menjadi draf pengeluaran, memakai mesin `clickerp_invoice_ai` | S | Penyedia AI |
 | P5 | Ganti biaya lewat slip gaji | Pengeluaran yang disetujui masuk ke slip gaji berikutnya | S | `clickerp_payroll` |
 | P6 | Transaksi antar-perusahaan | PO di satu perusahaan otomatis menjadi SO/faktur di perusahaan lain | M | Lebih dari satu perusahaan |
 | P7 | Digitalisasi CV pelamar | Nama, email, dan telepon terisi dari berkas CV | S | Penyedia AI |

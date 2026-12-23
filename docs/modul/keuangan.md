@@ -20,6 +20,7 @@ Dari mutasi bank sampai penutupan tahun buku. Semua menu berada di aplikasi **Pe
 | [Pencocokan tagihan vendor](#pencocokan-tagihan-vendor) | Membandingkan tagihan dengan order dan barang yang diterima, lalu menandai atau menahan pembayarannya. |
 | [Kurs otomatis](#kurs-otomatis) | Mengisi tabel kurs setiap hari dari sumber resmi dan memberi tahu bila gagal. |
 | [Digitalisasi faktur](#digitalisasi-faktur) | Membaca tagihan vendor dari PDF atau gambar menjadi draf tagihan. |
+| [Baca struk pengeluaran](#baca-struk-pengeluaran) | Membaca foto struk karyawan menjadi draf pengeluaran. |
 
 ## Laporan keuangan
 
@@ -365,3 +366,36 @@ Kurs masuk ke tabel yang sama dengan kurs manual. Faktur, tagihan, analisis biay
 
 - Dokumen gambar membutuhkan [penyedia AI](../penyedia-ai.md).
 - Tanpa AI, hanya bagian kepala tagihan yang dibaca, dan hasilnya selalu perlu ditinjau.
+
+## Baca struk pengeluaran
+
+`clickerp_expense_ai` — Membaca foto struk karyawan menjadi draf pengeluaran.
+
+**Letak:** Pengeluaran ▸ tombol **Unggah**, lalu **Baca Struk**
+
+**Cara memakai**
+
+1. Klik **Unggah** dan pilih satu atau beberapa foto struk. Satu foto menjadi satu draf.
+2. Buka drafnya, lalu klik **Baca Struk**. Untuk beberapa draf sekaligus, centang di daftar, lalu klik **Baca Struk**.
+3. Cocokkan isian yang disebut di atas formulir dengan struknya, lalu klik **Ajukan**.
+
+**Kemampuan**
+
+- Mengisi deskripsi, tanggal, total, mata uang, dan kategori. Vendor diisi hanya bila sudah ada di Kontak
+- Isian yang sudah diketik tidak ditimpa; perbedaannya ditulis di atas formulir
+- Total yang tidak terbaca, tanggal setelah hari ini, struk lama, dan kurs yang belum ada diberi tahu, bukan ditebak
+- Foto dikecilkan dan data lokasinya dibuang sebelum dikirim ke penyedia AI
+- Bisa dibuat otomatis saat struk diunggah di **Pengaturan ▸ ClickERP ▸ Baca Struk**. Bawaannya menunggu tombol diklik
+
+**Batasan saat ini**
+
+- Foto membutuhkan [penyedia AI](../penyedia-ai.md) yang mendukung gambar. Struk PDF yang berteks bisa dibaca penyedia mana pun, dan sebagian terbaca tanpa AI.
+- Baru diuji dengan jawaban AI tiruan. Ketepatannya pada struk sungguhan belum diukur, jadi hasilnya selalu perlu dicocokkan.
+- Foto HEIC dari iPhone belum bisa dibaca. Pakai JPG.
+- Struk yang memuat beberapa kategori tetap menjadi satu pengeluaran. Pakai **Pisahkan** untuk membaginya.
+
+**Uji manual**
+
+- Unggah foto struk, lalu **Baca Struk**: total dan tanggal terisi, dan statusnya tetap Draf.
+- Isi total sendiri dulu, lalu **Baca Struk**: angka Anda tetap, dan total di struk ditulis di atas formulir.
+- Matikan di Pengaturan: tombol **Baca Struk** hilang.

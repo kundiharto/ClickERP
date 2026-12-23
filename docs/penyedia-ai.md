@@ -10,7 +10,7 @@ ClickERP tidak terkunci ke satu penyedia. Pilih di **AI ▸ Pengaturan ▸ Penye
 | Google Gemini | OpenAI-kompatibel | ✔ | – | `GEMINI_API_KEY` / `GOOGLE_API_KEY` |
 | Mistral AI | OpenAI | ✔ | – | `MISTRAL_API_KEY` |
 | Groq | OpenAI | – | – | `GROQ_API_KEY` |
-| DeepSeek | OpenAI | – | – | `DEEPSEEK_API_KEY` |
+| DeepSeek | OpenAI | ✔ model `deepseek-flash` | – | `DEEPSEEK_API_KEY` |
 | xAI (Grok) | OpenAI | ✔ | – | `XAI_API_KEY` |
 | OpenRouter (ratusan model) | OpenAI | ✔ | – | `OPENROUTER_API_KEY` |
 | Together AI · Fireworks AI · Cerebras | OpenAI | – | – | `TOGETHER_API_KEY` · `FIREWORKS_API_KEY` · `CEREBRAS_API_KEY` |
