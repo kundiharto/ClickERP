@@ -9,6 +9,9 @@ MATRIX = {
          'clickerp_sign.group_sign_user', 'clickerp_appointment.group_appointment_user'],
         ['account.group_account_user', 'hr.group_hr_user', 'clickerp_payroll.group_payroll_user', 'mrp.group_mrp_user',
          'sales_team.group_sale_manager', 'clickerp_helpdesk.group_helpdesk_user']),
+    'role_sales_manager': (
+        ['clickerp_roles.role_sales', 'sales_team.group_sale_manager', 'clickerp_pi_pricing.group_pricing_approve_l1', 'clickerp_pi_core.group_pi_cost'],
+        ['clickerp_pi_pricing.group_pricing_approve_l2', 'clickerp_pi_core.group_pi_pricing_approver', 'account.group_account_user', 'base.group_system']),
     'role_accountant': (
         ['account.group_account_user', 'base.group_allow_export', 'clickerp_sign.group_sign_user'],
         ['clickerp_payroll.group_payroll_user', 'hr.group_hr_user', 'mrp.group_mrp_user', 'account.group_account_manager']),
@@ -40,8 +43,10 @@ MATRIX = {
     'role_admin': (
         ['sales_team.group_sale_manager', 'purchase.group_purchase_manager', 'account.group_account_manager', 'mrp.group_mrp_manager',
          'hr.group_hr_manager', 'clickerp_helpdesk.group_helpdesk_manager', 'clickerp_payroll.group_payroll_manager',
-         'clickerp_approvals.group_approval_manager', 'clickerp_documents.group_documents_manager', 'clickerp_sign.group_sign_manager'],
-        ['base.group_system', 'base.group_erp_manager']),
+         'clickerp_approvals.group_approval_manager', 'clickerp_documents.group_documents_manager', 'clickerp_sign.group_sign_manager',
+         'clickerp_roles.role_sales_manager', 'clickerp_subscriptions.group_subscription_manager', 'clickerp_pi_core.group_pi_pricing_approver',
+         'clickerp_pi_pricing.group_pricing_approve_l2', 'base.group_system'],
+        ['base.group_portal']),
 }
 
 
@@ -68,7 +73,14 @@ class TestRoleMatrix(TransactionCase):
         self.assertFalse(user.has_group('clickerp_payroll.group_payroll_user'))
         self.assertFalse(user.has_group('hr.group_hr_user'))
 
-    def test_03_admin_roles_are_not_technical_admin(self):
+    def test_03_only_admin_role_opens_settings(self):
+        settings = self.env.ref('base.menu_administration').id
+        for role in MATRIX:
+            user = self._user(role)
+            menus, is_admin = self.env['ir.ui.menu'].with_user(user), role == 'role_admin'
+            self.assertEqual(settings in menus._visible_menu_ids(), is_admin, role)
+            self.assertEqual(user.has_group('base.group_system'), is_admin, role)
+            self.assertEqual(user.has_group('base.group_erp_manager'), is_admin, role)
         admin = self.env.ref('base.user_admin')
         self.assertTrue(admin.has_group('clickerp_roles.role_admin'))
         self.assertTrue(admin.has_group('account.group_account_manager'))

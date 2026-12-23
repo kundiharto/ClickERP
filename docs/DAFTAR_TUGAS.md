@@ -7,6 +7,7 @@ Keterangan bukti: **K** = masih terlihat di kode saat daftar ini disusun. **L** 
 ## Selesai
 - Zona waktu perusahaan dan karyawan yang keliru UTC: jam Planning, tenggat SLA Helpdesk, jadwal Otomasi Pemasaran, serta jam di email, halaman Janji Temu, dan laporan Layanan Lapangan.
 - Kalender, Absensi, Cuti, Pengeluaran, dan formulir Karyawan bagi karyawan biasa.
+- Domain email lead tidak lagi dikirim ke layanan pengayaan luar tanpa persetujuan Administrator.
 - D1: pencocokan order, penerimaan, dan tagihan vendor (`clickerp_purchase_match`).
 
 ## A. Fitur yang gagal dipakai (kerjakan dulu)

@@ -3,7 +3,7 @@ from datetime import timedelta
 from dateutil.relativedelta import relativedelta
 
 from odoo import api, fields, models
-from odoo.exceptions import UserError
+from odoo.exceptions import AccessError, UserError
 
 STATES = [('draft', 'Penawaran'), ('progress', 'Dalam Proses'), ('paused', 'Dijeda'), ('churn', 'Berhenti (Churn)'),
           ('closed', 'Ditutup'), ('merged', 'Digabung (Upsell)')]
@@ -220,10 +220,14 @@ class SaleOrder(models.Model):
         return move
 
     def action_invoice_now(self):
+        if not self.env.su and not self.env.user.has_group('clickerp_subscriptions.group_subscription_user'):
+            raise AccessError(self.env._('Hanya petugas Langganan yang dapat menagih. Minta hak "Langganan" kepada Administrator.'))
+        self.check_access('write')
         for rec in self:
             if rec.sub_state != 'progress':
                 raise UserError(self.env._('Hanya langganan Dalam Proses yang dapat ditagih.'))
-            rec._sub_create_invoice()
+            # sudo: penjual tidak punya hak Akuntansi. Isi faktur selalu dari kontrak, sama dengan yang dibuat penagihan otomatis.
+            rec.sudo()._sub_create_invoice()
         return True
 
     @api.model

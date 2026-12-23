@@ -8,6 +8,7 @@ access_payslip_wd_self,hr.payslip.worked.days self,hr.payslip.worked.days,base.g
 access_payslip_input_user,hr.payslip.input user,hr.payslip.input,group_payroll_user,crud,
 access_payslip_input_self,hr.payslip.input self,hr.payslip.input,base.group_user,r,"[('payslip_id.employee_id.user_id', '=', user.id), ('payslip_id.state', 'in', ['validated', 'paid'])]"
 access_payslip_run_user,hr.payslip.run user,hr.payslip.run,group_payroll_user,crud,
+access_structure_type_user,hr.payroll.structure.type petugas gaji,hr.payroll.structure.type,group_payroll_user,r,
 access_structure_user,hr.payroll.structure user,hr.payroll.structure,group_payroll_user,r,
 access_structure_manager,hr.payroll.structure manager,hr.payroll.structure,group_payroll_manager,crud,
 access_structure_all,hr.payroll.structure all,hr.payroll.structure,base.group_user,r,
