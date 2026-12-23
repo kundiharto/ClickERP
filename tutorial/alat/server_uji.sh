@@ -7,7 +7,7 @@ PORT=${PORT:-8075}
 NAMA=${NAMA:-clickerp-tutorial}
 IMAGE=${IMAGE:-clickerp-odoo-web:latest}
 JARINGAN=${JARINGAN:-clickerp-odoo_default}
-DBHOST=${DBHOST:-clickerp-odoo-db-1}
+DBHOST=${DBHOST:-clickerp-tutorial-db}
 AKAR=$(cd "$(dirname "$0")/../.." && pwd)
 # Di worktree, .env hanya ada di folder repo utama.
 ENVFILE=${ENVFILE:-$(cd "$AKAR" && cd "$(git rev-parse --git-common-dir)/.." && pwd)/.env}
@@ -18,12 +18,20 @@ PGPASS=$(sed -n 's/^POSTGRES_PASSWORD=//p' "$ENVFILE" | tr -d "\"'")
 SANDI="$AKAR/tutorial/.sandi-latihan"
 [ -s "$SANDI" ] || LC_ALL=C tr -dc 'a-z0-9' < /dev/urandom | head -c 16 > "$SANDI"
 
+# Server database sendiri, tanpa jaminan tahan mati listrik: menyalin titik simpan jadi hitungan detik. Hanya untuk data latihan.
+if [ "$DBHOST" = clickerp-tutorial-db ] && [ "$(docker inspect -f '{{.State.Running}}' "$DBHOST" 2>/dev/null)" != true ]; then
+  docker start "$DBHOST" >/dev/null 2>&1 || docker run -d --name "$DBHOST" --network "$JARINGAN" --memory 900m \
+    -e POSTGRES_USER=odoo -e POSTGRES_DB=postgres -e POSTGRES_PASSWORD="$PGPASS" -v clickerp-tutorial-pg:/var/lib/postgresql/data \
+    postgres:16-alpine -c fsync=off -c synchronous_commit=off -c full_page_writes=off -c shared_buffers=192MB -c max_wal_size=2GB >/dev/null
+  until docker exec "$DBHOST" pg_isready -qU odoo -h 127.0.0.1; do sleep 1; done
+fi
+
 PERINTAH=server
 # Tanpa kunci AI, tanpa OmniCRM, dan SMTP ke port mati: tidak ada pesan nyata yang bisa keluar.
 odoo() {
   opsi=$1; shift
   # shellcheck disable=SC2086
-  docker run $opsi --entrypoint python --network "$JARINGAN" --memory 1500m \
+  docker run $opsi --entrypoint python --network "$JARINGAN" --memory 1200m --oom-score-adj 900 \
     -v "$AKAR/addons:/mnt/clickerp-addons:ro" -v "$AKAR/tutorial:/tutorial:ro" -v clickerp-tutorial-data:/var/lib/odoo \
     "$IMAGE" /opt/odoo/odoo-bin $PERINTAH -c /etc/odoo/odoo.conf "$@" -d "$DB" --db_host="$DBHOST" --db_user=odoo --db_password="$PGPASS" \
     --smtp=127.0.0.1 --smtp-port=9
@@ -32,7 +40,7 @@ shell() { PERINTAH=shell odoo "--rm -i" --no-http --log-level=warn < "$1"; }
 salin() {
   docker exec "$DBHOST" dropdb -U odoo --force --if-exists "$2"
   docker exec "$DBHOST" psql -qU odoo -d postgres -c "select pg_terminate_backend(pid) from pg_stat_activity where datname='$1'" >/dev/null
-  docker exec "$DBHOST" createdb -U odoo --strategy=file_copy -T "$1" "$2"  # jauh lebih cepat daripada menyalin lewat WAL
+  docker exec "$DBHOST" createdb -U odoo --strategy=file_copy -T "$1" "$2"
 }
 
 case ${1:-} in
@@ -57,6 +65,7 @@ case ${1:-} in
           for d in $(docker exec "$DBHOST" psql -U odoo -d postgres -Atc "select datname from pg_database where datname='$DB' or starts_with(datname, '${DB}_')"); do
             docker exec "$DBHOST" dropdb -U odoo --if-exists "$d"
           done
+          [ "$DBHOST" = clickerp-tutorial-db ] && docker rm -f "$DBHOST" >/dev/null && docker volume rm clickerp-tutorial-pg
           docker volume rm clickerp-tutorial-data ;;
   *) sed -n 2,3p "$0" ;;
 esac

@@ -1,0 +1,107 @@
+---
+title: Analitik produk
+description: Membaca angka permintaan, biaya, dan penjualan produk, lalu menindaklanjuti sarannya.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa membaca angka di Analitik, mengetahui asalnya, dan memilih tindakan berikutnya."
+  peran="Pemilik, Staf Penjualan & Pemasaran, Staf Pembelian"
+  letak="Produk Intelijen ▸ Analitik"
+  waktu="10 menit"
+>
+- Anda masuk sebagai Ratna, yang boleh melihat semua angka.
+- Tiga permintaan lama dari dua pelanggan sudah ada di data contoh.
+</InfoBab>
+
+Ratna punya waktu sepuluh menit sebelum rapat. Ia ingin tahu satu hal: barang apa yang sering diminta pelanggan, tetapi belum dijual?
+
+## Membaca ringkasannya
+
+<Steps>
+1. Buka **Produk Intelijen ▸ Analitik ▸ Permintaan**. Menu yang tidak muat di atas ada di balik tanda **+**.
+2. Periksa **Periode** (1). Bawaannya 90 hari terakhir.
+3. Lihat kartu **Permintaan tak terpenuhi** (2). Ada 3 permintaan yang belum bisa dipenuhi.
+4. Baca bagian **Saran** (3). Pengering Udara Ruangan sudah diminta 3 kali oleh 2 pelanggan, dan belum ada yang mencarikannya.
+
+   <Layar nama="analitik-produk/01-permintaan" alt="Analitik Permintaan dengan kartu angka dan saran untuk meminta Discovery Pengering Udara Ruangan" />
+</Steps>
+
+<Aside title="Angka Anda sedikit berbeda?">
+Bila Anda sudah mengerjakan bab [Inquiry dan kelayakan produk](../inquiry/), angkanya menjadi 4. Sarannya juga hilang, karena pencariannya sudah diminta.
+</Aside>
+
+## Memeriksa asal angka
+
+Jangan percaya angka begitu saja. Setiap kartu bisa menjelaskan dirinya.
+
+<Steps>
+1. Klik tanda tanya di sebuah kartu. Artinya, rumusnya, dan sumbernya muncul di bawah angka.
+
+   <Layar nama="analitik-produk/02-arti-angka" alt="Kartu Permintaan yang punya produk dibuka, menampilkan arti dan rumusnya" />
+
+2. Klik angka **3** di kartu **Permintaan tak terpenuhi**. Daftar permintaannya terbuka, lengkap dengan nama pelanggannya.
+
+   <Layar nama="analitik-produk/03-asal-angka" alt="Daftar tiga permintaan Pengering Udara Ruangan dari Apotek Sehat Keluarga dan Studio Arsip Lestari" />
+
+3. Bila memang layak dijual, klik **Minta Discovery** (1). Bagian pembelian akan mencarikannya.
+</Steps>
+
+<Hasil>
+Ratna membawa satu usulan ke rapat: menjual pengering udara. Buktinya ada, yaitu 3 permintaan dari 2 pelanggan dalam 90 hari.
+</Hasil>
+
+## Pindah ke bidang lain
+
+Klik nama bidang di bagian atas.
+
+| Bidang | Pertanyaan yang dijawab |
+|---|---|
+| **Permintaan** | Apa yang diminta pelanggan, dan berapa yang jadi penawaran? |
+| **Sourcing** | Apakah harga pemasok naik? Pencarian mana yang terlambat? |
+| **Komersial** | Harga mana yang akan berakhir? Berapa margin yang berlaku? |
+| **Konten** | Tulisan mana yang perlu diperbarui? |
+| **Kehadiran Digital** | Produk mana yang belum tampil di website? |
+
+<Layar nama="analitik-produk/04-komersial" alt="Analitik Komersial dengan margin berlaku 20 persen dan dua kartu bertuliskan Tidak tersedia" ket="1: margin AC. 2: angka yang memang belum bisa dihitung." />
+
+## Arti isi kartu
+
+| Tulisan | Artinya |
+|---|---|
+| Angka | Dihitung saat layar dibuka |
+| **Belum ada data** | Sumbernya ada, tetapi belum ada kejadian. Ini tidak sama dengan nol |
+| **Terbatas** | Peran Anda tidak boleh melihat angka ini |
+| **Tidak tersedia** | Sumber datanya belum ada di ClickERP |
+
+<Aside type="caution" title="Dua orang bisa melihat angka berbeda">
+Angka mengikuti hak akses orang yang membukanya. Sebelum membandingkan angka, pastikan peran dan periodenya sama.
+</Aside>
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| Angka tidak berubah setelah data baru dicatat | Layar dibuka sebelum datanya masuk | Klik tombol muat ulang di samping **Periode** |
+| **Perubahan harga pemasok** selalu "Belum ada data" | Perlu dua harga dari pemasok yang sama untuk barang yang sama | Catat setiap harga baru sebagai kutipan |
+| Jumlah pengunjung website "Tidak tersedia" | Sambungan ke layanan analitik website belum ada | Lihat angkanya di layanan website Anda |
+| Barang yang sama terhitung terpisah | Tulisannya berbeda, misalnya "pengering udara" dan "dehumidifier" | Pakai sebutan yang sama saat mencatat Inquiry |
+
+## Latihan
+
+Buka bidang **Sourcing**. Mengapa kartu **Perubahan harga pemasok** bertuliskan "Belum ada data", bukan 0%?
+
+<details>
+<summary>Cocokkan jawabannya</summary>
+
+Karena belum ada dua harga dari pemasok yang sama untuk dibandingkan. Nol persen berarti sudah dibandingkan, dan harganya tidak berubah.
+
+</details>
+
+## Bab terkait
+
+<LinkCard title="Inquiry dan kelayakan produk" description="Tempat semua permintaan pelanggan dicatat." href="../inquiry/" />
+<LinkCard title="Sourcing dan biaya" description="Mencarikan barang yang sering diminta." href="../sourcing/" />

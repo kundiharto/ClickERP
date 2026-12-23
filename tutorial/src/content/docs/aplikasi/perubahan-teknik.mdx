@@ -1,0 +1,104 @@
+---
+title: Perubahan teknik (ECO)
+description: Mengajukan, meninjau, menyetujui, dan menerapkan perubahan daftar bahan di ClickERP.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa mengubah daftar bahan dengan alasan yang tercatat dan persetujuan yang jelas."
+  peran="Supervisor Produksi (mengajukan) dan Manajer Produksi atau administrator (merevisi dan menyetujui)"
+  letak="Manufaktur ▸ Produk ▸ Perubahan Teknik (ECO)"
+  waktu="10 menit"
+>
+- Daftar bahan Pembersih Udara SK-200 sudah ada, dengan 1 filter HEPA per unit.
+- Anda masuk sebagai Agus, lalu sebagai Ratna.
+</InfoBab>
+
+Klinik meminta udara yang lebih bersih. Agus mengusulkan dua filter HEPA per unit. Biayanya naik, jadi Ratna harus menyetujuinya dulu.
+
+**ECO** adalah formulir perubahan teknik. Selama belum diterapkan, daftar bahan yang lama tetap dipakai, dan produksi tidak terganggu.
+
+## Mengajukan perubahan
+
+<Steps>
+1. Sebagai Agus, klik **Manufaktur**, lalu **Produk ▸ Daftar Kebutuhan Material (BOM)**.
+2. Buka **Pembersih Udara SK-200**, lalu klik **Ajukan ECO** di bagian atas. Pada layar sempit, tombolnya ada di ujung kanan.
+3. Ganti judulnya menjadi `Filter ganda untuk SK-200`.
+4. Buka tab **Deskripsi**, tulis alasannya, lalu simpan.
+</Steps>
+
+<Layar nama="perubahan-teknik/01-ajukan" alt="ECO00001 berjudul Filter ganda untuk SK-200 dengan judul dan tab Deskripsi yang ditandai" ket="1: apa yang diubah. 2: mengapa diubah." />
+
+<Hasil>
+**ECO00001** berada di tahap **Baru**. Tugas Agus selesai. Ia tidak boleh mengubah daftar bahan, jadi revisinya dibuat Ratna.
+</Hasil>
+
+## Membuat revisi
+
+<Steps>
+1. Sebagai Ratna, klik **Produk ▸ Perubahan Teknik (ECO)**, lalu buka kartunya.
+2. Klik **Buat / Buka Revisi BoM**. ClickERP menyalin daftar bahan menjadi **Versi** 2.
+3. Ubah **Kuantitas** Filter HEPA dari 1 menjadi 2, lalu simpan.
+</Steps>
+
+<Layar nama="perubahan-teknik/02-revisi" alt="Revisi daftar bahan versi 2 berpita Diarsipkan dengan kuantitas Filter HEPA 2 yang ditandai" />
+
+Pita **Diarsipkan** berarti revisi ini belum dipakai. Itu memang benar sampai ECO diterapkan.
+
+## Menyetujui dan menerapkan
+
+<Steps>
+1. Kembali ke **Produk ▸ Perubahan Teknik (ECO)**.
+2. Seret kartunya dari kolom **Baru** ke kolom **Persetujuan**.
+
+   <Layar nama="perubahan-teknik/03-tahap" alt="Papan ECO dengan kolom Baru, Tinjauan Teknis, dan Persetujuan. Kartu ECO dan kolom Persetujuan ditandai" ket="1: tahan dan geser kartu ini. 2: lepaskan di kolom ini." />
+
+3. Buka kartunya, lalu klik **Bandingkan Perubahan**.
+4. Buka tab **Perubahan** dan periksa isinya: Filter HEPA, lama 1, baru 2.
+5. Buka tab **Persetujuan**, lalu klik **Setujui**. Tombol **Terapkan Perubahan** muncul.
+
+   <Layar nama="perubahan-teknik/04-terapkan" alt="ECO yang sudah disetujui dengan tab Perubahan berisi Filter HEPA dari 1 menjadi 2" />
+
+6. Klik **Terapkan Perubahan**.
+</Steps>
+
+<Hasil>
+- Daftar bahan versi 2 langsung berlaku untuk order produksi berikutnya.
+- Versi 1 diarsipkan, tidak dihapus. Isian **BoM Sebelumnya** di versi 2 menunjuk ke sana.
+- Riwayat ECO mencatat siapa yang menyetujui dan kapan.
+</Hasil>
+
+<Aside title="Tombol Tahap Berikutnya belum tampil">
+Kotak panduan menyebut tombol **Tahap Berikutnya**, tetapi tombol itu saat ini tidak muncul. Ini cacat yang sudah dicatat. Menyeret kartu memberi hasil yang sama.
+</Aside>
+
+## Menerapkan pada tanggal tertentu
+
+Bila stok komponen lama ingin dihabiskan dulu, ubah **Berlaku** menjadi **Pada tanggal** dan isi **Tanggal Berlaku**. Setelah disetujui, perubahan diterapkan sendiri pada tanggal itu. Kami tidak menunggu tanggalnya di latihan ini.
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| **Akses Eror** saat mengklik **Buat / Buka Revisi BoM** | Supervisor Produksi tidak boleh membuat daftar bahan | Minta Manajer Produksi atau administrator |
+| **Terapkan Perubahan** tidak ada | ECO belum di tahap **Persetujuan**, belum punya revisi, atau belum disetujui | Lengkapi yang kurang. Lihat **Persetujuan Wajib Tertunda** |
+| Tab **Perubahan** kosong | Belum dibandingkan | Klik **Bandingkan Perubahan** |
+| Perubahannya tidak jadi | – | Klik **Batalkan**. Revisi yang belum dipakai ikut dihapus |
+
+## Latihan
+
+Satu filter berharga Rp 300.000. Berapa biaya satu SK-200 setelah perubahan ini, bila sebelumnya Rp 1.350.000?
+
+<details>
+<summary>Cocokkan jawabannya</summary>
+
+**Rp 1.650.000**. Periksa sendiri lewat **Gambaran Umum BoM** di daftar bahan versi 2.
+
+</details>
+
+## Bab terkait
+
+<LinkCard title="Manufaktur" description="Melihat biaya satu unit dan mengerjakan order produksi." href="../manufaktur/" />

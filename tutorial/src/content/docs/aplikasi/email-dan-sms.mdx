@@ -1,0 +1,112 @@
+---
+title: Email dan SMS marketing
+description: Menyiapkan satu email dan satu SMS untuk banyak pelanggan sekaligus, lalu menjadwalkannya.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import TautanBab from '../../../components/TautanBab.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa menyiapkan email dan SMS untuk satu kelompok pelanggan, lalu mengatur waktu kirimnya."
+  peran="Staf Penjualan & Pemasaran"
+  letak="Email Marketing dan SMS Marketing"
+  waktu="15 menit"
+>
+- Milis **Pelanggan Bandung Raya** berisi 3 kontak contoh sudah ada.
+- Server email dan pulsa SMS diatur oleh admin. Tanpa keduanya, pesan tidak akan sampai ke pelanggan.
+</InfoBab>
+
+Musim panas segera tiba. Dimas ingin mengingatkan pelanggan di Bandung agar AC-nya dibersihkan. Ia menulis satu email, lalu satu SMS pendek untuk kelompok yang sama.
+
+## Memeriksa penerima
+
+Penerima dikumpulkan dalam **milis**, yaitu daftar kontak yang boleh Anda kirimi pesan.
+
+<Steps>
+1. Masuk sebagai Dimas. Buka **Email Marketing ▸ Penerima ▸ Milis**.
+2. Lihat jumlah kontaknya (1). Klik angka itu untuk membuka daftar orangnya.
+
+   <Layar nama="email-dan-sms/01-milis" alt="Milis Pelanggan Bandung Raya dengan 3 kontak dan tombol Impor Kontak" />
+
+3. Bila daftarnya belum lengkap, tambahkan lewat **Impor Kontak** (2).
+</Steps>
+
+Masukkan hanya orang yang setuju menerima kabar dari Anda. Kolom **Opt-Out** menunjukkan bagian kontak yang sudah berhenti berlangganan.
+
+## Menulis email
+
+<Steps>
+1. Buka **Email Marketing ▸ Surat**, lalu klik **Baru**.
+2. Isi **Judul** dengan `Saatnya cek AC sebelum musim panas`. Judul ini yang dibaca pelanggan di kotak masuknya.
+3. Biarkan **Penerima** berisi **Milis**, lalu pilih **Pelanggan Bandung Raya** di sebelahnya (1).
+4. Di tab **Tubuh**, pilih **Teks Biasa**, lalu tulis pesannya. Tautan **Berhenti Subskripsi** di bawah pesan jangan dihapus.
+
+   <Layar nama="email-dan-sms/02-email" alt="Email pengingat cek AC untuk milis Pelanggan Bandung Raya dengan tombol Tes dan Jadwal" />
+
+5. Simpan. Klik **Tes** (2) untuk mengirim contoh ke alamat Anda sendiri sebelum dikirim ke pelanggan.
+</Steps>
+
+Nama dan alamat pengirim ada di tab **Pengaturan**, pada **Kirim Dari** dan **Balas Ke**.
+
+## Menjadwalkan
+
+<Steps>
+1. Klik **Jadwal** (3).
+2. Isi tanggal dan jam di **Kirim pada**, lalu klik **Jadwal**.
+3. Surat sekarang berstatus **Dalam Antrian**, dan waktu kirimnya tertulis di atas (1). Bila berubah pikiran, klik **Batal** (2). Surat kembali ke **Draft**.
+
+   <Layar nama="email-dan-sms/03-jadwal" alt="Email yang sudah dijadwalkan 15 Januari 2027 dengan tombol Batal" />
+</Steps>
+
+<Aside type="caution" title="Kirim berarti kirim sekarang">
+Tombol **Kirim** mengirim ke semua penerima tanpa menunggu jadwal. Email yang sudah keluar tidak bisa ditarik.
+</Aside>
+
+## Menulis SMS
+
+<Steps>
+1. Buka **SMS Marketing**, lalu klik **Baru**.
+2. Isi **Judul** dan pilih milis yang sama.
+3. Tulis pesannya di tab **Konten SMS** (1). Sebut nama perusahaan di awal, karena penerima belum tentu mengenali nomornya.
+
+   <Layar nama="email-dan-sms/04-sms" alt="SMS pengingat cek AC untuk milis Pelanggan Bandung Raya" />
+
+4. Simpan. **Tes**, **Jadwal**, dan **Kirim** bekerja sama seperti pada email.
+</Steps>
+
+SMS memakai pulsa berbayar. Makin panjang pesannya, makin besar biayanya.
+
+<Hasil>
+- Satu email untuk 3 penerima pernah dijadwalkan, lalu dibatalkan sehingga aman untuk latihan.
+- Satu SMS tersimpan sebagai **Draft**.
+</Hasil>
+
+Di server latihan, pengiriman sengaja dimatikan. Bab ini berhenti pada penjadwalan dan tidak memperlihatkan laporan setelah pesan terkirim.
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| Milis tidak muncul saat dipilih | **Penerima** bukan **Milis** | Ganti **Penerima** menjadi **Milis** |
+| Isi email kosong saat dibuka | Tata letak belum dipilih | Buka tab **Tubuh**, lalu pilih **Teks Biasa** |
+| Salah menekan **Jadwal** | Surat masuk antrean | Klik **Batal** sebelum waktunya tiba |
+| Balasan pelanggan masuk ke orang yang salah | **Balas Ke** berisi alamat lain | Ubah di tab **Pengaturan** |
+
+## Latihan
+
+Dimas ingin rekan kantornya memeriksa email itu lebih dulu, tanpa mengirim apa pun ke pelanggan. Tombol mana yang dipakai?
+
+<details>
+<summary>Cocokkan jawabannya</summary>
+
+Klik **Tes**, lalu isi alamat rekannya. Hanya alamat itu yang menerima contoh. Suratnya tetap **Draft**.
+
+</details>
+
+## Bab terkait
+
+Untuk pesan yang berjalan sendiri setelah pelanggan melakukan sesuatu, pakai <TautanBab id="aplikasi/otomasi-pemasaran" />.
+
+<LinkCard title="Otomasi pemasaran" description="Mengirim rangkaian pesan otomatis sesuai tanggapan pelanggan." href="../otomasi-pemasaran/" />

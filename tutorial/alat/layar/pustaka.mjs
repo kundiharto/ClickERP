@@ -9,7 +9,8 @@ import { fileURLToPath } from 'node:url';
 export const ALAMAT = process.env.ALAMAT ?? 'http://localhost:8075';
 const SANDI = readFileSync(new URL('../../.sandi-latihan', import.meta.url), 'utf8').trim(); // dibuat server_uji.sh
 const GELAP = process.env.TEMA === 'gelap';
-const KELUARAN = resolve(dirname(fileURLToPath(import.meta.url)), '../../src/assets/layar');
+const DUA = !process.env.TEMA; // bawaan: kedua tema dalam satu jalan
+export const KELUARAN = resolve(dirname(fileURLToPath(import.meta.url)), '../../src/assets/layar');
 
 export async function buka({ lebar = 1280, tinggi = 800 } = {}) {
   const browser = await chromium.launch({ channel: 'chrome' });
@@ -80,17 +81,51 @@ async function beriTanda(hal, tanda) {
   }, titik);
 }
 
-/** Simpan layar sebagai WebP. Akhiran .gelap ditambahkan bila alur dijalankan dengan TEMA=gelap (lihat jepret.sh). */
+/** Simpan layar sebagai WebP. Bawaannya dua gambar: terang dan .gelap. TEMA=terang atau TEMA=gelap mengambil satu saja. */
 export async function potret(hal, nama, { tanda = [], potong } = {}) {
   await hal.mouse.move(1279, 799); // gelembung keterangan tidak ikut terpotret
   await hal.waitForTimeout(250);
   if (tanda.length) await beriTanda(hal, tanda);
-  const png = await hal.screenshot({ clip: potong, animations: 'disabled' });
+  const simpan = async (akhiran) => {
+    const png = await hal.screenshot({ clip: potong, animations: 'disabled' });
+    const berkas = `${KELUARAN}/${nama}${akhiran}.webp`;
+    await mkdir(dirname(berkas), { recursive: true });
+    const { size } = await sharp(png).webp({ quality: 80, effort: 5 }).toFile(berkas);
+    console.log(`${nama}${akhiran} ${(size / 1024).toFixed(0)} KB`);
+  };
+  await simpan(GELAP ? '.gelap' : '');
+  if (DUA) {
+    if (await hal.locator('canvas:visible').count()) console.log(`PERIKSA: ${nama} memuat kanvas; warna grafiknya ikut tema saat halaman dimuat. Ulangi dengan TEMA=gelap.`);
+    await gantiTema(hal, true);
+    await simpan('.gelap');
+    await gantiTema(hal, false);
+  }
   await hal.evaluate(() => document.getElementById('tanda-tutorial')?.remove());
-  const berkas = `${KELUARAN}/${nama}${GELAP ? '.gelap' : ''}.webp`;
-  await mkdir(dirname(berkas), { recursive: true });
-  const { size } = await sharp(png).webp({ quality: 80, effort: 5 }).toFile(berkas);
-  console.log(`${nama} ${(size / 1024).toFixed(0)} KB`);
+}
+
+/** Tema gelap hanya berbeda berkas gaya, jadi bisa ditukar tanpa memuat ulang halaman dan tanpa mengulang alurnya. */
+let gayaGelap;
+async function gantiTema(hal, gelap) {
+  const konteks = hal.context();
+  if (gelap && !gayaGelap && await hal.locator('link[href*="web.assets_web.min.css"]').count()) {
+    await konteks.addCookies([{ name: 'color_scheme', value: 'dark', url: ALAMAT }]);
+    gayaGelap = (await (await konteks.request.get(`${ALAMAT}/odoo`)).text()).match(/\/web\/assets\/[^"]*web\.assets_web_dark\.min\.css/)?.[0];
+    await konteks.addCookies([{ name: 'color_scheme', value: 'light', url: ALAMAT }]);
+    if (!gayaGelap) throw new Error('Berkas gaya tema gelap tidak ditemukan.');
+  }
+  await hal.evaluate(async ([gelap, url]) => {
+    if (document.body.classList.contains('ck-login')) return document.body.classList.toggle('ck-login-dark', gelap);
+    const terang = document.querySelector('link[href*="web.assets_web.min.css"]');
+    if (!terang || !url) return;
+    let g = document.getElementById('gaya-gelap');
+    if (gelap && !g) {
+      g = Object.assign(document.createElement('link'), { id: 'gaya-gelap', rel: 'stylesheet', href: url });
+      await new Promise((beres, gagal) => { g.onload = beres; g.onerror = gagal; terang.after(g); });
+    }
+    if (g) g.disabled = !gelap;
+    terang.disabled = gelap;
+  }, [gelap, gayaGelap]);
+  await hal.waitForTimeout(400);
 }
 
 /** Sidebar diciutkan supaya formulir tampil utuh di gambar. */

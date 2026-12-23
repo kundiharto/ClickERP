@@ -1,0 +1,110 @@
+---
+title: Studio komunikasi pemasaran
+description: Meminta brosur, menulis arahan, menyusunnya dari data produk, dan meminta persetujuan sebelum dipakai.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa membuat brosur produk dari permintaan sampai siap dibagikan."
+  peran="Staf Penjualan & Pemasaran, manajer kreatif"
+  letak="Produk Intelijen ▸ Kreatif"
+  waktu="20 menit"
+>
+- AC Split 1 PK sudah disetujui untuk dijual dan lulus verifikasi teknis.
+- Ratna bertindak sebagai manajer kreatif.
+</InfoBab>
+
+PT Sejuk Karya Nusantara akan ikut pameran pada 15 Januari 2027. Seorang rekan mengirim pesan kepada Dimas:
+
+> Tolong buatkan brosur AC Split 1 PK untuk pameran, tenggat 15/01/2027, urgent
+
+## Mencatat permintaan
+
+<Steps>
+1. Masuk sebagai Dimas. Buka **Produk Intelijen ▸ Kreatif ▸ Tempel Permintaan (WA/Email)**.
+2. Tempel pesannya, lalu klik **Baca Teks**.
+3. Periksa hasilnya. Jenis materi (1), produk, dan tenggat sudah terisi. Pendekkan judulnya menjadi `Brosur AC untuk pameran`.
+
+   <Layar nama="studio-kreatif/01-tempel" alt="Hasil bacaan pesan: brosur untuk AC Split 1 PK dengan tenggat 15 Januari 2027 dan prioritas mendesak" />
+
+4. Klik **Buat Permintaan** (2).
+</Steps>
+
+## Menulis arahan
+
+Arahan untuk pembuat materi disebut brief. Produksi baru bisa dimulai setelah brief siap.
+
+<Steps>
+1. Klik **Buka Brief**.
+2. Isi **Audiens**, yaitu siapa yang akan membacanya (1). Isi juga **Pesan Utama** (2).
+
+   <Layar nama="studio-kreatif/02-brief" alt="Brief brosur dengan audiens pengelola klinik dan toko serta pesan utamanya" />
+
+3. Klik **Brief Siap** (3), lalu **Ok**. Isinya sekarang terkunci.
+4. Kembali ke **Kreatif ▸ Papan Permintaan Kreatif**, buka kartunya, lalu klik **Mulai Produksi** dan **Ok**.
+</Steps>
+
+Kata seperti "harga", "diskon", atau "garansi" di brief membuat ClickERP memeriksa apakah harga produknya sudah disetujui.
+
+## Menyusun brosur dari data produk
+
+<Steps>
+1. Di permintaan, klik tombol **Katalog** di bagian atas, lalu **Baru**. Produknya sudah terisi.
+2. Isi judul `Brosur AC Pameran 2027` dan simpan.
+3. Klik **Susun**, lalu **Ok**. Buka tab **Isi Katalog**. Produk yang belum layak ditawarkan tidak dimuat, dan alasannya tertulis di barisnya (1).
+
+   <Layar nama="studio-kreatif/03-susun" alt="Isi brosur berstatus Tersusun dengan AC Split 1 PK termuat" />
+
+4. Klik **Buat PDF sebagai Aset** (2), lalu **Ok**. Berkasnya masuk ke **Pustaka Aset**.
+5. Buka lagi permintaannya dari papan, lalu klik **Kirim ke Review**.
+</Steps>
+
+Desainer Anda membuat brosur dengan aplikasi lain? Klik tombol **Aset** di permintaan, lalu unggah berkasnya di sana.
+
+## Menyetujui dan merilis
+
+<Steps>
+1. Masuk sebagai Ratna. Buka **Persetujuan ▸ Manajer ▸ Persetujuan untuk Ditinjau**, buka pengajuannya, lalu klik **Setujui**.
+2. Masuk sebagai Dimas dan buka permintaannya. Berkasnya kini berstatus **Disetujui** (1). Klik **Serahkan Hasil** (2).
+
+   <Layar nama="studio-kreatif/04-setuju" alt="Permintaan brosur dengan berkas PDF berstatus Disetujui dan tombol Serahkan Hasil" />
+
+3. Masuk sebagai Ratna. Buka **Kreatif ▸ Katalog & Brosur**, buka brosurnya, lalu klik **Rilis**.
+</Steps>
+
+<Hasil>
+- Permintaan KR/2026/0001 berstatus **Terkirim**.
+- Brosur KT/2026/0001 berstatus **Dirilis**, dan PDF-nya bisa diunduh lewat **Unduh PDF**.
+</Hasil>
+
+<Aside title="Saran AI">
+Tombol **Saran AI** di brief memerlukan kunci layanan AI yang diatur Administrator. Bab ini tidak memakainya.
+</Aside>
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| Kotak **Penghalang** muncul di permintaan | Ada syarat yang belum dipenuhi | Baca isinya. Biasanya briefnya belum siap atau produknya belum disetujui |
+| **Kirim ke Review** ditolak: "Belum ada aset hasil" | Berkasnya belum ada | Buat PDF dari katalog, atau unggah berkas lewat tombol **Aset** |
+| **Rilis** ditolak: "belum disetujui" | Berkas brosurnya masih ditinjau | Tunggu keputusan manajer kreatif |
+| Brief tidak bisa diubah | Sudah ditandai siap | Klik **Buat Revisi Brief** |
+
+## Latihan
+
+Ratna menolak brosur karena fotonya kurang jelas. Apa yang terjadi pada permintaannya, dan apa langkah berikutnya?
+
+<details>
+<summary>Cocokkan jawabannya</summary>
+
+Permintaannya kembali untuk direvisi dan **Putaran Revisi** bertambah satu. Perbaiki berkasnya, unggah versi barunya, lalu klik **Kirim ke Review** lagi.
+
+</details>
+
+## Bab terkait
+
+<LinkCard title="Dossier dan Product 360°" description="Melengkapi data produk yang tampil di brosur." href="../dossier/" />
+<LinkCard title="Konten dan kehadiran digital" description="Menulis artikel untuk website." href="../konten/" />

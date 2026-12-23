@@ -1,0 +1,119 @@
+---
+title: Mutu
+description: Menahan kiriman sampai diperiksa, mencatat hasil ukur, dan menindaklanjuti barang yang gagal di ClickERP.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import TautanBab from '../../../components/TautanBab.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa mewajibkan pemeriksaan, mencatat hasilnya, dan menelusuri penyebab barang yang gagal."
+  peran="Manajer Produksi (membuat aturan), Staf Gudang, dan Supervisor Produksi"
+  letak="Mutu ▸ Kontrol"
+  waktu="15 menit"
+>
+- Kiriman **WH/IN/00003** berisi 5 AC dari PT Dingin Makmur Distribusi sudah ada di data contoh.
+- Anda masuk sebagai Ratna, lalu Wulan, lalu Agus.
+- Pemeriksaan saat produksi sudah dibahas di [Merakit dan memeriksa mutu](../../kasus/5-produksi/).
+</InfoBab>
+
+Bulan lalu ada AC yang datang dengan unit dalam ruangan salah tipe. Ratna ingin setiap kiriman AC ditimbang dulu sebelum masuk ke stok.
+
+## Istilah yang dipakai
+
+| Istilah di layar | Artinya |
+|---|---|
+| **Titik Kontrol** | Aturan: apa yang diperiksa, kapan, dan batasnya |
+| **Pemeriksaan Mutu** | Satu pemeriksaan untuk satu kiriman atau satu pekerjaan |
+| **Peringatan Mutu** | Catatan masalah yang harus ditangani sampai selesai |
+
+## Membuat titik kontrol
+
+<Steps>
+1. Sebagai Ratna, klik **Mutu** di menu kiri, lalu **Konfigurasi ▸ Titik Kontrol**, lalu **Baru**.
+2. Isi **Judul** dengan `Timbang unit dalam ruangan`.
+3. Di **Produk**, pilih **AC Split 1 PK**.
+4. Di **Tipe Operasi Stok**, pilih **Penerimaan**. Tanpa isian ini, aturannya tidak berlaku di mana pun.
+5. Di **Jenis Uji**, pilih **Pengukuran**. Isi **Satuan** kg, **Nilai Acuan** 9, **Batas Bawah** 8,5, dan **Batas Atas** 9,5.
+6. Biarkan **Wajib** tercentang, lalu simpan.
+</Steps>
+
+<Layar nama="mutu/01-titik-kontrol" alt="Titik kontrol Timbang unit dalam ruangan dengan produk AC Split 1 PK, operasi Penerimaan, jenis uji Pengukuran, dan batas bawah yang ditandai" ket="1: barangnya. 2: diperiksa saat apa. 3: cara mengujinya. 4: batas yang diterima." />
+
+<Hasil>
+Aturan **QP00002** berlaku untuk semua penerimaan AC yang belum divalidasi, termasuk yang sudah ada.
+</Hasil>
+
+## Memeriksa kiriman
+
+<Steps>
+1. Sebagai Wulan, klik **Inventaris**, lalu tombol di kartu **Penerimaan**. Buka **WH/IN/00003**.
+2. Klik **Validasi**. ClickERP menahannya karena AC belum ditimbang.
+
+   <Layar nama="mutu/02-ditahan" alt="Pesan bahwa WH/IN/00003 belum bisa divalidasi karena pemeriksaan Timbang unit dalam ruangan belum dilakukan" />
+
+3. Klik **Tutup**, lalu klik **Mutu Tertunda** di bagian atas. Angkanya masih 0 sebelum tombol ini diklik.
+4. Buka **Timbang unit dalam ruangan**. Isi **Hasil Ukur** dengan 8,1.
+5. Klik **Konfirmasi Hasil Ukur**. ClickERP menolak, karena 8,1 berada di bawah batas 8,5.
+6. Klik **Tutup**, lalu klik **Gagal**.
+</Steps>
+
+<Layar nama="mutu/03-gagal" alt="Pemeriksaan QC00003 berstatus Gagal dengan hasil ukur 8,1 dan tombol Peringatan yang ditandai" ket="1: hasil timbangan. 2: peringatan dibuat sendiri. 3: statusnya." />
+
+<Hasil>
+Status pemeriksaannya **Gagal**, dan satu peringatan mutu dibuat atas nama Wulan.
+</Hasil>
+
+<Aside type="caution" title="Gagal tidak menahan barang">
+Yang ditahan hanya kiriman yang belum diperiksa. Setelah hasilnya dicatat, lulus maupun gagal, tombol **Validasi** bisa dipakai lagi. Bila barangnya memang ditolak, kurangi **Kuantitas** di penerimaan sebelum memvalidasi. Caranya ada di <TautanBab id="aplikasi/pembelian" />.
+</Aside>
+
+## Menindaklanjuti yang gagal
+
+<Steps>
+1. Sebagai Agus, klik **Mutu**, lalu **Kontrol ▸ Peringatan Mutu**.
+2. Buka kartu **Gagal: Timbang unit dalam ruangan**.
+3. Isi **Penyebab**, misalnya **Bahan baku cacat**.
+4. Buka tab **Tindakan Korektif** dan tulis apa yang dilakukan. Tab **Tindakan Pencegahan** dipakai untuk mencegahnya terulang.
+5. Klik tahap **Sedang Ditangani**. Setelah unit penggantinya datang, klik **Selesai**.
+</Steps>
+
+<Layar nama="mutu/04-peringatan" alt="Peringatan mutu dengan Penyebab, tab Tindakan Korektif, dan tahap Sedang Ditangani yang ditandai" />
+
+**Pelaporan ▸ Analisis Pemeriksaan** menghitung yang lulus dan gagal per produk. Bila satu produk terus gagal, bicarakan dengan pemasoknya.
+
+## Jenis uji yang lain
+
+| Jenis Uji | Cocok untuk |
+|---|---|
+| **Lulus/Gagal** | Pemeriksaan dengan mata atau telinga |
+| **Pengukuran** | Berat, suhu, ukuran, atau angka lain |
+| **Foto** | Bukti keadaan barang. Tanpa foto, tidak bisa diluluskan |
+| **Catatan Teks** | Menyalin keterangan, misalnya kode di label |
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| Titik kontrol menampilkan peringatan belum berlaku di mana pun | Operasinya kosong | Isi **Tipe Operasi Stok** atau **Operasi Produksi** |
+| Semua barang ikut tertahan | Titik kontrol tanpa produk dan kategori berlaku untuk semua produk | Isi **Produk** atau **Kategori Produk** |
+| Salah mengklik **Lulus** atau **Gagal** | – | Klik **Periksa Ulang** di pemeriksaan itu |
+| Menu **Titik Kontrol** tidak ada | Hanya pengelola mutu yang melihat menu **Konfigurasi** | Minta Manajer Produksi atau administrator |
+
+## Latihan
+
+Hasil timbangannya 9,5 kg. Lulus atau gagal?
+
+<details>
+<summary>Cocokkan jawabannya</summary>
+
+**Lulus**. Angka yang tepat di batas masih diterima.
+
+</details>
+
+## Bab terkait
+
+<LinkCard title="Pembelian" description="Menerima barang yang datang kurang dari pesanan." href="../pembelian/" />
+<LinkCard title="Perawatan mesin" description="Bila penyebabnya alat yang bermasalah." href="../maintenance/" />

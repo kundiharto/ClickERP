@@ -1,0 +1,108 @@
+---
+title: Faktur dan pembayaran
+description: Membuat faktur tanpa order, mencatat bayar sebagian, dan membuat nota kredit di ClickERP.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa membuat faktur langsung, mencatat pembayaran sebagian, dan mengurangi faktur yang sudah terekam."
+  peran="Keuangan"
+  letak="Keuangan & Akuntansi ▸ Pelanggan ▸ Faktur"
+  waktu="10 menit"
+>
+- CV Kopi Sudut Kota sudah ada sebagai pelanggan, dan AC Split 1 PK sudah ada sebagai produk.
+- Anda masuk sebagai Maya.
+</InfoBab>
+
+CV Kopi Sudut Kota membeli 2 AC lewat telepon. Mereka membayar satu unit dulu. Dua hari kemudian unit kedua batal dibeli. Maya mencatat ketiganya.
+
+Faktur biasanya dibuat dari order penjualan, seperti di studi kasus. Cara di bab ini dipakai bila tidak ada ordernya.
+
+## Membuat faktur
+
+<Steps>
+1. Klik **Keuangan & Akuntansi**, lalu **Pelanggan ▸ Faktur**.
+2. Klik **Baru**, lalu pilih **Pelanggan**: CV Kopi Sudut Kota.
+3. Klik **Tambahkan baris**, pilih AC Split 1 PK, dan isi **Kuantitas** 2. Harga dan pajak terisi sendiri.
+4. Simpan dan periksa totalnya: **Rp 8.880.000,00**.
+5. Klik **Konfirmasi**.
+</Steps>
+
+<Layar nama="faktur-app/01-draf" alt="Draf faktur CV Kopi Sudut Kota berisi 2 AC dengan pelanggan, baris, dan tombol Konfirmasi yang ditandai" />
+
+<Hasil>
+Faktur mendapat nomor **INV/2026/00002** dan berstatus **Terekam**. Sejak saat ini angkanya masuk pembukuan.
+</Hasil>
+
+<Aside title="Faktur ini tidak mengeluarkan barang">
+Faktur tanpa order tidak membuat pengiriman, jadi stok tidak berkurang. Bila ada barang yang harus keluar, buat lewat order penjualan.
+</Aside>
+
+## Mencatat pembayaran sebagian
+
+<Steps>
+1. Di faktur itu, klik **Bayar**.
+2. Pilih **Jurnal**, yaitu tempat uangnya masuk: **Bank** atau **Cash**.
+3. Ganti **Jumlah** dengan uang yang benar-benar diterima: `4440000`.
+4. Klik **Create Payment**.
+</Steps>
+
+<Layar nama="faktur-app/02-bayar-sebagian" alt="Jendela Bayar dengan jurnal Bank, jumlah Rp 4.440.000,00, dan tombol Create Payment yang ditandai" />
+
+<Hasil>
+Faktur berpita **SEBAGIAN**. **Jumlah Belum Dibayar** tinggal **Rp 4.440.000,00**.
+</Hasil>
+
+<Layar nama="faktur-app/03-sebagian" alt="Bagian bawah faktur menunjukkan pembayaran yang sudah masuk dan jumlah yang belum dibayar" ket="1: uang yang sudah masuk. 2: sisanya." />
+
+Kotak panduan menyebut tombol **Daftarkan Pembayaran**. Di layar, nama tombolnya **Bayar**.
+
+## Membatalkan sebagian dengan nota kredit
+
+Faktur yang sudah terekam tidak dihapus. Kurangi dengan **nota kredit**, supaya alasannya tercatat.
+
+<Steps>
+1. Di faktur itu, klik **Nota Kredit**.
+2. Tulis alasannya: `Satu unit batal dibeli`. Lalu klik **Reverse**.
+3. ClickERP menyalin seluruh isi faktur. Ubah **Kuantitas** menjadi 1, karena hanya satu yang batal.
+4. Simpan, periksa totalnya, lalu klik **Konfirmasi**.
+</Steps>
+
+<Layar nama="faktur-app/04-nota-kredit" alt="Draf nota kredit untuk 1 AC senilai Rp 4.440.000,00 dengan kuantitas dan tombol Konfirmasi yang ditandai" />
+
+<Hasil>
+- Nota kredit bernomor **RINV/2026/00001** langsung dipotongkan ke faktur asalnya.
+- Faktur **INV/2026/00002** kini berpita **LUNAS**: Rp 4.440.000 dibayar dan Rp 4.440.000 dibalik.
+- Tombol **Nota Kredit** di atas faktur membuka nota kreditnya.
+</Hasil>
+
+**Reverse dan Buat Faktur** dipakai bila seluruh faktur salah. Faktur lama dibalik, dan draf faktur pengganti langsung dibuat.
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| Faktur tidak bisa diubah | Statusnya sudah **Terekam** | Buat nota kredit. **Reset ke Draft** hanya untuk salah ketik yang belum dikirim ke pelanggan |
+| Faktur jatuh tempo hari ini juga | Pelanggan tidak punya termin pembayaran | Isi **Batas Waktu** atau terminnya selagi masih draf |
+| Faktur masih **SEBAGIAN** padahal sudah dibayar penuh | Jumlah pembayaran yang dicatat kurang | Klik **Bayar** sekali lagi untuk sisanya |
+
+Pengiriman lewat email dan WhatsApp tidak kami jalankan di latihan ini.
+
+## Latihan
+
+Sebuah faktur bernilai Rp 6.660.000. Pelanggan membayar Rp 2.220.000. Berapa sisanya, dan apa pitanya?
+
+<details>
+<summary>Cocokkan jawabannya</summary>
+
+Sisanya **Rp 4.440.000**, dan pitanya **SEBAGIAN**.
+
+</details>
+
+## Bab terkait
+
+<LinkCard title="Faktur di studi kasus" description="Faktur dari order penjualan, dari draf sampai lunas." href="../../kasus/7-faktur-pajak/" />
+<LinkCard title="Tindak lanjut piutang" description="Mengingatkan pelanggan yang lewat jatuh tempo." href="../tindak-lanjut-piutang/" />
