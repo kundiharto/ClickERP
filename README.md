@@ -3,8 +3,8 @@
 <img src="docs/assets/hero.svg" alt="ClickERP: ERP yang menunjukkan langkah berikutnya" width="100%">
 
 <img alt="Status: pengembangan aktif" src="https://img.shields.io/badge/Status-pengembangan%20aktif-6552c8?style=flat-square">
-<img alt="Modul: 62" src="https://img.shields.io/badge/Modul-62-6552c8?style=flat-square">
-<img alt="Tes otomatis: 1.700+" src="https://img.shields.io/badge/Tes%20otomatis-1.700%2B-1d7a5c?style=flat-square">
+<img alt="Modul: 63" src="https://img.shields.io/badge/Modul-63-6552c8?style=flat-square">
+<img alt="Tes otomatis: 1.800+" src="https://img.shields.io/badge/Tes%20otomatis-1.800%2B-1d7a5c?style=flat-square">
 <img alt="Bahasa: Indonesia" src="https://img.shields.io/badge/Bahasa-Indonesia-3a62c8?style=flat-square">
 <img alt="Lisensi: LGPL-3" src="https://img.shields.io/badge/Lisensi-LGPL--3-5f6377?style=flat-square">
 
@@ -35,6 +35,7 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 
 Desember 2026:
 
+- **[Kinerja Kerja](docs/modul/sdm.md#kinerja-kerja)**: ketepatan waktu, beban, dan hambatan terlihat dari pekerjaan yang sudah tercatat, tanpa lembar waktu.
 - **[Sambungan Aplikasi AI](docs/mcp.md)**: pakai aplikasi AI Anda dengan data ClickERP; setiap perubahan menunggu persetujuan Anda.
 - **[Pencocokan Tagihan Vendor](docs/modul/keuangan.md#pencocokan-tagihan-vendor)**: tagihan yang tidak sesuai order atau barang diterima langsung ketahuan sebelum dibayar.
 - **[Penawaran bermerek](docs/modul/penjualan-layanan.md#penawaran)**: PDF berformat perusahaan, templat tiap salesperson, brosur, dan pengajuan diskon.
@@ -45,7 +46,7 @@ Desember 2026:
 
 ## Aplikasi
 
-62 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
+63 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
 
 <details open>
 <summary><b>💰&nbsp; Keuangan dan akuntansi</b> · 13 modul</summary>
@@ -124,13 +125,14 @@ Desember 2026:
 </details>
 
 <details>
-<summary><b>👥&nbsp; Sumber daya manusia</b> · 2 modul</summary>
+<summary><b>👥&nbsp; Sumber daya manusia</b> · 3 modul</summary>
 <br>
 
 | Modul | Fungsi | Dokumen |
 |:---|:---|:---:|
 | **Payroll**<br><sub><code>clickerp_payroll</code></sub> | Struktur gaji, slip gaji, pay run, dan jurnal | [Baca](docs/modul/sdm.md#payroll) |
 | **Penilaian Kinerja**<br><sub><code>clickerp_appraisals</code></sub> | Siklus penilaian, sasaran, umpan balik 360° | [Baca](docs/modul/sdm.md#penilaian-kinerja) |
+| **Kinerja Kerja**<br><sub><code>clickerp_performance</code></sub> | SLA, nilai kinerja, beban kerja, dan peta hambatan dari dokumen yang sudah ada | [Baca](docs/modul/sdm.md#kinerja-kerja) |
 
 [Panduan lengkap Sumber daya manusia →](docs/modul/sdm.md)
 

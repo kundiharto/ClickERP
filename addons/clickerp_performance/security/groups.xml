@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="privilege_kpi" model="res.groups.privilege">
+        <field name="name">Kinerja Kerja</field>
+        <field name="sequence">63</field>
+        <field name="category_id" ref="base.module_category_human_resources"/>
+    </record>
+    <!-- Diberikan dan dicabut otomatis menurut struktur organisasi (models/users.py). -->
+    <record id="group_kpi_team" model="res.groups">
+        <field name="name">Kinerja: Lihat Tim (otomatis untuk atasan)</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">Mengikuti Manajer dan Manajer Departemen di data karyawan. Jangan diberikan manual: isinya disesuaikan otomatis.</field>
+    </record>
+    <record id="group_kpi_org" model="res.groups">
+        <field name="name">Kinerja: Lihat Seluruh Perusahaan</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+    <record id="group_kpi_policies" model="res.groups">
+        <field name="name">Kinerja: Kelola Kebijakan dan Tutup Periode</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+    <record id="group_kpi_targets" model="res.groups">
+        <field name="name">Kinerja: Kelola Profil KPI dan Target</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+    <record id="group_kpi_capacity" model="res.groups">
+        <field name="name">Kinerja: Kelola Kapasitas</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+    <record id="group_kpi_adjustments" model="res.groups">
+        <field name="name">Kinerja: Putuskan Koreksi</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">Pengaju dan karyawan terkait tetap tidak dapat memutuskan koreksinya sendiri.</field>
+    </record>
+    <record id="group_kpi_reviews" model="res.groups">
+        <field name="name">Kinerja: Kelola Penilaian dan Periode</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user')), (4, ref('clickerp_appraisals.group_appraisal_user'))]"/>
+    </record>
+    <record id="group_kpi_calendars" model="res.groups">
+        <field name="name">Kinerja: Kelola Kalender Kerja</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+    <record id="group_kpi_admin" model="res.groups">
+        <field name="name">Administrator Kinerja</field>
+        <field name="privilege_id" ref="privilege_kpi"/>
+        <field name="implied_ids" eval="[(4, ref(g)) for g in ('group_kpi_org', 'group_kpi_policies', 'group_kpi_targets', 'group_kpi_capacity', 'group_kpi_adjustments', 'group_kpi_reviews', 'group_kpi_calendars')]"/>
+        <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+</odoo>

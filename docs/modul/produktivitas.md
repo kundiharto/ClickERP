@@ -92,11 +92,13 @@ Dokumen, tanda tangan, persetujuan, pengetahuan, dan jadwal tim di satu tempat.
 
 1. Pilih kategori, isi data, lalu klik **Kirim**.
 2. Penyetuju membuka daftar tinjauan, lalu **Setujui** atau **Tolak**.
-3. Administrator dapat memasang gerbang agar transaksi tertentu menunggu persetujuan.
+3. Berhalangan? Klik **Delegasikan** dan pilih rekan. Nama Anda tetap tercatat.
+4. Administrator dapat memasang gerbang agar transaksi tertentu menunggu persetujuan.
 
 **Kemampuan**
 
 - Penyetuju wajib dan jumlah minimum
+- Penyetuju bersamaan atau berurutan, menurut kategorinya
 - Sembilan kategori siap pakai
 - Permintaan penawaran pembelian dibuat otomatis
 

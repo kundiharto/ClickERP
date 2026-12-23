@@ -55,6 +55,7 @@ class ApprovalRequest(models.Model):
     approved_count = fields.Integer(compute='_compute_approver_summary')
     user_status = fields.Selection(APPROVER_STATUS, 'Status Saya', compute='_compute_user_status')
     can_approve = fields.Boolean(compute='_compute_user_status')
+    can_delegate = fields.Boolean(compute='_compute_user_status')
     is_officer = fields.Boolean(compute='_compute_user_status')
     attachment_count = fields.Integer('Jumlah Dokumen', compute='_compute_attachment_count')
     forced = fields.Boolean('Disetujui Paksa', copy=False, readonly=True)
@@ -75,11 +76,11 @@ class ApprovalRequest(models.Model):
                 manager_user = rec.request_owner_id.sudo().employee_id.parent_id.user_id \
                     if rec.request_owner_id else self.env['res.users']
                 if manager_user and manager_user != rec.request_owner_id:
-                    cmds.append((0, 0, {'user_id': manager_user.id, 'required': True}))
+                    cmds.append((0, 0, {'user_id': manager_user.id, 'required': True, 'sequence': 0}))
                     seen.add(manager_user.id)
             for line in cat.approver_ids:
                 if line.user_id.id not in seen:
-                    cmds.append((0, 0, {'user_id': line.user_id.id, 'required': line.required}))
+                    cmds.append((0, 0, {'user_id': line.user_id.id, 'required': line.required, 'sequence': line.sequence}))
                     seen.add(line.user_id.id)
             rec.approver_ids = cmds
 
@@ -103,6 +104,7 @@ class ApprovalRequest(models.Model):
             mine = rec.approver_ids.filtered(lambda a: a.user_id == self.env.user)
             rec.user_status = mine[:1].status if mine else False
             rec.can_approve = bool(mine.filtered(lambda a: a.status == 'pending')) and rec.state == 'pending'
+            rec.can_delegate = rec.can_approve and rec.category_id.allow_delegation
             rec.is_officer = officer
 
     def _compute_attachment_count(self):
@@ -180,6 +182,18 @@ class ApprovalRequest(models.Model):
             minimum = min(rec.approval_minimum, len(lines))
             if required_ok and len(lines.filtered(lambda a: a.status == 'approved')) >= minimum:
                 rec._finish('approved')
+            else:
+                rec._ask_next()
+
+    def _ask_next(self):
+        """Minta persetujuan. Kategori berurutan: hanya approver berikutnya; selain itu semua yang belum diminta."""
+        self.ensure_one()
+        waiting = self.approver_ids.filtered(lambda a: a.status == 'new').sorted(lambda a: (a.sequence, a.id))
+        if self.category_id.sequential:
+            waiting = self.approver_ids.browse() if self.approver_ids.filtered(lambda a: a.status == 'pending') else waiting[:1]
+        waiting.write({'status': 'pending'})
+        for approver in waiting:
+            self.activity_schedule(TODO, user_id=approver.user_id.id, summary=self.env._('Tinjau persetujuan: %s', self.name or self.category_id.name))
 
     def _finish(self, state):
         self.ensure_one()
@@ -232,11 +246,9 @@ class ApprovalRequest(models.Model):
                 raise UserError(self.env._('Hanya permintaan berstatus Baru yang dapat dikirim.'))
         self._check_ready()
         for rec in self:
-            rec.approver_ids.write({'status': 'pending'})
+            rec.approver_ids.write({'status': 'new'})
             rec.state = 'pending'
-            for ap in rec.approver_ids:
-                rec.activity_schedule(TODO, user_id=ap.user_id.id,
-                                      summary=self.env._('Tinjau persetujuan: %s', rec.name or rec.category_id.name))
+            rec._ask_next()
         return True
 
     def _my_lines(self, status):
@@ -277,6 +289,10 @@ class ApprovalRequest(models.Model):
             if rec.state == 'refused':
                 rec.sudo().state = 'pending'
             lines.sudo().write({'status': 'pending'})
+            if rec.category_id.sequential:   # yang sesudahnya kembali menunggu giliran
+                later = rec.sudo().approver_ids.filtered(lambda a: a.status == 'pending' and a not in lines and (a.sequence, a.id) > (lines[0].sequence, lines[0].id))
+                later.write({'status': 'new'})
+                rec.sudo().activity_ids.filtered(lambda a: a.activity_type_id == self.env.ref(TODO) and a.user_id in later.user_id).unlink()
             rec.sudo().activity_schedule(TODO, user_id=self.env.uid,
                                          summary=self.env._('Tinjau persetujuan: %s', rec.name or ''))
         return True
@@ -334,9 +350,42 @@ class ApprovalApprover(models.Model):
     user_id = fields.Many2one('res.users', 'Pengguna', required=True, domain=[('share', '=', False)])
     status = fields.Selection(APPROVER_STATUS, 'Status', default='new', required=True)
     required = fields.Boolean('Wajib')
+    delegated_by_id = fields.Many2one('res.users', 'Mewakili', readonly=True, copy=False)
     company_id = fields.Many2one(related='request_id.company_id', store=True)
 
     _unique_user = models.Constraint('unique(request_id, user_id)', 'Pengguna ini sudah menjadi approver permintaan.')
+
+
+class ApprovalDelegate(models.TransientModel):
+    _name = 'clickerp.approval.delegate'
+    _description = 'Delegasikan Persetujuan'
+
+    request_id = fields.Many2one('clickerp.approval.request', 'Permintaan', required=True, readonly=True, ondelete='cascade')
+    user_id = fields.Many2one('res.users', 'Pengganti', required=True, domain=[('share', '=', False)])
+    reason = fields.Char('Alasan', required=True)
+
+    def action_delegate(self):
+        self.ensure_one()
+        request, _ = self.request_id, self.env._
+        request.check_access('read')
+        line = request._my_lines(['pending'])[:1]
+        if request.state != 'pending' or not line:
+            raise UserError(_('Anda bukan approver yang menunggu pada permintaan ini.'))
+        if not request.category_id.allow_delegation:
+            raise UserError(_('Kategori ini tidak mengizinkan delegasi.'))
+        if self.user_id.share or not self.user_id.active or request.company_id not in self.user_id.company_ids:
+            raise UserError(_('Pilih pengguna internal aktif di perusahaan yang sama.'))
+        if self.user_id == request.request_owner_id:
+            raise UserError(_('Pemilik permintaan tidak dapat menyetujui permintaannya sendiri.'))
+        if self.user_id in request.sudo().approver_ids.user_id:
+            raise UserError(_('%s sudah menjadi approver permintaan ini.', self.user_id.name))
+        line.sudo().write({'user_id': self.user_id.id, 'delegated_by_id': line.sudo().delegated_by_id.id or self.env.uid})
+        todo = self.env.ref(TODO)
+        request.sudo().activity_ids.filtered(lambda a: a.activity_type_id == todo and a.user_id == self.env.user).unlink()
+        request.sudo().activity_schedule(TODO, user_id=self.user_id.id, summary=_('Tinjau persetujuan: %s', request.name or ''))
+        request.sudo().message_post(body=_('%(a)s mendelegasikan persetujuan kepada %(b)s. Alasan: %(r)s', a=self.env.user.name, b=self.user_id.name, r=self.reason))
+        return {'type': 'ir.actions.act_window', 'res_model': 'clickerp.approval.request', 'view_mode': 'list,form', 'name': _('Persetujuan untuk Ditinjau'),
+                'context': {'search_default_to_review': 1}}
 
 
 class ApprovalProductLine(models.Model):

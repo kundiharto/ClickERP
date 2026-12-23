@@ -24,7 +24,8 @@ Klik “Kirim”.</field>
         <field name="title">Menunggu persetujuan Anda</field>
         <field name="body">Anda terdaftar sebagai penyetuju permintaan ini.</field>
         <field name="steps">Periksa isi dan lampiran (tombol “Buka Rekaman” menunjukkan dokumen asalnya).
-Klik “Setujui” atau “Tolak” — beri alasan bila menolak.</field>
+Klik “Setujui” atau “Tolak” — beri alasan bila menolak.
+Sedang berhalangan? Klik “Delegasikan” agar rekan memutuskan; nama Anda tetap tercatat.</field>
         <field name="highlight_buttons">action_approve,action_refuse,action_open_linked</field>
     </record>
     <record id="guide_appr_pending_other" model="clickerp.guide.rule">
@@ -35,7 +36,7 @@ Klik “Setujui” atau “Tolak” — beri alasan bila menolak.</field>
         <field name="level">info</field>
         <field name="sequence">10</field>
         <field name="title">Menunggu penyetuju</field>
-        <field name="body">Permintaan sedang ditinjau penyetuju. Anda akan diberi tahu hasilnya.</field>
+        <field name="body">Permintaan sedang ditinjau penyetuju. Bila kategorinya berurutan, penyetuju berikutnya baru diminta setelah yang sebelumnya setuju.</field>
         <field name="steps">Terlalu lama? Ingatkan penyetuju atau “Batalkan” lalu ajukan ulang.</field>
     </record>
     <record id="guide_appr_approved" model="clickerp.guide.rule">

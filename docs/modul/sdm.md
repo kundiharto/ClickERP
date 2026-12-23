@@ -1,6 +1,6 @@
 # Sumber Daya Manusia
 
-Penggajian dan penilaian kinerja, dengan data gaji yang hanya terlihat oleh peran SDM yang berhak.
+Penggajian, penilaian, dan kinerja kerja, dengan data gaji yang hanya terlihat oleh peran SDM yang berhak.
 
 [← Kembali ke README](../../README.md) · [Semua dokumen](../README.md) · [Tutorial langkah demi langkah](../../tutorial/README.md)
 
@@ -9,6 +9,7 @@ Penggajian dan penilaian kinerja, dengan data gaji yang hanya terlihat oleh pera
 | [Payroll](#payroll) | Struktur gaji, slip gaji, pay run, dan jurnal. |
 | [Payroll Indonesia](#payroll-indonesia) | BPJS, PPh 21, dan THR di atas Payroll. |
 | [Penilaian kinerja](#penilaian-kinerja) | Siklus penilaian, sasaran, dan umpan balik 360°. |
+| [Kinerja Kerja](#kinerja-kerja) | SLA, nilai kinerja, beban kerja, dan hambatan proses. |
 
 ## Payroll
 
@@ -77,3 +78,35 @@ Penggajian dan penilaian kinerja, dengan data gaji yang hanya terlihat oleh pera
 **Batasan saat ini**
 
 - Pengingat otomatis untuk umpan balik 360° belum tersedia.
+
+## Kinerja Kerja
+
+`clickerp_performance` — SLA, nilai kinerja, beban kerja, dan hambatan proses, dihitung dari dokumen yang sudah dikerjakan.
+
+**Letak:** Kinerja ▸ Kinerja Saya · Kinerja ▸ Tim · Kinerja ▸ Organisasi · Kinerja ▸ Pekerjaan · Kinerja ▸ Konfigurasi
+
+**Cara memakai**
+
+1. Tinjau **Konfigurasi ▸ Kebijakan SLA** dan **Profil KPI**. Angka bawaannya hanya titik awal.
+2. Pastikan atasan, departemen, dan jadwal kerja setiap karyawan terisi.
+3. Bekerjalah seperti biasa. Inquiry, sourcing, penawaran, pembelian, tagihan, tiket, konten, cuti, aktivitas, dan persetujuan terukur sendiri.
+4. Setiap orang membuka **Kinerja Saya**; atasan membuka **Anggota Tim** dan **Beban Kerja**. Klik angka untuk melihat dokumennya.
+5. Angka terasa keliru? Klik **Ajukan klarifikasi** pada pekerjaannya. Orang lain yang memutuskan, dan koreksinya tercatat.
+6. Setelah semua klarifikasi selesai, kunci periodenya.
+
+**Kemampuan**
+
+- Jam kerja, libur, dan cuti ikut dihitung. Waktu menunggu pihak luar atau persetujuan dipisahkan dari waktu mengerjakan
+- Pengalihan membagi kredit menurut waktu masing-masing; delegasi tidak mengubah penanggung jawab
+- Peta hambatan membedakan beban berlebih, proses yang menunggu, dan yang perlu pendampingan
+- Data yang kurang ditulis "tidak tersedia", bukan nol
+- Penilaian memuat hasil kinerjanya, tanggapan karyawan, pendampingan, dan rencana perbaikan
+- Tidak ada peringkat antar-orang, dan semua angka dihitung tanpa AI
+
+**Batasan saat ini**
+
+- Dokumen yang selesai sebelum modul dipasang tidak diukur.
+- Metrik percakapan OmniCRM belum tersedia karena OmniCRM belum menyediakannya.
+- Nilai ini bahan pembicaraan, **bukan dasar tunggal** untuk sanksi, gaji, atau pemutusan kerja.
+
+Rumus dan rincian teknis: [Kinerja Kerja](../work-performance.md).

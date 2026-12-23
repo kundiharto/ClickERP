@@ -40,6 +40,8 @@ class ApprovalCategory(models.Model):
         help='Manajer pemilik permintaan otomatis menjadi approver wajib.')
     approver_ids = fields.One2many('clickerp.approval.category.approver', 'category_id', 'Approver')
     approval_minimum = fields.Integer('Persetujuan Minimum', default=1, required=True)
+    sequential = fields.Boolean('Berurutan', help='Approver diminta satu per satu menurut urutannya. Mati = semua diminta sekaligus.')
+    allow_delegation = fields.Boolean('Boleh Didelegasikan', help='Approver yang berhalangan boleh menunjuk pengganti untuk satu permintaan. Penunjukannya tercatat.')
     invalid_minimum = fields.Boolean(compute='_compute_invalid_minimum')
 
     request_count = fields.Integer(compute='_compute_counts')

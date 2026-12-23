@@ -15,3 +15,4 @@ access_company_clickerp_approval_category,clickerp.approval.category.company,cli
 access_gate_user,gate.user,clickerp.approval.gate,base.group_user,r,
 access_gate_manager,gate.manager,clickerp.approval.gate,group_approval_manager,crud,
 access_company_clickerp_approval_gate,clickerp.approval.gate.company,clickerp.approval.gate,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_approval_delegate,approval.delegate,clickerp.approval.delegate,base.group_user,crud,

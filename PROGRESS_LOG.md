@@ -89,3 +89,14 @@ Jenis dokumen ditambah admin, penawaran pemasok, `CLICKERP_PUBLIC_URL`, `wkhtmlt
 ## 2026-12-23 — Kampanye WhatsApp (`clickerp_wa_marketing`), Tahap B ✅
 Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; tidak ada jalur kirim kedua. Izin, STOP, dan keadaan dokumen diperiksa dua kali: saat langkah berjalan dan tepat sebelum kirim. Hasil tes ada di `PR_TERAKHIR.md`.
 **Pelajaran:** setiap modul wajib punya ikon sendiri (`TestUx.test_01`), dan pengguna pemasaran biasa tidak berhak membaca `ir.model.fields`, jadi uji alur dengan pengguna biasa, bukan admin.
+
+## 2026-12-24 — Kinerja Kerja (`clickerp_performance`), branch `feat/work-performance`
+
+- **Fase 0 — Pemetaan ✅** Kalender, cuti, karyawan, antrean peristiwa, persetujuan, penilaian, penghubung OmniCRM, dan Rekomendasi dipakai ulang. Yang baru hanya kebijakan SLA, buku catatan waktu, KPI, periode, dan kapasitas. Tabelnya di `docs/work-performance.md` §1. (`CLAUDE.md` dan `MASTER_ROADMAP.md` tidak ada; padanannya `docs/DAFTAR_TUGAS.md` dan `docs/KESENJANGAN.md`.)
+- **Fase 1 — Mesin ✅** Jam kerja, siklus SLA, kapasitas, dan nilai. Aritmetikanya di `lib/`, tanpa ORM dan tanpa AI. Buku catatan dijaga pemicu PostgreSQL.
+- **Fase 2 — Pengait ✅** 14 jenis pekerjaan lewat `clickerp_roles/models/work_hooks.py`, tanpa isian baru di formulirnya. Persetujuan kini bisa berurutan dan didelegasikan.
+- **Fase 3 — API dan izin ✅** Kunci API pengguna, 9 izin, peran baru Direktur atau Pemilik.
+- **Fase 4 — Layar ✅** 11 halaman, menu, panduan, dan konfigurasi.
+- **Fase 5 — Pemeriksaan** Hasil tes dan peramban ada di `PR_TERAKHIR.md`.
+- **Fase 6 — Dokumen ✅**
+- **Pelajaran:** aksi jendela yang dipanggil lewat `orm.call` harus membawa `views`; tanpa itu tombolnya gagal di peramban, padahal tes server lulus. `auth='bearer'` menolak sesi biasa, jadi pemanggil API wajib memakai kunci.

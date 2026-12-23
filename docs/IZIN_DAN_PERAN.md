@@ -23,6 +23,7 @@ Dibuat pada gelombang 1 perbaikan audit (temuan I-03, C-02). Modul: `clickerp_ro
 | **Manajer SDM** | Staf SDM + manajer Karyawan, Cuti, Payroll, Appraisal, Planning, **Perekrutan, Absensi** |
 | **Agen Layanan Pelanggan** | Helpdesk (agen), Proyek/Layanan Lapangan (pengguna), Planning, Janji Temu, pembuatan kontak, **CS Ringkasan Terbatas** |
 | **Manajer Layanan** | Agen + manajer Helpdesk, Proyek, Planning, Janji Temu |
+| **Direktur atau Pemilik** | Kinerja seluruh perusahaan, kebijakan SLA dan profil KPI, target, serta keputusan koreksi. Tidak membuka dokumen penjualan, gaji, atau Pengaturan; gabungkan dengan peran lain bila perlu |
 | **Administrator ClickERP** | Seluruh peran di atas + manajer Penjualan, Langganan, Pembelian, Akuntansi, Pemasaran, Persetujuan, Dokumen, Sign, Survei, **Penyetuju Harga** (memuat Override Tingkat 1 dan 2), dan **menu Pengaturan penuh** (`base.group_system`). Pengguna `admin` otomatis memilikinya. |
 
 **Risiko Administrator ClickERP.** Sejak Desember 2026 peran ini adalah administrator sistem: dapat mengubah hak siapa pun (termasuk dirinya), memasang atau mencopot modul, membaca kunci layanan dan server email, serta mengubah data teknis. Berikan hanya kepada orang yang memang mengelola sistem, bukan sebagai jalan pintas "bisa semua". Manajer bisnis cukup memakai gabungan peran manajer.
@@ -58,6 +59,8 @@ Product Intelligence menambah grup **PI — …** (Penjualan, Purchasing, Verifi
 **WhatsApp** (`clickerp_wa_hub`) menambah grup **Pengelola WhatsApp**, **WhatsApp: Hapus Log Pesan** (keduanya lewat Administrator ClickERP), dan **CS Ringkasan Terbatas** (lewat Agen Layanan Pelanggan). Hak mengirim tidak datang dari grup, melainkan dari Izin Nomor: dokumen ∩ nomor ∩ cakupan nomor. CS yang merangkap Penjualan tetap memegang hak Penjualan penuh. Manajer Penjualan boleh memberi delegasi nomor.
 
 **Riwayat PJ** (`clickerp_ownership`) tidak menambah grup. Koreksi pencatat pertama dan sumber lead hanya untuk **Manajer Penjualan**, dengan alasan wajib.
+
+**Kinerja Kerja** (`clickerp_performance`): setiap karyawan hanya melihat datanya sendiri. Atasan otomatis melihat bawahan langsung dan tidak langsung serta mengatur kapasitas timnya, dan kehilangan hak itu saat tidak lagi menjadi atasan; jangan mengisi grupnya manual. Staf SDM mengelola kapasitas dan kalender. Manajer SDM melihat seluruh perusahaan, menyetujui target, memutuskan koreksi, dan mengelola penilaian. Kebijakan dan penguncian periode ada pada Direktur atau Pemilik dan Administrator ClickERP. **Tidak ada yang bisa memutuskan koreksi untuk dirinya sendiri.** Tabel izinnya ada di [work-performance.md](work-performance.md#9-izin).
 
 **Sambungan Aplikasi AI** (`clickerp_mcp`) menambah grup **Pengguna Sambungan AI**. Grup ini tidak ada di paket peran mana pun dan tidak dimiliki Administrator secara otomatis, karena pemegangnya dapat mengirim data yang boleh ia baca ke penyedia AI luar. Aplikasi yang tersambung memakai hak pemiliknya; hanya pemilik dan `base.group_system` yang melihat dan mencabut koneksinya.
 

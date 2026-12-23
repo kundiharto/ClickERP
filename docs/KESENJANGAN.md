@@ -357,3 +357,7 @@ Dibangun (Fase 7). Belum ada: data trafik dan posisi pencarian (Search Console/A
 ## Status pembangunan: WhatsApp dan Riwayat PJ (`clickerp_wa_hub`, `clickerp_ownership`)
 
 Tahap 1 dan H1 dibangun dan diuji di server dengan OmniCRM tiruan. Kirim otomatis dan ke banyak penerima tersedia lewat kampanye (`clickerp_wa_marketing`). Belum ada: uji dengan WhatsApp nyata, kirim langsung dari daftar, panel ERP di OmniCRM. Rincian: [smart-whatsapp](smart-whatsapp/README.md) dan [roadmap](smart-whatsapp/07-ROADMAP.md).
+
+## Status pembangunan: Kinerja Kerja (`clickerp_performance`)
+
+Dibangun: SLA, nilai kinerja, kapasitas, peta hambatan, analisis persetujuan, penilaian, dan API. Belum ada: metrik percakapan OmniCRM (OmniCRM belum menyediakan alamatnya), ekspor laporan PDF, pengukuran kinerja pada data besar. Rincian: [work-performance.md](work-performance.md).

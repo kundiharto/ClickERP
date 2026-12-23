@@ -750,3 +750,23 @@ Rincian di `docs/product-intelligence-creative.md` §1d. `clickerp_pi_creative` 
 - **ZF-020:** tombol "Siapkan Spesifikasi Inti" (atribut Ya/Tidak tidak disiapkan).
 - **ZF-021:** pita keyakinan pada kecocokan, kandidat AI diambil dari yang paling mirip, sumber spesifikasi tanpa bawaan, "Salin Komponen Terakhir" pada analisis biaya. `ui_tier` tetap di ZF-042.
 - Uji: regresi penuh di database kosong 1.082 tes, 0 gagal. Layar belum diperiksa di browser.
+
+## Kinerja Kerja (`clickerp_performance`) — 2026-12-24, branch `feat/work-performance`, belum di-commit
+
+**Terbangun:** SLA dengan jeda dan atribusi, nilai kinerja, kapasitas, peta hambatan, analisis persetujuan, penilaian, API, dan 11 halaman. `clickerp_approvals` mendapat mode berurutan dan delegasi; `clickerp_roles` mendapat pengait dan peran Direktur atau Pemilik. Rincian di `docs/work-performance.md`.
+
+**Hasil uji (tanpa kunci AI)**
+- Regresi 63 modul di salinan database tutorial: 1.876 tes, 11 tidak lulus. Dua milik pekerjaan ini (panduan dua model, nomor urut menu) sudah diperbaiki dan diulang: lulus.
+- Sembilan sisanya **juga gagal dengan kode `master`** di database yang sama. Delapan lulus di database kosong; penyebabnya sandi admin dan data tutorial (masa PPN Desember, stok). Satu lagi, `TestDryRunAndComposer.test_invoice_templates_follow_due_date`, gagal di keduanya.
+- Pemasangan dari database kosong: 63 modul terpasang.
+- Peramban: seluruh 26 menu dibuka sebagai Direktur; alur atasan (telusur, klarifikasi, delegasi) dan staf (halaman orang lain ditolak); tema gelap dan lebar 390 piksel.
+
+**Belum selesai atau belum diuji**
+- Metrik percakapan OmniCRM: alamat `GET /api/v1/metrics/agent-performance` belum ada di OmniCRM. Penghubungnya hanya diuji dengan jawaban tiruan.
+- Target SLA, bobot, dan ambang bawaan adalah titik awal; perlu ditinjau pemilik.
+- Dokumen yang selesai sebelum pemasangan tidak diukur.
+- Belum ada ekspor PDF, uji data besar, dan uji di ponsel sungguhan. Alur kunci periode, putusan koreksi, dan penilaian diuji di server, belum diklik sampai tuntas di peramban.
+- Tutorial belum memuat Kinerja Kerja.
+
+**Temuan di luar pekerjaan ini**
+- `test_invoice_templates_follow_due_date` memakai tanggal UTC, sehingga tampaknya gagal antara pukul 00.00 dan 07.00 WIB.

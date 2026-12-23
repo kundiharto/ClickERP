@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="activity_sla" model="mail.activity.type">
+        <field name="name">Pengingat SLA</field>
+        <field name="icon">timer</field>
+        <field name="category">default</field>
+        <field name="res_model">clickerp.sla.instance</field>
+        <field name="delay_count">0</field>
+    </record>
+    <record id="cron_monitor" model="ir.cron">
+        <field name="name">Kinerja: peringatan, eskalasi, dan jeda macet</field>
+        <field name="model_id" ref="model_clickerp_sla_lifecycle"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_monitor()</field>
+        <field name="interval_number">10</field>
+        <field name="interval_type">minutes</field>
+    </record>
+    <record id="cron_aggregate" model="ir.cron">
+        <field name="name">Kinerja: hitung hasil dan siapkan penutupan periode</field>
+        <field name="model_id" ref="model_clickerp_kpi_period"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_aggregate()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">hours</field>
+    </record>
+    <record id="cron_workload" model="ir.cron">
+        <field name="name">Kinerja: rekam beban harian</field>
+        <field name="model_id" ref="model_clickerp_workload_snapshot"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_capture()</field>
+        <field name="interval_number">4</field>
+        <field name="interval_type">hours</field>
+    </record>
+    <record id="cron_omni" model="ir.cron">
+        <field name="name">Kinerja: selaraskan metrik OmniCRM</field>
+        <field name="model_id" ref="model_clickerp_omni_sync"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_sync()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">hours</field>
+    </record>
+    <record id="cron_cleanup" model="ir.cron">
+        <field name="name">Kinerja: bersihkan antrean lama</field>
+        <field name="model_id" ref="model_clickerp_sla_lifecycle"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_cleanup()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+    <record id="cron_calendar" model="ir.cron">
+        <field name="name">Kinerja: perpanjang jadwal bertanggal</field>
+        <field name="model_id" ref="model_resource_calendar"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_refresh_versions()</field>
+        <field name="interval_number">7</field>
+        <field name="interval_type">days</field>
+    </record>
+</odoo>

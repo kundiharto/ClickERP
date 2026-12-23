@@ -1,0 +1,98 @@
+id,name,model_id,group_id/id,operation,domain
+access_sla_instance_all,sla_instance.all,clickerp.sla.instance,base.group_user,r,"['|', '|', '|', '|', ('credited_user_id', '=', user.id), ('owner_id', '=', user.id), ('approver_id', '=', user.id), ('contributor_ids', 'in', [user.id]), ('assistant_ids', 'in', [user.id])]"
+access_sla_instance_team,sla_instance.team,clickerp.sla.instance,group_kpi_team,r,"['|', '|', ('credited_user_id', 'in', user.work_team_user_ids.ids), ('owner_id', 'in', user.work_team_user_ids.ids), ('department_id.manager_id.user_id', '=', user.id)]"
+access_sla_instance_org,sla_instance.org,clickerp.sla.instance,group_kpi_org,r,
+access_sla_instance_cap,sla_instance.cap,clickerp.sla.instance,group_kpi_capacity,r,
+access_sla_instance_company,sla_instance.company,clickerp.sla.instance,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_sla_interval_all,sla_interval.all,clickerp.sla.interval,base.group_user,r,"['|', '|', '|', '|', ('instance_id.credited_user_id', '=', user.id), ('instance_id.owner_id', '=', user.id), ('instance_id.approver_id', '=', user.id), ('instance_id.contributor_ids', 'in', [user.id]), ('instance_id.assistant_ids', 'in', [user.id])]"
+access_sla_interval_team,sla_interval.team,clickerp.sla.interval,group_kpi_team,r,"['|', '|', ('instance_id.credited_user_id', 'in', user.work_team_user_ids.ids), ('instance_id.owner_id', 'in', user.work_team_user_ids.ids), ('instance_id.department_id.manager_id.user_id', '=', user.id)]"
+access_sla_interval_org,sla_interval.org,clickerp.sla.interval,group_kpi_org,r,
+access_sla_interval_company,sla_interval.company,clickerp.sla.interval,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_sla_event_all,sla_event.all,clickerp.sla.event,base.group_user,r,"['|', '|', '|', '|', ('instance_id.credited_user_id', '=', user.id), ('instance_id.owner_id', '=', user.id), ('instance_id.approver_id', '=', user.id), ('instance_id.contributor_ids', 'in', [user.id]), ('instance_id.assistant_ids', 'in', [user.id])]"
+access_sla_event_team,sla_event.team,clickerp.sla.event,group_kpi_team,r,"['|', '|', ('instance_id.credited_user_id', 'in', user.work_team_user_ids.ids), ('instance_id.owner_id', 'in', user.work_team_user_ids.ids), ('instance_id.department_id.manager_id.user_id', '=', user.id)]"
+access_sla_event_org,sla_event.org,clickerp.sla.event,group_kpi_org,r,
+access_sla_event_company,sla_event.company,clickerp.sla.event,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_work_process_all,work_process.all,clickerp.work.process,base.group_user,r,
+access_work_process_pol,work_process.pol,clickerp.work.process,group_kpi_policies,crud,
+access_sla_policy_all,sla_policy.all,clickerp.sla.policy,base.group_user,r,
+access_sla_policy_pol,sla_policy.pol,clickerp.sla.policy,group_kpi_policies,crud,
+access_sla_policy_company,sla_policy.company,clickerp.sla.policy,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_sla_policy_version_all,sla_policy_version.all,clickerp.sla.policy.version,base.group_user,r,
+access_sla_policy_version_pol,sla_policy_version.pol,clickerp.sla.policy.version,group_kpi_policies,crud,
+access_sla_policy_version_company,sla_policy_version.company,clickerp.sla.policy.version,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_work_complexity_all,work_complexity.all,clickerp.work.complexity,base.group_user,r,
+access_work_complexity_cap,work_complexity.cap,clickerp.work.complexity,group_kpi_capacity,crud,
+access_work_complexity_pol,work_complexity.pol,clickerp.work.complexity,group_kpi_policies,crud,
+access_kpi_profile_all,kpi_profile.all,clickerp.kpi.profile,base.group_user,r,
+access_kpi_profile_tar,kpi_profile.tar,clickerp.kpi.profile,group_kpi_targets,crud,
+access_kpi_profile_pol,kpi_profile.pol,clickerp.kpi.profile,group_kpi_policies,crud,
+access_kpi_profile_company,kpi_profile.company,clickerp.kpi.profile,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_kpi_profile_version_all,kpi_profile_version.all,clickerp.kpi.profile.version,base.group_user,r,
+access_kpi_profile_version_tar,kpi_profile_version.tar,clickerp.kpi.profile.version,group_kpi_targets,crud,
+access_kpi_profile_version_pol,kpi_profile_version.pol,clickerp.kpi.profile.version,group_kpi_policies,crud,
+access_kpi_profile_version_company,kpi_profile_version.company,clickerp.kpi.profile.version,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_kpi_quality_line_all,kpi_quality_line.all,clickerp.kpi.quality.line,base.group_user,r,
+access_kpi_quality_line_tar,kpi_quality_line.tar,clickerp.kpi.quality.line,group_kpi_targets,crud,
+access_kpi_quality_line_pol,kpi_quality_line.pol,clickerp.kpi.quality.line,group_kpi_policies,crud,
+access_kpi_assignment_all,kpi_assignment.all,clickerp.kpi.assignment,base.group_user,r,
+access_kpi_assignment_tar,kpi_assignment.tar,clickerp.kpi.assignment,group_kpi_targets,crud,
+access_kpi_assignment_pol,kpi_assignment.pol,clickerp.kpi.assignment,group_kpi_policies,crud,
+access_kpi_assignment_company,kpi_assignment.company,clickerp.kpi.assignment,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_kpi_target_all,kpi_target.all,clickerp.kpi.target,base.group_user,r,"['|', ('employee_id', '=', False), ('employee_id.user_id', '=', user.id)]"
+access_kpi_target_team,kpi_target.team,clickerp.kpi.target,group_kpi_team,crud,"['|', ('employee_id', 'in', user.work_team_employee_ids.ids), ('department_id.manager_id.user_id', '=', user.id)]"
+access_kpi_target_org,kpi_target.org,clickerp.kpi.target,group_kpi_org,r,
+access_kpi_target_tar,kpi_target.tar,clickerp.kpi.target,group_kpi_targets,crud,
+access_kpi_target_pol,kpi_target.pol,clickerp.kpi.target,group_kpi_policies,crud,
+access_kpi_target_company,kpi_target.company,clickerp.kpi.target,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_kpi_period_all,kpi_period.all,clickerp.kpi.period,base.group_user,r,
+access_kpi_period_rev,kpi_period.rev,clickerp.kpi.period,group_kpi_reviews,crud,
+access_kpi_period_pol,kpi_period.pol,clickerp.kpi.period,group_kpi_policies,crud,
+access_kpi_period_company,kpi_period.company,clickerp.kpi.period,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_kpi_snapshot_all,kpi_snapshot.all,clickerp.kpi.snapshot,base.group_user,r,"[('scope', '=', 'employee'), ('user_id', '=', user.id)]"
+access_kpi_snapshot_team,kpi_snapshot.team,clickerp.kpi.snapshot,group_kpi_team,r,"['|', '&', ('scope', '=', 'employee'), ('user_id', 'in', user.work_team_user_ids.ids), '&', ('scope', '=', 'department'), ('department_id.manager_id.user_id', '=', user.id)]"
+access_kpi_snapshot_org,kpi_snapshot.org,clickerp.kpi.snapshot,group_kpi_org,r,
+access_kpi_snapshot_company,kpi_snapshot.company,clickerp.kpi.snapshot,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_process_snapshot_org,process_snapshot.org,clickerp.process.snapshot,group_kpi_org,r,
+access_process_snapshot_company,process_snapshot.company,clickerp.process.snapshot,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_approval_snapshot_all,approval_snapshot.all,clickerp.approval.snapshot,base.group_user,r,"[('user_id', '=', user.id)]"
+access_approval_snapshot_team,approval_snapshot.team,clickerp.approval.snapshot,group_kpi_team,r,"[('user_id', 'in', user.work_team_user_ids.ids)]"
+access_approval_snapshot_org,approval_snapshot.org,clickerp.approval.snapshot,group_kpi_org,r,
+access_approval_snapshot_company,approval_snapshot.company,clickerp.approval.snapshot,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_workload_snapshot_all,workload_snapshot.all,clickerp.workload.snapshot,base.group_user,r,"[('user_id', '=', user.id)]"
+access_workload_snapshot_team,workload_snapshot.team,clickerp.workload.snapshot,group_kpi_team,r,"[('user_id', 'in', user.work_team_user_ids.ids)]"
+access_workload_snapshot_org,workload_snapshot.org,clickerp.workload.snapshot,group_kpi_org,r,
+access_workload_snapshot_company,workload_snapshot.company,clickerp.workload.snapshot,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_workload_snapshot_cap,workload_snapshot.cap,clickerp.workload.snapshot,group_kpi_capacity,r,
+access_work_adjustment_all,work_adjustment.all,clickerp.work.adjustment,base.group_user,cr,"['|', ('requester_id', '=', user.id), ('subject_id', '=', user.id)]"
+access_work_adjustment_team,work_adjustment.team,clickerp.work.adjustment,group_kpi_team,cr,"[('subject_id', 'in', user.work_team_user_ids.ids)]"
+access_work_adjustment_org,work_adjustment.org,clickerp.work.adjustment,group_kpi_org,r,
+access_work_adjustment_adj,work_adjustment.adj,clickerp.work.adjustment,group_kpi_adjustments,cru,
+access_work_adjustment_company,work_adjustment.company,clickerp.work.adjustment,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_work_capacity_all,work_capacity.all,clickerp.work.capacity,base.group_user,r,"['|', ('employee_id', '=', False), ('employee_id.user_id', '=', user.id)]"
+access_work_capacity_team,work_capacity.team,clickerp.work.capacity,group_kpi_team,crud,"['|', ('employee_id', 'in', user.work_team_employee_ids.ids), ('department_id.manager_id.user_id', '=', user.id)]"
+access_work_capacity_org,work_capacity.org,clickerp.work.capacity,group_kpi_org,r,
+access_work_capacity_cap,work_capacity.cap,clickerp.work.capacity,group_kpi_capacity,crud,
+access_work_capacity_company,work_capacity.company,clickerp.work.capacity,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_work_calendar_version_all,work_calendar_version.all,clickerp.work.calendar.version,base.group_user,r,
+access_work_calendar_version_company,work_calendar_version.company,clickerp.work.calendar.version,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_work_calendar_assignment_all,work_calendar_assignment.all,clickerp.work.calendar.assignment,base.group_user,r,
+access_work_calendar_assignment_cal,work_calendar_assignment.cal,clickerp.work.calendar.assignment,group_kpi_calendars,crud,
+access_work_calendar_assignment_company,work_calendar_assignment.company,clickerp.work.calendar.assignment,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_resource_calendar_cal,resource_calendar.cal,resource.calendar,group_kpi_calendars,crud,
+access_resource_calendar_attendance_cal,resource_calendar_attendance.cal,resource.calendar.attendance,group_kpi_calendars,crud,
+access_resource_calendar_leaves_cal,resource_calendar_leaves.cal,resource.calendar.leaves,group_kpi_calendars,crud,"[('resource_id', '=', False)]"
+access_omni_agent_metric_all,omni_agent_metric.all,clickerp.omni.agent.metric,base.group_user,r,"[('user_id', '=', user.id)]"
+access_omni_agent_metric_org,omni_agent_metric.org,clickerp.omni.agent.metric,group_kpi_org,r,
+access_omni_agent_metric_pol,omni_agent_metric.pol,clickerp.omni.agent.metric,group_kpi_policies,r,
+access_omni_sync_pol,omni_sync.pol,clickerp.omni.sync,group_kpi_policies,r,
+access_omni_sync_org,omni_sync.org,clickerp.omni.sync,group_kpi_org,r,
+access_performance_acknowledgement_all,performance_acknowledgement.all,clickerp.performance.acknowledgement,base.group_user,cr,"[('employee_id.user_id', '=', user.id)]"
+access_performance_acknowledgement_team,performance_acknowledgement.team,clickerp.performance.acknowledgement,group_kpi_team,r,"['|', ('employee_id', 'in', user.work_team_employee_ids.ids), ('appraisal_id.manager_ids.user_id', '=', user.id)]"
+access_performance_acknowledgement_rev,performance_acknowledgement.rev,clickerp.performance.acknowledgement,group_kpi_reviews,r,
+access_performance_acknowledgement_company,performance_acknowledgement.company,clickerp.performance.acknowledgement,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_coaching_note_all,coaching_note.all,clickerp.coaching.note,base.group_user,r,"[('employee_id.user_id', '=', user.id), ('shared', '=', True)]"
+access_coaching_note_team,coaching_note.team,clickerp.coaching.note,group_kpi_team,crud,"[('employee_id', 'in', user.work_team_employee_ids.ids)]"
+access_coaching_note_rev,coaching_note.rev,clickerp.coaching.note,group_kpi_reviews,crud,
+access_coaching_note_company,coaching_note.company,clickerp.coaching.note,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_work_reassign_all,work_reassign.all,clickerp.work.reassign,base.group_user,crud,"[('create_uid', '=', user.id)]"
+access_kpi_period_lock_pol,kpi_period_lock.pol,clickerp.kpi.period.lock,group_kpi_policies,crud,

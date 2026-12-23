@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_policy_list" model="ir.ui.view">
+        <field name="name">clickerp.sla.policy.view_policy_list</field>
+        <field name="model">clickerp.sla.policy</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="process_id"/>
+                <field name="department_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="response_hours" widget="float_time" string="Target respons (jam)"/>
+                <field name="resolution_hours" widget="float_time" string="Target selesai (jam)"/>
+                <field name="current_version_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_policy_form" model="ir.ui.view">
+        <field name="name">clickerp.sla.policy.view_policy_form</field>
+        <field name="model">clickerp.sla.policy</field>
+        <field name="arch" type="xml">
+            <form>
+                <header><button name="action_new_version" type="object" string="Buat Versi Baru" class="btn-primary" invisible="not id" groups="clickerp_performance.group_kpi_policies"/></header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" placeholder="Terisi otomatis"/></h1></div>
+                    <group>
+                        <group><field name="process_id" options="{'no_create': True}"/><field name="department_id" placeholder="Semua departemen"/></group>
+                        <group><field name="company_id" placeholder="Semua perusahaan" groups="base.group_multi_company"/><field name="current_version_id" readonly="1"/><field name="active" widget="boolean_toggle"/></group>
+                    </group>
+                    <notebook><page string="Riwayat Versi" name="versions">
+                        <field name="version_ids" readonly="1"><list><field name="version"/><field name="state" widget="badge" decoration-success="state == 'active'"/><field name="response_hours" widget="float_time"/><field name="resolution_hours" widget="float_time"/><field name="effective_from"/><field name="effective_to"/><field name="activated_by_id"/><field name="note"/></list></field>
+                    </page></notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_policy" model="ir.actions.act_window">
+        <field name="name">Kebijakan SLA</field>
+        <field name="res_model">clickerp.sla.policy</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_policy_version_form" model="ir.ui.view">
+        <field name="name">clickerp.sla.policy.version.view_policy_version_form</field>
+        <field name="model">clickerp.sla.policy.version</field>
+        <field name="arch" type="xml">
+            <form create="0">
+                <header>
+                    <button name="action_activate" type="object" string="Aktifkan" class="btn-primary" invisible="state != 'draft'" groups="clickerp_performance.group_kpi_policies" confirm="Aktifkan versi ini sekarang? Pekerjaan baru memakai aturan ini; yang sudah berjalan tetap memakai versi lama."/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group><field name="policy_id" readonly="1"/><field name="version"/></group>
+                        <group><field name="effective_from" readonly="1" invisible="state == 'draft'"/><field name="effective_to" invisible="not effective_to"/><field name="activated_by_id" invisible="state == 'draft'"/></group>
+                        <group string="Target">
+                            <field name="response_hours" widget="float_time" readonly="state != 'draft'"/>
+                            <field name="resolution_hours" widget="float_time" readonly="state != 'draft'"/>
+                            <field name="effort_hours" widget="float_time" readonly="state != 'draft'"/>
+                            <field name="use_document_deadline" readonly="state != 'draft'"/>
+                            <field name="activity_completion" readonly="state != 'draft'"/>
+                            <field name="calendar_id" readonly="state != 'draft'" placeholder="Otomatis"/>
+                        </group>
+                        <group string="Peringatan dan Eskalasi">
+                            <field name="warning_percent" readonly="state != 'draft'"/>
+                            <field name="escalation_percent" readonly="state != 'draft'"/>
+                            <field name="escalation_user_id" readonly="state != 'draft'" placeholder="Atasan pelaksana"/>
+                        </group>
+                        <group string="Jam Berhenti Saat">
+                            <field name="pause_external" readonly="state != 'draft'"/>
+                            <field name="external_cap_hours" widget="float_time" invisible="not pause_external" readonly="state != 'draft'"/>
+                            <field name="stalled_action" invisible="not pause_external" readonly="state != 'draft'"/>
+                            <field name="pause_approval" readonly="state != 'draft'"/>
+                            <field name="pause_handoff" readonly="state != 'draft'"/>
+                            <field name="pause_system" readonly="state != 'draft'"/>
+                        </group>
+                        <group string="Dibuka Lagi">
+                            <field name="reopen_window_hours" widget="float_time" readonly="state != 'draft'"/>
+                            <field name="reopen_late_action" readonly="state != 'draft'"/>
+                        </group>
+                    </group>
+                    <field name="note" readonly="state != 'draft'" placeholder="Alasan perubahan, supaya mudah dilacak nanti"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_policy_version_list" model="ir.ui.view">
+        <field name="name">clickerp.sla.policy.version.view_policy_version_list</field>
+        <field name="model">clickerp.sla.policy.version</field>
+        <field name="arch" type="xml">
+            <list create="0"><field name="policy_id"/><field name="version"/><field name="state" widget="badge" decoration-success="state == 'active'" decoration-warning="state == 'draft'"/><field name="response_hours" widget="float_time"/><field name="resolution_hours" widget="float_time"/><field name="effective_from"/><field name="effective_to"/><field name="activated_by_id"/><field name="note"/></list>
+        </field>
+    </record>
+
+    <record id="action_policy_version" model="ir.actions.act_window">
+        <field name="name">Riwayat Kebijakan SLA</field>
+        <field name="res_model">clickerp.sla.policy.version</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_complexity_list" model="ir.ui.view">
+        <field name="name">clickerp.work.complexity.view_complexity_list</field>
+        <field name="model">clickerp.work.complexity</field>
+        <field name="arch" type="xml">
+            <list editable="bottom"><field name="sequence" widget="handle"/><field name="process_id" options="{'no_create': True}"/><field name="name"/><field name="domain"/><field name="weight"/><field name="target_factor"/><field name="active" widget="boolean_toggle"/></list>
+        </field>
+    </record>
+
+    <record id="action_complexity" model="ir.actions.act_window">
+        <field name="name">Bobot Kerumitan</field>
+        <field name="res_model">clickerp.work.complexity</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="view_process_list" model="ir.ui.view">
+        <field name="name">clickerp.work.process.view_process_list</field>
+        <field name="model">clickerp.work.process</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0" editable="bottom"><field name="sequence" widget="handle"/><field name="name"/><field name="code"/><field name="description"/><field name="active" widget="boolean_toggle"/></list>
+        </field>
+    </record>
+
+    <record id="action_process" model="ir.actions.act_window">
+        <field name="name">Proses yang Diukur</field>
+        <field name="res_model">clickerp.work.process</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'active_test': False}</field>
+    </record>
+
+    <record id="view_calendar_assignment_list" model="ir.ui.view">
+        <field name="name">clickerp.work.calendar.assignment.view_calendar_assignment_list</field>
+        <field name="model">clickerp.work.calendar.assignment</field>
+        <field name="arch" type="xml">
+            <list editable="bottom"><field name="calendar_id"/><field name="employee_id"/><field name="department_id"/><field name="company_id" groups="base.group_multi_company"/><field name="active" widget="boolean_toggle"/></list>
+        </field>
+    </record>
+
+    <record id="action_calendar_assignment" model="ir.actions.act_window">
+        <field name="name">Penetapan Kalender</field>
+        <field name="res_model">clickerp.work.calendar.assignment</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="view_calendar_version_list" model="ir.ui.view">
+        <field name="name">clickerp.work.calendar.version.view_calendar_version_list</field>
+        <field name="model">clickerp.work.calendar.version</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0"><field name="calendar_id"/><field name="effective_from"/><field name="timezone"/><field name="digest"/></list>
+        </field>
+    </record>
+
+    <record id="action_calendar_version" model="ir.actions.act_window">
+        <field name="name">Riwayat Kalender</field>
+        <field name="res_model">clickerp.work.calendar.version</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="action_calendar" model="ir.actions.act_window">
+        <field name="name">Jadwal Kerja</field>
+        <field name="res_model">resource.calendar</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_holiday" model="ir.actions.act_window">
+        <field name="name">Hari Libur</field>
+        <field name="res_model">resource.calendar.leaves</field>
+        <field name="view_mode">list,form,calendar</field>
+        <field name="domain">[('resource_id', '=', False)]</field>
+    </record>
+
+    <record id="view_calendar_form_tz" model="ir.ui.view">
+        <field name="name">resource.calendar.view_calendar_form_tz</field>
+        <field name="model">resource.calendar</field>
+        <field name="inherit_id" ref="resource.resource_calendar_form"/>
+        <field name="arch" type="xml">
+            <field name="company_id" position="after"><field name="work_tz" placeholder="Zona waktu perusahaan"/></field>
+        </field>
+    </record>
+
+    <record id="view_capacity_list" model="ir.ui.view">
+        <field name="name">clickerp.work.capacity.view_capacity_list</field>
+        <field name="model">clickerp.work.capacity</field>
+        <field name="arch" type="xml">
+            <list><field name="name" string="Untuk"/><field name="allocation_percent"/><field name="overhead_percent"/><field name="date_from"/><field name="date_to"/><field name="note"/></list>
+        </field>
+    </record>
+
+    <record id="view_capacity_form" model="ir.ui.view">
+        <field name="name">clickerp.work.capacity.view_capacity_form</field>
+        <field name="model">clickerp.work.capacity</field>
+        <field name="arch" type="xml">
+            <form><sheet><group>
+                <group><field name="employee_id" readonly="department_id" placeholder="Satu karyawan"/><field name="department_id" readonly="employee_id" placeholder="Atau satu departemen"/><field name="company_id" groups="base.group_multi_company"/></group>
+                <group><field name="allocation_percent"/><field name="overhead_percent"/><field name="date_from"/><field name="date_to"/><field name="note"/></group>
+            </group></sheet><chatter/></form>
+        </field>
+    </record>
+
+    <record id="action_capacity" model="ir.actions.act_window">
+        <field name="name">Kapasitas Kerja</field>
+        <field name="res_model">clickerp.work.capacity</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_workload_list" model="ir.ui.view">
+        <field name="name">clickerp.workload.snapshot.view_workload_list</field>
+        <field name="model">clickerp.workload.snapshot</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0" default_order="date desc"><field name="date"/><field name="employee_id"/><field name="department_id" optional="show"/><field name="wpi" widget="percentage"/><field name="wpi_status"/><field name="overloaded" widget="boolean"/><field name="active_count"/><field name="waiting_count"/><field name="overdue_count"/></list>
+        </field>
+    </record>
+
+    <record id="view_workload_graph" model="ir.ui.view">
+        <field name="name">clickerp.workload.snapshot.view_workload_graph</field>
+        <field name="model">clickerp.workload.snapshot</field>
+        <field name="arch" type="xml">
+            <graph type="line"><field name="date" interval="day"/><field name="wpi" type="measure"/></graph>
+        </field>
+    </record>
+
+    <record id="view_workload_search" model="ir.ui.view">
+        <field name="name">clickerp.workload.snapshot.view_workload_search</field>
+        <field name="model">clickerp.workload.snapshot</field>
+        <field name="arch" type="xml">
+            <search><field name="employee_id"/><field name="department_id"/><filter name="overloaded" string="Beban Berlebih" domain="[('overloaded', '=', True)]"/></search>
+        </field>
+    </record>
+
+    <record id="action_workload" model="ir.actions.act_window">
+        <field name="name">Riwayat Beban</field>
+        <field name="res_model">clickerp.workload.snapshot</field>
+        <field name="view_mode">graph,list</field>
+    </record>
+</odoo>

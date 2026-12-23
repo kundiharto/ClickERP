@@ -15,6 +15,7 @@ Keterangan bukti: **K** = masih terlihat di kode saat daftar ini disusun. **L** 
 - B1–B8: paket peran dan hak akses, termasuk modal dan margin yang tertutup bagi Staf Penjualan.
 - C1–C6: nama sistem inti, nama tombol di panduan, label dan email bawaan berbahasa Inggris, tema gelap, format angka dan tanggal, serta saringan bawaan.
 - Sambungan aplikasi AI lewat MCP (`clickerp_mcp`); panduan di [mcp.md](mcp.md).
+- Kinerja Kerja (`clickerp_performance`): SLA, nilai kinerja, beban kerja, dan peta hambatan; persetujuan berurutan dan delegasi.
 
 ## C. Teks dan tampilan
 | No | Masalah | Bukti | Ukuran |
@@ -40,6 +41,7 @@ Keterangan bukti: **K** = masih terlihat di kode saat daftar ini disusun. **L** 
 | D14 | Bank | Rekonsiliasi mata uang asing, templat file bank per bank | M |
 | D15 | Penilaian Kinerja | Laporan perkembangan keterampilan, pengingat umpan balik, PDF | M |
 | D16 | Mutu, Perawatan | Lembar kerja pemeriksaan, sampling | M |
+| D17 | Kinerja Kerja | Metrik percakapan OmniCRM (menunggu alamatnya dibuat di OmniCRM), laporan PDF | M |
 
 ## E. Perlu dicoba dengan layanan atau alat nyata
 | No | Yang diuji | Yang diperlukan |
@@ -51,6 +53,7 @@ Keterangan bukti: **K** = masih terlihat di kode saat daftar ini disusun. **L** 
 | E5 | Kecepatan dengan ribuan produk dan dokumen | Data uji besar |
 
 ## F. Menunggu keputusan pemilik
+- Target SLA, bobot KPI, dan ambang beban Kinerja Kerja; angka bawaannya hanya titik awal.
 - Penyetuju harga dan diskon, serta angka margin dan lantai harga (D11, B3).
 - Aturan komisi (D3) dan sumber kurs (D2).
 - Apakah cuti tahunan perlu disetujui atasan; saat ini disetujui otomatis.

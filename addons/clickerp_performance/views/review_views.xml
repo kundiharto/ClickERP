@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_acknowledgement_form" model="ir.ui.view">
+        <field name="name">clickerp.performance.acknowledgement.view_acknowledgement_form</field>
+        <field name="model">clickerp.performance.acknowledgement</field>
+        <field name="arch" type="xml">
+            <form><group><field name="appraisal_id" invisible="1"/><field name="response" widget="radio"/><field name="comment" placeholder="Wajib bila tidak setuju atau perlu penjelasan"/></group>
+                <p class="text-muted">Tanggapan Anda tercatat dan tidak mengubah angka kinerja.</p>
+                <footer><button special="save" string="Kirim Tanggapan" class="btn-primary"/><button special="cancel" string="Batal"/></footer></form>
+        </field>
+    </record>
+
+    <record id="view_acknowledgement_list" model="ir.ui.view">
+        <field name="name">clickerp.performance.acknowledgement.view_acknowledgement_list</field>
+        <field name="model">clickerp.performance.acknowledgement</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0"><field name="acknowledged_at"/><field name="employee_id"/><field name="appraisal_id"/><field name="response"/><field name="comment"/></list>
+        </field>
+    </record>
+
+    <record id="action_acknowledgement" model="ir.actions.act_window">
+        <field name="name">Tanggapan Karyawan</field>
+        <field name="res_model">clickerp.performance.acknowledgement</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="view_coaching_list" model="ir.ui.view">
+        <field name="name">clickerp.coaching.note.view_coaching_list</field>
+        <field name="model">clickerp.coaching.note</field>
+        <field name="arch" type="xml">
+            <list><field name="date"/><field name="employee_id"/><field name="name"/><field name="author_id"/><field name="followup_date"/><field name="shared" widget="boolean"/><field name="state" widget="badge" decoration-success="state == 'done'"/></list>
+        </field>
+    </record>
+
+    <record id="view_coaching_form" model="ir.ui.view">
+        <field name="name">clickerp.coaching.note.view_coaching_form</field>
+        <field name="model">clickerp.coaching.note</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_plan" type="object" string="Buat Rencana Perbaikan" class="btn-primary" invisible="not id or state != 'open'"/>
+                    <button name="action_done" type="object" string="Selesai" invisible="not id or state != 'open'"/>
+                    <button name="action_reopen" type="object" string="Buka Lagi" invisible="state != 'done'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" placeholder="Topik, misalnya: mempercepat tindak lanjut penawaran"/></h1></div>
+                    <group><group><field name="employee_id" options="{'no_create': True}"/><field name="date"/><field name="followup_date"/></group><group><field name="shared"/><field name="snapshot_id" options="{'no_create': True}"/><field name="appraisal_id" options="{'no_create': True}"/><field name="author_id"/></group></group>
+                    <field name="note" placeholder="Apa yang dibahas dan apa langkah berikutnya"/>
+                    <group string="Rencana Perbaikan" invisible="not goal_ids"><field name="goal_ids" nolabel="1" readonly="1" colspan="2"><list><field name="name"/><field name="kpi_metric"/><field name="kpi_target"/><field name="kpi_latest"/><field name="deadline"/><field name="progress"/></list></field></group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_coaching" model="ir.actions.act_window">
+        <field name="name">Catatan Pendampingan</field>
+        <field name="res_model">clickerp.coaching.note</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_improvement" model="ir.actions.act_window">
+        <field name="name">Rencana Perbaikan</field>
+        <field name="res_model">hr.appraisal.goal</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('is_improvement', '=', True)]</field>
+        <field name="context">{'default_is_improvement': True}</field>
+    </record>
+
+    <record id="action_review" model="ir.actions.act_window">
+        <field name="name">Penilaian</field>
+        <field name="res_model">hr.appraisal</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_appraisal_form_kpi" model="ir.ui.view">
+        <field name="name">hr.appraisal.view_appraisal_form_kpi</field>
+        <field name="model">hr.appraisal</field>
+        <field name="inherit_id" ref="clickerp_appraisals.view_appraisal_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside"><field name="can_acknowledge" invisible="1"/><button name="action_acknowledge" type="object" string="Beri Tanggapan" invisible="not can_acknowledge"/></xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Kinerja" name="kpi">
+                    <group><field name="kpi_snapshot_id" options="{'no_create': True}" readonly="is_employee_view or state == 'done'"/><field name="kpi_summary"/></group>
+                    <button name="action_attach_kpi" type="object" string="Ambil Hasil Terbaru" class="btn-secondary" invisible="is_employee_view or state == 'done'"/>
+                    <p class="text-muted">Bahan pertimbangan, bukan satu-satunya dasar keputusan.</p>
+                    <field name="coaching_note_ids" readonly="1" invisible="not coaching_note_ids"><list><field name="date"/><field name="name"/><field name="author_id"/><field name="state"/></list></field>
+                    <field name="acknowledgement_ids" readonly="1" invisible="not acknowledgement_ids"><list><field name="acknowledged_at"/><field name="response"/><field name="comment"/></list></field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_goal_form_kpi" model="ir.ui.view">
+        <field name="name">hr.appraisal.goal.view_goal_form_kpi</field>
+        <field name="model">hr.appraisal.goal</field>
+        <field name="inherit_id" ref="clickerp_appraisals.view_goal_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="before">
+                <group string="Rencana Perbaikan" invisible="not is_improvement"><group><field name="is_improvement" invisible="1"/><field name="kpi_metric"/><field name="kpi_target" invisible="not kpi_metric"/></group><group><field name="kpi_latest" invisible="not kpi_metric"/><field name="followup_date"/><field name="coaching_note_id" options="{'no_create': True}"/></group></group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

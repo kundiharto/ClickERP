@@ -55,6 +55,8 @@
                                     <span class="text-warning ms-2" invisible="not invalid_minimum">
                                         Minimum melebihi jumlah approver default.</span>
                                 </div>
+                                <field name="sequential"/>
+                                <field name="allow_delegation"/>
                             </group>
                             <field name="approver_ids">
                                 <list editable="bottom">

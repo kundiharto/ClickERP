@@ -16,6 +16,7 @@ Aturan yang membuat modul ClickERP bekerja sebagai satu sistem (hasil audit inte
 | Mencari/membuat kontak dari email | `res.partner._clickerp_find_or_create(email, name, **vals)` | Jangan `search/create` partner manual |
 | Memanggil model AI | `clickerp.ai.service.complete / ask_text / ask_json(purpose, ...)` | Wajib: log audit, kuota, penyamaran data pribadi. Tes melarang `_get_provider` langsung |
 | Mengirim email | `mail.template` + `template.clickerp_send(record, email_to, **ctx)` | Layout bermerek; tes melarang `mail.mail.create` tertulis |
+| Pengukuran kinerja | `clickerp.work.source.mixin` dari `clickerp_performance`: isi `_work_fields`, `_work_codes()`, dan `_work_state()` | Dipasang di `clickerp_roles/models/work_hooks.py`; dokumen baru tidak perlu isian tambahan |
 | Rekomendasi proaktif | `@rule(code, [model...])` dari `clickerp_insights` | Lihat `clickerp_roles/models/insight_rules.py` |
 | Aksi yang boleh diusulkan AI | `METHOD_WHITELIST` (diperluas di `clickerp_roles/models/bridges.py`) | AI tidak boleh menyetujui/menolak persetujuan |
 | Peristiwa untuk Otomasi Pemasaran | `marketing.campaign._trigger_event(kind, partner)` + `event_type` via `selection_add` | Bawaan: langganan, keranjang, pembelian, tiket ditutup, janji temu dikonfirmasi, dokumen ditandatangani |

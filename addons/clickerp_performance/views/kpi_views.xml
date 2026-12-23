@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_profile_list" model="ir.ui.view">
+        <field name="name">clickerp.kpi.profile.view_profile_list</field>
+        <field name="model">clickerp.kpi.profile</field>
+        <field name="arch" type="xml">
+            <list><field name="sequence" widget="handle"/><field name="name"/><field name="description"/><field name="current_version_id"/><field name="active" widget="boolean_toggle"/></list>
+        </field>
+    </record>
+
+    <record id="view_profile_form" model="ir.ui.view">
+        <field name="name">clickerp.kpi.profile.view_profile_form</field>
+        <field name="model">clickerp.kpi.profile</field>
+        <field name="arch" type="xml">
+            <form>
+                <header><button name="action_new_version" type="object" string="Buat Versi Baru" class="btn-primary" invisible="not id" groups="clickerp_performance.group_kpi_targets,clickerp_performance.group_kpi_policies"/></header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" placeholder="Nama profil"/></h1></div>
+                    <group><group><field name="description"/><field name="company_id" groups="base.group_multi_company" placeholder="Semua perusahaan"/></group><group><field name="current_version_id" readonly="1"/><field name="active" widget="boolean_toggle"/></group></group>
+                    <notebook>
+                        <page string="Ditetapkan Untuk" name="assignments"><field name="assignment_ids"><list editable="bottom"><field name="employee_id"/><field name="job_id"/><field name="department_id"/><field name="date_from"/><field name="date_to"/></list></field></page>
+                        <page string="Riwayat Versi" name="versions"><field name="version_ids" readonly="1"><list><field name="version"/><field name="state" widget="badge" decoration-success="state == 'active'" decoration-warning="state == 'submitted'"/><field name="speed_weight"/><field name="throughput_weight"/><field name="quality_weight"/><field name="date_from"/><field name="date_to"/><field name="approved_by_id"/><field name="note"/></list></field></page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_profile" model="ir.actions.act_window">
+        <field name="name">Profil KPI</field>
+        <field name="res_model">clickerp.kpi.profile</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_profile_version_form" model="ir.ui.view">
+        <field name="name">clickerp.kpi.profile.version.view_profile_version_form</field>
+        <field name="model">clickerp.kpi.profile.version</field>
+        <field name="arch" type="xml">
+            <form create="0">
+                <header>
+                    <button name="action_submit" type="object" string="Ajukan" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_approve" type="object" string="Setujui dan Berlakukan" class="btn-primary" invisible="state != 'submitted'" groups="clickerp_performance.group_kpi_policies" confirm="Berlakukan bobot dan batas ini mulai hari ini? Periode berjalan tetap memakai versi awal periodenya."/>
+                    <button name="action_back_to_draft" type="object" string="Kembalikan ke Draf" invisible="state != 'submitted'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group><field name="profile_id" readonly="1"/><field name="version"/></group>
+                        <group invisible="state not in ('active', 'retired')"><field name="date_from"/><field name="date_to"/><field name="approved_by_id"/></group>
+                        <group string="Bobot (jumlah 100%)"><field name="speed_weight" readonly="state != 'draft'"/><field name="throughput_weight" readonly="state != 'draft'"/><field name="quality_weight" readonly="state != 'draft'"/></group>
+                        <group string="Target"><field name="speed_target" readonly="state != 'draft'"/><field name="utilization_target" readonly="state != 'draft'"/><field name="min_sample" readonly="state != 'draft'"/></group>
+                    </group>
+                    <notebook>
+                        <page string="Kualitas" name="quality"><field name="quality_line_ids" readonly="state != 'draft'"><list editable="bottom"><field name="sequence" widget="handle"/><field name="metric"/><field name="direction"/><field name="weight"/><field name="limit"/></list></field></page>
+                        <page string="Proses yang Dinilai" name="processes"><field name="process_ids" widget="many2many_tags" readonly="state != 'draft'" placeholder="Semua proses"/></page>
+                        <page string="Aturan Klasifikasi" name="rules"><group>
+                            <group><field name="overload_threshold" readonly="state != 'draft'"/><field name="waiting_threshold" readonly="state != 'draft'"/><field name="horizon_days" readonly="state != 'draft'"/></group>
+                            <group><field name="missing_rule" readonly="state != 'draft'"/><field name="classification_order" readonly="state != 'draft'"/></group>
+                        </group></page>
+                    </notebook>
+                    <field name="note" readonly="state != 'draft'" placeholder="Alasan perubahan"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_target_list" model="ir.ui.view">
+        <field name="name">clickerp.kpi.target.view_target_list</field>
+        <field name="model">clickerp.kpi.target</field>
+        <field name="arch" type="xml">
+            <list><field name="name" string="Target"/><field name="value"/><field name="date_from"/><field name="date_to"/><field name="state" widget="badge" decoration-warning="state == 'proposed'" decoration-success="state == 'approved'"/><field name="decided_by_id"/></list>
+        </field>
+    </record>
+
+    <record id="view_target_form" model="ir.ui.view">
+        <field name="name">clickerp.kpi.target.view_target_form</field>
+        <field name="model">clickerp.kpi.target</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_approve" type="object" string="Setujui" class="btn-primary" invisible="not id or state != 'proposed'" groups="clickerp_performance.group_kpi_targets" confirm="Berlakukan target ini? Target lama untuk sasaran yang sama digantikan, tanpa berlaku mundur."/>
+                    <button name="action_reject" type="object" string="Tolak" invisible="not id or state != 'proposed'" groups="clickerp_performance.group_kpi_targets"/>
+                    <field name="state" widget="statusbar" statusbar_visible="proposed,approved"/>
+                </header>
+                <sheet><group>
+                    <group><field name="metric" readonly="state != 'proposed'"/><field name="value" readonly="state != 'proposed'"/><field name="date_from" readonly="state != 'proposed'"/><field name="reason" readonly="state != 'proposed'"/></group>
+                    <group string="Untuk"><field name="employee_id" readonly="state != 'proposed'"/><field name="job_id" readonly="state != 'proposed'"/><field name="department_id" readonly="state != 'proposed'" placeholder="Kosong semua = seluruh perusahaan"/><field name="decided_by_id" invisible="not decided_by_id"/></group>
+                </group></sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_target" model="ir.actions.act_window">
+        <field name="name">Target Kinerja</field>
+        <field name="res_model">clickerp.kpi.target</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_period_list" model="ir.ui.view">
+        <field name="name">clickerp.kpi.period.view_period_list</field>
+        <field name="model">clickerp.kpi.period</field>
+        <field name="arch" type="xml">
+            <list><field name="name"/><field name="date_from"/><field name="date_to"/><field name="aggregated_at"/><field name="state" widget="badge" decoration-info="state == 'open'" decoration-warning="state == 'closing'" decoration-success="state == 'locked'"/><field name="locked_by_id"/></list>
+        </field>
+    </record>
+
+    <record id="view_period_form" model="ir.ui.view">
+        <field name="name">clickerp.kpi.period.view_period_form</field>
+        <field name="model">clickerp.kpi.period</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_open_lock" type="object" string="Kunci Periode" class="btn-primary" invisible="not id or state == 'locked'" groups="clickerp_performance.group_kpi_policies"/>
+                    <button name="action_recompute" type="object" string="Hitung Ulang" invisible="not id or state == 'locked'" groups="clickerp_performance.group_kpi_policies,clickerp_performance.group_kpi_org"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group><group><field name="name" readonly="state == 'locked'"/><field name="date_from" readonly="state == 'locked'"/><field name="date_to" readonly="state == 'locked'"/><field name="company_id" groups="base.group_multi_company" readonly="id"/></group>
+                    <group><field name="aggregated_at"/><field name="locked_at" invisible="state != 'locked'"/><field name="locked_by_id" invisible="state != 'locked'"/></group></group>
+                    <field name="snapshot_ids"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_period" model="ir.actions.act_window">
+        <field name="name">Periode Kinerja</field>
+        <field name="res_model">clickerp.kpi.period</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_period_lock_form" model="ir.ui.view">
+        <field name="name">clickerp.kpi.period.lock.view_period_lock_form</field>
+        <field name="model">clickerp.kpi.period.lock</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="period_id"/>
+                    <field name="blocking" invisible="not blocking" class="text-danger"/>
+                    <field name="warnings" invisible="not warnings"/>
+                    <field name="confirmed" invisible="blocking"/>
+                </group>
+                <footer>
+                    <button name="action_lock" type="object" string="Kunci Sekarang" class="btn-primary" invisible="blocking"/>
+                    <button special="cancel" string="Batal"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_snapshot_list" model="ir.ui.view">
+        <field name="name">clickerp.kpi.snapshot.view_snapshot_list</field>
+        <field name="model">clickerp.kpi.snapshot</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0" default_order="date_from desc">
+                <field name="period_id"/><field name="scope"/><field name="employee_id"/><field name="department_id" optional="show"/><field name="sample"/>
+                <field name="has_speed" column_invisible="1"/><field name="has_throughput" column_invisible="1"/><field name="has_quality" column_invisible="1"/><field name="has_composite" column_invisible="1"/>
+                <field name="speed" invisible="not has_speed" digits="[16,0]"/><field name="throughput" invisible="not has_throughput" digits="[16,0]"/><field name="quality" invisible="not has_quality" digits="[16,0]"/><field name="composite" invisible="not has_composite" digits="[16,0]"/>
+                <field name="primary_classification" widget="badge"/><field name="status" widget="badge" decoration-success="status == 'closed_locked'"/><field name="revision" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_snapshot_form" model="ir.ui.view">
+        <field name="name">clickerp.kpi.snapshot.view_snapshot_form</field>
+        <field name="model">clickerp.kpi.snapshot</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <header><button name="action_correct" type="object" string="Ajukan Koreksi" invisible="status != 'closed_locked'"/><field name="status" widget="statusbar"/></header>
+                <sheet>
+                    <field name="has_speed" invisible="1"/><field name="has_throughput" invisible="1"/><field name="has_quality" invisible="1"/><field name="has_composite" invisible="1"/><field name="has_percentiles" invisible="1"/>
+                    <div class="oe_title"><h1><field name="display_name"/></h1></div>
+                    <group>
+                        <group string="Nilai"><field name="speed" invisible="not has_speed"/><field name="throughput" invisible="not has_throughput"/><field name="throughput_raw" invisible="not has_throughput"/><field name="quality" invisible="not has_quality"/><field name="composite" invisible="not has_composite"/>
+                            <div class="text-muted" colspan="2" invisible="has_speed and has_throughput and has_quality and has_composite">Nilai yang tidak tampil belum punya data yang cukup. Itu bukan nol.</div></group>
+                        <group string="Dasar Hitungan"><field name="sample"/><field name="done_count"/><field name="late_count"/><field name="median_seconds" invisible="not has_percentiles"/><field name="p90_seconds" invisible="not has_percentiles"/><field name="output_seconds"/><field name="capacity_seconds"/><field name="waiting_ratio" widget="percentage"/></group>
+                        <group string="Tanda"><field name="primary_classification"/><field name="classification_reason"/><field name="wpi" invisible="wpi_status != 'ok'" widget="percentage"/><field name="wpi_status"/></group>
+                        <group string="Jejak"><field name="period_id"/><field name="profile_version_id"/><field name="computed_at"/><field name="revision"/><field name="source_snapshot_id" invisible="not source_snapshot_id"/><field name="adjustment_id" invisible="not adjustment_id"/></group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_snapshot_search" model="ir.ui.view">
+        <field name="name">clickerp.kpi.snapshot.view_snapshot_search</field>
+        <field name="model">clickerp.kpi.snapshot</field>
+        <field name="arch" type="xml">
+            <search><field name="employee_id"/><field name="department_id"/><field name="period_id"/>
+                <filter name="mine" string="Saya" domain="[('user_id', '=', uid)]"/><separator/>
+                <filter name="employee" string="Karyawan" domain="[('scope', '=', 'employee')]"/><filter name="department" string="Departemen" domain="[('scope', '=', 'department')]"/>
+                <group><filter name="group_period" string="Periode" context="{'group_by': 'period_id'}"/><filter name="group_class" string="Klasifikasi" context="{'group_by': 'primary_classification'}"/></group></search>
+        </field>
+    </record>
+
+    <record id="action_snapshot" model="ir.actions.act_window">
+        <field name="name">Riwayat Hasil</field>
+        <field name="res_model">clickerp.kpi.snapshot</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_omni_sync_list" model="ir.ui.view">
+        <field name="name">clickerp.omni.sync.view_omni_sync_list</field>
+        <field name="model">clickerp.omni.sync</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0"><header><button name="action_sync" type="object" string="Selaraskan Sekarang" display="always" groups="clickerp_performance.group_kpi_policies"/></header>
+                <field name="started_at"/><field name="date_from"/><field name="date_to"/><field name="result" widget="badge" decoration-success="result == 'ok'" decoration-warning="result in ('partial', 'stale')" decoration-danger="result == 'failed'"/><field name="reason"/><field name="received"/><field name="stored"/><field name="rejected"/><field name="unmapped"/></list>
+        </field>
+    </record>
+
+    <record id="action_omni_sync" model="ir.actions.act_window">
+        <field name="name">Integrasi OmniCRM</field>
+        <field name="res_model">clickerp.omni.sync</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>

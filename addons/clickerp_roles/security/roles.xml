@@ -77,6 +77,7 @@
         <field name="privilege_id" ref="privilege_roles"/>
         <field name="implied_ids" eval="[(4, ref('base.group_user')), (4, ref('hr.group_hr_user')), (4, ref('hr_holidays.group_hr_holidays_user')),
             (4, ref('clickerp_payroll.group_payroll_user')), (4, ref('clickerp_appraisals.group_appraisal_user')),
+            (4, ref('clickerp_performance.group_kpi_capacity')), (4, ref('clickerp_performance.group_kpi_calendars')),
             (4, ref('clickerp_planning.group_planning_user')), (4, ref('clickerp_sign.group_sign_user'))]"/>
     </record>
     <record id="role_hr_manager" model="res.groups">
@@ -86,7 +87,18 @@
         <field name="implied_ids" eval="[(4, ref('role_hr')), (4, ref('hr.group_hr_manager')), (4, ref('hr_holidays.group_hr_holidays_manager')),
             (4, ref('clickerp_payroll.group_payroll_manager')), (4, ref('clickerp_appraisals.group_appraisal_manager')),
             (4, ref('clickerp_planning.group_planning_manager')),
-            (4, ref('hr_recruitment.group_hr_recruitment_manager')), (4, ref('hr_attendance.group_hr_attendance_manager'))]"/>
+            (4, ref('hr_recruitment.group_hr_recruitment_manager')), (4, ref('hr_attendance.group_hr_attendance_manager')),
+            (4, ref('clickerp_performance.group_kpi_org')), (4, ref('clickerp_performance.group_kpi_targets')), (4, ref('clickerp_performance.group_kpi_capacity')),
+            (4, ref('clickerp_performance.group_kpi_adjustments')), (4, ref('clickerp_performance.group_kpi_reviews')), (4, ref('clickerp_performance.group_kpi_calendars'))]"/>
+    </record>
+
+    <!-- Pimpinan: melihat kinerja seluruh perusahaan dan menyetujui aturannya. Tidak membuka gaji, buku besar, atau pengaturan sistem. -->
+    <record id="role_director" model="res.groups">
+        <field name="name">Direktur atau Pemilik</field>
+        <field name="sequence">58</field>
+        <field name="privilege_id" ref="privilege_roles"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user')), (4, ref('clickerp_performance.group_kpi_org')), (4, ref('clickerp_performance.group_kpi_policies')),
+            (4, ref('clickerp_performance.group_kpi_adjustments'))]"/>
     </record>
 
     <!-- Layanan pelanggan -->
@@ -131,6 +143,7 @@
             (4, ref('clickerp_pi_core.group_pi_pricing_approver')),
             (4, ref('clickerp_smartfill.group_smartfill_manager')),
             (4, ref('clickerp_pi_creative.group_pi_creative_manager')), (4, ref('clickerp_pi_content.group_pi_content_manager')),
+            (4, ref('clickerp_performance.group_kpi_admin')), (4, ref('role_director')),
             (4, ref('clickerp_wa_hub.group_wa_manager')), (4, ref('clickerp_wa_hub.group_wa_delete_dispatch_log'))]"/>
         <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
     </record>

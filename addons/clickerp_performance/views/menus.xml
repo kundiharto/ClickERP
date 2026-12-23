@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_page_my" model="ir.actions.client">
+        <field name="name">Kinerja Saya</field>
+        <field name="tag">clickerp_performance</field>
+        <field name="params" eval="{'page': 'my'}"/>
+    </record>
+
+    <record id="action_page_team" model="ir.actions.client">
+        <field name="name">Kinerja Tim</field>
+        <field name="tag">clickerp_performance</field>
+        <field name="params" eval="{'page': 'team'}"/>
+    </record>
+
+    <record id="action_page_overview" model="ir.actions.client">
+        <field name="name">Ringkasan Kinerja</field>
+        <field name="tag">clickerp_performance</field>
+        <field name="params" eval="{'page': 'overview'}"/>
+    </record>
+
+    <record id="action_page_departments" model="ir.actions.client">
+        <field name="name">Kinerja Departemen</field>
+        <field name="tag">clickerp_performance</field>
+        <field name="params" eval="{'page': 'departments'}"/>
+    </record>
+
+    <record id="action_page_radar" model="ir.actions.client">
+        <field name="name">Peta Hambatan</field>
+        <field name="tag">clickerp_performance</field>
+        <field name="params" eval="{'page': 'radar'}"/>
+    </record>
+
+    <record id="action_page_workload" model="ir.actions.client">
+        <field name="name">Beban Kerja</field>
+        <field name="tag">clickerp_performance</field>
+        <field name="params" eval="{'page': 'workload'}"/>
+    </record>
+
+    <record id="action_page_processes" model="ir.actions.client">
+        <field name="name">Analisis Proses</field>
+        <field name="tag">clickerp_performance</field>
+        <field name="params" eval="{'page': 'processes'}"/>
+    </record>
+
+    <record id="action_page_approvals" model="ir.actions.client">
+        <field name="name">Persetujuan</field>
+        <field name="tag">clickerp_performance</field>
+        <field name="params" eval="{'page': 'approvals'}"/>
+    </record>
+
+    <record id="action_page_trends" model="ir.actions.client">
+        <field name="name">Tren dan Riwayat</field>
+        <field name="tag">clickerp_performance</field>
+        <field name="params" eval="{'page': 'trends'}"/>
+    </record>
+
+    <menuitem id="menu_root" name="Kinerja" sequence="49" web_icon="clickerp_performance,static/description/icon.png" groups="base.group_user"/>
+
+    <menuitem id="menu_my" name="Kinerja Saya" parent="menu_root" sequence="10" action="action_page_my"/>
+
+    <menuitem id="menu_team" name="Tim" parent="menu_root" sequence="20" groups="group_kpi_team,group_kpi_org"/>
+
+    <menuitem id="menu_team_scores" name="Anggota Tim" parent="menu_team" sequence="10" action="action_page_team"/>
+
+    <menuitem id="menu_team_radar" name="Peta Hambatan" parent="menu_team" sequence="20" action="action_page_radar"/>
+
+    <menuitem id="menu_team_workload" name="Beban Kerja" parent="menu_team" sequence="30" action="action_page_workload"/>
+
+    <menuitem id="menu_org" name="Organisasi" parent="menu_root" sequence="30" groups="group_kpi_org"/>
+
+    <menuitem id="menu_org_overview" name="Ringkasan" parent="menu_org" sequence="10" action="action_page_overview"/>
+
+    <menuitem id="menu_org_departments" name="Departemen" parent="menu_org" sequence="20" action="action_page_departments"/>
+
+    <menuitem id="menu_org_processes" name="Analisis Proses" parent="menu_org" sequence="30" action="action_page_processes"/>
+
+    <menuitem id="menu_org_trends" name="Tren dan Riwayat" parent="menu_org" sequence="40" action="action_page_trends"/>
+
+    <menuitem id="menu_work" name="Pekerjaan" parent="menu_root" sequence="40"/>
+
+    <menuitem id="menu_work_sla" name="Penjelajah SLA" parent="menu_work" sequence="10" action="action_instance"/>
+
+    <menuitem id="menu_work_approvals" name="Persetujuan" parent="menu_work" sequence="20" action="action_page_approvals"/>
+
+    <menuitem id="menu_work_adjustment" name="Klarifikasi dan Koreksi" parent="menu_work" sequence="30" action="action_adjustment"/>
+
+    <menuitem id="menu_work_history" name="Riwayat Hasil" parent="menu_work" sequence="40" action="action_snapshot"/>
+
+    <menuitem id="menu_work_load" name="Riwayat Beban" parent="menu_work" sequence="50" action="action_workload"/>
+
+    <menuitem id="menu_review" name="Penilaian" parent="menu_root" sequence="50"/>
+
+    <menuitem id="menu_review_appraisal" name="Penilaian" parent="menu_review" sequence="10" action="action_review"/>
+
+    <menuitem id="menu_review_coaching" name="Catatan Pendampingan" parent="menu_review" sequence="20" action="action_coaching"/>
+
+    <menuitem id="menu_review_plan" name="Rencana Perbaikan" parent="menu_review" sequence="30" action="action_improvement"/>
+
+    <menuitem id="menu_review_ack" name="Tanggapan Karyawan" parent="menu_review" sequence="40" action="action_acknowledgement" groups="group_kpi_reviews,group_kpi_team"/>
+
+    <menuitem id="menu_config" name="Konfigurasi" parent="menu_root" sequence="90" groups="group_kpi_policies,group_kpi_targets,group_kpi_capacity,group_kpi_calendars,group_kpi_reviews,group_kpi_team"/>
+
+    <menuitem id="menu_config_policy" name="Kebijakan SLA" parent="menu_config" sequence="10" action="action_policy" groups="group_kpi_policies"/>
+
+    <menuitem id="menu_config_policy_history" name="Riwayat Kebijakan" parent="menu_config" sequence="12" action="action_policy_version" groups="group_kpi_policies"/>
+
+    <menuitem id="menu_config_profile" name="Profil KPI" parent="menu_config" sequence="20" action="action_profile" groups="group_kpi_targets,group_kpi_policies"/>
+
+    <menuitem id="menu_config_target" name="Target" parent="menu_config" sequence="30" action="action_target"/>
+
+    <menuitem id="menu_config_period" name="Periode" parent="menu_config" sequence="40" action="action_period" groups="group_kpi_policies,group_kpi_reviews"/>
+
+    <menuitem id="menu_config_capacity" name="Kapasitas" parent="menu_config" sequence="50" action="action_capacity"/>
+
+    <menuitem id="menu_config_complexity" name="Bobot Kerumitan" parent="menu_config" sequence="55" action="action_complexity" groups="group_kpi_capacity,group_kpi_policies"/>
+
+    <menuitem id="menu_config_calendar" name="Jadwal Kerja" parent="menu_config" sequence="60" action="action_calendar" groups="group_kpi_calendars"/>
+
+    <menuitem id="menu_config_calendar_assign" name="Penetapan Kalender" parent="menu_config" sequence="62" action="action_calendar_assignment" groups="group_kpi_calendars"/>
+
+    <menuitem id="menu_config_holiday" name="Hari Libur" parent="menu_config" sequence="64" action="action_holiday" groups="group_kpi_calendars"/>
+
+    <menuitem id="menu_config_calendar_history" name="Riwayat Kalender" parent="menu_config" sequence="66" action="action_calendar_version" groups="group_kpi_calendars"/>
+
+    <menuitem id="menu_config_process" name="Proses yang Diukur" parent="menu_config" sequence="70" action="action_process" groups="group_kpi_policies"/>
+
+    <menuitem id="menu_config_omni" name="Integrasi OmniCRM" parent="menu_config" sequence="80" action="action_omni_sync" groups="group_kpi_policies"/>
+</odoo>

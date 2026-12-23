@@ -10,3 +10,4 @@ from . import lead_enrichment
 from . import purchase_match
 from . import inventory_view
 from . import core_translation
+from . import work_hooks

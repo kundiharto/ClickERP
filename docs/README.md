@@ -70,6 +70,7 @@
 |---|---|
 | `clickerp_payroll` | [Payroll](modul/sdm.md#payroll) |
 | `clickerp_appraisals` | [Penilaian Kinerja](modul/sdm.md#penilaian-kinerja) |
+| `clickerp_performance` | [Kinerja Kerja](modul/sdm.md#kinerja-kerja) · [rumus, arsitektur, dan API](work-performance.md) |
 
 ## Manufaktur, gudang, dan mutu
 

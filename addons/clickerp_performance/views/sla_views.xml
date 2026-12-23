@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_instance_list" model="ir.ui.view">
+        <field name="name">clickerp.sla.instance.view_instance_list</field>
+        <field name="model">clickerp.sla.instance</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0" default_order="started_at desc">
+                <field name="res_name"/>
+                <field name="process_id"/>
+                <field name="credited_user_id" widget="many2one_avatar_user"/>
+                <field name="owner_id" optional="hide"/>
+                <field name="department_id" optional="hide"/>
+                <field name="phase" widget="badge" decoration-success="phase == 'done'" decoration-info="phase in ('external', 'handoff', 'system')" decoration-warning="phase == 'approval'" decoration-muted="phase == 'cancelled'"/>
+                <field name="progress_percent" string="Terpakai (%)" decoration-danger="breached" decoration-warning="not breached and progress_percent &gt;= 80"/>
+                <field name="due_at" optional="show"/>
+                <field name="delay_cause" optional="show"/>
+                <field name="breached" optional="hide"/>
+                <field name="reopen_count" optional="hide"/>
+                <field name="rework_count" optional="hide"/>
+                <field name="started_at" optional="show"/>
+                <field name="done_at" optional="hide"/>
+                <button name="action_timeline" type="object" string="Garis Waktu" icon="timeline"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_instance_form" model="ir.ui.view">
+        <field name="name">clickerp.sla.instance.view_instance_form</field>
+        <field name="model">clickerp.sla.instance</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <header>
+                    <button name="action_timeline" type="object" string="Lihat Garis Waktu" class="btn-primary"/>
+                    <button name="action_open_document" type="object" string="Buka Dokumen"/>
+                    <button name="action_reassign" type="object" string="Alihkan / Delegasikan" invisible="not can_manage"/>
+                    <button name="action_clarify" type="object" string="Ajukan Klarifikasi"/>
+                    <field name="phase" widget="statusbar" statusbar_visible="active,done"/>
+                </header>
+                <sheet>
+                    <field name="can_manage" invisible="1"/>
+                    <div class="oe_title"><h1><field name="res_name"/></h1></div>
+                    <group>
+                        <group string="Siapa">
+                            <field name="process_id"/>
+                            <field name="owner_id"/>
+                            <field name="credited_user_id"/>
+                            <field name="approver_id" invisible="not approver_id"/>
+                            <field name="contributor_ids" widget="many2many_tags" invisible="not contributor_ids"/>
+                            <field name="assistant_ids" widget="many2many_tags" invisible="not assistant_ids"/>
+                            <field name="department_id"/>
+                        </group>
+                        <group string="Kapan">
+                            <field name="started_at"/>
+                            <field name="first_response_at"/>
+                            <field name="due_at"/>
+                            <field name="done_at"/>
+                            <field name="progress_percent"/>
+                            <field name="delay_cause" invisible="not delay_cause"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Durasi" name="durations">
+                            <group>
+                                <group string="Terukur (detik jam kerja)">
+                                    <field name="target_seconds"/>
+                                    <field name="elapsed_seconds"/>
+                                    <field name="active_seconds"/>
+                                    <field name="adjusted_seconds"/>
+                                </group>
+                                <group string="Menunggu (detik jam kerja)">
+                                    <field name="external_seconds"/>
+                                    <field name="approval_seconds"/>
+                                    <field name="handoff_seconds"/>
+                                    <field name="system_seconds"/>
+                                    <field name="waiting_seconds"/>
+                                </group>
+                                <group string="Mutu">
+                                    <field name="reopen_count"/>
+                                    <field name="rework_count"/>
+                                    <field name="rejection_count"/>
+                                    <field name="validation"/>
+                                </group>
+                                <group string="Aturan">
+                                    <field name="policy_version_id"/>
+                                    <field name="calendar_id"/>
+                                    <field name="complexity_id"/>
+                                    <field name="cycle"/>
+                                    <field name="eligible"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Riwayat" name="events">
+                            <field name="event_ids"><list><field name="occurred_at"/><field name="kind"/><field name="actor_id"/><field name="detail"/></list></field>
+                        </page>
+                        <page string="Koreksi" name="adjustments" invisible="not adjustment_ids">
+                            <field name="adjustment_ids"><list><field name="kind"/><field name="reason"/><field name="requester_id"/><field name="state"/><field name="decided_by_id"/></list></field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_instance_search" model="ir.ui.view">
+        <field name="name">clickerp.sla.instance.view_instance_search</field>
+        <field name="model">clickerp.sla.instance</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="res_name"/>
+                <field name="credited_user_id"/>
+                <field name="process_id"/>
+                <field name="department_id" operator="child_of"/>
+                <filter name="mine" string="Pekerjaan Saya" domain="[('credited_user_id', '=', uid)]"/>
+                <separator/>
+                <filter name="open" string="Masih Berjalan" domain="[('is_open', '=', True)]"/>
+                <filter name="breached" string="Lewat Target" domain="[('breached', '=', True)]"/>
+                <filter name="process_late" string="Proses Terlambat" domain="[('process_late', '=', True)]"/>
+                <filter name="unassigned" string="Belum Ada Pelaksana" domain="[('credited_user_id', '=', False)]"/>
+                <filter name="stalled" string="Jeda Macet" domain="[('stalled_at', '!=', False)]"/>
+                <filter name="escalated" string="Dieskalasi" domain="[('escalated_at', '!=', False)]"/>
+                <separator/>
+                <filter name="rework" string="Dikerjakan Ulang atau Dibuka Lagi" domain="['|', ('rework_count', '&gt;', 0), ('reopen_count', '&gt;', 0)]"/>
+                <group>
+                    <filter name="group_process" string="Proses" context="{'group_by': 'process_id'}"/>
+                    <filter name="group_user" string="Pelaksana" context="{'group_by': 'credited_user_id'}"/>
+                    <filter name="group_cause" string="Penyebab Terlambat" context="{'group_by': 'delay_cause'}"/>
+                    <filter name="group_department" string="Departemen" context="{'group_by': 'department_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_instance" model="ir.actions.act_window">
+        <field name="name">Penjelajah SLA</field>
+        <field name="res_model">clickerp.sla.instance</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_open': 1}</field>
+    </record>
+
+    <record id="view_reassign_form" model="ir.ui.view">
+        <field name="name">clickerp.work.reassign.view_reassign_form</field>
+        <field name="model">clickerp.work.reassign</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="instance_id"/>
+                    <field name="mode" widget="radio"/>
+                    <field name="suggestion"/>
+                    <field name="user_id" options="{'no_create': True}"/>
+                    <field name="reason" placeholder="Misalnya: sedang cuti"/>
+                </group>
+                <footer>
+                    <button name="action_apply" type="object" string="Terapkan" class="btn-primary"/>
+                    <button special="cancel" string="Batal"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_adjustment_list" model="ir.ui.view">
+        <field name="name">clickerp.work.adjustment.view_adjustment_list</field>
+        <field name="model">clickerp.work.adjustment</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="create_date" string="Diajukan"/>
+                <field name="name" string="Pekerjaan atau hasil"/>
+                <field name="subject_id"/>
+                <field name="kind"/>
+                <field name="reason"/>
+                <field name="requester_id"/>
+                <field name="state" widget="badge" decoration-warning="state == 'submitted'" decoration-success="state == 'approved'" decoration-danger="state == 'rejected'"/>
+                <field name="decided_by_id" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_adjustment_form" model="ir.ui.view">
+        <field name="name">clickerp.work.adjustment.view_adjustment_form</field>
+        <field name="model">clickerp.work.adjustment</field>
+        <field name="arch" type="xml">
+            <form edit="1">
+                <header>
+                    <button name="action_approve" type="object" string="Setujui" class="btn-primary" invisible="not can_decide" confirm="Setujui koreksi ini? Angka mentahnya tetap tersimpan dan keputusannya tidak dapat dibatalkan."/>
+                    <button name="action_reject" type="object" string="Tolak" invisible="not can_decide"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <field name="can_decide" invisible="1"/>
+                    <group>
+                        <group>
+                            <field name="instance_id" readonly="1" force_save="1" invisible="not instance_id"/>
+                            <field name="snapshot_id" readonly="1" force_save="1" invisible="not snapshot_id"/>
+                            <field name="kind" readonly="id or snapshot_id" force_save="1"/>
+                            <field name="excluded_hours" widget="float_time" invisible="kind != 'time'" required="kind == 'time'" readonly="id"/>
+                            <field name="component" invisible="kind != 'snapshot'" required="kind == 'snapshot'" readonly="id"/>
+                            <field name="new_value" invisible="kind != 'snapshot'" readonly="id"/>
+                            <field name="reason" readonly="id" placeholder="Apa yang terjadi, dan buktinya di mana?"/>
+                        </group>
+                        <group invisible="not id">
+                            <field name="requester_id"/>
+                            <field name="subject_id"/>
+                            <field name="decision_note" readonly="not can_decide"/>
+                            <field name="decided_by_id"/>
+                            <field name="decided_at"/>
+                            <field name="before_text" invisible="state != 'approved'"/>
+                            <field name="after_text" invisible="state != 'approved'"/>
+                            <field name="result_snapshot_id" invisible="not result_snapshot_id"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_adjustment_search" model="ir.ui.view">
+        <field name="name">clickerp.work.adjustment.view_adjustment_search</field>
+        <field name="model">clickerp.work.adjustment</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="subject_id"/>
+                <field name="requester_id"/>
+                <filter name="waiting" string="Menunggu Keputusan" domain="[('state', '=', 'submitted')]"/>
+                <filter name="mine" string="Saya Ajukan" domain="[('requester_id', '=', uid)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_adjustment" model="ir.actions.act_window">
+        <field name="name">Klarifikasi dan Koreksi</field>
+        <field name="res_model">clickerp.work.adjustment</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

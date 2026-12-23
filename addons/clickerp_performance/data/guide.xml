@@ -1,0 +1,440 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Panduan pengguna (standar: docs/STANDAR_PANDUAN_PENGGUNA.md) -->
+    <record id="guide_perf_sla_open" model="clickerp.guide.rule">
+        <field name="code">guide_perf_sla_open</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.sla.instance')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('phase', '=', 'active'), ('breached', '=', False)]</field>
+        <field name="level">info</field>
+        <field name="title">Sedang dikerjakan, jamnya berjalan</field>
+        <field name="body">Diukur otomatis dari dokumennya. Tidak ada yang perlu diisi di sini.</field>
+        <field name="steps">Buka dokumennya untuk melanjutkan pekerjaan.
+Ada waktu yang tidak wajar? Klik “Ajukan Klarifikasi”.</field>
+        <field name="highlight_buttons">action_open_document</field>
+    </record>
+    <record id="guide_perf_sla_late" model="clickerp.guide.rule">
+        <field name="code">guide_perf_sla_late</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.sla.instance')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('phase', '=', 'active'), ('breached', '=', True)]</field>
+        <field name="level">warning</field>
+        <field name="title">Sudah melewati target waktu</field>
+        <field name="body">Selesaikan dokumennya, atau alihkan bila pelaksananya sedang penuh.</field>
+        <field name="steps">Klik “Buka Dokumen” untuk menyelesaikannya.
+Atasan dapat memakai “Alihkan / Delegasikan”.</field>
+        <field name="highlight_buttons">action_open_document,action_reassign</field>
+    </record>
+    <record id="guide_perf_sla_wait" model="clickerp.guide.rule">
+        <field name="code">guide_perf_sla_wait</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.sla.instance')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('phase', 'in', ('external', 'approval', 'handoff', 'system'))]</field>
+        <field name="level">info</field>
+        <field name="title">Sedang menunggu pihak lain</field>
+        <field name="body">Waktu menunggu tidak dihitung sebagai waktu pelaksana.</field>
+        <field name="steps">Klik “Lihat Garis Waktu” untuk melihat siapa yang ditunggu.</field>
+        <field name="highlight_buttons">action_timeline</field>
+    </record>
+    <record id="guide_perf_sla_done" model="clickerp.guide.rule">
+        <field name="code">guide_perf_sla_done</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.sla.instance')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('phase', '=', 'done')]</field>
+        <field name="level">success</field>
+        <field name="title">Selesai</field>
+        <field name="body">Lamanya dihitung dari riwayat dokumennya.</field>
+        <field name="steps">Keberatan dengan hasilnya? Klik “Ajukan Klarifikasi”.</field>
+    </record>
+    <record id="guide_perf_sla_cancel" model="clickerp.guide.rule">
+        <field name="code">guide_perf_sla_cancel</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.sla.instance')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('phase', '=', 'cancelled')]</field>
+        <field name="level">info</field>
+        <field name="title">Dibatalkan, tidak ikut dinilai</field>
+    </record>
+    <record id="guide_screen_sla_instance" model="clickerp.guide.rule">
+        <field name="code">guide_screen_sla_instance</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.sla.instance')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Tidak ada pekerjaan pada saringan ini</field>
+        <field name="steps">Hapus saringan “Masih Berjalan” untuk melihat yang sudah selesai.
+Pekerjaan muncul sendiri saat inquiry, penawaran, pembelian, atau dokumen lain dibuat.</field>
+    </record>
+    <record id="guide_perf_adj_wait" model="clickerp.guide.rule">
+        <field name="code">guide_perf_adj_wait</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.work.adjustment')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'submitted')]</field>
+        <field name="level">action</field>
+        <field name="title">Menunggu keputusan</field>
+        <field name="body">Pengaju dan karyawan terkait tidak dapat memutuskan sendiri.</field>
+        <field name="steps">Baca alasannya dan periksa pekerjaannya.
+Klik “Setujui” atau “Tolak”.</field>
+        <field name="highlight_buttons">action_approve,action_reject</field>
+    </record>
+    <record id="guide_perf_adj_ok" model="clickerp.guide.rule">
+        <field name="code">guide_perf_adj_ok</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.work.adjustment')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'approved')]</field>
+        <field name="level">success</field>
+        <field name="title">Disetujui</field>
+        <field name="body">Nilai sebelum dan sesudahnya tersimpan. Angka mentahnya tidak dihapus.</field>
+    </record>
+    <record id="guide_perf_adj_no" model="clickerp.guide.rule">
+        <field name="code">guide_perf_adj_no</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.work.adjustment')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'rejected')]</field>
+        <field name="level">info</field>
+        <field name="title">Ditolak</field>
+        <field name="steps">Punya bukti baru? Ajukan lagi dari pekerjaannya.</field>
+    </record>
+    <record id="guide_screen_work_adjustment" model="clickerp.guide.rule">
+        <field name="code">guide_screen_work_adjustment</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.work.adjustment')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada klarifikasi atau koreksi</field>
+        <field name="steps">Buka pekerjaannya di “Penjelajah SLA”.
+Klik “Ajukan Klarifikasi” dan tulis alasannya.</field>
+    </record>
+    <record id="guide_perf_pv_draft" model="clickerp.guide.rule">
+        <field name="code">guide_perf_pv_draft</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.sla.policy.version')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'draft')]</field>
+        <field name="level">action</field>
+        <field name="title">Draf: belum berlaku</field>
+        <field name="steps">Atur target dan peringatannya.
+Tulis alasan perubahannya.
+Klik “Aktifkan”.</field>
+        <field name="highlight_buttons">action_activate</field>
+        <field name="highlight_fields">resolution_hours</field>
+    </record>
+    <record id="guide_perf_pv_active" model="clickerp.guide.rule">
+        <field name="code">guide_perf_pv_active</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.sla.policy.version')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'active')]</field>
+        <field name="level">success</field>
+        <field name="title">Versi yang berlaku</field>
+        <field name="body">Tidak dapat diubah supaya hasil lama tetap adil.</field>
+        <field name="steps">Buka kebijakannya lalu klik “Buat Versi Baru” untuk mengubah.</field>
+    </record>
+    <record id="guide_perf_pv_old" model="clickerp.guide.rule">
+        <field name="code">guide_perf_pv_old</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.sla.policy.version')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'retired')]</field>
+        <field name="level">info</field>
+        <field name="title">Sudah digantikan versi baru</field>
+    </record>
+    <record id="guide_screen_sla_policy_version" model="clickerp.guide.rule">
+        <field name="code">guide_screen_sla_policy_version</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.sla.policy.version')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada versi kebijakan</field>
+        <field name="steps">Buka “Kebijakan SLA”, pilih prosesnya, lalu klik “Buat Versi Baru”.</field>
+    </record>
+    <record id="guide_screen_sla_policy" model="clickerp.guide.rule">
+        <field name="code">guide_screen_sla_policy</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.sla.policy')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada kebijakan SLA</field>
+        <field name="steps">Klik “Baru” dan pilih prosesnya.
+Simpan, lalu klik “Buat Versi Baru” untuk mengisi targetnya.</field>
+    </record>
+    <record id="guide_perf_kv_draft" model="clickerp.guide.rule">
+        <field name="code">guide_perf_kv_draft</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.kpi.profile.version')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'draft')]</field>
+        <field name="level">action</field>
+        <field name="title">Draf: atur lalu ajukan</field>
+        <field name="steps">Bobot harus berjumlah 100%.
+Pilih indikator kualitas yang cocok dengan jabatannya.
+Klik “Ajukan”.</field>
+        <field name="highlight_buttons">action_submit</field>
+        <field name="highlight_fields">speed_weight,throughput_weight,quality_weight</field>
+    </record>
+    <record id="guide_perf_kv_wait" model="clickerp.guide.rule">
+        <field name="code">guide_perf_kv_wait</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.kpi.profile.version')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'submitted')]</field>
+        <field name="level">action</field>
+        <field name="title">Menunggu persetujuan Direktur</field>
+        <field name="steps">Periksa bobot dan batasnya.
+Klik “Setujui dan Berlakukan”, atau kembalikan ke draf.</field>
+        <field name="highlight_buttons">action_approve,action_back_to_draft</field>
+    </record>
+    <record id="guide_perf_kv_active" model="clickerp.guide.rule">
+        <field name="code">guide_perf_kv_active</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.kpi.profile.version')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'active')]</field>
+        <field name="level">success</field>
+        <field name="title">Versi yang berlaku</field>
+        <field name="body">Tidak dapat diubah. Buat versi baru dari profilnya.</field>
+    </record>
+    <record id="guide_perf_kv_old" model="clickerp.guide.rule">
+        <field name="code">guide_perf_kv_old</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.kpi.profile.version')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'retired')]</field>
+        <field name="level">info</field>
+        <field name="title">Sudah digantikan versi baru</field>
+    </record>
+    <record id="guide_screen_kpi_profile" model="clickerp.guide.rule">
+        <field name="code">guide_screen_kpi_profile</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.kpi.profile')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada profil KPI</field>
+        <field name="steps">Klik “Baru” dan beri nama sesuai jabatannya.
+Simpan, lalu klik “Buat Versi Baru” untuk mengisi bobotnya.
+Tetapkan untuk karyawan, jabatan, atau departemen.</field>
+    </record>
+    <record id="guide_perf_target_wait" model="clickerp.guide.rule">
+        <field name="code">guide_perf_target_wait</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.kpi.target')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'proposed')]</field>
+        <field name="level">action</field>
+        <field name="title">Usulan menunggu keputusan</field>
+        <field name="steps">Periksa angka dan sasarannya.
+Pengelola target klik “Setujui” atau “Tolak”.</field>
+        <field name="highlight_buttons">action_approve,action_reject</field>
+    </record>
+    <record id="guide_perf_target_ok" model="clickerp.guide.rule">
+        <field name="code">guide_perf_target_ok</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.kpi.target')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'approved')]</field>
+        <field name="level">success</field>
+        <field name="title">Target berlaku</field>
+        <field name="body">Berlaku ke depan saja. Usulkan target baru untuk mengubahnya.</field>
+    </record>
+    <record id="guide_perf_target_no" model="clickerp.guide.rule">
+        <field name="code">guide_perf_target_no</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.kpi.target')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'rejected')]</field>
+        <field name="level">info</field>
+        <field name="title">Usulan ditolak</field>
+    </record>
+    <record id="guide_perf_target_old" model="clickerp.guide.rule">
+        <field name="code">guide_perf_target_old</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.kpi.target')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'retired')]</field>
+        <field name="level">info</field>
+        <field name="title">Sudah digantikan target baru</field>
+    </record>
+    <record id="guide_screen_kpi_target" model="clickerp.guide.rule">
+        <field name="code">guide_screen_kpi_target</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.kpi.target')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada target khusus</field>
+        <field name="steps">Tanpa target khusus, angka di profil KPI yang dipakai.
+Klik “Baru”, isi angkanya, dan pilih untuk siapa.</field>
+    </record>
+    <record id="guide_perf_period_open" model="clickerp.guide.rule">
+        <field name="code">guide_perf_period_open</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.kpi.period')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'open')]</field>
+        <field name="level">info</field>
+        <field name="title">Periode berjalan</field>
+        <field name="body">Hasil dihitung ulang tiap jam. Periode bisa dikunci setelah berakhir.</field>
+    </record>
+    <record id="guide_perf_period_close" model="clickerp.guide.rule">
+        <field name="code">guide_perf_period_close</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.kpi.period')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'closing')]</field>
+        <field name="level">action</field>
+        <field name="title">Siap ditutup</field>
+        <field name="steps">Putuskan dulu koreksi yang masih menunggu.
+Klik “Kunci Periode” dan baca ringkasannya.</field>
+        <field name="highlight_buttons">action_open_lock</field>
+    </record>
+    <record id="guide_perf_period_locked" model="clickerp.guide.rule">
+        <field name="code">guide_perf_period_locked</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.kpi.period')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'locked')]</field>
+        <field name="level">success</field>
+        <field name="title">Terkunci: hasilnya tidak berubah lagi</field>
+        <field name="steps">Perlu perbaikan? Buka hasilnya lalu klik “Ajukan Koreksi”.</field>
+    </record>
+    <record id="guide_screen_kpi_period" model="clickerp.guide.rule">
+        <field name="code">guide_screen_kpi_period</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.kpi.period')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada periode</field>
+        <field name="steps">Periode bulanan dibuat otomatis.
+Klik “Baru” bila Anda memakai rentang lain.</field>
+    </record>
+    <record id="guide_perf_snap_open" model="clickerp.guide.rule">
+        <field name="code">guide_perf_snap_open</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.kpi.snapshot')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('status', '=', 'open_rolling')]</field>
+        <field name="level">info</field>
+        <field name="title">Hasil sementara</field>
+        <field name="body">Berubah selama periodenya terbuka.</field>
+    </record>
+    <record id="guide_perf_snap_lock" model="clickerp.guide.rule">
+        <field name="code">guide_perf_snap_lock</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.kpi.snapshot')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('status', '=', 'closed_locked')]</field>
+        <field name="level">success</field>
+        <field name="title">Hasil resmi</field>
+        <field name="body">Koreksi membuat revisi baru; angka ini tetap tersimpan.</field>
+    </record>
+    <record id="guide_screen_kpi_snapshot" model="clickerp.guide.rule">
+        <field name="code">guide_screen_kpi_snapshot</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.kpi.snapshot')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada hasil</field>
+        <field name="steps">Hasil muncul setelah ada pekerjaan yang diukur dan dihitung otomatis tiap jam.</field>
+    </record>
+    <record id="guide_perf_coach_open" model="clickerp.guide.rule">
+        <field name="code">guide_perf_coach_open</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.coaching.note')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'open')]</field>
+        <field name="level">action</field>
+        <field name="title">Pendampingan berjalan</field>
+        <field name="body">Catatan ini tidak mengubah angka kinerja.</field>
+        <field name="steps">Tulis yang dibahas dan tanggal tindak lanjutnya.
+Nyalakan “Bagikan ke Karyawan” bila boleh dibaca karyawannya.
+Klik “Buat Rencana Perbaikan” bila perlu target.</field>
+        <field name="highlight_buttons">action_plan</field>
+    </record>
+    <record id="guide_perf_coach_done" model="clickerp.guide.rule">
+        <field name="code">guide_perf_coach_done</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.coaching.note')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'done')]</field>
+        <field name="level">success</field>
+        <field name="title">Pendampingan selesai</field>
+    </record>
+    <record id="guide_screen_coaching_note" model="clickerp.guide.rule">
+        <field name="code">guide_screen_coaching_note</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.coaching.note')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada catatan pendampingan</field>
+        <field name="steps">Klik “Baru”, pilih karyawannya, dan tulis topiknya.</field>
+    </record>
+    <record id="guide_screen_work_capacity" model="clickerp.guide.rule">
+        <field name="code">guide_screen_work_capacity</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.work.capacity')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Semua karyawan memakai jadwalnya penuh</field>
+        <field name="steps">Klik “Baru” untuk karyawan paruh waktu atau yang punya tugas lain.</field>
+    </record>
+    <record id="guide_screen_work_complexity" model="clickerp.guide.rule">
+        <field name="code">guide_screen_work_complexity</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.work.complexity')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Semua dokumen dianggap sama rumitnya</field>
+        <field name="steps">Klik “Baru”, pilih prosesnya, dan isi bobotnya.
+Isi syarat bila hanya untuk dokumen tertentu.</field>
+    </record>
+    <record id="guide_screen_work_process" model="clickerp.guide.rule">
+        <field name="code">guide_screen_work_process</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.work.process')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Tidak ada proses</field>
+        <field name="steps">Proses bawaan dipasang bersama modul ini.</field>
+    </record>
+    <record id="guide_screen_work_calendar_assignment" model="clickerp.guide.rule">
+        <field name="code">guide_screen_work_calendar_assignment</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.work.calendar.assignment')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Semua memakai jadwal kerja perusahaan</field>
+        <field name="steps">Klik “Baru” bila ada departemen atau karyawan dengan jam layanan berbeda.</field>
+    </record>
+    <record id="guide_screen_work_calendar_version" model="clickerp.guide.rule">
+        <field name="code">guide_screen_work_calendar_version</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.work.calendar.version')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada riwayat</field>
+        <field name="steps">Versi dibuat otomatis saat jadwal atau hari libur berubah.</field>
+    </record>
+    <record id="guide_perf_approval_snapshot" model="clickerp.guide.rule">
+        <field name="code">guide_perf_approval_snapshot</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.approval.snapshot')]"/>
+        <field name="scope">record</field>
+        <field name="level">info</field>
+        <field name="title">Kecepatan memutuskan persetujuan</field>
+        <field name="body">Dihitung per penyetuju dan per periode, hanya dari jam kerjanya sendiri. Tidak bisa diubah manual.</field>
+    </record>
+    <record id="guide_screen_approval_snapshot" model="clickerp.guide.rule">
+        <field name="code">guide_screen_approval_snapshot</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.approval.snapshot')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada hasil</field>
+        <field name="steps">Hasil dihitung otomatis tiap jam setelah ada pekerjaan yang diukur.</field>
+    </record>
+    <record id="guide_perf_process_snapshot" model="clickerp.guide.rule">
+        <field name="code">guide_perf_process_snapshot</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.process.snapshot')]"/>
+        <field name="scope">record</field>
+        <field name="level">info</field>
+        <field name="title">Hasil per proses</field>
+        <field name="body">Membedakan waktu mengerjakan, menunggu pihak luar, dan menunggu persetujuan. Tidak bisa diubah manual.</field>
+    </record>
+    <record id="guide_screen_process_snapshot" model="clickerp.guide.rule">
+        <field name="code">guide_screen_process_snapshot</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.process.snapshot')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada hasil</field>
+        <field name="steps">Hasil dihitung otomatis tiap jam setelah ada pekerjaan yang diukur.</field>
+    </record>
+    <record id="guide_screen_workload_snapshot" model="clickerp.guide.rule">
+        <field name="code">guide_screen_workload_snapshot</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.workload.snapshot')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada rekaman beban</field>
+        <field name="steps">Beban direkam otomatis beberapa kali sehari.</field>
+    </record>
+    <record id="guide_screen_omni_sync" model="clickerp.guide.rule">
+        <field name="code">guide_screen_omni_sync</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.omni.sync')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum pernah diselaraskan</field>
+        <field name="steps">Klik “Selaraskan Sekarang”.
+Alamat dan kuncinya diatur di menu WhatsApp.</field>
+    </record>
+    <record id="guide_screen_performance_acknowledgement" model="clickerp.guide.rule">
+        <field name="code">guide_screen_performance_acknowledgement</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.performance.acknowledgement')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada tanggapan</field>
+        <field name="steps">Karyawan memberi tanggapan dari penilaiannya lewat tombol “Beri Tanggapan”.</field>
+    </record>
+</odoo>

@@ -1,0 +1,27 @@
+{
+    'name': 'ClickERP — Kinerja Kerja',
+    'summary': 'SLA, KPI, kapasitas, hambatan proses, persetujuan, dan pendampingan, dihitung otomatis dari dokumen yang dikerjakan',
+    'description': 'Mengukur waktu kerja, menunggu, dan persetujuan dari dokumen yang sudah ada, tanpa timesheet dan tanpa isian tambahan. '
+                   'Semua angka deterministik, punya bukti, dan tidak memerlukan AI. Arsitektur: docs/work-performance.md.',
+    'version': '20.0.0.1.0',
+    'category': 'Human Resources/Performance',
+    'author': 'ClickERP',
+    'license': 'LGPL-3',
+    'depends': ['hr', 'hr_holidays', 'hr_work_entry', 'resource', 'mail', 'clickerp_guide', 'clickerp_theme', 'clickerp_dashboard', 'clickerp_pi_core', 'clickerp_approvals',
+                'clickerp_appraisals', 'clickerp_insights'],
+    'data': [
+        'security/groups.xml',
+        'security/ir.access.csv',
+        'data/cron.xml',
+        'data/setup.xml',
+        'views/sla_views.xml',
+        'views/policy_views.xml',
+        'views/kpi_views.xml',
+        'views/review_views.xml',
+        'views/menus.xml',
+        'data/guide.xml',
+    ],
+    'assets': {'web.assets_backend': ['clickerp_performance/static/src/**/*']},
+    'installable': True,
+    'application': True,
+}

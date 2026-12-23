@@ -31,8 +31,11 @@ MATRIX = {
         ['hr.group_hr_manager', 'clickerp_payroll.group_payroll_manager', 'account.group_account_user', 'mrp.group_mrp_user']),
     'role_hr_manager': (
         ['hr.group_hr_user', 'hr.group_hr_manager', 'clickerp_payroll.group_payroll_manager', 'clickerp_appraisals.group_appraisal_manager',
-         'clickerp_planning.group_planning_manager'],
-        ['account.group_account_user', 'clickerp_helpdesk.group_helpdesk_user']),
+         'clickerp_planning.group_planning_manager', 'clickerp_performance.group_kpi_org', 'clickerp_performance.group_kpi_targets', 'clickerp_performance.group_kpi_reviews'],
+        ['account.group_account_user', 'clickerp_helpdesk.group_helpdesk_user', 'clickerp_performance.group_kpi_policies']),
+    'role_director': (
+        ['clickerp_performance.group_kpi_org', 'clickerp_performance.group_kpi_policies', 'clickerp_performance.group_kpi_adjustments'],
+        ['clickerp_performance.group_kpi_targets', 'clickerp_payroll.group_payroll_user', 'account.group_account_user', 'hr.group_hr_user', 'base.group_system']),
     'role_service': (
         ['clickerp_helpdesk.group_helpdesk_user', 'project.group_project_user', 'clickerp_planning.group_planning_user',
          'clickerp_appointment.group_appointment_user'],

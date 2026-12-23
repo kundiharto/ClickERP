@@ -36,6 +36,7 @@ export const GROUPS = [
         "hr_holidays.menu_hr_holidays_root": ["calendar-off"],
         "clickerp_payroll.menu_payroll_root": ["wallet"],
         "clickerp_appraisals.menu_appraisal_root": ["star"],
+        "clickerp_performance.menu_root": ["activity"],
         "hr_recruitment.menu_hr_recruitment_root": ["user-plus"],
     } },
     { id: "service", label: "Proyek & Layanan", items: {
