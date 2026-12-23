@@ -1,9 +1,7 @@
-"""Hak tambahan Nina untuk Perekrutan dan Absensi (belum termasuk paket Manajer SDM), plus jenis keterampilan teknisi. Aman diulang."""
+"""Jenis keterampilan teknisi. Aman diulang."""
 if "tutorial" not in env.cr.dbname:
     raise SystemExit("Hanya untuk database yang namanya memuat 'tutorial'.")
 M = "clickerp_tutorial"
-nina = env.ref(f"{M}.user_nina")
-nina.write({"group_ids": [(4, env.ref("hr_recruitment.group_hr_recruitment_manager").id), (4, env.ref("hr_attendance.group_hr_attendance_manager").id)]})
 if not env.ref(f"{M}.keterampilan_teknis", raise_if_not_found=False):
     jenis = env["hr.skill.type"].create({
         "name": "Teknis",
