@@ -1,10 +1,11 @@
 import logging
 from datetime import timedelta
 
-from psycopg2.errors import SerializationFailure, UniqueViolation
+from psycopg2.errors import UniqueViolation
 
 from odoo import api, fields, models
-from odoo.exceptions import AccessError
+from odoo.exceptions import AccessError, ConcurrencyError
+from odoo.sql_db import PG_CONCURRENCY_EXCEPTIONS_TO_RETRY
 
 from .insight_rules import RULES, _usable
 
@@ -53,6 +54,8 @@ class Insight(models.Model):
             try:
                 with self.env.cr.savepoint():
                     res = r['fn'](env_user)
+            except PG_CONCURRENCY_EXCEPTIONS_TO_RETRY:
+                raise  # bentrok penulisan serentak, transaksi sudah batal: Odoo mengulang permintaan ini sendiri
             except Exception:  # pylint: disable=broad-except
                 _logger.exception('Aturan rekomendasi %s gagal untuk user %s', r['code'], user.id)
                 continue
@@ -74,7 +77,7 @@ class Insight(models.Model):
                         store.create({'user_id': user.id, 'code': r['code'], **vals})
                 except UniqueViolation as e:
                     # lampu rekomendasi dan dashboard menyegarkan bersamaan: minta Odoo mengulang permintaan dengan data terbaru
-                    raise SerializationFailure() from e
+                    raise ConcurrencyError('Rekomendasi sedang disegarkan bersamaan.') from e
         self.env['ir.config_parameter'].sudo().set_str(f'clickerp_insights.last_refresh.{user.id}', fields.Datetime.to_string(fields.Datetime.now()))
 
     @api.model

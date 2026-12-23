@@ -3,7 +3,7 @@ Tidak menyimpan data apa pun dan tidak memakai sudo untuk membaca angka bisnis."
 import logging
 
 from odoo import api, fields, models
-from odoo.exceptions import AccessError, UserError
+from odoo.exceptions import AccessError, ConcurrencyError, UserError
 from odoo.sql_db import PG_CONCURRENCY_EXCEPTIONS_TO_RETRY
 
 from .period import PERIODS, Period
@@ -125,7 +125,7 @@ class Dashboard(models.AbstractModel):
                 out[code] = {'status': 'ok', **data} if data else {'status': 'empty'}
             except AccessError:
                 out[code] = {'status': 'unavailable'}
-            except PG_CONCURRENCY_EXCEPTIONS_TO_RETRY:
+            except (*PG_CONCURRENCY_EXCEPTIONS_TO_RETRY, ConcurrencyError):
                 raise  # bentrok penulisan serentak: Odoo mengulang permintaan ini sendiri
             except Exception:  # noqa: BLE001 — satu widget rusak tidak boleh mengosongkan dashboard
                 _logger.exception('Widget dashboard %s gagal untuk pengguna %s', code, self.env.uid)

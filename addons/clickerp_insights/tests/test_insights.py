@@ -4,7 +4,8 @@ from unittest.mock import patch
 from psycopg2.errors import SerializationFailure, UniqueViolation
 
 from odoo import fields
-from odoo.exceptions import AccessError
+from odoo.exceptions import AccessError, ConcurrencyError
+from odoo.http.retrying import retrying
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
 
@@ -171,5 +172,36 @@ class TestInsights(TransactionCase):
         rule = {**insight_rules.RULES[0], 'requires': [], 'fn': lambda env: {
             'title': 'x', 'body': '', 'severity': 'info', 'res_model': 'res.partner', 'domain': [], 'count': 1, 'amount': 0, 'prompt': ''}}
         with patch('odoo.addons.clickerp_insights.models.insight.RULES', [rule]), \
-                patch.object(type(self.Insight), 'create', side_effect=UniqueViolation()), self.assertRaises(SerializationFailure):
+                patch.object(type(self.Insight), 'create', side_effect=UniqueViolation()), self.assertRaises(ConcurrencyError):
             self.Insight._refresh_for(self.plain)
+
+    def test_concurrent_write_is_not_swallowed(self):
+        """Bentrok penulisan bukan "aturan rusak": harus diteruskan agar Odoo mengulang permintaan dengan transaksi baru."""
+        ran = []
+
+        def clash(env):
+            raise SerializationFailure()
+        rules = [{**insight_rules.RULES[0], 'code': 'uji_bentrok', 'requires': [], 'fn': clash},
+                 {**insight_rules.RULES[0], 'code': 'uji_sesudah', 'requires': [], 'fn': lambda env: ran.append(1)}]
+        with patch('odoo.addons.clickerp_insights.models.insight.RULES', rules), self.assertRaises(SerializationFailure):
+            self.Insight._refresh_for(self.plain)
+        self.assertFalse(ran, 'aturan berikutnya tidak boleh jalan di transaksi yang sudah batal')
+
+    def test_duplicate_row_goes_through_odoo_retry(self):
+        """Baris ganda dari penyegaran serentak harus benar-benar bisa diulang oleh mekanisme Odoo."""
+        rule = {**insight_rules.RULES[0], 'code': 'uji_ganda', 'requires': [], 'fn': lambda env: {
+            'title': 'x', 'body': '', 'severity': 'info', 'res_model': 'res.partner', 'domain': [], 'count': 1, 'amount': 0, 'prompt': ''}}
+        calls = []
+        create = type(self.Insight).create
+
+        def create_clash_once(records, vals):
+            calls.append(1)
+            if len(calls) == 1:
+                raise UniqueViolation()
+            return create(records, vals)
+        with patch('odoo.addons.clickerp_insights.models.insight.RULES', [rule]), \
+                patch.object(type(self.Insight), 'create', create_clash_once), \
+                patch('odoo.http.retrying.time.sleep'), patch.object(self.env.cr, 'rollback'), \
+                patch.object(self.env.cr, 'commit'), patch.object(self.env.cr, 'close'):
+            retrying(lambda: self.Insight._refresh_for(self.plain), self.env)
+        self.assertEqual(len(calls), 2)
