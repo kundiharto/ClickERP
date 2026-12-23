@@ -1,0 +1,115 @@
+---
+title: Anggaran dan pinjaman
+description: Membuat anggaran per bagian, membandingkannya dengan biaya nyata, dan mencatat pinjaman bank di ClickERP.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa membatasi biaya satu bagian, melihat pemakaiannya, dan membuat jadwal angsuran pinjaman."
+  peran="Keuangan"
+  letak="Keuangan & Akuntansi ▸ Akuntansi ▸ Anggaran Analitik dan Pinjaman"
+  waktu="12 menit"
+>
+- **Akuntansi Analitik** sudah dinyalakan administrator di **Pengaturan**.
+- Akun analitik **Kantor** dan **Pemasaran** sudah ada, juga vendor CV Karya Teknik Mandiri.
+- Anda masuk sebagai Maya.
+</InfoBab>
+
+Ratna memberi jatah Rp 24.000.000 untuk biaya kantor tahun 2026. Maya mencatat jatah itu, lalu menandai setiap tagihan yang memakainya.
+
+**Akun analitik** adalah label untuk biaya, misalnya nama bagian atau proyek. Akun biasa menjawab "biaya apa", akun analitik menjawab "untuk siapa".
+
+## Membuat anggaran
+
+<Steps>
+1. Klik **Keuangan & Akuntansi**, lalu **Akuntansi ▸ Anggaran Analitik**. Klik **Baru**.
+2. Isi **Nama Anggaran** `Anggaran Kantor 2026`. **Periode** sudah terisi satu tahun, dan **Tipe Anggaran** sudah **Beban**.
+3. Klik **Tambahkan baris**. Pilih **Akun Analitik** Kantor dan isi **Dianggarkan** `24000000`.
+4. Simpan, lalu klik **Buka**.
+</Steps>
+
+<Hasil>
+Anggaran berstatus **Buka** dan mulai menghitung biaya yang masuk.
+</Hasil>
+
+## Membebankan tagihan ke anggaran
+
+<Steps>
+1. Klik **Vendor ▸ Tagihan**, lalu **Baru**. Pilih CV Karya Teknik Mandiri, isi **Referensi Tagihan** `KTM-040` dan **Tanggal Tagihan** hari ini.
+2. Tambahkan Jasa Perawatan Mesin, Rp 1.500.000.
+3. Klik kolom **Analitik** pada baris itu, lalu pilih **Kantor** dengan persentase 100.
+4. Tutup jendela kecilnya, simpan, lalu klik **Konfirmasi**.
+</Steps>
+
+<Layar nama="anggaran-dan-pinjaman/01-analitik" alt="Jendela kecil analitik pada baris tagihan dengan Kantor 100 persen yang ditandai" />
+
+Satu biaya bisa dibagi, misalnya 60% Kantor dan 40% Pemasaran. Klik **Tambahkan Baris** di jendela kecil itu.
+
+## Membaca anggaran
+
+Kembali ke **Akuntansi ▸ Anggaran Analitik**, lalu buka Anggaran Kantor 2026.
+
+<Layar nama="anggaran-dan-pinjaman/02-anggaran" alt="Anggaran Kantor 2026 dengan kolom Dianggarkan, Tercapai, dan Pencapaian yang ditandai" />
+
+| Kolom | Artinya |
+|---|---|
+| **Dianggarkan** | Jatah satu tahun |
+| **Tercapai** | Biaya dari tagihan yang sudah terekam |
+| **Berkomitmen** | Pesanan pembelian yang sudah pasti tetapi belum ditagih |
+| **Teoritis** | Yang wajarnya sudah terpakai sampai hari ini, dihitung dari jumlah hari |
+
+<Hasil>
+Biaya kantor yang tercatat **Rp 1.500.000,00**, atau sekitar 6% dari jatah setahun. **Teoritis** jauh lebih besar, jadi pengeluaran kantor masih aman.
+</Hasil>
+
+Bila jatahnya berubah di tengah tahun, klik **Revisi**. **Hasilkan**, yang tampil saat masih draf, memecah anggaran menjadi beberapa periode. Keduanya tidak kami jalankan di latihan ini.
+
+## Mencatat pinjaman
+
+Bank meminjamkan Rp 48.000.000 untuk mesin press, dengan bunga 12% setahun, selama 12 bulan.
+
+<Steps>
+1. Klik **Akuntansi ▸ Pinjaman**, lalu **Baru**. Isi namanya `Pinjaman Mesin Press`.
+2. Isi **Jumlah Pinjaman** `48000000`, **Bunga (% per tahun)** `12`, **Durasi (bulan)** `12`, dan **Tanggal Mulai** `01/12/2026`.
+3. Isi **Akun Hutang Pinjaman** 22110010, **Akun Beban Bunga** 91100010, dan **Akun Pembayaran (Bank/Kas)** 11120004.
+4. Simpan, lalu klik **Hitung**. Cocokkan jadwalnya dengan jadwal dari bank.
+5. Bila sama, klik **Validasi**.
+</Steps>
+
+<Layar nama="anggaran-dan-pinjaman/03-pinjaman" alt="Pinjaman Mesin Press dengan jumlah, akun hutang, dan angsuran pertama yang ditandai" />
+
+<Hasil>
+- Angsuran tetapnya **Rp 4.264.741,86** per bulan, dan total bunganya **Rp 3.176.902,28**.
+- Statusnya **Berjalan**, dan 12 jurnal angsuran sudah disiapkan sebagai draf.
+</Hasil>
+
+<Aside title="Uang pinjaman yang masuk dicatat terpisah">
+Layar ini mengurus angsurannya saja. Uang Rp 48.000.000 yang masuk ke rekening dicatat lewat mutasi bank, dengan akun 22110010 Pinjaman Bank sebagai pasangannya.
+</Aside>
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| Kolom **Analitik** tidak ada di tagihan | **Akuntansi Analitik** belum menyala | Minta administrator menyalakannya |
+| **Tercapai** tetap nol | Tagihannya masih draf, atau kolom **Analitik** kosong | Posting tagihannya, dan isi analitiknya |
+| Jadwal berbeda dari jadwal bank | Cara hitung bank berbeda | Ganti **Metode** menjadi Pokok Tetap, lalu **Hitung** lagi |
+| Pembuatan aset gagal setelah fitur ini menyala | Cacat yang sudah dicatat | Lihat bab Aset, penyusutan, dan penangguhan |
+
+## Latihan
+
+Anggaran Kantor Rp 24.000.000, dan Tercapai Rp 18.000.000 pada akhir Juni. Apakah ini masih wajar?
+
+<details>
+<summary>Cocokkan jawabannya</summary>
+
+Tidak. Sampai akhir Juni wajarnya terpakai sekitar **Rp 12.000.000**. Pemakaian sudah 75%, padahal tahun baru berjalan setengah.
+
+</details>
+
+## Bab terkait
+
+<LinkCard title="Aset, penyusutan, dan penangguhan" description="Mencatat mesin yang dibeli dengan pinjaman." href="../aset-dan-penangguhan/" />
