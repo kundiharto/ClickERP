@@ -1,0 +1,115 @@
+---
+title: Layanan lapangan
+description: Mengatur kunjungan teknisi ke pelanggan, mencatat materialnya, dan menagihnya dari ClickERP.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa mengatur aturan kunjungan, menjadwalkan teknisi, dan menagih pekerjaannya."
+  peran="Manajer untuk mengatur dan menjadwalkan. Teknisi untuk mengerjakan"
+  letak="Layanan Lapangan"
+  waktu="12 menit"
+>
+- Proyek **Layanan Lapangan** dan templat **Laporan Servis Umum** sudah tersedia dari awal.
+- Cara teknisi mengisi lembar kerja dan meminta tanda tangan ada di [studi kasus 6](../../kasus/6-pengiriman/#memasang-di-tempat-pelanggan).
+- Anda masuk sebagai Ratna.
+</InfoBab>
+
+Klinik meminta AC ruang periksanya dirawat pada 12 Januari. Fajar yang akan datang. Ratna ingin kunjungannya terjadwal dan bisa ditagih.
+
+## Mengatur aturan kunjungan
+
+Cukup dilakukan sekali.
+
+<Steps>
+1. Klik **Layanan Lapangan** di menu kiri, lalu **Konfigurasi ▸ Proyek**.
+2. Buka **Layanan Lapangan**.
+3. Centang **Wajib Tanda Tangan Pelanggan**, lalu simpan.
+</Steps>
+
+<Layar nama="layanan-lapangan/01-proyek" alt="Pengaturan proyek Layanan Lapangan dengan Wajib Tanda Tangan Pelanggan yang dicentang" ket="1: tugas tidak bisa selesai tanpa tanda tangan. 2: daftar yang diisi teknisi. 3: kurangi stok saat material terpakai." />
+
+| Pilihan lain | Gunanya |
+|---|---|
+| **Produk Jasa untuk Jam Kerja** | Menagih jam kerja teknisi. Isi dengan produk jasa yang harganya per jam |
+| **Konfirmasi Pesanan Otomatis** | Pesanan dari tugas langsung sah tanpa diperiksa lagi |
+
+Isi lembar kerja diubah di **Konfigurasi ▸ Templat Lembar Kerja**.
+
+## Menjadwalkan kunjungan
+
+<Steps>
+1. Klik **Tugas**, lalu **Baru**. Tulis judul `Rawat AC ruang periksa`.
+2. Di **Project**, pilih **Layanan Lapangan**. Di **Pelanggan**, pilih **PT Klinik Sehat Bersama**.
+3. Di **Petugas**, hapus nama Anda bila terisi sendiri, lalu pilih **Fajar Nugroho**. Simpan.
+4. Buka tab **Layanan Lapangan**. Isi **Jadwal Mulai** 12 Januari 2027 pukul 09.00 dan **Jadwal Selesai** pukul 11.00. Simpan.
+5. Klik **Jadwalkan di Planning**.
+</Steps>
+
+<Layar nama="layanan-lapangan/02-jadwal" alt="Tab Layanan Lapangan dengan jadwal 12 Januari 2027 pukul 09.00 sampai 11.00 dan tombol Jadwalkan di Planning yang ditandai" />
+
+<Hasil>
+- Alamat klinik terisi sendiri dari data pelanggan. Tombol **Navigasi** membuka petanya.
+- Kunjungan itu muncul di aplikasi **Planning**, di baris Fajar, sebagai draf. Tidak ada pesan yang tampil setelah tombolnya diklik.
+- Pada harinya, Fajar melihat tugas itu di **Rute Hari Ini**.
+</Hasil>
+
+## Mencatat material
+
+Material adalah barang atau jasa yang ditagihkan. Teknisi boleh mengisinya di lokasi.
+
+<Steps>
+1. Di bagian **MATERIAL**, klik **Tambahkan baris**.
+2. Pilih **Perawatan AC Berkala** sebanyak 1. Harganya terisi sendiri. Simpan.
+</Steps>
+
+<Layar nama="layanan-lapangan/03-material" alt="Bagian Material dengan Perawatan AC Berkala 600.000 dan tombol Buat Pesanan/Faktur yang ditandai" ket="1: jumlah yang ditagihkan. 2: membuat pesanannya." />
+
+## Menyelesaikan dan menagih
+
+<Steps>
+1. Di lokasi, Fajar mengeklik **Mulai Timer**, mengisi lembar kerja, dan meminta tanda tangan. Setelah itu ia mengeklik **Tandai Selesai**.
+2. Kembali ke tugasnya, klik **Buat Pesanan/Faktur**.
+3. Periksa barisnya, lalu klik **Konfirmasi**.
+</Steps>
+
+<Layar nama="layanan-lapangan/04-pesanan" alt="Penawaran S00003 yang dibuat dari tugas lapangan berisi Perawatan AC Berkala Rp 600.000" />
+
+<Hasil>
+Tombol itu membuat penawaran, belum faktur. Setelah **Konfirmasi**, fakturnya dibuat seperti pesanan lain.
+</Hasil>
+
+<Aside title="Pelanggan sudah berlangganan perawatan?">
+Jangan membuat pesanan dari tugasnya, karena perawatannya sudah ditagih setiap bulan lewat **Langganan**.
+</Aside>
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| "Isi jadwal mulai dan selesai terlebih dahulu" | Jadwalnya belum lengkap | Isi di tab **Layanan Lapangan** |
+| "Tanda tangan pelanggan wajib sebelum menyelesaikan tugas" | Aturannya dinyalakan di proyek | Minta tanda tangan, lalu simpan |
+| "Lengkapi lembar kerja" | Isian bertanda **Required** masih kosong | Isi semuanya |
+| "Tidak ada material atau jam kerja yang dapat ditagihkan" | **MATERIAL** masih kosong | Tambahkan baris dulu |
+| "Pelanggan belum punya alamat" | Alamat di kontaknya kosong | Lengkapi di **Kontak** |
+
+Aplikasi ini membutuhkan internet. Lembar kerja belum bisa diisi saat ponsel tidak mendapat sinyal.
+
+## Latihan
+
+Fajar juga mengganti satu suku cadang. Bagaimana supaya stoknya ikut berkurang?
+
+<details>
+<summary>Cocokkan jawabannya</summary>
+
+Centang **Catat Pemakaian Material di Stok** di proyeknya, lalu tambahkan suku cadang itu di **MATERIAL** sebelum mengeklik **Tandai Selesai**.
+
+</details>
+
+## Bab terkait
+
+<LinkCard title="Helpdesk" description="Membuat tugas lapangan dari keluhan pelanggan." href="../helpdesk/" />
+<LinkCard title="Jadwal shift" description="Melihat kunjungan bersama jadwal kerja lain." href="../planning/" />

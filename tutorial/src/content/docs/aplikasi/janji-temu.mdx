@@ -1,0 +1,104 @@
+---
+title: Janji temu
+description: Membuka halaman pemesanan jadwal supaya pelanggan bisa memilih waktu bertemu sendiri lewat ClickERP.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini pelanggan Anda bisa memilih jadwal sendiri, dan pemesanannya masuk ke ClickERP."
+  peran="Manajer atau direktur"
+  letak="Janji Temu"
+  waktu="10 menit"
+>
+- Satu jenis janji temu, **Konsultasi 30 Menit**, sudah tersedia dari awal.
+- Anda masuk sebagai Ratna.
+</InfoBab>
+
+Sebelum memasang AC, Fajar perlu melihat lokasinya. Selama ini jadwalnya disepakati lewat telepon yang berulang-ulang. Ratna ingin pelanggan memilih sendiri.
+
+## Menyiapkan jenis janji temu
+
+<Steps>
+1. Klik **Janji Temu** di menu kiri, lalu buka **Konsultasi 30 Menit**.
+2. Ganti **Judul** menjadi `Survei lokasi AC`.
+3. Di **Lokasi**, tulis `Tempat pelanggan`.
+4. Di **Pengguna**, pilih **Fajar Nugroho**. Dialah yang akan menemui pelanggan.
+5. Di tab **Ketersediaan**, periksa hari dan jamnya. Bawaannya Senin sampai Jumat, pukul 09.00 sampai 16.00.
+6. Simpan, lalu klik **Publikasikan**.
+</Steps>
+
+<Layar nama="janji-temu/01-jenis" alt="Jenis janji temu Survei lokasi AC yang sudah dipublikasikan, dengan lokasi, pengguna, dan ketersediaan yang ditandai" ket="1: tempat bertemu. 2: siapa yang menemui. 3: hari dan jam yang bisa dipesan. 4: menutup halamannya lagi." />
+
+<Hasil>
+Muncul alamat halaman di **Share Url**. Klik ikon salin di sampingnya, lalu kirimkan ke pelanggan. Siapa pun yang punya alamat itu bisa memesan, tanpa akun.
+</Hasil>
+
+| Yang ingin diatur | Tempatnya |
+|---|---|
+| Menerima pesanan satu per satu | Tab **Opsi**, matikan **Konfirmasi Otomatis** |
+| Berapa hari ke depan yang bisa dipesan | Tab **Opsi**, **Pesan Hingga (hari ke depan)**. Bawaannya 15 |
+| Pertanyaan tambahan, misalnya jumlah ruangan | Tab **Pertanyaan** |
+| Kalimat pembuka dan ucapan terima kasih | Tab **Komunikasi** |
+| Mengingatkan pelanggan | Tab **Komunikasi**, **Pengingat** |
+
+## Memesan sebagai pelanggan
+
+Cobalah sendiri sebelum membagikan alamatnya.
+
+<Steps>
+1. Buka alamat dari **Share Url** di jendela peramban lain.
+2. Pilih tanggal, lalu klik salah satu jam. Hanya jam yang kosong yang tampil.
+3. Isi nama, email, dan telepon.
+4. Klik **Pesan**.
+</Steps>
+
+<Layar nama="janji-temu/02-halaman" alt="Halaman pemesanan Survei lokasi AC dengan tanggal, jam 13.30, dan tombol Pesan yang ditandai" ket="1: tanggal. 2: jam yang dipilih. 3: kirim pesanan." />
+
+<Aside type="caution" title="Jam di halaman konfirmasi berbeda 7 jam">
+Setelah memesan, pelanggan melihat waktu dalam **UTC**. Pukul 13.30 WIB tertulis 06:30. Di versi ini belum bisa diubah. Tulis penjelasannya di **Halaman Konfirmasi** pada tab **Komunikasi** supaya pelanggan tidak bingung.
+</Aside>
+
+## Melihat pemesanan yang masuk
+
+<Steps>
+1. Kembali ke ClickERP, lalu klik **Janji Temu ▸ Pemesanan**.
+2. Buka pemesanan **Laras Anggraini**.
+</Steps>
+
+<Layar nama="janji-temu/03-pemesanan" alt="Pemesanan Laras Anggraini berstatus Dikonfirmasi dengan tuan rumah Fajar Nugroho" />
+
+<Hasil>
+- Statusnya langsung **Dikonfirmasi**, karena **Konfirmasi Otomatis** menyala.
+- Jadwalnya masuk ke kalender Fajar. Lihat **Event Kalender**.
+- Laras dikenali sebagai kontak PT Klinik Sehat Bersama dari alamat emailnya.
+</Hasil>
+
+Berhalangan? Klik **Batalkan**. Pelanggan juga punya tombol **Batalkan janji temu** di halamannya sendiri.
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| Halamannya tidak ditemukan | Belum dipublikasikan | Klik **Publikasikan** |
+| "Tidak ada waktu tersedia pada tanggal ini" | Hari libur, jadwal sudah penuh, atau tanggalnya terlalu jauh | Periksa **Ketersediaan** dan **Pesan Hingga (hari ke depan)** |
+| Status **Menunggu Konfirmasi** | **Konfirmasi Otomatis** mati | Klik **Konfirmasi** atau **Tolak** |
+| Email konfirmasi tidak sampai | Email perusahaan belum dihubungkan | Minta administrator mengaturnya. Server latihan memang tidak mengirim email |
+| Alamat di **Share Url** tidak bisa dibuka pelanggan | Alamatnya masih berisi `localhost` | Alamat itu hanya untuk komputer ini. Pakai alamat server perusahaan |
+
+## Latihan
+
+Pelanggan sering lupa menyebut jumlah ruangannya. Bagaimana memastikan mereka mengisinya?
+
+<details>
+<summary>Cocokkan jawabannya</summary>
+
+Buka tab **Pertanyaan**, klik **Tambahkan baris**, tulis `Jumlah ruangan`, lalu centang **Wajib**.
+
+</details>
+
+## Bab terkait
+
+<LinkCard title="Layanan lapangan" description="Mengubah hasil survei menjadi tugas pemasangan." href="../layanan-lapangan/" />

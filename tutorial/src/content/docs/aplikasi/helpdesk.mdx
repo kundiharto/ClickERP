@@ -1,0 +1,113 @@
+---
+title: Helpdesk
+description: Menerima keluhan pelanggan lewat formulir, menetapkan target waktu, dan menanganinya sampai selesai di ClickERP.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini pelanggan bisa mengirim keluhan sendiri, dan tim Anda tahu mana yang harus ditangani lebih dulu."
+  peran="Manajer untuk mengatur. Agen Layanan Pelanggan untuk menangani"
+  letak="Helpdesk ▸ Tiket"
+  waktu="12 menit"
+>
+- Tim **Dukungan Pelanggan** dan empat tahapnya sudah tersedia: **Baru**, **Sedang Dikerjakan**, **Selesai**, dan **Dibatalkan**.
+- Cara mencatat keluhan lewat telepon ada di [studi kasus 9](../../kasus/9-purnajual/#menangani-keluhan).
+- Anda masuk sebagai Ratna, lalu Fajar.
+</InfoBab>
+
+Keluhan klinik selama ini masuk lewat telepon dan kadang terlupa. Ratna ingin pelanggan menulisnya sendiri, dan setiap keluhan ditangani dalam 4 jam kerja.
+
+## Menetapkan target waktu
+
+<Steps>
+1. Klik **Helpdesk** di menu kiri, lalu **Konfigurasi ▸ Kebijakan SLA**.
+2. Klik **Baru**. Di **Nama Kebijakan**, tulis `Ditangani dalam 4 jam`.
+3. Di **Tim Helpdesk**, pilih **Dukungan Pelanggan**.
+4. Di **Capai Tahap**, pilih **Sedang Dikerjakan**. Di **Dalam (jam kerja)**, isi `4`. Simpan.
+</Steps>
+
+<Layar nama="helpdesk/01-sla" alt="Daftar Kebijakan SLA berisi Ditangani dalam 4 jam dengan Capai Tahap dan Dalam jam kerja yang ditandai" ket="1: tahap yang harus dicapai. 2: paling lama berapa jam kerja." />
+
+Target yang lebih ketat bisa dibuat untuk tiket penting. Isi **Prioritas Minimum** atau **Label** di baris baru.
+
+## Membagikan formulir keluhan
+
+<Steps>
+1. Klik **Konfigurasi ▸ Tim Helpdesk**, lalu buka **Dukungan Pelanggan**.
+2. Buka tab **Fitur**. Salin alamat di **Form Url**.
+3. Kirimkan alamat itu ke pelanggan, atau pasang di website Anda.
+</Steps>
+
+Pelanggan mengisi formulirnya tanpa akun.
+
+<Layar nama="helpdesk/02-formulir" alt="Formulir Dukungan Pelanggan yang diisi Laras Anggraini tentang air menetes dari AC" />
+
+<Hasil>
+Setelah **Kirim**, Laras melihat nomor tiketnya: **TKT-00001**. Di ClickERP, tiketnya langsung tersambung ke kontak klinik karena alamat emailnya dikenali.
+</Hasil>
+
+## Menangani tiket
+
+Masuk sebagai Fajar.
+
+<Steps>
+1. Klik **Helpdesk**, lalu **Tiket ▸ Semua Tiket**. Hapus saringan di kotak cari bila papannya kosong.
+2. Buka **Air menetes dari AC ruang periksa**.
+3. Di **Penanggung Jawab**, pilih **Fajar Nugroho**.
+4. Klik tahap **Baru** di kanan atas, lalu pilih **Sedang Dikerjakan**. Simpan.
+</Steps>
+
+<Layar nama="helpdesk/03-tiket" alt="Tiket TKT-00001 dengan Penanggung Jawab Fajar Nugroho dan pilihan tahap yang ditandai" ket="1: siapa yang menangani. 2: klik untuk mengganti tahap." />
+
+Batas waktunya tampil di **Tenggat SLA**. Di tab **SLA**, statusnya berubah dari **Berjalan** menjadi **Berhasil** setelah tahapnya tercapai.
+
+## Membalas pelanggan
+
+<Steps>
+1. Di bagian bawah tiket, klik **Kirim pesan**.
+2. Tulis balasannya, lalu klik **Kirim**.
+</Steps>
+
+<Layar nama="helpdesk/04-balasan" alt="Balasan untuk Laras Anggraini di bagian bawah tiket" />
+
+<Aside type="caution" title="Kirim pesan dibaca pelanggan">
+Pesan dari **Kirim pesan** dikirim ke pelanggan lewat email. Untuk catatan sesama tim, pakai **Log catatan**.
+</Aside>
+
+Setelah masalahnya beres, klik **Tutup Tiket**.
+
+| Tombol lain | Kapan dipakai |
+|---|---|
+| **Buat Tugas Lapangan** | Teknisi perlu datang |
+| **Gabungkan** | Pelanggan mengirim keluhan yang sama dua kali |
+| **Jadikan Peluang** | Pelanggan ternyata ingin membeli |
+| **Klasifikasi AI** dan **Draf Balasan AI** | Setelah administrator mengisi kunci AI |
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| Formulirnya tidak ditemukan | **Formulir Web** di tab **Fitur** mati, atau timnya tidak terbuka untuk pelanggan | Nyalakan, lalu periksa **Visibilitas** |
+| Alamat formulir berisi `localhost` | Itu alamat komputer latihan | Pakai alamat server perusahaan |
+| Tiket tidak punya **Tenggat SLA** | Kebijakannya dibuat setelah tiket masuk, atau tidak cocok | Berlaku untuk tiket berikutnya |
+| Jam tenggatnya terasa bergeser | Hitungan jam kerja di versi ini belum mengikuti waktu Indonesia | Pakai sebagai perkiraan. Utamakan tiket yang paling lama |
+| Panduan menyebut **Ditugaskan ke** | Nama isiannya di layar adalah **Penanggung Jawab** | Isi **Penanggung Jawab** |
+| Pelanggan tidak menerima email | Email perusahaan belum dihubungkan | Minta administrator mengaturnya |
+
+## Latihan
+
+Ratna ingin tiket selesai dalam 16 jam kerja. Kebijakan apa yang ditambahkan?
+
+<details>
+<summary>Cocokkan jawabannya</summary>
+
+Buat kebijakan baru untuk tim **Dukungan Pelanggan** dengan **Capai Tahap** **Selesai** dan **Dalam (jam kerja)** 16. Kedua kebijakan berjalan bersamaan.
+
+</details>
+
+## Bab terkait
+
+<LinkCard title="Layanan lapangan" description="Menjadwalkan teknisi untuk datang ke pelanggan." href="../layanan-lapangan/" />

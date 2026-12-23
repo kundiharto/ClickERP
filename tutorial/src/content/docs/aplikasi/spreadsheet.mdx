@@ -1,0 +1,89 @@
+---
+title: Spreadsheet dan dashboard analitik
+description: Lembar hitung yang mengambil angkanya langsung dari ClickERP, dan grafik yang sudah jadi.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import { LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa membuat lembar hitung yang terisi dari data ClickERP dan membaca dashboard analitik."
+  peran="Pemilik, manajer, dan akuntan"
+  letak="Dokumen ▸ Spreadsheet Baru, dan Analitik"
+  waktu="8 menit"
+>
+- Sudah ada pesanan yang dikonfirmasi, misalnya S00002.
+</InfoBab>
+
+Ratna biasa menyalin angka penjualan ke lembar hitung setiap Senin. Dengan spreadsheet di ClickERP, angkanya diambil langsung dari pesanan, jadi tidak perlu disalin lagi.
+
+## Membuat dari templat
+
+<Steps>
+1. Masuk sebagai Ratna. Buka **Dokumen**, lalu klik **Spreadsheet Baru**.
+2. Di **Templat** (1), pilih **Rekap Penjualan per Pelanggan**.
+3. Klik **Buat dan Buka** (2).
+
+   <Layar nama="spreadsheet/01-baru" alt="Jendela Spreadsheet Baru dengan templat Rekap Penjualan per Pelanggan" />
+</Steps>
+
+<Layar nama="spreadsheet/02-lembar" alt="Spreadsheet rekap penjualan per pelanggan yang terisi dari pesanan" />
+
+<Hasil>
+Lembarnya terisi penjualan per pelanggan. Hanya pesanan yang sudah dikonfirmasi yang dihitung.
+</Hasil>
+
+Isinya diperbarui saat lembar dibuka lagi. Rumus biasa seperti `=SUM(B2:B10)` tetap bisa dipakai di samping datanya.
+
+| Templat | Isinya |
+|---|---|
+| **RAB Sederhana**, **Anggaran vs Realisasi** | Tabel kosong untuk diisi sendiri |
+| **Rekap Penjualan per Pelanggan** | Pesanan yang sudah dikonfirmasi |
+| **Faktur Pelanggan Belum Lunas** | Faktur yang masih ditunggu pembayarannya |
+| **Rekap Pembelian per Pemasok** | Pesanan pembelian |
+| **Stok per Produk** | Jumlah barang di gudang |
+| **Karyawan per Departemen** | Jumlah orang di setiap bagian |
+
+## Menambah data lain
+
+<Steps>
+1. Buka spreadsheet itu dari daftar **Dokumen**, tanpa masuk ke lembarnya.
+2. Klik **Sisipkan Data**.
+3. Pilih **Daftar (List)** untuk baris per baris, atau **Pivot** untuk ringkasan.
+4. Pilih datanya, isi yang ingin ditampilkan, lalu klik **Sisipkan**.
+</Steps>
+
+Setiap orang hanya melihat data yang memang boleh ia buka. Lembar yang sama bisa menampilkan angka berbeda untuk orang yang berbeda.
+
+## Dashboard analitik
+
+Buka **Analitik** di menu kiri untuk melihat grafik yang sudah jadi: penjualan, produk, faktur, pengeluaran, dan gudang.
+
+<Layar nama="spreadsheet/03-dashboard" alt="Dashboard analitik dengan daftar laporan di kiri dan grafik penjualan di kanan" />
+
+Dashboard ini berbeda dari **Ringkasan** di halaman awal. Ringkasan untuk dilihat setiap hari, sedangkan dashboard ini untuk menelaah satu bagian lebih dalam.
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| Lembarnya kosong | Belum ada data yang cocok, misalnya belum ada pesanan yang dikonfirmasi | Periksa datanya di aplikasi asalnya |
+| Angka rekan kerja berbeda dari Anda | Hak akses kalian berbeda | Sepakati siapa yang membuat laporan resminya |
+| Berkas Excel tidak bisa diunggah menjadi spreadsheet | Belum tersedia | Simpan berkas Excel sebagai dokumen biasa |
+
+## Latihan
+
+Maya ingin tahu faktur mana yang belum dibayar, dalam bentuk lembar hitung. Templat mana yang dipilih?
+
+<details>
+<summary>Cocokkan jawabannya</summary>
+
+**Faktur Pelanggan Belum Lunas**.
+
+</details>
+
+## Bab terkait
+
+<LinkCard title="Studio: laporan dan otomasi" description="Membuat laporan dan grafik tanpa lembar hitung." href="../studio/" />
+<LinkCard title="Dokumen" description="Mengatur folder dan siapa yang boleh membuka lembarnya." href="../dokumen/" />

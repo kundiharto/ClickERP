@@ -1,0 +1,46 @@
+// Bab Janji temu: jenis pertemuan, halaman pemesanan, dan pemesanan dari pelanggan. Titik awal: awal.
+import { alur, baru, menuAtas, menuKiri, pilih, potret, simpanForm, tenang } from './pustaka.mjs';
+import { bukaBaris, catat, formulir, klikTombol, sebagai, tab, tulis } from './bantu-kantor.mjs';
+
+await alur(async (hal) => {
+  await sebagai(hal, 'ratna');
+  await menuKiri(hal, 'Janji Temu');
+  await bukaBaris(hal, 'Konsultasi 30 Menit');
+  await tulis(hal, 'name', 'Survei lokasi AC');
+  await tulis(hal, 'location', 'Tempat pelanggan');
+  await pilih(hal, 'user_ids', 'Fajar');
+  await tab(hal, 'Pertanyaan');
+  await catat(hal, 'TANYA', '.o_form_view .tab-pane.active', 300);
+  await tab(hal, 'Opsi');
+  await catat(hal, 'OPSI', '.o_form_view .tab-pane.active', 600);
+  await tab(hal, 'Komunikasi');
+  await catat(hal, 'KOM', '.o_form_view .tab-pane.active', 600);
+  await tab(hal, 'Ketersediaan');
+  await simpanForm(hal);
+  await klikTombol(hal, 'Publikasikan');
+  await catat(hal, 'JENIS', '.o_form_view', 900);
+  await potret(hal, 'janji-temu/01-jenis', { tanda: [[hal.locator('div[name=location]').first(), 'dalam'], [hal.locator('div[name=user_ids]').first(), 'dalam'], [hal.getByRole('tab', { name: 'Ketersediaan' }).first(), 'kiri'], [hal.getByRole('button', { name: 'Batalkan Publikasi' }).first(), 'bawah']] });
+  const id = hal.url().match(/(\d+)(?:\?|$)/)?.[1] ?? '1';
+  const asal = new URL(hal.url()).origin;
+  const buka = await hal.goto(`${asal}/appointment/${id}`);
+  console.log('HALAMAN', hal.url(), buka.status());
+  await hal.locator('#date').fill('2027-01-06');
+  await hal.locator('#slots .slot').first().waitFor();
+  await catat(hal, 'SLOT', '#slots', 300);
+  await hal.locator('#slots .slot').nth(9).click();
+  await hal.locator('#name').fill('Laras Anggraini');
+  await hal.locator('#email').fill('laras@kliniksehat.example.com');
+  await hal.locator('#phone').fill('+62 812 5550 0801');
+  await potret(hal, 'janji-temu/02-halaman', { tanda: [[hal.locator('#date'), 'dalam'], [hal.locator('#slots .slot.sel'), 'kanan'], [hal.locator('#book'), 'kanan']] });
+  await hal.locator('#book').click();
+  await hal.waitForURL(/booking/);
+  await catat(hal, 'PESAN', 'body', 400);
+  await hal.goto(`${asal}/odoo`);
+  await tenang(hal);
+  await menuKiri(hal, 'Janji Temu');
+  await menuAtas(hal, 'Pemesanan');
+  await catat(hal, 'DAFTAR', '.o_action_manager', 500);
+  await bukaBaris(hal, 'Laras');
+  await catat(hal, 'PEMESANAN', '.o_form_view', 900);
+  await potret(hal, 'janji-temu/03-pemesanan', {});
+});
