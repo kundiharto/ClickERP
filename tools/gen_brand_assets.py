@@ -34,9 +34,12 @@ def logo(w, h, text_color):
     im = Image.new('RGBA', (w, h), (0, 0, 0, 0))
     m = mark(int(h * .82))
     im.paste(m, (0, (h - m.height) // 2), m)
-    font = ImageFont.truetype(FONT, int(h * .5))
+    x, size = m.width + int(h * .14), int(h * .5)
+    while ImageFont.truetype(FONT, size).getlength('ClickERP') > w - x - 2:   # teks harus muat utuh
+        size -= 1
+    font = ImageFont.truetype(FONT, size)
     d = ImageDraw.Draw(im)
-    d.text((m.width + int(h * .14), h // 2), 'ClickERP', font=font, fill=text_color, anchor='lm')
+    d.text((x, h // 2), 'ClickERP', font=font, fill=text_color, anchor='lm')
     return im
 
 
@@ -56,6 +59,7 @@ save(logo(180, 79, INK), img + 'logo.png')
 save(logo(300, 131, INK), img + 'logo2.png')
 save(logo(627, 206, WHITE), img + 'logo_inverse_white_206px.png')
 save(logo(300, 100, INK), 'odoo/addons/base/static/img/res_company_logo.png')
+logo(300, 100, INK).save('/w/addons/clickerp_brand/static/img/logo_perusahaan.png')
 og = Image.new('RGBA', (747, 420), IND)
 lg = logo(520, 150, WHITE)
 og.paste(lg, ((747 - lg.width) // 2, (420 - lg.height) // 2), lg)

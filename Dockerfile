@@ -10,6 +10,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && npm install -g rtlcss \
     && rm -rf /var/lib/apt/lists/*
 
+# Pembuat PDF untuk faktur, penawaran, dan laporan. Versi dan checksum dikunci di skripnya.
+COPY tools/pasang_wkhtmltopdf.sh /tmp/pasang_wkhtmltopdf.sh
+RUN sh /tmp/pasang_wkhtmltopdf.sh
+
 COPY odoo/requirements.txt /tmp/requirements.txt
 RUN pip install --no-cache-dir -r /tmp/requirements.txt && pip install --no-cache-dir psycopg2-binary || true
 # phonenumbers: validasi/normalisasi telepon E.164 untuk clickerp_partner_dedupe (opsional; tanpa ini dipakai fallback ID)
