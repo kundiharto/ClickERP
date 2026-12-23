@@ -3,7 +3,7 @@
     'summary': 'Paket peran pengguna lintas modul (Akuntan, Staf Penjualan, Staf SDM, Agen Layanan, dst.) dan uji integrasi lintas modul',
     'description': 'Satu grup peran mengaktifkan kumpulan grup modul yang sesuai sehingga pengguna baru cukup diberi satu peran. '
                    'Modul ini juga memuat tes integrasi lintas modul (matriks izin, isolasi perusahaan, audit AI).',
-    'version': '20.0.0.2.0',
+    'version': '20.0.0.3.0',
     'category': 'Hidden/Tools',
     'author': 'ClickERP',
     'license': 'LGPL-3',
@@ -16,7 +16,7 @@
         'clickerp_spreadsheet', 'clickerp_approvals', 'clickerp_knowledge', 'clickerp_helpdesk', 'clickerp_appointment',
         'clickerp_field_service', 'clickerp_marketing_automation', 'clickerp_insights', 'clickerp_studio', 'clickerp_quality',
         'clickerp_barcode', 'clickerp_ai_native', 'clickerp_subscriptions', 'clickerp_pi_core', 'clickerp_pi_inquiry', 'clickerp_pi_sourcing', 'clickerp_pi_dossier', 'clickerp_pi_creative', 'clickerp_pi_content', 'clickerp_pi_analytics', 'clickerp_pi_pricing', 'clickerp_smartfill', 'clickerp_wa_hub', 'clickerp_ownership', 'clickerp_quotation', 'sale_management', 'sale_margin', 'purchase', 'stock', 'stock_account', 'mrp', 'crm',
-        'hr_expense', 'hr_recruitment', 'hr_attendance', 'partner_autocomplete',
+        'hr_expense', 'hr_recruitment', 'hr_attendance', 'partner_autocomplete', 'crm_iap_enrich',
     ],
     'data': [
         'security/roles.xml',
@@ -26,6 +26,7 @@
         'views/adoption_views.xml',
         'views/settings_menu.xml',
         'views/partner_lookup_views.xml',
+        'views/lead_enrichment_views.xml',
         'views/account_move_views.xml',
         'data/guide.xml',
     ],

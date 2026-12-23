@@ -58,12 +58,15 @@ Product Intelligence menambah grup **PI — …** (Penjualan, Purchasing, Verifi
 
 Mencabut peran mencabut seluruh paketnya (diuji). Pengguna yang butuh hak tambahan tetap dapat diberi grup modul secara langsung.
 
+**Pengayaan lead otomatis** mati secara bawaan, juga pada instalasi lama yang parameter intinya bernilai "auto". Administrator menyalakannya di Pengaturan ▸ CRM ▸ *Lengkapi Data Lead Secara Otomatis*. Bila menyala, setiap lead baru mengirim domain emailnya (bagian setelah @; domain umum seperti gmail.com dilewati), nomor lead, serta kode akun dan database ke layanan di luar ClickERP; lead dari 24 jam terakhir ikut diproses. Tombol **Enrich** di lead tetap ada dan mengirim data yang sama hanya saat diklik.
+
 ## Jaminan yang diuji (`clickerp_roles`)
 
 - Matriks peran: grup yang harus dan tidak boleh dimiliki tiap peran.
 - Akses fungsional: mis. Agen Layanan tidak dapat membaca faktur/batch gaji; Akuntan tidak dapat membaca tiket Helpdesk; Staf SDM tidak dapat membaca pesanan penjualan.
 - Celah peran (`tests/test_role_gaps.py`): tiap hak di atas diuji dari dua sisi, yang boleh dan yang tidak boleh.
 - Isolasi perusahaan: 16 model yang sebelumnya terbuka kini punya aturan perusahaan; diuji perilakunya pada Helpdesk, Planning, dan Mutu.
+- Pengayaan lead: tidak ada permintaan keluar secara bawaan, dan hanya domain email yang terkirim setelah saklarnya dinyalakan.
 
 **Konten & Kehadiran Digital** (`clickerp_pi_content`) menambah grup **PI — Manajer Konten & Web** (implisit memuat PI — Konten). Paket peran: Staf Penjualan & Pemasaran → PI Konten; Administrator ClickERP → Manajer Konten. Hanya Manajer Konten (dan Admin Tata Kelola) yang mendaftarkan website; **penulis tidak dapat menyetujui tulisannya sendiri**.
 
