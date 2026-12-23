@@ -109,7 +109,7 @@ async function gantiTema(hal, gelap) {
   const konteks = hal.context();
   if (gelap && !gayaGelap && await hal.locator('link[href*="web.assets_web.min.css"]').count()) {
     await konteks.addCookies([{ name: 'color_scheme', value: 'dark', url: ALAMAT }]);
-    gayaGelap = (await (await konteks.request.get(`${ALAMAT}/odoo`)).text()).match(/\/web\/assets\/[^"]*web\.assets_web_dark\.min\.css/)?.[0];
+    gayaGelap = (await (await konteks.request.get(`${ALAMAT}/odoo`, { timeout: 120000 })).text()).match(/\/web\/assets\/[^"]*web\.assets_web_dark\.min\.css/)?.[0];
     await konteks.addCookies([{ name: 'color_scheme', value: 'light', url: ALAMAT }]);
     if (!gayaGelap) throw new Error('Berkas gaya tema gelap tidak ditemukan.');
   }

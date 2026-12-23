@@ -41,7 +41,7 @@ export const BAGIAN = [
     { id: 'aplikasi/email-dan-sms', judul: 'Email dan SMS marketing', siap: true },
     { id: 'aplikasi/otomasi-pemasaran', judul: 'Otomasi pemasaran' },
     { id: 'aplikasi/whatsapp', judul: 'WhatsApp', siap: true },
-    { id: 'aplikasi/survei', judul: 'Survei' },
+    { id: 'aplikasi/survei', judul: 'Survei', siap: true },
     { id: 'aplikasi/website', judul: 'Website dan pelacak tautan' },
   ] },
   { judul: 'Pembelian dan gudang', isi: 'Barang masuk, disimpan, dan keluar.', bab: [

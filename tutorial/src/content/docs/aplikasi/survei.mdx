@@ -1,0 +1,102 @@
+---
+title: Survei
+description: Membuat pertanyaan untuk pelanggan, membagikannya lewat tautan, dan membaca hasilnya.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa menanyakan pendapat pelanggan lewat satu tautan dan membaca rangkuman jawabannya."
+  peran="Siapa pun yang mempunyai izin membuat survei"
+  letak="Survei"
+  waktu="10 menit"
+>
+- Tidak ada data yang perlu disiapkan.
+</InfoBab>
+
+Fajar dan timnya baru selesai memasang AC di beberapa tempat. Ratna ingin tahu apakah pelanggannya puas, dan apa yang perlu diperbaiki.
+
+Pelanggan mengisi survei di HP atau komputer. Mereka tidak perlu punya akun ClickERP.
+
+## Membuat pertanyaan
+
+<Steps>
+1. Masuk sebagai Ratna. Buka **Survei**, lalu klik **Baru**.
+2. Beri judul `Kepuasan pemasangan AC`.
+3. Di tab **Pertanyaan**, klik **Tambahkan pertanyaan**.
+4. Pilih jenis jawabannya, misalnya **Pilihan Tunggal** (1). Tulis pertanyaannya (2).
+5. Klik **Tambahkan baris** untuk setiap pilihan jawaban (3): `Sangat puas`, `Cukup puas`, dan `Kurang puas`.
+
+   <Layar nama="survei/01-pertanyaan" alt="Pertanyaan Seberapa puas Anda dengan pemasangan kami dengan tiga pilihan jawaban" />
+
+6. Klik **Simpan & Tutup** (4).
+7. Tambahkan pertanyaan kedua: `Apa yang bisa kami perbaiki?`. Pilih jenis **Teks Panjang** supaya pelanggan bisa menulis bebas. Klik **Simpan & Tutup**.
+</Steps>
+
+Buat sesedikit mungkin. Dua atau tiga pertanyaan lebih sering selesai diisi daripada sepuluh.
+
+| Jenis | Cocok untuk |
+|---|---|
+| **Pilihan Tunggal** | Satu jawaban dari beberapa pilihan |
+| **Pilihan Ganda** | Boleh memilih lebih dari satu |
+| **Teks Singkat** dan **Teks Panjang** | Jawaban bebas |
+| **Nomor** dan **Tanggal** | Angka atau tanggal |
+| **Timbangan** | Nilai pada satu skala |
+
+## Mencoba dan membagikan
+
+<Steps>
+1. Klik **Tes** untuk melihat surveinya seperti yang dilihat pelanggan.
+2. Klik **Bagikan**. Salin tautannya (1), lalu kirim lewat jalur yang biasa Anda pakai.
+
+   <Layar nama="survei/02-bagikan" alt="Jendela Bagikan Survei berisi tautan dan pilihan Kirim sebagai Email" />
+
+3. Pelanggan membuka tautan itu, klik **Mulai Survei**, lalu menjawab satu per satu.
+
+   <Layar nama="survei/03-mengisi" alt="Halaman survei yang dilihat pelanggan dengan jawaban Sangat puas terpilih" />
+</Steps>
+
+Nyalakan **Kirim sebagai Email** (2) bila Anda ingin ClickERP yang mengirim undangannya. Server email harus sudah diatur. Bab ini tidak mencoba pengirimannya.
+
+## Membaca hasil
+
+<Steps>
+1. Buka lagi surveinya. Angka **Partisipan** di atas menunjukkan jumlah orang yang membuka atau mengisi.
+2. Klik **Lihat hasil**.
+
+   <Layar nama="survei/04-hasil" alt="Rangkuman jawaban survei kepuasan pemasangan AC dari tiga pelanggan" />
+
+3. Baca juga jawaban tertulisnya. Di situ biasanya ada hal yang bisa langsung diperbaiki.
+</Steps>
+
+Setelah cukup, klik **Tutup** di survei. Tautannya tidak menerima jawaban baru lagi.
+
+<Hasil>
+- Survei **Kepuasan pemasangan AC** sudah diisi 3 orang.
+- Dua orang menjawab **Sangat puas** dan satu orang **Cukup puas**.
+</Hasil>
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| Kolom **Kontak** di daftar partisipan kosong | Orangnya mengisi lewat tautan umum | Wajar. Tambahkan pertanyaan nama bila Anda perlu tahu siapa yang mengisi |
+| **Lihat hasil** belum muncul | Belum ada yang selesai mengisi | Tunggu jawaban pertama, lalu muat ulang halamannya |
+| Pelanggan melewati pertanyaan penting | Pertanyaannya tidak wajib dijawab | Buka pertanyaannya, lalu centang kotak di bagian **Kendala** pada tab **Opsi** |
+
+## Latihan
+
+Ratna ingin tahu dari mana pelanggan mengenal perusahaan. Jawabannya bisa lebih dari satu, misalnya teman dan media sosial. Jenis pertanyaan apa yang dipilih?
+
+<details>
+<summary>Cocokkan jawabannya</summary>
+
+**Pilihan Ganda**, karena pelanggan boleh memilih lebih dari satu jawaban.
+
+</details>
+
+## Bab terkait
+
+<LinkCard title="Email dan SMS marketing" description="Mengirim pesan ke banyak pelanggan sekaligus." href="../email-dan-sms/" />
