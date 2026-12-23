@@ -28,6 +28,7 @@
 | `clickerp_bank_reconcile` | [Rekonsiliasi Bank](modul/keuangan.md#rekonsiliasi-bank) |
 | `clickerp_payment_batch` | [Pembayaran Batch](modul/keuangan.md#pembayaran-batch) |
 | `clickerp_purchase_match` | [Pencocokan Tagihan Vendor](modul/keuangan.md#pencocokan-tagihan-vendor) |
+| `clickerp_currency_rate` | [Kurs Otomatis](modul/keuangan.md#kurs-otomatis) |
 | `clickerp_invoice_ai` | [Digitalisasi Faktur](modul/keuangan.md#digitalisasi-faktur) |
 
 ## Lokalisasi Indonesia

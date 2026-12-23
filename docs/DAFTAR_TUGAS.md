@@ -10,6 +10,7 @@ Keterangan bukti: **K** = masih terlihat di kode saat daftar ini disusun. **L** 
 - Kalender, Absensi, Cuti, Pengeluaran, dan formulir Karyawan bagi karyawan biasa.
 - Domain email lead tidak lagi dikirim ke layanan pengayaan luar tanpa persetujuan Administrator.
 - D1: pencocokan order, penerimaan, dan tagihan vendor (`clickerp_purchase_match`).
+- D2: kurs harian otomatis (`clickerp_currency_rate`).
 - A1–A13 dan A15: penagihan, aset, mutu, PLM, jadwal produksi, Dokumen, Knowledge, Otomasi Pemasaran, dossier, kontak ganda, langganan, tempel alamat, Inquiry.
 - A14, A16, A17: halaman yang gagal sesaat setelah server menyala, pembatalan ECO oleh Supervisor, dan kota yang menempel dengan provinsinya. Bagian A selesai.
 - B1–B8: paket peran dan hak akses, termasuk modal dan margin yang tertutup bagi Staf Penjualan.
@@ -25,7 +26,6 @@ Keterangan bukti: **K** = masih terlihat di kode saat daftar ini disusun. **L** 
 ## D. Bagian modul yang belum dibangun
 | No | Modul | Yang belum ada | Ukuran |
 |---|---|---|---|
-| D2 | Kurs | Kurs harian otomatis | S |
 | D3 | Penjualan | Komisi dan target sales, masuk ke slip gaji | M–L |
 | D4 | Pengeluaran | Foto struk menjadi draf; ganti biaya lewat slip gaji | S |
 | D5 | Penggajian | Lembur dan kehadiran ke slip gaji, bukti potong 1721-A1, kirim slip lewat email | L |
@@ -40,6 +40,7 @@ Keterangan bukti: **K** = masih terlihat di kode saat daftar ini disusun. **L** 
 | D14 | Bank | Rekonsiliasi mata uang asing, templat file bank per bank | M |
 | D15 | Penilaian Kinerja | Laporan perkembangan keterampilan, pengingat umpan balik, PDF | M |
 | D16 | Mutu, Perawatan | Lembar kerja pemeriksaan, sampling | M |
+| D17 | Kurs | Kurs pajak mingguan dari Kementerian Keuangan untuk faktur pajak | S–M |
 
 ## E. Perlu dicoba dengan layanan atau alat nyata
 | No | Yang diuji | Yang diperlukan |
@@ -52,7 +53,7 @@ Keterangan bukti: **K** = masih terlihat di kode saat daftar ini disusun. **L** 
 
 ## F. Menunggu keputusan pemilik
 - Penyetuju harga dan diskon, serta angka margin dan lantai harga (D11, B3).
-- Aturan komisi (D3) dan sumber kurs (D2).
+- Aturan komisi (D3).
 - Apakah cuti tahunan perlu disetujui atasan; saat ini disetujui otomatis.
 
 ## Batas yang diketahui dari perbaikan zona waktu

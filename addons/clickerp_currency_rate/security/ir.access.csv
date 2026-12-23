@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_currency_feed_reader,clickerp.currency.feed baca,clickerp.currency.feed,account.group_account_invoice,r,
+access_currency_feed_manager,clickerp.currency.feed kelola,clickerp.currency.feed,account.group_account_manager,ru,
+access_company_currency_feed,clickerp.currency.feed perusahaan,clickerp.currency.feed,,crud,"[('company_id', 'parent_of', company_ids)]"

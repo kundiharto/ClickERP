@@ -123,13 +123,13 @@ Sumber: semua field `widget="upgrade_boolean"` di `./odoo/addons`, dicocokkan de
 | Impor QIF | `clickerp_bank_import` |
 | Digitalisasi dokumen (tagihan vendor) | `clickerp_invoice_ai` |
 | Pencocokan 3 arah | `clickerp_purchase_match` |
+| Kurs otomatis | `clickerp_currency_rate` |
 
 ### Belum ada: calon PR, urut prioritas
-P1 (pencocokan 3 arah) sudah dibangun, lihat [Pencocokan tagihan vendor](modul/keuangan.md#pencocokan-tagihan-vendor).
+P1 ([pencocokan 3 arah](modul/keuangan.md#pencocokan-tagihan-vendor)) dan P2 ([kurs otomatis](modul/keuangan.md#kurs-otomatis)) sudah dibangun.
 
 | PR | Fitur | Isi | Ukuran | Prasyarat |
 |---|---|---|---|---|
-| P2 | Kurs otomatis | Ambil kurs harian terjadwal, dengan riwayat dan peringatan bila gagal; dipakai juga oleh biaya impor dan harga | S | Pilih sumber kurs |
 | P3 | Komisi dan target sales | Target per sales/tim, skema komisi, perhitungan dari penjualan/faktur/pembayaran, persetujuan, masuk ke slip gaji | M–L | Aturan komisi perusahaan |
 | P4 | Digitalisasi struk pengeluaran | Foto struk menjadi draf pengeluaran, memakai mesin `clickerp_invoice_ai` | S | Penyedia AI |
 | P5 | Ganti biaya lewat slip gaji | Pengeluaran yang disetujui masuk ke slip gaji berikutnya | S | `clickerp_payroll` |

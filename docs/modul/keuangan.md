@@ -18,6 +18,7 @@ Dari mutasi bank sampai penutupan tahun buku. Semua menu berada di aplikasi **Pe
 | [Rekonsiliasi bank](#rekonsiliasi-bank) | Mencocokkan transaksi bank dengan faktur, tagihan, dan pembayaran. |
 | [Pembayaran batch](#pembayaran-batch) | Mengelompokkan pembayaran dan membuat berkas untuk bank. |
 | [Pencocokan tagihan vendor](#pencocokan-tagihan-vendor) | Membandingkan tagihan dengan order dan barang yang diterima, lalu menandai atau menahan pembayarannya. |
+| [Kurs otomatis](#kurs-otomatis) | Mengisi tabel kurs setiap hari dari sumber resmi dan memberi tahu bila gagal. |
 | [Digitalisasi faktur](#digitalisasi-faktur) | Membaca tagihan vendor dari PDF atau gambar menjadi draf tagihan. |
 
 ## Laporan keuangan
@@ -299,6 +300,48 @@ Pengaju tidak bisa menyetujui pengecualiannya sendiri, juga lewat setujui paksa.
 - Tagihan 10 dari order yang baru diterima 8: kotak kuning "Tagihan tidak cocok…", panduan "Periksa dulu sebelum membayar: tagihan tidak cocok", dan baris merah "Lebih 2 … dari yang diterima".
 - Setelah memilih **Menahan pembayaran**: panduan "Pembayaran tagihan ini ditahan", dan tombol Bayar menolak dengan nama tagihannya.
 - Setelah penyetuju menyetujui: kotak kuning memuat "Pengecualian pembayarannya sudah disetujui." dan tagihan bisa dibayar.
+
+## Kurs otomatis
+
+`clickerp_currency_rate` — Mengisi tabel kurs dari Bank Indonesia atau Bank Sentral Eropa.
+
+**Letak:** Penagihan ▸ Konfigurasi ▸ Kurs Otomatis · Pengaturan ▸ ClickERP ▸ Kurs Otomatis
+
+**Cara memakai**
+
+1. Aktifkan mata uang yang dipakai di **Mata Uang**, misalnya USD.
+2. Buka **Kurs Otomatis** dan pastikan **Ambil Otomatis** menyala.
+3. Klik **Ambil Sekarang** bila tidak ingin menunggu jadwalnya. Kurs 31 hari terakhir ikut terisi.
+
+Kurs masuk ke tabel yang sama dengan kurs manual. Faktur, tagihan, analisis biaya impor, dan Mesin Harga langsung memakainya.
+
+| Status | Artinya |
+|---|---|
+| **Berjalan** | Kurs terbaru sudah masuk. |
+| **Dicoba Lagi** | Sumber sedang tidak bisa dibaca. Kurs terakhir tetap dipakai. |
+| **Perlu Diperiksa** | Gagal lebih dari 24 jam, tidak ada kurs baru lebih dari 10 hari, atau ada kurs yang ditahan. Muncul juga di Rekomendasi. |
+| **Mati** | Kurs diisi sendiri. |
+
+**Aturan**
+
+- **Bank Indonesia:** kurs tengah, yaitu rata-rata kurs beli dan kurs jual transaksi. Mata uang yang diterbitkan per 100, seperti yen, dihitung per satuan.
+- **Kurs manual tidak ditimpa.** Kurs otomatis yang Anda ubah menjadi milik Anda dan ditandai **Manual**.
+- **Lonjakan ditahan.** Kurs yang berbeda lebih dari 20% dari kurs terakhir tidak dipakai sampai Manajer Akuntansi mengklik **Terima Kurs Ditahan**.
+- **Berlaku mulai hari berikutnya.** Kurs tanggal 23 dipakai untuk dokumen tanggal 24. Mesin Harga memakainya pada hari yang sama.
+- **Tidak berpindah sumber sendiri.** Bila satu sumber lama tidak bisa dibaca, Anda yang memutuskan menggantinya.
+- **Bawaan:** menyala untuk perusahaan Rupiah. Tetap mati bila dalam 90 hari terakhir kursnya diisi sendiri.
+- **Data yang dikirim:** hanya kode mata uang dan rentang tanggal.
+
+**Batasan saat ini**
+
+- Kurs pajak mingguan dari Kementerian Keuangan belum diambil. Untuk faktur pajak, isi kursnya di dokumen.
+- Kurs jual atau kurs beli saja belum bisa dipilih.
+
+**Uji manual**
+
+- Setelah **Ambil Sekarang**: status **Berjalan** dan panduan "Kurs masuk otomatis".
+- Ubah satu kurs otomatis di Mata Uang: kolom **Sumber** menjadi **Manual**, dan tetap begitu setelah **Ambil Sekarang**.
+- Matikan **Ambil Otomatis**: panduan "Kurs masih diisi sendiri".
 
 ## Digitalisasi faktur
 

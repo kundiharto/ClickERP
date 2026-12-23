@@ -1,0 +1,82 @@
+---
+title: Kurs mata uang
+description: Mengisi kurs otomatis dari Bank Indonesia, memeriksa riwayatnya, dan mengatasi kurs yang ditahan.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini kurs masuk sendiri setiap hari kerja, dan Anda tahu apa yang harus dilakukan bila ada yang janggal."
+  peran="Manajer akuntansi"
+  letak="Keuangan & Akuntansi ▸ Konfigurasi ▸ Kurs Otomatis"
+  waktu="5 menit"
+>
+- Dolar Amerika (USD) sudah aktif di **Konfigurasi ▸ Mata Uang**.
+- Server ClickERP tersambung ke internet.
+- Anda masuk sebagai Ratna.
+</InfoBab>
+
+PT Sejuk Karya Nusantara kadang membeli barang dalam dolar. Ratna tidak ingin mengetik kurs setiap pagi, jadi ia memakai kurs Bank Indonesia.
+
+## Mengambil kurs
+
+<Steps>
+1. Klik **Keuangan & Akuntansi**, lalu **Konfigurasi ▸ Kurs Otomatis**.
+2. Pastikan **Ambil Otomatis** menyala (1) dan **Sumber** berisi **Bank Indonesia** (2).
+3. Klik **Ambil Sekarang** (3). Setelah ini kurs masuk sendiri, jadi tombolnya tidak perlu ditekan setiap hari.
+
+   <Layar nama="kurs/01-awal" alt="Halaman Kurs Otomatis dengan Ambil Otomatis menyala, sumber Bank Indonesia, dan tombol Ambil Sekarang yang ditandai" />
+</Steps>
+
+<Hasil>
+Status berubah menjadi **Berjalan** (1), dan kurs USD terbaru tampil di bawahnya (2). Kurs sekitar satu bulan terakhir ikut terisi. Angka di layar Anda mengikuti kurs hari itu.
+</Hasil>
+
+<Layar nama="kurs/02-berjalan" alt="Kurs Otomatis berstatus Berjalan dengan kurs USD dari Bank Indonesia" />
+
+Kurs yang masuk adalah **kurs tengah**, yaitu rata-rata kurs beli dan kurs jual Bank Indonesia. Faktur, tagihan, biaya impor, dan Mesin Harga langsung memakainya.
+
+<Aside title="Kurs dipakai mulai hari berikutnya">
+Kurs tanggal 23 dipakai untuk faktur tanggal 24. Pada akhir pekan dan hari libur, yang dipakai adalah kurs hari kerja terakhir.
+</Aside>
+
+## Melihat riwayat
+
+Klik **Riwayat Kurs**. Kolom **Sumber** menunjukkan kurs itu otomatis atau **Manual**.
+
+<Layar nama="kurs/03-riwayat" alt="Daftar riwayat kurs USD per tanggal beserta sumbernya" />
+
+## Mengisi kurs sendiri
+
+Buka **Konfigurasi ▸ Mata Uang**, pilih USD, lalu ubah atau tambahkan kursnya. Kurs yang Anda isi bertanda **Manual** dan tidak akan ditimpa.
+
+<Aside type="caution" title="Faktur pajak memakai kurs lain">
+Faktur pajak memakai kurs pajak dari Kementerian Keuangan, yang berubah setiap minggu. ClickERP belum mengambilnya.
+</Aside>
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| Status **Dicoba Lagi** | Situs sumbernya sedang tidak bisa dibaca | Tunggu. Kurs terakhir tetap dipakai |
+| Status **Perlu Diperiksa** dan ada tombol **Terima Kurs Ditahan** | Kurs baru berbeda lebih dari 20% dari kurs terakhir | Bandingkan dengan kurs di bank Anda. Bila benar, klik **Terima Kurs Ditahan** |
+| Tertulis "Tidak tersedia di sumber ini" | Mata uangnya tidak diterbitkan sumber itu | Isi sendiri, atau ganti **Sumber** |
+| Menu **Konfigurasi** tidak ada | Anda bukan manajer akuntansi | Minta administrator memeriksanya |
+
+## Latihan
+
+Bank Indonesia menerbitkan kurs beli Rp 16.000 dan kurs jual Rp 16.160. Berapa kurs yang masuk ke ClickERP?
+
+<details>
+<summary>Cocokkan jawabannya</summary>
+
+(16.000 + 16.160) ÷ 2 = **Rp 16.080**.
+
+</details>
+
+## Bab terkait
+
+<LinkCard title="Mesin harga" description="Bagaimana kurs memengaruhi harga lantai." href="../mesin-harga/" />
+<LinkCard title="Sourcing dan biaya" description="Menghitung biaya barang impor." href="../sourcing/" />

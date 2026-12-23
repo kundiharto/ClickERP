@@ -61,6 +61,7 @@ export const BAGIAN = [
     { id: 'aplikasi/faktur-dan-pembayaran', judul: 'Faktur dan pembayaran', siap: true },
     { id: 'aplikasi/tagihan-vendor', judul: 'Tagihan vendor dan pembayaran batch', siap: true },
     { id: 'aplikasi/bank', judul: 'Mutasi dan rekonsiliasi bank', siap: true },
+    { id: 'aplikasi/kurs', judul: 'Kurs mata uang', siap: true },
     { id: 'aplikasi/tindak-lanjut-piutang', judul: 'Tindak lanjut piutang', siap: true },
     { id: 'aplikasi/pajak', judul: 'Pajak Indonesia', siap: true },
     { id: 'aplikasi/pengeluaran', judul: 'Pengeluaran karyawan', siap: true },

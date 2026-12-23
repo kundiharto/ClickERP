@@ -9,6 +9,8 @@ REPLACEMENTS = {
     'module_account_iso20022': ('Berkas Pembayaran ISO 20022', 'Buat berkas pembayaran untuk diunggah ke bank dari Pembayaran Batch.', 'clickerp_payment_batch.action_batch_payment_outbound'),
     'module_account_budget': ('Anggaran', 'Bandingkan realisasi pendapatan dan biaya dengan anggaran.', 'clickerp_account_budget.action_budget'),
     'module_account_bank_statement_import_qif': ('Impor Mutasi Bank', 'Impor mutasi QIF, OFX, CAMT.053, CSV, dan XLSX.', 'clickerp_bank_import.action_clickerp_bank_import'),
+    'module_currency_rate_live': ('Kurs Otomatis', 'Kurs harian Bank Indonesia atau Bank Sentral Eropa masuk sendiri ke tabel kurs.',
+                                  'clickerp_currency_rate.action_feed_current'),
     'module_mrp_mps': ('Jadwal Induk Produksi', 'Rencanakan produksi dan pembelian dari prakiraan permintaan.', 'clickerp_mrp_mps.action_clickerp_mps'),
     'module_quality_control': ('Kualitas', 'Atur titik kontrol mutu untuk transfer dan perintah kerja.', 'clickerp_quality.action_quality_point'),
     'module_stock_barcode': ('Barcode', 'Proses transfer, hitung stok, dan produksi dengan pemindai atau kamera.', 'clickerp_barcode.action_barcode_app'),

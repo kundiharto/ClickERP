@@ -29,7 +29,7 @@ Rujukan: `docs/product-intelligence/` (Roadmap Fase 3, Data Architecture §4.3�
   | Ambang selisih kurs (%) | 0 (tidak diperiksa) | **Finance wajib menetapkan** (DK-12). Lewat ambang → versi penawaran diminta revalidasi |
   | Batas nilai pemisahan Biaya ↔ Harga | 0 (selalu) | harga jual di bawah nilai ini boleh disetujui orang yang sama dengan penyetuju biaya |
   | Tarif PPN impor / PPh 22 usulan | 11 / 2,5 | hanya usulan awal pada komponen; tetap berlabel asumsi |
-- **Kurs**: tabel kurs Odoo diisi Finance (tanpa tarik otomatis). Odoo memakai kurs bertanggal **sebelum** tanggal acuan; bila tak ada kurs sampai tanggal itu, analisis menampilkan peringatan dan tidak dapat diajukan.
+- **Kurs**: tabel kurs terisi lewat [Kurs Otomatis](modul/keuangan.md#kurs-otomatis) atau diisi Finance. Tabel ini memakai kurs bertanggal **sebelum** tanggal acuan; bila tak ada kurs sampai tanggal itu, analisis menampilkan peringatan dan tidak dapat diajukan.
 - Penyetuju pemasok: anggota grup Purchase **Manajer**; penyetuju biaya: anggota **PI — Finance**; selain pemohon, cukup satu. Matriks persetujuan berjenjang (DK-07) belum diisi.
 - Mode penegakan (`observe/warn/enforce`) tetap milik `pi_core`; modul ini tidak mengubahnya.
 
