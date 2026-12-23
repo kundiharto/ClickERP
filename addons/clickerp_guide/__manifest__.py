@@ -14,6 +14,7 @@
     ],
     'assets': {
         'web.assets_backend': ['clickerp_guide/static/src/**/*'],
+        'web.assets_unit_tests': ['clickerp_guide/static/tests/**/*.test.js'],
     },
     'installable': True,
     'application': False,
