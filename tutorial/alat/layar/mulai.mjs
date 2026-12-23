@@ -44,7 +44,7 @@ await alur(async (hal) => {
   await masuk(hal, 'admin');
   await ciutkanSidebar(hal);
   await hal.goto(`${ALAMAT}/odoo/settings`, { timeout: 60000 });
-  await hal.locator('.app_settings_block').first().waitFor({ timeout: 60000 });
+  await hal.locator('.app_settings_block').first().waitFor({ timeout: 240000 });
   await tenang(hal);
   await potret(hal, 'mulai/07-pengaturan', { tanda: [['.settings_tab', 'dalam'], [hal.getByText('Update Info'), 'kanan'], [hal.getByText('Kelola User'), 'kanan']] });
   await menuAtas(hal, 'User & Perusahaan', 'User');

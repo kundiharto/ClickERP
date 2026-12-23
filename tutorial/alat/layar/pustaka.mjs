@@ -37,7 +37,7 @@ export async function masuk(hal, siapa) {
   await hal.fill('input[name=login]', `${siapa}@sejukkarya.example.com`);
   await hal.fill('input[name=password]', SANDI);
   await hal.click('.oe_login_form button[type=submit]', { timeout: 60000 });
-  await hal.waitForSelector('.o_web_client', { timeout: 60000 });
+  await hal.waitForSelector('.o_web_client', { timeout: 180000 });
   await tenang(hal);
 }
 
