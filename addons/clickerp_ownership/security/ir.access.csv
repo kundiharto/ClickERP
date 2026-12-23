@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_ownership_history_own,ownership.history.own,clickerp.ownership.history,sales_team.group_sale_salesman,r,"['|', '|', ('previous_owner_id', '=', user.id), ('new_owner_id', '=', user.id), ('changed_by_user_id', '=', user.id)]"
+access_ownership_history_manager,ownership.history.manager,clickerp.ownership.history,sales_team.group_sale_manager,r,
+access_ownership_history_company,ownership.history.company,clickerp.ownership.history,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_ownership_correction,ownership.correction,clickerp.ownership.correction,sales_team.group_sale_manager,cru,"[('create_uid', '=', user.id)]"

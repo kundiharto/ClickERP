@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Panduan pengguna (standar: docs/STANDAR_PANDUAN_PENGGUNA.md) -->
+    <record id="guide_ownership_history_empty" model="clickerp.guide.rule">
+        <field name="code">guide_ownership_history_empty</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.ownership.history')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada pergantian penanggung jawab</field>
+        <field name="body">Pergantian PJ, pencatat pertama, dan sumber lead tercatat sendiri di sini.</field>
+        <field name="steps">Buka prospek, kontak, atau penawaran
+Lihat tab “Riwayat PJ” untuk riwayat satu dokumen</field>
+    </record>
+</odoo>

@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_lead_form_ownership" model="ir.ui.view">
+        <field name="name">crm.lead.form.ownership</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='extra']//field[@name='source_id']" position="attributes"><attribute name="readonly">lead_source_locked</attribute></xpath>
+            <xpath expr="//page[@name='extra']//field[@name='source_id']" position="after"><field name="lead_source_locked" invisible="1"/></xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Riwayat PJ" name="ownership">
+                    <group>
+                        <group><field name="first_touch_user_id"/></group>
+                        <group><button name="action_ownership_correct" type="object" string="Koreksi Atribusi" class="btn-secondary" groups="sales_team.group_sale_manager" invisible="not id" colspan="2"/></group>
+                    </group>
+                    <field name="ownership_timeline" nolabel="1" readonly="1"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_partner_form_ownership" model="ir.ui.view">
+        <field name="name">res.partner.form.ownership</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Riwayat PJ" name="ownership" groups="sales_team.group_sale_salesman">
+                    <group>
+                        <group><field name="first_touch_user_id"/><field name="lead_source_locked" invisible="1"/><field name="lead_source_id" readonly="lead_source_locked"/></group>
+                        <group><button name="action_ownership_correct" type="object" string="Koreksi Atribusi" class="btn-secondary" groups="sales_team.group_sale_manager" invisible="not id" colspan="2"/></group>
+                    </group>
+                    <field name="ownership_timeline" nolabel="1" readonly="1"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_sale_form_ownership" model="ir.ui.view">
+        <field name="name">sale.order.form.ownership</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Riwayat PJ" name="ownership">
+                    <group>
+                        <group><field name="first_touch_user_id"/></group>
+                        <group><button name="action_ownership_correct" type="object" string="Koreksi Atribusi" class="btn-secondary" groups="sales_team.group_sale_manager" invisible="not id" colspan="2"/></group>
+                    </group>
+                    <field name="ownership_timeline" nolabel="1" readonly="1"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_ownership_correction_form" model="ir.ui.view">
+        <field name="name">clickerp.ownership.correction.form</field>
+        <field name="model">clickerp.ownership.correction</field>
+        <field name="arch" type="xml">
+            <form string="Koreksi Atribusi">
+                <p>Nilai lama tetap terlihat di riwayat bersama nama Anda dan alasannya.</p>
+                <group>
+                    <field name="res_model" invisible="1"/><field name="res_id" invisible="1"/><field name="has_source" invisible="1"/>
+                    <field name="target" widget="radio" invisible="not has_source"/>
+                    <field name="current_value"/>
+                    <field name="new_user_id" invisible="target != 'first_touch'" required="target == 'first_touch'" options="{'no_create': True}"/>
+                    <field name="new_source_id" invisible="target != 'lead_source'" required="target == 'lead_source'"/>
+                    <field name="reason" placeholder="Misalnya: pelanggan pertama kali dihubungi Rina di pameran"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Simpan Koreksi" class="btn-primary"/>
+                    <button string="Batal" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="view_ownership_history_list" model="ir.ui.view">
+        <field name="name">clickerp.ownership.history.list</field>
+        <field name="model">clickerp.ownership.history</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="changed_at"/><field name="res_name"/><field name="kind" widget="badge"/><field name="summary"/><field name="changed_by_user_id"/><field name="is_system" optional="hide"/>
+                <field name="change_reason"/><button name="action_open_document" type="object" string="Buka Dokumen"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_ownership_history_search" model="ir.ui.view">
+        <field name="name">clickerp.ownership.history.search</field>
+        <field name="model">clickerp.ownership.history</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="res_name"/><field name="new_owner_id"/><field name="previous_owner_id"/><field name="changed_by_user_id"/>
+                <filter name="corrections" string="Koreksi Atribusi" domain="[('kind', 'in', ('first_touch', 'lead_source')), ('change_reason', '!=', False)]"/>
+                <filter name="owner" string="Pergantian PJ" domain="[('kind', '=', 'owner'), ('previous_owner_id', '!=', False)]"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_ownership_history" model="ir.actions.act_window">
+        <field name="name">Riwayat Penanggung Jawab</field>
+        <field name="res_model">clickerp.ownership.history</field>
+        <field name="view_mode">list</field>
+    </record>
+    <menuitem id="menu_ownership_history" name="Riwayat PJ" parent="crm.crm_menu_report" action="action_ownership_history" sequence="60" groups="sales_team.group_sale_salesman"/>
+</odoo>
