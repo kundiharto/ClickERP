@@ -267,3 +267,18 @@ class TestDedupeEngine(TransactionCase):
         lead = self.env['crm.lead'].create({'name': 'x', 'partner_name': 'PT Lead Sama', 'phone': '021-3330001'})
         res = self.svc.find_candidates(lead._dedupe_payload())
         self.assertIn(c.id, self.ids(res))
+
+    def test_lead_linked_customer_is_not_accused(self):
+        """Pelanggan yang sudah dipilih di peluang (dan induknya) bukan duplikat; kontak kembar lain tetap dilaporkan."""
+        chosen = self.company('PT Lead Tertaut', phone='021-3330002')
+        pic = self.env['res.partner'].create({'name': 'Wulan Tertaut', 'parent_id': chosen.id})
+        twin = self.company('PT Lead Tertauts', phone='021-3330002')
+        lead = self.env['crm.lead'].create({'name': 'x', 'partner_name': 'PT Lead Tertaut', 'phone': '021-3330002'})
+        self.assertLessEqual({chosen.id, twin.id}, set(self.ids(self.svc.find_candidates(lead._dedupe_payload()))))
+        for partner in (chosen, pic):
+            lead.write({'partner_id': partner.id, 'partner_name': 'PT Lead Tertaut', 'phone': '021-3330002'})
+            found = self.ids(self.svc.find_candidates(lead._dedupe_payload()))
+            self.assertNotIn(chosen.id, found)
+            self.assertIn(twin.id, found)
+        for junk in ('abc', 0, None, 999999999):            # nilai dari peramban tidak boleh menggagalkan radar
+            self.svc.find_candidates({'name': 'PT Lead Tertaut', 'is_company': True, 'linked_partner_id': junk})

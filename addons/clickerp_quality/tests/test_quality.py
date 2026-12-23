@@ -100,3 +100,36 @@ class TestQuality(TransactionCase):
         alert = self.env['clickerp.quality.alert'].browse(wo.sf_create_alert('Retak di sambungan'))
         self.assertEqual(alert.workorder_id, wo)
         self.assertIn('Retak', alert.description)
+
+    def test_08_required_check_holds_production(self):
+        """Pemeriksaan wajib pada operasi menahan order produksi dan work order, bukan hanya Shop Floor."""
+        mo = self.env['mrp.production'].create({'product_id': self.product.id, 'bom_id': self.bom.id, 'product_qty': 1})
+        mo.action_confirm()
+        self.assertEqual(mo.quality_pending_count, 1)
+        with self.assertRaisesRegex(UserError, 'Ukur lebar'):
+            mo.button_mark_done()
+        with self.assertRaisesRegex(UserError, 'Ukur lebar'):
+            mo.workorder_ids.button_finish()
+        self.assertNotEqual(mo.state, 'done')
+        mo.workorder_ids.quality_check_ids.do_measure(100)
+        self.assertEqual(mo.quality_pending_count, 0)
+        mo.with_context(skip_consumption=True).button_mark_done()
+        self.assertEqual(mo.state, 'done')
+
+    def test_09_point_added_after_confirm_and_failed_check(self):
+        """Titik kontrol yang dibuat setelah order dikonfirmasi ikut menahan; hasil Gagal tidak menahan (sudah jadi peringatan)."""
+        self.point_mo.required = False
+        mo = self.env['mrp.production'].create({'product_id': self.product.id, 'bom_id': self.bom.id, 'product_qty': 1})
+        mo.action_confirm()
+        self.env['clickerp.quality.point'].create({'title': 'Periksa las', 'operation_ids': [(6, 0, self.op.ids)], 'product_ids': [(6, 0, self.product.ids)]})
+        with self.assertRaisesRegex(UserError, 'Periksa las'):
+            mo.button_mark_done()
+        mo._quality_hold_checks().do_fail()
+        mo.with_context(skip_consumption=True).button_mark_done()
+        self.assertEqual(mo.state, 'done')
+
+    def test_10_cancelled_workorder_does_not_hold(self):
+        mo = self.env['mrp.production'].create({'product_id': self.product.id, 'bom_id': self.bom.id, 'product_qty': 1})
+        mo.action_confirm()
+        mo.workorder_ids.action_cancel()
+        self.assertFalse(mo._quality_hold_checks())

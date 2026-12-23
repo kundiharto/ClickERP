@@ -35,7 +35,7 @@ class TestPiEndToEnd(TransactionCase):
     def test_lead_to_order(self):
         today = self.env.cr.now().date()
         product = self.env['product.template'].with_user(self.admin).create({
-            'name': 'Sensor E2E', 'type': 'consu', 'list_price': 500, 'pi_brand': 'Uji', 'pi_part_number': 'SE-100'})
+            'name': 'Sensor E2E', 'type': 'consu', 'list_price': 500000, 'pi_brand': 'Uji', 'pi_part_number': 'SE-100'})
         lead = self.env['crm.lead'].with_user(self.sales).create({'name': 'Butuh sensor', 'partner_id': self.partner.id})
         inquiry = self.env['pi.inquiry'].with_user(self.sales).create({
             'origin': 'customer', 'lead_id': lead.id, 'line_ids': [(0, 0, {'name': 'sensor SE-100', 'qty': 4})]})
@@ -46,7 +46,7 @@ class TestPiEndToEnd(TransactionCase):
 
         offer = self.env['pi.offer'].with_user(self.supply).create({'product_tmpl_id': product.id})
         version = self.env['pi.offer.version'].with_user(self.supply).create({
-            'offer_id': offer.id, 'selling_price': 500, 'purchase_cost': 300, 'warranty_months': 12,
+            'offer_id': offer.id, 'selling_price': 500000, 'purchase_cost': 300000, 'warranty_months': 12,
             'valid_until_date': today + timedelta(days=45)})
         version.action_submit()
         with self.assertRaises(AccessError):
@@ -58,7 +58,8 @@ class TestPiEndToEnd(TransactionCase):
         self.assertEqual(line.match_status, 'ready')
 
         order = self.env['sale.order'].with_user(self.sales).browse(inquiry.action_quick_quote()['res_id'])
-        self.assertEqual(order.order_line.price_unit, 500)
+        # nominal rupiah yang wajar: mesin harga membulatkan ke Rp1.000, jadi 500 akan menjadi 1.000
+        self.assertEqual(order.order_line.price_unit, 500000)
         order.action_quotation_sent()
         self.assertEqual(inquiry.state, 'quoted')
         # Konfirmasi dijalankan sistem: clickerp_quality belum memberi peran penjualan hak baca titik mutu (cacat lama, di luar PI).

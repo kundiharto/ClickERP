@@ -318,3 +318,12 @@ class TestAddressEngine(TransactionCase):
         self.assertIn('needs_review', summary['by_status'])
         self.assertFalse(self.svc.external_parser_enabled())
         self.assertEqual(self.svc.external_parse('x'), {'enabled': False, 'message': 'Pengurai AI belum aktif. Nyalakan di Pengaturan dan isi kunci AI.'})
+
+    def test_44_state_after_city_when_district_shares_its_name(self):
+        """"Kec. Bandung Wetan" memuat kata Bandung; provinsi tetap segmen sesudah "Kota Bandung" (bukan "Kota Bandung" itu sendiri)."""
+        jabar = self._city('Kota Bandung').state_id
+        for raw in ('Kec. Bandung Wetan, Kota Bandung, Jawa Barat 40114', 'Jl. Riau No. 5, Kel. Citarum, Kec. Bandung Wetan, Kota Bandung, Jawa Barat 40114',
+                    'Jl. Bandung No. 5, Kota Bandung, Jawa Barat 40114', 'Jl. Riau 5\nKec. Coblong\nKota Bandung 40114\nJawa Barat'):
+            r = self.svc.parse_raw_address(raw)
+            self.assertEqual(r['text_fields']['state'], 'Jawa Barat', raw)
+            self.assertEqual((r['values']['state_id'], r['values']['city_id']), (jabar.id, self._city('Kota Bandung').id), raw)

@@ -79,9 +79,12 @@
         <field name="name">pi.product.spec.list</field>
         <field name="model">pi.product.spec</field>
         <field name="arch" type="xml">
-            <list editable="bottom" decoration-muted="not filled">
+            <list editable="bottom" open_form_view="1" decoration-muted="not filled">
                 <field name="product_tmpl_id" readonly="id" column_invisible="context.get('default_product_tmpl_id')"/>
                 <field name="attribute_id" readonly="id" options="{'no_create': True}"/>
+                <button name="action_verify" type="object" string="Verifikasi" icon="verified" invisible="verified or not id or not filled" groups="clickerp_pi_core.group_pi_technical"
+                        confirm="Spesifikasi ini dinyatakan sesuai datasheet/pengujian. Mengubah nilainya nanti membatalkan verifikasi. Lanjutkan?"/>
+                <button name="action_unverify" type="object" string="Batalkan Verifikasi" icon="undo" invisible="not verified" groups="clickerp_pi_core.group_pi_technical"/>
                 <field name="value_type" column_invisible="True"/>
                 <field name="filled" column_invisible="True"/>
                 <field name="value_number" invisible="value_type != 'number'"/>

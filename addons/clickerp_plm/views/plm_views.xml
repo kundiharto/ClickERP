@@ -32,10 +32,11 @@
         <field name="arch" type="xml">
             <form>
                 <header>
-                    <button name="action_new_revision" type="object" string="Buat / Buka Revisi BoM" class="btn-primary" invisible="state in ('done', 'cancel')"/>
+                    <button name="action_new_revision" type="object" string="Buat / Buka Revisi BoM" class="btn-primary" invisible="state in ('done', 'cancel')" groups="mrp.group_mrp_manager"/>
                     <button name="action_compute_changes" type="object" string="Bandingkan Perubahan" invisible="not new_bom_id"/>
-                    <button name="action_next_stage" type="object" string="Tahap Berikutnya" invisible="state in ('done', 'cancel') or stage_id.final"/>
-                    <button name="action_apply" type="object" string="Terapkan Perubahan" class="btn-success" invisible="not can_apply"/>
+                    <button name="action_next_stage" type="object" string="Tahap Berikutnya" invisible="state in ('done', 'cancel') or stage_final"/>
+                    <field name="stage_final" invisible="1"/>
+                    <button name="action_apply" type="object" string="Terapkan Perubahan" class="btn-success" invisible="not can_apply" groups="mrp.group_mrp_manager"/>
                     <button name="action_cancel" type="object" string="Batalkan" invisible="state in ('done', 'cancel')"/>
                     <button name="action_reset" type="object" string="Kembalikan ke Draf" invisible="state != 'cancel'"/>
                     <field name="stage_id" widget="statusbar" options="{'clickable': '0'}"/>

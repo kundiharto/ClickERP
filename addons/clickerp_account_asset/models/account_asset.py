@@ -12,7 +12,7 @@ PRORATA = [('none', 'Tanpa Prorata'), ('constant_periods', 'Periode Konstan'), (
 class AccountAsset(models.Model):
     _name = 'account.asset'
     _description = 'Aset / Model Penyusutan'
-    _inherit = ['mail.thread', 'mail.activity.mixin', 'clickerp.smartfill.mixin']
+    _inherit = ['mail.thread', 'mail.activity.mixin', 'analytic.mixin', 'clickerp.smartfill.mixin']
     _order = 'acquisition_date desc, id desc'
 
     # Preset sengaja tidak dipakai: Model Penyusutan sudah berperan sebagai preset aset.

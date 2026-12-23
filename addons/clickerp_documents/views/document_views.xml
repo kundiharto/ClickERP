@@ -28,7 +28,7 @@
                     <filter name="g_owner" string="Pemilik" context="{'group_by': 'owner_id'}"/>
                 </group>
                 <searchpanel>
-                    <field name="folder_id" icon="folder" hierarchize="1" enable_counters="1" limit="0"/>
+                    <field name="folder_id" icon="folder" hierarchize="1" enable_counters="1" limit="10000"/>
                     <field name="tag_ids" icon="sell" select="multi" enable_counters="1"/>
                 </searchpanel>
             </search>

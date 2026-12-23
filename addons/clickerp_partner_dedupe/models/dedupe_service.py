@@ -167,6 +167,8 @@ class PartnerDedupeService(models.AbstractModel):
                 hit(pid, 'name', sim)
         self._hierarchy_hits(payload, norm, company_id, exclude_id, cfg, hits, hit)
 
+        for pid in self._linked_family(payload.get('linked_partner_id')):
+            hits.pop(pid, None)
         if not hits:
             return []
         partners = {p.id: p for p in Partner.browse(list(hits)).exists()}
@@ -259,6 +261,16 @@ class PartnerDedupeService(models.AbstractModel):
                                                       + ([('id', '!=', exclude_id)] if exclude_id else []), limit=500)
         res = [(r.id, difflib.SequenceMatcher(None, text, r.name_normalized or '').ratio()) for r in recs]
         return sorted([x for x in res if x[1] >= cfg['warn']], key=lambda x: -x[1])[:30]
+
+    @api.model
+    def _linked_family(self, partner_id):
+        """Kontak yang sudah dipilih di dokumen beserta induknya: itu pelanggannya sendiri, bukan duplikat."""
+        partner = self.env['res.partner'].sudo().browse(partner_id if isinstance(partner_id, int) and partner_id > 0 else ()).exists()
+        ids = set()
+        while partner and partner.id not in ids:
+            ids.add(partner.id)
+            partner = partner.parent_id
+        return ids
 
     @api.model
     def _hierarchy_hits(self, payload, norm, company_id, exclude_id, cfg, hits, hit):

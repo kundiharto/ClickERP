@@ -31,6 +31,17 @@ class TestParsers(TransactionCase):
         self.assertEqual(rows['Pompa air']['qty']['value'], 2.0)
         self.assertNotIn('Selamat siang pak,', rows)
 
+    def test_size_is_not_quantity(self):
+        """Ukuran barang (20 liter) bukan jumlah bila baris yang sama sudah menyebut jumlah barangnya."""
+        for text, name, qty, uom in (
+                ('2 unit Dehumidifier 20 liter', 'Dehumidifier 20 liter', 2, 'unit'), ('Dehumidifier 2 unit 20 liter', 'Dehumidifier 20 liter', 2, 'unit'),
+                ('Dehumidifier 20 liter 2 unit', 'Dehumidifier 20 liter', 2, 'unit'), ('2x Dehumidifier 20 liter', 'Dehumidifier 20 liter', 2, None),
+                ('1. 3 set kabel 50 m', 'kabel 50 m', 3, 'set'), ('Oli hidrolik 20 liter', 'Oli hidrolik', 20, 'liter'), ('20 liter oli', 'oli', 20, 'liter')):
+            row = parsers.parse_request_lines(text)[0]
+            self.assertEqual((row['name']['value'], row['qty']['value'], (row['uom_text'] or {}).get('value')), (name, qty, uom), text)
+        guess = parsers.parse_request_lines('2 Dehumidifier 20 liter')[0]       # angka di depan tanpa satuan: usulkan, minta dicek
+        self.assertEqual((guess['name']['value'], guess['qty']['value'], guess['qty']['confidence']), ('Dehumidifier 20 liter', 2, 'low'))
+
     def test_intro_sentence_ending_with_colon_is_not_a_need(self):
         rows = self.rows("mau tanya:\n1. Anemometer digital 5 unit\nSpesifikasi 0-30 m/s:\n3. Lux meter")
         self.assertNotIn('mau tanya', rows)

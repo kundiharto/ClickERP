@@ -1,9 +1,15 @@
+import logging
 from datetime import timedelta
 
 from dateutil.relativedelta import relativedelta
 
 from odoo import api, fields, models
 from odoo.exceptions import UserError
+from odoo.sql_db import PG_CONCURRENCY_EXCEPTIONS_TO_RETRY
+
+_logger = logging.getLogger(__name__)
+
+RETRY_MINUTES = 10
 
 STATES = [('draft', 'Penawaran'), ('progress', 'Dalam Proses'), ('paused', 'Dijeda'), ('churn', 'Berhenti (Churn)'),
           ('closed', 'Ditutup'), ('merged', 'Digabung (Upsell)')]
@@ -231,6 +237,7 @@ class SaleOrder(models.Model):
         today = fields.Date.context_today(self)
         due = self.search([('sub_state', '=', 'progress'), ('sub_exception', '=', False), ('sub_next_invoice_date', '<=', today)])
         count = 0
+        retry = self.browse()
         for order in due:
             try:
                 with self.env.cr.savepoint():
@@ -239,9 +246,15 @@ class SaleOrder(models.Model):
                         count += 1
                         if count > 5000:
                             break
+            except PG_CONCURRENCY_EXCEPTIONS_TO_RETRY as exc:
+                # gangguan sesaat, bukan masalah kontrak: savepoint sudah membatalkan fakturnya, ulangi di transaksi baru
+                _logger.info('Penagihan langganan %s ditunda karena bentrok transaksi: %s', order.name, exc)
+                retry |= order
             except Exception as exc:  # noqa: BLE001
                 order.sub_exception = True
                 order.message_post(body=self.env._('Penagihan otomatis gagal; kontrak ditandai pengecualian: %s', exc))
+        if retry:
+            self.env.ref('clickerp_subscriptions.cron_invoice')._trigger(at=fields.Datetime.now() + timedelta(minutes=RETRY_MINUTES))
         return count
 
     @api.model

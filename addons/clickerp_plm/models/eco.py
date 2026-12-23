@@ -97,6 +97,7 @@ class Eco(models.Model):
     type_id = fields.Many2one('clickerp.eco.type', 'Tipe', default=lambda s: s.env['clickerp.eco.type'].search([], limit=1))
     stage_id = fields.Many2one('clickerp.eco.stage', 'Tahap', tracking=True, group_expand='_read_group_stage_ids',
                                default=lambda s: s.env['clickerp.eco.stage'].search([], limit=1), required=True)
+    stage_final = fields.Boolean(related='stage_id.final')      # untuk tampilan: peramban hanya memegang id tahap
     state = fields.Selection([('draft', 'Draf'), ('progress', 'Berjalan'), ('done', 'Diterapkan'), ('cancel', 'Dibatalkan')],
                              default='draft', tracking=True, index=True)
     product_tmpl_id = fields.Many2one('product.template', 'Produk', required=True, tracking=True)
@@ -167,12 +168,23 @@ class Eco(models.Model):
             if vals:
                 self.env['clickerp.eco.approval'].create(vals)
 
+    def _clickerp_guide(self):
+        """Pengusul yang tidak berhak mengubah BoM diberi langkah miliknya sendiri, bukan tombol revisi."""
+        self.ensure_one()
+        if self.state != 'draft' or self.env['mrp.bom'].has_access('create'):
+            return []
+        return [{'code': 'guide_eco_draft_proposer', 'level': 'info', 'title': self.env._('Usulan perubahan tercatat'),
+                 'body': self.env._('BoM asli tidak berubah sampai ECO diterapkan. Revisi BoM dibuat oleh Manajer Manufaktur.'),
+                 'steps': [self.env._('Tulis alasan perubahan di tab “Deskripsi”.'), self.env._('Beri tahu Manajer Manufaktur untuk membuat revisinya.')]}]
+
     # ---------- revisi ----------
     def action_new_revision(self):
         """Buat salinan BoM sebagai revisi (nonaktif sampai ECO diterapkan) lalu buka untuk diedit."""
         self.ensure_one()
         if self.new_bom_id:
             return self.action_open_new_bom()
+        if not self.env['mrp.bom'].has_access('create'):
+            raise UserError(self.env._('Revisi BoM dibuat oleh Manajer Manufaktur. Isi judul dan alasan perubahan, lalu minta Manajer membuka ECO ini.'))
         old = self.bom_id
         new = old.copy({'active': False, 'code': old.code, 'previous_bom_id': old.id, 'version': (old.version or 1) + 1})
         self.write({'new_bom_id': new.id, 'state': 'progress'})
