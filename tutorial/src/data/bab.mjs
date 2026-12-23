@@ -51,8 +51,8 @@ export const BAGIAN = [
   ] },
   { judul: 'Produksi dan mutu', isi: 'Dari komponen menjadi barang jadi.', bab: [
     { id: 'aplikasi/manufaktur', judul: 'Manufaktur', siap: true },
-    { id: 'aplikasi/shop-floor', judul: 'Shop Floor' },
-    { id: 'aplikasi/perencanaan-produksi', judul: 'Jadwal, jadwal induk, dan panel kontrol' },
+    { id: 'aplikasi/shop-floor', judul: 'Shop Floor', siap: true },
+    { id: 'aplikasi/perencanaan-produksi', judul: 'Jadwal, jadwal induk, dan panel kontrol', siap: true },
     { id: 'aplikasi/mutu', judul: 'Mutu' },
     { id: 'aplikasi/perubahan-teknik', judul: 'Perubahan teknik (ECO)' },
     { id: 'aplikasi/maintenance', judul: 'Perawatan mesin' },
