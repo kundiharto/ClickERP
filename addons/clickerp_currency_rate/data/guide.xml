@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Panduan pengguna (standar: docs/STANDAR_PANDUAN_PENGGUNA.md) -->
+    <record id="guide_currency_off" model="clickerp.guide.rule">
+        <field name="code">guide_currency_off</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.currency.feed')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'off')]</field>
+        <field name="level">info</field>
+        <field name="title">Kurs masih diisi sendiri</field>
+        <field name="body">Nyalakan “Ambil Otomatis” supaya kurs resmi masuk setiap hari kerja. Kurs yang sudah Anda isi tidak akan ditimpa.</field>
+        <field name="highlight_fields">enabled</field>
+    </record>
+    <record id="guide_currency_new" model="clickerp.guide.rule">
+        <field name="code">guide_currency_new</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.currency.feed')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'new')]</field>
+        <field name="level">action</field>
+        <field name="title">Kurs belum pernah diambil</field>
+        <field name="body">Kurs masuk sendiri dalam beberapa jam. Bila perlu sekarang, ambil langsung.</field>
+        <field name="steps">Klik “Ambil Sekarang”.
+Periksa hasilnya di “Kurs yang dipakai sekarang”.</field>
+        <field name="highlight_buttons">action_fetch</field>
+    </record>
+    <record id="guide_currency_ok" model="clickerp.guide.rule">
+        <field name="code">guide_currency_ok</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.currency.feed')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'ok')]</field>
+        <field name="level">success</field>
+        <field name="title">Kurs masuk otomatis</field>
+        <field name="body">Kurs suatu tanggal dipakai mulai hari berikutnya. Kurs yang diisi atau diubah sendiri tidak ditimpa. Untuk faktur pajak, tetap pakai kurs pajak dari Kementerian Keuangan.</field>
+    </record>
+    <record id="guide_currency_retry" model="clickerp.guide.rule">
+        <field name="code">guide_currency_retry</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.currency.feed')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'retry')]</field>
+        <field name="level">info</field>
+        <field name="title">Sumber kurs sedang tidak bisa dibaca</field>
+        <field name="body">Kurs terakhir tetap dipakai. ClickERP mencoba lagi dalam beberapa jam, jadi belum ada yang perlu Anda lakukan.</field>
+    </record>
+    <record id="guide_currency_held" model="clickerp.guide.rule">
+        <field name="code">guide_currency_held</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.currency.feed')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'problem'), ('has_held', '=', True)]</field>
+        <field name="level">warning</field>
+        <field name="sequence">5</field>
+        <field name="title">Ada kurs yang berubah terlalu jauh dan ditahan</field>
+        <field name="body">Kurs itu belum dipakai karena berbeda lebih dari 20% dari kurs terakhir.</field>
+        <field name="steps">Bandingkan angkanya di “Keterangan” dengan kurs di bank Anda.
+Kurs barunya benar? Klik “Terima Kurs Ditahan”.
+Kurs terakhir yang keliru? Betulkan di Mata Uang, lalu klik “Ambil Sekarang”.</field>
+        <field name="highlight_buttons">action_accept_held</field>
+    </record>
+    <record id="guide_currency_problem" model="clickerp.guide.rule">
+        <field name="code">guide_currency_problem</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.currency.feed')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'problem'), ('has_held', '=', False)]</field>
+        <field name="level">warning</field>
+        <field name="sequence">6</field>
+        <field name="title">Kurs sudah lama tidak diperbarui</field>
+        <field name="body">Dokumen baru masih memakai kurs terakhir.</field>
+        <field name="steps">Klik “Ambil Sekarang” dan baca “Keterangan”.
+Masih gagal? Ganti “Sumber”, atau isi kurs hari ini sendiri di Mata Uang.</field>
+        <field name="highlight_buttons">action_fetch</field>
+        <field name="highlight_fields">source</field>
+    </record>
+    <record id="guide_currency_screen" model="clickerp.guide.rule">
+        <field name="code">guide_currency_screen</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.currency.feed')]"/>
+        <field name="scope">screen</field>
+        <field name="title">Belum ada pengaturan kurs otomatis</field>
+        <field name="steps">Buka Akuntansi ▸ Konfigurasi ▸ Kurs Otomatis.</field>
+    </record>
+</odoo>

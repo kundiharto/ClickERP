@@ -26,3 +26,4 @@ from . import test_lead_enrichment
 from . import test_purchase_match
 from . import test_small_fixes
 from . import test_work_performance
+from . import test_currency_rate

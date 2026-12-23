@@ -11,7 +11,7 @@
         'clickerp_dashboard', 'clickerp_performance',
         'clickerp_account_reports', 'clickerp_account_asset', 'clickerp_account_budget', 'clickerp_account_closing',
         'clickerp_account_deferred', 'clickerp_l10n_id_tax', 'clickerp_account_followup', 'clickerp_account_loan', 'clickerp_bank_reconcile',
-        'clickerp_payment_batch', 'clickerp_purchase_match', 'clickerp_invoice_ai', 'clickerp_payroll', 'clickerp_appraisals', 'clickerp_planning',
+        'clickerp_payment_batch', 'clickerp_purchase_match', 'clickerp_currency_rate', 'clickerp_invoice_ai', 'clickerp_payroll', 'clickerp_appraisals', 'clickerp_planning',
         'clickerp_mrp_panel', 'clickerp_plm', 'clickerp_mrp_mps', 'clickerp_documents', 'clickerp_sign',
         'clickerp_spreadsheet', 'clickerp_approvals', 'clickerp_knowledge', 'clickerp_helpdesk', 'clickerp_appointment',
         'clickerp_field_service', 'clickerp_marketing_automation', 'clickerp_insights', 'clickerp_studio', 'clickerp_quality',

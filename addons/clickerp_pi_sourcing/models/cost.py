@@ -48,7 +48,7 @@ class CostAnalysis(models.Model):
     state = fields.Selection(STATES, 'Status', default='draft', required=True, readonly=True, copy=False, tracking=True, index=True)
     # --- kurs (DK-12)
     fx_mode = fields.Selection([('odoo', 'Tabel kurs ClickERP'), ('manual', 'Manual (Finance)')], 'Sumber Kurs', default='odoo', required=True,
-                               help='Tabel kurs ClickERP diisi manual oleh Finance (tanpa tarik otomatis). Pilih Manual untuk kurs khusus dan tulis alasannya.')
+                               help='Tabel kurs ClickERP terisi otomatis lewat Kurs Otomatis, atau diisi sendiri oleh Finance. Pilih Manual untuk kurs khusus dan tulis alasannya.')
     fx_date = fields.Date('Tanggal Kurs', default=fields.Date.context_today, required=True)
     fx_rate = fields.Float('Kurs ke Mata Uang Perusahaan', compute='_compute_fx_rate', store=True, readonly=False, digits=(16, 6),
                            help='1 unit mata uang kutipan = sekian unit mata uang perusahaan.')

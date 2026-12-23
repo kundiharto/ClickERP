@@ -11,6 +11,7 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 - **Kinerja Kerja.** Ketepatan waktu, produktivitas, mutu, dan beban kerja dihitung dari dokumen yang memang sudah dikerjakan, tanpa lembar waktu. Waktu menunggu pelanggan, pemasok, atau persetujuan tidak dibebankan ke pelaksananya. [Panduan](docs/modul/sdm.md#kinerja-kerja)
 - **Persetujuan berurutan dan delegasi.** Penyetuju bisa diminta satu per satu, dan yang berhalangan bisa menunjuk rekan. [Panduan](docs/modul/produktivitas.md#persetujuan)
 - **Sambungan Aplikasi AI.** Aplikasi AI yang sudah Anda pakai bisa membaca data ClickERP dengan hak akses Anda sendiri. Setiap perubahan hanya berupa usulan yang menunggu persetujuan Anda, dan sambungannya bisa dicabut kapan saja. [Panduan](docs/mcp.md)
+- **Kurs Otomatis.** Kurs harian Bank Indonesia masuk sendiri dan langsung dipakai faktur, biaya impor, dan Mesin Harga. Kurs yang Anda isi sendiri tidak ditimpa, dan lonjakan yang janggal ditahan dulu. [Panduan](docs/modul/keuangan.md#kurs-otomatis)
 - **Pencocokan Tagihan Vendor.** Tagihan dibandingkan per baris dengan order dan barang yang diterima, supaya barang yang belum datang atau harganya berbeda tidak telanjur dibayar. [Panduan](docs/modul/keuangan.md#pencocokan-tagihan-vendor)
 
 **Lebih baik**
@@ -26,6 +27,7 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 **Perhatikan saat memperbarui**
 
 - Kinerja Kerja hanya mengukur dokumen yang bergerak setelah modulnya terpasang. Tinjau target bawaannya sebelum dipakai menilai orang.
+- Kurs Otomatis langsung menyala untuk perusahaan Rupiah yang kursnya tidak diisi sendiri dalam 90 hari terakhir. Matikan di Penagihan ▸ Konfigurasi ▸ Kurs Otomatis bila tidak diinginkan.
 - Pencocokan tagihan awalnya hanya menandai. Isi penyetujunya dulu sebelum memilih **Menahan pembayaran**.
 - Order produksi tidak bisa diselesaikan bila pemeriksaan mutu wajibnya belum diisi.
 - Sambungan aplikasi AI tidak dimiliki siapa pun sampai izinnya diberikan, termasuk Administrator.
