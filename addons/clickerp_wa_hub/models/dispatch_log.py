@@ -4,6 +4,7 @@ Tafsir "immutable + soft delete": isi, penerima, dan pengirim terkunci sejak dib
 Menghapus berarti menandai baris (siapa, kapan, alasan) dan menyembunyikannya; barisnya tidak pernah hilang dari database."""
 import json
 import logging
+from datetime import timedelta
 
 from markupsafe import Markup
 
@@ -69,6 +70,9 @@ class WaDispatchLog(models.Model):
     error_message = fields.Char('Penyebab Gagal', readonly=True)
     contact_candidates_json = fields.Text(readonly=True)
     last_checked_at = fields.Datetime('Terakhir Dicocokkan', readonly=True)
+    parent_id = fields.Many2one('clickerp.wa.dispatch.log', 'Menyertai Pesan', readonly=True, index='btree_not_null', ondelete='restrict',
+                                help='Pesan tambahan, misalnya brosur. Baru keluar setelah pesan utamanya diterima OmniCRM, dan batal bila pesan utamanya gagal.')
+    child_ids = fields.One2many('clickerp.wa.dispatch.log', 'parent_id', 'Pesan Tambahan', readonly=True)
     link_ids = fields.One2many('clickerp.wa.trackable.link', 'dispatch_id', 'Tautan', readonly=True)
     company_id = fields.Many2one('res.company', 'Perusahaan', required=True, readonly=True, default=lambda s: s.env.company)
     deleted_at = fields.Datetime('Dihapus Pada', readonly=True)
@@ -118,14 +122,14 @@ class WaDispatchLog(models.Model):
         """Catat pesan dan antrekan dalam transaksi yang sama. Tidak ada panggilan jaringan di sini.
 
         `plan`: record, inbox, template, category, user, on_behalf_of, phone, partner, body, mode ('text'|'official'), params, with_link, pdf,
-        edited, fallback_warning, dry_run, key, company. Pilihan: `at` (waktu kirim yang sudah ditentukan) dan `extra` (bidang log milik modul lain)."""
+        edited, fallback_warning, dry_run, key, company. Pilihan: `at` (waktu kirim yang sudah ditentukan), `parent` (pesan utama yang disertai), `mimetype` berkas selain PDF, dan `extra` (bidang log milik modul lain)."""
         existing = self.sudo().with_context(active_test=False).search([('idempotency_key', '=', plan['key'])], limit=1)
         if existing:
             return existing
         record, inbox, template, now = plan['record'], plan['inbox'], plan['template'], fields.Datetime.now()
         snapshot, attachment = [], self.env['ir.attachment']
         if plan['pdf']:
-            name, content = plan['pdf']
+            name, content = plan['pdf'][0][-120:], plan['pdf'][1]
             snapshot.append({'name': name, 'size': len(content), 'sha256': guard.sha256_hex(content)})
         scheduled = plan.get('at') or now
         if template.respect_business_hours and not plan.get('at') and not plan['dry_run']:
@@ -137,7 +141,7 @@ class WaDispatchLog(models.Model):
             'sent_via_inbox_id': inbox.id, 'partner_id': plan['partner'].id, 'recipient_phone_e164': plan['phone'], 'rendered_body_snapshot': masked,
             'attachments_snapshot_json': json.dumps(snapshot) if snapshot else False, 'is_manual_override_body': plan['edited'],
             'fallback_warning': plan['fallback_warning'], 'state': 'dry_run' if plan['dry_run'] else 'queued',
-            'scheduled_at': scheduled if scheduled > now else False, 'company_id': plan['company'].id, **plan.get('extra', {})})
+            'scheduled_at': scheduled if scheduled > now else False, 'company_id': plan['company'].id, 'parent_id': plan['parent'].id if plan.get('parent') else False, **plan.get('extra', {})})
         if plan['dry_run']:
             return log
         payload = {'mode': plan['mode'], 'text': plan['body'], 'allow_during_handover': bool(plan.get('allow_during_handover'))}
@@ -146,8 +150,8 @@ class WaDispatchLog(models.Model):
             payload['text'] = payload['text'].replace(text.LINK_TOKEN, url)
             plan['params'] = [url if p == text.LINK_TOKEN else p for p in plan['params']]
         if plan['pdf']:
-            attachment = self.env['ir.attachment'].sudo().create({'name': name, 'raw': content, 'mimetype': 'application/pdf', 'res_model': self._name, 'res_id': log.id})
-            _link, url = self.env['clickerp.wa.trackable.link']._issue(log, 'file', attachment, days=2)
+            attachment = self.env['ir.attachment'].sudo().create({'name': name, 'raw': content, 'mimetype': plan.get('mimetype') or 'application/pdf', 'res_model': self._name, 'res_id': log.id})
+            _link, url = self.env['clickerp.wa.trackable.link']._issue(log, 'file', attachment, days=3 + max((scheduled - now).days, 0))
             payload['media'] = {'url': url, 'kind': 'document', 'filename': name}
         if plan['mode'] == 'official':
             payload['template'] = {'name': template.official_name, 'language': template.official_language or 'id', 'params': plan['params']}
@@ -178,7 +182,7 @@ class WaDispatchLog(models.Model):
             return False
         first = not log.sent_at and RANK[status] >= RANK['sent']
         log._follow({'state': status, STAMPS[status]: moment, 'error_code': False, 'error_message': False, **({'sent_at': moment} if first else {})})
-        if first:
+        if first and not log.parent_id:  # pesan tambahan cukup tampil di riwayat WhatsApp
             behalf = self.env._(' atas nama %s', log.on_behalf_of_user_id.name) if log.on_behalf_of_user_id else ''
             log._chatter(self.env._('WhatsApp terkirim ke %(phone)s dari %(inbox)s oleh %(user)s%(behalf)s.', phone=log.recipient_phone_e164,
                                     inbox=log.sent_via_inbox_id.name, user=log.sent_by_user_id.name, behalf=behalf))
@@ -246,11 +250,15 @@ class WaDispatchLog(models.Model):
 
     def _hold_until(self):
         """Waktu untuk mencoba lagi bila pesan belum boleh keluar sekarang, atau False."""
-        return False
+        parent = self.sudo().parent_id
+        waiting = {'queued': 1, 'needs_contact': 15}.get(parent.state)
+        return fields.Datetime.now() + timedelta(minutes=waiting) if waiting else False
 
     def _recheck(self):
         """Periksa ulang izin pengirim asli dan aturan STOP tepat sebelum pesan keluar. → '' atau (kode, pesan)."""
         log = self.sudo()
+        if log.parent_id.state in ('failed', 'cancelled'):
+            return 'parent_failed', self.env._('Pesan utamanya tidak terkirim.')
         record = self.env[log.res_model].browse(log.res_id)
         result = self.env['clickerp.wa.access']._evaluate(log.sent_by_user_id, record, log.sent_via_inbox_id, log.message_category, **log._access_options())
         if not result['allowed']:
@@ -262,6 +270,9 @@ class WaDispatchLog(models.Model):
     def _cancel(self, code, message):
         self._follow({'state': 'cancelled', 'error_code': code, 'error_message': message[:250]})
         self.env['clickerp.wa.outbox.event'].sudo().search([('dispatch_id', 'in', self.ids), ('state', '!=', 'done')])._close('cancelled')
+        children = self.sudo().child_ids.filtered(lambda c: c.state in ('queued', 'needs_contact'))
+        if children:
+            children._cancel('parent_failed', self.env._('Pesan utamanya tidak terkirim.'))
 
     def action_cancel(self):
         self._check_operator()

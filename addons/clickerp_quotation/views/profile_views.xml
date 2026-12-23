@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_profile_form" model="ir.ui.view">
+        <field name="name">clickerp.sales.profile.form</field>
+        <field name="model">clickerp.sales.profile</field>
+        <field name="arch" type="xml">
+            <form string="Profil Sales">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="user_id"/>
+                        <h1><field name="user_id" widget="many2one_avatar_user" readonly="id" options="{'no_create': True}"/></h1>
+                        <p class="text-muted">Tercetak di setiap penawaran dengan salesperson ini. Bagian yang kosong memakai data akun atau perusahaan.</p>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="display_as"/>
+                            <field name="email" widget="email"/>
+                        </group>
+                        <group>
+                            <field name="phone" widget="phone"/>
+                            <field name="website" placeholder="https://"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Templat Email" name="email">
+                            <p class="text-muted">Terisi otomatis saat Anda klik “Kirim” di penawaran. Urutan teratas dipakai lebih dulu. Kosong berarti memakai templat umum.</p>
+                            <field name="email_template_ids" context="{'default_channel': 'email'}">
+                                <list><field name="sequence" widget="handle"/><field name="name"/><field name="subject"/></list>
+                            </field>
+                        </page>
+                        <page string="Templat WhatsApp" name="whatsapp">
+                            <p class="text-muted">Terisi otomatis saat Anda klik “Kirim WA” di penawaran. Urutan teratas dipakai lebih dulu. Kosong berarti memakai templat umum.</p>
+                            <field name="wa_template_ids" context="{'default_channel': 'whatsapp'}">
+                                <list><field name="sequence" widget="handle"/><field name="name"/><field name="body"/></list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_profile_list" model="ir.ui.view">
+        <field name="name">clickerp.sales.profile.list</field>
+        <field name="model">clickerp.sales.profile</field>
+        <field name="arch" type="xml">
+            <list string="Profil Sales">
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="display_as"/>
+                <field name="email"/>
+                <field name="phone"/>
+                <field name="website"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_profile" model="ir.actions.act_window">
+        <field name="name">Profil Sales</field>
+        <field name="res_model">clickerp.sales.profile</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_profile_mine" model="ir.actions.server">
+        <field name="name">Profil Sales Saya</field>
+        <field name="model_id" ref="model_clickerp_sales_profile"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_mine()</field>
+    </record>
+</odoo>

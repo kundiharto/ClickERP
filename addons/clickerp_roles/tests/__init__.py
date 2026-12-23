@@ -20,3 +20,4 @@ from . import test_pi_content_e2e
 from . import test_pi_analytics_e2e
 from . import test_pi_pricing_e2e
 from . import test_default_views
+from . import test_settings_upsell

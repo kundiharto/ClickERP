@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="guide_sales_profile_empty" model="clickerp.guide.rule">
+        <field name="code">guide_sales_profile_empty</field>
+        <field name="model_id" ref="model_clickerp_sales_profile"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada profil sales</field>
+        <field name="body">Profil berisi nama, email, telepon, dan website yang tercetak di penawaran. Tanpa profil, penawaran memakai data akun.</field>
+        <field name="steps">Klik “Baru”, pilih salesperson, lalu isi datanya.</field>
+    </record>
+    <record id="guide_sales_profile_templates" model="clickerp.guide.rule">
+        <field name="code">guide_sales_profile_templates</field>
+        <field name="model_id" ref="model_clickerp_sales_profile"/>
+        <field name="scope">record</field>
+        <field name="domain">[('email_template_ids', '=', False), ('wa_template_ids', '=', False)]</field>
+        <field name="level">info</field>
+        <field name="title">Buat pesan dengan gaya Anda sendiri</field>
+        <field name="body">Tanpa templat pribadi, penawaran dikirim dengan teks umum perusahaan.</field>
+        <field name="steps">Buka tab “Templat Email” atau “Templat WhatsApp”.
+Klik “Tambahkan baris”. Teks awalnya sudah tersedia.
+Sesuaikan, lihat “Contoh Hasil”, lalu simpan.</field>
+    </record>
+    <record id="guide_brochure_asset" model="clickerp.guide.rule">
+        <field name="code">guide_brochure_asset</field>
+        <field name="model_id" ref="clickerp_documents.model_clickerp_documents_document"/>
+        <field name="scope">record</field>
+        <field name="domain">[('pi_asset_type_id.code', '=', 'brochure'), ('pi_creative_state', '=', 'draft')]</field>
+        <field name="level">info</field>
+        <field name="title">Brosur ini akan ikut terkirim bersama penawaran</field>
+        <field name="body">Setelah disetujui, brosur otomatis dilampirkan pada penawaran yang memuat produknya, lewat email dan WhatsApp.</field>
+        <field name="steps">Unggah berkas PDF atau gambar, paling besar 25 MB.
+Isi “Produk Ditampilkan”.
+Ajukan untuk disetujui Manajer Kreatif.</field>
+    </record>
+    <record id="guide_quotation_layout_logo" model="clickerp.guide.rule">
+        <field name="code">guide_quotation_layout_logo</field>
+        <field name="model_id" ref="model_clickerp_quotation_layout"/>
+        <field name="scope">record</field>
+        <field name="domain">[('logo', '=', False)]</field>
+        <field name="level">action</field>
+        <field name="title">Unggah logo untuk kepala surat</field>
+        <field name="body">Logo dan isi halaman ini dipakai semua penawaran, siapa pun salesperson-nya.</field>
+        <field name="steps">Unggah Logo Atas dan Logo Bawah (PNG lebar).
+Isi Remarks, rekening, dan General Conditions.
+Klik “Lihat Contoh PDF” untuk memeriksa hasilnya.</field>
+        <field name="highlight_buttons">action_preview</field>
+    </record>
+</odoo>

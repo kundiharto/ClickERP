@@ -22,7 +22,7 @@ class MarketingActivity(models.Model):
                                    help='Untuk WhatsApp: Dibuka berarti dibaca, Diklik berarti tautannya dibuka, dan Bounce berarti gagal terkirim.')
     source_activity_id = fields.Many2one(domain="[('campaign_id', '=', campaign_id), ('activity_type', 'in', ('send_email', 'send_sms', 'send_whatsapp'))]")
     wa_template_id = fields.Many2one('clickerp.wa.template', 'Template WhatsApp', ondelete='restrict',
-                                     domain="[('binding_id.res_model', 'in', (model_name, 'generic'))]", help='Menentukan isi, jenis pesan, tautan, dan lampiran.')
+                                     domain="[('binding_id.res_model', 'in', (model_name, 'generic')), ('owner_user_id', '=', False)]", help='Menentukan isi, jenis pesan, tautan, dan lampiran.')
     wa_inbox_id = fields.Many2one('clickerp.wa.inbox', 'Dari Nomor', domain=[('is_active', '=', True)], ondelete='restrict',
                                   help='Kosongkan agar nomor dipilih otomatis dari nomor yang boleh dipakai penanggung jawab kampanye.')
     wa_valid_days = fields.Integer('Batal Setelah (hari)', default=3,

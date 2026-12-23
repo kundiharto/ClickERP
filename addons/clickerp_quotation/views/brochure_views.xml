@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_mail_composer_form_brochure" model="ir.ui.view">
+        <field name="name">mail.compose.message.form.clickerp.brochure</field>
+        <field name="model">mail.compose.message</field>
+        <field name="inherit_id" ref="clickerp_quotation.view_mail_composer_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="/form/group[1]" position="before">
+                <div class="alert alert-warning py-2 mb-2" role="status" invisible="not brochure_note"><field name="brochure_note" readonly="1" nolabel="1"/></div>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_wa_composer_form_brochure" model="ir.ui.view">
+        <field name="name">clickerp.wa.composer.form.brochure</field>
+        <field name="model">clickerp.wa.composer</field>
+        <field name="inherit_id" ref="clickerp_wa_hub.view_wa_composer_form"/>
+        <field name="arch" type="xml">
+            <field name="body" position="after">
+                <div class="mt-3" invisible="not brochure_ids">
+                    <b>Brosur</b> <span class="text-muted small">Tiap brosur dikirim sebagai pesan sendiri, sesudah pesan ini.</span>
+                    <field name="brochure_ids" nolabel="1">
+                        <list create="0" delete="0" editable="bottom" no_open="1">
+                            <field name="selected" widget="boolean_toggle" options="{'autosave': False}"/><field name="name"/><field name="products"/><field name="size"/>
+                        </list>
+                    </field>
+                </div>
+                <div class="alert alert-warning py-2 mt-2 mb-0" role="status" invisible="not brochure_note"><field name="brochure_note" readonly="1" nolabel="1"/></div>
+            </field>
+        </field>
+    </record>
+</odoo>

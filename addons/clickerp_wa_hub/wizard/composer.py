@@ -67,10 +67,14 @@ class WaComposer(models.TransientModel):
     def _data(self):
         return self.env['clickerp.wa.adapter']._read(self._record())
 
+    def _template_owner(self):
+        """Sales yang template pribadinya boleh dipakai pengguna ini untuk dokumen ini. Bawaannya tidak ada; modul lain melengkapi."""
+        return self.env['res.users']
+
     def _ranked(self, data, inbox=None, phone=None):
         binding = self.env['clickerp.wa.model.binding']._for_model(self.res_model)
         preference = self.env['clickerp.wa.contact.preference']._get(phone if phone is not None else data['phone'])
-        return self.env['clickerp.wa.template']._rank(binding, data['facts'], inbox or None, preference) if binding else []
+        return self.env['clickerp.wa.template']._rank(binding, data['facts'], inbox or None, preference, self._template_owner()) if binding else []
 
     def _autofill(self):
         """Pilih nomor lalu template teratas. Template yang menentukan jenis pesan, jadi nomor dipilih ulang bila jenisnya berbeda."""
@@ -189,6 +193,8 @@ class WaComposer(models.TransientModel):
             errors.append(env._('Pilih template pesan.'))
         elif tpl.binding_id.res_model not in (binding.res_model, 'generic'):
             errors.append(env._('Template ini bukan untuk jenis dokumen ini.'))
+        elif tpl.owner_user_id and tpl.owner_user_id != self._template_owner():
+            errors.append(env._('Template pribadi ini milik sales lain. Pilih template lain.'))
         elif inbox and not mode:
             errors.append(env._('Template ini tidak bisa dipakai di jalur “%s” saat ini. Di luar 24 jam sejak pesan terakhir pelanggan, jalur resmi mewajibkan template resmi.',
                                 inbox.name))
@@ -272,6 +278,7 @@ class WaComposer(models.TransientModel):
         if not state['can_send']:
             raise UserError(state['lint'])
         log = self._deliver(state)
+        self._deliver_companions(state, log)
         if log.state == 'dry_run':
             message = self.env._('Uji coba dicatat di riwayat. Pesan TIDAK dikirim ke pelanggan.')
         elif log.scheduled_at:
@@ -282,6 +289,18 @@ class WaComposer(models.TransientModel):
         return {'type': 'ir.actions.client', 'tag': 'display_notification',
                 'params': {'type': 'warning' if log.state == 'dry_run' else 'success', 'message': message, 'next': {'type': 'ir.actions.client', 'tag': 'soft_reload'}}}
 
+    def _companions(self, state):
+        """Pesan tambahan sesudah pesan utama: daftar {'name', 'body', 'content', 'mimetype'}. Bawaannya tidak ada; modul lain melengkapi."""
+        return []
+
+    def _deliver_companions(self, state, parent):
+        """Tiap berkas menjadi pesan sendiri. Jalur resmi hanya menerima template, jadi pesan tambahan tidak dikirim di sana."""
+        if state['channel_mode'] == 'official' or parent.parent_id:
+            return
+        for number, item in enumerate(self._companions(state), start=1):
+            self._deliver(state, {'key': f'{self.request_key}-l{number}', 'parent': parent, 'body': item['body'], 'params': [], 'with_link': False,
+                                  'pdf': (item['name'], item['content']), 'mimetype': item['mimetype'], 'edited': False, 'without_report': True})
+
     def _deliver(self, state, extra=None):
         """Satu-satunya jalan dari pesan siap kirim ke log dan antrean, untuk kirim manual maupun kampanye."""
         record, tpl, data = self._record(), self.template_id.sudo(), state['_data']
@@ -291,5 +310,5 @@ class WaComposer(models.TransientModel):
             'key': self.request_key, 'record': record, 'inbox': self.inbox_id.sudo(), 'template': tpl, 'category': state['message_category'], 'user': self.env.user,
             'on_behalf_of': state['_result']['on_behalf_of'], 'phone': state['_phone'], 'partner': data['partner'], 'body': self.body, 'mode': state['channel_mode'],
             'params': params, 'with_link': self.include_link and (text.LINK_TOKEN in (self.body or '') or text.LINK_TOKEN in params),
-            'pdf': self._build_pdf(data) if self.include_pdf else None, 'edited': state['is_edited'], 'fallback_warning': state['_fallback'],
+            'pdf': self._build_pdf(data) if self.include_pdf and not (extra or {}).get('without_report') else None, 'edited': state['is_edited'], 'fallback_warning': state['_fallback'],
             'allow_during_handover': self.allow_during_handover, 'dry_run': state['is_dry_run'], 'company': data['company'], **(extra or {})})

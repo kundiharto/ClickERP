@@ -6,6 +6,7 @@ Mengelola hubungan pelanggan setelah kontak pertama: langganan, kampanye, tiket,
 
 | Modul | Kegunaan |
 |---|---|
+| [Penawaran](#penawaran) | Surat penawaran bermerek perusahaan dengan identitas salesperson. |
 | [Langganan](#langganan) | Penjualan berulang dengan penagihan otomatis. |
 | [Otomasi pemasaran](#otomasi-pemasaran) | Kampanye bercabang yang berjalan sendiri menurut perilaku pelanggan. |
 | [WhatsApp](#whatsapp) | Kirim penawaran dan faktur dari dokumennya, dengan status kembali ke sana. |
@@ -13,6 +14,56 @@ Mengelola hubungan pelanggan setelah kontak pertama: langganan, kampanye, tiket,
 | [Helpdesk](#helpdesk) | Tiket dukungan dengan target layanan (SLA). |
 | [Layanan lapangan](#layanan-lapangan) | Pekerjaan di lokasi pelanggan, dari jadwal sampai tagihan. |
 | [Janji temu](#janji-temu) | Halaman publik untuk memesan waktu bertemu. |
+
+## Penawaran
+
+`clickerp_quotation` — Surat penawaran bermerek perusahaan dengan identitas salesperson.
+
+**Letak:** Penjualan ▸ Konfigurasi ▸ Format Penawaran · Penjualan ▸ Konfigurasi ▸ Profil Sales · Penjualan ▸ Pesanan ▸ Profil Sales Saya
+
+**Cara memakai**
+
+1. Manajer Penjualan membuka **Format Penawaran**: unggah logo atas dan bawah, lalu isi slogan, Remarks, rekening, dan General Conditions. Isi ini sama untuk semua orang.
+2. Setiap sales mengisi **Profil Sales Saya**: nama, email, telepon, dan website yang tercetak di penawarannya.
+3. Buat penawaran seperti biasa. **Stock Status** dan **WTY** terisi sendiri dan dapat diubah per baris.
+
+**Siapa salesperson-nya**
+
+| Pengguna | Yang terjadi |
+|---|---|
+| Sales biasa | Selalu dirinya sendiri dan tidak dapat diganti. |
+| Punya hak **Pilih Salesperson** | Boleh memilih sales lain; identitas di surat ikut berganti. Pembuat aslinya tetap tercatat. |
+
+Manajer Penjualan otomatis punya hak itu. Untuk pengguna lain, aktifkan di **Pengaturan ▸ ClickERP ▸ Pengguna & Peran**.
+
+**Templat email dan WhatsApp per sales**
+
+Di Profil Sales ada tab **Templat Email** dan **Templat WhatsApp**. Teks awal sudah tersedia dan contoh hasilnya langsung terlihat.
+
+- Saat **Kirim** atau **Kirim WA** diklik, templat teratas milik salesperson penawaran itu terisi sendiri. Yang lain dapat dipilih di layar kirim.
+- Sales biasa hanya mendapat templatnya sendiri dan templat umum. Pemegang hak **Pilih Salesperson** mendapat templat sales yang dipilih.
+- Tanpa templat pribadi, untuk Pro Forma, dan setelah pesanan dikonfirmasi, yang dipakai adalah templat umum.
+- Penerima, lampiran PDF, izin nomor, dan aturan STOP tetap sama.
+
+**Brosur ikut terkirim**
+
+Brosur produk di penawaran otomatis ikut saat **Kirim** dan **Kirim WA**.
+
+- **Email:** brosur menjadi lampiran sesudah PDF penawaran. Hapus lampirannya bila tidak perlu.
+- **WhatsApp:** tiap brosur menjadi pesan sendiri sesudah pesan penawaran. Matikan **Kirim** pada brosur yang tidak perlu. Brosur batal terkirim bila pesan penawarannya gagal.
+- Yang ikut hanya brosur berstatus **Disetujui** dan masih berlaku di **Product Intelligence ▸ Kreatif**, satu brosur terbaru untuk tiap produk. Satu brosur untuk beberapa produk cukup terkirim sekali.
+- Produk tanpa brosur disebutkan di layar kirim beserta alasannya. Penawaran tetap dapat dikirim. Jasa tidak diperiksa.
+
+**Nomor penawaran:** isi **Format Nomor**, misalnya `Q.{nomor}/QUO/{bulan}/{tahun}`. Kosong berarti nomor tetap seperti sebelumnya.
+
+**Batasan saat ini**
+
+- Judul dan label surat berbahasa Inggris.
+- Kolom Disc.% hanya muncul bila ada baris yang berdiskon.
+- Penawaran lama tidak mendapat Format Nomor baru.
+- Nomor WhatsApp jalur resmi di luar 24 jam tetap memakai template resmi, bukan templat pribadi.
+- Brosur harus PDF, PNG, JPG, atau WebP, paling besar 25 MB. Lewat WhatsApp, brosur perlu alamat publik ClickERP dan tidak dapat dikirim di jalur resmi di luar 24 jam.
+- Email dikirim dari alamat akun salesperson, bukan dari email di Profil Sales.
 
 ## Langganan
 

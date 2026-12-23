@@ -10,7 +10,7 @@ access_wa_permission_sales_manager,wa.permission.sales.manager,clickerp.wa.inbox
 access_wa_permission_company,wa.permission.company,clickerp.wa.inbox.permission,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
 access_wa_binding_user,wa.binding.user,clickerp.wa.model.binding,base.group_user,r,
 access_wa_binding_manager,wa.binding.manager,clickerp.wa.model.binding,group_wa_manager,cru,
-access_wa_template_user,wa.template.user,clickerp.wa.template,base.group_user,r,
+access_wa_template_user,wa.template.user,clickerp.wa.template,base.group_user,r,"['|', ('owner_user_id', '=', False), ('owner_user_id', '=', user.id)]"
 access_wa_template_manager,wa.template.manager,clickerp.wa.template,group_wa_manager,crud,
 access_wa_log_own,wa.log.own,clickerp.wa.dispatch.log,base.group_user,r,"['|', ('sent_by_user_id', '=', user.id), ('on_behalf_of_user_id', '=', user.id)]"
 access_wa_log_manager,wa.log.manager,clickerp.wa.dispatch.log,group_wa_manager,r,
