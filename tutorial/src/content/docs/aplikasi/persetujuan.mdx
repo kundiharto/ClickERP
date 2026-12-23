@@ -1,0 +1,114 @@
+---
+title: Persetujuan
+description: Meminta izin sebelum membeli, meminjam, atau bepergian, dengan keputusan yang tercatat.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import { LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa mengajukan permintaan, menyetujuinya, dan mengatur siapa yang memutuskan."
+  peran="Semua karyawan. Pengaturannya oleh administrator"
+  letak="Persetujuan"
+  waktu="10 menit"
+>
+- Kategori yang umum dipakai sudah tersedia di ClickERP.
+- Anda masuk bergantian sebagai Ratna dan Fajar.
+</InfoBab>
+
+Pompa vakum tim pemasangan sudah lemah. Fajar ingin membeli yang baru seharga Rp 3.500.000. Pembelian seperti ini perlu izin Ratna lebih dulu, dan keputusannya harus tercatat.
+
+## Menetapkan siapa yang menyetujui
+
+Dilakukan sekali oleh administrator untuk setiap kategori.
+
+<Steps>
+1. Masuk sebagai Ratna. Buka **Persetujuan ▸ Konfigurasi ▸ Kategori Persetujuan**, lalu buka **Pengadaan**.
+2. Di tab **Approver**, klik **Tambahkan baris** dan pilih **Ratna Wijaya** (1). Centang kolom wajibnya, lalu simpan.
+
+   <Layar nama="persetujuan/01-penyetuju" alt="Kategori Pengadaan dengan Ratna Wijaya sebagai penyetuju wajib" />
+</Steps>
+
+Angka minimum (2) berguna bila penyetujunya lebih dari satu. Contoh: tiga orang terdaftar, tetapi dua persetujuan sudah cukup.
+
+Di tab **Opsi**, tentukan isian mana yang wajib untuk kategori itu, misalnya jumlah uang, tanggal, atau lampiran.
+
+## Mengajukan permintaan
+
+<Steps>
+1. Masuk sebagai Fajar, lalu buka **Persetujuan**.
+2. Di kartu **Pengadaan**, klik **Permintaan Baru** (1).
+
+   <Layar nama="persetujuan/02-kategori" alt="Kartu kategori persetujuan dengan tombol Permintaan Baru pada Pengadaan" />
+
+3. Isi judulnya (1): `Pompa vakum untuk tim pemasangan`.
+4. Isi jumlah `1` dan nilai `3500000` (2).
+5. Di tab **Deskripsi**, tulis alasannya. Alasan yang jelas mempercepat keputusan.
+6. Simpan, lalu klik **Kirim** (3).
+
+   <Layar nama="persetujuan/03-permintaan" alt="Permintaan pengadaan pompa vakum senilai Rp 3.500.000 dengan tombol Kirim yang ditandai" />
+</Steps>
+
+Setelah dikirim, isinya tidak bisa diubah. Perkembangannya terlihat di **Persetujuan Saya ▸ Permintaan Saya**.
+
+## Memberi keputusan
+
+<Steps>
+1. Masuk sebagai Ratna. Buka **Persetujuan ▸ Manajer ▸ Persetujuan untuk Ditinjau**.
+2. Buka permintaan Fajar dan baca alasannya.
+3. Klik **Setujui** (1). Bila tidak setuju, klik **Tolak** (2).
+
+   <Layar nama="persetujuan/04-putuskan" alt="Permintaan pompa vakum yang menunggu keputusan dengan tombol Setujui dan Tolak" />
+</Steps>
+
+<Layar nama="persetujuan/05-disetujui" alt="Permintaan pompa vakum yang sudah disetujui Ratna" />
+
+<Hasil>
+- Permintaan **Pompa vakum untuk tim pemasangan** berstatus **Disetujui**.
+- Tab **Approver** mencatat siapa yang memutuskan.
+</Hasil>
+
+Berubah pikiran sebelum semuanya selesai? Klik **Tarik Keputusan**.
+
+## Kategori yang tersedia
+
+| Kategori | Contoh pemakaian |
+|---|---|
+| **Persetujuan Umum** | Yang tidak masuk kategori lain. Lampiran wajib |
+| **Perjalanan Dinas**, **Sewa Mobil** | Diputuskan manajer orang yang meminta |
+| **Pinjam Barang** | Meminjam alat milik perusahaan |
+| **Persetujuan Kontrak** | Kontrak dengan pihak luar |
+| **Pengajuan Pembayaran** | Izin sebelum perusahaan membayar sesuatu |
+| **Hadiah Rujukan Pekerjaan** | Karyawan yang membawa kandidat |
+| **Pengadaan** | Izin membeli barang |
+| **Buat RFQ** | Setelah disetujui, permintaan harga ke pemasok dibuat sendiri |
+
+Anda juga akan melihat kategori berawalan **PI**, **Diskon Penawaran**, dan **Persetujuan Transaksi**. Permintaannya dibuat otomatis dari aplikasi lain, jadi tidak perlu diajukan dari sini.
+
+## Menahan transaksi sampai disetujui
+
+**Konfigurasi ▸ Gerbang Persetujuan** menahan tombol di aplikasi lain. Contohnya, pesanan pembelian di atas nilai tertentu tidak bisa dikonfirmasi sebelum disetujui. Gerbang mati sampai administrator membuatnya. Rancang dulu bersama pemilik proses, karena gerbang yang terlalu ketat memperlambat pekerjaan.
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| Permintaan tidak bisa dikirim | Ada isian wajib yang kosong, atau kategorinya belum punya penyetuju | Baca pesannya. Bila soal penyetuju, minta administrator mengisinya |
+| Tombol **Setujui** tidak ada | Anda bukan penyetuju, atau sudah memutuskan | Lihat tab **Approver** |
+| Salah isi setelah dikirim | Isian terkunci | Klik **Batalkan**, lalu **Kembali ke Draft** |
+
+## Latihan
+
+Fajar ingin meminjam tangga milik perusahaan selama dua hari. Kategori mana yang dipakai?
+
+<details>
+<summary>Cocokkan jawabannya</summary>
+
+**Pinjam Barang**. Barang dan periodenya wajib diisi.
+
+</details>
+
+## Bab terkait
+
+<LinkCard title="Pengeluaran karyawan" description="Mengganti uang karyawan yang sudah terpakai." href="../pengeluaran/" />

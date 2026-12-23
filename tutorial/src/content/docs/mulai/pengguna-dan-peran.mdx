@@ -1,0 +1,88 @@
+---
+title: Pengguna, peran, dan keamanan masuk
+description: Menambahkan rekan kerja, memberi peran yang tepat, dan mencabut aksesnya.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa menambah pengguna dan menentukan apa yang boleh mereka buka."
+  peran="Administrator"
+  letak="Pengaturan ▸ User & Perusahaan ▸ User"
+  waktu="10 menit"
+>
+- Anda masuk dengan akun administrator. Di data contoh: `admin@sejukkarya.example.com`.
+- Menu **Pengaturan** ada di bagian bawah menu kiri dan hanya terlihat oleh administrator.
+</InfoBab>
+
+## Menambah pengguna
+
+<Steps>
+1. Klik **Pengaturan**, lalu **User & Perusahaan ▸ User**.
+2. Klik **Baru**.
+
+   <Layar nama="mulai/08-pengguna" alt="Daftar pengguna perusahaan contoh dengan tombol Baru yang ditandai" />
+
+3. Isi nama dan emailnya. Email ini dipakai untuk masuk.
+4. Di tab **Hak Akses**, biarkan **Peran** pada **User**.
+5. Gulir ke **Peran ClickERP**, lalu pilih paket yang sesuai pekerjaannya.
+
+   <Layar nama="mulai/09-peran" alt="Hak akses Dimas dengan Peran ClickERP berisi Staf Penjualan & Pemasaran" />
+
+6. Simpan.
+</Steps>
+
+<Hasil>
+Setelah masuk, orang itu hanya melihat menu yang sesuai perannya. Dimas, misalnya, tidak bisa membuka gaji.
+</Hasil>
+
+## Memilih paket peran
+
+Satu paket mengaktifkan semua hak yang dibutuhkan satu jabatan. Anda tidak perlu mengatur aplikasi satu per satu.
+
+| Paket | Cocok untuk |
+|---|---|
+| **Staf Penjualan & Pemasaran** | Penjualan, email massal, dan otomasi pemasaran |
+| **Staf Pembelian & Gudang** | Pembelian, stok, dan barcode |
+| **Akuntan** | Faktur, bank, pajak, dan laporan keuangan |
+| **Supervisor Produksi** | Perintah produksi dan pemeriksaan mutu |
+| **Manajer Produksi** | Seperti supervisor, ditambah pengaturannya |
+| **Staf SDM** | Data karyawan, cuti, dan slip gaji |
+| **Manajer SDM** | Seperti staf SDM, ditambah menjalankan gaji bulanan |
+| **Agen Layanan Pelanggan** | Tiket, tugas lapangan, dan janji temu |
+| **Manajer Layanan** | Seperti agen, ditambah pengaturannya |
+| **Administrator ClickERP** | Pemilik usaha: hampir semua aplikasi, tanpa pengaturan teknis |
+
+Perlu satu hak tambahan? Biarkan paketnya, lalu ubah aplikasinya saja di halaman yang sama. Isian berwarna pudar berarti haknya sudah datang dari paket.
+
+Contohnya hak **Pilih Salesperson**. Tanpa hak itu, seorang sales selalu tercatat sebagai salesperson di penawarannya sendiri.
+
+<Aside type="caution" title="Peran Administrator bukan untuk semua orang">
+Pilihan **Administrator** di bagian **Peran** membuka semua pengaturan, termasuk hak akses orang lain. Berikan hanya kepada satu atau dua orang.
+</Aside>
+
+## Mengamankan akun Anda
+
+Setiap orang mengatur ini sendiri: klik foto profil, pilih **Preferensi Saya**, lalu buka tab **Keamanan**.
+
+- **Ubah sandi** bila kata sandi pernah diketahui orang lain.
+- **Aktifkan 2FA** supaya masuk juga memerlukan kode dari HP. Sangat disarankan untuk administrator dan akuntan.
+- **Log out dari semua perangkat** bila HP atau laptop hilang.
+
+Rekan kerja lupa kata sandi? Buka penggunanya, klik ikon titik tiga di sebelah namanya, lalu pilih **Ubah Sandi**.
+
+## Saat seseorang berhenti bekerja
+
+Jangan menghapus penggunanya, karena namanya tercatat di dokumen lama. Arsipkan saja: buka pengguna itu, klik ikon titik tiga di sebelah namanya, lalu pilih **Arsip**. Ia tidak bisa masuk lagi, dan riwayatnya tetap ada.
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| Menu **Pengaturan** tidak ada | Anda bukan administrator teknis. Paket **Administrator ClickERP** juga tidak memuatnya | Masuk dengan akun administrator |
+| Email undangan tidak sampai | Server email belum disiapkan | Buatkan kata sandi awal lewat **Ubah Sandi**, lalu minta orangnya menggantinya |
+| Menu tidak berubah setelah peran diganti | Halaman orang itu masih memakai hak lama | Minta memuat ulang halaman atau masuk lagi |
+
+<LinkCard title="Lanjut: Pengaturan awal perusahaan" description="Isi nama, alamat, dan logo yang tampil di dokumen." href="../pengaturan-perusahaan/" />

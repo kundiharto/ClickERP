@@ -1,0 +1,50 @@
+// Bab "Dokumen": Ratna mengunggah surat izin, membagikannya, dan meminta berkas dari Fajar. PDF contohnya dibuat di sini. Mulai dari "awal".
+import { alur, pastikan, pilih, tenang } from './pustaka.mjs';
+import { foto, kancing, menuLagi, sebagai, sepi, tab } from './bantu-jual.mjs';
+import { pdfContoh } from './bantu-pdf.mjs';
+
+await alur(async (hal) => {
+  const f = hal.locator('.o_form_view'), jendela = hal.locator('.modal').first();
+  const berkas = await pdfContoh('Surat Izin Usaha 2026.pdf', '<h1>Surat Izin Usaha</h1><p>PT Sejuk Karya Nusantara<br>Jl. Contoh Industri No. 12, Bandung</p><p>Contoh dokumen untuk latihan ClickERP. Bukan surat resmi.</p><p>Berlaku sampai 31 Desember 2027.</p>');
+  await sebagai(hal, 'ratna', 'Dokumen');
+  console.log('AWAL', (await hal.locator('.o_action_manager').innerText()).replace(/\s*\n+\s*/g, ' | ').slice(0, 700));
+  await menuLagi(hal, 'Unggah');
+  await pilih(hal, 'folder_id', 'Legal');
+  await jendela.locator('input[type=file]').setInputFiles(berkas);
+  await sepi(hal); await tenang(hal);
+  await foto(hal, 'dokumen/01-unggah', { tanda: [[jendela.locator('[name=folder_id]').first(), 'kanan'], [jendela.locator('[name=attachment_ids]').first(), 'kanan'], [kancing(hal, 'Unggah', '.modal'), 'bawah']] });
+  await kancing(hal, 'Unggah', '.modal').click();
+  await hal.waitForSelector('.modal', { state: 'detached' });
+  await sepi(hal); await tenang(hal);
+  await sebagai(hal, 'ratna', 'Dokumen');
+  // Panel folder di kiri kosong (cacat limit="0"), jadi pencarian dipakai untuk menyaring folder.
+  const cari = hal.locator('.o_searchview_input').first();
+  await cari.fill('Legal');
+  await hal.waitForTimeout(600);
+  const usul = hal.locator('.o_searchview_autocomplete li, .o_searchview_autocomplete .o-dropdown-item').filter({ hasText: 'Folder' }).first();
+  console.log('SARAN', (await hal.locator('.o_searchview_autocomplete').innerText()).replace(/\n+/g, ' | '));
+  await usul.click();
+  await sepi(hal); await tenang(hal);
+  await pastikan(hal, '.o_action_manager', ['Surat Izin Usaha 2026']);
+  await foto(hal, 'dokumen/02-folder', { tanda: [[hal.locator('.o_searchview').first(), 'kanan'], [hal.locator('.o_kanban_record:not(.o_kanban_ghost), .o_data_row').first(), 'bawah']] });
+  await hal.locator('.o_kanban_record:not(.o_kanban_ghost), .o_data_row').first().click();
+  await hal.waitForSelector('.o_form_view'); await sepi(hal); await tenang(hal);
+  await tab(hal, 'Berbagi & Akses');
+  await f.locator('[name=share_url], [name=link_access]').first().scrollIntoViewIfNeeded();
+  console.log('BERBAGI', (await f.innerText()).replace(/\s*\n+\s*/g, ' | ').slice(0, 1500));
+  console.log('PILIHAN', await f.locator('[name=access_internal], [name=link_access]').evaluateAll((e) => e.map((x) => x.innerText + ' :: ' + [...x.querySelectorAll('option')].map((o) => o.textContent).join(','))));
+  await foto(hal, 'dokumen/03-berbagi', { tanda: [[f.locator('[name=access_internal]').first(), 'kanan'], [f.locator('[name=link_access]').first(), 'kanan'], [kancing(hal, 'Kunci'), 'bawah']] });
+  await menuLagi(hal, 'Minta File');
+  await jendela.locator('[name=name] input').fill('Foto KTP untuk data karyawan');
+  await pilih(hal, 'request_to_id', 'Fajar');
+  await jendela.locator('[name=folder_id] input').fill('SDM');
+  await hal.locator('.o-autocomplete--dropdown-menu a', { hasText: 'SDM' }).first().click();
+  await tenang(hal);
+  console.log('MINTA', (await jendela.innerText()).replace(/\s*\n+\s*/g, ' | '));
+  await foto(hal, 'dokumen/04-minta', { tanda: [[jendela.locator('[name=request_to_id]').first(), 'kanan'], [kancing(hal, 'Kirim Permintaan', '.modal'), 'bawah']] });
+  await kancing(hal, 'Kirim Permintaan', '.modal').click();
+  await hal.waitForSelector('.modal', { state: 'detached' });
+  await sebagai(hal, 'fajar', 'Dokumen');
+  console.log('FAJAR', (await hal.locator('.o_action_manager').innerText()).replace(/\s*\n+\s*/g, ' | ').slice(0, 700));
+  await hal.screenshot({ path: `${process.env.KERJA}/dok-fajar.png` });
+});

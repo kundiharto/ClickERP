@@ -1,0 +1,112 @@
+---
+title: Kontak dan alamat
+description: Mencatat pelanggan baru, menempel alamat dari pesan, dan mencegah kontak tercatat dua kali di ClickERP.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import TautanBab from '../../../components/TautanBab.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa mencatat pelanggan baru lengkap dengan alamat dan orang yang dihubungi, tanpa membuat data ganda."
+  peran="Staf Penjualan & Pemasaran, Pembelian, dan Layanan"
+  letak="Kontak ▸ Kontak"
+  waktu="10 menit"
+>
+- Anda masuk sebagai Dimas, staf penjualan.
+- Data [perusahaan contoh](../../mulai/perusahaan-contoh/) sudah dimuat.
+</InfoBab>
+
+Dimas menerima dua kartu nama hari ini. Satu dari klinik yang ternyata sudah tercatat. Satu lagi dari CV Apotek Melati Jaya, pelanggan baru.
+
+Pelanggan dan pemasok disimpan di tempat yang sama, yaitu **Kontak**. Satu perusahaan cukup dicatat sekali, lalu dipakai di penawaran, faktur, dan pengiriman.
+
+## Saat kontaknya ternyata sudah ada
+
+<Steps>
+1. Klik **Kontak** di menu kiri, lalu klik **Baru**.
+2. Ketik nama dengan sedikit salah: `PT Klinik Sehat Bersma` (1). Tekan **Tab**.
+3. Kotak **Duplicate Radar** muncul. ClickERP menemukan PT Klinik Sehat Bersama, meskipun namanya salah ketik.
+
+   <Layar nama="kontak/01-radar" alt="Kontak baru dengan nama salah ketik dan kotak Duplicate Radar yang menunjukkan PT Klinik Sehat Bersama sangat mirip" />
+
+4. Klik **Pakai data yang ada** (2).
+5. Bila muncul jendela berisi peringatan yang sama, klik **Buang perubahan**. Kontak klinik yang asli terbuka.
+</Steps>
+
+Tiga tombol di kotak itu dipakai untuk keadaan yang berbeda:
+
+| Tombol | Dipakai bila |
+|---|---|
+| **Pakai data yang ada** | Perusahaannya memang sama |
+| **Tambah sebagai Cabang/PIC di bawahnya** | Yang dicatat adalah cabang atau orang dari perusahaan itu |
+| **Tetap buat baru** (3) | Perusahaannya berbeda. Pilih alasannya, lalu klik **Simpan alasan** |
+
+## Mencatat pelanggan baru
+
+<Steps>
+1. Klik **Kontak** di menu kiri, lalu **Baru**.
+2. Isi nama `CV Apotek Melati Jaya`, email `kasir@apotekmelati.example.com`, dan telepon `022 5550 0417`. Kode negara **+62** ditambahkan sendiri.
+3. Klik **Tempel alamat**. Tempel alamat ini di kotaknya (1), lalu klik **Urai**.
+
+   > Jl. Contoh Melati No. 17, Kota Bandung, Jawa Barat 40114
+
+4. Periksa hasilnya. Hilangkan centang pada bagian yang salah. Tanda **perlu dicek** (2) berarti ClickERP menebak.
+
+   <Layar nama="kontak/02-tempel-alamat" alt="Alamat yang ditempel sudah terurai menjadi negara, jalan, kota, provinsi, dan kode pos, dengan tanda perlu dicek pada kota" />
+
+5. Klik **Terapkan yang dicentang** (3), lalu klik ikon awan di atas formulir untuk menyimpan.
+6. Gulir ke bawah. **Pratinjau cetak** (2) menunjukkan alamat seperti yang akan tertulis di dokumen.
+
+   <Layar nama="kontak/03-alamat-jadi" alt="Alamat apotek yang sudah terisi, keterangan Diisi manual di bawah kota, pratinjau cetak, dan tombol Tambahkan Kontak Terkait" />
+</Steps>
+
+<Aside title="Keterangan Diisi manual — perlu ditinjau">
+Tulisan ini (1) muncul karena daftar kota belum dimuat di data contoh. Alamatnya tetap bisa dipakai. Administrator dapat memuat daftar kota sampai kelurahan, dan setelah itu isiannya bisa dicari dengan mengetik.
+</Aside>
+
+## Menambah orang yang dihubungi
+
+<Steps>
+1. Di tab **Kontak**, klik **Tambahkan Kontak Terkait** (3 pada gambar di atas).
+2. Biarkan jenisnya **Kontak**. Isi nama (1), email, telepon, dan jabatannya.
+3. Klik **Simpan & Tutup** (2).
+
+   <Layar nama="kontak/04-kontak-terkait" alt="Jendela kontak terkait berisi Rani Kusuma, apoteker, dengan email dan telepon" />
+</Steps>
+
+Pilih jenis **Faktur** atau **Pengiriman** bila tagihan atau barangnya dikirim ke alamat lain.
+
+<Hasil>
+- CV Apotek Melati Jaya ada di daftar Kontak dengan alamat di Bandung.
+- Rani Kusuma tampil di tab **Kontak** milik apotek itu.
+- PT Klinik Sehat Bersama tetap hanya satu.
+</Hasil>
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| Muncul "Kontak mirip sudah ada" saat menyimpan | Ada kontak serupa dan alasannya belum dipilih | Klik **Pakai data yang ada**, atau **Tetap buat baru** lalu pilih alasannya |
+| Provinsi atau kota terurai keliru | Teks alamatnya panjang atau urutannya tidak biasa | Hilangkan centang pada baris itu, lalu isi sendiri |
+| Muncul "Tidak ada kecocokan master untuk city" | Daftar kota belum dimuat | Lanjutkan saja, atau minta administrator memuatnya |
+| Tulisan **Negara belum diisi** | Negara masih kosong | Pilih **Indonesia** di **Negara** |
+
+## Latihan
+
+Dimas menerima kartu nama lain bertuliskan "CV Kopi Sudut Kta". Buat kontak baru dengan nama itu, lalu lihat apa yang terjadi. Jangan disimpan.
+
+<details>
+<summary>Cocokkan jawabannya</summary>
+
+**Duplicate Radar** menunjukkan **CV Kopi Sudut Kota**. Klik **Pakai data yang ada**, karena perusahaannya sama.
+
+</details>
+
+Kontak yang sudah rapi dipakai di <TautanBab id="aplikasi/crm" /> dan di penawaran.
+
+## Bab terkait
+
+<LinkCard title="Prospek dan CRM" description="Mencatat calon pembeli dan mengikutinya sampai menjadi pesanan." href="../crm/" />
+<LinkCard title="Penawaran dan pesanan" description="Memakai kontak ini untuk membuat penawaran." href="../penawaran-dan-pesanan/" />

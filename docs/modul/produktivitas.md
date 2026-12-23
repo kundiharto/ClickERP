@@ -2,7 +2,7 @@
 
 Dokumen, tanda tangan, persetujuan, pengetahuan, dan jadwal tim di satu tempat.
 
-[← Kembali ke README](../../README.md) · [Semua dokumen](../README.md)
+[← Kembali ke README](../../README.md) · [Semua dokumen](../README.md) · [Tutorial langkah demi langkah](../../tutorial/README.md)
 
 | Modul | Kegunaan |
 |---|---|

@@ -1,0 +1,114 @@
+---
+title: Tagihan vendor dan pembayaran batch
+description: Membuat tagihan dari order pembelian, membayar beberapa tagihan sekaligus, dan menyiapkan berkas untuk bank.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa mencocokkan tagihan dengan order, membayar beberapa vendor sekaligus, dan membuat berkas pembayaran untuk bank."
+  peran="Pembelian (membuat draf) dan Keuangan (memposting dan membayar)"
+  letak="Pembelian ▸ Order, lalu Keuangan & Akuntansi ▸ Vendor"
+  waktu="12 menit"
+>
+- Order pembelian **P00003** sudah ada: 5 AC dari PT Dingin Makmur Distribusi.
+- Dua tagihan lain sudah terekam dan belum dibayar: DMD-0412 dan KUP-0877.
+- Anda masuk sebagai Wulan, Bayu, lalu Maya.
+</InfoBab>
+
+Tagihan ketiga datang dari vendor. Bayu mencocokkannya dengan order, Maya mempostingnya, lalu membayar tiga tagihan dalam satu kali kerja.
+
+## Membuat tagihan dari order
+
+<Steps>
+1. Sebagai Wulan, terima barangnya dulu: **Inventaris**, buka penerimaan **P00003**, lalu klik **Validasi**.
+2. Sebagai Bayu, klik **Pembelian**, lalu **Order ▸ Order Pembelian**.
+3. Centang **P00003**, lalu klik **Buat Tagihan** di atas daftar.
+</Steps>
+
+<Layar nama="tagihan-vendor/01-draf" alt="Draf tagihan dengan tombol Pencocokan PO 100 persen dan status Draft yang ditandai" ket="1: isi tagihan sama dengan ordernya. 2: masih draf." />
+
+<Hasil>
+Draf tagihan terisi 5 AC, total **Rp 17.760.000,00**. **Pencocokan PO** menunjukkan **100%**.
+</Hasil>
+
+<Aside title="Mengapa Bayu tidak melihat tombol Konfirmasi">
+Yang membeli tidak memposting tagihannya sendiri. Bayu hanya membuat draf. Maya yang memeriksa dan memposting.
+</Aside>
+
+## Memposting tagihan
+
+<Steps>
+1. Sebagai Maya, klik **Keuangan & Akuntansi**, lalu **Vendor ▸ Tagihan**. Buka tagihan yang berstatus **Draft**.
+2. Isi **Referensi Tagihan** dengan nomor di kertas tagihan: `DMD-0455`.
+3. Isi **Tanggal Tagihan** dengan hari ini.
+4. Cocokkan jumlah dan totalnya, lalu klik **Konfirmasi**.
+</Steps>
+
+## Membayar beberapa tagihan sekaligus
+
+<Steps>
+1. Kembali ke **Vendor ▸ Tagihan**. Centang ketiga tagihan.
+2. Klik **Bayar** di atas daftar.
+
+   <Layar nama="tagihan-vendor/02-pilih" alt="Daftar tagihan vendor dengan tiga tagihan dicentang dan tombol Bayar yang ditandai" />
+
+3. Periksa **Jurnal** dan **Jumlah**: **Rp 46.953.000,00**.
+4. Klik **Buat Pembayaran**.
+
+   <Layar nama="tagihan-vendor/03-bayar" alt="Jendela Bayar untuk tiga tagihan dengan Kelompok Pembayaran, jumlah, dan tombol Buat Pembayaran yang ditandai" ket="1: centang bila satu vendor ingin dibayar dengan satu transfer. 2: jumlah semua tagihan." />
+</Steps>
+
+Bila **Kelompok Pembayaran** tidak dicentang, tiap tagihan menjadi satu pembayaran. Bila dicentang, dua tagihan PT Dingin Makmur digabung menjadi satu transfer.
+
+<Aside type="caution" title="ClickERP mencatat, bank yang mengirim uang">
+Langkah ini tidak memindahkan uang. Transfernya tetap Anda lakukan di bank, misalnya dengan berkas di bagian berikut.
+</Aside>
+
+## Membuat pembayaran batch
+
+Batch mengumpulkan beberapa pembayaran menjadi satu berkas untuk diunggah ke bank.
+
+<Steps>
+1. Klik **Vendor ▸ Pembayaran**, lalu centang ketiga pembayaran.
+2. Klik **Tindakan ▸ Buat pembayaran batch**.
+3. Pada **Format File Bank**, pilih **CSV generik**.
+4. Periksa daftarnya, lalu klik **Validasi**.
+</Steps>
+
+<Layar nama="tagihan-vendor/04-batch" alt="Batch pembayaran berstatus Dikirim dengan berkas bank yang bisa diunduh" ket="1: batch sudah Dikirim. 2: klik untuk mengunduh berkasnya." />
+
+<Hasil>
+**BATCH/2026/0001** berstatus **Dikirim** dan berisi tiga pembayaran. Klik nama berkas di **File Bank** untuk mengunduhnya.
+</Hasil>
+
+<Aside title="Periksa rekening penerima">
+Vendor contoh di latihan ini tidak punya nomor rekening, jadi kolom **Nomor Rekening Bank Penerima** kosong. Untuk pembayaran sungguhan, isi dulu rekening vendor. Format **ISO 20022** juga membutuhkan rekening perusahaan Anda. Susunan kolom CSV belum tentu sama dengan yang diminta bank Anda, jadi cocokkan dulu.
+</Aside>
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| **Konfirmasi** tidak ada | Anda masuk sebagai Pembelian | Minta Keuangan memposting |
+| Tagihan ditolak saat diposting | **Tanggal Tagihan** kosong | Isi tanggal di kertas tagihan |
+| **Validasi** batch gagal pada format **ISO 20022** | Rekening perusahaan atau vendor belum diisi | Lengkapi rekeningnya, atau pilih **CSV generik** |
+| Ada pembayaran yang salah masuk batch | – | Klik **Kembali ke Draf**, hapus barisnya, lalu **Validasi** lagi |
+
+## Latihan
+
+Bila **Kelompok Pembayaran** dicentang pada tiga tagihan tadi, berapa pembayaran yang terbentuk, dan berapa untuk PT Dingin Makmur?
+
+<details>
+<summary>Cocokkan jawabannya</summary>
+
+Dua pembayaran. PT Dingin Makmur menerima Rp 14.208.000 + Rp 17.760.000 = **Rp 31.968.000**, dan CV Komponen Udara Prima Rp 14.985.000.
+
+</details>
+
+## Bab terkait
+
+<LinkCard title="Pembelian" description="Membuat order yang menjadi dasar tagihan." href="../pembelian/" />
+<LinkCard title="Mutasi dan rekonsiliasi bank" description="Mencocokkan pembayaran dengan rekening koran." href="../bank/" />

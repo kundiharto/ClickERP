@@ -1,0 +1,23 @@
+---
+import TautanBab from './TautanBab.astro';
+import { BAGIAN, SEMUA_BAB } from '../data/bab.mjs';
+const siap = SEMUA_BAB.filter((b) => b.siap).length;
+---
+<p>{SEMUA_BAB.length} bab dalam {BAGIAN.length} kelompok. Yang sudah bisa dibaca: {siap}.</p>
+<div class="kelompok not-content">
+  {BAGIAN.map((b) => (
+    <section>
+      <h2 id={b.judul.toLowerCase().replace(/[^a-z0-9]+/g, '-')}>{b.judul}</h2>
+      <p>{b.isi}</p>
+      <ul>{b.bab.map((x) => <li><TautanBab id={x.id} /></li>)}</ul>
+    </section>
+  ))}
+</div>
+<style>
+  .kelompok { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 2rem 2.5rem; margin-top: 2rem; }
+  h2 { font-size: var(--sl-text-lg); color: var(--sl-color-white); margin: 0; }
+  p { margin: .15rem 0 .6rem; font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); }
+  ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ck-border); }
+  li { padding: .4rem 0; border-bottom: 1px solid var(--ck-border); font-size: var(--sl-text-sm); }
+  li :global(a) { font-weight: 600; color: var(--sl-color-text-accent); }
+</style>

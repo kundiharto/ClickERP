@@ -1,0 +1,115 @@
+---
+title: Prospek dan CRM
+description: Mencatat calon pembeli, menjadwalkan tindak lanjut, dan mengikuti peluang sampai berhasil atau gagal di ClickERP.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa mencatat calon pembeli, menjadwalkan kapan menghubunginya, dan melihat semua peluang dalam satu papan."
+  peran="Staf Penjualan & Pemasaran"
+  letak="CRM ▸ Penjualan ▸ Pipeline Saya"
+  waktu="15 menit"
+>
+- Anda masuk sebagai Dimas.
+- CV Kopi Sudut Kota sudah ada di [data contoh](../../mulai/perusahaan-contoh/).
+- Peluang dari klinik sudah dibuat di [studi kasus bab 1](../../kasus/1-permintaan/).
+</InfoBab>
+
+Pemilik CV Kopi Sudut Kota menelepon. Ia butuh pembersih udara untuk dua cabang, tetapi belum memutuskan. Dimas mencatatnya supaya tidak lupa menghubungi lagi.
+
+## Lead, peluang, dan pipeline
+
+| Istilah | Artinya |
+|---|---|
+| **Lead** | Pertanyaan yang baru masuk dan belum disaring |
+| **Peluang** | Calon pembelian yang dikejar |
+| **Pipeline** | Papan berisi semua peluang, disusun menurut tahapnya |
+
+Tahapnya empat: **Baru**, **Berkualifikasi**, **Proposisi**, dan **Berhasil**.
+
+## Mencatat peluang
+
+<Steps>
+1. Klik **CRM** di menu kiri, lalu klik **Baru**. Kartu kosong muncul di kolom **Baru**.
+2. Di **Kontak** (1), ketik `kopi`, lalu pilih **CV Kopi Sudut Kota**. Email dan teleponnya terisi sendiri.
+3. Isi nama peluang `Pembersih udara untuk dua cabang` (2) dan nilainya `5000000`.
+4. Klik **Tambah** (3).
+
+   <Layar nama="crm/01-peluang-baru" alt="Kartu peluang baru di kolom Baru berisi CV Kopi Sudut Kota, nama peluang, dan perkiraan nilai Rp 5.000.000" />
+</Steps>
+
+## Menjadwalkan tindak lanjut
+
+<Steps>
+1. Klik nama peluang itu untuk membukanya.
+2. Gulir ke bawah, lalu klik **Aktivitas**.
+3. Pilih **Panggilan** (1). Tulis apa yang perlu ditanyakan, lalu tentukan tanggalnya (2).
+4. Klik **Simpan** (3).
+
+   <Layar nama="crm/02-aktivitas" alt="Jendela Jadwalkan Aktivitas dengan jenis Panggilan, catatan, tanggal, dan tombol Simpan" />
+</Steps>
+
+Semua janji Anda terkumpul di ikon jam di kanan atas dan di **CRM ▸ Penjualan ▸ Aktivitas Saya**.
+
+## Mengirim penawaran dari peluang
+
+<Steps>
+1. Setelah menelepon, klik tahap **Berkualifikasi** di kanan atas formulir.
+2. Klik **Penawaran Baru**. Pelanggannya sudah terisi. Tambahkan 2 **Pembersih Udara SK-200**, lalu simpan.
+3. Klik nama peluang di jejak alamat, tepat di atas nomor penawaran, untuk kembali.
+4. Klik tahap **Proposisi** (2). Tombol **Penawaran** (1) sekarang berangka 1.
+
+   <Layar nama="crm/03-peluang" alt="Peluang CV Kopi Sudut Kota di tahap Proposisi dengan satu penawaran serta tombol Berhasil dan Gagal" />
+</Steps>
+
+<Aside title="Kotak Duplicate Radar">
+Kotak kuning ini tetap tampil walaupun kontaknya sudah benar. Biarkan saja bila nama di **Kontak** memang sudah tepat.
+</Aside>
+
+## Menutup peluang
+
+Peluang selesai dengan salah satu dari dua cara.
+
+- **Berhasil** (3): pelanggan jadi membeli. Klinik sudah memesan, jadi buka peluang klinik, lalu klik **Berhasil**.
+- **Gagal** (4): pelanggan batal. Pilih alasannya, misalnya **Terlalu mahal**, lalu klik **Tandai sebagai Gagal**. Alasan ini berguna saat menilai penyebab kalah.
+
+Klik **CRM** di menu kiri untuk melihat hasilnya di papan.
+
+<Layar nama="crm/04-pipeline" alt="Papan Pipeline dengan peluang CV Kopi Sudut Kota di kolom Proposisi dan peluang klinik di kolom Berhasil" ket="Kartu juga bisa digeser ke kolom lain. Warna hijau pada ikon telepon berarti jadwalnya masih di depan." />
+
+<Hasil>
+- Peluang CV Kopi Sudut Kota (1) ada di kolom **Proposisi** dengan nilai Rp 5.000.000.
+- Peluang klinik (2) ada di kolom **Berhasil**.
+</Hasil>
+
+## Lead yang datang dari Inquiry
+
+Permintaan yang dicatat sebagai Inquiry menghasilkan lead, bukan peluang. Lead itu belum tampil di Pipeline. Buka Inquiry-nya, klik nama di **Lead / Peluang**, lalu klik **Konversi Menjadi Peluang**.
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| Permintaan pelanggan tidak ada di papan | Masih berupa lead | Buka lead dari Inquiry, lalu klik **Konversi Menjadi Peluang** |
+| Peluang rekan kerja tidak terlihat | Papan disaring dengan **Peluang Saya** | Klik tanda silang pada **Peluang Saya** di kotak pencarian |
+| Peluang yang gagal menghilang | Peluang gagal disembunyikan dari papan | Buka panah di kotak pencarian, lalu pilih saringan **Gagal** |
+| Peluang terlanjur ditandai gagal | – | Buka peluangnya, lalu klik **Pulihkan** |
+
+## Latihan
+
+CV Kopi Sudut Kota memberi kabar bahwa cabang kedua ditunda. Tandai peluangnya gagal dengan alasan yang sesuai, lalu temukan kembali dan pulihkan.
+
+<details>
+<summary>Cocokkan jawabannya</summary>
+
+Buka peluangnya, klik **Gagal**, pilih alasan, lalu klik **Tandai sebagai Gagal**. Kartunya hilang dari papan. Pilih saringan **Gagal** di kotak pencarian, buka peluangnya, lalu klik **Pulihkan**.
+
+</details>
+
+## Bab terkait
+
+<LinkCard title="Inquiry dan kelayakan produk" description="Bila barang yang diminta belum pernah dijual." href="../inquiry/" />
+<LinkCard title="Penawaran dan pesanan" description="Melanjutkan penawaran sampai menjadi pesanan." href="../penawaran-dan-pesanan/" />

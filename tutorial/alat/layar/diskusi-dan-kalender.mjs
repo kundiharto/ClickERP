@@ -1,0 +1,53 @@
+// Bab "Diskusi, aktivitas, dan kalender": Dimas menyebut Fajar di pesanan, menjadwalkan aktivitas, dan membuat rapat. Mulai dari "awal".
+import { alur, tenang } from './pustaka.mjs';
+import { bukaBaris, foto, sebagai, sepi } from './bantu-jual.mjs';
+
+await alur(async (hal) => {
+  const jendela = hal.locator('.modal').first();
+  const teks = async (tanda, p = '.o_action_manager', n = 900) => console.log(tanda, (await hal.locator(p).last().innerText()).replace(/\s*\n+\s*/g, ' | ').slice(0, n));
+  await sebagai(hal, 'fajar', 'Diskusi');
+  await hal.locator('.o_user_menu').first().click();
+  await hal.waitForTimeout(500);
+  console.log('MENU', (await hal.locator('.o-dropdown--menu').last().innerText()).replace(/\n+/g, ' | '));
+  await hal.locator('.o-dropdown--menu').getByText(/Preferensi|Preferences/).first().click();
+  await sepi(hal); await tenang(hal);
+  await teks('PREFERENSI', '.modal, .o_form_view', 1200);
+  const jenis = hal.locator('[name=notification_type]').first();
+  await jenis.locator('input[type=radio]').nth(1).click();
+  await foto(hal, 'diskusi-dan-kalender/05-preferensi', { tanda: [[jenis, 'dalam']] });
+  await hal.locator('.modal footer button.btn-primary, .o_form_button_save').first().click();
+  await sepi(hal); await tenang(hal);
+  await sebagai(hal, 'dimas', 'Penjualan');
+  await bukaBaris(hal, 'S00002');
+  await hal.locator('.o-mail-Chatter').getByRole('button', { name: 'Log catatan' }).click();
+  const tulis = hal.locator('.o-mail-Composer-input:visible, .o-mail-Composer [contenteditable=true]:visible').first();
+  await tulis.click();
+  await hal.keyboard.type('@Fajar', { delay: 60 });
+  await hal.waitForTimeout(1500);
+  await hal.locator('.o-mail-Composer-suggestion, .o-mail-NavigableList-item').filter({ hasText: 'Fajar' }).first().click();
+  await hal.keyboard.type(' klinik minta pemasangan dimulai jam 9 pagi.');
+  await hal.locator('.o-mail-Chatter').scrollIntoViewIfNeeded();
+  await foto(hal, 'diskusi-dan-kalender/01-sebut', { tanda: [[tulis, 'dalam'], [hal.locator('.o-mail-Composer-send:visible').first(), 'kanan']] });
+  await hal.locator('.o-mail-Composer-send:visible').first().click();
+  await sepi(hal); await tenang(hal);
+  await hal.locator('.o-mail-Chatter').getByRole('button', { name: 'Aktivitas' }).first().click();
+  await jendela.waitFor(); await tenang(hal);
+  await teks('AKTIVITAS', '.modal');
+  await jendela.locator('[name=summary] input').first().fill('Tanyakan kepuasan klinik');
+  await tenang(hal);
+  await foto(hal, 'diskusi-dan-kalender/02-aktivitas');
+  await jendela.locator('footer button').first().click();
+  await hal.waitForSelector('.modal', { state: 'detached' }); await tenang(hal);
+  await sebagai(hal, 'fajar', 'Diskusi');
+  await hal.waitForTimeout(1500);
+  await hal.locator('.o_action_manager').getByText('Notifikasi', { exact: true }).first().click();
+  await sepi(hal); await hal.waitForTimeout(800);
+  await teks('DISKUSI');
+  await foto(hal, 'diskusi-dan-kalender/03-kotak-masuk');
+  await sebagai(hal, 'ratna', 'Kalender'); // karyawan tanpa hak SDM masih terhalang cacat next_appraisal_date
+  await hal.waitForTimeout(1500);
+  await hal.locator('.o_action_manager').getByRole('button', { name: 'Baru', exact: true }).first().click();
+  await tenang(hal); await hal.waitForTimeout(800);
+  await teks('RAPAT', '.modal, .o_form_view', 1500);
+  await foto(hal, 'diskusi-dan-kalender/04-rapat');
+});

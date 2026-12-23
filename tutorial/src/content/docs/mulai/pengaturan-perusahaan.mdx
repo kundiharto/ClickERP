@@ -1,0 +1,66 @@
+---
+title: Pengaturan awal perusahaan
+description: Mengisi identitas perusahaan yang muncul di penawaran dan faktur.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import TautanBab from '../../../components/TautanBab.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini dokumen Anda memuat nama, alamat, dan logo yang benar."
+  peran="Administrator"
+  letak="Pengaturan ▸ User & Perusahaan ▸ Perusahaan"
+  waktu="10 menit"
+>
+- Anda masuk dengan akun administrator.
+- Siapkan alamat lengkap, NPWP, nomor telepon, dan berkas logo.
+</InfoBab>
+
+## Mengisi identitas perusahaan
+
+<Steps>
+1. Klik **Pengaturan** di bagian bawah menu kiri, lalu **User & Perusahaan ▸ Perusahaan**.
+2. Klik nama perusahaan Anda.
+3. Isi alamat, telepon, dan email. Punya alamat lengkap di pesan? Klik **Tempel alamat** supaya terbagi sendiri.
+4. Klik kotak gambar untuk mengganti logo.
+5. Simpan.
+</Steps>
+
+<Layar nama="mulai/10-perusahaan" alt="Formulir PT Sejuk Karya Nusantara berisi alamat, telepon, email, dan website" />
+
+<Hasil>
+Penawaran, pesanan, dan faktur berikutnya memakai identitas ini.
+</Hasil>
+
+## Menyesuaikan pengaturan lain
+
+Halaman **Pengaturan** mengumpulkan pengaturan semua aplikasi.
+
+<Layar nama="mulai/07-pengaturan" alt="Halaman Pengaturan dengan daftar aplikasi, Update Info, dan Kelola User yang ditandai" ket="1: pilih aplikasinya. 2: identitas perusahaan. 3: daftar pengguna." />
+
+Kerjakan urutan ini sebelum mulai memakai ClickERP untuk usaha Anda:
+
+| Yang disiapkan | Bab |
+|---|---|
+| Rekan kerja dan perannya | [Pengguna, peran, dan keamanan masuk](../pengguna-dan-peran/) |
+| Pajak yang dipakai | <TautanBab id="aplikasi/pajak" /> |
+| Rekening bank | <TautanBab id="aplikasi/bank" /> |
+| Pelanggan dan pemasok | <TautanBab id="aplikasi/kontak" /> |
+| Barang dan stok awal | <TautanBab id="aplikasi/inventaris" /> |
+
+Beberapa pilihan memakai aplikasi tersendiri, misalnya Barcode, Kualitas, dan Anggaran. Di tempatnya ada tombol **Buka** yang langsung mengantar ke aplikasi itu.
+
+<Aside type="caution" title="Klik Simpan setelah mengubah pengaturan">
+Perubahan di halaman **Pengaturan** baru berlaku setelah Anda mengeklik **Simpan** di kiri atas.
+</Aside>
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| Tulisan **Diisi manual — perlu ditinjau** di alamat | Nama kota tidak dipilih dari daftar | Ketik ulang, lalu pilih dari daftar yang muncul |
+| Mata uang tidak bisa diganti | Sudah ada transaksi yang tercatat | Tentukan mata uang sebelum transaksi pertama |
+
+<LinkCard title="Mulai studi kasus" description="Ikuti satu pesanan dari permintaan pertama sampai laporan." href="../../kasus/1-permintaan/" />

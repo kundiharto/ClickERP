@@ -1,0 +1,114 @@
+---
+title: Pajak Indonesia
+description: Memeriksa faktur pajak dan Masa PPN, serta memotong PPh dan menerbitkan bukti potong di ClickERP.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa memeriksa faktur pajak, membaca Masa PPN, memotong PPh dari tagihan jasa, dan menerbitkan bukti potongnya."
+  peran="Keuangan. Menutup Masa PPN: administrator"
+  letak="Keuangan & Akuntansi ▸ Pajak Indonesia"
+  waktu="12 menit"
+>
+- Satu faktur dan dua tagihan bulan Desember 2026 sudah terekam, lengkap dengan nomor faktur pajaknya.
+- Vendor CV Karya Teknik Mandiri dan produk Jasa Perawatan Mesin sudah ada. NPWP-nya karangan.
+- Anda masuk sebagai Maya. Pada layar sempit, menu **Pajak Indonesia** ada di balik tombol **+**.
+</InfoBab>
+
+Sejuk Karya memanggil teknisi untuk merawat mesin. Biayanya Rp 1.500.000. Atas jasa seperti ini, perusahaan memotong PPh 23, menyetornya, dan memberi bukti potong kepada teknisi.
+
+<Aside type="caution" title="ClickERP menghitung, Anda yang melapor">
+ClickERP tidak mengirim apa pun ke Coretax. Tarif, kode objek, dan batas waktu yang tersedia adalah data awal. Periksa dengan aturan yang berlaku atau konsultan pajak Anda sebelum dipakai melapor.
+</Aside>
+
+## Memeriksa faktur pajak
+
+<Steps>
+1. Klik **Keuangan & Akuntansi**, lalu **Pajak Indonesia ▸ Faktur Pajak**.
+2. Baca **Arah**. **Keluaran** berasal dari penjualan, **Masukan** dari pembelian.
+3. Pastikan **No. Seri Faktur Pajak** terisi, dan baca kolom **Kredit** serta **Catatan/Masalah**.
+</Steps>
+
+<Layar nama="pajak-app/01-faktur-pajak" alt="Daftar Faktur Pajak berisi satu faktur keluaran dan dua faktur masukan, dengan kolom nomor seri dan kredit yang ditandai" />
+
+Baris berwarna kuning punya catatan. Pada contoh ini catatannya **Lawan transaksi tanpa NPWP/NIK**. Isi NPWP di data mitra untuk menghilangkannya.
+
+PPN masukan hanya mengurangi setoran bila nomor serinya terisi. Nomor itu diisi di tab **Pajak (Indonesia)** pada faktur atau tagihan.
+
+## Membaca Masa PPN
+
+Klik **Pajak Indonesia ▸ Masa PPN**, lalu buka masa **12/2026**. Isinya:
+
+| Bagian | Desember 2026 |
+|---|---|
+| PPN dari penjualan | Rp 4.482.500,00 |
+| PPN dari pembelian yang bisa dikreditkan | Rp 2.893.000,00 |
+| Kurang bayar | Rp 1.589.500,00 |
+
+Klik **Hitung Ulang dari Pembukuan** setiap kali ada faktur baru di bulan itu. Menutup masa hanya bisa dilakukan administrator. Langkah pembuatannya ada di studi kasus.
+
+## Memotong PPh dari tagihan
+
+<Steps>
+1. Klik **Vendor ▸ Tagihan**, lalu **Baru**. Pilih CV Karya Teknik Mandiri.
+2. Isi **Referensi Tagihan** `KTM-031` dan **Tanggal Tagihan** hari ini.
+3. Klik **Tambahkan baris**, lalu pilih Jasa Perawatan Mesin.
+4. Pada kolom **Objek Pajak PPh**, ketik `perawatan`, lalu pilih **Jasa perawatan/perbaikan selain konstruksi**.
+5. Klik **Konfirmasi**.
+</Steps>
+
+<Layar nama="pajak-app/02-objek" alt="Tagihan jasa dengan kolom Objek Pajak PPh terisi dan tombol Konfirmasi yang ditandai" />
+
+<Hasil>
+- Tagihan Rp 1.500.000 dipotong 2%, yaitu **Rp 30.000**.
+- **Jumlah Belum Dibayar** menjadi **Rp 1.470.000,00**. Itulah yang ditransfer ke vendor.
+- Pita **SEBAGIAN** muncul karena potongannya sudah dihitung. Belum ada uang yang keluar.
+</Hasil>
+
+## Menerbitkan bukti potong
+
+<Steps>
+1. Klik **Pajak Indonesia ▸ Bukti Potong PPh**, lalu buka bukti potong CV Karya Teknik Mandiri.
+2. Periksa NPWP, **Objek Pajak**, **Tarif (%)**, dan **PPh Dipotong**.
+3. Klik **Terbitkan**.
+</Steps>
+
+<Layar nama="pajak-app/03-bukti-potong" alt="Bukti potong BP/2026/12/00001 yang sudah diterbitkan dengan tombol Cetak PDF, status, dan PPh Dipotong yang ditandai" />
+
+<Hasil>
+Bukti potong bernomor **BP/2026/12/00001**. Ini nomor di ClickERP. Setelah melapor, isi nomor resminya di **Nomor Bukti Potong Coretax**.
+</Hasil>
+
+Untuk rekap sebulan, klik **Pajak Indonesia ▸ Laporan PPh**, atur tanggalnya, lalu pilih bentuk berkasnya.
+
+<Layar nama="pajak-app/04-laporan" alt="Jendela Laporan PPh dengan tombol Daftar Bukti Potong PDF dan Ekspor XLSX yang ditandai" />
+
+Berkas ekspor adalah rekap kerja Anda, bukan berkas impor resmi Coretax. Isi berkas PDF dan XLSX tidak kami periksa di latihan ini.
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| Bukti potong tidak terbentuk | **Objek Pajak PPh** kosong saat tagihan diposting | **Reset ke Draft**, isi kolomnya, lalu **Konfirmasi** lagi |
+| Tarifnya dua kali lipat | Vendor tidak punya NPWP atau NIK | Isi NPWP di data vendor sebelum memposting |
+| PPN pembelian tidak mengurangi setoran | Nomor faktur pajak pemasok kosong | Isi nomornya, lalu **Hitung Ulang dari Pembukuan** |
+| PPh karyawan tidak ada di sini | PPh 21 karyawan dihitung di penggajian | Lihat aplikasi penggajian |
+
+## Latihan
+
+Tagihan jasa perawatan berikutnya Rp 4.000.000. Berapa PPh yang dipotong, dan berapa yang ditransfer?
+
+<details>
+<summary>Cocokkan jawabannya</summary>
+
+PPh-nya 2% × Rp 4.000.000 = **Rp 80.000**. Yang ditransfer **Rp 3.920.000**.
+
+</details>
+
+## Bab terkait
+
+<LinkCard title="Faktur, pembayaran, dan pajak" description="Mengisi nomor faktur pajak dan membuat Masa PPN dari awal." href="../../kasus/7-faktur-pajak/" />
+<LinkCard title="Tagihan vendor dan pembayaran batch" description="Membayar tagihan yang sudah dipotong PPh." href="../tagihan-vendor/" />

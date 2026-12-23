@@ -1,0 +1,119 @@
+---
+title: Mesin harga
+description: Memahami harga lantai, rekomendasi, dan daftar, lalu meminta persetujuan bila harus menjual di bawah batas.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa menjelaskan asal sebuah harga, dan tahu cara meminta izin bila pelanggan menawar di bawah batas."
+  peran="Staf Penjualan & Pemasaran, penyetuju harga"
+  letak="Produk Intelijen ▸ Inquiry, di dalam baris kebutuhan"
+  waktu="15 menit"
+>
+- Inquiry klinik dari [studi kasus bab 1](../../kasus/1-permintaan/) dan harga dari [bab 2](../../kasus/2-sourcing-harga/) sudah ada.
+- Data contoh memberi Ratna hak **PI — Penyetuju Harga**.
+</InfoBab>
+
+PT Klinik Sehat Bersama meminta 4 AC. Dimas ingin tahu harga berapa yang wajar, dan sampai mana ia boleh turun. Lalu klinik menawar Rp 3.900.000 per unit.
+
+## Tiga harga untuk tiap barang
+
+<Steps>
+1. Masuk sebagai Dimas. Buka **Produk Intelijen**, lalu buka **INQ-0001**.
+2. Klik baris **AC Split 1 PK** di tab **Kebutuhan**, lalu gulir ke bagian harga.
+
+   <Layar nama="mesin-harga/01-tiga-harga" alt="Tiga kotak harga AC: Lantai 4.000.000, Rekomendasi 4.384.000, dan Daftar 4.823.000" ket="Semua harga di sini belum termasuk pajak. Harga dengan pajak tertulis di bawahnya." />
+</Steps>
+
+| Harga | Artinya |
+|---|---|
+| **Lantai** (1) | Batas terendah. Di bawah ini perlu izin |
+| **Rekomendasi** (2) | Harga yang disarankan |
+| **Daftar** (3) | Harga pembuka sebelum pelanggan menawar |
+
+Klik **Terapkan** untuk memakai salah satunya. Anda juga boleh mengetik harga sendiri di **Harga / Satuan**. Harga yang diketik tidak akan ditimpa hitungan ulang.
+
+Bagian **Dari mana harga ini?** (4) menyebutkan sumber biayanya, termin pembayaran, dan sampai kapan harganya berlaku.
+
+### Contoh hitungannya
+
+Biaya AC Rp 3.200.000. Klinik membayar 30 hari setelah faktur.
+
+| Bagian | Nilai |
+|---|--:|
+| Margin target | 25% |
+| Biaya modal karena dibayar 30 hari kemudian | 1% |
+| Administrasi dan komisi | 1% |
+| Jumlah | 27% |
+| Rekomendasi: 3.200.000 ÷ (100% − 27%), dibulatkan | **4.384.000** |
+| Daftar: rekomendasi ditambah 10%, dibulatkan | **4.823.000** |
+
+Dengan margin terendah 15%, hitungan yang sama menghasilkan Rp 3.856.000. Tetapi harga yang disetujui Ratna lebih tinggi, yaitu Rp 4.000.000. Yang lebih tinggi selalu menjadi **Lantai**.
+
+## Meminta izin menjual di bawah batas
+
+<Steps>
+1. Di **Harga / Satuan**, ketik `3900000`. Tandanya berubah menjadi **Perlu Persetujuan**.
+2. Klik **Simpan**, lalu simpan juga Inquiry-nya dengan ikon awan di atas. Pengajuan baru bisa dikirim setelah tersimpan.
+3. Buka lagi barisnya. Layar menyebutkan selisihnya: Rp 100.000 di bawah batas (1). Klik **Ajukan Override Approval** (2).
+
+   <Layar nama="mesin-harga/02-di-bawah-batas" alt="Harga 3.900.000 bertanda Perlu Persetujuan dengan tombol Ajukan Override Approval" />
+
+4. Pilih **Alasan** (1), tulis **Catatan** yang membantu penyetuju memutuskan (2), lalu klik **Kirim Pengajuan** (3).
+
+   <Layar nama="mesin-harga/03-ajukan" alt="Jendela Ajukan Override Approval berisi alasan pelanggan strategis dan catatan dua cabang baru" />
+</Steps>
+
+Override berarti memakai harga yang berbeda dari aturan, dengan izin.
+
+## Memutuskan pengajuan
+
+<Steps>
+1. Masuk sebagai Ratna. Buka **Produk Intelijen ▸ Komersial ▸ Override Harga**, lalu buka pengajuan AC.
+2. Periksa alasannya dan margin yang tersisa (2). Klik **Setujui** (1).
+
+   <Layar nama="mesin-harga/04-putuskan" alt="Pengajuan harga AC 3.900.000 dari Dimas dengan margin dan tombol Setujui" />
+
+3. Bila menolak, isi dulu catatan keputusan, lalu klik **Tolak**.
+</Steps>
+
+<Hasil>
+- Baris AC di Inquiry bertanda **Override Disetujui**, dan harganya Rp 3.900.000.
+- Pengajuan, alasan, dan nama penyetujunya tersimpan di **Override Harga**.
+</Hasil>
+
+<Aside title="Tingkat persetujuan">
+Sampai 5% di bawah batas adalah tingkat 1. Lebih dari itu, atau bila rugi, tingkat 2. Orang yang mengajukan tidak bisa menyetujui sendiri.
+</Aside>
+
+## Mengatur angkanya
+
+Margin 15% dan 25% adalah angka awal. Ratna bisa mengubahnya di **Komersial ▸ Profil Harga**. Sepakati angkanya dengan bagian keuangan sebelum dipakai sungguhan. Setiap hitungan tercatat di **Komersial ▸ Log Perhitungan Harga**.
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| **Ajukan Override Approval** tidak bisa diklik | Inquiry belum disimpan | Klik **Simpan** di baris, simpan Inquiry, lalu buka lagi |
+| Izin yang sudah diberikan gugur | Harga diturunkan lagi, atau jumlah dan pelanggannya berubah | Ajukan ulang |
+| Muncul "Menunggu Sourcing" | Biaya barangnya belum pernah dicatat | Minta bagian pembelian mencatat harga pemasok |
+| Muncul "Cek HPP" | Biayanya sudah lama atau kursnya bergeser | Minta bagian pembelian memastikan lagi harganya |
+
+## Latihan
+
+Biaya sebuah barang Rp 1.000.000. Pelanggan membayar tunai, jadi hanya ada biaya administrasi 1%. Berapa harga rekomendasinya dengan margin target 25%?
+
+<details>
+<summary>Cocokkan jawabannya</summary>
+
+1.000.000 ÷ (100% − 26%) = 1.351.351, dibulatkan ke atas menjadi **Rp 1.352.000**.
+
+</details>
+
+## Bab terkait
+
+<LinkCard title="Inquiry dan kelayakan produk" description="Memeriksa apakah barangnya boleh ditawarkan." href="../inquiry/" />
+<LinkCard title="Sourcing dan biaya" description="Dari mana biaya barang berasal." href="../sourcing/" />

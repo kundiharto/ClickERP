@@ -1,0 +1,111 @@
+---
+title: Perekrutan
+description: Membuka lowongan, menyaring pelamar, dan menjadikan pelamar terpilih sebagai karyawan di ClickERP.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import TautanBab from '../../../components/TautanBab.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa membuka lowongan, melacak setiap pelamar, dan membuat data karyawan dari pelamar yang diterima."
+  peran="Manajer SDM dengan hak Perekrutan"
+  letak="Perekrutan ▸ Lamaran"
+  waktu="10 menit"
+>
+- Paket **Manajer SDM** belum memuat hak **Perekrutan**. Di data contoh, Nina sudah diberi hak itu. Untuk usaha Anda, minta administrator mengisinya di [Hak Akses](../../mulai/pengguna-dan-peran/).
+- Anda masuk sebagai Nina.
+</InfoBab>
+
+Pesanan pemasangan AC bertambah dan Fajar kewalahan. Ratna meminta Nina mencari satu teknisi lagi.
+
+## Membuka lowongan
+
+<Steps>
+1. Klik **Perekrutan** di menu kiri, lalu klik **Baru**.
+2. Di **Jabatan Kerja**, tulis `Teknisi AC`.
+3. Di **Departemen**, pilih **Layanan**.
+4. Di **Para pewawancara**, pilih **Fajar Nugroho**. Simpan.
+5. Klik tombol **Lamaran** di atas untuk membuka papan pelamarnya.
+</Steps>
+
+<Layar nama="perekrutan/01-lowongan" alt="Lowongan Teknisi AC dengan nama jabatan, departemen, pewawancara, dan tombol Lamaran yang ditandai" ket="1: nama jabatan. 2: departemen. 3: siapa yang mewawancarai. 4: daftar pelamar." />
+
+**Target** berisi berapa orang yang dicari. **Rentang Gaji** boleh dikosongkan.
+
+## Mencatat pelamar
+
+Lamaran yang datang lewat WhatsApp atau surat dicatat sendiri.
+
+<Steps>
+1. Di papan **Lamaran**, klik **Baru**.
+2. Isi **Pelamar** `Doni Kusuma`, **Email** `doni@pelamar.example.com`, dan teleponnya. Simpan.
+3. Ulangi untuk `Sari Melati`, email `sari@pelamar.example.com`.
+</Steps>
+
+<Aside type="caution" title="Email konfirmasi terkirim sendiri">
+Begitu lamaran disimpan, ClickERP mengirim email "Lamaran Kerja Anda" ke alamat pelamar. Pastikan alamatnya benar.
+</Aside>
+
+## Memindahkan tahap
+
+Sari sudah diwawancarai dan hasilnya bagus.
+
+<Steps>
+1. Buka lamaran **Sari Melati**.
+2. Klik **Wawancara Pertama** di baris tahap.
+3. Beri tiga bintang di **Evaluasi**. Catatan wawancara ditulis di tab **Catatan**.
+</Steps>
+
+<Layar nama="perekrutan/02-pelamar" alt="Lamaran Sari Melati pada tahap Wawancara Pertama dengan evaluasi tiga bintang dan tombol Tolak yang ditandai" ket="1: tahap sekarang. 2: penilaian. 3: menolak pelamar." />
+
+Kembali ke papan untuk melihat posisi semua pelamar. Kartu juga bisa digeser ke tahap lain.
+
+<Layar nama="perekrutan/03-papan" alt="Papan lamaran Teknisi AC dengan Doni Kusuma di tahap Baru dan Sari Melati di Wawancara Pertama" />
+
+Untuk menolak pelamar, buka lamarannya dan klik **Tolak**. Pilih alasannya, misalnya **Tidak memenuhi persyaratan kerja**. Matikan **Kirim Email** bila Anda ingin mengabari sendiri.
+
+## Menjadikan karyawan
+
+<Steps>
+1. Buka lamaran **Sari Melati**, lalu klik tahap **Kontrak Ditandatangani**. Muncul pita hijau **DITERIMA**.
+2. Klik **Buat Karyawan**.
+3. Isi email kantornya: `sari@sejukkarya.example.com`.
+4. Di tab **Kerja**, periksa departemen dan jabatannya, lalu isi **Manajer** dengan **Ratna Wijaya**.
+5. Di tab **Penggajian**, isi tanggal **Kontrak**, **Gaji Dasar**, dan **Status PTKP**. Simpan.
+</Steps>
+
+<Layar nama="perekrutan/04-karyawan" alt="Data karyawan baru Sari Melati dengan email kantor dan Jabatan Kerja Teknisi AC yang ditandai" />
+
+<Hasil>
+- Sari muncul di aplikasi **Karyawan** sebagai karyawan departemen Layanan.
+- Tombol **Pelamar** di datanya membuka lamaran asalnya, lengkap dengan catatan wawancara.
+- Tanda **Tidak Diundang** berarti Sari belum punya akun untuk masuk. Administrator membuatkannya bila diperlukan.
+</Hasil>
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| Menu **Perekrutan** tidak ada | Akun belum punya hak **Perekrutan** | Minta administrator mengisinya di **Hak Akses** |
+| Daftar berisi nama asing yang pucat | Itu contoh tampilan karena daftarnya masih kosong | Buat lowongan atau pelamar pertama |
+| Tombol **Buat Karyawan** tidak ada | Tahapnya belum **Kontrak Ditandatangani** | Klik tahap itu dulu |
+| Karyawan baru tidak ikut gajian | Tanggal **Kontrak** dan **Gaji Dasar** masih kosong | Isi di tab **Penggajian** |
+
+Halaman lowongan untuk umum dibuka lewat **Pergi ke Website** di lowongan. Bab ini tidak mencobanya.
+
+## Latihan
+
+Tolak lamaran Doni dengan alasan **Lowongan sudah diisi**, tanpa mengirim email. Bagian mana yang harus dimatikan?
+
+<details>
+<summary>Cocokkan jawabannya</summary>
+
+Sakelar **Kirim Email** di jendela **Alasan Penolakan**. Setelah itu klik **Tolak**.
+
+</details>
+
+## Bab terkait
+
+<LinkCard title="Karyawan dan keterampilan" description="Melengkapi data Sari setelah diterima." href="../karyawan/" />

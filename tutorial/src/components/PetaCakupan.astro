@@ -1,0 +1,29 @@
+---
+import TautanBab from './TautanBab.astro';
+import { BAWAAN, BELUM_DIPASANG, CLICKERP, PENDUKUNG } from '../data/cakupan.mjs';
+const tabel = [
+  ['modul-clickerp', 'Modul ClickERP', Object.entries(CLICKERP).map(([m, [n, b]]) => [n, b, m])],
+  ['aplikasi-dasar', 'Aplikasi dasar', Object.entries(BAWAAN).map(([m, [n, b]]) => [n, b, m])],
+];
+const kelompok = Object.entries(Object.groupBy(Object.entries(PENDUKUNG), ([, b]) => b));
+const jumlah = Object.keys({ ...CLICKERP, ...BAWAAN, ...PENDUKUNG }).length;
+---
+<p>{jumlah} modul terpasang, dan masing-masing punya bab yang membahasnya.</p>
+{tabel.map(([id, judul, baris]) => (
+  <>
+    <h2 id={id}>{judul} ({baris.length})</h2>
+    <table><thead><tr><th>Nama</th><th>Dibahas di</th></tr></thead>
+      <tbody>{baris.map(([n, b, m]) => <tr><td title={m}>{n}</td><td><TautanBab id={b} /></td></tr>)}</tbody></table>
+  </>
+))}
+<h2 id="komponen-pendukung">Komponen pendukung ({Object.keys(PENDUKUNG).length})</h2>
+<p>Komponen ini tidak punya layar sendiri. Hasil kerjanya terlihat di bab yang disebut.</p>
+<table><thead><tr><th>Dibahas di</th><th>Komponen</th></tr></thead>
+  <tbody>{kelompok.map(([b, isi]) => <tr><td><TautanBab id={b} /></td><td class="kode">{isi.map(([m]) => m).join(', ')}</td></tr>)}</tbody></table>
+<h2 id="belum-dipasang">Tersedia, belum dipasang</h2>
+<p>Administrator bisa memasangnya bila dibutuhkan. Tutorial ini tidak membahasnya.</p>
+<table><thead><tr><th>Aplikasi</th><th>Kegunaan</th></tr></thead>
+  <tbody>{BELUM_DIPASANG.map(([n, k]) => <tr><td>{n}</td><td>{k}</td></tr>)}</tbody></table>
+<style>
+  .kode { font-size: var(--sl-text-xs); color: var(--sl-color-gray-3); overflow-wrap: anywhere; }
+</style>

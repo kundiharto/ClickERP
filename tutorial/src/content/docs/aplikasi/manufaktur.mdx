@@ -1,0 +1,124 @@
+---
+title: Manufaktur
+description: Menghitung biaya rakitan, mencatat produksi yang selesai sebagian, dan membongkar barang jadi di ClickERP.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import TautanBab from '../../../components/TautanBab.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa membaca biaya satu unit rakitan, menutup produksi yang belum penuh, dan membongkar barang jadi."
+  peran="Supervisor Produksi"
+  letak="Manufaktur ▸ Operasi ▸ Manufacturing Orders"
+  waktu="15 menit"
+>
+- Daftar bahan Pembersih Udara SK-200 sudah ada. Cara membuatnya ada di [Merakit dan memeriksa mutu](../../kasus/5-produksi/).
+- Data contoh gudang sudah dimuat, jadi tersedia 20 set komponen dan 4 unit jadi.
+- Anda masuk sebagai Ratna untuk melihat biaya, lalu sebagai Agus untuk merakit.
+</InfoBab>
+
+Agus diminta menyiapkan 5 pembersih udara untuk stok. Sore ini baru 3 yang selesai. Di hari yang sama, satu unit lama harus dibongkar karena komponennya dibutuhkan.
+
+## Istilah yang dipakai
+
+| Istilah di layar | Artinya |
+|---|---|
+| **Daftar Kebutuhan Material (BOM)** | Resep: komponen dan pekerjaan untuk satu barang jadi |
+| **Manufacturing Orders** | Daftar order produksi |
+| **SPK** | Pekerjaan di dalam satu order, misalnya **Rakit SK-200** di **Meja Rakit** |
+| **Produce** | Nyatakan barangnya sudah jadi |
+
+## Melihat biaya satu unit
+
+Lihat dulu biayanya sebelum menentukan harga jual atau mengganti komponen.
+
+<Steps>
+1. Sebagai Ratna, klik **Manufaktur** di menu kiri, lalu **Produk ▸ Daftar Kebutuhan Material (BOM)**.
+2. Buka **Pembersih Udara SK-200**.
+3. Klik **Gambaran Umum BoM** di bagian atas.
+</Steps>
+
+<Layar nama="manufaktur/01-biaya-bom" alt="Gambaran Umum BoM Pembersih Udara SK-200 berisi biaya empat komponen dan Biaya Satuan Rp 1.350.000 yang ditandai" />
+
+<Hasil>
+**Biaya Satuan** Rp 1.350.000,00. Angka ini jumlah biaya keempat komponennya. Ongkos kerja masih nol karena biaya per jam **Meja Rakit** belum diisi di data contoh.
+</Hasil>
+
+## Memulai order produksi
+
+<Steps>
+1. Sebagai Agus, klik **Manufaktur**, lalu **Baru**.
+2. Di **Produk**, pilih **Pembersih Udara SK-200**. Isi **Kuantitas** 5, lalu simpan.
+3. Klik **Konfirmasi**. Komponennya disisihkan untuk order ini.
+4. Klik **Mulai** saat perakitan dimulai. Statusnya menjadi **Dalam Proses**.
+</Steps>
+
+## Selesai sebagian
+
+<Steps>
+1. Di **Kuantitas**, ubah angka pertama menjadi 3. Angka kedua, 5, tetap menjadi targetnya.
+2. Simpan. Kolom **Mengkonsumsi** berubah menjadi 3 dari 5.
+
+   <Layar nama="manufaktur/02-sebagian" alt="Order produksi WH/MO/00002 dengan Kuantitas 3 dari 5 dan tombol Produce yang ditandai" ket="1: yang sudah jadi. 2: masukkan ke stok." />
+
+3. Klik **Produce**. ClickERP bertanya tentang dua unit sisanya.
+
+   <Layar nama="manufaktur/03-backorder" alt="Jendela produksi kurang dari target dengan pilihan Buat Backorder dan Tutup Produksi yang ditandai" ket="1: sisanya dirakit nanti. 2: sisanya tidak jadi dirakit." />
+
+4. Klik **Buat Backorder**.
+</Steps>
+
+<Hasil>
+- Tiga unit masuk ke stok, dan tiga set komponen terpakai.
+- Order baru **WH/MO/00002-002** dibuat untuk 2 unit sisanya. Besok Agus tinggal membukanya dan mengklik **Mulai**.
+</Hasil>
+
+<Aside type="caution" title="Mutu tetap diperiksa terpisah">
+**Produce** bisa diklik walaupun pemeriksaan mutunya belum dilakukan. Buka <TautanBab id="aplikasi/mutu" /> dan selesaikan pemeriksaannya lebih dulu.
+</Aside>
+
+## Membongkar barang jadi
+
+Membongkar adalah kebalikan dari merakit: barang jadi berkurang, komponennya kembali ke stok.
+
+<Steps>
+1. Klik **Operasi ▸ Order Pembongkaran**, lalu **Baru**.
+2. Di **Produk**, pilih **Pembersih Udara SK-200**. Daftar bahannya terisi sendiri.
+3. Isi **Kuantitas** 1.
+4. Klik **Bongkar**.
+</Steps>
+
+<Layar nama="manufaktur/04-bongkar" alt="Order Pembongkaran untuk 1 Pembersih Udara SK-200 dengan tombol Bongkar yang ditandai" />
+
+<Hasil>
+Status menjadi **Selesai**. Stok pembersih udara berkurang 1, dan keempat komponennya bertambah 1. Klik **Pergerakan Produk** untuk melihat rinciannya.
+</Hasil>
+
+Komponen yang rusak saat dibongkar tetap tercatat kembali. Keluarkan lewat **Operasi ▸ Pembuangan**.
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| Order yang sudah selesai tidak ada di daftar | Saringan **Todo** hanya menampilkan yang belum selesai | Hapus saringannya |
+| Komponen berlabel **Tidak Tersedia** | Stoknya kurang. Label ini juga bisa muncul sesaat setelah kuantitas diubah | Simpan dulu. Bila tetap merah, terima atau beli komponennya |
+| Tombol **Baru** tidak ada di daftar bahan | Supervisor Produksi tidak boleh membuat BoM | Minta Manajer Produksi, atau ajukan lewat <TautanBab id="aplikasi/perubahan-teknik" /> |
+| Order terlanjur dikonfirmasi tetapi tidak jadi dikerjakan | – | Klik **Batal** di order itu |
+
+## Latihan
+
+Bila Agus merakit 3 unit, lalu membongkar 1 unit, berapa kipas yang tersisa dari 20?
+
+<details>
+<summary>Cocokkan jawabannya</summary>
+
+20 − 3 + 1 = **18**. Dua kipas lagi sudah disisihkan untuk order **WH/MO/00002-002**, tetapi masih ada di gudang.
+
+</details>
+
+## Bab terkait
+
+<LinkCard title="Shop Floor" description="Layar kerja untuk operator di meja rakit." href="../shop-floor/" />
+<LinkCard title="Jadwal, jadwal induk, dan panel kontrol" description="Mengatur kapan dan berapa yang perlu dirakit." href="../perencanaan-produksi/" />

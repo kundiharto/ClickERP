@@ -2,7 +2,7 @@
 
 Dari mutasi bank sampai penutupan tahun buku. Semua menu berada di aplikasi **Penagihan** dan hanya tampil sesuai hak akses pengguna; paket peran **Akuntan** mengaktifkannya sekaligus.
 
-[← Kembali ke README](../../README.md) · [Semua dokumen](../README.md)
+[← Kembali ke README](../../README.md) · [Semua dokumen](../README.md) · [Tutorial langkah demi langkah](../../tutorial/README.md)
 
 | Modul | Kegunaan |
 |---|---|

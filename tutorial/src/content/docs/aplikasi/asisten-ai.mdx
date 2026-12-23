@@ -1,0 +1,102 @@
+---
+title: Asisten AI dan rekomendasi
+description: Membaca rekomendasi, bertanya tentang data usaha, dan mengatur batas kerja AI.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa memakai rekomendasi, bertanya ke AI, dan mengetahui batasnya."
+  peran="Semua karyawan; pengaturannya untuk administrator"
+  letak="Ikon lampu dan Tanya AI di bilah atas, serta menu AI"
+  waktu="8 menit"
+>
+- Rekomendasi tidak memerlukan persiapan.
+- Tanya AI memerlukan kunci dari penyedia AI.
+- Menu **AI** ada di kelompok **Sistem**, paling bawah di sebelah kiri. Klik nama kelompoknya bila isinya belum terlihat.
+</InfoBab>
+
+ClickERP punya dua jenis bantuan. **Rekomendasi** menunjukkan hal yang perlu perhatian. **Tanya AI** menjawab pertanyaan tentang data usaha Anda.
+
+<Aside title="Mana yang memerlukan kunci AI?">
+Rekomendasi berjalan dari aturan biasa, jadi langsung bisa dipakai. Tanya AI memerlukan kunci dari penyedia AI, dan penggunaannya biasanya berbayar.
+</Aside>
+
+## Membaca rekomendasi
+
+<Steps>
+1. Klik ikon lampu di bilah atas (1).
+2. Baca daftarnya. Klik **Tinjau** (2) untuk membuka datanya.
+3. Belum sempat? Klik **Tunda** (3) supaya muncul lagi minggu depan.
+
+   <Layar nama="asisten-ai/01-rekomendasi" alt="Panel Yang perlu Anda ketahui dengan tombol Tinjau dan Tunda" />
+</Steps>
+
+Isinya mengikuti hak akses. Dimas melihat hal tentang penjualan, sedangkan Maya melihat hal tentang tagihan.
+
+## Bertanya
+
+Klik **Tanya AI** di bilah atas, lalu tulis pertanyaannya dengan bahasa sehari-hari. Contohnya: *Faktur mana yang jatuh tempo minggu ini?*
+
+<Layar nama="asisten-ai/02-tanya" alt="Jendela Tanya AI" />
+
+Data latihan tidak memakai kunci AI, jadi yang muncul adalah pemberitahuan bahwa AI belum dikonfigurasi.
+
+## Apa yang boleh dilakukan AI
+
+AI tidak langsung mengubah data. Bila Anda memintanya membuat sesuatu, hasilnya masuk ke **AI ▸ Usulan Tindakan** dan menunggu persetujuan Anda. Semua yang dikerjakan tercatat di **Log Audit**.
+
+Pemilik bisa mengizinkan pekerjaan rutin di **AI ▸ Kebijakan Agen**. Daftarnya kosong sampai Anda membuatnya, jadi tidak ada yang berjalan sendiri. Klik **Baru**, pilih skenarionya, lalu tentukan modenya. **Pratinjau Kandidat** menunjukkan data yang akan terkena.
+
+<Layar nama="asisten-ai/03-kebijakan" alt="Kebijakan Agen yang masih kosong dengan petunjuk membuat kebijakan pertama" />
+
+| Pilihan | Artinya |
+|---|---|
+| **Mati** | Tidak melakukan apa pun |
+| **Usulkan paket** | Menyiapkan tindakan, lalu menunggu persetujuan |
+| **Otomatis (terbatas)** | Menjalankan sendiri dalam batas jumlah dan nominal yang Anda tentukan |
+
+Mulailah dari **Usulkan paket**. Pakai yang otomatis hanya setelah usulannya terbukti tepat.
+
+## Menyiapkan kunci AI
+
+Bagian ini dikerjakan administrator.
+
+<Steps>
+1. Buka **AI ▸ Pengaturan**.
+2. Pilih penyedia AI, lalu isi kuncinya.
+3. Klik **Uji Koneksi**.
+
+   <Layar nama="asisten-ai/04-pengaturan" alt="Pengaturan AI dengan pilihan penyedia dan tombol Uji Koneksi" />
+</Steps>
+
+<Aside type="caution" title="Data yang dikirim ke penyedia AI">
+Pertanyaan dan data yang diperlukan untuk menjawabnya dikirim ke penyedia yang Anda pilih. Data pribadi disamarkan lebih dulu, tetapi baca juga ketentuan penyedianya.
+</Aside>
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| "AI belum dikonfigurasi" | Kuncinya belum diisi | Minta administrator menyiapkannya |
+| Jawabannya tidak memuat data tertentu | Anda tidak punya akses ke data itu | Tanyakan kepada rekan yang berwenang |
+| AI berhenti menjawab untuk sementara | Batas pemakaian per jam tercapai | Coba lagi nanti |
+| Angkanya terasa janggal | AI bisa keliru | Buka laporan aslinya sebelum mengambil keputusan |
+
+## Latihan
+
+AI mengusulkan pengiriman pengingat ke lima pelanggan. Apakah pesannya sudah terkirim?
+
+<details>
+<summary>Cocokkan jawabannya</summary>
+
+Belum. Itu masih usulan. Pengingatnya baru dikerjakan setelah Anda menyetujuinya di **AI ▸ Usulan Tindakan**.
+
+</details>
+
+## Bab terkait
+
+<LinkCard title="Studio: laporan dan otomasi" description="Pengingat otomatis dengan aturan yang Anda tentukan sendiri." href="../studio/" />
+<LinkCard title="Persetujuan" description="Meminta persetujuan orang untuk pembelian dan pengeluaran." href="../persetujuan/" />

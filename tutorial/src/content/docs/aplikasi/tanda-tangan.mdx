@@ -1,0 +1,98 @@
+---
+title: Tanda tangan elektronik
+description: Mengirim PDF untuk ditandatangani lewat tautan dan melacak siapa yang belum.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa menyiapkan templat, meminta tanda tangan dua pihak, dan mengunduh hasilnya."
+  peran="Penjualan, akuntan, SDM, dan administrator"
+  letak="Sign ▸ Templat"
+  waktu="12 menit"
+>
+- Siapkan satu PDF. Di data latihan, isinya berita acara contoh.
+- Pengiriman email memerlukan server email yang sudah diatur.
+</InfoBab>
+
+AC di klinik sudah terpasang. Ratna perlu berita acara serah terima yang ditandatangani kedua pihak, tanpa mencetak dan mengirim kertas bolak-balik.
+
+<Aside type="caution" title="Bukan tanda tangan tersertifikasi">
+Tanda tangan ini mencatat siapa, kapan, dan dari mana, tetapi tidak tersertifikasi PSrE. Untuk dokumen bernilai besar atau yang diwajibkan undang-undang, tanyakan dulu ke penasihat hukum Anda.
+</Aside>
+
+## Menyiapkan templat
+
+<Steps>
+1. Masuk sebagai Ratna. Buka **Sign ▸ Templat**, lalu klik **Baru**.
+2. Beri nama, lalu unggah PDF-nya (1).
+3. Di tab **Bidang** (2), tambahkan satu baris untuk setiap tanda tangan. Pilih perannya: **Pihak Pertama** untuk perusahaan Anda dan **Pihak Kedua** untuk pelanggan.
+4. Isi letaknya dalam persen. X dihitung dari kiri, Y dari atas. Contoh: X `10` dan Y `62` berarti kiri, sedikit di bawah tengah halaman.
+5. Simpan.
+
+   <Layar nama="tanda-tangan/01-templat" alt="Templat Berita acara serah terima dengan dua bidang tanda tangan" />
+</Steps>
+
+Templat ini bisa dipakai berulang kali. Setelah dipakai, letaknya terkunci. Klik **Duplikat** bila perlu mengubahnya.
+
+## Mengirim ke kedua pihak
+
+<Steps>
+1. Klik **Minta Tanda Tangan** (3 pada gambar di atas).
+2. Isi orangnya untuk setiap peran (1): Ratna Wijaya dan Laras.
+3. Periksa batas waktunya (2), lalu klik **Kirim** (3).
+
+   <Layar nama="tanda-tangan/02-permintaan" alt="Permintaan tanda tangan dengan dua penandatangan dan tombol Kirim" />
+</Steps>
+
+Setiap orang menerima email berisi tautannya sendiri. Jangan meneruskan tautan itu ke orang lain, karena siapa pun yang membukanya bisa menandatangani atas nama Anda.
+
+Perlu lebih aman? Ubah **Verifikasi** menjadi **Tautan + kode email**. Penandatangan harus memasukkan kode yang dikirim ke emailnya.
+
+## Menandatangani
+
+<Steps>
+1. Buka tautan dari email. Tidak perlu akun ClickERP.
+2. Baca dokumennya.
+3. Gambar tanda tangan Anda di kotak, atau ketik nama Anda (1).
+4. Klik **Tandatangani** (2).
+
+   <Layar nama="tanda-tangan/03-menandatangani" alt="Halaman tanda tangan yang dilihat Laras dengan kolom nama dan tombol Tandatangani" />
+</Steps>
+
+## Mengunduh hasilnya
+
+Setelah semua pihak menandatangani, buka lagi permintaannya. Klik **Unduh Dokumen** (1) untuk PDF yang sudah bertanda tangan, dan **Unduh Sertifikat** (2) untuk bukti prosesnya.
+
+<Layar nama="tanda-tangan/04-selesai" alt="Permintaan tanda tangan yang sudah selesai dengan tombol Unduh Dokumen dan Unduh Sertifikat" />
+
+<Hasil>
+- Berita acara sudah ditandatangani Ratna dan Laras.
+- Tab **Jejak Audit** mencatat waktu dan alamat internet setiap penandatangan.
+</Hasil>
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| "Tautan tidak berlaku" | Sudah selesai, dibatalkan, kedaluwarsa, atau belum giliran orang itu | Lihat status di permintaannya |
+| Email tidak sampai | Server email belum disiapkan, atau masuk ke spam | Klik **Kirim Ulang / Ingatkan** |
+| Tanda tangan menutupi tulisan | Letaknya kurang pas | Duplikat templatnya, lalu ubah angka X atau Y |
+| Penandatangan menolak | Ada yang perlu diperbaiki | Baca alasannya, klik **Kembali ke Draf**, lalu kirim ulang |
+
+## Latihan
+
+Tanda tangan pelanggan harus berada di kanan bawah halaman. Berapa kira-kira nilai X dan Y-nya?
+
+<details>
+<summary>Cocokkan jawabannya</summary>
+
+X sekitar `60` dan Y sekitar `80`. Lebar bidangnya 25%, jadi X paling besar 75 supaya tidak keluar halaman.
+
+</details>
+
+## Bab terkait
+
+<LinkCard title="Dokumen" description="Tempat menyimpan PDF yang sudah ditandatangani." href="../dokumen/" />

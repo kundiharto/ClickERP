@@ -1,0 +1,126 @@
+---
+title: Pembelian
+description: Meminta harga ke pemasok, memesan barang, dan mencatat kiriman yang datang kurang di ClickERP.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import TautanBab from '../../../components/TautanBab.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa meminta harga ke pemasok, memesan, dan mencatat barang yang datang sebagian."
+  peran="Staf Pembelian & Gudang"
+  letak="Pembelian ▸ Order ▸ Permintaan Penawaran"
+  waktu="10 menit"
+>
+- Pemasok dan produknya sudah ada. Di latihan ini keduanya berasal dari [perusahaan contoh](../../mulai/perusahaan-contoh/).
+- Anda masuk sebagai Bayu, staf pembelian.
+</InfoBab>
+
+Musim panas mendekat. Bayu ingin menambah 6 AC ke gudang dari PT Dingin Makmur Distribusi. Kali ini ia minta harga dulu lewat email, baru memesan.
+
+## Tiga tahap pembelian
+
+| Status | Artinya | Yang terjadi |
+|---|---|---|
+| **PPw** | Permintaan Penawaran, masih disusun | Belum ada yang dipesan |
+| **PPw Dikirim** | Sudah dikirim ke pemasok | Menunggu jawaban, angkanya masih bisa diubah |
+| **Order Pembelian** | Anda memesan | Gudang mendapat tugas terima, tagihan bisa dibuat |
+
+## Meminta harga
+
+<Steps>
+1. Klik **Pembelian** di menu kiri, lalu klik **Baru**.
+2. Di **Vendor**, ketik `dingin`, lalu pilih **PT Dingin Makmur Distribusi**. **Termin Pembayaran** 30 Hari terisi sendiri.
+3. Klik **Tambahkan produk**, pilih **AC Split 1 PK**, dan isi **Kuantitas** 6. Harganya terisi dari daftar harga pemasok.
+4. Klik ikon awan untuk menyimpan. Dokumen mendapat nomor, misalnya **P00004**.
+5. Klik **Kirim PPw**. Email dan lampiran PDF-nya sudah dibuatkan. Bagian isi email masih berbahasa Inggris, jadi ubah dulu bila perlu.
+6. Klik **Kirim** di bagian bawah jendela.
+</Steps>
+
+<Layar nama="pembelian-app/01-kirim-ppw" alt="Jendela email permintaan penawaran untuk PT Dingin Makmur Distribusi dengan penerima dan tombol Kirim yang ditandai" ket="1: penerima. 2: kirim. Alamat emailnya diambil dari kontak pemasok." />
+
+<Hasil>
+- Status menjadi **PPw Dikirim**.
+- Sebelum pajak Rp 19.200.000,00, pajak Rp 2.112.000,00, **Total Rp 21.312.000,00**.
+</Hasil>
+
+## Memesan
+
+Pemasok membalas dan harganya tetap. Bila harganya berubah, ganti dulu **Harga Satuan** di barisnya.
+
+<Layar nama="pembelian-app/02-ppw-dikirim" alt="Permintaan penawaran P00004 berstatus PPw Dikirim dengan isian Referensi Vendor dan tombol Konfirmasi Order yang ditandai" ket="1: tempat mencatat nomor penawaran dari pemasok. 2: jadikan pesanan. 3: status sekarang." />
+
+<Steps>
+1. Isi **Referensi Vendor** dengan nomor surat dari pemasok bila ada. Isian ini boleh kosong.
+2. Klik **Konfirmasi Order**.
+3. Muat ulang halaman bila tampilannya belum berubah.
+</Steps>
+
+<Hasil>
+Status menjadi **Order Pembelian**. Tombol **Penerimaan** muncul di atas dengan angka 1.
+</Hasil>
+
+<Aside type="tip" title="Pemasok sudah punya harga tetap?">
+Lewati pengiriman email. Dari status **PPw**, Anda boleh langsung mengklik **Konfirmasi Order**.
+</Aside>
+
+## Barang datang kurang
+
+Truk datang membawa 4 AC. Dua sisanya menyusul minggu depan.
+
+<Steps>
+1. Di order pembelian, klik **Terima**. Tugas penerimaannya terbuka.
+2. Di baris AC, ubah **Kuantitas** dari 6 menjadi 4. Kolom **Permintaan** tetap 6.
+3. Klik **Validasi**. ClickERP bertanya tentang sisanya.
+
+   <Layar nama="pembelian-app/03-backorder" alt="Jendela Buat Backorder dengan pilihan Buat Backorder, Tidak Backorder, dan Buang. Dua pilihan pertama ditandai" ket="1: sisanya masih akan datang. 2: sisanya tidak jadi dikirim." />
+
+4. Klik **Buat Backorder**.
+</Steps>
+
+| Pilihan | Pakai bila | Akibatnya |
+|---|---|---|
+| **Buat Backorder** | Sisanya menyusul | Tugas terima kedua dibuat untuk 2 AC |
+| **Tidak Backorder** | Sisanya tidak akan datang | Penerimaan selesai di 4 AC, tanpa tugas baru |
+| **Buang** | Anda salah klik | Jendela ditutup dan stok belum berubah |
+
+<Hasil>
+Kembali ke order pembelian dan muat ulang halamannya.
+
+- Tombol **Penerimaan** sekarang berangka 2.
+- **Status Kwitansi** tertulis **Setengah Diterima**.
+- Kolom **Diterima** berisi 4,00 dari 6,00.
+</Hasil>
+
+<Layar nama="pembelian-app/04-sebagian" alt="Order pembelian P00004 dengan tombol Penerimaan 2, Status Kwitansi Setengah Diterima, dan kolom Diterima 4,00 yang ditandai" />
+
+Saat dua AC terakhir datang, klik **Terima** lagi, lalu **Validasi**.
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| Harga satuan 0 | Produk belum punya harga dari pemasok itu | Ketik harganya di baris |
+| Muncul pesan bahwa tagihan pemasok harus dibatalkan dulu saat mengklik **Batal** | Tagihannya sudah terekam | Minta akuntan membatalkan tagihannya lebih dulu |
+| Barang yang datang lebih banyak | – | Isi **Kuantitas** sesuai yang datang, lalu **Validasi** |
+| Anda tidak menemukan PPw yang sudah dikonfirmasi | Ia sudah menjadi order | Buka **Order ▸ Order Pembelian** |
+
+Tagihan dari pemasok dibahas di <TautanBab id="aplikasi/tagihan-vendor" />.
+
+## Latihan
+
+Buat PPw ke **CV Komponen Udara Prima** untuk 5 **Kipas 12 Inci** dan 5 **Filter HEPA SK-200**. Jangan dikonfirmasi. Berapa totalnya?
+
+<details>
+<summary>Cocokkan jawabannya</summary>
+
+Sebelum pajak Rp 3.250.000, pajak Rp 357.500, total **Rp 3.607.500**.
+
+</details>
+
+## Bab terkait
+
+<LinkCard title="Inventaris" description="Barang sudah masuk. Lihat cara gudang menghitung, mengirim, dan membuang stok." href="../inventaris/" />
+<LinkCard title="Membeli dan menerima barang" description="Cerita lengkap pembelian untuk pesanan klinik." href="../../kasus/4-pembelian/" />

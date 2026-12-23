@@ -1,0 +1,47 @@
+---
+title: 3. Penawaran menjadi pesanan
+description: Dimas menawarkan AC dan pembersih udara ke klinik, lalu klinik menyetujuinya.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import { LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini penawaran untuk klinik sudah menjadi pesanan, dan gudang menerima tugasnya."
+  peran="Staf Penjualan & Pemasaran"
+  letak="Penjualan ▸ Order ▸ Penawaran"
+  waktu="10 menit"
+>
+- Produk dan harganya sudah ada di data contoh.
+- Anda masuk sebagai Dimas.
+</InfoBab>
+
+Laras dari klinik sudah memilih. Dimas menyiapkan satu penawaran berisi tiga baris:
+
+| Produk | Kuantitas | Harga | Diskon |
+|---|--:|--:|--:|
+| AC Split 1 PK | 4 | 4.000.000 | – |
+| Pembersih Udara SK-200 | 10 | 2.500.000 | 5% |
+| Jasa Pemasangan AC | 4 | 250.000 | – |
+
+<Steps>
+1. Klik **Penjualan**, lalu **Baru**. Pilih pelanggan **PT Klinik Sehat Bersama** dan isi ketiga baris di atas.
+
+   <Layar nama="penjualan/03-baris" alt="Penawaran untuk klinik dengan tiga baris produk dan diskon 5 persen" />
+
+2. Klik **Kirim** untuk mengirimnya lewat email.
+3. Setelah Laras setuju, klik **Konfirmasi**.
+</Steps>
+
+<Layar nama="penjualan/06-pesanan" alt="Pesanan S00002 berstatus Order Penjualan dengan tombol Pengiriman yang ditandai" />
+
+<Hasil>
+- Pesanan **S00002** bernilai Rp 45.232.500,00, termasuk pajak.
+- Tugas pengiriman muncul di gudang, tetapi barangnya belum ada. Itu pekerjaan bab berikutnya.
+</Hasil>
+
+## Bab terkait
+
+<LinkCard title="Penawaran dan pesanan, langkah lengkap" description="Setiap klik dijelaskan, berikut cara mengatasi masalah yang sering muncul." href="../../aplikasi/penawaran-dan-pesanan/" />
+<LinkCard title="Lanjut: Membeli dan menerima barang" description="Bayu memesan AC dan komponen ke dua pemasok." href="../4-pembelian/" />

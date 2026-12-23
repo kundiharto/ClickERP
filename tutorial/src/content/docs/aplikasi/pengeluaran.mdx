@@ -1,0 +1,92 @@
+---
+title: Pengeluaran karyawan
+description: Mencatat biaya yang ditalangi karyawan, membukukannya, lalu mengganti uangnya.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa mencatat biaya yang ditalangi seseorang sampai uangnya diganti."
+  peran="Administrator"
+  letak="Pengeluaran ▸ Pengeluaran Saya"
+  waktu="8 menit"
+>
+- Orang yang menalangi biaya sudah terdaftar sebagai karyawan.
+- Anda masuk sebagai Ratna.
+</InfoBab>
+
+Ratna mengantar barang ke Cimahi dan membayar bensin Rp 185.000 dengan uangnya sendiri. Ia mencatat biaya itu supaya diganti dari rekening perusahaan.
+
+<Aside type="caution" title="Saat ini hanya untuk administrator">
+Karyawan biasa, akuntan, dan manajer SDM masih mendapat pesan **Akses Eror** di aplikasi ini. Sampai hal itu diperbaiki, administrator yang mencatat dan memprosesnya.
+</Aside>
+
+## Mencatat biaya
+
+<Steps>
+1. Klik **Pengeluaran** di menu kiri, lalu klik **Baru**.
+2. Isi **Deskripsi** dengan `Bensin antar barang ke Cimahi`.
+3. Di **Produk**, pilih jenis biayanya (1). Untuk perjalanan, pilih **Travel & akomodasi**.
+4. Isi **Total** dengan `185000` (2). Biarkan **Paid by** pada **Karyawan**, karena uangnya milik Ratna.
+5. Simpan. Foto struk bisa ditambahkan lewat **Lampirkan Bukti Bayar**.
+
+   <Layar nama="pengeluaran/01-isi" alt="Pengeluaran Bensin antar barang ke Cimahi sebesar Rp 185.000 dengan jenis biaya, total, dan tombol Ajukan yang ditandai" />
+
+6. Klik **Ajukan** (3).
+</Steps>
+
+<Hasil>
+Statusnya langsung **Disetujui**, karena Ratna administrator.
+</Hasil>
+
+Bila dibayar dengan uang perusahaan, pilih **Company Card** di **Paid by**. Tidak ada yang perlu diganti.
+
+## Membukukan dan mengganti uangnya
+
+<Steps>
+1. Buka **Pengeluaran Saya ▸ Pengeluaran untuk Diproses**.
+2. Di sebelah kiri, hilangkan centang **Diajukan** dan centang **Disetujui** (1). Klik pengeluarannya (2).
+
+   <Layar nama="pengeluaran/02-diproses" alt="Daftar Pengeluaran untuk Diproses yang disaring ke status Disetujui" />
+
+3. Klik **Entri Jurnal** di bagian atas. Periksa jumlah dan akunnya, lalu klik **Konfirmasi** (1).
+
+   <Layar nama="pengeluaran/03-jurnal" alt="Kuitansi pembelian atas nama Ratna Wijaya dengan tombol Konfirmasi yang ditandai" />
+
+4. Klik **Bayar**. Pastikan **Jurnal** berisi **Bank** dan jumlahnya Rp 185.000,00 (1), lalu klik **Create Payment**.
+
+   <Layar nama="pengeluaran/04-bayar" alt="Jendela Bayar dengan jumlah Rp 185.000 dari jurnal Bank" />
+</Steps>
+
+<Hasil>
+Pengeluaran berstatus **Lunas**. Tombol ini mencatat pembayarannya saja. Uangnya tetap Anda transfer sendiri.
+</Hasil>
+
+<Aside type="tip" title="Periksa akun biayanya">
+Di perusahaan contoh, jenis biaya ini masuk ke **Harga Pokok Penjualan**. Supaya laba kotor tidak tercampur, minta bagian keuangan memilih akun biaya yang sesuai sebelum mengeklik **Konfirmasi**.
+</Aside>
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| **Akses Eror** saat membuka Pengeluaran | Batasan yang disebutkan di awal bab | Minta administrator mencatatnya |
+| Pengeluaran tidak ada di daftar proses | Saringan status di kiri tidak cocok | Centang **Disetujui** |
+| Tombol **Bayar** tidak ada | Entri jurnalnya masih draf | Klik **Konfirmasi** lebih dulu |
+
+## Latihan
+
+Ratna membayar parkir Rp 20.000 memakai kartu perusahaan. Apa yang dipilih di **Paid by**, dan apakah uangnya perlu diganti?
+
+<details>
+<summary>Cocokkan jawabannya</summary>
+
+Pilih **Company Card**. Uangnya sudah keluar dari perusahaan, jadi tidak ada yang diganti ke Ratna.
+
+</details>
+
+## Bab terkait
+
+<LinkCard title="Tagihan vendor dan pembayaran batch" description="Membayar pemasok dari tagihan yang mereka kirim." href="../tagihan-vendor/" />

@@ -1,0 +1,92 @@
+---
+title: "Studio: laporan dan otomasi"
+description: Membuat laporan, grafik, pengingat otomatis, dan kolom tambahan tanpa memprogram.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa membuat satu laporan dan satu pengingat otomatis sendiri."
+  peran="Manajer dan administrator"
+  letak="Studio"
+  waktu="12 menit"
+>
+- Anda masuk sebagai Ratna.
+- Menu **Studio** ada di kelompok **Sistem**, paling bawah di sebelah kiri. Klik nama kelompoknya bila isinya belum terlihat.
+</InfoBab>
+
+Ratna ingin melihat pelanggan mana yang paling banyak membeli, dan ingin diingatkan bila ada pesanan yang perlu diperiksa. Keduanya bisa dibuat sendiri dari pilihan yang tersedia, tanpa memprogram.
+
+## Membuat laporan
+
+<Steps>
+1. Masuk sebagai Ratna. Buka **Studio**, lalu klik **Laporan Baru**.
+2. Beri nama, lalu pilih **Data** (1): Order Penjualan.
+3. Di **Kelompokkan per** (2), pilih Pelanggan. Di **Yang Dihitung** (3), pilih Total.
+4. Pilih tampilannya: tabel, batang, garis, atau lingkaran.
+5. Klik **Buat dan Buka** (4).
+
+   <Layar nama="studio/01-laporan" alt="Jendela Laporan Baru dengan data, pengelompokan, dan nilai yang dihitung" />
+</Steps>
+
+<Layar nama="studio/02-hasil" alt="Laporan penjualan per pelanggan yang baru dibuat" />
+
+<Hasil>
+Laporannya tersimpan di **Studio** dan angkanya selalu mengikuti data terbaru.
+</Hasil>
+
+## Membuat otomasi
+
+Otomasi memeriksa data secara berkala, lalu mengerjakan satu hal bila menemukan yang cocok.
+
+<Steps>
+1. Di **Studio**, buka **Otomasi**, lalu klik **Otomasi Baru**.
+2. Beri nama dan pilih datanya.
+3. Tentukan seberapa sering diperiksa (1).
+4. Pilih yang dilakukan (2): mengirim notifikasi, membuat aktivitas, atau menulis catatan. Tulisan `{display_name}` diganti dengan nama dokumennya.
+5. Baca bagian **Yang Akan Terjadi**, lalu klik **Aktifkan Otomasi** (3).
+
+   <Layar nama="studio/03-otomasi" alt="Jendela Otomasi Baru dengan jadwal, tindakan, dan tombol Aktifkan Otomasi" />
+</Steps>
+
+<Layar nama="studio/04-riwayat" alt="Otomasi yang sudah aktif" />
+
+Tombol **Jeda** menghentikannya sementara. **Jalankan sekarang** memeriksanya saat itu juga, tanpa menunggu jadwal.
+
+<Aside type="caution" title="Mulai dari yang sempit">
+Otomasi tanpa syarat berlaku untuk semua data. Baca dulu jumlah yang terkena di **Yang Akan Terjadi**, supaya rekan Anda tidak menerima puluhan pengingat sekaligus.
+</Aside>
+
+## Menambah kolom
+
+Bagian ini hanya untuk administrator. **Studio ▸ Kolom Kustom** menambahkan isian baru ke formulir, misalnya nomor kontrak di pesanan.
+
+<Layar nama="studio/05-kolom" alt="Jendela Kolom Baru di Studio" />
+
+Kolom yang sudah dibuat tidak bisa dihapus dari Studio. Periksa dulu apakah isian yang dibutuhkan sebenarnya sudah ada.
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| Data yang dicari tidak ada di pilihan | Anda tidak punya akses ke aplikasinya | Minta akses ke administrator |
+| Otomasi tidak melakukan apa pun | Belum waktunya diperiksa, sedang dijeda, atau tidak ada yang cocok | Klik **Jalankan sekarang** |
+| Tombol **Kolom Baru** tidak ada | Anda bukan administrator | Minta administrator membuatnya |
+
+## Latihan
+
+Buat laporan penjualan per bulan dalam bentuk garis.
+
+<details>
+<summary>Cocokkan jawabannya</summary>
+
+Pilih data **Order Penjualan**, kelompokkan per tanggal pesanan, hitung **Total**, lalu pilih tampilan **Garis**.
+
+</details>
+
+## Bab terkait
+
+<LinkCard title="Spreadsheet dan dashboard analitik" description="Bila perlu rumus dan perhitungan lanjutan." href="../spreadsheet/" />
+<LinkCard title="Administrasi sistem" description="Mengatur pengguna dan mengimpor data." href="../administrasi/" />

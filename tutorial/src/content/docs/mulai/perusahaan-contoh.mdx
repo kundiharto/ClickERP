@@ -1,0 +1,79 @@
+---
+title: Kenalan dengan perusahaan contoh
+description: Orang, produk, pelanggan, dan angka patokan yang dipakai di seluruh tutorial ClickERP.
+---
+import AlurKasus from '../../../components/AlurKasus.astro';
+import { Aside, LinkCard } from '@astrojs/starlight/components';
+
+Semua bab memakai satu perusahaan rekaan: **PT Sejuk Karya Nusantara** di Bandung. Perusahaan ini menjual AC, merakit pembersih udara, dan menyediakan jasa pemasangan. Karena berdagang, merakit, dan melayani, hampir semua bagian ClickERP terpakai.
+
+## Siapa yang bekerja di sini
+
+Tiap orang masuk dengan akunnya sendiri dan hanya melihat menu yang ia butuhkan.
+
+| Nama | Pekerjaan | Peran di ClickERP |
+|---|---|---|
+| Ratna Wijaya | Direktur | Administrator ClickERP |
+| Dimas Prakoso | Penjualan | Staf Penjualan & Pemasaran |
+| Bayu Santoso | Pembelian | Staf Pembelian & Gudang |
+| Wulan Handayani | Gudang | Staf Pembelian & Gudang |
+| Agus Setiawan | Produksi | Supervisor Produksi |
+| Maya Puspita | Keuangan | Akuntan |
+| Nina Kartika | SDM | Manajer SDM |
+| Fajar Nugroho | Teknisi dan layanan | Agen Layanan Pelanggan |
+
+## Apa yang dijual
+
+| Produk | Asal | Modal | Harga jual |
+|---|---|--:|--:|
+| AC Split 1 PK | Dibeli dari pemasok | Rp 3.200.000 | Rp 4.000.000 |
+| Pembersih Udara SK-200 | Dirakit sendiri | Rp 1.350.000 | Rp 2.500.000 |
+| Filter HEPA SK-200 | Dibeli dari pemasok | Rp 300.000 | Rp 450.000 |
+| Jasa Pemasangan AC | Dikerjakan teknisi | – | Rp 250.000 |
+
+Satu unit SK-200 dirakit dari empat komponen:
+
+| Komponen | Harga beli |
+|---|--:|
+| Rangka SK-200 | Rp 450.000 |
+| Kipas 12 Inci | Rp 350.000 |
+| Filter HEPA SK-200 | Rp 300.000 |
+| Panel Kontrol SK-200 | Rp 250.000 |
+| **Jumlah** | **Rp 1.350.000** |
+
+## Siapa mitranya
+
+- **PT Klinik Sehat Bersama**, Bandung: pelanggan utama cerita ini. Kontaknya Laras Anggraini, kepala pengadaan. Bayar 30 hari setelah faktur.
+- **CV Kopi Sudut Kota**, Cimahi: calon pelanggan yang masih menimbang penawaran.
+- **PT Dingin Makmur Distribusi**, Bekasi: pemasok AC.
+- **CV Komponen Udara Prima**, Karawang: pemasok komponen SK-200.
+
+## Ceritanya
+
+<AlurKasus />
+
+## Angka patokan
+
+Cocokkan angka di layar Anda dengan tabel ini. Bila berbeda, ada langkah yang terlewat.
+
+| Pesanan klinik | Hitungan | Jumlah |
+|---|---|--:|
+| AC Split 1 PK | 4 × Rp 4.000.000 | Rp 16.000.000 |
+| Pembersih Udara SK-200 | 10 × Rp 2.500.000, diskon 5% | Rp 23.750.000 |
+| Jasa Pemasangan AC | 4 × Rp 250.000 | Rp 1.000.000 |
+| **Sebelum pajak** | | **Rp 40.750.000** |
+| PPN | 11% | Rp 4.482.500 |
+| **Total tagihan** | | **Rp 45.232.500** |
+
+| Modal pesanan | Hitungan | Jumlah |
+|---|---|--:|
+| AC dari pemasok | 4 × Rp 3.200.000 | Rp 12.800.000 |
+| Komponen SK-200 | 10 × Rp 1.350.000 | Rp 13.500.000 |
+| **Jumlah modal** | | **Rp 26.300.000** |
+| **Laba kotor** | Rp 40.750.000 − Rp 26.300.000 | **Rp 14.450.000** |
+
+<Aside type="note" title="Mengapa pajaknya tertulis 12%, tetapi dihitung 11%?">
+Di layar, pajaknya bernama **12% (Non-Luxury Good)**. Untuk barang yang bukan barang mewah, dasar pengenaannya 11/12 dari harga jual, sehingga hasilnya sama dengan 11% dari harga. Pastikan aturan yang berlaku dengan konsultan pajak Anda.
+</Aside>
+
+<LinkCard title="Lanjut: Penawaran dan pesanan" description="Dimas membuat penawaran untuk klinik, lalu mengubahnya menjadi pesanan." href="../../aplikasi/penawaran-dan-pesanan/" />

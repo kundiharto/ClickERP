@@ -1,0 +1,120 @@
+---
+title: Diskusi, aktivitas, dan kalender
+description: Bertanya ke rekan langsung di dokumennya, membuat pengingat, dan mengatur jadwal rapat.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import TautanBab from '../../../components/TautanBab.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa menyebut rekan di dokumen, membuat pengingat, dan menjadwalkan rapat."
+  peran="Semua karyawan"
+  letak="Bagian bawah atau kanan setiap dokumen, Diskusi, dan Kalender"
+  waktu="10 menit"
+>
+- Anda masuk bergantian sebagai Fajar, Dimas, dan Ratna.
+</InfoBab>
+
+Klinik meminta pemasangan dimulai jam 9 pagi. Bila Dimas mengabarkannya lewat obrolan pribadi, pesannya mudah tenggelam. Di ClickERP, ia menulisnya di pesanan itu sendiri.
+
+## Menerima pesan di ClickERP
+
+Sejak awal, pesan yang menyebut nama Anda dikirim lewat email. Supaya masuk ke ClickERP, ubah satu pilihan. Cukup sekali untuk setiap orang, dan hanya berlaku untuk pesan berikutnya.
+
+<Steps>
+1. Masuk sebagai Fajar. Klik foto profil di kanan atas, lalu **Preferensi Saya**.
+2. Di **Notifikasi**, pilih **Di ClickERP** (1), lalu klik **Update Preferensi**.
+
+   <Layar nama="diskusi-dan-kalender/05-preferensi" alt="Preferensi Fajar dengan pilihan notifikasi Di ClickERP yang ditandai" />
+</Steps>
+
+## Menulis di dokumen
+
+Setiap dokumen punya tiga tombol di bagian percakapannya:
+
+| Tombol | Siapa yang menerima |
+|---|---|
+| **Kirim pesan** | Pelanggan dan semua pengikut dokumen, lewat email |
+| **Log catatan** | Hanya rekan di dalam perusahaan |
+| **Aktivitas** | Pengingat untuk Anda atau rekan, dengan tanggal |
+
+<Steps>
+1. Masuk sebagai Dimas, lalu buka **S00002**.
+2. Klik **Log catatan**.
+3. Ketik `@Fajar`, pilih namanya, lalu tulis pesannya (1).
+4. Klik **Log** (2).
+
+   <Layar nama="diskusi-dan-kalender/01-sebut" alt="Catatan di pesanan S00002 yang menyebut Fajar Nugroho" />
+</Steps>
+
+<Aside type="caution" title="Periksa tombolnya sebelum mengetik">
+**Kirim pesan** bisa sampai ke pelanggan. Untuk pembicaraan di dalam perusahaan, selalu pakai **Log catatan**.
+</Aside>
+
+## Membaca yang ditujukan kepada Anda
+
+Masuk lagi sebagai Fajar. Buka **Diskusi**, lalu klik **Notifikasi**. Catatan Dimas ada di sana, lengkap dengan tautan ke pesanannya.
+
+<Layar nama="diskusi-dan-kalender/03-kotak-masuk" alt="Notifikasi Fajar berisi catatan Dimas dari pesanan S00002" />
+
+Di **Diskusi** juga ada saluran untuk satu tim dan pesan langsung antarorang.
+
+## Membuat pengingat
+
+<Steps>
+1. Kembali sebagai Dimas di **S00002**, klik **Aktivitas**.
+2. Pilih jenisnya, misalnya telepon atau rapat.
+3. Isi ringkasannya: `Tanyakan kepuasan klinik`. Tentukan tanggal dan orangnya, lalu simpan.
+
+   <Layar nama="diskusi-dan-kalender/02-aktivitas" alt="Jendela jadwalkan aktivitas pada pesanan S00002" />
+</Steps>
+
+Ikon jam di bilah atas menampilkan semua aktivitas Anda. Warnanya merah bila terlambat, kuning bila hari ini, dan hijau bila masih nanti.
+
+## Menjadwalkan rapat
+
+<Steps>
+1. Masuk sebagai Ratna. Buka **Kalender**, lalu klik **Baru**.
+2. Isi judul, waktu, dan pesertanya.
+3. Simpan. Peserta mendapat undangan lewat email.
+
+   <Layar nama="diskusi-dan-kalender/04-rapat" alt="Formulir rapat baru di Kalender" />
+</Steps>
+
+Geser kotak rapat di kalender untuk memindahkan waktunya.
+
+<Aside type="caution" title="Karyawan biasa belum bisa membuka Kalender">
+Di versi ini, **Kalender** menampilkan pesan galat bagi akun tanpa hak SDM. Sementara itu, pakai **Aktivitas** di dokumen, atau minta rekan yang berhak membuatkan rapatnya.
+</Aside>
+
+<Hasil>
+- Fajar menerima pesan Dimas di dalam pesanan S00002.
+- Dimas punya satu pengingat untuk menghubungi klinik.
+</Hasil>
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| Nama rekan tidak muncul setelah `@` | Ia belum punya akun | Minta administrator menambahkannya |
+| Pelanggan ikut menerima pesan internal | Yang diklik **Kirim pesan** | Jelaskan ke pelanggan, lalu pakai **Log catatan** berikutnya |
+| Pesan yang menyebut Anda tidak ada di **Notifikasi** | Pilihannya masih **Melalui Email** saat pesan dikirim | Ubah di **Preferensi Saya** |
+| Terlalu banyak email masuk | Anda mengikuti banyak dokumen | Klik **Mengikuti** di dokumen itu untuk berhenti |
+
+## Latihan
+
+Dimas ingin mencatat harga modal di pesanan pelanggan supaya diketahui Maya. Tombol mana yang dipakai?
+
+<details>
+<summary>Cocokkan jawabannya</summary>
+
+**Log catatan**. Pelanggan tidak boleh melihat harga modal.
+
+</details>
+
+## Bab terkait
+
+<LinkCard title="Janji temu" description="Membiarkan pelanggan memilih sendiri waktunya." href="../janji-temu/" />
+<LinkCard title="Proyek dan daftar tugas" description="Untuk pekerjaan yang perlu dipantau sampai selesai." href="../proyek/" />

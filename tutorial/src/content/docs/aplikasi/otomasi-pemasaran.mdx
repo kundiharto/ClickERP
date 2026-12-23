@@ -1,0 +1,107 @@
+---
+title: Otomasi pemasaran
+description: Menyusun rangkaian pesan yang berjalan sendiri, mencobanya pada satu penawaran, lalu memulainya.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import TautanBab from '../../../components/TautanBab.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa membuat tindak lanjut otomatis dari templat, mencobanya dengan aman, dan memulainya."
+  peran="Staf Penjualan & Pemasaran"
+  letak="Otomasi Pemasaran"
+  waktu="20 menit"
+>
+- Penawaran S00001 untuk CV Kopi Sudut Kota sudah ada.
+- Satu nomor WhatsApp contoh untuk Dimas sudah ada. Nomor ini tidak tersambung, jadi tidak ada pesan yang benar-benar terkirim.
+</InfoBab>
+
+Dimas sering lupa menanyakan kabar penawaran yang sudah dikirim. Ia ingin ClickERP menanyakannya sendiri lewat WhatsApp setelah dua hari. Bila pelanggan tidak membalas, ia ingin diingatkan untuk menelepon.
+
+Rangkaian langkah seperti ini disebut **kampanye**.
+
+## Memulai dari templat
+
+<Steps>
+1. Masuk sebagai Dimas. Buka **Otomasi Pemasaran**, lalu klik **Baru**.
+2. Beri nama `Tindak lanjut penawaran`, simpan, lalu klik **Muat Templat**.
+3. Pilih **WhatsApp — Tindak Lanjut Penawaran lewat WhatsApp** (1). Penjelasannya tampil di bawah daftar. Klik **Gunakan Templat Ini** (2).
+
+   <Layar nama="otomasi-pemasaran/01-templat" alt="Daftar templat kampanye dengan Tindak Lanjut Penawaran lewat WhatsApp terpilih" />
+
+4. Klik **Alur Kerja** untuk melihat langkahnya sebagai gambar.
+
+   <Layar nama="otomasi-pemasaran/02-alur" alt="Alur kampanye: tunggu 2 hari, tanyakan penawaran, periksa balasan dalam 3 hari, lalu jadwalkan telepon" />
+</Steps>
+
+| Langkah | Yang terjadi |
+|---|---|
+| **Tunggu 2 hari** (1) | Pelanggan diberi waktu membaca penawaran |
+| **Tanyakan penawaran** (2) | Pesan WhatsApp dikirim |
+| **Dibalas dalam 3 hari?** (3) | ClickERP memeriksa apakah ada balasan |
+| **Jadwalkan telepon** (4) | Bila tidak ada balasan, dibuatkan pengingat untuk menelepon |
+
+Ada juga templat email, misalnya **Pemasaran — Alur Sambutan** untuk menyambut kontak baru, dan **WhatsApp — Pengingat Faktur lewat WhatsApp**.
+
+## Mencoba pada satu penawaran
+
+Selalu coba dulu sebelum dijalankan untuk semua pelanggan.
+
+Penawaran `S00001` milik CV Kopi Sudut Kota harus sudah dikirim ke pelanggan. Bila statusnya masih **Penawaran**, buka dulu dan klik **Kirim**. Kampanye ini melewati penawaran yang belum terkirim.
+
+<Steps>
+1. Klik **Formulir Kampanye** untuk kembali ke formulirnya, lalu klik **Tes**.
+2. Di **Record Uji**, pilih `S00001`. Klik **Luncurkan**.
+3. Klik **Jalankan** di baris **Tunggu 2 hari**. Saat mencoba, Anda tidak perlu menunggu dua hari.
+4. Klik **Jalankan** di baris berikutnya, **Tanyakan penawaran**. Hasilnya tampil di baris itu (1).
+
+   <Layar nama="otomasi-pemasaran/03-uji" alt="Hasil uji kampanye pada penawaran S00001 dengan langkah Tanyakan penawaran sudah dijalankan" />
+</Steps>
+
+Di data latihan, hasilnya **Ditolak** dengan alasan **Izin nomor**. Artinya Dimas belum diberi izin kirim massal dari nomor WhatsApp itu. Inilah gunanya tes: hambatannya ketahuan sebelum kampanye berjalan. Administrator WhatsApp memberikan izinnya di pengaturan nomor.
+
+## Memulai kampanye
+
+<Steps>
+1. Buka lagi kampanyenya dari **Otomasi Pemasaran**, lalu klik **Mulai**.
+2. Baca kotak kuning (1). Isinya syarat yang belum terpenuhi untuk mengirim WhatsApp sungguhan.
+3. Selama **Mode WhatsApp** masih **Uji Coba** (3), pesannya hanya dicatat. Klik **Hentikan** (2) kapan saja untuk menghentikannya.
+
+   <Layar nama="otomasi-pemasaran/04-berjalan" alt="Kampanye berstatus Berjalan dengan Mode WhatsApp Uji Coba dan daftar syarat pengiriman" />
+</Steps>
+
+Setelah semua syarat terpenuhi, klik **Aktifkan Kirim WhatsApp**. Sejak itu pesan dikirim atas nama Anda. Bab ini tidak mencobanya karena server latihan tidak tersambung ke WhatsApp.
+
+<Hasil>
+- Kampanye **Tindak lanjut penawaran** berstatus **Berjalan** dalam mode **Uji Coba**.
+- Dimas sudah melihat hasil langkahnya pada satu penawaran, tanpa mengirim apa pun ke pelanggan.
+</Hasil>
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| Tombol **Tes** tidak ada | Kampanyenya belum punya langkah | Muat templat, atau tambahkan langkah di tab **Aktivitas** |
+| **Tes** di layar **Alur Kerja** memunculkan pesan kesalahan | Tombol di layar itu sedang bermasalah | Klik **Formulir Kampanye**, lalu pakai **Tes** di sana |
+| "Tidak lagi cocok dengan filter kampanye" | Penawarannya belum terkirim, atau sudah menjadi pesanan | Pilih penawaran berstatus **Penawaran Terkirim** |
+| **Muat Templat** tidak ada | Kampanyenya sudah berjalan | Klik **Hentikan** dulu |
+| **Peserta** tetap 0 | Belum ada penawaran berstatus **Penawaran Terkirim** | Kirim penawarannya dulu. Hanya yang sudah terkirim yang ikut |
+
+## Latihan
+
+Pelanggan membalas pesan pada hari yang sama. Apakah Dimas tetap mendapat pengingat untuk menelepon?
+
+<details>
+<summary>Cocokkan jawabannya</summary>
+
+Tidak. Langkah **Jadwalkan telepon** hanya jalan bila tidak ada balasan dalam 3 hari.
+
+</details>
+
+## Bab terkait
+
+Nomor, izin, dan mode kirimnya dijelaskan di <TautanBab id="aplikasi/whatsapp" />.
+
+<LinkCard title="Email dan SMS marketing" description="Mengirim satu pesan ke satu kelompok pelanggan." href="../email-dan-sms/" />

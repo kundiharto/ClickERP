@@ -1,0 +1,127 @@
+---
+title: 10. Tim, gaji, dokumen, dan persetujuan
+description: Nina menghitung gaji, Ratna menyetujui perjalanan dinas, dan Fajar menyimpan berita acara.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import TautanBab from '../../../components/TautanBab.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa menghitung gaji sebulan, meminta persetujuan, dan menyimpan dokumen."
+  peran="Manajer SDM, lalu semua karyawan"
+  letak="Payroll ▸ Slip Gaji · Persetujuan · Dokumen"
+  waktu="15 menit"
+>
+- Kontrak dan gaji pokok karyawan sudah diisi. Data contoh sudah memuatnya.
+- Anda masuk sebagai Nina.
+</InfoBab>
+
+## Menghitung gaji sebulan
+
+Contoh ini memakai November 2026 supaya angkanya sama kapan pun Anda berlatih.
+
+<Steps>
+1. Klik **Payroll** di menu kiri, lalu **Slip Gaji ▸ Mulai Pay Run**.
+2. Di **Struktur Gaji**, pilih **Gaji Bulanan Indonesia**.
+3. Di **Periode**, isi 1 sampai 30 November 2026, lalu klik **Lanjutkan**.
+
+   <Layar nama="tim/01-periode" alt="Jendela Pay Run Baru dengan Struktur Gaji, Periode, dan tombol Lanjutkan yang ditandai" />
+
+   Delapan slip gaji langsung dihitung.
+
+   <Layar nama="tim/02-slip" alt="Daftar delapan slip gaji November 2026 dengan total biaya perusahaan dan gaji bersih" />
+
+4. Buka satu slip untuk memeriksanya, misalnya milik Wulan. Rinciannya ada di tab **Perhitungan Gaji**.
+</Steps>
+
+<Layar nama="tim/03-slip-wulan" alt="Slip gaji Wulan Handayani dengan tab Perhitungan Gaji terbuka" />
+
+| Slip Wulan | Jumlah |
+|---|--:|
+| Gaji Pokok | Rp 5.500.000 |
+| BPJS Kesehatan 1% | −Rp 55.000 |
+| JHT 2% | −Rp 110.000 |
+| Jaminan Pensiun 1% | −Rp 55.000 |
+| PPh 21 | −Rp 28.748 |
+| **Gaji Bersih** | **Rp 5.251.252** |
+
+Sudah cocok? Sahkan dan catat pembayarannya.
+
+<Steps>
+1. Klik **Slip Gaji ▸ Pay Run**, lalu klik **Validasi** di kartu November 2026.
+
+   <Layar nama="tim/04-pay-run" alt="Kartu Pay Run November 2026 dengan tombol Validasi yang ditandai" />
+
+2. Klik **Bayar**, pilih mode **Manual**, lalu klik **Bayar** lagi.
+
+   <Layar nama="tim/05-bayar" alt="Jendela Bayar dengan mode Manual dan tombol Bayar yang ditandai" />
+</Steps>
+
+<Hasil>
+- Biaya perusahaan **Rp 68.150.526,00** dan gaji bersih **Rp 58.165.446,00** untuk 8 karyawan.
+- Status pay run menjadi **Dibayar**. ClickERP mencatat pembayarannya; transfernya tetap Anda lakukan di bank.
+</Hasil>
+
+<Aside type="caution" title="Periksa sebelum dipakai untuk gaji sungguhan">
+Tarif PPh 21 dan BPJS bisa berubah. Cocokkan hasilnya dengan konsultan pajak Anda sebelum membayar gaji sungguhan.
+</Aside>
+
+## Meminta persetujuan
+
+Fajar perlu mengunjungi calon pelanggan di Cimahi. Masuk sebagai Fajar.
+
+<Steps>
+1. Klik **Persetujuan** di menu kiri, lalu klik **Permintaan Baru** di kotak **Perjalanan Dinas**.
+2. Isi subjek, periode, dan lokasinya, lalu klik **Kirim**.
+</Steps>
+
+<Layar nama="tim/06-ajukan" alt="Permintaan perjalanan dinas dengan subjek, periode, lokasi, dan tombol Kirim yang ditandai" />
+
+Permintaannya sampai ke atasan Fajar, yaitu Ratna. Masuk sebagai Ratna.
+
+<Steps>
+1. Klik **Persetujuan** di menu kiri, lalu **Manajer ▸ Persetujuan untuk Ditinjau**.
+2. Buka permintaannya, lalu klik **Setujui**.
+</Steps>
+
+<Layar nama="tim/07-setujui" alt="Permintaan perjalanan dinas Fajar dengan tombol Setujui dan Tolak yang ditandai" />
+
+<Hasil>
+Permintaan berstatus **Disetujui**. Siapa yang menyetujui dan kapan tercatat di riwayatnya.
+</Hasil>
+
+## Menyimpan dokumen
+
+Berita acara dari klinik disimpan supaya mudah dicari. Masuk sebagai Fajar.
+
+<Steps>
+1. Klik **Dokumen** di menu kiri, lalu **Unggah**.
+2. Pilih berkasnya. Biarkan foldernya **Kotak Masuk**.
+3. Klik **Unggah**.
+</Steps>
+
+<Layar nama="tim/08-unggah" alt="Jendela Unggah File dengan folder Kotak Masuk dan tombol Unggah yang ditandai" />
+
+<Layar nama="tim/09-dokumen" alt="Daftar dokumen berisi Berita acara klinik S00002.png" />
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| **Akses Eror** saat mengeklik **Lanjutkan** | Pay run membutuhkan peran **Manajer SDM** | Minta administrator mengubah perannya |
+| Seorang karyawan tidak ikut dihitung | Kontraknya belum berjalan pada periode itu | Isi tanggal mulai kontrak dan gajinya |
+| Baris slip berwarna merah | Rekening bank belum diisi | Isi bila gaji dibayar lewat transfer. Untuk mode **Manual** boleh dibiarkan |
+| Permintaan tidak bisa dikirim | Atasan atau penyetujunya belum ditentukan | Isi **Manajer** di data karyawan, atau penyetuju di kategorinya |
+
+## Studi kasus selesai
+
+Anda sudah mengikuti satu pesanan dari permintaan pertama sampai laporan, lalu pekerjaan sesudahnya. Untuk mendalami satu bagian, buka bab aplikasinya:
+
+- <TautanBab id="aplikasi/payroll" />
+- <TautanBab id="aplikasi/persetujuan" />
+- <TautanBab id="aplikasi/dokumen" />
+- <TautanBab id="aplikasi/tanda-tangan" />
+
+<LinkCard title="Pilih jalur menurut pekerjaan Anda" description="Urutan bab yang paling berguna untuk tiap peran." href="../../peran/pemilik/" />

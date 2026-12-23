@@ -1,0 +1,111 @@
+---
+title: Langganan
+description: Menjual jasa yang ditagih berulang, melihat faktur yang terbit sendiri, serta memperpanjang atau menutup langganan di ClickERP.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa membuat langganan yang ditagih sendiri tiap periode, dan tahu cara memperpanjang atau menutupnya."
+  peran="Staf Penjualan & Pemasaran"
+  letak="Langganan ▸ Langganan"
+  waktu="10 menit"
+>
+- Anda masuk sebagai Dimas.
+- Produk **Paket Servis AC Tahunan** seharga Rp 600.000 sudah ada di data contoh.
+</InfoBab>
+
+Keempat AC di klinik sudah terpasang. Laras ingin AC itu diservis rutin tanpa harus memesan setiap kali. Dimas menawarkan paket servis tahunan untuk empat unit.
+
+## Langganan adalah penawaran dengan plan
+
+Langganan dibuat seperti penawaran biasa, ditambah dua hal:
+
+| Yang membedakan | Artinya |
+|---|---|
+| **Plan Berulang** di penawaran | Seberapa sering ditagih. Bawaannya **Bulanan** dan **Tahunan** |
+| Centang **Produk Berlangganan** di produk | Produk ini ikut ditagih tiap periode. Produk lain hanya ditagih sekali, di faktur pertama |
+
+## Membuat langganan
+
+<Steps>
+1. Klik **Langganan** di menu kiri, lalu klik **Baru**.
+2. Di **Pelanggan**, pilih **PT Klinik Sehat Bersama**.
+3. Di **Plan Berulang** (1), pilih **Tahunan**.
+4. Klik **Tambahkan Baris**. Pilih **Paket Servis AC Tahunan**, lalu isi kuantitas `4` (2).
+5. Klik ikon awan untuk menyimpan. Total satu tahun Rp 2.664.000 termasuk pajak.
+6. Setelah klinik setuju, klik **Konfirmasi** (3).
+
+   <Layar nama="langganan/01-penawaran" alt="Penawaran langganan untuk PT Klinik Sehat Bersama dengan Plan Berulang Tahunan, 4 paket servis, dan tombol Konfirmasi" />
+</Steps>
+
+Status langganannya menjadi **Dalam Proses**.
+
+## Faktur yang terbit sendiri
+
+ClickERP memeriksa langganan sekali sehari. Bila sudah waktunya, faktur dibuat dan langsung direkam. Faktur pertama terbit pada pemeriksaan pertama setelah konfirmasi.
+
+<Steps>
+1. Buka lagi langganan itu, lalu klik tab **Langganan**.
+2. Klik tombol **Faktur Langganan** (1) untuk melihat fakturnya.
+
+   <Layar nama="langganan/02-berjalan" alt="Langganan berjalan dengan satu faktur, tanggal faktur berikutnya setahun kemudian, dan MRR Rp 200.000" />
+</Steps>
+
+<Hasil>
+- Satu faktur berstatus **Terekam** dengan total Rp 2.664.000.
+- **Faktur Berikutnya** (2) maju satu tahun.
+- **MRR** (3) Rp 200.000 dan **ARR** Rp 2.400.000.
+</Hasil>
+
+MRR adalah pendapatan langganan yang diratakan per bulan. Hitungannya Rp 2.400.000 dibagi 12. ARR adalah jumlahnya dalam setahun. Keduanya belum termasuk pajak.
+
+<Aside title="Petunjuk Tagih Sekarang">
+Kotak panduan menyebut tombol **Tagih Sekarang**. Tombol itu belum termasuk dalam paket peran mana pun, jadi mungkin tidak tampil di layar Anda. Tunggu saja penagihan otomatisnya.
+</Aside>
+
+## Saat kebutuhan pelanggan berubah
+
+| Tombol | Dipakai saat | Yang terjadi |
+|---|---|---|
+| **Upsell** | Klinik menambah unit di tengah masa langganan | Penawaran tambahan dibuat, terhubung ke langganan ini |
+| **Perpanjang** | Masa langganan disambung | Penawaran baru dibuat dengan isi yang sama |
+| **Jeda** | Berhenti sementara | Penagihan berhenti sampai Anda klik **Lanjutkan** |
+| **Tutup Langganan** | Klinik berhenti | Penagihan berhenti, alasannya dicatat |
+
+Untuk menutup, klik **Tutup Langganan** (4 pada gambar di atas), lalu pilih **Alasan** (1). Bila **Tutup di Akhir Periode Berjalan** (2) dicentang, layanan tetap berjalan sampai masa yang sudah dibayar habis. Di latihan ini klik **Batal** (3).
+
+<Layar nama="langganan/03-tutup" alt="Jendela Tutup Langganan dengan alasan Tidak lagi dipakai dan pilihan tutup di akhir periode berjalan" />
+
+## Melihat pendapatan langganan
+
+Buka **Laporan ▸ Rincian MRR**. Laporan ini menjumlahkan semua langganan menurut plan. **Analisis MRR** menunjukkan perubahannya per bulan, dan **Retensi & Churn** menghitung yang bertahan dan yang berhenti.
+
+<Layar nama="langganan/04-mrr" alt="Laporan Rincian MRR dengan plan Tahunan sebesar Rp 200.000 per bulan dan Rp 2.400.000 per tahun" />
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| "Pesanan langganan harus sudah ditagih sebelum dapat di-upsell" | Faktur pertama belum terbit | Tunggu sampai besok, lalu ulangi |
+| MRR tertulis Rp 0 | Masih penawaran, atau produknya tidak dicentang **Produk Berlangganan** | Klik **Konfirmasi**, atau minta administrator mencentangnya di produk |
+| Tab **Langganan** tidak ada | **Plan Berulang** kosong | Pilih plan sebelum mengonfirmasi |
+| Pelanggan tidak tertagih otomatis lewat kartu | Belum tersedia | Catat pembayarannya di faktur seperti biasa |
+
+## Latihan
+
+CV Kopi Sudut Kota ingin servis untuk 1 AC dengan plan **Tahunan**. Berapa MRR-nya? Coba buat penawarannya tanpa dikonfirmasi.
+
+<details>
+<summary>Cocokkan jawabannya</summary>
+
+Sebelum pajak Rp 600.000, pajak Rp 66.000, total Rp 666.000. Setelah dikonfirmasi, MRR-nya Rp 600.000 ÷ 12 = **Rp 50.000**.
+
+</details>
+
+## Bab terkait
+
+<LinkCard title="Penawaran dan pesanan" description="Dasar membuat penawaran, diskon, dan konfirmasi." href="../penawaran-dan-pesanan/" />
+<LinkCard title="Prospek dan CRM" description="Mencatat calon pelanggan langganan berikutnya." href="../crm/" />

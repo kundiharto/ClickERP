@@ -1,0 +1,116 @@
+---
+title: Dossier dan Product 360°
+description: Melihat apa yang belum lengkap dari sebuah produk, mengisi spesifikasinya, dan memastikan angkanya benar.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa melihat semua informasi sebuah produk di satu layar dan melengkapi spesifikasinya."
+  peran="Administrator atau pengelola produk, dan teknisi. Penjualan bisa melihat hasilnya"
+  letak="Produk Intelijen ▸ Produk ▸ Dossier Produk"
+  waktu="15 menit"
+>
+- Produk AC Split 1 PK sudah ada.
+- Fajar mempunyai hak **PI — Verifikator Teknis**.
+</InfoBab>
+
+Seorang pelanggan bertanya berapa berat unit AC dan listrik yang dibutuhkan. Dimas tidak menemukan jawabannya di ClickERP. Ratna lalu melengkapi datanya dari brosur pabrik.
+
+Dossier berarti kumpulan informasi tentang satu produk: spesifikasi, dokumen, kegunaan, dan pertanyaan yang sering diajukan.
+
+## Melihat yang masih kurang
+
+<Steps>
+1. Masuk sebagai Ratna. Buka **Produk Intelijen ▸ Produk ▸ Dossier Produk**, lalu buka **AC Split 1 PK**.
+2. Klik **Product 360°**.
+
+   <Layar nama="dossier/01-360" alt="Product 360° AC Split 1 PK dengan kelengkapan dossier 0 persen dan daftar langkah yang disarankan" />
+</Steps>
+
+Kelengkapan dossiernya masih 0% (1). Kotak **Langkah Anda / Disarankan** menyebutkan apa saja yang perlu diisi (2). Informasi lain dibagi ke beberapa tab (3), misalnya **Teknis**, **Komersial**, dan **Linimasa**.
+
+Biaya beli ada di tab **Pemasok & Biaya**. Bagian penjualan tidak melihat tab ini.
+
+## Mengisi spesifikasi dari brosur pabrik
+
+<Steps>
+1. Klik **Buka Produk**, lalu buka tab **Product Intelligence**.
+2. Tempel spesifikasinya di **Isian Cepat** (1), satu baris untuk satu hal:
+
+   > Catu daya: 220 V, 1 fasa
+   > Berat: 9 kg
+   > Suhu operasi: 16-43 °C
+
+3. Klik **Baca Teks**, periksa hasilnya, lalu klik **Terapkan** (2).
+
+   <Layar nama="dossier/02-tempel" alt="Tiga spesifikasi AC yang terbaca dari teks tempelan: catu daya, berat, dan suhu operasi" />
+</Steps>
+
+Nama di depan titik dua harus sudah ada di **Konfigurasi ▸ Atribut Spesifikasi**. Yang belum ada akan dilewati. Administrator bisa menambahkannya.
+
+Tombol **Aplikasi** dan **FAQ** di tab yang sama dipakai untuk mencatat kegunaan produk dan pertanyaan pelanggan.
+
+## Memastikan angkanya benar
+
+<Steps>
+1. Masuk sebagai Fajar. Buka **Produk Intelijen ▸ Produk ▸ Spesifikasi Produk**. Daftarnya disaring ke spesifikasi yang belum diverifikasi (1).
+
+   <Layar nama="dossier/03-periksa" alt="Daftar tiga spesifikasi AC yang belum diverifikasi" />
+
+2. Cocokkan setiap nilai dengan brosur pabrik. Bila ada yang salah, klik barisnya dan perbaiki langsung di daftar.
+3. Buka lagi **Product 360°** produk ini, lalu klik tab **Teknis**.
+
+   <Layar nama="dossier/04-teknis" alt="Tab Teknis Product 360° berisi spesifikasi AC yang baru diisi" />
+</Steps>
+
+<Aside type="caution" title="Tanda terverifikasi belum bisa diberikan">
+ClickERP mempunyai tanda **Terverifikasi** untuk spesifikasi. Saat bab ini ditulis, tombolnya belum bisa dibuka dari daftar di atas. Sepakati dulu siapa yang memeriksa angkanya sebelum dipakai menjawab pelanggan.
+</Aside>
+
+<Hasil>
+- Tiga spesifikasi AC tersimpan dan tampil di **Product 360°**.
+- Dimas bisa menjawab pertanyaan pelanggan tentang berat dan listrik dari satu layar.
+</Hasil>
+
+## Cara menghitung kelengkapan
+
+| Bagian | Bobot |
+|---|--:|
+| Spesifikasi inti | 35 |
+| Merek, model, dan nomor part | 20 |
+| Dokumen produk | 20 |
+| Spesifikasi yang sudah diverifikasi | 10 |
+| Kegunaan dan FAQ | 10 |
+| Deskripsi penjualan | 5 |
+| Jumlah | **100** |
+
+<Aside title="Bila spesifikasi berubah">
+Mengubah nilai yang sudah diverifikasi akan membatalkan verifikasinya, dan nomor revisi produk bertambah. Penawaran yang masih terbuka muncul di **Dampak Perubahan Spesifikasi** supaya bisa diperiksa.
+</Aside>
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| Kotak **Isian Cepat** tidak punya kolom untuk menempel | Anda hanya boleh melihat produk ini | Minta orang yang boleh mengubah produk, seperti Ratna |
+| Satu baris tempelan tidak terbaca | Nama spesifikasinya belum terdaftar | Pakai nama yang ada, atau minta Administrator menambahkannya |
+| "Belum ada atribut bertanda Spesifikasi Inti" | Kategori produknya belum punya daftar spesifikasi wajib | Administrator mengaturnya di **Konfigurasi ▸ Atribut Spesifikasi** |
+
+## Latihan
+
+Pabrik mengirim brosur baru. Berat AC berubah dari 9 kg menjadi 8,5 kg. Di mana Ratna mengganti nilainya, dan bagian mana yang perlu diberi tahu?
+
+<details>
+<summary>Cocokkan jawabannya</summary>
+
+Di **Produk Intelijen ▸ Produk ▸ Spesifikasi Produk**, pada baris **Berat**. Fajar perlu memeriksa angka barunya, dan Dimas perlu tahu karena angka itu dipakai untuk menjawab pelanggan.
+
+</details>
+
+## Bab terkait
+
+<LinkCard title="Inquiry dan kelayakan produk" description="Bagaimana data produk dipakai saat menjawab pelanggan." href="../inquiry/" />
+<LinkCard title="Studio komunikasi pemasaran" description="Memakai data produk untuk membuat brosur." href="../studio-kreatif/" />

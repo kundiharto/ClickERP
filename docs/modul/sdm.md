@@ -2,7 +2,7 @@
 
 Penggajian dan penilaian kinerja, dengan data gaji yang hanya terlihat oleh peran SDM yang berhak.
 
-[← Kembali ke README](../../README.md) · [Semua dokumen](../README.md)
+[← Kembali ke README](../../README.md) · [Semua dokumen](../README.md) · [Tutorial langkah demi langkah](../../tutorial/README.md)
 
 | Modul | Kegunaan |
 |---|---|

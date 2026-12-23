@@ -1,0 +1,111 @@
+---
+title: WhatsApp
+description: Mengirim penawaran dan faktur lewat WhatsApp langsung dari dokumennya, lalu melihat riwayatnya.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import TautanBab from '../../../components/TautanBab.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa menyiapkan pesan WhatsApp dari penawaran dan melihat riwayat kirimnya."
+  peran="Staf Penjualan & Pemasaran, dan administrator untuk pengaturannya"
+  letak="Tombol Kirim WA di penawaran dan faktur"
+  waktu="10 menit"
+>
+- Nomor WhatsApp perusahaan tersambung lewat **OmniCRM**, layanan terpisah yang mengirim pesannya. Tanpa itu, ClickERP hanya mencatat pesan.
+- Di data latihan, Dimas sudah diberi satu nomor contoh yang tidak tersambung ke mana pun.
+</InfoBab>
+
+Dimas ingin mengabari PT Klinik Sehat Bersama soal S00002 lewat WhatsApp. Perusahaannya masih memakai mode **Uji Coba**, jadi pesannya dicatat tanpa benar-benar dikirim.
+
+## Menyiapkan pesan
+
+<Steps>
+1. Masuk sebagai Dimas. Buka pesanan **S00002**, lalu klik **Kirim WA**.
+2. Periksa nomor pengirim (1) dan templatnya (2). Nama dan nomor pelanggan diambil dari dokumen.
+3. Baca pesannya (3). Teksnya boleh Anda ubah.
+4. Klik **Catat Uji Coba** (4).
+
+   <Layar nama="whatsapp/01-tulis" alt="Jendela Kirim WhatsApp untuk S00002 dalam mode Uji Coba dengan nomor pengirim, templat, isi pesan, dan tombol Catat Uji Coba yang ditandai" />
+</Steps>
+
+Pada contoh ini ada peringatan kuning karena nomor pelanggannya telepon kantor. Di pekerjaan sehari-hari, isi nomor HP penerima dulu.
+
+Kotak di atas pesan perlu dibaca sebelum mengirim:
+
+| Warna | Artinya |
+|---|---|
+| Biru | Mode **Uji Coba**: tidak ada yang terkirim |
+| Kuning | Ada yang perlu diperiksa, misalnya nomornya tampak seperti telepon kantor |
+| Merah | Belum bisa dikirim. Alasannya tertulis di dalam kotak |
+
+<Hasil>
+Tombol **WA** dengan angka 1 muncul di atas pesanan.
+</Hasil>
+
+## Melihat riwayat
+
+Klik tombol **WA** di atas pesanan. Setiap pesan mencatat pengirim, waktu, isi, dan statusnya (1).
+
+<Layar nama="whatsapp/02-riwayat" alt="Riwayat WhatsApp pesanan S00002 berisi satu pesan berstatus Uji Coba" />
+
+Setelah pengiriman sungguhan menyala, status ini berganti mengikuti pesannya: **Antre**, **Terkirim**, **Sampai**, lalu **Dibaca**. Balasan pelanggan juga tampil di sini.
+
+## Mengatur pengiriman
+
+Bagian ini untuk administrator. Ratna melihat semua pesan di **WhatsApp ▸ Log Pesan**.
+
+<Layar nama="whatsapp/03-log" alt="Log Pesan WhatsApp berisi pesan uji coba yang dibuat Dimas" />
+
+Mode kirim diatur per jenis dokumen di **WhatsApp ▸ Konfigurasi ▸ Mode Kirim per Dokumen**.
+
+<Layar nama="whatsapp/04-mode" alt="Daftar Mode Kirim per Dokumen untuk penawaran dan faktur" />
+
+| Mode | Yang terjadi |
+|---|---|
+| **Mati** | Tombol **Kirim WA** tidak tampil |
+| **Uji Coba (tidak dikirim)** | Pesan dicatat, tidak dikirim. Ini bawaannya |
+| **Kirim Manual** | Pesan dikirim saat seseorang mengeklik **Kirim** |
+| **Manual + Otomatis** | Ditambah pesan dari <TautanBab id="aplikasi/otomasi-pemasaran" /> |
+
+Sebelum memilih **Kirim Manual**, siapkan tiga hal di **Konfigurasi**:
+
+<Steps>
+1. **Nomor WhatsApp**: nomor yang boleh dipakai.
+2. **Pasangan Pengguna**: akun ClickERP mana milik siapa di OmniCRM.
+3. **Izin Nomor**: siapa boleh mengirim dari nomor mana.
+</Steps>
+
+<Aside type="caution" title="Kirim Manual mengirim ke pelanggan sungguhan">
+Coba dulu dengan **Uji Coba** sampai isi pesannya benar. Di latihan ini, jangan mengubah modenya.
+</Aside>
+
+Sales sedang cuti? Manajer penjualan menunjuk pengganti beserta tanggalnya di **WhatsApp ▸ Delegasi**. Haknya berakhir sendiri.
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| "Anda tidak punya izin yang berlaku untuk mengirim dari …" | Anda belum diberi izin memakai nomor itu | Minta administrator menambahkannya di **Izin Nomor** |
+| "Akun Anda belum dipasangkan dengan OmniCRM" | Akun Anda belum ada di **Pasangan Pengguna** | Minta administrator memasangkannya |
+| "Dokumen ini milik …" | Penawaran itu dipegang sales lain | Minta manajer penjualan mengisi **Delegasi** |
+| "Nomor ini tampak seperti telepon kantor" | Nomor pelanggan bukan nomor HP | Ganti **Nomor WhatsApp Penerima** dengan nomor HP pelanggan |
+| "Pelanggan berhenti menerima promosi" | Pelanggan pernah meminta STOP | Pilih templat transaksi atau negosiasi |
+| PDF tidak bisa dilampirkan | Alamat publik ClickERP belum diisi | Minta administrator mengisinya |
+
+## Latihan
+
+Status pesan Dimas adalah **Uji Coba**. Apakah pelanggan sudah menerimanya?
+
+<details>
+<summary>Cocokkan jawabannya</summary>
+
+Belum. Pesannya hanya tercatat di ClickERP. Kirim lewat email dengan tombol **Kirim**, atau tunggu sampai administrator menyalakan **Kirim Manual**.
+
+</details>
+
+## Bab terkait
+
+<LinkCard title="Penawaran dan pesanan" description="Menyusun penawaran sebelum dikirim, dan membuat templat pesan milik Anda." href="../penawaran-dan-pesanan/" />

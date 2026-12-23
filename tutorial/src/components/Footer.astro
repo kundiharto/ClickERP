@@ -1,0 +1,20 @@
+---
+import EditLink from 'virtual:starlight/components/EditLink';
+import LastUpdated from 'virtual:starlight/components/LastUpdated';
+import Pagination from 'virtual:starlight/components/Pagination';
+const repo = 'https://github.com/kundiharto/ClickERP';
+---
+<footer>
+  <div class="meta"><EditLink /><LastUpdated /></div>
+  <Pagination />
+  <p class="kaki">
+    PT Sejuk Karya Nusantara, orang, dan angka di tutorial ini rekaan.{' '}
+    <a href={`${repo}/blob/master/NOTICE.md`}>Hak cipta dan komponen sumber terbuka</a>
+  </p>
+</footer>
+<style>
+  footer { display: flex; flex-direction: column; gap: 1.5rem; }
+  .meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 3rem; margin-top: 3rem; font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); }
+  .kaki { margin: .5rem 0 1rem; padding-top: 1.25rem; border-top: 1px solid var(--ck-border); font-size: var(--sl-text-xs); color: var(--sl-color-gray-3); }
+  .kaki a { color: inherit; }
+</style>

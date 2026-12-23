@@ -1,0 +1,102 @@
+---
+title: Mutasi dan rekonsiliasi bank
+description: Mengimpor mutasi rekening dan mencocokkannya dengan faktur, tagihan, dan biaya di ClickERP.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa memasukkan mutasi rekening dan memastikan setiap rupiah di bank punya catatannya."
+  peran="Keuangan"
+  letak="Keuangan & Akuntansi ▸ Akuntansi ▸ Impor Mutasi Bank dan Rekonsiliasi"
+  waktu="10 menit"
+>
+- Faktur **INV/2026/00001** sudah dicatat lunas, dan tagihan DMD-0412 belum dibayar.
+- Unduh <a href={`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}berkas/mutasi-bank-contoh.csv`} download>berkas mutasi contoh</a>. Isinya tiga transaksi karangan.
+- Anda masuk sebagai Maya.
+</InfoBab>
+
+Maya mengunduh mutasi rekening dari situs bank. Ada uang masuk dari klinik, transfer ke pemasok, dan biaya administrasi. Ketiganya harus cocok dengan pembukuan.
+
+**Rekonsiliasi** berarti memasangkan setiap baris di rekening bank dengan catatan di ClickERP.
+
+## Mengimpor mutasi
+
+<Steps>
+1. Klik **Keuangan & Akuntansi**, lalu **Akuntansi ▸ Impor Mutasi Bank**.
+2. Pilih **Jurnal**: Bank. Unggah berkasnya di **File mutasi**.
+3. Klik **Uji**. ClickERP membaca berkas tanpa menyimpan apa pun. Hasilnya tampil di bagian bawah jendela: 3 baris terbaca, 3 baru, 0 duplikat.
+4. Bila sudah benar, klik **Impor**.
+</Steps>
+
+<Layar nama="bank/01-impor" alt="Jendela Impor Mutasi Bank dengan jurnal, berkas yang dipilih, tombol Uji, dan tombol Impor yang ditandai" />
+
+<Aside title="Bila kolomnya tidak dikenali">
+Isi bagian **Pemetaan Kolom** dengan judul kolom di berkas Anda, misalnya `Tanggal Transaksi`. Berkas contoh memakai judul tanggal, keterangan, debet, dan kredit, yang dikenali sendiri. Pastikan juga **Pemisah desimal** sesuai dengan berkas bank Anda.
+</Aside>
+
+## Mencocokkan otomatis
+
+<Steps>
+1. Klik **Akuntansi ▸ Rekonsiliasi**. Ketiga transaksi menunggu dicocokkan.
+
+   <Layar nama="bank/02-daftar" alt="Layar rekonsiliasi berisi tiga transaksi dengan tombol Rekonsiliasi otomatis dan Rekonsiliasi per baris yang ditandai" ket="1: mencocokkan sekaligus. 2: mencocokkan satu baris." />
+
+2. Klik **Rekonsiliasi otomatis**. ClickERP menampilkan pasangan yang ditemukan. Belum ada yang dibukukan.
+3. Periksa setiap pasangan. Yang bertanda **Perlu dicek** tidak dicentang sampai Anda setuju.
+4. Klik tombol **Rekonsiliasi … transaksi**.
+
+   <Layar nama="bank/03-pratinjau" alt="Pratinjau rekonsiliasi otomatis dengan pasangan yang dicentang dan tombol untuk menjalankannya" />
+</Steps>
+
+<Hasil>
+Dua transaksi langsung cocok, karena nomor dan jumlahnya sama dengan yang ada di pembukuan:
+
+- Uang masuk **Rp 45.232.500,00** dengan pembayaran faktur **INV/2026/00001**.
+- Uang keluar **Rp 14.208.000,00** dengan tagihan **DMD-0412**. Tagihan itu sekarang lunas.
+
+Tinggal satu transaksi yang tersisa, yaitu biaya administrasi.
+</Hasil>
+
+## Mencatat biaya bank
+
+Biaya administrasi tidak punya tagihan, jadi langsung diberi akun.
+
+<Steps>
+1. Pada baris **BIAYA ADMINISTRASI BANK**, klik **Rekonsiliasi**.
+2. Di **Selisih / akun (Set Akun)**, ketik `Administrasi Bank`, lalu pilih 65110020 Biaya Administrasi Bank.
+3. Klik **Validasi**.
+</Steps>
+
+<Layar nama="bank/04-biaya" alt="Panel rekonsiliasi biaya administrasi bank dengan akun 65110020 dan tombol Validasi yang ditandai" />
+
+<Hasil>
+Layar menampilkan **Semua transaksi sudah direkonsiliasi**. Saldo bank di ClickERP kini punya dasar yang jelas.
+</Hasil>
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| Transaksinya sudah pernah diimpor | Berkas yang sama diunggah lagi | Biarkan. Duplikat dilewati saat impor |
+| **Tidak ada saran** pada satu baris | Nomor dan jumlahnya tidak cocok dengan apa pun | Cari nomor, mitra, atau jumlahnya di kotak pencarian |
+| Salah memasangkan | – | Klik **tampilkan semua**, lalu **Batalkan** di baris itu |
+| Jumlah di bank lebih kecil karena dipotong biaya | Ada selisih | Pilih dokumennya, lalu isi akun selisih dengan akun biaya bank |
+
+## Latihan
+
+Bank memotong biaya transfer Rp 6.500 yang tidak ada tagihannya. Bagaimana mencatatnya?
+
+<details>
+<summary>Cocokkan jawabannya</summary>
+
+Klik **Rekonsiliasi** di baris itu, pilih akun 65110020 Biaya Administrasi Bank, lalu **Validasi**.
+
+</details>
+
+## Bab terkait
+
+<LinkCard title="Tagihan vendor dan pembayaran batch" description="Membayar tagihan sebelum mutasinya datang." href="../tagihan-vendor/" />
+<LinkCard title="Laporan keuangan dan tutup buku" description="Memeriksa saldo setelah bank cocok." href="../laporan-dan-tutup-buku/" />

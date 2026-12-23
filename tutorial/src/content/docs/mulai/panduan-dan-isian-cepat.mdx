@@ -1,0 +1,75 @@
+---
+title: Panduan di layar dan isian cepat
+description: Mengikuti petunjuk di setiap dokumen dan mengurangi ketikan.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda tahu langkah berikutnya di setiap dokumen dan bisa mengisi dokumen dari pesan yang ditempel."
+  peran="Semua orang"
+  letak="Kotak panduan di atas dokumen · kotak Isian Cepat"
+  waktu="5 menit"
+>
+- Anda sudah [mengenal layar](../masuk-dan-layar/).
+</InfoBab>
+
+## Mengikuti panduan di layar
+
+Banyak dokumen menampilkan kotak berjudul **Langkah Anda** di bagian atas. Isinya keadaan dokumen saat ini dan tombol yang perlu diklik berikutnya. Tombol itu diberi garis ungu.
+
+<Layar nama="tim/03-slip-wulan" alt="Slip gaji dengan kotak Langkah Anda berisi dua langkah, serta tombol Hitung dan Validasi yang bergaris ungu" />
+
+| Tulisan di kotak | Artinya |
+|---|---|
+| **Langkah Anda** | Ada yang perlu Anda kerjakan |
+| **Perhatian** | Ada masalah atau risiko yang sebaiknya diperiksa |
+| **Aman** | Sudah beres, tidak perlu tindakan |
+| **Info** | Keterangan tambahan |
+
+Sudah hafal alurnya? Klik **Sembunyikan panduan**. Untuk memunculkannya lagi, klik **Tampilkan panduan**.
+
+<Aside title="Panduannya belum berganti?">
+Isinya mengikuti data yang sudah disimpan. Simpan dokumennya, lalu muat ulang halaman.
+</Aside>
+
+## Memahami tanda di isian
+
+- **Garis bawah berwarna** saat menyimpan berarti isian itu wajib diisi.
+- **Tanda tanya kecil** di sebelah nama isian menjelaskan artinya. Arahkan kursor ke sana.
+- Isian yang bisa ditebak sudah terisi sendiri, misalnya alamat dan termin pembayaran pelanggan. Ubah hanya bila perlu.
+
+## Mengisi dari pesan yang ditempel
+
+Beberapa dokumen, misalnya **Inquiry**, punya kotak **Isian Cepat**. Anda menempel pesan pelanggan dan ClickERP mengisikan bagian-bagiannya.
+
+<Steps>
+1. Salin pesan dari WhatsApp atau email.
+2. Tempel di kotak **Isian Cepat**, lalu klik **Baca Teks**.
+
+   <Layar nama="prospek/01-tempel" alt="Pesan pelanggan ditempel di kotak Isian Cepat dengan tombol Baca Teks" />
+
+3. Periksa hasilnya. Bagian yang meragukan diberi tanda **Perlu dicek**.
+
+   <Layar nama="prospek/02-hasil-bacaan" alt="Hasil bacaan Isian Cepat sebelum diterapkan" />
+
+4. Klik **Terapkan**.
+</Steps>
+
+<Hasil>
+Dokumen terisi dan tersimpan. Isian yang sudah ada tidak diubah, kecuali Anda mencentang **Timpa**.
+</Hasil>
+
+Isian Cepat bekerja tanpa layanan AI, jadi bisa dipakai sejak hari pertama. Contoh lengkapnya ada di [studi kasus 1](../../kasus/1-permintaan/).
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| Kotak **Isian Cepat** tidak ada | Tidak semua dokumen memilikinya | Isi seperti biasa |
+| Sebagian isi pesan tidak terbaca | Pesannya tidak menyebut dengan jelas | Lengkapi sendiri setelah klik **Terapkan** |
+| Tidak ada kotak panduan | Disembunyikan, atau tidak ada yang perlu dikerjakan | Klik **Tampilkan panduan** bila ada |
+
+<LinkCard title="Lanjut: Pengguna, peran, dan keamanan masuk" description="Tambahkan rekan kerja dan tentukan apa yang boleh mereka buka." href="../pengguna-dan-peran/" />

@@ -1,0 +1,106 @@
+---
+title: Administrasi sistem
+description: Mengimpor dan mengekspor data, mengatur ClickERP, dan memeriksa kesiapan sebelum dipakai sungguhan.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import TautanBab from '../../../components/TautanBab.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa memasukkan data dari Excel dan mengetahui apa yang harus dirawat."
+  peran="Administrator"
+  letak="Pengaturan ▸ ClickERP"
+  waktu="12 menit"
+>
+- Anda masuk sebagai administrator.
+</InfoBab>
+
+Bab ini untuk orang yang merawat ClickERP di perusahaan Anda. Cara menambah pengguna ada di <TautanBab id="mulai/pengguna-dan-peran" />.
+
+## Memasukkan banyak data sekaligus
+
+Punya daftar pelanggan di Excel? Tidak perlu diketik ulang.
+
+<Steps>
+1. Simpan daftarnya sebagai berkas CSV atau XLSX. Baris pertama berisi nama kolom, misalnya Nama, Telepon, Email, dan Kota.
+2. Masuk sebagai administrator. Buka **Kontak**, klik ikon gerigi, lalu pilih **Impor**.
+3. Unggah berkasnya. Cocokkan setiap kolom dengan isian di ClickERP.
+4. Klik **Tes** (1). Belum ada data yang masuk pada tahap ini.
+
+   <Layar nama="administrasi/01-impor" alt="Halaman impor kontak dengan kolom berkas yang dicocokkan ke isian ClickERP" />
+
+5. Bila muncul **Segalanya tampak sah**, klik **Impor** (2 pada gambar di atas).
+
+   <Layar nama="administrasi/02-uji" alt="Hasil uji impor yang menyatakan data siap dimasukkan" />
+</Steps>
+
+<Aside type="tip" title="Coba dengan lima baris dulu">
+Data yang sudah masuk harus dihapus satu per satu bila keliru. Uji dengan beberapa baris, periksa hasilnya, baru masukkan semuanya.
+</Aside>
+
+## Mengeluarkan data
+
+<Steps>
+1. Buka daftarnya, lalu centang baris yang diperlukan.
+2. Klik **Tindakan**, lalu pilih **Ekspor**.
+3. Pilih kolomnya dengan tanda **+**, tentukan **Format**, lalu klik **Ekspor**.
+
+   <Layar nama="administrasi/03-ekspor" alt="Jendela ekspor data dengan pilihan kolom" />
+</Steps>
+
+Berkas hasil ekspor tidak lagi dilindungi hak akses. Simpan di tempat yang aman, terutama bila isinya data pelanggan atau gaji.
+
+## Pengaturan ClickERP
+
+Semuanya dikumpulkan di **Pengaturan ▸ ClickERP**.
+
+<Layar nama="administrasi/04-menu" alt="Menu ClickERP di Pengaturan" />
+
+| Menu | Untuk |
+|---|---|
+| **Pengguna & Peran** | Menambah orang dan mengatur aksesnya |
+| **AI** | Kunci dan batas pemakaian AI |
+| **Gerbang Persetujuan** | Dokumen yang harus disetujui dulu |
+| **Dokumen** dan **Sentralisasi File** | Tempat lampiran disimpan otomatis |
+| **WhatsApp** | Nomor, izin, dan mode pengiriman |
+| **Format Penawaran** | Isi surat penawaran |
+| **Planning** | Aturan jadwal shift |
+| **Isian Cepat** | Bantuan mengisi formulir lebih cepat |
+| **Preset Isian** | Isian awal untuk formulir |
+
+## Pemeriksaan sebelum dipakai sungguhan
+
+- Setiap orang punya akun sendiri. Jangan memakai satu akun bersama.
+- Kata sandi administrator sudah diganti dan verifikasi dua langkahnya aktif.
+- Alamat ClickERP memakai HTTPS.
+- Pencadangan berjalan setiap hari dan disimpan di tempat lain.
+- Cadangannya sudah pernah dicoba dipulihkan. Cadangan yang belum pernah diuji belum tentu bisa dipakai.
+- WhatsApp tetap dalam mode **Uji Coba** sampai izin pelanggan siap.
+
+Langkah teknisnya ada di [Panduan Instalasi](https://github.com/kundiharto/ClickERP/blob/master/docs/INSTALASI.md).
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| Impor menolak satu kolom | Isinya tidak cocok, misalnya tanggal ditulis sebagai teks | Perbaiki berkasnya, lalu uji lagi |
+| Kontak menjadi ganda | Berkas yang sama diimpor dua kali | Gabungkan kontaknya, lihat <TautanBab id="aplikasi/kontak" /> |
+| Seorang karyawan keluar | – | Arsipkan akunnya. Jangan dihapus, supaya riwayatnya tetap ada |
+
+## Latihan
+
+Anda akan memasukkan 500 produk dari Excel. Apa yang dilakukan sebelum mengklik **Impor**?
+
+<details>
+<summary>Cocokkan jawabannya</summary>
+
+Uji berkasnya lebih dulu, lalu coba impor beberapa baris saja dan periksa hasilnya.
+
+</details>
+
+## Bab terkait
+
+<LinkCard title="Pengguna dan peran" description="Menambah orang dan memilih aksesnya." href="../../mulai/pengguna-dan-peran/" />
+<LinkCard title="Studio" description="Laporan, otomasi, dan kolom tambahan." href="../studio/" />

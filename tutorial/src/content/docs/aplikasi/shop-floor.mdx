@@ -1,0 +1,115 @@
+---
+title: Shop Floor
+description: Mengerjakan order produksi dari layar kerja operator di ClickERP, dan jalan lain bila layarnya berhenti.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa mencatat pekerjaan rakit, waktu kerja, dan pemeriksaannya dari satu layar."
+  peran="Manajer Produksi atau administrator (baca catatan di bawah)"
+  letak="Manufaktur ▸ Operasi ▸ Shop Floor"
+  waktu="10 menit"
+>
+- Ada order produksi 2 unit Pembersih Udara SK-200 yang sudah dikonfirmasi. Agus membuatnya di awal latihan.
+- Data contoh gudang sudah dimuat, jadi komponennya tersedia.
+- Layar Shop Floor dibuka sebagai Ratna.
+</InfoBab>
+
+Shop Floor dibuat untuk layar sentuh di meja rakit. Tulisannya besar, dan yang tampil hanya pekerjaan yang siap dikerjakan.
+
+<Aside type="danger" title="Layar ini belum bisa dipakai penuh oleh Supervisor Produksi">
+Di akun Agus, layar berhenti diperbarui setelah **Mulai** diklik. Muncul pesan tentang isian `next_appraisal_date` yang tidak tersedia. Waktu kerjanya tetap mulai dihitung di belakang layar. Ini cacat yang sudah dikenal. Sampai diperbaiki, Agus memakai formulir order produksi. Caranya ada di [bagian akhir bab ini](#jalan-lain-untuk-agus).
+</Aside>
+
+## Menyiapkan layar
+
+Cukup sekali di setiap perangkat.
+
+<Steps>
+1. Agus membuat order produksi 2 unit SK-200 lewat **Manufaktur ▸ Baru**, lalu mengklik **Konfirmasi**.
+2. Sebagai Ratna, klik **Manufaktur**, lalu **Operasi ▸ Shop Floor**.
+3. Pada pertanyaan **Aktifkan Work Center**, centang **Meja Rakit**, lalu klik **Konfirmasi**. Meja itu menjadi tab di bagian atas.
+4. Klik **Edit Operator** di kiri bawah, centang orang yang bekerja di sini, lalu klik **Selesai**.
+</Steps>
+
+## Mengerjakan satu order
+
+<Steps>
+1. Klik nama Anda di daftar **Operator**, lalu klik tab **Meja Rakit**.
+
+   <Layar nama="shop-floor/01-kartu" alt="Shop Floor dengan tab Meja Rakit, operator Ratna Wijaya, dan tombol Mulai di kartu Rakit SK-200 yang ditandai" ket="1: tempat kerja. 2: siapa yang bekerja. 3: mulai menghitung waktu." />
+
+2. Klik **Mulai**. Penghitung waktu berjalan. Klik **Jeda** saat istirahat.
+3. Klik langkah **Uji nyala dan suara kipas**. Kerjakan ujinya, tulis catatan bila perlu, lalu klik **Validasi**.
+
+   <Layar nama="shop-floor/02-langkah" alt="Jendela langkah Uji nyala dan suara kipas dengan kolom catatan dan tombol Validasi yang ditandai" />
+
+4. Isi **Jumlah dikerjakan** dengan 2.
+
+   <Layar nama="shop-floor/03-berjalan" alt="Kartu pekerjaan yang sedang berjalan dengan tombol Jeda, langkah yang sudah selesai, jumlah 2, dan tombol Tandai Selesai yang ditandai" ket="1: hentikan waktu sementara. 2: pemeriksaan sudah lulus. 3: jumlah jadi. 4: pekerjaan selesai." />
+
+5. Klik **Tandai Selesai**. Kartunya hilang dari **Meja Rakit**.
+6. Buka tab **Ringkasan**, lalu klik **Tutup Produksi**.
+</Steps>
+
+<Layar nama="shop-floor/04-tutup" alt="Tab Ringkasan dengan order WH/MO/00002 berstatus Siap Ditutup dan tombol Tutup Produksi yang ditandai" />
+
+<Hasil>
+Muncul pesan bahwa **WH/MO/00002** ditutup. Dua unit masuk ke stok, dan hasil ujinya tercatat di aplikasi **Mutu**.
+</Hasil>
+
+## Tombol Opsi
+
+Tombol **Opsi** di setiap kartu dipakai bila ada kejadian di luar rencana.
+
+| Pilihan | Gunanya |
+|---|---|
+| **Blokir** | Hentikan pekerjaan dan catat alasannya |
+| **Buat Peringatan Mutu** | Laporkan masalah mutu |
+| **Minta Perawatan** | Laporkan alat yang rusak |
+| **Tambah Komponen** | Catat bahan tambahan yang terpakai |
+| **Catat** | Tinggalkan pesan di order produksi |
+
+Di bab ini kami hanya membuka daftarnya, tidak menjalankan tiap pilihan.
+
+## Jalan lain untuk Agus
+
+Hasil akhirnya sama. Hanya layarnya yang berbeda.
+
+<Steps>
+1. Klik **Manufaktur**, lalu buka order produksinya.
+2. Klik **Mulai**.
+3. Klik **Mutu** di menu kiri, buka pemeriksaannya, lalu klik **Lulus** atau **Gagal**.
+4. Kembali ke order produksi, periksa kuantitasnya, lalu klik **Produce**.
+</Steps>
+
+Gambar tiap langkahnya ada di [Merakit dan memeriksa mutu](../../kasus/5-produksi/).
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| Muncul pesan tentang `next_appraisal_date` | Cacat untuk akun Supervisor Produksi | Pakai formulir order produksi, seperti di atas |
+| Order tidak ada di **Ringkasan** | Saringan **MO Siap** menyembunyikan yang belum siap | Hapus saringan **MO Siap** di kotak cari |
+| Tombol **Tandai Selesai** pucat | Pekerjaannya belum dimulai | Klik **Mulai** dulu |
+| Tab meja kerja tidak ada | Meja itu belum diaktifkan di perangkat ini | Klik tanda **+** di samping tab, lalu centang mejanya |
+
+Bila operator diberi PIN, layar memintanya saat namanya dipilih. Pegawai di data contoh tidak memakai PIN.
+
+## Latihan
+
+Setelah **Mulai**, klik **Jeda**, tunggu sebentar, lalu lihat tombolnya. Apa tulisannya sekarang?
+
+<details>
+<summary>Cocokkan jawabannya</summary>
+
+**Lanjutkan**. Penghitung waktunya berhenti sampai tombol itu diklik.
+
+</details>
+
+## Bab terkait
+
+<LinkCard title="Manufaktur" description="Order produksi lengkap: selesai sebagian, sisa, dan pembongkaran." href="../manufaktur/" />

@@ -1,0 +1,120 @@
+---
+title: 7. Faktur, pembayaran, dan pajak
+description: Menagih klinik, mencatat tagihan pemasok, lalu menghitung PPN bulan Desember.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa menagih pelanggan, mencatat pembayaran, dan mengetahui PPN yang harus disetor."
+  peran="Akuntan"
+  letak="Keuangan & Akuntansi ▸ Pelanggan ▸ Faktur"
+  waktu="20 menit"
+>
+- Barang sudah dikirim ke klinik. Lihat [Mengirim dan memasang](../6-pengiriman/).
+- Tiga orang terlibat: Dimas menyiapkan faktur, Bayu menyiapkan tagihan pemasok, dan Maya memeriksa lalu membukukan keduanya.
+</InfoBab>
+
+Selama masih **Draft**, faktur belum masuk pembukuan. Karena itu draf boleh disiapkan siapa saja yang berwenang, dan akuntan yang mengesahkannya.
+
+## Menagih klinik
+
+<Steps>
+1. Masuk sebagai Dimas. Buka **Penjualan**, lalu pesanan **S00002**.
+2. Klik **Buat Faktur**, biarkan **Faktur reguler**, lalu klik **Buat Draft**.
+
+   <Layar nama="faktur/01-buat" alt="Jendela Buat faktur dengan pilihan Faktur reguler dan tombol Buat Draft yang ditandai" />
+
+3. Masuk sebagai Maya. Buka **Keuangan & Akuntansi**, lalu **Pelanggan ▸ Faktur**.
+4. Buka faktur klinik. Periksa nama, termin **30 Hari**, dan barisnya, lalu klik **Konfirmasi**.
+</Steps>
+
+<Layar nama="faktur/02-draf" alt="Draf faktur untuk PT Klinik Sehat Bersama dengan tombol Konfirmasi yang ditandai" />
+
+<Hasil>
+Faktur mendapat nomor **INV/2026/00001** dan berstatus **Terekam**. Totalnya Rp 45.232.500,00.
+</Hasil>
+
+<Layar nama="faktur/03-terekam" alt="Faktur INV/2026/00001 dengan tombol Kirim, tombol Bayar, dan status Terekam yang ditandai" ket="1: kirim ke pelanggan lewat email. 2: catat uang yang masuk. 3: sudah masuk pembukuan." />
+
+## Mencatat uang masuk
+
+Klinik mentransfer penuh. Catat pembayarannya di faktur yang sama.
+
+<Steps>
+1. Klik **Bayar**.
+2. Pastikan **Jurnal** berisi **Bank** dan jumlahnya Rp 45.232.500,00.
+3. Klik **Create Payment**.
+</Steps>
+
+<Layar nama="faktur/04-bayar" alt="Jendela Bayar dengan jurnal Bank dan tombol Create Payment yang ditandai" />
+
+<Hasil>
+Faktur mendapat pita hijau **Lunas**.
+</Hasil>
+
+<Layar nama="faktur/05-lunas" alt="Faktur INV/2026/00001 dengan pita hijau Lunas" />
+
+## Mencatat tagihan pemasok
+
+<Steps>
+1. Masuk sebagai Bayu. Buka **Pembelian**, lalu **Order ▸ Order Pembelian**.
+2. Centang **P00001** dan **P00002**, lalu klik **Buat Tagihan**.
+
+   <Layar nama="faktur/06-pilih-order" alt="Dua order pembelian dicentang dengan tombol Buat Tagihan yang ditandai" />
+
+3. Masuk sebagai Maya. Buka **Keuangan & Akuntansi**, lalu **Vendor ▸ Tagihan**.
+4. Buka tagihan **PT Dingin Makmur Distribusi**, lalu cocokkan dengan kertas tagihannya.
+5. Isi **Referensi Tagihan** dengan nomor dari pemasok, misalnya `DMD-0412`, dan isi **Tanggal Tagihan**.
+6. Klik **Konfirmasi**.
+7. Ulangi untuk **CV Komponen Udara Prima** dengan referensi `KUP-0877`.
+</Steps>
+
+<Layar nama="faktur/07-tagihan" alt="Draf tagihan PT Dingin Makmur Distribusi dengan Referensi Tagihan, Tanggal Tagihan, dan tombol Konfirmasi yang ditandai" />
+
+<Hasil>
+Kedua tagihan berstatus **Terekam**: Rp 14.208.000,00 dan Rp 14.985.000,00. Jatuh temponya 30 hari lagi, jadi belum perlu dibayar.
+</Hasil>
+
+## Menghitung PPN
+
+PPN yang disetor adalah PPN dari penjualan dikurangi PPN dari pembelian. PPN pembelian hanya bisa dikurangkan bila nomor faktur pajaknya terisi.
+
+<Steps>
+1. Di faktur klinik, buka tab **Pajak (Indonesia)** dan isi **No. Seri Faktur Pajak**.
+2. Lakukan hal yang sama di kedua tagihan pemasok. Untuk latihan, pakai nomor karangan `04002600000000001`, `04002600000000412`, dan `04002600000000877`.
+
+   <Layar nama="faktur/09-nomor-pajak" alt="Tab Pajak (Indonesia) pada tagihan dengan isian No. Seri Faktur Pajak yang ditandai" />
+
+3. Klik **Pajak Indonesia ▸ Masa PPN** di bilah atas. Pada layar sempit, menu ini ada di balik tombol **+**.
+4. Klik **Baru**, pastikan bulannya Desember, lalu klik **Hitung Ulang dari Pembukuan**.
+</Steps>
+
+<Layar nama="faktur/10-masa-ppn" alt="Masa PPN 12/2026 dengan tombol Hitung Ulang dari Pembukuan dan PPN Kurang Bayar Rp 1.589.500 yang ditandai" />
+
+<Hasil>
+| | |
+|---|--:|
+| PPN Keluaran, dari penjualan | Rp 4.482.500,00 |
+| PPN Masukan, dari pembelian | Rp 2.893.000,00 |
+| **PPN Kurang Bayar** | **Rp 1.589.500,00** |
+</Hasil>
+
+<Aside type="caution" title="Ini rekap kerja, bukan laporan resmi">
+ClickERP menghitung dari pembukuan Anda, tetapi tidak mengirim apa pun ke Coretax. Cocokkan tarif dan hasilnya dengan aturan yang berlaku atau konsultan pajak Anda sebelum melapor.
+</Aside>
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| PPN masukan masuk ke **Tidak Dapat Dikreditkan** | Nomor faktur pajak pemasok kosong | Isi nomornya di tab **Pajak (Indonesia)**, lalu hitung ulang |
+| **Faktur Bermasalah** tetap 3 | Kontak di data contoh tidak punya NPWP atau NIK | Untuk usaha Anda sendiri, lengkapi NPWP di kontaknya |
+| **Isi Otomatis** di tagihan tidak menemukan order | Peran Akuntan tidak punya izin membaca order di isian itu | Minta bagian pembelian membuat draf tagihannya |
+| Faktur yang sudah terekam ternyata salah | – | Klik **Nota Kredit** untuk membatalkannya dengan jejak yang jelas |
+
+## Bab terkait
+
+<LinkCard title="Lanjut: Laporan akhir bulan" description="Lihat laba dari pesanan klinik dan hutang yang tersisa." href="../8-laporan/" />

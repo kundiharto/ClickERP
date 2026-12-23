@@ -1,0 +1,36 @@
+---
+title: Belajar ClickERP lewat satu perusahaan
+description: Tutorial langkah demi langkah berbahasa Indonesia, dari permintaan pelanggan sampai laporan keuangan.
+template: splash
+head:
+  - tag: title
+    content: Tutorial ClickERP
+hero:
+  title: Belajar ClickERP lewat satu perusahaan
+  tagline: Ikuti PT Sejuk Karya Nusantara menjual, membeli, merakit, dan menagih. Setiap langkah punya gambar layar dan hasil yang bisa Anda cocokkan.
+  actions:
+    - text: Mulai dari perusahaan contoh
+      link: ./mulai/perusahaan-contoh/
+      icon: right-arrow
+    - text: Lihat semua bab
+      link: ./rujukan/kerangka/
+      variant: minimal
+---
+import AlurKasus from '../../components/AlurKasus.astro';
+import Layar from '../../components/Layar.astro';
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+## Satu pesanan, dari awal sampai akhir
+
+Sebuah klinik di Bandung memesan 4 AC dan 10 pembersih udara. Pesanan itu melewati hampir semua bagian perusahaan, dan angkanya tetap sama di setiap bab.
+
+<AlurKasus />
+
+<Layar lebar nama="penjualan/06-pesanan" alt="Pesanan S00002 dari PT Klinik Sehat Bersama yang sudah dikonfirmasi, dengan panduan langkah berikutnya di bagian atas" ket="Pesanan klinik di ClickERP. Kotak di atas menunjukkan langkah berikutnya." />
+
+## Pilih cara belajar
+
+<CardGrid>
+  <LinkCard title="Baca urut" description="Cocok bila Anda baru mengenal ERP. Mulai dari perusahaan contoh, lalu ikuti ceritanya." href="./mulai/perusahaan-contoh/" />
+  <LinkCard title="Langsung ke pekerjaan Anda" description="Buka bab aplikasi yang Anda pakai setiap hari, misalnya penawaran dan pesanan." href="./aplikasi/penawaran-dan-pesanan/" />
+</CardGrid>

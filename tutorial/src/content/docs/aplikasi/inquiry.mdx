@@ -1,0 +1,132 @@
+---
+title: Inquiry dan kelayakan produk
+description: Mencatat permintaan barang, memeriksa apakah produknya boleh ditawarkan, dan meminta Pembelian mencarikan yang belum ada.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa menangani satu permintaan yang berisi barang siap jual dan barang yang belum pernah Anda jual."
+  peran="Staf Penjualan & Pemasaran"
+  letak="Produk Intelijen ▸ Inquiry ▸ Ruang Kerja Inquiry"
+  waktu="15 menit"
+>
+- Anda masuk sebagai Dimas.
+- Harga jual AC sudah disetujui di [studi kasus bab 2](../../kasus/2-sourcing-harga/).
+- Cara menempel pesan pelanggan sudah dibahas di [studi kasus bab 1](../../kasus/1-permintaan/).
+- Tiga permintaan lama untuk pengering udara sudah ada di data contoh.
+</InfoBab>
+
+CV Kopi Sudut Kota mengirim permintaan. Satu barang biasa dijual, satu lagi belum pernah:
+
+> Selamat siang, saya dari CV Kopi Sudut Kota.
+> Email: pemilik@kopisudut.example.com
+> Kami butuh:
+> 1 unit AC Split 1 PK
+> 2 unit Pengering Udara Ruangan
+> Terima kasih.
+
+## Dua tanda yang perlu dibaca
+
+Tiap barang di Inquiry punya dua tanda. **Kesiapan** menjawab "barangnya sudah ketemu?". **Kelayakan Penawaran** menjawab "boleh ditawarkan?".
+
+| Kesiapan | Artinya |
+|---|---|
+| **Belum Diputuskan** | Ada produk yang mirip, Anda belum memilih |
+| **Siap Ditawarkan** | Produk dan harganya siap |
+| **Belum Ada Produk** | Tidak ada yang cocok |
+| **Data Belum Lengkap** | Produknya ada, tetapi ada syarat yang kurang |
+| **Perlu Revalidasi** | Harga atau masa berlakunya sudah lewat |
+| **Tidak Bisa Dipenuhi** | Sudah dicari dan memang tidak ada |
+
+| Kelayakan | Artinya |
+|---|---|
+| **Siap Ditawarkan** | Boleh ditawarkan tanpa syarat |
+| **Bersyarat** | Boleh ditawarkan, dengan syarat yang harus disampaikan |
+| **Diblokir** | Jangan ditawarkan dulu |
+| **Belum Ada Penawaran** | Harga jualnya belum pernah disetujui |
+
+## Mencocokkan barangnya
+
+<Steps>
+1. Buka **Produk Intelijen**, lalu klik **Baru**. Tempel pesan di atas di **Isian Cepat**, klik **Baca Teks**, lalu **Terapkan**.
+2. Muat ulang halaman, lalu klik **Cocokkan Produk**.
+3. Muat ulang sekali lagi, lalu lihat tab **Kebutuhan**. Kolom **Langkah Berikutnya** menyebutkan apa yang perlu dilakukan untuk tiap barang.
+
+   <Layar nama="inquiry/01-kebutuhan" alt="Tab Kebutuhan dengan AC Split 1 PK berstatus Belum Diputuskan dan Pengering Udara Ruangan berstatus Belum Ada Produk" ket="1: AC tinggal dipilih. 2: pengering udara perlu dicarikan." />
+
+4. Klik baris **AC Split 1 PK**, lalu klik **Pilih** di samping produknya.
+5. Baca hasilnya. Kesiapannya (1) **Siap Ditawarkan** dan kelayakannya (2) **Bersyarat**, karena stok pemasok belum dipastikan (3).
+
+   <Layar nama="inquiry/02-kelayakan" alt="Kebutuhan AC dengan kesiapan Siap Ditawarkan, kelayakan Bersyarat, dan langkah berikutnya meminta konfirmasi stok ke pemasok" />
+
+6. Klik **Simpan**.
+</Steps>
+
+Tiga kotak harga di jendela itu dijelaskan di bab [Mesin harga](../mesin-harga/).
+
+## Meminta barang yang belum ada
+
+<Steps>
+1. Klik baris **Pengering Udara Ruangan**. Kesiapannya (1) **Belum Ada Produk**.
+2. Klik **Minta Discovery**. Tugas pencarian dibuat untuk bagian pembelian (2).
+
+   <Layar nama="inquiry/03-discovery" alt="Kebutuhan Pengering Udara Ruangan tanpa produk, dengan Tugas Discovery yang sudah dibuat" />
+
+3. Klik **Simpan**.
+</Steps>
+
+Discovery adalah pencarian barang baru oleh bagian pembelian. Bayu mengerjakannya di bab [Sourcing dan biaya](../sourcing/).
+
+## Menawarkan yang sudah siap
+
+Pelanggan tidak perlu menunggu semua barang. Muat ulang halaman, lalu klik **Penawaran Cepat** (1). Hanya barang yang siap yang ikut.
+
+<Layar nama="inquiry/04-inquiry" alt="Inquiry INQ-0002 berstatus Mencari Sumber dengan tombol Penawaran Cepat" ket="2: status Inquiry. Mencari Sumber berarti masih ada barang yang dicarikan." />
+
+<Hasil>
+- Penawaran untuk CV Kopi Sudut Kota berisi 1 AC, total Rp 4.799.640 termasuk pajak.
+- Syaratnya, yaitu "Tergantung ketersediaan", tercatat di riwayat penawaran.
+- Inquiry berstatus **Mencari Sumber**.
+</Hasil>
+
+## Belajar dari permintaan yang tidak terpenuhi
+
+Buka **Inquiry ▸ Permintaan Tak Terpenuhi**, lalu klik baris **Pelanggan** untuk membuka daftarnya. Pengering udara ternyata sudah empat kali diminta. Barang seperti ini layak dipertimbangkan untuk dijual.
+
+<Layar nama="inquiry/05-tak-terpenuhi" alt="Daftar Permintaan Tak Terpenuhi berisi empat permintaan Pengering Udara Ruangan dari tiga pelanggan" />
+
+<Aside type="tip" title="Memeriksa kelayakan tanpa Inquiry">
+Buka **Produk ▸ Produk & Kelayakan**, pilih produknya, lalu klik **Periksa Kelayakan**. Hasilnya muncul sebagai pemberitahuan.
+</Aside>
+
+## Permintaan dari rekan kerja
+
+Pilih **Internal** pada **Asal** bila barangnya dibutuhkan perusahaan sendiri, misalnya untuk rencana produk baru. Isi siapa yang meminta, bagiannya, dan tujuannya. Inquiry internal tidak punya tombol **Penawaran Cepat**. Gantinya **Bagikan Hasil**.
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| Tombol **Penawaran Cepat** tidak ada | Belum ada barang yang siap, atau halaman belum dimuat ulang | Muat ulang, lalu periksa kolom **Kesiapan** |
+| Jumlah terbaca keliru, misalnya "20 liter" | Ukuran barang ikut dianggap jumlah | Buka barisnya, lalu betulkan **Jumlah** dan **Satuan** |
+| Tombol **Usulan AI** tidak memberi hasil | Kunci AI belum disiapkan administrator | Pakai **Cocokkan Produk** |
+| Pelanggan batal | – | Klik **Tandai Kalah**. Bila salah klik, **Buka Kembali** |
+
+## Latihan
+
+Buat Inquiry baru dari pesan ini, lalu cocokkan produknya: "Kami butuh 3 unit Filter HEPA SK-200". Setelah produknya dipilih, bolehkah langsung ditawarkan?
+
+<details>
+<summary>Cocokkan jawabannya</summary>
+
+Belum. Kelayakannya **Belum Ada Penawaran**, karena harga jual filter belum pernah diajukan dan disetujui.
+
+</details>
+
+## Bab terkait
+
+<LinkCard title="Sourcing dan biaya" description="Bayu mencarikan pengering udara yang diminta." href="../sourcing/" />
+<LinkCard title="Mesin harga" description="Arti harga lantai, rekomendasi, dan daftar." href="../mesin-harga/" />

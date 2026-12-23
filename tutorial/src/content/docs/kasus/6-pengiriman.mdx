@@ -1,0 +1,103 @@
+---
+title: 6. Mengirim dan memasang
+description: Wulan mengirim barang ke klinik, lalu Fajar memasang AC-nya.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa mengirim pesanan pelanggan dan mengurangi stoknya, lalu mencatat pekerjaan pemasangannya."
+  peran="Staf Pembelian & Gudang, lalu Agen Layanan Pelanggan"
+  letak="Inventaris ▸ Overview · Layanan Lapangan ▸ Tugas"
+  waktu="10 menit"
+>
+- 4 AC sudah diterima dan 10 pembersih udara selesai dirakit. Lihat [Merakit dan memeriksa mutu](../5-produksi/).
+- Anda masuk sebagai Wulan.
+</InfoBab>
+
+## Mengirim barangnya
+
+Tugas pengiriman dibuat otomatis saat pesanan S00002 dikonfirmasi. Sekarang barangnya lengkap, jadi tugas itu siap dikerjakan.
+
+<Steps>
+1. Klik **Inventaris** di menu kiri, lalu klik **1 Untuk Dikirim** di kotak **Order Pengiriman**.
+
+   <Layar nama="pengiriman/01-inventaris" alt="Gambaran Umum Inventaris dengan tombol 1 Untuk Dikirim yang ditandai di kotak Order Pengiriman" />
+
+2. Buka **WH/OUT/00001**.
+3. Hitung barang yang naik ke mobil, lalu cocokkan dengan kolom **Kuantitas**: 4 AC dan 10 pembersih udara.
+4. Klik **Validasi**.
+</Steps>
+
+<Layar nama="pengiriman/02-siap" alt="Pengiriman WH/OUT/00001 ke PT Klinik Sehat Bersama dengan kolom Kuantitas dan tombol Validasi yang ditandai" ket="1: jumlah yang benar-benar dikirim. 2: kurangi stok." />
+
+Pada pengiriman pertama, ClickERP bertanya apakah pelanggan perlu diberi tahu lewat SMS.
+
+<Layar nama="pengiriman/03-sms" alt="Jendela SMS dengan tombol Nonaktifkan SMS yang ditandai" />
+
+<Aside type="caution" title="Pilih Nonaktifkan SMS saat berlatih">
+**Konfirmasi** mengaktifkan pengiriman SMS ke pelanggan untuk pengiriman ini dan seterusnya. **Nonaktifkan SMS** tetap menyelesaikan pengirimannya, tanpa SMS.
+</Aside>
+
+<Hasil>
+- Status pengiriman menjadi **Selesai**.
+- Stok AC dan pembersih udara kembali nol.
+- Di pesanan S00002, kolom **Dikirim** terisi 4 dan 10.
+</Hasil>
+
+<Layar nama="pengiriman/04-selesai" alt="Pengiriman WH/OUT/00001 dengan status Selesai yang ditandai" />
+
+## Memasang di tempat pelanggan
+
+Masuk sebagai Fajar. Ia mencatat pemasangan 4 AC supaya kantor tahu kapan selesai dan siapa yang menerimanya.
+
+<Steps>
+1. Klik **Layanan Lapangan** di menu kiri, lalu klik **Baru**.
+2. Tulis judulnya: `Pasang 4 AC di klinik`.
+3. Di **Project**, pilih **Layanan Lapangan**. Kolom **Pelanggan** baru muncul setelah ini.
+4. Di **Pelanggan**, pilih **PT Klinik Sehat Bersama**, lalu simpan.
+5. Saat mulai bekerja, klik **Mulai Timer**.
+</Steps>
+
+<Layar nama="pemasangan/01-tugas" alt="Tugas Pasang 4 AC di klinik dengan Project, Pelanggan, dan tombol Mulai Timer yang ditandai" />
+
+Setelah AC terpasang, buka tab **Layanan Lapangan** dan isi laporannya.
+
+<Steps>
+1. Di **Lembar Kerja**, isi tiap baris. Untuk **Hasil**, ketik `Selesai` atau `Perlu tindak lanjut`.
+2. Di **Ditandatangani Oleh**, tulis `Laras Anggraini`.
+
+   <Layar nama="pemasangan/02-lembar-kerja" alt="Lembar kerja berisi kondisi awal, pekerjaan yang dilakukan, dan hasil" />
+
+3. Klik kotak **TANDA TANGAN**, minta pelanggan menggambar tanda tangannya, lalu klik **Ambil dan Tandai**.
+
+   <Layar nama="pemasangan/03-tanda-tangan" alt="Jendela tanda tangan dengan tombol Ambil dan Tandai yang ditandai" />
+
+4. Klik **Tandai Selesai**. Timernya ikut berhenti.
+</Steps>
+
+<Hasil>
+- **Diselesaikan Pada** terisi, dan **Jam Terpakai** menghitung lama pekerjaannya.
+- Laporannya memuat nama dan tanda tangan penerima.
+</Hasil>
+
+<Layar nama="pemasangan/04-selesai" alt="Tugas pemasangan yang selesai dengan tanggal penyelesaian dan nama penanda tangan" />
+
+<Aside type="caution" title="Jangan klik Buat Pesanan/Faktur untuk tugas ini">
+Jasa pemasangan sudah ada di pesanan S00002. Tombol itu membuat pesanan baru, sehingga klinik ditagih dua kali. Pakai hanya untuk pekerjaan yang belum pernah ditawarkan.
+</Aside>
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| Label barang bukan **Tersedia** | Stok belum cukup | Selesaikan penerimaan atau produksinya dulu |
+| Barang dikembalikan pelanggan | – | Buka pengirimannya, lalu klik **Retur** |
+| Kolom **Pelanggan** tidak ada di tugas | Proyek **Layanan Lapangan** belum ditandai bisa ditagih | Minta administrator mengaktifkannya di pengaturan proyek |
+| **Lengkapi lembar kerja** muncul saat menandai selesai | Isian wajib masih kosong | Isi baris yang disebutkan |
+
+## Bab terkait
+
+<LinkCard title="Lanjut: Faktur, pembayaran, dan pajak" description="Barang sudah terpasang. Saatnya menagih klinik." href="../7-faktur-pajak/" />

@@ -1,0 +1,123 @@
+---
+title: Jadwal, jadwal induk, dan panel kontrol
+description: Menyusun jadwal kerja rakit, merencanakan jumlah produksi per minggu, dan memantau produksi di ClickERP.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa menentukan kapan sebuah order dirakit dan berapa yang perlu dirakit minggu depan."
+  peran="Supervisor Produksi"
+  letak="Manufaktur ▸ Perencanaan"
+  waktu="15 menit"
+>
+- Data contoh gudang sudah dimuat, jadi ada 4 unit SK-200 dan 20 set komponen.
+- Anda masuk sebagai Agus. Ratna mendaftarkan produk ke jadwal induk satu kali.
+</InfoBab>
+
+Meja rakit hanya satu, sedangkan pesanan mulai berdatangan. Agus perlu tahu pekerjaan mana yang didahulukan, dan apakah stoknya cukup untuk minggu pertama Januari.
+
+Ada tiga layar, masing-masing menjawab satu pertanyaan.
+
+| Layar | Pertanyaannya |
+|---|---|
+| **Jadwal Produksi (Gantt)** | Kapan dikerjakan, dan di meja mana? |
+| **Jadwal Induk Produksi (MPS)** | Berapa yang perlu dibuat per minggu? |
+| **Panel Kontrol** | Bagaimana keadaan produksi sekarang? |
+
+## Menjadwalkan pekerjaan
+
+<Steps>
+1. Buat order produksi 4 unit SK-200 lewat **Manufaktur ▸ Baru**, lalu klik **Konfirmasi**.
+2. Klik **Rencana** di order itu. ClickERP mencarikan waktu kosong di **Meja Rakit**.
+3. Buat satu order lagi untuk 2 unit dan klik **Konfirmasi**. Jangan klik **Rencana**.
+4. Buka **Perencanaan ▸ Jadwal Produksi (Gantt)**, lalu klik **Hari** supaya jamnya terlihat.
+</Steps>
+
+<Layar nama="perencanaan-produksi/01-gantt" alt="Jadwal Produksi tampilan Hari. Baris Meja Rakit, order yang belum dijadwalkan, dan tombol Jadwalkan ditandai" ket="1: meja kerja dan persentase bebannya. 2: order yang belum punya waktu. 3: carikan waktu." />
+
+<Steps>
+1. Di **Belum Dijadwalkan**, klik **Jadwalkan** pada order kedua.
+2. Baloknya muncul setelah balok pertama, karena mejanya sama.
+</Steps>
+
+<Hasil>
+**Belum Dijadwalkan** menjadi 0. Kedua pekerjaan berurutan di baris **Meja Rakit**. Garis merah tegak adalah waktu sekarang. Persentase di sebelah nama meja menunjukkan seberapa penuh jadwalnya pada rentang yang tampil.
+</Hasil>
+
+**Jadwalkan Otomatis (Maju)** menjadwalkan semua yang belum punya waktu, dimulai sedini mungkin. **Jadwalkan Mundur dari Tenggat** menghitung mundur dari tanggal jatuh temponya. **Selesaikan Bentrok** hanya aktif bila ada pekerjaan yang bertabrakan.
+
+## Merencanakan jumlah per minggu
+
+Jadwal induk membandingkan ramalan penjualan dengan stok, lalu mengusulkan jumlah yang perlu dibuat. Produknya didaftarkan sekali oleh pengelola.
+
+<Steps>
+1. Sebagai Ratna, buka **Perencanaan ▸ Jadwal Induk Produksi (MPS)**, lalu klik **Atur Produk**.
+2. Klik **Baru**, pilih **Pembersih Udara SK-200**, isi **Stok Pengaman** 2, lalu simpan. Stok pengaman adalah jumlah yang selalu ingin Anda sisakan.
+3. Sebagai Agus, buka layar yang sama.
+4. Di baris **Peramalan**, isi 10 di kolom minggu 4 Januari, lalu tekan **Tab**.
+</Steps>
+
+<Layar nama="perencanaan-produksi/03-mps" alt="Jadwal Induk Produksi untuk SK-200. Peramalan 10, usulan 4, dan tombol Replenis ditandai" ket="1: perkiraan yang akan terjual. 2: jumlah yang diusulkan. 3: buatkan ordernya." />
+
+<Hasil>
+Baris **Replenis** di minggu itu berisi 4. Hitungannya:
+
+| | Unit |
+|---|--:|
+| Stok sekarang | 4 |
+| Dua order yang sedang direncanakan | + 6 |
+| Sudah dijanjikan ke CV Kopi Sudut Kota | − 2 |
+| Ramalan | − 10 |
+| Stok pengaman yang harus tersisa | − 2 |
+| **Kurang** | **4** |
+</Hasil>
+
+Angka usulan boleh diganti. Klik **Replenis** untuk membuat order produksinya: **WH/MO/00004**, 4 unit, dengan **Sumber** berisi MPS. Di jadwal induk muncul tanda centang di minggu itu, dan usulannya kembali nol.
+
+**Replenish Semua** melakukannya untuk semua produk di daftar.
+
+<Aside title="Ramalannya Anda isi sendiri">
+ClickERP belum menghitung ramalan dari penjualan lalu. Isi berdasarkan pengalaman, lalu perbaiki setiap minggu.
+</Aside>
+
+## Memantau produksi
+
+Buka **Laporan ▸ Panel Kontrol**.
+
+<Layar nama="perencanaan-produksi/02-panel" alt="Panel Kontrol Produksi berisi jumlah pesanan terlambat, bahan belum tersedia, order menunggu, OEE, dan keadaan Meja Rakit" />
+
+| Angka | Artinya |
+|---|---|
+| **Pesanan Terlambat** | Order yang lewat tenggat. Kerjakan ini lebih dulu |
+| **Bahan Belum Tersedia** | Order yang menunggu komponen |
+| **Menunggu Dimulai** | Sudah dikonfirmasi, belum dikerjakan |
+| **OEE rata-rata** | Bagian waktu meja kerja yang benar-benar menghasilkan |
+
+Tombol **Analisis dengan AI** membutuhkan layanan AI yang disiapkan administrator. Kami tidak menjalankannya di latihan ini.
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| Jadwal kosong dan muncul pesan **syntax error** | Cacat yang muncul bila belum ada satu pun pekerjaan yang direncanakan | Buka satu order produksi, klik **Rencana**, lalu buka lagi jadwalnya |
+| Tombol **Baru** tidak ada di **Atur Produk** | Supervisor Produksi hanya boleh melihat | Minta Manajer Produksi atau administrator |
+| Pekerjaan tidak bisa digeser | Hanya yang berstatus Siap atau Terblokir yang bisa dijadwalkan ulang | Biarkan yang sudah berjalan atau selesai |
+| Waktu yang dipilih ClickERP tidak cocok | – | Klik **Batalkan rencana** di order produksinya |
+
+## Latihan
+
+Ubah ramalan minggu 4 Januari menjadi 12. Berapa usulannya?
+
+<details>
+<summary>Cocokkan jawabannya</summary>
+
+**6**. Ramalannya naik 2, jadi kekurangannya juga naik 2.
+
+</details>
+
+## Bab terkait
+
+<LinkCard title="Manufaktur" description="Mengerjakan order yang sudah dijadwalkan." href="../manufaktur/" />

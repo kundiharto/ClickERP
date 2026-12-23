@@ -1,0 +1,114 @@
+---
+title: Jadwal shift
+description: Menyusun jadwal kerja mingguan, mengisi shift kosong, dan menerbitkannya kepada karyawan di ClickERP.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa menyusun jadwal kerja seminggu dan menerbitkannya kepada karyawan."
+  peran="Manajer atau direktur untuk menyusun. Karyawan untuk melihat"
+  letak="Planning ▸ Jadwal"
+  waktu="10 menit"
+>
+- Di data contoh, Fajar sudah berperan **Teknisi**, sedangkan Bayu dan Wulan **Staf Umum**. Peran diisi di data karyawan, tab **Planning**.
+- Tiga templat jam kerja sudah tersedia: 07:00 – 15:00, 15:00 – 23:00, dan 23:00 – 07:00.
+- Anda masuk sebagai Ratna.
+</InfoBab>
+
+Minggu pertama Januari akan sibuk. Ratna ingin Fajar masuk pagi pada hari Senin, dan ada satu orang yang menghitung stok pada hari Selasa.
+
+## Menjadwalkan satu orang
+
+<Steps>
+1. Klik **Planning** di menu kiri. Klik panah kanan sampai minggu **Sen 4/1 – Min 10/1**.
+2. Klik dua kali kotak kosong di baris **Fajar Nugroho**, kolom **Sen 4/1**.
+3. Di **Peran**, pilih **Teknisi**.
+4. Di **Templat**, pilih **07:00 – 15:00**. Jamnya terisi sendiri.
+5. Simpan.
+</Steps>
+
+<Layar nama="planning/01-shift" alt="Shift Fajar pada 4 Januari 2027 pukul 07.00 sampai 15.00 dengan peran Teknisi" ket="1: siapa. 2: perannya. 3: jam kerja siap pakai. 4: centang bila jadwalnya berulang." />
+
+Untuk jadwal yang sama setiap minggu, centang **Ulangi**, lalu isi **Ulangi Sampai**. Bila dikosongkan, jadwalnya dibuat sampai 6 bulan ke depan.
+
+## Mengisi shift yang belum ada orangnya
+
+Ratna tahu ada pekerjaan pada hari Selasa, tetapi belum tahu siapa yang bisa.
+
+<Steps>
+1. Klik **Jadwal ▸ Semua Shift**, lalu tampilan daftar di kanan atas.
+2. Klik **Baru**. Biarkan **Sumber Daya** kosong.
+3. Di **Peran**, pilih **Staf Umum**.
+4. Isi **Mulai** 5 Januari 2027 pukul 08.00 dan **Selesai** pukul 16.00.
+5. Di **Catatan**, tulis `Hitung stok gudang`. Simpan.
+6. Klik **Rencana Otomatis**.
+</Steps>
+
+<Layar nama="planning/02-terbuka" alt="Shift tanpa sumber daya untuk peran Staf Umum dengan tombol Rencana Otomatis yang ditandai" ket="1: carikan orangnya. 2: kosong berarti belum ada yang mengisi." />
+
+<Hasil>
+ClickERP memilih **Bayu Santoso**. Ia berperan **Staf Umum**, sedang tidak cuti, dan tidak punya jadwal lain pada jam itu.
+</Hasil>
+
+Anda tetap bisa menggantinya. Ubah saja isi **Sumber Daya**.
+
+## Menerbitkan jadwal
+
+Jadwal bergaris putus-putus masih draf.
+
+<Layar nama="planning/03-jadwal" alt="Jadwal minggu 4 sampai 10 Januari 2027 dengan shift Fajar dan Bayu, serta tombol Terbitkan dan Kirim yang ditandai" />
+
+<Steps>
+1. Klik **Jadwal ▸ Jadwal per Sumber Daya**, lalu buka minggu 4 Januari.
+2. Klik **Terbitkan & Kirim**.
+3. Isi **Dari** 4 Januari dan **Sampai** 10 Januari 2027. **Shift Count** menunjukkan 2.
+4. Klik **Terbitkan & Kirim** untuk mengabari lewat email, atau **Terbitkan Saja** tanpa email.
+</Steps>
+
+<Layar nama="planning/04-terbitkan" alt="Jendela Terbitkan dan Kirim Jadwal untuk 4 sampai 10 Januari 2027 dengan dua shift" />
+
+<Hasil>
+Garis putus-putusnya hilang. Karyawan membuka **Planning ▸ Jadwal ▸ Jadwal Saya** untuk melihat jadwalnya sendiri.
+</Hasil>
+
+<Aside title="Server latihan tidak mengirim email">
+Untuk usaha Anda, email perusahaan perlu dihubungkan dulu supaya **Terbitkan & Kirim** benar-benar sampai.
+</Aside>
+
+## Bila karyawan berhalangan
+
+Karyawan membuka shiftnya, lalu memilih salah satu tombol.
+
+| Tombol | Gunanya |
+|---|---|
+| **Minta Tukar** | Menawarkan shiftnya kepada rekan. Rekan mengeklik **Saya Ambil (Tukar)** |
+| **Saya Tidak Bisa Hadir** | Melepas shift, bila pengaturannya mengizinkan |
+| **Saya Ambil** | Mengambil shift yang belum ada orangnya |
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| Kolom **Jam** berisi 0.0 atau angka yang terlalu kecil | Hitungan jam di versi ini belum mengikuti waktu Indonesia | Lihat jam mulai dan selesainya. Jangan pakai angka itu untuk upah |
+| **Rencana Otomatis** tidak menemukan siapa pun | Tidak ada yang berperan sama, semua sedang sibuk, atau shiftnya mulai terlalu pagi | Isi **Sumber Daya** sendiri |
+| Tombol **Terbitkan & Kirim** tidak ada | Akun Anda bukan pengelola jadwal | Minta administrator mengisi haknya |
+| Karyawan belum melihat jadwalnya | Shiftnya masih draf | Klik **Terbitkan** |
+
+## Latihan
+
+Buat jadwal Wulan setiap Rabu pukul 15:00 – 23:00 sampai akhir Februari. Isian apa saja yang dipakai?
+
+<details>
+<summary>Cocokkan jawabannya</summary>
+
+Klik dua kali di baris Wulan, kolom Rabu. Pilih **Templat** 15:00 – 23:00, centang **Ulangi** setiap 1 **Minggu**, lalu isi **Ulangi Sampai** 28 Februari 2027.
+
+</details>
+
+## Bab terkait
+
+<LinkCard title="Absensi dan cuti" description="Mencatat jam kerja yang sebenarnya dan cuti." href="../absensi-dan-cuti/" />
+<LinkCard title="Layanan lapangan" description="Kunjungan teknisi yang ikut masuk ke jadwal." href="../layanan-lapangan/" />

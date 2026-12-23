@@ -1,0 +1,27 @@
+---
+/** Ringkasan di awal bab: tujuan, pemakai, waktu, dan yang harus siap lebih dulu. */
+interface Props { tujuan: string; peran: string; waktu: string; letak?: string }
+const { tujuan, peran, waktu, letak } = Astro.props;
+---
+<section class="info not-content" aria-label="Tentang bab ini">
+  <p class="tujuan">{tujuan}</p>
+  <dl>
+    <div><dt>Dipakai oleh</dt><dd>{peran}</dd></div>
+    {letak && <div><dt>Letak menu</dt><dd>{letak}</dd></div>}
+    <div><dt>Waktu latihan</dt><dd>{waktu}</dd></div>
+  </dl>
+  {Astro.slots.has('default') && <div class="siap"><p class="judul">Siapkan dulu</p><slot /></div>}
+</section>
+<style>
+  .info { border: 1px solid var(--ck-border); border-radius: 16px; background: var(--ck-surface); box-shadow: var(--ck-shadow); padding: 1.25rem 1.4rem; margin-block: 1.5rem 2rem; }
+  .tujuan { margin: 0; }
+  .tujuan { font-size: var(--sl-text-lg); line-height: 1.55; color: var(--sl-color-white); }
+  dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .9rem 1.5rem; margin-top: 1.1rem; padding-top: 1.1rem; border-top: 1px solid var(--ck-border); }
+  dl div { margin: 0; }
+  dt { font-size: var(--sl-text-xs); color: var(--sl-color-gray-3); font-weight: 500; }
+  dd { margin: .1rem 0 0; padding: 0; font-weight: 600; font-size: var(--sl-text-sm); color: var(--sl-color-white); }
+  .siap { margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid var(--ck-border); font-size: var(--sl-text-sm); }
+  .judul { font-weight: 600; color: var(--sl-color-white); margin: 0 0 .25rem; }
+  .siap :global(a) { color: var(--sl-color-text-accent); }
+  .siap :global(ul) { margin: 0; padding-inline-start: 1.1rem; }
+</style>

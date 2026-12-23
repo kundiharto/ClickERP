@@ -1,0 +1,77 @@
+---
+title: Masuk dan mengenal layar
+description: Cara masuk, letak menu, pencarian, dan tema gelap.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa masuk, menemukan menu, dan mencari dokumen."
+  peran="Semua orang"
+  letak="Halaman masuk · Ringkasan"
+  waktu="5 menit"
+>
+- Anda punya alamat ClickERP, email, dan kata sandi dari administrator.
+- Untuk berlatih, pakai [data contoh](../memuat-data-contoh/) dan masuk sebagai Ratna.
+</InfoBab>
+
+## Masuk
+
+<Steps>
+1. Buka alamat ClickERP di peramban, misalnya Chrome atau Safari.
+2. Isi **Email** dan **Kata Sandi**.
+3. Klik **Log masuk**.
+</Steps>
+
+<Layar nama="mulai/01-masuk" alt="Formulir masuk dengan isian Email, Kata Sandi, dan tombol Log masuk yang ditandai" />
+
+Lupa kata sandi? Klik **Atur Ulang Kata Sandi**. Tautannya dikirim ke email Anda bila email perusahaan sudah disiapkan. Bila tidak datang, minta administrator menggantinya.
+
+## Bagian-bagian layar
+
+<Layar nama="mulai/02-layar" alt="Layar utama ClickERP dengan menu kiri, pencarian, dan menu profil yang ditandai" ket="1: menu kiri. 2: pencarian. 3: menu profil." />
+
+| Bagian | Gunanya |
+|---|---|
+| **Menu kiri** | Membuka aplikasi. Isinya hanya yang boleh Anda pakai, jadi menu Dimas berbeda dari menu Ratna |
+| **Pencarian** | Mencari dokumen, kontak, atau menu dari Ringkasan |
+| **Tanya AI** | Bertanya dengan bahasa sehari-hari. Perlu disiapkan administrator lebih dulu |
+| **Menu profil** | Mengatur preferensi, tema gelap, dan keluar |
+
+Setelah membuka satu aplikasi, menunya sendiri muncul di bagian atas layar. Tutorial ini menulis letak menu seperti **Penjualan ▸ Order ▸ Penawaran**: klik **Penjualan** di kiri, lalu **Order** di atas, lalu **Penawaran**.
+
+## Mencari sesuatu
+
+<Steps>
+1. Di **Ringkasan**, klik kotak pencarian atau tekan tombol `/`.
+2. Ketik sebagian nama, misalnya `klinik`.
+3. Klik hasil yang Anda cari.
+</Steps>
+
+<Layar nama="mulai/06-cari" alt="Hasil pencarian klinik berisi kontak, faktur, dan pengiriman" />
+
+<Hasil>
+Pencarian menemukan kontak, faktur, dan pengiriman milik klinik sekaligus. Keterangan di kanan menunjukkan jenisnya.
+</Hasil>
+
+## Membuat layar lebih nyaman
+
+- **Menciutkan menu kiri:** klik ikon di sebelah tulisan **ClickERP**. Klik lagi untuk melebarkannya.
+- **Tema gelap:** klik foto profil di kanan atas, lalu nyalakan **Tema gelap**.
+- **Di HP:** buka alamat yang sama. Menu kiri muncul setelah Anda mengetuk tombol menu.
+
+<Aside title="Memakai komputer bersama?">
+Klik **Keluar** di bawah menu kiri setiap kali selesai, supaya orang lain tidak bekerja dengan nama Anda.
+</Aside>
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| Email atau kata sandi ditolak | Salah ketik, atau tombol Caps Lock menyala | Klik ikon mata untuk melihat yang Anda ketik |
+| Aplikasi yang dicari tidak ada di menu | Peran Anda belum memuatnya | Minta administrator [menambah peran](../pengguna-dan-peran/) |
+| Kotak berisi pesan kesalahan muncul tepat setelah masuk | Dua halaman dimuat bersamaan | Klik **Tutup**, lalu muat ulang halaman |
+
+<LinkCard title="Lanjut: Membaca dashboard" description="Baca kondisi usaha dalam satu layar." href="../dashboard/" />

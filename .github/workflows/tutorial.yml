@@ -1,0 +1,50 @@
+name: Tutorial
+
+on:
+  push:
+    branches: [master]
+    paths: ['tutorial/**', 'addons/*/__manifest__.py', '.github/workflows/tutorial.yml']
+  pull_request:
+    paths: ['tutorial/**', 'addons/*/__manifest__.py', '.github/workflows/tutorial.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bangun:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # tanggal "terakhir diperbarui" diambil dari riwayat git
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: tutorial/package-lock.json
+      - run: npm ci && npm run periksa
+        working-directory: tutorial
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'pull_request'
+        with:
+          path: tutorial/dist
+
+  terbitkan:
+    # Aktif setelah GitHub Pages dinyalakan dan variabel repo TUTORIAL_PAGES diisi "aktif".
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master' && vars.TUTORIAL_PAGES == 'aktif'
+    needs: bangun
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.situs.outputs.page_url }}
+    concurrency: tutorial-pages
+    steps:
+      - id: situs
+        uses: actions/deploy-pages@v5

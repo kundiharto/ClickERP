@@ -1,0 +1,104 @@
+---
+title: 4. Membeli dan menerima barang
+description: Bayu memesan AC dan komponen ke dua pemasok, lalu Wulan menerima barangnya di gudang.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import { LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa memesan barang ke pemasok dan mencatat barang yang datang."
+  peran="Staf Pembelian & Gudang"
+  letak="Pembelian ▸ Order"
+  waktu="15 menit"
+>
+- Pesanan klinik S00002 sudah dikonfirmasi. Caranya ada di [Penawaran dan pesanan](../../aplikasi/penawaran-dan-pesanan/).
+- Anda masuk sebagai Bayu untuk membeli, lalu sebagai Wulan untuk menerima barang.
+</InfoBab>
+
+Klinik memesan 4 AC dan 10 pembersih udara, sedangkan gudang masih kosong. AC dibeli jadi. Pembersih udara dirakit sendiri, jadi yang dibeli komponennya.
+
+| Pemasok | Yang dibeli | Sebelum pajak |
+|---|---|--:|
+| PT Dingin Makmur Distribusi | 4 AC Split 1 PK | Rp 12.800.000 |
+| CV Komponen Udara Prima | 10 set komponen SK-200 | Rp 13.500.000 |
+
+## Memesan AC
+
+<Steps>
+1. Klik **Pembelian** di menu kiri, lalu klik **Baru**.
+2. Di **Vendor**, ketik `dingin`, lalu pilih **PT Dingin Makmur Distribusi**.
+3. Klik **Tambahkan produk**, pilih **AC Split 1 PK**, dan isi **Kuantitas** 4. Harga Rp 3.200.000 terisi dari daftar harga pemasok.
+4. Klik ikon awan untuk menyimpan. Dokumen mendapat nomor, misalnya **P00001**.
+</Steps>
+
+<Layar nama="pembelian/01-ppw" alt="Permintaan penawaran P00001 ke PT Dingin Makmur Distribusi dengan tombol Kirim PPw dan Konfirmasi Order yang ditandai" ket="1: pemasok. 2: minta penawaran harga lewat email. 3: langsung pesan bila harganya sudah disepakati." />
+
+**PPw** adalah singkatan dari Permintaan Penawaran. Selama masih PPw, Anda belum memesan apa pun.
+
+<Steps>
+1. Harga sudah disepakati, jadi klik **Konfirmasi Order**.
+2. Muat ulang halaman bila tampilannya belum berubah.
+</Steps>
+
+<Layar nama="pembelian/02-order" alt="Order pembelian P00001 dengan tombol Penerimaan 1, tombol Terima, dan status Order Pembelian yang ditandai" ket="1: tugas penerimaan untuk gudang. 2: jalan pintas ke tugas itu. 3: status sekarang." />
+
+<Hasil>
+- Status menjadi **Order Pembelian**.
+- Tombol **Penerimaan** muncul dengan angka 1.
+- **Total** Rp 14.208.000,00, sudah termasuk pajak Rp 1.408.000,00.
+</Hasil>
+
+## Memesan komponen
+
+Ulangi langkah yang sama untuk **CV Komponen Udara Prima**, dengan empat baris ini:
+
+| Produk | Kuantitas | Harga satuan |
+|---|--:|--:|
+| Rangka SK-200 | 10 | 450.000 |
+| Kipas 12 Inci | 10 | 350.000 |
+| Filter HEPA SK-200 | 10 | 300.000 |
+| Panel Kontrol SK-200 | 10 | 250.000 |
+
+<Layar nama="pembelian/03-komponen" alt="Empat baris komponen pada P00002 dengan total Rp 14.985.000 yang ditandai" />
+
+<Hasil>
+Sebelum pajak Rp 13.500.000,00, pajak Rp 1.485.000,00, **Total Rp 14.985.000,00**. Klik **Konfirmasi Order** bila sudah cocok.
+</Hasil>
+
+## Menerima barang
+
+Truk pemasok datang. Sekarang giliran Wulan di gudang.
+
+<Steps>
+1. Klik **Inventaris** di menu kiri, lalu klik **2 Untuk Diterima** di kotak **Penerimaan**.
+
+   <Layar nama="pembelian/04-inventaris" alt="Gambaran Umum Inventaris dengan tombol 2 Untuk Diterima yang ditandai di kotak Penerimaan" />
+
+2. Buka **WH/IN/00001**, kiriman AC dari P00001.
+
+   <Layar nama="pembelian/05-daftar-terima" alt="Daftar dua penerimaan berstatus Siap, masing-masing dari P00001 dan P00002" ket="Kolom Dokumen Sumber menunjukkan pesanan pembelian asalnya." />
+
+3. Hitung barangnya, lalu cocokkan dengan kolom **Kuantitas**. Ubah angkanya bila yang datang berbeda.
+4. Klik **Validasi**.
+5. Lakukan hal yang sama untuk **WH/IN/00002**.
+</Steps>
+
+<Layar nama="pembelian/06-terima" alt="Penerimaan komponen WH/IN/00002 dengan kolom Kuantitas dan tombol Validasi yang ditandai" ket="1: jumlah yang benar-benar datang. 2: masukkan ke stok." />
+
+<Hasil>
+Kedua penerimaan berstatus **Selesai**. Gudang sekarang berisi 4 AC dan 10 set komponen.
+</Hasil>
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| Harga satuan 0 | Produk belum punya harga dari pemasok itu | Ketik harganya di baris, atau isi daftar harga pemasok di produk |
+| Barang datang kurang | – | Isi **Kuantitas** sesuai yang datang, lalu klik **Validasi** dan ikuti pilihan yang muncul untuk sisanya |
+| Penerimaan tidak ada di daftar | Order pembelian belum dikonfirmasi | Kembali ke PPw, lalu klik **Konfirmasi Order** |
+
+## Bab terkait
+
+<LinkCard title="Lanjut: Merakit dan memeriksa mutu" description="Agus merakit 10 pembersih udara dari komponen yang baru datang." href="../5-produksi/" />

@@ -1,0 +1,96 @@
+---
+title: Perawatan mesin
+description: Mendaftarkan alat, melaporkan kerusakan, dan menjadwalkan perawatan rutin di ClickERP.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa mendaftarkan alat, melaporkan kerusakan, dan membuat perawatan yang berulang sendiri."
+  peran="Semua karyawan (melapor). Mendaftarkan alat: administrator atau HR"
+  letak="Maintenance"
+  waktu="10 menit"
+>
+- Belum ada alat yang terdaftar. Kartu samar di menu **Peralatan** hanya contoh tampilan.
+- Anda masuk sebagai Ratna, lalu sebagai Agus.
+</InfoBab>
+
+Bor duduk di bengkel Sejuk Karya mulai berbunyi kasar. Agus ingin kerusakan itu tercatat, dan ingin bornya dirawat setiap minggu supaya tidak terulang.
+
+## Mendaftarkan alat
+
+<Steps>
+1. Sebagai Ratna, klik **Maintenance** di menu kiri, lalu **Peralatan** di bilah atas.
+2. Klik **Baru**. Isi **Nama** dengan `Bor Duduk`.
+3. Isi **Karyawan**, yaitu pemakai alat, dan **Teknisi**, yaitu yang merawatnya. Di latihan ini keduanya Agus Setiawan.
+4. Buka tab **Informasi Produk**, isi **Nomor Seri** dengan `BD-2024-07`, lalu simpan.
+</Steps>
+
+<Layar nama="maintenance/01-peralatan" alt="Data alat Bor Duduk dengan isian Karyawan, Teknisi, dan Nomor Seri yang ditandai" />
+
+<Aside title="Isian Karyawan menentukan siapa yang melihat alat ini">
+Saat membuat permintaan, daftar **Peralatan** hanya memuat alat milik pembuat permintaan dan alat tanpa pemilik. Untuk alat bersama, pilih **Lainnya** pada **Digunakan oleh** dan jangan isi karyawannya.
+</Aside>
+
+## Melaporkan kerusakan
+
+<Steps>
+1. Sebagai Agus, klik **Maintenance**, lalu **Maintenance ▸ Permintaan Maintenance**.
+2. Klik **Baru** dan tulis judulnya: `Bor berbunyi kasar`.
+3. Pilih **Peralatan**: Bor Duduk. Biarkan **Tipe Maintenance** di **Perbaikan**.
+4. Tulis gejalanya di tab **Catatan**, lalu simpan.
+5. Klik tahap **Dalam Proses** saat mulai dikerjakan, dan **Diperbaiki** setelah selesai.
+6. Klik status di kanan judul, lalu pilih **Selesai**.
+</Steps>
+
+<Layar nama="maintenance/02-perbaikan" alt="Permintaan maintenance Bor berbunyi kasar dengan peralatan, tipe, tanggal terencana, dan tahap yang ditandai" ket="1: alatnya. 2: perbaikan atau pencegahan. 3: kapan dikerjakan. 4: tahapnya." />
+
+<Aside type="caution" title="Tahap dan status adalah dua hal berbeda">
+Tahap di kanan atas menunjukkan sampai mana pekerjaannya. Status di kanan judul yang menutup permintaan. Tanpa status **Selesai**, permintaan tetap dianggap terbuka.
+</Aside>
+
+## Menjadwalkan perawatan rutin
+
+<Steps>
+1. Buat permintaan baru berjudul `Bersihkan dan lumasi bor` untuk Bor Duduk.
+2. Pada **Tipe Maintenance**, pilih **Pencegahan**. Isian **Berulang** muncul.
+3. Centang **Berulang**. **Ulangi Setiap** terisi 1 minggu. Ubah bila perlu, lalu simpan.
+4. Setelah dikerjakan, klik tahap **Diperbaiki**, lalu ubah statusnya menjadi **Selesai**.
+</Steps>
+
+<Layar nama="maintenance/03-rutin" alt="Permintaan pencegahan yang berulang setiap 1 minggu dengan tipe, centang Berulang, dan jaraknya yang ditandai" />
+
+<Hasil>
+- Begitu statusnya **Selesai**, ClickERP membuat permintaan baru yang sama untuk minggu depan.
+- Data Bor Duduk menyimpan semua riwayatnya. Tombol **Maintenance** di atas data alat membuka daftarnya.
+</Hasil>
+
+<Layar nama="maintenance/04-riwayat" alt="Data Bor Duduk dengan tombol Maintenance yang menunjukkan jumlah permintaan" />
+
+Tab **Maintenance** pada data alat menghitung jarak rata-rata antar kerusakan dan lama perbaikan. Angkanya baru berguna setelah ada beberapa perbaikan.
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| Alat tidak muncul saat dicari di permintaan | Alat itu terdaftar atas nama karyawan lain | Minta pemakainya yang melapor, atau kosongkan **Karyawan** di data alat |
+| Tidak ada tombol **Baru** di **Peralatan** | Anda tidak punya izin mendaftarkan alat | Minta administrator atau HR |
+| Isian **Berulang** tidak ada | Tipenya masih **Perbaikan** | Pilih **Pencegahan** |
+| Perawatan minggu depan tidak dibuat | Baru tahapnya yang dipindahkan | Ubah status di kanan judul menjadi **Selesai** |
+
+## Latihan
+
+Bor harus dirawat setiap bulan, bukan setiap minggu. Di mana Anda mengubahnya?
+
+<details>
+<summary>Cocokkan jawabannya</summary>
+
+Di permintaan pencegahan yang masih terbuka: ganti satuan pada **Ulangi Setiap** dari minggu menjadi bulan, lalu simpan. Ulangan berikutnya mengikuti jarak baru.
+
+</details>
+
+## Bab terkait
+
+<LinkCard title="Mutu" description="Menahan barang yang tidak lulus periksa." href="../mutu/" />

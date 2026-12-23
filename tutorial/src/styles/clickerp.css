@@ -1,0 +1,89 @@
+/* Warna mengikuti token design system ClickERP (addons/clickerp_theme). */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../fonts/inter-latin-wght-normal.woff2') format('woff2');
+}
+
+:root {
+  --sl-font: 'Inter';
+  --sl-content-width: 48rem;
+  --sl-sidebar-width: 18.5rem;
+  --sl-text-h1: clamp(1.9rem, 1.5rem + 1.6vw, 2.5rem);
+  --sl-line-height: 1.7;
+
+  /* Gelap */
+  --sl-color-accent-low: #2e2a4d;
+  --sl-color-accent: #7965d8;
+  --sl-color-accent-high: #c8bdfb;
+  --sl-color-white: #ffffff;
+  --sl-color-gray-1: #eceef8;
+  --sl-color-gray-2: #c5c9dc;
+  --sl-color-gray-3: #a6aac2;
+  --sl-color-gray-4: #5d6280;
+  --sl-color-gray-5: #3a3f58;
+  --sl-color-gray-6: #1d2030;
+  --sl-color-black: #13151f;
+  --ck-surface: #1d2030;
+  --ck-border: #2b2f43;
+  --ck-primary-soft: #2e2a4d;
+  --ck-primary-ink: #c8bdfb;
+  --ck-mint-soft: #1b3a33;
+  --ck-mint-ink: #83d5b7;
+  --ck-amber-soft: #3e3222;
+  --ck-amber-ink: #f2bf72;
+  --ck-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 14px 34px rgb(0 0 0 / 0.32);
+}
+
+:root[data-theme='light'] {
+  --sl-color-accent-low: #eeeafe;
+  --sl-color-accent: #6552c8;
+  --sl-color-accent-high: #3d2f91;
+  --sl-color-white: #20243a;
+  --sl-color-gray-1: #2b3049;
+  --sl-color-gray-2: #3f445c;
+  --sl-color-gray-3: #5f6377;
+  --sl-color-gray-4: #85899b;
+  --sl-color-gray-5: #dcdce8;
+  --sl-color-gray-6: #f2f0fa;
+  --sl-color-gray-7: #f7f8fc;
+  --sl-color-black: #ffffff;
+  --ck-surface: #ffffff;
+  --ck-border: #e6e6f0;
+  --ck-primary-soft: #eeeafe;
+  --ck-primary-ink: #5442b4;
+  --ck-mint-soft: #e2f6ee;
+  --ck-mint-ink: #1d7a5c;
+  --ck-amber-soft: #fdf1dd;
+  --ck-amber-ink: #8f5d0c;
+  --ck-shadow: 0 1px 2px rgb(58 48 120 / 0.05), 0 12px 32px rgb(58 48 120 / 0.1);
+}
+
+h1, h2, h3 { letter-spacing: -0.015em; text-wrap: balance; }
+.sl-markdown-content h2 { margin-top: 2.75rem; }
+.sl-markdown-content table { display: table; width: 100%; font-size: var(--sl-text-sm); font-variant-numeric: tabular-nums; }
+.sl-markdown-content :is(td, th) { vertical-align: top; }
+@media (max-width: 40rem) {
+  .sl-markdown-content table { display: block; overflow-x: auto; }
+}
+
+/* Nama tombol dan menu persis seperti di layar: ditulis dengan <b> biasa di Markdown (**Tombol**). */
+.sl-markdown-content kbd {
+  border: 1px solid var(--sl-color-gray-5);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  padding: 0.05em 0.4em;
+  font: 600 0.82em var(--sl-font);
+  white-space: nowrap;
+}
+
+.sl-markdown-content th { white-space: nowrap; }
+starlight-theme-select select { width: auto; field-sizing: content; }
+
+/* Kartu */
+.sl-markdown-content .card { border-radius: 14px; border-color: var(--ck-border); }
+
+/* Aside lebih lembut */
+.starlight-aside { border-radius: 12px; border-inline-start-width: 0; }

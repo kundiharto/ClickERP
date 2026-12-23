@@ -1,0 +1,99 @@
+---
+title: Aset, penyusutan, dan penangguhan
+description: Mencatat aset, menyusutkannya tiap bulan, dan membagi biaya setahun ke bulan yang tepat di ClickERP.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa mencatat mesin sebagai aset, memposting penyusutannya, dan membagi biaya yang dibayar di muka."
+  peran="Keuangan"
+  letak="Keuangan & Akuntansi ▸ Akuntansi ▸ Aset"
+  waktu="12 menit"
+>
+- Bagan akun Indonesia sudah terpasang, jadi akunnya tinggal dipilih.
+- Vendor CV Karya Teknik Mandiri sudah ada, dan jurnal penangguhan sudah diatur administrator.
+- Anda masuk sebagai Maya.
+</InfoBab>
+
+Sejuk Karya punya mesin press seharga Rp 48.000.000 yang dipakai empat tahun. Perusahaan juga membayar premi asuransi Rp 12.000.000 untuk setahun. Bila keduanya dibebankan sekaligus, laba Desember tampak buruk padahal tidak. Karena itu biayanya dibagi per bulan.
+
+| | Penyusutan | Penangguhan |
+|---|---|---|
+| Untuk apa | Barang yang dipakai bertahun-tahun | Biaya yang dibayar di muka |
+| Contoh | Mesin, kendaraan, komputer | Asuransi, sewa |
+| Dicatat di | **Aset** | Baris tagihan vendor |
+
+## Mencatat aset
+
+<Steps>
+1. Klik **Keuangan & Akuntansi**, lalu **Akuntansi ▸ Aset**. Klik **Baru**.
+2. Isi **Nama Aset** `Mesin Press Rangka`, **Nilai Aset** `48000000`, dan **Tanggal** `01/11/2026`.
+3. Isi **Durasi** `48`, lalu ganti satuannya menjadi **Bulan**. Biarkan **Metode** di **Garis Lurus**.
+4. Isi akunnya: **Akun Aset** 12210610, **Akun Penyusutan (Akumulasi)** 12281610, dan **Akun Beban Penyusutan** 67100130.
+5. Pilih **Jurnal**: Operasi Lain-lain, lalu simpan.
+</Steps>
+
+<Layar nama="aset-dan-penangguhan/01-aset" alt="Aset Mesin Press Rangka dengan nilai, durasi 48 bulan, dan akun aset yang ditandai" />
+
+## Memposting penyusutan
+
+<Steps>
+1. Klik **Hitung Penyusutan**. Jadwalnya muncul di tab **Papan Penyusutan**.
+2. Periksa angka per bulannya, lalu klik **Konfirmasi**. Statusnya menjadi **Berjalan**.
+3. Klik **Posting Penyusutan Jatuh Tempo** untuk mengejar bulan yang sudah lewat. Bulan berikutnya diposting otomatis saat tanggalnya tiba.
+</Steps>
+
+<Layar nama="aset-dan-penangguhan/02-papan" alt="Papan Penyusutan dengan jadwal bulanan Rp 1.000.000. Penyusutan November sudah Terekam" />
+
+<Hasil>
+Penyusutan November sudah diposting: **Disusutkan** Rp 1.000.000,00 dan **Nilai Buku** Rp 47.000.000,00. Bulan berikutnya masih **Draft** sampai tanggalnya tiba. Klik judul kolom **Tanggal** untuk mengurutkan dari yang terlama.
+</Hasil>
+
+Tombol lain dipakai saat keadaannya berubah: **Jeda** bila mesin tidak dipakai sementara, **Ubah Penyusutan** bila umurnya berubah, dan **Jual / Lepas** bila mesinnya dijual atau rusak. Ketiganya tidak kami jalankan di latihan ini.
+
+## Membagi biaya setahun
+
+<Steps>
+1. Klik **Vendor ▸ Tagihan**, lalu **Baru**. Pilih vendornya, isi **Referensi Tagihan** `ASR-2026` dan **Tanggal Tagihan** hari ini. Di latihan ini kami memakai CV Karya Teknik Mandiri.
+2. Klik **Tambahkan baris**. Isi **Akun** 65110050 Biaya Asuransi dan **Harga** `12000000`.
+3. Isi **Mulai Penangguhan** `01/12/2026` dan **Akhir Penangguhan** `30/11/2027`.
+4. Simpan, lalu klik **Konfirmasi**.
+</Steps>
+
+<Layar nama="aset-dan-penangguhan/03-penangguhan" alt="Baris tagihan asuransi Rp 12.000.000 dengan Mulai Penangguhan dan Akhir Penangguhan yang ditandai" />
+
+<Hasil>
+- ClickERP memindahkan Rp 12.000.000 ke akun penangguhan, lalu membuat 12 jurnal bulanan Rp 1.000.000. Buka lewat tombol **Entri-Entri yang Didefer** di atas tagihan.
+- Jurnal bulan depan masih draf dan diposting otomatis saat tanggalnya tiba.
+- **Laporan ▸ Beban Dibayar di Muka** menunjukkan pembagiannya: Rp 1.000.000 di Desember, dan Rp 11.000.000 di kolom **Mendatang**.
+</Hasil>
+
+<Layar nama="aset-dan-penangguhan/04-laporan" alt="Laporan Beban Dibayar di Muka: Biaya Asuransi total Rp 12.000.000, Rp 1.000.000 pada Desember, dan Rp 11.000.000 mendatang" />
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| "lengkapi Jurnal (atau pilih Model Penyusutan)" | **Jurnal** pada aset kosong | Pilih Operasi Lain-lain |
+| "Oops!" saat mengklik **Baru** di **Aset** | **Akuntansi Analitik** sedang menyala. Ini cacat yang sudah dicatat | Matikan dulu di **Pengaturan**, buat asetnya, lalu nyalakan lagi |
+| Penyusutannya satu angka besar per tahun | Satuan **Durasi** masih **Tahun** | Pakai **Setel ke Draf**, lalu ganti menjadi **Bulan** |
+| "Atur jurnal dan akun penangguhan" saat memposting tagihan | Jurnal atau akun penangguhan belum diatur | Minta administrator mengisinya di pengaturan akuntansi |
+
+## Latihan
+
+Komputer Rp 18.000.000 dipakai tiga tahun, garis lurus per bulan. Berapa penyusutannya setiap bulan?
+
+<details>
+<summary>Cocokkan jawabannya</summary>
+
+Rp 18.000.000 ÷ 36 bulan = **Rp 500.000** per bulan.
+
+</details>
+
+## Bab terkait
+
+<LinkCard title="Tagihan vendor dan pembayaran batch" description="Mencatat dan membayar tagihan." href="../tagihan-vendor/" />
+<LinkCard title="Laporan keuangan dan tutup buku" description="Memastikan semua penyusutan sudah diposting sebelum tutup tahun." href="../laporan-dan-tutup-buku/" />

@@ -1,0 +1,107 @@
+---
+title: Konten dan kehadiran digital
+description: Menulis artikel produk, meminta persetujuan, mencatat halaman yang terbit, dan melihat produk mana yang sudah tampil di website.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa menyiapkan artikel sampai terbit, dan tahu produk mana yang sudah punya halaman di website."
+  peran="Staf Penjualan & Pemasaran, manajer konten"
+  letak="Produk Intelijen ▸ Konten dan Produk Intelijen ▸ Kehadiran Digital"
+  waktu="20 menit"
+>
+- Produk AC Split 1 PK sudah ada.
+- Ratna bertindak sebagai manajer konten.
+</InfoBab>
+
+Dimas ingin menulis artikel "Cara memilih ukuran AC untuk ruang tunggu" di toko online perusahaan. Ratna perlu membacanya sebelum terbit.
+
+ClickERP mencatat rencana, isi, dan persetujuannya. Halamannya sendiri tetap Anda pasang di website.
+
+## Mendaftarkan website
+
+<Steps>
+1. Masuk sebagai Ratna. Buka **Produk Intelijen ▸ Kehadiran Digital ▸ Website**, lalu klik **Baru**.
+2. Isi nama `Toko Sejuk` dan alamat `https://toko.example.com`, lalu simpan. Ini cukup dilakukan sekali.
+</Steps>
+
+## Menulis dan meminta persetujuan
+
+<Steps>
+1. Masuk sebagai Dimas. Buka **Produk Intelijen ▸ Konten ▸ Konten**, lalu klik **Baru**.
+2. Isi judulnya. Pilih **Produk** (1) dan **Website Tujuan** (2), lalu simpan.
+
+   <Layar nama="konten/01-rencana" alt="Rencana konten Cara memilih ukuran AC untuk ruang tunggu dengan produk AC dan website Toko Sejuk" />
+
+3. Klik **Mulai Menulis** (3), lalu **Buka Isi**.
+4. Tulis artikelnya di tab **Isi** (1). Judul dan deskripsi untuk mesin pencari diisi di tab **SEO**.
+
+   <Layar nama="konten/02-tulis" alt="Versi pertama artikel dengan isi yang sudah ditulis dan tombol Ajukan" />
+
+5. Klik **Ajukan** (2), lalu **Ok**. Selama ditinjau, isinya terkunci.
+6. Masuk sebagai Ratna. Buka **Persetujuan ▸ Manajer ▸ Persetujuan untuk Ditinjau**, buka pengajuannya, lalu klik **Setujui**.
+</Steps>
+
+Versi yang sudah disetujui tidak bisa diubah. Untuk memperbaikinya, klik **Buat Versi Baru** dan ajukan lagi.
+
+## Menjadwalkan dan mencatat terbit
+
+<Steps>
+1. Masuk sebagai Dimas dan buka kontennya. Klik **Jadwalkan**, lalu **Buka Publikasi**.
+2. Pasang artikelnya di website Anda seperti biasa.
+3. Buka baris publikasinya, lalu isi alamat halamannya di **URL** (1).
+
+   <Layar nama="konten/03-terbit" alt="Publikasi di Toko Sejuk dengan URL artikel dan tombol Catat Terbit" />
+
+4. Klik **Catat Terbit** (2), lalu **Ok**.
+</Steps>
+
+## Melihat produk yang sudah tampil
+
+Halaman produk yang sudah lama ada bisa didaftarkan sekaligus.
+
+<Steps>
+1. Buka **Kehadiran Digital ▸ Tempel Daftar URL**.
+2. Pilih produknya, tempel alamat halamannya satu per baris, lalu klik **Baca**.
+3. Periksa hasilnya, lalu klik **Simpan yang Dicentang**.
+4. Buka **Kehadiran Digital ▸ Peta Kehadiran**. Anda melihat produk mana yang sudah punya halaman di setiap website.
+
+   <Layar nama="konten/04-peta" alt="Peta Kehadiran berisi daftar produk dan status halamannya di Toko Sejuk" />
+</Steps>
+
+<Hasil>
+- Konten KN/2026/0001 berstatus **Terbit**, lengkap dengan nama penulis dan penyetujunya.
+- Peta Kehadiran menunjukkan AC Split 1 PK sudah punya halaman di Toko Sejuk.
+</Hasil>
+
+<Aside title="Yang belum otomatis">
+ClickERP belum bisa memasang artikel langsung ke website, dan belum mengambil angka dari mesin pencari.
+</Aside>
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| Isi artikel tidak bisa diubah | Sedang ditinjau atau sudah disetujui | Tunggu keputusan, atau klik **Buat Versi Baru** |
+| **Ajukan** ditolak: "Isi memuat harga" | Artikel menyebut harga | Pilih harga yang disetujui di **Versi Penawaran Dikutip**, atau hapus harganya |
+| **Catat Terbit** ditolak dan konten bertanda **Perlu Diperbarui** | Data produk berubah setelah artikel disetujui | Buat versi baru, perbaiki isinya, lalu ajukan lagi |
+| Alamat yang ditempel tidak dikenali | Website-nya belum didaftarkan | Tambahkan di **Kehadiran Digital ▸ Website** |
+
+## Latihan
+
+Ratna meminta satu kalimat diganti setelah artikel disetujui. Apa yang harus dilakukan Dimas?
+
+<details>
+<summary>Cocokkan jawabannya</summary>
+
+Buka kontennya, lalu klik **Buat Versi Baru**. Ubah kalimatnya di versi baru itu, lalu klik **Ajukan**. Versi pertama tetap tersimpan sebagai riwayat.
+
+</details>
+
+## Bab terkait
+
+<LinkCard title="Studio komunikasi pemasaran" description="Membuat brosur dan gambar untuk produk." href="../studio-kreatif/" />
+<LinkCard title="Dossier dan Product 360°" description="Menyimpan fakta produk yang dipakai di artikel." href="../dossier/" />
