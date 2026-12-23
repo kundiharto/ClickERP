@@ -49,7 +49,7 @@
                 <setting string="Pengingat Faktur Otomatis" help="Kirim pengingat pembayaran otomatis untuk faktur yang melewati jatuh tempo.">
                     <field name="clickerp_followup_enabled"/>
                     <div class="mt8" invisible="not clickerp_followup_enabled">
-                        <button name="%(action_followup_line)d" type="action" class="oe_link" icon="oi-arrow-right" string="Kelola pengingat otomatis"/>
+                        <button name="%(action_followup_line)d" type="action" class="oe_link" icon="east" string="Kelola pengingat otomatis"/>
                     </div>
                 </setting>
             </xpath>

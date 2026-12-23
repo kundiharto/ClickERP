@@ -49,3 +49,9 @@ class TestTheme(HttpCase):
         for bundle in ('web.assets_web', 'web.assets_web_dark'):
             css = self.env['ir.qweb']._get_asset_bundle(bundle, css=True, js=False).css().raw.decode()
             self.assertRegex(css, r'\.o_action_manager\s*>\s*\.o_action:not\(\.o_view_controller\)\s*\{[^}]*overflow:\s*auto', bundle)
+
+    def test_06_copy_buttons_have_a_fallback_without_https(self):
+        """Lewat http://192.168.x.x browser tidak menyediakan clipboard; tombol salin harus tetap punya jalan lain."""
+        for bundle in ('web.assets_web', 'web.assets_web_dark'):
+            js = self.env['ir.qweb']._get_asset_bundle(bundle, css=False, js=True).js().raw.decode()
+            self.assertIn('execCommand("copy")', js, bundle)

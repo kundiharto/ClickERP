@@ -109,6 +109,41 @@ Timesheets, Project, CRM, Penjualan, POS (+restoran), eCommerce, eLearning, Foru
 A12 konsolidasi · C3 referral · C4 frontdesk · E2 sewa · E4 WhatsApp (ditunda pemilik) · E5 marketplace ⚠.
 Dan hasil **audit integrasi** (`docs/AUDIT_INTEGRASI.md`, 28 temuan): persetujuan terpecah, AI tanpa log di 4 modul, paket peran, aturan multi-perusahaan, sentralisasi/Sign/Insight yang parsial.
 
+## I. Opsi berlabel Enterprise di Pengaturan (didata 2026-12-23)
+Sumber: semua field `widget="upgrade_boolean"` di `./odoo/addons`, dicocokkan dengan kode modul ClickERP. Semuanya disembunyikan oleh `clickerp_roles/models/settings.py`; yang punya pengganti mendapat tombol **Buka** di tempat yang sama.
+
+### Sudah ada penggantinya
+| Opsi di Pengaturan | Pengganti |
+|---|---|
+| Barcode (Inventaris, Manufaktur) | `clickerp_barcode` |
+| Kualitas (Inventaris, Manufaktur) | `clickerp_quality` |
+| Jadwal Master Produksi | `clickerp_mrp_mps` |
+| Anggaran | `clickerp_account_budget` |
+| Pembayaran Batch, SEPA/ISO 20022 | `clickerp_payment_batch` (pain.001 dan CSV) |
+| Impor QIF | `clickerp_bank_import` |
+| Digitalisasi dokumen (tagihan vendor) | `clickerp_invoice_ai` |
+
+### Belum ada: calon PR, urut prioritas
+| PR | Fitur | Isi | Ukuran | Prasyarat |
+|---|---|---|---|---|
+| P1 | Pencocokan 3 arah | Bandingkan PO, penerimaan, dan tagihan; tandai atau tahan pembayaran bila jumlah atau harga tidak cocok | S–M | — |
+| P2 | Kurs otomatis | Ambil kurs harian terjadwal, dengan riwayat dan peringatan bila gagal; dipakai juga oleh biaya impor dan harga | S | Pilih sumber kurs |
+| P3 | Komisi dan target sales | Target per sales/tim, skema komisi, perhitungan dari penjualan/faktur/pembayaran, persetujuan, masuk ke slip gaji | M–L | Aturan komisi perusahaan |
+| P4 | Digitalisasi struk pengeluaran | Foto struk menjadi draf pengeluaran, memakai mesin `clickerp_invoice_ai` | S | Penyedia AI |
+| P5 | Ganti biaya lewat slip gaji | Pengeluaran yang disetujui masuk ke slip gaji berikutnya | S | `clickerp_payroll` |
+| P6 | Transaksi antar-perusahaan | PO di satu perusahaan otomatis menjadi SO/faktur di perusahaan lain | M | Lebih dari satu perusahaan |
+| P7 | Digitalisasi CV pelamar | Nama, email, dan telepon terisi dari berkas CV | S | Penyedia AI |
+| P8 | Lembar kerja pemeriksaan | Templat lembar kerja untuk perawatan mesin dan pemeriksaan mutu | S–M | — |
+| P9 | Marketplace (Shopee, lalu lainnya) | Tarik pesanan dan sinkron stok; sama dengan E5 | L | Akses API penjual |
+| P10 | Data produk dari barcode | Isi nama dan gambar produk dari basis data barcode | S | Layanan pihak ketiga |
+| P11 | Pengingat timesheet | Email berkala untuk timesheet yang belum diisi atau disahkan | S | Aplikasi Timesheet dipasang |
+
+### Tidak direncanakan
+AvaTax, Intrastat, SEPA Direct Debit, CPA005, dan Wise (aturan atau bank negara lain); kartu pengeluaran Stripe; Amazon; opsi khusus India dan Filipina; pemesanan tempat, dan kiosk bayar-nanti di POS (POS belum dipakai).
+
+### Aplikasi Enterprise di menu Aplikasi
+Dari 20 aplikasi, 14 sudah punya padanan ClickERP: akuntansi, janji temu, helpdesk, appraisal, knowledge, otomasi pemasaran, PLM, shop floor, planning, kualitas, langganan, tanda tangan, barcode, dan studio. Yang belum: media sosial, telepon (VoIP), kisi timesheet, aplikasi seluler, Amazon, dan SEPA Direct Debit.
+
 ## Usulan urutan
 1. **A1 Laporan keuangan** → 2. A2+A3 Bank → 3. A4+A5 Aset & deferred → 4. A6+A7 Follow-up & batch → 5. A8+A9 Anggaran & tutup tahun → 6. A11 Faktur AI → 7. B1 Approvals → 8. B2→B3 Documents/Sign → … → A10 & C1 (pajak/payroll) dikerjakan dengan konsultan.
 
