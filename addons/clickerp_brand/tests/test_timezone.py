@@ -1,0 +1,49 @@
+import re
+from datetime import datetime
+
+from odoo.tests import TransactionCase, tagged
+
+
+@tagged('post_install', '-at_install', 'clickerp_brand')
+class TestTimezone(TransactionCase):
+
+    def _company(self, code, **vals):
+        country = self.env['res.country'].search([('code', '=', code)]) if code else self.env['res.country']
+        self.env.user.tz = False
+        return self.env['res.company'].with_context(tz=False).create({'name': 'Uji %s' % code, 'country_id': country.id, **vals})
+
+    def test_indonesia_is_not_utc(self):
+        self.assertEqual(self._company('ID').tz, 'Asia/Jakarta')
+        self.assertEqual(self._company(False).tz, 'Asia/Jakarta')
+        self.assertEqual(self._company('US').tz, 'UTC', 'negara lain tidak ditebak')
+
+    def test_manual_zone_is_kept(self):
+        company = self._company('ID')
+        company.tz = 'Asia/Makassar'
+        self.env['res.company']._clickerp_fix_timezone()
+        self.assertEqual(company.tz, 'Asia/Makassar')
+
+    def test_fix_reaches_inherited_schedules_only(self):
+        company = self._company('ID')
+        company.tz = 'UTC'
+        Resource = self.env['resource.resource']
+        inherited = Resource.create({'name': 'Warisan', 'company_id': company.id, 'tz': 'UTC'})
+        chosen = Resource.create({'name': 'Pilihan', 'company_id': company.id, 'tz': 'Asia/Jayapura'})
+        self.env['res.company']._clickerp_fix_timezone()
+        self.assertEqual((company.tz, inherited.tz, chosen.tz), ('Asia/Jakarta', 'Asia/Jakarta', 'Asia/Jayapura'))
+
+    def test_period_text(self):
+        text = self.env['res.company']._clickerp_period_text
+        start, stop = datetime(2035, 3, 5, 6, 30), datetime(2035, 3, 5, 7, 30)
+        self.assertEqual(text(start, stop, 'Asia/Jakarta'), 'Senin, 5 Maret 2035, 13.30–14.30 WIB')
+        self.assertEqual(text(start, None, 'Asia/Jayapura'), 'Senin, 5 Maret 2035, 15.30 WIT')
+        self.assertEqual(text(datetime(2035, 3, 5, 15), datetime(2035, 3, 5, 23), 'Asia/Jakarta'),
+                         'Senin, 5 Maret 2035, 22.00 – Selasa, 6 Maret 2035, 06.00 WIB')
+        self.assertEqual(text(False), '')
+
+    def test_replace_in_body_keeps_edits(self):
+        template = self.env['mail.template'].create({
+            'name': 'Uji', 'model_id': self.env.ref('base.model_res_partner').id, 'body_html': '<p>Suntingan saya</p><p>LAMA</p>'})
+        template._clickerp_replace_in_body(re.compile('LAMA'), 'BARU')
+        self.assertIn('Suntingan saya', template.body_html)
+        self.assertIn('BARU', template.body_html)

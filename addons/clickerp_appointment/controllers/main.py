@@ -96,8 +96,8 @@ class AppointmentController(http.Controller):
         cancel = ''
         if booking.state in ('pending', 'confirmed'):
             cancel = '<button id="cancel" type="button">Batalkan janji temu</button><div id="msg"></div>'
-        body = ('<h1>%s</h1><div class="card"><p>Status: <b>%s</b></p><p>Waktu (UTC): %s – %s</p><p>Lokasi: %s</p><p>Nama: %s</p></div><div>%s</div>%s') % (
-            escape(booking.type_id.name), escape(labels[booking.state]), booking.start, booking.stop, escape(booking.type_id.location or '-'),
+        body = ('<h1>%s</h1><div class="card"><p>Status: <b>%s</b></p><p>Waktu: %s</p><p>Lokasi: %s</p><p>Nama: %s</p></div><div>%s</div>%s') % (
+            escape(booking.type_id.name), escape(labels[booking.state]), escape(booking.get_time_text()), escape(booking.type_id.location or '-'),
             escape(booking.name), msg, cancel)
         script = '<script>window.BOOKING_TOKEN=%r;</script><script src="/clickerp_appointment/static/src/public/appointment.js"></script>' % token
         return render('Janji Temu', body, script)

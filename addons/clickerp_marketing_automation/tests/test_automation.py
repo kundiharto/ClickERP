@@ -452,13 +452,14 @@ class TestAdvancedFeatures(AutomationCase):
         calendar = self.env['resource.calendar'].create({
             'name': 'Kalender Uji MA',
             'attendance_ids': [(0, 0, {'dayofweek': str(d), 'hour_from': 9, 'hour_to': 17, 'day_period': 'morning'}) for d in range(5)]})
+        self.env.company.tz = 'Asia/Jakarta'
         self.campaign.write({'use_calendar': True, 'calendar_id': calendar.id})
         saturday = fields.Datetime.to_datetime('2031-03-08 03:00:00')       # Sabtu 03:00
         self.assertEqual(saturday.weekday(), 5)
         nxt = self.campaign._next_work_time(saturday)
         self.assertEqual(nxt.weekday(), 0)                                    # Senin
-        self.assertEqual(nxt.hour, 9)
-        weekday = fields.Datetime.to_datetime('2031-03-05 10:30:00')         # Rabu jam kerja
+        self.assertEqual(nxt.hour, 2)                                    # 09.00 WIB
+        weekday = fields.Datetime.to_datetime('2031-03-05 03:30:00')         # Rabu jam kerja
         self.assertEqual(self.campaign._next_work_time(weekday), weekday)
         self.campaign.use_calendar = False
         self.assertEqual(self.campaign._next_work_time(saturday), saturday)
@@ -469,7 +470,7 @@ class TestAdvancedFeatures(AutomationCase):
         t = a.trace_ids[:1]
         self.assertTrue(t)
         hour = t.schedule_date.hour
-        self.assertTrue(9 <= hour <= 17 and t.schedule_date.weekday() < 5)
+        self.assertTrue(2 <= hour <= 10 and t.schedule_date.weekday() < 5)
 
     def test_46_design_email_syncs_with_mailing(self):
         a = self._activity(activity_type='send_email', subject='Awal', body_html='<p>Awal</p>')

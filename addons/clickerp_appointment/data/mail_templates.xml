@@ -9,7 +9,7 @@
 <p>Halo <t t-out="object.name"/>,</p>
 <p><t t-out="ctx.get('intro')"/></p>
 <p><b><t t-out="object.type_id.name"/></b><br/>
-   Waktu: <t t-out="object.start"/> – <t t-out="object.stop"/> UTC<br/>
+   Waktu: <t t-out="object.get_time_text()"/><br/>
    Lokasi: <t t-out="object.type_id.location or '-'"/></p>
 <p><a t-att-href="object.get_booking_url()">Lihat atau batalkan</a></p>
 ]]></field>

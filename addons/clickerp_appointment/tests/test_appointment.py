@@ -53,6 +53,13 @@ class TestAppointment(Common):
         with self.assertRaises(UserError):
             self.type.get_slots(self.monday, self.monday - timedelta(days=1))
 
+    def test_01b_guest_reads_local_time(self):
+        booking = self._book(10)
+        self.assertRegex(booking.get_time_text(), r'^Senin, .* 10\.00–11\.00 WIB$')
+        mail = self.env['mail.mail'].search([('email_to', 'ilike', 'tamu@example.com')], order='id desc', limit=1)
+        self.assertIn(booking.get_time_text(), mail.body_html)
+        self.assertNotIn('UTC', mail.body_html)
+
     def test_02_schedule_limits(self):
         self.type.max_schedule_days = 1
         self.assertFalse(self.type.get_slots(self.monday, self.monday))
@@ -208,6 +215,8 @@ class TestAppointmentHttp(Common, HttpCase):
         self.assertTrue(ok['ok'])
         self.assertEqual(ok['state'], 'confirmed')
         confirm = self.url_open('/appointment/booking/%s' % ok['token'])
+        self.assertIn(' WIB', confirm.text)
+        self.assertNotIn('UTC', confirm.text)
         self.assertIn('Dikonfirmasi', confirm.text)
         again = self.make_jsonrpc_request('/appointment/%s/slots' % self.type.id, {'date_from': str(self.monday), 'days': 1})
         self.assertEqual(len(again['slots'][0]['assignee_ids']) if 'assignee_ids' in again['slots'][0] else 1, 1)

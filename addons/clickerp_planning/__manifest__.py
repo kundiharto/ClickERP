@@ -2,7 +2,7 @@
     'name': 'ClickERP — Planning (Jadwal Shift)',
     'summary': 'Jadwal shift karyawan dan material: peran, templat, shift terbuka, tukar/lepas shift, pengulangan, penerbitan, rencana otomatis',
     'description': 'Setara aplikasi Planning Odoo 20 (Enterprise), dibangun dari nol di atas hr dan resource Community.',
-    'version': '20.0.0.1.0',
+    'version': '20.0.0.2.0',
     'category': 'Services/Planning',
     'author': 'ClickERP',
     'license': 'LGPL-3',

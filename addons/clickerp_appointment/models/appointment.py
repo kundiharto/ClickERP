@@ -147,7 +147,9 @@ class AppointmentType(models.Model):
         calendar = emp.resource_calendar_id
         if not calendar:
             return True
-        hours = calendar.get_work_hours_count(start, stop, compute_leaves=True)
+        # jam kerja dibaca menurut zona waktu karyawannya
+        zone = pytz.timezone(emp.tz or self.tz)
+        hours = calendar.get_work_hours_count(pytz.utc.localize(start).astimezone(zone), pytz.utc.localize(stop).astimezone(zone), compute_leaves=True)
         return hours >= (stop - start).total_seconds() / 3600 - 0.01
 
     def _remaining(self, resource, start, stop):
@@ -360,7 +362,7 @@ class AppointmentBooking(models.Model):
         self._send_mail('%s: %s' % (label, self.type_id.name), label)
         if self.user_id:
             self.message_notify(partner_ids=self.user_id.partner_id.ids, subject=self.env._('Pemesanan baru: %s', self.name),
-                                body=self.env._('%(name)s memesan %(type)s pada %(when)s.', name=self.name, type=self.type_id.name, when=self.start))
+                                body=self.env._('%(name)s memesan %(type)s pada %(when)s.', name=self.name, type=self.type_id.name, when=self.get_time_text()))
 
     def _make_event(self):
         self.ensure_one()
@@ -379,8 +381,13 @@ class AppointmentBooking(models.Model):
         lead = self.env['crm.lead'].sudo().create({
             'name': '%s — %s' % (self.type_id.name, self.name), 'partner_id': self.partner_id.id, 'email_from': self.email, 'phone': self.phone,
             'user_id': self.user_id.id or False, 'description': '<ul>%s</ul>' % answers if answers else False})
-        lead.message_post(body=self.env._('Dibuat dari janji temu pada %s.', self.start))
+        lead.message_post(body=self.env._('Dibuat dari janji temu pada %s.', self.get_time_text()))
         self.lead_res_id = lead.id
+
+    def get_time_text(self):
+        """Waktu menurut zona jenis janji temu; dipakai halaman konfirmasi dan templat email."""
+        self.ensure_one()
+        return self.env['res.company']._clickerp_period_text(self.start, self.stop, self.type_id.tz)
 
     def get_booking_url(self):
         """Tautan halaman pemesanan (bertoken); dipakai templat email."""

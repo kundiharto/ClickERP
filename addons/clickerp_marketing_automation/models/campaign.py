@@ -317,7 +317,9 @@ class MarketingCampaign(models.Model):
         if not self.use_calendar or not self.calendar_id:
             return dt
         from datetime import timezone
-        start = dt.replace(tzinfo=timezone.utc)
+        from zoneinfo import ZoneInfo
+        # jam kerja kalender dibaca menurut zona awal rentang: pakai zona perusahaan, bukan UTC
+        start = dt.replace(tzinfo=timezone.utc).astimezone(ZoneInfo(self.env.company.tz or 'UTC'))
         end = start + timedelta(days=21)
         intervals = self.calendar_id._work_intervals_batch(start, end)[False]
         for s, e, _rec in intervals:

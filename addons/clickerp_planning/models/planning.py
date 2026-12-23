@@ -118,11 +118,23 @@ class PlanningSlot(models.Model):
                 rec.allocated_hours = 0.0
                 continue
             total = (rec.end_datetime - rec.start_datetime).total_seconds() / 3600
-            calendar = rec.resource_id.calendar_id
             hours = total
-            if calendar and rec.resource_id.resource_type == 'user':
-                hours = calendar.get_work_hours_count(rec.start_datetime, rec.end_datetime, compute_leaves=False)
+            if rec.resource_id.calendar_id and rec.resource_id.resource_type == 'user':
+                # shift yang seluruhnya di luar jam kerja (malam, akhir pekan) tetap dihitung penuh
+                hours = rec._calendar_hours(rec.resource_id) or total
             rec.allocated_hours = hours * rec.allocated_percentage / 100.0
+
+    def _calendar_hours(self, resource, compute_leaves=False):
+        """Jam shift ini yang jatuh pada jam kerja `resource`, menurut zona waktu orangnya."""
+        self.ensure_one()
+        zone = pytz.timezone(resource.tz or 'UTC')
+        start, end = (pytz.utc.localize(value).astimezone(zone) for value in (self.start_datetime, self.end_datetime))
+        return resource.calendar_id.get_work_hours_count(start, end, compute_leaves=compute_leaves)
+
+    def get_time_text(self):
+        """Waktu shift menurut zona waktu orangnya; dipakai templat email."""
+        self.ensure_one()
+        return self.env['res.company']._clickerp_period_text(self.start_datetime, self.end_datetime, self.resource_id.tz)
 
     def _compute_leave_conflict(self):
         for rec in self:
@@ -334,10 +346,11 @@ class PlanningSlot(models.Model):
                         ('employee_id', '=', emp.id), ('state', '=', 'validate'),
                         ('date_from', '<', slot.end_datetime), ('date_to', '>', slot.start_datetime)]):
                     continue
-                if emp.resource_id.calendar_id and not emp.resource_id.calendar_id.get_work_hours_count(
-                        slot.start_datetime, slot.end_datetime, compute_leaves=True):
+                if emp.resource_id.calendar_id and not slot._calendar_hours(emp.resource_id, compute_leaves=True):
                     continue
-                week_start = slot.start_datetime.replace(hour=0, minute=0, second=0) - timedelta(days=slot.start_datetime.weekday())
+                zone = pytz.timezone(emp.resource_id.tz or 'UTC')
+                local = pytz.utc.localize(slot.start_datetime).astimezone(zone).replace(tzinfo=None, hour=0, minute=0, second=0)
+                week_start = zone.localize(local - timedelta(days=local.weekday())).astimezone(pytz.utc).replace(tzinfo=None)
                 load = sum(self.sudo().search([('resource_id', '=', emp.resource_id.id), ('start_datetime', '>=', week_start),
                                                ('start_datetime', '<', week_start + timedelta(days=7))]).mapped('allocated_hours'))
                 if best is None or load < best_load:

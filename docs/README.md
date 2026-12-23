@@ -121,6 +121,7 @@
 | [Standar Panduan Pengguna](STANDAR_PANDUAN_PENGGUNA.md) | Kewajiban petunjuk di layar |
 | [Standar Zero-Friction](STANDAR_ZERO_FRICTION.md) | Kewajiban isian ringan |
 | [Peta Cakupan Fitur](KESENJANGAN.md) | Fitur yang sudah dan belum dibangun, beserta batasannya |
+| [Daftar Tugas](DAFTAR_TUGAS.md) | Perbaikan dan bagian modul yang belum selesai, menurut prioritas |
 | [Audit Integrasi](AUDIT_INTEGRASI.md) | Pemeriksaan hubungan antarmodul |
 | [Audit Zero-Friction](../AUDIT_ZERO_FRICTION.md) | Pemeriksaan kemudahan isian |
 | [Catatan Pekerjaan](../PR_TERAKHIR.md) · [Riwayat](../PROGRESS_LOG.md) | Pekerjaan terbuka dan yang sudah selesai |

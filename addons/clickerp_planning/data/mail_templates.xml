@@ -9,7 +9,7 @@
 <p>Halo <t t-out="object.name"/>, berikut jadwal kerja Anda:</p>
 <ul>
     <li t-foreach="object.env['clickerp.planning.slot'].browse(ctx.get('slot_ids') or [])" t-as="slot">
-        <t t-out="slot.start_datetime"/> – <t t-out="slot.end_datetime"/><t t-if="slot.role_id"> (<t t-out="slot.role_id.name"/>)</t>
+        <t t-out="slot.get_time_text()"/><t t-if="slot.role_id"> (<t t-out="slot.role_id.name"/>)</t>
     </li>
 </ul>
 ]]></field>

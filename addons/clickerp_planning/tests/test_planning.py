@@ -235,6 +235,40 @@ class TestTemplateOnchange(TransactionCase):
         self.assertEqual(f.start_datetime, datetime(2035, 3, 5, 1, 0))   # 08:00 WIB = 01:00 UTC
         self.assertEqual(f.end_datetime, datetime(2035, 3, 5, 9, 0))
 
+    def _shift(self, day, start_utc, hours, resource, **vals):
+        begin = datetime(2035, 3, day, start_utc, 0)
+        return self.env['clickerp.planning.slot'].create({
+            'resource_id': resource.id, 'start_datetime': begin, 'end_datetime': begin + timedelta(hours=hours), **vals})
+
+    def _worker(self, tz):
+        calendar = self.env['resource.calendar'].create({'name': 'Kantor uji', 'attendance_ids': [
+            (0, 0, {'dayofweek': str(d), 'hour_from': a, 'hour_to': b}) for d in range(5) for a, b in ((8, 12), (13, 17))]})
+        employee = self.env['hr.employee'].create({'name': 'Pekerja %s' % tz, 'resource_calendar_id': calendar.id})
+        employee.resource_id.tz = tz
+        self.assertEqual(employee.resource_id.calendar_id, calendar)
+        return employee
+
+    def test_allocated_hours_follow_worker_timezone(self):
+        resource = self._worker('Asia/Jakarta').resource_id
+        self.assertAlmostEqual(self._shift(5, 1, 8, resource).allocated_hours, 7)    # 08.00-16.00 WIB, istirahat 1 jam
+        self.assertAlmostEqual(self._shift(6, 0, 8, resource).allocated_hours, 6)    # 07.00-15.00 WIB
+        self.assertAlmostEqual(self._shift(7, 1, 8, resource, allocated_percentage=50).allocated_hours, 3.5)
+        east = self._worker('Asia/Jayapura').resource_id
+        self.assertAlmostEqual(self._shift(5, 23, 8, east).allocated_hours, 7)       # 08.00-16.00 WIT hari berikutnya
+
+    def test_shift_outside_work_hours_counts_fully(self):
+        resource = self._worker('Asia/Jakarta').resource_id
+        self.assertAlmostEqual(self._shift(5, 15, 8, resource).allocated_hours, 8)   # 22.00-06.00
+        self.assertAlmostEqual(self._shift(10, 1, 8, resource).allocated_hours, 8)   # Sabtu
+
+    def test_schedule_mail_shows_local_time(self):
+        employee = self._worker('Asia/Jakarta')
+        employee.work_email = 'pekerja@example.com'
+        slot = self._shift(5, 1, 8, employee.resource_id)
+        slot._send_schedule_mail(employee, slot)
+        mail = self.env['mail.mail'].search([('email_to', 'ilike', 'pekerja@example.com')], limit=1, order='id desc')
+        self.assertIn('Senin, 5 Maret 2035, 08.00–16.00 WIB', mail.body_html)
+
     def test_manual_time_and_role_are_kept(self):
         f = Form(self.env['clickerp.planning.slot'])
         f.start_datetime = datetime(2035, 3, 5, 3, 0)

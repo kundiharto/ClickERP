@@ -70,7 +70,12 @@ export class PlanningGrid extends Component {
     }
 
     rowTotal(row) {
-        return row.slots.reduce((sum, s) => sum + s.hours, 0).toFixed(1);
+        // server mengirim margin satu hari di kedua sisi; jumlahkan hanya yang tampil
+        const visible = new Set(this.columns.map((c) => c.key));
+        return row.slots
+            .filter((s) => visible.has(isoDay(parseUtc(s.start))))
+            .reduce((sum, s) => sum + s.hours, 0)
+            .toFixed(1);
     }
 
     async shift(weeks) {
