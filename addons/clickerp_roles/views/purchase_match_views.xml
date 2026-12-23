@@ -14,6 +14,10 @@
                         invisible="not match_hold or approval_status == 'pending'"
                         confirm="Ajukan agar tagihan ini tetap boleh dibayar walau tidak cocok? Penyetuju akan melihat alasan ketidakcocokannya."/>
             </xpath>
+            <!-- Akuntan sudah mendapat tombol order bawaan (account_move_views.xml); jangan tampilkan dua. -->
+            <xpath expr="//button[@name='action_match_open_orders']" position="attributes">
+                <attribute name="groups">!purchase.group_purchase_user,!account.group_account_invoice</attribute>
+            </xpath>
         </field>
     </record>
 

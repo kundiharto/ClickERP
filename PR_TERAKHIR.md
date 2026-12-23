@@ -10,9 +10,9 @@ Rincian: `docs/modul/keuangan.md` bagian Pencocokan tagihan vendor. Belum dipasa
 - `roles.xml` tidak diubah. Isian wajib baru di tagihan: 0.
 
 ## Hasil tes
-- Modul ini, `purchase`, dan `purchase_stock` di database berisi modul ini saja: **397 tes, 0 gagal**.
-- 14 modul terkait di database bersih berisi seluruh modul: **365 tes, 0 gagal, 2 galat**. Keduanya (`TestBundles`, `TestGuideAssets`) habis waktu HTTP saat mesin sibuk; diulang sendirian, lulus.
-- Diperiksa di peramban: tertahan, ajukan pengecualian, disetujui orang lain, dibayar; juga Pengaturan, daftar tagihan, dan layar HP.
+- Setelah digabung dengan `master` a08ecf9, database baru berisi seluruh modul: terpasang bersih, **499 tes di 16 modul terkait, 0 gagal, 0 galat**.
+- Sebelum digabung: modul ini, `purchase`, dan `purchase_stock` di database berisi modul ini saja: **397 tes, 0 gagal**.
+- Diperiksa di peramban: tertahan, ajukan pengecualian, disetujui orang lain, dibayar; juga Pengaturan, daftar tagihan, dan layar HP. Dilakukan sebelum digabung dengan `master`.
 - **Belum diuji:** salinan database harian, dan Pembayaran Batch lewat peramban (sudah lewat tes).
 
 ## Memasang

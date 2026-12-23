@@ -163,3 +163,8 @@ class TestPurchaseMatchException(MatchCommon):
                 self.assertEqual(form.match_state, 'mismatch')
         guides = self.env['clickerp.guide.rule'].search([('code', 'in', ('guide_match_hold', 'guide_move_unpaid'))])
         self.assertEqual(len(guides), 2)
+
+    def test_13_one_order_button(self):
+        arch = self.env['account.move'].with_user(self.accountant).get_view(self.env.ref('account.view_move_form').id, 'form')['arch']
+        names = ('action_view_source_purchase_orders', 'action_match_open_orders')
+        self.assertEqual([name for name in names if 'name="%s"' % name in arch], ['action_view_source_purchase_orders'])
