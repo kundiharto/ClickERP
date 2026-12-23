@@ -17,6 +17,7 @@ Dari mutasi bank sampai penutupan tahun buku. Semua menu berada di aplikasi **Pe
 | [Impor mutasi bank](#impor-mutasi-bank) | Memasukkan mutasi bank dari berkas dan menandai yang ganda. |
 | [Rekonsiliasi bank](#rekonsiliasi-bank) | Mencocokkan transaksi bank dengan faktur, tagihan, dan pembayaran. |
 | [Pembayaran batch](#pembayaran-batch) | Mengelompokkan pembayaran dan membuat berkas untuk bank. |
+| [Pencocokan tagihan vendor](#pencocokan-tagihan-vendor) | Membandingkan tagihan dengan order dan barang yang diterima, lalu menandai atau menahan pembayarannya. |
 | [Digitalisasi faktur](#digitalisasi-faktur) | Membaca tagihan vendor dari PDF atau gambar menjadi draf tagihan. |
 
 ## Laporan keuangan
@@ -247,6 +248,57 @@ Dari mutasi bank sampai penutupan tahun buku. Semua menu berada di aplikasi **Pe
 **Batasan saat ini**
 
 - Templat khusus per bank (BCA, Mandiri, BNI, BRI) belum tersedia.
+
+## Pencocokan tagihan vendor
+
+`clickerp_purchase_match` — Membandingkan tagihan vendor dengan order pembelian dan barang yang diterima, per baris, supaya perusahaan tidak membayar barang yang belum datang atau harganya berbeda.
+
+**Letak:** Tab **Pencocokan** pada tagihan vendor · kolom dan saringan **Pencocokan** di Penagihan ▸ Vendor ▸ Tagihan · Pengaturan ▸ Purchase ▸ Penagihan
+
+**Status tagihan**
+
+| Status | Artinya |
+|---|---|
+| **Cocok** | Semua baris sesuai order dan barang yang diterima. |
+| **Tidak Cocok** | Ada baris yang jumlah atau harganya berbeda; alasannya tertulis per baris. |
+| **Tanpa Order** | Tidak ada baris yang tertaut ke order pembelian, misalnya tagihan listrik. |
+
+**Cara memakai**
+
+1. Buat tagihan dari order seperti biasa. Statusnya terisi sendiri dan ikut berubah saat barang diterima, diretur, atau nota kredit diposting.
+2. Bila **Tidak Cocok**, buka tab **Pencocokan**. Tombol order dan **Penerimaan** di atas tagihan membuka dokumen terkait.
+3. Koreksi tagihannya, minta nota kredit, atau tunggu barangnya diterima.
+
+**Menahan pembayaran**
+
+1. Di Pengaturan ▸ Purchase ▸ Penagihan, pilih **Menahan pembayaran**. Bawaannya **Hanya menandai**.
+2. Klik **Atur Penyetuju**, buka **Pengecualian Pencocokan Tagihan**, dan isi tab **Approver**. Isi orang yang bukan pengaju.
+3. Tagihan yang tertahan tetap bisa dibayar bila pengecualiannya disetujui: klik **Minta Pengecualian** di tagihan.
+
+Yang tertahan: tombol Bayar, pembayaran beberapa tagihan sekaligus, pemakaian pembayaran atau uang muka yang sudah ada, serta validasi dan pembuatan berkas Pembayaran Batch. Memotong tagihan dengan nota kredit tetap boleh.
+
+Pengaju tidak bisa menyetujui pengecualiannya sendiri, juga lewat setujui paksa. Pengecualian gugur bila baris tagihan diubah atau persetujuannya dibatalkan. Tagihan di bawah **Nominal Minimum** pada gerbang persetujuannya tidak ditahan (bawaan 0, jadi semua ditahan).
+
+**Aturan perbandingan**
+
+- **Jumlah:** seluruh tagihan untuk baris order itu, dikurangi nota kredit, tidak boleh melebihi barang diterima setelah retur. Tagihan sebagian tetap cocok. Bila dua tagihan memperebutkan barang yang sama, yang sudah dibayar didahulukan, lalu yang lebih dulu dibuat.
+- **Harga:** dibandingkan setelah diskon dan sebelum pajak, dengan satuan dan mata uang yang sudah disamakan. Kurs yang diisi di tagihan didahulukan. Selisih naik maupun turun ditandai.
+- **Nota kredit:** boleh mengurangi jumlah atau hanya nilainya; yang dinilai adalah nilai bersih yang ditagih. Nota kredit sendiri tidak pernah ditahan.
+- **Jasa:** dibandingkan dengan jumlah order, kecuali jumlah diterimanya dicatat.
+- **Produk berkebijakan "jumlah yang dipesan":** mengikuti order dan tidak menunggu barang datang.
+- **Uang muka dan baris di luar order** (misalnya ongkir): dianggap tidak cocok.
+- **Toleransi** jumlah dan harga diisi dalam persen; bawaan 0.
+
+**Batasan saat ini**
+
+- Pembayaran langsung ke vendor yang tidak ditautkan ke tagihan tidak terdeteksi.
+- Mencocokkan mutasi bank dengan tagihan tidak ditahan, karena uangnya sudah keluar.
+
+**Uji manual**
+
+- Tagihan 10 dari order yang baru diterima 8: kotak kuning "Tagihan tidak cocok…", panduan "Periksa dulu sebelum membayar: tagihan tidak cocok", dan baris merah "Lebih 2 … dari yang diterima".
+- Setelah memilih **Menahan pembayaran**: panduan "Pembayaran tagihan ini ditahan", dan tombol Bayar menolak dengan nama tagihannya.
+- Setelah penyetuju menyetujui: kotak kuning memuat "Pengecualian pembayarannya sudah disetujui." dan tagihan bisa dibayar.
 
 ## Digitalisasi faktur
 

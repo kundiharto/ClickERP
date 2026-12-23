@@ -1,3 +1,25 @@
+# PR_TERAKHIR — Pencocokan tagihan vendor (`clickerp_purchase_match`)
+
+Rincian: `docs/modul/keuangan.md` bagian Pencocokan tagihan vendor. Belum dipasang dan belum di-push.
+
+## Yang selesai
+- Tagihan vendor dibandingkan per baris dengan order dan barang yang diterima: Cocok, Tidak Cocok, atau Tanpa Order, dengan alasannya.
+- Pengaturan: hanya menandai (bawaan) atau menahan pembayaran, toleransi jumlah dan harga, dan tagihan tanpa order.
+- Bila ditahan, pembayaran satuan, beberapa tagihan sekaligus, pemakaian uang muka, dan Pembayaran Batch ikut tertahan.
+- Pengecualian lewat Persetujuan (`clickerp_roles`). Pengaju tidak bisa menyetujui sendiri, dan pengecualian gugur bila isi tagihan berubah.
+- `roles.xml` tidak diubah. Isian wajib baru di tagihan: 0.
+
+## Hasil tes
+- Modul ini, `purchase`, dan `purchase_stock` di database berisi modul ini saja: **397 tes, 0 gagal**.
+- 14 modul terkait di database bersih berisi seluruh modul: **365 tes, 0 gagal, 2 galat**. Keduanya (`TestBundles`, `TestGuideAssets`) habis waktu HTTP saat mesin sibuk; diulang sendirian, lulus.
+- Diperiksa di peramban: tertahan, ajukan pengecualian, disetujui orang lain, dibayar; juga Pengaturan, daftar tagihan, dan layar HP.
+- **Belum diuji:** salinan database harian, dan Pembayaran Batch lewat peramban (sudah lewat tes).
+
+## Memasang
+`-i clickerp_purchase_match -u clickerp_roles`. Sesudah itu isi penyetuju di kategori **Pengecualian Pencocokan Tagihan** sebelum memilih Menahan pembayaran.
+
+---
+
 # PR_TERAKHIR — Kampanye WhatsApp (`clickerp_wa_marketing`)
 
 Rincian: `docs/smart-whatsapp/05-DESAIN-MODUL-DAN-TEMPLATE.md` bagian 5. Belum di-push.

@@ -61,6 +61,23 @@
         <field name="amount_field"></field><field name="active" eval="False"/>
     </record>
 
+    <!-- Pengecualian pencocokan tagihan. Aktif sejak awal karena hanya dipakai bila perusahaan memilih "Menahan pembayaran". -->
+    <record id="category_match_exception" model="clickerp.approval.category">
+        <field name="name">Pengecualian Pencocokan Tagihan</field>
+        <field name="description">Tagihan vendor yang tidak cocok dengan order atau barang diterima, tetapi tetap harus dibayar.</field>
+        <field name="sequence">101</field>
+        <field name="company_id" eval="False"/>
+        <field name="has_amount">optional</field>
+        <field name="has_reference">optional</field>
+        <field name="has_partner">optional</field>
+        <field name="has_document">optional</field>
+    </record>
+    <record id="gate_bill_match" model="clickerp.approval.gate">
+        <field name="model_id" ref="account.model_account_move"/><field name="category_id" ref="category_match_exception"/>
+        <field name="amount_field">amount_total_signed</field><field name="min_amount">0</field><field name="active" eval="True"/>
+        <field name="company_id" eval="False"/>
+    </record>
+
     <!-- Tindakan "Minta Persetujuan" dan "Minta Tanda Tangan" di menu Tindakan -->
     <record id="action_server_request_approval_po" model="ir.actions.server">
         <field name="name">Minta Persetujuan</field>
