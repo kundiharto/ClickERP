@@ -75,7 +75,7 @@ Legenda: [P] primer terbaca · [S] sekunder · [TV] tidak terverifikasi.
 - PPN keluaran yang dipungut pemungut (WAPU) tetap di akun keluaran; rekonsiliasi dengan piutang pemungut dilakukan manual.
 - DPP/PPN rekap diambil dari baris pajak yang dibukukan; DPP nilai lain mengikuti cara pajak `l10n_id` dimodelkan.
 - Tidak ada unggah ke Coretax. Ekspor CSV/XLSX adalah **format rekap kerja sendiri**, **bukan** templat impor resmi Coretax/e-Bupot (format publiknya tidak dapat diverifikasi).
-- Laporan PDF memerlukan wkhtmltopdf; di container pengembangan hanya HTML QWeb yang diuji.
+- Laporan PDF memakai wkhtmltopdf yang ada di image sejak 23 Desember 2026; PDF modul ini belum diperiksa hasilnya.
 - Tidak ada penegakan batas waktu (pengkreditan 3 masa, batas lapor); hanya aturan Insight peringatan.
 
 ## 7. Pengujian

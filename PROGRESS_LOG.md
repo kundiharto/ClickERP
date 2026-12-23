@@ -59,3 +59,29 @@ Lookup bertingkat (exact→alias→prefix→contains→pg_trgm), reverse lookup,
 - **Fase 4 — Tes ✅** Lihat `PR_TERAKHIR.md`.
 - **Fase 5 — Dokumen ✅**
 - **Pelajaran:** field yang `readonly` di daftar one2many membuat klien membuang nilai yang diketik di form barisnya, tanpa pesan. Tes server tidak menangkapnya; kini dijaga tes arsitektur tampilan.
+
+## 2026-12-23 — Integrasi WhatsApp Tahap 1 + riwayat PJ (`clickerp_wa_hub`, `clickerp_ownership`), branch `feat/omni-wa-hub-rbac-h1`
+
+### Fase 0 — Dokumen ✅
+`docs/smart-whatsapp/` disesuaikan dengan K1–K15; tabel keputusan hanya ada di README supaya tidak berbeda antar-dokumen. Baru: `11-KONTRAK-OMNICRM.md` (environment, endpoint, webhook, kontrak H3). Repo ini tidak punya `CLAUDE.md` dan `MASTER_ROADMAP.md`; roadmap fitur ini di `docs/smart-whatsapp/07-ROADMAP.md`.
+
+### Fase 1 — Model ✅
+Sebelas model `clickerp.wa.*` (pemetaan dari nama tabel tugas: `docs/smart-whatsapp/05` bagian 2) dan `clickerp.ownership.history` yang hanya bertambah. Tautan penilaian Helpdesk: GET hanya menampilkan formulir, POST yang menyimpan.
+
+### Fase 2 — Izin dan klien OmniCRM ✅
+Satu evaluator 3 sumbu dengan pilihan nomor 3 tingkat, delegasi berbatas waktu, CS Ringkasan Terbatas, bukti pengguna JWT, outbox, pencocokan status, webhook HMAC. Kontrak dicocokkan dengan cabang `feat/clickerp-wa-acl-sync` di repo OmniCRM.
+**Temuan:** peran Staf Penjualan membuka semua dokumen penjualan, sehingga aturan akses saja tidak mencegah Sales A mengirim penawaran Sales B. Evaluator menambah pemeriksaan PJ.
+
+### Fase 3 — Layar ✅
+Kirim WA, lencana WA, riwayat, pemilih kontak, Koreksi Atribusi, menu WhatsApp, 7 templat bawaan. 0 field wajib baru di dokumen.
+**Cacat yang hanya terlihat di peramban, sudah diperbaiki:** pratinjau pesan kosong; editor hanya memakai separuh lebar; layar riwayat gagal terbuka.
+
+### Fase 4 — Pengujian
+- Modul baru dan Helpdesk, kode final, kunci AI kosong: **106 tes, 0 gagal**.
+- Regresi seluruh modul ClickERP: **1.454 tes, 0 gagal, 1 galat**. Galatnya `TestGuideAssets.test_banner_in_backend_bundle` habis waktu HTTP saat tiga suite berjalan bersamaan; diulang sendirian bersama suite `clickerp_guide`, 14 dari 14 lulus.
+- Diperiksa di peramban terhadap OmniCRM tiruan: kirim penawaran, pilih kontak ganda, status dibaca dan dibalas, halaman tautan pelanggan, layar kirim sebagai pengganti, Riwayat PJ, dan 11 layar menu WhatsApp.
+- **Belum diuji:** OmniCRM sebenarnya dan nomor WhatsApp nyata.
+
+### Tahap A — Penutup celah, PDF, pemasangan ✅
+Jenis dokumen ditambah admin, penawaran pemasok, `CLICKERP_PUBLIC_URL`, `wkhtmltopdf`, logo utuh. Regresi di salinan database `clickerp`: 1.465 tes, 2 gagal, keduanya juga gagal dengan kode `master` sebelumnya.
+**Pelajaran:** tampilan (`ir.ui.view`) baru di `clickerp_brand` menggagalkan pembaruan di database yang memasang Website, karena kolom `visibility` wajib terisi dan `website` dimuat belakangan. Hanya terlihat di salinan database asli.

@@ -117,9 +117,9 @@ Dan hasil **audit integrasi** (`docs/AUDIT_INTEGRASI.md`, 28 temuan): persetujua
 Selesai & lulus tes (195 tes seluruh proyek): A1 laporan (+ `clickerp_account_reports_extra`: **Laporan Arus Kas** metode langsung & **Laporan Pajak** per kode pajak), A2 rekonsiliasi bank, A3 impor mutasi (CSV/XLSX/OFX/QIF/CAMT.053 + duplikat), A4 aset tetap, A5 beban/pendapatan ditangguhkan, A6 tindak lanjut piutang, A7 pembayaran batch (ISO 20022 pain.001 + CSV), A8 anggaran analitik, A9 penutupan tahunan, A11 digitalisasi faktur Claude vision, A13 pinjaman.
 
 **Belum / sengaja ditunda (jujur):**
-- **A10 pajak Indonesia** ✅ dibangun (`clickerp_l10n_id_tax`, 2026-12-20) dengan batasan jujur: tarif/kode objek dari riset web yang belum divalidasi konsultan (pemilik memutuskan membangun lebih dulu) — wajib diverifikasi; tidak mengirim ke Coretax; PDF perlu wkhtmltopdf; UI belum diuji di browser. Rincian di `docs/pajak-indonesia.md`.
+- **A10 pajak Indonesia** ✅ dibangun (`clickerp_l10n_id_tax`, 2026-12-20) dengan batasan jujur: tarif/kode objek dari riset web yang belum divalidasi konsultan (pemilik memutuskan membangun lebih dulu) — wajib diverifikasi; tidak mengirim ke Coretax; UI belum diuji di browser. Rincian di `docs/pajak-indonesia.md`.
 - **A12 konsolidasi** multi-perusahaan: ditunda sampai ada kebutuhan grup.
-- **Sinkronisasi bank otomatis** (Plaid/Yodlee), PDF laporan (wkhtmltopdf tidak ada di image; memakai cetak browser/qweb-html), format CODA, templat file bank per bank (BCA/Mandiri/BNI/BRI) untuk batch.
+- **Sinkronisasi bank otomatis** (Plaid/Yodlee), format CODA, templat file bank per bank (BCA/Mandiri/BNI/BRI) untuk batch.
 - **Batas v1 yang diketahui:** rekonsiliasi bank belum mendukung mata uang asing; Arus Kas mengklasifikasikan pelunasan lewat akun transit sebagai Operasi; komitmen anggaran hanya dari PO yang belum ditagih (butuh modul pembelian); Laporan Ringkasan Eksekutif belum memuat ROI/DSO/DPO/prakiraan kas.
 - **Kecocokan label dengan dokumentasi Odoo:** diambil dari ringkasan daftar isi + model halaman dokumentasi oleh agen pembaca, bukan salinan tampilan Enterprise; label dapat sedikit berbeda dan perlu diperiksa dengan membandingkan layar langsung.
 - **Adopsi OCA** (credit-control, dms, helpdesk_mgmt, document_page) belum dilakukan; A6 dibangun sendiri agar tidak menyentuh kode AGPL.
@@ -316,3 +316,7 @@ Dibangun (Fase 6). Belum ada: konektor CMS, Search Console/Analytics, bantuan AI
 ## Status pembangunan: Product Intelligence — Analitik (`clickerp_pi_analytics`)
 
 Dibangun (Fase 7). Belum ada: data trafik dan posisi pencarian (Search Console/Analytics), metrik pengecualian dan lama pembaruan harga (sumbernya belum dicatat), pengukuran kinerja pada data besar. Rincian: [product-intelligence-analytics.md](product-intelligence-analytics.md).
+
+## Status pembangunan: WhatsApp dan Riwayat PJ (`clickerp_wa_hub`, `clickerp_ownership`)
+
+Tahap 1 dan H1 dibangun dan diuji di server dengan OmniCRM tiruan. Belum ada: uji dengan WhatsApp nyata, kirim otomatis, kirim massal, panel ERP di OmniCRM. Rincian: [smart-whatsapp](smart-whatsapp/README.md) dan [roadmap](smart-whatsapp/07-ROADMAP.md).

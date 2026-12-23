@@ -1,3 +1,43 @@
+# PR_TERAKHIR — Integrasi WhatsApp Tahap 1 + riwayat PJ (`clickerp_wa_hub`, `clickerp_ownership`)
+
+Digabung ke `master` dan dipasang di database `clickerp` pada 23 Desember 2026 (cadangan: `~/ClickERP-backups/20261223-114153-sebelum-whatsapp`); belum di-push. Rincian: `docs/smart-whatsapp/README.md`.
+
+## Yang selesai
+- Kirim manual Penawaran dan Faktur lewat OmniCRM, dengan hak akses 3 sumbu, nomor bertipe, delegasi cuti, STOP dua tingkat, uji coba (bawaan), dan riwayat di dokumen.
+- Riwayat PJ, pencatat pertama, dan sumber lead; koreksi hanya oleh Manajer Penjualan dengan alasan.
+- Peran CS Ringkasan Terbatas. Tautan penilaian Helpdesk tidak lagi menyimpan nilai saat dibuka.
+- Admin menambah jenis dokumen lain tanpa mengetik nama teknis; data SDM, sistem, biaya, dan persetujuan ditolak; selalu mulai dari Uji Coba. Penawaran pemasok (Sourcing) didukung tanpa harga.
+- PDF: `wkhtmltopdf` 0.12.6.1 (Qt ditambal, checksum terkunci) ada di image. PDF Penawaran dan Faktur dari salinan data dibuka dan dilihat: logo, tabel, dan nomor halaman benar, tanpa tulisan "Odoo" di isi maupun metadata.
+- Logo bawaan yang huruf terakhirnya terpotong diganti (`clickerp_brand`); logo pilihan perusahaan tidak disentuh.
+
+## Hasil tes
+- Modul baru dan Helpdesk, kode final, kunci AI kosong: **106 tes, 0 gagal**.
+- Regresi seluruh modul di database bersih: **1.454 tes, 0 gagal, 1 galat**. Galatnya `TestGuideAssets.test_banner_in_backend_bundle` habis waktu HTTP saat tiga suite berjalan bersamaan; diulang sendirian, 14 dari 14 lulus.
+- Regresi kode akhir di **salinan database `clickerp`**: **1.465 tes, 2 gagal**. Keduanya (`TestPiEndToEnd.test_lead_to_order`, `TestTheme.test_04_login_pages_follow_the_theme`) juga gagal dengan kode `master` sebelumnya pada data yang sama, jadi berasal dari isi database, bukan perubahan ini.
+- Diperiksa di peramban terhadap OmniCRM tiruan: kirim penawaran, pilih kontak ganda, status dibaca dan dibalas, halaman tautan pelanggan, layar kirim sebagai pengganti, Riwayat PJ, dan 11 layar menu WhatsApp.
+- **Belum diuji:** OmniCRM sebenarnya dan nomor WhatsApp nyata.
+
+## Pemasangan di server lain dan sebelum dipakai
+1. OmniCRM memakai versi dengan kontrak pada `docs/smart-whatsapp/11-KONTRAK-OMNICRM.md` (perlu migrasi `0051` dan `0052` di sana).
+2. Isi environment `OMNICRM_*` dan `PUBLIC_BASE_URL` di `.env`, lalu buat ulang kontainer.
+3. Gabung dan pasang bersamaan: `clickerp_roles` kini bergantung pada kedua modul baru. Bila keduanya belum terpasang, Odoo melewati seluruh `clickerp_roles`, termasuk gerbang persetujuan.
+4. Cadangkan database, bangun image baru, lalu `-i clickerp_wa_hub,clickerp_ownership -u clickerp_brand,clickerp_helpdesk,clickerp_dashboard,clickerp_roles`.
+5. Mulai dengan mode Uji Coba dan channel Simulator OmniCRM.
+
+## Item lanjutan
+- **WA-01** Uji kirim Baileys nyata ke nomor milik sendiri: terkirim, sampai, dibaca, STOP, dan balasan.
+- **WA-02** Uji sambungan dengan server OmniCRM yang sebenarnya; sejauh ini hanya tiruan.
+- **WA-03** Pasang `stock_delivery` agar nomor resi bisa dikirim.
+- **WA-04** Pindahkan promosi rutin ke Cloud API sebelum kirim massal dibuka (K4).
+- **WA-05** Panel ERP di OmniCRM (H3, K10). Kontrak data ada, endpoint belum; perlu ADR baru di OmniCRM.
+- **WA-06** ✅ `wkhtmltopdf` ada di image. Bila `web.base.url` menjadi alamat publik, atur `report.url` (dokumen 11).
+- **WA-07** Harga pokok (`standard_price`) di form Produk terbaca semua pengguna internal, termasuk CS. Ini perilaku bawaan Odoo; putuskan apakah perlu dibatasi.
+- **WA-08** Kirim otomatis dan massal belum dibuat; izin `can_send_bulk` dan mode otomatis baru berupa pengaturan.
+- **WA-10** Halaman masuk 8069 memakai tampilan modul Website, bukan tema ClickERP; tes temanya gagal pada data ini sejak sebelum perubahan ini.
+- **WA-09** Halaman penawaran pelanggan masih menampilkan "Disajikan oleh Odoo" dan warna bawaan.
+
+---
+
 # PR_TERAKHIR — Smart Pricing Engine (`clickerp_pi_pricing`)
 
 Digabung ke `master` dan dipasang di database `clickerp` pada 23 Desember 2026 (cadangan: `~/ClickERP-backups/20261223-065953-sebelum-mesin-harga`); belum di-push. Rincian: `docs/product-intelligence-pricing.md`.

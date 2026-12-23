@@ -8,6 +8,8 @@ Mengelola hubungan pelanggan setelah kontak pertama: langganan, kampanye, tiket,
 |---|---|
 | [Langganan](#langganan) | Penjualan berulang dengan penagihan otomatis. |
 | [Otomasi pemasaran](#otomasi-pemasaran) | Kampanye bercabang yang berjalan sendiri menurut perilaku pelanggan. |
+| [WhatsApp](#whatsapp) | Kirim penawaran dan faktur dari dokumennya, dengan status kembali ke sana. |
+| [Riwayat PJ](#riwayat-pj) | Siapa penanggung jawab pelanggan, sejak kapan, dan mengapa berganti. |
 | [Helpdesk](#helpdesk) | Tiket dukungan dengan target layanan (SLA). |
 | [Layanan lapangan](#layanan-lapangan) | Pekerjaan di lokasi pelanggan, dari jadwal sampai tagihan. |
 | [Janji temu](#janji-temu) | Halaman publik untuk memesan waktu bertemu. |
@@ -54,8 +56,60 @@ Mengelola hubungan pelanggan setelah kontak pertama: langganan, kampanye, tiket,
 
 **Batasan saat ini**
 
-- Pengiriman WhatsApp dan pemicu kunjungan halaman belum tersedia.
+- Langkah kampanye WhatsApp dan pemicu kunjungan halaman belum tersedia.
 - Templat berkupon membutuhkan hak Penjualan.
+
+## WhatsApp
+
+`clickerp_wa_hub` — Kirim penawaran dan faktur dari dokumennya, dengan status kembali ke sana.
+
+**Letak:** tombol **Kirim WA** pada Penawaran dan Faktur · WhatsApp ▸ Konfigurasi (admin)
+
+**Cara memakai**
+
+1. Buka penawaran atau faktur, lalu klik **Kirim WA**. Nomor, templat, dan pesan sudah terisi.
+2. Periksa pratinjau. Ubah teksnya bila perlu, lalu klik **Kirim**.
+3. Klik lencana **WA (N)** untuk melihat status, balasan, dan **Buka Thread di OmniCRM**.
+
+**Menyiapkan (admin, sekali saja)**
+
+1. Isi alamat dan rahasia di `.env` ([daftarnya](../smart-whatsapp/11-KONTRAK-OMNICRM.md#1-environment-server)).
+2. Di **Nomor WhatsApp**, sinkronkan nomor dan pengguna. Tetapkan jenis tiap nomor, lalu aktifkan.
+3. Di **Pasangan Pengguna**, periksa dan setujui pasangannya.
+4. Di **Izin Nomor**, tentukan siapa boleh memakai nomor mana.
+5. Coba dulu dengan **Uji Coba**, mode bawaan. Setelah yakin, ubah menjadi **Kirim Manual** di **Mode Kirim per Dokumen**.
+
+**Saat sales cuti:** Manajer Penjualan membuka **WhatsApp ▸ Delegasi** dan mengisi pengganti serta tanggalnya. Hak itu berakhir sendiri.
+
+**Kemampuan**
+
+- Hak kirim diperiksa dari dokumen, izin nomor, dan cakupan nomor
+- STOP dua tingkat: promosi saja, atau semua pesan
+- Tautan aman yang menghitung kapan pelanggan membukanya
+- CS Ringkasan Terbatas untuk melihat status tagihan tanpa membuka dokumennya
+- Dokumen lain yang punya kontak bisa ditambah admin di **Konfigurasi ▸ Mode Kirim per Dokumen ▸ Baru**, tanpa kode
+- Penawaran pemasok (Sourcing), tanpa harga dan nama pemasok lain
+
+**Batasan saat ini**
+
+- Belum dicoba dengan nomor WhatsApp nyata.
+- Kirim otomatis dan kirim massal belum tersedia.
+- Lampiran PDF aktif setelah `PUBLIC_BASE_URL` diisi, karena OmniCRM mengambil berkasnya lewat alamat itu.
+
+## Riwayat PJ
+
+`clickerp_ownership` — Siapa penanggung jawab pelanggan, sejak kapan, dan mengapa berganti.
+
+**Letak:** tab **Riwayat PJ** pada Kontak, Prospek, dan Penawaran
+
+**Cara memakai**
+
+1. Ganti penanggung jawab seperti biasa. Riwayatnya tercatat sendiri.
+2. Untuk memperbaiki pencatat pertama atau sumber lead, Manajer Penjualan mengklik **Koreksi Atribusi** dan mengisi alasannya.
+
+**Batasan saat ini**
+
+- Dokumen lama diisi dari pembuat catatannya, sehingga riwayat sebelum pemasangan tidak ada.
 
 ## Helpdesk
 
@@ -78,6 +132,7 @@ Mengelola hubungan pelanggan setelah kontak pertama: langganan, kampanye, tiket,
 **Batasan saat ini**
 
 - Cuti petugas belum diperhitungkan saat penugasan.
+- Tautan penilaian menampilkan formulir; nilai baru tersimpan setelah pelanggan menekan tombolnya.
 - Live chat dan pemisahan tiket belum tersedia.
 
 ## Layanan lapangan

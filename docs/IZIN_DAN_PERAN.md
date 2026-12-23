@@ -20,7 +20,7 @@ Dibuat pada gelombang 1 perbaikan audit (temuan I-03, C-02). Modul: `clickerp_ro
 | **Manajer Produksi** | Supervisor + manajer Manufaktur, Inventori, Mutu |
 | **Staf SDM** | Karyawan (officer), Cuti (officer), Payroll (petugas), Appraisal (petugas), Planning, Sign |
 | **Manajer SDM** | Staf SDM + manajer Karyawan, Cuti, Payroll, Appraisal, Planning |
-| **Agen Layanan Pelanggan** | Helpdesk (agen), Proyek/Layanan Lapangan (pengguna), Planning, Janji Temu, pembuatan kontak |
+| **Agen Layanan Pelanggan** | Helpdesk (agen), Proyek/Layanan Lapangan (pengguna), Planning, Janji Temu, pembuatan kontak, **CS Ringkasan Terbatas** |
 | **Manajer Layanan** | Agen + manajer Helpdesk, Proyek, Planning, Janji Temu |
 | **Administrator ClickERP** | Seluruh peran di atas + manajer Penjualan, Pembelian, Akuntansi, Pemasaran, Persetujuan, Dokumen, Sign, Survei. **Tanpa** hak teknis (`base.group_system`, `base.group_erp_manager`). Pengguna `admin` otomatis memilikinya. |
 
@@ -33,6 +33,10 @@ Product Intelligence menambah grup **PI — …** (Penjualan, Purchasing, Verifi
 **Isian Cepat** (`clickerp_smartfill`): semua pengguna internal memakai zona tempel/seret dan membuat **preset pribadi** (hanya terlihat pemiliknya). Grup **Isian Cepat — Pengelola Preset** (tidak otomatis; ada di `base.group_system`) membagikan preset ke semua pengguna. Preset hanya dapat mengisi field yang dideklarasikan model (`_zf_preset_fields`); tidak ada jalur menulis status, harga, atau persetujuan. AI tidak memanggil `smartfill_apply`.
 **Mesin Harga PI** (`clickerp_pi_pricing`) menambah grup **PI — Override Harga Tingkat 1** (sampai 5% di bawah batas) dan **Tingkat 2** (lebih dari itu atau rugi); keduanya dapat melihat biaya. **Penyetuju Harga** otomatis memegang Tingkat 2. Grup-grup ini **tidak ada di paket peran mana pun**: tunjuk orangnya, karena tanpa penyetuju pengajuan override ditolak. Penjualan melihat tiga jangkar harga dan batas, **tidak** melihat biaya, margin, atau laba; pengaju tidak dapat menyetujui pengajuannya sendiri. Profil, aturan, lembar biaya, dan log hanya untuk grup biaya.
 **Studio Kreatif PI** (`clickerp_pi_creative`) menambah grup **PI — Manajer Kreatif (Markom)** (implisit memuat PI — Kreatif). Paket peran: Staf Penjualan & Pemasaran → PI Kreatif (membuat permintaan, brief, dan aset; menyusun katalog; mengajukan review); Administrator ClickERP → Manajer Kreatif. Manajer Kreatif menyetujui hasil kreatif, merilis katalog, memensiunkan aset, dan memutuskan eskalasi putaran revisi; **pembuat/pelaksana dan pemohon review tidak dapat menyetujui hasilnya sendiri** dan persetujuan paksa tidak berlaku. Peran PI Penjualan murni (tanpa PI Kreatif) hanya boleh membuat permintaan kreatif dan brief, serta melihat **aset yang disetujui** di Product 360°; tidak boleh mengubah aset kreatif. Verifikasi klaim pada brief hanya oleh Verifikator Teknis. Peran tanpa grup PI tidak membaca model Studio Kreatif.
+
+**WhatsApp** (`clickerp_wa_hub`) menambah grup **Pengelola WhatsApp**, **WhatsApp: Hapus Log Pesan** (keduanya lewat Administrator ClickERP), dan **CS Ringkasan Terbatas** (lewat Agen Layanan Pelanggan). Hak mengirim tidak datang dari grup, melainkan dari Izin Nomor: dokumen ∩ nomor ∩ cakupan nomor. CS yang merangkap Penjualan tetap memegang hak Penjualan penuh. Manajer Penjualan boleh memberi delegasi nomor.
+
+**Riwayat PJ** (`clickerp_ownership`) tidak menambah grup. Koreksi pencatat pertama dan sumber lead hanya untuk **Manajer Penjualan**, dengan alasan wajib.
 
 Mencabut peran mencabut seluruh paketnya (diuji). Pengguna yang butuh hak tambahan tetap dapat diberi grup modul secara langsung.
 
