@@ -1,0 +1,111 @@
+---
+title: Penilaian kinerja
+description: Menetapkan sasaran karyawan, meminta umpan balik, dan menutup penilaian di ClickERP.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa menetapkan sasaran, menjalankan penilaian, dan menyimpan hasilnya."
+  peran="Manajer SDM, karyawan, lalu atasannya"
+  letak="Appraisal"
+  waktu="12 menit"
+>
+- Setiap karyawan yang dinilai sudah punya **Manajer** di datanya. Di data contoh sudah terisi.
+- Anda bergantian masuk sebagai Nina, Fajar, dan Ratna.
+</InfoBab>
+
+Awal tahun adalah waktu penilaian. Nina memulai dari Fajar. Fajar menulis pendapatnya sendiri dulu, lalu Ratna memberi penilaian.
+
+## Menetapkan sasaran
+
+Masuk sebagai Nina.
+
+<Steps>
+1. Klik **Appraisal** di menu kiri, lalu **Sasaran**.
+2. Klik **Baru** dan tulis `Pemasangan selesai tepat waktu`.
+3. Di **Karyawan**, pilih **Fajar Nugroho**. **Manajer** terisi sendiri.
+4. Isi **Tenggat Waktu** 31 Maret 2027. Di **Progress**, pilih **25%**. Simpan.
+</Steps>
+
+<Layar nama="penilaian-kinerja/01-sasaran" alt="Sasaran Pemasangan selesai tepat waktu milik Fajar dengan kemajuan 25 persen dan tenggat 31 Maret 2027" ket="1: milik siapa. 2: kemajuannya. 3: batas waktunya." />
+
+Saat ada perubahan, ubah **Progress** dan tulis alasannya di **Kemajuan baru**. Bila tercapai, klik **Tandai sebagai Selesai**.
+
+## Memulai penilaian
+
+<Steps>
+1. Klik **Luncurkan Kampanye**.
+2. Di **Karyawan**, pilih **Fajar Nugroho**. Anda bisa memilih beberapa orang sekaligus.
+3. Isi **Tanggal Appraisal** 29 Januari 2027, lalu klik **Jadwalkan**.
+4. Buka penilaian Fajar, lalu klik **Konfirmasi**.
+</Steps>
+
+<Layar nama="penilaian-kinerja/02-kampanye" alt="Jendela Kampanye Appraisal dengan Fajar Nugroho dan tombol Jadwalkan yang ditandai" />
+
+Statusnya berubah dari **Draft** menjadi **Sedang Berlangsung**. Fajar dan Ratna mendapat pengingat untuk mengisi bagiannya.
+
+## Karyawan menulis pendapatnya
+
+Masuk sebagai Fajar.
+
+<Steps>
+1. Klik **Appraisal**, lalu buka penilaian Anda.
+2. Di tab **Umpan Balik Karyawan**, tulis jawaban di bawah setiap judul.
+3. Nyalakan **Bagikan ke Penilai**, lalu simpan.
+</Steps>
+
+<Layar nama="penilaian-kinerja/03-karyawan" alt="Umpan Balik Karyawan yang sudah diisi Fajar dengan sakelar Bagikan ke Penilai yang ditandai" />
+
+<Aside type="caution" title="Jangan lupa membagikannya">
+Selama sakelar itu mati, penilai tidak bisa membaca tulisan karyawan.
+</Aside>
+
+## Atasan memberi penilaian
+
+Masuk sebagai Ratna.
+
+<Steps>
+1. Klik **Appraisal**, lalu buka penilaian Fajar. Baca tulisannya.
+2. Buka tab **Umpan Balik Manajer** dan isi **Umpan Balik**, **Evaluasi**, dan **Perbaikan**.
+3. Nyalakan **Bagikan ke Karyawan** supaya Fajar bisa membacanya.
+4. Di **Rating Akhir**, pilih **Melebihi ekspektasi**. Simpan.
+5. Setelah berbicara langsung dengan Fajar, klik **Tandai Selesai**.
+</Steps>
+
+<Layar nama="penilaian-kinerja/04-selesai" alt="Penilaian Fajar berstatus Selesai dengan Rating Akhir Melebihi ekspektasi yang ditandai" />
+
+<Hasil>
+- Penilaian Fajar berstatus **Selesai** dan isinya terkunci.
+- **Tanggal Appraisal Berikutnya** terisi sendiri: 29 Juli 2027.
+- Nina bisa melihat semua hasilnya di **Pelaporan**.
+</Hasil>
+
+Catatan yang hanya untuk penilai ditulis di tab **Catatan Pribadi**. Tab itu tidak tampil di akun Fajar.
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| "tidak punya manajer" di jendela kampanye | **Manajer** orang itu masih kosong | Isi di data karyawan, atau pilih **Lainnya** dan tentukan penilainya |
+| "sudah punya appraisal pada tanggal ini" | Penilaiannya pernah dibuat | Penilaian lama dipakai lagi. Tidak perlu apa-apa |
+| Tulisan karyawan tidak terlihat | Belum dibagikan | Minta karyawan menyalakan **Bagikan ke Penilai** |
+| Panduan menyebut **Minta Umpan Balik**, tombolnya tidak ada | Tombol itu tidak tampil di semua akun | Lewati, lalu minta orangnya mengisi langsung |
+| Ada yang salah setelah selesai | Penilaian sudah terkunci | Atasan mengeklik **Buka Kembali** |
+
+## Latihan
+
+Buat sasaran untuk Wulan: `Stok fisik cocok dengan sistem`, tenggat 30 Juni 2027. Siapa yang tampil di **Manajer**?
+
+<details>
+<summary>Cocokkan jawabannya</summary>
+
+Ratna Wijaya, karena ia tercatat sebagai manajer di data karyawan Wulan.
+
+</details>
+
+## Bab terkait
+
+<LinkCard title="Karyawan dan keterampilan" description="Mengisi manajer dan tingkat keterampilan." href="../karyawan/" />

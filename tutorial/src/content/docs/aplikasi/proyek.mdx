@@ -1,0 +1,111 @@
+---
+title: Proyek dan tugas
+description: Membagi pekerjaan besar menjadi tugas, menentukan petugasnya, dan memantau kemajuannya di ClickERP.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa membuat proyek dengan tahap dan tugas, lalu memantau siapa mengerjakan apa."
+  peran="Manajer atau direktur untuk membuat proyek. Petugas untuk mengerjakan tugasnya"
+  letak="Proyek ▸ Project"
+  waktu="10 menit"
+>
+- Beberapa proyek bawaan sudah ada, misalnya **Layanan Lapangan**. Biarkan saja, karena dipakai aplikasi lain.
+- Anda masuk sebagai Ratna.
+</InfoBab>
+
+PT Klinik Sehat Bersama akan membuka cabang dan memesan 8 AC lagi. Pekerjaannya beberapa minggu dan melibatkan beberapa orang. Ratna membuatnya sebagai proyek.
+
+## Membuat proyek
+
+<Steps>
+1. Klik **Proyek** di menu kiri, lalu klik **Baru**.
+2. Di **Nama**, tulis `AC cabang klinik`.
+3. Di **Pelanggan**, pilih **PT Klinik Sehat Bersama**.
+4. Klik **Buat project**.
+</Steps>
+
+<Layar nama="proyek/01-proyek" alt="Jendela Buat Project dengan Nama AC cabang klinik, Pelanggan, dan tombol Buat project yang ditandai" />
+
+## Menyusun tahap dan tugas
+
+Papan proyek masih kosong. Tahap adalah kolomnya, tugas adalah kartunya.
+
+<Steps>
+1. Ketik `Persiapan` di kolom baru, lalu tekan <kbd>Enter</kbd>. Lanjutkan dengan `Pengerjaan` dan `Selesai`.
+2. Tekan <kbd>Esc</kbd> bila sudah.
+3. Klik **Baru** dan tulis tugas pertama, `Ukur ruangan`. Lanjutkan dengan `Siapkan 8 unit AC` dan `Pasang unit lantai 1`.
+</Steps>
+
+Tahap baru bisa ditambah kapan saja lewat **Tambah Tahapan** di kanan papan.
+
+## Menentukan petugas
+
+<Steps>
+1. Buka tugas **Ukur ruangan**.
+2. Di **Petugas**, pilih **Fajar Nugroho**. Boleh lebih dari satu orang.
+3. Di **Batas waktu**, isi 8 Januari 2027. Simpan.
+4. Saat mulai dikerjakan, klik tahap **Pengerjaan**.
+</Steps>
+
+<Layar nama="proyek/02-tugas" alt="Tugas Ukur ruangan dengan Petugas Fajar, Batas waktu 8 Januari 2027, dan tahapnya yang ditandai" ket="1: siapa yang mengerjakan. 2: kapan harus selesai. 3: sampai di mana." />
+
+Pekerjaan yang besar bisa dipecah lagi di tab **Subtugas**. Foto dan percakapan disimpan di bagian bawah tugas.
+
+## Memantau kemajuan
+
+Klik **AC cabang klinik** di jejak halaman untuk kembali ke papan.
+
+<Layar nama="proyek/03-papan" alt="Papan proyek AC cabang klinik dengan dua tugas di Persiapan dan Ukur ruangan di Pengerjaan" />
+
+Kartu bisa digeser dari satu kolom ke kolom lain. Tombol di kanan atas mengubah papan menjadi daftar, kalender, atau grafik.
+
+<Hasil>
+- Fajar menemukan tugasnya di **Proyek ▸ Tugas ▸ Tugas Saya** dan di halaman **Ringkasan**.
+- Batas waktu tampil di kartu.
+- Setiap perubahan petugas dan tanggal tercatat di bawah tugas.
+</Hasil>
+
+## Menandai tugas selesai
+
+Tahap dan status adalah dua hal berbeda. Tahap menunjukkan kolomnya, status menunjukkan hasilnya.
+
+<Steps>
+1. Buka tugasnya.
+2. Klik **Dalam Proses** di samping judul.
+3. Pilih **Selesai**. Pilihan lainnya: **Perubahan Diminta**, **Disetujui**, dan **Dibatalkan**.
+</Steps>
+
+<Aside title="Tugas selesai tidak tampil lagi di papan">
+Papan memakai saringan **Terbuka**. Hapus saringan itu di kotak cari untuk melihat tugas yang sudah selesai.
+</Aside>
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| Tombol **Baru** untuk proyek tidak ada | Akun Anda hanya untuk mengerjakan tugas | Minta manajer proyek membuatkannya |
+| Tugas baru masuk ke kolom yang salah | Tugas baru selalu masuk ke kolom pertama | Geser kartunya |
+| Pekerjaannya kunjungan ke pelanggan | Butuh lembar kerja dan tanda tangan | Pakai **Layanan Lapangan**, bukan proyek biasa |
+| Banyak proyek berawalan **PI** | Itu proyek bawaan Produk Intelijen | Biarkan. Jangan dihapus |
+
+Proyek belum punya tampilan diagram batang (Gantt). Pakai tampilan kalender untuk melihat jadwalnya.
+
+## Latihan
+
+Beri **Pasang unit lantai 1** kepada Fajar dengan batas 22 Januari 2027. Di mana Fajar melihatnya?
+
+<details>
+<summary>Cocokkan jawabannya</summary>
+
+Di **Proyek ▸ Tugas ▸ Tugas Saya**. Tugasnya juga muncul di bagian **Tugas Proyek Saya** pada halaman **Ringkasan**.
+
+</details>
+
+## Bab terkait
+
+<LinkCard title="Layanan lapangan" description="Kunjungan ke pelanggan dengan jadwal dan material." href="../layanan-lapangan/" />
+<LinkCard title="Jadwal shift" description="Mengatur siapa bekerja kapan." href="../planning/" />
