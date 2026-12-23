@@ -1,0 +1,86 @@
+---
+title: Website dan pelacak tautan
+description: Mengubah isi beranda website perusahaan dan membuat tautan pendek yang menghitung jumlah klik.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa mengubah tulisan di website perusahaan dan tahu berapa kali sebuah tautan diklik."
+  peran="Pengelola website, dan Staf Penjualan & Pemasaran untuk tautan"
+  letak="Website, dan Email Marketing ▸ Konfigurasi ▸ Pelacak Link"
+  waktu="15 menit"
+>
+- Ratna sudah mempunyai izin **Website / Editor dan Desainer**. Tanpa izin ini, tombol **Edit** tidak muncul.
+</InfoBab>
+
+Website PT Sejuk Karya Nusantara masih kosong. Ratna ingin berandanya menyebutkan apa yang dikerjakan perusahaan. Dimas ingin tahu berapa orang yang membuka halaman kontak dari pesan yang ia bagikan.
+
+## Mengubah beranda
+
+<Steps>
+1. Masuk sebagai Ratna, lalu buka **Website**. Tunggu sampai berandanya tampil.
+2. Klik **Edit** (1).
+
+   <Layar nama="website/01-beranda" alt="Beranda website yang masih kosong dengan tombol Edit dan penanda Terpublikasi" />
+
+3. Di panel kanan, klik kelompok **Teks** (1), lalu pilih blok judul. Bloknya langsung masuk ke halaman.
+4. Klik tulisannya dan ganti menjadi `Ruangan sejuk, pekerjaan lancar`.
+5. Klik nomor telepon contoh di bagian atas halaman, lalu ganti dengan nomor perusahaan.
+
+   <Layar nama="website/02-ubah" alt="Beranda sedang diubah: judul baru dan nomor telepon perusahaan, dengan panel blok di kanan" />
+
+6. Klik **Simpan** (2). Bila ingin membatalkan semua perubahan, klik **Buang**.
+
+   <Layar nama="website/03-hasil" alt="Beranda setelah disimpan dengan judul Ruangan sejuk, pekerjaan lancar" />
+</Steps>
+
+Semua tulisan diubah dengan cara yang sama: klik, lalu ketik. Logo, alamat email, dan keterangan **Tentang kami** masih berupa contoh. Ganti semuanya sebelum website dibuka untuk umum.
+
+<Aside type="caution" title="Perubahan langsung terlihat">
+Penanda **Terpublikasi** (2) di atas berarti halaman bisa dilihat pengunjung. Begitu Anda menyimpan, mereka melihat isi yang baru. Matikan penanda itu bila halamannya belum siap.
+</Aside>
+
+## Membuat tautan yang menghitung klik
+
+<Steps>
+1. Masuk sebagai Dimas. Buka **Email Marketing ▸ Konfigurasi ▸ Pelacak Link**, lalu klik **Baru**.
+2. Isi **Target Link** dengan alamat halaman yang dituju (1). Isi juga **Judul Halaman** supaya mudah dikenali.
+3. Simpan. ClickERP membuat alamat pendek (2). Bagikan alamat pendek ini, bukan alamat aslinya.
+4. Setelah beberapa waktu, buka lagi catatannya. Tombol **Klik** menunjukkan berapa kali tautan itu dibuka (3).
+
+   <Layar nama="website/04-tautan" alt="Pelacak tautan untuk halaman Hubungi Kami dengan alamat pendek dan 2 klik" />
+</Steps>
+
+Klik **Download QR Code** bila tautannya akan dicetak di brosur atau spanduk. Isi **Sumber** untuk membedakan tempat Anda membagikannya.
+
+<Hasil>
+- Beranda menampilkan judul dan nomor telepon perusahaan.
+- Satu tautan pendek ke halaman kontak sudah diklik 2 kali.
+</Hasil>
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| Tombol **Edit** tidak ada | Izin **Editor dan Desainer** belum diberikan | Minta Administrator menambahkannya pada pengguna Anda |
+| Halaman tampil kosong setelah menu diklik | Website masih dimuat | Tunggu beberapa detik |
+| Jumlah klik tidak bertambah | Yang dibagikan alamat asli | Bagikan alamat pendeknya |
+
+## Latihan
+
+Dimas membagikan halaman yang sama di brosur dan di email. Ia ingin tahu mana yang lebih banyak dibuka. Apa yang perlu ia buat?
+
+<details>
+<summary>Cocokkan jawabannya</summary>
+
+Dua tautan pendek, satu untuk brosur dan satu untuk email. Bedakan **Sumber** masing-masing, lalu bandingkan angka **Klik**-nya.
+
+</details>
+
+## Bab terkait
+
+<LinkCard title="Email dan SMS marketing" description="Membagikan tautan ke banyak pelanggan." href="../email-dan-sms/" />
+<LinkCard title="Konten dan kehadiran digital" description="Menyiapkan artikel dan mencatat halaman produk." href="../konten/" />

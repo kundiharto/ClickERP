@@ -42,7 +42,7 @@ export const BAGIAN = [
     { id: 'aplikasi/otomasi-pemasaran', judul: 'Otomasi pemasaran', siap: true },
     { id: 'aplikasi/whatsapp', judul: 'WhatsApp', siap: true },
     { id: 'aplikasi/survei', judul: 'Survei', siap: true },
-    { id: 'aplikasi/website', judul: 'Website dan pelacak tautan' },
+    { id: 'aplikasi/website', judul: 'Website dan pelacak tautan', siap: true },
   ] },
   { judul: 'Pembelian dan gudang', isi: 'Barang masuk, disimpan, dan keluar.', bab: [
     { id: 'aplikasi/pembelian', judul: 'Pembelian', siap: true },
