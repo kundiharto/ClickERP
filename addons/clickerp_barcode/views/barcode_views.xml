@@ -51,6 +51,7 @@
     <record id="view_company_barcode_settings" model="ir.ui.view">
         <field name="name">res.company.clickerp.barcode.settings</field>
         <field name="model">res.company</field>
+        <field name="priority">99</field>
         <field name="arch" type="xml">
             <form string="Pengaturan Barcode" create="false" delete="false">
                 <sheet>

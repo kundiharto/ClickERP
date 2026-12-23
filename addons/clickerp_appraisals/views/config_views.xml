@@ -98,6 +98,7 @@
     <record id="view_feedback_input_list" model="ir.ui.view">
         <field name="name">survey.user_input.appraisal.list</field>
         <field name="model">survey.user_input</field>
+        <field name="priority">99</field>
         <field name="arch" type="xml">
             <list create="0">
                 <header>

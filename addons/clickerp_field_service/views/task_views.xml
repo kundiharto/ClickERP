@@ -133,6 +133,7 @@
     <record id="view_fsm_project_list" model="ir.ui.view">
         <field name="name">project.project.fsm.list</field>
         <field name="model">project.project</field>
+        <field name="priority">99</field>
         <field name="arch" type="xml">
 <list><field name="name"/><field name="partner_id"/><field name="user_id"/><field name="fsm_require_signature"/><field name="fsm_worksheet_template_id"/></list></field>
     </record>

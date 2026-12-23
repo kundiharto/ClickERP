@@ -70,6 +70,7 @@
     <record id="view_audit_list" model="ir.ui.view">
         <field name="name">mail.message.audit.list</field>
         <field name="model">mail.message</field>
+        <field name="priority">99</field>
         <field name="arch" type="xml">
             <list create="0" edit="0" delete="0"><field name="date"/><field name="author_id"/><field name="model"/><field name="record_name"/><field name="body"/></list></field>
     </record>
