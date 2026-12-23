@@ -1,0 +1,122 @@
+---
+title: Absensi dan cuti
+description: Mencatat jam kerja, memberi jatah cuti tahunan, dan mencatat cuti karyawan di ClickERP.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa absen masuk, mencatat jam kerja yang terlewat, memberi jatah cuti, dan mencatat cuti karyawan."
+  peran="Semua karyawan untuk absen. Manajer SDM dengan hak Absensi untuk sisanya"
+  letak="Titik absen di bar atas · Absensi · Cuti"
+  waktu="12 menit"
+>
+- Paket **Manajer SDM** belum memuat hak **Absensi**. Di data contoh, Nina sudah diberi hak itu. Untuk usaha Anda, minta administrator mengisinya di [Hak Akses](../../mulai/pengguna-dan-peran/).
+- Jatah cuti belum ada di data contoh. Anda membuatnya di bab ini.
+</InfoBab>
+
+Fajar lupa absen pada 21 Desember. Ia juga ingin cuti dua hari di bulan Januari. Nina membereskan keduanya.
+
+## Absen masuk dan pulang
+
+Setiap karyawan absen sendiri. Contoh ini memakai akun Fajar.
+
+<Steps>
+1. Klik titik merah di bar atas.
+2. Klik **Check in**. Titiknya menjadi hijau.
+3. Saat pulang, klik titik hijau itu, lalu **Check out**.
+</Steps>
+
+<Layar nama="absensi-dan-cuti/01-masuk" alt="Titik absen di bar atas dan tombol Check in untuk Fajar yang ditandai" />
+
+<Aside type="caution" title="Karyawan biasa belum bisa membuka Absensi dan Cuti">
+Di versi ini, menu **Absensi** dan **Cuti** menampilkan pesan galat bagi akun tanpa hak SDM. Absen lewat titik di bar atas tetap bisa. Untuk cuti, karyawan memberi tahu SDM, lalu SDM yang mencatatnya.
+</Aside>
+
+## Mencatat jam kerja yang terlewat
+
+Masuk sebagai Nina.
+
+<Steps>
+1. Klik **Absensi** di menu kiri, lalu **Manajemen ▸ Dashboard**.
+2. Klik **Baru**. Di **Karyawan**, pilih **Fajar Nugroho**.
+3. Di **Check In/Out**, isi `21/12/2026 08:00:00` dan `21/12/2026 17:00:00`.
+4. Simpan.
+</Steps>
+
+<Layar nama="absensi-dan-cuti/02-catat" alt="Catatan absensi Fajar 21 Desember dengan 8 jam kerja dan 1 jam Overtime 1" ket="1: siapa. 2: jam masuk dan pulang." />
+
+<Hasil>
+ClickERP memisahkan 9 jam itu menjadi 8 jam kerja dan 1 jam **Overtime 1**. Itu sebabnya jam pulangnya tampil 16.00, sedangkan sisanya ada di **Rules Outputs**.
+</Hasil>
+
+Istirahat tidak dikurangi sendiri. Isi **Break Duration** bila perlu. Jam lembur ini belum masuk ke slip gaji secara otomatis.
+
+## Memberi jatah cuti tahunan
+
+Dilakukan sekali di awal tahun untuk semua orang.
+
+<Steps>
+1. Klik **Cuti** di menu kiri, lalu **Manajemen ▸ Alokasi**.
+2. Klik **Alokasi Kelompok Baru**. Biarkan **Karyawan** kosong supaya berlaku untuk semua.
+3. Di **Periode Validitas**, isi 1 Januari sampai 31 Desember 2027.
+4. Di **Tipe Waktu**, pilih **Legal leave employee**. Ini cuti tahunan.
+5. Di **Alokasi**, isi `12`, lalu klik **Alokasikan Cuti**.
+</Steps>
+
+<Layar nama="absensi-dan-cuti/03-jatah" alt="Jendela Alokasi Kelompok Baru dengan periode, tipe waktu, jumlah 12 hari, dan tombol Alokasikan Cuti yang ditandai" ket="1: masa berlaku. 2: jenis cuti. 3: jumlah hari. 4: berikan jatahnya." />
+
+Kedelapan karyawan mendapat 12 hari yang langsung **Disetujui**.
+
+## Mencatat cuti
+
+<Steps>
+1. Klik **Manajemen ▸ Cuti**, lalu klik **Baru**.
+2. Di **Karyawan**, pilih **Fajar Nugroho**.
+3. Di **Tanggal**, isi 11 sampai 12 Januari 2027.
+4. Di **Tipe Waktu**, pilih **Legal leave employee**. Sisa jatahnya tampil di sampingnya.
+5. Di **Deskripsi**, tulis `Acara keluarga`. Simpan.
+</Steps>
+
+<Layar nama="absensi-dan-cuti/04-cuti" alt="Cuti Fajar 11 sampai 12 Januari 2027 dengan status Disetujui" ket="1: siapa yang cuti. 2: lamanya. 3: statusnya." />
+
+<Hasil>
+Cuti yang dicatat Nina langsung **Disetujui**. Sisa jatah Fajar menjadi 10 hari. Buka **Overview** untuk melihat siapa saja yang cuti dalam sebulan.
+</Hasil>
+
+| Jenis | Pilih **Tipe Waktu** | Perlu jatah? |
+|---|---|---|
+| Cuti tahunan | **Legal leave employee** | Ya |
+| Sakit | **Guaranteed monthly wage illness** | Tidak, tetapi perlu surat |
+| Cuti tanpa gaji | **Leave without pay** | Tidak |
+| Melahirkan, menikah, atau berduka | **Cuti Hamil Ibu**, **Cuti Menikah**, **Cuti Berkabung** | Lihat pengaturan jenisnya |
+
+Hari libur nasional dimuat di **Konfigurasi ▸ Libur Perusahaan** dengan tombol **Muat Hari Libur Nasional**. Periksa hasilnya dengan surat keputusan pemerintah.
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| "Tidak dapat membuat data absensi baru … belum absen keluar" | Karyawan itu masih tercatat hadir | Minta ia **Check out** dulu, atau isi jam pulangnya |
+| **Legal leave employee** tidak ada di pilihan | Tanggalnya di luar masa jatah, atau belum ada jatah | Isi tanggalnya dulu, lalu periksa **Alokasi** |
+| Daftar **Alokasi** kosong | Ada saringan bawaan | Hapus saringan di kotak cari |
+| Cuti salah tanggal | Sudah telanjur disimpan | Klik **Tolak**, lalu buat yang baru |
+| Menu **Absensi** untuk mengelola tidak lengkap | Belum punya hak **Absensi** | Minta administrator mengisinya |
+
+## Latihan
+
+Catat cuti Wulan pada 18 Januari 2027, satu hari. Berapa sisa jatahnya?
+
+<details>
+<summary>Cocokkan jawabannya</summary>
+
+11 hari dari 12. Angkanya tampil saat Anda memilih **Legal leave employee** untuk cuti berikutnya.
+
+</details>
+
+## Bab terkait
+
+<LinkCard title="Penggajian Indonesia" description="Menghitung slip dan menambah uang lembur." href="../payroll/" />
+<LinkCard title="Jadwal shift" description="Mengatur siapa bekerja kapan." href="../planning/" />

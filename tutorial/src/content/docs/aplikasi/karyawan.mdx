@@ -1,0 +1,120 @@
+---
+title: Karyawan dan keterampilan
+description: Melengkapi data karyawan, mencatat kenaikan gaji, dan mendata keterampilan tim di ClickERP.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import TautanBab from '../../../components/TautanBab.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa melengkapi data karyawan, menaikkan gaji mulai tanggal tertentu, dan mengetahui siapa menguasai apa."
+  peran="Staf SDM atau Manajer SDM"
+  letak="Karyawan ▸ Manajemen"
+  waktu="10 menit"
+>
+- Delapan karyawan dan jenis keterampilan **Teknis** sudah ada di data contoh.
+- Anda masuk sebagai Nina.
+</InfoBab>
+
+Fajar baru mengganti nomor HP. Ia juga sudah mahir memasang AC, sehingga gajinya naik mulai Februari 2027. Nina mencatat semuanya di satu tempat.
+
+## Isi data karyawan
+
+Setiap karyawan punya satu halaman dengan beberapa tab.
+
+| Tab | Isinya |
+|---|---|
+| **Penggajian** | Kontrak, gaji, jam kerja, status PTKP, dan BPJS |
+| **Penyesuaian Slip Gaji** | Tambahan atau potongan gaji |
+| **Kerja** | Departemen, jabatan, manajer, dan lokasi kerja |
+| **Lanjutkan** | Riwayat kerja dan keterampilan |
+| **Pribadi** | Alamat, rekening bank, identitas, dan kontak darurat |
+| **Pengaturan** | Akun masuk, penyetuju cuti dan pengeluaran, serta PIN absen |
+
+## Melengkapi data
+
+<Steps>
+1. Klik **Karyawan** di menu kiri, lalu klik kartu **Fajar Nugroho**.
+2. Isi **Nomor HP** dengan `+62 812 5550 0707`.
+3. Periksa tab **Penggajian**. Tanggal **Kontrak** dan **Gaji Dasar** harus terisi supaya karyawan ikut dihitung saat gajian.
+4. Klik ikon awan di atas formulir untuk menyimpan.
+</Steps>
+
+<Layar nama="karyawan/01-data" alt="Data Fajar Nugroho dengan nomor HP, tab Penggajian, dan Gaji Dasar yang ditandai" ket="1: nomor HP. 2: tab yang sedang dibuka. 3: gaji pokok per bulan." />
+
+<Aside type="tip" title="Manajer menentukan siapa yang menyetujui">
+Isian **Manajer** di tab **Kerja** dipakai untuk persetujuan, misalnya perjalanan dinas. Isi untuk setiap karyawan.
+</Aside>
+
+## Menaikkan gaji mulai tanggal tertentu
+
+Jangan langsung mengganti angkanya. Buat versi baru supaya gaji lama tetap tercatat.
+
+<Steps>
+1. Klik tombol **+** di kanan atas, di sebelah tanggal **1 Jan 2026**.
+2. Pilih tanggal **1 Februari 2027** di kalender. Tanggal itu muncul di samping tanggal lama.
+3. Di tab **Penggajian**, ganti **Gaji Dasar** menjadi `6500000`.
+4. Simpan.
+</Steps>
+
+<Layar nama="karyawan/03-versi" alt="Dua tanggal versi data Fajar, tombol tambah, dan Gaji Dasar Rp 6.500.000 yang ditandai" ket="1: menambah versi baru. 2: gaji yang berlaku mulai 1 Februari 2027." />
+
+<Hasil>
+- Tombol **Riwayat** menunjukkan angka 2.
+- **Biaya Perusahaan (Tahunan)** berubah dari Rp 72.000.000,00 menjadi Rp 78.000.000,00.
+- Klik **1 Jan 2026** untuk melihat data sebelum kenaikan. Gajinya masih Rp 6.000.000,00.
+</Hasil>
+
+## Mencatat keterampilan
+
+<Steps>
+1. Buka tab **Lanjutkan**, lalu klik **Pick a skill from the list**.
+2. Pilih **Teknis**, **Pemasangan AC**, lalu **Mahir**.
+
+   <Layar nama="karyawan/02-keterampilan" alt="Jendela Update Ketrampilan dengan kategori Teknis, kemampuan Pemasangan AC, dan level Mahir yang ditandai" />
+
+3. Klik **Simpan & Tutup**.
+</Steps>
+
+Butuh daftar siapa yang bisa memasang AC? Klik **Laporan ▸ Inventaris Ketrampilan**, lalu buka kelompoknya.
+
+<Layar nama="karyawan/04-inventaris" alt="Inventaris Ketrampilan dengan Fajar Nugroho pada Pemasangan AC, level Mahir 70 persen" />
+
+Jenis keterampilan lain ditambahkan di **Konfigurasi ▸ Karyawan ▸ Tipe-Tipe Ketrampilan**.
+
+## Menambah dan mengakhiri karyawan
+
+Karyawan baru dibuat dari lamarannya: buka lamaran yang diterima, lalu klik **Buat Karyawan**. Caranya ada di <TautanBab id="aplikasi/perekrutan" />.
+
+<Aside type="caution" title="Tombol Baru di daftar karyawan masih bermasalah">
+Pada versi ini, tombol **Baru** menampilkan pesan "Oops! Terjadi kesalahan". Pakai jalur lamaran di atas sampai masalahnya diperbaiki.
+</Aside>
+
+Saat seseorang berhenti bekerja, buka datanya, klik ikon titik tiga di sebelah namanya, lalu pilih **Akhir Kerja Sama**. Jangan memilih **Hapus**, karena namanya masih dipakai di slip gaji dan dokumen lama.
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| Muncul "Oops! Terjadi kesalahan" setelah klik **Baru** | Masalah pada versi ini | Buat karyawan dari lamaran yang diterima |
+| Hanya menu **Direktori** dan **Departemen** yang terlihat | Akun Anda bukan bagian SDM | Minta administrator memberi peran **Staf SDM** |
+| Gaji lama ikut berubah | Angkanya diganti di versi lama | Klik tanggal lama, kembalikan angkanya, lalu buat versi baru dengan **+** |
+| Tombol **Cuti** berwarna merah, "Belum ditentukan" | Belum ada jatah cuti untuk karyawan itu | Lihat <TautanBab id="aplikasi/absensi-dan-cuti" /> |
+
+## Latihan
+
+Catat bahwa Fajar menguasai **Perawatan AC** pada level **Ahli**. Berapa persen angkanya di **Inventaris Ketrampilan**?
+
+<details>
+<summary>Cocokkan jawabannya</summary>
+
+**100%**. Level Dasar bernilai 30%, Mahir 70%, dan Ahli 100%.
+
+</details>
+
+## Bab terkait
+
+<LinkCard title="Perekrutan" description="Dari lowongan, wawancara, sampai menjadi karyawan." href="../perekrutan/" />
+<LinkCard title="Penggajian Indonesia" description="Memakai data ini untuk menghitung gaji, BPJS, dan PPh 21." href="../payroll/" />

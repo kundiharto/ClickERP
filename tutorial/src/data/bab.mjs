@@ -69,10 +69,10 @@ export const BAGIAN = [
     { id: 'aplikasi/laporan-dan-tutup-buku', judul: 'Laporan keuangan dan tutup buku', siap: true },
   ] },
   { judul: 'Sumber daya manusia', isi: 'Dari melamar sampai gajian.', bab: [
-    { id: 'aplikasi/karyawan', judul: 'Karyawan dan keterampilan' },
-    { id: 'aplikasi/perekrutan', judul: 'Perekrutan' },
-    { id: 'aplikasi/absensi-dan-cuti', judul: 'Absensi dan cuti' },
-    { id: 'aplikasi/payroll', judul: 'Penggajian Indonesia' },
+    { id: 'aplikasi/karyawan', judul: 'Karyawan dan keterampilan', siap: true },
+    { id: 'aplikasi/perekrutan', judul: 'Perekrutan', siap: true },
+    { id: 'aplikasi/absensi-dan-cuti', judul: 'Absensi dan cuti', siap: true },
+    { id: 'aplikasi/payroll', judul: 'Penggajian Indonesia', siap: true },
     { id: 'aplikasi/penilaian-kinerja', judul: 'Penilaian kinerja dan tantangan' },
   ] },
   { judul: 'Proyek dan layanan', isi: 'Pekerjaan, jadwal, dan pelanggan setelah pembelian.', bab: [

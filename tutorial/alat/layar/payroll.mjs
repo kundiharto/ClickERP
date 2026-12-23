@@ -1,0 +1,47 @@
+// Bab Penggajian Indonesia: peringatan, data pajak, tunjangan sekali bayar untuk Wulan, dan hasilnya di slip. Titik awal: awal.
+import { alur, baru, menuAtas, menuKiri, pastikan, pilih, potret, simpanForm, tenang, tombol } from './pustaka.mjs';
+import { bukaBaris, catat, formulir, jendela, klikTombol, sebagai, tab, tanggal, tulis } from './bantu-kantor.mjs';
+
+await alur(async (hal) => {
+  await sebagai(hal, 'nina');
+  await menuKiri(hal, 'Payroll');
+  await potret(hal, 'payroll/01-dashboard', { tanda: [[hal.locator('.o_kanban_record', { hasText: 'Rekening Bank' }).getByText('Tinjau'), 'kanan']] });
+  await menuKiri(hal, 'Karyawan');
+  await bukaBaris(hal, 'Wulan');
+  await hal.locator('div[name=l10n_id_ptkp]').first().evaluate((e) => e.scrollIntoView({ block: 'center' }));
+  await tenang(hal);
+  await potret(hal, 'payroll/02-pajak', { tanda: [[hal.locator('div[name=l10n_id_ptkp]').first(), 'dalam'], [hal.locator('div[name=l10n_id_bpjs_kes]').first(), 'kiri']] });
+  await menuKiri(hal, 'Payroll');
+  await menuAtas(hal, 'Slip Gaji', 'Penyesuaian Slip Gaji');
+  await baru(hal);
+  await pilih(hal, 'employee_id', 'Wulan');
+  await hal.locator('div[name=salary_rule_id] input').first().click();
+  await tenang(hal);
+  await catat(hal, 'ATURAN', '.o-autocomplete--dropdown-menu', 400);
+  await hal.locator('.o-autocomplete--dropdown-menu a', { hasText: 'Tunjangan Tidak Tetap' }).first().click();
+  await tenang(hal);
+  await tulis(hal, 'amount', '500000');
+  await tulis(hal, 'description', 'Bantuan stok akhir tahun');
+  await tanggal(hal, formulir(hal), 'date_start', '01/11/2026');
+  await simpanForm(hal);
+  await potret(hal, 'payroll/03-tunjangan', { tanda: [[hal.locator('div[name=salary_rule_id]').first(), 'dalam'], [hal.locator('div[name=amount]').first(), 'dalam'], [hal.locator('[name=date_start]').first(), 'kanan'], [hal.locator('div[name=is_recurring]').first(), 'kanan']] });
+  await menuAtas(hal, 'Slip Gaji', 'Mulai Pay Run');
+  await pilih(hal, 'struct_id', 'Gaji Bulanan', 'Gaji Bulanan Indonesia');
+  await tanggal(hal, jendela(hal), 'date_start', '01/11/2026');
+  await tanggal(hal, jendela(hal), 'date_end', '30/11/2026');
+  await klikTombol(hal, 'Lanjutkan', jendela(hal));
+  await hal.locator('.o_list_view .o_data_row').nth(7).waitFor();
+  await tenang(hal);
+  await catat(hal, 'DAFTAR', '.o_list_view', 1500);
+  await bukaBaris(hal, 'Wulan');
+  await formulir(hal).waitFor();
+  await tab(hal, 'Perhitungan Gaji');
+  await catat(hal, 'SLIP', '.o_form_view', 1900);
+  await pastikan(hal, '.o_form_view', ['500.000,00']);
+  await hal.locator('.o_form_view .tab-pane.active').evaluate((e) => e.scrollIntoView({ block: 'end' }));
+  await tenang(hal);
+  await potret(hal, 'payroll/04-slip');
+  await menuAtas(hal, 'Laporan', 'Slip Gaji');
+  await catat(hal, 'LAPORAN', '.o_action_manager', 900);
+  await hal.screenshot({ path: `${process.env.KERJA}/lap.png` });
+});

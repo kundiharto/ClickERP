@@ -1,0 +1,129 @@
+---
+title: Penggajian Indonesia
+description: Menyiapkan data pajak dan BPJS, menambah tunjangan sekali bayar, dan membaca hasilnya di slip gaji ClickERP.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa menyiapkan data gaji yang lengkap, menambah tunjangan atau potongan, dan menjelaskan isi slip gaji."
+  peran="Manajer SDM"
+  letak="Payroll ▸ Slip Gaji"
+  waktu="15 menit"
+>
+- Kontrak dan gaji pokok karyawan sudah ada di data contoh.
+- Langkah dasar pay run ada di [studi kasus 10](../../kasus/10-tim/). Bab ini membahas yang belum ada di sana.
+- Anda masuk sebagai Nina.
+</InfoBab>
+
+Wulan membantu menghitung stok sampai malam di bulan November. Ratna setuju memberinya tunjangan Rp 500.000, sekali saja.
+
+## Memeriksa sebelum menghitung
+
+Klik **Payroll** di menu kiri. Halaman **Dashboard** menghitung masalah yang sebaiknya dibereskan lebih dulu.
+
+<Layar nama="payroll/01-dashboard" alt="Dashboard Payroll dengan lima peringatan. Rekening Bank Belum Diisi berisi angka 8 dan tautan Tinjau ditandai" />
+
+| Peringatan | Akibatnya bila dibiarkan |
+|---|---|
+| **Karyawan Tanpa Kontrak Berjalan** | Karyawan tidak ikut dihitung |
+| **Rekening Bank Belum Diisi** | Gaji tidak bisa dibayar lewat transfer. Mode **Manual** tetap bisa |
+| **Karyawan Tanpa Kategori Gaji** | Karyawan tidak ikut dihitung |
+| **Slip Gaji Ganda** | Karyawan bisa dibayar dua kali |
+| **Slip Gaji Perlu Dikoreksi** | Ada cuti yang disetujui setelah slip disahkan |
+
+Klik **Tinjau** untuk melihat karyawannya.
+
+## Mengisi data pajak dan BPJS
+
+<Steps>
+1. Klik **Karyawan** di menu kiri, lalu buka **Wulan Handayani**.
+2. Di tab **Penggajian**, gulir ke **PAJAK & BPJS (INDONESIA)**.
+3. Pilih **Status PTKP**. TK berarti tidak kawin, K berarti kawin, dan angkanya jumlah tanggungan. **Kategori TER** terisi sendiri.
+4. Centang **Punya NPWP** bila ada, dan BPJS yang diikuti.
+</Steps>
+
+<Layar nama="payroll/02-pajak" alt="Bagian Pajak dan BPJS Wulan dengan Status PTKP TK/0 dan centang Peserta BPJS Kesehatan yang ditandai" ket="1: menentukan besar pajak. 2: hapus centangnya bila karyawan tidak ikut." />
+
+<Aside type="caution" title="Tanpa NPWP, pajaknya lebih besar">
+Bila **Punya NPWP** tidak dicentang, PPh 21 ditambah 20%. Pastikan isiannya sesuai kenyataan.
+</Aside>
+
+## Menambah tunjangan sekali bayar
+
+<Steps>
+1. Klik **Payroll**, lalu **Slip Gaji ▸ Penyesuaian Slip Gaji**.
+2. Klik **Baru**. Di **Karyawan**, pilih **Wulan Handayani**.
+3. Di **Aturan Gaji**, pilih **Tunjangan Tidak Tetap**.
+4. Isi **Jumlah** `500000` dan **Deskripsi Slip Gaji** `Bantuan stok akhir tahun`.
+5. Di **Tanggal Mulai**, isi 1 November 2026. Biarkan **Berulang** kosong, lalu simpan.
+</Steps>
+
+<Layar nama="payroll/03-tunjangan" alt="Penyesuaian slip gaji Wulan dengan aturan, jumlah, tanggal mulai, dan centang Berulang yang ditandai" ket="1: jenis tunjangan atau potongan. 2: jumlahnya. 3: mulai masuk slip. 4: centang bila dibayar setiap bulan." />
+
+| Kebutuhan | Pilih **Aturan Gaji** |
+|---|---|
+| Uang makan atau transpor tetap | **Tunjangan Tetap**, centang **Berulang** |
+| Lembur | **Lembur**. Anda yang menghitung jumlahnya |
+| THR | **Tunjangan Hari Raya (THR)**. Anda yang menghitung jumlahnya |
+| Potongan kasbon | **Potongan Lain** |
+
+## Menghitung dan membaca slip
+
+<Steps>
+1. Klik **Slip Gaji ▸ Mulai Pay Run**. Pilih **Gaji Bulanan Indonesia**, periode 1 sampai 30 November 2026, lalu klik **Lanjutkan**.
+2. Buka slip **Wulan Handayani**, lalu tab **Perhitungan Gaji**.
+</Steps>
+
+<Layar nama="payroll/04-slip" alt="Perhitungan slip Wulan dengan Tunjangan Tidak Tetap 500.000, iuran perusahaan, potongan karyawan, PPh 21, dan Gaji Bersih" />
+
+| Baris | Tanpa tunjangan | Dengan tunjangan |
+|---|--:|--:|
+| Gaji Pokok | Rp 5.500.000 | Rp 5.500.000 |
+| Tunjangan Tidak Tetap | – | Rp 500.000 |
+| BPJS dan jaminan pensiun karyawan | −Rp 220.000 | −Rp 220.000 |
+| PPh 21 | −Rp 28.748 | −Rp 46.873 |
+| **Gaji Bersih** | **Rp 5.251.252** | **Rp 5.733.127** |
+
+<Hasil>
+Wulan menerima Rp 481.875 lebih banyak, bukan Rp 500.000, karena pajaknya ikut naik. Iuran BPJS tidak berubah karena dihitung dari gaji pokok.
+</Hasil>
+
+Baris bertanda **(Pemberi Kerja)** dibayar perusahaan dan tidak mengurangi gaji karyawan. Setelah cocok, sahkan dan catat pembayarannya seperti di [studi kasus 10](../../kasus/10-tim/).
+
+## Yang belum otomatis
+
+- Jumlah THR, lembur, pesangon, dan potongan karena absen harus Anda hitung.
+- Bukti potong tahunan 1721-A1 belum tersedia.
+- Tarif pajak dan BPJS tersimpan di **Konfigurasi ▸ Gaji ▸ Parameter Aturan**.
+
+<Aside type="caution" title="Cocokkan dulu dengan konsultan pajak">
+Tarif dan aturan bisa berubah. Periksa hasil hitungannya sebelum membayar gaji sungguhan.
+</Aside>
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| **Akses Eror** saat mengeklik **Lanjutkan** | Pay run membutuhkan peran **Manajer SDM** | Minta administrator mengubah perannya |
+| Tunjangan tidak muncul di slip | **Tanggal Mulai** sesudah periode slip, atau slip dihitung lebih dulu | Perbaiki tanggalnya, lalu klik **Hitung** di slip itu |
+| "Rekening bank karyawan belum diisi" | Rekening di tab **Pribadi** kosong | Isi rekeningnya, atau bayar dengan mode **Manual** |
+| Ada dua pilihan **Bonus** | Satu milik struktur Indonesia, satu milik struktur lain | Pakai **Tunjangan Tidak Tetap** agar tidak tertukar |
+
+## Latihan
+
+Tambahkan tunjangan tidak tetap Rp 500.000 untuk Wulan yang dibayar setiap bulan. Apa yang diubah dari contoh di atas?
+
+<details>
+<summary>Cocokkan jawabannya</summary>
+
+Centang **Berulang**. Tunjangannya masuk ke setiap slip sejak **Tanggal Mulai**.
+
+</details>
+
+## Bab terkait
+
+<LinkCard title="Karyawan dan keterampilan" description="Mencatat kenaikan gaji mulai tanggal tertentu." href="../karyawan/" />
+<LinkCard title="Absensi dan cuti" description="Jatah cuti dan catatan jam kerja." href="../absensi-dan-cuti/" />
