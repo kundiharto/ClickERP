@@ -4,6 +4,7 @@ export const CLICKERP = {
   clickerp_dashboard: ['Dashboard utama', 'mulai/dashboard'],
   clickerp_theme: ['Tema terang dan gelap', 'mulai/masuk-dan-layar'],
   clickerp_brand: ['Logo dan identitas', 'mulai/pengaturan-perusahaan'],
+  clickerp_website: ['Halaman masuk saat Website terpasang', 'mulai/masuk-dan-layar'],
   clickerp_guide: ['Panduan di layar', 'mulai/panduan-dan-isian-cepat'],
   clickerp_smartfill: ['Isian cepat', 'mulai/panduan-dan-isian-cepat'],
   clickerp_roles: ['Paket peran', 'mulai/pengguna-dan-peran'],

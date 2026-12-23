@@ -32,7 +32,7 @@ shell() { PERINTAH=shell odoo "--rm -i" --no-http --log-level=warn < "$1"; }
 salin() {
   docker exec "$DBHOST" dropdb -U odoo --force --if-exists "$2"
   docker exec "$DBHOST" psql -qU odoo -d postgres -c "select pg_terminate_backend(pid) from pg_stat_activity where datname='$1'" >/dev/null
-  docker exec "$DBHOST" createdb -U odoo -T "$1" "$2"
+  docker exec "$DBHOST" createdb -U odoo --strategy=file_copy -T "$1" "$2"  # jauh lebih cepat daripada menyalin lewat WAL
 }
 
 case ${1:-} in

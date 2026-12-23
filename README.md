@@ -8,7 +8,7 @@
 <img alt="Bahasa: Indonesia" src="https://img.shields.io/badge/Bahasa-Indonesia-3a62c8?style=flat-square">
 <img alt="Lisensi: LGPL-3" src="https://img.shields.io/badge/Lisensi-LGPL--3-5f6377?style=flat-square">
 
-**[Aplikasi](#aplikasi)** · **[Product Intelligence](#product-intelligence)** · **[Memulai](#memulai)** · **[Dokumentasi](docs/README.md)** · **[Status](#status-dan-batasan)**
+**[Aplikasi](#aplikasi)** · **[Product Intelligence](#product-intelligence)** · **[Memulai](#memulai)** · **[Tutorial](tutorial/README.md)** · **[Dokumentasi](docs/README.md)** · **[Status](#status-dan-batasan)**
 
 </div>
 
@@ -233,6 +233,7 @@ Lanjutkan ke **[Panduan Instalasi](docs/INSTALASI.md)** untuk membuat database, 
 
 | Untuk | Mulai dari |
 |:---|:---|
+| **Belajar dari awal** | [Tutorial ClickERP](tutorial/README.md): satu pesanan dari permintaan pertama sampai laporan, lengkap dengan gambar |
 | **Pengguna** | [Keuangan](docs/modul/keuangan.md) · [Penjualan & Layanan](docs/modul/penjualan-layanan.md) · [Produktivitas](docs/modul/produktivitas.md) · [SDM](docs/modul/sdm.md) · [Manufaktur & Mutu](docs/modul/manufaktur-mutu.md) |
 | **Administrator** | [Instalasi](docs/INSTALASI.md) · [Izin dan Peran](docs/IZIN_DAN_PERAN.md) · [Penyedia AI](docs/penyedia-ai.md) · [Analitik & Fondasi](docs/modul/fondasi.md) |
 | **Pengembang** | [Desain](docs/DESAIN.md) · [Konvensi Integrasi](docs/KONVENSI_INTEGRASI.md) · [Standar Panduan](docs/STANDAR_PANDUAN_PENGGUNA.md) · [Standar Zero-Friction](docs/STANDAR_ZERO_FRICTION.md) |

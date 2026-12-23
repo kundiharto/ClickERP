@@ -2,7 +2,7 @@
 
 Merencanakan, mengerjakan, dan mengawasi produksi. Untuk pemindaian stok, lihat [Barcode](../barcode.md).
 
-[← Kembali ke README](../../README.md) · [Semua dokumen](../README.md)
+[← Kembali ke README](../../README.md) · [Semua dokumen](../README.md) · [Tutorial langkah demi langkah](../../tutorial/README.md)
 
 | Modul | Kegunaan |
 |---|---|

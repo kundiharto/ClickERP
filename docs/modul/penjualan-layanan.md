@@ -2,7 +2,7 @@
 
 Mengelola hubungan pelanggan setelah kontak pertama: langganan, kampanye, tiket, janji temu, dan pekerjaan lapangan.
 
-[← Kembali ke README](../../README.md) · [Semua dokumen](../README.md)
+[← Kembali ke README](../../README.md) · [Semua dokumen](../README.md) · [Tutorial langkah demi langkah](../../tutorial/README.md)
 
 | Modul | Kegunaan |
 |---|---|
