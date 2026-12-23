@@ -120,7 +120,7 @@
                 </group>
                 <searchpanel>
                     <field name="category" icon="folder_open" enable_counters="1"/>
-                    <field name="parent_id" icon="description" hierarchize="1" enable_counters="1" limit="0"/>
+                    <field name="parent_id" icon="description" hierarchize="1" enable_counters="1" limit="10000"/>
                 </searchpanel>
             </search>
         </field>

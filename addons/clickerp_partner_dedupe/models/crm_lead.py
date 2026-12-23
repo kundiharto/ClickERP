@@ -26,7 +26,7 @@ class CrmLead(models.Model):
         is_company = bool(self.partner_name)
         return {'name': self.partner_name or self.contact_name or '', 'is_company': is_company, 'email': self.email_from,
                 'phone': self.phone, 'street': self.street, 'street2': self.street2, 'zip': self.zip, 'city': self.city,
-                'company_id': self.company_id.id or False}
+                'company_id': self.company_id.id or False, 'linked_partner_id': self.partner_id.id}
 
     def action_dedupe_check(self):
         """Tombol "Cek duplikat": hasil ditampilkan sebagai notifikasi ringkas (Radar penuh ada di form)."""

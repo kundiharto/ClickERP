@@ -152,7 +152,9 @@ def parse_indonesian_address(raw):
         pre = ZIP_ID_RE.sub('', work)
         segs = [_clean(s) for s in re.split(r'[,\n]', pre) if _clean(s)]
         for i, s in enumerate(segs):
-            if normalize(f['city']) in normalize(s) and i + 1 < len(segs):
+            # segmennya harus bertanda Kota/Kab.: "Kec. Bandung Wetan" dan "Jl. Bandung" juga memuat nama kotanya
+            kab = KAB_RE.search(s)
+            if kab and normalize(_clean(kab.group(2))) == normalize(f['city']) and i + 1 < len(segs):
                 f['state'] = segs[i + 1]
                 matched.append('provinsi:segmen-setelah-kota')
                 warnings.append('Provinsi ditebak dari segmen setelah kota/kab.')

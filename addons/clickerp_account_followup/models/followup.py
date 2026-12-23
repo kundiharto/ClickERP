@@ -1,9 +1,11 @@
 from datetime import timedelta
-from html import escape
+
+from markupsafe import Markup
 
 from odoo import Command, api, fields, models
 from odoo.exceptions import UserError
 from odoo.fields import Domain
+from odoo.tools.misc import format_date, formatLang, get_lang
 
 
 class FollowupLine(models.Model):
@@ -105,17 +107,20 @@ class ResPartner(models.Model):
 
     # ------------------------------------------------------------------ tabel & proses
     def _clickerp_followup_table(self, invoices):
+        """Tabel faktur untuk badan pesan. `Markup` agar tidak di-escape templat; isi dari data di-escape oleh operator %."""
         today = fields.Date.context_today(self)
-        rows = ''.join(
-            f'<tr><td style="padding:4px 8px">{escape(i.name or "")}</td><td style="padding:4px 8px">{i.invoice_date_due}</td>'
-            f'<td style="padding:4px 8px;text-align:right">{(today - i.invoice_date_due).days} hari</td>'
-            f'<td style="padding:4px 8px;text-align:right">{i.amount_residual:,.2f} {escape(i.currency_id.name)}</td></tr>' for i in invoices)
-        total = sum(invoices.mapped('amount_residual_signed'))
-        return ('<table style="border-collapse:collapse;border:1px solid #ccc"><thead><tr style="background:#f1f5f9">'
+        env = self.with_context(lang=get_lang(self.env, 'id_ID').code).env     # pesannya berbahasa Indonesia, jadi angkanya juga
+        rows = Markup('').join(
+            Markup('<tr><td style="padding:4px 8px">%s</td><td style="padding:4px 8px">%s</td>'
+                   '<td style="padding:4px 8px;text-align:right">%s hari</td><td style="padding:4px 8px;text-align:right">%s</td></tr>') % (
+                i.name or '', format_date(env, i.invoice_date_due, date_format='d MMMM y'), (today - i.invoice_date_due).days,
+                formatLang(env, i.amount_residual, currency_obj=i.currency_id)) for i in invoices)
+        total = formatLang(env, sum(invoices.mapped('amount_residual_signed')), currency_obj=(invoices.company_id[:1] or self.env.company).currency_id)
+        return Markup('<table style="border-collapse:collapse;border:1px solid #ccc"><thead><tr style="background:#f1f5f9">'
                 '<th style="padding:4px 8px;text-align:left">Faktur</th><th style="padding:4px 8px">Jatuh tempo</th>'
                 '<th style="padding:4px 8px">Terlambat</th><th style="padding:4px 8px">Sisa tagihan</th></tr></thead>'
-                f'<tbody>{rows}</tbody><tfoot><tr><td colspan="3" style="padding:4px 8px"><b>Total</b></td>'
-                f'<td style="padding:4px 8px;text-align:right"><b>{total:,.2f}</b></td></tr></tfoot></table>')
+                '<tbody>%s</tbody><tfoot><tr><td colspan="3" style="padding:4px 8px"><b>Total</b></td>'
+                '<td style="padding:4px 8px;text-align:right"><b>%s</b></td></tr></tfoot></table>') % (rows, total)
 
     def _clickerp_target_level(self, days):
         lines = self.env['clickerp.followup.line'].search([('company_id', '=', self.env.company.id)], order='delay')

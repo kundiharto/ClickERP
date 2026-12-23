@@ -59,7 +59,8 @@ class MrpWorkorder(models.Model):
     def _plan_conflicts(self):
         """{wo_id: [jenis]} — overlap (bentrok mesin), dependency (mulai sebelum pendahulu selesai), late (lewat tenggat)."""
         res = {}
-        overlap = self.filtered(lambda w: w.state in ('ready', 'blocked'))._get_conflicted_workorder_ids() if self else {}
+        movable = self.filtered(lambda w: w.state in ('ready', 'blocked'))
+        overlap = movable._get_conflicted_workorder_ids() if movable else {}     # inti menulis "IN ()" untuk himpunan kosong
         for wo in self:
             kinds = []
             if wo.id in overlap:

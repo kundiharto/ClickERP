@@ -1,9 +1,12 @@
 from datetime import timedelta
 
+from lxml import etree
+
 from odoo import fields
 from odoo.exceptions import UserError
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
+from odoo.tools.safe_eval import safe_eval
 
 
 @tagged('post_install', '-at_install', 'clickerp_plm')
@@ -98,3 +101,30 @@ class TestPlm(TransactionCase):
         self.eco.action_cancel()
         self.assertEqual(self.eco.state, 'cancel')
         self.assertFalse(self.env['mrp.bom'].with_context(active_test=False).browse(new_id).exists())
+
+    def test_08_next_stage_button_visibility(self):
+        """Tombol Tahap Berikutnya tampil sampai tahap akhir; ekspresinya hanya memakai field yang ada di peramban."""
+        arch = etree.fromstring(self.env['clickerp.eco'].get_view(view_type='form')['arch'])
+        expr = arch.xpath("//button[@name='action_next_stage']")[0].get('invisible')
+        self.assertNotIn('stage_id.', expr)
+        self.assertTrue(arch.xpath("//field[@name='stage_final']"))
+        hidden = lambda: safe_eval(expr, {'state': self.eco.state, 'stage_final': self.eco.stage_final})
+        self.assertFalse(hidden())
+        self._to_final_stage(self.eco)
+        self.assertTrue(hidden())
+
+    def test_09_supervisor_proposes_manager_revises(self):
+        """Tanpa hak mengubah BoM (Supervisor Produksi): tombol revisi/terapkan tidak ditawarkan, dan server menjawab dengan kalimat jelas."""
+        Users = self.env['res.users'].with_context(no_reset_password=True)
+        sup, mgr = (Users.create({'name': n, 'login': n, 'group_ids': [(6, 0, [self.env.ref('base.group_user').id, self.env.ref(g).id])]})
+                    for n, g in (('plm_sup', 'mrp.group_mrp_user'), ('plm_mgr', 'mrp.group_mrp_manager')))
+        buttons = lambda user: set(etree.fromstring(self.env['clickerp.eco'].with_user(user).get_view(view_type='form')['arch']).xpath('//header/button/@name'))
+        self.assertFalse({'action_new_revision', 'action_apply'} & buttons(sup))
+        self.assertIn('action_next_stage', buttons(sup))
+        self.assertLessEqual({'action_new_revision', 'action_apply', 'action_next_stage'}, buttons(mgr))
+        eco = self.eco.with_user(sup)
+        with self.assertRaisesRegex(UserError, 'Manajer'):
+            eco.action_new_revision()
+        self.eco.with_user(mgr).action_new_revision()
+        self.assertTrue(eco.new_bom_id)
+        eco.action_new_revision()                 # revisi yang sudah ada tetap bisa dibuka

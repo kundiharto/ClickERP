@@ -1,4 +1,7 @@
 from datetime import date
+from unittest.mock import patch
+
+from psycopg2 import errors
 
 from odoo import fields
 from odoo.exceptions import UserError
@@ -184,6 +187,35 @@ class TestSubscription(TransactionCase):
         self.assertFalse(order.is_subscription)
         self.assertEqual(order.sub_state, 'draft')
         self.assertEqual(order.sub_mrr, 0)
+
+    # penagihan malam: bentrok transaksi bersifat sesaat; galat data harus dilihat manusia
+    def _run_with(self, exc):
+        order = self._sub(start=fields.Date.today())
+        Order = type(self.env['sale.order'])
+        original = Order._sub_create_invoice
+
+        def boom(rec):
+            if rec == order:
+                raise exc
+            return original(rec)
+        with patch.object(Order, '_sub_create_invoice', boom):
+            self.env['sale.order']._cron_invoice_subscriptions()
+        return order
+
+    def test_transient_conflict_is_retried_not_flagged(self):
+        cron = self.env.ref('clickerp_subscriptions.cron_invoice')
+        Trigger = self.env['ir.cron.trigger']
+        for exc in (errors.SerializationFailure('bentrok'), errors.LockNotAvailable('terkunci'), errors.DeadlockDetected('buntu')):
+            before = Trigger.search_count([('cron_id', '=', cron.id)])
+            order = self._run_with(exc)
+            self.assertFalse(order.sub_exception, type(exc).__name__)
+            self.assertEqual(order.sub_next_invoice_date, fields.Date.today())
+            self.assertGreater(Trigger.search_count([('cron_id', '=', cron.id)]), before, 'penagihan dijadwalkan ulang')
+            self.env['sale.order']._cron_invoice_subscriptions()
+            self.assertEqual(len(order.sub_invoice_ids), 1)
+
+    def test_data_error_is_still_flagged(self):
+        self.assertTrue(self._run_with(UserError('tanpa baris')).sub_exception)
 
 
 @tagged('post_install', '-at_install', 'clickerp_subscriptions', 'zf_gate')

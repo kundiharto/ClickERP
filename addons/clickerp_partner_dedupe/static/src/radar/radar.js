@@ -17,7 +17,8 @@ const SOURCES = {
     },
     lead: {
         model: "crm.lead",
-        map: { name: "partner_name", email: "email_from", phone: "phone", street: "street", street2: "street2", zip: "zip", city: "city" },
+        map: { name: "partner_name", email: "email_from", phone: "phone", street: "street", street2: "street2", zip: "zip", city: "city",
+               linked_partner_id: "partner_id" },
         personField: "contact_name",   // sama dengan _dedupe_payload di server: lead tanpa perusahaan memakai nama orangnya
     },
     inquiry: {
@@ -93,7 +94,7 @@ export class PartnerDedupeRadar extends Component {
         return JSON.stringify(this.payload);
     }
     get excludeId() {
-        return this.props.record.resId || null;
+        return (this.isPartner && this.props.record.resId) || null; // id lead/inquiry bukan id kontak
     }
     get isPartner() {
         return this.props.source === "partner";
@@ -151,6 +152,8 @@ export class PartnerDedupeRadar extends Component {
     // ------------------------------------------------------------------ aksi kartu
     async useExisting(c) {
         if (this.isPartner) {
+            // draf kembar ini dibatalkan; tanpa ini, meninggalkan formulir menyimpannya otomatis dan ditolak gerbang duplikat
+            await this.props.record.discard();
             await this.action.doAction({ type: "ir.actions.act_window", res_model: "res.partner", res_id: c.partner_id,
                 views: [[false, "form"]], target: "current" });
         } else {
@@ -263,7 +266,8 @@ export const partnerDedupeRadar = {
     fieldDependencies: ({ options }) => {
         const src = SOURCES[(options || {}).source || "partner"] || SOURCES.partner;
         const types = { name: "char", is_company: "boolean", email: "char", phone: "char", vat: "char", street: "char",
-            street2: "char", zip: "char", city: "char", parent_id: "many2one", external_place_id: "char" };
+            street2: "char", zip: "char", city: "char", parent_id: "many2one", linked_partner_id: "many2one",
+            external_place_id: "char" };
         const deps = Object.entries(src.map).map(([k, f]) => ({ name: f, type: types[k] || "char" }));
         if (!(options || {}).source || options.source === "partner") {
             deps.push({ name: "duplicate_override_reason", type: "selection" }, { name: "duplicate_override_note", type: "text" },

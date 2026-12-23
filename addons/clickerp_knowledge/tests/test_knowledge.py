@@ -1,3 +1,5 @@
+from lxml import etree
+
 from odoo import fields
 from odoo.exceptions import AccessError, UserError
 from odoo.tests import HttpCase, tagged
@@ -183,3 +185,24 @@ class TestKnowledgeHttp(Common, HttpCase):
         self.authenticate('portal_know', 'portal_know_pw')
         self.assertIn('rahasia portal', self.url_open('/my/knowledge/%s' % art.id).text)
         self.assertEqual(self.url_open('/my/knowledge/%s' % hidden.id).status_code, 404)
+
+
+def _panel_values(env, model, view, field):
+    """Isi panel samping seperti yang diminta peramban: batas dan opsi dibaca dari tampilan pencarian."""
+    arch = etree.fromstring(env[model].get_view(env.ref(view).id, 'search')['arch'])
+    node = arch.xpath(f"//searchpanel/field[@name='{field}']")[0]
+    return env[model].search_panel_select_range(
+        field, limit=int(node.get('limit', 200)), hierarchize=True, enable_counters=True, expand=False,
+        category_domain=[], filter_domain=[], search_domain=[])
+
+
+@tagged('post_install', '-at_install', 'clickerp_knowledge')
+class TestSearchPanel(Common):
+
+    def test_parent_panel_lists_parents(self):
+        parent = self._art(name='Induk Panel')
+        self._art(name='Anak Panel', parent_id=parent.id)
+        self._flush()
+        res = _panel_values(self.env(user=self.u1), A, 'clickerp_knowledge.view_article_search', 'parent_id')
+        self.assertNotIn('error_msg', res)
+        self.assertIn(parent.id, [v['id'] for v in res['values']])

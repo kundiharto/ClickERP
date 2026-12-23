@@ -70,6 +70,40 @@ class StockPicking(models.Model):
                 'view_mode': 'list,form', 'domain': [('picking_id', '=', self.id)]}
 
 
+class MrpProduction(models.Model):
+    _inherit = 'mrp.production'
+
+    quality_check_ids = fields.One2many('clickerp.quality.check', 'production_id', 'Pemeriksaan Mutu')
+    quality_check_count = fields.Integer(compute='_compute_quality_counts')
+    quality_pending_count = fields.Integer(compute='_compute_quality_counts')
+
+    @api.depends('quality_check_ids.quality_state')
+    def _compute_quality_counts(self):
+        for mo in self:
+            mo.quality_check_count = len(mo.quality_check_ids)
+            mo.quality_pending_count = len(mo.quality_check_ids.filtered(lambda c: c.quality_state == 'none' and c.required))
+
+    def _quality_hold_checks(self):
+        return self.workorder_ids._quality_hold_checks()
+
+    def _button_mark_done_sanity_checks(self):
+        # Diperiksa di awal, sebelum jendela konsumsi/backorder; work order yang sudah selesai pun tetap harus diperiksa.
+        for mo in self:
+            pending = mo._quality_hold_checks()
+            if pending:
+                raise UserError(self.env._(
+                    'Order produksi %(p)s belum bisa diselesaikan. Pemeriksaan mutu wajib yang belum dilakukan: %(c)s. '
+                    'Buka lewat tombol "Mutu Tertunda" di bagian atas order.',
+                    p=mo.name, c=', '.join(f'{c.title} ({c.workorder_id.name})' for c in pending)))
+        return super()._button_mark_done_sanity_checks()
+
+    def action_open_quality_checks(self):
+        self.ensure_one()
+        self.workorder_ids._create_quality_checks()
+        return {'type': 'ir.actions.act_window', 'name': self.env._('Pemeriksaan Mutu'), 'res_model': 'clickerp.quality.check',
+                'view_mode': 'list,form', 'domain': [('production_id', '=', self.id)]}
+
+
 class MrpWorkorder(models.Model):
     _inherit = 'mrp.workorder'
 
@@ -88,18 +122,32 @@ class MrpWorkorder(models.Model):
         return orders
 
     def _create_quality_checks(self):
-        Mixin = self.env['clickerp.quality.mixin']
-        Point = self.env['clickerp.quality.point']
+        # sudo: sama seperti transfer, efek samping otomatis; yang membuat/menyelesaikan order belum tentu berhak membaca titik kontrol
+        Mixin = self.env['clickerp.quality.mixin'].sudo()
+        Point = self.env['clickerp.quality.point'].sudo()
         vals = []
-        for wo in self:
-            if not wo.operation_id:
+        for wo in self.sudo():
+            if not wo.operation_id or wo.state in ('done', 'cancel'):
                 continue
             have = wo.quality_check_ids.point_id
             for point in Point.search([('operation_ids', 'in', wo.operation_id.id)]) - have:
                 if point._matches_product(wo.product_id):
                     vals.append(Mixin._quality_check_vals(point, wo.product_id, workorder_id=wo.id))
         if vals:
-            self.env['clickerp.quality.check'].create(vals)
+            self.env['clickerp.quality.check'].sudo().create(vals)
+
+    def _quality_hold_checks(self):
+        """Pemeriksaan wajib yang belum dilakukan. Hasil Gagal tidak menahan: peringatan mutunya sudah dibuat."""
+        self._create_quality_checks()
+        return self.sudo().filtered(lambda w: w.state != 'cancel').quality_check_ids.filtered(lambda c: c.required and c.quality_state == 'none')
+
+    def button_finish(self):
+        pending = self.filtered(lambda w: w.state not in ('done', 'cancel'))._quality_hold_checks()
+        if pending:
+            raise UserError(self.env._(
+                'Work order %(w)s belum bisa diselesaikan. Pemeriksaan mutu wajib yang belum dilakukan: %(c)s',
+                w=', '.join(pending.workorder_id.mapped('name')), c=', '.join(pending.mapped('title'))))
+        return super().button_finish()
 
     def action_open_quality_checks(self):
         self.ensure_one()

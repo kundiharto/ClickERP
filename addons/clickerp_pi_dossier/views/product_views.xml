@@ -20,7 +20,7 @@
                 </button>
             </xpath>
             <xpath expr="//page[@name='pi']//group" position="after">
-                <widget name="clickerp_paste_zone" profile="pi.product.specs" columns="name:Atribut,value:Nilai,unit:Satuan" invisible="not id"
+                <widget name="clickerp_paste_zone" profile="pi.product.specs" options="{'always_editable': true}" columns="name:Atribut,value:Nilai,unit:Satuan" invisible="not id"
                         hint="Tempel tabel spesifikasi dari datasheet (satu per baris: “Rentang kecepatan: 0,4–60 m/s”) — atribut dicocokkan dengan master; yang belum ada dilewati."
                         groups="clickerp_pi_core.group_pi_purchasing,clickerp_pi_core.group_pi_technical,clickerp_pi_core.group_pi_product_admin"/>
                 <button name="action_pi_prepare_core_specs" type="object" string="Siapkan Spesifikasi Inti" class="btn-secondary mb-2" invisible="not id"

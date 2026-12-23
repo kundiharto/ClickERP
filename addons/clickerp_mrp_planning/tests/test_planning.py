@@ -103,3 +103,14 @@ class TestPlanning(TransactionCase):
         n = self.env['mrp.workorder'].plan_auto_all('forward')
         self.assertGreaterEqual(n, 1)
         self.assertTrue(all(w.date_start for w in mo.workorder_ids))
+
+    def test_plan_data_with_only_running_or_done_workorders(self):
+        """Rentang yang hanya memuat work order berjalan/selesai tidak memicu galat SQL "IN ()"."""
+        mo = self._mo(True)
+        first, second = mo.workorder_ids.sorted('id')
+        first.button_start()
+        second.write({'state': 'done'})
+        self.assertFalse(mo.workorder_ids.filtered(lambda w: w.state in ('ready', 'blocked')))
+        a, b = self._range()
+        data = self.env['mrp.workorder'].plan_data(a, b, [self.wc1.id])
+        self.assertIn(first.id, {o['id'] for o in data['orders']})

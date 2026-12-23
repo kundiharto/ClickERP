@@ -12,6 +12,7 @@
         <field name="body">BoM asli tidak berubah sampai ECO diterapkan.</field>
         <field name="steps">Klik “Buat / Buka Revisi BoM”, ubah komponen/operasi.
 Klik “Bandingkan Perubahan”, lalu “Tahap Berikutnya”.</field>
+        <field name="group_ids" eval="[(6, 0, [ref('mrp.group_mrp_manager')])]"/>
         <field name="highlight_buttons">action_new_revision,action_compute_changes,action_next_stage</field>
     </record>
     <record id="guide_eco_progress" model="clickerp.guide.rule">

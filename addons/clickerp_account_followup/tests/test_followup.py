@@ -153,3 +153,22 @@ class TestFollowup(TransactionCase):
         p = self._partner('FU Aksi')
         inv = self._inv(p, 9)
         self.assertEqual(p.action_clickerp_overdue_invoices()['domain'], [('id', 'in', inv.ids)])
+
+    # ------------------------------------------------------------------ tabel faktur di pesan
+    def test_table_is_markup_with_indonesian_format_and_escaped_data(self):
+        """Tabel tampil sebagai tabel (bukan kode HTML), angka/tanggal berformat Indonesia, dan isi data tetap di-escape."""
+        p = self._partner('Pelanggan FU Tabel')
+        inv = self._inv(p, 10, amount=2775000)
+        inv.name = 'INV/<b>x</b>/1'
+        table = p._clickerp_followup_table(inv)
+        self.assertIn('2.775.000', table)
+        self.assertNotIn('2,775,000', table)
+        self.assertNotIn(str(inv.invoice_date_due), table)     # bukan 2026-11-02
+        self.assertIn(str(inv.invoice_date_due.year), table)
+        self.assertIn('&lt;b&gt;x&lt;/b&gt;', table)
+        self.assertNotIn('<b>x</b>', table)
+        body = self.env['clickerp.followup.send'].with_context(default_partner_id=p.id).default_get(['partner_id', 'subject', 'body'])['body']
+        self.assertIn('<table', body)
+        self.assertNotIn('&lt;table', body)
+        p.clickerp_followup_process()
+        self.assertNotIn('&lt;table', self._emails(p).body_html)

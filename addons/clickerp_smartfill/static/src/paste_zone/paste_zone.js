@@ -228,7 +228,8 @@ export class PasteOrDropZone extends Component {
         }
         const rows = plan.rows.filter((r) => r.include);
         if (rows.length || this.state.files.length || Object.keys(applied).length) {
-            const saved = await record.save();
+            // formulir hanya-baca (`always_editable`): tidak ada yang perlu disimpan; hak menulis baris diperiksa server
+            const saved = record.isInEdition ? await record.save() : true;
             if (saved === false || !record.resId) {
                 this.notification.add("Lengkapi dulu isian wajib dokumen ini, lalu klik “Terapkan” lagi. Hasil bacaan Anda masih tersimpan di sini.", { type: "warning" });
                 return;
@@ -257,6 +258,13 @@ export class PasteOrDropZone extends Component {
 
 export const pasteOrDropZone = {
     component: PasteOrDropZone,
-    extractProps: ({ attrs }) => ({ profile: attrs.profile, hint: attrs.hint, columns: attrs.columns }),
+    extractProps: ({ attrs, options }) => ({
+        profile: attrs.profile,
+        hint: attrs.hint,
+        columns: attrs.columns,
+        // options="{'always_editable': true}": profil ini hanya menambah baris di model lain, jadi tetap bisa dipakai oleh
+        // peran yang boleh menulis baris itu walau formulir induknya hanya-baca
+        ...(options?.always_editable ? { readonly: false } : {}),
+    }),
 };
 registry.category("view_widgets").add("clickerp_paste_zone", pasteOrDropZone);

@@ -418,6 +418,8 @@ class AddressService(models.AbstractModel):
             if not text:
                 return None
             hits = self.lookup(level, text, country_id=country.id or None, limit=3, **parents)
+            if level == 'city' and f.get('city_kind'):     # "Kota Bandung" dan "Kabupaten Bandung" sama-sama cocok dengan "Bandung"
+                hits.sort(key=lambda h: (h['rank'], not h['name'].lower().startswith(f['city_kind'])))
             if hits and accept(hits[0]):
                 resolved[level] = {'id': hits[0]['id'], 'name': hits[0]['name'], 'score': hits[0]['score'], 'matched_by': hits[0]['matched_by']}
                 return hits[0]

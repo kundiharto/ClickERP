@@ -179,6 +179,33 @@ def _row_from_cells(cells, header):
     return row
 
 
+_COUNT_UNITS = '|'.join(sorted((re.escape(u) for u, name in UNIT_WORDS.items() if name in ('Units', 'Dozens')), key=len, reverse=True))
+_SIZE_UNITS = '|'.join(sorted((re.escape(u) for u, name in UNIT_WORDS.items() if name not in ('Units', 'Dozens')), key=len, reverse=True))
+_SIZE_AT_END = re.compile(rf'(?<![\w.,])(?:{_NUM})\s*(?:{_SIZE_UNITS})\s*$', re.I)
+_COUNTED = re.compile(rf'(?<![\w.,/])(?P<qty>{_NUM})\s*(?P<uom>{_COUNT_UNITS})\b\.?', re.I)
+_LEADING_NUMBER = re.compile(r'^(?P<qty>\d{1,4})(?P<times>\s*x)?\s+(?=[^\W\d])', re.I)
+
+
+def _row_with_size(line, s):
+    """Baris yang diakhiri ukuran barang ("2 unit Dehumidifier 20 liter"): jumlahnya angka bersatuan hitung (unit, set, …),
+    ukurannya tetap di nama. Tanpa jumlah lain, angka di ujung memang jumlahnya ("Oli hidrolik 20 liter") → None."""
+    if not _SIZE_AT_END.search(s):
+        return None
+    counted = list(_COUNTED.finditer(s))
+    m = counted[0] if len(counted) == 1 else None if counted else _LEADING_NUMBER.match(s)
+    if not m:
+        return None
+    sure = bool(counted or m.group('times'))
+    name = re.sub(r'\s+', ' ', f'{s[:m.start()].rstrip(" -–:,(")} {s[m.end():].lstrip(" -–:,)")}').strip()
+    qty = to_number(m.group('qty'))
+    if qty <= 0 or _SIZE_AT_END.fullmatch(name):
+        return None
+    uom = m.groupdict().get('uom')
+    note = {} if sure else {'note': 'angka di depan dibaca sebagai jumlah dan angka di ujung sebagai ukuran'}
+    return {'raw': line.strip(), 'name': hasil(name, 'rule', 'high' if sure else 'medium'), 'qty': hasil(qty, 'rule', 'high' if sure else 'low', **note),
+            'uom_text': hasil(uom, 'rule', 'high') if uom else None, 'target_price': None}
+
+
 def _row_from_free_text(line):
     s = _BULLET.sub('', line).strip()
     if len(s) < 3 or _GREETING.match(s):
@@ -189,6 +216,9 @@ def _row_from_free_text(line):
         return None
     if re.match(r'^(?:wa|hp|telp|tel|phone|email|e-mail|alamat|up|attn)\b\s*[:.]', s, re.I):
         return None
+    sized = _row_with_size(line, s)
+    if sized:
+        return sized
     # pola: "<nama> x 5 pcs" | "<nama> - 5 unit" | "<nama> 5 unit" | "5 unit <nama>" | "5x <nama>"
     patterns = [
         (rf'^(?P<name>.+?)\s*[:\-–,(]?\s*(?:x|qty|jumlah)?\s*[:=]?\s*(?P<qty>{_NUM})\s*(?P<uom>{_UNIT_RE})\b\)?\s*$', 'high'),

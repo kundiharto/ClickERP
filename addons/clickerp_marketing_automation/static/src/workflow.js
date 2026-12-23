@@ -185,7 +185,8 @@ export class MarketingWorkflow extends Component {
     }
     async test() {
         const act = await this.orm.call("marketing.campaign", "action_open_test_wizard", [[this.campaignId]]);
-        this.action.doAction(act, { onClose: () => this.load() });
+        // aksi lewat orm.call tidak dilengkapi server; tanpa `views` layanan aksi gagal membukanya
+        this.action.doAction({ ...act, views: act.views || [[false, "form"]] }, { onClose: () => this.load() });
     }
     openCampaign() {
         this.action.doAction({

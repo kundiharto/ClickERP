@@ -1,6 +1,8 @@
 import base64
 import io
 
+from lxml import etree
+
 from odoo import fields
 from odoo.exceptions import AccessError, UserError
 from odoo.tests import HttpCase, tagged
@@ -383,3 +385,23 @@ class TestDocumentsHttp(HttpCase):
             'name': 'rahasia.txt', 'folder_id': folder.id, 'access_internal': 'none', 'datas': base64.b64encode(b'x').decode()})
         res = self.url_open('/documents/share/%s/%s' % (folder.access_token, hidden.id))
         self.assertEqual(res.status_code, 404)
+
+
+def _panel_values(env, model, view, field):
+    """Isi panel samping seperti yang diminta peramban: batas dan opsi dibaca dari tampilan pencarian."""
+    arch = etree.fromstring(env[model].get_view(env.ref(view).id, 'search')['arch'])
+    node = arch.xpath(f"//searchpanel/field[@name='{field}']")[0]
+    return env[model].search_panel_select_range(
+        field, limit=int(node.get('limit', 200)), hierarchize=True, enable_counters=True, expand=False,
+        category_domain=[], filter_domain=[], search_domain=[])
+
+
+@tagged('post_install', '-at_install', 'clickerp_documents')
+class TestSearchPanel(TransactionCase):
+
+    def test_folder_panel_lists_folders(self):
+        folder = self.env['clickerp.documents.folder'].create({'name': 'Legal Panel', 'access_internal': 'edit'})
+        self.env['clickerp.documents.document'].create({'name': 'a.txt', 'folder_id': folder.id, 'datas': base64.b64encode(b'x').decode()})
+        res = _panel_values(self.env, 'clickerp.documents.document', 'clickerp_documents.view_document_search', 'folder_id')
+        self.assertNotIn('error_msg', res)
+        self.assertIn(folder.id, [v['id'] for v in res['values']])

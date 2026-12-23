@@ -1,3 +1,5 @@
+from lxml import etree
+
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import tagged
 from odoo.tools import mute_logger
@@ -90,3 +92,19 @@ class TestSpec(DossierCommon):
             self.attr_ip.write({'value_type': 'text'})
         with self.assertRaises(UserError):
             self.attr_ip.unlink()
+
+    def test_verify_is_reachable_from_the_list(self):
+        """Daftar disunting di tempat, jadi Verifikasi harus ada di barisnya (dan formulirnya tetap bisa dibuka)."""
+        ref = self.env.ref('clickerp_pi_dossier.view_pi_product_spec_list').id
+        arch = lambda user: etree.fromstring(self.env['pi.product.spec'].with_user(user).get_view(ref, 'list')['arch'])
+        self.assertEqual(arch(self.tech).get('open_form_view'), '1')
+        self.assertLessEqual({'action_verify', 'action_unverify'}, set(arch(self.tech).xpath('//button/@name')))
+        self.assertFalse(arch(self.buyer).xpath('//button'))
+
+    def test_paste_zone_open_for_roles_without_product_write(self):
+        """Pembelian dan Verifikator tidak boleh mengubah produk, tetapi Isian Cepat spesifikasi tetap bisa diisi."""
+        view = self.env.ref('clickerp_pi_core.view_pi_product_template_form').id
+        for user in (self.buyer, self.tech):
+            arch = etree.fromstring(self.env['product.template'].with_user(user).get_view(view, 'form')['arch'])
+            node = arch.xpath("//widget[@name='clickerp_paste_zone'][@profile='pi.product.specs']")[0]
+            self.assertIn('always_editable', node.get('options', ''))
