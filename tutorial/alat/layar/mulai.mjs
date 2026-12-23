@@ -58,7 +58,7 @@ await alur(async (hal) => {
   await peran.evaluate((el) => el.scrollIntoView({ block: 'center' }));
   await potret(hal, 'mulai/09-peran');
   await menuAtas(hal, 'User & Perusahaan', 'Perusahaan');
-  await hal.locator('.o_data_row td[name=name]').first().click();
+  await hal.locator('.o_data_row td[name=name]').first().click({ timeout: 90000 });
   await hal.locator('.o_form_view').waitFor();
   await tenang(hal);
   console.log('PERUSAHAAN', (await hal.locator('.o_form_view').innerText()).replace(/\s*\n+\s*/g, ' | ').slice(0, 900));
