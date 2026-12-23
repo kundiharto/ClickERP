@@ -1,4 +1,4 @@
-from datetime import timedelta
+from datetime import datetime, timedelta
 
 from odoo import api, fields, models
 from odoo.exceptions import UserError
@@ -131,7 +131,7 @@ class MarketingTrace(models.Model):
             state, msg, branch = 'error', str(exc)[:240], 'default'
         if state == 'wait':
             # syarat belum terpenuhi: cek lagi nanti
-            self.schedule_date = fields.Datetime.now().replace(microsecond=0) + timedelta(hours=1)
+            self.schedule_date = (msg if isinstance(msg, datetime) else fields.Datetime.now() + timedelta(hours=1)).replace(microsecond=0)
             return
         now = fields.Datetime.now()
         self.write({'state': state, 'state_msg': msg or False, 'done_date': now})

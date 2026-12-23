@@ -7,6 +7,7 @@ import { standardActionServiceProps } from "@web/webclient/actions/action_plugin
 const ICONS = {
     send_email: "mail",
     send_sms: "smartphone",
+    send_whatsapp: "chat_bubble",
     log_note: "sticky_note_2",
     wait: "hourglass_top",
     new_path: "fork_right",
@@ -127,7 +128,7 @@ export class MarketingWorkflow extends Component {
         return `margin-left:${depth * 36}px`;
     }
     hasMetrics(n) {
-        return n.type === "send_email" || n.type === "send_sms";
+        return ["send_email", "send_sms", "send_whatsapp"].includes(n.type);
     }
 
     openForm(resId, ctx) {

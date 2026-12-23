@@ -83,9 +83,10 @@
                             <div class="mw_metrics" t-if="this.hasMetrics(row.node)">
                                 <span>Terkirim <b t-out="row.node.sent"/></span>
                                 <span>Dibuka <b t-out="row.node.opened"/></span>
-                                <span t-if="row.node.type === 'send_email'">Dibalas <b t-out="row.node.replied"/></span>
+                                <span t-if="row.node.type !== 'send_sms'">Dibalas <b t-out="row.node.replied"/></span>
                                 <span>Klik <b t-out="row.node.clicked"/></span>
                                 <span t-if="row.node.type === 'send_email'">Bounce <b t-out="row.node.bounced"/></span>
+                                <span t-if="row.node.type === 'send_whatsapp'">Gagal <b t-out="row.node.bounced"/></span>
                             </div>
                             <div class="mw_actions">
                                 <t t-if="row.node.type === 'split' or row.node.type === 'wait_condition'">

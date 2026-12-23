@@ -112,7 +112,8 @@ class MarketingTemplates(models.AbstractModel):
 
     def get_available(self):
         """Templat yang bisa dipakai: model targetnya harus terpasang."""
-        return {k: v for k, v in TEMPLATES.items() if v['model'] in self.env}
+        types = dict(self.env['marketing.activity']._fields['activity_type'].selection)
+        return {k: v for k, v in TEMPLATES.items() if v['model'] in self.env and all(n['type'] in types for n in v['activities'])}
 
     def side_effects(self, spec, program=None, lists=None, discount=10):
         """Catatan di luar kampanye yang akan ikut dibuat (daftar mailing, program kupon), agar terlihat sebelum diterapkan."""
@@ -151,6 +152,10 @@ class MarketingTemplates(models.AbstractModel):
             'reward_ids': [(0, 0, {'reward_type': 'discount', 'discount': discount, 'discount_mode': 'percent', 'discount_applicability': 'order'})],
         })
 
+    def _activity_vals(self, node):
+        """Isian tambahan untuk jenis langkah milik modul lain."""
+        return {}
+
     def apply_spec(self, campaign, tpl, program=None, lists=None, discount=10):
         """Terapkan spesifikasi (templat bawaan atau hasil AI yang sudah divalidasi) ke kampanye.
         `program`/`lists` = pilihan pengguna, dipakai sebagai ganti membuat yang baru."""
@@ -160,8 +165,12 @@ class MarketingTemplates(models.AbstractModel):
         vals = {'model_id': model.id, 'trigger_type': tpl['trigger'], 'domain': tpl.get('domain', '[]')}
         if tpl.get('date_field'):
             vals['date_field_id'] = self.env['ir.model.fields']._get(tpl['model'], tpl['date_field']).id
+        if tpl.get('date_offset'):
+            vals['date_offset_days'] = tpl['date_offset']
         if tpl.get('event_type'):
             vals['event_type'] = tpl['event_type']
+        if campaign.unique_field_id.sudo().model != tpl['model']:
+            vals['unique_field_id'] = campaign._default_unique_field(tpl['model']).id
         campaign.write(vals)
         campaign.activity_ids.unlink()
         made = {}
@@ -190,7 +199,7 @@ class MarketingTemplates(models.AbstractModel):
                 a['list_ids'] = [(6, 0, targets.ids)]
             if node.get('program'):
                 a['loyalty_program_id'] = (program or self._coupon_program(node['program'], discount)).id
-            made[node['key']] = Act.create(a)
+            made[node['key']] = Act.create({**a, **self._activity_vals(node)})
         for node in tpl['activities']:
             if node.get('source'):
                 made[node['key']].source_activity_id = made[node['source']]

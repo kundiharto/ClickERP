@@ -215,9 +215,9 @@ class MarketingCampaign(models.Model):
                 if existing and not (self.re_enroll and not existing.filtered(lambda p: p.state == 'running')):
                     continue
                 if self.unique_field_id:
-                    value = rec[self.unique_field_id.name]
+                    value = rec[self.unique_field_id.sudo().name]
                     if value:
-                        others = self.env[self.model_name].search([(self.unique_field_id.name, '=', value), ('id', '!=', rec.id)])
+                        others = self.env[self.model_name].search([(self.unique_field_id.sudo().name, '=', value), ('id', '!=', rec.id)])
                         if Participant.search_count([('campaign_id', '=', self.id), ('res_id', 'in', others.ids), ('is_test', '=', False)]):
                             continue
             participant = Participant.create({
@@ -244,7 +244,7 @@ class MarketingCampaign(models.Model):
     def _sync_by_date(self, now):
         self.ensure_one()
         offset = timedelta(days=self.date_offset_days)
-        field = self.date_field_id
+        field = self.date_field_id.sudo()   # pengguna pemasaran tidak berhak membaca ir.model.fields
         low = (self.last_sync_date or now) - offset
         high = now - offset
         if field.ttype == 'date':
@@ -257,7 +257,7 @@ class MarketingCampaign(models.Model):
     def _sync_anniversary(self, now):
         self.ensure_one()
         target = (now - timedelta(days=self.date_offset_days)).date()
-        name = self.date_field_id.name
+        name = self.date_field_id.sudo().name
         records = self.env[self.model_name].search(self._get_domain() + [(name, '!=', False)], limit=20000)
         picked = self.env[self.model_name]
         for rec in records:

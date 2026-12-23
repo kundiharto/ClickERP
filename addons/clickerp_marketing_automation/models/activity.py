@@ -116,7 +116,7 @@ class MarketingActivity(models.Model):
             return (self.sms_body or '')[:60]
         if t in ('split', 'wait_condition'):
             if self.condition_mode == 'interaction':
-                return self.env._('Jika %s', dict(INTERACTIONS)[self.interaction].lower())
+                return self.env._('Jika %s', dict(self._fields['interaction'].selection)[self.interaction].lower())
             return self.env._('Jika cocok filter')
         if t == 'update_subscription':
             return ', '.join(self.list_ids.mapped('name'))
@@ -198,13 +198,18 @@ class MarketingActivity(models.Model):
             return True
         return bool(self.env[record._name].search_count([('id', '=', record.id)] + domain))
 
+    @api.model
+    def _message_types(self):
+        """Langkah yang punya kejadian (dibuka, dibalas, …). Modul lain menambahkan jenisnya."""
+        return ('send_email', 'send_sms')
+
     def _source_activity(self):
         self.ensure_one()
         if self.source_activity_id:
             return self.source_activity_id
         parent = self.parent_id
         while parent:
-            if parent.activity_type in ('send_email', 'send_sms'):
+            if parent.activity_type in self._message_types():
                 return parent
             parent = parent.parent_id
         return self.browse()
@@ -232,6 +237,7 @@ class MarketingActivity(models.Model):
 
     # ---------- eksekusi ----------
     # Setiap handler mengembalikan (state, pesan, cabang). state: processed | rejected | wait
+    # Untuk `wait`, pesan boleh berupa waktu pemeriksaan berikutnya; bawaannya satu jam lagi.
     def _run(self, trace, record):
         self.ensure_one()
         if self.activity_type not in ('split', 'wait_condition') and self.activity_domain not in (False, '[]', ''):
