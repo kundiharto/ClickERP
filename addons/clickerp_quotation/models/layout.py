@@ -27,6 +27,8 @@ class QuotationLayout(models.Model):
     bank_heading = fields.Char('Judul Rekening', help='Misalnya nama pemilik rekening dan cabangnya.')
     bank_lines = fields.Text('Nomor Rekening', help='Satu rekening per baris.')
     general_conditions = fields.Text('General Conditions', help='Satu ketentuan per baris.')
+    hold_below_limit = fields.Boolean('Tahan Harga di Bawah Batas', default=True, help='Penawaran dengan harga di bawah batas tidak dapat dikirim atau dikonfirmasi sampai diskonnya disetujui. '
+                                                                                   'Bila dimatikan, sales hanya diingatkan lewat aturan harga yang sudah ada.')
     number_format = fields.Char('Format Nomor', help='Wajib memuat {nomor}. Boleh memakai {bulan} dan {tahun} saat penawaran dibuat. Contoh: Q.{nomor}/QUO/{bulan}/{tahun}. '
                                                      'Kosong berarti nomor tetap seperti sekarang. Penawaran lama tidak berubah.')
     next_number = fields.Integer('Nomor Berikutnya', compute='_compute_next_number', inverse='_inverse_next_number', help='Angka untuk penawaran baru berikutnya. Bertambah sendiri.')

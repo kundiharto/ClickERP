@@ -5,3 +5,6 @@ from . import sale_order
 from . import sales_template
 from . import composer
 from . import brochure
+from . import price_hold
+from . import discount
+from . import discount_wizard

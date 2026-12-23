@@ -35,6 +35,10 @@ class WaAdapter(models.AbstractModel):
     @api.model
     def _read(self, record):
         data = super()._read(record)
+        if record._name == 'sale.order' and record.state in ('draft', 'sent'):
+            hold = record._quote_hold_message()
+            if hold:
+                data['blockers'].append(hold)
         if record._name == 'sale.order':
             who = self.env['clickerp.sales.profile']._identity(record.user_id, data['company'])
             data['variables'].update(salesperson=who['name'], telepon_sales=who['phone'], email_sales=who['email'], website_sales=who['website'])

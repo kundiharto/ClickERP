@@ -44,7 +44,7 @@
                         <table class="ck_info">
                             <tr>
                                 <td style="width: 53%; padding-bottom: 17px;"><t t-out="q['date_label']"/><br/><strong t-out="q['date']"/></td>
-                                <td><t t-out="q['number_label']"/><br/><strong t-out="doc.name"/></td>
+                                <td><t t-out="q['number_label']"/><br/><strong t-out="doc.name"/><t t-if="doc.quote_revision"> Rev. <t t-out="doc.quote_revision"/></t></td>
                             </tr>
                             <tr t-if="q['valid_until'] or doc.client_order_ref">
                                 <td><t t-if="q['valid_until']">Valid Until<br/><strong t-out="q['valid_until']"/></t></td>

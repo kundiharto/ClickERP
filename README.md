@@ -78,7 +78,7 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 
 | Modul | Fungsi | Dokumen |
 |:---|:---|:---:|
-| **Penawaran**<br><sub><code>clickerp_quotation</code></sub> | Surat penawaran bermerek perusahaan dengan identitas dan templat pesan salesperson, dikirim beserta brosur produk | [Baca](docs/modul/penjualan-layanan.md#penawaran) |
+| **Penawaran**<br><sub><code>clickerp_quotation</code></sub> | Surat penawaran bermerek perusahaan dengan identitas dan templat pesan salesperson, dikirim beserta brosur produk, dan pengajuan diskon | [Baca](docs/modul/penjualan-layanan.md#penawaran) |
 | **Langganan**<br><sub><code>clickerp_subscriptions</code></sub> | Penagihan berulang, perpanjangan, MRR dan churn | [Baca](docs/modul/penjualan-layanan.md#langganan) |
 | **Otomasi Pemasaran**<br><sub><code>clickerp_marketing_automation</code></sub> | Kampanye bercabang lewat email, SMS, dan WhatsApp | [Baca](docs/modul/penjualan-layanan.md#otomasi-pemasaran) |
 | **Anti-Duplikat Kontak**<br><sub><code>clickerp_partner_dedupe</code></sub> | Pencegahan empat lapis dan penggabungan aman | [Baca](docs/partner-dedupe-and-places.md) |

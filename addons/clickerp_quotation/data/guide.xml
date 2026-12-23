@@ -33,6 +33,56 @@ Sesuaikan, lihat “Contoh Hasil”, lalu simpan.</field>
 Isi “Produk Ditampilkan”.
 Ajukan untuk disetujui Manajer Kreatif.</field>
     </record>
+    <record id="guide_quotation_revision" model="clickerp.guide.rule">
+        <field name="code">guide_quotation_revision</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="scope">record</field>
+        <field name="sequence">5</field>
+        <field name="domain">[('quote_revision', '&gt;', 0), ('state', '=', 'draft'), ('discount_pending', '=', False)]</field>
+        <field name="level">action</field>
+        <field name="title">Revisi siap dikirim ulang</field>
+        <field name="body">Harga baru sudah masuk ke penawaran ini. Pelanggan masih memegang versi lama.</field>
+        <field name="steps">Periksa harga dan totalnya.
+Klik “Kirim” atau “Kirim WA”.</field>
+        <field name="highlight_buttons">action_quotation_send,action_wa_compose</field>
+    </record>
+    <record id="guide_discount_pending_me" model="clickerp.guide.rule">
+        <field name="code">guide_discount_pending_me</field>
+        <field name="model_id" ref="model_clickerp_quotation_discount"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'pending'), ('submitter_id', '!=', uid), ('approval_request_id.approver_ids.user_id', '=', uid)]</field>
+        <field name="level">action</field>
+        <field name="title">Putuskan diskon ini</field>
+        <field name="body">Bila disetujui, harga baru langsung masuk ke penawaran dan pemohon diberi tahu.</field>
+        <field name="steps">Baca alasan pemohon, selisih, dan proyeksi laba.
+Isi “Catatan Keputusan” (wajib bila menolak).
+Klik “Setujui” atau “Tolak”.</field>
+        <field name="highlight_buttons">action_approve,action_reject</field>
+        <field name="highlight_fields">decision_note</field>
+    </record>
+    <record id="guide_discount_pending" model="clickerp.guide.rule">
+        <field name="code">guide_discount_pending</field>
+        <field name="model_id" ref="model_clickerp_quotation_discount"/>
+        <field name="scope">record</field>
+        <field name="sequence">20</field>
+        <field name="domain">[('state', '=', 'pending')]</field>
+        <field name="level">info</field>
+        <field name="title">Menunggu keputusan penyetuju</field>
+        <field name="body">Pemohon tidak dapat menyetujui pengajuannya sendiri.</field>
+        <field name="steps">Tunggu pemberitahuan keputusan.
+Untuk mengubah angkanya, klik “Tarik Pengajuan”, lalu ajukan lagi dari penawaran.</field>
+    </record>
+    <record id="guide_discount_rejected" model="clickerp.guide.rule">
+        <field name="code">guide_discount_rejected</field>
+        <field name="model_id" ref="model_clickerp_quotation_discount"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', 'in', ('rejected', 'invalidated', 'cancelled'))]</field>
+        <field name="level">info</field>
+        <field name="title">Harga penawaran tidak berubah</field>
+        <field name="body">Pengajuan ini tidak berlaku. Bila ditolak, alasannya ada di “Catatan Keputusan”.</field>
+        <field name="steps">Klik “Buka Penawaran”, lalu ajukan lagi dengan harga lain bila perlu.</field>
+        <field name="highlight_buttons">action_open_order</field>
+    </record>
     <record id="guide_quotation_layout_logo" model="clickerp.guide.rule">
         <field name="code">guide_quotation_layout_logo</field>
         <field name="model_id" ref="model_clickerp_quotation_layout"/>

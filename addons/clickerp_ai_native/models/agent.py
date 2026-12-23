@@ -155,6 +155,11 @@ def _company_amount(rec, field='amount_total'):
     return cur._convert(rec[field], company.currency_id, company, fields.Date.context_today(rec)) if cur else rec[field]
 
 
+def _awaiting_discount(order):
+    """Harganya tertahan di bawah batas atau diskonnya masih menunggu keputusan (modul Penawaran, bila terpasang)."""
+    return 'quote_hold_note' in order._fields and bool(order.discount_pending or order.quote_hold_note)
+
+
 def _pb_confirm_small_quotations(env, policy):
     today = fields.Date.context_today(env['sale.order'])
     orders = env['sale.order'].search([('state', 'in', ('draft', 'sent')), ('company_id', '=', policy.company_id.id),
@@ -168,7 +173,7 @@ def _pb_confirm_small_quotations(env, policy):
         overdue = {p.id for p, _c in rows}
     return [{'kind': 'method', 'model': 'sale.order', 'res_ids': [o.id], 'method': 'action_confirm', 'amount': _company_amount(o),
              'expect': {'field': 'state', 'in': ['sale', 'done']}, 'reason': f'Penawaran kecil {o.name} dari pelanggan tanpa tunggakan'}
-            for o in orders if o.partner_id.commercial_partner_id.id not in overdue]
+            for o in orders if o.partner_id.commercial_partner_id.id not in overdue and not _awaiting_discount(o)]
 
 
 def _pb_post_clean_vendor_bills(env, policy):

@@ -103,8 +103,8 @@ class TestDualRole(WaCase):
     def test_cs_and_sales_keeps_full_access(self):
         self.sales_a.group_ids += self.env.ref('clickerp_wa_hub.group_cs_summary')
         order = self.order_a.with_user(self.sales_a)
-        order.order_line[0].price_unit = 900
-        self.assertEqual(order.order_line[0].price_unit, 900)
+        order.order_line[0].price_unit = 1100
+        self.assertEqual(order.order_line[0].price_unit, 1100)
         self.assertEqual(self._send(self.order_a, self.sales_a).sent_via_inbox_id, self.inbox_a)
         self.env.flush_all()
         self.assertTrue(self.env['clickerp.document.summary'].with_user(self.sales_a).summary_for(partner_id=self.partner.id))
