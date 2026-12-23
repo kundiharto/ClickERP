@@ -32,6 +32,14 @@ class TestTimezone(TransactionCase):
         self.env['res.company']._clickerp_fix_timezone()
         self.assertEqual((company.tz, inherited.tz, chosen.tz), ('Asia/Jakarta', 'Asia/Jakarta', 'Asia/Jayapura'))
 
+    def test_new_resource_follows_company(self):
+        company = self._company('ID')
+        company.tz = 'Asia/Makassar'
+        self.env.user.company_ids += company
+        Resource = self.env['resource.resource'].with_company(company).with_context(tz=False)
+        self.assertEqual(Resource.create({'name': 'Tanpa zona'}).tz, 'Asia/Makassar')
+        self.assertEqual(Resource.create({'name': 'Dipilih', 'tz': 'Asia/Jayapura'}).tz, 'Asia/Jayapura')
+
     def test_period_text(self):
         text = self.env['res.company']._clickerp_period_text
         start, stop = datetime(2035, 3, 5, 6, 30), datetime(2035, 3, 5, 7, 30)

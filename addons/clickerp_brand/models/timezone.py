@@ -6,7 +6,7 @@ belum diisi. Perusahaan di WITA/WIT bisa menggantinya di formulir Perusahaan."""
 from collections import Counter
 from zoneinfo import ZoneInfo
 
-from odoo import api, models
+from odoo import api, fields, models
 from odoo.tools.misc import format_date
 
 DEFAULT_TZ = 'Asia/Jakarta'
@@ -58,6 +58,13 @@ class ResCompany(models.Model):
             end = local(stop)
             text += '–%s' % end.strftime('%H.%M') if end.date() == begin.date() else ' – %s, %s' % (day(end), end.strftime('%H.%M'))
         return '%s %s' % (text, begin.strftime('%Z'))
+
+
+class ResourceResource(models.Model):
+    _inherit = 'resource.resource'
+
+    # Karyawan yang dibuat pengguna tanpa zona waktu (impor, integrasi) mengikuti perusahaan, bukan 'UTC'.
+    tz = fields.Selection(default=lambda self: self.env.context.get('tz') or self.env.user.tz or self.env.company.tz or 'UTC')
 
 
 class MailTemplate(models.Model):
