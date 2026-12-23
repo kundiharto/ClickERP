@@ -92,6 +92,7 @@ export const BAGIAN = [
   ] },
   { judul: 'AI dan administrasi', isi: 'Bantuan AI dan perawatan sistem.', bab: [
     { id: 'aplikasi/asisten-ai', judul: 'Asisten AI dan rekomendasi', siap: true },
+    { id: 'aplikasi/aplikasi-ai', judul: 'Menyambungkan aplikasi AI', siap: true },
     { id: 'aplikasi/studio', judul: 'Studio: laporan dan otomasi', siap: true },
     { id: 'aplikasi/administrasi', judul: 'Administrasi sistem', siap: true },
   ] },

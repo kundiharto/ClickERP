@@ -8,10 +8,10 @@ import Layar from '../../../components/Layar.astro';
 import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
 
 <InfoBab
-  tujuan="Setelah bab ini Anda bisa mencocokkan tagihan dengan order, membayar beberapa vendor sekaligus, dan membuat berkas pembayaran untuk bank."
+  tujuan="Setelah bab ini Anda bisa mencocokkan tagihan dengan order, menangani tagihan yang tidak cocok, membayar beberapa vendor sekaligus, dan membuat berkas pembayaran untuk bank."
   peran="Pembelian (membuat draf) dan Keuangan (memposting dan membayar)"
   letak="Pembelian ▸ Order, lalu Keuangan & Akuntansi ▸ Vendor"
-  waktu="12 menit"
+  waktu="18 menit"
 >
 - Order pembelian **P00003** sudah ada: 5 AC dari PT Dingin Makmur Distribusi.
 - Dua tagihan lain sudah terekam dan belum dibayar: DMD-0412 dan KUP-0877.
@@ -88,6 +88,51 @@ Batch mengumpulkan beberapa pembayaran menjadi satu berkas untuk diunggah ke ban
 
 <Aside title="Periksa rekening penerima">
 Vendor contoh di latihan ini tidak punya nomor rekening, jadi kolom **Nomor Rekening Bank Penerima** kosong. Untuk pembayaran sungguhan, isi dulu rekening vendor. Format **ISO 20022** juga membutuhkan rekening perusahaan Anda. Susunan kolom CSV belum tentu sama dengan yang diminta bank Anda, jadi cocokkan dulu.
+</Aside>
+
+## Saat tagihan tidak cocok dengan order
+
+ClickERP membandingkan setiap baris tagihan dengan order dan barang yang diterima. Hasilnya tampil di kolom **Pencocokan** pada daftar tagihan.
+
+| Status | Artinya |
+|---|---|
+| **Cocok** | Jumlah dan harganya sesuai |
+| **Tidak Cocok** | Ada baris yang berbeda |
+| **Tanpa Order** | Tagihannya tidak berasal dari order, misalnya tagihan listrik |
+
+Contohnya, vendor menagih AC seharga Rp 3.400.000, padahal di order **P00003** harganya Rp 3.200.000. Maya membuka tab **Pencocokan** di tagihan itu.
+
+<Layar nama="tagihan-vendor/07-tidak-cocok" alt="Tab Pencocokan berstatus Tidak Cocok dengan alasan harga lebih tinggi 6,2 persen dari order" ket="1: alasan, jumlah, dan harga tiap barang." />
+
+Hubungi vendor dulu. Lalu koreksi tagihannya, atau minta nota kredit. Bila barangnya belum lengkap, tunggu penerimaannya. Statusnya berubah sendiri.
+
+### Menahan pembayaran
+
+Awalnya ClickERP hanya memberi tanda, dan tagihannya tetap bisa dibayar. Administrator bisa memilih untuk menahannya.
+
+<Steps>
+1. Tentukan dulu penyetujunya. Buka **Persetujuan ▸ Konfigurasi ▸ Kategori Persetujuan**, lalu **Pengecualian Pencocokan Tagihan**. Isi tab **Approver**. Di latihan ini: Ratna.
+2. Buka **Pengaturan ▸ Purchase**, lalu cari **Pencocokan Tagihan Vendor**.
+3. Pilih **Menahan pembayaran** (1). Isi toleransi (2) bila selisih kecil boleh lewat, lalu klik **Simpan**.
+
+   <Layar nama="tagihan-vendor/06-pengaturan" alt="Pengaturan Pencocokan Tagihan Vendor dengan pilihan Menahan pembayaran dan Toleransi Harga yang ditandai" />
+</Steps>
+
+### Meminta pengecualian
+
+Tagihan yang ditahan menolak dibayar dan menyebutkan alasannya. Bila tetap harus dibayar, orang lain perlu menyetujuinya.
+
+<Steps>
+1. Sebagai Maya, klik **Minta Pengecualian** di tagihan, lalu klik **Ok**.
+2. Sebagai Ratna, buka **Persetujuan ▸ Manajer ▸ Persetujuan untuk Ditinjau**. Baca alasannya, lalu klik **Setujui** atau **Tolak**.
+
+   <Layar nama="tagihan-vendor/09-setujui" alt="Permintaan pengecualian tagihan dengan tombol Setujui dan Tolak yang ditandai" />
+
+3. Setelah disetujui, Maya bisa mengklik **Bayar** seperti biasa.
+</Steps>
+
+<Aside title="Pengaju tidak bisa menyetujui sendiri">
+Pengecualian harus diputuskan orang lain. Bila baris tagihannya diubah setelah disetujui, persetujuannya gugur.
 </Aside>
 
 ## Bila ada yang tidak sesuai

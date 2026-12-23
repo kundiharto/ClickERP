@@ -1,0 +1,135 @@
+---
+title: Menyambungkan aplikasi AI
+description: Memakai aplikasi AI yang sudah Anda punya untuk bertanya tentang data ClickERP, dengan batas yang jelas dan bisa dicabut.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa menyambungkan aplikasi AI, memilih data yang boleh dibaca, dan mencabut aksesnya."
+  peran="Administrator (menyalakan) dan pengguna yang diberi izin (menyambungkan)"
+  letak="AI ▸ Aplikasi Tersambung, dan AI ▸ Pengaturan Sambungan"
+  waktu="10 menit"
+>
+- Aplikasi AI Anda mendukung **MCP**, yaitu cara baku aplikasi AI membaca data dari aplikasi lain.
+- Menu **AI** ada di kelompok **Sistem**, paling bawah di sebelah kiri.
+- Anda masuk sebagai Admin, lalu Dimas.
+</InfoBab>
+
+Berbeda dengan **Tanya AI** di dalam ClickERP, bab ini tentang aplikasi AI di luar: di komputer, di editor kode, atau di web. Aplikasi itu bekerja dengan hak akses Anda sendiri dan hanya membaca.
+
+<Aside type="caution" title="Data yang dibaca keluar dari ClickERP">
+Data yang dibaca terkirim ke penyedia aplikasi AI. Setelah terkirim, data itu tidak bisa ditarik kembali. Buka hanya bidang yang perlu.
+</Aside>
+
+## Menyalakan sambungan
+
+Bagian ini dikerjakan administrator, cukup sekali.
+
+<Steps>
+1. Buka **AI ▸ Pengaturan Sambungan**.
+2. Centang **Nyalakan sambungan aplikasi AI** (1).
+3. Isi **Alamat ClickERP** (2). Alamatnya harus memakai `https://`. Alamat `http://localhost` hanya untuk aplikasi di komputer server.
+4. Klik **Simpan** (3).
+
+   <Layar nama="aplikasi-ai/01-pengaturan" alt="Pengaturan Sambungan dengan centang sambungan, alamat ClickERP, dan tombol Simpan yang ditandai" />
+
+5. Buka **Pengaturan ▸ User & Perusahaan ▸ User**, lalu buka orang yang boleh menyambungkan aplikasi. Di latihan ini: Dimas.
+6. Beri izin **Pengguna Sambungan AI**, lalu simpan.
+</Steps>
+
+Tidak ada yang mendapat izin ini secara otomatis, termasuk administrator.
+
+## Menyambungkan aplikasi
+
+<Steps>
+1. Sebagai Dimas, buka **AI ▸ Aplikasi Tersambung**, lalu klik **Sambungkan Aplikasi**.
+2. Pilih **Jenis Aplikasi** (1) dan centang bidang yang boleh dibaca (2).
+
+   <Layar nama="aplikasi-ai/03-pilih" alt="Jendela Sambungkan Aplikasi AI dengan pilihan jenis aplikasi, bidang data, dan tombol Buat Sambungan" />
+
+3. Centang **Boleh mengusulkan perubahan** bila AI boleh menyiapkan draf penawaran.
+4. Klik **Buat Sambungan** (3).
+5. Klik **Salin Pengaturan** (2), lalu tempel di aplikasi AI Anda.
+6. Klik **Sudah Saya Salin** (3).
+
+   <Layar nama="aplikasi-ai/04-kunci" alt="Kunci sambungan yang disamarkan, pengaturan siap tempel, dan tombol Sudah Saya Salin" ket="Kuncinya kami samarkan di gambar ini." />
+
+7. Di aplikasi AI, coba tanyakan: *Apa yang harus saya kerjakan hari ini di ClickERP?*
+</Steps>
+
+<Hasil>
+Aplikasi tampil di **Aplikasi Tersambung** dengan status **Aktif**.
+</Hasil>
+
+<Aside type="caution" title="Perlakukan kunci seperti kata sandi">
+Kunci hanya tampil sekali dan berlaku 90 hari. Jangan mengirimnya lewat chat atau email. Bila hilang, cabut sambungannya dan buat yang baru.
+</Aside>
+
+**Aplikasi AI di web** tidak memakai kunci. Administrator menyalakan **Izinkan masuk lewat peramban**, lalu Anda menempel alamat sambungan di aplikasi itu dan mengklik **Izinkan** di layar ClickERP yang terbuka.
+
+## Yang boleh dan tidak boleh dibaca
+
+| Bidang | Contoh pertanyaan |
+|---|---|
+| **Penjualan & pelanggan** | Pelanggan mana yang lama tidak memesan? |
+| **Stok & pembelian** | Barang apa yang hampir habis? |
+| **Keuangan** | Tagihan mana yang lewat jatuh tempo? |
+| **Produk** | Produk mana yang cocok untuk ruang 20 m²? |
+| **Layanan pelanggan** | Tiket apa yang masih terbuka? |
+
+- **Selalu tertutup:** data karyawan, slip gaji, pengguna, dan kata sandi.
+- **Modal dan margin:** tertutup, kecuali Anda memang berhak melihatnya dan sengaja mencentangnya.
+- **Keuangan memuat laba perusahaan** dan total beban gaji. Jangan dicentang bila angka itu tidak boleh keluar.
+
+## Memutuskan usulan AI
+
+AI tidak bisa mengubah data. Ia hanya bisa mengusulkan.
+
+<Steps>
+1. Buka **AI ▸ Usulan Tindakan**.
+2. Baca isinya sampai selesai.
+3. Klik **Setujui & Jalankan** atau **Tolak**.
+</Steps>
+
+Usulan ditutup sendiri setelah 7 hari, atau bila datanya sudah berubah.
+
+<Aside title="Mengapa usulan harus dibaca">
+Catatan pelanggan atau isi tiket bisa memuat kalimat yang mencoba memerintah AI. Persetujuan Anda adalah pengamannya.
+</Aside>
+
+## Mengawasi dan mencabut
+
+Buka aplikasinya di **Aplikasi Tersambung**. **Riwayat** menunjukkan apa saja yang dibaca dan kapan.
+
+<Layar nama="aplikasi-ai/05-koneksi" alt="Halaman sambungan yang aktif dengan tombol Jeda dan Cabut Akses yang ditandai" ket="1: berhenti sementara. 2: putus seterusnya." />
+
+**Cabut Akses** berlaku seketika dan menutup usulan yang belum diputuskan. Administrator bisa mencabut sambungan siapa pun.
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| **Aplikasi Tersambung** tidak ada di menu | Belum diberi izin **Pengguna Sambungan AI** | Minta administrator memberikannya |
+| Aplikasi AI tidak bisa tersambung dari komputer lain | Alamatnya masih `http://localhost` | Minta administrator menyiapkan alamat `https://` |
+| "Masuk lewat peramban belum dinyalakan" | Aplikasi AI di web belum diizinkan | Minta administrator menyalakannya di **Pengaturan Sambungan** |
+| AI menjawab tidak punya datanya | Bidangnya tidak dicentang, atau Anda tidak berhak | Buat sambungan baru dengan bidang yang diperlukan |
+| Sambungan berstatus **Dijeda** | Dijeda manual, atau 20 permintaan berturut-turut ditolak | Periksa **Riwayat**, lalu klik **Lanjutkan** |
+
+## Latihan
+
+Dimas ganti laptop, dan laptop lamanya dijual. Apa yang harus dikerjakan di ClickERP?
+
+<details>
+<summary>Cocokkan jawabannya</summary>
+
+Buka **AI ▸ Aplikasi Tersambung**, pilih sambungan laptop lama, lalu klik **Cabut Akses**. Setelah itu buat sambungan baru untuk laptop baru.
+
+</details>
+
+## Bab terkait
+
+<LinkCard title="Asisten AI dan rekomendasi" description="Bertanya langsung di dalam ClickERP." href="../asisten-ai/" />
+<LinkCard title="Pengguna dan peran" description="Mengatur siapa boleh membuka apa." href="../../mulai/pengguna-dan-peran/" />

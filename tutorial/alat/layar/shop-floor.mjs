@@ -1,12 +1,10 @@
-// Bab aplikasi/shop-floor: Agus menyiapkan order, Ratna mengerjakannya di Shop Floor. Mulai dari "awal".
-// Akun Agus (Supervisor Produksi) macet setelah Mulai, jadi bagian itu dijalankan sebagai Ratna.
+// Bab aplikasi/shop-floor: Agus menyiapkan order lalu mengerjakannya di Shop Floor. Mulai dari "awal".
 import { alur, menuAtas, pastikan, potret } from './pustaka.mjs';
 import { orderProduksi, sebagai, tenang } from './bantu-app.mjs';
 
 await alur(async (hal) => {
   await sebagai(hal, 'agus', 'Manufaktur');
   await orderProduksi(hal, 2);
-  await sebagai(hal, 'ratna', 'Manufaktur');
   await menuAtas(hal, 'Operasi', 'Shop Floor');
   const layar = hal.locator('.sf_root');
   const jendela = layar.locator('.sf_dialog');
@@ -14,9 +12,9 @@ await alur(async (hal) => {
   await jendela.getByText('Konfirmasi').click();
   await tenang(hal);
   await layar.locator('.sf_ops_edit').click();
-  await jendela.locator('label', { hasText: 'Ratna Wijaya' }).click();
+  await jendela.locator('label', { hasText: 'Agus Setiawan' }).click();
   await jendela.getByText('Selesai').click();
-  await layar.locator('.sf_op', { hasText: 'Ratna' }).click();
+  await layar.locator('.sf_op', { hasText: 'Agus' }).click();
   await layar.locator('.sf_tab', { hasText: 'Meja Rakit' }).click();
   await tenang(hal);
   const kartu = layar.locator('.sf_wo');

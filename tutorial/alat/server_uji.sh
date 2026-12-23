@@ -50,9 +50,9 @@ case ${1:-} in
     shell "$AKAR/tutorial/alat/data/00_dasar.py"
     odoo --rm -i "$MODS,$(paste -sd, - < "$AKAR/tutorial/alat/aplikasi.txt")" --without-demo=all --stop-after-init --log-level=warn
     ;;
-  perbarui) # Setelah kode modul berubah: ./server_uji.sh perbarui modul_a,modul_b
+  perbarui) # Setelah kode modul berubah: ./server_uji.sh perbarui modul_a,modul_b [modul_baru]
           docker rm -f $NAMA >/dev/null 2>&1 || true
-          odoo --rm -u "$2" --stop-after-init --log-level=warn ;;
+          odoo --rm -u "$2" ${3:+-i "$3"} --stop-after-init --log-level=warn ;;
   jalan)  docker rm -f $NAMA >/dev/null 2>&1 || true
           odoo "-d --name $NAMA -p 127.0.0.1:$PORT:8069" --max-cron-threads=0 --limit-time-real=600 >/dev/null
           echo "http://localhost:$PORT" ;;

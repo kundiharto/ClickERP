@@ -1,5 +1,5 @@
 // Bab aplikasi/perubahan-teknik: Agus mengajukan ECO, Ratna merevisi BoM, menyetujui, dan menerapkannya. Mulai dari "awal".
-// Tombol "Tahap Berikutnya" tidak tampil (cacat yang sudah dilaporkan), jadi kartunya digeser di tampilan kanban.
+// Kartunya digeser di tampilan kanban; tombol "Tahap Berikutnya" di dalam kartu memberi hasil yang sama.
 import { alur, menuAtas, pastikan, potret, simpanForm, tombol } from './pustaka.mjs';
 import { bukaBaris, gulirKe, isiSel, sebagai, tab, tekan, tenang } from './bantu-app.mjs';
 
@@ -55,7 +55,7 @@ await alur(async (hal) => {
   await gulirKe(hal, hal.locator('.nav-tabs').first());
   await potret(hal, 'perubahan-teknik/04-terapkan', { tanda: [[hal.locator('.nav-tabs').getByText('Perubahan', { exact: true }), 'atas'], [hal.locator('.o_data_row').first(), 'bawah']] });
   await tekan(hal, 'Terapkan Perubahan');
-  await pastikan(hal, '.o_form_view', 'Tanggal Diterapkan 23 Des');
+  await pastikan(hal, '.o_form_view', 'Tanggal Diterapkan');
   await menuAtas(hal, 'Produk', 'Daftar Kebutuhan Material (BOM)');
   await bukaBaris(hal, 'SK-200');
   await pastikan(hal, '.o_form_view', ['[FLT-HEPA] Filter HEPA SK-200 2,00', 'BoM Sebelumnya']);

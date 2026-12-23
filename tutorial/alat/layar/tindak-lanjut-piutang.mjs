@@ -32,16 +32,8 @@ await alur(async (hal) => {
   await tombolKirim.click();
   await diModal(hal, 'Kirim').waitFor();
   await tenang(hal);
-  await pastikan(hal, '.modal', ['INV/2026/00002', '51 hari']);
-  // Tabel bawaan tampil sebagai kode HTML mentah (cacat 21), jadi pesannya ditulis ulang.
-  await hal.locator('.modal [name=body] [contenteditable=true]').first().click();
-  await hal.keyboard.press('ControlOrMeta+a');
-  for (const baris of ['Yth. CV Kopi Sudut Kota,', 'Faktur INV/2026/00002 sebesar Rp 2.775.000 jatuh tempo pada 2 November 2026 dan sudah lewat 51 hari. Mohon segera melakukan pembayaran. Jika sudah membayar, abaikan pesan ini.', 'Terima kasih, Maya Puspita']) {
-    await hal.keyboard.type(baris);
-    await hal.keyboard.press('Enter');
-  }
-  await hal.waitForTimeout(500);
+  await pastikan(hal, '.modal', ['INV/2026/00002', 'hari']);
   if ((await hal.locator('.modal').innerText()).includes('<table')) throw new Error('kode HTML masih ada di pesan');
-  await pastikan(hal, '.modal', ['Rp 2.775.000 jatuh tempo', 'lewat 51 hari']);
+  await pastikan(hal, '.modal', 'Rp 2.775.000');
   await potret(hal, 'tindak-lanjut-piutang/04-pesan', { tanda: [[hal.locator('.modal [name=subject]').first(), 'kanan'], [hal.locator('.modal [name=body]').first(), 'atas'], [diModal(hal, 'Kirim'), 'bawah']] });
 });

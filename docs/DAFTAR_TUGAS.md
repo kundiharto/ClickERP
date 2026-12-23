@@ -10,37 +10,16 @@ Keterangan bukti: **K** = masih terlihat di kode saat daftar ini disusun. **L** 
 - Kalender, Absensi, Cuti, Pengeluaran, dan formulir Karyawan bagi karyawan biasa.
 - Domain email lead tidak lagi dikirim ke layanan pengayaan luar tanpa persetujuan Administrator.
 - D1: pencocokan order, penerimaan, dan tagihan vendor (`clickerp_purchase_match`).
+- A1–A13 dan A15: penagihan, aset, mutu, PLM, jadwal produksi, Dokumen, Knowledge, Otomasi Pemasaran, dossier, kontak ganda, langganan, tempel alamat, Inquiry.
+- B1–B8: paket peran dan hak akses, termasuk modal dan margin yang tertutup bagi Staf Penjualan.
+- Sambungan aplikasi AI lewat MCP (`clickerp_mcp`); panduan di [mcp.md](mcp.md).
 
-## A. Fitur yang gagal dipakai (kerjakan dulu)
+## A. Sisa perbaikan
 | No | Modul | Masalah | Bukti | Ukuran |
 |---|---|---|---|---|
-| A1 | Tindak lanjut piutang | Pengingat ke pelanggan menampilkan kode HTML mentah, angka dan tanggal berformat asing | K | S |
-| A2 | Aset | Aset baru gagal dibuka bila Akuntansi Analitik menyala | K | S |
-| A3 | Mutu | Pemeriksaan wajib tidak menahan penyelesaian order produksi | K | M |
-| A4 | PLM | Tombol Tahap Berikutnya tidak pernah tampil | K | S |
-| A5 | PLM | Supervisor Produksi disuruh membuat revisi BoM, tetapi ditolak | L | S |
-| A6 | Jadwal Produksi | Kosong dengan galat bila hanya ada work order yang selesai atau berjalan | K | S |
-| A7 | Dokumen, Knowledge | Panel folder dan artikel induk selalu kosong | K | S |
-| A8 | Otomasi Pemasaran | Tombol Tes di layar Alur Kerja memunculkan galat | L | S |
-| A9 | Dossier | Tombol Verifikasi spesifikasi tidak bisa dijangkau dari layar | K | S |
-| A10 | Dossier | Isian Cepat spesifikasi tampil tetapi tidak bisa dipakai Pembelian dan Verifikator Teknis | L | S |
-| A11 | Kontak | "Pakai data yang ada" memunculkan jendela galat; peringatan duplikat tetap muncul untuk kontak yang sudah dipilih | L | S |
-| A12 | Langganan | Gangguan sesaat saat penagihan malam membuat kontrak dilewati seterusnya | K | S |
-| A13 | Alamat, Inquiry | Tempel alamat bisa salah provinsi; "2 unit … 20 liter" terbaca 20 liter | L | S |
-| A14 | Email Marketing | Dua gambar pola gagal dimuat | L | S |
-| A15 | Tes | `clickerp_roles` · `test_lead_to_order` gagal pada data harian: Penawaran Cepat memberi 1.000, tes mengharapkan 500. Dugaan: pembulatan harga ke 1.000 | K | S |
-
-## B. Hak akses dan paket peran
-| No | Masalah | Bukti | Ukuran |
-|---|---|---|---|
-| B1 | Staf Penjualan melihat modal dan margin, bertentangan dengan aturan harga | L | M |
-| B2 | Hak Langganan tidak ada di paket peran mana pun, jadi Tagih Sekarang dan Plan tidak terlihat | K | S |
-| B3 | Penyetuju harga dan penyetuju diskon tidak ada di paket peran | K | S |
-| B4 | Atasan tidak otomatis bisa menyetujui pengeluaran bawahan | K | S |
-| B5 | Manajer SDM tanpa hak Perekrutan dan Absensi; Staf SDM gagal memulai Pay Run | K / L | S |
-| B6 | Akuntan tidak bisa menarik order pembelian ke tagihan | L | S |
-| B7 | Administrator ClickERP tidak punya menu Pengaturan | L | S |
-| B8 | Nama kontak yang diketik dikirim ke layanan pencarian luar tanpa persetujuan | L | S |
+| A14 | Email Marketing | Sesaat setelah server dinyalakan, beberapa permintaan bersamaan bisa gagal, misalnya gambar pola. Memuat ulang halaman mengatasinya | L | S |
+| A16 | PLM | Supervisor Produksi ditolak saat membatalkan ECO yang sudah punya revisi | L | S |
+| A17 | Alamat | "Kota Bandung Jawa Barat" tanpa koma masih salah dibaca | L | S |
 
 ## C. Teks dan tampilan
 | No | Masalah | Bukti | Ukuran |

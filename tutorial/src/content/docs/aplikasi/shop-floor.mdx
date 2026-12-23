@@ -9,20 +9,16 @@ import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
 
 <InfoBab
   tujuan="Setelah bab ini Anda bisa mencatat pekerjaan rakit, waktu kerja, dan pemeriksaannya dari satu layar."
-  peran="Manajer Produksi atau administrator (baca catatan di bawah)"
+  peran="Supervisor Produksi atau Manajer Produksi"
   letak="Manufaktur ▸ Operasi ▸ Shop Floor"
   waktu="10 menit"
 >
 - Ada order produksi 2 unit Pembersih Udara SK-200 yang sudah dikonfirmasi. Agus membuatnya di awal latihan.
 - Data contoh gudang sudah dimuat, jadi komponennya tersedia.
-- Layar Shop Floor dibuka sebagai Ratna.
+- Anda masuk sebagai Agus.
 </InfoBab>
 
 Shop Floor dibuat untuk layar sentuh di meja rakit. Tulisannya besar, dan yang tampil hanya pekerjaan yang siap dikerjakan.
-
-<Aside type="danger" title="Layar ini belum bisa dipakai penuh oleh Supervisor Produksi">
-Di akun Agus, layar berhenti diperbarui setelah **Mulai** diklik. Muncul pesan tentang isian `next_appraisal_date` yang tidak tersedia. Waktu kerjanya tetap mulai dihitung di belakang layar. Ini cacat yang sudah dikenal. Sampai diperbaiki, Agus memakai formulir order produksi. Caranya ada di [bagian akhir bab ini](#jalan-lain-untuk-agus).
-</Aside>
 
 ## Menyiapkan layar
 
@@ -30,7 +26,7 @@ Cukup sekali di setiap perangkat.
 
 <Steps>
 1. Agus membuat order produksi 2 unit SK-200 lewat **Manufaktur ▸ Baru**, lalu mengklik **Konfirmasi**.
-2. Sebagai Ratna, klik **Manufaktur**, lalu **Operasi ▸ Shop Floor**.
+2. Klik **Manufaktur**, lalu **Operasi ▸ Shop Floor**.
 3. Pada pertanyaan **Aktifkan Work Center**, centang **Meja Rakit**, lalu klik **Konfirmasi**. Meja itu menjadi tab di bagian atas.
 4. Klik **Edit Operator** di kiri bawah, centang orang yang bekerja di sini, lalu klik **Selesai**.
 </Steps>
@@ -40,7 +36,7 @@ Cukup sekali di setiap perangkat.
 <Steps>
 1. Klik nama Anda di daftar **Operator**, lalu klik tab **Meja Rakit**.
 
-   <Layar nama="shop-floor/01-kartu" alt="Shop Floor dengan tab Meja Rakit, operator Ratna Wijaya, dan tombol Mulai di kartu Rakit SK-200 yang ditandai" ket="1: tempat kerja. 2: siapa yang bekerja. 3: mulai menghitung waktu." />
+   <Layar nama="shop-floor/01-kartu" alt="Shop Floor dengan tab Meja Rakit, operator Agus Setiawan, dan tombol Mulai di kartu Rakit SK-200 yang ditandai" ket="1: tempat kerja. 2: siapa yang bekerja. 3: mulai menghitung waktu." />
 
 2. Klik **Mulai**. Penghitung waktu berjalan. Klik **Jeda** saat istirahat.
 3. Klik langkah **Uji nyala dan suara kipas**. Kerjakan ujinya, tulis catatan bila perlu, lalu klik **Validasi**.
@@ -75,7 +71,7 @@ Tombol **Opsi** di setiap kartu dipakai bila ada kejadian di luar rencana.
 
 Di bab ini kami hanya membuka daftarnya, tidak menjalankan tiap pilihan.
 
-## Jalan lain untuk Agus
+## Tanpa layar sentuh
 
 Hasil akhirnya sama. Hanya layarnya yang berbeda.
 
@@ -92,7 +88,6 @@ Gambar tiap langkahnya ada di [Merakit dan memeriksa mutu](../../kasus/5-produks
 
 | Yang terjadi | Penyebab | Cara mengatasi |
 |---|---|---|
-| Muncul pesan tentang `next_appraisal_date` | Cacat untuk akun Supervisor Produksi | Pakai formulir order produksi, seperti di atas |
 | Order tidak ada di **Ringkasan** | Saringan **MO Siap** menyembunyikan yang belum siap | Hapus saringan **MO Siap** di kotak cari |
 | Tombol **Tandai Selesai** pucat | Pekerjaannya belum dimulai | Klik **Mulai** dulu |
 | Tab meja kerja tidak ada | Meja itu belum diaktifkan di perangkat ini | Klik tanda **+** di samping tab, lalu centang mejanya |

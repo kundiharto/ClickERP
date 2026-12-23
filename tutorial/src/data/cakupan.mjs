@@ -61,6 +61,7 @@ export const CLICKERP = {
   clickerp_ai: ['Asisten AI', 'aplikasi/asisten-ai'],
   clickerp_ai_native: ['AI-Native', 'aplikasi/asisten-ai'],
   clickerp_insights: ['Rekomendasi proaktif', 'aplikasi/asisten-ai'],
+  clickerp_mcp: ['Sambungan aplikasi AI', 'aplikasi/aplikasi-ai'],
   clickerp_studio: ['Studio', 'aplikasi/studio'],
 };
 
