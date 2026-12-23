@@ -7,7 +7,7 @@ from datetime import timedelta
 from odoo import api, fields, models
 
 from odoo.addons.clickerp_ai.models.ai_tools import (
-    ToolError, _clean_domain, _dump, _get_model, _visible_fields, register_tool)
+    ToolError, _clean_domain, _dump, _get_model, _guard_domain, _visible_fields, register_tool)
 
 from ..services import stats
 
@@ -36,7 +36,7 @@ class ClickerpForecast(models.AbstractModel):
         step = PERIOD_DAYS[granularity]
         today = fields.Date.context_today(self)
         start = today - timedelta(days=step * history)
-        dom = _clean_domain(domain) + [(date_field, '>=', start), (date_field, '<', self._period_start(today, granularity))]
+        dom = _clean_domain(domain, Model) + _guard_domain(self.env, Model._name) + [(date_field, '>=', start), (date_field, '<', self._period_start(today, granularity))]
         group = f'{date_field}:{granularity}'
         rows = Model._read_group(dom, [group], [f'{measure}:sum' if measure else '__count'])
         data = {fields.Date.to_date(k): v for k, v in rows if k}

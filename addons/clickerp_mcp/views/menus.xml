@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_connections" name="Aplikasi Tersambung" parent="clickerp_ai.menu_ai_root" action="action_connection" sequence="15" groups="group_mcp_user,base.group_system"/>
+    <menuitem id="menu_clients" name="Aplikasi Terdaftar" parent="clickerp_ai.menu_ai_root" action="action_client" sequence="85" groups="base.group_system"/>
+    <menuitem id="menu_settings" name="Pengaturan Sambungan" parent="clickerp_ai.menu_ai_root" action="action_mcp_settings" sequence="95" groups="base.group_system"/>
+</odoo>

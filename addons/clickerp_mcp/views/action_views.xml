@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ai_action_form" model="ir.ui.view">
+        <field name="name">clickerp.ai.action.form.mcp</field>
+        <field name="model">clickerp.ai.action</field>
+        <field name="inherit_id" ref="clickerp_ai.view_ai_action_form"/>
+        <field name="arch" type="xml">
+            <field name="conversation_id" position="after">
+                <field name="connection_id" invisible="not connection_id"/>
+            </field>
+        </field>
+    </record>
+    <record id="view_ai_action_list" model="ir.ui.view">
+        <field name="name">clickerp.ai.action.list.mcp</field>
+        <field name="model">clickerp.ai.action</field>
+        <field name="inherit_id" ref="clickerp_ai.view_ai_action_list"/>
+        <field name="arch" type="xml">
+            <field name="summary" position="after">
+                <field name="connection_id" optional="show"/>
+            </field>
+        </field>
+    </record>
+    <record id="view_ai_log_list" model="ir.ui.view">
+        <field name="name">clickerp.ai.log.list.mcp</field>
+        <field name="model">clickerp.ai.log</field>
+        <field name="inherit_id" ref="clickerp_ai.view_ai_log_list"/>
+        <field name="arch" type="xml">
+            <field name="tool" position="after">
+                <field name="connection_id" optional="show"/>
+                <field name="ip" optional="hide"/>
+                <field name="duration_ms" optional="hide"/>
+            </field>
+        </field>
+    </record>
+    <record id="view_ai_log_search" model="ir.ui.view">
+        <field name="name">clickerp.ai.log.search.mcp</field>
+        <field name="model">clickerp.ai.log</field>
+        <field name="inherit_id" ref="clickerp_ai.view_ai_log_search"/>
+        <field name="arch" type="xml">
+            <filter name="errors" position="after">
+                <filter name="external" string="Dari aplikasi luar" domain="[('connection_id', '!=', False)]"/>
+            </filter>
+        </field>
+    </record>
+</odoo>

@@ -33,7 +33,7 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 
 ## Aplikasi
 
-57 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
+58 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
 
 <details open>
 <summary><b>💰&nbsp; Keuangan dan akuntansi</b> · 12 modul</summary>
@@ -139,7 +139,7 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 </details>
 
 <details>
-<summary><b>✨&nbsp; AI, analitik, dan fondasi</b> · 11 modul</summary>
+<summary><b>✨&nbsp; AI, analitik, dan fondasi</b> · 12 modul</summary>
 <br>
 
 | Modul | Fungsi | Dokumen |
@@ -147,6 +147,7 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 | **Dashboard Utama**<br><sub><code>clickerp_dashboard</code></sub> | Ringkasan per peran dan sidebar aplikasi | [Baca](docs/dashboard.md) |
 | **Asisten AI**<br><sub><code>clickerp_ai</code></sub> | Tanya data dan usulkan tindakan, multi-penyedia | [Baca](docs/penyedia-ai.md) |
 | **AI-Native**<br><sub><code>clickerp_ai_native</code></sub> | Anomali, prakiraan, dan agen berbatas risiko | [Baca](docs/ai-native.md) |
+| **Sambungan Aplikasi AI**<br><sub><code>clickerp_mcp</code></sub> | Pakai aplikasi AI Anda dengan data ClickERP, aman dan bisa dicabut | [Baca](docs/mcp.md) |
 | **Rekomendasi Proaktif**<br><sub><code>clickerp_insights</code></sub> | Hal penting yang perlu ditindaklanjuti | [Baca](docs/modul/fondasi.md#rekomendasi-proaktif) |
 | **Studio**<br><sub><code>clickerp_studio</code></sub> | Laporan dan otomasi tanpa menulis kode | [Baca](docs/modul/fondasi.md#studio) |
 | **Panduan Pengguna**<br><sub><code>clickerp_guide</code></sub> | “Langkah Anda” di setiap formulir | [Baca](docs/modul/fondasi.md#panduan-pengguna) |

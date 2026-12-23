@@ -71,7 +71,7 @@ def clean_automation(env, d):
             clean_actions.append({'type': t, 'values': a['values']})
         else:
             raise ToolError(f"Tipe aksi '{t}' tidak dikenal. Pilihan: notify, create_activity, post_message, set_values.")
-    return {'name': name, 'model': Model._name, 'domain': [list(x) if isinstance(x, tuple) else x for x in _clean_domain(d.get('domain'))],
+    return {'name': name, 'model': Model._name, 'domain': [list(x) if isinstance(x, tuple) else x for x in _clean_domain(d.get('domain'), Model)],
             'schedule': schedule, 'mode': mode, 'actions': clean_actions}
 
 

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_mcp_settings" model="ir.ui.view">
+        <field name="name">clickerp.mcp.settings</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <form string="Pengaturan Sambungan" class="oe_form_configuration">
+                <header>
+                    <button name="execute" string="Simpan" type="object" class="btn-primary"/>
+                </header>
+                <div class="alert alert-info" role="status">
+                    Pengguna dengan grup <b>Pengguna Sambungan AI</b> dapat menyambungkan aplikasi AI miliknya. Aplikasi itu memakai hak akses penggunanya,
+                    hanya membaca, dan setiap perubahan menunggu persetujuan. Data yang dibaca terkirim ke penyedia aplikasi AI.
+                </div>
+                <group string="Sambungan">
+                    <field name="clickerp_mcp_enabled"/>
+                    <field name="clickerp_mcp_public_url" placeholder="https://erp.perusahaan.com"/>
+                    <field name="clickerp_mcp_endpoint" widget="CopyClipboardChar"/>
+                    <field name="clickerp_mcp_local" invisible="1"/>
+                </group>
+                <div class="alert alert-warning" role="status" invisible="not clickerp_mcp_local">
+                    Alamat ini hanya bisa dibuka dari komputer server. Aplikasi AI di web dan komputer lain baru bisa tersambung bila ClickERP punya alamat HTTPS publik.
+                </div>
+                <group string="Aplikasi AI di web">
+                    <field name="clickerp_mcp_oauth_enabled"/>
+                    <field name="clickerp_mcp_allow_documents" invisible="not clickerp_mcp_oauth_enabled"/>
+                    <field name="clickerp_mcp_allow_dynamic" invisible="not clickerp_mcp_oauth_enabled"/>
+                </group>
+                <group string="Batas pemakaian per koneksi">
+                    <field name="clickerp_mcp_per_minute"/>
+                    <field name="clickerp_mcp_per_day"/>
+                </group>
+                <group string="Tingkat lanjut">
+                    <field name="clickerp_mcp_allowed_origins"/>
+                </group>
+            </form>
+        </field>
+    </record>
+    <record id="action_mcp_settings" model="ir.actions.act_window">
+        <field name="name">Pengaturan Sambungan</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_mcp_settings"/>
+    </record>
+</odoo>

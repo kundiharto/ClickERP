@@ -1,0 +1,6 @@
+id,name,model_id,group_id/id,operation,domain
+access_connection_own,koneksi.milik.sendiri,clickerp.mcp.connection,base.group_user,r,"[('user_id', '=', user.id)]"
+access_connection_admin,koneksi.admin,clickerp.mcp.connection,base.group_system,r,
+access_client_admin,aplikasi.admin,clickerp.mcp.client,base.group_system,crud,
+access_client_user,aplikasi.pengguna,clickerp.mcp.client,group_mcp_user,r,
+access_wizard_user,sambungkan.pengguna,clickerp.mcp.connect.wizard,group_mcp_user,crud,"[('create_uid', '=', user.id)]"

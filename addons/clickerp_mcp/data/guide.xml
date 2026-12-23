@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Panduan pengguna (standar: docs/STANDAR_PANDUAN_PENGGUNA.md) -->
+    <record id="guide_mcp_connection_active" model="clickerp.guide.rule">
+        <field name="code">guide_mcp_connection_active</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.mcp.connection')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'active')]</field>
+        <field name="level">info</field>
+        <field name="title">Aplikasi ini boleh membaca data sesuai pilihan di bawah</field>
+        <field name="body">Aplikasi AI memakai hak akses pemiliknya dan tidak bisa mengubah data tanpa persetujuan.</field>
+        <field name="steps">Buka aplikasi AI Anda, lalu tanyakan “Apa yang harus saya kerjakan hari ini di ClickERP?”.
+Klik “Riwayat” untuk melihat apa saja yang sudah dibaca.
+Tidak dipakai lagi atau mencurigakan? Klik “Cabut Akses”.</field>
+    </record>
+    <record id="guide_mcp_connection_paused" model="clickerp.guide.rule">
+        <field name="code">guide_mcp_connection_paused</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.mcp.connection')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'paused')]</field>
+        <field name="level">warning</field>
+        <field name="title">Aplikasi ini sedang dijeda dan tidak bisa membaca data</field>
+        <field name="body">Alasannya ada di “Keterangan”.</field>
+        <field name="steps">Klik “Riwayat” dan periksa permintaan yang ditolak.
+Wajar? Klik “Lanjutkan”.
+Tidak Anda kenali? Klik “Cabut Akses”.</field>
+        <field name="highlight_buttons">action_resume,action_revoke</field>
+    </record>
+    <record id="guide_mcp_connection_revoked" model="clickerp.guide.rule">
+        <field name="code">guide_mcp_connection_revoked</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.mcp.connection')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'revoked')]</field>
+        <field name="level">success</field>
+        <field name="title">Akses sudah dicabut</field>
+        <field name="body">Kuncinya tidak berlaku lagi. Riwayatnya tetap tersimpan. Untuk memakai lagi, sambungkan ulang dari daftar Aplikasi Tersambung.</field>
+    </record>
+    <record id="guide_mcp_connection_screen" model="clickerp.guide.rule">
+        <field name="code">guide_mcp_connection_screen</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.mcp.connection')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada aplikasi AI yang tersambung</field>
+        <field name="body">Sambungkan aplikasi AI yang biasa Anda pakai agar bisa menjawab dari data ClickERP dengan hak akses Anda.</field>
+        <field name="steps">Klik “Sambungkan Aplikasi”, pilih jenis aplikasi dan data yang boleh dibaca.</field>
+    </record>
+    <record id="guide_mcp_client_screen" model="clickerp.guide.rule">
+        <field name="code">guide_mcp_client_screen</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.mcp.client')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada aplikasi terdaftar</field>
+        <field name="body">Kebanyakan aplikasi AI dikenali otomatis saat pengguna menyambungkannya. Daftarkan sendiri hanya bila aplikasinya meminta “Client ID”.</field>
+        <field name="steps">Klik “Baru”, isi nama dan alamat kembali dari petunjuk aplikasi AI, lalu salin ID Aplikasi ke sana.</field>
+    </record>
+</odoo>

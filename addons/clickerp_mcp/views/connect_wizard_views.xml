@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_connect_wizard" model="ir.ui.view">
+        <field name="name">clickerp.mcp.connect.wizard.form</field>
+        <field name="model">clickerp.mcp.connect.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="stage" invisible="1"/><field name="connection_id" invisible="1"/><field name="oauth_enabled" invisible="1"/><field name="can_cost" invisible="1"/>
+                <div invisible="stage != 'choose'">
+                    <div class="alert alert-info" role="status">
+                        Data yang dibaca aplikasi AI akan <b>terkirim ke penyedia aplikasi itu</b>. Buka hanya bidang yang Anda perlukan.
+                        AI tidak pernah bisa mengubah data tanpa persetujuan Anda di ClickERP.
+                    </div>
+                    <group>
+                        <field name="app" widget="radio"/>
+                        <field name="name" invisible="app == 'web'"/>
+                    </group>
+                    <group invisible="app == 'web'">
+                        <group string="Bidang yang boleh dibaca">
+                            <field name="area_sales"/>
+                            <field name="area_stock"/>
+                            <field name="area_finance"/>
+                            <field name="area_product"/>
+                            <field name="area_service"/>
+                        </group>
+                        <group string="Tambahan">
+                            <field name="allow_propose"/>
+                            <field name="show_cost" invisible="not can_cost"/>
+                            <field name="free_search"/>
+                            <field name="days"/>
+                        </group>
+                    </group>
+                    <div invisible="app != 'web' or not oauth_enabled">
+                        <p>Aplikasi AI di web tidak memakai kunci. Tambahkan konektor baru di aplikasi AI Anda, lalu tempel alamat ini:</p>
+                        <field name="endpoint" widget="CopyClipboardChar" readonly="1"/>
+                        <p class="mt-3">ClickERP akan terbuka dan menanyakan data mana yang boleh dibaca.</p>
+                    </div>
+                    <div class="alert alert-warning" role="status" invisible="app != 'web' or oauth_enabled">
+                        Masuk lewat peramban belum dinyalakan. Minta Administrator menyalakannya di AI ▸ Pengaturan Sambungan.
+                    </div>
+                </div>
+                <div invisible="stage != 'done'">
+                    <div class="alert alert-warning" role="status">
+                        <b>Salin sekarang.</b> Kunci ini hanya tampil sekali dan setara dengan izin membaca data Anda: jangan dikirim lewat chat atau email.
+                    </div>
+                    <group>
+                        <field name="endpoint" widget="CopyClipboardChar" readonly="1"/>
+                        <field name="secret" widget="CopyClipboardChar"/>
+                    </group>
+                    <div invisible="not snippet">
+                        <separator string="Pengaturan siap tempel"/>
+                        <p class="text-muted" invisible="app != 'command'">Tempel di terminal, lalu tekan Enter.</p>
+                        <p class="text-muted" invisible="app != 'desktop'">Tempel ke berkas pengaturan MCP di aplikasi AI Anda, lalu buka ulang aplikasinya.</p>
+                        <field name="snippet" nolabel="1" class="font-monospace small"/>
+                        <field name="snippet" widget="CopyClipboardButton" string="Salin Pengaturan"/>
+                    </div>
+                    <p class="mt-3">Setelah itu, coba tanyakan ke aplikasi AI Anda: <i>“Apa yang harus saya kerjakan hari ini di ClickERP?”</i></p>
+                </div>
+                <footer>
+                    <button name="action_connect" type="object" string="Buat Sambungan" class="btn-primary" invisible="stage != 'choose' or app == 'web'"/>
+                    <button string="Batal" special="cancel" invisible="stage != 'choose'"/>
+                    <button name="action_finish" type="object" string="Sudah Saya Salin" class="btn-primary" invisible="stage != 'done'"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_connect" model="ir.actions.act_window">
+        <field name="name">Sambungkan Aplikasi AI</field>
+        <field name="res_model">clickerp.mcp.connect.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>
