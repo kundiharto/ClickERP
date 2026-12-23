@@ -2,7 +2,7 @@ from datetime import datetime, timedelta
 
 from odoo import fields
 from odoo.exceptions import AccessError, UserError, ValidationError
-from odoo.tests import Form, HttpCase, tagged
+from odoo.tests import Form, HttpCase, new_test_user, tagged
 from odoo.tests.common import TransactionCase
 
 S = 'clickerp.planning.slot'
@@ -38,6 +38,15 @@ class TestPlanning(TransactionCase):
                 'start_datetime': start, 'end_datetime': start + timedelta(hours=hours)}
         vals.update(kw)
         return self.env[S].create(vals)
+
+    def test_00_hr_officer_without_planning_creates_employee(self):
+        hr = new_test_user(self.env, 'sdm_plan', groups='hr.group_hr_user')
+        with Form(self.env['hr.employee'].with_user(hr)) as form:
+            form.name = 'Karyawan Baru'
+            form.planning_role_ids.add(self.role)
+        self.assertEqual(form.record.planning_role_ids, self.role)
+        with self.assertRaises(AccessError):
+            self.role.with_user(hr).name = 'Ubah'
 
     def test_01_basic_and_hours(self):
         slot = self._slot(self.e1)

@@ -4,6 +4,7 @@ access_slot_manager,slot.manager,clickerp.planning.slot,group_planning_manager,c
 access_slot_company,slot.company,clickerp.planning.slot,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
 access_role_user,role.user,clickerp.planning.role,group_planning_user,r,
 access_role_manager,role.manager,clickerp.planning.role,group_planning_manager,crud,
+access_role_hr,role.hr,clickerp.planning.role,hr.group_hr_user,r,
 access_tpl_user,template.user,clickerp.planning.template,group_planning_user,r,
 access_tpl_manager,template.manager,clickerp.planning.template,group_planning_manager,crud,
 access_send_manager,send.manager,clickerp.planning.send.wizard,group_planning_manager,crud,

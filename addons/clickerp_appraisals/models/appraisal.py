@@ -37,7 +37,9 @@ class Appraisal(models.Model):
     manager_feedback_published = fields.Boolean('Dibagikan ke Karyawan', copy=False)
     note_id = fields.Many2one('hr.appraisal.note', 'Rating Akhir', copy=False, tracking=True)
     private_note = fields.Text('Catatan Pribadi', copy=False)
-    next_appraisal_date = fields.Date(related='employee_id.next_appraisal_date', string='Tanggal Appraisal Berikutnya')
+    # grup ditulis eksplisit agar tidak mewarisi batas SDM: karyawan dan penilai tetap melihatnya di appraisal mereka
+    next_appraisal_date = fields.Date(related='employee_id.next_appraisal_date', string='Tanggal Appraisal Berikutnya',
+                                      groups='base.group_user')
     skill_ids = fields.One2many('hr.appraisal.skill', 'appraisal_id', 'Keterampilan')
     feedback_ids = fields.One2many('survey.user_input', 'appraisal_id', 'Umpan Balik 360')
     feedback_total = fields.Integer(compute='_compute_feedback_counts')
@@ -217,14 +219,14 @@ class Appraisal(models.Model):
             a.with_context(appraisal_force=True).write({'state': 'done'})
             a.activity_ids.action_feedback()
             a.message_post(body=self.env._('Appraisal selesai.'))
-        self.employee_id._compute_next_appraisal_date()
+        self.employee_id.sudo()._compute_next_appraisal_date()   # penilai bukan petugas SDM
         return self._notify_skipped(skipped, self.env._('Sebagian appraisal sudah selesai dan dilewati.')) \
             if len(self) > 1 else True
 
     def action_reopen(self):
         for a in self.filtered(lambda a: a.state == 'done'):
             a.with_context(appraisal_force=True).state = 'pending'
-        self.employee_id._compute_next_appraisal_date()
+        self.employee_id.sudo()._compute_next_appraisal_date()   # penilai bukan petugas SDM
         return True
 
     def action_reset(self):

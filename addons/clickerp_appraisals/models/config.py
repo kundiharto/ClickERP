@@ -42,10 +42,12 @@ class HrEmployee(models.Model):
 
     appraisal_ids = fields.One2many('hr.appraisal', 'employee_id', 'Appraisal')
     appraisal_count = fields.Integer(compute='_compute_appraisal_count')
-    goal_ids = fields.One2many('hr.appraisal.goal', 'employee_id', 'Sasaran')
+    # bukan `goal_ids`: nama itu milik hr_gamification (gamification.goal)
+    appraisal_goal_ids = fields.One2many('hr.appraisal.goal', 'employee_id', 'Sasaran')
     goal_count = fields.Integer(compute='_compute_goal_count')
+    # tidak ada di hr.employee.public, jadi wajib dibatasi grup: tanpa itu ikut prefetch dan menolak karyawan biasa
     next_appraisal_date = fields.Date('Tanggal Appraisal Berikutnya', compute='_compute_next_appraisal_date',
-                                      store=True, readonly=False, copy=False)
+                                      store=True, readonly=False, copy=False, groups='hr.group_hr_user')
 
     @api.depends('appraisal_ids')
     def _compute_appraisal_count(self):
@@ -53,7 +55,7 @@ class HrEmployee(models.Model):
         for emp in self:
             emp.appraisal_count = data.get(emp, 0)
 
-    @api.depends('goal_ids')
+    @api.depends('appraisal_goal_ids')
     def _compute_goal_count(self):
         data = dict(self.env['hr.appraisal.goal']._read_group([('employee_id', 'in', self.ids)], ['employee_id'], ['__count']))
         for emp in self:
