@@ -7,7 +7,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const ALAMAT = process.env.ALAMAT ?? 'http://localhost:8075';
-const SANDI = readFileSync(new URL('../../.sandi-latihan', import.meta.url), 'utf8').trim(); // dibuat server_uji.sh
+export const SANDI = readFileSync(new URL('../../.sandi-latihan', import.meta.url), 'utf8').trim(); // dibuat server_uji.sh
 const GELAP = process.env.TEMA === 'gelap';
 const DUA = !process.env.TEMA; // bawaan: kedua tema dalam satu jalan
 export const KELUARAN = resolve(dirname(fileURLToPath(import.meta.url)), '../../src/assets/layar');
@@ -185,7 +185,7 @@ export async function alur(jalankan) {
     await jalankan(hal);
     console.log('galat peramban:', galat.length ? galat : 'tidak ada');
   } catch (e) {
-    await hal.screenshot({ path: `${process.env.KERJA ?? '/tmp'}/gagal.png` });
+    await hal.screenshot({ path: `${process.env.KERJA ?? '/tmp'}/gagal.png` }).catch(() => {}); // jangan menutupi galat aslinya
     throw e;
   } finally { await browser.close(); }
 }

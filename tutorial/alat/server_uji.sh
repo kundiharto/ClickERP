@@ -1,6 +1,6 @@
 #!/bin/sh
 # Server uji untuk Tutorial ClickERP: database, berkas, dan port terpisah dari server utama.
-# Pakai: ./server_uji.sh pasang | jalan | henti | shell <berkas.py> | perbarui <modul> | simpan | pulihkan | hapus
+# Pakai: ./server_uji.sh pasang | jalan | henti | shell <berkas.py> | shell-semua <daftar> | perbarui <modul> | simpan | pulihkan | hapus
 set -eu
 DB=${DB:-clickerp_tutorial}
 PORT=${PORT:-8075}
@@ -58,6 +58,7 @@ case ${1:-} in
           echo "http://localhost:$PORT" ;;
   henti)  docker rm -f $NAMA ;;
   shell)  shell "$2" ;;
+  shell-semua) grep '\.py$' "$2" | while read -r f; do echo "$f"; shell "$AKAR/tutorial/$f"; done ;;
   # Titik simpan bernama (bawaan: awal), misalnya "simpan pesanan": agar tangkapan layar selalu dimulai dari keadaan dan nomor dokumen yang sama.
   simpan)   salin "$DB" "${DB}_${2:-awal}" ;;
   pulihkan) salin "${DB}_${2:-awal}" "$DB" ;;

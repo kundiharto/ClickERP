@@ -20,7 +20,7 @@ npm ci && npm run periksa
 
 ## Server uji dan gambar
 
-Server uji memakai database sendiri di port 8075, tanpa kunci AI, tanpa WhatsApp, dan tanpa server email.
+Server uji memakai server database sendiri dan port 8075, tanpa kunci AI, tanpa WhatsApp, dan tanpa server email.
 
 ```bash
 alat/server_uji.sh pasang
@@ -28,8 +28,9 @@ alat/server_uji.sh shell alat/data/10_perusahaan.py
 alat/server_uji.sh shell alat/data/20_penjualan.py
 alat/server_uji.sh shell alat/data/30_produksi.py
 alat/server_uji.sh shell alat/data/50_tim_layanan.py
-alat/server_uji.sh simpan
 alat/server_uji.sh jalan
+alat/server_uji.sh simpan
+alat/layar/hangat.sh
 alat/layar/jepret.sh prospek awal prospek
 alat/layar/jepret.sh harga prospek harga
 alat/layar/jepret.sh penjualan awal pesanan
@@ -45,4 +46,23 @@ alat/layar/jepret.sh tim purnajual tim
 alat/layar/jepret.sh mulai tim
 ```
 
-`jepret.sh` menjalankan alurnya di peramban, mencocokkan angkanya, lalu mengambil gambar terang dan gelap. Akun latihannya ada di `alat/data/10_perusahaan.py`. Kata sandinya dibuat acak di `.sandi-latihan`, yang tidak masuk git.
+Bab per aplikasi dimulai dari keadaan setelah pajak selesai, ditambah datanya sendiri:
+
+```bash
+alat/server_uji.sh pulihkan dipajaki
+alat/server_uji.sh shell-semua alat/data/aplikasi.txt
+alat/server_uji.sh simpan aplikasi
+alat/layar/jepret.sh bank aplikasi
+alat/server_uji.sh pulihkan aplikasi
+alat/server_uji.sh shell alat/data/61_analitik.py
+alat/server_uji.sh simpan analitik
+alat/layar/jepret.sh anggaran-dan-pinjaman analitik
+```
+
+`jepret.sh` menjalankan alurnya di peramban, mencocokkan angkanya, lalu mengambil gambar terang dan gelap sekaligus. Bila muncul baris `PERIKSA`, layarnya memuat grafik: ulangi dengan `TEMA=gelap`.
+
+Setelah kode ClickERP berubah, jalankan `alat/server_uji.sh perbarui <modul>` lalu `alat/layar/hangat.sh <titik>`. Tanpa itu, server membangun ulang berkas gayanya setiap kali data dipulihkan dan pemotretan menjadi sangat lambat.
+
+Beberapa server bisa jalan bersamaan dengan `NAMA`, `PORT`, dan `DB` yang berbeda, misalnya `NAMA=uji-b PORT=8077 DB=clickerp_tutorial_b`. Isi juga `ALAMAT=http://localhost:8077` untuk pemotretan.
+
+Akun latihannya ada di `alat/data/10_perusahaan.py`. Kata sandinya dibuat acak di `.sandi-latihan`, yang tidak masuk git.

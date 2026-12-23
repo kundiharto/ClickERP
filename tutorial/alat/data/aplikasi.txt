@@ -1,0 +1,5 @@
+alat/data/40_gudang.py
+alat/data/50_penjualan_pemasaran.py
+alat/data/52_whatsapp_website.py
+alat/data/60_keuangan.py
+alat/data/70_sdm.py

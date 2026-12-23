@@ -1,0 +1,116 @@
+---
+title: Laporan keuangan dan tutup buku
+description: Menelusuri angka laporan sampai ke dokumennya, lalu memeriksa dan mengunci tahun buku di ClickERP.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa menelusuri angka laporan sampai ke dokumennya, dan menutup tahun buku dengan aman."
+  peran="Keuangan (laporan) dan administrator (tutup buku)"
+  letak="Keuangan & Akuntansi ▸ Laporan, dan Tinjauan ▸ Penutupan Tahunan"
+  waktu="12 menit"
+>
+- Transaksi Desember 2026 dari studi kasus sudah terekam.
+- Anda masuk sebagai Maya, lalu sebagai Ratna.
+</InfoBab>
+
+Akhir tahun tiba. Maya memeriksa angka-angkanya, lalu Ratna mengunci tahun buku supaya tidak ada yang mengubahnya diam-diam.
+
+## Memilih laporan
+
+| Pertanyaan Anda | Laporan |
+|---|---|
+| Untung atau rugi? | **Laba Rugi** |
+| Apa yang kita miliki dan kita hutang? | **Neraca** |
+| Berapa saldo setiap akun? | **Neraca Saldo** |
+| Dari mana angka satu akun berasal? | **Buku Besar** |
+| Ke mana uang tunai pergi? | **Laporan Arus Kas** |
+| Siapa yang belum membayar kita? | **Umur Piutang** |
+| Siapa yang belum kita bayar? | **Umur Hutang** |
+
+Cara membaca Laba Rugi dan Neraca ada di studi kasus. Di sini kita menelusuri sumber angkanya.
+
+## Menelusuri satu angka
+
+<Steps>
+1. Sebagai Maya, klik **Keuangan & Akuntansi**, lalu **Laporan ▸ Neraca Saldo**.
+2. Pilih masanya di **Periode cepat**, lalu klik **Terapkan**.
+
+   <Layar nama="laporan-app/01-neraca-saldo" alt="Neraca Saldo semua akun dengan pilihan Periode cepat dan tombol Ekspor XLSX yang ditandai" ket="1: memilih masa. 2: menyimpan sebagai berkas Excel." />
+
+3. Klik **Laporan ▸ Buku Besar**.
+4. Klik nama akun, misalnya **Penjualan**, untuk membuka isinya.
+
+   <Layar nama="laporan-app/02-buku-besar" alt="Buku Besar dengan akun Penjualan dibuka sehingga jurnalnya terlihat" />
+
+5. Klik angkanya untuk membuka jurnalnya.
+</Steps>
+
+<Aside title="Draf tidak ikut dihitung">
+Laporan hanya memuat dokumen berstatus **Terekam**. Centang **Sertakan draf** bila ingin melihat perkiraan sebelum semuanya diposting.
+</Aside>
+
+## Memeriksa sebelum tutup buku
+
+<Steps>
+1. Sebagai Ratna, klik **Tinjauan ▸ Penutupan Tahunan**, lalu **Baru**.
+2. ClickERP mengisi tahun lalu. Ganti **Awal Tahun Buku** menjadi `01/01/2026` dan **Akhir Tahun Buku** menjadi `31/12/2026`, lalu simpan.
+3. Klik **Tinjau**. ClickERP memeriksa sepuluh hal.
+</Steps>
+
+<Layar nama="laporan-app/03-pemeriksaan" alt="Daftar pemeriksaan penutupan tahun 2026 dengan kolom status dan tombol Validasi yang ditandai" />
+
+| Status | Artinya |
+|---|---|
+| **Baik** | Tidak ada masalah |
+| **Perlu Ditinjau** | Boleh lanjut, tetapi baca dulu |
+| **Galat** | Harus dibereskan sebelum **Validasi** |
+
+Yang bisa menjadi **Galat** antara lain mutasi bank yang belum direkonsiliasi, dokumen yang masih draf, serta penyusutan, penangguhan, dan angsuran yang belum diposting. Setelah dibereskan, klik **Periksa Ulang**.
+
+## Mengunci tahun buku
+
+<Steps>
+1. Klik **Validasi**.
+2. Klik **Tandai sebagai Diajukan**.
+</Steps>
+
+<Layar nama="laporan-app/04-diajukan" alt="Penutupan Tahunan 2026 berstatus Diajukan" />
+
+<Hasil>
+Tahun buku dikunci sampai 31 Desember 2026. Penutupan yang sudah diajukan tidak bisa dikembalikan ke draf dari layar ini.
+</Hasil>
+
+<Aside type="caution" title="Lakukan setelah benar-benar selesai">
+Di latihan ini kami menutup tahun pada 23 Desember hanya untuk memperlihatkan langkahnya. Di perusahaan Anda, tunggu sampai semua transaksi Desember masuk dan laporannya disetujui.
+</Aside>
+
+**Buat Entri Penutup** memindahkan laba tahun berjalan ke laba ditahan. Tanyakan kepada akuntan Anda sebelum memakainya. Kami tidak menjalankannya di latihan ini.
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| Angka laporan lebih kecil dari perkiraan | Dokumennya masih draf | Centang **Sertakan draf** untuk mencarinya, lalu posting |
+| **Penutupan Tahunan** tidak ada di menu | Anda bukan administrator | Minta administrator yang menutup |
+| "Masih ada pemeriksaan bertanda Galat" | Ada pekerjaan yang belum selesai | Klik **Lihat** di baris itu, bereskan, lalu **Periksa Ulang** |
+| Dokumen tahun lalu tidak bisa diposting | Tahun bukunya sudah dikunci | Catat di tahun berjalan, atau minta administrator mengubah tanggal kunci |
+
+## Latihan
+
+Pada pemeriksaan, **Entri Draf** berstatus **Galat** dengan jumlah 2. Apa yang Anda lakukan?
+
+<details>
+<summary>Cocokkan jawabannya</summary>
+
+Klik **Lihat** untuk membuka kedua dokumen. Posting yang benar, dan hapus yang tidak jadi. Setelah itu klik **Periksa Ulang**.
+
+</details>
+
+## Bab terkait
+
+<LinkCard title="Laporan di studi kasus" description="Membaca Laba Rugi dan Neraca Sejuk Karya." href="../../kasus/8-laporan/" />
+<LinkCard title="Mutasi dan rekonsiliasi bank" description="Membereskan bank sebelum tutup buku." href="../bank/" />
