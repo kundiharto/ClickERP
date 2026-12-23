@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_match" model="ir.ui.view">
+        <field name="name">res.config.settings.form.match</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="purchase.res_config_settings_view_form_purchase"/>
+        <field name="arch" type="xml">
+            <xpath expr="//setting[@id='three_way_matching']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//setting[@id='three_way_matching']" position="after">
+                <setting id="clickerp_purchase_match" string="Pencocokan Tagihan Vendor" company_dependent="1"
+                         help="Tagihan dibandingkan dengan order pembelian dan barang yang diterima, per baris.">
+                    <div class="content-group">
+                        <field name="match_policy" widget="radio" class="mt-2"/>
+                        <div class="d-flex align-items-baseline gap-2 mt-2">
+                            <label for="match_qty_tolerance" class="text-nowrap"/>
+                            <field name="match_qty_tolerance" class="oe_inline"/>
+                        </div>
+                        <div class="d-flex align-items-baseline gap-2">
+                            <label for="match_price_tolerance" class="text-nowrap"/>
+                            <field name="match_price_tolerance" class="oe_inline"/>
+                        </div>
+                        <div name="match_hold_options" class="mt-2" invisible="match_policy != 'hold'">
+                            <field name="match_hold_no_order"/><label for="match_hold_no_order"/>
+                        </div>
+                    </div>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

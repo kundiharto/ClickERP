@@ -122,11 +122,13 @@ Sumber: semua field `widget="upgrade_boolean"` di `./odoo/addons`, dicocokkan de
 | Pembayaran Batch, SEPA/ISO 20022 | `clickerp_payment_batch` (pain.001 dan CSV) |
 | Impor QIF | `clickerp_bank_import` |
 | Digitalisasi dokumen (tagihan vendor) | `clickerp_invoice_ai` |
+| Pencocokan 3 arah | `clickerp_purchase_match` |
 
 ### Belum ada: calon PR, urut prioritas
+P1 (pencocokan 3 arah) sudah dibangun, lihat [Pencocokan tagihan vendor](modul/keuangan.md#pencocokan-tagihan-vendor).
+
 | PR | Fitur | Isi | Ukuran | Prasyarat |
 |---|---|---|---|---|
-| P1 | Pencocokan 3 arah | Bandingkan PO, penerimaan, dan tagihan; tandai atau tahan pembayaran bila jumlah atau harga tidak cocok | S–M | — |
 | P2 | Kurs otomatis | Ambil kurs harian terjadwal, dengan riwayat dan peringatan bila gagal; dipakai juga oleh biaya impor dan harga | S | Pilih sumber kurs |
 | P3 | Komisi dan target sales | Target per sales/tim, skema komisi, perhitungan dari penjualan/faktur/pembayaran, persetujuan, masuk ke slip gaji | M–L | Aturan komisi perusahaan |
 | P4 | Digitalisasi struk pengeluaran | Foto struk menjadi draf pengeluaran, memakai mesin `clickerp_invoice_ai` | S | Penyedia AI |

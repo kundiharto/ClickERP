@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_move_form_match" model="ir.ui.view">
+        <field name="name">account.move.form.match</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="purchase.view_move_form_inherit_purchase"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <field name="match_hold" invisible="1"/>
+                <div name="match_alert" role="alert"
+                     class="alert alert-warning m-0"
+                     invisible="move_type not in ('in_invoice', 'in_receipt', 'in_refund') or state == 'cancel' or (match_state != 'mismatch' and not match_hold)">
+                    <div>
+                        <strong invisible="match_hold">Tagihan tidak cocok dengan order atau barang yang diterima.</strong>
+                        <strong invisible="not match_hold">Pembayaran ditahan. </strong>
+                        <span invisible="not match_hold or match_state != 'mismatch'">Tagihan tidak cocok dengan order atau barang yang diterima.</span>
+                        <span invisible="not match_hold or match_state != 'no_order'">Tagihan ini tidak punya order pembelian.</span>
+                    </div>
+                    <field name="match_issues" nolabel="1" readonly="1" invisible="not match_issues"/>
+                </div>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_match_open_orders" type="object" class="oe_stat_button" icon="edit_square"
+                        groups="!purchase.group_purchase_user"
+                        invisible="purchase_order_count == 0 or move_type not in ('in_invoice', 'in_receipt', 'in_refund')">
+                    <field name="purchase_order_count" widget="statinfo" string="Order"/>
+                </button>
+                <button name="action_match_open_receipts" type="object" class="oe_stat_button" icon="local_shipping"
+                        groups="stock.group_stock_user"
+                        invisible="match_receipt_count == 0 or move_type not in ('in_invoice', 'in_receipt', 'in_refund')">
+                    <field name="match_receipt_count" widget="statinfo" string="Penerimaan"/>
+                </button>
+            </xpath>
+            <xpath expr="//page[@id='invoice_tab']" position="after">
+                <page name="match_tab" string="Pencocokan"
+                      invisible="move_type not in ('in_invoice', 'in_receipt', 'in_refund') or not match_state">
+                    <group>
+                        <field name="match_state" widget="badge" decoration-success="match_state == 'matched'"
+                               decoration-danger="match_state == 'mismatch'" decoration-muted="match_state == 'no_order'"/>
+                    </group>
+                    <p class="text-muted" invisible="match_state != 'no_order'">Tagihan ini tidak tertaut ke order pembelian, jadi tidak ada yang bisa dibandingkan.</p>
+                    <field name="match_details" readonly="1" invisible="not match_details"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_in_invoice_tree_match" model="ir.ui.view">
+        <field name="name">account.move.list.match</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_in_invoice_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='status_in_payment']" position="before">
+                <field name="match_state" widget="badge" optional="show" decoration-success="match_state == 'matched'"
+                       decoration-danger="match_state == 'mismatch'" decoration-muted="match_state == 'no_order'"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_account_bill_filter_match" model="ir.ui.view">
+        <field name="name">account.move.search.match</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_account_bill_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='in_refund']" position="after">
+                <separator/>
+                <filter name="match_mismatch" string="Tidak Cocok" domain="[('match_state', '=', 'mismatch')]"/>
+                <filter name="match_matched" string="Cocok" domain="[('match_state', '=', 'matched')]"/>
+                <filter name="match_no_order" string="Tanpa Order" domain="[('match_state', '=', 'no_order')]"/>
+            </xpath>
+            <xpath expr="//group" position="inside">
+                <filter name="group_match" string="Pencocokan" context="{'group_by': 'match_state'}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

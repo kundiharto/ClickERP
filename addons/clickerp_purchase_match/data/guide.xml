@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Panduan pengguna (standar: docs/STANDAR_PANDUAN_PENGGUNA.md) -->
+    <record id="guide_match_hold" model="clickerp.guide.rule">
+        <field name="code">guide_match_hold</field>
+        <field name="model_id" search="[('model', '=', 'account.move')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('match_hold', '=', True)]</field>
+        <field name="level">warning</field>
+        <field name="sequence">5</field>
+        <field name="title">Pembayaran tagihan ini ditahan</field>
+        <field name="body">Tagihan ini belum boleh dibayar. Alasannya ada di kotak kuning di bawah dan di tab “Pencocokan”.</field>
+        <field name="steps">Buka tab “Pencocokan” dan lihat baris yang berwarna merah.
+Barang belum lengkap? Tunggu penerimaannya dicatat; tahanan lepas sendiri.
+Tagihannya keliru? Koreksi tagihan atau minta nota kredit dari vendor.
+Tetap harus dibayar? Klik “Minta Pengecualian”.</field>
+    </record>
+    <record id="guide_match_mismatch" model="clickerp.guide.rule">
+        <field name="code">guide_match_mismatch</field>
+        <field name="model_id" search="[('model', '=', 'account.move')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('match_state', '=', 'mismatch'), ('match_hold', '=', False), ('move_type', 'in', ('in_invoice', 'in_receipt')), ('state', '!=', 'cancel'), ('payment_state', 'in', ('not_paid', 'partial'))]</field>
+        <field name="level">warning</field>
+        <field name="sequence">6</field>
+        <field name="title">Periksa dulu sebelum membayar: tagihan tidak cocok</field>
+        <field name="body">Jumlah atau harganya berbeda dari order atau barang yang diterima.</field>
+        <field name="steps">Buka tab “Pencocokan” dan lihat baris yang berwarna merah.
+Koreksi tagihan, atau tanyakan ke bagian pembelian atau vendor.</field>
+    </record>
+</odoo>

@@ -7,3 +7,4 @@ from . import expense_supervisor
 from . import partner_lookup
 from . import account_move
 from . import lead_enrichment
+from . import purchase_match

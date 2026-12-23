@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_move_form_match_exception" model="ir.ui.view">
+        <field name="name">account.move.form.match.exception</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="clickerp_purchase_match.view_move_form_match"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='match_alert']" position="inside">
+                <field name="approval_status" invisible="1"/>
+                <span invisible="not match_hold or approval_status != 'pending'">Pengecualian sudah diajukan dan menunggu keputusan penyetuju.</span>
+                <span invisible="not match_hold or approval_status != 'refused'">Pengecualian terakhir ditolak.</span>
+                <strong class="d-block" invisible="match_hold or approval_status != 'approved'">Pengecualian pembayarannya sudah disetujui.</strong>
+                <button name="action_request_approval" type="object" string="Minta Pengecualian" class="btn-secondary mt-2 d-block"
+                        invisible="not match_hold or approval_status == 'pending'"
+                        confirm="Ajukan agar tagihan ini tetap boleh dibayar walau tidak cocok? Penyetuju akan melihat alasan ketidakcocokannya."/>
+            </xpath>
+            <!-- Akuntan sudah mendapat tombol order bawaan (account_move_views.xml); jangan tampilkan dua. -->
+            <xpath expr="//button[@name='action_match_open_orders']" position="attributes">
+                <attribute name="groups">!purchase.group_purchase_user,!account.group_account_invoice</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="res_config_settings_view_form_match_approval" model="ir.ui.view">
+        <field name="name">res.config.settings.form.match.approval</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="clickerp_purchase_match.res_config_settings_view_form_match"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='match_hold_options']" position="inside">
+                <div class="text-muted mt-2">Tagihan yang tertahan bisa dibayar bila pengecualiannya disetujui orang lain. Isi penyetujunya di kategori “Pengecualian Pencocokan Tagihan”.</div>
+                <button name="%(clickerp_approvals.action_category)d" type="action" string="Atur Penyetuju" class="btn-link ps-0" icon="east"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
