@@ -43,3 +43,9 @@ class TestTheme(HttpCase):
         css = self.env['ir.qweb']._get_asset_bundle('web.assets_frontend', css=True, js=False).css().raw.decode()
         self.assertNotIn('css_error_message', css)
         self.assertRegex(css, r'\.ck-login-dark[^{]*\{[^}]*--ck-bg:\s*#13151f')
+
+    def test_05_client_actions_can_always_scroll(self):
+        """Tanpa aturan ini isi layar khusus yang lebih panjang dari jendela terpotong dan tidak bisa dibaca (mis. Neraca)."""
+        for bundle in ('web.assets_web', 'web.assets_web_dark'):
+            css = self.env['ir.qweb']._get_asset_bundle(bundle, css=True, js=False).css().raw.decode()
+            self.assertRegex(css, r'\.o_action_manager\s*>\s*\.o_action:not\(\.o_view_controller\)\s*\{[^}]*overflow:\s*auto', bundle)
