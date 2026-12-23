@@ -33,7 +33,7 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 
 ## Aplikasi
 
-55 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
+56 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
 
 <details open>
 <summary><b>💰&nbsp; Keuangan dan akuntansi</b> · 12 modul</summary>
@@ -138,7 +138,7 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 </details>
 
 <details>
-<summary><b>✨&nbsp; AI, analitik, dan fondasi</b> · 10 modul</summary>
+<summary><b>✨&nbsp; AI, analitik, dan fondasi</b> · 11 modul</summary>
 <br>
 
 | Modul | Fungsi | Dokumen |
@@ -153,6 +153,7 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 | **Peran & Integrasi**<br><sub><code>clickerp_roles</code></sub> | Satu peran untuk seluruh hak yang dibutuhkan | [Baca](docs/modul/fondasi.md#peran-dan-integrasi) |
 | **Merek**<br><sub><code>clickerp_brand</code></sub> | Identitas ClickERP di seluruh layar | [Baca](docs/modul/fondasi.md#merek-dan-tema) |
 | **Tema**<br><sub><code>clickerp_theme</code></sub> | Design system, tema terang dan gelap | [Baca](docs/dashboard.md) |
+| **Situs Web**<br><sub><code>clickerp_website</code></sub> | Tampilan ClickERP di halaman masuk saat situs web aktif | [Baca](docs/modul/fondasi.md#merek-dan-tema) |
 
 [Panduan lengkap AI, analitik, dan fondasi →](docs/modul/fondasi.md)
 
