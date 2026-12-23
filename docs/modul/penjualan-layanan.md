@@ -6,6 +6,7 @@ Mengelola hubungan pelanggan setelah kontak pertama: langganan, kampanye, tiket,
 
 | Modul | Kegunaan |
 |---|---|
+| [Penawaran](#penawaran) | Surat penawaran bermerek perusahaan dengan identitas salesperson. |
 | [Langganan](#langganan) | Penjualan berulang dengan penagihan otomatis. |
 | [Otomasi pemasaran](#otomasi-pemasaran) | Kampanye bercabang yang berjalan sendiri menurut perilaku pelanggan. |
 | [WhatsApp](#whatsapp) | Kirim penawaran dan faktur dari dokumennya, dengan status kembali ke sana. |
@@ -13,6 +14,35 @@ Mengelola hubungan pelanggan setelah kontak pertama: langganan, kampanye, tiket,
 | [Helpdesk](#helpdesk) | Tiket dukungan dengan target layanan (SLA). |
 | [Layanan lapangan](#layanan-lapangan) | Pekerjaan di lokasi pelanggan, dari jadwal sampai tagihan. |
 | [Janji temu](#janji-temu) | Halaman publik untuk memesan waktu bertemu. |
+
+## Penawaran
+
+`clickerp_quotation` — Surat penawaran bermerek perusahaan dengan identitas salesperson.
+
+**Letak:** Penjualan ▸ Konfigurasi ▸ Format Penawaran · Penjualan ▸ Konfigurasi ▸ Profil Sales · Penjualan ▸ Pesanan ▸ Profil Sales Saya
+
+**Cara memakai**
+
+1. Manajer Penjualan membuka **Format Penawaran**: unggah logo atas dan bawah, lalu isi slogan, Remarks, rekening, dan General Conditions. Isi ini sama untuk semua orang.
+2. Setiap sales mengisi **Profil Sales Saya**: nama, email, telepon, dan website yang tercetak di penawarannya.
+3. Buat penawaran seperti biasa. **Stock Status** dan **WTY** terisi sendiri dan dapat diubah per baris.
+
+**Siapa salesperson-nya**
+
+| Pengguna | Yang terjadi |
+|---|---|
+| Sales biasa | Selalu dirinya sendiri dan tidak dapat diganti. |
+| Punya hak **Pilih Salesperson** | Boleh memilih sales lain; identitas di surat ikut berganti. Pembuat aslinya tetap tercatat. |
+
+Manajer Penjualan otomatis punya hak itu. Untuk pengguna lain, aktifkan di **Pengaturan ▸ ClickERP ▸ Pengguna & Peran**.
+
+**Nomor penawaran:** isi **Format Nomor**, misalnya `Q.{nomor}/QUO/{bulan}/{tahun}`. Kosong berarti nomor tetap seperti sebelumnya.
+
+**Batasan saat ini**
+
+- Judul dan label surat berbahasa Inggris.
+- Kolom Disc.% hanya muncul bila ada baris yang berdiskon.
+- Penawaran lama tidak mendapat Format Nomor baru.
 
 ## Langganan
 

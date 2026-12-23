@@ -85,7 +85,7 @@ class TestOwnership(TransactionCase):
         partner = self.env['res.partner'].with_user(self.maya).create({'name': 'Toko', 'user_id': self.rina.id, 'lead_source_id': self.expo.id})
         self.assertEqual(self._history(partner, 'owner').new_owner_id, self.rina)
         order = self.env['sale.order'].with_user(self.rina).create({'partner_id': partner.id, 'user_id': self.rina.id})
-        order.user_id = self.budi
+        order.with_user(self.maya).user_id = self.budi  # sales biasa tidak boleh mengganti salesperson (clickerp_quotation)
         self.assertEqual(self._history(order, 'owner')[0].new_owner_id, self.budi)
         with self.assertRaises(UserError):
             self._correct(self.maya, order, target='lead_source', new_source_id=self.web.id).action_confirm()

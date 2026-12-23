@@ -11,4 +11,5 @@
     <menuitem id="menu_clickerp_settings_smartfill" name="Isian Cepat" parent="menu_clickerp_settings" action="clickerp_smartfill.action_smartfill_settings" sequence="70"/>
     <menuitem id="menu_clickerp_settings_presets" name="Preset Isian" parent="menu_clickerp_settings" action="clickerp_smartfill.action_smartfill_preset" sequence="75" groups="clickerp_smartfill.group_smartfill_manager,base.group_system"/>
     <menuitem id="menu_clickerp_settings_whatsapp" name="WhatsApp" parent="menu_clickerp_settings" action="clickerp_wa_hub.action_wa_inbox" sequence="80" groups="clickerp_wa_hub.group_wa_manager"/>
+    <menuitem id="menu_clickerp_settings_quotation" name="Format Penawaran" parent="menu_clickerp_settings" action="clickerp_quotation.action_layout_current" sequence="85" groups="sales_team.group_sale_manager"/>
 </odoo>

@@ -1,0 +1,9 @@
+id,name,model_id,group_id/id,operation,domain
+access_quotation_layout_sales,quotation.layout.sales,clickerp.quotation.layout,sales_team.group_sale_salesman,r,
+access_quotation_layout_manager,quotation.layout.manager,clickerp.quotation.layout,sales_team.group_sale_manager,crud,
+access_quotation_layout_company,quotation.layout.company,clickerp.quotation.layout,,crud,"[('company_id', 'in', company_ids)]"
+access_quotation_remark_sales,quotation.remark.sales,clickerp.quotation.remark,sales_team.group_sale_salesman,r,
+access_quotation_remark_manager,quotation.remark.manager,clickerp.quotation.remark,sales_team.group_sale_manager,crud,
+access_quotation_remark_company,quotation.remark.company,clickerp.quotation.remark,,crud,"[('company_id', 'in', company_ids)]"
+access_sales_profile_own,sales.profile.own,clickerp.sales.profile,sales_team.group_sale_salesman,cru,"[('user_id', '=', user.id)]"
+access_sales_profile_manager,sales.profile.manager,clickerp.sales.profile,sales_team.group_sale_manager,crud,

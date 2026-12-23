@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_layout" name="Format Penawaran" parent="sale.menu_sale_config" action="action_layout_current" sequence="12" groups="sales_team.group_sale_manager"/>
+    <menuitem id="menu_profile" name="Profil Sales" parent="sale.menu_sale_config" action="action_profile" sequence="14" groups="sales_team.group_sale_manager"/>
+    <menuitem id="menu_profile_mine" name="Profil Sales Saya" parent="sale.sale_order_menu" action="action_profile_mine" sequence="90" groups="sales_team.group_sale_salesman"/>
+</odoo>
