@@ -48,6 +48,7 @@ export const GROUPS = [
     } },
     { id: "office", label: "Komunikasi & Dokumen", items: {
         "mail.menu_root_discuss": ["message-circle"],
+        "clickerp_wa_hub.menu_wa_root": ["message-square"],
         "calendar.mail_menu_calendar": ["calendar-days"],
         "clickerp_approvals.menu_approval_root": ["stamp"],
         "clickerp_documents.menu_documents_root": ["folder-open"],

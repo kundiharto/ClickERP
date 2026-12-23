@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="clickerp_wa_hub.WaBodyField">
+        <div class="o_wa_body row g-3">
+            <div class="col-md-6">
+                <textarea class="o_input" rows="10" aria-label="Isi pesan" t-att-id="this.props.id" t-att-readonly="this.props.readonly"
+                          t-ref="this.textareaRef" t-on-blur="this.onBlur" t-on-input="this.onInput"/>
+            </div>
+            <div class="col-md-6">
+                <div class="o_wa_screen" aria-label="Pratinjau pesan">
+                    <div t-if="this.live.text" class="o_wa_bubble"><t t-foreach="this.parts" t-as="part" t-key="part.id"><strong t-if="part.kind === 'bold'" t-out="part.value"/><span t-elif="part.kind === 'link'" class="o_wa_link" t-out="part.value"/><t t-else="" t-out="part.value"/></t></div>
+                    <div t-else="" class="text-muted text-center py-4">Pratinjau pesan tampil di sini</div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

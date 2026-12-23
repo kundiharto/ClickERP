@@ -14,6 +14,16 @@ services:
       - "127.0.0.1:8069:8069"
     environment:
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      # WhatsApp lewat OmniCRM (docs/smart-whatsapp/11-KONTRAK-OMNICRM.md). Kosong = fitur kirim belum aktif.
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-}
+      CLICKERP_PUBLIC_URL: ${CLICKERP_PUBLIC_URL:-}
+      OMNICRM_BASE_URL: ${OMNICRM_BASE_URL:-}
+      OMNICRM_APP_URL: ${OMNICRM_APP_URL:-}
+      OMNICRM_API_KEY: ${OMNICRM_API_KEY:-}
+      OMNICRM_CLIENT_ID: ${OMNICRM_CLIENT_ID:-}
+      OMNICRM_ASSERTION_SECRET: ${OMNICRM_ASSERTION_SECRET:-}
+      OMNICRM_WEBHOOK_SECRET: ${OMNICRM_WEBHOOK_SECRET:-}
+      OMNICRM_ALLOW_PRIVATE_HOSTS: ${OMNICRM_ALLOW_PRIVATE_HOSTS:-}
     command: >
       --db_host=db --db_user=odoo --db_password=${POSTGRES_PASSWORD}
       -d clickerp --dev=xml,reload

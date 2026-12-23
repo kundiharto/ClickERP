@@ -1,0 +1,31 @@
+id,name,model_id,group_id/id,operation,domain
+access_wa_mapping_manager,wa.mapping.manager,clickerp.wa.user.mapping,group_wa_manager,crud,
+access_wa_mapping_self,wa.mapping.self,clickerp.wa.user.mapping,base.group_user,r,"[('user_id', '=', user.id)]"
+access_wa_inbox_manager,wa.inbox.manager,clickerp.wa.inbox,group_wa_manager,crud,
+access_wa_inbox_user,wa.inbox.user,clickerp.wa.inbox,base.group_user,r,
+access_wa_inbox_company,wa.inbox.company,clickerp.wa.inbox,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_wa_permission_manager,wa.permission.manager,clickerp.wa.inbox.permission,group_wa_manager,crud,
+access_wa_permission_self,wa.permission.self,clickerp.wa.inbox.permission,base.group_user,r,"[('user_id', '=', user.id)]"
+access_wa_permission_sales_manager,wa.permission.sales.manager,clickerp.wa.inbox.permission,sales_team.group_sale_manager,cru,"[('inbox_id.inbox_type', '=', 'sales_user')]"
+access_wa_permission_company,wa.permission.company,clickerp.wa.inbox.permission,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_wa_binding_user,wa.binding.user,clickerp.wa.model.binding,base.group_user,r,
+access_wa_binding_manager,wa.binding.manager,clickerp.wa.model.binding,group_wa_manager,cru,
+access_wa_template_user,wa.template.user,clickerp.wa.template,base.group_user,r,
+access_wa_template_manager,wa.template.manager,clickerp.wa.template,group_wa_manager,crud,
+access_wa_log_own,wa.log.own,clickerp.wa.dispatch.log,base.group_user,r,"['|', ('sent_by_user_id', '=', user.id), ('on_behalf_of_user_id', '=', user.id)]"
+access_wa_log_manager,wa.log.manager,clickerp.wa.dispatch.log,group_wa_manager,r,
+access_wa_log_company,wa.log.company,clickerp.wa.dispatch.log,,crud,"[('company_id', 'in', company_ids)]"
+access_wa_outbox_manager,wa.outbox.manager,clickerp.wa.outbox.event,group_wa_manager,ru,
+access_wa_outbox_company,wa.outbox.company,clickerp.wa.outbox.event,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_wa_webhook_manager,wa.webhook.manager,clickerp.wa.webhook.event,group_wa_manager,ru,
+access_wa_preference_user,wa.preference.user,clickerp.wa.contact.preference,base.group_user,r,
+access_wa_preference_manager,wa.preference.manager,clickerp.wa.contact.preference,group_wa_manager,cru,
+access_wa_link_manager,wa.link.manager,clickerp.wa.trackable.link,group_wa_manager,r,
+access_wa_link_event_manager,wa.link.event.manager,clickerp.wa.link.event,group_wa_manager,r,
+access_document_summary_cs,document.summary.cs,clickerp.document.summary,group_cs_summary,r,
+access_document_summary_company,document.summary.company,clickerp.document.summary,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_wa_composer_user,wa.composer.user,clickerp.wa.composer,base.group_user,cru,"[('create_uid', '=', user.id)]"
+access_wa_history_user,wa.history.user,clickerp.wa.history,base.group_user,cr,"[('create_uid', '=', user.id)]"
+access_wa_history_line_user,wa.history.line.user,clickerp.wa.history.line,base.group_user,cr,"[('create_uid', '=', user.id)]"
+access_wa_history_candidate_user,wa.history.candidate.user,clickerp.wa.history.candidate,base.group_user,cr,"[('create_uid', '=', user.id)]"
+access_wa_forget_log_user,wa.forget.log.user,clickerp.wa.forget.log,group_wa_delete_dispatch_log,cru,"[('create_uid', '=', user.id)]"

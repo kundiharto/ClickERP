@@ -210,13 +210,28 @@ class TestHelpdeskHttp(Common, HttpCase):
         self.assertFalse(self.env[T].search([('partner_email', '=', 'spam@example.com')]))
         # rating
         ticket.stage_id = self.env.ref('clickerp_helpdesk.stage_solved')
-        res = self.url_open('/helpdesk/rate/%s/5' % ticket.rating_token)
-        self.assertEqual(res.status_code, 200)
+        # GET (orang, robot pratinjau, HEAD) hanya menampilkan formulir; nilai tidak berubah
+        link = '/helpdesk/rate/%s/5' % ticket.rating_token
+        for agent in ('Mozilla/5.0', 'WhatsApp/2.23', 'facebookexternalhit/1.1'):
+            res = self.url_open(link, headers={'User-Agent': agent})
+            self.assertEqual(res.status_code, 200)
+            self.assertIn('Kirim Penilaian', res.text)
+            self.assertNotIn('<script', res.text, 'formulir tidak boleh terkirim sendiri')
+        self.url_open(link, method='HEAD')
         ticket.invalidate_recordset()
-        self.assertEqual(ticket.rating_score, '5')
-        self.url_open('/helpdesk/rate/%s/comment' % ticket.rating_token, data={'csrf_token': self._csrf(), 'comment': 'Cepat'})
+        self.assertFalse(ticket.rating_score)
+        self.assertFalse(ticket.rating_date)
+        save = '/helpdesk/rate/%s' % ticket.rating_token
+        self.opener.headers['User-Agent'] = 'Mozilla/5.0'
+        # POST tanpa csrf, dari robot, atau dengan nilai asal ditolak
+        self.assertEqual(self.url_open(save, data={'score': '5'}).status_code, 400)
+        self.assertEqual(self.url_open(save, data={'csrf_token': self._csrf(), 'score': '5'}, headers={'User-Agent': 'WhatsApp/2.23'}).status_code, 404)
+        self.assertEqual(self.url_open(save, data={'csrf_token': self._csrf(), 'score': '4'}).status_code, 404)
         ticket.invalidate_recordset()
-        self.assertEqual(ticket.rating_comment, 'Cepat')
+        self.assertFalse(ticket.rating_score)
+        self.assertEqual(self.url_open(save, data={'csrf_token': self._csrf(), 'score': '5', 'comment': 'Cepat'}).status_code, 200)
+        ticket.invalidate_recordset()
+        self.assertEqual((ticket.rating_score, ticket.rating_comment), ('5', 'Cepat'))
         self.assertEqual(self.url_open('/helpdesk/rate/tokensalah/5').status_code, 404)
 
     def test_portal(self):

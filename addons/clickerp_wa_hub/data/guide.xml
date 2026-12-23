@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Panduan pengguna (standar: docs/STANDAR_PANDUAN_PENGGUNA.md) -->
+    <record id="guide_wa_inbox_empty" model="clickerp.guide.rule">
+        <field name="code">guide_wa_inbox_empty</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.wa.inbox')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="sequence">10</field>
+        <field name="title">Belum ada nomor WhatsApp</field>
+        <field name="body">Nomor diambil dari OmniCRM, lalu Anda tentukan pemegang dan dokumen yang boleh dikirim.</field>
+        <field name="steps">Klik “Sinkronkan dari OmniCRM”
+Buka nomor yang muncul, pilih “Jenis Nomor”, lalu nyalakan “Aktif”</field>
+    </record>
+    <record id="guide_wa_inbox_inactive" model="clickerp.guide.rule">
+        <field name="code">guide_wa_inbox_inactive</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.wa.inbox')]"/>
+        <field name="scope">record</field>
+        <field name="level">action</field>
+        <field name="sequence">10</field>
+        <field name="domain">[('is_active', '=', False)]</field>
+        <field name="title">Nomor ini belum aktif</field>
+        <field name="body">Belum ada yang bisa mengirim dari nomor ini.</field>
+        <field name="steps">Pilih “Jenis Nomor” dan isi “Pemegang Nomor” bila milik Sales
+Periksa “Boleh Mengirim”
+Nyalakan “Aktif”
+Tambahkan pengguna di tab “Izin Pengguna”</field>
+        <field name="highlight_fields">inbox_type,is_active</field>
+    </record>
+    <record id="guide_wa_inbox_personal" model="clickerp.guide.rule">
+        <field name="code">guide_wa_inbox_personal</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.wa.inbox')]"/>
+        <field name="scope">record</field>
+        <field name="level">warning</field>
+        <field name="sequence">5</field>
+        <field name="domain">[('ownership_type', '=', 'personal_temp'), ('is_active', '=', True)]</field>
+        <field name="title">Nomor pribadi: hanya sementara</field>
+        <field name="body">Riwayat pelanggan ikut pergi bila pemegang nomor keluar.</field>
+        <field name="steps">Siapkan nomor kantor
+Perbarui “Rencana Migrasi”</field>
+        <field name="highlight_fields">migration_plan</field>
+    </record>
+    <record id="guide_wa_mapping_empty" model="clickerp.guide.rule">
+        <field name="code">guide_wa_mapping_empty</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.wa.user.mapping')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="sequence">10</field>
+        <field name="title">Belum ada pasangan pengguna</field>
+        <field name="body">Setiap pesan dikirim atas nama akun OmniCRM milik pengirimnya.</field>
+        <field name="steps">Klik “Sinkronkan dari OmniCRM”
+Periksa usulan, lalu klik “Verifikasi &amp; Aktifkan”</field>
+    </record>
+    <record id="guide_wa_permission_new" model="clickerp.guide.rule">
+        <field name="code">guide_wa_permission_new</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.wa.inbox.permission')]"/>
+        <field name="scope">new</field>
+        <field name="level">action</field>
+        <field name="sequence">10</field>
+        <field name="title">Memberi izin atau delegasi</field>
+        <field name="body">Delegasi cuti mengizinkan pengganti mengirim dokumen milik pemegang nomor sampai tanggal berakhir.</field>
+        <field name="steps">Pilih “Pengguna” dan “Nomor”
+Untuk cuti, centang “Pengganti (Delegasi)” dan isi “Berlaku Sampai”
+Simpan</field>
+        <field name="highlight_fields">user_id,inbox_id</field>
+    </record>
+    <record id="guide_wa_permission_empty" model="clickerp.guide.rule">
+        <field name="code">guide_wa_permission_empty</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.wa.inbox.permission')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="sequence">10</field>
+        <field name="title">Belum ada izin nomor</field>
+        <field name="body">Tanpa izin di sini, tidak ada yang dapat mengirim WhatsApp dari ClickERP.</field>
+        <field name="steps">Klik “Baru”, pilih pengguna dan nomornya</field>
+    </record>
+    <record id="guide_wa_binding_new" model="clickerp.guide.rule">
+        <field name="code">guide_wa_binding_new</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.wa.model.binding')]"/>
+        <field name="scope">new</field>
+        <field name="level">action</field>
+        <field name="sequence">10</field>
+        <field name="title">Menambah jenis dokumen</field>
+        <field name="body">Hanya dokumen yang punya kontak yang tampil. Dokumen baru selalu mulai dari Uji Coba.</field>
+        <field name="steps">Pilih “Jenis Dokumen”
+Pilih “Nomor yang Boleh Mengirim”
+Simpan, lalu buka dokumennya dan pilih Tindakan → “Kirim WhatsApp”</field>
+        <field name="highlight_fields">model_id,inbox_ids</field>
+    </record>
+    <record id="guide_wa_binding_dry" model="clickerp.guide.rule">
+        <field name="code">guide_wa_binding_dry</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.wa.model.binding')]"/>
+        <field name="scope">record</field>
+        <field name="level">info</field>
+        <field name="sequence">10</field>
+        <field name="domain">[('dispatch_mode', '=', 'dry_run')]</field>
+        <field name="title">Mode Uji Coba: pesan belum sampai ke pelanggan</field>
+        <field name="body">Semua pesan hanya dicatat, jadi aman untuk berlatih.</field>
+        <field name="steps">Coba kirim beberapa pesan dan periksa “Log Pesan”
+Pilih “Kirim Manual” bila sudah siap</field>
+        <field name="highlight_fields">dispatch_mode</field>
+    </record>
+    <record id="guide_wa_binding_empty" model="clickerp.guide.rule">
+        <field name="code">guide_wa_binding_empty</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.wa.model.binding')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="sequence">10</field>
+        <field name="title">Belum ada jenis dokumen</field>
+        <field name="body">Jenis dokumen dibuat otomatis dari modul yang terpasang.</field>
+        <field name="steps">Klik “Periksa Modul Terpasang”</field>
+    </record>
+    <record id="guide_wa_template_empty" model="clickerp.guide.rule">
+        <field name="code">guide_wa_template_empty</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.wa.template')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="sequence">10</field>
+        <field name="title">Belum ada template pesan</field>
+        <field name="body">Template membuat pesan terisi sendiri dari data dokumen.</field>
+        <field name="steps">Klik “Baru”, pilih “Jenis Dokumen”, lalu tulis “Isi Pesan”</field>
+    </record>
+    <record id="guide_wa_log_empty" model="clickerp.guide.rule">
+        <field name="code">guide_wa_log_empty</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.wa.dispatch.log')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="sequence">10</field>
+        <field name="title">Belum ada pesan WhatsApp</field>
+        <field name="body">Setiap pesan dari ClickERP tercatat di sini dan isinya tidak dapat diubah.</field>
+        <field name="steps">Buka sebuah penawaran atau faktur
+Klik “Kirim WA”</field>
+    </record>
+    <record id="guide_wa_log_dry" model="clickerp.guide.rule">
+        <field name="code">guide_wa_log_dry</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.wa.dispatch.log')]"/>
+        <field name="scope">record</field>
+        <field name="level">info</field>
+        <field name="sequence">10</field>
+        <field name="domain">[('state', '=', 'dry_run')]</field>
+        <field name="title">Ini uji coba, tidak dikirim ke pelanggan</field>
+    </record>
+    <record id="guide_wa_log_queued" model="clickerp.guide.rule">
+        <field name="code">guide_wa_log_queued</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.wa.dispatch.log')]"/>
+        <field name="scope">record</field>
+        <field name="level">info</field>
+        <field name="sequence">10</field>
+        <field name="domain">[('state', 'in', ('queued', 'accepted'))]</field>
+        <field name="title">Pesan menunggu dikirim</field>
+        <field name="body">Biasanya selesai dalam satu menit, atau pada jam kerja bila dijadwalkan. Klik “Batalkan” bila tidak jadi.</field>
+        <field name="highlight_buttons">action_cancel</field>
+    </record>
+    <record id="guide_wa_log_contact" model="clickerp.guide.rule">
+        <field name="code">guide_wa_log_contact</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.wa.dispatch.log')]"/>
+        <field name="scope">record</field>
+        <field name="level">action</field>
+        <field name="sequence">10</field>
+        <field name="domain">[('state', '=', 'needs_contact')]</field>
+        <field name="title">Pilih kontak yang benar</field>
+        <field name="body">Nomor ini dipakai beberapa kontak di OmniCRM. Pesan ditahan sampai Anda memilih.</field>
+        <field name="steps">Buka dokumennya dan klik “WA”
+Klik “Pilih kontak yang benar”
+Klik “Pilih” pada kontaknya</field>
+    </record>
+    <record id="guide_wa_log_ok" model="clickerp.guide.rule">
+        <field name="code">guide_wa_log_ok</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.wa.dispatch.log')]"/>
+        <field name="scope">record</field>
+        <field name="level">success</field>
+        <field name="sequence">10</field>
+        <field name="domain">[('state', 'in', ('sent', 'delivered', 'read'))]</field>
+        <field name="title">Pesan sudah terkirim</field>
+    </record>
+    <record id="guide_wa_log_failed" model="clickerp.guide.rule">
+        <field name="code">guide_wa_log_failed</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.wa.dispatch.log')]"/>
+        <field name="scope">record</field>
+        <field name="level">warning</field>
+        <field name="sequence">10</field>
+        <field name="domain">[('state', '=', 'failed')]</field>
+        <field name="title">Pesan gagal dikirim</field>
+        <field name="body">Lihat “Penyebab Gagal” di bagian Hasil.</field>
+        <field name="steps">Perbaiki penyebabnya, misalnya nomor yang salah
+Kirim ulang dari dokumennya, atau minta Pengelola WhatsApp membuka “Antrean Kirim” dan klik “Coba Lagi”</field>
+    </record>
+    <record id="guide_wa_log_cancelled" model="clickerp.guide.rule">
+        <field name="code">guide_wa_log_cancelled</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.wa.dispatch.log')]"/>
+        <field name="scope">record</field>
+        <field name="level">info</field>
+        <field name="sequence">10</field>
+        <field name="domain">[('state', '=', 'cancelled')]</field>
+        <field name="title">Pesan dibatalkan dan tidak dikirim</field>
+    </record>
+    <record id="guide_wa_outbox_empty" model="clickerp.guide.rule">
+        <field name="code">guide_wa_outbox_empty</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.wa.outbox.event')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="sequence">10</field>
+        <field name="title">Antrean kosong</field>
+        <field name="body">Pesan yang dikirim lewat “Kirim WA” antre di sini sebelum diteruskan ke OmniCRM.</field>
+    </record>
+    <record id="guide_wa_outbox_dead" model="clickerp.guide.rule">
+        <field name="code">guide_wa_outbox_dead</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.wa.outbox.event')]"/>
+        <field name="scope">record</field>
+        <field name="level">warning</field>
+        <field name="sequence">10</field>
+        <field name="domain">[('state', '=', 'dead_letter')]</field>
+        <field name="title">Pesan ini berhenti dicoba</field>
+        <field name="body">Mencoba lagi aman: pesan yang sama tidak dikirim dua kali.</field>
+        <field name="steps">Baca “Galat Terakhir” dan perbaiki penyebabnya
+Klik “Coba Lagi”</field>
+        <field name="highlight_buttons">action_retry</field>
+    </record>
+    <record id="guide_wa_outbox_wait" model="clickerp.guide.rule">
+        <field name="code">guide_wa_outbox_wait</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.wa.outbox.event')]"/>
+        <field name="scope">record</field>
+        <field name="level">info</field>
+        <field name="sequence">10</field>
+        <field name="domain">[('state', 'in', ('pending', 'sending', 'retry', 'blocked'))]</field>
+        <field name="title">Sedang diproses otomatis</field>
+    </record>
+    <record id="guide_wa_outbox_done" model="clickerp.guide.rule">
+        <field name="code">guide_wa_outbox_done</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.wa.outbox.event')]"/>
+        <field name="scope">record</field>
+        <field name="level">success</field>
+        <field name="sequence">10</field>
+        <field name="domain">[('state', 'in', ('done', 'cancelled'))]</field>
+        <field name="title">Selesai</field>
+    </record>
+    <record id="guide_wa_webhook_empty" model="clickerp.guide.rule">
+        <field name="code">guide_wa_webhook_empty</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.wa.webhook.event')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="sequence">10</field>
+        <field name="title">Belum ada kabar dari OmniCRM</field>
+        <field name="body">Status terkirim, dibaca, dan balasan masuk lewat sini setelah webhook dipasang di OmniCRM.</field>
+    </record>
+    <record id="guide_wa_webhook_dead" model="clickerp.guide.rule">
+        <field name="code">guide_wa_webhook_dead</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.wa.webhook.event')]"/>
+        <field name="scope">record</field>
+        <field name="level">warning</field>
+        <field name="sequence">10</field>
+        <field name="domain">[('state', 'in', ('retry', 'dead_letter'))]</field>
+        <field name="title">Kabar ini gagal diproses</field>
+        <field name="body">Status pesan mungkin tertinggal sampai pencocokan berkala berikutnya.</field>
+        <field name="steps">Klik “Proses Ulang”</field>
+        <field name="highlight_buttons">action_retry</field>
+    </record>
+    <record id="guide_wa_webhook_done" model="clickerp.guide.rule">
+        <field name="code">guide_wa_webhook_done</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.wa.webhook.event')]"/>
+        <field name="scope">record</field>
+        <field name="level">success</field>
+        <field name="sequence">10</field>
+        <field name="domain">[('state', 'in', ('done', 'ignored'))]</field>
+        <field name="title">Kabar sudah diproses</field>
+    </record>
+    <record id="guide_wa_preference_empty" model="clickerp.guide.rule">
+        <field name="code">guide_wa_preference_empty</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.wa.contact.preference')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="sequence">10</field>
+        <field name="title">Belum ada permintaan STOP</field>
+        <field name="body">Catat pelanggan yang tidak mau dihubungi. Permintaan lewat WhatsApp masuk sendiri.</field>
+        <field name="steps">Klik “Baru”, isi nomornya
+Pilih “Berhenti Promosi” atau “Jangan Hubungi Sama Sekali”</field>
+    </record>
+    <record id="guide_document_summary_empty" model="clickerp.guide.rule">
+        <field name="code">guide_document_summary_empty</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.document.summary')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="sequence">10</field>
+        <field name="title">Belum ada dokumen pelanggan</field>
+        <field name="body">Penawaran dan faktur tampil di sini sebagai ringkasan.</field>
+    </record>
+</odoo>

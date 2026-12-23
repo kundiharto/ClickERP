@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sale_order_form_wa" model="ir.ui.view">
+        <field name="name">sale.order.form.wa</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='sale.action_report_saleorder']" position="before">
+                <field name="wa_enabled" invisible="1"/>
+                <button name="action_wa_compose" type="object" string="Kirim WA" invisible="not id or not wa_enabled or state == 'cancel'"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_wa_history" type="object" class="oe_stat_button" icon="chat_bubble" invisible="wa_message_count == 0">
+                    <field name="wa_message_count" widget="statinfo" string="WA"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_account_move_form_wa" model="ir.ui.view">
+        <field name="name">account.move.form.wa</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@id='account_invoice_payment_btn']" position="before">
+                <field name="wa_enabled" invisible="1"/>
+                <button name="action_wa_compose" type="object" string="Kirim WA" invisible="not wa_enabled or move_type != 'out_invoice' or state != 'posted'"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_wa_history" type="object" class="oe_stat_button" icon="chat_bubble" invisible="wa_message_count == 0">
+                    <field name="wa_message_count" widget="statinfo" string="WA"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

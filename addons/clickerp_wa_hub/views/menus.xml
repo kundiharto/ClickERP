@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_wa_root" name="WhatsApp" web_icon="clickerp_wa_hub,static/description/icon.png" sequence="48"
+              groups="group_wa_manager,group_cs_summary,sales_team.group_sale_manager"/>
+    <menuitem id="menu_wa_log" name="Log Pesan" parent="menu_wa_root" action="action_wa_log" sequence="10" groups="group_wa_manager"/>
+    <menuitem id="menu_wa_summary" name="Ringkasan Dokumen" parent="menu_wa_root" action="action_document_summary" sequence="15" groups="group_cs_summary"/>
+    <menuitem id="menu_wa_delegation" name="Delegasi" parent="menu_wa_root" action="action_wa_delegation" sequence="20" groups="group_wa_manager,sales_team.group_sale_manager"/>
+    <menuitem id="menu_wa_preference" name="Permintaan STOP" parent="menu_wa_root" action="action_wa_preference" sequence="30" groups="group_wa_manager"/>
+    <menuitem id="menu_wa_config" name="Konfigurasi" parent="menu_wa_root" sequence="90" groups="group_wa_manager"/>
+    <menuitem id="menu_wa_inbox" name="Nomor WhatsApp" parent="menu_wa_config" action="action_wa_inbox" sequence="10"/>
+    <menuitem id="menu_wa_mapping" name="Pasangan Pengguna" parent="menu_wa_config" action="action_wa_mapping" sequence="20"/>
+    <menuitem id="menu_wa_permission" name="Izin Nomor" parent="menu_wa_config" action="action_wa_permission" sequence="30"/>
+    <menuitem id="menu_wa_binding" name="Mode Kirim per Dokumen" parent="menu_wa_config" action="action_wa_binding" sequence="40"/>
+    <menuitem id="menu_wa_template" name="Template Pesan" parent="menu_wa_config" action="action_wa_template" sequence="50"/>
+    <menuitem id="menu_wa_outbox" name="Antrean Kirim" parent="menu_wa_config" action="action_wa_outbox" sequence="80"/>
+    <menuitem id="menu_wa_webhook" name="Kabar dari OmniCRM" parent="menu_wa_config" action="action_wa_webhook" sequence="85"/>
+</odoo>

@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="template_quotation_ready" model="clickerp.wa.template">
+        <field name="name">Penawaran: Barang Siap</field>
+        <field name="binding_id" ref="binding_sale"/>
+        <field name="message_category">negotiation</field>
+        <field name="recipient_role">customer</field>
+        <field name="condition_facts">stage=quotation,stock=ready</field>
+        <field name="priority">20</field>
+        <field name="required_vars">nomor,total</field>
+        <field name="optional_fallbacks">nama=Bapak/Ibu
+barang=barang yang Anda minta
+berlaku_sampai=waktu dekat</field>
+        <field name="smart_link_scope">portal</field>
+        <field name="attach_pdf_report" eval="True"/>
+        <field name="official_params">nama,nomor,barang,total,berlaku_sampai</field>
+        <field name="body">Halo {{nama}}, berikut penawaran *{{nomor}}* untuk {{barang}}.
+
+Total: *{{total}}*
+Stok: tersedia, bisa segera dikirim
+Berlaku sampai: {{berlaku_sampai}}
+
+Lihat rinciannya: {{tautan}}
+
+Ada yang ingin ditanyakan atau disesuaikan?
+{{pengirim}}, {{perusahaan}}</field>
+        <field name="body_formal">Yth. {{nama}},
+
+Kami sampaikan penawaran nomor *{{nomor}}* untuk {{barang}} dengan total *{{total}}*. Barang tersedia dan dapat segera dikirim. Penawaran berlaku sampai {{berlaku_sampai}}.
+
+Rincian penawaran: {{tautan}}
+
+Hormat kami,
+{{pengirim}}
+{{perusahaan}}</field>
+        <field name="body_brief">Halo {{nama}}, penawaran *{{nomor}}*: {{barang}}, total *{{total}}*, stok tersedia, berlaku sampai {{berlaku_sampai}}.
+{{tautan}}
+{{pengirim}}</field>
+    </record>
+    <record id="template_quotation_indent" model="clickerp.wa.template">
+        <field name="name">Penawaran: Barang Indent</field>
+        <field name="binding_id" ref="binding_sale"/>
+        <field name="message_category">negotiation</field>
+        <field name="recipient_role">customer</field>
+        <field name="condition_facts">stage=quotation,stock=indent</field>
+        <field name="priority">15</field>
+        <field name="required_vars">nomor,total</field>
+        <field name="optional_fallbacks">nama=Bapak/Ibu
+barang=barang yang Anda minta
+berlaku_sampai=waktu dekat</field>
+        <field name="smart_link_scope">portal</field>
+        <field name="attach_pdf_report" eval="True"/>
+        <field name="official_params">nama,nomor,barang,total,berlaku_sampai</field>
+        <field name="body">Halo {{nama}}, berikut penawaran *{{nomor}}* untuk {{barang}}.
+
+Total: *{{total}}*
+Stok: indent, sebagian barang perlu kami pesan dulu
+Berlaku sampai: {{berlaku_sampai}}
+
+Lihat rinciannya: {{tautan}}
+
+Setelah Anda setuju, kami kabari perkiraan waktu kedatangannya.
+{{pengirim}}, {{perusahaan}}</field>
+        <field name="body_formal">Yth. {{nama}},
+
+Kami sampaikan penawaran nomor *{{nomor}}* untuk {{barang}} dengan total *{{total}}*. Sebagian barang berstatus indent, sehingga perlu kami pesan lebih dahulu. Penawaran berlaku sampai {{berlaku_sampai}}.
+
+Rincian penawaran: {{tautan}}
+
+Hormat kami,
+{{pengirim}}
+{{perusahaan}}</field>
+        <field name="body_brief">Halo {{nama}}, penawaran *{{nomor}}*: {{barang}}, total *{{total}}*, barang indent, berlaku sampai {{berlaku_sampai}}.
+{{tautan}}
+{{pengirim}}</field>
+    </record>
+    <record id="template_invoice_before" model="clickerp.wa.template">
+        <field name="name">Faktur: Menjelang Jatuh Tempo (H-3)</field>
+        <field name="binding_id" ref="binding_invoice"/>
+        <field name="message_category">transactional</field>
+        <field name="recipient_role">customer</field>
+        <field name="condition_facts">due=before</field>
+        <field name="priority">20</field>
+        <field name="required_vars">nomor,sisa,jatuh_tempo</field>
+        <field name="optional_fallbacks">nama=Bapak/Ibu</field>
+        <field name="smart_link_scope">portal</field>
+        <field name="attach_pdf_report" eval="True"/>
+        <field name="respect_business_hours" eval="True"/>
+        <field name="official_params">nama,nomor,sisa,jatuh_tempo</field>
+        <field name="body">Halo {{nama}}, kami mengingatkan faktur *{{nomor}}* sebesar *{{sisa}}* akan jatuh tempo pada {{jatuh_tempo}}.
+
+Lihat faktur: {{tautan}}
+
+Bila sudah dibayar, abaikan pesan ini. Terima kasih.
+{{perusahaan}}</field>
+    </record>
+    <record id="template_invoice_today" model="clickerp.wa.template">
+        <field name="name">Faktur: Jatuh Tempo Hari Ini (H+0)</field>
+        <field name="binding_id" ref="binding_invoice"/>
+        <field name="message_category">transactional</field>
+        <field name="recipient_role">customer</field>
+        <field name="condition_facts">due=today</field>
+        <field name="priority">20</field>
+        <field name="required_vars">nomor,sisa</field>
+        <field name="optional_fallbacks">nama=Bapak/Ibu</field>
+        <field name="smart_link_scope">portal</field>
+        <field name="attach_pdf_report" eval="True"/>
+        <field name="respect_business_hours" eval="True"/>
+        <field name="official_params">nama,nomor,sisa</field>
+        <field name="body">Halo {{nama}}, faktur *{{nomor}}* sebesar *{{sisa}}* jatuh tempo hari ini.
+
+Lihat faktur: {{tautan}}
+
+Bila sudah dibayar, abaikan pesan ini. Terima kasih.
+{{perusahaan}}</field>
+    </record>
+    <record id="template_invoice_overdue" model="clickerp.wa.template">
+        <field name="name">Faktur: Lewat Jatuh Tempo (H+7)</field>
+        <field name="binding_id" ref="binding_invoice"/>
+        <field name="message_category">transactional</field>
+        <field name="recipient_role">customer</field>
+        <field name="condition_facts">due=overdue</field>
+        <field name="priority">20</field>
+        <field name="required_vars">nomor,sisa,jatuh_tempo,hari_terlambat</field>
+        <field name="optional_fallbacks">nama=Bapak/Ibu</field>
+        <field name="smart_link_scope">portal</field>
+        <field name="attach_pdf_report" eval="True"/>
+        <field name="respect_business_hours" eval="True"/>
+        <field name="official_params">nama,nomor,sisa,jatuh_tempo,hari_terlambat</field>
+        <field name="body">Halo {{nama}}, faktur *{{nomor}}* sebesar *{{sisa}}* sudah melewati jatuh tempo {{jatuh_tempo}} ({{hari_terlambat}} hari).
+
+Lihat faktur: {{tautan}}
+
+Mohon kabari kami rencana pembayarannya, atau bila ada kendala yang bisa kami bantu. Bila sudah dibayar, abaikan pesan ini.
+{{perusahaan}}</field>
+    </record>
+    <record id="template_invoice_paid" model="clickerp.wa.template">
+        <field name="name">Faktur: Lunas</field>
+        <field name="binding_id" ref="binding_invoice"/>
+        <field name="message_category">transactional</field>
+        <field name="recipient_role">customer</field>
+        <field name="condition_facts">due=paid</field>
+        <field name="priority">20</field>
+        <field name="required_vars">nomor,total</field>
+        <field name="optional_fallbacks">nama=Bapak/Ibu</field>
+        <field name="smart_link_scope">portal</field>
+        <field name="respect_business_hours" eval="True"/>
+        <field name="official_params">nama,nomor,total</field>
+        <field name="body">Halo {{nama}}, pembayaran faktur *{{nomor}}* sebesar *{{total}}* sudah kami terima. Terima kasih.
+
+Lihat faktur: {{tautan}}
+{{perusahaan}}</field>
+    </record>
+    <record id="template_generic" model="clickerp.wa.template">
+        <field name="name">Umum</field>
+        <field name="binding_id" ref="binding_generic"/>
+        <field name="message_category">transactional</field>
+        <field name="priority">1</field>
+        <field name="optional_fallbacks">nama=Bapak/Ibu</field>
+        <field name="body">Halo {{nama}}, saya {{pengirim}} dari {{perusahaan}}, menghubungi Anda mengenai {{dokumen}}.</field>
+    </record>
+</odoo>

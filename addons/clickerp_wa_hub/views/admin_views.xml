@@ -1,0 +1,441 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_wa_sync" model="ir.actions.server">
+        <field name="name">Sinkronkan Pengguna dan Nomor</field>
+        <field name="model_id" ref="model_clickerp_wa_inbox"/>
+        <field name="state">code</field>
+        <field name="code">action = env['clickerp.wa.client'].action_sync()</field>
+        <field name="group_ids" eval="[(4, ref('group_wa_manager'))]"/>
+    </record>
+
+    <!-- ===== Nomor ===== -->
+    <record id="view_wa_inbox_list" model="ir.ui.view">
+        <field name="name">clickerp.wa.inbox.list</field>
+        <field name="model">clickerp.wa.inbox</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="not is_active">
+                <header><button name="%(action_wa_sync)d" type="action" string="Sinkronkan dari OmniCRM" display="always"/></header>
+                <field name="name"/><field name="phone_e164"/><field name="inbox_type" widget="badge"/><field name="channel_type"/>
+                <field name="ownership_type" decoration-warning="ownership_type == 'personal_temp'"/><field name="owner_user_id" widget="many2one_avatar_user"/>
+                <field name="is_active"/><field name="last_synced_at" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_wa_inbox_form" model="ir.ui.view">
+        <field name="name">clickerp.wa.inbox.form</field>
+        <field name="model">clickerp.wa.inbox</field>
+        <field name="arch" type="xml">
+            <form>
+                <header><button name="action_default_scope" type="object" string="Kembalikan Cakupan Bawaan" confirm="Cakupan nomor ini diganti dengan bawaan untuk jenisnya. Lanjutkan?"/></header>
+                <sheet>
+                    <div class="oe_title"><label for="name"/><h1><field name="name" placeholder="Misalnya: WA Sales Rina"/></h1></div>
+                    <group>
+                        <group string="Identitas">
+                            <field name="is_active" widget="boolean_toggle"/>
+                            <field name="inbox_type"/>
+                            <field name="owner_user_id" required="inbox_type == 'sales_user' and is_active" widget="many2one_avatar_user"/>
+                            <field name="phone_e164"/>
+                            <field name="channel_type"/>
+                        </group>
+                        <group string="Kepemilikan">
+                            <field name="ownership_type"/>
+                            <field name="migration_plan" invisible="ownership_type != 'personal_temp'" required="ownership_type == 'personal_temp' and is_active"
+                                   placeholder="Misalnya: pindah ke nomor kantor Januari 2027"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="omni_inbox_id"/>
+                            <field name="last_synced_at"/>
+                        </group>
+                        <group string="Boleh Mengirim">
+                            <field name="binding_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                            <field name="allow_negotiation"/><field name="allow_transactional"/><field name="allow_marketing"/>
+                        </group>
+                        <group string="Jam Kerja">
+                            <field name="business_hour_from" widget="float_time"/><field name="business_hour_to" widget="float_time"/>
+                            <field name="business_saturday"/><field name="business_sunday"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Izin Pengguna" name="permissions">
+                            <field name="permission_ids">
+                                <list decoration-muted="validity == 'expired'">
+                                    <field name="user_id"/><field name="is_default_for_user"/><field name="can_view"/><field name="can_send_manual"/><field name="can_send_from_erp"/>
+                                    <field name="can_send_bulk"/><field name="can_act_as_backup"/><field name="valid_from" optional="show"/><field name="valid_until" optional="show"/>
+                                    <field name="validity" widget="badge" decoration-success="validity == 'current'" decoration-info="validity == 'upcoming'"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_wa_inbox_search" model="ir.ui.view">
+        <field name="name">clickerp.wa.inbox.search</field>
+        <field name="model">clickerp.wa.inbox</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/><field name="phone_e164"/><field name="owner_user_id"/>
+                <filter name="active_only" string="Aktif" domain="[('is_active', '=', True)]"/>
+                <filter name="to_setup" string="Belum Aktif" domain="[('is_active', '=', False)]"/>
+                <filter name="personal" string="Nomor Pribadi" domain="[('ownership_type', '=', 'personal_temp')]"/>
+                <group><filter name="by_type" string="Jenis Nomor" context="{'group_by': 'inbox_type'}"/></group>
+            </search>
+        </field>
+    </record>
+    <record id="action_wa_inbox" model="ir.actions.act_window">
+        <field name="name">Nomor WhatsApp</field>
+        <field name="res_model">clickerp.wa.inbox</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- ===== Pasangan pengguna ===== -->
+    <record id="view_wa_mapping_list" model="ir.ui.view">
+        <field name="name">clickerp.wa.user.mapping.list</field>
+        <field name="model">clickerp.wa.user.mapping</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" decoration-muted="not is_active">
+                <header><button name="%(action_wa_sync)d" type="action" string="Sinkronkan dari OmniCRM" display="always"/></header>
+                <field name="omni_name"/><field name="omni_email"/><field name="omni_user_id" optional="hide"/><field name="user_id" widget="many2one_avatar_user"/>
+                <field name="sync_status" widget="badge" decoration-success="sync_status == 'verified'" decoration-warning="sync_status == 'suggested'" decoration-danger="sync_status == 'missing'"/>
+                <field name="is_active"/><field name="last_verified_at" optional="show"/>
+                <button name="action_verify" type="object" string="Verifikasi &amp; Aktifkan" invisible="sync_status == 'verified' and is_active"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_wa_mapping_form" model="ir.ui.view">
+        <field name="name">clickerp.wa.user.mapping.form</field>
+        <field name="model">clickerp.wa.user.mapping</field>
+        <field name="arch" type="xml">
+            <form>
+                <header><button name="action_verify" type="object" string="Verifikasi &amp; Aktifkan" class="btn-primary" invisible="sync_status == 'verified' and is_active"/></header>
+                <sheet>
+                    <group>
+                        <group string="ClickERP"><field name="user_id"/><field name="is_active"/><field name="sync_status"/></group>
+                        <group string="OmniCRM"><field name="omni_name"/><field name="omni_email"/><field name="omni_user_id"/><field name="last_verified_at"/></group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_wa_mapping" model="ir.actions.act_window">
+        <field name="name">Pasangan Pengguna</field>
+        <field name="res_model">clickerp.wa.user.mapping</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- ===== Izin dan delegasi ===== -->
+    <record id="view_wa_permission_list" model="ir.ui.view">
+        <field name="name">clickerp.wa.inbox.permission.list</field>
+        <field name="model">clickerp.wa.inbox.permission</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="validity == 'expired'">
+                <field name="user_id" widget="many2one_avatar_user"/><field name="inbox_id"/><field name="is_default_for_user"/><field name="can_view"/><field name="can_send_manual"/>
+                <field name="can_send_from_erp"/><field name="can_send_bulk"/><field name="can_act_as_backup"/><field name="valid_from" optional="hide"/><field name="valid_until"/>
+                <field name="validity" widget="badge" decoration-success="validity == 'current'" decoration-info="validity == 'upcoming'"/><field name="granted_by_id" optional="show"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_wa_permission_form" model="ir.ui.view">
+        <field name="name">clickerp.wa.inbox.permission.form</field>
+        <field name="model">clickerp.wa.inbox.permission</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_revoke" type="object" string="Akhiri Sekarang" invisible="not id or validity == 'expired'" confirm="Izin ini langsung berakhir. Lanjutkan?"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Siapa dan Nomor Mana">
+                            <field name="user_id"/><field name="inbox_id" options="{'no_create': True}"/><field name="inbox_type"/><field name="granted_by_id"/><field name="validity" widget="badge"/>
+                        </group>
+                        <group string="Delegasi">
+                            <field name="can_act_as_backup"/>
+                            <field name="valid_from"/><field name="valid_until" required="can_act_as_backup"/>
+                            <field name="grant_note" placeholder="Misalnya: menggantikan Rina selama cuti"/>
+                        </group>
+                        <group string="Boleh">
+                            <field name="can_send_from_erp"/><field name="can_view"/><field name="can_send_manual"/>
+                            <field name="can_send_bulk" groups="clickerp_wa_hub.group_wa_manager"/><field name="is_default_for_user" groups="clickerp_wa_hub.group_wa_manager"/>
+                        </group>
+                        <group string="Batasan"><field name="allowed_binding_ids" widget="many2many_tags" options="{'no_create': True}"/></group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_wa_permission_search" model="ir.ui.view">
+        <field name="name">clickerp.wa.inbox.permission.search</field>
+        <field name="model">clickerp.wa.inbox.permission</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="user_id"/><field name="inbox_id"/>
+                <filter name="backup" string="Delegasi" domain="[('can_act_as_backup', '=', True)]"/>
+                <group>
+                    <filter name="by_inbox" string="Nomor" context="{'group_by': 'inbox_id'}"/>
+                    <filter name="by_user" string="Pengguna" context="{'group_by': 'user_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_wa_permission" model="ir.actions.act_window">
+        <field name="name">Izin Nomor</field>
+        <field name="res_model">clickerp.wa.inbox.permission</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_by_inbox': 1}</field>
+    </record>
+    <record id="action_wa_delegation" model="ir.actions.act_window">
+        <field name="name">Delegasi Nomor Sales</field>
+        <field name="res_model">clickerp.wa.inbox.permission</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('can_act_as_backup', '=', True), ('inbox_type', '=', 'sales_user')]</field>
+        <field name="context">{'default_can_act_as_backup': True, 'default_can_send_from_erp': True}</field>
+    </record>
+
+    <!-- ===== Jenis dokumen ===== -->
+    <record id="view_wa_binding_list" model="ir.ui.view">
+        <field name="name">clickerp.wa.model.binding.list</field>
+        <field name="model">clickerp.wa.model.binding</field>
+        <field name="arch" type="xml">
+            <list delete="0" decoration-muted="dispatch_mode == 'disabled'">
+                <header><button name="action_scan_modules" type="object" string="Periksa Modul Terpasang" display="always"/></header>
+                <field name="sequence" widget="handle"/><field name="name"/><field name="dispatch_mode" widget="badge" decoration-warning="dispatch_mode == 'dry_run'"
+                    decoration-success="dispatch_mode in ('manual_only', 'auto_enabled')"/><field name="default_category"/><field name="res_model" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_wa_binding_form" model="ir.ui.view">
+        <field name="name">clickerp.wa.model.binding.form</field>
+        <field name="model">clickerp.wa.model.binding</field>
+        <field name="arch" type="xml">
+            <form delete="0" duplicate="0">
+                <field name="selectable_model_ids" invisible="1"/>
+                <sheet>
+                    <group invisible="id"><field name="model_id" required="not id" options="{'no_create': True, 'no_open': True}" placeholder="Pilih dokumen, misalnya Pesanan Pembelian"/></group>
+                    <div class="oe_title"><label for="name"/><h1><field name="name"/></h1></div>
+                    <div class="alert alert-warning" role="status" invisible="dispatch_mode not in ('manual_only', 'auto_enabled')">Pesan dari dokumen ini sungguhan sampai ke pelanggan.</div>
+                    <group>
+                        <group><field name="dispatch_mode" widget="radio" readonly="not id"/><field name="inbox_ids" widget="many2many_tags" options="{'no_create': True}"/></group>
+                        <group><field name="default_category"/><field name="free_group_ids" widget="many2many_tags" options="{'no_create': True}"/><field name="res_model" groups="base.group_no_one" invisible="not id"/></group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_wa_binding" model="ir.actions.act_window">
+        <field name="name">Mode Kirim per Dokumen</field>
+        <field name="res_model">clickerp.wa.model.binding</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- ===== Template ===== -->
+    <record id="view_wa_template_list" model="ir.ui.view">
+        <field name="name">clickerp.wa.template.list</field>
+        <field name="model">clickerp.wa.template</field>
+        <field name="arch" type="xml">
+            <list><field name="name"/><field name="binding_id"/><field name="message_category" widget="badge"/><field name="channel_policy" optional="show"/><field name="priority"/></list>
+        </field>
+    </record>
+    <record id="view_wa_template_form" model="ir.ui.view">
+        <field name="name">clickerp.wa.template.form</field>
+        <field name="model">clickerp.wa.template</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Diarsipkan" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title"><label for="name"/><h1><field name="name" placeholder="Misalnya: Penawaran: Barang Siap"/></h1></div>
+                    <group>
+                        <group><field name="binding_id" options="{'no_create': True}"/><field name="message_category"/><field name="recipient_role"/></group>
+                        <group><field name="smart_link_scope"/><field name="attach_pdf_report"/><field name="respect_business_hours"/><field name="active" invisible="1"/></group>
+                    </group>
+                    <notebook>
+                        <page string="Isi Pesan" name="body">
+                            <p class="text-muted">Variabel umum: {{nama}}, {{dokumen}}, {{perusahaan}}, {{pengirim}}, {{tautan}}. Penawaran: {{nomor}}, {{total}}, {{barang}}, {{berlaku_sampai}}.
+                                Faktur: {{nomor}}, {{total}}, {{sisa}}, {{jatuh_tempo}}, {{hari_terlambat}}.</p>
+                            <field name="body" widget="wa_body" nolabel="1"/>
+                            <group><field name="body_formal"/><field name="body_brief"/></group>
+                        </page>
+                        <page string="Kapan Dipakai" name="rules">
+                            <group><field name="condition_facts" placeholder="stage=quotation,stock=ready"/><field name="priority"/><field name="required_vars"/>
+                                <field name="optional_fallbacks" placeholder="nama=Bapak/Ibu"/></group>
+                        </page>
+                        <page string="Jalur Resmi" name="official">
+                            <group><field name="channel_policy"/><field name="official_name"/><field name="official_language"/><field name="official_params"/></group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_wa_template" model="ir.actions.act_window">
+        <field name="name">Template Pesan</field>
+        <field name="res_model">clickerp.wa.template</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- ===== Log, antrean, kabar, preferensi ===== -->
+    <record id="view_wa_log_list" model="ir.ui.view">
+        <field name="name">clickerp.wa.dispatch.log.list</field>
+        <field name="model">clickerp.wa.dispatch.log</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0" decoration-danger="state == 'failed'" decoration-muted="state in ('dry_run', 'cancelled')">
+                <field name="create_date" string="Waktu"/><field name="res_name"/><field name="recipient_phone_e164"/><field name="sent_by_user_id"/><field name="on_behalf_of_user_id"/>
+                <field name="sent_via_inbox_id"/><field name="message_category" optional="hide"/><field name="state" widget="badge"/><field name="replied_at" optional="show"/>
+                <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_wa_log_form" model="ir.ui.view">
+        <field name="name">clickerp.wa.dispatch.log.form</field>
+        <field name="model">clickerp.wa.dispatch.log</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <header>
+                    <button name="action_cancel" type="object" string="Batalkan" invisible="state not in ('queued', 'needs_contact')" confirm="Batalkan pesan ini?"/>
+                    <button name="action_delete" type="object" string="Hapus dari Riwayat" invisible="not active or state in ('queued', 'needs_contact')" groups="clickerp_wa_hub.group_wa_delete_dispatch_log"/>
+                    <field name="state" widget="statusbar" statusbar_visible="queued,accepted,sent,delivered,read"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Dihapus" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <group>
+                        <group string="Pengirim"><field name="sent_by_user_id"/><field name="on_behalf_of_user_id"/><field name="sent_via_inbox_id"/><field name="fallback_warning" invisible="not fallback_warning"/></group>
+                        <group string="Penerima"><field name="res_name"/><field name="partner_id"/><field name="recipient_phone_e164"/><field name="message_category"/></group>
+                        <group string="Perjalanan Pesan"><field name="create_date" string="Dibuat"/><field name="scheduled_at" invisible="not scheduled_at"/><field name="accepted_at"/><field name="sent_at"/><field name="delivered_at"/>
+                            <field name="read_at"/><field name="failed_at" invisible="not failed_at"/></group>
+                        <group string="Hasil"><field name="replied_at"/><field name="reply_summary"/><field name="omnicrm_conversation_url" widget="url" text="Buka Thread di OmniCRM" invisible="not omnicrm_conversation_url"/>
+                            <field name="error_code" invisible="not error_code"/><field name="error_message" invisible="not error_message"/></group>
+                    </group>
+                    <group string="Isi"><field name="template_id"/><field name="is_manual_override_body"/><field name="rendered_body_snapshot"/><field name="attachments_snapshot_json" invisible="not attachments_snapshot_json"/>
+                        <field name="idempotency_key" groups="base.group_no_one"/></group>
+                    <group string="Penghapusan" invisible="active"><field name="deleted_by_id"/><field name="deleted_at"/><field name="delete_reason"/></group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_wa_log_search" model="ir.ui.view">
+        <field name="name">clickerp.wa.dispatch.log.search</field>
+        <field name="model">clickerp.wa.dispatch.log</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="res_name"/><field name="recipient_phone_e164"/><field name="sent_by_user_id"/><field name="sent_via_inbox_id"/>
+                <filter name="failed" string="Gagal" domain="[('state', '=', 'failed')]"/>
+                <filter name="waiting" string="Menunggu" domain="[('state', 'in', ('queued', 'needs_contact'))]"/>
+                <filter name="behalf" string="Atas Nama Orang Lain" domain="[('on_behalf_of_user_id', '!=', False)]"/>
+                <filter name="deleted" string="Dihapus dari Riwayat" domain="[('active', '=', False)]"/>
+                <group><filter name="by_inbox" string="Nomor" context="{'group_by': 'sent_via_inbox_id'}"/><filter name="by_sender" string="Pengirim" context="{'group_by': 'sent_by_user_id'}"/></group>
+            </search>
+        </field>
+    </record>
+    <record id="action_wa_log" model="ir.actions.act_window">
+        <field name="name">Log Pesan</field>
+        <field name="res_model">clickerp.wa.dispatch.log</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="view_wa_outbox_list" model="ir.ui.view">
+        <field name="name">clickerp.wa.outbox.event.list</field>
+        <field name="model">clickerp.wa.outbox.event</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0" decoration-danger="state == 'dead_letter'">
+                <field name="create_date" string="Waktu"/><field name="event_type"/><field name="dispatch_id"/><field name="state" widget="badge"/><field name="attempts"/>
+                <field name="next_attempt_at"/><field name="last_error"/><button name="action_retry" type="object" string="Coba Lagi" invisible="state not in ('dead_letter', 'retry')"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_wa_outbox_form" model="ir.ui.view">
+        <field name="name">clickerp.wa.outbox.event.form</field>
+        <field name="model">clickerp.wa.outbox.event</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <header><button name="action_retry" type="object" string="Coba Lagi" invisible="state not in ('dead_letter', 'retry')"/><field name="state" widget="statusbar" statusbar_visible="pending,sending,done"/></header>
+                <sheet><group><group><field name="event_type"/><field name="dispatch_id"/><field name="attempts"/></group><group><field name="next_attempt_at"/><field name="claimed_at"/><field name="last_error"/></group></group></sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_wa_outbox" model="ir.actions.act_window">
+        <field name="name">Antrean Kirim</field>
+        <field name="res_model">clickerp.wa.outbox.event</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="view_wa_webhook_list" model="ir.ui.view">
+        <field name="name">clickerp.wa.webhook.event.list</field>
+        <field name="model">clickerp.wa.webhook.event</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0" decoration-danger="state == 'dead_letter'"><field name="occurred_at"/><field name="event_type"/><field name="state" widget="badge"/><field name="attempts"/><field name="last_error"/></list>
+        </field>
+    </record>
+    <record id="view_wa_webhook_form" model="ir.ui.view">
+        <field name="name">clickerp.wa.webhook.event.form</field>
+        <field name="model">clickerp.wa.webhook.event</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <header><button name="action_retry" type="object" string="Proses Ulang" invisible="state not in ('dead_letter', 'retry')"/><field name="state" widget="statusbar"/></header>
+                <sheet><group><field name="event_id"/><field name="event_type"/><field name="occurred_at"/><field name="attempts"/><field name="last_error"/><field name="payload_json"/></group></sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_wa_webhook" model="ir.actions.act_window">
+        <field name="name">Kabar dari OmniCRM</field>
+        <field name="res_model">clickerp.wa.webhook.event</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="view_wa_preference_list" model="ir.ui.view">
+        <field name="name">clickerp.wa.contact.preference.list</field>
+        <field name="model">clickerp.wa.contact.preference</field>
+        <field name="arch" type="xml">
+            <list><field name="phone_e164"/><field name="marketing_opt_out"/><field name="transactional_opt_out"/><field name="opt_out_source"/><field name="opt_out_at"/><field name="window_expires_at" optional="hide"/></list>
+        </field>
+    </record>
+    <record id="view_wa_preference_form" model="ir.ui.view">
+        <field name="name">clickerp.wa.contact.preference.form</field>
+        <field name="model">clickerp.wa.contact.preference</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet><group>
+                    <group><field name="phone_e164"/><field name="marketing_opt_out"/><field name="transactional_opt_out"/></group>
+                    <group><field name="opt_out_source"/><field name="opt_out_at"/><field name="last_inbound_at"/><field name="window_expires_at"/><field name="human_handover_active"/></group>
+                </group></sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_wa_preference" model="ir.actions.act_window">
+        <field name="name">Permintaan STOP</field>
+        <field name="res_model">clickerp.wa.contact.preference</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- ===== CS Ringkasan Terbatas ===== -->
+    <record id="view_document_summary_list" model="ir.ui.view">
+        <field name="name">clickerp.document.summary.list</field>
+        <field name="model">clickerp.document.summary</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="name"/><field name="document_type"/><field name="partner_id"/><field name="date"/><field name="amount_total"/><field name="amount_residual"/><field name="date_due"/>
+                <field name="document_status" widget="badge" decoration-success="document_status == 'paid'" decoration-warning="document_status in ('unpaid', 'partial')"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_document_summary_search" model="ir.ui.view">
+        <field name="name">clickerp.document.summary.search</field>
+        <field name="model">clickerp.document.summary</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/><field name="partner_id" operator="child_of"/>
+                <filter name="unpaid" string="Belum Lunas" domain="[('document_status', 'in', ('unpaid', 'partial'))]"/>
+                <filter name="invoices" string="Faktur" domain="[('document_type', '=', 'invoice')]"/>
+                <filter name="sales" string="Penawaran / Pesanan" domain="[('document_type', '=', 'sale')]"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_document_summary" model="ir.actions.act_window">
+        <field name="name">Ringkasan Dokumen</field>
+        <field name="res_model">clickerp.document.summary</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>

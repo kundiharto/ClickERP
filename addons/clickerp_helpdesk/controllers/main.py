@@ -4,9 +4,14 @@ from odoo import http
 from werkzeug.exceptions import NotFound
 from odoo.http import request
 
+from odoo.addons.clickerp_brand.lib.preview_bot import is_preview_bot
+
+from ..models.ticket import RATINGS
+
 CSS = ('<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;color:#222}'
        'label{display:block;font-weight:600;margin:12px 0 4px}input,textarea,select{width:100%;padding:8px;box-sizing:border-box;border:1px solid #bbb;border-radius:4px}'
        'button{margin-top:14px;padding:8px 18px;border:0;border-radius:4px;background:#2563eb;color:#fff;cursor:pointer}'
+       '.choice{font-weight:400}.choice input{width:auto}'
        '.card{border:1px solid #dde1e6;border-radius:8px;padding:14px;margin:12px 0}.muted{color:#666}.hp{position:absolute;left:-9999px}</style>')
 
 
@@ -59,24 +64,26 @@ class HelpdeskController(http.Controller):
     def _by_rating_token(self, token):
         return request.env['clickerp.helpdesk.ticket'].sudo().search([('rating_token', '=', token)], limit=1)
 
-    @http.route('/helpdesk/rate/<string:token>/<int:score>', type='http', auth='public', methods=['GET'])
+    @http.route('/helpdesk/rate/<string:token>/<int:score>', type='http', auth='public', methods=['GET'], readonly=True)
     def rate(self, token, score, **kw):
+        """Tautan dari email. GET hanya menampilkan formulir, karena pratinjau tautan dan pemindai email juga membukanya."""
         ticket = self._by_rating_token(token)
-        if not ticket or str(score) not in ('5', '3', '1') or not ticket.team_id.use_rating:
+        if not ticket or str(score) not in dict(RATINGS) or not ticket.team_id.use_rating:
             raise NotFound()
-        ticket.submit_rating(str(score))
-        body = ('<h1>Terima kasih atas penilaian Anda</h1><p class="muted">Tambahkan komentar (opsional):</p>'
-                '<form method="post" action="/helpdesk/rate/%s/comment">%s<textarea name="comment" rows="4" maxlength="2000"></textarea>'
-                '<button type="submit">Kirim komentar</button></form>') % (escape(token), csrf())
-        return render('Rating', body)
+        choices = ''.join('<label class="choice"><input type="radio" name="score" value="%s"%s/> %s</label>' % (
+            value, ' checked' if value == str(score) else '', escape(label)) for value, label in RATINGS)
+        body = ('<h1>Bagaimana layanan kami?</h1><p class="muted">Penilaian baru tersimpan setelah Anda menekan “Kirim Penilaian”.</p>'
+                '<form method="post" action="/helpdesk/rate/%s">%s%s<label>Komentar (opsional)</label><textarea name="comment" rows="4" maxlength="2000"></textarea>'
+                '<button type="submit">Kirim Penilaian</button></form>') % (escape(token), csrf(), choices)
+        return render('Penilaian Layanan', body)
 
-    @http.route('/helpdesk/rate/<string:token>/comment', type='http', auth='public', methods=['POST'])
-    def rate_comment(self, token, comment='', **kw):
+    @http.route('/helpdesk/rate/<string:token>', type='http', auth='public', methods=['POST'])
+    def rate_save(self, token, score='', comment='', **kw):
         ticket = self._by_rating_token(token)
-        if not ticket or not ticket.rating_score:
+        if not ticket or score not in dict(RATINGS) or not ticket.team_id.use_rating or is_preview_bot(request.httprequest.headers.get('User-Agent'), 'POST'):
             raise NotFound()
-        ticket.submit_rating(ticket.rating_score, comment)
-        return render('Terima kasih', '<h1>Komentar tersimpan</h1>')
+        ticket.submit_rating(score, comment)
+        return render('Terima kasih', '<h1>Terima kasih atas penilaian Anda</h1>')
 
     # ------------------------------------------------------------------ portal pelanggan
     def _my_tickets(self):
