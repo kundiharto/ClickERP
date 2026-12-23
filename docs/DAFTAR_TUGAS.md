@@ -11,6 +11,7 @@ Keterangan bukti: **K** = masih terlihat di kode saat daftar ini disusun. **L** 
 - Domain email lead tidak lagi dikirim ke layanan pengayaan luar tanpa persetujuan Administrator.
 - D1: pencocokan order, penerimaan, dan tagihan vendor (`clickerp_purchase_match`).
 - D2: kurs harian otomatis (`clickerp_currency_rate`).
+- D4 sebagian: foto struk menjadi draf pengeluaran (`clickerp_expense_ai`).
 - A1–A13 dan A15: penagihan, aset, mutu, PLM, jadwal produksi, Dokumen, Knowledge, Otomasi Pemasaran, dossier, kontak ganda, langganan, tempel alamat, Inquiry.
 - A14, A16, A17: halaman yang gagal sesaat setelah server menyala, pembatalan ECO oleh Supervisor, dan kota yang menempel dengan provinsinya. Bagian A selesai.
 - B1–B8: paket peran dan hak akses, termasuk modal dan margin yang tertutup bagi Staf Penjualan.
@@ -22,13 +23,13 @@ Keterangan bukti: **K** = masih terlihat di kode saat daftar ini disusun. **L** 
 | No | Masalah | Bukti | Ukuran |
 |---|---|---|---|
 | C7 | Sebagian kecil pesan yang muncul dari dalam program masih berbahasa Inggris, misalnya konfirmasi menjalankan aksi | L | S |
-| C8 | Gambar tutorial faktur, produksi, dan pengeluaran masih memperlihatkan nama tombol lama | K | S |
+| C8 | Gambar tutorial faktur dan produksi masih memperlihatkan nama tombol lama | K | S |
 
 ## D. Bagian modul yang belum dibangun
 | No | Modul | Yang belum ada | Ukuran |
 |---|---|---|---|
 | D3 | Penjualan | Komisi dan target sales, masuk ke slip gaji | M–L |
-| D4 | Pengeluaran | Foto struk menjadi draf; ganti biaya lewat slip gaji | S |
+| D4 | Pengeluaran | Ganti biaya lewat slip gaji | S |
 | D5 | Penggajian | Lembur dan kehadiran ke slip gaji, bukti potong 1721-A1, kirim slip lewat email | L |
 | D6 | Helpdesk | Waktu tertahan tidak mengurangi SLA; retur, refund, dan perbaikan dari tiket | M |
 | D7 | Janji Temu | Pengingat WhatsApp, pembayaran di muka, sinkron kalender luar | M |

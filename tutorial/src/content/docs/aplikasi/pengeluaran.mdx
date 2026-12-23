@@ -1,6 +1,6 @@
 ---
 title: Pengeluaran karyawan
-description: Mencatat biaya yang ditalangi karyawan, membukukannya, lalu mengganti uangnya.
+description: Mencatat biaya yang ditalangi karyawan, juga dari foto struk, lalu membukukan dan menggantinya.
 ---
 import Hasil from '../../../components/Hasil.astro';
 import InfoBab from '../../../components/InfoBab.astro';
@@ -11,7 +11,7 @@ import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
   tujuan="Setelah bab ini Anda bisa mencatat biaya yang ditalangi seseorang sampai uangnya diganti."
   peran="Semua karyawan untuk mengajukan. Atasan untuk menyetujui. Akuntan untuk membukukan"
   letak="Pengeluaran ▸ Pengeluaran Saya"
-  waktu="8 menit"
+  waktu="10 menit"
 >
 - Orang yang menalangi biaya sudah terdaftar sebagai karyawan.
 - Anda masuk sebagai Ratna.
@@ -27,7 +27,7 @@ Setiap karyawan bisa mencatat biayanya sendiri dengan cara yang sama.
 1. Klik **Pengeluaran** di menu kiri, lalu klik **Baru**.
 2. Isi **Deskripsi** dengan `Bensin antar barang ke Cimahi`.
 3. Di **Produk**, pilih jenis biayanya (1). Untuk perjalanan, pilih **Travel & akomodasi**.
-4. Isi **Total** dengan `185000` (2). Biarkan **Paid by** pada **Karyawan**, karena uangnya milik Ratna.
+4. Isi **Total** dengan `185000` (2). Biarkan **Dibayar oleh** pada **Karyawan**, karena uangnya milik Ratna.
 5. Simpan. Foto struk bisa ditambahkan lewat **Lampirkan Bukti Bayar**.
 
    <Layar nama="pengeluaran/01-isi" alt="Pengeluaran Bensin antar barang ke Cimahi sebesar Rp 185.000 dengan jenis biaya, total, dan tombol Ajukan yang ditandai" />
@@ -39,7 +39,37 @@ Setiap karyawan bisa mencatat biayanya sendiri dengan cara yang sama.
 Statusnya langsung **Disetujui**, karena Ratna tidak punya atasan. Pengeluaran karyawan lain berstatus **Diajukan** sampai disetujui.
 </Hasil>
 
-Bila dibayar dengan uang perusahaan, pilih **Company Card** di **Paid by**. Tidak ada yang perlu diganti.
+Bila dibayar dengan uang perusahaan, pilih **Kartu Perusahaan** di **Dibayar oleh**. Tidak ada yang perlu diganti.
+
+## Lebih cepat dari foto struk
+
+Bila perusahaan sudah mengatur [penyedia AI](../asisten-ai/), isinya bisa dibaca dari foto.
+
+<Steps>
+1. Di daftar pengeluaran, klik **Unggah** (1), lalu pilih foto struknya. Di ponsel, tombolnya bernama **Pindai**. Satu foto menjadi satu draf.
+
+   <Layar nama="pengeluaran/05-unggah" alt="Daftar Pengeluaran Saya yang kosong dengan tombol Unggah yang ditandai" />
+
+2. Klik draf yang baru, lalu klik **Baca Struk** (1).
+
+   <Layar nama="pengeluaran/06-baca" alt="Draf pengeluaran yang belum terisi dengan tombol Baca Struk yang ditandai" />
+
+3. Cocokkan isian yang disebut di atas formulir (1), terutama **Total** (2), dengan struknya. Betulkan bila keliru.
+
+   <Layar nama="pengeluaran/07-cocokkan" alt="Draf Bensin Pertalite sebesar Rp 185.000 yang terisi dari struk, dengan daftar isian yang perlu dicocokkan" />
+
+4. Klik **Ajukan** (3).
+</Steps>
+
+<Hasil>
+Deskripsi, tanggal, total, dan kategori terisi sendiri. Yang sudah Anda ketik tidak ditimpa.
+</Hasil>
+
+Punya banyak struk? Pilih semua fotonya sekaligus, centang drafnya di daftar, lalu klik **Baca Struk**. Muat ulang halaman sebentar kemudian.
+
+<Aside type="caution" title="AI bisa salah baca">
+Struk yang pudar, terlipat, atau buram sering salah terbaca. Angka yang diajukan tetap tanggung jawab Anda.
+</Aside>
 
 ## Menyetujui pengeluaran karyawan
 
@@ -81,18 +111,21 @@ Di perusahaan contoh, jenis biaya ini masuk ke **Harga Pokok Penjualan**. Supaya
 
 | Yang terjadi | Penyebab | Cara mengatasi |
 |---|---|---|
+| Tombol **Baca Struk** tidak ada | Struknya belum dilampirkan, atau fiturnya dimatikan | Lampirkan struknya, atau tanyakan ke administrator |
+| Muncul **tidak mendukung gambar** | Penyedia AI perusahaan hanya membaca teks | Isi sendiri, atau minta administrator mengganti model AI |
+| Foto iPhone ditolak | Formatnya HEIC | Kirim sebagai JPG |
 | Muncul **Anda tidak dapat menyetujui** | Anda bukan atasan karyawan itu, atau itu pengeluaran Anda sendiri | Minta SDM memeriksa **Manajer** di data karyawannya |
 | Pengeluaran tidak ada di daftar proses | Saringan status di kiri tidak cocok | Centang **Disetujui** |
 | Tombol **Bayar** tidak ada | Entri jurnalnya masih draf | Klik **Konfirmasi** lebih dulu |
 
 ## Latihan
 
-Ratna membayar parkir Rp 20.000 memakai kartu perusahaan. Apa yang dipilih di **Paid by**, dan apakah uangnya perlu diganti?
+Ratna membayar parkir Rp 20.000 memakai kartu perusahaan. Apa yang dipilih di **Dibayar oleh**, dan apakah uangnya perlu diganti?
 
 <details>
 <summary>Cocokkan jawabannya</summary>
 
-Pilih **Company Card**. Uangnya sudah keluar dari perusahaan, jadi tidak ada yang diganti ke Ratna.
+Pilih **Kartu Perusahaan**. Uangnya sudah keluar dari perusahaan, jadi tidak ada yang diganti ke Ratna.
 
 </details>
 

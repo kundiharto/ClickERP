@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Panduan pengguna (standar: docs/STANDAR_PANDUAN_PENGGUNA.md) -->
+    <record id="guide_receipt_new" model="clickerp.guide.rule">
+        <field name="code">guide_receipt_new</field>
+        <field name="model_id" search="[('model', '=', 'hr.expense')]"/>
+        <field name="scope">new</field>
+        <field name="level">info</field>
+        <field name="title">Cara tercepat: unggah fotonya</field>
+        <field name="body">Dari daftar pengeluaran, klik “Unggah” dan pilih foto struk. Satu foto menjadi satu draf.</field>
+    </record>
+    <record id="guide_receipt_empty" model="clickerp.guide.rule">
+        <field name="code">guide_receipt_empty</field>
+        <field name="model_id" search="[('model', '=', 'hr.expense')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'draft'), ('nb_attachment', '=', 0)]</field>
+        <field name="level">action</field>
+        <field name="title">Lampirkan struknya</field>
+        <field name="body">Isinya bisa dibaca dari foto, jadi Anda tinggal memeriksa.</field>
+        <field name="steps">Klik “Lampirkan Bukti Bayar” dan pilih foto struk.
+Klik “Baca Struk”.</field>
+    </record>
+    <record id="guide_receipt_unread" model="clickerp.guide.rule">
+        <field name="code">guide_receipt_unread</field>
+        <field name="model_id" search="[('model', '=', 'hr.expense')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('clickerp_can_read', '=', True), ('clickerp_receipt_state', '=', False), ('total_amount_currency', '=', 0)]</field>
+        <field name="level">action</field>
+        <field name="title">Struk sudah ada, isinya belum dibaca</field>
+        <field name="body">Yang sudah Anda isi tidak akan ditimpa.</field>
+        <field name="steps">Klik “Baca Struk”, atau isi sendiri.
+Periksa tanggal, total, dan kategorinya.
+Klik “Ajukan”.</field>
+        <field name="highlight_buttons">action_clickerp_read_receipt</field>
+    </record>
+    <record id="guide_receipt_pending" model="clickerp.guide.rule">
+        <field name="code">guide_receipt_pending</field>
+        <field name="model_id" search="[('model', '=', 'hr.expense')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'draft'), ('clickerp_receipt_state', '=', 'pending')]</field>
+        <field name="level">info</field>
+        <field name="sequence">5</field>
+        <field name="title">Struk sedang menunggu dibaca</field>
+        <field name="body">Biasanya selesai dalam satu menit. Muat ulang halaman ini untuk melihat hasilnya.</field>
+    </record>
+    <record id="guide_receipt_failed" model="clickerp.guide.rule">
+        <field name="code">guide_receipt_failed</field>
+        <field name="model_id" search="[('model', '=', 'hr.expense')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'draft'), ('clickerp_receipt_state', '=', 'failed')]</field>
+        <field name="level">warning</field>
+        <field name="sequence">5</field>
+        <field name="title">Struk tidak terbaca</field>
+        <field name="body">Sebabnya tertulis di atas formulir.</field>
+        <field name="steps">Foto ulang di tempat terang bila gambarnya buram, lalu lampirkan lagi dan klik “Baca Struk”.
+Atau isi sendiri dari struknya.</field>
+        <field name="highlight_buttons">action_clickerp_read_receipt</field>
+        <field name="highlight_fields">total_amount_currency</field>
+    </record>
+    <record id="guide_receipt_check" model="clickerp.guide.rule">
+        <field name="code">guide_receipt_check</field>
+        <field name="model_id" search="[('model', '=', 'hr.expense')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'draft'), ('clickerp_receipt_state', '=', 'done')]</field>
+        <field name="level">action</field>
+        <field name="sequence">5</field>
+        <field name="title">Cocokkan dengan struk, lalu ajukan</field>
+        <field name="body">AI bisa salah baca, terutama pada struk yang pudar.</field>
+        <field name="steps">Periksa tanggal, total, dan kategorinya.
+Klik “Ajukan”.</field>
+        <field name="highlight_buttons">action_submit</field>
+    </record>
+    <record id="guide_receipt_screen" model="clickerp.guide.rule">
+        <field name="code">guide_receipt_screen</field>
+        <field name="model_id" search="[('model', '=', 'hr.expense')]"/>
+        <field name="scope">screen</field>
+        <field name="title">Belum ada pengeluaran</field>
+        <field name="steps">Klik “Unggah” dan pilih foto struk; beberapa foto sekaligus juga bisa.
+Centang drafnya, lalu klik “Baca Struk”.
+Buka tiap draf, cocokkan, lalu klik “Ajukan”.</field>
+    </record>
+</odoo>

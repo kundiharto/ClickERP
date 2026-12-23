@@ -35,7 +35,7 @@ PROVIDERS = {
     'groq': {'label': 'Groq', 'protocol': 'openai', 'base_url': 'https://api.groq.com/openai/v1',
              'env': ['GROQ_API_KEY'], 'model': 'llama-3.3-70b-versatile', 'vision': False, 'pdf': False},
     'deepseek': {'label': 'DeepSeek', 'protocol': 'openai', 'base_url': 'https://api.deepseek.com/v1',
-                 'env': ['DEEPSEEK_API_KEY'], 'model': 'deepseek-chat', 'vision': False, 'pdf': False},
+                 'env': ['DEEPSEEK_API_KEY'], 'model': 'deepseek-chat', 'vision': False, 'vision_models': ('deepseek-flash', 'vision'), 'pdf': False},
     'xai': {'label': 'xAI (Grok)', 'protocol': 'openai', 'base_url': 'https://api.x.ai/v1',
             'env': ['XAI_API_KEY'], 'model': 'grok-4', 'vision': True, 'pdf': False},
     'openrouter': {'label': 'OpenRouter (ratusan model)', 'protocol': 'openai', 'base_url': 'https://openrouter.ai/api/v1',
@@ -177,7 +177,9 @@ class OpenAICompatProvider:
         spec = PROVIDERS.get(code) or PROVIDERS['custom']
         self.code = code
         self.label = spec['label']
-        self.caps = {'vision': spec.get('vision', False), 'pdf': spec.get('pdf', False)}
+        # `vision_models`: penyedia yang hanya sebagian modelnya menerima gambar
+        vision = spec.get('vision', False) or any(part in (model or '') for part in spec.get('vision_models', ()))
+        self.caps = {'vision': vision, 'pdf': spec.get('pdf', False)}
         self._spec = spec
         self._api_key = api_key
         self.model = model

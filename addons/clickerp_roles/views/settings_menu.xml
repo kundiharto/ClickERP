@@ -12,5 +12,6 @@
     <menuitem id="menu_clickerp_settings_presets" name="Preset Isian" parent="menu_clickerp_settings" action="clickerp_smartfill.action_smartfill_preset" sequence="75" groups="clickerp_smartfill.group_smartfill_manager,base.group_system"/>
     <menuitem id="menu_clickerp_settings_whatsapp" name="WhatsApp" parent="menu_clickerp_settings" action="clickerp_wa_hub.action_wa_inbox" sequence="80" groups="clickerp_wa_hub.group_wa_manager"/>
     <menuitem id="menu_clickerp_settings_currency" name="Kurs Otomatis" parent="menu_clickerp_settings" action="clickerp_currency_rate.action_feed_current" sequence="83"/>
+    <menuitem id="menu_clickerp_settings_receipt" name="Baca Struk" parent="menu_clickerp_settings" action="hr_expense.action_hr_expense_configuration" sequence="84" groups="base.group_system"/>
     <menuitem id="menu_clickerp_settings_quotation" name="Format Penawaran" parent="menu_clickerp_settings" action="clickerp_quotation.action_layout_current" sequence="85" groups="sales_team.group_sale_manager"/>
 </odoo>

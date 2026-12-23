@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_receipt" model="ir.ui.view">
+        <field name="name">res.config.settings.form.receipt</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="hr_expense.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//setting[@id='expense_extract_settings']" position="attributes"><attribute name="invisible">1</attribute></xpath>
+            <xpath expr="//setting[@id='expense_extract_settings']" position="after">
+                <setting id="clickerp_receipt" string="Baca Struk" company_dependent="1"
+                         help="Foto struk menjadi draf pengeluaran. Foto dikirim ke penyedia AI yang diatur di Pengaturan AI.">
+                    <field name="clickerp_receipt_mode"/>
+                    <field name="clickerp_receipt_no_vision" invisible="1"/>
+                    <div class="text-warning mt-2" invisible="not clickerp_receipt_no_vision or clickerp_receipt_mode == 'no'">
+                        Penyedia AI yang aktif belum bisa membaca foto, atau AI belum diatur. Struk PDF yang berteks tetap bisa dibaca.
+                        Untuk foto, pilih penyedia yang mendukung gambar di Pengaturan AI.
+                    </div>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

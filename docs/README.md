@@ -30,6 +30,7 @@
 | `clickerp_purchase_match` | [Pencocokan Tagihan Vendor](modul/keuangan.md#pencocokan-tagihan-vendor) |
 | `clickerp_currency_rate` | [Kurs Otomatis](modul/keuangan.md#kurs-otomatis) |
 | `clickerp_invoice_ai` | [Digitalisasi Faktur](modul/keuangan.md#digitalisasi-faktur) |
+| `clickerp_expense_ai` | [Baca Struk Pengeluaran](modul/keuangan.md#baca-struk-pengeluaran) |
 
 ## Lokalisasi Indonesia
 

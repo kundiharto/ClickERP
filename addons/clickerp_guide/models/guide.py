@@ -80,7 +80,7 @@ class GuideRule(models.Model):
 
     def _to_dict(self, record=None):
         self.ensure_one()
-        name = record.display_name if record else ''
+        name = record and record.display_name or ''       # rekaman yang belum diberi nama tetap mendapat panduan
 
         def fmt(text):
             return (text or '').replace('{name}', name)

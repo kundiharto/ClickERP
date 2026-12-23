@@ -90,6 +90,12 @@ class AiService(models.AbstractModel):
         return self.env['clickerp.ai.conversation']._get_provider() is not None
 
     @api.model
+    def supports_images(self):
+        """True bila penyedia yang aktif menerima gambar; False bila tidak, atau bila AI belum diatur."""
+        provider = self.env['clickerp.ai.conversation']._get_provider()
+        return provider is not None and bool(getattr(provider, 'caps', {'vision': True}).get('vision'))
+
+    @api.model
     def complete(self, purpose, system, messages, tools=None, max_tokens=2048, redact=None):
         """Panggil model AI. `purpose` (mis. 'documents.ai_sort') dicatat di log. Mengembalikan respons mentah penyedia."""
         provider = self.env['clickerp.ai.conversation']._get_provider()
