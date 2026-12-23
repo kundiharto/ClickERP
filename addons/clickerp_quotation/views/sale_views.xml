@@ -11,6 +11,29 @@
             <xpath expr="//group[@name='sales_person']/field[@name='user_id']" position="attributes">
                 <attribute name="readonly">not can_pick_salesperson</attribute>
             </xpath>
+            <xpath expr="//header/button[@name='sale.action_report_saleorder']" position="before">
+                <field name="discount_pending" invisible="1"/>
+                <button name="action_request_discount" type="object" string="Ajukan Diskon" groups="sales_team.group_sale_salesman"
+                        invisible="not id or state not in ('draft', 'sent') or discount_pending"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_discounts" type="object" class="oe_stat_button" icon="percent" invisible="discount_count == 0"
+                        groups="sales_team.group_sale_salesman">
+                    <field name="discount_count" widget="statinfo" string="Diskon"/>
+                </button>
+            </xpath>
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-info" role="alert" invisible="not discount_pending">
+                    Diskon sedang menunggu keputusan. Harga di penawaran belum berubah. Mengubah isi penawaran membatalkan pengajuan.
+                    <button name="action_view_discounts" type="object" string="Lihat Pengajuan" class="btn-link p-0 ms-1" groups="sales_team.group_sale_salesman"/>
+                </div>
+                <div class="alert alert-warning" role="alert" invisible="not quote_hold_note or discount_pending">
+                    <field name="quote_hold_note" nolabel="1"/>
+                </div>
+            </xpath>
+            <xpath expr="//field[@name='validity_date']" position="before">
+                <field name="quote_revision" invisible="not quote_revision"/>
+            </xpath>
             <xpath expr="//field[@name='order_line']/list//field[@name='customer_lead']" position="before">
                 <field name="quote_stock_status" optional="show" width="110px" invisible="display_type or is_downpayment"/>
                 <field name="quote_warranty" optional="show" width="70px" invisible="display_type or is_downpayment"/>

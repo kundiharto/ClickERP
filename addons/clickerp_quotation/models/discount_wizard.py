@@ -1,0 +1,130 @@
+"""Layar “Ajukan Diskon”. Yang wajib hanya diskon atau harga baru; alasan diminta bila perlu persetujuan."""
+from odoo import api, fields, models
+from odoo.exceptions import UserError, ValidationError
+from odoo.tools import float_compare
+
+from odoo.addons.clickerp_pi_pricing.models.override import REASONS
+
+from .discount import LIMIT_VIEWERS
+
+STATUS = [('same', 'Tidak berubah'), ('direct', 'Langsung berlaku'), ('l1', 'Perlu persetujuan tingkat 1'), ('l2', 'Perlu persetujuan tingkat 2')]
+
+
+class DiscountWizard(models.TransientModel):
+    _name = 'clickerp.quotation.discount.wizard'
+    _description = 'Ajukan Diskon'
+
+    order_id = fields.Many2one('sale.order', 'Penawaran', required=True, readonly=True, ondelete='cascade')
+    currency_id = fields.Many2one(related='order_id.currency_id')
+    percent = fields.Float('Diskon Semua Baris (%)', help='Mengisi Disc.% semua baris sekaligus. Setelah itu tiap baris masih dapat diubah.')
+    line_ids = fields.One2many('clickerp.quotation.discount.wizard.line', 'wizard_id', 'Baris')
+    needs_approval = fields.Boolean(compute='_compute_summary')
+    amount_cut = fields.Monetary('Total Potongan', compute='_compute_summary')
+    reason_code = fields.Selection(REASONS, 'Alasan')
+    reason_note = fields.Text('Catatan')
+    competitor_ref = fields.Char('Referensi Pesaing')
+
+    @api.model
+    def _open(self, order):
+        order.check_access('write')
+        if order.state not in ('draft', 'sent'):
+            raise UserError(self.env._('Diskon hanya dapat diajukan sebelum penawaran dikonfirmasi.'))
+        if order.sudo().discount_pending:
+            raise UserError(self.env._('Pengajuan diskon untuk penawaran ini masih menunggu keputusan. Tarik dulu bila ingin mengubahnya.'))
+        lines = order.order_line.filtered(lambda l: l._quote_price_checked())
+        if not lines:
+            raise UserError(self.env._('Tambahkan produk berharga ke penawaran lebih dulu.'))
+        held = order._quote_held_lines()
+        wizard = self.create({'order_id': order.id, 'line_ids': [(0, 0, {
+            'order_line_id': line.id, 'discount': line.discount, 'target_price': line._quote_net_price(), 'is_held': line in held}) for line in lines]})
+        return {'type': 'ir.actions.act_window', 'name': self.env._('Ajukan Diskon'), 'res_model': self._name, 'res_id': wizard.id,
+                'view_mode': 'form', 'target': 'new'}
+
+    @api.depends('line_ids.status', 'line_ids.target_price')
+    def _compute_summary(self):
+        for wizard in self:
+            wizard.needs_approval = any(line.status in ('l1', 'l2') for line in wizard.line_ids)
+            wizard.amount_cut = sum((line.current_price - line.target_price) * line.qty for line in wizard.line_ids)
+
+    @api.onchange('percent')
+    def _onchange_percent(self):
+        if self.percent:
+            for line in self.line_ids:
+                line.discount = self.percent
+                line.target_price = line._discounted()
+
+    def action_submit(self):
+        self.ensure_one()
+        order = self.order_id
+        changes = []
+        for line in self.line_ids:
+            source, target = line.order_line_id, line.target_price
+            if order.currency_id.compare_amounts(target, line.current_price) > 0:
+                raise UserError(self.env._('Harga baru “%s” lebih tinggi dari harga sekarang. Untuk menaikkan harga, ubah langsung di penawaran.', line.product_id.name))
+            if not line.is_held and not order.currency_id.compare_amounts(target, line.current_price):
+                continue
+            # Diskon ditulis sebagai persen bila hasilnya persis sama, supaya harga asal tetap terlihat pelanggan. Selain itu harganya yang diganti.
+            exact = not order.currency_id.compare_amounts(line._discounted(), target)
+            changes.append((source, source.price_unit if exact else target, line.discount if exact else 0.0))
+        request = self.env['clickerp.quotation.discount']._request(order, changes, self.reason_code, self.reason_note, self.competitor_ref)
+        waiting = request.state == 'pending'
+        return {'type': 'ir.actions.client', 'tag': 'display_notification', 'params': {
+            'type': 'info' if waiting else 'success', 'title': self.env._('Diskon diajukan') if waiting else self.env._('Diskon diterapkan'),
+            'message': self.env._('Menunggu keputusan penyetuju. Anda akan diberi tahu.') if waiting else self.env._('Penawaran siap dikirim.'),
+            'next': {'type': 'ir.actions.client', 'tag': 'soft_reload'}}}
+
+
+class DiscountWizardLine(models.TransientModel):
+    _name = 'clickerp.quotation.discount.wizard.line'
+    _description = 'Baris Ajukan Diskon'
+
+    wizard_id = fields.Many2one('clickerp.quotation.discount.wizard', required=True, ondelete='cascade')
+    order_line_id = fields.Many2one('sale.order.line', required=True, readonly=True, ondelete='cascade')
+    currency_id = fields.Many2one(related='order_line_id.currency_id')
+    product_id = fields.Many2one(related='order_line_id.product_id')
+    qty = fields.Float('Jumlah', related='order_line_id.product_uom_qty')
+    current_price = fields.Monetary('Harga Sekarang', compute='_compute_current_price')
+    discount = fields.Float('Disc.%', digits='Discount')
+    target_price = fields.Monetary('Harga Baru')
+    is_held = fields.Boolean(readonly=True)   # harga yang sudah diketik di bawah batas ikut diajukan walau tidak diubah lagi
+    floor_price = fields.Monetary('Batas Bawah', compute='_compute_status', groups=LIMIT_VIEWERS)
+    status = fields.Selection(STATUS, 'Status', compute='_compute_status')
+
+    @api.depends('order_line_id')
+    def _compute_current_price(self):
+        for line in self:
+            line.current_price = line.order_line_id._quote_net_price() if line.order_line_id else 0.0
+
+    @api.depends('order_line_id', 'target_price')
+    def _compute_status(self):
+        for line in self:
+            source = line.order_line_id
+            info = source._quote_limit(line.target_price) if source else {'limit': 0.0, 'tier': False, 'known': False}
+            line.sudo().floor_price = info['limit'] if info['known'] else 0.0
+            same = source and not source.currency_id.compare_amounts(line.target_price, line.current_price)
+            line.status = 'same' if same and not line.is_held else info['tier'] or 'direct'
+
+    def _discounted(self):
+        self.ensure_one()
+        return self.currency_id.round(self.order_line_id.price_unit * (1 - self.discount / 100))
+
+    def _implied_discount(self):
+        full = self.order_line_id.price_unit
+        return round(min(max((1 - self.target_price / full) * 100, 0.0), 100.0), 2) if full else 0.0
+
+    # Kedua isian saling mengisi. Harga yang diketik tidak boleh bergeser karena dihitung balik dari persen yang sudah dibulatkan.
+    @api.onchange('discount')
+    def _onchange_discount(self):
+        if self.order_line_id and float_compare(self.discount, self._implied_discount(), precision_digits=2):
+            self.target_price = self._discounted()
+
+    @api.onchange('target_price')
+    def _onchange_target_price(self):
+        if self.order_line_id and self.currency_id.compare_amounts(self._discounted(), self.target_price):
+            self.discount = self._implied_discount()
+
+    @api.constrains('discount', 'target_price')
+    def _check_values(self):
+        for line in self:
+            if not 0 <= line.discount <= 100 or line.target_price < 0:
+                raise ValidationError(self.env._('Diskon harus antara 0 dan 100%, dan harga baru tidak boleh minus.'))

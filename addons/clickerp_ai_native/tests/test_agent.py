@@ -16,7 +16,7 @@ class TestAgent(TransactionCase):
         super().setUpClass()
         cls.today = fields.Date.context_today(cls.env['res.partner'])
         cls.customer = cls.env['res.partner'].create({'name': 'Pelanggan Agen'})
-        cls.product = cls.env['product.product'].create({'name': 'Barang Agen', 'type': 'service', 'list_price': 100000, 'invoice_policy': 'order'})
+        cls.product = cls.env['product.product'].create({'name': 'Barang Agen', 'type': 'service', 'list_price': 10000, 'invoice_policy': 'order'})
         cls.sales_user = cls.env['res.users'].with_context(no_reset_password=True).create({
             'name': 'Layanan Penjualan', 'login': 'svc_sales', 'group_ids': [(6, 0, [cls.env.ref('sales_team.group_sale_salesman_all_leads').id])]})
         cls.noacc_user = cls.env['res.users'].with_context(no_reset_password=True).create({
@@ -143,6 +143,14 @@ class TestAgent(TransactionCase):
         policy.run()
         self.assertEqual(len([q for q in quotes if q.state == 'sale']), 3)
         self.assertIn('Batas harian', policy.last_result)
+
+    def test_13b_held_quotation_is_skipped(self):
+        if 'quote_hold_note' not in self.env['sale.order']._fields:
+            self.skipTest('modul Penawaran tidak terpasang')
+        self.env['ir.config_parameter'].sudo().set_bool('clickerp_agent.auto_enabled', True)
+        held, fine = self._quote(9000), self._quote(20000)
+        self._policy('auto', max_records=1).run()
+        self.assertEqual((held.state, fine.state), ('draft', 'sale'), 'yang tertahan tidak memakan jatah')
 
     def test_14_service_user_without_rights_cannot_act(self):
         self.env['ir.config_parameter'].sudo().set_bool('clickerp_agent.auto_enabled', True)

@@ -24,6 +24,9 @@
                             <field name="next_number" invisible="not number_format"/>
                             <field name="number_preview" invisible="not number_format"/>
                         </group>
+                        <group string="Diskon">
+                            <field name="hold_below_limit"/>
+                        </group>
                     </group>
                     <notebook>
                         <page string="Isi Surat" name="content">

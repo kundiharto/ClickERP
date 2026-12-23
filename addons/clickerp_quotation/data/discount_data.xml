@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="category_discount" model="clickerp.approval.category">
+        <field name="name">Diskon Penawaran</field>
+        <field name="has_amount">optional</field>
+        <field name="has_reference">optional</field>
+        <field name="approval_minimum">1</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

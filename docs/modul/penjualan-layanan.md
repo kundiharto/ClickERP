@@ -54,6 +54,22 @@ Brosur produk di penawaran otomatis ikut saat **Kirim** dan **Kirim WA**.
 - Yang ikut hanya brosur berstatus **Disetujui** dan masih berlaku di **Product Intelligence ▸ Kreatif**, satu brosur terbaru untuk tiap produk. Satu brosur untuk beberapa produk cukup terkirim sekali.
 - Produk tanpa brosur disebutkan di layar kirim beserta alasannya. Penawaran tetap dapat dikirim. Jasa tidak diperiksa.
 
+**Ajukan Diskon**
+
+Bila pelanggan meminta diskon, klik **Ajukan Diskon** di penawaran, lalu isi **Disc.%** atau **Harga Baru**. Status tiap baris langsung terlihat.
+
+- **Masih di atas batas:** diskon langsung berlaku tanpa persetujuan.
+- **Di bawah batas:** pilih alasannya, lalu klik **Ajukan**. Selisih sampai 5% diputuskan penyetuju tingkat 1. Lebih dari 5%, rugi, atau biaya yang belum diketahui diputuskan tingkat 2. Pemohon tidak dapat memutuskan pengajuannya sendiri.
+- **Setelah disetujui:** harga baru masuk ke penawaran dan pemohon diberi tahu. Penawaran yang sudah pernah dikirim menjadi **Revisi 1**, **Revisi 2**, dan seterusnya dengan nomor yang sama, lalu siap dikirim ulang. PDF mencantumkan "Rev. 1".
+- **Setelah ditolak:** harga tidak berubah dan alasannya tercatat. Sales boleh mengajukan lagi.
+- Mengubah produk, jumlah, harga, atau pelanggan selagi menunggu membatalkan pengajuan.
+
+Harga di bawah batas yang diketik langsung di penawaran juga ditahan: **Kirim**, **Kirim WA**, dan **Konfirmasi** menunggu persetujuan. Harga yang sudah lolos saat dikirim tidak ditahan lagi saat dikonfirmasi, meskipun biaya naik sesudahnya. Penahan dapat dimatikan di **Format Penawaran ▸ Tahan Harga di Bawah Batas**.
+
+Batasnya sama dengan **Batas Bawah** di Rincian Harga pada Inquiry. Bila biaya produk belum diketahui, pembandingnya daftar harga.
+
+**Yang perlu disiapkan:** beri minimal satu orang selain sales hak **PI — Override Harga Tingkat 1** atau **Tingkat 2** di Pengaturan ▸ Pengguna. Tanpa penyetuju, diskon di bawah batas tidak dapat diajukan.
+
 **Nomor penawaran:** isi **Format Nomor**, misalnya `Q.{nomor}/QUO/{bulan}/{tahun}`. Kosong berarti nomor tetap seperti sebelumnya.
 
 **Batasan saat ini**
@@ -63,6 +79,8 @@ Brosur produk di penawaran otomatis ikut saat **Kirim** dan **Kirim WA**.
 - Penawaran lama tidak mendapat Format Nomor baru.
 - Nomor WhatsApp jalur resmi di luar 24 jam tetap memakai template resmi, bukan templat pribadi.
 - Brosur harus PDF, PNG, JPG, atau WebP, paling besar 25 MB. Lewat WhatsApp, brosur perlu alamat publik ClickERP dan tidak dapat dikirim di jalur resmi di luar 24 jam.
+- Penahan harga tidak mencegah sales mengunduh PDF atau membuka pratinjau. Bagian paket, hadiah promo, dan ongkos kirim tidak diperiksa.
+- Versi lama penawaran tidak disimpan sebagai dokumen terpisah. Harga lama dan barunya tercatat di riwayat pesan.
 - Email dikirim dari alamat akun salesperson, bukan dari email di Profil Sales.
 
 ## Langganan

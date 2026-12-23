@@ -1,0 +1,265 @@
+from odoo import Command, fields
+from odoo.exceptions import AccessError, UserError
+from odoo.tests import Form, new_test_user, tagged
+
+from odoo.addons.clickerp_pi_pricing.tests.common import M, PricingCommon
+
+SALESMAN = 'sales_team.group_sale_salesman'
+
+
+@tagged('post_install', '-at_install', 'clickerp_quotation')
+class TestDiscount(PricingCommon):
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.seller = new_test_user(cls.env, 'diskon_sales', f'base.group_user,{SALESMAN},clickerp_pi_core.group_pi_sales', email='diskon_sales@example.com')
+        cls.other = new_test_user(cls.env, 'diskon_lain', f'base.group_user,{SALESMAN}', email='diskon_lain@example.com')
+        cls.approver_l2 = new_test_user(cls.env, 'diskon_l2', 'base.group_user,clickerp_pi_pricing.group_pricing_approve_l2', email='diskon_l2@example.com')
+        cls.partner.email = 'pelanggan@example.com'
+
+    def setUp(self):
+        super().setUp()
+        self.product = self.make_product('Mesin Uji Diskon', list_price=20 * M, taxes_id=[(5, 0, 0)])
+        self.sheet(self.product, cost=10 * M)
+        self.floor = float(self.calc(self.product)['floor_price'])
+        self.order = self.quote_for(self.product)
+        self.line = self.order.order_line
+
+    def quote_for(self, *products, price=20 * M, **vals):
+        return self.env['sale.order'].with_user(self.seller).create({
+            'partner_id': self.partner.id, 'order_line': [Command.create({'product_id': p.product_variant_id.id, 'price_unit': price}) for p in products], **vals})
+
+    def ask(self, price=None, discount=None, order=None, user=None, reason='competitor', **vals):
+        order = (order or self.order).with_user(user or self.seller)
+        wizard = self.env['clickerp.quotation.discount.wizard'].with_user(user or self.seller).browse(order.action_request_discount()['res_id'])
+        with Form(wizard) as form:
+            with form.line_ids.edit(0) as row:
+                if price is not None:
+                    row.target_price = price
+                if discount is not None:
+                    row.discount = discount
+            if form.needs_approval:
+                form.reason_code = reason
+            for name, value in vals.items():
+                form[name] = value
+        wizard.action_submit()
+        return order.discount_ids[:1]
+
+    def send(self, order=None):
+        (order or self.order).with_user(self.seller).action_quotation_sent()
+
+    # ------------------------------------------------------------------ batas dan tingkat
+    def test_01_above_limit_applies_directly(self):
+        request = self.ask(discount=10)
+        self.assertEqual((request.state, self.line.price_unit, self.line.discount), ('direct', 20 * M, 10), 'harga asal tetap terlihat')
+        self.assertFalse(request.approval_request_id)
+        self.assertFalse(self.order.quote_revision, 'belum pernah dikirim, jadi belum revisi')
+        self.assertFalse(self.line.sudo().pi_price_override_id)
+
+    def test_02_tiers(self):
+        for factor, tier in ((0.97, 'l1'), (0.90, 'l2')):
+            order = self.quote_for(self.product)
+            request = self.ask(price=self.floor * factor, order=order)
+            self.assertEqual((request.state, request.tier), ('pending', tier))
+            self.assertEqual(order.order_line.price_unit, 20 * M, 'harga belum berubah sebelum disetujui')
+            self.assertNotIn(self.seller, request.sudo().approval_request_id.approver_ids.user_id)
+        self.assertNotIn(self.approver_l1, request.sudo().approval_request_id.approver_ids.user_id, 'tingkat 1 tidak memutuskan tingkat 2')
+
+    def test_03_unknown_cost_needs_highest(self):
+        product = self.make_product('Tanpa Biaya', list_price=5 * M, taxes_id=[(5, 0, 0)])
+        order = self.quote_for(product, price=5 * M)
+        self.assertFalse(order.quote_hold_note)
+        request = self.ask(discount=1, order=order)
+        self.assertEqual((request.state, request.tier), ('pending', 'l2'))
+
+    def test_04_target_price_not_a_round_percent(self):
+        self.ask(price=18_888_123)
+        self.assertEqual((self.line.price_unit, self.line.discount), (18_888_123, 0))
+
+    def test_05_tax_included(self):
+        tax = self.env['account.tax'].create({'name': 'PPN Uji Termasuk', 'amount': 11, 'price_include_override': 'tax_included'})
+        self.line.sudo().tax_ids = tax
+        self.assertTrue(self.line._quote_limit(self.floor * 1.10)['below'], 'sebelum pajak masih di bawah batas')
+        self.assertFalse(self.line._quote_limit(self.floor * 1.12)['below'])
+
+    def test_06_wizard_checks(self):
+        with self.assertRaisesRegex(UserError, 'Belum ada harga'):
+            self.ask()
+        with self.assertRaisesRegex(UserError, 'lebih tinggi'):
+            self.ask(price=21 * M)
+        wizard = self.env['clickerp.quotation.discount.wizard'].with_user(self.seller).browse(self.order.with_user(self.seller).action_request_discount()['res_id'])
+        wizard.line_ids.target_price = self.floor * 0.9
+        with self.assertRaisesRegex(UserError, 'Pilih alasan'):
+            wizard.action_submit()
+
+    def test_07_percent_for_all(self):
+        order = self.quote_for(self.product, self.product)
+        wizard = self.env['clickerp.quotation.discount.wizard'].with_user(self.seller).browse(order.with_user(self.seller).action_request_discount()['res_id'])
+        with Form(wizard) as form:
+            form.percent = 5
+        wizard.action_submit()
+        self.assertEqual(order.order_line.mapped('discount'), [5, 5])
+
+    # ------------------------------------------------------------------ keputusan dan revisi
+    def test_10_approved_becomes_revision(self):
+        self.send()
+        self.order.sudo().validity_date = fields.Date.subtract(fields.Date.today(), days=2)
+        price = self.floor * 0.97
+        request = self.ask(price=price)
+        self.assertEqual(self.order.state, 'sent')
+        request.with_user(self.approver_l1).decide('approve')
+        self.assertEqual((request.state, request.revision, self.order.state, self.order.quote_revision), ('approved', 1, 'draft', 1))
+        self.assertAlmostEqual(self.line._quote_net_price(), price, 0)
+        self.assertGreaterEqual(self.order.validity_date, fields.Date.today(), 'masa berlaku yang lewat diperbarui')
+        override = self.line.sudo().pi_price_override_id
+        self.assertEqual((override.state, override.discount_id, override.decided_by), ('approved', request.sudo(), self.approver_l1))
+        self.assertFalse(self.order.with_user(self.seller).quote_hold_note)
+        self.order.with_user(self.seller).action_quotation_send()
+        self.order.with_user(self.seller).action_confirm()
+        self.assertEqual(self.order.state, 'sale')
+        log = self.env['pi.decision'].sudo().search([('subject_model', '=', request._name), ('subject_id', '=', request.id)])
+        self.assertEqual(log.outcome, 'approved')
+
+    def test_11_approve_from_approval_page(self):
+        request = self.ask(price=self.floor * 0.97)
+        approval = request.sudo().approval_request_id.with_user(self.approver_l1)
+        self.assertEqual(approval.discount_id, request)
+        with Form(approval) as form:
+            form.discount_decision_note = 'Boleh, sekali ini'
+        approval.action_approve()
+        self.assertEqual((request.state, request.decision_note), ('approved', 'Boleh, sekali ini'))
+
+    def test_12_refuse_needs_note(self):
+        request = self.ask(price=self.floor * 0.97)
+        with self.assertRaisesRegex(UserError, 'alasan penolakan'):
+            request.with_user(self.approver_l1).decide('reject')
+        request.with_user(self.approver_l1).decide('reject', 'Margin terlalu tipis')
+        self.assertEqual((request.state, self.line.price_unit, self.order.state), ('rejected', 20 * M, 'draft'))
+        self.ask(price=self.floor * 0.98)
+        self.assertEqual(self.order.discount_count, 2, 'boleh mengajukan lagi')
+
+    def test_13_requester_cannot_decide(self):
+        self.seller.sudo().group_ids += self.env.ref('clickerp_pi_pricing.group_pricing_approve_l2')
+        request = self.ask(price=self.floor * 0.97)
+        with self.assertRaisesRegex(UserError, 'orang lain'):
+            request.with_user(self.seller).decide('approve')
+        officer = new_test_user(self.env, 'diskon_petugas', 'base.group_user,clickerp_approvals.group_approval_user')
+        with self.assertRaises(UserError):
+            request.sudo().approval_request_id.with_user(officer).action_force_approve()
+        self.assertEqual((request.state, self.line.price_unit), ('pending', 20 * M))
+
+    def test_14_no_approver(self):
+        (self.approver_l1 | self.approver_l2).active = False
+        self.env['res.users'].search([('all_group_ids', 'in', self.env.ref('clickerp_pi_pricing.group_pricing_approve_l1').ids)]).filtered(
+            lambda u: u.id != self.env.uid).active = False
+        with self.assertRaisesRegex(UserError, 'Belum ada penyetuju'):
+            self.ask(price=self.floor * 0.97)
+
+    def test_15_one_pending_and_withdraw(self):
+        request = self.ask(price=self.floor * 0.97)
+        with self.assertRaisesRegex(UserError, 'masih menunggu'):
+            self.order.with_user(self.seller).action_request_discount()
+        request.with_user(self.seller).action_cancel_request()
+        self.assertEqual((request.state, self.order.discount_pending), ('cancelled', False))
+
+    def test_16_changed_quotation_drops_request(self):
+        for change in (lambda o: o.order_line.write({'product_uom_qty': 5}), lambda o: o.order_line.unlink(),
+                       lambda o: o.write({'partner_id': self.env['res.partner'].create({'name': 'Lain'}).id}), lambda o: o.action_cancel()):
+            order = self.quote_for(self.product)
+            request = self.ask(price=self.floor * 0.97, order=order)
+            order.write({'client_order_ref': 'PO-1'})
+            self.assertEqual(request.state, 'pending', 'perubahan lain tidak berpengaruh')
+            change(order)
+            self.assertEqual((request.state, request.sudo().approval_request_id.state), ('invalidated', 'cancel'))
+
+    # ------------------------------------------------------------------ penahan
+    def test_20_typed_price_is_held(self):
+        self.line.with_user(self.seller).price_unit = self.floor * 0.97
+        order = self.order.with_user(self.seller)
+        order.invalidate_recordset()
+        self.assertIn('Mesin Uji Diskon', order.quote_hold_note)
+        for action in (order.action_quotation_send, order.action_quotation_sent, order.action_confirm):
+            with self.assertRaisesRegex(UserError, 'Harga di bawah batas'):
+                action()
+        blockers = self.env['clickerp.wa.adapter'].with_user(self.seller)._read(order)['blockers']
+        self.assertTrue(any('Harga di bawah batas' in b for b in blockers))
+        request = self.ask()   # harga yang sudah diketik ikut diajukan tanpa mengetik ulang
+        self.assertEqual(request.state, 'pending')
+        request.with_user(self.approver_l1).decide('approve')
+        order.action_quotation_sent()
+
+    def test_21_hold_can_be_off(self):
+        self.env['clickerp.quotation.layout'].search([('company_id', '=', self.company.id)]).unlink()
+        self.env['clickerp.quotation.layout'].create({'company_id': self.company.id, 'hold_below_limit': False})
+        self.line.price_unit = self.floor * 0.5
+        self.send()
+        self.assertEqual(self.order.state, 'sent')
+
+    def test_22_sent_price_survives_cost_rise(self):
+        self.line.price_unit = self.floor
+        self.send()
+        self.sheet(self.product, cost=15 * M)
+        order = self.order.with_user(self.seller)
+        order.invalidate_recordset()
+        self.assertTrue(self.line._quote_limit()['below'], 'biaya memang sudah naik')
+        self.assertFalse(order.quote_hold_note)
+        self.line.with_user(self.seller).price_unit = self.floor * 0.99
+        with self.assertRaises(UserError):
+            order.action_confirm()
+        self.line.with_user(self.seller).price_unit = self.floor
+        order.action_confirm()
+
+    def test_23_new_quantity_is_checked_again(self):
+        self.line.price_unit = self.floor
+        self.send()
+        self.line.with_user(self.seller).product_uom_qty = 3
+        self.assertFalse(self.line.quote_cleared_price)
+
+    def test_24_marks_are_protected(self):
+        with self.assertRaises(AccessError):
+            self.line.with_user(self.seller).quote_cleared_price = 1
+        with self.assertRaises(AccessError):
+            self.env['clickerp.quotation.discount'].with_user(self.seller).create({'order_id': self.order.id})
+        request = self.ask(price=self.floor * 0.97)
+        with self.assertRaises(AccessError):
+            request.with_user(self.approver_l1).write({'state': 'approved'})
+        with self.assertRaises(AccessError):
+            request.with_user(self.approver_l1).unlink()
+        with self.assertRaises(AccessError):
+            request.with_user(self.other).check_access('read')
+        with self.assertRaises(AccessError):
+            request.with_user(self.seller).read(['net_profit'])
+
+    def test_25_enforce_mode(self):
+        """Mode tegas menolak harga di bawah harga disetujui, kecuali lewat diskon yang disetujui."""
+        product = self.ready_product(approved=18 * M, name='Mesin Mode Tegas')
+        product.write({'taxes_id': [(5, 0, 0)]})
+        order = self.quote_for(product, price=18 * M)
+        self.set_mode('enforce')
+        with self.assertRaises(UserError):
+            order.order_line.with_user(self.seller).price_unit = 17.5 * M
+        request = self.ask(price=17.5 * M, order=order)
+        request.with_user(self.approver_l2).decide('approve')
+        self.assertEqual(order.order_line._quote_net_price(), 17.5 * M)
+
+    def test_26_copy_starts_clean(self):
+        self.ask(price=self.floor * 0.97).with_user(self.approver_l1).decide('approve')
+        copy = self.order.copy()
+        self.assertFalse(copy.quote_revision or copy.discount_ids or copy.order_line.sudo().pi_price_override_id or copy.order_line.quote_cleared_price)
+
+    def test_27_pdf_shows_revision(self):
+        self.send()
+        self.ask(discount=5)
+        html = self.env['ir.actions.report']._render_qweb_html('sale.report_saleorder', self.order.ids)[0].decode()
+        self.assertIn('Rev. 1', html)
+
+    def test_28_finished_field_work_is_not_held(self):
+        if 'fsm_sale_order_id' not in self.env.get('project.task', self.env['res.partner'])._fields:
+            self.skipTest('modul layanan lapangan tidak terpasang')
+        self.line.price_unit = self.floor * 0.5
+        self.assertTrue(self.order._quote_held_lines())
+        self.env['project.task'].create({'name': 'Tugas Uji', 'project_id': self.env['project.project'].create({'name': 'Proyek Uji'}).id,
+                                         'fsm_sale_order_id': self.order.id})
+        self.order.with_user(self.seller).action_confirm()
+        self.assertEqual(self.order.state, 'sale')

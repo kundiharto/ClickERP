@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_discount_wizard_form" model="ir.ui.view">
+        <field name="name">clickerp.quotation.discount.wizard.form</field>
+        <field name="model">clickerp.quotation.discount.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Ajukan Diskon">
+                <field name="currency_id" invisible="1"/>
+                <field name="needs_approval" invisible="1"/>
+                <p class="text-muted">Isi Disc.% atau Harga Baru; yang satu mengisi yang lain. Harga di atas batas langsung berlaku.</p>
+                <group>
+                    <group><field name="percent"/></group>
+                    <group><field name="amount_cut"/></group>
+                </group>
+                <field name="line_ids" nolabel="1">
+                    <list editable="bottom" create="0" delete="0">
+                        <field name="currency_id" column_invisible="1"/>
+                        <field name="is_held" column_invisible="1"/>
+                        <field name="product_id" string="Produk"/>
+                        <field name="qty" width="60px"/>
+                        <field name="current_price" width="125px"/>
+                        <field name="discount" width="65px"/>
+                        <field name="target_price" width="125px"/>
+                        <field name="floor_price" width="125px" optional="show"/>
+                        <field name="status" widget="badge" width="185px" decoration-success="status == 'direct'" decoration-warning="status == 'l1'"
+                               decoration-danger="status == 'l2'" decoration-muted="status == 'same'"/>
+                    </list>
+                </field>
+                <group invisible="not needs_approval">
+                    <group>
+                        <field name="reason_code" required="needs_approval"/>
+                        <field name="competitor_ref" invisible="reason_code != 'competitor'" placeholder="Nama pesaing dan harganya"/>
+                    </group>
+                    <group><field name="reason_note" required="reason_code == 'other'" placeholder="Hal yang perlu diketahui penyetuju"/></group>
+                </group>
+                <footer>
+                    <button name="action_submit" type="object" string="Ajukan" class="btn-primary" invisible="not needs_approval"/>
+                    <button name="action_submit" type="object" string="Terapkan Diskon" class="btn-primary" invisible="needs_approval"/>
+                    <button special="cancel" string="Batal"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="view_discount_form" model="ir.ui.view">
+        <field name="name">clickerp.quotation.discount.form</field>
+        <field name="model">clickerp.quotation.discount</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0">
+                <header>
+                    <field name="can_decide" invisible="1"/>
+                    <button name="action_approve" type="object" string="Setujui" class="oe_highlight" invisible="not can_decide"/>
+                    <button name="action_reject" type="object" string="Tolak" invisible="not can_decide"/>
+                    <button name="action_open_order" type="object" string="Buka Penawaran" groups="sales_team.group_sale_salesman"/>
+                    <button name="action_cancel_request" type="object" string="Tarik Pengajuan" invisible="state != 'pending' or submitter_id != uid"/>
+                    <field name="state" widget="statusbar" statusbar_visible="pending,approved"/>
+                </header>
+                <sheet>
+                    <field name="currency_id" invisible="1"/>
+                    <div class="oe_title"><h1><field name="display_name"/></h1></div>
+                    <group>
+                        <group string="Permintaan">
+                            <field name="partner_id"/><field name="submitter_id"/>
+                            <field name="reason_code" invisible="not reason_code"/><field name="competitor_ref" invisible="not competitor_ref"/>
+                            <field name="reason_note" invisible="not reason_note"/>
+                        </group>
+                        <group string="Dampak">
+                            <field name="amount_cut"/><field name="amount_new"/>
+                            <field name="net_profit" groups="clickerp_pi_core.group_pi_cost" decoration-danger="net_profit &lt; 0"/>
+                            <field name="tier" invisible="not tier"/><field name="revision" invisible="not revision"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-warning" role="alert" groups="clickerp_pi_core.group_pi_cost" invisible="not cost_missing">
+                        Biaya sebagian produk belum diketahui, jadi proyeksi laba belum lengkap.
+                    </div>
+                    <field name="line_ids">
+                        <list create="0" delete="0" edit="0">
+                            <field name="currency_id" column_invisible="1"/><field name="cost_known" column_invisible="1" groups="clickerp_pi_core.group_pi_cost"/>
+                            <field name="limit_known" column_invisible="1"/>
+                            <field name="product_id"/><field name="qty"/><field name="uom_id" groups="uom.group_uom"/>
+                            <field name="old_price"/><field name="new_discount"/><field name="new_price"/>
+                            <field name="floor_price"/><field name="gap_pct"/>
+                            <field name="margin_pct" groups="clickerp_pi_core.group_pi_cost" invisible="not cost_known"/>
+                            <field name="net_profit" groups="clickerp_pi_core.group_pi_cost" invisible="not cost_known" decoration-danger="net_profit &lt; 0"/>
+                            <field name="tier"/>
+                        </list>
+                    </field>
+                    <group>
+                        <field name="decision_note" readonly="not can_decide" invisible="not can_decide and not decision_note" placeholder="Wajib diisi bila menolak"/>
+                        <field name="decided_by" invisible="not decided_by"/><field name="decided_at" invisible="not decided_at"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_discount_list" model="ir.ui.view">
+        <field name="name">clickerp.quotation.discount.list</field>
+        <field name="model">clickerp.quotation.discount</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0">
+                <field name="currency_id" column_invisible="1"/>
+                <field name="create_date" string="Diajukan"/><field name="order_name"/><field name="partner_id"/><field name="amount_cut"/>
+                <field name="submitter_id" widget="many2one_avatar_user"/><field name="decided_by" optional="show"/><field name="revision" optional="hide"/>
+                <field name="state" widget="badge" decoration-success="state in ('approved', 'direct')" decoration-warning="state == 'pending'" decoration-danger="state == 'rejected'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_discount_search" model="ir.ui.view">
+        <field name="name">clickerp.quotation.discount.search</field>
+        <field name="model">clickerp.quotation.discount</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="order_id"/><field name="partner_id"/>
+                <filter name="pending" string="Menunggu Keputusan" domain="[('state', '=', 'pending')]"/>
+                <filter name="to_review" string="Perlu Saya Putuskan" domain="[('state', '=', 'pending'), ('approval_request_id.approver_ids', 'any', [('user_id', '=', uid), ('status', '=', 'pending')])]"/>
+                <filter name="mine" string="Pengajuan Saya" domain="[('submitter_id', '=', uid)]"/>
+                <group><filter name="by_state" string="Status" context="{'group_by': 'state'}"/></group>
+            </search>
+        </field>
+    </record>
+    <record id="action_discount" model="ir.actions.act_window">
+        <field name="name">Pengajuan Diskon</field>
+        <field name="res_model">clickerp.quotation.discount</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada pengajuan diskon</p>
+            <p>Buka penawaran, lalu klik “Ajukan Diskon”.</p>
+        </field>
+    </record>
+    <menuitem id="menu_discount" name="Pengajuan Diskon" parent="sale.sale_order_menu" action="action_discount" sequence="80"
+              groups="sales_team.group_sale_salesman,clickerp_pi_pricing.group_pricing_approve_l1"/>
+
+    <!-- Antrean penyetuju tetap di halaman Persetujuan yang sudah ada -->
+    <record id="view_request_form_discount" model="ir.ui.view">
+        <field name="name">clickerp.approval.request.form.discount</field>
+        <field name="model">clickerp.approval.request</field>
+        <field name="inherit_id" ref="clickerp_pi_pricing.view_request_form_pricing"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/notebook" position="before">
+                <field name="discount_id" invisible="1"/>
+                <field name="discount_currency_id" invisible="1"/>
+                <group string="Diskon Penawaran" name="quotation_discount" invisible="not discount_id">
+                    <group>
+                        <field name="discount_partner_id" string="Pelanggan"/><field name="discount_reason_code" string="Alasan"/>
+                        <field name="discount_reason_note" string="Catatan Pemohon" invisible="not discount_reason_note"/>
+                        <field name="discount_competitor_ref" string="Referensi Pesaing" invisible="not discount_competitor_ref"/>
+                        <field name="discount_decision_note" string="Catatan Keputusan" readonly="not can_approve" placeholder="Wajib diisi bila menolak"/>
+                    </group>
+                    <group>
+                        <field name="discount_amount_cut"/>
+                        <field name="discount_net_profit" string="Proyeksi Laba Bersih" groups="clickerp_pi_core.group_pi_cost" decoration-danger="discount_net_profit &lt; 0"/>
+                        <field name="discount_cost_missing" string="Ada Biaya Belum Diketahui" groups="clickerp_pi_core.group_pi_cost" invisible="not discount_cost_missing"/>
+                        <field name="discount_tier" string="Tingkat Persetujuan"/>
+                    </group>
+                    <field name="discount_line_ids" nolabel="1" colspan="2" readonly="1">
+                        <list create="0" delete="0" edit="0">
+                            <field name="currency_id" column_invisible="1"/><field name="cost_known" column_invisible="1" groups="clickerp_pi_core.group_pi_cost"/>
+                            <field name="product_id"/><field name="qty"/><field name="old_price"/><field name="new_price"/><field name="floor_price"/><field name="gap_pct"/>
+                            <field name="margin_pct" groups="clickerp_pi_core.group_pi_cost" invisible="not cost_known"/>
+                        </list>
+                    </field>
+                </group>
+            </xpath>
+            <xpath expr="//button[@name='action_force_approve']" position="attributes">
+                <attribute name="invisible">state != 'pending' or not is_officer or price_override_id or discount_id</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_override_form_discount" model="ir.ui.view">
+        <field name="name">pi.price.override.form.discount</field>
+        <field name="model">pi.price.override</field>
+        <field name="inherit_id" ref="clickerp_pi_pricing.view_override_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="before"><field name="discount_id" invisible="not discount_id"/></xpath>
+            <xpath expr="//field[@name='inquiry_id']" position="attributes"><attribute name="invisible">not inquiry_id</attribute></xpath>
+        </field>
+    </record>
+</odoo>
