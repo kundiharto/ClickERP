@@ -9,7 +9,7 @@ import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
 
 <InfoBab
   tujuan="Setelah bab ini Anda bisa menyiapkan data gaji yang lengkap, menambah tunjangan atau potongan, dan menjelaskan isi slip gaji."
-  peran="Manajer SDM"
+  peran="Staf SDM atau Manajer SDM"
   letak="Payroll ▸ Slip Gaji"
   waktu="15 menit"
 >
@@ -107,7 +107,7 @@ Tarif dan aturan bisa berubah. Periksa hasil hitungannya sebelum membayar gaji s
 
 | Yang terjadi | Penyebab | Cara mengatasi |
 |---|---|---|
-| **Akses Eror** saat mengeklik **Lanjutkan** | Pay run membutuhkan peran **Manajer SDM** | Minta administrator mengubah perannya |
+| Pay run tidak bisa divalidasi karena masih ada peringatan | Hanya **Manajer SDM** yang boleh melewatinya | Bereskan peringatannya, atau minta Manajer SDM memvalidasi |
 | Tunjangan tidak muncul di slip | **Tanggal Mulai** sesudah periode slip, atau slip dihitung lebih dulu | Perbaiki tanggalnya, lalu klik **Hitung** di slip itu |
 | "Rekening bank karyawan belum diisi" | Rekening di tab **Pribadi** kosong | Isi rekeningnya, atau bayar dengan mode **Manual** |
 | Ada dua pilihan **Bonus** | Satu milik struktur Indonesia, satu milik struktur lain | Pakai **Tunjangan Tidak Tetap** agar tidak tertukar |

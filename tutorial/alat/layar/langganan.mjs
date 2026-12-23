@@ -1,4 +1,4 @@
-// Bab "Langganan": klinik berlangganan servis 4 AC per tahun. Mulai dari "awal" setelah alat/data/50_penjualan_pemasaran.py.
+// Bab "Langganan": klinik berlangganan servis 4 AC per tahun. Mulai dari titik simpan "jual": "dipajaki" ditambah alat/data/50_penjualan_pemasaran.py.
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { alur, baru, isiBaris, menuKiri, muatUlang, pastikan, pilih, simpanForm, tenang } from './pustaka.mjs';

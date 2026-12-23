@@ -54,8 +54,7 @@ for kunci, nama, jabatan, bagian, peran in ORANG:
         "name": nama, "user_id": user.id, "department_id": dept.id, "job_title": jabatan, "work_email": user.email, "tz": wib,
     })
     orang[kunci] = user
-# Tidak ada paket peran yang memuat dua hak ini, jadi diberikan langsung kepada orangnya.
-orang["ratna"].write({"group_ids": [(4, env.ref("clickerp_pi_core.group_pi_pricing_approver").id)]})
+# Tidak ada paket peran yang memuat hak ini, jadi diberikan langsung kepada orangnya.
 orang["fajar"].write({"group_ids": [(4, env.ref("clickerp_pi_core.group_pi_technical").id)]})
 
 # --- Pelanggan dan pemasok -----------------------------------------------------------------------------------------
