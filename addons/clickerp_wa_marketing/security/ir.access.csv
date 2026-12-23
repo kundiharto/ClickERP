@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_wa_campaign_approver,wa.campaign.approver,marketing.campaign,clickerp_wa_hub.group_wa_manager,r,
+access_wa_activity_approver,wa.activity.approver,marketing.activity,clickerp_wa_hub.group_wa_manager,r,
+access_wa_auto_control,wa.auto.control,clickerp.wa.auto.control,clickerp_wa_hub.group_wa_manager,cru,"[('create_uid', '=', user.id)]"
+access_wa_auto_control_line,wa.auto.control.line,clickerp.wa.auto.control.line,clickerp_wa_hub.group_wa_manager,cr,"[('create_uid', '=', user.id)]"

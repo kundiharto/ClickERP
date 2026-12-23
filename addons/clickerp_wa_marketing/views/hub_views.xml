@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_wa_inbox_form_auto" model="ir.ui.view">
+        <field name="name">clickerp.wa.inbox.form.auto</field>
+        <field name="model">clickerp.wa.inbox</field>
+        <field name="inherit_id" ref="clickerp_wa_hub.view_wa_inbox_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='business_sunday']/.." position="after">
+                <group string="Kirim Otomatis (Kampanye)">
+                    <field name="auto_daily_limit"/><field name="auto_promo_limit"/><field name="auto_gap_seconds"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_wa_log_list_auto" model="ir.ui.view">
+        <field name="name">clickerp.wa.dispatch.log.list.auto</field>
+        <field name="model">clickerp.wa.dispatch.log</field>
+        <field name="inherit_id" ref="clickerp_wa_hub.view_wa_log_list"/>
+        <field name="arch" type="xml">
+            <field name="message_category" position="after"><field name="marketing_campaign_id" optional="show"/></field>
+        </field>
+    </record>
+    <record id="view_wa_log_form_auto" model="ir.ui.view">
+        <field name="name">clickerp.wa.dispatch.log.form.auto</field>
+        <field name="model">clickerp.wa.dispatch.log</field>
+        <field name="inherit_id" ref="clickerp_wa_hub.view_wa_log_form"/>
+        <field name="arch" type="xml">
+            <field name="fallback_warning" position="after"><field name="marketing_campaign_id" invisible="not is_automated"/><field name="is_automated" invisible="1"/></field>
+        </field>
+    </record>
+    <record id="view_wa_log_search_auto" model="ir.ui.view">
+        <field name="name">clickerp.wa.dispatch.log.search.auto</field>
+        <field name="model">clickerp.wa.dispatch.log</field>
+        <field name="inherit_id" ref="clickerp_wa_hub.view_wa_log_search"/>
+        <field name="arch" type="xml">
+            <filter name="behalf" position="after"><filter name="automated" string="Dari Kampanye" domain="[('is_automated', '=', True)]"/></filter>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Prioritas rendah: template kampanye tidak boleh terpilih sendiri saat staf mengirim manual dari dokumen. -->
+    <record id="template_quotation_followup" model="clickerp.wa.template">
+        <field name="name">Penawaran: Tindak Lanjut Kampanye</field>
+        <field name="binding_id" ref="clickerp_wa_hub.binding_sale"/>
+        <field name="message_category">negotiation</field>
+        <field name="recipient_role">customer</field>
+        <field name="condition_facts">stage=quotation</field>
+        <field name="priority">-100</field>
+        <field name="required_vars">nomor,total</field>
+        <field name="optional_fallbacks">nama=Bapak/Ibu
+barang=barang yang Anda minta</field>
+        <field name="smart_link_scope">portal</field>
+        <field name="official_params">nama,nomor,barang,total</field>
+        <field name="body">Halo {{nama}}, apakah penawaran *{{nomor}}* untuk {{barang}} sudah sempat dilihat?
+
+Total: *{{total}}*
+Rinciannya: {{tautan}}
+
+Bila ada yang perlu disesuaikan, balas saja pesan ini.
+{{pengirim}}, {{perusahaan}}</field>
+    </record>
+    <!-- [isi] sengaja belum terisi: pesan ditolak sampai isinya diganti. -->
+    <record id="template_promo" model="clickerp.wa.template">
+        <field name="name">Promosi: Isi Pesan Anda</field>
+        <field name="binding_id" ref="clickerp_wa_hub.binding_partner"/>
+        <field name="message_category">marketing</field>
+        <field name="recipient_role">any</field>
+        <field name="priority">-2000</field>
+        <field name="optional_fallbacks">nama=Bapak/Ibu</field>
+        <field name="respect_business_hours" eval="True"/>
+        <field name="official_params">nama</field>
+        <field name="body">Halo {{nama}},
+
+[isi]
+
+{{pengirim}}, {{perusahaan}}
+Balas STOP bila tidak ingin menerima promosi.</field>
+    </record>
+</odoo>

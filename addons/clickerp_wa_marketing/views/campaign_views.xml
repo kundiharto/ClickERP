@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_activity_form_wa" model="ir.ui.view">
+        <field name="name">marketing.activity.form.whatsapp</field>
+        <field name="model">marketing.activity</field>
+        <field name="inherit_id" ref="clickerp_marketing_automation.view_activity_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='sms_body']/.." position="after">
+                <group string="WhatsApp" name="whatsapp" invisible="activity_type != 'send_whatsapp'">
+                    <field name="wa_template_id" required="activity_type == 'send_whatsapp'" options="{'no_create': True}"/>
+                    <field name="wa_category" invisible="not wa_template_id"/>
+                    <field name="wa_inbox_id" options="{'no_create': True, 'no_open': True}" placeholder="Otomatis"/>
+                    <field name="wa_valid_days"/>
+                    <field name="wa_recheck_filter"/>
+                    <field name="wa_body" colspan="2" invisible="not wa_template_id"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_campaign_form_wa" model="ir.ui.view">
+        <field name="name">marketing.campaign.form.whatsapp</field>
+        <field name="model">marketing.campaign</field>
+        <field name="inherit_id" ref="clickerp_marketing_automation.view_campaign_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_open_workflow']" position="after">
+                <button name="action_wa_go_live" type="object" string="Aktifkan Kirim WhatsApp" invisible="not has_whatsapp or wa_state != 'dry_run' or state == 'running'"
+                        confirm="Setelah kampanye dimulai, pesan WhatsApp dikirim ke pelanggan atas nama Anda. Lanjutkan?"/>
+                <button name="action_wa_approve" type="object" string="Setujui Promosi" class="btn-primary" invisible="wa_state != 'waiting'" groups="clickerp_wa_hub.group_wa_manager"
+                        confirm="Promosi ini akan dikirim ke pelanggan setelah kampanye dimulai. Setujui?"/>
+                <button name="action_wa_dry_run" type="object" string="Kembali ke Uji Coba" invisible="not has_whatsapp or wa_state == 'dry_run'"
+                        confirm="Pesan WhatsApp yang masih antre dibatalkan. Lanjutkan?"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_whatsapp" type="object" class="oe_stat_button" icon="chat_bubble" invisible="wa_count == 0">
+                    <field name="wa_count" widget="statinfo" string="WhatsApp"/>
+                </button>
+            </xpath>
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="has_whatsapp" invisible="1"/>
+                <field name="wa_state" widget="badge" invisible="not has_whatsapp" decoration-success="wa_state == 'live'" decoration-warning="wa_state == 'waiting'"/>
+                <field name="wa_approved_by_id" invisible="not wa_approved_by_id"/>
+            </xpath>
+            <xpath expr="//sheet/group" position="before">
+                <div class="alert alert-warning" role="alert" invisible="not wa_notice"><field name="wa_notice" readonly="1" nolabel="1"/></div>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Layar ringkas untuk penyetuju yang tidak memakai Otomasi Pemasaran -->
+    <record id="view_campaign_form_wa_approval" model="ir.ui.view">
+        <field name="name">marketing.campaign.form.whatsapp.approval</field>
+        <field name="model">marketing.campaign</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <header>
+                    <button name="action_wa_approve" type="object" string="Setujui Promosi" class="btn-primary" invisible="wa_state != 'waiting'"
+                            confirm="Promosi ini akan dikirim ke pelanggan setelah kampanye dimulai. Setujui?"/>
+                    <button name="action_wa_dry_run" type="object" string="Kembalikan ke Uji Coba" invisible="wa_state == 'dry_run'"/>
+                    <field name="wa_state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <div class="alert alert-warning" role="alert" invisible="not wa_notice"><field name="wa_notice" nolabel="1"/></div>
+                    <group>
+                        <group><field name="user_id"/><field name="model_id" string="Penerima dari"/><field name="wa_audience"/></group>
+                        <group><field name="wa_approved_by_id"/><field name="wa_approved_at"/></group>
+                    </group>
+                    <field name="activity_ids" domain="[('activity_type', '=', 'send_whatsapp')]">
+                        <list><field name="name"/><field name="activity_type"/><field name="wa_template_id"/><field name="wa_category"/><field name="wa_inbox_id"/><field name="wa_body"/></list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_campaign_list_wa_approval" model="ir.ui.view">
+        <field name="name">marketing.campaign.list.whatsapp.approval</field>
+        <field name="model">marketing.campaign</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0"><field name="name"/><field name="user_id"/><field name="wa_state" widget="badge" decoration-warning="wa_state == 'waiting'" decoration-success="wa_state == 'live'"/></list>
+        </field>
+    </record>
+    <record id="action_wa_approval" model="ir.actions.act_window">
+        <field name="name">Persetujuan Promosi</field>
+        <field name="res_model">marketing.campaign</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('wa_state', '!=', 'dry_run')]</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Tidak ada promosi yang menunggu</p>
+            <p>Promosi muncul di sini setelah penanggung jawab kampanye mengeklik “Aktifkan Kirim WhatsApp”. Baca isi dan jumlah penerimanya sebelum menyetujui.</p></field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('view_campaign_list_wa_approval')}), (0, 0, {'view_mode': 'form', 'view_id': ref('view_campaign_form_wa_approval')})]"/>
+    </record>
+    <menuitem id="menu_wa_approval" name="Persetujuan Promosi" parent="clickerp_wa_hub.menu_wa_root" action="action_wa_approval" sequence="25" groups="clickerp_wa_hub.group_wa_manager"/>
+
+    <record id="clickerp_marketing_automation.action_activity_stats" model="ir.actions.act_window">
+        <field name="domain">[('activity_type', 'in', ('send_email', 'send_sms', 'send_whatsapp'))]</field>
+    </record>
+</odoo>

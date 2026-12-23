@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Satu spanduk saja: kampanye WhatsApp memakai panduannya sendiri di bawah. -->
+    <record id="clickerp_marketing_automation.guide_campaign_draft" model="clickerp.guide.rule">
+        <field name="domain">[('state', '=', 'draft'), '!', ('activity_ids.activity_type', '=', 'send_whatsapp')]</field>
+    </record>
+    <record id="guide_wa_campaign_dry" model="clickerp.guide.rule">
+        <field name="code">guide_wa_campaign_dry</field>
+        <field name="model_id" search="[('model', '=', 'marketing.campaign')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('activity_ids.activity_type', '=', 'send_whatsapp'), ('wa_state', '=', 'dry_run'), ('state', '!=', 'running')]</field>
+        <field name="level">action</field>
+        <field name="sequence">5</field>
+        <field name="title">WhatsApp masih Uji Coba</field>
+        <field name="body">Pesan hanya dicatat, tidak dikirim ke pelanggan.</field>
+        <field name="steps">Klik “Tes” untuk melihat pesannya pada satu dokumen
+Bereskan catatan di kotak kuning, bila ada
+Klik “Aktifkan Kirim WhatsApp”
+Klik “Mulai”</field>
+        <field name="highlight_buttons">action_open_test_wizard,action_wa_go_live</field>
+    </record>
+    <record id="guide_wa_campaign_dry_running" model="clickerp.guide.rule">
+        <field name="code">guide_wa_campaign_dry_running</field>
+        <field name="model_id" search="[('model', '=', 'marketing.campaign')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('activity_ids.activity_type', '=', 'send_whatsapp'), ('wa_state', '=', 'dry_run'), ('state', '=', 'running')]</field>
+        <field name="level">warning</field>
+        <field name="sequence">5</field>
+        <field name="title">Berjalan sebagai Uji Coba</field>
+        <field name="body">WhatsApp di kampanye ini dicatat saja. Peserta uji coba didaftarkan lagi setelah kirim sungguhan aktif.</field>
+        <field name="steps">Klik “Hentikan”
+Klik “Aktifkan Kirim WhatsApp”
+Klik “Mulai”</field>
+        <field name="highlight_buttons">action_stop</field>
+    </record>
+    <record id="guide_wa_campaign_waiting" model="clickerp.guide.rule">
+        <field name="code">guide_wa_campaign_waiting</field>
+        <field name="model_id" search="[('model', '=', 'marketing.campaign')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('wa_state', '=', 'waiting')]</field>
+        <field name="level">action</field>
+        <field name="sequence">4</field>
+        <field name="title">Promosi menunggu persetujuan</field>
+        <field name="body">Pengelola WhatsApp lain perlu membaca isi dan penerimanya. Mengubah isi berarti meminta persetujuan lagi.</field>
+        <field name="steps">Pengelola WhatsApp membuka WhatsApp ▸ Persetujuan Promosi
+Baca isi pesan dan jumlah penerima
+Klik “Setujui Promosi”</field>
+        <field name="highlight_buttons">action_wa_approve</field>
+    </record>
+    <record id="guide_wa_activity" model="clickerp.guide.rule">
+        <field name="code">guide_wa_activity</field>
+        <field name="model_id" search="[('model', '=', 'marketing.activity')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('activity_type', '=', 'send_whatsapp'), ('wa_template_id', '=', False)]</field>
+        <field name="level">action</field>
+        <field name="sequence">10</field>
+        <field name="title">Pilih template pesan</field>
+        <field name="body">Nomor pengirim dipilih otomatis. Batas harian dan jeda mengikuti pengaturan nomornya.</field>
+        <field name="steps">Pilih “Template WhatsApp”</field>
+        <field name="highlight_fields">wa_template_id</field>
+    </record>
+</odoo>
