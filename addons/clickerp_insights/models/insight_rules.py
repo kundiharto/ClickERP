@@ -100,10 +100,12 @@ def slow_stock(env):
                                           limit=2000)
     if not prods:
         return None
-    value = sum(p.qty_available * p.standard_price for p in prods)
+    # Harga beli hanya untuk yang berhak; peran lain tetap mendapat daftarnya tanpa nilai rupiah.
+    sees_cost = prods.has_field_access(prods._fields['standard_price'], 'read')
+    value = sum(p.qty_available * p.standard_price for p in prods) if sees_cost else None
     return _result(
         f'{len(prods)} produk belum terjual dalam 30 hari terakhir',
-        f'Bundel atau beri diskon untuk mengosongkan ruang gudang. Nilai stok tertahan sekitar {_money(env, value)}.',
+        'Bundel atau beri diskon untuk mengosongkan ruang gudang.' + (f' Nilai stok tertahan sekitar {_money(env, value)}.' if sees_cost else ''),
         'info', 'product.product', [('id', 'in', prods.ids[:MAX_IDS])], len(prods), value,
         'Tampilkan produk yang tidak terjual 30 hari terakhir berikut stok dan nilainya, lalu usulkan bundel atau diskon.')
 

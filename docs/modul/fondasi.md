@@ -102,6 +102,7 @@ Bagian yang dipakai bersama oleh seluruh aplikasi. Asisten AI dibahas di [Penyed
 
 - Sepuluh peran siap pakai
 - Penghubung antarmodul
+- Pengayaan lead lewat layanan luar mati sampai Administrator menyalakannya
 - [Rincian izin](../IZIN_DAN_PERAN.md) dan [konvensi integrasi](../KONVENSI_INTEGRASI.md)
 
 ## Merek dan tema

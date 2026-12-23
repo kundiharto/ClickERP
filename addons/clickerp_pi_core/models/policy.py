@@ -35,7 +35,8 @@ class EligibilityPolicy(models.Model):
     mandatory_locked = fields.Boolean('Terkunci', compute='_compute_locked')
     required_clause = fields.Char('Klausa Wajib', help='Ditulis pada penawaran bila hasilnya Bersyarat.')
     message_template = fields.Char('Pesan Khusus')
-    margin_floor_pct = fields.Float('Batas Margin Minimum %', help='Hanya untuk R14. 0 = belum ditetapkan (tidak diperiksa).')
+    margin_floor_pct = fields.Float('Batas Margin Minimum %', groups='clickerp_pi_core.group_pi_cost,clickerp_pi_core.group_pi_governance_admin',
+                                    help='Hanya untuk R14. 0 = belum ditetapkan (tidak diperiksa).')
     active = fields.Boolean(default=True)
     company_id = fields.Many2one('res.company', 'Perusahaan', required=True, default=lambda s: s.env.company)
 
