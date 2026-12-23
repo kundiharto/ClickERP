@@ -1,0 +1,121 @@
+---
+title: Penawaran dan pesanan
+description: Membuat penawaran, memberi diskon, mengirimkannya, lalu mengubahnya menjadi pesanan penjualan di ClickERP.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa membuat penawaran, mengirimnya ke pelanggan, dan mengubahnya menjadi pesanan yang siap dikerjakan gudang."
+  peran="Staf Penjualan & Pemasaran"
+  letak="Penjualan ▸ Order ▸ Penawaran"
+  waktu="10 menit"
+>
+- Pelanggan dan produknya sudah ada. Di latihan ini keduanya berasal dari [perusahaan contoh](../../mulai/perusahaan-contoh/).
+- Anda masuk sebagai Dimas, staf penjualan.
+</InfoBab>
+
+Laras dari PT Klinik Sehat Bersama ingin membeli 4 AC dan 10 pembersih udara, lengkap dengan pemasangan AC. Dimas sudah menjanjikan diskon 5% untuk pembersih udaranya.
+
+## Penawaran atau pesanan?
+
+Keduanya dokumen yang sama dengan status berbeda. Selama masih penawaran, stok dan keuangan belum tersentuh.
+
+| Status | Artinya | Yang terjadi |
+|---|---|---|
+| **Penawaran** | Masih disusun | Bebas diubah |
+| **Penawaran Terkirim** | Sudah dikirim ke pelanggan | Masih bisa diubah |
+| **Order Penjualan** | Pelanggan setuju | Gudang mendapat tugas kirim, faktur bisa dibuat |
+
+## Membuat penawaran
+
+<Steps>
+1. Klik **Penjualan** di menu kiri, lalu klik **Baru**.
+
+   <Layar nama="penjualan/01-daftar" alt="Daftar penawaran dengan menu Penjualan ditandai nomor 1 dan tombol Baru ditandai nomor 2" ket="Daftar ini memuat penawaran milik Anda sendiri. Untuk melihat semuanya, hapus saringan Penawaran Saya." />
+
+2. Di **Pelanggan**, ketik `klinik`, lalu pilih **PT Klinik Sehat Bersama**. Alamat dan **Termin Pembayaran** 30 Hari terisi sendiri.
+
+   <Layar nama="penjualan/02-pelanggan" alt="Formulir penawaran baru dengan kata klinik diketik di isian Pelanggan dan nama PT Klinik Sehat Bersama muncul sebagai pilihan" />
+
+3. Klik **Tambahkan Baris**, lalu isi tiga baris ini. Cukup ketik sebagian nama produk. Harga dan pajaknya terisi sendiri.
+
+   | Produk | Kuantitas | Disc.% |
+   |---|--:|--:|
+   | AC Split 1 PK | 4 | |
+   | Pembersih Udara SK-200 | 10 | 5 |
+   | Jasa Pemasangan AC | 4 | |
+
+4. Klik ikon awan di atas formulir untuk menyimpan. Penawaran mendapat nomor, misalnya **S00002**.
+</Steps>
+
+<Layar nama="penjualan/03-baris" alt="Tiga baris produk pada penawaran S00002. Kuantitas 10 dan diskon 5 persen ditandai, begitu pula total Rp 45.232.500" ket="1: menambah baris. 2: jumlah barang. 3: diskon dalam persen. 4: total yang akan dibayar pelanggan." />
+
+<Hasil>
+- **Jumlah Sebelum Pajak**: Rp 40.750.000,00
+- **Pajak Barang**: Rp 4.482.500,00
+- **Total**: Rp 45.232.500,00
+</Hasil>
+
+<Aside type="tip" title="Ikon grafik merah di samping jumlah">
+Stok barang itu belum cukup. Klik ikonnya untuk melihat **Stok yang Diprakirakan**. Penawaran tetap boleh dikirim. Barangnya dibeli dan dirakit setelah pelanggan setuju.
+</Aside>
+
+## Mengirim ke pelanggan
+
+Kotak **Langkah Anda** di atas formulir selalu menyebutkan apa yang perlu dilakukan berikutnya.
+
+<Layar nama="penjualan/04-siap-kirim" alt="Penawaran S00002 dengan kotak Langkah Anda, tombol Kirim, dan tombol Konfirmasi yang ditandai nomor" ket="1: petunjuk langkah berikutnya. 2: kirim ke pelanggan. 3: langsung jadikan pesanan bila sudah deal." />
+
+<Steps>
+1. Klik **Kirim**. Email sudah tertulis. Gulir jendelanya ke bawah untuk melihat lampiran PDF penawarannya.
+2. Periksa penerima dan isi pesannya. Ubah bila perlu.
+3. Klik **Kirim** di bagian bawah jendela.
+</Steps>
+
+<Layar nama="penjualan/05-kirim" alt="Jendela email penawaran untuk PT Klinik Sehat Bersama dengan lampiran PDF dan tombol Kirim yang ditandai" />
+
+<Hasil>
+Status di kanan atas berubah menjadi **Penawaran Terkirim**. Email yang dikirim juga tercatat di riwayat, di bagian bawah penawaran.
+</Hasil>
+
+Tombol **Kirim WA** mengirim penawaran yang sama lewat WhatsApp. Administrator perlu menyiapkannya lebih dulu.
+
+## Menjadikan pesanan
+
+Laras membalas dan setuju. Buka lagi penawaran S00002, lalu klik **Konfirmasi**.
+
+<Layar nama="penjualan/06-pesanan" alt="Pesanan S00002 berstatus Order Penjualan dengan tombol Pengiriman 1 di bagian atas" ket="1: tugas pengiriman yang baru dibuat untuk gudang. 2: status sekarang." />
+
+<Hasil>
+- Status menjadi **Order Penjualan**.
+- Tombol **Pengiriman** muncul di atas dengan angka 1. Gudang sudah menerima tugasnya.
+- Kolom **Dikirim** dan **Telah Difakturkan** muncul, keduanya masih 0,00.
+</Hasil>
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| Muncul pesan "Field-field yang diperlukan kurang" | Ada isian wajib yang masih kosong, biasanya **Pelanggan** | Isi bagian yang ditandai merah, lalu ulangi |
+| Kolom **Disc.%** tidak ada | Diskon belum diaktifkan | Minta administrator mencentang **Diskon** di **Penjualan ▸ Konfigurasi ▸ Pengaturan** |
+| Kotak **Langkah Anda** masih menyebut langkah lama | Kotaknya belum diperbarui setelah tombol diklik | Muat ulang halaman |
+| Pesanan terlanjur dikonfirmasi | – | Klik **Batal**, pilih **Ya, batalkan pesanan**, lalu **Tetapkan jadi Penawaran** |
+| Pelanggan tidak menerima email | Alamat email kosong atau salah, atau server email belum disiapkan | Periksa email di kontak pelanggan, lalu tanyakan ke administrator |
+
+## Latihan
+
+Buat penawaran untuk **CV Kopi Sudut Kota**: 1 AC Split 1 PK dan 1 Jasa Pemasangan AC, tanpa diskon. Jangan dikonfirmasi.
+
+<details>
+<summary>Cocokkan jawabannya</summary>
+
+Sebelum pajak Rp 4.250.000, pajak Rp 467.500, total **Rp 4.717.500**.
+
+</details>
+
+## Bab terkait
+
+<LinkCard title="Perusahaan contoh dan angka patokan" description="Daftar orang, produk, dan angka yang dipakai di bab ini." href="../../mulai/perusahaan-contoh/" />

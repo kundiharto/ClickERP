@@ -1,0 +1,18 @@
+---
+/** Alur studi kasus. Urutannya memang urutan kerja, jadi bernomor. */
+const langkah = [
+  ['Permintaan', 'Klinik bertanya'], ['Harga', 'Cari pemasok, hitung'], ['Pesanan', 'Rp 45.232.500'], ['Pembelian', 'AC dan komponen'],
+  ['Produksi', 'Rakit 10 unit'], ['Pengiriman', 'Kirim dan pasang'], ['Faktur', 'Tagih, terima bayar'], ['Laporan', 'Laba dan pajak'],
+];
+---
+<ol class="alur not-content">
+  {langkah.map(([judul, isi], i) => <li><span class="no">{i + 1}</span><strong>{judul}</strong><span class="isi">{isi}</span></li>)}
+</ol>
+<style>
+  .alur { list-style: none; margin: 1.5rem 0 2rem; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; border: 1px solid var(--ck-border); border-radius: 16px; overflow: hidden; background: var(--ck-border); }
+  li { display: grid; gap: .1rem; padding: 1rem 1.1rem 1.1rem; background: var(--ck-surface); }
+  .no { font-size: var(--sl-text-sm); font-weight: 700; color: var(--ck-primary-ink); font-variant-numeric: tabular-nums; }
+  strong { color: var(--sl-color-white); }
+  .isi { font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); }
+  @media (max-width: 50rem) { .alur { grid-template-columns: repeat(2, 1fr); } }
+</style>
