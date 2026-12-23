@@ -45,6 +45,15 @@ Di Profil Sales ada tab **Templat Email** dan **Templat WhatsApp**. Teks awal su
 - Tanpa templat pribadi, untuk Pro Forma, dan setelah pesanan dikonfirmasi, yang dipakai adalah templat umum.
 - Penerima, lampiran PDF, izin nomor, dan aturan STOP tetap sama.
 
+**Brosur ikut terkirim**
+
+Brosur produk di penawaran otomatis ikut saat **Kirim** dan **Kirim WA**.
+
+- **Email:** brosur menjadi lampiran sesudah PDF penawaran. Hapus lampirannya bila tidak perlu.
+- **WhatsApp:** tiap brosur menjadi pesan sendiri sesudah pesan penawaran. Matikan **Kirim** pada brosur yang tidak perlu. Brosur batal terkirim bila pesan penawarannya gagal.
+- Yang ikut hanya brosur berstatus **Disetujui** dan masih berlaku di **Product Intelligence ▸ Kreatif**, satu brosur terbaru untuk tiap produk. Satu brosur untuk beberapa produk cukup terkirim sekali.
+- Produk tanpa brosur disebutkan di layar kirim beserta alasannya. Penawaran tetap dapat dikirim. Jasa tidak diperiksa.
+
 **Nomor penawaran:** isi **Format Nomor**, misalnya `Q.{nomor}/QUO/{bulan}/{tahun}`. Kosong berarti nomor tetap seperti sebelumnya.
 
 **Batasan saat ini**
@@ -53,6 +62,7 @@ Di Profil Sales ada tab **Templat Email** dan **Templat WhatsApp**. Teks awal su
 - Kolom Disc.% hanya muncul bila ada baris yang berdiskon.
 - Penawaran lama tidak mendapat Format Nomor baru.
 - Nomor WhatsApp jalur resmi di luar 24 jam tetap memakai template resmi, bukan templat pribadi.
+- Brosur harus PDF, PNG, JPG, atau WebP, paling besar 25 MB. Lewat WhatsApp, brosur perlu alamat publik ClickERP dan tidak dapat dikirim di jalur resmi di luar 24 jam.
 - Email dikirim dari alamat akun salesperson, bukan dari email di Profil Sales.
 
 ## Langganan

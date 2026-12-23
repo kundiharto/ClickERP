@@ -21,6 +21,18 @@
 Klik “Tambahkan baris”. Teks awalnya sudah tersedia.
 Sesuaikan, lihat “Contoh Hasil”, lalu simpan.</field>
     </record>
+    <record id="guide_brochure_asset" model="clickerp.guide.rule">
+        <field name="code">guide_brochure_asset</field>
+        <field name="model_id" ref="clickerp_documents.model_clickerp_documents_document"/>
+        <field name="scope">record</field>
+        <field name="domain">[('pi_asset_type_id.code', '=', 'brochure'), ('pi_creative_state', '=', 'draft')]</field>
+        <field name="level">info</field>
+        <field name="title">Brosur ini akan ikut terkirim bersama penawaran</field>
+        <field name="body">Setelah disetujui, brosur otomatis dilampirkan pada penawaran yang memuat produknya, lewat email dan WhatsApp.</field>
+        <field name="steps">Unggah berkas PDF atau gambar, paling besar 25 MB.
+Isi “Produk Ditampilkan”.
+Ajukan untuk disetujui Manajer Kreatif.</field>
+    </record>
     <record id="guide_quotation_layout_logo" model="clickerp.guide.rule">
         <field name="code">guide_quotation_layout_logo</field>
         <field name="model_id" ref="model_clickerp_quotation_layout"/>

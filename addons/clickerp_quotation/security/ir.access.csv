@@ -11,3 +11,4 @@ access_sales_template_own,sales.template.own,clickerp.sales.template,sales_team.
 access_sales_template_pick,sales.template.pick,clickerp.sales.template,clickerp_quotation.group_pick_salesperson,r,
 access_sales_template_manager,sales.template.manager,clickerp.sales.template,sales_team.group_sale_manager,crud,
 access_quotation_wa_template_pick,quotation.wa.template.pick,clickerp.wa.template,clickerp_quotation.group_pick_salesperson,r,
+access_wa_composer_brochure_user,wa.composer.brochure.user,clickerp.wa.composer.brochure,base.group_user,cru,"[('create_uid', '=', user.id)]"
