@@ -4,7 +4,7 @@ from odoo.exceptions import ValidationError
 from .inbox import CATEGORIES
 
 GENERIC = 'generic'
-MODES = [('disabled', 'Mati'), ('dry_run', 'Uji Coba (tidak dikirim)'), ('manual_only', 'Kirim Manual'), ('auto_enabled', 'Manual + Otomatis (tahap lanjut)')]
+MODES = [('disabled', 'Mati'), ('dry_run', 'Uji Coba (tidak dikirim)'), ('manual_only', 'Kirim Manual'), ('auto_enabled', 'Manual + Otomatis')]
 # Dokumen dari modul yang mungkin tidak terpasang. Didaftarkan hanya bila modelnya ada.
 CONDITIONAL = [
     ('pi.inquiry', 'Inquiry', 'owner_id', 'negotiation', ['clickerp_pi_core.group_pi_governance_admin']),
@@ -35,7 +35,7 @@ class WaModelBinding(models.Model):
     sequence = fields.Integer(default=50)
     dispatch_mode = fields.Selection(MODES, 'Mode Kirim', required=True, default='dry_run', tracking=True,
                                      help='Uji Coba mencatat pesan tanpa menghubungi OmniCRM. Kirim Manual mengirim pesan sungguhan ke pelanggan. '
-                                          'Pesan otomatis baru ada di Tahap 2; sampai saat itu pilihan terakhir sama dengan Kirim Manual.')
+                                          'Manual + Otomatis juga mengizinkan kampanye di Otomasi Pemasaran. Pada mode lain, kampanye hanya mencatat uji coba.')
     owner_field = fields.Char('Field Penanggung Jawab', readonly=True)
     default_category = fields.Selection(CATEGORIES, 'Jenis Pesan Bawaan', required=True, default='transactional')
     free_group_ids = fields.Many2many('res.groups', string='Boleh Kirim Milik Siapa Pun',

@@ -121,7 +121,7 @@ class WaAccess(models.AbstractModel):
 
     # ------------------------------------------------------------------ pilih nomor otomatis, tiga tingkat
     @api.model
-    def _resolve(self, user, record, category=None):
+    def _resolve(self, user, record, category=None, **limits):
         """Tingkat 1: nomor sendiri. Tingkat 2: nomor penanggung jawab lewat delegasi. Tingkat 3: nomor departemen (ditandai kuning)."""
         env = self.env
         document = self._document(user, record)
@@ -131,7 +131,7 @@ class WaAccess(models.AbstractModel):
         wanted = DEPARTMENTS.get(record._name, DEFAULT_DEPARTMENTS)
         options, denied = [], []
         for inbox in inboxes:
-            result = self._evaluate(user, record, inbox, category, document=document)
+            result = self._evaluate(user, record, inbox, category, document=document, **limits)
             if not result['allowed']:
                 denied.append(result)
                 continue

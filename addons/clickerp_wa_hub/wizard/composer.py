@@ -86,10 +86,30 @@ class WaComposer(models.TransientModel):
             if chosen:
                 break
         tpl, inbox = chosen or (ranked[0][0] if ranked else self.env['clickerp.wa.template'], self.env['clickerp.wa.inbox'])
+        self._fill(data, tpl, inbox)
+
+    def _fill(self, data, tpl, inbox):
         self.write({'template_id': tpl.id, 'inbox_id': inbox.id, 'phone': data['phone'] or data['phone_raw'], 'contact_name': data['name'],
                     'include_link': tpl.sudo().smart_link_scope == 'portal' and self._link_ready(data),
                     'include_pdf': tpl.sudo().attach_pdf_report and self._pdf_ready(data)})
         self._rerender(data)
+
+    def _limits(self):
+        """Kirim otomatis meminta izin massal. Konteks ini hanya bisa memperketat pemeriksaan, tidak melonggarkannya."""
+        limits = self.env.context.get('wa_automation') or {}
+        return {'bulk': True, 'approved': bool(limits.get('approved'))} if limits.get('bulk') else {}
+
+    @api.model
+    def _prepare(self, record, template, inbox=None):
+        """Pesan yang sama dengan layar Kirim WhatsApp, tetapi disiapkan tanpa layar untuk satu template. Nomor dipilih sendiri bila kosong."""
+        wizard = self.create({'res_model': record._name, 'res_id': record.id, 'record_name': record.display_name})
+        data = wizard._data()
+        if not inbox:
+            preference = self.env['clickerp.wa.contact.preference']._get(data['phone'])
+            choices = self.env['clickerp.wa.access']._resolve(self.env.user, wizard._record(), template.message_category, **self._limits())['candidates']
+            inbox = next((i for i in choices if template._channel_mode(i, preference._window_open())), choices[:1])
+        wizard._fill(data, template, inbox)
+        return wizard
 
     def _link_ready(self, data):
         return bool(data['portal'] and self.env['clickerp.wa.config']._public_url())
@@ -149,8 +169,8 @@ class WaComposer(models.TransientModel):
         preference = env['clickerp.wa.contact.preference']._get(phone)
         category = tpl.message_category or 'transactional'
         binding = env['clickerp.wa.model.binding']._for_model(self.res_model)
-        choice = access._resolve(user, record, category)
-        result = access._evaluate(user, record, inbox, category) if inbox else choice
+        choice = access._resolve(user, record, category, **self._limits())
+        result = access._evaluate(user, record, inbox, category, **self._limits()) if inbox else choice
         ranked = self._ranked(data, inbox, phone)
         body, edited = self.body or '', (self.body or '') != (self.rendered_body or '')
         mode = tpl._channel_mode(inbox, preference._window_open()) if tpl and inbox else ''
@@ -251,15 +271,7 @@ class WaComposer(models.TransientModel):
         state = self._analyse()
         if not state['can_send']:
             raise UserError(state['lint'])
-        record, tpl, data = self._record(), self.template_id.sudo(), state['_data']
-        official = state['channel_mode'] == 'official'
-        params = [text.LINK_TOKEN if n == text.LINK else self._param(n, data, tpl) for n in text.names(tpl.official_params)] if official else []
-        log = self.env['clickerp.wa.dispatch.log']._dispatch({
-            'key': self.request_key, 'record': record, 'inbox': self.inbox_id.sudo(), 'template': tpl, 'category': state['message_category'], 'user': self.env.user,
-            'on_behalf_of': state['_result']['on_behalf_of'], 'phone': state['_phone'], 'partner': data['partner'], 'body': self.body, 'mode': state['channel_mode'],
-            'params': params, 'with_link': self.include_link and (text.LINK_TOKEN in (self.body or '') or text.LINK_TOKEN in params),
-            'pdf': self._build_pdf(data) if self.include_pdf else None, 'edited': state['is_edited'], 'fallback_warning': state['_fallback'],
-            'allow_during_handover': self.allow_during_handover, 'dry_run': state['is_dry_run'], 'company': data['company']})
+        log = self._deliver(state)
         if log.state == 'dry_run':
             message = self.env._('Uji coba dicatat di riwayat. Pesan TIDAK dikirim ke pelanggan.')
         elif log.scheduled_at:
@@ -269,3 +281,15 @@ class WaComposer(models.TransientModel):
             message = self.env._('Pesan masuk antrean dan segera dikirim.')
         return {'type': 'ir.actions.client', 'tag': 'display_notification',
                 'params': {'type': 'warning' if log.state == 'dry_run' else 'success', 'message': message, 'next': {'type': 'ir.actions.client', 'tag': 'soft_reload'}}}
+
+    def _deliver(self, state, extra=None):
+        """Satu-satunya jalan dari pesan siap kirim ke log dan antrean, untuk kirim manual maupun kampanye."""
+        record, tpl, data = self._record(), self.template_id.sudo(), state['_data']
+        official = state['channel_mode'] == 'official'
+        params = [text.LINK_TOKEN if n == text.LINK else self._param(n, data, tpl) for n in text.names(tpl.official_params)] if official else []
+        return self.env['clickerp.wa.dispatch.log']._dispatch({
+            'key': self.request_key, 'record': record, 'inbox': self.inbox_id.sudo(), 'template': tpl, 'category': state['message_category'], 'user': self.env.user,
+            'on_behalf_of': state['_result']['on_behalf_of'], 'phone': state['_phone'], 'partner': data['partner'], 'body': self.body, 'mode': state['channel_mode'],
+            'params': params, 'with_link': self.include_link and (text.LINK_TOKEN in (self.body or '') or text.LINK_TOKEN in params),
+            'pdf': self._build_pdf(data) if self.include_pdf else None, 'edited': state['is_edited'], 'fallback_warning': state['_fallback'],
+            'allow_during_handover': self.allow_during_handover, 'dry_run': state['is_dry_run'], 'company': data['company'], **(extra or {})})

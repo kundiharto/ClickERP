@@ -137,6 +137,11 @@ class WaOutboxEvent(models.Model):
         if problem:
             log._cancel(*problem)
             return
+        until = log._hold_until()
+        if until:
+            self._set({'state': 'pending', 'attempts': self.attempts - 1, 'next_attempt_at': until})
+            self._wake(until)
+            return
         user = self.env['clickerp.wa.user.mapping']._for_user(log.sent_by_user_id)
         preference = self.env['clickerp.wa.contact.preference']._get(log.recipient_phone_e164, create=True)
         key = self.send_key or log.idempotency_key

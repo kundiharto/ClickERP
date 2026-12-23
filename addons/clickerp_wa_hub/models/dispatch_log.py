@@ -118,7 +118,7 @@ class WaDispatchLog(models.Model):
         """Catat pesan dan antrekan dalam transaksi yang sama. Tidak ada panggilan jaringan di sini.
 
         `plan`: record, inbox, template, category, user, on_behalf_of, phone, partner, body, mode ('text'|'official'), params, with_link, pdf,
-        edited, fallback_warning, dry_run, key, company."""
+        edited, fallback_warning, dry_run, key, company. Pilihan: `at` (waktu kirim yang sudah ditentukan) dan `extra` (bidang log milik modul lain)."""
         existing = self.sudo().with_context(active_test=False).search([('idempotency_key', '=', plan['key'])], limit=1)
         if existing:
             return existing
@@ -127,8 +127,8 @@ class WaDispatchLog(models.Model):
         if plan['pdf']:
             name, content = plan['pdf']
             snapshot.append({'name': name, 'size': len(content), 'sha256': guard.sha256_hex(content)})
-        scheduled = now
-        if template.respect_business_hours and not plan['dry_run']:
+        scheduled = plan.get('at') or now
+        if template.respect_business_hours and not plan.get('at') and not plan['dry_run']:
             scheduled = inbox._next_open(now, plan['user'].tz or 'Asia/Jakarta')
         masked = plan['body'].replace(text.LINK_TOKEN, '[tautan aman]')
         log = internal(self.sudo()).create({
@@ -137,7 +137,7 @@ class WaDispatchLog(models.Model):
             'sent_via_inbox_id': inbox.id, 'partner_id': plan['partner'].id, 'recipient_phone_e164': plan['phone'], 'rendered_body_snapshot': masked,
             'attachments_snapshot_json': json.dumps(snapshot) if snapshot else False, 'is_manual_override_body': plan['edited'],
             'fallback_warning': plan['fallback_warning'], 'state': 'dry_run' if plan['dry_run'] else 'queued',
-            'scheduled_at': scheduled if scheduled > now else False, 'company_id': plan['company'].id})
+            'scheduled_at': scheduled if scheduled > now else False, 'company_id': plan['company'].id, **plan.get('extra', {})})
         if plan['dry_run']:
             return log
         payload = {'mode': plan['mode'], 'text': plan['body'], 'allow_during_handover': bool(plan.get('allow_during_handover'))}
@@ -240,11 +240,19 @@ class WaDispatchLog(models.Model):
             if user not in (log.sent_by_user_id | log.on_behalf_of_user_id) and not user.has_group('clickerp_wa_hub.group_wa_manager'):
                 raise AccessError(self.env._('Hanya pengirim atau Pengelola WhatsApp yang dapat mengubah pengiriman ini.'))
 
+    def _access_options(self):
+        """Syarat tambahan untuk penentu izin, misalnya izin massal. Dilengkapi modul kampanye."""
+        return {}
+
+    def _hold_until(self):
+        """Waktu untuk mencoba lagi bila pesan belum boleh keluar sekarang, atau False."""
+        return False
+
     def _recheck(self):
         """Periksa ulang izin pengirim asli dan aturan STOP tepat sebelum pesan keluar. → '' atau (kode, pesan)."""
         log = self.sudo()
         record = self.env[log.res_model].browse(log.res_id)
-        result = self.env['clickerp.wa.access']._evaluate(log.sent_by_user_id, record, log.sent_via_inbox_id, log.message_category)
+        result = self.env['clickerp.wa.access']._evaluate(log.sent_by_user_id, record, log.sent_via_inbox_id, log.message_category, **log._access_options())
         if not result['allowed']:
             reason = result['reasons'][0]
             return reason['code'], reason['message']
