@@ -65,5 +65,5 @@ Repo ini tidak memakai REST untuk layar internal, jadi tidak dibuat endpoint bar
 
 ## 6. Menyiapkan
 1. **Komersial ▸ Profil Harga**: periksa angka bawaan (margin lantai 15%, target 25%, kenaikan daftar 10%, dll.). Angka itu **asumsi awal**, belum disahkan Finance.
-2. Tunjuk penyetuju: beri grup *Penyetuju Harga* atau *Override Harga Tingkat 1/2*. Tanpa itu, pengajuan ditolak dengan pesan "Belum ada penyetuju".
+2. Tunjuk penyetuju: beri peran *Manajer Penjualan* (Tingkat 1) atau *Administrator ClickERP* (Tingkat 2 dan Penyetuju Harga); grupnya juga bisa diberikan langsung. Tanpa itu, pengajuan ditolak dengan pesan "Belum ada penyetuju".
 3. Opsional: **Aturan Penyesuaian Harga** dan **Lembar Biaya Mendarat** (untuk biaya yang tidak lewat kutipan pemasok).

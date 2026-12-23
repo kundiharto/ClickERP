@@ -29,10 +29,13 @@ class TestPiEndToEnd(TransactionCase):
         self.assertFalse(self.sales.has_group('clickerp_pi_core.group_pi_cost'))
         self.assertTrue(self.supply.has_group('clickerp_pi_core.group_pi_purchasing'))
         self.assertTrue(self.admin.has_group('clickerp_pi_core.group_pi_product_admin'))
-        for group in ('group_pi_pricing_approver', 'group_pi_override_approver'):
-            self.assertFalse(self.admin.has_group(f'clickerp_pi_core.{group}'), f'{group} tidak otomatis untuk admin (DK-06)')
+        self.assertTrue(self.admin.has_group('clickerp_pi_core.group_pi_pricing_approver'))
+        self.assertFalse(self.admin.has_group('clickerp_pi_core.group_pi_override_approver'), 'Penyetuju Pengecualian tidak otomatis untuk admin (DK-06)')
 
     def test_lead_to_order(self):
+        # Harga contoh kecil: jangan ikut pembulatan dan aturan harga yang diatur pengguna di database ini.
+        self.env['pi.pricing.rule'].search([]).active = False
+        self.env.ref('clickerp_pi_pricing.profile_global').rounding_step = 1
         today = self.env.cr.now().date()
         product = self.env['product.template'].with_user(self.admin).create({
             'name': 'Sensor E2E', 'type': 'consu', 'list_price': 500, 'pi_brand': 'Uji', 'pi_part_number': 'SE-100'})

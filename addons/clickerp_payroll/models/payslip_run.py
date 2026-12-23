@@ -89,7 +89,8 @@ class HrPayslipRun(models.Model):
                 vals.append({
                     'employee_id': emp.id, 'date_from': run.date_start, 'date_to': run.date_end,
                     'payslip_run_id': run.id, 'company_id': run.company_id.id,
-                    'struct_id': (run.struct_id or v.structure_type_id.default_struct_id).id,
+                    # Tipe struktur di kontrak tertutup bagi petugas payroll; yang diambil hanya struktur bawaannya.
+                    'struct_id': (run.struct_id or v.sudo().structure_type_id.default_struct_id).id,
                     'version_id': v.id,
                 })
             slips = self.env['hr.payslip'].create(vals)

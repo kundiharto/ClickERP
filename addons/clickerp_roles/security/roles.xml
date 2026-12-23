@@ -18,8 +18,17 @@
         <field name="implied_ids" eval="[(4, ref('base.group_user')), (4, ref('base.group_partner_manager')),
             (4, ref('sales_team.group_sale_salesman_all_leads')), (4, ref('clickerp_marketing_automation.group_marketing_automation_user')),
             (4, ref('mass_mailing.group_mass_mailing_user')), (4, ref('clickerp_sign.group_sign_user')),
-            (4, ref('clickerp_appointment.group_appointment_user')),
+            (4, ref('clickerp_appointment.group_appointment_user')), (4, ref('clickerp_subscriptions.group_subscription_user')),
             (4, ref('clickerp_pi_core.group_pi_sales')), (4, ref('clickerp_pi_core.group_pi_creative')), (4, ref('clickerp_pi_core.group_pi_content'))]"/>
+    </record>
+
+    <!-- Tingkat 1 dipisah dari Staf Penjualan: penyetuju melihat harga beli dan margin. Pengaju tidak dapat menyetujui pengajuannya sendiri. -->
+    <record id="role_sales_manager" model="res.groups">
+        <field name="name">Manajer Penjualan</field>
+        <field name="sequence">15</field>
+        <field name="privilege_id" ref="privilege_roles"/>
+        <field name="implied_ids" eval="[(4, ref('role_sales')), (4, ref('sales_team.group_sale_manager')),
+            (4, ref('clickerp_pi_pricing.group_pricing_approve_l1'))]"/>
     </record>
 
     <!-- Pembelian & Gudang -->
@@ -76,7 +85,8 @@
         <field name="privilege_id" ref="privilege_roles"/>
         <field name="implied_ids" eval="[(4, ref('role_hr')), (4, ref('hr.group_hr_manager')), (4, ref('hr_holidays.group_hr_holidays_manager')),
             (4, ref('clickerp_payroll.group_payroll_manager')), (4, ref('clickerp_appraisals.group_appraisal_manager')),
-            (4, ref('clickerp_planning.group_planning_manager'))]"/>
+            (4, ref('clickerp_planning.group_planning_manager')),
+            (4, ref('hr_recruitment.group_hr_recruitment_manager')), (4, ref('hr_attendance.group_hr_attendance_manager'))]"/>
     </record>
 
     <!-- Layanan pelanggan -->
@@ -98,22 +108,32 @@
             (4, ref('clickerp_appointment.group_appointment_manager'))]"/>
     </record>
 
-    <!-- Administrator ClickERP: seluruh manajer modul (bukan hak teknis/pengaturan sistem) -->
+    <!-- Diberikan dan dicabut otomatis menurut struktur organisasi (models/expense_supervisor.py); bukan peran yang dipilih manual. -->
+    <record id="group_expense_supervisor" model="res.groups">
+        <field name="name">Atasan: menyetujui pengeluaran bawahan (otomatis)</field>
+        <field name="implied_ids" eval="[(4, ref('hr_expense.group_hr_expense_team_approver'))]"/>
+        <field name="comment">Mengikuti Manajer, Approver Pengeluaran, dan Manajer Departemen di data karyawan. Jangan diberikan manual: isinya disesuaikan otomatis.</field>
+    </record>
+
+    <!-- Administrator ClickERP: seluruh manajer modul, penyetuju harga, dan pengaturan sistem (risikonya di docs/IZIN_DAN_PERAN.md) -->
     <record id="role_admin" model="res.groups">
         <field name="name">Administrator ClickERP</field>
         <field name="sequence">90</field>
         <field name="privilege_id" ref="privilege_roles"/>
-        <field name="implied_ids" eval="[(4, ref('role_sales')), (4, ref('role_supply')), (4, ref('role_accountant')),
+        <field name="implied_ids" eval="[(4, ref('base.group_system')), (4, ref('role_sales_manager')), (4, ref('role_supply')), (4, ref('role_accountant')),
             (4, ref('role_production_manager')), (4, ref('role_hr_manager')), (4, ref('role_service_manager')),
-            (4, ref('sales_team.group_sale_manager')), (4, ref('purchase.group_purchase_manager')), (4, ref('account.group_account_manager')),
+            (4, ref('sales_team.group_sale_manager')), (4, ref('clickerp_subscriptions.group_subscription_manager')), (4, ref('purchase.group_purchase_manager')), (4, ref('account.group_account_manager')),
             (4, ref('clickerp_marketing_automation.group_marketing_automation_manager')), (4, ref('clickerp_approvals.group_approval_manager')),
             (4, ref('clickerp_documents.group_documents_manager')), (4, ref('clickerp_sign.group_sign_manager')),
             (4, ref('survey.group_survey_manager')), (4, ref('clickerp_l10n_id_tax.group_tax_manager')),
             (4, ref('clickerp_ai_native.group_agent_manager')),
             (4, ref('clickerp_pi_core.group_pi_product_admin')), (4, ref('clickerp_pi_core.group_pi_governance_admin')),
+            (4, ref('clickerp_pi_core.group_pi_pricing_approver')),
             (4, ref('clickerp_smartfill.group_smartfill_manager')),
             (4, ref('clickerp_pi_creative.group_pi_creative_manager')), (4, ref('clickerp_pi_content.group_pi_content_manager')),
             (4, ref('clickerp_wa_hub.group_wa_manager')), (4, ref('clickerp_wa_hub.group_wa_delete_dispatch_log'))]"/>
         <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
     </record>
+
+    <function model="res.users" name="_sync_expense_supervisors"/>
 </odoo>

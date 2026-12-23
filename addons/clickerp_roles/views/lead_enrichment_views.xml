@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_lead_enrichment" model="ir.ui.view">
+        <field name="name">res.config.settings.clickerp.lead.enrichment</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="crm_iap_enrich.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//setting[field[@name='module_crm_iap_enrich']]" position="attributes">
+                <attribute name="string">Lengkapi Data Lead Secara Otomatis</attribute>
+                <attribute name="title">Mati secara bawaan. Bila dinyalakan, domain email lead baru dikirim ke layanan luar.</attribute>
+                <attribute name="help">Isi nama perusahaan, alamat, dan telepon lead dari layanan di luar ClickERP. Yang dikirim: domain email lead (bagian setelah @), nomor lead, serta kode akun dan database Anda. Nama dan alamat email lengkap tidak dikirim. Lead dari 24 jam terakhir ikut diproses.</attribute>
+            </xpath>
+            <!-- Saklar bawaan mencopot modulnya; diganti saklar yang hanya menghentikan pengiriman data. Harus kolom pertama agar kotak centang tampil di kiri. -->
+            <xpath expr="//field[@name='module_crm_iap_enrich']" position="before">
+                <field name="clickerp_lead_enrichment"/>
+            </xpath>
+            <xpath expr="//field[@name='module_crm_iap_enrich']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='lead_enrich_auto']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='lead_enrich_auto']/following-sibling::widget[@name='iap_buy_more_credits']" position="attributes">
+                <attribute name="invisible">not clickerp_lead_enrichment</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>
