@@ -1,6 +1,6 @@
 # PR_TERAKHIR — Smart Pricing Engine (`clickerp_pi_pricing`)
 
-Di cabang `feat/pricing-engine` (worktree `pricing-engine`). Sudah di-commit dan disatukan dengan `master` 68870d3; **belum digabung ke `master`**. Rincian: `docs/product-intelligence-pricing.md`.
+Digabung ke `master` dan dipasang di database `clickerp` pada 23 Desember 2026 (cadangan: `~/ClickERP-backups/20261223-065953-sebelum-mesin-harga`); belum di-push. Rincian: `docs/product-intelligence-pricing.md`.
 
 ## Yang selesai
 - Modul baru: tiga jangkar harga (Lantai, Rekomendasi, Daftar) otomatis di tiap baris Inquiry, asal dan keyakinan biaya, override dua tingkat lewat halaman Persetujuan yang ada, gerbang saat membuat penawaran, profil, aturan, lembar biaya, dan log yang tidak dapat diubah. Tanpa AI.
@@ -21,10 +21,10 @@ Mode gelap (ClickERP di cabang ini belum memilikinya), tampilan peran Finance da
 
 Regresi ini menemukan cacat zona waktu yang sudah diperbaiki: antara 00.00 dan 07.00 WIB, bagi pengguna tanpa zona waktu, biaya bertanggal hari ini diabaikan sehingga harga di bawah batas bisa lolos. Kini tanggal mengikuti zona perusahaan.
 
-## Pemasangan: gabung dan pasang harus bersamaan
-Jangan majukan `master` tanpa langsung memasang modul ini. `clickerp_roles` kini bergantung pada `clickerp_pi_pricing`; bila modul itu belum terpasang, Odoo **melewati seluruh `clickerp_roles`** saat server mulai ulang (terbukti di database uji), termasuk gerbang persetujuan PO, batch pembayaran, dan penggajian. Server 8069 memakai `--dev=reload`, jadi perubahan berkas `.py` di `master` langsung memicu mulai ulang.
+## Pemasangan
+Sudah dilakukan: geladi pada salinan database `clickerp`, lalu pemasangan (`-i clickerp_pi_pricing -u clickerp_pi_core`); server mati sekitar 42 detik, jumlah data tidak berubah.
 
-Urutan: cadangkan database → hentikan server → majukan `master` → `-i clickerp_pi_pricing -u clickerp_pi_core` → nyalakan server. Diuji pada database berisi `master` 68870d3: berhasil, tanpa galat.
+Di server lain, gabung dan pasang harus bersamaan. `clickerp_roles` bergantung pada `clickerp_pi_pricing`; bila modul itu belum terpasang, Odoo **melewati seluruh `clickerp_roles`**, termasuk gerbang persetujuan PO, batch pembayaran, dan penggajian.
 
 ## Item lanjutan
 - **SPE-01** Angka profil bawaan (margin lantai 15%, target 25%, daftar +10%, biaya modal 1%/bulan, administrasi 1%) adalah asumsi; perlu disahkan Finance.
