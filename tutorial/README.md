@@ -52,7 +52,7 @@ Bab per aplikasi dimulai dari keadaan setelah pajak selesai, ditambah datanya se
 alat/server_uji.sh pulihkan dipajaki
 alat/server_uji.sh shell-semua alat/data/aplikasi.txt
 alat/server_uji.sh simpan aplikasi
-alat/layar/jepret.sh bank aplikasi
+alat/layar/jepret.sh bank aplikasi          # atau nama skrip lain di alat/layar, misalnya ajukan-diskon
 alat/server_uji.sh pulihkan aplikasi
 alat/server_uji.sh shell alat/data/61_analitik.py
 alat/server_uji.sh simpan analitik

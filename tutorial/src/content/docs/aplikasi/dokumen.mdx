@@ -1,0 +1,98 @@
+---
+title: Dokumen
+description: Menyimpan berkas perusahaan di satu tempat, mengatur aksesnya, dan meminta berkas dari orang lain.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import { LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa mengunggah, mencari, membagikan, dan meminta berkas."
+  peran="Semua karyawan"
+  letak="Dokumen"
+  waktu="10 menit"
+>
+- Beberapa folder sudah tersedia, antara lain Kotak Masuk, Keuangan, SDM, Penjualan, Pembelian, dan Legal.
+</InfoBab>
+
+Surat izin usaha perusahaan tersimpan di laptop seseorang, dan setiap kali dibutuhkan harus ditanyakan dulu. Ratna memindahkannya ke tempat yang bisa dibuka semua orang yang berhak.
+
+## Mengunggah berkas
+
+<Steps>
+1. Masuk sebagai Ratna. Buka **Dokumen**, lalu klik **Unggah**.
+2. Pilih foldernya (1), misalnya **Legal**.
+3. Pilih berkasnya (2). Boleh lebih dari satu.
+4. Klik **Unggah** (3).
+
+   <Layar nama="dokumen/01-unggah" alt="Jendela Unggah File dengan folder Legal dan berkas Surat Izin Usaha 2026" />
+</Steps>
+
+Bila **Rapikan otomatis** dicentang, berkas yang namanya menyebut nama sebuah folder langsung disimpan di folder itu.
+
+## Menemukannya kembali
+
+Ketik nama foldernya di kotak pencarian, lalu pilih saran **Folder** (1). Berkasnya tampil di bawah (2). Kotak yang sama juga menerima nama berkas, label, dan pemilik.
+
+<Layar nama="dokumen/02-folder" alt="Folder Legal berisi Surat Izin Usaha 2026" />
+
+Lampiran faktur, penawaran, pembelian, dan data karyawan masuk ke foldernya sendiri. Aturannya ada di **Konfigurasi ▸ Sentralisasi File**.
+
+## Mengatur siapa yang boleh membuka
+
+<Steps>
+1. Buka berkasnya, lalu klik tab **Berbagi & Akses**.
+2. Di **Akses Pengguna Internal** (1), tentukan izin untuk rekan kerja: **Ikuti Folder**, **Penampil**, **Editor**, atau **Tidak Ada**.
+3. Bila orang luar perlu membukanya, ubah **Akses Lewat Tautan** (2) menjadi **Penampil**, simpan, lalu salin tautannya.
+
+   <Layar nama="dokumen/03-berbagi" alt="Tab Berbagi dan Akses pada Surat Izin Usaha dengan izin internal dan akses tautan" />
+</Steps>
+
+Sedang memperbaiki isinya? Klik **Kunci** (3) supaya orang lain tidak menggantinya bersamaan. Mengunggah berkas baru menggantikan yang lama, dan yang lama tersimpan sebagai versi.
+
+## Meminta berkas dari orang lain
+
+<Steps>
+1. Klik **Minta File**.
+2. Tulis berkas yang diminta, lalu pilih orangnya (1).
+3. Pilih **Folder** tempat berkasnya akan disimpan, misalnya **SDM**. Isian ini wajib.
+4. Isi batas waktunya bila perlu, lalu klik **Kirim Permintaan** (2).
+
+   <Layar nama="dokumen/04-minta" alt="Jendela Minta File untuk Fajar Nugroho dengan folder SDM" />
+</Steps>
+
+Permintaan tampil di daftar dokumen sampai berkasnya diunggah. Klik **Kirim Pengingat** di permintaannya bila belum dijawab.
+
+<Hasil>
+- **Surat Izin Usaha 2026** tersimpan di folder **Legal**.
+- Fajar mendapat permintaan berkas dari Ratna.
+</Hasil>
+
+## Menggabung dan memisah PDF
+
+Di tampilan daftar, centang beberapa PDF, lalu klik **Gabung / Pisah PDF**. Untuk memisah satu PDF, tulis halamannya, misalnya `1-2; 3`.
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| Berkas tidak terlihat rekan kerja | Folder atau berkasnya dibatasi | Periksa tab **Berbagi & Akses** |
+| Muncul pesan bahwa berkas yang sama sudah ada | Isinya persis sama dengan berkas lain | Pakai yang sudah ada |
+| Berkas terhapus | Dipindahkan ke sampah | Buka **Dokumen ▸ Sampah**, lalu klik **Pulihkan** |
+
+## Latihan
+
+Ratna ingin akuntan luar membuka satu berkas tanpa akun ClickERP. Bagian mana yang diatur?
+
+<details>
+<summary>Cocokkan jawabannya</summary>
+
+**Akses Lewat Tautan** di tab **Berbagi & Akses**. Kembalikan ke **Tidak Ada** setelah selesai dipakai.
+
+</details>
+
+## Bab terkait
+
+<LinkCard title="Tanda tangan elektronik" description="Mengirim PDF untuk ditandatangani." href="../tanda-tangan/" />
+<LinkCard title="Spreadsheet dan dashboard" description="Membuat lembar hitung di folder yang sama." href="../spreadsheet/" />

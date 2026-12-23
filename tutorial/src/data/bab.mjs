@@ -84,9 +84,9 @@ export const BAGIAN = [
   ] },
   { judul: 'Kantor dan kolaborasi', isi: 'Komunikasi, dokumen, dan keputusan.', bab: [
     { id: 'aplikasi/diskusi-dan-kalender', judul: 'Diskusi, aktivitas, dan kalender', siap: true },
-    { id: 'aplikasi/dokumen', judul: 'Dokumen' },
+    { id: 'aplikasi/dokumen', judul: 'Dokumen', siap: true },
     { id: 'aplikasi/spreadsheet', judul: 'Spreadsheet dan dashboard analitik', siap: true },
-    { id: 'aplikasi/tanda-tangan', judul: 'Tanda tangan elektronik' },
+    { id: 'aplikasi/tanda-tangan', judul: 'Tanda tangan elektronik', siap: true },
     { id: 'aplikasi/persetujuan', judul: 'Persetujuan', siap: true },
     { id: 'aplikasi/knowledge', judul: 'Knowledge', siap: true },
   ] },
