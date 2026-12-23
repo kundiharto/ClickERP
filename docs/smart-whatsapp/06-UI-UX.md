@@ -81,7 +81,9 @@ Lencana **WA (N)** membuka kartu per pesan: waktu, status, *Dikirim oleh … ata
 
 Variabel dimasukkan dengan klik. Salah ketik ditandai langsung dengan saran: "`nomr` tidak dikenal. Maksud Anda `nomor`?"
 
-## 6. Kirim massal (Tahap 5)
+## 6. Kirim massal dari daftar (Tahap 5, belum dibangun)
+
+Kirim ke banyak penerima saat ini lewat **Otomasi Pemasaran ▸ Muat Templat**.
 
 ```text
 ┌─ Kirim ke 120 pelanggan ─────────────────────────────────────┐

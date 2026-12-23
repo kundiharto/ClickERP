@@ -1,12 +1,13 @@
 # Smart WhatsApp Integration
 
-Penghubung ClickERP dengan OmniCRM. Status: **Tahap 1 dan H1 sudah dibangun**, diuji dengan OmniCRM tiruan, **belum** dipasang di server harian dan belum dicoba dengan nomor WhatsApp nyata.
+Penghubung ClickERP dengan OmniCRM. Status: **Tahap 1, H1, dan kirim lewat kampanye sudah dibangun dan dipasang**, diuji dengan OmniCRM tiruan. Sambungan ke OmniCRM **belum** diisi di server harian, jadi belum ada pesan nyata yang terkirim.
 
 ## Intinya
 
 - **Dari ClickERP**, pengguna mengirim penawaran dan faktur lewat WhatsApp dengan **Kirim WA**. Nomor, templat, dan isi pesannya sudah terisi, dan statusnya kembali ke dokumen.
 - Nomor pengirim mengikuti tugasnya: nomor sales, CS, keuangan, HR, atau sistem. Hak kirim diperiksa dari tiga sisi sekaligus.
 - Percakapan tetap di OmniCRM. Transaksi tetap di ClickERP. Keduanya saling menunjuk, tidak saling menyalin.
+- **Kampanye** di Otomasi Pemasaran bisa mengirim WhatsApp, dengan Uji Coba sebagai bawaan, persetujuan promosi, dan batas harian.
 - **Panel ERP di OmniCRM** ditunda ke Tahap 2 / H3 (K10).
 
 Panduan pemakaian: [WhatsApp](../modul/penjualan-layanan.md#whatsapp) dan [Riwayat PJ](../modul/penjualan-layanan.md#riwayat-pj).

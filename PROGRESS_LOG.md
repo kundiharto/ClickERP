@@ -85,3 +85,7 @@ Kirim WA, lencana WA, riwayat, pemilih kontak, Koreksi Atribusi, menu WhatsApp, 
 ### Tahap A — Penutup celah, PDF, pemasangan ✅
 Jenis dokumen ditambah admin, penawaran pemasok, `CLICKERP_PUBLIC_URL`, `wkhtmltopdf`, logo utuh. Regresi di salinan database `clickerp`: 1.465 tes, 2 gagal, keduanya juga gagal dengan kode `master` sebelumnya.
 **Pelajaran:** tampilan (`ir.ui.view`) baru di `clickerp_brand` menggagalkan pembaruan di database yang memasang Website, karena kolom `visibility` wajib terisi dan `website` dimuat belakangan. Hanya terlihat di salinan database asli.
+
+## 2026-12-23 — Kampanye WhatsApp (`clickerp_wa_marketing`), Tahap B ✅
+Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; tidak ada jalur kirim kedua. Izin, STOP, dan keadaan dokumen diperiksa dua kali: saat langkah berjalan dan tepat sebelum kirim. Hasil tes ada di `PR_TERAKHIR.md`.
+**Pelajaran:** setiap modul wajib punya ikon sendiri (`TestUx.test_01`), dan pengguna pemasaran biasa tidak berhak membaca `ir.model.fields`, jadi uji alur dengan pengguna biasa, bukan admin.

@@ -1,3 +1,26 @@
+# PR_TERAKHIR — Kampanye WhatsApp (`clickerp_wa_marketing`)
+
+Rincian: `docs/smart-whatsapp/05-DESAIN-MODUL-DAN-TEMPLATE.md` bagian 5. Belum di-push.
+
+## Yang selesai
+- Langkah **Kirim WhatsApp** di Otomasi Pemasaran, memakai izin, templat, antrean, dan log yang sama dengan kirim manual. Modul jembatan terpasang sendiri; kedua modul tetap bisa berdiri sendiri.
+- Templat siap pakai: Pengingat Faktur (H-3, H+0, H+7), Tindak Lanjut Penawaran, dan Promosi.
+- Uji Coba sebagai bawaan, persetujuan promosi, batas dan jeda per nomor, jam kerja, saklar henti, dan berhenti sendiri setelah 5 kegagalan.
+- Faktur yang sudah lunas membatalkan pengingatnya. Faktur yang ditangani Tindak Lanjut Piutang otomatis tidak ditagih dua kali.
+- Terkirim, dibaca, dibalas, tautan dibuka, dan gagal bisa menjadi syarat langkah berikutnya dan tampil di statistik.
+- Dua cacat lama di Otomasi Pemasaran diperbaiki: pengguna pemasaran biasa gagal memulai kampanye berpemicu tanggal, dan templat untuk dokumen selain kontak meninggalkan aturan ganda milik kontak.
+
+## Hasil tes
+- Modul WhatsApp, kampanye, dan otomasi pemasaran, kode final, kunci AI kosong: **163 tes, 0 gagal** (termasuk 4 tes tampilan modul).
+- Regresi seluruh modul di salinan database `clickerp`: **1.498 tes, 3 gagal**. Dua sudah gagal sebelum pekerjaan WhatsApp (`test_lead_to_order`, `test_04_login_pages_follow_the_theme`). Satu lagi, ikon kembar pada modul baru, sudah diperbaiki dan lulus saat diulang.
+- Ujung ke ujung dengan OmniCRM tiruan lewat jaringan: dua faktur menghasilkan tepat dua pesan, dengan jeda, walau pekerjaan terjadwal dijalankan berulang.
+- **Belum diuji:** OmniCRM sebenarnya dan nomor WhatsApp nyata.
+
+## Memasang
+`-i clickerp_wa_marketing -u clickerp_wa_hub,clickerp_marketing_automation`
+
+---
+
 # PR_TERAKHIR — Integrasi WhatsApp Tahap 1 + riwayat PJ (`clickerp_wa_hub`, `clickerp_ownership`)
 
 Digabung ke `master` dan dipasang di database `clickerp` pada 23 Desember 2026 (cadangan: `~/ClickERP-backups/20261223-114153-sebelum-whatsapp`); belum di-push. Rincian: `docs/smart-whatsapp/README.md`.
@@ -32,7 +55,7 @@ Digabung ke `master` dan dipasang di database `clickerp` pada 23 Desember 2026 (
 - **WA-05** Panel ERP di OmniCRM (H3, K10). Kontrak data ada, endpoint belum; perlu ADR baru di OmniCRM.
 - **WA-06** ✅ `wkhtmltopdf` ada di image. Bila `web.base.url` menjadi alamat publik, atur `report.url` (dokumen 11).
 - **WA-07** Harga pokok (`standard_price`) di form Produk terbaca semua pengguna internal, termasuk CS. Ini perilaku bawaan Odoo; putuskan apakah perlu dibatasi.
-- **WA-08** Kirim otomatis dan massal belum dibuat; izin `can_send_bulk` dan mode otomatis baru berupa pengaturan.
+- **WA-08** ✅ Kirim otomatis dan ke banyak penerima lewat kampanye (`clickerp_wa_marketing`). Sisanya: kirim langsung dari daftar, persetujuan per pesan, dan pemicu Workflow Studio.
 - **WA-10** Halaman masuk 8069 memakai tampilan modul Website, bukan tema ClickERP; tes temanya gagal pada data ini sejak sebelum perubahan ini.
 - **WA-09** Halaman penawaran pelanggan masih menampilkan "Disajikan oleh Odoo" dan warna bawaan.
 

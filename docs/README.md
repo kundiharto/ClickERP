@@ -42,6 +42,7 @@
 | `clickerp_subscriptions` | [Langganan](modul/penjualan-layanan.md#langganan) |
 | `clickerp_marketing_automation` | [Otomasi Pemasaran](modul/penjualan-layanan.md#otomasi-pemasaran) |
 | `clickerp_wa_hub` | [WhatsApp](modul/penjualan-layanan.md#whatsapp) · [rancangan dan kontrak](smart-whatsapp/README.md) |
+| `clickerp_wa_marketing` | [Kampanye WhatsApp](modul/penjualan-layanan.md#otomasi-pemasaran) · [aturan dan batas](smart-whatsapp/05-DESAIN-MODUL-DAN-TEMPLATE.md) |
 | `clickerp_ownership` | [Riwayat PJ](modul/penjualan-layanan.md#riwayat-pj) |
 | `clickerp_partner_dedupe` | [Anti-Duplikat Kontak](partner-dedupe-and-places.md) |
 | `clickerp_helpdesk` | [Helpdesk](modul/penjualan-layanan.md#helpdesk) |

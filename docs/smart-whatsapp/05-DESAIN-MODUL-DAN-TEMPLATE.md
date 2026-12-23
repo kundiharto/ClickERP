@@ -50,7 +50,7 @@ Permintaan penghapusan data pribadi memakai tindakan terpisah yang mengganti isi
 
 **Dengan kode.** Modul mewarisi `clickerp.wa.mixin` untuk tombol dan lencana, lalu menambah fakta dan variabelnya di `clickerp.wa.adapter`.
 
-`auto_enabled` sudah tersedia sebagai pilihan, tetapi mesin otomasinya baru dibangun pada Tahap 4. Saat ini perilakunya sama dengan `manual_only`.
+`auto_enabled` (**Manual + Otomatis**) mengizinkan kampanye mengirim sungguhan. Pada mode lain, langkah kampanye hanya mencatat uji coba. Lihat bagian 5.
 
 ## 4. Smart Template
 
@@ -122,29 +122,50 @@ AI dapat membantu **merapikan nada atau memendekkan** teks lewat `clickerp.ai.se
 
 Setiap templat punya tiga nada: Ramah, Resmi, Singkat. Urutannya dihitung dari fakta dokumen, tanpa AI. Bila faktanya kurang, layar menampilkan **Perlu dicek**.
 
-## 5. Tingkat otomasi (Tahap 4, belum dibangun)
+## 5. Kirim otomatis lewat kampanye (`clickerp_wa_marketing`)
 
-| Tingkat | Yang terjadi | Contoh |
+Otomasi memakai alur di **Otomasi Pemasaran**, bukan mesin baru. Modul jembatan ini terpasang sendiri bila WhatsApp dan Otomasi Pemasaran sama-sama ada. Keduanya tetap berjalan tanpa jembatan.
+
+Langkah **Kirim WhatsApp** memakai penentu izin, templat, antrean, dan log yang sama dengan kirim manual.
+
+| Mode kampanye | Yang terjadi |
+|---|---|
+| **Uji Coba** (bawaan) | Pesan dicatat, tidak dikirim |
+| **Menunggu Persetujuan** | Hanya promosi. Pesan ditahan sampai Pengelola WhatsApp menyetujui |
+| **Kirim Sungguhan** | Terkirim atas nama penanggung jawab kampanye |
+
+Pesan baru terkirim bila kampanye **Kirim Sungguhan** dan jenis dokumennya bermode **Manual + Otomatis**.
+
+**Siapa yang berhak**
+
+- Hanya penanggung jawab kampanye yang bisa mengaktifkan. Ia perlu `can_send_bulk` pada nomornya (K7). Bila penanggung jawab diganti, mode kembali ke Uji Coba.
+- Promosi disetujui Pengelola WhatsApp lain. Menyetujui sendiri hanya bisa bila ia satu-satunya pengelola. Mengubah isi, penerima, atau nomor berarti meminta persetujuan lagi.
+
+**Diperiksa saat langkah berjalan, lalu sekali lagi tepat sebelum pesan keluar**
+
+- Izin pengirim, STOP, dan status kampanye.
+- Filter kampanye dan keadaan dokumen. Faktur yang sudah lunas membatalkan pengingatnya.
+- Faktur lewat jatuh tempo tidak ditagih dari sini bila **Tindak Lanjut Piutang** otomatis aktif untuk pelanggan itu.
+
+**Batas per nomor** (WhatsApp ▸ Konfigurasi ▸ Nomor WhatsApp)
+
+| Pengaturan | Bawaan | Batas WhatsApp Biasa |
 |---|---|---|
-| **1. Saran** | Muncul di dokumen dan daftar kerja; pengguna mengirim sendiri | "Penawaran berakhir 2 hari lagi" |
-| **2. Perlu persetujuan** | Pesan disiapkan lengkap; orang yang berhak menyetujui satu per satu atau sekaligus | Pengingat tagihan yang terlambat |
-| **3. Otomatis** | Terkirim tanpa menunggu | Konfirmasi pesanan |
+| Pesan otomatis per hari | 50 | paling banyak 200 |
+| Promosi per hari | 20 | bagian dari jatah harian |
+| Jeda antarpesan | 60 detik | paling sedikit 20 detik |
 
-**Aturan terdiri dari** pemicu (status, tanggal, aktivitas, atau kondisi), syarat, penerima, templat, nomor, jam kirim, tingkat, dan tindakan bila gagal. Selain pesan ke pelanggan, aturan bisa memberi tahu petugas internal.
+Pesan otomatis selalu mengikuti jam kerja nomor, dan satu penerima mendapat paling banyak satu per hari. Kelebihannya dilanjutkan hari kerja berikutnya, atau dibatalkan setelah **Batal Setelah (hari)**.
 
-**Naik tingkat.** Aturan baru selalu mulai dari tingkat 1. Tingkat 3 baru bisa dipilih setelah aturan dicoba tanpa mengirim dan berjalan di tingkat 2 minimal 20 pesan, dan hanya oleh administrator. Tagihan tertunggak berat, penolakan, dan urusan karyawan dibatasi sampai tingkat 2.
+**Pengaman lain**
 
-**Pengaman:**
+- Satu peserta dan satu langkah menghasilkan satu pesan, walau pekerjaan terjadwal berjalan dua kali.
+- **Kendali Kirim Otomatis** menghentikan semua kampanye sekaligus. Pesan yang antre ditahan, tidak hilang.
+- Lima kegagalan berturut-turut menghentikan kampanye dan memberi tahu penanggung jawabnya.
 
-- Syarat **diperiksa ulang tepat sebelum kirim**. Faktur yang sudah lunas membatalkan pengingatnya.
-- Satu kunci per aturan, dokumen, dan periode mencegah pesan ganda.
-- Batas per penerima: bawaan satu pesan otomatis per hari dari semua aturan.
-- Pesan yang menunggu persetujuan kedaluwarsa setelah 3 hari.
-- Aturan berhenti sendiri bila 5 pesan berturut-turut gagal, lalu administrator diberi tahu.
-- Bisa dihentikan per penerima, per aturan, per nomor, atau semuanya. Antrean yang belum terkirim ikut berhenti.
-- Setiap keputusan tercatat, termasuk alasan suatu pesan **tidak** dikirim.
+**Kejadian sebagai syarat.** Terkirim, Dibuka (dibaca), Diklik (tautan dibuka orang), Dibalas, dan Bounce (gagal) bisa dipakai di Pemisahan If/Else dan Jeda Kondisi, dan tampil di statistik kampanye.
 
-Mesin ini berdiri sendiri karena `base_automation` Odoo belum terpasang dan tidak menyediakan persetujuan, pencegah ganda, atau batas per penerima. Workflow Studio bisa memanggilnya sebagai salah satu tindakan.
+**Belum ada:** persetujuan per pesan, saran di dokumen, dan pemicu dari Workflow Studio.
 
 ## 6. Penerima dan STOP (K5)
 

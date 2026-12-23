@@ -136,7 +136,9 @@ Sudah dikerjakan di cabang `feat/clickerp-wa-acl-sync` OmniCRM: O2 (STOP dua tin
 
 **Versi**: penambahan tetap di `v1`. Perubahan yang merusak memakai `v2`. ClickERP membaca `/api/v1/openapi.json` saat uji sambungan untuk mengetahui fitur yang tersedia.
 
-## 9. Pengiriman massal (Tahap 5, belum dibangun)
+## 9. Pengiriman massal (Tahap 5)
+
+> **Yang sudah ada** adalah kampanye bervolume kecil lewat antrean biasa (`/messages`), dengan batas, jeda, dan jam kerja dijaga ClickERP ([dokumen 05, bagian 5](05-DESAIN-MODUL-DAN-TEMPLATE.md)). Rancangan `/broadcasts` berikut untuk volume besar dan **belum dibangun**.
 
 Massal **tidak** dikirim lewat perulangan `/messages`, melainkan `/broadcasts`, supaya jeda acak, jam tenang, batas harian, dan penghentian otomatis berlaku.
 

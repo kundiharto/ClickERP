@@ -78,6 +78,8 @@ Urutan saran: Pembelian dan Gudang, Rekrutmen, Helpdesk dan Sign, lalu sisanya.
 
 ## Tahap 4. Otomasi
 
+> **Sebagian sudah dibangun** di `clickerp_wa_marketing`: jadwal, syarat, pemeriksaan ulang, dan saklar henti lewat kampanye. Belum: persetujuan per pesan, pemberitahuan internal, dan aksi di Workflow Studio.
+
 | | |
 |---|---|
 | Isi | Tiga tingkat otomasi; pemicu status, tanggal, aktivitas, dan kondisi; persetujuan sebelum kirim; pemberitahuan internal; jadwal; aksi di Workflow Studio |
@@ -88,6 +90,8 @@ Urutan saran: Pembelian dan Gudang, Rekrutmen, Helpdesk dan Sign, lalu sisanya.
 Resi pengiriman memerlukan pemasangan `stock_delivery`.
 
 ## Tahap 5. Kiriman massal
+
+> **Sebagian sudah dibangun**: kirim ke banyak penerima lewat kampanye, dengan persetujuan promosi dan batas harian. Belum: kirim langsung dari daftar, dan promosi rutin lewat Cloud API (K4).
 
 | | |
 |---|---|

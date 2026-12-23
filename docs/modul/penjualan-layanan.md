@@ -53,10 +53,23 @@ Mengelola hubungan pelanggan setelah kontak pertama: langganan, kampanye, tiket,
 - Pemicu filter, tanggal, hari jadi, manual, webhook, dan peristiwa
 - Email, SMS, kupon, dan percabangan If/Else
 - Pelacakan buka, klik, dan balasan
+- Langkah **Kirim WhatsApp** (`clickerp_wa_marketing`), terpasang sendiri bila WhatsApp ada
+
+**Kampanye WhatsApp**
+
+1. Klik **Muat Templat**: Pengingat Faktur, Tindak Lanjut Penawaran, atau Promosi. Untuk promosi, ganti `[isi]` di templat pesannya lebih dulu.
+2. Klik **Tes** untuk melihat pesannya pada satu dokumen. Tidak ada yang terkirim.
+3. Klik **Aktifkan Kirim WhatsApp**. Kotak kuning menyebutkan apa yang masih kurang.
+4. Promosi menunggu Pengelola WhatsApp di **WhatsApp ▸ Persetujuan Promosi**.
+5. Klik **Mulai**.
+
+Pengelola WhatsApp bisa menghentikan semuanya di **WhatsApp ▸ Kendali Kirim Otomatis**.
+
+Pengingat Faktur mendaftarkan faktur tepat 3 hari sebelum jatuh tempo, sejak kampanye dimulai. Faktur yang sudah lebih dekat dari itu tidak ikut; pakai **Daftarkan Peserta** atau kirim manual.
 
 **Batasan saat ini**
 
-- Langkah kampanye WhatsApp dan pemicu kunjungan halaman belum tersedia.
+- Pemicu kunjungan halaman belum tersedia.
 - Templat berkupon membutuhkan hak Penjualan.
 
 ## WhatsApp
@@ -93,7 +106,8 @@ Mengelola hubungan pelanggan setelah kontak pertama: langganan, kampanye, tiket,
 **Batasan saat ini**
 
 - Belum dicoba dengan nomor WhatsApp nyata.
-- Kirim otomatis dan kirim massal belum tersedia.
+- Kirim langsung ke banyak penerima dari daftar belum tersedia; pakai [kampanye](#otomasi-pemasaran).
+- Promosi rutin sebaiknya lewat WhatsApp Resmi. WhatsApp Biasa dibatasi per hari karena nomornya bisa diblokir.
 - Lampiran PDF aktif setelah `PUBLIC_BASE_URL` diisi, karena OmniCRM mengambil berkasnya lewat alamat itu.
 
 ## Riwayat PJ

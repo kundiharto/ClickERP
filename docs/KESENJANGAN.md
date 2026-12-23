@@ -210,7 +210,7 @@ indeks templat kampanye tidak dibuka. Label UI mengikuti sebaik mungkin dan belu
 
 | Modul | Isi | Tes |
 |---|---|---|
-| `clickerp_marketing_automation` | Kampanye (Baru/Berjalan/Dihentikan; Mulai, Hentikan, Tes, Muat Templat, Daftarkan Peserta); pemicu **Filter** (+Daftar Dinamis = filter favorit), **Tanggal** (kolom+jeda), **Hari Jadi**, **Manual**, **Webhook** (URL token); opsi daftar ulang & Deduplikasi via; aktivitas **Kirim Email**, **Kirim SMS** (lewat mass mailing/SMS Community sehingga buka/klik/balas/bounce dilacak), **Log Catatan**, **Jeda**, **Jalur Baru**, **Pemisahan If/Else** (filter atau interaksi buka/klik/balas/bounce), **Jeda Kondisi** (+batas waktu), **Perbarui Langganan**, **Buat Aktivitas**, **Perbarui Rekaman**, **Tindakan Server**; filter per aktivitas; peserta (Berjalan/Selesai/Ditolak/Berhenti Berlangganan/Uji) + Reset; jejak per langkah (Sukses/Ditolak/Terjadwal/Galat) dengan satu kegagalan tidak menghentikan peserta lain; Uji satu record dengan tombol Jalankan per langkah; alur kerja visual (pohon, metrik Terkirim/Dibuka/Dibalas/Klik/Bounce, Sukses/Ditolak per langkah, tambah/ubah/hapus langkah); 6 templat (Alur Sambutan, Double Opt-in, Tandai Kontak Hangat, Panggilan Terjadwal, Prioritaskan Prospek Hangat, Ucapan Hari Jadi); Pelaporan (Pelacak Tautan, Jejak pivot/grafik, Peserta, Statistik Email dan SMS); Filter Favorit; cron sinkron peserta (1 jam) & eksekusi (15 menit) | 23 |
+| `clickerp_marketing_automation` | Kampanye (Baru/Berjalan/Dihentikan; Mulai, Hentikan, Tes, Muat Templat, Daftarkan Peserta); pemicu **Filter** (+Daftar Dinamis = filter favorit), **Tanggal** (kolom+jeda), **Hari Jadi**, **Manual**, **Webhook** (URL token); opsi daftar ulang & Deduplikasi via; aktivitas **Kirim Email**, **Kirim SMS** (lewat mass mailing/SMS Community sehingga buka/klik/balas/bounce dilacak), **Log Catatan**, **Jeda**, **Jalur Baru**, **Pemisahan If/Else** (filter atau interaksi buka/klik/balas/bounce), **Jeda Kondisi** (+batas waktu), **Perbarui Langganan**, **Buat Aktivitas**, **Perbarui Rekaman**, **Tindakan Server**; filter per aktivitas; peserta (Berjalan/Selesai/Ditolak/Berhenti Berlangganan/Uji) + Reset; jejak per langkah (Sukses/Ditolak/Terjadwal/Galat) dengan satu kegagalan tidak menghentikan peserta lain; Uji satu record dengan tombol Jalankan per langkah; alur kerja visual (pohon, metrik Terkirim/Dibuka/Dibalas/Klik/Bounce, Sukses/Ditolak per langkah, tambah/ubah/hapus langkah); 6 templat (Alur Sambutan, Double Opt-in, Tandai Kontak Hangat, Panggilan Terjadwal, Prioritaskan Prospek Hangat, Ucapan Hari Jadi); Pelaporan (Pelacak Tautan, Jejak pivot/grafik, Peserta, Statistik Pesan); Filter Favorit; cron sinkron peserta (1 jam) & eksekusi (15 menit) | 23 |
 
 Ditambahkan kemudian (34 tes total): pemicu **Peristiwa** untuk target Kontak (Berlangganan ke Daftar, Produk di Keranjang = produk ditambahkan ke
 penawaran, Produk Dibeli = pesanan dikonfirmasi; dengan filter daftar/produk), aktivitas **Kupon** (program kupon Loyalty, kode disisipkan lewat `{coupon_code}`),
@@ -218,7 +218,7 @@ penawaran, Produk Dibeli = pesanan dikonfirmasi; dengan filter daftar/produk), a
 **Tanya AI** (rancangan dari `clickerp_ai`, divalidasi ketat: hanya tipe aman, maks 20 langkah, tanpa tindakan server/pembaruan rekaman), templat eCommerce
 (Diskon Ulang Tahun, Tindak Lanjut Pembelian, Ciptakan Pelanggan Berulang), tampilan **Diagram** bergaya kanvas selain Daftar.
 
-Belum dibangun: aktivitas **Kirim WhatsApp** (ditunda; menunggu konsep integrasi WhatsApp–ClickERP dari pemilik), peristiwa **Halaman Dikunjungi** dan **Formulir Dikirim**
+Aktivitas **Kirim WhatsApp** dibangun di `clickerp_wa_marketing`. Belum dibangun: peristiwa **Halaman Dikunjungi** dan **Formulir Dikirim**
 (butuh modul Website, belum terpasang), peristiwa untuk target Prospek (CRM), seret-lepas node pada diagram. Tampilan belum dicek di browser.
 
 ## Status pembangunan: Persetujuan (gelombang B1)
@@ -319,4 +319,4 @@ Dibangun (Fase 7). Belum ada: data trafik dan posisi pencarian (Search Console/A
 
 ## Status pembangunan: WhatsApp dan Riwayat PJ (`clickerp_wa_hub`, `clickerp_ownership`)
 
-Tahap 1 dan H1 dibangun dan diuji di server dengan OmniCRM tiruan. Belum ada: uji dengan WhatsApp nyata, kirim otomatis, kirim massal, panel ERP di OmniCRM. Rincian: [smart-whatsapp](smart-whatsapp/README.md) dan [roadmap](smart-whatsapp/07-ROADMAP.md).
+Tahap 1 dan H1 dibangun dan diuji di server dengan OmniCRM tiruan. Kirim otomatis dan ke banyak penerima tersedia lewat kampanye (`clickerp_wa_marketing`). Belum ada: uji dengan WhatsApp nyata, kirim langsung dari daftar, panel ERP di OmniCRM. Rincian: [smart-whatsapp](smart-whatsapp/README.md) dan [roadmap](smart-whatsapp/07-ROADMAP.md).
