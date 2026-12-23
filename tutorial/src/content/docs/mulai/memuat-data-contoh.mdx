@@ -1,0 +1,88 @@
+---
+title: Memuat data contoh
+description: Menyiapkan tempat berlatih yang terpisah dari data usaha Anda.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda punya ClickERP berisi PT Sejuk Karya Nusantara untuk berlatih."
+  peran="Orang yang memasang ClickERP"
+  letak="Terminal di komputer pemasangan"
+  waktu="30 menit, sebagian besar menunggu"
+>
+- ClickERP sudah terpasang dengan Docker. Caranya ada di [Panduan Instalasi](https://github.com/kundiharto/ClickERP/blob/master/docs/INSTALASI.md).
+- Bab ini memakai perintah terminal. Bila Anda bukan orang teknis, minta bantuan orang yang memasang ClickERP.
+</InfoBab>
+
+Data contoh disimpan di database sendiri dan dibuka lewat alamat yang berbeda. Data usaha Anda tidak tersentuh, dan tidak ada email, SMS, atau pesan WhatsApp sungguhan yang terkirim.
+
+<Steps>
+1. Buka terminal di folder ClickERP, lalu pindah ke folder tutorial.
+
+   ```bash
+   cd tutorial
+   ```
+
+2. Pasang databasenya. Langkah ini paling lama.
+
+   ```bash
+   alat/server_uji.sh pasang
+   ```
+
+3. Isi datanya.
+
+   ```bash
+   alat/server_uji.sh shell alat/data/10_perusahaan.py
+   alat/server_uji.sh shell alat/data/20_penjualan.py
+   alat/server_uji.sh shell alat/data/30_produksi.py
+   ```
+
+4. Simpan keadaan awalnya, lalu jalankan servernya.
+
+   ```bash
+   alat/server_uji.sh simpan
+   alat/server_uji.sh jalan
+   ```
+
+5. Buka `http://localhost:8075` di peramban.
+</Steps>
+
+## Akun latihan
+
+Nama masuknya adalah nama depan diikuti `@sejukkarya.example.com`, misalnya `dimas@sejukkarya.example.com`. Daftar orangnya ada di [Kenalan dengan perusahaan contoh](../perusahaan-contoh/).
+
+Semua akun memakai satu kata sandi acak yang dibuat di komputer Anda. Lihat isinya dengan perintah ini:
+
+```bash
+cat .sandi-latihan
+```
+
+<Hasil>
+Masuk sebagai Dimas menampilkan ClickERP milik **PT Sejuk Karya Nusantara**, dengan satu penawaran untuk CV Kopi Sudut Kota.
+</Hasil>
+
+## Mengulang dari awal
+
+Salah langkah saat berlatih? Kembalikan ke keadaan awal kapan saja:
+
+```bash
+alat/server_uji.sh pulihkan
+```
+
+<Aside type="caution" title="Latihan Anda akan hilang">
+Perintah ini membuang semua yang Anda buat di database latihan sejak `simpan` terakhir.
+</Aside>
+
+Setelah selesai berlatih, hapus semuanya dengan `alat/server_uji.sh hapus`. Hanya database latihan yang terhapus.
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| Alamat `localhost:8075` tidak terbuka | Servernya belum siap | Tunggu satu menit, lalu muat ulang |
+| `POSTGRES_PASSWORD` tidak ditemukan | Berkas `.env` belum dibuat | Ikuti langkah pertama di Panduan Instalasi |
+| Pemasangan berhenti di tengah | Memori Docker kurang | Tutup aplikasi lain, atau tambah memorinya, lalu ulangi |
+
+<LinkCard title="Lanjut: Masuk dan mengenal layar" description="Kenali bagian-bagian layar sebelum mulai bekerja." href="../masuk-dan-layar/" />

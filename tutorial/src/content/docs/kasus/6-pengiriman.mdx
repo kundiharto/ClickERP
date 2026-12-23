@@ -1,0 +1,59 @@
+---
+title: 6. Mengirim dan memasang
+description: Wulan mengirim 4 AC dan 10 pembersih udara ke klinik.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa mengirim pesanan pelanggan dan mengurangi stoknya dengan benar."
+  peran="Staf Pembelian & Gudang"
+  letak="Inventaris ▸ Overview"
+  waktu="5 menit"
+>
+- 4 AC sudah diterima dan 10 pembersih udara selesai dirakit. Lihat [Merakit dan memeriksa mutu](../5-produksi/).
+- Anda masuk sebagai Wulan.
+</InfoBab>
+
+Tugas pengiriman dibuat otomatis saat pesanan S00002 dikonfirmasi. Sekarang barangnya lengkap, jadi tugas itu siap dikerjakan.
+
+<Steps>
+1. Klik **Inventaris** di menu kiri, lalu klik **1 Untuk Dikirim** di kotak **Order Pengiriman**.
+
+   <Layar nama="pengiriman/01-inventaris" alt="Gambaran Umum Inventaris dengan tombol 1 Untuk Dikirim yang ditandai di kotak Order Pengiriman" />
+
+2. Buka **WH/OUT/00001**.
+3. Hitung barang yang naik ke mobil, lalu cocokkan dengan kolom **Kuantitas**: 4 AC dan 10 pembersih udara.
+4. Klik **Validasi**.
+</Steps>
+
+<Layar nama="pengiriman/02-siap" alt="Pengiriman WH/OUT/00001 ke PT Klinik Sehat Bersama dengan kolom Kuantitas dan tombol Validasi yang ditandai" ket="1: jumlah yang benar-benar dikirim. 2: kurangi stok." />
+
+Pada pengiriman pertama, ClickERP bertanya apakah pelanggan perlu diberi tahu lewat SMS.
+
+<Layar nama="pengiriman/03-sms" alt="Jendela SMS dengan tombol Nonaktifkan SMS yang ditandai" />
+
+<Aside type="caution" title="Pilih Nonaktifkan SMS saat berlatih">
+**Konfirmasi** mengaktifkan pengiriman SMS ke pelanggan untuk pengiriman ini dan seterusnya. **Nonaktifkan SMS** tetap menyelesaikan pengirimannya, tanpa SMS.
+</Aside>
+
+<Hasil>
+- Status pengiriman menjadi **Selesai**.
+- Stok AC dan pembersih udara kembali nol.
+- Di pesanan S00002, kolom **Dikirim** terisi 4 dan 10.
+</Hasil>
+
+<Layar nama="pengiriman/04-selesai" alt="Pengiriman WH/OUT/00001 dengan status Selesai yang ditandai" />
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| Label barang bukan **Tersedia** | Stok belum cukup | Selesaikan penerimaan atau produksinya dulu |
+| Barang dikembalikan pelanggan | – | Buka pengirimannya, lalu klik **Retur** |
+
+## Bab terkait
+
+<LinkCard title="Lanjut: Faktur, pembayaran, dan pajak" description="Barang sudah sampai. Saatnya menagih klinik." href="../7-faktur-pajak/" />

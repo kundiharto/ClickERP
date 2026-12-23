@@ -4,7 +4,7 @@
 set -eu
 DB=${DB:-clickerp_tutorial}
 PORT=${PORT:-8075}
-NAMA=clickerp-tutorial
+NAMA=${NAMA:-clickerp-tutorial}
 IMAGE=${IMAGE:-clickerp-odoo-web:latest}
 JARINGAN=${JARINGAN:-clickerp-odoo_default}
 DBHOST=${DBHOST:-clickerp-odoo-db-1}
@@ -50,12 +50,13 @@ case ${1:-} in
           echo "http://localhost:$PORT" ;;
   henti)  docker rm -f $NAMA ;;
   shell)  shell "$2" ;;
-  # Titik simpan: agar tangkapan layar selalu dimulai dari keadaan dan nomor dokumen yang sama.
-  simpan)   salin "$DB" "${DB}_awal" ;;
-  pulihkan) salin "${DB}_awal" "$DB" ;;
+  # Titik simpan bernama (bawaan: awal), misalnya "simpan pesanan": agar tangkapan layar selalu dimulai dari keadaan dan nomor dokumen yang sama.
+  simpan)   salin "$DB" "${DB}_${2:-awal}" ;;
+  pulihkan) salin "${DB}_${2:-awal}" "$DB" ;;
   hapus)  docker rm -f $NAMA >/dev/null 2>&1 || true
-          docker exec "$DBHOST" dropdb -U odoo --if-exists "$DB"
-          docker exec "$DBHOST" dropdb -U odoo --if-exists "${DB}_awal"
+          for d in $(docker exec "$DBHOST" psql -U odoo -d postgres -Atc "select datname from pg_database where datname='$DB' or starts_with(datname, '${DB}_')"); do
+            docker exec "$DBHOST" dropdb -U odoo --if-exists "$d"
+          done
           docker volume rm clickerp-tutorial-data ;;
   *) sed -n 2,3p "$0" ;;
 esac

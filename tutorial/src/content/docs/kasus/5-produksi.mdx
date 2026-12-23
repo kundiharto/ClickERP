@@ -1,0 +1,113 @@
+---
+title: 5. Merakit dan memeriksa mutu
+description: Ratna menyusun daftar bahan pembersih udara, lalu Agus merakit 10 unit dan memeriksa mutunya.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa mengubah komponen menjadi barang jadi dan mencatat hasil pemeriksaan mutunya."
+  peran="Manajer Produksi & Supervisor Produksi"
+  letak="Manufaktur ▸ Produk ▸ Daftar Kebutuhan Material (BOM)"
+  waktu="20 menit"
+>
+- 10 set komponen sudah diterima di gudang. Caranya ada di [Membeli dan menerima barang](../4-pembelian/).
+- Daftar bahan dan titik mutu dibuat sebagai Ratna, karena Agus tidak punya izin membuatnya.
+- Pusat kerja **Meja Rakit** sudah ada di data contoh.
+</InfoBab>
+
+## Menyusun daftar bahan
+
+Daftar bahan, atau BoM, mencatat komponen yang dibutuhkan untuk membuat satu unit barang jadi. Cukup dibuat sekali, lalu dipakai di setiap produksi.
+
+<Steps>
+1. Masuk sebagai Ratna. Klik **Manufaktur** di menu kiri, lalu **Produk ▸ Daftar Kebutuhan Material (BOM)**.
+2. Klik **Baru**. Di **Produk**, pilih **Pembersih Udara SK-200**.
+3. Di tab **Komponen**, klik **Tambahkan baris** dan pilih **Rangka SK-200**, kuantitas 1.
+4. Tambahkan juga **Kipas 12 Inci**, **Filter HEPA SK-200**, dan **Panel Kontrol SK-200**, masing-masing 1.
+5. Klik ikon awan untuk menyimpan.
+</Steps>
+
+<Layar nama="produksi/01-bom" alt="Daftar bahan Pembersih Udara SK-200 berisi empat komponen dengan tab Operasi yang ditandai" ket="1: barang jadi. 2: pekerjaan yang dilakukan, diisi di langkah berikut." />
+
+Berikutnya, catat pekerjaannya.
+
+<Steps>
+1. Buka tab **Operasi**, lalu klik **Tambah Operasi**.
+2. Isi namanya `Rakit SK-200`.
+3. Di **Pusat Kerja**, pilih **Meja Rakit**.
+4. Simpan.
+</Steps>
+
+<Layar nama="produksi/02-operasi" alt="Operasi Rakit SK-200 dengan Pusat Kerja Meja Rakit yang ditandai" />
+
+## Menetapkan titik mutu
+
+Setiap pembersih udara harus diuji sebelum dikirim. Titik mutu membuat pemeriksaan itu muncul sendiri di setiap produksi.
+
+<Steps>
+1. Klik **Mutu** di menu kiri, lalu **Konfigurasi ▸ Titik Kontrol**.
+2. Klik **Baru** dan isi **Judul** dengan `Uji nyala dan suara kipas`.
+3. Di **Produk**, pilih **Pembersih Udara SK-200**. Di **Operasi Produksi**, pilih **Rakit SK-200**.
+4. Biarkan **Jenis Uji** Lulus/Gagal dan **Wajib** tercentang, lalu simpan.
+</Steps>
+
+<Layar nama="produksi/03-titik-mutu" alt="Titik kontrol Uji nyala dan suara kipas dengan isian Produk, Operasi Produksi, dan Wajib yang ditandai" />
+
+## Memulai produksi
+
+<Steps>
+1. Masuk sebagai Agus. Klik **Manufaktur**, lalu **Baru**.
+2. Di **Produk**, pilih **Pembersih Udara SK-200**. Komponennya terisi dari daftar bahan.
+3. Isi **Kuantitas** 10, lalu simpan.
+
+   <Layar nama="produksi/04-order" alt="Order produksi WH/MO/00001 untuk 10 unit dengan semua komponen Tersedia dan tombol Konfirmasi yang ditandai" ket="Label hijau Tersedia berarti komponennya cukup di gudang." />
+
+4. Klik **Konfirmasi**, lalu klik **Mulai** saat perakitan dimulai.
+</Steps>
+
+<Layar nama="produksi/05-terkonfirmasi" alt="Order produksi berstatus Dikonfirmasi dengan tombol Mulai yang ditandai" />
+
+## Memeriksa mutu
+
+<Aside type="caution" title="Periksa dulu, baru selesaikan">
+Selesaikan pemeriksaan mutu sebelum menekan **Produce**. Tombol itu tetap bisa ditekan walaupun pemeriksaan belum dilakukan.
+</Aside>
+
+<Steps>
+1. Klik **Mutu** di menu kiri. Pemeriksaan **QC00001** menunggu di daftar.
+2. Buka pemeriksaan itu, nyalakan unitnya, dan dengarkan suara kipasnya.
+3. Klik **Lulus** bila hasilnya baik, atau **Gagal** bila ada masalah.
+</Steps>
+
+<Layar nama="produksi/06-periksa-mutu" alt="Pemeriksaan mutu QC00001 dengan tombol Lulus dan Gagal yang ditandai" />
+
+## Menyelesaikan produksi
+
+<Steps>
+1. Kembali ke **Manufaktur** dan buka **WH/MO/00001**.
+2. Pastikan kuantitasnya 10, lalu klik **Produce**.
+</Steps>
+
+<Layar nama="produksi/07-dalam-proses" alt="Order produksi berstatus Dalam Proses dengan tombol Produce yang ditandai" />
+
+<Hasil>
+- Status order produksi menjadi **Selesai**.
+- Stok pembersih udara bertambah 10, dan keempat komponennya berkurang 10.
+</Hasil>
+
+<Layar nama="produksi/08-selesai" alt="Order produksi WH/MO/00001 dengan status Selesai yang ditandai" />
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| Tab **Operasi** tidak ada di daftar bahan | Pengaturan order kerja belum aktif | Minta administrator mengaktifkannya di pengaturan Manufaktur |
+| Tombol **Baru** tidak ada di daftar bahan | Peran Anda tidak boleh membuatnya | Minta Manajer Produksi atau administrator |
+| Pemeriksaan mutu tidak muncul | Titik kontrol belum punya operasi produksi | Lengkapi **Operasi Produksi** di titik kontrol. Ini berlaku untuk order produksi berikutnya |
+
+## Bab terkait
+
+<LinkCard title="Lanjut: Mengirim dan memasang" description="Barang sudah lengkap. Wulan mengirimnya ke klinik." href="../6-pengiriman/" />

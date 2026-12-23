@@ -26,9 +26,16 @@ Server uji memakai database sendiri di port 8075, tanpa kunci AI, tanpa WhatsApp
 alat/server_uji.sh pasang
 alat/server_uji.sh shell alat/data/10_perusahaan.py
 alat/server_uji.sh shell alat/data/20_penjualan.py
+alat/server_uji.sh shell alat/data/30_produksi.py
 alat/server_uji.sh simpan
 alat/server_uji.sh jalan
-alat/layar/jepret.sh penjualan
+alat/layar/jepret.sh penjualan awal pesanan
+alat/layar/jepret.sh pembelian pesanan diterima
+alat/layar/jepret.sh produksi diterima dirakit
+alat/layar/jepret.sh pengiriman dirakit terkirim
+alat/layar/jepret.sh faktur terkirim difakturkan
+alat/layar/jepret.sh pajak difakturkan dipajaki
+alat/layar/jepret.sh laporan dipajaki
 ```
 
 `jepret.sh` menjalankan alurnya di peramban, mencocokkan angkanya, lalu mengambil gambar terang dan gelap. Akun latihannya ada di `alat/data/10_perusahaan.py`. Kata sandinya dibuat acak di `.sandi-latihan`, yang tidak masuk git.

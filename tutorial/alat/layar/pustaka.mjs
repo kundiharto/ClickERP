@@ -27,6 +27,9 @@ export async function buka({ lebar = 1280, tinggi = 800 } = {}) {
 
 export async function masuk(hal, siapa) {
   await hal.goto(`${ALAMAT}/web/login`, { timeout: 60000 });
+  await hal.waitForTimeout(400);
+  const lain = hal.getByText('Gunakan user lain'); // tampil bila beberapa akun pernah masuk di peramban ini
+  if (await lain.isVisible()) await lain.click();
   await hal.fill('input[name=login]', `${siapa}@sejukkarya.example.com`);
   await hal.fill('input[name=password]', SANDI);
   await hal.click('.oe_login_form button[type=submit]');
@@ -36,7 +39,14 @@ export async function masuk(hal, siapa) {
 
 /** Tunggu sampai layar berhenti memuat. */
 export async function tenang(hal) {
-  await hal.waitForLoadState('networkidle', { timeout: 2500 }).catch(() => {});
+  // Jaringan tidak pernah benar-benar hening (bus notifikasi), jadi tunggu sampai isi halaman berhenti berubah 500 ms.
+  await hal.evaluate(() => new Promise((selesai) => {
+    let jam = setTimeout(akhir, 500);
+    const pantau = new MutationObserver(() => { clearTimeout(jam); jam = setTimeout(akhir, 500); });
+    const batas = setTimeout(akhir, 4000);
+    function akhir() { clearTimeout(jam); clearTimeout(batas); pantau.disconnect(); selesai(); }
+    pantau.observe(document.body, { childList: true, subtree: true, characterData: true });
+  })).catch(() => {});
   await hal.waitForFunction(() => !document.querySelector('.o_loading_indicator, .o_blockUI'), null, { timeout: 15000 }).catch(() => {});
   await hal.waitForTimeout(350);
 }
@@ -69,6 +79,8 @@ async function beriTanda(hal, tanda) {
 
 /** Simpan layar sebagai WebP. Akhiran .gelap ditambahkan bila alur dijalankan dengan TEMA=gelap (lihat jepret.sh). */
 export async function potret(hal, nama, { tanda = [], potong } = {}) {
+  await hal.mouse.move(1279, 799); // gelembung keterangan tidak ikut terpotret
+  await hal.waitForTimeout(250);
   if (tanda.length) await beriTanda(hal, tanda);
   const png = await hal.screenshot({ clip: potong, animations: 'disabled' });
   await hal.evaluate(() => document.getElementById('tanda-tutorial')?.remove());
@@ -80,7 +92,8 @@ export async function potret(hal, nama, { tanda = [], potong } = {}) {
 
 /** Sidebar diciutkan supaya formulir tampil utuh di gambar. */
 export async function ciutkanSidebar(hal) {
-  await hal.getByRole('button', { name: 'Ciutkan menu' }).click();
+  const b = hal.getByRole('button', { name: 'Ciutkan menu' });
+  if (await b.isVisible()) await b.click();
   await hal.waitForTimeout(400);
 }
 
@@ -90,3 +103,53 @@ export async function pastikan(hal, pemilih, teks) {
   for (const t of [].concat(teks)) if (!isi.includes(t)) throw new Error(`Tidak ditemukan "${t}" di ${pemilih}. Isinya: ${isi.slice(0, 600)}`);
   console.log(`cocok: ${[].concat(teks).join(' | ')}`);
 }
+
+export const menuKiri = async (hal, nama) => { await hal.locator('.ck-nav a, .ck-nav button').filter({ has: hal.locator(`.ck-nav-label:text-is("${nama}")`) }).first().click(); await tenang(hal); };
+export const tombol = (hal, nama, wadah = '.o_form_view') => hal.locator(wadah).getByRole('button', { name: nama, exact: true }).first();
+export const simpanForm = async (hal) => { await hal.locator('.o_form_button_save').click(); await tenang(hal); };
+/** Kotak "Langkah Anda" baru berganti setelah halaman dimuat ulang. */
+export async function muatUlang(hal) {
+  await hal.reload();
+  await hal.waitForSelector('.o_form_view, .o_list_view, .o_kanban_view', { timeout: 20000 });
+  await tenang(hal);
+}
+export async function pilih(hal, kolom, cari, teks = cari) {
+  await hal.locator(`div[name=${kolom}] input`).first().fill(cari);
+  await hal.locator('.o-autocomplete--dropdown-menu a', { hasText: teks }).first().click();
+  await tenang(hal);
+}
+/** Isi baris produk satu per satu. produk = [[kata cari, jumlah], ...] */
+export async function isiBaris(hal, tombolTambah, produk, kolomJumlah) {
+  for (const [n, [cari, jumlah]] of produk.entries()) {
+    await hal.getByText(tombolTambah, { exact: true }).first().click();
+    await hal.waitForFunction((n) => {
+      const b = document.querySelectorAll('.o_field_x2many .o_data_row');
+      return b.length === n + 1 && b[n].contains(document.activeElement);
+    }, n);
+    await hal.locator('.o_selected_row td.o_data_cell input').first().pressSequentially(cari, { delay: 30 });
+    await hal.locator('.o-autocomplete--dropdown-menu a', { hasText: cari }).first().click();
+    await tenang(hal);
+    await hal.locator(`.o_selected_row [name=${kolomJumlah}] input`).fill(String(jumlah));
+    await hal.keyboard.press('Tab');
+    await tenang(hal);
+  }
+}
+/** Bungkus satu alur: buka peramban, jalankan, laporkan galat, tutup. */
+export async function alur(jalankan) {
+  const { browser, hal, galat } = await buka();
+  try {
+    await jalankan(hal);
+    console.log('galat peramban:', galat.length ? galat : 'tidak ada');
+  } catch (e) {
+    await hal.screenshot({ path: '/tmp/gagal.png' });
+    throw e;
+  } finally { await browser.close(); }
+}
+export async function keluar(hal) { await hal.context().clearCookies({ name: 'session_id' }); }
+/** Menu di bilah atas aplikasi, mis. menuAtas(hal, 'Operasi', 'Shop Floor'). */
+export async function menuAtas(hal, induk, anak) {
+  await hal.locator('.o_menu_sections').getByText(induk, { exact: true }).first().click();
+  if (anak) await hal.locator('.o-dropdown--menu').getByText(anak, { exact: true }).first().click();
+  await tenang(hal);
+}
+export const baru = async (hal) => { await hal.locator('.o_control_panel').getByRole('button', { name: 'Baru', exact: true }).click(); await tenang(hal); };

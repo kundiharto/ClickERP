@@ -1,0 +1,78 @@
+---
+title: 8. Laporan akhir bulan
+description: Membaca laba rugi, neraca, dan hutang dari pesanan klinik.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa menjawab tiga pertanyaan: berapa labanya, uangnya di mana, dan hutangnya berapa."
+  peran="Akuntan & pemilik usaha"
+  letak="Keuangan & Akuntansi ▸ Laporan"
+  waktu="10 menit"
+>
+- Faktur klinik dan kedua tagihan pemasok sudah terekam. Lihat [Faktur, pembayaran, dan pajak](../7-faktur-pajak/).
+- Anda masuk sebagai Maya.
+</InfoBab>
+
+## Berapa labanya?
+
+<Steps>
+1. Klik **Keuangan & Akuntansi** di menu kiri.
+2. Klik **Laporan ▸ Laba Rugi**.
+</Steps>
+
+<Layar nama="laporan/01-laba-rugi" alt="Laporan Laba Rugi 2026 dengan baris Laba Kotor dan Laba Bersih Rp 14.450.000 yang ditandai" />
+
+| Baris | Jumlah | Asalnya |
+|---|--:|---|
+| Pendapatan | 40.750.000 | Faktur klinik, sebelum pajak |
+| Beban Pokok Pendapatan | 26.300.000 | Tagihan AC dan komponen, sebelum pajak |
+| **Laba bersih** | **14.450.000** | Selisihnya |
+
+PPN tidak ikut dihitung, karena uang itu titipan untuk negara. Gaji, sewa, dan listrik juga belum dicatat, jadi laba sebenarnya akan lebih kecil.
+
+Klik angka mana pun untuk melihat catatan pembentuknya.
+
+## Uangnya di mana?
+
+Klik **Laporan ▸ Neraca**.
+
+<Layar nama="laporan/02-neraca" alt="Laporan Neraca dengan baris Aset Lancar Lainnya dan Utang Usaha yang ditandai" />
+
+<Aside title="Mengapa Kas dan Bank masih nol?">
+Transfer klinik sudah dicatat, tetapi belum dicocokkan dengan mutasi bank. Sampai dicocokkan, uangnya tampil di **Aset Lancar Lainnya**, bersama PPN masukan. Dengan begitu saldo bank di ClickERP selalu berarti uang yang benar-benar terlihat di rekening.
+</Aside>
+
+<Hasil>
+**ASET** dan **TOTAL KEWAJIBAN DAN EKUITAS** sama-sama Rp 48.125.500,00. Neraca yang benar selalu seimbang.
+</Hasil>
+
+## Hutangnya berapa?
+
+Klik **Laporan ▸ Umur Hutang**.
+
+<Layar nama="laporan/03-umur-hutang" alt="Laporan Umur Hutang berisi dua pemasok dengan total Rp 29.193.000 yang belum jatuh tempo" />
+
+Totalnya Rp 29.193.000,00 ke dua pemasok, dan semuanya belum jatuh tempo. Hutang yang terlambat akan pindah ke kolom **1–30** hari dan seterusnya.
+
+## Ringkasan satu layar
+
+**Laporan ▸ Ringkasan Eksekutif** menampilkan angka terpenting untuk pemilik usaha.
+
+<Layar nama="laporan/04-ringkasan" alt="Ringkasan Eksekutif Desember 2026 berisi pendapatan, laba bersih, margin, dan rasio lancar" />
+
+**Rasio lancar** 1,43 berarti setiap Rp 1 kewajiban jangka pendek ditopang aset lancar Rp 1,43.
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| Angka laporan nol | Faktur masih **Draft** | Konfirmasi fakturnya, atau centang **Sertakan draf** untuk melihat perkiraan |
+| Transaksi tidak masuk | Tanggalnya di luar periode | Ubah **Dari** dan **Sampai**, lalu klik **Terapkan** |
+
+## Bab terkait
+
+<LinkCard title="Lanjut: Purnajual, langganan, dan promosi" description="Menjaga hubungan dengan klinik setelah pesanan selesai." href="../9-purnajual/" />
