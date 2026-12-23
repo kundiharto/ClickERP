@@ -120,11 +120,11 @@ class TestTools(McpCase):
     def test_overdue(self):
         self._sale()
         keuangan = self._user('keuangan', [self.group_mcp.id], 'account.group_account_invoice')
-        today = fields.Date.context_today(self.env['res.partner'].with_user(keuangan))
+        connection, _key = self.connect(keuangan, area_finance=True)
+        today = fields.Date.context_today(connection.with_env(connection._user_env()))  # tanggal setempat, sama dengan yang dipakai alat
         invoice = self.env['account.move'].create({'move_type': 'out_invoice', 'partner_id': self.partner.id, 'invoice_date': today - timedelta(days=60), 'invoice_date_due': today - timedelta(days=45),
                                                    'invoice_line_ids': [Command.create({'product_id': self.product.id, 'price_unit': 1000, 'tax_ids': [Command.clear()]})]})
         invoice.action_post()
-        connection, _key = self.connect(keuangan, area_finance=True)
         before, err = self.tool(connection, 'piutang_jatuh_tempo')
         self.assertFalse(err, before)
         row = next(f for f in before['faktur'] if f['nomor'] == invoice.name)
