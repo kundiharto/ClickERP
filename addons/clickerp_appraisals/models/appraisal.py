@@ -251,13 +251,15 @@ class Appraisal(models.Model):
 
     def _apply_skills(self):
         for a in self:
+            # penilai tidak punya hak menulis keterampilan karyawan; hanya peran itu yang dinaikkan haknya di sini
+            employee = a.employee_id.sudo() if a._viewer_role() == 'appraiser' else a.employee_id
             for line in a.skill_ids.filtered(lambda l: l.level_id != l.original_level_id and l.level_id):
-                emp_skill = a.employee_id.employee_skill_ids.filtered(lambda e: e.skill_id == line.skill_id)[:1]
+                emp_skill = employee.employee_skill_ids.filtered(lambda e: e.skill_id == line.skill_id)[:1]
                 if emp_skill:
                     emp_skill.skill_level_id = line.level_id
                 else:
-                    self.env['hr.employee.skill'].create({
-                        'employee_id': a.employee_id.id, 'skill_type_id': line.skill_type_id.id,
+                    employee.env['hr.employee.skill'].create({
+                        'employee_id': employee.id, 'skill_type_id': line.skill_type_id.id,
                         'skill_id': line.skill_id.id, 'skill_level_id': line.level_id.id})
                 a.message_post(body=self.env._('Keterampilan %(s)s diperbarui: %(o)s → %(n)s',
                                                s=line.skill_id.name, o=line.original_level_id.name or '-', n=line.level_id.name))
