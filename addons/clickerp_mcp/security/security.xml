@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="privilege_mcp" model="res.groups.privilege">
+        <field name="name">Sambungan Aplikasi AI</field>
+        <field name="sequence">92</field>
+        <field name="category_id" ref="base.module_category_productivity"/>
+    </record>
+    <!-- Sengaja tidak otomatis dimiliki siapa pun, termasuk Administrator: pemegangnya dapat mengirim data ClickERP ke penyedia AI luar. -->
+    <record id="group_mcp_user" model="res.groups">
+        <field name="name">Pengguna Sambungan AI</field>
+        <field name="privilege_id" ref="privilege_mcp"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">Boleh menyambungkan aplikasi AI miliknya ke ClickERP. Aplikasi itu hanya bisa membaca data yang memang boleh ia buka, dan setiap perubahan tetap butuh persetujuannya.</field>
+    </record>
+</odoo>

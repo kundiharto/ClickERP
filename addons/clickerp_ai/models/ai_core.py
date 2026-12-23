@@ -38,13 +38,15 @@ class AiConversation(models.Model):
     name = fields.Char('Judul', default='Percakapan baru')
     user_id = fields.Many2one('res.users', required=True, index=True, ondelete='cascade',
                               default=lambda self: self.env.uid, readonly=True)
+    external = fields.Boolean('Dari Aplikasi Luar', readonly=True,
+                              help='Percakapan milik aplikasi AI luar yang tersambung. Tidak pernah dibuka oleh jendela chat ClickERP.')
     message_ids = fields.One2many('clickerp.ai.message', 'conversation_id')
     action_ids = fields.One2many('clickerp.ai.action', 'conversation_id')
 
     # ---- API untuk UI
     @api.model
     def get_or_create(self):
-        conv = self.search([('user_id', '=', self.env.uid)], limit=1) or self.create({})
+        conv = self.search([('user_id', '=', self.env.uid), ('external', '=', False)], limit=1) or self.create({})
         return conv.get_payload()
 
     @api.model
@@ -188,7 +190,7 @@ class AiAction(models.Model):
     def _detail_html(self):
         """Uraian awam tentang isi usulan (tanpa JSON). Modul lain menambah jenis baru dengan menimpa metode ini."""
         self.ensure_one()
-        from markupsafe import Markup, escape
+        from markupsafe import Markup
         label = {'create': 'Membuat rekaman baru', 'write': 'Mengubah rekaman', 'method': 'Menjalankan aksi'}.get(self.kind)
         if not label:
             return Markup('')
@@ -200,9 +202,33 @@ class AiAction(models.Model):
             parts.append(Markup(' pada: %s') % ', '.join(names[:10]))
         parts.append(Markup('</p>'))
         if self.values:
-            rows = Markup('').join(Markup('<tr><td>%s</td><td>%s</td></tr>') % (k, v) for k, v in self.values.items())
+            rows = Markup('').join(Markup('<tr><td>%s</td><td>%s</td></tr>') % (k, self._value_html(v)) for k, v in self.values.items())
             parts.append(Markup('<table class="table table-sm w-auto"><thead><tr><th>Kolom</th><th>Nilai baru</th></tr></thead><tbody>%s</tbody></table>') % rows)
         return Markup('').join(parts)
+
+    @api.model
+    def _value_html(self, value):
+        """Nilai satu kolom; baris bersarang diurai per baris supaya penyetuju melihat isinya, bukan perintah mentah."""
+        from markupsafe import Markup
+        if not isinstance(value, list) or not any(isinstance(c, (list, tuple)) for c in value):
+            return value
+        verbs = {0: 'Baris baru', 1: 'Ubah baris', 2: 'Hapus baris', 3: 'Lepas', 4: 'Tambahkan', 5: 'Kosongkan', 6: 'Ganti dengan'}
+        rows = Markup('')
+        for command in value:
+            if not isinstance(command, (list, tuple)) or not command:
+                rows += Markup('<li>%s</li>') % (command,)
+                continue
+            target = f' {command[1]}' if len(command) > 1 and command[1] else ''
+            body = command[2] if len(command) > 2 else None
+            text = Markup(', ').join(Markup('%s = %s') % (k, self._value_html(v)) for k, v in body.items()) if isinstance(body, dict) else (body or '')
+            rows += Markup('<li><b>%s</b>%s %s</li>') % (verbs.get(command[0], command[0]), target, text)
+        return Markup('<ul class="mb-0">%s</ul>') % rows
+
+    def _proposal_message(self):
+        """Jawaban alat kepada AI setelah usulan dicatat."""
+        self.ensure_one()
+        return (f'Usulan #{self.id} dicatat dan MENUNGGU persetujuan pengguna di jendela chat. '
+                'Belum terlaksana — jangan katakan sudah selesai.')
 
     def _ui(self):
         self.ensure_one()
@@ -266,9 +292,14 @@ class AiLog(models.Model):
     @api.model
     def _record(self, conversation, kind, tool, args, result):
         """Satu-satunya jalur menulis log (catatan pembukuan sistem; pengguna tidak punya hak tulis)."""
-        self.sudo().create({
+        self.sudo().create(self._record_vals(conversation, kind, tool, args, result))
+
+    @api.model
+    def _record_vals(self, conversation, kind, tool, args, result):
+        """Isi baris log. Modul lain menambah keterangan (mis. asal permintaan) dengan menimpa metode ini."""
+        return {
             'user_id': self.env.context.get('log_user_id') or self.env.uid, 'conversation_id': conversation.id if conversation else False,
             'kind': kind, 'tool': tool or '',
             'args': json.dumps(args, ensure_ascii=False, default=str)[:2000] if args else '',
             'result': (result or '')[:1000],
-        })
+        }

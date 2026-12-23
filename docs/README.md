@@ -89,6 +89,7 @@
 | `clickerp_dashboard` | [Dashboard Utama](dashboard.md) |
 | `clickerp_ai` | [Asisten AI](penyedia-ai.md) |
 | `clickerp_ai_native` | [AI-Native](ai-native.md) |
+| `clickerp_mcp` | [Sambungan Aplikasi AI](mcp.md) |
 | `clickerp_insights` | [Rekomendasi Proaktif](modul/fondasi.md#rekomendasi-proaktif) |
 | `clickerp_studio` | [Studio](modul/fondasi.md#studio) |
 | `clickerp_guide` | [Panduan Pengguna](modul/fondasi.md#panduan-pengguna) |

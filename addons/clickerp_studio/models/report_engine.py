@@ -22,7 +22,7 @@ def clean_report(env, d):
         raise ToolError('Laporan butuh name.')
     Model = _get_model(env, d.get('model'))
     visible = _visible_fields(Model)
-    out = {'name': name, 'model': Model._name, 'domain': [list(l) if isinstance(l, tuple) else l for l in _clean_domain(d.get('domain'))]}
+    out = {'name': name, 'model': Model._name, 'domain': [list(l) if isinstance(l, tuple) else l for l in _clean_domain(d.get('domain'), Model)]}
     out['chart'] = d.get('chart') or 'table'
     if out['chart'] not in ('table', 'bar', 'line', 'pie'):
         raise ToolError("chart harus 'table', 'bar', 'line', atau 'pie'.")

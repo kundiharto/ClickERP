@@ -59,6 +59,8 @@ Product Intelligence menambah grup **PI — …** (Penjualan, Purchasing, Verifi
 
 **Riwayat PJ** (`clickerp_ownership`) tidak menambah grup. Koreksi pencatat pertama dan sumber lead hanya untuk **Manajer Penjualan**, dengan alasan wajib.
 
+**Sambungan Aplikasi AI** (`clickerp_mcp`) menambah grup **Pengguna Sambungan AI**. Grup ini tidak ada di paket peran mana pun dan tidak dimiliki Administrator secara otomatis, karena pemegangnya dapat mengirim data yang boleh ia baca ke penyedia AI luar. Aplikasi yang tersambung memakai hak pemiliknya; hanya pemilik dan `base.group_system` yang melihat dan mencabut koneksinya.
+
 Mencabut peran mencabut seluruh paketnya (diuji). Pengguna yang butuh hak tambahan tetap dapat diberi grup modul secara langsung.
 
 **Pengayaan lead otomatis** mati secara bawaan, juga pada instalasi lama yang parameter intinya bernilai "auto". Administrator menyalakannya di Pengaturan ▸ CRM ▸ *Lengkapi Data Lead Secara Otomatis*. Bila menyala, setiap lead baru mengirim domain emailnya (bagian setelah @; domain umum seperti gmail.com dilewati), nomor lead, serta kode akun dan database ke layanan di luar ClickERP; lead dari 24 jam terakhir ikut diproses. Tombol **Enrich** di lead tetap ada dan mengirim data yang sama hanya saat diklik.

@@ -1,0 +1,26 @@
+{
+    'name': 'ClickERP — Sambungan Aplikasi AI',
+    'summary': 'Sambungkan aplikasi AI Anda ke ClickERP lewat MCP: hak akses pengguna, cakupan per koneksi, dan persetujuan manusia untuk setiap perubahan',
+    'description': 'Pintu MCP untuk aplikasi AI luar. Bawaan hanya membaca; setiap perubahan menjadi usulan yang disetujui di layar ClickERP. '
+                   'Alat, usulan, dan log memakai modul AI Inti. Panduan: docs/mcp.md.',
+    'version': '20.0.0.1.0',
+    'category': 'Productivity',
+    'author': 'ClickERP',
+    'license': 'LGPL-3',
+    'depends': ['clickerp_ai', 'clickerp_guide'],
+    'data': [
+        'security/security.xml',
+        'security/ir.access.csv',
+        'data/data.xml',
+        'views/connect_wizard_views.xml',
+        'views/connection_views.xml',
+        'views/client_views.xml',
+        'views/settings_views.xml',
+        'views/action_views.xml',
+        'views/consent_templates.xml',
+        'views/menus.xml',
+        'data/guide.xml',
+    ],
+    'application': False,
+    'installable': True,
+}
