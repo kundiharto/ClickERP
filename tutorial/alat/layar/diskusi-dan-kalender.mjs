@@ -44,7 +44,7 @@ await alur(async (hal) => {
   await sepi(hal); await hal.waitForTimeout(800);
   await teks('DISKUSI');
   await foto(hal, 'diskusi-dan-kalender/03-kotak-masuk');
-  await sebagai(hal, 'ratna', 'Kalender'); // karyawan tanpa hak SDM masih terhalang cacat next_appraisal_date
+  await sebagai(hal, 'ratna', 'Kalender');
   await hal.waitForTimeout(1500);
   await hal.locator('.o_action_manager').getByRole('button', { name: 'Baru', exact: true }).first().click();
   await tenang(hal); await hal.waitForTimeout(800);
