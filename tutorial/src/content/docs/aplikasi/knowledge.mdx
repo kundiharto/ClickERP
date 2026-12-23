@@ -1,0 +1,92 @@
+---
+title: Knowledge
+description: Menulis petunjuk kerja perusahaan di satu tempat dan menemukannya kembali.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa menulis petunjuk kerja, mengatur siapa yang boleh mengubahnya, dan mencarinya."
+  peran="Semua karyawan"
+  letak="Knowledge ▸ Artikel"
+  waktu="8 menit"
+>
+- Anda masuk bergantian sebagai Ratna dan Fajar.
+</InfoBab>
+
+Setiap teknisi memasang AC dengan caranya sendiri. Ratna ingin semua orang mengikuti langkah yang sama, dan teknisi baru bisa mencarinya sendiri tanpa bertanya.
+
+## Menulis artikel
+
+<Steps>
+1. Masuk sebagai Ratna. Buka **Knowledge**, lalu klik **Baru**.
+2. Tulis judulnya (1): `Petunjuk pemasangan AC`.
+3. Klik bagian isi (2), lalu tulis langkah kerjanya. Ketik `/` untuk menyisipkan judul bagian, daftar, tabel, atau gambar.
+4. Simpan.
+
+   <Layar nama="knowledge/01-artikel" alt="Artikel Petunjuk pemasangan AC berisi langkah sebelum berangkat dan setelah terpasang" />
+
+5. Klik **Simpan Versi** setelah isinya disepakati. Versi lama bisa dibuka lagi kapan saja.
+</Steps>
+
+Petunjuknya panjang? Bagi menjadi beberapa artikel di bawah satu induk dengan **Artikel Anak Baru** (3).
+
+## Mengatur siapa yang boleh mengubah
+
+<Steps>
+1. Buka tab **Berbagi** di artikel itu.
+2. Di **Akses Umum (Pengguna Internal)** (1), pilih **Bisa Membaca** supaya semua orang bisa membuka tanpa mengubah.
+3. Tambahkan orang tertentu di tabel di bawahnya bila ia perlu izin yang berbeda.
+
+   <Layar nama="knowledge/02-berbagi" alt="Tab Berbagi pada artikel dengan izin internal dan pilihan berbagi ke web" />
+</Steps>
+
+<Aside type="caution" title="Berbagi ke web berarti terbuka untuk umum">
+Bila **Bagikan ke Web** (2) dinyalakan, siapa pun yang punya tautannya bisa membaca artikel tanpa akun. Jangan pakai untuk artikel berisi harga beli atau data pelanggan.
+</Aside>
+
+## Mencari petunjuk
+
+<Steps>
+1. Masuk sebagai Fajar, lalu buka **Knowledge**.
+2. Ketik `pompa vakum` di kotak pencarian (1), lalu tekan **Enter**.
+
+   <Layar nama="knowledge/04-cari" alt="Hasil pencarian pompa vakum menampilkan artikel Petunjuk pemasangan AC" />
+</Steps>
+
+Pencarian melihat judul dan isi. Pakai kata yang memang tertulis di artikelnya, karena padanan kata tidak dikenali.
+
+<Hasil>
+Fajar menemukan **Petunjuk pemasangan AC**, walau kata "pompa vakum" hanya ada di dalam isinya.
+</Hasil>
+
+## Memulai dari templat
+
+Buka **Knowledge ▸ Templat**, pilih yang cocok, lalu klik **Gunakan Templat**. Artikel Anda sendiri bisa dijadikan contoh dengan **Tambah ke Templat**.
+
+<Layar nama="knowledge/03-templat" alt="Daftar templat artikel di Knowledge" />
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| Artikel tidak bisa diubah | Izin Anda hanya membaca | Minta pemilik artikel menambahkan Anda di tab **Berbagi** |
+| Artikel tidak ditemukan | Kata yang dicari tidak ada di isinya, atau Anda tidak punya izin | Coba kata lain, lalu tanyakan ke penulisnya |
+| Artikel terhapus | Dipindahkan ke sampah | Buka **Knowledge ▸ Sampah**, lalu klik **Pulihkan dari Sampah**. Setelah 30 hari artikelnya hilang permanen |
+
+## Latihan
+
+Ratna ingin membuat petunjuk servis rutin yang berada di bawah artikel tadi. Tombol apa yang dipakai?
+
+<details>
+<summary>Cocokkan jawabannya</summary>
+
+**Artikel Anak Baru**, dari artikel **Petunjuk pemasangan AC**.
+
+</details>
+
+## Bab terkait
+
+<LinkCard title="Dokumen" description="Menyimpan berkas seperti PDF dan surat izin." href="../dokumen/" />

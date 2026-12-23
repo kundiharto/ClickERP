@@ -27,7 +27,14 @@ export async function sebagai(hal, siapa, aplikasi, ...menu) {
   await siapkan(hal);
   await keluar(hal);
   await masuk(hal, siapa);
-  if (aplikasi) await menuKiri(hal, aplikasi);
+  if (aplikasi) {
+    const label = hal.locator(`.ck-nav-label:text-is("${aplikasi}")`).first();
+    if (!(await label.count())) { // kelompok Sistem (Studio, AI) terlipat sejak awal
+      await hal.evaluate(() => localStorage.setItem('clickerp.sidebar.closed', '[]'));
+      await hal.reload({ timeout: 60000 }); await sepi(hal); await tenang(hal);
+    }
+    await menuKiri(hal, aplikasi);
+  }
   if (menu.length) await menuLagi(hal, ...menu);
 }
 /** Menu bilah atas, termasuk yang tersembunyi di balik tombol + pada layar sempit. */
@@ -84,12 +91,21 @@ export async function foto(hal, nama, pilihan = {}) {
   await hal.evaluate(() => { document.activeElement?.blur?.(); getSelection()?.removeAllRanges(); });
   await hal.waitForTimeout(200);
   const daerah = pilihan.potong ?? { x: 0, y: 0, ...hal.viewportSize() };
-  for (const [i, [apa]] of (pilihan.tanda ?? []).entries()) {
-    const loc = typeof apa === 'string' ? hal.locator(apa).first() : apa;
-    const k = await loc.boundingBox();
-    const tampil = k && await loc.evaluate((el, [x, y]) => { const t = document.elementFromPoint(x, y); return !!t && (el.contains(t) || t.contains(el)); }, [k.x + k.width / 2, k.y + k.height / 2]);
-    if (!tampil || k.y < daerah.y || k.y + k.height / 2 > daerah.y + daerah.height) throw new Error(`${nama}: unsur bertanda ${i + 1} tertutup atau di luar gambar (${JSON.stringify(k)})`);
+  const periksa = async () => {
+    for (const [i, [apa]] of (pilihan.tanda ?? []).entries()) {
+      const loc = typeof apa === 'string' ? hal.locator(apa).first() : apa;
+      const k = await loc.boundingBox({ timeout: 10000 });
+      const tampil = k && await loc.evaluate((el, [x, y]) => { const t = document.elementFromPoint(x, y); return !!t && (el.contains(t) || t.contains(el)); }, [k.x + k.width / 2, k.y + k.height / 2]);
+      if (!tampil || k.y < daerah.y || k.y + k.height > daerah.y + daerah.height) return { i, k, loc };
+    }
+  };
+  let salah = await periksa();
+  if (salah) { // coba sekali gulirkan unsur yang belum terlihat ke tengah layar
+    await salah.loc.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+    await hal.waitForTimeout(400);
+    salah = await periksa();
   }
+  if (salah) throw new Error(`${nama}: unsur bertanda ${salah.i + 1} tertutup atau di luar gambar (${JSON.stringify(salah.k)})`);
   const bocor = await hal.evaluate(({ x, y, width, height }) => {
     const hasil = [], pejalan = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT);
     for (let e = pejalan.nextNode(); e; e = pejalan.nextNode()) {

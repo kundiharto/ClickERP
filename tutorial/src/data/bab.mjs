@@ -26,7 +26,7 @@ export const BAGIAN = [
     { id: 'aplikasi/kontak', judul: 'Kontak dan alamat', siap: true },
     { id: 'aplikasi/crm', judul: 'Prospek dan CRM', siap: true },
     { id: 'aplikasi/penawaran-dan-pesanan', judul: 'Penawaran dan pesanan', siap: true },
-    { id: 'aplikasi/langganan', judul: 'Langganan' },
+    { id: 'aplikasi/langganan', judul: 'Langganan', siap: true },
   ] },
   { judul: 'Produk Intelijen', isi: 'Permintaan khusus, pemasok, harga, dan materi produk.', bab: [
     { id: 'aplikasi/inquiry', judul: 'Inquiry dan kelayakan produk', siap: true },
@@ -88,7 +88,7 @@ export const BAGIAN = [
     { id: 'aplikasi/spreadsheet', judul: 'Spreadsheet dan dashboard analitik' },
     { id: 'aplikasi/tanda-tangan', judul: 'Tanda tangan elektronik' },
     { id: 'aplikasi/persetujuan', judul: 'Persetujuan' },
-    { id: 'aplikasi/knowledge', judul: 'Knowledge' },
+    { id: 'aplikasi/knowledge', judul: 'Knowledge', siap: true },
   ] },
   { judul: 'AI dan administrasi', isi: 'Bantuan AI dan perawatan sistem.', bab: [
     { id: 'aplikasi/asisten-ai', judul: 'Asisten AI dan rekomendasi' },
