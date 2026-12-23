@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <function model="publisher_warranty.contract" name="_clickerp_disable_cron"/>
+</odoo>

@@ -5,6 +5,7 @@ Disusun 23 Desember 2026 dari temuan saat menulis tutorial, daftar kesenjangan, 
 Keterangan bukti: **K** = masih terlihat di kode saat daftar ini disusun. **L** = terlihat di layar saat menulis tutorial, belum diulang. Ukuran: S (di bawah sehari), M (beberapa hari), L (lebih lama).
 
 ## Selesai
+- Laporan mingguan ke penerbit perangkat lunak inti (data perusahaan, jumlah pengguna, daftar aplikasi) tidak lagi dikirim, termasuk pada instalasi lama.
 - Zona waktu perusahaan dan karyawan yang keliru UTC: jam Planning, tenggat SLA Helpdesk, jadwal Otomasi Pemasaran, serta jam di email, halaman Janji Temu, dan laporan Layanan Lapangan.
 - Kalender, Absensi, Cuti, Pengeluaran, dan formulir Karyawan bagi karyawan biasa.
 - Domain email lead tidak lagi dikirim ke layanan pengayaan luar tanpa persetujuan Administrator.
