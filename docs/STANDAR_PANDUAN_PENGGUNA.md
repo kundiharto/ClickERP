@@ -65,7 +65,7 @@ Bila logikanya tak cukup dengan domain: `@register_guide('model')` (fungsi Pytho
 Pengaturan ▸ Pengguna & Perusahaan ▸ **Panduan Pengguna**: ubah teks, nonaktifkan, atau batasi per grup tanpa menyentuh kode. Teks bawaan modul diperbarui saat modul diperbarui; untuk teks sendiri, nonaktifkan aturan bawaan dan buat aturan baru.
 
 ## 6. Batas yang diketahui
-- Panduan mengikuti kondisi yang **tersimpan**; perubahan yang belum disimpan belum memicu panduan baru.
+- Panduan mengikuti kondisi yang **tersimpan**; perubahan yang belum disimpan belum memicu panduan baru. Banner diperbarui sendiri setelah tombol formulir, simpan, dan pindah rekaman (tes peramban: `clickerp_guide/static/tests`, buka `/web/tests`).
 - Penyorotan memakai atribut `name` tombol; tombol yang memakai ID aksi numerik tidak dapat disorot.
 - Banner tampil pada form di halaman utama, bukan pada dialog/wizard (wizard sebaiknya memuat teks penjelasnya di dalam formnya).
 - Panduan untuk antarmuka non-form (Gantt, Shop Floor, Spreadsheet, Barcode) harus ditulis di dalam komponennya sendiri.

@@ -1,7 +1,7 @@
-import { Component, proxy, onMounted, onWillUnmount, t, useProps } from "@odoo/owl";
+import { Component, proxy, onMounted, onWillUnmount, t, useOnChange, useProps } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { patch } from "@web/core/utils/patch";
-import { useBus, useService } from "@web/core/utils/hooks";
+import { useService } from "@web/core/utils/hooks";
 import { FormController } from "@web/views/form/form_controller";
 
 const LS_OFF = "clickerp_guide.off";
@@ -15,7 +15,7 @@ const LABELS = { action: "Langkah Anda", warning: "Perhatian", success: "Aman", 
  */
 export class ClickerpGuideBanner extends Component {
     static template = "clickerp_guide.Banner";
-    props = useProps({ record: t.object(), model: t.object() });
+    props = useProps({ record: t.object() });
 
     setup() {
         this.orm = useService("orm");
@@ -27,7 +27,13 @@ export class ClickerpGuideBanner extends Component {
         });
         this._timer = null;
         this._token = 0;
-        useBus(this.props.model.bus, "update", () => this.schedule());
+        // Formulir tidak memicu "update" pada model.bus. Tombol dan pindah rekaman mengganti objek record; simpan, arsip, dan muat ulang
+        // di tempat mengganti _values (nilai dari server). Ketikan pengguna hanya mengubah _changes, jadi tidak meminta panduan lagi.
+        useOnChange(
+            () => [this.props.record, this.props.record._values],
+            () => this.schedule(),
+            { initialRun: false }
+        );
         onMounted(() => this.schedule(0));
         onWillUnmount(() => {
             clearTimeout(this._timer);
