@@ -29,9 +29,11 @@
                         <div class="pl_corner">Work Center</div>
                         <t t-foreach="this.rows()" t-as="row" t-key="row.wc.id">
                             <div class="pl_label" t-att-style="'height:' + row.height + 'px'">
-                                <div class="fw-bold text-truncate" t-out="row.wc.name"/>
+                                <div class="d-flex gap-1" t-att-title="row.wc.name + ' · beban ' + row.wc.load + '%'">
+                                    <span class="fw-bold text-truncate flex-grow-1" t-out="row.wc.name"/>
+                                    <span class="small text-muted" aria-label="Beban"><t t-out="row.wc.load"/>%</span>
+                                </div>
                                 <div class="pl_load"><div class="pl_load_fill" t-att-class="this.loadClass(row.wc.load)" t-att-style="'width:' + this.loadWidth(row.wc.load) + '%'"/></div>
-                                <div class="small text-muted">Beban <t t-out="row.wc.load"/>%</div>
                             </div>
                         </t>
                     </div>

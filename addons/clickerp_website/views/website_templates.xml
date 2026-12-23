@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Situs Web membuang kartu login ClickERP lalu menaruh formulirnya di kerangka situs. Tampilan itu dimatikan
+         supaya halaman masuk, daftar, dan atur ulang kata sandi memakai kerangka clickerp_theme. -->
+    <record id="website.login_layout" model="ir.ui.view">
+        <field name="active" eval="False"/>
+    </record>
+
+    <!-- Halaman situs yang dikunci kata sandi dilihat pengunjung, jadi tetap memakai tampilan situs -->
+    <template id="protected_403" inherit_id="website.protected_403">
+        <xpath expr="//t[@t-call='website.login_layout']" position="attributes">
+            <attribute name="t-call">website.layout</attribute>
+        </xpath>
+    </template>
+
+    <!-- Tautan "Create a free website" di kaki situs -->
+    <template id="brand_promotion" inherit_id="website.brand_promotion">
+        <xpath expr="//t[@t-set='_message']" position="replace">
+            <t t-set="_message" t-value="''"/>
+        </xpath>
+    </template>
+</odoo>

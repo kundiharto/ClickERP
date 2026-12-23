@@ -25,3 +25,15 @@
     background-image: none !important;
     box-shadow: 0 0 0 4px rgba(101, 82, 200, .25) !important;
 }
+
+// Layar khusus (client action): isi yang lebih panjang dari jendela harus selalu bisa digulir. Aturan bawaan
+// `.o_action_manager > .o_action` memotong isinya dan menyembunyikan batang gulir; tampilan biasa (.o_view_controller)
+// tidak disentuh karena sudah menggulir di .o_content.
+@media screen {
+    html .o_web_client > .o_action_manager > .o_action:not(.o_view_controller) {
+        overflow: auto;
+        scrollbar-width: thin;
+        scrollbar-color: var(--ck-border) transparent;
+        &::-webkit-scrollbar { display: block; width: 10px; }
+    }
+}
