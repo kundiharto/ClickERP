@@ -26,6 +26,10 @@ class ResCompany(models.Model):
             if company._clickerp_tz_unset():
                 company.tz = DEFAULT_TZ
 
+    def _clickerp_default_tz(self):
+        """Zona awal jadwal kerja baru: pilihan pengguna, lalu zona perusahaan. Dipakai juga oleh kontrak karyawan (hr.version)."""
+        return self.env.context.get('tz') or self.env.user.tz or self.tz or 'UTC'
+
     @api.model
     def _clickerp_fix_timezone(self):
         """Perbaiki perusahaan yang masih 'UTC' beserta jadwal karyawan dan sumber daya yang mewarisinya."""
@@ -64,7 +68,7 @@ class ResourceResource(models.Model):
     _inherit = 'resource.resource'
 
     # Karyawan yang dibuat pengguna tanpa zona waktu (impor, integrasi) mengikuti perusahaan, bukan 'UTC'.
-    tz = fields.Selection(default=lambda self: self.env.context.get('tz') or self.env.user.tz or self.env.company.tz or 'UTC')
+    tz = fields.Selection(default=lambda self: self.env.company._clickerp_default_tz())
 
 
 class MailTemplate(models.Model):

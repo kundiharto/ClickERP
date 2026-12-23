@@ -7,7 +7,7 @@
     'category': 'Human Resources/Payroll',
     'author': 'ClickERP',
     'license': 'LGPL-3',
-    'depends': ['hr', 'hr_work_entry', 'hr_holidays', 'account', 'mail'],
+    'depends': ['hr', 'hr_work_entry', 'hr_holidays', 'account', 'mail', 'clickerp_brand'],
     'data': [
         'security/payroll_security.xml',
         'security/ir.access.csv',

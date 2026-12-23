@@ -74,6 +74,12 @@ class TestPayroll(TransactionCase):
         leave.sudo().write({'state': 'validate'})
         return leave
 
+    def test_new_employee_follows_company_timezone(self):
+        self.env.user.tz = False
+        self.company.tz = 'Asia/Makassar'
+        emp = self._emp()
+        self.assertEqual((emp.tz, emp.resource_id.tz), ('Asia/Makassar', 'Asia/Makassar'))
+
     def test_unpaid_leave_reduces_basic(self):
         emp = self._emp()
         self._leave(emp, self.env.ref('hr_work_entry.generic_work_entry_type_unpaid_leave'), date(2037, 1, 5), date(2037, 1, 6))

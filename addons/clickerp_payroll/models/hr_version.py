@@ -4,6 +4,9 @@ from odoo import api, fields, models
 class HrVersion(models.Model):
     _inherit = 'hr.version'
 
+    # Karyawan yang dibuat pengguna tanpa zona waktu (impor, integrasi) mengikuti zona perusahaan, bukan 'UTC'.
+    tz = fields.Selection(default=lambda self: self.env.company._clickerp_default_tz())
+
     wage_type = fields.Selection(
         [('monthly', 'Gaji Tetap'), ('hourly', 'Gaji Per Jam')], string='Tipe Gaji',
         compute='_compute_wage_type', store=True, readonly=False, groups='hr.group_hr_manager')
