@@ -40,6 +40,8 @@ class WaTemplate(models.Model):
 
     name = fields.Char('Nama Template', required=True, tracking=True)
     active = fields.Boolean(default=True)
+    owner_user_id = fields.Many2one('res.users', 'Milik Sales', readonly=True, index=True, ondelete='cascade', copy=False,
+                                    help='Template pribadi seorang sales, diubah dari Profil Sales. Kosong berarti template umum.')
     binding_id = fields.Many2one('clickerp.wa.model.binding', 'Jenis Dokumen', required=True, ondelete='cascade',
                                  default=lambda s: s.env['clickerp.wa.model.binding'].search([('res_model', '=', GENERIC)], limit=1))
     message_category = fields.Selection(CATEGORIES, 'Jenis Pesan', required=True, default='transactional', tracking=True,
@@ -105,10 +107,13 @@ class WaTemplate(models.Model):
         return 'official' if self.official_name and policy != 'session_freeform' else ''
 
     @api.model
-    def _rank(self, binding, facts, inbox=None, preference=None):
-        """Urutan template yang pasti: [(template, skor, ragu)]. Template khusus dokumen selalu di atas template umum."""
+    def _rank(self, binding, facts, inbox=None, preference=None, owner=None):
+        """Urutan template yang pasti: [(template, skor, ragu)]. Template khusus dokumen selalu di atas template umum.
+
+        Template pribadi hanya ikut bila pemiliknya `owner`, dan selalu paling atas."""
         out = []
-        for tpl in self.sudo().search([('binding_id.res_model', 'in', [binding.res_model, GENERIC])]):
+        for tpl in self.sudo().search([('binding_id.res_model', 'in', [binding.res_model, GENERIC]),
+                                       ('owner_user_id', 'in', [False, *(owner.ids if owner else [])])]):
             unknown = matched = 0
             for key, wanted in text.facts_of(tpl.condition_facts).items():
                 actual = facts.get(key)
@@ -126,5 +131,5 @@ class WaTemplate(models.Model):
                 if preference and preference._blocks(tpl.message_category):
                     continue
                 specific = tpl.binding_id == binding and binding.res_model != GENERIC
-                out.append((tpl, 1000 * specific + 100 * matched - 50 * unknown + tpl.priority, bool(unknown) or not specific))
+                out.append((tpl, 5000 * bool(tpl.owner_user_id) + 1000 * specific + 100 * matched - 50 * unknown + tpl.priority, bool(unknown) or not specific))
         return sorted(out, key=lambda row: (-row[1], row[0].id))

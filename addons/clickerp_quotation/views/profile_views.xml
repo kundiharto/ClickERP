@@ -21,6 +21,20 @@
                             <field name="website" placeholder="https://"/>
                         </group>
                     </group>
+                    <notebook>
+                        <page string="Templat Email" name="email">
+                            <p class="text-muted">Terisi otomatis saat Anda klik “Kirim” di penawaran. Urutan teratas dipakai lebih dulu. Kosong berarti memakai templat umum.</p>
+                            <field name="email_template_ids" context="{'default_channel': 'email'}">
+                                <list><field name="sequence" widget="handle"/><field name="name"/><field name="subject"/></list>
+                            </field>
+                        </page>
+                        <page string="Templat WhatsApp" name="whatsapp">
+                            <p class="text-muted">Terisi otomatis saat Anda klik “Kirim WA” di penawaran. Urutan teratas dipakai lebih dulu. Kosong berarti memakai templat umum.</p>
+                            <field name="wa_template_ids" context="{'default_channel': 'whatsapp'}">
+                                <list><field name="sequence" widget="handle"/><field name="name"/><field name="body"/></list>
+                            </field>
+                        </page>
+                    </notebook>
                 </sheet>
             </form>
         </field>

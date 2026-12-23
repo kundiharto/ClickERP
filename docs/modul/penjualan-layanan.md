@@ -36,6 +36,15 @@ Mengelola hubungan pelanggan setelah kontak pertama: langganan, kampanye, tiket,
 
 Manajer Penjualan otomatis punya hak itu. Untuk pengguna lain, aktifkan di **Pengaturan ▸ ClickERP ▸ Pengguna & Peran**.
 
+**Templat email dan WhatsApp per sales**
+
+Di Profil Sales ada tab **Templat Email** dan **Templat WhatsApp**. Teks awal sudah tersedia dan contoh hasilnya langsung terlihat.
+
+- Saat **Kirim** atau **Kirim WA** diklik, templat teratas milik salesperson penawaran itu terisi sendiri. Yang lain dapat dipilih di layar kirim.
+- Sales biasa hanya mendapat templatnya sendiri dan templat umum. Pemegang hak **Pilih Salesperson** mendapat templat sales yang dipilih.
+- Tanpa templat pribadi, untuk Pro Forma, dan setelah pesanan dikonfirmasi, yang dipakai adalah templat umum.
+- Penerima, lampiran PDF, izin nomor, dan aturan STOP tetap sama.
+
 **Nomor penawaran:** isi **Format Nomor**, misalnya `Q.{nomor}/QUO/{bulan}/{tahun}`. Kosong berarti nomor tetap seperti sebelumnya.
 
 **Batasan saat ini**
@@ -43,6 +52,8 @@ Manajer Penjualan otomatis punya hak itu. Untuk pengguna lain, aktifkan di **Pen
 - Judul dan label surat berbahasa Inggris.
 - Kolom Disc.% hanya muncul bila ada baris yang berdiskon.
 - Penawaran lama tidak mendapat Format Nomor baru.
+- Nomor WhatsApp jalur resmi di luar 24 jam tetap memakai template resmi, bukan templat pribadi.
+- Email dikirim dari alamat akun salesperson, bukan dari email di Profil Sales.
 
 ## Langganan
 

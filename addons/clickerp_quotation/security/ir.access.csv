@@ -7,3 +7,7 @@ access_quotation_remark_manager,quotation.remark.manager,clickerp.quotation.rema
 access_quotation_remark_company,quotation.remark.company,clickerp.quotation.remark,,crud,"[('company_id', 'in', company_ids)]"
 access_sales_profile_own,sales.profile.own,clickerp.sales.profile,sales_team.group_sale_salesman,cru,"[('user_id', '=', user.id)]"
 access_sales_profile_manager,sales.profile.manager,clickerp.sales.profile,sales_team.group_sale_manager,crud,
+access_sales_template_own,sales.template.own,clickerp.sales.template,sales_team.group_sale_salesman,crud,"[('user_id', '=', user.id)]"
+access_sales_template_pick,sales.template.pick,clickerp.sales.template,clickerp_quotation.group_pick_salesperson,r,
+access_sales_template_manager,sales.template.manager,clickerp.sales.template,sales_team.group_sale_manager,crud,
+access_quotation_wa_template_pick,quotation.wa.template.pick,clickerp.wa.template,clickerp_quotation.group_pick_salesperson,r,

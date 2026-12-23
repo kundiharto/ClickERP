@@ -9,6 +9,18 @@
         <field name="body">Profil berisi nama, email, telepon, dan website yang tercetak di penawaran. Tanpa profil, penawaran memakai data akun.</field>
         <field name="steps">Klik “Baru”, pilih salesperson, lalu isi datanya.</field>
     </record>
+    <record id="guide_sales_profile_templates" model="clickerp.guide.rule">
+        <field name="code">guide_sales_profile_templates</field>
+        <field name="model_id" ref="model_clickerp_sales_profile"/>
+        <field name="scope">record</field>
+        <field name="domain">[('email_template_ids', '=', False), ('wa_template_ids', '=', False)]</field>
+        <field name="level">info</field>
+        <field name="title">Buat pesan dengan gaya Anda sendiri</field>
+        <field name="body">Tanpa templat pribadi, penawaran dikirim dengan teks umum perusahaan.</field>
+        <field name="steps">Buka tab “Templat Email” atau “Templat WhatsApp”.
+Klik “Tambahkan baris”. Teks awalnya sudah tersedia.
+Sesuaikan, lihat “Contoh Hasil”, lalu simpan.</field>
+    </record>
     <record id="guide_quotation_layout_logo" model="clickerp.guide.rule">
         <field name="code">guide_quotation_layout_logo</field>
         <field name="model_id" ref="model_clickerp_quotation_layout"/>

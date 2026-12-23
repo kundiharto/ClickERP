@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sales_template_form" model="ir.ui.view">
+        <field name="name">clickerp.sales.template.form</field>
+        <field name="model">clickerp.sales.template</field>
+        <field name="arch" type="xml">
+            <form string="Templat Pesan Sales">
+                <sheet>
+                    <field name="channel" invisible="1"/>
+                    <group>
+                        <field name="name" placeholder="Misalnya: Penawaran pertama"/>
+                        <field name="subject" invisible="channel != 'email'" required="channel == 'email'"/>
+                    </group>
+                    <field name="body_html" nolabel="1" invisible="channel != 'email'" required="channel == 'email'" options="{'codeview': false}"/>
+                    <field name="body" nolabel="1" invisible="channel != 'whatsapp'" required="channel == 'whatsapp'"/>
+                    <p class="text-muted small mt-2">
+                        Terisi otomatis saat dikirim: {{nama}}, {{nomor}}, {{barang}}, {{total}}, {{berlaku_sampai}}, {{tautan}}, {{perusahaan}}, {{pengirim}},
+                        {{salesperson}}, {{telepon_sales}}, {{email_sales}}, {{website_sales}}.
+                    </p>
+                    <separator string="Contoh Hasil"/>
+                    <field name="preview" nolabel="1" readonly="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_sales_template_list" model="ir.ui.view">
+        <field name="name">clickerp.sales.template.list</field>
+        <field name="model">clickerp.sales.template</field>
+        <field name="arch" type="xml">
+            <list string="Templat Pesan Sales"><field name="name"/><field name="channel"/><field name="user_id"/></list>
+        </field>
+    </record>
+    <record id="view_mail_composer_form" model="ir.ui.view">
+        <field name="name">mail.compose.message.form.clickerp.quotation</field>
+        <field name="model">mail.compose.message</field>
+        <field name="inherit_id" ref="mail.email_compose_message_wizard_form"/>
+        <field name="arch" type="xml">
+            <field name="subject_placeholder" position="before">
+                <field name="sales_template_ids" invisible="1"/>
+                <field name="sales_template_id" placeholder="Templat umum" options="{'no_create': True, 'no_open': True}" invisible="not sales_template_ids"/>
+            </field>
+        </field>
+    </record>
+</odoo>

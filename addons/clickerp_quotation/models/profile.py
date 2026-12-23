@@ -16,6 +16,9 @@ class SalesProfile(models.Model):
     phone = fields.Char('Telepon / WhatsApp', help='Kosong berarti memakai telepon akun.')
     website = fields.Char('Website', help='Website yang ditampilkan untuk salesperson ini. Kosong berarti memakai website perusahaan.')
 
+    email_template_ids = fields.One2many('clickerp.sales.template', 'profile_id', 'Templat Email', domain=[('channel', '=', 'email')])
+    wa_template_ids = fields.One2many('clickerp.sales.template', 'profile_id', 'Templat WhatsApp', domain=[('channel', '=', 'whatsapp')])
+
     _user_unique = models.Constraint('unique(user_id)', 'Salesperson ini sudah punya profil. Buka profil yang sudah ada lalu ubah di sana.')
 
     def write(self, vals):
@@ -23,7 +26,10 @@ class SalesProfile(models.Model):
         if 'user_id' in vals and not self.env.su and not self.env.user.has_group('sales_team.group_sale_manager') and any(
                 p.user_id.id != vals['user_id'] for p in self):
             raise AccessError(self.env._('Profil ini milik Anda dan tidak dapat dipindahkan ke orang lain. Minta Manajer Penjualan bila perlu.'))
-        return super().write(vals)
+        result = super().write(vals)
+        if 'user_id' in vals:
+            (self.email_template_ids | self.wa_template_ids)._sync_whatsapp()
+        return result
 
     @api.model
     def _identity(self, user, company):

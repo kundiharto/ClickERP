@@ -67,10 +67,14 @@ class WaComposer(models.TransientModel):
     def _data(self):
         return self.env['clickerp.wa.adapter']._read(self._record())
 
+    def _template_owner(self):
+        """Sales yang template pribadinya boleh dipakai pengguna ini untuk dokumen ini. Bawaannya tidak ada; modul lain melengkapi."""
+        return self.env['res.users']
+
     def _ranked(self, data, inbox=None, phone=None):
         binding = self.env['clickerp.wa.model.binding']._for_model(self.res_model)
         preference = self.env['clickerp.wa.contact.preference']._get(phone if phone is not None else data['phone'])
-        return self.env['clickerp.wa.template']._rank(binding, data['facts'], inbox or None, preference) if binding else []
+        return self.env['clickerp.wa.template']._rank(binding, data['facts'], inbox or None, preference, self._template_owner()) if binding else []
 
     def _autofill(self):
         """Pilih nomor lalu template teratas. Template yang menentukan jenis pesan, jadi nomor dipilih ulang bila jenisnya berbeda."""
@@ -189,6 +193,8 @@ class WaComposer(models.TransientModel):
             errors.append(env._('Pilih template pesan.'))
         elif tpl.binding_id.res_model not in (binding.res_model, 'generic'):
             errors.append(env._('Template ini bukan untuk jenis dokumen ini.'))
+        elif tpl.owner_user_id and tpl.owner_user_id != self._template_owner():
+            errors.append(env._('Template pribadi ini milik sales lain. Pilih template lain.'))
         elif inbox and not mode:
             errors.append(env._('Template ini tidak bisa dipakai di jalur “%s” saat ini. Di luar 24 jam sejak pesan terakhir pelanggan, jalur resmi mewajibkan template resmi.',
                                 inbox.name))
