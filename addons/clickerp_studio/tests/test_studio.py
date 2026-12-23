@@ -9,10 +9,10 @@ from odoo.tests.common import TransactionCase
 
 from odoo.addons.clickerp_ai.models.ai_core import AiConversation
 from odoo.addons.clickerp_ai.models.ai_provider import ScriptedProvider
-from odoo.addons.clickerp_ai.models.ai_tools import TOOL_SPECS, ToolError, run_tool
+from odoo.addons.clickerp_ai.models.ai_tools import TOOL_SPECS, WRITE_TOOLS, ToolError, run_tool
 from odoo.addons.clickerp_studio.models.automation_engine import clean_automation
 from odoo.addons.clickerp_studio.models.customize import clean_custom_field
-from odoo.addons.clickerp_studio.models.report_engine import clean_report, run_report
+from odoo.addons.clickerp_studio.models.report_engine import clean_report, describe_report, run_report
 
 
 def notify_def(tag, **extra):
@@ -121,11 +121,100 @@ class TestStudio(TransactionCase):
         text, err = run_tool(env, conv, 'preview_report', {'definition': d})
         self.assertFalse(err, text)
         self.assertFalse(self.Report.search([('name', '=', 'Kontak per negara')]))
-        text, err = run_tool(env, conv, 'create_report', {'definition': d})
+        text, err = run_tool(env, conv, 'create_report', {'definition': d, 'reason': 'melihat sebaran'})
         self.assertFalse(err, text)
-        self.assertTrue(self.Report.search([('name', '=', 'Kontak per negara'), ('user_id', '=', self.admin.id)]))
-        kinds = self.env['clickerp.ai.log'].sudo().search([('conversation_id', '=', conv.id)]).mapped('kind')
-        self.assertIn('studio_report', kinds)
+        self.assertIn('MENUNGGU persetujuan', text)
+        self.assertIn('Pratinjau', text)
+        self.assertFalse(self.Report.search([('name', '=', 'Kontak per negara')]), 'belum tersimpan sebelum disetujui')
+        action = conv.action_ids
+        self.assertEqual((action.kind, action.model, action.state), ('create', 'clickerp.studio.report', 'pending'))
+        kinds = self.env['clickerp.ai.log'].sudo().search([('conversation_id', '=', conv.id), ('tool', '=', 'create_report')]).mapped('kind')
+        self.assertEqual(kinds, ['action_proposed'])
+        with self.assertRaises(AccessError):
+            action.with_user(self.other).action_approve()
+        action.with_user(self.admin).action_approve()
+        self.assertEqual(action.state, 'done', action.result)
+        self.assertIn('Studio ▸ Laporan', action.result)
+        rep = self.Report.search([('name', '=', 'Kontak per negara')])
+        self.assertEqual((len(rep), rep.user_id), (1, self.admin))
+        self.assertTrue(rep.with_user(self.admin).run()['rows'])
+
+    def test_create_report_rejected_or_invalid_changes_nothing(self):
+        conv = self.env['clickerp.ai.conversation'].with_user(self.plain).create({})
+        env = self.env(user=self.plain)
+        before = self.Report.sudo().search_count([])
+        text, err = run_tool(env, conv, 'create_report', {'definition': {'name': 'x', 'model': 'res.users'}})
+        self.assertTrue(err, text)
+        self.assertFalse(conv.action_ids, 'definisi salah tidak menjadi usulan')
+        run_tool(env, conv, 'create_report', {'definition': {'name': 'Ditolak', 'model': 'res.partner'}})
+        conv.action_ids.with_user(self.plain).action_reject()
+        self.assertEqual(conv.action_ids.state, 'rejected')
+        self.assertEqual(self.Report.sudo().search_count([]), before)
+
+    def test_approval_uses_current_rights_of_the_user(self):
+        """Hak dicabut di antara usulan dan persetujuan: usulan gagal, tidak ada yang tersimpan."""
+        group = self.env.ref('account.group_account_invoice', raise_if_not_found=False)
+        if not group:
+            self.skipTest('Akuntansi tidak terpasang')
+        self.plain.group_ids += group
+        conv = self.env['clickerp.ai.conversation'].with_user(self.plain).create({})
+        text, err = run_tool(self.env(user=self.plain), conv, 'create_report', {'definition': {'name': 'Faktur uji hak', 'model': 'account.move'}})
+        self.assertFalse(err, text)
+        self.plain.group_ids -= group
+        conv.action_ids.with_user(self.plain).action_approve()
+        self.assertEqual(conv.action_ids.state, 'failed')
+        self.assertFalse(self.Report.sudo().search([('name', '=', 'Faktur uji hak')]))
+
+    def test_studio_proposals_are_readable(self):
+        """Layar usulan dan rincian di chat memakai label awam, bukan JSON."""
+        env = self.env(user=self.admin)
+        conv = self.env['clickerp.ai.conversation'].with_user(self.admin).create({})
+        run_tool(env, conv, 'create_report', {'reason': 'rapat', 'definition': {
+            'name': 'Kontak <b>aktif</b>', 'model': 'res.partner', 'domain': [['active', '=', True]],
+            'groupby': ['create_date:month'], 'measures': [{'field': 'color', 'op': 'sum'}], 'chart': 'line'}}, 'tu_1')
+        action = conv.action_ids
+        self.assertIn('rapat', action.summary)
+        html = str(action.detail_html)
+        for word in ('Membuat laporan', 'Sumber data', 'Saringan', '(bulan)', 'Garis', '&lt;b&gt;aktif'):
+            self.assertIn(word, html)
+        for text in (html, action._ui()['detail']):
+            self.assertNotIn('groupby', text)
+            self.assertNotIn('{', text)
+        rep = self.Report.with_user(self.admin).create_from_definition({'name': 'Nama lama', 'model': 'res.partner'})
+        conv2 = self.env['clickerp.ai.conversation'].with_user(self.admin).create({})
+        run_tool(env, conv2, 'update_report', {'id': rep.id, 'definition': {'name': 'Nama baru', 'model': 'res.partner'}})
+        html = str(conv2.action_ids.detail_html)
+        for word in ('Mengubah laporan', 'Sekarang', 'Nama lama', 'Nama baru'):
+            self.assertIn(word, html)
+        auto = self._auto(notify_def('Baca1'))
+        conv3 = self.env['clickerp.ai.conversation'].with_user(self.admin).create({})
+        run_tool(env, conv3, 'pause_automation', {'id': auto.id})
+        html = str(conv3.action_ids.detail_html)
+        for word in ('Menjeda otomasi', 'Uji Baca1', 'berhenti berjalan'):
+            self.assertIn(word, html)
+        self.assertNotIn('action_pause', html)
+
+    def test_filter_is_described_with_its_logic(self):
+        """ATAU, BUKAN, dan nama rekaman harus terbaca benar; penyetuju memutuskan berdasarkan kalimat ini."""
+        env = self.env(user=self.admin)
+        country = self.env.ref('base.id')
+        clean = clean_report(env, {'name': 'x', 'model': 'res.partner', 'domain': [
+            '|', ['country_id', '=', country.id], '!', ['email', '=', False], ['active', '=', True]]})
+        text = dict(describe_report(env, clean))['Saringan']
+        labels = env['res.partner'].fields_get(['country_id', 'email', 'active'], ['string'])
+        self.assertEqual(text, '(%s adalah %s atau bukan (%s adalah kosong)) dan %s adalah Ya' % (
+            labels['country_id']['string'], country.with_env(env).display_name, labels['email']['string'], labels['active']['string']))
+
+    def test_studio_proposal_with_broken_definition_still_opens(self):
+        """Definisi dari propose_create umum bisa berisi apa saja; layar usulan tidak boleh gagal dibuka."""
+        conv = self.env['clickerp.ai.conversation'].with_user(self.admin).create({})
+        for definition in ('bukan objek', {'model': 'tidak.ada', 'domain': 'x', 'groupby': 'y', 'measures': ['z']}):
+            action = self.env['clickerp.ai.action'].sudo().create({
+                'conversation_id': conv.id, 'user_id': self.admin.id, 'kind': 'create', 'model': 'clickerp.studio.report',
+                'summary': 'uji', 'values': {'name': 'x', 'definition': definition}}).with_user(self.admin)
+            self.assertTrue(action.detail_html)
+            action.action_approve()
+            self.assertEqual(action.state, 'failed')
 
     def test_automation_proposal_inactive_until_approved(self):
         tag = 'ZetaProp'
@@ -148,12 +237,17 @@ class TestStudio(TransactionCase):
         provider = ScriptedProvider([
             {'content': [{'type': 'tool_use', 'id': 'tu_r', 'name': 'create_report',
                           'input': {'definition': {'name': 'Via agen', 'model': 'res.partner'}}}], 'stop_reason': 'tool_use'},
-            {'content': [{'type': 'text', 'text': 'Laporan siap.'}], 'stop_reason': 'end_turn'}])
+            {'content': [{'type': 'text', 'text': 'Laporan menunggu persetujuan Anda.'}], 'stop_reason': 'end_turn'}])
         conv = self.env['clickerp.ai.conversation'].with_user(self.plain).create({})
         with patch.object(AiConversation, '_get_provider', return_value=provider):
             payload = conv.send_message('Buat laporan kontak')
-        self.assertEqual(payload['messages'][-1]['text'], 'Laporan siap.')
-        self.assertTrue(self.Report.sudo().search([('name', '=', 'Via agen'), ('user_id', '=', self.plain.id)]))
+        self.assertEqual(payload['messages'][-1]['text'], 'Laporan menunggu persetujuan Anda.')
+        report = [('name', '=', 'Via agen'), ('user_id', '=', self.plain.id)]
+        self.assertFalse(self.Report.sudo().search(report))
+        cards = [a for m in payload['messages'] for a in m.get('actions') or []]
+        self.assertEqual([c['state'] for c in cards], ['pending'])
+        conv.action_ids.with_user(self.plain).action_approve()
+        self.assertTrue(self.Report.sudo().search(report))
 
     # ---------------------------------------------------------------- validasi otomasi
     def test_invalid_automation_definitions(self):
@@ -362,6 +456,16 @@ class TestStudio(TransactionCase):
         text, err = run_tool(env, conv, 'update_report', {'id': rep.id, 'definition': {
             'name': 'Sesudah', 'model': 'res.partner', 'groupby': ['country_id'], 'chart': 'pie'}})
         self.assertFalse(err, text)
+        self.assertEqual(rep.name, 'Awal', 'belum berubah sebelum disetujui')
+        action = conv.action_ids
+        self.assertEqual((action.kind, action.res_ids), ('write', [rep.id]))
+        action.with_user(self.admin).action_reject()
+        self.assertEqual(rep.name, 'Awal')
+        run_tool(env, conv, 'update_report', {'id': rep.id, 'definition': {
+            'name': 'Sesudah', 'model': 'res.partner', 'groupby': ['country_id'], 'chart': 'pie'}})
+        action = conv.action_ids.filtered(lambda a: a.state == 'pending')
+        action.with_user(self.admin).action_approve()
+        self.assertEqual(action.state, 'done', action.result)
         self.assertEqual((rep.name, rep.definition['chart']), ('Sesudah', 'pie'))
         text, err = run_tool(env, conv, 'update_report', {'id': rep.id, 'definition': {'name': 'x', 'model': 'res.users'}})
         self.assertTrue(err)
@@ -370,18 +474,34 @@ class TestStudio(TransactionCase):
         conv_o = self.env['clickerp.ai.conversation'].with_user(self.other).create({})
         text, err = run_tool(other_env, conv_o, 'update_report', {'id': rep.id, 'definition': {'name': 'curi', 'model': 'res.partner'}})
         self.assertTrue(err)
+        self.assertFalse(conv_o.action_ids)
         self.assertEqual(rep.name, 'Sesudah')
+        # usulan palsu atas laporan orang lain tetap ditahan aturan akses
+        forged = self.env['clickerp.ai.action'].sudo().create({
+            'conversation_id': conv_o.id, 'user_id': self.other.id, 'kind': 'write', 'model': 'clickerp.studio.report',
+            'res_ids': rep.ids, 'values': {'name': 'curi'}, 'summary': 'x'})
+        forged.with_user(self.other).action_approve()
+        self.assertEqual((forged.state, rep.name), ('failed', 'Sesudah'))
 
     def test_pause_automation_tool(self):
         auto = self._auto(notify_def('Pause1'))
         conv = self.env['clickerp.ai.conversation'].with_user(self.admin).create({})
         text, err = run_tool(self.env(user=self.admin), conv, 'pause_automation', {'id': auto.id})
         self.assertFalse(err, text)
-        self.assertEqual(auto.state, 'paused')
+        self.assertEqual(auto.state, 'active', 'belum dijeda sebelum disetujui')
+        conv.action_ids.with_user(self.admin).action_reject()
+        self.assertEqual(auto.state, 'active')
+        run_tool(self.env(user=self.admin), conv, 'pause_automation', {'id': auto.id})
+        action = conv.action_ids.filtered(lambda a: a.state == 'pending')
+        action.with_user(self.admin).action_approve()
+        self.assertEqual((action.state, auto.state), ('done', 'paused'), action.result)
+        text, err = run_tool(self.env(user=self.admin), conv, 'pause_automation', {'id': auto.id})
+        self.assertTrue(err, 'otomasi yang sudah dijeda tidak perlu diusulkan lagi')
         conv_o = self.env['clickerp.ai.conversation'].with_user(self.other).create({})
         auto2 = self._auto(notify_def('Pause2'))
         text, err = run_tool(self.env(user=self.other), conv_o, 'pause_automation', {'id': auto2.id})
         self.assertTrue(err)
+        self.assertFalse(conv_o.action_ids)
         self.assertEqual(auto2.state, 'active')
 
     def test_automation_update_needs_approval(self):
@@ -428,5 +548,6 @@ class TestStudio(TransactionCase):
     def test_v2_tools_and_prompt(self):
         names = {t['name'] for t in TOOL_SPECS}
         self.assertTrue({'update_report', 'pause_automation', 'propose_automation_update', 'propose_custom_field'} <= names)
+        self.assertTrue({'create_report', 'update_report', 'pause_automation'} <= WRITE_TOOLS)
         conv = self.env['clickerp.ai.conversation'].with_user(self.admin).create({})
         self.assertIn('propose_custom_field', conv._system_prompt())

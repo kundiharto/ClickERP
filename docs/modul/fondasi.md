@@ -41,6 +41,7 @@ Bagian yang dipakai bersama oleh seluruh aplikasi. Asisten AI dibahas di [Penyed
 1. Klik **Laporan Baru** atau **Otomasi Baru**, atau minta lewat AI.
 2. Tinjau ringkasan dan jumlah data yang cocok.
 3. Simpan. Otomasi berjalan dengan hak pembuatnya dan dapat dijeda.
+4. Bila lewat AI, laporan dan otomasi baru tersimpan, berubah, atau dijeda setelah Anda menekan **Setujui & Jalankan** di **AI ▸ Usulan Tindakan** (atau **Setujui** di jendela chat).
 
 **Kemampuan**
 

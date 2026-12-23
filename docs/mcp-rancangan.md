@@ -51,7 +51,7 @@ Nama kolom diperiksa di semua tempat: kolom, saringan, urutan, pengelompokan, ju
 ### 5. Alat
 - **Dipakai ulang:** laporan keuangan, prakiraan penjualan dan arus kas, jangkauan stok, kebiasaan bayar, anomali, alat Product Intelligence.
 - **Baru:** `ringkasan_pelanggan`, `piutang_jatuh_tempo`, `cek_stok`, `ringkasan_penjualan`, `pekerjaan_hari_ini` (dari Insight), `usulkan_penawaran` (harga selalu dihitung ClickERP, bukan AI), `status_usulan`.
-- **Tidak dibuka:** alat Studio, termasuk yang menulis langsung.
+- **Tidak dibuka:** alat Studio.
 - Hasil terstruktur, menyebut sumber, dan memisahkan isi data dari keterangan sistem.
 
 ### 6. Usulan

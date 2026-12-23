@@ -11,6 +11,12 @@ MAX_GROUPS = 500
 MAX_FIELDS = 10
 NUMERIC = ('integer', 'float', 'monetary')
 EMPTY = 'Tanpa nilai'
+CHART_LABEL = {'table': 'Tabel', 'bar': 'Batang', 'line': 'Garis', 'pie': 'Pai'}
+SORT_LABEL = {'group': 'Menurut kelompok', 'value_desc': 'Nilai terbesar dulu', 'value_asc': 'Nilai terkecil dulu'}
+OP_LABEL = {'sum': 'Jumlah', 'avg': 'Rata-rata', 'min': 'Terkecil', 'max': 'Terbesar', 'count_distinct': 'Banyaknya nilai unik'}
+COMPARE_LABEL = {'=': 'adalah', '!=': 'bukan', '>': 'lebih dari', '>=': 'minimal', '<': 'kurang dari', '<=': 'maksimal', 'in': 'salah satu dari',
+                 'not in': 'bukan salah satu dari', 'like': 'memuat', 'ilike': 'memuat', 'not like': 'tidak memuat', 'not ilike': 'tidak memuat',
+                 'child_of': 'termasuk di bawah', 'parent_of': 'induk dari'}
 GRAN_LABEL = {'day': 'hari', 'week': 'minggu', 'month': 'bulan', 'quarter': 'kuartal', 'year': 'tahun'}
 
 
@@ -62,6 +68,75 @@ def clean_report(env, d):
         out['order'] = order
         out['limit'] = max(1, min(int(d.get('limit') or 50), 100))
     return out
+
+
+def _field_label(Model, path):
+    """Label awam sebuah kolom; jalur bertitik diurai per bagian, granularitas tanggal diterjemahkan."""
+    base, _, gran = str(path).partition(':')
+    if base == 'display_name':
+        return 'Nama'
+    labels, current = [], Model
+    for part in base.split('.'):
+        info = current.fields_get([part], ['string', 'relation']).get(part) if current is not None else None
+        labels.append(info['string'] if info else part)
+        current = Model.env[info['relation']] if info and info.get('relation') else None
+    return ' ▸ '.join(labels) + (f' ({GRAN_LABEL.get(gran, gran)})' if gran else '')
+
+
+def _value_label(Model, path, value):
+    """Nilai saringan dalam bahasa awam: nama rekaman, bukan nomornya; label pilihan, bukan kodenya."""
+    current, info = Model, None
+    for part in str(path).split('.'):
+        info = current.fields_get([part], ['type', 'relation', 'selection']).get(part) if current is not None else None
+        current = Model.env[info['relation']] if info and info.get('relation') else None
+    if value is None or value is False:
+        return 'Tidak' if info and info['type'] == 'boolean' else 'kosong'
+    if value is True:
+        return 'Ya' if info and info['type'] == 'boolean' else 'terisi'
+    values = value if isinstance(value, (list, tuple)) else [value]
+    names = {}
+    if current is not None:
+        ids = [v for v in values if isinstance(v, int) and not isinstance(v, bool)]
+        names = {r.id: r.display_name for r in current.search([('id', 'in', ids)])} if ids else {}
+    elif info and isinstance(info.get('selection'), (list, tuple)):
+        names = dict(info['selection'])
+    return ', '.join(str(names.get(v, v)) for v in values)
+
+
+def _domain_label(Model, domain):
+    """Domain (notasi awalan) menjadi kalimat, mis. “Status adalah Lunas dan Total lebih dari 100”."""
+    items = list(domain or [])
+
+    def term():
+        item = items.pop(0)
+        if item == '!':
+            return f'bukan ({term()})'
+        if item in ('&', '|'):
+            return f"({term()} {'dan' if item == '&' else 'atau'} {term()})"
+        field, op, value = item
+        return f'{_field_label(Model, field)} {COMPARE_LABEL.get(op, op)} {_value_label(Model, field, value)}'
+    parts = []
+    while items:
+        parts.append(term())
+    return ' dan '.join(parts)
+
+
+def describe_report(env, clean):
+    """Isi definisi yang sudah divalidasi sebagai pasangan (keterangan, nilai) berbahasa awam, untuk layar persetujuan."""
+    Model = _get_model(env, clean['model'])
+    rows = [('Sumber data', f"{env['ir.model']._get(Model._name).name} ({Model._name})"),
+            ('Saringan', _domain_label(Model, clean['domain']) or 'Semua data yang boleh Anda lihat')]
+    if clean['kind'] == 'grouped':
+        rows += [('Dikelompokkan menurut', ', '.join(_field_label(Model, g) for g in clean['groupby']) or 'Tidak dikelompokkan'),
+                 ('Nilai yang dihitung', ', '.join(['Jumlah rekaman'] + [f"{OP_LABEL[m['op']]} {_field_label(Model, m['field'])}" for m in clean['measures']]))]
+        if clean['sort'] in SORT_LABEL:
+            rows.append(('Urutan', SORT_LABEL[clean['sort']]))
+    else:
+        rows.append(('Kolom', ', '.join(_field_label(Model, f) for f in clean['fields'])))
+        if clean['order']:
+            order = [p.strip().split(' ') for p in clean['order'].split(',')]
+            rows.append(('Urutan', ', '.join(_field_label(Model, p[0]) + (' (menurun)' if p[-1].lower() == 'desc' else '') for p in order)))
+    return rows + [('Tampilan', CHART_LABEL[clean['chart']]), ('Baris paling banyak', str(clean['limit']))]
 
 
 def _fmt_group(env, Model, spec, val):
