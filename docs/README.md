@@ -8,6 +8,7 @@
 |---|---|
 | [Tutorial ClickERP](../tutorial/README.md) | Belajar langkah demi langkah dengan satu perusahaan contoh |
 | [Panduan Instalasi](INSTALASI.md) | Memasang, menjalankan, dan menguji ClickERP |
+| [Riwayat Pembaruan](../CHANGELOG.md) | Fitur baru dan perubahan penting, dari yang terbaru |
 | [Izin dan Peran](IZIN_DAN_PERAN.md) | Peran siap pakai dan hak aksesnya |
 | [Penyedia AI](penyedia-ai.md) | Memilih penyedia dan memasang kunci |
 

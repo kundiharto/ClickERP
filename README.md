@@ -3,12 +3,12 @@
 <img src="docs/assets/hero.svg" alt="ClickERP: ERP yang menunjukkan langkah berikutnya" width="100%">
 
 <img alt="Status: pengembangan aktif" src="https://img.shields.io/badge/Status-pengembangan%20aktif-6552c8?style=flat-square">
-<img alt="Modul: 55" src="https://img.shields.io/badge/Modul-55-6552c8?style=flat-square">
-<img alt="Tes otomatis: 1.266" src="https://img.shields.io/badge/Tes%20otomatis-1.266-1d7a5c?style=flat-square">
+<img alt="Modul: 62" src="https://img.shields.io/badge/Modul-62-6552c8?style=flat-square">
+<img alt="Tes otomatis: 1.700+" src="https://img.shields.io/badge/Tes%20otomatis-1.700%2B-1d7a5c?style=flat-square">
 <img alt="Bahasa: Indonesia" src="https://img.shields.io/badge/Bahasa-Indonesia-3a62c8?style=flat-square">
 <img alt="Lisensi: LGPL-3" src="https://img.shields.io/badge/Lisensi-LGPL--3-5f6377?style=flat-square">
 
-**[Aplikasi](#aplikasi)** · **[Product Intelligence](#product-intelligence)** · **[Memulai](#memulai)** · **[Tutorial](tutorial/README.md)** · **[Dokumentasi](docs/README.md)** · **[Status](#status-dan-batasan)**
+**[Yang baru](#yang-baru)** · **[Aplikasi](#aplikasi)** · **[Product Intelligence](#product-intelligence)** · **[Memulai](#memulai)** · **[Tutorial](https://kundiharto.github.io/ClickERP/)** · **[Dokumentasi](docs/README.md)** · **[Status](#status-dan-batasan)**
 
 </div>
 
@@ -31,9 +31,21 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 </tr>
 </table>
 
+## Yang baru
+
+Desember 2026:
+
+- **[Sambungan Aplikasi AI](docs/mcp.md)**: pakai aplikasi AI Anda dengan data ClickERP; setiap perubahan menunggu persetujuan Anda.
+- **[Pencocokan Tagihan Vendor](docs/modul/keuangan.md#pencocokan-tagihan-vendor)**: tagihan yang tidak sesuai order atau barang diterima langsung ketahuan sebelum dibayar.
+- **[Penawaran bermerek](docs/modul/penjualan-layanan.md#penawaran)**: PDF berformat perusahaan, templat tiap salesperson, brosur, dan pengajuan diskon.
+- **[Mesin Harga](docs/product-intelligence-pricing.md)**: harga lantai, rekomendasi, dan daftar dihitung otomatis dari biaya nyata.
+- **[Modal dan margin tertutup](docs/IZIN_DAN_PERAN.md)**: hanya terlihat oleh peran yang berhak.
+
+**[Lihat semua pembaruan →](CHANGELOG.md)**
+
 ## Aplikasi
 
-58 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
+62 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
 
 <details open>
 <summary><b>💰&nbsp; Keuangan dan akuntansi</b> · 13 modul</summary>
@@ -74,7 +86,7 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 </details>
 
 <details>
-<summary><b>🤝&nbsp; Penjualan, pemasaran, dan layanan</b> · 7 modul</summary>
+<summary><b>🤝&nbsp; Penjualan, pemasaran, dan layanan</b> · 10 modul</summary>
 <br>
 
 | Modul | Fungsi | Dokumen |
@@ -83,6 +95,9 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 | **Langganan**<br><sub><code>clickerp_subscriptions</code></sub> | Penagihan berulang, perpanjangan, MRR dan churn | [Baca](docs/modul/penjualan-layanan.md#langganan) |
 | **Otomasi Pemasaran**<br><sub><code>clickerp_marketing_automation</code></sub> | Kampanye bercabang lewat email, SMS, dan WhatsApp | [Baca](docs/modul/penjualan-layanan.md#otomasi-pemasaran) |
 | **Anti-Duplikat Kontak**<br><sub><code>clickerp_partner_dedupe</code></sub> | Pencegahan empat lapis dan penggabungan aman | [Baca](docs/partner-dedupe-and-places.md) |
+| **WhatsApp**<br><sub><code>clickerp_wa_hub</code></sub> | Kirim penawaran dan faktur dari dokumennya lewat OmniCRM, dengan izin per nomor | [Baca](docs/modul/penjualan-layanan.md#whatsapp) |
+| **Kampanye WhatsApp**<br><sub><code>clickerp_wa_marketing</code></sub> | Langkah WhatsApp di kampanye, dengan persetujuan promosi dan batas harian | [Baca](docs/modul/penjualan-layanan.md#otomasi-pemasaran) |
+| **Riwayat Penanggung Jawab**<br><sub><code>clickerp_ownership</code></sub> | Siapa yang memegang pelanggan, sejak kapan, dan mengapa berganti | [Baca](docs/modul/penjualan-layanan.md#riwayat-pj) |
 | **Helpdesk**<br><sub><code>clickerp_helpdesk</code></sub> | Tiket, SLA, penugasan otomatis, dan portal | [Baca](docs/modul/penjualan-layanan.md#helpdesk) |
 | **Layanan Lapangan**<br><sub><code>clickerp_field_service</code></sub> | Jadwal, material, lembar kerja, tanda tangan pelanggan | [Baca](docs/modul/penjualan-layanan.md#layanan-lapangan) |
 | **Janji Temu**<br><sub><code>clickerp_appointment</code></sub> | Halaman pemesanan dan pengingat | [Baca](docs/modul/penjualan-layanan.md#janji-temu) |
@@ -236,7 +251,7 @@ Lanjutkan ke **[Panduan Instalasi](docs/INSTALASI.md)** untuk membuat database, 
 
 | Untuk | Mulai dari |
 |:---|:---|
-| **Belajar dari awal** | [Tutorial ClickERP](tutorial/README.md): satu pesanan dari permintaan pertama sampai laporan, lengkap dengan gambar |
+| **Belajar dari awal** | [Tutorial ClickERP](https://kundiharto.github.io/ClickERP/): satu pesanan dari permintaan pertama sampai laporan, lengkap dengan gambar |
 | **Pengguna** | [Keuangan](docs/modul/keuangan.md) · [Penjualan & Layanan](docs/modul/penjualan-layanan.md) · [Produktivitas](docs/modul/produktivitas.md) · [SDM](docs/modul/sdm.md) · [Manufaktur & Mutu](docs/modul/manufaktur-mutu.md) |
 | **Administrator** | [Instalasi](docs/INSTALASI.md) · [Izin dan Peran](docs/IZIN_DAN_PERAN.md) · [Penyedia AI](docs/penyedia-ai.md) · [Analitik & Fondasi](docs/modul/fondasi.md) |
 | **Pengembang** | [Desain](docs/DESAIN.md) · [Konvensi Integrasi](docs/KONVENSI_INTEGRASI.md) · [Standar Panduan](docs/STANDAR_PANDUAN_PENGGUNA.md) · [Standar Zero-Friction](docs/STANDAR_ZERO_FRICTION.md) |
@@ -250,8 +265,9 @@ Daftar lengkapnya ada di **[Pusat Dokumentasi](docs/README.md)**.
 
 - Tes otomatis terutama menguji sisi server; sebagian layar belum diuji di peramban atau ponsel.
 - Kualitas jawaban tiap penyedia AI dan kinerja pada data besar belum diukur.
-- WhatsApp belum terintegrasi.
-- Pekerjaan yang masih terbuka dicatat di [PR_TERAKHIR](PR_TERAKHIR.md); riwayatnya di [PROGRESS_LOG](PROGRESS_LOG.md).
+- WhatsApp membutuhkan OmniCRM dan baru diuji dengan server tiruan, belum dengan nomor nyata.
+- Sambungan ke aplikasi AI berbasis web belum dicoba lewat alamat publik.
+- Pekerjaan yang masih terbuka dicatat di [Daftar Tugas](docs/DAFTAR_TUGAS.md).
 
 ## Lisensi
 

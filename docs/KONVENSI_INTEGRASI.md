@@ -44,3 +44,12 @@ Setiap modul/fitur baru mengikuti **`docs/STANDAR_ZERO_FRICTION.md`**: maks 5 fi
 | Penanda tier/tahap/preset | `clickerp.smartfill.mixin` (`_zf_ui_tier`, `_zf_required_on_stage`, `_zf_preset_fields`) |
 | Isian per mitra/kategori | `clickerp.smartfill.preset` |
 | Membuat master baru cepat | `service.quick_create_partner()` (melewati `partner.dedupe.service`) |
+
+## 8. README dan Riwayat Pembaruan (wajib)
+Setiap modul baru atau perubahan yang terasa oleh pengguna dicatat **di commit atau branch yang sama**:
+
+1. **`CHANGELOG.md`**: tambahkan di tanggal penggabungannya, di bawah **Baru**, **Lebih baik**, atau **Perhatikan saat memperbarui**. Tulis manfaatnya dalam satu atau dua kalimat, beserta tautan panduannya.
+2. **`README.md`**: tambahkan modul baru ke tabelnya, sesuaikan jumlah modul, dan perbarui **Yang baru** (paling banyak lima, yang paling bermanfaat).
+3. Jalankan `python3 tools/periksa_readme.py`.
+
+Yang dicatat: fitur baru, perubahan cara kerja, keamanan dan privasi, serta hal yang harus dilakukan admin. Yang tidak dicatat: perbaikan kecil, perapian kode, dan perubahan tes. Sebutkan terus terang bila sebuah fitur belum diuji di keadaan nyata.
