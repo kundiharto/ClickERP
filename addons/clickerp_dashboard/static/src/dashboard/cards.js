@@ -90,6 +90,9 @@ export class KpiCard extends Component {
         this.counted = true;
         const started = performance.now();
         const step = (now) => {
+            if (this.props.data?.status !== "ok") {
+                return; // tampilan diganti saat angka masih bergerak: data dikosongkan sampai jawaban baru tiba
+            }
             const p = Math.min(1, (now - started) / 700);
             const eased = 1 - Math.pow(1 - p, 3);
             this.state.shown = p === 1 ? target : this.props.data.kind === "money" ? target * eased : Math.round(target * eased);
