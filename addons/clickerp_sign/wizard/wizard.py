@@ -21,7 +21,7 @@ class SendWizard(models.TransientModel):
     @api.model
     def _open(self):
         wiz = self.create({})
-        return {'type': 'ir.actions.act_window', 'res_model': self._name, 'res_id': wiz.id, 'view_mode': 'form', 'target': 'new'}
+        return {'type': 'ir.actions.act_window', 'name': self.env._('Minta Tanda Tangan'), 'res_model': self._name, 'res_id': wiz.id, 'view_mode': 'form', 'target': 'new'}
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -116,4 +116,4 @@ class Document(models.Model):
             'item_ids': [(0, 0, {'name': self.env._('Tanda tangan'), 'type': 'signature', 'role_id': role.id,
                                  'page': 1, 'pos_x': 60.0, 'pos_y': 85.0, 'width': 30.0, 'height': 8.0})]})
         wiz = self.env['clickerp.sign.send.wizard'].with_context(default_template_id=tpl.id).create({'folder_id': self.folder_id.id})
-        return {'type': 'ir.actions.act_window', 'res_model': wiz._name, 'res_id': wiz.id, 'view_mode': 'form', 'target': 'new'}
+        return {'type': 'ir.actions.act_window', 'name': self.env._('Minta Tanda Tangan'), 'res_model': wiz._name, 'res_id': wiz.id, 'view_mode': 'form', 'target': 'new'}

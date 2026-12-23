@@ -279,13 +279,11 @@ class Eco(models.Model):
 
     def action_cancel(self):
         for eco in self:
-            if eco.new_bom_id and not eco.new_bom_id.active:
-                used = self.env['mrp.production'].search_count([('bom_id', '=', eco.new_bom_id.id)])
-                if used:
-                    eco.new_bom_id.write({'active': False})
-                else:
-                    eco.new_bom_id.unlink()
+            # sudo: supervisor boleh membatalkan ECO tetapi hanya membaca BoM. Yang disentuh hanya revisi milik ECO ini yang belum berlaku.
+            revision = eco.new_bom_id.sudo()
             eco.write({'state': 'cancel', 'new_bom_id': False})
+            if revision and not revision.active and not self.env['mrp.production'].sudo().search_count([('bom_id', '=', revision.id)], limit=1):
+                revision.unlink()
 
     def action_reset(self):
         self.write({'state': 'draft'})

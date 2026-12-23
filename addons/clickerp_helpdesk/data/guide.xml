@@ -11,7 +11,7 @@
         <field name="title">Tiket melewati batas SLA</field>
         <field name="body">Tenggat respons atau penyelesaian sudah terlewat.</field>
         <field name="steps">Balas pelanggan sekarang.
-Tidak ada penanggung jawab? Isi “Ditugaskan ke”.</field>
+Tidak ada penanggung jawab? Isi “Penanggung Jawab”.</field>
         <field name="highlight_fields">user_id</field>
     </record>
     <record id="guide_ticket_unassigned" model="clickerp.guide.rule">
@@ -23,7 +23,7 @@ Tidak ada penanggung jawab? Isi “Ditugaskan ke”.</field>
         <field name="sequence">10</field>
         <field name="title">Tiket belum ada penanggung jawab</field>
         <field name="body">Tiket tanpa penanggung jawab cenderung terlambat.</field>
-        <field name="steps">Isi “Ditugaskan ke”.
+        <field name="steps">Isi “Penanggung Jawab”.
 Klik “Klasifikasi AI” untuk menebak tipe, label, dan prioritas.</field>
         <field name="highlight_buttons">action_ai_classify</field>
         <field name="highlight_fields">user_id</field>

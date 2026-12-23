@@ -274,7 +274,7 @@ class Appraisal(models.Model):
 
     def action_send_by_email(self):
         partners = self.employee_id.work_contact_id
-        return {'type': 'ir.actions.act_window', 'res_model': 'mail.compose.message', 'view_mode': 'form', 'target': 'new',
+        return {'type': 'ir.actions.act_window', 'name': self.env._('Kirim Melalui Email'), 'res_model': 'mail.compose.message', 'view_mode': 'form', 'target': 'new',
                 'context': {'default_model': 'hr.appraisal', 'default_res_ids': self.ids,
                             'default_partner_ids': partners.ids, 'default_composition_mode': 'comment' if len(self) == 1 else 'mass_mail',
                             'default_subject': self.env._('Appraisal Anda')}}

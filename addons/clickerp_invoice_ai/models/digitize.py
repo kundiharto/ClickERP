@@ -5,6 +5,7 @@ import logging
 
 from odoo import api, fields, models
 from odoo.exceptions import UserError
+from odoo.tools.misc import formatLang
 
 from odoo.addons.clickerp_ai.models.ai_core import NOT_CONFIGURED
 from odoo.addons.clickerp_smartfill.lib.identifiers import compact, normalize_tax_id
@@ -232,13 +233,13 @@ class AccountMove(models.Model):
         if source == 'rules':
             notes.append('Dibaca tanpa AI: hanya kepala tagihan; lengkapi baris barang/jasa dan pajaknya.')
         elif total and abs(self.amount_total - float(total)) > max(1.0, abs(float(total)) * 0.005):
-            notes.append(f'Total hasil baca ({self.amount_total:,.2f}) berbeda dari total di dokumen ({float(total):,.2f}); periksa baris dan pajak.')
+            notes.append(f'Total hasil baca ({formatLang(self.env, self.amount_total, digits=2)}) berbeda dari total di dokumen ({formatLang(self.env, float(total), digits=2)}); periksa baris dan pajak.')
         self.clickerp_digitized = True
         self.clickerp_needs_review = bool(notes)
         # hasil aturan pasti dilengkapi pengguna, jadi tidak ikut hitungan "validasi tanpa perubahan"
         self.clickerp_snapshot = json.dumps(self._clickerp_state(), sort_keys=True) if source == 'ai' else False
         if source == 'rules' and total:
-            notes.append(f'Total di dokumen: {float(total):,.2f}.')
+            notes.append(f'Total di dokumen: {formatLang(self.env, float(total), digits=2)}.')
         body = ('Dokumen dibaca AI.' if source == 'ai' else 'Dokumen dibaca dengan aturan (tanpa AI).') + ' Mohon periksa sebelum memposting.' + ''.join(f'<br/>⚠ {n}' for n in notes)
         self.message_post(body=body)
         return notes

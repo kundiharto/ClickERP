@@ -49,14 +49,7 @@ await alur(async (hal) => {
     await jendela.getByRole('button', { name: 'Simpan', exact: true }).first().click();
     await tenang(hal);
   }
-  // Lead dibuat otomatis, tetapi baru tampil di Pipeline setelah menjadi peluang.
-  await muatUlang(hal);
-  await hal.locator('div[name=lead_id] a').first().click();
-  await tenang(hal);
-  const ubah = tombol(hal, 'Konversi Menjadi Peluang');
-  await potret(hal, 'prospek/06-lead', { tanda: [[ubah, 'bawah']] });
-  await ubah.click();
-  await tombol(hal, 'Penawaran Baru').waitFor();
+  // Peluang dibuat otomatis dari Inquiry dan langsung tampil di Pipeline.
   await menuKiri(hal, 'CRM');
   const kartu = hal.locator('.o_kanban_record:not(.o_kanban_ghost)').filter({ hasText: 'Permintaan produk' }).first();
   await kartu.waitFor();

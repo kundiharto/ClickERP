@@ -94,7 +94,7 @@ Klik “Verifikasi”.</field>
         <field name="scope">record</field>
         <field name="level">success</field>
         <field name="domain">[('state', 'in', ('verified', 'valid'))]</field>
-        <field name="title">Kutipan berlaku — harga beli sudah tercatat di Odoo</field>
+        <field name="title">Kutipan berlaku — harga beli sudah tercatat</field>
         <field name="body">Harga dipakai pembelian selama masa berlakunya. Isi kutipan terkunci.</field>
         <field name="steps">Hitung biaya mendarat: klik “Analisis Biaya” di baris harga (jumlah dan berkas kutipan ikut terbawa).
 Harga berubah? Klik “Buat Revisi”.</field>
@@ -159,7 +159,7 @@ Klik “Buat Revisi”, isi harga baru, lalu verifikasi.</field>
         <field name="domain">[('state', '=', 'draft')]</field>
         <field name="title">Analisis biaya masih draf — lengkapi komponen lalu ajukan ke Finance</field>
         <field name="body">Biaya mendarat dihitung dari harga kutipan × kurs ditambah komponen. Tarif pajak yang belum pasti tetap berlabel asumsi.</field>
-        <field name="steps">Pilih sumber kurs (tabel Odoo atau manual).
+        <field name="steps">Pilih sumber kurs (tabel ClickERP atau manual).
 Tambah komponen: freight, bea, PPN impor, PPh 22, biaya lokal.
 Klik “Ajukan ke Finance”.</field>
         <field name="highlight_buttons">action_submit</field>

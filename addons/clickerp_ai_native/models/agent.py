@@ -11,6 +11,7 @@ from datetime import timedelta
 
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
+from odoo.tools.misc import formatLang
 
 from odoo.addons.clickerp_ai.models.ai_tools import (
     METHOD_LABELS, METHOD_WHITELIST, ToolError, _check_values, _get_model, _propose, execute_step, register_tool)
@@ -322,7 +323,7 @@ class AgentPolicy(models.Model):
         self.env['clickerp.ai.action'].sudo().create({
             'conversation_id': self._agent_conversation().id, 'user_id': self.owner_id.id, 'kind': 'plan', 'model': 'paket',
             'steps': steps, 'policy_id': self.id,
-            'summary': f'Agen “{self.name}”: {len(steps)} langkah (total {total:,.0f})'[:500]})
+            'summary': f'Agen “{self.name}”: {len(steps)} langkah (total {formatLang(self.env, total, digits=0)})'[:500]})
         return self._note(f'Paket {len(steps)} langkah diusulkan.')
 
     def _run_auto(self):

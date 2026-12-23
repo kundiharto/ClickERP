@@ -69,7 +69,7 @@ export class ReportViewer extends Component {
                           frac > 0.5 ? 1 : 0
                       } 1 ${cx + r * Math.cos(a2)} ${cy + r * Math.sin(a2)} Z`;
             a = a2;
-            return { d, color: PALETTE[i % PALETTE.length], label: c.labels[i], value: val, pct: (frac * 100).toFixed(1) };
+            return { d, color: PALETTE[i % PALETTE.length], label: c.labels[i], value: val, pct: (frac * 100).toLocaleString("id-ID", { maximumFractionDigits: 1 }) };
         });
     }
 

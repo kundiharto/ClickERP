@@ -11,25 +11,16 @@ Keterangan bukti: **K** = masih terlihat di kode saat daftar ini disusun. **L** 
 - Domain email lead tidak lagi dikirim ke layanan pengayaan luar tanpa persetujuan Administrator.
 - D1: pencocokan order, penerimaan, dan tagihan vendor (`clickerp_purchase_match`).
 - A1–A13 dan A15: penagihan, aset, mutu, PLM, jadwal produksi, Dokumen, Knowledge, Otomasi Pemasaran, dossier, kontak ganda, langganan, tempel alamat, Inquiry.
+- A14, A16, A17: halaman yang gagal sesaat setelah server menyala, pembatalan ECO oleh Supervisor, dan kota yang menempel dengan provinsinya. Bagian A selesai.
 - B1–B8: paket peran dan hak akses, termasuk modal dan margin yang tertutup bagi Staf Penjualan.
+- C1–C6: nama sistem inti, nama tombol di panduan, label dan email bawaan berbahasa Inggris, tema gelap, format angka dan tanggal, serta saringan bawaan.
 - Sambungan aplikasi AI lewat MCP (`clickerp_mcp`); panduan di [mcp.md](mcp.md).
-
-## A. Sisa perbaikan
-| No | Modul | Masalah | Bukti | Ukuran |
-|---|---|---|---|---|
-| A14 | Email Marketing | Sesaat setelah server dinyalakan, beberapa permintaan bersamaan bisa gagal, misalnya gambar pola. Memuat ulang halaman mengatasinya | L | S |
-| A16 | PLM | Supervisor Produksi ditolak saat membatalkan ECO yang sudah punya revisi | L | S |
-| A17 | Alamat | "Kota Bandung Jawa Barat" tanpa koma masih salah dibaca | L | S |
 
 ## C. Teks dan tampilan
 | No | Masalah | Bukti | Ukuran |
 |---|---|---|---|
-| C1 | Nama sistem inti masih terbaca di beberapa pilihan, contoh isian, dan judul jendela | K | S |
-| C2 | Panduan layar menyebut nama tombol yang berbeda dari tombolnya (faktur, pembelian, Helpdesk, Appraisal) | L | S |
-| C3 | Label berbahasa Inggris di Manufaktur, Pengeluaran, pembayaran, dan email bawaan | L | M |
-| C4 | Tema gelap: Product 360 berlatar putih, baris tercentang sulit dibaca | K / L | S |
-| C5 | Format angka dan tanggal tidak seragam | L | S |
-| C6 | Lead dari Inquiry tidak terlihat di Pipeline; saringan bawaan membuat Inventaris Fisik tampak kosong | L | S |
+| C7 | Sebagian kecil pesan yang muncul dari dalam program masih berbahasa Inggris, misalnya konfirmasi menjalankan aksi | L | S |
+| C8 | Gambar tutorial faktur, produksi, dan pengeluaran masih memperlihatkan nama tombol lama | K | S |
 
 ## D. Bagian modul yang belum dibangun
 | No | Modul | Yang belum ada | Ukuran |

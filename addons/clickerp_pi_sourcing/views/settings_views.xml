@@ -14,7 +14,7 @@
                     <field name="default_ppn_pct"/>
                     <field name="default_pph22_pct"/>
                 </group>
-                <div class="text-muted">Kurs diambil dari tabel kurs Odoo yang diisi Finance (tanpa tarik otomatis). Tarif pajak hanyalah usulan awal dan tetap berlabel asumsi sampai divalidasi.</div>
+                <div class="text-muted">Kurs diambil dari tabel kurs ClickERP yang diisi Finance (tanpa tarik otomatis). Tarif pajak hanyalah usulan awal dan tetap berlabel asumsi sampai divalidasi.</div>
                 <footer>
                     <button name="action_save" type="object" string="Simpan" class="btn-primary"/>
                     <button special="cancel" string="Batal"/>

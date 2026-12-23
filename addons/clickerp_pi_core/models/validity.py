@@ -6,6 +6,7 @@ from datetime import timedelta
 
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
+from odoo.tools.misc import format_date
 
 from .util import (internal, is_internal, local_end_of_day_inclusive, local_start_of_day, pi_timezone, utc_to_local)
 
@@ -130,8 +131,8 @@ class Validity(models.Model):
                 continue
             tz = pi_timezone(self.env, rec.company_id)
             last = utc_to_local(rec.valid_until - timedelta(seconds=1 if rec.end_mode == 'end_of_day_inclusive' else 0), tz)
-            fmt = '%d %b %Y 23:59' if rec.end_mode == 'end_of_day_inclusive' else '%d %b %Y %H:%M'
-            rec.period_label = f'sampai {last.strftime(fmt)} {last.tzname()}'
+            time = '23:59' if rec.end_mode == 'end_of_day_inclusive' else last.strftime('%H:%M')
+            rec.period_label = 'sampai %s %s %s' % (format_date(self.env, last.date(), date_format='d MMM yyyy'), time, last.tzname())
 
     # ------------------------------------------------------------------ CRUD & kunci
     def _locked_target(self, target_model, target_id, kind=None):

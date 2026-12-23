@@ -31,6 +31,8 @@ $o-theme-text-colors: ("success": #7fd6b8, "info": #86c6ee, "warning": #f2bf72, 
 
 $o-view-background-color: #1d2030;
 $o-shadow-color: #000000;
+// Baris tabel berwarna (tercentang, peringatan): campur ke gelap; bawaannya campur ke putih
+$table-bg-scale: 70%;
 $o-form-lightsecondary: #323750;
 $o-component-active-color: #ffffff;
 $o-component-active-bg: #37315f;

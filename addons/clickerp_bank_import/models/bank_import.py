@@ -5,6 +5,7 @@ from collections import Counter
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 from odoo.tools.sql import escape_psql
+from odoo.tools.misc import format_date, formatLang
 
 from odoo.addons.clickerp_smartfill.lib.identifiers import normalize_account
 
@@ -99,10 +100,10 @@ class ClickerpBankImport(models.TransientModel):
         new, dup = self._split_duplicates(rows)
         total = sum(r['amount'] for r in rows)
         dates = [r['date'] for r in rows]
-        sample = '\n'.join(f"  {r['date']}  {r['amount']:>16,.2f}  {r['payment_ref'][:50]}" for r in rows[:5])
-        self.result = (f"Format terdeteksi: {fmt.upper()}\nBaris terbaca: {len(rows)} ({min(dates)} s/d {max(dates)})\n"
-                       f"Baru: {len(new)} · Duplikat (akan dilewati): {dup}\nSelisih bersih: {total:,.2f}\n\nContoh:\n{sample}")
-        return {'type': 'ir.actions.act_window', 'res_model': self._name, 'res_id': self.id, 'view_mode': 'form', 'target': 'new'}
+        sample = '\n'.join(f"  {format_date(self.env, r['date'])}  {formatLang(self.env, r['amount'], digits=2):>16}  {r['payment_ref'][:50]}" for r in rows[:5])
+        self.result = (f"Format terdeteksi: {fmt.upper()}\nBaris terbaca: {len(rows)} ({format_date(self.env, min(dates))} s/d {format_date(self.env, max(dates))})\n"
+                       f"Baru: {len(new)} · Duplikat (akan dilewati): {dup}\nSelisih bersih: {formatLang(self.env, total, digits=2)}\n\nContoh:\n{sample}")
+        return {'type': 'ir.actions.act_window', 'name': self.env._('Impor Mutasi Bank'), 'res_model': self._name, 'res_id': self.id, 'view_mode': 'form', 'target': 'new'}
 
     def _match_partner(self, row):
         """{'partner', 'confidence'}: nomor rekening = yakin; nama persis dan unik = perlu dicek; ragu = tidak ditebak."""

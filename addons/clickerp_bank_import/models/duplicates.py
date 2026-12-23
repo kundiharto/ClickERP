@@ -27,7 +27,7 @@ class ClickerpBankDuplicate(models.TransientModel):
                 for i, ln in enumerate(items):
                     vals.append({'wizard_id': self.id, 'statement_line_id': ln.id, 'group_no': n, 'selected': i > 0 and not ln.is_reconciled})
         self.env['clickerp.bank.duplicate.line'].create(vals)
-        return {'type': 'ir.actions.act_window', 'res_model': self._name, 'res_id': self.id, 'view_mode': 'form', 'target': 'new'}
+        return {'type': 'ir.actions.act_window', 'name': self.env._('Transaksi Ganda'), 'res_model': self._name, 'res_id': self.id, 'view_mode': 'form', 'target': 'new'}
 
     def action_delete_selected(self):
         self.ensure_one()

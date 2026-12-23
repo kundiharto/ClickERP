@@ -6,6 +6,7 @@ from datetime import timedelta
 from odoo import fields, models, Command
 from odoo.exceptions import UserError
 from odoo.tools import BinaryBytes
+from odoo.tools.misc import format_date
 
 
 class HrPayslipRunWizard(models.TransientModel):
@@ -38,7 +39,7 @@ class HrPayslipRunWizard(models.TransientModel):
     def action_create(self):
         self.ensure_one()
         run = self.env['hr.payslip.run'].create({
-            'name': '%s - %s' % (self.struct_id.name, self.date_end.strftime('%B %Y')),
+            'name': '%s - %s' % (self.struct_id.name, format_date(self.env, self.date_end, date_format='MMMM yyyy')),
             'date_start': self.date_start, 'date_end': self.date_end, 'struct_id': self.struct_id.id,
             'employee_type_ids': [Command.set(self.employee_type_ids.ids)],
         })

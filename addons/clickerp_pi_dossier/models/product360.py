@@ -212,7 +212,7 @@ class Product360(models.AbstractModel):
                                         self.env._('Belum ada kutipan pemasok untuk produk ini. Catat di Sourcing ▸ Kutipan Pemasok.')))
         infos = self.env['product.supplierinfo'].sudo().search([('product_tmpl_id', '=', template.id)], limit=30)
         rows = [[cell(i.partner_id.display_name), self._number(i.min_qty), self._price(i.price, i.currency_id), self._day(i.date_start), self._day(i.date_end)] for i in infos]
-        sections.append(self._tbl(self.env._('Harga beli di Odoo (product.supplierinfo)'),
+        sections.append(self._tbl(self.env._('Harga beli tercatat'),
                                     [self.env._('Pemasok'), self.env._('Jml min'), self.env._('Harga'), self.env._('Mulai'), self.env._('Akhir')], rows,
                                     self.env._('Belum ada harga beli tercatat.')))
         return sections

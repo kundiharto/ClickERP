@@ -5,7 +5,7 @@ from urllib.parse import urlsplit
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
 
-CMS_TYPES = [('manual', 'Manual / lainnya'), ('wordpress', 'WordPress'), ('odoo_website', 'Odoo Website'), ('other', 'Platform lain')]
+CMS_TYPES = [('manual', 'Manual / lainnya'), ('wordpress', 'WordPress'), ('odoo_website', 'Website ClickERP'), ('other', 'Platform lain')]
 BLOCKED_SUFFIXES = ('.local', '.localhost', '.internal', '.lan', '.home', '.intranet', '.arpa')
 
 

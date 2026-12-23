@@ -99,7 +99,7 @@ class AiBriefWizard(models.TransientModel):
         return self._reopen()
 
     def _reopen(self):
-        return {'type': 'ir.actions.act_window', 'res_model': self._name, 'res_id': self.id, 'view_mode': 'form', 'target': 'new'}
+        return {'type': 'ir.actions.act_window', 'name': self.env._('Susun Brief dengan AI'), 'res_model': self._name, 'res_id': self.id, 'view_mode': 'form', 'target': 'new'}
 
     def action_apply(self):
         """Terapkan usulan yang DIPILIH ke brief draf. Penulisan dilakukan pengguna lewat tombol ini (bukan oleh AI); dicatat sebagai sumber AI, keyakinan rendah."""

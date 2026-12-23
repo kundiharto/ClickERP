@@ -17,13 +17,13 @@ await alur(async (hal) => {
   await pastikan(hal, '.o_form_view', 'INV/2026/00002');
 
   await tombol(hal, 'Bayar').click();
-  await diModal(hal, 'Create Payment').waitFor();
+  await diModal(hal, 'Buat Pembayaran').waitFor();
   await tenang(hal);
   await hal.locator('.modal [name=amount] input').fill('4440000');
   await hal.keyboard.press('Tab');
   await tenang(hal);
-  await potret(hal, 'faktur-app/02-bayar-sebagian', { tanda: [[hal.locator('.modal [name=journal_id]').first(), 'atas'], [hal.locator('.modal [name=amount]').first(), 'atas'], [diModal(hal, 'Create Payment'), 'bawah']] });
-  await diModal(hal, 'Create Payment').click();
+  await potret(hal, 'faktur-app/02-bayar-sebagian', { tanda: [[hal.locator('.modal [name=journal_id]').first(), 'atas'], [hal.locator('.modal [name=amount]').first(), 'atas'], [diModal(hal, 'Buat Pembayaran'), 'bawah']] });
+  await diModal(hal, 'Buat Pembayaran').click();
   await hal.waitForSelector('.modal', { state: 'detached' });
   await muatUlang(hal);
   await pastikan(hal, '.o_form_view', ['SEBAGIAN', 'Jumlah Belum Dibayar Rp 4.440.000,00']);

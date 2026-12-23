@@ -77,7 +77,7 @@ class PartnerSafeMergeWizard(models.TransientModel):
             for k in labels if ca.get(k, 0) or cb.get(k, 0)])
 
     def _reopen(self):
-        return {'type': 'ir.actions.act_window', 'res_model': self._name, 'res_id': self.id, 'view_mode': 'form', 'target': 'new'}
+        return {'type': 'ir.actions.act_window', 'name': self.env._('Gabungkan Kontak'), 'res_model': self._name, 'res_id': self.id, 'view_mode': 'form', 'target': 'new'}
 
     # ------------------------------------------------------------------ validasi
     def _validate(self, survivor, loser):

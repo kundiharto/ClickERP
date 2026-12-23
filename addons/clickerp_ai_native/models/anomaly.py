@@ -7,6 +7,7 @@ from datetime import timedelta
 
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
+from odoo.tools.misc import format_date, formatLang
 
 from ..services import stats
 
@@ -260,11 +261,11 @@ class Anomaly(models.Model):
             if z is not None and z >= z_limit and med > 0 and actual >= med * 1.3:
                 account = self.env['account.account'].browse(acc)
                 out.append({
-                    'name': self.env._('Beban %(a)s bulan %(m)s melonjak %(pct).0f%%', a=account.display_name, m=last_month.strftime('%Y-%m'),
+                    'name': self.env._('Beban %(a)s bulan %(m)s melonjak %(pct).0f%%', a=account.display_name, m=format_date(self.env, last_month, date_format='MMMM yyyy'),
                                        pct=(actual / med - 1) * 100),
                     'key': f'expense_spike:{acc}:{last_month}', 'res_model': 'account.account', 'res_id': acc, 'score': round(z, 2),
                     'expected': med, 'actual': actual, 'company_id': cid, 'group_key': f'account:{acc}',
-                    'explanation': self.env._('Total %(a).0f vs median %(e).0f dari %(n)s bulan sebelumnya.', a=actual, e=med, n=len(history))})
+                    'explanation': self.env._('Total %(a)s dibanding median %(e)s dari %(n)s bulan sebelumnya.', a=formatLang(self.env, actual, digits=0), e=formatLang(self.env, med, digits=0), n=len(history))})
         return out
 
     @api.model

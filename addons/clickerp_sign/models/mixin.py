@@ -34,7 +34,7 @@ class SignMixin(models.AbstractModel):
         if not self.env.user.has_group('clickerp_sign.group_sign_user'):
             raise UserError(self.env._('Anda memerlukan hak Sign (Pengguna) untuk meminta tanda tangan.'))
         wiz = self.env['clickerp.sign.send.wizard'].with_context(default_res_model=self._name, default_res_id=self.id).create({})
-        return {'type': 'ir.actions.act_window', 'res_model': wiz._name, 'res_id': wiz.id, 'view_mode': 'form', 'target': 'new'}
+        return {'type': 'ir.actions.act_window', 'name': self.env._('Minta Tanda Tangan'), 'res_model': wiz._name, 'res_id': wiz.id, 'view_mode': 'form', 'target': 'new'}
 
     def action_open_sign_requests(self):
         self.ensure_one()

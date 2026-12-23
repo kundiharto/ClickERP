@@ -75,7 +75,7 @@ export class PlanningGrid extends Component {
         return row.slots
             .filter((s) => visible.has(isoDay(parseUtc(s.start))))
             .reduce((sum, s) => sum + s.hours, 0)
-            .toFixed(1);
+            .toLocaleString("id-ID", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
     }
 
     async shift(weeks) {

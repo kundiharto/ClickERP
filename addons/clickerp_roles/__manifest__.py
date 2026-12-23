@@ -30,6 +30,7 @@
         'views/lead_enrichment_views.xml',
         'views/account_move_views.xml',
         'data/guide.xml',
+        'data/core_translation.xml',
     ],
     'installable': True,
     'application': False,

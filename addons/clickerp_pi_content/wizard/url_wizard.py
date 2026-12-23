@@ -19,7 +19,7 @@ class UrlWizard(models.TransientModel):
     line_ids = fields.One2many('pi.content.url.line', 'wizard_id', 'Hasil Pembacaan')
 
     def _reopen(self):
-        return {'type': 'ir.actions.act_window', 'res_model': self._name, 'res_id': self.id, 'view_mode': 'form', 'target': 'new'}
+        return {'type': 'ir.actions.act_window', 'name': self.env._('Tempel Daftar URL'), 'res_model': self._name, 'res_id': self.id, 'view_mode': 'form', 'target': 'new'}
 
     def _find_product(self, words):
         Product = self.env['product.template']

@@ -2,6 +2,7 @@ from datetime import timedelta
 
 from odoo import Command, api, fields, models
 from odoo.exceptions import UserError, ValidationError
+from odoo.tools.misc import format_date, formatLang
 
 from .depreciation import compute_board, month_end
 
@@ -243,7 +244,7 @@ class AccountAsset(models.Model):
             'line_ids': [Command.create({'name': label, 'account_id': acc.id, 'debit': max(bal, 0.0), 'credit': max(-bal, 0.0)}) for acc, bal in lines]})
         move.action_post()
         self.write({'state': 'close', 'disposal_date': date})
-        self.message_post(body=f'{label} pada {date}. Nilai buku {book:,.2f}, hasil {proceeds:,.2f}.')
+        self.message_post(body=f'{label} pada {format_date(self.env, date)}. Nilai buku {formatLang(self.env, book, currency_obj=self.currency_id)}, hasil {formatLang(self.env, proceeds, currency_obj=self.currency_id)}.')
         return move
 
     def _modify(self, date, new_number, new_salvage):
@@ -259,7 +260,7 @@ class AccountAsset(models.Model):
         if residual > 0 and new_number > 0:
             board = self._board(residual, new_number, date + timedelta(days=1), prorata='none')
             self.env['account.move'].create([self._move_vals(d, a) for d, a in board])
-        self.message_post(body=f'Penyusutan diubah pada {date}: sisa durasi {new_number}, nilai tak tersusutkan {new_salvage:,.2f}.')
+        self.message_post(body=f'Penyusutan diubah pada {format_date(self.env, date)}: sisa durasi {new_number}, nilai tak tersusutkan {formatLang(self.env, new_salvage, currency_obj=self.currency_id)}.')
         return True
 
     # ------------------------------------------------------------------ pembuatan dari item jurnal

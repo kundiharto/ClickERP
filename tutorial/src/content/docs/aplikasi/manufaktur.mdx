@@ -11,7 +11,7 @@ import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
 <InfoBab
   tujuan="Setelah bab ini Anda bisa membaca biaya satu unit rakitan, menutup produksi yang belum penuh, dan membongkar barang jadi."
   peran="Supervisor Produksi"
-  letak="Manufaktur ▸ Operasi ▸ Manufacturing Orders"
+  letak="Manufaktur ▸ Operasi ▸ Order Produksi"
   waktu="15 menit"
 >
 - Daftar bahan Pembersih Udara SK-200 sudah ada. Cara membuatnya ada di [Merakit dan memeriksa mutu](../../kasus/5-produksi/).
@@ -26,9 +26,9 @@ Agus diminta menyiapkan 5 pembersih udara untuk stok. Sore ini baru 3 yang seles
 | Istilah di layar | Artinya |
 |---|---|
 | **Daftar Kebutuhan Material (BOM)** | Resep: komponen dan pekerjaan untuk satu barang jadi |
-| **Manufacturing Orders** | Daftar order produksi |
+| **Order Produksi** | Daftar order produksi |
 | **SPK** | Pekerjaan di dalam satu order, misalnya **Rakit SK-200** di **Meja Rakit** |
-| **Produce** | Nyatakan barangnya sudah jadi |
+| **Selesaikan Produksi** | Nyatakan barangnya sudah jadi |
 
 ## Melihat biaya satu unit
 
@@ -61,9 +61,9 @@ Lihat dulu biayanya sebelum menentukan harga jual atau mengganti komponen.
 1. Di **Kuantitas**, ubah angka pertama menjadi 3. Angka kedua, 5, tetap menjadi targetnya.
 2. Simpan. Kolom **Mengkonsumsi** berubah menjadi 3 dari 5.
 
-   <Layar nama="manufaktur/02-sebagian" alt="Order produksi WH/MO/00002 dengan Kuantitas 3 dari 5 dan tombol Produce yang ditandai" ket="1: yang sudah jadi. 2: masukkan ke stok." />
+   <Layar nama="manufaktur/02-sebagian" alt="Order produksi WH/MO/00002 dengan Kuantitas 3 dari 5 dan tombol Selesaikan Produksi yang ditandai" ket="1: yang sudah jadi. 2: masukkan ke stok." />
 
-3. Klik **Produce**. ClickERP bertanya tentang dua unit sisanya.
+3. Klik **Selesaikan Produksi**. ClickERP bertanya tentang dua unit sisanya.
 
    <Layar nama="manufaktur/03-backorder" alt="Jendela produksi kurang dari target dengan pilihan Buat Backorder dan Tutup Produksi yang ditandai" ket="1: sisanya dirakit nanti. 2: sisanya tidak jadi dirakit." />
 
@@ -76,7 +76,7 @@ Lihat dulu biayanya sebelum menentukan harga jual atau mengganti komponen.
 </Hasil>
 
 <Aside type="caution" title="Mutu tetap diperiksa terpisah">
-**Produce** bisa diklik walaupun pemeriksaan mutunya belum dilakukan. Buka <TautanBab id="aplikasi/mutu" /> dan selesaikan pemeriksaannya lebih dulu.
+**Selesaikan Produksi** bisa diklik walaupun pemeriksaan mutunya belum dilakukan. Buka <TautanBab id="aplikasi/mutu" /> dan selesaikan pemeriksaannya lebih dulu.
 </Aside>
 
 ## Membongkar barang jadi

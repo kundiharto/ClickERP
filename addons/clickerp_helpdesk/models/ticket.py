@@ -344,7 +344,7 @@ class HelpdeskTicket(models.Model):
     def action_open_merge(self):
         wiz = self.env['clickerp.helpdesk.merge.wizard'].create({
             'ticket_ids': [(6, 0, self.ids)], 'target_id': self[:1].id})
-        return {'type': 'ir.actions.act_window', 'res_model': wiz._name, 'res_id': wiz.id, 'view_mode': 'form', 'target': 'new'}
+        return {'type': 'ir.actions.act_window', 'name': self.env._('Gabungkan Tiket'), 'res_model': wiz._name, 'res_id': wiz.id, 'view_mode': 'form', 'target': 'new'}
 
     def _compute_access_url(self):
         super()._compute_access_url()

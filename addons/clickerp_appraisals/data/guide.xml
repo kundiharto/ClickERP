@@ -23,7 +23,7 @@ Klik “Konfirmasi”.</field>
         <field name="sequence">10</field>
         <field name="title">Penilaian berjalan</field>
         <field name="body">Kumpulkan umpan balik lalu lakukan pembahasan.</field>
-        <field name="steps">Klik “Minta Umpan Balik” dan “Jadwalkan Rapat”.
+        <field name="steps">Klik “Jadwalkan Rapat”. Memakai umpan balik 360°? Klik juga “Minta Umpan Balik”.
 Setelah rapat, klik “Tandai Selesai”.</field>
         <field name="highlight_buttons">action_done,action_schedule_meeting</field>
     </record>

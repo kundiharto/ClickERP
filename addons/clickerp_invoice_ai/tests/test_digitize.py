@@ -30,6 +30,8 @@ class TestDigitize(TransactionCase):
         cls.env.ref('base.IDR').active = True
         cls.company.clickerp_digitize_mode = 'manual'
         cls.vendor = cls.env['res.partner'].create({'name': 'PT Pemasok Digital', 'vat': '012345678999000'})
+        # Pajak 11% bawaan perusahaan juga cocok dengan dokumen uji: singkirkan supaya hasilnya pasti
+        cls.env['account.tax'].search([('type_tax_use', '=', 'purchase'), ('amount', '=', 11)]).active = False
         cls.tax = cls.env['account.tax'].create({'name': 'PPN 11% Uji Digitalisasi', 'amount': 11, 'amount_type': 'percent', 'type_tax_use': 'purchase'})
 
     def _bill(self, attach=True):

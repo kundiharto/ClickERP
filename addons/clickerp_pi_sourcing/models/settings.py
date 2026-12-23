@@ -17,7 +17,7 @@ class SourcingSettings(models.TransientModel):
         'Tolak kutipan dari pemasok yang belum disetujui',
         help='Mati (bawaan): hanya peringatan. Hidupkan setelah profil pemasok utama selesai disetujui; kutipan dari pemasok lain akan ditolak saat diverifikasi.')
     fx_drift_pct = fields.Float(
-        'Ambang selisih kurs (%)', help='Bila kurs tabel Odoo bergeser lebih dari angka ini dari kurs analisis yang disetujui, versi penawaran yang '
+        'Ambang selisih kurs (%)', help='Bila kurs di tabel ClickERP bergeser lebih dari angka ini dari kurs analisis yang disetujui, versi penawaran yang '
                                          'memakainya diminta revalidasi. 0 = tidak diperiksa. Ditetapkan Finance (DK-12).')
     sod_min_amount = fields.Float(
         'Batas nilai pemisahan Biaya ↔ Harga', help='Harga jual di atas atau sama dengan nilai ini: penyetuju biaya tidak boleh menyetujui harga versi yang sama. 0 = selalu berlaku.')

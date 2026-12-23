@@ -44,6 +44,10 @@ class TestInquiry(PiCommon):
         fresh = self.env['pi.inquiry'].with_user(self.sales).create({'origin': 'customer', 'customer_name': 'CV Baru Sekali'})
         self.assertEqual(fresh.lead_id.partner_name, 'CV Baru Sekali')
         self.assertFalse(fresh.partner_id)
+        # Tanpa fitur Lead, permintaan langsung menjadi peluang supaya tampil di Pipeline
+        uses_leads = self.sales.has_group('crm.group_use_lead')
+        self.assertEqual(fresh.lead_id.type, 'lead' if uses_leads else 'opportunity')
+        self.assertTrue(fresh.lead_id.stage_id)
 
     def test_internal_requirements(self):
         for purpose in ('price_check', 'product_exploration', 'content_info', 'internal_procurement'):

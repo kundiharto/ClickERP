@@ -17,6 +17,8 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 - **Studio lewat AI menunggu persetujuan.** Laporan dan otomasi yang dibuat, diubah, atau dijeda dari chat AI baru berlaku setelah Anda setujui. [Panduan](docs/modul/fondasi.md#studio)
 - **Panduan formulir selalu mengikuti keadaan terbaru** setelah menekan tombol, menyimpan, atau pindah rekaman.
 - **Data perusahaan tidak keluar diam-diam.** Laporan mingguan ke penerbit perangkat lunak inti dimatikan total. Pengayaan lead lewat layanan luar mati secara bawaan.
+- **Permintaan dari Inquiry langsung tampil di Pipeline**, tanpa perlu dikonversi dulu.
+- **Lebih banyak yang berbahasa Indonesia.** Email pembelian, undangan akun, kode masuk, dan survei, serta label pembayaran, pengeluaran, dan manufaktur. Templat email yang sudah Anda ubah tidak ditimpa.
 - **Jam mengikuti waktu setempat** di Planning, Janji Temu, dan jadwal kerja, termasuk untuk karyawan baru.
 
 **Perhatikan saat memperbarui**

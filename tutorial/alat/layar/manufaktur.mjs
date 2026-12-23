@@ -18,8 +18,8 @@ await alur(async (hal) => {
   await status(hal, 'Dalam Proses');
   await isiKolom(hal, 'qty_producing', 3);
   await simpanForm(hal);
-  await potret(hal, 'manufaktur/02-sebagian', { tanda: [[hal.locator('[name=qty_producing]').first(), 'atas'], [tombol(hal, 'Produce'), 'bawah']] });
-  await tombol(hal, 'Produce').click();
+  await potret(hal, 'manufaktur/02-sebagian', { tanda: [[hal.locator('[name=qty_producing]').first(), 'atas'], [tombol(hal, 'Selesaikan Produksi'), 'bawah']] });
+  await tombol(hal, 'Selesaikan Produksi').click();
   await diModal(hal, 'Buat Backorder').waitFor();
   await tenang(hal);
   await potret(hal, 'manufaktur/03-backorder', { tanda: [[diModal(hal, 'Buat Backorder'), 'bawah'], [diModal(hal, 'Tutup Produksi'), 'bawah']] });

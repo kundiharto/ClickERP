@@ -1,6 +1,6 @@
 .pi360 {
     height: 100%;
-    background: var(--o-view-background-color, #fff);
+    background: $o-view-background-color;
 
     .pi360_label { width: 190px; flex: none; }
     .pi360_status { width: 300px; flex: none; }

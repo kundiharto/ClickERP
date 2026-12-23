@@ -4,6 +4,7 @@ from datetime import timedelta
 
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
+from odoo.tools.misc import format_date
 
 from odoo.addons.clickerp_pi_core.models.util import (internal, is_internal, local_end_of_day_inclusive, local_start_of_day,
                                                       pi_timezone, utc_to_local)
@@ -82,7 +83,7 @@ class SupplierQuotation(models.Model):
                 rec.period_label = False
                 continue
             last = utc_to_local(rec.valid_until - timedelta(seconds=1), pi_timezone(self.env, rec.company_id))
-            rec.period_label = f'sampai {last.strftime("%d %b %Y")} 23:59 {last.tzname()}'
+            rec.period_label = 'sampai %s 23:59 %s' % (format_date(self.env, last.date(), date_format='d MMM yyyy'), last.tzname())
 
     def _effective_state_at(self, at):
         """Status otoritatif: fungsi waktu. Kolom `state` hanyalah cache untuk filter."""
@@ -374,7 +375,7 @@ class SupplierQuotationLine(models.Model):
     availability_note = fields.Char('Ketersediaan')
     ai_suggested = fields.Boolean('Hasil Ekstraksi AI', readonly=True, copy=False, help='Draf dari AI — wajib diperiksa manusia sebelum kutipan diverifikasi.')
     ai_checked = fields.Boolean('Sudah Saya Periksa', copy=False, help='Centang setelah angkanya Anda cocokkan dengan dokumen pemasok.')
-    supplierinfo_id = fields.Many2one('product.supplierinfo', 'Harga Beli Odoo', readonly=True, copy=False, ondelete='set null')
+    supplierinfo_id = fields.Many2one('product.supplierinfo', 'Harga Beli Tercatat', readonly=True, copy=False, ondelete='set null')
 
     _qty_positive = models.Constraint('CHECK(min_qty >= 0)', 'Jumlah minimal tidak boleh negatif.')
     _price_not_negative = models.Constraint('CHECK(unit_price >= 0)', 'Harga tidak boleh negatif.')

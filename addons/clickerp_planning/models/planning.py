@@ -245,7 +245,7 @@ class PlanningSlot(models.Model):
 
     def action_open_send_wizard(self):
         wiz = self.env['clickerp.planning.send.wizard'].create({})
-        return {'type': 'ir.actions.act_window', 'res_model': wiz._name, 'res_id': wiz.id, 'view_mode': 'form', 'target': 'new'}
+        return {'type': 'ir.actions.act_window', 'name': self.env._('Kirim Jadwal'), 'res_model': wiz._name, 'res_id': wiz.id, 'view_mode': 'form', 'target': 'new'}
 
     # ------------------------------------------------------------------ tukar / lepas / ambil
     def _settings(self):

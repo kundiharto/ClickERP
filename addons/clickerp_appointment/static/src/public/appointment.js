@@ -47,7 +47,7 @@
                             box.querySelectorAll("button").forEach(function (x) { x.classList.remove("sel"); });
                             b.classList.add("sel");
                             chosen = { start: slot.start, assignee: target.id };
-                            el("chosen").textContent = "Waktu dipilih: " + d.toLocaleString();
+                            el("chosen").textContent = "Waktu dipilih: " + d.toLocaleString("id-ID", { dateStyle: "full", timeStyle: "short" });
                             el("form").style.display = "";
                         });
                         box.appendChild(b);

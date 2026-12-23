@@ -36,7 +36,7 @@ Barang fisik: proses pengiriman dari menu Inventaris.</field>
         <field name="sequence">10</field>
         <field name="title">Permintaan pembelian belum dikonfirmasi</field>
         <field name="body">Pemasok belum menerima pesanan.</field>
-        <field name="steps">Isi pemasok dan produk, lalu “Kirim RFQ” atau langsung “Konfirmasi Pesanan”.
+        <field name="steps">Isi pemasok dan produk, lalu “Kirim PPw” ke pemasok atau langsung “Konfirmasi Order”.
 Bila perlu persetujuan, ajukan lewat “Minta Persetujuan” (Tindakan).</field>
         <field name="highlight_buttons">button_confirm</field>
     </record>
@@ -49,7 +49,7 @@ Bila perlu persetujuan, ajukan lewat “Minta Persetujuan” (Tindakan).</field>
         <field name="sequence">10</field>
         <field name="title">Menunggu persetujuan</field>
         <field name="body">Nilai pembelian melewati batas persetujuan.</field>
-        <field name="steps">Penyetuju: klik “Setujui”.</field>
+        <field name="steps">Penyetuju: klik “Setujui Order”.</field>
         <field name="highlight_buttons">button_approve</field>
     </record>
     <record id="guide_move_draft" model="clickerp.guide.rule">
@@ -62,7 +62,7 @@ Bila perlu persetujuan, ajukan lewat “Minta Persetujuan” (Tindakan).</field>
         <field name="title">Dokumen akuntansi masih draf</field>
         <field name="body">Belum masuk pembukuan sampai diposting.</field>
         <field name="steps">Periksa pihak, tanggal, baris, dan pajak.
-Klik “Konfirmasi”/“Posting”.</field>
+Klik “Konfirmasi” (faktur dan tagihan) atau “Rekam” (entri jurnal).</field>
         <field name="highlight_buttons">action_post</field>
     </record>
     <record id="guide_move_unpaid" model="clickerp.guide.rule">
@@ -74,7 +74,7 @@ Klik “Konfirmasi”/“Posting”.</field>
         <field name="sequence">10</field>
         <field name="title">Faktur belum lunas</field>
         <field name="body">Catat pembayaran saat uang diterima/dibayar.</field>
-        <field name="steps">Klik “Daftarkan Pembayaran”.</field>
+        <field name="steps">Klik “Bayar”.</field>
         <field name="highlight_buttons">action_register_payment</field>
     </record>
     <record id="guide_picking_ready" model="clickerp.guide.rule">

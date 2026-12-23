@@ -192,8 +192,9 @@ class Inquiry(models.Model):
                 note = self.env._('Pelanggan dikaitkan otomatis ke %(p)s karena %(r)s sama (sumber: data kontak, keyakinan tinggi). '
                                   'Periksa dan ganti bila keliru.', p=partner.display_name,
                                   r=', '.join(reasons[k] for k in reasons if k in strong[0]['matched_reasons']))
+        # Jenisnya mengikuti pengaturan CRM: tanpa fitur Lead, permintaan langsung tampil di Pipeline
         lead = self.env['crm.lead'].create({
-            'name': self.env._('Permintaan produk — %s', partner.name or name), 'type': 'lead', 'partner_id': partner.id or False,
+            'name': self.env._('Permintaan produk — %s', partner.name or name), 'partner_id': partner.id or False,
             'partner_name': False if partner else name, 'email_from': vals.get('email_from'), 'phone': vals.get('phone'),
             'user_id': vals.get('owner_id') or self.env.uid, 'company_id': vals.get('company_id') or self.env.company.id})
         vals['lead_id'] = lead.id

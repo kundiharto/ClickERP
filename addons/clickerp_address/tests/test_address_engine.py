@@ -206,6 +206,16 @@ class TestAddressEngine(TransactionCase):
         empty = self.svc.parse_raw_address('   ')
         self.assertEqual(empty['confidence'], 0)
 
+    def test_44_parse_province_without_comma(self):
+        """Nama provinsi yang menempel di belakang kota tanpa koma dipisahkan; nama kota utuh tidak dipecah."""
+        bandung = self._city('Kota Bandung')
+        for text in ('Jl. Riau No. 5 Kota Bandung Jawa Barat 40114', 'Jl. Riau No. 5, Kota Bandung Jawa Barat', 'Jl. Riau No. 5, Kota Bandung Prov. Jawa Barat'):
+            r = self.svc.parse_raw_address(text)
+            self.assertEqual((r['values'].get('city_id'), r['values'].get('state_id')), (bandung.id, bandung.state_id.id), text)
+        self.assertEqual(self.svc._split_city_state('Bandung Jawa Barat', self.ID), ('Bandung', 'Jawa Barat'))
+        for whole in ('Bandung', 'Jakarta Selatan', 'Bandung Wetan', 'Kota Tak Dikenal Jawa Barat'):
+            self.assertIsNone(self.svc._split_city_state(whole, self.ID), whole)
+
     # ------------------------------------------------------------ duplikat & partner
     def test_50_soft_duplicates_and_sync(self):
         p1 = self.env['res.partner'].create({'name': 'A', 'street': 'Jl. Sudirman No. 1', 'zip': '12920', 'country_id': self.ID.id})

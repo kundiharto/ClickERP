@@ -24,7 +24,7 @@ Sudah benar? Klik “Validasi” — slip dikunci dan jurnal dibuat.</field>
         <field name="title">Slip tervalidasi — siap dibayar</field>
         <field name="body">Gaji belum dibayarkan ke karyawan.</field>
         <field name="steps">Klik “Bayar” untuk mencatat pembayarannya.
-Banyak karyawan? Lebih mudah lewat Batch Slip (Pay Run).</field>
+Banyak karyawan? Lebih mudah lewat Pay Run.</field>
         <field name="highlight_buttons">action_open_pay_wizard</field>
     </record>
     <record id="guide_payslip_paid" model="clickerp.guide.rule">
@@ -70,7 +70,7 @@ Periksa, lalu “Validasi”.</field>
         <field name="sequence">10</field>
         <field name="title">Belum ada slip gaji</field>
         <field name="body">Slip gaji dihitung per karyawan per periode.</field>
-        <field name="steps">Cara cepat: buat “Batch Slip” untuk satu periode lalu tambahkan semua karyawan.</field>
+        <field name="steps">Cara cepat: buat “Pay Run” untuk satu periode lalu tambahkan semua karyawan.</field>
     </record>
     <record id="guide_salatt_open" model="clickerp.guide.rule">
         <field name="code">guide_salatt_open</field>

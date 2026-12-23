@@ -3,7 +3,7 @@ from datetime import timedelta
 from lxml import etree
 
 from odoo import fields
-from odoo.exceptions import UserError
+from odoo.exceptions import AccessError, UserError
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
 from odoo.tools.safe_eval import safe_eval
@@ -128,3 +128,16 @@ class TestPlm(TransactionCase):
         self.eco.with_user(mgr).action_new_revision()
         self.assertTrue(eco.new_bom_id)
         eco.action_new_revision()                 # revisi yang sudah ada tetap bisa dibuka
+
+    def test_10_supervisor_cancels_eco_with_revision(self):
+        """Supervisor hanya membaca BoM, tetapi boleh membatalkan ECO; revisi yang belum dipakai ikut dibersihkan, BoM lama tetap."""
+        sup = self.env['res.users'].with_context(no_reset_password=True).create({
+            'name': 'plm_sup2', 'login': 'plm_sup2', 'group_ids': [(6, 0, [self.env.ref('base.group_user').id, self.env.ref('mrp.group_mrp_user').id])]})
+        self.eco.action_new_revision()
+        revision = self.eco.new_bom_id
+        self.eco.with_user(sup).action_cancel()
+        self.assertEqual(self.eco.state, 'cancel')
+        self.assertFalse(revision.exists())
+        self.assertTrue(self.bom.exists().active)
+        with self.assertRaises(AccessError):
+            self.bom.with_user(sup).write({'code': 'x'})

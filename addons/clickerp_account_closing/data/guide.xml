@@ -23,7 +23,7 @@ Selesaikan temuan (mis. jurnal draf), lalu “Periksa Ulang”.</field>
         <field name="sequence">10</field>
         <field name="title">Peninjauan selesai</field>
         <field name="body">Bila semua pemeriksaan hijau, periode siap divalidasi.</field>
-        <field name="steps">Klik “Validasi”; buat “Entri Penutup” bila perlu.</field>
+        <field name="steps">Klik “Validasi”; klik “Buat Entri Penutup” bila perlu.</field>
         <field name="highlight_buttons">action_validate,action_closing_entry</field>
     </record>
 </odoo>

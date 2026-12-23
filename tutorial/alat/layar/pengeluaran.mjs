@@ -35,7 +35,7 @@ await alur(async (hal) => {
   await tenang(hal);
   console.log('BAYAR', (await hal.locator('.modal').innerText()).replace(/\s*\n+\s*/g, ' | ').slice(0, 900));
   await potret(hal, 'pengeluaran/04-bayar', { tanda: [[hal.locator('.modal [name=amount]').first(), 'kanan']] });
-  await hal.locator('.modal').getByRole('button', { name: /Create Payment|Buat Pembayaran/ }).first().click();
+  await hal.locator('.modal').getByRole('button', { name: /Buat Pembayaran/ }).first().click();
   await hal.waitForSelector('.modal', { state: 'detached', timeout: 90000 });
   await tenang(hal);
   await menuLagi(hal, 'Pengeluaran Saya', 'Pengeluaran untuk Diproses').catch((e) => console.log('MENU', String(e).slice(0, 100)));

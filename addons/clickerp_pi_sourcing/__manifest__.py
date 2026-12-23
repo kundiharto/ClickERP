@@ -1,8 +1,8 @@
 {
     'name': 'ClickERP — Product Intelligence: Sourcing, Verifikasi & Biaya',
-    'summary': 'Profil pemasok, kutipan pemasok bermasa berlaku (sinkron ke harga beli Odoo), analisis biaya mendarat, discovery produk, dan verifikasi pemasok/komersial',
+    'summary': 'Profil pemasok, kutipan pemasok bermasa berlaku (sinkron ke harga beli), analisis biaya mendarat, discovery produk, dan verifikasi pemasok/komersial',
     'description': 'Fase 3 Product Intelligence: satu produk banyak pemasok dan kutipan berbeda masa berlaku; kutipan yang lolos verifikasi '
-                   'menulis product.supplierinfo dan menutupnya saat ditarik/digantikan; analisis biaya mendarat (kurs tabel Odoo atau manual, '
+                   'menulis product.supplierinfo dan menutupnya saat ditarik/digantikan; analisis biaya mendarat (kurs tabel atau manual, '
                    'freight, bea, PPN impor, PPh 22 bertahap) yang menjadi dasar biaya versi penawaran; Discovery Request dari Inquiry; '
                    'perbandingan kandidat; kinerja pemasok dihitung dari penerimaan.',
     'version': '20.0.0.1.0',

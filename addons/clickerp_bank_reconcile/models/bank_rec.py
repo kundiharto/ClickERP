@@ -8,6 +8,7 @@ import re
 from odoo import Command, api, fields, models
 from odoo.exceptions import UserError
 from odoo.fields import Domain
+from odoo.tools.misc import formatLang
 
 EPS = 0.005
 RECV_PAY = ('asset_receivable', 'liability_payable')
@@ -382,5 +383,5 @@ class AccountMoveLine(models.Model):
             raise UserError('Semua item harus berakun sama.')
         total = sum(lines.mapped('balance'))
         lines.reconcile()
-        msg = 'Item direkonsiliasi penuh.' if abs(total) < EPS else f'Rekonsiliasi sebagian: selisih {total:,.2f} tersisa terbuka.'
+        msg = 'Item direkonsiliasi penuh.' if abs(total) < EPS else f'Rekonsiliasi sebagian: selisih {formatLang(self.env, total, currency_obj=lines.company_id[:1].currency_id)} tersisa terbuka.'
         return {'type': 'ir.actions.client', 'tag': 'display_notification', 'params': {'title': 'Rekonsiliasi', 'message': msg, 'type': 'success'}}

@@ -11,6 +11,6 @@
         <field name="title">Alamat perlu ditinjau</field>
         <field name="body">Alamat diisi manual atau tidak cocok dengan master wilayah — bisa mengganggu pengiriman dan faktur pajak.</field>
         <field name="steps">Pilih provinsi, kota, dan kecamatan dari daftar.
-Cocok? Klik “Tandai Terverifikasi”.</field>
+Lengkap dan cocok? Simpan; statusnya berubah menjadi Terverifikasi dengan sendirinya.</field>
     </record>
 </odoo>

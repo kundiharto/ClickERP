@@ -100,5 +100,5 @@ class AiWizard(models.TransientModel):
             self.result = '%s\n\n%s' % (res['formula'], res['explanation'])
         else:
             self.result = doc.sheet_ai_explain(self.prompt)
-        return {'type': 'ir.actions.act_window', 'res_model': self._name, 'res_id': self.id,
+        return {'type': 'ir.actions.act_window', 'name': self.env._('Bantuan AI Spreadsheet'), 'res_model': self._name, 'res_id': self.id,
                 'view_mode': 'form', 'target': 'new'}

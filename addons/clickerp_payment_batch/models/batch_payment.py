@@ -5,6 +5,7 @@ from xml.sax.saxutils import escape
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 from odoo.tools import BinaryBytes
+from odoo.tools.misc import formatLang
 
 from odoo.addons.clickerp_smartfill.lib.identifiers import compact
 
@@ -103,7 +104,7 @@ class AccountBatchPayment(models.Model):
             if b.batch_type == 'outbound' and b.export_format:
                 b.action_generate_file()
             b.state = 'sent'
-            b.message_post(body=f'Batch divalidasi: {b.payment_count} pembayaran, total {b.amount:,.2f}.')
+            b.message_post(body=f'Batch divalidasi: {b.payment_count} pembayaran, total {formatLang(self.env, b.amount, currency_obj=b.currency_id)}.')
         return True
 
     def write(self, vals):

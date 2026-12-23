@@ -399,6 +399,24 @@ class AddressService(models.AbstractModel):
         return self._resolve_parsed(raw, parse_indonesian_address(raw), country_id)
 
     @api.model
+    def _split_city_state(self, text, country):
+        """"Bandung Jawa Barat" → ("Bandung", "Jawa Barat"). Hanya bila keduanya dikenal di data wilayah;
+        nama kota yang utuh ("Tangerang Selatan", "Bengkulu") tidak pernah dipecah."""
+        words = (text or '').split()
+
+        def exact(level, name, **parents):
+            return next((h for h in self.lookup(level, name, country_id=country.id or None, limit=3, **parents) if h['rank'] <= 2), None)
+
+        if len(words) < 2 or exact('city', text):
+            return None
+        for cut in range(1, len(words)):        # nama provinsi terpanjang lebih dulu
+            city, state = ' '.join(words[:cut]), ' '.join(words[cut:])
+            state_hit = exact('state', state)
+            if state_hit and exact('city', city, state_id=state_hit['id']):
+                return city, state
+        return None
+
+    @api.model
     def _resolve_parsed(self, raw, parsed, country_id=None):
         """Hasil urai (aturan atau AI) → nilai siap pakai yang dicocokkan ke data wilayah."""
         f = parsed['fields']
@@ -426,6 +444,12 @@ class AddressService(models.AbstractModel):
             unmatched.append(level)
             return None
 
+        if not f.get('state') and f.get('city'):
+            split = self._split_city_state(f['city'], country)
+            if split:
+                f['city'], f['state'] = split
+                values['city'], values['state_text'] = split
+                warnings.append(E._('Provinsi "%s" dipisahkan dari nama kota karena tidak ada koma.', split[1]))
         st = resolve('state', f.get('state'))
         if st:
             values['state_id'] = st['id']

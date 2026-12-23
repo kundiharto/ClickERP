@@ -5,6 +5,7 @@ from dateutil.relativedelta import relativedelta
 
 from odoo import api, fields, models
 from odoo.exceptions import UserError
+from odoo.tools.misc import format_date
 
 PERIODS = {'day': 'Hari', 'week': 'Minggu', 'month': 'Bulan'}
 OPEN_MOVE_STATES = ('waiting', 'confirmed', 'partially_available', 'assigned')
@@ -187,7 +188,7 @@ class MpsLine(models.Model):
     @api.model
     def _period_label(self, d, period):
         if period == 'month':
-            return d.strftime('%b %Y')
+            return format_date(self.env, d, date_format='MMM yyyy')
         if period == 'week':
             return 'M' + d.strftime('%V') + ' · ' + d.strftime('%d/%m')
         return d.strftime('%d/%m')

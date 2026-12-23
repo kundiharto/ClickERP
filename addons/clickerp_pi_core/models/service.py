@@ -4,6 +4,7 @@ from datetime import timedelta
 
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
+from odoo.tools.misc import format_date
 
 from .events import on_event
 from .policy import REQUIREMENT_MAP, REQUIREMENTS
@@ -194,7 +195,7 @@ class CommercialService(models.AbstractModel):
             state = v._status_at(now)
             tz = pi_timezone(self.env, company)
             last = utc_to_local(v.valid_until, tz)
-            return {'expired': f'{label} berakhir {last.strftime("%d %b %Y %H:%M")} {last.tzname()}.',
+            return {'expired': f'{label} berakhir {format_date(self.env, last.date(), date_format="d MMM yyyy")} {last.strftime("%H:%M")} {last.tzname()}.',
                     'revoked': f'{label} dicabut.', 'scheduled': f'{label} belum mulai berlaku.'}.get(state, f'{label} tidak berlaku.')
 
         if not self.env['pi.verification'].sudo().search([

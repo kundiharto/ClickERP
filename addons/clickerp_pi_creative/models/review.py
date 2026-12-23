@@ -120,4 +120,4 @@ class AssetReview(models.TransientModel):
         self.env['pi.asset.comment'].create({'document_id': self.document_id.id, 'version_id': version.id, 'body': self.body,
                                              'pos_x': self.pos_x, 'pos_y': self.pos_y})
         self.write({'body': False, 'pos_x': 0.0, 'pos_y': 0.0})
-        return {'type': 'ir.actions.act_window', 'res_model': self._name, 'res_id': self.id, 'view_mode': 'form', 'target': 'new'}
+        return {'type': 'ir.actions.act_window', 'name': self.env._('Bandingkan & Komentari'), 'res_model': self._name, 'res_id': self.id, 'view_mode': 'form', 'target': 'new'}

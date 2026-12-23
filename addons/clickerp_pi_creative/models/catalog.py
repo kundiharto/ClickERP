@@ -4,6 +4,7 @@ from datetime import timedelta
 
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
+from odoo.tools.misc import format_date
 
 from odoo.addons.clickerp_pi_core.models.util import internal, is_internal, pi_timezone, utc_to_local
 
@@ -57,7 +58,7 @@ class Catalog(models.Model):
         for rec in self:
             if rec.valid_until:
                 local = utc_to_local(rec.valid_until - timedelta(seconds=1), pi_timezone(self.env, rec.company_id))
-                rec.valid_until_label = local.strftime('%d %b %Y') + ' 23:59 ' + local.tzname()
+                rec.valid_until_label = format_date(self.env, local.date(), date_format='d MMM yyyy') + ' 23:59 ' + local.tzname()
             else:
                 rec.valid_until_label = False
 

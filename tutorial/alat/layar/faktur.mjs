@@ -43,7 +43,7 @@ await alur(async (hal) => {
   await pastikan(hal, '.o_form_view', ['INV/2026/00001', '45.232.500,00']);
   await potret(hal, 'faktur/03-terekam', { tanda: [[tombol(hal, 'Kirim'), 'bawah'], [tombol(hal, 'Bayar'), 'bawah'], ['.o_statusbar_status']] });
   await tombol(hal, 'Bayar').click();
-  const bayar = hal.locator('.modal').getByRole('button', { name: 'Create Payment' });
+  const bayar = hal.locator('.modal').getByRole('button', { name: 'Buat Pembayaran' });
   await bayar.waitFor();
   await tenang(hal);
   await potret(hal, 'faktur/04-bayar', { tanda: [[hal.locator('.modal [name=journal_id]').first(), 'atas'], [bayar, 'bawah']] });

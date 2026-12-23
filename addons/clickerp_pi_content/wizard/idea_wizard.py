@@ -43,7 +43,7 @@ class IdeaWizard(models.TransientModel):
                 if title.strip().lower() not in existing:
                     lines.append((0, 0, {'title': title, 'type': kind, 'source': source, 'product_id': product.id, 'article_id': article}))
         self.write({'loaded': True, 'line_ids': [(5, 0, 0)] + lines})
-        return {'type': 'ir.actions.act_window', 'res_model': self._name, 'res_id': self.id, 'view_mode': 'form', 'target': 'new'}
+        return {'type': 'ir.actions.act_window', 'name': self.env._('Usulkan Ide Konten'), 'res_model': self._name, 'res_id': self.id, 'view_mode': 'form', 'target': 'new'}
 
     def action_create(self):
         self.ensure_one()

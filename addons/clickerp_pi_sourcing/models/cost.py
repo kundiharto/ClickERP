@@ -47,8 +47,8 @@ class CostAnalysis(models.Model):
                        help='Biaya per unit = total ÷ jumlah ini. Komponen "nominal per pengiriman" dibagi jumlah ini.')
     state = fields.Selection(STATES, 'Status', default='draft', required=True, readonly=True, copy=False, tracking=True, index=True)
     # --- kurs (DK-12)
-    fx_mode = fields.Selection([('odoo', 'Tabel kurs Odoo'), ('manual', 'Manual (Finance)')], 'Sumber Kurs', default='odoo', required=True,
-                               help='Tabel kurs Odoo diisi manual oleh Finance (tanpa tarik otomatis). Pilih Manual untuk kurs khusus dan tulis alasannya.')
+    fx_mode = fields.Selection([('odoo', 'Tabel kurs ClickERP'), ('manual', 'Manual (Finance)')], 'Sumber Kurs', default='odoo', required=True,
+                               help='Tabel kurs ClickERP diisi manual oleh Finance (tanpa tarik otomatis). Pilih Manual untuk kurs khusus dan tulis alasannya.')
     fx_date = fields.Date('Tanggal Kurs', default=fields.Date.context_today, required=True)
     fx_rate = fields.Float('Kurs ke Mata Uang Perusahaan', compute='_compute_fx_rate', store=True, readonly=False, digits=(16, 6),
                            help='1 unit mata uang kutipan = sekian unit mata uang perusahaan.')
@@ -56,7 +56,7 @@ class CostAnalysis(models.Model):
     fx_source = fields.Char('Sumber Kurs (keterangan)', compute='_compute_fx_source')
     fx_warning = fields.Char('Peringatan Kurs', compute='_compute_fx_warning')
     fx_drift_pct = fields.Float('Selisih Kurs Hari Ini %', compute='_compute_fx_drift', digits=(16, 2),
-                                help='Kurs tabel Odoo hari ini dibanding kurs yang dipakai analisis ini.')
+                                help='Kurs di tabel ClickERP hari ini dibanding kurs yang dipakai analisis ini.')
     fx_drift_flagged = fields.Boolean('Selisih Kurs Sudah Ditandai', readonly=True, copy=False)
     # --- komponen & hasil
     component_ids = fields.One2many('pi.cost.component', 'analysis_id', 'Komponen Biaya', copy=True)
@@ -107,7 +107,7 @@ class CostAnalysis(models.Model):
             if rec.quote_currency_id == rec.currency_id:
                 rec.fx_source = self.env._('Satu mata uang; tanpa kurs.')
             elif rec.fx_mode == 'odoo':
-                rec.fx_source = self.env._('Tabel kurs Odoo per %s', rec.fx_date)
+                rec.fx_source = self.env._('Tabel kurs ClickERP per %s', rec.fx_date)
             else:
                 rec.fx_source = self.env._('Manual: %s', rec.fx_manual_reason or '(alasan belum diisi)')
 
@@ -116,7 +116,7 @@ class CostAnalysis(models.Model):
         for rec in self:
             warning = False
             if rec.quotation_line_id and rec.fx_mode == 'odoo' and not rec._has_rate(rec.fx_date):
-                warning = self.env._('Tabel kurs Odoo belum punya kurs %s sampai %s. Isi kurs di Akuntansi atau pilih kurs Manual.',
+                warning = self.env._('Tabel kurs ClickERP belum punya kurs %s sampai %s. Isi kurs di Akuntansi atau pilih kurs Manual.',
                                      rec.quote_currency_id.name, rec.fx_date)
             rec.fx_warning = warning
 

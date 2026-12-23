@@ -69,9 +69,9 @@ await alur(async (hal) => {
   await hal.locator('.o_data_row', { hasText: 'WH/MO/00001' }).locator('td.o_data_cell').nth(1).click();
   await hal.waitForSelector('.o_form_view .o_data_row');
   await tenang(hal);
-  await potret(hal, 'produksi/07-dalam-proses', { tanda: [[tombol(hal, 'Produce'), 'bawah']] });
-  await tombol(hal, 'Produce').click();
-  await tombol(hal, 'Produce').waitFor({ state: 'detached', timeout: 20000 });
+  await potret(hal, 'produksi/07-dalam-proses', { tanda: [[tombol(hal, 'Selesaikan Produksi'), 'bawah']] });
+  await tombol(hal, 'Selesaikan Produksi').click();
+  await tombol(hal, 'Selesaikan Produksi').waitFor({ state: 'detached', timeout: 20000 });
   await muatUlang(hal);
   await pastikan(hal, '.o_statusbar_status [aria-checked=true]', 'Selesai');
   await potret(hal, 'produksi/08-selesai', { tanda: [['.o_statusbar_status']] });
