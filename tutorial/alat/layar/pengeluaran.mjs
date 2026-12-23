@@ -15,7 +15,7 @@ await alur(async (hal) => {
   await tekan(hal, 'Ajukan');
   await pastikan(hal, '.o_statusbar_status [aria-checked=true]', 'Disetujui');
 
-  // Maya (akuntan) belum bisa membuka daftarnya (cacat next_appraisal_date), jadi administrator yang memproses.
+  // Langkah berikut juga bisa dikerjakan Maya (akuntan).
   await menuLagi(hal, 'Pengeluaran Saya', 'Pengeluaran untuk Diproses');
   await status(hal, 'Diajukan').click();
   await tenang(hal);

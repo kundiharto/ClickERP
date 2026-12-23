@@ -9,7 +9,7 @@ import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
 
 <InfoBab
   tujuan="Setelah bab ini Anda bisa mencatat biaya yang ditalangi seseorang sampai uangnya diganti."
-  peran="Administrator"
+  peran="Semua karyawan untuk mengajukan. Atasan untuk menyetujui. Akuntan untuk membukukan"
   letak="Pengeluaran ▸ Pengeluaran Saya"
   waktu="8 menit"
 >
@@ -19,9 +19,7 @@ import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
 
 Ratna mengantar barang ke Cimahi dan membayar bensin Rp 185.000 dengan uangnya sendiri. Ia mencatat biaya itu supaya diganti dari rekening perusahaan.
 
-<Aside type="caution" title="Saat ini hanya untuk administrator">
-Karyawan biasa, akuntan, dan manajer SDM masih mendapat pesan **Akses Eror** di aplikasi ini. Sampai hal itu diperbaiki, administrator yang mencatat dan memprosesnya.
-</Aside>
+Setiap karyawan bisa mencatat biayanya sendiri dengan cara yang sama.
 
 ## Mencatat biaya
 
@@ -38,12 +36,25 @@ Karyawan biasa, akuntan, dan manajer SDM masih mendapat pesan **Akses Eror** di 
 </Steps>
 
 <Hasil>
-Statusnya langsung **Disetujui**, karena Ratna administrator.
+Statusnya langsung **Disetujui**, karena Ratna tidak punya atasan. Pengeluaran karyawan lain berstatus **Diajukan** sampai disetujui.
 </Hasil>
 
 Bila dibayar dengan uang perusahaan, pilih **Company Card** di **Paid by**. Tidak ada yang perlu diganti.
 
+## Menyetujui pengeluaran karyawan
+
+Pengeluaran Fajar dan rekan-rekannya menunggu Ratna. Sebelum itu, administrator memberi Ratna hak menyetujui. Cukup sekali.
+
+<Steps>
+1. Administrator membuka **Pengaturan ▸ User & Perusahaan ▸ User**, lalu memilih Ratna.
+2. Di bagian **Sumber Daya Manusia**, isi **Pengeluaran** dengan **Approver TIm**, lalu simpan.
+3. Ratna membuka **Pengeluaran Saya ▸ Pengeluaran untuk Diproses** dan mengeklik pengeluarannya.
+4. Periksa jumlah dan bukti bayarnya, lalu klik **Setujui**.
+</Steps>
+
 ## Membukukan dan mengganti uangnya
+
+Bagian ini bisa dikerjakan Maya sebagai akuntan.
 
 <Steps>
 1. Buka **Pengeluaran Saya ▸ Pengeluaran untuk Diproses**.
@@ -72,7 +83,7 @@ Di perusahaan contoh, jenis biaya ini masuk ke **Harga Pokok Penjualan**. Supaya
 
 | Yang terjadi | Penyebab | Cara mengatasi |
 |---|---|---|
-| **Akses Eror** saat membuka Pengeluaran | Batasan yang disebutkan di awal bab | Minta administrator mencatatnya |
+| Muncul **Anda tidak dapat menyetujui** | Penyetujunya belum punya hak | Minta administrator mengisi **Pengeluaran** dengan **Approver TIm** |
 | Pengeluaran tidak ada di daftar proses | Saringan status di kiri tidak cocok | Centang **Disetujui** |
 | Tombol **Bayar** tidak ada | Entri jurnalnya masih draf | Klik **Konfirmasi** lebih dulu |
 
