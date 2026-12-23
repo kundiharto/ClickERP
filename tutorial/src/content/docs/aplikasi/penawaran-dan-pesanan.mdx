@@ -12,7 +12,7 @@ import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
   tujuan="Setelah bab ini Anda bisa membuat penawaran, mengirimnya ke pelanggan, dan mengubahnya menjadi pesanan yang siap dikerjakan gudang."
   peran="Staf Penjualan & Pemasaran"
   letak="Penjualan ▸ Order ▸ Penawaran"
-  waktu="15 menit"
+  waktu="20 menit"
 >
 - Pelanggan dan produknya sudah ada. Di latihan ini keduanya berasal dari [perusahaan contoh](../../mulai/perusahaan-contoh/).
 - Anda masuk sebagai Dimas, staf penjualan.
@@ -90,7 +90,7 @@ Brosur produk yang sudah disetujui otomatis menjadi lampiran. Produk yang belum 
 
 ## Menjadikan pesanan
 
-Laras membalas dan setuju. Buka lagi penawaran S00002, lalu klik **Konfirmasi**.
+Laras dari klinik membalas dan setuju. Buka lagi penawaran S00002, lalu klik **Konfirmasi**.
 
 <Layar nama="penjualan/06-pesanan" alt="Pesanan S00002 berstatus Order Penjualan dengan tombol Pengiriman 1 di bagian atas" ket="1: tugas pengiriman yang baru dibuat untuk gudang. 2: status sekarang." />
 
@@ -99,6 +99,49 @@ Laras membalas dan setuju. Buka lagi penawaran S00002, lalu klik **Konfirmasi**.
 - Tombol **Pengiriman** muncul di atas dengan angka 1. Gudang sudah menerima tugasnya.
 - Kolom **Dikirim** dan **Telah Difakturkan** muncul, keduanya masih 0,00.
 </Hasil>
+
+## Bila pelanggan menawar
+
+CV Kopi Sudut Kota sudah menerima penawaran 2 AC, lalu meminta potongan 5%. Dimas tidak perlu menebak apakah harganya masih boleh. ClickERP yang memeriksanya.
+
+<Steps>
+1. Buka penawarannya, lalu klik **Ajukan Diskon**.
+2. Isi **Disc.%** (1) atau **Harga Baru**. Yang satu mengisi yang lain.
+3. Lihat **Status** di baris itu (2). **Langsung berlaku** berarti Anda cukup mengklik **Terapkan Diskon**. Selesai.
+4. Bila tertulis **Perlu persetujuan**, pilih **Alasan** (3), lalu klik **Ajukan** (4).
+
+   <Layar nama="ajukan-diskon/01-ajukan" alt="Jendela Ajukan Diskon dengan diskon 5 persen, status perlu persetujuan tingkat 1, alasan, dan tombol Ajukan" />
+</Steps>
+
+Selama menunggu, penawarannya menampilkan pemberitahuan dan harganya belum berubah. Mengubah isinya membatalkan pengajuan itu.
+
+<Layar nama="ajukan-diskon/02-menunggu" alt="Penawaran dengan pemberitahuan bahwa diskon sedang menunggu keputusan" />
+
+Ratna memutuskannya:
+
+<Steps>
+1. Masuk sebagai Ratna. Buka **Penjualan ▸ Order ▸ Pengajuan Diskon**, lalu pilih pengajuannya.
+2. Lihat **Nilai Setelah Diskon** dan **Proyeksi Laba Bersih** (3). Tabel di bawahnya membandingkan harga baru dengan batas bawah.
+3. Klik **Setujui** (1). Untuk **Tolak** (2), alasannya wajib diisi.
+
+   <Layar nama="ajukan-diskon/03-putuskan" alt="Pengajuan diskon dengan tombol Setujui dan Tolak serta nilai setelah diskon dan proyeksi laba" />
+</Steps>
+
+<Hasil>
+Harga baru masuk ke penawaran. Karena sudah pernah dikirim, penawarannya menjadi **Revisi** 1 dengan nomor yang sama. Dimas tinggal mengirimnya lagi.
+
+<Layar nama="ajukan-diskon/04-revisi" alt="Penawaran yang sudah menjadi revisi 1 dengan harga baru dan tombol Kirim" />
+</Hasil>
+
+| Selisih dari batas bawah | Yang memutuskan |
+|---|---|
+| Tidak melewati batas | Tidak perlu persetujuan |
+| Sampai 5% di bawah batas | Penyetuju tingkat 1 |
+| Lebih dari 5%, rugi, atau biaya produknya belum diketahui | Penyetuju tingkat 2 |
+
+<Aside type="caution" title="Harga rendah yang diketik langsung juga ditahan">
+Bila harga di bawah batas diketik sendiri di penawaran, **Kirim**, **Kirim WA**, dan **Konfirmasi** ditolak sampai harganya disetujui.
+</Aside>
 
 ## Mengatur surat penawaran
 
@@ -149,6 +192,8 @@ Dua kolom di surat berasal dari baris produk. **Stock Status** berisi `Ready` bi
 | Kotak **Langkah Anda** masih menyebut langkah lama | Kotaknya belum diperbarui setelah tombol diklik | Muat ulang halaman |
 | Pesanan terlanjur dikonfirmasi | – | Klik **Batal**, pilih **Ya, batalkan pesanan**, lalu **Tetapkan jadi Penawaran** |
 | **Salesperson** tidak bisa diganti | Sales biasa selalu tercatat atas namanya sendiri | Minta administrator memberi hak **Pilih Salesperson** |
+| **Kirim** atau **Konfirmasi** ditolak karena harga | Harganya di bawah batas dan belum disetujui | Klik **Ajukan Diskon**, atau naikkan harganya |
+| Diskon tidak bisa diajukan karena tidak ada penyetuju | Belum ada orang lain yang berhak memutuskan | Minta administrator memberi hak **PI — Override Harga Tingkat 1** atau **Tingkat 2** kepada seseorang selain pemohon |
 | Pelanggan tidak menerima email | Alamat email kosong atau salah, atau server email belum disiapkan | Periksa email di kontak pelanggan, lalu tanyakan ke administrator |
 
 ## Latihan

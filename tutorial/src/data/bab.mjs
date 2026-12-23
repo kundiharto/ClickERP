@@ -39,7 +39,7 @@ export const BAGIAN = [
   ] },
   { judul: 'Pemasaran dan WhatsApp', isi: 'Menjangkau pelanggan dengan izin mereka.', bab: [
     { id: 'aplikasi/email-dan-sms', judul: 'Email dan SMS marketing', siap: true },
-    { id: 'aplikasi/otomasi-pemasaran', judul: 'Otomasi pemasaran' },
+    { id: 'aplikasi/otomasi-pemasaran', judul: 'Otomasi pemasaran', siap: true },
     { id: 'aplikasi/whatsapp', judul: 'WhatsApp', siap: true },
     { id: 'aplikasi/survei', judul: 'Survei', siap: true },
     { id: 'aplikasi/website', judul: 'Website dan pelacak tautan' },
@@ -87,7 +87,7 @@ export const BAGIAN = [
     { id: 'aplikasi/dokumen', judul: 'Dokumen' },
     { id: 'aplikasi/spreadsheet', judul: 'Spreadsheet dan dashboard analitik' },
     { id: 'aplikasi/tanda-tangan', judul: 'Tanda tangan elektronik' },
-    { id: 'aplikasi/persetujuan', judul: 'Persetujuan' },
+    { id: 'aplikasi/persetujuan', judul: 'Persetujuan', siap: true },
     { id: 'aplikasi/knowledge', judul: 'Knowledge', siap: true },
   ] },
   { judul: 'AI dan administrasi', isi: 'Bantuan AI dan perawatan sistem.', bab: [
