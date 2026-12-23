@@ -30,7 +30,7 @@ export const BAGIAN = [
   ] },
   { judul: 'Produk Intelijen', isi: 'Permintaan khusus, pemasok, harga, dan materi produk.', bab: [
     { id: 'aplikasi/inquiry', judul: 'Inquiry dan kelayakan produk', siap: true },
-    { id: 'aplikasi/sourcing', judul: 'Sourcing dan biaya' },
+    { id: 'aplikasi/sourcing', judul: 'Sourcing dan biaya', siap: true },
     { id: 'aplikasi/mesin-harga', judul: 'Mesin harga', siap: true },
     { id: 'aplikasi/dossier', judul: 'Dossier dan Product 360°', siap: true },
     { id: 'aplikasi/studio-kreatif', judul: 'Studio komunikasi pemasaran', siap: true },
@@ -61,7 +61,7 @@ export const BAGIAN = [
     { id: 'aplikasi/faktur-dan-pembayaran', judul: 'Faktur dan pembayaran', siap: true },
     { id: 'aplikasi/tagihan-vendor', judul: 'Tagihan vendor dan pembayaran batch', siap: true },
     { id: 'aplikasi/bank', judul: 'Mutasi dan rekonsiliasi bank', siap: true },
-    { id: 'aplikasi/tindak-lanjut-piutang', judul: 'Tindak lanjut piutang' },
+    { id: 'aplikasi/tindak-lanjut-piutang', judul: 'Tindak lanjut piutang', siap: true },
     { id: 'aplikasi/pajak', judul: 'Pajak Indonesia', siap: true },
     { id: 'aplikasi/pengeluaran', judul: 'Pengeluaran karyawan', siap: true },
     { id: 'aplikasi/aset-dan-penangguhan', judul: 'Aset, penyusutan, dan penangguhan', siap: true },

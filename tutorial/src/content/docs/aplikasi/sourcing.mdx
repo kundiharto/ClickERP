@@ -1,0 +1,123 @@
+---
+title: Sourcing dan biaya
+description: Memeriksa pemasok, menghitung biaya sampai di gudang, dan membandingkan beberapa kandidat sebelum memilih.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa memeriksa pemasok baru, menghitung biaya barang sampai di gudang, dan memilih kandidat dengan alasan yang jelas."
+  peran="Staf Pembelian, Manajer Pembelian, dan teknisi"
+  letak="Produk Intelijen ▸ Sourcing"
+  waktu="25 menit"
+>
+- Dua produk pengering udara dan harga dari dua pemasoknya sudah ada di data contoh.
+- Fajar mempunyai hak **PI — Verifikator Teknis** untuk menilai kecocokan barang.
+</InfoBab>
+
+Beberapa pelanggan menanyakan pengering udara, tetapi PT Sejuk Karya Nusantara belum menjualnya. Bayu menemukan dua pilihan. Yang satu lebih murah, tetapi ongkos kirimnya besar.
+
+| Produk | Pemasok | Harga per unit | Pengiriman | Garansi |
+|---|---|--:|--:|--:|
+| DH-20 | CV Komponen Udara Prima | Rp 2.600.000 | 21 hari | 6 bulan |
+| KR-20 | PT Udara Kering Sentosa | Rp 2.900.000 | 5 hari | 12 bulan |
+
+Mencatat harga dari pemasok sudah dibahas di [studi kasus bab 2](../../kasus/2-sourcing-harga/).
+
+## Memeriksa pemasok
+
+<Steps>
+1. Masuk sebagai Bayu. Buka **Produk Intelijen ▸ Sourcing ▸ Profil Pemasok**, lalu klik **Baru**.
+2. Pilih pemasok **PT Udara Kering Sentosa** dan **Peran** `Distributor`. Simpan.
+3. Klik **Mulai Tinjauan**, lalu **Buka Verifikasi**. Lima hal yang harus diperiksa sudah tertulis.
+4. Isi **Hasil** untuk setiap baris (1). Tulis buktinya di sebelahnya bila ada. Klik **Nyatakan Lulus** (2).
+
+   <Layar nama="sourcing/01-periksa" alt="Daftar periksa PT Udara Kering Sentosa dengan lima butir berstatus Sesuai dan tombol Nyatakan Lulus" />
+
+5. Kembali ke profil pemasok, lalu klik **Ajukan Persetujuan**.
+6. Masuk sebagai Ratna. Buka **Persetujuan ▸ Manajer ▸ Persetujuan untuk Ditinjau**, buka pengajuannya, lalu klik **Setujui**.
+</Steps>
+
+Bila ada yang kurang tetapi masih bisa diterima, pakai **Lulus Bersyarat** dan tulis syaratnya.
+
+## Menghitung biaya sampai di gudang
+
+Pabrik DH-20 meminta ongkos kirim Rp 4.000.000 untuk 10 unit.
+
+<Steps>
+1. Masuk sebagai Bayu. Buka **Sourcing ▸ Kutipan Pemasok**, lalu buka kutipan CV Komponen Udara Prima.
+2. Di baris harganya, klik **Analisis Biaya**.
+3. Isi **Jumlah Dasar Perhitungan** `10`. Jumlah ini dipakai untuk membagi ongkos kirim.
+4. Di tab **Komponen Biaya**, klik **Tambahkan baris**. Isi keterangannya dan **Nominal** `4000000`. Biarkan jenisnya **Freight / Angkut**, artinya ongkos kirim.
+5. Simpan, lalu buka tab **Hasil**.
+
+   <Layar nama="sourcing/02-biaya" alt="Hasil analisis biaya DH-20: nilai barang 26.000.000, biaya mendarat total 30.000.000, dan 3.000.000 per unit" />
+</Steps>
+
+**Biaya Mendarat** adalah biaya barang sampai di tempat Anda. Harga DH-20 naik dari Rp 2.600.000 menjadi Rp 3.000.000 per unit (1).
+
+Ulangi untuk kutipan PT Udara Kering Sentosa. Barangnya diantar tanpa ongkos, jadi cukup isi jumlahnya lalu simpan. Biaya KR-20 tetap Rp 2.900.000 per unit.
+
+## Membandingkan kandidat
+
+<Steps>
+1. Buka **Sourcing ▸ Permintaan Discovery**. Discovery berarti pencarian barang yang belum dijual. Klik **Baru**.
+2. Tulis barang yang dicari di **Yang Dicari**, simpan, lalu klik **Mulai Cari**.
+3. Di tab **Kandidat & Perbandingan**, klik **Tambahkan baris**. Pilih DH-20, kutipannya, dan analisis biayanya.
+4. Tambahkan satu baris lagi untuk KR-20 dengan cara yang sama. Simpan.
+
+   <Layar nama="sourcing/03-banding" alt="Dua kandidat pengering udara dengan biaya mendarat, lead time, dan garansi masing-masing" ket="Nilai terbaik di setiap kolom berwarna hijau." />
+
+5. Klik **Kandidat Ditemukan**, lalu **Mulai Verifikasi Teknis**.
+</Steps>
+
+KR-20 lebih murah setelah ongkos kirim dihitung (1). Barangnya juga datang lebih cepat (2) dan garansinya lebih panjang (3).
+
+<Aside title="Permintaan dari bagian penjualan">
+Saat Dimas mengklik **Minta Discovery** di Inquiry, permintaannya masuk ke daftar ini dalam beberapa menit. Bayu tidak perlu membuatnya lagi.
+</Aside>
+
+## Memilih dan menutup pencarian
+
+<Steps>
+1. Masuk sebagai Fajar. Buka **Produk Intelijen ▸ Produk ▸ Verifikasi Teknis**. Klik kelompok **Teknis (produk)**, lalu buka baris KR-20. Tulis catatannya, lalu klik **Nyatakan Lulus**.
+2. Masuk sebagai Bayu dan buka lagi pencariannya. Di baris KR-20, klik **Pilih**.
+3. Isi **Hasil** dengan **Alternatif ditemukan** (1), lalu simpan.
+
+   <Layar nama="sourcing/04-pilih" alt="Pencarian DSC-0001 dengan hasil Alternatif ditemukan dan tombol Selesaikan" />
+
+4. Klik **Selesaikan** (2), lalu **Ok**.
+</Steps>
+
+<Hasil>
+- PT Udara Kering Sentosa berstatus **Disetujui**.
+- Pencarian DSC-0001 berstatus **Selesai** dengan **Produk Terpilih** KR-20.
+- Alasan memilih KR-20 bisa dilihat kapan saja dari tabel perbandingannya.
+</Hasil>
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| **Ajukan Persetujuan** ditolak: "Verifikasi pemasok belum lulus" | Daftar periksanya belum diputuskan | Klik **Buka Verifikasi**, isi hasilnya, lalu klik **Nyatakan Lulus** |
+| **Selesaikan** ditolak karena belum lulus verifikasi teknis | Barang yang dipilih belum dinilai teknisi | Klik **Minta Verifikasi Teknis** di barisnya, lalu tunggu keputusan |
+| **Tidak Bisa Dipenuhi** atau **Batalkan** ditolak | Alasannya belum ditulis | Isi **Catatan Hasil** di tab **Hasil** |
+| Kandidat tidak bisa diubah lagi | Pencariannya sudah ditutup | Buat permintaan baru |
+
+## Latihan
+
+Pabrik DH-20 menawarkan ongkos kirim yang sama, Rp 4.000.000, untuk 40 unit. Berapa biaya mendaratnya per unit? Apakah KR-20 masih lebih murah?
+
+<details>
+<summary>Cocokkan jawabannya</summary>
+
+4.000.000 ÷ 40 = 100.000 per unit. Biaya mendaratnya 2.600.000 + 100.000 = **Rp 2.700.000**. Untuk 40 unit, DH-20 lebih murah Rp 200.000 per unit daripada KR-20. Waktu kirim dan garansinya tetap perlu dipertimbangkan.
+
+</details>
+
+## Bab terkait
+
+<LinkCard title="Mesin harga" description="Bagaimana biaya ini menjadi harga jual." href="../mesin-harga/" />
+<LinkCard title="Inquiry dan kelayakan produk" description="Dari mana permintaan barang berasal." href="../inquiry/" />

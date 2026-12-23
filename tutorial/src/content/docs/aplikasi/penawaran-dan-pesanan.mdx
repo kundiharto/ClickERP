@@ -5,13 +5,14 @@ description: Membuat penawaran, memberi diskon, mengirimkannya, lalu mengubahnya
 import Hasil from '../../../components/Hasil.astro';
 import InfoBab from '../../../components/InfoBab.astro';
 import Layar from '../../../components/Layar.astro';
+import TautanBab from '../../../components/TautanBab.astro';
 import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
 
 <InfoBab
   tujuan="Setelah bab ini Anda bisa membuat penawaran, mengirimnya ke pelanggan, dan mengubahnya menjadi pesanan yang siap dikerjakan gudang."
   peran="Staf Penjualan & Pemasaran"
   letak="Penjualan ▸ Order ▸ Penawaran"
-  waktu="10 menit"
+  waktu="15 menit"
 >
 - Pelanggan dan produknya sudah ada. Di latihan ini keduanya berasal dari [perusahaan contoh](../../mulai/perusahaan-contoh/).
 - Anda masuk sebagai Dimas, staf penjualan.
@@ -81,7 +82,11 @@ Kotak **Langkah Anda** di atas formulir selalu menyebutkan apa yang perlu dilaku
 Status di kanan atas berubah menjadi **Penawaran Terkirim**. Email yang dikirim juga tercatat di riwayat, di bagian bawah penawaran.
 </Hasil>
 
-Tombol **Kirim WA** mengirim penawaran yang sama lewat WhatsApp. Administrator perlu menyiapkannya lebih dulu.
+Tombol **Kirim WA** mengirim penawaran yang sama lewat <TautanBab id="aplikasi/whatsapp" />.
+
+<Aside title="Brosur ikut terkirim">
+Brosur produk yang sudah disetujui otomatis menjadi lampiran. Produk yang belum punya brosur disebutkan di jendela kirim, dan penawarannya tetap bisa dikirim. Cara membuat brosur ada di <TautanBab id="aplikasi/studio-kreatif" />.
+</Aside>
 
 ## Menjadikan pesanan
 
@@ -95,6 +100,46 @@ Laras membalas dan setuju. Buka lagi penawaran S00002, lalu klik **Konfirmasi**.
 - Kolom **Dikirim** dan **Telah Difakturkan** muncul, keduanya masih 0,00.
 </Hasil>
 
+## Mengatur surat penawaran
+
+Bagian ini cukup dikerjakan sekali. Isi suratnya sama untuk semua orang, sedangkan nama dan nomor teleponnya mengikuti salesperson masing-masing.
+
+### Isi surat untuk semua orang
+
+<Steps>
+1. Masuk sebagai Ratna. Buka **Penjualan ▸ Konfigurasi ▸ Format Penawaran**.
+2. Unggah logo, lalu isi **Slogan** (1).
+3. Di **Remarks**, klik **Tambahkan baris** untuk menulis keterangan tetap (2), misalnya lama pengiriman.
+4. Isi **Nomor Rekening** dan **General Conditions**, satu hal per baris. Simpan.
+5. Klik **Lihat Contoh PDF** (3) untuk memeriksa hasilnya.
+
+   <Layar nama="format-penawaran/01-format" alt="Format Penawaran dengan slogan, satu baris Remarks, dan tombol Lihat Contoh PDF yang ditandai" />
+</Steps>
+
+**Format Nomor** boleh dikosongkan. Bila diisi, misalnya `Q.{nomor}/QUO/{bulan}/{tahun}`, hanya penawaran baru yang memakainya.
+
+### Data diri dan pesan tiap sales
+
+<Steps>
+1. Masuk sebagai Dimas. Buka **Penjualan ▸ Order ▸ Profil Sales Saya**.
+2. Isi nomor telepon yang boleh dihubungi pelanggan (1). Bagian yang kosong memakai data akun.
+
+   <Layar nama="format-penawaran/02-profil" alt="Profil sales Dimas Prakoso dengan nomor telepon, tab Templat Email, dan tab Templat WhatsApp yang ditandai" />
+
+3. Ingin pesan dengan gaya sendiri? Buka tab **Templat Email** (2) atau **Templat WhatsApp** (3), lalu klik **Tambahkan baris**.
+4. Ubah teks yang sudah tersedia. Bagian seperti `{{nama}}` diganti otomatis saat dikirim. Lihat **Contoh Hasil** di bawahnya, lalu klik **Simpan & Tutup**.
+
+   <Layar nama="format-penawaran/03-templat" alt="Jendela Buat Templat Email dengan teks awal dan contoh hasilnya" />
+</Steps>
+
+<Hasil>
+Pelanggan menerima surat seperti ini. Judul dan labelnya berbahasa Inggris.
+
+<Layar nama="format-penawaran/04-surat" alt="Surat penawaran PDF untuk PT Klinik Sehat Bersama dengan total Rp 45.232.500, keterangan, rekening, dan ketentuan" />
+</Hasil>
+
+Dua kolom di surat berasal dari baris produk. **Stock Status** berisi `Ready` bila stoknya cukup dan `Indent` bila barangnya harus dipesan dulu. **WTY** berisi lama garansi, dan hanya tampil bila **Garansi (bulan)** di produk sudah diisi. Keduanya boleh Anda ubah di penawaran.
+
 ## Bila ada yang tidak sesuai
 
 | Yang terjadi | Penyebab | Cara mengatasi |
@@ -103,6 +148,7 @@ Laras membalas dan setuju. Buka lagi penawaran S00002, lalu klik **Konfirmasi**.
 | Kolom **Disc.%** tidak ada | Diskon belum diaktifkan | Minta administrator mencentang **Diskon** di **Penjualan ▸ Konfigurasi ▸ Pengaturan** |
 | Kotak **Langkah Anda** masih menyebut langkah lama | Kotaknya belum diperbarui setelah tombol diklik | Muat ulang halaman |
 | Pesanan terlanjur dikonfirmasi | – | Klik **Batal**, pilih **Ya, batalkan pesanan**, lalu **Tetapkan jadi Penawaran** |
+| **Salesperson** tidak bisa diganti | Sales biasa selalu tercatat atas namanya sendiri | Minta administrator memberi hak **Pilih Salesperson** |
 | Pelanggan tidak menerima email | Alamat email kosong atau salah, atau server email belum disiapkan | Periksa email di kontak pelanggan, lalu tanyakan ke administrator |
 
 ## Latihan

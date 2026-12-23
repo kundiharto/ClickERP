@@ -4,6 +4,7 @@ description: Menyiapkan tempat berlatih yang terpisah dari data usaha Anda.
 ---
 import Hasil from '../../../components/Hasil.astro';
 import InfoBab from '../../../components/InfoBab.astro';
+import TautanBab from '../../../components/TautanBab.astro';
 import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
 
 <InfoBab
@@ -65,6 +66,21 @@ cat .sandi-latihan
 <Hasil>
 Masuk sebagai Dimas menampilkan ClickERP milik **PT Sejuk Karya Nusantara**, dengan satu penawaran untuk CV Kopi Sudut Kota.
 </Hasil>
+
+## Data untuk bab per aplikasi
+
+Studi kasus cukup memakai data di atas. Bab per aplikasi dimulai dari keadaan setelah studi kasus bab 7 selesai, ditambah data berikut. Jalankan sekali, setelah Anda menyelesaikan bab itu:
+
+```bash
+alat/server_uji.sh shell-semua alat/data/aplikasi.txt
+alat/server_uji.sh simpan aplikasi
+```
+
+Untuk kembali ke keadaan ini, jalankan `alat/server_uji.sh pulihkan aplikasi`. Bab <TautanBab id="aplikasi/anggaran-dan-pinjaman" /> perlu satu data lagi:
+
+```bash
+alat/server_uji.sh shell alat/data/61_analitik.py
+```
 
 ## Mengulang dari awal
 

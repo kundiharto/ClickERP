@@ -1,0 +1,96 @@
+---
+title: Tindak lanjut piutang
+description: Menemukan faktur yang lewat jatuh tempo dan menyiapkan pengingat untuk pelanggan di ClickERP.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda bisa menemukan siapa yang terlambat membayar, berapa lama, dan menyiapkan pengingatnya."
+  peran="Keuangan"
+  letak="Keuangan & Akuntansi ▸ Pelanggan ▸ Tindak Lanjut"
+  waktu="8 menit"
+>
+- CV Kopi Sudut Kota sudah ada sebagai pelanggan dan punya alamat email.
+- Anda masuk sebagai Maya. Tanggal di contoh ini 23 Desember 2026.
+</InfoBab>
+
+CV Kopi Sudut Kota membeli satu SK-200 pada awal November dan belum membayar. Maya ingin tahu siapa saja yang terlambat, lalu mengingatkan mereka dengan sopan.
+
+## Menyiapkan contoh
+
+<Steps>
+1. Klik **Keuangan & Akuntansi**, lalu **Pelanggan ▸ Faktur**. Klik **Baru**.
+2. Pilih CV Kopi Sudut Kota, lalu tambahkan 1 Pembersih Udara SK-200.
+3. Isi **Tanggal Faktur** dengan `02/11/2026`. **Batas Waktu** ikut menjadi 2 November.
+4. Klik **Konfirmasi**.
+</Steps>
+
+## Melihat umur piutang
+
+<Steps>
+1. Klik **Laporan ▸ Umur Piutang**.
+2. Baca kolomnya. Angka di **31–60** berarti sudah terlambat 31 sampai 60 hari.
+</Steps>
+
+<Layar nama="tindak-lanjut-piutang/01-umur" alt="Laporan Umur Piutang dengan Rp 2.775.000,00 milik CV Kopi Sudut Kota di kolom 31 sampai 60 hari" ket="1: lama terlambat. 2: klik segitiga di kiri nama untuk melihat fakturnya." />
+
+Makin ke kanan angkanya, makin lama uangnya tertahan. Dahulukan yang paling kanan.
+
+## Mengingatkan pelanggan
+
+<Steps>
+1. Klik **Pelanggan ▸ Tindak Lanjut**. Daftar ini hanya memuat pelanggan yang perlu diingatkan.
+
+   <Layar nama="tindak-lanjut-piutang/02-daftar" alt="Daftar Tindak Lanjut dengan saringan Memerlukan Tindak Lanjut dan satu pelanggan" />
+
+2. Buka CV Kopi Sudut Kota, lalu buka tab **Penagihan**.
+3. Gulir ke **Tindak Lanjut Faktur**. Isi **Penanggung Jawab** bila ada orang yang memegang pelanggan ini.
+
+   <Layar nama="tindak-lanjut-piutang/03-penagihan" alt="Bagian Tindak Lanjut Faktur dengan Penanggung Jawab, tombol Faktur Jatuh Tempo, dan tombol Kirim Pengingat yang ditandai" ket="1: siapa yang menagih. 2: daftar fakturnya. 3: menyiapkan pesan." />
+
+4. Klik **Kirim Pengingat**. Catat nomor faktur, jumlah hari terlambat, dan totalnya dari pesan bawaan.
+5. Ganti isi pesannya dengan kalimat Anda sendiri. Tabel di pesan bawaan masih tampil sebagai kode, jadi jangan dikirim apa adanya.
+6. Baca sekali lagi, lalu klik **Kirim**.
+
+   <Layar nama="tindak-lanjut-piutang/04-pesan" alt="Jendela Kirim Pengingat dengan subjek, pesan yang ditulis ulang tentang faktur yang terlambat 51 hari, dan tombol Kirim yang ditandai" />
+</Steps>
+
+<Aside type="caution" title="Tombol Kirim benar-benar mengirim">
+Pesannya dikirim ke email pelanggan. Di latihan ini kami berhenti sebelum menekan **Kirim**. Klik silang di pojok jendela bila hanya ingin mencoba.
+</Aside>
+
+<Hasil>
+Anda tahu siapa yang terlambat, 51 hari, sebesar **Rp 2.775.000,00**, dan pesan pengingatnya sudah siap. **Laporan ▸ Laporan Tindak Lanjut** merangkum semua pelanggan seperti ini.
+</Hasil>
+
+## Mengirim pengingat otomatis
+
+Pengingat otomatis memakai tingkat, misalnya sekian hari setelah jatuh tempo. Tingkat itu dibuat administrator di **Pengaturan**, pada bagian **Pengingat Faktur Otomatis**. Di data contoh belum ada tingkat pengingat, jadi bagian ini tidak kami jalankan.
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| Daftar **Tindak Lanjut** kosong | Tidak ada faktur yang lewat jatuh tempo, atau pengingat berikutnya belum tiba | Hapus saringan **Memerlukan Tindak Lanjut** untuk melihat pelanggan lain |
+| Pelanggan sudah membayar tetapi masih terdaftar | Pembayarannya belum dicatat di faktur | Catat lewat tombol **Bayar** di faktur |
+| Isi pesan memuat teks seperti `<table style=…>` | Cacat pada pesan bawaan yang sudah dicatat | Hapus, lalu tulis nomor faktur dan jumlahnya sendiri |
+| "Pelanggan ini tidak memiliki alamat email." | Email di data pelanggan kosong | Isi emailnya, lalu ulangi |
+| **Proses Tindak Lanjut** tidak melakukan apa pun | Tingkat pengingat belum dibuat | Minta administrator membuatnya di pengaturan |
+
+## Latihan
+
+Faktur jatuh tempo 1 Desember 2026 dan hari ini 23 Desember 2026. Di kolom mana angkanya tampil pada **Umur Piutang**?
+
+<details>
+<summary>Cocokkan jawabannya</summary>
+
+Di kolom **1–30**, karena baru terlambat 22 hari.
+
+</details>
+
+## Bab terkait
+
+<LinkCard title="Faktur dan pembayaran" description="Mencatat uang masuk dan nota kredit." href="../faktur-dan-pembayaran/" />
