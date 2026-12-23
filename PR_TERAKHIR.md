@@ -751,7 +751,9 @@ Rincian di `docs/product-intelligence-creative.md` §1d. `clickerp_pi_creative` 
 - **ZF-021:** pita keyakinan pada kecocokan, kandidat AI diambil dari yang paling mirip, sumber spesifikasi tanpa bawaan, "Salin Komponen Terakhir" pada analisis biaya. `ui_tier` tetap di ZF-042.
 - Uji: regresi penuh di database kosong 1.082 tes, 0 gagal. Layar belum diperiksa di browser.
 
-## Kinerja Kerja (`clickerp_performance`) — 2026-12-24, branch `feat/work-performance`, belum di-commit
+## Kinerja Kerja (`clickerp_performance`) — 2026-12-24, branch `feat/work-performance`
+
+Digabung ke `master` dan dipasang di database `clickerp` pada 24 Desember 2026 (cadangan: `~/ClickERP-backups/clickerp-20261224-0650-sebelum-kinerja.dump`). Regresi setelah digabung dengan Kurs harian: 1.890 tes, hanya sembilan kegagalan lama di bawah.
 
 **Terbangun:** SLA dengan jeda dan atribusi, nilai kinerja, kapasitas, peta hambatan, analisis persetujuan, penilaian, API, dan 11 halaman. `clickerp_approvals` mendapat mode berurutan dan delegasi; `clickerp_roles` mendapat pengait dan peran Direktur atau Pemilik. Rincian di `docs/work-performance.md`.
 
