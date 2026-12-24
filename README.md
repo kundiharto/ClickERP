@@ -3,7 +3,7 @@
 <img src="docs/assets/hero.svg" alt="ClickERP: ERP yang menunjukkan langkah berikutnya" width="100%">
 
 <img alt="Status: pengembangan aktif" src="https://img.shields.io/badge/Status-pengembangan%20aktif-6552c8?style=flat-square">
-<img alt="Modul: 66" src="https://img.shields.io/badge/Modul-66-6552c8?style=flat-square">
+<img alt="Modul: 66" src="https://img.shields.io/badge/Modul-67-6552c8?style=flat-square">
 <img alt="Tes otomatis: 1.800+" src="https://img.shields.io/badge/Tes%20otomatis-1.800%2B-1d7a5c?style=flat-square">
 <img alt="Bahasa: Indonesia" src="https://img.shields.io/badge/Bahasa-Indonesia-3a62c8?style=flat-square">
 <img alt="Lisensi: LGPL-3" src="https://img.shields.io/badge/Lisensi-LGPL--3-5f6377?style=flat-square">
@@ -47,7 +47,7 @@ Desember 2026:
 
 ## Aplikasi
 
-66 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
+67 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
 
 <details open>
 <summary><b>💰&nbsp; Keuangan dan akuntansi</b> · 15 modul</summary>
@@ -161,7 +161,7 @@ Desember 2026:
 </details>
 
 <details>
-<summary><b>✨&nbsp; AI, analitik, dan fondasi</b> · 12 modul</summary>
+<summary><b>✨&nbsp; AI, analitik, dan fondasi</b> · 13 modul</summary>
 <br>
 
 | Modul | Fungsi | Dokumen |
@@ -174,6 +174,7 @@ Desember 2026:
 | **Studio**<br><sub><code>clickerp_studio</code></sub> | Laporan dan otomasi tanpa menulis kode | [Baca](docs/modul/fondasi.md#studio) |
 | **Panduan Pengguna**<br><sub><code>clickerp_guide</code></sub> | “Langkah Anda” di setiap formulir | [Baca](docs/modul/fondasi.md#panduan-pengguna) |
 | **Isian Cepat**<br><sub><code>clickerp_smartfill</code></sub> | Tempel, seret, dan preset | [Baca](docs/modul/fondasi.md#isian-cepat) |
+| **Cegah Data Ganda**<br><sub><code>clickerp_duplicate_guard</code></sub> | Peringatan dan tautan ke data yang sudah ada saat mengetik, di tagihan, penawaran, lead, Inquiry, karyawan, rekening, dan aset | [Baca](docs/pencegahan-data-ganda.md) |
 | **Peran & Integrasi**<br><sub><code>clickerp_roles</code></sub> | Satu peran untuk seluruh hak yang dibutuhkan | [Baca](docs/modul/fondasi.md#peran-dan-integrasi) |
 | **Merek**<br><sub><code>clickerp_brand</code></sub> | Identitas ClickERP di seluruh layar | [Baca](docs/modul/fondasi.md#merek-dan-tema) |
 | **Tema**<br><sub><code>clickerp_theme</code></sub> | Design system, tema terang dan gelap | [Baca](docs/dashboard.md) |

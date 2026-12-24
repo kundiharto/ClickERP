@@ -1,7 +1,9 @@
 import re
 from unittest.mock import patch
 
-from odoo import fields
+from psycopg2.errors import SerializationFailure
+
+from odoo import fields, sql_db
 from odoo.exceptions import AccessError, UserError
 from odoo.tests import HttpCase, tagged
 from odoo.tests.common import TransactionCase
@@ -189,6 +191,28 @@ class TestHelpdeskHttp(Common, HttpCase):
 
     def _csrf(self):
         return self.csrf_token()
+
+    def test_public_form_sent_twice_at_the_same_moment(self):
+        """Tombol Kirim diklik dua kali: kiriman kedua gagal serialisasi, lalu diulang otomatis oleh Odoo dan masuk ke tiket pertama."""
+        team = self.env.ref('clickerp_helpdesk.team_support')
+        db = sql_db.db_connect(self.env.cr.dbname)
+        with db.cursor() as one, db.cursor() as two:
+            two.execute('SELECT 1')
+            team.with_env(self.env(cr=one))._lock_public_form()
+            one.commit()
+            with self.assertRaises(SerializationFailure), self.assertLogs('odoo.sql_db', 'ERROR'):
+                team.with_env(self.env(cr=two))._lock_public_form()
+            two.rollback()
+
+    def test_public_form_takes_the_lock_before_reading(self):
+        self.authenticate(None, None)
+        team, steps = self.env.ref('clickerp_helpdesk.team_support'), []
+        find = type(self.env['res.partner'])._clickerp_find_or_create
+        with patch.object(type(team), '_lock_public_form', lambda _self: steps.append('kunci')), \
+                patch.object(type(self.env['res.partner']), '_clickerp_find_or_create', lambda *a, **k: steps.append('cari kontak') or find(*a, **k)):
+            self.url_open('/helpdesk/%s/submit' % team.id, data={'csrf_token': self._csrf(), 'customer_name': 'Tamu', 'email': 'urut@example.com',
+                                                                'subject': 'Uji urutan', 'description': 'x'})
+        self.assertEqual(steps[:2], ['kunci', 'cari kontak'])
 
     def test_public_form_and_rating(self):
         self.authenticate(None, None)

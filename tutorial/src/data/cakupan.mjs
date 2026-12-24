@@ -7,6 +7,7 @@ export const CLICKERP = {
   clickerp_website: ['Halaman masuk saat Website terpasang', 'mulai/masuk-dan-layar'],
   clickerp_guide: ['Panduan di layar', 'mulai/panduan-dan-isian-cepat'],
   clickerp_smartfill: ['Isian cepat', 'mulai/panduan-dan-isian-cepat'],
+  clickerp_duplicate_guard: ['Cegah data ganda', 'mulai/panduan-dan-isian-cepat'],
   clickerp_roles: ['Paket peran', 'mulai/pengguna-dan-peran'],
   clickerp_address: ['Mesin alamat', 'aplikasi/kontak'],
   clickerp_partner_dedupe: ['Anti-duplikat kontak', 'aplikasi/kontak'],

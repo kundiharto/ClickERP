@@ -99,6 +99,7 @@
 | `clickerp_studio` | [Studio](modul/fondasi.md#studio) |
 | `clickerp_guide` | [Panduan Pengguna](modul/fondasi.md#panduan-pengguna) |
 | `clickerp_smartfill` | [Isian Cepat](modul/fondasi.md#isian-cepat) |
+| `clickerp_duplicate_guard` | [Mencegah Data Ganda](pencegahan-data-ganda.md) |
 | `clickerp_roles` | [Peran & Integrasi](modul/fondasi.md#peran-dan-integrasi) |
 | `clickerp_brand` | [Merek](modul/fondasi.md#merek-dan-tema) |
 | `clickerp_theme` | [Tema](dashboard.md) |

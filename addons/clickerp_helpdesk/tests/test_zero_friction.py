@@ -31,6 +31,14 @@ class TestTicketZeroFriction(TransactionCase):
             plain.action_ai_classify()
         self.assertEqual((plain.ticket_type_id.id, plain.priority), (False, '0'))
 
+    def test_public_resubmit_in_a_team_without_stages(self):
+        team = self.team.create({'name': 'Tim Tanpa Tahap ZF'})
+        team.stage_ids = False
+        args = (team, self.partner, 'lapor.zf@example.com', 'Printer rusak')
+        first = self.Ticket._clickerp_public_ticket(*args, 'isi satu')
+        self.assertFalse(first.stage_id)
+        self.assertEqual(first, self.Ticket._clickerp_public_ticket(*args, 'isi dua'))
+
     def test_public_resubmit_reuses_open_ticket(self):
         args = (self.team, self.partner, 'lapor.zf@example.com', 'Printer rusak')
         first = self.Ticket._clickerp_public_ticket(*args, 'isi satu')
