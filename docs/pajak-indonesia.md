@@ -63,7 +63,7 @@ Legenda: [P] primer terbaca · [S] sekunder · [TV] tidak terverifikasi.
 1. Pajak ▸ Konfigurasi: pilih jurnal & akun (Utang PPh, PPN Keluaran/Masukan, Utang PPN, PPN Lebih Bayar); tombol *Isi Akun PPN dari Pajak l10n_id* membantu.
 2. Tinjau/ubah **Objek Pajak PPh** (tarif, kode, dasar hukum) — wajib.
 3. Tagihan vendor: pilih Objek Pajak per baris → Posting → bukti potong draf + jurnal. Buka bukti potong → *Terbitkan* → cetak/isi nomor Coretax.
-4. Faktur: isi *No. Seri Faktur Pajak* (tab Pajak) dan, untuk masukan, status kredit.
+4. Faktur: isi *No. Seri Faktur Pajak* (tab Pajak) dan, untuk masukan, status kredit. Nomor masukan yang sudah dipakai tagihan lain [diperingatkan atau ditahan](pencegahan-data-ganda.md).
 5. Masa PPN: buat masa (atau cron), *Hitung Ulang*, periksa faktur bermasalah, *Tutup Masa PPN* (Administrator Pajak).
 6. Laporan PPh: Pajak Indonesia ▸ Laporan PPh.
 
