@@ -49,7 +49,8 @@ class InsightWorkspace(models.AbstractModel):
         Insight = self.env['clickerp.insight'].sudo().with_context(active_test=False)
         rows = Insight.search(domain, limit=SCAN + 1, order='closed_at desc, id desc' if history else 'rank, amount desc, id')
         cut = len(rows) > SCAN
-        return engine._visible_rows(rows[:SCAN], user), cut
+        rows = engine._visible_rows(rows[:SCAN], user)
+        return rows if history or everything else rows.with_env(self.env)._uncovered().sudo(), cut
 
     @api.model
     def _item(self, row):
@@ -62,7 +63,7 @@ class InsightWorkspace(models.AbstractModel):
 
     @api.model
     def _type(self, row):
-        subject = registry.SUBJECTS.get(row.res_model)
+        subject = registry.reach(row.res_model, (row.version_id.definition or {}).get('facts')) if row.res_model in registry.SUBJECTS else None
         return subject.label if subject and row.res_id else ''
 
     @api.model
@@ -228,8 +229,8 @@ class InsightWorkspace(models.AbstractModel):
                 if act.code == 'activity' and planned:
                     effect = _('Sudah ada aktivitas Anda: %s', planned.summary or planned.activity_type_id.name)
                 if sent and sent not in mine:
-                    effect = _('Pelanggan sudah dihubungi: %s, %s', sent.name, labels[sent.state].lower())
-                out.append({'key': f'{act.code}:{channel.code if channel else ""}', 'code': act.code, 'name': _('Lanjutkan %s', name[0].lower() + name[1:]) if draft and not blocked else name, 'icon': channel.icon if channel else act.icon,
+                    effect = _('Sudah dihubungi: %s, %s', sent.name, labels[sent.state].lower())
+                out.append({'key': f'{act.code}:{channel.code if channel else ""}', 'code': act.code, 'name': _('Lanjutkan %s', name if act.code == 'workflow' else name[0].lower() + name[1:]) if draft and not blocked else name, 'icon': channel.icon if channel else act.icon,
                             'effect': effect, 'level': handler.level, 'approval': act._sensitive(record, row.workflow) and not draft.approved_by, 'blocked': blocked, 'later': bool(sent) or act.code == 'activity' and bool(planned),
                             'inputs': [{**i, 'required': bool(i.get('required'))} for i in handler.inputs if i['type'] != 'choice'], 'values': values, 'best': False})
         out.sort(key=lambda a: 2 if a['blocked'] else 1 if a['later'] else 0)

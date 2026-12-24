@@ -145,3 +145,16 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - **Fase 10 ✅** Angkanya di `PR_TERAKHIR.md`.
 - **Migrasi:** hanya kolom baru dan satu penjadwal, tanpa mengubah data lama. Aturan dan templat baru terpasang saat pembaruan; yang sudah diubah pengguna tidak ditimpa.
 - **Pelajaran:** jangan menulis data sendiri dari dalam transaksi pengiriman email: bila gagal, email yang sudah keluar dikirim ulang. Titipkan ke penjadwal, lalu baca hasilnya sesudahnya. `mail.mail` juga menulis status gagal sementara sebelum mengirim. Tiga cacat hanya terlihat di peramban: memuat ulang halaman sesudah kirim menutup panelnya, panel yang sudah ditinggalkan menampilkan galat palsu, dan lampu masih menawarkan pesan yang sudah antre.
+
+## 2026-12-24 — Insights Rilis 2: operasional (`clickerp_insights`, `clickerp_roles`), branch `feat/insights-operasional`
+
+- **Audit dan rancangan ✅** `docs/insights/CETAK_BIRU_RILIS_2.md`, disetujui.
+- **Lingkup per fakta ✅** Pesanan terkonfirmasi dan tagihan pemasok bisa dinilai tanpa melebarkan aturan lama.
+- **Dokumen baru ✅** Prospek, pengiriman, titik pesan ulang, dan tiket. Tidak ada pengait baru di jalur penyimpanan stok atau faktur.
+- **11 aturan baru ✅** Semuanya terjadwal, dengan contoh uji. `po_late` mendapat email ke pemasok, hanya bila aturannya belum pernah diubah.
+- **Tombol ✅** Buat Faktur dan Catat Pembayaran hanya membuka layar resminya. Cek Ketersediaan dilaporkan gagal bila stoknya masih kurang. Buat Permintaan Pembelian menghasilkan draf setelah konfirmasi.
+- **Ringkasan ganda ✅** Disembunyikan bila semua dokumennya sudah tampil sendiri.
+- **Pemeriksaan independen ✅** 6 cacat penting dan 13 catatan kecil; tindak lanjutnya di `PR_TERAKHIR.md`.
+- **Belum:** Rilis 3 (otomasi). Produksi sengaja tidak termasuk.
+- **Migrasi:** tidak ada kolom baru.
+- **Pelajaran:** nilai siap pakai di dokumen sering bukan yang dibayangkan. `amount_to_invoice` tidak mengurangi uang muka, `invoice_date_due` adalah cicilan terakhir, `sla_deadline` kosong begitu targetnya terlewat, dan titik pesan ulang buatan sistem dihapus sesudah dipesan. Tes yang menulis keadaan lewat SQL bisa menguji keadaan yang tidak pernah terjadi; pakai jalur aslinya.

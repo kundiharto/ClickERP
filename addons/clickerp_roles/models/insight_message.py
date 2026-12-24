@@ -72,10 +72,13 @@ class InsightActionRun(models.Model):
     def _mail_channel(self, record):
         env = record.env
         partner = record if record._name == 'res.partner' else record.partner_id if 'partner_id' in record._fields and record._fields['partner_id'].comodel_name == 'res.partner' else None
-        if not partner or not hasattr(record, 'message_post'):
+        if partner is None or not hasattr(record, 'message_post'):
             return None
-        overdue = record._name == 'account.move' and record.invoice_date_due and record.invoice_date_due < fields.Date.context_today(record)
-        blocked = '' if (self._reminded(record) if overdue else partner).email else env._('Email pelanggan belum diisi.')
+        overdue = record._name == 'account.move' and record.move_type == 'out_invoice' and record.invoice_date_due and record.invoice_date_due < fields.Date.context_today(record)
+        if not partner:
+            return Channel('email', env._('email'), self._open_mail, icon='mail', blocked=env._('Belum terhubung ke kontak. Isi kontaknya di dokumen ini dulu.')) if record._name == 'crm.lead' else None
+        vendor = record._name == 'purchase.order'
+        blocked = '' if (self._reminded(record) if overdue else partner).email else env._('Email pemasok belum diisi.') if vendor else env._('Email pelanggan belum diisi.')
         if record._name == 'sale.order':
             if record.state not in ('draft', 'sent') or not record.has_access('write'):
                 return None
@@ -84,6 +87,8 @@ class InsightActionRun(models.Model):
             if not env['clickerp.followup.send'].has_access('create'):
                 return None
             opened = self._open_reminder
+        elif vendor and record.state in ('draft', 'sent') and record.has_access('write'):
+            opened = self._open_rfq
         elif record.has_access(getattr(record, '_mail_post_access', 'write')):
             opened = self._open_mail
         else:
@@ -98,6 +103,11 @@ class InsightActionRun(models.Model):
 
     def _open_reminder(self, move):
         return self._reminded(move).action_clickerp_followup_send()
+
+    @staticmethod
+    def _open_rfq(order):
+        """Email permintaan harga yang sama dengan tombol di pesanannya."""
+        return order.with_context(send_rfq=True).action_rfq_send()
 
     @staticmethod
     def _open_mail(record):
@@ -157,7 +167,7 @@ class InsightActionRun(models.Model):
             waiting = notes.filtered(lambda n: n.notification_status in UNSENT) - dropped
             if not notes:
                 if run.state != 'done':     # catatan pengiriman lama memang dibersihkan sistem
-                    run._progress('failed', _('Email ini tidak ditujukan ke pelanggan.'))
+                    run._progress('failed', _('Email ini tidak ditujukan ke kontak dokumennya.'))
             elif bad == notes:
                 run._progress('failed', _('Email ke %(n)s gagal: %(w)s', n=names(notes), w=bad[0].format_failure_reason() if bad[0].failure_type else _('dibatalkan')))
             elif waiting:

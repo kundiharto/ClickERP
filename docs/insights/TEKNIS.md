@@ -34,11 +34,11 @@ flowchart LR
 | `clickerp_insights/models/action.py` | Registri tindakan dan penangannya |
 | `clickerp_insights/models/run.py` | Gerbang eksekusi, status, dan riwayat tindakan |
 | `clickerp_insights/models/{context,process,workspace}.py` | Penjawab konteks, pembaca proses, API layar |
-| `clickerp_roles/models/insight_catalog.py` | 17 jenis dokumen, fakta, dan tombol yang diizinkan |
+| `clickerp_roles/models/insight_catalog.py` | 21 jenis dokumen, lingkup, fakta, dan tombol yang diizinkan |
 | `clickerp_roles/models/insight_processes.py` | 15 proses, hubungan antardokumen, 20 peristiwa |
 | `clickerp_roles/models/insight_bridge.py` | Peristiwa, struktur organisasi, SLA, WhatsApp, persetujuan |
 | `clickerp_roles/models/insight_message.py` | Jalur WhatsApp dan email, serta hasil kirimnya |
-| `clickerp_roles/models/insight_setup.py` | 26 aturan bawaan beserta kasus ujinya |
+| `clickerp_roles/models/insight_setup.py` | 37 aturan bawaan beserta kasus ujinya, dan pembaruan aturan lama (`REVISED`) |
 
 **Dua jenis rekomendasi berdampingan.** Ringkasan `@rule` (satu baris per aturan per orang, dihitung dengan hak pengguna) tetap seperti semula. Rekomendasi per dokumen dihitung sekali oleh sistem, lalu disaring menurut hak tiap penerima.
 
@@ -108,6 +108,8 @@ Syarat disimpan sebagai data, bukan ekspresi:
 - Data yang tidak diketahui **tidak pernah** memenuhi syarat, termasuk di dalam kelompok "Kebalikannya".
 - Uang disamakan ke mata uang perusahaan sebelum dibandingkan.
 
+**Lingkup.** Satu jenis dokumen bisa punya keadaan lain yang juga dinilai, misalnya pesanan yang siap ditagih di samping penawaran. `add_scope` mendaftarkannya, dan `add_fact(…, scope='…')` mengikat fakta kepadanya. Aturan dinilai pada lingkup itu hanya bila memakai faktanya; aturan lain pada dokumen yang sama tidak melebar. Mencampur dua lingkup ditolak saat diaktifkan.
+
 **Pengaktifan** menolak aturan tanpa kasus uji yang memenuhi dan yang tidak memenuhi, atau yang ujinya gagal. Hasilnya menjadi versi baru yang tidak bisa diubah, lengkap dengan checksum dan kasus ujinya. Mesin hanya membaca versi aktif, bukan formulir yang sedang diedit.
 
 **Pemicu:** peristiwa, terjadwal, atau keduanya. Penjadwal memeriksa tiap 15 menit aturan mana yang jatuh giliran. Aturan yang gagal tidak menghentikan yang lain dan dicoba lagi pada giliran berikutnya.
@@ -146,6 +148,8 @@ stateDiagram-v2
 | Antaraturan | `suppress_ids`: tidak dikirim bila orang itu sudah menerima aturan lain untuk dokumen yang sama |
 | Batas | `max_per_user` per aturan; yang paling berat didahulukan |
 | Riwayat | `clickerp.insight.log` hanya bertambah: bukti, status, tindakan. Rekomendasi ditutup, tidak dihapus |
+
+**Ringkasan ganda.** `add_cover('ringkasan', 'aturan', …)` menyembunyikan ringkasan `@rule` dari lampu dan daftar bila setiap dokumennya punya rekomendasi aktif dari salah satu aturan itu untuk pengguna yang sama. Barisnya tidak dihapus.
 
 Tiap baris menyimpan aturan, versi, bukti beserta rekaman sumbernya, dan ID korelasi pekerjaan.
 
@@ -232,7 +236,12 @@ class MyAction(Handler):
     def run(env, record, values): return {'text': 'Selesai'}
 ```
 
-Tombol dokumen didaftarkan dengan `add_workflow(model, method, label, ready=…, ask=…, opens=…, sensitive=…)`.
+Tombol dokumen didaftarkan dengan `add_workflow(model, method, label, ready=…, ask=…, opens=…, sensitive=…)`. Dua pilihan lain menjaga supaya hasilnya jujur:
+
+| Pilihan | Untuk | Akibatnya |
+|---|---|---|
+| `makes` | Tombol yang hanya membuka layar, misalnya Catat Pembayaran | Statusnya `confirm`, dan baru `done` setelah ada rekaman yang belum ada saat layarnya dibuka |
+| `short` | Tombol yang bisa berjalan tanpa mencapai tujuannya, misalnya Cek Ketersediaan | Statusnya `failed` beserta alasannya; perubahannya tetap tersimpan |
 
 ## 7. Hak akses
 
@@ -304,4 +313,5 @@ Ringkasan sederhana tetap boleh memakai `@rule`.
 | Hasil kirim WhatsApp dan email, tanpa layanan nyata | `test_insights_message.py` |
 | Penjadwal mencoba lagi | `test_scheduler_isolates_failure_and_retries`, `test_queue_retries_and_gives_up` |
 | Tanpa AI, atau jawaban AI keliru | `test_ai_is_optional_and_checked` |
+| Aturan operasional, lingkup, tombol pembuka layar, dan ringkasan ganda | `test_insights_operation.py` |
 | Ringkasan lama tetap jalan | `test_insights.py` |

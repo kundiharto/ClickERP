@@ -71,18 +71,24 @@ Pengelola hanya bisa mengubah aturan di bidang yang dipegangnya. Pembagiannya di
 
 ### Aturan bawaan
 
-26 aturan per dokumen sudah aktif, ditambah 56 ringkasan yang sudah ada sebelumnya. Semuanya bisa dijeda. Aturan per dokumen juga bisa diubah, dan pembaruan sistem tidak menimpa ubahan Anda.
+37 aturan per dokumen sudah aktif, ditambah 56 ringkasan yang sudah ada sebelumnya. Semuanya bisa dijeda. Aturan per dokumen juga bisa diubah, dan pembaruan sistem tidak menimpa ubahan Anda.
 
 | Bidang | Yang diperiksa |
 |---|---|
-| Penjualan | Inquiry belum diproses, siap tetapi belum ditawarkan, atau terhambat sourcing; balasan pelanggan belum ditanggapi; penawaran 5 hari tanpa jawaban, berakhir dalam 3 hari, atau sudah berakhir; pelanggan waktunya memesan lagi; produk pelengkap; penawaran untuk pelanggan yang menunggak |
+| Penjualan | Inquiry belum diproses, siap tetapi belum ditawarkan, atau terhambat sourcing; balasan pelanggan belum ditanggapi; penawaran 5 hari tanpa jawaban, berakhir dalam 3 hari, atau sudah berakhir; pelanggan waktunya memesan lagi; produk pelengkap; penawaran untuk pelanggan yang menunggak; prospek 2 hari belum dihubungi; peluang 14 hari tidak bergerak; pesanan yang 2 hari sudah boleh ditagih tetapi belum difakturkan |
 | Sourcing dan pemasok | Pencarian produk yang menahan inquiry atau belum ada yang mengerjakan; verifikasi pemasok mandek |
 | Produk dan harga | Produk diminta tetapi belum siap dijual; harga hampir berakhir tanpa pengganti; pengecualian harga dan persetujuan yang menunggu lama |
-| Pembelian | Barang terlambat datang; harga beli janggal; pesanan ke pemasok yang belum disetujui |
+| Pembelian | Permintaan harga 5 hari tanpa jawaban; barang terlambat datang; harga beli janggal; pesanan ke pemasok yang belum disetujui |
+| Gudang | Pengiriman lewat jadwal; barang belum cukup untuk pengiriman dalam 3 hari; stok yang perlu dipesan ulang |
 | Markom | Konten terancam lewat jadwal; materi terancam terlambat |
-| Keuangan | Faktur lewat jatuh tempo yang belum diingatkan 7 hari terakhir; faktur hampir jatuh tempo dari pelanggan yang sering telat |
+| Keuangan | Faktur lewat jatuh tempo yang belum diingatkan 7 hari terakhir; faktur hampir jatuh tempo dari pelanggan yang sering telat; tagihan pemasok yang jatuh tempo dalam 3 hari atau sudah lewat; tagihan yang pembayarannya ditahan |
+| Layanan | Tiket sehari tanpa petugas; tiket yang hampir atau sudah melewati target |
 | SDM | Cuti hampir mulai tetapi belum diputuskan |
 | Semua pekerjaan | Pekerjaan yang diperkirakan terlambat |
+
+Prospek dianggap sudah dihubungi bila ada WhatsApp atau email keluar, atau aktivitas yang diselesaikan. Telepon terbaca bila dicatat sebagai aktivitas.
+
+**Ringkasan dan rekomendasi per dokumen.** Ringkasan seperti "3 tiket belum ada petugas" disembunyikan bila semua dokumennya sudah tampil sendiri di daftar Anda. Yang Anda tunda juga dihitung sudah tampil. Angkanya tetap ada di **Analitik**.
 
 ## Tindakan yang tersedia
 
@@ -96,6 +102,14 @@ Pengelola hanya bisa mengubah aturan di bidang yang dipegangnya. Pembagiannya di
 | Minta persetujuan | Memulai persetujuan dokumen yang sudah diatur gerbangnya |
 | Jalankan tombol dokumen | Hanya tombol yang terdaftar. Penawaran terkirim diperpanjang lewat **Buat Revisi**. Konfirmasi pesanan pembelian selalu menunggu persetujuan |
 
+| Tombol dokumen | Yang terjadi |
+|---|---|
+| Buat Faktur, Catat Pembayaran | Membuka layar resminya. Anda yang menyimpan di sana, dan statusnya **Menunggu Konfirmasi** sampai faktur atau pembayarannya ada |
+| Cek Ketersediaan | Memesan stok yang ada untuk pengiriman itu. Bila masih kurang, hasilnya **Gagal** beserta barang yang kurang |
+| Buat Permintaan Pembelian | Membuat draf pembelian setelah Anda menjawab pertanyaannya. Hanya untuk pemegang hak manajer stok, misalnya peran Manajer Produksi. Staf mendapat **Buka dokumen** |
+
+Mengesahkan pengiriman tidak ditawarkan, karena jumlah barangnya harus dilihat dulu.
+
 Izin dan kondisinya diperiksa lagi tepat sebelum dijalankan. Bila keadaannya sudah berubah, tindakannya dibatalkan dan Anda diberi tahu.
 
 > **Sebelum memakai tindakan yang perlu persetujuan**, isi atasan di data karyawan, atau penyetuju di kategori **Tindakan Insights** pada Persetujuan ▸ Konfigurasi. Tanpa penyetuju, tindakannya ditolak.
@@ -106,6 +120,10 @@ Penilaian, prioritas, dan tindakan sepenuhnya memakai aturan, jadi Insights berj
 
 ## Batasnya
 
+- Dokumen tanpa penanggung jawab, misalnya pesanan tanpa penjual, tidak memunculkan saran untuk pemiliknya. Isi penanggung jawabnya di dokumen itu.
+- Email ke prospek perlu kontak yang terhubung. Prospek yang hanya berisi alamat email dihubungi lewat WhatsApp atau aktivitas.
+- Jasa yang ditagih menurut hasilnya tidak mencatat tanggal selesai. Lamanya dihitung dari perubahan terakhir baris pesanannya.
+- Dokumen operasional dinilai berkala, setiap 2 sampai 24 jam menurut aturannya.
 - Lama di suatu tahap dicatat sejak fitur ini terpasang. Untuk dokumen lama, angkanya diberi keterangan perkiraan.
 - Perubahan dokumen dinilai lewat antrean, biasanya dalam beberapa menit, bukan seketika.
 - Isi percakapan WhatsApp tetap di OmniCRM. Insights hanya melihat apakah pesan terkirim atau dibalas.

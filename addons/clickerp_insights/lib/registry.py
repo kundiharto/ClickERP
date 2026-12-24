@@ -3,7 +3,7 @@
 Hanya yang terdaftar di sini yang bisa dipakai aturan. `clickerp_insights` tidak mengenal modul bisnis; pendaftarannya ada di `clickerp_roles`."""
 from dataclasses import dataclass, field
 
-SUBJECTS, FACTS, PROCESSES, RELATED, EVENTS, ACTIONS, WORKFLOWS, CONTEXT = {}, {}, {}, {}, {}, {}, {}, []
+SUBJECTS, SCOPES, FACTS, PROCESSES, RELATED, EVENTS, ACTIONS, WORKFLOWS, COVERS, CONTEXT = {}, {}, {}, {}, {}, {}, {}, {}, {}, []
 
 DOMAINS = [('sales', 'Penjualan'), ('sourcing', 'Sourcing dan Pemasok'), ('product', 'Produk'), ('pricing', 'Harga dan Persetujuan'), ('purchase', 'Pembelian'),
            ('marketing', 'Markom dan Penerbitan'), ('finance', 'Keuangan'), ('people', 'SDM'), ('operation', 'Gudang dan Produksi'), ('service', 'Layanan'), ('system', 'Sistem')]
@@ -23,6 +23,19 @@ class Subject:
 
 
 @dataclass
+class Scope:
+    """Keadaan lain dari dokumen yang sama, misalnya pesanan yang siap ditagih di samping penawaran.
+
+    Aturan dinilai pada lingkup ini hanya bila memakai fakta yang menyebutnya, jadi aturan lain pada dokumen itu tidak ikut melebar."""
+    code: str
+    model: str
+    label: str
+    base: list
+    amount: str = ''
+    kind: list = field(default_factory=list)    # ciri tetap dokumennya, dipakai untuk menyebut jenisnya walau sudah selesai
+
+
+@dataclass
 class Fact:
     code: str
     subject: str
@@ -39,6 +52,7 @@ class Fact:
     help: str = ''
     source: object = None           # fn(dokumen) → rekaman yang menjadi sumbernya
     detail: object = None           # fn(dokumen) → penjelasan singkat, misalnya "14 dari 20 pekerjaan serupa"
+    scope: str = ''                 # kode Scope; kosong = berlaku di lingkup mana pun
 
 
 @dataclass
@@ -91,6 +105,8 @@ class Workflow:
     ready: object = None            # fn(dokumen) → alasan belum bisa, atau False
     opens: bool = False             # menyiapkan draf yang masih harus dilanjutkan pengguna, jadi dokumennya dibuka sesudahnya
     ask: object = None              # fn(dokumen) → pertanyaan yang harus dijawab ya sebelum berjalan, atau False
+    makes: object = None            # fn(dokumen) → rekaman yang dihasilkan layar tombol ini. Diisi bila tombolnya hanya membuka layar: baru berhasil setelah rekaman baru ada
+    short: object = None            # fn(dokumen) → alasan tujuannya belum tercapai sesudah tombol berjalan, atau False
     module: str = 'clickerp_roles'
     version: str = '1'
 
@@ -118,12 +134,37 @@ def add_subject(model, **vals):
     SUBJECTS[model] = Subject(model=model, **vals)
 
 
+def add_scope(model, code, **vals):
+    SCOPES[(model, code)] = Scope(code=code, model=model, **vals)
+
+
+def scopes_in(model, codes):
+    """Kode lingkup yang disebut fakta-fakta ini. Lebih dari satu berarti aturannya tidak masuk akal."""
+    facts = facts_of(model)
+    return sorted({facts[c].scope for c in codes if c in facts and facts[c].scope})
+
+
+def reach(model, codes=()):
+    """Subject, atau Scope bila salah satu faktanya hanya berlaku di sana. Keduanya punya label, base, dan amount."""
+    found = scopes_in(model, codes or ())
+    return SCOPES[(model, found[0])] if found else SUBJECTS.get(model)
+
+
+def label_of(record):
+    """Sebutan jenis dokumen ini, misalnya "Tagihan Pemasok" dan bukan "Faktur Pelanggan"."""
+    scope = next((s for (model, _code), s in SCOPES.items() if model == record._name and s.kind and record.sudo().filtered_domain(s.kind)), None)
+    subject = scope or SUBJECTS.get(record._name)
+    return subject.label if subject else ''
+
+
 def name_of(record):
     subject = SUBJECTS.get(record._name)
     return (subject.name(record) if subject and subject.name else record.display_name) or ''
 
 
 def add_fact(subject, code, label, kind_of, **vals):
+    if vals.get('scope'):
+        vals['help'] = ('Hanya untuk %s. ' % SCOPES[(subject, vals['scope'])].label + vals.get('help', '')).strip()
     FACTS.setdefault(subject, {})[code] = Fact(code=code, subject=subject, label=label, type=kind_of, **vals)
 
 
@@ -170,6 +211,11 @@ def add_event(code, label, kind, subjects=None):
 
 def add_workflow(model, method, label, **vals):
     WORKFLOWS[(model, method)] = Workflow(model, method, label, **vals)
+
+
+def add_cover(summary, *rules):
+    """Ringkasan `summary` tidak perlu ditampilkan bila setiap dokumennya sudah punya rekomendasi dari salah satu `rules`."""
+    COVERS.setdefault(summary, set()).update(rules)
 
 
 def action(code, inputs=(), models=None, level=EXECUTE, module='clickerp_insights', version='1', confirm='none', automation='manual', retry='again'):

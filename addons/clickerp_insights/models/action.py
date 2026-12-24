@@ -162,7 +162,13 @@ class WorkflowButton(Handler):
         spec = cls.spec(record, values)
         result = getattr(record, spec.method)()
         opened = openable(result) if isinstance(result, dict) and result.get('type') else False
-        return {'text': spec.label, 'open': opened or (form(record) if spec.opens else False)}
+        if spec.makes:
+            return {'text': env._('Layar “%s” dibuka, belum disimpan', spec.label), 'open': opened}
+        short = spec.short(record) if spec.short else False
+        if short:
+            return {'ok': False, 'text': short, 'changed': True}
+        made = ', '.join(link['label'] for link in (result.get('params') or {}).get('links') or [] if link.get('label')) if isinstance(result, dict) else ''
+        return {'text': f'{spec.label}: {made}' if made else spec.label, 'open': opened or (form(record) if spec.opens else False)}
 
 
 class InsightAction(models.Model):

@@ -2,7 +2,7 @@
     'name': 'ClickERP Insights',
     'summary': 'Menemukan masalah dan peluang lintas modul, menjelaskan sebabnya, dan menyarankan tindakan sesuai kewenangan tiap orang',
     'description': 'Mesin umum: aturan berversi, bukti, konteks, tindakan, dan persetujuan. Dokumen, fakta, dan proses bisnisnya didaftarkan clickerp_roles.',
-    'version': '20.0.0.3.0',
+    'version': '20.0.0.4.0',
     'category': 'Productivity',
     'author': 'ClickERP',
     'license': 'LGPL-3',

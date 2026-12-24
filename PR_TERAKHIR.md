@@ -1,3 +1,48 @@
+# PR_TERAKHIR — Insights Rilis 2: operasional (`clickerp_insights`, `clickerp_roles`)
+
+Cabang `feat/insights-operasional`, dari `7ca52e4`. Belum digabung dan belum dipasang di server utama. Rancangan: `docs/insights/CETAK_BIRU_RILIS_2.md`. Panduan: `docs/insights/README.md`. Rincian teknis: `docs/insights/TEKNIS.md`.
+
+## Selesai
+- **11 aturan baru:** prospek belum dihubungi, peluang tidak bergerak, permintaan harga belum dijawab, pesanan siap ditagih, pengiriman terlambat, barang belum cukup, stok perlu dipesan ulang, tagihan jatuh tempo, pembayaran ditahan, tiket tanpa petugas, dan tiket hampir melewati target.
+- **4 jenis dokumen baru** di registri: prospek, pengiriman, titik pesan ulang, dan tiket. Pesanan terkonfirmasi dan tagihan pemasok ikut lewat lingkup, sehingga aturan lama tidak melebar.
+- **Tombol:** Buat Faktur dan Catat Pembayaran hanya membuka layar resminya, dan baru disebut berhasil setelah pengguna itu menyimpannya. Cek Ketersediaan melaporkan barang yang masih kurang. Buat Permintaan Pembelian membuat draf setelah konfirmasi.
+- **Email ke pemasok** untuk permintaan harga dan barang terlambat. Aturan "Barang terlambat datang" diperbarui sekali, hanya bila belum pernah diubah.
+- **Ringkasan ganda** disembunyikan bila semua dokumennya sudah tampil sendiri.
+
+## Sebagian
+- **Pengiriman pesan** diuji sampai layar kirimnya terbuka. Email dan WhatsApp nyata belum dicoba.
+- **Kinerja** pada ribuan dokumen belum diukur; yang diuji adalah pencarian penerimanya tidak berulang.
+
+## Terhambat
+- Uji WhatsApp ujung ke ujung masih menunggu event webhook dan pemetaan pengguna di OmniCRM.
+
+## Tertunda
+- Rilis 3 (otomasi terkendali). Belum ada tindakan yang berjalan sendiri.
+- Produksi.
+
+## Berkas dan migrasi
+- Baru: `clickerp_roles/tests/test_insights_operation.py`, `docs/insights/CETAK_BIRU_RILIS_2.md`.
+- Diubah: `clickerp_insights/lib/registry.py`, `models/{action,context,engine,insight,rule,run,workspace}.py`; `clickerp_roles/models/insight_{bridge,catalog,message,processes,setup}.py`.
+- Tidak ada kolom baru. Aturan baru terpasang saat pembaruan modul.
+- Modul yang dipakai lewat API resminya: Penjualan, Akuntansi, Stok, Pembelian, CRM, Helpdesk, Pencocokan Tagihan, dan WhatsApp.
+
+## Berbeda dari rancangan
+- Tombol pemesanan ulang hanya untuk pengelola stok (di peran bawaan: Manajer Produksi), karena staf pembelian dan gudang hanya berhak membaca titik pesan ulang. Staf mendapat **Buka dokumen**.
+
+## Pemeriksaan independen
+6 temuan penting, semuanya diperbaiki dan diberi tes: menekan lagi sesudah uang muka berakhir galat, faktur lama terbaca sebagai hasil saat butuh persetujuan, tiket turun prioritas begitu lewat target, nilai siap tagih tidak dikurangi uang muka, pencarian penerima berulang pada kelompok besar, dan pemasok yang sudah membalas masih ditagih.
+
+Dari 13 catatan kecil, 9 diperbaiki. Sisanya dibiarkan dan ditulis di "Batasnya" pada panduan: pesanan tanpa penjual, prospek yang hanya punya alamat email, dan ringkasan yang ikut tersembunyi saat dokumennya ditunda. Satu lagi adalah perbedaan rancangan di atas.
+
+## Hasil tes
+- **820 tes di dua salinan database, tidak ada yang gagal pada hasil akhirnya.** 355 di Insights dan modul peran, 325 di WhatsApp, dasbor, penawaran, kendali penjualan, kinerja, dan AI-Native, serta 140 di MCP, pencocokan tagihan, helpdesk, dan tindak lanjut faktur.
+- Satu tes bundel kehabisan waktu 12 detik saat mesin sedang padat, lalu lulus saat diulang.
+- Sesudah satu perbaikan teks tombol, tes Insights dan aturan operasional dijalankan lagi dan lulus.
+- Pembaruan dari salinan versi lama berjalan tanpa galat: 11 aturan baru aktif, dan `po_late` naik ke versi 2 tepat sekali.
+- Layar dilihat sebagai manajer produksi dan akuntan: pemesanan ulang, stok kurang, pembayaran yang ditutup lalu disimpan, mode gelap, dan ponsel 375 px.
+
+---
+
 # PR_TERAKHIR — Insights menjadi pusat tindakan, Rilis 1 (`clickerp_insights`, `clickerp_roles`, `clickerp_wa_hub`)
 
 Digabung ke `master` dan dipasang di database `clickerp` pada 24 Desember 2026 (cadangan: `~/ClickERP-backups/clickerp-20261224-2147-sebelum-insights.dump` dan `-filestore.tar.gz`). 78 aturan lama tidak berubah, 4 aturan baru aktif; jumlah penawaran, faktur, dan kontak sebelum dan sesudahnya sama. Rancangan: `docs/insights/CETAK_BIRU_ACTION_CENTER.md`. Rincian: `docs/insights/README.md` dan `docs/insights/TEKNIS.md` bagian 6.

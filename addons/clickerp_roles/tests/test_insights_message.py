@@ -93,7 +93,7 @@ class TestWhatsApp(MessageCase):
         actions = {x['key']: x for x in self.env['clickerp.insight.workspace'].with_user(self.sales).get_detail(row.id)['actions']}
         self.assertTrue(actions['message:whatsapp']['blocked'])
         self.assertEqual((actions['message:email']['best'], actions['message:email']['blocked']), (False, ''), 'masih bisa, tetapi tidak menyuruh menghubungi dua kali')
-        self.assertIn('sudah dihubungi', actions['message:email']['effect'])
+        self.assertIn('Sudah dihubungi', actions['message:email']['effect'])
         item = next(i for i in self.env['clickerp.insight'].with_user(self.sales).get_feed()['items'] if i['id'] == row.id)
         self.assertEqual((item['primary'], item['waiting']), (False, 'Pesan WhatsApp: antre'), 'lampu menampilkan kemajuannya, bukan tombolnya')
         self.env['clickerp.wa.outbox.event']._cron_process()

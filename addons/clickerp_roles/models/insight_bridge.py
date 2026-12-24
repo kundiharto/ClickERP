@@ -240,3 +240,21 @@ class ApprovalRequest(models.Model):
             if run is not None:
                 run._cancelled(self.env.user)
         return res
+
+
+# ---------------------------------------------------------------------- tombol dokumen yang dipanggil dari rekomendasi
+class SaleOrder(models.Model):
+    _inherit = 'sale.order'
+
+    def action_insight_invoice(self):
+        """Layar pilihan faktur yang sama dengan tombol di pesanan."""
+        self.ensure_one()
+        return {**self.env['ir.actions.act_window']._for_xml_id('sale.action_view_sale_advance_payment_inv'), 'context': {'active_model': self._name, 'active_id': self.id, 'active_ids': self.ids}}
+
+
+class Orderpoint(models.Model):
+    _inherit = 'stock.warehouse.orderpoint'
+
+    def action_insight_replenish(self):
+        self.ensure_one()
+        return self.with_company(self.company_id).action_replenish()

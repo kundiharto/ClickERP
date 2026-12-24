@@ -99,6 +99,11 @@ class Insight(models.Model):
         now = fields.Datetime.now()
         labels = dict(STATES)
         for rec in self.sudo():
+            open_before = rec.state not in CLOSED
+            if state in CLOSED:
+                rec._finish_screens()       # layar yang sudah disimpan jangan dicatat kedaluwarsa
+                if open_before and rec.state in CLOSED:
+                    continue                # hasilnya sudah menutup rekomendasi ini
             if rec.state == state and state not in ('snoozed',):
                 continue
             stamp = {'seen_at': now} if state == 'seen' else {'acted_at': now} if state == 'actioned' else {}
@@ -109,6 +114,10 @@ class Insight(models.Model):
                 stamp.update(closed_at=False, active=True, close_reason=False)
             rec.env['clickerp.insight.log']._add(rec, 'status', labels[state] + (f': {reason}' if reason else ''), {'from': rec.state, 'to': state})
             rec.write({'state': state, **stamp, **vals})
+
+    def _finish_screens(self):
+        """Dicari langsung, bukan lewat `run_ids`, supaya urutan catatannya di cache pemanggil tidak berubah."""
+        self.env['clickerp.insight.action.run'].sudo().search([('insight_id', 'in', self.ids), ('state', 'in', DRAFT), ('workflow', '!=', False)])._finish()
 
     def _own(self):
         for rec in self:
@@ -231,6 +240,15 @@ class Insight(models.Model):
         run = self.run_ids.filtered(lambda r: r.state in BUSY)[:1]
         return f'{run.name}: {dict(RUN_STATES)[run.state].lower()}' if run else ''
 
+    def _uncovered(self):
+        """Buang ringkasan yang setiap dokumennya sudah punya rekomendasi sendiri untuk pengguna ini. Barisnya tetap ada di Analitik."""
+        user, out = self.env.user, self
+        for row in self.filtered(lambda i: not i.res_id and i.user_id == user and i.code in registry.COVERS):
+            live = self.sudo().search([('user_id', '=', user.id), ('res_model', '=', row.res_model), ('res_id', '!=', False), ('code', 'in', sorted(registry.COVERS[row.code]))]).mapped('res_id')
+            if live and row.res_model in self.env and self.env[row.res_model].has_access('read') and not self.env[row.res_model].search_count([*(row.domain or []), ('id', 'not in', live)], limit=1):
+                out -= row
+        return out
+
     @api.model
     def get_feed(self, force=False):
         user = self.env.user
@@ -239,7 +257,7 @@ class Insight(models.Model):
         mine = [('user_id', '=', user.id), ('state', 'in', SHOWN)]
         if force:
             self.env['clickerp.insight.engine'].sudo()._recheck(self.sudo().search([*mine, ('res_id', '!=', False)], limit=100))
-        items = sorted(self.search(mine), key=lambda i: (SEVERITY_ORDER[i.severity], i.rank if i.res_id else 99, -i.amount, i.id))
+        items = sorted(self.search(mine)._uncovered(), key=lambda i: (SEVERITY_ORDER[i.severity], i.rank if i.res_id else 99, -i.amount, i.id))
         return {
             'items': [{
                 'id': i.id, 'code': i.code, 'title': i.title, 'body': i.body or '', 'severity': i.severity,

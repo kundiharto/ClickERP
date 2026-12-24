@@ -111,7 +111,7 @@ class InsightContext(models.AbstractModel):
     @api.model
     def _card(self, record):
         process, subject = registry.process_of(record._name), registry.SUBJECTS.get(record._name)
-        out = {'model': record._name, 'id': record.id, 'name': registry.name_of(record), 'type': subject.label if subject else self.env['ir.model']._get(record._name).name, 'stage': '', 'days': None, 'owner': '', 'stalled': False}
+        out = {'model': record._name, 'id': record.id, 'name': registry.name_of(record), 'type': registry.label_of(record) if subject else self.env['ir.model']._get(record._name).name, 'stage': '', 'days': None, 'owner': '', 'stalled': False}
         if process:
             state = self.env['clickerp.insight.process'].sudo()._states(record.sudo())[record.id]
             spec = process.stages.get(state['stage'])

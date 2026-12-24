@@ -1,9 +1,12 @@
 """Dokumen, data, hubungan, dan tombol yang dikenal ClickERP Insights. Semuanya dibaca dari model yang sudah ada; tidak ada salinan data bisnis."""
+from datetime import UTC
 from statistics import median
+from zoneinfo import ZoneInfo
 
 from odoo import fields
 
-from odoo.addons.clickerp_insights.lib.registry import add_fact, add_subject, add_workflow
+from odoo.addons.clickerp_insights.lib.registry import add_cover, add_fact, add_scope, add_subject, add_workflow
+from odoo.addons.clickerp_pi_core.models.util import pi_timezone
 
 COST_GROUP = ('clickerp_pi_core.group_pi_cost',)
 SIMILAR = 20        # pekerjaan serupa minimum sebelum menyebut peluang terlambat
@@ -17,6 +20,11 @@ def days_since(moment):
     if not moment:
         return None
     return (today() - fields.Date.to_date(moment)).days
+
+
+def local_day(record, moment):
+    """Tanggal menurut jam perusahaan. Tanpa ini, jadwal pukul 06.00 WIB tampil sebagai hari sebelumnya."""
+    return moment.replace(tzinfo=UTC).astimezone(ZoneInfo(str(pi_timezone(record.env, record.company_id or None)))).date() if moment else None
 
 
 def each(fn):
@@ -214,10 +222,23 @@ add_fact('purchase.order', 'total', 'Nilai pesanan', 'money', path='amount_total
 add_fact('purchase.order', 'supplier', 'Pemasok', 'text', path='partner_id.name')
 add_fact('purchase.order', 'planned', 'Rencana datang', 'date', path='date_planned')
 add_fact('purchase.order', 'receipt', 'Penerimaan barang', 'selection', path='receipt_status')
+add_fact('purchase.order', 'quiet_days', 'Hari tanpa kabar pemasok', 'days', compute=lambda records: supplier_quiet(records),
+         help='Dihitung dari pengiriman permintaan harga atau email terakhir pada dokumennya. Kosong bila belum dikirim. Kontak lewat telepon tidak terbaca.')
 add_fact('purchase.order', 'anomaly', 'Temuan harga janggal', 'number', compute=each(lambda r: len(open_anomalies(r))), reads=(open_anomalies,), source=lambda r: open_anomalies(r)[:1],
          detail=lambda r: (open_anomalies(r)[:1].explanation or '')[:200])
 add_fact('purchase.order', 'supplier_status', 'Status persetujuan pemasok', 'selection', selection=[('draft', 'Draf'), ('under_review', 'Ditinjau'), ('approved', 'Disetujui'), ('suspended', 'Ditangguhkan'), ('rejected', 'Ditolak')],
          compute=each(lambda r: supplier_profile(r).state), reads=(lambda r: supplier_profile(r),), source=lambda r: supplier_profile(r))
+
+
+def supplier_quiet(records):
+    """Hari sejak permintaan harga dikirim, atau sejak email terakhir ke pemasoknya. Kosong bila pemasoknya sudah membalas: giliran kita yang memproses."""
+    sent = records.filtered(lambda r: r.state == 'sent')
+    states, out = records.env['clickerp.insight.process']._states(sent) if sent else {}, dict.fromkeys(records.ids)
+    for rec in sent:
+        last = max([states[rec.id]['since'], *contacts(rec)])
+        reply = link(rec.env, 'mail.message', [('model', '=', rec._name), ('res_id', '=', rec.id), ('message_type', '=', 'email')], order='date desc', limit=1).date
+        out[rec.id] = None if waiting_reply(rec) or reply and reply >= last else days_since(last)
+    return out
 
 
 def supplier_profile(record):
@@ -246,6 +267,67 @@ add_fact('sale.order', 'reply_days', 'Balasan WhatsApp menunggu (hari)', 'days',
          detail=lambda r: waiting_reply(r).reply_summary or '')
 add_fact('sale.order', 'anomaly', 'Temuan diskon janggal', 'number', compute=each(lambda r: len(open_anomalies(r))), reads=(open_anomalies,), source=lambda r: open_anomalies(r)[:1],
          detail=lambda r: (open_anomalies(r)[:1].explanation or '')[:200])
+
+
+def billable_since(order):
+    """Sejak kapan pesanan ini boleh difakturkan. Tiap baris dihitung dari pengiriman terakhirnya, atau dari tanggal pesanan bila tidak menunggu pengiriman; yang paling lama yang dipakai.
+
+    Jasa yang ditagih menurut hasilnya tidak mencatat tanggal selesai, jadi memakai perubahan terakhir barisnya."""
+    dates = []
+    for line in billable_lines(order):
+        if line.product_id.invoice_policy == 'delivery':
+            dates.append(max(line.move_ids.filtered(lambda m: m.state == 'done').mapped('date'), default=line.write_date))
+        else:
+            dates.append(order.date_order)
+    return min(dates) if dates else None
+
+
+def billable_lines(order):
+    """Baris yang masih harus ditagih. Uang muka dan barang yang diretur bernilai minus, jadi tidak ikut: yang diperlukan potongan atau nota kredit."""
+    return order.order_line.filtered(lambda l: not l.display_type and not l.is_downpayment and l.invoice_status == 'to invoice' and l.qty_to_invoice > 0)
+
+
+def billable_amount(order):
+    """Nilai yang siap ditagih sebelum pajak, sesudah dikurangi uang muka yang sudah difakturkan."""
+    total = sum(billable_lines(order).mapped('untaxed_amount_to_invoice')) + sum(order.order_line.filtered('is_downpayment').mapped('untaxed_amount_to_invoice'))
+    return order.currency_id._convert(max(total, 0), order.company_id.currency_id, order.company_id, today())
+
+
+add_scope('sale.order', 'billing', label='Pesanan Penjualan', kind=[('state', '=', 'sale')], amount='order_total', base=[('state', '=', 'sale'), ('invoice_status', '=', 'to invoice'), ('is_subscription', '=', False)])
+add_fact('sale.order', 'order_total', 'Nilai pesanan', 'money', path='amount_total', scope='billing')
+add_fact('sale.order', 'uninvoiced', 'Siap ditagih, sebelum pajak', 'money', compute=each(billable_amount), scope='billing', help='Menurut jumlah yang boleh ditagih sekarang, sesudah dikurangi uang muka.')
+add_fact('sale.order', 'billable_days', 'Hari sejak boleh difakturkan', 'days', compute=each(lambda r: days_since(billable_since(r))), scope='billing',
+         help='Dihitung dari pengiriman terakhir, atau dari tanggal pesanan bila fakturnya tidak menunggu pengiriman. Langganan tidak ikut karena ditagih otomatis.')
+
+# ---------------------------------------------------------------------- prospek
+def touched(records):
+    """ID prospek yang sudah punya pesan keluar atau aktivitas yang selesai."""
+    ids = records.ids
+    chats = link(records.env, 'clickerp.wa.dispatch.log', [('res_model', '=', 'crm.lead'), ('res_id', 'in', ids), ('state', 'in', ('sent', 'delivered', 'read'))])
+    mails = link(records.env, 'mail.message', [('model', '=', 'crm.lead'), ('res_id', 'in', ids), '|', ('mail_activity_type_id', '!=', False), ('notification_ids', 'any', [
+        ('notification_type', '=', 'email'), ('notification_status', '=', 'sent'), '|', ('res_partner_id', '=', False), ('res_partner_id.partner_share', '=', True)])])
+    return {*chats.mapped('res_id'), *mails.mapped('res_id')}
+
+
+def untouched(records):
+    done = touched(records)
+    return {rec.id: None if rec.id in done else days_since(rec.create_date) for rec in records}
+
+
+def was_touched(records):
+    done = touched(records)
+    return {rec.id: rec.id in done for rec in records}
+
+
+add_subject('crm.lead', label='Prospek', domain='sales', amount='value', base=[('active', '=', True), ('won_status', '=', 'pending')], people={'owner': lambda r: r.user_id})
+add_fact('crm.lead', 'value', 'Perkiraan nilai', 'money', path='expected_revenue')
+add_fact('crm.lead', 'kind', 'Jenis', 'selection', path='type')
+add_fact('crm.lead', 'crm_stage', 'Tahap', 'text', path='stage_id.name')
+add_fact('crm.lead', 'untouched_days', 'Hari belum tercatat dihubungi', 'days', compute=untouched,
+         help='Dihitung sejak prospek masuk. Kosong bila sudah ada WhatsApp atau email keluar, atau aktivitas yang diselesaikan. Telepon terbaca bila dicatat sebagai aktivitas.')
+add_fact('crm.lead', 'touched', 'Pernah tercatat dihubungi', 'boolean', compute=was_touched)
+add_fact('crm.lead', 'still_days', 'Hari di tahap yang sama', 'days', compute=each(lambda r: days_since(r.date_last_stage_update or r.create_date)))
+add_fact('crm.lead', 'planned', 'Ada aktivitas terjadwal', 'boolean', compute=each(lambda r: bool(r.activity_ids)))
 
 # ---------------------------------------------------------------------- pelanggan
 def order_gaps(partner):
@@ -287,8 +369,13 @@ def late_share(record):
     return 100 * late / len(paid) if len(paid) >= 5 else None
 
 
+def buyers(move):
+    """Pembeli pesanan di balik tagihan ini; bila tidak ada pesanannya, yang mencatat tagihannya."""
+    return move.invoice_line_ids.purchase_line_id.order_id.user_id or move.create_uid
+
+
 add_subject('account.move', label='Faktur Pelanggan', domain='finance', amount='residual', base=[('move_type', '=', 'out_invoice'), '|', ('state', '=', 'draft'), '&', ('state', '=', 'posted'), ('payment_state', 'in', ('not_paid', 'partial'))],
-            people={'owner': lambda r: r.invoice_user_id, 'requester': lambda r: r.create_uid, 'approver': lambda r: approvers(linked_requests(r))})
+            people={'owner': lambda r: r.invoice_user_id, 'requester': lambda r: r.create_uid, 'approver': lambda r: approvers(linked_requests(r)), 'counterpart': lambda r: buyers(r) if r.move_type == 'in_invoice' else r.env['res.users']})
 add_fact('account.move', 'residual', 'Sisa tagihan', 'money', path='amount_residual_signed')
 add_fact('account.move', 'customer', 'Pelanggan', 'text', path='partner_id.name')
 add_fact('account.move', 'due', 'Jatuh tempo', 'date', path='invoice_date_due')
@@ -298,6 +385,82 @@ add_fact('account.move', 'late_share', 'Kebiasaan bayar terlambat', 'percent', k
          detail=lambda r: '%s dari %s faktur setahun terakhir' % (late_history(r)[0], len(late_history(r)[1])), help='Kosong bila faktur lunasnya kurang dari lima.')
 add_fact('account.move', 'reply_days', 'Balasan WhatsApp menunggu (hari)', 'days', compute=each(lambda r: days_since(waiting_reply(r).replied_at)), reads=(waiting_reply,), source=lambda r: waiting_reply(r),
          detail=lambda r: waiting_reply(r).reply_summary or '')
+
+def next_due(move):
+    """Jatuh tempo cicilan terdekat yang belum lunas. Tanggal di dokumennya hanya menyebut cicilan terakhir."""
+    lines = move.line_ids.filtered(lambda l: l.account_id.account_type == 'liability_payable' and not l.reconciled and l.date_maturity)
+    return min(lines.mapped('date_maturity'), default=move.invoice_date_due)
+
+
+add_scope('account.move', 'bill', label='Tagihan Pemasok', kind=[('move_type', '=', 'in_invoice')], amount='payable', base=[('move_type', '=', 'in_invoice'), ('state', '=', 'posted'), ('payment_state', 'in', ('not_paid', 'partial'))])
+add_fact('account.move', 'payable', 'Sisa yang harus dibayar', 'money', compute=each(lambda r: abs(r.amount_residual_signed)), scope='bill')
+add_fact('account.move', 'vendor', 'Pemasok', 'text', path='partner_id.name', scope='bill')
+add_fact('account.move', 'bill_due', 'Jatuh tempo tagihan', 'date', compute=each(next_due), scope='bill', help='Cicilan terdekat yang belum lunas.')
+add_fact('account.move', 'held', 'Pembayaran ditahan', 'boolean', path='match_hold', scope='bill', detail=lambda r: (r.match_issues or '').split('\n')[0][:200],
+         help='Tagihannya tidak cocok dengan pesanan atau barang yang diterima.')
+add_fact('account.move', 'held_why', 'Sebab ditahan', 'text', compute=each(lambda r: ((r.match_issues or '').split('\n')[0] or 'tidak ada pesanan pembelian') if r.match_hold else None), scope='bill')
+
+# ---------------------------------------------------------------------- gudang: pengiriman dan pemesanan ulang
+def unreserved(picking):
+    """Barang yang belum tersedia untuk pengiriman ini."""
+    return picking.move_ids.filtered(lambda m: m.state in ('waiting', 'confirmed', 'partially_available'))
+
+
+def lacking(picking):
+    moves = unreserved(picking)
+    return ', '.join('%s (kurang %g %s)' % (m.product_id.name, m.product_uom_qty - m.quantity, m.uom_id.name) for m in moves[:3]) + (' dan %s barang lain' % (len(moves) - 3) if len(moves) > 3 else '')
+
+
+add_subject('stock.picking', label='Pengiriman', domain='operation', base=[('picking_type_code', '=', 'outgoing'), ('location_dest_id.usage', '=', 'customer'), ('state', 'in', ('waiting', 'confirmed', 'assigned'))], people={
+    'owner': lambda r: r.user_id, 'counterpart': lambda r: r.sale_id.user_id})
+add_fact('stock.picking', 'scheduled', 'Jadwal kirim', 'date', compute=each(lambda r: local_day(r, r.scheduled_date)))
+add_fact('stock.picking', 'customer', 'Penerima', 'text', compute=each(lambda r: r.partner_id.name or 'pelanggan'), reads=(lambda r: r.partner_id,))
+add_fact('stock.picking', 'order', 'Dokumen asal', 'text', path='origin')
+add_fact('stock.picking', 'condition', 'Keadaan', 'selection', path='state')
+add_fact('stock.picking', 'reserved', 'Semua barang tersedia', 'boolean', compute=each(lambda r: not unreserved(r)))
+add_fact('stock.picking', 'lacking', 'Barang yang belum tersedia', 'text', compute=each(lacking))
+
+
+def reorder_base():
+    return [('trigger', '=', 'manual'), ('qty_to_order', '>', 0), '|', ('snoozed_until', '=', False), ('snoozed_until', '<=', today())]
+
+
+def supply_kind(orderpoint):
+    kinds = set(orderpoint.rule_ids.mapped('action'))
+    return next((k for k in ('buy', 'manufacture') if k in kinds), 'other')
+
+
+def reorder_supplier(orderpoint):
+    return orderpoint.effective_vendor_id
+
+
+def reorder_qty(orderpoint):
+    """Jumlah yang akan benar-benar dipesan tombol resminya: isian manual, atau sampai batas maksimum."""
+    return orderpoint.qty_to_order_manual or orderpoint.qty_to_order_to_max
+
+
+add_subject('stock.warehouse.orderpoint', label='Titik Pesan Ulang', domain='operation', base=reorder_base, name=lambda r: r.sudo().product_id.display_name)
+add_fact('stock.warehouse.orderpoint', 'to_order', 'Jumlah yang perlu dipesan', 'number', compute=each(reorder_qty))
+add_fact('stock.warehouse.orderpoint', 'forecast', 'Perkiraan stok', 'number', path='qty_forecast', help='Stok sekarang ditambah yang akan datang dan dikurangi yang sudah dipesan pelanggan.')
+add_fact('stock.warehouse.orderpoint', 'minimum', 'Batas minimum', 'number', path='product_min_qty')
+add_fact('stock.warehouse.orderpoint', 'need_by', 'Harus dipesan sebelum', 'date', path='deadline_date')
+add_fact('stock.warehouse.orderpoint', 'place', 'Lokasi', 'text', path='location_id.display_name')
+add_fact('stock.warehouse.orderpoint', 'supplier', 'Pemasok', 'text', compute=each(lambda r: reorder_supplier(r).name), reads=(reorder_supplier,))
+add_fact('stock.warehouse.orderpoint', 'supply', 'Cara memenuhi', 'selection', compute=each(supply_kind), selection=[('buy', 'Dibeli'), ('manufacture', 'Diproduksi'), ('other', 'Lainnya')])
+
+# ---------------------------------------------------------------------- layanan
+def open_targets(ticket):
+    """Target yang belum tercapai. Yang sudah lewat tetap ikut, karena tiketnya sendiri hanya menyimpan tenggat yang masih berjalan."""
+    return ticket.sla_ids.filtered(lambda s: s.deadline and not s.reached_on and s.status in ('ongoing', 'failed'))
+
+
+add_subject('clickerp.helpdesk.ticket', label='Tiket Layanan', domain='service', base=[('closed', '=', False)], people={'owner': lambda r: r.user_id})
+add_fact('clickerp.helpdesk.ticket', 'customer', 'Pelanggan', 'text', path='partner_id.name')
+add_fact('clickerp.helpdesk.ticket', 'team', 'Tim', 'text', path='team_id.name')
+add_fact('clickerp.helpdesk.ticket', 'has_owner', 'Sudah ada petugas', 'boolean', compute=each(lambda r: bool(r.user_id)))
+add_fact('clickerp.helpdesk.ticket', 'age', 'Umur tiket (hari)', 'days', compute=each(lambda r: days_since(r.create_date)))
+add_fact('clickerp.helpdesk.ticket', 'target', 'Target penyelesaian', 'date', compute=each(lambda r: local_day(r, min(open_targets(r).mapped('deadline'), default=None))), help='Target terdekat yang belum tercapai, termasuk yang sudah lewat.')
+add_fact('clickerp.helpdesk.ticket', 'missed', 'Sudah melewati target', 'boolean', compute=each(lambda r: any(s.status == 'failed' or s.deadline < fields.Datetime.now() for s in open_targets(r))))
 
 # ---------------------------------------------------------------------- markom dan penerbitan
 add_subject('pi.creative.request', label='Permintaan Materi', domain='marketing', base=[('state', 'in', ('new', 'brief_ready', 'in_production', 'review', 'revision'))], people={
@@ -364,4 +527,30 @@ add_workflow('sale.order', 'action_quote_revise', 'Buat Revisi', opens=True, rea
              ask=lambda r: f'{r.name} masih berlaku. Selama revisinya disusun, pelanggan tidak bisa menyetujui versi yang sudah dikirim. Lanjutkan?' if days_left(r) is None or days_left(r) >= 0 else False)
 add_workflow('product.template', 'action_pi_submit_review', 'Ajukan Tinjauan Produk', ready=lambda r: False if r.pi_state == 'candidate' else 'Produknya sudah ditinjau.')
 add_workflow('pi.offer.version', 'action_request_revalidation', 'Minta Revalidasi Harga')
+add_workflow('sale.order', 'action_insight_invoice', 'Buat Faktur', makes=lambda r: r.invoice_ids, ready=lambda r: False if r.state == 'sale' and r.invoice_status == 'to invoice' else 'Tidak ada lagi yang bisa difakturkan.')
+add_workflow('account.move', 'action_register_payment', 'Catat Pembayaran', makes=lambda r: r.matched_payment_ids | r.reconciled_payment_ids,
+             ready=lambda r: 'Pembayarannya ditahan: %s.' % ((r.match_issues or '').split('\n')[0] or 'tidak ada pesanan pembelian') if r.match_hold else False if r.state == 'posted' and r.payment_state in ('not_paid', 'partial') else 'Tidak ada sisa yang harus dibayar.')
+add_workflow('stock.picking', 'action_assign', 'Cek Ketersediaan', ready=lambda r: False if r.state in ('confirmed', 'assigned') else 'Pengirimannya masih menunggu proses gudang sebelumnya, atau sudah selesai.',
+             short=lambda r: 'Stok belum cukup: %s.' % lacking(r) if unreserved(r) else False)
+add_workflow('stock.warehouse.orderpoint', 'action_insight_replenish', 'Buat Permintaan Pembelian', ready=lambda r: reorder_problem(r),
+             ask=lambda r: f'Buat draf permintaan pembelian {reorder_qty(r):g} {r.uom_id.name} {r.product_id.display_name} ke {reorder_supplier(r).name}?')
+
+
+def reorder_problem(orderpoint):
+    if orderpoint.qty_to_order <= 0:
+        return 'Stoknya sudah cukup atau sudah dipesan.'
+    if supply_kind(orderpoint.sudo()) != 'buy':
+        return 'Barang ini tidak dipenuhi dengan membeli.'
+    return False if reorder_supplier(orderpoint) else 'Pemasok barang ini belum diisi di data produknya.'
+
+
+# ---------------------------------------------------------------------- ringkasan yang digantikan rekomendasi per dokumen
+add_cover('stale_quotations', 'quote_no_reply', 'quote_expiring', 'quote_expired')
+add_cover('invoices_overdue', 'invoice_overdue')
+add_cover('payment_risk', 'invoice_overdue')
+add_cover('bills_due_soon', 'bill_due', 'bill_held')
+add_cover('stale_leads', 'lead_still', 'lead_untouched')
+add_cover('helpdesk_unassigned', 'ticket_unassigned')
+add_cover('helpdesk_sla_failed', 'ticket_due')
+
 add_workflow('purchase.order', 'button_confirm', 'Konfirmasi Pesanan', sensitive=True, ready=lambda r: False if r.state in ('draft', 'sent') else 'Pesanannya sudah diproses.')

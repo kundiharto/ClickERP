@@ -2,7 +2,7 @@
 
 [← Insights](README.md) · [Rujukan teknis](TEKNIS.md)
 
-**Status:** disetujui 24 Desember 2026, termasuk ketiga usulan di bagian 8. Rilis 1 selesai di cabang `feat/insights-tindakan`; keadaannya ada di [Rujukan teknis](TEKNIS.md#6-registri-tindakan). Diaudit pada `268f432`, 24 Desember 2026.
+**Status:** disetujui 24 Desember 2026, termasuk ketiga usulan di bagian 8. Rilis 1 sudah dipasang, dan rancangan Rilis 2 ada di [halaman terpisah](CETAK_BIRU_RILIS_2.md); keadaannya ada di [Rujukan teknis](TEKNIS.md#6-registri-tindakan). Diaudit pada `268f432`, 24 Desember 2026.
 
 ## 1. Tujuan
 

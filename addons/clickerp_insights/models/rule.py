@@ -306,6 +306,9 @@ class InsightRule(models.Model):
         unknown = [c for c in self._facts_used() if c not in facts]
         if unknown:
             raise UserError(_('Data ini tidak tersedia untuk dokumen tersebut: %s.', ', '.join(unknown)))
+        scopes = registry.scopes_in(self.subject, self._facts_used())
+        if len(scopes) > 1:
+            raise UserError(_('Aturan ini mencampur data %s. Buat aturan terpisah untuk masing-masing.', _(' dan ').join(registry.SCOPES[(self.subject, s)].label for s in scopes)))
         if self.due_fact and facts[self.due_fact]['type'] != 'date':
             raise UserError(_('Tenggat harus berasal dari data bertipe tanggal.'))
         if self.date_from and self.date_to and self.date_to < self.date_from:

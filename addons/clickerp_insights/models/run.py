@@ -166,7 +166,7 @@ class InsightActionRun(models.Model):
             return {'ok': True, 'state': previous.state, 'message': previous.result or previous.name, 'open': False, 'repeat': True, 'run': previous.id}
         spec, now = act._spec(insight.res_model, insight.workflow), fields.Datetime.now()
         vals = {'name': self._label(act, spec, record, values), 'insight_id': insight.id, 'action_id': act.id, 'version': spec.version if spec else handler.version,
-                'level': str(registry.PREPARE if spec and spec.opens else handler.level), 'workflow': insight.workflow if code == 'workflow' else False, 'channel': values.get('channel') or False,
+                'level': str(registry.PREPARE if spec and (spec.opens or spec.makes) else handler.level), 'workflow': insight.workflow if code == 'workflow' else False, 'channel': values.get('channel') or False,
                 'user_id': self.env.uid, 'company_id': insight.company_id.id, 'res_model': insight.res_model, 'res_id': insight.res_id, 'res_name': insight.res_name, 'values': values,
                 'idempotency_key': digest, 'checked_at': now}
         if not reason:
@@ -174,8 +174,12 @@ class InsightActionRun(models.Model):
                 self._guard(insight, act, record, values)
             except (UserError, AccessError) as error:
                 reason = str(error)
+        if previous.state == 'done':        # pemeriksaan ulang menemukan layarnya sudah disimpan
+            return {'ok': True, 'state': 'done', 'message': previous.result or previous.name, 'open': False, 'repeat': True, 'run': previous.id}
         if reason:
             return self._refuse(insight, previous, vals, reason)
+        if spec and spec.makes:
+            vals['values'] = {**values, 'known': self._made(spec, record).ids}
         if act._sensitive(record, insight.workflow) and not previous.approved_by:
             run = self._create_once({**vals, 'state': 'waiting', 'result': _('Menunggu persetujuan')})
             opened = run.with_env(self.env)._submit_for_approval()
@@ -184,13 +188,15 @@ class InsightActionRun(models.Model):
         question = spec.ask(record) if spec and spec.ask else False
         if question and confirmed is not True:
             return {'ok': False, 'state': 'ask', 'message': question, 'open': False, 'run': False}
-        if handler.confirm == 'screen':
+        if self._on_screen(handler, spec):
             return self._prepare(insight, handler, record, values, previous, vals)
         outcome = self._perform(handler, record, values)
         run = self._create_once({**vals, 'state': 'done' if outcome['ok'] else 'failed', 'result': outcome['text'], 'finished_at': fields.Datetime.now()})
         self._log(run)
         if outcome['ok']:
             run._settle(light=outcome.get('light'))
+        elif outcome.get('changed'):
+            self.env['clickerp.insight.engine'].sudo()._recheck(insight.sudo())     # tujuannya belum tercapai, tetapi datanya sudah berubah
         return {'ok': outcome['ok'], 'state': run.state, 'message': outcome['text'], 'open': outcome.get('open') or False, 'run': run.id}
 
     @api.model
@@ -311,7 +317,33 @@ class InsightActionRun(models.Model):
         return changed
 
     def _pull(self):
-        """Baca lagi hasil dari sistem pemiliknya. Diisi modul penghubung; tidak boleh menimbulkan galat."""
+        """Baca lagi hasil dari sistem pemiliknya. Ditambah modul penghubung; tidak boleh menimbulkan galat."""
+        for run in self:
+            try:
+                with self.env.cr.savepoint():
+                    run._finish()
+            except Exception:  # pylint: disable=broad-except
+                _logger.warning('Hasil layar untuk tindakan Insights %s belum terbaca', run.id, exc_info=True)
+
+    @api.model
+    def _on_screen(self, handler, spec):
+        """Tindakan ini hanya membuka layar; pengguna yang menyimpan di sana."""
+        return handler.confirm == 'screen' or bool(spec and spec.makes)
+
+    @api.model
+    def _made(self, spec, record):
+        return spec.makes(record.sudo())
+
+    def _finish(self):
+        """Layar yang dibuka dari tombol dokumen baru dihitung berhasil setelah pengguna itu sendiri menyimpan rekamannya. Buatan orang lain hanya menghilangkan kondisinya."""
+        for run in self.sudo().filtered(lambda r: r.state in DRAFT and r.workflow):
+            spec = registry.WORKFLOWS.get((run.res_model, run.workflow))
+            record = self.env[run.res_model].sudo().browse(run.res_id).exists() if run.res_model in self.env else None
+            if not spec or not spec.makes or not record:
+                continue
+            made = self._made(spec, record).filtered(lambda r: r.create_uid == run.user_id and r.id not in ((run.values or {}).get('known') or []))
+            if made:
+                run._progress('done', ', '.join(made.mapped('display_name')[:3]))
 
     def _restart(self):
         """Pengirimnya mencoba lagi pesan yang sama. Dipakai modul penghubung, bukan dari layar."""
@@ -365,7 +397,7 @@ class InsightActionRun(models.Model):
             record = me._target(insight)
             me._guard(insight, run.action_id, record, run.values)
             system(run).checked_at = fields.Datetime.now()
-            if handler.confirm == 'screen':     # penyetuju tidak mengirim apa pun; pemohon melanjutkan drafnya sendiri
+            if me._on_screen(handler, run.action_id._spec(run.res_model, run.workflow)):     # penyetuju tidak mengirim apa pun; pemohon melanjutkan drafnya sendiri
                 run._progress('confirm', _('Disetujui %s. Lanjutkan drafnya dari rekomendasi ini', decider.name), decider)
                 return
             outcome = me._perform(handler, record, run.values or {})

@@ -8,6 +8,7 @@ from odoo.addons.clickerp_insights.lib.guard import system
 
 _logger = logging.getLogger(__name__)
 DONE = 'clickerp_roles.insight_defaults'
+REVISED = {'po_late': 2}        # aturan bawaan yang penerima atau tindakannya diperbarui; hanya dipasang bila penggunanya belum pernah mengubahnya
 IN = '2000-01-01'       # tanggal lampau untuk contoh "sudah lewat"
 FAR = '2999-01-01'
 
@@ -69,7 +70,7 @@ RULES = [
       {'stage': 'pending', 'stage_days': 2}, {'stage': 'pending', 'stage_days': 0}),
     r('po_late', 'Barang terlambat datang', 'purchase.order', when(('stage', 'in', ['purchase']), ('planned', 'overdue')), 'critical',
       '{name} dari {supplier} terlambat datang', 'Rencana datang {planned}. Penerimaan: {receipt}.', 'Pengiriman ke pelanggan atau produksi bisa ikut mundur.',
-      [to('owner', 'Hubungi pemasok dan perbarui tanggal datangnya', 'activity', 'open', 'escalate'), to('owner_manager', 'Pertimbangkan pemasok pengganti bila belum ada kepastian', 'open', 'activity')],
+      [to('owner', 'Hubungi pemasok dan perbarui tanggal datangnya', 'message', 'activity', 'open', 'escalate'), to('owner_manager', 'Pertimbangkan pemasok pengganti bila belum ada kepastian', 'open', 'activity')],
       {'stage': 'purchase', 'planned': IN}, {'stage': 'purchase', 'planned': FAR}, due_fact='planned'),
     r('po_anomaly', 'Harga beli janggal belum diperiksa', 'purchase.order', when(('anomaly', '>=', 1), ('stage', 'in', ['draft', 'sent', 'to approve'])), 'critical',
       'Periksa harga {name} sebelum disetujui', 'Ada {anomaly} harga yang jauh dari kebiasaan pembelian sebelumnya.', 'Perusahaan bisa membayar lebih mahal dari yang wajar.',
@@ -122,6 +123,52 @@ RULES = [
     r('work_predicted_late', 'Pekerjaan diperkirakan terlambat', 'clickerp.sla.instance', when(('breached', 'no'), ('late_chance', '>=', 60)), 'warning',
       '{document} kemungkinan terlambat', '{late_chance} pekerjaan serupa yang sudah berjalan selama ini akhirnya melewati target. Waktu terpakai {used}.', 'Target SLA kemungkinan tidak tercapai.',
       [to('owner', 'Dahulukan pekerjaan ini', 'open', 'escalate'), to('owner_manager', 'Bantu atau alihkan sebelum lewat target', 'open')], {'breached': False, 'late_chance': 75}, {'breached': False, 'late_chance': 20}, due_fact='due', trigger='schedule', schedule_hours=2),
+    r('lead_untouched', 'Prospek belum dihubungi', 'crm.lead', when(('untouched_days', '>=', 2), ('planned', 'no')), 'warning',
+      '{name} belum tercatat dihubungi', 'Prospek ini masuk {untouched_days} lalu dan belum ada pesan, email, atau aktivitas yang tercatat.', 'Minat pelanggan cepat turun bila lama tidak ditanggapi.',
+      [to('owner', 'Hubungi hari ini dan tanyakan kebutuhannya', 'message', 'activity', 'assign', 'open')], {'untouched_days': 3, 'planned': False}, {'untouched_days': 3, 'planned': True},
+      trigger='schedule', schedule_hours=12, max_per_user=5, expected='Prospek sudah dihubungi, atau punya jadwal untuk dihubungi.'),
+    r('lead_still', 'Peluang tidak bergerak', 'crm.lead', when(('kind', 'in', ['opportunity']), ('still_days', '>=', 14), ('planned', 'no'), ('touched', 'yes')), 'info',
+      '{name} tidak bergerak selama {still_days}', 'Masih di tahap {crm_stage} dan belum ada aktivitas terjadwal. Perkiraan nilai {value}.', 'Peluang yang didiamkan biasanya hilang tanpa kabar.',
+      [to('owner', 'Jadwalkan langkah berikutnya, atau tutup peluangnya', 'activity', 'message', 'open', 'escalate')], {'kind': 'opportunity', 'still_days': 20, 'planned': False, 'touched': True}, {'kind': 'opportunity', 'still_days': 3, 'planned': False, 'touched': True},
+      trigger='schedule', schedule_hours=24, max_per_user=5, expected='Peluangnya punya langkah berikutnya, pindah tahap, atau ditutup.'),
+    r('rfq_no_reply', 'Permintaan harga belum dijawab pemasok', 'purchase.order', when(('stage', 'in', ['sent']), ('quiet_days', '>=', 5)), 'warning',
+      '{supplier} belum menjawab {name}', 'Permintaan harga ini sudah {quiet_days} tanpa kabar dari pemasok.', 'Pembelian tertunda dan barangnya bisa datang terlambat.',
+      [to('owner', 'Tanyakan jawabannya, atau minta harga ke pemasok lain', 'message', 'activity', 'open')], {'stage': 'sent', 'quiet_days': 6}, {'stage': 'sent', 'quiet_days': 1},
+      trigger='schedule', schedule_hours=12, max_per_user=5, expected='Pemasok memberi harga, atau permintaannya dibatalkan.'),
+    r('order_to_invoice', 'Pesanan siap ditagih', 'sale.order', when(('billable_days', '>=', 2)), 'warning',
+      '{name} untuk {customer} belum difakturkan', 'Sudah boleh ditagih sejak {billable_days} lalu. Yang siap ditagih {uninvoiced} sebelum pajak, dari pesanan {order_total}.', 'Uang masuk mundur selama fakturnya belum dibuat.',
+      [to('owner', 'Buat fakturnya sekarang', 'workflow', 'activity', 'open', workflow='action_insight_invoice')], {'billable_days': 3}, {'billable_days': 0},
+      trigger='schedule', schedule_hours=12, max_per_user=5, expected='Fakturnya dibuat.'),
+    r('delivery_late', 'Pengiriman terlambat', 'stock.picking', when(('scheduled', 'overdue')), 'critical',
+      '{name} ke {customer} lewat jadwal', 'Jadwal kirim {scheduled}, asal {order}. Semua barang tersedia: {reserved}.', 'Pelanggan menunggu barang yang sudah dijanjikan.',
+      [to('group', 'Kirim hari ini, atau perbarui jadwalnya', 'open', 'activity', 'message', group='stock.group_stock_user'), to('counterpart', 'Kabari pelanggan tentang jadwal barunya', 'message', 'activity', 'open')],
+      {'scheduled': IN}, {'scheduled': FAR}, due_fact='scheduled', trigger='schedule', schedule_hours=6, max_per_user=5, expected='Barangnya dikirim, atau jadwalnya diperbarui.'),
+    r('delivery_short', 'Barang belum cukup untuk dikirim', 'stock.picking', when(('condition', 'in', ['confirmed', 'assigned']), ('scheduled', 'within', 3), ('reserved', 'no')), 'warning',
+      '{name} dikirim {scheduled}, barangnya belum cukup', 'Belum tersedia: {lacking}.', 'Pengirimannya bisa mundur dari jadwal.',
+      [to('group', 'Periksa ketersediaannya, lalu minta Pembelian bila masih kurang', 'workflow', 'activity', 'open', workflow='action_assign', group='stock.group_stock_user')],
+      {'condition': 'confirmed', 'scheduled': '@+1', 'reserved': False}, {'condition': 'assigned', 'scheduled': '@+1', 'reserved': True}, due_fact='scheduled', trigger='schedule', schedule_hours=6, max_per_user=5,
+      expected='Semua barang tersedia sebelum jadwal kirimnya.'),
+    r('stock_reorder', 'Stok perlu dipesan ulang', 'stock.warehouse.orderpoint', when(('supply', 'in', ['buy']), ('to_order', '>', 0)), 'warning',
+      '{name} perlu dipesan ulang', 'Perkiraan stok {forecast}, batas minimum {minimum}. Pesan {to_order} dari {supplier} untuk {place}.', 'Barang bisa habis sebelum pasokan berikutnya datang.',
+      [to('group', 'Buat permintaan pembeliannya', 'workflow', 'open', workflow='action_insight_replenish', group='stock.group_stock_manager'),
+       to('group', 'Buat permintaan pembeliannya, atau minta pengelola stok memesan ulang', 'open', group='purchase.group_purchase_user')],
+      {'supply': 'buy', 'to_order': 10}, {'supply': 'buy', 'to_order': 0}, due_fact='need_by', trigger='schedule', schedule_hours=12, max_per_user=5, expected='Permintaan pembeliannya dibuat.'),
+    r('bill_due', 'Tagihan pemasok jatuh tempo', 'account.move', both(when(('held', 'no')), when(('bill_due', 'overdue'), ('bill_due', 'within', 3), match='any')), 'warning',
+      'Tagihan {vendor} jatuh tempo {bill_due}', 'Nomor {name}, sisa {payable}.', 'Terlambat membayar bisa kena denda atau menahan pasokan berikutnya.',
+      [to('group', 'Jadwalkan atau catat pembayarannya', 'workflow', 'activity', 'open', workflow='action_register_payment', group='account.group_account_invoice')], {'held': False, 'bill_due': '@+2'}, {'held': False, 'bill_due': '@+20'},
+      due_fact='bill_due', trigger='schedule', schedule_hours=24, max_per_user=5, expected='Pembayarannya tercatat.'),
+    r('bill_held', 'Pembayaran pemasok ditahan', 'account.move', both(when(('held', 'yes')), when(('bill_due', 'overdue'), ('bill_due', 'within', 7), match='any')), 'warning',
+      'Tagihan {name} dari {vendor} belum bisa dibayar', 'Sebabnya: {held_why}. Jatuh tempo {bill_due}, sisa {payable}.', 'Pembayaran tetap tertahan sampai perbedaannya diselesaikan.',
+      [to('counterpart', 'Cocokkan dengan pemasok atau bagian gudang, lalu minta koreksi tagihannya', 'open', 'activity', 'escalate')], {'held': True, 'bill_due': '@+2'}, {'held': False, 'bill_due': '@+2'},
+      due_fact='bill_due', trigger='schedule', schedule_hours=24, max_per_user=5, expected='Tagihannya cocok, atau pengecualiannya disetujui.'),
+    r('ticket_unassigned', 'Tiket belum punya petugas', 'clickerp.helpdesk.ticket', when(('has_owner', 'no'), ('age', '>=', 1)), 'warning',
+      '{name} belum ada petugasnya', 'Tiket tim {team} ini sudah menunggu {age}.', 'Pelanggan tidak mendapat jawaban selama belum ada yang memegang.',
+      [to('group', 'Tunjuk petugasnya', 'assign', 'open', group='clickerp_helpdesk.group_helpdesk_manager')], {'has_owner': False, 'age': 2}, {'has_owner': True, 'age': 2},
+      due_fact='target', trigger='schedule', schedule_hours=4, max_per_user=5, expected='Tiketnya punya petugas.'),
+    r('ticket_due', 'Tiket hampir melewati target', 'clickerp.helpdesk.ticket', when(('missed', 'yes'), ('target', 'overdue'), ('target', 'within', 1), match='any'), 'critical',
+      '{name} harus selesai {target}', 'Sudah melewati target: {missed}.', 'Target layanan ke pelanggan tidak tercapai.',
+      [to('owner', 'Selesaikan tiket ini lebih dulu', 'open', 'message', 'activity', 'escalate')], {'target': '@+1'}, {'target': '@+10', 'missed': False}, due_fact='target', trigger='schedule', schedule_hours=2, max_per_user=5,
+      expected='Tiketnya selesai, atau pelanggan sudah dikabari.'),
 ]
 
 # Nama dan bidang aturan bawaan program. Kode yang tidak ada di sini tetap terdaftar dengan nama dari kodenya.
@@ -147,6 +194,15 @@ class InsightRule(models.Model):
     _inherit = 'clickerp.insight.rule'
 
     @api.model
+    def _revision_key(self, code):
+        return f'{code}@{REVISED[code]}' if code in REVISED else code
+
+    @api.model
+    def _audience_vals(self, spec, actions):
+        return [(0, 0, {'sequence': i, 'kind': p['kind'], 'guidance': p['guidance'], 'action_id': actions[p['action']], 'alternative_ids': [(6, 0, [actions[a] for a in p['others']])], 'workflow': p['workflow'],
+                        'group_id': self.env.ref(p['group']).id if p['group'] else False}) for i, p in enumerate(spec['people'])]
+
+    @api.model
     def _install_defaults(self):
         """Dipanggil saat pemasangan dan pembaruan. Aturan yang pernah dibuat tidak disentuh lagi."""
         self._sync_code_rules(CODE_RULES)
@@ -161,9 +217,17 @@ class InsightRule(models.Model):
                 continue
             rule = rules.create({
                 'code': spec['code'], 'name': spec['name'], 'subject': spec['subject'], 'conditions': spec['conditions'], 'severity': spec['severity'], 'title': spec['title'], 'body': spec['body'], 'impact': spec['impact'], **spec['extra'],
-                'audience_ids': [(0, 0, {'sequence': i, 'kind': p['kind'], 'guidance': p['guidance'], 'action_id': actions[p['action']], 'alternative_ids': [(6, 0, [actions[a] for a in p['others']])], 'workflow': p['workflow'],
-                                         'group_id': self.env.ref(p['group']).id if p['group'] else False}) for i, p in enumerate(spec['people'])],
+                'audience_ids': self._audience_vals(spec, actions),
                 'test_ids': [(0, 0, {'name': 'Memenuhi syarat', 'given': spec['yes'], 'expected': True}), (0, 0, {'name': 'Tidak memenuhi syarat', 'given': spec['no'], 'expected': False})]})
             rule.action_activate()
-            done.add(spec['code'])
+            done.update({spec['code'], self._revision_key(spec['code'])})
+        for spec in RULES:
+            key = self._revision_key(spec['code'])
+            if spec['code'] not in REVISED or key in done:
+                continue
+            rule = rules.search([('code', '=', spec['code']), ('state', '=', 'active')])
+            if rule and len(rule.version_ids) == 1 and not rule.has_changes:
+                rule.audience_ids = [(5, 0, 0), *self._audience_vals(spec, actions)]
+                rule.action_activate()
+            done.add(key)
         params.set_str(DONE, ','.join(sorted(done)))

@@ -10,6 +10,7 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 - **Insights bisa langsung ditindaklanjuti sampai selesai.** Kirim WhatsApp, email, pengingat faktur, atau buat revisi dari rekomendasinya, lalu lihat hasilnya di tempat yang sama. Pesan baru disebut berhasil setelah pengirimnya memastikan. Belum diuji dengan OmniCRM dan server email yang sebenarnya. [Panduan](docs/insights/README.md#mengirim-pesan-dan-melihat-hasilnya)
 - **Empat saran baru untuk penjualan dan piutang.** Penawaran yang 5 hari tanpa jawaban, hampir berakhir, atau sudah berakhir, dan faktur lewat jatuh tempo yang belum diingatkan. Batas harinya bisa diubah di layar Aturan. [Panduan](docs/insights/README.md#aturan-bawaan)
+- **Insights untuk pekerjaan sehari-hari di luar penjualan.** Sebelas saran baru: prospek yang belum dihubungi, permintaan harga tanpa jawaban, pesanan yang siap ditagih, pengiriman terlambat atau kurang barang, stok yang perlu dipesan ulang, tagihan pemasok, dan tiket. Tombolnya membuka layar faktur atau pembayaran, memeriksa stok, atau membuat draf pembelian; uang dan pengiriman barang tetap Anda sahkan sendiri. [Panduan](docs/insights/README.md#aturan-bawaan)
 - **Riwayat revisi penawaran.** Klik **Buat Revisi** untuk mengubah penawaran terkirim tanpa membuat dokumen baru. Setiap versi tersimpan dan bisa dibandingkan, dan pelanggan hanya bisa menyetujui versi terbaru. [Panduan](docs/modul/penjualan-layanan.md#penawaran)
 - **Kendali Penjualan.** Pelunasan yang lebih lama, DP yang lebih kecil, atau jumlah di bawah minimum pesanan ditahan sampai disetujui orang yang Anda tunjuk. [Panduan](docs/modul/penjualan-layanan.md#kendali-penjualan)
 - **Insights yang menjelaskan dan menyarankan tindakan.** Rekomendasi kini per dokumen: apa masalahnya, sebabnya, siapa yang memegangnya, dan tombol untuk menindaklanjutinya. Sales, pembelian, dan atasan mendapat saran yang berbeda untuk masalah yang sama. [Panduan](docs/insights/README.md)
@@ -27,6 +28,8 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Lebih baik**
 
+- **Daftar Insights tidak lagi dobel.** Ringkasan seperti "3 tiket belum ada petugas" disembunyikan bila semuanya sudah tampil sendiri di daftar Anda.
+- **Barang terlambat datang** bisa langsung ditindaklanjuti dengan email ke pemasoknya dari rekomendasinya.
 - **Modal dan margin tertutup** bagi peran yang tidak berhak, termasuk Staf Penjualan. Ada juga peran baru, Manajer Penjualan. [Izin dan peran](docs/IZIN_DAN_PERAN.md)
 - **Studio lewat AI menunggu persetujuan.** Laporan dan otomasi yang dibuat, diubah, atau dijeda dari chat AI baru berlaku setelah Anda setujui. [Panduan](docs/modul/fondasi.md#studio)
 - **Satu peran untuk menyetujui diskon.** Hanya **Penyetuju Diskon** yang memutuskan diskon dan harga di bawah batas. Bila ia sendiri yang berjualan, cukup klik **Ajukan & Setujui**; riwayatnya lengkap dan ditandai *Disetujui Sendiri*. [Panduan](docs/modul/penjualan-layanan.md#penawaran)
