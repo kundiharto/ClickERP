@@ -1,5 +1,6 @@
 """Pengajuan diskon dari penawaran. Satu pengajuan untuk seluruh penawaran, diputuskan sekali lewat Persetujuan ClickERP.
 
+Yang memutuskan hanya pemegang peran Penyetuju Diskon. Pengajuannya sendiri boleh ia putuskan, dan riwayatnya ditandai "Disetujui Sendiri".
 Setelah disetujui, harga baru langsung masuk ke penawaran yang sama sebagai revisi, dan tiap baris di bawah batas mendapat
 `pi.price.override` sebagai bukti yang dikenali aturan harga."""
 from markupsafe import Markup
@@ -10,7 +11,7 @@ from odoo.tools.misc import formatLang
 
 from odoo.addons.clickerp_ai.models.ai_tools import WRITE_DENIED_FIELDS, WRITE_DENIED_MODELS
 from odoo.addons.clickerp_pi_core.models.util import INTERNAL, internal, is_internal
-from odoo.addons.clickerp_pi_pricing.models.override import APPROVER_WRITABLE, COST, GROUPS, REASONS, TIERS
+from odoo.addons.clickerp_pi_pricing.models.override import APPROVER, APPROVER_WRITABLE, COST, REASONS, TIERS
 
 LIMIT_VIEWERS = 'clickerp_pi_core.group_pi_sales,clickerp_pi_core.group_pi_cost'
 STATES = [('pending', 'Menunggu Keputusan'), ('direct', 'Langsung Berlaku'), ('approved', 'Disetujui'), ('rejected', 'Ditolak'),
@@ -37,7 +38,7 @@ class QuotationDiscount(models.Model):
     reason_code = fields.Selection(REASONS, 'Alasan', readonly=True)
     reason_note = fields.Text('Catatan Pemohon', readonly=True)
     competitor_ref = fields.Char('Referensi Pesaing', readonly=True)
-    tier = fields.Selection(TIERS, 'Tingkat Persetujuan', readonly=True)
+    tier = fields.Selection(TIERS, 'Besar Selisih', readonly=True)
     amount_cut = fields.Monetary('Total Potongan', readonly=True, help='Selisih harga lama dan baru untuk seluruh jumlah.')
     amount_new = fields.Monetary('Nilai Setelah Diskon', readonly=True, help='Hanya baris yang didiskon.')
     net_profit = fields.Monetary('Proyeksi Laba Bersih', readonly=True, groups=COST, help='Hanya baris yang didiskon dan biayanya diketahui.')
@@ -47,7 +48,10 @@ class QuotationDiscount(models.Model):
     decision_note = fields.Text('Catatan Keputusan')
     decided_by = fields.Many2one('res.users', 'Diputuskan Oleh', readonly=True)
     decided_at = fields.Datetime('Diputuskan Pada', readonly=True)
+    self_approved = fields.Boolean('Disetujui Sendiri', readonly=True, help='Pemohon dan penyetujunya orang yang sama.')
+    below_cost = fields.Boolean('Di Bawah Biaya', readonly=True, groups=COST, help='Sedikitnya satu baris dijual rugi.')
     can_decide = fields.Boolean(compute='_compute_can_decide')
+    self_warning = fields.Boolean(compute='_compute_can_decide')   # pengajuan sendiri yang rugi atau biayanya belum diketahui
 
     @api.depends('order_id', 'partner_id')
     def _compute_display_name(self):
@@ -60,6 +64,7 @@ class QuotationDiscount(models.Model):
         for rec in self:
             waiting = rec.sudo().approval_request_id.approver_ids.filtered(lambda a: a.status == 'pending').user_id
             rec.can_decide = rec.state == 'pending' and self.env.user in waiting
+            rec.self_warning = rec.can_decide and rec.submitter_id == self.env.user and (rec.sudo().below_cost or rec.sudo().cost_missing)
 
     # ------------------------------------------------------------------ CRUD: hanya sistem
     @api.model_create_multi
@@ -81,8 +86,9 @@ class QuotationDiscount(models.Model):
 
     # ------------------------------------------------------------------ mengajukan
     @api.model
-    def _request(self, order, changes, reason=False, note=False, competitor=False):
-        """`changes`: [(baris penawaran, harga satuan baru, diskon % baru)]. Yang tidak perlu persetujuan langsung berlaku."""
+    def _request(self, order, changes, reason=False, note=False, competitor=False, self_approve=False):
+        """`changes`: [(baris penawaran, harga satuan baru, diskon % baru)]. Yang tidak perlu persetujuan langsung berlaku.
+        `self_approve`: pemohon sekaligus memutuskan, hanya bila ia Penyetuju Diskon."""
         order.check_access('write')
         order.env.cr.execute('SELECT id FROM sale_order WHERE id = %s FOR UPDATE', [order.id])
         if order.state not in ('draft', 'sent'):
@@ -120,8 +126,12 @@ class QuotationDiscount(models.Model):
             'submitter_id': self.env.uid, 'reason_code': reason or False, 'reason_note': note or False,
             'competitor_ref': (competitor or '').strip()[:200] or False, 'tier': tier, 'state': 'pending' if tier else 'direct', 'line_ids': rows,
             'amount_cut': sum((r[2]['old_price'] - r[2]['new_price']) * r[2]['qty'] for r in rows),
-            'amount_new': sum(r[2]['new_price'] * r[2]['qty'] for r in rows), 'net_profit': profit, 'cost_missing': not all(profits)})
-        if tier:
+            'amount_new': sum(r[2]['new_price'] * r[2]['qty'] for r in rows), 'net_profit': profit, 'cost_missing': not all(profits),
+            'below_cost': any(p and p['net_profit'] < 0 for p in profits)})
+        if tier and self_approve:
+            request.with_env(self.env)._submit_approval(only=self.env.user)
+            request.with_env(self.env).decide('approve')
+        elif tier:
             request.with_env(self.env)._submit_approval()
             order.message_post(body=self.env._('Diskon diajukan dan menunggu keputusan. Harga di penawaran belum berubah.') + request._rows_html())
         else:
@@ -162,7 +172,10 @@ class QuotationDiscount(models.Model):
 
     # ------------------------------------------------------------------ kait persetujuan
     def _approval_group(self):
-        return GROUPS[self.tier]
+        return APPROVER
+
+    def _approval_allow_self(self):
+        return True
 
     def _approval_category(self):
         return 'clickerp_quotation.category_discount'
@@ -192,12 +205,14 @@ class QuotationDiscount(models.Model):
         self.order_id.message_post(body=self.env._('Pengajuan diskon ditarik.'))
 
     def _decide(self, state, request, actor):
-        internal(self).write({'state': state, 'decided_by': actor.id, 'decided_at': self.env.cr.now()})
-        label = self.env._('disetujui') if state == 'approved' else self.env._('ditolak')
+        own = state == 'approved' and actor == self.submitter_id
+        internal(self).write({'state': state, 'decided_by': actor.id, 'decided_at': self.env.cr.now(), 'self_approved': own})
+        label = self.env._('disetujui pemohonnya sendiri') if own else self.env._('disetujui') if state == 'approved' else self.env._('ditolak')
         self.env['pi.decision']._log(
             'price_override', self, state, self.env._('Diskon %(n)s %(s)s', n=self.display_name, s=label), reason=self.decision_note,
             approval=request, user=actor, evidence={   # evidence_json hanya terbaca pemilik hak biaya
-                'tier': self.tier, 'amount_cut': self.amount_cut, 'net_profit': self.net_profit, 'cost_missing': self.cost_missing,
+                'tier': self.tier, 'self_approved': own, 'amount_cut': self.amount_cut, 'net_profit': self.net_profit, 'cost_missing': self.cost_missing,
+                'below_cost': self.below_cost,
                 'lines': [{'product': l.product_id.id, 'qty': l.qty, 'from': l.old_price, 'to': l.new_price, 'floor': l.floor_price, 'gap_pct': l.gap_pct}
                           for l in self.line_ids]})
 
@@ -219,13 +234,25 @@ class QuotationDiscount(models.Model):
                 values['validity_date'] = fields.Date.add(today, days=order.company_id.quotation_validity_days or 30)
             order.write(values)
         internal(self).write({'revision': order.quote_revision})
-        head = self.env._('Diskon disetujui oleh %s.', self.decided_by.name) if self.state == 'approved' else self.env._('Diskon diterapkan. Harganya masih di atas batas, jadi tidak perlu persetujuan.')
+        if self.self_approved:
+            head = self.env._('Diskon diajukan dan disetujui sendiri oleh %s.', self.decided_by.name)
+        elif self.state == 'approved':
+            head = self.env._('Diskon disetujui oleh %s.', self.decided_by.name)
+        else:
+            head = self.env._('Diskon diterapkan. Harganya masih di atas batas, jadi tidak perlu persetujuan.')
         tail = self.env._('Revisi %s siap dikirim ulang.', order.quote_revision) if revised else self.env._('Penawaran siap dikirim.')
         body = Markup('<p>%s %s</p>%s') % (head, tail, self._rows_html())
-        if self.decision_note:
-            body += Markup('<p>%s</p>') % self.decision_note
+        body += self._why_html()
         notify = {'partner_ids': self.submitter_id.partner_id.ids, 'message_type': 'comment', 'subtype_xmlid': 'mail.mt_note'} if self.state == 'approved' else {}
         order.message_post(body=body, **notify)
+
+    def _why_html(self):
+        """Alasan pemohon dan catatan penyetuju, supaya riwayat penawaran lengkap tanpa membuka pengajuannya."""
+        reason = dict(REASONS).get(self.reason_code)
+        parts = [self.env._('Alasan: %s', '. '.join(filter(None, [reason, self.competitor_ref, self.reason_note])))] if reason else []
+        if self.decision_note:
+            parts.append(self.env._('Catatan keputusan: %s', self.decision_note))
+        return Markup('').join(Markup('<p>%s</p>') % part for part in parts)
 
     # ------------------------------------------------------------------ tombol
     def decide(self, decision, note=None):
@@ -236,8 +263,6 @@ class QuotationDiscount(models.Model):
             raise UserError(self.env._('Keputusan tidak dikenal.'))
         if self.state != 'pending':
             raise UserError(self.env._('Pengajuan ini sudah diputuskan atau tidak berlaku lagi.'))
-        if self.sudo().submitter_id == self.env.user:
-            raise UserError(self.env._('Anda yang mengajukan diskon ini, jadi keputusannya harus diambil orang lain.'))
         if not self.can_decide:
             raise AccessError(self.env._('Anda bukan penyetuju yang ditunggu pada pengajuan ini.'))
         note = (note if note is not None else self.decision_note or '').strip()
@@ -282,7 +307,7 @@ class QuotationDiscountLine(models.Model):
     floor_price = fields.Monetary('Batas Bawah', readonly=True, groups=LIMIT_VIEWERS, help='Bila biaya belum diketahui, pembandingnya daftar harga.')
     gap_amount = fields.Monetary('Selisih', readonly=True, groups=LIMIT_VIEWERS)
     gap_pct = fields.Float('Selisih %', readonly=True, digits=(16, 2), groups=LIMIT_VIEWERS)
-    tier = fields.Selection(TIERS, 'Tingkat Persetujuan', readonly=True)
+    tier = fields.Selection(TIERS, 'Besar Selisih', readonly=True)
     cost_known = fields.Boolean('Biaya Diketahui', readonly=True, groups=COST)
     margin_pct = fields.Float('Proyeksi Margin %', readonly=True, digits=(16, 2), groups=COST)
     net_profit = fields.Monetary('Proyeksi Laba Bersih', readonly=True, groups=COST)
@@ -337,7 +362,7 @@ class ApprovalRequest(models.Model):
     discount_reason_code = fields.Selection(related='discount_id.reason_code', string='Alasan Diskon')
     discount_reason_note = fields.Text(related='discount_id.reason_note', string='Catatan Pemohon Diskon')
     discount_competitor_ref = fields.Char(related='discount_id.competitor_ref', string='Referensi Pesaing Diskon')
-    discount_tier = fields.Selection(related='discount_id.tier', string='Tingkat Persetujuan Diskon')
+    discount_tier = fields.Selection(related='discount_id.tier', string='Besar Selisih Diskon')
     discount_line_ids = fields.One2many(related='discount_id.line_ids', string='Baris Diskon')
     discount_amount_cut = fields.Monetary(related='discount_id.amount_cut', string='Total Potongan', currency_field='discount_currency_id')
     discount_net_profit = fields.Monetary(related='discount_id.net_profit', string='Proyeksi Laba Bersih Diskon', currency_field='discount_currency_id', groups=COST)

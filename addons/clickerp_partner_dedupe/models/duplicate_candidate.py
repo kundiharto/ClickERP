@@ -3,8 +3,13 @@ import logging
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 
+from .dedupe_service import REASON_LABELS
+
 _logger = logging.getLogger(__name__)
 CURSOR_KEY = 'clickerp_dedupe.scan_cursor'
+SCAN_NOW_LIMIT = 1000   # sampai sebanyak ini "Pindai Sekarang" langsung selesai di layar; lebih dari itu dikerjakan di latar belakang
+# alasan → bidang kontak yang nilainya ditampilkan, supaya terlihat apa yang sama
+REASON_VALUES = {'phone': 'phone', 'email': 'email', 'npwp': 'vat', 'domain': 'email_domain'}
 
 
 class PartnerDuplicateCandidate(models.Model):
@@ -15,13 +20,16 @@ class PartnerDuplicateCandidate(models.Model):
 
     partner_a_id = fields.Many2one('res.partner', required=True, index=True, ondelete='cascade', string='Kontak A')
     partner_b_id = fields.Many2one('res.partner', required=True, index=True, ondelete='cascade', string='Kontak B')
-    score = fields.Float(digits=(4, 3))
+    score = fields.Float('Kemiripan', digits=(4, 3))
     matched_reasons = fields.Char('Alasan kecocokan')
     status = fields.Selection([('pending', 'Menunggu tinjauan'), ('merged', 'Sudah digabung'),
-                               ('ignored_not_duplicate', 'Bukan duplikat')], default='pending', required=True, index=True, tracking=True)
+                               ('ignored_not_duplicate', 'Bukan duplikat'), ('resolved', 'Sudah tidak sama')], default='pending', required=True, index=True, tracking=True)
     reviewed_by = fields.Many2one('res.users', string='Ditinjau oleh', readonly=True)
     reviewed_at = fields.Datetime('Ditinjau pada', readonly=True)
     company_id = fields.Many2one('res.company', index=True, compute='_compute_company', store=True)
+
+    match_label = fields.Char('Yang sama', compute='_compute_match_label')
+    merge_blocker = fields.Char('Kenapa tidak digabung', compute='_compute_merge_blocker')
 
     _pair_unique = models.Constraint('unique(partner_a_id, partner_b_id)', 'Pasangan kandidat ini sudah tercatat.')
     _pair_order = models.Constraint('CHECK(partner_a_id < partner_b_id)', 'Pasangan harus berurutan (A < B).')
@@ -30,6 +38,43 @@ class PartnerDuplicateCandidate(models.Model):
     def _compute_company(self):
         for r in self:
             r.company_id = r.partner_a_id.company_id or r.partner_b_id.company_id
+
+    @api.depends('matched_reasons', 'partner_a_id', 'partner_b_id')
+    def _compute_match_label(self):
+        for r in self:
+            parts = []
+            for reason in filter(None, (r.matched_reasons or '').split(',')):
+                label = REASON_LABELS.get(reason, reason)
+                fname = REASON_VALUES.get(reason)
+                value = fname and (r.partner_a_id.sudo()[fname] or r.partner_b_id.sudo()[fname])
+                parts.append(f'{label}: {value}' if value else label)
+            r.match_label = ' · '.join(parts)
+
+    @api.depends('partner_a_id', 'partner_b_id', 'status')
+    def _compute_merge_blocker(self):
+        for r in self:
+            r.merge_blocker = r.status == 'pending' and self._blocker(r.partner_a_id, r.partner_b_id)
+
+    @api.model
+    def _system_role(self, partner):
+        """Kontak yang dipakai akun pengguna atau perusahaan sistem tidak boleh diarsipkan. Teksnya menjelaskan pemakaiannya."""
+        partner = partner.sudo().with_context(active_test=False)
+        if partner.user_ids:
+            return self.env._('akun pengguna %s', partner.user_ids[0].login)
+        company = self.env['res.company'].sudo().search([('partner_id', '=', partner.id)], limit=1)
+        return self.env._('perusahaan %s', company.name) if company else ''
+
+    @api.model
+    def _blocker(self, a, b):
+        """Alasan pasangan ini tidak bisa digabung, atau False."""
+        role_a, role_b = self._system_role(a), self._system_role(b)
+        if role_a and role_b:
+            return self.env._('"%(a)s" dipakai %(role_a)s dan "%(b)s" dipakai %(role_b)s, jadi keduanya harus tetap ada. Buka kontak yang isinya salah '
+                              'lalu perbaiki telepon atau emailnya; pasangan ini hilang sendiri setelah itu.',
+                              a=a.sudo().name, role_a=role_a, b=b.sudo().name, role_b=role_b)
+        if a in b.sudo().parent_id | b.sudo().child_ids or b in a.sudo().child_ids:
+            return self.env._('Yang satu adalah kontak anak dari yang lain. Perbaiki datanya, atau tandai bukan duplikat.')
+        return False
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -63,9 +108,42 @@ class PartnerDuplicateCandidate(models.Model):
         self._check_manager()
         if self.status != 'pending':
             raise UserError(self.env._('Hanya kandidat berstatus "Menunggu tinjauan" yang bisa digabung.'))
+        if self.merge_blocker:
+            raise UserError(self.merge_blocker)
         wiz = self.env['partner.safe.merge.wizard'].create({'candidate_id': self.id, 'partner_a_id': self.partner_a_id.id,
                                                             'partner_b_id': self.partner_b_id.id})
         return wiz._reopen()
+
+    def action_scan_now(self):
+        """Tombol "Pindai Sekarang": tidak perlu menunggu pemindaian malam."""
+        self._check_manager()
+        self.env['ir.config_parameter'].sudo().set_str(CURSOR_KEY, '0')
+        if self.env['res.partner'].sudo().search_count([('merged_into_id', '=', False)], limit=SCAN_NOW_LIMIT + 1) > SCAN_NOW_LIMIT:
+            self.env.ref('clickerp_partner_dedupe.cron_partner_duplicate_scan').sudo()._trigger()
+            message = self.env._('Kontak Anda banyak, jadi pemindaian berjalan di latar belakang. Buka lagi halaman ini beberapa menit lagi.')
+        else:
+            self.sudo()._cron_scan(batch_size=200, max_batches=SCAN_NOW_LIMIT // 200 + 2)
+            waiting = self.search_count([('status', '=', 'pending')])
+            message = self.env._('%s pasang kontak perlu ditinjau.', waiting) if waiting else self.env._('Tidak ada kontak yang diduga ganda.')
+        return {'type': 'ir.actions.client', 'tag': 'display_notification',
+                'params': {'title': self.env._('Pemindaian duplikat'), 'message': message, 'type': 'success',
+                           'next': {'type': 'ir.actions.client', 'tag': 'soft_reload'}}}
+
+    def _recheck(self):
+        """Pasangan yang datanya sudah diperbaiki keluar dari antrean."""
+        svc = self.env['partner.dedupe.service'].sudo()
+        gone = self.browse()
+        for r in self.sudo().filtered(lambda c: c.status == 'pending'):
+            a, b = r.partner_a_id, r.partner_b_id
+            if not (a.active and b.active) or not (self._matches(svc, a, b) or self._matches(svc, b, a)):
+                gone |= r
+        gone.write({'status': 'resolved'})
+        return gone
+
+    @api.model
+    def _matches(self, svc, partner, other):
+        return any(c['partner_id'] == other.id and c['match_level'] not in ('low', 'hierarchy')
+                   for c in svc.find_candidates(partner._dedupe_payload(), exclude_id=partner.id, company_id=partner.company_id.id or None, limit=50))
 
     # ------------------------------------------------------------- cron
     @api.model
@@ -90,6 +168,7 @@ class PartnerDuplicateCandidate(models.Model):
                 c, u = self._scan_partner(p, svc)
                 created += c
                 updated += u
+            self.sudo().search([('status', '=', 'pending'), ('partner_a_id', 'in', batch.ids)])._recheck()
             if self.env.context.get('ir_cron_progress_id'):  # hanya saat dijalankan cron: simpan kursor lalu lanjut
                 P.set_str(CURSOR_KEY, str(cursor))
                 if self.env['ir.cron']._commit_progress(len(batch)) <= 0:
@@ -109,7 +188,10 @@ class PartnerDuplicateCandidate(models.Model):
             existing = self.sudo().search([('partner_a_id', '=', a), ('partner_b_id', '=', b)], limit=1)
             reasons = ','.join(c['matched_reasons'])
             if existing:
-                if existing.status == 'pending' and (abs(existing.score - c['score']) > 0.001 or existing.matched_reasons != reasons):
+                if existing.status == 'resolved':
+                    existing.write({'status': 'pending', 'score': c['score'], 'matched_reasons': reasons})
+                    updated += 1
+                elif existing.status == 'pending' and (abs(existing.score - c['score']) > 0.001 or existing.matched_reasons != reasons):
                     existing.write({'score': c['score'], 'matched_reasons': reasons})
                     updated += 1
                 continue  # ignored/merged dilewati

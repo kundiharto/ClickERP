@@ -15,7 +15,7 @@ class TestDiscount(PricingCommon):
         super().setUpClass()
         cls.seller = new_test_user(cls.env, 'diskon_sales', f'base.group_user,{SALESMAN},clickerp_pi_core.group_pi_sales', email='diskon_sales@example.com')
         cls.other = new_test_user(cls.env, 'diskon_lain', f'base.group_user,{SALESMAN}', email='diskon_lain@example.com')
-        cls.approver_l2 = new_test_user(cls.env, 'diskon_l2', 'base.group_user,clickerp_pi_pricing.group_pricing_approve_l2', email='diskon_l2@example.com')
+        cls.approver2 = new_test_user(cls.env, 'diskon_penyetuju2', 'base.group_user,clickerp_pi_pricing.group_discount_approver', email='diskon_penyetuju2@example.com')
         cls.partner.email = 'pelanggan@example.com'
 
     def setUp(self):
@@ -64,7 +64,7 @@ class TestDiscount(PricingCommon):
             self.assertEqual((request.state, request.tier), ('pending', tier))
             self.assertEqual(order.order_line.price_unit, 20 * M, 'harga belum berubah sebelum disetujui')
             self.assertNotIn(self.seller, request.sudo().approval_request_id.approver_ids.user_id)
-        self.assertNotIn(self.approver_l1, request.sudo().approval_request_id.approver_ids.user_id, 'tingkat 1 tidak memutuskan tingkat 2')
+            self.assertLessEqual(self.approver | self.approver2, request.sudo().approval_request_id.approver_ids.user_id, 'penyetujunya sama untuk semua besaran')
 
     def test_03_unknown_cost_needs_highest(self):
         product = self.make_product('Tanpa Biaya', list_price=5 * M, taxes_id=[(5, 0, 0)])
@@ -108,12 +108,12 @@ class TestDiscount(PricingCommon):
         price = self.floor * 0.97
         request = self.ask(price=price)
         self.assertEqual(self.order.state, 'sent')
-        request.with_user(self.approver_l1).decide('approve')
+        request.with_user(self.approver).decide('approve')
         self.assertEqual((request.state, request.revision, self.order.state, self.order.quote_revision), ('approved', 1, 'draft', 1))
         self.assertAlmostEqual(self.line._quote_net_price(), price, 0)
         self.assertGreaterEqual(self.order.validity_date, fields.Date.today(), 'masa berlaku yang lewat diperbarui')
         override = self.line.sudo().pi_price_override_id
-        self.assertEqual((override.state, override.discount_id, override.decided_by), ('approved', request.sudo(), self.approver_l1))
+        self.assertEqual((override.state, override.discount_id, override.decided_by), ('approved', request.sudo(), self.approver))
         self.assertFalse(self.order.with_user(self.seller).quote_hold_note)
         self.order.with_user(self.seller).action_quotation_send()
         self.order.with_user(self.seller).action_confirm()
@@ -123,7 +123,7 @@ class TestDiscount(PricingCommon):
 
     def test_11_approve_from_approval_page(self):
         request = self.ask(price=self.floor * 0.97)
-        approval = request.sudo().approval_request_id.with_user(self.approver_l1)
+        approval = request.sudo().approval_request_id.with_user(self.approver)
         self.assertEqual(approval.discount_id, request)
         with Form(approval) as form:
             form.discount_decision_note = 'Boleh, sekali ini'
@@ -133,25 +133,73 @@ class TestDiscount(PricingCommon):
     def test_12_refuse_needs_note(self):
         request = self.ask(price=self.floor * 0.97)
         with self.assertRaisesRegex(UserError, 'alasan penolakan'):
-            request.with_user(self.approver_l1).decide('reject')
-        request.with_user(self.approver_l1).decide('reject', 'Margin terlalu tipis')
+            request.with_user(self.approver).decide('reject')
+        request.with_user(self.approver).decide('reject', 'Margin terlalu tipis')
         self.assertEqual((request.state, self.line.price_unit, self.order.state), ('rejected', 20 * M, 'draft'))
         self.ask(price=self.floor * 0.98)
         self.assertEqual(self.order.discount_count, 2, 'boleh mengajukan lagi')
 
-    def test_13_requester_cannot_decide(self):
-        self.seller.sudo().group_ids += self.env.ref('clickerp_pi_pricing.group_pricing_approve_l2')
+    def test_13_only_the_appointed_decide(self):
         request = self.ask(price=self.floor * 0.97)
-        with self.assertRaisesRegex(UserError, 'orang lain'):
+        with self.assertRaisesRegex(AccessError, 'bukan penyetuju'):
             request.with_user(self.seller).decide('approve')
+        wizard = self.env['clickerp.quotation.discount.wizard'].with_user(self.seller)
+        request.with_user(self.seller).action_cancel_request()
+        wizard = wizard.browse(self.order.with_user(self.seller).action_request_discount()['res_id'])
+        wizard.write({'line_ids': [Command.update(wizard.line_ids.id, {'target_price': self.floor * 0.97})], 'reason_code': 'volume'})
+        self.assertFalse(wizard.can_self_approve)
+        with self.assertRaises(UserError), self.cr.savepoint():
+            wizard.action_submit_approve()
+        self.ask(price=self.floor * 0.97)
+        request = self.order.discount_ids.filtered(lambda r: r.state == 'pending')
         officer = new_test_user(self.env, 'diskon_petugas', 'base.group_user,clickerp_approvals.group_approval_user')
         with self.assertRaises(UserError):
             request.sudo().approval_request_id.with_user(officer).action_force_approve()
         self.assertEqual((request.state, self.line.price_unit), ('pending', 20 * M))
 
+    def test_17_own_request_in_one_click(self):
+        """Direktur yang berjualan: mengajukan dan menyetujui sekaligus, dan riwayatnya lengkap."""
+        self.seller.sudo().group_ids += self.env.ref('clickerp_pi_pricing.group_discount_approver')
+        self.send()
+        wizard = self.env['clickerp.quotation.discount.wizard'].with_user(self.seller).browse(self.order.with_user(self.seller).action_request_discount()['res_id'])
+        with Form(wizard) as form:
+            with form.line_ids.edit(0) as row:
+                row.target_price = self.floor * 0.97
+            self.assertTrue(form.can_self_approve)
+            self.assertFalse(form.self_warning)
+            form.reason_code = 'strategic'
+            form.reason_note = 'Pelanggan lama'
+        wizard.action_submit_approve()
+        request = self.order.discount_ids
+        self.assertEqual((request.state, request.submitter_id, request.decided_by, request.self_approved, request.reason_note),
+                         ('approved', self.seller, self.seller, True, 'Pelanggan lama'))
+        self.assertEqual((self.order.state, self.order.quote_revision), ('draft', 1))
+        self.assertAlmostEqual(self.line._quote_net_price(), self.floor * 0.97, 0)
+        history = ' '.join(self.order.message_ids.mapped('body'))
+        self.assertIn('diajukan dan disetujui sendiri oleh', history)
+        self.assertIn('Pelanggan lama', history, 'alasannya terbaca di riwayat penawaran')
+        self.assertEqual(request.sudo().approval_request_id.approver_ids.user_id, self.seller, 'penyetuju lain tidak ikut diberi tugas')
+        log = self.env['pi.decision'].sudo().search([('subject_model', '=', request._name), ('subject_id', '=', request.id)])
+        self.assertIn('pemohonnya sendiri', log.summary)
+        self.order.with_user(self.seller).action_quotation_send()
+
+    def test_18_own_request_later_and_loss_warning(self):
+        self.seller.sudo().group_ids += self.env.ref('clickerp_pi_pricing.group_discount_approver')
+        request = self.ask(price=8 * M)
+        self.assertTrue(request.with_user(self.seller).self_warning)
+        self.assertFalse(request.with_user(self.approver).self_warning)
+        self.assertTrue(request.sudo().below_cost)
+        wizard = self.env['clickerp.quotation.discount.wizard'].with_user(self.seller)
+        request.with_user(self.seller).decide('approve')
+        self.assertTrue(request.self_approved)
+        unknown = self.quote_for(self.make_product('Tanpa Biaya Sendiri', list_price=5 * M, taxes_id=[(5, 0, 0)]), price=5 * M)
+        wizard = wizard.browse(unknown.with_user(self.seller).action_request_discount()['res_id'])
+        wizard.line_ids.target_price = 4 * M
+        self.assertIn('Biaya belum diisi', wizard.self_warning)
+
     def test_14_no_approver(self):
-        (self.approver_l1 | self.approver_l2).active = False
-        self.env['res.users'].search([('all_group_ids', 'in', self.env.ref('clickerp_pi_pricing.group_pricing_approve_l1').ids)]).filtered(
+        (self.approver | self.approver2).active = False
+        self.env['res.users'].search([('all_group_ids', 'in', self.env.ref('clickerp_pi_pricing.group_discount_approver').ids)]).filtered(
             lambda u: u.id != self.env.uid).active = False
         with self.assertRaisesRegex(UserError, 'Belum ada penyetuju'):
             self.ask(price=self.floor * 0.97)
@@ -186,7 +234,7 @@ class TestDiscount(PricingCommon):
         self.assertTrue(any('Harga di bawah batas' in b for b in blockers))
         request = self.ask()   # harga yang sudah diketik ikut diajukan tanpa mengetik ulang
         self.assertEqual(request.state, 'pending')
-        request.with_user(self.approver_l1).decide('approve')
+        request.with_user(self.approver).decide('approve')
         order.action_quotation_sent()
 
     def test_21_hold_can_be_off(self):
@@ -223,9 +271,9 @@ class TestDiscount(PricingCommon):
             self.env['clickerp.quotation.discount'].with_user(self.seller).create({'order_id': self.order.id})
         request = self.ask(price=self.floor * 0.97)
         with self.assertRaises(AccessError):
-            request.with_user(self.approver_l1).write({'state': 'approved'})
+            request.with_user(self.approver).write({'state': 'approved'})
         with self.assertRaises(AccessError):
-            request.with_user(self.approver_l1).unlink()
+            request.with_user(self.approver).unlink()
         with self.assertRaises(AccessError):
             request.with_user(self.other).check_access('read')
         with self.assertRaises(AccessError):
@@ -240,11 +288,11 @@ class TestDiscount(PricingCommon):
         with self.assertRaises(UserError):
             order.order_line.with_user(self.seller).price_unit = 17.5 * M
         request = self.ask(price=17.5 * M, order=order)
-        request.with_user(self.approver_l2).decide('approve')
+        request.with_user(self.approver2).decide('approve')
         self.assertEqual(order.order_line._quote_net_price(), 17.5 * M)
 
     def test_26_copy_starts_clean(self):
-        self.ask(price=self.floor * 0.97).with_user(self.approver_l1).decide('approve')
+        self.ask(price=self.floor * 0.97).with_user(self.approver).decide('approve')
         copy = self.order.copy()
         self.assertFalse(copy.quote_revision or copy.discount_ids or copy.order_line.sudo().pi_price_override_id or copy.order_line.quote_cleared_price)
 

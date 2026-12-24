@@ -3,7 +3,7 @@
 <img src="docs/assets/hero.svg" alt="ClickERP: ERP yang menunjukkan langkah berikutnya" width="100%">
 
 <img alt="Status: pengembangan aktif" src="https://img.shields.io/badge/Status-pengembangan%20aktif-6552c8?style=flat-square">
-<img alt="Modul: 65" src="https://img.shields.io/badge/Modul-65-6552c8?style=flat-square">
+<img alt="Modul: 66" src="https://img.shields.io/badge/Modul-66-6552c8?style=flat-square">
 <img alt="Tes otomatis: 1.800+" src="https://img.shields.io/badge/Tes%20otomatis-1.800%2B-1d7a5c?style=flat-square">
 <img alt="Bahasa: Indonesia" src="https://img.shields.io/badge/Bahasa-Indonesia-3a62c8?style=flat-square">
 <img alt="Lisensi: LGPL-3" src="https://img.shields.io/badge/Lisensi-LGPL--3-5f6377?style=flat-square">
@@ -47,7 +47,7 @@ Desember 2026:
 
 ## Aplikasi
 
-65 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
+66 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
 
 <details open>
 <summary><b>💰&nbsp; Keuangan dan akuntansi</b> · 15 modul</summary>
@@ -90,7 +90,7 @@ Desember 2026:
 </details>
 
 <details>
-<summary><b>🤝&nbsp; Penjualan, pemasaran, dan layanan</b> · 10 modul</summary>
+<summary><b>🤝&nbsp; Penjualan, pemasaran, dan layanan</b> · 11 modul</summary>
 <br>
 
 | Modul | Fungsi | Dokumen |
@@ -99,6 +99,7 @@ Desember 2026:
 | **Langganan**<br><sub><code>clickerp_subscriptions</code></sub> | Penagihan berulang, perpanjangan, MRR dan churn | [Baca](docs/modul/penjualan-layanan.md#langganan) |
 | **Otomasi Pemasaran**<br><sub><code>clickerp_marketing_automation</code></sub> | Kampanye bercabang lewat email, SMS, dan WhatsApp | [Baca](docs/modul/penjualan-layanan.md#otomasi-pemasaran) |
 | **Anti-Duplikat Kontak**<br><sub><code>clickerp_partner_dedupe</code></sub> | Pencegahan empat lapis dan penggabungan aman | [Baca](docs/partner-dedupe-and-places.md) |
+| **Anti-Duplikat Produk**<br><sub><code>clickerp_product_dedupe</code></sub> | Menemukan produk dan kategori yang ganda, lalu menggabungkannya tanpa mengubah pembukuan dan nilai stok | [Baca](docs/duplikat-produk.md) |
 | **WhatsApp**<br><sub><code>clickerp_wa_hub</code></sub> | Kirim penawaran dan faktur dari dokumennya lewat OmniCRM, dengan izin per nomor | [Baca](docs/modul/penjualan-layanan.md#whatsapp) |
 | **Kampanye WhatsApp**<br><sub><code>clickerp_wa_marketing</code></sub> | Langkah WhatsApp di kampanye, dengan persetujuan promosi dan batas harian | [Baca](docs/modul/penjualan-layanan.md#otomasi-pemasaran) |
 | **Riwayat Penanggung Jawab**<br><sub><code>clickerp_ownership</code></sub> | Siapa yang memegang pelanggan, sejak kapan, dan mengapa berganti | [Baca](docs/modul/penjualan-layanan.md#riwayat-pj) |

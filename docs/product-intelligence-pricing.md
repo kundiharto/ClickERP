@@ -43,7 +43,7 @@ Contoh acuan (diuji): HPP 10.000.000 + 200.000, variabel 2%, margin 15/25%, lang
 
 - Draf **selalu** dapat disimpan. Pemblokiran keras hanya saat membuat penawaran, dengan pesan per baris.
 - Harga yang diketik sendiri (`manual`) tidak pernah ditimpa oleh hitungan ulang.
-- Override tingkat 1 sampai 5% di bawah batas; tingkat 2 bila lebih dari itu atau rugi. Pengaju tidak dapat menyetujui sendiri. Menolak wajib disertai alasan.
+- Harga di bawah batas hanya diputuskan pemegang peran **Penyetuju Diskon**, berapa pun selisihnya. Bila ia sendiri yang mengajukan, ada tombol **Ajukan & Setujui**; riwayatnya ditandai *Disetujui Sendiri*, dan harga rugi atau tanpa biaya meminta konfirmasi dulu. Menolak wajib disertai alasan.
 - Persetujuan gugur bila harga diturunkan lagi, jumlah, produk, satuan, atau pelanggan berubah, atau batas naik setelah biaya berubah.
 - Setiap hitungan tercatat di **Log Perhitungan Harga**, yang tidak dapat diubah.
 
@@ -65,5 +65,5 @@ Repo ini tidak memakai REST untuk layar internal, jadi tidak dibuat endpoint bar
 
 ## 6. Menyiapkan
 1. **Komersial ▸ Profil Harga**: periksa angka bawaan (margin lantai 15%, target 25%, kenaikan daftar 10%, dll.). Angka itu **asumsi awal**, belum disahkan Finance.
-2. Tunjuk penyetuju: beri peran *Manajer Penjualan* (Tingkat 1) atau *Administrator ClickERP* (Tingkat 2 dan Penyetuju Harga); grupnya juga bisa diberikan langsung. Tanpa itu, pengajuan ditolak dengan pesan "Belum ada penyetuju".
+2. Tunjuk penyetuju: beri peran *Penyetuju Diskon* di Pengaturan ▸ Pengguna. Tidak ada yang mendapatkannya otomatis, termasuk Administrator. Tanpa itu, pengajuan ditolak dengan pesan "Belum ada penyetuju".
 3. Opsional: **Aturan Penyesuaian Harga** dan **Lembar Biaya Mendarat** (untuk biaya yang tidak lewat kutipan pemasok).

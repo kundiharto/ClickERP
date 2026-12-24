@@ -22,13 +22,19 @@
             (4, ref('clickerp_pi_core.group_pi_sales')), (4, ref('clickerp_pi_core.group_pi_creative')), (4, ref('clickerp_pi_core.group_pi_content'))]"/>
     </record>
 
-    <!-- Tingkat 1 dipisah dari Staf Penjualan: penyetuju melihat harga beli dan margin. Pengaju tidak dapat menyetujui pengajuannya sendiri. -->
+    <!-- Penyetuju Diskon tampil bersama peran, tetapi tidak termasuk paket mana pun: selalu ditunjuk per orang. -->
+    <record id="clickerp_pi_pricing.privilege_pricing_approve" model="res.groups.privilege">
+        <field name="category_id" ref="module_category_roles"/>
+        <field name="sequence">2</field>
+    </record>
+
+    <!-- Manajer melihat harga beli dan margin. -->
     <record id="role_sales_manager" model="res.groups">
         <field name="name">Manajer Penjualan</field>
         <field name="sequence">15</field>
         <field name="privilege_id" ref="privilege_roles"/>
         <field name="implied_ids" eval="[(4, ref('role_sales')), (4, ref('sales_team.group_sale_manager')),
-            (4, ref('clickerp_pi_pricing.group_pricing_approve_l1'))]"/>
+            (4, ref('clickerp_pi_core.group_pi_cost'))]"/>
     </record>
 
     <!-- Pembelian & Gudang -->

@@ -1,7 +1,7 @@
 from unittest.mock import patch
 
 from odoo.exceptions import AccessError, UserError, ValidationError
-from odoo.tests import tagged
+from odoo.tests import new_test_user, tagged
 from odoo.tests.common import TransactionCase
 
 NPWP1 = '01.234.567.8-901.000'
@@ -261,6 +261,44 @@ class TestDedupeEngine(TransactionCase):
         cand = self.env['partner.duplicate.candidate'].sudo().create({'partner_a_id': a.id, 'partner_b_id': orang.id, 'score': 0.9})
         with self.assertRaises(AccessError):
             cand.with_user(emp).action_mark_not_duplicate()
+
+    def test_scan_now_shows_what_is_the_same(self):
+        a = self.company('PT Kvartal Satu', phone='0812-7700-1122')
+        b = self.company('CV Zirkon Dua', phone='0812 7700 1122', email='halo@zirkondua.example')
+        Candidate = self.env['partner.duplicate.candidate']
+        self.assertEqual(Candidate.action_scan_now()['tag'], 'display_notification')
+        pair = Candidate.search([('partner_a_id', '=', a.id), ('partner_b_id', '=', b.id)])
+        self.assertEqual((pair.status, pair.merge_blocker), ('pending', False))
+        self.assertIn('Telepon: 0812', pair.match_label)
+        b.phone = '0812 7700 9988'       # data diperbaiki: keluar dari antrean tanpa menunggu pemindaian
+        self.assertEqual(pair.status, 'resolved')
+        b.phone = '0812 7700 1122'
+        Candidate.action_scan_now()
+        self.assertEqual(pair.status, 'pending')
+
+    def test_two_user_accounts_are_explained_not_merged(self):
+        users = [new_test_user(self.env, login, 'base.group_user') for login in ('kvartal_a', 'kvartal_b')]
+        a, b = (u.partner_id for u in users)
+        self.cfg.set_str('clickerp_dedupe.override_mode', 'warn')
+        (a | b).write({'phone': '0812-7700-3344'})
+        Candidate = self.env['partner.duplicate.candidate']
+        pair = Candidate.create({'partner_a_id': a.id, 'partner_b_id': b.id, 'score': 0.65, 'matched_reasons': 'phone'})
+        self.assertIn('kvartal_a', pair.merge_blocker)
+        with self.assertRaisesRegex(UserError, 'keduanya harus tetap ada'):
+            pair.action_compare_merge()
+        with self.assertRaisesRegex(UserError, 'keduanya harus tetap ada'):
+            (a | b).action_dedupe_merge()
+
+    def test_merge_from_contact_list(self):
+        user = new_test_user(self.env, 'kvartal_c', 'base.group_user')
+        twin = self.P.create({'name': 'Kontak Kembar Kvartal'})
+        self.env['crm.lead'].create({'name': 'x', 'partner_id': twin.id})
+        action = (twin | user.partner_id).action_dedupe_merge()
+        wizard = self.env['partner.safe.merge.wizard'].browse(action['res_id'])
+        self.assertEqual(wizard.survivor_id, user.partner_id, 'kontak milik akun pengguna yang dipertahankan')
+        with self.assertRaises(UserError):
+            twin.action_dedupe_merge()
+        self.assertFalse(self.env.ref('base.action_partner_merge').binding_model_id, 'penggabungan bawaan yang menghapus kontak tidak ditawarkan')
 
     def test_lead_payload_uses_same_service(self):
         c = self.company('PT Lead Sama', phone='021-3330001')

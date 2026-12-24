@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_product_pair_mgr,product.pair.mgr,product.duplicate.pair,group_product_dedupe_manager,r,
+access_category_pair_mgr,category.pair.mgr,product.category.duplicate.pair,group_product_dedupe_manager,r,
+access_merge_log_mgr,merge.log.mgr,clickerp.merge.log,group_product_dedupe_manager,r,
+access_merge_wizard_mgr,merge.wizard.mgr,clickerp.merge.wizard,group_product_dedupe_manager,cru,

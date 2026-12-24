@@ -10,8 +10,8 @@ MATRIX = {
         ['account.group_account_user', 'hr.group_hr_user', 'clickerp_payroll.group_payroll_user', 'mrp.group_mrp_user',
          'sales_team.group_sale_manager', 'clickerp_helpdesk.group_helpdesk_user']),
     'role_sales_manager': (
-        ['clickerp_roles.role_sales', 'sales_team.group_sale_manager', 'clickerp_pi_pricing.group_pricing_approve_l1', 'clickerp_pi_core.group_pi_cost'],
-        ['clickerp_pi_pricing.group_pricing_approve_l2', 'clickerp_pi_core.group_pi_pricing_approver', 'account.group_account_user', 'base.group_system']),
+        ['clickerp_roles.role_sales', 'sales_team.group_sale_manager', 'clickerp_pi_core.group_pi_cost'],
+        ['clickerp_pi_pricing.group_discount_approver', 'clickerp_pi_core.group_pi_pricing_approver', 'account.group_account_user', 'base.group_system']),
     'role_accountant': (
         ['account.group_account_user', 'base.group_allow_export', 'clickerp_sign.group_sign_user'],
         ['clickerp_payroll.group_payroll_user', 'hr.group_hr_user', 'mrp.group_mrp_user', 'account.group_account_manager']),
@@ -48,8 +48,8 @@ MATRIX = {
          'hr.group_hr_manager', 'clickerp_helpdesk.group_helpdesk_manager', 'clickerp_payroll.group_payroll_manager',
          'clickerp_approvals.group_approval_manager', 'clickerp_documents.group_documents_manager', 'clickerp_sign.group_sign_manager',
          'clickerp_roles.role_sales_manager', 'clickerp_subscriptions.group_subscription_manager', 'clickerp_pi_core.group_pi_pricing_approver',
-         'clickerp_pi_pricing.group_pricing_approve_l2', 'base.group_system'],
-        ['base.group_portal']),
+         'base.group_system'],
+        ['base.group_portal', 'clickerp_pi_pricing.group_discount_approver']),   # ditunjuk per orang, tidak otomatis
 }
 
 

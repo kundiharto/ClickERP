@@ -156,7 +156,7 @@ export class PricePanel extends Component {
                 const data = await this.orm.silent.call("pi.inquiry.line", "request_price_override", [[this.record.resId], values]);
                 this.changed = true;
                 this.state.data = data;
-                this.notification.add("Pengajuan dikirim ke penyetuju.", { type: "success" });
+                this.notification.add(values.approve ? "Harga diajukan dan disetujui. Riwayatnya tercatat." : "Pengajuan dikirim ke penyetuju.", { type: "success" });
             },
         });
     }

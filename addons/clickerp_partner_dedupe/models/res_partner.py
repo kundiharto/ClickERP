@@ -22,6 +22,8 @@ PLACE_PROVIDERS = [('google_places', 'Google Places'), ('osm_photon', 'OSM Photo
 NIK_GROUPS = 'clickerp_partner_dedupe.group_partner_dedupe_manager,base.group_system'
 # yang diperiksa ulang saat kontak lama diubah → bidang bayangan pembandingnya
 CONTACT_KEYS = {'phone': 'phone_e164', 'email': 'email_normalized'}
+# mengubah salah satunya bisa menyelesaikan (atau membatalkan) dugaan duplikat
+MATCH_FIELDS = {'name', 'phone', 'email', 'vat', 'clickerp_nik', 'external_place_id', 'street', 'street2', 'zip', 'city', 'parent_id', 'is_company', 'active'}
 # kolom yang memengaruhi bidang bayangan (dipakai backfill & pemicu)
 SHADOW_FIELDS = ['name_normalized', 'entity_type', 'phone_e164', 'mobile_e164', 'email_normalized', 'email_domain',
                  'email_is_public_domain', 'npwp_normalized', 'nik_normalized', 'street_normalized', 'address_fingerprint']
@@ -150,7 +152,22 @@ class ResPartner(models.Model):
                 cands = svc.find_candidates(rec._dedupe_payload(), exclude_id=rec.id, company_id=rec.company_id.id or None)
                 if cands:
                     rec._dedupe_log_override(cands)
+        if MATCH_FIELDS & set(vals) and not self.env.context.get('skip_dedupe_check'):
+            Candidate = self.env['partner.duplicate.candidate'].sudo()
+            Candidate.search([('status', '=', 'pending'), '|', ('partner_a_id', 'in', self.ids), ('partner_b_id', 'in', self.ids)], limit=50)._recheck()
         return res
+
+    def action_dedupe_merge(self):
+        """Menu Tindakan di daftar Kontak: gabungkan dua kontak yang dipilih."""
+        Candidate = self.env['partner.duplicate.candidate']
+        Candidate._check_manager()
+        if len(self) != 2:
+            raise UserError(self.env._('Pilih tepat dua kontak yang sama, lalu jalankan lagi.'))
+        a, b = self.sorted('id')
+        if blocker := Candidate._blocker(a, b):
+            raise UserError(blocker)
+        pair = Candidate.search([('partner_a_id', '=', a.id), ('partner_b_id', '=', b.id)], limit=1)
+        return self.env['partner.safe.merge.wizard'].create({'candidate_id': pair.id, 'partner_a_id': a.id, 'partner_b_id': b.id})._reopen()
 
     def web_save(self, vals, specification, next_id=None):
         return super(ResPartner, self.with_context(partner_dedupe_enforce=True)).web_save(vals, specification, next_id=next_id)

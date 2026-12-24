@@ -419,7 +419,7 @@ class PricingService(models.AbstractModel):
         if can_cost and price:
             profit = self._profit_at(res, price, ctx['qty'])
             if profit:
-                out['selected'].update(margin_pct=self._percent(profit['margin']), net_profit_display=self._money(profit['net_profit'], ctx))
+                out['selected'].update(margin_pct=self._percent(profit['margin']), net_profit_display=self._money(profit['net_profit'], ctx), loss=profit['net_profit'] < 0)
         if res['status'] != 'ok':
             return out
         result, cost = res['result'], res['cost']

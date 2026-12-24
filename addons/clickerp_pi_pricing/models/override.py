@@ -1,5 +1,6 @@
 """Persetujuan harga di bawah batas. Memakai mesin Persetujuan ClickERP lewat pola `pi.sourcing.approvable`:
-pemohon tidak boleh menyetujui, persetujuan paksa tidak berlaku, keputusan dicatat di pi.decision."""
+hanya pemegang peran Penyetuju Diskon yang memutuskan (boleh pengajuannya sendiri, dan itu ditandai), persetujuan paksa tidak berlaku,
+keputusan dicatat di pi.decision."""
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 
@@ -8,8 +9,8 @@ from odoo.addons.clickerp_pi_core.models.util import internal, is_internal
 from ..lib.calculator import D, ZERO, override_tier
 
 COST = 'clickerp_pi_core.group_pi_cost'
-TIERS = [('l1', 'Tingkat 1 (sampai 5% di bawah batas)'), ('l2', 'Tingkat 2 (lebih dari 5% atau rugi)')]
-GROUPS = {'l1': 'clickerp_pi_pricing.group_pricing_approve_l1', 'l2': 'clickerp_pi_pricing.group_pricing_approve_l2'}
+TIERS = [('l1', 'Sampai 5% di bawah batas'), ('l2', 'Lebih dari 5%, rugi, atau biaya belum diketahui')]   # hanya keterangan; penyetujunya sama
+APPROVER = 'clickerp_pi_pricing.group_discount_approver'
 REASONS = [('competitor', 'Menyamai harga pesaing'), ('strategic', 'Pelanggan atau proyek strategis'), ('volume', 'Jumlah besar / kontrak'),
            ('clearance', 'Menghabiskan stok'), ('relationship', 'Menjaga hubungan pelanggan'), ('other', 'Lainnya (tulis di catatan)')]
 STATES = [('pending', 'Menunggu Keputusan'), ('approved', 'Disetujui'), ('rejected', 'Ditolak'), ('cancelled', 'Dibatalkan'),
@@ -43,12 +44,14 @@ class PriceOverride(models.Model):
     reason_code = fields.Selection(REASONS, 'Alasan', required=True, readonly=True)
     reason_note = fields.Text('Catatan Pemohon', readonly=True)
     competitor_ref = fields.Char('Referensi Pesaing', readonly=True)
-    approver_role_required = fields.Selection(TIERS, 'Tingkat Persetujuan', required=True, readonly=True)
+    approver_role_required = fields.Selection(TIERS, 'Besar Selisih', required=True, readonly=True)
     state = fields.Selection(STATES, 'Status', default='pending', required=True, readonly=True, index=True, tracking=True, copy=False)
     decision_note = fields.Text('Catatan Keputusan')
     decided_by = fields.Many2one('res.users', 'Diputuskan Oleh', readonly=True, copy=False)
     decided_at = fields.Datetime('Diputuskan Pada', readonly=True, copy=False)
+    self_approved = fields.Boolean('Disetujui Sendiri', readonly=True, copy=False, help='Pemohon dan penyetujunya orang yang sama.')
     can_decide = fields.Boolean(compute='_compute_can_decide')
+    self_warning = fields.Boolean(compute='_compute_can_decide')   # pengajuan sendiri yang rugi atau biayanya belum diketahui
 
     @api.depends('product_tmpl_id', 'inquiry_id')
     def _compute_display_name(self):
@@ -61,6 +64,11 @@ class PriceOverride(models.Model):
         for rec in self:
             waiting = rec.sudo().approval_request_id.approver_ids.filtered(lambda a: a.status == 'pending').user_id
             rec.can_decide = rec.state == 'pending' and self.env.user in waiting
+            rec.self_warning = rec.can_decide and rec.submitter_id == self.env.user and rec._without_profit()
+
+    def _without_profit(self):
+        rec = self.sudo()
+        return not rec.cost_known or rec.projected_net_profit < 0
 
     # ------------------------------------------------------------------ CRUD: hanya sistem
     @api.model_create_multi
@@ -106,8 +114,12 @@ class PriceOverride(models.Model):
             'projected_margin_pct': float(profit['margin'] * 100) if profit else 0.0,
             'projected_net_profit': float(profit['net_profit']) if profit else 0.0, 'reason_code': reason, 'reason_note': note or False,
             'competitor_ref': (values.get('competitor_ref') or '').strip()[:200] or False, 'approver_role_required': tier})
-        override.with_env(self.env)._submit_approval()
         line._pricing_store({'price_override_id': override.id})
+        if values.get('approve'):
+            override.with_env(self.env)._submit_approval(only=self.env.user)
+            override.with_env(self.env).decide('approve')
+            return override
+        override.with_env(self.env)._submit_approval()
         rec.inquiry_id.message_post(body=self.env._('Persetujuan harga %(p)s diminta untuk "%(l)s" (batas %(f)s).', p=line._pricing_money(price),
                                                     f=line._pricing_money(res['floor_price']), l=rec.name))
         return override
@@ -152,7 +164,10 @@ class PriceOverride(models.Model):
 
     # ------------------------------------------------------------------ kait persetujuan
     def _approval_group(self):
-        return GROUPS[self.approver_role_required]
+        return APPROVER
+
+    def _approval_allow_self(self):
+        return True
 
     def _approval_category(self):
         return 'clickerp_pi_pricing.category_price_override'
@@ -175,17 +190,21 @@ class PriceOverride(models.Model):
     def _decide(self, state, request, actor):
         if state == 'rejected' and not (self.decision_note or '').strip():
             raise UserError(self.env._('Tulis alasan penolakan di "Catatan Keputusan", lalu klik "Tolak".'))
-        internal(self).write({'state': state, 'decided_by': actor.id, 'decided_at': self.env.cr.now()})
-        label = self.env._('disetujui') if state == 'approved' else self.env._('ditolak')
+        own = state == 'approved' and actor == self.submitter_id
+        internal(self).write({'state': state, 'decided_by': actor.id, 'decided_at': self.env.cr.now(), 'self_approved': own})
+        label = self.env._('diajukan dan disetujui sendiri') if own else self.env._('disetujui') if state == 'approved' else self.env._('ditolak')
         self.env['pi.decision']._log(
             'price_override', self, state, self.env._('Override %(n)s %(s)s', n=self.display_name, s=label), reason=self.decision_note,
             approval=request, user=actor, evidence={   # evidence_json hanya terbaca pemilik hak biaya
                 'requested_price': self.requested_price, 'floor_price': self.floor_price, 'gap_pct': self.gap_pct, 'tier': self.approver_role_required,
+                'self_approved': own,
                 'margin_pct': self.projected_margin_pct if self.cost_known else None,
                 'net_profit': self.projected_net_profit if self.cost_known else None})
+        why = ' '.join(filter(None, [self.env._('Alasan: %s.', '. '.join(filter(None, [dict(REASONS)[self.reason_code], self.competitor_ref, self.reason_note]))),
+                                     self.decision_note]))
         self.inquiry_id.message_post(
             body=self.env._('Harga %(p)s untuk "%(l)s" %(s)s oleh %(u)s. %(n)s', p=self.line_id._pricing_money(self.requested_price),
-                            l=self.line_id.name or self.product_tmpl_id.name, s=label, u=actor.name, n=self.decision_note or ''),
+                            l=self.line_id.name or self.product_tmpl_id.name, s=label, u=actor.name, n=why),
             partner_ids=self.submitter_id.partner_id.ids, message_type='comment', subtype_xmlid='mail.mt_note')
         if self.line_id.price_override_id == self:
             self.line_id._pricing_run()
@@ -199,8 +218,6 @@ class PriceOverride(models.Model):
             raise UserError(self.env._('Keputusan tidak dikenal.'))
         if self.state != 'pending':
             raise UserError(self.env._('Pengajuan ini sudah diputuskan atau tidak berlaku lagi.'))
-        if self.sudo().submitter_id == self.env.user:
-            raise UserError(self.env._('Anda yang mengajukan harga ini, jadi keputusannya harus diambil orang lain.'))
         note = (note if note is not None else self.decision_note or '').strip()
         internal(self.sudo()).write({'decision_note': note or False})
         request = self.approval_request_id
@@ -227,7 +244,7 @@ class PriceOverride(models.Model):
         rec = self.sudo()
         return {'id': rec.id, 'state': rec.state, 'state_label': dict(STATES)[rec.state], 'tier': dict(TIERS)[rec.approver_role_required],
                 'price_display': rec.line_id._pricing_money(rec.requested_price), 'decision_note': rec.decision_note or '',
-                'decided_by': rec.decided_by.name or '', 'approvers': rec.approval_request_id.approver_ids.user_id.mapped('name') if rec.state == 'pending' else []}
+                'decided_by': rec.decided_by.name or '', 'self_approved': rec.self_approved, 'approvers': rec.approval_request_id.approver_ids.user_id.mapped('name') if rec.state == 'pending' else []}
 
 
 class ApprovalRequest(models.Model):
@@ -243,7 +260,7 @@ class ApprovalRequest(models.Model):
     price_requested = fields.Monetary(related='price_override_id.requested_price', string='Harga Diminta', currency_field='price_currency_id')
     price_floor = fields.Monetary(related='price_override_id.floor_price', string='Batas Bawah', currency_field='price_currency_id')
     price_gap_pct = fields.Float(related='price_override_id.gap_pct', string='Selisih %')
-    price_tier = fields.Selection(related='price_override_id.approver_role_required', string='Tingkat Persetujuan')
+    price_tier = fields.Selection(related='price_override_id.approver_role_required', string='Besar Selisih')
     price_cost_known = fields.Boolean(related='price_override_id.cost_known', string='Biaya Diketahui', groups=COST)
     price_margin_pct = fields.Float(related='price_override_id.projected_margin_pct', string='Proyeksi Margin %', groups=COST)
     price_net_profit = fields.Monetary(related='price_override_id.projected_net_profit', string='Proyeksi Laba Bersih',

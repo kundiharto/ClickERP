@@ -76,6 +76,10 @@ Alur UI: ketik nama → Radar lokal (debounce 600 ms, min 3 huruf) → bila tida
 ## 5. Duplicate Hygiene & Safe Merge
 
 - Menu: Kontak ▸ Kebersihan Duplikat ▸ Kandidat Duplikat / Jejak Penggabungan (grup `group_partner_dedupe_manager`, otomatis ke administrator).
+- **Pindai Sekarang** di daftar kandidat memeriksa semua kontak saat itu juga (lebih dari 1.000 kontak dikerjakan di latar belakang).
+- Kolom **Yang sama** menulis apa yang cocok beserta nilainya, misalnya nomor teleponnya. Pasangan yang datanya sudah diperbaiki keluar sendiri dari antrean (status `resolved`).
+- Dua kontak yang sama-sama dipakai akun pengguna atau perusahaan sistem tidak bisa digabung. Layarnya menjelaskan sebabnya dan meminta nomor atau email yang salah diperbaiki.
+- Di daftar Kontak, pilih dua kontak lalu **Tindakan ▸ Gabungkan Kontak (Aman)**. Menu *Merge* bawaan dilepas karena menghapus kontak yang digabung.
 - Cron harian `_cron_scan`: kursor id, batch; tiap kontak dicari lewat kunci terindeks (NPWP, telepon, email, alamat, GIN trigram) → **bukan O(n²)**. Pasangan kanonik A<B + unik; `ignored_not_duplicate` dan `merged` dilewati; peringatan ringan (`low`/`hierarchy`) tidak masuk antrian.
 - **Safe Merge** (`partner.safe.merge.wizard`): pratinjau berdampingan, pemenang per field, hitungan relasi (SO, PO, faktur, pembayaran, pengiriman, lead, anak, karyawan, aktivitas, chatter), wajib centang konfirmasi. Satu savepoint: (1) jejak + snapshot nama/alamat dokumen final (SO/PO terkonfirmasi, faktur posted, pengiriman selesai) di `partner.merge.log.line` — baris ini tidak pernah diubah; (2) alias nama/telepon/email/ID tempat loser → pemenang; (3) pemindahan FK memakai `_update_foreign_keys`/`_update_reference_fields`/`_merge_bank_accounts` bawaan Odoo (aman-unik) — **tanpa** `unlink` bawaan; (4) loser **diarsipkan** + `merged_into_id`; (5) ringkasan di chatter kedua kontak. Gagal di mana pun → rollback bersih (diuji).
 - Guard: kontak yang sudah bertransaksi (SO/PO/faktur/pembayaran/pengiriman) tidak dapat di-`unlink` (arsipkan/Safe Merge). Kontak terkait pengguna sistem atau kontak perusahaan sistem tidak boleh digabung sebagai loser.

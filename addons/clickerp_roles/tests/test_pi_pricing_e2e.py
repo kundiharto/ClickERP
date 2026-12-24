@@ -20,7 +20,7 @@ class TestPiPricingEndToEnd(TransactionCase):
         cls.sales = user('ppe_sales', 'clickerp_roles.role_sales')
         cls.supply = user('ppe_supply', 'clickerp_roles.role_supply')
         cls.accountant = user('ppe_accountant', 'clickerp_roles.role_accountant')
-        cls.approver = user('ppe_approver', 'clickerp_pi_core.group_pi_pricing_approver')
+        cls.approver = user('ppe_approver', 'clickerp_pi_pricing.group_discount_approver')
         cls.env['pi.pricing.rule'].search([]).active = False
         cls.env.ref('clickerp_pi_pricing.profile_global').write({'rounding_step': 1000, 'floor_margin_pct': 15, 'target_margin_pct': 25})
         cls.partner = cls.env['res.partner'].create({'name': 'PT E2E Harga'})

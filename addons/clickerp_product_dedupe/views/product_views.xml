@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_product_form_merged" model="ir.ui.view">
+        <field name="name">product.template.form.merged</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="before">
+                <div class="alert alert-info" role="alert" invisible="not merged_into_id">
+                    Produk ini sudah digabung ke <field name="merged_into_id" nolabel="1" class="fw-bold"/>. Riwayat transaksinya tetap di sini.
+                </div>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_category_form_merged" model="ir.ui.view">
+        <field name="name">product.category.form.merged</field>
+        <field name="model">product.category</field>
+        <field name="inherit_id" ref="product.product_category_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/*[1]" position="before">
+                <field name="active" invisible="1"/>
+                <widget name="web_ribbon" title="Diarsipkan" bg_color="text-bg-danger" invisible="active"/>
+                <div class="alert alert-info" role="alert" invisible="not merged_into_id">
+                    Kategori ini sudah digabung ke <field name="merged_into_id" nolabel="1" class="fw-bold"/>.
+                </div>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_category_search_archived" model="ir.ui.view">
+        <field name="name">product.category.search.archived</field>
+        <field name="model">product.category</field>
+        <field name="inherit_id" ref="product.product_category_search_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <filter name="archived" string="Diarsipkan" domain="[('active', '=', False)]"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="action_server_merge_products" model="ir.actions.server">
+        <field name="name">Gabungkan Produk (Aman)</field>
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="binding_model_id" ref="product.model_product_template"/>
+        <field name="binding_view_types">list,kanban</field>
+        <field name="state">code</field>
+        <field name="code">action = records.action_dedupe_merge()</field>
+        <field name="group_ids" eval="[(4, ref('clickerp_product_dedupe.group_product_dedupe_manager'))]"/>
+    </record>
+    <record id="action_server_merge_categories" model="ir.actions.server">
+        <field name="name">Gabungkan Kategori (Aman)</field>
+        <field name="model_id" ref="product.model_product_category"/>
+        <field name="binding_model_id" ref="product.model_product_category"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">action = records.action_dedupe_merge()</field>
+        <field name="group_ids" eval="[(4, ref('clickerp_product_dedupe.group_product_dedupe_manager'))]"/>
+    </record>
+</odoo>
