@@ -30,7 +30,7 @@ class WorkProcess(models.Model):
     code = fields.Char('Kode', required=True, readonly=True)
     sequence = fields.Integer(default=10)
     description = fields.Char('Yang Diukur', translate=True)
-    active = fields.Boolean(default=True)
+    active = fields.Boolean('Aktif', default=True)
 
     _code = models.Constraint('unique(code)', 'Kode proses harus unik.')
 
@@ -54,7 +54,7 @@ class WorkComplexity(models.Model):
     domain = fields.Char('Syarat Dokumen', default='[]', tracking=True, help='Dokumen yang cocok dengan tingkat ini. Tingkat pertama yang cocok dipakai. Kosong = semua.')
     weight = fields.Float('Bobot Beban', default=1.0, tracking=True, help='Pengali usaha standar. 2 = dihitung dua kali pekerjaan biasa.')
     target_factor = fields.Float('Pengali Target SLA', default=1.0, tracking=True, help='Pengali tenggat. 1,5 = waktunya 50% lebih panjang.')
-    active = fields.Boolean(default=True)
+    active = fields.Boolean('Aktif', default=True)
 
     _positive = models.Constraint('CHECK(weight > 0 AND target_factor > 0)', 'Bobot dan pengali harus lebih dari nol.')
 
@@ -90,7 +90,7 @@ class SlaPolicy(models.Model):
     process_id = fields.Many2one('clickerp.work.process', 'Proses', required=True, index=True, tracking=True)
     department_id = fields.Many2one('hr.department', 'Departemen', tracking=True, help='Kosong = semua departemen. Kebijakan departemen didahulukan.')
     company_id = fields.Many2one('res.company', 'Perusahaan', tracking=True, help='Kosong = semua perusahaan.')
-    active = fields.Boolean(default=True, tracking=True)
+    active = fields.Boolean('Aktif', default=True, tracking=True)
     version_ids = fields.One2many('clickerp.sla.policy.version', 'policy_id', 'Versi')
     current_version_id = fields.Many2one('clickerp.sla.policy.version', 'Versi Berlaku', compute='_compute_current')
     resolution_hours = fields.Float('Target Selesai (jam)', compute='_compute_current')

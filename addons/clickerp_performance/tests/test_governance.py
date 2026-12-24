@@ -77,6 +77,8 @@ class TestGovernance(PerformanceCase):
             request.with_user(self.director).action_approve()
         self.assertEqual((instance.active_seconds, instance.adjusted_seconds), (4 * 3600, 3600), 'Angka mentah tetap')
         self.assertEqual((request.before['adjusted_seconds'], request.after['adjusted_seconds'], request.decided_by_id), (0, 3600, self.director))
+        self.assertIn('Dikeluarkan 1 jam', request.after_text)
+        self.assertNotRegex(request.before_text + request.after_text, r'_|True|False', 'Pengguna membaca kalimat, bukan nama kolom')
         self.assertTrue(instance.event_ids.filtered(lambda e: e.kind == 'adjust'))
         with self.assertRaises(UserError):
             request.sudo().unlink()

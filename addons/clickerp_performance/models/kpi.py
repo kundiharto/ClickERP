@@ -21,7 +21,7 @@ class KpiProfile(models.Model):
     name = fields.Char('Profil', required=True, tracking=True)
     code = fields.Char('Kode', copy=False)
     sequence = fields.Integer(default=10)
-    active = fields.Boolean(default=True, tracking=True)
+    active = fields.Boolean('Aktif', default=True, tracking=True)
     company_id = fields.Many2one('res.company', 'Perusahaan', help='Kosong = semua perusahaan.')
     description = fields.Text('Untuk Siapa')
     version_ids = fields.One2many('clickerp.kpi.profile.version', 'profile_id', 'Versi')

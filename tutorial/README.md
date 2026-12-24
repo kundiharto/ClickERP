@@ -57,6 +57,10 @@ alat/server_uji.sh pulihkan aplikasi
 alat/server_uji.sh shell alat/data/61_analitik.py
 alat/server_uji.sh simpan analitik
 alat/layar/jepret.sh anggaran-dan-pinjaman analitik
+alat/server_uji.sh pulihkan aplikasi
+alat/server_uji.sh shell alat/data/75_kinerja.py
+alat/server_uji.sh simpan kinerja
+alat/layar/jepret.sh kinerja-kerja kinerja
 ```
 
 `jepret.sh` menjalankan alurnya di peramban, mencocokkan angkanya, lalu mengambil gambar terang dan gelap sekaligus. Bila muncul baris `PERIKSA`, layarnya memuat grafik: ulangi dengan `TEMA=gelap`.

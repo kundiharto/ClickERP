@@ -9,6 +9,7 @@ from odoo.addons.clickerp_pi_core.models.util import pi_timezone
 from odoo.exceptions import AccessError, UserError
 
 from ..lib import scoring
+from ..lib.text import duration, number
 from .kpi import CLASS_LABELS, QUALITY
 from .sla import CAUSES, EVENTS, PHASES, WAITS
 
@@ -27,19 +28,6 @@ FORMULAS = {
     'p90': 'Sembilan dari sepuluh pekerjaan selesai dalam waktu ini (metode R-7).',
     'wpi': 'Beban pekerjaan aktif ÷ kapasitas beberapa hari ke depan. Di atas 1 berarti lebih banyak pekerjaan daripada waktunya.',
     'waiting': 'Jam kerja yang habis untuk menunggu ÷ seluruh jam kerja proses.'}
-
-
-def number(value, digits=0):
-    text = f'{value:,.{digits}f}'
-    return text.replace(',', '_').replace('.', ',').replace('_', '.')
-
-
-def duration(seconds):
-    if seconds is None:
-        return 'Tidak tersedia'
-    minutes = round(seconds / 60)
-    hours, minutes = divmod(minutes, 60)
-    return f'{number(hours)} j {minutes} m' if hours and minutes else f'{number(hours)} jam' if hours else f'{minutes} menit'
 
 
 class WorkDashboard(models.AbstractModel):
@@ -145,7 +133,7 @@ class WorkDashboard(models.AbstractModel):
         for name in ('state', 'status'):
             field = Model._fields.get(name) if Model is not None else None
             if field and field.type == 'selection':
-                labels = dict(field._description_selection(self.env))
+                labels = {**labels, **dict(field._description_selection(self.env))}
                 break
         return ' → '.join(str(labels.get(part, part)) for part in (text or '').split(' → '))
 
@@ -280,7 +268,7 @@ class WorkDashboard(models.AbstractModel):
                          self._cell(self._load_card(load)['display'], 'rose' if load['overloaded'] else 'mint', bar=min(round((load['wpi'] or 0) * 100), 100)),
                          self._cell(str(load['overdue']), 'rose' if load['overdue'] else None), str(waiting[employee.user_id.id]), self._cell(dict(CLASS_LABELS)[code], TONES[code])])
         overdue = self._open([('credited_user_id', 'in', employees.user_id.ids), ('breached', '=', True)])[:20]
-        signals = [e for e in employees if e in snapshots and 'coaching_needed' in (snapshots[e].primary_classification, *(snapshots[e].secondary_signals or '').split(','))]
+        signals = [e for e in employees if e in snapshots and snapshots[e].primary_classification != 'insufficient_sample' and 'coaching_needed' in (snapshots[e].primary_classification, *(snapshots[e].secondary_signals or '').split(','))]
         sections = [{'type': 'cards', 'items': [
             {'label': 'Anggota', 'icon': 'users', 'display': str(len(employees)), 'tone': 'violet'},
             {'label': 'Beban berlebih', 'icon': 'triangle-alert', 'display': str(sum(l['overloaded'] for l in loads.values())), 'tone': 'coral' if any(l['overloaded'] for l in loads.values()) else 'mint'},

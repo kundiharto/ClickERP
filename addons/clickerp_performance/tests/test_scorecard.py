@@ -46,6 +46,22 @@ class TestScorecard(PerformanceCase):
         self.assertFalse(empty.has_speed or empty.has_throughput or empty.has_quality or empty.has_composite)
         self.assertEqual(empty.raw['components'], {'speed': None, 'throughput': None, 'quality': None}, 'Kosong bukan nol')
 
+    def test_02b_small_sample_is_not_offered_for_coaching(self):
+        record = self.document()
+        self.step(record, 'active', at(1, 8))
+        self.step(record, 'done', at(9, 8))
+        period = self.period()
+        self.aggregate(period)
+        card = self.card(period)
+        self.assertEqual((card.primary_classification, card.speed), ('insufficient_sample', 0))
+        page = self.env['clickerp.work.dashboard'].with_user(self.boss).get_page('team', {'period_id': period.id})
+        self.assertNotIn('Perlu pendampingan', [s.get('title') for s in page['sections']])
+
+    def test_02c_activity_stage_is_readable(self):
+        activity = self.env['mail.activity'].create({'res_model_id': self.env['ir.model']._get_id('res.partner'), 'res_id': self.document().id, 'user_id': self.staff.id, 'summary': 'Uji'})
+        stage = self.env['clickerp.work.dashboard']._stage(self.step(activity, 'active', at(1, 8)), 'open')
+        self.assertEqual(stage, 'Terbuka')
+
     def test_03_cancelled_and_reopened(self):
         self.version()
         record = self.document()

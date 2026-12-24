@@ -109,4 +109,4 @@ Penggajian, penilaian, dan kinerja kerja, dengan data gaji yang hanya terlihat o
 - Metrik percakapan OmniCRM belum tersedia karena OmniCRM belum menyediakannya.
 - Nilai ini bahan pembicaraan, **bukan dasar tunggal** untuk sanksi, gaji, atau pemutusan kerja.
 
-Rumus dan rincian teknis: [Kinerja Kerja](../work-performance.md).
+Belajar langkah demi langkah: [tutorial Kinerja kerja](https://kundiharto.github.io/ClickERP/aplikasi/kinerja-kerja/). Rumus dan rincian teknis: [Kinerja Kerja](../work-performance.md).
