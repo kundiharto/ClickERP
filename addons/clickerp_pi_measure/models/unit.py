@@ -100,10 +100,27 @@ class Unit(models.Model):
     _factor_not_zero = models.Constraint("CHECK (strategy = 'named_formula' OR factor <> 0)", 'Faktor tidak boleh nol.')
     _formula_needed = models.Constraint("CHECK (strategy <> 'named_formula' OR formula IS NOT NULL)", 'Pilih rumusnya.')
 
-    @api.depends('symbol')
+    @api.depends('symbol', 'scale_id.name_id')
+    @api.depends_context('pi_unit_show_scale')
     def _compute_display_name(self):
+        show_scale = self.env.context.get('pi_unit_show_scale')   # psi untuk tekanan dan untuk tegangan bahan tertulis sama
         for rec in self:
-            rec.display_name = rec.symbol or ''
+            rec.display_name = f'{rec.symbol} — {rec.scale_id.name_id}' if show_scale and rec.symbol else rec.symbol or ''
+
+    @api.model
+    def name_search(self, name='', domain=None, operator='ilike', limit=100):
+        """Simbol yang persis sama lebih dulu ("bar" sebelum "mbar"), lalu yang sejenis dengan satuan di konteks `pi_unit_near`."""
+        text = (name or '').strip()
+        near = self.browse(self.env.context.get('pi_unit_near') or []).scale_id
+        if not text and not near:
+            return super().name_search(name, domain, operator, limit)
+        found = super().name_search(name, domain, operator, None)
+        units = {unit.id: unit for unit in self.browse([uid for uid, _label in found])}
+
+        def rank(pair):
+            symbol = units[pair[0]].symbol or ''
+            return symbol != text, symbol.lower() != text.lower(), units[pair[0]].scale_id != near
+        return sorted(found, key=rank)[:limit]
 
     def _usage_count(self):
         """Modul yang menyimpan nilai dalam satuan ini menambah hitungannya di sini."""

@@ -51,8 +51,8 @@
                     <group>
                         <group>
                             <field name="value" options="{'digits': [16, 10], 'hide_trailing_zeros': true}"/>
-                            <field name="from_unit_id" options="{'no_create': true}"/>
-                            <field name="to_unit_id" options="{'no_create': true}"/>
+                            <field name="from_unit_id" options="{'no_create': true, 'no_open': true}" context="{'pi_unit_show_scale': True, 'pi_unit_near': to_unit_id}"/>
+                            <field name="to_unit_id" options="{'no_create': true, 'no_open': true}" context="{'pi_unit_show_scale': True, 'pi_unit_near': from_unit_id}"/>
                         </group>
                         <group>
                             <field name="result" invisible="not result"/>

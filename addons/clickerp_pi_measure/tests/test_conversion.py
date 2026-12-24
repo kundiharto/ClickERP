@@ -110,6 +110,22 @@ class TestConversion(MeasureCommon):
         self.assertFalse(window.result)
         self.assertIn('salinan berlisensi', window.note)
 
+    def test_typing_a_symbol_offers_that_unit_first(self):
+        Unit = self.env['pi.measurement.unit'].with_user(self.sales)
+        self.assertEqual(Unit.name_search('bar', limit=5)[0][0], self.unit('bar').id, 'bukan mbar')
+        self.assertEqual(Unit.name_search('BAR', limit=1)[0][0], self.unit('bar').id)
+        self.assertEqual(len(Unit.name_search('bar', limit=2)), 2)
+
+    def test_converter_tells_two_units_with_the_same_symbol_apart(self):
+        """psi untuk tekanan dan psi untuk tegangan bahan tertulis sama."""
+        pressure, stress = self.unit('psi'), self.unit('psi_s')
+        self.assertEqual((pressure.display_name, stress.display_name), ('psi', 'psi'))
+        Unit = self.env['pi.measurement.unit'].with_user(self.sales).with_context(pi_unit_show_scale=True)
+        for source, expected in ((self.unit('bar'), pressure), (self.unit('mpa_s'), stress)):
+            offered = Unit.with_context(pi_unit_near=source.id).name_search('psi')
+            self.assertEqual(offered[0], (expected.id, f'psi — {expected.scale_id.name_id}'))
+            self.assertIn((pressure | stress) - expected, Unit.browse([i for i, _n in offered]))
+
     def test_symbols_are_read_case_sensitively_first(self):
         Unit, power = self.env['pi.measurement.unit'], self.scale('power')
         self.assertEqual(Unit._find_symbol('mW', power).code, 'mw_milli')
