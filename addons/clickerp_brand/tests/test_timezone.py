@@ -1,5 +1,7 @@
 import re
-from datetime import datetime
+from datetime import date, datetime
+
+from freezegun import freeze_time
 
 from odoo.tests import TransactionCase, tagged
 
@@ -39,6 +41,17 @@ class TestTimezone(TransactionCase):
         Resource = self.env['resource.resource'].with_company(company).with_context(tz=False)
         self.assertEqual(Resource.create({'name': 'Tanpa zona'}).tz, 'Asia/Makassar')
         self.assertEqual(Resource.create({'name': 'Dipilih', 'tz': 'Asia/Jayapura'}).tz, 'Asia/Jayapura')
+
+    def test_local_day(self):
+        """Tanggal berganti menurut jam perusahaan, siapa pun yang menjalankannya."""
+        jakarta, jayapura = self._company('ID'), self._company('ID', name='Uji WIT')
+        jayapura.tz = 'Asia/Jayapura'
+        with freeze_time('2035-03-05 16:30:00'):       # 23.30 WIB, 01.30 WIT
+            self.assertEqual((jakarta._clickerp_local_day(), jayapura._clickerp_local_day()), (date(2035, 3, 5), date(2035, 3, 6)))
+        self.assertEqual(jakarta._clickerp_local_day(datetime(2035, 3, 5, 17)), date(2035, 3, 6), 'tengah malam WIB')
+        self.assertEqual(jakarta._clickerp_local_day(date(2035, 3, 5)), date(2035, 3, 5), 'tanggal tanpa jam tidak digeser')
+        self.assertFalse(jakarta._clickerp_local_day(False))
+        self.assertEqual(self.env['res.company']._clickerp_local_day(), self.env.company._clickerp_local_day(), 'kosong berarti perusahaan aktif')
 
     def test_period_text(self):
         text = self.env['res.company']._clickerp_period_text

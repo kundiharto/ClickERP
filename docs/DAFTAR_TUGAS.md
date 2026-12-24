@@ -14,6 +14,7 @@ Keterangan bukti: **K** = masih terlihat di kode saat daftar ini disusun. **L** 
 - D4 sebagian: foto struk menjadi draf pengeluaran (`clickerp_expense_ai`).
 - A1–A13 dan A15: penagihan, aset, mutu, PLM, jadwal produksi, Dokumen, Knowledge, Otomasi Pemasaran, dossier, kontak ganda, langganan, tempel alamat, Inquiry.
 - A14, A16, A17: halaman yang gagal sesaat setelah server menyala, pembatalan ECO oleh Supervisor, dan kota yang menempel dengan provinsinya. Bagian A selesai.
+- A19: surat penagihan tingkat terakhir yang terkirim ulang setiap hari, dan hitungan hari Insights yang meleset sehari sebelum pukul 07.00 WIB.
 - B1–B8: paket peran dan hak akses, termasuk modal dan margin yang tertutup bagi Staf Penjualan.
 - C1–C6: nama sistem inti, nama tombol di panduan, label dan email bawaan berbahasa Inggris, tema gelap, format angka dan tanggal, serta saringan bawaan.
 - Sambungan aplikasi AI lewat MCP (`clickerp_mcp`); panduan di [mcp.md](mcp.md).
@@ -27,9 +28,9 @@ Keterangan bukti: **K** = masih terlihat di kode saat daftar ini disusun. **L** 
 | No | Masalah | Bukti | Ukuran |
 |---|---|---|---|
 | A18 | Perubahan produk (ECO) bisa melewati tahap persetujuan dengan menggeser kartunya, dan penyetujunya tidak dikabari | K | S–M |
-| A19 | Surat penagihan tingkat terakhir dikirim ulang setiap hari | K | S |
 | A20 | Langganan yang gagal ditagih hanya tercatat di riwayatnya; tidak ada yang dikabari | K | S |
 | A21 | Menu Tindakan ▸ Minta Persetujuan dari daftar hanya memproses baris pertama | K | S |
+| A22 | Tingkat penagihan pelanggan tidak dipisah per perusahaan: bila pengingat otomatis menyala di dua perusahaan, surat bisa berulang dan memuat faktur perusahaan lain | K | S–M |
 
 ## C. Teks dan tampilan
 | No | Masalah | Bukti | Ukuran |

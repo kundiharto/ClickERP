@@ -30,7 +30,7 @@ class TestInsights(TransactionCase):
         super().setUp()
         # Netralkan data yang sudah ada di database (mis. data contoh) agar tes deterministik.
         # Perubahan ini ikut dibatalkan (rollback) di akhir tiap tes.
-        today = fields.Date.today()
+        today = self.env.company._clickerp_local_day()
         self.env.cr.execute("UPDATE account_move SET invoice_date_due = %s WHERE invoice_date_due IS NOT NULL",
                             [today + timedelta(days=365)])
         self.env.cr.execute("UPDATE sale_order SET date_order = now() at time zone 'utc' WHERE state IN ('draft', 'sent')")
@@ -52,7 +52,7 @@ class TestInsights(TransactionCase):
         })
 
     def _overdue_invoice(self, days_late=40, move_type='out_invoice'):
-        today = fields.Date.today()
+        today = self.env.company._clickerp_local_day()
         move = self.env['account.move'].create({
             'move_type': move_type, 'partner_id': self.partner.id,
             'invoice_date': today - timedelta(days=days_late + 30),

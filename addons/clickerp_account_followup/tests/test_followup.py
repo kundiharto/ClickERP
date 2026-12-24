@@ -1,4 +1,6 @@
-from datetime import date, timedelta
+from datetime import timedelta
+
+from freezegun import freeze_time
 
 from odoo import fields
 from odoo.exceptions import AccessError, UserError
@@ -115,6 +117,51 @@ class TestFollowup(TransactionCase):
         self.env['res.partner']._cron_followup()
         self.assertEqual(auto.followup_line_id, self.l7)
         self.assertFalse(manual.followup_line_id)
+
+    def _cron(self, partner):
+        """Jalankan jadwal harian sekali. → jumlah surat pelanggan ini sejauh ini."""
+        self.env.company.clickerp_followup_enabled = True
+        self.env['res.partner']._cron_followup()
+        return len(self._emails(partner))
+
+    def test_last_level_is_sent_once(self):
+        p = self._partner('FU Terakhir')
+        self._inv(p, 70)
+        self.assertEqual([self._cron(p) for _hari in range(3)], [1, 1, 1], 'surat terakhir tidak dikirim ulang tiap hari')
+        self.assertEqual((p.followup_line_id, p.followup_next_action_date), (self.l60, False))
+        self.assertEqual(p.followup_status, 'in_need_of_action', 'tetap di daftar: giliran orang yang menindak')
+        p.followup_next_action_date = self.today
+        self.assertEqual([self._cron(p), self._cron(p)], [2, 2], 'tanggal yang diisi sendiri tetap dituruti, sekali')
+
+    def test_last_level_without_email_is_noted_once(self):
+        p = self._partner('FU Terakhir Tanpa Email', email=False)
+        self._inv(p, 70)
+        self._cron(p)
+        notes = len(p.message_ids)
+        self._cron(p)
+        self.assertEqual(len(p.message_ids), notes)
+
+    def test_new_level_after_the_last_one(self):
+        """Tingkat yang ditambahkan belakangan hanya menjadwalkan, tidak mengulang surat yang sudah terkirim."""
+        p = self._partner('FU Tingkat Baru')
+        inv = self._inv(p, 70)
+        self._cron(p)
+        l90 = self.Line.create({'name': 'Somasi', 'delay': 90})
+        self.assertEqual(self._cron(p), 1)
+        self.assertEqual(p.followup_next_action_date, inv.invoice_date_due + timedelta(days=90))
+        l90.delay = 65
+        p.followup_next_action_date = False
+        self.assertEqual((self._cron(p), p.followup_line_id), (2, l90), 'tingkat yang lebih tinggi tetap berjalan')
+
+    def test_cron_uses_the_company_day(self):
+        """Jadwal harian berjalan sebagai pengguna sistem tanpa zona waktu. Pukul 01.10 WIB tanggalnya sudah berganti."""
+        self.env.company.tz = 'Asia/Jakarta'
+        self.env.user.tz = False
+        p = self._partner('FU Dini Hari')
+        inv = self._inv(p, 0)
+        inv.invoice_date_due = '2027-03-01'
+        with freeze_time('2027-03-07 18:10:00'):
+            self.assertEqual(self._cron(p), 1, '8 Maret pukul 01.10 WIB: sudah 7 hari')
 
     # ------------------------------------------------------------------ kirim manual & laporan
     def test_send_wizard_prefills_and_sends(self):

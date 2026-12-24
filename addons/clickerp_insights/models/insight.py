@@ -134,7 +134,7 @@ class Insight(models.Model):
         if not isinstance(days, int) or not 1 <= days <= 90:
             raise UserError(self.env._('Pilih lama penundaan antara 1 dan 90 hari.'))
         for rec in self._own().filtered('active'):
-            rec._move('snoozed', self.env._('%s hari', days), dismissed_count=rec.count, snooze_until=fields.Date.today() + timedelta(days=days))
+            rec._move('snoozed', self.env._('%s hari', days), dismissed_count=rec.count, snooze_until=self.env.company._clickerp_local_day() + timedelta(days=days))
         return True
 
     def dismiss(self):
@@ -154,7 +154,7 @@ class Insight(models.Model):
     @api.model
     def _wake_and_expire(self):
         """Bangunkan yang selesai ditunda dan tutup yang kedaluwarsa."""
-        now, today = fields.Datetime.now(), fields.Date.today()
+        now, today = fields.Datetime.now(), self.env.company._clickerp_local_day()
         rows = self.sudo().search([('rule_id.kind', '!=', 'code'), ('expires_at', '!=', False), ('expires_at', '<=', now)])
         rows._move('expired', self.env._('Melewati masa berlaku rekomendasi'))
         self.sudo().search([('state', '=', 'snoozed'), ('snooze_until', '<', today), ('res_id', '!=', False)])._move('new', self.env._('Masa tunda berakhir'), snooze_until=False)
@@ -167,7 +167,7 @@ class Insight(models.Model):
         store = self.sudo()  # pembukuan sistem; data bisnis dibaca dengan env_user
         existing = {i.code: i for i in store.search([('user_id', '=', user.id), ('res_id', '=', False)])}
         catalog = self.env['clickerp.insight.rule'].sudo()._code_rules()
-        today = fields.Date.today()
+        today = self.env.company._clickerp_local_day()
         ignored = {i.code: i.dismissed_count for i in store.with_context(active_test=False).search([
             ('user_id', '=', user.id), ('res_id', '=', False), ('state', '=', 'dismissed'), ('closed_at', '>', fields.Datetime.now() - timedelta(days=IGNORE_DAYS))], order='closed_at')}
         for r in RULES:

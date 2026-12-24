@@ -352,7 +352,7 @@ class InsightRule(models.Model):
 
     def _boundary(self, expected):
         """Nilai contoh di sekitar batas syarat, dipakai bila belum ada dokumen yang cocok."""
-        types, today = {c: v['type'] for c, v in self._catalog(self.subject).items()}, fields.Date.today()
+        types, today = {c: v['type'] for c, v in self._catalog(self.subject).items()}, self.env.company._clickerp_local_day()
         options = {}
         for item in cond.items(self.conditions):
             kind, op, value = types[item['fact']], item['op'], item.get('value')
@@ -621,5 +621,5 @@ class InsightRuleTest(models.Model):
         for rec in self:
             rule = rec.rule_id
             types = {c: v['type'] for c, v in rule._catalog(rule.subject).items()}
-            outcome = cond.evaluate(rule.conditions, types, rec.given or {}, fields.Date.today())[0]
+            outcome = cond.evaluate(rule.conditions, types, rec.given or {}, self.env.company._clickerp_local_day())[0]
             system(rec).write({'passed': outcome == rec.expected, 'checked_at': fields.Datetime.now()})

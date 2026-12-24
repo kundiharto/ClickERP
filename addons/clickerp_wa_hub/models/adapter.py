@@ -2,7 +2,7 @@
 
 Modul lain menambah dukungan dengan `@wa_adapter('nama.model')` pada fungsi `(env, record, data)` yang melengkapi `data`.
 Dokumen tanpa adaptor tetap berjalan lewat pembacaan umum (partner_id / telepon)."""
-from odoo import api, fields, models
+from odoo import api, models
 from odoo.tools import format_date, formatLang
 
 from odoo.addons.clickerp_smartfill.lib.identifiers import normalize_phone_e164
@@ -79,7 +79,7 @@ def quote_validity(order, soon=3):
     """'open' (belum mendesak atau tanpa batas), 'expiring' (tiga hari terakhir), atau 'expired'."""
     if not order.validity_date:
         return 'open'
-    left = (order.validity_date - fields.Date.context_today(order)).days
+    left = (order.validity_date - order.company_id._clickerp_local_day()).days
     return 'expired' if left < 0 else 'expiring' if left <= soon else 'open'
 
 
@@ -100,7 +100,7 @@ def _sale_order(env, order, data):
 
 @wa_adapter('account.move')
 def _account_move(env, move, data):
-    today = fields.Date.context_today(move.with_context(tz=env.user.tz or 'Asia/Jakarta'))
+    today = move.company_id._clickerp_local_day()
     due = move.invoice_date_due
     paid = move.payment_state in ('paid', 'in_payment', 'reversed')
     phase = 'paid' if paid else 'unknown' if not due else 'before' if due > today else 'today' if due == today else 'overdue'
@@ -117,7 +117,7 @@ def _account_move(env, move, data):
 @wa_adapter('pi.supplier.quotation')
 def _supplier_quotation(env, quotation, data):
     """Hanya data milik pemasok itu sendiri. Harga, biaya, margin, dan pemasok lain sengaja tidak pernah menjadi variabel."""
-    today = fields.Date.context_today(quotation)
+    today = quotation.company_id._clickerp_local_day()
     data['variables'].update(nomor=quotation.supplier_reference or '', dokumen=quotation.supplier_reference or '', berlaku_sampai=day(env, quotation.valid_until_date),
                              barang=', '.join(quotation.line_ids.product_tmpl_id.mapped('name')[:3]))
     data['facts'].update(role='vendor', stage='supplier_quotation', validity='expired' if quotation.valid_until_date and quotation.valid_until_date < today else 'valid')

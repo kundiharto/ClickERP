@@ -89,7 +89,7 @@ class Escalate(Handler):
     def run(env, record, values):
         engine = env['clickerp.insight.engine'].sudo()
         manager = next(m for m in engine._managers(env.user) if engine._as_user(record, m).has_access('read'))
-        record.activity_schedule('mail.mail_activity_data_todo', date_deadline=fields.Date.today(), user_id=manager.id, summary=env._('Eskalasi dari %(u)s: %(n)s', u=env.user.name, n=values['note'])[:200])
+        record.activity_schedule('mail.mail_activity_data_todo', date_deadline=env.company._clickerp_local_day(), user_id=manager.id, summary=env._('Eskalasi dari %(u)s: %(n)s', u=env.user.name, n=values['note'])[:200])
         return {'text': env._('Diteruskan ke %s', manager.name)}
 
 

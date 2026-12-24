@@ -1,30 +1,27 @@
 """Dokumen, data, hubungan, dan tombol yang dikenal ClickERP Insights. Semuanya dibaca dari model yang sudah ada; tidak ada salinan data bisnis."""
-from datetime import UTC
 from statistics import median
-from zoneinfo import ZoneInfo
 
 from odoo import fields
 
 from odoo.addons.clickerp_insights.lib.registry import add_cover, add_fact, add_scope, add_subject, add_workflow
-from odoo.addons.clickerp_pi_core.models.util import pi_timezone
 
 COST_GROUP = ('clickerp_pi_core.group_pi_cost',)
 SIMILAR = 20        # pekerjaan serupa minimum sebelum menyebut peluang terlambat
 
 
-def today():
-    return fields.Date.today()
-
-
-def days_since(moment):
-    if not moment:
-        return None
-    return (today() - fields.Date.to_date(moment)).days
-
-
 def local_day(record, moment):
     """Tanggal menurut jam perusahaan. Tanpa ini, jadwal pukul 06.00 WIB tampil sebagai hari sebelumnya."""
-    return moment.replace(tzinfo=UTC).astimezone(ZoneInfo(str(pi_timezone(record.env, record.company_id or None)))).date() if moment else None
+    company = record.company_id if 'company_id' in record._fields else record.env.company
+    return company._clickerp_local_day(moment) if moment else None
+
+
+def today(record):
+    """Hari ini menurut jam yang sama dengan `local_day`, supaya selisih harinya benar juga antara pukul 00.00 dan 07.00 WIB."""
+    return local_day(record, fields.Datetime.now())
+
+
+def days_since(record, moment):
+    return (today(record) - local_day(record, moment)).days if moment else None
 
 
 def each(fn):
@@ -77,7 +74,7 @@ def demand(record):
 def overdue_invoices(partner):
     company = partner.env.company
     return link(partner.env, 'account.move', [('commercial_partner_id', '=', partner.commercial_partner_id.id), ('move_type', '=', 'out_invoice'), ('state', '=', 'posted'), ('company_id', '=', company.id),
-                                              ('payment_state', 'in', ('not_paid', 'partial')), ('invoice_date_due', '<', today())]) if partner else partner.env['account.move']
+                                              ('payment_state', 'in', ('not_paid', 'partial')), ('invoice_date_due', '<', today(partner))]) if partner else partner.env['account.move']
 
 
 def of_company(record):
@@ -107,7 +104,7 @@ def contacts(record, model=None, ids=None, since=None):
     sent = link(record.env, 'mail.message', [*base, ('notification_ids', 'any', [('notification_type', '=', 'email'), ('notification_status', '=', 'sent'), ('res_partner_id.partner_share', '=', True)])], order='date desc', limit=1)
     received = link(record.env, 'mail.message', [*base, ('message_type', '=', 'email')], order='date desc', limit=1)
     out = [*logs.mapped('sent_at'), *logs.filtered('replied_at').mapped('replied_at'), *(sent | received).mapped('date')]
-    return [moment for moment in out if not since or fields.Date.to_date(moment) >= since]
+    return [moment for moment in out if not since or local_day(record, moment) >= since]
 
 
 def silent_days(order):
@@ -118,11 +115,11 @@ def silent_days(order):
     if order.state != 'sent' or waiting_reply(order):
         return None
     dates = [*sent, *contacts(order)] or [order.date_order]
-    return days_since(max(dates)) if dates[0] else None
+    return days_since(order, max(dates)) if dates[0] else None
 
 
 def days_left(order):
-    return (order.validity_date - today()).days if order.validity_date else None
+    return (order.validity_date - today(order)).days if order.validity_date else None
 
 
 def reminder_days(move):
@@ -131,9 +128,9 @@ def reminder_days(move):
     if not due:
         return None
     partner = move.partner_id | move.commercial_partner_id
-    automatic = [moment for moment in partner.sudo().with_company(move.company_id).mapped(lambda p: p._followup_reminder()) if moment and fields.Date.to_date(moment) >= due]
+    automatic = [moment for moment in partner.sudo().with_company(move.company_id).mapped(lambda p: p._followup_reminder()) if moment and local_day(move, moment) >= due]
     dates = [*contacts(move, since=due), *contacts(move, 'res.partner', partner.ids, since=due), *automatic]
-    return days_since(max(dates)) if dates else None
+    return days_since(move, max(dates)) if dates else None
 
 
 # ---------------------------------------------------------------------- inquiry
@@ -144,7 +141,7 @@ add_fact('pi.inquiry', 'priority', 'Prioritas pelanggan', 'selection', path='pri
 add_fact('pi.inquiry', 'budget', 'Anggaran pelanggan', 'money', path='budget')
 add_fact('pi.inquiry', 'customer', 'Pelanggan', 'text', path='partner_id.name')
 add_fact('pi.inquiry', 'deadline', 'Tenggat', 'date', path='deadline')
-add_fact('pi.inquiry', 'age', 'Umur inquiry (hari)', 'days', compute=each(lambda r: days_since(r.create_date)))
+add_fact('pi.inquiry', 'age', 'Umur inquiry (hari)', 'days', compute=each(lambda r: days_since(r, r.create_date)))
 add_fact('pi.inquiry', 'lines', 'Jumlah kebutuhan', 'number', compute=each(lambda r: len(r.line_ids)), reads=(lambda r: r.line_ids,))
 add_fact('pi.inquiry', 'ready', 'Kebutuhan siap ditawarkan', 'number', compute=each(lambda r: len(r.line_ids.filtered(lambda l: l.match_status == 'ready' and not l.sale_line_id))), reads=(lambda r: r.line_ids,),
          help='Produknya sudah lolos kelayakan dan belum masuk penawaran.')
@@ -182,7 +179,7 @@ add_fact('product.template', 'verified', 'Lulus verifikasi teknis', 'boolean', m
 
 def technical(records):
     rows = link(records.env, 'pi.verification', [('product_tmpl_id', 'in', records.ids), ('kind', '=', 'technical'), ('result', 'in', ('passed', 'passed_with_conditions'))])
-    passed = rows.filtered(lambda v: not v.valid_until_date or v.valid_until_date >= today()).product_tmpl_id
+    passed = rows.filtered(lambda v: not v.valid_until_date or v.valid_until_date >= today(v)).product_tmpl_id
     return {rec.id: rec in passed for rec in records}
 
 
@@ -237,7 +234,7 @@ def supplier_quiet(records):
     for rec in sent:
         last = max([states[rec.id]['since'], *contacts(rec)])
         reply = link(rec.env, 'mail.message', [('model', '=', rec._name), ('res_id', '=', rec.id), ('message_type', '=', 'email')], order='date desc', limit=1).date
-        out[rec.id] = None if waiting_reply(rec) or reply and reply >= last else days_since(last)
+        out[rec.id] = None if waiting_reply(rec) or reply and reply >= last else days_since(rec, last)
     return out
 
 
@@ -263,7 +260,7 @@ add_fact('sale.order', 'overdue_amount', 'Tunggakan pelanggan', 'money', compute
          reads=(lambda r: overdue_invoices(of_company(r)),), source=lambda r: overdue_invoices(of_company(r))[:1])
 add_fact('sale.order', 'options', 'Produk pelengkap yang belum ditawarkan', 'number', compute=each(lambda r: len(missing_options(r))), reads=(missing_options,),
          detail=lambda r: ', '.join(missing_options(r)[:5].mapped('name')))
-add_fact('sale.order', 'reply_days', 'Balasan WhatsApp menunggu (hari)', 'days', compute=each(lambda r: days_since(waiting_reply(r).replied_at)), reads=(waiting_reply,), source=lambda r: waiting_reply(r),
+add_fact('sale.order', 'reply_days', 'Balasan WhatsApp menunggu (hari)', 'days', compute=each(lambda r: days_since(r, waiting_reply(r).replied_at)), reads=(waiting_reply,), source=lambda r: waiting_reply(r),
          detail=lambda r: waiting_reply(r).reply_summary or '')
 add_fact('sale.order', 'anomaly', 'Temuan diskon janggal', 'number', compute=each(lambda r: len(open_anomalies(r))), reads=(open_anomalies,), source=lambda r: open_anomalies(r)[:1],
          detail=lambda r: (open_anomalies(r)[:1].explanation or '')[:200])
@@ -290,13 +287,13 @@ def billable_lines(order):
 def billable_amount(order):
     """Nilai yang siap ditagih sebelum pajak, sesudah dikurangi uang muka yang sudah difakturkan."""
     total = sum(billable_lines(order).mapped('untaxed_amount_to_invoice')) + sum(order.order_line.filtered('is_downpayment').mapped('untaxed_amount_to_invoice'))
-    return order.currency_id._convert(max(total, 0), order.company_id.currency_id, order.company_id, today())
+    return order.currency_id._convert(max(total, 0), order.company_id.currency_id, order.company_id, today(order))
 
 
 add_scope('sale.order', 'billing', label='Pesanan Penjualan', kind=[('state', '=', 'sale')], amount='order_total', base=[('state', '=', 'sale'), ('invoice_status', '=', 'to invoice'), ('is_subscription', '=', False)])
 add_fact('sale.order', 'order_total', 'Nilai pesanan', 'money', path='amount_total', scope='billing')
 add_fact('sale.order', 'uninvoiced', 'Siap ditagih, sebelum pajak', 'money', compute=each(billable_amount), scope='billing', help='Menurut jumlah yang boleh ditagih sekarang, sesudah dikurangi uang muka.')
-add_fact('sale.order', 'billable_days', 'Hari sejak boleh difakturkan', 'days', compute=each(lambda r: days_since(billable_since(r))), scope='billing',
+add_fact('sale.order', 'billable_days', 'Hari sejak boleh difakturkan', 'days', compute=each(lambda r: days_since(r, billable_since(r))), scope='billing',
          help='Dihitung dari pengiriman terakhir, atau dari tanggal pesanan bila fakturnya tidak menunggu pengiriman. Langganan tidak ikut karena ditagih otomatis.')
 
 # ---------------------------------------------------------------------- prospek
@@ -311,7 +308,7 @@ def touched(records):
 
 def untouched(records):
     done = touched(records)
-    return {rec.id: None if rec.id in done else days_since(rec.create_date) for rec in records}
+    return {rec.id: None if rec.id in done else days_since(rec, rec.create_date) for rec in records}
 
 
 def was_touched(records):
@@ -326,12 +323,12 @@ add_fact('crm.lead', 'crm_stage', 'Tahap', 'text', path='stage_id.name')
 add_fact('crm.lead', 'untouched_days', 'Hari belum tercatat dihubungi', 'days', compute=untouched,
          help='Dihitung sejak prospek masuk. Kosong bila sudah ada WhatsApp atau email keluar, atau aktivitas yang diselesaikan. Telepon terbaca bila dicatat sebagai aktivitas.')
 add_fact('crm.lead', 'touched', 'Pernah tercatat dihubungi', 'boolean', compute=was_touched)
-add_fact('crm.lead', 'still_days', 'Hari di tahap yang sama', 'days', compute=each(lambda r: days_since(r.date_last_stage_update or r.create_date)))
+add_fact('crm.lead', 'still_days', 'Hari di tahap yang sama', 'days', compute=each(lambda r: days_since(r, r.date_last_stage_update or r.create_date)))
 add_fact('crm.lead', 'planned', 'Ada aktivitas terjadwal', 'boolean', compute=each(lambda r: bool(r.activity_ids)))
 
 # ---------------------------------------------------------------------- pelanggan
 def order_gaps(partner):
-    dates = sorted({fields.Date.to_date(d) for d in confirmed_orders(partner).mapped('date_order')})
+    dates = sorted({local_day(partner, d) for d in confirmed_orders(partner).mapped('date_order')})
     return [(b - a).days for a, b in zip(dates, dates[1:])]
 
 
@@ -341,7 +338,7 @@ def usual_gap(partner):
 
 
 add_subject('res.partner', label='Pelanggan', domain='sales', base=[('customer_rank', '>', 0), ('parent_id', '=', False)], people={'owner': lambda r: r.user_id})
-add_fact('res.partner', 'last_order', 'Hari sejak pesanan terakhir', 'days', compute=each(lambda r: days_since(confirmed_orders(r)[:1].date_order)), reads=(confirmed_orders,), source=lambda r: confirmed_orders(r)[:1])
+add_fact('res.partner', 'last_order', 'Hari sejak pesanan terakhir', 'days', compute=each(lambda r: days_since(r, confirmed_orders(r)[:1].date_order)), reads=(confirmed_orders,), source=lambda r: confirmed_orders(r)[:1])
 add_fact('res.partner', 'usual_gap', 'Jarak pesanan biasanya (hari)', 'days', kind='inference', compute=each(usual_gap), reads=(confirmed_orders,),
          detail=lambda r: 'nilai tengah dari %s jarak pesanan' % len(order_gaps(r)), help='Kosong bila pesanannya kurang dari empat.')
 add_fact('res.partner', 'open_quotes', 'Penawaran berjalan', 'number', compute=each(lambda r: len(open_quotes(r))), reads=(lambda r: open_quotes(r),))
@@ -356,7 +353,7 @@ def open_quotes(partner):
 def late_history(record):
     """Faktur lunas pelanggan ini setahun terakhir: (yang dibayar terlambat, semuanya)."""
     paid = link(record.env, 'account.move', [('commercial_partner_id', '=', record.commercial_partner_id.id), ('move_type', '=', 'out_invoice'), ('state', '=', 'posted'), ('payment_state', '=', 'paid'),
-                                             ('company_id', '=', record.company_id.id), ('invoice_date', '>=', fields.Date.subtract(today(), years=1))], limit=100)
+                                             ('company_id', '=', record.company_id.id), ('invoice_date', '>=', fields.Date.subtract(today(record), years=1))], limit=100)
     late = 0
     for move in paid:
         dates = move._get_reconciled_payments().mapped('date')
@@ -383,7 +380,7 @@ add_fact('account.move', 'reminder_days', 'Hari sejak pengingat terakhir', 'days
          help='WhatsApp atau email ke pelanggan sesudah jatuh tempo, termasuk pengingat otomatis. Kosong bila belum pernah diingatkan.')
 add_fact('account.move', 'late_share', 'Kebiasaan bayar terlambat', 'percent', kind='prediction', compute=each(late_share), reads=(lambda r: late_history(r)[1],),
          detail=lambda r: '%s dari %s faktur setahun terakhir' % (late_history(r)[0], len(late_history(r)[1])), help='Kosong bila faktur lunasnya kurang dari lima.')
-add_fact('account.move', 'reply_days', 'Balasan WhatsApp menunggu (hari)', 'days', compute=each(lambda r: days_since(waiting_reply(r).replied_at)), reads=(waiting_reply,), source=lambda r: waiting_reply(r),
+add_fact('account.move', 'reply_days', 'Balasan WhatsApp menunggu (hari)', 'days', compute=each(lambda r: days_since(r, waiting_reply(r).replied_at)), reads=(waiting_reply,), source=lambda r: waiting_reply(r),
          detail=lambda r: waiting_reply(r).reply_summary or '')
 
 def next_due(move):
@@ -421,8 +418,8 @@ add_fact('stock.picking', 'reserved', 'Semua barang tersedia', 'boolean', comput
 add_fact('stock.picking', 'lacking', 'Barang yang belum tersedia', 'text', compute=each(lacking))
 
 
-def reorder_base():
-    return [('trigger', '=', 'manual'), ('qty_to_order', '>', 0), '|', ('snoozed_until', '=', False), ('snoozed_until', '<=', today())]
+def reorder_base(env):
+    return [('trigger', '=', 'manual'), ('qty_to_order', '>', 0), '|', ('snoozed_until', '=', False), ('snoozed_until', '<=', env.company._clickerp_local_day())]
 
 
 def supply_kind(orderpoint):
@@ -458,7 +455,7 @@ add_subject('clickerp.helpdesk.ticket', label='Tiket Layanan', domain='service',
 add_fact('clickerp.helpdesk.ticket', 'customer', 'Pelanggan', 'text', path='partner_id.name')
 add_fact('clickerp.helpdesk.ticket', 'team', 'Tim', 'text', path='team_id.name')
 add_fact('clickerp.helpdesk.ticket', 'has_owner', 'Sudah ada petugas', 'boolean', compute=each(lambda r: bool(r.user_id)))
-add_fact('clickerp.helpdesk.ticket', 'age', 'Umur tiket (hari)', 'days', compute=each(lambda r: days_since(r.create_date)))
+add_fact('clickerp.helpdesk.ticket', 'age', 'Umur tiket (hari)', 'days', compute=each(lambda r: days_since(r, r.create_date)))
 add_fact('clickerp.helpdesk.ticket', 'target', 'Target penyelesaian', 'date', compute=each(lambda r: local_day(r, min(open_targets(r).mapped('deadline'), default=None))), help='Target terdekat yang belum tercapai, termasuk yang sudah lewat.')
 add_fact('clickerp.helpdesk.ticket', 'missed', 'Sudah melewati target', 'boolean', compute=each(lambda r: any(s.status == 'failed' or s.deadline < fields.Datetime.now() for s in open_targets(r))))
 

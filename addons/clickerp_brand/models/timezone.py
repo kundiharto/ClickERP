@@ -4,6 +4,7 @@ Kolom `tz` perusahaan terisi 'UTC' bila negaranya punya lebih dari satu zona, da
 Akibatnya jam kerja 08.00 dibaca sebagai 15.00 WIB. Di sini 'UTC' pada perusahaan Indonesia (atau tanpa negara) dianggap
 belum diisi. Perusahaan di WITA/WIT bisa menggantinya di formulir Perusahaan."""
 from collections import Counter
+from datetime import UTC, datetime
 from zoneinfo import ZoneInfo
 
 from odoo import api, fields, models
@@ -29,6 +30,17 @@ class ResCompany(models.Model):
     def _clickerp_default_tz(self):
         """Zona awal jadwal kerja baru: pilihan pengguna, lalu zona perusahaan. Dipakai juga oleh kontrak karyawan (hr.version)."""
         return self.env.context.get('tz') or self.env.user.tz or self.tz or 'UTC'
+
+    def _clickerp_local_day(self, moment=None):
+        """Tanggal menurut jam perusahaan ini (kosong: perusahaan aktif). Dipakai untuk menghitung tenggat dan umur dokumen, supaya
+        hasilnya sama bagi semua pengguna dan jadwal otomatis. `fields.Date.today()` memakai UTC: masih kemarin sampai pukul 07.00 WIB.
+
+        `moment`: datetime UTC naif; tanpa isi berarti sekarang. Tanggal tanpa jam dan nilai kosong dikembalikan apa adanya."""
+        moment = fields.Datetime.now() if moment is None else moment
+        if not isinstance(moment, datetime):
+            return moment
+        company = (self or self.env.company)[:1].sudo()
+        return moment.replace(tzinfo=UTC).astimezone(ZoneInfo(company.tz or DEFAULT_TZ)).date()
 
     @api.model
     def _clickerp_fix_timezone(self):

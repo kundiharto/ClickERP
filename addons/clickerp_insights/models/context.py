@@ -19,7 +19,7 @@ NUMBER = re.compile(r'\d+(?:[.,]\d+)*')
 def activities(env, record):
     if 'activity_ids' not in record._fields:
         return []
-    today = fields.Date.today()
+    today = env.company._clickerp_local_day()
     return [{'text': a.summary or a.activity_type_id.name, 'who': a.user_id.name, 'at': fields.Date.to_string(a.date_deadline), 'late': a.date_deadline < today, 'kind': 'fact'}
             for a in record.activity_ids[:10]]
 

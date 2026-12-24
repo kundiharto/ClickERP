@@ -2,6 +2,7 @@ import json
 from datetime import timedelta
 from unittest.mock import patch
 
+from freezegun import freeze_time
 from psycopg2.errors import UniqueViolation
 
 from odoo import fields
@@ -210,13 +211,13 @@ class TestLifecycle(InsightCase):
         self.assertEqual(len(self._rows(doc, live=False)), 2, 'riwayat lama tetap ada')
 
     def test_ignore_suppresses_until_worse(self):
-        rule, doc = self._rule(due_fact='due', dismiss_days=30), self._doc(zip=fields.Date.to_string(fields.Date.today() + timedelta(days=20)))
+        rule, doc = self._rule(due_fact='due', dismiss_days=30), self._doc(zip=fields.Date.to_string(self.env.company._clickerp_local_day() + timedelta(days=20)))
         self.Engine._evaluate(rule)
         self._rows(doc).with_user(self.sari).ignore('Sudah tahu')
         self.Engine._evaluate(rule)
         self.assertFalse(self._rows(doc))
         self.assertEqual(self._rows(doc, live=False).close_reason, 'Sudah tahu')
-        doc.zip = fields.Date.to_string(fields.Date.today())
+        doc.zip = fields.Date.to_string(self.env.company._clickerp_local_day())
         self.Engine._evaluate(rule)
         self.assertEqual(self._rows(doc).priority, 'high', 'muncul lagi karena bertambah mendesak')
 
@@ -232,6 +233,31 @@ class TestLifecycle(InsightCase):
         with self._later(days=4):
             self.Insight._wake_and_expire()
         self.assertEqual(row.state, 'new')
+
+    def test_day_changes_with_the_company_clock(self):
+        """Pukul 00.00–07.00 WIB tanggal UTC masih kemarin. Tenggat, masa tunda, dan isian tombol harus memakai tanggal setempat."""
+        self.company.tz = 'Asia/Jakarta'
+        rule = self._rule(conditions=self._when(('due', 'overdue')), due_fact='due', tests=[
+            (0, 0, {'name': 'lewat', 'given': {'due': '@-1'}, 'expected': True}), (0, 0, {'name': 'hari ini', 'given': {'due': '@+0'}, 'expected': False})])
+        late, today = self._doc('Tenggat 5 Maret', zip='2035-03-05'), self._doc('Tenggat 6 Maret', zip='2035-03-06')
+        with freeze_time('2035-03-05 16:59:00'):       # 5 Maret 23.59 WIB
+            self.Engine._evaluate(rule)
+            self.assertFalse(self._rows())
+        with freeze_time('2035-03-05 17:01:00'):       # 6 Maret 00.01 WIB
+            self.Engine._evaluate(rule)
+            row = self._rows()
+            self.assertEqual((row.res_id, row.urgency), (late.id, 'now'))
+            self.assertFalse(self._rows(today))
+            self.assertEqual(self.env['clickerp.insight.action.run']._default_values(row, 'activity')['date'], '2035-03-06')
+            row.with_user(self.sari).snooze(1)
+            self.assertEqual(fields.Date.to_string(row.snooze_until), '2035-03-07')
+
+    def test_rule_period_follows_the_company_clock(self):
+        self.company.tz = 'Asia/Jakarta'
+        rule, doc = self._rule(date_from='2035-03-06'), self._doc()
+        with freeze_time('2035-03-05 17:01:00'):
+            self.Engine._evaluate(rule)
+            self.assertTrue(self._rows(doc), 'aturan yang mulai 6 Maret sudah berlaku pukul 00.01 WIB')
 
     def test_expiration(self):
         rule, doc = self._rule(expire_days=2), self._doc()
@@ -256,7 +282,7 @@ class TestLifecycle(InsightCase):
         self.assertEqual(self._rows().filtered(lambda r: r.rule_id == second).res_name, 'Satu')
 
     def test_effective_dates_and_company(self):
-        rule, doc = self._rule(date_from=fields.Date.today() + timedelta(days=2)), self._doc()
+        rule, doc = self._rule(date_from=self.env.company._clickerp_local_day() + timedelta(days=2)), self._doc()
         self.Engine._evaluate(rule)
         self.assertFalse(self._rows(doc))
         other = self.env['res.company'].create({'name': 'PT Lain Uji'})
@@ -408,7 +434,7 @@ class TestActions(InsightCase):
         self.env.flush_all()
 
     def test_activity_once(self):
-        values = {'summary': 'Telepon', 'date': fields.Date.to_string(fields.Date.today())}
+        values = {'summary': 'Telepon', 'date': fields.Date.to_string(self.env.company._clickerp_local_day())}
         first = self.Run.execute(self.row.id, 'activity', values, 'klik-1')
         again = self.Run.execute(self.row.id, 'activity', values, 'klik-1')
         self.assertEqual((first['state'], again.get('repeat')), ('done', True))

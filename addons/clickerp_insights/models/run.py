@@ -412,6 +412,6 @@ class InsightActionRun(models.Model):
     @api.model
     def _default_values(self, insight, code):
         """Isian awal supaya pengguna cukup menekan satu tombol."""
-        due = fields.Date.today() + timedelta(days={'now': 0, 'soon': 1, 'week': 3}.get(insight.urgency, 7))
+        due = self.env.company._clickerp_local_day() + timedelta(days={'now': 0, 'soon': 1, 'week': 3}.get(insight.urgency, 7))
         return {'activity': {'summary': (insight.guidance or insight.title or '')[:200], 'date': fields.Date.to_string(due), 'user_id': self.env.uid},
                 'escalate': {'note': insight.title}}.get(code, {})

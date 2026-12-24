@@ -29,7 +29,7 @@ def _sum_company(records, field, date_field=None):
     company, total = env.company, 0.0
     for r in records[:500]:
         cur = r.currency_id or company.currency_id
-        day = (r[date_field] if date_field and r[date_field] else fields.Date.today())
+        day = (r[date_field] if date_field and r[date_field] else company._clickerp_local_day())
         total += cur._convert(r[field], company.currency_id, company, day)
     return total
 
@@ -59,7 +59,7 @@ def purchase_approval(env):
 
 @rule('invoices_overdue', ['account.move'])
 def invoices_overdue(env):
-    today = fields.Date.today()
+    today = env.company._clickerp_local_day()
     domain = [('move_type', '=', 'out_invoice'), ('state', '=', 'posted'),
               ('payment_state', 'in', ('not_paid', 'partial')), ('invoice_date_due', '<', today)]
     moves = env['account.move'].search(domain)
@@ -76,7 +76,7 @@ def invoices_overdue(env):
 
 @rule('bills_due_soon', ['account.move'])
 def bills_due_soon(env):
-    today = fields.Date.today()
+    today = env.company._clickerp_local_day()
     domain = [('move_type', '=', 'in_invoice'), ('state', '=', 'posted'),
               ('payment_state', 'in', ('not_paid', 'partial')), ('invoice_date_due', '<=', today + timedelta(days=7))]
     moves = env['account.move'].search(domain)

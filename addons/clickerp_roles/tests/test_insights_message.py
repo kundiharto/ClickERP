@@ -33,7 +33,7 @@ class MessageCase(AdapterCase):
         super().setUp()
         type(self).omni = FakeOmni()
         self.Run = self.env['clickerp.insight.action.run'].with_user(self.sales)
-        self.today = fields.Date.context_today(self.env['res.users'])
+        self.today = self.env.company._clickerp_local_day()
 
     def quote(self, silent=6, left=30, **vals):
         order = self.env['sale.order'].with_user(self.sales).create({'partner_id': self.partner.id, 'user_id': self.sales.id, 'order_line': [(0, 0, {'product_id': self.product.id})], **vals})

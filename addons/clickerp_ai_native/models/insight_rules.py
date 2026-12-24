@@ -51,7 +51,7 @@ def stockout_risk(env):
 
 @rule('payment_risk', ['account.move'])
 def payment_risk(env):
-    today = fields.Date.today()
+    today = env.company._clickerp_local_day()
     overdue = env['account.move'].search([('move_type', '=', 'out_invoice'), ('state', '=', 'posted'), ('payment_state', 'in', ('not_paid', 'partial')),
                                           ('invoice_date_due', '<', today)])
     if not overdue:
@@ -98,7 +98,7 @@ def subs_exception(env):
 def subs_churn_risk(env):
     if not _has_field(env, 'sale.order', 'sub_close_date'):
         return None
-    horizon = fields.Date.today() + timedelta(days=14)
+    horizon = env.company._clickerp_local_day() + timedelta(days=14)
     domain = [('sub_state', '=', 'progress'), ('sub_close_date', '!=', False), ('sub_close_date', '<=', horizon)]
     subs = env['sale.order'].search(domain)
     if not subs:

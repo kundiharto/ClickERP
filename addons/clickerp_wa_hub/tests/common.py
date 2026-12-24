@@ -132,7 +132,7 @@ class WaCase(TransactionCase):
 
     @classmethod
     def _invoice(cls, user, due_in=3, post=True):
-        today = fields.Date.today()
+        today = cls.env.company._clickerp_local_day()
         move = cls.env['account.move'].create({
             'move_type': 'out_invoice', 'partner_id': cls.partner.id, 'invoice_user_id': user.id, 'invoice_date': today - timedelta(days=30),
             'invoice_date_due': today + timedelta(days=due_in), 'invoice_payment_term_id': False,

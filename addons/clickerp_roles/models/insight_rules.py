@@ -45,7 +45,7 @@ def approvals_waiting_me(env):
 
 @rule('sign_expiring', ['clickerp.sign.request'])
 def sign_expiring(env):
-    horizon = fields.Date.today() + timedelta(days=3)
+    horizon = env.company._clickerp_local_day() + timedelta(days=3)
     domain = [('state', '=', 'sent'), ('valid_until', '!=', False), ('valid_until', '<=', horizon)]
     requests = env['clickerp.sign.request'].search(domain)
     if not requests:
@@ -96,7 +96,7 @@ def fsm_overdue(env):
 
 @rule('payslips_unpaid', ['hr.payslip'])
 def payslips_unpaid(env):
-    limit = fields.Date.today() - timedelta(days=7)
+    limit = env.company._clickerp_local_day() - timedelta(days=7)
     domain = [('state', '=', 'validated'), ('date_to', '<', limit)]
     slips = env['hr.payslip'].search(domain)
     if not slips:
@@ -110,7 +110,7 @@ def payslips_unpaid(env):
 
 @rule('bank_unreconciled_old', ['account.bank.statement.line'])
 def bank_unreconciled_old(env):
-    limit = fields.Date.today() - timedelta(days=30)
+    limit = env.company._clickerp_local_day() - timedelta(days=30)
     domain = [('is_reconciled', '=', False), ('date', '<', limit)]
     lines = env['account.bank.statement.line'].search(domain)
     if not lines:

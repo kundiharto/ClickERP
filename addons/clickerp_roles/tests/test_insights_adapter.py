@@ -264,7 +264,7 @@ class TestRoles(AdapterCase):
             self.assertFalse(seen(self.head, 'department'), 'kepala departemen tidak otomatis boleh membaca semua dokumen anggotanya')
 
     def test_leave_type_stays_private(self):
-        employee, day = self.sales.employee_id, fields.Date.today() + timedelta(days=2)
+        employee, day = self.sales.employee_id, self.env.company._clickerp_local_day() + timedelta(days=2)
         while day.weekday() > 4:
             day -= timedelta(days=1)
         self.sales.group_ids = [(4, self.env.ref('hr_holidays.group_hr_holidays_employee').id)]
@@ -286,7 +286,7 @@ class TestRoles(AdapterCase):
     def test_overdue_customer_and_cross_sell(self):
         extra = self.env['product.template'].create({'name': 'Baterai Insight', 'type': 'consu'})
         self.product.product_tmpl_id.optional_product_ids = extra
-        invoice = self.env['account.move'].create({'move_type': 'out_invoice', 'partner_id': self.partner.id, 'invoice_date': fields.Date.today() - timedelta(days=40), 'invoice_date_due': fields.Date.today() - timedelta(days=10),
+        invoice = self.env['account.move'].create({'move_type': 'out_invoice', 'partner_id': self.partner.id, 'invoice_date': self.env.company._clickerp_local_day() - timedelta(days=40), 'invoice_date_due': self.env.company._clickerp_local_day() - timedelta(days=10),
                                                    'invoice_line_ids': [(0, 0, {'product_id': self.product.id, 'quantity': 1, 'price_unit': 250000, 'tax_ids': []})]})
         invoice.action_post()
         order = self.env['sale.order'].with_user(self.sales).create({'partner_id': self.partner.id, 'user_id': self.sales.id, 'order_line': [(0, 0, {'product_id': self.product.id})]})

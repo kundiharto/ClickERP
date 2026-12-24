@@ -142,10 +142,16 @@ class ResPartner(models.Model):
             if not target:
                 partner.followup_next_action_date = oldest + timedelta(days=nxt.delay) if nxt else False
                 continue
-            if not force and partner.followup_line_id == target and partner.followup_next_action_date and partner.followup_next_action_date > today:
+            upcoming = oldest + timedelta(days=nxt.delay) if nxt else False
+            planned = partner.followup_next_action_date
+            if not force and partner.followup_line_id == target and not (planned and planned <= today):
+                # Tingkat ini sudah dikirim. Tanggal kosong berarti tidak ada tingkat berikutnya, bukan "kirim lagi": pelanggannya tetap
+                # di daftar Memerlukan Tindak Lanjut untuk ditindak orang.
+                if not planned and upcoming:
+                    partner.followup_next_action_date = upcoming
                 continue
             partner._clickerp_execute_level(target, invoices)
-            partner.write({'followup_line_id': target.id, 'followup_next_action_date': (oldest + timedelta(days=nxt.delay)) if nxt else False})
+            partner.write({'followup_line_id': target.id, 'followup_next_action_date': upcoming})
             done += 1
         return done
 
@@ -171,8 +177,9 @@ class ResPartner(models.Model):
     @api.model
     def _cron_followup(self):
         for company in self.env['res.company'].search([('clickerp_followup_enabled', '=', True)]):
-            partners = self.with_company(company).search([('followup_reminder_type', '=', 'automatic'), ('followup_status', '=', 'in_need_of_action')])
-            partners.with_company(company).clickerp_followup_process()
+            # Pengguna sistem tidak punya zona waktu, padahal jadwalnya bisa jatuh dini hari saat tanggal UTC masih kemarin.
+            Partner = self.with_company(company).with_context(tz=company.tz)
+            Partner.search([('followup_reminder_type', '=', 'automatic'), ('followup_status', '=', 'in_need_of_action')]).clickerp_followup_process()
 
     def action_clickerp_followup_send(self):
         self.ensure_one()

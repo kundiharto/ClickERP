@@ -10,6 +10,11 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 - **Laporan Penjualan & Pemasaran.** Target, hasil per sales, funnel, laba kotor, piutang, dan pelanggan yang berisiko berhenti, dihitung sendiri dari penawaran sampai pembayaran. Bulan yang sudah berakhir bisa dikunci, diberi nomor, ditandatangani, dan diunduh sebagai PDF, XLSX, atau CSV. [Panduan](docs/modul/penjualan-layanan.md#laporan-penjualan)
 
+**Lebih baik**
+
+- **Surat penagihan terakhir hanya dikirim sekali.** Sebelumnya surat tingkat terakhir terkirim ulang setiap hari selama pengingat otomatis menyala. Pelanggannya tetap ada di daftar **Memerlukan Tindak Lanjut** untuk Anda tindak sendiri. [Panduan](docs/modul/keuangan.md#tindak-lanjut-piutang)
+- **Hari dihitung menurut jam perusahaan** di Insights, pengingat faktur, dan pilihan templat WhatsApp. Sebelumnya antara pukul 00.00 dan 07.00 WIB masih dianggap kemarin, jadi peringatannya terlambat.
+
 ## 24 Desember 2026
 
 **Baru**

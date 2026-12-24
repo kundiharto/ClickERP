@@ -65,12 +65,17 @@ class InsightEngine(models.AbstractModel):
         return out
 
     @api.model
+    def _today(self, record):
+        """Hari ini menurut jam perusahaan pemilik dokumen, sama dengan yang dipakai data tanggalnya."""
+        return ('company_id' in record._fields and record.company_id or self.env.company)._clickerp_local_day()
+
+    @api.model
     def _in_company_currency(self, record, holder, name):
         """Nilai uang disamakan ke mata uang perusahaan supaya ambang aturan berarti sama untuk semua dokumen."""
         field, value = holder._fields[name], holder[name]
         company = 'company_id' in record._fields and record.company_id or self.env.company
         currency = holder[field.get_currency_field(holder)] if field.type == 'monetary' and field.get_currency_field(holder) else None
-        return currency._convert(value, company.currency_id, company, fields.Date.today()) if value and currency and currency != company.currency_id else value
+        return currency._convert(value, company.currency_id, company, company._clickerp_local_day()) if value and currency and currency != company.currency_id else value
 
     @api.model
     def _fact_visible(self, fact, record, user):
@@ -191,10 +196,10 @@ class InsightEngine(models.AbstractModel):
 
     # ------------------------------------------------------------------ prioritas
     @api.model
-    def _weigh(self, severity, due):
+    def _weigh(self, severity, due, today):
         """→ (prioritas, kemendesakan, urutan). Tabelnya tetap dan dijelaskan di dokumentasi, bukan skor tersembunyi."""
         if due:
-            gap = (fields.Date.to_date(due[:10]) - fields.Date.today()).days
+            gap = (fields.Date.to_date(due[:10]) - today).days
             urgency = 'now' if gap <= 0 else 'soon' if gap <= 3 else 'week' if gap <= 7 else 'later'
         else:
             urgency = {'critical': 'soon', 'warning': 'week'}.get(severity, 'later')
@@ -206,18 +211,18 @@ class InsightEngine(models.AbstractModel):
     @api.model
     def _base(self, subject):
         """`subject`: registry.Subject atau registry.Scope."""
-        return subject.base() if callable(subject.base) else subject.base
+        return subject.base(self.env) if callable(subject.base) else subject.base
 
     @api.model
     def _verdicts(self, definition, records):
         """[(dokumen, memenuhi, nilai, syarat terbukti)]"""
         catalog = registry.facts_of(records._name)
-        types, codes, today, out = {c: f.type for c, f in catalog.items()}, definition['facts'], fields.Date.today(), []
+        types, codes, out = {c: f.type for c, f in catalog.items()}, definition['facts'], []
         for start in range(0, len(records), 200):
             batch = records[start:start + 200].with_context(insight_memo={})
             values = self._facts(batch, codes)
             for rec in batch:
-                ok, proven = cond.evaluate(definition['conditions'], types, values[rec.id], today)
+                ok, proven = cond.evaluate(definition['conditions'], types, values[rec.id], self._today(rec))
                 out.append((rec, ok, values[rec.id], proven))
         return out
 
@@ -226,18 +231,18 @@ class InsightEngine(models.AbstractModel):
         """[(dokumen, memenuhi, nilai)] dengan hak pengelola: data yang tidak boleh ia lihat dianggap tidak diketahui."""
         definition, user = rule._definition(), self.env.user
         subject = registry.reach(rule.subject, definition['facts'])
-        catalog, today = registry.facts_of(rule.subject), fields.Date.today()
+        catalog = registry.facts_of(rule.subject)
         types = {c: f.type for c, f in catalog.items()}
         records = self.env[rule.subject].search(self._base(subject), limit=limit)
         out = []
         for rec, _ok, values, _p in self._verdicts(definition, records.sudo()):
             values = {c: v if self._fact_visible(catalog[c], rec, user) else None for c, v in values.items()}
-            out.append((rec, cond.evaluate(definition['conditions'], types, values, today)[0], values))
+            out.append((rec, cond.evaluate(definition['conditions'], types, values, self._today(rec))[0], values))
         return out
 
     @api.model
     def _in_force(self, definition):
-        today = fields.Date.to_string(fields.Date.today())
+        today = fields.Date.to_string(self.env.company._clickerp_local_day())
         return (not definition.get('date_from') or definition['date_from'] <= today) and (not definition.get('date_to') or today <= definition['date_to'])
 
     @api.model
@@ -275,7 +280,7 @@ class InsightEngine(models.AbstractModel):
         for record, _ok, values, proven in matches:
             due = values.get(definition.get('due_fact') or '')
             amount = values.get(subject.amount) if subject.amount in values else self._facts(record, [subject.amount])[record.id][subject.amount] if subject.amount else 0
-            plans.append((self._weigh(definition['severity'], due), -(amount or 0), record, values, proven, due))
+            plans.append((self._weigh(definition['severity'], due, self._today(record)), -(amount or 0), record, values, proven, due))
         plans.sort(key=lambda p: (p[0][2], p[1], p[2].id))
         load = {user.id: count for user, count in Insight._read_group([('rule_id', '=', rule.id), ('state', '!=', 'actioned')], ['user_id'], ['__count'])}
         memo = {}

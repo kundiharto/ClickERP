@@ -2,8 +2,11 @@
 from datetime import timedelta
 from unittest.mock import patch
 
+from freezegun import freeze_time
+
 from odoo import fields
 from odoo.addons.clickerp_insights.lib import registry
+from odoo.addons.clickerp_roles.models.insight_catalog import days_since
 from odoo.addons.clickerp_roles.models.insight_setup import DONE
 from odoo.exceptions import UserError
 from odoo.tests import tagged
@@ -65,9 +68,9 @@ class OperationCase(AdapterCase):
     def bill(self, due=2, purchase=None, qty=2):
         """Tagihan pemasok yang sudah diposting."""
         line = {'product_id': self.product.id, 'quantity': qty, 'price_unit': 50000, 'tax_ids': [(5, 0, 0)], **({'purchase_line_id': purchase.order_line[:1].id} if purchase else {})}
-        move = self.env['account.move'].with_user(self.accountant).create({'move_type': 'in_invoice', 'partner_id': self.vendor.id, 'invoice_date': fields.Date.today() - timedelta(days=30), 'invoice_line_ids': [(0, 0, line)]})
+        move = self.env['account.move'].with_user(self.accountant).create({'move_type': 'in_invoice', 'partner_id': self.vendor.id, 'invoice_date': self.env.company._clickerp_local_day() - timedelta(days=30), 'invoice_line_ids': [(0, 0, line)]})
         move.invoice_payment_term_id = False
-        move.invoice_date_due = fields.Date.today() + timedelta(days=due)
+        move.invoice_date_due = self.env.company._clickerp_local_day() + timedelta(days=due)
         move.sudo().action_post()
         return move
 
@@ -111,7 +114,7 @@ class TestLeads(OperationCase):
         self.assertFalse(self.evaluate('lead_untouched', lead))
         row = self.mine('lead_still', lead, self.sales)
         self.assertIn('20 hari', row.title)
-        self.assertTrue(self.press(row, 'activity', {'summary': 'Temui pelanggan', 'date': fields.Date.to_string(fields.Date.today())})['ok'])
+        self.assertTrue(self.press(row, 'activity', {'summary': 'Temui pelanggan', 'date': fields.Date.to_string(self.env.company._clickerp_local_day())})['ok'])
         self.assertEqual((row.state, row.active), ('resolved', False), 'punya langkah berikutnya')
         lead.sudo().action_set_won()
         self.assertNotIn(lead, self.env['crm.lead'].sudo().search(registry.SUBJECTS['crm.lead'].base))
@@ -448,7 +451,7 @@ class TestBills(OperationCase):
         term = self.env['account.payment.term'].sudo().create({'name': 'Dua kali', 'line_ids': [(0, 0, {'value': 'percent', 'value_amount': 50, 'nb_days': 31}), (0, 0, {'value': 'percent', 'value_amount': 50, 'nb_days': 90})]})
         bill.sudo().invoice_payment_term_id = term
         bill.sudo().action_post()
-        self.assertGreater(bill.invoice_date_due, fields.Date.today() + timedelta(days=30))
+        self.assertGreater(bill.invoice_date_due, self.env.company._clickerp_local_day() + timedelta(days=30))
         self.assertTrue(self.evaluate('bill_due', bill))
 
     def test_context_names_the_right_document(self):
@@ -468,7 +471,7 @@ class TestBills(OperationCase):
         self.assertEqual(self.who('bill_held', bill), self.supply, 'pembeli pesanannya')
         row = self.mine('bill_held', bill, self.supply)
         self.assertNotIn('?', row.body)
-        self.assertTrue(self.press(row, 'activity', {'summary': 'Cocokkan jumlah', 'date': fields.Date.to_string(fields.Date.today())})['ok'])
+        self.assertTrue(self.press(row, 'activity', {'summary': 'Cocokkan jumlah', 'date': fields.Date.to_string(self.env.company._clickerp_local_day())})['ok'])
         ready = registry.WORKFLOWS[('account.move', 'action_register_payment')].ready
         self.assertIn('ditahan', ready(bill))
 
@@ -487,6 +490,16 @@ class TestTickets(OperationCase):
         row = self.mine('ticket_unassigned', ticket, self.service_head)
         self.assertTrue(self.press(row, values={'user_id': self.agent.id})['ok'])
         self.assertEqual((ticket.user_id, row.state), (self.agent, 'resolved'))
+
+    def test_days_follow_the_company_clock(self):
+        """Umur dihitung dari pergantian tanggal di jam perusahaan, bukan pukul 07.00 WIB."""
+        self.company.sudo().tz = 'Asia/Jakarta'
+        ticket, line = self.promised(self.agent)
+        with freeze_time('2035-03-05 18:30:00'):       # 6 Maret 01.30 WIB
+            for moment, days in (('2035-03-05 17:30:00', 0), ('2035-03-05 16:30:00', 1), ('2035-03-04 16:30:00', 2)):
+                self.assertEqual(days_since(ticket, fields.Datetime.to_datetime(moment)), days, moment)
+            line.deadline = '2035-03-07 16:00:00'      # 7 Maret 23.00 WIB, besok
+            self.assertEqual(self.who('ticket_due', ticket), self.agent)
 
     def test_target(self):
         ticket, line = self.promised(self.agent)
