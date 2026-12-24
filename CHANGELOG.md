@@ -56,14 +56,13 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Perhatikan saat memperbarui**
 
-- Insights langsung menilai dokumen yang sedang berjalan. Tinjau 22 aturan bawaan yang aktif di Insights ▸ Aturan, dan pastikan atasan tiap karyawan terisi, karena merekalah penyetuju tindakan yang sensitif.
 - Kategori produk baru kini hanya bisa dibuat Admin Produk. Pengguna lain memakai **Usulkan Kategori**.
 - Tabel konversi kekerasan dikirim kosong karena berhak cipta. Impor dari salinan standar milik perusahaan bila diperlukan.
 - Penawaran terkirim kini terkunci dan diubah lewat **Buat Revisi**. Versi sebelum pembaruan ini tidak dapat dipulihkan.
 - Kendali Penjualan belum memeriksa apa pun sampai penyetuju, standar umum, dan minimum produk diisi. Pembayaran DP lewat portal dengan penyedia pembayaran nyata belum dicoba.
 - **Tunjuk Penyetuju Diskon.** Beri peran itu di Pengaturan ▸ Pengguna. Manajer Penjualan dan Administrator tidak lagi mendapatkannya otomatis, dan tanpa penyetuju, diskon di bawah batas tidak bisa diajukan.
 - **Tagihan vendor dengan pemasok, nomor, dan tanggal yang sama kini ditolak**, bukan hanya diperingatkan. Begitu juga NIK karyawan dan kode aset yang sama.
-- Insights langsung menilai dokumen yang sedang berjalan. Tinjau 22 aturan bawaannya di Insights ▸ Aturan, dan pastikan atasan tiap karyawan terisi, karena merekalah penyetuju tindakan yang sensitif.
+- Insights langsung menilai dokumen yang sedang berjalan. Tinjau 37 aturan per dokumen yang aktif di Insights ▸ Aturan, dan pastikan atasan tiap karyawan terisi, karena merekalah penyetuju tindakan yang sensitif.
 - Kinerja Kerja hanya mengukur dokumen yang bergerak setelah modulnya terpasang. Tinjau target bawaannya sebelum dipakai menilai orang.
 - Kurs Otomatis langsung menyala untuk perusahaan Rupiah yang kursnya tidak diisi sendiri dalam 90 hari terakhir. Matikan di Penagihan ▸ Konfigurasi ▸ Kurs Otomatis bila tidak diinginkan.
 - Pencocokan tagihan awalnya hanya menandai. Isi penyetujunya dulu sebelum memilih **Menahan pembayaran**.

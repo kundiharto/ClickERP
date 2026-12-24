@@ -65,6 +65,21 @@ class TestAutoDocuments(AutoCase):
         self.assertEqual(request.state, 'pending')
         self.assertNotIn(('sale.order', self.order.id), self.rows(self.sales, 'document'))
 
+    def test_special_terms_ask_then_wait(self):
+        """Penawaran di luar syarat standar: petunjuknya mengajukan, lalu hilang selama penyetuju memutuskan."""
+        Control = self.env['clickerp.sale.control']
+        Control.search([]).unlink()
+        long = self.env['account.payment.term'].create({'name': '60 hari uji', 'line_ids': [(0, 0, {'value': 'percent', 'value_amount': 100, 'nb_days': 60})]})
+        Control.create({'company_id': self.company.id, 'payment_term_id': self.env.ref('account.account_payment_term_30days').id}).approver_ids = self.supply
+        self.order.payment_term_id = long
+        key = ('sale.order', self.order.id)
+        self.assertIn('Ajukan Persetujuan', self.rows(self.sales)[key]['sub'])
+        order = self.order.with_user(self.sales)
+        wizard = self.env['clickerp.sale.exception.wizard'].with_user(self.sales).browse(order.action_request_exception()['res_id'])
+        wizard.reason_note = 'Pelanggan lama'
+        wizard.action_submit()
+        self.assertNotIn(key, self.rows(self.sales))
+
     def test_one_row_per_document(self):
         self.order.activity_schedule('mail.mail_activity_data_todo', summary='Telepon dulu', user_id=self.sales.id)
         found = [i for i in self.env['clickerp.my.work'].with_user(self.sales).get_items()['items'] if (i['model'], i['res_id']) == ('sale.order', self.order.id)]

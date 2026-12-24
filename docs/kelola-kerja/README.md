@@ -59,7 +59,7 @@ Linimasa, tanggal mulai, dan batas tugas per tahap **mati sejak awal**. Nyalakan
 ## Sambungannya dengan modul lain
 
 - **Kinerja Kerja** tidak menghitung tugas, karena dokumennya sudah dihitung. Bila tim memang banyak bekerja lewat tugas, nyalakan **Tugas Proyek** di Kinerja Kerja ▸ Konfigurasi ▸ Proses yang Diukur. Yang tetap dilewati: tugas pribadi, tugas induk yang dipecah, dan tugas otomatis dari dokumen yang sudah diukur, supaya satu pekerjaan tidak dihitung dua kali.
-- **Insights** punya tindakan **Buat tugas**. Tiga pengingat tugas (terlambat, tanpa pelaksana, dan lama tertahan) tersedia tetapi dijeda; nyalakan di Insights ▸ Aturan.
+- **Insights** tetap memakai **Buat aktivitas** untuk pengingat; aktivitasnya langsung tampil di Pekerjaan Saya. Tiga pengingat tugas (terlambat, tanpa pelaksana, dan lama tertahan) tersedia tetapi dijeda; nyalakan di Insights ▸ Aturan.
 - **Persetujuan** kini tampil di formulir dokumennya: tombol **Minta Persetujuan** bila gerbangnya aktif, dan statusnya setelah diajukan.
 
 ## Arsitektur
@@ -67,7 +67,6 @@ Linimasa, tanggal mulai, dan batas tugas per tahap **mati sejak awal**. Nyalakan
 ```mermaid
 flowchart LR
   DOK[Dokumen bisnis] -- clickerp.task.mixin --> SRV[clickerp.task.service]
-  INS[Tindakan Insights] --> SRV
   SRV --> T[(project.task<br>pi_origin_model, pi_origin_id)]
   DOK -- _work_state --> MW
   DOK -- _task_end --> T

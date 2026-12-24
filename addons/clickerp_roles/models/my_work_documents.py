@@ -72,6 +72,8 @@ class MyWork(models.AbstractModel):
         """Kalimat yang sama dengan halaman Rekomendasi, supaya petunjuknya tidak berbeda antarlayar."""
         if 'approval_needed' in record._fields and record.approval_needed and record.approval_status in ('none', 'refused'):
             return 'Klik “Minta Persetujuan”'
+        if 'control_note' in record._fields and record.control_note:      # termin, DP, atau minimum pesanan di luar standar
+            return 'Klik “Ajukan Persetujuan”, atau sesuaikan syaratnya'
         if step:
             return step
         process = process_of(record._name)

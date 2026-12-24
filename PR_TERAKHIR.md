@@ -1,12 +1,13 @@
 # PR_TERAKHIR — Proyek & Tugas (`clickerp_project`, `clickerp_roles`)
 
-Cabang `feat/kelola-kerja`. Belum di-commit, belum digabung, dan belum dipasang. Rincian: `docs/kelola-kerja/README.md` dan `docs/kelola-kerja/KEPUTUSAN.md`.
+Cabang `feat/kelola-kerja`, sudah disamakan dengan `master` f9f7273. Belum digabung ke `master` dan belum dipasang. Rincian: `docs/kelola-kerja/README.md` dan `docs/kelola-kerja/KEPUTUSAN.md`.
 
 ## Sudah ada sebelumnya dan dipertahankan
 - Tugas, subtugas, dependensi, milestone, dan papan dari aplikasi Proyek; Persetujuan; aktivitas; Kinerja Kerja; Insights. Kolom dokumen asal di tugas juga sudah ada, tetapi belum tampil di layar mana pun.
 
 ## Baru
 - Pekerjaan Saya terisi sendiri dari 10 jenis dokumen, ditambah persetujuan, aktivitas, dan tugas. Barisnya hilang sendiri setelah dokumennya diproses.
+- Penawaran di luar syarat standar menampilkan petunjuk **Ajukan Persetujuan** di Pekerjaan Saya, lalu hilang dari daftar selama penyetuju memutuskan.
 - Tugas titipan dari 13 jenis dokumen, dengan tautan dua arah. Tugasnya selesai sendiri saat dokumennya tuntas.
 - **Tersedia tetapi mati sejak awal:** linimasa dan batas tugas per tahap (Pengaturan ▸ Proyek), pengukuran tugas (Kinerja Kerja ▸ Proses yang Diukur), dan tiga pengingat tugas (Insights ▸ Aturan).
 
@@ -23,9 +24,14 @@ Cabang `feat/kelola-kerja`. Belum di-commit, belum digabung, dan belum dipasang.
 - Batas per tahap menghitung tugas yang tampil di papan, dan hanya memperingatkan.
 - Linimasa hanya untuk satu proyek, paling banyak 500 tugas.
 
+## Dampak pada data yang ada
+- Tugas lama tidak berubah dan tidak ditutup otomatis; hanya tugas yang dibuat dari dokumen setelah pembaruan yang mengikuti dokumennya.
+- 93 aturan Insights yang sudah ada tetap aktif. Tiga aturan tugas ditambahkan dalam keadaan dijeda, dan proses Tugas Proyek ditambahkan dalam keadaan tidak diukur.
+- Bertambah satu proyek bersama untuk tugas titipan. Tidak ada skrip migrasi dan tidak ada data yang dihapus.
+
 ## Hasil tes
-- Regresi seluruh 66 modul pada kode akhir, dibagi ke dua database: **2.024 tes, 0 gagal, 0 galat**. Garis dasar `master` sebelum perubahan: 1.977 tes, 0 gagal.
-@@PASANG@@
+- Regresi seluruh 71 modul pada kode akhir, dibagi ke dua database hasil pembaruan dari `master`: **2.395 tes, 2 gagal**. Kedua yang gagal juga gagal pada `master` tanpa perubahan ini: `TestTickets.test_target` dan `TestDryRunAndComposer.test_invoice_templates_follow_due_date`. Dugaan penyebabnya jam uji: tesnya berjalan pukul 00.20–00.35 WIB, saat tanggal UTC masih sehari di belakang. Belum diulang pada siang hari.
+- Pembaruan dari database `master` f9f7273: 67 tes, 0 gagal. Pemasangan 71 modul di database kosong: 59 tes, 0 gagal.
 - Diperiksa di peramban dengan data fiktif sebagai administrator, sales, dan staf pembelian: tema terang dan gelap, lebar 1280 dan 375 px, dan jendela setinggi 600 px. Yang dicoba langsung: membuat tugas dari pesanan, menyelesaikan dan menunda, menggeser dan menarik batang linimasa, dan meminta persetujuan. Peran lainnya hanya diperiksa lewat tes.
 - **Belum diuji:** salinan database harian, banyak pengguna bersamaan, proyek dengan ratusan tugas, dan menggeser linimasa dengan jari di ponsel nyata.
 

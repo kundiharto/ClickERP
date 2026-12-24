@@ -5,7 +5,6 @@ from .work_hooks import MIXIN, person, root_of
 
 WAITING = '04_waiting_normal'
 CHANGES = '02_changes_requested'
-OWN_CODES = ('insight.',)       # tugas yang dibuat orang dari rekomendasi, bukan pasangan otomatis sebuah dokumen
 
 
 class ProjectTask(models.Model):
@@ -23,8 +22,7 @@ class ProjectTask(models.Model):
         self.ensure_one()
         if not self.project_id or self.has_template_ancestor or self.project_id.is_template or self.child_ids:
             return False
-        automatic = self.pi_task_code and not self.pi_task_code.startswith(OWN_CODES)
-        return not (automatic and hasattr(self.env.get(self.pi_origin_model or ''), '_work_state'))
+        return not (self.pi_task_code and hasattr(self.env.get(self.pi_origin_model or ''), '_work_state'))
 
     def _work_state(self):
         if not self._work_counted():
