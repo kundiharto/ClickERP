@@ -10,7 +10,7 @@ Branch `feat/pi-capability`. **Belum** digabung ke `master`, belum dipasang di d
 - Smart Four-Eyes dan Usulkan Kategori.
 
 ## Berubah pada yang sudah ada
-- Kategori produk baru hanya bisa dibuat Admin Produk. Proses sistem tidak terkena.
+- Kategori produk baru hanya bisa dibuat Admin Produk, dan tidak boleh memakai nama atau sinonim kategori katalog. Proses sistem tidak terkena.
 - Direktur atau Pemilik boleh memverifikasi data teknis, sehingga kini ikut membaca Product Intelligence (tanpa biaya).
 - Penggabungan produk dan kategori ikut memindahkan kemampuan, preset, industri, kategori sekunder, dan sinonim. Seed ulang mengikuti kategori penggantinya.
 - Tes Pencocokan Tagihan Vendor memakai pengguna berizin Admin Produk, karena pengguna ujinya membuat kategori.
@@ -21,7 +21,13 @@ Branch `feat/pi-capability`. **Belum** digabung ke `master`, belum dipasang di d
 - Asal data `ai_extracted` dan `file_import` sudah dikenal aturan verifikasi, tetapi belum ada yang menghasilkannya.
 
 ## Hasil tes
-@@HASIL@@
+Kunci AI kosong, di atas `master` 7e49776, 24 Desember 2026.
+
+- **Seluruh modul ClickERP: 2.220 tes, 2 gagal.** Keduanya juga gagal di `master`: `TestReceipt.test_without_ai` dan `TestRevision.test_11_old_payment_does_not_confirm`. Enam tes bundel tampilan sempat gagal karena database salinan tidak membawa berkas bundelnya; setelah cache-nya dibuang, semuanya lulus.
+- **Tes inti Odoo** (UoM, produk, stok, penilaian stok, pembelian, penjualan): 1.431 tes. Kelas yang gagal dijalankan ulang di `master` murni, dan hasilnya sama persis: 91 gagal dan 112 galat dari 652 tes di keduanya. Penyebabnya bukan modul ini.
+- **Salinan database `clickerp`:** terpasang dalam 35 detik tanpa galat. Produk, UoM, kategori lama, industri kontak, stok, pesanan, pembelian, dan pergerakan stok sama persis. Seed ulang membuat 0 dan melengkapi 0.
+- **Peramban:** tab Kemampuan, tempel datasheet, pencarian lintas satuan, Usulkan Kategori, Tabel Konversi Kekerasan, dan Konversi Satuan. Tab Kemampuan dan Konversi Satuan juga dilihat di ukuran ponsel.
+- **Belum diuji:** tes modul `account` bawaan Odoo, tema gelap, serta jendela alasan verifikasi sendiri dan impor tabel di peramban (keduanya hanya lewat tes otomatis).
 
 # PR_TERAKHIR — ClickERP Insights (`clickerp_insights`, `clickerp_roles`)
 
