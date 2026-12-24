@@ -1,6 +1,38 @@
+# PR_TERAKHIR — Master Merek, Katalog Instrumen Fase P1 (`clickerp_pi_measure`)
+
+Branch `feat/master-merek`. Digabung ke `master` dan dipasang di database `clickerp` pada 25 Desember 2026 (cadangan: `~/ClickERP-backups/clickerp-20261225-0003-sebelum-merek-db.dump` dan `-filestore.tar.gz`). Panduan: `docs/product-intelligence-capability.md`, bagian Merek. Keputusan: DK-29.
+
+## Selesai
+- **Merek** punya daftar sendiri dengan Nama Lain, negara, dan status. Nama yang sama ditolak walau beda huruf besar, spasi, atau tanda baca.
+- **Usulan tanpa layar tambahan:** merek baru diketik di produk, langsung terpakai, lalu disahkan Admin Produk.
+- **Gabungkan Merek** dari daftar atau form, dengan saran merek yang dipertahankan dan jumlah produk yang ikut pindah.
+- **Teks merek lama** mengikuti master. Aturan harga, Inquiry, dan pencegah produk ganda tetap berjalan dan kini mengenali Nama Lain.
+
+## Migrasi
+- `20.0.0.2.0/post-migrate.py` menghubungkan teks yang ada. Ejaan yang sama digabung; yang hanya mirip dibiarkan terpisah.
+
+## Yang berubah perilakunya
+- Kolom Merek di produk kini pilihan dari daftar, bukan teks bebas. Impor dengan teks merek tetap bisa.
+
+## Keterbatasan
+- "Merek yang Resmi Dilayani" di profil pemasok masih memakai data Produsen.
+- Penggabungan merek tidak memeriksa produk yang menjadi kembar sesudahnya. Jalankan pemindai Produk Ganda.
+
+## Hasil tes
+- **2.337 tes di seluruh modul ClickERP, 0 gagal** (929 di 16 modul yang memakai merek, 1.408 di modul lainnya), di atas `master` `d97134b`. 18 di antaranya khusus Master Merek.
+- Sesudahnya ada satu perbaikan: profil harga yang mereknya hanya tanda seperti "-" tidak lagi dianggap berlaku untuk semua merek. Tes merek, harga, Inquiry, dan Sourcing dijalankan ulang, semuanya lulus.
+- **Migrasi** diuji dari versi lama: ejaan yang beda huruf besar dan spasi menjadi satu merek, "GmbH" tetap terpisah, dan tanda "-" dibiarkan.
+- **Salinan data harian:** pembaruan 26 detik tanpa galat. Produk, satuan, stok, pesanan, pembelian, faktur, kontak, dan profil harga sama persis sebelum dan sesudahnya. Belum ada produk yang mereknya terisi di sana, jadi tidak ada produk yang berubah dan daftar Merek mulai dari kosong.
+- **Layar** dilihat sebagai staf dan Admin Produk: merek baru, merek mirip, Gabungkan Merek, dan ponsel 375 px, dengan tema gelap.
+
+## Memasang
+- `-u clickerp_pi_core,clickerp_pi_measure`. Tidak ada modul baru dan tidak ada langkah manual; modul lain yang bergantung ikut diperbarui.
+
+---
+
 # PR_TERAKHIR — Insights Rilis 2: operasional (`clickerp_insights`, `clickerp_roles`)
 
-Cabang `feat/insights-operasional`, dari `7ca52e4`. Belum digabung dan belum dipasang di server utama. Rancangan: `docs/insights/CETAK_BIRU_RILIS_2.md`. Panduan: `docs/insights/README.md`. Rincian teknis: `docs/insights/TEKNIS.md`.
+Cabang `feat/insights-operasional`, dari `7ca52e4`. Digabung ke `master` dan dipasang di database `clickerp` pada 24 Desember 2026 (cadangan: `~/ClickERP-backups/clickerp-20261224-2329-sebelum-insights-r2-db.dump` dan `-filestore.tar.gz`). 11 aturan baru aktif, dan `po_late` naik ke versi 2. Rancangan: `docs/insights/CETAK_BIRU_RILIS_2.md`. Panduan: `docs/insights/README.md`. Rincian teknis: `docs/insights/TEKNIS.md`.
 
 ## Selesai
 - **11 aturan baru:** prospek belum dihubungi, peluang tidak bergerak, permintaan harga belum dijawab, pesanan siap ditagih, pengiriman terlambat, barang belum cukup, stok perlu dipesan ulang, tagihan jatuh tempo, pembayaran ditahan, tiket tanpa petugas, dan tiket hampir melewati target.

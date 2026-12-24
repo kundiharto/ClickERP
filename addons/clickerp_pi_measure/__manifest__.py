@@ -3,8 +3,8 @@
     'summary': 'Parameter ukur, satuan teknis dengan konversi aman, kategori instrumen, industri, material, dan standar yang siap pakai',
     'description': 'Fase P0 katalog instrumen teknis: mesin satuan yang terpisah dari UoM transaksi (faktor, titik nol, rumus bernama, dan tabel '
                    'acuan; tanpa eval), kunci untuk konversi yang bergantung kondisi, impor tabel kekerasan dari salinan berlisensi, master lengkap '
-                   'yang diisi sekali jalan dan idempoten, Usulkan Kategori dengan pemeriksaan kemiripan, serta verifikasi data dua orang yang luwes.',
-    'version': '20.0.0.1.0',
+                   'yang diisi sekali jalan dan idempoten, Usulkan Kategori dengan pemeriksaan kemiripan, Master Merek, serta verifikasi data dua orang yang luwes.',
+    'version': '20.0.0.2.0',
     'category': 'Sales/Product Intelligence',
     'author': 'ClickERP',
     'license': 'LGPL-3',
@@ -15,10 +15,12 @@
         'views/master_views.xml',
         'views/unit_views.xml',
         'views/category_views.xml',
+        'views/brand_views.xml',
         'wizard/wizard_views.xml',
         'views/menus.xml',
         'data/guide.xml',
     ],
+    'post_init_hook': '_post_init',
     'installable': True,
     'application': False,
 }

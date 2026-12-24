@@ -70,4 +70,24 @@
         <field name="view_mode">form</field>
         <field name="target">new</field>
     </record>
+    <record id="view_pi_brand_merge_form" model="ir.ui.view">
+        <field name="name">pi.brand.merge.form</field>
+        <field name="model">pi.brand.merge</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="brand_ids" widget="many2many_tags" options="{'no_create': true}"/>
+                        <field name="target_id" options="{'no_create': true, 'no_open': true}" required="1"/>
+                        <field name="product_count"/>
+                    </group>
+                    <div class="text-muted">Nama merek yang digabungkan menjadi <b>Nama Lain</b>, jadi tetap bisa dicari dan dikenali saat impor. Aturan harga yang menyebut nama lama berlaku untuk merek yang dipertahankan. Penggabungan tidak bisa dibatalkan dengan satu tombol.</div>
+                </sheet>
+                <footer>
+                    <button name="action_merge" type="object" string="Gabungkan" class="btn-primary"/>
+                    <button special="cancel" string="Batal"/>
+                </footer>
+            </form>
+        </field>
+    </record>
 </odoo>

@@ -1,7 +1,7 @@
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 
-from .util import compact, internal, is_internal
+from .util import brand_key, compact, internal, is_internal
 
 BLOCKED_STATES = ('candidate', 'under_review')
 PI_STATES = [('candidate', 'Kandidat'), ('under_review', 'Ditinjau'), ('approved', 'Disetujui'), ('active', 'Aktif'),
@@ -49,6 +49,14 @@ class ProductTemplate(models.Model):
             rec.pi_part_compact = compact(rec.pi_part_number) or False
             brand, model = compact(rec.pi_brand), compact(rec.pi_model)
             rec.pi_model_key = f'{brand}|{model}' if brand and model else False
+
+    def _pi_brand_terms(self):
+        """Semua nama yang menunjuk merek produk ini. Diperluas oleh master Merek dengan nama lainnya."""
+        self.ensure_one()
+        return [self.pi_brand] if self.pi_brand else []
+
+    def _pi_brand_keys(self):
+        return set(filter(None, map(brand_key, self._pi_brand_terms())))
 
     # ------------------------------------------------------------------ gerbang produk ganda
     @api.model

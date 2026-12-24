@@ -80,4 +80,45 @@ Atau klik “Baru” untuk menambah satu parameter.</field>
         <field name="body">Satuan ini hanya untuk spesifikasi dan pencarian. Stok, pembelian, dan penjualan memakai satuan di Inventori.</field>
         <field name="steps">Minta pengelola server menjalankan perintah seed_catalog_master.</field>
     </record>
+    <record id="guide_measure_brand_candidate" model="clickerp.guide.rule">
+        <field name="code">guide_measure_brand_candidate</field>
+        <field name="model_id" search="[('model', '=', 'pi.brand')]"/>
+        <field name="scope">record</field>
+        <field name="level">action</field>
+        <field name="domain">[('state', '=', 'candidate')]</field>
+        <field name="title">Merek usulan menunggu Admin Produk</field>
+        <field name="body">Merek ini sudah bisa dipakai di produk. Admin Produk memastikan namanya benar dan tidak ganda.</field>
+        <field name="steps">Lihat “Merek Mirip”. Bila sebenarnya merek yang sama, klik “Gabungkan Merek”.
+Bila memang baru, klik “Setujui”.
+Bila tidak cocok, isi “Catatan Keputusan” lalu klik “Tolak”.</field>
+        <field name="highlight_buttons">action_open_merge,action_approve</field>
+    </record>
+    <record id="guide_measure_brand_merged" model="clickerp.guide.rule">
+        <field name="code">guide_measure_brand_merged</field>
+        <field name="model_id" search="[('model', '=', 'pi.brand')]"/>
+        <field name="scope">record</field>
+        <field name="level">info</field>
+        <field name="domain">[('state', '=', 'merged')]</field>
+        <field name="title">Merek ini sudah digabung</field>
+        <field name="body">Produknya pindah ke merek yang disebut di “Digabung ke”. Nama ini tetap dikenali saat mencari dan mengimpor.</field>
+    </record>
+    <record id="guide_measure_brand_rejected" model="clickerp.guide.rule">
+        <field name="code">guide_measure_brand_rejected</field>
+        <field name="model_id" search="[('model', '=', 'pi.brand')]"/>
+        <field name="scope">record</field>
+        <field name="level">info</field>
+        <field name="domain">[('state', '=', 'rejected')]</field>
+        <field name="title">Usulan merek tidak dilanjutkan</field>
+        <field name="body">Alasannya ada di “Catatan”. Usulkan lagi bila ada informasi tambahan.</field>
+    </record>
+    <record id="guide_measure_screen_pi_brand" model="clickerp.guide.rule">
+        <field name="code">guide_measure_screen_pi_brand</field>
+        <field name="model_id" search="[('model', '=', 'pi.brand')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Satu merek, satu nama</field>
+        <field name="body">Produk, aturan harga, dan pencarian memakai daftar ini. Ejaan lain dicatat di “Nama Lain”.</field>
+        <field name="steps">Ketik merek langsung di produk; yang belum ada menjadi usulan.
+Admin Produk: centang merek yang sama, lalu klik “Gabungkan Merek”.</field>
+    </record>
 </odoo>

@@ -8,6 +8,7 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Baru**
 
+- **Master Merek.** Satu merek satu nama, dengan ejaan lain yang tetap dikenali saat mencari, mengimpor, mencocokkan Inquiry, dan menghitung harga. Merek baru cukup diketik di produk, lalu disahkan atau digabungkan Admin Produk. [Panduan](docs/product-intelligence-capability.md#merek)
 - **Insights bisa langsung ditindaklanjuti sampai selesai.** Kirim WhatsApp, email, pengingat faktur, atau buat revisi dari rekomendasinya, lalu lihat hasilnya di tempat yang sama. Pesan baru disebut berhasil setelah pengirimnya memastikan. Belum diuji dengan OmniCRM dan server email yang sebenarnya. [Panduan](docs/insights/README.md#mengirim-pesan-dan-melihat-hasilnya)
 - **Empat saran baru untuk penjualan dan piutang.** Penawaran yang 5 hari tanpa jawaban, hampir berakhir, atau sudah berakhir, dan faktur lewat jatuh tempo yang belum diingatkan. Batas harinya bisa diubah di layar Aturan. [Panduan](docs/insights/README.md#aturan-bawaan)
 - **Insights untuk pekerjaan sehari-hari di luar penjualan.** Sebelas saran baru: prospek yang belum dihubungi, permintaan harga tanpa jawaban, pesanan yang siap ditagih, pengiriman terlambat atau kurang barang, stok yang perlu dipesan ulang, tagihan pemasok, dan tiket. Tombolnya membuka layar faktur atau pembayaran, memeriksa stok, atau membuat draf pembelian; uang dan pengiriman barang tetap Anda sahkan sendiri. [Panduan](docs/insights/README.md#aturan-bawaan)

@@ -99,8 +99,8 @@ class MatchingService(models.AbstractModel):
                 else:
                     hit(product, 45, 'alias', f'Produsen "{name}" disebut.')
         for product in Product.search(base + [('pi_brand', '!=', False), ('pi_model', '!=', False)], limit=2000):
-            brand, model = norm(product.pi_brand), norm(product.pi_model)
-            if brand and model and f' {brand} ' in padded and f' {model} ' in padded:
+            model = norm(product.pi_model)
+            if model and f' {model} ' in padded and any(f' {brand} ' in padded for brand in filter(None, map(norm, product._pi_brand_terms()))):
                 hit(product, 88, 'rule', f'Merek {product.pi_brand} dan model {product.pi_model} sama.')
 
     def _match_fuzzy(self, plain, base, hit):

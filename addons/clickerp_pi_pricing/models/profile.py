@@ -1,6 +1,8 @@
 from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
 
+from odoo.addons.clickerp_pi_core.models.util import brand_key
+
 from ..lib.calculator import GUARD, pct
 
 
@@ -90,11 +92,11 @@ class PricingProfile(models.Model):
         while category:
             chain.append(category.id)
             category = category.parent_id
-        brand = (product.sudo().pi_brand or '').strip().lower()
+        brands = product.sudo()._pi_brand_keys()
         best, best_rank = self.browse(), None
         for rec in self.sudo().search([('company_id', 'in', (False, company.id))]):
-            own = (rec.brand or '').strip().lower()
-            if (rec.category_id and rec.category_id.id not in chain) or (own and own != brand):
+            own = brand_key(rec.brand) or (rec.brand or '').strip()     # tanda saja ('-') tidak berarti semua merek
+            if (rec.category_id and rec.category_id.id not in chain) or (own and own not in brands):
                 continue
             tier = 0 if rec.category_id and own else 1 if rec.category_id else 2 if own else 3
             rank = (tier, chain.index(rec.category_id.id) if rec.category_id else 0, 0 if rec.company_id else 1, rec.sequence, rec.id)

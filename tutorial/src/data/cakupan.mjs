@@ -19,7 +19,7 @@ export const CLICKERP = {
   clickerp_pi_sourcing: ['Sourcing dan biaya', 'aplikasi/sourcing'],
   clickerp_pi_pricing: ['Mesin harga', 'aplikasi/mesin-harga'],
   clickerp_pi_dossier: ['Dossier dan Product 360°', 'aplikasi/dossier'],
-  clickerp_pi_measure: ['Kategori alat dan satuan teknis', 'aplikasi/dossier'],
+  clickerp_pi_measure: ['Merek, kategori alat, dan satuan teknis', 'aplikasi/dossier'],
   clickerp_pi_capability: ['Kemampuan alat ukur', 'aplikasi/dossier'],
   clickerp_pi_creative: ['Studio komunikasi pemasaran', 'aplikasi/studio-kreatif'],
   clickerp_pi_creative_inquiry: ['Jembatan inquiry dan studio', 'aplikasi/studio-kreatif'],

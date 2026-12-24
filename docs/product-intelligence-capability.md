@@ -12,6 +12,8 @@ Modul: `clickerp_pi_measure` (master dan mesin satuan) dan `clickerp_pi_capabili
 | Mengisi kemampuan produk | Buka produk ▸ tab **Kemampuan**. Tempel tabel dari datasheet, atau klik **Siapkan Kemampuan** lalu isi angkanya |
 | Memverifikasi | Cocokkan dengan datasheet, isi **Rujukan Dokumen Sumber**, klik **Verifikasi** |
 | Menghitung satuan | *Produk ▸ Konversi Satuan*. Bila tidak bisa dikonversi, alasannya ditampilkan |
+| Merek belum terdaftar | Ketik saja di kolom **Merek** pada produk. Merek itu langsung terpakai sebagai usulan, lalu Admin Produk memutuskan |
+| Merapikan merek yang ganda | *Produk ▸ Merek*, centang mereknya, klik **Gabungkan Merek** (Admin Produk) |
 | Kategori tidak ditemukan | *Produk ▸ Usulkan Kategori*. Kategori yang mirip ditampilkan, lalu Admin Produk memutuskan |
 
 Bentuk baris yang dikenali saat menempel:
@@ -95,7 +97,30 @@ Untuk mengisinya: *Konfigurasi ▸ Master Pengukuran ▸ Tabel Konversi Kekerasa
 
 Di antara dua titik dihitung lurus. Di luar tabel selalu ditolak.
 
+## Merek
+
+Satu merek punya satu nama. Ejaan, singkatan, dan nama lamanya dicatat di **Nama Lain**, dan semuanya dikenali saat mencari produk, mengimpor, mencocokkan Inquiry, serta menerapkan aturan harga.
+
+| Status | Artinya |
+|---|---|
+| Diusulkan | Sudah bisa dipakai, menunggu Admin Produk |
+| Aktif | Sudah disahkan |
+| Tidak Diproduksi Lagi | Produk lamanya tetap ada, tetapi tidak ditawarkan saat memilih merek |
+| Digabung | Produknya sudah pindah ke merek lain |
+| Ditolak | Usulan tidak dilanjutkan; alasannya tercatat |
+
+- Beda huruf besar, spasi, tanda baca, atau aksen dianggap merek yang sama: `HI-TEC` dan `Hi Tec`. Ejaan lain, seperti `Zetalab` dan `Zetalab GmbH`, tidak digabung sendiri karena bisa mengubah harga. Sistem menampilkannya di **Merek Mirip**.
+- **Gabungkan Merek** memindahkan semua produk, menjadikan nama lama sebagai Nama Lain, lalu mengarsipkan merek lamanya. Revisi spesifikasi produk tidak naik.
+- Aturan dan profil harga yang menyebut nama lama berlaku untuk seluruh merek yang dipertahankan. Periksa dulu bila keduanya sengaja dibedakan harganya.
+- Merek yang masih dipakai produk tidak bisa ditolak; gabungkan ke merek yang benar.
+
+Saat pemutakhiran, teks merek yang sudah ada dihubungkan ke master dengan ejaan yang paling sering dipakai. Prosesnya aman diulang.
+
+**Merek dan Produsen berbeda.** Merek adalah nama di alat, Produsen adalah perusahaan pembuatnya. "Merek yang Resmi Dilayani" di profil pemasok masih memakai data Produsen.
+
 ## Untuk pengembang
+
+- `product.template.pi_brand_id` adalah sumbernya. `pi_brand` (teks) hanya mengikuti; menulis teksnya mencari merek yang cocok atau membuat usulan. Bandingkan merek dengan `product._pi_brand_keys()` dan `brand_key()`, bukan dengan teksnya.
 
 - `pi.product.capability` menyimpan angka seperti tertulis **dan** angka dalam satuan dasar. Pencarian memakai angka dasar lewat indeks `(parameter, skala, batas bawah, batas atas)`.
 - `product.product._pi_effective_capabilities()` memberi kemampuan yang berlaku untuk satu varian.
@@ -110,7 +135,7 @@ Industri pelanggan (`res.partner.industry_id`) dan industri produk (`product.tem
 
 ## Belum dibangun
 
-- **P1:** pemindahan atribut angka lama (mis. rentang kecepatan udara) ke Kemampuan, spesifikasi bertipe dan formulir produk bertab, Master Merek (DK-29), dan syarat angka terverifikasi di penawaran serta situs (DK-30). Sampai saat itu, tab Spesifikasi dan Kemampuan berjalan berdampingan.
+- **P1:** pemindahan atribut angka lama (mis. rentang kecepatan udara) ke Kemampuan, spesifikasi bertipe dan formulir produk bertab, serta syarat angka terverifikasi di penawaran serta situs (DK-30). Sampai saat itu, tab Spesifikasi dan Kemampuan berjalan berdampingan.
 - **P2:** pencarian bahasa sehari-hari dan log pencarian kosong (DK-31).
 - **P3:** pencocokan industri di Inquiry, API untuk OmniCRM (DK-32), dan umpan katalog situs (DK-33).
 

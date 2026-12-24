@@ -158,3 +158,13 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - **Belum:** Rilis 3 (otomasi). Produksi sengaja tidak termasuk.
 - **Migrasi:** tidak ada kolom baru.
 - **Pelajaran:** nilai siap pakai di dokumen sering bukan yang dibayangkan. `amount_to_invoice` tidak mengurangi uang muka, `invoice_date_due` adalah cicilan terakhir, `sla_deadline` kosong begitu targetnya terlewat, dan titik pesan ulang buatan sistem dihapus sesudah dipesan. Tes yang menulis keadaan lewat SQL bisa menguji keadaan yang tidak pernah terjadi; pakai jalur aslinya.
+
+## 2026-12-24 — Katalog Instrumen, Fase P1: Master Merek (`clickerp_pi_measure`), branch `feat/master-merek`
+
+- **Master ✅** `pi.brand`: nama, Nama Lain, negara, status, dan nama ternormalisasi yang unik di database.
+- **Teks lama ✅** `pi_brand` tetap ada dan mengikuti master. Harga, Inquiry, dan pencocokan produk ganda kini mengenali Nama Lain.
+- **Usulkan Merek ✅** Tidak dibuat sebagai layar terpisah seperti kategori: mengetik merek baru di produk sudah menjadi usulan, supaya tidak ada klik tambahan.
+- **Gabungkan Merek ✅** Produk pindah tanpa menaikkan revisi spesifikasi.
+- **Migrasi ✅** Idempoten, untuk pemasangan baru dan pemutakhiran.
+- **Sisa P1:** formulir produk bertab dan spesifikasi bertipe, pemindahan atribut angka lama ke Kemampuan, dan syarat angka terverifikasi (DK-30).
+- **Pelajaran:** OdooBot memegang grup Admin Produk, jadi `has_group` saja tidak cukup untuk membedakan keputusan orang dari proses otomatis.

@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pi_brand_list" model="ir.ui.view">
+        <field name="name">pi.brand.list</field>
+        <field name="model">pi.brand</field>
+        <field name="arch" type="xml">
+            <list>
+                <header>
+                    <button name="action_open_merge" type="object" string="Gabungkan Merek" groups="clickerp_pi_core.group_pi_product_admin"/>
+                    <button name="action_approve" type="object" string="Setujui" groups="clickerp_pi_core.group_pi_product_admin"/>
+                </header>
+                <field name="name"/>
+                <field name="synonyms" optional="show"/>
+                <field name="country_id" optional="hide"/>
+                <field name="product_count" string="Produk"/>
+                <field name="proposed_by" optional="hide" widget="many2one_avatar_user"/>
+                <field name="state" widget="badge" decoration-warning="state == 'candidate'" decoration-success="state == 'active'" decoration-muted="state in ('discontinued', 'merged', 'rejected')"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_pi_brand_form" model="ir.ui.view">
+        <field name="name">pi.brand.form</field>
+        <field name="model">pi.brand</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_approve" type="object" string="Setujui" class="oe_highlight" invisible="state != 'candidate' or not id" groups="clickerp_pi_core.group_pi_product_admin"/>
+                    <button name="action_open_merge" type="object" string="Gabungkan Merek" invisible="state in ('merged', 'rejected') or not id" groups="clickerp_pi_core.group_pi_product_admin"/>
+                    <button name="action_reject" type="object" string="Tolak" invisible="state != 'candidate' or not id" groups="clickerp_pi_core.group_pi_product_admin"/>
+                    <button name="action_discontinue" type="object" string="Tidak Diproduksi Lagi" invisible="state != 'active'" groups="clickerp_pi_core.group_pi_product_admin"/>
+                    <button name="action_approve" type="object" string="Aktifkan Lagi" invisible="state != 'discontinued'" groups="clickerp_pi_core.group_pi_product_admin"/>
+                    <field name="state" widget="statusbar" statusbar_visible="candidate,active"/>
+                </header>
+                <sheet>
+                    <div name="button_box" class="oe_button_box">
+                        <button name="action_open_products" type="object" class="oe_stat_button" icon="inventory_2" invisible="not id">
+                            <field name="product_count" widget="statinfo" string="Produk"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Diarsipkan" bg_color="text-bg-danger" invisible="active or state in ('merged', 'rejected')"/>
+                    <field name="active" invisible="1"/>
+                    <div class="oe_title"><label for="name"/><h1><field name="name" placeholder="mis. Zetalab" readonly="state in ('merged', 'rejected')"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="synonyms" placeholder="Ejaan atau singkatan lain, satu per baris" readonly="state in ('merged', 'rejected')"/>
+                            <field name="country_id" options="{'no_create': true}" readonly="state in ('merged', 'rejected')"/>
+                        </group>
+                        <group>
+                            <field name="similar_ids" widget="many2many_tags" invisible="not similar_ids"/>
+                            <field name="merged_into_id" invisible="not merged_into_id"/>
+                            <field name="proposed_by" invisible="not proposed_by"/>
+                            <field name="decided_by" invisible="not decided_by"/>
+                            <field name="decision_note" invisible="state != 'candidate' or not id" groups="clickerp_pi_core.group_pi_product_admin"/>
+                            <field name="decision_note" string="Catatan" readonly="1" invisible="state != 'rejected'"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_pi_brand_search" model="ir.ui.view">
+        <field name="name">pi.brand.search</field>
+        <field name="model">pi.brand</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" string="Merek" filter_domain="['|', ('name', 'ilike', self), ('synonyms', 'ilike', self)]"/>
+                <field name="country_id"/>
+                <filter name="waiting" string="Menunggu keputusan" domain="[('state', '=', 'candidate')]"/>
+                <filter name="discontinued" string="Tidak diproduksi lagi" domain="[('state', '=', 'discontinued')]"/>
+                <separator/>
+                <filter name="mine" string="Usulan saya" domain="[('proposed_by', '=', uid)]"/>
+                <separator/>
+                <filter name="archived" string="Diarsipkan" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_pi_brand" model="ir.actions.act_window">
+        <field name="name">Merek</field>
+        <field name="res_model">pi.brand</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada merek</p>
+            <p>Klik "Baru" untuk mengusulkan merek, atau ketik langsung di kolom Merek pada produk.</p>
+        </field>
+    </record>
+    <record id="view_pi_brand_product_form" model="ir.ui.view">
+        <field name="name">product.template.form</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="clickerp_pi_core.view_pi_product_template_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='pi']//field[@name='pi_brand']" position="attributes">
+                <attribute name="invisible">1</attribute>
+                <attribute name="readonly">1</attribute>
+            </xpath>
+            <xpath expr="//page[@name='pi']//field[@name='pi_brand']" position="before">
+                <field name="pi_brand_id" domain="[('state', 'in', ('active', 'candidate'))]" placeholder="Ketik merek"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_pi_brand_product_search" model="ir.ui.view">
+        <field name="name">product.template.search</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="clickerp_pi_core.view_pi_product_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='pi_brand']" position="replace">
+                <field name="pi_brand_id"/>
+            </xpath>
+            <xpath expr="//filter[@name='pi_conditional']" position="after">
+                <filter name="group_pi_brand" string="Merek" context="{'group_by': 'pi_brand_id'}"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_pi_brand_product_list" model="ir.ui.view">
+        <field name="name">product.template.list</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="clickerp_pi_core.view_pi_product_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='pi_state']" position="before">
+                <field name="pi_brand_id" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

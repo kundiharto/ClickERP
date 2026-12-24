@@ -50,5 +50,5 @@ Rancangan yang disetujui: [Cetak biru](docs/insights/CETAK_BIRU_ACTION_CENTER.md
 | Rilis | Isi | Keadaan |
 |---|---|---|
 | 1 | Penjualan dan piutang: registri, gerbang, status tindakan, WhatsApp, email, pengingat faktur, Buat Revisi, dan 4 aturan baru | Selesai dan dipasang 24 Desember 2026; belum diuji dengan layanan WhatsApp dan email nyata |
-| 2 | Operasional: prospek, permintaan harga, penagihan, pengiriman, stok, tagihan pemasok, dan layanan. [Rancangan](docs/insights/CETAK_BIRU_RILIS_2.md) | Selesai dibangun dan diuji 24 Desember 2026; belum dipasang di server utama. Produksi tidak termasuk |
+| 2 | Operasional: prospek, permintaan harga, penagihan, pengiriman, stok, tagihan pemasok, dan layanan. [Rancangan](docs/insights/CETAK_BIRU_RILIS_2.md) | Selesai dan dipasang 24 Desember 2026; pengiriman email dan WhatsApp nyata belum diuji. Produksi tidak termasuk |
 | 3 | Otomasi terkendali lewat mesin otomasi yang sudah ada | Belum disetujui; tetap mati |

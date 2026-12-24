@@ -211,7 +211,7 @@ flowchart LR
 | **Mesin Harga**<br><sub><code>clickerp_pi_pricing</code></sub> | Harga lantai, rekomendasi, dan daftar otomatis di Inquiry | [Baca](docs/product-intelligence-pricing.md) |
 | **Dossier & Product 360°**<br><sub><code>clickerp_pi_dossier</code></sub> | Spesifikasi terstruktur dan skor kelengkapan | [Baca](docs/product-intelligence-dossier.md) |
 | **Kemampuan Produk**<br><sub><code>clickerp_pi_capability</code></sub> | Rentang, akurasi, dan resolusi per varian, dengan pencarian lintas satuan | [Baca](docs/product-intelligence-capability.md) |
-| **Master Pengukuran**<br><sub><code>clickerp_pi_measure</code></sub> | Satuan teknis, parameter, kategori, industri, dan standar siap pakai | [Baca](docs/product-intelligence-capability.md) |
+| **Master Pengukuran**<br><sub><code>clickerp_pi_measure</code></sub> | Merek, satuan teknis, parameter, kategori, industri, dan standar siap pakai | [Baca](docs/product-intelligence-capability.md) |
 | **Studio Komunikasi Pemasaran**<br><sub><code>clickerp_pi_creative</code></sub> | Brief kreatif, aset berversi, katalog PDF | [Baca](docs/product-intelligence-creative.md) |
 | **Jembatan Inquiry–Studio**<br><sub><code>clickerp_pi_creative_inquiry</code></sub> | Permintaan kreatif langsung dari Inquiry | [Baca](docs/product-intelligence-creative.md) |
 | **Konten & Kehadiran Digital**<br><sub><code>clickerp_pi_content</code></sub> | Kalender konten, publikasi, pemeriksa tautan | [Baca](docs/product-intelligence-content.md) |

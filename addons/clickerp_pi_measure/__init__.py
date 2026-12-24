@@ -1,2 +1,6 @@
 from . import models
 from . import wizard
+
+
+def _post_init(env):
+    env['pi.brand']._link_existing_text()

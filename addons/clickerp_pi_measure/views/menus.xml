@@ -2,6 +2,7 @@
 <odoo>
     <menuitem id="menu_catalog_category" parent="clickerp_pi_core.menu_pi_product" action="action_catalog_category" sequence="75" groups="clickerp_pi_core.group_pi_user"/>
     <menuitem id="menu_category_proposal" parent="clickerp_pi_core.menu_pi_product" action="action_category_proposal" sequence="76" groups="clickerp_pi_core.group_pi_user"/>
+    <menuitem id="menu_pi_brand" parent="clickerp_pi_core.menu_pi_product" action="action_pi_brand" sequence="35" groups="clickerp_pi_core.group_pi_user"/>
     <menuitem id="menu_unit_converter" parent="clickerp_pi_core.menu_pi_product" action="action_unit_converter" sequence="80" groups="clickerp_pi_core.group_pi_user"/>
     <menuitem id="menu_measure_config" name="Master Pengukuran" parent="clickerp_pi_core.menu_pi_config" sequence="40" groups="clickerp_pi_core.group_pi_product_admin"/>
     <menuitem id="menu_measure_parameter" parent="menu_measure_config" action="action_measurement_parameter" sequence="10"/>

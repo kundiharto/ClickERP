@@ -3,6 +3,7 @@ from . import unit
 from . import lookup
 from . import parameter
 from . import category
+from . import brand
 from . import industry
 from . import proposal
 from . import provenance

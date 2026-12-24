@@ -25,3 +25,8 @@ access_pi_measurement_lookup_import_product_admin,pi.measurement.lookup.import.p
 access_pi_self_verify_wizard_self_verify,pi.self.verify.wizard.self_verify,pi.self.verify.wizard,clickerp_pi_measure.group_pi_self_verify,crud,
 access_res_partner_industry_product_admin,res.partner.industry.product_admin,res.partner.industry,clickerp_pi_core.group_pi_product_admin,cru,
 access_pi_unit_converter_user,pi.unit.converter.user,pi.unit.converter,clickerp_pi_core.group_pi_user,crud,
+access_pi_brand_user,pi.brand.user,pi.brand,base.group_user,r,
+access_pi_brand_propose,pi.brand.propose,pi.brand,clickerp_pi_core.group_pi_user,c,
+access_pi_brand_own,pi.brand.own,pi.brand,clickerp_pi_core.group_pi_user,u,"[('proposed_by', '=', user.id), ('state', '=', 'candidate')]"
+access_pi_brand_product_admin,pi.brand.product_admin,pi.brand,clickerp_pi_core.group_pi_product_admin,crud,
+access_pi_brand_merge_product_admin,pi.brand.merge.product_admin,pi.brand.merge,clickerp_pi_core.group_pi_product_admin,crud,
