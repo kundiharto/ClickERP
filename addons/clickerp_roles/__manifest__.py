@@ -15,7 +15,7 @@
         'clickerp_mrp_panel', 'clickerp_plm', 'clickerp_mrp_mps', 'clickerp_documents', 'clickerp_sign',
         'clickerp_spreadsheet', 'clickerp_approvals', 'clickerp_knowledge', 'clickerp_helpdesk', 'clickerp_appointment',
         'clickerp_field_service', 'clickerp_marketing_automation', 'clickerp_insights', 'clickerp_studio', 'clickerp_quality',
-        'clickerp_barcode', 'clickerp_ai_native', 'clickerp_subscriptions', 'clickerp_pi_core', 'clickerp_pi_inquiry', 'clickerp_pi_sourcing', 'clickerp_pi_dossier', 'clickerp_pi_creative', 'clickerp_pi_content', 'clickerp_pi_analytics', 'clickerp_pi_pricing', 'clickerp_smartfill', 'clickerp_wa_hub', 'clickerp_ownership', 'clickerp_quotation', 'sale_management', 'sale_margin', 'purchase', 'stock', 'stock_account', 'mrp', 'crm',
+        'clickerp_barcode', 'clickerp_ai_native', 'clickerp_subscriptions', 'clickerp_pi_core', 'clickerp_pi_inquiry', 'clickerp_pi_sourcing', 'clickerp_pi_dossier', 'clickerp_pi_creative', 'clickerp_pi_content', 'clickerp_pi_analytics', 'clickerp_pi_pricing', 'clickerp_smartfill', 'clickerp_wa_hub', 'clickerp_ownership', 'clickerp_quotation', 'clickerp_sale_control', 'sale_management', 'sale_margin', 'purchase', 'stock', 'stock_account', 'mrp', 'crm',
         'hr_expense', 'hr_recruitment', 'hr_attendance', 'partner_autocomplete', 'crm_iap_enrich',
     ],
     'data': [

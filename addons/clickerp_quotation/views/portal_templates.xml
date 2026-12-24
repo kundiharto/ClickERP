@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tanda tangan membawa versi yang dibaca pelanggan; halaman lama ditolak server. -->
+    <template id="portal_sign_modal_version" inherit_id="sale.sale_order_portal_sign_modal">
+        <xpath expr="//t[@t-call='portal.signature_form']" position="attributes">
+            <attribute name="call_url">sale_order.get_portal_url(suffix='/accept', query_string='&amp;quote_version=%s' % sale_order.quote_revision)</attribute>
+        </xpath>
+    </template>
+    <template id="portal_quote_revising" name="Penawaran Sedang Diperbarui">
+        <t t-call="portal.portal_layout">
+            <t t-set="no_breadcrumbs" t-value="True"/>
+            <div class="row justify-content-center my-5">
+                <div class="col-lg-7 text-center">
+                    <h2>Penawaran <t t-out="sale_order.name"/> sedang diperbarui</h2>
+                    <p class="lead" t-out="message"/>
+                    <p t-if="salesperson">Salesperson: <strong t-out="salesperson.name"/><t t-if="salesperson.email"> · <a t-attf-href="mailto:{{salesperson.email}}" t-out="salesperson.email"/></t></p>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

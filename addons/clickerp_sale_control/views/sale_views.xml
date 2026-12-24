@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form" model="ir.ui.view">
+        <field name="name">sale.order.form.clickerp.sale.control</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="clickerp_quotation.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_request_discount']" position="before">
+                <field name="exception_pending" invisible="1"/>
+                <button name="action_request_exception" type="object" string="Ajukan Persetujuan" class="btn-primary" groups="sales_team.group_sale_salesman"
+                        invisible="not id or state != 'draft' or not control_note or exception_pending"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_exceptions" type="object" class="oe_stat_button" icon="verified_user" invisible="exception_count == 0"
+                        groups="sales_team.group_sale_salesman">
+                    <field name="exception_count" widget="statinfo" string="Persetujuan"/>
+                </button>
+            </xpath>
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-warning" role="alert" invisible="not control_note">
+                    <field name="control_note" nolabel="1"/>
+                    <button name="action_view_exceptions" type="object" string="Lihat Pengajuan" class="btn-link p-0 ms-1" invisible="not exception_pending"
+                            groups="sales_team.group_sale_salesman"/>
+                </div>
+            </xpath>
+            <!-- DP di samping termin: keduanya menentukan apakah penawaran perlu disetujui -->
+            <xpath expr="//group[@name='order_details']//field[@name='payment_term_id']" position="after">
+                <field name="prepayment_percent" string="DP" widget="percentage" readonly="state in ('sent', 'sale', 'cancel')"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

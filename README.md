@@ -3,7 +3,7 @@
 <img src="docs/assets/hero.svg" alt="ClickERP: ERP yang menunjukkan langkah berikutnya" width="100%">
 
 <img alt="Status: pengembangan aktif" src="https://img.shields.io/badge/Status-pengembangan%20aktif-6552c8?style=flat-square">
-<img alt="Modul: 65" src="https://img.shields.io/badge/Modul-65-6552c8?style=flat-square">
+<img alt="Modul: 66" src="https://img.shields.io/badge/Modul-66-6552c8?style=flat-square">
 <img alt="Tes otomatis: 1.800+" src="https://img.shields.io/badge/Tes%20otomatis-1.800%2B-1d7a5c?style=flat-square">
 <img alt="Bahasa: Indonesia" src="https://img.shields.io/badge/Bahasa-Indonesia-3a62c8?style=flat-square">
 <img alt="Lisensi: LGPL-3" src="https://img.shields.io/badge/Lisensi-LGPL--3-5f6377?style=flat-square">
@@ -39,7 +39,7 @@ Desember 2026:
 - **[Kinerja Kerja](docs/modul/sdm.md#kinerja-kerja)**: ketepatan waktu, beban, dan hambatan terlihat dari pekerjaan yang sudah tercatat, tanpa lembar waktu.
 - **[Sambungan Aplikasi AI](docs/mcp.md)**: pakai aplikasi AI Anda dengan data ClickERP; setiap perubahan menunggu persetujuan Anda.
 - **[Pencocokan Tagihan Vendor](docs/modul/keuangan.md#pencocokan-tagihan-vendor)**: tagihan yang tidak sesuai order atau barang diterima langsung ketahuan sebelum dibayar.
-- **[Penawaran bermerek](docs/modul/penjualan-layanan.md#penawaran)**: PDF berformat perusahaan, templat tiap salesperson, brosur, dan pengajuan diskon.
+- **[Penawaran bermerek](docs/modul/penjualan-layanan.md#penawaran)**: PDF berformat perusahaan, templat tiap salesperson, brosur, riwayat revisi, serta [persetujuan](docs/modul/penjualan-layanan.md#kendali-penjualan) untuk diskon, termin, DP, dan jumlah di luar standar.
 - **[Mesin Harga](docs/product-intelligence-pricing.md)**: harga lantai, rekomendasi, dan daftar dihitung otomatis dari biaya nyata.
 - **[Baca Struk Pengeluaran](docs/modul/keuangan.md#baca-struk-pengeluaran)**: karyawan memfoto struk, lalu tanggal, total, dan kategorinya terisi untuk diperiksa.
 
@@ -47,7 +47,7 @@ Desember 2026:
 
 ## Aplikasi
 
-65 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
+66 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
 
 <details open>
 <summary><b>💰&nbsp; Keuangan dan akuntansi</b> · 15 modul</summary>
@@ -90,12 +90,13 @@ Desember 2026:
 </details>
 
 <details>
-<summary><b>🤝&nbsp; Penjualan, pemasaran, dan layanan</b> · 10 modul</summary>
+<summary><b>🤝&nbsp; Penjualan, pemasaran, dan layanan</b> · 11 modul</summary>
 <br>
 
 | Modul | Fungsi | Dokumen |
 |:---|:---|:---:|
-| **Penawaran**<br><sub><code>clickerp_quotation</code></sub> | Surat penawaran bermerek perusahaan dengan identitas dan templat pesan salesperson, dikirim beserta brosur produk, dan pengajuan diskon | [Baca](docs/modul/penjualan-layanan.md#penawaran) |
+| **Penawaran**<br><sub><code>clickerp_quotation</code></sub> | Surat penawaran bermerek perusahaan dengan identitas dan templat pesan salesperson, dikirim beserta brosur produk, pengajuan diskon, dan riwayat revisi | [Baca](docs/modul/penjualan-layanan.md#penawaran) |
+| **Kendali Penjualan**<br><sub><code>clickerp_sale_control</code></sub> | Termin, uang muka, dan minimum pesanan di luar standar menunggu persetujuan | [Baca](docs/modul/penjualan-layanan.md#kendali-penjualan) |
 | **Langganan**<br><sub><code>clickerp_subscriptions</code></sub> | Penagihan berulang, perpanjangan, MRR dan churn | [Baca](docs/modul/penjualan-layanan.md#langganan) |
 | **Otomasi Pemasaran**<br><sub><code>clickerp_marketing_automation</code></sub> | Kampanye bercabang lewat email, SMS, dan WhatsApp | [Baca](docs/modul/penjualan-layanan.md#otomasi-pemasaran) |
 | **Anti-Duplikat Kontak**<br><sub><code>clickerp_partner_dedupe</code></sub> | Pencegahan empat lapis dan penggabungan aman | [Baca](docs/partner-dedupe-and-places.md) |

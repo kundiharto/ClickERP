@@ -14,4 +14,5 @@
     <menuitem id="menu_clickerp_settings_currency" name="Kurs Otomatis" parent="menu_clickerp_settings" action="clickerp_currency_rate.action_feed_current" sequence="83"/>
     <menuitem id="menu_clickerp_settings_receipt" name="Baca Struk" parent="menu_clickerp_settings" action="hr_expense.action_hr_expense_configuration" sequence="84" groups="base.group_system"/>
     <menuitem id="menu_clickerp_settings_quotation" name="Format Penawaran" parent="menu_clickerp_settings" action="clickerp_quotation.action_layout_current" sequence="85" groups="sales_team.group_sale_manager"/>
+    <menuitem id="menu_clickerp_settings_sale_control" name="Kendali Penjualan" parent="menu_clickerp_settings" action="clickerp_sale_control.action_control_current" sequence="86"/>
 </odoo>

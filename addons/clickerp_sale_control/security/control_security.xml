@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_terms_approver" model="res.groups">
+        <field name="name">Penyetuju Termin, DP, dan Minimum Pesanan</field>
+        <field name="privilege_id" ref="clickerp_quotation.privilege_quotation"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user')), (4, ref('base.group_partner_manager'))]"/>
+        <field name="comment">Ditunjuk di Penjualan ▸ Konfigurasi ▸ Kendali Penjualan. Memutuskan pengajuan syarat khusus dan mengubah standar pembayaran pelanggan.</field>
+    </record>
+</odoo>

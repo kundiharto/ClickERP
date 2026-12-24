@@ -126,7 +126,7 @@ class SaleOrder(models.Model):
     @api.depends('state')   # sengaja tidak mengikuti tiap ketikan: batas dihitung ulang saat layar dibuka atau disimpan
     def _compute_quote_hold_note(self):
         for order in self:
-            order.quote_hold_note = order._quote_hold_message() if order.id and order.state in ('draft', 'sent') else False
+            order.quote_hold_note = order._quote_price_message() if order.id and order.state in ('draft', 'sent') else False
 
     # ------------------------------------------------------------------ penahan
     def _quote_held_lines(self):
@@ -139,21 +139,25 @@ class SaleOrder(models.Model):
     def _quote_from_finished_work(self):
         """Tagihan tugas layanan lapangan: pekerjaannya sudah selesai, jadi tidak ada penawaran yang perlu ditahan."""
         Task = self.env.get('project.task')
-        return Task is not None and 'fsm_sale_order_id' in Task._fields and bool(
-            Task.sudo().search_count([('fsm_sale_order_id', '=', self.id)], limit=1))
+        return bool(self._origin) and Task is not None and 'fsm_sale_order_id' in Task._fields and bool(
+            Task.sudo().search_count([('fsm_sale_order_id', '=', self._origin.id)], limit=1))
 
     def _quote_hold_message(self):
+        """Semua alasan penawaran belum boleh dikirim atau dikonfirmasi. Titik sambung untuk pemeriksaan lain."""
+        return self._quote_price_message()
+
+    def _quote_price_message(self):
         lines = self._quote_held_lines()
         if not lines:
             return False
         return self.env._('Harga di bawah batas: %s. Klik “Ajukan Diskon”, atau naikkan harganya, sebelum penawaran dikirim atau dikonfirmasi.',
                           ', '.join(dict.fromkeys(lines.product_id.mapped('name'))))
 
-    def _quote_check_hold(self):
+    def _quote_check_hold(self, states=('draft', 'sent')):
         """Hanya untuk pengguna internal. Pelanggan di portal hanya bisa menyetujui penawaran yang sudah lolos dan terkirim."""
         if self.env.su or not self.env.user._is_internal():
             return
-        for order in self.filtered(lambda o: o.state in ('draft', 'sent')):
+        for order in self.filtered(lambda o: o.state in states):
             message = order._quote_hold_message()
             if message:
                 raise UserError(f'{order.name}: {message}' if len(self) > 1 else message)
@@ -168,7 +172,9 @@ class SaleOrder(models.Model):
 
     def write(self, vals):
         if vals.get('state') == 'sent':
-            self.filtered(lambda o: o.state == 'draft')._quote_check_hold()
+            self._quote_check_hold(states=('draft', 'cancel'))
+        elif vals.get('state') == 'sale':   # impor dan panggilan langsung tidak lewat `action_confirm`
+            self._quote_check_hold()
         result = super().write(vals)
         if vals.get('state') == 'sent':
             for line in self.sudo().order_line.filtered(lambda l: l._quote_price_checked()):

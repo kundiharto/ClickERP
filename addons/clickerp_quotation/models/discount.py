@@ -206,18 +206,14 @@ class QuotationDiscount(models.Model):
         """Harga baru masuk ke penawaran. Bila pelanggan sudah menerima versi lama, penawaran kembali ke draf sebagai revisi berikutnya."""
         self.ensure_one()
         order = self.order_id.sudo().with_context(discount_applying=True)
+        revised = order.state == 'sent'
+        if revised:
+            order.action_draft()   # nomor revisi dan masa berlaku diurus `sale.order.write`
+            order.quote_revision_note = self.env._('Diskon')
         for row in self.line_ids:
             override = internal(self.env['pi.price.override'].sudo()).create(row._override_values()) if row.tier else self.env['pi.price.override']
             row.order_line_id.sudo().with_context(discount_applying=True, pi_price_link=INTERNAL).write({
                 'price_unit': row.new_price_unit, 'discount': row.new_discount, 'pi_price_override_id': override.id})
-        revised = order.state == 'sent'
-        if revised:
-            order.action_draft()
-            today = fields.Date.context_today(self)
-            values = {'quote_revision': order.quote_revision + 1, 'date_order': fields.Datetime.now()}
-            if order.validity_date and order.validity_date < today:
-                values['validity_date'] = fields.Date.add(today, days=order.company_id.quotation_validity_days or 30)
-            order.write(values)
         internal(self).write({'revision': order.quote_revision})
         head = self.env._('Diskon disetujui oleh %s.', self.decided_by.name) if self.state == 'approved' else self.env._('Diskon diterapkan. Harganya masih di atas batas, jadi tidak perlu persetujuan.')
         tail = self.env._('Revisi %s siap dikirim ulang.', order.quote_revision) if revised else self.env._('Penawaran siap dikirim.')

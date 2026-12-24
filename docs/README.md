@@ -45,6 +45,7 @@
 | Modul | Dokumen |
 |---|---|
 | `clickerp_quotation` | [Penawaran](modul/penjualan-layanan.md#penawaran) |
+| `clickerp_sale_control` | [Kendali Penjualan](modul/penjualan-layanan.md#kendali-penjualan) |
 | `clickerp_subscriptions` | [Langganan](modul/penjualan-layanan.md#langganan) |
 | `clickerp_marketing_automation` | [Otomasi Pemasaran](modul/penjualan-layanan.md#otomasi-pemasaran) |
 | `clickerp_wa_hub` | [WhatsApp](modul/penjualan-layanan.md#whatsapp) · [rancangan dan kontrak](smart-whatsapp/README.md) |

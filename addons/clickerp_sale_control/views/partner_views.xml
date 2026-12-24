@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form" model="ir.ui.view">
+        <field name="name">res.partner.form.clickerp.sale.control</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="account.view_partner_property_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='sale']/field[@name='property_payment_term_id']" position="attributes">
+                <attribute name="groups">account.group_account_invoice,account.group_account_readonly,sales_team.group_sale_salesman,clickerp_sale_control.group_terms_approver</attribute>
+                <attribute name="readonly">not sale_can_edit_standard</attribute>
+            </xpath>
+            <xpath expr="//group[@name='sale']/field[@name='property_payment_term_id']" position="after">
+                <field name="sale_can_edit_standard" invisible="1"/>
+                <field name="sale_dp_own" groups="account.group_account_invoice,account.group_account_readonly,sales_team.group_sale_salesman,clickerp_sale_control.group_terms_approver"
+                       readonly="not sale_can_edit_standard"/>
+                <field name="sale_dp_standard" widget="percentage" invisible="not sale_dp_own" readonly="not sale_can_edit_standard"
+                       groups="account.group_account_invoice,account.group_account_readonly,sales_team.group_sale_salesman,clickerp_sale_control.group_terms_approver"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

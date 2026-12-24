@@ -8,6 +8,8 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Baru**
 
+- **Riwayat revisi penawaran.** Klik **Buat Revisi** untuk mengubah penawaran terkirim tanpa membuat dokumen baru. Setiap versi tersimpan dan bisa dibandingkan, dan pelanggan hanya bisa menyetujui versi terbaru. [Panduan](docs/modul/penjualan-layanan.md#penawaran)
+- **Kendali Penjualan.** Pelunasan yang lebih lama, DP yang lebih kecil, atau jumlah di bawah minimum pesanan ditahan sampai disetujui orang yang Anda tunjuk. [Panduan](docs/modul/penjualan-layanan.md#kendali-penjualan)
 - **Insights yang menjelaskan dan menyarankan tindakan.** Rekomendasi kini per dokumen: apa masalahnya, sebabnya, siapa yang memegangnya, dan tombol untuk menindaklanjutinya. Sales, pembelian, dan atasan mendapat saran yang berbeda untuk masalah yang sama. [Panduan](docs/insights/README.md)
 - **Aturan rekomendasi buatan sendiri.** Susun syarat tanpa kode, uji pada data nyata, lalu aktifkan. Setiap perubahan menjadi versi yang bisa dikembalikan. [Panduan](docs/insights/README.md#membuat-aturan-sendiri)
 - **Kinerja Kerja.** Ketepatan waktu, produktivitas, mutu, dan beban kerja dihitung dari dokumen yang memang sudah dikerjakan, tanpa lembar waktu. Waktu menunggu pelanggan, pemasok, atau persetujuan tidak dibebankan ke pelaksananya. [Panduan](docs/modul/sdm.md#kinerja-kerja) · [Tutorial](https://kundiharto.github.io/ClickERP/aplikasi/kinerja-kerja/)
@@ -31,6 +33,8 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Perhatikan saat memperbarui**
 
+- Penawaran terkirim kini terkunci dan diubah lewat **Buat Revisi**. Versi sebelum pembaruan ini tidak dapat dipulihkan.
+- Kendali Penjualan belum memeriksa apa pun sampai penyetuju, standar umum, dan minimum produk diisi. Pembayaran DP lewat portal dengan penyedia pembayaran nyata belum dicoba.
 - Insights langsung menilai dokumen yang sedang berjalan. Tinjau 22 aturan bawaannya di Insights ▸ Aturan, dan pastikan atasan tiap karyawan terisi, karena merekalah penyetuju tindakan yang sensitif.
 - Kinerja Kerja hanya mengukur dokumen yang bergerak setelah modulnya terpasang. Tinjau target bawaannya sebelum dipakai menilai orang.
 - Kurs Otomatis langsung menyala untuk perusahaan Rupiah yang kursnya tidak diisi sendiri dalam 90 hari terakhir. Matikan di Penagihan ▸ Konfigurasi ▸ Kurs Otomatis bila tidak diinginkan.

@@ -22,3 +22,10 @@ access_discount_line_approver,quotation.discount.line.approver,clickerp.quotatio
 access_discount_line_company,quotation.discount.line.company,clickerp.quotation.discount.line,,crud,"[('company_id', 'in', company_ids)]"
 access_discount_wizard_user,quotation.discount.wizard.user,clickerp.quotation.discount.wizard,sales_team.group_sale_salesman,cru,"[('create_uid', '=', user.id)]"
 access_discount_wizard_line_user,quotation.discount.wizard.line.user,clickerp.quotation.discount.wizard.line,sales_team.group_sale_salesman,cru,"[('create_uid', '=', user.id)]"
+access_version_sales,quotation.version.sales,clickerp.quotation.version,sales_team.group_sale_salesman,r,"['|', ('order_id.user_id', '=', user.id), ('order_id.user_id', '=', False)]"
+access_version_all_leads,quotation.version.all.leads,clickerp.quotation.version,sales_team.group_sale_salesman_all_leads,r,
+access_version_company,quotation.version.company,clickerp.quotation.version,,crud,"[('company_id', 'in', company_ids)]"
+access_version_line_sales,quotation.version.line.sales,clickerp.quotation.version.line,sales_team.group_sale_salesman,r,"['|', ('version_id.order_id.user_id', '=', user.id), ('version_id.order_id.user_id', '=', False)]"
+access_version_line_all_leads,quotation.version.line.all.leads,clickerp.quotation.version.line,sales_team.group_sale_salesman_all_leads,r,
+access_version_line_company,quotation.version.line.company,clickerp.quotation.version.line,,crud,"[('company_id', 'in', company_ids)]"
+access_quotation_compare_user,quotation.compare.user,clickerp.quotation.compare,sales_team.group_sale_salesman,cru,"[('create_uid', '=', user.id)]"

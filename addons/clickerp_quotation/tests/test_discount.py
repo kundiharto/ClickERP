@@ -204,6 +204,7 @@ class TestDiscount(PricingCommon):
         order.invalidate_recordset()
         self.assertTrue(self.line._quote_limit()['below'], 'biaya memang sudah naik')
         self.assertFalse(order.quote_hold_note)
+        order.action_quote_revise()
         self.line.with_user(self.seller).price_unit = self.floor * 0.99
         with self.assertRaises(UserError):
             order.action_confirm()
@@ -213,6 +214,7 @@ class TestDiscount(PricingCommon):
     def test_23_new_quantity_is_checked_again(self):
         self.line.price_unit = self.floor
         self.send()
+        self.order.with_user(self.seller).action_quote_revise()
         self.line.with_user(self.seller).product_uom_qty = 3
         self.assertFalse(self.line.quote_cleared_price)
 

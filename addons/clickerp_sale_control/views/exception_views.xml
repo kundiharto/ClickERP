@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_exception_wizard_form" model="ir.ui.view">
+        <field name="name">clickerp.sale.exception.wizard.form</field>
+        <field name="model">clickerp.sale.exception.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Ajukan Persetujuan">
+                <field name="order_id" invisible="1"/>
+                <group>
+                    <field name="summary"/>
+                    <field name="reason_note" required="1" placeholder="Misalnya: pelanggan lama, pembayarannya selalu lancar"/>
+                </group>
+                <footer>
+                    <button name="action_submit" type="object" string="Ajukan" class="btn-primary"/>
+                    <button special="cancel" string="Batal"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="view_exception_form" model="ir.ui.view">
+        <field name="name">clickerp.sale.exception.form</field>
+        <field name="model">clickerp.sale.exception</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0">
+                <header>
+                    <field name="can_decide" invisible="1"/>
+                    <button name="action_approve" type="object" string="Setujui" class="oe_highlight" invisible="not can_decide"/>
+                    <button name="action_reject" type="object" string="Tolak" invisible="not can_decide"/>
+                    <button name="action_open_order" type="object" string="Buka Penawaran" groups="sales_team.group_sale_salesman"/>
+                    <button name="action_cancel_request" type="object" string="Tarik Pengajuan" invisible="state != 'pending' or submitter_id != uid"/>
+                    <field name="state" widget="statusbar" statusbar_visible="pending,approved"/>
+                </header>
+                <sheet>
+                    <field name="currency_id" invisible="1"/><field name="company_currency_id" invisible="1"/><field name="terms_needed" invisible="1"/>
+                    <div class="oe_title"><h1><field name="display_name"/></h1></div>
+                    <group>
+                        <group string="Permintaan">
+                            <field name="partner_id"/><field name="submitter_id"/><field name="amount_total"/><field name="reason_note"/>
+                        </group>
+                        <group string="Termin dan DP" invisible="not terms_needed">
+                            <field name="term_name"/><field name="term_days"/><field name="standard_days"/>
+                            <field name="dp_percent" widget="percentage"/><field name="standard_dp" widget="percentage"/>
+                        </group>
+                        <group string="Piutang Pelanggan" groups="clickerp_sale_control.group_terms_approver">
+                            <field name="partner_due"/><field name="partner_overdue" decoration-danger="partner_overdue &gt; 0"/>
+                        </group>
+                    </group>
+                    <field name="line_ids" invisible="not line_ids">
+                        <list create="0" delete="0" edit="0"><field name="product_id"/><field name="minimum"/><field name="qty"/><field name="uom_id"/></list>
+                    </field>
+                    <group>
+                        <field name="decision_note" readonly="not can_decide" invisible="not can_decide and not decision_note" placeholder="Wajib diisi bila menolak"/>
+                        <field name="decided_by" invisible="not decided_by"/><field name="decided_at" invisible="not decided_at"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_exception_list" model="ir.ui.view">
+        <field name="name">clickerp.sale.exception.list</field>
+        <field name="model">clickerp.sale.exception</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0">
+                <field name="currency_id" column_invisible="1"/>
+                <field name="create_date" string="Diajukan"/><field name="order_name"/><field name="partner_id"/><field name="summary"/><field name="amount_total" optional="show"/>
+                <field name="submitter_id" widget="many2one_avatar_user"/><field name="decided_by" optional="show"/>
+                <field name="state" widget="badge" decoration-success="state == 'approved'" decoration-warning="state == 'pending'" decoration-danger="state == 'rejected'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_exception_search" model="ir.ui.view">
+        <field name="name">clickerp.sale.exception.search</field>
+        <field name="model">clickerp.sale.exception</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="order_id"/><field name="partner_id"/>
+                <filter name="pending" string="Menunggu Keputusan" domain="[('state', '=', 'pending')]"/>
+                <filter name="to_review" string="Perlu Saya Putuskan" domain="[('state', '=', 'pending'), ('approval_request_id.approver_ids', 'any', [('user_id', '=', uid), ('status', '=', 'pending')])]"/>
+                <filter name="mine" string="Pengajuan Saya" domain="[('submitter_id', '=', uid)]"/>
+                <group><filter name="by_state" string="Status" context="{'group_by': 'state'}"/></group>
+            </search>
+        </field>
+    </record>
+    <record id="action_exception" model="ir.actions.act_window">
+        <field name="name">Pengajuan Syarat Khusus</field>
+        <field name="res_model">clickerp.sale.exception</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada pengajuan</p>
+            <p>Penawaran yang termin, DP, atau jumlahnya di luar standar diajukan dari penawarannya, lewat “Ajukan Persetujuan”.</p>
+        </field>
+    </record>
+    <menuitem id="menu_exception" name="Pengajuan Syarat Khusus" parent="sale.sale_order_menu" action="action_exception" sequence="81"
+              groups="sales_team.group_sale_salesman,group_terms_approver"/>
+
+    <!-- Antrean penyetuju tetap di halaman Persetujuan yang sudah ada -->
+    <record id="view_request_form_exception" model="ir.ui.view">
+        <field name="name">clickerp.approval.request.form.exception</field>
+        <field name="model">clickerp.approval.request</field>
+        <field name="inherit_id" ref="clickerp_quotation.view_request_form_discount"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/notebook" position="before">
+                <field name="exception_id" invisible="1"/><field name="exception_currency_id" invisible="1"/>
+                <group string="Syarat Khusus Penawaran" name="sale_exception" invisible="not exception_id">
+                    <group>
+                        <field name="exception_partner_id" string="Pelanggan"/><field name="exception_amount_total" string="Total Penawaran"/>
+                        <field name="exception_summary" string="Yang Diminta"/>
+                    </group>
+                    <group>
+                        <field name="exception_reason_note" string="Alasan Pemohon"/>
+                        <field name="exception_decision_note" string="Catatan Keputusan" readonly="not can_approve" placeholder="Wajib diisi bila menolak"/>
+                    </group>
+                </group>
+            </xpath>
+            <xpath expr="//button[@name='action_force_approve']" position="attributes">
+                <attribute name="invisible">state != 'pending' or not is_officer or price_override_id or discount_id or exception_id</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>
