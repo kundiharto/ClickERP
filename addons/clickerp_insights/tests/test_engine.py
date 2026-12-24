@@ -11,6 +11,7 @@ from odoo.tools import mute_logger
 
 from odoo.addons.clickerp_insights.lib import conditions as cond
 from odoo.addons.clickerp_insights.lib import registry
+from odoo.addons.clickerp_insights.lib.registry import Channel
 
 from .common import MODEL, InsightCase
 
@@ -413,13 +414,19 @@ class TestActions(InsightCase):
 
     def test_condition_is_rechecked(self):
         self.doc.color = 0
-        with self.assertRaisesRegex(UserError, 'berubah'), self.env.cr.savepoint():
-            self.Run.execute(self.row.id, 'activity', {'summary': 'x', 'date': '2026-01-01'})
+        result = self.Run.execute(self.row.id, 'activity', {'summary': 'x', 'date': '2026-01-01'})
+        self.assertEqual((result['ok'], result['state']), (False, 'blocked'))
+        self.assertIn('berubah', result['message'])
+        self.assertEqual((self.row.run_ids.state, self.row.state), ('blocked', 'resolved'))
         self.assertFalse(self.doc.activity_ids)
 
     def test_rights_are_rechecked(self):
-        with self.assertRaisesRegex(UserError, 'berhak'):       # pengguna internal biasa hanya boleh membaca kontak
-            self.Run.execute(self.row.id, 'assign', {'user_id': self.budi.id})
+        for _attempt in range(2):       # pengguna internal biasa hanya boleh membaca kontak
+            result = self.Run.execute(self.row.id, 'assign', {'user_id': self.budi.id})
+            self.assertEqual((result['ok'], result['state']), (False, 'blocked'))
+            self.assertIn('berhak', result['message'])
+        self.assertEqual(self.row.run_ids.mapped('state'), ['blocked'], 'alasan yang sama dicatat sekali')
+        self.assertNotEqual(self.row.state, 'actioned')
         self.sari.group_ids = [(4, self.env.ref('base.group_partner_manager').id)]
         self.assertTrue(self.Run.execute(self.row.id, 'assign', {'user_id': self.budi.id})['ok'])
         self.assertEqual(self.doc.user_id, self.budi)
@@ -447,8 +454,8 @@ class TestActions(InsightCase):
         self.sari.group_ids = [(4, self.env.ref('base.group_partner_manager').id)]
         self._work('action_archive')
         self.doc.city = 'Terkunci'
-        with self.assertRaisesRegex(UserError, 'terkunci'):
-            self.Run.execute(self.row.id, 'workflow')
+        self.assertIn('terkunci', self.Run.execute(self.row.id, 'workflow')['message'])
+        self.assertTrue(self.doc.active)
         self.doc.city = 'Bogor'
         self.assertTrue(self.Run.execute(self.row.id, 'workflow')['ok'])
         self.assertFalse(self.doc.active)
@@ -499,6 +506,186 @@ class TestActions(InsightCase):
         self.row.run_ids._decided(True, self.admin_all)
         self.assertEqual(self.row.run_ids.state, 'failed')
         self.assertFalse(self.doc.activity_ids)
+
+
+@tagged(*TAGS)
+class TestExecution(InsightCase):
+    """Status eksekusi terpisah dari status rekomendasi: membuka draf belum berarti berhasil."""
+
+    def setUp(self):
+        super().setUp()
+        self.rule = self._rule(audience=[self._line(action='message', others=('activity', 'workflow'), workflow='action_archive')])
+        self.doc = self._doc()
+        self.Engine._evaluate(self.rule)
+        self.row = self._rows(self.doc)
+        self.Run = self.env['clickerp.insight.action.run'].with_user(self.sari)
+        self.opened, self.broken = [], ''
+        test = self
+
+        def channels(run, record):
+            def compose(rec):
+                test.opened.append(rec.id)
+                return {'type': 'ir.actions.act_window', 'res_model': 'mail.compose.message', 'view_mode': 'form', 'target': 'new', 'context': {'asal': 'uji'}}
+            return [Channel('chat', 'Chat', compose, blocked=test.broken), Channel('surat', 'surat', compose)]
+        self.startPatcher(patch.object(self.env.registry['clickerp.insight.action.run'], '_message_channels', channels))
+
+    def _detail(self):
+        return self.env['clickerp.insight.workspace'].with_user(self.sari).get_detail(self.row.id)
+
+    def test_opening_a_draft_is_not_success(self):
+        result = self.Run.execute(self.row.id, 'message', {'channel': 'chat'}, 'klik-1')
+        run = self.row.run_ids
+        self.assertEqual((result['state'], run.state, run.name, run.channel, run.level, run.version), ('confirm', 'confirm', 'Pesan Chat', 'chat', '2', '2'))
+        self.assertEqual(result['open']['context'], {'asal': 'uji', 'insight_run_id': run.id})
+        self.assertEqual(self.row.state, 'seen', 'membuka draf tidak menindaklanjuti apa pun')
+        self.assertFalse(self.row.acted_at or run.finished_at)
+        self.assertTrue(run.checked_at)
+        again = self.Run.execute(self.row.id, 'message', {'channel': 'chat'}, 'klik-2')
+        self.assertEqual((again['repeat'], again['run'], len(self.row.run_ids), len(self.opened)), (True, run.id, 1, 2), 'draf yang sama dilanjutkan')
+        first = self._detail()['actions'][0]
+        self.assertEqual((first['name'], first['best'], first['inputs']), ('Lanjutkan pesan Chat', True, []))
+        self.assertEqual(self._detail()['progress'], {'state': 'confirm', 'text': 'Pesan Chat: menunggu konfirmasi'})
+
+    def test_result_follows_the_sender(self):
+        self.Run.execute(self.row.id, 'message', {'channel': 'chat'})
+        run = self.row.run_ids
+        run._progress('queued', 'Antre')
+        self.assertEqual((run.state, self.row.state), ('queued', 'seen'), 'antre belum berarti terkirim')
+        busy = self.Run.execute(self.row.id, 'message', {'channel': 'chat'}, 'klik-lain')
+        self.assertEqual((busy['repeat'], busy['open'], len(self.opened)), (True, False, 1), 'tidak ada pesan kedua selama yang pertama berjalan')
+        self.assertIn('sedang berjalan', next(a for a in self._detail()['actions'] if a['key'] == 'message:chat')['blocked'])
+        self.assertTrue(run._progress('done', 'Terkirim'))
+        self.assertFalse(run._progress('done', 'Terkirim'), 'kabar berulang diabaikan')
+        self.assertFalse(run._progress('queued', 'Antre'), 'kabar terlambat diabaikan')
+        self.assertEqual((run.state, self.row.state, bool(self.row.acted_at)), ('done', 'actioned', True))
+        self.assertNotIn('message:chat', [a['key'] for a in self._detail()['actions']], 'yang baru berhasil tidak ditawarkan lagi')
+        self.assertIn('message:surat', [a['key'] for a in self._detail()['actions']])
+
+    def test_failure_never_resolves(self):
+        self.Run.execute(self.row.id, 'message', {'channel': 'chat'})
+        run = self.row.run_ids
+        run._progress('queued', 'Antre')
+        run._progress('failed', 'Nomor ini tidak punya WhatsApp.')
+        self.assertEqual((run.state, self.row.state, bool(self.row.acted_at)), ('failed', 'new', False))
+        self.assertEqual(self._detail()['runs'][0]['result'], 'Nomor ini tidak punya WhatsApp.')
+        self.assertEqual(self.Run.execute(self.row.id, 'message', {'channel': 'chat'}, 'ulang')['state'], 'confirm', 'yang gagal boleh diulang')
+
+    def _sent_then_resolved(self):
+        self.Run.execute(self.row.id, 'message', {'channel': 'chat'})
+        self.doc.color = 0
+        self.row.run_ids._progress('done', 'Terkirim')
+        self.assertEqual((self.row.state, self.row.active), ('resolved', False))
+        return self.row.run_ids
+
+    def test_success_that_turns_out_failed(self):
+        """Pesan dilaporkan terkirim, rekomendasinya selesai karenanya, lalu ternyata gagal."""
+        run = self._sent_then_resolved()
+        self.doc.color = 5
+        self.assertTrue(run._progress('failed', 'Ditolak'))
+        self.assertEqual((run.state, self.row.state, self.row.active, self.row.close_reason, self.row.closed_at), ('failed', 'new', True, False, False), 'rekomendasinya dibuka lagi')
+
+    def test_late_failure_without_the_problem(self):
+        run = self._sent_then_resolved()
+        run._progress('failed', 'Ditolak')
+        self.assertEqual((run.state, self.row.state), ('failed', 'resolved'), 'kondisinya memang sudah tidak ada')
+
+    def test_draft_expires_with_its_insight(self):
+        self.Run.execute(self.row.id, 'message', {'channel': 'chat'})
+        self.row.with_user(self.sari).ignore('Bukan masalah')
+        self.assertEqual(self.row.run_ids.state, 'expired')
+        self.assertFalse(self.row.run_ids._progress('done', 'Terkirim'))
+        self.assertEqual(self.row.state, 'dismissed')
+
+    def test_stale_screen_cannot_send(self):
+        """Layar kirim dibiarkan terbuka sampai kondisinya berubah, atau dikirim dari dua layar."""
+        self.Run.execute(self.row.id, 'message', {'channel': 'chat'})
+        run = self.row.run_ids.with_user(self.sari)
+        self.assertFalse(run._stale())
+        run.sudo()._progress('queued', 'Antre')
+        self.assertIn('layar lain', run._stale())
+        self.Run.execute(self.row.id, 'message', {'channel': 'surat'})
+        other = self.row.run_ids.filtered(lambda r: r.channel == 'surat').with_user(self.sari)
+        self.doc.color = 0
+        self.assertIn('berubah', other._stale())
+        self.assertEqual((other.sudo().state, self.row.state), ('expired', 'resolved'))
+
+    def test_claim_checks_the_owner(self):
+        self.Run.execute(self.row.id, 'message', {'channel': 'chat'})
+        run = self.row.run_ids
+        self.assertEqual(self.Run._claim(run.id, MODEL, self.doc.id), run)
+        for who, args in ((self.budi, (run.id, MODEL, self.doc.id)), (self.sari, (run.id, MODEL, self.boss.id)), (self.sari, (run.id, 'res.users', self.doc.id)), (self.sari, ('1', MODEL, self.doc.id)), (self.sari, (True, MODEL, self.doc.id)), (self.sari, (0, MODEL, self.doc.id))):
+            with self.subTest(who=who.name, args=args):
+                self.assertFalse(self.Run.with_user(who)._claim(*args))
+
+    def test_channels(self):
+        self.broken = 'Nomor pelanggan belum diisi.'
+        actions = self._detail()['actions']
+        self.assertEqual((actions[0]['key'], actions[0]['best']), ('message:surat', True))
+        self.assertEqual({a['key']: a['blocked'] for a in actions[-2:]}['message:chat'], 'Nomor pelanggan belum diisi.')
+        self.assertEqual(self.Run.execute(self.row.id, 'message', {'channel': 'chat'})['state'], 'blocked')
+        self.assertEqual(self.Run.execute(self.row.id, 'message')['state'], 'confirm', 'tanpa pilihan, jalur pertama yang siap dipakai')
+        self.assertEqual(self.opened, [self.doc.id])
+        self.assertEqual(self.Run.execute(self.row.id, 'message', {'channel': 'merpati'})['state'], 'blocked')
+        with self.assertRaises(UserError):
+            self.Run.execute(self.row.id, 'message', {'channel': ['chat']})
+
+    def test_question_before_running(self):
+        self.sari.group_ids = [(4, self.env.ref('base.group_partner_manager').id)]
+        registry.WORKFLOWS[MODEL, 'action_archive'].ask = lambda r: 'Arsipkan %s?' % r.name
+        result = self.Run.execute(self.row.id, 'workflow')
+        self.assertEqual((result['ok'], result['state'], result['message']), (False, 'ask', 'Arsipkan Berkas A?'))
+        self.assertTrue(self.doc.active)
+        self.assertFalse(self.row.run_ids, 'belum ada yang berjalan')
+        self.Run.execute(self.row.id, 'workflow', confirmed='ya')
+        self.assertTrue(self.doc.active, 'konfirmasinya harus tegas')
+        self.assertTrue(self.Run.execute(self.row.id, 'workflow', confirmed=True)['ok'])
+        self.assertFalse(self.doc.active)
+
+    def test_approved_message_waits_for_its_sender(self):
+        self._action('message').needs_approval = True
+        with patch.object(self.env.registry['clickerp.insight.action.run'], '_submit_for_approval', lambda s: False):
+            self.assertEqual(self.Run.execute(self.row.id, 'message', {'channel': 'chat'})['state'], 'waiting')
+            self.assertNotEqual(self.row.state, 'actioned')
+            run = self.row.run_ids
+            run._decided(True, self.admin_all)
+            self.assertEqual((run.state, self.opened), ('confirm', []), 'penyetuju tidak membuka atau mengirim apa pun')
+            result = self.Run.execute(self.row.id, 'message', {'channel': 'chat'}, 'lanjut')
+        self.assertEqual((result['state'], result['run'], len(self.opened)), ('confirm', run.id, 1))
+
+    def test_automatic_level_is_refused(self):
+        with patch.object(registry.ACTIONS['activity'], 'level', registry.AUTOMATIC), self.assertRaisesRegex(UserError, 'mesin otomasi'):
+            self.Run.execute(self.row.id, 'activity', {'summary': 'x', 'date': '2026-01-01'})
+        self.assertFalse(self.doc.activity_ids)
+
+    def test_every_action_declares_its_nature(self):
+        for act in self.env['clickerp.insight.action'].with_context(active_test=False).search([]):
+            with self.subTest(act=act.code):
+                self.assertTrue(act.level and act.confirm and act.automation and act.retry and act.module and act.version)
+
+    def test_planned_activity_moves_down(self):
+        self.broken = 'Belum siap'
+        self.doc.activity_schedule('mail.mail_activity_data_todo', summary='Telepon', user_id=self.sari.id)
+        actions = {a['key']: i for i, a in enumerate(self._detail()['actions'])}
+        self.assertGreater(actions['activity:'], actions['open:'])
+
+    def test_summary_lists_documents(self):
+        summary = self.Insight.create({'user_id': self.sari.id, 'code': 'uji_ringkas', 'title': 'Ringkas', 'severity': 'info', 'res_model': MODEL, 'domain': [['id', 'in', [self.doc.id, self.boss.id]]]})
+        out = self.env['clickerp.insight.workspace'].with_user(self.sari).get_detail(summary.id)
+        self.assertEqual({r['name']: r['insight_id'] for r in out['records']}, {'Berkas A': self.row.id, 'Berkas Induk': False})
+        self.assertFalse(out['actions'])
+
+    def test_expected_result_keeps_old_versions_valid(self):
+        self.assertNotIn('expected', self.rule.current_version_id.definition)
+        self.assertFalse(self.rule.has_changes)
+        self.rule.expected = '{name} beres'
+        self.assertTrue(self.rule.has_changes)
+        self.rule.action_activate()
+        self.Engine._evaluate(self.rule)
+        self.assertEqual(self._detail()['expected'], 'Berkas A beres')
+
+    def test_feed_has_a_primary_action(self):
+        item = next(i for i in self.env['clickerp.insight'].with_user(self.sari).get_feed()['items'] if i['id'] == self.row.id)
+        self.assertEqual(item['primary'], {'code': 'message', 'name': 'Siapkan pesan', 'direct': True})
 
 
 @tagged(*TAGS)

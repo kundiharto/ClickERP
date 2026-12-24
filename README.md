@@ -35,7 +35,7 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 
 Desember 2026:
 
-- **[Insights](docs/insights/README.md)**: masalah dan peluang di dokumen yang berjalan ditemukan sendiri, lengkap dengan sebab, data pendukung, dan tindakan yang disarankan.
+- **[Insights](docs/insights/README.md)**: masalah dan peluang di dokumen yang berjalan ditemukan sendiri, lengkap dengan sebab, data pendukung, dan tindakan yang bisa langsung dijalankan dari sana.
 - **[Kinerja Kerja](docs/modul/sdm.md#kinerja-kerja)**: ketepatan waktu, beban, dan hambatan terlihat dari pekerjaan yang sudah tercatat, tanpa lembar waktu.
 - **[Sambungan Aplikasi AI](docs/mcp.md)**: pakai aplikasi AI Anda dengan data ClickERP; setiap perubahan menunggu persetujuan Anda.
 - **[Pencocokan Tagihan Vendor](docs/modul/keuangan.md#pencocokan-tagihan-vendor)**: tagihan yang tidak sesuai order atau barang diterima langsung ketahuan sebelum dibayar.
@@ -171,7 +171,7 @@ Desember 2026:
 | **Asisten AI**<br><sub><code>clickerp_ai</code></sub> | Tanya data dan usulkan tindakan, multi-penyedia | [Baca](docs/penyedia-ai.md) |
 | **AI-Native**<br><sub><code>clickerp_ai_native</code></sub> | Anomali, prakiraan, dan agen berbatas risiko | [Baca](docs/ai-native.md) |
 | **Sambungan Aplikasi AI**<br><sub><code>clickerp_mcp</code></sub> | Pakai aplikasi AI Anda dengan data ClickERP, aman dan bisa dicabut | [Baca](docs/mcp.md) |
-| **Insights**<br><sub><code>clickerp_insights</code></sub> | Masalah dan peluang, sebabnya, dan tindakan yang disarankan | [Baca](docs/insights/README.md) |
+| **Insights**<br><sub><code>clickerp_insights</code></sub> | Masalah dan peluang, sebabnya, dan tindakannya sampai terlihat hasilnya | [Baca](docs/insights/README.md) |
 | **Studio**<br><sub><code>clickerp_studio</code></sub> | Laporan dan otomasi tanpa menulis kode | [Baca](docs/modul/fondasi.md#studio) |
 | **Panduan Pengguna**<br><sub><code>clickerp_guide</code></sub> | “Langkah Anda” di setiap formulir | [Baca](docs/modul/fondasi.md#panduan-pengguna) |
 | **Isian Cepat**<br><sub><code>clickerp_smartfill</code></sub> | Tempel, seret, dan preset | [Baca](docs/modul/fondasi.md#isian-cepat) |

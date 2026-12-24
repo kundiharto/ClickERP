@@ -89,7 +89,29 @@ class Workflow:
     label: str
     sensitive: bool = False         # wajib lewat gerbang persetujuan
     ready: object = None            # fn(dokumen) → alasan belum bisa, atau False
-    opens: bool = False             # menghasilkan layar, bukan menyelesaikan pekerjaan
+    opens: bool = False             # menyiapkan draf yang masih harus dilanjutkan pengguna, jadi dokumennya dibuka sesudahnya
+    ask: object = None              # fn(dokumen) → pertanyaan yang harus dijawab ya sebelum berjalan, atau False
+    module: str = 'clickerp_roles'
+    version: str = '1'
+
+
+# Tingkat tindakan. Tingkat 4 disediakan untuk mesin otomasi yang sudah ada dan selalu ditolak gerbang layar.
+NAVIGATE, PREPARE, EXECUTE, AUTOMATIC = 1, 2, 3, 4
+LEVELS = [(NAVIGATE, 'Buka'), (PREPARE, 'Siapkan'), (EXECUTE, 'Jalankan'), (AUTOMATIC, 'Otomatis')]
+CONFIRMS = [('none', 'Langsung'), ('screen', 'Di layar berikutnya'), ('ask', 'Sesuai tombol dokumennya')]
+AUTOMATION = [('manual', 'Selalu ditekan orang'), ('approval', 'Boleh diusulkan, jalan setelah disetujui'), ('safe', 'Aman diotomatiskan bila kelak dinyalakan')]
+RETRIES = [('again', 'Boleh diulang kapan saja'), ('after', 'Menunggu yang sebelumnya selesai')]
+
+
+@dataclass
+class Channel:
+    """Satu jalur pesan untuk satu dokumen. `open(dokumen)` hanya membuka layar kirim; pengguna sendiri yang mengirim."""
+    code: str
+    name: str
+    open: object
+    icon: str = 'message-circle'
+    note: str = ''                  # keterangan yang tampil bersama tombolnya
+    blocked: str = ''               # alasan jalur ini belum bisa dipakai
 
 
 def add_subject(model, **vals):
@@ -150,10 +172,13 @@ def add_workflow(model, method, label, **vals):
     WORKFLOWS[(model, method)] = Workflow(model, method, label, **vals)
 
 
-def action(code, inputs=(), models=None):
-    """Dekorator kelas penangan tindakan. `inputs`: [{'name','type','label','required'}]. Kelas menyediakan `check(env, record, values)` dan `run(env, record, values)`."""
+def action(code, inputs=(), models=None, level=EXECUTE, module='clickerp_insights', version='1', confirm='none', automation='manual', retry='again'):
+    """Dekorator kelas penangan tindakan. Kelas menyediakan `check(env, record, values)` dan `run(env, record, values)`.
+
+    `inputs`: [{'name','type','label','required'}]. Sifat lainnya hanya ditentukan di sini, di kode; administrator hanya bisa mempersempit."""
     def deco(cls):
-        cls.code, cls.inputs, cls.models = code, list(inputs), models
+        cls.code, cls.inputs, cls.models, cls.level, cls.module, cls.version = code, list(inputs), models, level, module, version
+        cls.confirm, cls.automation, cls.retry = confirm, automation, retry
         ACTIONS[code] = cls
         return cls
     return deco

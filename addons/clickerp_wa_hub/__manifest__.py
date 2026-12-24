@@ -3,7 +3,7 @@
     'summary': 'Kirim penawaran dan faktur lewat WhatsApp dari nomor yang tepat, dengan hak akses tiga sumbu, delegasi cuti, dan log yang tidak dapat diubah',
     'description': 'Izin efektif = akses dokumen ClickERP ∩ izin pengguna atas nomor ∩ cakupan nomor. Nomor dan template terpilih sendiri dengan aturan pasti tanpa AI. '
                    'Pesan masuk antrean transaksional lalu diteruskan ke OmniCRM atas nama pengirimnya. Isi percakapan tetap di OmniCRM.',
-    'version': '20.0.0.1.0',
+    'version': '20.0.0.2.0',
     'category': 'Sales/WhatsApp',
     'author': 'ClickERP',
     'license': 'LGPL-3',

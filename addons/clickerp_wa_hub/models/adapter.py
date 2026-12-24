@@ -43,7 +43,7 @@ class WaAdapter(models.AbstractModel):
         data = {
             'partner': partner, 'name': name, 'phone_raw': raw or '', 'phone': normalize_phone_e164(raw) or '', 'company': company,
             'variables': {'nama': name, 'dokumen': record.display_name, 'perusahaan': company.name, 'pengirim': env.user.name},
-            'facts': {'role': 'any'}, 'blockers': [], 'report': False, 'portal': 'access_token' in names and hasattr(record, 'get_portal_url'),
+            'facts': {'role': 'any', 'intent': env.context.get('wa_intent') or 'offer'}, 'blockers': [], 'report': False, 'portal': 'access_token' in names and hasattr(record, 'get_portal_url'),
         }
         if partner:
             data['facts']['role'] = 'vendor' if 'supplier_rank' in partner._fields and partner.supplier_rank and not partner.customer_rank else 'customer'
@@ -75,6 +75,14 @@ def stock_status(order):
     return 'ready' if all(p.sudo().with_company(order.company_id).with_context(**context).free_qty >= qty for p, qty in needed.items()) else 'indent'
 
 
+def quote_validity(order, soon=3):
+    """'open' (belum mendesak atau tanpa batas), 'expiring' (tiga hari terakhir), atau 'expired'."""
+    if not order.validity_date:
+        return 'open'
+    left = (order.validity_date - fields.Date.context_today(order)).days
+    return 'expired' if left < 0 else 'expiring' if left <= soon else 'open'
+
+
 @wa_adapter('sale.order')
 def _sale_order(env, order, data):
     items = order.order_line.filtered(lambda l: l.product_id and not l.display_type)
@@ -84,7 +92,7 @@ def _sale_order(env, order, data):
     data['variables'].update(nomor=order.name, total=money(env, order.amount_total, order.currency_id), berlaku_sampai=day(env, order.validity_date),
                              barang=summary)
     stage = {'draft': 'quotation', 'sent': 'quotation', 'sale': 'order'}.get(order.state, 'cancelled')
-    data['facts'].update(role='customer', stage=stage, stock=stock_status(order.sudo()))
+    data['facts'].update(role='customer', stage=stage, stock=stock_status(order.sudo()), validity=quote_validity(order))
     data['report'] = 'sale.action_report_saleorder'
     if stage == 'cancelled':
         data['blockers'].append(env._('Penawaran ini sudah dibatalkan.'))

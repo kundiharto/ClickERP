@@ -130,3 +130,18 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - **Data nyata ✅** Dipasang di salinan database `clickerp`: 35 detik tanpa galat. Produk, UoM, stok, pesanan, dan pembelian sebelum dan sesudahnya sama persis.
 - **P1–P3:** belum dikerjakan. Titik sambung industri di Inquiry ada di `docs/product-intelligence-capability.md`.
 - **Pelajaran:** `CHECK` bernilai NULL dianggap lolos, jadi kolom centang yang belum diisi perlu `IS TRUE`. Mengarsipkan lalu membuat rekaman pengganti butuh `flush_recordset()` di antaranya, karena indeks unik parsial memeriksa saat INSERT. Larangan nama kembar semula menolak semua kategori; tes inti Odoo menunjukkan itu terlalu ketat, jadi kini hanya kategori katalog yang dijaga.
+
+## 2026-12-24 — Insights menjadi pusat tindakan, Rilis 1 (`clickerp_insights`, `clickerp_roles`, `clickerp_wa_hub`), branch `feat/insights-tindakan`
+
+- **Audit dan cetak biru ✅** `docs/insights/CETAK_BIRU_ACTION_CENTER.md`, disetujui. Yang ada diperluas, tidak dibangun ulang.
+- **Fase 1 ✅** Hasil yang diharapkan, kesegaran data, dan dokumen terdampak pada ringkasan. Hanya data nyata.
+- **Fase 2 ✅** Registri mencatat tingkat, versi, modul pemilik, konfirmasi, aturan mengulang, dan kelas otomasi.
+- **Fase 3 ✅** Upaya yang tertahan kini tercatat. Kondisi diperiksa lagi saat **Kirim** ditekan, bukan hanya saat draf dibuka.
+- **Fase 4 ✅** Satu tindakan utama di panel dan lampu, kemajuan, dan riwayat tindakan. Jalur yang tidak bisa dipakai tampil sebagai alasan, bukan tombol.
+- **Fase 5 ⚠️** Status WhatsApp dan email kembali ke rekomendasinya. Diuji dengan OmniCRM dan pengirim email tiruan; layanan nyata belum.
+- **Fase 6 ✅** Status tindakan terpisah dari status rekomendasi. Gagal tidak menutup, dan terkirim yang belakangan gagal membuka lagi.
+- **Fase 7 ✅** 4 aturan baru dan urutan tombol yang tetap. AI hanya menjelaskan.
+- **Fase 8 dan 9:** belum dikerjakan (Rilis 3 dan 2).
+- **Fase 10 ✅** Angkanya di `PR_TERAKHIR.md`.
+- **Migrasi:** hanya kolom baru dan satu penjadwal, tanpa mengubah data lama. Aturan dan templat baru terpasang saat pembaruan; yang sudah diubah pengguna tidak ditimpa.
+- **Pelajaran:** jangan menulis data sendiri dari dalam transaksi pengiriman email: bila gagal, email yang sudah keluar dikirim ulang. Titipkan ke penjadwal, lalu baca hasilnya sesudahnya. `mail.mail` juga menulis status gagal sementara sebelum mengirim. Tiga cacat hanya terlihat di peramban: memuat ulang halaman sesudah kirim menutup panelnya, panel yang sudah ditinggalkan menampilkan galat palsu, dan lampu masih menawarkan pesan yang sudah antre.

@@ -86,6 +86,15 @@ class TestDryRunAndComposer(WaCase):
         wizard = self._composer(self.partner, self.sales_a)
         self.assertEqual(wizard.template_id, self.env.ref('clickerp_wa_hub.template_generic'))
 
+    def test_intent_only_changes_the_suggestion(self):
+        """Template tindak lanjut hanya disarankan bila layarnya dibuka untuk itu."""
+        Composer = self.env['clickerp.wa.composer'].with_user(self.sales_a).with_context(wa_intent='followup')
+        for record, name in ((self.partner, 'customer_checkin'), (self.order_a, 'quotation_followup')):
+            with self.subTest(template=name):
+                wizard = Composer.browse(Composer.action_open(record._name, record.id)['res_id'])
+                self.assertEqual(wizard.template_id, self.env.ref(f'clickerp_wa_hub.template_{name}'))
+                self.assertFalse(wizard.lint)
+
     def test_official_channel_window(self):
         tpl = self.env.ref('clickerp_wa_hub.template_quotation_ready')
         self.inbox_a.channel_type = 'official_api'

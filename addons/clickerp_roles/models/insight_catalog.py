@@ -91,6 +91,43 @@ def waiting_reply(record):
     return replied if replied and not logs.filtered(lambda l: l.sent_at > replied.replied_at) else logs.browse()
 
 
+def contacts(record, model=None, ids=None, since=None):
+    """Waktu tiap kontak nyata dengan pelanggan pada satu dokumen: WhatsApp dan email yang benar-benar keluar, serta balasannya. Yang gagal atau uji coba tidak dihitung."""
+    model, ids = model or record._name, ids or record.ids
+    logs = link(record.env, 'clickerp.wa.dispatch.log', [('res_model', '=', model), ('res_id', 'in', ids), ('state', 'in', ('sent', 'delivered', 'read')), ('sent_at', '!=', False)], order='sent_at desc', limit=20)
+    base = [('model', '=', model), ('res_id', 'in', ids)]
+    sent = link(record.env, 'mail.message', [*base, ('notification_ids', 'any', [('notification_type', '=', 'email'), ('notification_status', '=', 'sent'), ('res_partner_id.partner_share', '=', True)])], order='date desc', limit=1)
+    received = link(record.env, 'mail.message', [*base, ('message_type', '=', 'email')], order='date desc', limit=1)
+    out = [*logs.mapped('sent_at'), *logs.filtered('replied_at').mapped('replied_at'), *(sent | received).mapped('date')]
+    return [moment for moment in out if not since or fields.Date.to_date(moment) >= since]
+
+
+def silent_days(order):
+    """Hari tanpa kabar sejak penawaran dikirim atau kontak terakhir. Kosong bila belum terkirim, atau bila pelanggannya justru menunggu jawaban kita.
+
+    Penawaran yang terkirim sebelum ada riwayat revisi tidak punya tanggal kirim, jadi memakai kontak terakhir, lalu tanggal penawarannya."""
+    sent = order.sudo().version_ids.filtered('sent_at').mapped('sent_at')
+    if order.state != 'sent' or waiting_reply(order):
+        return None
+    dates = [*sent, *contacts(order)] or [order.date_order]
+    return days_since(max(dates)) if dates[0] else None
+
+
+def days_left(order):
+    return (order.validity_date - today()).days if order.validity_date else None
+
+
+def reminder_days(move):
+    """Hari sejak pelanggan terakhir diingatkan sesudah jatuh tempo, dari fakturnya, dari kartu kontaknya, atau oleh pengingat otomatis."""
+    due = move.invoice_date_due
+    if not due:
+        return None
+    partner = move.partner_id | move.commercial_partner_id
+    automatic = [moment for moment in partner.sudo().with_company(move.company_id).mapped(lambda p: p._followup_reminder()) if moment and fields.Date.to_date(moment) >= due]
+    dates = [*contacts(move, since=due), *contacts(move, 'res.partner', partner.ids, since=due), *automatic]
+    return days_since(max(dates)) if dates else None
+
+
 # ---------------------------------------------------------------------- inquiry
 add_subject('pi.inquiry', label='Inquiry', domain='sales', base=[('state', 'in', ('new', 'analyzing', 'matched', 'sourcing', 'quoted'))], amount='budget', people={
     'owner': lambda r: r.owner_id, 'requester': lambda r: r.requester_id, 'counterpart': lambda r: discoveries(r).filtered(lambda d: d.state in ('new', 'searching', 'candidates_found', 'verifying')).owner_id})
@@ -198,6 +235,9 @@ add_subject('sale.order', label='Penawaran Penjualan', domain='sales', amount='t
 add_fact('sale.order', 'total', 'Nilai penawaran', 'money', path='amount_total')
 add_fact('sale.order', 'customer', 'Pelanggan', 'text', path='partner_id.name')
 add_fact('sale.order', 'expires', 'Berlaku sampai', 'date', path='validity_date')
+add_fact('sale.order', 'days_left', 'Sisa masa berlaku (hari)', 'number', compute=each(days_left), help='Kosong bila penawarannya tanpa batas waktu.')
+add_fact('sale.order', 'silent_days', 'Hari tanpa kabar pelanggan', 'days', compute=each(silent_days),
+         help='Dihitung dari pengiriman penawaran atau kontak WhatsApp dan email terakhir pada penawaran itu. Kontak lewat telepon tidak terbaca.')
 add_fact('sale.order', 'overdue_amount', 'Tunggakan pelanggan', 'money', compute=each(lambda r: sum(overdue_invoices(of_company(r)).mapped('amount_residual_signed'))),
          reads=(lambda r: overdue_invoices(of_company(r)),), source=lambda r: overdue_invoices(of_company(r))[:1])
 add_fact('sale.order', 'options', 'Produk pelengkap yang belum ditawarkan', 'number', compute=each(lambda r: len(missing_options(r))), reads=(missing_options,),
@@ -252,6 +292,8 @@ add_subject('account.move', label='Faktur Pelanggan', domain='finance', amount='
 add_fact('account.move', 'residual', 'Sisa tagihan', 'money', path='amount_residual_signed')
 add_fact('account.move', 'customer', 'Pelanggan', 'text', path='partner_id.name')
 add_fact('account.move', 'due', 'Jatuh tempo', 'date', path='invoice_date_due')
+add_fact('account.move', 'reminder_days', 'Hari sejak pengingat terakhir', 'days', compute=each(reminder_days),
+         help='WhatsApp atau email ke pelanggan sesudah jatuh tempo, termasuk pengingat otomatis. Kosong bila belum pernah diingatkan.')
 add_fact('account.move', 'late_share', 'Kebiasaan bayar terlambat', 'percent', kind='prediction', compute=each(late_share), reads=(lambda r: late_history(r)[1],),
          detail=lambda r: '%s dari %s faktur setahun terakhir' % (late_history(r)[0], len(late_history(r)[1])), help='Kosong bila faktur lunasnya kurang dari lima.')
 add_fact('account.move', 'reply_days', 'Balasan WhatsApp menunggu (hari)', 'days', compute=each(lambda r: days_since(waiting_reply(r).replied_at)), reads=(waiting_reply,), source=lambda r: waiting_reply(r),
@@ -318,6 +360,8 @@ add_workflow('pi.inquiry', 'action_quick_quote', 'Buat Penawaran', opens=True, r
 add_workflow('pi.discovery.request', 'action_start_search', 'Mulai Pencarian', ready=lambda r: False if r.state == 'new' else 'Pencariannya sudah dimulai.')
 add_workflow('pi.supplier.profile', 'action_start_review', 'Mulai Tinjauan', ready=lambda r: False if r.state in ('draft', 'suspended', 'rejected') else 'Tinjauannya sudah berjalan.')
 add_workflow('pi.supplier.profile', 'action_submit_approval', 'Ajukan Persetujuan Pemasok', ready=lambda r: False if r.state == 'under_review' and r.latest_verification_result in ('passed', 'passed_with_conditions') else 'Verifikasi pemasoknya belum lulus.')
+add_workflow('sale.order', 'action_quote_revise', 'Buat Revisi', opens=True, ready=lambda r: False if r.state == 'sent' else 'Hanya penawaran terkirim yang bisa direvisi.',
+             ask=lambda r: f'{r.name} masih berlaku. Selama revisinya disusun, pelanggan tidak bisa menyetujui versi yang sudah dikirim. Lanjutkan?' if days_left(r) is None or days_left(r) >= 0 else False)
 add_workflow('product.template', 'action_pi_submit_review', 'Ajukan Tinjauan Produk', ready=lambda r: False if r.pi_state == 'candidate' else 'Produknya sudah ditinjau.')
 add_workflow('pi.offer.version', 'action_request_revalidation', 'Minta Revalidasi Harga')
 add_workflow('purchase.order', 'button_confirm', 'Konfirmasi Pesanan', sensitive=True, ready=lambda r: False if r.state in ('draft', 'sent') else 'Pesanannya sudah diproses.')

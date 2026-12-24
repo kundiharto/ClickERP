@@ -28,3 +28,4 @@ from . import test_small_fixes
 from . import test_work_performance
 from . import test_currency_rate
 from . import test_insights_adapter
+from . import test_insights_message

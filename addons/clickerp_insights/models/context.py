@@ -237,5 +237,5 @@ class InsightContext(models.AbstractModel):
         _ = self.env._
         lines = [_('Masalah: %s', row.title), row.body, _('Penyebab (%(k)s): %(c)s', k=_('tercatat') if row.cause_kind == 'fact' else _('dugaan'), c=row.cause) if row.cause else '',
                  _('Dampak: %s', row.impact) if row.impact else '', _('Data: %s', '; '.join('%s: %s' % (e['label'], e['display']) for e in row.evidence or [])) if row.evidence else '',
-                 _('Sebaiknya: %s', row.guidance) if row.guidance else '', _('Penanggung jawab: %s', row.responsible_id.name) if row.responsible_id else '']
+                 _('Sebaiknya: %s', row.guidance) if row.guidance else '', _('Hasil yang diharapkan: %s', row.expected) if row.expected else '', _('Penanggung jawab: %s', row.responsible_id.name) if row.responsible_id else '']
         return '\n'.join(line for line in lines if line)
