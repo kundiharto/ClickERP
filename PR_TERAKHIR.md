@@ -1,6 +1,6 @@
 # PR_TERAKHIR — Proyek & Tugas (`clickerp_project`, `clickerp_roles`)
 
-Cabang `feat/kelola-kerja`, sudah disamakan dengan `master` f9f7273. Belum digabung ke `master` dan belum dipasang. Rincian: `docs/kelola-kerja/README.md` dan `docs/kelola-kerja/KEPUTUSAN.md`.
+Cabang `feat/kelola-kerja`, sudah disamakan dengan `master` f9f7273. Digabung ke `master` dan dipasang di database `clickerp` pada 25 Desember 2026 (cadangan: `~/ClickERP-backups/clickerp-20261225-0042-sebelum-proyek-db.dump` dan `-filestore.tar.gz`). Rincian: `docs/kelola-kerja/README.md` dan `docs/kelola-kerja/KEPUTUSAN.md`.
 
 ## Sudah ada sebelumnya dan dipertahankan
 - Tugas, subtugas, dependensi, milestone, dan papan dari aplikasi Proyek; Persetujuan; aktivitas; Kinerja Kerja; Insights. Kolom dokumen asal di tugas juga sudah ada, tetapi belum tampil di layar mana pun.
@@ -33,7 +33,8 @@ Cabang `feat/kelola-kerja`, sudah disamakan dengan `master` f9f7273. Belum digab
 - Regresi seluruh 71 modul pada kode akhir, dibagi ke dua database hasil pembaruan dari `master`: **2.395 tes, 2 gagal**. Kedua yang gagal juga gagal pada `master` tanpa perubahan ini: `TestTickets.test_target` dan `TestDryRunAndComposer.test_invoice_templates_follow_due_date`. Dugaan penyebabnya jam uji: tesnya berjalan pukul 00.20–00.35 WIB, saat tanggal UTC masih sehari di belakang. Belum diulang pada siang hari.
 - Pembaruan dari database `master` f9f7273: 67 tes, 0 gagal. Pemasangan 71 modul di database kosong: 59 tes, 0 gagal.
 - Diperiksa di peramban dengan data fiktif sebagai administrator, sales, dan staf pembelian: tema terang dan gelap, lebar 1280 dan 375 px, dan jendela setinggi 600 px. Yang dicoba langsung: membuat tugas dari pesanan, menyelesaikan dan menunda, menggeser dan menarik batang linimasa, dan meminta persetujuan. Peran lainnya hanya diperiksa lewat tes.
-- **Belum diuji:** salinan database harian, banyak pengguna bersamaan, proyek dengan ratusan tugas, dan menggeser linimasa dengan jari di ponsel nyata.
+- **Salinan data harian:** pembaruan lengkap dan pembaruan sebagian berjalan tanpa galat, dan jumlah dokumennya sama. Pembaruan sebagian semula gagal karena bidang Insights baru dibuat tanpa tanda pengenal; sudah diperbaiki dan diberi tes.
+- **Belum diuji:** banyak pengguna bersamaan, proyek dengan ratusan tugas, dan menggeser linimasa dengan jari di ponsel nyata.
 
 ## Memasang
 Cadangkan database, lalu `-i clickerp_project -u clickerp_approvals,clickerp_pi_core,clickerp_insights,clickerp_performance,clickerp_dashboard,clickerp_sign,clickerp_quality,clickerp_appointment,clickerp_field_service,clickerp_roles`.

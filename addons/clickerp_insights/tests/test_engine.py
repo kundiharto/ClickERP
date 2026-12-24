@@ -7,7 +7,7 @@ from psycopg2.errors import UniqueViolation
 from odoo import fields
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import Form, tagged
-from odoo.tools import mute_logger
+from odoo.tools import SQL, mute_logger
 
 from odoo.addons.clickerp_insights.lib import conditions as cond
 from odoo.addons.clickerp_insights.lib import registry
@@ -112,6 +112,21 @@ class TestRules(InsightCase):
         self.assertTrue(rule.has_changes)
         with self.assertRaises(UserError):
             rule.unlink()
+
+    def test_missing_domain_keeps_its_identity(self):
+        """Bidang yang dibuat modul lain lebih dulu tetap dikenali saat data/domains.xml dimuat."""
+        Domain = self.env['clickerp.insight.domain'].sudo()
+        lost, other = Domain._by_code('service'), Domain._by_code('system')
+        code = lost.code
+        self.env.flush_all()
+        for table in ('clickerp_insight_rule', 'clickerp_insight'):     # kosongkan dulu, di database mana pun tesnya berjalan
+            self.env.cr.execute(SQL('UPDATE %s SET domain_id = %s WHERE domain_id = %s', SQL.identifier(table), other.id, lost.id))
+        self.env.invalidate_all()
+        lost.unlink()
+        self.assertFalse(Domain.search([('code', '=', code)]))
+        made = Domain._by_code(code)
+        self.assertEqual(self.env.ref(f'clickerp_insights.domain_{code}'), made)
+        self.assertEqual(Domain._by_code(code), made)
 
     def test_only_managers_of_the_domain(self):
         domain = self.env['clickerp.insight.domain']._by_code('service')

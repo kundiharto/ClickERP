@@ -64,7 +64,12 @@ class InsightDomain(models.Model):
     @api.model
     def _by_code(self, code):
         found = self.sudo().search([('code', '=', code)], limit=1)
-        return found or self.sudo().create({'code': code, 'name': dict(registry.DOMAINS)[code]})
+        if found:
+            return found
+        # Memakai tanda pengenal dari data/domains.xml, supaya pembaruan modul ini sesudahnya tidak membuat bidang yang sama dua kali.
+        codes = [key for key, _label in registry.DOMAINS]
+        return self.sudo()._load_records([{'xml_id': f'clickerp_insights.domain_{code}', 'noupdate': True,
+                                           'values': {'code': code, 'name': dict(registry.DOMAINS)[code], 'sequence': 10 * codes.index(code) + 10}}])
 
     def _can_manage(self):
         """Administrator Insights di semua bidang; pemilik proses hanya di bidangnya."""
