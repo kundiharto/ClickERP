@@ -1,6 +1,6 @@
 # PR_TERAKHIR — Laporan Penjualan & Pemasaran (`clickerp_sales_marketing_report`, `clickerp_roles`)
 
-Cabang `feat/sales-marketing-report-mvp`, di atas `master` 59b5d9f. Belum digabung. Rincian: `docs/laporan-penjualan.md` dan `SALES_MARKETING_REPORT_ARCHITECTURE_AUDIT.md`.
+Cabang `feat/sales-marketing-report-mvp`, di atas `master` 59b5d9f. Digabung ke `master` dan dipasang di database `clickerp` pada 25 Desember 2026 (cadangan: `~/ClickERP-backups/clickerp-20261225-0156-sebelum-laporan-db.dump` dan `-filestore.tar.gz`). Rincian: `docs/laporan-penjualan.md` dan `SALES_MARKETING_REPORT_ARCHITECTURE_AUDIT.md`.
 
 ## Sudah ada sebelumnya dan dipakai ulang
 - Dokumen penjualan, faktur, pembayaran, stok, dan CRM; Riwayat PJ; versi penawaran; pengajuan diskon; kontak anti-duplikat; Sign; Persetujuan; kerangka layar Kinerja Kerja; grafik Dashboard.
