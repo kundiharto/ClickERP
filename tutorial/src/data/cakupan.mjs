@@ -10,6 +10,7 @@ export const CLICKERP = {
   clickerp_roles: ['Paket peran', 'mulai/pengguna-dan-peran'],
   clickerp_address: ['Mesin alamat', 'aplikasi/kontak'],
   clickerp_partner_dedupe: ['Anti-duplikat kontak', 'aplikasi/kontak'],
+  clickerp_product_dedupe: ['Produk dan kategori ganda', 'aplikasi/inventaris'],
   clickerp_ownership: ['Riwayat PJ', 'aplikasi/crm'],
   clickerp_subscriptions: ['Langganan', 'aplikasi/langganan'],
   clickerp_pi_core: ['Kelayakan dan penawaran komersial', 'aplikasi/inquiry'],
