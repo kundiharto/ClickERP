@@ -27,6 +27,7 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Lebih baik**
 
+- **Angka kecil dibaca benar saat ditempel.** `0,125` tidak lagi terbaca 125 pada spesifikasi, jumlah, harga pemasok, dan opname. Di Dossier, angka yang bisa berarti dua hal seperti `1.500` kini ditandai **Perlu dicek**.
 - **Modal dan margin tertutup** bagi peran yang tidak berhak, termasuk Staf Penjualan. Ada juga peran baru, Manajer Penjualan. [Izin dan peran](docs/IZIN_DAN_PERAN.md)
 - **Studio lewat AI menunggu persetujuan.** Laporan dan otomasi yang dibuat, diubah, atau dijeda dari chat AI baru berlaku setelah Anda setujui. [Panduan](docs/modul/fondasi.md#studio)
 - **Satu peran untuk menyetujui diskon.** Hanya **Penyetuju Diskon** yang memutuskan diskon dan harga di bawah batas. Bila ia sendiri yang berjualan, cukup klik **Ajukan & Setujui**; riwayatnya lengkap dan ditandai *Disetujui Sendiri*. [Panduan](docs/modul/penjualan-layanan.md#penawaran)

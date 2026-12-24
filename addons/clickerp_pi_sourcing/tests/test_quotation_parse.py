@@ -33,6 +33,10 @@ class TestQuotationParse(SourcingCommon):
     def rows(self, text):
         return {r['cells']['description_supplier']['value']: r['cells'] for r in self.parse(text)['rows']}
 
+    def test_price_below_one_is_not_multiplied(self):
+        cells = self.parse('Baut M3 USD 0.125 / pcs')['rows'][0]['cells']
+        self.assertEqual((cells['unit_price']['value'], cells['currency_code']['value']), (0.125, 'USD'))
+
     def test_header_values(self):
         fields_ = self.parse(TEKS)['fields']
         self.assertEqual(fields_['supplier_reference']['value'], 'SAJ/2027/015')
