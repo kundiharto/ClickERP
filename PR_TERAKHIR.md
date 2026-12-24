@@ -1,6 +1,6 @@
 # PR_TERAKHIR — Katalog Instrumen, Fase P0 (`clickerp_pi_measure`, `clickerp_pi_capability`)
 
-Branch `feat/pi-capability`. **Belum** digabung ke `master`, belum dipasang di database `clickerp`, dan belum dikirim ke GitHub. Panduan: `docs/product-intelligence-capability.md`. Keputusan: DK-24 sampai DK-33 di Master Blueprint.
+Digabung ke `master` dan dipasang di database `clickerp` pada 24 Desember 2026 (cadangan: `~/ClickERP-backups/clickerp-20261224-1908-sebelum-katalog.dump` dan `-filestore.tar.gz`). Produk, UoM, stok, pesanan, dan pembelian sebelum dan sesudahnya sama persis. Panduan: `docs/product-intelligence-capability.md`. Keputusan: DK-24 sampai DK-33 di Master Blueprint.
 
 ## Baru
 - `seed_catalog_master`: 218 kategori, 96 parameter, 268 satuan, 42 industri, 47 metode, 38 material, 33 aplikasi, 54 standar, dan baris siap isi untuk 156 kategori.
