@@ -1,4 +1,5 @@
-from odoo.tests import TransactionCase, tagged
+from odoo import Command, fields
+from odoo.tests import Form, TransactionCase, tagged
 
 from odoo.addons.clickerp_roles.models.core_translation import translate_segments
 
@@ -38,3 +39,22 @@ class TestSmallFixes(TransactionCase):
         self.assertIn('Terlampir permintaan penawaran', str(template.with_context(lang='id_ID').body_html))
         self.assertIn('Here is in attachment', str(template.with_context(lang='en_US').body_html))
         self.assertIn('Teks milik perusahaan', str(custom.with_context(lang='id_ID').body_html), 'templat yang sudah diubah tidak ditimpa')
+
+    def test_grant_groups_to_logged_in_user(self):
+        """Izin dapat diberikan lewat formulir ke pengguna yang punya sesi login, dan daftar perangkatnya tetap benar."""
+        user = self.env['res.users'].with_context(no_reset_password=True).create({
+            'name': 'Rekan Uji', 'login': 'rekan_uji_sesi', 'group_ids': [Command.set(self.env.ref('base.group_user').ids)]})
+        now = fields.Datetime.now()
+        self.env['res.device.log'].create([{
+            'session_identifier': key * 42, 'user_id': user.id, 'ip_address': ip, 'user_agent': 'Mozilla/5.0 (X11; Linux x86_64) Chrome/120',
+            'first_activity': now, 'last_activity': now} for key, ip in (('a', '10.0.0.1'), ('b', '10.0.0.2'))])
+        self.env.flush_all()
+        self.env.invalidate_all()
+        group = self.env.ref('clickerp_pi_core.group_pi_user')
+        with Form(user, view='base.view_users_form') as form:
+            form.group_ids.add(group)
+        self.assertIn(group, user.group_ids)
+        self.assertEqual(sorted(user.session_ids.mapped('ip_address')), ['10.0.0.1', '10.0.0.2'])
+        draft = user.new(origin=user)
+        self.assertEqual(sorted(draft.session_ids.mapped('ip_address')), ['10.0.0.1', '10.0.0.2'])
+        self.assertEqual(draft.session_ids.device_ids._origin, user.session_ids.device_ids)

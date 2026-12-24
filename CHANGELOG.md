@@ -21,6 +21,8 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 - **Modal dan margin tertutup** bagi peran yang tidak berhak, termasuk Staf Penjualan. Ada juga peran baru, Manajer Penjualan. [Izin dan peran](docs/IZIN_DAN_PERAN.md)
 - **Studio lewat AI menunggu persetujuan.** Laporan dan otomasi yang dibuat, diubah, atau dijeda dari chat AI baru berlaku setelah Anda setujui. [Panduan](docs/modul/fondasi.md#studio)
+- **Telepon dan email ganda lebih sulit lolos.** Nomor yang sudah dipakai kontak lain kini juga ditahan saat kontak lama diubah dan saat pengguna dibuat atau diubah, bukan hanya saat kontak baru dibuat.
+- **Izin bisa diberikan ke pengguna yang sedang login.** Sebelumnya formulir pengguna menampilkan error setiap kali peran atau izinnya diubah.
 - **Panduan formulir selalu mengikuti keadaan terbaru** setelah menekan tombol, menyimpan, atau pindah rekaman. Rekaman yang belum diberi nama kini juga mendapat panduan.
 - **DeepSeek bisa membaca gambar** dengan model `deepseek-flash`, termasuk foto tagihan vendor.
 - **Karyawan tanpa atasan bisa mengajukan pengeluaran.** Sebelumnya ditolak karena tidak punya hak membaca jurnal.

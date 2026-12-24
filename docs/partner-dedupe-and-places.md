@@ -20,6 +20,7 @@ Satu service yang sama dipakai form kontak (`web_save`), lead (`crm.lead._dedupe
 - NPWP 16 digit berawalan `0` = `0` + 15 digit lama (badan usaha) → disatukan ke 15 digit; NPWP 16 digit orang pribadi (= NIK) tetap 16 digit.
 - Library `phonenumbers` **tidak terpasang** di image; normalizer memakainya otomatis bila ada, selain itu fallback deterministik Indonesia (+62). Tambahkan `phonenumbers` ke `Dockerfile` bila ingin validasi internasional penuh.
 - Field bayangan adalah **field turunan tersimpan** (`@api.depends`) sehingga selalu sinkron; nilai tampilan (`name`, `phone`, …) tidak pernah diubah. Backfill = hitung ulang idempoten (`res.partner._dedupe_backfill()`, server action "Backfill bidang duplikat kontak").
+- **Telepon dan email juga diperiksa saat kontak lama diubah**, dan telepon diperiksa di formulir Pengguna (`res_users.py`), karena keduanya tersimpan di kontak. Nilai yang tidak berubah tidak diperiksa ulang, dan nomor yang sudah dipakai perusahaannya sendiri boleh dipakai stafnya.
 - Penegakan "wajib alasan" hanya pada jalur UI (`web_save`) dan impor; kode internal/modul lain yang memanggil `create()` tidak pernah terblokir oleh peringatan lunak (hanya HARD BLOCK yang selalu berlaku).
 
 ## 2. Aturan (Lapis 2)
