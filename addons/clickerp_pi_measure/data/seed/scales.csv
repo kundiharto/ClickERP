@@ -1,0 +1,79 @@
+code|dimension|basis|name_id|name_en|base|min|note
+length|Panjang|general|Panjang|Length|m||
+area|Luas|general|Luas|Area|m2|0|
+volume|Volume|general|Volume|Volume|m3|0|
+mass|Massa|general|Massa|Mass|kg|0|
+force|Gaya|general|Gaya|Force|n||
+torque|Torsi|general|Torsi|Torque|n_m||
+pressure|Tekanan|general|Tekanan (tanpa acuan)|Pressure (no reference stated)|pa||Satuan seperti bar atau psi tanpa keterangan gauge atau absolut.
+pressure_ref|Tekanan|reference|Tekanan gauge dan absolut|Gauge and absolute pressure|pa_a|0|Perubahan gauge ke absolut memakai tekanan atmosfer standar 101,325 kPa. Tekanan atmosfer setempat bisa berbeda, terutama di dataran tinggi.
+stress|Tegangan|general|Tegangan dan kekuatan|Stress and strength|pa_s||
+flow_volume|Debit|general|Laju alir volumetrik|Volumetric flow rate|m3_s||
+flow_normal|Debit|normal|Laju alir gas keadaan normal|Normal gas flow rate|nm3_h||Keadaan normal: 0 °C dan 101,325 kPa.
+flow_mass|Debit|general|Laju alir massa|Mass flow rate|kg_s||
+density|Densitas|general|Densitas|Density|kg_m3|0|
+relative_density|Densitas|general|Berat jenis relatif|Relative density|sg|0|SG dan °API mengacu pada 60/60 °F.
+voltage|Listrik|general|Tegangan listrik|Voltage|v||
+current|Listrik|general|Arus listrik|Electric current|a||
+resistance|Listrik|general|Hambatan listrik|Electrical resistance|ohm|0|
+capacitance|Listrik|general|Kapasitansi|Capacitance|f|0|
+inductance|Listrik|general|Induktansi|Inductance|h|0|
+apparent_power|Listrik|general|Daya semu|Apparent power|va||
+power|Daya|general|Daya|Power|w||
+gain|Daya|general|Perbandingan daya|Power ratio|ratio_power|0|
+frequency|Frekuensi|general|Frekuensi dan putaran|Frequency and rotation|hz|0|
+energy|Energi|general|Energi dan panas|Energy and heat|j||
+speed|Kecepatan|general|Kecepatan|Speed|m_s||
+acceleration|Percepatan|general|Percepatan|Acceleration|m_s2||
+illuminance|Cahaya|general|Iluminansi|Illuminance|lx|0|
+luminance|Cahaya|general|Luminansi|Luminance|cd_m2|0|
+irradiance|Cahaya|general|Iradiansi dan fluks panas|Irradiance and heat flux|w_m2||
+angle|Sudut|general|Sudut|Angle|rad||
+time|Waktu|general|Waktu|Time|s|0|
+temperature|Suhu|general|Suhu|Temperature|k|0|
+concentration|Konsentrasi|dilute|Konsentrasi larutan encer|Dilute aqueous concentration|ppm|0|Kesetaraan ppm dan mg/L hanya berlaku untuk larutan encer dalam air (densitas sekitar 1 kg/L).
+gas_volume|Konsentrasi|general|Konsentrasi gas (volume)|Gas concentration (volume)|ppm_v|0|
+gas_mass|Konsentrasi|general|Konsentrasi di udara (massa)|Airborne mass concentration|mg_m3|0|
+gas_lel|Konsentrasi|general|Batas ledak bawah|Lower explosive limit|lel|0|
+conductivity|Konduktivitas|general|Konduktivitas listrik|Electrical conductivity|s_m|0|
+resistivity|Konduktivitas|general|Resistivitas|Resistivity|ohm_m|0|
+ph|Keasaman|general|Keasaman (pH)|Acidity (pH)|ph_unit||
+water_activity|Kelembapan|general|Aktivitas air|Water activity|aw|0|
+relative_humidity|Kelembapan|general|Kelembapan relatif|Relative humidity|rh|0|
+absolute_humidity|Kelembapan|general|Kelembapan mutlak|Absolute humidity|g_m3|0|
+moisture_mc|Kadar air|unspecified|Kadar air tanpa keterangan basis|Moisture content, basis not stated|mc|0|
+moisture_wb|Kadar air|wet|Kadar air basis basah|Moisture content, wet basis|wb|0|
+moisture_db|Kadar air|dry|Kadar air basis kering|Moisture content, dry basis|db|0|
+viscosity_dynamic|Viskositas|general|Viskositas dinamis|Dynamic viscosity|pa_s_visc|0|
+viscosity_kinematic|Viskositas|general|Viskositas kinematis|Kinematic viscosity|m2_s|0|
+sound_a|Bunyi|weighting_a|Tingkat bunyi pembobotan A|A-weighted sound level|dba||
+sound_c|Bunyi|weighting_c|Tingkat bunyi pembobotan C|C-weighted sound level|dbc||
+sound_z|Bunyi|weighting_z|Tingkat bunyi pembobotan Z|Z-weighted sound level|dbz||
+turbidity_ntu|Kekeruhan|general|Kekeruhan nefelometrik|Nephelometric turbidity|ntu|0|
+turbidity_fnu|Kekeruhan|general|Kekeruhan formazin inframerah|Formazin turbidity (infrared)|fnu|0|
+oxygen_saturation|Konsentrasi|general|Kejenuhan oksigen terlarut|Dissolved oxygen saturation|do_sat|0|
+water_hardness|Konsentrasi|general|Kesadahan air|Water hardness|mg_caco3|0|
+brix|Konsentrasi|general|Kadar gula (Brix)|Sugar content (Brix)|brix_deg|0|
+refractive_index|Optik|general|Indeks bias|Refractive index|nd|0|
+gloss|Optik|general|Kilap|Gloss|gu|0|
+colour_difference|Optik|general|Selisih warna|Colour difference|delta_e|0|
+absorbance|Optik|general|Absorbansi|Absorbance|abs_unit||
+dose_rate|Radiasi|general|Laju dosis radiasi|Radiation dose rate|sv_h|0|
+dose|Radiasi|general|Dosis radiasi|Radiation dose|sv|0|
+activity|Radiasi|general|Aktivitas radioaktif|Radioactivity|bq|0|
+magnetic_flux|Medan|general|Kerapatan fluks magnet|Magnetic flux density|t||
+electric_field|Medan|general|Kuat medan listrik|Electric field strength|v_m|0|
+thermal_conductivity|Termal|general|Konduktivitas termal|Thermal conductivity|w_mk|0|
+grammage|Massa per luas|general|Gramatur|Grammage|g_m2|0|
+particle_count|Partikel|general|Jumlah partikel di udara|Airborne particle count|count_m3|0|
+melt_flow|Aliran lelehan|general|Indeks alir lelehan|Melt flow index|g_10min|0|
+percent|Perbandingan|general|Persentase|Percentage|pct||
+hardness_hrc|Kekerasan|empirical|Kekerasan Rockwell C|Rockwell C hardness|hrc||
+hardness_hrb|Kekerasan|empirical|Kekerasan Rockwell B|Rockwell B hardness|hrb||
+hardness_hra|Kekerasan|empirical|Kekerasan Rockwell A|Rockwell A hardness|hra||
+hardness_hv|Kekerasan|empirical|Kekerasan Vickers|Vickers hardness|hv|0|
+hardness_hbw|Kekerasan|empirical|Kekerasan Brinell|Brinell hardness|hbw|0|
+hardness_hk|Kekerasan|empirical|Kekerasan Knoop|Knoop hardness|hk|0|
+hardness_hld|Kekerasan|empirical|Kekerasan Leeb D|Leeb D hardness|hld|0|
+hardness_shore_a|Kekerasan|empirical|Kekerasan Shore A|Shore A hardness|shore_a|0|
+hardness_shore_d|Kekerasan|empirical|Kekerasan Shore D|Shore D hardness|shore_d|0|

@@ -50,6 +50,7 @@ MOVE = [
     ('pi.landed.cost.sheet', 'product_tmpl_id', []),
     ('pi.supplier.quotation.line', 'product_tmpl_id', []),
     ('pi.product.spec', 'product_tmpl_id', []),
+    ('pi.product.capability', 'product_tmpl_id', []),
     ('pi.product.application', 'product_tmpl_id', []),
     ('pi.product.faq', 'product_tmpl_id', []),
     ('pi.product.website', 'product_tmpl_id', []),
@@ -62,7 +63,7 @@ MOVE_LISTS = [
     ('product.template', 'optional_product_ids'), ('clickerp.quality.point', 'product_ids'), ('marketing.campaign', 'event_product_ids'),
     ('loyalty.rule', 'product_ids'), ('loyalty.reward', 'discount_product_ids'),
 ]
-OWN_LISTS = ['product_tag_ids', 'optional_product_ids', 'route_ids', 'uom_ids']
+OWN_LISTS = ['product_tag_ids', 'optional_product_ids', 'route_ids', 'uom_ids', 'pi_secondary_categ_ids', 'pi_industry_ids']
 # Isian kosong pada produk yang dipertahankan dilengkapi dari produk lama.
 FILL = ['default_code', 'barcode', 'pi_part_number', 'pi_brand', 'pi_model', 'pi_manufacturer_id', 'description_sale', 'description_purchase',
         'description', 'weight', 'volume', 'image_1920']
@@ -318,6 +319,9 @@ class ProductMerge(models.AbstractModel):
                     return None   # sudah ada harganya: aturan lama tidak boleh menimpa
                 return {'product_id': new.id} if record.product_id else {}
             return values
+        if model == 'pi.product.capability':   # hanya satu parameter utama per produk
+            has_primary = any(winner.pi_capability_ids.mapped('is_primary'))
+            return lambda record: {**({'product_id': new.id} if record.product_id else {}), **({'is_primary': False} if has_primary else {})}
         return None
 
     def _move_drafts(self, old, new, moved):

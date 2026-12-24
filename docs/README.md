@@ -114,6 +114,8 @@
 | `clickerp_pi_sourcing` | [Sourcing & Biaya](product-intelligence-sourcing.md) |
 | `clickerp_pi_pricing` | [Mesin Harga](product-intelligence-pricing.md) |
 | `clickerp_pi_dossier` | [Dossier & Product 360°](product-intelligence-dossier.md) |
+| `clickerp_pi_capability` | [Kemampuan Produk](product-intelligence-capability.md) |
+| `clickerp_pi_measure` | [Master Pengukuran & Satuan Teknis](product-intelligence-capability.md) |
 | `clickerp_pi_creative` | [Studio Komunikasi Pemasaran](product-intelligence-creative.md) |
 | `clickerp_pi_creative_inquiry` | [Jembatan Inquiry–Studio](product-intelligence-creative.md) |
 | `clickerp_pi_content` | [Konten & Kehadiran Digital](product-intelligence-content.md) |

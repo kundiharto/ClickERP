@@ -3,7 +3,7 @@
 <img src="docs/assets/hero.svg" alt="ClickERP: ERP yang menunjukkan langkah berikutnya" width="100%">
 
 <img alt="Status: pengembangan aktif" src="https://img.shields.io/badge/Status-pengembangan%20aktif-6552c8?style=flat-square">
-<img alt="Modul: 68" src="https://img.shields.io/badge/Modul-68-6552c8?style=flat-square">
+<img alt="Modul: 70" src="https://img.shields.io/badge/Modul-70-6552c8?style=flat-square">
 <img alt="Tes otomatis: 1.800+" src="https://img.shields.io/badge/Tes%20otomatis-1.800%2B-1d7a5c?style=flat-square">
 <img alt="Bahasa: Indonesia" src="https://img.shields.io/badge/Bahasa-Indonesia-3a62c8?style=flat-square">
 <img alt="Lisensi: LGPL-3" src="https://img.shields.io/badge/Lisensi-LGPL--3-5f6377?style=flat-square">
@@ -47,7 +47,7 @@ Desember 2026:
 
 ## Aplikasi
 
-68 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
+70 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
 
 <details open>
 <summary><b>💰&nbsp; Keuangan dan akuntansi</b> · 15 modul</summary>
@@ -210,6 +210,8 @@ flowchart LR
 | **Sourcing & Biaya**<br><sub><code>clickerp_pi_sourcing</code></sub> | Profil pemasok, kutipan bermasa berlaku, biaya mendarat | [Baca](docs/product-intelligence-sourcing.md) |
 | **Mesin Harga**<br><sub><code>clickerp_pi_pricing</code></sub> | Harga lantai, rekomendasi, dan daftar otomatis di Inquiry | [Baca](docs/product-intelligence-pricing.md) |
 | **Dossier & Product 360°**<br><sub><code>clickerp_pi_dossier</code></sub> | Spesifikasi terstruktur dan skor kelengkapan | [Baca](docs/product-intelligence-dossier.md) |
+| **Kemampuan Produk**<br><sub><code>clickerp_pi_capability</code></sub> | Rentang, akurasi, dan resolusi per varian, dengan pencarian lintas satuan | [Baca](docs/product-intelligence-capability.md) |
+| **Master Pengukuran**<br><sub><code>clickerp_pi_measure</code></sub> | Satuan teknis, parameter, kategori, industri, dan standar siap pakai | [Baca](docs/product-intelligence-capability.md) |
 | **Studio Komunikasi Pemasaran**<br><sub><code>clickerp_pi_creative</code></sub> | Brief kreatif, aset berversi, katalog PDF | [Baca](docs/product-intelligence-creative.md) |
 | **Jembatan Inquiry–Studio**<br><sub><code>clickerp_pi_creative_inquiry</code></sub> | Permintaan kreatif langsung dari Inquiry | [Baca](docs/product-intelligence-creative.md) |
 | **Konten & Kehadiran Digital**<br><sub><code>clickerp_pi_content</code></sub> | Kalender konten, publikasi, pemeriksa tautan | [Baca](docs/product-intelligence-content.md) |

@@ -1,0 +1,270 @@
+code|scale|symbol|name_id|name_en|strategy|factor|offset|formula|reference|aliases
+# Panjang. inci 25,4 mm tepat (yard internasional 1959)
+m|length|m|meter|metre|L|1||||meter
+km|length|km|kilometer|kilometre|L|1000||||
+cm|length|cm|sentimeter|centimetre|L|0.01||||
+mm|length|mm|milimeter|millimetre|L|0.001||||milimeter
+um|length|µm|mikrometer|micrometre|L|0.000001||||um;micron;mikron;μm
+nm|length|nm|nanometer|nanometre|L|0.000000001||||
+inch|length|in|inci|inch|L|0.0254||||inch;inci;"
+ft|length|ft|kaki|foot|L|0.3048||||feet;kaki
+yd|length|yd|yard|yard|L|0.9144||||yard
+mil|length|mil|mil (seperseribu inci)|mil|L|0.0000254||||thou
+mile|length|mi|mil darat|mile|L|1609.344||||mile
+m2|area|m²|meter persegi|square metre|L|1||||m2
+cm2|area|cm²|sentimeter persegi|square centimetre|L|0.0001||||cm2
+mm2|area|mm²|milimeter persegi|square millimetre|L|0.000001||||mm2
+ha|area|ha|hektare|hectare|L|10000||||hektar
+in2|area|in²|inci persegi|square inch|L|0.00064516||||in2;sq in
+ft2|area|ft²|kaki persegi|square foot|L|0.09290304||||ft2;sq ft
+m3|volume|m³|meter kubik|cubic metre|L|1||||m3
+l|volume|L|liter|litre|L|0.001||||liter;ltr
+ml|volume|mL|mililiter|millilitre|L|0.000001||||cc;cm3;cm³
+ul|volume|µL|mikroliter|microlitre|L|0.000000001||||ul;μL
+ft3|volume|ft³|kaki kubik|cubic foot|L|0.028316846592||||ft3;cu ft
+gal_us|volume|gal (US)|galon AS|US gallon|L|0.003785411784||||gal;gallon;galon
+fl_oz_us|volume|fl oz (US)|ons cair AS|US fluid ounce|L|0.0000295735295625||||fl oz
+kg|mass|kg|kilogram|kilogram|L|1||||kilo
+g|mass|g|gram|gram|L|0.001||||gr;gram
+mg|mass|mg|miligram|milligram|L|0.000001||||
+ug|mass|µg|mikrogram|microgram|L|0.000000001||||ug;μg
+tonne|mass|t|ton metrik|tonne|L|1000||||ton
+lb|mass|lb|pon|pound|L|0.45359237||||lbs;pound
+oz|mass|oz|ons avoirdupois|ounce|L|0.028349523125||||ounce
+ct|mass|ct|karat|carat|L|0.0002||||carat;karat
+n|force|N|newton|newton|L|1||||newton
+kn|force|kN|kilonewton|kilonewton|L|1000||||
+mn_force|force|MN|meganewton|meganewton|L|1000000||||
+mn_milli|force|mN|milinewton|millinewton|L|0.001||||
+kgf|force|kgf|kilogram-gaya|kilogram-force|L|9.80665||||kg-f
+gf|force|gf|gram-gaya|gram-force|L|0.00980665||||
+tf|force|tf|ton-gaya|tonne-force|L|9806.65||||
+lbf|force|lbf|pon-gaya|pound-force|L|4.4482216152605||||
+n_m|torque|N·m|newton meter|newton metre|L|1||||Nm;N.m
+n_cm|torque|N·cm|newton sentimeter|newton centimetre|L|0.01||||Ncm;N.cm
+kgf_m|torque|kgf·m|kilogram-gaya meter|kilogram-force metre|L|9.80665||||kgf.m;kgm
+kgf_cm|torque|kgf·cm|kilogram-gaya sentimeter|kilogram-force centimetre|L|0.0980665||||kgf.cm
+lbf_ft|torque|lbf·ft|pon-gaya kaki|pound-force foot|L|1.3558179483314004||||ft-lb;lb-ft;lbf.ft
+lbf_in|torque|lbf·in|pon-gaya inci|pound-force inch|L|0.1129848290276167||||in-lb;lb-in;lbf.in
+pa|pressure|Pa|pascal|pascal|L|1||||pascal
+hpa|pressure|hPa|hektopascal|hectopascal|L|100||||
+kpa|pressure|kPa|kilopascal|kilopascal|L|1000||||
+mpa|pressure|MPa|megapascal|megapascal|L|1000000||||
+mbar|pressure|mbar|milibar|millibar|L|100||||
+bar|pressure|bar|bar|bar|L|100000||||
+psi|pressure|psi|pon per inci persegi|pound per square inch|L|6894.757293168361||||lb/in2;lbf/in²
+kgf_cm2|pressure|kgf/cm²|kilogram-gaya per sentimeter persegi|kilogram-force per square centimetre|L|98066.5||||kg/cm2;kg/cm²;kgf/cm2
+atm|pressure|atm|atmosfer standar|standard atmosphere|L|101325||||
+torr|pressure|Torr|torr|torr|L|101325/760||||
+mmhg|pressure|mmHg|milimeter raksa|millimetre of mercury|L|133.322387415||||
+inhg|pressure|inHg|inci raksa|inch of mercury|L|3386.388640341||||
+mmh2o|pressure|mmH₂O|milimeter kolom air|millimetre of water|L|9.80665||||mmH2O;mmWC
+inh2o|pressure|inH₂O|inci kolom air|inch of water|L|249.08891||||inH2O;inWC
+pa_a|pressure_ref|Pa(a)|pascal absolut|pascal absolute|A|1|0||absolute|Pa abs
+kpa_a|pressure_ref|kPa(a)|kilopascal absolut|kilopascal absolute|A|1000|0||absolute|kPa abs
+hpa_a|pressure_ref|hPa(a)|hektopascal absolut|hectopascal absolute|A|100|0||absolute|hPa abs;mbar abs
+bar_a|pressure_ref|bara|bar absolut|bar absolute|A|100000|0||absolute|bar(a);bar abs;bar a
+psi_a|pressure_ref|psia|psi absolut|psi absolute|A|6894.757293168361|0||absolute|psi(a);psi abs
+kpa_g|pressure_ref|kPa(g)|kilopascal gauge|kilopascal gauge|A|1000|101325||gauge|kPag;kPa gauge
+mpa_g|pressure_ref|MPa(g)|megapascal gauge|megapascal gauge|A|1000000|101325||gauge|MPag;MPa gauge
+bar_g|pressure_ref|barg|bar gauge|bar gauge|A|100000|101325||gauge|bar(g);bar gauge;bar g
+psi_g|pressure_ref|psig|psi gauge|psi gauge|A|6894.757293168361|101325||gauge|psi(g);psi gauge
+pa_s|stress|Pa|pascal|pascal|L|1||||
+kpa_s|stress|kPa|kilopascal|kilopascal|L|1000||||
+mpa_s|stress|MPa|megapascal|megapascal|L|1000000||||
+gpa_s|stress|GPa|gigapascal|gigapascal|L|1000000000||||
+n_mm2|stress|N/mm²|newton per milimeter persegi|newton per square millimetre|L|1000000||||N/mm2
+kgf_mm2|stress|kgf/mm²|kilogram-gaya per milimeter persegi|kilogram-force per square millimetre|L|9806650||||kgf/mm2;kg/mm2
+kgf_cm2_s|stress|kgf/cm²|kilogram-gaya per sentimeter persegi|kilogram-force per square centimetre|L|98066.5||||kgf/cm2;kg/cm2
+psi_s|stress|psi|pon per inci persegi|pound per square inch|L|6894.757293168361||||
+ksi|stress|ksi|kilopon per inci persegi|kilopound per square inch|L|6894757.293168361||||
+m3_s|flow_volume|m³/s|meter kubik per detik|cubic metre per second|L|1||||m3/s
+m3_h|flow_volume|m³/jam|meter kubik per jam|cubic metre per hour|L|1/3600||||m3/h;m³/h;m3/jam;cmh
+l_s|flow_volume|L/s|liter per detik|litre per second|L|0.001||||l/s;lps
+l_min|flow_volume|L/min|liter per menit|litre per minute|L|1/60000||||l/min;lpm;L/menit
+l_h|flow_volume|L/jam|liter per jam|litre per hour|L|1/3600000||||l/h;L/h
+ml_min|flow_volume|mL/min|mililiter per menit|millilitre per minute|L|1/60000000||||ml/min;cc/min
+cfm|flow_volume|CFM|kaki kubik per menit|cubic foot per minute|L|0.0004719474432||||ft3/min;ft³/min
+gpm_us|flow_volume|GPM (US)|galon AS per menit|US gallon per minute|L|0.0000630901964||||gpm;gal/min
+nm3_h|flow_normal|Nm³/jam|normal meter kubik per jam|normal cubic metre per hour|L|1||||Nm3/h;Nm³/h;Nm3/jam
+nl_min|flow_normal|NL/min|normal liter per menit|normal litre per minute|L|0.06||||Nl/min;NLPM
+kg_s|flow_mass|kg/s|kilogram per detik|kilogram per second|L|1||||
+kg_h|flow_mass|kg/jam|kilogram per jam|kilogram per hour|L|1/3600||||kg/h
+g_min|flow_mass|g/min|gram per menit|gram per minute|L|1/60000||||
+t_h|flow_mass|t/jam|ton per jam|tonne per hour|L|1/3.6||||t/h;ton/jam;tph
+lb_h|flow_mass|lb/h|pon per jam|pound per hour|L|0.45359237/3600||||lb/hr
+kg_m3|density|kg/m³|kilogram per meter kubik|kilogram per cubic metre|L|1||||kg/m3
+g_cm3|density|g/cm³|gram per sentimeter kubik|gram per cubic centimetre|L|1000||||g/cm3;g/cc;g/mL
+g_l|density|g/L|gram per liter|gram per litre|L|1||||
+lb_ft3|density|lb/ft³|pon per kaki kubik|pound per cubic foot|L|16.018463373960142||||lb/ft3
+sg|relative_density|SG|berat jenis relatif|specific gravity|L|1||||s.g.
+api|relative_density|°API|derajat API|degree API|F|||api_to_sg||API
+v|voltage|V|volt|volt|L|1||||volt;VAC;VDC
+mv|voltage|mV|milivolt|millivolt|L|0.001||||
+uv|voltage|µV|mikrovolt|microvolt|L|0.000001||||uV;μV
+kv|voltage|kV|kilovolt|kilovolt|L|1000||||
+a|current|A|ampere|ampere|L|1||||ampere;amp
+ma|current|mA|miliampere|milliampere|L|0.001||||
+ua|current|µA|mikroampere|microampere|L|0.000001||||uA;μA
+ka|current|kA|kiloampere|kiloampere|L|1000||||
+ohm|resistance|Ω|ohm|ohm|L|1||||ohm;Ohm;Ω
+mohm|resistance|mΩ|miliohm|milliohm|L|0.001||||mohm
+uohm|resistance|µΩ|mikroohm|microohm|L|0.000001||||uohm
+kohm|resistance|kΩ|kiloohm|kiloohm|L|1000||||kohm
+megohm|resistance|MΩ|megaohm|megaohm|L|1000000||||Mohm;megohm
+gohm|resistance|GΩ|gigaohm|gigaohm|L|1000000000||||Gohm
+tohm|resistance|TΩ|teraohm|teraohm|L|1000000000000||||Tohm
+f|capacitance|F|farad|farad|L|1||||farad
+mf_milli|capacitance|mF|milifarad|millifarad|L|0.001||||
+uf|capacitance|µF|mikrofarad|microfarad|L|0.000001||||uF;μF
+nf|capacitance|nF|nanofarad|nanofarad|L|0.000000001||||
+pf|capacitance|pF|pikofarad|picofarad|L|0.000000000001||||
+h|inductance|H|henry|henry|L|1||||henry
+mh|inductance|mH|milihenry|millihenry|L|0.001||||
+uh|inductance|µH|mikrohenry|microhenry|L|0.000001||||uH;μH
+va|apparent_power|VA|volt-ampere|volt-ampere|L|1||||
+kva|apparent_power|kVA|kilovolt-ampere|kilovolt-ampere|L|1000||||
+w|power|W|watt|watt|L|1||||watt
+mw_milli|power|mW|miliwatt|milliwatt|L|0.001||||
+kw|power|kW|kilowatt|kilowatt|L|1000||||
+mw_mega|power|MW|megawatt|megawatt|L|1000000||||
+hp|power|hp|tenaga kuda mekanik|mechanical horsepower|L|745.6998715822702||||HP;horsepower
+ps|power|PS|tenaga kuda metrik|metric horsepower|L|735.49875||||PK;pk;cv
+btu_h|power|BTU/h|BTU per jam|BTU per hour|L|0.29307107017222223||||BTU/hr;btu/h
+dbm|power|dBm|desibel miliwatt|decibel-milliwatt|F|||dbm||
+dbw|power|dBW|desibel watt|decibel-watt|F|||dbw||
+ratio_power|gain|×|kali|ratio|L|1||||x;kali
+db_gain|gain|dB|desibel|decibel|F|||db_power||
+hz|frequency|Hz|hertz|hertz|L|1||||hertz
+khz|frequency|kHz|kilohertz|kilohertz|L|1000||||
+mhz|frequency|MHz|megahertz|megahertz|L|1000000||||
+ghz|frequency|GHz|gigahertz|gigahertz|L|1000000000||||
+rpm|frequency|rpm|putaran per menit|revolution per minute|L|1/60||||RPM;r/min;put/menit
+rps|frequency|rps|putaran per detik|revolution per second|L|1||||r/s
+j|energy|J|joule|joule|L|1||||joule
+kj|energy|kJ|kilojoule|kilojoule|L|1000||||
+mj_mega|energy|MJ|megajoule|megajoule|L|1000000||||
+wh|energy|Wh|watt jam|watt hour|L|3600||||
+kwh|energy|kWh|kilowatt jam|kilowatt hour|L|3600000||||KWH
+cal|energy|cal|kalori (termokimia)|calorie (thermochemical)|L|4.184||||kalori
+kcal|energy|kcal|kilokalori (termokimia)|kilocalorie (thermochemical)|L|4184||||kkal
+btu|energy|BTU|BTU (IT)|BTU (IT)|L|1055.05585262||||Btu
+ft_lbf_e|energy|ft·lbf|kaki pon-gaya|foot pound-force|L|1.3558179483314004||||ft-lbf
+m_s|speed|m/s|meter per detik|metre per second|L|1||||m/detik;mps
+mm_s|speed|mm/s|milimeter per detik|millimetre per second|L|0.001||||mm/detik
+cm_s|speed|cm/s|sentimeter per detik|centimetre per second|L|0.01||||
+m_min|speed|m/min|meter per menit|metre per minute|L|1/60||||m/menit
+km_h|speed|km/jam|kilometer per jam|kilometre per hour|L|1/3.6||||km/h;kph
+ft_min|speed|ft/min|kaki per menit|foot per minute|L|0.00508||||fpm
+ft_s|speed|ft/s|kaki per detik|foot per second|L|0.3048||||fps
+in_s|speed|in/s|inci per detik|inch per second|L|0.0254||||ips
+mph|speed|mph|mil per jam|mile per hour|L|0.44704||||
+knot|speed|kn|knot|knot|L|1852/3600||||knot;knots;kt
+m_s2|acceleration|m/s²|meter per detik kuadrat|metre per second squared|L|1||||m/s2
+g_accel|acceleration|g|percepatan gravitasi standar|standard gravity|L|9.80665||||gn
+gal_accel|acceleration|Gal|gal|gal|L|0.01||||
+lx|illuminance|lx|lux|lux|L|1||||lux
+klx|illuminance|klx|kilolux|kilolux|L|1000||||klux
+fc|illuminance|fc|foot-candle|foot-candle|L|10.763910416709722||||footcandle;foot candle
+cd_m2|luminance|cd/m²|kandela per meter persegi|candela per square metre|L|1||||nit;cd/m2
+ftl|luminance|fL|foot-lambert|foot-lambert|L|3.4262590996353905||||ft-L
+w_m2|irradiance|W/m²|watt per meter persegi|watt per square metre|L|1||||W/m2
+kw_m2|irradiance|kW/m²|kilowatt per meter persegi|kilowatt per square metre|L|1000||||kW/m2
+mw_cm2|irradiance|mW/cm²|miliwatt per sentimeter persegi|milliwatt per square centimetre|L|10||||mW/cm2
+uw_cm2|irradiance|µW/cm²|mikrowatt per sentimeter persegi|microwatt per square centimetre|L|0.01||||uW/cm2
+rad|angle|rad|radian|radian|L|1||||radian
+deg|angle|°|derajat|degree|L|0.017453292519943295||||deg;derajat
+arcmin|angle|′|menit busur|arcminute|L|0.0002908882086657216||||arcmin
+arcsec|angle|″|detik busur|arcsecond|L|0.00000484813681109536||||arcsec
+gon|angle|gon|gon|gon|L|0.015707963267948967||||grad
+s|time|s|detik|second|L|1||||detik;sec
+ms|time|ms|milidetik|millisecond|L|0.001||||milidetik
+us|time|µs|mikrodetik|microsecond|L|0.000001||||us;μs
+minute|time|min|menit|minute|L|60||||menit
+hour|time|jam|jam|hour|L|3600||||h;hour
+day|time|hari|hari|day|L|86400||||day
+k|temperature|K|kelvin|kelvin|A|1|0|||kelvin
+celsius|temperature|°C|derajat Celsius|degree Celsius|A|1|273.15|||C;celsius;oC;degC;℃
+fahrenheit|temperature|°F|derajat Fahrenheit|degree Fahrenheit|A|5/9|45967/180|||F;fahrenheit;degF;℉
+rankine|temperature|°R|derajat Rankine|degree Rankine|A|5/9|0|||R;rankine
+ppm|concentration|ppm|bagian per juta|parts per million|L|1|||mass_fraction|mg/kg
+ppb|concentration|ppb|bagian per miliar|parts per billion|L|0.001|||mass_fraction|µg/kg
+pct_conc|concentration|%|persen konsentrasi|percent concentration|L|10000|||mass_fraction|persen
+permille|concentration|‰|per mil|per mille|L|1000|||mass_fraction|ppt;promil
+mg_l|concentration|mg/L|miligram per liter|milligram per litre|L|1|||mass_volume|mg/l
+ug_l|concentration|µg/L|mikrogram per liter|microgram per litre|L|0.001|||mass_volume|ug/L;μg/L
+ppm_v|gas_volume|ppm|bagian per juta volume|parts per million by volume|L|1||||ppmv
+ppb_v|gas_volume|ppb|bagian per miliar volume|parts per billion by volume|L|0.001||||ppbv
+pct_vol|gas_volume|%vol|persen volume|percent by volume|L|10000||||% vol;%VOL;vol%
+mg_m3|gas_mass|mg/m³|miligram per meter kubik|milligram per cubic metre|L|1||||mg/m3
+ug_m3|gas_mass|µg/m³|mikrogram per meter kubik|microgram per cubic metre|L|0.001||||ug/m3;μg/m3
+lel|gas_lel|%LEL|persen batas ledak bawah|percent lower explosive limit|L|1||||% LEL
+s_m|conductivity|S/m|siemens per meter|siemens per metre|L|1||||
+ms_cm|conductivity|mS/cm|milisiemens per sentimeter|millisiemens per centimetre|L|0.1||||
+us_cm|conductivity|µS/cm|mikrosiemens per sentimeter|microsiemens per centimetre|L|0.0001||||uS/cm;μS/cm
+ms_m_cond|conductivity|MS/m|megasiemens per meter|megasiemens per metre|L|1000000||||
+iacs|conductivity|%IACS|persen konduktivitas tembaga baku|percent IACS|L|580000||||% IACS
+ohm_m|resistivity|Ω·m|ohm meter|ohm metre|L|1||||ohm.m
+mohm_cm|resistivity|MΩ·cm|megaohm sentimeter|megaohm centimetre|L|10000||||Mohm.cm
+ph_unit|ph|pH|pH|pH|L|1||||
+mol_h|ph|mol/L H⁺|konsentrasi ion hidrogen|hydrogen ion concentration|F|||hydrogen_ion||mol/L H+
+aw|water_activity|aw|aktivitas air|water activity|L|1||||a_w
+erh|water_activity|%ERH|kelembapan relatif kesetimbangan|equilibrium relative humidity|F|||erh_to_aw||% ERH
+rh|relative_humidity|%RH|persen kelembapan relatif|percent relative humidity|L|1||||% RH;RH
+g_m3|absolute_humidity|g/m³|gram per meter kubik|gram per cubic metre|L|1||||g/m3
+mc|moisture_mc|%MC|persen kadar air (basis tidak disebut)|percent moisture content (basis not stated)|L|1||||% MC;%
+wb|moisture_wb|%WB|persen kadar air basis basah|percent moisture, wet basis|L|1||||% WB;%w.b.
+db|moisture_db|%DB|persen kadar air basis kering|percent moisture, dry basis|L|1||||% DB;%d.b.
+pa_s_visc|viscosity_dynamic|Pa·s|pascal detik|pascal second|L|1||||Pa.s
+mpa_s_visc|viscosity_dynamic|mPa·s|milipascal detik|millipascal second|L|0.001||||mPa.s
+cp|viscosity_dynamic|cP|sentipoise|centipoise|L|0.001||||cps;centipoise
+poise|viscosity_dynamic|P|poise|poise|L|0.1||||
+m2_s|viscosity_kinematic|m²/s|meter persegi per detik|square metre per second|L|1||||m2/s
+cst|viscosity_kinematic|cSt|sentistoke|centistokes|L|0.000001||||mm2/s;mm²/s
+stokes|viscosity_kinematic|St|stoke|stokes|L|0.0001||||
+dba|sound_a|dB(A)|desibel pembobotan A|A-weighted decibel|L|1||||dBA
+dbc|sound_c|dB(C)|desibel pembobotan C|C-weighted decibel|L|1||||dBC
+dbz|sound_z|dB(Z)|desibel pembobotan Z|Z-weighted decibel|L|1||||dBZ
+ntu|turbidity_ntu|NTU|unit kekeruhan nefelometrik|nephelometric turbidity unit|L|1||||
+fnu|turbidity_fnu|FNU|unit nefelometrik formazin|formazin nephelometric unit|L|1||||
+do_sat|oxygen_saturation|% sat|persen jenuh oksigen|percent oxygen saturation|L|1||||%sat
+mg_caco3|water_hardness|mg/L CaCO₃|miligram per liter kalsium karbonat|milligram per litre as calcium carbonate|L|1||||mg/L CaCO3;ppm CaCO3
+dh_german|water_hardness|°dH|derajat kesadahan Jerman|German degree of hardness|L|17.848||||dH
+fh_french|water_hardness|°fH|derajat kesadahan Prancis|French degree of hardness|L|10||||fH
+brix_deg|brix|°Bx|derajat Brix|degree Brix|L|1||||%Brix;% Brix;Brix
+nd|refractive_index|nD|indeks bias|refractive index|L|1||||
+gu|gloss|GU|unit kilap|gloss unit|L|1||||
+delta_e|colour_difference|ΔE*|selisih warna delta E|delta E colour difference|L|1||||dE;ΔE
+abs_unit|absorbance|Abs|satuan absorbansi|absorbance unit|L|1||||AU;OD
+sv_h|dose_rate|Sv/jam|sievert per jam|sievert per hour|L|1||||Sv/h
+msv_h|dose_rate|mSv/jam|milisievert per jam|millisievert per hour|L|0.001||||mSv/h
+usv_h|dose_rate|µSv/jam|mikrosievert per jam|microsievert per hour|L|0.000001||||uSv/h;µSv/h;μSv/h
+mrem_h|dose_rate|mrem/jam|milirem per jam|millirem per hour|L|0.00001||||mrem/h
+sv|dose|Sv|sievert|sievert|L|1||||
+msv|dose|mSv|milisievert|millisievert|L|0.001||||
+usv|dose|µSv|mikrosievert|microsievert|L|0.000001||||uSv;μSv
+bq|activity|Bq|becquerel|becquerel|L|1||||
+ci|activity|Ci|curie|curie|L|37000000000||||curie
+t|magnetic_flux|T|tesla|tesla|L|1||||tesla
+mt|magnetic_flux|mT|militesla|millitesla|L|0.001||||
+ut|magnetic_flux|µT|mikrotesla|microtesla|L|0.000001||||uT;μT
+gauss|magnetic_flux|G|gauss|gauss|L|0.0001||||gauss
+v_m|electric_field|V/m|volt per meter|volt per metre|L|1||||
+kv_m|electric_field|kV/m|kilovolt per meter|kilovolt per metre|L|1000||||
+w_mk|thermal_conductivity|W/(m·K)|watt per meter kelvin|watt per metre kelvin|L|1||||W/mK;W/m.K
+g_m2|grammage|g/m²|gram per meter persegi|gram per square metre|L|1||||gsm;g/m2
+oz_yd2|grammage|oz/yd²|ons per yard persegi|ounce per square yard|L|33.90574747492392||||oz/yd2
+count_m3|particle_count|partikel/m³|partikel per meter kubik|particles per cubic metre|L|1||||particles/m3
+count_l|particle_count|partikel/L|partikel per liter|particles per litre|L|1000||||particles/L
+count_ft3|particle_count|partikel/ft³|partikel per kaki kubik|particles per cubic foot|L|35.314666721488586||||particles/ft3
+g_10min|melt_flow|g/10 min|gram per sepuluh menit|gram per ten minutes|L|1||||g/10min
+pct|percent|%|persen|percent|L|1||||persen
+hrc|hardness_hrc|HRC|Rockwell C|Rockwell C|L|1||||
+hrb|hardness_hrb|HRB|Rockwell B|Rockwell B|L|1||||HRBW
+hra|hardness_hra|HRA|Rockwell A|Rockwell A|L|1||||
+hv|hardness_hv|HV|Vickers|Vickers|L|1||||
+hbw|hardness_hbw|HBW|Brinell|Brinell|L|1||||HB
+hk|hardness_hk|HK|Knoop|Knoop|L|1||||
+hld|hardness_hld|HLD|Leeb D|Leeb D|L|1||||HL;LD
+shore_a|hardness_shore_a|Shore A|Shore A|Shore A|L|1||||HA
+shore_d|hardness_shore_d|Shore D|Shore D|Shore D|L|1||||HD

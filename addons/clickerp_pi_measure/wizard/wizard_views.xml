@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_lookup_import_form" model="ir.ui.view">
+        <field name="name">pi.measurement.lookup.import.form</field>
+        <field name="model">pi.measurement.lookup.import</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <p>Unduh <a href="/clickerp_pi_measure/static/template/templat_konversi_kekerasan.csv" download="templat_konversi_kekerasan.csv">templat kosong</a>, isi dari salinan standar milik perusahaan, lalu unggah di sini. Skala yang dikenal: HRA, HRB, HRC, HV, HBW, HK, HLD, Shore A, Shore D.</p>
+                    <group>
+                        <field name="file" filename="filename"/>
+                        <field name="filename" invisible="1"/>
+                        <field name="license_confirmed"/>
+                        <field name="replace_existing"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_import" type="object" string="Impor" class="btn-primary"/>
+                    <button special="cancel" string="Batal"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="view_self_verify_form" model="ir.ui.view">
+        <field name="name">pi.self.verify.wizard.form</field>
+        <field name="model">pi.self.verify.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <p>Sebagian data ini Anda isi sendiri. Verifikasinya tetap bisa dilanjutkan, dan alasannya tercatat di riwayat keputusan.</p>
+                    <group>
+                        <field name="reason"/>
+                        <field name="note"/>
+                        <field name="res_model" invisible="1"/>
+                        <field name="res_ids" invisible="1"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_confirm" type="object" string="Verifikasi" class="btn-primary"/>
+                    <button special="cancel" string="Batal"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="view_unit_converter_form" model="ir.ui.view">
+        <field name="name">pi.unit.converter.form</field>
+        <field name="model">pi.unit.converter</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="value" options="{'digits': [16, 10], 'hide_trailing_zeros': true}"/>
+                            <field name="from_unit_id" options="{'no_create': true}"/>
+                            <field name="to_unit_id" options="{'no_create': true}"/>
+                        </group>
+                        <group>
+                            <field name="result" invisible="not result"/>
+                            <field name="note" invisible="not note"/>
+                        </group>
+                    </group>
+                </sheet>
+                <footer><button special="cancel" string="Tutup"/></footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_unit_converter" model="ir.actions.act_window">
+        <field name="name">Konversi Satuan</field>
+        <field name="res_model">pi.unit.converter</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

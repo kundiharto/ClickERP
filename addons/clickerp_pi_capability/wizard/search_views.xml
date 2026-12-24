@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_capability_finder_form" model="ir.ui.view">
+        <field name="name">pi.capability.search.form</field>
+        <field name="model">pi.capability.search</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0">
+                <header><button name="action_search" type="object" string="Cari" class="oe_highlight"/></header>
+                <sheet>
+                    <field name="parameter_scale_ids" invisible="1"/>
+                    <field name="searched" invisible="1"/>
+                    <group>
+                        <group>
+                            <field name="parameter_id" options="{'no_create': true}" placeholder="mis. Suhu, tekanan, kadar air"/>
+                            <field name="use_range"/>
+                            <field name="range_min" options="{'digits': [16, 10], 'hide_trailing_zeros': true}" invisible="not use_range"/>
+                            <field name="range_max" options="{'digits': [16, 10], 'hide_trailing_zeros': true}" invisible="not use_range"/>
+                            <field name="unit_id" options="{'no_create': true}"/>
+                        </group>
+                        <group>
+                            <field name="match" invisible="not use_range"/>
+                            <field name="category_id" options="{'no_create': true}"/>
+                            <field name="verified_only"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-info" role="status" invisible="not notes"><field name="notes" nolabel="1"/></div>
+                    <p invisible="not searched or line_ids">Tidak ada alat yang cocok. Coba “Beririsan dengan rentang”, atau kosongkan rentangnya.</p>
+                    <field name="line_ids" nolabel="1" invisible="not line_ids">
+                        <list create="0" delete="0" edit="0">
+                            <field name="product_id"/>
+                            <field name="range_text" width="110px"/>
+                            <field name="basis" widget="badge" width="80px"/>
+                            <field name="accuracy_text" width="140px"/>
+                            <field name="condition_note" optional="hide"/>
+                            <field name="is_approximate" width="85px"/>
+                            <field name="tech_status" widget="badge" decoration-warning="tech_status == 'draft'" decoration-success="tech_status in ('verified', 'manufacturer_confirmed')"/>
+                            <button name="action_open_product" type="object" title="Buka Produk" icon="open_in_new"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_capability_search" model="ir.actions.act_window">
+        <field name="name">Cari Alat Menurut Kemampuan</field>
+        <field name="res_model">pi.capability.search</field>
+        <field name="view_mode">form</field>
+    </record>
+</odoo>

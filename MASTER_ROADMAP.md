@@ -31,3 +31,14 @@ Arah pengembangan lintas modul. Catatan baru ditambahkan di bawah, dan yang lama
 - **Graph database.** Relasi yang ada cukup untuk penelusuran dua tingkat.
 - **Skor keyakinan.** Yang ditampilkan adalah dasar jawabannya: fakta, dugaan, atau prediksi beserta jumlah contohnya.
 - **Pengiriman pesan otomatis.** Pesan ke luar selalu dikirim oleh orang.
+
+## 2026-12-24 — Katalog Instrumen (Product Intelligence)
+
+| Fase | Isi | Keadaan |
+|---|---|---|
+| P0 | Master, mesin satuan, kemampuan per varian, verifikasi, Usulkan Kategori, dan pencarian rentang | Selesai |
+| P1 | Master Merek, formulir produk bertab, pemindahan atribut angka lama, dan syarat angka terverifikasi | Disetujui, belum dimulai |
+| P2 | Pencarian bahasa sehari-hari dan log pencarian kosong 12 bulan | Disetujui, belum dimulai |
+| P3 | Pencocokan industri di Inquiry, API baca-saja untuk OmniCRM, dan umpan katalog situs | Disetujui, belum dimulai |
+
+Keputusannya: DK-24 sampai DK-33 di [Master Blueprint](docs/product-intelligence/PRODUCT_INTELLIGENCE_MASTER_BLUEPRINT.md). Panduannya: [Katalog instrumen](docs/product-intelligence-capability.md).

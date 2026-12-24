@@ -1,3 +1,28 @@
+# PR_TERAKHIR — Katalog Instrumen, Fase P0 (`clickerp_pi_measure`, `clickerp_pi_capability`)
+
+Branch `feat/pi-capability`. **Belum** digabung ke `master`, belum dipasang di database `clickerp`, dan belum dikirim ke GitHub. Panduan: `docs/product-intelligence-capability.md`. Keputusan: DK-24 sampai DK-33 di Master Blueprint.
+
+## Baru
+- `seed_catalog_master`: 218 kategori, 96 parameter, 268 satuan, 42 industri, 47 metode, 38 material, 33 aplikasi, 54 standar, dan baris siap isi untuk 156 kategori.
+- Mesin satuan teknis yang terpisah dari UoM transaksi, tanpa `eval()`, dengan alasan untuk setiap konversi yang dikunci.
+- Impor tabel kekerasan. Tabelnya dikirim kosong, beserta templat berisi judul kolom saja.
+- Kemampuan per seri dan per varian, tempel datasheet, dan pencarian lintas satuan.
+- Smart Four-Eyes dan Usulkan Kategori.
+
+## Berubah pada yang sudah ada
+- Kategori produk baru hanya bisa dibuat Admin Produk. Proses sistem tidak terkena.
+- Direktur atau Pemilik boleh memverifikasi data teknis, sehingga kini ikut membaca Product Intelligence (tanpa biaya).
+- Penggabungan produk dan kategori ikut memindahkan kemampuan, preset, industri, kategori sekunder, dan sinonim. Seed ulang mengikuti kategori penggantinya.
+- Tes Pencocokan Tagihan Vendor memakai pengguna berizin Admin Produk, karena pengguna ujinya membuat kategori.
+
+## Belum
+- P1 sampai P3. Atribut angka lama belum dipindahkan, jadi tab Spesifikasi dan Kemampuan berjalan berdampingan.
+- Tabel kekerasan asli belum pernah diimpor. Impornya diuji dengan angka buatan.
+- Asal data `ai_extracted` dan `file_import` sudah dikenal aturan verifikasi, tetapi belum ada yang menghasilkannya.
+
+## Hasil tes
+@@HASIL@@
+
 # PR_TERAKHIR — ClickERP Insights (`clickerp_insights`, `clickerp_roles`)
 
 Digabung ke `master` dan dipasang di database `clickerp` pada 24 Desember 2026 (cadangan: `~/ClickERP-backups/clickerp-20261224-0832-sebelum-insights.dump` dan `-filestore.tar.gz`). Rincian: `docs/insights/README.md` dan `docs/insights/TEKNIS.md`.

@@ -1,0 +1,26 @@
+a|b|reason
+moisture_wb|moisture_db|Basis basah dan basis kering memakai pembagi berbeda, dan hasil alat bergantung pada kalibrasi bahannya. Bandingkan hanya produk dengan basis yang sama.
+moisture_mc|moisture_wb|Basis %MC pada produk ini tidak disebutkan. Pastikan di datasheet sebelum menyamakannya dengan %WB.
+moisture_mc|moisture_db|Basis %MC pada produk ini tidak disebutkan. Pastikan di datasheet sebelum menyamakannya dengan %DB.
+moisture_wb|water_activity|Kadar air dan aktivitas air adalah dua besaran berbeda. Hubungannya khas untuk tiap bahan.
+moisture_db|water_activity|Kadar air dan aktivitas air adalah dua besaran berbeda. Hubungannya khas untuk tiap bahan.
+conductivity|concentration|TDS dari konduktivitas bergantung pada faktor alat dan jenis larutannya, biasanya 0,5 sampai 0,7. Pakai angka TDS dari datasheet.
+viscosity_dynamic|viscosity_kinematic|cP ke cSt memerlukan massa jenis cairan pada suhu ukurnya.
+flow_volume|flow_mass|Debit volume ke debit massa memerlukan densitas fluida.
+flow_normal|flow_mass|Debit gas normal ke debit massa memerlukan jenis gasnya.
+flow_volume|flow_normal|Debit aktual ke debit normal memerlukan tekanan dan suhu gas.
+sound_a|sound_c|Pembobotan A dan C menilai frekuensi berbeda, jadi selisihnya bergantung pada sumber bunyinya.
+sound_a|sound_z|Pembobotan A dan Z menilai frekuensi berbeda, jadi selisihnya bergantung pada sumber bunyinya.
+sound_c|sound_z|Pembobotan C dan Z menilai frekuensi berbeda, jadi selisihnya bergantung pada sumber bunyinya.
+pressure|pressure_ref|Satuan tekanan ini tidak menyebut gauge atau absolut. Pastikan acuannya di datasheet, lalu pilih satuan yang sesuai.
+gas_volume|gas_mass|ppm ke mg/m³ memerlukan massa molekul gas, suhu, dan tekanannya.
+gas_volume|gas_lel|%LEL ke ppm bergantung pada batas ledak bawah tiap gas.
+gas_mass|gas_lel|%LEL ke mg/m³ bergantung pada jenis gasnya.
+turbidity_ntu|turbidity_fnu|NTU dan FNU memakai sumber cahaya berbeda, jadi hasilnya tidak selalu sama.
+oxygen_saturation|concentration|Persen jenuh ke mg/L memerlukan suhu, tekanan udara, dan salinitas.
+density|relative_density|Densitas ke SG memerlukan suhu acuan air yang dipakai.
+brix|refractive_index|Brix ke indeks bias memerlukan tabel baku dan koreksi suhu.
+relative_humidity|absolute_humidity|Kelembapan relatif ke mutlak memerlukan suhu udara.
+irradiance|illuminance|W/m² ke lux bergantung pada spektrum sumber cahayanya.
+apparent_power|power|Daya semu ke daya nyata memerlukan faktor daya.
+conductivity|resistivity|Keduanya berkebalikan. Pakai parameter yang tertulis di datasheet agar batas rentang tidak tertukar.
