@@ -1,6 +1,6 @@
 # PR_TERAKHIR — Insights menjadi pusat tindakan, Rilis 1 (`clickerp_insights`, `clickerp_roles`, `clickerp_wa_hub`)
 
-Cabang `feat/insights-tindakan`, dari `master` 268f432. **Belum di-commit, belum digabung, dan belum dipasang.** Rancangan: `docs/insights/CETAK_BIRU_ACTION_CENTER.md`. Rincian: `docs/insights/README.md` dan `docs/insights/TEKNIS.md` bagian 6.
+Digabung ke `master` dan dipasang di database `clickerp` pada 24 Desember 2026 (cadangan: `~/ClickERP-backups/clickerp-20261224-2147-sebelum-insights.dump` dan `-filestore.tar.gz`). 78 aturan lama tidak berubah, 4 aturan baru aktif; jumlah penawaran, faktur, dan kontak sebelum dan sesudahnya sama. Rancangan: `docs/insights/CETAK_BIRU_ACTION_CENTER.md`. Rincian: `docs/insights/README.md` dan `docs/insights/TEKNIS.md` bagian 6.
 
 ## Selesai
 - **Status tindakan terpisah dari status rekomendasi.** Membuka draf tidak lagi dihitung berhasil. Hasil WhatsApp dan email kembali ke rekomendasinya.
