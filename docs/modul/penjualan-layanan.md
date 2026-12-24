@@ -8,6 +8,7 @@ Mengelola hubungan pelanggan setelah kontak pertama: langganan, kampanye, tiket,
 |---|---|
 | [Penawaran](#penawaran) | Surat penawaran bermerek perusahaan dengan identitas salesperson. |
 | [Kendali Penjualan](#kendali-penjualan) | Termin, uang muka, dan minimum pesanan di luar standar menunggu persetujuan. |
+| [Laporan Penjualan](#laporan-penjualan) | Target, hasil per sales, dan laporan bulanan dari dokumen yang sudah ada. |
 | [Langganan](#langganan) | Penjualan berulang dengan penagihan otomatis. |
 | [Otomasi pemasaran](#otomasi-pemasaran) | Kampanye bercabang yang berjalan sendiri menurut perilaku pelanggan. |
 | [WhatsApp](#whatsapp) | Kirim penawaran dan faktur dari dokumennya, dengan status kembali ke sana. |
@@ -145,6 +146,37 @@ Penawaran baru langsung terisi termin dan DP standar, jadi penawaran biasa tidak
 - Penawaran ber-DP yang ditandatangani pelanggan di portal menunggu pembayaran, jadi sales yang mengonfirmasinya bila DP ditransfer langsung.
 - Tagihan pekerjaan lapangan yang sudah selesai, bagian paket, hadiah promo, dan ongkos kirim tidak diperiksa.
 - Daftar penyetuju berlaku di semua perusahaan yang dapat dibuka orang itu.
+
+## Laporan Penjualan
+
+`clickerp_sales_marketing_report` — Target, hasil per sales, dan laporan bulanan yang dihitung dari dokumen yang sudah ada.
+
+**Letak:** Laporan Penjualan ▸ Dasbor Eksekutif · Laporan Tim · Scorecard Sales · Target · Laporan Terkunci
+
+**Cara memakai**
+
+1. Buka **Laporan Tim** atau **Scorecard Sales**. Angkanya langsung terisi dari penawaran, pesanan, faktur, dan pembayaran.
+2. Klik angka di tabel **Semua Metrik** untuk melihat dokumen pembentuknya.
+3. Isi **Target**: pilih salesnya, lalu isi angkanya. Metrik dan bobotnya sudah disusun menurut perannya. Bulan berikutnya cukup **Salin dari Periode Lalu**.
+4. Setelah bulannya berakhir, buka **Laporan Tim**, pilih bulannya, lalu klik **Kunci Periode**. Angkanya tersimpan permanen dan mendapat nomor.
+5. Klik **Minta Tanda Tangan** di laporan terkunci bila perlu disahkan Manajer dan Direktur.
+
+**Kemampuan**
+
+- Dibandingkan dengan target, periode lalu, dan tahun lalu
+- Dasbor Eksekutif menampilkan hal yang perlu diputuskan beserta langkahnya
+- Sales melihat hasilnya sendiri, ketua tim dan atasan melihat timnya, dan pimpinan melihat semuanya
+- Laba kotor hanya tampil bagi yang berhak melihat biaya
+- PDF, XLSX, dan CSV berisi angka yang sama dengan layar
+- Koreksi laporan terkunci dibuat sebagai revisi dengan alasan; versi lamanya tetap ada
+
+**Batasan saat ini**
+
+- Pesaing hanya tercatat bila disebut di pengajuan harga.
+- Cross-sell perlu kategori aksesori atau jasa kalibrasi dipilih dulu di **Konfigurasi ▸ Pengaturan Laporan**.
+- Kepuasan pelanggan hanya tersedia untuk seluruh perusahaan.
+
+Rumus, aturan skor, dan izin: [Laporan Penjualan & Pemasaran](../laporan-penjualan.md).
 
 ## Langganan
 

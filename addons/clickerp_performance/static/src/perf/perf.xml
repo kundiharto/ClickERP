@@ -34,6 +34,111 @@
         <p t-if="s.hint" class="ck-muted" t-out="s.hint"/>
     </t>
 
+    <!-- Isi halaman yang disusun server. Dipakai juga oleh Laporan Penjualan. -->
+    <t t-name="clickerp_performance.Sections">
+        <t t-foreach="d.sections" t-as="s" t-key="s_index">
+            <div t-if="s.type === 'notice'" class="wp-notice" role="status">
+                <span t-att-class="'wp-icon wp-' + s.tone"><LucideIcon name="s.icon" size="20"/></span>
+                <div><b t-if="s.title" t-out="s.title"/><p t-out="s.text"/></div>
+            </div>
+
+            <div t-elif="s.type === 'cards'" class="wp-cards">
+                <section t-foreach="s.items" t-as="c" t-key="c_index" class="ck-card">
+                    <t t-set="key" t-value="s_index + '-' + c_index"/>
+                    <div class="wp-card-top">
+                        <span t-att-class="'wp-icon wp-' + c.tone"><LucideIcon name="c.icon" size="18"/></span>
+                        <h2 t-out="c.label"/>
+                        <button t-if="c.formula" class="ck-info" t-on-click="() => this.toggle(key)" t-att-aria-expanded="this.state.open === key ? 'true' : 'false'" t-att-aria-label="'Cara menghitung ' + c.label" title="Cara menghitung"><LucideIcon name="'circle-help'" size="16"/></button>
+                    </div>
+                    <button t-if="c.action" class="wp-value ck-link" t-on-click="() => this.run(c.action)" t-out="c.display"/>
+                    <div t-else="" t-att-class="'wp-value' + (c.missing ? ' wp-missing' : '')" t-out="c.display"/>
+                    <span t-if="c.percent !== null and c.percent !== undefined" class="wp-track"><i t-att-class="'wp-fill wp-' + c.tone" t-att-style="this.width(c.percent)"/></span>
+                    <span t-if="c.change" t-att-class="'ck-pill ' + this.changeClass(c.change)" t-out="this.changeText(c.change)"/>
+                    <small t-if="c.note" class="ck-muted" t-out="c.note"/>
+                    <small t-if="this.state.open === key" class="wp-formula" t-out="c.formula"/>
+                </section>
+            </div>
+
+            <section t-elif="s.type === 'bars'" t-att-class="'ck-card' + (s.half ? ' wp-half' : '')">
+                <t t-call="clickerp_performance.Head"/>
+                <p t-if="!s.items.length" class="ck-muted" t-out="s.empty"/>
+                <ul t-else="" class="wp-bars">
+                    <li t-foreach="s.items" t-as="b" t-key="b_index">
+                        <button t-if="b.action" class="ck-link" t-on-click="() => this.run(b.action)" t-out="b.label"/><span t-else="" t-out="b.label"/>
+                        <span class="wp-track"><i t-att-class="'wp-fill wp-' + b.tone" t-att-style="this.width(b.value, s.max || this.top(s))"/><em t-if="s.mark" t-att-style="'left: ' + (100 * s.mark / this.top(s)) + '%'"/></span>
+                        <span class="wp-end" t-out="b.display"/>
+                        <small t-if="b.note" class="wp-note ck-muted" t-out="b.note"/>
+                    </li>
+                </ul>
+            </section>
+
+            <section t-elif="s.type === 'stack'" class="ck-card">
+                <t t-call="clickerp_performance.Head"/>
+                <p t-if="!s.rows.length" class="ck-muted" t-out="s.empty"/>
+                <t t-else="">
+                    <ul class="wp-bars">
+                        <li t-foreach="s.rows" t-as="r" t-key="r_index">
+                            <button t-if="r.action" class="ck-link" t-on-click="() => this.run(r.action)" t-out="r.label"/><span t-else="" t-out="r.label"/>
+                            <span class="wp-track wp-stack"><i t-foreach="r.parts" t-as="p" t-key="p_index" t-att-class="'wp-fill wp-' + p.tone" t-att-style="this.width(p.percent)" t-att-title="p.label + ': ' + p.display"/></span>
+                            <span class="wp-end" t-out="r.total"/>
+                        </li>
+                    </ul>
+                    <div class="wp-legend"><span t-foreach="s.legend" t-as="l" t-key="l.label"><i t-att-class="'ck-key wp-fill wp-' + l.tone"/><t t-out="l.label"/></span></div>
+                </t>
+            </section>
+
+            <section t-elif="s.type === 'trend'" class="ck-card">
+                <t t-call="clickerp_performance.Head"/>
+                <p t-if="!s.labels.length" class="ck-muted" t-out="s.empty"/>
+                <ScoreTrend t-else="" section="s"/>
+            </section>
+
+            <section t-elif="s.type === 'table'" class="ck-card">
+                <t t-call="clickerp_performance.Head"/>
+                <p t-if="!s.rows.length" class="ck-muted" t-out="s.empty"/>
+                <div t-else="" class="wp-table" tabindex="0" role="region" t-att-aria-label="s.title">
+                    <table>
+                        <thead><tr><th t-foreach="s.columns" t-as="col" t-key="col_index" scope="col" t-out="col"/></tr></thead>
+                        <tbody><tr t-foreach="s.rows" t-as="row" t-key="row_index"><td t-foreach="row" t-as="x" t-key="x_index"><t t-call="clickerp_performance.Cell"/></td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <div t-elif="s.type === 'clusters'" class="wp-clusters">
+                <section t-foreach="s.items" t-as="g" t-key="g.code" class="ck-card">
+                    <div class="wp-card-top"><span t-att-class="'wp-icon wp-' + g.tone"><LucideIcon name="g.icon" size="18"/></span><h2 t-out="g.label"/><span class="ck-pill ck-pill-neutral" t-out="g.people.length"/></div>
+                    <p t-if="!g.people.length" class="ck-muted">Tidak ada orang di kelompok ini.</p>
+                    <ul class="wp-people">
+                        <li t-foreach="g.people" t-as="p" t-key="p_index">
+                            <button class="ck-link" t-on-click="() => this.run(p.action)" t-out="p.name"/>
+                            <small class="ck-muted"><t t-if="p.department"><t t-out="p.department"/>. </t><t t-out="p.reason"/><t t-if="p.signals"> Tanda lain: <t t-out="p.signals"/>.</t></small>
+                        </li>
+                    </ul>
+                </section>
+            </div>
+
+            <section t-elif="s.type === 'timeline'" class="ck-card">
+                <t t-call="clickerp_performance.Head"/>
+                <div class="wp-lanes">
+                    <div t-foreach="s.lanes" t-as="l" t-key="l_index" class="wp-lane"><span t-out="l.label"/><span class="wp-track"><i t-foreach="l.segments" t-as="g" t-key="g_index" t-att-class="'wp-fill wp-' + l.tone" t-att-style="this.place(g)" t-att-title="g.title"/></span></div>
+                </div>
+                <ol class="wp-events">
+                    <li t-foreach="s.events" t-as="e" t-key="e_index"><time t-out="e.at"/><span t-att-class="'wp-chip wp-' + e.tone" t-out="e.label"/><span><t t-out="e.detail"/><small t-if="e.actor" class="ck-muted"> oleh <t t-out="e.actor"/></small></span></li>
+                </ol>
+            </section>
+
+            <section t-elif="s.type === 'component'" class="ck-card">
+                <t t-call="clickerp_performance.Head"/>
+                <t t-component="this.constructor.sections[s.component]" section="s"/>
+            </section>
+
+            <section t-elif="s.type === 'facts'" class="ck-card">
+                <t t-call="clickerp_performance.Head"/>
+                <dl class="wp-facts"><div t-foreach="s.items" t-as="f" t-key="f_index"><dt t-out="f.label"/><dd t-out="f.value"/></div></dl>
+            </section>
+        </t>
+    </t>
+
     <t t-name="clickerp_performance.Page">
         <div class="o_action ck-dashboard wp-page h-100 d-flex flex-column">
             <div class="ck-scroll"><div class="ck-page">
@@ -58,102 +163,7 @@
                 <div t-if="this.state.loading and !d" class="ck-card" aria-busy="true"><div class="ck-skeleton" aria-label="Memuat"><i/><i/><i/><i/></div></div>
 
                 <div t-if="d" t-att-class="'wp-sections' + (this.state.loading ? ' wp-busy' : '')">
-                    <t t-foreach="d.sections" t-as="s" t-key="s_index">
-                        <div t-if="s.type === 'notice'" class="wp-notice" role="status">
-                            <span t-att-class="'wp-icon wp-' + s.tone"><LucideIcon name="s.icon" size="20"/></span>
-                            <div><b t-if="s.title" t-out="s.title"/><p t-out="s.text"/></div>
-                        </div>
-
-                        <div t-elif="s.type === 'cards'" class="wp-cards">
-                            <section t-foreach="s.items" t-as="c" t-key="c_index" class="ck-card">
-                                <t t-set="key" t-value="s_index + '-' + c_index"/>
-                                <div class="wp-card-top">
-                                    <span t-att-class="'wp-icon wp-' + c.tone"><LucideIcon name="c.icon" size="18"/></span>
-                                    <h2 t-out="c.label"/>
-                                    <button t-if="c.formula" class="ck-info" t-on-click="() => this.toggle(key)" t-att-aria-expanded="this.state.open === key ? 'true' : 'false'" t-att-aria-label="'Cara menghitung ' + c.label" title="Cara menghitung"><LucideIcon name="'circle-help'" size="16"/></button>
-                                </div>
-                                <button t-if="c.action" class="wp-value ck-link" t-on-click="() => this.run(c.action)" t-out="c.display"/>
-                                <div t-else="" t-att-class="'wp-value' + (c.missing ? ' wp-missing' : '')" t-out="c.display"/>
-                                <span t-if="c.percent !== null and c.percent !== undefined" class="wp-track"><i t-att-class="'wp-fill wp-' + c.tone" t-att-style="this.width(c.percent)"/></span>
-                                <span t-if="c.change" t-att-class="'ck-pill ' + this.changeClass(c.change)" t-out="this.changeText(c.change)"/>
-                                <small t-if="c.note" class="ck-muted" t-out="c.note"/>
-                                <small t-if="this.state.open === key" class="wp-formula" t-out="c.formula"/>
-                            </section>
-                        </div>
-
-                        <section t-elif="s.type === 'bars'" t-att-class="'ck-card' + (s.half ? ' wp-half' : '')">
-                            <t t-call="clickerp_performance.Head"/>
-                            <p t-if="!s.items.length" class="ck-muted" t-out="s.empty"/>
-                            <ul t-else="" class="wp-bars">
-                                <li t-foreach="s.items" t-as="b" t-key="b_index">
-                                    <button t-if="b.action" class="ck-link" t-on-click="() => this.run(b.action)" t-out="b.label"/><span t-else="" t-out="b.label"/>
-                                    <span class="wp-track"><i t-att-class="'wp-fill wp-' + b.tone" t-att-style="this.width(b.value, s.max || this.top(s))"/><em t-if="s.mark" t-att-style="'left: ' + (100 * s.mark / this.top(s)) + '%'"/></span>
-                                    <span class="wp-end" t-out="b.display"/>
-                                    <small t-if="b.note" class="wp-note ck-muted" t-out="b.note"/>
-                                </li>
-                            </ul>
-                        </section>
-
-                        <section t-elif="s.type === 'stack'" class="ck-card">
-                            <t t-call="clickerp_performance.Head"/>
-                            <p t-if="!s.rows.length" class="ck-muted" t-out="s.empty"/>
-                            <t t-else="">
-                                <ul class="wp-bars">
-                                    <li t-foreach="s.rows" t-as="r" t-key="r_index">
-                                        <button t-if="r.action" class="ck-link" t-on-click="() => this.run(r.action)" t-out="r.label"/><span t-else="" t-out="r.label"/>
-                                        <span class="wp-track wp-stack"><i t-foreach="r.parts" t-as="p" t-key="p_index" t-att-class="'wp-fill wp-' + p.tone" t-att-style="this.width(p.percent)" t-att-title="p.label + ': ' + p.display"/></span>
-                                        <span class="wp-end" t-out="r.total"/>
-                                    </li>
-                                </ul>
-                                <div class="wp-legend"><span t-foreach="s.legend" t-as="l" t-key="l.label"><i t-att-class="'ck-key wp-fill wp-' + l.tone"/><t t-out="l.label"/></span></div>
-                            </t>
-                        </section>
-
-                        <section t-elif="s.type === 'trend'" class="ck-card">
-                            <t t-call="clickerp_performance.Head"/>
-                            <p t-if="!s.labels.length" class="ck-muted" t-out="s.empty"/>
-                            <ScoreTrend t-else="" section="s"/>
-                        </section>
-
-                        <section t-elif="s.type === 'table'" class="ck-card">
-                            <t t-call="clickerp_performance.Head"/>
-                            <p t-if="!s.rows.length" class="ck-muted" t-out="s.empty"/>
-                            <div t-else="" class="wp-table" tabindex="0" role="region" t-att-aria-label="s.title">
-                                <table>
-                                    <thead><tr><th t-foreach="s.columns" t-as="col" t-key="col_index" scope="col" t-out="col"/></tr></thead>
-                                    <tbody><tr t-foreach="s.rows" t-as="row" t-key="row_index"><td t-foreach="row" t-as="x" t-key="x_index"><t t-call="clickerp_performance.Cell"/></td></tr></tbody>
-                                </table>
-                            </div>
-                        </section>
-
-                        <div t-elif="s.type === 'clusters'" class="wp-clusters">
-                            <section t-foreach="s.items" t-as="g" t-key="g.code" class="ck-card">
-                                <div class="wp-card-top"><span t-att-class="'wp-icon wp-' + g.tone"><LucideIcon name="g.icon" size="18"/></span><h2 t-out="g.label"/><span class="ck-pill ck-pill-neutral" t-out="g.people.length"/></div>
-                                <p t-if="!g.people.length" class="ck-muted">Tidak ada orang di kelompok ini.</p>
-                                <ul class="wp-people">
-                                    <li t-foreach="g.people" t-as="p" t-key="p_index">
-                                        <button class="ck-link" t-on-click="() => this.run(p.action)" t-out="p.name"/>
-                                        <small class="ck-muted"><t t-if="p.department"><t t-out="p.department"/>. </t><t t-out="p.reason"/><t t-if="p.signals"> Tanda lain: <t t-out="p.signals"/>.</t></small>
-                                    </li>
-                                </ul>
-                            </section>
-                        </div>
-
-                        <section t-elif="s.type === 'timeline'" class="ck-card">
-                            <t t-call="clickerp_performance.Head"/>
-                            <div class="wp-lanes">
-                                <div t-foreach="s.lanes" t-as="l" t-key="l_index" class="wp-lane"><span t-out="l.label"/><span class="wp-track"><i t-foreach="l.segments" t-as="g" t-key="g_index" t-att-class="'wp-fill wp-' + l.tone" t-att-style="this.place(g)" t-att-title="g.title"/></span></div>
-                            </div>
-                            <ol class="wp-events">
-                                <li t-foreach="s.events" t-as="e" t-key="e_index"><time t-out="e.at"/><span t-att-class="'wp-chip wp-' + e.tone" t-out="e.label"/><span><t t-out="e.detail"/><small t-if="e.actor" class="ck-muted"> oleh <t t-out="e.actor"/></small></span></li>
-                            </ol>
-                        </section>
-
-                        <section t-elif="s.type === 'facts'" class="ck-card">
-                            <t t-call="clickerp_performance.Head"/>
-                            <dl class="wp-facts"><div t-foreach="s.items" t-as="f" t-key="f_index"><dt t-out="f.label"/><dd t-out="f.value"/></div></dl>
-                        </section>
-                    </t>
+                    <t t-call="clickerp_performance.Sections"/>
                 </div>
             </div></div>
         </div>

@@ -361,3 +361,7 @@ Tahap 1 dan H1 dibangun dan diuji di server dengan OmniCRM tiruan. Kirim otomati
 ## Status pembangunan: Kinerja Kerja (`clickerp_performance`)
 
 Dibangun: SLA, nilai kinerja, kapasitas, peta hambatan, analisis persetujuan, penilaian, dan API. Belum ada: metrik percakapan OmniCRM (OmniCRM belum menyediakan alamatnya), ekspor laporan PDF, pengukuran kinerja pada data besar. Rincian: [work-performance.md](work-performance.md).
+
+## Status pembangunan: Laporan Penjualan (`clickerp_sales_marketing_report`)
+
+Dibangun: target, skor, funnel, laba, piutang, retensi, konsentrasi, penguncian periode, tanda tangan, dan ekspor. Belum ada: pesaing pada penawaran yang kalah, kepuasan pelanggan per sales, saran di Insights, pengukuran kinerja pada data besar. Rincian: [laporan-penjualan.md](laporan-penjualan.md).

@@ -71,3 +71,21 @@ Rancangan yang disetujui: [Cetak biru](docs/insights/CETAK_BIRU_ACTION_CENTER.md
 | 1 | Penjualan dan piutang: registri, gerbang, status tindakan, WhatsApp, email, pengingat faktur, Buat Revisi, dan 4 aturan baru | Selesai dan dipasang 24 Desember 2026; belum diuji dengan layanan WhatsApp dan email nyata |
 | 2 | Operasional: prospek, permintaan harga, penagihan, pengiriman, stok, tagihan pemasok, dan layanan. [Rancangan](docs/insights/CETAK_BIRU_RILIS_2.md) | Selesai dan dipasang 24 Desember 2026; pengiriman email dan WhatsApp nyata belum diuji. Produksi tidak termasuk |
 | 3 | Otomasi terkendali lewat mesin otomasi yang sudah ada | Belum disetujui; tetap mati |
+
+## 2026-12-25 — Laporan Penjualan & Pemasaran
+
+Laporan membaca dokumen yang sudah ada dan tidak pernah meminta datanya diketik ulang. Alasan tiap keputusan ada di [audit arsitektur](SALES_MARKETING_REPORT_ARCHITECTURE_AUDIT.md), rumusnya di [laporan-penjualan](docs/laporan-penjualan.md).
+
+| Tahap | Isi | Keadaan |
+|---|---|---|
+| 0 | Audit sumber data dan pencocokan dengan modul yang ada | Selesai |
+| 1 | Mesin hitung, target, dan skor | Selesai |
+| 2 | Penguncian periode, nomor, dan revisi | Selesai |
+| 3 | Empat layar, PDF, XLSX, dan CSV | Selesai |
+| 4 | Tanda tangan dan gerbang persetujuan | Selesai; gerbangnya mati sejak awal |
+| 5 | Saran di Insights saat target tertinggal, isian pesaing pada penawaran yang kalah | Belum |
+
+### Langkah berikutnya
+
+1. Isi target bulan berjalan, lalu bandingkan hasilnya dengan laporan yang dipakai sekarang untuk satu bulan yang sudah berakhir.
+2. Putuskan apakah Direktur atau Pemilik perlu melihat laba kotor.

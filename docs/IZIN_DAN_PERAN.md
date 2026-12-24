@@ -16,7 +16,7 @@ Dibuat pada gelombang 1 perbaikan audit (temuan I-03, C-02). Modul: `clickerp_ro
 | Peran | Mengaktifkan |
 |---|---|
 | **Staf Penjualan & Pemasaran** | Penjualan (semua dokumen), pembuatan kontak, Otomasi Pemasaran, Email Massal, Sign, Janji Temu, Langganan (pengguna: **Tagih Sekarang**) |
-| **Manajer Penjualan** | Staf Penjualan + manajer Penjualan, serta melihat harga beli dan margin. Tidak otomatis menjadi Penyetuju Diskon |
+| **Manajer Penjualan** | Staf Penjualan + manajer Penjualan, serta melihat harga beli dan margin. Laporan Penjualan seluruh perusahaan, target, dan ekspornya. Tidak otomatis menjadi Penyetuju Diskon |
 | **Staf Pembelian & Gudang** | Pembelian (pengguna), Inventori (pengguna), pembuatan kontak |
 | **Akuntan** | Akuntansi penuh (laporan, bank, aset, anggaran, ...), ekspor data, Sign, pembuatan kontak, dan menarik order pembelian ke tagihan lewat **Isi Otomatis** (membaca order; tidak bisa membuat atau menghapusnya) |
 | **Supervisor Produksi** | Manufaktur, Inventori, Mutu (petugas), Planning (pengguna) |
@@ -25,7 +25,7 @@ Dibuat pada gelombang 1 perbaikan audit (temuan I-03, C-02). Modul: `clickerp_ro
 | **Manajer SDM** | Staf SDM + manajer Karyawan, Cuti, Payroll, Appraisal, Planning, **Perekrutan, Absensi**. Mengelola aturan Insights bidang SDM |
 | **Agen Layanan Pelanggan** | Helpdesk (agen), Proyek/Layanan Lapangan (pengguna), Planning, Janji Temu, pembuatan kontak, **CS Ringkasan Terbatas** |
 | **Manajer Layanan** | Agen + manajer Helpdesk, Proyek, Planning, Janji Temu |
-| **Direktur atau Pemilik** | Kinerja seluruh perusahaan, kebijakan SLA dan profil KPI, target, serta keputusan koreksi. Tidak membuka dokumen penjualan, gaji, atau Pengaturan; gabungkan dengan peran lain bila perlu. Mengelola semua aturan Insights dan melihat rekomendasi organisasi, terbatas pada dokumen yang boleh dibacanya. Membaca Product Intelligence tanpa biaya, dan memverifikasi data teknis produk |
+| **Direktur atau Pemilik** | Kinerja seluruh perusahaan, kebijakan SLA dan profil KPI, target, serta keputusan koreksi. Tidak membuka dokumen penjualan, gaji, atau Pengaturan; gabungkan dengan peran lain bila perlu. Mengelola semua aturan Insights dan melihat rekomendasi organisasi, terbatas pada dokumen yang boleh dibacanya. Membaca Product Intelligence tanpa biaya, dan memverifikasi data teknis produk. Melihat, mengekspor, dan mengunci Laporan Penjualan tanpa laba kotor, serta meminta tanda tangan lewat Sign |
 | **Administrator ClickERP** | Seluruh peran di atas + manajer Penjualan, Langganan, Pembelian, Akuntansi, Pemasaran, Persetujuan, Dokumen, Sign, Survei, **Penyetuju Harga** (versi penawaran komersial), dan **menu Pengaturan penuh** (`base.group_system`). Pengguna `admin` otomatis memilikinya. |
 
 **Risiko Administrator ClickERP.** Sejak Desember 2026 peran ini adalah administrator sistem: dapat mengubah hak siapa pun (termasuk dirinya), memasang atau mencopot modul, membaca kunci layanan dan server email, serta mengubah data teknis. Berikan hanya kepada orang yang memang mengelola sistem, bukan sebagai jalan pintas "bisa semua". Manajer bisnis cukup memakai gabungan peran manajer.
@@ -69,6 +69,8 @@ Product Intelligence menambah grup **PI — …** (Penjualan, Purchasing, Verifi
 **Riwayat PJ** (`clickerp_ownership`) tidak menambah grup. Koreksi pencatat pertama dan sumber lead hanya untuk **Manajer Penjualan**, dengan alasan wajib.
 
 **Kinerja Kerja** (`clickerp_performance`): setiap karyawan hanya melihat datanya sendiri. Atasan otomatis melihat bawahan langsung dan tidak langsung serta mengatur kapasitas timnya, dan kehilangan hak itu saat tidak lagi menjadi atasan; jangan mengisi grupnya manual. Staf SDM mengelola kapasitas dan kalender. Manajer SDM melihat seluruh perusahaan, menyetujui target, memutuskan koreksi, dan mengelola penilaian. Kebijakan dan penguncian periode ada pada Direktur atau Pemilik dan Administrator ClickERP. **Tidak ada yang bisa memutuskan koreksi untuk dirinya sendiri.** Tabel izinnya ada di [work-performance.md](work-performance.md#9-izin).
+
+**Laporan Penjualan** (`clickerp_sales_marketing_report`): setiap sales hanya melihat hasilnya sendiri. Ketua tim penjualan melihat timnya dan atasan melihat bawahannya, otomatis. Seluruh perusahaan, target, dan ekspor ada pada Manajer Penjualan; penguncian periode ada pada Direktur atau Pemilik dan Administrator ClickERP. Laba kotor mengikuti hak lihat biaya, jadi **Direktur tidak melihatnya** kecuali diberi grup biaya. Telusur dokumen menampilkan nomor, pelanggan, tanggal, dan nilai; membuka dokumennya tetap memerlukan hak atas dokumen itu. Tabel izinnya ada di [laporan-penjualan.md](laporan-penjualan.md#7-izin).
 
 **Sambungan Aplikasi AI** (`clickerp_mcp`) menambah grup **Pengguna Sambungan AI**. Grup ini tidak ada di paket peran mana pun dan tidak dimiliki Administrator secara otomatis, karena pemegangnya dapat mengirim data yang boleh ia baca ke penyedia AI luar. Aplikasi yang tersambung memakai hak pemiliknya; hanya pemilik dan `base.group_system` yang melihat dan mencabut koneksinya.
 

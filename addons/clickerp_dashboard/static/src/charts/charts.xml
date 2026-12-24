@@ -43,7 +43,7 @@
                 </g>
                 <g t-if="this.hover">
                     <line class="ck-crosshair" t-att-x1="this.hover.x" t-att-x2="this.hover.x" t-att-y1="this.box.top" t-att-y2="this.box.bottom"/>
-                    <circle t-if="this.props.showPrevious" class="ck-dot ck-dot-prev" r="4.5" t-att-cx="this.hover.x" t-att-cy="this.hover.py"/>
+                    <circle t-if="this.props.showPrevious and this.hover.py !== null" class="ck-dot ck-dot-prev" r="4.5" t-att-cx="this.hover.x" t-att-cy="this.hover.py"/>
                     <circle t-if="this.props.showCurrent" class="ck-dot" r="6" t-att-cx="this.hover.x" t-att-cy="this.hover.y"/>
                 </g>
             </svg>

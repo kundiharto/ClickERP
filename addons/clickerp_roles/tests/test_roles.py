@@ -6,12 +6,12 @@ from odoo.tests.common import TransactionCase
 MATRIX = {
     'role_sales': (
         ['base.group_user', 'sales_team.group_sale_salesman_all_leads', 'clickerp_marketing_automation.group_marketing_automation_user',
-         'clickerp_sign.group_sign_user', 'clickerp_appointment.group_appointment_user'],
-        ['account.group_account_user', 'hr.group_hr_user', 'clickerp_payroll.group_payroll_user', 'mrp.group_mrp_user',
+         'clickerp_sign.group_sign_user', 'clickerp_appointment.group_appointment_user', 'clickerp_sales_marketing_report.group_self'],
+        ['clickerp_sales_marketing_report.group_org', 'clickerp_sales_marketing_report.group_export', 'account.group_account_user', 'hr.group_hr_user', 'clickerp_payroll.group_payroll_user', 'mrp.group_mrp_user',
          'sales_team.group_sale_manager', 'clickerp_helpdesk.group_helpdesk_user']),
     'role_sales_manager': (
-        ['clickerp_roles.role_sales', 'sales_team.group_sale_manager', 'clickerp_pi_core.group_pi_cost'],
-        ['clickerp_pi_pricing.group_discount_approver', 'clickerp_pi_core.group_pi_pricing_approver', 'account.group_account_user', 'base.group_system']),
+        ['clickerp_roles.role_sales', 'sales_team.group_sale_manager', 'clickerp_pi_core.group_pi_cost', 'clickerp_sales_marketing_report.group_org', 'clickerp_sales_marketing_report.group_targets', 'clickerp_sales_marketing_report.group_export'],
+        ['clickerp_sales_marketing_report.group_lock', 'clickerp_pi_pricing.group_discount_approver', 'clickerp_pi_core.group_pi_pricing_approver', 'account.group_account_user', 'base.group_system']),
     'role_accountant': (
         ['account.group_account_user', 'base.group_allow_export', 'clickerp_sign.group_sign_user'],
         ['clickerp_payroll.group_payroll_user', 'hr.group_hr_user', 'mrp.group_mrp_user', 'account.group_account_manager']),
@@ -34,8 +34,8 @@ MATRIX = {
          'clickerp_planning.group_planning_manager', 'clickerp_performance.group_kpi_org', 'clickerp_performance.group_kpi_targets', 'clickerp_performance.group_kpi_reviews'],
         ['account.group_account_user', 'clickerp_helpdesk.group_helpdesk_user', 'clickerp_performance.group_kpi_policies']),
     'role_director': (
-        ['clickerp_performance.group_kpi_org', 'clickerp_performance.group_kpi_policies', 'clickerp_performance.group_kpi_adjustments'],
-        ['clickerp_performance.group_kpi_targets', 'clickerp_payroll.group_payroll_user', 'account.group_account_user', 'hr.group_hr_user', 'base.group_system']),
+        ['clickerp_performance.group_kpi_org', 'clickerp_performance.group_kpi_policies', 'clickerp_performance.group_kpi_adjustments', 'clickerp_sales_marketing_report.group_org', 'clickerp_sales_marketing_report.group_lock', 'clickerp_sales_marketing_report.group_export'],
+        ['clickerp_sales_marketing_report.group_admin', 'clickerp_pi_core.group_pi_cost', 'clickerp_performance.group_kpi_targets', 'clickerp_payroll.group_payroll_user', 'account.group_account_user', 'hr.group_hr_user', 'base.group_system']),
     'role_service': (
         ['clickerp_helpdesk.group_helpdesk_user', 'project.group_project_user', 'clickerp_planning.group_planning_user',
          'clickerp_appointment.group_appointment_user'],

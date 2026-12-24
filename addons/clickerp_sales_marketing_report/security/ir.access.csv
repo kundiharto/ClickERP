@@ -1,0 +1,21 @@
+id,name,model_id,group_id/id,operation,domain
+access_sales_target_self,sales.target.self,clickerp.sales.target,group_self,r,"['|', '|', ('user_id', '=', user.id), ('team_id.user_id', '=', user.id), ('user_id', 'in', user.work_team_user_ids.ids)]"
+access_sales_target_org,sales.target.org,clickerp.sales.target,group_org,r,
+access_sales_target_manage,sales.target.manage,clickerp.sales.target,group_targets,crud,"[(1, '=', 1)] if user.has_group('clickerp_sales_marketing_report.group_org') else ['|', '|', ('user_id', '=', user.id), ('team_id.user_id', '=', user.id), ('user_id', 'in', user.work_team_user_ids.ids)]"
+access_sales_target_company,sales.target.company,clickerp.sales.target,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_sales_target_line_self,sales.target.line.self,clickerp.sales.target.line,group_self,r,"['|', '|', ('target_id.user_id', '=', user.id), ('target_id.team_id.user_id', '=', user.id), ('target_id.user_id', 'in', user.work_team_user_ids.ids)]"
+access_sales_target_line_org,sales.target.line.org,clickerp.sales.target.line,group_org,r,
+access_sales_target_line_manage,sales.target.line.manage,clickerp.sales.target.line,group_targets,crud,"[(1, '=', 1)] if user.has_group('clickerp_sales_marketing_report.group_org') else ['|', '|', ('target_id.user_id', '=', user.id), ('target_id.team_id.user_id', '=', user.id), ('target_id.user_id', 'in', user.work_team_user_ids.ids)]"
+access_sales_target_line_company,sales.target.line.company,clickerp.sales.target.line,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_sales_target_line_cost,sales.target.line.cost,clickerp.sales.target.line,,crud,"[(1, '=', 1)] if user.has_group('clickerp_pi_core.group_pi_cost') else [('metric_key', 'not in', ('gross_profit', 'gm_pct'))]"
+access_sales_target_copy,sales.target.copy,clickerp.sales.target.copy,group_targets,crud,
+access_sales_report_org,sales.report.org,clickerp.sales.report,group_org,r,
+access_sales_report_lock,sales.report.lock,clickerp.sales.report,group_lock,crud,
+access_sales_report_company,sales.report.company,clickerp.sales.report,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_sales_snapshot_org,sales.snapshot.org,clickerp.sales.snapshot,group_org,r,
+access_sales_snapshot_company,sales.snapshot.company,clickerp.sales.snapshot,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_sales_report_policy_org,sales.report.policy.org,clickerp.sales.report.policy,group_org,r,
+access_sales_report_policy_lock,sales.report.policy.lock,clickerp.sales.report.policy,group_lock,ru,
+access_sales_report_policy_company,sales.report.policy.company,clickerp.sales.report.policy,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_sales_report_log_org,sales.report.log.org,clickerp.sales.report.log,group_org,r,
+access_sales_report_log_company,sales.report.log.company,clickerp.sales.report.log,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"

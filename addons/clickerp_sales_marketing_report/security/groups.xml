@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="privilege_sales_report" model="res.groups.privilege">
+        <field name="name">Laporan Penjualan</field>
+        <field name="sequence">12</field>
+        <field name="category_id" ref="base.module_category_sales"/>
+    </record>
+    <record id="group_self" model="res.groups">
+        <field name="name">Laporan Penjualan: Data Sendiri</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">Otomatis untuk pengguna Penjualan. Ketua tim penjualan dan atasan ikut melihat orang yang dipimpinnya, menurut data tim dan data karyawan.</field>
+    </record>
+    <record id="group_org" model="res.groups">
+        <field name="name">Laporan Penjualan: Seluruh Perusahaan</field>
+        <field name="implied_ids" eval="[(4, ref('group_self'))]"/>
+    </record>
+    <record id="group_targets" model="res.groups">
+        <field name="name">Laporan Penjualan: Kelola Target</field>
+        <field name="implied_ids" eval="[(4, ref('group_self'))]"/>
+        <field name="comment">Tanpa hak Seluruh Perusahaan, hanya untuk tim dan orang yang dipimpinnya, dan tidak untuk targetnya sendiri.</field>
+    </record>
+    <record id="group_export" model="res.groups">
+        <field name="name">Laporan Penjualan: Ekspor</field>
+        <field name="implied_ids" eval="[(4, ref('group_self'))]"/>
+        <field name="comment">PDF, XLSX, dan CSV. Isinya tetap sebatas data yang boleh dilihat.</field>
+    </record>
+    <record id="group_lock" model="res.groups">
+        <field name="name">Laporan Penjualan: Kunci Periode</field>
+        <field name="implied_ids" eval="[(4, ref('group_org'))]"/>
+    </record>
+    <record id="group_admin" model="res.groups">
+        <field name="name">Administrator Laporan Penjualan</field>
+        <field name="privilege_id" ref="privilege_sales_report"/>
+        <field name="implied_ids" eval="[(4, ref('group_targets')), (4, ref('group_export')), (4, ref('group_lock'))]"/>
+        <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+    <record id="sales_team.group_sale_salesman" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('group_self'))]"/>
+    </record>
+</odoo>

@@ -34,7 +34,8 @@
         <field name="sequence">15</field>
         <field name="privilege_id" ref="privilege_roles"/>
         <field name="implied_ids" eval="[(4, ref('role_sales')), (4, ref('sales_team.group_sale_manager')),
-            (4, ref('clickerp_pi_core.group_pi_cost'))]"/>
+            (4, ref('clickerp_pi_core.group_pi_cost')),
+            (4, ref('clickerp_sales_marketing_report.group_org')), (4, ref('clickerp_sales_marketing_report.group_targets')), (4, ref('clickerp_sales_marketing_report.group_export'))]"/>
     </record>
 
     <!-- Pembelian & Gudang -->
@@ -105,7 +106,8 @@
         <field name="privilege_id" ref="privilege_roles"/>
         <field name="implied_ids" eval="[(4, ref('base.group_user')), (4, ref('clickerp_performance.group_kpi_org')), (4, ref('clickerp_performance.group_kpi_policies')),
             (4, ref('clickerp_performance.group_kpi_adjustments')), (4, ref('clickerp_insights.group_insight_admin')),
-            (4, ref('clickerp_pi_measure.group_pi_self_verify'))]"/>
+            (4, ref('clickerp_pi_measure.group_pi_self_verify')), (4, ref('clickerp_sign.group_sign_user')),
+            (4, ref('clickerp_sales_marketing_report.group_lock')), (4, ref('clickerp_sales_marketing_report.group_targets')), (4, ref('clickerp_sales_marketing_report.group_export'))]"/>
     </record>
 
     <!-- Layanan pelanggan -->
@@ -150,7 +152,7 @@
             (4, ref('clickerp_pi_core.group_pi_pricing_approver')),
             (4, ref('clickerp_smartfill.group_smartfill_manager')),
             (4, ref('clickerp_pi_creative.group_pi_creative_manager')), (4, ref('clickerp_pi_content.group_pi_content_manager')),
-            (4, ref('clickerp_performance.group_kpi_admin')), (4, ref('role_director')),
+            (4, ref('clickerp_performance.group_kpi_admin')), (4, ref('clickerp_sales_marketing_report.group_admin')), (4, ref('role_director')),
             (4, ref('clickerp_wa_hub.group_wa_manager')), (4, ref('clickerp_wa_hub.group_wa_delete_dispatch_log'))]"/>
         <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
     </record>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sales_report_form_sign" model="ir.ui.view">
+        <field name="name">clickerp.sales.report.form.sign</field>
+        <field name="model">clickerp.sales.report</field>
+        <field name="inherit_id" ref="clickerp_sales_marketing_report.view_report_form"/>
+        <field name="arch" type="xml">
+            <button name="action_revise" position="before">
+                <button name="action_request_signature" type="object" string="Minta Tanda Tangan" invisible="status != 'closed_locked' or not is_latest" groups="clickerp_sign.group_sign_user"/>
+            </button>
+            <xpath expr="//sheet/div[hasclass('oe_title')]" position="before">
+                <div class="oe_button_box" name="button_box">
+                    <button name="action_open_sign_requests" type="object" class="oe_stat_button" icon="signature" invisible="not sign_request_count" groups="clickerp_sign.group_sign_user"><field name="sign_request_count" widget="statinfo" string="Tanda Tangan"/></button>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

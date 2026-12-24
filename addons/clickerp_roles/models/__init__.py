@@ -20,4 +20,5 @@ from . import insight_tasks
 from . import insight_bridge
 from . import insight_message
 from . import insight_setup
+from . import sales_report
 from . import session_info

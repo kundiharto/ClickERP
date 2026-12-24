@@ -178,3 +178,15 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - **Migrasi ✅** Idempoten, untuk pemasangan baru dan pemutakhiran.
 - **Sisa P1:** formulir produk bertab dan spesifikasi bertipe, pemindahan atribut angka lama ke Kemampuan, dan syarat angka terverifikasi (DK-30).
 - **Pelajaran:** OdooBot memegang grup Admin Produk, jadi `has_group` saja tidak cukup untuk membedakan keputusan orang dari proses otomatis.
+
+## 2026-12-25 — Laporan Penjualan & Pemasaran (`clickerp_sales_marketing_report`), branch `feat/sales-marketing-report-mvp`
+
+- **Audit ✅** `SALES_MARKETING_REPORT_ARCHITECTURE_AUDIT.md`, dicocokkan ulang dengan `master` 59b5d9f.
+- **Mesin hitung ✅** Satu tempat rumus untuk layar, PDF, XLSX, CSV, dan laporan terkunci. Memakai `Decimal`, `Asia/Jakarta`, dan tanpa AI.
+- **Target dan skor ✅** Bobot per peran, prorata, dan aturan untuk target nol, data kosong, dan data yang terlalu sedikit.
+- **Penguncian ✅** Atomik, bernomor, tidak bisa diubah di database, dengan revisi resmi.
+- **Layar ✅** Dasbor Eksekutif, Laporan Tim, Scorecard Sales, dan Target, dengan telusur ke dokumennya.
+- **Tanda tangan dan persetujuan ✅** Memakai Sign dan Persetujuan yang ada, dipasang di `clickerp_roles`. Gerbangnya mati sejak awal.
+- **Belum:** isian pesaing pada penawaran yang kalah, saran di Insights, dan bab tutorial bergambar.
+- **Migrasi:** dua kolom waktu di pesanan, terisi oleh sistem. Tidak ada skrip dan tidak ada data lama yang diubah.
+- **Pelajaran:** kolom tersimpan yang mengikuti kolom lain ditulis lewat `UPDATE` kedua, sehingga pemicu pengunci menolak barisnya sendiri. Riwayat kosong harus dikirim ke grafik sebagai kosong, bukan nol. Pembanding untuk periode berjalan harus sama panjangnya; bila tidak, setiap awal bulan tampak turun. Tes yang membuat PDF sungguhan harus memakai `allow_pdf_render()`; tanpa itu tesnya macet di database baru. Batas grup di templat Sign hanya cocok dengan grup yang diberikan langsung, jadi paket peran harus ikut disebut.

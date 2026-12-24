@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="paperformat_sales" model="report.paperformat">
+        <field name="name">Laporan Penjualan A4</field>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">14</field>
+        <field name="margin_bottom">16</field>
+        <field name="margin_left">12</field>
+        <field name="margin_right">12</field>
+        <field name="header_spacing">0</field>
+        <field name="dpi">96</field>
+    </record>
+
+    <record id="action_report_sales" model="ir.actions.report">
+        <field name="name">Laporan Penjualan</field>
+        <field name="model">res.company</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">clickerp_sales_marketing_report.report_sales</field>
+        <field name="paperformat_id" ref="paperformat_sales"/>
+        <field name="group_ids" eval="[(4, ref('base.group_system'))]"/>
+    </record>
+
+    <template id="report_sales">
+        <t t-call="web.html_container">
+            <t t-call="web.basic_layout">
+                <div class="page" style="font-size: 11px;">
+                    <table style="width: 100%; margin-bottom: 14px;"><tr>
+                        <td style="vertical-align: top;"><img t-if="company.logo" t-att-src="image_data_uri(company.logo)" style="max-height: 54px; max-width: 200px;" alt=""/><div style="font-weight: bold; font-size: 13px;" t-out="company.name"/><div t-out="company.partner_id._display_address(without_name=True).strip()" style="white-space: pre-line;"/></td>
+                        <td style="vertical-align: top; text-align: right;"><div style="font-size: 19px; font-weight: bold;">Laporan Penjualan &amp; Pemasaran</div><div style="font-size: 13px;"><t t-out="scope"/>, <t t-out="title"/></div><div t-if="number" style="font-size: 13px; font-weight: bold;" t-out="number"/><div t-if="draft" style="display: inline-block; margin-top: 6px; padding: 3px 12px; border: 2px solid #b45309; color: #b45309; font-weight: bold;">SEMENTARA</div></td>
+                    </tr></table>
+                    <table style="margin-bottom: 12px;"><tr t-foreach="heading" t-as="row"><td style="padding: 1px 16px 1px 0; color: #555;" t-out="row[0]"/><td t-out="row[1]"/></tr></table>
+                    <t t-foreach="tables" t-as="table">
+                        <div style="page-break-inside: auto; margin-bottom: 14px;">
+                            <div style="font-size: 13px; font-weight: bold; margin-bottom: 4px;" t-out="table['title']"/>
+                            <table t-att-style="'width: 100%; border-collapse: collapse;' + (' font-size: 8px;' if len(table['columns']) &gt; 8 else '')">
+                                <thead><tr><th t-foreach="table['columns']" t-as="column" t-att-style="'border: 1px solid #999; background: #ede9fe; padding: 3px 5px; text-align: ' + ('right' if table['numeric'][column_index] else 'left')" t-out="column"/></tr></thead>
+                                <tbody><tr t-foreach="table['rows']" t-as="row" style="page-break-inside: avoid;"><td t-foreach="row" t-as="cell" t-att-style="'border: 1px solid #ccc; padding: 3px 5px; text-align: ' + ('right' if table['numeric'][cell_index] else 'left')" t-out="cell"/></tr></tbody>
+                            </table>
+                        </div>
+                    </t>
+                    <div t-if="notes" style="margin-bottom: 14px; page-break-inside: avoid;"><div style="font-weight: bold;">Catatan</div><div t-foreach="notes" t-as="note" t-out="note"/></div>
+                    <div t-if="signing" style="page-break-before: always; font-size: 13px;"><div style="font-size: 19px; font-weight: bold;">Lembar Pengesahan</div><div>Laporan Penjualan &amp; Pemasaran <t t-out="scope"/>, <t t-out="title"/></div><div>Nomor <b t-out="number"/></div></div>
+                    <table style="width: 100%; margin-top: 26px; page-break-inside: avoid;"><tr>
+                        <td t-foreach="signers" t-as="signer" style="width: 50%; text-align: center; vertical-align: top;"><div t-out="signer[0]"/><div style="height: 74px;"/><div style="display: inline-block; min-width: 200px; border-top: 1px solid #333; padding-top: 3px;" t-out="signer[1] or '(nama jelas)'"/></td>
+                    </tr></table>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

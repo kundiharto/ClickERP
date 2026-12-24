@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="clickerp_sales_marketing_report.Trend">
+        <t t-set="s" t-value="this.props.section"/>
+        <p t-if="s.empty" class="ck-muted">Belum ada faktur dalam 12 bulan ini.</p>
+        <t t-else="">
+            <AreaChart points="s.points" previous="s.previous" labels="s.labels" kind="'money'" currency="this.currency" name="'Penjualan bersih'" showPrevious="s.show_previous"/>
+            <details class="sr-details">
+                <summary>Lihat angkanya</summary>
+                <div class="wp-table" tabindex="0" role="region" t-att-aria-label="s.title">
+                    <table>
+                        <thead><tr><th t-foreach="s.table.columns" t-as="col" t-key="col_index" scope="col" t-out="col"/></tr></thead>
+                        <tbody><tr t-foreach="s.table.rows" t-as="row" t-key="row_index"><td t-foreach="row" t-as="x" t-key="x_index" t-out="x"/></tr></tbody>
+                    </table>
+                </div>
+            </details>
+        </t>
+    </t>
+
+    <t t-name="clickerp_sales_marketing_report.Page">
+        <div class="o_action ck-dashboard wp-page sr-page h-100 d-flex flex-column">
+            <div class="ck-scroll"><div class="ck-page">
+                <t t-set="d" t-value="this.state.data"/>
+                <div class="ck-toolbar">
+                    <button t-if="this.state.trail.length" class="ck-btn ck-btn-sm" t-on-click="() => this.back()">Kembali</button>
+                    <div class="ck-greeting"><h1 t-out="d ? d.title : 'Laporan Penjualan'"/><p t-if="d" t-out="d.subtitle"/></div>
+                    <div t-if="d" class="ck-toolbar-end">
+                        <span t-if="d.locked" class="ck-pill ck-pill-neutral" title="Angkanya sudah disimpan dan tidak berubah lagi">Terkunci</span>
+                        <select t-if="d.scopes.length" class="ck-select" aria-label="Untuk" t-on-change="(ev) => this.change({ scope: ev.target.value })">
+                            <option t-foreach="d.scopes" t-as="o" t-key="o.value" t-att-value="o.value" t-att-selected="o.value === d.scope" t-out="o.label"/>
+                        </select>
+                        <t t-if="d.page !== 'documents'">
+                            <select class="ck-select" aria-label="Jenis periode" t-on-change="(ev) => this.setKind(ev.target.value)">
+                                <option value="month" t-att-selected="d.period.kind === 'month'">Bulanan</option>
+                                <option value="quarter" t-att-selected="d.period.kind === 'quarter'">Kuartal</option>
+                                <option value="year" t-att-selected="d.period.kind === 'year'">Tahunan</option>
+                            </select>
+                            <select t-if="d.parts.length" class="ck-select" aria-label="Periode" t-on-change="(ev) => this.change({ number: ev.target.value })">
+                                <option t-foreach="d.parts" t-as="p" t-key="p.id" t-att-value="p.id" t-att-selected="p.id === d.period.number" t-out="p.name"/>
+                            </select>
+                            <select class="ck-select" aria-label="Tahun" t-on-change="(ev) => this.change({ year: ev.target.value })">
+                                <option t-foreach="d.years" t-as="y" t-key="y" t-att-value="y" t-att-selected="y === d.period.year" t-out="y"/>
+                            </select>
+                        </t>
+                        <t t-if="d.can_export">
+                            <button class="ck-btn ck-btn-sm" t-on-click="() => this.download('pdf')">PDF</button>
+                            <button class="ck-btn ck-btn-sm" t-on-click="() => this.download('xlsx')">XLSX</button>
+                            <button class="ck-btn ck-btn-sm" t-on-click="() => this.download('csv')">CSV</button>
+                        </t>
+                        <button t-if="d.can_lock" class="ck-btn ck-btn-sm" t-att-disabled="this.state.busy" t-on-click="() => this.lock(false)">Kunci Periode</button>
+                        <button t-if="d.can_revise" class="ck-btn ck-btn-sm" t-att-disabled="this.state.busy" t-on-click="() => this.lock(true)">Buat Revisi</button>
+                    </div>
+                </div>
+
+                <div t-if="this.state.error" class="ck-card" role="alert"><div class="ck-state"><p t-out="this.state.error"/><button class="ck-btn" t-on-click="() => this.load()">Coba lagi</button></div></div>
+                <div t-if="this.state.loading and !d" class="ck-card" aria-busy="true"><div class="ck-skeleton" aria-label="Memuat"><i/><i/><i/><i/></div></div>
+                <div t-if="d" t-att-class="'wp-sections' + (this.state.loading ? ' wp-busy' : '')"><t t-call="clickerp_performance.Sections"/></div>
+            </div></div>
+        </div>
+    </t>
+</templates>

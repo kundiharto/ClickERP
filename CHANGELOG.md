@@ -4,6 +4,12 @@
 
 Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak dicatat di sini; rinciannya ada di [riwayat commit](https://github.com/kundiharto/ClickERP/commits/master).
 
+## 25 Desember 2026
+
+**Baru**
+
+- **Laporan Penjualan & Pemasaran.** Target, hasil per sales, funnel, laba kotor, piutang, dan pelanggan yang berisiko berhenti, dihitung sendiri dari penawaran sampai pembayaran. Bulan yang sudah berakhir bisa dikunci, diberi nomor, ditandatangani, dan diunduh sebagai PDF, XLSX, atau CSV. [Panduan](docs/modul/penjualan-layanan.md#laporan-penjualan)
+
 ## 24 Desember 2026
 
 **Baru**

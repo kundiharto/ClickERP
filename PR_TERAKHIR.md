@@ -1,3 +1,46 @@
+# PR_TERAKHIR — Laporan Penjualan & Pemasaran (`clickerp_sales_marketing_report`, `clickerp_roles`)
+
+Cabang `feat/sales-marketing-report-mvp`, di atas `master` 59b5d9f. Belum digabung. Rincian: `docs/laporan-penjualan.md` dan `SALES_MARKETING_REPORT_ARCHITECTURE_AUDIT.md`.
+
+## Sudah ada sebelumnya dan dipakai ulang
+- Dokumen penjualan, faktur, pembayaran, stok, dan CRM; Riwayat PJ; versi penawaran; pengajuan diskon; kontak anti-duplikat; Sign; Persetujuan; kerangka layar Kinerja Kerja; grafik Dashboard.
+
+## Baru
+- Dasbor Eksekutif, Laporan Tim, Scorecard Sales, dan Target. Semua angka langsung dari dokumen, tanpa impor.
+- Satu mesin hitung untuk layar, PDF, XLSX, CSV, dan laporan terkunci.
+- Kunci periode dengan nomor, revisi resmi, dan catatan tindakan. Isinya tidak bisa diubah, juga lewat SQL.
+- Tanda tangan Manajer Penjualan lalu Direktur lewat Sign, dan gerbang persetujuan yang mati sejak awal.
+
+## Berubah di modul lain
+- `clickerp_performance`: kerangka layarnya bisa dipakai layar lain. Tampilannya sama.
+- `clickerp_dashboard`: menu Laporan Penjualan di sidebar, dan grafik yang tidak menggambar bulan tanpa riwayat sebagai nol.
+- `clickerp_roles`: hak laporan di paket Manajer Penjualan, Direktur atau Pemilik, dan Administrator.
+
+## Keterbatasan
+- Pesaing hanya diketahui dari pengajuan harga. Kepuasan pelanggan hanya untuk seluruh perusahaan. Cross-sell menunggu kategorinya dipilih.
+- Waktu pembatalan pesanan tercatat sejak modul dipasang; yang lama memakai perkiraan dan ditandai.
+- Faktur tidak punya riwayat penanggung jawab, jadi memakai sales yang tertulis di faktur.
+- Direktur atau Pemilik tidak melihat laba kotor kecuali diberi hak lihat biaya.
+- Belum ada saran di Insights dan bab tutorial bergambar.
+
+## Dampak pada data yang ada
+- Pesanan mendapat dua kolom waktu yang diisi sistem. Tidak ada skrip migrasi, dan tidak ada data yang diubah atau dihapus.
+
+## Hasil tes
+- Modul ini: 98 tes, 0 gagal.
+- Regresi modul terkait (Penawaran, Riwayat PJ, Kendali Penjualan, Kinerja Kerja, Dashboard, Insights, Langganan, Proyek): 348 tes, 0 gagal.
+- Paket peran dan integrasi: 327 tes, 1 gagal, yaitu `TestTickets.test_target`. Tes ini juga tercatat gagal di `master` (lihat catatan Proyek & Tugas di bawah). Uji ini pun berjalan dini hari WIB dan belum diulang siang hari. Modul lain tidak dijalankan ulang.
+- Setelah regresi, templat tanda tangan diperbaiki: pemegang paket peran semula ditolak membukanya, karena Sign hanya mengenali grup yang diberikan langsung. Lima tes jembatannya diulang di dua database, 0 gagal.
+- Pemasangan di database kosong: berhasil, 98 tes modul ini ditambah tes peran dan panduan lulus. Bahasa Indonesia harus dimuat lebih dulu (`--load-language=id_ID`, seperti di panduan instalasi).
+- **Salinan data harian:** Proyek lalu modul ini dipasang tanpa galat, dan pembaruan ulangnya juga. Pesanan dan faktur tidak berubah. Semua halaman dan ekspor terbuka, dan penguncian dicoba lalu dibatalkan. Penjualan bersih, jumlah faktur, dan SO sama dengan hitungan SQL terpisah. Datanya masih sangat sedikit, jadi ini belum membuktikan ketepatan pada pemakaian penuh.
+- Diperiksa di peramban sebagai administrator dengan data fiktif: tema terang dan gelap, lebar 375 px.
+- **Belum diuji:** peran selain administrator di peramban (hanya lewat tes), pengiriman tanda tangan lewat email, ribuan pesanan, dan banyak pengguna bersamaan.
+
+## Memasang
+Cadangkan database, lalu `-i clickerp_sales_marketing_report -u clickerp_performance,clickerp_dashboard,clickerp_roles`.
+
+---
+
 # PR_TERAKHIR — Proyek & Tugas (`clickerp_project`, `clickerp_roles`)
 
 Cabang `feat/kelola-kerja`, sudah disamakan dengan `master` f9f7273. Digabung ke `master` dan dipasang di database `clickerp` pada 25 Desember 2026 (cadangan: `~/ClickERP-backups/clickerp-20261225-0042-sebelum-proyek-db.dump` dan `-filestore.tar.gz`). Rincian: `docs/kelola-kerja/README.md` dan `docs/kelola-kerja/KEPUTUSAN.md`.

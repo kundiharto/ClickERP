@@ -21,6 +21,7 @@ Keterangan bukti: **K** = masih terlihat di kode saat daftar ini disusun. **L** 
 - Kinerja Kerja (`clickerp_performance`): SLA, nilai kinerja, beban kerja, dan peta hambatan; persetujuan berurutan dan delegasi.
 
 - Proyek & Tugas (`clickerp_project`): Pekerjaan Saya yang terisi dari dokumen, tugas titipan, serta linimasa dan batas per tahap yang mati sejak awal; panduan di [kelola-kerja/README.md](kelola-kerja/README.md).
+- Laporan Penjualan & Pemasaran (`clickerp_sales_marketing_report`): target, scorecard, laporan bulanan terkunci, dan dasbor eksekutif; panduan di [laporan-penjualan.md](laporan-penjualan.md).
 
 ## A. Cacat yang ditemukan 24 Desember 2026
 | No | Masalah | Bukti | Ukuran |
@@ -55,6 +56,7 @@ Keterangan bukti: **K** = masih terlihat di kode saat daftar ini disusun. **L** 
 | D16 | Mutu, Perawatan | Lembar kerja pemeriksaan, sampling | M |
 | D17 | Kurs | Kurs pajak mingguan dari Kementerian Keuangan untuk faktur pajak | S–M |
 | D18 | Kinerja Kerja | Metrik percakapan OmniCRM (menunggu alamatnya dibuat di OmniCRM), laporan PDF | M |
+| D20 | Laporan Penjualan | Isian pesaing pada penawaran yang kalah, saran di Insights saat target tertinggal, bab tutorial tersendiri dengan gambar | M |
 | D19 | Proyek & Tugas | Usulan langkah oleh AI, edit massal di daftar lain, kalender untuk dokumen bertenggat | M |
 
 ## E. Perlu dicoba dengan layanan atau alat nyata
@@ -67,6 +69,7 @@ Keterangan bukti: **K** = masih terlihat di kode saat daftar ini disusun. **L** 
 | E5 | Kecepatan dengan ribuan produk dan dokumen | Data uji besar |
 
 ## F. Menunggu keputusan pemilik
+- Laporan Penjualan: apakah Direktur atau Pemilik perlu melihat laba kotor; bawaannya tidak.
 - Target SLA, bobot KPI, dan ambang beban Kinerja Kerja; angka bawaannya hanya titik awal.
 - Penyetuju harga dan diskon, serta angka margin dan lantai harga (D11, B3).
 - Aturan komisi (D3).

@@ -47,6 +47,8 @@ export class ScoreTrend extends Component {
 export class WorkPerformance extends Component {
     static template = "clickerp_performance.Page";
     static components = { LucideIcon, ScoreTrend };
+    /** Komponen tambahan untuk bagian bertipe "component", diisi layar lain yang memakai kerangka ini. */
+    static sections = {};
     props = useProps({ ...standardActionServiceProps });
 
     setup() {
@@ -59,12 +61,17 @@ export class WorkPerformance extends Component {
         onMounted(() => this.load());
     }
 
+    /** Model yang menyusun halaman. Layar lain cukup menggantinya. */
+    get service() {
+        return "clickerp.work.dashboard";
+    }
+
     async load() {
         const request = ++this.request;
         this.state.loading = true;
         this.state.error = "";
         try {
-            const data = await this.orm.call("clickerp.work.dashboard", "get_page", [this.state.page, { ...this.state.params }]);
+            const data = await this.orm.call(this.service, "get_page", [this.state.page, { ...this.state.params }]);
             if (request === this.request) {
                 this.state.data = data;
                 this.env.config?.setDisplayName?.(data.title);

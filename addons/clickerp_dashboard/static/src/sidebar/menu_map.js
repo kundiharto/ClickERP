@@ -11,6 +11,7 @@ export const GROUPS = [
     { id: "sales", label: "Penjualan & Pemasaran", items: {
         "crm.crm_menu_root": ["handshake"],
         "sale.sale_menu_root": ["shopping-bag", "Penjualan"],
+        "clickerp_sales_marketing_report.menu_root": ["trending-up", "Laporan Penjualan"],
         "clickerp_subscriptions.menu_root": ["repeat"],
         "contacts.menu_contacts": ["contact"],
         "clickerp_pi_core.menu_pi_root": ["lightbulb"],

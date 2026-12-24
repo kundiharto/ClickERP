@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Panduan pengguna (standar: docs/STANDAR_PANDUAN_PENGGUNA.md) -->
+    <record id="guide_sales_target_empty" model="clickerp.guide.rule">
+        <field name="code">guide_sales_target_empty</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.sales.target')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('has_empty', '=', True)]</field>
+        <field name="level">action</field>
+        <field name="title">Isi angka targetnya</field>
+        <field name="body">Metrik dan bobot sudah disusun menurut perannya. Metrik dengan target nol tidak dinilai.</field>
+        <field name="steps">Isi kolom Target pada tiap metrik. Persentase ditulis apa adanya: 45 berarti 45%.
+Atau klik “Isi dari Hasil Periode Lalu” sebagai titik awal, lalu sesuaikan.
+Pastikan jumlah bobotnya 100%.</field>
+        <field name="highlight_buttons">action_fill_from_actual</field>
+    </record>
+    <record id="guide_sales_target_ready" model="clickerp.guide.rule">
+        <field name="code">guide_sales_target_ready</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.sales.target')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('has_empty', '=', False), ('is_active', '=', True)]</field>
+        <field name="level">info</field>
+        <field name="title">Target ini sedang dipakai</field>
+        <field name="body">Hasilnya dihitung otomatis dari penawaran, pesanan, faktur, dan pembayaran. Lihat di Laporan Tim atau Scorecard Sales.</field>
+    </record>
+    <record id="guide_sales_report_open" model="clickerp.guide.rule">
+        <field name="code">guide_sales_report_open</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.sales.report')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('status', '=', 'open_rolling')]</field>
+        <field name="level">action</field>
+        <field name="title">Periode siap dikunci</field>
+        <field name="body">Setelah dikunci, angkanya tidak berubah walau transaksinya diubah. Koreksi dibuat sebagai revisi.</field>
+        <field name="steps">Pastikan faktur dan pembayaran periode ini sudah lengkap.
+Isi kode perusahaan bila masih kosong. Cukup sekali.
+Klik “Kunci Sekarang”.</field>
+        <field name="highlight_buttons">action_lock</field>
+    </record>
+    <record id="guide_sales_report_locked" model="clickerp.guide.rule">
+        <field name="code">guide_sales_report_locked</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.sales.report')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('status', '=', 'closed_locked')]</field>
+        <field name="level">info</field>
+        <field name="title">Laporan ini sudah terkunci</field>
+        <field name="body">Klik “Buka Laporan” untuk melihat, mengunduh, atau mencetaknya.</field>
+        <field name="steps">Ada yang keliru? Perbaiki dokumennya, lalu klik “Buat Revisi” dan tulis alasannya.</field>
+        <field name="highlight_buttons">action_open_page</field>
+    </record>
+</odoo>

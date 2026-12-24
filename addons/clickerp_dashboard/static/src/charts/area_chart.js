@@ -2,7 +2,8 @@ import { Component, onMounted, onWillUnmount, proxy, signal, t, useProps } from 
 import { niceScale, round, smoothPath } from "./geometry";
 import { compact, full } from "../format";
 
-/** Grafik area dengan pembanding putus-putus, garis bantu + tooltip (tetikus, sentuh, dan tombol panah). */
+/** Grafik area dengan pembanding putus-putus, garis bantu + tooltip (tetikus, sentuh, dan tombol panah).
+ * Titik pembanding boleh null: bulan tanpa riwayat tidak digambar sebagai nol. */
 export class AreaChart extends Component {
     static template = "clickerp_dashboard.AreaChart";
     static nextId = 1;
@@ -62,7 +63,7 @@ export class AreaChart extends Component {
         return smoothPath(this.coords(this.props.points));
     }
     get previousLine() {
-        return smoothPath(this.coords(this.props.previous));
+        return smoothPath(this.coords(this.props.previous).filter((_, i) => this.props.previous[i] !== null));
     }
     get area() {
         const zero = round(this.y(0));
@@ -96,11 +97,11 @@ export class AreaChart extends Component {
         return {
             x: round(x),
             y: round(this.y(points[i])),
-            py: round(this.y(previous[i])),
+            py: previous[i] === null ? null : round(this.y(previous[i])),
             title: labels[i].title,
             prevTitle: labels[i].prev_title,
             value: full(points[i], kind, currency),
-            prevValue: full(previous[i], kind, currency),
+            prevValue: previous[i] === null ? "Belum ada riwayat" : full(previous[i], kind, currency),
             style: `left:${Math.min(Math.max(x - width / 2, 0), Math.max(this.state.width - width, 0))}px;` +
                 (this.y(main) > 130 ? `top:${round(this.y(main) - 16)}px;transform:translateY(-100%);` : `top:${round(this.y(main) + 18)}px;`),
         };

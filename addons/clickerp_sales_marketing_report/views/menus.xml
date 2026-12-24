@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_page_executive" model="ir.actions.client">
+        <field name="name">Dasbor Eksekutif</field>
+        <field name="tag">clickerp_sales_report</field>
+        <field name="params" eval="{'page': 'executive'}"/>
+    </record>
+    <record id="action_page_team" model="ir.actions.client">
+        <field name="name">Laporan Tim</field>
+        <field name="tag">clickerp_sales_report</field>
+        <field name="params" eval="{'page': 'team'}"/>
+    </record>
+    <record id="action_page_user" model="ir.actions.client">
+        <field name="name">Scorecard Sales</field>
+        <field name="tag">clickerp_sales_report</field>
+        <field name="params" eval="{'page': 'user'}"/>
+    </record>
+
+    <menuitem id="menu_root" name="Laporan Penjualan" sequence="12" web_icon="clickerp_sales_marketing_report,static/description/icon.png" groups="group_self"/>
+    <menuitem id="menu_executive" name="Dasbor Eksekutif" parent="menu_root" sequence="10" action="action_page_executive" groups="group_org"/>
+    <menuitem id="menu_team" name="Laporan Tim" parent="menu_root" sequence="20" action="action_page_team"/>
+    <menuitem id="menu_user" name="Scorecard Sales" parent="menu_root" sequence="30" action="action_page_user"/>
+    <menuitem id="menu_target" name="Target" parent="menu_root" sequence="40" action="action_target"/>
+    <menuitem id="menu_report" name="Laporan Terkunci" parent="menu_root" sequence="50" action="action_report" groups="group_org"/>
+    <menuitem id="menu_config" name="Konfigurasi" parent="menu_root" sequence="90" groups="group_lock"/>
+    <menuitem id="menu_config_policy" name="Pengaturan Laporan" parent="menu_config" sequence="10" action="action_policy"/>
+    <menuitem id="menu_config_log" name="Catatan Tindakan" parent="menu_config" sequence="20" action="action_log"/>
+</odoo>
