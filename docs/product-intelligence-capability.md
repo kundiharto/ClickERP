@@ -49,7 +49,7 @@ Master terisi sendiri saat `clickerp_pi_capability` dipasang. Untuk melengkapiny
 docker-compose run --rm --entrypoint python web /opt/odoo/odoo-bin --addons-path=/opt/odoo/addons,/mnt/clickerp-addons seed_catalog_master -c /etc/odoo/odoo.conf -d clickerp --db_password="$POSTGRES_PASSWORD"
 ```
 
-Tambahkan `--dry-run` untuk melihat hitungannya tanpa menyimpan. Perintah ini aman diulang: yang belum ada dibuat, kolom kosong dilengkapi, dan yang sudah diisi orang tidak pernah ditimpa. Kategori yang sudah ada tidak dipindahkan. Baris siap isi hanya dibuat untuk kategori yang belum punya sama sekali.
+Tambahkan `--dry-run` untuk melihat hitungannya tanpa menyimpan. Perintah ini aman diulang: yang belum ada dibuat, kolom kosong dilengkapi, dan yang sudah diisi orang tidak pernah ditimpa. Kategori yang sudah ada tidak dipindahkan. Kategori yang sudah digabung diwakili penggantinya. Baris siap isi hanya dibuat untuk kategori yang belum punya sama sekali.
 
 | Master | Jumlah |
 |---|---|
@@ -60,6 +60,8 @@ Tambahkan `--dry-run` untuk melihat hitungannya tanpa menyimpan. Perintah ini am
 | Metode · material · aplikasi · standar | 47 · 38 · 33 · 54 |
 
 Standar hanya memuat kode dan nama singkat. Isinya berhak cipta dan tidak disimpan.
+
+Satu istilah hanya menunjuk satu kategori katalog, jadi "Manometer" tidak bisa dibuat lagi di samping Pressure Gauge. Kategori buatan sendiri tetap boleh bernama sama di bawah induk yang berbeda.
 
 ### Konversi satuan
 

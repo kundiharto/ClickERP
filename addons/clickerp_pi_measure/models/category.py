@@ -30,7 +30,8 @@ class ProductCategory(models.Model):
         return found
 
     def _pi_check_terms(self, values, exclude=None):
-        same = self._pi_same_terms(values, exclude)
+        """Satu istilah menunjuk satu kategori katalog (yang berkode). Kategori buatan sendiri boleh bernama sama, seperti bawaan Odoo."""
+        same = self._pi_same_terms(values, exclude).filtered('code')
         if same:
             raise ValidationError(self.env._('Kategori ini sudah ada: %s. Pakai kategori itu, atau tambahkan nama ini sebagai sinonimnya.',
                                              ', '.join(same[:3].mapped('complete_name'))))

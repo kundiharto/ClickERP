@@ -126,5 +126,7 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - **Verifikasi ✅** Smart Four-Eyes, tercatat di `pi.decision`.
 - **Kategori ✅** Usulkan Kategori dengan pemeriksaan kemiripan.
 - **Kemampuan ✅** Seri dan varian, tempel datasheet, baris siap isi, dan pencarian lintas satuan.
+- **Penggabungan ✅** Produk dan kategori yang digabung membawa kemampuan, preset, industri, kategori sekunder, dan sinonimnya. Seed ulang mengikuti kategori penggantinya.
+- **Data nyata ✅** Dipasang di salinan database `clickerp`: 35 detik tanpa galat. Produk, UoM, stok, pesanan, dan pembelian sebelum dan sesudahnya sama persis.
 - **P1–P3:** belum dikerjakan. Titik sambung industri di Inquiry ada di `docs/product-intelligence-capability.md`.
-- **Pelajaran:** `CHECK` bernilai NULL dianggap lolos, jadi kolom centang yang belum diisi perlu `IS TRUE`. Mengarsipkan lalu membuat rekaman pengganti butuh `flush_recordset()` di antaranya, karena indeks unik parsial memeriksa saat INSERT.
+- **Pelajaran:** `CHECK` bernilai NULL dianggap lolos, jadi kolom centang yang belum diisi perlu `IS TRUE`. Mengarsipkan lalu membuat rekaman pengganti butuh `flush_recordset()` di antaranya, karena indeks unik parsial memeriksa saat INSERT. Larangan nama kembar semula menolak semua kategori; tes inti Odoo menunjukkan itu terlalu ketat, jadi kini hanya kategori katalog yang dijaga.

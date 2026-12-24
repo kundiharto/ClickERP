@@ -22,6 +22,14 @@ class TestCategory(MeasureCommon):
         with self.assertRaisesRegex(AccessError, 'Usulkan Kategori'):
             self.env['product.category'].with_user(self.buyer).name_create('Alat Lain Lagi')
 
+    def test_own_categories_may_share_a_name(self):
+        """Seperti bawaan Odoo: "Aksesori" boleh ada di bawah dua induk. Yang dijaga hanya kategori katalog."""
+        Category = self.env['product.category'].with_user(self.admin_product)
+        first = Category.create({'name': 'Rak Kvartal', 'parent_id': self.category('pressure_gauge').id})
+        twin = Category.create({'name': 'Rak Kvartal'})
+        twin.name = 'rak kvartal'
+        self.assertEqual(self.env['product.category']._pi_same_terms(['Rak Kvartal']), first | twin)
+
     def test_admin_cannot_create_a_synonym_twin(self):
         Category = self.env['product.category'].with_user(self.admin_product)
         for name in ('Manometer', 'GAUGE  tekanan', 'pressure gauge'):
