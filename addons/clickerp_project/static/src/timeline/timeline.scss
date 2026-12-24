@@ -1,0 +1,33 @@
+// Linimasa proyek. Warna, radius, dan bayangan memakai token --ck-* dari clickerp_theme.
+.tl-page {
+    .tl-toolbar { margin-bottom: 14px; padding-top: 10px; flex-wrap: wrap; }
+    .tl-title { min-width: 0; h1 { margin: 0; font-size: 23px; font-weight: 700; letter-spacing: -.02em; color: var(--ck-text); } p { margin: 2px 0 0; } }
+    .tl-toggle { display: inline-flex; align-items: center; gap: 6px; margin: 0; min-height: 36px; font-size: 13px; color: var(--ck-text-2); }
+    .ck-card.tl-card { display: flex; flex-direction: row; gap: 0; align-items: flex-start; padding: 0; overflow: auto; max-height: 68vh; }
+    .tl-names { flex: none; width: 220px; position: sticky; left: 0; z-index: 4; background: var(--ck-surface); border-right: 1px solid var(--ck-border); }
+    .tl-corner, .tl-head { position: sticky; top: 0; height: 46px; background: var(--ck-surface); border-bottom: 1px solid var(--ck-border); z-index: 3; }
+    .tl-corner { display: flex; align-items: center; padding: 0 14px; font-weight: 600; font-size: 13px; color: var(--ck-text-2); }
+    .tl-name { display: flex; flex-direction: column; justify-content: center; width: 100%; height: 40px; padding: 0 14px; border: 0; background: none; text-align: left; color: var(--ck-text); line-height: 1.25; &:hover { background: var(--ck-surface-2); } }
+    .tl-name, .tl-loose-name { span, small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; } span { font-size: 13px; font-weight: 500; } small { font-size: 11.5px; color: var(--ck-text-2); } }
+    .tl-canvas { flex: none; position: relative; }
+    .tl-month { position: absolute; top: 4px; padding-left: 6px; font-size: 12px; font-weight: 600; color: var(--ck-text); white-space: nowrap; b { position: sticky; left: 226px; } }
+    .tl-tick { position: absolute; bottom: 3px; text-align: center; font-size: 11px; color: var(--ck-text-2); font-variant-numeric: tabular-nums; }
+    .tl-body { position: relative; }
+    .tl-cell { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--ck-border); opacity: .6; &.tl-weekend { background: var(--ck-surface-2); } }
+    .tl-today { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--ck-primary); }
+    .tl-mark { position: absolute; top: 0; bottom: 0; border-left: 2px dashed var(--ck-amber-ink); color: var(--ck-amber-ink); padding-left: 2px; line-height: 1; &.tl-reached { border-color: var(--ck-mint-ink); color: var(--ck-mint-ink); } }
+    .tl-links { position: absolute; inset: 0; pointer-events: none; path { fill: none; stroke: var(--ck-border-strong); stroke-width: 1.5; &.tl-clash { stroke: var(--ck-rose-ink); } } }
+    .tl-bar { position: absolute; height: 28px; display: flex; align-items: center; gap: 5px; padding: 0 10px; border-radius: var(--ck-radius-sm); font-size: 12.5px; font-weight: 500; white-space: nowrap; user-select: none; cursor: pointer; > span { overflow: hidden; text-overflow: ellipsis; }
+        &.tl-movable { cursor: grab; touch-action: none; &:active { cursor: grabbing; } } &:hover { box-shadow: var(--ck-shadow-hover); } &:focus-visible { outline: 2px solid var(--ck-primary); outline-offset: 2px; } }
+    // Batang pendek: nama ditulis di sebelahnya supaya tetap terbaca.
+    .tl-short { padding: 0; > span { position: absolute; left: calc(100% + 6px); overflow: visible; color: var(--ck-text); } > :not(span):not(.tl-edge) { margin: auto; } }
+    .tl-edge { position: absolute; top: 0; bottom: 0; width: 8px; cursor: ew-resize; touch-action: none; &.tl-left { left: 0; } &.tl-right { right: 0; } }
+    .tl-open { background: var(--ck-violet-soft); color: var(--ck-violet-ink); }
+    .tl-wait { background: var(--ck-amber-soft); color: var(--ck-amber-ink); }
+    .tl-late { background: var(--ck-rose-soft); color: var(--ck-rose-ink); }
+    .tl-done { background: var(--ck-mint-soft); color: var(--ck-mint-ink); }
+    .tl-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 10px 4px 18px; font-size: 12.5px; span { display: inline-flex; align-items: center; gap: 6px; } i { width: 12px; height: 12px; border-radius: 4px; border: 1px solid currentColor; } }
+    .tl-loose { padding: 14px 20px; h2 { font-size: 14px; margin: 0 0 6px; } ul { list-style: none; margin: 0; padding: 0; } li { display: flex; align-items: center; gap: 10px; padding: 6px 0; & + li { border-top: 1px solid var(--ck-border); } } }
+    .tl-loose-name { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; border: 0; background: none; text-align: left; color: var(--ck-text); padding: 4px 0; }
+}
+@media (max-width: 767.98px) { .tl-page { .ck-toolbar-end { flex-wrap: wrap; } .tl-names { width: 128px; } .tl-month b { left: 134px; } .tl-name { padding: 0 8px; } .tl-corner { padding: 0 8px; } } }

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_my_work" model="ir.actions.client">
+        <field name="name">Pekerjaan Saya</field>
+        <field name="path">pekerjaan-saya</field>
+        <field name="tag">clickerp_my_work</field>
+    </record>
+    <menuitem id="menu_root" name="Pekerjaan Saya" action="action_my_work" sequence="3" groups="base.group_user" web_icon="clickerp_project,static/description/icon.png"/>
+</odoo>

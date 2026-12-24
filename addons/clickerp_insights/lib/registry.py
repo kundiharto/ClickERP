@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 SUBJECTS, FACTS, PROCESSES, RELATED, EVENTS, ACTIONS, WORKFLOWS, CONTEXT = {}, {}, {}, {}, {}, {}, {}, []
 
 DOMAINS = [('sales', 'Penjualan'), ('sourcing', 'Sourcing dan Pemasok'), ('product', 'Produk'), ('pricing', 'Harga dan Persetujuan'), ('purchase', 'Pembelian'),
-           ('marketing', 'Markom dan Penerbitan'), ('finance', 'Keuangan'), ('people', 'SDM'), ('operation', 'Gudang dan Produksi'), ('service', 'Layanan'), ('system', 'Sistem')]
+           ('marketing', 'Markom dan Penerbitan'), ('finance', 'Keuangan'), ('people', 'SDM'), ('operation', 'Gudang dan Produksi'), ('service', 'Layanan'), ('work', 'Proyek dan Tugas'), ('system', 'Sistem')]
 # Jenis peristiwa: technical = kejadian teknis, domain = keadaan satu dokumen berubah, process = pekerjaan berpindah tahap atau tangan.
 EVENT_KINDS = [('technical', 'Teknis'), ('domain', 'Data bisnis'), ('process', 'Proses bisnis')]
 

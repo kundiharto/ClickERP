@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <data noupdate="1">
+        <record id="action_task" model="clickerp.insight.action">
+            <field name="code">task</field><field name="name">Buat tugas</field><field name="sequence">45</field><field name="icon">list-todo</field>
+            <field name="description">Membuat tugas yang tertaut ke dokumennya, dengan pelaksana dan tenggat.</field>
+        </record>
         <record id="category_insight_action" model="clickerp.approval.category">
             <field name="name">Tindakan Insights</field>
             <field name="description">Tindakan sensitif yang diajukan dari rekomendasi. Berjalan otomatis setelah disetujui, dengan izin pemohonnya.</field>

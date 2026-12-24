@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_task_form_origin" model="ir.ui.view">
+        <field name="name">project.task.form.origin</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//span[@id='end_button_box']" position="before">
+                <field name="origin_open" invisible="1"/>
+                <button name="action_open_origin" type="object" class="oe_stat_button" icon="description" invisible="not origin_open">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_value"><field name="origin_kind" nolabel="1"/></span>
+                        <span class="o_stat_text">Buka dokumen</span>
+                    </div>
+                </button>
+            </xpath>
+            <xpath expr="//field[@name='user_ids']" position="before">
+                <field name="origin_name" invisible="not origin_name"/>
+                <field name="close_with_origin" invisible="not origin_name"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_task_search_origin" model="ir.ui.view">
+        <field name="name">project.task.search.origin</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_search_form_base"/>
+        <field name="arch" type="xml">
+            <filter name="unassigned" position="after">
+                <filter string="Dari Dokumen" name="from_document" domain="[('pi_origin_model', '!=', False)]"/>
+            </filter>
+            <filter name="stage" position="after">
+                <filter string="Jenis Dokumen" name="group_origin_kind" context="{'group_by': 'origin_kind'}"/>
+            </filter>
+        </field>
+    </record>
+
+    <record id="view_task_list_origin" model="ir.ui.view">
+        <field name="name">project.task.list.origin</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_tree2"/>
+        <field name="arch" type="xml">
+            <field name="user_ids" position="before">
+                <field name="origin_name" optional="hide"/>
+            </field>
+        </field>
+    </record>
+
+    <!-- Daftar tugas milik satu dokumen -->
+    <record id="view_document_task_list" model="ir.ui.view">
+        <field name="name">project.task.list.document</field>
+        <field name="model">project.task</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list create="0" decoration-muted="is_closed">
+                <header><button name="action_new_from_list" type="object" string="Tambah Tugas" display="always" class="btn-primary"/></header>
+                <field name="is_closed" column_invisible="1"/>
+                <field name="name" string="Tugas"/>
+                <field name="user_ids" string="Pelaksana" widget="many2many_avatar_user"/>
+                <field name="date_deadline" string="Tenggat" widget="remaining_days" invisible="is_closed"/>
+                <field name="priority" widget="priority" optional="show" nolabel="1" width="80px"/>
+                <field name="stage_id" string="Tahap" optional="show"/>
+                <field name="state" string="Status"/>
+                <field name="project_id" string="Proyek" optional="hide"/>
+            </list>
+        </field>
+    </record>
+</odoo>

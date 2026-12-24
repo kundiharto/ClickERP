@@ -3,7 +3,7 @@
 <img src="docs/assets/hero.svg" alt="ClickERP: ERP yang menunjukkan langkah berikutnya" width="100%">
 
 <img alt="Status: pengembangan aktif" src="https://img.shields.io/badge/Status-pengembangan%20aktif-6552c8?style=flat-square">
-<img alt="Modul: 65" src="https://img.shields.io/badge/Modul-65-6552c8?style=flat-square">
+<img alt="Modul: 66" src="https://img.shields.io/badge/Modul-66-6552c8?style=flat-square">
 <img alt="Tes otomatis: 1.800+" src="https://img.shields.io/badge/Tes%20otomatis-1.800%2B-1d7a5c?style=flat-square">
 <img alt="Bahasa: Indonesia" src="https://img.shields.io/badge/Bahasa-Indonesia-3a62c8?style=flat-square">
 <img alt="Lisensi: LGPL-3" src="https://img.shields.io/badge/Lisensi-LGPL--3-5f6377?style=flat-square">
@@ -35,6 +35,7 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 
 Desember 2026:
 
+- **[Proyek & Tugas](docs/kelola-kerja/README.md)**: daftar kerja terisi dan kosong sendiri mengikuti dokumennya. Tugas hanya untuk pekerjaan titipan.
 - **[Insights](docs/insights/README.md)**: masalah dan peluang di dokumen yang berjalan ditemukan sendiri, lengkap dengan sebab, data pendukung, dan tindakan yang disarankan.
 - **[Kinerja Kerja](docs/modul/sdm.md#kinerja-kerja)**: ketepatan waktu, beban, dan hambatan terlihat dari pekerjaan yang sudah tercatat, tanpa lembar waktu.
 - **[Sambungan Aplikasi AI](docs/mcp.md)**: pakai aplikasi AI Anda dengan data ClickERP; setiap perubahan menunggu persetujuan Anda.
@@ -47,7 +48,7 @@ Desember 2026:
 
 ## Aplikasi
 
-65 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
+66 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
 
 <details open>
 <summary><b>💰&nbsp; Keuangan dan akuntansi</b> · 15 modul</summary>
@@ -111,11 +112,12 @@ Desember 2026:
 </details>
 
 <details>
-<summary><b>🗂️&nbsp; Produktivitas dan kolaborasi</b> · 6 modul</summary>
+<summary><b>🗂️&nbsp; Produktivitas dan kolaborasi</b> · 7 modul</summary>
 <br>
 
 | Modul | Fungsi | Dokumen |
 |:---|:---|:---:|
+| **Proyek & Tugas**<br><sub><code>clickerp_project</code></sub> | Pekerjaan Saya yang terisi sendiri dari dokumen, dan tugas titipan yang selesai bersama dokumennya | [Baca](docs/kelola-kerja/README.md) |
 | **Dokumen**<br><sub><code>clickerp_documents</code></sub> | Gudang dokumen, versi, hak akses, gabung/pisah PDF | [Baca](docs/modul/produktivitas.md#dokumen) |
 | **Spreadsheet**<br><sub><code>clickerp_spreadsheet</code></sub> | Lembar kerja yang terhubung ke data ClickERP | [Baca](docs/modul/produktivitas.md#spreadsheet) |
 | **Tanda Tangan Elektronik**<br><sub><code>clickerp_sign</code></sub> | Penandatangan berurutan, OTP, dan jejak audit | [Baca](docs/modul/produktivitas.md#tanda-tangan-elektronik) |

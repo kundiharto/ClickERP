@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="clickerp_project.TaskKanbanHeader" t-inherit="mail.RottingKanbanHeader" t-inherit-mode="primary">
+        <xpath expr="//div[hasclass('o_kanban_header_title')]" position="after">
+            <div t-if="this.wip.limit and (this.uiService.isSmall or !this.group.isFolded)" class="ck-wip" t-att-class="{ 'ck-wip-over': this.wipOver }" t-att-title="this.wipTitle">
+                <span t-out="this.group.count + ' / ' + this.wip.limit"/>
+                <span t-if="this.wipOver">Melebihi batas</span>
+            </div>
+        </xpath>
+    </t>
+</templates>

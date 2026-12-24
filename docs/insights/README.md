@@ -55,7 +55,7 @@ Pengelola hanya bisa mengubah aturan di bidang yang dipegangnya. Pembagiannya di
 
 ### Aturan bawaan
 
-22 aturan per dokumen sudah aktif, ditambah 56 ringkasan yang sudah ada sebelumnya. Semuanya bisa dijeda. Aturan per dokumen juga bisa diubah, dan pembaruan sistem tidak menimpa ubahan Anda.
+22 aturan per dokumen sudah aktif dan 3 aturan tugas dijeda, ditambah 56 ringkasan yang sudah ada sebelumnya. Semuanya bisa dijeda. Aturan per dokumen juga bisa diubah, dan pembaruan sistem tidak menimpa ubahan Anda.
 
 | Bidang | Yang diperiksa |
 |---|---|
@@ -66,6 +66,7 @@ Pengelola hanya bisa mengubah aturan di bidang yang dipegangnya. Pembagiannya di
 | Markom | Konten terancam lewat jadwal; materi terancam terlambat |
 | Keuangan | Faktur hampir jatuh tempo dari pelanggan yang sering telat |
 | SDM | Cuti hampir mulai tetapi belum diputuskan |
+| Proyek dan tugas | Tugas melewati tenggat, tanpa pelaksana, atau lama tertahan tugas lain. Dijeda sejak awal |
 | Semua pekerjaan | Pekerjaan yang diperkirakan terlambat |
 
 ## Tindakan yang tersedia
@@ -74,6 +75,7 @@ Pengelola hanya bisa mengubah aturan di bidang yang dipegangnya. Pembagiannya di
 |---|---|
 | Buka dokumen | Membuka dokumennya |
 | Buat aktivitas | Membuat pengingat bertenggat di dokumennya |
+| Buat tugas | Membuat tugas yang tertaut ke dokumennya, untuk orang yang Anda pilih |
 | Alihkan penanggung jawab | Mengganti penanggung jawab dokumen |
 | Minta bantuan atasan | Membuat aktivitas untuk atasan yang boleh membaca dokumennya |
 | Siapkan pesan | Membuka draf WhatsApp atau email. **Tidak pernah terkirim sendiri** |

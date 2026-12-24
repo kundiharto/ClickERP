@@ -59,6 +59,7 @@
 
 | Modul | Dokumen |
 |---|---|
+| `clickerp_project` | [Proyek & Tugas](kelola-kerja/README.md) · [catatan keputusan](kelola-kerja/KEPUTUSAN.md) |
 | `clickerp_documents` | [Dokumen](modul/produktivitas.md#dokumen) |
 | `clickerp_spreadsheet` | [Spreadsheet](modul/produktivitas.md#spreadsheet) |
 | `clickerp_sign` | [Tanda Tangan Elektronik](modul/produktivitas.md#tanda-tangan-elektronik) |

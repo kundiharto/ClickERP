@@ -20,6 +20,7 @@ PROCESSES = {
     'vendor_bill': ('Tagihan Pemasok', 'Dari draf sampai dibukukan', 0, 24, .5, {}),
     'helpdesk': ('Tiket Bantuan', 'Dari tiket masuk sampai selesai', 4, 24, 1, {}),
     'leave': ('Persetujuan Cuti', 'Dari cuti diajukan sampai diputuskan', 0, 16, .25, {}),
+    'task': ('Tugas Proyek', 'Dari tugas dibuat sampai ditandai selesai', 0, 24, 2, {'use_document_deadline': True}),
     'activity': ('Aktivitas', 'Dari aktivitas dijadwalkan sampai ditandai selesai', 0, 16, .5, {'use_document_deadline': True, 'activity_completion': True}),
 }
 # kode: (nama, untuk siapa, proses yang dinilai, indikator kualitas {ukuran: (bobot, batas)}, tambahan)
@@ -39,6 +40,9 @@ PROFILES = {
                 {'speed_weight': 50, 'throughput_weight': 20, 'quality_weight': 30, 'utilization_target': 40}),
 }
 
+# Terdaftar tetapi tidak diukur sampai dinyalakan di Kinerja Kerja ▸ Konfigurasi ▸ Proses yang Diukur: dokumennya sendiri sudah dihitung.
+OFF = ('task',)
+
 
 class PerformanceSetup(models.AbstractModel):
     _name = 'clickerp.performance.setup'
@@ -52,7 +56,7 @@ class PerformanceSetup(models.AbstractModel):
         for index, (code, (name, description, response, resolution, effort, extra)) in enumerate(PROCESSES.items(), 1):
             if code in processes:
                 continue
-            processes[code] = Process.create({'code': code, 'name': name, 'description': description, 'sequence': index * 10})
+            processes[code] = Process.create({'code': code, 'name': name, 'description': description, 'sequence': index * 10, 'active': code not in OFF})
             policy = Policy.create({'process_id': processes[code].id, 'company_id': False})
             Version.create({'policy_id': policy.id, 'state': 'active', 'effective_from': START, 'response_seconds': response * 3600, 'resolution_seconds': resolution * 3600,
                             'effort_seconds': round(effort * 3600), 'note': 'Bawaan. Sesuaikan dengan kesepakatan tim Anda.', **extra})

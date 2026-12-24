@@ -11,7 +11,11 @@ from . import purchase_match
 from . import inventory_view
 from . import core_translation
 from . import work_hooks
+from . import task_links
+from . import task_work
+from . import my_work_documents
 from . import insight_catalog
 from . import insight_processes
+from . import insight_tasks
 from . import insight_bridge
 from . import insight_setup

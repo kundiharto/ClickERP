@@ -8,7 +8,7 @@
     'author': 'ClickERP',
     'license': 'LGPL-3',
     'depends': [
-        'clickerp_dashboard', 'clickerp_performance',
+        'clickerp_dashboard', 'clickerp_performance', 'clickerp_project',
         'clickerp_account_reports', 'clickerp_account_asset', 'clickerp_account_budget', 'clickerp_account_closing',
         'clickerp_account_deferred', 'clickerp_l10n_id_tax', 'clickerp_account_followup', 'clickerp_account_loan', 'clickerp_bank_reconcile',
         'clickerp_payment_batch', 'clickerp_purchase_match', 'clickerp_currency_rate', 'clickerp_invoice_ai', 'clickerp_expense_ai', 'clickerp_payroll', 'clickerp_appraisals', 'clickerp_planning',

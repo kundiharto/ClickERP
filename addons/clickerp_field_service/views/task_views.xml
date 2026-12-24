@@ -6,16 +6,18 @@
         <field name="inherit_id" ref="project.view_task_form2"/>
         <field name="arch" type="xml">
             <xpath expr="//header" position="inside">
-                <field name="is_fsm" invisible="1"/><field name="fsm_timer_running" invisible="1"/><field name="fsm_navigation_url" invisible="1"/>
-                <button name="action_fsm_timer_start" type="object" string="Mulai Timer" class="btn-primary" invisible="not is_fsm or fsm_timer_running or state in ('1_done', '1_canceled')"/>
-                <button name="action_fsm_timer_stop" type="object" string="Hentikan Timer" invisible="not is_fsm or not fsm_timer_running"/>
-                <button name="action_fsm_navigate" type="object" string="Navigasi" invisible="not is_fsm or not fsm_navigation_url"/>
-                <button name="action_fsm_validate" type="object" string="Tandai Selesai" class="btn-success" invisible="not is_fsm or state in ('1_done', '1_canceled')"/>
-                <button name="action_fsm_create_invoice" type="object" string="Buat Pesanan/Faktur" invisible="not is_fsm or fsm_sale_order_id or not partner_id"/>
-                <button name="action_schedule_planning" type="object" string="Jadwalkan di Planning" invisible="not is_fsm or not fsm_start"/>
+                <field name="is_fsm" invisible="1"/>
+                <!-- Lembar kerja, waktu, dan material hanya terbaca oleh pemegang hak Proyek; pelaksana lain tetap bisa membuka tugasnya. -->
+                <field name="fsm_timer_running" invisible="1" groups="project.group_project_user"/><field name="fsm_navigation_url" invisible="1" groups="project.group_project_user"/>
+                <button name="action_fsm_timer_start" type="object" groups="project.group_project_user" string="Mulai Timer" class="btn-primary" invisible="not is_fsm or fsm_timer_running or state in ('1_done', '1_canceled')"/>
+                <button name="action_fsm_timer_stop" type="object" groups="project.group_project_user" string="Hentikan Timer" invisible="not is_fsm or not fsm_timer_running"/>
+                <button name="action_fsm_navigate" type="object" groups="project.group_project_user" string="Navigasi" invisible="not is_fsm or not fsm_navigation_url"/>
+                <button name="action_fsm_validate" type="object" groups="project.group_project_user" string="Tandai Selesai" class="btn-success" invisible="not is_fsm or state in ('1_done', '1_canceled')"/>
+                <button name="action_fsm_create_invoice" type="object" groups="project.group_project_user" string="Buat Pesanan/Faktur" invisible="not is_fsm or fsm_sale_order_id or not partner_id"/>
+                <button name="action_schedule_planning" type="object" groups="project.group_project_user" string="Jadwalkan di Planning" invisible="not is_fsm or not fsm_start"/>
             </xpath>
             <xpath expr="//notebook" position="inside">
-                <page string="Layanan Lapangan" name="fsm" invisible="not is_fsm">
+                <page string="Layanan Lapangan" name="fsm" invisible="not is_fsm" groups="project.group_project_user">
                     <group>
                         <group string="Jadwal &amp; Lokasi">
                             <field name="fsm_start"/><field name="fsm_end"/>

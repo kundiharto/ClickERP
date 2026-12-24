@@ -8,6 +8,9 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Baru**
 
+- **Pekerjaan Saya.** Daftar kerja yang terisi sendiri: penawaran yang belum dikirim, pembelian yang belum dikonfirmasi, tiket yang belum ditutup, persetujuan, dan lainnya. Barisnya hilang sendiri setelah dokumennya diproses. [Panduan](docs/kelola-kerja/README.md)
+- **Proyek & Tugas.** Titipkan pekerjaan ke rekan langsung dari 13 jenis dokumen. Tugasnya selesai sendiri saat dokumennya tuntas. [Panduan](docs/kelola-kerja/README.md#memakainya-sehari-hari)
+- **Linimasa proyek dan batas tugas per tahap** untuk proyek besar. Mati sejak awal; nyalakan di Pengaturan ▸ Proyek. [Panduan](docs/kelola-kerja/README.md#untuk-proyek-besar-saja)
 - **Insights yang menjelaskan dan menyarankan tindakan.** Rekomendasi kini per dokumen: apa masalahnya, sebabnya, siapa yang memegangnya, dan tombol untuk menindaklanjutinya. Sales, pembelian, dan atasan mendapat saran yang berbeda untuk masalah yang sama. [Panduan](docs/insights/README.md)
 - **Aturan rekomendasi buatan sendiri.** Susun syarat tanpa kode, uji pada data nyata, lalu aktifkan. Setiap perubahan menjadi versi yang bisa dikembalikan. [Panduan](docs/insights/README.md#membuat-aturan-sendiri)
 - **Kinerja Kerja.** Ketepatan waktu, produktivitas, mutu, dan beban kerja dihitung dari dokumen yang memang sudah dikerjakan, tanpa lembar waktu. Waktu menunggu pelanggan, pemasok, atau persetujuan tidak dibebankan ke pelaksananya. [Panduan](docs/modul/sdm.md#kinerja-kerja) · [Tutorial](https://kundiharto.github.io/ClickERP/aplikasi/kinerja-kerja/)
@@ -19,6 +22,10 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Lebih baik**
 
+- **Status persetujuan tampil di dokumennya.** Tombol **Minta Persetujuan** tidak lagi tersembunyi di menu Tindakan.
+- **Penanggung jawab baru langsung dikabari** di inquiry, pencarian produk, penawaran pemasok, dan konten.
+- **Saringan antrean pribadi** di Tanda Tangan, Mutu, dan Janji Temu.
+- **Karyawan biasa bisa membuka dan menyelesaikan tugasnya** tanpa hak aplikasi Proyek. Sebelumnya formulirnya gagal dibuka.
 - **Modal dan margin tertutup** bagi peran yang tidak berhak, termasuk Staf Penjualan. Ada juga peran baru, Manajer Penjualan. [Izin dan peran](docs/IZIN_DAN_PERAN.md)
 - **Studio lewat AI menunggu persetujuan.** Laporan dan otomasi yang dibuat, diubah, atau dijeda dari chat AI baru berlaku setelah Anda setujui. [Panduan](docs/modul/fondasi.md#studio)
 - **Panduan formulir selalu mengikuti keadaan terbaru** setelah menekan tombol, menyimpan, atau pindah rekaman. Rekaman yang belum diberi nama kini juga mendapat panduan.
@@ -31,7 +38,7 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Perhatikan saat memperbarui**
 
-- Insights langsung menilai dokumen yang sedang berjalan. Tinjau 22 aturan bawaannya di Insights ▸ Aturan, dan pastikan atasan tiap karyawan terisi, karena merekalah penyetuju tindakan yang sensitif.
+- Insights langsung menilai dokumen yang sedang berjalan. Tinjau 22 aturan bawaan yang aktif di Insights ▸ Aturan, dan pastikan atasan tiap karyawan terisi, karena merekalah penyetuju tindakan yang sensitif.
 - Kinerja Kerja hanya mengukur dokumen yang bergerak setelah modulnya terpasang. Tinjau target bawaannya sebelum dipakai menilai orang.
 - Kurs Otomatis langsung menyala untuk perusahaan Rupiah yang kursnya tidak diisi sendiri dalam 90 hari terakhir. Matikan di Penagihan ▸ Konfigurasi ▸ Kurs Otomatis bila tidak diinginkan.
 - Pencocokan tagihan awalnya hanya menandai. Isi penyetujunya dulu sebelum memilih **Menahan pembayaran**.

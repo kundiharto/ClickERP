@@ -76,7 +76,10 @@
         <field name="arch" type="xml">
             <search>
                 <field name="name"/><field name="template_id"/><field name="signer_ids"/>
-                <filter name="to_sign" string="Untuk Ditandatangani" domain="[('state', '=', 'sent')]"/>
+                <filter name="mine" string="Menunggu Tanda Tangan Saya" domain="[('state', '=', 'sent'), ('signer_ids', 'any', [('state', '=', 'sent'), ('partner_id.user_ids', 'in', [uid])])]"/>
+                <filter name="to_sign" string="Menunggu Tanda Tangan" domain="[('state', '=', 'sent')]"/>
+                <filter name="late" string="Lewat Masa Berlaku" domain="[('state', '=', 'sent'), ('valid_until', '&lt;', context_today().strftime('%Y-%m-%d'))]"/>
+                <separator/>
                 <filter name="signed" string="Ditandatangani" domain="[('state', '=', 'signed')]"/>
                 <filter name="draft" string="Draf" domain="[('state', '=', 'draft')]"/>
                 <filter name="problem" string="Ditolak / Kedaluwarsa" domain="[('state', 'in', ('refused', 'expired'))]"/>

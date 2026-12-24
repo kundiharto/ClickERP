@@ -23,7 +23,7 @@ SCOPE_OPEN = ('idea', 'planned', 'drafting')
 class Content(models.Model):
     _name = 'pi.content'
     _description = 'Konten'
-    _inherit = ['mail.thread', 'mail.activity.mixin']
+    _inherit = ['pi.owner.mixin', 'mail.thread', 'mail.activity.mixin']
     _order = 'planned_date, id desc'
 
     name = fields.Char('Nomor', readonly=True, copy=False, default='Baru', index=True)

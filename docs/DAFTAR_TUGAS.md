@@ -20,6 +20,16 @@ Keterangan bukti: **K** = masih terlihat di kode saat daftar ini disusun. **L** 
 - Insights (`clickerp_insights`): rekomendasi per dokumen dengan alasan dan tindakan, Rule Studio, dan analitik; panduan di [insights/README.md](insights/README.md).
 - Kinerja Kerja (`clickerp_performance`): SLA, nilai kinerja, beban kerja, dan peta hambatan; persetujuan berurutan dan delegasi.
 
+- Proyek & Tugas (`clickerp_project`): Pekerjaan Saya yang terisi dari dokumen, tugas titipan, serta linimasa dan batas per tahap yang mati sejak awal; panduan di [kelola-kerja/README.md](kelola-kerja/README.md).
+
+## A. Cacat yang ditemukan 24 Desember 2026
+| No | Masalah | Bukti | Ukuran |
+|---|---|---|---|
+| A18 | Perubahan produk (ECO) bisa melewati tahap persetujuan dengan menggeser kartunya, dan penyetujunya tidak dikabari | K | S–M |
+| A19 | Surat penagihan tingkat terakhir dikirim ulang setiap hari | K | S |
+| A20 | Langganan yang gagal ditagih hanya tercatat di riwayatnya; tidak ada yang dikabari | K | S |
+| A21 | Menu Tindakan ▸ Minta Persetujuan dari daftar hanya memproses baris pertama | K | S |
+
 ## C. Teks dan tampilan
 | No | Masalah | Bukti | Ukuran |
 |---|---|---|---|
@@ -45,6 +55,7 @@ Keterangan bukti: **K** = masih terlihat di kode saat daftar ini disusun. **L** 
 | D16 | Mutu, Perawatan | Lembar kerja pemeriksaan, sampling | M |
 | D17 | Kurs | Kurs pajak mingguan dari Kementerian Keuangan untuk faktur pajak | S–M |
 | D18 | Kinerja Kerja | Metrik percakapan OmniCRM (menunggu alamatnya dibuat di OmniCRM), laporan PDF | M |
+| D19 | Proyek & Tugas | Usulan langkah oleh AI, edit massal di daftar lain, kalender untuk dokumen bertenggat | M |
 
 ## E. Perlu dicoba dengan layanan atau alat nyata
 | No | Yang diuji | Yang diperlukan |

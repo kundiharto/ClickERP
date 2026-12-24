@@ -61,6 +61,9 @@
         <field name="arch" type="xml">
             <search>
                 <field name="name"/><field name="email"/><field name="type_id"/><field name="user_id"/>
+                <filter name="mine" string="Janji Saya" domain="[('user_id', '=', uid)]"/>
+                <separator/>
+                <filter name="late" string="Lewat Jadwal, Belum Dikonfirmasi" domain="[('state', '=', 'pending'), ('start', '&lt;', context_today().strftime('%Y-%m-%d'))]"/>
                 <filter name="pending" string="Menunggu Konfirmasi" domain="[('state', '=', 'pending')]"/>
                 <filter name="confirmed" string="Dikonfirmasi" domain="[('state', '=', 'confirmed')]"/>
                 <filter name="upcoming" string="Mendatang" domain="[('start', '&gt;=', context_today().strftime('%Y-%m-%d'))]"/>

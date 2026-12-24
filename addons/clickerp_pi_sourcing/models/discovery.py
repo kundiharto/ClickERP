@@ -23,7 +23,7 @@ def normalize_key(text):
 class DiscoveryRequest(models.Model):
     _name = 'pi.discovery.request'
     _description = 'Permintaan Discovery'
-    _inherit = ['mail.thread', 'mail.activity.mixin']
+    _inherit = ['pi.owner.mixin', 'mail.thread', 'mail.activity.mixin']
     _order = 'priority desc, due_date, id desc'
 
     name = fields.Char('Nomor', readonly=True, copy=False, default='Baru', index=True)

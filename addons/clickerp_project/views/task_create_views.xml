@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_task_create_form" model="ir.ui.view">
+        <field name="name">clickerp.task.create.form</field>
+        <field name="model">clickerp.task.create</field>
+        <field name="arch" type="xml">
+            <form string="Buat Tugas">
+                <field name="res_model" invisible="1"/>
+                <field name="res_id" invisible="1"/>
+                <p class="text-muted mb-2">Tugas ini tertaut ke <field name="document_name" class="fw-bold d-inline" nolabel="1"/> dan muncul di halaman Pekerjaan Saya milik pelaksananya.</p>
+                <div class="oe_title">
+                    <label for="name"/>
+                    <h2><field name="name" placeholder="mis. Telepon pelanggan soal jadwal kirim" default_focus="1"/></h2>
+                </div>
+                <group>
+                    <group>
+                        <field name="user_ids" widget="many2many_avatar_user" options="{'no_create': True}"/>
+                        <field name="date_deadline"/>
+                        <field name="can_follow" invisible="1"/>
+                        <field name="close_with_origin" invisible="not can_follow"/>
+                    </group>
+                    <group>
+                        <field name="priority"/>
+                        <field name="project_id" groups="project.group_project_user" placeholder="Tindak Lanjut" options="{'no_create': True}"/>
+                    </group>
+                </group>
+                <div class="alert alert-warning" role="alert" invisible="not blind_names">
+                    <field name="blind_names" class="fw-bold d-inline" nolabel="1"/> tidak dapat membuka dokumen ini. Tugasnya tetap dibuat, jadi tulis yang perlu diketahui di Catatan.
+                </div>
+                <group>
+                    <field name="subtasks" placeholder="Satu langkah per baris (boleh dikosongkan)"/>
+                    <field name="note" placeholder="Hal yang perlu diketahui pelaksana (boleh dikosongkan)"/>
+                </group>
+                <footer>
+                    <button name="action_create" type="object" string="Buat Tugas" class="btn-primary" data-hotkey="q"/>
+                    <button name="action_create_open" type="object" string="Buat &amp; Buka" class="btn-secondary" data-hotkey="o"/>
+                    <button string="Batal" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

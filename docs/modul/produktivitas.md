@@ -6,6 +6,7 @@ Dokumen, tanda tangan, persetujuan, pengetahuan, dan jadwal tim di satu tempat.
 
 | Modul | Kegunaan |
 |---|---|
+| [Proyek & Tugas](../kelola-kerja/README.md) | Pekerjaan Saya yang terisi sendiri dari dokumen, dan tugas titipan yang selesai bersama dokumennya. |
 | [Dokumen](#dokumen) | Gudang dokumen perusahaan dengan hak akses dan versi. |
 | [Spreadsheet](#spreadsheet) | Spreadsheet yang terhubung langsung ke data ClickERP. |
 | [Tanda tangan elektronik](#tanda-tangan-elektronik) | Mengirim dokumen untuk ditandatangani dan melacak statusnya. |
@@ -94,6 +95,7 @@ Dokumen, tanda tangan, persetujuan, pengetahuan, dan jadwal tim di satu tempat.
 2. Penyetuju membuka daftar tinjauan, lalu **Setujui** atau **Tolak**.
 3. Berhalangan? Klik **Delegasikan** dan pilih rekan. Nama Anda tetap tercatat.
 4. Administrator dapat memasang gerbang agar transaksi tertentu menunggu persetujuan.
+5. Pada transaksi yang bergerbang, klik **Minta Persetujuan** di formulirnya. Statusnya tampil di bilah atas.
 
 **Kemampuan**
 

@@ -8,7 +8,7 @@ from odoo.addons.clickerp_ai.models.ai_tools import WRITE_DENIED_MODELS
 from odoo.addons.clickerp_insights.lib import registry
 from odoo.addons.clickerp_insights.models.insight_rules import RULES as SUMMARY_RULES
 from odoo.addons.clickerp_roles.models.insight_bridge import QUEUE
-from odoo.addons.clickerp_roles.models.insight_setup import CODE_RULES, DONE, RULES
+from odoo.addons.clickerp_roles.models.insight_setup import CODE_RULES, DONE, RULES, PAUSED
 from odoo.addons.clickerp_pi_core.models.util import internal
 from odoo.addons.clickerp_wa_hub.lib.guard import internal as wa_internal
 from odoo.exceptions import AccessError, UserError
@@ -124,7 +124,7 @@ class TestCatalog(AdapterCase):
         for spec in RULES:
             with self.subTest(rule=spec['code']):
                 rule = self.rule(spec['code'])
-                self.assertEqual((rule.state, rule.has_changes), ('active', False))
+                self.assertEqual((rule.state, rule.has_changes), ('paused' if spec['code'] in PAUSED else 'active', False))
                 self.assertEqual(sorted(rule.test_ids.mapped('expected')), [False, True])
                 rule.test_ids._run()
                 self.assertTrue(all(rule.test_ids.mapped('passed')))

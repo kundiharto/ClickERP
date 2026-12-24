@@ -169,6 +169,7 @@ Kinerja Saya · Tim (anggota, peta hambatan, beban kerja) · Organisasi (ringkas
 | Permintaan kreatif, konten, publikasi | Dibuat | Review atau persetujuan | Disetujui atau terbit |
 | Cuti | Diajukan. Jenis cutinya tidak dicatat | – | Diputuskan |
 | Persetujuan | Saat giliran tiap penyetuju tiba | – | Diputuskan atau didelegasikan |
+| Tugas proyek (mati sejak awal; nyalakan di Proses yang Diukur) | Dibuat dengan pelaksana. Tugas pribadi, tugas induk yang dipecah, dan tugas otomatis dari dokumen terukur dilewati | Tugas pendahulu | Ditandai selesai |
 | Aktivitas | Dijadwalkan. Dilewati bila dokumennya sudah diukur | – | Ditandai selesai |
 | Balasan WhatsApp | Pesan keluar | Pelanggan | Dibalas |
 

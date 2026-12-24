@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="message_owner_assigned" name="Kabar penanggung jawab baru">
+        <p>Anda sekarang menjadi penanggung jawab <t t-out="model_description or 'dokumen'"/> <b t-out="object.display_name"/>.</p>
+    </template>
+</odoo>

@@ -1,0 +1,76 @@
+"""Dokumen yang menunggu seseorang tampil sendiri di Pekerjaan Saya, dan hilang begitu dokumennya diproses.
+
+Statusnya dibaca langsung dari dokumen lewat `_work_state()` milik Kinerja Kerja, jadi tidak ada daftar kedua yang harus dirawat."""
+from datetime import date, datetime, timedelta
+
+from odoo import fields, models
+from odoo.addons.clickerp_insights.lib.registry import process_of
+
+from odoo.addons.clickerp_project.models.my_work import LIMIT
+
+STALE_DAYS = 90     # dokumen yang tidak disentuh selama ini dianggap ditinggalkan, bukan pekerjaan hari ini
+# model: (kolom penanggung jawab, syarat kasar supaya pencariannya ringan, label, langkah bila prosesnya belum terdaftar)
+DOCUMENTS = {
+    'pi.inquiry': ('owner_id', [('state', 'in', ('new', 'analyzing', 'matched'))], 'Inquiry', ''),
+    'pi.discovery.request': ('owner_id', [('state', 'not in', ('resolved', 'cannot_fulfill', 'cancelled'))], 'Pencarian produk', ''),
+    'pi.supplier.quotation': ('owner_id', [('state', '=', 'received')], 'Penawaran pemasok', 'Putuskan: terima atau tolak'),
+    'sale.order': ('user_id', [('state', '=', 'draft')], 'Penawaran', ''),
+    'purchase.order': ('user_id', [('state', '=', 'draft')], 'Pembelian', ''),
+    'account.move': ('create_uid', [('state', '=', 'draft'), ('move_type', '!=', 'entry')], 'Faktur', 'Periksa, lalu posting'),
+    'clickerp.helpdesk.ticket': ('user_id', [('closed', '=', False)], 'Tiket', 'Balas, lalu selesaikan'),
+    'pi.creative.request': ('assignee_id', [('state', 'not in', ('review', 'approved', 'delivered', 'cancelled'))], 'Materi', ''),
+    'pi.content': ('owner_id', [('state', 'in', ('drafting', 'update_needed'))], 'Konten', ''),
+    'pi.publication': ('website_id.owner_id', [('state', '=', 'scheduled')], 'Publikasi', ''),
+}
+
+
+class MyWork(models.AbstractModel):
+    _inherit = 'clickerp.my.work'
+
+    def _documents(self, taken):
+        since = fields.Datetime.now() - timedelta(days=STALE_DAYS)
+        out = []
+        for model, (owner, domain, label, step) in DOCUMENTS.items():
+            if not self.env[model].has_access('read'):
+                continue
+            records = self.env[model].search([(owner, '=', self.env.uid), ('write_date', '>=', since), *domain], order='write_date desc, id desc', limit=LIMIT)
+            records = records.filtered(lambda r: (r._name, r.id) not in taken)
+            waiting, due = self._measured(records)
+            for record in records:
+                state = record.sudo()._work_state()     # keadaan terkini; catatan Kinerja Kerja dihitung sesudah transaksi, jadi bisa tertinggal sesaat
+                if not state or state['phase'] != 'active' or state.get('owner') != self.env.uid or record.id in waiting:
+                    continue
+                if 'approval_status' in record._fields and record.approval_status == 'pending':
+                    continue
+                out.append(self._item('document', f'{model}-{record.id}', self._document_title(record), self._as_day(state.get('deadline')) or due.get(record.id),
+                                      sub=self._next_step(record, step), chip='', origin=label if model != 'account.move' or record.is_sale_document(include_receipts=True) else 'Tagihan', model=model, res_id=record.id))
+        return out
+
+    def _measured(self, records):
+        """Dokumen yang sedang menunggu pihak lain, dan target selesainya bila sudah diukur."""
+        waiting, due = set(), {}
+        if records:
+            for work in self.env['clickerp.sla.instance'].sudo().search([('res_model', '=', records._name), ('res_id', 'in', records.ids), ('is_open', '=', True)]):
+                if work.phase != 'active':
+                    waiting.add(work.res_id)
+                elif work.due_at:
+                    due[work.res_id] = self._local_day(work.due_at)
+        return waiting, due
+
+    def _as_day(self, value):
+        return self._local_day(value) if isinstance(value, datetime) else value if isinstance(value, date) else None
+
+    def _document_title(self, record):
+        partner = record.partner_id.sudo().commercial_partner_id.name if 'partner_id' in record._fields and record.partner_id else ''
+        name = record.display_name or ''
+        return f'{name} · {partner}' if partner and partner not in name else name
+
+    def _next_step(self, record, step):
+        """Kalimat yang sama dengan halaman Rekomendasi, supaya petunjuknya tidak berbeda antarlayar."""
+        if 'approval_needed' in record._fields and record.approval_needed and record.approval_status in ('none', 'refused'):
+            return 'Klik “Minta Persetujuan”'
+        if step:
+            return step
+        process = process_of(record._name)
+        stage = process.stages.get(record.state) if process else None
+        return stage.step if stage else ''

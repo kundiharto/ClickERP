@@ -17,8 +17,7 @@ def at(day, hour, minute=0):
     return datetime(2027, 2, day, hour, minute)     # 1 Februari 2027 = Senin
 
 
-@tagged('post_install', '-at_install', 'clickerp_roles')
-class TestWorkHooks(TransactionCase):
+class WorkCase(TransactionCase):
 
     @classmethod
     def setUpClass(cls):
@@ -62,6 +61,10 @@ class TestWorkHooks(TransactionCase):
             'approver_ids': [(0, 0, {'user_id': u.id, 'required': True, 'sequence': i}) for i, u in enumerate(users)]})
         return self.env['clickerp.approval.request'].with_user(self.staff).create({'name': 'Uji', 'category_id': category.id, 'request_owner_id': self.staff.id,
                                                                                    'res_model': record._name if record else False, 'res_id': record.id if record else False})
+
+
+@tagged('post_install', '-at_install', 'clickerp_roles')
+class TestWorkHooks(WorkCase):
 
     # ------------------------------------------------------------------ dokumen
     def test_01_quotation_with_sequential_approval(self):

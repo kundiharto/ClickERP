@@ -37,7 +37,7 @@ Barang fisik: proses pengiriman dari menu Inventaris.</field>
         <field name="title">Permintaan pembelian belum dikonfirmasi</field>
         <field name="body">Pemasok belum menerima pesanan.</field>
         <field name="steps">Isi pemasok dan produk, lalu “Kirim PPw” ke pemasok atau langsung “Konfirmasi Order”.
-Bila perlu persetujuan, ajukan lewat “Minta Persetujuan” (Tindakan).</field>
+Bila tombol “Minta Persetujuan” tampil, klik itu dulu. Order baru bisa dikonfirmasi setelah disetujui.</field>
         <field name="highlight_buttons">button_confirm</field>
     </record>
     <record id="guide_po_toapprove" model="clickerp.guide.rule">

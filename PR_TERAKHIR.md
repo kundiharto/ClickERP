@@ -1,3 +1,41 @@
+# PR_TERAKHIR — Proyek & Tugas (`clickerp_project`, `clickerp_roles`)
+
+Cabang `feat/kelola-kerja`. Belum di-commit, belum digabung, dan belum dipasang. Rincian: `docs/kelola-kerja/README.md` dan `docs/kelola-kerja/KEPUTUSAN.md`.
+
+## Sudah ada sebelumnya dan dipertahankan
+- Tugas, subtugas, dependensi, milestone, dan papan dari aplikasi Proyek; Persetujuan; aktivitas; Kinerja Kerja; Insights. Kolom dokumen asal di tugas juga sudah ada, tetapi belum tampil di layar mana pun.
+
+## Baru
+- Pekerjaan Saya terisi sendiri dari 10 jenis dokumen, ditambah persetujuan, aktivitas, dan tugas. Barisnya hilang sendiri setelah dokumennya diproses.
+- Tugas titipan dari 13 jenis dokumen, dengan tautan dua arah. Tugasnya selesai sendiri saat dokumennya tuntas.
+- Tindakan **Buat tugas** di Insights.
+- **Tersedia tetapi mati sejak awal:** linimasa dan batas tugas per tahap (Pengaturan ▸ Proyek), pengukuran tugas (Kinerja Kerja ▸ Proses yang Diukur), dan tiga pengingat tugas (Insights ▸ Aturan).
+
+## Diperbaiki
+- Pelaksana tanpa hak aplikasi Proyek bisa menyelesaikan tugasnya. Formulirnya sebelumnya gagal dibuka karena bagian Layanan Lapangan.
+- Status dan tombol persetujuan tampil di pesanan pembelian, batch pembayaran, batch gaji, masa PPN, dan ECO.
+- Penanggung jawab baru dokumen Product Intelligence dikabari, sekali per pergantian.
+- Saringan pribadi di Tanda Tangan, Mutu, dan Janji Temu.
+- Semua halaman bisa digulir ke samping sejauh lebar sidebar. Penyebabnya satu elemen tersembunyi dari aplikasi situs web.
+
+## Keterbatasan
+- Dokumen yang tidak disentuh lebih dari 90 hari tidak tampil di Pekerjaan Saya. Pengiriman, produksi, lead, pelamar, dan cuti belum tampil sendiri.
+- Tugas titipan ditutup paling lama 30 menit setelah dokumennya tuntas.
+- Batas per tahap menghitung tugas yang tampil di papan, dan hanya memperingatkan.
+- Linimasa hanya untuk satu proyek, paling banyak 500 tugas.
+- Tindakan **Buat tugas** pada dua aturan lama (barang terlambat dan inquiry menunggu sourcing) hanya muncul di instalasi baru, karena pembaruan tidak menimpa aturan yang ada.
+
+## Hasil tes
+- Regresi seluruh 66 modul pada kode akhir, dibagi ke dua database: **2.024 tes, 0 gagal, 0 galat**. Garis dasar `master` sebelum perubahan: 1.977 tes, 0 gagal.
+@@PASANG@@
+- Diperiksa di peramban dengan data fiktif sebagai administrator, sales, dan staf pembelian: tema terang dan gelap, lebar 1280 dan 375 px, dan jendela setinggi 600 px. Yang dicoba langsung: membuat tugas dari pesanan, menyelesaikan dan menunda, menggeser dan menarik batang linimasa, dan meminta persetujuan. Peran lainnya hanya diperiksa lewat tes.
+- **Belum diuji:** salinan database harian, banyak pengguna bersamaan, proyek dengan ratusan tugas, dan menggeser linimasa dengan jari di ponsel nyata.
+
+## Memasang
+Cadangkan database, lalu `-i clickerp_project -u clickerp_approvals,clickerp_pi_core,clickerp_insights,clickerp_performance,clickerp_dashboard,clickerp_sign,clickerp_quality,clickerp_appointment,clickerp_field_service,clickerp_roles`.
+
+---
+
 # PR_TERAKHIR — ClickERP Insights (`clickerp_insights`, `clickerp_roles`)
 
 Digabung ke `master` dan dipasang di database `clickerp` pada 24 Desember 2026 (cadangan: `~/ClickERP-backups/clickerp-20261224-0832-sebelum-insights.dump` dan `-filestore.tar.gz`). Rincian: `docs/insights/README.md` dan `docs/insights/TEKNIS.md`.

@@ -11,6 +11,7 @@
         <record id="domain_people" model="clickerp.insight.domain"><field name="code">people</field><field name="name">SDM</field><field name="sequence">80</field></record>
         <record id="domain_operation" model="clickerp.insight.domain"><field name="code">operation</field><field name="name">Gudang dan Produksi</field><field name="sequence">90</field></record>
         <record id="domain_service" model="clickerp.insight.domain"><field name="code">service</field><field name="name">Layanan</field><field name="sequence">100</field></record>
+        <record id="domain_work" model="clickerp.insight.domain"><field name="code">work</field><field name="name">Proyek dan Tugas</field><field name="sequence">105</field></record>
         <record id="domain_system" model="clickerp.insight.domain"><field name="code">system</field><field name="name">Sistem</field><field name="sequence">110</field></record>
     </data>
 </odoo>

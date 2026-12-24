@@ -32,7 +32,7 @@ class InquiryChannel(models.Model):
 class Inquiry(models.Model):
     _name = 'pi.inquiry'
     _description = 'Inquiry Produk'
-    _inherit = ['mail.thread', 'mail.activity.mixin', 'clickerp.smartfill.mixin']
+    _inherit = ['pi.owner.mixin', 'mail.thread', 'mail.activity.mixin', 'clickerp.smartfill.mixin']
     _order = 'id desc'
 
     # Zero-Friction (docs/STANDAR_ZERO_FRICTION.md): penanda saja — tidak mengubah aturan bisnis

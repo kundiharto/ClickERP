@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_task_assignee_update,Pelaksana dan pembuat mengubah tugasnya,project.task,base.group_user,u,"['|', ('user_ids', 'in', user.id), ('create_uid', '=', user.id)]"
+access_task_create_wizard,Formulir buat tugas,clickerp.task.create,base.group_user,cru,"[('create_uid', '=', user.id)]"

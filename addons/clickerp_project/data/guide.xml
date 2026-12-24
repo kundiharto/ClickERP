@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Panduan pengguna (standar: docs/STANDAR_PANDUAN_PENGGUNA.md) -->
+    <record id="guide_task_from_document" model="clickerp.guide.rule">
+        <field name="code">guide_task_from_document</field>
+        <field name="model_id" search="[('model', '=', 'project.task')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('origin_open', '=', True), ('is_closed', '=', False), ('user_ids', 'in', uid)]</field>
+        <field name="level">action</field>
+        <field name="title">Tugas Anda untuk sebuah dokumen</field>
+        <field name="body">Kerjakan di dokumennya. Tugas ini selesai sendiri saat dokumennya tuntas, atau tandai selesai bila bagian Anda sudah beres lebih dulu.</field>
+        <field name="steps">Klik “Buka dokumen” di kanan atas.
+Bila bagian Anda sudah beres, ubah status tugas ini menjadi selesai.</field>
+        <field name="highlight_buttons">action_open_origin</field>
+    </record>
+</odoo>

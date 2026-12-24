@@ -11,6 +11,9 @@ class PurchaseOrder(models.Model):
     _name = 'purchase.order'
     _inherit = ['purchase.order', 'clickerp.approval.mixin']
 
+    def _approval_applicable(self):
+        return self.state in ('draft', 'sent', 'to approve')
+
     def button_confirm(self):
         self._approval_check()
         return super().button_confirm()
@@ -20,6 +23,9 @@ class BatchPayment(models.Model):
     _name = 'account.batch.payment'
     _inherit = ['account.batch.payment', 'clickerp.approval.mixin']
 
+    def _approval_applicable(self):
+        return self.state != 'reconciled'
+
     def action_generate_file(self):
         self._approval_check()
         return super().action_generate_file()
@@ -28,6 +34,9 @@ class BatchPayment(models.Model):
 class PayslipRun(models.Model):
     _name = 'hr.payslip.run'
     _inherit = ['hr.payslip.run', 'clickerp.approval.mixin']
+
+    def _approval_applicable(self):
+        return self.state == 'draft'
 
     def action_validate(self):
         self._approval_check()
@@ -39,10 +48,16 @@ class VatPeriod(models.Model):
     _inherit = ['clickerp.tax.vat.period', 'clickerp.approval.mixin']
     # action_close memanggil _approval_check() bila mixin tersedia (gerbang `gate_vat_period`, nonaktif bawaan)
 
+    def _approval_applicable(self):
+        return self.state != 'closed'
+
 
 class Eco(models.Model):
     _name = 'clickerp.eco'
     _inherit = ['clickerp.eco', 'clickerp.approval.mixin']
+
+    def _approval_applicable(self):
+        return self.state not in ('done', 'cancel')
 
     def action_apply(self):
         self._approval_check()

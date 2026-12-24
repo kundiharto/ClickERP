@@ -21,7 +21,7 @@ LINE_SYSTEM_FIELDS = {'supplierinfo_id', 'ai_checked'}
 class SupplierQuotation(models.Model):
     _name = 'pi.supplier.quotation'
     _description = 'Kutipan Pemasok'
-    _inherit = ['mail.thread', 'mail.activity.mixin']
+    _inherit = ['pi.owner.mixin', 'mail.thread', 'mail.activity.mixin']
     _order = 'received_at desc, id desc'
 
     name = fields.Char('Nomor', readonly=True, copy=False, default='Baru', index=True)

@@ -1,7 +1,21 @@
+from lxml import etree
+
 from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
 
 STATUS = [('none', 'Belum Diajukan'), ('pending', 'Menunggu'), ('approved', 'Disetujui'), ('refused', 'Ditolak')]
+
+
+def button_box(arch):
+    """Baris tombol ringkas di kepala formulir, dibuat bila belum ada. None untuk tampilan tanpa lembar isi. Dipakai mixin yang menyisipkan tombolnya sendiri."""
+    sheet = next(iter(arch.xpath('/form/sheet')), None) if arch.tag == 'form' else None
+    if sheet is None:
+        return None
+    box = next(iter(arch.xpath("/form/sheet//div[@name='button_box'][not(ancestor::field)]")), None)
+    if box is None:
+        box = etree.Element('div', {'class': 'oe_button_box', 'name': 'button_box'})
+        sheet.insert(0, box)
+    return box
 
 
 class ApprovalGate(models.Model):
@@ -42,6 +56,7 @@ class ApprovalMixin(models.AbstractModel):
     _description = 'Mixin Persetujuan Transaksi'
 
     approval_status = fields.Selection(STATUS, compute='_compute_approval_status', string='Status Persetujuan')
+    approval_needed = fields.Boolean(compute='_compute_approval_status', help='Transaksi ini harus disetujui sebelum dilanjutkan.')
 
     def _approval_requests(self):
         self.ensure_one()
@@ -59,6 +74,40 @@ class ApprovalMixin(models.AbstractModel):
     def _compute_approval_status(self):
         for rec in self:
             rec.approval_status = rec._approval_state() if rec.id else 'none'
+            rec.approval_needed = bool(rec.id) and rec._approval_applicable() and rec._approval_required()
+
+    def _approval_applicable(self):
+        """Apakah langkah yang dijaga masih di depan. Diisi model pemakainya supaya tombolnya tidak tampil pada transaksi yang sudah selesai."""
+        self.ensure_one()
+        return True
+
+    def action_view_approval(self):
+        self.ensure_one()
+        request = self._approval_requests()[:1]
+        if not request:
+            raise UserError(self.env._('Belum ada permintaan persetujuan untuk transaksi ini.'))
+        return {'type': 'ir.actions.act_window', 'res_model': request._name, 'res_id': request.id, 'views': [[False, 'form']]}
+
+    @api.model
+    def _get_view(self, view_id=None, view_type='form', **options):
+        """Status dan tombol persetujuan tampil di setiap formulir pemakai mixin, kecuali yang sudah punya tombolnya sendiri."""
+        arch, view = super()._get_view(view_id, view_type, **options)
+        box = button_box(arch) if view_type == 'form' and not arch.xpath("//button[@name='action_request_approval']") else None
+        if box is not None:
+            header = next(iter(arch.xpath('/form/header')), None)
+            if header is None:
+                header = etree.Element('header')
+                arch.insert(0, header)
+            header.insert(0, etree.fromstring("""
+                <button name="action_request_approval" type="object" string="Minta Persetujuan" class="btn-primary" invisible="not approval_needed or approval_status not in ('none', 'refused')"/>"""))
+            box.append(etree.fromstring("""
+                <button name="action_view_approval" type="object" class="oe_stat_button" icon="check_circle" invisible="approval_status == 'none'">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_value"><field name="approval_status" nolabel="1"/></span>
+                        <span class="o_stat_text">Persetujuan</span>
+                    </div>
+                </button>"""))
+        return arch, view
 
     def _approval_gate(self):
         self.ensure_one()
@@ -81,7 +130,7 @@ class ApprovalMixin(models.AbstractModel):
             if rec._approval_required() and rec._approval_state() != 'approved':
                 gate = rec._approval_gate()
                 raise UserError(self.env._(
-                    '%(rec)s memerlukan persetujuan "%(cat)s" sebelum dilanjutkan. Gunakan Tindakan ▸ Minta Persetujuan.',
+                    '%(rec)s memerlukan persetujuan "%(cat)s" sebelum dilanjutkan. Klik “Minta Persetujuan”.',
                     rec=rec.display_name, cat=gate.category_id.name))
 
     def action_request_approval(self):

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="clickerp_project.MyWork">
+        <div class="o_action ck-dashboard mw-page h-100 d-flex flex-column">
+            <div class="ck-scroll"><div class="ck-page mw-body">
+                <div class="ck-toolbar mw-toolbar">
+                    <div class="mw-title">
+                        <h1>Pekerjaan Saya</h1>
+                        <p class="ck-muted" aria-live="polite" t-out="this.state.data ? this.summary : 'Memuat…'"/>
+                    </div>
+                    <div class="ck-toolbar-end">
+                        <button class="ck-btn ck-btn-icon" aria-label="Segarkan" title="Segarkan" t-att-disabled="this.state.loading" t-on-click="() => this.load()"><LucideIcon name="'refresh-cw'" size="18"/></button>
+                    </div>
+                </div>
+
+                <div class="mw-controls">
+                    <div class="ck-segment" role="group" aria-label="Jenis pekerjaan">
+                        <button t-foreach="this.kinds" t-as="kind" t-key="kind.code" t-att-aria-pressed="this.state.kind === kind.code ? 'true' : 'false'" t-on-click="() => { this.state.kind = kind.code; }">
+                            <t t-out="kind.label"/> <span class="mw-count" t-out="this.count(kind.code)"/>
+                        </button>
+                    </div>
+                    <label class="mw-field"><LucideIcon name="'search'" size="16"/><input type="search" placeholder="Cari pekerjaan" aria-label="Cari pekerjaan" t-att-value="this.state.search" t-on-input="(ev) => { this.state.search = ev.target.value; }"/></label>
+                    <form class="mw-field mw-add" t-on-submit="(ev) => this.add(ev)">
+                        <LucideIcon name="'list-todo'" size="16"/>
+                        <input placeholder="Tambah tugas pribadi, lalu Enter" aria-label="Tambah tugas pribadi" t-att-value="this.state.draft" t-on-input="(ev) => { this.state.draft = ev.target.value; }"/>
+                    </form>
+                </div>
+
+                <div t-if="this.state.error" class="ck-card" role="alert"><div class="ck-state"><p t-out="this.state.error"/><button class="ck-btn" t-on-click="() => this.load()">Coba lagi</button></div></div>
+                <div t-elif="!this.state.data" class="ck-card" aria-busy="true"><div class="ck-skeleton" aria-label="Memuat"><i/><i/><i/><i/></div></div>
+                <t t-else="">
+                    <t t-set="groups" t-value="this.groups"/>
+                    <div t-if="!groups.length" class="ck-card"><div class="ck-state">
+                        <span class="ck-tile ck-mint"><LucideIcon name="'circle-check-big'" size="22"/></span>
+                        <p t-if="this.state.data.items.length">Tidak ada pekerjaan yang cocok. Ubah jenis atau kata carinya.</p>
+                        <p t-else="">Tidak ada yang menunggu Anda. Dokumen yang perlu Anda proses muncul di sini dengan sendirinya.</p>
+                    </div></div>
+                    <section t-foreach="groups" t-as="group" t-key="group.code" t-att-class="'ck-card mw-group mw-' + group.code">
+                        <h2><t t-out="group.label"/> <span class="mw-count" t-out="group.items.length"/></h2>
+                        <ul>
+                            <li t-foreach="group.items" t-as="item" t-key="item.key" t-att-class="this.state.busy === item.key ? 'mw-busy' : ''">
+                                <t t-set="kind" t-value="this.kindOf(item)"/>
+                                <button t-if="item.can_done" class="mw-check" t-att-disabled="!!this.state.busy" t-att-aria-label="'Tandai selesai: ' + item.title" title="Tandai selesai" t-on-click="() => this.done(item)"><LucideIcon name="'circle-check'" size="20"/></button>
+                                <span t-else="" class="mw-check mw-static" t-att-title="item.kind === 'document' ? 'Hilang sendiri setelah dokumennya diproses' : undefined"><LucideIcon name="kind.icon" size="18"/></span>
+                                <button class="mw-main" t-on-click="() => this.open(item)">
+                                    <span class="mw-name"><t t-out="item.title"/><span t-if="item.priority gt 1" class="ck-pill ck-pill-bad" t-out="item.priority === 3 ? 'Mendesak' : 'Tinggi'"/></span>
+                                    <span class="mw-sub">
+                                        <span t-att-class="'mw-kind ck-ink-' + kind.tone"><LucideIcon name="kind.icon" size="13"/> <t t-out="kind.label"/></span>
+                                        <span t-if="item.origin" class="mw-origin" t-out="item.origin"/>
+                                        <span t-if="item.sub" t-out="item.sub"/>
+                                        <span t-if="item.chip" t-out="item.chip"/>
+                                    </span>
+                                </button>
+                                <span t-if="item.date_label" t-att-class="'ck-pill ' + (item.bucket === 'late' ? 'ck-pill-bad' : 'ck-pill-neutral')" t-out="item.date_label"/>
+                                <span class="mw-actions">
+                                    <t t-if="item.can_snooze">
+                                        <button class="ck-btn ck-btn-sm" t-att-disabled="!!this.state.busy" title="Tunda satu hari" t-att-aria-label="'Tunda satu hari: ' + item.title" t-on-click="() => this.snooze(item, 1)">+1 hari</button>
+                                        <button class="ck-btn ck-btn-sm" t-att-disabled="!!this.state.busy" title="Tunda satu minggu" t-att-aria-label="'Tunda satu minggu: ' + item.title" t-on-click="() => this.snooze(item, 7)">+7 hari</button>
+                                    </t>
+                                    <button t-if="item.kind === 'document'" class="ck-btn ck-btn-sm" t-att-aria-label="'Kerjakan: ' + item.title" t-on-click="() => this.open(item)">Kerjakan</button>
+                                    <button t-if="item.kind === 'approval'" class="ck-btn ck-btn-sm" t-on-click="() => this.open(item)">Putuskan</button>
+                                </span>
+                            </li>
+                        </ul>
+                    </section>
+                    <p t-if="this.state.data.limited" class="ck-muted">Hanya 200 pekerjaan pertama per jenis yang ditampilkan.</p>
+                </t>
+            </div></div>
+        </div>
+    </t>
+</templates>

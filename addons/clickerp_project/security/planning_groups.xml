@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Mati sejak awal. Dinyalakan di Pengaturan ▸ Proyek bila ada proyek sungguhan, misalnya pameran atau instalasi besar. -->
+    <record id="group_project_planning" model="res.groups">
+        <field name="name">Perencanaan Proyek (linimasa dan batas tahap)</field>
+    </record>
+</odoo>

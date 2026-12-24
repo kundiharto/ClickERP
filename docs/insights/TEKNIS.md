@@ -35,6 +35,7 @@ flowchart LR
 | `clickerp_insights/models/{context,process,workspace}.py` | Penjawab konteks, pembaca proses, API layar |
 | `clickerp_roles/models/insight_catalog.py` | 17 jenis dokumen, fakta, dan tombol yang diizinkan |
 | `clickerp_roles/models/insight_processes.py` | 15 proses, hubungan antardokumen, 20 peristiwa |
+| `clickerp_roles/models/insight_tasks.py` | Tugas proyek: subjek, fakta, proses, dan tindakan `task` |
 | `clickerp_roles/models/insight_bridge.py` | Peristiwa, struktur organisasi, SLA, WhatsApp, persetujuan |
 | `clickerp_roles/models/insight_setup.py` | 22 aturan bawaan beserta kasus ujinya |
 

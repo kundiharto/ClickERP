@@ -101,6 +101,16 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - **Fase 6 — Dokumen ✅**
 - **Pelajaran:** aksi jendela yang dipanggil lewat `orm.call` harus membawa `views`; tanpa itu tombolnya gagal di peramban, padahal tes server lulus. `auth='bearer'` menolak sesi biasa, jadi pemanggil API wajib memakai kunci.
 
+## 2026-12-24 — Proyek & Tugas (`clickerp_project`, `clickerp_roles`), branch `feat/kelola-kerja`
+
+- **Audit ✅** Kode dibaca dulu, lalu 49 kemampuan dibandingkan: 19 dipertahankan, 13 dilewati, 17 dikerjakan atau dijadwalkan. `docs/kelola-kerja/KEPUTUSAN.md`.
+- **Tahap 1 ✅** Mixin tugas di 13 dokumen, hak pelaksana, dan Pekerjaan Saya. Kolom asal tugas yang sudah ada dipakai ulang; tidak ada tabel tugas kedua.
+- **Tahap 2 ✅** Tugas masuk Kinerja Kerja dan Insights, dengan pencegah hitung ganda.
+- **Tahap 3 ✅** Batas per tahap, linimasa, status persetujuan lewat mixin, saringan pribadi, dan kabar penanggung jawab baru.
+- **Tahap 3a ✅** Arah diubah atas masukan pemilik produk: fiturnya tidak boleh menambah klik. Daftar kerja terisi dari dokumen, tugas selesai bersama dokumennya, dan fitur perencanaan mati sejak awal.
+- **Dokumen ✅** `docs/kelola-kerja/`. Angka tes ada di `PR_TERAKHIR.md`.
+- **Pelajaran:** tombol di kepala daftar selalu mengirim id baris, jadi metodenya tidak boleh `@api.model`; tes yang memanggil metodenya langsung tidak menangkapnya. Templat kabar bawaan membaca `user_id`, sehingga dokumen ber-`owner_id` perlu templat sendiri. Tata letak linimasa yang salah juga hanya terlihat di peramban. Kelengkapan fitur bukan ukurannya: tanyakan dulu berapa klik yang bertambah bagi penggunanya.
+
 ## 2026-12-24 — ClickERP Insights (`clickerp_insights`, `clickerp_roles`), branch `feat/insights-engine`
 
 - **Fase 0 — Audit ✅** `docs/insights/CLICKERP_INSIGHTS_ARCHITECTURE_AUDIT.md`. Yang ada diperluas, bukan diganti.

@@ -19,6 +19,8 @@ $ck-rail: 76px;
 
 body.ck-sidebar-on { padding-left: $ck-side; transition: padding-left .24s var(--ck-ease); }
 body.ck-sidebar-on.ck-sidebar-rail { padding-left: $ck-rail; }
+// Elemen selebar halaman yang diposisikan terhadap jendela ikut tergeser padding di atas; tanpa ini seluruh halaman bisa digulir ke samping.
+body.ck-sidebar-on .o_fullscreen_indication { left: 0; right: 0; width: auto; }
 @media print { body.ck-sidebar-on { padding-left: 0 !important; } }
 
 .ck-brand {

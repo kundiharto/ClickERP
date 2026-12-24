@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="clickerp_project.Timeline">
+        <div class="o_action ck-dashboard tl-page h-100 d-flex flex-column">
+            <div class="ck-scroll"><div class="ck-page">
+                <div class="ck-toolbar tl-toolbar">
+                    <div class="tl-title">
+                        <h1 t-out="this.state.data ? this.state.data.project : 'Linimasa'"/>
+                        <p class="ck-muted">Geser batang untuk mengubah jadwal, atau tarik ujungnya untuk mengubah lamanya.</p>
+                    </div>
+                    <div class="ck-toolbar-end">
+                        <label class="tl-toggle"><input type="checkbox" t-att-checked="this.state.hideDone" t-on-change="(ev) => { this.state.hideDone = ev.target.checked; }"/> Sembunyikan yang selesai</label>
+                        <div class="ck-segment" role="group" aria-label="Skala">
+                            <button t-foreach="this.zooms" t-as="zoom" t-key="zoom.code" t-att-aria-pressed="this.state.zoom === zoom.code ? 'true' : 'false'" t-on-click="() => { this.state.zoom = zoom.code; }" t-out="zoom.label"/>
+                        </div>
+                        <button class="ck-btn" t-on-click="() => this.openTasks()"><LucideIcon name="'circle-check'" size="16"/> Daftar tugas</button>
+                        <button class="ck-btn ck-btn-icon" aria-label="Segarkan" title="Segarkan" t-att-disabled="this.state.loading" t-on-click="() => this.load()"><LucideIcon name="'refresh-cw'" size="18"/></button>
+                    </div>
+                </div>
+
+                <div t-if="this.state.error" class="ck-card" role="alert"><div class="ck-state"><p t-out="this.state.error"/><button class="ck-btn" t-on-click="() => this.load()">Coba lagi</button></div></div>
+                <div t-elif="!this.state.data" class="ck-card" aria-busy="true"><div class="ck-skeleton" aria-label="Memuat"><i/><i/><i/><i/></div></div>
+                <t t-else="">
+                    <t t-set="board" t-value="this.board"/>
+                    <div t-if="!board.bars.length" class="ck-card"><div class="ck-state">
+                        <span class="ck-tile ck-violet"><LucideIcon name="'calendar-range'" size="22"/></span>
+                        <p t-if="this.unscheduled.length">Belum ada tugas yang berjadwal. Klik “Mulai hari ini” pada tugas di bawah.</p>
+                        <p t-else="">Belum ada tugas terbuka di proyek ini.</p>
+                    </div></div>
+                    <div t-else="" class="ck-card tl-card" t-ref="this.card">
+                        <div class="tl-names">
+                            <div class="tl-corner">Tugas</div>
+                            <button t-foreach="board.bars" t-as="bar" t-key="bar.task.id" class="tl-name" t-att-title="bar.task.name" t-on-click="() => this.open(bar.task)">
+                                <span t-out="bar.task.name"/><small t-out="bar.task.people || 'Belum ada pelaksana'"/>
+                            </button>
+                        </div>
+                        <div class="tl-canvas" t-att-style="'width:' + board.width + 'px'">
+                            <div class="tl-head">
+                                <span t-foreach="board.months" t-as="month" t-key="month.key" class="tl-month" t-att-style="'left:' + month.left + 'px;width:' + month.width + 'px'"><b t-out="month.label"/></span>
+                                <span t-foreach="board.ticks" t-as="tick" t-key="tick.key" class="tl-tick" t-att-style="'left:' + tick.left + 'px;width:' + tick.width + 'px'" t-out="tick.label"/>
+                            </div>
+                            <div class="tl-body" t-att-style="'height:' + board.height + 'px'">
+                                <i t-foreach="board.ticks" t-as="tick" t-key="tick.key" class="tl-cell" t-att-class="{ 'tl-weekend': tick.weekend }" t-att-style="'left:' + tick.left + 'px;width:' + tick.width + 'px'"/>
+                                <i class="tl-today" title="Hari ini" t-att-style="'left:' + board.today + 'px'"/>
+                                <span t-foreach="board.milestones" t-as="mark" t-key="mark.id" class="tl-mark" t-att-class="{ 'tl-reached': mark.reached }" t-att-title="mark.name + ' · ' + mark.label" t-att-style="'left:' + mark.left + 'px'"><LucideIcon name="'flag'" size="13"/></span>
+                                <svg class="tl-links" t-att-width="board.width" t-att-height="board.height" aria-hidden="true">
+                                    <path t-foreach="board.links" t-as="link" t-key="link.key" t-att-d="link.d" t-att-class="{ 'tl-clash': link.clash }"/>
+                                </svg>
+                                <div t-foreach="board.bars" t-as="bar" t-key="bar.task.id" t-att-class="'tl-bar tl-' + this.tone(bar.task) + (bar.task.movable ? ' tl-movable' : '') + (bar.width &lt; 70 ? ' tl-short' : '')" t-att-style="this.barStyle(bar)"
+                                     role="button" tabindex="0" t-att-title="this.title(bar.task)" t-att-aria-label="this.title(bar.task)"
+                                     t-on-pointerdown="(ev) => this.grab(ev, bar, '')" t-on-pointermove="(ev) => this.pull(ev)" t-on-pointerup="(ev) => this.drop(ev, bar)" t-on-keydown="(ev) => this.keydown(ev, bar)">
+                                    <b t-if="bar.task.movable" class="tl-edge tl-left" t-on-pointerdown="(ev) => this.grab(ev, bar, 'start')" t-on-pointermove="(ev) => this.pull(ev)" t-on-pointerup="(ev) => this.drop(ev, bar)"/>
+                                    <LucideIcon t-if="bar.task.clash.length or bar.task.late" name="'triangle-alert'" size="13"/>
+                                    <span t-out="bar.task.name"/>
+                                    <b t-if="bar.task.movable" class="tl-edge tl-right" t-on-pointerdown="(ev) => this.grab(ev, bar, 'end')" t-on-pointermove="(ev) => this.pull(ev)" t-on-pointerup="(ev) => this.drop(ev, bar)"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tl-legend ck-muted">
+                        <span><i class="tl-open"/> Berjalan</span><span><i class="tl-wait"/> Menunggu tugas lain</span><span><i class="tl-late"/> Terlambat atau bentrok</span><span t-if="!this.state.hideDone"><i class="tl-done"/> Selesai</span>
+                    </div>
+                    <section t-if="this.unscheduled.length" class="ck-card tl-loose">
+                        <h2>Belum berjadwal <span class="ck-muted" t-out="this.unscheduled.length"/></h2>
+                        <ul>
+                            <li t-foreach="this.unscheduled" t-as="task" t-key="task.id">
+                                <button class="tl-loose-name" t-on-click="() => this.open(task)"><span t-out="task.name"/><small t-out="task.people || 'Belum ada pelaksana'"/></button>
+                                <button t-if="task.movable" class="ck-btn ck-btn-sm" t-att-aria-label="'Mulai hari ini: ' + task.name" t-on-click="() => this.schedule(task)">Mulai hari ini</button>
+                            </li>
+                        </ul>
+                    </section>
+                    <p t-if="this.state.data.truncated" class="ck-muted">Hanya 500 tugas pertama yang ditampilkan.</p>
+                </t>
+            </div></div>
+        </div>
+    </t>
+</templates>

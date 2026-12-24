@@ -173,6 +173,8 @@
                 <field name="product_id"/>
                 <field name="picking_id"/>
                 <field name="workorder_id"/>
+                <filter name="mine" string="Tugas Saya" domain="[('user_id', '=', uid)]"/>
+                <separator/>
                 <filter name="todo" string="Belum Diperiksa" domain="[('quality_state', '=', 'none')]"/>
                 <filter name="pass" string="Lulus" domain="[('quality_state', '=', 'pass')]"/>
                 <filter name="fail" string="Gagal" domain="[('quality_state', '=', 'fail')]"/>
@@ -291,6 +293,8 @@
             <search>
                 <field name="title"/><field name="name"/><field name="product_id"/><field name="team_id"/>
                 <filter name="mine" string="Tugas Saya" domain="[('user_id', '=', uid)]"/>
+                <separator/>
+                <filter name="open" string="Belum Selesai" domain="[('date_close', '=', False)]"/>
                 <group>
                     <filter name="by_reason" string="Penyebab" context="{'group_by': 'reason_id'}"/>
                     <filter name="by_product" string="Produk" context="{'group_by': 'product_id'}"/>

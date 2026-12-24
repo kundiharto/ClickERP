@@ -13,6 +13,7 @@
         'security/pi_security.xml',
         'security/ir.access.csv',
         'data/pi_data.xml',
+        'data/owner_templates.xml',
         'views/validity_views.xml',
         'views/offer_views.xml',
         'views/product_views.xml',

@@ -75,6 +75,7 @@ Mencabut peran mencabut seluruh paketnya (diuji). Pengguna yang butuh hak tambah
 - Matriks peran: grup yang harus dan tidak boleh dimiliki tiap peran.
 - Akses fungsional: mis. Agen Layanan tidak dapat membaca faktur/batch gaji; Akuntan tidak dapat membaca tiket Helpdesk; Staf SDM tidak dapat membaca pesanan penjualan.
 - Celah peran (`tests/test_role_gaps.py`): tiap hak di atas diuji dari dua sisi, yang boleh dan yang tidak boleh.
+- Pelaksana tugas (`tests/test_task_links.py`): karyawan tanpa hak aplikasi Proyek bisa menyelesaikan tugasnya sendiri, tetapi tidak bisa memindah proyek, mengganti dokumen terkait, atau melihat tugas orang lain.
 - Isolasi perusahaan: 16 model yang sebelumnya terbuka kini punya aturan perusahaan; diuji perilakunya pada Helpdesk, Planning, dan Mutu.
 - Pengayaan lead: tidak ada permintaan keluar secara bawaan, dan hanya domain email yang terkirim setelah saklarnya dinyalakan.
 

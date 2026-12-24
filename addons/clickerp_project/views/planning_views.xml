@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_task_type_form_limit" model="ir.ui.view">
+        <field name="name">project.task.type.form.limit</field>
+        <field name="model">project.task.type</field>
+        <field name="inherit_id" ref="project.task_type_edit"/>
+        <field name="arch" type="xml">
+            <field name="fold" position="before"><field name="task_limit" invisible="user_id" groups="clickerp_project.group_project_planning"/></field>
+        </field>
+    </record>
+    <record id="view_task_type_list_limit" model="ir.ui.view">
+        <field name="name">project.task.type.list.limit</field>
+        <field name="model">project.task.type</field>
+        <field name="inherit_id" ref="project.task_type_tree"/>
+        <field name="arch" type="xml">
+            <field name="fold" position="before"><field name="task_limit" optional="show" groups="clickerp_project.group_project_planning"/></field>
+        </field>
+    </record>
+    <record id="view_task_form_planned" model="ir.ui.view">
+        <field name="name">project.task.form.planned</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='user_ids']" position="after"><field name="planned_start" invisible="not project_id" groups="clickerp_project.group_project_planning"/></xpath>
+        </field>
+    </record>
+
+    <!-- Pintu masuk linimasa: kartu proyek, formulir proyek, dan tab di halaman tugas (tab disembunyikan sampai pengguna membukanya) -->
+    <record id="view_project_kanban_timeline" model="ir.ui.view">
+        <field name="name">project.project.kanban.timeline</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.view_project_card"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='card_menu_view']/div[1]" position="after">
+                <div role="menuitem" groups="clickerp_project.group_project_planning"><a name="action_timeline" type="object">Linimasa</a></div>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_project_form_timeline" model="ir.ui.view">
+        <field name="name">project.project.form.timeline</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_view_tasks']" position="after">
+                <button name="action_timeline" type="object" class="oe_stat_button" icon="calendar_clock" invisible="not id" groups="clickerp_project.group_project_planning">
+                    <div class="o_stat_info"><span class="o_stat_text">Linimasa</span></div>
+                </button>
+            </xpath>
+        </field>
+    </record>
+    <record id="embedded_timeline" model="ir.embedded.actions">
+        <field name="parent_res_model">project.project</field>
+        <field name="sequence">15</field>
+        <field name="name">Linimasa</field>
+        <field name="parent_action_id" ref="project.act_project_project_2_project_task_all"/>
+        <field name="python_method">action_timeline</field>
+        <field name="groups_ids" eval="[(6, 0, [ref('group_project_planning')])]"/>
+    </record>
+
+    <record id="res_config_settings_view_form_planning" model="ir.ui.view">
+        <field name="name">res.config.settings.form.project.planning</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="project.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='tasks_management']" position="inside">
+                <setting id="project_planning" help="Linimasa, tanggal mulai, dan batas tugas per tahap. Nyalakan hanya bila ada proyek besar, misalnya pameran atau instalasi.">
+                    <field name="group_project_planning"/>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

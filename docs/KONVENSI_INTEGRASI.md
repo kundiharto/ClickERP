@@ -10,12 +10,15 @@ Aturan yang membuat modul ClickERP bekerja sebagai satu sistem (hasil audit inte
 ## 2. Mixin dan layanan bersama
 | Kebutuhan | Pakai | Catatan |
 |---|---|---|
-| Menjaga aksi transaksi sampai disetujui | `clickerp.approval.mixin` (`_approval_check()` di awal aksi) + aturan di Persetujuan ▸ Konfigurasi ▸ Gerbang | Nonaktif bawaan (opt-in). Nominal memakai nilai mutlak. Hook `_clickerp_on_approval(request, state)` |
+| Menjaga aksi transaksi sampai disetujui | `clickerp.approval.mixin` (`_approval_check()` di awal aksi) + aturan di Persetujuan ▸ Konfigurasi ▸ Gerbang | Nonaktif bawaan (opt-in). Tombol dan status tampil sendiri di formulir; `_approval_applicable()` menentukan sampai kapan tombolnya relevan. Nominal memakai nilai mutlak. Hook `_clickerp_on_approval(request, state)` |
 | Meminta tanda tangan dari rekaman | `clickerp.sign.mixin` (`action_request_signature()`) | Hook `_clickerp_on_signed(request)`; `_clickerp_sign_partner()` menentukan penandatangan pertama |
 | Memasukkan lampiran ke Dokumen | Aturan di `clickerp.documents.central` (Pengaturan ▸ ClickERP ▸ Sentralisasi File) | Sub-folder dari `group_field` |
 | Mencari/membuat kontak dari email | `res.partner._clickerp_find_or_create(email, name, **vals)` | Jangan `search/create` partner manual |
 | Memanggil model AI | `clickerp.ai.service.complete / ask_text / ask_json(purpose, ...)` | Wajib: log audit, kuota, penyamaran data pribadi. Tes melarang `_get_provider` langsung |
 | Mengirim email | `mail.template` + `template.clickerp_send(record, email_to, **ctx)` | Layout bermerek; tes melarang `mail.mail.create` tertulis |
+| Tugas dari dokumen | `clickerp.task.mixin` dari `clickerp_project`; dari kode lewat `clickerp.task.service.create_task(record, nama, ...)` | Dipasang di `clickerp_roles/models/task_links.py`, tanpa XML. Isi `_task_end()` supaya tugasnya selesai bersama dokumennya. [Rincian](kelola-kerja/README.md) |
+| Dokumen di Pekerjaan Saya | `_work_state()` di `work_hooks.py`, lalu satu baris di `clickerp_roles/models/my_work_documents.py` | Hanya dokumen yang sedang menjadi giliran penggunanya |
+| Kabar ke penanggung jawab baru | `pi.owner.mixin` untuk dokumen dengan `owner_id` | Dokumen dengan `user_id` sudah dikabari bawaan |
 | Pengukuran kinerja | `clickerp.work.source.mixin` dari `clickerp_performance`: isi `_work_fields`, `_work_codes()`, dan `_work_state()` | Dipasang di `clickerp_roles/models/work_hooks.py`; dokumen baru tidak perlu isian tambahan |
 | Rekomendasi per dokumen | `add_subject`, `add_fact`, `add_process`, `add_relations` di `clickerp_roles/models/insight_catalog.py` dan `insight_processes.py` | Setelah terdaftar, dokumennya bisa dipakai di Rule Studio. [Rujukan teknis](insights/TEKNIS.md) |
 | Ringkasan rekomendasi | `@rule(code, [model...])` dari `clickerp_insights` | Lihat `clickerp_roles/models/insight_rules.py` |

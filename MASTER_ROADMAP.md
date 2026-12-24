@@ -2,6 +2,25 @@
 
 Arah pengembangan lintas modul. Catatan baru ditambahkan di bawah, dan yang lama tidak diubah. Rincian tugas ada di [DAFTAR_TUGAS](docs/DAFTAR_TUGAS.md), fitur yang belum ada di [KESENJANGAN](docs/KESENJANGAN.md), dan riwayat pengerjaan di [PROGRESS_LOG](PROGRESS_LOG.md).
 
+## 2026-12-24 — Proyek & Tugas
+
+Pembeda utamanya: orang cukup mengerjakan dokumennya, dan daftar kerjanya mengikuti. Alasan tiap keputusan ada di [catatan keputusan](docs/kelola-kerja/KEPUTUSAN.md).
+
+| Tahap | Isi | Keadaan |
+|---|---|---|
+| 0 | Audit kode dan perbandingan 49 kemampuan | Selesai |
+| 1 (P0) | Tugas dari 13 jenis dokumen, hak pelaksana, Pekerjaan Saya | Selesai |
+| 2 (P0–P1) | Tugas di Kinerja Kerja dan Insights | Selesai |
+| 3 (P1) | Batas per tahap, linimasa, status persetujuan di dokumen, saringan pribadi, kabar penanggung jawab baru | Selesai |
+| 3a (P0) | Pekerjaan Saya terisi dari dokumen, tugas selesai bersama dokumennya; linimasa, batas tahap, hitungan kinerja, dan pengingat tugas dimatikan sejak awal | Selesai |
+| 4 (P2) | Usulan langkah oleh AI, edit massal, kalender dokumen bertenggat | Belum |
+| 5 (P3) | Rencana lintas proyek, siklus kerja tetap, lajur papan | Ditunda sampai ada tim yang membutuhkannya |
+
+### Langkah berikutnya
+
+1. Setelah dua minggu dipakai, tanyakan baris mana di Pekerjaan Saya yang tidak berguna, lalu sesuaikan daftar dokumennya.
+2. Setelah 30 hari, lihat jenis dokumen mana yang benar-benar dibuatkan tugas, lalu tentukan isi tahap 4 dari sana.
+
 ## 2026-12-24 — ClickERP Insights
 
 | Tahap | Isi | Keadaan |

@@ -31,7 +31,7 @@ RULES = [
       {'stage': 'matched', 'ready': 2, 'stage_days': 1}, {'stage': 'matched', 'ready': 0, 'stage_days': 5}, due_fact='deadline'),
     r('inquiry_waiting_sourcing', 'Inquiry terhambat sourcing', 'pi.inquiry', when(('stage', 'in', ['sourcing']), ('stage_days', '>=', 3)), 'warning',
       '{name} menunggu sourcing {stage_days}', 'Masih ada {unmatched} kebutuhan tanpa produk.', 'Penawaran belum bisa dibuat selama produknya belum ada.',
-      [to('owner', 'Kabari pelanggan tentang perkembangannya, lalu minta perkiraan waktu ke Purchasing', 'activity', 'message', 'escalate'), to('counterpart', 'Selesaikan pencarian produk yang ditunggu inquiry ini', 'open', 'activity')],
+      [to('owner', 'Kabari pelanggan tentang perkembangannya, lalu minta perkiraan waktu ke Purchasing', 'activity', 'task', 'message', 'escalate'), to('counterpart', 'Selesaikan pencarian produk yang ditunggu inquiry ini', 'open', 'activity')],
       {'stage': 'sourcing', 'stage_days': 4}, {'stage': 'sourcing', 'stage_days': 1}, due_fact='deadline'),
     r('inquiry_stalled_new', 'Inquiry baru belum diproses', 'pi.inquiry', when(('stage', 'in', ['new']), ('stalled', 'yes')), 'warning',
       '{name} belum diproses selama {stage_days}', 'Prasyarat yang masih kurang: {missing}.', 'Waktu tanggap ke pelanggan makin lama.',
@@ -65,7 +65,7 @@ RULES = [
       {'stage': 'pending', 'stage_days': 2}, {'stage': 'pending', 'stage_days': 0}),
     r('po_late', 'Barang terlambat datang', 'purchase.order', when(('stage', 'in', ['purchase']), ('planned', 'overdue')), 'critical',
       '{name} dari {supplier} terlambat datang', 'Rencana datang {planned}. Penerimaan: {receipt}.', 'Pengiriman ke pelanggan atau produksi bisa ikut mundur.',
-      [to('owner', 'Hubungi pemasok dan perbarui tanggal datangnya', 'activity', 'open', 'escalate'), to('owner_manager', 'Pertimbangkan pemasok pengganti bila belum ada kepastian', 'open', 'activity')],
+      [to('owner', 'Hubungi pemasok dan perbarui tanggal datangnya', 'activity', 'task', 'open', 'escalate'), to('owner_manager', 'Pertimbangkan pemasok pengganti bila belum ada kepastian', 'open', 'activity')],
       {'stage': 'purchase', 'planned': IN}, {'stage': 'purchase', 'planned': FAR}, due_fact='planned'),
     r('po_anomaly', 'Harga beli janggal belum diperiksa', 'purchase.order', when(('anomaly', '>=', 1), ('stage', 'in', ['draft', 'sent', 'to approve'])), 'critical',
       'Periksa harga {name} sebelum disetujui', 'Ada {anomaly} harga yang jauh dari kebiasaan pembelian sebelumnya.', 'Perusahaan bisa membayar lebih mahal dari yang wajar.',
@@ -99,10 +99,25 @@ RULES = [
     r('leave_undecided', 'Cuti hampir mulai tetapi belum diputuskan', 'hr.leave', when(('starts', 'within', 3)), 'warning',
       '{name} mulai {starts} dan belum diputuskan', 'Lama cuti {length}.', 'Karyawan dan timnya belum bisa menyiapkan pengganti.',
       [to('approver', 'Putuskan pengajuan cuti ini', 'open')], {'starts': '@+1'}, {'starts': '@+20'}, due_fact='starts', expire_days=7),
+    # Terjadwal juga, supaya tetap berjalan walau tugas tidak diukur Kinerja Kerja (sumber kabar perubahannya).
+    r('task_late', 'Tugas melewati tenggat', 'project.task', when(('due', 'overdue'), ('stage', 'in', ['01_in_progress', '02_changes_requested', '03_approved'])), 'warning',
+      'Tugas “{name}” sudah lewat tenggat', 'Tenggatnya {due}, di proyek {project}. Langkah yang belum selesai: {open_steps}.', 'Dokumen atau rekan yang menunggu hasilnya ikut tertahan.',
+      [to('owner', 'Selesaikan hari ini, atau sepakati tenggat baru', 'open', 'escalate'), to('requester', 'Tanyakan hambatannya kepada pelaksananya', 'open', 'activity')],
+      {'due': IN, 'stage': '01_in_progress'}, {'due': FAR, 'stage': '01_in_progress'}, due_fact='due', max_per_user=5, trigger='both', schedule_hours=2),
+    r('task_unowned', 'Tugas tanpa pelaksana', 'project.task', when(('has_owner', 'no'), ('stage_days', '>=', 1)), 'warning',
+      'Tugas “{name}” belum ada pelaksananya', 'Tugas di proyek {project} ini sudah menunggu {stage_days}.', 'Pekerjaannya tidak akan bergerak tanpa pelaksana.',
+      [to('requester', 'Tunjuk pelaksananya, atau batalkan bila tidak lagi diperlukan', 'open')], {'has_owner': False, 'stage_days': 2}, {'has_owner': True, 'stage_days': 2}, due_fact='due', max_per_user=5, trigger='both', schedule_hours=2),
+    r('task_blocked', 'Tugas lama tertahan tugas lain', 'project.task', when(('stage', 'in', ['04_waiting_normal']), ('stage_days', '>=', 3)), 'warning',
+      'Tugas “{name}” tertahan {stage_days}', 'Masih menunggu {blockers} tugas lain di proyek {project}.', 'Pekerjaan berikutnya belum bisa dimulai.',
+      [to('owner', 'Tanyakan perkembangan tugas yang ditunggu', 'open', 'activity', 'escalate'), to('counterpart', 'Dahulukan tugas Anda yang sedang ditunggu rekan', 'open')],
+      {'stage': '04_waiting_normal', 'stage_days': 4}, {'stage': '04_waiting_normal', 'stage_days': 1}, due_fact='due', max_per_user=5, trigger='both', schedule_hours=2),
     r('work_predicted_late', 'Pekerjaan diperkirakan terlambat', 'clickerp.sla.instance', when(('breached', 'no'), ('late_chance', '>=', 60)), 'warning',
       '{document} kemungkinan terlambat', '{late_chance} pekerjaan serupa yang sudah berjalan selama ini akhirnya melewati target. Waktu terpakai {used}.', 'Target SLA kemungkinan tidak tercapai.',
       [to('owner', 'Dahulukan pekerjaan ini', 'open', 'escalate'), to('owner_manager', 'Bantu atau alihkan sebelum lewat target', 'open')], {'breached': False, 'late_chance': 75}, {'breached': False, 'late_chance': 20}, due_fact='due', trigger='schedule', schedule_hours=2),
 ]
+
+# Diuji saat dipasang, lalu dijeda: tugas hanya untuk titipan, jadi pengingatnya dinyalakan bila tim memang banyak memakai tugas.
+PAUSED = ('task_late', 'task_unowned', 'task_blocked')
 
 # Nama dan bidang aturan bawaan program. Kode yang tidak ada di sini tetap terdaftar dengan nama dari kodenya.
 CODE_RULES = {
@@ -145,5 +160,7 @@ class InsightRule(models.Model):
                                          'group_id': self.env.ref(p['group']).id if p['group'] else False}) for i, p in enumerate(spec['people'])],
                 'test_ids': [(0, 0, {'name': 'Memenuhi syarat', 'given': spec['yes'], 'expected': True}), (0, 0, {'name': 'Tidak memenuhi syarat', 'given': spec['no'], 'expected': False})]})
             rule.action_activate()
+            if spec['code'] in PAUSED:
+                rule.action_pause()
             done.add(spec['code'])
         params.set_str(DONE, ','.join(sorted(done)))
