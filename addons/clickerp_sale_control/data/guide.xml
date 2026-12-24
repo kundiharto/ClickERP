@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="guide_order_needs_approval" model="clickerp.guide.rule">
+        <field name="code">guide_order_needs_approval</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="scope">record</field>
+        <field name="sequence">2</field>
+        <field name="domain">[('exception_pending', '=', True), ('state', '=', 'draft')]</field>
+        <field name="level">info</field>
+        <field name="title">Menunggu keputusan penyetuju</field>
+        <field name="body">Penawaran belum dapat dikirim atau dikonfirmasi. Mengubah termin, DP, jumlah, atau pelanggan dapat membatalkan pengajuannya.</field>
+        <field name="steps">Klik “Lihat Pengajuan” untuk melihat statusnya atau menariknya.</field>
+    </record>
+    <record id="guide_order_held" model="clickerp.guide.rule">
+        <field name="code">guide_order_held</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="scope">record</field>
+        <field name="sequence">3</field>
+        <field name="domain">[('state', '=', 'draft'), ('control_note', '!=', False), ('exception_pending', '=', False)]</field>
+        <field name="level">action</field>
+        <field name="title">Syaratnya di luar standar</field>
+        <field name="body">Draf tetap tersimpan, tetapi belum dapat dikirim atau dikonfirmasi.</field>
+        <field name="steps">Klik “Ajukan Persetujuan” dan tulis alasannya.
+Atau sesuaikan termin, DP, atau jumlahnya supaya langsung dapat dikirim.</field>
+        <field name="highlight_buttons">action_request_exception</field>
+    </record>
+    <record id="guide_exception_review" model="clickerp.guide.rule">
+        <field name="code">guide_exception_review</field>
+        <field name="model_id" ref="model_clickerp_sale_exception"/>
+        <field name="scope">record</field>
+        <field name="sequence">10</field>
+        <field name="domain">[('state', '=', 'pending'), ('approval_request_id.approver_ids', 'any', [('user_id', '=', uid), ('status', '=', 'pending')])]</field>
+        <field name="level">warning</field>
+        <field name="title">Menunggu keputusan Anda</field>
+        <field name="body">Sales meminta syarat di luar standar. Persetujuan gugur sendiri bila nilainya naik atau syaratnya menjadi lebih berisiko.</field>
+        <field name="steps">Bandingkan yang diminta dengan standarnya, lalu lihat piutang pelanggan.
+Klik “Setujui”, atau tulis alasannya lalu klik “Tolak”.</field>
+        <field name="highlight_buttons">action_approve,action_reject</field>
+    </record>
+    <record id="guide_exception_waiting" model="clickerp.guide.rule">
+        <field name="code">guide_exception_waiting</field>
+        <field name="model_id" ref="model_clickerp_sale_exception"/>
+        <field name="scope">record</field>
+        <field name="sequence">20</field>
+        <field name="domain">[('state', '=', 'pending'), ('submitter_id', '=', uid)]</field>
+        <field name="level">info</field>
+        <field name="title">Pengajuan Anda sedang ditinjau</field>
+        <field name="body">Anda diberi tahu begitu ada keputusan.</field>
+        <field name="steps">Tidak jadi? Klik “Tarik Pengajuan”.</field>
+    </record>
+    <record id="guide_control_setup" model="clickerp.guide.rule">
+        <field name="code">guide_control_setup</field>
+        <field name="model_id" ref="model_clickerp_sale_control"/>
+        <field name="scope">record</field>
+        <field name="domain">[('payment_term_id', '=', False)]</field>
+        <field name="level">warning</field>
+        <field name="title">Standar umum belum diisi</field>
+        <field name="body">Termin dan DP pelanggan yang belum punya standar sendiri belum diperiksa.</field>
+        <field name="steps">Pilih penyetuju (diisi Administrator).
+Pilih “Termin Standar”, isi “DP Standar”, lalu simpan.</field>
+    </record>
+</odoo>

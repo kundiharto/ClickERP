@@ -31,13 +31,15 @@ flowchart LR
 | `clickerp_insights/models/engine.py` | Evaluasi, penerima, prioritas, penjadwal, hak melihat |
 | `clickerp_insights/models/rule.py` | Aturan, penerima, kasus uji, versi, bidang |
 | `clickerp_insights/models/insight.py` | Rekomendasi, siklus hidup, ringkasan `@rule` lama |
-| `clickerp_insights/models/action.py` | Registri tindakan dan pencatatannya |
+| `clickerp_insights/models/action.py` | Registri tindakan dan penangannya |
+| `clickerp_insights/models/run.py` | Gerbang eksekusi, status, dan riwayat tindakan |
 | `clickerp_insights/models/{context,process,workspace}.py` | Penjawab konteks, pembaca proses, API layar |
-| `clickerp_roles/models/insight_catalog.py` | 17 jenis dokumen, fakta, dan tombol yang diizinkan |
+| `clickerp_roles/models/insight_catalog.py` | 21 jenis dokumen, lingkup, fakta, dan tombol yang diizinkan |
 | `clickerp_roles/models/insight_processes.py` | 15 proses, hubungan antardokumen, 20 peristiwa |
-| `clickerp_roles/models/insight_tasks.py` | Tugas proyek: subjek, fakta, proses, dan tindakan `task` |
+| `clickerp_roles/models/insight_tasks.py` | Tugas proyek: subjek, fakta, dan proses |
 | `clickerp_roles/models/insight_bridge.py` | Peristiwa, struktur organisasi, SLA, WhatsApp, persetujuan |
-| `clickerp_roles/models/insight_setup.py` | 22 aturan bawaan beserta kasus ujinya |
+| `clickerp_roles/models/insight_message.py` | Jalur WhatsApp dan email, serta hasil kirimnya |
+| `clickerp_roles/models/insight_setup.py` | 37 aturan bawaan beserta kasus ujinya, dan pembaruan aturan lama (`REVISED`) |
 
 **Dua jenis rekomendasi berdampingan.** Ringkasan `@rule` (satu baris per aturan per orang, dihitung dengan hak pengguna) tetap seperti semula. Rekomendasi per dokumen dihitung sekali oleh sistem, lalu disaring menurut hak tiap penerima.
 
@@ -107,6 +109,8 @@ Syarat disimpan sebagai data, bukan ekspresi:
 - Data yang tidak diketahui **tidak pernah** memenuhi syarat, termasuk di dalam kelompok "Kebalikannya".
 - Uang disamakan ke mata uang perusahaan sebelum dibandingkan.
 
+**Lingkup.** Satu jenis dokumen bisa punya keadaan lain yang juga dinilai, misalnya pesanan yang siap ditagih di samping penawaran. `add_scope` mendaftarkannya, dan `add_fact(…, scope='…')` mengikat fakta kepadanya. Aturan dinilai pada lingkup itu hanya bila memakai faktanya; aturan lain pada dokumen yang sama tidak melebar. Mencampur dua lingkup ditolak saat diaktifkan.
+
 **Pengaktifan** menolak aturan tanpa kasus uji yang memenuhi dan yang tidak memenuhi, atau yang ujinya gagal. Hasilnya menjadi versi baru yang tidak bisa diubah, lengkap dengan checksum dan kasus ujinya. Mesin hanya membaca versi aktif, bukan formulir yang sedang diedit.
 
 **Pemicu:** peristiwa, terjadwal, atau keduanya. Penjadwal memeriksa tiap 15 menit aturan mana yang jatuh giliran. Aturan yang gagal tidak menghentikan yang lain dan dicoba lagi pada giliran berikutnya.
@@ -146,41 +150,99 @@ stateDiagram-v2
 | Batas | `max_per_user` per aturan; yang paling berat didahulukan |
 | Riwayat | `clickerp.insight.log` hanya bertambah: bukti, status, tindakan. Rekomendasi ditutup, tidak dihapus |
 
+**Ringkasan ganda.** `add_cover('ringkasan', 'aturan', …)` menyembunyikan ringkasan `@rule` dari lampu dan daftar bila setiap dokumennya punya rekomendasi aktif dari salah satu aturan itu untuk pengguna yang sama. Barisnya tidak dihapus.
+
 Tiap baris menyimpan aturan, versi, bukti beserta rekaman sumbernya, dan ID korelasi pekerjaan.
 
 ## 6. Registri tindakan
 
-| Kode | Isian | Perlu persetujuan |
-|---|---|---|
-| `open` | – | Tidak |
-| `activity` | teks, tenggat, untuk siapa | Tidak |
-| `assign` | penanggung jawab baru | Tidak |
-| `escalate` | alasan | Tidak |
-| `message` | – (hanya membuka draf) | Dikirim manual oleh pengguna |
-| `request_approval` | – | Memulai gerbang yang sudah ada |
-| `workflow` | tombol terdaftar | Bila tombolnya ditandai sensitif |
+| Kode | Tingkat | Isian | Perlu persetujuan |
+|---|---|---|---|
+| `open` | 1 Buka | – | Tidak |
+| `message` | 2 Siapkan | jalur | Dikirim pengguna di layar kirimnya |
+| `activity` | 3 Jalankan | teks, tenggat, untuk siapa | Tidak |
+| `assign` | 3 Jalankan | penanggung jawab baru | Tidak |
+| `escalate` | 3 Jalankan | alasan | Tidak |
+| `request_approval` | 3 Jalankan | – | Memulai gerbang yang sudah ada |
+| `workflow` | 3 Jalankan, atau 2 bila tombolnya hanya menyiapkan draf | tombol terdaftar | Bila tombolnya ditandai sensitif |
+
+Setiap tindakan juga mencatat modul pemilik, versi, cara konfirmasi, aturan mengulang, dan kelas otomasinya. **Kelas otomasi baru keterangan:** tingkat 4 selalu ditolak gerbang ini, dan belum ada tindakan yang berjalan sendiri.
 
 Administrator bisa mematikan tindakan, membatasinya untuk satu kelompok, atau mewajibkan persetujuan.
+
+### Gerbang eksekusi
 
 Urutan `execute()`:
 
 1. Rekomendasi harus milik pengguna itu, dan tindakannya terdaftar pada rekomendasi tersebut.
 2. Isian dibersihkan menurut skemanya; kunci yang tidak dikenal ditolak.
 3. Permintaan yang sama tidak dijalankan dua kali (`idempotency_key`, dijaga indeks unik).
-4. Kondisi dinilai ulang, lalu izin dan prasyaratnya diperiksa.
+4. Kondisi dinilai ulang, lalu izin dan prasyaratnya diperiksa. Yang tidak terpenuhi dicatat sebagai `blocked` beserta alasannya.
 5. Bila sensitif, dibuat permintaan persetujuan. Pemohon tidak bisa menyetujui sendiri.
-6. Berjalan dengan hak pengguna di dalam savepoint. Bila gagal, perubahannya batal tetapi kegagalannya tetap tercatat.
+6. Bila tombolnya punya pertanyaan, dikembalikan `ask`; tidak ada yang berjalan sebelum dipanggil lagi dengan `confirmed`.
+7. Berjalan dengan hak pengguna di dalam savepoint. Bila gagal, perubahannya batal tetapi kegagalannya tetap tercatat.
 
 Setelah disetujui, tindakan berjalan dengan hak **pemohon**, dan langkah 4 diulang. Tanpa gerbang persetujuan, tindakan sensitif ditolak.
 
+### Status tindakan
+
+Terpisah dari status rekomendasi. Menekan tombol tidak pernah dihitung berhasil.
+
+```mermaid
+stateDiagram-v2
+  [*] --> confirm: draf dibuka
+  [*] --> waiting: perlu persetujuan
+  [*] --> blocked: kondisi atau izin tidak terpenuhi
+  confirm --> prepared: dicatat sebagai uji coba
+  confirm --> queued: pengguna mengirim
+  confirm --> expired: kondisinya sudah berubah
+  queued --> running: diterima OmniCRM
+  running --> done: dipastikan terkirim
+  queued --> failed
+  running --> failed
+  done --> failed: belakangan dilaporkan gagal
+  failed --> queued: dicoba lagi oleh antreannya
+  waiting --> done: disetujui dan berjalan
+  waiting --> refused
+```
+
+- `done` memicu pemeriksaan ulang kondisi rekomendasinya. `failed` tidak menutup apa pun.
+- Bila yang sudah `done` ternyata gagal, rekomendasinya dibuka lagi selama masalahnya masih ada.
+- Statusnya hanya bisa ditulis sistem. Riwayat tidak bisa dihapus.
+
+### Jalur pesan
+
+`_message_channels(record)` mengembalikan daftar `Channel`. Jalur hanya **membuka** layar kirim milik modulnya; ClickERP tidak membuat jalur kirim atau riwayat percakapan kedua.
+
+| Jalur | Layar | Sumber hasil |
+|---|---|---|
+| WhatsApp | `clickerp.wa.composer` | `clickerp.wa.dispatch.log`: diterima bukan terkirim; `sent`, `delivered`, dan `read` baru dihitung berhasil |
+| Email dokumen | `mail.compose.message` | `mail.notification`, dibaca setelah pengirimannya selesai |
+| Pengingat faktur | `clickerp.followup.send` | Sama dengan email |
+
+Layar kirim membawa nomor catatan tindakannya. Nomor itu dicocokkan lagi dengan pemilik dan dokumennya, lalu kondisinya diperiksa sekali lagi saat **Kirim** ditekan.
+
+**Hasil email tidak pernah ditulis dari dalam transaksi pengirimannya.** Galat atau bentrok kunci di sana membuat email yang sudah keluar dikirim ulang. Pengirimannya hanya memanggil penjadwal `ir_cron_insight_results`, lalu `_cron_pull` membaca hasilnya. Panel juga membacanya sendiri saat dibuka. Penjadwal itu berjalan tiap jam sebagai jaring pengaman.
+
+Gangguan di Insights tidak menghentikan antrean WhatsApp maupun email: tiap catatan dibaca dalam savepoint sendiri, dan yang terlewat dibaca lagi berikutnya.
+
+### Menambah tindakan
+
 ```python
-@action('kode', inputs=[{'name': 'note', 'type': 'char', 'label': 'Catatan', 'required': True}])
+@action('kode', inputs=[{'name': 'note', 'type': 'char', 'label': 'Catatan', 'required': True}], automation='manual')
 class MyAction(Handler):
     @staticmethod
     def check(env, record, values): return False          # atau alasan tidak bisa
     @staticmethod
     def run(env, record, values): return {'text': 'Selesai'}
 ```
+
+Tombol dokumen didaftarkan dengan `add_workflow(model, method, label, ready=…, ask=…, opens=…, sensitive=…)`. Dua pilihan lain menjaga supaya hasilnya jujur:
+
+| Pilihan | Untuk | Akibatnya |
+|---|---|---|
+| `makes` | Tombol yang hanya membuka layar, misalnya Catat Pembayaran | Statusnya `confirm`, dan baru `done` setelah ada rekaman yang belum ada saat layarnya dibuka |
+| `short` | Tombol yang bisa berjalan tanpa mencapai tujuannya, misalnya Cek Ketersediaan | Statusnya `failed` beserta alasannya; perubahannya tetap tersimpan |
 
 ## 7. Hak akses
 
@@ -209,7 +271,7 @@ Dipanggil lewat ORM dengan hak pengguna sendiri.
 | `clickerp.insight.dismiss()` · `snooze(days)` · `ignore(reason)` · `reopen()` · `mark_seen()` | Keputusan penerima |
 | `clickerp.insight.workspace.get_page(page, params)` | `inbox`, `priority`, `history`, atau `analytics` |
 | `clickerp.insight.workspace.get_detail(id)` | Isi panel satu rekomendasi |
-| `clickerp.insight.action.run.execute(id, code, values, key)` | Menjalankan tindakan |
+| `clickerp.insight.action.run.execute(id, code, values, key, confirmed)` | Menjalankan tindakan. Hasil: `{ok, state, message, open, run}` |
 | `clickerp.insight.context.resolve(model, id)` · `explain(id, use_ai)` | Konteks dan penjelasan |
 | `clickerp.insight.rule.get_catalog(subject)` | Fakta dan operator untuk penyusun syarat |
 
@@ -248,6 +310,9 @@ Ringkasan sederhana tetap boleh memakai `@rule`.
 | Deduplikasi, jeda, redam, kedaluwarsa, selesai | `TestLifecycle` |
 | Rekomendasi per peran, hak akses, dan ID milik orang lain | `TestAudience`, `TestRoles` |
 | Otorisasi tindakan dan gerbang persetujuan | `TestActions`, `TestGateway` |
+| Status tindakan, klik ganda, kegagalan, dan pembukaan ulang | `TestExecution` |
+| Hasil kirim WhatsApp dan email, tanpa layanan nyata | `test_insights_message.py` |
 | Penjadwal mencoba lagi | `test_scheduler_isolates_failure_and_retries`, `test_queue_retries_and_gives_up` |
 | Tanpa AI, atau jawaban AI keliru | `test_ai_is_optional_and_checked` |
+| Aturan operasional, lingkup, tombol pembuka layar, dan ringkasan ganda | `test_insights_operation.py` |
 | Ringkasan lama tetap jalan | `test_insights.py` |

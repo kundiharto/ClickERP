@@ -10,6 +10,7 @@ from odoo.addons.clickerp_pi_core.models.util import internal, is_internal
 from odoo.addons.clickerp_pi_inquiry.models.line import InquiryLine as BaseLine
 
 from ..lib.calculator import D
+from .override import APPROVER
 from .recommendation import PRICE_SOURCES, PRICING_STATUS
 
 _logger = logging.getLogger(__name__)
@@ -230,6 +231,7 @@ class InquiryLine(models.Model):
         price = D(rec.selected_unit_price)
         data = Service._public(res, ctx, price=price, source=rec.price_source or None, override_ok=override._covers(res, price, ctx))
         editable = not rec.sale_line_id and rec.inquiry_id.state not in CLOSED and self.env.user.has_group(SALES) and self.has_access('write')
+        data['can_self_approve'] = self.env.user.has_group(APPROVER)
         data.update(line_id=self.id, name=rec.name, product=ctx['product'].name or '', editable=editable, override=override._panel_data())
         return data
 
@@ -261,7 +263,8 @@ class InquiryLine(models.Model):
         return self.pricing_panel()
 
     def request_price_override(self, values):
-        """values: reason_code, reason_note, competitor_ref, dan price (opsional; bila diisi menjadi harga manual)."""
+        """values: reason_code, reason_note, competitor_ref, price (opsional; bila diisi menjadi harga manual), dan approve (Penyetuju Diskon
+        mengajukan sekaligus memutuskan)."""
         self.ensure_one()
         self._pricing_open()
         if values.get('price'):

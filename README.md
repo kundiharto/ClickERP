@@ -3,7 +3,7 @@
 <img src="docs/assets/hero.svg" alt="ClickERP: ERP yang menunjukkan langkah berikutnya" width="100%">
 
 <img alt="Status: pengembangan aktif" src="https://img.shields.io/badge/Status-pengembangan%20aktif-6552c8?style=flat-square">
-<img alt="Modul: 66" src="https://img.shields.io/badge/Modul-66-6552c8?style=flat-square">
+<img alt="Modul: 71" src="https://img.shields.io/badge/Modul-71-6552c8?style=flat-square">
 <img alt="Tes otomatis: 1.800+" src="https://img.shields.io/badge/Tes%20otomatis-1.800%2B-1d7a5c?style=flat-square">
 <img alt="Bahasa: Indonesia" src="https://img.shields.io/badge/Bahasa-Indonesia-3a62c8?style=flat-square">
 <img alt="Lisensi: LGPL-3" src="https://img.shields.io/badge/Lisensi-LGPL--3-5f6377?style=flat-square">
@@ -36,11 +36,11 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 Desember 2026:
 
 - **[Proyek & Tugas](docs/kelola-kerja/README.md)**: daftar kerja terisi dan kosong sendiri mengikuti dokumennya. Tugas hanya untuk pekerjaan titipan.
-- **[Insights](docs/insights/README.md)**: masalah dan peluang di dokumen yang berjalan ditemukan sendiri, lengkap dengan sebab, data pendukung, dan tindakan yang disarankan.
+- **[Insights](docs/insights/README.md)**: masalah dan peluang di dokumen yang berjalan, dari prospek sampai gudang dan tagihan pemasok, ditemukan sendiri, lengkap dengan sebab, data pendukung, dan tindakan yang bisa langsung dijalankan dari sana.
 - **[Kinerja Kerja](docs/modul/sdm.md#kinerja-kerja)**: ketepatan waktu, beban, dan hambatan terlihat dari pekerjaan yang sudah tercatat, tanpa lembar waktu.
 - **[Sambungan Aplikasi AI](docs/mcp.md)**: pakai aplikasi AI Anda dengan data ClickERP; setiap perubahan menunggu persetujuan Anda.
 - **[Pencocokan Tagihan Vendor](docs/modul/keuangan.md#pencocokan-tagihan-vendor)**: tagihan yang tidak sesuai order atau barang diterima langsung ketahuan sebelum dibayar.
-- **[Penawaran bermerek](docs/modul/penjualan-layanan.md#penawaran)**: PDF berformat perusahaan, templat tiap salesperson, brosur, dan pengajuan diskon.
+- **[Penawaran bermerek](docs/modul/penjualan-layanan.md#penawaran)**: PDF berformat perusahaan, templat tiap salesperson, brosur, riwayat revisi, serta [persetujuan](docs/modul/penjualan-layanan.md#kendali-penjualan) untuk diskon, termin, DP, dan jumlah di luar standar.
 - **[Mesin Harga](docs/product-intelligence-pricing.md)**: harga lantai, rekomendasi, dan daftar dihitung otomatis dari biaya nyata.
 - **[Baca Struk Pengeluaran](docs/modul/keuangan.md#baca-struk-pengeluaran)**: karyawan memfoto struk, lalu tanggal, total, dan kategorinya terisi untuk diperiksa.
 
@@ -48,7 +48,7 @@ Desember 2026:
 
 ## Aplikasi
 
-66 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
+71 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
 
 <details open>
 <summary><b>💰&nbsp; Keuangan dan akuntansi</b> · 15 modul</summary>
@@ -91,15 +91,17 @@ Desember 2026:
 </details>
 
 <details>
-<summary><b>🤝&nbsp; Penjualan, pemasaran, dan layanan</b> · 10 modul</summary>
+<summary><b>🤝&nbsp; Penjualan, pemasaran, dan layanan</b> · 12 modul</summary>
 <br>
 
 | Modul | Fungsi | Dokumen |
 |:---|:---|:---:|
-| **Penawaran**<br><sub><code>clickerp_quotation</code></sub> | Surat penawaran bermerek perusahaan dengan identitas dan templat pesan salesperson, dikirim beserta brosur produk, dan pengajuan diskon | [Baca](docs/modul/penjualan-layanan.md#penawaran) |
+| **Penawaran**<br><sub><code>clickerp_quotation</code></sub> | Surat penawaran bermerek perusahaan dengan identitas dan templat pesan salesperson, dikirim beserta brosur produk, pengajuan diskon, dan riwayat revisi | [Baca](docs/modul/penjualan-layanan.md#penawaran) |
+| **Kendali Penjualan**<br><sub><code>clickerp_sale_control</code></sub> | Termin, uang muka, dan minimum pesanan di luar standar menunggu persetujuan | [Baca](docs/modul/penjualan-layanan.md#kendali-penjualan) |
 | **Langganan**<br><sub><code>clickerp_subscriptions</code></sub> | Penagihan berulang, perpanjangan, MRR dan churn | [Baca](docs/modul/penjualan-layanan.md#langganan) |
 | **Otomasi Pemasaran**<br><sub><code>clickerp_marketing_automation</code></sub> | Kampanye bercabang lewat email, SMS, dan WhatsApp | [Baca](docs/modul/penjualan-layanan.md#otomasi-pemasaran) |
 | **Anti-Duplikat Kontak**<br><sub><code>clickerp_partner_dedupe</code></sub> | Pencegahan empat lapis dan penggabungan aman | [Baca](docs/partner-dedupe-and-places.md) |
+| **Anti-Duplikat Produk**<br><sub><code>clickerp_product_dedupe</code></sub> | Menemukan produk dan kategori yang ganda, lalu menggabungkannya tanpa mengubah pembukuan dan nilai stok | [Baca](docs/duplikat-produk.md) |
 | **WhatsApp**<br><sub><code>clickerp_wa_hub</code></sub> | Kirim penawaran dan faktur dari dokumennya lewat OmniCRM, dengan izin per nomor | [Baca](docs/modul/penjualan-layanan.md#whatsapp) |
 | **Kampanye WhatsApp**<br><sub><code>clickerp_wa_marketing</code></sub> | Langkah WhatsApp di kampanye, dengan persetujuan promosi dan batas harian | [Baca](docs/modul/penjualan-layanan.md#otomasi-pemasaran) |
 | **Riwayat Penanggung Jawab**<br><sub><code>clickerp_ownership</code></sub> | Siapa yang memegang pelanggan, sejak kapan, dan mengapa berganti | [Baca](docs/modul/penjualan-layanan.md#riwayat-pj) |
@@ -162,7 +164,7 @@ Desember 2026:
 </details>
 
 <details>
-<summary><b>✨&nbsp; AI, analitik, dan fondasi</b> · 12 modul</summary>
+<summary><b>✨&nbsp; AI, analitik, dan fondasi</b> · 13 modul</summary>
 <br>
 
 | Modul | Fungsi | Dokumen |
@@ -171,10 +173,11 @@ Desember 2026:
 | **Asisten AI**<br><sub><code>clickerp_ai</code></sub> | Tanya data dan usulkan tindakan, multi-penyedia | [Baca](docs/penyedia-ai.md) |
 | **AI-Native**<br><sub><code>clickerp_ai_native</code></sub> | Anomali, prakiraan, dan agen berbatas risiko | [Baca](docs/ai-native.md) |
 | **Sambungan Aplikasi AI**<br><sub><code>clickerp_mcp</code></sub> | Pakai aplikasi AI Anda dengan data ClickERP, aman dan bisa dicabut | [Baca](docs/mcp.md) |
-| **Insights**<br><sub><code>clickerp_insights</code></sub> | Masalah dan peluang, sebabnya, dan tindakan yang disarankan | [Baca](docs/insights/README.md) |
+| **Insights**<br><sub><code>clickerp_insights</code></sub> | Masalah dan peluang, sebabnya, dan tindakannya sampai terlihat hasilnya | [Baca](docs/insights/README.md) |
 | **Studio**<br><sub><code>clickerp_studio</code></sub> | Laporan dan otomasi tanpa menulis kode | [Baca](docs/modul/fondasi.md#studio) |
 | **Panduan Pengguna**<br><sub><code>clickerp_guide</code></sub> | “Langkah Anda” di setiap formulir | [Baca](docs/modul/fondasi.md#panduan-pengguna) |
 | **Isian Cepat**<br><sub><code>clickerp_smartfill</code></sub> | Tempel, seret, dan preset | [Baca](docs/modul/fondasi.md#isian-cepat) |
+| **Cegah Data Ganda**<br><sub><code>clickerp_duplicate_guard</code></sub> | Peringatan dan tautan ke data yang sudah ada saat mengetik, di tagihan, penawaran, lead, Inquiry, karyawan, rekening, dan aset | [Baca](docs/pencegahan-data-ganda.md) |
 | **Peran & Integrasi**<br><sub><code>clickerp_roles</code></sub> | Satu peran untuk seluruh hak yang dibutuhkan | [Baca](docs/modul/fondasi.md#peran-dan-integrasi) |
 | **Merek**<br><sub><code>clickerp_brand</code></sub> | Identitas ClickERP di seluruh layar | [Baca](docs/modul/fondasi.md#merek-dan-tema) |
 | **Tema**<br><sub><code>clickerp_theme</code></sub> | Design system, tema terang dan gelap | [Baca](docs/dashboard.md) |
@@ -209,6 +212,8 @@ flowchart LR
 | **Sourcing & Biaya**<br><sub><code>clickerp_pi_sourcing</code></sub> | Profil pemasok, kutipan bermasa berlaku, biaya mendarat | [Baca](docs/product-intelligence-sourcing.md) |
 | **Mesin Harga**<br><sub><code>clickerp_pi_pricing</code></sub> | Harga lantai, rekomendasi, dan daftar otomatis di Inquiry | [Baca](docs/product-intelligence-pricing.md) |
 | **Dossier & Product 360°**<br><sub><code>clickerp_pi_dossier</code></sub> | Spesifikasi terstruktur dan skor kelengkapan | [Baca](docs/product-intelligence-dossier.md) |
+| **Kemampuan Produk**<br><sub><code>clickerp_pi_capability</code></sub> | Rentang, akurasi, dan resolusi per varian, dengan pencarian lintas satuan | [Baca](docs/product-intelligence-capability.md) |
+| **Master Pengukuran**<br><sub><code>clickerp_pi_measure</code></sub> | Merek, satuan teknis, parameter, kategori, industri, dan standar siap pakai | [Baca](docs/product-intelligence-capability.md) |
 | **Studio Komunikasi Pemasaran**<br><sub><code>clickerp_pi_creative</code></sub> | Brief kreatif, aset berversi, katalog PDF | [Baca](docs/product-intelligence-creative.md) |
 | **Jembatan Inquiry–Studio**<br><sub><code>clickerp_pi_creative_inquiry</code></sub> | Permintaan kreatif langsung dari Inquiry | [Baca](docs/product-intelligence-creative.md) |
 | **Konten & Kehadiran Digital**<br><sub><code>clickerp_pi_content</code></sub> | Kalender konten, publikasi, pemeriksa tautan | [Baca](docs/product-intelligence-content.md) |

@@ -297,6 +297,7 @@ class TestRoles(AdapterCase):
         self.assertEqual(bool(self.rows('quote_overdue_customer', order)), may_read, 'tunggakan hanya untuk yang boleh membaca fakturnya')
 
     def test_reply_waiting_and_message_draft(self):
+        self.partner.email = 'pelanggan@example.com'
         order = self.env['sale.order'].with_user(self.sales).create({'partner_id': self.partner.id, 'user_id': self.sales.id, 'order_line': [(0, 0, {'product_id': self.product.id})]})
         inbox = self.env['clickerp.wa.inbox'].sudo().search([], limit=1) or self.env['clickerp.wa.inbox'].sudo().create({'name': 'Uji', 'omni_inbox_id': 'uji-insight'})
         then = fields.Datetime.now() - timedelta(days=2)
@@ -310,9 +311,9 @@ class TestRoles(AdapterCase):
         context = self.env['clickerp.insight.context'].with_user(self.sales).resolve('sale.order', order.id)
         self.assertIn('Bisa kirim besok?', json.dumps(context['sections']['communication']))
         channels = self.env['clickerp.insight.action.run'].with_user(self.sales)._message_channels(order)
-        self.assertEqual(channels[-1][0], 'email')
+        self.assertEqual(channels[-1].code, 'email')
         messages = self.env['mail.mail'].sudo().search_count([])
-        result = self.env['clickerp.insight.action.run'].with_user(self.sales).execute(row.id, 'message')
+        result = self.env['clickerp.insight.action.run'].with_user(self.sales).execute(row.id, 'message', {'channel': 'email'})
         self.assertTrue(result['open'], result)
         self.assertEqual(self.env['mail.mail'].sudo().search_count([]), messages, 'draf hanya dibuka, tidak dikirim')
 

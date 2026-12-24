@@ -151,6 +151,104 @@ Mohon kabari kami rencana pembayarannya, atau bila ada kendala yang bisa kami ba
 Lihat faktur: {{tautan}}
 {{perusahaan}}</field>
     </record>
+    <!-- Tindak lanjut hanya disarankan bila layar kirimnya dibuka untuk itu (intent=followup), misalnya dari Insights. -->
+    <record id="template_quotation_followup" model="clickerp.wa.template">
+        <field name="name">Penawaran: Tindak Lanjut</field>
+        <field name="binding_id" ref="binding_sale"/>
+        <field name="message_category">negotiation</field>
+        <field name="recipient_role">customer</field>
+        <field name="condition_facts">stage=quotation,intent=followup</field>
+        <field name="priority">30</field>
+        <field name="required_vars">nomor</field>
+        <field name="optional_fallbacks">nama=Bapak/Ibu
+barang=barang yang Anda minta</field>
+        <field name="smart_link_scope">portal</field>
+        <field name="respect_business_hours" eval="True"/>
+        <field name="official_params">nama,nomor,barang</field>
+        <field name="body">Halo {{nama}}, saya ingin menanyakan kabar penawaran *{{nomor}}* untuk {{barang}}.
+
+Apakah ada yang perlu dijelaskan atau disesuaikan? Rinciannya masih bisa dibuka di sini: {{tautan}}
+
+{{pengirim}}, {{perusahaan}}</field>
+        <field name="body_formal">Yth. {{nama}},
+
+Kami ingin menindaklanjuti penawaran nomor *{{nomor}}* untuk {{barang}}. Mohon informasinya bila ada hal yang perlu dijelaskan atau disesuaikan.
+
+Rincian penawaran: {{tautan}}
+
+Hormat kami,
+{{pengirim}}
+{{perusahaan}}</field>
+        <field name="body_brief">Halo {{nama}}, bagaimana penawaran *{{nomor}}* ({{barang}})? Ada yang perlu disesuaikan?
+{{tautan}}
+{{pengirim}}</field>
+    </record>
+    <record id="template_quotation_expiring" model="clickerp.wa.template">
+        <field name="name">Penawaran: Hampir Berakhir</field>
+        <field name="binding_id" ref="binding_sale"/>
+        <field name="message_category">negotiation</field>
+        <field name="recipient_role">customer</field>
+        <field name="condition_facts">stage=quotation,intent=followup,validity=expiring</field>
+        <field name="priority">30</field>
+        <field name="required_vars">nomor,berlaku_sampai</field>
+        <field name="optional_fallbacks">nama=Bapak/Ibu
+barang=barang yang Anda minta</field>
+        <field name="smart_link_scope">portal</field>
+        <field name="respect_business_hours" eval="True"/>
+        <field name="official_params">nama,nomor,barang,berlaku_sampai</field>
+        <field name="body">Halo {{nama}}, penawaran *{{nomor}}* untuk {{barang}} berlaku sampai {{berlaku_sampai}}.
+
+Bila sudah cocok, penawarannya bisa langsung disetujui di sini: {{tautan}}
+
+Bila perlu waktu lebih atau ada yang ingin diubah, kabari saya ya.
+{{pengirim}}, {{perusahaan}}</field>
+        <field name="body_formal">Yth. {{nama}},
+
+Kami ingatkan bahwa penawaran nomor *{{nomor}}* untuk {{barang}} berlaku sampai {{berlaku_sampai}}. Mohon konfirmasinya sebelum tanggal tersebut.
+
+Rincian penawaran: {{tautan}}
+
+Hormat kami,
+{{pengirim}}
+{{perusahaan}}</field>
+        <field name="body_brief">Halo {{nama}}, penawaran *{{nomor}}* berlaku sampai {{berlaku_sampai}}. Mohon kabarnya ya.
+{{tautan}}
+{{pengirim}}</field>
+    </record>
+    <record id="template_quotation_expired" model="clickerp.wa.template">
+        <field name="name">Penawaran: Sudah Berakhir</field>
+        <field name="binding_id" ref="binding_sale"/>
+        <field name="message_category">negotiation</field>
+        <field name="recipient_role">customer</field>
+        <field name="condition_facts">stage=quotation,intent=followup,validity=expired</field>
+        <field name="priority">30</field>
+        <field name="required_vars">nomor,berlaku_sampai</field>
+        <field name="optional_fallbacks">nama=Bapak/Ibu
+barang=barang yang Anda minta</field>
+        <field name="respect_business_hours" eval="True"/>
+        <field name="official_params">nama,nomor,barang,berlaku_sampai</field>
+        <field name="body">Halo {{nama}}, penawaran *{{nomor}}* untuk {{barang}} sudah berakhir pada {{berlaku_sampai}}.
+
+Apakah kebutuhannya masih ada? Bila ya, kami siapkan penawaran terbarunya.
+{{pengirim}}, {{perusahaan}}</field>
+        <field name="body_brief">Halo {{nama}}, penawaran *{{nomor}}* sudah berakhir. Perlu kami perbarui?
+{{pengirim}}</field>
+    </record>
+    <record id="template_customer_checkin" model="clickerp.wa.template">
+        <field name="name">Pelanggan: Tanya Kebutuhan</field>
+        <field name="binding_id" ref="binding_partner"/>
+        <field name="message_category">negotiation</field>
+        <field name="recipient_role">customer</field>
+        <field name="condition_facts">intent=followup</field>
+        <field name="priority">15</field>
+        <field name="optional_fallbacks">nama=Bapak/Ibu</field>
+        <field name="respect_business_hours" eval="True"/>
+        <field name="official_params">nama,pengirim,perusahaan</field>
+        <field name="body">Halo {{nama}}, saya {{pengirim}} dari {{perusahaan}}.
+
+Apakah ada kebutuhan yang bisa kami bantu siapkan dalam waktu dekat? Kabari saja barang dan jumlahnya, nanti kami siapkan penawarannya.</field>
+        <field name="body_brief">Halo {{nama}}, ada kebutuhan yang bisa kami bantu siapkan? {{pengirim}}, {{perusahaan}}</field>
+    </record>
     <record id="template_generic" model="clickerp.wa.template">
         <field name="name">Umum</field>
         <field name="binding_id" ref="binding_generic"/>

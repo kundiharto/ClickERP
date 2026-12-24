@@ -3,7 +3,7 @@
     'summary': 'Siklus hidup produk, versi penawaran, mesin masa berlaku, kelayakan penawaran (mode pengamatan) dan peristiwa domain',
     'description': 'Fondasi ekosistem Product Intelligence: satu pintu kelayakan `pi.commercial.service`, versi penawaran yang tak dapat diubah '
                    'setelah disetujui, delapan jenis masa berlaku, outbox peristiwa, peran dan penegakan bertahap (pengamatan → peringatan → blokir).',
-    'version': '20.0.0.1.0',
+    'version': '20.0.0.2.0',
     'category': 'Sales/Product Intelligence',
     'author': 'ClickERP',
     'license': 'LGPL-3',

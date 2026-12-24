@@ -3,11 +3,11 @@ from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
 from odoo.tools import float_compare
 
-from odoo.addons.clickerp_pi_pricing.models.override import REASONS
+from odoo.addons.clickerp_pi_pricing.models.override import APPROVER, REASONS
 
 from .discount import LIMIT_VIEWERS
 
-STATUS = [('same', 'Tidak berubah'), ('direct', 'Langsung berlaku'), ('l1', 'Perlu persetujuan tingkat 1'), ('l2', 'Perlu persetujuan tingkat 2')]
+STATUS = [('same', 'Tidak berubah'), ('direct', 'Langsung berlaku'), ('l1', 'Perlu persetujuan'), ('l2', 'Perlu persetujuan (besar)')]
 
 
 class DiscountWizard(models.TransientModel):
@@ -19,6 +19,8 @@ class DiscountWizard(models.TransientModel):
     percent = fields.Float('Diskon Semua Baris (%)', help='Mengisi Disc.% semua baris sekaligus. Setelah itu tiap baris masih dapat diubah.')
     line_ids = fields.One2many('clickerp.quotation.discount.wizard.line', 'wizard_id', 'Baris')
     needs_approval = fields.Boolean(compute='_compute_summary')
+    can_self_approve = fields.Boolean(compute='_compute_summary')
+    self_warning = fields.Char(compute='_compute_summary')
     amount_cut = fields.Monetary('Total Potongan', compute='_compute_summary')
     reason_code = fields.Selection(REASONS, 'Alasan')
     reason_note = fields.Text('Catatan')
@@ -40,10 +42,14 @@ class DiscountWizard(models.TransientModel):
         return {'type': 'ir.actions.act_window', 'name': self.env._('Ajukan Diskon'), 'res_model': self._name, 'res_id': wizard.id,
                 'view_mode': 'form', 'target': 'new'}
 
+    @api.depends_context('uid')
     @api.depends('line_ids.status', 'line_ids.target_price')
     def _compute_summary(self):
         for wizard in self:
-            wizard.needs_approval = any(line.status in ('l1', 'l2') for line in wizard.line_ids)
+            asked = wizard.line_ids.filtered(lambda line: line.status in ('l1', 'l2'))
+            wizard.needs_approval = bool(asked)
+            wizard.can_self_approve = bool(asked) and self.env.user.has_group(APPROVER)
+            wizard.self_warning = wizard.can_self_approve and asked._profit_warning()
             wizard.amount_cut = sum((line.current_price - line.target_price) * line.qty for line in wizard.line_ids)
 
     @api.onchange('percent')
@@ -53,7 +59,14 @@ class DiscountWizard(models.TransientModel):
                 line.discount = self.percent
                 line.target_price = line._discounted()
 
+    def action_submit_approve(self):
+        """Pemegang hak penyetuju mengajukan dan memutuskan sekaligus. Pengajuannya tetap tercatat lengkap."""
+        return self._submit(self_approve=True)
+
     def action_submit(self):
+        return self._submit()
+
+    def _submit(self, self_approve=False):
         self.ensure_one()
         order = self.order_id
         changes = []
@@ -66,7 +79,7 @@ class DiscountWizard(models.TransientModel):
             # Diskon ditulis sebagai persen bila hasilnya persis sama, supaya harga asal tetap terlihat pelanggan. Selain itu harganya yang diganti.
             exact = not order.currency_id.compare_amounts(line._discounted(), target)
             changes.append((source, source.price_unit if exact else target, line.discount if exact else 0.0))
-        request = self.env['clickerp.quotation.discount']._request(order, changes, self.reason_code, self.reason_note, self.competitor_ref)
+        request = self.env['clickerp.quotation.discount']._request(order, changes, self.reason_code, self.reason_note, self.competitor_ref, self_approve=self_approve)
         waiting = request.state == 'pending'
         return {'type': 'ir.actions.client', 'tag': 'display_notification', 'params': {
             'type': 'info' if waiting else 'success', 'title': self.env._('Diskon diajukan') if waiting else self.env._('Diskon diterapkan'),
@@ -103,6 +116,22 @@ class DiscountWizardLine(models.TransientModel):
             line.sudo().floor_price = info['limit'] if info['known'] else 0.0
             same = source and not source.currency_id.compare_amounts(line.target_price, line.current_price)
             line.status = 'same' if same and not line.is_held else info['tier'] or 'direct'
+
+    def _profit_warning(self):
+        """Untuk penyetuju saja (ia berhak melihat biaya): produk yang rugi atau biayanya belum diisi."""
+        loss, unknown = [], []
+        for line in self:
+            profit = line.order_line_id._quote_limit(line.target_price)['profit']
+            if not profit:
+                unknown.append(line.product_id.name)
+            elif profit['net_profit'] < 0:
+                loss.append(line.product_id.name)
+        parts = []
+        if loss:
+            parts.append(self.env._('Dijual rugi: %s.', ', '.join(loss)))
+        if unknown:
+            parts.append(self.env._('Biaya belum diisi, jadi labanya tidak diketahui: %s.', ', '.join(unknown)))
+        return ' '.join(parts) or False
 
     def _discounted(self):
         self.ensure_one()

@@ -3,6 +3,8 @@ import json
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
 
+from odoo.addons.clickerp_pi_core.models.util import brand_key
+
 from ..lib.calculator import D, Modifier, pct
 
 COST = 'clickerp_pi_core.group_pi_cost'
@@ -138,7 +140,7 @@ class PricingRule(models.Model):
             'partner_ids': lambda v: bool({ctx['partner'].id, partner.id} & set(v)),
             'partner_category_ids': lambda v: bool(set((ctx['partner'] | partner).category_id.ids) & set(v)),
             'product_category_ids': lambda v: bool(categories & set(v)),
-            'brands': lambda v: (ctx['product'].pi_brand or '').strip().lower() in {b.strip().lower() for b in v}}
+            'brands': lambda v: bool(ctx['product'].sudo()._pi_brand_keys() & set(map(brand_key, v)))}
         return all(tests[key](value) for key, value in data.items())
 
     @api.model

@@ -51,6 +51,14 @@ class TestParsers(TransactionCase):
         self.assertEqual(parsers.to_number('1.500'), 1500.0)
         self.assertEqual(parsers.to_number('2,5'), 2.5)
         self.assertEqual(parsers.to_number('1.500,75'), 1500.75)
+        self.assertEqual(parsers.to_number('1,500.75'), 1500.75)
+        self.assertEqual(parsers.to_number('1.500.000'), 1500000.0)
+
+    def test_number_starting_with_zero_is_a_decimal(self):
+        for text, value in (('0.125', 0.125), ('0,125', 0.125), ('0.001', 0.001), ('0,050', 0.05), ('0,5', 0.5), ('-0,125', -0.125)):
+            self.assertEqual(parsers.to_number(text), value, text)
+        self.assertEqual(parsers.to_number('-1.500'), -1500.0)      # tanda minus tidak mengubah cara membacanya
+        self.assertEqual(self.rows('Pasir silika 0,125 ton')['Pasir silika']['qty']['value'], 0.125)
 
     def test_missing_qty_is_low_confidence(self):
         rows = self.rows('Genset 50 kVA silent')

@@ -122,6 +122,7 @@ class SaleOrder(models.Model):
             'words': terbilang(order.amount_total, 'rupiah' if rupiah else (currency.full_name or currency.name).lower()),
             'note': order.note if not is_html_empty(order.note) else False,
             'payment_note': order.payment_term_id.note if not is_html_empty(order.payment_term_id.note) else False,
+            'down_payment': f'{order.prepayment_percent * 100:.2f}'.rstrip('0').rstrip('.') + '%' if order.prepayment_percent > 0 else False,
             'remarks': [(r.name, split_lines(r.text)) for r in layout.remark_ids],
             'bank_heading': layout.bank_heading, 'bank_lines': split_lines(layout.bank_lines), 'conditions': split_lines(layout.general_conditions),
             'footer_logo': layout.footer_logo, 'footer_name': layout.footer_name or company.name, 'footer_address': address,

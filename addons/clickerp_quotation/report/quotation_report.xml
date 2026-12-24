@@ -121,10 +121,11 @@
                 </tr>
             </table>
 
-            <div t-if="q['remarks'] or q['payment_note']" class="ck_box">
+            <div t-if="q['remarks'] or q['payment_note'] or q['down_payment']" class="ck_box">
                 <strong>Remarks</strong>
                 <table>
                     <tr t-if="q['payment_note']"><td style="width: 108px;">Payment</td><td style="width: 7px;">:</td><td t-out="q['payment_note']"/></tr>
+                    <tr t-if="q['down_payment']"><td style="width: 108px;">Down Payment</td><td style="width: 7px;">:</td><td t-out="q['down_payment']"/></tr>
                     <tr t-foreach="q['remarks']" t-as="remark">
                         <td style="width: 108px; padding-right: 8px;" t-out="remark[0]"/>
                         <td style="width: 7px;">:</td>

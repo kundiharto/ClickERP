@@ -41,19 +41,42 @@ Ajukan untuk disetujui Manajer Kreatif.</field>
         <field name="domain">[('quote_revision', '&gt;', 0), ('state', '=', 'draft'), ('discount_pending', '=', False)]</field>
         <field name="level">action</field>
         <field name="title">Revisi siap dikirim ulang</field>
-        <field name="body">Harga baru sudah masuk ke penawaran ini. Pelanggan masih memegang versi lama.</field>
-        <field name="steps">Periksa harga dan totalnya.
-Klik “Kirim” atau “Kirim WA”.</field>
+        <field name="body">Pelanggan masih memegang versi lama dan belum dapat menyetujuinya. Nomor penawarannya tetap sama.</field>
+        <field name="steps">Ubah yang perlu diubah, lalu klik “Lihat Perubahan” untuk memeriksanya.
+Klik “Kirim” atau “Kirim WA”.
+Tidak jadi merevisi? Klik “Batalkan Revisi” selama isinya masih sama.</field>
         <field name="highlight_buttons">action_quotation_send,action_wa_compose</field>
+    </record>
+    <record id="guide_quotation_sent" model="clickerp.guide.rule">
+        <field name="code">guide_quotation_sent</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="scope">record</field>
+        <field name="sequence">6</field>
+        <field name="domain">[('state', '=', 'sent')]</field>
+        <field name="level">info</field>
+        <field name="title">Penawaran sudah di tangan pelanggan</field>
+        <field name="body">Harga, jumlah, baris, dan termin terkunci supaya sama dengan yang dibaca pelanggan.</field>
+        <field name="steps">Pelanggan setuju? Klik “Konfirmasi”.
+Pelanggan minta perubahan? Klik “Buat Revisi”. Nomornya tetap sama dan versi lama tersimpan.</field>
+        <field name="highlight_buttons">action_confirm,action_quote_revise</field>
+    </record>
+    <record id="guide_quotation_version" model="clickerp.guide.rule">
+        <field name="code">guide_quotation_version</field>
+        <field name="model_id" ref="model_clickerp_quotation_version"/>
+        <field name="scope">record</field>
+        <field name="level">info</field>
+        <field name="title">Isi yang pernah dikirim ke pelanggan</field>
+        <field name="body">Versi ini tidak dapat diubah atau dihapus.</field>
+        <field name="steps">Klik “Bandingkan” untuk melihat bedanya dengan versi lain.</field>
     </record>
     <record id="guide_discount_pending_me" model="clickerp.guide.rule">
         <field name="code">guide_discount_pending_me</field>
         <field name="model_id" ref="model_clickerp_quotation_discount"/>
         <field name="scope">record</field>
-        <field name="domain">[('state', '=', 'pending'), ('submitter_id', '!=', uid), ('approval_request_id.approver_ids.user_id', '=', uid)]</field>
+        <field name="domain">[('state', '=', 'pending'), ('approval_request_id.approver_ids.user_id', '=', uid)]</field>
         <field name="level">action</field>
         <field name="title">Putuskan diskon ini</field>
-        <field name="body">Bila disetujui, harga baru langsung masuk ke penawaran dan pemohon diberi tahu.</field>
+        <field name="body">Bila disetujui, harga baru langsung masuk ke penawaran dan pemohon diberi tahu. Pengajuan Anda sendiri ditandai “Disetujui Sendiri”.</field>
         <field name="steps">Baca alasan pemohon, selisih, dan proyeksi laba.
 Isi “Catatan Keputusan” (wajib bila menolak).
 Klik “Setujui” atau “Tolak”.</field>
@@ -68,7 +91,7 @@ Klik “Setujui” atau “Tolak”.</field>
         <field name="domain">[('state', '=', 'pending')]</field>
         <field name="level">info</field>
         <field name="title">Menunggu keputusan penyetuju</field>
-        <field name="body">Pemohon tidak dapat menyetujui pengajuannya sendiri.</field>
+        <field name="body">Yang dapat memutuskan hanya orang yang diberi peran Penyetuju Diskon.</field>
         <field name="steps">Tunggu pemberitahuan keputusan.
 Untuk mengubah angkanya, klik “Tarik Pengajuan”, lalu ajukan lagi dari penawaran.</field>
     </record>

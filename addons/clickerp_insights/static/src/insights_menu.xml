@@ -25,8 +25,10 @@
                                 <div class="small text-uppercase fw-semibold clickerp_insights_sev" t-out="this.severityLabel(item.severity)"/>
                                 <div class="fw-semibold" t-out="item.title"/>
                                 <div class="small text-muted mt-1" t-out="item.guidance || item.body"/>
-                                <div class="d-flex gap-2 mt-2">
-                                    <button class="btn btn-sm btn-primary" t-on-click="() => this.open(item)">Tinjau</button>
+                                <div t-if="item.waiting" class="small text-muted mt-1" role="status" t-out="item.waiting"/>
+                                <div class="d-flex flex-wrap gap-2 mt-2">
+                                    <button t-if="item.primary" class="btn btn-sm btn-primary" t-att-disabled="this.state.busy" t-on-click="() => this.start(item)" t-out="item.primary.name"/>
+                                    <button t-attf-class="btn btn-sm {{item.primary ? 'btn-outline-primary' : 'btn-primary'}}" t-on-click="() => this.open(item)">Tinjau</button>
                                     <button t-if="item.prompt" class="btn btn-sm btn-outline-primary" t-on-click="() => this.askAi(item)">Tanya AI</button>
                                     <button class="btn btn-sm btn-link text-muted ms-auto" t-on-click="() => this.dismiss(item)" title="Sembunyikan 7 hari, atau sampai bertambah">Tunda</button>
                                 </div>

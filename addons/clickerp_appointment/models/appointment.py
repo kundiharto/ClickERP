@@ -204,6 +204,11 @@ class AppointmentType(models.Model):
         return out
 
     # ------------------------------------------------------------------ pemesanan
+    def _lock_calendars(self):
+        """Pemesanan diproses satu per satu, karena satu tuan rumah bisa dipakai beberapa jenis janji temu. Pemesanan lain yang sudah telanjur
+        membaca jam kosong gagal serialisasi, diulang otomatis oleh Odoo, lalu melihat pemesanan yang baru masuk."""
+        self.env.cr.execute('UPDATE clickerp_appointment_type SET write_date = write_date WHERE active IS TRUE', log_exceptions=False)
+
     def book(self, start, name, email, phone='', guests=1, answers=None, assignee_id=None, partner=None):
         """Buat pemesanan setelah memvalidasi ulang slot (anti bentrok). `start`: string UTC dari get_slots."""
         self.ensure_one()
@@ -219,6 +224,7 @@ class AppointmentType(models.Model):
             guests = 1
         start_dt = fields.Datetime.to_datetime(start)
         stop_dt = start_dt + timedelta(hours=self.duration)
+        self._lock_calendars()
         slots = {s['start']: s for s in self.get_slots(start_dt.date() - timedelta(days=1), start_dt.date() + timedelta(days=1), guests)}
         slot = slots.get(fields.Datetime.to_string(start_dt))
         if not slot:

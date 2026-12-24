@@ -1,0 +1,20 @@
+{
+    'name': 'ClickERP — Anti-Duplikat Produk & Kategori',
+    'summary': 'Temukan produk dan kategori yang ganda, lalu gabungkan dengan aman: diarsipkan (bukan dihapus), stok pindah dengan nilai yang sama',
+    'version': '20.0.0.1.0',
+    'category': 'Sales/Sales',
+    'author': 'ClickERP',
+    'license': 'LGPL-3',
+    'depends': ['product', 'sale', 'mail', 'clickerp_guide', 'clickerp_pi_core'],
+    'data': [
+        'security/dedupe_security.xml',
+        'security/ir.access.csv',
+        'data/cron.xml',
+        'views/pair_views.xml',
+        'views/wizard_views.xml',
+        'views/product_views.xml',
+        'views/menus.xml',
+        'data/guide.xml',
+    ],
+    'installable': True,
+}

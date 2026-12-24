@@ -5,13 +5,26 @@
         <field name="code">guide_dup_pending</field>
         <field name="model_id" search="[('model', '=', 'partner.duplicate.candidate')]"/>
         <field name="scope">record</field>
-        <field name="domain">[('status', '=', 'pending')]</field>
+        <field name="domain">[('status', '=', 'pending'), ('merge_blocker', '=', False)]</field>
         <field name="level">action</field>
         <field name="sequence">10</field>
         <field name="title">Dua kontak ini diduga sama</field>
-        <field name="body">Skor kemiripan dan alasannya ada di bawah.</field>
+        <field name="body">Yang sama tertulis di bawah. Penggabungan tidak menghapus apa pun: kontak yang tidak dipakai diarsipkan dan transaksinya pindah.</field>
         <field name="steps">Klik “Bandingkan &amp; Gabung” untuk melihat berdampingan.
 Memang berbeda? Klik “Tandai Bukan Duplikat”.</field>
         <field name="highlight_buttons">action_compare_merge,action_mark_not_duplicate</field>
+    </record>
+    <record id="guide_dup_blocked" model="clickerp.guide.rule">
+        <field name="code">guide_dup_blocked</field>
+        <field name="model_id" search="[('model', '=', 'partner.duplicate.candidate')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('status', '=', 'pending'), ('merge_blocker', '!=', False)]</field>
+        <field name="level">warning</field>
+        <field name="sequence">10</field>
+        <field name="title">Perbaiki datanya, jangan digabung</field>
+        <field name="body">Kedua kontak ini harus tetap ada.</field>
+        <field name="steps">Klik nama kontak yang telepon atau emailnya salah, lalu perbaiki dan simpan.
+Memang memakai nomor bersama? Klik “Tandai Bukan Duplikat”.</field>
+        <field name="highlight_buttons">action_mark_not_duplicate</field>
     </record>
 </odoo>

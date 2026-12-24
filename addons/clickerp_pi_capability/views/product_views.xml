@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pi_capability_product_form" model="ir.ui.view">
+        <field name="name">product.template.form</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="clickerp_pi_dossier.view_pi_dossier_product_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_pi_open_capabilities" type="object" class="oe_stat_button" icon="straighten" invisible="not id" groups="clickerp_pi_core.group_pi_user">
+                    <field name="pi_capability_count" widget="statinfo" string="Kemampuan"/>
+                </button>
+            </xpath>
+            <xpath expr="//page[@name='pi']" position="before">
+                <page string="Kemampuan" name="pi_capability" groups="clickerp_pi_core.group_pi_user">
+                    <p class="text-muted" invisible="id">Simpan produk dulu, lalu isi kemampuannya di sini.</p>
+                    <widget name="clickerp_paste_zone" profile="pi.product.capabilities" options="{'always_editable': true}" columns="name:Parameter,value:Kemampuan" invisible="not id"
+                            hint="Tempel tabel dari datasheet, satu per baris: “Suhu: -20 s/d 60 °C; akurasi ±0,5 °C; resolusi 0,1”. Yang tidak dikenali dilewati."
+                            groups="clickerp_pi_core.group_pi_purchasing,clickerp_pi_core.group_pi_technical,clickerp_pi_core.group_pi_product_admin"/>
+                    <button name="action_pi_prepare_capabilities" type="object" string="Siapkan Kemampuan" class="btn-secondary mb-2" invisible="not id" groups="clickerp_pi_core.group_pi_purchasing,clickerp_pi_core.group_pi_technical,clickerp_pi_core.group_pi_product_admin"/>
+                    <field name="pi_capability_ids" invisible="not id" context="{'default_product_tmpl_id': id}">
+                        <list editable="bottom" decoration-muted="is_excluded">
+                            <field name="sequence" widget="handle"/>
+                            <field name="product_tmpl_id" column_invisible="1"/>
+                            <field name="parameter_scale_ids" column_invisible="1"/>
+                            <field name="scale_id" column_invisible="1"/>
+                            <field name="is_excluded" column_invisible="1"/>
+                            <field name="parameter_id" options="{'no_create': true}"/>
+                            <field name="range_min" width="75px" options="{'digits': [16, 10], 'hide_trailing_zeros': true}"/>
+                            <field name="range_max" width="75px" options="{'digits': [16, 10], 'hide_trailing_zeros': true}"/>
+                            <field name="unit_id" width="60px" options="{'no_create': true}"/>
+                            <field name="accuracy_abs" width="85px" options="{'digits': [16, 10], 'hide_trailing_zeros': true}" optional="hide"/>
+                            <field name="accuracy_text" width="130px" optional="show"/>
+                            <field name="resolution" width="75px" options="{'digits': [16, 10], 'hide_trailing_zeros': true}" optional="show" decoration-muted="not resolution"/>
+                            <field name="source_document_ref" optional="show"/>
+                            <field name="product_id" optional="hide" options="{'no_create': true}" groups="product.group_product_variant"/>
+                            <field name="is_primary" optional="hide"/>
+                            <field name="tech_status" width="110px" widget="badge" decoration-warning="tech_status == 'draft'" decoration-success="tech_status in ('verified', 'manufacturer_confirmed')"/>
+                            <button name="action_verify" type="object" title="Verifikasi" icon="check" invisible="tech_status != 'draft' or not id" groups="clickerp_pi_core.group_pi_technical,clickerp_pi_measure.group_pi_self_verify"/>
+                            <button name="action_pi_open_row" type="object" title="Rincian" icon="open_in_new" invisible="not id"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

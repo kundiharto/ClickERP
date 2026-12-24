@@ -72,6 +72,53 @@ Tombol **Aplikasi** dan **FAQ** di tab yang sama dipakai untuk mencatat kegunaan
 - Dimas bisa menjawab pertanyaan pelanggan tentang berat dan listrik dari satu layar.
 </Hasil>
 
+## Mencatat kemampuan alat ukur
+
+Alat ukur seperti termometer punya rentang, akurasi, dan resolusi. Semuanya dicatat di tab **Kemampuan**, supaya alatnya bisa dicari menurut angka.
+
+<Steps>
+1. Masuk sebagai Ratna, buka produknya, lalu buka tab **Kemampuan**.
+2. Tempel baris dari datasheet, misalnya:
+
+   > Suhu: -20 s/d 60 °C; akurasi ±0,5 °C; resolusi 0,1
+
+3. Klik **Baca Teks**, periksa hasilnya, lalu terapkan. Baris yang tidak dikenali dilewati beserta alasannya.
+4. Isi **Rujukan Dokumen Sumber** dengan nama datasheet dan halamannya.
+5. Masuk sebagai Fajar, cocokkan angkanya dengan datasheet, lalu klik tanda centang **Verifikasi** di barisnya.
+</Steps>
+
+Mengubah angkanya nanti membatalkan verifikasi itu.
+
+### Mencari alat menurut kemampuannya
+
+<Steps>
+1. Buka **Produk Intelijen ▸ Produk ▸ Cari Alat Menurut Kemampuan**.
+2. Isi **Yang Diukur**, lalu rentang di **Dari** dan **Sampai** beserta **Satuan**-nya.
+3. Klik **Cari**.
+</Steps>
+
+Satuannya boleh berbeda dari datasheet. Mencari 0–100 psi juga menemukan alat 0–10 bar. Untuk menghitung satuan saja, buka **Produk Intelijen ▸ Produk ▸ Konversi Satuan**.
+
+### Bila kategorinya belum ada
+
+Buka **Produk Intelijen ▸ Produk ▸ Usulkan Kategori**. ClickERP menampilkan kategori yang mirip, lalu Admin Produk memutuskan. Satu alat cukup punya satu kategori, dan nama lainnya dicatat sebagai sinonim.
+
+## Satu merek, satu nama
+
+Ketik mereknya di kolom **Merek** pada produk. Merek yang belum terdaftar langsung bisa dipakai, lalu Admin Produk mengesahkannya.
+
+Kadang satu merek tertulis dengan beberapa cara, misalnya nama lengkap dan singkatannya. Admin Produk merapikannya begini:
+
+1. Buka **Produk Intelijen ▸ Produk ▸ Merek**.
+2. Centang merek yang sebenarnya sama, lalu klik **Gabungkan Merek**.
+3. Periksa merek di **Pertahankan** dan jumlah produk yang ikut pindah, lalu klik **Gabungkan**.
+
+Nama lamanya disimpan di **Nama Lain**, jadi tetap ditemukan saat dicari.
+
+<Aside type="caution" title="Periksa harganya dulu">
+Aturan harga yang menyebut nama lama ikut berlaku untuk merek yang dipertahankan. Penggabungan tidak bisa dibatalkan dengan satu tombol.
+</Aside>
+
 ## Cara menghitung kelengkapan
 
 | Bagian | Bobot |
@@ -94,6 +141,7 @@ Mengubah nilai yang sudah diverifikasi akan membatalkan verifikasinya, dan nomor
 |---|---|---|
 | Kotak **Isian Cepat** tidak punya kolom untuk menempel | Anda hanya boleh melihat produk ini | Minta orang yang boleh mengubah produk, seperti Ratna |
 | Satu baris tempelan tidak terbaca | Nama spesifikasinya belum terdaftar | Pakai nama yang ada, atau minta Administrator menambahkannya |
+| Merek baru ditolak karena mirip dengan yang sudah ada | Nama yang mirip sudah terdaftar | Pilih merek itu, atau lanjutkan di form bila memang berbeda |
 | "Belum ada atribut bertanda Spesifikasi Inti" | Kategori produknya belum punya daftar spesifikasi wajib | Administrator mengaturnya di **Konfigurasi ▸ Atribut Spesifikasi** |
 
 ## Latihan

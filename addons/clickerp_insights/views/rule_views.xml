@@ -82,6 +82,7 @@
                                 <field name="title" placeholder="Misalnya: {name} mandek {stage_days} hari"/>
                                 <field name="body" placeholder="Satu atau dua kalimat yang menjelaskan keadaannya"/>
                                 <field name="impact" placeholder="Misalnya: Pelanggan bisa pindah ke pemasok lain"/>
+                                <field name="expected" placeholder="Misalnya: Pelanggan memberi kepastian minggu ini"/>
                                 <field name="cause" placeholder="Otomatis: dicari dari dokumen yang sedang ditunggu"/>
                                 <field name="placeholder_help" readonly="1"/>
                             </group>

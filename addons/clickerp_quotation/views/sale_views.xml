@@ -15,14 +15,25 @@
                 <field name="discount_pending" invisible="1"/>
                 <button name="action_request_discount" type="object" string="Ajukan Diskon" groups="sales_team.group_sale_salesman"
                         invisible="not id or state not in ('draft', 'sent') or discount_pending"/>
+                <field name="quote_revising" invisible="1"/>
+                <button name="action_quote_revise" type="object" string="Buat Revisi" groups="sales_team.group_sale_salesman" invisible="state != 'sent'"/>
+                <button name="action_quote_cancel_revision" type="object" string="Batalkan Revisi" groups="sales_team.group_sale_salesman" invisible="not quote_revising or not version_count"/>
             </xpath>
             <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_versions" type="object" class="oe_stat_button" icon="history" invisible="version_count == 0"
+                        groups="sales_team.group_sale_salesman">
+                    <field name="version_count" widget="statinfo" string="Versi"/>
+                </button>
                 <button name="action_view_discounts" type="object" class="oe_stat_button" icon="percent" invisible="discount_count == 0"
                         groups="sales_team.group_sale_salesman">
                     <field name="discount_count" widget="statinfo" string="Diskon"/>
                 </button>
             </xpath>
             <xpath expr="//sheet" position="before">
+                <div class="alert alert-info" role="alert" invisible="not quote_revising">
+                    Penawaran ini sedang direvisi. Pelanggan masih memegang versi lama dan belum dapat menyetujuinya sampai revisi ini dikirim.
+                    <button name="action_compare_versions" type="object" string="Lihat Perubahan" class="btn-link p-0 ms-1" invisible="not version_count" groups="sales_team.group_sale_salesman"/>
+                </div>
                 <div class="alert alert-info" role="alert" invisible="not discount_pending">
                     Diskon sedang menunggu keputusan. Harga di penawaran belum berubah. Mengubah isi penawaran membatalkan pengajuan.
                     <button name="action_view_discounts" type="object" string="Lihat Pengajuan" class="btn-link p-0 ms-1" groups="sales_team.group_sale_salesman"/>
@@ -33,7 +44,18 @@
             </xpath>
             <xpath expr="//field[@name='validity_date']" position="before">
                 <field name="quote_revision" invisible="not quote_revision"/>
+                <field name="quote_revision_note" invisible="not quote_revision" readonly="state != 'draft'" placeholder="Opsional, misalnya: pelanggan minta termin 45 hari"/>
             </xpath>
+            <!-- Isi penawaran terkirim terkunci; diperiksa juga di server -->
+            <xpath expr="//group[@name='partner_details']/field[@name='partner_id']" position="attributes"><attribute name="readonly" add="state == 'sent'" separator=" or "/></xpath>
+            <xpath expr="//group[@name='partner_details']/field[@name='partner_invoice_id']" position="attributes"><attribute name="readonly" add="state == 'sent'" separator=" or "/></xpath>
+            <xpath expr="//group[@name='order_details']//div[hasclass('o_row')]/field[@name='pricelist_id']" position="attributes"><attribute name="readonly" add="state == 'sent'" separator=" or "/></xpath>
+            <xpath expr="//field[@name='order_line']" position="attributes"><attribute name="readonly" add="state == 'sent'" separator=" or "/></xpath>
+            <xpath expr="//field[@name='note']" position="attributes"><attribute name="readonly" add="state == 'sent'" separator=" or "/></xpath>
+            <xpath expr="//group[@name='confirmation_info']//field[@name='prepayment_percent']" position="attributes"><attribute name="readonly" add="state == 'sent'" separator=" or "/></xpath>
+            <xpath expr="//group[@name='confirmation_info']//field[@name='prepayment_amount']" position="attributes"><attribute name="readonly" add="state == 'sent'" separator=" or "/></xpath>
+            <xpath expr="//field[@name='fiscal_position_id']" position="attributes"><attribute name="readonly" add="state == 'sent'" separator=" or "/></xpath>
+            <xpath expr="//group[@name='order_details']//field[@name='payment_term_id']" position="attributes"><attribute name="readonly">state == 'sent'</attribute></xpath>
             <xpath expr="//field[@name='order_line']/list//field[@name='customer_lead']" position="before">
                 <field name="quote_stock_status" optional="show" width="110px" invisible="display_type or is_downpayment"/>
                 <field name="quote_warranty" optional="show" width="70px" invisible="display_type or is_downpayment"/>

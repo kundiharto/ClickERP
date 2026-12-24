@@ -28,6 +28,10 @@ CONDITIONAL_TEMPLATES = [
         'body_formal': 'Yth. {{nama}},\n\nPenawaran {{nomor}} untuk {{barang}} telah berakhir pada {{berlaku_sampai}}. '
                        'Mohon kirimkan penawaran terbaru beserta masa berlaku dan waktu pengirimannya.\n\nHormat kami,\n{{pengirim}}\n{{perusahaan}}',
         'body_brief': 'Halo {{nama}}, penawaran {{nomor}} ({{barang}}) sudah berakhir. Mohon penawaran terbarunya. {{pengirim}}, {{perusahaan}}'}),
+    ('template_inquiry_progress', 'pi.inquiry', {
+        'name': 'Inquiry: Kabar Perkembangan', 'message_category': 'negotiation', 'recipient_role': 'customer', 'condition_facts': 'intent=followup', 'priority': 15, 'optional_fallbacks': 'nama=Bapak/Ibu', 'respect_business_hours': True,
+        'body': 'Halo {{nama}}, permintaan Anda *{{dokumen}}* masih kami proses.\n\nKami kabari lagi begitu produknya siap ditawarkan. Bila ada batas waktu tertentu, beri tahu kami ya.\n\n{{pengirim}}, {{perusahaan}}',
+        'body_brief': 'Halo {{nama}}, permintaan *{{dokumen}}* masih kami proses. Kami kabari lagi segera. {{pengirim}}, {{perusahaan}}'}),
 ]
 _PARAM = re.compile(r'^[a-z0-9_]+$')
 

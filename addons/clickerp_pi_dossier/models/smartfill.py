@@ -34,6 +34,15 @@ def _num(text):
 
 def _parse_value(attr, raw):
     """(parsed dict, unit_text, confidence, note) untuk satu atribut; parsed kosong = tak terbaca."""
+    parsed, unit, confidence, note = _read_value(attr, raw)
+    unsure = next((n for n in re.findall(_NUM, raw) if parsers.is_ambiguous_number(n)), None) if parsed and attr.value_type in ('number', 'range') else None
+    if unsure:
+        doubt = f'"{unsure}" dibaca sebagai {abs(_num(unsure)):.0f}. Bila maksudnya desimal, perbaiki angkanya'
+        return parsed, unit, 'low', f'{note}; {doubt}' if note else doubt
+    return parsed, unit, confidence, note
+
+
+def _read_value(attr, raw):
     kind = attr.value_type
     text = raw.strip()
     if kind in ('number', 'range'):

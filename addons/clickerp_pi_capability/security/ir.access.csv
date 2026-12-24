@@ -1,0 +1,11 @@
+id,name,model_id,group_id/id,operation,domain
+access_pi_product_capability_user,pi.product.capability.user,pi.product.capability,clickerp_pi_core.group_pi_user,r,
+access_pi_product_capability_purchasing,pi.product.capability.purchasing,pi.product.capability,clickerp_pi_core.group_pi_purchasing,crud,
+access_pi_product_capability_technical,pi.product.capability.technical,pi.product.capability,clickerp_pi_core.group_pi_technical,crud,
+access_pi_product_capability_product_admin,pi.product.capability.product_admin,pi.product.capability,clickerp_pi_core.group_pi_product_admin,crud,
+access_pi_product_capability_self_verify,pi.product.capability.self_verify,pi.product.capability,clickerp_pi_measure.group_pi_self_verify,cru,
+access_pi_product_capability_company,pi.product.capability.company,pi.product.capability,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_pi_capability_preset_user,pi.capability.preset.user,pi.capability.preset,clickerp_pi_core.group_pi_user,r,
+access_pi_capability_preset_product_admin,pi.capability.preset.product_admin,pi.capability.preset,clickerp_pi_core.group_pi_product_admin,crud,
+access_pi_capability_search_user,pi.capability.search.user,pi.capability.search,clickerp_pi_core.group_pi_user,crud,
+access_pi_capability_search_line_user,pi.capability.search.line.user,pi.capability.search.line,clickerp_pi_core.group_pi_user,crud,

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="privilege_product_dedupe" model="res.groups.privilege">
+        <field name="name">Duplikat Produk</field>
+        <field name="sequence">62</field>
+        <field name="category_id" ref="base.module_category_administration"/>
+    </record>
+    <record id="group_product_dedupe_manager" model="res.groups">
+        <field name="name">Manajer Duplikat Produk</field>
+        <field name="comment">Meninjau dan menggabungkan produk atau kategori yang ganda, termasuk memindahkan sisa stoknya.</field>
+        <field name="privilege_id" ref="privilege_product_dedupe"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+    <record id="base.group_system" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('clickerp_product_dedupe.group_product_dedupe_manager'))]"/>
+    </record>
+</odoo>

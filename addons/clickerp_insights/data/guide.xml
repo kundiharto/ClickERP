@@ -84,6 +84,24 @@ Klik “Aktifkan”.</field>
         <field name="title">Menunggu persetujuan</field>
         <field name="body">Tindakan ini berjalan otomatis setelah disetujui, dengan izin dan kondisi yang diperiksa ulang.</field>
     </record>
+    <record id="guide_insight_run_confirm" model="clickerp.guide.rule">
+        <field name="code">guide_insight_run_confirm</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.insight.action.run')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', 'in', ('prepared', 'confirm'))]</field>
+        <field name="level">warning</field>
+        <field name="title">Belum ada yang dikirim</field>
+        <field name="body">Drafnya sudah disiapkan, tetapi belum dikirim ke pelanggan. Lanjutkan dari rekomendasinya di Insights.</field>
+    </record>
+    <record id="guide_insight_run_busy" model="clickerp.guide.rule">
+        <field name="code">guide_insight_run_busy</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.insight.action.run')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', 'in', ('queued', 'running'))]</field>
+        <field name="level">info</field>
+        <field name="title">Sedang dikirim</field>
+        <field name="body">Statusnya berubah sendiri setelah ada kepastian terkirim atau gagal. Tidak perlu mengirim ulang.</field>
+    </record>
     <record id="guide_insight_run_done" model="clickerp.guide.rule">
         <field name="code">guide_insight_run_done</field>
         <field name="model_id" search="[('model', '=', 'clickerp.insight.action.run')]"/>
@@ -96,9 +114,9 @@ Klik “Aktifkan”.</field>
         <field name="code">guide_insight_run_failed</field>
         <field name="model_id" search="[('model', '=', 'clickerp.insight.action.run')]"/>
         <field name="scope">record</field>
-        <field name="domain">[('state', 'in', ('failed', 'refused', 'cancelled'))]</field>
+        <field name="domain">[('state', 'in', ('failed', 'refused', 'cancelled', 'expired', 'blocked'))]</field>
         <field name="level">info</field>
-        <field name="title">Tindakan tidak dijalankan</field>
-        <field name="body">Alasannya ada di “Keterangan”. Dokumennya tidak berubah. Ulangi dari rekomendasinya bila masih perlu.</field>
+        <field name="title">Tindakan tidak jadi berjalan</field>
+        <field name="body">Alasannya ada di “Keterangan”. Ulangi dari rekomendasinya bila masih perlu.</field>
     </record>
 </odoo>

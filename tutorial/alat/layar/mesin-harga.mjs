@@ -50,7 +50,7 @@ await alur(async (hal) => {
 
   await sebagai(hal, 'ratna', 'Produk Intelijen', 'Komersial', 'Override Harga');
   await bukaBaris(hal, 'AC Split 1 PK');
-  await pastikan(hal, '.o_form_view', ['Rp 3.900.000,00', 'Rp 4.000.000,00', 'Tingkat 1']);
+  await pastikan(hal, '.o_form_view', ['Rp 3.900.000,00', 'Rp 4.000.000,00', 'Sampai 5% di bawah batas']);
   await gulirKe(hal, hal.locator('.o_form_view [name=projected_margin_pct]').first());
   await foto(hal, 'mesin-harga/04-putuskan', { tanda: [[kancing(hal, 'Setujui'), 'bawah'], [hal.locator('.o_form_view [name=projected_margin_pct]').first(), 'kanan']] });
   await tekan(hal, 'Setujui');

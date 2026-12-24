@@ -18,6 +18,7 @@ from ..lib import registry
 from ..lib.guard import system
 from .insight import RANK, URGENCY
 from .rule import PEOPLE, PLACEHOLDER
+from .run import BUSY
 
 _logger = logging.getLogger(__name__)
 
@@ -155,14 +156,14 @@ class InsightEngine(models.AbstractModel):
         return self.env['res.users'].sudo().union(*(self._managers(u) for u in users)) if kind.endswith('_manager') else users
 
     @api.model
-    def _recipients(self, definition, record):
-        """[(pengguna, baris penerima, sebagai)]. Satu orang hanya menerima satu; baris yang lebih atas menang."""
-        out, seen, labels = [], set(), dict(PEOPLE)
+    def _recipients(self, definition, record, memo=None):
+        """[(pengguna, baris penerima, sebagai)]. Satu orang hanya menerima satu; baris yang lebih atas menang. `memo`: pengganti tiap orang, supaya tidak dicari ulang untuk setiap dokumen."""
+        out, seen, labels, memo = [], set(), dict(PEOPLE), {} if memo is None else memo
         for line in definition['audiences']:
             if line['kind'] == 'group':
                 group = self.env['res.groups'].sudo().browse(line['group']).exists()
                 users = group.all_user_ids.filtered(lambda u: u.active and not u.share and not u._is_superuser())
-                label = group.name or ''
+                label = group.full_name or ''
             elif line['kind'] == 'user':
                 users, label = self.env['res.users'].sudo().browse(line['user']).exists().filtered('active'), labels['user']
             else:
@@ -172,7 +173,9 @@ class InsightEngine(models.AbstractModel):
                     seen.add(user.id)
                     out.append((user, line, label))
             for user in users:
-                for other in self._stand_ins(user):
+                if user.id not in memo:
+                    memo[user.id] = self._stand_ins(user)
+                for other in memo[user.id]:
                     if other.id not in seen:
                         seen.add(other.id)
                         out.append((other, line, self.env._('Pengganti %s yang sedang berhalangan', user.name)))
@@ -202,6 +205,7 @@ class InsightEngine(models.AbstractModel):
     # ------------------------------------------------------------------ evaluasi
     @api.model
     def _base(self, subject):
+        """`subject`: registry.Subject atau registry.Scope."""
         return subject.base() if callable(subject.base) else subject.base
 
     @api.model
@@ -220,7 +224,8 @@ class InsightEngine(models.AbstractModel):
     @api.model
     def _simulate(self, rule, limit=LIMIT):
         """[(dokumen, memenuhi, nilai)] dengan hak pengelola: data yang tidak boleh ia lihat dianggap tidak diketahui."""
-        subject, definition, user = registry.SUBJECTS[rule.subject], rule._definition(), self.env.user
+        definition, user = rule._definition(), self.env.user
+        subject = registry.reach(rule.subject, definition['facts'])
         catalog, today = registry.facts_of(rule.subject), fields.Date.today()
         types = {c: f.type for c, f in catalog.items()}
         records = self.env[rule.subject].search(self._base(subject), limit=limit)
@@ -244,6 +249,8 @@ class InsightEngine(models.AbstractModel):
         subject = registry.SUBJECTS.get(definition['subject'])
         if not subject or subject.model not in self.env:
             return 0
+        subject = registry.reach(subject.model, definition['facts'])
+        Insight.search([('rule_id', '=', rule.id), *([] if records is None else [('res_id', 'in', records.ids)])])._finish_screens()
         Model, base, full = self.env[subject.model].sudo(), self._base(subject), records is None
         if full:
             records = Model.search(base, limit=LIMIT + 1, order='id desc')
@@ -251,7 +258,9 @@ class InsightEngine(models.AbstractModel):
             records = records[:LIMIT]
         live = Insight.search([('rule_id', '=', rule.id), ('res_model', '=', subject.model), *([] if full else [('res_id', 'in', records.ids)])])
         gone = live.filtered(lambda i: not Model.browse(i.res_id).exists())
-        gone._move('resolved', self.env._('Dokumennya sudah dihapus'))
+        acted = gone.filtered('acted_at')
+        acted._move('resolved', self.env._('Sudah ditindaklanjuti'))        # sebagian dokumen memang dibersihkan sistem sesudah diproses
+        (gone - acted)._move('resolved', self.env._('Dokumennya sudah dihapus'))
         live -= gone
         records = (records.sudo() | Model.browse(live.mapped('res_id'))).exists()
         scope = records.filtered_domain(base)
@@ -269,8 +278,9 @@ class InsightEngine(models.AbstractModel):
             plans.append((self._weigh(definition['severity'], due), -(amount or 0), record, values, proven, due))
         plans.sort(key=lambda p: (p[0][2], p[1], p[2].id))
         load = {user.id: count for user, count in Insight._read_group([('rule_id', '=', rule.id), ('state', '!=', 'actioned')], ['user_id'], ['__count'])}
+        memo = {}
         for weight, amount, record, values, proven, due in plans:
-            kept = self._deliver(rule, version, record, values, proven, weight, due, -amount, rows.pop(record.id, {}), load)
+            kept = self._deliver(rule, version, record, values, proven, weight, due, -amount, rows.pop(record.id, {}), load, memo)
             kept._move('expired', self.env._('Penerimanya bukan lagi orang ini'))
         for left in rows.values():
             for row in left.values():
@@ -280,13 +290,15 @@ class InsightEngine(models.AbstractModel):
         return len(matches)
 
     @api.model
-    def _deliver(self, rule, version, record, values, proven, weight, due, amount, rows, load):
+    def _deliver(self, rule, version, record, values, proven, weight, due, amount, rows, load, memo=None):
         """Buat atau perbarui satu baris per penerima. → baris lama yang penerimanya tidak lagi berhak."""
         definition, Insight, now = version.definition, self.env['clickerp.insight'].sudo(), fields.Datetime.now()
         left, evidence, fingerprint = dict(rows), None, None
         key = f'rule:{rule.id}:{record._name}:{record.id}'
         actions = {a.code: a.id for a in self.env['clickerp.insight.action'].sudo().search([])}
-        for user, line, label in self._recipients(definition, record):
+        for user, line, label in self._recipients(definition, record, memo):
+            if user.id not in left and load.get(user.id, 0) >= definition['max_per_user']:
+                continue        # jatahnya penuh; hak bacanya tidak perlu diperiksa
             if not self._may_receive(user, record, definition['facts']):
                 continue
             row = left.pop(user.id, None)
@@ -300,16 +312,16 @@ class InsightEngine(models.AbstractModel):
                 stable = {e['fact']: e['value'] for e in evidence if registry.facts_of(record._name)[e['fact']].type != 'days'}
                 fingerprint = hashlib.sha256(json.dumps([version.id, stable, weight[0]], sort_keys=True, default=str).encode()).hexdigest()[:16]
             cause, cause_kind = self._cause(definition, record, evidence, user)
-            text = {k: self._render(definition[k], evidence, record) for k in ('title', 'body', 'impact')}
+            text = {k: self._render(definition.get(k) or '', evidence, record) for k in ('title', 'body', 'impact', 'expected')}
             responsible = self._people(record, 'owner')[:1]
             vals = {
-                'title': text['title'], 'body': text['body'], 'impact': text['impact'], 'cause': cause, 'cause_kind': cause_kind, 'severity': definition['severity'], 'code': rule.code,
+                'title': text['title'], 'body': text['body'], 'impact': text['impact'], 'expected': text['expected'], 'cause': cause, 'cause_kind': cause_kind, 'severity': definition['severity'], 'code': rule.code,
                 'rule_id': rule.id, 'version_id': version.id, 'domain_id': rule.domain_id.id, 'company_id': record.company_id.id if 'company_id' in record._fields else False,
                 'res_model': record._name, 'res_id': record.id, 'res_name': registry.name_of(record), 'domain': [('id', '=', record.id)], 'count': 1, 'amount': amount, 'evidence': evidence,
                 'audience': label, 'guidance': self._render(line['guidance'], evidence, record), 'priority': weight[0], 'urgency': weight[1], 'rank': weight[2], 'checked_at': now,
                 'due_at': fields.Datetime.to_datetime(due) if due else False, 'responsible_id': responsible.id, 'action_id': actions.get(line['action']), 'workflow': line['workflow'],
                 'alternative_ids': [(6, 0, [actions[c] for c in line['alternatives'] if c in actions])], 'correlation': self._correlation(record),
-                'prompt': self.env._('Jelaskan rekomendasi “%(t)s” pada %(d)s %(n)s, dan langkah yang sebaiknya saya ambil.', t=text['title'], d=registry.SUBJECTS[record._name].label.lower(), n=registry.name_of(record))}
+                'prompt': self.env._('Jelaskan rekomendasi “%(t)s” pada %(d)s %(n)s, dan langkah yang sebaiknya saya ambil.', t=text['title'], d=registry.reach(record._name, definition['facts']).label.lower(), n=registry.name_of(record))}
             if row:
                 self._refresh_row(row, vals, weight, fingerprint, definition)
                 continue
@@ -343,7 +355,7 @@ class InsightEngine(models.AbstractModel):
 
     @api.model
     def _waiting(self, row):
-        return any(run.state == 'waiting' for run in row.run_ids)
+        return any(run.state in BUSY for run in row.run_ids)
 
     @api.model
     def _may_create(self, rule, definition, user, record, key, weight, load):

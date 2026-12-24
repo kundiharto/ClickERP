@@ -4,6 +4,7 @@ import { useBus, useService } from "@web/core/utils/hooks";
 import { Dropdown } from "@web/core/dropdown/dropdown";
 import { useDropdownState } from "@web/core/dropdown/dropdown_hooks";
 import { AiChatDialog } from "@clickerp_ai/chat/ai_chat";
+import { runAction } from "./run_action";
 
 const SEVERITY_LABELS = { critical: "Kritis", warning: "Perlu perhatian", info: "Info" };
 
@@ -16,8 +17,10 @@ export class InsightsMenu extends Component {
         this.orm = useService("orm");
         this.action = useService("action");
         this.dialog = useService("dialog");
+        this.notification = useService("notification");
         this.dropdown = useDropdownState();
-        this.state = proxy({ items: [], counts: { critical: 0, warning: 0, info: 0 }, loaded: false });
+        this.state = proxy({ items: [], counts: { critical: 0, warning: 0, info: 0 }, loaded: false, busy: false });
+        this.round = 0;
         onMounted(() => this.load());
         useBus(this.env.bus, "CLICKERP:BADGES", () => this.load());
     }
@@ -37,6 +40,7 @@ export class InsightsMenu extends Component {
             const feed = await this.orm.call("clickerp.insight", "get_feed", [], { force });
             this.state.items = feed.items;
             this.state.counts = feed.counts;
+            this.round = Date.now();
         } finally {
             this.state.loaded = true;
         }
@@ -51,6 +55,27 @@ export class InsightsMenu extends Component {
     /** Rekomendasi per dokumen dibuka beserta konteksnya; ringkasan langsung ke daftarnya. */
     open(item) {
         return item.res_id ? this.openPage({ insight_id: item.id }) : this.openList(item);
+    }
+    /** Satu klik dari lampu. Yang masih perlu isian dibuka di lacinya. */
+    async start(item) {
+        if (!item.primary.direct) {
+            return this.open(item);
+        }
+        if (this.state.busy) {
+            return;
+        }
+        this.state.busy = true;
+        this.dropdown.close();
+        try {
+            const result = await runAction(this, { id: item.id, code: item.primary.code, key: `lampu-${item.id}-${this.round}` }, () => this.env.bus.trigger("CLICKERP:BADGES"));
+            if (result.state === "blocked") {
+                await this.open(item); // alasannya sudah tampil; di laci ada tindakan lain yang masih bisa
+            }
+        } catch (e) {
+            this.notification.add(e?.data?.message || "Tindakan gagal dikirim. Coba lagi.", { type: "danger" });
+        } finally {
+            this.state.busy = false;
+        }
     }
     openAll() {
         return this.openPage({});

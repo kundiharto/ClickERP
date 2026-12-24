@@ -8,7 +8,6 @@ Cabang `feat/kelola-kerja`. Belum di-commit, belum digabung, dan belum dipasang.
 ## Baru
 - Pekerjaan Saya terisi sendiri dari 10 jenis dokumen, ditambah persetujuan, aktivitas, dan tugas. Barisnya hilang sendiri setelah dokumennya diproses.
 - Tugas titipan dari 13 jenis dokumen, dengan tautan dua arah. Tugasnya selesai sendiri saat dokumennya tuntas.
-- Tindakan **Buat tugas** di Insights.
 - **Tersedia tetapi mati sejak awal:** linimasa dan batas tugas per tahap (Pengaturan ▸ Proyek), pengukuran tugas (Kinerja Kerja ▸ Proses yang Diukur), dan tiga pengingat tugas (Insights ▸ Aturan).
 
 ## Diperbaiki
@@ -23,7 +22,6 @@ Cabang `feat/kelola-kerja`. Belum di-commit, belum digabung, dan belum dipasang.
 - Tugas titipan ditutup paling lama 30 menit setelah dokumennya tuntas.
 - Batas per tahap menghitung tugas yang tampil di papan, dan hanya memperingatkan.
 - Linimasa hanya untuk satu proyek, paling banyak 500 tugas.
-- Tindakan **Buat tugas** pada dua aturan lama (barang terlambat dan inquiry menunggu sourcing) hanya muncul di instalasi baru, karena pembaruan tidak menimpa aturan yang ada.
 
 ## Hasil tes
 - Regresi seluruh 66 modul pada kode akhir, dibagi ke dua database: **2.024 tes, 0 gagal, 0 galat**. Garis dasar `master` sebelum perubahan: 1.977 tes, 0 gagal.
@@ -35,6 +33,161 @@ Cabang `feat/kelola-kerja`. Belum di-commit, belum digabung, dan belum dipasang.
 Cadangkan database, lalu `-i clickerp_project -u clickerp_approvals,clickerp_pi_core,clickerp_insights,clickerp_performance,clickerp_dashboard,clickerp_sign,clickerp_quality,clickerp_appointment,clickerp_field_service,clickerp_roles`.
 
 ---
+
+# PR_TERAKHIR — Master Merek, Katalog Instrumen Fase P1 (`clickerp_pi_measure`)
+
+Branch `feat/master-merek`. Digabung ke `master` dan dipasang di database `clickerp` pada 25 Desember 2026 (cadangan: `~/ClickERP-backups/clickerp-20261225-0003-sebelum-merek-db.dump` dan `-filestore.tar.gz`). Panduan: `docs/product-intelligence-capability.md`, bagian Merek. Keputusan: DK-29.
+
+## Selesai
+- **Merek** punya daftar sendiri dengan Nama Lain, negara, dan status. Nama yang sama ditolak walau beda huruf besar, spasi, atau tanda baca.
+- **Usulan tanpa layar tambahan:** merek baru diketik di produk, langsung terpakai, lalu disahkan Admin Produk.
+- **Gabungkan Merek** dari daftar atau form, dengan saran merek yang dipertahankan dan jumlah produk yang ikut pindah.
+- **Teks merek lama** mengikuti master. Aturan harga, Inquiry, dan pencegah produk ganda tetap berjalan dan kini mengenali Nama Lain.
+
+## Migrasi
+- `20.0.0.2.0/post-migrate.py` menghubungkan teks yang ada. Ejaan yang sama digabung; yang hanya mirip dibiarkan terpisah.
+
+## Yang berubah perilakunya
+- Kolom Merek di produk kini pilihan dari daftar, bukan teks bebas. Impor dengan teks merek tetap bisa.
+
+## Keterbatasan
+- "Merek yang Resmi Dilayani" di profil pemasok masih memakai data Produsen.
+- Penggabungan merek tidak memeriksa produk yang menjadi kembar sesudahnya. Jalankan pemindai Produk Ganda.
+
+## Hasil tes
+- **2.337 tes di seluruh modul ClickERP, 0 gagal** (929 di 16 modul yang memakai merek, 1.408 di modul lainnya), di atas `master` `d97134b`. 18 di antaranya khusus Master Merek.
+- Sesudahnya ada satu perbaikan: profil harga yang mereknya hanya tanda seperti "-" tidak lagi dianggap berlaku untuk semua merek. Tes merek, harga, Inquiry, dan Sourcing dijalankan ulang, semuanya lulus.
+- **Migrasi** diuji dari versi lama: ejaan yang beda huruf besar dan spasi menjadi satu merek, "GmbH" tetap terpisah, dan tanda "-" dibiarkan.
+- **Salinan data harian:** pembaruan 26 detik tanpa galat. Produk, satuan, stok, pesanan, pembelian, faktur, kontak, dan profil harga sama persis sebelum dan sesudahnya. Belum ada produk yang mereknya terisi di sana, jadi tidak ada produk yang berubah dan daftar Merek mulai dari kosong.
+- **Layar** dilihat sebagai staf dan Admin Produk: merek baru, merek mirip, Gabungkan Merek, dan ponsel 375 px, dengan tema gelap.
+
+## Memasang
+- `-u clickerp_pi_core,clickerp_pi_measure`. Tidak ada modul baru dan tidak ada langkah manual; modul lain yang bergantung ikut diperbarui.
+
+---
+
+# PR_TERAKHIR — Insights Rilis 2: operasional (`clickerp_insights`, `clickerp_roles`)
+
+Cabang `feat/insights-operasional`, dari `7ca52e4`. Digabung ke `master` dan dipasang di database `clickerp` pada 24 Desember 2026 (cadangan: `~/ClickERP-backups/clickerp-20261224-2329-sebelum-insights-r2-db.dump` dan `-filestore.tar.gz`). 11 aturan baru aktif, dan `po_late` naik ke versi 2. Rancangan: `docs/insights/CETAK_BIRU_RILIS_2.md`. Panduan: `docs/insights/README.md`. Rincian teknis: `docs/insights/TEKNIS.md`.
+
+## Selesai
+- **11 aturan baru:** prospek belum dihubungi, peluang tidak bergerak, permintaan harga belum dijawab, pesanan siap ditagih, pengiriman terlambat, barang belum cukup, stok perlu dipesan ulang, tagihan jatuh tempo, pembayaran ditahan, tiket tanpa petugas, dan tiket hampir melewati target.
+- **4 jenis dokumen baru** di registri: prospek, pengiriman, titik pesan ulang, dan tiket. Pesanan terkonfirmasi dan tagihan pemasok ikut lewat lingkup, sehingga aturan lama tidak melebar.
+- **Tombol:** Buat Faktur dan Catat Pembayaran hanya membuka layar resminya, dan baru disebut berhasil setelah pengguna itu menyimpannya. Cek Ketersediaan melaporkan barang yang masih kurang. Buat Permintaan Pembelian membuat draf setelah konfirmasi.
+- **Email ke pemasok** untuk permintaan harga dan barang terlambat. Aturan "Barang terlambat datang" diperbarui sekali, hanya bila belum pernah diubah.
+- **Ringkasan ganda** disembunyikan bila semua dokumennya sudah tampil sendiri.
+
+## Sebagian
+- **Pengiriman pesan** diuji sampai layar kirimnya terbuka. Email dan WhatsApp nyata belum dicoba.
+- **Kinerja** pada ribuan dokumen belum diukur; yang diuji adalah pencarian penerimanya tidak berulang.
+
+## Terhambat
+- Uji WhatsApp ujung ke ujung masih menunggu event webhook dan pemetaan pengguna di OmniCRM.
+
+## Tertunda
+- Rilis 3 (otomasi terkendali). Belum ada tindakan yang berjalan sendiri.
+- Produksi.
+
+## Berkas dan migrasi
+- Baru: `clickerp_roles/tests/test_insights_operation.py`, `docs/insights/CETAK_BIRU_RILIS_2.md`.
+- Diubah: `clickerp_insights/lib/registry.py`, `models/{action,context,engine,insight,rule,run,workspace}.py`; `clickerp_roles/models/insight_{bridge,catalog,message,processes,setup}.py`.
+- Tidak ada kolom baru. Aturan baru terpasang saat pembaruan modul.
+- Modul yang dipakai lewat API resminya: Penjualan, Akuntansi, Stok, Pembelian, CRM, Helpdesk, Pencocokan Tagihan, dan WhatsApp.
+
+## Berbeda dari rancangan
+- Tombol pemesanan ulang hanya untuk pengelola stok (di peran bawaan: Manajer Produksi), karena staf pembelian dan gudang hanya berhak membaca titik pesan ulang. Staf mendapat **Buka dokumen**.
+
+## Pemeriksaan independen
+6 temuan penting, semuanya diperbaiki dan diberi tes: menekan lagi sesudah uang muka berakhir galat, faktur lama terbaca sebagai hasil saat butuh persetujuan, tiket turun prioritas begitu lewat target, nilai siap tagih tidak dikurangi uang muka, pencarian penerima berulang pada kelompok besar, dan pemasok yang sudah membalas masih ditagih.
+
+Dari 13 catatan kecil, 9 diperbaiki. Sisanya dibiarkan dan ditulis di "Batasnya" pada panduan: pesanan tanpa penjual, prospek yang hanya punya alamat email, dan ringkasan yang ikut tersembunyi saat dokumennya ditunda. Satu lagi adalah perbedaan rancangan di atas.
+
+## Hasil tes
+- **820 tes di dua salinan database, tidak ada yang gagal pada hasil akhirnya.** 355 di Insights dan modul peran, 325 di WhatsApp, dasbor, penawaran, kendali penjualan, kinerja, dan AI-Native, serta 140 di MCP, pencocokan tagihan, helpdesk, dan tindak lanjut faktur.
+- Satu tes bundel kehabisan waktu 12 detik saat mesin sedang padat, lalu lulus saat diulang.
+- Sesudah satu perbaikan teks tombol, tes Insights dan aturan operasional dijalankan lagi dan lulus.
+- Pembaruan dari salinan versi lama berjalan tanpa galat: 11 aturan baru aktif, dan `po_late` naik ke versi 2 tepat sekali.
+- Layar dilihat sebagai manajer produksi dan akuntan: pemesanan ulang, stok kurang, pembayaran yang ditutup lalu disimpan, mode gelap, dan ponsel 375 px.
+
+---
+
+# PR_TERAKHIR — Insights menjadi pusat tindakan, Rilis 1 (`clickerp_insights`, `clickerp_roles`, `clickerp_wa_hub`)
+
+Digabung ke `master` dan dipasang di database `clickerp` pada 24 Desember 2026 (cadangan: `~/ClickERP-backups/clickerp-20261224-2147-sebelum-insights.dump` dan `-filestore.tar.gz`). 78 aturan lama tidak berubah, 4 aturan baru aktif; jumlah penawaran, faktur, dan kontak sebelum dan sesudahnya sama. Rancangan: `docs/insights/CETAK_BIRU_ACTION_CENTER.md`. Rincian: `docs/insights/README.md` dan `docs/insights/TEKNIS.md` bagian 6.
+
+## Selesai
+- **Status tindakan terpisah dari status rekomendasi.** Membuka draf tidak lagi dihitung berhasil. Hasil WhatsApp dan email kembali ke rekomendasinya.
+- **Gerbang eksekusi** memeriksa ulang kondisi dan izin saat tombol ditekan dan sekali lagi saat pesannya dikirim. Yang tertahan tercatat beserta alasannya.
+- **Registri tindakan** mencatat tingkat, versi, modul pemilik, cara konfirmasi, dan kelas otomasi.
+- **Pilihan jalur:** WhatsApp dan email tampil sendiri-sendiri. Jalur yang tidak bisa dipakai menjelaskan alasannya.
+- **Buat Revisi** untuk memperpanjang penawaran terkirim, dengan konfirmasi bila penawarannya masih berlaku.
+- **4 aturan baru:** penawaran 5 hari tanpa jawaban, berakhir dalam 3 hari, sudah berakhir, dan faktur lewat jatuh tempo tanpa pengingat 7 hari.
+- **5 templat WhatsApp baru**, hanya disarankan saat menindaklanjuti dari Insights.
+- **Layar:** satu tindakan utama di panel dan lampu, kemajuan, riwayat tindakan, "Dianggap selesai bila", dan waktu data diperiksa.
+
+## Sebagian
+- **WhatsApp dan email** diuji dengan OmniCRM dan pengirim email tiruan. Layanan nyata belum dicoba.
+
+## Terhambat
+- Uji ujung ke ujung OmniCRM menunggu event webhook dan pemetaan pengguna diatur. Uji kirim pertama sebaiknya lewat kanal Simulator.
+
+## Tertunda
+- Rilis 2 (operasional) dan Rilis 3 (otomasi terkendali). Belum ada tindakan yang berjalan sendiri.
+
+## Berkas dan migrasi
+- Baru: `clickerp_roles/data/insight_cron.xml`, `clickerp_insights/models/run.py`, `clickerp_insights/static/src/run_action.js`, `clickerp_roles/models/insight_message.py`, `clickerp_roles/tests/test_insights_message.py`.
+- Migrasi: hanya kolom baru dan satu penjadwal. Aturan dan templat baru terpasang saat pembaruan; yang sudah ada tidak ditimpa.
+- Kontrak lama dipertahankan: `get_feed` dan `execute` hanya bertambah isinya. Perbedaannya, tindakan yang tertahan kini mengembalikan `state: 'blocked'`, bukan galat.
+
+## Keterbatasan
+- Kontak lewat telepon atau aplikasi lain tidak terbaca.
+- Ringkasan jumlah tetap tampil di samping rekomendasi per dokumennya.
+
+## Pemeriksaan independen
+Menemukan 3 cacat penting dan 7 kecil; semuanya diperbaiki dan diberi tes. Yang terberat: pencatatan hasil di dalam transaksi pengiriman bisa membuat email yang sudah keluar dikirim ulang. Kini transaksi itu tidak menulis apa pun ke Insights.
+
+## Hasil tes
+- **660 tes di dua salinan database, tidak ada yang gagal pada hasil akhirnya.** 409 tes (Insights, peran dan jembatan, MCP, dasbor) dijalankan setelah perubahan server terakhir. 251 tes (WhatsApp, kampanye, penawaran, tindak lanjut faktur, panduan, merek) dijalankan tepat sebelumnya; perubahan itu hanya menyentuh cara Insights membuka lagi rekomendasi.
+- Satu tes bundel Spreadsheet sempat gagal karena berkas bundel di database uji hilang bersama kontainer sebelumnya. Setelah catatan bundelnya dibersihkan, tesnya lulus.
+- Pembaruan dari salinan versi lama berjalan tanpa galat; keempat aturan baru dan templatnya terpasang.
+- Layar dilihat sebagai pengguna penjualan: panel, Buat Revisi, email yang gagal, dan ponsel 375 px.
+- **Belum diuji:** pengiriman WhatsApp dan email sungguhan. OmniCRM memakai tiruan.
+
+## Memasang
+Cadangkan database dan filestore, lalu `-u clickerp_insights,clickerp_roles,clickerp_wa_hub`. Sesudah itu periksa keempat aturan baru di Insights ▸ Aturan.
+
+---
+
+# PR_TERAKHIR — Katalog Instrumen, Fase P0 (`clickerp_pi_measure`, `clickerp_pi_capability`)
+
+Digabung ke `master` dan dipasang di database `clickerp` pada 24 Desember 2026 (cadangan: `~/ClickERP-backups/clickerp-20261224-1908-sebelum-katalog.dump` dan `-filestore.tar.gz`). Produk, UoM, stok, pesanan, dan pembelian sebelum dan sesudahnya sama persis. Panduan: `docs/product-intelligence-capability.md`. Keputusan: DK-24 sampai DK-33 di Master Blueprint.
+
+## Baru
+- `seed_catalog_master`: 218 kategori, 96 parameter, 268 satuan, 42 industri, 47 metode, 38 material, 33 aplikasi, 54 standar, dan baris siap isi untuk 156 kategori.
+- Mesin satuan teknis yang terpisah dari UoM transaksi, tanpa `eval()`, dengan alasan untuk setiap konversi yang dikunci.
+- Impor tabel kekerasan. Tabelnya dikirim kosong, beserta templat berisi judul kolom saja.
+- Kemampuan per seri dan per varian, tempel datasheet, dan pencarian lintas satuan.
+- Smart Four-Eyes dan Usulkan Kategori.
+
+## Berubah pada yang sudah ada
+- Kategori produk baru hanya bisa dibuat Admin Produk, dan tidak boleh memakai nama atau sinonim kategori katalog. Proses sistem tidak terkena.
+- Direktur atau Pemilik boleh memverifikasi data teknis, sehingga kini ikut membaca Product Intelligence (tanpa biaya).
+- Penggabungan produk dan kategori ikut memindahkan kemampuan, preset, industri, kategori sekunder, dan sinonim. Seed ulang mengikuti kategori penggantinya.
+- Tes Pencocokan Tagihan Vendor memakai pengguna berizin Admin Produk, karena pengguna ujinya membuat kategori.
+
+## Belum
+- P1 sampai P3. Atribut angka lama belum dipindahkan, jadi tab Spesifikasi dan Kemampuan berjalan berdampingan.
+- Tabel kekerasan asli belum pernah diimpor. Impornya diuji dengan angka buatan.
+- Asal data `ai_extracted` dan `file_import` sudah dikenal aturan verifikasi, tetapi belum ada yang menghasilkannya.
+
+## Hasil tes
+Kunci AI kosong, di atas `master` 7e49776, 24 Desember 2026.
+
+- **Seluruh modul ClickERP: 2.220 tes, 2 gagal.** Keduanya juga gagal di `master`: `TestReceipt.test_without_ai` dan `TestRevision.test_11_old_payment_does_not_confirm`. Enam tes bundel tampilan sempat gagal karena database salinan tidak membawa berkas bundelnya; setelah cache-nya dibuang, semuanya lulus.
+- **Tes inti Odoo** (UoM, produk, stok, penilaian stok, pembelian, penjualan): 1.431 tes. Kelas yang gagal dijalankan ulang di `master` murni, dan hasilnya sama persis: 91 gagal dan 112 galat dari 652 tes di keduanya. Penyebabnya bukan modul ini.
+- **Salinan database `clickerp`:** terpasang dalam 35 detik tanpa galat. Produk, UoM, kategori lama, industri kontak, stok, pesanan, pembelian, dan pergerakan stok sama persis. Seed ulang membuat 0 dan melengkapi 0.
+- **Peramban:** tab Kemampuan, tempel datasheet, pencarian lintas satuan, Usulkan Kategori, Tabel Konversi Kekerasan, dan Konversi Satuan. Tab Kemampuan dan Konversi Satuan juga dilihat di ukuran ponsel.
+- **Belum diuji:** tes modul `account` bawaan Odoo, tema gelap, serta jendela alasan verifikasi sendiri dan impor tabel di peramban (keduanya hanya lewat tes otomatis).
 
 # PR_TERAKHIR — ClickERP Insights (`clickerp_insights`, `clickerp_roles`)
 

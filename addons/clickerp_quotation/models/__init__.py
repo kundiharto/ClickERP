@@ -8,3 +8,4 @@ from . import brochure
 from . import price_hold
 from . import discount
 from . import discount_wizard
+from . import revision

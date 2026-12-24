@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="clickerp_duplicate_guard.Duplicates">
+        <div t-if="this.found" class="o_clickerp_duplicates alert mb-0 w-100" role="alert" t-att-class="this.found.hold ? 'alert-danger' : 'alert-warning'">
+            <strong t-if="this.found.hold">Data ini sudah ada</strong>
+            <strong t-else="">Mungkin sudah ada. Periksa dulu supaya tidak ganda.</strong>
+            <ul class="mb-0 ps-3">
+                <li t-foreach="this.found.items" t-as="item" t-key="item_index">
+                    <a t-if="item.id" href="#" class="alert-link text-decoration-underline" t-on-click.prevent="() => this.open(item)" t-out="item.name"/>
+                    <span t-else="" t-out="item.name"/>
+                    <span t-if="item.info"> · <t t-out="item.info"/></span>
+                </li>
+            </ul>
+            <div t-if="this.found.hint" t-out="this.found.hint"/>
+        </div>
+    </t>
+</templates>

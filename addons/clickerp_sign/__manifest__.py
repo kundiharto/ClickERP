@@ -3,7 +3,7 @@
     'summary': 'Permintaan tanda tangan: templat bidang, banyak penandatangan berurutan, OTP email, jejak audit berantai hash, sertifikat penyelesaian',
     'description': 'Setara aplikasi Sign Odoo 20 (Enterprise), dibangun dari nol. CATATAN HUKUM: ini tanda tangan elektronik TIDAK tersertifikasi (bukan PSrE); '
                    'kekuatan pembuktiannya perlu ditelaah untuk tiap jenis dokumen.',
-    'version': '20.0.0.1.0',
+    'version': '20.0.0.2.0',
     'category': 'Productivity/Sign',
     'author': 'ClickERP',
     'license': 'LGPL-3',

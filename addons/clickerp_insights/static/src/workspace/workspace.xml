@@ -5,6 +5,7 @@
             <span class="ins-row-main">
                 <span class="ins-row-title"><i t-if="item.state === 'new'" class="ins-dot" title="Belum dilihat"/><b t-out="item.title"/></span>
                 <span t-if="item.guidance" class="ins-row-do" t-out="item.guidance"/>
+                <span t-if="item.progress" class="ins-row-do ins-now"><LucideIcon name="'clock'" size="14"/><t t-out="item.progress.text"/></span>
                 <span class="ins-row-meta">
                     <span t-if="item.document" t-out="item.document_type + ' ' + item.document"/>
                     <span t-if="item.domain" t-out="item.domain"/>
@@ -75,10 +76,10 @@
         <t t-else="">
             <div class="ins-buttons">
                 <button t-if="this.primary" type="button" class="ck-btn ck-btn-primary" t-att-disabled="this.state.busy" t-att-title="this.primary.effect" t-on-click="() => this.choose(this.primary)"><LucideIcon name="this.primary.icon" size="16"/><t t-out="this.primary.name"/></button>
-                <button t-foreach="this.others.filter((a) => !a.blocked)" t-as="a" t-key="a.code" type="button" class="ck-btn" t-att-disabled="this.state.busy" t-att-title="a.effect" t-on-click="() => this.choose(a)"><LucideIcon name="a.icon" size="16"/><t t-out="a.name"/></button>
+                <button t-foreach="this.others.filter((a) => !a.blocked)" t-as="a" t-key="a.key" type="button" class="ck-btn" t-att-disabled="this.state.busy" t-att-title="a.effect" t-on-click="() => this.choose(a)"><LucideIcon name="a.icon" size="16"/><t t-out="a.name"/></button>
             </div>
             <p t-if="this.primary and this.primary.approval" class="ck-muted">“<t t-out="this.primary.name"/>” perlu persetujuan dulu.</p>
-            <p t-foreach="this.others.filter((a) => a.blocked)" t-as="a" t-key="a.code" class="ck-muted"><t t-out="a.name"/>: <t t-out="a.blocked"/></p>
+            <p t-foreach="this.others.filter((a) => a.blocked)" t-as="a" t-key="a.key" class="ck-muted"><t t-out="a.name"/>: <t t-out="a.blocked"/></p>
         </t>
     </t>
 
@@ -97,9 +98,15 @@
                 <section class="ins-do">
                     <h3>Yang sebaiknya dilakukan</h3>
                     <p t-if="x.guidance" t-out="x.guidance"/>
+                    <p t-if="x.progress" class="ins-now" role="status"><LucideIcon name="'clock'" size="14"/><t t-out="x.progress.text"/></p>
                     <t t-if="x.can_act">
                         <t t-if="x.actions.length" t-call="clickerp_insights.Actions"/>
-                        <button t-elif="x.summary and x.res_model" type="button" class="ck-btn ck-btn-primary" t-on-click="() => this.openSummary(x)">Tinjau daftarnya</button>
+                        <t t-elif="x.summary and x.res_model">
+                            <ul t-if="x.records.length" class="ins-related ins-records"><li t-foreach="x.records" t-as="r" t-key="r.id">
+                                <button type="button" class="ck-link" t-on-click="() => r.insight_id ? this.openDetail(r.insight_id) : this.openDocument(x.res_model, r.id)" t-out="r.name"/><small t-if="r.guidance" class="ck-muted" t-out="r.guidance"/>
+                            </li></ul>
+                            <button type="button" class="ck-btn ck-btn-primary" t-on-click="() => this.openSummary(x)">Buka daftarnya</button>
+                        </t>
                         <div class="ins-later">
                             <button type="button" class="ck-link" t-att-aria-expanded="this.state.menu === 'snooze' ? 'true' : 'false'" t-on-click="() => (this.state.menu = this.state.menu === 'snooze' ? '' : 'snooze')">Tunda</button>
                             <button type="button" class="ck-link" t-att-aria-expanded="this.state.menu === 'ignore' ? 'true' : 'false'" t-on-click="() => (this.state.menu = this.state.menu === 'ignore' ? '' : 'ignore')">Abaikan</button>
@@ -111,13 +118,23 @@
                     <p t-else="" class="ck-muted"><t t-if="x.mine">Sudah ditutup. <t t-out="x.reason"/></t><t t-else="">Dikirim kepada <t t-out="x.for"/>. Hanya penerimanya yang bisa menindaklanjuti.</t></p>
                 </section>
 
-                <section>
+                <section t-if="x.runs.length">
+                    <h3>Riwayat tindakan</h3>
+                    <ul class="ins-log ins-runs"><li t-foreach="x.runs" t-as="r" t-key="r.id">
+                        <span><t t-out="r.name"/> <i t-att-class="this.runClass(r.state)" t-out="r.label"/></span>
+                        <small t-if="r.result" t-out="r.result"/>
+                        <small class="ck-muted"><t t-out="this.note(r)"/><t t-if="r.approver">, diputuskan <t t-out="r.approver"/></t></small>
+                    </li></ul>
+                </section>
+
+                <section t-if="x.impact || x.cause || x.owner || x.due || x.audience || x.ai || !x.summary">
                     <h3>Mengapa penting</h3>
                     <p t-if="x.impact" t-out="x.impact"/>
                     <dl class="ins-facts">
                         <t t-if="x.cause"><dt>Penyebab <i class="ins-basis" t-out="this.basis(x.cause_kind)"/></dt><dd t-out="x.cause"/></t>
                         <t t-if="x.owner"><dt>Penanggung jawab</dt><dd t-out="x.owner"/></t>
                         <t t-if="x.due"><dt>Tenggat</dt><dd t-out="this.day(x.due)"/></t>
+                        <t t-if="!x.summary"><dt>Dianggap selesai bila</dt><dd t-out="x.expected || 'Syarat di bagian bawah laci ini tidak terpenuhi lagi.'"/></t>
                         <t t-if="x.audience"><dt t-out="x.mine ? 'Dikirim kepada Anda sebagai' : 'Dikirim kepada penerimanya sebagai'"/><dd t-out="x.audience"/></t>
                     </dl>
                     <button t-if="x.ai and !this.state.explain" type="button" class="ck-link" t-on-click="() => this.explain()">Jelaskan dengan AI</button>
@@ -131,6 +148,7 @@
                         <button t-if="e.source and x.context and (e.source.model !== x.res_model or e.source.id !== x.res_id)" type="button" class="ck-link" t-on-click="() => this.openDocument(e.source.model, e.source.id)" t-out="e.source.name"/>
                         <small t-if="e.detail" class="ck-muted" t-out="e.detail"/>
                     </li></ul>
+                    <small t-if="x.checked" class="ck-muted">Data diperiksa <t t-out="this.when(x.checked)"/></small>
                 </section>
 
                 <t t-if="x.context">

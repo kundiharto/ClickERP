@@ -45,12 +45,14 @@
 | Modul | Dokumen |
 |---|---|
 | `clickerp_quotation` | [Penawaran](modul/penjualan-layanan.md#penawaran) |
+| `clickerp_sale_control` | [Kendali Penjualan](modul/penjualan-layanan.md#kendali-penjualan) |
 | `clickerp_subscriptions` | [Langganan](modul/penjualan-layanan.md#langganan) |
 | `clickerp_marketing_automation` | [Otomasi Pemasaran](modul/penjualan-layanan.md#otomasi-pemasaran) |
 | `clickerp_wa_hub` | [WhatsApp](modul/penjualan-layanan.md#whatsapp) · [rancangan dan kontrak](smart-whatsapp/README.md) |
 | `clickerp_wa_marketing` | [Kampanye WhatsApp](modul/penjualan-layanan.md#otomasi-pemasaran) · [aturan dan batas](smart-whatsapp/05-DESAIN-MODUL-DAN-TEMPLATE.md) |
 | `clickerp_ownership` | [Riwayat PJ](modul/penjualan-layanan.md#riwayat-pj) |
 | `clickerp_partner_dedupe` | [Anti-Duplikat Kontak](partner-dedupe-and-places.md) |
+| `clickerp_product_dedupe` | [Anti-Duplikat Produk](duplikat-produk.md) |
 | `clickerp_helpdesk` | [Helpdesk](modul/penjualan-layanan.md#helpdesk) |
 | `clickerp_field_service` | [Layanan Lapangan](modul/penjualan-layanan.md#layanan-lapangan) |
 | `clickerp_appointment` | [Janji Temu](modul/penjualan-layanan.md#janji-temu) |
@@ -99,6 +101,7 @@
 | `clickerp_studio` | [Studio](modul/fondasi.md#studio) |
 | `clickerp_guide` | [Panduan Pengguna](modul/fondasi.md#panduan-pengguna) |
 | `clickerp_smartfill` | [Isian Cepat](modul/fondasi.md#isian-cepat) |
+| `clickerp_duplicate_guard` | [Mencegah Data Ganda](pencegahan-data-ganda.md) |
 | `clickerp_roles` | [Peran & Integrasi](modul/fondasi.md#peran-dan-integrasi) |
 | `clickerp_brand` | [Merek](modul/fondasi.md#merek-dan-tema) |
 | `clickerp_theme` | [Tema](dashboard.md) |
@@ -112,6 +115,8 @@
 | `clickerp_pi_sourcing` | [Sourcing & Biaya](product-intelligence-sourcing.md) |
 | `clickerp_pi_pricing` | [Mesin Harga](product-intelligence-pricing.md) |
 | `clickerp_pi_dossier` | [Dossier & Product 360°](product-intelligence-dossier.md) |
+| `clickerp_pi_capability` | [Kemampuan Produk](product-intelligence-capability.md) |
+| `clickerp_pi_measure` | [Master Pengukuran & Satuan Teknis](product-intelligence-capability.md) |
 | `clickerp_pi_creative` | [Studio Komunikasi Pemasaran](product-intelligence-creative.md) |
 | `clickerp_pi_creative_inquiry` | [Jembatan Inquiry–Studio](product-intelligence-creative.md) |
 | `clickerp_pi_content` | [Konten & Kehadiran Digital](product-intelligence-content.md) |

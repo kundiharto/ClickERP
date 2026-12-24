@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_measurement_lookup_import" model="ir.actions.act_window">
+        <field name="name">Impor Tabel Konversi Kekerasan</field>
+        <field name="res_model">pi.measurement.lookup.import</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+    <record id="view_measurement_unit_list" model="ir.ui.view">
+        <field name="name">pi.measurement.unit.list</field>
+        <field name="model">pi.measurement.unit</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="symbol"/>
+                <field name="name_id"/>
+                <field name="scale_id"/>
+                <field name="strategy"/>
+                <field name="factor" options="{'digits': [16, 10], 'hide_trailing_zeros': true}" invisible="strategy == 'named_formula'"/>
+                <field name="offset" options="{'digits': [16, 10], 'hide_trailing_zeros': true}" optional="show"/>
+                <field name="formula" optional="show"/>
+                <field name="synonyms" optional="hide"/>
+                <field name="code" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_measurement_unit_form" model="ir.ui.view">
+        <field name="name">pi.measurement.unit.form</field>
+        <field name="model">pi.measurement.unit</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title"><h1><field name="symbol" placeholder="mis. bar"/></h1></div>
+                    <group>
+                        <group string="Satuan">
+                            <field name="name_id"/>
+                            <field name="name_en"/>
+                            <field name="scale_id"/>
+                            <field name="code"/>
+                        </group>
+                        <group string="Konversi ke satuan dasar">
+                            <field name="strategy"/>
+                            <field name="factor" options="{'digits': [16, 10], 'hide_trailing_zeros': true}" invisible="strategy == 'named_formula'"/>
+                            <field name="offset" options="{'digits': [16, 10], 'hide_trailing_zeros': true}" invisible="strategy != 'affine_offset'"/>
+                            <field name="formula" invisible="strategy != 'named_formula'" required="strategy == 'named_formula'"/>
+                            <field name="reference"/>
+                            <field name="precision"/>
+                            <field name="uom_id" groups="uom.group_uom"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="synonyms" string="Tulisan lain" placeholder="Satu per baris, persis seperti di datasheet, mis. kg/cm2"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_measurement_unit_search" model="ir.ui.view">
+        <field name="name">pi.measurement.unit.search</field>
+        <field name="model">pi.measurement.unit</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="symbol" string="Satuan" filter_domain="['|', '|', ('symbol', 'ilike', self), ('name_id', 'ilike', self), ('synonyms', 'ilike', self)]"/>
+                <field name="scale_id"/>
+                <filter name="inactive" string="Diarsipkan" domain="[('active', '=', False)]"/>
+                <filter name="group_scale_id" string="Skala" context="{'group_by': 'scale_id'}"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_measurement_unit" model="ir.actions.act_window">
+        <field name="name">Satuan Teknis</field>
+        <field name="res_model">pi.measurement.unit</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_group_scale_id': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada satuan teknis</p>
+            <p>Satuan di sini hanya untuk spesifikasi dan pencarian. Satuan untuk stok, pembelian, dan penjualan tetap diatur di Inventori.</p>
+        </field>
+    </record>
+    <record id="view_measurement_scale_list" model="ir.ui.view">
+        <field name="name">pi.measurement.scale.list</field>
+        <field name="model">pi.measurement.scale</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name_id"/>
+                <field name="dimension"/>
+                <field name="basis" widget="badge"/>
+                <field name="base_unit_id"/>
+                <field name="code" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_measurement_scale_form" model="ir.ui.view">
+        <field name="name">pi.measurement.scale.form</field>
+        <field name="model">pi.measurement.scale</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name_id"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="name_en"/>
+                            <field name="dimension"/>
+                            <field name="basis"/>
+                            <field name="code"/>
+                        </group>
+                        <group>
+                            <field name="base_unit_id" domain="[('scale_id', '=', id)]"/>
+                            <field name="has_minimum"/>
+                            <field name="minimum" options="{'digits': [16, 10], 'hide_trailing_zeros': true}" invisible="not has_minimum"/>
+                        </group>
+                    </group>
+                    <group><field name="note"/></group>
+                    <field name="unit_ids" readonly="1">
+                        <list><field name="symbol"/><field name="name_id"/><field name="strategy"/></list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_measurement_scale" model="ir.actions.act_window">
+        <field name="name">Skala Pengukuran</field>
+        <field name="res_model">pi.measurement.scale</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada skala</p>
+            <p>Skala mengumpulkan satuan yang bisa saling dikonversi. Basis berbeda, mis. %WB dan %DB, selalu skala yang berbeda.</p>
+        </field>
+    </record>
+    <record id="view_measurement_scale_link_list" model="ir.ui.view">
+        <field name="name">pi.measurement.scale.link.list</field>
+        <field name="model">pi.measurement.scale.link</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="scale_a_id"/>
+                <field name="scale_b_id"/>
+                <field name="strategy" widget="badge" decoration-danger="strategy == 'non_convertible_basis_locked'" decoration-warning="strategy == 'lookup_table'"/>
+                <field name="reason"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_measurement_scale_link" model="ir.actions.act_window">
+        <field name="name">Hubungan Antar-Skala</field>
+        <field name="res_model">pi.measurement.scale.link</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada hubungan antar-skala</p>
+            <p>Di sini tercatat konversi yang dikunci karena bergantung kondisi, dan konversi kekerasan yang memakai tabel acuan.</p>
+        </field>
+    </record>
+    <record id="view_measurement_lookup_list" model="ir.ui.view">
+        <field name="name">pi.measurement.lookup.list</field>
+        <field name="model">pi.measurement.lookup</field>
+        <field name="arch" type="xml">
+            <list create="0">
+                <header><button name="%(action_measurement_lookup_import)d" type="action" string="Impor Tabel" class="btn-primary" display="always"/></header>
+                <field name="standard_code"/>
+                <field name="edition_year" options="{'enable_formatting': false}"/>
+                <field name="material_group"/>
+                <field name="source_scale_id"/>
+                <field name="target_scale_id"/>
+                <field name="point_count"/>
+                <field name="license_ref" optional="hide"/>
+                <field name="active" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_measurement_lookup_form" model="ir.ui.view">
+        <field name="name">pi.measurement.lookup.form</field>
+        <field name="model">pi.measurement.lookup</field>
+        <field name="arch" type="xml">
+            <form create="0">
+                <sheet>
+                    <widget name="web_ribbon" title="Diarsipkan" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <group>
+                        <group>
+                            <field name="standard_code" readonly="1"/>
+                            <field name="edition_year" readonly="1" options="{'enable_formatting': false}"/>
+                            <field name="material_group" readonly="1"/>
+                            <field name="license_ref"/>
+                        </group>
+                        <group>
+                            <field name="source_scale_id" readonly="1"/>
+                            <field name="target_scale_id" readonly="1"/>
+                            <field name="is_approximate"/>
+                        </group>
+                    </group>
+                    <field name="point_ids" readonly="1" groups="clickerp_pi_core.group_pi_product_admin">
+                        <list><field name="source_value" options="{'digits': [16, 10], 'hide_trailing_zeros': true}"/><field name="target_value" options="{'digits': [16, 10], 'hide_trailing_zeros': true}"/></list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_measurement_lookup" model="ir.actions.act_window">
+        <field name="name">Tabel Konversi Kekerasan</field>
+        <field name="res_model">pi.measurement.lookup</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada tabel yang diimpor</p>
+            <p>Isi tabel standar berhak cipta, jadi tidak disertakan. Klik "Impor Tabel", unduh templat kosongnya, lalu isi dari salinan standar milik perusahaan. Tanpa tabel pun, pencatatan dan pencarian per skala tetap berjalan.</p>
+        </field>
+    </record>
+</odoo>

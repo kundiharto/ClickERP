@@ -24,6 +24,19 @@ class TestDossierSmartFill(DossierCommon):
         self.assertTrue(by_name['Atribut Tidak Ada']['low'])
         self.assertTrue(by_name['Tingkat proteksi (IP)']['low'])               # pilihan tak dikenal → disorot, tidak ditulis
 
+    def parse_speed(self, text):
+        res = self.env['clickerp.smartfill.service'].parse_text('pi.product.specs', f'Rentang kecepatan udara: {text} m/s')
+        return res['rows'][0]['cells']['value']
+
+    def test_small_decimals_keep_their_size(self):
+        cell = self.parse_speed('0,125-0,750')
+        self.assertEqual((cell['parsed'], cell['confidence']), ({'value_min': 0.125, 'value_max': 0.75}, 'high'))
+
+    def test_number_with_two_meanings_asks_to_be_checked(self):
+        cell = self.parse_speed('0,5-1.500')                         # seribu lima ratus atau satu koma lima?
+        self.assertEqual((cell['parsed'], cell['confidence']), ({'value_min': 0.5, 'value_max': 1500.0}, 'low'))
+        self.assertIn('1.500', cell['note'])
+
     def test_apply_creates_and_updates_unverified_specs(self):
         product = self.make_air_product()
         svc = self.env['clickerp.smartfill.service'].with_user(self.buyer)

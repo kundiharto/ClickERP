@@ -23,6 +23,9 @@ DOCUMENTS = {
     'pi.publication': ('website_id.owner_id', [('state', '=', 'scheduled')], 'Publikasi', ''),
 }
 
+# Sedang di tangan penyetuju
+HELD = (('approval_status', 'pending'), ('exception_pending', True))
+
 
 class MyWork(models.AbstractModel):
     _inherit = 'clickerp.my.work'
@@ -40,7 +43,7 @@ class MyWork(models.AbstractModel):
                 state = record.sudo()._work_state()     # keadaan terkini; catatan Kinerja Kerja dihitung sesudah transaksi, jadi bisa tertinggal sesaat
                 if not state or state['phase'] != 'active' or state.get('owner') != self.env.uid or record.id in waiting:
                     continue
-                if 'approval_status' in record._fields and record.approval_status == 'pending':
+                if any(name in record._fields and record[name] == value for name, value in HELD):
                     continue
                 out.append(self._item('document', f'{model}-{record.id}', self._document_title(record), self._as_day(state.get('deadline')) or due.get(record.id),
                                       sub=self._next_step(record, step), chip='', origin=label if model != 'account.move' or record.is_sale_document(include_receipts=True) else 'Tagihan', model=model, res_id=record.id))

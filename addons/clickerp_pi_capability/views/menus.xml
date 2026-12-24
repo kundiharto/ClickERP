@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_capability_search" parent="clickerp_pi_core.menu_pi_product" action="action_capability_search" sequence="12" groups="clickerp_pi_core.group_pi_user"/>
+    <menuitem id="menu_capability" parent="clickerp_pi_core.menu_pi_product" action="action_capability" sequence="45" groups="clickerp_pi_core.group_pi_user"/>
+    <menuitem id="menu_capability_preset" parent="clickerp_pi_measure.menu_measure_config" action="action_capability_preset" sequence="15"/>
+</odoo>

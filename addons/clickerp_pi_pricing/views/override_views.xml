@@ -7,7 +7,10 @@
             <form create="0" delete="0">
                 <header>
                     <field name="can_decide" invisible="1"/>
-                    <button name="action_approve" type="object" string="Setujui" class="oe_highlight" invisible="not can_decide"/>
+                    <field name="self_warning" invisible="1"/>
+                    <button name="action_approve" type="object" string="Setujui" class="oe_highlight" invisible="not can_decide or self_warning"/>
+                    <button name="action_approve" type="object" string="Setujui" class="oe_highlight" invisible="not self_warning"
+                            confirm="Harga ini rugi, atau biaya produknya belum diisi. Tetap setujui? Keputusan Anda tercatat di riwayat." confirm-label="Ya, Setujui" cancel-label="Kembali"/>
                     <button name="action_reject" type="object" string="Tolak" invisible="not can_decide"/>
                     <button name="action_open_line" type="object" string="Buka Inquiry" invisible="not inquiry_id"
                             groups="clickerp_pi_core.group_pi_sales,clickerp_pi_core.group_pi_purchasing,clickerp_pi_core.group_pi_product_admin"/>
@@ -37,6 +40,7 @@
                         <field name="decision_note" readonly="not can_decide" placeholder="Wajib diisi bila menolak"/>
                         <field name="decided_by" invisible="not decided_by"/>
                         <field name="decided_at" invisible="not decided_at"/>
+                        <field name="self_approved" invisible="not self_approved"/>
                     </group>
                 </sheet>
                 <chatter/>
@@ -51,6 +55,7 @@
                 <field name="currency_id" column_invisible="1"/>
                 <field name="create_date" string="Diajukan"/><field name="inquiry_id"/><field name="partner_id"/><field name="product_tmpl_id"/>
                 <field name="requested_price" width="135px"/><field name="floor_price" width="135px"/><field name="gap_pct"/><field name="submitter_id" widget="many2one_avatar_user"/>
+                <field name="decided_by" optional="show"/><field name="self_approved" optional="show"/>
                 <field name="state" widget="badge" decoration-success="state == 'approved'" decoration-warning="state == 'pending'" decoration-danger="state == 'rejected'"/>
             </list>
         </field>
@@ -64,6 +69,7 @@
                 <filter name="pending" string="Menunggu Keputusan" domain="[('state', '=', 'pending')]"/>
                 <filter name="to_review" string="Perlu Saya Tinjau" domain="[('state', '=', 'pending'), ('approval_request_id.approver_ids', 'any', [('user_id', '=', uid), ('status', '=', 'pending')])]"/>
                 <filter name="mine" string="Pengajuan Saya" domain="[('submitter_id', '=', uid)]"/>
+                <filter name="self_approved" string="Disetujui Sendiri" domain="[('self_approved', '=', True)]"/>
                 <group><filter name="by_state" string="Status" context="{'group_by': 'state'}"/></group>
             </search>
         </field>

@@ -6,3 +6,4 @@ from . import duplicate_candidate
 from . import merge_log
 from . import place_service
 from . import settings
+from . import res_users

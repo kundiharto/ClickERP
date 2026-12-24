@@ -1,9 +1,10 @@
-import { Component, proxy, onMounted, useProps } from "@odoo/owl";
+import { Component, proxy, onMounted, onWillUnmount, useProps } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { standardActionServiceProps } from "@web/webclient/actions/action_plugin";
 import { AiChatDialog } from "@clickerp_ai/chat/ai_chat";
 import { LucideIcon } from "@clickerp_theme/icons/icon";
+import { runAction } from "../run_action";
 
 const TABS = [
     { key: "inbox", label: "Rekomendasi" },
@@ -22,6 +23,7 @@ const QUESTIONS = [
 const BASIS = { fact: "tercatat", inference: "dugaan", prediction: "prediksi" };
 const REASONS = ["Bukan masalah", "Sudah saya tangani di luar sistem", "Bukan tanggung jawab saya", "Datanya keliru"];
 const relative = new Intl.RelativeTimeFormat("id", { numeric: "auto" });
+const RUN_CLASS = { done: "ck-pill-good", failed: "ck-pill-bad", refused: "ck-pill-bad", blocked: "ins-wait", confirm: "ins-wait", prepared: "ins-wait", waiting: "ins-wait" };
 const LOG_ICONS = { evidence: "search", status: "circle-dot", action: "circle-check" };
 
 /** Layar Insights. Isi, urutan, hak, dan tindakan yang tersedia ditentukan server; komponen ini menampilkan dan mengirim pilihan pengguna. */
@@ -41,6 +43,8 @@ export class InsightsWorkspace extends Component {
         const { page = "inbox", insight_id: open, ...params } = this.props.action.params || {};
         this.state = proxy({ page, params: { scope: "mine", ...params }, data: null, loading: true, error: "", detail: null, detailId: open || false, form: null, values: {}, busy: false, menu: "", people: [], explain: null });
         this.request = 0;
+        this.left = false;
+        onWillUnmount(() => (this.left = true));
         onMounted(async () => {
             await this.load();
             if (open) {
@@ -123,6 +127,10 @@ export class InsightsWorkspace extends Component {
         return BASIS[kind] || "";
     }
 
+    runClass(state) {
+        return `ck-pill ${RUN_CLASS[state] || "ck-pill-neutral"}`;
+    }
+
     logIcon(kind) {
         return LOG_ICONS[kind];
     }
@@ -130,6 +138,7 @@ export class InsightsWorkspace extends Component {
     // ------------------------------------------------------------------ laci
     async openDetail(id) {
         Object.assign(this.state, { detailId: id, detail: null, form: null, menu: "", explain: null });
+        this.turn = Date.now(); // kunci anti klik ganda; berganti setiap kali isi laci dibaca ulang
         try {
             const detail = await this.orm.call("clickerp.insight.workspace", "get_detail", [id]);
             if (this.state.detailId === id) {
@@ -182,7 +191,7 @@ export class InsightsWorkspace extends Component {
             this.state.form = act;
             return;
         }
-        return this.run(act, {});
+        return this.run(act, act.values);
     }
 
     setValue(input, value) {
@@ -190,26 +199,33 @@ export class InsightsWorkspace extends Component {
     }
 
     async run(act, values) {
+        if (this.state.busy) {
+            return;
+        }
         this.state.busy = true;
         const id = this.state.detailId;
         try {
-            const result = await this.orm.call("clickerp.insight.action.run", "execute", [id, act.code, values, `${id}-${act.code}-${this.state.detail.log.length}`]);
-            if (result.message && !(result.ok && result.open)) {
-                this.notification.add(result.message, { type: result.ok ? "success" : "danger" });
-            }
+            await runAction(this, { id, code: act.code, values, key: `${id}-${act.key}-${this.turn}` }, () => this.after(id));
             this.state.form = null;
-            if (result.open) {
-                await this.action.doAction(result.open);
-                return;
-            }
-            this.env.bus.trigger("CLICKERP:BADGES");
-            await Promise.all([this.load(), this.openDetail(id)]);
         } catch (e) {
             this.notification.add(this.message(e, "Tindakan gagal dikirim. Coba lagi."), { type: "danger" });
             await this.load();
         } finally {
             this.state.busy = false;
         }
+    }
+
+    /** Hasilnya selalu dibaca ulang dari server, juga setelah layar kirim ditutup. */
+    async after(id) {
+        this.env.bus.trigger("CLICKERP:BADGES");
+        if (this.left) {
+            return; // tindakannya sudah membuka layar lain; panel ini tidak ada lagi
+        }
+        // Berurutan: membuka panel membaca hasil terbaru, dan daftarnya harus memuat hasil yang sama.
+        if (this.state.detailId === id) {
+            await this.openDetail(id);
+        }
+        await this.load();
     }
 
     async decide(method, args, text) {

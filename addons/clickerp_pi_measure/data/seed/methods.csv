@@ -1,0 +1,48 @@
+code|name_id|name_en|synonyms
+capacitive|Kapasitif|Capacitive|dielektrik;dielectric
+pin_resistance|Resistansi jarum|Pin resistance|resistif;resistive;pin type
+loss_on_drying|Susut pengeringan|Loss on drying|LOD;gravimetri;thermogravimetric
+karl_fischer|Titrasi Karl Fischer|Karl Fischer titration|KF
+nir|Inframerah dekat|Near infrared|NIR
+thermocouple|Termokopel|Thermocouple|thermocouple tipe K;type K
+rtd|Tahanan platina|Resistance temperature detector|RTD;PT100;PT1000
+thermistor|Termistor|Thermistor|NTC
+infrared|Inframerah|Infrared|IR;non kontak;non-contact
+bourdon|Tabung Bourdon|Bourdon tube|bourdon
+piezoresistive|Piezoresistif|Piezoresistive|strain gauge tekanan
+strain_gauge|Strain gauge|Strain gauge|load cell
+electromagnetic_flow|Elektromagnetik|Electromagnetic|magnetik;magflow
+ultrasonic|Ultrasonik|Ultrasonic|gelombang ultrasonik
+turbine|Turbin|Turbine|baling-baling turbin
+vortex|Vortex|Vortex|pusaran
+coriolis|Coriolis|Coriolis|coriolis mass flow
+hot_wire|Kawat panas|Hot wire|thermal anemometer
+vane|Baling-baling|Vane|kipas;rotating vane
+electrochemical|Elektrokimia|Electrochemical|sel elektrokimia
+catalytic|Katalitik|Catalytic bead|catalytic combustion;pellistor
+pid_sensor|Fotoionisasi|Photoionization|PID
+ndir|Inframerah nondispersif|Nondispersive infrared|NDIR
+glass_electrode|Elektroda kaca|Glass electrode|elektroda pH
+nephelometric|Nefelometri|Nephelometry|hamburan cahaya
+spectrophotometry|Spektrofotometri|Spectrophotometry|UV-Vis;fotometri
+chromatography|Kromatografi|Chromatography|GC;HPLC
+xrf|Fluoresensi sinar-X|X-ray fluorescence|XRF
+rockwell|Rockwell|Rockwell|indentasi Rockwell
+brinell|Brinell|Brinell|indentasi Brinell
+vickers|Vickers|Vickers|mikro Vickers
+knoop|Knoop|Knoop|mikro Knoop
+leeb|Pantulan Leeb|Leeb rebound|rebound
+shore|Shore durometer|Shore durometer|durometer
+universal_loading|Pembebanan universal|Universal loading|tarik tekan lentur
+pendulum|Bandul|Pendulum|Charpy;Izod
+magnetic_induction|Induksi magnetik|Magnetic induction|F probe
+eddy_current|Arus eddy|Eddy current|arus pusar
+stylus|Stilus|Stylus|jarum profil
+optical|Optik|Optical|laser
+geiger|Geiger-Müller|Geiger-Müller|GM tube
+rotational|Rotasional|Rotational|spindel
+contact|Kontak mekanis|Mechanical contact|sentuh
+microphone|Mikrofon kondensor|Condenser microphone|mikrofon
+piezoelectric|Piezoelektrik|Piezoelectric|akselerometer
+optical_refraction|Refraksi|Refraction|pembiasan
+electronic|Elektronik|Electronic|digital

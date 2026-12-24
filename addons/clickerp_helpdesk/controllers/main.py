@@ -56,6 +56,7 @@ class HelpdeskController(http.Controller):
         email, subject = (email or '').strip()[:200], (subject or '').strip()[:200]
         if not email or '@' not in email or not subject or not (description or '').strip():
             return render('Data kurang', '<h1>Lengkapi data</h1><p><a href="/helpdesk/%s">Kembali</a></p>' % team.id)
+        team._lock_public_form()
         partner = request.env['res.partner']._clickerp_find_or_create(email, customer_name)
         ticket = request.env['clickerp.helpdesk.ticket'].sudo()._clickerp_public_ticket(team, partner, email, subject, (description or '')[:5000])
         return render('Terima kasih', '<h1>Terima kasih</h1><p>Tiket Anda <b>%s</b> sudah kami terima.</p>' % escape(ticket.code))

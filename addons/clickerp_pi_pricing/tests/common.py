@@ -21,9 +21,9 @@ class PricingCommon(SourcingCommon):
         cls.today = cls.Service._today(cls.company)   # hari perusahaan; `context_today` bisa berbeda antara 00.00 dan 07.00 WIB
         cls.term45 = cls.env['account.payment.term'].create({'name': '45 hari', 'line_ids': [(0, 0, {
             'value': 'percent', 'value_amount': 100, 'nb_days': 45, 'delay_type': 'days_after'})]})
-        l1 = cls.env.ref('clickerp_pi_pricing.group_pricing_approve_l1')
-        cls.approver_l1 = cls.tech.copy({'login': 'price_l1', 'name': 'price_l1', 'email': 'price_l1@example.com',
-                                         'group_ids': [(6, 0, (l1 | cls.env.ref('base.group_user')).ids)]})
+        role = cls.env.ref('clickerp_pi_pricing.group_discount_approver')
+        cls.approver = cls.tech.copy({'login': 'price_approver', 'name': 'price_approver', 'email': 'price_approver@example.com',
+                                         'group_ids': [(6, 0, (role | cls.env.ref('base.group_user')).ids)]})
 
     def sheet(self, product, cost=10 * M, age=0, **vals):
         return self.env['pi.landed.cost.sheet'].with_user(self.finance).create({

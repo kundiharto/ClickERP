@@ -157,15 +157,3 @@ class TestTaskInsights(AdapterCase):
     def test_unowned_task_goes_to_the_project_lead(self):
         task = self.task(user_ids=False)
         self.assertEqual(registry.SUBJECTS['project.task'].people['requester'](task), self.head)
-
-    def test_create_task_action(self):
-        order = self.purchase()
-        handler = registry.ACTIONS['task']
-        env = self.env(user=self.supply)
-        record = order.with_env(env)
-        self.assertFalse(handler.check(env, record, {}))
-        result = handler.run(env, record, {'summary': 'Telepon pemasok', 'date': fields.Date.to_string(fields.Date.today()), 'user_id': self.supply.id})
-        self.assertIn(self.supply.name, result['text'])
-        task = self.env['project.task'].search([('pi_origin_model', '=', 'purchase.order'), ('pi_origin_id', '=', order.id)])
-        self.assertEqual((task.name, task.user_ids), ('Telepon pemasok', self.supply))
-        self.assertTrue(handler.check(env, self.supply.partner_id.with_env(env), {}), 'dokumen tanpa dukungan tugas ditolak dengan alasan')

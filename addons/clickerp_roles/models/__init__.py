@@ -18,4 +18,6 @@ from . import insight_catalog
 from . import insight_processes
 from . import insight_tasks
 from . import insight_bridge
+from . import insight_message
 from . import insight_setup
+from . import session_info

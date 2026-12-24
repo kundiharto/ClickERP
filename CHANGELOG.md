@@ -11,8 +11,18 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 - **Pekerjaan Saya.** Daftar kerja yang terisi sendiri: penawaran yang belum dikirim, pembelian yang belum dikonfirmasi, tiket yang belum ditutup, persetujuan, dan lainnya. Barisnya hilang sendiri setelah dokumennya diproses. [Panduan](docs/kelola-kerja/README.md)
 - **Proyek & Tugas.** Titipkan pekerjaan ke rekan langsung dari 13 jenis dokumen. Tugasnya selesai sendiri saat dokumennya tuntas. [Panduan](docs/kelola-kerja/README.md#memakainya-sehari-hari)
 - **Linimasa proyek dan batas tugas per tahap** untuk proyek besar. Mati sejak awal; nyalakan di Pengaturan ▸ Proyek. [Panduan](docs/kelola-kerja/README.md#untuk-proyek-besar-saja)
+- **Master Merek.** Satu merek satu nama, dengan ejaan lain yang tetap dikenali saat mencari, mengimpor, mencocokkan Inquiry, dan menghitung harga. Merek baru cukup diketik di produk, lalu disahkan atau digabungkan Admin Produk. [Panduan](docs/product-intelligence-capability.md#merek)
+- **Insights bisa langsung ditindaklanjuti sampai selesai.** Kirim WhatsApp, email, pengingat faktur, atau buat revisi dari rekomendasinya, lalu lihat hasilnya di tempat yang sama. Pesan baru disebut berhasil setelah pengirimnya memastikan. Belum diuji dengan OmniCRM dan server email yang sebenarnya. [Panduan](docs/insights/README.md#mengirim-pesan-dan-melihat-hasilnya)
+- **Empat saran baru untuk penjualan dan piutang.** Penawaran yang 5 hari tanpa jawaban, hampir berakhir, atau sudah berakhir, dan faktur lewat jatuh tempo yang belum diingatkan. Batas harinya bisa diubah di layar Aturan. [Panduan](docs/insights/README.md#aturan-bawaan)
+- **Insights untuk pekerjaan sehari-hari di luar penjualan.** Sebelas saran baru: prospek yang belum dihubungi, permintaan harga tanpa jawaban, pesanan yang siap ditagih, pengiriman terlambat atau kurang barang, stok yang perlu dipesan ulang, tagihan pemasok, dan tiket. Tombolnya membuka layar faktur atau pembayaran, memeriksa stok, atau membuat draf pembelian; uang dan pengiriman barang tetap Anda sahkan sendiri. [Panduan](docs/insights/README.md#aturan-bawaan)
+- **Riwayat revisi penawaran.** Klik **Buat Revisi** untuk mengubah penawaran terkirim tanpa membuat dokumen baru. Setiap versi tersimpan dan bisa dibandingkan, dan pelanggan hanya bisa menyetujui versi terbaru. [Panduan](docs/modul/penjualan-layanan.md#penawaran)
+- **Kendali Penjualan.** Pelunasan yang lebih lama, DP yang lebih kecil, atau jumlah di bawah minimum pesanan ditahan sampai disetujui orang yang Anda tunjuk. [Panduan](docs/modul/penjualan-layanan.md#kendali-penjualan)
 - **Insights yang menjelaskan dan menyarankan tindakan.** Rekomendasi kini per dokumen: apa masalahnya, sebabnya, siapa yang memegangnya, dan tombol untuk menindaklanjutinya. Sales, pembelian, dan atasan mendapat saran yang berbeda untuk masalah yang sama. [Panduan](docs/insights/README.md)
 - **Aturan rekomendasi buatan sendiri.** Susun syarat tanpa kode, uji pada data nyata, lalu aktifkan. Setiap perubahan menjadi versi yang bisa dikembalikan. [Panduan](docs/insights/README.md#membuat-aturan-sendiri)
+- **Cari alat menurut kemampuannya.** Rentang, akurasi, dan resolusi dicatat per parameter dan per varian, lalu dicari dengan satuan apa pun: 0–100 psi juga menemukan alat 0–10 bar. Isinya bisa ditempel langsung dari datasheet. [Panduan](docs/product-intelligence-capability.md)
+- **Master katalog instrumen siap pakai.** 218 kategori bersinonim Indonesia–Inggris, 96 parameter ukur, 268 satuan teknis, dan 42 industri. Kategori yang belum ada diusulkan lewat **Usulkan Kategori**. [Panduan](docs/product-intelligence-capability.md#mengisi-master)
+- **Produk dan kategori ganda bisa ditemukan dan digabung.** Data lama diarsipkan, bukan dihapus. Draf, harga pemasok, dokumen, dan sisa stoknya pindah dengan nilai persediaan yang sama, sedangkan pembukuan lama tidak berubah. Belum diuji pada data perusahaan yang besar. [Panduan](docs/duplikat-produk.md)
+- **Data ganda dicegah saat mengetik.** Tagihan vendor, nomor seri Faktur Pajak masukan, nomor PO pelanggan, lead, Inquiry, karyawan, rekening bank, dan aset yang sudah ada langsung ditampilkan beserta tautannya. Penyimpanan hanya ditahan bila nomor resminya pasti sama. Belum diuji pada data perusahaan yang besar. [Panduan](docs/pencegahan-data-ganda.md)
 - **Kinerja Kerja.** Ketepatan waktu, produktivitas, mutu, dan beban kerja dihitung dari dokumen yang memang sudah dikerjakan, tanpa lembar waktu. Waktu menunggu pelanggan, pemasok, atau persetujuan tidak dibebankan ke pelaksananya. [Panduan](docs/modul/sdm.md#kinerja-kerja) · [Tutorial](https://kundiharto.github.io/ClickERP/aplikasi/kinerja-kerja/)
 - **Persetujuan berurutan dan delegasi.** Penyetuju bisa diminta satu per satu, dan yang berhalangan bisa menunjuk rekan. [Panduan](docs/modul/produktivitas.md#persetujuan)
 - **Sambungan Aplikasi AI.** Aplikasi AI yang sudah Anda pakai bisa membaca data ClickERP dengan hak akses Anda sendiri. Setiap perubahan hanya berupa usulan yang menunggu persetujuan Anda, dan sambungannya bisa dicabut kapan saja. [Panduan](docs/mcp.md)
@@ -26,8 +36,16 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 - **Penanggung jawab baru langsung dikabari** di inquiry, pencarian produk, penawaran pemasok, dan konten.
 - **Saringan antrean pribadi** di Tanda Tangan, Mutu, dan Janji Temu.
 - **Karyawan biasa bisa membuka dan menyelesaikan tugasnya** tanpa hak aplikasi Proyek. Sebelumnya formulirnya gagal dibuka.
+- **Daftar Insights tidak lagi dobel.** Ringkasan seperti "3 tiket belum ada petugas" disembunyikan bila semuanya sudah tampil sendiri di daftar Anda.
+- **Barang terlambat datang** bisa langsung ditindaklanjuti dengan email ke pemasoknya dari rekomendasinya.
+- **Angka kecil dibaca benar saat ditempel.** `0,125` tidak lagi terbaca 125 pada spesifikasi, jumlah, harga pemasok, dan opname. Di Dossier, angka yang bisa berarti dua hal seperti `1.500` kini ditandai **Perlu dicek**.
 - **Modal dan margin tertutup** bagi peran yang tidak berhak, termasuk Staf Penjualan. Ada juga peran baru, Manajer Penjualan. [Izin dan peran](docs/IZIN_DAN_PERAN.md)
 - **Studio lewat AI menunggu persetujuan.** Laporan dan otomasi yang dibuat, diubah, atau dijeda dari chat AI baru berlaku setelah Anda setujui. [Panduan](docs/modul/fondasi.md#studio)
+- **Satu peran untuk menyetujui diskon.** Hanya **Penyetuju Diskon** yang memutuskan diskon dan harga di bawah batas. Bila ia sendiri yang berjualan, cukup klik **Ajukan & Setujui**; riwayatnya lengkap dan ditandai *Disetujui Sendiri*. [Panduan](docs/modul/penjualan-layanan.md#penawaran)
+- **Kontak ganda lebih mudah dibereskan.** Tombol **Pindai Sekarang**, keterangan apa yang sama, dan gabung langsung dari daftar kontak. Tombol **Bandingkan & Gabung** yang sebelumnya selalu gagal sudah diperbaiki. [Panduan](docs/partner-dedupe-and-places.md)
+- **Telepon dan email ganda lebih sulit lolos.** Nomor yang sudah dipakai kontak lain kini juga ditahan saat kontak lama diubah dan saat pengguna dibuat atau diubah, bukan hanya saat kontak baru dibuat.
+- **Terkirim dua kali tidak lagi menjadi dua data.** Berlaku untuk simpanan yang diulang setelah koneksi putus, berkas impor yang sama, formulir tiket publik, dan jam janji temu yang dipesan bersamaan. [Panduan](docs/pencegahan-data-ganda.md#simpan-dua-kali-dan-impor-berulang)
+- **Izin bisa diberikan ke pengguna yang sedang login.** Sebelumnya formulir pengguna menampilkan error setiap kali peran atau izinnya diubah.
 - **Panduan formulir selalu mengikuti keadaan terbaru** setelah menekan tombol, menyimpan, atau pindah rekaman. Rekaman yang belum diberi nama kini juga mendapat panduan.
 - **DeepSeek bisa membaca gambar** dengan model `deepseek-flash`, termasuk foto tagihan vendor.
 - **Karyawan tanpa atasan bisa mengajukan pengeluaran.** Sebelumnya ditolak karena tidak punya hak membaca jurnal.
@@ -39,6 +57,13 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 **Perhatikan saat memperbarui**
 
 - Insights langsung menilai dokumen yang sedang berjalan. Tinjau 22 aturan bawaan yang aktif di Insights ▸ Aturan, dan pastikan atasan tiap karyawan terisi, karena merekalah penyetuju tindakan yang sensitif.
+- Kategori produk baru kini hanya bisa dibuat Admin Produk. Pengguna lain memakai **Usulkan Kategori**.
+- Tabel konversi kekerasan dikirim kosong karena berhak cipta. Impor dari salinan standar milik perusahaan bila diperlukan.
+- Penawaran terkirim kini terkunci dan diubah lewat **Buat Revisi**. Versi sebelum pembaruan ini tidak dapat dipulihkan.
+- Kendali Penjualan belum memeriksa apa pun sampai penyetuju, standar umum, dan minimum produk diisi. Pembayaran DP lewat portal dengan penyedia pembayaran nyata belum dicoba.
+- **Tunjuk Penyetuju Diskon.** Beri peran itu di Pengaturan ▸ Pengguna. Manajer Penjualan dan Administrator tidak lagi mendapatkannya otomatis, dan tanpa penyetuju, diskon di bawah batas tidak bisa diajukan.
+- **Tagihan vendor dengan pemasok, nomor, dan tanggal yang sama kini ditolak**, bukan hanya diperingatkan. Begitu juga NIK karyawan dan kode aset yang sama.
+- Insights langsung menilai dokumen yang sedang berjalan. Tinjau 22 aturan bawaannya di Insights ▸ Aturan, dan pastikan atasan tiap karyawan terisi, karena merekalah penyetuju tindakan yang sensitif.
 - Kinerja Kerja hanya mengukur dokumen yang bergerak setelah modulnya terpasang. Tinjau target bawaannya sebelum dipakai menilai orang.
 - Kurs Otomatis langsung menyala untuk perusahaan Rupiah yang kursnya tidak diisi sendiri dalam 90 hari terakhir. Matikan di Penagihan ▸ Konfigurasi ▸ Kurs Otomatis bila tidak diinginkan.
 - Pencocokan tagihan awalnya hanya menandai. Isi penyetujunya dulu sebelum memilih **Menahan pembayaran**.

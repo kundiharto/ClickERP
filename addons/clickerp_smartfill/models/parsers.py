@@ -40,8 +40,12 @@ def hasil(value, source='rule', confidence='high', **extra):
 
 
 def to_number(text):
-    """'1.500' → 1500.0 ; '2,5' → 2.5 ; '1,500.75' → 1500.75. Tanda titik/koma ganda diperlakukan sebagai pemisah ribuan."""
+    """'1.500' → 1500.0 ; '2,5' → 2.5 ; '1,500.75' → 1500.75 ; '0,125' → 0.125. Tanda titik/koma ganda diperlakukan sebagai pemisah ribuan."""
     s = text.strip()
+    if s.startswith('-'):
+        return -to_number(s[1:])
+    if re.fullmatch(r'0+[.,]\d+', s):       # ribuan tidak pernah diawali nol
+        return float(s.replace(',', '.'))
     if re.fullmatch(r'\d{1,3}(?:[.,]\d{3})+', s):
         return float(re.sub(r'[.,]', '', s))
     if re.fullmatch(r'\d{1,3}(?:\.\d{3})+,\d+', s):
@@ -49,6 +53,11 @@ def to_number(text):
     if re.fullmatch(r'\d{1,3}(?:,\d{3})+\.\d+', s):
         return float(s.replace(',', ''))
     return float(s.replace(',', '.'))
+
+
+def is_ambiguous_number(text):
+    """'1.500' bisa seribu lima ratus atau satu koma lima. Dibaca sebagai ribuan; untuk angka teknis sebaiknya dicek."""
+    return bool(re.fullmatch(r'-?[1-9]\d{0,2}[.,]\d{3}', text.strip()))
 
 
 def normalize_phone(raw):

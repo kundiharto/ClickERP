@@ -91,3 +91,35 @@ class TestQuickPathGate(TransactionCase):
         with self.assertRaises(ValidationError):
             execute_step(self.env(user=self.user), {'kind': 'create', 'model': 'res.partner',
                                                     'values': {'name': 'PT Gerbang Sentosa', 'is_company': True}})
+
+    # ------------------------------------------------- telepon/email yang sama
+    def test_edit_contact_blocked_on_same_phone_until_reason(self):
+        other = self.UP.create({'name': 'Rina Kencana'})
+        with self.assertRaisesRegex(ValidationError, 'PT Gerbang Sentosa'):
+            other.web_save({'phone': '+62 812 9999 0001'}, {})
+        with self.assertRaisesRegex(ValidationError, 'PT Gerbang Sentosa'):
+            other.web_save({'email': 'HALO@gerbangsentosa.co.id'}, {})
+        with self.assertRaises(ValidationError):
+            other.web_save_multi([{'phone': '081299990001'}], {})
+        other.web_save({'phone': '+62 812 9999 0001', 'duplicate_override_reason': 'shared_office_phone'}, {})
+        self.assertEqual(other.phone_e164, self.old.phone_e164)
+
+    def test_edit_contact_not_blocked_when_harmless(self):
+        """Nomor yang tidak diganti, nomor rekan satu perusahaan, dan mode peringatan tidak menghalangi."""
+        twin = self.UP.create({'name': 'Kembaran Lama', 'phone': '081299990001'})
+        twin.web_save({'phone': '0812 9999 0001', 'comment': 'hanya merapikan format'}, {})
+        staff = self.UP.create({'name': 'Staf Gerbang', 'parent_id': self.old.id})
+        staff.web_save({'phone': '081299990001'}, {})
+        self.env['ir.config_parameter'].sudo().set_str('clickerp_dedupe.override_mode', 'warn')
+        self.UP.create({'name': 'Mode Peringatan'}).web_save({'phone': '081299990001'}, {})
+
+    def test_user_form_checks_phone(self):
+        Users = self.env['res.users'].with_user(self.user).with_context(no_reset_password=True)
+        with self.assertRaisesRegex(ValidationError, 'PT Gerbang Sentosa'):
+            Users.web_save({'name': 'Akun Kembar', 'login': 'akun_kembar', 'phone': '081299990001'}, {})
+        user = Users.browse(Users.web_save({'name': 'Akun Baru Uji', 'login': 'akun_baru_uji', 'phone': '081299990777'}, {})[0]['id'])
+        with self.assertRaisesRegex(ValidationError, 'PT Gerbang Sentosa'):
+            user.web_save({'phone': '081299990001'}, {})
+        user.partner_id.duplicate_override_reason = 'shared_office_phone'
+        user.web_save({'phone': '081299990001'}, {})
+        self.assertEqual(user.partner_id.phone_e164, self.old.phone_e164)

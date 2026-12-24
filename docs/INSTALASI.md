@@ -36,6 +36,8 @@ Buka <http://127.0.0.1:8069>. Akun awalnya `admin` dengan kata sandi `admin`; **
 
 Data wilayah untuk mesin alamat diunduh terpisah; caranya ada di [Mesin Alamat](address-engine.md).
 
+Kategori, parameter, satuan teknis, dan industri untuk katalog instrumen terisi sendiri saat pemasangan. Cara melengkapinya lagi ada di [Katalog Instrumen](product-intelligence-capability.md#mengisi-master).
+
 ## Menjalankan tes
 
 Regresi penuh memasang semua modul ke database kosong, lalu menjalankan tesnya:

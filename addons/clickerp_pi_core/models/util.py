@@ -6,10 +6,15 @@ from datetime import datetime, time, timedelta
 
 import pytz
 
-from odoo.addons.clickerp_smartfill.lib.identifiers import compact  # noqa: F401  (diekspor ulang untuk modul PI)
+from odoo.addons.clickerp_smartfill.lib.identifiers import compact, strip_accents  # noqa: F401  (diekspor ulang untuk modul PI)
 
 INTERNAL = object()
 DEFAULT_TZ = 'Asia/Jakarta'
+
+
+def brand_key(text):
+    """Kunci pembanding merek: huruf dan angka saja, tanpa aksen ('Hi-Tec' = 'HITEC'). Huruf non-Latin tetap dipertahankan."""
+    return ''.join(c for c in strip_accents(str(text or '')).casefold() if c.isalnum())
 
 
 def internal(records):

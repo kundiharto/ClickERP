@@ -20,6 +20,10 @@ OVERRIDE_REASONS = [
 ]
 PLACE_PROVIDERS = [('google_places', 'Google Places'), ('osm_photon', 'OSM Photon'), ('manual', 'Manual')]
 NIK_GROUPS = 'clickerp_partner_dedupe.group_partner_dedupe_manager,base.group_system'
+# yang diperiksa ulang saat kontak lama diubah → bidang bayangan pembandingnya
+CONTACT_KEYS = {'phone': 'phone_e164', 'email': 'email_normalized'}
+# mengubah salah satunya bisa menyelesaikan (atau membatalkan) dugaan duplikat
+MATCH_FIELDS = {'name', 'phone', 'email', 'vat', 'clickerp_nik', 'external_place_id', 'street', 'street2', 'zip', 'city', 'parent_id', 'is_company', 'active'}
 # kolom yang memengaruhi bidang bayangan (dipakai backfill & pemicu)
 SHADOW_FIELDS = ['name_normalized', 'entity_type', 'phone_e164', 'mobile_e164', 'email_normalized', 'email_domain',
                  'email_is_public_domain', 'npwp_normalized', 'nik_normalized', 'street_normalized', 'address_fingerprint']
@@ -137,17 +141,65 @@ class ResPartner(models.Model):
         return records
 
     def write(self, vals):
+        watched = [name for name in CONTACT_KEYS if name in vals] if self._dedupe_enforce_context() else []
+        before = self._dedupe_contact_keys(watched)
         res = super().write(vals)
+        if watched:
+            self._dedupe_check_contact_change(before)
         if vals.get('duplicate_override_reason') and not self.env.context.get('skip_dedupe_check'):
             svc = self.env['partner.dedupe.service']
             for rec in self:
                 cands = svc.find_candidates(rec._dedupe_payload(), exclude_id=rec.id, company_id=rec.company_id.id or None)
                 if cands:
                     rec._dedupe_log_override(cands)
+        if MATCH_FIELDS & set(vals) and not self.env.context.get('skip_dedupe_check'):
+            Candidate = self.env['partner.duplicate.candidate'].sudo()
+            Candidate.search([('status', '=', 'pending'), '|', ('partner_a_id', 'in', self.ids), ('partner_b_id', 'in', self.ids)], limit=50)._recheck()
         return res
+
+    def action_dedupe_merge(self):
+        """Menu Tindakan di daftar Kontak: gabungkan dua kontak yang dipilih."""
+        Candidate = self.env['partner.duplicate.candidate']
+        Candidate._check_manager()
+        if len(self) != 2:
+            raise UserError(self.env._('Pilih tepat dua kontak yang sama, lalu jalankan lagi.'))
+        a, b = self.sorted('id')
+        if blocker := Candidate._blocker(a, b):
+            raise UserError(blocker)
+        pair = Candidate.search([('partner_a_id', '=', a.id), ('partner_b_id', '=', b.id)], limit=1)
+        return self.env['partner.safe.merge.wizard'].create({'candidate_id': pair.id, 'partner_a_id': a.id, 'partner_b_id': b.id})._reopen()
 
     def web_save(self, vals, specification, next_id=None):
         return super(ResPartner, self.with_context(partner_dedupe_enforce=True)).web_save(vals, specification, next_id=next_id)
+
+    def web_save_multi(self, vals_list, specification):
+        return super(ResPartner, self.with_context(partner_dedupe_enforce=True)).web_save_multi(vals_list, specification)
+
+    # ---------------------------------------------- telepon/email kontak lama
+    def _dedupe_contact_keys(self, names):
+        return {rec.id: {name: rec.sudo()[CONTACT_KEYS[name]] for name in names} for rec in self} if names else {}
+
+    def _dedupe_check_contact_change(self, before):
+        """Telepon atau email yang baru diganti tidak boleh milik kontak lain tanpa alasan. Yang tidak berubah tidak diperiksa lagi, dan
+        rekan satu perusahaan boleh memakai nomor yang sama. `before`: hasil `_dedupe_contact_keys` sebelum disimpan."""
+        svc = self.env['partner.dedupe.service']
+        if svc.get_config()['mode'] != 'require_reason':
+            return
+        for rec in self.sudo():
+            changed = [name for name, old in before.get(rec.id, {}).items() if rec[CONTACT_KEYS[name]] and rec[CONTACT_KEYS[name]] != old]
+            if not changed or rec.duplicate_override_reason:
+                continue
+            for name in changed:
+                same = self.sudo().search([(CONTACT_KEYS[name], '=', rec[CONTACT_KEYS[name]]), ('id', '!=', rec.id), ('merged_into_id', '=', False)]
+                                          + svc._company_domain(rec.company_id.id), limit=50)
+                family = same.filtered(lambda p: p.commercial_partner_id == rec.commercial_partner_id)
+                others = self.browse() if family else same[:3]   # nomor kantor yang sudah dipakai perusahaannya sendiri
+                if others:
+                    raise ValidationError(self.env._(
+                        '%(field)s %(value)s sudah dipakai kontak lain: %(names)s. Periksa lagi isinya. Bila memang dipakai bersama, buka %(rec)s di aplikasi '
+                        'Kontak, pilih "Alasan tetap dibuat" di tab Identitas & Duplikat, lalu simpan lagi.',
+                        field=self.env._('Nomor telepon') if name == 'phone' else self.env._('Email'), value=rec[name],
+                        names=', '.join(others.mapped('name')), rec=rec.name))
 
     def _dedupe_payload(self):
         self.ensure_one()

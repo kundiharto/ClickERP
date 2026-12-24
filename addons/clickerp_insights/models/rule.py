@@ -15,7 +15,7 @@ from ..lib.guard import is_system, system
 from .insight_rules import RULES
 
 PLACEHOLDER = re.compile(r'\{([a-z0-9_]+)\}')
-WORKING = ('subject', 'trigger', 'schedule_hours', 'event_codes', 'conditions', 'severity', 'title', 'body', 'cause', 'impact', 'due_fact', 'cooldown_hours', 'expire_days',
+WORKING = ('subject', 'trigger', 'schedule_hours', 'event_codes', 'conditions', 'severity', 'title', 'body', 'cause', 'impact', 'expected', 'due_fact', 'cooldown_hours', 'expire_days',
            'dismiss_days', 'max_per_user', 'date_from', 'date_to')
 PEOPLE = [('owner', 'Penanggung jawab dokumen'), ('owner_manager', 'Atasan penanggung jawab'), ('requester', 'Pemohon'), ('approver', 'Penyetuju'), ('approver_manager', 'Atasan penyetuju'),
           ('counterpart', 'Bagian yang ditunggu'), ('group', 'Kelompok izin'), ('user', 'Orang tertentu')]
@@ -100,6 +100,7 @@ class InsightRule(models.Model):
     body = fields.Text('Penjelasan')
     cause = fields.Char('Penyebab', help='Kosong berarti dicari dari dokumen lain yang sedang ditunggu.')
     impact = fields.Char('Dampak bila Dibiarkan')
+    expected = fields.Char('Hasil yang Diharapkan', help='Keadaan setelah tindakannya berhasil, misalnya: Pelanggan memberi kepastian sebelum penawarannya berakhir.')
     due_fact = fields.Char('Tenggat dari Data', help='Kode data bertipe tanggal yang menentukan kemendesakan.')
     cooldown_hours = fields.Integer('Jeda Setelah Selesai (jam)', default=24, help='Masalah yang sama tidak dikirim lagi selama jeda ini.')
     expire_days = fields.Integer('Berlaku (hari)', default=14, help='Rekomendasi yang tidak ditindak ditutup setelah sekian hari.')
@@ -172,7 +173,7 @@ class InsightRule(models.Model):
             else:
                 rec.domain_id = rec.domain_id
 
-    @api.depends('conditions', 'title', 'body', 'cause', 'impact', 'due_fact', 'subject')
+    @api.depends('conditions', 'title', 'body', 'cause', 'impact', 'expected', 'due_fact', 'subject')
     def _compute_needs(self):
         for rec in self:
             facts = registry.facts_of(rec.subject or '')
@@ -274,13 +275,13 @@ class InsightRule(models.Model):
     def _facts_used(self):
         self.ensure_one()
         used = cond.facts_used(self.conditions)
-        for text in (self.title, self.body, self.cause, self.impact, *self.audience_ids.mapped('guidance')):
+        for text in (self.title, self.body, self.cause, self.impact, self.expected, *self.audience_ids.mapped('guidance')):
             used += [c for c in PLACEHOLDER.findall(text or '') if c not in used and c != 'name']
         return used + ([self.due_fact] if self.due_fact and self.due_fact not in used else [])
 
     def _definition(self):
         self.ensure_one()
-        out = {name: self[name] for name in WORKING}
+        out = {name: self[name] for name in WORKING if name != 'expected' or self.expected}    # aturan lama tanpa isian ini tidak dianggap berubah
         out.update(date_from=fields.Date.to_string(self.date_from) or False, date_to=fields.Date.to_string(self.date_to) or False, facts=self._facts_used(), suppress=sorted(self.suppress_ids.mapped('code')),
                    audiences=[{'kind': a.kind, 'group': a.group_id.id, 'user': a.user_id.id, 'action': a.action_id.code, 'alternatives': a.alternative_ids.sorted(lambda x: (x.sequence, x.id)).mapped('code'), 'workflow': a.workflow or False,
                                'guidance': a.guidance or ''} for a in self.audience_ids.sorted(lambda a: (a.sequence, a.id or 0))])
@@ -305,6 +306,9 @@ class InsightRule(models.Model):
         unknown = [c for c in self._facts_used() if c not in facts]
         if unknown:
             raise UserError(_('Data ini tidak tersedia untuk dokumen tersebut: %s.', ', '.join(unknown)))
+        scopes = registry.scopes_in(self.subject, self._facts_used())
+        if len(scopes) > 1:
+            raise UserError(_('Aturan ini mencampur data %s. Buat aturan terpisah untuk masing-masing.', _(' dan ').join(registry.SCOPES[(self.subject, s)].label for s in scopes)))
         if self.due_fact and facts[self.due_fact]['type'] != 'date':
             raise UserError(_('Tenggat harus berasal dari data bertipe tanggal.'))
         if self.date_from and self.date_to and self.date_to < self.date_from:

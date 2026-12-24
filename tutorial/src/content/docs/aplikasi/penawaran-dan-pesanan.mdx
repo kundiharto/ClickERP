@@ -27,7 +27,7 @@ Keduanya dokumen yang sama dengan status berbeda. Selama masih penawaran, stok d
 | Status | Artinya | Yang terjadi |
 |---|---|---|
 | **Penawaran** | Masih disusun | Bebas diubah |
-| **Penawaran Terkirim** | Sudah dikirim ke pelanggan | Masih bisa diubah |
+| **Penawaran Terkirim** | Sudah dikirim ke pelanggan | Isinya terkunci. Diubah lewat **Buat Revisi** |
 | **Order Penjualan** | Pelanggan setuju | Gudang mendapat tugas kirim, faktur bisa dibuat |
 
 ## Membuat penawaran
@@ -110,7 +110,7 @@ CV Kopi Sudut Kota sudah menerima penawaran 2 AC, lalu meminta potongan 5%. Dima
 3. Lihat **Status** di baris itu (2). **Langsung berlaku** berarti Anda cukup mengklik **Terapkan Diskon**. Selesai.
 4. Bila tertulis **Perlu persetujuan**, pilih **Alasan** (3), lalu klik **Ajukan** (4).
 
-   <Layar nama="ajukan-diskon/01-ajukan" alt="Jendela Ajukan Diskon dengan diskon 5 persen, status perlu persetujuan tingkat 1, alasan, dan tombol Ajukan" />
+   <Layar nama="ajukan-diskon/01-ajukan" alt="Jendela Ajukan Diskon dengan diskon 5 persen, status perlu persetujuan, alasan, dan tombol Ajukan" />
 </Steps>
 
 Selama menunggu, penawarannya menampilkan pemberitahuan dan harganya belum berubah. Mengubah isinya membatalkan pengajuan itu.
@@ -133,14 +133,45 @@ Harga baru masuk ke penawaran. Karena sudah pernah dikirim, penawarannya menjadi
 <Layar nama="ajukan-diskon/04-revisi" alt="Penawaran yang sudah menjadi revisi 1 dengan harga baru dan tombol Kirim" />
 </Hasil>
 
-| Selisih dari batas bawah | Yang memutuskan |
-|---|---|
-| Tidak melewati batas | Tidak perlu persetujuan |
-| Sampai 5% di bawah batas | Tingkat 1: **Manajer Penjualan** atau **Administrator ClickERP** |
-| Lebih dari 5%, rugi, atau biaya produknya belum diketahui | Tingkat 2: **Administrator ClickERP** |
+Diskon yang tidak melewati batas tidak perlu persetujuan. Di bawah batas, yang memutuskan hanya orang yang diberi peran **Penyetuju Diskon** di **Pengaturan ▸ Pengguna**, berapa pun besarnya.
+
+<Aside title="Penyetuju yang berjualan sendiri">
+Bila Ratna sendiri yang membuat penawarannya, jendela Ajukan Diskon menampilkan **Ajukan & Setujui**. Diskonnya langsung berlaku, dan riwayatnya ditandai **Disetujui Sendiri** lengkap dengan alasannya. Bila harganya rugi, muncul peringatan dulu.
+</Aside>
 
 <Aside type="caution" title="Harga rendah yang diketik langsung juga ditahan">
 Bila harga di bawah batas diketik sendiri di penawaran, **Kirim**, **Kirim WA**, dan **Konfirmasi** ditolak sampai harganya disetujui.
+</Aside>
+
+## Merevisi penawaran yang sudah terkirim
+
+Pelanggan minta mengganti barang, jumlah, atau termin? Tidak perlu membuat penawaran baru.
+
+<Steps>
+1. Buka penawaran yang berstatus **Penawaran Terkirim**, lalu klik **Buat Revisi**. Nomornya tetap sama, hanya nomor revisinya yang naik.
+2. Ubah isinya, lalu klik **Lihat Perubahan** untuk membandingkannya dengan versi yang dipegang pelanggan.
+3. Klik **Kirim** atau **Kirim WA**.
+</Steps>
+
+<Hasil>
+Tombol **Versi** di atas penawaran memuat semua versi yang pernah dikirim. Klik **Bandingkan** untuk melihat beda harga, jumlah, baris, dan terminnya. Lewat portal, pelanggan hanya bisa menyetujui versi terbaru.
+</Hasil>
+
+Tidak jadi merevisi? Klik **Batalkan Revisi** selama isinya belum berubah.
+
+## Termin, DP, atau jumlah di luar standar
+
+Penawaran dengan pelunasan lebih lama, DP lebih kecil, atau jumlah di bawah minimum produk tetap tersimpan sebagai draf, tetapi belum bisa dikirim atau dikonfirmasi.
+
+<Steps>
+1. Klik **Ajukan Persetujuan** di penawarannya, tulis alasannya, lalu klik **Ajukan**.
+2. Penyetuju membuka pengajuannya, membandingkan yang diminta dengan standarnya, lalu mengklik **Setujui** atau **Tolak**.
+</Steps>
+
+Pemohon tidak bisa menyetujui pengajuannya sendiri. Persetujuan gugur bila pelanggan diganti, nilainya naik, atau syaratnya menjadi lebih berisiko.
+
+<Aside title="Yang disiapkan administrator">
+Tunjuk penyetuju dan isi standar umum di **Penjualan ▸ Konfigurasi ▸ Kendali Penjualan**. Minimum pesanan diisi di produk, tab **Penjualan**. Selama belum diisi, tidak ada yang ditahan.
 </Aside>
 
 ## Mengatur surat penawaran
@@ -193,6 +224,8 @@ Dua kolom di surat berasal dari baris produk. **Stock Status** berisi `Ready` bi
 | Pesanan terlanjur dikonfirmasi | – | Klik **Batal**, pilih **Ya, batalkan pesanan**, lalu **Tetapkan jadi Penawaran** |
 | **Salesperson** tidak bisa diganti | Sales biasa selalu tercatat atas namanya sendiri | Minta administrator memberi hak **Pilih Salesperson** |
 | **Kirim** atau **Konfirmasi** ditolak karena harga | Harganya di bawah batas dan belum disetujui | Klik **Ajukan Diskon**, atau naikkan harganya |
+| Isi penawaran tidak bisa diubah | Penawarannya sudah terkirim | Klik **Buat Revisi** |
+| **Kirim** atau **Konfirmasi** ditolak karena termin, DP, atau jumlah | Syaratnya di luar standar dan belum disetujui | Klik **Ajukan Persetujuan**, atau sesuaikan isinya |
 | Diskon tidak bisa diajukan karena tidak ada penyetuju | Belum ada orang lain yang berhak memutuskan | Minta administrator memberi paket **Manajer Penjualan** kepada seseorang selain pemohon |
 | Pelanggan tidak menerima email | Alamat email kosong atau salah, atau server email belum disiapkan | Periksa email di kontak pelanggan, lalu tanyakan ke administrator |
 

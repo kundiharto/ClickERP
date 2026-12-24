@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Panduan pengguna (standar: docs/STANDAR_PANDUAN_PENGGUNA.md) -->
+    <record id="guide_capability_empty" model="clickerp.guide.rule">
+        <field name="code">guide_capability_empty</field>
+        <field name="model_id" search="[('model', '=', 'pi.product.capability')]"/>
+        <field name="scope">record</field>
+        <field name="level">action</field>
+        <field name="domain">[('tech_status', '=', 'draft'), ('range_filled', '=', False), ('is_excluded', '=', False), ('condition_note', '=', False)]</field>
+        <field name="title">Rentangnya masih kosong</field>
+        <field name="body">Tanpa angka, produk ini tidak muncul di pencarian rentang.</field>
+        <field name="steps">Isi “Dari”, “Sampai”, dan satuannya persis seperti di datasheet.
+Bila alat hanya mendeteksi, jelaskan di “Kondisi”.</field>
+    </record>
+    <record id="guide_capability_draft" model="clickerp.guide.rule">
+        <field name="code">guide_capability_draft</field>
+        <field name="model_id" search="[('model', '=', 'pi.product.capability')]"/>
+        <field name="scope">record</field>
+        <field name="level">action</field>
+        <field name="domain">[('tech_status', '=', 'draft'), '|', '|', ('range_filled', '=', True), ('is_excluded', '=', True), ('condition_note', '!=', False)]</field>
+        <field name="title">Belum diverifikasi — cocokkan dengan datasheet</field>
+        <field name="body">Data dari tempelan cukup diperiksa satu orang. Data yang diketik manual diperiksa orang lain, bukan pengisinya.</field>
+        <field name="steps">Cocokkan angka dan satuannya dengan datasheet.
+Isi “Rujukan Dokumen Sumber”.
+Klik “Verifikasi”.</field>
+        <field name="highlight_buttons">action_verify</field>
+    </record>
+    <record id="guide_capability_verified" model="clickerp.guide.rule">
+        <field name="code">guide_capability_verified</field>
+        <field name="model_id" search="[('model', '=', 'pi.product.capability')]"/>
+        <field name="scope">record</field>
+        <field name="level">success</field>
+        <field name="domain">[('tech_status', '=', 'verified')]</field>
+        <field name="title">Sudah diverifikasi</field>
+        <field name="body">Mengubah angka atau sumbernya akan mengembalikan status ke draft.</field>
+    </record>
+    <record id="guide_capability_confirmed" model="clickerp.guide.rule">
+        <field name="code">guide_capability_confirmed</field>
+        <field name="model_id" search="[('model', '=', 'pi.product.capability')]"/>
+        <field name="scope">record</field>
+        <field name="level">success</field>
+        <field name="domain">[('tech_status', '=', 'manufacturer_confirmed')]</field>
+        <field name="title">Sudah dikonfirmasi pabrikan</field>
+        <field name="body">Ini tingkat kepastian tertinggi. Mengubah angkanya akan mengembalikan status ke draft.</field>
+    </record>
+    <record id="guide_capability_screen_product" model="clickerp.guide.rule">
+        <field name="code">guide_capability_screen_product</field>
+        <field name="model_id" search="[('model', '=', 'pi.product.capability')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada kemampuan produk</field>
+        <field name="body">Kemampuan membuat alat bisa dicari menurut rentang dan satuan, mis. tekanan 0–100 psi.</field>
+        <field name="steps">Buka produk, lalu buka tab “Kemampuan”.
+Tempel tabel dari datasheet, atau klik “Siapkan Kemampuan”.</field>
+    </record>
+    <record id="guide_capability_screen_preset" model="clickerp.guide.rule">
+        <field name="code">guide_capability_screen_preset</field>
+        <field name="model_id" search="[('model', '=', 'pi.capability.preset')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada baris siap isi</field>
+        <field name="body">Baris siap isi menghemat waktu saat produk baru dimasukkan.</field>
+        <field name="steps">Klik “Baru”, pilih kategori, parameter, dan satuannya.</field>
+    </record>
+</odoo>

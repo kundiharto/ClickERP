@@ -1,6 +1,5 @@
-"""Tugas proyek di Rekomendasi: data, proses, dan tindakan "Buat tugas"."""
-from odoo.addons.clickerp_insights.lib.registry import Relation, Stage, action, add_fact, add_process, add_relations, add_subject
-from odoo.addons.clickerp_insights.models.action import Handler, form
+"""Tugas proyek di Insights: data dan prosesnya. Tidak ada tindakan "Buat tugas", karena isinya sama dengan "Buat aktivitas"."""
+from odoo.addons.clickerp_insights.lib.registry import Relation, Stage, add_fact, add_process, add_relations, add_subject
 
 from .insight_catalog import each
 from .work_hooks import person
@@ -38,19 +37,3 @@ add_process('task', name='Tugas', model='project.task', domain='work', order=120
     BLOCKED: Stage('Menunggu Tugas Lain', ANY, 5, 'Selesaikan tugas yang ditunggu', 'Pelaksana tugas pendahulu'),
     '1_done': Stage('Selesai', OPEN, end=True), '1_canceled': Stage('Dibatalkan', OPEN, end=True, fail=True)})
 add_relations('project.task', Relation('Menunggu tugas', path='depend_on_ids', blocks=True), Relation('Tugas induk', path='parent_id'))
-
-
-@action('task', inputs=[{'name': 'summary', 'type': 'char', 'label': 'Yang harus dikerjakan', 'required': True}, {'name': 'date', 'type': 'date', 'label': 'Tenggat'}, {'name': 'user_id', 'type': 'user', 'label': 'Untuk'}])
-class CreateTask(Handler):
-    """Tugas yang tertaut ke dokumennya, untuk pekerjaan yang lebih besar dari sebuah pengingat."""
-    @staticmethod
-    def check(env, record, values):
-        return False if 'clickerp_task_total' in record._fields else env._('Dokumen ini belum mendukung tugas.')
-
-    @staticmethod
-    def run(env, record, values):
-        user = env['res.users'].browse(values.get('user_id') or env.uid)
-        service = env['clickerp.task.service']
-        task = service.create_task(record, values['summary'], users=user, deadline=service.end_of_day(values.get('date')))
-        result = {'text': env._('Tugas dibuat untuk %s', user.name)}
-        return {**result, 'open': form(task)} if task.has_access('read') else result

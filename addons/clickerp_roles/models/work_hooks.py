@@ -246,7 +246,7 @@ class ApprovalRequest(models.Model):
     def _work_document(self):
         """Dokumen terukur yang ikut menunggu permintaan ini, atau None."""
         record = self.sudo()._linked_record()
-        if record and record._name in ('clickerp.quotation.discount', 'pi.price.override'):
+        if record and record._name in ('clickerp.quotation.discount', 'clickerp.sale.exception', 'pi.price.override'):
             record = record.order_id if 'order_id' in record._fields and record.order_id else record.inquiry_id if 'inquiry_id' in record._fields else None
         return record if record and hasattr(record, '_work_state') else None
 

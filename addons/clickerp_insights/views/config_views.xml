@@ -18,7 +18,7 @@
         <field name="name">clickerp.insight.action.list</field>
         <field name="model">clickerp.insight.action</field>
         <field name="arch" type="xml">
-            <list editable="bottom" create="0" delete="0"><field name="sequence" widget="handle"/><field name="name"/><field name="description"/><field name="group_id"/><field name="needs_approval"/><field name="active" widget="boolean_toggle"/></list>
+            <list editable="bottom" create="0" delete="0"><field name="sequence" widget="handle"/><field name="name"/><field name="description"/><field name="level"/><field name="confirm" optional="show"/><field name="group_id"/><field name="needs_approval"/><field name="automation" optional="hide"/><field name="retry" optional="hide"/><field name="module" optional="hide"/><field name="version" optional="hide"/><field name="active" widget="boolean_toggle"/></list>
         </field>
     </record>
     <record id="action_insight_action" model="ir.actions.act_window">
@@ -33,7 +33,7 @@
         <field name="name">clickerp.insight.action.run.list</field>
         <field name="model">clickerp.insight.action.run</field>
         <field name="arch" type="xml">
-            <list create="0" edit="0" delete="0"><field name="requested_at"/><field name="user_id"/><field name="name"/><field name="res_name"/><field name="result"/><field name="approved_by"/><field name="state" widget="badge" decoration-success="state == 'done'" decoration-danger="state in ('failed', 'refused')" decoration-warning="state == 'waiting'"/></list>
+            <list create="0" edit="0" delete="0"><field name="requested_at"/><field name="user_id"/><field name="name"/><field name="res_name"/><field name="result"/><field name="approved_by"/><field name="state" widget="badge" decoration-success="state == 'done'" decoration-danger="state in ('failed', 'refused', 'blocked')" decoration-warning="state in ('waiting', 'confirm')" decoration-info="state in ('prepared', 'queued', 'running')"/></list>
         </field>
     </record>
     <record id="view_insight_run_form" model="ir.ui.view">
@@ -41,10 +41,10 @@
         <field name="model">clickerp.insight.action.run</field>
         <field name="arch" type="xml">
             <form create="0" edit="0" delete="0">
-                <header><field name="state" widget="statusbar" statusbar_visible="waiting,done"/></header>
+                <header><field name="state" widget="statusbar" statusbar_visible="confirm,queued,done"/></header>
                 <sheet>
                     <div class="oe_title"><h1><field name="name"/></h1></div>
-                    <group><group><field name="res_name"/><field name="user_id"/><field name="requested_at"/></group><group><field name="result"/><field name="approved_by" invisible="not approved_by"/><field name="finished_at" invisible="not finished_at"/></group></group>
+                    <group><group><field name="res_name"/><field name="insight_id"/><field name="user_id"/><field name="requested_at"/></group><group><field name="result"/><field name="approved_by" invisible="not approved_by"/><field name="checked_at" invisible="not checked_at"/><field name="finished_at" invisible="not finished_at"/><field name="level"/><field name="version"/></group></group>
                 </sheet>
             </form>
         </field>
@@ -53,6 +53,7 @@
         <field name="name">Catatan Tindakan</field>
         <field name="res_model">clickerp.insight.action.run</field>
         <field name="view_mode">list,form</field>
+        <field name="domain">[('action_id.code', '!=', 'open')]</field>
         <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Belum ada tindakan dari rekomendasi</p><p>Setiap tindakan yang dijalankan dari Insights tercatat di sini: siapa, kapan, hasilnya, dan siapa yang menyetujui.</p></field>
     </record>
 </odoo>

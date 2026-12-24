@@ -1,0 +1,43 @@
+code|parent|name_id|name_en|xmlid|synonyms
+agriculture||Pertanian|Agriculture|base.res_partner_industry_A|agrikultur;agro;farming
+mining||Pertambangan|Mining|base.res_partner_industry_B|tambang;batu bara;coal;mineral
+manufacturing||Manufaktur|Manufacturing|base.res_partner_industry_C|pabrik;industri pengolahan;produksi
+energy||Energi & Pembangkit|Energy & Power Generation|base.res_partner_industry_D|pembangkit listrik;PLTU;power plant;utilitas listrik
+water||Air & Pengolahan Limbah|Water & Wastewater|base.res_partner_industry_E|PDAM;WTP;WWTP;IPAL;air bersih
+construction||Konstruksi|Construction|base.res_partner_industry_F|kontraktor;bangunan;infrastruktur
+trade||Perdagangan|Wholesale & Retail|base.res_partner_industry_G|distributor;retail;grosir
+logistics||Transportasi & Logistik|Transportation & Logistics|base.res_partner_industry_H|pergudangan;kargo;warehouse
+hospitality||Makanan & Hospitality|Food Service & Hospitality|base.res_partner_industry_I|hotel;restoran;katering
+it_communication||IT & Komunikasi|IT & Communication|base.res_partner_industry_J|telekomunikasi;data center;teknologi informasi
+finance||Keuangan & Asuransi|Finance & Insurance|base.res_partner_industry_K|bank;asuransi
+real_estate||Real Estat|Real Estate|base.res_partner_industry_L|properti;gedung;building management
+laboratory||Laboratorium & Riset|Laboratory & Research|base.res_partner_industry_M|litbang;R&D;laboratorium uji;laboratorium kalibrasi
+administrative||Jasa Penunjang Usaha|Administrative Services|base.res_partner_industry_N|outsourcing;fasilitas gedung
+government||Pemerintahan|Public Administration|base.res_partner_industry_O|instansi;dinas;kementerian;BUMN;BUMD
+education||Pendidikan|Education|base.res_partner_industry_P|universitas;kampus;sekolah;politeknik;SMK
+healthcare||Kesehatan|Healthcare|base.res_partner_industry_Q|rumah sakit;klinik;medis;hospital
+entertainment||Hiburan & Rekreasi|Entertainment|base.res_partner_industry_R|olahraga;wisata
+other_services||Jasa Lainnya|Other Services|base.res_partner_industry_S|jasa umum
+household||Rumah Tangga|Households|base.res_partner_industry_T|konsumen akhir
+extraterritorial||Lembaga Internasional|Extraterritorial Organisations|base.res_partner_industry_U|kedutaan;embassy
+food_beverage|manufacturing|Makanan & Minuman|Food & Beverage||F&B;pangan;pengolahan makanan
+pharmaceutical|manufacturing|Farmasi & Kosmetik|Pharmaceutical & Cosmetics||obat;CPOB;GMP;kosmetik
+chemical|manufacturing|Kimia & Petrokimia|Chemical & Petrochemical||bahan kimia;pupuk;cat industri
+oil_gas|mining|Minyak & Gas|Oil & Gas||migas;kilang;refinery;offshore
+palm_oil|agriculture|Kelapa Sawit & CPO|Palm Oil||sawit;CPO;PKS;oleokimia
+plantation|agriculture|Perkebunan & Biji-bijian|Plantation & Grain||kopi;kakao;beras;gabah;jagung;grain
+forestry_wood|manufacturing|Kayu & Furnitur|Wood & Furniture||mebel;plywood;kehutanan
+pulp_paper|manufacturing|Pulp & Kertas|Pulp & Paper||kertas;kardus;karton
+textile|manufacturing|Tekstil & Garmen|Textile & Garment||kain;benang;konveksi
+cement|manufacturing|Semen & Keramik|Cement & Ceramics||beton pracetak;kaca;refraktori
+steel_metal|manufacturing|Baja & Logam|Steel & Metal||pengecoran;foundry;fabrikasi logam
+automotive|manufacturing|Otomotif|Automotive||kendaraan;komponen otomotif;bengkel
+electronics|manufacturing|Elektronika|Electronics||semikonduktor;PCB;perakitan elektronik
+plastic_rubber|manufacturing|Plastik & Karet|Plastic & Rubber||kemasan plastik;ban;polimer
+aerospace_marine|manufacturing|Kedirgantaraan & Perkapalan|Aerospace & Marine||galangan kapal;aviasi;MRO
+hvac|construction|HVAC & Tata Udara|HVAC||pendingin udara;chiller;refrigerasi
+environmental|water|Lingkungan & AMDAL|Environmental Services||konsultan lingkungan;pemantauan lingkungan
+cold_storage|logistics|Cold Storage & Rantai Dingin|Cold Chain||gudang dingin;cold chain
+aquaculture|agriculture|Perikanan & Akuakultur|Fisheries & Aquaculture||tambak;budidaya ikan;udang
+meteorology|government|Meteorologi & Kebencanaan|Meteorology & Disaster Management||cuaca;stasiun cuaca
+testing_inspection|laboratory|Pengujian, Inspeksi & Sertifikasi|Testing, Inspection & Certification||TIC;lembaga inspeksi;surveyor

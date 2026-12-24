@@ -4,7 +4,7 @@ from odoo.exceptions import AccessError, UserError
 
 from odoo.addons.clickerp_pi_core.models.util import internal, is_internal
 
-SCORE_FIELDS = {'pi_brand', 'pi_model', 'pi_part_number', 'pi_manufacturer_id', 'description_sale', 'categ_id'}
+SCORE_FIELDS = {'pi_brand', 'pi_brand_id', 'pi_model', 'pi_part_number', 'pi_manufacturer_id', 'description_sale', 'categ_id'}
 
 
 class ProductTemplate(models.Model):

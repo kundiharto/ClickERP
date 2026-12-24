@@ -1,0 +1,39 @@
+code|parent|name_id|name_en|synonyms
+metal||Logam|Metal|metal
+carbon_steel|metal|Baja karbon|Carbon steel|mild steel;baja lunak
+stainless_steel|metal|Baja tahan karat|Stainless steel|SS304;SS316;stainless
+cast_iron|metal|Besi cor|Cast iron|besi tuang
+aluminium|metal|Aluminium|Aluminium|aluminum;alumunium
+copper_alloy|metal|Tembaga & kuningan|Copper & brass|tembaga;kuningan;perunggu;bronze
+polymer||Polimer|Polymer|polymer
+plastic|polymer|Plastik|Plastic|PVC;PE;PP;HDPE
+rubber|polymer|Karet|Rubber|elastomer
+foam|polymer|Busa|Foam|spons
+wood||Kayu|Wood|timber;plywood;MDF
+paper||Kertas & karton|Paper & board|kardus;tisu
+textile||Kain & benang|Textile|serat;fabric
+leather||Kulit|Leather|kulit sintetis
+building||Bahan bangunan|Building material|bahan konstruksi
+concrete|building|Beton|Concrete|mortar
+soil|building|Tanah|Soil|agregat;pasir
+asphalt|building|Aspal|Asphalt|bitumen
+ceramic|building|Keramik & kaca|Ceramic & glass|gelas;refraktori
+coating_paint||Cat & lapisan|Paint & coating|galvanis;powder coating
+food||Bahan pangan|Food|makanan
+grain|food|Biji-bijian|Grain|gabah;beras;jagung;kedelai;kopi;kakao
+flour_powder|food|Tepung & serbuk|Flour & powder|bubuk;serbuk
+meat_fish|food|Daging & ikan|Meat & fish|seafood
+fruit_vegetable|food|Buah & sayur|Fruit & vegetable|sayuran;buah
+liquid||Cairan|Liquid|fluida cair
+water|liquid|Air bersih|Clean water|air minum
+wastewater|liquid|Air limbah|Wastewater|limbah cair
+seawater|liquid|Air laut & payau|Sea & brackish water|air asin
+oil_fuel|liquid|Minyak & bahan bakar|Oil & fuel|solar;pelumas;CPO
+chemical_solution|liquid|Larutan kimia|Chemical solution|asam;basa
+gas||Gas & udara|Gas & air|gas
+compressed_air|gas|Udara tekan|Compressed air|angin kompresor
+steam|gas|Uap|Steam|steam boiler
+biomass_coal||Biomassa & batu bara|Biomass & coal|pellet;woodchip;batubara
+composite||Komposit|Composite|FRP;fiberglass
+electronic_component||Komponen elektronik|Electronic component|PCB
+human_body||Tubuh manusia|Human body|kulit manusia;suhu tubuh

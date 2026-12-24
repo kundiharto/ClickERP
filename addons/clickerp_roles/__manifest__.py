@@ -3,7 +3,7 @@
     'summary': 'Paket peran pengguna lintas modul (Akuntan, Staf Penjualan, Staf SDM, Agen Layanan, dst.) dan uji integrasi lintas modul',
     'description': 'Satu grup peran mengaktifkan kumpulan grup modul yang sesuai sehingga pengguna baru cukup diberi satu peran. '
                    'Modul ini juga memuat tes integrasi lintas modul (matriks izin, isolasi perusahaan, audit AI).',
-    'version': '20.0.0.5.0',
+    'version': '20.0.0.9.0',
     'category': 'Hidden/Tools',
     'author': 'ClickERP',
     'license': 'LGPL-3',
@@ -15,7 +15,7 @@
         'clickerp_mrp_panel', 'clickerp_plm', 'clickerp_mrp_mps', 'clickerp_documents', 'clickerp_sign',
         'clickerp_spreadsheet', 'clickerp_approvals', 'clickerp_knowledge', 'clickerp_helpdesk', 'clickerp_appointment',
         'clickerp_field_service', 'clickerp_marketing_automation', 'clickerp_insights', 'clickerp_studio', 'clickerp_quality',
-        'clickerp_barcode', 'clickerp_ai_native', 'clickerp_subscriptions', 'clickerp_pi_core', 'clickerp_pi_inquiry', 'clickerp_pi_sourcing', 'clickerp_pi_dossier', 'clickerp_pi_creative', 'clickerp_pi_content', 'clickerp_pi_analytics', 'clickerp_pi_pricing', 'clickerp_smartfill', 'clickerp_wa_hub', 'clickerp_ownership', 'clickerp_quotation', 'sale_management', 'sale_margin', 'purchase', 'stock', 'stock_account', 'mrp', 'crm',
+        'clickerp_barcode', 'clickerp_ai_native', 'clickerp_subscriptions', 'clickerp_pi_core', 'clickerp_pi_inquiry', 'clickerp_pi_sourcing', 'clickerp_pi_dossier', 'clickerp_pi_measure', 'clickerp_pi_capability', 'clickerp_pi_creative', 'clickerp_pi_content', 'clickerp_pi_analytics', 'clickerp_pi_pricing', 'clickerp_smartfill', 'clickerp_wa_hub', 'clickerp_ownership', 'clickerp_quotation', 'clickerp_sale_control', 'sale_management', 'sale_margin', 'purchase', 'stock', 'stock_account', 'mrp', 'crm',
         'hr_expense', 'hr_recruitment', 'hr_attendance', 'partner_autocomplete', 'crm_iap_enrich',
     ],
     'data': [
@@ -30,6 +30,7 @@
         'views/lead_enrichment_views.xml',
         'views/account_move_views.xml',
         'data/insight.xml',
+        'data/insight_cron.xml',
         'data/guide.xml',
         'data/core_translation.xml',
     ],

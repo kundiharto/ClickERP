@@ -1,0 +1,111 @@
+code|parent|name_id|name_en|scales|unit|method|synonyms|description
+grp_dimension||Dimensi & Geometri|Dimension & Geometry|||||
+grp_mechanical||Gaya & Mekanik|Force & Mechanical|||||
+grp_material||Sifat Material|Material Properties|||||
+grp_pressure||Tekanan & Vakum|Pressure & Vacuum|||||
+grp_flow||Aliran & Level|Flow & Level|||||
+grp_thermal||Suhu & Kelembapan|Temperature & Humidity|||||
+grp_moisture||Kelembapan Bahan|Material Moisture|||||
+grp_water||Kualitas Air & Larutan|Water & Solution Quality|||||
+grp_gas||Gas & Udara|Gas & Air|||||
+grp_electrical||Kelistrikan|Electrical|||||
+grp_optical||Cahaya & Warna|Light & Colour|||||
+grp_acoustic||Bunyi & Getaran|Sound & Vibration|||||
+grp_motion||Waktu & Kecepatan|Time & Speed|||||
+grp_radiation||Radiasi & Medan|Radiation & Fields|||||
+length|grp_dimension|Panjang|Length|length|mm|contact|dimensi;panjang benda;jarak;distance|
+thickness|grp_dimension|Ketebalan|Thickness|length|mm|ultrasonic|tebal;tebal dinding;wall thickness|
+coating_thickness|grp_dimension|Ketebalan Lapisan|Coating Thickness|length|um|magnetic_induction|tebal cat;tebal lapisan;tebal galvanis;dry film thickness;DFT|
+wet_film_thickness|grp_dimension|Ketebalan Lapisan Basah|Wet Film Thickness|length|um|contact|WFT;tebal cat basah|
+roughness|grp_dimension|Kekasaran Permukaan|Surface Roughness|length|um|stylus|Ra;Rz;kekasaran;roughness|
+angle|grp_dimension|Sudut & Kemiringan|Angle & Inclination|angle|deg||sudut;kemiringan;inklinasi;tilt;slope|
+volume|grp_dimension|Volume|Volume|volume|ml||isi;takaran|
+mass|grp_mechanical|Massa|Mass|mass|g|strain_gauge|berat;timbang;weight;bobot|
+force|grp_mechanical|Gaya|Force|force|n|strain_gauge|gaya tarik;gaya tekan;push pull;beban;load|
+torque|grp_mechanical|Torsi|Torque|torque|n_m|strain_gauge|momen puntir;torsi;kekencangan baut|
+tensile_strength|grp_material|Kekuatan Tarik|Tensile Strength|stress|mpa_s|universal_loading|kuat tarik;tensile;UTS|
+compressive_strength|grp_material|Kekuatan Tekan|Compressive Strength|stress|mpa_s|universal_loading|kuat tekan;compression;kuat tekan beton|
+adhesion_strength|grp_material|Daya Lekat|Adhesion Strength|stress|mpa_s|universal_loading|adhesi;pull off;kerekatan|
+elongation|grp_material|Perpanjangan|Elongation|percent|pct|universal_loading|elongasi;mulur;strain|
+impact_energy|grp_material|Energi Impak|Impact Energy|energy|j|pendulum|ketangguhan;uji impak;impact toughness|
+hardness_rockwell|grp_material|Kekerasan Rockwell|Rockwell Hardness|hardness_hrc;hardness_hrb;hardness_hra|hrc|rockwell|HRC;HRB;HRA;uji rockwell|
+hardness_vickers|grp_material|Kekerasan Vickers|Vickers Hardness|hardness_hv|hv|vickers|HV;microhardness;kekerasan mikro|
+hardness_brinell|grp_material|Kekerasan Brinell|Brinell Hardness|hardness_hbw|hbw|brinell|HBW;HB;uji brinell|
+hardness_knoop|grp_material|Kekerasan Knoop|Knoop Hardness|hardness_hk|hk|knoop|HK|
+hardness_leeb|grp_material|Kekerasan Leeb|Leeb Hardness|hardness_hld|hld|leeb|HLD;HL;kekerasan portabel|
+hardness_shore|grp_material|Kekerasan Shore|Shore Hardness|hardness_shore_a;hardness_shore_d|shore_a|shore|Shore A;Shore D;durometer;kekerasan karet|
+flaw_detection|grp_material|Deteksi Cacat|Flaw Detection|length||ultrasonic|cacat las;retak;crack;NDT;weld defect|Tanpa satuan bila hanya mendeteksi ada atau tidaknya cacat.
+elemental_composition|grp_material|Komposisi Unsur|Elemental Composition|percent;concentration|pct|xrf|PMI;analisis logam;unsur logam;alloy analysis|
+melt_flow|grp_material|Indeks Alir Lelehan|Melt Flow Index|melt_flow|g_10min||MFI;MFR|
+grammage|grp_material|Gramatur|Grammage|grammage|g_m2||GSM;berat kertas;berat kain|
+pressure|grp_pressure|Tekanan|Pressure|pressure;pressure_ref|bar|piezoresistive|tekanan gauge;pressure gauge reading;tekanan fluida|
+differential_pressure|grp_pressure|Tekanan Diferensial|Differential Pressure|pressure|pa|piezoresistive|beda tekanan;delta P;pressure drop|
+vacuum|grp_pressure|Vakum|Vacuum|pressure;pressure_ref|mbar||hampa udara;tekanan vakum|
+barometric_pressure|grp_pressure|Tekanan Barometrik|Barometric Pressure|pressure_ref;pressure|hpa_a|piezoresistive|tekanan atmosfer;tekanan udara luar|
+flow_volume|grp_flow|Debit Volume|Volumetric Flow|flow_volume;flow_normal|m3_h|electromagnetic_flow|debit;laju alir;flow rate;kapasitas alir|
+flow_mass|grp_flow|Debit Massa|Mass Flow|flow_mass|kg_h|coriolis|laju alir massa;mass flow rate|
+level|grp_flow|Level Cairan & Padatan|Level|length;percent|m|ultrasonic|ketinggian cairan;tinggi muka air;level tangki|
+air_velocity|grp_flow|Kecepatan Udara|Air Velocity|speed|m_s|vane|kecepatan angin;wind speed;air speed|
+air_volume_flow|grp_flow|Debit Udara|Air Volume Flow|flow_volume|m3_h|vane|volume udara;airflow;debit ventilasi|
+temperature|grp_thermal|Suhu|Temperature|temperature|celsius|thermocouple|temperatur;panas;suhu benda;suhu ruang|
+dew_point|grp_thermal|Titik Embun|Dew Point|temperature|celsius|capacitive|dewpoint;suhu embun|
+relative_humidity|grp_thermal|Kelembapan Relatif|Relative Humidity|relative_humidity|rh|capacitive|RH;kelembaban udara;kelembapan udara;humidity;kelembaban relatif|
+absolute_humidity|grp_thermal|Kelembapan Mutlak|Absolute Humidity|absolute_humidity|g_m3|capacitive|kelembaban mutlak|
+heat_flux|grp_thermal|Fluks Panas|Heat Flux|irradiance|w_m2||aliran panas|
+heat_stress|grp_thermal|Indeks Panas Kerja (ISBB)|Heat Stress Index (WBGT)|temperature|celsius||WBGT;ISBB;iklim kerja|
+thermal_conductivity|grp_thermal|Konduktivitas Termal|Thermal Conductivity|thermal_conductivity|w_mk||daya hantar panas|
+moisture_content|grp_moisture|Kadar Air|Moisture Content|moisture_mc;moisture_wb;moisture_db|mc|capacitive|MC;kelembaban bahan;moisture;kadar air biji;kadar air kayu|Selalu pilih satuan sesuai basis di datasheet: %WB, %DB, atau %MC bila basisnya tidak disebut.
+water_activity|grp_moisture|Aktivitas Air|Water Activity|water_activity|aw|capacitive|aw;ERH|
+ph|grp_water|pH|pH|ph|ph_unit|glass_electrode|keasaman;derajat keasaman;acidity|
+orp|grp_water|Potensial Redoks (ORP)|Oxidation Reduction Potential|voltage|mv|glass_electrode|ORP;redox|
+conductivity|grp_water|Konduktivitas Larutan|Solution Conductivity|conductivity|us_cm||EC;daya hantar listrik;DHL;conductivity|
+resistivity|grp_water|Resistivitas|Resistivity|resistivity|mohm_cm||resistivitas air murni|
+tds|grp_water|Padatan Terlarut Total (TDS)|Total Dissolved Solids|concentration|mg_l||TDS;zat padat terlarut|
+salinity|grp_water|Salinitas|Salinity|concentration|permille||kadar garam;salinity|
+dissolved_oxygen|grp_water|Oksigen Terlarut|Dissolved Oxygen|concentration;oxygen_saturation|mg_l|optical|DO;oksigen dalam air|
+turbidity|grp_water|Kekeruhan|Turbidity|turbidity_ntu;turbidity_fnu|ntu|nephelometric|turbiditas;kejernihan air|
+chlorine|grp_water|Klorin|Chlorine|concentration|mg_l|spectrophotometry|sisa klor;kaporit;free chlorine|
+cod|grp_water|Kebutuhan Oksigen Kimia (COD)|Chemical Oxygen Demand|concentration|mg_l|spectrophotometry|COD|
+bod|grp_water|Kebutuhan Oksigen Biokimia (BOD)|Biochemical Oxygen Demand|concentration|mg_l||BOD|
+water_hardness|grp_water|Kesadahan Air|Water Hardness|water_hardness|mg_caco3|spectrophotometry|kesadahan;total hardness|
+brix|grp_water|Kadar Gula (Brix)|Sugar Content (Brix)|brix|brix_deg|optical_refraction|Brix;kemanisan;kadar gula|
+viscosity|grp_water|Viskositas|Viscosity|viscosity_dynamic;viscosity_kinematic|cp|rotational|kekentalan;kekentalan cairan|
+density|grp_water|Densitas|Density|density;relative_density|g_cm3||massa jenis;berat jenis;specific gravity|
+gas_concentration|grp_gas|Konsentrasi Gas|Gas Concentration|gas_volume;gas_mass|ppm_v|electrochemical|kadar gas;gas beracun;toxic gas|
+flammable_gas|grp_gas|Gas Mudah Terbakar|Flammable Gas|gas_lel;gas_volume|lel|catalytic|LEL;combustible gas;kebocoran gas;gas mudah meledak|
+oxygen|grp_gas|Kadar Oksigen Udara|Oxygen in Air|gas_volume|pct_vol|electrochemical|O2;kadar oksigen|
+carbon_dioxide|grp_gas|Karbon Dioksida|Carbon Dioxide|gas_volume|ppm_v|ndir|CO2|
+carbon_monoxide|grp_gas|Karbon Monoksida|Carbon Monoxide|gas_volume|ppm_v|electrochemical|CO|
+hydrogen_sulfide|grp_gas|Hidrogen Sulfida|Hydrogen Sulfide|gas_volume|ppm_v|electrochemical|H2S|
+voc|grp_gas|Senyawa Organik Volatil (VOC)|Volatile Organic Compounds|gas_volume;gas_mass|ppm_v|pid_sensor|VOC;TVOC|
+dust|grp_gas|Debu & Partikulat|Dust & Particulate|gas_mass|ug_m3|optical|PM2.5;PM10;TSP;partikulat;particulate|
+particle_count|grp_gas|Jumlah Partikel|Particle Count|particle_count|count_ft3|optical|hitung partikel;kelas ruang bersih|
+voltage|grp_electrical|Tegangan Listrik|Voltage|voltage|v|electronic|volt;voltase;tegangan AC;tegangan DC|
+current|grp_electrical|Arus Listrik|Electric Current|current|a|electronic|ampere;arus AC;arus DC;amperage|
+resistance|grp_electrical|Hambatan Listrik|Electrical Resistance|resistance|ohm|electronic|resistansi;tahanan listrik|
+insulation_resistance|grp_electrical|Tahanan Isolasi|Insulation Resistance|resistance|megohm|electronic|megger;isolasi kabel|
+earth_resistance|grp_electrical|Tahanan Pembumian|Earth Resistance|resistance|ohm|electronic|grounding;tahanan tanah;pembumian|
+capacitance|grp_electrical|Kapasitansi|Capacitance|capacitance|uf|electronic|kapasitor|
+inductance|grp_electrical|Induktansi|Inductance|inductance|mh|electronic|induktor|
+electric_power|grp_electrical|Daya Listrik|Electric Power|power;apparent_power|w|electronic|watt;daya aktif|
+electric_energy|grp_electrical|Energi Listrik|Electric Energy|energy|kwh|electronic|kWh;pemakaian listrik|
+frequency|grp_electrical|Frekuensi|Frequency|frequency|hz|electronic|hertz|
+illuminance|grp_optical|Intensitas Cahaya|Illuminance|illuminance|lx|optical|pencahayaan;lux;iluminansi;kuat penerangan|
+luminance|grp_optical|Luminansi|Luminance|luminance|cd_m2|optical|kecerahan layar;brightness|
+irradiance|grp_optical|Iradiansi & UV|Irradiance & UV|irradiance|w_m2|optical|radiasi matahari;intensitas UV;solar radiation|
+colour|grp_optical|Warna|Colour|colour_difference|delta_e|optical|selisih warna;color;CIE Lab|
+gloss|grp_optical|Kilap Permukaan|Surface Gloss|gloss|gu|optical|gloss;tingkat kilap|
+absorbance|grp_optical|Absorbansi|Absorbance|absorbance|abs_unit|spectrophotometry|serapan cahaya;optical density|
+wavelength|grp_optical|Panjang Gelombang|Wavelength|length|nm|spectrophotometry|spektrum|
+refractive_index|grp_optical|Indeks Bias|Refractive Index|refractive_index|nd|optical_refraction|indeks refraksi|
+sound_level|grp_acoustic|Tingkat Kebisingan|Sound Level|sound_a;sound_c;sound_z|dba|microphone|kebisingan;desibel;noise;SPL;tingkat bunyi|
+vibration_velocity|grp_acoustic|Kecepatan Getaran|Vibration Velocity|speed|mm_s|piezoelectric|getaran mesin;vibrasi|
+vibration_acceleration|grp_acoustic|Percepatan Getaran|Vibration Acceleration|acceleration|m_s2|piezoelectric|akselerasi getaran|
+vibration_displacement|grp_acoustic|Simpangan Getaran|Vibration Displacement|length|um|piezoelectric|perpindahan getaran|
+rotation_speed|grp_motion|Kecepatan Putaran|Rotational Speed|frequency|rpm|optical|RPM;putaran mesin;tachometer reading|
+linear_speed|grp_motion|Kecepatan Linear|Linear Speed|speed|m_min||kecepatan konveyor;surface speed|
+time|grp_motion|Waktu|Time|time|s|electronic|durasi;stopwatch reading|
+radiation_dose_rate|grp_radiation|Laju Dosis Radiasi|Radiation Dose Rate|dose_rate|usv_h|geiger|radiasi nuklir;paparan radiasi|
+radiation_dose|grp_radiation|Dosis Radiasi|Radiation Dose|dose|msv|geiger|dosis akumulatif|
+magnetic_field|grp_radiation|Medan Magnet|Magnetic Field|magnetic_flux|mt||fluks magnet;gauss;EMF|
+electric_field|grp_radiation|Medan Listrik|Electric Field|electric_field|v_m||radiasi elektromagnetik|

@@ -7,8 +7,11 @@ from odoo import api, fields, models
 from odoo.exceptions import AccessError, ConcurrencyError, UserError
 from odoo.sql_db import PG_CONCURRENCY_EXCEPTIONS_TO_RETRY
 
+from ..lib import registry
 from ..lib.guard import is_system, system
 from .insight_rules import RULES, _usable
+from .run import BUSY, DRAFT
+from .run import STATES as RUN_STATES
 
 _logger = logging.getLogger(__name__)
 
@@ -59,6 +62,7 @@ class Insight(models.Model):
     cause = fields.Char('Penyebab', readonly=True)
     cause_kind = fields.Selection([('fact', 'Tercatat'), ('inference', 'Dugaan')], 'Dasar Penyebab', readonly=True)
     impact = fields.Char('Dampak', readonly=True)
+    expected = fields.Char('Hasil yang Diharapkan', readonly=True)
     evidence = fields.Json('Bukti Terakhir', readonly=True)
     urgency = fields.Selection(URGENCY, 'Kemendesakan', readonly=True)
     priority = fields.Selection(PRIORITY, 'Prioritas', required=True, default='normal', readonly=True, index=True)
@@ -95,13 +99,25 @@ class Insight(models.Model):
         now = fields.Datetime.now()
         labels = dict(STATES)
         for rec in self.sudo():
+            open_before = rec.state not in CLOSED
+            if state in CLOSED:
+                rec._finish_screens()       # layar yang sudah disimpan jangan dicatat kedaluwarsa
+                if open_before and rec.state in CLOSED:
+                    continue                # hasilnya sudah menutup rekomendasi ini
             if rec.state == state and state not in ('snoozed',):
                 continue
             stamp = {'seen_at': now} if state == 'seen' else {'acted_at': now} if state == 'actioned' else {}
             if state in CLOSED:
                 stamp = {'closed_at': now, 'active': False, 'close_reason': reason or False}
+                rec.run_ids.filtered(lambda r: r.state in DRAFT)._progress('expired', labels[state] + (f': {reason}' if reason else ''))
+            elif rec.state in CLOSED:
+                stamp.update(closed_at=False, active=True, close_reason=False)
             rec.env['clickerp.insight.log']._add(rec, 'status', labels[state] + (f': {reason}' if reason else ''), {'from': rec.state, 'to': state})
             rec.write({'state': state, **stamp, **vals})
+
+    def _finish_screens(self):
+        """Dicari langsung, bukan lewat `run_ids`, supaya urutan catatannya di cache pemanggil tidak berubah."""
+        self.env['clickerp.insight.action.run'].sudo().search([('insight_id', 'in', self.ids), ('state', 'in', DRAFT), ('workflow', '!=', False)])._finish()
 
     def _own(self):
         for rec in self:
@@ -209,6 +225,30 @@ class Insight(models.Model):
                 _logger.exception('Penyegaran rekomendasi gagal untuk user %s', user.id)
 
     # ---- API untuk UI
+    def _primary(self):
+        """Tindakan utama untuk tombol di lampu. `direct`: tanpa isian dan tanpa persetujuan, jadi langsung berjalan; izinnya tetap diperiksa gerbang saat ditekan."""
+        self.ensure_one()
+        act, handler = self.action_id, registry.ACTIONS.get(self.action_id.code)
+        if not self.res_id or not handler or not act.active or self.run_ids.filtered(lambda r: r.action_id == act and r.state in BUSY):
+            return False        # yang sedang berjalan ditampilkan kemajuannya, bukan tombolnya
+        spec = act._spec(self.res_model, self.workflow)
+        return {'code': act.code, 'name': spec.label if spec else act.name, 'direct': not any(i.get('required') for i in handler.inputs) and not act.needs_approval and not (spec and spec.sensitive)}
+
+    def _waiting(self):
+        """Tindakan yang sudah diputuskan pengguna tetapi hasilnya belum ada."""
+        self.ensure_one()
+        run = self.run_ids.filtered(lambda r: r.state in BUSY)[:1]
+        return f'{run.name}: {dict(RUN_STATES)[run.state].lower()}' if run else ''
+
+    def _uncovered(self):
+        """Buang ringkasan yang setiap dokumennya sudah punya rekomendasi sendiri untuk pengguna ini. Barisnya tetap ada di Analitik."""
+        user, out = self.env.user, self
+        for row in self.filtered(lambda i: not i.res_id and i.user_id == user and i.code in registry.COVERS):
+            live = self.sudo().search([('user_id', '=', user.id), ('res_model', '=', row.res_model), ('res_id', '!=', False), ('code', 'in', sorted(registry.COVERS[row.code]))]).mapped('res_id')
+            if live and row.res_model in self.env and self.env[row.res_model].has_access('read') and not self.env[row.res_model].search_count([*(row.domain or []), ('id', 'not in', live)], limit=1):
+                out -= row
+        return out
+
     @api.model
     def get_feed(self, force=False):
         user = self.env.user
@@ -217,12 +257,12 @@ class Insight(models.Model):
         mine = [('user_id', '=', user.id), ('state', 'in', SHOWN)]
         if force:
             self.env['clickerp.insight.engine'].sudo()._recheck(self.sudo().search([*mine, ('res_id', '!=', False)], limit=100))
-        items = sorted(self.search(mine), key=lambda i: (SEVERITY_ORDER[i.severity], i.rank if i.res_id else 99, -i.amount, i.id))
+        items = sorted(self.search(mine)._uncovered(), key=lambda i: (SEVERITY_ORDER[i.severity], i.rank if i.res_id else 99, -i.amount, i.id))
         return {
             'items': [{
                 'id': i.id, 'code': i.code, 'title': i.title, 'body': i.body or '', 'severity': i.severity,
                 'res_model': i.res_model, 'domain': i.domain or [], 'count': i.count, 'prompt': i.prompt or '',
-                'state': i.state, 'priority': i.priority, 'res_id': i.res_id or False, 'guidance': i.guidance or '',
+                'state': i.state, 'priority': i.priority, 'res_id': i.res_id or False, 'guidance': i.guidance or '', 'primary': i.sudo()._primary(), 'waiting': i.sudo()._waiting(),
             } for i in items],
             'counts': {s: sum(1 for i in items if i.severity == s) for s in SEVERITY_ORDER},
         }

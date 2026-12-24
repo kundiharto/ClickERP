@@ -1,0 +1,14 @@
+id,name,model_id,group_id/id,operation,domain
+access_control_sales_manager,sale.control.sales.manager,clickerp.sale.control,sales_team.group_sale_manager,r,
+access_control_approver,sale.control.approver,clickerp.sale.control,group_terms_approver,ru,
+access_control_admin,sale.control.admin,clickerp.sale.control,base.group_system,ru,
+access_control_company,sale.control.company,clickerp.sale.control,,crud,"[('company_id', 'in', company_ids)]"
+access_exception_sales,sale.exception.sales,clickerp.sale.exception,sales_team.group_sale_salesman,r,"['|', ('submitter_id', '=', user.id), ('order_id.user_id', '=', user.id)]"
+access_exception_all_leads,sale.exception.all.leads,clickerp.sale.exception,sales_team.group_sale_salesman_all_leads,r,
+access_exception_approver,sale.exception.approver,clickerp.sale.exception,group_terms_approver,ru,
+access_exception_company,sale.exception.company,clickerp.sale.exception,,crud,"[('company_id', 'in', company_ids)]"
+access_exception_line_sales,sale.exception.line.sales,clickerp.sale.exception.line,sales_team.group_sale_salesman,r,"['|', ('exception_id.submitter_id', '=', user.id), ('exception_id.order_id.user_id', '=', user.id)]"
+access_exception_line_all_leads,sale.exception.line.all.leads,clickerp.sale.exception.line,sales_team.group_sale_salesman_all_leads,r,
+access_exception_line_approver,sale.exception.line.approver,clickerp.sale.exception.line,group_terms_approver,r,
+access_exception_line_company,sale.exception.line.company,clickerp.sale.exception.line,,crud,"[('company_id', 'in', company_ids)]"
+access_exception_wizard_user,sale.exception.wizard.user,clickerp.sale.exception.wizard,sales_team.group_sale_salesman,cru,"[('create_uid', '=', user.id)]"

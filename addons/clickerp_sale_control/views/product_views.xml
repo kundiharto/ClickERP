@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_product_form" model="ir.ui.view">
+        <field name="name">product.template.form.clickerp.sale.control</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="clickerp_quotation.view_product_form"/>
+        <field name="arch" type="xml">
+            <field name="quote_warranty_months" position="before">
+                <label for="sale_moq" invisible="not sale_ok"/>
+                <div class="d-flex gap-2" invisible="not sale_ok">
+                    <field name="sale_moq" class="oe_inline"/><field name="uom_name" class="oe_inline"/>
+                </div>
+            </field>
+        </field>
+    </record>
+</odoo>

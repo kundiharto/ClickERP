@@ -157,8 +157,8 @@ def _company_amount(rec, field='amount_total'):
 
 
 def _awaiting_discount(order):
-    """Harganya tertahan di bawah batas atau diskonnya masih menunggu keputusan (modul Penawaran, bila terpasang)."""
-    return 'quote_hold_note' in order._fields and bool(order.discount_pending or order.quote_hold_note)
+    """Penawarannya tertahan (harga, termin, DP, MOQ) atau diskonnya masih menunggu keputusan (modul Penawaran, bila terpasang)."""
+    return 'quote_hold_note' in order._fields and bool(order.discount_pending or order._quote_hold_message())
 
 
 def _pb_confirm_small_quotations(env, policy):

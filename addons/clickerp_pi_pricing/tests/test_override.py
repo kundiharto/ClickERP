@@ -30,8 +30,8 @@ class TestOverride(PricingCommon):
         self.assertAlmostEqual(override.projected_net_profit, (11.8 * M * 0.98 - 10 * M) * 2)
         with self.assertRaises(UserError):
             self.quote(line.inquiry_id)
-        override.with_user(self.approver_l1).decide('approve', 'Pelanggan penting')
-        self.assertEqual((override.state, override.decided_by, override.decision_note), ('approved', self.approver_l1, 'Pelanggan penting'))
+        override.with_user(self.approver).decide('approve', 'Pelanggan penting')
+        self.assertEqual((override.state, override.decided_by, override.decision_note), ('approved', self.approver, 'Pelanggan penting'))
         self.assertEqual(line.pricing_status, 'approved_override')
         decision = self.env['pi.decision'].search([('decision_type', '=', 'price_override'), ('subject_id', '=', override.id)])
         self.assertEqual(decision.outcome, 'approved')
@@ -41,7 +41,7 @@ class TestOverride(PricingCommon):
     def test_lowering_price_invalidates(self):
         line = self.below()
         override = self.ask(line)
-        override.with_user(self.approver_l1).decide('approve')
+        override.with_user(self.approver).decide('approve')
         line.selected_unit_price = 11.9 * M   # lebih tinggi dari yang disetujui: tetap sah
         self.assertEqual((override.state, line.pricing_status), ('approved', 'approved_override'))
         line.selected_unit_price = 11.7 * M
@@ -53,7 +53,7 @@ class TestOverride(PricingCommon):
         for change in (lambda l: l.write({'qty': 5}), lambda l: self.sheet(l.product_tmpl_id, cost=10.5 * M)):
             line = self.below()
             override = self.ask(line)
-            override.with_user(self.approver_l1).decide('approve')
+            override.with_user(self.approver).decide('approve')
             change(line)
             self.assertEqual((override.state, line.pricing_status), ('invalidated', 'below_floor_pending_approval'))
 
@@ -63,44 +63,63 @@ class TestOverride(PricingCommon):
         line.selected_unit_price = 11 * M
         self.assertEqual((override.state, override.approval_request_id.state), ('invalidated', 'cancel'))
         with self.assertRaises(UserError):
-            override.with_user(self.approver_l1).decide('approve')
+            override.with_user(self.approver).decide('approve')
         self.assertNotEqual(self.ask(line), override)
 
-    def test_no_self_approval(self):
-        l2 = self.env.ref('clickerp_pi_pricing.group_pricing_approve_l2')
-        self.sales.group_ids += l2
-        override = self.ask(self.below())
-        self.assertNotIn(self.sales, override.approval_request_id.approver_ids.user_id)
+    def test_self_approval_only_for_the_appointed(self):
+        line = self.below()
+        waiting = self.ask(line)
         with self.assertRaises(UserError):
-            override.with_user(self.sales).decide('approve')
-        self.assertEqual(override.state, 'pending')
+            waiting.with_user(self.sales).decide('approve')
+        self.assertFalse(line.with_user(self.sales).pricing_panel()['can_self_approve'])
+        waiting.approval_request_id.with_user(self.sales).action_cancel()
+        with self.assertRaises(UserError), self.cr.savepoint():
+            line.with_user(self.sales).request_price_override({'reason_code': 'volume', 'approve': True})
+        self.sales.group_ids += self.env.ref('clickerp_pi_pricing.group_discount_approver')
+        data = line.with_user(self.sales).request_price_override({'reason_code': 'volume', 'approve': True})
+        override = line.price_override_id
+        self.assertEqual((override.state, override.submitter_id, override.decided_by, override.self_approved), ('approved', self.sales, self.sales, True))
+        self.assertTrue(data['override']['self_approved'])
+        self.assertEqual(line.pricing_status, 'approved_override')
+        log = self.env['pi.decision'].sudo().search([('subject_model', '=', override._name), ('subject_id', '=', override.id)])
+        self.assertIn('disetujui sendiri', log.summary)
 
-    def test_tier_two(self):
+    def test_self_approval_warns_about_loss(self):
+        self.sales.group_ids += self.env.ref('clickerp_pi_pricing.group_discount_approver')
+        for price, warned in ((11.8 * M, False), (9 * M, True)):
+            line = self.below(price)
+            self.assertEqual(bool(line.with_user(self.sales).pricing_panel()['selected'].get('loss')), warned)
+            override = self.ask(line)
+            self.assertEqual(override.with_user(self.sales).self_warning, warned)
+            self.assertFalse(override.with_user(self.approver).self_warning, 'peringatan ini hanya untuk pengajuan sendiri')
+
+    def test_one_role_for_every_size(self):
         deep = self.ask(self.below(11 * M))   # 9% di bawah lantai
         loss = self.ask(self.below(9 * M))
         self.assertEqual((deep.approver_role_required, loss.approver_role_required), ('l2', 'l2'))
         self.assertLess(loss.projected_net_profit, 0)
+        self.assertEqual(deep.approval_request_id.approver_ids.user_id & (self.approver | self.pricer), self.approver, 'Penyetuju Harga tidak ikut otomatis')
         with self.assertRaises(UserError):
-            deep.with_user(self.approver_l1).decide('approve')
-        deep.with_user(self.pricer).decide('approve')
-        self.assertEqual(deep.state, 'approved')
+            deep.with_user(self.pricer).decide('approve')
+        deep.with_user(self.approver).decide('approve')
+        self.assertEqual((deep.state, deep.self_approved), ('approved', False))
 
     def test_refusal_needs_a_note(self):
         line = self.below()
         override = self.ask(line)
         with self.assertRaises(UserError), self.cr.savepoint():
-            override.with_user(self.approver_l1).decide('reject')
-        override.with_user(self.approver_l1).decide('reject', 'Terlalu rendah')
+            override.with_user(self.approver).decide('reject')
+        override.with_user(self.approver).decide('reject', 'Terlalu rendah')
         self.assertEqual((override.state, line.pricing_status), ('rejected', 'below_floor_pending_approval'))
         with self.assertRaises(UserError):
-            override.approval_request_id.with_user(self.approver_l1).action_withdraw()
+            override.approval_request_id.with_user(self.approver).action_withdraw()
         with self.assertRaises(UserError):
             override.approval_request_id.with_user(self.sales).action_draft()
 
     def test_decide_from_the_approval_page(self):
         line = self.below()
         override = self.ask(line)
-        request = override.approval_request_id.with_user(self.approver_l1)
+        request = override.approval_request_id.with_user(self.approver)
         self.assertEqual((request.price_requested, request.price_decision_note), (11.8 * M, False))
         with self.assertRaises(UserError), self.cr.savepoint():
             request.action_refuse()
@@ -122,7 +141,7 @@ class TestOverride(PricingCommon):
             arch = self.env['pi.price.override'].with_user(user).get_view(view_type='form')['arch']
             return 'action_open_line' in arch
         self.assertTrue(shown(self.sales))
-        self.assertFalse(shown(self.approver_l1))
+        self.assertFalse(shown(self.approver))
 
     def test_sales_cannot_tamper(self):
         line = self.below()
@@ -144,7 +163,7 @@ class TestOverride(PricingCommon):
         self.sheet(product)
         line = self.line(product, selected_unit_price=19.5 * M)
         override = self.ask(line)
-        override.with_user(self.approver_l1).decide('approve')
+        override.with_user(self.approver).decide('approve')
         order = self.quote(line.inquiry_id)
         sale_line = order.order_line
         self.assertEqual(sale_line.price_unit, 19.5 * M)

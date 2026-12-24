@@ -131,7 +131,7 @@ def invoice_stage(move):
 add_process('collection', name='Faktur dan Penagihan', model='account.move', domain='finance', stage=invoice_stage, order=100, exceptions='Pembayaran sebagian tetap di tahap Menunggu Pembayaran sampai lunas.', stages={
     'draft': Stage('Draf', ('open', 'paid', 'cancel'), 2, 'Periksa, lalu posting faktur', FINANCE, (need(lambda r: r.partner_id, 'pelanggan'), need(lambda r: r.invoice_line_ids, 'baris faktur'))),
     'open': Stage('Menunggu Pembayaran', ('paid', 'draft', 'cancel'), 0, 'Tagih saat jatuh tempo', FINANCE), 'paid': Stage('Lunas', ('open', 'draft'), end=True), 'cancel': Stage('Dibatalkan', ('draft',), end=True, fail=True)})
-add_relations('account.move', Relation('Pelanggan', path='partner_id'), Relation('Pesanan', path='invoice_line_ids.sale_line_ids.order_id'))
+add_relations('account.move', Relation('Pelanggan', find=lambda r: r.partner_id if r.is_sale_document() else r.partner_id.browse()), Relation('Pemasok', find=lambda r: r.partner_id if r.is_purchase_document() else r.partner_id.browse()), Relation('Pesanan', path='invoice_line_ids.sale_line_ids.order_id'))
 
 # 11. SDM
 add_process('leave', name='Pengajuan Cuti', model='hr.leave', domain='people', order=110, stages={

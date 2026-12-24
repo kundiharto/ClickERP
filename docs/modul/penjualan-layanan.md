@@ -7,6 +7,7 @@ Mengelola hubungan pelanggan setelah kontak pertama: langganan, kampanye, tiket,
 | Modul | Kegunaan |
 |---|---|
 | [Penawaran](#penawaran) | Surat penawaran bermerek perusahaan dengan identitas salesperson. |
+| [Kendali Penjualan](#kendali-penjualan) | Termin, uang muka, dan minimum pesanan di luar standar menunggu persetujuan. |
 | [Langganan](#langganan) | Penjualan berulang dengan penagihan otomatis. |
 | [Otomasi pemasaran](#otomasi-pemasaran) | Kampanye bercabang yang berjalan sendiri menurut perilaku pelanggan. |
 | [WhatsApp](#whatsapp) | Kirim penawaran dan faktur dari dokumennya, dengan status kembali ke sana. |
@@ -59,8 +60,9 @@ Brosur produk di penawaran otomatis ikut saat **Kirim** dan **Kirim WA**.
 Bila pelanggan meminta diskon, klik **Ajukan Diskon** di penawaran, lalu isi **Disc.%** atau **Harga Baru**. Status tiap baris langsung terlihat.
 
 - **Masih di atas batas:** diskon langsung berlaku tanpa persetujuan.
-- **Di bawah batas:** pilih alasannya, lalu klik **Ajukan**. Selisih sampai 5% diputuskan penyetuju tingkat 1. Lebih dari 5%, rugi, atau biaya yang belum diketahui diputuskan tingkat 2. Pemohon tidak dapat memutuskan pengajuannya sendiri.
-- **Setelah disetujui:** harga baru masuk ke penawaran dan pemohon diberi tahu. Penawaran yang sudah pernah dikirim menjadi **Revisi 1**, **Revisi 2**, dan seterusnya dengan nomor yang sama, lalu siap dikirim ulang. PDF mencantumkan "Rev. 1".
+- **Di bawah batas:** pilih alasannya, lalu klik **Ajukan**. Yang memutuskan hanya orang yang diberi peran **Penyetuju Diskon**, berapa pun besarnya.
+- **Anda sendiri Penyetuju Diskon:** klik **Ajukan & Setujui**. Diskon langsung berlaku, dan riwayatnya mencatat pemohon, penyetuju, alasan, harga lama, dan harga baru dengan tanda **Disetujui Sendiri**. Bila harganya rugi atau biayanya belum diisi, muncul peringatan dulu. Ingin diputuskan orang lain? Klik **Ajukan Saja**.
+- **Setelah disetujui:** harga baru masuk ke penawaran dan pemohon diberi tahu. Penawaran yang sudah terkirim menjadi **Revisi 1**, **Revisi 2**, dan seterusnya dengan nomor yang sama, seperti saat Anda mengklik **Buat Revisi**, lalu siap dikirim ulang. PDF mencantumkan "Rev. 1".
 - **Setelah ditolak:** harga tidak berubah dan alasannya tercatat. Sales boleh mengajukan lagi.
 - Mengubah produk, jumlah, harga, atau pelanggan selagi menunggu membatalkan pengajuan.
 
@@ -68,7 +70,22 @@ Harga di bawah batas yang diketik langsung di penawaran juga ditahan: **Kirim**,
 
 Batasnya sama dengan **Batas Bawah** di Rincian Harga pada Inquiry. Bila biaya produk belum diketahui, pembandingnya daftar harga.
 
-**Yang perlu disiapkan:** beri minimal satu orang selain sales hak **PI — Override Harga Tingkat 1** atau **Tingkat 2** di Pengaturan ▸ Pengguna. Tanpa penyetuju, diskon di bawah batas tidak dapat diajukan.
+**Yang perlu disiapkan:** beri peran **Penyetuju Diskon** kepada orang yang ditunjuk di Pengaturan ▸ Pengguna. Peran ini tidak didapat otomatis, termasuk oleh Manajer Penjualan dan Administrator. Tanpa penyetuju, diskon di bawah batas tidak dapat diajukan.
+
+**Merevisi penawaran**
+
+Satu penawaran dapat direvisi berkali-kali tanpa membuat penawaran baru. Nomornya tetap; PDF mencantumkan "Rev. 1", "Rev. 2", dan seterusnya.
+
+1. Di penawaran yang sudah terkirim, klik **Buat Revisi**. Penawaran kembali menjadi draf dan dapat diubah.
+2. Ubah isinya. Klik **Lihat Perubahan** untuk membandingkannya dengan versi yang dipegang pelanggan.
+3. Klik **Kirim** atau **Kirim WA**. Isi yang terkirim tersimpan sebagai versi baru.
+
+- **Terkunci setelah terkirim:** pelanggan, produk, jumlah, harga, diskon, pajak, termin, DP, dan keterangan. Masa berlaku, salesperson, dan nomor PO tetap dapat diubah.
+- **Semua versi** ada di tombol **Versi**. Versi terkirim tidak dapat diubah atau dihapus, dan tidak memuat harga beli atau margin.
+- **Bandingkan** dua versi mana pun: harga, jumlah, baris yang ditambah atau dihapus, termin, dan DP.
+- **Batalkan Revisi** mengembalikan versi sebelumnya selama isinya belum berubah.
+- **Pelanggan di portal** hanya dapat menyetujui atau membayar versi terbaru. Selama revisi disusun, ia melihat pemberitahuan bahwa penawaran sedang diperbarui, bukan isi drafnya.
+- Pembayaran yang masuk untuk versi lama tetap tercatat, tetapi tidak mengonfirmasi pesanan. Salesperson diberi tahu.
 
 **Nomor penawaran:** isi **Format Nomor**, misalnya `Q.{nomor}/QUO/{bulan}/{tahun}`. Kosong berarti nomor tetap seperti sebelumnya.
 
@@ -80,8 +97,54 @@ Batasnya sama dengan **Batas Bawah** di Rincian Harga pada Inquiry. Bila biaya p
 - Nomor WhatsApp jalur resmi di luar 24 jam tetap memakai template resmi, bukan templat pribadi.
 - Brosur harus PDF, PNG, JPG, atau WebP, paling besar 25 MB. Lewat WhatsApp, brosur perlu alamat publik ClickERP dan tidak dapat dikirim di jalur resmi di luar 24 jam.
 - Penahan harga tidak mencegah sales mengunduh PDF atau membuka pratinjau. Bagian paket, hadiah promo, dan ongkos kirim tidak diperiksa.
-- Versi lama penawaran tidak disimpan sebagai dokumen terpisah. Harga lama dan barunya tercatat di riwayat pesan.
+- Riwayat menyimpan isi tiap versi, bukan berkas PDF-nya. Perubahan yang terjadi sebelum pembaruan 24 Desember 2026 tidak dapat dipulihkan; penawaran yang saat itu sedang terkirim menjadi versi pertamanya.
+- Penawaran yang pernah terkirim tidak dapat dihapus, hanya dibatalkan.
 - Email dikirim dari alamat akun salesperson, bukan dari email di Profil Sales.
+
+## Kendali Penjualan
+
+`clickerp_sale_control` — Termin, uang muka, dan minimum pesanan di luar standar menunggu persetujuan.
+
+**Letak:** Penjualan ▸ Konfigurasi ▸ Kendali Penjualan · Penjualan ▸ Pesanan ▸ Pengajuan Syarat Khusus
+
+**Yang perlu disiapkan**
+
+1. Administrator membuka **Kendali Penjualan** dan memilih **Penyetuju**. Boleh lebih dari satu; cukup satu yang menyetujui.
+2. Isi **Termin Standar** dan **DP Standar**. Ini dipakai untuk semua pelanggan yang belum punya standar sendiri.
+3. Pelanggan yang perlakuannya berbeda: penyetuju mengisi termin dan DP-nya di kontak, tab **Sales & Purchase**.
+4. Produk yang punya minimum: isi **Minimum Pesanan** di produk, tab **Penjualan**, dalam satuan dasarnya.
+
+**Cara memakai**
+
+Penawaran baru langsung terisi termin dan DP standar, jadi penawaran biasa tidak perlu langkah tambahan. Draf dengan syarat lain tetap dapat disimpan, tetapi **Kirim**, **Kirim WA**, dan **Konfirmasi** ditahan bila:
+
+| Keadaan | Contoh |
+|---|---|
+| Pelunasan lebih lama dari standar | 60 hari, padahal standarnya 30 hari |
+| DP lebih kecil dari standar | DP 10%, padahal standarnya 20% |
+| Jumlah di bawah minimum | Diminta 12, minimumnya 24 |
+
+1. Klik **Ajukan Persetujuan**, tulis alasannya, lalu klik **Ajukan**. Satu pengajuan mencakup termin, DP, dan minimum sekaligus.
+2. Penyetuju melihat yang diminta, standarnya, dan piutang pelanggan, lalu klik **Setujui** atau **Tolak**.
+3. Setelah disetujui, penawaran dapat dikirim seperti biasa.
+
+**Aturannya**
+
+- Pemohon tidak dapat menyetujui pengajuannya sendiri. Persetujuan paksa juga tidak berlaku.
+- Persetujuan gugur bila pelanggan berganti, total naik, atau syaratnya menjadi lebih berisiko. Total yang turun tetap sah.
+- Termin seperti "30% sekarang, sisanya 60 hari" dibaca sebagai DP 30%.
+- Minimum dihitung per varian. Satuan jual dikonversi, dan baris dengan produk yang sama dijumlahkan.
+- Pemeriksaan berlaku untuk penawaran dari formulir, Inquiry, impor, dan AI. Pelanggan yang mengurangi produk opsional di portal juga tidak dapat menyetujui jumlah di bawah minimum.
+- Setelah ada penyetuju, hanya mereka yang dapat mengubah termin dan DP standar pelanggan.
+- Penawaran yang sudah terkirim tidak dinilai ulang ketika standarnya berubah.
+
+**Batasan saat ini**
+
+- Selama **Termin Standar** kosong, pelanggan tanpa termin sendiri belum diperiksa termin dan DP-nya.
+- Yang diperiksa adalah syarat DP, bukan uangnya. DP yang belum diterima tidak menahan konfirmasi oleh sales.
+- Penawaran ber-DP yang ditandatangani pelanggan di portal menunggu pembayaran, jadi sales yang mengonfirmasinya bila DP ditransfer langsung.
+- Tagihan pekerjaan lapangan yang sudah selesai, bagian paket, hadiah promo, dan ongkos kirim tidak diperiksa.
+- Daftar penyetuju berlaku di semua perusahaan yang dapat dibuka orang itu.
 
 ## Langganan
 

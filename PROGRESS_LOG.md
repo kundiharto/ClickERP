@@ -123,3 +123,58 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - **Fase 9 — Pengujian ✅** Angkanya di `PR_TERAKHIR.md`, termasuk hasil di salinan data harian.
 - **Fase 10 — Dokumen ✅** `docs/insights/`, dan `MASTER_ROADMAP.md` dibuat baru.
 - **Pelajaran:** `min()` dengan satuan campuran di SCSS menggagalkan seluruh bundel CSS, dan hanya terlihat di peramban. Peristiwa yang sengaja ditunda membuat tes modul lain yang menghitung antrean ikut gagal, jadi regresi penuh tetap perlu walau suite modulnya lulus.
+
+## 2026-12-24 — Katalog Instrumen, Fase P0 (`clickerp_pi_measure`, `clickerp_pi_capability`), branch `feat/pi-capability`
+
+**Keputusan pemilik** dicatat di Master Blueprint §12: DK-24…DK-28 (master, satuan, basis, verifikasi, industri) untuk P0, dan DK-29…DK-33 (merek, angka teknis vs klaim, log pencarian, OmniCRM, situs) untuk P1–P3.
+
+**Klarifikasi DK-16 (22 Des 2026):** keputusan itu tidak dicabut, hanya diperjelas. Hak guna aset dan klaim pemasaran tetap opsional (`unverified_claim`, tidak memblokir). Angka dan fakta teknis wajib terverifikasi sebelum tampil sebagai fakta resmi (DK-30).
+
+- **Master ✅** `seed_catalog_master` idempoten: jalan kedua membuat 0 dan mengubah 0. 218 kategori, 96 parameter, 268 satuan, 42 industri.
+- **Mesin satuan ✅** Terpisah dari UoM transaksi. Bolak-balik diuji untuk setiap pasangan satuan terbuka, dan tiap skala punya angka acuan yang ditulis terpisah dari data seed.
+- **Kekerasan ✅** Tabel kosong, templat kosong, dan impor yang aman. Tesnya memakai angka buatan.
+- **Verifikasi ✅** Smart Four-Eyes, tercatat di `pi.decision`.
+- **Kategori ✅** Usulkan Kategori dengan pemeriksaan kemiripan.
+- **Kemampuan ✅** Seri dan varian, tempel datasheet, baris siap isi, dan pencarian lintas satuan.
+- **Penggabungan ✅** Produk dan kategori yang digabung membawa kemampuan, preset, industri, kategori sekunder, dan sinonimnya. Seed ulang mengikuti kategori penggantinya.
+- **Data nyata ✅** Dipasang di salinan database `clickerp`: 35 detik tanpa galat. Produk, UoM, stok, pesanan, dan pembelian sebelum dan sesudahnya sama persis.
+- **P1–P3:** belum dikerjakan. Titik sambung industri di Inquiry ada di `docs/product-intelligence-capability.md`.
+- **Pelajaran:** `CHECK` bernilai NULL dianggap lolos, jadi kolom centang yang belum diisi perlu `IS TRUE`. Mengarsipkan lalu membuat rekaman pengganti butuh `flush_recordset()` di antaranya, karena indeks unik parsial memeriksa saat INSERT. Larangan nama kembar semula menolak semua kategori; tes inti Odoo menunjukkan itu terlalu ketat, jadi kini hanya kategori katalog yang dijaga.
+
+## 2026-12-24 — Insights menjadi pusat tindakan, Rilis 1 (`clickerp_insights`, `clickerp_roles`, `clickerp_wa_hub`), branch `feat/insights-tindakan`
+
+- **Audit dan cetak biru ✅** `docs/insights/CETAK_BIRU_ACTION_CENTER.md`, disetujui. Yang ada diperluas, tidak dibangun ulang.
+- **Fase 1 ✅** Hasil yang diharapkan, kesegaran data, dan dokumen terdampak pada ringkasan. Hanya data nyata.
+- **Fase 2 ✅** Registri mencatat tingkat, versi, modul pemilik, konfirmasi, aturan mengulang, dan kelas otomasi.
+- **Fase 3 ✅** Upaya yang tertahan kini tercatat. Kondisi diperiksa lagi saat **Kirim** ditekan, bukan hanya saat draf dibuka.
+- **Fase 4 ✅** Satu tindakan utama di panel dan lampu, kemajuan, dan riwayat tindakan. Jalur yang tidak bisa dipakai tampil sebagai alasan, bukan tombol.
+- **Fase 5 ⚠️** Status WhatsApp dan email kembali ke rekomendasinya. Diuji dengan OmniCRM dan pengirim email tiruan; layanan nyata belum.
+- **Fase 6 ✅** Status tindakan terpisah dari status rekomendasi. Gagal tidak menutup, dan terkirim yang belakangan gagal membuka lagi.
+- **Fase 7 ✅** 4 aturan baru dan urutan tombol yang tetap. AI hanya menjelaskan.
+- **Fase 8 dan 9:** belum dikerjakan (Rilis 3 dan 2).
+- **Fase 10 ✅** Angkanya di `PR_TERAKHIR.md`.
+- **Migrasi:** hanya kolom baru dan satu penjadwal, tanpa mengubah data lama. Aturan dan templat baru terpasang saat pembaruan; yang sudah diubah pengguna tidak ditimpa.
+- **Pelajaran:** jangan menulis data sendiri dari dalam transaksi pengiriman email: bila gagal, email yang sudah keluar dikirim ulang. Titipkan ke penjadwal, lalu baca hasilnya sesudahnya. `mail.mail` juga menulis status gagal sementara sebelum mengirim. Tiga cacat hanya terlihat di peramban: memuat ulang halaman sesudah kirim menutup panelnya, panel yang sudah ditinggalkan menampilkan galat palsu, dan lampu masih menawarkan pesan yang sudah antre.
+
+## 2026-12-24 — Insights Rilis 2: operasional (`clickerp_insights`, `clickerp_roles`), branch `feat/insights-operasional`
+
+- **Audit dan rancangan ✅** `docs/insights/CETAK_BIRU_RILIS_2.md`, disetujui.
+- **Lingkup per fakta ✅** Pesanan terkonfirmasi dan tagihan pemasok bisa dinilai tanpa melebarkan aturan lama.
+- **Dokumen baru ✅** Prospek, pengiriman, titik pesan ulang, dan tiket. Tidak ada pengait baru di jalur penyimpanan stok atau faktur.
+- **11 aturan baru ✅** Semuanya terjadwal, dengan contoh uji. `po_late` mendapat email ke pemasok, hanya bila aturannya belum pernah diubah.
+- **Tombol ✅** Buat Faktur dan Catat Pembayaran hanya membuka layar resminya. Cek Ketersediaan dilaporkan gagal bila stoknya masih kurang. Buat Permintaan Pembelian menghasilkan draf setelah konfirmasi.
+- **Ringkasan ganda ✅** Disembunyikan bila semua dokumennya sudah tampil sendiri.
+- **Pemeriksaan independen ✅** 6 cacat penting dan 13 catatan kecil; tindak lanjutnya di `PR_TERAKHIR.md`.
+- **Belum:** Rilis 3 (otomasi). Produksi sengaja tidak termasuk.
+- **Migrasi:** tidak ada kolom baru.
+- **Pelajaran:** nilai siap pakai di dokumen sering bukan yang dibayangkan. `amount_to_invoice` tidak mengurangi uang muka, `invoice_date_due` adalah cicilan terakhir, `sla_deadline` kosong begitu targetnya terlewat, dan titik pesan ulang buatan sistem dihapus sesudah dipesan. Tes yang menulis keadaan lewat SQL bisa menguji keadaan yang tidak pernah terjadi; pakai jalur aslinya.
+
+## 2026-12-24 — Katalog Instrumen, Fase P1: Master Merek (`clickerp_pi_measure`), branch `feat/master-merek`
+
+- **Master ✅** `pi.brand`: nama, Nama Lain, negara, status, dan nama ternormalisasi yang unik di database.
+- **Teks lama ✅** `pi_brand` tetap ada dan mengikuti master. Harga, Inquiry, dan pencocokan produk ganda kini mengenali Nama Lain.
+- **Usulkan Merek ✅** Tidak dibuat sebagai layar terpisah seperti kategori: mengetik merek baru di produk sudah menjadi usulan, supaya tidak ada klik tambahan.
+- **Gabungkan Merek ✅** Produk pindah tanpa menaikkan revisi spesifikasi.
+- **Migrasi ✅** Idempoten, untuk pemasangan baru dan pemutakhiran.
+- **Sisa P1:** formulir produk bertab dan spesifikasi bertipe, pemindahan atribut angka lama ke Kemampuan, dan syarat angka terverifikasi (DK-30).
+- **Pelajaran:** OdooBot memegang grup Admin Produk, jadi `has_group` saja tidak cukup untuk membedakan keputusan orang dari proses otomatis.

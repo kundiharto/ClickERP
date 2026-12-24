@@ -1,0 +1,360 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_measurement_method_list" model="ir.ui.view">
+        <field name="name">pi.measurement.method.list</field>
+        <field name="model">pi.measurement.method</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name_id"/>
+                <field name="name_en" optional="show"/>
+                <field name="synonyms" optional="hide"/>
+                <field name="code" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_measurement_method_form" model="ir.ui.view">
+        <field name="name">pi.measurement.method.form</field>
+        <field name="model">pi.measurement.method</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name_id" placeholder="Nama dalam bahasa Indonesia"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="name_en"/>
+                        </group>
+                        <group>
+                            <field name="code" placeholder="mis. nama_singkat"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="synonyms" placeholder="Satu nama lain per baris, mis. Manometer"/>
+                    </group>
+                    <group>
+                        <field name="principle" placeholder="Cara kerja singkat, dengan kata-kata sendiri"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_measurement_method_search" model="ir.ui.view">
+        <field name="name">pi.measurement.method.search</field>
+        <field name="model">pi.measurement.method</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name_id" string="Nama atau sinonim" filter_domain="['|', '|', ('name_id', 'ilike', self), ('name_en', 'ilike', self), ('synonyms', 'ilike', self)]"/>
+                <field name="code"/>
+                <filter name="inactive" string="Diarsipkan" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_measurement_method" model="ir.actions.act_window">
+        <field name="name">Metode Ukur</field>
+        <field name="res_model">pi.measurement.method</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada metode ukur</p>
+            <p>Metode menjelaskan cara alat mengukur, mis. kapasitif atau ultrasonik. Jalankan pengisian master, atau klik "Baru".</p>
+        </field>
+    </record>
+    <record id="view_material_list" model="ir.ui.view">
+        <field name="name">pi.material.list</field>
+        <field name="model">pi.material</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name_id"/>
+                <field name="name_en" optional="show"/>
+                <field name="parent_id"/>
+                <field name="synonyms" optional="hide"/>
+                <field name="code" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_material_form" model="ir.ui.view">
+        <field name="name">pi.material.form</field>
+        <field name="model">pi.material</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name_id" placeholder="Nama dalam bahasa Indonesia"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="name_en"/>
+                            <field name="parent_id"/>
+                        </group>
+                        <group>
+                            <field name="code" placeholder="mis. nama_singkat"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="synonyms" placeholder="Satu nama lain per baris, mis. Manometer"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_material_search" model="ir.ui.view">
+        <field name="name">pi.material.search</field>
+        <field name="model">pi.material</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name_id" string="Nama atau sinonim" filter_domain="['|', '|', ('name_id', 'ilike', self), ('name_en', 'ilike', self), ('synonyms', 'ilike', self)]"/>
+                <field name="code"/>
+                <filter name="inactive" string="Diarsipkan" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_material" model="ir.actions.act_window">
+        <field name="name">Material</field>
+        <field name="res_model">pi.material</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada material</p>
+            <p>Material yang diukur atau diuji, mis. baja, kayu, atau biji-bijian. Dipakai untuk memperjelas kemampuan produk.</p>
+        </field>
+    </record>
+    <record id="view_application_list" model="ir.ui.view">
+        <field name="name">pi.application.list</field>
+        <field name="model">pi.application</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name_id"/>
+                <field name="name_en" optional="show"/>
+                <field name="parent_id"/>
+                <field name="synonyms" optional="hide"/>
+                <field name="code" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_application_form" model="ir.ui.view">
+        <field name="name">pi.application.form</field>
+        <field name="model">pi.application</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name_id" placeholder="Nama dalam bahasa Indonesia"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="name_en"/>
+                            <field name="parent_id"/>
+                        </group>
+                        <group>
+                            <field name="code" placeholder="mis. nama_singkat"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="synonyms" placeholder="Satu nama lain per baris, mis. Manometer"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_application_search" model="ir.ui.view">
+        <field name="name">pi.application.search</field>
+        <field name="model">pi.application</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name_id" string="Nama atau sinonim" filter_domain="['|', '|', ('name_id', 'ilike', self), ('name_en', 'ilike', self), ('synonyms', 'ilike', self)]"/>
+                <field name="code"/>
+                <filter name="inactive" string="Diarsipkan" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_application" model="ir.actions.act_window">
+        <field name="name">Aplikasi Penggunaan</field>
+        <field name="res_model">pi.application</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada aplikasi</p>
+            <p>Aplikasi adalah tujuan pemakaian alat, mis. pemeriksaan las atau pemantauan gudang biji.</p>
+        </field>
+    </record>
+    <record id="view_standard_list" model="ir.ui.view">
+        <field name="name">pi.standard.list</field>
+        <field name="model">pi.standard</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="code"/>
+                <field name="name_id"/>
+                <field name="name_en" optional="show"/>
+                <field name="kind" widget="badge"/>
+                <field name="issuer" optional="show"/>
+                <field name="synonyms" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_standard_form" model="ir.ui.view">
+        <field name="name">pi.standard.form</field>
+        <field name="model">pi.standard</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name_id" placeholder="Nama dalam bahasa Indonesia"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="name_en"/>
+                            <field name="kind"/>
+                            <field name="issuer"/>
+                        </group>
+                        <group>
+                            <field name="code" placeholder="mis. nama_singkat"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="synonyms" placeholder="Satu nama lain per baris, mis. Manometer"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_standard_search" model="ir.ui.view">
+        <field name="name">pi.standard.search</field>
+        <field name="model">pi.standard</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name_id" string="Nama atau sinonim" filter_domain="['|', '|', ('name_id', 'ilike', self), ('name_en', 'ilike', self), ('synonyms', 'ilike', self)]"/>
+                <field name="code"/>
+                <filter name="group_kind" string="Jenis" context="{'group_by': 'kind'}"/>
+                <filter name="inactive" string="Diarsipkan" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_standard" model="ir.actions.act_window">
+        <field name="name">Standar &amp; Sertifikasi</field>
+        <field name="res_model">pi.standard</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada standar</p>
+            <p>Catat kode dan namanya saja, mis. ISO 6508 atau IP67. Isi dokumen standar berhak cipta dan tidak disimpan di sini.</p>
+        </field>
+    </record>
+    <record id="view_measurement_parameter_list" model="ir.ui.view">
+        <field name="name">pi.measurement.parameter.list</field>
+        <field name="model">pi.measurement.parameter</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name_id"/>
+                <field name="name_en" optional="show"/>
+                <field name="parent_id"/>
+                <field name="default_unit_id"/>
+                <field name="scale_ids" widget="many2many_tags" optional="show"/>
+                <field name="default_method_id" optional="hide"/>
+                <field name="synonyms" optional="hide"/>
+                <field name="code" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_measurement_parameter_form" model="ir.ui.view">
+        <field name="name">pi.measurement.parameter.form</field>
+        <field name="model">pi.measurement.parameter</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name_id" placeholder="Nama dalam bahasa Indonesia"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="name_en"/>
+                            <field name="is_group"/>
+                            <field name="parent_id"/>
+                        </group>
+                        <group>
+                            <field name="code" placeholder="mis. nama_singkat"/>
+                            <field name="scale_ids" widget="many2many_tags" invisible="is_group"/>
+                            <field name="default_unit_id" invisible="is_group" domain="[('scale_id', 'in', scale_ids)]"/>
+                            <field name="default_method_id" invisible="is_group"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="synonyms" placeholder="Satu nama lain per baris, mis. Manometer"/>
+                    </group>
+                    <group>
+                        <field name="description" placeholder="Penjelasan singkat untuk rekan yang belum mengenal parameter ini"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_measurement_parameter_search" model="ir.ui.view">
+        <field name="name">pi.measurement.parameter.search</field>
+        <field name="model">pi.measurement.parameter</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name_id" string="Nama atau sinonim" filter_domain="['|', '|', ('name_id', 'ilike', self), ('name_en', 'ilike', self), ('synonyms', 'ilike', self)]"/>
+                <field name="code"/>
+                <filter name="group_parent_id" string="Kelompok" context="{'group_by': 'parent_id'}"/>
+                <filter name="inactive" string="Diarsipkan" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_measurement_parameter" model="ir.actions.act_window">
+        <field name="name">Parameter Ukur</field>
+        <field name="res_model">pi.measurement.parameter</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('is_group', '=', False)]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada parameter ukur</p>
+            <p>Parameter adalah hal yang diukur, mis. suhu atau tekanan, beserta satuan yang boleh dipakai. Jalankan pengisian master untuk mendapat daftar lengkap.</p>
+        </field>
+    </record>
+    <record id="view_industry_list" model="ir.ui.view">
+        <field name="name">res.partner.industry.list</field>
+        <field name="model">res.partner.industry</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="display_name" string="Industri"/>
+                <field name="name_en" optional="show"/>
+                <field name="parent_id" optional="show"/>
+                <field name="synonyms" optional="hide"/>
+                <field name="code" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_industry_form" model="ir.ui.view">
+        <field name="name">res.partner.industry.form</field>
+        <field name="model">res.partner.industry</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name_id" placeholder="Nama dalam bahasa Indonesia" required="1"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="name_en"/>
+                            <field name="parent_id"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="code"/>
+                            <field name="name" string="Nama Bawaan" readonly="1" invisible="not id"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="synonyms" placeholder="Satu nama lain per baris"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_industry" model="ir.actions.act_window">
+        <field name="name">Industri</field>
+        <field name="res_model">res.partner.industry</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada industri</p>
+            <p>Satu daftar untuk kontak dan produk, supaya pelanggan dari industri tertentu bisa dicocokkan dengan alat yang biasa dipakai di sana.</p>
+        </field>
+    </record>
+    <record id="action_industry_list" model="ir.actions.act_window.view">
+        <field name="act_window_id" ref="action_industry"/>
+        <field name="view_mode">list</field>
+        <field name="sequence">1</field>
+        <field name="view_id" ref="view_industry_list"/>
+    </record>
+    <record id="action_industry_form" model="ir.actions.act_window.view">
+        <field name="act_window_id" ref="action_industry"/>
+        <field name="view_mode">form</field>
+        <field name="sequence">2</field>
+        <field name="view_id" ref="view_industry_form"/>
+    </record>
+</odoo>

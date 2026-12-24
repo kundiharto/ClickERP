@@ -92,7 +92,7 @@ Ketergantungan menurut jenis materi (tidak semua menunggu persetujuan komersial)
 | Foto/video produk | produk `approved` atau sampel tersedia | creative review (hak guna dicatat bila ada; tidak diwajibkan, DK-16) |
 | Daftar harga / materi ber-harga | `selling price approval` (versi aktif) | creative review + **cek versi penawaran saat rilis** |
 | Materi dengan garansi/ketentuan komersial | `commercial approval` (versi aktif) | creative review + cek versi |
-| Klaim performa/sertifikasi | dokumen/sertifikat valid | review klaim (DK-16) |
+| Klaim performa/sertifikasi | dokumen/sertifikat valid | review klaim pemasaran opsional (DK-16); angka dan sertifikasi teknis wajib terverifikasi (DK-30) |
 Alur permintaan: `new → brief_ready → in_production → review → revision → approved → delivered`. **Revisi** dikelola sebagai putaran terbatas (maks N putaran sebelum eskalasi ke Markom Manager), versi aset terpisah.
 
 ### Tahap I — Konten & publikasi

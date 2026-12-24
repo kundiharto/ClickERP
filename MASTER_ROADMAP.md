@@ -50,3 +50,24 @@ Pembeda utamanya: orang cukup mengerjakan dokumennya, dan daftar kerjanya mengik
 - **Graph database.** Relasi yang ada cukup untuk penelusuran dua tingkat.
 - **Skor keyakinan.** Yang ditampilkan adalah dasar jawabannya: fakta, dugaan, atau prediksi beserta jumlah contohnya.
 - **Pengiriman pesan otomatis.** Pesan ke luar selalu dikirim oleh orang.
+
+## 2026-12-24 — Katalog Instrumen (Product Intelligence)
+
+| Fase | Isi | Keadaan |
+|---|---|---|
+| P0 | Master, mesin satuan, kemampuan per varian, verifikasi, Usulkan Kategori, dan pencarian rentang | Selesai |
+| P1 | Master Merek, formulir produk bertab, pemindahan atribut angka lama, dan syarat angka terverifikasi | Disetujui, belum dimulai |
+| P2 | Pencarian bahasa sehari-hari dan log pencarian kosong 12 bulan | Disetujui, belum dimulai |
+| P3 | Pencocokan industri di Inquiry, API baca-saja untuk OmniCRM, dan umpan katalog situs | Disetujui, belum dimulai |
+
+Keputusannya: DK-24 sampai DK-33 di [Master Blueprint](docs/product-intelligence/PRODUCT_INTELLIGENCE_MASTER_BLUEPRINT.md). Panduannya: [Katalog instrumen](docs/product-intelligence-capability.md).
+
+## 2026-12-24 — Insights menjadi pusat tindakan
+
+Rancangan yang disetujui: [Cetak biru](docs/insights/CETAK_BIRU_ACTION_CENTER.md). Setiap rilis disetujui terpisah.
+
+| Rilis | Isi | Keadaan |
+|---|---|---|
+| 1 | Penjualan dan piutang: registri, gerbang, status tindakan, WhatsApp, email, pengingat faktur, Buat Revisi, dan 4 aturan baru | Selesai dan dipasang 24 Desember 2026; belum diuji dengan layanan WhatsApp dan email nyata |
+| 2 | Operasional: prospek, permintaan harga, penagihan, pengiriman, stok, tagihan pemasok, dan layanan. [Rancangan](docs/insights/CETAK_BIRU_RILIS_2.md) | Selesai dan dipasang 24 Desember 2026; pengiriman email dan WhatsApp nyata belum diuji. Produksi tidak termasuk |
+| 3 | Otomasi terkendali lewat mesin otomasi yang sudah ada | Belum disetujui; tetap mati |
