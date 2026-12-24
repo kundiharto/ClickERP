@@ -14,6 +14,9 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 - **Surat penagihan terakhir hanya dikirim sekali.** Sebelumnya surat tingkat terakhir terkirim ulang setiap hari selama pengingat otomatis menyala. Pelanggannya tetap ada di daftar **Memerlukan Tindak Lanjut** untuk Anda tindak sendiri. [Panduan](docs/modul/keuangan.md#tindak-lanjut-piutang)
 - **Hari dihitung menurut jam perusahaan** di Insights, pengingat faktur, dan pilihan templat WhatsApp. Sebelumnya antara pukul 00.00 dan 07.00 WIB masih dianggap kemarin, jadi peringatannya terlambat.
+- **Tahap persetujuan perubahan produk (ECO) tidak bisa dilewati lagi,** juga dengan menggeser kartunya. Penyetujunya mendapat aktivitas selama keputusannya ditunggu, dan ECO yang dimundurkan harus disetujui ulang. [Panduan](docs/modul/manufaktur-mutu.md#perubahan-teknik-plm)
+- **Penagihan langganan yang terhenti dikabarkan** ke penjualnya dan ke orang yang berhak melanjutkannya, lengkap dengan penyebabnya. Sebelumnya hanya tercatat di riwayat pesanan. [Panduan](docs/modul/penjualan-layanan.md#langganan)
+- **Minta Persetujuan untuk banyak baris sekaligus** dari menu Tindakan di daftar. Sebelumnya hanya baris pertama yang diajukan tanpa pemberitahuan. [Panduan](docs/modul/produktivitas.md#persetujuan)
 
 ## 24 Desember 2026
 

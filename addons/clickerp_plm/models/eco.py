@@ -1,6 +1,8 @@
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
+TODO = 'clickerp_plm.activity_eco_approval'
+
 
 class EcoType(models.Model):
     _name = 'clickerp.eco.type'
@@ -20,6 +22,10 @@ class EcoStage(models.Model):
     final = fields.Boolean('Tahap Akhir (boleh diterapkan)', help='ECO pada tahap ini dapat diterapkan ke BoM.')
     fold = fields.Boolean('Lipat di Kanban')
     approval_template_ids = fields.One2many('clickerp.eco.approval.template', 'stage_id', 'Persetujuan')
+
+    def _is_gate(self):
+        self.ensure_one()
+        return 'mandatory' in self.approval_template_ids.mapped('approval_type')
 
 
 class EcoApprovalTemplate(models.Model):
@@ -60,15 +66,25 @@ class EcoApproval(models.Model):
             if not allowed and not user.has_group('mrp.group_mrp_manager'):
                 raise UserError(self.env._('Hanya Manajer Manufaktur yang boleh menyetujui "%s".', ap.name))
 
-    def action_approve(self):
+    def _decide(self, status):
+        """Satu-satunya jalan mengubah keputusan: pengguna hanya boleh membaca baris persetujuan."""
         self._check_allowed()
-        self.write({'status': 'approved', 'user_id': self.env.user.id, 'date': fields.Datetime.now()})
+        self.sudo().write({'status': status, 'user_id': self.env.user.id, 'date': fields.Datetime.now()})
+        self.eco_id._sync_approval_activities()
+
+    def _approvers(self):
+        self.ensure_one()
+        users = self.template_id.sudo().user_ids or self.env.ref('mrp.group_mrp_manager').sudo().all_user_ids
+        company = self.eco_id.company_id
+        return users.filtered(lambda u: u.active and not u.share and not u._is_superuser() and (not company or company in u.company_ids))
+
+    def action_approve(self):
+        self._decide('approved')
         for ap in self:
             ap.eco_id.message_post(body=self.env._('%(u)s menyetujui "%(n)s".', u=self.env.user.name, n=ap.name))
 
     def action_reject(self):
-        self._check_allowed()
-        self.write({'status': 'rejected', 'user_id': self.env.user.id, 'date': fields.Datetime.now()})
+        self._decide('rejected')
         for ap in self:
             ap.eco_id.message_post(body=self.env._('%(u)s menolak "%(n)s".', u=self.env.user.name, n=ap.name))
 
@@ -88,18 +104,18 @@ class EcoChange(models.Model):
 
 class Eco(models.Model):
     _name = 'clickerp.eco'
-    _description = 'Engineering Change Order'
+    _description = 'Perubahan Teknik (ECO)'
     _inherit = ['mail.thread', 'mail.activity.mixin']
     _order = 'id desc'
 
     name = fields.Char('Nomor', default='Baru', copy=False, readonly=True)
     title = fields.Char('Judul', required=True, tracking=True)
     type_id = fields.Many2one('clickerp.eco.type', 'Tipe', default=lambda s: s.env['clickerp.eco.type'].search([], limit=1))
-    stage_id = fields.Many2one('clickerp.eco.stage', 'Tahap', tracking=True, group_expand='_read_group_stage_ids',
+    stage_id = fields.Many2one('clickerp.eco.stage', 'Tahap', tracking=True, copy=False, group_expand='_read_group_stage_ids',
                                default=lambda s: s.env['clickerp.eco.stage'].search([], limit=1), required=True)
     stage_final = fields.Boolean(related='stage_id.final')      # untuk tampilan: peramban hanya memegang id tahap
     state = fields.Selection([('draft', 'Draf'), ('progress', 'Berjalan'), ('done', 'Diterapkan'), ('cancel', 'Dibatalkan')],
-                             default='draft', tracking=True, index=True)
+                             default='draft', tracking=True, index=True, copy=False)
     product_tmpl_id = fields.Many2one('product.template', 'Produk', required=True, tracking=True)
     bom_id = fields.Many2one('mrp.bom', 'BoM Saat Ini', required=True, domain="[('product_tmpl_id', '=', product_tmpl_id)]", tracking=True)
     new_bom_id = fields.Many2one('mrp.bom', 'BoM Revisi', copy=False, readonly=True)
@@ -107,7 +123,7 @@ class Eco(models.Model):
     note = fields.Html('Alasan & Deskripsi')
     effectivity = fields.Selection([('asap', 'Segera setelah disetujui'), ('date', 'Pada tanggal')], 'Berlaku', default='asap', required=True)
     effectivity_date = fields.Datetime('Tanggal Berlaku')
-    date_applied = fields.Datetime('Tanggal Diterapkan', readonly=True)
+    date_applied = fields.Datetime('Tanggal Diterapkan', readonly=True, copy=False)
     approval_ids = fields.One2many('clickerp.eco.approval', 'eco_id')
     change_ids = fields.One2many('clickerp.eco.change', 'eco_id')
     approvals_pending = fields.Integer(compute='_compute_approvals', string='Persetujuan Wajib Tertunda')
@@ -150,15 +166,68 @@ class Eco(models.Model):
         for vals in vals_list:
             if vals.get('name', 'Baru') == 'Baru':
                 vals['name'] = self.env['ir.sequence'].next_by_code('clickerp.eco') or 'Baru'
+            if vals.get('stage_id'):        # dibuat dari kolom papan: berhenti di tahap persetujuan pertama yang dilaluinya
+                stages = self._all_stages()
+                before = stages[:stages.ids.index(vals['stage_id'])]
+                vals['stage_id'] = before.filtered(lambda s: s._is_gate())[:1].id or vals['stage_id']
         ecos = super().create(vals_list)
         ecos._create_approvals()
+        ecos._sync_approval_activities()
         return ecos
 
     def write(self, vals):
+        if vals.get('stage_id'):
+            stage = self.env['clickerp.eco.stage'].browse(vals['stage_id'])
+            for eco in self:
+                eco._check_stage_move(stage, vals.get('state', eco.state))
         res = super().write(vals)
         if 'stage_id' in vals:
             self._create_approvals()
+        if {'stage_id', 'state'} & set(vals):
+            self._sync_approval_activities()
         return res
+
+    # ---------- penjaga tahap: berlaku untuk tombol, kartu yang digeser, dan API ----------
+    def _all_stages(self):
+        return self.env['clickerp.eco.stage'].search([])
+
+    def _check_stage_move(self, stage, state):
+        """Maju hanya bila persetujuan tahap ini beres dan tidak ada tahap persetujuan yang dilewati. Mundur boleh, tetapi keputusannya diminta ulang."""
+        self.ensure_one()
+        if stage == self.stage_id:
+            return
+        if state in ('done', 'cancel'):
+            raise UserError(self.env._('ECO sudah selesai.'))
+        stages = self._all_stages()
+        here, there = stages.ids.index(self.stage_id.id), stages.ids.index(stage.id)
+        if there < here:
+            self._forget_approvals(stages[there:])
+            return
+        if self.approvals_pending:
+            raise UserError(self.env._('Masih ada persetujuan wajib yang tertunda pada tahap "%s".', self.stage_id.name))
+        if self.approvals_rejected:
+            raise UserError(self.env._('Ada persetujuan yang ditolak pada tahap "%s".', self.stage_id.name))
+        skipped = stages[here + 1:there].filtered(lambda s: s._is_gate())[:1]
+        if skipped:
+            raise UserError(self.env._('Tahap "%s" memerlukan persetujuan, jadi tidak bisa dilewati. Pindahkan ECO ke tahap itu dulu.', skipped.name))
+
+    def _forget_approvals(self, stages):
+        self.sudo().approval_ids.filtered(lambda a: not a.template_id or a.template_id.stage_id in stages).unlink()
+
+    def _sync_approval_activities(self):
+        """Setiap penyetuju tahap ini punya satu aktivitas selama keputusannya ditunggu, dan aktivitas itu hilang begitu tidak diperlukan."""
+        kind = self.env.ref(TODO)
+        for eco in self:
+            waiting = self.env['res.users']
+            if eco.state in ('draft', 'progress'):
+                for approval in eco.approval_ids:
+                    if approval.status == 'none' and approval.approval_type != 'comment' and approval.template_id.stage_id == eco.stage_id:
+                        waiting |= approval._approvers()
+            current = eco.sudo().activity_ids.filtered(lambda a: a.activity_type_id == kind)
+            told = current.user_id
+            current.filtered(lambda a: a.user_id not in waiting).unlink()
+            for user in waiting - told:
+                eco.sudo().activity_schedule(TODO, user_id=user.id, summary=self.env._('Tinjau perubahan produk: %s', eco.title))
 
     def _create_approvals(self):
         for eco in self:
@@ -166,7 +235,7 @@ class Eco(models.Model):
             vals = [{'eco_id': eco.id, 'template_id': t.id, 'name': t.name}
                     for t in eco.stage_id.approval_template_ids if t not in existing]
             if vals:
-                self.env['clickerp.eco.approval'].create(vals)
+                self.env['clickerp.eco.approval'].sudo().create(vals)
 
     def _clickerp_guide(self):
         """Pengusul yang tidak berhak mengubah BoM diberi langkah miliknya sendiri, bukan tombol revisi."""
@@ -238,12 +307,8 @@ class Eco(models.Model):
         for eco in self:
             if eco.state in ('done', 'cancel'):
                 raise UserError(self.env._('ECO sudah selesai.'))
-            if eco.approvals_pending:
-                raise UserError(self.env._('Masih ada persetujuan wajib yang tertunda pada tahap "%s".', eco.stage_id.name))
-            if eco.approvals_rejected:
-                raise UserError(self.env._('Ada persetujuan yang ditolak pada tahap "%s".', eco.stage_id.name))
-            nxt = self.env['clickerp.eco.stage'].search([('sequence', '>', eco.stage_id.sequence)], limit=1) \
-                or self.env['clickerp.eco.stage'].search([('sequence', '=', eco.stage_id.sequence), ('id', '>', eco.stage_id.id)], limit=1)
+            stages = self._all_stages()
+            nxt = stages[stages.ids.index(eco.stage_id.id) + 1:][:1]
             if not nxt:
                 raise UserError(self.env._('Sudah di tahap terakhir.'))
             eco.write({'stage_id': nxt.id, 'state': 'progress'})
@@ -286,4 +351,7 @@ class Eco(models.Model):
                 revision.unlink()
 
     def action_reset(self):
-        self.write({'state': 'draft'})
+        """Mulai lagi dari awal: revisinya sudah dihapus saat dibatalkan, jadi keputusan lama tidak berlaku untuk revisi berikutnya."""
+        for eco in self:
+            eco._forget_approvals(self._all_stages())
+            eco.write({'state': 'draft', 'stage_id': self._all_stages()[:1].id})

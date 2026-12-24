@@ -4,6 +4,9 @@
         <record id="seq_eco" model="ir.sequence">
             <field name="name">ECO</field><field name="code">clickerp.eco</field><field name="prefix">ECO</field><field name="padding">5</field>
         </record>
+        <record id="activity_eco_approval" model="mail.activity.type">
+            <field name="name">Persetujuan ECO</field><field name="icon">check_box</field><field name="res_model">clickerp.eco</field><field name="delay_count">0</field>
+        </record>
         <record id="eco_type_bom" model="clickerp.eco.type"><field name="name">Perubahan BoM</field></record>
         <record id="eco_stage_new" model="clickerp.eco.stage"><field name="name">Baru</field><field name="sequence">1</field></record>
         <record id="eco_stage_review" model="clickerp.eco.stage"><field name="name">Tinjauan Teknis</field><field name="sequence">2</field></record>

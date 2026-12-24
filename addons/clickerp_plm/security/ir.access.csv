@@ -6,6 +6,6 @@ access_eco_stage_manager,eco.stage.manager,clickerp.eco.stage,mrp.group_mrp_mana
 access_eco_tmpl_user,eco.tmpl.user,clickerp.eco.approval.template,mrp.group_mrp_user,r,
 access_eco_tmpl_manager,eco.tmpl.manager,clickerp.eco.approval.template,mrp.group_mrp_manager,crud,
 access_eco_user,eco.user,clickerp.eco,mrp.group_mrp_user,crud,
-access_eco_approval_user,eco.approval.user,clickerp.eco.approval,mrp.group_mrp_user,crud,
+access_eco_approval_user,eco.approval.user,clickerp.eco.approval,mrp.group_mrp_user,r,
 access_eco_change_user,eco.change.user,clickerp.eco.change,mrp.group_mrp_user,crud,
 access_eco_company,eco.company,clickerp.eco,,crud,"[('company_id', 'in', company_ids)]"

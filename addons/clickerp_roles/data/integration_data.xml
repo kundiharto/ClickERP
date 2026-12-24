@@ -89,22 +89,22 @@
     <record id="action_server_request_approval_po" model="ir.actions.server">
         <field name="name">Minta Persetujuan</field>
         <field name="model_id" ref="purchase.model_purchase_order"/><field name="binding_model_id" ref="purchase.model_purchase_order"/>
-        <field name="state">code</field><field name="code">action = records[:1].action_request_approval()</field>
+        <field name="state">code</field><field name="code">action = records.action_request_approval_selected()</field>
     </record>
     <record id="action_server_request_approval_batch" model="ir.actions.server">
         <field name="name">Minta Persetujuan</field>
         <field name="model_id" ref="clickerp_payment_batch.model_account_batch_payment"/><field name="binding_model_id" ref="clickerp_payment_batch.model_account_batch_payment"/>
-        <field name="state">code</field><field name="code">action = records[:1].action_request_approval()</field>
+        <field name="state">code</field><field name="code">action = records.action_request_approval_selected()</field>
     </record>
     <record id="action_server_request_approval_run" model="ir.actions.server">
         <field name="name">Minta Persetujuan</field>
         <field name="model_id" ref="clickerp_payroll.model_hr_payslip_run"/><field name="binding_model_id" ref="clickerp_payroll.model_hr_payslip_run"/>
-        <field name="state">code</field><field name="code">action = records[:1].action_request_approval()</field>
+        <field name="state">code</field><field name="code">action = records.action_request_approval_selected()</field>
     </record>
     <record id="action_server_request_approval_eco" model="ir.actions.server">
         <field name="name">Minta Persetujuan</field>
         <field name="model_id" ref="clickerp_plm.model_clickerp_eco"/><field name="binding_model_id" ref="clickerp_plm.model_clickerp_eco"/>
-        <field name="state">code</field><field name="code">action = records[:1].action_request_approval()</field>
+        <field name="state">code</field><field name="code">action = records.action_request_approval_selected()</field>
     </record>
     <record id="action_server_sign_order" model="ir.actions.server">
         <field name="name">Minta Tanda Tangan</field>

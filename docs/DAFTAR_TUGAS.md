@@ -15,6 +15,7 @@ Keterangan bukti: **K** = masih terlihat di kode saat daftar ini disusun. **L** 
 - A1–A13 dan A15: penagihan, aset, mutu, PLM, jadwal produksi, Dokumen, Knowledge, Otomasi Pemasaran, dossier, kontak ganda, langganan, tempel alamat, Inquiry.
 - A14, A16, A17: halaman yang gagal sesaat setelah server menyala, pembatalan ECO oleh Supervisor, dan kota yang menempel dengan provinsinya. Bagian A selesai.
 - A19: surat penagihan tingkat terakhir yang terkirim ulang setiap hari, dan hitungan hari Insights yang meleset sehari sebelum pukul 07.00 WIB.
+- A18, A20, A21: tahap persetujuan ECO yang bisa dilewati, penagihan langganan yang terhenti tanpa kabar, dan Minta Persetujuan yang hanya memproses baris pertama.
 - B1–B8: paket peran dan hak akses, termasuk modal dan margin yang tertutup bagi Staf Penjualan.
 - C1–C6: nama sistem inti, nama tombol di panduan, label dan email bawaan berbahasa Inggris, tema gelap, format angka dan tanggal, serta saringan bawaan.
 - Sambungan aplikasi AI lewat MCP (`clickerp_mcp`); panduan di [mcp.md](mcp.md).
@@ -27,16 +28,15 @@ Keterangan bukti: **K** = masih terlihat di kode saat daftar ini disusun. **L** 
 ## A. Cacat yang ditemukan 24 Desember 2026
 | No | Masalah | Bukti | Ukuran |
 |---|---|---|---|
-| A18 | Perubahan produk (ECO) bisa melewati tahap persetujuan dengan menggeser kartunya, dan penyetujunya tidak dikabari | K | S–M |
-| A20 | Langganan yang gagal ditagih hanya tercatat di riwayatnya; tidak ada yang dikabari | K | S |
-| A21 | Menu Tindakan ▸ Minta Persetujuan dari daftar hanya memproses baris pertama | K | S |
 | A22 | Tingkat penagihan pelanggan tidak dipisah per perusahaan: bila pengingat otomatis menyala di dua perusahaan, surat bisa berulang dan memuat faktur perusahaan lain | K | S–M |
+| A23 | Menu Tindakan ▸ Minta Tanda Tangan dari daftar hanya memproses baris pertama | K | S |
 
 ## C. Teks dan tampilan
 | No | Masalah | Bukti | Ukuran |
 |---|---|---|---|
 | C7 | Sebagian kecil pesan yang muncul dari dalam program masih berbahasa Inggris, misalnya konfirmasi menjalankan aksi | L | S |
 | C8 | Gambar tutorial faktur dan produksi masih memperlihatkan nama tombol lama | K | S |
+| C9 | Saat baris dipilih di jendela yang tidak lebar (sekitar 1.200 piksel), penunjuk halaman menutupi tombol Tindakan, misalnya di daftar pembelian | K | S |
 
 ## D. Bagian modul yang belum dibangun
 | No | Modul | Yang belum ada | Ukuran |

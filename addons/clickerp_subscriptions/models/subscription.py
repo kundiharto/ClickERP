@@ -2,6 +2,7 @@ import logging
 from datetime import timedelta
 
 from dateutil.relativedelta import relativedelta
+from markupsafe import Markup
 
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
@@ -9,6 +10,7 @@ from odoo.sql_db import PG_CONCURRENCY_EXCEPTIONS_TO_RETRY
 
 _logger = logging.getLogger(__name__)
 
+TODO = 'clickerp_subscriptions.activity_exception'
 RETRY_MINUTES = 10
 
 STATES = [('draft', 'Penawaran'), ('progress', 'Dalam Proses'), ('paused', 'Dijeda'), ('churn', 'Berhenti (Churn)'),
@@ -257,6 +259,7 @@ class SaleOrder(models.Model):
             except Exception as exc:  # noqa: BLE001
                 order.sub_exception = True
                 order.message_post(body=self.env._('Penagihan otomatis gagal; kontrak ditandai pengecualian: %s', exc))
+                order._sub_tell_exception(self.env._('Penagihan otomatis gagal: %s', exc))
         if retry:
             self.env.ref('clickerp_subscriptions.cron_invoice')._trigger(at=fields.Datetime.now() + timedelta(minutes=RETRY_MINUTES))
         return count
@@ -337,7 +340,7 @@ class SaleOrder(models.Model):
             if rec.sub_state == 'closed' and rec.sub_close_reason_id == self.env.ref('clickerp_subscriptions.reason_renewed', raise_if_not_found=False):
                 raise UserError(self.env._('Langganan yang sudah diperpanjang tidak dapat dibuka kembali; gunakan langganan perpanjangannya.'))
             rec.write({'sub_state': 'progress', 'sub_close_date': False, 'sub_close_reason_id': False,
-                       'sub_next_invoice_date': fields.Date.context_today(rec), 'sub_payment_failed': False})
+                       'sub_next_invoice_date': fields.Date.context_today(rec), 'sub_payment_failed': False, 'sub_exception': False})
             rec._log('reopen', rec.sub_mrr)
         return True
 
@@ -349,10 +352,35 @@ class SaleOrder(models.Model):
             rec._action_cancel()
         return True
 
+    # ------------------------------------------------------------------ penagihan terhenti
+    def write(self, vals):
+        res = super().write(vals)
+        if vals.get('sub_exception') is False or vals.get('sub_state') in ('churn', 'closed'):
+            kind = self.env.ref(TODO)
+            self.sudo().activity_ids.filtered(lambda a: a.activity_type_id == kind).unlink()
+        return res
+
+    def _sub_exception_users(self):
+        """Penjualnya, ditambah satu orang yang berhak melanjutkan penagihan bila penjualnya tidak berhak."""
+        self.ensure_one()
+        usable = lambda u: u.active and not u.share and not u._is_superuser() and self.company_id in u.company_ids
+        managers = self.env.ref('clickerp_subscriptions.group_subscription_manager').sudo().all_user_ids.filtered(usable)
+        seller = self.sudo().user_id.filtered(usable)
+        return seller | (seller & managers or self.sudo().team_id.user_id & managers or managers[:1])
+
+    def _sub_tell_exception(self, reason):
+        for order in self:
+            told = order.sudo().activity_ids.filtered(lambda a: a.activity_type_id == self.env.ref(TODO)).user_id
+            for user in order._sub_exception_users() - told:
+                order.sudo().activity_schedule(TODO, user_id=user.id, date_deadline=order.company_id._clickerp_local_day(), summary=self.env._('Penagihan langganan terhenti: %s', order.partner_id.display_name),
+                                               note=Markup('<p>%s</p>') % reason)
+
     def action_mark_payment_failed(self):
         for rec in self:
             rec.write({'sub_payment_failed': True, 'sub_exception': True})
-            rec.message_post(body=self.env._('Pembayaran gagal: penagihan otomatis dihentikan sampai kontrak dikeluarkan dari pengecualian.'))
+            text = self.env._('Pembayaran gagal: penagihan otomatis dihentikan sampai kontrak dikeluarkan dari pengecualian.')
+            rec.message_post(body=text)
+            rec._sub_tell_exception(text)
         return True
 
     def action_clear_exception(self):

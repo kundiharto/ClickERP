@@ -141,3 +141,115 @@ class TestPlm(TransactionCase):
         self.assertTrue(self.bom.exists().active)
         with self.assertRaises(AccessError):
             self.bom.with_user(sup).write({'code': 'x'})
+
+
+@tagged('post_install', '-at_install', 'clickerp_plm')
+class TestEcoStageGate(TransactionCase):
+    """Tahap persetujuan tidak bisa dilewati dengan cara apa pun, dan penyetujunya mendapat aktivitas."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        env = cls.env
+        Users = env['res.users'].with_context(no_reset_password=True)
+        mk = lambda name, group: Users.create({'name': name, 'login': name.lower().replace(' ', '_'), 'group_ids': [(6, 0, [env.ref('base.group_user').id, env.ref(group).id])]})
+        cls.sup, cls.mgr, cls.other = mk('Eco Pengusul', 'mrp.group_mrp_user'), mk('Eco Penyetuju', 'mrp.group_mrp_manager'), mk('Eco Manajer Lain', 'mrp.group_mrp_manager')
+        env['clickerp.eco.stage'].search([]).approval_template_ids.unlink()
+        env['clickerp.eco.stage'].search([]).write({'sequence': 900})
+        Stage = env['clickerp.eco.stage']
+        cls.first = Stage.create({'name': 'Usul', 'sequence': 1})
+        cls.review = Stage.create({'name': 'Tinjau', 'sequence': 2})
+        cls.gate = Stage.create({'name': 'Persetujuan Teknik', 'sequence': 3, 'approval_template_ids': [(0, 0, {'name': 'Teknik', 'user_ids': [(6, 0, cls.mgr.ids)]})]})
+        cls.final = Stage.create({'name': 'Siap', 'sequence': 4, 'final': True})
+        product = env['product.product'].create({'name': 'Produk Tahap', 'type': 'consu'})
+        cls.bom = env['mrp.bom'].create({'product_tmpl_id': product.product_tmpl_id.id, 'product_qty': 1})
+        cls.eco = cls._new()
+
+    @classmethod
+    def _new(cls, **vals):
+        return cls.env['clickerp.eco'].with_user(cls.sup).create({'title': 'Uji tahap', 'product_tmpl_id': cls.bom.product_tmpl_id.id, 'bom_id': cls.bom.id, **vals})
+
+    def _todo(self, eco=None):
+        eco = eco or self.eco
+        return eco.sudo().activity_ids.filtered(lambda a: a.activity_type_id == self.env.ref('clickerp_plm.activity_eco_approval')).user_id
+
+    def test_drag_cannot_skip_an_approval_stage(self):
+        with self.assertRaisesRegex(UserError, 'Persetujuan Teknik'):
+            self.eco.stage_id = self.final
+        self.eco.stage_id = self.gate                       # tahap tanpa persetujuan boleh dilompati
+        with self.assertRaisesRegex(UserError, 'tertunda'):
+            self.eco.stage_id = self.final
+        self.eco.approval_ids.with_user(self.mgr).action_reject()
+        with self.assertRaisesRegex(UserError, 'ditolak'):
+            self.eco.stage_id = self.final
+        self.eco.approval_ids.with_user(self.mgr).action_approve()
+        self.eco.stage_id = self.final
+        self.assertEqual(self.eco.stage_id, self.final)
+
+    def test_new_and_copied_eco_start_before_the_gate(self):
+        self.assertEqual(self._new(stage_id=self.final.id).stage_id, self.gate)
+        self.eco.stage_id = self.gate
+        self.eco.approval_ids.with_user(self.mgr).action_approve()
+        self.eco.stage_id = self.final
+        self.assertEqual(self.eco.copy().stage_id, self.first)
+
+    def test_closed_eco_does_not_move(self):
+        self.eco.action_cancel()
+        with self.assertRaisesRegex(UserError, 'selesai'):
+            self.eco.stage_id = self.review
+
+    def test_going_back_asks_again(self):
+        self.eco.stage_id = self.gate
+        self.eco.approval_ids.with_user(self.mgr).action_approve()
+        self.eco.stage_id = self.first
+        self.assertFalse(self.eco.approval_ids)
+        self.eco.action_next_stage()                        # mundur tidak membuat ECO buntu
+        self.eco.stage_id = self.gate
+        self.assertEqual((self.eco.approval_ids.status, self._todo()), ('none', self.mgr))
+
+    def test_reset_after_cancel_needs_new_approval(self):
+        self.eco.stage_id = self.gate
+        self.eco.approval_ids.with_user(self.mgr).action_approve()
+        self.eco.stage_id = self.final
+        self.eco.action_cancel()
+        self.eco.action_reset()
+        self.assertEqual((self.eco.state, self.eco.stage_id), ('draft', self.first))
+        self.assertFalse(self.eco.approval_ids)
+
+    def test_stages_with_same_sequence_are_not_skipped(self):
+        (self.first | self.review | self.gate | self.final).sequence = 5
+        self.eco.action_next_stage()
+        self.assertEqual(self.eco.stage_id, self.review)
+        self.eco.action_next_stage()
+        self.assertEqual(self.eco.stage_id, self.gate)
+
+    def test_decision_only_through_the_buttons(self):
+        self.eco.stage_id = self.gate
+        with self.assertRaises(AccessError):
+            self.eco.approval_ids.with_user(self.sup).write({'status': 'approved'})
+        with self.assertRaises(AccessError):
+            self.eco.approval_ids.with_user(self.sup).unlink()
+        with self.assertRaises(UserError):
+            self.eco.approval_ids.with_user(self.other).action_approve()
+
+    def test_approver_is_told_until_decided(self):
+        self.assertFalse(self._todo())
+        self.eco.stage_id = self.gate
+        self.assertEqual(self._todo(), self.mgr)
+        self.eco.title = 'Judul baru'
+        self.assertEqual(len(self.eco.sudo().activity_ids), 1)
+        self.eco.approval_ids.with_user(self.mgr).action_approve()
+        self.assertFalse(self._todo())
+
+    def test_without_named_approver_every_manager_is_told(self):
+        self.gate.approval_template_ids.user_ids = False
+        self.eco.stage_id = self.gate
+        self.assertLessEqual(self.mgr | self.other, self._todo())
+        self.assertNotIn(self.sup, self._todo())
+        self.eco.approval_ids.with_user(self.other).action_approve()
+        self.assertFalse(self._todo(), 'satu keputusan cukup, aktivitas yang lain ikut hilang')
+
+    def test_cancelled_eco_leaves_no_activity(self):
+        self.eco.stage_id = self.gate
+        self.eco.action_cancel()
+        self.assertFalse(self._todo())

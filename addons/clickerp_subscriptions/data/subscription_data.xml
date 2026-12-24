@@ -10,6 +10,9 @@
     <record id="reason_unused" model="clickerp.subscription.close.reason"><field name="name">Tidak lagi dipakai</field><field name="sequence">20</field></record>
     <record id="reason_competitor" model="clickerp.subscription.close.reason"><field name="name">Pindah ke pesaing</field><field name="sequence">30</field></record>
 
+    <record id="activity_exception" model="mail.activity.type">
+        <field name="name">Penagihan langganan terhenti</field><field name="icon">warning</field><field name="res_model">sale.order</field><field name="delay_count">0</field>
+    </record>
     <record id="cron_invoice" model="ir.cron">
         <field name="name">Langganan: tagih otomatis</field>
         <field name="model_id" ref="sale.model_sale_order"/>

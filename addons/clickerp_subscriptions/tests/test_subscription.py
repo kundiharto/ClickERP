@@ -217,6 +217,44 @@ class TestSubscription(TransactionCase):
     def test_data_error_is_still_flagged(self):
         self.assertTrue(self._run_with(UserError('tanpa baris')).sub_exception)
 
+    # tagihan gagal: penanggung jawabnya mendapat aktivitas sampai masalahnya beres
+    def _todo(self, order):
+        return order.activity_ids.filtered(lambda a: a.activity_type_id == self.env.ref('clickerp_subscriptions.activity_exception'))
+
+    def _user(self, name, group):
+        return self.env['res.users'].with_context(no_reset_password=True).create({
+            'name': name, 'login': name.lower().replace(' ', '_'), 'group_ids': [(6, 0, [self.env.ref('base.group_user').id, self.env.ref(group).id])]})
+
+    def test_failed_billing_tells_salesperson_and_one_manager(self):
+        seller = self._user('Langganan Sales', 'clickerp_subscriptions.group_subscription_user')
+        leader = self._user('Langganan Manajer', 'clickerp_subscriptions.group_subscription_manager')
+        team = self.env['crm.team'].create({'name': 'Tim Langganan', 'user_id': leader.id})
+        order = self._sub(start=fields.Date.today())
+        order.write({'user_id': seller.id, 'team_id': team.id})
+        with patch.object(type(order), '_sub_create_invoice', side_effect=UserError('tanpa baris')):
+            self.env['sale.order']._cron_invoice_subscriptions()
+        self.assertEqual(self._todo(order).user_id, seller | leader)
+        self.assertIn('tanpa baris', self._todo(order)[0].note)
+        self.assertEqual(set(self._todo(order).mapped('date_deadline')), {order.company_id._clickerp_local_day()}, 'tidak langsung terlambat')
+        order.action_mark_payment_failed()
+        self.assertEqual(len(self._todo(order)), 2, 'tidak menumpuk')
+        order.with_user(leader).action_clear_exception()
+        self.assertFalse(self._todo(order))
+
+    def test_failed_billing_without_salesperson_still_reaches_someone(self):
+        order = self._sub(start=fields.Date.today())
+        order.write({'user_id': False, 'team_id': False})
+        order.action_mark_payment_failed()
+        self.assertTrue(self._todo(order).user_id.has_group('clickerp_subscriptions.group_subscription_manager'))
+
+    def test_closing_subscription_clears_activity(self):
+        order = self._sub(start=fields.Date.today())
+        order._sub_create_invoice()
+        order.action_mark_payment_failed()
+        self.assertTrue(self._todo(order))
+        order.action_sub_close(self.env.ref('clickerp_subscriptions.reason_other'))
+        self.assertFalse(self._todo(order))
+
 
 @tagged('post_install', '-at_install', 'clickerp_subscriptions', 'zf_gate')
 class TestPlanKeepsManualPrice(TransactionCase):

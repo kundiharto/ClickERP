@@ -157,6 +157,35 @@ class ApprovalMixin(models.AbstractModel):
         self.message_post(body=self.env._('Persetujuan diminta: %s', request.name)) if hasattr(self, 'message_post') else None
         return {'type': 'ir.actions.act_window', 'res_model': request._name, 'res_id': request.id, 'view_mode': 'form'}
 
+    def action_request_approval_selected(self):
+        """Untuk menu Tindakan di daftar: semua baris yang dipilih diajukan, dan yang dilewati disebut alasannya."""
+        if len(self) <= 1:
+            return self.action_request_approval()
+        _ = self.env._
+        sent, skipped = 0, {}
+        for rec in self:
+            if not rec._approval_applicable():
+                reason = _('sudah selesai diproses')
+            elif rec._approval_gate() and not rec._approval_required():
+                reason = _('tidak memerlukan persetujuan')
+            else:
+                try:
+                    with self.env.cr.savepoint():
+                        rec.action_request_approval()
+                    sent += 1
+                    continue
+                except UserError as exc:
+                    reason = str(exc).rstrip('.')
+            skipped.setdefault(reason, []).append(rec.display_name)
+        notes = ['%s: %s.' % (', '.join(names), reason) for reason, names in skipped.items()]
+        if not sent:
+            raise UserError('\n'.join([_('Tidak ada permintaan persetujuan yang dikirim.'), *notes]))
+        message = _('%s permintaan persetujuan dikirim.', sent)
+        if notes:
+            message = ' '.join([message, _('Dilewati:'), *notes])
+        return {'type': 'ir.actions.client', 'tag': 'display_notification', 'params': {
+            'message': message, 'type': 'warning' if notes else 'success', 'sticky': bool(notes), 'next': {'type': 'ir.actions.client', 'tag': 'soft_reload'}}}
+
     def _clickerp_on_approval(self, request, state):
         if hasattr(self, 'message_post'):
             label = self.env._('disetujui') if state == 'approved' else self.env._('ditolak')

@@ -106,6 +106,38 @@ class TestApprovalGate(Common):
         request = self.env['clickerp.approval.request'].browse(po.action_request_approval()['res_id'])
         self.assertEqual((request.state, request.attachment_count), ('pending', 1))
 
+    def _from_list(self, records):
+        """Seperti memilih beberapa baris, lalu Tindakan ▸ Minta Persetujuan."""
+        action = self.env.ref('clickerp_roles.action_server_request_approval_po')
+        return action.with_context(active_model=records._name, active_ids=records.ids, active_id=records[:1].id).run()
+
+    def test_list_action_handles_every_selected_row(self):
+        self._gate('clickerp_roles.gate_purchase', min_amount=500000)
+        first, second, waiting = self._po(20), self._po(20), self._po(20)
+        small = self._po(2)
+        waiting.action_request_approval()
+        result = self._from_list(first | second | waiting | small)
+        self.assertEqual([r._approval_state() for r in (first, second, waiting, small)], ['pending', 'pending', 'pending', 'none'])
+        self.assertEqual([len(r._approval_requests()) for r in (first, second, waiting)], [1, 1, 1])
+        message = result['params']['message']
+        self.assertEqual(result['tag'], 'display_notification')
+        self.assertIn('2 permintaan', message)
+        self.assertIn(waiting.name, message)
+        self.assertIn(small.name, message)
+        self.assertNotIn(first.name, message)
+
+    def test_list_action_with_one_row_opens_the_request(self):
+        self._gate('clickerp_roles.gate_purchase')
+        self.assertEqual(self._from_list(self._po())['res_model'], 'clickerp.approval.request')
+
+    def test_list_action_explains_when_nothing_can_be_sent(self):
+        with self.assertRaisesRegex(UserError, 'gerbang'):
+            self._from_list(self._po() | self._po())
+
+    def test_every_list_action_covers_all_rows(self):
+        for name in ('po', 'batch', 'run', 'eco'):
+            self.assertNotIn('[:1]', self.env.ref(f'clickerp_roles.action_server_request_approval_{name}').code, name)
+
     def test_03_refusal_allows_new_request(self):
         self._gate('clickerp_roles.gate_purchase')
         po = self._po()

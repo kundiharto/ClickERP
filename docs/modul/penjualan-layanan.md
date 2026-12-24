@@ -189,6 +189,7 @@ Rumus, aturan skor, dan izin: [Laporan Penjualan & Pemasaran](../laporan-penjual
 1. Buat penawaran dan pilih plan berulangnya.
 2. Konfirmasi; langganan mulai berjalan dan ditagih tiap periode.
 3. Gunakan **Perpanjang**, **Upsell**, **Jeda**, atau **Tutup Langganan** sesuai kebutuhan.
+4. Bila penagihannya terhenti, penjual mendapat aktivitas berisi penyebabnya. Perbaiki, lalu klik **Keluarkan dari Pengecualian**. Tombol ini hanya untuk Administrator Langganan, jadi satu di antaranya ikut dikabari bila penjualnya tidak berhak.
 
 **Kemampuan**
 

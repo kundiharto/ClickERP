@@ -96,6 +96,7 @@ Dokumen, tanda tangan, persetujuan, pengetahuan, dan jadwal tim di satu tempat.
 3. Berhalangan? Klik **Delegasikan** dan pilih rekan. Nama Anda tetap tercatat.
 4. Administrator dapat memasang gerbang agar transaksi tertentu menunggu persetujuan.
 5. Pada transaksi yang bergerbang, klik **Minta Persetujuan** di formulirnya. Statusnya tampil di bilah atas.
+6. Untuk beberapa pembelian, batch pembayaran, batch gaji, atau ECO sekaligus, centang barisnya di daftar, lalu **Tindakan ▸ Minta Persetujuan**. Baris yang dilewati disebutkan beserta alasannya.
 
 **Kemampuan**
 

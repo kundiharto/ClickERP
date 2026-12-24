@@ -105,7 +105,10 @@ Merencanakan, mengerjakan, dan mengawasi produksi. Untuk pemindaian stok, lihat 
 
 1. Klik **Ajukan ECO** dari BoM.
 2. Buat revisi BoM dan bandingkan perubahannya.
-3. Setelah disetujui, terapkan sekarang atau sesuai jadwal.
+3. Pindahkan ke tahap berikutnya dengan **Tahap Berikutnya** atau geser kartunya. Penyetujunya mendapat aktivitas.
+4. Setelah disetujui, terapkan sekarang atau sesuai jadwal.
+
+Tahap yang punya persetujuan wajib tidak bisa dilewati. ECO yang dimundurkan, atau dibatalkan lalu dikembalikan ke draf, harus disetujui ulang. Bila penyetujunya tidak ditentukan di **Konfigurasi ▸ PLM**, semua Manajer Manufaktur dikabari dan satu keputusan sudah cukup.
 
 **Kemampuan**
 
