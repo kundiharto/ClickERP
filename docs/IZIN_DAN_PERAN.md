@@ -20,10 +20,10 @@ Dibuat pada gelombang 1 perbaikan audit (temuan I-03, C-02). Modul: `clickerp_ro
 | **Supervisor Produksi** | Manufaktur, Inventori, Mutu (petugas), Planning (pengguna) |
 | **Manajer Produksi** | Supervisor + manajer Manufaktur, Inventori, Mutu |
 | **Staf SDM** | Karyawan (officer), Cuti (officer), Payroll (petugas, termasuk memulai Pay Run), Appraisal (petugas), Planning, Sign. Tanpa Perekrutan dan Absensi |
-| **Manajer SDM** | Staf SDM + manajer Karyawan, Cuti, Payroll, Appraisal, Planning, **Perekrutan, Absensi** |
+| **Manajer SDM** | Staf SDM + manajer Karyawan, Cuti, Payroll, Appraisal, Planning, **Perekrutan, Absensi**. Mengelola aturan Insights bidang SDM |
 | **Agen Layanan Pelanggan** | Helpdesk (agen), Proyek/Layanan Lapangan (pengguna), Planning, Janji Temu, pembuatan kontak, **CS Ringkasan Terbatas** |
 | **Manajer Layanan** | Agen + manajer Helpdesk, Proyek, Planning, Janji Temu |
-| **Direktur atau Pemilik** | Kinerja seluruh perusahaan, kebijakan SLA dan profil KPI, target, serta keputusan koreksi. Tidak membuka dokumen penjualan, gaji, atau Pengaturan; gabungkan dengan peran lain bila perlu |
+| **Direktur atau Pemilik** | Kinerja seluruh perusahaan, kebijakan SLA dan profil KPI, target, serta keputusan koreksi. Tidak membuka dokumen penjualan, gaji, atau Pengaturan; gabungkan dengan peran lain bila perlu. Mengelola semua aturan Insights dan melihat rekomendasi organisasi, terbatas pada dokumen yang boleh dibacanya |
 | **Administrator ClickERP** | Seluruh peran di atas + manajer Penjualan, Langganan, Pembelian, Akuntansi, Pemasaran, Persetujuan, Dokumen, Sign, Survei, **Penyetuju Harga** (memuat Override Tingkat 1 dan 2), dan **menu Pengaturan penuh** (`base.group_system`). Pengguna `admin` otomatis memilikinya. |
 
 **Risiko Administrator ClickERP.** Sejak Desember 2026 peran ini adalah administrator sistem: dapat mengubah hak siapa pun (termasuk dirinya), memasang atau mencopot modul, membaca kunci layanan dan server email, serta mengubah data teknis. Berikan hanya kepada orang yang memang mengelola sistem, bukan sebagai jalan pintas "bisa semua". Manajer bisnis cukup memakai gabungan peran manajer.

@@ -17,7 +17,9 @@ Aturan yang membuat modul ClickERP bekerja sebagai satu sistem (hasil audit inte
 | Memanggil model AI | `clickerp.ai.service.complete / ask_text / ask_json(purpose, ...)` | Wajib: log audit, kuota, penyamaran data pribadi. Tes melarang `_get_provider` langsung |
 | Mengirim email | `mail.template` + `template.clickerp_send(record, email_to, **ctx)` | Layout bermerek; tes melarang `mail.mail.create` tertulis |
 | Pengukuran kinerja | `clickerp.work.source.mixin` dari `clickerp_performance`: isi `_work_fields`, `_work_codes()`, dan `_work_state()` | Dipasang di `clickerp_roles/models/work_hooks.py`; dokumen baru tidak perlu isian tambahan |
-| Rekomendasi proaktif | `@rule(code, [model...])` dari `clickerp_insights` | Lihat `clickerp_roles/models/insight_rules.py` |
+| Rekomendasi per dokumen | `add_subject`, `add_fact`, `add_process`, `add_relations` di `clickerp_roles/models/insight_catalog.py` dan `insight_processes.py` | Setelah terdaftar, dokumennya bisa dipakai di Rule Studio. [Rujukan teknis](insights/TEKNIS.md) |
+| Ringkasan rekomendasi | `@rule(code, [model...])` dari `clickerp_insights` | Lihat `clickerp_roles/models/insight_rules.py` |
+| Tindakan dari rekomendasi | `@action(kode, inputs=[...])` atau `add_workflow(model, tombol, label, sensitive=...)` | Yang sensitif selalu lewat persetujuan |
 | Aksi yang boleh diusulkan AI | `METHOD_WHITELIST` (diperluas di `clickerp_roles/models/bridges.py`) | AI tidak boleh menyetujui/menolak persetujuan |
 | Peristiwa untuk Otomasi Pemasaran | `marketing.campaign._trigger_event(kind, partner)` + `event_type` via `selection_add` | Bawaan: langganan, keranjang, pembelian, tiket ditutup, janji temu dikonfirmasi, dokumen ditandatangani |
 

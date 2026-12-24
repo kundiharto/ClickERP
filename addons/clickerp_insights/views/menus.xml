@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_page_inbox" model="ir.actions.client"><field name="name">Rekomendasi</field><field name="tag">clickerp_insights.workspace</field><field name="params" eval="{'page': 'inbox'}"/></record>
+    <record id="action_page_priority" model="ir.actions.client"><field name="name">Prioritas</field><field name="tag">clickerp_insights.workspace</field><field name="params" eval="{'page': 'priority'}"/></record>
+    <record id="action_page_analytics" model="ir.actions.client"><field name="name">Analitik</field><field name="tag">clickerp_insights.workspace</field><field name="params" eval="{'page': 'analytics'}"/></record>
+    <record id="action_page_history" model="ir.actions.client"><field name="name">Riwayat</field><field name="tag">clickerp_insights.workspace</field><field name="params" eval="{'page': 'history'}"/></record>
+
+    <menuitem id="menu_root" name="Insights" sequence="2" web_icon="clickerp_insights,static/description/icon.png" groups="base.group_user"/>
+    <menuitem id="menu_inbox" name="Rekomendasi" parent="menu_root" sequence="10" action="action_page_inbox"/>
+    <menuitem id="menu_priority" name="Prioritas" parent="menu_root" sequence="20" action="action_page_priority"/>
+    <menuitem id="menu_analytics" name="Analitik" parent="menu_root" sequence="30" action="action_page_analytics"/>
+    <menuitem id="menu_history" name="Riwayat" parent="menu_root" sequence="40" action="action_page_history"/>
+    <menuitem id="menu_rules" name="Aturan" parent="menu_root" sequence="50" action="action_insight_rule" groups="group_insight_rule"/>
+    <menuitem id="menu_config" name="Konfigurasi" parent="menu_root" sequence="90" groups="group_insight_admin"/>
+    <menuitem id="menu_domains" name="Bidang dan Pemilik Proses" parent="menu_config" sequence="10" action="action_insight_domain"/>
+    <menuitem id="menu_actions" name="Tindakan yang Diizinkan" parent="menu_config" sequence="20" action="action_insight_action"/>
+    <menuitem id="menu_runs" name="Catatan Tindakan" parent="menu_config" sequence="30" action="action_insight_run"/>
+</odoo>

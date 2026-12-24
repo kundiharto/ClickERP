@@ -15,20 +15,26 @@ Bagian yang dipakai bersama oleh seluruh aplikasi. Asisten AI dibahas di [Penyed
 
 ## Rekomendasi proaktif
 
-`clickerp_insights` — Menyaring hal penting dan menyarankan langkah berikutnya.
+`clickerp_insights` — Menemukan masalah dan peluang di dokumen yang sedang berjalan, menjelaskan sebabnya, dan menyarankan satu tindakan.
 
-**Letak:** Ikon rekomendasi di bilah atas
+**Letak:** ikon lampu di bilah atas · menu **Insights**
 
 **Cara memakai**
 
-1. Buka daftar rekomendasi.
-2. Buka rekaman terkait dan tindak lanjuti, atau abaikan.
+1. Klik ikon lampu, atau buka **Insights ▸ Rekomendasi**.
+2. Pilih satu rekomendasi untuk melihat alasan, data pendukung, dan dokumen terkaitnya.
+3. Tekan tombol yang disarankan, **Tunda**, atau **Abaikan** dengan alasannya.
 
 **Kemampuan**
 
-- Mengikuti hak akses tiap pengguna
-- Disegarkan terjadwal
-- Mencakup persetujuan tertunda, faktur jatuh tempo, stok lambat, dan lainnya
+- Saran berbeda untuk penanggung jawab, atasannya, dan bagian yang sedang ditunggu
+- Mengikuti hak akses tiap pengguna, termasuk untuk data modal dan margin
+- Tindakan langsung dari rekomendasi; yang sensitif menunggu persetujuan
+- Aturan bisa dibuat tanpa kode, wajib lulus uji, dan punya riwayat versi
+- Riwayat dan analitik: proses yang mandek dan aturan yang sering diabaikan
+- Berjalan penuh tanpa AI
+
+[Panduan lengkap](../insights/README.md)
 
 ## Studio
 

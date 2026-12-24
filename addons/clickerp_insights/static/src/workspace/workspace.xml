@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="clickerp_insights.Item">
+        <button type="button" t-att-class="'ins-row ins-p-' + item.priority + (this.state.detailId === item.id ? ' ins-active' : '')" t-on-click="() => this.openDetail(item.id)">
+            <span class="ins-row-main">
+                <span class="ins-row-title"><i t-if="item.state === 'new'" class="ins-dot" title="Belum dilihat"/><b t-out="item.title"/></span>
+                <span t-if="item.guidance" class="ins-row-do" t-out="item.guidance"/>
+                <span class="ins-row-meta">
+                    <span t-if="item.document" t-out="item.document_type + ' ' + item.document"/>
+                    <span t-if="item.domain" t-out="item.domain"/>
+                    <span t-if="!item.mine" t-out="'Untuk ' + item.for"/>
+                    <span t-if="item.reason" t-out="item.reason"/>
+                    <span t-out="this.when(item.closed || item.found)"/>
+                </span>
+            </span>
+            <span class="ins-row-end">
+                <span t-att-class="'ins-tag ins-tag-' + item.priority" t-out="item.priority_label"/>
+                <small t-out="this.state.page === 'history' ? item.state_label : item.urgency_label"/>
+            </span>
+        </button>
+    </t>
+
+    <t t-name="clickerp_insights.Pager">
+        <div t-if="d.total > d.limit" class="ins-pager">
+            <button class="ck-btn ck-btn-sm" t-att-disabled="!d.offset" t-on-click="() => this.turn(-1)">Sebelumnya</button>
+            <span class="ck-muted"><t t-out="d.offset + 1"/>–<t t-out="d.offset + d.items.length"/> dari <t t-out="d.total"/></span>
+            <button class="ck-btn ck-btn-sm" t-att-disabled="d.offset + d.limit >= d.total" t-on-click="() => this.turn(1)">Berikutnya</button>
+        </div>
+    </t>
+
+    <t t-name="clickerp_insights.Analytics">
+        <div class="ins-cards">
+            <section t-foreach="d.cards" t-as="c" t-key="c.label" class="ck-card"><h2 t-out="c.label"/><div t-att-class="'ins-value' + (c.value === null ? ' ins-none' : '')"><t t-if="c.value === null">Belum ada data</t><t t-else=""><t t-out="c.value"/><t t-out="c.unit || ''"/></t></div><small class="ck-muted" t-out="c.note"/></section>
+        </div>
+        <section class="ck-card">
+            <div class="ck-card-head"><h2>Hambatan per proses</h2></div>
+            <p class="ck-muted">Dokumen berjalan yang boleh Anda baca. “Mandek” berarti melewati batas wajar tahapnya.</p>
+            <p t-if="!d.processes.length" class="ck-muted">Belum ada dokumen berjalan.</p>
+            <ul class="ins-bars">
+                <li t-foreach="d.processes" t-as="p" t-key="p.code">
+                    <span t-out="p.name"/>
+                    <span class="ins-track" t-att-title="p.stalled + ' mandek dari ' + p.open"><i t-att-style="this.width(p.stalled, p.open)" t-if="p.stalled"/></span>
+                    <span class="ins-end"><b t-out="p.stalled"/> dari <t t-out="p.open"/><t t-if="p.cut">+</t> mandek</span>
+                    <small t-if="p.worst" class="ck-muted">Terbanyak di tahap <t t-out="p.worst"/></small>
+                </li>
+            </ul>
+        </section>
+        <section class="ck-card">
+            <div class="ck-card-head"><h2>Mutu aturan</h2></div>
+            <p class="ck-muted">Aturan yang sering diabaikan biasanya perlu syarat yang lebih ketat.</p>
+            <p t-if="!d.rules.length" class="ck-muted">Belum ada rekomendasi dokumen pada rentang ini.</p>
+            <div t-else="" class="ins-table"><table>
+                <thead><tr><th>Aturan</th><th>Bidang</th><th>Dikirim</th><th>Masih aktif</th><th>Ditindaklanjuti</th><th>Selesai</th><th>Diabaikan</th></tr></thead>
+                <tbody><tr t-foreach="d.rules" t-as="r" t-key="r_index"><td t-out="r.name"/><td t-out="r.domain"/><td t-out="r.sent"/><td t-out="r.open"/><td t-out="r.acted"/><td t-out="r.resolved"/><td><span t-att-class="r.ignored_pct >= 50 ? 'ck-pill ck-pill-bad' : ''"><t t-out="r.ignored"/><t t-if="r.ignored"> (<t t-out="r.ignored_pct"/>%)</t></span></td></tr></tbody>
+            </table></div>
+        </section>
+        <section t-if="d.reasons.length" class="ck-card">
+            <div class="ck-card-head"><h2>Alasan diabaikan</h2></div>
+            <ul class="ins-bars"><li t-foreach="d.reasons" t-as="r" t-key="r.label"><span t-out="r.label"/><span class="ins-track ins-calm"><i t-att-style="this.width(r.count, this.most(d.reasons, 'count'))"/></span><span class="ins-end" t-out="r.count"/></li></ul>
+        </section>
+    </t>
+
+    <t t-name="clickerp_insights.Actions">
+        <t t-set="act" t-value="this.state.form"/>
+        <form t-if="act" class="ins-form" t-on-submit.prevent="() => this.run(act, this.state.values)">
+            <h3 t-out="act.name"/>
+            <p class="ck-muted"><t t-out="act.effect"/><t t-if="act.approval"> Tindakan ini baru berjalan setelah disetujui.</t></p>
+            <label t-foreach="act.inputs" t-as="input" t-key="input.name">
+                <span t-out="input.label"/>
+                <select t-if="input.type === 'user'" class="o_input" t-att-required="input.required" t-on-change="(ev) => this.setValue(input, ev.target.value)"><option value="">Pilih orang</option><option t-foreach="this.state.people" t-as="u" t-key="u.id" t-att-value="u.id" t-att-selected="u.id === this.state.values[input.name]" t-out="u.name"/></select>
+                <input t-else="" class="o_input" t-att-type="input.type === 'date' ? 'date' : 'text'" maxlength="200" t-att-required="input.required" t-att-value="this.state.values[input.name]" t-on-input="(ev) => this.setValue(input, ev.target.value)"/>
+            </label>
+            <div class="ins-buttons"><button type="submit" class="ck-btn ck-btn-primary" t-att-disabled="this.state.busy" t-out="act.approval ? 'Ajukan' : act.name"/><button type="button" class="ck-btn" t-on-click="() => (this.state.form = null)">Batal</button></div>
+        </form>
+        <t t-else="">
+            <div class="ins-buttons">
+                <button t-if="this.primary" type="button" class="ck-btn ck-btn-primary" t-att-disabled="this.state.busy" t-att-title="this.primary.effect" t-on-click="() => this.choose(this.primary)"><LucideIcon name="this.primary.icon" size="16"/><t t-out="this.primary.name"/></button>
+                <button t-foreach="this.others.filter((a) => !a.blocked)" t-as="a" t-key="a.code" type="button" class="ck-btn" t-att-disabled="this.state.busy" t-att-title="a.effect" t-on-click="() => this.choose(a)"><LucideIcon name="a.icon" size="16"/><t t-out="a.name"/></button>
+            </div>
+            <p t-if="this.primary and this.primary.approval" class="ck-muted">“<t t-out="this.primary.name"/>” perlu persetujuan dulu.</p>
+            <p t-foreach="this.others.filter((a) => a.blocked)" t-as="a" t-key="a.code" class="ck-muted"><t t-out="a.name"/>: <t t-out="a.blocked"/></p>
+        </t>
+    </t>
+
+    <t t-name="clickerp_insights.Drawer">
+        <t t-set="x" t-value="this.state.detail"/>
+        <aside class="ins-drawer" role="dialog" aria-label="Rincian rekomendasi">
+            <button type="button" class="ck-btn ck-btn-icon ck-btn-sm ins-close" aria-label="Tutup" title="Tutup" t-on-click="() => this.closeDetail()"><LucideIcon name="'x'" size="16"/></button>
+            <div t-if="!x" class="ck-skeleton" aria-label="Memuat"><i/><i/><i/><i/></div>
+            <t t-else="">
+                <header>
+                    <div class="ins-tags"><span t-att-class="'ins-tag ins-tag-' + x.priority" t-out="x.priority_label"/><span class="ins-tag" t-out="x.state_label"/><span t-if="x.domain" class="ins-tag" t-out="x.domain"/></div>
+                    <h2 t-out="x.title"/>
+                    <p t-if="x.body" t-out="x.body"/>
+                </header>
+
+                <section class="ins-do">
+                    <h3>Yang sebaiknya dilakukan</h3>
+                    <p t-if="x.guidance" t-out="x.guidance"/>
+                    <t t-if="x.can_act">
+                        <t t-if="x.actions.length" t-call="clickerp_insights.Actions"/>
+                        <button t-elif="x.summary and x.res_model" type="button" class="ck-btn ck-btn-primary" t-on-click="() => this.openSummary(x)">Tinjau daftarnya</button>
+                        <div class="ins-later">
+                            <button type="button" class="ck-link" t-att-aria-expanded="this.state.menu === 'snooze' ? 'true' : 'false'" t-on-click="() => (this.state.menu = this.state.menu === 'snooze' ? '' : 'snooze')">Tunda</button>
+                            <button type="button" class="ck-link" t-att-aria-expanded="this.state.menu === 'ignore' ? 'true' : 'false'" t-on-click="() => (this.state.menu = this.state.menu === 'ignore' ? '' : 'ignore')">Abaikan</button>
+                            <button t-if="x.ai" type="button" class="ck-link" t-on-click="() => this.askAi()">Tanya AI</button>
+                        </div>
+                        <div t-if="this.state.menu === 'snooze'" class="ins-choice"><button t-foreach="[1, 3, 7, 14]" t-as="n" t-key="n" type="button" class="ck-btn ck-btn-sm" t-on-click="() => this.snooze(n)"><t t-out="n"/> hari</button></div>
+                        <div t-if="this.state.menu === 'ignore'" class="ins-choice"><button t-foreach="this.reasons" t-as="r" t-key="r" type="button" class="ck-btn ck-btn-sm" t-on-click="() => this.ignore(r)" t-out="r"/></div>
+                    </t>
+                    <p t-else="" class="ck-muted"><t t-if="x.mine">Sudah ditutup. <t t-out="x.reason"/></t><t t-else="">Dikirim kepada <t t-out="x.for"/>. Hanya penerimanya yang bisa menindaklanjuti.</t></p>
+                </section>
+
+                <section>
+                    <h3>Mengapa penting</h3>
+                    <p t-if="x.impact" t-out="x.impact"/>
+                    <dl class="ins-facts">
+                        <t t-if="x.cause"><dt>Penyebab <i class="ins-basis" t-out="this.basis(x.cause_kind)"/></dt><dd t-out="x.cause"/></t>
+                        <t t-if="x.owner"><dt>Penanggung jawab</dt><dd t-out="x.owner"/></t>
+                        <t t-if="x.due"><dt>Tenggat</dt><dd t-out="this.day(x.due)"/></t>
+                        <t t-if="x.audience"><dt t-out="x.mine ? 'Dikirim kepada Anda sebagai' : 'Dikirim kepada penerimanya sebagai'"/><dd t-out="x.audience"/></t>
+                    </dl>
+                    <button t-if="x.ai and !this.state.explain" type="button" class="ck-link" t-on-click="() => this.explain()">Jelaskan dengan AI</button>
+                    <div t-if="this.state.explain" class="ins-explain"><p t-if="this.state.explain.busy">Menyusun penjelasan…</p><p t-out="this.state.explain.text"/><small class="ck-muted" t-out="this.state.explain.note"/></div>
+                </section>
+
+                <section t-if="x.evidence.length">
+                    <h3>Data pendukung</h3>
+                    <ul class="ins-evidence"><li t-foreach="x.evidence" t-as="e" t-key="e.fact" t-att-class="e.proof ? 'ins-proof' : ''">
+                        <span><t t-out="e.label"/> <i t-if="e.kind !== 'fact'" class="ins-basis" t-out="this.basis(e.kind)"/></span><b t-out="e.display"/>
+                        <button t-if="e.source and x.context and (e.source.model !== x.res_model or e.source.id !== x.res_id)" type="button" class="ck-link" t-on-click="() => this.openDocument(e.source.model, e.source.id)" t-out="e.source.name"/>
+                        <small t-if="e.detail" class="ck-muted" t-out="e.detail"/>
+                    </li></ul>
+                </section>
+
+                <t t-if="x.context">
+                    <t t-set="c" t-value="x.context"/>
+                    <section>
+                        <h3>Konteks bisnis</h3>
+                        <ol t-if="c.process" class="ins-steps" t-att-aria-label="c.process.name"><li t-foreach="c.process.steps" t-as="s" t-key="s_index" t-att-class="'ins-step-' + s.state" t-att-aria-current="s.state === 'current' ? 'step' : false" t-out="s.label"/></ol>
+                        <dl class="ins-facts"><t t-foreach="this.questions" t-as="q" t-key="q.key"><t t-if="c.answers[q.key] and c.answers[q.key].length"><dt t-out="q.label"/><dd><p t-foreach="c.answers[q.key]" t-as="a" t-key="a_index"><t t-if="a.note"><t t-out="a.note"/>: </t><t t-out="a.text"/> <i t-if="a.kind !== 'fact'" class="ins-basis" t-out="this.basis(a.kind)"/></p></dd></t></t></dl>
+                    </section>
+                    <section t-if="c.related.length or c.hidden">
+                        <h3>Dokumen terkait</h3>
+                        <ul class="ins-related"><li t-foreach="c.related" t-as="n" t-key="n.model + n.id"><button type="button" class="ck-link" t-on-click="() => this.openDocument(n.model, n.id)" t-out="n.type + ' ' + n.name"/><small class="ck-muted"><t t-out="n.relation"/><t t-if="n.via"> dari <t t-out="n.via"/></t><t t-if="n.stage">, <t t-out="n.stage"/></t></small><span t-if="n.blocks" class="ck-pill ck-pill-bad">Sedang ditunggu</span></li></ul>
+                        <p t-if="c.hidden" class="ck-muted"><t t-out="c.hidden"/> dokumen lain terkait, tetapi di luar hak akses Anda.</p>
+                    </section>
+                    <section t-foreach="[['approval', 'Persetujuan'], ['sla', 'Tenggat dan SLA'], ['communication', 'Komunikasi'], ['activities', 'Aktivitas terbuka'], ['history', 'Riwayat dokumen']]" t-as="part" t-key="part[0]">
+                        <t t-if="c.sections[part[0]] and c.sections[part[0]].length"><h3 t-out="part[1]"/><ul class="ins-log"><li t-foreach="c.sections[part[0]]" t-as="r" t-key="r_index"><span t-att-class="r.late ? 'ck-bad' : ''" t-out="r.text"/><small class="ck-muted"><t t-out="this.note(r)"/></small></li></ul></t>
+                    </section>
+                </t>
+
+                <section t-if="x.log.length">
+                    <h3>Garis waktu rekomendasi</h3>
+                    <ul class="ins-log ins-timeline"><li t-foreach="x.log" t-as="l" t-key="l_index"><LucideIcon name="this.logIcon(l.kind)" size="14"/><span t-out="l.text"/><small class="ck-muted"><t t-out="this.note(l)"/></small></li></ul>
+                </section>
+                <footer class="ck-muted">Dari aturan “<t t-out="x.rule.name"/>”<t t-if="x.rule.version"> versi <t t-out="x.rule.version"/>: <t t-out="x.rule.text"/></t></footer>
+            </t>
+        </aside>
+    </t>
+
+    <t t-name="clickerp_insights.Workspace">
+        <div class="o_action ck-dashboard ins-page h-100 d-flex flex-column" t-on-keydown="(ev) => this.onKeydown(ev)">
+            <div class="ins-body">
+            <div class="ck-scroll"><div class="ck-page">
+                <t t-set="d" t-value="this.state.data"/>
+                <div class="ck-toolbar">
+                    <div class="ck-greeting"><h1>Insights</h1></div>
+                    <div class="ck-segment ck-views" role="group" aria-label="Halaman"><button t-foreach="this.tabs" t-as="tab" t-key="tab.key" type="button" t-att-aria-pressed="this.state.page === tab.key ? 'true' : 'false'" t-on-click="() => this.show(tab.key)" t-out="tab.label"/></div>
+                    <button t-if="d and d.can_rules" class="ck-btn ck-btn-sm ins-rules" t-on-click="() => this.openRules()">Atur aturan</button>
+                </div>
+                <div t-if="d" class="ins-filters">
+                    <div t-if="d.scopes.length > 1" class="ck-segment" role="group" aria-label="Cakupan"><button t-foreach="d.scopes" t-as="s" t-key="s.key" type="button" t-att-aria-pressed="this.state.params.scope === s.key ? 'true' : 'false'" t-on-click="() => this.filter('scope', s.key)" t-out="s.label"/></div>
+                    <select t-if="['inbox', 'history'].includes(this.state.page)" class="ck-select" aria-label="Prioritas" t-on-change="(ev) => this.filter('priority', ev.target.value)"><option value="">Semua prioritas</option><option t-foreach="d.priorities" t-as="p" t-key="p[0]" t-att-value="p[0]" t-att-selected="this.state.params.priority === p[0]" t-out="p[1]"/></select>
+                    <select class="ck-select" aria-label="Bidang" t-on-change="(ev) => this.filter('domain', ev.target.value)"><option value="">Semua bidang</option><option t-foreach="d.domains" t-as="p" t-key="p.key" t-att-value="p.key" t-att-selected="this.state.params.domain === p.key" t-out="p.label"/></select>
+                    <select t-if="['inbox', 'history'].includes(this.state.page)" class="ck-select" aria-label="Status" t-on-change="(ev) => this.filter('state', ev.target.value)"><option value="" t-out="this.state.page === 'history' ? 'Semua yang ditutup' : 'Perlu perhatian'"/><option t-foreach="d.states" t-as="p" t-key="p[0]" t-att-value="p[0]" t-att-selected="this.state.params.state === p[0]" t-out="p[1]"/></select>
+                    <select t-if="this.state.page === 'analytics'" class="ck-select" aria-label="Rentang" t-on-change="(ev) => this.filter('days', parseInt(ev.target.value))"><option t-foreach="[30, 90, 365]" t-as="n" t-key="n" t-att-value="n" t-att-selected="d.days === n"><t t-out="n"/> hari terakhir</option></select>
+                    <input t-if="['inbox', 'history'].includes(this.state.page)" type="search" class="ck-select ins-search" placeholder="Cari" aria-label="Cari rekomendasi" t-att-value="this.state.params.search || ''" t-on-change="(ev) => this.filter('search', ev.target.value)"/>
+                    <button t-if="this.hasFilter" type="button" class="ck-link" t-on-click="() => this.clearFilters()">Hapus saringan</button>
+                </div>
+
+                <div t-if="this.state.error" class="ck-card" role="alert"><div class="ck-state"><p t-out="this.state.error"/><button class="ck-btn" t-on-click="() => this.load()">Coba lagi</button></div></div>
+                <div t-if="this.state.loading and !d" class="ck-card" aria-busy="true"><div class="ck-skeleton" aria-label="Memuat"><i/><i/><i/><i/></div></div>
+
+                <div t-if="d" t-att-class="'ins-content' + (this.state.loading ? ' ins-busy' : '')">
+                    <p t-if="d.cut" class="ck-muted">Datanya sangat banyak, jadi hanya 1.500 rekomendasi teratas yang dihitung. Persempit saringannya.</p>
+                    <t t-if="d.page === 'inbox' or d.page === 'history'">
+                        <div t-if="d.items.length" class="ck-card ins-list"><t t-foreach="d.items" t-as="item" t-key="item.id"><t t-call="clickerp_insights.Item"/></t></div>
+                        <div t-else="" class="ck-card"><div class="ck-state"><LucideIcon name="'circle-check'" size="28"/><p t-if="this.hasFilter">Tidak ada yang cocok dengan saringan ini.</p><p t-elif="d.page === 'history'">Belum ada rekomendasi yang ditutup.</p><p t-else="">Tidak ada yang perlu ditindaklanjuti sekarang.</p></div></div>
+                        <t t-call="clickerp_insights.Pager"/>
+                    </t>
+                    <div t-elif="d.page === 'priority'" class="ins-board">
+                        <section t-foreach="d.columns" t-as="col" t-key="col.key" class="ck-card">
+                            <div class="ck-card-head"><h2 t-out="col.label"/><span class="ck-pill ck-pill-neutral" t-out="col.total"/></div>
+                            <p t-if="!col.items.length" class="ck-muted">Kosong</p>
+                            <t t-foreach="col.items" t-as="item" t-key="item.id"><t t-call="clickerp_insights.Item"/></t>
+                            <small t-if="col.total > col.items.length" class="ck-muted"><t t-out="col.total - col.items.length"/> lagi ada di tab Rekomendasi</small>
+                        </section>
+                    </div>
+                    <t t-elif="d.page === 'analytics'" t-call="clickerp_insights.Analytics"/>
+                </div>
+            </div></div>
+            <t t-if="this.state.detailId" t-call="clickerp_insights.Drawer"/>
+            </div>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="privilege_insight" model="res.groups.privilege">
+        <field name="name">Insights</field>
+        <field name="sequence">64</field>
+        <field name="category_id" ref="base.module_category_productivity"/>
+    </record>
+    <record id="group_insight_org" model="res.groups">
+        <field name="name">Insights: Lihat Organisasi</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">Melihat rekomendasi orang lain di seluruh organisasi, tetap hanya untuk dokumen yang memang boleh dibacanya.</field>
+    </record>
+    <record id="group_insight_rule" model="res.groups">
+        <field name="name">Pengelola Aturan</field>
+        <field name="sequence">10</field>
+        <field name="privilege_id" ref="privilege_insight"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">Membuat dan mengubah aturan rekomendasi, hanya pada bidang bisnis yang dipegangnya.</field>
+    </record>
+    <record id="group_insight_admin" model="res.groups">
+        <field name="name">Administrator Insights</field>
+        <field name="sequence">20</field>
+        <field name="privilege_id" ref="privilege_insight"/>
+        <field name="implied_ids" eval="[(4, ref('group_insight_rule')), (4, ref('group_insight_org'))]"/>
+        <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        <field name="comment">Mengelola aturan di semua bidang, pemilik proses, dan tindakan yang diizinkan.</field>
+    </record>
+</odoo>

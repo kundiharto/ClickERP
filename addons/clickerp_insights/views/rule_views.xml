@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_insight_rule_list" model="ir.ui.view">
+        <field name="name">clickerp.insight.rule.list</field>
+        <field name="model">clickerp.insight.rule</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state in ('paused', 'retired')">
+                <field name="name"/>
+                <field name="domain_id"/>
+                <field name="subject" optional="show"/>
+                <field name="kind" optional="hide"/>
+                <field name="severity" widget="badge" decoration-danger="severity == 'critical'" decoration-warning="severity == 'warning'" decoration-info="severity == 'info'"/>
+                <field name="live_count"/>
+                <field name="last_run_at" optional="hide"/>
+                <field name="last_result" optional="show"/>
+                <field name="state" widget="badge" decoration-success="state == 'active'" decoration-warning="state == 'paused'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_insight_rule_search" model="ir.ui.view">
+        <field name="name">clickerp.insight.rule.search</field>
+        <field name="model">clickerp.insight.rule</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="domain_id"/>
+                <filter name="custom" string="Rule Studio" domain="[('kind', '=', 'custom')]"/>
+                <filter name="code" string="Bawaan program" domain="[('kind', '=', 'code')]"/>
+                <separator/>
+                <filter name="active_rules" string="Aktif" domain="[('state', '=', 'active')]"/>
+                <filter name="draft" string="Draf" domain="[('state', '=', 'draft')]"/>
+                <filter name="group_domain" string="Bidang" context="{'group_by': 'domain_id'}"/>
+                <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_insight_rule_form" model="ir.ui.view">
+        <field name="name">clickerp.insight.rule.form</field>
+        <field name="model">clickerp.insight.rule</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_activate" type="object" string="Aktifkan" class="btn-primary" invisible="state == 'active' and not has_changes or not id"/>
+                    <button name="action_make_tests" type="object" string="Buat Contoh Uji" invisible="kind == 'code' or not id"/>
+                    <button name="action_run_tests" type="object" string="Jalankan Uji" invisible="kind == 'code' or not test_ids"/>
+                    <button name="action_simulate" type="object" string="Coba pada Data Nyata" invisible="kind == 'code' or not id"/>
+                    <button name="action_pause" type="object" string="Jeda" invisible="state != 'active'"/>
+                    <button name="action_retire" type="object" string="Hentikan" invisible="kind == 'code' or state not in ('active', 'paused')" confirm="Aturan dihentikan dan rekomendasinya ditutup. Riwayatnya tetap ada. Lanjutkan?"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,active"/>
+                </header>
+                <div class="alert alert-info mb-0" role="status" invisible="not has_changes">Ada perubahan yang belum berlaku. Mesin masih memakai versi aktif sampai Anda menekan Aktifkan.</div>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_live" type="object" class="oe_stat_button" icon="lightbulb" invisible="state == 'draft'"><field name="live_count" widget="statinfo" string="Aktif"/></button>
+                    </div>
+                    <div class="oe_title"><h1><field name="name" placeholder="Misalnya: Inquiry siap tetapi belum ditawarkan" readonly="kind == 'code'"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="kind" invisible="1"/>
+                            <field name="has_changes" invisible="1"/>
+                            <field name="version_ids" invisible="1"/>
+                            <field name="subject" required="kind == 'custom'" readonly="kind == 'code' or state != 'draft'"/>
+                            <field name="domain_id" readonly="1" force_save="1"/>
+                        </group>
+                        <group>
+                            <field name="severity" readonly="kind == 'code'"/>
+                            <field name="description" readonly="kind == 'code'"/>
+                            <field name="last_result" invisible="not last_result"/>
+                        </group>
+                    </group>
+                    <notebook invisible="kind == 'code'">
+                        <page string="Syarat" name="conditions">
+                            <p class="text-muted" invisible="subject">Pilih dokumen yang diperiksa dulu, lalu tambahkan syaratnya.</p>
+                            <field name="conditions" widget="insight_conditions" nolabel="1" invisible="not subject"/>
+                            <field name="condition_text" invisible="1"/>
+                            <group><field name="needs"/></group>
+                        </page>
+                        <page string="Kalimat" name="texts">
+                            <group>
+                                <field name="title" placeholder="Misalnya: {name} mandek {stage_days} hari"/>
+                                <field name="body" placeholder="Satu atau dua kalimat yang menjelaskan keadaannya"/>
+                                <field name="impact" placeholder="Misalnya: Pelanggan bisa pindah ke pemasok lain"/>
+                                <field name="cause" placeholder="Otomatis: dicari dari dokumen yang sedang ditunggu"/>
+                                <field name="placeholder_help" readonly="1"/>
+                            </group>
+                        </page>
+                        <page string="Penerima dan Tindakan" name="audience">
+                            <field name="audience_ids">
+                                <list><field name="sequence" widget="handle"/><field name="kind"/><field name="group_id" optional="hide"/><field name="guidance"/><field name="action_id"/><field name="alternative_ids" widget="many2many_tags"/></list>
+                                <form>
+                                    <group>
+                                        <group><field name="kind"/><field name="group_id" invisible="kind != 'group'" required="kind == 'group'"/><field name="user_id" invisible="kind != 'user'" required="kind == 'user'"/></group>
+                                        <group><field name="action_id" options="{'no_create': True}"/><field name="alternative_ids" widget="many2many_tags" options="{'no_create': True}"/><field name="workflow" placeholder="Misalnya: action_quick_quote"/></group>
+                                    </group>
+                                    <group><field name="guidance" placeholder="Misalnya: Buat penawaran dari inquiry ini"/></group>
+                                </form>
+                            </field>
+                        </page>
+                        <page string="Kasus Uji" name="tests">
+                            <p class="text-muted">Aturan baru aktif bila contoh yang seharusnya memenuhi syarat dan yang seharusnya tidak sama-sama lulus.</p>
+                            <field name="test_ids">
+                                <list decoration-danger="checked_at and not passed"><field name="name"/><field name="given_text"/><field name="expected"/><field name="passed"/><field name="checked_at" optional="hide"/></list>
+                                <form><group><field name="name"/><field name="expected"/><field name="passed"/></group><field name="given" widget="insight_given"/></form>
+                            </field>
+                        </page>
+                        <page string="Waktu dan Batas" name="limits">
+                            <group>
+                                <group string="Pemeriksaan"><field name="trigger"/><field name="schedule_hours" invisible="trigger == 'event'"/><field name="due_fact" placeholder="Kode data bertipe tanggal"/><field name="date_from"/><field name="date_to"/></group>
+                                <group string="Supaya Tidak Berlebihan"><field name="cooldown_hours"/><field name="expire_days"/><field name="dismiss_days"/><field name="max_per_user"/><field name="suppress_ids" widget="many2many_tags" options="{'no_create': True}"/></group>
+                                <group><field name="company_id" placeholder="Semua perusahaan" groups="base.group_multi_company"/><field name="code"/></group>
+                            </group>
+                        </page>
+                        <page string="Riwayat Versi" name="versions" invisible="not version_ids">
+                            <field name="version_ids"><list><field name="number"/><field name="state" widget="badge" decoration-success="state == 'active'"/><field name="summary"/><field name="activated_by"/><field name="activated_at"/><button name="action_restore" type="object" string="Pakai Lagi" confirm="Isi versi ini disalin ke formulir dan belum berlaku sampai Anda menekan Aktifkan. Lanjutkan?"/></list></field>
+                        </page>
+                    </notebook>
+                    <p class="text-muted" invisible="kind != 'code'">Aturan ini bagian dari program dan dihitung dengan hak akses tiap pengguna. Di sini Anda bisa menjedanya bila tidak diperlukan.</p>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_insight_rule" model="ir.actions.act_window">
+        <field name="name">Aturan Rekomendasi</field>
+        <field name="res_model">clickerp.insight.rule</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_active_rules': 0}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Belum ada aturan di sini</p><p>Aturan memeriksa dokumen dan mengirim saran kepada orang yang tepat. Klik Baru, pilih dokumennya, lalu susun syaratnya tanpa menulis kode.</p></field>
+    </record>
+
+    <record id="view_insight_version_form" model="ir.ui.view">
+        <field name="name">clickerp.insight.rule.version.form</field>
+        <field name="model">clickerp.insight.rule.version</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <header><button name="action_restore" type="object" string="Pakai Lagi" confirm="Isi versi ini disalin ke formulir aturan dan belum berlaku sampai diaktifkan. Lanjutkan?"/><field name="state" widget="statusbar"/></header>
+                <sheet><group><group><field name="rule_id"/><field name="number"/></group><group><field name="activated_by"/><field name="activated_at"/></group></group><field name="summary"/></sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

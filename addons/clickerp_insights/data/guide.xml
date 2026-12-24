@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Panduan pengguna (standar: docs/STANDAR_PANDUAN_PENGGUNA.md) -->
+    <record id="guide_insight_rule_draft" model="clickerp.guide.rule">
+        <field name="code">guide_insight_rule_draft</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.insight.rule')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('kind', '=', 'custom'), ('state', '=', 'draft'), ('test_ids', '=', False)]</field>
+        <field name="level">action</field>
+        <field name="title">Susun aturan, lalu buat contoh ujinya</field>
+        <field name="body">Belum ada yang dikirim selama masih draf.</field>
+        <field name="steps">Tab “Syarat”: pilih data dan batasnya.
+Tab “Kalimat”: tulis masalahnya.
+Tab “Penerima dan Tindakan”: pilih siapa yang diberi tahu.
+Klik “Buat Contoh Uji”.</field>
+        <field name="highlight_buttons">action_make_tests</field>
+    </record>
+    <record id="guide_insight_rule_ready" model="clickerp.guide.rule">
+        <field name="code">guide_insight_rule_ready</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.insight.rule')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('kind', '=', 'custom'), ('state', '=', 'draft'), ('test_ids', '!=', False)]</field>
+        <field name="level">action</field>
+        <field name="title">Periksa contohnya, lalu aktifkan</field>
+        <field name="steps">Tab “Kasus Uji”: pastikan hasilnya memang yang Anda inginkan.
+Klik “Coba pada Data Nyata” untuk melihat dokumen yang terkena.
+Klik “Aktifkan”.</field>
+        <field name="highlight_buttons">action_simulate,action_activate</field>
+    </record>
+    <record id="guide_insight_rule_active" model="clickerp.guide.rule">
+        <field name="code">guide_insight_rule_active</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.insight.rule')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'active')]</field>
+        <field name="level">success</field>
+        <field name="title">Aturan berjalan</field>
+        <field name="body">Perubahan isi baru berlaku setelah diaktifkan lagi sebagai versi baru.</field>
+        <field name="steps">Terlalu banyak atau tidak berguna? Klik “Jeda”.</field>
+        <field name="highlight_buttons">action_pause</field>
+    </record>
+    <record id="guide_insight_rule_paused" model="clickerp.guide.rule">
+        <field name="code">guide_insight_rule_paused</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.insight.rule')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'paused')]</field>
+        <field name="level">warning</field>
+        <field name="title">Aturan dijeda, tidak ada rekomendasi baru</field>
+        <field name="steps">Klik “Aktifkan” untuk menjalankannya lagi.</field>
+        <field name="highlight_buttons">action_activate</field>
+    </record>
+    <record id="guide_insight_rule_retired" model="clickerp.guide.rule">
+        <field name="code">guide_insight_rule_retired</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.insight.rule')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'retired')]</field>
+        <field name="level">info</field>
+        <field name="title">Aturan sudah dihentikan</field>
+        <field name="body">Riwayat rekomendasinya tetap tersimpan.</field>
+    </record>
+    <record id="guide_insight_rule_screen" model="clickerp.guide.rule">
+        <field name="code">guide_insight_rule_screen</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.insight.rule')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Aturan rekomendasi</field>
+        <field name="body">Aturan memeriksa dokumen, lalu mengirim saran kepada orang yang tepat. Penerima hanya mendapat saran tentang dokumen yang boleh dibacanya.</field>
+    </record>
+    <record id="guide_insight_version" model="clickerp.guide.rule">
+        <field name="code">guide_insight_version</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.insight.rule.version')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', 'in', ('active', 'superseded'))]</field>
+        <field name="level">info</field>
+        <field name="title">Versi aturan tidak bisa diubah</field>
+        <field name="body">Ini salinan tetap yang menjadi rujukan rekomendasi. Klik “Pakai Lagi” untuk menyalinnya ke formulir aturan.</field>
+        <field name="highlight_buttons">action_restore</field>
+    </record>
+    <record id="guide_insight_run_waiting" model="clickerp.guide.rule">
+        <field name="code">guide_insight_run_waiting</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.insight.action.run')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'waiting')]</field>
+        <field name="level">warning</field>
+        <field name="title">Menunggu persetujuan</field>
+        <field name="body">Tindakan ini berjalan otomatis setelah disetujui, dengan izin dan kondisi yang diperiksa ulang.</field>
+    </record>
+    <record id="guide_insight_run_done" model="clickerp.guide.rule">
+        <field name="code">guide_insight_run_done</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.insight.action.run')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'done')]</field>
+        <field name="level">success</field>
+        <field name="title">Tindakan berhasil dijalankan</field>
+    </record>
+    <record id="guide_insight_run_failed" model="clickerp.guide.rule">
+        <field name="code">guide_insight_run_failed</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.insight.action.run')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', 'in', ('failed', 'refused', 'cancelled'))]</field>
+        <field name="level">info</field>
+        <field name="title">Tindakan tidak dijalankan</field>
+        <field name="body">Alasannya ada di “Keterangan”. Dokumennya tidak berubah. Ulangi dari rekomendasinya bila masih perlu.</field>
+    </record>
+</odoo>

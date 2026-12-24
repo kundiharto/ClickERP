@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="clickerp_insights.Conditions">
+        <t t-set="v" t-value="this.value"/><t t-set="ro" t-value="this.props.readonly"/>
+        <div class="ins-builder">
+            <div t-if="v.groups.length > 1" class="ins-joiner">
+                <label>Kelompok syarat digabung dengan</label>
+                <select class="o_input" aria-label="Gabungan kelompok" t-att-disabled="ro" t-on-change="(ev) => this.change((x) => (x.match = ev.target.value))"><option value="all" t-att-selected="v.match !== 'any'">semua harus terpenuhi</option><option value="any" t-att-selected="v.match === 'any'">salah satu cukup</option></select>
+            </div>
+            <section t-foreach="v.groups" t-as="group" t-key="group_index" class="ins-group">
+                <header>
+                    <select class="o_input" aria-label="Gabungan syarat" t-att-disabled="ro" t-on-change="(ev) => this.change((x) => (x.groups[group_index].match = ev.target.value))"><option value="all" t-att-selected="group.match !== 'any'">Semua syarat ini terpenuhi</option><option value="any" t-att-selected="group.match === 'any'">Salah satu syarat ini terpenuhi</option></select>
+                    <label class="ins-check"><input type="checkbox" t-att-checked="group.negate" t-att-disabled="ro" t-on-change="(ev) => this.change((x) => (x.groups[group_index].negate = ev.target.checked))"/> Kebalikannya</label>
+                    <button t-if="!ro and v.groups.length > 1" type="button" class="btn btn-link btn-sm" t-on-click="() => this.removeGroup(group_index)">Hapus kelompok</button>
+                </header>
+                <p t-if="!group.items.length" class="text-muted">Belum ada syarat di kelompok ini.</p>
+                <div t-foreach="group.items" t-as="item" t-key="item_index" class="ins-item">
+                    <t t-set="fact" t-value="this.fact(item.fact)"/><t t-set="op" t-value="this.operator(item)"/>
+                    <select class="o_input ins-fact" aria-label="Data" t-att-disabled="ro" t-on-change="(ev) => this.setFact(group_index, item_index, ev.target.value)">
+                        <option t-if="!fact" value="" selected="selected">Data tidak tersedia</option>
+                        <option t-foreach="this.state.facts" t-as="f" t-key="f.code" t-att-value="f.code" t-att-selected="f.code === item.fact" t-out="f.label"/>
+                    </select>
+                    <select class="o_input ins-op" aria-label="Perbandingan" t-att-disabled="ro" t-on-change="(ev) => this.setOp(group_index, item_index, ev.target.value)"><option t-foreach="this.operators(item)" t-as="o" t-key="o.op" t-att-value="o.op" t-att-selected="o.op === item.op" t-out="o.label"/></select>
+                    <t t-if="fact and op.needs_value">
+                        <div t-if="fact.family === 'selection'" class="ins-options"><button t-foreach="fact.selection" t-as="s" t-key="s[0]" type="button" t-att-class="'ins-chip' + ((item.value || []).includes(s[0]) ? ' ins-on' : '')" t-att-aria-pressed="(item.value || []).includes(s[0]) ? 'true' : 'false'" t-att-disabled="ro" t-on-click="() => this.toggleOption(group_index, item_index, s[0])" t-out="s[1]"/></div>
+                        <t t-elif="op.op === 'between'"><input class="o_input ins-number" type="number" step="any" aria-label="Batas bawah" t-att-value="item.value?.[0]" t-att-disabled="ro" t-on-change="(ev) => this.setBound(group_index, item_index, 0, this.number(ev.target.value))"/><span>sampai</span><input class="o_input ins-number" type="number" step="any" aria-label="Batas atas" t-att-value="item.value?.[1]" t-att-disabled="ro" t-on-change="(ev) => this.setBound(group_index, item_index, 1, this.number(ev.target.value))"/></t>
+                        <input t-elif="fact.family === 'text'" class="o_input" type="text" aria-label="Nilai" t-att-value="item.value" t-att-disabled="ro" t-on-change="(ev) => this.setValue(group_index, item_index, ev.target.value)"/>
+                        <t t-else="">
+                            <input t-if="!item.other" class="o_input ins-number" type="number" step="any" aria-label="Nilai" placeholder="Isi angka" t-att-value="item.value" t-att-disabled="ro" t-on-change="(ev) => this.setValue(group_index, item_index, this.number(ev.target.value))"/>
+                            <select t-if="op.comparable and this.peers(item).length" class="o_input ins-peer" aria-label="Bandingkan dengan" t-att-disabled="ro" t-on-change="(ev) => this.setPeer(group_index, item_index, ev.target.value)"><option value="">angka ini</option><option t-foreach="this.peers(item)" t-as="p" t-key="p.code" t-att-value="p.code" t-att-selected="p.code === item.other" t-out="p.label"/></select>
+                        </t>
+                    </t>
+                    <button t-if="!ro" type="button" class="btn btn-link btn-sm ins-remove" aria-label="Hapus syarat" title="Hapus syarat" t-on-click="() => this.removeItem(group_index, item_index)">×</button>
+                    <small t-if="fact and fact.help" class="text-muted ins-help" t-out="fact.help"/>
+                </div>
+                <button t-if="!ro and this.state.facts.length" type="button" class="btn btn-secondary btn-sm" t-on-click="() => this.addItem(group_index)">Tambah syarat</button>
+            </section>
+            <button t-if="!ro and this.state.facts.length" type="button" class="btn btn-link btn-sm" t-on-click="() => this.addGroup()">Tambah kelompok</button>
+        </div>
+    </t>
+
+    <t t-name="clickerp_insights.Given">
+        <div class="ins-builder">
+            <p t-if="!this.rows.length" class="text-muted">Susun syaratnya dulu, lalu isi keadaan contohnya di sini.</p>
+            <div t-foreach="this.rows" t-as="f" t-key="f.code" class="ins-item">
+                <label class="ins-fact" t-att-for="'given_' + f.code" t-out="f.label"/>
+                <select t-if="f.family === 'selection' or f.family === 'boolean'" class="o_input" t-att-id="'given_' + f.code" t-att-disabled="this.props.readonly" t-on-change="(ev) => this.set(f.code, f.family === 'boolean' ? { yes: true, no: false }[ev.target.value] ?? null : ev.target.value || null)">
+                    <option value="">kosong</option>
+                    <t t-if="f.family === 'boolean'"><option value="yes" t-att-selected="this.value[f.code] === true">ya</option><option value="no" t-att-selected="this.value[f.code] === false">tidak</option></t>
+                    <option t-foreach="f.selection" t-as="s" t-key="s[0]" t-att-value="s[0]" t-att-selected="this.value[f.code] === s[0]" t-out="s[1]"/>
+                </select>
+                <input t-else="" class="o_input" t-att-id="'given_' + f.code" t-att-type="{ numeric: 'number', date: 'date' }[f.family] || 'text'" step="any" t-att-value="f.family === 'date' ? (this.value[f.code] || '').slice(0, 10) : this.value[f.code]" t-att-disabled="this.props.readonly" t-on-change="(ev) => this.set(f.code, f.family === 'numeric' ? this.number(ev.target.value) : ev.target.value || null)"/>
+            </div>
+        </div>
+    </t>
+</templates>

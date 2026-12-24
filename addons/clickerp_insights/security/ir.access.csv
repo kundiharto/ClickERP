@@ -1,2 +1,24 @@
 id,name,model_id,group_id/id,operation,domain
 access_insight_own,Rekomendasi milik sendiri,clickerp.insight,base.group_user,r,"[('user_id', '=', user.id)]"
+access_insight_company,Rekomendasi per perusahaan,clickerp.insight,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_insight_log_own,Riwayat rekomendasi sendiri,clickerp.insight.log,base.group_user,r,"[('insight_id.user_id', '=', user.id)]"
+access_insight_run_own,Tindakan sendiri,clickerp.insight.action.run,base.group_user,r,"[('user_id', '=', user.id)]"
+access_insight_run_admin,Catatan tindakan,clickerp.insight.action.run,group_insight_admin,r,
+access_insight_run_company,Tindakan per perusahaan,clickerp.insight.action.run,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_insight_rule_read,Baca aturan,clickerp.insight.rule,group_insight_rule,r,
+access_insight_rule_owner,Aturan di bidangnya,clickerp.insight.rule,group_insight_rule,cud,"['|', ('domain_id.owner_ids', 'in', [user.id]), ('domain_id.manager_group_ids', 'in', user.all_group_ids.ids)]"
+access_insight_rule_admin,Semua aturan,clickerp.insight.rule,group_insight_admin,crud,
+access_insight_rule_company,Aturan per perusahaan,clickerp.insight.rule,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_insight_version_read,Baca versi,clickerp.insight.rule.version,group_insight_rule,r,
+access_insight_audience_read,Baca penerima,clickerp.insight.audience,group_insight_rule,r,
+access_insight_audience_owner,Penerima di bidangnya,clickerp.insight.audience,group_insight_rule,cud,"['|', ('rule_id.domain_id.owner_ids', 'in', [user.id]), ('rule_id.domain_id.manager_group_ids', 'in', user.all_group_ids.ids)]"
+access_insight_audience_admin,Semua penerima,clickerp.insight.audience,group_insight_admin,crud,
+access_insight_test_read,Baca kasus uji,clickerp.insight.rule.test,group_insight_rule,r,
+access_insight_test_owner,Kasus uji di bidangnya,clickerp.insight.rule.test,group_insight_rule,cud,"['|', ('rule_id.domain_id.owner_ids', 'in', [user.id]), ('rule_id.domain_id.manager_group_ids', 'in', user.all_group_ids.ids)]"
+access_insight_test_admin,Semua kasus uji,clickerp.insight.rule.test,group_insight_admin,crud,
+access_insight_domain_read,Baca bidang,clickerp.insight.domain,group_insight_rule,r,
+access_insight_domain_admin,Kelola bidang,clickerp.insight.domain,group_insight_admin,ru,
+access_insight_action_read,Baca tindakan,clickerp.insight.action,group_insight_rule,r,
+access_insight_action_admin,Kelola tindakan,clickerp.insight.action,group_insight_admin,ru,
+access_insight_transition_admin,Perpindahan tahap,clickerp.insight.transition,group_insight_admin,r,
+access_insight_transition_company,Perpindahan tahap per perusahaan,clickerp.insight.transition,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"

@@ -94,7 +94,7 @@
 | `clickerp_ai` | [Asisten AI](penyedia-ai.md) |
 | `clickerp_ai_native` | [AI-Native](ai-native.md) |
 | `clickerp_mcp` | [Sambungan Aplikasi AI](mcp.md) |
-| `clickerp_insights` | [Rekomendasi Proaktif](modul/fondasi.md#rekomendasi-proaktif) |
+| `clickerp_insights` | [Insights](insights/README.md) · [rujukan teknis](insights/TEKNIS.md) · [audit arsitektur](insights/CLICKERP_INSIGHTS_ARCHITECTURE_AUDIT.md) |
 | `clickerp_studio` | [Studio](modul/fondasi.md#studio) |
 | `clickerp_guide` | [Panduan Pengguna](modul/fondasi.md#panduan-pengguna) |
 | `clickerp_smartfill` | [Isian Cepat](modul/fondasi.md#isian-cepat) |

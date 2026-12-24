@@ -17,6 +17,7 @@ Keterangan bukti: **K** = masih terlihat di kode saat daftar ini disusun. **L** 
 - B1–B8: paket peran dan hak akses, termasuk modal dan margin yang tertutup bagi Staf Penjualan.
 - C1–C6: nama sistem inti, nama tombol di panduan, label dan email bawaan berbahasa Inggris, tema gelap, format angka dan tanggal, serta saringan bawaan.
 - Sambungan aplikasi AI lewat MCP (`clickerp_mcp`); panduan di [mcp.md](mcp.md).
+- Insights (`clickerp_insights`): rekomendasi per dokumen dengan alasan dan tindakan, Rule Studio, dan analitik; panduan di [insights/README.md](insights/README.md).
 - Kinerja Kerja (`clickerp_performance`): SLA, nilai kinerja, beban kerja, dan peta hambatan; persetujuan berurutan dan delegasi.
 
 ## C. Teks dan tampilan

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Kode menunjuk penangan di models/action.py. Tindakan tanpa penangan tidak bisa dijalankan. -->
+    <data noupdate="1">
+        <record id="action_open" model="clickerp.insight.action">
+            <field name="code">open</field><field name="name">Buka dokumen</field><field name="sequence">10</field><field name="icon">arrow-up-right</field>
+            <field name="description">Tidak mengubah apa pun.</field>
+        </record>
+        <record id="action_workflow" model="clickerp.insight.action">
+            <field name="code">workflow</field><field name="name">Jalankan tombol dokumen</field><field name="sequence">20</field><field name="icon">circle-check</field>
+            <field name="description">Menekan tombol dokumennya dengan hak Anda.</field>
+        </record>
+        <record id="action_message" model="clickerp.insight.action">
+            <field name="code">message</field><field name="name">Siapkan pesan</field><field name="sequence">30</field><field name="icon">message-circle</field>
+            <field name="description">Membuka draf. Pesan baru terkirim setelah Anda menekan Kirim.</field>
+        </record>
+        <record id="action_activity" model="clickerp.insight.action">
+            <field name="code">activity</field><field name="name">Buat aktivitas</field><field name="sequence">40</field><field name="icon">calendar-clock</field>
+            <field name="description">Menambah pengingat bertenggat di dokumennya.</field>
+        </record>
+        <record id="action_request_approval" model="clickerp.insight.action">
+            <field name="code">request_approval</field><field name="name">Minta persetujuan</field><field name="sequence">50</field><field name="icon">stamp</field>
+            <field name="description">Mengirim dokumen ke penyetuju yang sudah diatur.</field>
+        </record>
+        <record id="action_assign" model="clickerp.insight.action">
+            <field name="code">assign</field><field name="name">Alihkan penanggung jawab</field><field name="sequence">60</field><field name="icon">user-check</field>
+            <field name="description">Mengganti penanggung jawab dokumen.</field>
+        </record>
+        <record id="action_escalate" model="clickerp.insight.action">
+            <field name="code">escalate</field><field name="name">Minta bantuan atasan</field><field name="sequence">70</field><field name="icon">flag</field>
+            <field name="description">Atasan Anda mendapat aktivitas berisi alasannya.</field>
+        </record>
+    </data>
+</odoo>

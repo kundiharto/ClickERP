@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_insight_domain_list" model="ir.ui.view">
+        <field name="name">clickerp.insight.domain.list</field>
+        <field name="model">clickerp.insight.domain</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" create="0" delete="0"><field name="sequence" widget="handle"/><field name="name"/><field name="owner_ids" widget="many2many_tags"/><field name="manager_group_ids" widget="many2many_tags"/><field name="rule_count"/></list>
+        </field>
+    </record>
+    <record id="action_insight_domain" model="ir.actions.act_window">
+        <field name="name">Bidang dan Pemilik Proses</field>
+        <field name="res_model">clickerp.insight.domain</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Bidang bisnis dibuat otomatis</p><p>Isi pemilik proses supaya ia bisa mengelola aturan di bidangnya tanpa menjadi administrator.</p></field>
+    </record>
+
+    <record id="view_insight_action_list" model="ir.ui.view">
+        <field name="name">clickerp.insight.action.list</field>
+        <field name="model">clickerp.insight.action</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" create="0" delete="0"><field name="sequence" widget="handle"/><field name="name"/><field name="description"/><field name="group_id"/><field name="needs_approval"/><field name="active" widget="boolean_toggle"/></list>
+        </field>
+    </record>
+    <record id="action_insight_action" model="ir.actions.act_window">
+        <field name="name">Tindakan yang Diizinkan</field>
+        <field name="res_model">clickerp.insight.action</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'active_test': False}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Tindakan dibuat bersama modulnya</p><p>Matikan yang tidak ingin ditawarkan, atau wajibkan persetujuan.</p></field>
+    </record>
+
+    <record id="view_insight_run_list" model="ir.ui.view">
+        <field name="name">clickerp.insight.action.run.list</field>
+        <field name="model">clickerp.insight.action.run</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0"><field name="requested_at"/><field name="user_id"/><field name="name"/><field name="res_name"/><field name="result"/><field name="approved_by"/><field name="state" widget="badge" decoration-success="state == 'done'" decoration-danger="state in ('failed', 'refused')" decoration-warning="state == 'waiting'"/></list>
+        </field>
+    </record>
+    <record id="view_insight_run_form" model="ir.ui.view">
+        <field name="name">clickerp.insight.action.run.form</field>
+        <field name="model">clickerp.insight.action.run</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <header><field name="state" widget="statusbar" statusbar_visible="waiting,done"/></header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group><group><field name="res_name"/><field name="user_id"/><field name="requested_at"/></group><group><field name="result"/><field name="approved_by" invisible="not approved_by"/><field name="finished_at" invisible="not finished_at"/></group></group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_insight_run" model="ir.actions.act_window">
+        <field name="name">Catatan Tindakan</field>
+        <field name="res_model">clickerp.insight.action.run</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Belum ada tindakan dari rekomendasi</p><p>Setiap tindakan yang dijalankan dari Insights tercatat di sini: siapa, kapan, hasilnya, dan siapa yang menyetujui.</p></field>
+    </record>
+</odoo>

@@ -1,3 +1,48 @@
+# PR_TERAKHIR — ClickERP Insights (`clickerp_insights`, `clickerp_roles`)
+
+Cabang `feat/insights-engine`. Belum di-commit, digabung, dipasang, atau di-push. Rincian: `docs/insights/README.md` dan `docs/insights/TEKNIS.md`.
+
+## Sudah ada sebelumnya dan dipertahankan
+- Lampu di bilah atas, `get_feed`, 56 ringkasan `@rule`, tindak lanjut lewat asisten AI, bagian Perlu Perhatian di Dashboard, dan pembacaan lewat aplikasi AI luar.
+
+## Baru
+- Rekomendasi per dokumen: alasan, data pendukung, penyebab, dampak, penanggung jawab, dan riwayat.
+- Konteks lintas modul, 15 proses di 11 bidang, dan 17 jenis dokumen.
+- Mesin aturan bertipe dengan versi, kasus uji wajib, dan Rule Studio. 22 aturan bawaan.
+- 7 jenis tindakan dengan pemeriksaan ulang, pencegah klik ganda, dan persetujuan untuk yang sensitif.
+- Saran berbeda per peran; cakupan milik saya, tim, departemen, dan organisasi.
+- Layar Rekomendasi, Prioritas, Analitik, Riwayat, dan Aturan.
+
+## Sebagian
+- **Bidang operasi, layanan, dan produksi** baru memakai ringkasan lama. Dokumennya belum didaftarkan ke mesin baru.
+- **Prediksi** terbatas pada peluang terlambat, kebiasaan bayar, dan proyeksi margin. Dua yang pertama baru muncul bila contohnya cukup.
+- **Tindakan yang diizinkan** baru 8 tombol dokumen. Perubahan harga tidak bisa dijalankan dari sini, hanya diajukan.
+
+## Integrasi tertunda
+- WhatsApp, email, dan OmniCRM **belum dicoba dengan layanan nyata**. Draf dan status balasan diuji dengan data tiruan.
+- Penjelasan AI diuji dengan penyedia tiruan.
+
+## Keterbatasan
+- Lama di suatu tahap dicatat sejak modul ini terpasang; untuk dokumen lama angkanya perkiraan.
+- Perubahan dokumen dinilai lewat antrean, bukan seketika. Satu aturan memeriksa paling banyak 3.000 dokumen terbaru.
+- Belum dijalankan pada salinan data harian. `master` 37a7c70 belum digabung; satu-satunya berkas yang sama-sama berubah adalah `CHANGELOG.md`.
+
+## Hasil tes
+- Database kosong berisi seluruh 65 modul: terpasang tanpa galat.
+- Regresi seluruh modul di database itu: **1.975 tes, 10 gagal, 0 galat**. Kesepuluhnya ditelusuri:
+  - 1 ikon model lama di layar aturan: diperbaiki.
+  - 8 tes Kinerja Kerja: tesnya menganggap semua peristiwa langsung selesai, padahal penilaian Insights memang menunggu antrean. Pemeriksaannya disesuaikan untuk antrean itu saja; pengukurannya tidak berubah.
+  - 1 tes struk (`TestReceipt.test_without_ai`): mengandaikan perusahaan memakai Rupiah, sedangkan database kosong memakai USD. Lulus di database Rupiah. Tidak diubah.
+- Diulang pada kode akhir: `clickerp_roles` dan `clickerp_guide` **213 tes, 0 gagal**; Insights, struk, panduan, dan standar tampilan di database Rupiah **127 tes, 0 gagal**.
+- Pembaruan dari database yang memakai kode `master`: berhasil, rekomendasi lama tetap ada.
+- Beban, 1.500 inquiry yang semuanya memenuhi syarat: satu aturan 2,4 detik, satu dokumen lewat peristiwa 0,03 detik, tiap layar organisasi sekitar 1 detik.
+- Diperiksa di peramban sebagai sales, staf pembelian, dan direktur: tema terang dan gelap, ponsel 375 px, dan jendela pendek. Peran lainnya hanya diperiksa lewat tes.
+
+## Memasang
+Cadangkan database, lalu `-u clickerp_insights,clickerp_roles,clickerp_dashboard`. Sesudah itu tinjau Insights ▸ Aturan bersama pemilik prosesnya, dan pastikan atasan tiap karyawan terisi.
+
+---
+
 # PR_TERAKHIR — Pencocokan tagihan vendor (`clickerp_purchase_match`)
 
 Rincian: `docs/modul/keuangan.md` bagian Pencocokan tagihan vendor. Belum dipasang dan belum di-push.

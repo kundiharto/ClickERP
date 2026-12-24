@@ -11,3 +11,7 @@ from . import purchase_match
 from . import inventory_view
 from . import core_translation
 from . import work_hooks
+from . import insight_catalog
+from . import insight_processes
+from . import insight_bridge
+from . import insight_setup

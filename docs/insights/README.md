@@ -1,0 +1,96 @@
+# ClickERP Insights
+
+[← Semua dokumen](../README.md)
+
+Insights membaca dokumen yang sedang berjalan, menemukan masalah dan peluang, lalu menyarankan satu tindakan kepada orang yang tepat. Setiap saran menyebut alasannya, data pendukungnya, dan aturan yang memunculkannya.
+
+Untuk pengembang: [Rujukan teknis](TEKNIS.md) · [Audit arsitektur](CLICKERP_INSIGHTS_ARCHITECTURE_AUDIT.md)
+
+## Memakainya sehari-hari
+
+1. Klik ikon lampu di bilah atas untuk melihat yang paling penting, atau buka menu **Insights** untuk daftar lengkapnya.
+2. Klik satu rekomendasi. Panel di kanan menjelaskan masalahnya, dampaknya, penyebabnya, dan siapa yang memegangnya.
+3. Tekan tombol di kotak **Yang sebaiknya dilakukan**.
+4. Belum bisa ditangani? **Tunda** 1–14 hari. Tidak relevan? **Abaikan** dan pilih alasannya.
+
+Rekomendasi tertutup sendiri begitu kondisinya hilang. Riwayatnya tetap ada di tab **Riwayat**.
+
+| Tab | Isi |
+|---|---|
+| Rekomendasi | Daftar menurut prioritas, dengan saringan cakupan, prioritas, bidang, dan status |
+| Prioritas | Papan menurut waktunya: hari ini, dalam 3 hari, minggu ini, bisa dijadwalkan |
+| Analitik | Berapa yang ditindaklanjuti dan selesai, proses mana yang mandek, dan aturan mana yang sering diabaikan |
+| Riwayat | Rekomendasi yang selesai, diabaikan, atau kedaluwarsa |
+
+### Arti label
+
+| Label | Artinya |
+|---|---|
+| Tanpa label | Fakta yang tercatat di dokumen |
+| dugaan | Kesimpulan dari hubungan antardokumen, bisa keliru |
+| prediksi | Perkiraan dari pola masa lalu, dengan jumlah contohnya. Bila contohnya kurang, tidak ditampilkan |
+
+### Siapa melihat apa
+
+- Anda selalu melihat rekomendasi yang dikirim kepada Anda.
+- Atasan mendapat **Tim saya**, kepala departemen mendapat **Departemen saya**, dan pemegang izin organisasi mendapat **Organisasi**.
+- Cakupan yang luas tidak membuka dokumen baru. Rekomendasi orang lain hanya tampil bila Anda memang boleh membaca dokumennya **dan** semua data di dalamnya.
+- Hanya penerimanya yang bisa menjalankan tindakan.
+
+Satu masalah bisa memberi saran berbeda. Contohnya inquiry yang terhambat pencarian produk: sales diminta mengabari pelanggan, sedangkan pembelian diminta menyelesaikan pencariannya.
+
+## Membuat aturan sendiri
+
+**Insights ▸ Aturan**, untuk Pengelola Aturan dan Administrator Insights. Tidak perlu menulis kode.
+
+1. Isi nama dan pilih dokumen yang diperiksa. Kalimat dan penerimanya langsung diusulkan.
+2. Susun syarat di tab **Syarat**: pilih data, bandingkan, isi nilainya.
+3. Klik **Buat Contoh Uji**. Sistem menyiapkan contoh yang harus kena dan yang harus lolos.
+4. Klik **Coba pada Data Nyata** untuk melihat dokumen mana yang akan kena. Belum ada yang dikirim.
+5. Klik **Aktifkan**.
+
+Perubahan pada aturan aktif baru berlaku setelah diaktifkan lagi, dan menjadi versi baru. Versi lama bisa dipakai kembali dari tab **Riwayat Versi**. Terlalu banyak saran? Klik **Jeda**.
+
+Pengelola hanya bisa mengubah aturan di bidang yang dipegangnya. Pembagiannya diatur Administrator di **Insights ▸ Konfigurasi ▸ Bidang dan Pemilik Proses**.
+
+### Aturan bawaan
+
+22 aturan per dokumen sudah aktif, ditambah 56 ringkasan yang sudah ada sebelumnya. Semuanya bisa dijeda. Aturan per dokumen juga bisa diubah, dan pembaruan sistem tidak menimpa ubahan Anda.
+
+| Bidang | Yang diperiksa |
+|---|---|
+| Penjualan | Inquiry belum diproses, siap tetapi belum ditawarkan, atau terhambat sourcing; balasan pelanggan belum ditanggapi; pelanggan waktunya memesan lagi; produk pelengkap; penawaran untuk pelanggan yang menunggak |
+| Sourcing dan pemasok | Pencarian produk yang menahan inquiry atau belum ada yang mengerjakan; verifikasi pemasok mandek |
+| Produk dan harga | Produk diminta tetapi belum siap dijual; harga hampir berakhir tanpa pengganti; pengecualian harga dan persetujuan yang menunggu lama |
+| Pembelian | Barang terlambat datang; harga beli janggal; pesanan ke pemasok yang belum disetujui |
+| Markom | Konten terancam lewat jadwal; materi terancam terlambat |
+| Keuangan | Faktur hampir jatuh tempo dari pelanggan yang sering telat |
+| SDM | Cuti hampir mulai tetapi belum diputuskan |
+| Semua pekerjaan | Pekerjaan yang diperkirakan terlambat |
+
+## Tindakan yang tersedia
+
+| Tindakan | Yang terjadi |
+|---|---|
+| Buka dokumen | Membuka dokumennya |
+| Buat aktivitas | Membuat pengingat bertenggat di dokumennya |
+| Alihkan penanggung jawab | Mengganti penanggung jawab dokumen |
+| Minta bantuan atasan | Membuat aktivitas untuk atasan yang boleh membaca dokumennya |
+| Siapkan pesan | Membuka draf WhatsApp atau email. **Tidak pernah terkirim sendiri** |
+| Minta persetujuan | Memulai persetujuan dokumen yang sudah diatur gerbangnya |
+| Jalankan tombol dokumen | Hanya tombol yang terdaftar. Konfirmasi pesanan pembelian selalu menunggu persetujuan |
+
+Izin dan kondisinya diperiksa lagi tepat sebelum dijalankan. Bila keadaannya sudah berubah, tindakannya dibatalkan dan Anda diberi tahu.
+
+> **Sebelum memakai tindakan yang perlu persetujuan**, isi atasan di data karyawan, atau penyetuju di kategori **Tindakan Insights** pada Persetujuan ▸ Konfigurasi. Tanpa penyetuju, tindakannya ditolak.
+
+## Peran AI
+
+Penilaian, prioritas, dan tindakan sepenuhnya memakai aturan, jadi Insights berjalan penuh tanpa AI. Bila AI aktif, tombol **Jelaskan dengan AI** merangkai ulang penjelasannya. Jawaban yang memuat angka di luar data pendukung tidak ditampilkan.
+
+## Batasnya
+
+- Lama di suatu tahap dicatat sejak fitur ini terpasang. Untuk dokumen lama, angkanya diberi keterangan perkiraan.
+- Perubahan dokumen dinilai lewat antrean, biasanya dalam beberapa menit, bukan seketika.
+- Isi percakapan WhatsApp tetap di OmniCRM. Insights hanya melihat apakah pesan terkirim atau dibalas.
+- Satu aturan memeriksa paling banyak 3.000 dokumen berjalan terbaru, dan layar menghitung paling banyak 1.500 rekomendasi teratas. Bila terpotong, layar menyebutkannya.

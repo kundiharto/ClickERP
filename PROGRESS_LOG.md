@@ -100,3 +100,16 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - **Fase 5 — Pemeriksaan** Hasil tes dan peramban ada di `PR_TERAKHIR.md`.
 - **Fase 6 — Dokumen ✅**
 - **Pelajaran:** aksi jendela yang dipanggil lewat `orm.call` harus membawa `views`; tanpa itu tombolnya gagal di peramban, padahal tes server lulus. `auth='bearer'` menolak sesi biasa, jadi pemanggil API wajib memakai kunci.
+
+## 2026-12-24 — ClickERP Insights (`clickerp_insights`, `clickerp_roles`), branch `feat/insights-engine`
+
+- **Fase 0 — Audit ✅** `docs/insights/CLICKERP_INSIGHTS_ARCHITECTURE_AUDIT.md`. Yang ada diperluas, bukan diganti.
+- **Fase 1–2 — Konteks dan proses ✅** 17 jenis dokumen dan 15 proses. Status tetap milik dokumennya; tidak ada status kedua dan tidak ada graph database.
+- **Fase 3 — Aturan ✅** Syarat bertipe tanpa SQL atau kode, kasus uji wajib, versi, Rule Studio, dan 22 aturan bawaan.
+- **Fase 4–5 — Rekomendasi dan tindakan ✅** Fakta, dugaan, dan prediksi dibedakan. Tindakan sensitif lewat Persetujuan dan diperiksa ulang tepat sebelum berjalan.
+- **Fase 6 — Peran ✅** Penerima harus boleh membaca dokumen dan setiap data yang dipakai aturannya.
+- **Fase 7 — Integrasi ⚠️** Peristiwa, SLA, dan persetujuan berjalan. WhatsApp, email, dan OmniCRM belum dicoba dengan layanan nyata.
+- **Fase 8 — Layar ✅** Diperiksa di peramban.
+- **Fase 9 — Pengujian ✅** Angkanya di `PR_TERAKHIR.md`. Belum dijalankan pada salinan data harian.
+- **Fase 10 — Dokumen ✅** `docs/insights/`, dan `MASTER_ROADMAP.md` dibuat baru.
+- **Pelajaran:** `min()` dengan satuan campuran di SCSS menggagalkan seluruh bundel CSS, dan hanya terlihat di peramban. Peristiwa yang sengaja ditunda membuat tes modul lain yang menghitung antrean ikut gagal, jadi regresi penuh tetap perlu walau suite modulnya lulus.

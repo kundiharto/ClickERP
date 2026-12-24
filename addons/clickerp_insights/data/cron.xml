@@ -9,4 +9,13 @@
         <field name="interval_number">1</field>
         <field name="interval_type">hours</field>
     </record>
+    <record id="ir_cron_insights_engine" model="ir.cron">
+        <field name="name">ClickERP: nilai aturan Insights</field>
+        <field name="model_id" ref="model_clickerp_insight_engine"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_run()</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">15</field>
+        <field name="interval_type">minutes</field>
+    </record>
 </odoo>

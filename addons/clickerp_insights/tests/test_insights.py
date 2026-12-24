@@ -129,10 +129,10 @@ class TestInsights(TransactionCase):
         ins = self._codes()['stale_quotations']
         ins.with_user(self.admin).dismiss()
         self.Insight._refresh_for(self.admin)
-        self.assertEqual(self._codes()['stale_quotations'].state, 'dismissed')
+        self.assertEqual(self._codes()['stale_quotations'].state, 'snoozed')
         self._stale_so()  # jumlah bertambah -> dibuka lagi
         self.Insight._refresh_for(self.admin)
-        self.assertEqual(self._codes()['stale_quotations'].state, 'open')
+        self.assertEqual(self._codes()['stale_quotations'].state, 'new')
 
     def test_cannot_dismiss_others(self):
         self._stale_so()

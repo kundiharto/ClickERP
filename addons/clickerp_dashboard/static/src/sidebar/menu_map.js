@@ -3,6 +3,7 @@
 export const GROUPS = [
     { id: "main", label: "Utama", items: {
         "clickerp_dashboard.menu_root": ["house"],
+        "clickerp_insights.menu_root": ["lightbulb"],
         "spreadsheet_dashboard.spreadsheet_dashboard_menu_root": ["chart-column", "Analitik"],
         "account.menu_finance_reports": ["file-chart-column", "Laporan"],
     } },

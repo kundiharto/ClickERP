@@ -4,52 +4,161 @@ from datetime import timedelta
 from psycopg2.errors import UniqueViolation
 
 from odoo import api, fields, models
-from odoo.exceptions import AccessError, ConcurrencyError
+from odoo.exceptions import AccessError, ConcurrencyError, UserError
 from odoo.sql_db import PG_CONCURRENCY_EXCEPTIONS_TO_RETRY
 
+from ..lib.guard import is_system, system
 from .insight_rules import RULES, _usable
 
 _logger = logging.getLogger(__name__)
 
 STALE_MINUTES = 10
 SNOOZE_DAYS = 7
+IGNORE_DAYS = 30
 SEVERITY_ORDER = {'critical': 0, 'warning': 1, 'info': 2}
 MAX_USERS_PER_CRON = 300
+STATES = [('new', 'Baru'), ('seen', 'Sudah Dilihat'), ('snoozed', 'Ditunda'), ('actioned', 'Ditindaklanjuti'), ('dismissed', 'Diabaikan'), ('resolved', 'Selesai'), ('expired', 'Kedaluwarsa')]
+SHOWN, CLOSED = ('new', 'seen'), ('dismissed', 'resolved', 'expired')
+URGENCY = [('now', 'Hari ini'), ('soon', 'Dalam 3 hari'), ('week', 'Minggu ini'), ('later', 'Bisa dijadwalkan')]
+SUMMARY_PRIORITY = {'critical': 'high', 'warning': 'normal', 'info': 'low'}
+PRIORITY = [('urgent', 'Mendesak'), ('high', 'Tinggi'), ('normal', 'Sedang'), ('low', 'Rendah')]
+RANK = {key: i for i, (key, _label) in enumerate(PRIORITY)}
 
 
 class Insight(models.Model):
     _name = 'clickerp.insight'
     _description = 'Rekomendasi proaktif'
     _order = 'id'
+    _rec_name = 'title'
 
-    user_id = fields.Many2one('res.users', required=True, index=True, ondelete='cascade')
-    code = fields.Char(required=True, index=True)
-    title = fields.Char(required=True)
-    body = fields.Text()
-    severity = fields.Selection([('critical', 'Kritis'), ('warning', 'Perlu perhatian'), ('info', 'Info')], required=True)
+    user_id = fields.Many2one('res.users', 'Untuk', required=True, index=True, ondelete='cascade')
+    code = fields.Char('Kode Aturan', required=True, index=True)
+    title = fields.Char('Masalah', required=True)
+    body = fields.Text('Penjelasan')
+    severity = fields.Selection([('critical', 'Kritis'), ('warning', 'Perlu perhatian'), ('info', 'Info')], 'Tingkat', required=True)
     res_model = fields.Char()
     domain = fields.Json()
     count = fields.Integer()
     amount = fields.Float()
     prompt = fields.Text()
-    state = fields.Selection([('open', 'Terbuka'), ('dismissed', 'Ditunda')], default='open', required=True, index=True)
-    snooze_until = fields.Date()
+    state = fields.Selection(STATES, 'Status', default='new', required=True, index=True)
+    snooze_until = fields.Date('Ditunda Sampai')
     dismissed_count = fields.Integer()
 
-    _user_code_unique = models.Constraint('unique(user_id, code)', 'Satu rekomendasi per aturan per pengguna.')
+    # ---- rekomendasi per dokumen
+    active = fields.Boolean(default=True, help='Mati berarti sudah menjadi riwayat.')
+    dedup_key = fields.Char('Kunci Unik', required=True, index=True, readonly=True)
+    rule_id = fields.Many2one('clickerp.insight.rule', 'Aturan', readonly=True, index='btree_not_null', ondelete='set null')
+    version_id = fields.Many2one('clickerp.insight.rule.version', 'Versi Aturan', readonly=True, ondelete='restrict')
+    domain_id = fields.Many2one('clickerp.insight.domain', 'Bidang', readonly=True, index='btree_not_null', ondelete='restrict')
+    company_id = fields.Many2one('res.company', 'Perusahaan', readonly=True, index=True)
+    res_id = fields.Many2oneReference('Dokumen', model_field='res_model', readonly=True)
+    res_name = fields.Char('Nama Dokumen', readonly=True)
+    audience = fields.Char('Sebagai', readonly=True, help='Alasan rekomendasi ini dikirim kepada orang ini.')
+    guidance = fields.Char('Yang Sebaiknya Dilakukan', readonly=True)
+    cause = fields.Char('Penyebab', readonly=True)
+    cause_kind = fields.Selection([('fact', 'Tercatat'), ('inference', 'Dugaan')], 'Dasar Penyebab', readonly=True)
+    impact = fields.Char('Dampak', readonly=True)
+    evidence = fields.Json('Bukti Terakhir', readonly=True)
+    urgency = fields.Selection(URGENCY, 'Kemendesakan', readonly=True)
+    priority = fields.Selection(PRIORITY, 'Prioritas', required=True, default='normal', readonly=True, index=True)
+    rank = fields.Integer('Urutan', readonly=True, default=99, help='Prioritas lalu kemendesakan; makin kecil makin dulu.')
+    due_at = fields.Datetime('Tenggat', readonly=True)
+    responsible_id = fields.Many2one('res.users', 'Penanggung Jawab', readonly=True, ondelete='set null')
+    action_id = fields.Many2one('clickerp.insight.action', 'Tindakan Disarankan', readonly=True, ondelete='set null')
+    alternative_ids = fields.Many2many('clickerp.insight.action', 'clickerp_insight_alternative_rel', 'insight_id', 'action_id', 'Alternatif', readonly=True)
+    workflow = fields.Char('Tombol Dokumen', readonly=True)
+    correlation = fields.Char('ID Korelasi', readonly=True, index=True)
+    first_seen_at = fields.Datetime('Ditemukan', readonly=True, default=fields.Datetime.now)
+    checked_at = fields.Datetime('Terakhir Diperiksa', readonly=True)
+    seen_at = fields.Datetime('Dilihat', readonly=True)
+    acted_at = fields.Datetime('Ditindaklanjuti', readonly=True)
+    closed_at = fields.Datetime('Ditutup', readonly=True, index=True)
+    expires_at = fields.Datetime('Kedaluwarsa', readonly=True)
+    close_reason = fields.Char('Alasan Ditutup', readonly=True)
+    log_ids = fields.One2many('clickerp.insight.log', 'insight_id', 'Riwayat Bukti', readonly=True)
+    run_ids = fields.One2many('clickerp.insight.action.run', 'insight_id', 'Tindakan', readonly=True)
 
-    # ---- penyegaran
+    # Baris yang ditutup tetap disimpan, jadi keunikan hanya berlaku bagi yang masih aktif.
+    _live_unique = models.UniqueIndex('(user_id, dedup_key) WHERE active', 'Satu rekomendasi aktif per masalah per pengguna.')
+    _document = models.Index('(res_model, res_id) WHERE active')
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            vals.setdefault('dedup_key', vals.get('code'))       # ringkasan: satu baris per aturan
+        return super().create(vals_list)
+
+    # ---- siklus hidup
+    def _move(self, state, reason=None, **vals):
+        """Satu-satunya jalan mengganti status, supaya riwayatnya selalu lengkap."""
+        now = fields.Datetime.now()
+        labels = dict(STATES)
+        for rec in self.sudo():
+            if rec.state == state and state not in ('snoozed',):
+                continue
+            stamp = {'seen_at': now} if state == 'seen' else {'acted_at': now} if state == 'actioned' else {}
+            if state in CLOSED:
+                stamp = {'closed_at': now, 'active': False, 'close_reason': reason or False}
+            rec.env['clickerp.insight.log']._add(rec, 'status', labels[state] + (f': {reason}' if reason else ''), {'from': rec.state, 'to': state})
+            rec.write({'state': state, **stamp, **vals})
+
+    def _own(self):
+        for rec in self:
+            if rec.sudo().user_id != self.env.user:
+                raise AccessError('Rekomendasi ini milik pengguna lain.')
+        return self.sudo()
+
+    def mark_seen(self):
+        self._own().filtered(lambda i: i.state == 'new')._move('seen')
+        return True
+
+    def snooze(self, days=SNOOZE_DAYS):
+        """Tunda sampai sekian hari, atau sampai masalahnya bertambah berat."""
+        if not isinstance(days, int) or not 1 <= days <= 90:
+            raise UserError(self.env._('Pilih lama penundaan antara 1 dan 90 hari.'))
+        for rec in self._own().filtered('active'):
+            rec._move('snoozed', self.env._('%s hari', days), dismissed_count=rec.count, snooze_until=fields.Date.today() + timedelta(days=days))
+        return True
+
+    def dismiss(self):
+        """Tunda rekomendasi 7 hari (atau sampai jumlahnya bertambah)."""
+        return self.snooze(SNOOZE_DAYS)
+
+    def ignore(self, reason=''):
+        """Abaikan: ditutup dan tidak dikirim lagi selama masa redam aturannya. Alasannya dipakai menilai mutu aturan."""
+        for rec in self._own().filtered('active'):
+            rec._move('dismissed', dismissed_count=rec.count, reason=(reason or '').strip()[:200] or self.env._('Diabaikan pengguna'))
+        return True
+
+    def reopen(self):
+        self._own().filtered(lambda i: i.active and i.state in ('snoozed', 'actioned'))._move('new', self.env._('Dibuka lagi oleh pengguna'), snooze_until=False)
+        return True
+
+    @api.model
+    def _wake_and_expire(self):
+        """Bangunkan yang selesai ditunda dan tutup yang kedaluwarsa."""
+        now, today = fields.Datetime.now(), fields.Date.today()
+        rows = self.sudo().search([('rule_id.kind', '!=', 'code'), ('expires_at', '!=', False), ('expires_at', '<=', now)])
+        rows._move('expired', self.env._('Melewati masa berlaku rekomendasi'))
+        self.sudo().search([('state', '=', 'snoozed'), ('snooze_until', '<', today), ('res_id', '!=', False)])._move('new', self.env._('Masa tunda berakhir'), snooze_until=False)
+
+    # ---- penyegaran ringkasan (aturan bawaan kode)
     @api.model
     def _refresh_for(self, user):
-        """Hitung ulang semua aturan dengan hak `user`; simpan/perbarui/hapus rekomendasi miliknya."""
+        """Hitung ulang semua aturan dengan hak `user`; simpan, perbarui, atau tutup rekomendasi miliknya."""
         env_user = self.env(user=user)
         store = self.sudo()  # pembukuan sistem; data bisnis dibaca dengan env_user
-        existing = {i.code: i for i in store.search([('user_id', '=', user.id)])}
+        existing = {i.code: i for i in store.search([('user_id', '=', user.id), ('res_id', '=', False)])}
+        catalog = self.env['clickerp.insight.rule'].sudo()._code_rules()
         today = fields.Date.today()
+        ignored = {i.code: i.dismissed_count for i in store.with_context(active_test=False).search([
+            ('user_id', '=', user.id), ('res_id', '=', False), ('state', '=', 'dismissed'), ('closed_at', '>', fields.Datetime.now() - timedelta(days=IGNORE_DAYS))], order='closed_at')}
         for r in RULES:
-            if not _usable(env_user, r['requires']):
+            entry = catalog.get(r['code'])
+            if entry and entry.state != 'active' or not _usable(env_user, r['requires']):
                 if r['code'] in existing:
-                    existing.pop(r['code']).unlink()
+                    existing.pop(r['code'])._move('expired', self.env._('Aturan dijeda atau tidak lagi berlaku untuk pengguna ini'))
                 continue
             try:
                 with self.env.cr.savepoint():
@@ -62,16 +171,18 @@ class Insight(models.Model):
             rec = existing.get(r['code'])
             if not res:
                 if rec:
-                    rec.unlink()
+                    rec._move('resolved', self.env._('Kondisinya sudah tidak ada'))
                 continue
             vals = {k: res[k] for k in ('title', 'body', 'severity', 'res_model', 'domain', 'count', 'amount', 'prompt')}
+            vals.update(priority=SUMMARY_PRIORITY[res['severity']], rank=RANK[SUMMARY_PRIORITY[res['severity']]] * 10 + 9, checked_at=fields.Datetime.now(), rule_id=entry.id if entry else False,
+                        domain_id=entry.domain_id.id if entry else False)
             if rec:
-                still_snoozed = (rec.state == 'dismissed' and rec.snooze_until and rec.snooze_until >= today
+                still_snoozed = (rec.state == 'snoozed' and rec.snooze_until and rec.snooze_until >= today
                                  and res['count'] <= rec.dismissed_count)
-                if not still_snoozed:
-                    vals['state'] = 'open'
+                if rec.state == 'snoozed' and not still_snoozed:
+                    rec._move('new', self.env._('Jumlahnya bertambah atau masa tunda berakhir'), snooze_until=False)
                 rec.write(vals)
-            else:
+            elif r['code'] not in ignored or res['count'] > ignored[r['code']]:
                 try:
                     with self.env.cr.savepoint():
                         store.create({'user_id': user.id, 'code': r['code'], **vals})
@@ -103,21 +214,44 @@ class Insight(models.Model):
         user = self.env.user
         if force or self._is_stale(user):
             self._refresh_for(user)
-        items = sorted(self.search([('user_id', '=', user.id), ('state', '=', 'open')]),
-                       key=lambda i: (SEVERITY_ORDER[i.severity], -i.amount, i.id))
+        mine = [('user_id', '=', user.id), ('state', 'in', SHOWN)]
+        if force:
+            self.env['clickerp.insight.engine'].sudo()._recheck(self.sudo().search([*mine, ('res_id', '!=', False)], limit=100))
+        items = sorted(self.search(mine), key=lambda i: (SEVERITY_ORDER[i.severity], i.rank if i.res_id else 99, -i.amount, i.id))
         return {
             'items': [{
                 'id': i.id, 'code': i.code, 'title': i.title, 'body': i.body or '', 'severity': i.severity,
                 'res_model': i.res_model, 'domain': i.domain or [], 'count': i.count, 'prompt': i.prompt or '',
+                'state': i.state, 'priority': i.priority, 'res_id': i.res_id or False, 'guidance': i.guidance or '',
             } for i in items],
             'counts': {s: sum(1 for i in items if i.severity == s) for s in SEVERITY_ORDER},
         }
 
-    def dismiss(self):
-        """Tunda rekomendasi 7 hari (atau sampai jumlahnya bertambah)."""
-        for rec in self:
-            if rec.user_id != self.env.user:
-                raise AccessError('Rekomendasi ini milik pengguna lain.')
-            rec.sudo().write({'state': 'dismissed', 'dismissed_count': rec.count,
-                              'snooze_until': fields.Date.today() + timedelta(days=SNOOZE_DAYS)})
-        return True
+
+class InsightLog(models.Model):
+    """Garis waktu bukti dan keputusan satu rekomendasi. Hanya bertambah."""
+    _name = 'clickerp.insight.log'
+    _description = 'Riwayat Rekomendasi'
+    _order = 'at desc, id desc'
+    _rec_name = 'text'
+
+    insight_id = fields.Many2one('clickerp.insight', 'Rekomendasi', required=True, readonly=True, index=True, ondelete='cascade')
+    at = fields.Datetime('Waktu', required=True, readonly=True, default=fields.Datetime.now)
+    kind = fields.Selection([('evidence', 'Bukti'), ('status', 'Status'), ('action', 'Tindakan')], 'Jenis', required=True, readonly=True)
+    text = fields.Char('Keterangan', required=True, readonly=True)
+    data = fields.Json(readonly=True)
+    user_id = fields.Many2one('res.users', 'Oleh', readonly=True, ondelete='set null')
+
+    @api.model
+    def _add(self, insight, kind, text, data=None):
+        user = self.env.user
+        return system(self.sudo()).create({'insight_id': insight.id, 'kind': kind, 'text': text[:500], 'data': data or False, 'user_id': False if user._is_superuser() else user.id})
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        if not is_system(self.env):
+            raise AccessError(self.env._('Riwayat rekomendasi hanya dicatat oleh sistem.'))
+        return super().create(vals_list)
+
+    def write(self, vals):
+        raise UserError(self.env._('Riwayat rekomendasi tidak dapat diubah.'))

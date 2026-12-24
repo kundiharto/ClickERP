@@ -46,7 +46,8 @@ class TestWorkHooks(TransactionCase):
             yield
 
     def sla(self, record, count=1):
-        self.assertFalse(self.env['clickerp.domain.event'].sudo().search([('res_model', '=', record._name), ('res_id', '=', record.id), ('state', '!=', 'done')]).mapped('last_error'))
+        # Penilaian Insights memang menunggu cron; semua peristiwa lain harus sudah selesai.
+        self.assertFalse(self.env['clickerp.domain.event'].sudo().search([('res_model', '=', record._name), ('res_id', '=', record.id), ('state', '!=', 'done'), ('code', '!=', 'insight.evaluate')]).mapped('last_error'))
         found = self.Instance.search([('res_model', '=', record._name), ('res_id', '=', record.id)])
         self.assertEqual(len(found), count, record._name)
         return found

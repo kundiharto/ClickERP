@@ -1,6 +1,6 @@
 import { Component, proxy, onMounted } from "@odoo/owl";
 import { registry } from "@web/core/registry";
-import { useService } from "@web/core/utils/hooks";
+import { useBus, useService } from "@web/core/utils/hooks";
 import { Dropdown } from "@web/core/dropdown/dropdown";
 import { useDropdownState } from "@web/core/dropdown/dropdown_hooks";
 import { AiChatDialog } from "@clickerp_ai/chat/ai_chat";
@@ -12,12 +12,14 @@ export class InsightsMenu extends Component {
     static components = { Dropdown };
 
     setup() {
+        this.shown = 12;
         this.orm = useService("orm");
         this.action = useService("action");
         this.dialog = useService("dialog");
         this.dropdown = useDropdownState();
         this.state = proxy({ items: [], counts: { critical: 0, warning: 0, info: 0 }, loaded: false });
         onMounted(() => this.load());
+        useBus(this.env.bus, "CLICKERP:BADGES", () => this.load());
     }
 
     get badge() {
@@ -44,6 +46,18 @@ export class InsightsMenu extends Component {
     }
     refresh() {
         return this.load(true);
+    }
+
+    /** Rekomendasi per dokumen dibuka beserta konteksnya; ringkasan langsung ke daftarnya. */
+    open(item) {
+        return item.res_id ? this.openPage({ insight_id: item.id }) : this.openList(item);
+    }
+    openAll() {
+        return this.openPage({});
+    }
+    openPage(params) {
+        this.dropdown.close();
+        return this.action.doAction({ type: "ir.actions.client", tag: "clickerp_insights.workspace", name: "Insights", params: { page: "inbox", ...params } }, { clearBreadcrumbs: true });
     }
 
     openList(item) {

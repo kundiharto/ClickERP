@@ -20,19 +20,21 @@
                         <div t-if="this.state.loaded and !this.state.items.length" class="text-center text-muted py-5 px-3">
                             Semua aman. Tidak ada yang perlu perhatian saat ini. ✓
                         </div>
-                        <t t-foreach="this.state.items" t-as="item" t-key="item.id">
+                        <t t-foreach="this.state.items.slice(0, this.shown)" t-as="item" t-key="item.id">
                             <div t-attf-class="clickerp_insights_item clickerp_insights_{{item.severity}} px-3 py-3">
                                 <div class="small text-uppercase fw-semibold clickerp_insights_sev" t-out="this.severityLabel(item.severity)"/>
                                 <div class="fw-semibold" t-out="item.title"/>
-                                <div class="small text-muted mt-1" t-out="item.body"/>
+                                <div class="small text-muted mt-1" t-out="item.guidance || item.body"/>
                                 <div class="d-flex gap-2 mt-2">
-                                    <button class="btn btn-sm btn-primary" t-on-click="() => this.openList(item)">Tinjau</button>
+                                    <button class="btn btn-sm btn-primary" t-on-click="() => this.open(item)">Tinjau</button>
                                     <button t-if="item.prompt" class="btn btn-sm btn-outline-primary" t-on-click="() => this.askAi(item)">Tanya AI</button>
                                     <button class="btn btn-sm btn-link text-muted ms-auto" t-on-click="() => this.dismiss(item)" title="Sembunyikan 7 hari, atau sampai bertambah">Tunda</button>
                                 </div>
                             </div>
                         </t>
+                        <button t-if="this.state.items.length > this.shown" class="btn btn-link w-100" t-on-click="() => this.openAll()"><t t-out="this.state.items.length - this.shown"/> lagi</button>
                     </div>
+                    <div class="border-top px-3 py-2"><button class="btn btn-sm btn-link p-0" t-on-click="() => this.openAll()">Buka Insights</button></div>
                 </div>
             </t>
         </Dropdown>
