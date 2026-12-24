@@ -16,6 +16,7 @@ Modul: `clickerp_duplicate_guard`, kecuali yang disebut lain di bawah.
 | Data | Diperingatkan | Ditahan |
 |---|---|---|
 | **Tagihan vendor** | Pemasok sama dan nomornya sama atau hanya beda tanda baca; atau tanggal dan nilainya sama | Pemasok, nomor, dan tanggalnya sama: saat disimpan dan dikonfirmasi |
+| **Faktur Pajak masukan** (tagihan dan nota kredit vendor) | Nomor seri sama dari pemasok yang sama, karena satu faktur pajak gabungan boleh mencakup beberapa tagihan; atau serinya sama dengan kode berbeda, misalnya faktur pengganti | Nomor seri sama dari pemasok lain, atau dari pemasok yang sama dengan nomor tagihan yang sama |
 | **Penawaran dan pesanan** | Nomor PO pelanggan yang sama atau mirip, termasuk dari kontak lain di perusahaan yang sama | Saat dikonfirmasi, bila sudah ada pesanan terkonfirmasi dengan nomor PO, barang, dan jumlah yang sama |
 | **Lead dan peluang** | Pelanggan sama dan kebutuhannya sama, selama masih terbuka | Tidak pernah |
 | **Inquiry** | Pelanggan sama dan ada barang yang sama, selama masih terbuka | Tidak pernah |
@@ -28,6 +29,7 @@ Modul: `clickerp_duplicate_guard`, kecuali yang disebut lain di bawah.
 Yang sengaja tidak dianggap ganda:
 
 - tagihan dengan nomor sama di tahun lain, dan tagihan yang sudah dibatalkan atau dibalik penuh;
+- nota kredit vendor yang memakai nomor seri Faktur Pajak tagihan asalnya;
 - satu PO yang dipecah menjadi beberapa penawaran. Bila kiriman kedua memang isinya sama, bedakan nomornya, misalnya `PO-15 kiriman 2`;
 - isian PO tanpa angka, misalnya "via WhatsApp";
 - permintaan yang ukurannya berbeda (`Trafo 100 kVA` dan `Trafo 250 kVA`);
@@ -66,7 +68,7 @@ Bagian ini tidak dibangun ulang.
 - Data ganda yang sudah ada tidak diubah. Data itu tetap bisa disunting, asal nomor resminya tidak ikut diubah.
 - Kecocokan isi lead dan Inquiry dihitung dari kata yang sama, jadi singkatan dan padanan kata ("AC" dan "pendingin ruangan") tidak dikenali.
 - Impor yang isinya sedikit berbeda dianggap berkas baru. Baris dengan nomor resmi yang sama tetap ditahan.
-- **Belum dijaga**: nomor seri Faktur Pajak yang sama pada dua tagihan.
+- **Belum dijaga**: nomor seri Faktur Pajak keluaran pada faktur pelanggan.
 - Belum diuji pada data perusahaan sungguhan yang besar.
 
 ## Untuk pengembang

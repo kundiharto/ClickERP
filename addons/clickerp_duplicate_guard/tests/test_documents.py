@@ -77,6 +77,78 @@ class TestVendorBill(GuardCommon):
 
 
 @tagged('post_install', '-at_install', 'clickerp_duplicate_guard')
+class TestTaxInvoiceNumber(GuardCommon):
+    """Satu Faktur Pajak diterbitkan satu penjual. Beberapa tagihan dari penjual itu boleh memakainya (faktur pajak gabungan)."""
+
+    FP = '04002600012345678'
+
+    def vals(self, ref, partner=None, fp=FP, **vals):
+        return {'move_type': 'in_invoice', 'partner_id': (partner or self.vendor).id, 'ref': ref, 'invoice_date': '2026-03-05', 'clickerp_fp_number': fp,
+                'invoice_line_ids': [(0, 0, {'product_id': self.product.id, 'quantity': 1, 'price_unit': 100.0 * len(ref), 'tax_ids': False})], **vals}
+
+    def bill(self, *args, **kwargs):
+        return self.env['account.move'].create(self.vals(*args, **kwargs))
+
+    def test_other_vendor_is_held_on_save_and_confirm(self):
+        self.bill('A-100')
+        with self.assertRaisesRegex(UserError, 'Faktur Pajak'):
+            self.save(self.env['account.move'], self.vals('B-2000', self.other_vendor, fp='04.002-600012345678'))
+        with self.assertRaisesRegex(UserError, 'Faktur Pajak'):
+            self.bill('B-2000', self.other_vendor).action_post()
+
+    def test_same_vendor_and_bill_number_is_held_despite_other_date(self):
+        self.bill('A-100')
+        with self.assertRaisesRegex(UserError, 'Faktur Pajak'):
+            self.save(self.env['account.move'], self.vals('a 100', invoice_date='2026-04-09'))
+
+    def test_combined_tax_invoice_only_warns(self):
+        first = self.bill('A-100')
+        second = self.save(self.env['account.move'], self.vals('A-20000'))
+        self.assertEqual([i['id'] for i in second.clickerp_duplicates['items']], first.ids)
+        self.assertFalse(second.clickerp_duplicates['hold'])
+        second.action_post()
+        self.assertEqual(second.state, 'posted')
+
+    def test_replacement_tax_invoice_only_warns(self):
+        self.bill('A-100')
+        for ref, fp in (('B-2000', '04012600012345678'), ('B-30000', '0402600012345678')):    # kode status pengganti; format lama 16 digit
+            self.assertFalse(self.save(self.env['account.move'], self.vals(ref, self.other_vendor, fp=fp)).clickerp_duplicates['hold'])
+
+    def test_number_filled_in_after_posting(self):
+        self.bill('A-100').action_post()
+        late = self.bill('B-2000', self.other_vendor, fp=False)
+        late.action_post()
+        self.assertFalse(self.found(late))
+        with self.assertRaisesRegex(UserError, 'Faktur Pajak'):
+            self.save(late, {'clickerp_fp_number': self.FP})
+        same = self.bill('A-20000', fp=False)
+        same.action_post()
+        self.assertTrue(self.found(self.save(same, {'clickerp_fp_number': self.FP})))
+
+    def test_warning_while_typing(self):
+        bill = self.bill('A-100')
+        form = Form(self.env['account.move'].with_context(default_move_type='in_invoice'))
+        form.partner_id = self.other_vendor
+        form.clickerp_fp_number = self.FP
+        self.assertEqual([i['id'] for i in form.clickerp_duplicates['items']], bill.ids)
+        self.assertTrue(form.clickerp_duplicates['hold'])
+        form.clickerp_fp_number = self.FP[:12]       # belum selesai diketik
+        self.assertFalse(form.clickerp_duplicates)
+
+    def test_not_a_duplicate(self):
+        self.bill('A-100')
+        cancelled = self.bill('C-1', fp='04002600099999999')
+        cancelled.button_cancel()
+        for vals in (self.vals('B-2000', self.other_vendor, fp='04002600012345679'), self.vals('B-30000', self.other_vendor, fp='04002600099999999'),
+                     self.vals('RET-100', self.other_vendor, move_type='in_refund')):
+            self.assertFalse(self.found(self.save(self.env['account.move'], vals)))
+
+    def test_two_people_at_the_same_moment_share_one_key(self):
+        first, second = self.bill('A-100'), self.bill('B-2000', self.other_vendor)
+        self.assertTrue(set(first._duplicate_keys()) & set(second._duplicate_keys()))
+
+
+@tagged('post_install', '-at_install', 'clickerp_duplicate_guard')
 class TestCustomerOrder(GuardCommon):
 
     def order(self, ref='PO-2026-15', partner=None, qty=2, **vals):
