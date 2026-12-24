@@ -301,7 +301,8 @@ class HelpdeskTicket(models.Model):
         body = '<p>%s</p>' % str(html_escape(description or '')).replace('\n', '<br/>')
         recent = self.sudo().search([
             ('team_id', '=', team.id), ('partner_email', '=ilike', escape_psql(email)), ('name', '=ilike', escape_psql(subject)),
-            ('stage_id.fold', '=', False), ('create_date', '>=', fields.Datetime.now() - timedelta(days=7))], limit=1)
+            '|', ('stage_id', '=', False), ('stage_id.fold', '=', False),
+            ('create_date', '>=', fields.Datetime.now() - timedelta(days=7))], limit=1)
         if recent:
             recent.message_post(body=Markup('<p>%s</p>%s') % (self.env._('Pelanggan mengirim ulang formulir:'), Markup(body)))
             return recent

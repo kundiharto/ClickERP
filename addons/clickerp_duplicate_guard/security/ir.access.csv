@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_duplicate_key_admin,duplicate.key.admin,clickerp.duplicate.key,base.group_system,r,
+access_import_log_admin,import.log.admin,clickerp.import.log,base.group_system,r,
+access_import_log_company,import.log.company,clickerp.import.log,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"

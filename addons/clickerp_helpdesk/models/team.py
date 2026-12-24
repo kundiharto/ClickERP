@@ -127,6 +127,11 @@ class HelpdeskTeam(models.Model):
             values['alias_contact'] = 'everyone'
         return values
 
+    def _lock_public_form(self):
+        """Kiriman formulir publik ke satu tim diproses satu per satu. Kiriman ganda (tombol diklik dua kali) gagal serialisasi, diulang otomatis
+        oleh Odoo, lalu masuk ke tiket pertama."""
+        self.env.cr.execute('UPDATE clickerp_helpdesk_team SET write_date = write_date WHERE id = %s', [self.id], log_exceptions=False)
+
     def _first_stage(self):
         self.ensure_one()
         return self.stage_ids.sorted(lambda s: (s.sequence, s.id))[:1]
