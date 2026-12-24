@@ -1,0 +1,237 @@
+code|parent|name_id|name_en|synonyms|preset|xmlid
+measuring_instruments||Instrumen Ukur|Measuring Instruments|alat ukur;measuring instrument||clickerp_pi_dossier.categ_pilot_instrument
+# --- suhu & kelembapan
+temperature_humidity|measuring_instruments|Suhu & Kelembapan|Temperature & Humidity|alat ukur suhu||
+thermometer|temperature_humidity|Termometer Digital & Probe|Digital Thermometer|thermometer;termometer;thermometer digital;termometer kontak|temperature@celsius|
+infrared_thermometer|temperature_humidity|Termometer Inframerah|Infrared Thermometer|thermogun;thermo gun;termometer tembak;IR thermometer|temperature@celsius|
+thermal_camera|temperature_humidity|Kamera Termal|Thermal Imaging Camera|thermal imager;kamera thermal;thermography camera;kamera inframerah|temperature@celsius|
+thermohygrometer|temperature_humidity|Termohigrometer|Thermo-Hygrometer|hygrometer;higrometer;thermohygrometer;alat ukur kelembaban;pengukur suhu dan kelembapan|relative_humidity@rh;temperature@celsius|
+dew_point_meter|temperature_humidity|Dew Point Meter|Dew Point Meter|alat ukur titik embun;dewpoint meter|dew_point@celsius|
+temperature_data_logger|temperature_humidity|Data Logger Suhu & Kelembapan|Temperature & Humidity Data Logger|temperature logger;perekam suhu;logger suhu;thermo recorder|temperature@celsius;relative_humidity@rh|
+heat_stress_meter|temperature_humidity|Heat Stress Meter|Heat Stress Meter|WBGT meter;alat ukur ISBB;area heat stress monitor|heat_stress@celsius;relative_humidity@rh|
+# --- kadar air
+moisture_instruments|measuring_instruments|Kadar Air & Aktivitas Air|Moisture & Water Activity|alat ukur kadar air||
+grain_moisture_meter|moisture_instruments|Moisture Meter Biji-bijian|Grain Moisture Meter|alat ukur kadar air biji;tester gabah;grain moisture tester;alat ukur kadar air kopi|moisture_content@wb;temperature@celsius|
+wood_moisture_meter|moisture_instruments|Moisture Meter Kayu & Bangunan|Wood & Building Moisture Meter|alat ukur kadar air kayu;wood moisture tester;concrete moisture meter|moisture_content@mc;relative_humidity@rh;temperature@celsius|
+soil_moisture_meter|moisture_instruments|Moisture Meter Tanah|Soil Moisture Meter|alat ukur kelembaban tanah;soil tester kelembapan|moisture_content@mc|
+material_moisture_meter|moisture_instruments|Moisture Meter Serbaguna|Multifunction Moisture Meter|moisture meter;moisture tester;multifunction moisture meter|moisture_content@mc;temperature@celsius;relative_humidity@rh;dew_point@celsius|
+moisture_analyzer|moisture_instruments|Moisture Analyzer|Moisture Analyzer|moisture balance;analisa kadar air;halogen moisture analyzer|moisture_content@wb;mass@g|
+karl_fischer_titrator|moisture_instruments|Karl Fischer Titrator|Karl Fischer Titrator|KF titrator;titrator kadar air|moisture_content@wb|
+water_activity_meter|moisture_instruments|Water Activity Meter|Water Activity Meter|alat ukur aktivitas air;aw meter|water_activity@aw|
+# --- tekanan
+pressure_vacuum|measuring_instruments|Tekanan & Vakum|Pressure & Vacuum|alat ukur tekanan||
+pressure_gauge|pressure_vacuum|Pressure Gauge|Pressure Gauge|manometer;gauge tekanan;pressure gage;pengukur tekanan;manometer bourdon;jarum tekanan|pressure@bar|
+digital_pressure_gauge|pressure_vacuum|Pressure Gauge Digital|Digital Pressure Gauge|manometer digital;digital manometer|pressure@bar|
+differential_pressure_meter|pressure_vacuum|Pengukur Tekanan Diferensial|Differential Pressure Meter|differential manometer;manometer diferensial|differential_pressure@pa|
+vacuum_gauge|pressure_vacuum|Vacuum Gauge|Vacuum Gauge|vakum meter;vacuum meter;alat ukur vakum|vacuum@mbar|
+barometer|pressure_vacuum|Barometer|Barometer|alat ukur tekanan udara;barograph|barometric_pressure@hpa_a|
+# --- aliran udara (percontohan) & fluida
+air_flow|measuring_instruments|Aliran Udara|Air Flow|air flow instrument;alat ukur aliran udara||clickerp_pi_dossier.categ_pilot_airflow
+anemometer|air_flow|Anemometer|Anemometer|alat ukur kecepatan angin;air velocity meter;wind meter|air_velocity@m_s;air_volume_flow@m3_h;temperature@celsius|
+air_capture_hood|air_flow|Air Capture Hood|Air Capture Hood|balometer;flow hood;air flow capture hood|air_volume_flow@m3_h|
+flow_instruments|measuring_instruments|Aliran Fluida|Fluid Flow|flow meter;flowmeter;alat ukur debit||
+electromagnetic_flowmeter|flow_instruments|Flow Meter Elektromagnetik|Electromagnetic Flow Meter|magnetic flow meter;magflow meter;flowmeter magnetik|flow_volume@m3_h|
+ultrasonic_flowmeter|flow_instruments|Flow Meter Ultrasonik|Ultrasonic Flow Meter|clamp on flow meter;flowmeter ultrasonic|flow_volume@m3_h|
+turbine_flowmeter|flow_instruments|Flow Meter Turbin & Oval Gear|Turbine & Oval Gear Flow Meter|turbine flow meter;oval gear flow meter;flow meter solar|flow_volume@l_min|
+vortex_flowmeter|flow_instruments|Flow Meter Vortex|Vortex Flow Meter|vortex flowmeter;flow meter steam|flow_volume@m3_h|
+mass_flowmeter|flow_instruments|Flow Meter Massa|Mass Flow Meter|coriolis flow meter;thermal mass flow meter;mass flow controller|flow_mass@kg_h|
+rotameter|flow_instruments|Rotameter|Variable Area Flow Meter|variable area flowmeter;tabung alir|flow_volume@l_min|
+water_meter|flow_instruments|Water Meter|Water Meter|meteran air;meter air|flow_volume@m3_h|
+# --- level
+level_instruments|measuring_instruments|Level|Level|alat ukur level;alat ukur ketinggian cairan||
+level_transmitter|level_instruments|Level Transmitter & Sensor|Level Transmitter & Sensor|level sensor;ultrasonic level;radar level;hydrostatic level|level@m|
+level_switch|level_instruments|Level Switch|Level Switch|float switch;saklar level;pelampung otomatis||
+level_gauge|level_instruments|Level Gauge|Level Gauge|sight glass;gelas penduga;water level gauge|level@mm|
+# --- dimensi
+dimensional|measuring_instruments|Dimensi & Geometri|Dimensional Metrology|alat ukur dimensi||
+caliper|dimensional|Jangka Sorong|Caliper|vernier caliper;digital caliper;sigmat;schuifmaat;kaliper|length@mm|
+micrometer|dimensional|Mikrometer Sekrup|Micrometer|outside micrometer;micrometer sekrup|length@mm|
+dial_indicator|dimensional|Dial Indicator|Dial Indicator|dial gauge;dial test indicator;jam ukur|length@mm|
+height_gauge|dimensional|Height Gauge|Height Gauge|alat ukur tinggi;digital height gauge|length@mm|
+gauge_block_pin|dimensional|Gauge Block, Pin & Thread Gauge|Gauge Block, Pin & Thread Gauge|gauge block;balok ukur;pin gauge;plug gauge;ring gauge;thread gauge|length@mm|
+laser_distance_meter|dimensional|Meteran Laser|Laser Distance Meter|laser distance;meter laser;pengukur jarak laser|length@m|
+measuring_tape_ruler|dimensional|Meteran & Penggaris Ukur|Tape Measure & Ruler|meteran;roll meter;steel ruler;measuring wheel|length@m|
+angle_level_meter|dimensional|Pengukur Sudut & Waterpas|Angle & Spirit Level|inclinometer;protractor;waterpas;spirit level;busur derajat;inklinometer|angle@deg|
+surface_roughness_tester|dimensional|Surface Roughness Tester|Surface Roughness Tester|alat ukur kekasaran permukaan;roughness meter;profilometer|roughness@um|
+measuring_microscope|dimensional|Mikroskop Ukur & Profile Projector|Measuring Microscope & Profile Projector|profile projector;toolmaker microscope;video measuring machine|length@mm|
+survey_instruments|dimensional|Alat Survei & Pemetaan|Surveying Instruments|total station;theodolite;teodolit;automatic level;GPS geodetik|length@m;angle@arcsec|
+# --- timbangan
+weighing|measuring_instruments|Timbangan|Weighing|timbangan digital;scale;alat timbang||
+analytical_balance|weighing|Neraca Analitik|Analytical Balance|timbangan analitik;analytical scale;semi micro balance|mass@g|
+precision_balance|weighing|Neraca Presisi|Precision Balance|timbangan presisi;top loading balance;timbangan laboratorium|mass@g|
+bench_floor_scale|weighing|Timbangan Meja & Lantai|Bench & Floor Scale|bench scale;floor scale;platform scale;timbangan duduk|mass@kg|
+hanging_scale|weighing|Timbangan Gantung|Hanging & Crane Scale|crane scale;timbangan crane;hanging scale|mass@kg|
+truck_scale|weighing|Jembatan Timbang|Truck Scale|weighbridge;timbangan truk|mass@tonne|
+# --- cahaya, bunyi, getaran, putaran, waktu
+light_colour|measuring_instruments|Cahaya & Warna|Light & Colour|alat ukur cahaya||
+lux_meter|light_colour|Lux Meter|Lux Meter|light meter;luxmeter;alat ukur intensitas cahaya|illuminance@lx|
+uv_solar_meter|light_colour|UV & Solar Power Meter|UV & Solar Power Meter|UV light meter;solar power meter;pyranometer;UV radiometer|irradiance@w_m2|
+colorimeter|light_colour|Colorimeter|Colorimeter|color meter;chroma meter;alat ukur warna;colour meter|colour@delta_e|
+gloss_meter|light_colour|Gloss Meter|Gloss Meter|glossmeter;alat ukur kilap|gloss@gu|
+luminance_meter|light_colour|Luminance Meter|Luminance Meter|alat ukur luminansi;display color analyzer|luminance@cd_m2|
+sound_vibration|measuring_instruments|Bunyi & Getaran|Sound & Vibration|alat ukur bunyi dan getaran||
+sound_level_meter|sound_vibration|Sound Level Meter|Sound Level Meter|alat ukur kebisingan;decibel meter;noise meter;SLM|sound_level@dba|
+noise_dosimeter|sound_vibration|Noise Dosimeter|Noise Dosimeter|dosimeter kebisingan;noise dose meter|sound_level@dba|
+vibration_meter|sound_vibration|Vibration Meter|Vibration Meter|alat ukur getaran;vibration tester;vibrometer|vibration_velocity@mm_s;vibration_acceleration@m_s2;vibration_displacement@um|
+vibration_analyzer|sound_vibration|Vibration Analyzer & Balancer|Vibration Analyzer & Balancer|vibration analyser;dynamic balancer;analisa getaran|vibration_velocity@mm_s;frequency@hz|
+speed_time|measuring_instruments|Putaran, Kecepatan & Waktu|Rotation, Speed & Time|alat ukur putaran||
+tachometer|speed_time|Tachometer|Tachometer|takometer;rpm meter;alat ukur rpm|rotation_speed@rpm;linear_speed@m_min|
+stroboscope|speed_time|Stroboscope|Stroboscope|stroboskop;strobe light|rotation_speed@rpm|
+stopwatch_timer|speed_time|Stopwatch & Timer|Stopwatch & Timer|stopwatch;timer digital|time@s|
+speed_gun|speed_time|Speed Gun|Speed Gun|radar gun;alat ukur kecepatan kendaraan|linear_speed@km_h|
+# --- detektor gas (percontohan)
+gas_detector|measuring_instruments|Detektor Gas|Gas Detector|gas detector;alat deteksi gas||clickerp_pi_dossier.categ_pilot_gas
+single_gas_detector|gas_detector|Detektor Gas Tunggal|Single Gas Detector|single gas detector;detektor H2S;detektor CO;detektor oksigen|gas_concentration@ppm_v|
+multi_gas_detector|gas_detector|Detektor Multi Gas|Multi Gas Detector|multigas detector;4 gas detector;detektor 4 gas|flammable_gas@lel;oxygen@pct_vol;carbon_monoxide@ppm_v;hydrogen_sulfide@ppm_v|
+fixed_gas_detector|gas_detector|Detektor Gas Tetap|Fixed Gas Detector|fixed gas transmitter;gas alarm system;gas transmitter|flammable_gas@lel|
+gas_leak_detector|gas_detector|Detektor Kebocoran Gas|Gas Leak Detector|leak detector gas;detektor bocor LPG;refrigerant leak detector|flammable_gas@lel|
+voc_detector|gas_detector|Detektor VOC|VOC Detector|PID detector;VOC meter|voc@ppm_v|
+# ================= uji material & mekanik
+testing_equipment||Alat Uji Material & Mekanik|Material & Mechanical Testing|alat uji;testing equipment;alat uji material||
+hardness_testing|testing_equipment|Kekerasan|Hardness Testing|alat uji kekerasan;hardness tester||
+rockwell_hardness_tester|hardness_testing|Hardness Tester Rockwell|Rockwell Hardness Tester|rockwell tester;alat uji kekerasan rockwell|hardness_rockwell@hrc|
+brinell_hardness_tester|hardness_testing|Hardness Tester Brinell|Brinell Hardness Tester|brinell tester;alat uji kekerasan brinell|hardness_brinell@hbw|
+vickers_hardness_tester|hardness_testing|Hardness Tester Vickers & Knoop|Vickers & Knoop Hardness Tester|micro hardness tester;vickers tester;alat uji kekerasan mikro|hardness_vickers@hv;hardness_knoop@hk|
+portable_hardness_tester|hardness_testing|Hardness Tester Portabel|Portable Hardness Tester|leeb hardness tester;hardness tester portable;alat uji kekerasan portabel;ultrasonic hardness tester|hardness_leeb@hld;hardness_rockwell@hrc;hardness_brinell@hbw;hardness_vickers@hv|
+shore_durometer|hardness_testing|Durometer Shore|Shore Durometer|shore hardness tester;alat uji kekerasan karet;rubber hardness tester|hardness_shore@shore_a|
+strength_testing|testing_equipment|Tarik, Tekan & Impak|Tensile, Compression & Impact|alat uji tarik tekan||
+universal_testing_machine|strength_testing|Universal Testing Machine|Universal Testing Machine|UTM;mesin uji tarik;tensile tester;tensile testing machine|force@kn;tensile_strength@mpa_s;elongation@pct|
+compression_tester|strength_testing|Compression Tester|Compression Tester|mesin uji tekan;compression testing machine;box compression tester|force@kn;compressive_strength@mpa_s|
+impact_tester|strength_testing|Impact Tester|Impact Tester|mesin uji impak;charpy tester;izod tester;drop tester|impact_energy@j|
+fatigue_creep_tester|strength_testing|Uji Lelah & Mulur|Fatigue & Creep Tester|fatigue tester;creep tester;mesin uji fatik|force@kn|
+force_torque|testing_equipment|Gaya & Torsi|Force & Torque|alat ukur gaya dan torsi||
+force_gauge|force_torque|Force Gauge|Force Gauge|push pull gauge;alat ukur gaya;dynamometer;push pull tester|force@n|
+torque_meter|force_torque|Torque Meter & Tester|Torque Meter & Tester|torque tester;torque screwdriver tester;alat ukur torsi;cap torque tester|torque@n_m|
+torque_wrench|force_torque|Kunci Momen|Torque Wrench|torque wrench;kunci torsi;torque screwdriver|torque@n_m|
+load_cell|force_torque|Load Cell|Load Cell|loadcell;sensor beban;force transducer|force@kn;mass@kg|
+tension_meter|force_torque|Tension Meter|Tension Meter|alat ukur tegangan tali;belt tension meter;wire tension meter|force@n|
+coating_paint_test|testing_equipment|Uji Pelapisan & Cat|Coating & Paint Testing|alat uji cat||
+adhesion_tester|coating_paint_test|Adhesion Tester|Adhesion Tester|pull off tester;cross cut tester;alat uji daya lekat|adhesion_strength@mpa_s|
+wet_film_gauge|coating_paint_test|Wet Film Gauge|Wet Film Gauge|wet film comb;alat ukur cat basah|wet_film_thickness@um|
+paint_applicator|coating_paint_test|Film Applicator & Viscosity Cup|Film Applicator & Viscosity Cup|film applicator;ford cup;zahn cup;viscosity cup|viscosity@cst|
+civil_testing|testing_equipment|Uji Beton, Tanah & Aspal|Concrete, Soil & Asphalt Testing|alat uji teknik sipil;alat laboratorium sipil||
+concrete_tester|civil_testing|Alat Uji Beton|Concrete Tester|hammer test;schmidt hammer;rebound hammer;concrete test hammer|compressive_strength@mpa_s|
+soil_tester|civil_testing|Alat Uji Tanah|Soil Tester|CBR test;sand cone;penetrometer tanah;triaxial||
+asphalt_tester|civil_testing|Alat Uji Aspal|Asphalt Tester|marshall test;core drill aspal;penetrometer aspal||
+paper_textile_test|testing_equipment|Uji Kertas, Tekstil & Plastik|Paper, Textile & Plastic Testing|alat uji kertas;alat uji tekstil;alat uji plastik||
+bursting_strength_tester|paper_textile_test|Bursting Strength Tester|Bursting Strength Tester|alat uji ketahanan pecah;mullen tester|pressure@kpa|
+abrasion_tester|paper_textile_test|Abrasion Tester|Abrasion Tester|martindale;taber abraser;alat uji gosok;crockmeter||
+melt_flow_indexer|paper_textile_test|Melt Flow Indexer|Melt Flow Indexer|MFI tester;melt flow index tester|melt_flow@g_10min;temperature@celsius|
+gsm_tester|paper_textile_test|GSM Tester|GSM Tester|gsm cutter;alat ukur gramatur|grammage@g_m2|
+environmental_chamber|testing_equipment|Ruang & Uji Ketahanan Lingkungan|Environmental & Ageing Test|environmental chamber;climatic chamber;salt spray chamber;aging test chamber|temperature@celsius;relative_humidity@rh|
+# ================= NDT
+ndt||NDT (Uji Tak Merusak)|Non-Destructive Testing|NDT;non destructive test;uji tanpa merusak||
+ultrasonic_thickness_gauge|ndt|Ultrasonic Thickness Gauge|Ultrasonic Thickness Gauge|thickness gauge ultrasonic;alat ukur ketebalan;thickness meter;UT gauge|thickness@mm|
+coating_thickness_gauge|ndt|Coating Thickness Gauge|Coating Thickness Gauge|alat ukur ketebalan cat;paint thickness gauge;DFT gauge|coating_thickness@um|
+ultrasonic_flaw_detector|ndt|Ultrasonic Flaw Detector|Ultrasonic Flaw Detector|flaw detector;detektor cacat ultrasonik;UT flaw detector;phased array|flaw_detection@mm|
+eddy_current_tester|ndt|Eddy Current Tester|Eddy Current Tester|eddy current flaw detector;ECT;conductivity meter logam|flaw_detection@mm|
+magnetic_particle_tester|ndt|Magnetic Particle Tester|Magnetic Particle Tester|magnetic yoke;MPI;MT yoke;partikel magnetik|flaw_detection@mm|
+penetrant_testing|ndt|Penetrant Testing|Penetrant Testing|dye penetrant;PT kit;cairan penetran|flaw_detection@mm|
+radiography_testing|ndt|Radiografi Industri|Industrial Radiography|x-ray flaw detector;film viewer;radiography test||
+borescope|ndt|Borescope & Endoskop Industri|Borescope & Industrial Endoscope|borescope;videoscope;endoscope industri;kamera inspeksi pipa||
+holiday_detector|ndt|Holiday Detector|Holiday Detector|porosity detector;detektor pori lapisan|voltage@kv|
+rebar_locator|ndt|Rebar Locator|Rebar Locator|cover meter;rebar detector;detektor besi beton|length@mm|
+underground_locator|ndt|Pelacak Pipa & Kabel Bawah Tanah|Underground Pipe & Cable Locator|pipe locator;cable locator;metal detector;ground penetrating radar||
+# ================= laboratorium
+laboratory_equipment||Peralatan Laboratorium|Laboratory Equipment|alat laboratorium;lab equipment;alat lab||
+oven_furnace|laboratory_equipment|Oven, Furnace & Inkubator|Oven, Furnace & Incubator|oven laboratorium;muffle furnace;tanur;incubator;inkubator;drying oven|temperature@celsius|
+hotplate_stirrer|laboratory_equipment|Hotplate & Magnetic Stirrer|Hotplate & Magnetic Stirrer|hotplate stirrer;magnetic stirrer;pengaduk magnetik;overhead stirrer|temperature@celsius;rotation_speed@rpm|
+water_bath|laboratory_equipment|Water Bath & Sirkulator|Water Bath & Circulator|waterbath;penangas air;chiller sirkulator|temperature@celsius|
+centrifuge|laboratory_equipment|Sentrifus|Centrifuge|centrifuge;sentrifugal;microcentrifuge|rotation_speed@rpm|
+shaker_mixer|laboratory_equipment|Shaker, Mixer & Homogenizer|Shaker, Mixer & Homogenizer|orbital shaker;vortex mixer;homogenizer;sieve shaker;ultrasonic cleaner|rotation_speed@rpm|
+autoclave_sterilizer|laboratory_equipment|Autoklaf & Sterilisator|Autoclave & Sterilizer|autoclave;sterilizer;alat sterilisasi|temperature@celsius;pressure@mpa|
+biosafety_fume_hood|laboratory_equipment|Lemari Asam & Biosafety Cabinet|Fume Hood & Biosafety Cabinet|fume hood;laminar air flow;biosafety cabinet;LAF|air_velocity@m_s|
+lab_fridge_freezer|laboratory_equipment|Kulkas & Freezer Laboratorium|Laboratory Refrigerator & Freezer|deep freezer;ultra low freezer;medical refrigerator|temperature@celsius|
+liquid_handling|laboratory_equipment|Pipet & Penanganan Cairan|Liquid Handling|micropipette;mikropipet;dispenser bottle top;burette digital;buret|volume@ul|
+water_purifier|laboratory_equipment|Pemurni Air & Destilator|Water Purifier & Distiller|water distiller;aquadest;ultrapure water system|resistivity@mohm_cm|
+microscope|laboratory_equipment|Mikroskop|Microscope|microscope;mikroskop digital;stereo microscope;mikroskop binokuler||
+glassware|laboratory_equipment|Gelas & Peralatan Habis Pakai Lab|Glassware & Consumables|labu ukur;gelas ukur;beaker glass;glassware;erlenmeyer||
+laboratory_mill|laboratory_equipment|Penggiling & Pengayak Sampel|Sample Mill & Sieve|grinder sampel;test sieve;ayakan;ball mill;sample divider||
+# ================= analitik
+analytical_instruments||Instrumen Analitik|Analytical Instruments|alat analisa;analytical instrument||
+water_analysis|analytical_instruments|Analisis Air & Larutan|Water & Solution Analysis|water quality meter;alat uji kualitas air||
+ph_meter|water_analysis|pH Meter|pH Meter|alat ukur ph;ph tester;ph meter digital|ph@ph_unit;temperature@celsius|
+conductivity_tds_meter|water_analysis|Conductivity & TDS Meter|Conductivity & TDS Meter|EC meter;TDS meter;alat ukur konduktivitas;salinity meter|conductivity@us_cm;tds@mg_l;temperature@celsius|
+dissolved_oxygen_meter|water_analysis|Dissolved Oxygen Meter|Dissolved Oxygen Meter|DO meter;alat ukur oksigen terlarut|dissolved_oxygen@mg_l;temperature@celsius|
+turbidity_meter|water_analysis|Turbidity Meter|Turbidity Meter|turbidimeter;alat ukur kekeruhan|turbidity@ntu|
+multiparameter_water|water_analysis|Multiparameter Kualitas Air|Multiparameter Water Quality Meter|multiparameter;water checker;water quality checker|ph@ph_unit;conductivity@us_cm;dissolved_oxygen@mg_l;temperature@celsius|
+chlorine_photometer|water_analysis|Fotometer Air & Klorin|Water Photometer & Chlorine Meter|chlorine meter;photometer;COD meter;COD reactor|chlorine@mg_l;cod@mg_l|
+water_test_kit|water_analysis|Test Kit & Reagen Air|Water Test Kit & Reagent|test kit air;test strip;reagen|chlorine@mg_l|
+spectro_chromatography|analytical_instruments|Spektroskopi & Kromatografi|Spectroscopy & Chromatography|spektroskopi;kromatografi||
+spectrophotometer|spectro_chromatography|Spektrofotometer|Spectrophotometer|UV Vis spectrophotometer;spektrofotometer UV;spectrophotometer visible|absorbance@abs_unit;wavelength@nm|
+xrf_analyzer|spectro_chromatography|XRF & Analisis Logam|XRF & Metal Analyzer|XRF analyzer;PMI gun;spark OES;alloy analyzer|elemental_composition@pct|
+chromatograph|spectro_chromatography|Kromatograf GC & HPLC|GC & HPLC Chromatograph|gas chromatography;HPLC;GCMS||
+aas_icp|spectro_chromatography|AAS & ICP|AAS & ICP|atomic absorption spectrophotometer;ICP OES;ICP MS|elemental_composition@ppm|
+ftir_nir_analyzer|spectro_chromatography|FTIR & NIR Analyzer|FTIR & NIR Analyzer|FTIR;NIR analyzer;grain analyzer NIR|moisture_content@wb|
+physical_property|analytical_instruments|Sifat Fisik Cairan|Liquid Physical Properties|alat uji sifat fisik cairan||
+viscometer|physical_property|Viskometer & Rheometer|Viscometer & Rheometer|viscometer;alat ukur kekentalan;rheometer|viscosity@cp|
+density_meter|physical_property|Density Meter & Hidrometer|Density Meter & Hydrometer|densitometer cairan;hydrometer;piknometer;alat ukur massa jenis|density@g_cm3|
+refractometer|physical_property|Refraktometer|Refractometer|refractometer;brix meter;brix refractometer;alat ukur kadar gula|brix@brix_deg;refractive_index@nd|
+polarimeter|physical_property|Polarimeter|Polarimeter|alat ukur putaran optik;saccharimeter|angle@deg|
+flash_point_tester|physical_property|Uji Bahan Bakar & Pelumas|Fuel & Lubricant Tester|flash point tester;titik nyala;oil analyzer|temperature@celsius|
+titrator|analytical_instruments|Titrator|Titrator|automatic titrator;titrator potensiometri|volume@ml|
+elemental_calorimeter|analytical_instruments|Kalorimeter & Analisis Termal|Calorimeter & Thermal Analysis|bomb calorimeter;DSC;TGA|temperature@celsius|
+food_quality|analytical_instruments|Uji Mutu Pangan & Pertanian|Food & Agricultural Quality|alat uji pangan;milk analyzer;frying oil tester;fruit hardness tester||
+# ================= kelistrikan
+electrical_instruments||Kelistrikan & Elektronika|Electrical & Electronic Test|alat ukur listrik;electrical tester||
+multimeter|electrical_instruments|Multimeter|Multimeter|avometer;digital multimeter;multitester;DMM;AVO meter|voltage@v;current@a;resistance@ohm;capacitance@uf;frequency@hz|
+clamp_meter|electrical_instruments|Tang Ampere|Clamp Meter|clamp meter;tang amper;clampmeter;ampere clamp|current@a;voltage@v;resistance@ohm|
+insulation_tester|electrical_instruments|Insulation Tester|Insulation Tester|megger;insulation resistance tester;alat uji isolasi;megohmmeter|insulation_resistance@megohm;voltage@v|
+earth_tester|electrical_instruments|Earth Ground Tester|Earth Ground Tester|earth tester;grounding tester;alat ukur grounding|earth_resistance@ohm|
+power_quality_analyzer|electrical_instruments|Power Meter & Power Quality Analyzer|Power Meter & Power Quality Analyzer|power analyzer;power quality analyser;power logger;kWh meter|electric_power@kw;voltage@v;current@a;electric_energy@kwh;frequency@hz|
+oscilloscope|electrical_instruments|Osiloskop|Oscilloscope|oscilloscope;osciloscope;digital storage oscilloscope|frequency@mhz;voltage@v|
+signal_generator|electrical_instruments|Signal & Function Generator|Signal & Function Generator|function generator;generator sinyal|frequency@mhz|
+dc_power_supply|electrical_instruments|Power Supply & Electronic Load|Power Supply & Electronic Load|power supply dc;catu daya laboratorium;dc load|voltage@v;current@a|
+lcr_milliohm_meter|electrical_instruments|LCR & Milliohm Meter|LCR & Milliohm Meter|LCR meter;micro ohm meter;milliohmmeter;capacitance meter|inductance@mh;capacitance@uf;resistance@mohm|
+voltage_detector|electrical_instruments|Detektor Tegangan & Urutan Fasa|Voltage Detector & Phase Tester|tespen;voltage detector;phase sequence tester;high voltage detector|voltage@v|
+hipot_relay_tester|electrical_instruments|Hipot, Relay & Transformer Tester|Hipot, Relay & Transformer Tester|hipot tester;relay tester;transformer turn ratio tester;withstanding tester|voltage@kv|
+battery_tester|electrical_instruments|Battery Tester|Battery Tester|battery analyzer;alat tes aki;accu tester|voltage@v;resistance@mohm|
+cable_network_tester|electrical_instruments|Cable & Network Tester|Cable & Network Tester|LAN tester;cable fault locator;OTDR;fiber optic tester||
+emf_field_meter|electrical_instruments|EMF & Gauss Meter|EMF & Gauss Meter|EMF meter;gaussmeter;tesla meter;electrosmog meter|magnetic_field@mt;electric_field@v_m|
+electrostatic_meter|electrical_instruments|Pengukur Listrik Statis & ESD|Electrostatic & ESD Tester|static meter;ESD tester;surface resistance tester|voltage@kv|
+# ================= lingkungan & K3
+environment_safety||Lingkungan & K3|Environment & Occupational Safety|alat K3;environmental monitoring instrument;alat ukur lingkungan||
+air_quality_monitor|environment_safety|Air Quality Monitor|Air Quality Monitor|alat ukur kualitas udara;IAQ meter;CO2 meter;indoor air quality meter|carbon_dioxide@ppm_v;temperature@celsius;relative_humidity@rh|
+dust_monitor|environment_safety|Dust Monitor|Dust Monitor|alat ukur debu;PM2.5 meter;particulate monitor;high volume air sampler|dust@ug_m3|
+particle_counter|environment_safety|Particle Counter|Particle Counter|penghitung partikel;laser particle counter;cleanroom particle counter|particle_count@count_ft3|
+air_sampler|environment_safety|Air & Gas Sampler|Air & Gas Sampler|personal sampling pump;pompa sampling udara;impinger;microbial air sampler|flow_volume@l_min|
+flue_gas_analyzer|environment_safety|Flue Gas & Emission Analyzer|Flue Gas & Emission Analyzer|gas analyzer;alat uji emisi;combustion analyzer;opacity meter;smoke meter|oxygen@pct_vol;carbon_monoxide@ppm_v;temperature@celsius|
+weather_station|environment_safety|Stasiun Cuaca|Weather Station|weather station;AWS;rain gauge;penakar hujan|temperature@celsius;relative_humidity@rh;air_velocity@m_s;barometric_pressure@hpa_a|
+radiation_meter|environment_safety|Pengukur Radiasi|Radiation Meter|survey meter;geiger counter;dosimeter radiasi;radiation detector|radiation_dose_rate@usv_h;radiation_dose@msv|
+multifunction_environment|environment_safety|Environment Meter Multifungsi|Multifunction Environment Meter|environment meter;4 in 1 environment meter;5 in 1 environment tester|temperature@celsius;relative_humidity@rh;illuminance@lx;sound_level@dba|
+safety_ppe|environment_safety|Alat Pelindung & Keselamatan|Safety & Protective Equipment|APD;alat pelindung diri;lockout tagout;eyewash;safety equipment||
+alcohol_breath_tester|environment_safety|Alcohol Breath Tester|Alcohol Breath Tester|alcohol tester;breathalyzer;alat tes alkohol||
+# ================= instrumentasi proses
+process_instrumentation||Instrumentasi Proses|Process Instrumentation|process instrument;instrumentasi industri||
+pressure_transmitter|process_instrumentation|Pressure Transmitter & Sensor|Pressure Transmitter & Sensor|pressure transducer;sensor tekanan;pressure sensor;pressure switch|pressure@bar|
+temperature_transmitter|process_instrumentation|Temperature Transmitter & Sensor|Temperature Transmitter & Sensor|temperature sensor;sensor suhu;thermowell;bimetal thermometer;temperature gauge|temperature@celsius|
+humidity_transmitter|process_instrumentation|Humidity Transmitter|Humidity Transmitter|sensor kelembapan;humidity sensor|relative_humidity@rh;temperature@celsius|
+process_controller|process_instrumentation|Temperature & Process Controller|Temperature & Process Controller|temperature controller;PID controller;process indicator;panel meter;thermostat|temperature@celsius|
+recorder_data_acquisition|process_instrumentation|Recorder & Data Acquisition|Recorder & Data Acquisition|paperless recorder;chart recorder;DAQ;data acquisition||
+water_process_analyzer|process_instrumentation|Analyzer Air Online|Online Water Analyzer|online ph controller;ph transmitter;online analyzer|ph@ph_unit;conductivity@us_cm|
+valve_actuator|process_instrumentation|Katup & Aktuator|Valve & Actuator|control valve;solenoid valve;ball valve;safety valve;valve||
+pump||Pompa|Pump|pump;pompa air;pompa industri;dosing pump;pompa dosis;pompa vakum||clickerp_pi_dossier.categ_pilot_pump
+# ================= kalibrasi
+calibration_equipment||Kalibrasi|Calibration|alat kalibrasi;calibrator;kalibrator||
+temperature_calibrator|calibration_equipment|Kalibrator Suhu|Temperature Calibrator|dry block calibrator;dry well;liquid bath calibrator;blackbody calibrator|temperature@celsius|
+pressure_calibrator|calibration_equipment|Kalibrator Tekanan|Pressure Calibrator|dead weight tester;pressure calibration pump;hand pump calibrator;pressure comparator|pressure@bar|
+electrical_calibrator|calibration_equipment|Kalibrator Listrik & Loop|Electrical & Loop Calibrator|loop calibrator;process calibrator;multifunction calibrator;mA calibrator|current@ma;voltage@v|
+sound_vibration_calibrator|calibration_equipment|Kalibrator Bunyi & Getaran|Sound & Vibration Calibrator|acoustic calibrator;sound calibrator;vibration calibrator|sound_level@dba|
+calibration_weight|calibration_equipment|Anak Timbangan|Calibration Weight|calibration weights;test weight;batu timbangan;anak timbang|mass@g|
+reference_material|calibration_equipment|Bahan & Larutan Standar|Reference Material & Standard Solution|buffer solution;larutan buffer pH;certified reference material;CRM standar;larutan standar||
+hardness_test_block|calibration_equipment|Blok Uji & Keping Standar|Test Block & Shim|hardness test block;calibration foil;thickness step wedge;shim standar||
+calibration_service|calibration_equipment|Jasa Kalibrasi & Perbaikan|Calibration & Repair Service|jasa kalibrasi;kalibrasi KAN;repair service;servis alat ukur||
+# ================= aksesori
+accessories||Aksesori, Probe & Suku Cadang|Accessories, Probes & Spare Parts|aksesoris;accessories;accessory||
+probe_sensor|accessories|Probe & Sensor|Probe & Sensor|probe;sensor pengganti||
+temperature_probe|probe_sensor|Probe Suhu|Temperature Probe|thermocouple probe;probe termokopel;RTD probe;probe PT100|temperature@celsius|
+humidity_probe|probe_sensor|Probe Kelembapan|Humidity Probe|humidity probe pengganti;probe RH|relative_humidity@rh|
+electrode_ph|probe_sensor|Elektroda pH, DO & Konduktivitas|pH, DO & Conductivity Electrode|elektroda pH;pH electrode;DO probe;conductivity cell||
+ultrasonic_transducer|probe_sensor|Transduser Ultrasonik|Ultrasonic Transducer|ultrasonic probe;probe ultrasonik;couplant||
+gas_sensor|probe_sensor|Sensor Gas Pengganti|Replacement Gas Sensor|sensor gas;gas sensor cartridge||
+test_lead_clamp|accessories|Kabel Uji & Klem|Test Lead & Clamp|test lead;kabel probe multimeter;alligator clip;current clamp probe||
+power_battery_adapter|accessories|Baterai, Adaptor & Charger|Battery, Adapter & Charger|adaptor;charger;baterai pengganti||
+case_stand_mount|accessories|Koper, Tripod & Dudukan|Case, Stand & Mount|carrying case;tripod;test stand;hard case;bracket||
+printer_software_cable|accessories|Printer, Perangkat Lunak & Kabel Data|Printer, Software & Data Cable|printer portable;software alat ukur;kabel data;USB adapter alat||
+fitting_diaphragm_seal|accessories|Fitting & Diaphragm Seal|Fitting & Diaphragm Seal|diaphragm seal;snubber;needle valve;siphon;gauge fitting||
+spare_part_consumable|accessories|Suku Cadang & Bahan Habis Pakai|Spare Parts & Consumables|spare part;sparepart;consumable;suku cadang||

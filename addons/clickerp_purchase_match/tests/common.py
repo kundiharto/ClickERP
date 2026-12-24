@@ -6,10 +6,10 @@ class MatchCommon(AccountTestInvoicingCommon):
 
     @classmethod
     def get_default_groups(cls):
-        # Bila Product Intelligence terpasang, membuat produk butuh izin tersendiri.
+        # Bila Product Intelligence terpasang, membuat produk dan kategorinya butuh izin Admin Produk.
         groups = super().get_default_groups()
-        create_product = cls.env.ref('clickerp_pi_core.group_pi_create_product', raise_if_not_found=False)
-        return groups | create_product if create_product else groups
+        product_admin = cls.env.ref('clickerp_pi_core.group_pi_product_admin', raise_if_not_found=False)
+        return groups | product_admin if product_admin else groups
 
     @classmethod
     def setUpClass(cls):

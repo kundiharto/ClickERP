@@ -96,6 +96,7 @@ Dihitung sekali per field: `required=True` di Python tanpa default, bukan hanya-
 | `clickerp_pi_inquiry` (carry-over) | Lead → Inquiry (kontak, tenggat, prioritas, PIC, catatan, kanal, lampiran); Inquiry → penawaran (satuan; target harga/anggaran/catatan sebagai catatan **internal**; lampiran) dan → Discovery | `test_carry_over.py` |
 | `clickerp_pi_pricing` | Harga baris Inquiry terisi sendiri begitu produk dipilih (0 field wajib baru), pratinjau langsung saat jumlah/harga berubah, **Terapkan** satu klik, harga manual tidak ditimpa, asal dan keyakinan ditampilkan | `test_inquiry_pricing.py`, `test_pi_pricing_e2e.py` |
 | `clickerp_pi_dossier` | **Tempel tabel spesifikasi** di produk (atribut dicocokkan master; yang belum ada dilewati) | `TestDossierSmartFill` |
+| `clickerp_pi_capability` | **Tempel tabel datasheet** di tab Kemampuan (rentang, akurasi, resolusi; server membaca ulang tiap baris); **Siapkan Kemampuan** membuat baris menurut kategori; satuan dan metode terisi begitu parameter dipilih | `test_preset_paste.py`, `test_datasheet.py` |
 | `clickerp_smartfill` | Preset, parser, mixin, audit | `clickerp_smartfill/tests` |
 
 Lampiran disalin lewat `clickerp.smartfill.service.copy_attachments(sumber, tujuan)` (idempoten). Berkas/harga pemasok **tidak** disalin ke Versi Penawaran karena terlihat oleh Sales.

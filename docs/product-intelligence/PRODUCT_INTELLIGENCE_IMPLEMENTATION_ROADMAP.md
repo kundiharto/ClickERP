@@ -155,12 +155,12 @@ Dependensi **modul** (harus DAG, dites otomatis): `inquiry`, `sourcing`, `dossie
 | Daftar website dan platformnya (DK-10) | Web Manager | Fase 6 |
 | Akses Search Console/Analytics (DK-11) | Web Manager | Fase 7 |
 | Kebijakan faktur manual: peringatan atau blokir (Spec §7.1) | Finance | Fase 1C |
-Dua hal yang **berubah dari rekomendasi awal** dan berdampak ke ruang lingkup: **DK-01** (Inquiry model terpisah, dengan asal Pelanggan/Internal) dan **DK-20** (jasa & langganan sejak awal → Fase 1 lebih besar). **DK-16** (hak guna & klaim tidak diwajibkan) diterima sebagai risiko pemilik.
+Dua hal yang **berubah dari rekomendasi awal** dan berdampak ke ruang lingkup: **DK-01** (Inquiry model terpisah, dengan asal Pelanggan/Internal) dan **DK-20** (jasa & langganan sejak awal → Fase 1 lebih besar). **DK-16** (hak guna & klaim tidak diwajibkan) diterima sebagai risiko pemilik; sejak 24 Des 2026 cakupannya dibatasi pada klaim pemasaran, sedangkan angka teknis wajib terverifikasi (**DK-30**).
 
 ## 9. Hasil pemeriksaan konsistensi akhir (dilakukan pada penyusunan dokumen)
 | Pemeriksaan | Hasil |
 |---|---|
-| Semua nomor keputusan (DK-01…DK-23) yang dirujuk dokumen mana pun terdaftar di Master Blueprint §12, dan semuanya sudah dijawab pemilik (2026-12-22) | ✔ (diperiksa dengan pencarian teks) |
+| Semua nomor keputusan (DK-01…DK-33) yang dirujuk dokumen mana pun terdaftar di Master Blueprint §12, dan semuanya sudah dijawab pemilik (DK-01…DK-23 pada 2026-12-22, DK-24…DK-33 pada 2026-12-24) | ✔ (diperiksa dengan pencarian teks) |
 | Semua rujukan silang bagian (§) antardokumen menunjuk bagian yang benar | ✔ setelah 5 perbaikan (Workflow→Spec §7/§9/§12; Audit→Integration §2; Integration→UI/UX §14) |
 | Setiap model `pi.*` yang disebut di dokumen lain didefinisikan di Data Architecture | ✔ (satu penyimpangan — sebuah model `pi.dossier.completeness` — diganti menjadi cache terhitung `pi_dossier_score` pada produk) |
 | Kontradiksi **Product Master ↔ Commercial Offer ↔ Customer Quotation Snapshot ↔ Validity Engine** | Tidak ditemukan: status Master (`pi_state`) dan kelayakan dipisah; snapshot memegang salinan beku; masa berlaku penawaran pelanggan ≤ validitas produk; blokir keselamatan menang atas snapshot (Spec §9) |

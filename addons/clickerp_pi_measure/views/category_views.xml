@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_product_category_pi_form" model="ir.ui.view">
+        <field name="name">product.category.form</field>
+        <field name="model">product.category</field>
+        <field name="inherit_id" ref="product.product_category_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='parent_id']" position="after">
+                <field name="name_en"/>
+                <field name="code"/>
+                <field name="synonyms" placeholder="Nama lain, satu per baris, mis. Manometer"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_product_category_pi_search" model="ir.ui.view">
+        <field name="name">product.category.search</field>
+        <field name="model">product.category</field>
+        <field name="inherit_id" ref="product.product_category_search_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="synonyms" string="Sinonim"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_product_category_pi_list" model="ir.ui.view">
+        <field name="name">product.category.list</field>
+        <field name="model">product.category</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="complete_name"/>
+                <field name="name_en" optional="show"/>
+                <field name="synonyms" optional="show"/>
+                <field name="code" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_catalog_category" model="ir.actions.act_window">
+        <field name="name">Kategori Produk</field>
+        <field name="res_model">product.category</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada kategori</p>
+            <p>Jalankan pengisian master untuk mendapat pohon kategori lengkap. Kategori yang belum ada diusulkan lewat "Usulkan Kategori".</p>
+        </field>
+    </record>
+    <record id="action_catalog_category_list" model="ir.actions.act_window.view">
+        <field name="act_window_id" ref="action_catalog_category"/>
+        <field name="view_mode">list</field>
+        <field name="sequence">1</field>
+        <field name="view_id" ref="view_product_category_pi_list"/>
+    </record>
+    <record id="view_pi_measure_product_form" model="ir.ui.view">
+        <field name="name">product.template.form</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="clickerp_pi_core.view_pi_product_template_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='pi']//field[@name='pi_owner_id']" position="before">
+                <field name="pi_secondary_categ_ids" widget="many2many_tags" options="{'no_create': true}" domain="[('id', '!=', categ_id)]"/>
+                <field name="pi_industry_ids" widget="many2many_tags" options="{'no_create': true}"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_category_proposal_list" model="ir.ui.view">
+        <field name="name">pi.category.proposal.list</field>
+        <field name="model">pi.category.proposal</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="parent_id"/>
+                <field name="proposed_by" widget="many2one_avatar_user"/>
+                <field name="create_date" string="Diusulkan"/>
+                <field name="category_id" optional="show"/>
+                <field name="state" widget="badge" decoration-warning="state == 'candidate'" decoration-success="state in ('approved', 'merged')" decoration-muted="state == 'rejected'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_category_proposal_form" model="ir.ui.view">
+        <field name="name">pi.category.proposal.form</field>
+        <field name="model">pi.category.proposal</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_approve" type="object" string="Buat Kategori" class="oe_highlight" invisible="state != 'candidate' or not id" groups="clickerp_pi_core.group_pi_product_admin" confirm="Kategori baru langsung bisa dipakai semua orang. Sudah dicek tidak ada yang sama?"/>
+                    <button name="action_merge" type="object" string="Gabungkan" invisible="state != 'candidate' or not id" groups="clickerp_pi_core.group_pi_product_admin"/>
+                    <button name="action_reject" type="object" string="Tolak" invisible="state != 'candidate' or not id" groups="clickerp_pi_core.group_pi_product_admin"/>
+                    <field name="state" widget="statusbar" statusbar_visible="candidate,approved"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" placeholder="mis. Alat Uji Kekeruhan Minyak" readonly="state != 'candidate'"/></h1></div>
+                    <group>
+                        <group string="Usulan">
+                            <field name="name_en" readonly="state != 'candidate'"/>
+                            <field name="parent_id" options="{'no_create': true}" readonly="state != 'candidate'"/>
+                            <field name="synonyms" readonly="state != 'candidate'"/>
+                            <field name="reason" readonly="state != 'candidate'"/>
+                            <field name="proposed_by" invisible="not id"/>
+                        </group>
+                        <group string="Pemeriksaan">
+                            <field name="similar_ids" widget="many2many_tags" invisible="not similar_ids"/>
+                            <field name="use_category_id" options="{'no_create': true}" readonly="state != 'candidate'" groups="clickerp_pi_core.group_pi_product_admin"/>
+                            <field name="decision_note" readonly="state != 'candidate'" groups="clickerp_pi_core.group_pi_product_admin"/>
+                            <field name="decision_note" string="Catatan" readonly="1" invisible="not decision_note" groups="!clickerp_pi_core.group_pi_product_admin"/>
+                            <field name="category_id" invisible="not category_id"/>
+                            <field name="decided_by" invisible="not decided_by"/>
+                            <field name="decided_at" invisible="not decided_at"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_category_proposal_search" model="ir.ui.view">
+        <field name="name">pi.category.proposal.search</field>
+        <field name="model">pi.category.proposal</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter name="waiting" string="Menunggu keputusan" domain="[('state', '=', 'candidate')]"/>
+                <filter name="mine" string="Usulan saya" domain="[('proposed_by', '=', uid)]"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_category_proposal" model="ir.actions.act_window">
+        <field name="name">Usulkan Kategori</field>
+        <field name="res_model">pi.category.proposal</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada usulan</p>
+            <p>Tidak menemukan kategori yang pas? Klik "Baru" dan tulis namanya. Kategori yang mirip langsung ditampilkan, lalu Admin Produk memutuskan.</p>
+        </field>
+    </record>
+</odoo>

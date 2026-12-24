@@ -104,7 +104,8 @@
         <field name="sequence">58</field>
         <field name="privilege_id" ref="privilege_roles"/>
         <field name="implied_ids" eval="[(4, ref('base.group_user')), (4, ref('clickerp_performance.group_kpi_org')), (4, ref('clickerp_performance.group_kpi_policies')),
-            (4, ref('clickerp_performance.group_kpi_adjustments')), (4, ref('clickerp_insights.group_insight_admin'))]"/>
+            (4, ref('clickerp_performance.group_kpi_adjustments')), (4, ref('clickerp_insights.group_insight_admin')),
+            (4, ref('clickerp_pi_measure.group_pi_self_verify'))]"/>
     </record>
 
     <!-- Layanan pelanggan -->

@@ -1,0 +1,55 @@
+code|issuer|kind|name_id|synonyms
+ISO|ISO|issuer|ISO (penerbit standar internasional)|International Organization for Standardization
+IEC|IEC|issuer|IEC (standar kelistrikan internasional)|International Electrotechnical Commission
+ASTM|ASTM|issuer|ASTM International|
+ASME|ASME|issuer|ASME|
+SNI|BSN|issuer|SNI (Standar Nasional Indonesia)|Standar Nasional Indonesia
+EN|CEN|issuer|EN (standar Eropa)|European Norm
+DIN|DIN|issuer|DIN (standar Jerman)|Deutsches Institut für Normung
+JIS|JIS|issuer|JIS (standar industri Jepang)|Japanese Industrial Standards
+BS|BSI|issuer|BS (standar Inggris)|British Standard
+ISO 6506|ISO|method|Uji kekerasan Brinell|
+ISO 6507|ISO|method|Uji kekerasan Vickers|
+ISO 6508|ISO|method|Uji kekerasan Rockwell|
+ISO 6892-1|ISO|method|Uji tarik logam pada suhu ruang|ISO 6892
+ISO 148-1|ISO|method|Uji impak Charpy|ISO 148
+ISO 868|ISO|method|Kekerasan Shore plastik dan ebonit|
+ISO 18265|ISO|conversion|Konversi nilai kekerasan logam|
+ASTM E18|ASTM|method|Uji kekerasan Rockwell|
+ASTM E10|ASTM|method|Uji kekerasan Brinell|
+ASTM E92|ASTM|method|Uji kekerasan Vickers dan Knoop|
+ASTM E384|ASTM|method|Uji kekerasan mikro|
+ASTM A956|ASTM|method|Uji kekerasan Leeb|
+ASTM E140|ASTM|conversion|Tabel konversi kekerasan logam|
+ASTM D2240|ASTM|method|Kekerasan karet dengan durometer|
+ASTM E8|ASTM|method|Uji tarik logam|ASTM E8/E8M
+ASTM E23|ASTM|method|Uji impak takik logam|
+ASTM D638|ASTM|method|Uji tarik plastik|
+ASTM D4541|ASTM|method|Uji daya lekat lapisan|
+ASTM C39|ASTM|method|Uji kuat tekan silinder beton|ASTM C39/C39M
+EN 837-1|CEN|product|Pressure gauge tabung Bourdon|EN 837
+ASME B40.100|ASME|product|Pressure gauge dan perlengkapannya|ASME B40.1
+JIS B 7505|JIS|product|Pressure gauge tabung Bourdon|JIS B7505
+IEC 61672|IEC|product|Sound level meter|IEC 61672-1
+IEC 61010|IEC|safety|Keselamatan alat ukur listrik|IEC 61010-1
+IEC 60529|IEC|safety|Tingkat perlindungan selungkup (kode IP)|
+IP|IEC|ingress|Kode IP|Ingress Protection
+IP54|IEC|ingress|Tahan debu terbatas dan percikan air|
+IP65|IEC|ingress|Kedap debu dan semprotan air|
+IP67|IEC|ingress|Kedap debu dan rendaman sementara|
+IP68|IEC|ingress|Kedap debu dan rendaman terus-menerus|
+CAT III 600 V|IEC|safety|Kategori pengukuran III, 600 V|CAT III 600V
+CAT III 1000 V|IEC|safety|Kategori pengukuran III, 1000 V|CAT III 1000V
+CAT IV 600 V|IEC|safety|Kategori pengukuran IV, 600 V|CAT IV 600V
+CE|Uni Eropa|certification|Tanda CE|CE mark
+RoHS|Uni Eropa|certification|Pembatasan bahan berbahaya|
+ATEX|Uni Eropa|certification|Peralatan untuk area mudah meledak|explosion proof;Ex
+IECEx|IECEx|certification|Sertifikasi area mudah meledak internasional|
+UL|UL|certification|Sertifikasi keselamatan UL|
+FDA|FDA|certification|Persyaratan FDA|food grade
+OIML R76|OIML|product|Timbangan nonotomatis|
+ISO/IEC 17025|ISO|accreditation|Kompetensi laboratorium pengujian dan kalibrasi|ISO 17025;SNI ISO/IEC 17025
+KAN|KAN|accreditation|Akreditasi Komite Akreditasi Nasional|Komite Akreditasi Nasional;kalibrasi KAN
+ILAC-MRA|ILAC|accreditation|Pengakuan timbal balik laboratorium|ILAC
+Tertelusur SI|-|accreditation|Ketertelusuran ke satuan SI|NIST traceable;traceable
+ISO 9001|ISO|management|Sistem manajemen mutu|

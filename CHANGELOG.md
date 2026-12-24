@@ -12,6 +12,8 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 - **Kendali Penjualan.** Pelunasan yang lebih lama, DP yang lebih kecil, atau jumlah di bawah minimum pesanan ditahan sampai disetujui orang yang Anda tunjuk. [Panduan](docs/modul/penjualan-layanan.md#kendali-penjualan)
 - **Insights yang menjelaskan dan menyarankan tindakan.** Rekomendasi kini per dokumen: apa masalahnya, sebabnya, siapa yang memegangnya, dan tombol untuk menindaklanjutinya. Sales, pembelian, dan atasan mendapat saran yang berbeda untuk masalah yang sama. [Panduan](docs/insights/README.md)
 - **Aturan rekomendasi buatan sendiri.** Susun syarat tanpa kode, uji pada data nyata, lalu aktifkan. Setiap perubahan menjadi versi yang bisa dikembalikan. [Panduan](docs/insights/README.md#membuat-aturan-sendiri)
+- **Cari alat menurut kemampuannya.** Rentang, akurasi, dan resolusi dicatat per parameter dan per varian, lalu dicari dengan satuan apa pun: 0–100 psi juga menemukan alat 0–10 bar. Isinya bisa ditempel langsung dari datasheet. [Panduan](docs/product-intelligence-capability.md)
+- **Master katalog instrumen siap pakai.** 218 kategori bersinonim Indonesia–Inggris, 96 parameter ukur, 268 satuan teknis, dan 42 industri. Kategori yang belum ada diusulkan lewat **Usulkan Kategori**. [Panduan](docs/product-intelligence-capability.md#mengisi-master)
 - **Produk dan kategori ganda bisa ditemukan dan digabung.** Data lama diarsipkan, bukan dihapus. Draf, harga pemasok, dokumen, dan sisa stoknya pindah dengan nilai persediaan yang sama, sedangkan pembukuan lama tidak berubah. Belum diuji pada data perusahaan yang besar. [Panduan](docs/duplikat-produk.md)
 - **Data ganda dicegah saat mengetik.** Tagihan vendor, nomor seri Faktur Pajak masukan, nomor PO pelanggan, lead, Inquiry, karyawan, rekening bank, dan aset yang sudah ada langsung ditampilkan beserta tautannya. Penyimpanan hanya ditahan bila nomor resminya pasti sama. Belum diuji pada data perusahaan yang besar. [Panduan](docs/pencegahan-data-ganda.md)
 - **Kinerja Kerja.** Ketepatan waktu, produktivitas, mutu, dan beban kerja dihitung dari dokumen yang memang sudah dikerjakan, tanpa lembar waktu. Waktu menunggu pelanggan, pemasok, atau persetujuan tidak dibebankan ke pelaksananya. [Panduan](docs/modul/sdm.md#kinerja-kerja) · [Tutorial](https://kundiharto.github.io/ClickERP/aplikasi/kinerja-kerja/)
@@ -40,6 +42,8 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Perhatikan saat memperbarui**
 
+- Kategori produk baru kini hanya bisa dibuat Admin Produk. Pengguna lain memakai **Usulkan Kategori**.
+- Tabel konversi kekerasan dikirim kosong karena berhak cipta. Impor dari salinan standar milik perusahaan bila diperlukan.
 - Penawaran terkirim kini terkunci dan diubah lewat **Buat Revisi**. Versi sebelum pembaruan ini tidak dapat dipulihkan.
 - Kendali Penjualan belum memeriksa apa pun sampai penyetuju, standar umum, dan minimum produk diisi. Pembayaran DP lewat portal dengan penyedia pembayaran nyata belum dicoba.
 - **Tunjuk Penyetuju Diskon.** Beri peran itu di Pengaturan ▸ Pengguna. Manajer Penjualan dan Administrator tidak lagi mendapatkannya otomatis, dan tanpa penyetuju, diskon di bawah batas tidak bisa diajukan.

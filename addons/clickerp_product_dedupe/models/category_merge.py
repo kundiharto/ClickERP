@@ -7,10 +7,11 @@ MOVE = [
     ('product.template', 'categ_id'), ('product.category', 'parent_id'), ('product.pricelist.item', 'categ_id'), ('stock.putaway.rule', 'category_id'),
     ('loyalty.rule', 'product_category_id'), ('loyalty.reward', 'discount_product_category_id'), ('account.analytic.distribution.model', 'product_categ_id'),
     ('account.analytic.applicability', 'product_categ_id'), ('pi.eligibility.policy', 'category_id'), ('pi.pricing.profile', 'category_id'),
+    ('pi.capability.preset', 'category_id'), ('pi.category.proposal', 'parent_id'), ('pi.category.proposal', 'use_category_id'),
 ]
 MOVE_LISTS = [
     ('pi.product.document.type', 'category_ids'), ('pi.spec.attribute', 'category_ids'), ('clickerp.quality.point', 'category_ids'),
-    ('pi.pricing.rule', 'cond_product_category_ids'), ('stock.picking.type', 'wave_category_ids'),
+    ('pi.pricing.rule', 'cond_product_category_ids'), ('stock.picking.type', 'wave_category_ids'), ('product.template', 'pi_secondary_categ_ids'),
 ]
 
 
@@ -63,6 +64,11 @@ class CategoryMerge(models.AbstractModel):
             self._move_list(model, fname, loser, winner, moved, kept)
         if 'route_ids' in winner._fields and (extra := loser.route_ids - winner.route_ids):
             winner.write({'route_ids': [(4, r.id) for r in extra]})
+        if 'synonyms' in winner._fields:   # nama lama tetap menemukan kategori yang dipertahankan
+            known = {term.casefold() for term in winner._pi_terms() if term}
+            extra_terms = [term for term in loser._pi_terms() if term and term.casefold() not in known]
+            if extra_terms:
+                winner.synonyms = '\n'.join(filter(None, [winner.synonyms, *dict.fromkeys(extra_terms)]))
         loser.write({'active': False, 'merged_into_id': winner.id})
         self.env.flush_all()
         log = self.env['clickerp.merge.log'].create({

@@ -113,3 +113,20 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - **Fase 9 — Pengujian ✅** Angkanya di `PR_TERAKHIR.md`, termasuk hasil di salinan data harian.
 - **Fase 10 — Dokumen ✅** `docs/insights/`, dan `MASTER_ROADMAP.md` dibuat baru.
 - **Pelajaran:** `min()` dengan satuan campuran di SCSS menggagalkan seluruh bundel CSS, dan hanya terlihat di peramban. Peristiwa yang sengaja ditunda membuat tes modul lain yang menghitung antrean ikut gagal, jadi regresi penuh tetap perlu walau suite modulnya lulus.
+
+## 2026-12-24 — Katalog Instrumen, Fase P0 (`clickerp_pi_measure`, `clickerp_pi_capability`), branch `feat/pi-capability`
+
+**Keputusan pemilik** dicatat di Master Blueprint §12: DK-24…DK-28 (master, satuan, basis, verifikasi, industri) untuk P0, dan DK-29…DK-33 (merek, angka teknis vs klaim, log pencarian, OmniCRM, situs) untuk P1–P3.
+
+**Klarifikasi DK-16 (22 Des 2026):** keputusan itu tidak dicabut, hanya diperjelas. Hak guna aset dan klaim pemasaran tetap opsional (`unverified_claim`, tidak memblokir). Angka dan fakta teknis wajib terverifikasi sebelum tampil sebagai fakta resmi (DK-30).
+
+- **Master ✅** `seed_catalog_master` idempoten: jalan kedua membuat 0 dan mengubah 0. 218 kategori, 96 parameter, 268 satuan, 42 industri.
+- **Mesin satuan ✅** Terpisah dari UoM transaksi. Bolak-balik diuji untuk setiap pasangan satuan terbuka, dan tiap skala punya angka acuan yang ditulis terpisah dari data seed.
+- **Kekerasan ✅** Tabel kosong, templat kosong, dan impor yang aman. Tesnya memakai angka buatan.
+- **Verifikasi ✅** Smart Four-Eyes, tercatat di `pi.decision`.
+- **Kategori ✅** Usulkan Kategori dengan pemeriksaan kemiripan.
+- **Kemampuan ✅** Seri dan varian, tempel datasheet, baris siap isi, dan pencarian lintas satuan.
+- **Penggabungan ✅** Produk dan kategori yang digabung membawa kemampuan, preset, industri, kategori sekunder, dan sinonimnya. Seed ulang mengikuti kategori penggantinya.
+- **Data nyata ✅** Dipasang di salinan database `clickerp`: 35 detik tanpa galat. Produk, UoM, stok, pesanan, dan pembelian sebelum dan sesudahnya sama persis.
+- **P1–P3:** belum dikerjakan. Titik sambung industri di Inquiry ada di `docs/product-intelligence-capability.md`.
+- **Pelajaran:** `CHECK` bernilai NULL dianggap lolos, jadi kolom centang yang belum diisi perlu `IS TRUE`. Mengarsipkan lalu membuat rekaman pengganti butuh `flush_recordset()` di antaranya, karena indeks unik parsial memeriksa saat INSERT. Larangan nama kembar semula menolak semua kategori; tes inti Odoo menunjukkan itu terlalu ketat, jadi kini hanya kategori katalog yang dijaga.

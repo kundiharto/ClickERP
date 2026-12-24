@@ -27,11 +27,13 @@ Klik **Bandingkan & Gabung**, pilih yang dipertahankan, lalu klik **Gabungkan**.
 | Pindah ke produk yang dipertahankan | Tetap di produk lama |
 |---|---|
 | Penawaran, permintaan harga, dan faktur yang masih draf (harga dan tulisannya tidak berubah) | Pesanan yang sudah dikonfirmasi |
-| Harga pemasok, daftar harga, resep produksi, aturan stok, dokumen, spesifikasi | Faktur dan jurnal yang sudah diposting |
+| Harga pemasok, daftar harga, resep produksi, aturan stok, dokumen, spesifikasi, kemampuan | Faktur dan jurnal yang sudah diposting |
 | Sisa stok, di lokasi dan lot yang sama, dengan **nilai persediaan yang sama** | Pergerakan stok yang sudah selesai |
 | Isian yang kosong, misalnya barcode dan nomor part | Harga yang padanannya sudah ada di produk yang dipertahankan |
 
 Produk lama **diarsipkan, tidak dihapus**, dan menunjuk ke penggantinya. Laporan lama tetap memakai nama lamanya. Siapa yang menggabungkan, kapan, dan apa saja yang pindah tersimpan di **Jejak Penggabungan** dan di riwayat kedua produk.
+
+Pada kategori, produk, subkategori, aturan, dan baris siap isi ikut pindah. Nama dan sinonim lama ditambahkan ke kategori yang dipertahankan, jadi pencarian dengan nama lama tetap menemukannya.
 
 **Penggabungan tidak bisa dibatalkan dengan satu tombol.** Periksa perbandingannya sebelum mengklik **Gabungkan**.
 

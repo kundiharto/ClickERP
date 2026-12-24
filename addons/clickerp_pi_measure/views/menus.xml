@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_catalog_category" parent="clickerp_pi_core.menu_pi_product" action="action_catalog_category" sequence="75" groups="clickerp_pi_core.group_pi_user"/>
+    <menuitem id="menu_category_proposal" parent="clickerp_pi_core.menu_pi_product" action="action_category_proposal" sequence="76" groups="clickerp_pi_core.group_pi_user"/>
+    <menuitem id="menu_unit_converter" parent="clickerp_pi_core.menu_pi_product" action="action_unit_converter" sequence="80" groups="clickerp_pi_core.group_pi_user"/>
+    <menuitem id="menu_measure_config" name="Master Pengukuran" parent="clickerp_pi_core.menu_pi_config" sequence="40" groups="clickerp_pi_core.group_pi_product_admin"/>
+    <menuitem id="menu_measure_parameter" parent="menu_measure_config" action="action_measurement_parameter" sequence="10"/>
+    <menuitem id="menu_measure_unit" parent="menu_measure_config" action="action_measurement_unit" sequence="20"/>
+    <menuitem id="menu_measure_scale" parent="menu_measure_config" action="action_measurement_scale" sequence="30"/>
+    <menuitem id="menu_measure_scale_link" parent="menu_measure_config" action="action_measurement_scale_link" sequence="40"/>
+    <menuitem id="menu_measure_lookup" parent="menu_measure_config" action="action_measurement_lookup" sequence="50"/>
+    <menuitem id="menu_measure_method" parent="menu_measure_config" action="action_measurement_method" sequence="60"/>
+    <menuitem id="menu_measure_material" parent="menu_measure_config" action="action_material" sequence="70"/>
+    <menuitem id="menu_measure_application" parent="menu_measure_config" action="action_application" sequence="80"/>
+    <menuitem id="menu_measure_standard" parent="menu_measure_config" action="action_standard" sequence="90"/>
+    <menuitem id="menu_measure_industry" parent="menu_measure_config" action="action_industry" sequence="100"/>
+</odoo>

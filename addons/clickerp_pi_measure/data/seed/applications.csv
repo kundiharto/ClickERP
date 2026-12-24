@@ -1,0 +1,34 @@
+code|parent|name_id|name_en|synonyms
+quality_control||Pengendalian mutu|Quality control|QC;quality assurance
+incoming_inspection|quality_control|Pemeriksaan barang masuk|Incoming inspection|IQC
+in_process_control|quality_control|Pemeriksaan saat produksi|In-process control|IPQC
+final_inspection|quality_control|Pemeriksaan akhir|Final inspection|OQC
+research_development||Riset & pengembangan|Research & development|R&D;penelitian
+maintenance||Perawatan mesin|Maintenance|pemeliharaan
+predictive_maintenance|maintenance|Perawatan prediktif|Predictive maintenance|condition monitoring
+electrical_troubleshooting|maintenance|Pelacakan gangguan listrik|Electrical troubleshooting|perbaikan listrik
+leak_detection|maintenance|Deteksi kebocoran|Leak detection|cari bocor
+process_control||Pengendalian proses|Process control|otomasi proses;instrumentasi
+boiler_steam|process_control|Boiler & sistem uap|Boiler & steam system|ketel uap
+compressed_air_system|process_control|Sistem udara tekan|Compressed air system|kompresor
+hvac_balancing|process_control|Penyeimbangan tata udara|HVAC balancing|air balancing
+tank_monitoring|process_control|Pemantauan tangki|Tank monitoring|tank gauging
+occupational_safety||Keselamatan kerja|Occupational safety|K3;HSE
+confined_space|occupational_safety|Ruang terbatas|Confined space|confined space entry
+workplace_exposure|occupational_safety|Pengukuran lingkungan kerja|Workplace exposure|higiene industri;NAB
+environmental_monitoring||Pemantauan lingkungan|Environmental monitoring|uji lingkungan
+air_quality|environmental_monitoring|Kualitas udara|Air quality|udara ambien;IAQ
+water_quality|environmental_monitoring|Kualitas air|Water quality|uji air
+emission|environmental_monitoring|Emisi cerobong & kendaraan|Emission|uji emisi
+weather|environmental_monitoring|Pemantauan cuaca|Weather monitoring|stasiun cuaca
+material_testing||Pengujian material|Material testing|uji bahan
+weld_inspection|material_testing|Pemeriksaan las|Weld inspection|inspeksi las
+corrosion_survey|material_testing|Survei korosi|Corrosion survey|penipisan dinding
+concrete_testing|material_testing|Pengujian beton|Concrete testing|uji beton
+coating_inspection|material_testing|Pemeriksaan pelapisan|Coating inspection|inspeksi cat
+storage_postharvest||Penyimpanan & pascapanen|Storage & postharvest|gudang biji;silo
+food_safety||Keamanan pangan|Food safety|HACCP
+cold_chain|food_safety|Rantai dingin|Cold chain monitoring|pemantauan suhu gudang
+cleanroom||Validasi ruang bersih|Cleanroom validation|clean room
+calibration_service||Kalibrasi alat|Calibration service|jasa kalibrasi
+education_training||Praktikum & pelatihan|Education & training|alat peraga;praktikum
