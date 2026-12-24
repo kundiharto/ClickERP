@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_move_form_duplicates" model="ir.ui.view">
+        <field name="name">account.move.form.duplicates</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@id='alerts']" position="after">
+                <field name="clickerp_duplicates" widget="clickerp_duplicates" nolabel="1" class="w-100"/>
+            </xpath>
+            <!-- Peringatan inti untuk tagihan vendor digantikan daftar di atas; untuk faktur pelanggan tetap dipakai -->
+            <xpath expr="//div[field[@name='duplicated_ref_ids']][hasclass('alert-danger')]" position="attributes">
+                <attribute name="invisible" add="clickerp_duplicates" separator=" or "/>
+            </xpath>
+            <xpath expr="//div[field[@name='duplicated_ref_ids']][hasclass('alert-warning')]" position="attributes">
+                <attribute name="invisible" add="clickerp_duplicates" separator=" or "/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_order_form_duplicates" model="ir.ui.view">
+        <field name="name">sale.order.form.duplicates</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[field[@name='duplicated_order_ids']]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//sheet" position="before">
+                <field name="clickerp_duplicates" widget="clickerp_duplicates" nolabel="1" class="w-100"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_lead_form_duplicates" model="ir.ui.view">
+        <field name="name">crm.lead.form.duplicates</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <field name="clickerp_duplicates" widget="clickerp_duplicates" nolabel="1" class="w-100"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_inquiry_form_duplicates" model="ir.ui.view">
+        <field name="name">pi.inquiry.form.duplicates</field>
+        <field name="model">pi.inquiry</field>
+        <field name="inherit_id" ref="clickerp_pi_inquiry.view_pi_inquiry_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <field name="clickerp_duplicates" widget="clickerp_duplicates" nolabel="1" class="w-100"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_employee_form_duplicates" model="ir.ui.view">
+        <field name="name">hr.employee.form.duplicates</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <field name="clickerp_duplicates" widget="clickerp_duplicates" nolabel="1" class="w-100" groups="hr.group_hr_user"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_bank_form_duplicates" model="ir.ui.view">
+        <field name="name">res.partner.bank.form.duplicates</field>
+        <field name="model">res.partner.bank</field>
+        <field name="inherit_id" ref="base.view_partner_bank_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <field name="clickerp_duplicates" widget="clickerp_duplicates" nolabel="1" class="w-100"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_bank_account_form_duplicates" model="ir.ui.view">
+        <field name="name">res.partner.bank.form.account.duplicates</field>
+        <field name="model">res.partner.bank</field>
+        <field name="inherit_id" ref="account.view_partner_bank_form_inherit_account"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[.//field[@name='duplicate_bank_partner_ids']]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_asset_form_duplicates" model="ir.ui.view">
+        <field name="name">account.asset.form.duplicates</field>
+        <field name="model">account.asset</field>
+        <field name="inherit_id" ref="clickerp_account_asset.view_account_asset_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <field name="clickerp_duplicates" widget="clickerp_duplicates" nolabel="1" class="w-100"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

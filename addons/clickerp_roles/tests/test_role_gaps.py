@@ -361,8 +361,9 @@ class TestPriceApproval(RoleGapCommon):
     def setUpClass(cls):
         super().setUpClass()
         cls.env['pi.pricing.rule'].search([]).active = False
+        cls.env.ref('clickerp_pi_pricing.group_discount_approver').user_ids = [(5,)]   # penyetuju sungguhan tidak ikut campur
         cls.env.ref('clickerp_pi_pricing.profile_global').write({'rounding_step': 1000, 'floor_margin_pct': 15, 'target_margin_pct': 25})
-        cls.sales, cls.manager, cls.manager2 = cls._role('sales', 'role_sales'), cls._role('manager', 'role_sales_manager'), cls._role('manager2', 'role_sales_manager')
+        cls.sales, cls.manager, cls.approver = cls._role('sales', 'role_sales'), cls._role('manager', 'role_sales_manager'), cls._role('approver', 'role_sales')
         cls.admin, cls.admin2 = cls._role('admin', 'role_admin'), cls._role('admin2', 'role_admin')
         cls.partner = cls.env['res.partner'].create({'name': 'PT Harga Celah'})
         cls.product = cls.env['product.template'].create({'name': 'Alat Harga Celah', 'type': 'consu', 'pi_brand': 'XQ', 'pi_model': 'H-9', 'description_sale': 'Alat'})
@@ -381,26 +382,25 @@ class TestPriceApproval(RoleGapCommon):
                 attempt()
         self.assertEqual(override.sudo().state, 'pending')
 
-    def test_60_small_gap_is_for_the_sales_manager(self):
-        override = self._request(self.sales, 0.98)
-        self._refused(override, self.sales)
-        override.with_user(self.manager).decide('approve')
-        self.assertEqual(override.sudo().state, 'approved')
+    def test_60_only_the_appointed_approve_any_gap(self):
+        self.approver.write({'group_ids': [(4, self.env.ref('clickerp_pi_pricing.group_discount_approver').id)]})
+        for factor in (0.98, 0.90):
+            override = self._request(self.sales, factor)
+            for other in (self.sales, self.manager, self.admin):
+                self._refused(override, other)
+            override.with_user(self.approver).decide('approve')
+            self.assertEqual((override.sudo().state, override.sudo().self_approved), ('approved', False))
 
-    def test_61_large_gap_needs_the_administrator(self):
-        override = self._request(self.sales, 0.90)
-        self._refused(override, self.manager)
-        override.with_user(self.admin).decide('approve')
-        self.assertEqual(override.sudo().state, 'approved')
-
-    def test_62_nobody_decides_their_own_request(self):
-        own = self._request(self.manager, 0.98)
-        self._refused(own, self.manager)
-        own.with_user(self.manager2).decide('approve')
-        own = self._request(self.admin, 0.90)
+    def test_61_approver_may_decide_their_own(self):
+        self.approver.write({'group_ids': [(4, self.env.ref('clickerp_pi_pricing.group_discount_approver').id)]})
+        own = self._request(self.approver, 0.90)
         self._refused(own, self.admin)
-        own.with_user(self.admin2).decide('approve')
-        self.assertEqual(own.sudo().state, 'approved')
+        own.with_user(self.approver).decide('approve')
+        self.assertEqual((own.sudo().state, own.sudo().self_approved), ('approved', True))
+
+    def test_62_nobody_is_appointed_automatically(self):
+        with self.assertRaisesRegex(UserError, 'Penyetuju Diskon'):
+            self._request(self.admin, 0.90)
 
     def test_63_offer_version_needs_another_approver(self):
         offer = self.env['pi.offer'].with_user(self.admin).create({'product_tmpl_id': self.product.id})

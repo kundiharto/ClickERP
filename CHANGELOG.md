@@ -12,6 +12,8 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 - **Kendali Penjualan.** Pelunasan yang lebih lama, DP yang lebih kecil, atau jumlah di bawah minimum pesanan ditahan sampai disetujui orang yang Anda tunjuk. [Panduan](docs/modul/penjualan-layanan.md#kendali-penjualan)
 - **Insights yang menjelaskan dan menyarankan tindakan.** Rekomendasi kini per dokumen: apa masalahnya, sebabnya, siapa yang memegangnya, dan tombol untuk menindaklanjutinya. Sales, pembelian, dan atasan mendapat saran yang berbeda untuk masalah yang sama. [Panduan](docs/insights/README.md)
 - **Aturan rekomendasi buatan sendiri.** Susun syarat tanpa kode, uji pada data nyata, lalu aktifkan. Setiap perubahan menjadi versi yang bisa dikembalikan. [Panduan](docs/insights/README.md#membuat-aturan-sendiri)
+- **Produk dan kategori ganda bisa ditemukan dan digabung.** Data lama diarsipkan, bukan dihapus. Draf, harga pemasok, dokumen, dan sisa stoknya pindah dengan nilai persediaan yang sama, sedangkan pembukuan lama tidak berubah. Belum diuji pada data perusahaan yang besar. [Panduan](docs/duplikat-produk.md)
+- **Data ganda dicegah saat mengetik.** Tagihan vendor, nomor PO pelanggan, lead, Inquiry, karyawan, rekening bank, dan aset yang sudah ada langsung ditampilkan beserta tautannya. Penyimpanan hanya ditahan bila nomor resminya pasti sama. Belum diuji pada data perusahaan yang besar. [Panduan](docs/pencegahan-data-ganda.md)
 - **Kinerja Kerja.** Ketepatan waktu, produktivitas, mutu, dan beban kerja dihitung dari dokumen yang memang sudah dikerjakan, tanpa lembar waktu. Waktu menunggu pelanggan, pemasok, atau persetujuan tidak dibebankan ke pelaksananya. [Panduan](docs/modul/sdm.md#kinerja-kerja) · [Tutorial](https://kundiharto.github.io/ClickERP/aplikasi/kinerja-kerja/)
 - **Persetujuan berurutan dan delegasi.** Penyetuju bisa diminta satu per satu, dan yang berhalangan bisa menunjuk rekan. [Panduan](docs/modul/produktivitas.md#persetujuan)
 - **Sambungan Aplikasi AI.** Aplikasi AI yang sudah Anda pakai bisa membaca data ClickERP dengan hak akses Anda sendiri. Setiap perubahan hanya berupa usulan yang menunggu persetujuan Anda, dan sambungannya bisa dicabut kapan saja. [Panduan](docs/mcp.md)
@@ -23,6 +25,11 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 - **Modal dan margin tertutup** bagi peran yang tidak berhak, termasuk Staf Penjualan. Ada juga peran baru, Manajer Penjualan. [Izin dan peran](docs/IZIN_DAN_PERAN.md)
 - **Studio lewat AI menunggu persetujuan.** Laporan dan otomasi yang dibuat, diubah, atau dijeda dari chat AI baru berlaku setelah Anda setujui. [Panduan](docs/modul/fondasi.md#studio)
+- **Satu peran untuk menyetujui diskon.** Hanya **Penyetuju Diskon** yang memutuskan diskon dan harga di bawah batas. Bila ia sendiri yang berjualan, cukup klik **Ajukan & Setujui**; riwayatnya lengkap dan ditandai *Disetujui Sendiri*. [Panduan](docs/modul/penjualan-layanan.md#penawaran)
+- **Kontak ganda lebih mudah dibereskan.** Tombol **Pindai Sekarang**, keterangan apa yang sama, dan gabung langsung dari daftar kontak. Tombol **Bandingkan & Gabung** yang sebelumnya selalu gagal sudah diperbaiki. [Panduan](docs/partner-dedupe-and-places.md)
+- **Telepon dan email ganda lebih sulit lolos.** Nomor yang sudah dipakai kontak lain kini juga ditahan saat kontak lama diubah dan saat pengguna dibuat atau diubah, bukan hanya saat kontak baru dibuat.
+- **Terkirim dua kali tidak lagi menjadi dua data.** Berlaku untuk simpanan yang diulang setelah koneksi putus, berkas impor yang sama, formulir tiket publik, dan jam janji temu yang dipesan bersamaan. [Panduan](docs/pencegahan-data-ganda.md#simpan-dua-kali-dan-impor-berulang)
+- **Izin bisa diberikan ke pengguna yang sedang login.** Sebelumnya formulir pengguna menampilkan error setiap kali peran atau izinnya diubah.
 - **Panduan formulir selalu mengikuti keadaan terbaru** setelah menekan tombol, menyimpan, atau pindah rekaman. Rekaman yang belum diberi nama kini juga mendapat panduan.
 - **DeepSeek bisa membaca gambar** dengan model `deepseek-flash`, termasuk foto tagihan vendor.
 - **Karyawan tanpa atasan bisa mengajukan pengeluaran.** Sebelumnya ditolak karena tidak punya hak membaca jurnal.
@@ -35,6 +42,8 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 - Penawaran terkirim kini terkunci dan diubah lewat **Buat Revisi**. Versi sebelum pembaruan ini tidak dapat dipulihkan.
 - Kendali Penjualan belum memeriksa apa pun sampai penyetuju, standar umum, dan minimum produk diisi. Pembayaran DP lewat portal dengan penyedia pembayaran nyata belum dicoba.
+- **Tunjuk Penyetuju Diskon.** Beri peran itu di Pengaturan ▸ Pengguna. Manajer Penjualan dan Administrator tidak lagi mendapatkannya otomatis, dan tanpa penyetuju, diskon di bawah batas tidak bisa diajukan.
+- **Tagihan vendor dengan pemasok, nomor, dan tanggal yang sama kini ditolak**, bukan hanya diperingatkan. Begitu juga NIK karyawan dan kode aset yang sama.
 - Insights langsung menilai dokumen yang sedang berjalan. Tinjau 22 aturan bawaannya di Insights ▸ Aturan, dan pastikan atasan tiap karyawan terisi, karena merekalah penyetuju tindakan yang sensitif.
 - Kinerja Kerja hanya mengukur dokumen yang bergerak setelah modulnya terpasang. Tinjau target bawaannya sebelum dipakai menilai orang.
 - Kurs Otomatis langsung menyala untuk perusahaan Rupiah yang kursnya tidak diisi sendiri dalam 90 hari terakhir. Matikan di Penagihan ▸ Konfigurasi ▸ Kurs Otomatis bila tidak diinginkan.

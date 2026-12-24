@@ -1,8 +1,11 @@
 from datetime import date, datetime, timedelta
+from unittest.mock import patch
 
 import pytz
 
-from odoo import fields
+from psycopg2.errors import SerializationFailure
+
+from odoo import fields, sql_db
 from odoo.exceptions import UserError, ValidationError
 from odoo.tests import HttpCase, tagged
 from odoo.tests.common import TransactionCase
@@ -52,6 +55,32 @@ class TestAppointment(Common):
             self.type.get_slots(self.monday, self.monday + timedelta(days=200))
         with self.assertRaises(UserError):
             self.type.get_slots(self.monday, self.monday - timedelta(days=1))
+
+    def test_two_guests_at_the_same_moment(self):
+        """Dua pemesanan bersamaan tidak boleh sama-sama melihat jam yang kosong: yang kedua gagal serialisasi, lalu diulang otomatis oleh Odoo."""
+        db = sql_db.db_connect(self.env.cr.dbname)
+        with db.cursor() as one, db.cursor() as two:
+            Type = self.env[TYPE].with_env(self.env(cr=one))
+            shared = Type.create({'name': 'Uji Bersamaan', 'user_ids': [(6, 0, self.env.ref('base.user_admin').ids)]})
+            one.commit()
+            try:
+                two.execute('SELECT 1')
+                shared._lock_calendars()
+                one.commit()
+                with self.assertRaises(SerializationFailure), self.assertLogs('odoo.sql_db', 'ERROR'):
+                    shared.with_env(self.env(cr=two))._lock_calendars()
+            finally:
+                two.rollback()
+                shared.unlink()
+                one.commit()
+
+    def test_booking_takes_the_calendar_lock_first(self):
+        steps = []
+        Type = type(self.type)
+        with patch.object(Type, '_lock_calendars', lambda _self: steps.append('kunci')), \
+                patch.object(Type, 'get_slots', lambda _self, *_args: steps.append('jam kosong') or []), self.assertRaises(UserError):
+            self._book()
+        self.assertEqual(steps, ['kunci', 'jam kosong'])
 
     def test_01b_guest_reads_local_time(self):
         booking = self._book(10)

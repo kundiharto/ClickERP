@@ -1,5 +1,6 @@
 """Pola persetujuan bersama untuk objek Sourcing (pemasok, analisis biaya): memakai mesin `clickerp_approvals`,
-pemohon tidak boleh menjadi penyetuju, persetujuan paksa tidak berlaku, dan setiap keputusan dicatat di `pi.decision`."""
+persetujuan paksa tidak berlaku, dan setiap keputusan dicatat di `pi.decision`. Pemohon tidak boleh menjadi penyetuju, kecuali modelnya
+mengizinkan lewat `_approval_allow_self`."""
 from odoo import fields, models
 from odoo.exceptions import UserError
 
@@ -30,9 +31,15 @@ class ApprovableMixin(models.AbstractModel):
     def _approval_pending_state(self):
         return 'in_review'
 
+    def _approval_allow_self(self):
+        """True: pemohon yang memang anggota grup penyetuju boleh memutuskan pengajuannya sendiri."""
+        return False
+
     def _approval_missing_approver_message(self):
-        return self.env._('Belum ada penyetuju selain Anda. Minta Administrator menambahkan pengguna ke peran "%s".',
-                          self.env.ref(self._approval_group()).name)
+        name = self.env.ref(self._approval_group()).name
+        if self._approval_allow_self():
+            return self.env._('Belum ada penyetuju. Minta Administrator memberikan peran "%s" kepada orang yang ditunjuk.', name)
+        return self.env._('Belum ada penyetuju selain Anda. Minta Administrator menambahkan pengguna ke peran "%s".', name)
 
     def _on_approved(self, request, actor):
         raise NotImplementedError
@@ -44,12 +51,14 @@ class ApprovableMixin(models.AbstractModel):
         raise NotImplementedError
 
     # --- alur
-    def _submit_approval(self):
-        """Buat permintaan persetujuan; penyetuju = anggota grup selain pemohon (satu persetujuan cukup)."""
+    def _submit_approval(self, only=None):
+        """Buat permintaan persetujuan; penyetuju = anggota grup selain pemohon (satu persetujuan cukup). `only`: batasi ke pengguna ini."""
         self.ensure_one()
-        rec = self
+        rec, allow_self = self, self._approval_allow_self()
         approvers = self.env.ref(rec._approval_group()).sudo().all_user_ids.filtered(
-            lambda u: u.active and not u.share and u.id != self.env.uid and rec.company_id in u.company_ids)
+            lambda u: u.active and not u.share and (allow_self or u.id != self.env.uid) and rec.company_id in u.company_ids)
+        if only is not None:
+            approvers &= only
         if not approvers:
             raise UserError(rec._approval_missing_approver_message())
         request = self.env['clickerp.approval.request'].sudo().create({
@@ -63,16 +72,19 @@ class ApprovableMixin(models.AbstractModel):
         return request
 
     def _clickerp_on_approval(self, request, state):
-        """Dipanggil mesin persetujuan. Sah hanya bila diputuskan anggota grup yang bukan pemohon."""
+        """Dipanggil mesin persetujuan. Sah hanya bila diputuskan anggota grup (bukan pemohon, kecuali modelnya mengizinkan)."""
         rec = self.sudo()
         if rec.state != rec._approval_pending_state() or rec.approval_request_id != request.sudo():
             return
         actor = self.env.user
         if state == 'approved':
             approved_users = request.sudo().approver_ids.filtered(lambda a: a.status == 'approved').user_id
-            if request.forced or not actor.has_group(rec._approval_group()) or actor == rec.submitter_id or actor not in approved_users:
-                raise UserError(self.env._('Persetujuan ini hanya sah bila diputuskan oleh anggota "%s" yang bukan pemohon. '
-                                           'Persetujuan paksa tidak berlaku.', self.env.ref(rec._approval_group()).name))
+            own = actor == rec.submitter_id and not rec._approval_allow_self()
+            if request.forced or not actor.has_group(rec._approval_group()) or own or actor not in approved_users:
+                name = self.env.ref(rec._approval_group()).name
+                raise UserError(
+                    self.env._('Persetujuan ini hanya sah bila diputuskan oleh pemegang peran "%s". Persetujuan paksa tidak berlaku.', name) if rec._approval_allow_self() else
+                    self.env._('Persetujuan ini hanya sah bila diputuskan oleh anggota "%s" yang bukan pemohon. Persetujuan paksa tidak berlaku.', name))
             internal(rec).write({'approved_by': actor.id, 'approved_at': self.env.cr.now()})
             rec._on_approved(request, actor)
         else:

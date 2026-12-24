@@ -30,6 +30,10 @@ class PartnerSafeMergeWizard(models.TransientModel):
     # ------------------------------------------------------------------ pembuatan
     @api.model_create_multi
     def create(self, vals_list):
+        Partner = self.env['res.partner']
+        for vals in vals_list:
+            if not vals.get('survivor_id') and vals.get('partner_a_id') and vals.get('partner_b_id'):
+                vals['survivor_id'] = self._suggest(Partner.browse(vals['partner_a_id']), Partner.browse(vals['partner_b_id'])).id
         wizards = super().create(vals_list)
         for w in wizards:
             if not w.line_ids:
@@ -50,16 +54,21 @@ class PartnerSafeMergeWizard(models.TransientModel):
     def _fields_get_type(self, fname):
         return self.env['res.partner']._fields[fname].type
 
+    @api.model
+    def _suggest(self, a, b):
+        """Pemenang awal: yang dipakai akun/perusahaan sistem, lalu yang lebih banyak transaksi, lalu yang lebih tua."""
+        role, counts = self.env['partner.duplicate.candidate']._system_role, self.env['partner.merge.log']._relation_counts
+
+        def rank(partner):
+            used = counts(partner)
+            return (bool(role(partner)), sum(used.get(k, 0) for k in ('sale', 'purchase', 'invoice', 'payment', 'picking')), -partner.id)
+        return max(a | b, key=rank)
+
     def _build_preview(self):
         self.ensure_one()
         a, b = self.partner_a_id.with_context(active_test=False), self.partner_b_id.with_context(active_test=False)
         Log = self.env['partner.merge.log']
         ca, cb = Log._relation_counts(a), Log._relation_counts(b)
-        # pemenang awal: yang lebih banyak transaksi, lalu yang lebih tua
-        wa = sum(ca.get(k, 0) for k in ('sale', 'purchase', 'invoice', 'payment', 'picking'))
-        wb = sum(cb.get(k, 0) for k in ('sale', 'purchase', 'invoice', 'payment', 'picking'))
-        survivor = a if (wa, -a.id) >= (wb, -b.id) else b
-        self.survivor_id = self.survivor_id or survivor
         lines = []
         for f in MERGE_FIELDS:
             va, vb = self._fmt(a, f), self._fmt(b, f)

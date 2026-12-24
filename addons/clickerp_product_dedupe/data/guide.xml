@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Panduan pengguna (standar: docs/STANDAR_PANDUAN_PENGGUNA.md) -->
+    <record id="guide_product_pending" model="clickerp.guide.rule">
+        <field name="code">guide_product_dup_pending</field>
+        <field name="model_id" search="[('model', '=', 'product.duplicate.pair')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('status', '=', 'pending'), ('merge_blocker', '=', False)]</field>
+        <field name="level">action</field>
+        <field name="sequence">10</field>
+        <field name="title">Dua produk ini diduga sama</field>
+        <field name="body">Yang sama tertulis di bawah. Penggabungan tidak menghapus apa pun.</field>
+        <field name="steps">Klik “Bandingkan &amp; Gabung”, lalu pilih mana yang dipertahankan.
+Memang berbeda? Klik “Bukan Duplikat”; pasangan ini tidak muncul lagi.</field>
+        <field name="highlight_buttons">action_merge</field>
+    </record>
+    <record id="guide_product_blocked" model="clickerp.guide.rule">
+        <field name="code">guide_product_dup_blocked</field>
+        <field name="model_id" search="[('model', '=', 'product.duplicate.pair')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('status', '=', 'pending'), ('merge_blocker', '!=', False)]</field>
+        <field name="level">warning</field>
+        <field name="sequence">10</field>
+        <field name="title">Belum bisa digabung</field>
+        <field name="body">Alasannya tertulis di kotak kuning.</field>
+        <field name="steps">Selesaikan yang disebut di kotak kuning, lalu kembali ke sini.
+Memang berbeda? Klik “Bukan Duplikat”.</field>
+    </record>
+    <record id="guide_category_pending" model="clickerp.guide.rule">
+        <field name="code">guide_category_dup_pending</field>
+        <field name="model_id" search="[('model', '=', 'product.category.duplicate.pair')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('status', '=', 'pending'), ('merge_blocker', '=', False)]</field>
+        <field name="level">action</field>
+        <field name="sequence">10</field>
+        <field name="title">Dua kategori ini diduga sama</field>
+        <field name="body">Yang sama tertulis di bawah. Penggabungan tidak menghapus apa pun.</field>
+        <field name="steps">Klik “Bandingkan &amp; Gabung”, lalu pilih mana yang dipertahankan.
+Memang berbeda? Klik “Bukan Duplikat”; pasangan ini tidak muncul lagi.</field>
+        <field name="highlight_buttons">action_merge</field>
+    </record>
+    <record id="guide_category_blocked" model="clickerp.guide.rule">
+        <field name="code">guide_category_dup_blocked</field>
+        <field name="model_id" search="[('model', '=', 'product.category.duplicate.pair')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('status', '=', 'pending'), ('merge_blocker', '!=', False)]</field>
+        <field name="level">warning</field>
+        <field name="sequence">10</field>
+        <field name="title">Belum bisa digabung</field>
+        <field name="body">Alasannya tertulis di kotak kuning.</field>
+        <field name="steps">Selesaikan yang disebut di kotak kuning, lalu kembali ke sini.
+Memang berbeda? Klik “Bukan Duplikat”.</field>
+    </record>
+</odoo>

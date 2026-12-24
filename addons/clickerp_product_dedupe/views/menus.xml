@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_root" name="Produk Ganda" parent="sale.product_menu_catalog" sequence="90" groups="group_product_dedupe_manager"/>
+    <menuitem id="menu_products" name="Produk" parent="menu_root" action="action_product_pairs" sequence="10"/>
+    <menuitem id="menu_categories" name="Kategori" parent="menu_root" action="action_category_pairs" sequence="20"/>
+    <menuitem id="menu_logs" name="Jejak Penggabungan" parent="menu_root" action="action_merge_logs" sequence="30"/>
+</odoo>

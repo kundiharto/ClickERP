@@ -20,7 +20,7 @@ Klik “Terapkan” pada harga yang lebih tinggi, atau “Ajukan Override Approv
         <field name="model_id" search="[('model', '=', 'pi.price.override')]"/>
         <field name="scope">record</field>
         <field name="level">action</field>
-        <field name="domain">[('state', '=', 'pending'), ('submitter_id', '!=', uid), ('approval_request_id.approver_ids.user_id', '=', uid)]</field>
+        <field name="domain">[('state', '=', 'pending'), ('approval_request_id.approver_ids.user_id', '=', uid)]</field>
         <field name="title">Putuskan harga ini</field>
         <field name="body">Harga yang diminta di bawah batas. Periksa selisih dan dampak labanya.</field>
         <field name="steps">Baca alasan pemohon dan proyeksi laba.
@@ -37,7 +37,7 @@ Klik “Setujui” atau “Tolak”.</field>
         <field name="sequence">20</field>
         <field name="domain">[('state', '=', 'pending')]</field>
         <field name="title">Menunggu keputusan penyetuju</field>
-        <field name="body">Pemohon tidak dapat menyetujui pengajuannya sendiri.</field>
+        <field name="body">Yang dapat memutuskan hanya orang yang diberi peran Penyetuju Diskon.</field>
         <field name="steps">Tunggu pemberitahuan keputusan.
 Bila mendesak, naikkan harga pada baris Inquiry.</field>
     </record>

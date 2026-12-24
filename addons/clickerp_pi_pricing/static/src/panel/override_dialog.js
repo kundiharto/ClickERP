@@ -12,19 +12,24 @@ export class OverrideDialog extends Component {
     props = useProps({ close: t.function(), data: t.object(), submit: t.function() });
 
     setup() {
-        this.state = proxy({ reason_code: "", reason_note: "", competitor_ref: "", busy: false, error: "" });
+        this.state = proxy({ reason_code: "", reason_note: "", competitor_ref: "", busy: false, error: "", confirmed: false });
         this.reasons = REASONS;
     }
     get missing() {
         const s = this.state;
         return !s.reason_code || (s.reason_code === "other" && !s.reason_note.trim());
     }
-    async onSubmit() {
+    /** Pengajuan sendiri yang rugi atau biayanya belum diisi perlu dibaca dulu sebelum disetujui. */
+    get selfWarning() {
+        const selected = this.props.data.selected;
+        return this.props.data.can_self_approve && (selected.loss || !selected.net_profit_display);
+    }
+    async onSubmit(approve = false) {
         this.state.busy = true;
         this.state.error = "";
         const { reason_code, reason_note, competitor_ref } = this.state;
         try {
-            await this.props.submit({ reason_code, reason_note, competitor_ref });
+            await this.props.submit({ reason_code, reason_note, competitor_ref, approve });
             this.props.close();
         } catch (error) {
             this.state.error = error.data?.message || "Pengajuan gagal dikirim. Periksa koneksi lalu coba lagi.";

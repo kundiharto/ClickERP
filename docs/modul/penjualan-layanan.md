@@ -60,8 +60,9 @@ Brosur produk di penawaran otomatis ikut saat **Kirim** dan **Kirim WA**.
 Bila pelanggan meminta diskon, klik **Ajukan Diskon** di penawaran, lalu isi **Disc.%** atau **Harga Baru**. Status tiap baris langsung terlihat.
 
 - **Masih di atas batas:** diskon langsung berlaku tanpa persetujuan.
-- **Di bawah batas:** pilih alasannya, lalu klik **Ajukan**. Selisih sampai 5% diputuskan penyetuju tingkat 1. Lebih dari 5%, rugi, atau biaya yang belum diketahui diputuskan tingkat 2. Pemohon tidak dapat memutuskan pengajuannya sendiri.
-- **Setelah disetujui:** harga baru masuk ke penawaran dan pemohon diberi tahu. Penawaran yang sudah terkirim menjadi revisi berikutnya, sama seperti **Buat Revisi**, lalu siap dikirim ulang.
+- **Di bawah batas:** pilih alasannya, lalu klik **Ajukan**. Yang memutuskan hanya orang yang diberi peran **Penyetuju Diskon**, berapa pun besarnya.
+- **Anda sendiri Penyetuju Diskon:** klik **Ajukan & Setujui**. Diskon langsung berlaku, dan riwayatnya mencatat pemohon, penyetuju, alasan, harga lama, dan harga baru dengan tanda **Disetujui Sendiri**. Bila harganya rugi atau biayanya belum diisi, muncul peringatan dulu. Ingin diputuskan orang lain? Klik **Ajukan Saja**.
+- **Setelah disetujui:** harga baru masuk ke penawaran dan pemohon diberi tahu. Penawaran yang sudah terkirim menjadi **Revisi 1**, **Revisi 2**, dan seterusnya dengan nomor yang sama, seperti saat Anda mengklik **Buat Revisi**, lalu siap dikirim ulang. PDF mencantumkan "Rev. 1".
 - **Setelah ditolak:** harga tidak berubah dan alasannya tercatat. Sales boleh mengajukan lagi.
 - Mengubah produk, jumlah, harga, atau pelanggan selagi menunggu membatalkan pengajuan.
 
@@ -69,7 +70,7 @@ Harga di bawah batas yang diketik langsung di penawaran juga ditahan: **Kirim**,
 
 Batasnya sama dengan **Batas Bawah** di Rincian Harga pada Inquiry. Bila biaya produk belum diketahui, pembandingnya daftar harga.
 
-**Yang perlu disiapkan:** beri minimal satu orang selain sales hak **PI — Override Harga Tingkat 1** atau **Tingkat 2** di Pengaturan ▸ Pengguna. Tanpa penyetuju, diskon di bawah batas tidak dapat diajukan.
+**Yang perlu disiapkan:** beri peran **Penyetuju Diskon** kepada orang yang ditunjuk di Pengaturan ▸ Pengguna. Peran ini tidak didapat otomatis, termasuk oleh Manajer Penjualan dan Administrator. Tanpa penyetuju, diskon di bawah batas tidak dapat diajukan.
 
 **Merevisi penawaran**
 

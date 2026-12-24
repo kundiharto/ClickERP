@@ -39,6 +39,7 @@
                         <div class="mt-1">
                             Pengajuan <t t-out="this.data.override.price_display"/>: <b t-out="this.data.override.state_label"/>
                             <t t-if="this.data.override.decided_by"> oleh <t t-out="this.data.override.decided_by"/></t>
+                            <t t-if="this.data.override.self_approved"> (pengajuan sendiri)</t>
                             <t t-if="this.data.override.approvers.length"> · <t t-out="this.data.override.approvers.join(', ')"/></t>
                         </div>
                         <div t-if="this.data.override.decision_note">Catatan: <t t-out="this.data.override.decision_note"/></div>
@@ -147,9 +148,20 @@
             <textarea id="o_override_note" class="form-control mb-3" rows="2" t-att-value="this.state.reason_note" t-on-input="(ev) => this.state.reason_note = ev.target.value"/>
             <label class="form-label" for="o_override_ref">Referensi pesaing (opsional)</label>
             <input id="o_override_ref" class="form-control" type="text" placeholder="mis. nomor penawaran atau tautan" t-att-value="this.state.competitor_ref" t-on-input="(ev) => this.state.competitor_ref = ev.target.value"/>
+            <div t-if="this.selfWarning" class="alert alert-warning py-2 mt-3 mb-0" role="alert">
+                <t t-if="this.props.data.selected.loss">Harga ini rugi.</t><t t-else="">Biaya produk ini belum diisi, jadi labanya tidak diketahui.</t>
+                <div class="form-check mt-1">
+                    <input id="o_override_confirm" class="form-check-input" type="checkbox" t-att-checked="this.state.confirmed" t-on-change="(ev) => this.state.confirmed = ev.target.checked"/>
+                    <label class="form-check-label" for="o_override_confirm">Tetap setujui; keputusan saya tercatat di riwayat</label>
+                </div>
+            </div>
             <div t-if="this.state.error" class="alert alert-danger py-2 mt-3 mb-0" role="alert" t-out="this.state.error"/>
             <t t-set-slot="footer">
-                <button type="button" class="btn btn-primary" t-att-disabled="this.missing or this.state.busy" t-on-click="() => this.onSubmit()">Kirim Pengajuan</button>
+                <t t-if="this.props.data.can_self_approve">
+                    <button type="button" class="btn btn-primary" t-att-disabled="this.missing or this.state.busy or (this.selfWarning and !this.state.confirmed)" t-on-click="() => this.onSubmit(true)">Ajukan &amp; Setujui</button>
+                    <button type="button" class="btn btn-secondary" t-att-disabled="this.missing or this.state.busy" t-on-click="() => this.onSubmit()">Ajukan Saja</button>
+                </t>
+                <button t-else="" type="button" class="btn btn-primary" t-att-disabled="this.missing or this.state.busy" t-on-click="() => this.onSubmit()">Kirim Pengajuan</button>
                 <button type="button" class="btn btn-secondary" t-on-click="() => this.props.close()">Batal</button>
             </t>
         </Dialog>

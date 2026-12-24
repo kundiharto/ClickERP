@@ -52,6 +52,7 @@
 | `clickerp_wa_marketing` | [Kampanye WhatsApp](modul/penjualan-layanan.md#otomasi-pemasaran) · [aturan dan batas](smart-whatsapp/05-DESAIN-MODUL-DAN-TEMPLATE.md) |
 | `clickerp_ownership` | [Riwayat PJ](modul/penjualan-layanan.md#riwayat-pj) |
 | `clickerp_partner_dedupe` | [Anti-Duplikat Kontak](partner-dedupe-and-places.md) |
+| `clickerp_product_dedupe` | [Anti-Duplikat Produk](duplikat-produk.md) |
 | `clickerp_helpdesk` | [Helpdesk](modul/penjualan-layanan.md#helpdesk) |
 | `clickerp_field_service` | [Layanan Lapangan](modul/penjualan-layanan.md#layanan-lapangan) |
 | `clickerp_appointment` | [Janji Temu](modul/penjualan-layanan.md#janji-temu) |
@@ -99,6 +100,7 @@
 | `clickerp_studio` | [Studio](modul/fondasi.md#studio) |
 | `clickerp_guide` | [Panduan Pengguna](modul/fondasi.md#panduan-pengguna) |
 | `clickerp_smartfill` | [Isian Cepat](modul/fondasi.md#isian-cepat) |
+| `clickerp_duplicate_guard` | [Mencegah Data Ganda](pencegahan-data-ganda.md) |
 | `clickerp_roles` | [Peran & Integrasi](modul/fondasi.md#peran-dan-integrasi) |
 | `clickerp_brand` | [Merek](modul/fondasi.md#merek-dan-tema) |
 | `clickerp_theme` | [Tema](dashboard.md) |

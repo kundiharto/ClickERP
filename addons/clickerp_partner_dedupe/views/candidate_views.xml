@@ -5,8 +5,12 @@
         <field name="model">partner.duplicate.candidate</field>
         <field name="arch" type="xml">
             <list decoration-muted="status != 'pending'" create="0">
-                <field name="partner_a_id"/><field name="partner_b_id"/><field name="score"/>
-                <field name="matched_reasons"/><field name="status" widget="badge"/><field name="reviewed_by" optional="hide"/>
+                <header><button name="action_scan_now" type="object" string="Pindai Sekarang" display="always"/></header>
+                <field name="partner_a_id"/><field name="partner_b_id"/><field name="match_label"/><field name="score" optional="hide"/>
+                <field name="merge_blocker" column_invisible="1"/>
+                <button name="action_compare_merge" type="object" string="Bandingkan &amp; Gabung" invisible="status != 'pending' or merge_blocker"/>
+                <button name="action_mark_not_duplicate" type="object" string="Bukan Duplikat" invisible="status != 'pending'"/>
+                <field name="status" widget="badge"/><field name="reviewed_by" optional="hide"/>
                 <field name="company_id" optional="hide"/>
             </list>
         </field>
@@ -17,15 +21,16 @@
         <field name="arch" type="xml">
             <form create="0">
                 <header>
-                    <button name="action_compare_merge" type="object" string="Bandingkan &amp; Gabung" class="btn-primary" invisible="status != 'pending'"/>
+                    <button name="action_compare_merge" type="object" string="Bandingkan &amp; Gabung" class="btn-primary" invisible="status != 'pending' or merge_blocker"/>
                     <button name="action_mark_not_duplicate" type="object" string="Tandai Bukan Duplikat" invisible="status != 'pending'"/>
                     <button name="action_reopen" type="object" string="Buka kembali" invisible="status != 'ignored_not_duplicate'"/>
                     <field name="status" widget="statusbar"/>
                 </header>
                 <sheet>
+                    <div class="alert alert-warning" role="alert" invisible="not merge_blocker"><field name="merge_blocker" nolabel="1"/></div>
                     <group>
                         <group><field name="partner_a_id"/><field name="partner_b_id"/></group>
-                        <group><field name="score"/><field name="matched_reasons"/><field name="reviewed_by"/><field name="reviewed_at"/></group>
+                        <group><field name="match_label"/><field name="score"/><field name="reviewed_by"/><field name="reviewed_at"/></group>
                     </group>
                 </sheet>
                 <chatter/>
@@ -40,6 +45,7 @@
                 <field name="partner_a_id"/><field name="partner_b_id"/><field name="matched_reasons"/>
                 <filter name="pending" string="Menunggu" domain="[('status', '=', 'pending')]"/>
                 <filter name="ignored" string="Bukan duplikat" domain="[('status', '=', 'ignored_not_duplicate')]"/>
+                <filter name="resolved" string="Sudah tidak sama" domain="[('status', '=', 'resolved')]"/>
                 <filter name="merged" string="Sudah digabung" domain="[('status', '=', 'merged')]"/>
                 <filter name="high" string="Skor tinggi (≥ 0,78)" domain="[('score', '>=', 0.78)]"/>
                 <group><filter name="by_status" string="Status" context="{'group_by': 'status'}"/></group>
@@ -51,6 +57,10 @@
         <field name="res_model">partner.duplicate.candidate</field>
         <field name="view_mode">list,form</field>
         <field name="context">{'search_default_pending': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Tidak ada kontak yang diduga ganda</p>
+            <p>ClickERP memeriksa kontak setiap malam. Klik <b>Pindai Sekarang</b> untuk memeriksanya saat ini juga.</p>
+        </field>
     </record>
     <record id="view_merge_log_list" model="ir.ui.view">
         <field name="name">partner.merge.log.list</field>

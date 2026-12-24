@@ -14,5 +14,5 @@ access_recommendation_cost,pi.price.recommendation.cost,pi.price.recommendation,
 access_recommendation_company,pi.price.recommendation.company,pi.price.recommendation,,crud,"[('company_id', 'in', company_ids)]"
 access_override_sales,pi.price.override.sales,pi.price.override,clickerp_pi_core.group_pi_sales,r,
 access_override_cost,pi.price.override.cost,pi.price.override,clickerp_pi_core.group_pi_cost,r,
-access_override_l1,pi.price.override.l1,pi.price.override,group_pricing_approve_l1,ru,
+access_override_approver,pi.price.override.approver,pi.price.override,group_discount_approver,ru,
 access_override_company,pi.price.override.company,pi.price.override,,crud,"[('company_id', 'in', company_ids)]"
