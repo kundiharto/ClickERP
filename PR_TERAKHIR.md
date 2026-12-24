@@ -1,6 +1,6 @@
 # PR_TERAKHIR — ClickERP Insights (`clickerp_insights`, `clickerp_roles`)
 
-Cabang `feat/insights-engine`. Belum di-commit, digabung, dipasang, atau di-push. Rincian: `docs/insights/README.md` dan `docs/insights/TEKNIS.md`.
+Digabung ke `master` dan dipasang di database `clickerp` pada 24 Desember 2026 (cadangan: `~/ClickERP-backups/clickerp-20261224-0832-sebelum-insights.dump` dan `-filestore.tar.gz`). Rincian: `docs/insights/README.md` dan `docs/insights/TEKNIS.md`.
 
 ## Sudah ada sebelumnya dan dipertahankan
 - Lampu di bilah atas, `get_feed`, 56 ringkasan `@rule`, tindak lanjut lewat asisten AI, bagian Perlu Perhatian di Dashboard, dan pembacaan lewat aplikasi AI luar.
@@ -25,7 +25,7 @@ Cabang `feat/insights-engine`. Belum di-commit, digabung, dipasang, atau di-push
 ## Keterbatasan
 - Lama di suatu tahap dicatat sejak modul ini terpasang; untuk dokumen lama angkanya perkiraan.
 - Perubahan dokumen dinilai lewat antrean, bukan seketika. Satu aturan memeriksa paling banyak 3.000 dokumen terbaru.
-- Belum dijalankan pada salinan data harian. `master` 37a7c70 belum digabung; satu-satunya berkas yang sama-sama berubah adalah `CHANGELOG.md`.
+- Dokumen yang dipegang akun nonaktif tidak punya penerima, jadi rekomendasinya tidak dikirim.
 
 ## Hasil tes
 - Database kosong berisi seluruh 65 modul: terpasang tanpa galat.
@@ -34,7 +34,7 @@ Cabang `feat/insights-engine`. Belum di-commit, digabung, dipasang, atau di-push
   - 8 tes Kinerja Kerja: tesnya menganggap semua peristiwa langsung selesai, padahal penilaian Insights memang menunggu antrean. Pemeriksaannya disesuaikan untuk antrean itu saja; pengukurannya tidak berubah.
   - 1 tes struk (`TestReceipt.test_without_ai`): mengandaikan perusahaan memakai Rupiah, sedangkan database kosong memakai USD. Lulus di database Rupiah. Tidak diubah.
 - Diulang pada kode akhir: `clickerp_roles` dan `clickerp_guide` **213 tes, 0 gagal**; Insights, struk, panduan, dan standar tampilan di database Rupiah **127 tes, 0 gagal**.
-- Pembaruan dari database yang memakai kode `master`: berhasil, rekomendasi lama tetap ada.
+- Setelah digabung dengan `master` 37a7c70, di salinan database `clickerp`: pembaruan 19 detik, rekomendasi lama tetap ada, dan **219 tes, 0 gagal** (Insights, Persetujuan, Kinerja Kerja, Dashboard, dan standar panduan). Regresi penuh dijalankan sebelum penggabungan itu dan tidak diulang.
 - Beban, 1.500 inquiry yang semuanya memenuhi syarat: satu aturan 2,4 detik, satu dokumen lewat peristiwa 0,03 detik, tiap layar organisasi sekitar 1 detik.
 - Diperiksa di peramban sebagai sales, staf pembelian, dan direktur: tema terang dan gelap, ponsel 375 px, dan jendela pendek. Peran lainnya hanya diperiksa lewat tes.
 

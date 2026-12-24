@@ -15,12 +15,12 @@ Arah pengembangan lintas modul. Catatan baru ditambahkan di bawah, dan yang lama
 | 6 | Saran menurut peran dan struktur organisasi | Selesai |
 | 7 | Integrasi modul | Sebagian: WhatsApp, email, dan OmniCRM belum dicoba dengan layanan nyata |
 | 8 | Layar | Selesai |
-| 9 | Pengujian | Selesai pada data fiktif; belum pada salinan data harian |
+| 9 | Pengujian | Selesai pada data fiktif dan salinan data harian |
 | 10 | Dokumentasi | Selesai |
 
 ### Langkah berikutnya
 
-1. Jalankan pada salinan data harian. Tinjau hasil 22 aturan bawaan bersama pemilik prosesnya sebelum dipasang.
+1. Tinjau hasil 22 aturan bawaan bersama pemilik prosesnya, dan ganti penanggung jawab dokumen yang masih dipegang akun nonaktif.
 2. Setelah 30 hari berjalan, buka Analitik dan jeda atau ubah aturan yang sering diabaikan.
 3. Coba draf WhatsApp dan status balasan dengan nomor OmniCRM yang nyata.
 4. Bila contohnya sudah cukup, bandingkan prediksi terlambat dengan kenyataannya sebelum dijadikan dasar keputusan.

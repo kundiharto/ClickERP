@@ -110,6 +110,6 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - **Fase 6 — Peran ✅** Penerima harus boleh membaca dokumen dan setiap data yang dipakai aturannya.
 - **Fase 7 — Integrasi ⚠️** Peristiwa, SLA, dan persetujuan berjalan. WhatsApp, email, dan OmniCRM belum dicoba dengan layanan nyata.
 - **Fase 8 — Layar ✅** Diperiksa di peramban.
-- **Fase 9 — Pengujian ✅** Angkanya di `PR_TERAKHIR.md`. Belum dijalankan pada salinan data harian.
+- **Fase 9 — Pengujian ✅** Angkanya di `PR_TERAKHIR.md`, termasuk hasil di salinan data harian.
 - **Fase 10 — Dokumen ✅** `docs/insights/`, dan `MASTER_ROADMAP.md` dibuat baru.
 - **Pelajaran:** `min()` dengan satuan campuran di SCSS menggagalkan seluruh bundel CSS, dan hanya terlihat di peramban. Peristiwa yang sengaja ditunda membuat tes modul lain yang menghitung antrean ikut gagal, jadi regresi penuh tetap perlu walau suite modulnya lulus.
