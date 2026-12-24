@@ -174,7 +174,7 @@ class WorkCalendarAssignment(models.Model):
     employee_id = fields.Many2one('hr.employee', 'Karyawan', index='btree_not_null', tracking=True, help='Kosongkan bila berlaku untuk departemen atau perusahaan.')
     department_id = fields.Many2one('hr.department', 'Departemen', index='btree_not_null', tracking=True, help='Berlaku juga untuk departemen di bawahnya. Kosong = seluruh perusahaan.')
     company_id = fields.Many2one('res.company', 'Perusahaan', required=True, default=lambda s: s.env.company)
-    active = fields.Boolean(default=True)
+    active = fields.Boolean('Aktif', default=True)
 
     _target = models.UniqueIndex('(company_id, COALESCE(employee_id, 0), COALESCE(department_id, 0)) WHERE active', 'Sudah ada kalender untuk sasaran ini.')
 

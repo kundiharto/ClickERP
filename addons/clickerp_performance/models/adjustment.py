@@ -4,6 +4,7 @@ from odoo.addons.clickerp_pi_core.models.util import internal, is_internal
 from odoo.exceptions import AccessError, UserError
 
 from ..lib import scoring
+from ..lib.text import duration, number
 
 
 class WorkAdjustment(models.Model):
@@ -55,7 +56,19 @@ class WorkAdjustment(models.Model):
     @api.depends('before', 'after')
     def _compute_texts(self):
         for rec in self:
-            rec.before_text, rec.after_text = (', '.join(f'{k}: {v}' for k, v in (data or {}).items()) for data in (rec.before, rec.after))
+            rec.before_text, rec.after_text = (' · '.join(filter(None, (self._readable(k, v) for k, v in (data or {}).items()))) for data in (rec.before, rec.after))
+
+    def _readable(self, key, value):
+        """Satu nilai tersimpan → kalimat pendek. Kunci yang tidak dikenal dilewati; angka mentahnya tetap ada di datanya."""
+        _ = self.env._
+        if key in ('active_seconds', 'adjusted_seconds'):
+            return _('Waktu aktif %s', duration(value)) if key == 'active_seconds' else _('Dikeluarkan %s', duration(value))
+        if key == 'breached':
+            return _('Lewat target') if value else _('Tepat waktu')
+        if key == 'eligible':
+            return _('Dinilai') if value else _('Tidak dinilai')
+        labels = {'speed': _('Kecepatan'), 'throughput': _('Produktivitas'), 'quality': _('Kualitas'), 'composite': _('Nilai gabungan')}
+        return f'{labels[key]} {number(value) if value is not None else _("tidak tersedia")}' if key in labels else ''
 
     @api.depends_context('uid')
     @api.depends('state')

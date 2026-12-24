@@ -1,0 +1,298 @@
+---
+title: Kinerja kerja
+description: Membaca ketepatan waktu dan beban kerja, meluruskan angka yang keliru, lalu memakainya untuk mendampingi dan menilai.
+---
+import Hasil from '../../../components/Hasil.astro';
+import InfoBab from '../../../components/InfoBab.astro';
+import Layar from '../../../components/Layar.astro';
+import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<InfoBab
+  tujuan="Setelah bab ini Anda tahu pekerjaan mana yang tersendat dan apa sebabnya, tanpa meminta siapa pun mengisi laporan harian."
+  peran="Semua karyawan, atasan, HR, dan pemilik"
+  letak="Kinerja"
+  waktu="30 menit"
+>
+- Setiap karyawan sudah punya akun, **Manajer**, dan **Departemen**. Caranya ada di [Karyawan dan keterampilan](../karyawan/).
+- Jadwal kerja dan hari libur sudah benar di **Kinerja ▸ Konfigurasi**.
+- Untuk bagian pengaturan dan penguncian, Anda perlu peran Direktur atau Pemilik.
+</InfoBab>
+
+ClickERP menghitung kinerja dari dokumen yang memang dikerjakan: tiket, penawaran, pembelian, persetujuan, dan aktivitas. Hasilnya diperbarui sendiri setiap jam.
+
+Di bab ini Fajar menangani tiket, dan Ratna memimpin tim. Angka di layar Anda berbeda karena mengikuti pekerjaan di perusahaan Anda.
+
+**Pilih bagian Anda:**
+
+- Karyawan: [Membaca kinerja sendiri](#membaca-kinerja-sendiri)
+- Atasan: [Memantau tim](#memantau-tim) dan [Mendampingi dan menilai](#mendampingi-dan-menilai)
+- HR dan pemilik: semua bagian, mulai dari [Mengatur target](#mengatur-target)
+
+## Mengatur target
+
+Target bawaan hanya titik awal. Tinjau dulu sebelum angkanya dipakai menilai orang.
+
+### Target waktu
+
+Tiket klinik sering perlu janji masuk ruangan, jadi Ratna melonggarkan target tiket dari 24 menjadi 32 jam kerja. Masuk sebagai Ratna.
+
+<Steps>
+1. Klik **Kinerja**, lalu **Konfigurasi ▸ Kebijakan SLA**.
+2. Buka **Tiket Bantuan** dan klik **Buat Versi Baru**.
+3. Ubah **Target Selesai (jam kerja)** menjadi `32:00` (1). Tulis alasannya di kotak catatan paling bawah.
+4. Klik **Aktifkan** (2), lalu **Ok**.
+
+   <Layar nama="kinerja-kerja/09-kebijakan" alt="Versi baru kebijakan Tiket Bantuan dengan Target Selesai 32 jam dan tombol Aktifkan yang ditandai" />
+</Steps>
+
+<Hasil>
+Versi 2 berstatus **Berlaku**. Tiket baru memakai 32 jam. Tiket yang sudah berjalan tetap memakai 24 jam, supaya aturannya tidak berubah di tengah pekerjaan.
+</Hasil>
+
+### Bobot nilai
+
+Nilai gabungan disusun dari tiga hal, dan bobotnya bisa berbeda untuk tiap jenis pekerjaan.
+
+| Nilai | Yang dilihat |
+|---|---|
+| **Kecepatan** | Berapa persen pekerjaan yang tepat waktu |
+| **Produktivitas** | Jam standar pekerjaan yang selesai, dibanding jam kerja yang tersedia |
+| **Kualitas** | Misalnya, seberapa jarang pekerjaan dibuka lagi |
+
+Untuk mengubahnya:
+
+<Steps>
+1. Klik **Konfigurasi ▸ Profil KPI** dan buka profilnya, misalnya **Layanan Pelanggan**.
+2. Klik **Buat Versi Baru**, lalu atur bobotnya. Jumlahnya harus 100%.
+3. Klik **Ajukan**, lalu **Setujui dan Berlakukan**.
+</Steps>
+
+Siapa yang memakai profil itu diatur di tab **Ditetapkan Untuk** pada profilnya. Target khusus untuk satu orang, jabatan, atau departemen diatur di **Konfigurasi ▸ Target**.
+
+## Membaca kinerja sendiri
+
+Masuk sebagai Fajar.
+
+<Steps>
+1. Klik **Kinerja**. Halaman **Kinerja Saya** langsung terbuka.
+2. Baca kotak paling atas (1). Isinya satu kesimpulan beserta alasannya.
+3. Lihat **Kecepatan** (2). Dari 7 pekerjaan Fajar, baru 3 yang tepat waktu, jadi nilainya 43.
+4. Ganti bulan di kanan atas (3) bila ingin melihat bulan lalu.
+
+   <Layar nama="kinerja-kerja/01-saya" alt="Kinerja Saya milik Fajar dengan tanda Perlu Pendampingan, kartu Kecepatan 43, dan pilihan bulan yang ditandai" />
+</Steps>
+
+Tanda tanya di setiap kartu menjelaskan cara menghitungnya. Gulir ke bawah untuk melihat daftar pekerjaan yang masuk hitungan.
+
+<Aside title="Produktivitas rendah belum tentu buruk">
+Yang dihitung hanya pekerjaan yang ada dokumennya. Perjalanan ke lokasi, telepon, dan rapat tidak ikut. Bandingkan dengan bulan sebelumnya, bukan dengan 100.
+</Aside>
+
+### Meluruskan angka yang keliru
+
+Tiket "AC ruang farmasi kurang dingin" tercatat 33 jam, padahal klinik tutup dua hari. Fajar meminta waktunya dikurangi.
+
+<Steps>
+1. Di daftar **Bukti**, klik **AC ruang farmasi kurang dingin**.
+2. Lihat **Waktu aktif** (1): 33 jam, sedangkan targetnya 24 jam. Klik **Ajukan klarifikasi** (2).
+
+   <Layar nama="kinerja-kerja/02-rinci" alt="Rincian tiket dengan Waktu aktif 33 jam, garis waktu, dan tombol Ajukan klarifikasi yang ditandai" />
+
+3. Di **Permintaan**, pilih **Keluarkan sebagian waktu** (1).
+4. Isi **Waktu Dikeluarkan (jam)** dengan `16:00` (2), yaitu dua hari kerja.
+5. Tulis alasannya, lalu klik **Simpan** (3).
+
+   <Layar nama="kinerja-kerja/03-klarifikasi" alt="Jendela Ajukan Klarifikasi atau Koreksi berisi 16 jam dan alasan klinik tutup" />
+</Steps>
+
+<Hasil>
+Pengajuan berstatus **Menunggu Keputusan**. Angkanya belum berubah sampai orang lain menyetujui.
+</Hasil>
+
+## Memantau tim
+
+Masuk sebagai Ratna.
+
+### Memutuskan klarifikasi
+
+<Steps>
+1. Klik **Pekerjaan ▸ Klarifikasi dan Koreksi**, lalu buka pengajuan Fajar.
+2. Baca alasannya. Tulis **Catatan Keputusan** (2).
+3. Klik **Setujui** (1), lalu **Ok**.
+
+   <Layar nama="kinerja-kerja/04-putusan" alt="Pengajuan Fajar dengan tombol Setujui dan Catatan Keputusan yang ditandai" />
+</Steps>
+
+Pengaju tidak bisa memutuskan pengajuannya sendiri, dan keputusannya tetap tercatat.
+
+### Melihat keadaan tim
+
+<Steps>
+1. Klik **Tim ▸ Anggota Tim**.
+2. Klik **Hitung ulang** supaya keputusan tadi langsung ikut dihitung.
+3. Lihat baris Fajar (1), lalu klik namanya bila ingin melihat buktinya.
+
+   <Layar nama="kinerja-kerja/05-tim" alt="Tabel Anggota tim dengan baris Fajar Nugroho yang kecepatannya menjadi 57" />
+</Steps>
+
+<Hasil>
+Kecepatan Fajar naik dari 43 menjadi 57, karena sekarang 4 dari 7 pekerjaannya tepat waktu.
+</Hasil>
+
+### Mencari penyebabnya
+
+Klik **Tim ▸ Peta Hambatan**. Halaman ini mengelompokkan orang menurut hambatannya.
+
+<Layar nama="kinerja-kerja/06-hambatan" alt="Peta Hambatan dengan Bayu di Proses Menunggu dan Fajar di Perlu Pendampingan" />
+
+Pembelian Bayu lama selesai, tetapi 91% waktunya habis menunggu pemasok (1). Yang perlu dibenahi pemasoknya, bukan Bayu. Fajar berbeda: pekerjaannya sendiri yang sering lewat target (2).
+
+| Tanda | Artinya | Yang bisa dilakukan |
+|---|---|---|
+| **Risiko Beban Berlebih** | Pekerjaannya melebihi jam yang tersedia | Alihkan sebagian |
+| **Proses Menunggu** | Waktunya habis menunggu pihak lain | Benahi prosesnya |
+| **Perlu Pendampingan** | Banyak pekerjaan lewat target | Ajak bicara |
+| **Data Belum Cukup** | Pekerjaannya masih sedikit, bawaannya di bawah 5 | Tunggu, jangan disimpulkan |
+| **Sehat** | Tidak ada tanda hambatan | Tidak perlu apa-apa |
+
+### Membagi pekerjaan
+
+Wulan sedang menyiapkan laporan akhir tahun. Ratna meminta Bayu membantu menghitung stok.
+
+<Steps>
+1. Klik **Tim ▸ Beban Kerja**. Lihat pemakaian kapasitas tim (1) dan siapa yang masih longgar (2).
+
+   <Layar nama="kinerja-kerja/07-beban" alt="Beban Kerja dengan kartu Pemakaian kapasitas dan Masih longgar yang ditandai" />
+
+2. Klik **Tim ▸ Anggota Tim**, lalu cari tugas Wulan di **Pekerjaan lewat target** dan buka.
+3. Klik **Alihkan / Delegasikan**.
+4. Pilih caranya (1) dan penerimanya (2). ClickERP menyarankan rekan yang longgar.
+5. Isi **Alasan**, lalu klik **Terapkan** (3).
+
+   <Layar nama="kinerja-kerja/08-delegasi" alt="Jendela Alihkan atau Delegasikan dengan Bayu sebagai penerima" />
+</Steps>
+
+| Cara | Kapan dipakai |
+|---|---|
+| **Delegasikan** | Rekan mengerjakan, penanggung jawabnya tetap |
+| **Alihkan** | Penanggung jawabnya berganti |
+| **Tambah pembantu** | Dikerjakan bersama |
+
+Waktu yang sudah berjalan tetap tercatat atas nama orang yang mengerjakannya.
+
+## Mendampingi dan menilai
+
+### Mencatat pendampingan
+
+<Steps>
+1. Di **Tim ▸ Anggota Tim**, cari **Perlu pendampingan**. Klik **Buat catatan** di baris Fajar.
+2. Tulis topik dan hasil pembicaraannya.
+3. Nyalakan **Bagikan ke Karyawan** (1) supaya Fajar bisa membacanya. Simpan.
+4. Klik **Buat Rencana Perbaikan** (2).
+
+   <Layar nama="kinerja-kerja/13-pendampingan" alt="Catatan pendampingan Fajar dengan Bagikan ke Karyawan menyala dan tombol Buat Rencana Perbaikan" />
+
+5. Pilih **Ukuran yang Diperbaiki** (1), isi **Target Perbaikan** (2) dan **Tenggat Waktu** (3), lalu simpan.
+
+   <Layar nama="kinerja-kerja/14-rencana" alt="Rencana perbaikan dengan ukuran Kecepatan, target 85, dan tenggat 29 Januari 2027" />
+</Steps>
+
+<Hasil>
+Rencana menampilkan **Capaian Terakhir** 57. Catatan pendampingan tidak mengubah angka kinerja.
+</Hasil>
+
+### Mengunci bulan yang sudah lewat
+
+Kunci periode setelah semua klarifikasinya diputuskan. Sesudah itu angkanya tidak berubah lagi, jadi aman dipakai untuk penilaian.
+
+<Steps>
+1. Klik **Konfigurasi ▸ Periode**, lalu buka **November 2026**.
+2. Klik **Kunci Periode** dan baca **Perlu Diketahui**.
+3. Centang **Saya sudah memeriksa hasilnya** (1), lalu klik **Kunci Sekarang** (2).
+
+   <Layar nama="kinerja-kerja/12-kunci" alt="Jendela Kunci Periode November 2026 dengan centang pemeriksaan dan tombol Kunci Sekarang" />
+</Steps>
+
+Ada yang keliru setelah dikunci? Buka hasilnya dan klik **Ajukan Koreksi**. Hasil lama tetap tersimpan, dan hasil barunya menjadi revisi.
+
+### Memakainya dalam penilaian
+
+<Steps>
+1. Klik **Penilaian ▸ Penilaian** dan buka penilaian Fajar. Cara membuatnya ada di [Penilaian kinerja](../penilaian-kinerja/).
+2. Buka tab **Kinerja**, lalu klik **Ambil Hasil Terbaru** (1). Ringkasannya terisi sendiri (2).
+
+   <Layar nama="kinerja-kerja/15-penilaian" alt="Tab Kinerja pada penilaian Fajar dengan ringkasan hasil November 2026" />
+
+3. Fajar membuka penilaian yang sama dari akunnya dan mengeklik **Beri Tanggapan**.
+4. Fajar memilih tanggapannya (1), menulis catatan, lalu mengeklik **Kirim Tanggapan** (2).
+
+   <Layar nama="kinerja-kerja/16-tanggapan" alt="Jendela Tanggapan Saya dengan pilihan Sudah dibaca dan setuju" />
+</Steps>
+
+<Aside type="caution" title="Angka ini bahan pembicaraan">
+Jangan jadikan satu-satunya dasar untuk sanksi, gaji, atau pemutusan kerja. Dengarkan dulu penjelasan karyawannya.
+</Aside>
+
+## Melihat seluruh perusahaan
+
+Bagian ini untuk Direktur, Pemilik, dan HR. Klik **Organisasi ▸ Ringkasan**.
+
+<Layar nama="kinerja-kerja/10-ringkasan" alt="Ringkasan Kinerja perusahaan dengan SLA 83 persen dan Ringkasan hambatan" />
+
+**SLA perusahaan** (1) menunjukkan berapa pekerjaan yang selesai tepat waktu. **Ringkasan hambatan** (2) menunjukkan berapa orang di tiap kelompok. Tidak ada peringkat antar-orang.
+
+Lalu buka **Organisasi ▸ Analisis Proses** untuk melihat ke mana waktunya habis.
+
+<Layar nama="kinerja-kerja/11-proses" alt="Analisis Proses dengan baris Pembelian yang sebagian besar waktunya menunggu pihak luar" />
+
+Hampir seluruh waktu pembelian berwarna biru, artinya menunggu pihak luar (1). Ini alasan yang kuat untuk menagih janji pemasok atau mencari pemasok lain.
+
+## Persetujuan yang tertahan
+
+Persetujuan ikut diukur, karena pekerjaan orang lain berhenti selama menunggunya. Buka **Pekerjaan ▸ Persetujuan** untuk melihat siapa yang sedang ditunggu dan sudah berapa lama.
+
+Ratna akan ke luar kota, jadi ia menyerahkan satu permintaan kepada Nina.
+
+<Steps>
+1. Sekali saja, izinkan dulu delegasinya: buka **Persetujuan ▸ Konfigurasi ▸ Kategori Persetujuan**, pilih **Pengadaan**, lalu nyalakan **Boleh Didelegasikan** di tab **Approver**.
+2. Kembali ke **Kinerja ▸ Pekerjaan ▸ Persetujuan**. Klik **Pompa vakum cadangan**, lalu **Buka dokumen**.
+3. Klik **Delegasikan**.
+4. Pilih **Pengganti** (1), tulis alasannya, lalu klik **Delegasikan** (2).
+
+   <Layar nama="kinerja-kerja/17-persetujuan" alt="Jendela Delegasikan Persetujuan dengan Nina Kartika sebagai pengganti" />
+</Steps>
+
+<Hasil>
+Permintaan itu sekarang menunggu Nina. Nama Ratna tetap tercatat sebagai penyetuju asal, dan permintaan lain tidak ikut berpindah.
+</Hasil>
+
+Di tab yang sama ada **Berurutan**. Bila menyala, penyetuju diminta satu per satu menurut urutannya. Bila mati, semuanya diminta sekaligus.
+
+## Bila ada yang tidak sesuai
+
+| Yang terjadi | Penyebab | Cara mengatasi |
+|---|---|---|
+| Tertulis **Tidak tersedia** | Belum ada pekerjaan yang bisa diukur. Ini bukan nilai nol | Tunggu sampai ada dokumen yang selesai |
+| Pekerjaan lama tidak muncul | Selesai sebelum Kinerja dipasang | Tidak diukur. Hitungan dimulai dari dokumen berikutnya |
+| Hari libur ikut dihitung | Liburnya belum diisi | Isi di **Konfigurasi ▸ Hari Libur** |
+| Menu **Tim** tidak ada | Anda belum tercatat sebagai **Manajer** siapa pun | Minta HR mengisinya di data karyawan |
+| Tombol **Setujui** ditolak | Pengajuan itu Anda buat, atau tentang Anda | Minta orang lain memutuskan |
+| Periode tidak bisa dikunci | Bulannya belum berakhir, atau masih ada yang belum beres | Baca pesannya di jendela **Kunci Periode** |
+| Angka belum berubah setelah koreksi | Hasil dihitung setiap jam | Tunggu, atau minta atasan mengeklik **Hitung ulang** |
+
+## Latihan
+
+Nilai Fajar di Desember, sebelum dikoreksi: Kecepatan 43, Produktivitas 6, dan Kualitas 100. Bobotnya 45%, 25%, dan 30%. Berapa nilai gabungannya?
+
+<details>
+<summary>Cocokkan jawabannya</summary>
+
+(43 × 45%) + (6 × 25%) + (100 × 30%) = 19,35 + 1,5 + 30 = 50,85, dibulatkan menjadi **51**. Sama dengan yang tampil di **Kinerja Saya**.
+
+</details>
+
+## Bab terkait
+
+<LinkCard title="Penilaian kinerja dan tantangan" description="Membuat penilaian, sasaran, dan umpan balik." href="../penilaian-kinerja/" />
+<LinkCard title="Persetujuan" description="Mengajukan dan memutuskan permintaan." href="../persetujuan/" />
+<LinkCard title="Karyawan dan keterampilan" description="Mengisi manajer dan departemen." href="../karyawan/" />

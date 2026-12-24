@@ -51,6 +51,7 @@ export const CLICKERP = {
   clickerp_payroll: ['Payroll', 'aplikasi/payroll'],
   clickerp_payroll_id: ['Payroll Indonesia', 'aplikasi/payroll'],
   clickerp_appraisals: ['Penilaian kinerja', 'aplikasi/penilaian-kinerja'],
+  clickerp_performance: ['Kinerja kerja', 'aplikasi/kinerja-kerja'],
   clickerp_planning: ['Planning', 'aplikasi/planning'],
   clickerp_helpdesk: ['Helpdesk', 'aplikasi/helpdesk'],
   clickerp_field_service: ['Layanan lapangan', 'aplikasi/layanan-lapangan'],

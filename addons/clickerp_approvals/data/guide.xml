@@ -25,7 +25,7 @@ Klik “Kirim”.</field>
         <field name="body">Anda terdaftar sebagai penyetuju permintaan ini.</field>
         <field name="steps">Periksa isi dan lampiran (tombol “Buka Rekaman” menunjukkan dokumen asalnya).
 Klik “Setujui” atau “Tolak” — beri alasan bila menolak.
-Sedang berhalangan? Klik “Delegasikan” agar rekan memutuskan; nama Anda tetap tercatat.</field>
+Sedang berhalangan dan tombol “Delegasikan” tampil? Klik agar rekan memutuskan; nama Anda tetap tercatat.</field>
         <field name="highlight_buttons">action_approve,action_refuse,action_open_linked</field>
     </record>
     <record id="guide_appr_pending_other" model="clickerp.guide.rule">

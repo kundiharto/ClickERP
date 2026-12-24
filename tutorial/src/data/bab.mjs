@@ -75,6 +75,7 @@ export const BAGIAN = [
     { id: 'aplikasi/absensi-dan-cuti', judul: 'Absensi dan cuti', siap: true },
     { id: 'aplikasi/payroll', judul: 'Penggajian Indonesia', siap: true },
     { id: 'aplikasi/penilaian-kinerja', judul: 'Penilaian kinerja dan tantangan', siap: true },
+    { id: 'aplikasi/kinerja-kerja', judul: 'Kinerja kerja', siap: true },
   ] },
   { judul: 'Proyek dan layanan', isi: 'Pekerjaan, jadwal, dan pelanggan setelah pembelian.', bab: [
     { id: 'aplikasi/proyek', judul: 'Proyek dan daftar tugas', siap: true },
