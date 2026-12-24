@@ -8,6 +8,8 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Baru**
 
+- **Insights bisa langsung ditindaklanjuti sampai selesai.** Kirim WhatsApp, email, pengingat faktur, atau buat revisi dari rekomendasinya, lalu lihat hasilnya di tempat yang sama. Pesan baru disebut berhasil setelah pengirimnya memastikan. Belum diuji dengan OmniCRM dan server email yang sebenarnya. [Panduan](docs/insights/README.md#mengirim-pesan-dan-melihat-hasilnya)
+- **Empat saran baru untuk penjualan dan piutang.** Penawaran yang 5 hari tanpa jawaban, hampir berakhir, atau sudah berakhir, dan faktur lewat jatuh tempo yang belum diingatkan. Batas harinya bisa diubah di layar Aturan. [Panduan](docs/insights/README.md#aturan-bawaan)
 - **Riwayat revisi penawaran.** Klik **Buat Revisi** untuk mengubah penawaran terkirim tanpa membuat dokumen baru. Setiap versi tersimpan dan bisa dibandingkan, dan pelanggan hanya bisa menyetujui versi terbaru. [Panduan](docs/modul/penjualan-layanan.md#penawaran)
 - **Kendali Penjualan.** Pelunasan yang lebih lama, DP yang lebih kecil, atau jumlah di bawah minimum pesanan ditahan sampai disetujui orang yang Anda tunjuk. [Panduan](docs/modul/penjualan-layanan.md#kendali-penjualan)
 - **Insights yang menjelaskan dan menyarankan tindakan.** Rekomendasi kini per dokumen: apa masalahnya, sebabnya, siapa yang memegangnya, dan tombol untuk menindaklanjutinya. Sales, pembelian, dan atasan mendapat saran yang berbeda untuk masalah yang sama. [Panduan](docs/insights/README.md)

@@ -18,6 +18,7 @@ from ..lib import registry
 from ..lib.guard import system
 from .insight import RANK, URGENCY
 from .rule import PEOPLE, PLACEHOLDER
+from .run import BUSY
 
 _logger = logging.getLogger(__name__)
 
@@ -300,10 +301,10 @@ class InsightEngine(models.AbstractModel):
                 stable = {e['fact']: e['value'] for e in evidence if registry.facts_of(record._name)[e['fact']].type != 'days'}
                 fingerprint = hashlib.sha256(json.dumps([version.id, stable, weight[0]], sort_keys=True, default=str).encode()).hexdigest()[:16]
             cause, cause_kind = self._cause(definition, record, evidence, user)
-            text = {k: self._render(definition[k], evidence, record) for k in ('title', 'body', 'impact')}
+            text = {k: self._render(definition.get(k) or '', evidence, record) for k in ('title', 'body', 'impact', 'expected')}
             responsible = self._people(record, 'owner')[:1]
             vals = {
-                'title': text['title'], 'body': text['body'], 'impact': text['impact'], 'cause': cause, 'cause_kind': cause_kind, 'severity': definition['severity'], 'code': rule.code,
+                'title': text['title'], 'body': text['body'], 'impact': text['impact'], 'expected': text['expected'], 'cause': cause, 'cause_kind': cause_kind, 'severity': definition['severity'], 'code': rule.code,
                 'rule_id': rule.id, 'version_id': version.id, 'domain_id': rule.domain_id.id, 'company_id': record.company_id.id if 'company_id' in record._fields else False,
                 'res_model': record._name, 'res_id': record.id, 'res_name': registry.name_of(record), 'domain': [('id', '=', record.id)], 'count': 1, 'amount': amount, 'evidence': evidence,
                 'audience': label, 'guidance': self._render(line['guidance'], evidence, record), 'priority': weight[0], 'urgency': weight[1], 'rank': weight[2], 'checked_at': now,
@@ -343,7 +344,7 @@ class InsightEngine(models.AbstractModel):
 
     @api.model
     def _waiting(self, row):
-        return any(run.state == 'waiting' for run in row.run_ids)
+        return any(run.state in BUSY for run in row.run_ids)
 
     @api.model
     def _may_create(self, rule, definition, user, record, key, weight, load):

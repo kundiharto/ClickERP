@@ -180,16 +180,6 @@ def wa_rows(env, record):
 class InsightActionRun(models.Model):
     _inherit = 'clickerp.insight.action.run'
 
-    @api.model
-    def _message_channels(self, record):
-        """WhatsApp Hub lebih dulu, lalu email. Keduanya hanya membuka layar tulis; pengguna sendiri yang mengirim."""
-        out = super()._message_channels(record)
-        if hasattr(record, 'action_wa_compose') and record.wa_enabled:
-            out.append(('WhatsApp', lambda r: r.action_wa_compose()))
-        if record._name == 'sale.order' and record.state in ('draft', 'sent') and record.has_access('write'):
-            out.append(('email', lambda r: r.action_quotation_send()))
-        return out
-
     def _submit_for_approval(self):
         """Gerbang Persetujuan yang sama dengan modul lain. Pemohon tidak pernah menjadi penyetuju tindakannya sendiri."""
         self.ensure_one()

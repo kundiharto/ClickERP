@@ -21,6 +21,7 @@ class WaComposer(models.TransientModel):
     res_model = fields.Char(required=True, readonly=True)
     res_id = fields.Integer(required=True, readonly=True)
     record_name = fields.Char('Dokumen', readonly=True)
+    intent = fields.Char(readonly=True, help='Maksud pesan dari layar yang membukanya, misalnya “followup”. Hanya memengaruhi template yang disarankan.')
     request_key = fields.Char(readonly=True, default=lambda s: f'ck-{uuid.uuid4()}')
     inbox_id = fields.Many2one('clickerp.wa.inbox', 'Dari Nomor', domain="[('id', 'in', candidate_inbox_ids)]")
     candidate_inbox_ids = fields.Many2many('clickerp.wa.inbox', compute='_compute_state')
@@ -53,7 +54,7 @@ class WaComposer(models.TransientModel):
     def action_open(self, res_model, res_id):
         record = self.env['clickerp.wa.access']._target(res_model, res_id)
         record.check_access('read')
-        wizard = self.create({'res_model': res_model, 'res_id': record.id, 'record_name': record.display_name})
+        wizard = self.create({'res_model': res_model, 'res_id': record.id, 'record_name': record.display_name, 'intent': str(self.env.context.get('wa_intent') or '')[:30] or False})
         wizard._autofill()
         return {'type': 'ir.actions.act_window', 'name': self.env._('Kirim WhatsApp'), 'res_model': self._name, 'res_id': wizard.id,
                 'view_mode': 'form', 'views': [(False, 'form')], 'target': 'new'}
@@ -65,7 +66,7 @@ class WaComposer(models.TransientModel):
         return record
 
     def _data(self):
-        return self.env['clickerp.wa.adapter']._read(self._record())
+        return self.env['clickerp.wa.adapter']._read(self._record().with_context(wa_intent=self.intent or False))
 
     def _template_owner(self):
         """Sales yang template pribadinya boleh dipakai pengguna ini untuk dokumen ini. Bawaannya tidak ada; modul lain melengkapi."""

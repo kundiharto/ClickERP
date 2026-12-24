@@ -7,8 +7,11 @@ from odoo import api, fields, models
 from odoo.exceptions import AccessError, ConcurrencyError, UserError
 from odoo.sql_db import PG_CONCURRENCY_EXCEPTIONS_TO_RETRY
 
+from ..lib import registry
 from ..lib.guard import is_system, system
 from .insight_rules import RULES, _usable
+from .run import BUSY, DRAFT
+from .run import STATES as RUN_STATES
 
 _logger = logging.getLogger(__name__)
 
@@ -59,6 +62,7 @@ class Insight(models.Model):
     cause = fields.Char('Penyebab', readonly=True)
     cause_kind = fields.Selection([('fact', 'Tercatat'), ('inference', 'Dugaan')], 'Dasar Penyebab', readonly=True)
     impact = fields.Char('Dampak', readonly=True)
+    expected = fields.Char('Hasil yang Diharapkan', readonly=True)
     evidence = fields.Json('Bukti Terakhir', readonly=True)
     urgency = fields.Selection(URGENCY, 'Kemendesakan', readonly=True)
     priority = fields.Selection(PRIORITY, 'Prioritas', required=True, default='normal', readonly=True, index=True)
@@ -100,6 +104,9 @@ class Insight(models.Model):
             stamp = {'seen_at': now} if state == 'seen' else {'acted_at': now} if state == 'actioned' else {}
             if state in CLOSED:
                 stamp = {'closed_at': now, 'active': False, 'close_reason': reason or False}
+                rec.run_ids.filtered(lambda r: r.state in DRAFT)._progress('expired', labels[state] + (f': {reason}' if reason else ''))
+            elif rec.state in CLOSED:
+                stamp.update(closed_at=False, active=True, close_reason=False)
             rec.env['clickerp.insight.log']._add(rec, 'status', labels[state] + (f': {reason}' if reason else ''), {'from': rec.state, 'to': state})
             rec.write({'state': state, **stamp, **vals})
 
@@ -209,6 +216,21 @@ class Insight(models.Model):
                 _logger.exception('Penyegaran rekomendasi gagal untuk user %s', user.id)
 
     # ---- API untuk UI
+    def _primary(self):
+        """Tindakan utama untuk tombol di lampu. `direct`: tanpa isian dan tanpa persetujuan, jadi langsung berjalan; izinnya tetap diperiksa gerbang saat ditekan."""
+        self.ensure_one()
+        act, handler = self.action_id, registry.ACTIONS.get(self.action_id.code)
+        if not self.res_id or not handler or not act.active or self.run_ids.filtered(lambda r: r.action_id == act and r.state in BUSY):
+            return False        # yang sedang berjalan ditampilkan kemajuannya, bukan tombolnya
+        spec = act._spec(self.res_model, self.workflow)
+        return {'code': act.code, 'name': spec.label if spec else act.name, 'direct': not any(i.get('required') for i in handler.inputs) and not act.needs_approval and not (spec and spec.sensitive)}
+
+    def _waiting(self):
+        """Tindakan yang sudah diputuskan pengguna tetapi hasilnya belum ada."""
+        self.ensure_one()
+        run = self.run_ids.filtered(lambda r: r.state in BUSY)[:1]
+        return f'{run.name}: {dict(RUN_STATES)[run.state].lower()}' if run else ''
+
     @api.model
     def get_feed(self, force=False):
         user = self.env.user
@@ -222,7 +244,7 @@ class Insight(models.Model):
             'items': [{
                 'id': i.id, 'code': i.code, 'title': i.title, 'body': i.body or '', 'severity': i.severity,
                 'res_model': i.res_model, 'domain': i.domain or [], 'count': i.count, 'prompt': i.prompt or '',
-                'state': i.state, 'priority': i.priority, 'res_id': i.res_id or False, 'guidance': i.guidance or '',
+                'state': i.state, 'priority': i.priority, 'res_id': i.res_id or False, 'guidance': i.guidance or '', 'primary': i.sudo()._primary(), 'waiting': i.sudo()._waiting(),
             } for i in items],
             'counts': {s: sum(1 for i in items if i.severity == s) for s in SEVERITY_ORDER},
         }

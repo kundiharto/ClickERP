@@ -1,3 +1,50 @@
+# PR_TERAKHIR — Insights menjadi pusat tindakan, Rilis 1 (`clickerp_insights`, `clickerp_roles`, `clickerp_wa_hub`)
+
+Cabang `feat/insights-tindakan`, dari `master` 268f432. **Belum di-commit, belum digabung, dan belum dipasang.** Rancangan: `docs/insights/CETAK_BIRU_ACTION_CENTER.md`. Rincian: `docs/insights/README.md` dan `docs/insights/TEKNIS.md` bagian 6.
+
+## Selesai
+- **Status tindakan terpisah dari status rekomendasi.** Membuka draf tidak lagi dihitung berhasil. Hasil WhatsApp dan email kembali ke rekomendasinya.
+- **Gerbang eksekusi** memeriksa ulang kondisi dan izin saat tombol ditekan dan sekali lagi saat pesannya dikirim. Yang tertahan tercatat beserta alasannya.
+- **Registri tindakan** mencatat tingkat, versi, modul pemilik, cara konfirmasi, dan kelas otomasi.
+- **Pilihan jalur:** WhatsApp dan email tampil sendiri-sendiri. Jalur yang tidak bisa dipakai menjelaskan alasannya.
+- **Buat Revisi** untuk memperpanjang penawaran terkirim, dengan konfirmasi bila penawarannya masih berlaku.
+- **4 aturan baru:** penawaran 5 hari tanpa jawaban, berakhir dalam 3 hari, sudah berakhir, dan faktur lewat jatuh tempo tanpa pengingat 7 hari.
+- **5 templat WhatsApp baru**, hanya disarankan saat menindaklanjuti dari Insights.
+- **Layar:** satu tindakan utama di panel dan lampu, kemajuan, riwayat tindakan, "Dianggap selesai bila", dan waktu data diperiksa.
+
+## Sebagian
+- **WhatsApp dan email** diuji dengan OmniCRM dan pengirim email tiruan. Layanan nyata belum dicoba.
+
+## Terhambat
+- Uji ujung ke ujung OmniCRM menunggu event webhook dan pemetaan pengguna diatur. Uji kirim pertama sebaiknya lewat kanal Simulator.
+
+## Tertunda
+- Rilis 2 (operasional) dan Rilis 3 (otomasi terkendali). Belum ada tindakan yang berjalan sendiri.
+
+## Berkas dan migrasi
+- Baru: `clickerp_roles/data/insight_cron.xml`, `clickerp_insights/models/run.py`, `clickerp_insights/static/src/run_action.js`, `clickerp_roles/models/insight_message.py`, `clickerp_roles/tests/test_insights_message.py`.
+- Migrasi: hanya kolom baru dan satu penjadwal. Aturan dan templat baru terpasang saat pembaruan; yang sudah ada tidak ditimpa.
+- Kontrak lama dipertahankan: `get_feed` dan `execute` hanya bertambah isinya. Perbedaannya, tindakan yang tertahan kini mengembalikan `state: 'blocked'`, bukan galat.
+
+## Keterbatasan
+- Kontak lewat telepon atau aplikasi lain tidak terbaca.
+- Ringkasan jumlah tetap tampil di samping rekomendasi per dokumennya.
+
+## Pemeriksaan independen
+Menemukan 3 cacat penting dan 7 kecil; semuanya diperbaiki dan diberi tes. Yang terberat: pencatatan hasil di dalam transaksi pengiriman bisa membuat email yang sudah keluar dikirim ulang. Kini transaksi itu tidak menulis apa pun ke Insights.
+
+## Hasil tes
+- **660 tes di dua salinan database, tidak ada yang gagal pada hasil akhirnya.** 409 tes (Insights, peran dan jembatan, MCP, dasbor) dijalankan setelah perubahan server terakhir. 251 tes (WhatsApp, kampanye, penawaran, tindak lanjut faktur, panduan, merek) dijalankan tepat sebelumnya; perubahan itu hanya menyentuh cara Insights membuka lagi rekomendasi.
+- Satu tes bundel Spreadsheet sempat gagal karena berkas bundel di database uji hilang bersama kontainer sebelumnya. Setelah catatan bundelnya dibersihkan, tesnya lulus.
+- Pembaruan dari salinan versi lama berjalan tanpa galat; keempat aturan baru dan templatnya terpasang.
+- Layar dilihat sebagai pengguna penjualan: panel, Buat Revisi, email yang gagal, dan ponsel 375 px.
+- **Belum diuji:** pengiriman WhatsApp dan email sungguhan. OmniCRM memakai tiruan.
+
+## Memasang
+Cadangkan database dan filestore, lalu `-u clickerp_insights,clickerp_roles,clickerp_wa_hub`. Sesudah itu periksa keempat aturan baru di Insights ▸ Aturan.
+
+---
+
 # PR_TERAKHIR — Katalog Instrumen, Fase P0 (`clickerp_pi_measure`, `clickerp_pi_capability`)
 
 Digabung ke `master` dan dipasang di database `clickerp` pada 24 Desember 2026 (cadangan: `~/ClickERP-backups/clickerp-20261224-1908-sebelum-katalog.dump` dan `-filestore.tar.gz`). Produk, UoM, stok, pesanan, dan pembelian sebelum dan sesudahnya sama persis. Panduan: `docs/product-intelligence-capability.md`. Keputusan: DK-24 sampai DK-33 di Master Blueprint.

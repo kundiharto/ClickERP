@@ -42,3 +42,13 @@ Arah pengembangan lintas modul. Catatan baru ditambahkan di bawah, dan yang lama
 | P3 | Pencocokan industri di Inquiry, API baca-saja untuk OmniCRM, dan umpan katalog situs | Disetujui, belum dimulai |
 
 Keputusannya: DK-24 sampai DK-33 di [Master Blueprint](docs/product-intelligence/PRODUCT_INTELLIGENCE_MASTER_BLUEPRINT.md). Panduannya: [Katalog instrumen](docs/product-intelligence-capability.md).
+
+## 2026-12-24 — Insights menjadi pusat tindakan
+
+Rancangan yang disetujui: [Cetak biru](docs/insights/CETAK_BIRU_ACTION_CENTER.md). Setiap rilis disetujui terpisah.
+
+| Rilis | Isi | Keadaan |
+|---|---|---|
+| 1 | Penjualan dan piutang: registri, gerbang, status tindakan, WhatsApp, email, pengingat faktur, Buat Revisi, dan 4 aturan baru | Selesai di cabang; belum dipasang, dan belum diuji dengan layanan nyata |
+| 2 | Operasional: pesanan berjalan, pengiriman, stok, pembayaran, dan layanan | Belum disetujui |
+| 3 | Otomasi terkendali lewat mesin otomasi yang sudah ada | Belum disetujui; tetap mati |

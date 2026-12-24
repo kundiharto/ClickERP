@@ -14,4 +14,6 @@
         </record>
     </data>
     <function model="clickerp.insight.rule" name="_install_defaults"/>
+    <!-- Template WhatsApp untuk modul yang mungkin tidak terpasang. Aman diulang; yang sudah ada tidak ditimpa. -->
+    <function model="clickerp.wa.template" name="_seed_conditional"/>
 </odoo>

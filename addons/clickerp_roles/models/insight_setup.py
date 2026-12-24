@@ -16,6 +16,10 @@ def when(*items, match='all'):
     return {'match': 'all', 'groups': [{'match': match, 'negate': False, 'items': [{'fact': i[0], 'op': i[1], **({'value': i[2]} if len(i) > 2 else {})} for i in items]}]}
 
 
+def both(*parts):
+    return {'match': 'all', 'groups': [group for part in parts for group in part['groups']]}
+
+
 def to(kind, guidance, action, *others, workflow=False, group=False):
     return {'kind': kind, 'guidance': guidance, 'action': action, 'others': others, 'workflow': workflow, 'group': group}
 
@@ -76,6 +80,18 @@ RULES = [
     r('customer_replied', 'Pelanggan membalas tetapi belum ditanggapi', 'sale.order', when(('reply_days', '>=', 1)), 'critical',
       '{customer} menunggu jawaban tentang {name}', 'Balasan WhatsApp sudah menunggu {reply_days}.', 'Pelanggan yang sedang tertarik bisa hilang minatnya.',
       [to('owner', 'Balas pelanggan sekarang', 'message', 'open', 'activity'), to('owner_manager', 'Pastikan ada yang membalas pelanggan ini', 'open', 'assign')], {'reply_days': 1}, {'reply_days': 0}),
+    r('quote_no_reply', 'Penawaran belum dijawab', 'sale.order', both(when(('stage', 'in', ['sent']), ('silent_days', '>=', 5)), when(('days_left', 'not_set'), ('days_left', '>', 3), match='any')), 'warning',
+      '{customer} belum menjawab {name}', 'Penawaran senilai {total} sudah {silent_days} tanpa kabar dari pelanggan.', 'Pelanggan bisa memilih penawaran lain tanpa kita tahu alasannya.',
+      [to('owner', 'Tanyakan keputusannya', 'message', 'activity', 'open', 'escalate')], {'stage': 'sent', 'silent_days': 6}, {'stage': 'sent', 'silent_days': 1},
+      trigger='schedule', schedule_hours=12, max_per_user=5, expected='Pelanggan memberi kabar, atau tercatat sudah dihubungi lagi.'),
+    r('quote_expiring', 'Penawaran hampir berakhir', 'sale.order', when(('stage', 'in', ['sent']), ('expires', 'within', 3)), 'warning',
+      '{name} untuk {customer} berakhir {expires}', 'Penawaran senilai {total} belum disetujui.', 'Setelah tanggal itu pelanggan tidak bisa menyetujuinya lagi.',
+      [to('owner', 'Ingatkan pelanggan, atau buat revisi bila perlu waktu lebih', 'message', 'workflow', 'activity', 'open', workflow='action_quote_revise')], {'stage': 'sent', 'expires': '@+2'}, {'stage': 'sent', 'expires': '@+20'},
+      due_fact='expires', trigger='schedule', schedule_hours=12, max_per_user=5, expected='Pelanggan menyetujui atau menolak sebelum masa berlakunya habis, atau revisinya mulai disusun.'),
+    r('quote_expired', 'Penawaran sudah berakhir', 'sale.order', when(('stage', 'in', ['sent']), ('expires', 'overdue')), 'warning',
+      '{name} untuk {customer} sudah berakhir', 'Penawaran senilai {total} berakhir {expires} dan belum disetujui.', 'Pelanggan tidak bisa menyetujui penawaran yang sudah berakhir.',
+      [to('owner', 'Buat revisi dengan masa berlaku baru, atau tanyakan apakah masih dibutuhkan', 'workflow', 'message', 'open', workflow='action_quote_revise')], {'stage': 'sent', 'expires': IN}, {'stage': 'sent', 'expires': FAR},
+      trigger='schedule', schedule_hours=24, max_per_user=5, expected='Revisinya mulai disusun, atau penawarannya dibatalkan.'),
     r('quote_overdue_customer', 'Penawaran untuk pelanggan yang menunggak', 'sale.order', when(('overdue_amount', '>', 0)), 'warning',
       '{customer} masih menunggak {overdue_amount}', '{name} senilai {total} sedang ditawarkan ke pelanggan yang punya faktur lewat jatuh tempo.', 'Piutang macet bisa bertambah.',
       [to('owner', 'Sepakati pelunasan atau uang muka sebelum pesanan dikonfirmasi', 'activity', 'message', 'escalate')], {'overdue_amount': 1000000}, {'overdue_amount': 0}),
@@ -89,6 +105,10 @@ RULES = [
     r('invoice_risky', 'Faktur jatuh tempo dari pelanggan yang sering telat', 'account.move', when(('stage', 'in', ['open']), ('due', 'within', 5), ('late_share', '>=', 50)), 'info',
       'Ingatkan {customer} sebelum {due}', 'Sisa tagihan {residual}. {late_share} faktur lunasnya dibayar terlambat.', 'Pembayaran kemungkinan mundur dari jatuh tempo.',
       [to('owner', 'Kirim pengingat sebelum jatuh tempo', 'message', 'activity', 'open')], {'stage': 'open', 'due': '@+2', 'late_share': 80}, {'stage': 'open', 'due': '@+2', 'late_share': 10}, due_fact='due', trigger='schedule', schedule_hours=24),
+    r('invoice_overdue', 'Faktur lewat jatuh tempo belum diingatkan', 'account.move', both(when(('stage', 'in', ['open']), ('due', 'overdue')), when(('reminder_days', 'not_set'), ('reminder_days', '>=', 7), match='any')), 'warning',
+      '{customer} belum membayar {name}', 'Sisa tagihan {residual}, jatuh tempo {due}. Belum ada pengingat dalam 7 hari terakhir.', 'Makin lama ditunggu, makin sulit ditagih.',
+      [to('owner', 'Kirim pengingat pembayaran', 'message', 'activity', 'open', 'escalate')], {'stage': 'open', 'due': IN}, {'stage': 'open', 'due': IN, 'reminder_days': 2},
+      trigger='schedule', schedule_hours=24, max_per_user=5, expected='Fakturnya lunas, atau pelanggan memberi tanggal bayar. Bila belum, pengingat berikutnya disarankan setelah 7 hari.'),
     r('creative_at_risk', 'Materi terancam terlambat', 'pi.creative.request', when(('due', 'within', 2), ('stage', 'in', ['new', 'brief_ready', 'in_production', 'revision'])), 'warning',
       'Materi {name} jatuh tempo {due}', 'Masih di tahap {stage} setelah {revisions} putaran revisi. Ada penghalang: {blocked}.', 'Rencana terbit yang memakai materi ini ikut mundur.',
       [to('owner', 'Kirim ke review hari ini, atau sepakati tenggat baru', 'open', 'activity', 'escalate'), to('requester', 'Pastikan brief dan data produknya sudah lengkap', 'open', 'activity')],
