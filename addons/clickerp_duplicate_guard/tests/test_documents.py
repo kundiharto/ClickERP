@@ -196,3 +196,41 @@ class TestCustomerOrder(GuardCommon):
     def test_cancelled_order_is_ignored(self):
         self.order().action_cancel()
         self.assertFalse(self.found(self.order()))
+
+
+@tagged('post_install', '-at_install', 'clickerp_duplicate_guard')
+class TestExpenseBill(GuardCommon):
+    """Tagihan dari klaim biaya: kolom nomornya berisi uraian belanja, jadi uraian yang sama bukan tanda ganda."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        if 'hr.expense' not in cls.env:
+            cls.skipTest(cls, 'Modul klaim biaya tidak terpasang')
+        cls.employee = cls.env['hr.employee'].sudo().create({'name': 'Karyawan Uji Klaim'})
+
+    def bill(self, date='2026-03-05', amount=500000.0, ref='Hotel satu malam'):
+        move = self.env['account.move'].create({
+            'move_type': 'in_receipt', 'partner_id': self.vendor.id, 'ref': ref, 'invoice_date': date,
+            'invoice_line_ids': [(0, 0, {'product_id': self.product.id, 'quantity': 1, 'price_unit': amount, 'tax_ids': False})]})
+        self.env['hr.expense'].sudo().create({'name': ref, 'employee_id': self.employee.id, 'product_id': self.product.id, 'total_amount_currency': amount, 'account_move_id': move.id})
+        return move
+
+    def test_same_description_is_not_a_duplicate(self):
+        self.bill()
+        self.assertFalse(self.found(self.bill(date='2026-03-19')))
+        self.assertFalse(self.found(self.bill(amount=425000.0)))
+
+    def test_two_claims_on_one_day_can_be_confirmed(self):
+        self.bill().action_post()
+        other = self.bill(amount=425000.0)
+        other.action_post()
+        self.assertEqual(other.state, 'posted')
+
+    def test_same_description_date_and_amount_warns_only(self):
+        self.bill()
+        twin = self.bill()
+        self.assertTrue(self.found(twin))
+        self.assertIn('uraian, tanggal, dan nilai sama', twin.clickerp_duplicates['items'][0]['info'])
+        twin.action_post()
+        self.assertEqual(twin.state, 'posted')

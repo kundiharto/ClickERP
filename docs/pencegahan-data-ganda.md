@@ -33,7 +33,8 @@ Yang sengaja tidak dianggap ganda:
 - satu PO yang dipecah menjadi beberapa penawaran. Bila kiriman kedua memang isinya sama, bedakan nomornya, misalnya `PO-15 kiriman 2`;
 - isian PO tanpa angka, misalnya "via WhatsApp";
 - permintaan yang ukurannya berbeda (`Trafo 100 kVA` dan `Trafo 250 kVA`);
-- beberapa unit aset dari satu baris tagihan.
+- beberapa unit aset dari satu baris tagihan;
+- klaim biaya karyawan dengan uraian yang sama ("Hotel satu malam") tetapi tanggal atau nilainya berbeda. Bila ketiganya sama, muncul peringatan, tetapi tetap bisa dikonfirmasi.
 
 ## Simpan dua kali dan impor berulang
 

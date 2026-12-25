@@ -24,6 +24,13 @@ class AccountMove(models.Model):
         """Tagihan yang dibatalkan atau dibalik penuh boleh dimasukkan lagi dengan nomor yang sama."""
         return self.move_type in FAMILY and self.state != 'cancel' and self.payment_state != 'reversed'
 
+    def _duplicate_from_expense(self):
+        """Tagihan dari klaim biaya karyawan. Kolom nomornya berisi uraian belanja ("Hotel satu malam"), bukan nomor dokumen."""
+        return self.move_type == 'in_receipt' and 'expense_ids' in self._fields and bool(self.sudo().expense_ids)
+
+    def _duplicate_same_expense(self, bill):
+        return bool(self.invoice_date) and self.invoice_date == bill.invoice_date and self.currency_id.compare_amounts(self.amount_total, bill.amount_total) == 0
+
     def _duplicate_matches(self):
         """Pasti sama: pemasok, nomor, dan tanggalnya sama. Tanggal berbeda cukup diperingatkan, karena tagihan bulanan sering memakai
         nomor pelanggan yang sama. Nomor yang sama di tahun lain diabaikan, seperti aturan inti."""
@@ -35,6 +42,10 @@ class AccountMove(models.Model):
                 ('id', '!=', self._origin.id), ('company_id', '=', self.company_id.id), ('move_type', 'in', FAMILY[self.move_type]),
                 ('commercial_partner_id', '=', self.commercial_partner_id.id), ('state', '!=', 'cancel'), ('payment_state', '!=', 'reversed')])
             for bill in same:
+                if self._duplicate_from_expense() or bill._duplicate_from_expense():
+                    if self._duplicate_same_expense(bill):
+                        matches.append(Match(bill, self.env._('uraian, tanggal, dan nilai sama'), False))
+                    continue
                 dates = (self.invoice_date, bill.invoice_date)
                 if all(dates) and dates[0].year != dates[1].year:
                     continue
@@ -44,7 +55,8 @@ class AccountMove(models.Model):
                                      if exact else self.env._('nomor mirip'), certain))
         if self.state == 'draft':
             matches += [Match(bill, self.env._('tanggal dan nilai sama'), False) for bill in self.duplicated_ref_ids._origin
-                        if bill.sudo()._duplicate_live()]
+                        if bill.sudo()._duplicate_live()
+                        and (not (self._duplicate_from_expense() or bill._duplicate_from_expense()) or self._duplicate_same_expense(bill))]
         else:
             matches = [match for match in matches if match.certain]
         return matches + self._duplicate_tax_invoice_matches()      # nomornya sering baru diisi setelah tagihan diposting
@@ -80,7 +92,7 @@ class AccountMove(models.Model):
         if not self._duplicate_live():
             return []
         keys, scope = [], f'{self.company_id.id}|{FAMILY[self.move_type][0]}'
-        if self.ref and self.invoice_date:
+        if self.ref and self.invoice_date and not self._duplicate_from_expense():
             keys.append(f'{scope}|{self.commercial_partner_id.id}|{self.ref.strip().lower()}|{self.invoice_date}')
         if self.clickerp_fp_number:
             keys.append(f'{scope}|faktur pajak|{digits(self.clickerp_fp_number)}')
