@@ -1,7 +1,7 @@
 {
     'name': 'ClickERP — Tema',
     'summary': 'Design system ClickERP: token warna terang dan gelap, tipografi Inter, ikon Lucide, bentuk, navbar',
-    'version': '20.0.0.3.0',
+    'version': '20.0.0.4.0',
     'category': 'Hidden',
     'author': 'ClickERP',
     'license': 'LGPL-3',
@@ -37,6 +37,7 @@
         'web.assets_backend_lazy_dark': [
             ('prepend', 'clickerp_theme/static/src/scss/primary_variables_dark.scss'),
         ],
+        'web.assets_unit_tests': ['clickerp_theme/static/tests/**/*.test.js'],
     },
     'installable': True,
 }
