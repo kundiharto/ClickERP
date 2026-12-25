@@ -10,7 +10,7 @@ Aturan yang membuat modul ClickERP bekerja sebagai satu sistem (hasil audit inte
 ## 2. Mixin dan layanan bersama
 | Kebutuhan | Pakai | Catatan |
 |---|---|---|
-| Menjaga aksi transaksi sampai disetujui | `clickerp.approval.mixin` (`_approval_check()` di awal aksi) + aturan di Persetujuan ▸ Konfigurasi ▸ Gerbang | Nonaktif bawaan (opt-in). Tombol dan status tampil sendiri di formulir; `_approval_applicable()` menentukan sampai kapan tombolnya relevan. Nominal memakai nilai mutlak. Hook `_clickerp_on_approval(request, state)` |
+| Menjaga aksi transaksi sampai disetujui | `clickerp.approval.mixin` (`_approval_check()` di awal aksi) + aturan di Persetujuan ▸ Konfigurasi ▸ Gerbang | Nonaktif bawaan (opt-in). Tombol dan status tampil sendiri di formulir; `_approval_applicable()` menentukan sampai kapan tombolnya relevan. Nominal memakai nilai mutlak dalam mata uang perusahaan: field Monetary dikonversi pada `_approval_date()`, dan tanpa kurs selalu perlu persetujuan. Dokumen berisi campuran mata uang menimpa `_approval_parts()`. Hook `_clickerp_on_approval(request, state)` |
 | Meminta tanda tangan dari rekaman | `clickerp.sign.mixin` (`action_request_signature()`) | Hook `_clickerp_on_signed(request)`; `_clickerp_sign_partner()` menentukan penandatangan pertama |
 | Memasukkan lampiran ke Dokumen | Aturan di `clickerp.documents.central` (Pengaturan ▸ ClickERP ▸ Sentralisasi File) | Sub-folder dari `group_field` |
 | Mencari/membuat kontak dari email | `res.partner._clickerp_find_or_create(email, name, **vals)` | Jangan `search/create` partner manual |

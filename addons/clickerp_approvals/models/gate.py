@@ -27,7 +27,8 @@ class ApprovalGate(models.Model):
     model_id = fields.Many2one('ir.model', 'Transaksi', required=True, ondelete='cascade',
                                help='Transaksi yang aksi kuncinya diblokir sampai disetujui (mis. Konfirmasi Pembelian).')
     category_id = fields.Many2one('clickerp.approval.category', 'Kategori Persetujuan', required=True)
-    min_amount = fields.Float('Nominal Minimum', help='Persetujuan wajib bila nominal rekaman ≥ nilai ini. 0 = selalu wajib.')
+    min_amount = fields.Float('Nominal Minimum', help='Persetujuan wajib bila nominal rekaman ≥ nilai ini, dalam mata uang perusahaan. '
+                                                     'Mata uang asing dikonversi dulu; tanpa kurs selalu wajib. 0 = selalu wajib.')
     amount_field = fields.Char('Field Nominal', default='amount_total', help='Kosongkan bila transaksi tak punya nominal.')
     active = fields.Boolean('Aktif', default=False, help='Dimatikan secara bawaan; aktifkan setelah approver kategori diisi.')
     company_id = fields.Many2one('res.company', default=lambda s: s.env.company)
@@ -115,14 +116,39 @@ class ApprovalMixin(models.AbstractModel):
             ('model_id.model', '=', self._name), ('active', '=', True),
             '|', ('company_id', '=', False), ('company_id', '=', self.company_id.id if 'company_id' in self._fields else self.env.company.id)], limit=1)
 
-    def _approval_amount(self, gate):
+    def _approval_date(self):
+        """Tanggal kurs untuk menilai transaksi mata uang asing."""
+        return fields.Date.context_today(self)
+
+    def _approval_company(self):
+        return ('company_id' in self._fields and self.company_id) or self.env.company
+
+    def _approval_parts(self, gate):
+        """Nominal yang dinilai beserta mata uangnya: [(nominal, mata uang)]. Mata uang kosong = sudah mata uang perusahaan."""
         self.ensure_one()
-        return abs(float(self[gate.amount_field] or 0.0)) if gate.amount_field and gate.amount_field in self._fields else 0.0
+        field = self._fields.get(gate.amount_field) if gate.amount_field else None
+        if field is None:
+            return []
+        currency = self[field.get_currency_field(self)] if field.type == 'monetary' else self.env['res.currency']
+        return [(float(self[gate.amount_field] or 0.0), currency)]
+
+    def _approval_amount(self, gate):
+        """Nominal dalam mata uang perusahaan, supaya sebanding dengan batas gerbang."""
+        company = self._approval_company()
+        return abs(sum(currency._convert(amount, company.currency_id, company, self._approval_date()) if currency else amount
+                       for amount, currency in self._approval_parts(gate)))
+
+    def _approval_unrated(self, gate):
+        """Ada mata uang asing yang belum punya kurs, sehingga nilainya tidak bisa dibandingkan dengan batas."""
+        company = self._approval_company()
+        return any(amount and currency and currency != company.currency_id
+                   and not currency.sudo().rate_ids.filtered(lambda r: not r.company_id or r.company_id == company.root_id)
+                   for amount, currency in self._approval_parts(gate))
 
     def _approval_required(self):
         self.ensure_one()
         gate = self._approval_gate()
-        return bool(gate) and self._approval_amount(gate) >= gate.min_amount
+        return bool(gate) and (self._approval_unrated(gate) or self._approval_amount(gate) >= gate.min_amount)
 
     def _approval_check(self):
         """Panggil di awal aksi yang dijaga; UserError bila wajib tetapi belum disetujui."""

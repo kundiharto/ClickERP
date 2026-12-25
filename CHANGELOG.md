@@ -4,6 +4,13 @@
 
 Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak dicatat di sini; rinciannya ada di [riwayat commit](https://github.com/kundiharto/ClickERP/commits/master).
 
+## 26 Desember 2026
+
+**Lebih baik**
+
+- **Batas persetujuan berlaku juga untuk mata uang asing.** Sebelumnya pembelian USD 3.370 dibaca sebagai Rp3.370, jadi lolos dari batas Rp25 juta. Kini nilainya dikonversi ke mata uang perusahaan dulu, termasuk untuk batch pembayaran. Yang belum punya kurs selalu perlu persetujuan. [Panduan](docs/modul/produktivitas.md#persetujuan)
+- **Beranda tidak lagi kosong sepulang dari layar penuh** seperti Lantai Produksi. Menu langganan bawaan di profil, yang selalu gagal dibuka, juga dihapus.
+
 ## 25 Desember 2026
 
 **Baru**

@@ -14,6 +14,9 @@ class PurchaseOrder(models.Model):
     def _approval_applicable(self):
         return self.state in ('draft', 'sent', 'to approve')
 
+    def _approval_date(self):
+        return fields.Date.context_today(self, self.date_order) if self.date_order else super()._approval_date()
+
     def button_confirm(self):
         self._approval_check()
         return super().button_confirm()
@@ -25,6 +28,15 @@ class BatchPayment(models.Model):
 
     def _approval_applicable(self):
         return self.state != 'reconciled'
+
+    def _approval_date(self):
+        return self.date or super()._approval_date()
+
+    def _approval_parts(self, gate):
+        # `amount` menjumlahkan pembayaran apa adanya, jadi mata uangnya dibaca per pembayaran
+        if gate.amount_field == 'amount':
+            return [(payment.amount, payment.currency_id) for payment in self.payment_ids]
+        return super()._approval_parts(gate)
 
     def action_generate_file(self):
         self._approval_check()

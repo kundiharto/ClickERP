@@ -158,6 +158,51 @@ class TestApprovalGate(Common):
         with self.assertRaises(UserError):
             big.button_confirm()
 
+    def _foreign(self, rate=0.0001):
+        """Mata uang uji. Bawaannya 1 satuan bernilai 10.000 mata uang perusahaan."""
+        currency = self.env['res.currency'].create({'name': 'XUJ', 'symbol': 'XUJ'})
+        if rate:
+            self.env['res.currency.rate'].create({'currency_id': currency.id, 'rate': rate, 'name': '2020-01-01', 'company_id': self.env.company.id})
+        return currency
+
+    def test_foreign_currency_is_converted_before_the_limit(self):
+        """Batas ditulis dalam mata uang perusahaan, jadi PO valuta asing dikonversi dulu."""
+        self._gate('clickerp_roles.gate_purchase', min_amount=500000)
+        po = self._po()
+        po.currency_id = self._foreign()
+        po.order_line.write({'price_unit': 100, 'tax_ids': [(5, 0, 0)]})  # 200 XUJ = 2.000.000
+        self.assertEqual(po.amount_total, 200)
+        with self.assertRaisesRegex(UserError, 'memerlukan persetujuan'):
+            po.button_confirm()
+        request = self.env['clickerp.approval.request'].browse(po.action_request_approval()['res_id'])
+        self.assertAlmostEqual(request.amount, 2000000, msg='penyetuju melihat nilainya dalam mata uang perusahaan')
+        small = self._po()
+        small.currency_id = po.currency_id
+        small.order_line.write({'price_unit': 10, 'tax_ids': [(5, 0, 0)]})  # 20 XUJ = 200.000
+        small.button_confirm()
+        self.assertEqual(small.state, 'purchase')
+
+    def test_foreign_currency_without_rate_needs_approval(self):
+        """Tanpa kurs nilainya tidak diketahui, jadi tidak boleh dianggap kecil."""
+        self._gate('clickerp_roles.gate_purchase', min_amount=500000)
+        po = self._po()
+        po.currency_id = self._foreign(rate=None)
+        po.order_line.write({'price_unit': 1, 'tax_ids': [(5, 0, 0)]})
+        self.assertTrue(po._approval_required())
+
+    def test_batch_with_foreign_payments_is_converted(self):
+        self._gate('clickerp_roles.gate_batch', min_amount=500000)
+        journal = self.env['account.journal'].search([('type', '=', 'bank'), ('company_id', '=', self.env.company.id)], limit=1)
+        method = journal.outbound_payment_method_line_ids[:1]
+        partner = self.env['res.partner'].create({'name': 'Vendor Batch Uji'})
+        payments = self.env['account.payment'].create([{
+            'payment_type': 'outbound', 'partner_type': 'supplier', 'partner_id': partner.id, 'amount': amount, 'currency_id': currency.id,
+            'journal_id': journal.id, 'payment_method_line_id': method.id} for amount, currency in ((60, self._foreign()), (1000, self.env.company.currency_id))])
+        batch = self.env['account.batch.payment'].create({
+            'batch_type': 'outbound', 'journal_id': journal.id, 'payment_method_line_id': method.id, 'payment_ids': [(6, 0, payments.ids)]})
+        self.assertAlmostEqual(batch._approval_amount(batch._approval_gate()), 601000)
+        self.assertTrue(batch._approval_required())
+
     def test_05_gate_without_rule_and_missing_approvers(self):
         po = self._po()
         with self.assertRaises(UserError):

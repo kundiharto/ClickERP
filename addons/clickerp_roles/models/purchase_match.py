@@ -51,7 +51,7 @@ class AccountMove(models.Model):
         gate = self._approval_gate()
         if not gate:
             return super()._match_exception_granted()
-        return self._approval_amount(gate) < gate.min_amount or self._approval_state() == 'approved'
+        return not self._approval_required() or self._approval_state() == 'approved'
 
     def _match_payment_open(self):
         # Sudah dibayar tetapi batch-nya belum dikirim ke bank: uangnya masih bisa ditahan.
