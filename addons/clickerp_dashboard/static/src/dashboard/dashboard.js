@@ -5,7 +5,7 @@ import { DropdownItem } from "@web/core/dropdown/dropdown_item";
 import { useDropdownState } from "@web/core/dropdown/dropdown_hooks";
 import { registry } from "@web/core/registry";
 import { user } from "@web/core/user";
-import { useService } from "@web/core/utils/hooks";
+import { useBus, useService } from "@web/core/utils/hooks";
 import { standardActionServiceProps } from "@web/webclient/actions/action_plugin";
 import { LucideIcon } from "@clickerp_theme/icons/icon";
 import { ActivityCard, KpiCard, ListCard, SplitCard, TrendCard } from "./cards";
@@ -61,6 +61,11 @@ export class ClickDashboard extends Component {
             split: "",
             expanded: false,
             hour: new Date().getHours() + new Date().getMinutes() / 60,
+            navbar: !!document.querySelector(".o_main_navbar .o_navbar_breadcrumbs"),
+        });
+        // Sepulang dari layar penuh (Lantai Produksi, dll.) dashboard dipasang lebih dulu daripada navbar
+        useBus(this.env.bus, "CLICKERP:NAVBAR-READY", () => {
+            this.state.navbar = true;
         });
         this.request = 0;
         this.partial = {};

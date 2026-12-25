@@ -39,7 +39,7 @@ export class Card extends Component {
     props = useProps({
         title: t.string(),
         source: t.string().optional(""),
-        data: t.any(),
+        data: t.any().optional(),
         empty: t.boolean().optional(false),
         emptyText: t.string().optional("Belum ada data pada rentang waktu ini."),
         emptyIcon: t.string().optional("inbox"),
@@ -62,7 +62,7 @@ export class Card extends Component {
 export class KpiCard extends Component {
     static template = "clickerp_dashboard.KpiCard";
     static components = { ChangePill, LucideIcon, Sparkline };
-    props = useProps({ meta: t.object(), data: t.any(), currency: t.object(), busy: t.boolean(), open: t.function(), retry: t.function() });
+    props = useProps({ meta: t.object(), data: t.any().optional(), currency: t.object(), busy: t.boolean(), open: t.function(), retry: t.function() });
 
     setup() {
         this.state = proxy({ shown: null });
@@ -124,7 +124,7 @@ export class KpiCard extends Component {
 export class TrendCard extends Component {
     static template = "clickerp_dashboard.TrendCard";
     static components = { AreaChart, Card, ChangePill, LucideIcon };
-    props = useProps({ data: t.any(), period: t.any(), series: t.array(), selected: t.string(), currency: t.object(), busy: t.boolean(), select: t.function(), open: t.function(), retry: t.function() });
+    props = useProps({ data: t.any().optional(), period: t.any().optional(), series: t.array(), selected: t.string(), currency: t.object(), busy: t.boolean(), select: t.function(), open: t.function(), retry: t.function() });
 
     setup() {
         this.state = proxy({ current: true, previous: true, table: false });
@@ -153,13 +153,13 @@ export class TrendCard extends Component {
 export class SplitCard extends Component {
     static template = "clickerp_dashboard.SplitCard";
     static components = { Card, Donut };
-    props = useProps({ data: t.any(), splits: t.array(), selected: t.string(), currency: t.object(), busy: t.boolean(), select: t.function(), open: t.function(), retry: t.function() });
+    props = useProps({ data: t.any().optional(), splits: t.array(), selected: t.string(), currency: t.object(), busy: t.boolean(), select: t.function(), open: t.function(), retry: t.function() });
 }
 
 export class ListCard extends Component {
     static template = "clickerp_dashboard.ListCard";
     static components = { Card, ChangePill, LucideIcon };
-    props = useProps({ meta: t.object(), data: t.any(), currency: t.object(), busy: t.boolean(), openItem: t.function(), open: t.function(), retry: t.function() });
+    props = useProps({ meta: t.object(), data: t.any().optional(), currency: t.object(), busy: t.boolean(), openItem: t.function(), open: t.function(), retry: t.function() });
 
     setup() {
         this.tint = tint;
@@ -176,7 +176,7 @@ export class ListCard extends Component {
 export class ActivityCard extends Component {
     static template = "clickerp_dashboard.ActivityCard";
     static components = { Card, LucideIcon };
-    props = useProps({ meta: t.object(), data: t.any(), expanded: t.boolean(), busy: t.boolean(), openItem: t.function(), expand: t.function(), retry: t.function() });
+    props = useProps({ meta: t.object(), data: t.any().optional(), expanded: t.boolean(), busy: t.boolean(), openItem: t.function(), expand: t.function(), retry: t.function() });
 
     setup() {
         this.state = proxy({ now: Date.now() });

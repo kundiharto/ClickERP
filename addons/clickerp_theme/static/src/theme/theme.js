@@ -25,3 +25,13 @@ function themeItem() {
 }
 
 registry.category("user_menuitems").add("clickerp_theme", themeItem);
+
+/** Halaman langganan bawaan tidak berlaku di ClickERP dan selalu gagal dibuka, karena daftar database memang ditutup. */
+registry.category("services").add("clickerp_user_menu", {
+    start() {
+        const items = registry.category("user_menuitems");
+        if (items.contains("mysubscription_user_menu")) {
+            items.remove("mysubscription_user_menu");
+        }
+    },
+});

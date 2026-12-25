@@ -3,13 +3,16 @@
     'summary': 'Halaman ringkasan lintas modul: sidebar, KPI, grafik kinerja, aktivitas terbaru, produk dan pelanggan teratas, menurut hak akses',
     'description': 'Lapisan tampilan baca-saja di atas laporan dan dokumen modul yang terpasang. Tidak menyimpan data dan tidak menambah hak akses. '
                    'Widget dan sudut pandang mengikuti modul yang terpasang dan izin pengguna. Dokumentasi: docs/dashboard.md.',
-    'version': '20.0.0.2.1',
+    'version': '20.0.0.2.2',
     'category': 'Productivity',
     'author': 'ClickERP',
     'license': 'LGPL-3',
     'depends': ['web', 'mail', 'clickerp_theme', 'clickerp_guide', 'clickerp_insights'],
     'data': ['views/menus.xml'],
-    'assets': {'web.assets_backend': ['clickerp_dashboard/static/src/**/*']},
+    'assets': {
+        'web.assets_backend': ['clickerp_dashboard/static/src/**/*'],
+        'web.assets_unit_tests': ['clickerp_dashboard/static/tests/**/*.test.js'],
+    },
     'installable': True,
     'application': True,
 }

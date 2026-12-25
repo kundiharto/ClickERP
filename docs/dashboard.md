@@ -31,6 +31,8 @@ Daftarnya ada di `models/dashboard.py` (`VIEWS`). Sudut pandang yang tidak berha
 | `error` | pesan singkat dan tombol **Coba lagi**; rincian teknis hanya di log server |
 | `unavailable` | modul tidak terpasang atau pengguna tidak berhak; kartunya tidak ditampilkan |
 
+Sapaan dan pencarian baru dipindahkan ke navbar setelah navbar mengabarkan dirinya siap (`CLICKERP:NAVBAR-READY`), karena sepulang dari layar penuh dashboard dipasang lebih dulu.
+
 Tiap widget berjalan dalam savepoint sendiri, sehingga satu yang gagal tidak menjatuhkan yang lain.
 
 ## Menambah widget

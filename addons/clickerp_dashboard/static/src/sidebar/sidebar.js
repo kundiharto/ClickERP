@@ -158,6 +158,10 @@ export class ClickSidebar extends Component {
 Object.assign(WebClient.components, { ClickSidebar });
 
 patch(NavBar.prototype, {
+    setup() {
+        super.setup(...arguments);
+        onMounted(() => this.env.bus.trigger("CLICKERP:NAVBAR-READY"));
+    },
     openClickSidebar() {
         this.env.bus.trigger("CLICKERP:SIDEBAR-OPEN");
     },
