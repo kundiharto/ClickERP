@@ -35,3 +35,4 @@ from . import test_task_links
 from . import test_task_work
 from . import test_work_queue
 from . import test_auto_work
+from . import test_templates
