@@ -42,9 +42,9 @@ MATRIX = {
         ['clickerp_helpdesk.group_helpdesk_manager', 'account.group_account_user', 'hr.group_hr_user']),
     'role_service_manager': (
         ['clickerp_helpdesk.group_helpdesk_manager', 'project.group_project_manager', 'clickerp_planning.group_planning_manager'],
-        ['account.group_account_user', 'clickerp_payroll.group_payroll_user']),
+        ['clickerp_project.group_project_see_all', 'account.group_account_user', 'clickerp_payroll.group_payroll_user']),
     'role_admin': (
-        ['sales_team.group_sale_manager', 'purchase.group_purchase_manager', 'account.group_account_manager', 'mrp.group_mrp_manager',
+        ['clickerp_project.group_project_see_all', 'sales_team.group_sale_manager', 'purchase.group_purchase_manager', 'account.group_account_manager', 'mrp.group_mrp_manager',
          'hr.group_hr_manager', 'clickerp_helpdesk.group_helpdesk_manager', 'clickerp_payroll.group_payroll_manager',
          'clickerp_approvals.group_approval_manager', 'clickerp_documents.group_documents_manager', 'clickerp_sign.group_sign_manager',
          'clickerp_roles.role_sales_manager', 'clickerp_subscriptions.group_subscription_manager', 'clickerp_pi_core.group_pi_pricing_approver',

@@ -4,4 +4,11 @@
     <record id="group_project_planning" model="res.groups">
         <field name="name">Perencanaan Proyek (linimasa dan batas tahap)</field>
     </record>
+    <!-- Administrator Proyek hanya melihat proyek tertutup yang ia ikuti (security/ir.access.csv). Pemegang izin ini melihat semuanya, supaya
+         proyek tidak terkunci saat anggotanya keluar. Paket peran memberikannya hanya kepada Administrator ClickERP. -->
+    <record id="group_project_see_all" model="res.groups">
+        <field name="name">Proyek: lihat semua proyek tertutup</field>
+        <field name="comment">Melihat dan mengelola proyek yang hanya untuk anggota tim, walau bukan anggotanya. Tanpa izin ini, Administrator Proyek hanya melihat proyek tertutup yang ia ikuti.</field>
+        <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
 </odoo>

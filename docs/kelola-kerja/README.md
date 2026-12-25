@@ -54,7 +54,19 @@ Linimasa, tanggal mulai, dan batas tugas per tahap **mati sejak awal**. Nyalakan
 |---|---|
 | Pelaksana tanpa hak aplikasi Proyek | Membuka tugasnya sendiri dan mengubah status, tahap, nama, catatan, prioritas, jadwal, pelaksana, dan label. Tidak bisa memindah proyek atau mengganti dokumen terkait |
 | Pembuat tugas | Harus boleh membaca dokumennya. Menaruh tugas di proyek selain Tindak Lanjut perlu hak aplikasi Proyek |
+| Administrator Proyek | Mengelola semua proyek terbuka, dan proyek tertutup yang ia ikuti sebagai anggota tim |
+| Administrator ClickERP | Mengelola semua proyek, termasuk yang tertutup |
 | Rekan lain | Tidak melihat tugas di proyek Tindak Lanjut yang bukan urusannya. Nama dokumen hanya tampil bagi yang berhak membacanya |
+
+### Proyek tertutup
+
+Proyek baru terbuka untuk semua karyawan. Untuk menutupnya, buka proyek ▸ **Pengaturan**, pilih **Hanya anggota tim** di bagian Visibilitas, lalu isi **Anggota Tim**.
+
+- Yang bukan anggota tidak melihat proyek, tugas, tonggak, kabar, dan laporannya, termasuk Administrator Proyek.
+- **Pengikut bukan anggota.** Orang yang hanya mengikuti proyek tetap tidak bisa membukanya.
+- Pembuat proyek, manajer proyeknya, dan Administrator Proyek yang menutupnya otomatis menjadi anggota.
+- Anda tidak bisa mengeluarkan diri sendiri. Administrator Proyek lain yang menjadi anggota, atau Administrator ClickERP, yang melakukannya.
+- Orang yang ditugasi tetap melihat tugasnya sendiri walau bukan anggota.
 
 ## Sambungannya dengan modul lain
 

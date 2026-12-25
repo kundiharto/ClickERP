@@ -15,7 +15,7 @@ class TestPlanning(TransactionCase):
         cls.env = cls.env(context={**cls.env.context, 'tracking_disable': True, 'no_reset_password': True, 'tz': 'Asia/Jakarta'})
         cls.lead = new_test_user(cls.env, 'pimpro.linimasa', groups='base.group_user,project.group_project_manager', tz='Asia/Jakarta')
         cls.staff = new_test_user(cls.env, 'staf.linimasa', groups='base.group_user', tz='Asia/Jakarta')
-        cls.project = cls.env['project.project'].create({'name': 'Linimasa Uji', 'allow_task_dependencies': True, 'privacy_visibility': 'followers'})
+        cls.project = cls.env['project.project'].create({'name': 'Linimasa Uji', 'allow_task_dependencies': True, 'privacy_visibility': 'followers', 'user_id': cls.lead.id})
         cls.Timeline = cls.env['clickerp.task.timeline'].with_user(cls.lead).with_context(tz='Asia/Jakarta')
 
     def task(self, **vals):

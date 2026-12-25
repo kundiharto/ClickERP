@@ -3,7 +3,7 @@
     'summary': 'Tugas yang menyatu dengan dokumen bisnis, dan satu halaman untuk semua pekerjaan Anda',
     'description': 'Tugas dibuat langsung dari dokumen (pesanan, tiket, faktur, dan lainnya) dan selalu bisa kembali ke dokumen itu. '
                    'Halaman Pekerjaan Saya terisi sendiri dari dokumen, tugas, aktivitas, dan persetujuan. Arsitektur: docs/kelola-kerja/README.md.',
-    'version': '20.0.0.1.0',
+    'version': '20.0.0.2.0',
     'category': 'Services/Project',
     'author': 'ClickERP',
     'license': 'LGPL-3',

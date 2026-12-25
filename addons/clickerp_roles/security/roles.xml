@@ -142,7 +142,7 @@
         <field name="sequence">90</field>
         <field name="privilege_id" ref="privilege_roles"/>
         <field name="implied_ids" eval="[(4, ref('base.group_system')), (4, ref('clickerp_insights.group_insight_admin')), (4, ref('role_sales_manager')), (4, ref('role_supply')), (4, ref('role_accountant')),
-            (4, ref('role_production_manager')), (4, ref('role_hr_manager')), (4, ref('role_service_manager')),
+            (4, ref('role_production_manager')), (4, ref('role_hr_manager')), (4, ref('role_service_manager')), (4, ref('clickerp_project.group_project_see_all')),
             (4, ref('sales_team.group_sale_manager')), (4, ref('clickerp_subscriptions.group_subscription_manager')), (4, ref('purchase.group_purchase_manager')), (4, ref('account.group_account_manager')),
             (4, ref('clickerp_marketing_automation.group_marketing_automation_manager')), (4, ref('clickerp_approvals.group_approval_manager')),
             (4, ref('clickerp_documents.group_documents_manager')), (4, ref('clickerp_sign.group_sign_manager')),
