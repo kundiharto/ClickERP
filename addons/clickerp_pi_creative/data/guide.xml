@@ -14,6 +14,7 @@ Klik “Buka Brief”, isi Audiens dan Pesan Utama.
 Klik “Brief Siap” di brief.</field>
         <field name="highlight_buttons">action_new_brief</field>
         <field name="highlight_fields">product_ids</field>
+        <field name="reader_title">Permintaan baru, brief belum diisi</field>
     </record>
     <record id="guide_creative_req_brief_ready" model="clickerp.guide.rule">
         <field name="code">guide_creative_req_brief_ready</field>
@@ -127,6 +128,7 @@ Tambah klaim bila ada.
 Klik “Brief Siap”.</field>
         <field name="highlight_buttons">action_mark_ready</field>
         <field name="highlight_fields">audience,key_message</field>
+        <field name="reader_title">Brief belum lengkap</field>
     </record>
     <record id="guide_creative_brief_ready" model="clickerp.guide.rule">
         <field name="code">guide_creative_brief_ready</field>
@@ -161,6 +163,7 @@ Centang “Memuat Harga” bila perlu.
 Klik “Susun”.</field>
         <field name="highlight_buttons">action_compile</field>
         <field name="highlight_fields">product_ids</field>
+        <field name="reader_title">Katalog belum disusun</field>
     </record>
     <record id="guide_creative_cat_compiled" model="clickerp.guide.rule">
         <field name="code">guide_creative_cat_compiled</field>
@@ -196,6 +199,8 @@ Manajer Kreatif: klik “Rilis”.</field>
         <field name="steps">Klik “Buka Kembali sebagai Draf”.
 Klik “Susun”.</field>
         <field name="highlight_buttons">action_reopen</field>
+        <field name="reader_title">Katalog dipensiunkan</field>
+        <field name="reader_body">Katalog ini tidak boleh dipakai lagi. Tunggu katalog baru dengan harga terkini.</field>
     </record>
     <record id="guide_creative_cat_stale" model="clickerp.guide.rule">
         <field name="code">guide_creative_cat_stale</field>
@@ -229,6 +234,7 @@ Klik “Susun” ulang.</field>
         <field name="steps">Bandingkan isi aset dengan spesifikasi terbaru.
 Unggah versi baru bila perlu, atau klik “Tandai Sudah Diperiksa”.</field>
         <field name="highlight_buttons">action_pi_spec_reviewed</field>
+        <field name="reader_title">Spesifikasi produk berubah sejak aset ini dibuat</field>
     </record>
     <record id="guide_creative_asset_draft" model="clickerp.guide.rule">
         <field name="code">guide_creative_asset_draft</field>
@@ -287,6 +293,7 @@ Sematkan versi aktif dan ajukan lagi.</field>
 Perbaiki lalu unggah versi baru.
 Klik “Selesai”.</field>
         <field name="highlight_buttons">action_resolve</field>
+        <field name="reader_body">Komentar ini belum diperbaiki pada asetnya.</field>
     </record>
     <record id="guide_creative_comment_resolved" model="clickerp.guide.rule">
         <field name="code">guide_creative_comment_resolved</field>

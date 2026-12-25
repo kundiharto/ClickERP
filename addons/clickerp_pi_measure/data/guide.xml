@@ -13,6 +13,7 @@
 Bila benar-benar baru, klik “Buat Kategori”.
 Bila tidak cocok, isi “Catatan Keputusan” lalu klik “Tolak”.</field>
         <field name="highlight_buttons">action_merge,action_approve</field>
+        <field name="reader_body">Satu alat cukup punya satu kategori; nama lainnya menjadi sinonim.</field>
     </record>
     <record id="guide_measure_proposal_approved" model="clickerp.guide.rule">
         <field name="code">guide_measure_proposal_approved</field>

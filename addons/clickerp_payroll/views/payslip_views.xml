@@ -47,15 +47,15 @@
         <field name="arch" type="xml">
             <form>
                 <header>
-                    <button name="action_compute_sheet" string="Hitung" type="object" invisible="state != 'draft'" class="btn-secondary"/>
-                    <button name="action_validate" string="Validasi" type="object" class="btn-primary" invisible="state != 'draft'"
+                    <button name="action_compute_sheet" groups="clickerp_payroll.group_payroll_user" string="Hitung" type="object" invisible="state != 'draft'" class="btn-secondary"/>
+                    <button name="action_validate" groups="clickerp_payroll.group_payroll_user" string="Validasi" type="object" class="btn-primary" invisible="state != 'draft'"
                             confirm="Validasi slip gaji ini? Slip tidak bisa diubah lagi."/>
-                    <button name="action_open_pay_wizard" string="Bayar" type="object" class="btn-primary" invisible="state != 'validated'"/>
+                    <button name="action_open_pay_wizard" groups="clickerp_payroll.group_payroll_user" string="Bayar" type="object" class="btn-primary" invisible="state != 'validated'"/>
                     <button name="action_open_correction" string="Perbarui Slip Gaji" type="object" invisible="not leave_modified"/>
                     <button name="action_print_payslip" string="Cetak" type="object" invisible="state == 'draft'"/>
-                    <button name="action_mark_unpaid" string="Tandai Belum Dibayar" type="object" invisible="state != 'paid'"/>
-                    <button name="action_payslip_draft" string="Setel ke Draf" type="object" invisible="state not in ('validated', 'cancel')"/>
-                    <button name="action_payslip_cancel" string="Batalkan" type="object" invisible="state not in ('draft', 'validated')"/>
+                    <button name="action_mark_unpaid" groups="clickerp_payroll.group_payroll_user" string="Tandai Belum Dibayar" type="object" invisible="state != 'paid'"/>
+                    <button name="action_payslip_draft" groups="clickerp_payroll.group_payroll_user" string="Setel ke Draf" type="object" invisible="state not in ('validated', 'cancel')"/>
+                    <button name="action_payslip_cancel" groups="clickerp_payroll.group_payroll_user" string="Batalkan" type="object" invisible="state not in ('draft', 'validated')"/>
                     <field name="state" widget="statusbar" statusbar_visible="draft,validated,paid"/>
                 </header>
                 <sheet>

@@ -17,7 +17,7 @@
             <form>
                 <header>
                     <button name="action_preview" type="object" string="Pratinjau Kandidat"/>
-                    <button name="action_run_now" type="object" string="Jalankan Sekarang" class="btn-primary" invisible="mode == 'off'"/>
+                    <button name="action_run_now" groups="clickerp_ai_native.group_agent_manager" type="object" string="Jalankan Sekarang" class="btn-primary" invisible="mode == 'off'"/>
                 </header>
                 <sheet>
                     <div class="alert alert-warning" role="alert" invisible="mode != 'auto'">

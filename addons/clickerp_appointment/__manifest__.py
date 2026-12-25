@@ -2,7 +2,7 @@
     'name': 'ClickERP — Appointment (Janji Temu)',
     'summary': 'Halaman pemesanan janji temu: jenis, jadwal ketersediaan, pengguna/resource, kapasitas, pertanyaan, konfirmasi, pengingat, event kalender, peluang CRM',
     'description': 'Setara aplikasi Appointments Odoo 20 (Enterprise), dibangun dari nol di atas calendar, hr, dan resource Community.',
-    'version': '20.0.0.3.0',
+    'version': '20.0.0.4.0',
     'category': 'Services/Appointment',
     'author': 'ClickERP',
     'license': 'LGPL-3',

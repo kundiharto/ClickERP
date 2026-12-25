@@ -13,6 +13,7 @@
         <field name="steps">Klik “Tinjau” dan baca daftar pemeriksaan.
 Selesaikan temuan (mis. jurnal draf), lalu “Periksa Ulang”.</field>
         <field name="highlight_buttons">action_review,action_refresh_checks</field>
+        <field name="reader_title">Periode belum ditinjau</field>
     </record>
     <record id="guide_closing_reviewed" model="clickerp.guide.rule">
         <field name="code">guide_closing_reviewed</field>

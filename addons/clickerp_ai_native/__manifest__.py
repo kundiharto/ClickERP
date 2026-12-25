@@ -3,7 +3,7 @@
     'summary': 'Deteksi anomali yang belajar dari umpan balik, prakiraan arus kas/stok/penjualan, dan agen yang menjalankan paket tindakan dengan batas risiko',
     'description': 'Menghubungkan AI, Insight, dan persetujuan: alat analitik untuk asisten, rekomendasi proaktif dari statistik, '
                    'paket tindakan satu persetujuan, dan otonomi terbatas per kebijakan (nonaktif secara bawaan, selalu dengan hak pengguna layanan).',
-    'version': '20.0.0.1.0',
+    'version': '20.0.0.2.0',
     'category': 'Productivity',
     'author': 'ClickERP',
     'license': 'LGPL-3',

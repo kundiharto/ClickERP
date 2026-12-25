@@ -62,6 +62,8 @@ Klik “Pratinjau Kandidat” untuk melihat apa yang akan diusulkan.</field>
         <field name="steps">Klik “Jalankan Sekarang” untuk membuat paket.
 Buka AI ▸ Paket Tindakan, periksa, lalu “Setujui”.</field>
         <field name="highlight_buttons">action_run_now,action_preview</field>
+        <field name="reader_title">Mode usulan: paket tindakan menunggu keputusan</field>
+        <field name="reader_body">Agen menyiapkan paket tindakan. Tidak ada yang berubah sebelum paketnya disetujui.</field>
     </record>
     <record id="guide_policy_auto" model="clickerp.guide.rule">
         <field name="code">guide_policy_auto</field>

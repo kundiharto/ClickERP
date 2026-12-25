@@ -46,6 +46,8 @@ Ajukan untuk disetujui Manajer Kreatif.</field>
 Klik “Kirim” atau “Kirim WA”.
 Tidak jadi merevisi? Klik “Batalkan Revisi” selama isinya masih sama.</field>
         <field name="highlight_buttons">action_quotation_send,action_wa_compose</field>
+        <field name="reader_title">Revisi belum dikirim ulang</field>
+        <field name="actor_group_ids" eval="[(6, 0, [ref('sales_team.group_sale_salesman')])]"/>
     </record>
     <record id="guide_quotation_sent" model="clickerp.guide.rule">
         <field name="code">guide_quotation_sent</field>
@@ -59,6 +61,7 @@ Tidak jadi merevisi? Klik “Batalkan Revisi” selama isinya masih sama.</field
         <field name="steps">Pelanggan setuju? Klik “Konfirmasi”.
 Pelanggan minta perubahan? Klik “Buat Revisi”. Nomornya tetap sama dan versi lama tersimpan.</field>
         <field name="highlight_buttons">action_confirm,action_quote_revise</field>
+        <field name="actor_group_ids" eval="[(6, 0, [ref('sales_team.group_sale_salesman')])]"/>
     </record>
     <record id="guide_quotation_version" model="clickerp.guide.rule">
         <field name="code">guide_quotation_version</field>
@@ -118,5 +121,6 @@ Untuk mengubah angkanya, klik “Tarik Pengajuan”, lalu ajukan lagi dari penaw
 Isi Remarks, rekening, dan General Conditions.
 Klik “Lihat Contoh PDF” untuk memeriksa hasilnya.</field>
         <field name="highlight_buttons">action_preview</field>
+        <field name="reader_title">Kepala surat belum memakai logo</field>
     </record>
 </odoo>

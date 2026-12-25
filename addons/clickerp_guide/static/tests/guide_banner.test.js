@@ -122,3 +122,22 @@ test("simpan pertama mengganti panduan rekaman baru", async () => {
     expect(judul()).toEqual([JUDUL.pending]);
     expect.verifySteps(["panduan 3 pending"]);
 });
+
+test("yang hanya melihat membaca siapa yang mengerjakan, tanpa tombol disorot", async () => {
+    localStorage.removeItem("clickerp_guide.off");
+    onRpc("clickerp.guide.service", "for_record", ({ args }) => {
+        expect(args.length).toBe(3);   // formulir yang dibuka ikut dikirim
+        return [{ code: "baca", title: "Masih draf", level: "info", body: "Belum berlaku.", steps: [], buttons: [], fields: [], hints: {}, ai_prompt: "", waiting: "Dikerjakan oleh Akuntan.", reader: true }];
+    });
+    await mountView({
+        type: "form",
+        resModel: "usulan",
+        resId: 1,
+        arch: `<form><header><button name="action_approve" type="object" string="Setujui"/></header><field name="name"/></form>`,
+    });
+    await tunggu();
+    expect(".o_clickerp_card_waiting").toHaveText("Dikerjakan oleh Akuntan.");
+    expect(".o_clickerp_card_label").toHaveText(/info/i);
+    expect(".o_clickerp_card_steps").toHaveCount(0);
+    expect("button[name=action_approve]").not.toHaveClass("o_clickerp_pulse");
+});

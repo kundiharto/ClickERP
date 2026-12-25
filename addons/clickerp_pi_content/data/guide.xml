@@ -13,6 +13,7 @@
 Klik “Mulai Menulis”, atau isi "Rencana Terbit" lalu klik “Rencanakan”.</field>
         <field name="highlight_buttons">action_start</field>
         <field name="highlight_fields">product_ids</field>
+        <field name="reader_body">Belum direncanakan dan belum ditulis.</field>
     </record>
     <record id="guide_content_planned" model="clickerp.guide.rule">
         <field name="code">guide_content_planned</field>
@@ -93,6 +94,7 @@ Isi "URL" lalu klik “Catat Terbit”.</field>
         <field name="steps">Klik “Buat Versi Baru”.
 Perbaiki isinya, ajukan, lalu terbitkan lagi.</field>
         <field name="highlight_buttons">action_new_version</field>
+        <field name="reader_title">Sumber informasi berubah</field>
     </record>
     <record id="guide_content_unpublished" model="clickerp.guide.rule">
         <field name="code">guide_content_unpublished</field>
@@ -125,6 +127,7 @@ Perbaiki isinya, ajukan, lalu terbitkan lagi.</field>
         <field name="steps">Isi "Isi" dan tab “SEO”.
 Klik “Ajukan”.</field>
         <field name="highlight_buttons">action_submit</field>
+        <field name="reader_title">Versi ini masih ditulis</field>
     </record>
     <record id="guide_version_in_review" model="clickerp.guide.rule">
         <field name="code">guide_version_in_review</field>
@@ -178,6 +181,7 @@ Isi "URL".
 Klik “Catat Terbit”.</field>
         <field name="highlight_buttons">action_publish</field>
         <field name="highlight_fields">url</field>
+        <field name="reader_title">Terjadwal, belum tayang</field>
     </record>
     <record id="guide_publication_published" model="clickerp.guide.rule">
         <field name="code">guide_publication_published</field>
@@ -198,6 +202,7 @@ Klik “Catat Terbit”.</field>
         <field name="body">Buat dan setujui versi baru di konten, lalu terbitkan menggantikan halaman ini.</field>
         <field name="steps">Klik “Terbitkan Versi Terbaru”.</field>
         <field name="highlight_buttons">action_publish_latest</field>
+        <field name="reader_body">Halaman ini menunggu versi baru yang sesuai dengan data terkini.</field>
     </record>
     <record id="guide_publication_broken" model="clickerp.guide.rule">
         <field name="code">guide_publication_broken</field>

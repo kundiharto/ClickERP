@@ -13,6 +13,7 @@
 Atau klik “Isi dari Hasil Periode Lalu” sebagai titik awal, lalu sesuaikan.
 Pastikan jumlah bobotnya 100%.</field>
         <field name="highlight_buttons">action_fill_from_actual</field>
+        <field name="reader_title">Target belum diisi</field>
     </record>
     <record id="guide_sales_target_ready" model="clickerp.guide.rule">
         <field name="code">guide_sales_target_ready</field>

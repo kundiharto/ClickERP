@@ -26,5 +26,6 @@ Klik “Bandingkan Perubahan”, lalu “Tahap Berikutnya”.</field>
         <field name="body">Tinjau dan setujui sesuai tahapnya.</field>
         <field name="steps">Bila tahap terakhir sudah disetujui, klik “Terapkan Perubahan”.</field>
         <field name="highlight_buttons">action_apply</field>
+        <field name="reader_body">Perubahan sedang ditinjau tahap demi tahap.</field>
     </record>
 </odoo>

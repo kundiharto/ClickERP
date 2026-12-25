@@ -22,6 +22,7 @@
         <field name="steps">Klik “Ambil Sekarang”.
 Periksa hasilnya di “Kurs yang dipakai sekarang”.</field>
         <field name="highlight_buttons">action_fetch</field>
+        <field name="reader_body">Kurs masuk sendiri dalam beberapa jam.</field>
     </record>
     <record id="guide_currency_ok" model="clickerp.guide.rule">
         <field name="code">guide_currency_ok</field>

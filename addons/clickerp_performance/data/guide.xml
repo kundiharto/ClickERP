@@ -162,6 +162,7 @@ Pilih indikator kualitas yang cocok dengan jabatannya.
 Klik “Ajukan”.</field>
         <field name="highlight_buttons">action_submit</field>
         <field name="highlight_fields">speed_weight,throughput_weight,quality_weight</field>
+        <field name="reader_title">Draf: belum diajukan</field>
     </record>
     <record id="guide_perf_kv_wait" model="clickerp.guide.rule">
         <field name="code">guide_perf_kv_wait</field>

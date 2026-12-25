@@ -130,6 +130,10 @@ class Product360(models.AbstractModel):
     def _tbl(self, title, columns, rows, empty, actions=None):
         return {'title': title, 'type': 'table', 'columns': columns, 'rows': rows, 'empty': empty, 'actions': actions or []}
 
+    def _empty(self, text, hint, model):
+        """Teks tabel kosong; petunjuk mengisinya hanya bagi yang berhak menambah datanya."""
+        return '%s %s' % (text, hint) if self.env[model].has_access('create') else text
+
     def _window(self, label, action):
         return {'label': label, 'action': action}
 
@@ -165,7 +169,7 @@ class Product360(models.AbstractModel):
             rows += [[cell(a.name), cell(self.env._('Belum diisi'), 'danger'), '', '', '', '', cell(self.env._('Inti'), 'warning'), groups.get(a.group, '')] for a in core]
         sections.append(self._tbl(self.env._('Spesifikasi'), [self.env._('Atribut'), self.env._('Nilai'), self.env._('Akurasi'), self.env._('Resolusi'),
                                                                   self.env._('Kondisi operasi'), self.env._('Sumber'), self.env._('Verifikasi'), self.env._('Kelompok')],
-                                    rows, self.env._('Belum ada spesifikasi. Klik "Kelola Spesifikasi" untuk menambah.'),
+                                    rows, self._empty(self.env._('Belum ada spesifikasi.'), self.env._('Klik "Kelola Spesifikasi" untuk menambah.'), 'pi.product.spec'),
                                     [self._window(self.env._('Kelola Spesifikasi'), template.action_pi_open_specs())]))
         relations = []
         labels = dict(self.env['pi.product.relation']._fields['type'].selection)
@@ -182,7 +186,7 @@ class Product360(models.AbstractModel):
                  cell(self.env._(VALIDITY_LABEL[r['status']]), VALIDITY_BADGE[r['status']]), self._local(r['valid_until'], template) if r['valid_until'] else ''] for r in doc_rows]
         rows += [[t.name, cell(self.env._('Belum ada'), 'danger'), cell(self.env._('Wajib'), 'danger'), ''] for t in missing]
         sections.append(self._tbl(self.env._('Dokumen produk'), [self.env._('Jenis'), self.env._('Dokumen'), self.env._('Masa berlaku'), self.env._('Sampai')], rows,
-                                    self.env._('Belum ada dokumen produk. Unggah datasheet/sertifikat lewat tombol "Kelola Dokumen".'),
+                                    self._empty(self.env._('Belum ada dokumen produk.'), self.env._('Unggah datasheet/sertifikat lewat tombol "Kelola Dokumen".'), 'clickerp.documents.document'),
                                     [self._window(self.env._('Kelola Dokumen'), template.action_pi_open_documents())]))
         verification = self.env['pi.verification'].search([('product_tmpl_id', '=', template.id), ('kind', '=', 'technical')], order='id desc', limit=1)
         if verification:
@@ -209,7 +213,7 @@ class Product360(models.AbstractModel):
                      self._local(l.quotation_id.valid_until, template) if l.quotation_id.valid_until else ''] for l in lines]
             sections.append(self._tbl(self.env._('Kutipan pemasok'), [self.env._('Pemasok'), self.env._('Kutipan'), self.env._('Jml min'), self.env._('Harga'),
                                                                         self.env._('Status'), self.env._('Berlaku sampai')], rows,
-                                        self.env._('Belum ada kutipan pemasok untuk produk ini. Catat di Sourcing ▸ Kutipan Pemasok.')))
+                                        self._empty(self.env._('Belum ada kutipan pemasok untuk produk ini.'), self.env._('Catat di Sourcing ▸ Kutipan Pemasok.'), 'pi.supplier.quotation')))
         infos = self.env['product.supplierinfo'].sudo().search([('product_tmpl_id', '=', template.id)], limit=30)
         rows = [[cell(i.partner_id.display_name), self._number(i.min_qty), self._price(i.price, i.currency_id), self._day(i.date_start), self._day(i.date_end)] for i in infos]
         sections.append(self._tbl(self.env._('Harga beli tercatat'),

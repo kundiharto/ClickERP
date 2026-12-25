@@ -72,7 +72,7 @@ Bagian yang dipakai bersama oleh seluruh aplikasi. Asisten AI dibahas di [Penyed
 
 **Kemampuan**
 
-- Banner per status dan hak pengguna
+- Banner per status dan hak pengguna. Yang hanya boleh melihat membaca siapa yang mengerjakannya, misalnya "Dikerjakan oleh Akuntan"
 - Bantuan pada layar kosong
 - [Standar penulisan panduan](../STANDAR_PANDUAN_PENGGUNA.md)
 

@@ -6,11 +6,11 @@
         <field name="arch" type="xml">
             <form>
                 <header>
-                    <button name="action_submit" type="object" string="Ajukan Persetujuan" class="oe_highlight" invisible="state != 'draft' or not id"/>
+                    <button name="action_submit" groups="clickerp_pi_core.group_pi_purchasing,clickerp_pi_core.group_pi_pricing_approver,clickerp_pi_core.group_pi_product_admin" type="object" string="Ajukan Persetujuan" class="oe_highlight" invisible="state != 'draft' or not id"/>
                     <button name="action_open_approval" type="object" string="Buka Persetujuan" class="oe_highlight" invisible="state != 'in_review'"/>
                     <button name="action_activate" type="object" string="Aktifkan" invisible="state != 'approved'" groups="clickerp_pi_core.group_pi_pricing_approver"/>
-                    <button name="action_request_revalidation" type="object" string="Minta Revalidasi" invisible="state not in ('active', 'expired')"/>
-                    <button name="action_new_revision" type="object" string="Buat Revisi" invisible="state in ('draft', 'in_review') or not id"/>
+                    <button name="action_request_revalidation" groups="clickerp_pi_core.group_pi_user" type="object" string="Minta Revalidasi" invisible="state not in ('active', 'expired')"/>
+                    <button name="action_new_revision" groups="clickerp_pi_core.group_pi_purchasing,clickerp_pi_core.group_pi_pricing_approver,clickerp_pi_core.group_pi_product_admin" type="object" string="Buat Revisi" invisible="state in ('draft', 'in_review') or not id"/>
                     <button name="action_withdraw" type="object" string="Tarik" invisible="state not in ('approved', 'active')" groups="clickerp_pi_core.group_pi_pricing_approver" confirm="Produk tidak lagi dapat ditawarkan memakai versi ini. Lanjutkan?"/>
                     <field name="state" widget="statusbar" statusbar_visible="draft,in_review,approved,active"/>
                 </header>

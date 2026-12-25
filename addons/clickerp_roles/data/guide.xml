@@ -14,6 +14,7 @@
 Klik “Kirim” untuk mengirim ke pelanggan, atau “Konfirmasi” bila sudah deal.</field>
         <field name="highlight_buttons">action_quotation_send,action_confirm</field>
         <field name="highlight_fields">partner_id</field>
+        <field name="actor_group_ids" eval="[(6, 0, [ref('sales_team.group_sale_salesman')])]"/>
     </record>
     <record id="guide_so_sale" model="clickerp.guide.rule">
         <field name="code">guide_so_sale</field>
@@ -26,6 +27,7 @@ Klik “Kirim” untuk mengirim ke pelanggan, atau “Konfirmasi” bila sudah d
         <field name="body">Langkah berikutnya: kirim barang/jasa dan tagih.</field>
         <field name="steps">Klik “Buat Faktur”.
 Barang fisik: proses pengiriman dari menu Inventaris.</field>
+        <field name="actor_group_ids" eval="[(6, 0, [ref('sales_team.group_sale_salesman'), ref('account.group_account_invoice')])]"/>
     </record>
     <record id="guide_po_draft" model="clickerp.guide.rule">
         <field name="code">guide_po_draft</field>
@@ -39,6 +41,7 @@ Barang fisik: proses pengiriman dari menu Inventaris.</field>
         <field name="steps">Isi pemasok dan produk, lalu “Kirim PPw” ke pemasok atau langsung “Konfirmasi Order”.
 Bila tombol “Minta Persetujuan” tampil, klik itu dulu. Order baru bisa dikonfirmasi setelah disetujui.</field>
         <field name="highlight_buttons">button_confirm</field>
+        <field name="actor_group_ids" eval="[(6, 0, [ref('purchase.group_purchase_user')])]"/>
     </record>
     <record id="guide_po_toapprove" model="clickerp.guide.rule">
         <field name="code">guide_po_toapprove</field>
@@ -76,6 +79,7 @@ Klik “Konfirmasi” (faktur dan tagihan) atau “Rekam” (entri jurnal).</fie
         <field name="body">Catat pembayaran saat uang diterima/dibayar.</field>
         <field name="steps">Klik “Bayar”.</field>
         <field name="highlight_buttons">action_register_payment</field>
+        <field name="reader_body">Pembayarannya belum tercatat atau baru sebagian.</field>
     </record>
     <record id="guide_picking_ready" model="clickerp.guide.rule">
         <field name="code">guide_picking_ready</field>
@@ -111,6 +115,7 @@ Klik “Validasi” untuk memindahkan stok.</field>
         <field name="title">Perintah produksi siap dikerjakan</field>
         <field name="steps">Klik “Mulai” lalu catat konsumsi dan hasil.
 Atau gunakan layar Shop Floor.</field>
+        <field name="actor_group_ids" eval="[(6, 0, [ref('mrp.group_mrp_user')])]"/>
     </record>
     <record id="guide_so_screen" model="clickerp.guide.rule">
         <field name="code">guide_so_screen</field>

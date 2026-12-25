@@ -11,5 +11,6 @@
         <field name="title">Kode ini tidak dikenal sistem</field>
         <field name="body">Barcode yang dipindai belum terdaftar sebagai produk, kemasan, lot, paket, atau lokasi.</field>
         <field name="steps">Buka data master produk/lokasi dan isi kolom Barcode dengan kode ini.</field>
+        <field name="actor_group_ids" eval="[(6, 0, [ref('product.group_product_manager')])]"/>
     </record>
 </odoo>

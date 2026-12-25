@@ -5,11 +5,11 @@
         <field name="model">partner.duplicate.candidate</field>
         <field name="arch" type="xml">
             <list decoration-muted="status != 'pending'" create="0">
-                <header><button name="action_scan_now" type="object" string="Pindai Sekarang" display="always"/></header>
+                <header><button name="action_scan_now" groups="clickerp_partner_dedupe.group_partner_dedupe_manager" type="object" string="Pindai Sekarang" display="always"/></header>
                 <field name="partner_a_id"/><field name="partner_b_id"/><field name="match_label"/><field name="score" optional="hide"/>
                 <field name="merge_blocker" column_invisible="1"/>
-                <button name="action_compare_merge" type="object" string="Bandingkan &amp; Gabung" invisible="status != 'pending' or merge_blocker"/>
-                <button name="action_mark_not_duplicate" type="object" string="Bukan Duplikat" invisible="status != 'pending'"/>
+                <button name="action_compare_merge" groups="clickerp_partner_dedupe.group_partner_dedupe_manager" type="object" string="Bandingkan &amp; Gabung" invisible="status != 'pending' or merge_blocker"/>
+                <button name="action_mark_not_duplicate" groups="clickerp_partner_dedupe.group_partner_dedupe_manager" type="object" string="Bukan Duplikat" invisible="status != 'pending'"/>
                 <field name="status" widget="badge"/><field name="reviewed_by" optional="hide"/>
                 <field name="company_id" optional="hide"/>
             </list>
@@ -21,9 +21,9 @@
         <field name="arch" type="xml">
             <form create="0">
                 <header>
-                    <button name="action_compare_merge" type="object" string="Bandingkan &amp; Gabung" class="btn-primary" invisible="status != 'pending' or merge_blocker"/>
-                    <button name="action_mark_not_duplicate" type="object" string="Tandai Bukan Duplikat" invisible="status != 'pending'"/>
-                    <button name="action_reopen" type="object" string="Buka kembali" invisible="status != 'ignored_not_duplicate'"/>
+                    <button name="action_compare_merge" groups="clickerp_partner_dedupe.group_partner_dedupe_manager" type="object" string="Bandingkan &amp; Gabung" class="btn-primary" invisible="status != 'pending' or merge_blocker"/>
+                    <button name="action_mark_not_duplicate" groups="clickerp_partner_dedupe.group_partner_dedupe_manager" type="object" string="Tandai Bukan Duplikat" invisible="status != 'pending'"/>
+                    <button name="action_reopen" groups="clickerp_partner_dedupe.group_partner_dedupe_manager" type="object" string="Buka kembali" invisible="status != 'ignored_not_duplicate'"/>
                     <field name="status" widget="statusbar"/>
                 </header>
                 <sheet>

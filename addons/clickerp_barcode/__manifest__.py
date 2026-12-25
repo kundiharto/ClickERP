@@ -3,7 +3,7 @@
     'summary': 'Antarmuka pemindaian operasi stok: penerimaan, pengiriman, transfer internal, konsumsi MO, hitung stok, label',
     'description': 'Setara aplikasi Barcode (Odoo Enterprise) yang dibangun dari nol di atas Inventori & Manufaktur Community. '
                    'Pemindai keyboard-wedge, kamera (BarcodeDetector), GS1-128 dasar, lot/serial, paket, backorder, penyesuaian inventaris.',
-    'version': '20.0.0.1.0',
+    'version': '20.0.0.2.0',
     'category': 'Supply Chain/Inventory',
     'author': 'ClickERP',
     'license': 'LGPL-3',

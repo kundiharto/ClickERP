@@ -26,5 +26,6 @@ Tetap harus dibayar? Klik “Minta Pengecualian”.</field>
         <field name="body">Jumlah atau harganya berbeda dari order atau barang yang diterima.</field>
         <field name="steps">Buka tab “Pencocokan” dan lihat baris yang berwarna merah.
 Koreksi tagihan, atau tanyakan ke bagian pembelian atau vendor.</field>
+        <field name="reader_title">Tagihan tidak cocok dengan pesanannya</field>
     </record>
 </odoo>

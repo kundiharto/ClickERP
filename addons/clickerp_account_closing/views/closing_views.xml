@@ -14,12 +14,12 @@
         <field name="arch" type="xml">
             <form>
                 <header>
-                    <button name="action_review" type="object" string="Tinjau" class="btn-primary" invisible="state != 'draft'"/>
-                    <button name="action_refresh_checks" type="object" string="Periksa Ulang" invisible="state not in ('draft','reviewed')"/>
-                    <button name="action_validate" type="object" string="Validasi" class="btn-primary" invisible="state != 'reviewed'"/>
-                    <button name="action_closing_entry" type="object" string="Buat Entri Penutup" invisible="closing_move_id or state == 'submitted'"/>
-                    <button name="action_submit" type="object" string="Tandai sebagai Diajukan" class="btn-primary" invisible="state != 'validated'"/>
-                    <button name="action_reset" type="object" string="Setel Ulang ke Draf" invisible="state in ('draft','submitted')"/>
+                    <button name="action_review" groups="account.group_account_manager" type="object" string="Tinjau" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_refresh_checks" groups="account.group_account_manager" type="object" string="Periksa Ulang" invisible="state not in ('draft','reviewed')"/>
+                    <button name="action_validate" groups="account.group_account_manager" type="object" string="Validasi" class="btn-primary" invisible="state != 'reviewed'"/>
+                    <button name="action_closing_entry" groups="account.group_account_manager" type="object" string="Buat Entri Penutup" invisible="closing_move_id or state == 'submitted'"/>
+                    <button name="action_submit" groups="account.group_account_manager" type="object" string="Tandai sebagai Diajukan" class="btn-primary" invisible="state != 'validated'"/>
+                    <button name="action_reset" groups="account.group_account_manager" type="object" string="Setel Ulang ke Draf" invisible="state in ('draft','submitted')"/>
                     <field name="state" widget="statusbar"/>
                 </header>
                 <sheet>

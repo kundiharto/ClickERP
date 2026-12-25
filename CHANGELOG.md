@@ -17,6 +17,10 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 - **Tahap persetujuan perubahan produk (ECO) tidak bisa dilewati lagi,** juga dengan menggeser kartunya. Penyetujunya mendapat aktivitas selama keputusannya ditunggu, dan ECO yang dimundurkan harus disetujui ulang. [Panduan](docs/modul/manufaktur-mutu.md#perubahan-teknik-plm)
 - **Penagihan langganan yang terhenti dikabarkan** ke penjualnya dan ke orang yang berhak melanjutkannya, lengkap dengan penyebabnya. Sebelumnya hanya tercatat di riwayat pesanan. [Panduan](docs/modul/penjualan-layanan.md#langganan)
 - **Minta Persetujuan untuk banyak baris sekaligus** dari menu Tindakan di daftar. Sebelumnya hanya baris pertama yang diajukan tanpa pemberitahuan. [Panduan](docs/modul/produktivitas.md#persetujuan)
+- **Proyek "Hanya anggota tim" kini benar-benar tertutup.** Administrator Proyek dan Manajer Layanan yang bukan anggotanya tidak lagi melihat proyek itu beserta tugas dan laporannya. Hanya Administrator ClickERP yang tetap melihat semuanya. Setelah memperbarui, periksa kolom **Anggota Tim** pada proyek tertutup Anda. [Panduan](docs/kelola-kerja/README.md#proyek-tertutup)
+- **Tombol di Product 360° berfungsi lagi.** Kelola Spesifikasi, Kelola Dokumen, Buka Penawaran, dan tombol lain di dalam tabnya sebelumnya berakhir dengan pesan galat.
+- **Panduan mengikuti hak Anda di semua modul.** Yang berhak mendapat langkahnya. Yang hanya melihat membaca keadaan dokumennya dan siapa yang mengerjakannya, misalnya "Dikerjakan oleh Akuntan", bukan disuruh menekan tombol yang tidak ada di layarnya. Tombol yang pasti ditolak juga tidak ditampilkan lagi. [Panduan](docs/STANDAR_PANDUAN_PENGGUNA.md#4-panduan-mengikuti-hak-pembacanya)
+- **Klaim biaya dengan uraian yang sama tidak lagi dianggap tagihan ganda.** Dua klaim "Hotel satu malam" kini hanya diperingatkan bila tanggal dan nilainya juga sama, dan keduanya bisa dikonfirmasi.
 
 ## 24 Desember 2026
 

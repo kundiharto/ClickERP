@@ -121,6 +121,7 @@ Setelah itu “Buat Revisi” dan ajukan persetujuan.</field>
         <field name="title">Penawaran segera berakhir</field>
         <field name="body">Siapkan versi baru sebelum masa berlaku habis.</field>
         <field name="steps">Buka versi aktif lalu klik “Minta Revalidasi”.</field>
+        <field name="reader_body">Setelah masa berlakunya habis, produk ini tidak dapat ditawarkan.</field>
     </record>
     <record id="guide_pi_offer_expired" model="clickerp.guide.rule">
         <field name="code">guide_pi_offer_expired</field>
@@ -160,6 +161,7 @@ Setelah itu “Buat Revisi” dan ajukan persetujuan.</field>
         <field name="body">Perbarui sebelum produk tidak dapat ditawarkan.</field>
         <field name="steps">Dapatkan data terbaru (mis. kutipan pemasok).
 Untuk harga: buat revisi versi penawaran.</field>
+        <field name="reader_body">Setelah habis, produknya tidak dapat ditawarkan dengan data ini.</field>
     </record>
     <record id="guide_pi_validity_expired" model="clickerp.guide.rule">
         <field name="code">guide_pi_validity_expired</field>

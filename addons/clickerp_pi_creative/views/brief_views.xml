@@ -6,14 +6,14 @@
         <field name="arch" type="xml">
             <form>
                 <header>
-                    <button name="action_mark_ready" type="object" string="Brief Siap" class="oe_highlight" invisible="state != 'draft'"
+                    <button name="action_mark_ready" groups="clickerp_pi_core.group_pi_sales,clickerp_pi_core.group_pi_creative" type="object" string="Brief Siap" class="oe_highlight" invisible="state != 'draft'"
                             confirm="Brief akan terkunci. Perubahan berikutnya dibuat sebagai revisi brief baru."/>
-                    <button name="action_derive_from_products" type="object" string="Isi dari Produk" invisible="state != 'draft'"/>
-                    <button name="action_new_revision" type="object" string="Buat Revisi Brief" invisible="state != 'ready'"/>
+                    <button name="action_derive_from_products" groups="clickerp_pi_core.group_pi_sales,clickerp_pi_core.group_pi_creative" type="object" string="Isi dari Produk" invisible="state != 'draft'"/>
+                    <button name="action_new_revision" groups="clickerp_pi_core.group_pi_sales,clickerp_pi_core.group_pi_creative" type="object" string="Buat Revisi Brief" invisible="state != 'ready'"/>
                     <field name="state" widget="statusbar" statusbar_visible="draft,ready"/>
                 </header>
                 <sheet>
-                    <div class="alert alert-info" role="alert" invisible="state != 'draft'">
+                    <div class="alert alert-info" role="alert" invisible="state != 'draft'" groups="clickerp_pi_core.group_pi_sales,clickerp_pi_core.group_pi_creative">
                         Isi Audiens dan Pesan Utama, lalu klik "Brief Siap". Kata seperti "harga", "diskon", atau "garansi" otomatis menandai materi sebagai ber-harga/berketentuan komersial.
                     </div>
                     <div class="oe_title"><h1><field name="name"/></h1></div>

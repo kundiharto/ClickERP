@@ -4,7 +4,7 @@
     'description': 'Lapis 1 normalisasi (nama, telepon E.164, email, NPWP/NIK, alamat). Lapis 2 layanan dedupe (HARD BLOCK hanya NPWP/NIK/ID tempat, '
                    'sisanya peringatan lunak dengan skor pg_trgm). Lapis 3 Duplicate Radar (Owl) di form kontak/lead. Lapis 4 Duplicate Hygiene '
                    '(kandidat harian) + Safe Merge non-destruktif (arsip, alias, jejak). Adapter lookup perusahaan online bawaan MATI (provider none).',
-    'version': '20.0.0.1.0',
+    'version': '20.0.0.2.0',
     'category': 'Contacts',
     'author': 'ClickERP',
     'license': 'LGPL-3',

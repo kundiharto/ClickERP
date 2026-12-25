@@ -7,8 +7,8 @@
             <form>
                 <header>
                     <field name="published" invisible="1"/>
-                    <button name="action_toggle_published" type="object" string="Publikasikan" class="btn-primary" invisible="published"/>
-                    <button name="action_toggle_published" type="object" string="Batalkan Publikasi" invisible="not published"/>
+                    <button name="action_toggle_published" groups="clickerp_appointment.group_appointment_manager" type="object" string="Publikasikan" class="btn-primary" invisible="published"/>
+                    <button name="action_toggle_published" groups="clickerp_appointment.group_appointment_manager" type="object" string="Batalkan Publikasi" invisible="not published"/>
                 </header>
                 <sheet>
                     <div class="oe_button_box" name="button_box">

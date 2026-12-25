@@ -26,5 +26,6 @@ Memang berbeda? Klik “Tandai Bukan Duplikat”.</field>
         <field name="steps">Klik nama kontak yang telepon atau emailnya salah, lalu perbaiki dan simpan.
 Memang memakai nomor bersama? Klik “Tandai Bukan Duplikat”.</field>
         <field name="highlight_buttons">action_mark_not_duplicate</field>
+        <field name="reader_title">Dua kontak ini tidak boleh digabung</field>
     </record>
 </odoo>

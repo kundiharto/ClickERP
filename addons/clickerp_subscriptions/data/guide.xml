@@ -27,6 +27,7 @@ Klik “Keluarkan dari Pengecualian”.</field>
 Klik “Konfirmasi”.</field>
         <field name="highlight_buttons">action_confirm</field>
         <field name="highlight_fields">plan_id</field>
+        <field name="actor_group_ids" eval="[(6, 0, [ref('sales_team.group_sale_salesman')])]"/>
     </record>
     <record id="guide_sub_progress" model="clickerp.guide.rule">
         <field name="code">guide_sub_progress</field>

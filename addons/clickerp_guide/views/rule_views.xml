@@ -44,6 +44,15 @@
                         <field name="body"/>
                         <field name="steps" placeholder="Satu langkah per baris"/>
                     </group>
+                    <group string="Hak pembaca (opsional)" invisible="scope == 'new'">
+                        <div class="text-muted" colspan="2">
+                            Panduan menyesuaikan diri dengan hak pembacanya. Yang tidak berhak menekan tombolnya hanya membaca keadaan dokumen dan siapa yang mengerjakannya,
+                            tanpa langkah. Isi bagian ini bila judul atau penjelasannya berbunyi perintah.
+                        </div>
+                        <field name="actor_group_ids" widget="many2many_tags"/>
+                        <field name="reader_title" placeholder="Mis. Tagihan masih draf"/>
+                        <field name="reader_body" placeholder="Mis. Belum masuk pembukuan sampai dikonfirmasi."/>
+                    </group>
                     <group string="Penyorotan (opsional)" invisible="scope == 'screen'">
                         <field name="highlight_buttons" placeholder="action_confirm,action_cancel"/>
                         <field name="highlight_fields" placeholder="partner_id,date_order"/>

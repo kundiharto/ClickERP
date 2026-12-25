@@ -3,7 +3,7 @@
     'summary': 'SLA, KPI, kapasitas, hambatan proses, persetujuan, dan pendampingan, dihitung otomatis dari dokumen yang dikerjakan',
     'description': 'Mengukur waktu kerja, menunggu, dan persetujuan dari dokumen yang sudah ada, tanpa timesheet dan tanpa isian tambahan. '
                    'Semua angka deterministik, punya bukti, dan tidak memerlukan AI. Arsitektur: docs/work-performance.md.',
-    'version': '20.0.0.2.1',
+    'version': '20.0.0.3.0',
     'category': 'Human Resources/Performance',
     'author': 'ClickERP',
     'license': 'LGPL-3',

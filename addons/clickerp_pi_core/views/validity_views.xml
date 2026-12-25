@@ -22,7 +22,7 @@
             <form>
                 <header>
                     <button name="action_open_renew" type="object" string="Perbarui" class="oe_highlight" invisible="kind not in ('availability', 'lead_time', 'document') or status in ('revoked', 'renewed')" groups="clickerp_pi_core.group_pi_purchasing,clickerp_pi_core.group_pi_product_admin"/>
-                    <button name="action_revoke" type="object" string="Cabut" confirm="Data ini langsung dianggap tidak berlaku. Lanjutkan?" invisible="status in ('revoked', 'renewed')"/>
+                    <button name="action_revoke" groups="clickerp_pi_core.group_pi_purchasing,clickerp_pi_core.group_pi_pricing_approver" type="object" string="Cabut" confirm="Data ini langsung dianggap tidak berlaku. Lanjutkan?" invisible="status in ('revoked', 'renewed')"/>
                     <field name="status" widget="statusbar" statusbar_visible="scheduled,valid,expiring,expired"/>
                 </header>
                 <sheet>

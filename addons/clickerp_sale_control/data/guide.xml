@@ -23,6 +23,7 @@
         <field name="steps">Klik “Ajukan Persetujuan” dan tulis alasannya.
 Atau sesuaikan termin, DP, atau jumlahnya supaya langsung dapat dikirim.</field>
         <field name="highlight_buttons">action_request_exception</field>
+        <field name="actor_group_ids" eval="[(6, 0, [ref('sales_team.group_sale_salesman')])]"/>
     </record>
     <record id="guide_exception_review" model="clickerp.guide.rule">
         <field name="code">guide_exception_review</field>

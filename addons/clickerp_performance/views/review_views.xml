@@ -38,9 +38,9 @@
         <field name="arch" type="xml">
             <form>
                 <header>
-                    <button name="action_plan" type="object" string="Buat Rencana Perbaikan" class="btn-primary" invisible="not id or state != 'open'"/>
-                    <button name="action_done" type="object" string="Selesai" invisible="not id or state != 'open'"/>
-                    <button name="action_reopen" type="object" string="Buka Lagi" invisible="state != 'done'"/>
+                    <button name="action_plan" groups="clickerp_performance.group_kpi_reviews,clickerp_performance.group_kpi_team" type="object" string="Buat Rencana Perbaikan" class="btn-primary" invisible="not id or state != 'open'"/>
+                    <button name="action_done" groups="clickerp_performance.group_kpi_reviews,clickerp_performance.group_kpi_team" type="object" string="Selesai" invisible="not id or state != 'open'"/>
+                    <button name="action_reopen" groups="clickerp_performance.group_kpi_reviews,clickerp_performance.group_kpi_team" type="object" string="Buka Lagi" invisible="state != 'done'"/>
                     <field name="state" widget="statusbar"/>
                 </header>
                 <sheet>

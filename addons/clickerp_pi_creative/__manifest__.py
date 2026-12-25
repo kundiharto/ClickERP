@@ -6,7 +6,7 @@
                    'Digital Asset Management sebagai perluasan Dokumen (satu aset banyak produk, hak guna opsional, status kreatif, versi), katalog/brosur '
                    'tersusun yang menyematkan versi penawaran, Creative Approval (pembuat ≠ penyetuju, putaran revisi terbatas lalu eskalasi), aset ber-harga '
                    'otomatis dipensiunkan saat versi penawaran berakhir, dan aset/katalog ditandai kedaluwarsa saat spesifikasi produk direvisi.',
-    'version': '20.0.0.1.0',
+    'version': '20.0.0.2.0',
     'category': 'Marketing/Product Intelligence',
     'author': 'ClickERP',
     'license': 'LGPL-3',

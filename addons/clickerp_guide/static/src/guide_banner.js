@@ -59,11 +59,12 @@ export class ClickerpGuideBanner extends Component {
     async refresh() {
         const rec = this.props.record;
         const token = ++this._token;
+        const viewId = this.env.config?.viewId || false;   // formulir yang dibuka menentukan tombol mana yang tampil
         let guides = [];
         try {
             guides = rec.resId
-                ? await this.orm.call("clickerp.guide.service", "for_record", [rec.resModel, rec.resId])
-                : await this.orm.call("clickerp.guide.service", "for_new", [rec.resModel]);
+                ? await this.orm.call("clickerp.guide.service", "for_record", [rec.resModel, rec.resId, viewId])
+                : await this.orm.call("clickerp.guide.service", "for_new", [rec.resModel, viewId]);
         } catch {
             guides = [];   // panduan tidak boleh mengganggu form
         }
@@ -126,8 +127,13 @@ export class ClickerpGuideBanner extends Component {
     }
     askAi(guide) {
         const rec = this.props.record;
+        const reading =
+            `Jelaskan dengan bahasa sederhana keadaan ${rec.resModel} id ${rec.resId} dan siapa yang melanjutkannya. ` +
+            `Saya hanya melihat dokumen ini, jadi jangan menyuruh saya menekan tombol yang tidak ada di layar saya. ` +
+            `Gunakan alat untuk membaca datanya. ${guide.waiting || ""}`;
         const prompt =
             guide.ai_prompt ||
+            (guide.reader && reading) ||
             `Jelaskan dengan bahasa sederhana apa yang harus saya lakukan selanjutnya pada ${rec.resModel} id ${rec.resId}. ` +
                 `Gunakan alat untuk membaca datanya dan sebutkan langkah berikutnya.`;
         this.action.doAction({ type: "ir.actions.client", tag: "clickerp_ai.ask", target: "new", params: { prompt } });

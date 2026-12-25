@@ -16,6 +16,8 @@ Keterangan bukti: **K** = masih terlihat di kode saat daftar ini disusun. **L** 
 - A14, A16, A17: halaman yang gagal sesaat setelah server menyala, pembatalan ECO oleh Supervisor, dan kota yang menempel dengan provinsinya. Bagian A selesai.
 - A19: surat penagihan tingkat terakhir yang terkirim ulang setiap hari, dan hitungan hari Insights yang meleset sehari sebelum pukul 07.00 WIB.
 - A18, A20, A21: tahap persetujuan ECO yang bisa dilewati, penagihan langganan yang terhenti tanpa kabar, dan Minta Persetujuan yang hanya memproses baris pertama.
+- Proyek khusus anggota tim yang masih terlihat oleh Administrator Proyek yang bukan anggotanya.
+- Panduan yang menyuruh semua orang menekan tombol, termasuk yang hanya boleh melihat, dan peringatan "nomor sama" yang keliru pada klaim biaya.
 - B1–B8: paket peran dan hak akses, termasuk modal dan margin yang tertutup bagi Staf Penjualan.
 - C1–C6: nama sistem inti, nama tombol di panduan, label dan email bawaan berbahasa Inggris, tema gelap, format angka dan tanggal, serta saringan bawaan.
 - Sambungan aplikasi AI lewat MCP (`clickerp_mcp`); panduan di [mcp.md](mcp.md).

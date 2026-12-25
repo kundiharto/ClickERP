@@ -56,7 +56,7 @@
         <field name="model">clickerp.tax.config</field>
         <field name="arch" type="xml">
             <form>
-                <header><button name="action_autofill_ppn" string="Isi Akun PPN dari Pajak l10n_id" type="object"/></header>
+                <header><button name="action_autofill_ppn" groups="clickerp_l10n_id_tax.group_tax_manager" string="Isi Akun PPN dari Pajak l10n_id" type="object"/></header>
                 <sheet>
                     <group>
                         <group string="Umum">

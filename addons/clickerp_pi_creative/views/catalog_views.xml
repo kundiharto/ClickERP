@@ -23,7 +23,7 @@
         <field name="arch" type="xml">
             <form>
                 <header>
-                    <button name="action_compile" type="object" string="Susun" class="oe_highlight" invisible="state not in ('draft', 'compiled')"
+                    <button name="action_compile" groups="clickerp_pi_core.group_pi_creative" type="object" string="Susun" class="oe_highlight" invisible="state not in ('draft', 'compiled')"
                             confirm="Sistem memeriksa kelayakan tiap produk, mengecualikan yang diblokir atau belum siap, dan menyematkan versi penawaran aktif bila katalog memuat harga."/>
                     <button name="action_pdf_to_asset" type="object" string="Buat PDF sebagai Aset" invisible="state not in ('compiled', 'released')"
                             groups="clickerp_pi_core.group_pi_creative"
@@ -33,7 +33,7 @@
                             confirm="Katalog dirilis dan isinya terkunci. Dipensiunkan otomatis bila versi penawaran tersemat berakhir."/>
                     <button name="action_retire" type="object" string="Pensiunkan" invisible="state not in ('compiled', 'released')" groups="clickerp_pi_creative.group_pi_creative_manager"
                             confirm="Katalog tidak boleh dipakai lagi sampai dibuka kembali dan disusun ulang."/>
-                    <button name="action_reopen" type="object" string="Buka Kembali sebagai Draf" invisible="state != 'retired'"/>
+                    <button name="action_reopen" groups="clickerp_pi_core.group_pi_creative" type="object" string="Buka Kembali sebagai Draf" invisible="state != 'retired'"/>
                     <field name="state" widget="statusbar" statusbar_visible="draft,compiled,released"/>
                 </header>
                 <sheet>
