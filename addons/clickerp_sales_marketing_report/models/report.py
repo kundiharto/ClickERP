@@ -18,10 +18,13 @@ class SalesReportBuilder(models.AbstractModel):
 
     # ------------------------------------------------------------------ memuat
     @api.model
-    def _facts(self, company, period):
+    def _since(self, period):
         """Rincian dimuat sejak awal pembanding terjauh: tahun lalu, periode lalu, dan tren 12 bulan."""
-        since = min(period.last_year().start, period.previous().start, shift_months(period.full_end, -12))
-        return self.env['clickerp.sales.report.facts']._load(company, since)
+        return min(period.last_year().start, period.previous().start, shift_months(period.full_end, -12))
+
+    @api.model
+    def _facts(self, company, period):
+        return self.env['clickerp.sales.report.facts']._load(company, self._since(period))
 
     @api.model
     def _scope(self, scope_type, key=False, team=None):
@@ -74,6 +77,12 @@ class SalesReportBuilder(models.AbstractModel):
         self._name_customers(payload['tables'])
         payload['actions'] = self._actions(payload)
         return engine._plain(payload), res.docs
+
+    @api.model
+    def _parts(self, company, period, scope_type, key=False, facts=None):
+        """→ (isi tanpa angka laba, angka laba, dokumen pembentuk): bentuk yang bisa disimpan untuk semua pengguna."""
+        payload, docs = self._build(company, period, scope_type, key, facts)
+        return *self._split_cost(payload), docs
 
     @api.model
     def _compare(self, facts, period, scope, policy, kind):
@@ -179,16 +188,15 @@ class SalesReportBuilder(models.AbstractModel):
 
     # ------------------------------------------------------------------ pintu bersama layar dan ekspor
     @api.model
-    def _report(self, period, scope_type, key=False, snapshot=None):
-        """Laporan untuk pengguna saat ini, sesudah haknya diperiksa. Periode terkunci memakai angka yang disimpan."""
+    def _report(self, period, scope_type, key=False, snapshot=None, ready=None):
+        """Laporan untuk pengguna saat ini, sesudah haknya diperiksa. Periode terkunci memakai angka yang disimpan. `ready`: rekapan siap pakai dari layar."""
         access, Snapshot = self.env['clickerp.sales.report.access'], self.env['clickerp.sales.snapshot']
         access._check(scope_type, key)
         company = self.env.company
         snapshot = snapshot if snapshot is not None else Snapshot._latest(company, period, scope_type, key)
         if snapshot:
             return self._from_snapshot(snapshot)
-        payload, docs = self._build(company, period, scope_type, key)
-        payload, secret = self._split_cost(payload)
+        payload, secret, docs = (ready[k] for k in ('payload', 'cost_payload', 'documents')) if ready else self._parts(company, period, scope_type, key)
         payload = self._join_cost(payload, secret if access._sees_cost() else None)
         # Periodenya terkunci tetapi orang atau tim ini tidak punya kegiatan saat itu: angkanya dihitung langsung dan ditandai.
         return {**self._mask_person(payload), 'locked': None, 'unlisted': bool(Snapshot._latest(company, period, 'org'))}, docs

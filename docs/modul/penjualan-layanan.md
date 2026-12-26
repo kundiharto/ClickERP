@@ -239,7 +239,7 @@ Pelanggan yang menandatangani di portal tidak perlu dicatat lagi: pesanannya lan
 - Sales melihat hasilnya sendiri, ketua tim dan atasan melihat timnya, dan pimpinan melihat semuanya
 - Laba kotor hanya tampil bagi yang berhak melihat biaya
 - PDF, XLSX, dan CSV memakai rumus yang sama dengan layar, dihitung saat diunduh
-- Hasil terakhir langsung tampil beserta jamnya, lalu berganti sendiri begitu hitungan baru selesai. Klik **Perbarui** bila perlu angka saat itu juga
+- Laporan sudah disiapkan sistem, jadi langsung tampil beserta jamnya, termasuk saat pertama kali dibuka. Bila ada transaksi baru, angkanya berganti sendiri begitu hitungan baru selesai. Klik **Perbarui** bila perlu angka saat itu juga
 - Koreksi laporan terkunci dibuat sebagai revisi dengan alasan; versi lamanya tetap ada
 
 **Batasan saat ini**

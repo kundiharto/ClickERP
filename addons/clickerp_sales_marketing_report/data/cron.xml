@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ir_cron_sales_report_ready" model="ir.cron">
+        <field name="name">ClickERP: siapkan rekapan Laporan Penjualan</field>
+        <field name="model_id" ref="model_clickerp_sales_report_ready"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_prepare()</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">2</field>
+        <field name="interval_type">hours</field>
+    </record>
+</odoo>

@@ -25,8 +25,9 @@ Klik angka di **Semua Metrik** untuk melihat dokumen pembentuknya. Dokumennya ha
 - Penawaran, pesanan, dan faktur dihitung menurut himpunan dokumennya masing-masing, jadi pengiriman atau pembayaran sebagian tidak menggandakan nilai.
 - Hasil dihitung untuk sales yang memegang pesanan **pada tanggal transaksinya** menurut Riwayat PJ. Faktur tidak punya riwayat, jadi memakai sales yang tertulis di faktur.
 - Tidak ada AI dalam perhitungan.
-- Layar menampilkan hasil terakhir beserta jamnya. Bila umurnya lebih dari 5 menit, hitungan baru berjalan di belakang dan angkanya berganti sendiri. **Perbarui** menghitung saat itu juga.
-- Hasil tersimpan per pengguna selama paling lama 7 hari. Perubahan hak, target, pengaturan, dan penguncian periode langsung berlaku.
+- Layar menampilkan rekapan yang sudah siap beserta jamnya. Bila ada dokumen, target, atau pengaturan yang berubah sejak itu, atau harinya sudah berganti, hitungan baru berjalan di belakang dan angkanya berganti sendiri. Rekapan yang belum berumur 5 menit tidak dihitung ulang karena dokumen. **Perbarui** menghitung saat itu juga.
+- Rekapan disiapkan sistem setiap 2 jam: bulan ini, bulan lalu, kuartal ini, dan tahun ini bila ada yang berubah, lalu periode lama yang belum ada, paling jauh 3 tahun ke belakang. Yang belum sempat disiapkan dihitung saat pertama kali dibuka.
+- Satu rekapan dipakai semua yang berhak membukanya. Hak lihat dan hak biaya diperiksa setiap kali dibuka, jadi perubahan hak dan penguncian periode langsung berlaku.
 - Ekspor dan **Kunci Periode** selalu menghitung langsung, tidak memakai hasil tersimpan.
 
 Keadaan angka: **Data tidak tersedia** (belum ada datanya), **Belum didukung** (sumbernya belum ada atau belum diatur), **Estimasi**, dan **Perlu hak lihat biaya**. Keempatnya tidak pernah diganti dengan nol.
@@ -108,11 +109,11 @@ Laba kotor hanya untuk pemegang hak lihat biaya. Manajer Penjualan dan Direktur 
 | `models/report.py` | Menyusun hasil satu cakupan, menutup angka biaya |
 | `models/snapshot.py` | Penguncian, nomor, revisi |
 | `models/page.py`, `static/src/report` | Layar. Peramban tidak menghitung apa pun |
-| `models/cache.py` | Hasil layar yang disimpan sementara |
+| `models/ready.py`, `data/cron.xml` | Rekapan siap pakai: menyimpan, mengenali perubahan, dan menyiapkannya di belakang layar |
 | `models/export.py`, `report/report.xml` | Berkas |
 | `models/access.py` | Pemeriksaan hak |
 
-Menambah metrik: daftarkan di `lib/metrics.py`, hitung di `models/engine.py`, tambah tes, lalu naikkan `ENGINE_VERSION`.
+Menambah metrik: daftarkan di `lib/metrics.py`, hitung di `models/engine.py`, tambah tes, lalu naikkan `ENGINE_VERSION`. Tabel sumber baru didaftarkan juga di `SOURCES` (`models/ready.py`), supaya perubahannya memicu hitungan ulang; ada tes yang menjaganya.
 
 Modul ini menambah dua kolom pada pesanan, `first_confirmed_at` dan `cancelled_at`, yang diisi sistem.
 

@@ -1372,7 +1372,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Pesanan yang stoknya belum cukup dan produknya sedang dipesan ke pemasok.",
-   "last_verified_at": "2026-12-26",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Penjualan ▸ Order ▸ Order",
     "Insights ▸ Rekomendasi",
@@ -7800,7 +7800,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Penawaran dengan satu barang bertanda Ready dan satu bertanda Indent, untuk pelanggan yang meminta tempo lebih panjang dari biasanya.",
-   "last_verified_at": "2026-12-26",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Penjualan ▸ Order ▸ Penawaran",
     "Penjualan ▸ Order ▸ Pengajuan Syarat Khusus",
@@ -8077,7 +8077,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Order pembelian dalam dolar yang belum diterima, dan pesanan pelanggan yang menunggu barangnya.",
-   "last_verified_at": "2026-12-26",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Pembelian ▸ Order ▸ Order Pembelian",
     "Inventaris ▸ Operasi ▸ Transfer ▸ Penerimaan",
@@ -8839,7 +8839,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Pesanan alat ukur berumur sekitar sebelas bulan, dan produk jasa kalibrasi yang sudah ada di daftar produk.",
-   "last_verified_at": "2026-12-26",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Otomasi Pemasaran ▸ Kampanye",
     "Penjualan ▸ Order ▸ Penawaran",

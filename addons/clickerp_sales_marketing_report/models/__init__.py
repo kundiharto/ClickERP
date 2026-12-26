@@ -9,4 +9,4 @@ from . import report
 from . import snapshot
 from . import export
 from . import page
-from . import cache
+from . import ready

@@ -19,4 +19,4 @@ access_sales_report_policy_lock,sales.report.policy.lock,clickerp.sales.report.p
 access_sales_report_policy_company,sales.report.policy.company,clickerp.sales.report.policy,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
 access_sales_report_log_org,sales.report.log.org,clickerp.sales.report.log,group_org,r,
 access_sales_report_log_company,sales.report.log.company,clickerp.sales.report.log,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
-access_sales_report_cache,sales.report.cache,clickerp.sales.report.cache,base.group_system,r,"[(0, '=', 1)]"
+access_sales_report_ready,sales.report.ready,clickerp.sales.report.ready,base.group_system,r,"[(0, '=', 1)]"

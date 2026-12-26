@@ -8,6 +8,7 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Lebih baik**
 
+- **Laporan Penjualan langsung tampil sejak pertama kali dibuka.** Rekapannya kini disiapkan sistem di belakang layar dan dipakai bersama, jadi laporan yang belum pernah Anda buka pun tidak perlu menunggu. Angkanya dihitung ulang hanya bila ada transaksi, target, atau pengaturan yang berubah, dan jamnya selalu tertulis. Setelah memperbarui, periode lama terisi bertahap; yang belum sempat disiapkan masih menunggu beberapa detik sekali saja. [Panduan](docs/modul/penjualan-layanan.md#laporan-penjualan)
 - **Lembur yang melewati pukul 00.00 dihitung utuh.** Sebelumnya hadir 08.00–01.00 dengan lembur disetujui 22.00–01.00 hanya terhitung 2 jam, bukan 3. Jam sesudah tengah malam juga terbaca sebagai absen masuk keesokan harinya, sehingga yang terlambat atau tidak hadir pada hari itu tidak tercatat. Slip yang masih draf ikut betul setelah Anda mengklik **Hitung**. Slip yang sudah divalidasi tidak diubah; periksa yang memuat lembur lewat tengah malam. [Panduan](docs/modul/sdm.md#kebijakan-penggajian)
 
 ## 26 Desember 2026

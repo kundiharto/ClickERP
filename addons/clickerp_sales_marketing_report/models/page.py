@@ -6,6 +6,7 @@ from ..lib import present, scoring
 from ..lib.metrics import ARCHETYPES, COST_KEYS, GROUPS, M
 from ..lib.numbers import D, group, percent, rupiah, short_money
 from ..lib.periods import BULAN, Period, local_date
+from .ready import LIMIT
 from .report import COMPARED
 
 ICONS = {'value': 'wallet', 'profit': 'trending-up', 'discount': 'tag', 'customer': 'users', 'funnel': 'activity', 'winloss': 'target', 'receivable': 'clock', 'retention': 'repeat',
@@ -15,7 +16,6 @@ PAGES = {'team': 'Laporan Tim', 'user': 'Scorecard Sales', 'executive': 'Dasbor 
 MODELS = {'sale.order': 'Pesanan', 'account.move': 'Faktur', 'stock.picking': 'Pengiriman', 'clickerp.helpdesk.ticket': 'Tiket'}
 QUEUES = {'queue_sq': 'SQ Menunggu Jawaban', 'queue_expired': 'SQ Lewat Masa Berlaku', 'queue_delivery': 'SO Belum Terkirim Penuh', 'queue_invoice': 'SO Siap Difakturkan'}
 RISK = {'high': ('Tinggi', 'rose'), 'watch': ('Perlu dipantau', 'amber')}
-LIMIT = 300
 
 
 class SalesReportPage(models.AbstractModel):
@@ -25,28 +25,30 @@ class SalesReportPage(models.AbstractModel):
     # ------------------------------------------------------------------ pintu
     @api.model
     def view_page(self, page, params=None, fresh=False):
-        """Pintu layar: hasil terakhir yang tersimpan bila ada, lengkap dengan jamnya. `stale`: layar perlu memanggil lagi dengan `fresh`."""
-        params, cache = dict(params or {}), self.env['clickerp.sales.report.cache']
+        """Pintu layar: rekapan yang sudah siap bila ada, lengkap dengan jamnya. `stale`: layar perlu memanggil lagi dengan `fresh`."""
+        params = dict(params or {})
         if page not in PAGES:
             raise UserError(self.env._('Halaman tidak dikenal.'))
         period, scope = self._period(params), self._scope(page, params)
         self.env['clickerp.sales.report.access']._check(*scope)
-        rest = {k: v for k, v in params.items() if k not in ('kind', 'year', 'number', 'scope')}
-        key = cache._key([page, period.kind, period.year, period.number, *scope, rest])
-        data, at = (None, None) if fresh else cache._get(key)
-        if not data:
-            data = self.get_page(page, params)
-            at = cache._put(key, data)
-        return {**data, 'updated_at': fields.Datetime.to_string(at), 'stale': not cache._is_fresh(at)}
+        if params.get('report_id') or self.env['clickerp.sales.snapshot']._latest(self.env.company, period, *scope):
+            return {**self._compose(page, params), 'updated_at': None, 'stale': False}
+        ready = self.env['clickerp.sales.report.ready']._of(period, *scope, fresh=bool(fresh))
+        return {**self._compose(page, params, ready), 'updated_at': fields.Datetime.to_string(ready['at']), 'stale': ready['stale']}
 
     @api.model
     def get_page(self, page, params=None):
+        """Dihitung langsung, tanpa rekapan siap pakai."""
+        return self._compose(page, params)
+
+    @api.model
+    def _compose(self, page, params=None, ready=None):
         params = dict(params or {})
         if page not in PAGES:
             raise UserError(self.env._('Halaman tidak dikenal.'))
         period = self._period(params)
         scope_type, key = self._scope(page, params)
-        report, docs = self._open(period, scope_type, key, params)
+        report, docs = self._open(period, scope_type, key, params, ready)
         body = getattr(self, f'_page_{page}')(report, docs, params)
         access = self.env['clickerp.sales.report.access']
         locked = report['locked']
@@ -60,7 +62,7 @@ class SalesReportPage(models.AbstractModel):
         }
 
     @api.model
-    def _open(self, period, scope_type, key, params):
+    def _open(self, period, scope_type, key, params, ready=None):
         """Laporan terkunci versi tertentu bila diminta, selain itu versi terbaru atau hitungan langsung."""
         snapshot = None
         if params.get('report_id'):
@@ -68,7 +70,7 @@ class SalesReportPage(models.AbstractModel):
             snapshot = self.env['clickerp.sales.snapshot']._latest(self.env.company, period, scope_type, key, report_id=int(params['report_id']))
             if not snapshot:
                 raise UserError(self.env._('Bagian ini tidak ada di laporan terkunci tersebut.'))
-        return self.env['clickerp.sales.report.builder']._report(period, scope_type, key, snapshot)
+        return self.env['clickerp.sales.report.builder']._report(period, scope_type, key, snapshot, ready)
 
     @api.model
     def _period(self, params):
@@ -371,7 +373,8 @@ class SalesReportPage(models.AbstractModel):
         if key in COST_KEYS and not self.env['clickerp.sales.report.access']._sees_cost():
             raise AccessError(self.env._('Angka laba hanya untuk pemegang hak melihat biaya.'))
         label = QUEUES.get(key) or M[key].label
-        model, rows = docs.get(key) or (None, [])
+        model, rows, *known = docs.get(key) or (None, [])
+        count = known[0] if known else len(rows)  # rekapan siap pakai hanya membawa dokumen terbaru beserta jumlah seluruhnya
         rows = sorted(rows, key=lambda r: (str(r[1]), r[0]), reverse=True)
         sections = []
         if model:
@@ -385,11 +388,11 @@ class SalesReportPage(models.AbstractModel):
                 window = {'window': {'type': 'ir.actions.act_window', 'res_model': model, 'res_id': rec_id, 'views': [[False, 'form']]}} if rec_id in may_open else None
                 body.append([{'text': name, 'action': window} if window else name, record.partner_id.sudo().commercial_partner_id.name or present.EMPTY if record and 'partner_id' in record._fields else present.EMPTY,
                              present.day(str(date)[:10]) if date else present.EMPTY, rupiah(D(value)) if value is not None else present.EMPTY])
-            more = f' Menampilkan {LIMIT} terbaru dari {len(rows)}.' if len(rows) > LIMIT else ''
+            more = f' Menampilkan {LIMIT} terbaru dari {count}.' if count > LIMIT else ''
             sections.append({'type': 'table', 'title': MODELS[model], 'hint': (M[key].formula if key in M else 'Keadaan saat ini.') + more, 'columns': ['Dokumen', 'Pelanggan', 'Tanggal', 'Nilai'], 'rows': body, 'empty': 'Tidak ada dokumen.'})
         else:
             sections.append({'type': 'notice', 'tone': 'neutral', 'icon': 'info', 'title': 'Tidak ada dokumen', 'text': 'Angka ini tidak punya dokumen pada periode ini.'})
-        shown = present.show_metric(key, report['metrics'].get(key)) if key in M else group(len(rows))
+        shown = present.show_metric(key, report['metrics'].get(key)) if key in M else group(count)
         return {'title': f'{label}: {shown}', 'sections': sections}
 
     # ------------------------------------------------------------------ tombol
