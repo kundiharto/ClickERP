@@ -196,7 +196,7 @@ class TestPayroll(TransactionCase):
         self.assertEqual(sum(move.line_ids.mapped('credit')), 8000000)
         with self.assertRaises(UserError):
             slip.unlink()
-        wiz = self.env['hr.payslip.pay.wizard'].create({'payslip_ids': [Command.set(slip.ids)], 'mode': 'csv', 'payment_date': date(2037, 2, 1)})
+        wiz = self.env['hr.payslip.pay.wizard'].create({'payslip_ids': [Command.set(slip.ids)], 'mode': 'csv', 'include_unpaid': True, 'payment_date': date(2037, 2, 1)})
         wiz.action_pay()
         self.assertEqual(slip.state, 'paid')
         self.assertEqual(slip.paid_date, date(2037, 2, 1))

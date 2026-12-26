@@ -1,3 +1,36 @@
+# PR_TERAKHIR — File Transfer Bank di Payroll (`clickerp_payroll`)
+
+Cabang `fix/berkas-transfer-gaji`, di atas Lima celah P0 di bawah. **Belum digabung atau dipasang.**
+
+## Yang diperbaiki
+- Bayar dengan mode File Transfer Bank selalu gagal bila ada karyawan yang punya rekening, atau bila **Sertakan yang Belum Memiliki Rekening** dicentang. Penyebabnya nama kolom lama `acc_number`; kini `account_number`. Tidak ada pemakaian lain di `addons/`.
+- Slip karyawan tanpa rekening dilewati di file, tetapi tetap ditandai Dibayar tanpa pemberitahuan. Kini tetap Divalidasi, dan namanya disebutkan di jendela hasil.
+- Bila tidak satu pun karyawan punya rekening, pembayarannya ditolak dengan menyebut namanya. Sebelumnya filenya kosong dan semua slip ditandai Dibayar.
+- Rekening yang diisi sesudah slip dibuat kini terpakai. Tanpa ini, slip yang dilewati tidak bisa dibayar lewat file walau rekeningnya sudah diisi.
+- Kolom Pemilik Rekening memakai nama pemilik di rekeningnya, bukan selalu nama karyawan.
+
+## Tidak berubah
+- Bila **Sertakan yang Belum Memiliki Rekening** dicentang, karyawan tanpa rekening masuk file dengan nomor kosong dan slipnya ditandai Dibayar.
+- Mode Manual.
+
+## Keterbatasan
+- Seluruh gaji bersih ditulis ke satu rekening utama. Pembagian gaji ke beberapa rekening belum diikuti.
+- Format filenya umum, bukan format unggahan bank tertentu.
+
+## Dampak pada data yang ada
+- Satu kolom baru di jendela Bayar. Tidak ada skrip migrasi, dan tidak ada slip lama yang diubah. Slip yang dulu ditandai Dibayar padahal tidak masuk file bisa dikembalikan dengan **Tandai Belum Dibayar**.
+
+## Hasil tes
+- Enam tes baru sebagai Petugas Payroll. Lima gagal dulu lalu lulus; yang keenam menjaga mode Manual tetap sama.
+- `clickerp_payroll` 41 dan `clickerp_payroll_id` 12, semuanya lulus. Satu tes lama kini mencentang **Sertakan yang Belum Memiliki Rekening**, karena sebelumnya mengandalkan slip tanpa rekening yang ikut ditandai Dibayar.
+- Dilihat di peramban pada salinan database dengan karyawan fiktif: pemberitahuan nama yang dilewati, filenya, dan status kedua slip.
+- **Belum diuji:** mengunggah file ke bank sungguhan, dan modul lain di luar Payroll.
+
+## Memasang
+Cadangkan database, lalu `-u clickerp_payroll`, bersama modul di Lima celah P0 di bawah.
+
+---
+
 # PR_TERAKHIR — Lima celah P0 di kendali dan payroll
 
 Cabang `feat/tutorials-framework-help-center`, bersama Pusat Panduan di bawah. **Belum digabung atau dipasang.**

@@ -21,7 +21,9 @@ Penggajian, penilaian, dan kinerja kerja, dengan data gaji yang hanya terlihat o
 
 1. Lengkapi kontrak dan struktur gaji karyawan.
 2. Mulai pay run untuk satu periode; slip dihitung dari jadwal kerja, libur, dan cuti.
-3. Tinjau, validasi, lalu catat pembayarannya.
+3. Tinjau, validasi, lalu klik **Bayar**. Mode **Manual** hanya mencatat pembayaran; mode **File Transfer Bank (CSV)** juga membuat daftar rekening dan jumlahnya.
+
+Karyawan tanpa rekening tidak masuk file transfer dan slipnya tetap **Divalidasi**. Isi rekeningnya, lalu klik **Bayar** lagi. Bila **Sertakan yang Belum Memiliki Rekening** dicentang, namanya masuk file dengan nomor rekening kosong dan slipnya ditandai **Dibayar**.
 
 **Keluar atau naik gaji di tengah bulan**
 

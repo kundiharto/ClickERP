@@ -25,6 +25,7 @@
         <field name="model">hr.payslip.pay.wizard</field>
         <field name="arch" type="xml">
             <form string="Bayar">
+                <div class="alert alert-warning" role="alert" invisible="not skipped_note"><field name="skipped_note" nolabel="1"/></div>
                 <group>
                     <field name="payslip_ids" invisible="1"/>
                     <field name="mode" invisible="file"/>

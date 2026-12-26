@@ -18,6 +18,7 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 - **Karyawan yang keluar tetap mendapat gaji terakhirnya.** Sebelumnya yang sudah diarsipkan hilang dari pay run tanpa peringatan. Kini ia ikut, dan yang belum punya slip muncul di Dashboard Payroll. [Panduan](docs/modul/sdm.md#payroll)
 - **Gaji yang naik di tengah bulan dihitung menurut harinya.** Sebelumnya sebulan penuh memakai gaji baru. Slip mencantumkan gaji lama, gaji baru, dan jumlah harinya. Periksa hasilnya sebelum dipakai menggaji sungguhan. [Panduan](docs/modul/sdm.md#payroll)
 - **Jumlah pada pesanan yang sudah dikonfirmasi bisa ditambah lagi.** Sebelumnya berakhir dengan pesan galat.
+- **File Transfer Bank di Payroll bisa dibuat lagi.** Sebelumnya berakhir dengan pesan galat begitu ada karyawan yang punya rekening. Karyawan tanpa rekening kini tidak ikut ditandai Dibayar: namanya disebutkan, dan slipnya menunggu sampai rekeningnya diisi. [Panduan](docs/modul/sdm.md#payroll)
 - **Batas persetujuan berlaku juga untuk mata uang asing.** Sebelumnya pembelian USD 3.370 dibaca sebagai Rp3.370, jadi lolos dari batas Rp25 juta. Kini nilainya dikonversi ke mata uang perusahaan dulu, termasuk untuk batch pembayaran. Yang belum punya kurs selalu perlu persetujuan. [Panduan](docs/modul/produktivitas.md#persetujuan)
 - **Beranda tidak lagi kosong sepulang dari layar penuh** seperti Lantai Produksi. Menu langganan bawaan di profil, yang selalu gagal dibuka, juga dihapus.
 

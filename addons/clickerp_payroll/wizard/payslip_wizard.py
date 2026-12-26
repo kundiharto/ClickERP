@@ -55,9 +55,10 @@ class HrPayslipPayWizard(models.TransientModel):
     mode = fields.Selection([('manual', 'Manual'), ('csv', 'File Transfer Bank (CSV)')], string='Mode', default='manual', required=True)
     payment_date = fields.Date('Tanggal Pembayaran', required=True, default=fields.Date.context_today)
     include_unpaid = fields.Boolean('Sertakan yang Belum Memiliki Rekening', default=False,
-                                    help='Bila tidak dicentang, karyawan tanpa rekening bank dilewati pada file transfer.')
+                                    help='Bila tidak dicentang, karyawan tanpa rekening bank tidak masuk file transfer dan slipnya tetap Divalidasi.')
     file = fields.Binary('File', readonly=True)
     filename = fields.Char('Nama File')
+    skipped_note = fields.Text('Belum Dibayar', readonly=True)
 
     def action_pay(self):
         self.ensure_one()
@@ -65,16 +66,27 @@ class HrPayslipPayWizard(models.TransientModel):
         if not slips:
             raise UserError(self.env._('Tidak ada slip gaji berstatus Divalidasi.'))
         if self.mode == 'csv':
+            # Rekening bisa saja baru diisi sesudah slipnya dibuat.
+            slips.filtered(lambda s: not s.bank_account_id)._compute_bank_account()
+            # Yang tidak masuk berkas belum dibayar, jadi statusnya jangan ikut berubah.
+            skipped = slips.browse() if self.include_unpaid else slips.filtered(lambda s: not s.bank_account_id)
+            names = ', '.join(skipped.mapped('employee_id.name'))
+            slips -= skipped
+            if not slips:
+                raise UserError(self.env._('Tidak ada yang bisa ditransfer. Isi dulu rekening bank karyawan ini: %s.', names))
             buf = io.StringIO()
             wr = csv.writer(buf)
             wr.writerow(['Karyawan', 'Bank', 'No. Rekening', 'Pemilik Rekening', 'Jumlah', 'Referensi'])
             for s in slips:
                 acc = s.bank_account_id
-                if not acc and not self.include_unpaid:
-                    continue
-                wr.writerow([s.employee_id.name, acc.bank_name or '', acc.acc_number or '',
-                             acc.partner_id.name or '', '%.2f' % s.net_wage, s.number or s.name])
-            self.write({'file': BinaryBytes(buf.getvalue().encode(), 'transfer_gaji.csv'), 'filename': 'transfer_gaji.csv'})
+                wr.writerow([s.employee_id.name, acc.bank_name or '', acc.account_number or '',
+                             acc.holder_name or '', '%.2f' % s.net_wage, s.number or s.name])
+            self.write({
+                'file': BinaryBytes(buf.getvalue().encode(), 'transfer_gaji.csv'), 'filename': 'transfer_gaji.csv',
+                'skipped_note': self.env._(
+                    'Tidak masuk file ini dan belum dibayar karena rekening banknya kosong: %s. Isi rekeningnya, lalu klik Bayar lagi.',
+                    names) if skipped else False,
+            })
         slips.with_context(payment_date=self.payment_date).action_payslip_done()
         if self.mode == 'csv':
             return {'type': 'ir.actions.act_window', 'res_model': self._name, 'res_id': self.id,
