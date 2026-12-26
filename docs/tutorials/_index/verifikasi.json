@@ -632,7 +632,9 @@
      "Bayar",
      "Kirim Slip lewat Email",
      "Setel ke Draf",
-     "Tandai Belum Dibayar"
+     "Tandai Belum Dibayar",
+     "Waktu Kerja",
+     "Jurnal Payroll"
     ]
    },
    "clickerp_roles.menu_clickerp_settings_users": {
@@ -1987,7 +1989,9 @@
      "Bayar",
      "Kirim Slip lewat Email",
      "Setel ke Draf",
-     "Tandai Belum Dibayar"
+     "Tandai Belum Dibayar",
+     "Waktu Kerja",
+     "Jurnal Payroll"
     ]
    },
    "clickerp_roles.menu_clickerp_settings_users": {
@@ -3799,7 +3803,10 @@
      "Cetak",
      "Kirim lewat Email",
      "Tandai Belum Dibayar",
-     "Setel ke Draf"
+     "Setel ke Draf",
+     "Batalkan",
+     "Kalender",
+     "Entri Jurnal"
     ]
    }
   },
@@ -3969,7 +3976,9 @@
      "Bayar",
      "Kirim Slip lewat Email",
      "Setel ke Draf",
-     "Tandai Belum Dibayar"
+     "Tandai Belum Dibayar",
+     "Waktu Kerja",
+     "Jurnal Payroll"
     ]
    }
   },

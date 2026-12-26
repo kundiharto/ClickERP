@@ -99,7 +99,7 @@ Dijalankan di database uji yang memuat hampir semua modul, sesudah digabung deng
 - **646 tes** lintas modul, penggajian, komisi, dan persetujuan: 639 lulus.
   - Tiga kegagalan nyata milik SDM Terpadu sudah dibetulkan: judul panduan berupa perintah, tiga layar tanpa panduan, dan izin pay run yang terlalu lebar. Diuji ulang: **222 dari 222 lulus**.
   - Satu gagal karena modul penjaga pesanan ganda tidak terpasang di database uji. Lulus setelah dipasang.
-  - Dua tes tampilan setelan masih gagal karena modul Website tidak terpasang di database uji.
+  - Dua tes tampilan setelan masih gagal karena modul Website dan Alamat tidak terpasang di database uji.
   - Satu tes lembur lewat tengah malam gagal, juga tanpa perubahan ini. Lihat bagian penggajian di atas.
 
 - **Dicoba di layar** dengan akun Manajer SDM, Keuangan, atasan, dan karyawan untuk setiap alur utama.
