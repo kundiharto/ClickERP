@@ -869,7 +869,7 @@
   {
    "id": "SLB-L2-01",
    "title": "Satu penawaran berisi barang ready dan indent",
-   "summary": "Pelanggan mengira semua barang dikirim bersamaan padahal sebagian masih diimpor.",
+   "summary": "Beri tahu pelanggan mana yang bisa dikirim sekarang dan mana yang menunggu impor, lalu pastikan gudang mengirim sesuai janji itu.",
    "problem": "Pelanggan mengira semua barang dikirim bersamaan padahal sebagian masih diimpor.",
    "primary_role": "sales-b2b",
    "related_roles": [
@@ -884,33 +884,65 @@
     "sale",
     "sale_stock"
    ],
-   "tags": [],
+   "tags": [
+    "indent",
+    "ready",
+    "stock status",
+    "kirim sebagian",
+    "backorder",
+    "penawaran"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_sales",
-    "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_supply",
-    "clickerp_roles.role_supply_manager",
-    "clickerp_roles.role_warehouse"
+    "sales_team.group_sale_salesman",
+    "purchase.group_purchase_user",
+    "stock.group_stock_user"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "partial",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Penawaran draf mana pun yang berisi satu barang bertuliskan Ready dan satu barang bertuliskan Indent di kolom Stock Status.",
+   "last_verified_at": "2026-12-26",
    "menu_paths": [
-    "Penjualan ▸ Order ▸ Penawaran"
+    "Penjualan ▸ Order ▸ Penawaran",
+    "Penjualan ▸ Order ▸ Order"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "slb l2 01 satu penawaran berisi barang ready dan indent pelanggan mengira semua dikirim bersamaan padahal sebagian masih diimpor sales b2b industri purchasing sourcing gudang logistik penjualan order clickerp quotation sale stock and warehouse management"
+   "deep_links": [
+    {
+     "label": "Buka Penawaran",
+     "url": "/odoo/sales",
+     "required_permissions": [
+      "clickerp_roles.group_business_view",
+      "sales_team.group_sale_salesman"
+     ],
+     "menu_xmlid": "sale.menu_sale_quotations",
+     "action_xmlid": "sale.action_quotations_with_onboarding"
+    },
+    {
+     "label": "Buka Order Penjualan",
+     "url": "/odoo/orders",
+     "required_permissions": [
+      "clickerp_roles.group_business_view",
+      "sales_team.group_sale_salesman"
+     ],
+     "menu_xmlid": "sale.menu_sale_order",
+     "action_xmlid": "sale.action_orders"
+    }
+   ],
+   "friction": {
+    "friction_level": "smooth",
+    "current_step_count": 6,
+    "automation_potential": "partial",
+    "friction_refs": []
+   },
+   "searchable_text": "slb l2 01 satu penawaran berisi barang ready dan indent pelanggan mengira semua dikirim bersamaan padahal sebagian masih diimpor beri tahu mana yang bisa sekarang menunggu impor lalu pastikan gudang mengirim sesuai janji itu sales b2b industri purchasing sourcing logistik stock status kirim backorder penjualan order clickerp quotation sale and warehouse management dikerjakan oleh staf dibantu pembelian kapan tiba bertahap dipakai saat memesan beberapa tidak semuanya ada di harus sudah draf produk jumlahnya hasil akhir datang dulu dengan urutan sama sebuah pabrik tiga alat dua tersedia lagi penawarannya tanpa penjelasan apa pun minggu berikutnya dus bagian penerimaan menolak menandatangani karena menurut mereka barangnya kurang 1 buka lebih dari 2 baca kolom setiap baris cari bertuliskan atau gabungan keduanya 3 naikkan kuantitas sampai melewati stoknya tulisannya berubah menjadi sisanya kembalikan setelah selesai isi tab detail contohnya 7 18 hari berarti tujuh unit tanyakan ke siap sekaligus 4 bila info lainnya ubah kebijakan pengiriman ketika boleh biarkan secepatnya pesanan tertunda 5 klik emailnya tulis kalimat menyebut menyusul kira 6 setuju konfirmasi diaktifkan tombol baru tampil anda mengklik minta penagihan menyetujui datanya estafet pengirimannya muncul inventaris jumlah disisihkan untuk memilih buat sehingga tersendiri kabari bahwa indentnya ditunggu beserta tanggal janjikan dihitung sendiri stok bebas lain lama diambil data produknya angkanya terasa salah memperbaikinya bukan selama terjual tetap walaupun kali nomor pesanannya terjadi penyebab dilakukan kemarin ini terpakai dikonfirmasi sebelum mengonfirmasi tawarkan kirimannya dijelaskan balas daftar tanggalnya ikut tertahan kebijakannya sepakati ulang mundur pemasok pengapalan terlambat juga menjawab jawaban email"
   },
   {
    "id": "SLB-L2-02",
    "title": "Pelanggan minta termin lebih panjang atau DP lebih kecil dari standar",
-   "summary": "Sales menjanjikan termin 60 hari tanpa persetujuan, dan Finance baru tahu saat menagih.",
+   "summary": "Tulis termin dan DP yang diminta pelanggan di penawaran, lalu minta keputusan penyetuju sebelum menjanjikannya.",
    "problem": "Sales menjanjikan termin 60 hari tanpa persetujuan, dan Finance baru tahu saat menagih.",
    "primary_role": "sales-b2b",
    "related_roles": [
@@ -924,39 +956,69 @@
     "clickerp_sale_control",
     "clickerp_approvals"
    ],
-   "tags": [],
+   "tags": [
+    "termin",
+    "tempo",
+    "DP",
+    "uang muka",
+    "persetujuan",
+    "piutang",
+    "penawaran"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_accountant",
-    "clickerp_roles.role_admin",
-    "clickerp_roles.role_director",
-    "clickerp_roles.role_finance_manager",
-    "clickerp_roles.role_hr_manager",
-    "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_sales",
-    "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply_manager"
+    "sales_team.group_sale_salesman",
+    "clickerp_sale_control.group_terms_approver"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "active",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Penawaran draf mana pun milik Anda. Ubah termin pembayarannya menjadi 30 hari untuk melihat peringatannya, lalu kembalikan.",
+   "last_verified_at": "2026-12-26",
    "menu_paths": [
     "Penjualan ▸ Order ▸ Penawaran",
     "Penjualan ▸ Order ▸ Pengajuan Syarat Khusus"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "slb l2 02 pelanggan minta termin lebih panjang atau dp kecil dari standar sales menjanjikan 60 hari tanpa persetujuan dan finance baru tahu saat menagih b2b industri manajer direksi ar ap tax penjualan order penawaran pengajuan syarat khusus clickerp sale control approvals kendali"
+   "deep_links": [
+    {
+     "label": "Buka Penawaran",
+     "url": "/odoo/sales",
+     "required_permissions": [
+      "clickerp_roles.group_business_view",
+      "sales_team.group_sale_salesman"
+     ],
+     "menu_xmlid": "sale.menu_sale_quotations",
+     "action_xmlid": "sale.action_quotations_with_onboarding"
+    },
+    {
+     "label": "Buka Pengajuan Syarat Khusus",
+     "url": "/odoo/action-clickerp_sale_control.action_exception",
+     "required_permissions": [
+      "clickerp_roles.group_business_view",
+      "clickerp_sale_control.group_terms_approver",
+      "sales_team.group_sale_salesman"
+     ],
+     "menu_xmlid": "clickerp_sale_control.menu_exception",
+     "action_xmlid": "clickerp_sale_control.action_exception"
+    }
+   ],
+   "friction": {
+    "friction_level": "moderate",
+    "current_step_count": 5,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-DP-01",
+     "FRIC-SO-06"
+    ]
+   },
+   "searchable_text": "slb l2 02 pelanggan minta termin lebih panjang atau dp kecil dari standar sales menjanjikan 60 hari tanpa persetujuan dan finance baru tahu saat menagih tulis yang diminta di penawaran lalu keputusan penyetuju sebelum menjanjikannya b2b industri manajer direksi ar ap tax tempo uang muka piutang penjualan order pengajuan syarat khusus clickerp sale control approvals kendali dikerjakan oleh staf dibantu biasanya keuangan dipakai bayar lama harus sudah ada draf berisi produk harga hasil akhir nya disetujui tercatat alasannya penawarannya boleh dikirim meminta setelah barang tiba langsung mengiyakan supaya pesanannya tidak lari dua minggu pengiriman seperti biasa menunjukkan janji chat uangnya masuk bulan kemudian padahal pemasok dibayar ini 1 buka satu milik anda 2 ubah pembayaran menjadi 30 simpan muncul pita perlu menyebut standarnya 3 klik ajukan untuk melihat isiannya batal 4 kembalikan terminnya semula pitanya hilang sendiri isi persis permintaan baca atasnya bila syaratnya masih dalam batas alasan tunggu keputusannya ke cukup bilang permintaannya sedang diproses 5 kirim estafet pekerjaan saya sana tampil belum lunas lewat jatuh pilih setujui tolak dengan catatan terbawa fakturnya jadi tanggal penagihannya sesuai tertahan bisa dikonfirmasi tetap disimpan diatur perusahaan konfigurasi tertentu punya kontaknya mengubahnya hanya berlaku diajukan totalnya naik pelanggannya diganti pengajuannya gugur lagi pemohon memutuskan selama atasan juga diskon terpisah menawar pakai help 04 terjadi penyebab dilakukan ditolak luar diubah sesudahnya terbaru terkirim berubah buat revisi pesanan salah mengajukan angkanya keliru lihat tarik risikonya terlalu besar catatannya tawarkan pendek pdf sama dibicarakan keluar"
   },
   {
    "id": "SLB-L2-03",
    "title": "Jumlah pesanan di bawah minimum pembelian (MOQ)",
-   "summary": "Pelanggan minta 2 unit, padahal pemasok hanya melayani minimal 5 unit.",
+   "summary": "Kenali jumlah yang di bawah minimum pesanan, tawarkan jalan keluarnya ke pelanggan, dan ajukan pengecualian bila memang perlu.",
    "problem": "Pelanggan minta 2 unit, padahal pemasok hanya melayani minimal 5 unit.",
    "primary_role": "sales-b2b",
    "related_roles": [
@@ -970,34 +1032,59 @@
     "clickerp_sale_control",
     "clickerp_approvals"
    ],
-   "tags": [],
+   "tags": [
+    "MOQ",
+    "minimum pesanan",
+    "jumlah minimum",
+    "persetujuan",
+    "penawaran"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_admin",
-    "clickerp_roles.role_director",
-    "clickerp_roles.role_finance_manager",
-    "clickerp_roles.role_hr_manager",
-    "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_sales",
-    "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply",
-    "clickerp_roles.role_supply_manager"
+    "sales_team.group_sale_salesman",
+    "clickerp_sale_control.group_terms_approver"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "active",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Produk di data latihan belum punya minimum pesanan. Minta Manajer Pembelian & Gudang mengisi Minimum Pesanan di satu produk untuk mencobanya.",
+   "last_verified_at": "2026-12-26",
    "menu_paths": [
     "Penjualan ▸ Order ▸ Penawaran",
     "Penjualan ▸ Order ▸ Pengajuan Syarat Khusus"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "slb l2 03 jumlah pesanan di bawah minimum pembelian moq pelanggan minta 2 unit padahal pemasok hanya melayani minimal 5 sales b2b industri manajer direksi purchasing sourcing penjualan order penawaran pengajuan syarat khusus clickerp sale control approvals kendali persetujuan"
+   "deep_links": [
+    {
+     "label": "Buka Penawaran",
+     "url": "/odoo/sales",
+     "required_permissions": [
+      "clickerp_roles.group_business_view",
+      "sales_team.group_sale_salesman"
+     ],
+     "menu_xmlid": "sale.menu_sale_quotations",
+     "action_xmlid": "sale.action_quotations_with_onboarding"
+    },
+    {
+     "label": "Buka Pengajuan Syarat Khusus",
+     "url": "/odoo/action-clickerp_sale_control.action_exception",
+     "required_permissions": [
+      "clickerp_roles.group_business_view",
+      "clickerp_sale_control.group_terms_approver",
+      "sales_team.group_sale_salesman"
+     ],
+     "menu_xmlid": "clickerp_sale_control.menu_exception",
+     "action_xmlid": "clickerp_sale_control.action_exception"
+    }
+   ],
+   "friction": {
+    "friction_level": "smooth",
+    "current_step_count": 5,
+    "automation_potential": "partial",
+    "friction_refs": []
+   },
+   "searchable_text": "slb l2 03 jumlah pesanan di bawah minimum pembelian moq pelanggan minta 2 unit padahal pemasok hanya melayani minimal 5 kenali yang tawarkan jalan keluarnya ke dan ajukan pengecualian bila memang perlu sales b2b industri manajer direksi purchasing sourcing persetujuan penawaran penjualan order pengajuan syarat khusus clickerp sale control approvals kendali dikerjakan oleh staf dibantu penyetuju dipakai saat memesan lebih sedikit dari terkecil dilayani harus sudah ada produknya diisi gudang hasil akhir jumlahnya dinaikkan atau pengecualiannya disetujui dulu butuh sensor menawarkan pesanannya dikonfirmasi ketika menjawab perusahaan memilih membeli menyimpan 3 belum tentu laku membatalkan dijanjikan 1 mengisi tab satu produk latihan buat draf untuk itu dengan lalu simpan pitanya menyebut diminta naikkan menjadi hilang 4 setelah selesai angka minimumnya dikosongkan lagi isi sesuai permintaan baca tertulis jangan kirim menaikkan sampai sering kali harga satuannya juga baik setuju ubah langsung tetap kecil tanya apakah mau mengecualikan sisanya bisa lain klik tulis jawaban alasan estafet daftar tampil pertimbangkan siapa menanggung sisa barangnya sebelum setujui beri tahu bahwa ini supaya mereka tidak biasa dikirim tanpa pernah tertahan anda pemasoknya punya angkanya berlaku diajukan diubah masih mencapai diperlukan terjadi penyebab dilakukan pita tetapi menolak mengisinya terulang muncul stok semua diambil gugur sendiri terakhir menunggu keputusan membuka permintaannya hubungi penyetujunya menjanjikan ditawari soal barang"
   },
   {
    "id": "SLB-L2-04",
@@ -1914,7 +2001,7 @@
   {
    "id": "ADS-L2-01",
    "title": "Tagih ke kantor pusat, kirim ke lokasi proyek",
-   "summary": "Barang dikirim ke alamat penagihan karena alamat proyek hanya ditulis di catatan.",
+   "summary": "Simpan alamat proyek sebagai alamat pengiriman di kontak pelanggan, lalu pilih di pesanan supaya tagihan dan barang tidak tertukar.",
    "problem": "Barang dikirim ke alamat penagihan karena alamat proyek hanya ditulis di catatan.",
    "primary_role": "admin-sales-cs",
    "related_roles": [
@@ -1929,37 +2016,66 @@
     "sale",
     "contacts"
    ],
-   "tags": [],
+   "tags": [
+    "alamat kirim",
+    "alamat proyek",
+    "alamat faktur",
+    "kantor pusat",
+    "pengiriman"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_accountant",
-    "clickerp_roles.role_finance_manager",
-    "clickerp_roles.role_sales_admin",
-    "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service",
-    "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply_manager",
-    "clickerp_roles.role_warehouse"
+    "sales_team.group_sale_salesman",
+    "stock.group_stock_user",
+    "account.group_account_invoice"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "partial",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Kontak perusahaan mana pun yang punya lebih dari satu lokasi. Tambahkan alamat proyek contoh, lalu arsipkan setelah selesai.",
+   "last_verified_at": "2026-12-26",
    "menu_paths": [
     "Kontak ▸ Kontak",
     "Penjualan ▸ Order ▸ Order"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "ads l2 01 tagih ke kantor pusat kirim lokasi proyek barang dikirim alamat penagihan karena hanya ditulis di catatan admin sales cs gudang logistik finance ar ap tax kontak penjualan order clickerp address sale contacts mesin engine"
+   "deep_links": [
+    {
+     "label": "Buka Kontak",
+     "url": "/odoo/contacts",
+     "required_permissions": [
+      "base.group_partner_manager",
+      "base.group_user_regular"
+     ],
+     "menu_xmlid": "contacts.res_partner_menu_contacts",
+     "action_xmlid": "contacts.action_contacts"
+    },
+    {
+     "label": "Buka Order Penjualan",
+     "url": "/odoo/orders",
+     "required_permissions": [
+      "clickerp_roles.group_business_view",
+      "sales_team.group_sale_salesman"
+     ],
+     "menu_xmlid": "sale.menu_sale_order",
+     "action_xmlid": "sale.action_orders"
+    }
+   ],
+   "friction": {
+    "friction_level": "moderate",
+    "current_step_count": 6,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-KTK-02"
+    ]
+   },
+   "searchable_text": "ads l2 01 tagih ke kantor pusat kirim lokasi proyek barang dikirim alamat penagihan karena hanya ditulis di catatan simpan sebagai pengiriman kontak pelanggan lalu pilih pesanan supaya tagihan dan tidak tertukar admin sales cs gudang logistik finance ar ap tax faktur penjualan order clickerp address sale contacts mesin engine dikerjakan oleh dibantu mengirim keuangan menagih dipakai saat ditujukan tetapi barangnya lain yang harus sudah ada perusahaan serta lengkap dengan nama telepon penerima hasil akhir surat jalan berkantor jakarta proyeknya karawang kolom kurir membaca bukan alat seberat 80 kilogram tiba lobi ongkos keduanya ditanggung sendiri 1 buka satu tab 2 klik tambahkan terkait baris atas jendelanya 3 isi alamatnya tutup 4 buat draf ketik itu muncul pilihan tersendiri periksa apakah bila belum pesanannya selagi masih isian tujuan sana biarkan diikuti tagihannya tetap induk 5 cocokkan 6 konfirmasi diaktifkan tombol baru tampil setelah anda mengklik minta menyetujui datanya estafet jalannya memakai kabari lokasinya punya jam terima atau perlu izin masuk fakturnya jadi npwp pajaknya berubah dinyalakan administrator konfigurasi pengaturan banyak lebih aman ini dibekukan dikonfirmasi mengubah sesudahnya bertipe terisi pelanggannya dipilih untuk beberapa selalu mana terpilih adalah terjadi penyebab dilakukan menuju salah sebelum hubungi keluar pengirimannya diperbaiki ikut beralamat perbaiki memeriksanya tersimpan sama"
   },
   {
    "id": "ADS-L2-02",
    "title": "Atur janji demo alat atau kunjungan ke ruang pamer",
-   "summary": "Jadwal demo bentrok dan calon pelanggan lupa datang.",
+   "summary": "Catat janji demo dengan petugas dan jam yang benar, pastikan jadwalnya kosong, lalu konfirmasi supaya semua orang mendapat pengingat.",
    "problem": "Jadwal demo bentrok dan calon pelanggan lupa datang.",
    "primary_role": "admin-sales-cs",
    "related_roles": [
@@ -1972,36 +2088,63 @@
    "modules": [
     "clickerp_appointment"
    ],
-   "tags": [],
+   "tags": [
+    "janji temu",
+    "demo alat",
+    "ruang pamer",
+    "kunjungan",
+    "jadwal",
+    "kalender"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_production",
-    "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_sales",
-    "clickerp_roles.role_sales_admin",
-    "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service",
-    "clickerp_roles.role_service_manager"
+    "clickerp_appointment.group_appointment_user"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "active",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Janji Temu ▸ Pemesanan, saringan Mendatang. Buat satu janji contoh dengan email Anda sendiri, lalu batalkan.",
+   "last_verified_at": "2026-12-26",
    "menu_paths": [
     "Janji Temu ▸ Pemesanan",
     "Janji Temu ▸ Janji Temu"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "ads l2 02 atur janji demo alat atau kunjungan ke ruang pamer jadwal bentrok dan calon pelanggan lupa datang admin sales cs b2b industri teknisi qc kalibrasi temu pemesanan clickerp appointment"
+   "deep_links": [
+    {
+     "label": "Buka Pemesanan",
+     "url": "/odoo/action-clickerp_appointment.action_booking",
+     "required_permissions": [
+      "clickerp_appointment.group_appointment_user"
+     ],
+     "menu_xmlid": "clickerp_appointment.menu_bookings",
+     "action_xmlid": "clickerp_appointment.action_booking"
+    },
+    {
+     "label": "Buka Jenis Janji Temu",
+     "url": "/odoo/action-clickerp_appointment.action_type",
+     "required_permissions": [
+      "clickerp_appointment.group_appointment_user"
+     ],
+     "menu_xmlid": "clickerp_appointment.menu_appointment_root",
+     "action_xmlid": "clickerp_appointment.action_type"
+    }
+   ],
+   "friction": {
+    "friction_level": "moderate",
+    "current_step_count": 6,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-JNJ-01"
+    ]
+   },
+   "searchable_text": "ads l2 02 atur janji demo alat atau kunjungan ke ruang pamer jadwal bentrok dan calon pelanggan lupa datang catat dengan petugas jam yang benar pastikan jadwalnya kosong lalu konfirmasi supaya semua orang mendapat pengingat admin sales cs b2b industri teknisi qc kalibrasi temu kalender pemesanan clickerp appointment dikerjakan oleh penjualan dibantu mendampingi menyiapkan dipakai saat ingin melihat alatnya bekerja sebelum membeli harus sudah ada jenis temunya misalnya di kantor serta nama email tamunya hasil akhir terkonfirmasi masuk petugasnya dua pukul sepuluh untuk sama satu dijanjikan lewat telepon chat teknisinya hanya salah satunya pulang tanpa apa tidak membalas pesan lagi 1 buka pakai saringan mendatang 2 klik baru pilih janjinya isi anda sendiri sebagai tamu 3 simpan lihat statusnya masih menunggu 4 batalkan tertinggal periksa apakah diminta cara termudah salin tautan share url kirim memilih bila mencatat mulai selesai tuan rumah yaitu jangan dikosongkan 5 6 beri tahu disiapkan estafet tampil mereka tulis kebutuhan menyala ditawari karena itu lebih aman daripada manual tautannya dipublikasikan pengelolanya pencatatan mengikuti ketik daftarnya dulu otomatis langsung begitu lain setelah dikonfirmasi terisi dikirim pengaturan tolak belum acaranya ikut hilang dari terjadi penyebab dilakukan dicatat daftar hubungi hari juga menerima alamat emailnya perbaiki kabari whatsapp lama memutuskan bereskan per pindah rencananya berubah buat punya"
   },
   {
    "id": "ADS-L2-03",
    "title": "Kirim teknisi ke lokasi pelanggan dari tiket keluhan",
-   "summary": "Teknisi butuh keterangan lengkap dari tiket, dan pelanggan butuh bukti pekerjaan selesai.",
+   "summary": "Buat tugas lapangan dari tiketnya, tunjuk teknisi dan jadwalnya, lalu tutup tiket setelah ada bukti tanda tangan pelanggan.",
    "problem": "Teknisi butuh keterangan lengkap dari tiket, dan pelanggan butuh bukti pekerjaan selesai.",
    "primary_role": "admin-sales-cs",
    "related_roles": [
@@ -2015,31 +2158,63 @@
     "clickerp_field_service",
     "clickerp_helpdesk"
    ],
-   "tags": [],
+   "tags": [
+    "teknisi",
+    "kunjungan",
+    "tiket",
+    "keluhan",
+    "tanda tangan",
+    "lembar kerja",
+    "layanan lapangan"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_production",
-    "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_sales",
-    "clickerp_roles.role_sales_admin",
-    "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service",
-    "clickerp_roles.role_service_manager"
+    "clickerp_helpdesk.group_helpdesk_user",
+    "project.group_project_user"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "partial",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Tiket mana pun yang sedang dikerjakan dan belum punya tugas lapangan. Buka saja, tidak perlu membuat tugasnya.",
+   "last_verified_at": "2026-12-26",
    "menu_paths": [
     "Helpdesk ▸ Tiket ▸ Tiket Saya",
     "Layanan Lapangan ▸ Tugas"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "ads l2 03 kirim teknisi ke lokasi pelanggan dari tiket keluhan butuh keterangan lengkap dan bukti pekerjaan selesai admin sales cs qc kalibrasi b2b industri helpdesk saya layanan lapangan tugas clickerp field service"
+   "deep_links": [
+    {
+     "label": "Buka Tiket Saya",
+     "url": "/odoo/action-clickerp_helpdesk.action_ticket_mine",
+     "required_permissions": [
+      "clickerp_helpdesk.group_helpdesk_user",
+      "clickerp_roles.group_business_view"
+     ],
+     "menu_xmlid": "clickerp_helpdesk.menu_my_tickets",
+     "action_xmlid": "clickerp_helpdesk.action_ticket_mine"
+    },
+    {
+     "label": "Buka Tugas Lapangan",
+     "url": "/odoo/action-clickerp_field_service.action_fsm_task",
+     "required_permissions": [
+      "project.group_project_user"
+     ],
+     "menu_xmlid": "clickerp_field_service.menu_fsm_root",
+     "action_xmlid": "clickerp_field_service.action_fsm_task"
+    }
+   ],
+   "friction": {
+    "friction_level": "moderate",
+    "current_step_count": 8,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-FSM-01",
+     "FRIC-TKT-01",
+     "FRIC-FSM-02"
+    ]
+   },
+   "searchable_text": "ads l2 03 kirim teknisi ke lokasi pelanggan dari tiket keluhan butuh keterangan lengkap dan bukti pekerjaan selesai buat tugas lapangan tiketnya tunjuk jadwalnya lalu tutup setelah ada tanda tangan admin sales cs qc kalibrasi b2b industri kunjungan lembar kerja layanan helpdesk saya clickerp field service dikerjakan oleh agen dibantu yang berangkat memegang pelanggannya dipakai saat tidak bisa diselesaikan lewat telepon atau chat harus sudah dengan nama benar hasil akhir ditandatangani ditutup mengeluh alat ukurnya menampilkan angka loncat hanya pesan tolong cek di pabrik a sampai sana ia tahu mana kabel penggantinya tertinggal menunggu kedua 1 buka satu lihat letak tombol 2 pilih 3 tab material lengkapi deskripsinya nomor seri gejala apa dicoba klik tugasnya terbuka judulnya ganti petugas menjadi awalnya tertulis adalah anda 4 isi jadwal mulai periksa alamat 5 mengklik timer bekerja mengisi barang terpakai 6 meminta layar penandatangannya 7 tandai 8 membuka lagi mengabari estafet navigasi peta kembali baca saran untuk bila biaya teruskan ditandai tanpa isian wajib orang bukan otomatis itu memberi kesempatan memastikan puas jawaban berpilihan sama persis pilihan tetap terhubung asalnya dibuka terjadi penyebab dilakukan melihat masih teknisinya ditolak belum disebut pesannya valid jawabannya diketik berbeda pilihannya ketik seperti tempat dikonfirmasi sehari sebelumnya ubah alatnya dibawa pulang diperbaiki tulis lanjutkan sebagai perbaikan bengkel akun minta membuat gejalanya deskripsi terisi sebelum hari dikabari"
   },
   {
    "id": "ADS-L3-01",
@@ -2441,7 +2616,7 @@
   {
    "id": "FIN-L2-01",
    "title": "Tagihan ber-PPN tanpa nomor Faktur Pajak: boleh dikreditkan atau tidak?",
-   "summary": "PPN masukan tidak ikut dikreditkan karena nomor Faktur Pajak lupa diisi.",
+   "summary": "Kenali tagihan ber-PPN yang belum punya nomor Faktur Pajak, isi nomor dan tanggalnya, lalu hitung ulang masa PPN-nya.",
    "problem": "PPN masukan tidak ikut dikreditkan karena nomor Faktur Pajak lupa diisi.",
    "primary_role": "finance",
    "related_roles": [
@@ -2454,33 +2629,76 @@
     "account",
     "clickerp_l10n_id_tax"
    ],
-   "tags": [],
+   "tags": [
+    "PPN masukan",
+    "faktur pajak",
+    "NSFP",
+    "kredit pajak",
+    "masa PPN",
+    "tagihan"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_accountant",
-    "clickerp_roles.role_finance_manager",
-    "clickerp_roles.role_supply",
-    "clickerp_roles.role_supply_manager"
+    "account.group_account_invoice",
+    "clickerp_l10n_id_tax.group_tax_user",
+    "purchase.group_purchase_user"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "active",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Pajak Indonesia ▸ Faktur Pajak. Baca kolom Kredit dan Catatan/Masalah tanpa mengubah apa pun.",
+   "last_verified_at": "2026-12-26",
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan",
-    "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Faktur Pajak"
+    "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Faktur Pajak",
+    "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Masa PPN"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "fin l2 01 tagihan ber ppn tanpa nomor faktur pajak boleh dikreditkan atau tidak masukan ikut karena lupa diisi finance ar ap tax purchasing sourcing keuangan akuntansi vendor indonesia account clickerp l10n id penagihan"
+   "deep_links": [
+    {
+     "label": "Buka Tagihan",
+     "url": "/odoo/vendor-bills",
+     "required_permissions": [
+      "account.group_account_invoice",
+      "account.group_account_readonly"
+     ],
+     "menu_xmlid": "account.menu_action_move_in_invoice_type",
+     "action_xmlid": "account.action_move_in_invoice"
+    },
+    {
+     "label": "Buka Faktur Pajak",
+     "url": "/odoo/action-clickerp_l10n_id_tax.action_tax_vat_line",
+     "required_permissions": [
+      "clickerp_l10n_id_tax.group_tax_user"
+     ],
+     "menu_xmlid": "clickerp_l10n_id_tax.menu_tax_vat_line",
+     "action_xmlid": "clickerp_l10n_id_tax.action_tax_vat_line"
+    },
+    {
+     "label": "Buka Masa PPN",
+     "url": "/odoo/action-clickerp_l10n_id_tax.action_tax_vat_period",
+     "required_permissions": [
+      "clickerp_l10n_id_tax.group_tax_user"
+     ],
+     "menu_xmlid": "clickerp_l10n_id_tax.menu_tax_vat_period",
+     "action_xmlid": "clickerp_l10n_id_tax.action_tax_vat_period"
+    }
+   ],
+   "friction": {
+    "friction_level": "moderate",
+    "current_step_count": 6,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-TAX-03"
+    ]
+   },
+   "searchable_text": "fin l2 01 tagihan ber ppn tanpa nomor faktur pajak boleh dikreditkan atau tidak masukan ikut karena lupa diisi kenali yang belum punya isi dan tanggalnya lalu hitung ulang masa nya finance ar ap tax purchasing sourcing nsfp kredit keuangan akuntansi vendor indonesia account clickerp l10n id penagihan dikerjakan oleh akuntan memegang dibantu pembelian meminta ke pemasok dipakai saat memuat tetapi pajaknya ada harus sudah tagihannya dari bila terbit hasil akhir di benar jelas alasannya masuk tanggal 28 segera dicatat menyusul seminggu kemudian lewat email tenggelam kotak dihitung masukannya mengurangi perusahaan membayar lebih besar seharusnya 1 buka baca kolom catatan masalah 2 satu tab lihat letak no seri 3 bulan berjalan hasilnya jangan menutup masanya catat seperti biasa pun direkam supaya jatuh temponya terlewat cari baris catatannya menyebut nomornya kosong itu daftar ditagih setelah diterima 4 persis dokumennya 5 sesuai klik pembukuan 6 pastikan barisnya kini dapat estafet kirim masih mereka menagih sebelum ditutup administrator semua beres olehnya otomatis disengaja kreditnya bisa dibuktikan menentukan dikosongkan sama ditolak dua kali memang ditandai membukanya hanya terjadi penyebab dilakukan tetap berikutnya terlambat menerbitkan fakturnya datang bicarakan dulu dengan mengubah pada dilaporkan jumlah digitnya salah cocokkan tanda titik strip kunjung mengirim pemasoknya bukan pengusaha kena lalai tanyakan statusnya pkp dokumen alasan tertulis"
   },
   {
    "id": "FIN-L2-02",
    "title": "Bayar jasa kalibrasi luar: potong PPh 23 dan terbitkan bukti potong",
-   "summary": "Jasa dibayar penuh karena bagian keuangan lupa memotong PPh.",
+   "summary": "Pilih objek pajak di baris tagihan jasa supaya PPh 23 terpotong sendiri, bayar sisanya, lalu terbitkan dan kirim bukti potongnya.",
    "problem": "Jasa dibayar penuh karena bagian keuangan lupa memotong PPh.",
    "primary_role": "finance",
    "related_roles": [
@@ -2494,37 +2712,65 @@
     "account",
     "clickerp_l10n_id_tax"
    ],
-   "tags": [],
+   "tags": [
+    "PPh 23",
+    "bukti potong",
+    "jasa",
+    "kalibrasi",
+    "NPWP",
+    "Coretax",
+    "tagihan"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_accountant",
-    "clickerp_roles.role_finance_manager",
-    "clickerp_roles.role_production",
-    "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_service",
-    "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply",
-    "clickerp_roles.role_supply_manager"
+    "account.group_account_invoice",
+    "clickerp_l10n_id_tax.group_tax_user",
+    "purchase.group_purchase_user"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "active",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Pajak Indonesia ▸ Bukti Potong PPh. Buka satu bukti yang sudah diterbitkan dan telusuri tagihannya.",
+   "last_verified_at": "2026-12-26",
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan",
     "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Bukti Potong PPh"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "fin l2 02 bayar jasa kalibrasi luar potong pph 23 dan terbitkan bukti dibayar penuh karena bagian keuangan lupa memotong finance ar ap tax teknisi qc purchasing sourcing akuntansi vendor tagihan pajak indonesia account clickerp l10n id penagihan"
+   "deep_links": [
+    {
+     "label": "Buka Tagihan",
+     "url": "/odoo/vendor-bills",
+     "required_permissions": [
+      "account.group_account_invoice",
+      "account.group_account_readonly"
+     ],
+     "menu_xmlid": "account.menu_action_move_in_invoice_type",
+     "action_xmlid": "account.action_move_in_invoice"
+    },
+    {
+     "label": "Buka Bukti Potong PPh",
+     "url": "/odoo/action-clickerp_l10n_id_tax.action_tax_withholding",
+     "required_permissions": [
+      "clickerp_l10n_id_tax.group_tax_user"
+     ],
+     "menu_xmlid": "clickerp_l10n_id_tax.menu_tax_withholding",
+     "action_xmlid": "clickerp_l10n_id_tax.action_tax_withholding"
+    }
+   ],
+   "friction": {
+    "friction_level": "smooth",
+    "current_step_count": 7,
+    "automation_potential": "partial",
+    "friction_refs": []
+   },
+   "searchable_text": "fin l2 02 bayar jasa kalibrasi luar potong pph 23 dan terbitkan bukti dibayar penuh karena bagian keuangan lupa memotong pilih objek pajak di baris tagihan supaya terpotong sendiri sisanya lalu kirim potongnya finance ar ap tax teknisi qc purchasing sourcing npwp coretax akuntansi vendor indonesia account clickerp l10n id penagihan dikerjakan oleh akuntan yang memegang dibantu memastikan jasanya selesai pembelian data pemasok dipakai saat berisi misalnya laboratorium atau perbaikan alat harus sudah ada nik nya kontak hasil akhir menerima bayaran setelah dipotong beserta menagih membayar seperti membeli barang bulan baru ketahuan bahwa tidak perusahaan tetap wajib menyetor meminta uangnya kembali dari itu mudah 1 buka satu diterbitkan 2 baca dpp tarif 3 tagihannya lihat kolom barisnya sisa berkurang pisahkan bila keduanya ditagih bersama sesuai teknik perawatan periksa pemasoknya 4 klik rekam dibuat sebagai draf sebesar potongan 5 jumlah ditawarkan 6 isinya 7 isi nomor dilaporkan cetak pdf ke estafet kosong minta sebelum direkam tanpa lebih tinggi tarifnya mengikuti untuk menjadi punya dihitung nilai ppn bukan total pilihan terakhir diingat produk sama terisi bisa selama masih terbit membatalkan mengembalikan terjadi penyebab dilakukan terbayar diisi bicarakan dengan dikembalikan berikutnya padahal belum dicatat batalkan buktinya ulang ditolak digit salah perbaiki perlu diperbaiki mengunci menolak surat keterangan bebas suratnya tanyakan administrator merekam setiap dikurangi dikirim"
   },
   {
    "id": "FIN-L2-03",
    "title": "Bayar banyak pemasok sekaligus lewat satu berkas bank",
-   "summary": "Puluhan transfer diketik satu per satu di situs bank dan nomor rekeningnya rawan salah.",
+   "summary": "Kumpulkan pembayaran pemasok ke satu batch, periksa rekening penerimanya, lalu unggah berkasnya ke internet banking.",
    "problem": "Puluhan transfer diketik satu per satu di situs bank dan nomor rekeningnya rawan salah.",
    "primary_role": "finance",
    "related_roles": [
@@ -2536,33 +2782,70 @@
    "modules": [
     "clickerp_payment_batch"
    ],
-   "tags": [],
+   "tags": [
+    "pembayaran batch",
+    "transfer massal",
+    "berkas bank",
+    "rekening pemasok",
+    "internet banking"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_accountant",
-    "clickerp_roles.role_admin",
-    "clickerp_roles.role_director",
-    "clickerp_roles.role_finance_manager",
-    "clickerp_roles.role_hr_manager",
-    "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply_manager"
+    "account.group_account_invoice"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "partial",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Vendor ▸ Pembayaran Batch. Buka satu batch yang sudah direkonsiliasi dan lihat isinya.",
+   "last_verified_at": "2026-12-26",
    "menu_paths": [
+    "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan",
     "Keuangan & Akuntansi ▸ Vendor ▸ Pembayaran",
     "Keuangan & Akuntansi ▸ Vendor ▸ Pembayaran Batch"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "fin l2 03 bayar banyak pemasok sekaligus lewat satu berkas bank puluhan transfer diketik per di situs dan nomor rekeningnya rawan salah finance ar ap tax manajer direksi keuangan akuntansi vendor pembayaran batch clickerp payment"
+   "deep_links": [
+    {
+     "label": "Buka Tagihan",
+     "url": "/odoo/vendor-bills",
+     "required_permissions": [
+      "account.group_account_invoice",
+      "account.group_account_readonly"
+     ],
+     "menu_xmlid": "account.menu_action_move_in_invoice_type",
+     "action_xmlid": "account.action_move_in_invoice"
+    },
+    {
+     "label": "Buka Pembayaran Vendor",
+     "url": "/odoo/vendor-payments",
+     "required_permissions": [
+      "account.group_account_invoice",
+      "account.group_account_readonly"
+     ],
+     "menu_xmlid": "account.menu_action_account_payments_payable",
+     "action_xmlid": "account.action_account_payments_payable"
+    },
+    {
+     "label": "Buka Pembayaran Batch",
+     "url": "/odoo/action-clickerp_payment_batch.action_batch_payment_outbound",
+     "required_permissions": [
+      "account.group_account_invoice",
+      "account.group_account_readonly"
+     ],
+     "menu_xmlid": "clickerp_payment_batch.menu_batch_payment_outbound",
+     "action_xmlid": "clickerp_payment_batch.action_batch_payment_outbound"
+    }
+   ],
+   "friction": {
+    "friction_level": "moderate",
+    "current_step_count": 8,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-BANK-05"
+    ]
+   },
+   "searchable_text": "fin l2 03 bayar banyak pemasok sekaligus lewat satu berkas bank puluhan transfer diketik per di situs dan nomor rekeningnya rawan salah kumpulkan pembayaran ke batch periksa rekening penerimanya lalu unggah berkasnya internet banking finance ar ap tax manajer direksi massal keuangan akuntansi vendor tagihan clickerp payment dikerjakan oleh akuntan yang menyiapkan dibantu menyetujui melepas transfernya dipakai saat ada jatuh tempo pada hari sama harus sudah direkam setiap hasil akhir berisi semua pembayarannya tercatat kamis tiga puluh dibayar nama jumlahnya 22 dua angka tertukar uangnya masuk orang lain pemasoknya menagih lagi 1 buka pilih direkonsiliasi 2 cocokkan jumlah dengan dalamnya 3 lihat format file jangan membuat akan klik metode untuk semuanya centang baru dibuat 4 tindakan buat 5 daftarnya kosong lengkapi dulu 6 diterima anda 7 validasi nya menjadi dikirim 8 unduh estafet banyaknya lepaskan tidak mengirim uang adalah kembali setelah mutasi digabung melunasi help l3 01 mata berbeda dipisah hanya bisa supaya ditransfer kali iso 20022 meminta perusahaan penerima terkunci mengembalikannya draf administrator alasan pernyataan bahwa belum memproses persetujuan diwajibkan sebelum mengikuti aturan terjadi penyebab dilakukan ditolak atau kedua sisanya menolak formatnya sesuai minta dikembalikan bila isinya diubah hilang terhapus diunggah ulang ekspor pastikan lama sempat gagal berhasil tutup mengunggah seluruh saja diperbaiki tiba berubah jadi penipuan telepon kenal mengubahnya baris punya dicocokkan"
   },
   {
    "id": "FIN-L3-01",
@@ -2903,7 +3186,7 @@
   {
    "id": "PUR-L2-01",
    "title": "Harga pemasok bertingkat dan ada pesanan minimum",
-   "summary": "Harga untuk 1 unit dan 20 unit berbeda, tetapi yang dipakai harga lama di obrolan.",
+   "summary": "Catat harga pemasok per tingkat jumlah beserta minimum pesannya, verifikasi, lalu biarkan pesanan pembelian memakai harga yang tepat.",
    "problem": "Harga untuk 1 unit dan 20 unit berbeda, tetapi yang dipakai harga lama di obrolan.",
    "primary_role": "purchasing",
    "related_roles": [
@@ -2915,33 +3198,77 @@
    "modules": [
     "clickerp_pi_sourcing"
    ],
-   "tags": [],
+   "tags": [
+    "harga bertingkat",
+    "MOQ",
+    "minimum pesan",
+    "kutipan pemasok",
+    "harga beli",
+    "tingkat harga"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_sales",
-    "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_supply",
-    "clickerp_roles.role_supply_manager"
+    "clickerp_pi_core.group_pi_cost",
+    "purchase.group_purchase_user"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "active",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Sourcing ▸ Harga Beli per Produk. Cari produk yang punya lebih dari satu Jumlah Minimal.",
+   "last_verified_at": "2026-12-26",
    "menu_paths": [
     "Produk Intelijen ▸ Sourcing ▸ Kutipan Pemasok",
-    "Produk Intelijen ▸ Sourcing ▸ Harga Beli per Produk"
+    "Produk Intelijen ▸ Sourcing ▸ Harga Beli per Produk",
+    "Pembelian ▸ Order ▸ Permintaan Penawaran"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "pur l2 01 harga pemasok bertingkat dan ada pesanan minimum untuk 1 unit 20 berbeda tetapi yang dipakai lama di obrolan purchasing sourcing sales b2b industri produk intelijen kutipan beli per clickerp pi product intelligence verifikasi biaya"
+   "deep_links": [
+    {
+     "label": "Buka Kutipan Pemasok",
+     "url": "/odoo/action-clickerp_pi_sourcing.action_pi_quotation",
+     "required_permissions": [
+      "clickerp_pi_core.group_pi_cost"
+     ],
+     "menu_xmlid": "clickerp_pi_sourcing.menu_pi_quotation",
+     "action_xmlid": "clickerp_pi_sourcing.action_pi_quotation"
+    },
+    {
+     "label": "Buka Harga Beli per Produk",
+     "url": "/odoo/action-clickerp_pi_sourcing.action_pi_quotation_line",
+     "required_permissions": [
+      "clickerp_pi_core.group_pi_cost"
+     ],
+     "menu_xmlid": "clickerp_pi_sourcing.menu_pi_quotation_line",
+     "action_xmlid": "clickerp_pi_sourcing.action_pi_quotation_line"
+    },
+    {
+     "label": "Buka Permintaan Penawaran",
+     "url": "/odoo/purchase",
+     "required_permissions": [
+      "clickerp_roles.group_business_view",
+      "purchase.group_purchase_manager",
+      "purchase.group_purchase_user"
+     ],
+     "menu_xmlid": "purchase.menu_purchase_rfq",
+     "action_xmlid": "purchase.purchase_rfq"
+    }
+   ],
+   "friction": {
+    "friction_level": "moderate",
+    "current_step_count": 7,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-PO-01",
+     "FRIC-PO-02"
+    ]
+   },
+   "searchable_text": "pur l2 01 harga pemasok bertingkat dan ada pesanan minimum untuk 1 unit 20 berbeda tetapi yang dipakai lama di obrolan catat per tingkat jumlah beserta pesannya verifikasi lalu biarkan pembelian memakai tepat purchasing sourcing sales b2b industri moq pesan kutipan beli produk intelijen order permintaan penawaran clickerp pi product intelligence biaya dikerjakan oleh staf dibantu penjualan menyebut dibutuhkan pelanggan saat memberi harus sudah dari produknya terdaftar hasil akhir semua tercatat sesuai jumlahnya menulis 900 dolar 780 minimal 5 diingat hanya angka bulan berikutnya 25 tetap dibeli dengan satuan selisihnya ribuan tidak sadar buka perhatikan kolom 2 satu masih berlaku bedakan klik baru pilih pemasoknya tempel isi emailnya isian cepat baca teks bila hasilnya kurang pas barisnya sendiri 3 buat baris setiap sama 4 lead time hari sampai bandingkan dokumen centang saya periksa 6 harganya mulai selama masa berlakunya 7 memesan ke itu pastikan tingkatnya bawah estafet sebutkan pada berapa turun sering bisa mengajak menambah beberapa mencapai pertama menentukan mana kedua batas terkecil diterima dipilih 10 50 terkunci setelah diverifikasi revisi supaya lamanya ditelusuri berhenti lewat melihat terjadi penyebab dilakukan belum dicatat atau kutipannya lengkapi lagi pesanannya menolak lihat sebelum mengirim pilihan barang ajukan dulu kandidat salah ketik perbaiki membatalkan penawarannya stok kursnya berubah tarik tulis alasannya punya kirim terisi tahu"
   },
   {
    "id": "PUR-L2-02",
    "title": "Hitung biaya mendarat alat impor dalam dolar",
-   "summary": "Harga jual dihitung dari harga pabrik saja; ongkos kirim dan bea masuk terlupa.",
+   "summary": "Tambahkan ongkos angkut, asuransi, dan bea masuk ke harga pabrik, minta Keuangan memeriksanya, lalu pakai angkanya untuk harga jual.",
    "problem": "Harga jual dihitung dari harga pabrik saja; ongkos kirim dan bea masuk terlupa.",
    "primary_role": "purchasing",
    "related_roles": [
@@ -2955,35 +3282,64 @@
     "clickerp_pi_sourcing",
     "clickerp_currency_rate"
    ],
-   "tags": [],
+   "tags": [
+    "biaya mendarat",
+    "landed cost",
+    "impor",
+    "kurs",
+    "bea masuk",
+    "freight",
+    "harga pokok"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_accountant",
-    "clickerp_roles.role_finance_manager",
-    "clickerp_roles.role_sales",
-    "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_supply",
-    "clickerp_roles.role_supply_manager"
+    "clickerp_pi_core.group_pi_cost"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "active",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Sourcing ▸ Analisis Biaya. Buka satu analisis yang sudah disetujui dan bandingkan harga kutipan dengan biaya mendaratnya.",
+   "last_verified_at": "2026-12-26",
    "menu_paths": [
-    "Produk Intelijen ▸ Sourcing ▸ Analisis Biaya",
-    "Produk Intelijen ▸ Sourcing ▸ Kutipan Pemasok"
+    "Produk Intelijen ▸ Sourcing ▸ Kutipan Pemasok",
+    "Produk Intelijen ▸ Sourcing ▸ Analisis Biaya"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "pur l2 02 hitung biaya mendarat alat impor dalam dolar harga jual dihitung dari pabrik saja ongkos kirim dan bea masuk terlupa purchasing sourcing finance ar ap tax sales b2b industri produk intelijen analisis kutipan pemasok clickerp pi currency rate product intelligence verifikasi kurs otomatis"
+   "deep_links": [
+    {
+     "label": "Buka Kutipan Pemasok",
+     "url": "/odoo/action-clickerp_pi_sourcing.action_pi_quotation",
+     "required_permissions": [
+      "clickerp_pi_core.group_pi_cost"
+     ],
+     "menu_xmlid": "clickerp_pi_sourcing.menu_pi_quotation",
+     "action_xmlid": "clickerp_pi_sourcing.action_pi_quotation"
+    },
+    {
+     "label": "Buka Analisis Biaya",
+     "url": "/odoo/action-clickerp_pi_sourcing.action_pi_cost",
+     "required_permissions": [
+      "clickerp_pi_core.group_pi_cost"
+     ],
+     "menu_xmlid": "clickerp_pi_sourcing.menu_pi_cost",
+     "action_xmlid": "clickerp_pi_sourcing.action_pi_cost"
+    }
+   ],
+   "friction": {
+    "friction_level": "moderate",
+    "current_step_count": 7,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-STK-01"
+    ]
+   },
+   "searchable_text": "pur l2 02 hitung biaya mendarat alat impor dalam dolar harga jual dihitung dari pabrik saja ongkos kirim dan bea masuk terlupa tambahkan angkut asuransi ke minta keuangan memeriksanya lalu pakai angkanya untuk purchasing sourcing finance ar ap tax sales b2b industri landed cost kurs freight pokok produk intelijen kutipan pemasok analisis clickerp pi currency rate product intelligence verifikasi otomatis dikerjakan oleh staf pembelian dibantu memeriksa tarif penjualan memakai hasilnya dipakai saat mata uang asing barangnya diimpor yang harus sudah ada diverifikasi hasil akhir per unit sampai di gudang rupiah disetujui 1 000 dikalikan ditambah laba ditawarkan pelanggan datang bersama tagihan kapal labanya habis sebelum keluar pelabuhan buka satu 2 tab komponen lihat mana bertanda ikut tidak 3 bandingkan dengan pemasoknya baris produknya klik periksa jumlah dasar perhitungan dibagi ini jadi isi benar akan dibeli kursnya terisi tabel lengkap tanggalnya 4 komponennya sesuai kode hs barang mirip salin terakhir 5 hilangkan tanda asumsi angka pasti biarkan pada masih perkiraan 6 baca ajukan 7 setelah versi penawaran supaya jualnya estafet permintaannya menu persetujuan menyetujui itu menutup impornya melihat bukan rincian biayanya ppn pph 22 karena bisa diperhitungkan kembali keduanya tetap tampil sebagai disiapkan 0 berarti belum diisi bebas nya manual wajib disertai alasan masa berlaku boleh melewati kutipannya diajukan terkunci bila berubah buat baru juga dua pasang terjadi penyebab dilakukan terlalu tinggi dasarnya sehingga ditanggung rendah muncul atau bergeser menawar ekspedisinya aman diperbarui sama analisisnya dikirim"
   },
   {
    "id": "PUR-L2-03",
    "title": "Minta harga ke tiga pemasok lalu bandingkan",
-   "summary": "Penawaran tiga pemasok disalin ke lembar kerja hanya untuk melihat mana yang termurah.",
+   "summary": "Kumpulkan harga beberapa pemasok dalam satu permintaan, bandingkan berdampingan, lalu catat mengapa yang satu dipilih.",
    "problem": "Penawaran tiga pemasok disalin ke lembar kerja hanya untuk melihat mana yang termurah.",
    "primary_role": "purchasing",
    "related_roles": [
@@ -2997,39 +3353,66 @@
     "purchase",
     "clickerp_pi_sourcing"
    ],
-   "tags": [],
+   "tags": [
+    "bandingkan pemasok",
+    "tiga pemasok",
+    "sourcing",
+    "discovery",
+    "harga beli",
+    "lead time"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_admin",
-    "clickerp_roles.role_director",
-    "clickerp_roles.role_finance_manager",
-    "clickerp_roles.role_hr_manager",
-    "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply",
-    "clickerp_roles.role_supply_manager",
-    "clickerp_roles.role_warehouse"
+    "clickerp_pi_core.group_pi_cost",
+    "purchase.group_purchase_user"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "partial",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Sourcing ▸ Permintaan Discovery. Buka satu yang sudah selesai dan baca tab Kandidat & Perbandingan.",
+   "last_verified_at": "2026-12-26",
    "menu_paths": [
     "Produk Intelijen ▸ Sourcing ▸ Permintaan Discovery",
     "Pembelian ▸ Order ▸ Permintaan Penawaran"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "pur l2 03 minta harga ke tiga pemasok lalu bandingkan penawaran disalin lembar kerja hanya untuk melihat mana yang termurah purchasing sourcing gudang logistik manajer direksi produk intelijen permintaan discovery pembelian order purchase clickerp pi product intelligence verifikasi biaya"
+   "deep_links": [
+    {
+     "label": "Buka Permintaan Discovery",
+     "url": "/odoo/action-clickerp_pi_sourcing.action_pi_discovery",
+     "required_permissions": [
+      "clickerp_pi_core.group_pi_user"
+     ],
+     "menu_xmlid": "clickerp_pi_sourcing.menu_pi_discovery",
+     "action_xmlid": "clickerp_pi_sourcing.action_pi_discovery"
+    },
+    {
+     "label": "Buka Permintaan Penawaran",
+     "url": "/odoo/purchase",
+     "required_permissions": [
+      "clickerp_roles.group_business_view",
+      "purchase.group_purchase_manager",
+      "purchase.group_purchase_user"
+     ],
+     "menu_xmlid": "purchase.menu_purchase_rfq",
+     "action_xmlid": "purchase.purchase_rfq"
+    }
+   ],
+   "friction": {
+    "friction_level": "moderate",
+    "current_step_count": 8,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-PO-01"
+    ]
+   },
+   "searchable_text": "pur l2 03 minta harga ke tiga pemasok lalu bandingkan penawaran disalin lembar kerja hanya untuk melihat mana yang termurah kumpulkan beberapa dalam satu permintaan berdampingan catat mengapa dipilih purchasing sourcing gudang logistik manajer direksi discovery beli lead time produk intelijen pembelian order purchase clickerp pi product intelligence verifikasi biaya dikerjakan oleh staf dibantu verifikator teknis kebutuhan stok dan dipakai saat cukup besar atau lamanya tidak lagi cocok harus sudah ada jelas barang apa berapa kapan hasil akhir terpilih dengan alasan bisa dibaca orang lain mengirim pdf email foto semuanya belakangan ketahuan harganya belum termasuk ongkos kirim garansinya bulan kerjanya ditemukan 1 buka selesai 2 di tab kandidat perbandingan mendarat unit hari garansi 3 baca pemilihannya klik baru isi dicari jumlah tenggat mulai cari syarat sama tambahkan baris setiap produknya boleh 4 kali penawarannya datang buat kutipan barisnya kutipannya tersambung sendiri ini 5 analisis barangnya diimpor supaya dibandingkan sampai 6 7 lama pilih terbaik 8 tulis alasannya selesaikan setelah itu pesanannya estafet menyatakan spesifikasinya adalah datasheet diminta persetujuan sebutkan nomor perbandingannya tanda tercepat terlama dihitung dari jadi tanpa ikut diselesaikan sebelum lulus murah tetapi bukan pilihan menolak tersimpan sehingga tahun depan perlu mengulang nol membuat pesanan tetap dibuat dikonfirmasi terjadi penyebab dilakukan biayanya ditolak teknisnya hubungi menjawab terlambat menjual siapa saja dihubungi putuskan bersama syaratnya berbeda beda permintaannya ulang diproduksi dipenuhi semua ditanya pabrik dipahami memilih"
   },
   {
    "id": "PUR-L2-04",
    "title": "Verifikasi spesifikasi datasheet sebelum alat ditawarkan",
-   "summary": "Angka akurasi disalin dari pemasok dan belum dicek; bila salah, brosur dan penawaran ikut salah.",
+   "summary": "Cocokkan angka spesifikasi dengan datasheet resmi, catat sumbernya, lalu minta Verifikator Teknis mengesahkannya sebelum dipakai menawar.",
    "problem": "Angka akurasi disalin dari pemasok dan belum dicek; bila salah, brosur dan penawaran ikut salah.",
    "primary_role": "purchasing",
    "related_roles": [
@@ -3042,33 +3425,71 @@
     "clickerp_pi_dossier",
     "clickerp_pi_core"
    ],
-   "tags": [],
+   "tags": [
+    "spesifikasi",
+    "datasheet",
+    "akurasi",
+    "verifikasi teknis",
+    "rentang ukur",
+    "dossier"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_admin",
-    "clickerp_roles.role_supply",
-    "clickerp_roles.role_supply_manager"
+    "clickerp_pi_core.group_pi_user"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "active",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Produk ▸ Spesifikasi Produk. Saringan Belum diverifikasi sudah menyala, jadi daftarnya langsung bisa dipakai berlatih membaca.",
+   "last_verified_at": "2026-12-26",
    "menu_paths": [
     "Produk Intelijen ▸ Produk ▸ Spesifikasi Produk",
     "Produk Intelijen ▸ Produk ▸ Dossier Produk",
     "Produk Intelijen ▸ Produk ▸ Verifikasi Teknis"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "pur l2 04 verifikasi spesifikasi datasheet sebelum alat ditawarkan angka akurasi disalin dari pemasok dan belum dicek bila salah brosur penawaran ikut purchasing sourcing it digital markom produk intelijen dossier teknis clickerp pi core product intelligence 360 inti"
+   "deep_links": [
+    {
+     "label": "Buka Spesifikasi Produk",
+     "url": "/odoo/action-clickerp_pi_dossier.action_pi_product_spec",
+     "required_permissions": [
+      "clickerp_pi_core.group_pi_user"
+     ],
+     "menu_xmlid": "clickerp_pi_dossier.menu_pi_spec",
+     "action_xmlid": "clickerp_pi_dossier.action_pi_product_spec"
+    },
+    {
+     "label": "Buka Dossier Produk",
+     "url": "/odoo/action-clickerp_pi_dossier.action_pi_dossier_products",
+     "required_permissions": [
+      "clickerp_pi_core.group_pi_user"
+     ],
+     "menu_xmlid": "clickerp_pi_dossier.menu_pi_dossier",
+     "action_xmlid": "clickerp_pi_dossier.action_pi_dossier_products"
+    },
+    {
+     "label": "Buka Verifikasi Teknis",
+     "url": "/odoo/action-clickerp_pi_core.action_pi_verification",
+     "required_permissions": [
+      "clickerp_pi_core.group_pi_user"
+     ],
+     "menu_xmlid": "clickerp_pi_core.menu_pi_verification",
+     "action_xmlid": "clickerp_pi_core.action_pi_verification"
+    }
+   ],
+   "friction": {
+    "friction_level": "smooth",
+    "current_step_count": 6,
+    "automation_potential": "partial",
+    "friction_refs": []
+   },
+   "searchable_text": "pur l2 04 verifikasi spesifikasi datasheet sebelum alat ditawarkan angka akurasi disalin dari pemasok dan belum dicek bila salah brosur penawaran ikut cocokkan dengan resmi catat sumbernya lalu minta verifikator teknis mengesahkannya dipakai menawar purchasing sourcing it digital markom rentang ukur dossier produk intelijen clickerp pi core product intelligence 360 inti dikerjakan oleh staf pembelian dibantu mengesahkan memakai angkanya di saat baru akan atau nya terbit versi yang harus sudah ada produknya pabrik hasil akhir spesifikasinya terverifikasi tercatat menulis 0 1 chat ke pabriknya menyebut alatnya ditolak uji terima pelanggan memegang anda sebagai buktinya buka tampil adalah diverifikasi 2 baca kolom satuan sumber pada beberapa baris 3 satu klik untuk melihat apa masih kurang simpan resminya lewat tombol dokumen supaya orang lain bisa memeriksanya cari setiap nilai minimum maksimum kondisi operasi 4 isi rujukannya misalnya halaman 5 mengklik barisnya 6 juga butuh kelulusan memutuskannya nyatakan lulus bersyarat gagal estafet sebutkan nama letak ia membandingkan bukan kabari setelah semuanya sebaiknya hanya mengisi berbeda sedangkan mengubah membatalkan verifikasinya itu disengaja diperiksa lagi luar batas wajar ketik koma tidak lolos menilai harga kelayakan jualnya terpisah terjadi penyebab dilakukan akun hilang lihat riwayat ulang membaca lama tipe pakai nomor tipenya satuannya periksa akurasinya memang dicantumkan kosongkan tanya jangan menebak terlanjur dicetak diketahui sales hari berubah saja diperbaiki help itm l3 01 tersimpan punya saringan tahu boleh"
   },
   {
    "id": "PUR-L2-05",
    "title": "Sertifikat kalibrasi bawaan produk hampir habis masa berlakunya",
-   "summary": "Sertifikat contoh untuk satu jenis produk segera kedaluwarsa dan harus diperbarui sebelum dipakai menawar.",
+   "summary": "Lihat dokumen produk yang segera berakhir, minta yang baru ke pemasok, lalu perbarui masa berlakunya sebelum dipakai menawar.",
    "problem": "Sertifikat contoh untuk satu jenis produk segera kedaluwarsa dan harus diperbarui sebelum dipakai menawar.",
    "primary_role": "purchasing",
    "related_roles": [
@@ -3082,27 +3503,57 @@
     "clickerp_pi_core",
     "clickerp_documents"
    ],
-   "tags": [],
+   "tags": [
+    "sertifikat kalibrasi",
+    "masa berlaku",
+    "kedaluwarsa",
+    "dokumen produk",
+    "revalidasi",
+    "pengingat"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_admin",
-    "clickerp_roles.role_supply",
-    "clickerp_roles.role_supply_manager"
+    "clickerp_pi_core.group_pi_purchasing",
+    "clickerp_pi_core.group_pi_product_admin"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "active",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Komersial ▸ Masa Berlaku & Revalidasi. Data latihan belum berisi sertifikat dengan masa berlaku, jadi atur satu contoh di produk mana pun.",
+   "last_verified_at": "2026-12-26",
    "menu_paths": [
     "Produk Intelijen ▸ Komersial ▸ Masa Berlaku & Revalidasi",
     "Produk Intelijen ▸ Produk ▸ Dossier Produk"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "pur l2 05 sertifikat kalibrasi bawaan produk hampir habis masa berlakunya contoh untuk satu jenis segera kedaluwarsa dan harus diperbarui sebelum dipakai menawar purchasing sourcing it digital markom intelijen komersial berlaku revalidasi dossier clickerp pi core documents product intelligence 360 inti dokumen"
+   "deep_links": [
+    {
+     "label": "Buka Masa Berlaku & Revalidasi",
+     "url": "/odoo/action-clickerp_pi_core.action_pi_validity",
+     "required_permissions": [
+      "clickerp_pi_core.group_pi_user"
+     ],
+     "menu_xmlid": "clickerp_pi_core.menu_pi_validity",
+     "action_xmlid": "clickerp_pi_core.action_pi_validity"
+    },
+    {
+     "label": "Buka Dossier Produk",
+     "url": "/odoo/action-clickerp_pi_dossier.action_pi_dossier_products",
+     "required_permissions": [
+      "clickerp_pi_core.group_pi_user"
+     ],
+     "menu_xmlid": "clickerp_pi_dossier.menu_pi_dossier",
+     "action_xmlid": "clickerp_pi_dossier.action_pi_dossier_products"
+    }
+   ],
+   "friction": {
+    "friction_level": "smooth",
+    "current_step_count": 6,
+    "automation_potential": "partial",
+    "friction_refs": []
+   },
+   "searchable_text": "pur l2 05 sertifikat kalibrasi bawaan produk hampir habis masa berlakunya contoh untuk satu jenis segera kedaluwarsa dan harus diperbarui sebelum dipakai menawar lihat dokumen yang berakhir minta baru ke pemasok lalu perbarui purchasing sourcing it digital markom berlaku revalidasi pengingat intelijen komersial dossier clickerp pi core documents product intelligence 360 inti dikerjakan oleh staf pembelian dibantu mengganti terpasang di materi saat mendekati tanggal akhirnya sudah ada sertifikatnya dengan diatur hasil akhir sales melampirkan tender panitia membaca tanggalnya lewat dua minggu penawarannya gugur pemeriksaan administrasi padahal harganya paling baik 1 buka klik tombol 2 unggah file pilih pdf dokumennya 3 simpan muncul atur 4 isi tiga dari sekarang statusnya pakai saringan atau tanggungan saya laboratoriumnya sebutkan nomor lamanya setelah diterima produknya periksa nama dalam bukan hanya berkasnya 5 kembali catatannya 6 sumbernya estafet kabari bila brosur situs halaman supaya ikut diganti pengingatnya empat kali 30 14 7 hari diingatkan adalah penanggung jawab catatan itu wajib punya ini menjadi tidak layak ditawarkan lama ditimpa membuat pengganti tersimpan sebagai riwayat sampai pada diisi milik unit alat mengikuti serinya daftar terjadi penyebab dilakukan belum diunggah jenisnya terlepas lagi sama sekali pernah masuk orang pindah jawabnya ganti datang lambat ternyata sah salah ditarik penerbitnya cabut tulis alasannya barunya benar tertulis perpanjangannya masih bekerja bagian"
   },
   {
    "id": "PUR-L3-01",
@@ -4374,7 +4825,7 @@
   {
    "id": "ITM-L1-01",
    "title": "Ubah chat permintaan brosur dari sales menjadi brief siap kerja",
-   "summary": "Permintaan datang lewat chat tanpa produk, ukuran, atau tenggat yang jelas.",
+   "summary": "Tempel chat dari sales, lengkapi yang kurang, lalu kunci brief-nya sebelum desain dimulai.",
    "problem": "Permintaan datang lewat chat tanpa produk, ukuran, atau tenggat yang jelas.",
    "primary_role": "it-markom",
    "related_roles": [
@@ -4388,30 +4839,56 @@
     "clickerp_pi_creative",
     "clickerp_pi_creative_inquiry"
    ],
-   "tags": [],
+   "tags": [
+    "brosur",
+    "brief",
+    "permintaan kreatif",
+    "desain",
+    "WhatsApp",
+    "markom"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_admin",
-    "clickerp_roles.role_sales",
-    "clickerp_roles.role_sales_admin",
-    "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service",
-    "clickerp_roles.role_service_manager"
+    "clickerp_pi_core.group_pi_user"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "active",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Kreatif ▸ Papan Permintaan Kreatif. Buka satu permintaan yang sedang direview dan baca brief-nya.",
+   "last_verified_at": "2026-12-26",
    "menu_paths": [
     "Produk Intelijen ▸ Kreatif ▸ Tempel Permintaan (WA/Email)",
     "Produk Intelijen ▸ Kreatif ▸ Papan Permintaan Kreatif"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "itm l1 01 ubah chat permintaan brosur dari sales menjadi brief siap kerja datang lewat tanpa produk ukuran atau tenggat yang jelas it digital markom b2b industri admin cs intelijen kreatif tempel wa email papan clickerp pi creative inquiry product intelligence studio komunikasi pemasaran jembatan"
+   "deep_links": [
+    {
+     "label": "Buka Tempel Permintaan",
+     "url": "/odoo/action-clickerp_pi_creative.action_pi_creative_paste",
+     "required_permissions": [
+      "clickerp_pi_core.group_pi_user"
+     ],
+     "menu_xmlid": "clickerp_pi_creative.menu_pi_creative_paste",
+     "action_xmlid": "clickerp_pi_creative.action_pi_creative_paste"
+    },
+    {
+     "label": "Buka Papan Permintaan Kreatif",
+     "url": "/odoo/action-clickerp_pi_creative.action_pi_creative_request",
+     "required_permissions": [
+      "clickerp_pi_core.group_pi_user"
+     ],
+     "menu_xmlid": "clickerp_pi_creative.menu_pi_creative_request",
+     "action_xmlid": "clickerp_pi_creative.action_pi_creative_request"
+    }
+   ],
+   "friction": {
+    "friction_level": "smooth",
+    "current_step_count": 7,
+    "automation_potential": "partial",
+    "friction_refs": []
+   },
+   "searchable_text": "itm l1 01 ubah chat permintaan brosur dari sales menjadi brief siap kerja datang lewat tanpa produk ukuran atau tenggat yang jelas tempel lengkapi kurang lalu kunci nya sebelum desain dimulai it digital markom b2b industri admin cs kreatif whatsapp intelijen wa email papan clickerp pi creative inquiry product intelligence studio komunikasi pemasaran jembatan dikerjakan oleh staf dibantu dan penjualan meminta materinya dipakai saat foto materi lain harus sudah ada pesan aslinya dimaksud terdaftar hasil akhir lengkap terkunci desainer masuk pukul empat sore tolong buatkan alat ukur kemarin ya urgent tidak nama tanggal menebak hasilnya ditolak dua kali pamerannya ketika versi ketiga jadi 1 buka 2 ketik a4 termometer inframerah untuk pameran 15 januari klik baca teks 3 lihat apa berhasil ditebak mana keyakinannya rendah 4 batal supaya membuat sungguhan salin di periksa judul jenis prioritasnya perbaiki buat isi audiens utama hal ini jarang disebut tanyakan ke peminta 5 isinya berubah tengah jalan 6 kembali permintaannya mulai produksi 7 setelah desainnya unggah tombol aset kirim review estafet ringkasan tenggatnya minta jawaban peninjau diperiksa boleh diserahkan tebakan dibuat aturan data sendiri ai pesannya dikirim pun minimal satu wajib terisi bisa dinyatakan diubah diam mengubahnya revisi sehingga semua orang tahu perubahan memuat harga ditahan sampai disetujui produknya terjadi penyebab dilakukan tertebak hanya menyebut tanya kode pilih kosong bilang secepatnya pasti acaranya masih tertahan menunggu belum penawaran aktif menyelesaikan harganya mengubah sepakati baru sama lagi pernah cari pakai duplikat utamanya menyetujui ringkasannya"
   },
   {
    "id": "ITM-L1-02",
@@ -7664,8 +8141,8 @@
    "E2E-L4-02"
   ],
   "/odoo/action-clickerp_field_service.action_fsm_task": [
-   "E2E-L4-02",
-   "ADS-L2-03"
+   "ADS-L2-03",
+   "E2E-L4-02"
   ],
   "/odoo/action-clickerp_helpdesk.action_ticket": [
    "ADS-L1-03",
@@ -7676,9 +8153,9 @@
   ],
   "/odoo/action-clickerp_helpdesk.action_ticket_mine": [
    "ADS-L1-03",
+   "ADS-L2-03",
    "ADS-L3-02",
-   "E2E-L4-02",
-   "ADS-L2-03"
+   "E2E-L4-02"
   ],
   "/odoo/action-clickerp_helpdesk.action_ticket_sla": [
    "ADS-L4-01"
@@ -7700,6 +8177,7 @@
    "FIN-L4-01"
   ],
   "/odoo/action-clickerp_l10n_id_tax.action_tax_vat_period": [
+   "FIN-L2-01",
    "FIN-L4-01"
   ],
   "/odoo/action-clickerp_l10n_id_tax.action_tax_withholding": [
@@ -7850,13 +8328,13 @@
   ],
   "/odoo/action-clickerp_pi_dossier.action_pi_dossier_products": [
    "E2E-L3-05",
-   "SLP-L1-01",
    "PUR-L2-04",
-   "PUR-L2-05"
+   "PUR-L2-05",
+   "SLP-L1-01"
   ],
   "/odoo/action-clickerp_pi_dossier.action_pi_product_spec": [
-   "SLP-L1-01",
-   "PUR-L2-04"
+   "PUR-L2-04",
+   "SLP-L1-01"
   ],
   "/odoo/action-clickerp_pi_dossier.action_pi_spec_impact": [
    "ITM-L3-02"
@@ -7877,20 +8355,20 @@
   ],
   "/odoo/action-clickerp_pi_sourcing.action_pi_cost": [
    "E2E-L3-02",
-   "PUR-L3-01",
-   "PUR-L2-02"
+   "PUR-L2-02",
+   "PUR-L3-01"
   ],
   "/odoo/action-clickerp_pi_sourcing.action_pi_discovery": [
    "E2E-L3-02",
    "E2E-L3-05",
-   "SLP-L3-01",
-   "PUR-L2-03"
+   "PUR-L2-03",
+   "SLP-L3-01"
   ],
   "/odoo/action-clickerp_pi_sourcing.action_pi_quotation": [
    "E2E-L3-02",
-   "PUR-L3-01",
    "PUR-L2-01",
-   "PUR-L2-02"
+   "PUR-L2-02",
+   "PUR-L3-01"
   ],
   "/odoo/action-clickerp_pi_sourcing.action_pi_quotation_line": [
    "PUR-L2-01"
@@ -7946,9 +8424,9 @@
   ],
   "/odoo/action-clickerp_sale_control.action_exception": [
    "E2E-L3-01",
-   "MGT-L4-02",
    "SLB-L2-02",
-   "SLB-L2-03"
+   "SLB-L2-03",
+   "MGT-L4-02"
   ],
   "/odoo/action-clickerp_sales_marketing_report.action_page_team": [
    "MGT-L4-03"
@@ -8014,8 +8492,8 @@
   ],
   "/odoo/contacts": [
    "ADS-L1-02",
-   "E2E-L3-06",
-   "ADS-L2-01"
+   "ADS-L2-01",
+   "E2E-L3-06"
   ],
   "/odoo/crm": [
    "SLP-L4-01"
@@ -8060,15 +8538,16 @@
    "PRD-L3-02"
   ],
   "/odoo/orders": [
+   "ADS-L2-01",
    "ADS-L3-01",
    "E2E-L3-01",
    "E2E-L3-03",
    "E2E-L3-04",
    "E2E-L3-06",
    "E2E-L4-01",
+   "SLB-L2-01",
    "SLB-L3-02",
-   "SLB-L3-03",
-   "ADS-L2-01"
+   "SLB-L3-03"
   ],
   "/odoo/pekerjaan-saya": [
    "MGT-L1-01",
@@ -8080,8 +8559,9 @@
   ],
   "/odoo/purchase": [
    "PUR-L1-01",
-   "MGT-L4-04",
-   "PUR-L2-03"
+   "PUR-L2-01",
+   "PUR-L2-03",
+   "MGT-L4-04"
   ],
   "/odoo/purchase-orders": [
    "E2E-L3-01",
@@ -8105,11 +8585,11 @@
    "E2E-L3-06",
    "E2E-L4-02",
    "SLB-L1-02",
-   "SLB-L2-04",
-   "SLB-L3-01",
    "SLB-L2-01",
    "SLB-L2-02",
-   "SLB-L2-03"
+   "SLB-L2-03",
+   "SLB-L2-04",
+   "SLB-L3-01"
   ],
   "/odoo/time-off-approval": [
    "HRG-L1-02"
@@ -8131,9 +8611,10 @@
    "E2E-L3-03",
    "E2E-L4-01",
    "FIN-L1-01",
-   "FIN-L3-01",
    "FIN-L2-01",
    "FIN-L2-02",
+   "FIN-L2-03",
+   "FIN-L3-01",
    "FIN-L4-03"
   ],
   "/odoo/vendor-payments": [

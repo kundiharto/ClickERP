@@ -1,4 +1,18 @@
+# PR_TERAKHIR — Variasi pekerjaan penjualan, keuangan, dan pembelian di Pusat Panduan (`docs/tutorials`, `clickerp_help`)
+
+Lima belas kasus baru untuk pekerjaan yang sering ditemui tetapi tidak persis sama setiap kali, misalnya penawaran berisi barang ready dan indent, termin yang lebih panjang dari standar, PPh 23 atas jasa, atau membandingkan tiga pemasok. Enam puluh lima dari 114 kasus kini tertulis.
+
+- **Isi.** Penjualan (SLB-L2-01 sampai 03), Admin Penjualan (ADS-L2-01 sampai 03), Keuangan (FIN-L2-01 sampai 03), Pembelian (PUR-L2-01 sampai 05), dan Markom (ITM-L1-01). Peran yang menerima estafetnya juga bisa membaca kasus yang menyangkut mereka.
+- **Tidak ada perubahan kode.** Hanya artikel, indeks, dan dokumen.
+- **SDM belum.** Sebelas kasusnya menunggu pekerjaan SDM yang sedang berjalan, supaya tidak ditulis dua kali.
+- **Hasil tes:** 20 tes server di `clickerp_help` di salinan data simulasi 2026, 0 gagal. Alat panduan 31 tes; `validate`, `tinjau --ketat`, dan `periksa_readme.py` lulus. Tes antarmuka di peramban tidak diulang karena kodenya tidak berubah.
+- **Dicoba:** alur utama setiap kasus dijalankan di salinan data simulasi 2026 dengan akun yang memegang satu peran, lewat fungsi yang sama dengan tombolnya. Nama tombol dan isian dicocokkan di layar. Hak baca dan tautan kelima belas kasus diperiksa dengan sebelas akun.
+- **Belum diuji:** email janji temu, unggah berkas ke bank, dan pelaporan Coretax sungguhan, serta sebagian jalan cadangan di tabel Jebakan Umum. Isinya belum dibaca orang yang mengerjakannya sehari-hari. Ketentuan pajaknya sebaiknya dibaca dulu oleh yang memegang pajak di perusahaan Anda.
+- **Pemasangan:** cadangkan database, lalu `-u clickerp_help` dan mulai ulang server. Tidak ada migrasi. Bila daftar peluang dipasang, salin ulang `_friction/` lalu jalankan `build-index`.
+
 # PR_TERAKHIR — Stock Status mengikuti stok, hari indent menjadi tanggal kirim (`clickerp_quotation`)
+
+**Digabung ke `master` dan dipasang di server utama 26 Desember 2026.**
 
 Penawaran bisa menulis Ready untuk barang yang sudah dipesan pelanggan lain, dan "Indent 45 hari" dijadwalkan kirim hari itu juga. Keduanya diperbaiki tanpa tombol tambahan.
 

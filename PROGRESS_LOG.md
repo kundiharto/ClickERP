@@ -256,6 +256,13 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - **Migrasi:** satu kolom baru (`paid_with_id`), tanpa skrip.
 - **Pelajaran:** field hitung di jendela yang belum tersimpan menerima rekaman sementara; gabungannya dengan hasil pencarian terhitung dua kali, jadi pakai `_origin` dan uji lewat `Form`. Status penerimaan dihitung ulang saat ada pembuangan, jadi jangan dijadikan syarat.
 
+## 2026-12-26 — Variasi pekerjaan penjualan, keuangan, dan pembelian, branch `docs/panduan-variasi`
+
+- **Isi ✅** 15 kasus: SLB-L2-01 sampai 03, ADS-L2-01 sampai 03, FIN-L2-01 sampai 03, PUR-L2-01 sampai 05, dan ITM-L1-01. Alur utamanya dijalankan di salinan data simulasi 2026 dengan akun satu peran.
+- **Belum:** 49 kasus, sebelas di antaranya milik SDM, dan pemeriksaan isi oleh orang yang mengerjakannya sehari-hari.
+- **Migrasi:** tidak ada.
+- **Pelajaran:** `master` bisa maju saat artikel ditulis. Samakan cabang dan ulangi `tinjau --ketat` sebelum menyajikan hasil, karena tombol yang disebut artikel bisa ikut berubah.
+
 ## 2026-12-26 — Stock Status mengikuti stok (FRIC-SO-02, FRIC-SO-03), branch `fix/penawaran-gagal-kirim`
 
 - **Stock Status ✅** Dihitung saat dibaca selama draf, dibekukan saat dikirim, dan pita kuning muncul bila barang yang dijanjikan ternyata habis. Stok sebagian disebut.
