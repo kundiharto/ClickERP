@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="cron_issue" model="ir.cron">
+        <field name="name">SDM: periksa masalah absensi</field>
+        <field name="model_id" ref="model_hcm_attendance_issue"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_sync()</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="nextcall" eval="(DateTime.now() + timedelta(days=1)).strftime('%Y-%m-%d 00:30:00')"/>
+    </record>
+    <record id="cron_annual" model="ir.cron">
+        <field name="name">SDM: beri hak cuti tahunan</field>
+        <field name="model_id" ref="clickerp_hcm.model_hcm_policy"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_annual()</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="nextcall" eval="(DateTime.now() + timedelta(days=1)).strftime('%Y-%m-%d 00:45:00')"/>
+    </record>
+</odoo>

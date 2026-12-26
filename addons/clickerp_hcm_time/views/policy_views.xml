@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_policy_form" model="ir.ui.view">
+        <field name="name">hcm.policy.form.time</field>
+        <field name="model">hcm.policy</field>
+        <field name="inherit_id" ref="clickerp_hcm.view_policy_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='offboarding']" position="before">
+                <page string="Absensi" name="attendance">
+                    <group>
+                        <group string="Koreksi dan Mesin Absen" name="correction">
+                            <field name="self_edit_lock"/>
+                            <field name="correction_days"/>
+                            <field name="day_cutoff" widget="float_time"/>
+                            <field name="punch_gap"/>
+                        </group>
+                        <group string="Yang Dipantau" name="watch">
+                            <field name="open_hours"/>
+                            <field name="late_repeat_count"/>
+                            <field name="late_repeat_days" invisible="not late_repeat_count"/>
+                        </group>
+                        <group string="Lokasi" name="location" colspan="2">
+                            <field name="location_mode" widget="radio"/>
+                            <field name="area_rule" widget="radio" invisible="location_mode != 'area'"/>
+                            <field name="location_notice" invisible="location_mode == 'off'"/>
+                        </group>
+                    </group>
+                    <field name="area_ids" invisible="location_mode != 'area'">
+                        <list editable="bottom"><field name="name"/><field name="latitude"/><field name="longitude"/><field name="radius"/><field name="department_ids" widget="many2many_tags" options="{'no_create': True}"/></list>
+                    </field>
+                </page>
+                <page string="Cuti" name="leave">
+                    <group>
+                        <group string="Hak Cuti Tahunan" name="annual">
+                            <field name="annual_type_id" options="{'no_create': True}"/>
+                            <field name="annual_days"/>
+                            <field name="annual_after_months"/>
+                            <field name="annual_prorate"/>
+                            <field name="carry_days"/>
+                            <field name="carry_month" invisible="not carry_days"/>
+                            <field name="annual_auto"/>
+                            <button name="action_give_annual" type="object" string="Beri Hak Cuti Tahun Ini" class="btn-secondary" colspan="2" invisible="not annual_type_id or annual_auto"/>
+                        </group>
+                        <group string="Persetujuan" name="approval">
+                            <field name="substitute_mode" widget="radio"/>
+                            <field name="leave_self_approve"/>
+                            <field name="team_leave_rule" widget="radio"/>
+                            <field name="team_leave_percent" invisible="team_leave_rule == 'off'"/>
+                            <field name="team_leave_min" invisible="team_leave_rule == 'off'"/>
+                        </group>
+                        <group string="Cuti Bersama" name="joint"><field name="joint_leave_rule" widget="radio"/></group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_policy_setup" model="ir.ui.view">
+        <field name="name">hcm.policy.setup.time</field>
+        <field name="model">hcm.policy</field>
+        <field name="inherit_id" ref="clickerp_hcm.view_policy_setup"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='step_offboarding']" position="before">
+                <div name="step_attendance" invisible="setup_step != 'attendance'">
+                    <h3>Bagaimana absensi dijaga?</h3>
+                    <p class="text-muted">Jam masuk, toleransi terlambat, dan potongannya tetap diatur di Kebijakan Penggajian. Di sini diatur cara membetulkan absensi dan pencatatan lokasinya.</p>
+                    <group>
+                        <field name="self_edit_lock"/>
+                        <field name="correction_days"/>
+                        <field name="location_mode" widget="radio"/>
+                        <field name="area_rule" widget="radio" invisible="location_mode != 'area'"/>
+                    </group>
+                    <field name="area_ids" invisible="location_mode != 'area'">
+                        <list editable="bottom"><field name="name"/><field name="latitude"/><field name="longitude"/><field name="radius"/></list>
+                    </field>
+                </div>
+                <div name="step_leave" invisible="setup_step != 'leave'">
+                    <h3>Berapa hak cutinya, dan siapa menggantikan persetujuan?</h3>
+                    <p class="text-muted">Selama penyetuju cuti, permintaan yang menunggunya diteruskan ke pengganti lalu kembali sendiri setelah ia masuk.</p>
+                    <group>
+                        <field name="annual_type_id" options="{'no_create': True}"/>
+                        <field name="annual_days"/>
+                        <field name="annual_after_months"/>
+                        <field name="carry_days"/>
+                        <field name="annual_auto"/>
+                        <field name="joint_leave_rule" widget="radio"/>
+                        <field name="substitute_mode" widget="radio"/>
+                        <field name="team_leave_rule" widget="radio"/>
+                        <field name="team_leave_percent" invisible="team_leave_rule == 'off'"/>
+                    </group>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

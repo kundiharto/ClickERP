@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_correction" name="Koreksi Absensi" parent="hr_attendance.menu_hr_attendance_root" action="action_correction" sequence="5"/>
+    <menuitem id="menu_issue" name="Masalah Absensi" parent="hr_attendance.menu_hr_attendance_view_attendances_management" action="action_issue" sequence="5"/>
+    <menuitem id="menu_import" name="Impor Mesin Absen" parent="hr_attendance.menu_hr_attendance_view_attendances_management" action="action_import" sequence="6"/>
+    <menuitem id="menu_holiday_load" name="Isi Hari Libur" parent="hr_holidays.menu_hr_holidays_configuration" action="action_holiday_load" sequence="1" groups="hr.group_hr_manager"/>
+</odoo>

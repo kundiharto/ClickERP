@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_correction_form" model="ir.ui.view">
+        <field name="name">hcm.attendance.correction.form</field>
+        <field name="model">hcm.attendance.correction</field>
+        <field name="arch" type="xml">
+            <form string="Koreksi Absensi">
+                <header>
+                    <button name="action_submit" type="object" string="Ajukan" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_approve" type="object" string="Setujui" class="btn-primary" invisible="not can_decide"/>
+                    <button name="action_refuse" type="object" string="Tolak" invisible="not can_decide"/>
+                    <button name="action_reset" type="object" string="Tarik ke Draf" invisible="state not in ('submitted', 'refused')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,submitted,approved"/>
+                </header>
+                <sheet>
+                    <field name="can_decide" invisible="1"/>
+                    <group>
+                        <group>
+                            <field name="employee_id" readonly="1" force_save="1" groups="!hr_attendance.group_hr_attendance_user"/>
+                            <field name="employee_id" readonly="state != 'draft'" options="{'no_create': True}" groups="hr_attendance.group_hr_attendance_user"/>
+                            <field name="date" readonly="state != 'draft'"/>
+                            <field name="recorded" invisible="state == 'approved'"/>
+                            <field name="before" invisible="state != 'approved'"/>
+                        </group>
+                        <group>
+                            <field name="hour_in" string="Seharusnya Masuk" widget="float_time" readonly="state != 'draft'"/>
+                            <field name="hour_out" string="Seharusnya Keluar" widget="float_time" readonly="state != 'draft'"/>
+                            <field name="reason" readonly="state != 'draft'" placeholder="Misalnya mesin absen mati"/>
+                            <field name="approver_id"/>
+                            <field name="refuse_reason" readonly="not can_decide" invisible="not can_decide and not refuse_reason"/>
+                            <field name="decided_by_id" invisible="not decided_by_id"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_correction_list" model="ir.ui.view">
+        <field name="name">hcm.attendance.correction.list</field>
+        <field name="model">hcm.attendance.correction</field>
+        <field name="arch" type="xml">
+            <list>
+                <header><button name="action_approve" type="object" string="Setujui"/></header>
+                <field name="date"/><field name="employee_id" widget="many2one_avatar_employee"/><field name="hour_in" widget="float_time"/><field name="hour_out" widget="float_time"/><field name="reason"/><field name="approver_id" optional="show"/>
+                <field name="state" widget="badge" decoration-info="state == 'submitted'" decoration-success="state == 'approved'" decoration-danger="state == 'refused'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_correction_search" model="ir.ui.view">
+        <field name="name">hcm.attendance.correction.search</field>
+        <field name="model">hcm.attendance.correction</field>
+        <field name="arch" type="xml">
+            <search><field name="employee_id"/>
+                <filter name="to_decide" string="Menunggu Saya" domain="[('can_decide', '=', True)]"/>
+                <filter name="mine" string="Koreksi Saya" domain="[('employee_id.user_id', '=', uid)]"/>
+                <separator/><filter name="submitted" string="Menunggu Atasan" domain="[('state', '=', 'submitted')]"/>
+                <separator/><filter name="period" string="Tanggal" date="date"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_correction" model="ir.actions.act_window">
+        <field name="name">Koreksi Absensi</field>
+        <field name="res_model">hcm.attendance.correction</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Belum ada koreksi absensi</p><p>Lupa absen atau mesinnya mati? Ajukan jam yang benar di sini. Setelah atasan menyetujui, absensinya dibetulkan sendiri.</p></field>
+    </record>
+</odoo>

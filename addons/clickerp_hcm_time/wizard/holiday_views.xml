@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_holiday_load" model="ir.ui.view">
+        <field name="name">hcm.holiday.load.form</field>
+        <field name="model">hcm.holiday.load</field>
+        <field name="arch" type="xml">
+            <form string="Isi Hari Libur">
+                <p class="text-muted">Tempel daftar libur dari surat keputusannya, satu baris per hari libur. Yang memuat kata “cuti bersama” dikenali sendiri.</p>
+                <group>
+                    <field name="text" placeholder="17 Agustus 2027 Hari Kemerdekaan&#10;24 dan 26 Desember 2027 Cuti Bersama Natal&#10;2028-01-01; Tahun Baru"/>
+                    <field name="source" placeholder="Nomor surat keputusan"/>
+                    <field name="joint_rule"/>
+                </group>
+                <div class="alert alert-warning" role="alert" invisible="not unread">Baris ini tidak terbaca: <field name="unread" readonly="1" nolabel="1"/></div>
+                <field name="line_ids" invisible="not line_ids"><list editable="bottom"><field name="date"/><field name="name"/><field name="kind"/></list></field>
+                <footer><button name="action_save" type="object" string="Simpan Hari Libur" class="btn-primary"/><button special="cancel" string="Batal"/></footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_holiday_load" model="ir.actions.act_window">
+        <field name="name">Isi Hari Libur</field>
+        <field name="res_model">hcm.holiday.load</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

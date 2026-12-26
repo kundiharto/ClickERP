@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_import_form" model="ir.ui.view">
+        <field name="name">hcm.attendance.import.form</field>
+        <field name="model">hcm.attendance.import</field>
+        <field name="arch" type="xml">
+            <form string="Impor Mesin Absen">
+                <header>
+                    <button name="action_import" type="object" string="Masukkan ke Absensi" class="btn-primary" invisible="state != 'draft' or not ready_count"/>
+                    <button name="action_check" type="object" string="Periksa Ulang" invisible="state != 'draft' or not id"/>
+                    <button name="action_errors" type="object" string="Unduh Baris Bermasalah" invisible="not error_count"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="file_name" invisible="1"/>
+                            <field name="file" filename="file_name" readonly="state != 'draft'" options="{'accepted_file_extensions': '.csv,.txt'}"/>
+                            <field name="date_order" readonly="state != 'draft'"/>
+                        </group>
+                        <group invisible="not id">
+                            <field name="ready_count" invisible="state != 'draft'"/>
+                            <field name="done_count" invisible="state != 'done'"/>
+                            <field name="duplicate_count"/>
+                            <field name="error_count"/>
+                        </group>
+                    </group>
+                    <field name="line_ids" invisible="not id">
+                        <list decoration-danger="state == 'error'" decoration-muted="state == 'duplicate'">
+                            <field name="row"/><field name="code"/><field name="employee_id"/><field name="date"/><field name="check_in"/><field name="check_out"/>
+                            <field name="state" widget="badge" decoration-info="state == 'ready'" decoration-success="state == 'done'" decoration-danger="state == 'error'"/><field name="message"/>
+                        </list>
+                    </field>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_import_list" model="ir.ui.view">
+        <field name="name">hcm.attendance.import.list</field>
+        <field name="model">hcm.attendance.import</field>
+        <field name="arch" type="xml">
+            <list><field name="create_date" string="Diunggah"/><field name="name"/><field name="create_uid" string="Oleh"/><field name="done_count"/><field name="error_count"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'"/></list>
+        </field>
+    </record>
+    <record id="action_import" model="ir.actions.act_window">
+        <field name="name">Impor Mesin Absen</field>
+        <field name="res_model">hcm.attendance.import</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Belum ada berkas mesin absen</p><p>Unggah CSV dari mesin sidik jari. Setiap barisnya diperiksa dulu, dan berkas yang sama boleh diunggah lagi tanpa menggandakan absensi.</p></field>
+    </record>
+</odoo>

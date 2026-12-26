@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Panduan pengguna (standar: docs/STANDAR_PANDUAN_PENGGUNA.md) -->
+    <record id="guide_hcm_import_screen" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_import_screen</field>
+        <field name="model_id" search="[('model', '=', 'hcm.attendance.import')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada berkas mesin absen</field>
+        <field name="body">Berkasnya diperiksa dulu sebelum masuk ke Absensi.</field>
+        <field name="steps">Klik “Baru”, pilih berkas CSV, lalu simpan.</field>
+    </record>
+    <record id="guide_hcm_import_ready" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_import_ready</field>
+        <field name="model_id" search="[('model', '=', 'hcm.attendance.import')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'draft')]</field>
+        <field name="level">action</field>
+        <field name="title">Berkas ini sudah diperiksa, belum masuk ke Absensi</field>
+        <field name="body">Baris yang sudah ada dilewati. Baris bermasalah bisa diperbaiki lalu diperiksa ulang.</field>
+        <field name="steps">Lihat baris berwarna merah dan alasannya.
+Klik “Masukkan ke Absensi”.</field>
+        <field name="highlight_buttons">action_import</field>
+    </record>
+    <record id="guide_hcm_import_done" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_import_done</field>
+        <field name="model_id" search="[('model', '=', 'hcm.attendance.import')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'done')]</field>
+        <field name="level">success</field>
+        <field name="title">Berkas ini sudah masuk ke Absensi</field>
+        <field name="body">Baris bermasalah tidak ikut masuk. Perbaiki lalu unggah lagi; yang sudah masuk tidak akan ganda.</field>
+    </record>
+    <record id="guide_hcm_correction_screen" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_correction_screen</field>
+        <field name="model_id" search="[('model', '=', 'hcm.attendance.correction')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada koreksi absensi</field>
+        <field name="body">Untuk lupa absen, mesin mati, atau bertugas di luar.</field>
+        <field name="steps">Klik “Baru”, pilih tanggalnya, betulkan jamnya, lalu klik “Ajukan”.</field>
+    </record>
+    <record id="guide_hcm_correction_draft" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_correction_draft</field>
+        <field name="model_id" search="[('model', '=', 'hcm.attendance.correction')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'draft')]</field>
+        <field name="level">action</field>
+        <field name="title">Koreksi ini belum diajukan</field>
+        <field name="body">Jamnya terisi dari yang tercatat. Ubah yang salah saja.</field>
+        <field name="steps">Tulis alasannya.
+Klik “Ajukan”.</field>
+        <field name="highlight_buttons">action_submit</field>
+    </record>
+    <record id="guide_hcm_correction_decide" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_correction_decide</field>
+        <field name="model_id" search="[('model', '=', 'hcm.attendance.correction')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('can_decide', '=', True)]</field>
+        <field name="level">action</field>
+        <field name="title">Koreksi ini menunggu keputusan Anda</field>
+        <field name="body">Bila disetujui, absensinya langsung mengikuti jam ini.</field>
+        <field name="steps">Bandingkan dengan yang tercatat.
+Klik “Setujui”, atau tulis alasan lalu “Tolak”.</field>
+        <field name="highlight_buttons">action_approve,action_refuse</field>
+    </record>
+    <record id="guide_hcm_correction_wait" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_correction_wait</field>
+        <field name="model_id" search="[('model', '=', 'hcm.attendance.correction')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'submitted'), ('can_decide', '=', False)]</field>
+        <field name="level">info</field>
+        <field name="title">Menunggu keputusan atasan</field>
+        <field name="body">Klik “Tarik ke Draf” bila ada yang perlu dibetulkan.</field>
+    </record>
+    <record id="guide_hcm_correction_ok" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_correction_ok</field>
+        <field name="model_id" search="[('model', '=', 'hcm.attendance.correction')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'approved')]</field>
+        <field name="level">success</field>
+        <field name="title">Absensinya sudah dibetulkan</field>
+        <field name="body">Jam sebelumnya tetap tersimpan di sini.</field>
+    </record>
+    <record id="guide_hcm_correction_no" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_correction_no</field>
+        <field name="model_id" search="[('model', '=', 'hcm.attendance.correction')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'refused')]</field>
+        <field name="level">warning</field>
+        <field name="title">Koreksi ini ditolak</field>
+        <field name="body">Alasannya tertulis di sini. Absensinya tidak berubah.</field>
+        <field name="steps">Klik “Tarik ke Draf” untuk membetulkan dan mengajukan lagi.</field>
+        <field name="highlight_buttons">action_reset</field>
+    </record>
+    <record id="guide_hcm_issue_screen" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_issue_screen</field>
+        <field name="model_id" search="[('model', '=', 'hcm.attendance.issue')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Tidak ada masalah absensi</field>
+        <field name="body">Daftar ini diisi sendiri setiap pagi.</field>
+    </record>
+    <record id="guide_hcm_issue_open" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_issue_open</field>
+        <field name="model_id" search="[('model', '=', 'hcm.attendance.issue')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'open')]</field>
+        <field name="level">action</field>
+        <field name="title">Catatan absensi ini perlu dilihat</field>
+        <field name="body">Setelah datanya dibetulkan, masalah ini tertutup sendiri.</field>
+        <field name="steps">Klik “Perbaiki” untuk membuka tempat membetulkannya.
+Klik “Biarkan” bila memang sudah benar.</field>
+        <field name="highlight_buttons">action_fix</field>
+    </record>
+    <record id="guide_hcm_issue_done" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_issue_done</field>
+        <field name="model_id" search="[('model', '=', 'hcm.attendance.issue')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'resolved')]</field>
+        <field name="level">success</field>
+        <field name="title">Masalah ini sudah beres</field>
+    </record>
+    <record id="guide_hcm_issue_ignored" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_issue_ignored</field>
+        <field name="model_id" search="[('model', '=', 'hcm.attendance.issue')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'ignored')]</field>
+        <field name="level">info</field>
+        <field name="title">Masalah ini dibiarkan</field>
+        <field name="body">Klik “Buka Lagi” bila ternyata perlu dibetulkan.</field>
+        <field name="highlight_buttons">action_reopen</field>
+    </record>
+</odoo>

@@ -1,0 +1,17 @@
+id,name,model_id,group_id/id,operation,domain
+access_area_manager,Area absen Manajer SDM,hcm.work.area,hr.group_hr_manager,crud,
+access_area_officer,Area absen petugas absensi,hcm.work.area,hr_attendance.group_hr_attendance_officer,r,
+access_import_officer,Impor petugas absensi,hcm.attendance.import,hr_attendance.group_hr_attendance_user,crud,
+access_import_line_officer,Baris impor petugas absensi,hcm.attendance.import.line,hr_attendance.group_hr_attendance_user,r,
+access_correction_officer,Koreksi petugas absensi,hcm.attendance.correction,hr_attendance.group_hr_attendance_user,crud,
+access_correction_self,Koreksi milik sendiri,hcm.attendance.correction,base.group_user,crud,"[('employee_id.user_id', '=', user.id)]"
+access_correction_team,Koreksi bawahan,hcm.attendance.correction,base.group_user,crud,"[('approver_id', '=', user.id)]"
+access_correction_acting,Koreksi yang diputuskan mewakili,hcm.attendance.correction,base.group_user,ru,"[('can_decide', '=', True)]"
+access_issue_officer,Masalah absensi petugas,hcm.attendance.issue,hr_attendance.group_hr_attendance_user,ru,
+access_holiday_load,Isi hari libur,hcm.holiday.load,hr.group_hr_manager,crud,
+access_holiday_load_line,Hari libur terbaca,hcm.holiday.load.line,hr.group_hr_manager,crud,
+access_leave_acting,Cuti yang diputuskan mewakili,hr.leave,base.group_user,ru,"[('hcm_acting', '=', True), ('employee_id.user_id', '!=', user.id)]"
+access_overtime_acting,Lembur yang diputuskan mewakili,hr.overtime.request,base.group_user,ru,"[('hcm_acting', '=', True), ('employee_id.user_id', '!=', user.id)]"
+rule_import_company,Impor multi-perusahaan,hcm.attendance.import,,crud,"[('company_id', 'in', company_ids)]"
+rule_correction_company,Koreksi multi-perusahaan,hcm.attendance.correction,,crud,"[('company_id', 'in', company_ids)]"
+rule_issue_company,Masalah absensi multi-perusahaan,hcm.attendance.issue,,crud,"[('company_id', 'in', company_ids)]"

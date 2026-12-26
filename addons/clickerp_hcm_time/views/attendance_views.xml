@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_attendance_form" model="ir.ui.view">
+        <field name="name">hr.attendance.form.hcm</field>
+        <field name="model">hr.attendance</field>
+        <field name="inherit_id" ref="hr_attendance.hr_attendance_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='group_employee']" position="inside">
+                <field name="hcm_single" invisible="not hcm_single"/>
+                <field name="hcm_area" invisible="not hcm_area"/>
+                <field name="hcm_area_id" invisible="not hcm_area_id" groups="hr_attendance.group_hr_attendance_officer"/>
+                <field name="hcm_import_id" invisible="not hcm_import_id" groups="hr_attendance.group_hr_attendance_user"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
