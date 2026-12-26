@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_help_feedback_manager,help_feedback.manager,clickerp.help.feedback,group_help_manager,r,
+access_help_feedback_admin,help_feedback.admin,clickerp.help.feedback,base.group_system,rd,

@@ -1,0 +1,60 @@
+## 1. Kartu Identitas
+
+| | |
+|---|---|
+| **Dikerjakan oleh** | Staf Penjualan |
+| **Dibantu oleh** | Pembelian, bila barangnya belum terdaftar |
+| **Dipakai saat** | Pelanggan menyebut barang yang dibutuhkan, lewat pesan, telepon, atau surat |
+| **Yang harus sudah ada** | Pelanggan di Kontak dan produk yang kelayakannya **Siap Ditawarkan** |
+| **Hasil akhir** | Satu penawaran draf yang tertaut ke inquiry asalnya |
+
+## 2. Skenario Lapangan
+
+Sebuah pabrik meminta harga untuk tiga alat ukur. Permintaannya sudah dicatat sebagai inquiry, tetapi sales masih membuka penawaran kosong dan mengetik ulang semuanya.
+
+Akibatnya mudah ditebak. Jumlahnya salah ketik, harganya memakai angka bulan lalu, dan penawarannya tidak tertaut ke permintaan. Saat pelanggan membatalkan, tidak ada yang bisa melihat mengapa.
+
+## 3. Latihan Langsung di Data Sandbox 2026
+
+1. Buka **Produk Intelijen ▸ Inquiry ▸ Ruang Kerja Inquiry**.
+2. Untuk mencari produk latihan, buka daftar produk dan pilih satu yang berstatus **Siap Ditawarkan**. Salin namanya.
+3. Pakai pelanggan perusahaan mana pun yang sudah ada.
+
+Latihan ini membuat satu inquiry dan satu penawaran draf. Setelah selesai, batalkan penawarannya, lalu tutup inquiry dengan **Batalkan**.
+
+## 4. Langkah Penyelesaian & Titik Estafet
+
+1. Di Ruang Kerja Inquiry, klik **Baru**. Pilih pelanggannya.
+2. Di tab **Kebutuhan**, tulis nama barang seperti yang disebut pelanggan, lalu isi jumlahnya. Satu barang satu baris.
+3. Klik **Cocokkan Produk**. ClickERP mengisi daftar kecocokan untuk setiap baris.
+4. Buka barisnya. Di tab **Kecocokan**, bandingkan calon produknya, lalu klik **Pilih** pada yang benar. Harga rekomendasinya langsung terisi. Klik **Simpan**.
+5. Pastikan **Kesiapan** barisnya **Siap Ditawarkan**, lalu klik **Cocokkan Produk** sekali lagi supaya tombol **Penawaran Cepat** muncul.
+6. Klik **Penawaran Cepat**.
+7. Periksa jumlah, harga, dan masa berlaku di penawaran yang terbuka, lalu klik **Kirim**.
+
+> **Estafet ke Pembelian:** bila tidak ada produk yang cocok, klik **Minta Discovery** di baris itu. Pembelian menerimanya di Permintaan Discovery. Kelanjutannya ada di [Alat belum terdaftar](/help/E2E-L3-02).
+
+## 5. Aturan & Guardrail di Balik Layar
+
+- **Calon produk tidak dipilihkan otomatis** walau namanya sama persis. Dua alat dengan nama mirip bisa berbeda rentang ukurnya, jadi keputusannya tetap pada Anda.
+- **Kelayakan dihitung ulang** saat Penawaran Cepat diklik. Produk yang harganya baru saja kedaluwarsa tidak akan lolos.
+- **Harga berasal dari mesin harga**, bukan dari ketikan. Bila berbeda dari harga yang pernah Anda ingat, ikuti yang ini.
+- **Masa berlaku mengikuti batas tersempit**, yaitu masa berlaku harga atau biaya produknya. Karena itu tanggalnya bisa lebih pendek dari biasanya.
+- **Baris yang sudah ditawarkan tidak masuk dua kali.** Klik kedua ditolak dan jumlah penawarannya tetap satu.
+
+## 6. Jebakan Umum & Rencana Darurat (Fallback)
+
+| Yang terjadi | Penyebab | Yang dilakukan |
+|---|---|---|
+| Tombol **Penawaran Cepat** tidak terlihat, padahal barisnya **Siap Ditawarkan** | Bagian atas inquiry belum diperbarui | Klik **Cocokkan Produk** sekali lagi, atau muat ulang halaman. Pilihan Anda tidak berubah |
+| Tombol itu tidak muncul juga | Belum ada baris yang siap | Buka tiap baris, klik **Pilih**, dan selesaikan **Langkah Berikutnya** yang tertulis |
+| "Belum ada baris yang siap ditawarkan" | Semua baris sudah pernah ditawarkan, atau belum ada yang dipilih | Klik tombol penawaran di bagian atas inquiry untuk membuka yang sudah ada |
+| "… punya beberapa varian" | Produknya punya pilihan, misalnya ukuran atau rentang | Lepas baris itu, buat penawaran dari baris lain, lalu tambahkan variannya langsung di penawaran |
+| "Pilih pelanggan lebih dulu" | Pelanggannya baru ditulis sebagai nama, belum menjadi kontak | Buat kontaknya, lalu pilih di inquiry |
+| Baris tetap tidak siap setelah dipilih | Data atau harga produknya belum lengkap | Klik **Minta Revalidasi**, lalu tunggu Pembelian atau penyetuju harga |
+
+## 7. Checklist Selesai dengan Benar
+
+- [ ] Penawaran berstatus draf atau terkirim, dan kolom sumbernya menyebut nomor inquiry.
+- [ ] Jumlah setiap barang sama dengan yang diminta pelanggan.
+- [ ] Inquiry menampilkan tepat satu penawaran untuk permintaan ini.

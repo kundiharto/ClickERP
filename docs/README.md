@@ -101,6 +101,7 @@
 | `clickerp_insights` | [Insights](insights/README.md) · [rujukan teknis](insights/TEKNIS.md) · [audit arsitektur](insights/CLICKERP_INSIGHTS_ARCHITECTURE_AUDIT.md) |
 | `clickerp_studio` | [Studio](modul/fondasi.md#studio) |
 | `clickerp_guide` | [Panduan Pengguna](modul/fondasi.md#panduan-pengguna) |
+| `clickerp_help` | [Pusat Panduan](modul/fondasi.md#pusat-panduan) · [cara menulis dan merawatnya](tutorials/README.md) |
 | `clickerp_smartfill` | [Isian Cepat](modul/fondasi.md#isian-cepat) |
 | `clickerp_duplicate_guard` | [Mencegah Data Ganda](pencegahan-data-ganda.md) |
 | `clickerp_roles` | [Peran & Integrasi](modul/fondasi.md#peran-dan-integrasi) |

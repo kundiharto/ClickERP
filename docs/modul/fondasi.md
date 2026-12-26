@@ -9,6 +9,7 @@ Bagian yang dipakai bersama oleh seluruh aplikasi. Asisten AI dibahas di [Penyed
 | [Rekomendasi proaktif](#rekomendasi-proaktif) | Menyaring hal penting dan menyarankan langkah berikutnya. |
 | [Studio](#studio) | Membuat laporan dan otomasi tanpa menulis kode. |
 | [Panduan pengguna](#panduan-pengguna) | Petunjuk di layar: apa keadaan dokumen ini dan apa langkah berikutnya. |
+| [Pusat Panduan](#pusat-panduan) | Studi kasus per peran dan bantuan untuk layar yang sedang dibuka. |
 | [Isian cepat](#isian-cepat) | Mengurangi ketikan: tempel, seret, atau terapkan preset. |
 | [Peran dan integrasi](#peran-dan-integrasi) | Satu peran mengaktifkan seluruh hak yang dibutuhkan suatu jabatan. |
 | [Merek dan tema](#merek-dan-tema) | Identitas dan tampilan ClickERP (`clickerp_brand` dan `clickerp_theme`). |
@@ -75,6 +76,32 @@ Bagian yang dipakai bersama oleh seluruh aplikasi. Asisten AI dibahas di [Penyed
 - Banner per status dan hak pengguna. Yang hanya boleh melihat membaca siapa yang mengerjakannya, misalnya "Dikerjakan oleh Akuntan"
 - Bantuan pada layar kosong
 - [Standar penulisan panduan](../STANDAR_PANDUAN_PENGGUNA.md)
+
+## Pusat Panduan
+
+`clickerp_help` — Menjawab "saya sedang menghadapi masalah ini, apa yang harus saya lakukan?", tanpa AI.
+
+**Letak:** tombol **?** di bilah atas · menu **Pusat Panduan**
+
+**Cara memakai**
+
+1. Klik **?** di layar mana pun. Panelnya menampilkan kasus untuk layar itu, lalu untuk dokumen dan modul yang sama.
+2. Untuk mencari sendiri, buka **Pusat Panduan** dan pilih peran, level, modul, atau ketik masalahnya.
+3. Bila ada langkah yang terasa ribet, klik **Usulkan Penyederhanaan / Laporkan Ribet** di bawah kasusnya.
+
+**Kemampuan**
+
+- Kasus dikelompokkan dari **L1** (rutin harian) sampai **L4** (kendali dan strategi), ditambah rantai kerja lintas peran
+- Tautan ke layar hanya aktif bila Anda berhak membukanya
+- Tab **PR Otomasi & Friction** hanya untuk manajer dan administrator. Daftarnya dipasang terpisah; tanpa itu tab hanya berisi usulan pengguna
+- Kasus yang belum ditulis tetap punya halaman yang menjelaskan masalah dan statusnya
+
+**Batasan**
+
+- Tiga dari 114 kasus sudah ditulis lengkap. Sebelas kasus menunggu fitur yang belum ada.
+- Laporan dari pengguna belum bisa diberi status atau dibalas dari aplikasi.
+
+Isinya ditulis di [docs/tutorials](../tutorials/README.md).
 
 ## Isian cepat
 

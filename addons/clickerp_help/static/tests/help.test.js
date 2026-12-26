@@ -1,0 +1,132 @@
+import { expect, test } from "@odoo/hoot";
+import { animationFrame, click, edit, press, queryAllTexts, waitFor } from "@odoo/hoot-dom";
+import { defineMailModels } from "@mail/../tests/mail_test_helpers";
+import { defineModels, getService, models, mountWithCleanup, onRpc } from "@web/../tests/web_test_helpers";
+import { WebClient } from "@web/webclient/webclient";
+import { search } from "@clickerp_help/library";
+
+class Insight extends models.Model {
+    _name = "clickerp.insight";
+}
+defineMailModels();
+defineModels([Insight]);
+
+const kasus = (id, extra = {}) => ({
+    id, title: `Judul ${id}`, summary: `Ringkasan ${id}`, problem: `Masalah ${id}`, primary_role: "sales-b2b", related_roles: [], level: id.split("-")[1], modules: ["sale"],
+    availability: "ready", review_state: null, menu_paths: [], last_verified_at: null, sandbox_anchor: null, searchable_text: id.toLowerCase().replaceAll("-", " "), ...extra,
+});
+const KASUS = [
+    kasus("SLB-L1-01", { searchable_text: "slb l1 01 inquiry permintaan" }),
+    kasus("SLB-L2-01", { availability: "planned", searchable_text: "slb l2 01 indent" }),
+    kasus("FIN-L4-01", { availability: "gap_waiting_feature", primary_role: "finance", modules: ["account"], searchable_text: "fin l4 01 inquiry pajak" }),
+];
+
+/** Server buatan. `friction` true berarti pembacanya manajer; `installed` false berarti daftar peluangnya tidak ada di server. */
+function serve({ friction = false, installed = true, calls = [] } = {}) {
+    onRpc("clickerp.dashboard", "get_layout", () => new Promise(() => {}));
+    onRpc("clickerp.dashboard", "get_badges", () => ({}));
+    onRpc("clickerp.insight", "get_feed", () => ({ items: [], count: 0, counts: {} }));
+    const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
+    onRpc("/clickerp_help/*", (request) => {
+        const url = new URL(request.url);
+        const path = url.pathname.replace("/clickerp_help/", "");
+        calls.push(path + url.search);
+        if (path === "catalog") {
+            const role = (slug, mine, total, ready) => ({ slug, name: slug, department: "Uji", summary: "Uji", mine, total, ready, planned: total - ready, gap_waiting_feature: 0 });
+            return json({ roles: [role("sales-b2b", true, 2, 1), role("finance", false, 1, 0), role("hr-ga", false, 0, 0)], my_roles: ["sales-b2b"], modules: { sale: "Penjualan", account: "Akuntansi" }, tutorials: KASUS, can_see_friction: friction });
+        }
+        if (path === "route") {
+            return json({ route: "/odoo/help", module: "sale", module_name: "Penjualan", chapter: null, screen: null, tutorials: [{ ...KASUS[0], match: "screen" }] });
+        }
+        if (path === "friction") {
+            return friction ? json({ installed, items: [], summary: { total: 0, by_priority: {} }, modules: {}, feedback: [] }) : json({ error: 403, message: "Khusus manajer." }, 403);
+        }
+        const item = KASUS.find((k) => path === `case/${k.id}`);
+        return item ? json({ ...item, html: item.availability === "ready" ? "<h2>1. Kartu Identitas</h2><p>Isi artikel</p>" : "", links: [{ label: "Terkunci", url: false, badge: "Butuh izin Keuangan" }], previous: null, next: null, chapters: [] }) : json({ error: 404, message: "Tidak ada" }, 404);
+    }, { pure: true });
+    return calls;
+}
+
+test("pencarian mencocokkan awal kata dan menggabungkan saringan", () => {
+    const cari = (filters) => search(KASUS, { query: "", role: "", level: "", module: "", availability: "", ...filters }).map((k) => k.id);
+    expect(cari({ query: "INQ" })).toEqual(["SLB-L1-01", "FIN-L4-01"]);
+    expect(cari({ query: "inquiry pajak" })).toEqual(["FIN-L4-01"]);
+    expect(cari({ query: "quiry" })).toEqual([]);
+    expect(cari({ query: "inq", role: "sales-b2b" })).toEqual(["SLB-L1-01"]);
+    expect(cari({ level: "L2" })).toEqual(["SLB-L2-01"]);
+    expect(cari({ module: "account", availability: "gap_waiting_feature" })).toEqual(["FIN-L4-01"]);
+});
+
+test("tab, saringan, dan kartu status untuk kasus yang belum ditulis", async () => {
+    serve();
+    await mountWithCleanup(WebClient);
+    await getService("action").doAction("clickerp_help");
+    await waitFor(".ch-card");
+    expect(queryAllTexts(".ch-tabs button")).toEqual(["Untuk Peran Saya", "Semua Peran", "Rantai Lintas Peran"]);
+    expect(".ch-card").toHaveCount(2);
+
+    await click(".ch-search input");
+    await edit("indent");
+    await animationFrame();
+    expect(queryAllTexts(".ch-card h3")).toEqual(["Judul SLB-L2-01"]);
+
+    await click(".ch-card");
+    await waitFor(".ch-article h1");
+    expect(".ch-callout").toHaveText(/sedang direncanakan/);
+    expect(".ch-locked .ch-chip").toHaveText("Butuh izin Keuangan");
+    expect(".ch-links a").toHaveCount(0);
+
+    await click(".ch-tabs button:eq(1)");
+    await animationFrame();
+    expect(".ch-role").toHaveCount(2);
+});
+
+test("artikel siap baca tampil sebagai HTML dan manajer mendapat tab friction", async () => {
+    const calls = serve({ friction: true });
+    await mountWithCleanup(WebClient);
+    await getService("action").doAction("clickerp_help", { additionalContext: { clickerp_help: { kasus: "SLB-L1-01" } } });
+    await waitFor(".ch-body h2");
+    expect(".ch-body h2").toHaveText("1. Kartu Identitas");
+    await click(".ch-feedback button");
+    await waitFor(".ch-feedback textarea");
+    expect(".ch-feedback textarea").toBeFocused(); // langsung bisa mengetik
+    await click(".ch-tabs button:eq(3)");
+    await animationFrame();
+    await animationFrame();
+    expect(calls).toInclude("friction");
+});
+
+test("daftar peluang yang tidak dipasang dijelaskan, dan usulan pengguna tetap tampil", async () => {
+    serve({ friction: true, installed: false });
+    await mountWithCleanup(WebClient);
+    await getService("action").doAction("clickerp_help", { additionalContext: { clickerp_help: { kasus: "SLB-L1-01" } } });
+    await waitFor(".ch-body h2");
+    await click(".ch-tabs button:eq(3)");
+    await waitFor(".ch-voices");
+    expect(".ck-state p").toHaveText("Daftar peluang belum dipasang di server ini. Berkasnya disimpan terpisah dari aplikasi; minta administrator menyalinnya.");
+    expect(".ch-filters").toHaveCount(0);
+});
+
+test("kasus yang tidak ada menampilkan pesan, bukan galat", async () => {
+    serve();
+    await mountWithCleanup(WebClient);
+    await getService("action").doAction("clickerp_help", { additionalContext: { clickerp_help: { kasus: "SLB-L4-99" } } });
+    await waitFor(".ck-state .ck-btn");
+    expect(".ck-state p").toHaveText("Kasus ini tidak ada di katalog.");
+});
+
+test.tags("desktop");
+test("tombol ? membuka laci dan Escape menutupnya", async () => {
+    const calls = serve();
+    await mountWithCleanup(WebClient);
+    await getService("action").doAction("clickerp_help");
+    await waitFor(".ch-card");
+    expect(".ch-drawer").toHaveCount(0);
+    await click(".ch-button");
+    await waitFor(".ch-drawer .ch-item");
+    expect(calls.some((c) => c.startsWith("route"))).toBe(true);
+    expect(".ch-drawer h3").toHaveText("Untuk layar ini");
+    await press("Escape");
+    await animationFrame();
+    expect(".ch-drawer").toHaveCount(0);
+});

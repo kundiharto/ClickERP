@@ -58,6 +58,7 @@ export const GROUPS = [
         "clickerp_documents.menu_documents_root": ["folder-open"],
         "clickerp_sign.menu_sign_root": ["signature"],
         "clickerp_knowledge.menu_knowledge_root": ["book-open"],
+        "clickerp_help.menu_root": ["circle-help"],
     } },
     { id: "system", label: "Sistem", items: {
         "clickerp_ai.menu_ai_root": ["sparkles"],

@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="clickerp_help.Button">
+        <button type="button" class="o_nav_entry ch-button" aria-label="Panduan untuk layar ini" title="Panduan untuk layar ini" t-on-click="() => this.open()"><LucideIcon name="'circle-help'" size="20"/></button>
+    </t>
+
+    <t t-name="clickerp_help.Status">
+        <t t-set="look" t-value="this.availability[status]"/>
+        <span t-att-class="'ch-chip ch-' + look.tone" t-out="look.label"/>
+    </t>
+
+    <t t-name="clickerp_help.Drawer">
+        <aside t-if="this.state.open" class="ch-drawer" role="complementary" aria-label="Panduan layar ini">
+            <header>
+                <h2>Panduan layar ini</h2>
+                <button type="button" class="ch-close" aria-label="Tutup panduan" title="Tutup" t-on-click="() => this.close()"><LucideIcon name="'x'" size="18"/></button>
+            </header>
+            <div class="ch-drawer-body">
+                <p t-if="this.state.error" class="ch-note" role="alert" t-out="this.state.error"/>
+                <p t-elif="this.state.loading and !this.state.data" class="ch-note" aria-busy="true">Mencari panduan…</p>
+                <t t-if="this.state.data">
+                    <t t-set="d" t-value="this.state.data"/>
+                    <section t-if="d.screen" class="ch-screen">
+                        <h3>Tentang layar ini</h3>
+                        <p t-if="d.screen.body" t-out="d.screen.body"/>
+                        <ol t-if="d.screen.steps.length"><li t-foreach="d.screen.steps" t-as="step" t-key="step_index" t-out="step"/></ol>
+                        <p t-if="d.screen.waiting" t-out="d.screen.waiting"/>
+                    </section>
+                    <section t-foreach="this.groups" t-as="group" t-key="group.key">
+                        <h3 t-out="group.label"/>
+                        <a t-foreach="group.items" t-as="item" t-key="item.id" class="ch-item" t-att-href="'/help/' + item.id" t-on-click="(ev) => this.go(ev, { kasus: item.id })">
+                            <span class="ch-item-top"><code t-out="item.id"/><t t-set="status" t-value="item.availability"/><t t-call="clickerp_help.Status"/></span>
+                            <b t-out="item.title"/>
+                            <small t-out="item.summary"/>
+                        </a>
+                    </section>
+                    <p t-if="!d.tutorials.length and !d.screen" class="ch-note">Belum ada panduan khusus untuk layar ini. Cari di Pusat Panduan menurut peran atau masalahnya.</p>
+                    <a t-if="d.chapter" class="ch-outside" t-att-href="d.chapter.url" target="_blank" rel="noopener noreferrer">Tutorial bergambar: <t t-out="d.chapter.title"/></a>
+                </t>
+            </div>
+            <footer><a class="btn btn-primary" t-att-href="this.allHref" t-on-click="(ev) => this.go(ev, { modul: this.state.data ? this.state.data.module : '' })"><t t-if="this.state.data and this.state.data.module">Semua kasus <t t-out="this.state.data.module_name"/></t><t t-else="">Buka Pusat Panduan</t></a></footer>
+        </aside>
+    </t>
+
+    <t t-name="clickerp_help.Feedback">
+        <div class="ch-feedback">
+            <button t-if="!this.state.open" type="button" class="ck-btn" t-on-click="() => this.toggle()"><LucideIcon name="'lightbulb'" size="16"/> Usulkan Penyederhanaan / Laporkan Ribet</button>
+            <form t-else="" t-on-submit.prevent="() => this.send()">
+                <label t-att-for="'ch-note-' + this.props.code">Bagian mana yang terasa ribet?</label>
+                <textarea t-ref="this.input" t-att-id="'ch-note-' + this.props.code" rows="3" maxlength="1000" placeholder="Contoh: nomor PO pelanggan harus diketik dua kali, di pesanan lalu di faktur." t-att-value="this.state.note" t-on-input="(ev) => this.onInput(ev)"/>
+                <p class="ch-note">Dibaca manajer bersama nama Anda. Jangan menulis kata sandi atau data pelanggan.</p>
+                <p t-if="this.state.error" class="ch-error" role="alert" t-out="this.state.error"/>
+                <div class="ch-actions">
+                    <button type="submit" class="ck-btn ck-btn-primary" t-att-disabled="this.state.busy or this.state.note.trim().length &lt; 10" t-out="this.state.busy ? 'Mengirim…' : 'Kirim'"/>
+                    <button type="button" class="ck-btn" t-on-click="() => this.toggle()">Batal</button>
+                </div>
+            </form>
+        </div>
+    </t>
+
+    <t t-name="clickerp_help.Card">
+        <a class="ck-card ch-card" t-att-href="'/help/' + item.id" t-on-click="(ev) => this.onOpenCase(ev, item.id)">
+            <span class="ch-item-top"><code t-out="item.id"/><t t-set="status" t-value="item.availability"/><t t-call="clickerp_help.Status"/></span>
+            <h3 t-out="item.title"/>
+            <p t-out="item.summary"/>
+            <span t-if="item.primary_role === 'end-to-end'" class="ch-chain"><t t-foreach="item.related_roles" t-as="role" t-key="role"><LucideIcon t-if="role_index" name="'arrow-right'" size="13"/><span t-out="this.roleName(role)"/></t></span>
+            <small class="ck-muted"><t t-if="item.primary_role !== 'end-to-end'"><t t-out="this.roleName(item.primary_role)"/> · </t><t t-out="item.level"/> <t t-out="this.levels[item.level]"/></small>
+        </a>
+    </t>
+
+    <t t-name="clickerp_help.HelpCenter">
+        <div class="o_action ck-dashboard ch-page h-100 d-flex flex-column">
+            <div class="ck-scroll"><div class="ck-page">
+                <div class="ck-toolbar">
+                    <div class="ck-greeting"><h1>Pusat Panduan</h1><p>Studi kasus per peran, dari yang rutin sampai yang jarang terjadi.</p></div>
+                </div>
+                <nav class="ch-tabs" aria-label="Bagian Pusat Panduan">
+                    <button t-foreach="this.tabs" t-as="tab" t-key="tab[0]" type="button" t-att-class="this.state.tab === tab[0] ? 'active' : ''" t-att-aria-current="this.state.tab === tab[0] ? 'page' : undefined" t-on-click="() => this.setTab(tab[0])" t-out="tab[1]"/>
+                </nav>
+
+                <div t-if="this.state.error" class="ck-card" role="alert"><div class="ck-state"><p t-out="this.state.error"/><button class="ck-btn" t-on-click="() => this.load()">Coba lagi</button></div></div>
+                <div t-elif="this.state.loading" class="ck-card" aria-busy="true"><div class="ck-skeleton" aria-label="Memuat"><i/><i/><i/><i/></div></div>
+                <t t-elif="this.state.code"><t t-call="clickerp_help.Detail"/></t>
+                <t t-elif="this.state.tab === 'friction'"><t t-call="clickerp_help.Friction"/></t>
+                <t t-else=""><t t-call="clickerp_help.Catalog"/></t>
+            </div></div>
+        </div>
+    </t>
+
+    <t t-name="clickerp_help.Catalog">
+        <t t-set="filters" t-value="this.state.filters"/>
+        <t t-set="options" t-value="this.options"/>
+        <div class="ch-filters" role="search">
+            <label class="ch-search"><LucideIcon name="'search'" size="17"/><input type="search" placeholder="Cari masalah, dokumen, atau kode kasus" aria-label="Cari kasus" t-att-value="filters.query" t-on-input="(ev) => this.setQuery(ev)"/></label>
+            <select t-if="this.state.tab !== 'mine'" class="ck-select" aria-label="Peran" t-on-change="(ev) => this.setFilter('role', ev.target.value)">
+                <option value="" t-att-selected="!filters.role">Semua peran</option>
+                <option t-foreach="options.roles" t-as="role" t-key="role.slug" t-att-value="role.slug" t-att-selected="filters.role === role.slug" t-out="role.name"/>
+            </select>
+            <select class="ck-select" aria-label="Level" t-on-change="(ev) => this.setFilter('level', ev.target.value)">
+                <option value="" t-att-selected="!filters.level">Semua level</option>
+                <option t-foreach="this.levelKeys" t-as="level" t-key="level" t-att-value="level" t-att-selected="filters.level === level" t-out="level + ' · ' + this.levels[level]"/>
+            </select>
+            <select class="ck-select" aria-label="Modul" t-on-change="(ev) => this.setFilter('module', ev.target.value)">
+                <option value="" t-att-selected="!filters.module">Semua modul</option>
+                <option t-foreach="options.modules" t-as="module" t-key="module[0]" t-att-value="module[0]" t-att-selected="filters.module === module[0]" t-out="module[1]"/>
+            </select>
+            <select class="ck-select" aria-label="Status" t-on-change="(ev) => this.setFilter('availability', ev.target.value)">
+                <option value="" t-att-selected="!filters.availability">Semua status</option>
+                <option t-foreach="['ready', 'planned', 'gap_waiting_feature']" t-as="key" t-key="key" t-att-value="key" t-att-selected="filters.availability === key" t-out="this.availability[key].label"/>
+            </select>
+            <button t-if="this.filtering" type="button" class="ck-link" t-on-click="() => this.clearFilters()">Hapus saringan</button>
+        </div>
+
+        <div t-if="this.showRoleCards" class="ch-grid">
+            <button t-foreach="this.roleCards" t-as="role" t-key="role.slug" type="button" class="ck-card ch-card ch-role" t-on-click="() => this.setFilter('role', role.slug)">
+                <span class="ch-item-top"><small class="ck-muted" t-out="role.department"/><span t-if="role.mine" class="ch-chip ch-violet">Peran Anda</span></span>
+                <h3 t-out="role.name"/>
+                <p t-out="role.summary"/>
+                <span class="ch-bar" role="img" t-att-aria-label="role.ready + ' dari ' + role.total + ' kasus siap dibaca'"><i t-att-style="this.percent(role)"/></span>
+                <small class="ck-muted"><t t-out="role.ready"/> tersedia · <t t-out="role.planned"/> direncanakan<t t-if="role.gap_waiting_feature"> · <t t-out="role.gap_waiting_feature"/> menunggu fitur</t></small>
+            </button>
+        </div>
+        <t t-else="">
+            <t t-set="results" t-value="this.results"/>
+            <p class="ch-count" aria-live="polite"><t t-out="results.length"/> kasus</p>
+            <div t-if="results.length" class="ch-grid"><t t-foreach="results" t-as="item" t-key="item.id"><t t-call="clickerp_help.Card"/></t></div>
+            <div t-else="" class="ck-card"><div class="ck-state"><p t-if="this.filtering">Tidak ada kasus yang cocok. Coba kata yang lebih umum atau hapus salah satu saringan.</p><p t-else="">Akun Anda belum memegang paket peran, jadi belum ada daftar khusus. Buka Semua Peran untuk melihat seluruh katalog.</p></div></div>
+        </t>
+    </t>
+
+    <t t-name="clickerp_help.Detail">
+        <div class="ch-crumb">
+            <button type="button" class="ck-link" t-on-click="() => this.back()"><LucideIcon name="'chevron-left'" size="16"/> Daftar kasus</button>
+        </div>
+        <div t-if="this.state.detailError" class="ck-card" role="alert"><div class="ck-state"><p t-out="this.state.detailError"/><button class="ck-btn" t-on-click="() => this.back()">Kembali ke daftar</button></div></div>
+        <div t-elif="!this.state.detail" class="ck-card" aria-busy="true"><div class="ck-skeleton" aria-label="Memuat"><i/><i/><i/><i/></div></div>
+        <t t-else="">
+            <t t-set="c" t-value="this.state.detail"/>
+            <div class="ch-detail">
+                <article class="ck-card ch-article">
+                    <span class="ch-item-top"><code t-out="c.id"/><t t-set="status" t-value="c.availability"/><t t-call="clickerp_help.Status"/><span t-if="c.review_state === 'needs_review'" class="ch-chip ch-rose">Perlu ditinjau ulang</span></span>
+                    <h1 t-out="c.title"/>
+                    <p class="ch-lead" t-out="c.summary"/>
+                    <div t-if="c.review_state === 'needs_review'" class="ch-callout" role="status">Layar atau aturan yang dibahas sudah berubah sejak panduan ini diperiksa. Bila langkahnya tidak cocok dengan layar Anda, ikuti layarnya.</div>
+                    <div t-if="c.html" class="ch-body" t-on-click="(ev) => this.onContentClick(ev)" t-out="this.html(c.html)"/>
+                    <div t-else="" class="ch-callout" role="status">
+                        <b t-if="c.availability === 'gap_waiting_feature'">Fitur untuk kasus ini belum tersedia di ClickERP.</b>
+                        <b t-else="">Fiturnya sudah ada, panduannya sedang direncanakan.</b>
+                        <p><t t-out="c.problem"/></p>
+                        <p t-if="c.menu_paths.length">Menu terkait: <t t-out="c.menu_paths.join(', ')"/>.</p>
+                    </div>
+
+                    <section t-if="c.internal and (c.internal.html or c.internal.friction.length)" class="ch-internal">
+                        <h2><LucideIcon name="'lock'" size="17"/> Peluang Penyederhanaan &amp; Otomasi</h2>
+                        <p class="ck-muted">Hanya manajer dan administrator yang melihat bagian ini.</p>
+                        <div class="ch-body" t-out="this.html(c.internal.html)"/>
+                        <t t-foreach="c.internal.friction" t-as="f" t-key="f.id"><t t-call="clickerp_help.FrictionItem"/></t>
+                        <ul t-if="c.internal.review_reasons.length" class="ck-muted"><li t-foreach="c.internal.review_reasons" t-as="reason" t-key="reason_index" t-out="reason"/></ul>
+                    </section>
+                </article>
+
+                <aside class="ch-side">
+                    <section class="ck-card">
+                        <h2>Kartu kasus</h2>
+                        <dl class="ch-facts">
+                            <dt>Peran utama</dt><dd t-out="this.roleName(c.primary_role)"/>
+                            <t t-if="c.related_roles.length"><dt>Peran terkait</dt><dd t-out="c.related_roles.map((r) => this.roleName(r)).join(', ')"/></t>
+                            <dt>Level</dt><dd t-out="c.level + ' · ' + this.levels[c.level]"/>
+                            <dt>Modul</dt><dd t-out="c.modules.map((m) => this.moduleName(m)).join(', ')"/>
+                            <t t-if="c.last_verified_at"><dt>Terakhir diperiksa</dt><dd t-out="this.formatDate(c.last_verified_at)"/></t>
+                        </dl>
+                        <button type="button" class="ck-btn ck-btn-sm" t-on-click="() => this.copyLink()"><LucideIcon name="'link'" size="15"/> Salin Tautan Kasus</button>
+                    </section>
+                    <section t-if="c.links.length" class="ck-card">
+                        <h2>Buka layarnya</h2>
+                        <ul class="ch-links"><li t-foreach="c.links" t-as="link" t-key="link_index">
+                            <a t-if="link.url" t-att-href="link.url"><t t-out="link.label"/> <LucideIcon name="'arrow-right'" size="14"/></a>
+                            <span t-else="" class="ch-locked"><LucideIcon name="'lock'" size="14"/> <t t-out="link.label"/> <span class="ch-chip ch-neutral" t-out="link.badge"/></span>
+                        </li></ul>
+                    </section>
+                    <section t-if="c.sandbox_anchor" class="ck-card"><h2>Latihan di Data Sandbox 2026</h2><p t-out="c.sandbox_anchor"/></section>
+                    <section t-if="c.chapters.length" class="ck-card"><h2>Tutorial bergambar</h2><ul class="ch-links"><li t-foreach="c.chapters" t-as="chapter" t-key="chapter_index"><a t-att-href="chapter.url" target="_blank" rel="noopener noreferrer" t-out="chapter.title"/></li></ul></section>
+                </aside>
+            </div>
+            <HelpFeedback t-key="c.id" code="c.id"/>
+            <nav class="ch-pager" aria-label="Kasus lain">
+                <a t-if="c.previous" t-att-href="'/help/' + c.previous.id" t-on-click="(ev) => this.onOpenCase(ev, c.previous.id)"><small>Sebelumnya</small><span t-out="c.previous.title"/></a>
+                <a t-if="c.next" class="ch-next" t-att-href="'/help/' + c.next.id" t-on-click="(ev) => this.onOpenCase(ev, c.next.id)"><small>Berikutnya</small><span t-out="c.next.title"/></a>
+            </nav>
+        </t>
+    </t>
+
+    <t t-name="clickerp_help.FrictionItem">
+        <div class="ch-friction">
+            <button type="button" class="ch-friction-head" t-att-aria-expanded="this.state.open === f.id ? 'true' : 'false'" t-on-click="() => this.toggle(f.id)">
+                <span t-att-class="'ch-chip ch-' + (f.priority === 'P0' ? 'rose' : f.priority === 'P1' ? 'amber' : 'neutral')" t-out="f.priority"/>
+                <span class="ch-friction-title"><b t-out="f.title"/><small class="ck-muted"><t t-out="f.id"/> · <t t-out="this.solutions[f.proposed_solution_type]"/> · <t t-out="this.frequency[f.frequency]"/><t t-if="f.requires_ai"> · AI opsional</t></small></span>
+                <span class="ch-steps"><t t-out="f.current_steps_count"/> <LucideIcon name="'arrow-right'" size="13"/> <t t-out="f.target_steps_count"/> langkah</span>
+            </button>
+            <div t-if="this.state.open === f.id" class="ch-friction-body">
+                <p t-out="f.solution_brief"/>
+                <dl class="ch-facts">
+                    <dt>Dampak</dt><dd t-out="f.business_impact"/>
+                    <dt>Langkah sekarang</dt><dd><ol><li t-foreach="f.observed_steps" t-as="step" t-key="step_index"><t t-out="step"/><t t-if="f.control_steps.includes(step)"> <span class="ch-chip ch-mint">kendali wajib</span></t></li></ol></dd>
+                    <dt>Mode izin</dt><dd><t t-out="this.modes[f.proposed_permission_mode]"/>. <t t-out="f.required_permission"/></dd>
+                    <t t-if="f.requires_ai"><dt>Mengapa perlu AI</dt><dd t-out="f.deterministic_why_not"/></t>
+                    <dt>Ukuran berhasil</dt><dd t-out="f.success_metric"/>
+                    <dt>Cara membuktikan</dt><dd t-out="f.verification_requirement"/>
+                    <dt>Bukti</dt><dd><div t-foreach="f.evidence" t-as="proof" t-key="proof_index"><code t-out="proof.path"/> <t t-out="proof.what"/></div></dd>
+                    <dt>Status</dt><dd t-out="this.frictionStatus[f.status]"/>
+                    <t t-if="f.tutorials and f.tutorials.length"><dt>Kasus terkait</dt><dd><a t-foreach="f.tutorials" t-as="item" t-key="item.id" class="d-block" t-att-href="'/help/' + item.id" t-on-click="(ev) => this.onOpenCase(ev, item.id)" t-out="item.id + ' · ' + item.title"/></dd></t>
+                </dl>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="clickerp_help.Friction">
+        <div t-if="this.state.frictionError" class="ck-card" role="alert"><div class="ck-state"><p t-out="this.state.frictionError"/></div></div>
+        <div t-elif="!this.state.friction" class="ck-card" aria-busy="true"><div class="ck-skeleton" aria-label="Memuat"><i/><i/><i/></div></div>
+        <t t-else="">
+            <div t-if="!this.state.friction.installed" class="ck-card"><div class="ck-state"><p>Daftar peluang belum dipasang di server ini. Berkasnya disimpan terpisah dari aplikasi; minta administrator menyalinnya.</p></div></div>
+            <t t-else="">
+                <t t-set="ff" t-value="this.state.frictionFilters"/>
+                <t t-set="summary" t-value="this.state.friction.summary"/>
+                <div class="ch-filters">
+                    <select class="ck-select" aria-label="Prioritas" t-on-change="(ev) => this.setFrictionFilter('priority', ev.target.value)">
+                        <option value="" t-att-selected="!ff.priority">Semua prioritas</option>
+                        <option t-foreach="['P0', 'P1', 'P2', 'P3']" t-as="p" t-key="p" t-att-value="p" t-att-selected="ff.priority === p" t-out="p + ' (' + (summary.by_priority[p] || 0) + ')'"/>
+                    </select>
+                    <select class="ck-select" aria-label="Jenis solusi" t-on-change="(ev) => this.setFrictionFilter('solution', ev.target.value)">
+                        <option value="" t-att-selected="!ff.solution">Semua jenis solusi</option>
+                        <option t-foreach="this.solutionKeys" t-as="key" t-key="key" t-att-value="key" t-att-selected="ff.solution === key" t-out="this.solutions[key]"/>
+                    </select>
+                    <select class="ck-select" aria-label="Kebutuhan AI" t-on-change="(ev) => this.setFrictionFilter('ai', ev.target.value)">
+                        <option value="" t-att-selected="!ff.ai">Dengan atau tanpa AI</option>
+                        <option value="tidak" t-att-selected="ff.ai === 'tidak'">Tanpa AI</option>
+                        <option value="ya" t-att-selected="ff.ai === 'ya'">AI opsional</option>
+                    </select>
+                </div>
+                <t t-set="items" t-value="this.frictionItems"/>
+                <p class="ch-count" aria-live="polite"><t t-out="items.length"/> peluang. Langkah bertanda "kendali wajib" tidak boleh hilang saat disederhanakan.</p>
+                <div class="ck-card ch-friction-list">
+                    <t t-foreach="items" t-as="f" t-key="f.id"><t t-call="clickerp_help.FrictionItem"/></t>
+                    <p t-if="!items.length" class="ck-muted">Tidak ada yang cocok dengan saringan ini.</p>
+                </div>
+            </t>
+            <section class="ck-card ch-voices">
+                <h2>Usulan dari pengguna</h2>
+                <p t-if="!this.state.friction.feedback.length" class="ck-muted">Belum ada usulan. Tombol Laporkan Ribet ada di bawah setiap kasus.</p>
+                <article t-foreach="this.state.friction.feedback" t-as="note" t-key="note.id">
+                    <small class="ck-muted"><t t-out="note.user"/> · <t t-out="this.formatDate(note.date)"/> · <a t-att-href="'/help/' + note.tutorial_id" t-on-click="(ev) => this.onOpenCase(ev, note.tutorial_id)" t-out="note.tutorial_id"/></small>
+                    <p t-out="note.note"/>
+                </article>
+            </section>
+        </t>
+    </t>
+</templates>

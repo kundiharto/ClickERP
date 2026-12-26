@@ -89,3 +89,19 @@ Laporan membaca dokumen yang sudah ada dan tidak pernah meminta datanya diketik 
 
 1. Isi target bulan berjalan, lalu bandingkan hasilnya dengan laporan yang dipakai sekarang untuk satu bulan yang sudah berakhir.
 2. Putuskan apakah Direktur atau Pemilik perlu melihat laba kotor.
+
+## 2026-12-26 — Pusat Panduan & Friction-to-Feature
+
+Panduan ditulis sekali di [docs/tutorials](docs/tutorials/README.md), dibaca di aplikasi lewat **?** atau Pusat Panduan. Setiap kasus yang ditulis juga mencatat bagian yang ribet, sehingga penulisan panduan menghasilkan daftar perbaikan.
+
+| Gelombang | Isi | Keadaan |
+|---|---|---|
+| 0 | Peta 745 menu, 114 kasus, alat pemeriksa, halaman Pusat Panduan, tombol **?**, dan 3 kasus contoh | Selesai di cabang `feat/tutorials-framework-help-center`, belum digabung |
+| 1 | Kasus harian (L1) untuk Penjualan, Admin Sales & CS, Finance, dan Gudang | Belum |
+| 2 | Rantai lintas peran, lalu kasus khusus (L3) | Belum |
+| 3 | Variasi (L2), kendali (L4), dan peran sisanya | Belum |
+| Menunggu fitur | 11 kasus | Ditulis setelah fiturnya ada |
+
+### Peluang penyederhanaan
+
+Lima yang terpenting sudah diperbaiki di cabang yang sama, belum digabung. Sisanya belum dikerjakan dan tidak memerlukan AI. Daftarnya disimpan di luar repo; [cara memakainya](docs/tutorials/README.md#daftar-peluang-disimpan-terpisah).

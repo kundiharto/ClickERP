@@ -1,6 +1,6 @@
 # PR_TERAKHIR — Lima celah P0 di kendali dan payroll
 
-Cabang `feat/tutorials-framework-help-center`. **Belum digabung atau dipasang.**
+Cabang `feat/tutorials-framework-help-center`, bersama Pusat Panduan di bawah. **Belum digabung atau dipasang.**
 
 ## Yang diperbaiki
 | Temuan | Sekarang |
@@ -37,7 +37,50 @@ Yang perlu diketahui saat memakainya ada di `docs/modul`. Rincian lain dicatat p
 - **Belum diuji:** pemakaian sungguhan, hasil gaji terhadap hitungan akuntan, alur pemindai dengan perangkat fisik, dan upgrade di server asli.
 
 ## Memasang
-Cadangkan database, lalu `-u clickerp_address,clickerp_approvals,clickerp_quotation,clickerp_sale_control,clickerp_quality,clickerp_payroll,clickerp_barcode,clickerp_ai,clickerp_roles`.
+Cadangkan database, lalu `-u clickerp_address,clickerp_approvals,clickerp_quotation,clickerp_sale_control,clickerp_quality,clickerp_payroll,clickerp_barcode,clickerp_ai,clickerp_roles`. Untuk Pusat Panduan, lihat bagian berikutnya.
+
+---
+
+# PR_TERAKHIR — Pusat Panduan & Studi Kasus (`clickerp_help`, `docs/tutorials`)
+
+Cabang `feat/tutorials-framework-help-center`, di atas `master` 5c0ec76. **Belum digabung dan belum dipasang.** Cara menulis dan merawat isinya: `docs/tutorials/README.md`.
+
+## Sudah ada sebelumnya dan dipakai ulang
+- Banner "Langkah Anda", bantuan layar kosong, paket peran, tema, ikon, sidebar, dan situs tutorial bergambar.
+
+## Baru
+- `docs/tutorials`: peta 745 menu, 114 kasus, dan 3 artikel lengkap.
+- `tools/tutorials_tool.py` untuk memeriksa dan mengemas isinya, dan `tools/tutorials_audit.py` untuk membaca menu dari server.
+- `clickerp_help`: halaman Pusat Panduan (`/help`), tombol **?** di bilah atas, dan tabel `tutorial_friction_feedback`.
+- Dipakai modul lain: `getTutorialsForRoute` dan `getOnboardingChecklist`.
+
+## Berubah di modul lain
+- `clickerp_roles`: lima paket manajer mendapat hak melihat peluang penyederhanaan. Administrator mendapatkannya lewat peran manajer.
+- `clickerp_dashboard`: ikon menu Pusat Panduan di sidebar.
+- Pusat Panduan sendiri tidak mengubah logika bisnis.
+
+## Daftar peluang disimpan di luar repo
+Daftar bagian yang masih ribet beserta buktinya tidak ikut di-commit, karena repo ini publik. Alat, tes, dan aplikasinya jalan dengan atau tanpa daftar itu. Cara memasangnya: `docs/tutorials/README.md`, bagian "Daftar peluang disimpan terpisah".
+
+## Keterbatasan
+- 111 kasus belum ditulis; 11 di antaranya menunggu fitur.
+- Usulan pengguna hanya bisa dibaca, belum bisa diberi status atau dibalas.
+- Tab PR Otomasi & Friction kosong sampai daftarnya disalin ke server. Usulan pengguna tetap tampil.
+
+## Dampak pada data yang ada
+- Satu tabel baru. Tidak ada skrip migrasi, dan tidak ada data yang diubah atau dihapus.
+
+## Hasil tes
+- Modul ini: 20 tes server, 0 gagal, di database kosong tanpa kunci AI, dengan dan tanpa daftar peluang.
+- Antarmuka semua modul ClickERP: 23 tes, 0 gagal, dijalankan di peramban karena wadah tidak punya peramban sendiri. Setelah daftar peluang dikeluarkan, 18 tes dari Pusat Panduan, Dashboard, Panduan, dan Tema diulang, 0 gagal.
+- Alat: 31 tes, 0 gagal. `validate`, `tinjau --ketat`, `periksa_readme.py`, dan `alat/periksa.mjs` lulus.
+- Regresi `clickerp_roles`, `clickerp_dashboard`, `clickerp_guide`, dan `clickerp_theme`: 415 tes. Putaran pertama 2 gagal: satu karena template modul ini melanggar aturan nama variabel (sudah diperbaiki), satu karena database uji sudah memuat kurs untuk tanggal yang dipakai tes. Keduanya lulus saat diulang. Setelah perbaikan terakhir, 102 tes yang terkait diulang, 0 gagal. Modul lain tidak dijalankan.
+- Tiga kasus contoh dicoba dengan salinan data simulasi 2026 memakai akun Penjualan, Pembelian, Akuntan, dan Administrator. SLB-L1-02 dijalankan lewat layar. SLB-L3-01 dan E2E-L3-02 dijalankan lewat kode dengan hak tiap akun, lalu layar utamanya dicocokkan.
+- Diperiksa di peramban: tema terang dan gelap, lebar 375 px, tab manajer, kirim usulan, dan penolakan 403 untuk sales.
+- **Belum diuji:** build situs tutorial (Node di komputer ini 22.15, sedangkan situsnya meminta 22.23.4 ke atas; halamannya sudah lolos kompilasi), pengguna sungguhan, dan banyak pengguna bersamaan. Repo ini tidak punya linter; Python diperiksa dengan pyflakes dan JavaScript dengan pemeriksaan sintaks.
+
+## Memasang
+Cadangkan database, lalu `-i clickerp_help -u clickerp_dashboard,clickerp_roles`.
 
 ---
 

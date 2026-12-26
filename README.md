@@ -3,7 +3,7 @@
 <img src="docs/assets/hero.svg" alt="ClickERP: ERP yang menunjukkan langkah berikutnya" width="100%">
 
 <img alt="Status: pengembangan aktif" src="https://img.shields.io/badge/Status-pengembangan%20aktif-6552c8?style=flat-square">
-<img alt="Modul: 71" src="https://img.shields.io/badge/Modul-72-6552c8?style=flat-square">
+<img alt="Modul: 73" src="https://img.shields.io/badge/Modul-73-6552c8?style=flat-square">
 <img alt="Tes otomatis: 1.800+" src="https://img.shields.io/badge/Tes%20otomatis-1.800%2B-1d7a5c?style=flat-square">
 <img alt="Bahasa: Indonesia" src="https://img.shields.io/badge/Bahasa-Indonesia-3a62c8?style=flat-square">
 <img alt="Lisensi: LGPL-3" src="https://img.shields.io/badge/Lisensi-LGPL--3-5f6377?style=flat-square">
@@ -35,6 +35,7 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 
 Desember 2026:
 
+- **[Pusat Panduan](docs/modul/fondasi.md#pusat-panduan)**: tombol **?** membuka panduan untuk layar yang sedang dibuka, dan studi kasus disusun per peran. Katalognya baru terisi sebagian.
 - **[Laporan Penjualan](docs/modul/penjualan-layanan.md#laporan-penjualan)**: target, hasil per sales, laba, piutang, dan pelanggan yang mulai menjauh, dihitung sendiri dari dokumen yang ada.
 - **[Proyek & Tugas](docs/kelola-kerja/README.md)**: daftar kerja terisi dan kosong sendiri mengikuti dokumennya. Tugas hanya untuk pekerjaan titipan.
 - **[Insights](docs/insights/README.md)**: masalah dan peluang di dokumen yang berjalan, dari prospek sampai gudang dan tagihan pemasok, ditemukan sendiri, lengkap dengan sebab, data pendukung, dan tindakan yang bisa langsung dijalankan dari sana.
@@ -45,7 +46,7 @@ Desember 2026:
 
 ## Aplikasi
 
-72 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
+73 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
 
 <details open>
 <summary><b>💰&nbsp; Keuangan dan akuntansi</b> · 15 modul</summary>
@@ -162,7 +163,7 @@ Desember 2026:
 </details>
 
 <details>
-<summary><b>✨&nbsp; AI, analitik, dan fondasi</b> · 13 modul</summary>
+<summary><b>✨&nbsp; AI, analitik, dan fondasi</b> · 14 modul</summary>
 <br>
 
 | Modul | Fungsi | Dokumen |
@@ -174,6 +175,7 @@ Desember 2026:
 | **Insights**<br><sub><code>clickerp_insights</code></sub> | Masalah dan peluang, sebabnya, dan tindakannya sampai terlihat hasilnya | [Baca](docs/insights/README.md) |
 | **Studio**<br><sub><code>clickerp_studio</code></sub> | Laporan dan otomasi tanpa menulis kode | [Baca](docs/modul/fondasi.md#studio) |
 | **Panduan Pengguna**<br><sub><code>clickerp_guide</code></sub> | “Langkah Anda” di setiap formulir | [Baca](docs/modul/fondasi.md#panduan-pengguna) |
+| **Pusat Panduan**<br><sub><code>clickerp_help</code></sub> | Studi kasus per peran, tombol **?** di setiap layar, dan daftar bagian yang masih ribet | [Baca](docs/modul/fondasi.md#pusat-panduan) |
 | **Isian Cepat**<br><sub><code>clickerp_smartfill</code></sub> | Tempel, seret, dan preset | [Baca](docs/modul/fondasi.md#isian-cepat) |
 | **Cegah Data Ganda**<br><sub><code>clickerp_duplicate_guard</code></sub> | Peringatan dan tautan ke data yang sudah ada saat mengetik, di tagihan, penawaran, lead, Inquiry, karyawan, rekening, dan aset | [Baca](docs/pencegahan-data-ganda.md) |
 | **Peran & Integrasi**<br><sub><code>clickerp_roles</code></sub> | Satu peran untuk seluruh hak yang dibutuhkan | [Baca](docs/modul/fondasi.md#peran-dan-integrasi) |

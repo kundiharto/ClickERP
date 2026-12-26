@@ -1,0 +1,41 @@
+{
+ "basis": "Dibaca dari registry menu, aksi, izin, dan tampilan pada server uji berisi semua modul, lalu dicocokkan dengan berkas sumbernya. Terlihat atau tidaknya sebuah menu diuji dengan satu pengguna contoh per paket peran pada pengaturan bawaan. Yang diperiksa adalah menu, izin, dan tombol; isi alurnya baru dijalankan untuk temuan P0 dan tiga artikel pilot.",
+ "partial_modules": {
+  "clickerp_wa_hub": {"why": "Layarnya ada, tetapi baru diuji dengan server tiruan. Pengiriman, status, dan STOP lewat nomor WhatsApp nyata belum terbukti.", "evidence": ["docs/smart-whatsapp/README.md"]},
+  "clickerp_wa_marketing": {"why": "Promosi, persetujuan, dan kirim otomatis baru diuji dengan server tiruan, belum dengan nomor WhatsApp nyata.", "evidence": ["docs/smart-whatsapp/README.md"]},
+  "clickerp_barcode": {"why": "Logika server diuji, tetapi menurut dokumennya layar pindai, kamera, dan pemindai fisik belum pernah dicoba.", "evidence": ["docs/barcode.md"]},
+  "clickerp_l10n_id_tax": {"why": "Tarif dan kode objek pajak belum divalidasi konsultan. Tidak ada pengiriman langsung ke Coretax; nomor faktur dan bukti potong diisi manual.", "evidence": ["docs/pajak-indonesia.md", "docs/KESENJANGAN.md"]}
+ },
+ "menus": {
+  "clickerp_quality.menu_quality_check": {"status": "partial", "note": "Pemeriksaan dibuat per produk, bukan per nomor seri.", "evidence": ["addons/clickerp_quality/models/integration.py:59", "addons/clickerp_quality/models/integration.py:46"]},
+  "clickerp_bank_reconcile.menu_clickerp_bank_matching": {"status": "partial", "note": "Hanya mata uang perusahaan; mutasi rekening asing ditolak.", "evidence": ["addons/clickerp_bank_reconcile/models/bank_rec.py:34"]},
+  "clickerp_payment_batch.menu_batch_payment_outbound": {"status": "partial", "note": "Berkas tersedia dalam ISO 20022 dan CSV umum; templat khusus tiap bank lokal belum ada.", "evidence": ["addons/clickerp_payment_batch/models/batch_payment.py:86"]},
+  "clickerp_account_closing.menu_closing": {"status": "partial", "note": "Hanya untuk tahun buku. Tutup bulan dan layar tanggal kunci belum ada.", "evidence": ["addons/clickerp_account_closing/models/closing.py:147"]},
+  "clickerp_approvals.menu_gate": {"status": "partial", "note": "Semua gerbang mati bawaan.", "evidence": ["addons/clickerp_approvals/models/gate.py:67", "addons/clickerp_approvals/models/gate.py:156"]},
+  "clickerp_helpdesk.menu_my_tickets": {"status": "partial", "note": "Tiket belum menyimpan produk, nomor seri, pesanan, atau garansi.", "evidence": ["addons/clickerp_helpdesk/models/ticket.py:34"]},
+  "clickerp_helpdesk.menu_all_tickets": {"status": "partial", "note": "Tiket belum menyimpan produk, nomor seri, pesanan, atau garansi.", "evidence": ["addons/clickerp_helpdesk/models/ticket.py:34"]},
+  "clickerp_payroll.menu_payroll_run_new": {"status": "partial", "note": "Karyawan yang sudah diarsipkan ikut pay run bulan terakhirnya bila kontraknya punya tanggal akhir.", "evidence": ["addons/clickerp_payroll/models/payslip_run.py:58"]},
+  "clickerp_payroll.menu_payroll_payslips": {"status": "partial", "note": "Karyawan belum punya menu untuk membuka slipnya sendiri.", "evidence": ["addons/clickerp_payroll/models/payslip.py:260", "addons/clickerp_payroll/views/menus.xml:21"]},
+  "clickerp_payroll.menu_payroll_attachments": {"status": "partial", "note": "Jam lembur, THR, dan sisa kasbon tidak dihitung; jumlahnya diketik.", "evidence": ["addons/clickerp_payroll/models/salary_attachment.py:48", "addons/clickerp_payroll/models/payslip.py:212"]},
+  "clickerp_plm.menu_eco": {"status": "partial", "note": "Perubahan diterapkan tanpa menampilkan order produksi terbuka yang masih memakai resep lama.", "evidence": ["addons/clickerp_plm/models/eco.py:330"]},
+  "clickerp_field_service.menu_fsm_tasks": {"status": "partial", "note": "Produk dan nomor seri tidak terbawa dari tiket, dan tiketnya tidak ikut selesai.", "evidence": ["addons/clickerp_field_service/models/task.py:67", "addons/clickerp_field_service/models/task.py:267"]},
+  "clickerp_pi_content.menu_pi_publication": {"status": "partial", "note": "Alamat halaman dicatat, tetapi isinya disalin manual ke website.", "evidence": ["addons/clickerp_pi_content/models/publication.py:105"]},
+  "maintenance.menu_equipment_form": {"status": "partial", "note": "Tidak ada tanggal jatuh tempo kalibrasi atau pengingat sebelum jatuh tempo.", "evidence": ["odoo/addons/maintenance/models/maintenance.py:311"]},
+  "clickerp_sale_control.menu_control": {"note": "Standar berlaku untuk penawaran draf dan terkirim; pesanan yang sudah dikonfirmasi tidak diperiksa ulang.", "evidence": ["addons/clickerp_sale_control/models/sale_order.py:145"]},
+  "sale.menu_sale_order": {"note": "Setelah konfirmasi, harga di bawah batas dan termin yang lebih berisiko harus diajukan dulu.", "evidence": ["addons/clickerp_quotation/models/price_hold.py:156"]},
+  "clickerp_mrp_mps.menu_clickerp_mps": {"note": "\"Replenish Semua\" langsung membuat produksi dan pembelian tanpa pratinjau.", "evidence": ["addons/clickerp_mrp_mps/static/src/mps.js:83"]}
+ },
+ "gaps": [
+  {"name": "sales_marketing_report", "status": "active", "actual": "Ada sebagai `clickerp_sales_marketing_report` (Laporan Penjualan): dasbor eksekutif, laporan tim, scorecard sales, target, dan laporan terkunci. Komisi sales belum ada.", "evidence": ["addons/clickerp_sales_marketing_report/views/menus.xml"]},
+  {"name": "work_sla_scorecard", "status": "active", "actual": "Ada dengan nama lain: `clickerp_performance` (Kinerja), berisi SLA, scorecard, beban kerja, dan peta hambatan.", "evidence": ["addons/clickerp_performance/models/sla.py", "addons/clickerp_performance/models/scorecard.py"]},
+  {"name": "insight_action_engine", "status": "active", "actual": "Ada dengan nama lain: `clickerp_insights` (Insights), berisi rekomendasi, aturan, uji coba, tindakan yang diizinkan, dan catatan tindakan.", "evidence": ["addons/clickerp_insights/models/engine.py", "addons/clickerp_insights/models/action.py"]},
+  {"name": "clickerp_sale_control", "status": "active", "actual": "Ada: standar termin, DP, dan minimum pesanan, beserta Pengajuan Syarat Khusus. Berhenti memeriksa setelah pesanan dikonfirmasi.", "evidence": ["addons/clickerp_sale_control/models/sale_order.py:145"]},
+  {"name": "Order Confirmation Gate", "status": "partial", "actual": "Tidak ada modul dengan nama ini. Pemeriksaan saat konfirmasi sudah ada: batas harga, syarat khusus, dan pesanan dobel. Harga dan termin juga diperiksa bila diubah setelah konfirmasi. DP yang belum diterima dan piutang lewat tempo belum ikut diperiksa.", "evidence": ["addons/clickerp_quotation/models/price_hold.py:173", "addons/clickerp_duplicate_guard/models/sale_order.py:17"]},
+  {"name": "omni_wa_hub", "status": "partial", "actual": "Ada dengan nama lain: `clickerp_wa_hub` dan `clickerp_wa_marketing`. Membutuhkan OmniCRM dan belum dicoba dengan nomor nyata.", "evidence": ["docs/smart-whatsapp/README.md"]},
+  {"name": "catalog_enrichment_pipeline", "status": "partial", "actual": "Tidak ada jalur otomatis dengan nama ini. Yang ada: Dossier Produk, verifikasi spesifikasi, katalog, dan konten, semuanya dijalankan orang per produk.", "evidence": ["addons/clickerp_pi_dossier/models", "addons/clickerp_pi_content/models"]},
+  {"name": "Kalibrasi berkala unit pelanggan", "status": "missing", "actual": "Daftar alat pelanggan per nomor seri, tanggal kalibrasi berikutnya, pengingat, dan cetak sertifikat hasil belum ada. Masa berlaku dokumen hanya di tingkat produk.", "evidence": ["addons/clickerp_pi_dossier/wizard/document_validity.py:20"]},
+  {"name": "Biaya impor ke nilai stok", "status": "missing", "actual": "Ongkos kirim dan bea hanya dihitung untuk harga jual, tidak dibagi ke nilai barang yang diterima.", "evidence": ["addons/clickerp_pi_sourcing/models/cost.py:3"]},
+  {"name": "Sewa alat", "status": "missing", "actual": "Produk sewa, jadwal kembali, deposit, dan harga per durasi belum ada.", "evidence": ["tutorial/alat/aplikasi.txt"]},
+  {"name": "Peran khusus QC dan Kalibrasi", "status": "missing", "actual": "Tidak ada paket peran QC. Pemeriksaan mutu dipegang peran Pembelian & Gudang, Produksi, dan Administrator.", "evidence": ["addons/clickerp_roles/security/roles.xml"]}
+ ]
+}

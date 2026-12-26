@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_help" model="ir.actions.client">
+        <field name="name">Pusat Panduan</field>
+        <field name="tag">clickerp_help</field>
+        <field name="path">help</field>
+    </record>
+    <menuitem id="menu_root" name="Pusat Panduan" sequence="250" action="action_help" web_icon="clickerp_help,static/description/icon.png" groups="base.group_user"/>
+</odoo>

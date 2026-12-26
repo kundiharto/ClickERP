@@ -1,0 +1,350 @@
+{
+ "E2E-L3-02": {
+  "verified_at": "2026-12-26",
+  "screens": {
+   "clickerp_approvals.menu_review": {
+    "menu_path": "Persetujuan ▸ Manajer ▸ Persetujuan untuk Ditinjau",
+    "route_url": "/odoo/action-clickerp_approvals.action_request_review",
+    "required_permissions": [
+     "base.group_user"
+    ],
+    "visible_to_roles": [
+     "base.group_user",
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_supply",
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_production",
+     "clickerp_roles.role_production_manager",
+     "clickerp_roles.role_hr",
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_service",
+     "clickerp_roles.role_service_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Buka Rekaman",
+     "Kirim",
+     "Setujui",
+     "Tolak",
+     "Delegasikan",
+     "Tarik Keputusan",
+     "Setujui Paksa",
+     "Batalkan",
+     "Kembali ke Draft"
+    ]
+   },
+   "clickerp_pi_core.menu_pi_candidates": {
+    "menu_path": "Produk Intelijen ▸ Produk ▸ Kandidat Produk",
+    "route_url": "/odoo/action-clickerp_pi_core.action_pi_candidates",
+    "required_permissions": [
+     "clickerp_pi_core.group_pi_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_supply",
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Verifikasi Teknis",
+     "Ajukan Tinjauan",
+     "Setujui Produk",
+     "Aktifkan Produk",
+     "Hentikan Produk",
+     "Arsipkan Siklus",
+     "Evaluasi Komersial",
+     "Periksa Kelayakan",
+     "Minta Revalidasi",
+     "Product 360°",
+     "Permintaan Kreatif"
+    ]
+   },
+   "clickerp_pi_core.menu_pi_verification": {
+    "menu_path": "Produk Intelijen ▸ Produk ▸ Verifikasi Teknis",
+    "route_url": "/odoo/action-clickerp_pi_core.action_pi_verification",
+    "required_permissions": [
+     "clickerp_pi_core.group_pi_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_supply",
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Nyatakan Lulus",
+     "Lulus Bersyarat",
+     "Nyatakan Gagal"
+    ]
+   },
+   "clickerp_pi_core.menu_pi_version": {
+    "menu_path": "Produk Intelijen ▸ Komersial ▸ Versi Penawaran",
+    "route_url": "/odoo/action-clickerp_pi_core.action_pi_version",
+    "required_permissions": [
+     "clickerp_pi_core.group_pi_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_supply",
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Ajukan Persetujuan",
+     "Buka Persetujuan",
+     "Aktifkan",
+     "Minta Revalidasi",
+     "Buat Revisi",
+     "Tarik"
+    ]
+   },
+   "clickerp_pi_inquiry.menu_pi_workspace": {
+    "menu_path": "Produk Intelijen ▸ Inquiry ▸ Ruang Kerja Inquiry",
+    "route_url": "/odoo/action-clickerp_pi_inquiry.action_pi_workspace",
+    "required_permissions": [
+     "clickerp_pi_core.group_pi_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_supply",
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Cocokkan Produk",
+     "Penawaran Cepat",
+     "Hitung Ulang Harga",
+     "Terapkan Preset",
+     "Simpan sebagai Preset",
+     "Bagikan Hasil",
+     "Tandai Kalah",
+     "Permintaan Kreatif",
+     "Batalkan",
+     "Buka Kembali"
+    ]
+   },
+   "clickerp_pi_sourcing.menu_pi_cost": {
+    "menu_path": "Produk Intelijen ▸ Sourcing ▸ Analisis Biaya",
+    "route_url": "/odoo/action-clickerp_pi_sourcing.action_pi_cost",
+    "required_permissions": [
+     "clickerp_pi_core.group_pi_cost"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_supply",
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Ajukan ke Finance",
+     "Buka Persetujuan",
+     "Pakai di Versi Penawaran",
+     "Buat Analisis Baru"
+    ]
+   },
+   "clickerp_pi_sourcing.menu_pi_discovery": {
+    "menu_path": "Produk Intelijen ▸ Sourcing ▸ Permintaan Discovery",
+    "route_url": "/odoo/action-clickerp_pi_sourcing.action_pi_discovery",
+    "required_permissions": [
+     "clickerp_pi_core.group_pi_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_supply",
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Mulai Cari",
+     "Kandidat Ditemukan",
+     "Mulai Verifikasi Teknis",
+     "Selesaikan",
+     "Tidak Bisa Dipenuhi",
+     "Batalkan",
+     "Buka Inquiry Asal"
+    ]
+   },
+   "clickerp_pi_sourcing.menu_pi_quotation": {
+    "menu_path": "Produk Intelijen ▸ Sourcing ▸ Kutipan Pemasok",
+    "route_url": "/odoo/action-clickerp_pi_sourcing.action_pi_quotation",
+    "required_permissions": [
+     "clickerp_pi_core.group_pi_cost"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_supply",
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Verifikasi",
+     "Ekstrak dengan AI",
+     "Analisis Biaya",
+     "Buat Revisi",
+     "Duplikat & Ubah",
+     "Terapkan Preset",
+     "Simpan sebagai Preset",
+     "Tarik"
+    ]
+   }
+  },
+  "files": {
+   "addons/clickerp_pi_core/models/product.py": "a4d2113cb94b1c19",
+   "addons/clickerp_pi_inquiry/models/line.py": "a14d3b90f179d034",
+   "addons/clickerp_pi_sourcing/models/cost.py": "3966fc20547261b0",
+   "addons/clickerp_pi_sourcing/models/discovery.py": "7333af7fb4032cf3",
+   "addons/clickerp_pi_sourcing/wizard/cost_to_version.py": "fce53f2d40617bf1"
+  }
+ },
+ "SLB-L1-02": {
+  "verified_at": "2026-12-26",
+  "screens": {
+   "clickerp_pi_inquiry.menu_pi_workspace": {
+    "menu_path": "Produk Intelijen ▸ Inquiry ▸ Ruang Kerja Inquiry",
+    "route_url": "/odoo/action-clickerp_pi_inquiry.action_pi_workspace",
+    "required_permissions": [
+     "clickerp_pi_core.group_pi_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_supply",
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Cocokkan Produk",
+     "Penawaran Cepat",
+     "Hitung Ulang Harga",
+     "Terapkan Preset",
+     "Simpan sebagai Preset",
+     "Bagikan Hasil",
+     "Tandai Kalah",
+     "Permintaan Kreatif",
+     "Batalkan",
+     "Buka Kembali"
+    ]
+   },
+   "sale.menu_sale_quotations": {
+    "menu_path": "Penjualan ▸ Order ▸ Penawaran",
+    "route_url": "/odoo/sales",
+    "required_permissions": [
+     "sales_team.group_sale_salesman"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Cetak Transaksi",
+     "Batalkan Transaksi",
+     "Buat Faktur",
+     "Kirim",
+     "Kirim Faktur PRO FORMA",
+     "Konfirmasi",
+     "Kirim WA",
+     "Ajukan Persetujuan",
+     "Ajukan Termin",
+     "Ajukan Diskon",
+     "Buat Revisi",
+     "Batalkan Revisi",
+     "Unduh"
+    ]
+   }
+  },
+  "files": {
+   "addons/clickerp_pi_inquiry/models/line.py": "a14d3b90f179d034",
+   "addons/clickerp_pi_inquiry/models/quote.py": "f7602b8b3d594b39",
+   "addons/clickerp_pi_pricing/models/quote.py": "3e7119fc92161171"
+  }
+ },
+ "SLB-L3-01": {
+  "verified_at": "2026-12-26",
+  "screens": {
+   "clickerp_quotation.menu_discount": {
+    "menu_path": "Penjualan ▸ Order ▸ Pengajuan Diskon",
+    "route_url": "/odoo/action-clickerp_quotation.action_discount",
+    "required_permissions": [
+     "clickerp_pi_pricing.group_discount_approver",
+     "sales_team.group_sale_salesman"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Setujui",
+     "Tolak",
+     "Buka Penawaran",
+     "Tarik Pengajuan"
+    ]
+   },
+   "sale.menu_sale_quotations": {
+    "menu_path": "Penjualan ▸ Order ▸ Penawaran",
+    "route_url": "/odoo/sales",
+    "required_permissions": [
+     "sales_team.group_sale_salesman"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Cetak Transaksi",
+     "Batalkan Transaksi",
+     "Buat Faktur",
+     "Kirim",
+     "Kirim Faktur PRO FORMA",
+     "Konfirmasi",
+     "Kirim WA",
+     "Ajukan Persetujuan",
+     "Ajukan Termin",
+     "Ajukan Diskon",
+     "Buat Revisi",
+     "Batalkan Revisi",
+     "Unduh"
+    ]
+   }
+  },
+  "files": {
+   "addons/clickerp_quotation/models/discount_wizard.py": "91e0e66ab7833942",
+   "addons/clickerp_quotation/models/price_hold.py": "fa3dc6bc0739df9f",
+   "addons/clickerp_quotation/models/revision.py": "acbef2bf0081c5c8"
+  }
+ }
+}

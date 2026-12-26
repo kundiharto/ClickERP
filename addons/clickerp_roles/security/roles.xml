@@ -33,7 +33,7 @@
         <field name="name">Manajer Penjualan</field>
         <field name="sequence">15</field>
         <field name="privilege_id" ref="privilege_roles"/>
-        <field name="implied_ids" eval="[(4, ref('role_sales')), (4, ref('sales_team.group_sale_manager')),
+        <field name="implied_ids" eval="[(4, ref('clickerp_help.group_help_manager')), (4, ref('role_sales')), (4, ref('sales_team.group_sale_manager')),
             (4, ref('clickerp_pi_core.group_pi_cost')),
             (4, ref('clickerp_sales_marketing_report.group_org')), (4, ref('clickerp_sales_marketing_report.group_targets')), (4, ref('clickerp_sales_marketing_report.group_export'))]"/>
     </record>
@@ -73,7 +73,7 @@
         <field name="name">Manajer Produksi</field>
         <field name="sequence">45</field>
         <field name="privilege_id" ref="privilege_roles"/>
-        <field name="implied_ids" eval="[(4, ref('role_production')), (4, ref('mrp.group_mrp_manager')), (4, ref('stock.group_stock_manager')),
+        <field name="implied_ids" eval="[(4, ref('clickerp_help.group_help_manager')), (4, ref('role_production')), (4, ref('mrp.group_mrp_manager')), (4, ref('stock.group_stock_manager')),
             (4, ref('clickerp_quality.group_quality_manager')), (4, ref('clickerp_barcode.group_barcode_manager'))]"/>
     </record>
 
@@ -91,7 +91,7 @@
         <field name="name">Manajer SDM</field>
         <field name="sequence">55</field>
         <field name="privilege_id" ref="privilege_roles"/>
-        <field name="implied_ids" eval="[(4, ref('role_hr')), (4, ref('clickerp_insights.group_insight_rule')), (4, ref('hr.group_hr_manager')), (4, ref('hr_holidays.group_hr_holidays_manager')),
+        <field name="implied_ids" eval="[(4, ref('clickerp_help.group_help_manager')), (4, ref('role_hr')), (4, ref('clickerp_insights.group_insight_rule')), (4, ref('hr.group_hr_manager')), (4, ref('hr_holidays.group_hr_holidays_manager')),
             (4, ref('clickerp_payroll.group_payroll_manager')), (4, ref('clickerp_appraisals.group_appraisal_manager')),
             (4, ref('clickerp_planning.group_planning_manager')),
             (4, ref('hr_recruitment.group_hr_recruitment_manager')), (4, ref('hr_attendance.group_hr_attendance_manager')),
@@ -104,7 +104,7 @@
         <field name="name">Direktur atau Pemilik</field>
         <field name="sequence">58</field>
         <field name="privilege_id" ref="privilege_roles"/>
-        <field name="implied_ids" eval="[(4, ref('base.group_user')), (4, ref('clickerp_performance.group_kpi_org')), (4, ref('clickerp_performance.group_kpi_policies')),
+        <field name="implied_ids" eval="[(4, ref('clickerp_help.group_help_manager')), (4, ref('base.group_user')), (4, ref('clickerp_performance.group_kpi_org')), (4, ref('clickerp_performance.group_kpi_policies')),
             (4, ref('clickerp_performance.group_kpi_adjustments')), (4, ref('clickerp_insights.group_insight_admin')),
             (4, ref('clickerp_pi_measure.group_pi_self_verify')), (4, ref('clickerp_sign.group_sign_user')),
             (4, ref('clickerp_sales_marketing_report.group_lock')), (4, ref('clickerp_sales_marketing_report.group_targets')), (4, ref('clickerp_sales_marketing_report.group_export'))]"/>
@@ -124,7 +124,7 @@
         <field name="name">Manajer Layanan</field>
         <field name="sequence">65</field>
         <field name="privilege_id" ref="privilege_roles"/>
-        <field name="implied_ids" eval="[(4, ref('role_service')), (4, ref('clickerp_helpdesk.group_helpdesk_manager')),
+        <field name="implied_ids" eval="[(4, ref('clickerp_help.group_help_manager')), (4, ref('role_service')), (4, ref('clickerp_helpdesk.group_helpdesk_manager')),
             (4, ref('project.group_project_manager')), (4, ref('clickerp_planning.group_planning_manager')),
             (4, ref('clickerp_appointment.group_appointment_manager'))]"/>
     </record>

@@ -7,41 +7,41 @@ MATRIX = {
     'role_sales': (
         ['base.group_user', 'sales_team.group_sale_salesman_all_leads', 'clickerp_marketing_automation.group_marketing_automation_user',
          'clickerp_sign.group_sign_user', 'clickerp_appointment.group_appointment_user', 'clickerp_sales_marketing_report.group_self'],
-        ['clickerp_sales_marketing_report.group_org', 'clickerp_sales_marketing_report.group_export', 'account.group_account_user', 'hr.group_hr_user', 'clickerp_payroll.group_payroll_user', 'mrp.group_mrp_user',
+        ['clickerp_help.group_help_manager', 'clickerp_sales_marketing_report.group_org', 'clickerp_sales_marketing_report.group_export', 'account.group_account_user', 'hr.group_hr_user', 'clickerp_payroll.group_payroll_user', 'mrp.group_mrp_user',
          'sales_team.group_sale_manager', 'clickerp_helpdesk.group_helpdesk_user']),
     'role_sales_manager': (
-        ['clickerp_roles.role_sales', 'sales_team.group_sale_manager', 'clickerp_pi_core.group_pi_cost', 'clickerp_sales_marketing_report.group_org', 'clickerp_sales_marketing_report.group_targets', 'clickerp_sales_marketing_report.group_export'],
+        ['clickerp_help.group_help_manager', 'clickerp_roles.role_sales', 'sales_team.group_sale_manager', 'clickerp_pi_core.group_pi_cost', 'clickerp_sales_marketing_report.group_org', 'clickerp_sales_marketing_report.group_targets', 'clickerp_sales_marketing_report.group_export'],
         ['clickerp_sales_marketing_report.group_lock', 'clickerp_pi_pricing.group_discount_approver', 'clickerp_pi_core.group_pi_pricing_approver', 'account.group_account_user', 'base.group_system']),
     'role_accountant': (
         ['account.group_account_user', 'base.group_allow_export', 'clickerp_sign.group_sign_user'],
-        ['clickerp_payroll.group_payroll_user', 'hr.group_hr_user', 'mrp.group_mrp_user', 'account.group_account_manager']),
+        ['clickerp_help.group_help_manager', 'clickerp_payroll.group_payroll_user', 'hr.group_hr_user', 'mrp.group_mrp_user', 'account.group_account_manager']),
     'role_supply': (
         ['purchase.group_purchase_user', 'stock.group_stock_user', 'clickerp_barcode.group_barcode_user'],
-        ['purchase.group_purchase_manager', 'stock.group_stock_manager', 'account.group_account_user', 'clickerp_barcode.group_barcode_manager']),
+        ['clickerp_help.group_help_manager', 'purchase.group_purchase_manager', 'stock.group_stock_manager', 'account.group_account_user', 'clickerp_barcode.group_barcode_manager']),
     'role_production': (
         ['mrp.group_mrp_user', 'stock.group_stock_user', 'clickerp_quality.group_quality_user', 'clickerp_planning.group_planning_user'],
-        ['mrp.group_mrp_manager', 'clickerp_quality.group_quality_manager', 'hr.group_hr_user']),
+        ['clickerp_help.group_help_manager', 'mrp.group_mrp_manager', 'clickerp_quality.group_quality_manager', 'hr.group_hr_user']),
     'role_production_manager': (
-        ['mrp.group_mrp_user', 'mrp.group_mrp_manager', 'clickerp_quality.group_quality_manager', 'stock.group_stock_manager',
+        ['clickerp_help.group_help_manager', 'mrp.group_mrp_user', 'mrp.group_mrp_manager', 'clickerp_quality.group_quality_manager', 'stock.group_stock_manager',
          'clickerp_barcode.group_barcode_manager'],
         ['hr.group_hr_manager', 'account.group_account_user']),
     'role_hr': (
         ['hr.group_hr_user', 'hr_holidays.group_hr_holidays_user', 'clickerp_payroll.group_payroll_user',
          'clickerp_appraisals.group_appraisal_user', 'clickerp_planning.group_planning_user'],
-        ['hr.group_hr_manager', 'clickerp_payroll.group_payroll_manager', 'account.group_account_user', 'mrp.group_mrp_user']),
+        ['clickerp_help.group_help_manager', 'hr.group_hr_manager', 'clickerp_payroll.group_payroll_manager', 'account.group_account_user', 'mrp.group_mrp_user']),
     'role_hr_manager': (
-        ['hr.group_hr_user', 'hr.group_hr_manager', 'clickerp_payroll.group_payroll_manager', 'clickerp_appraisals.group_appraisal_manager',
+        ['clickerp_help.group_help_manager', 'hr.group_hr_user', 'hr.group_hr_manager', 'clickerp_payroll.group_payroll_manager', 'clickerp_appraisals.group_appraisal_manager',
          'clickerp_planning.group_planning_manager', 'clickerp_performance.group_kpi_org', 'clickerp_performance.group_kpi_targets', 'clickerp_performance.group_kpi_reviews'],
         ['account.group_account_user', 'clickerp_helpdesk.group_helpdesk_user', 'clickerp_performance.group_kpi_policies']),
     'role_director': (
-        ['clickerp_performance.group_kpi_org', 'clickerp_performance.group_kpi_policies', 'clickerp_performance.group_kpi_adjustments', 'clickerp_sales_marketing_report.group_org', 'clickerp_sales_marketing_report.group_lock', 'clickerp_sales_marketing_report.group_export'],
+        ['clickerp_help.group_help_manager', 'clickerp_performance.group_kpi_org', 'clickerp_performance.group_kpi_policies', 'clickerp_performance.group_kpi_adjustments', 'clickerp_sales_marketing_report.group_org', 'clickerp_sales_marketing_report.group_lock', 'clickerp_sales_marketing_report.group_export'],
         ['clickerp_sales_marketing_report.group_admin', 'clickerp_pi_core.group_pi_cost', 'clickerp_performance.group_kpi_targets', 'clickerp_payroll.group_payroll_user', 'account.group_account_user', 'hr.group_hr_user', 'base.group_system']),
     'role_service': (
         ['clickerp_helpdesk.group_helpdesk_user', 'project.group_project_user', 'clickerp_planning.group_planning_user',
          'clickerp_appointment.group_appointment_user'],
-        ['clickerp_helpdesk.group_helpdesk_manager', 'account.group_account_user', 'hr.group_hr_user']),
+        ['clickerp_help.group_help_manager', 'clickerp_helpdesk.group_helpdesk_manager', 'account.group_account_user', 'hr.group_hr_user']),
     'role_service_manager': (
-        ['clickerp_helpdesk.group_helpdesk_manager', 'project.group_project_manager', 'clickerp_planning.group_planning_manager'],
+        ['clickerp_help.group_help_manager', 'clickerp_helpdesk.group_helpdesk_manager', 'project.group_project_manager', 'clickerp_planning.group_planning_manager'],
         ['clickerp_project.group_project_see_all', 'account.group_account_user', 'clickerp_payroll.group_payroll_user']),
     'role_admin': (
         ['clickerp_project.group_project_see_all', 'sales_team.group_sale_manager', 'purchase.group_purchase_manager', 'account.group_account_manager', 'mrp.group_mrp_manager',

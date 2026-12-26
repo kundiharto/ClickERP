@@ -2,3 +2,8 @@
 *.pyc
 __pycache__/
 .DS_Store
+
+# Daftar kelemahan Pusat Panduan: hanya untuk internal, simpan salinannya di luar repo
+/docs/tutorials/_friction/
+/addons/clickerp_help/content/friction_backlog.json
+/addons/clickerp_help/content/internal/

@@ -191,6 +191,17 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - **Migrasi:** dua kolom waktu di pesanan, terisi oleh sistem. Tidak ada skrip dan tidak ada data lama yang diubah.
 - **Pelajaran:** kolom tersimpan yang mengikuti kolom lain ditulis lewat `UPDATE` kedua, sehingga pemicu pengunci menolak barisnya sendiri. Riwayat kosong harus dikirim ke grafik sebagai kosong, bukan nol. Pembanding untuk periode berjalan harus sama panjangnya; bila tidak, setiap awal bulan tampak turun. Tes yang membuat PDF sungguhan harus memakai `allow_pdf_render()`; tanpa itu tesnya macet di database baru. Batas grup di templat Sign hanya cocok dengan grup yang diberikan langsung, jadi paket peran harus ikut disebut.
 
+## 2026-12-26 — Pusat Panduan (`clickerp_help`, `docs/tutorials`), branch `feat/tutorials-framework-help-center`
+
+- **Audit menu ✅** 745 menu, 688 alamat, izin, dan berkas buktinya, dibaca dari server yang berjalan. 573 aktif, 158 mati, 14 sebagian, dan 11 gap.
+- **Registry ✅** 114 kasus untuk 11 peran dan rantai lintas peran. Tiga ditulis lengkap dan dicoba di layar: SLB-L1-02, SLB-L3-01, dan E2E-L3-02.
+- **Daftar peluang ✅** Disimpan di luar repo karena repo ini publik. Alat dan aplikasinya jalan tanpa berkas itu.
+- **Alat ✅** `validate`, `build-index`, `tinjau`, `verifikasi`, `peta`, dan `rekap`, tanpa pustaka tambahan.
+- **Layar ✅** Pusat Panduan, tombol **?**, dan usulan dari pengguna. Penyaringan hak terjadi di server.
+- **Belum:** 111 kasus, perbaikan peluang selain lima yang pertama, dan status untuk usulan pengguna.
+- **Migrasi:** satu tabel baru, `tutorial_friction_feedback`. Tidak ada data lama yang diubah.
+- **Pelajaran:** langkah yang lolos lewat kode belum tentu cocok di layar. Tombol Penawaran Cepat baru muncul setelah inquiry disegarkan, dan sales ternyata melihat Batas Bawah. Fokus dan gulir setelah perubahan keadaan harus menunggu `onPatched`, bukan `requestAnimationFrame`. Server tiruan di tes antarmuka memakai `onRpc(..., { pure: true })`, karena `mockFetch` tertimpa.
+
 ## 2026-12-26 — Lima celah P0 (FRIC-SO-01, APV-01, QC-01, PAY-01, PAY-02), branch `feat/tutorials-framework-help-center`
 
 - **Pesanan ✅** Batas harga dan termin berlaku juga setelah konfirmasi, dengan pengajuan dari pesanan yang sama.
