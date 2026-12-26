@@ -57,7 +57,7 @@ class TestSalesReportBridge(SalesReportCommon):
         params = {'kind': 'month', 'year': 2026, 'number': 6}
         seen, top = page.with_user(manager).get_page('team', params), page.with_user(director).get_page('team', params)
         self.assertEqual((seen['can_export'], seen['can_lock'], top['can_export'], top['can_lock']), (True, False, True, True))
-        self.assertIn('Perlu hak lihat biaya', str(top))
+        self.assertNotIn('Perlu hak lihat biaya', str(top))
         self.assertNotIn('Perlu hak lihat biaya', str(seen))
 
     def test_05_role_holders_can_open_the_document(self):

@@ -52,10 +52,10 @@ await alur(async (hal) => {
   await dimas.waitFor();
   await potret(hal, 'mulai/08-pengguna', { tanda: [[hal.getByRole('button', { name: 'Baru', exact: true }), 'bawah']] });
   await dimas.locator('td.o_data_cell').nth(1).click();
-  const peran = hal.getByText('Peran ClickERP', { exact: true }).last();
+  const peran = hal.locator('.o_role_picker');
   await peran.waitFor();
   await tenang(hal);
-  await peran.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+  await peran.evaluate((el) => el.scrollIntoView({ block: 'start' }));
   await potret(hal, 'mulai/09-peran');
   await menuAtas(hal, 'User & Perusahaan', 'Perusahaan');
   await hal.locator('.o_data_row td[name=name]').first().click({ timeout: 90000 });

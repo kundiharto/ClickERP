@@ -93,7 +93,7 @@ Semua izin diperiksa di server, termasuk saat ekspor dan telusur dokumen.
 | Kunci Periode | Mengunci, merevisi, pengaturan, catatan tindakan | Direktur atau Pemilik |
 | Administrator | Semuanya | Administrator ClickERP |
 
-Laba kotor hanya untuk pemegang hak lihat biaya. **Direktur atau Pemilik tidak memilikinya secara bawaan**; berikan grup biaya kepada orangnya bila perlu.
+Laba kotor hanya untuk pemegang hak lihat biaya. Manajer Penjualan dan Direktur atau Pemilik memilikinya secara bawaan.
 
 ## 8. Untuk pengembang
 

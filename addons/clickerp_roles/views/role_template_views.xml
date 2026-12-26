@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_users_form_roles" model="ir.ui.view">
+        <field name="name">res.users.form.peran</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="(//page//field[@name='group_ids'][@widget='res_user_group_ids'])[1]" position="before">
+                <field name="group_ids" widget="clickerp_role_picker" nolabel="1" colspan="2" invisible="share"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_order_form_held" model="ir.ui.view">
+        <field name="name">sale.order.form.pemegang</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-info mb-0" role="status" invisible="not held_by_note"><field name="held_by_note" nolabel="1"/></div>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_lead_form_held" model="ir.ui.view">
+        <field name="name">crm.lead.form.pemegang</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-info mb-0" role="status" invisible="not held_by_note"><field name="held_by_note" nolabel="1"/></div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

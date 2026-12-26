@@ -14,14 +14,14 @@ await alur(async (hal) => {
   };
   const konfirmasi = async () => {
     await tombol(hal, 'Konfirmasi Order').click();
-    await tombol(hal, 'Terima').waitFor({ timeout: 20000 });
+    await pastikan(hal, '.o_statusbar_status [aria-checked=true]', 'Order Pembelian');
     await muatUlang(hal);
   };
   await beli('PT Dingin Makmur', [['AC Split', 4]]);
   await pastikan(hal, '.o_form_view', ['P00001', '12.800.000,00', '1.408.000,00', '14.208.000,00']);
   await potret(hal, 'pembelian/01-ppw', { tanda: [[hal.locator('div[name=partner_id]').first()], [tombol(hal, 'Kirim PPw'), 'bawah'], [tombol(hal, 'Konfirmasi Order'), 'bawah']] });
   await konfirmasi();
-  await potret(hal, 'pembelian/02-order', { tanda: [[hal.getByRole('button', { name: /Penerimaan/ }).first(), 'kanan'], [tombol(hal, 'Terima'), 'bawah'], ['.o_statusbar_status']] });
+  await potret(hal, 'pembelian/02-order', { tanda: [['.o_statusbar_status']] });
 
   await beli('CV Komponen Udara', [['Rangka', 10], ['Kipas', 10], ['Filter HEPA', 10], ['Panel Kontrol', 10]]);
   await pastikan(hal, '.o_form_view', ['P00002', '4.500.000', '3.500.000', '3.000.000', '2.500.000', '13.500.000,00', '1.485.000,00', '14.985.000,00']);

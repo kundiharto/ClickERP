@@ -45,6 +45,7 @@ Untuk WhatsApp, klik **Kirim WA**, pilih gaya bahasanya, lalu klik **Kirim**. To
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
 | Statusnya **Penawaran Terkirim**, tetapi pelanggan tidak menerima apa pun | Emailnya gagal keluar. Status berubah saat dikirim, bukan saat diterima | Baca sebabnya di pita merah di atas penawaran. Perbaiki alamatnya, atau minta administrator memeriksa server email, lalu klik **Kirim Ulang**. Pitanya hilang setelah berhasil |
+| **Kirim** ditolak dan di atasnya tertulis nama rekan | Penawaran itu dipegang sales lain | Minta pemegangnya mengirim. Yang bertugas mengirim untuk semua sales perlu peran **Admin Penjualan** |
 | "Akun Anda belum dipasangkan dengan OmniCRM" | Nomor WhatsApp Anda belum disiapkan | Kirim lewat email, dan hubungi pengelola WhatsApp |
 | "Nomor ini tampak seperti telepon kantor" | Nomor pelanggan bukan nomor ponsel | Isi nomor WhatsApp orangnya di **Nomor WhatsApp Penerima** |
 | "Tautan aman perlu alamat publik ClickERP" | Server belum punya alamat yang bisa dibuka dari luar | Pesannya tetap bisa dikirim tanpa tautan. Kirim PDF-nya lewat email |

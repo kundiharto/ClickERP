@@ -1,5 +1,5 @@
 // Bab aplikasi/pembelian: PPw ke pemasok AC, konfirmasi, lalu barang datang kurang. Mulai dari titik simpan "awal".
-import { alur, baru, isiBaris, muatUlang, pastikan, pilih, potret, simpanForm, tenang, tombol } from './pustaka.mjs';
+import { alur, baru, isiBaris, menuAtas, muatUlang, pastikan, pilih, potret, simpanForm, tenang, tombol } from './pustaka.mjs';
 import { diModal, isiSel, sebagai, status, tekan, tekanModal } from './bantu-app.mjs';
 
 await alur(async (hal) => {
@@ -19,7 +19,10 @@ await alur(async (hal) => {
   await potret(hal, 'pembelian-app/02-ppw-dikirim', { tanda: [[hal.locator('div[name=partner_ref]').first(), 'kanan'], [tombol(hal, 'Konfirmasi Order'), 'bawah'], ['.o_statusbar_status']] });
   await tekan(hal, 'Konfirmasi Order');
   await status(hal, 'Order Pembelian');
-  await tombol(hal, 'Terima').click();
+  await sebagai(hal, 'wulan', 'Inventaris');
+  await hal.getByRole('button', { name: /Untuk Diterima/ }).click();
+  await tenang(hal);
+  await hal.locator('.o_data_row', { hasText: 'P00004' }).locator('td.o_data_cell').nth(1).click();
   await tombol(hal, 'Validasi').waitFor();
   await tenang(hal);
   await isiSel(hal, 0, 'quantity', 4);
@@ -28,9 +31,10 @@ await alur(async (hal) => {
   await tenang(hal);
   await potret(hal, 'pembelian-app/03-backorder', { tanda: [[diModal(hal, 'Buat Backorder'), 'bawah'], [diModal(hal, 'Tidak Backorder'), 'bawah']] });
   await tekanModal(hal, 'Buat Backorder');
-  await hal.locator('.breadcrumb-item a', { hasText: 'P00004' }).first().click();
+  await sebagai(hal, 'bayu', 'Pembelian');
+  await menuAtas(hal, 'Order', 'Order Pembelian');
+  await hal.locator('.o_data_row', { hasText: 'P00004' }).locator('td.o_data_cell').nth(1).click();
   await tenang(hal);
-  await muatUlang(hal);
   await pastikan(hal, '.o_form_view', ['Setengah Diterima']);
-  await potret(hal, 'pembelian-app/04-sebagian', { tanda: [[hal.getByRole('button', { name: /Penerimaan/ }).first(), 'kanan'], [hal.locator('[name=receipt_status]').first(), 'kiri'], [hal.locator('.o_data_row [name=qty_received]').first(), 'kanan']] });
+  await potret(hal, 'pembelian-app/04-sebagian', { tanda: [[hal.locator('[name=receipt_status]').first(), 'kiri'], [hal.locator('.o_data_row [name=qty_received]').first(), 'kanan']] });
 });

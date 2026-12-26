@@ -10,6 +10,7 @@
     ],
     "visible_to_roles": [
      "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
      "clickerp_roles.role_sales_manager",
      "clickerp_roles.role_admin"
     ],
@@ -20,11 +21,14 @@
     "menu_path": "Penjualan ▸ Order ▸ Penawaran",
     "route_url": "/odoo/sales",
     "required_permissions": [
+     "clickerp_roles.group_business_view",
      "sales_team.group_sale_salesman"
     ],
     "visible_to_roles": [
      "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
      "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
     "implementation_status": "active",
@@ -63,9 +67,13 @@
     ],
     "visible_to_roles": [
      "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
      "clickerp_roles.role_sales_manager",
      "clickerp_roles.role_supply",
+     "clickerp_roles.role_warehouse",
+     "clickerp_roles.role_supply_manager",
      "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
      "clickerp_roles.role_production",
      "clickerp_roles.role_production_manager",
      "clickerp_roles.role_hr",
@@ -93,9 +101,11 @@
     "menu_path": "Helpdesk ▸ Tiket ▸ Semua Tiket",
     "route_url": "/odoo/action-clickerp_helpdesk.action_ticket",
     "required_permissions": [
-     "clickerp_helpdesk.group_helpdesk_user"
+     "clickerp_helpdesk.group_helpdesk_user",
+     "clickerp_roles.group_business_view"
     ],
     "visible_to_roles": [
+     "clickerp_roles.role_director",
      "clickerp_roles.role_service",
      "clickerp_roles.role_service_manager",
      "clickerp_roles.role_admin"
@@ -118,9 +128,11 @@
     "menu_path": "Helpdesk ▸ Tiket ▸ Tiket Saya",
     "route_url": "/odoo/action-clickerp_helpdesk.action_ticket_mine",
     "required_permissions": [
-     "clickerp_helpdesk.group_helpdesk_user"
+     "clickerp_helpdesk.group_helpdesk_user",
+     "clickerp_roles.group_business_view"
     ],
     "visible_to_roles": [
+     "clickerp_roles.role_director",
      "clickerp_roles.role_service",
      "clickerp_roles.role_service_manager",
      "clickerp_roles.role_admin"
@@ -157,9 +169,13 @@
     "visible_to_roles": [
      "base.group_user",
      "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
      "clickerp_roles.role_sales_manager",
      "clickerp_roles.role_supply",
+     "clickerp_roles.role_warehouse",
+     "clickerp_roles.role_supply_manager",
      "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
      "clickerp_roles.role_production",
      "clickerp_roles.role_production_manager",
      "clickerp_roles.role_hr",
@@ -191,9 +207,12 @@
     ],
     "visible_to_roles": [
      "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
      "clickerp_roles.role_sales_manager",
      "clickerp_roles.role_supply",
+     "clickerp_roles.role_supply_manager",
      "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -221,9 +240,12 @@
     ],
     "visible_to_roles": [
      "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
      "clickerp_roles.role_sales_manager",
      "clickerp_roles.role_supply",
+     "clickerp_roles.role_supply_manager",
      "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -243,9 +265,12 @@
     ],
     "visible_to_roles": [
      "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
      "clickerp_roles.role_sales_manager",
      "clickerp_roles.role_supply",
+     "clickerp_roles.role_supply_manager",
      "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -268,9 +293,12 @@
     ],
     "visible_to_roles": [
      "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
      "clickerp_roles.role_sales_manager",
      "clickerp_roles.role_supply",
+     "clickerp_roles.role_supply_manager",
      "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -297,7 +325,9 @@
     ],
     "visible_to_roles": [
      "clickerp_roles.role_supply",
+     "clickerp_roles.role_supply_manager",
      "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
      "clickerp_roles.role_admin"
     ],
     "implementation_status": "active",
@@ -317,7 +347,9 @@
     ],
     "visible_to_roles": [
      "clickerp_roles.role_supply",
+     "clickerp_roles.role_supply_manager",
      "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
      "clickerp_roles.role_admin"
     ],
     "implementation_status": "active",
@@ -340,7 +372,9 @@
     ],
     "visible_to_roles": [
      "clickerp_roles.role_supply",
+     "clickerp_roles.role_supply_manager",
      "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
      "clickerp_roles.role_admin"
     ],
     "implementation_status": "active",
@@ -377,6 +411,8 @@
     ],
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
     "implementation_status": "active",
@@ -415,6 +451,7 @@
     ],
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
      "clickerp_roles.role_admin"
     ],
     "implementation_status": "active",
@@ -430,6 +467,8 @@
     ],
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
     "implementation_status": "partial",
@@ -467,9 +506,13 @@
     "visible_to_roles": [
      "base.group_user",
      "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
      "clickerp_roles.role_sales_manager",
      "clickerp_roles.role_supply",
+     "clickerp_roles.role_warehouse",
+     "clickerp_roles.role_supply_manager",
      "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
      "clickerp_roles.role_production",
      "clickerp_roles.role_production_manager",
      "clickerp_roles.role_hr",
@@ -499,9 +542,13 @@
     "visible_to_roles": [
      "base.group_user",
      "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
      "clickerp_roles.role_sales_manager",
      "clickerp_roles.role_supply",
+     "clickerp_roles.role_warehouse",
+     "clickerp_roles.role_supply_manager",
      "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
      "clickerp_roles.role_production",
      "clickerp_roles.role_production_manager",
      "clickerp_roles.role_hr",
@@ -538,7 +585,8 @@
      "clickerp_barcode.group_barcode_user"
     ],
     "visible_to_roles": [
-     "clickerp_roles.role_supply",
+     "clickerp_roles.role_warehouse",
+     "clickerp_roles.role_supply_manager",
      "clickerp_roles.role_production",
      "clickerp_roles.role_production_manager",
      "clickerp_roles.role_admin"
@@ -562,7 +610,8 @@
      "clickerp_barcode.group_barcode_user"
     ],
     "visible_to_roles": [
-     "clickerp_roles.role_supply",
+     "clickerp_roles.role_warehouse",
+     "clickerp_roles.role_supply_manager",
      "clickerp_roles.role_production",
      "clickerp_roles.role_production_manager",
      "clickerp_roles.role_admin"
@@ -660,7 +709,7 @@
   },
   "files": {
    "addons/clickerp_roles/views/settings_menu.xml": "b8d282c094f6a617",
-   "docs/IZIN_DAN_PERAN.md": "5e09f9c672ca6ae2"
+   "docs/IZIN_DAN_PERAN.md": "8878275938164d2f"
   }
  },
  "MGT-L1-01": {
@@ -675,9 +724,13 @@
     "visible_to_roles": [
      "base.group_user",
      "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
      "clickerp_roles.role_sales_manager",
      "clickerp_roles.role_supply",
+     "clickerp_roles.role_warehouse",
+     "clickerp_roles.role_supply_manager",
      "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
      "clickerp_roles.role_production",
      "clickerp_roles.role_production_manager",
      "clickerp_roles.role_hr",
@@ -710,9 +763,13 @@
     "visible_to_roles": [
      "base.group_user",
      "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
      "clickerp_roles.role_sales_manager",
      "clickerp_roles.role_supply",
+     "clickerp_roles.role_warehouse",
+     "clickerp_roles.role_supply_manager",
      "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
      "clickerp_roles.role_production",
      "clickerp_roles.role_production_manager",
      "clickerp_roles.role_hr",
@@ -776,12 +833,14 @@
     "menu_path": "Manufaktur ▸ Operasi ▸ Order Produksi",
     "route_url": "/odoo/manufacturing",
     "required_permissions": [
+     "clickerp_roles.group_business_view",
      "mrp.group_mrp_manager",
      "mrp.group_mrp_user"
     ],
     "visible_to_roles": [
      "clickerp_roles.role_production",
      "clickerp_roles.role_production_manager",
+     "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
     "implementation_status": "active",
@@ -820,9 +879,13 @@
     "visible_to_roles": [
      "base.group_user",
      "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
      "clickerp_roles.role_sales_manager",
      "clickerp_roles.role_supply",
+     "clickerp_roles.role_warehouse",
+     "clickerp_roles.role_supply_manager",
      "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
      "clickerp_roles.role_production",
      "clickerp_roles.role_production_manager",
      "clickerp_roles.role_hr",
@@ -853,11 +916,14 @@
     "menu_path": "Pembelian ▸ Order ▸ Permintaan Penawaran",
     "route_url": "/odoo/purchase",
     "required_permissions": [
+     "clickerp_roles.group_business_view",
      "purchase.group_purchase_manager",
      "purchase.group_purchase_user"
     ],
     "visible_to_roles": [
      "clickerp_roles.role_supply",
+     "clickerp_roles.role_supply_manager",
+     "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
     "implementation_status": "active",
@@ -891,13 +957,16 @@
     "route_url": "/odoo/action-clickerp_quality.action_quality_alert",
     "required_permissions": [
      "clickerp_quality.group_quality_user",
+     "clickerp_roles.group_business_view",
      "mrp.group_mrp_user",
      "stock.group_stock_user"
     ],
     "visible_to_roles": [
-     "clickerp_roles.role_supply",
+     "clickerp_roles.role_warehouse",
+     "clickerp_roles.role_supply_manager",
      "clickerp_roles.role_production",
      "clickerp_roles.role_production_manager",
+     "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
     "implementation_status": "active",
@@ -923,9 +992,12 @@
     ],
     "visible_to_roles": [
      "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
      "clickerp_roles.role_sales_manager",
      "clickerp_roles.role_supply",
+     "clickerp_roles.role_supply_manager",
      "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -952,9 +1024,12 @@
     ],
     "visible_to_roles": [
      "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
      "clickerp_roles.role_sales_manager",
      "clickerp_roles.role_supply",
+     "clickerp_roles.role_supply_manager",
      "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -991,9 +1066,12 @@
     ],
     "visible_to_roles": [
      "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
      "clickerp_roles.role_sales_manager",
      "clickerp_roles.role_supply",
+     "clickerp_roles.role_supply_manager",
      "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -1016,11 +1094,14 @@
     "menu_path": "Penjualan ▸ Order ▸ Penawaran",
     "route_url": "/odoo/sales",
     "required_permissions": [
+     "clickerp_roles.group_business_view",
      "sales_team.group_sale_salesman"
     ],
     "visible_to_roles": [
      "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
      "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
     "implementation_status": "active",
@@ -1060,9 +1141,13 @@
     "visible_to_roles": [
      "base.group_user",
      "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
      "clickerp_roles.role_sales_manager",
      "clickerp_roles.role_supply",
+     "clickerp_roles.role_warehouse",
+     "clickerp_roles.role_supply_manager",
      "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
      "clickerp_roles.role_production",
      "clickerp_roles.role_production_manager",
      "clickerp_roles.role_hr",
@@ -1098,9 +1183,13 @@
     "visible_to_roles": [
      "base.group_user",
      "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
      "clickerp_roles.role_sales_manager",
      "clickerp_roles.role_supply",
+     "clickerp_roles.role_warehouse",
+     "clickerp_roles.role_supply_manager",
      "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
      "clickerp_roles.role_production",
      "clickerp_roles.role_production_manager",
      "clickerp_roles.role_hr",
@@ -1136,11 +1225,14 @@
     "route_url": "/odoo/action-clickerp_quotation.action_discount",
     "required_permissions": [
      "clickerp_pi_pricing.group_discount_approver",
+     "clickerp_roles.group_business_view",
      "sales_team.group_sale_salesman"
     ],
     "visible_to_roles": [
      "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
      "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
     "implementation_status": "active",
@@ -1156,11 +1248,14 @@
     "menu_path": "Penjualan ▸ Order ▸ Penawaran",
     "route_url": "/odoo/sales",
     "required_permissions": [
+     "clickerp_roles.group_business_view",
      "sales_team.group_sale_salesman"
     ],
     "visible_to_roles": [
      "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
      "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
     "implementation_status": "active",
@@ -1195,11 +1290,14 @@
     "route_url": "/odoo/action-clickerp_quotation.action_discount",
     "required_permissions": [
      "clickerp_pi_pricing.group_discount_approver",
+     "clickerp_roles.group_business_view",
      "sales_team.group_sale_salesman"
     ],
     "visible_to_roles": [
      "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
      "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
     "implementation_status": "active",
@@ -1215,11 +1313,14 @@
     "menu_path": "Penjualan ▸ Order ▸ Penawaran",
     "route_url": "/odoo/sales",
     "required_permissions": [
+     "clickerp_roles.group_business_view",
      "sales_team.group_sale_salesman"
     ],
     "visible_to_roles": [
      "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
      "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
     "implementation_status": "active",
@@ -1258,9 +1359,12 @@
     ],
     "visible_to_roles": [
      "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
      "clickerp_roles.role_sales_manager",
      "clickerp_roles.role_supply",
+     "clickerp_roles.role_supply_manager",
      "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -1288,9 +1392,12 @@
     ],
     "visible_to_roles": [
      "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
      "clickerp_roles.role_sales_manager",
      "clickerp_roles.role_supply",
+     "clickerp_roles.role_supply_manager",
      "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],

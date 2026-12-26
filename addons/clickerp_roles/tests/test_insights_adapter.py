@@ -253,7 +253,14 @@ class TestRoles(AdapterCase):
         Workspace = self.env['clickerp.insight.workspace']
 
         def seen(user, scope):
-            return row.id in [i['id'] for i in Workspace.with_user(user).get_page('inbox', {'scope': scope, 'domain': 'purchase'})['items']]
+            offset = 0
+            while True:  # basis data yang penuh punya lebih dari satu halaman
+                page = Workspace.with_user(user).get_page('inbox', {'scope': scope, 'domain': 'purchase', 'offset': offset})
+                if row.id in [i['id'] for i in page['items']]:
+                    return True
+                offset += page['limit']
+                if offset >= page['total']:
+                    return False
         self.assertTrue(seen(self.supply_head, 'team'))
         self.assertTrue(seen(self.director, 'organization'))
         for user, scope in ((self.sales, 'team'), (self.head, 'organization'), (self.supply, 'department')):

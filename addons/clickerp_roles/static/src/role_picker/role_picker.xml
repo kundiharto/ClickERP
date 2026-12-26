@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+<t t-name="clickerp_roles.RolePicker">
+    <div class="o_role_picker">
+        <p class="text-muted mb-2">Pilih peran sesuai pekerjaan orangnya. Boleh lebih dari satu untuk yang merangkap; haknya digabung.</p>
+        <p t-if="!this.chosenNames.length" class="alert alert-warning py-2">Belum ada peran. Orang ini hanya bisa membuka tugas, cuti, dan pengeluarannya sendiri.</p>
+        <section t-foreach="this.areas" t-as="area" t-key="area.name" class="mb-3">
+            <h6 class="text-uppercase text-muted small mb-1" t-out="area.name"/>
+            <div class="o_role_grid">
+                <label t-foreach="area.roles" t-as="role" t-key="role.id" class="o_role_card" t-att-class="{ o_role_chosen: role.chosen }">
+                    <input type="checkbox" class="form-check-input" t-att-checked="role.chosen" t-att-disabled="this.props.readonly" t-on-change="() => this.toggle(role)"/>
+                    <span class="o_role_text">
+                        <strong t-out="role.name"/>
+                        <span t-if="role.allow"><b class="text-success">Boleh: </b><t t-out="role.allow"/></span>
+                        <span t-if="role.deny"><b class="text-danger">Tidak: </b><t t-out="role.deny"/></span>
+                    </span>
+                </label>
+            </div>
+        </section>
+    </div>
+</t>
+</templates>

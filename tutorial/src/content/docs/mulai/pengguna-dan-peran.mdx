@@ -27,9 +27,9 @@ import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
 
 3. Isi nama dan emailnya. Email ini dipakai untuk masuk.
 4. Di tab **Hak Akses**, biarkan **Peran** pada **User**.
-5. Gulir ke **Peran ClickERP**, lalu pilih paket yang sesuai pekerjaannya.
+5. Di bagian peran, centang kartu yang sesuai pekerjaannya. Tiap kartu menyebut yang boleh dan yang tidak. Orang yang merangkap boleh diberi lebih dari satu.
 
-   <Layar nama="mulai/09-peran" alt="Hak akses Dimas dengan Peran ClickERP berisi Staf Penjualan & Pemasaran" />
+   <Layar nama="mulai/09-peran" alt="Hak akses Dimas dengan kartu Staf Penjualan & Pemasaran yang dicentang" />
 
 6. Simpan.
 </Steps>
@@ -44,16 +44,21 @@ Satu paket mengaktifkan semua hak yang dibutuhkan satu jabatan. Anda tidak perlu
 
 | Paket | Cocok untuk |
 |---|---|
-| **Staf Penjualan & Pemasaran** | Penjualan, langganan, email massal, dan otomasi pemasaran. Tidak melihat harga beli dan margin |
-| **Manajer Penjualan** | Seperti staf penjualan, ditambah melihat margin dan menyetujui diskon sampai 5% di bawah batas |
-| **Staf Pembelian & Gudang** | Pembelian, stok, dan barcode |
+| **Staf Penjualan & Pemasaran** | Penjualan, langganan, email massal, dan otomasi pemasaran. Melihat dokumen rekan, tetapi hanya mengubah miliknya. Tidak melihat harga beli dan margin |
+| **Admin Penjualan** | Seperti staf penjualan, ditambah merapikan dokumen semua sales |
+| **Manajer Penjualan** | Seperti admin penjualan, ditambah melihat margin, target, dan laporan seluruh perusahaan |
+| **Staf Pembelian** | Order pembelian, harga pemasok, dan tagihan pemasok |
+| **Staf Gudang** | Terima, simpan, hitung, dan kirim barang. Tidak melihat harga beli dan nilai stok |
+| **Manajer Pembelian & Gudang** | Kedua pekerjaan di atas, ditambah persetujuan dan pengaturannya |
 | **Akuntan** | Faktur, bank, pajak, dan laporan keuangan |
+| **Manajer Keuangan** | Seperti akuntan, ditambah pengaturan akun dan tutup buku |
 | **Supervisor Produksi** | Perintah produksi dan pemeriksaan mutu |
 | **Manajer Produksi** | Seperti supervisor, ditambah pengaturannya |
 | **Staf SDM** | Data karyawan, cuti, dan menyiapkan gaji bulanan |
 | **Manajer SDM** | Seperti staf SDM, ditambah absensi, perekrutan, dan pengaturan gaji |
 | **Agen Layanan Pelanggan** | Tiket, tugas lapangan, dan janji temu |
 | **Manajer Layanan** | Seperti agen, ditambah pengaturannya |
+| **Direktur atau Pemilik** | Melihat seluruh bisnis, termasuk laba dan slip gaji, tanpa mengubah dokumennya |
 | **Administrator ClickERP** | Pengelola sistem: semua aplikasi, persetujuan harga, dan menu **Pengaturan** |
 
 Perlu satu hak tambahan? Biarkan paketnya, lalu ubah aplikasinya saja di halaman yang sama. Isian berwarna pudar berarti haknya sudah datang dari paket.
@@ -61,7 +66,7 @@ Perlu satu hak tambahan? Biarkan paketnya, lalu ubah aplikasinya saja di halaman
 Contohnya hak **Pilih Salesperson**. Tanpa hak itu, seorang sales selalu tercatat sebagai salesperson di penawarannya sendiri.
 
 <Aside type="caution" title="Peran Administrator bukan untuk semua orang">
-Paket **Administrator ClickERP** dan pilihan **Administrator** di bagian **Peran** sama-sama membuka semua pengaturan, termasuk hak akses orang lain. Berikan hanya kepada satu atau dua orang. Untuk pimpinan yang tidak mengelola sistem, gabungkan beberapa paket manajer.
+Paket **Administrator ClickERP** dan pilihan **Administrator** di bagian **Peran** sama-sama membuka semua pengaturan, termasuk hak akses orang lain. Berikan hanya kepada satu atau dua orang. Untuk pimpinan yang tidak mengelola sistem, pilih **Direktur atau Pemilik**. Bila ia juga mengerjakan sendiri, tambahkan paket manajer bidangnya.
 </Aside>
 
 ## Mengamankan akun Anda
@@ -84,6 +89,8 @@ Jangan menghapus penggunanya, karena namanya tercatat di dokumen lama. Arsipkan 
 |---|---|---|
 | Menu **Pengaturan** tidak ada | Akun Anda bukan administrator | Minta administrator, atau masuk dengan akun yang memegang paket **Administrator ClickERP** |
 | Email undangan tidak sampai | Server email belum disiapkan | Buatkan kata sandi awal lewat **Ubah Sandi**, lalu minta orangnya menggantinya |
+| Sales tidak bisa mengubah satu penawaran | Penawaran itu dipegang rekannya. Namanya tertulis di atas dokumen | Minta pemegangnya, atau beri **Admin Penjualan** kepada yang bertugas merapikan |
+| Staf gudang masih melihat harga beli | Ia juga memegang **Staf Pembelian**, misalnya sejak peran lama dipecah | Lepaskan centang **Staf Pembelian** di kartunya |
 | Menu tidak berubah setelah peran diganti | Halaman orang itu masih memakai hak lama | Minta memuat ulang halaman atau masuk lagi |
 
 <LinkCard title="Lanjut: Pengaturan awal perusahaan" description="Isi nama, alamat, dan logo yang tampil di dokumen." href="../pengaturan-perusahaan/" />

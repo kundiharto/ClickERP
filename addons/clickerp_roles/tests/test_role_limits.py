@@ -1,0 +1,230 @@
+"""Batas tiap templat peran: yang harus bisa dan yang harus ditolak, dijalankan sebagai penggunanya."""
+from odoo import Command
+from odoo.addons.clickerp_ai.models.ai_tools import ToolError
+from odoo.addons.clickerp_ai_native.models.forecast import tool_forecast_cashflow
+from odoo.exceptions import AccessError
+from odoo.tests import tagged
+from odoo.tests.common import TransactionCase
+
+
+@tagged('post_install', '-at_install', 'clickerp_roles')
+class TestRoleLimits(TransactionCase):
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.users = {}
+        for role in ('sales', 'sales_admin', 'sales_manager', 'supply', 'warehouse', 'accountant', 'production', 'director'):
+            cls.users[role] = cls._person(role, 'role_' + role)
+        cls.mate = cls._person('rekan', 'role_sales')
+        cls.vendor = cls.env['res.partner'].create({'name': 'Pemasok Batas', 'supplier_rank': 1})
+        cls.customer = cls.env['res.partner'].create({'name': 'Pelanggan Batas'})
+        cls.product = cls.env['product.product'].create({'name': 'Barang Batas', 'is_storable': True, 'standard_price': 1000, 'list_price': 2000, 'invoice_policy': 'order'})
+        cls.warehouse = cls.env['stock.warehouse'].search([('company_id', '=', cls.env.company.id)], limit=1)
+        cls.stock = cls.warehouse.lot_stock_id
+
+    @classmethod
+    def _person(cls, name, *roles):
+        return cls.env['res.users'].with_context(no_reset_password=True).create({
+            'name': name, 'login': 'batas_' + name, 'email': name + '@example.com', 'group_ids': [Command.set([cls.env.ref('clickerp_roles.' + r).id for r in roles])]})
+
+    def as_(self, role, model):
+        return self.env[model].with_user(self.users.get(role) or role)
+
+    def denied(self, call):
+        with self.assertRaises(AccessError), self.env.cr.savepoint():
+            call()
+            self.env.flush_all()
+
+    def _quotation(self, user, qty=2):
+        return self.as_(user, 'sale.order').create({'partner_id': self.customer.id, 'order_line': [Command.create({'product_id': self.product.id, 'product_uom_qty': qty})]})
+
+    def _purchase(self, qty=10):
+        order = self.env['purchase.order'].create({'partner_id': self.vendor.id, 'order_line': [Command.create({'product_id': self.product.id, 'product_qty': qty, 'price_unit': 1500})]})
+        order.button_confirm()
+        if order.state != 'purchase':
+            order.button_approve()
+        return order
+
+    # ------------------------------------------------------------------ penjualan
+    def test_01_sales_reads_all_but_changes_own(self):
+        order = self._quotation('sales')
+        self.assertEqual(order.user_id, self.users['sales'])
+        mine, theirs = order.with_user(self.users['sales']), order.with_user(self.mate)
+        mine.write({'client_order_ref': 'PO-1'})
+        self.assertFalse(mine.held_by_note)
+        self.assertEqual(theirs.amount_total, mine.amount_total)
+        self.assertIn(self.users['sales'].name, theirs.held_by_note)
+        theirs.message_post(body='Pelanggannya menelepon')
+        self.assertEqual(theirs.copy().user_id, self.mate, 'salinan menjadi milik penyalinnya')
+        for change in (lambda: theirs.write({'client_order_ref': 'x'}), lambda: theirs.order_line.write({'product_uom_qty': 9}), lambda: theirs.order_line.unlink(),
+                       lambda: self.as_(self.mate, 'sale.order.line').create({'order_id': order.id, 'product_id': self.product.id}),
+                       lambda: theirs.write({'user_id': self.mate.id}), theirs.action_confirm, theirs.action_cancel):
+            self.denied(change)
+        order.with_user(self.users['sales_admin']).write({'client_order_ref': 'PO-2'})
+        order.with_user(self.users['sales_manager']).write({'client_order_ref': 'PO-3'})
+        order.sudo().user_id = False
+        theirs.invalidate_recordset()
+        theirs.write({'user_id': self.mate.id})
+
+    def test_02_leads_follow_their_owner(self):
+        lead = self.as_('sales', 'crm.lead').create({'name': 'Prospek Batas', 'type': 'opportunity'})
+        self.assertEqual(lead.user_id, self.users['sales'])
+        self.denied(lambda: lead.with_user(self.mate).write({'name': 'x'}))
+        lead.write({'user_id': self.mate.id})
+        self.denied(lambda: lead.write({'name': 'x'}))
+        lead.with_user(self.mate).write({'name': 'Sekarang milik rekan'})
+
+    def test_03_second_role_does_not_lift_the_limit(self):
+        """Sales yang merangkap gudang tetap hanya mengubah penawarannya sendiri."""
+        both = self._person('rangkap', 'role_sales', 'role_warehouse')
+        order = self._quotation('sales')
+        self.denied(lambda: order.with_user(both).write({'client_order_ref': 'x'}))
+        self._quotation(both).write({'client_order_ref': 'milik sendiri'})
+
+    def test_04_warehouse_and_production_only_read_orders(self):
+        order = self._quotation('sales')
+        for role in ('warehouse', 'production'):
+            theirs = order.with_user(self.users[role])
+            self.assertTrue(theirs.name)
+            self.assertFalse(theirs.has_access('write'))
+            self.denied(lambda: theirs.write({'client_order_ref': 'x'}))
+            self.denied(lambda: theirs.order_line.write({'price_unit': 1}))
+
+    # ------------------------------------------------------------------ pembelian dan gudang
+    def test_05_warehouse_never_sees_prices(self):
+        order = self._purchase()
+        move = order.picking_ids.move_ids
+        for record, field in ((order, 'amount_total'), (order, 'tax_totals'), (order.order_line, 'price_unit'), (order.order_line, 'price_subtotal'), (self.product, 'standard_price'),
+                              (self.product, 'total_value'), (move, 'price_unit'), (move, 'value')):
+            self.denied(lambda: record.with_user(self.users['warehouse']).read([field]))
+            self.assertTrue(record.with_user(self.users['supply']).read([field]))
+        self.denied(lambda: self.as_('warehouse', 'purchase.order.line').search([('price_unit', '>', 1)]))
+        self.denied(lambda: self.as_('warehouse', 'account.move').search([('move_type', '=', 'in_invoice')]))
+        self.assertTrue(order.order_line.with_user(self.users['warehouse']).product_qty)
+        self.as_('warehouse', 'purchase.order').get_views([(False, 'form'), (False, 'list')])
+
+    def test_06_warehouse_works_and_value_stays_right(self):
+        for method in ('standard', 'average', 'fifo'):
+            with self.subTest(method):
+                category = self.env['product.category'].create({'name': method, 'property_cost_method': method})
+                self.product = self.env['product.product'].create({'name': 'Barang ' + method, 'is_storable': True, 'categ_id': category.id, 'list_price': 2000})
+                order = self._purchase()
+                receipt = order.picking_ids.with_user(self.users['warehouse'])
+                receipt.move_ids.write({'quantity': 4, 'picked': True})
+                receipt.with_context(skip_backorder=True).button_validate()
+                rest = receipt.backorder_ids
+                self.assertEqual(rest.sudo().move_ids.price_unit, 1500, 'harga terbawa ke sisa kiriman')
+                rest.move_ids.write({'quantity': 6, 'picked': True})
+                rest.button_validate()
+                self.assertEqual((receipt.state, rest.state), ('done', 'done'))
+                self.assertEqual(sum((receipt | rest).sudo().move_ids.mapped('value')), 15000)
+                sale = self._quotation('sales', 3)
+                sale.action_confirm()
+                delivery = sale.sudo().picking_ids.with_user(self.users['warehouse'])
+                delivery.move_ids.write({'quantity': 3, 'picked': True})
+                delivery.button_validate()
+                self.assertEqual(sale.order_line.qty_delivered, 3)
+
+    def test_07_warehouse_adjusts_and_moves(self):
+        user = self.users['warehouse']
+        self.env['stock.quant'].with_user(user).with_context(inventory_mode=True).create({'product_id': self.product.id, 'location_id': self.stock.id, 'inventory_quantity': 20}).action_apply_inventory()
+        self.assertEqual(self.product.qty_available, 20)
+        shelf = self.env['stock.location'].create({'name': 'Rak Batas', 'location_id': self.stock.id, 'usage': 'internal'})
+        transfer = self.as_('warehouse', 'stock.picking').create({
+            'picking_type_id': self.warehouse.int_type_id.id, 'location_id': self.stock.id, 'location_dest_id': shelf.id,
+            'move_ids': [Command.create({'product_id': self.product.id, 'product_uom_qty': qty, 'location_id': self.stock.id, 'location_dest_id': shelf.id}) for qty in (2, 3)]})
+        transfer.action_confirm()
+        transfer.move_ids.picked = True
+        transfer.button_validate()
+        self.assertEqual(transfer.state, 'done')
+        self.assertEqual(self.product.with_context(location=shelf.id).qty_available, 5)
+
+    def test_08_warehouse_cannot_plant_a_price(self):
+        move = self.as_('warehouse', 'stock.move').create({'product_id': self.product.id, 'product_uom_qty': 1, 'price_unit': 99, 'location_id': self.stock.id, 'location_dest_id': self.stock.id})
+        self.assertFalse(move.sudo().price_unit)
+        self.denied(lambda: move.write({'price_unit': 99}))
+
+    def test_09_purchasing_buys_and_bills_without_the_warehouse_role(self):
+        order = self.as_('supply', 'purchase.order').create({'partner_id': self.vendor.id, 'order_line': [Command.create({'product_id': self.product.id, 'product_qty': 1, 'price_unit': 10})]})
+        order.button_confirm()
+        self.assertFalse(self.as_('supply', 'sale.order').has_access('read'))
+        point = self.env['stock.warehouse.orderpoint'].create({'product_id': self.product.id, 'product_min_qty': 5, 'product_max_qty': 9})
+        self.assertGreater(point.with_user(self.users['supply']).qty_to_order, 0, 'pembeli melihat berapa yang perlu dipesan')
+        order.sudo().filtered(lambda o: o.state == 'to approve').button_approve()
+        picking = order.sudo().picking_ids
+        self.denied(lambda: picking.with_user(self.users['supply']).button_validate())
+        both = self._person('rangkap', 'role_supply', 'role_warehouse')
+        picking.with_user(both).button_validate()
+        self.assertEqual(picking.state, 'done')
+        second = self.as_('supply', 'purchase.order').create({'partner_id': self.vendor.id, 'order_line': [Command.create({'product_id': self.product.id, 'product_qty': 1, 'price_unit': 10})]})
+        second.button_confirm()
+        second.button_cancel()
+        self.assertEqual(second.state, 'cancel', 'pembeli tetap bisa membatalkan order yang barangnya belum datang')
+        inquiry = self.env['pi.inquiry'].search([], limit=1) or self.env['pi.inquiry'].create({'customer_name': 'Calon Batas'})
+        inquiry.with_user(self.users['supply']).read(['sale_order_count'])
+
+    # ------------------------------------------------------------------ pimpinan
+    def test_10_director_sees_everything_and_changes_nothing(self):
+        director = self.users['director']
+        sale, purchase = self._quotation('sales'), self._purchase(1)
+        self.assertTrue(sale.with_user(director).read(['amount_total', 'margin']))
+        self.assertTrue(purchase.with_user(director).read(['amount_total']))
+        self.assertTrue(self.product.with_user(director).read(['standard_price']))
+        for model in ('sale.order', 'sale.order.line', 'crm.lead', 'purchase.order', 'purchase.order.line', 'stock.picking', 'stock.move', 'stock.quant', 'account.move', 'account.move.line', 'account.payment',
+                      'mrp.production', 'clickerp.helpdesk.ticket', 'hr.payslip', 'hr.payslip.line', 'hr.payslip.run', 'hr.salary.attachment', 'product.template', 'product.product'):
+            records = self.env[model].with_user(director)
+            self.assertTrue(records.has_access('read'), model)
+            for operation in ('create', 'write', 'unlink'):
+                self.assertFalse(records.has_access(operation), f'{model}: {operation}')
+        self.assertFalse(self.as_('director', 'hr.employee').has_access('read'), 'data pribadi karyawan tetap di SDM')
+        visible = self.env['ir.ui.menu'].with_user(director)._visible_menu_ids()
+        for menu in ('sale.menu_sale_order', 'purchase.menu_purchase_root', 'stock.menu_stock_root', 'account.menu_finance', 'clickerp_payroll.menu_payroll_payslips'):
+            self.assertIn(self.env.ref(menu).id, visible, menu)
+        self.assertNotIn(self.env.ref('clickerp_payroll.menu_payroll_run_new').id, visible)
+
+    def test_11_only_hr_and_director_open_payslips(self):
+        total = self.env['hr.payslip'].search_count([])
+        for role, user in self.users.items():
+            self.assertEqual(self.env['hr.payslip'].with_user(user).search_count([]), total if role == 'director' else 0, role)
+
+    # ------------------------------------------------------------------ rekomendasi
+    def test_12_company_summaries_reach_only_their_audience(self):
+        scope = lambda user, code: self.env['clickerp.insight.rule'].with_user(user)._summary_scope(code)
+        whole = {'invoices_overdue': {'sales_manager', 'accountant', 'director'}, 'payment_risk': {'sales_manager', 'accountant', 'director'}, 'bills_due_soon': {'accountant', 'director'},
+                 'cashflow_risk': {'accountant', 'director'}, 'stale_quotations': {'sales_admin', 'sales_manager', 'director'}, 'stale_leads': {'sales_admin', 'sales_manager', 'director'}}
+        for code, roles in whole.items():
+            for role, user in self.users.items():
+                found = scope(user, code)
+                if role in roles:
+                    self.assertEqual(found, [], f'{code} {role}')
+                elif role == 'sales' and code.startswith('stale'):
+                    self.assertEqual(found, [('user_id', '=', user.id)])
+                else:
+                    self.assertIsNone(found, f'{code} {role}')
+
+    def test_13_old_summary_is_emptied(self):
+        sales = self.users['sales']
+        rule = self.env['clickerp.insight.rule'].search([('code', '=', 'invoices_overdue')], limit=1)
+        row = self.env['clickerp.insight'].create({'user_id': sales.id, 'code': 'invoices_overdue', 'title': '9 invoice (Rp 1 M)', 'amount': 1e9, 'count': 9, 'severity': 'warning', 'rule_id': rule.id, 'domain_id': rule.domain_id.id})
+        self.env['clickerp.insight']._withhold_history()
+        self.assertEqual((row.state, row.amount, row.count), ('expired', 0, 0))
+        self.assertNotIn('Rp', row.title)
+
+    def test_14_cash_forecast_needs_the_books(self):
+        for role in ('sales', 'supply', 'warehouse', 'production'):
+            env = self.env(user=self.users[role])
+            self.denied(lambda: env['clickerp.forecast'].cashflow(4))
+            with self.assertRaises(ToolError):
+                tool_forecast_cashflow(env, {}, {})
+        for role in ('accountant', 'director'):
+            self.assertTrue(self.as_(role, 'clickerp.forecast').cashflow(4))
+
+    # ------------------------------------------------------------------ layar pilih peran
+    def test_15_every_role_explains_itself(self):
+        roles = self.env['res.users'].default_get(['view_group_hierarchy'])['view_group_hierarchy']
+        privilege = self.env.ref('clickerp_roles.privilege_roles')
+        self.assertEqual({r['id'] for r in roles['clickerp_roles']}, set(privilege.group_ids.ids))
+        for role in privilege.group_ids:
+            self.assertTrue(role.role_area and role.role_allow and role.role_deny, role.name)
+        self.assertNotIn(privilege.id, [p for c in roles['categories'] for p in c['privilege_ids']])

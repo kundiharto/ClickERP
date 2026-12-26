@@ -17,7 +17,7 @@ deep_links:
     required_permissions: [clickerp_pi_core.group_pi_user]
   - label: "Lihat penawaran"
     url: "/odoo/sales"
-    required_permissions: [sales_team.group_sale_salesman]
+    required_permissions: [clickerp_roles.group_business_view, sales_team.group_sale_salesman]
 tags: [inquiry, permintaan, penawaran cepat, cocokkan, quotation]
 required_permissions: [clickerp_pi_core.group_pi_sales]
 visibility: role_restricted

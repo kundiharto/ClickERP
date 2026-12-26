@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Keterangan pada kartu pilihan peran. Batasnya sendiri ada di security/. -->
+<odoo>
+    <record id="role_sales" model="res.groups">
+        <field name="role_area">Penjualan</field>
+        <field name="role_allow">Melihat semua penawaran, prospek, dan faktur pelanggan. Membuat dan mengubah miliknya sendiri atau yang belum ada pemegangnya.</field>
+        <field name="role_deny">Mengubah dokumen rekan. Melihat harga beli, margin, tagihan pemasok, dan total piutang perusahaan.</field>
+    </record>
+    <record id="role_sales_admin" model="res.groups">
+        <field name="role_area">Penjualan</field>
+        <field name="role_allow">Semua yang boleh dilakukan Staf Penjualan, dan merapikan dokumen semua sales.</field>
+        <field name="role_deny">Melihat harga beli, margin, dan total piutang perusahaan. Mengatur kendali penjualan.</field>
+    </record>
+    <record id="role_sales_manager" model="res.groups">
+        <field name="role_area">Penjualan</field>
+        <field name="role_allow">Mengurus dokumen semua sales, target, laporan penjualan, margin, dan piutang pelanggan.</field>
+        <field name="role_deny">Mencatat pembukuan dan pembayaran. Melihat gaji. Menyetujui diskon, kecuali ditunjuk.</field>
+    </record>
+    <record id="role_supply" model="res.groups">
+        <field name="role_area">Pembelian &amp; Gudang</field>
+        <field name="role_allow">Membuat order pembelian, membandingkan harga pemasok, dan mencatat tagihan pemasok.</field>
+        <field name="role_deny">Memvalidasi barang datang dan keluar. Melihat penawaran penjualan, kas, dan pembayaran.</field>
+    </record>
+    <record id="role_warehouse" model="res.groups">
+        <field name="role_area">Pembelian &amp; Gudang</field>
+        <field name="role_allow">Menerima, memindahkan, menghitung, dan mengirim barang, termasuk lewat barcode.</field>
+        <field name="role_deny">Melihat harga beli, nilai stok, dan tagihan pemasok. Mengubah order pembelian atau penawaran.</field>
+    </record>
+    <record id="role_supply_manager" model="res.groups">
+        <field name="role_area">Pembelian &amp; Gudang</field>
+        <field name="role_allow">Semua pekerjaan Pembelian dan Gudang, menyetujui order pembelian, dan mengatur gudang.</field>
+        <field name="role_deny">Mencatat pembukuan, melihat kas, dan melihat gaji.</field>
+    </record>
+    <record id="role_accountant" model="res.groups">
+        <field name="role_area">Keuangan</field>
+        <field name="role_allow">Mencatat faktur, tagihan, pembayaran, bank, pajak, dan membaca laporan keuangan.</field>
+        <field name="role_deny">Mengubah bagan akun dan pengaturan pembukuan. Melihat gaji per orang.</field>
+    </record>
+    <record id="role_finance_manager" model="res.groups">
+        <field name="role_area">Keuangan</field>
+        <field name="role_allow">Semua pekerjaan Akuntan, ditambah pengaturan akun, pajak, dan tutup buku.</field>
+        <field name="role_deny">Melihat gaji per orang. Mengubah pengaturan sistem.</field>
+    </record>
+    <record id="role_production" model="res.groups">
+        <field name="role_area">Produksi</field>
+        <field name="role_allow">Menjalankan perintah produksi, memakai bahan, dan memeriksa mutu.</field>
+        <field name="role_deny">Mengubah penawaran. Melihat tagihan, kas, dan gaji.</field>
+    </record>
+    <record id="role_production_manager" model="res.groups">
+        <field name="role_area">Produksi</field>
+        <field name="role_allow">Semua pekerjaan produksi, ditambah pengaturan produksi, mutu, dan gudang.</field>
+        <field name="role_deny">Mengubah penawaran. Melihat tagihan, kas, dan gaji.</field>
+    </record>
+    <record id="role_hr" model="res.groups">
+        <field name="role_area">SDM</field>
+        <field name="role_allow">Mengurus karyawan, cuti, kehadiran, dan menyiapkan slip gaji.</field>
+        <field name="role_deny">Mengubah aturan gaji. Melihat penjualan, pembelian, dan keuangan.</field>
+    </record>
+    <record id="role_hr_manager" model="res.groups">
+        <field name="role_area">SDM</field>
+        <field name="role_allow">Semua pekerjaan SDM, ditambah aturan gaji, perekrutan, dan target kinerja.</field>
+        <field name="role_deny">Melihat penjualan, pembelian, dan keuangan.</field>
+    </record>
+    <record id="role_service" model="res.groups">
+        <field name="role_area">Layanan</field>
+        <field name="role_allow">Menangani tiket, janji temu, dan pekerjaan lapangan.</field>
+        <field name="role_deny">Melihat penjualan, pembelian, keuangan, dan gaji.</field>
+    </record>
+    <record id="role_service_manager" model="res.groups">
+        <field name="role_area">Layanan</field>
+        <field name="role_allow">Semua pekerjaan layanan, ditambah pengaturan tim, target waktu, dan proyek.</field>
+        <field name="role_deny">Melihat penjualan, pembelian, keuangan, dan gaji.</field>
+    </record>
+    <record id="role_director" model="res.groups">
+        <field name="role_area">Pimpinan</field>
+        <field name="role_allow">Melihat seluruh bisnis: penjualan, pembelian, stok, laba, laporan keuangan, kinerja, dan slip gaji semua orang.</field>
+        <field name="role_deny">Mengubah dokumen bisnis. Melihat data pribadi karyawan. Mengatur sistem.</field>
+    </record>
+    <record id="role_admin" model="res.groups">
+        <field name="role_area">Sistem</field>
+        <field name="role_allow">Semua hal di atas, ditambah pengaturan sistem dan hak pengguna.</field>
+        <field name="role_deny">Tidak ada batas. Berikan hanya kepada satu atau dua orang.</field>
+    </record>
+</odoo>

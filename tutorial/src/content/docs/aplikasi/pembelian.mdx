@@ -10,12 +10,12 @@ import { Aside, LinkCard, Steps } from '@astrojs/starlight/components';
 
 <InfoBab
   tujuan="Setelah bab ini Anda bisa meminta harga ke pemasok, memesan, dan mencatat barang yang datang sebagian."
-  peran="Staf Pembelian & Gudang"
+  peran="Staf Pembelian, lalu Staf Gudang"
   letak="Pembelian ▸ Order ▸ Permintaan Penawaran"
   waktu="10 menit"
 >
 - Pemasok dan produknya sudah ada. Di latihan ini keduanya berasal dari [perusahaan contoh](../../mulai/perusahaan-contoh/).
-- Anda masuk sebagai Bayu, staf pembelian.
+- Anda masuk sebagai Bayu, staf pembelian. Barangnya diterima oleh Wulan di gudang.
 </InfoBab>
 
 Musim panas mendekat. Bayu ingin menambah 6 AC ke gudang dari PT Dingin Makmur Distribusi. Kali ini ia minta harga dulu lewat email, baru memesan.
@@ -59,7 +59,7 @@ Pemasok membalas dan harganya tetap. Bila harganya berubah, ganti dulu **Harga S
 </Steps>
 
 <Hasil>
-Status menjadi **Order Pembelian**. Tombol **Penerimaan** muncul di atas dengan angka 1.
+Status menjadi **Order Pembelian**. Gudang mendapat tugas penerimaan.
 </Hasil>
 
 <Aside type="tip" title="Pemasok sudah punya harga tetap?">
@@ -71,7 +71,7 @@ Lewati pengiriman email. Dari status **PPw**, Anda boleh langsung mengklik **Kon
 Truk datang membawa 4 AC. Dua sisanya menyusul minggu depan.
 
 <Steps>
-1. Di order pembelian, klik **Terima**. Tugas penerimaannya terbuka.
+1. Masuk sebagai Wulan. Klik **Inventaris**, lalu tombol di kartu **Penerimaan**, dan buka tugas dari **P00004**.
 2. Di baris AC, ubah **Kuantitas** dari 6 menjadi 4. Kolom **Permintaan** tetap 6.
 3. Klik **Validasi**. ClickERP bertanya tentang sisanya.
 
@@ -87,16 +87,15 @@ Truk datang membawa 4 AC. Dua sisanya menyusul minggu depan.
 | **Buang** | Anda salah klik | Jendela ditutup dan stok belum berubah |
 
 <Hasil>
-Kembali ke order pembelian dan muat ulang halamannya.
+Masuk lagi sebagai Bayu dan buka order pembeliannya.
 
-- Tombol **Penerimaan** sekarang berangka 2.
 - **Status Kwitansi** tertulis **Setengah Diterima**.
 - Kolom **Diterima** berisi 4,00 dari 6,00.
 </Hasil>
 
-<Layar nama="pembelian-app/04-sebagian" alt="Order pembelian P00004 dengan tombol Penerimaan 2, Status Kwitansi Setengah Diterima, dan kolom Diterima 4,00 yang ditandai" />
+<Layar nama="pembelian-app/04-sebagian" alt="Order pembelian P00004 dengan tombol Penerimaan 2, Status Kwitansi Setengah Diterima, dan kolom Diterima 4,00 yang ditandai" ket="Gambar ini memakai akun yang juga memegang Staf Gudang. Pada akun Bayu, tombol Penerimaan tidak ada." />
 
-Saat dua AC terakhir datang, klik **Terima** lagi, lalu **Validasi**.
+Saat dua AC terakhir datang, Wulan membuka tugas penerimaan yang kedua, lalu mengklik **Validasi**.
 
 ## Bila ada yang tidak sesuai
 

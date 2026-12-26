@@ -36,7 +36,7 @@ ORANG = [
     ("ratna", "Ratna Wijaya", "Direktur", "Manajemen", ["role_admin"]),
     ("dimas", "Dimas Prakoso", "Staf Penjualan", "Penjualan", ["role_sales"]),
     ("bayu", "Bayu Santoso", "Staf Pembelian", "Pembelian & Gudang", ["role_supply"]),
-    ("wulan", "Wulan Handayani", "Staf Gudang", "Pembelian & Gudang", ["role_supply"]),
+    ("wulan", "Wulan Handayani", "Staf Gudang", "Pembelian & Gudang", ["role_warehouse"]),
     ("agus", "Agus Setiawan", "Supervisor Produksi", "Produksi", ["role_production"]),
     ("maya", "Maya Puspita", "Akuntan", "Keuangan", ["role_accountant"]),
     ("nina", "Nina Kartika", "Kepala SDM", "SDM", ["role_hr_manager"]),

@@ -1,0 +1,36 @@
+.o_role_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(#{"min(100%, 20rem)"}, 1fr));
+    gap: .5rem;
+}
+
+.o_role_card {
+    display: flex;
+    gap: .625rem;
+    padding: .75rem;
+    border: 1px solid $border-color;
+    border-radius: $border-radius;
+    cursor: pointer;
+
+    &.o_role_chosen {
+        border-color: $primary;
+        background: rgba($primary, .06);
+    }
+
+    &:focus-within {
+        outline: 2px solid $primary;
+        outline-offset: 1px;
+    }
+
+    .o_role_text {
+        display: flex;
+        flex-direction: column;
+        gap: .25rem;
+        min-width: 0;
+        font-size: .8125rem;
+    }
+
+    strong {
+        font-size: .875rem;
+    }
+}

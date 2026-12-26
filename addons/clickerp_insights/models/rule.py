@@ -457,6 +457,12 @@ class InsightRule(models.Model):
         return rules
 
     @api.model
+    def _summary_scope(self, code):
+        """Penerima satu ringkasan bagi pengguna ini: `None` = bukan penerimanya, `[]` = seluruh perusahaan, atau syarat tambahan
+        yang mempersempitnya. Diisi modul yang mengenal peran (`clickerp_roles`)."""
+        return []
+
+    @api.model
     def _sync_code_rules(self, names=None):
         """`names`: {kode: (nama, bidang)}. Dipanggil saat pemasangan dan pembaruan."""
         known, names = self._code_rules(), names or {}

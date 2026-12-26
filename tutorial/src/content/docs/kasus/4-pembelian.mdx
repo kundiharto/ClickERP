@@ -9,7 +9,7 @@ import { LinkCard, Steps } from '@astrojs/starlight/components';
 
 <InfoBab
   tujuan="Setelah bab ini Anda bisa memesan barang ke pemasok dan mencatat barang yang datang."
-  peran="Staf Pembelian & Gudang"
+  peran="Staf Pembelian, lalu Staf Gudang"
   letak="Pembelian ▸ Order"
   waktu="15 menit"
 >
@@ -42,11 +42,11 @@ Klinik memesan 4 AC dan 10 pembersih udara, sedangkan gudang masih kosong. AC di
 2. Muat ulang halaman bila tampilannya belum berubah.
 </Steps>
 
-<Layar nama="pembelian/02-order" alt="Order pembelian P00001 dengan tombol Penerimaan 1, tombol Terima, dan status Order Pembelian yang ditandai" ket="1: tugas penerimaan untuk gudang. 2: jalan pintas ke tugas itu. 3: status sekarang." />
+<Layar nama="pembelian/02-order" alt="Order pembelian P00001 dengan tombol Penerimaan 1, tombol Terima, dan status Order Pembelian yang ditandai" ket="1: tugas penerimaan untuk gudang. 2: jalan pintas ke tugas itu. 3: status sekarang. Tombol 1 dan 2 hanya ada pada akun yang juga memegang Staf Gudang." />
 
 <Hasil>
 - Status menjadi **Order Pembelian**.
-- Tombol **Penerimaan** muncul dengan angka 1.
+- Gudang mendapat tugas penerimaan. Wulan mengerjakannya di bagian akhir bab ini.
 - **Total** Rp 14.208.000,00, sudah termasuk pajak Rp 1.408.000,00.
 </Hasil>
 

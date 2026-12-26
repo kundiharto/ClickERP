@@ -5,6 +5,7 @@ from collections import defaultdict
 from datetime import timedelta
 
 from odoo import api, fields, models
+from odoo.exceptions import AccessError
 
 from odoo.addons.clickerp_ai.models.ai_tools import (
     ToolError, _clean_domain, _dump, _get_model, _guard_domain, _visible_fields, register_tool)
@@ -12,6 +13,7 @@ from odoo.addons.clickerp_ai.models.ai_tools import (
 from ..services import stats
 
 PERIOD_DAYS = {'week': 7, 'month': 30}
+CASH_GROUPS = ('account.group_account_user', 'account.group_account_readonly')
 SEASON = {'week': 52, 'month': 12}
 
 
@@ -98,7 +100,14 @@ class ClickerpForecast(models.AbstractModel):
 
     # ------------------------------------------------------------------ arus kas
     @api.model
+    def _sees_cash(self):
+        """Saldo kas seluruh perusahaan. Tanpa hak jurnal, angkanya bukan hanya tertutup tetapi juga salah: hanya sebagian mutasinya terbaca."""
+        return self.env.su or any(self.env.user.has_group(g) for g in CASH_GROUPS)
+
+    @api.model
     def cashflow(self, weeks=8):
+        if not self._sees_cash():
+            raise AccessError(self.env._('Prakiraan arus kas hanya untuk bagian Keuangan dan pimpinan.'))
         weeks = max(1, min(int(weeks), 26))
         env = self.env
         today = fields.Date.context_today(self)
@@ -198,8 +207,8 @@ def tool_forecast_series(env, args, ctx):
 
 
 def tool_forecast_cashflow(env, args, ctx):
-    if not env['account.move'].has_access('read'):
-        raise ToolError('Anda tidak punya izin membaca faktur/jurnal.')
+    if not _svc(env)._sees_cash():
+        raise ToolError('Prakiraan arus kas hanya untuk bagian Keuangan dan pimpinan.')
     return _dump(_svc(env).cashflow(args.get('weeks') or 8))
 
 

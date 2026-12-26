@@ -2,16 +2,23 @@
 
 Hak dipasang pada field, jadi berlaku di semua pintu: layar, RPC, filter, pengelompokan, ekspor, dan spreadsheet.
 Perhitungan di server tetap memakai angka aslinya lewat sudo."""
-from odoo import fields, models
+from odoo import api, fields, models
 from odoo.tools.translate import code_translations
 
 # Modal dan margin pada dokumen penjualan.
 COST = 'clickerp_pi_core.group_pi_cost'
-# Biaya pada kartu produk dan stok: juga dibutuhkan petugas yang mengerjakan pembelian, stok, produksi, dan pembukuan.
+# Biaya pada kartu produk dan stok: juga dibutuhkan yang mengerjakan pembelian, produksi, dan pembukuan, serta manajer stok.
+# Petugas gudang tidak termasuk: ia bekerja dengan barang, jumlah, dan jadwal, bukan nilainya.
 COST_OPERATIONAL = ','.join([
-    COST, 'product.group_product_manager', 'purchase.group_purchase_user', 'stock.group_stock_user', 'mrp.group_mrp_user',
+    COST, 'product.group_product_manager', 'purchase.group_purchase_user', 'stock.group_stock_manager', 'mrp.group_mrp_user',
     'account.group_account_invoice', 'account.group_account_readonly'])
+# Harga pada order pembelian. Pemasok di portal tetap melihat harga pada ordernya sendiri.
+PURCHASE_PRICE = COST_OPERATIONAL + ',base.group_portal'
 MARGIN_LABEL = 'Margin (%(percent).0f%%)'
+
+
+class CarriedPrice(float):
+    """Harga satuan yang dibawa server dari baris asalnya. Kiriman dari layar atau RPC tidak pernah bertipe ini, jadi tidak bisa dipalsukan."""
 
 
 class ProductTemplate(models.Model):
@@ -62,6 +69,59 @@ class StockMove(models.Model):
     value_justification = fields.Text(groups=COST_OPERATIONAL)
     value_computed_justification = fields.Text(groups=COST_OPERATIONAL)
     remaining_value = fields.Monetary(groups=COST_OPERATIONAL)
+
+    # Petugas gudang memproses barang tanpa melihat nilainya. Penggabungan, sisa kiriman, dan penilaian tetap memakai harga aslinya.
+    @api.model_create_multi
+    def create(self, vals_list):
+        if self.has_field_access(self._fields['price_unit'], 'write'):
+            return super().create(vals_list)
+        prices = [vals.get('price_unit') for vals in vals_list]
+        moves = super().create([{key: value for key, value in vals.items() if key != 'price_unit'} for vals in vals_list])
+        for move, price in zip(moves, prices, strict=True):
+            if isinstance(price, CarriedPrice):
+                move.sudo().price_unit = float(price)
+        return moves
+
+    def _prepare_move_split_vals(self, qty):
+        if self.has_field_access(self._fields['price_unit'], 'read'):
+            return super()._prepare_move_split_vals(qty)
+        vals = super(StockMove, self.sudo())._prepare_move_split_vals(qty)
+        return {**vals, 'price_unit': CarriedPrice(vals.get('price_unit') or 0)}
+
+    def _merge_moves(self, merge_into=False):
+        if self.has_field_access(self._fields['price_unit'], 'read'):
+            return super()._merge_moves(merge_into)
+        return super(StockMove, self.sudo())._merge_moves(merge_into and merge_into.sudo()).sudo(self.env.su)
+
+    def _set_value(self, *args, **kwargs):
+        moves = super(StockMove, self.sudo())._set_value(*args, **kwargs)
+        return moves.sudo(self.env.su) if isinstance(moves, models.BaseModel) else moves
+
+
+class PurchaseOrder(models.Model):
+    _inherit = 'purchase.order'
+
+    amount_untaxed = fields.Monetary(groups=PURCHASE_PRICE)
+    amount_tax = fields.Monetary(groups=PURCHASE_PRICE)
+    amount_total = fields.Monetary(groups=PURCHASE_PRICE)
+    amount_total_cc = fields.Monetary(groups=PURCHASE_PRICE)
+    tax_totals = fields.Json(groups=PURCHASE_PRICE)
+
+
+class PurchaseOrderLine(models.Model):
+    _inherit = 'purchase.order.line'
+
+    price_unit = fields.Float(groups=PURCHASE_PRICE)
+    technical_price_unit = fields.Float(groups=PURCHASE_PRICE)
+    price_unit_product_uom = fields.Float(groups=PURCHASE_PRICE)
+    price_unit_discounted = fields.Float(groups=PURCHASE_PRICE)
+    discount = fields.Float(groups=PURCHASE_PRICE)
+    price_subtotal = fields.Monetary(groups=PURCHASE_PRICE)
+    price_subtotal_to_invoice = fields.Monetary(groups=PURCHASE_PRICE)
+    price_total = fields.Monetary(groups=PURCHASE_PRICE)
+    price_tax = fields.Float(groups=PURCHASE_PRICE)
+    non_deductible_tax = fields.Float(groups=PURCHASE_PRICE)
+    amount_to_invoice_at_date = fields.Float(groups=PURCHASE_PRICE)
 
 
 class AccountInvoiceReport(models.Model):

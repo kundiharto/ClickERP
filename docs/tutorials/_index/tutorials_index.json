@@ -29,7 +29,7 @@
    "name": "Admin Sales & CS",
    "department": "Penjualan & Pemasaran",
    "rbac": [
-    "clickerp_roles.role_sales",
+    "clickerp_roles.role_sales_admin",
     "clickerp_roles.role_sales_manager",
     "clickerp_roles.role_service",
     "clickerp_roles.role_service_manager"
@@ -42,7 +42,8 @@
    "name": "Finance AR/AP/Tax",
    "department": "Keuangan",
    "rbac": [
-    "clickerp_roles.role_accountant"
+    "clickerp_roles.role_accountant",
+    "clickerp_roles.role_finance_manager"
    ],
    "summary": "Menagih, membayar, mencatat, dan melapor pajak."
   },
@@ -52,7 +53,8 @@
    "name": "Purchasing & Sourcing",
    "department": "Pembelian & Gudang",
    "rbac": [
-    "clickerp_roles.role_supply"
+    "clickerp_roles.role_supply",
+    "clickerp_roles.role_supply_manager"
    ],
    "summary": "Mencari pemasok, membandingkan harga, dan mengawal kedatangan barang."
   },
@@ -62,7 +64,8 @@
    "name": "Gudang & Logistik",
    "department": "Pembelian & Gudang",
    "rbac": [
-    "clickerp_roles.role_supply"
+    "clickerp_roles.role_warehouse",
+    "clickerp_roles.role_supply_manager"
    ],
    "summary": "Menerima, menyimpan, dan mengirim barang."
   },
@@ -120,6 +123,8 @@
     "clickerp_roles.role_director",
     "clickerp_roles.role_admin",
     "clickerp_roles.role_sales_manager",
+    "clickerp_roles.role_supply_manager",
+    "clickerp_roles.role_finance_manager",
     "clickerp_roles.role_production_manager",
     "clickerp_roles.role_hr_manager",
     "clickerp_roles.role_service_manager"
@@ -776,6 +781,7 @@
      "label": "Lihat penawaran",
      "url": "/odoo/sales",
      "required_permissions": [
+      "clickerp_roles.group_business_view",
       "sales_team.group_sale_salesman"
      ],
      "menu_xmlid": "sale.menu_sale_quotations",
@@ -884,7 +890,9 @@
    "required_permissions": [
     "clickerp_roles.role_sales",
     "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_supply"
+    "clickerp_roles.role_supply",
+    "clickerp_roles.role_supply_manager",
+    "clickerp_roles.role_warehouse"
    ],
    "status": "planned",
    "feature_status": "partial",
@@ -923,11 +931,13 @@
     "clickerp_roles.role_accountant",
     "clickerp_roles.role_admin",
     "clickerp_roles.role_director",
+    "clickerp_roles.role_finance_manager",
     "clickerp_roles.role_hr_manager",
     "clickerp_roles.role_production_manager",
     "clickerp_roles.role_sales",
     "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager"
+    "clickerp_roles.role_service_manager",
+    "clickerp_roles.role_supply_manager"
    ],
    "status": "planned",
    "feature_status": "active",
@@ -966,12 +976,14 @@
    "required_permissions": [
     "clickerp_roles.role_admin",
     "clickerp_roles.role_director",
+    "clickerp_roles.role_finance_manager",
     "clickerp_roles.role_hr_manager",
     "clickerp_roles.role_production_manager",
     "clickerp_roles.role_sales",
     "clickerp_roles.role_sales_manager",
     "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply"
+    "clickerp_roles.role_supply",
+    "clickerp_roles.role_supply_manager"
    ],
    "status": "planned",
    "feature_status": "active",
@@ -1034,6 +1046,7 @@
      "label": "Buka Penawaran",
      "url": "/odoo/sales",
      "required_permissions": [
+      "clickerp_roles.group_business_view",
       "sales_team.group_sale_salesman"
      ],
      "menu_xmlid": "sale.menu_sale_quotations",
@@ -1044,6 +1057,7 @@
      "url": "/odoo/action-clickerp_quotation.action_discount",
      "required_permissions": [
       "clickerp_pi_pricing.group_discount_approver",
+      "clickerp_roles.group_business_view",
       "sales_team.group_sale_salesman"
      ],
      "menu_xmlid": "clickerp_quotation.menu_discount",
@@ -1103,6 +1117,7 @@
      "label": "Buka daftar penawaran",
      "url": "/odoo/sales",
      "required_permissions": [
+      "clickerp_roles.group_business_view",
       "sales_team.group_sale_salesman"
      ],
      "menu_xmlid": "sale.menu_sale_quotations",
@@ -1113,6 +1128,7 @@
      "url": "/odoo/action-clickerp_quotation.action_discount",
      "required_permissions": [
       "clickerp_pi_pricing.group_discount_approver",
+      "clickerp_roles.group_business_view",
       "sales_team.group_sale_salesman"
      ],
      "menu_xmlid": "clickerp_quotation.menu_discount",
@@ -1154,12 +1170,14 @@
     "clickerp_roles.role_accountant",
     "clickerp_roles.role_admin",
     "clickerp_roles.role_director",
+    "clickerp_roles.role_finance_manager",
     "clickerp_roles.role_hr_manager",
     "clickerp_roles.role_production_manager",
     "clickerp_roles.role_sales",
     "clickerp_roles.role_sales_manager",
     "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply"
+    "clickerp_roles.role_supply_manager",
+    "clickerp_roles.role_warehouse"
    ],
    "status": "planned",
    "feature_status": "partial",
@@ -1198,7 +1216,9 @@
    "required_permissions": [
     "clickerp_roles.role_sales",
     "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_supply"
+    "clickerp_roles.role_supply",
+    "clickerp_roles.role_supply_manager",
+    "clickerp_roles.role_warehouse"
    ],
    "status": "planned",
    "feature_status": "partial",
@@ -1236,11 +1256,13 @@
    "required_permissions": [
     "clickerp_roles.role_admin",
     "clickerp_roles.role_director",
+    "clickerp_roles.role_finance_manager",
     "clickerp_roles.role_hr_manager",
     "clickerp_roles.role_production_manager",
     "clickerp_roles.role_sales",
     "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager"
+    "clickerp_roles.role_service_manager",
+    "clickerp_roles.role_supply_manager"
    ],
    "status": "planned",
    "feature_status": "active",
@@ -1277,11 +1299,13 @@
    "required_permissions": [
     "clickerp_roles.role_admin",
     "clickerp_roles.role_director",
+    "clickerp_roles.role_finance_manager",
     "clickerp_roles.role_hr_manager",
     "clickerp_roles.role_production_manager",
     "clickerp_roles.role_sales",
     "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager"
+    "clickerp_roles.role_service_manager",
+    "clickerp_roles.role_supply_manager"
    ],
    "status": "planned",
    "feature_status": "active",
@@ -1393,7 +1417,8 @@
     "clickerp_roles.role_sales_manager",
     "clickerp_roles.role_service",
     "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply"
+    "clickerp_roles.role_supply",
+    "clickerp_roles.role_supply_manager"
    ],
    "status": "planned",
    "feature_status": "partial",
@@ -1431,6 +1456,7 @@
    "visibility": "role_restricted",
    "required_permissions": [
     "clickerp_roles.role_accountant",
+    "clickerp_roles.role_finance_manager",
     "clickerp_roles.role_production",
     "clickerp_roles.role_production_manager",
     "clickerp_roles.role_sales",
@@ -1478,7 +1504,8 @@
     "clickerp_roles.role_sales_manager",
     "clickerp_roles.role_service",
     "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply"
+    "clickerp_roles.role_supply",
+    "clickerp_roles.role_supply_manager"
    ],
    "status": "planned",
    "feature_status": "active",
@@ -1517,13 +1544,15 @@
    "visibility": "role_restricted",
    "required_permissions": [
     "clickerp_roles.role_accountant",
+    "clickerp_roles.role_finance_manager",
     "clickerp_roles.role_production",
     "clickerp_roles.role_production_manager",
     "clickerp_roles.role_sales",
     "clickerp_roles.role_sales_manager",
     "clickerp_roles.role_service",
     "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply"
+    "clickerp_roles.role_supply_manager",
+    "clickerp_roles.role_warehouse"
    ],
    "status": "planned",
    "feature_status": "missing",
@@ -1557,11 +1586,13 @@
    "required_permissions": [
     "clickerp_roles.role_admin",
     "clickerp_roles.role_director",
+    "clickerp_roles.role_finance_manager",
     "clickerp_roles.role_hr_manager",
     "clickerp_roles.role_production_manager",
     "clickerp_roles.role_sales",
     "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager"
+    "clickerp_roles.role_service_manager",
+    "clickerp_roles.role_supply_manager"
    ],
    "status": "planned",
    "feature_status": "active",
@@ -1624,6 +1655,7 @@
      "label": "Buka daftar penawaran",
      "url": "/odoo/sales",
      "required_permissions": [
+      "clickerp_roles.group_business_view",
       "sales_team.group_sale_salesman"
      ],
      "menu_xmlid": "sale.menu_sale_quotations",
@@ -1647,7 +1679,7 @@
      "FRIC-SO-07"
     ]
    },
-   "searchable_text": "ads l1 01 kirim penawaran lewat email atau whatsapp dari satu dokumen pdf diunduh lalu dikirim ponsel sehingga tidak ada catatan kapan dan ke siapa langsung dokumennya waktu penerima isinya tercatat admin sales cs b2b industri brosur templat penjualan order profil saya clickerp quotation wa hub sale omnicrm dikerjakan oleh staf dibantu pengelola untuk memasangkan nomor dipakai saat sudah diperiksa siap yang harus pelanggan di kontak hasil akhir berstatus terkirim dengan nya tersimpan riwayat dipindah pribadi besoknya harganya direvisi kedua cara sama seminggu kemudian membalas setuju kemarin tahu versi mana dimaksud 1 buka masih 2 klik baca isi emailnya buang 3 pratinjaunya batal penawarannya periksa jumlah harga tanggal kedaluwarsa judul terisi kotak kuning atas barang belum punya sesuaikan bila perlu 4 jendela itu statusnya menjadi 5 pastikan pita merah berarti gagal keluar pilih gaya bahasanya tombol baru bisa setelah akun anda dipasangkan kantor estafet dipantau rekomendasi kelanjutannya mulai hari ditindaklanjuti help slb 03 termin terkunci supaya dibaca perubahan dilakukan buat revisi nomornya tetap lamanya bawah batas menahan pengiriman sampai diskonnya disetujui ajukan diskon mode uji coba pesan hanya dicatat diatur sekali semua terjadi penyebab tetapi menerima apa pun status berubah bukan diterima sebabnya perbaiki alamatnya minta administrator memeriksa server ulang pitanya hilang berhasil disiapkan hubungi ini tampak seperti telepon orangnya tautan aman alamat publik dibuka luar pesannya tanpa diubah beserta tertulis"
+   "searchable_text": "ads l1 01 kirim penawaran lewat email atau whatsapp dari satu dokumen pdf diunduh lalu dikirim ponsel sehingga tidak ada catatan kapan dan ke siapa langsung dokumennya waktu penerima isinya tercatat admin sales cs b2b industri brosur templat penjualan order profil saya clickerp quotation wa hub sale omnicrm dikerjakan oleh staf dibantu pengelola untuk memasangkan nomor dipakai saat sudah diperiksa siap yang harus pelanggan di kontak hasil akhir berstatus terkirim dengan nya tersimpan riwayat dipindah pribadi besoknya harganya direvisi kedua cara sama seminggu kemudian membalas setuju kemarin tahu versi mana dimaksud 1 buka masih 2 klik baca isi emailnya buang 3 pratinjaunya batal penawarannya periksa jumlah harga tanggal kedaluwarsa judul terisi kotak kuning atas barang belum punya sesuaikan bila perlu 4 jendela itu statusnya menjadi 5 pastikan pita merah berarti gagal keluar pilih gaya bahasanya tombol baru bisa setelah akun anda dipasangkan kantor estafet dipantau rekomendasi kelanjutannya mulai hari ditindaklanjuti help slb 03 termin terkunci supaya dibaca perubahan dilakukan buat revisi nomornya tetap lamanya bawah batas menahan pengiriman sampai diskonnya disetujui ajukan diskon mode uji coba pesan hanya dicatat diatur sekali semua terjadi penyebab tetapi menerima apa pun status berubah bukan diterima sebabnya perbaiki alamatnya minta administrator memeriksa server ulang pitanya hilang berhasil ditolak atasnya tertulis nama rekan dipegang lain pemegangnya mengirim bertugas peran disiapkan hubungi ini tampak seperti telepon orangnya tautan aman alamat publik dibuka luar pesannya tanpa diubah beserta"
   },
   {
    "id": "ADS-L1-02",
@@ -1758,7 +1790,8 @@
      "label": "Buka Tiket Saya",
      "url": "/odoo/action-clickerp_helpdesk.action_ticket_mine",
      "required_permissions": [
-      "clickerp_helpdesk.group_helpdesk_user"
+      "clickerp_helpdesk.group_helpdesk_user",
+      "clickerp_roles.group_business_view"
      ],
      "menu_xmlid": "clickerp_helpdesk.menu_my_tickets",
      "action_xmlid": "clickerp_helpdesk.action_ticket_mine"
@@ -1767,7 +1800,8 @@
      "label": "Lihat semua tiket",
      "url": "/odoo/action-clickerp_helpdesk.action_ticket",
      "required_permissions": [
-      "clickerp_helpdesk.group_helpdesk_user"
+      "clickerp_helpdesk.group_helpdesk_user",
+      "clickerp_roles.group_business_view"
      ],
      "menu_xmlid": "clickerp_helpdesk.menu_all_tickets",
      "action_xmlid": "clickerp_helpdesk.action_ticket"
@@ -1806,11 +1840,13 @@
    "visibility": "role_restricted",
    "required_permissions": [
     "clickerp_roles.role_accountant",
-    "clickerp_roles.role_sales",
+    "clickerp_roles.role_finance_manager",
+    "clickerp_roles.role_sales_admin",
     "clickerp_roles.role_sales_manager",
     "clickerp_roles.role_service",
     "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply"
+    "clickerp_roles.role_supply_manager",
+    "clickerp_roles.role_warehouse"
    ],
    "status": "planned",
    "feature_status": "partial",
@@ -1849,6 +1885,7 @@
     "clickerp_roles.role_production",
     "clickerp_roles.role_production_manager",
     "clickerp_roles.role_sales",
+    "clickerp_roles.role_sales_admin",
     "clickerp_roles.role_sales_manager",
     "clickerp_roles.role_service",
     "clickerp_roles.role_service_manager"
@@ -1891,6 +1928,7 @@
     "clickerp_roles.role_production",
     "clickerp_roles.role_production_manager",
     "clickerp_roles.role_sales",
+    "clickerp_roles.role_sales_admin",
     "clickerp_roles.role_sales_manager",
     "clickerp_roles.role_service",
     "clickerp_roles.role_service_manager"
@@ -1931,10 +1969,12 @@
    "visibility": "role_restricted",
    "required_permissions": [
     "clickerp_roles.role_sales",
+    "clickerp_roles.role_sales_admin",
     "clickerp_roles.role_sales_manager",
     "clickerp_roles.role_service",
     "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply"
+    "clickerp_roles.role_supply_manager",
+    "clickerp_roles.role_warehouse"
    ],
    "status": "planned",
    "feature_status": "active",
@@ -1973,13 +2013,15 @@
    "visibility": "role_restricted",
    "required_permissions": [
     "clickerp_roles.role_accountant",
+    "clickerp_roles.role_finance_manager",
     "clickerp_roles.role_production",
     "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_sales",
+    "clickerp_roles.role_sales_admin",
     "clickerp_roles.role_sales_manager",
     "clickerp_roles.role_service",
     "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply"
+    "clickerp_roles.role_supply_manager",
+    "clickerp_roles.role_warehouse"
    ],
    "status": "planned",
    "feature_status": "partial",
@@ -2017,13 +2059,15 @@
    "required_permissions": [
     "clickerp_roles.role_admin",
     "clickerp_roles.role_director",
+    "clickerp_roles.role_finance_manager",
     "clickerp_roles.role_hr_manager",
     "clickerp_roles.role_production",
     "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_sales",
+    "clickerp_roles.role_sales_admin",
     "clickerp_roles.role_sales_manager",
     "clickerp_roles.role_service",
-    "clickerp_roles.role_service_manager"
+    "clickerp_roles.role_service_manager",
+    "clickerp_roles.role_supply_manager"
    ],
    "status": "planned",
    "feature_status": "active",
@@ -2263,7 +2307,9 @@
    "visibility": "role_restricted",
    "required_permissions": [
     "clickerp_roles.role_accountant",
-    "clickerp_roles.role_supply"
+    "clickerp_roles.role_finance_manager",
+    "clickerp_roles.role_supply",
+    "clickerp_roles.role_supply_manager"
    ],
    "status": "planned",
    "feature_status": "active",
@@ -2301,11 +2347,13 @@
    "visibility": "role_restricted",
    "required_permissions": [
     "clickerp_roles.role_accountant",
+    "clickerp_roles.role_finance_manager",
     "clickerp_roles.role_production",
     "clickerp_roles.role_production_manager",
     "clickerp_roles.role_service",
     "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply"
+    "clickerp_roles.role_supply",
+    "clickerp_roles.role_supply_manager"
    ],
    "status": "planned",
    "feature_status": "active",
@@ -2343,10 +2391,12 @@
     "clickerp_roles.role_accountant",
     "clickerp_roles.role_admin",
     "clickerp_roles.role_director",
+    "clickerp_roles.role_finance_manager",
     "clickerp_roles.role_hr_manager",
     "clickerp_roles.role_production_manager",
     "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager"
+    "clickerp_roles.role_service_manager",
+    "clickerp_roles.role_supply_manager"
    ],
    "status": "planned",
    "feature_status": "partial",
@@ -2383,7 +2433,9 @@
    "visibility": "role_restricted",
    "required_permissions": [
     "clickerp_roles.role_accountant",
-    "clickerp_roles.role_supply"
+    "clickerp_roles.role_finance_manager",
+    "clickerp_roles.role_supply",
+    "clickerp_roles.role_supply_manager"
    ],
    "status": "planned",
    "feature_status": "active",
@@ -2418,7 +2470,9 @@
    "visibility": "role_restricted",
    "required_permissions": [
     "clickerp_roles.role_accountant",
-    "clickerp_roles.role_supply"
+    "clickerp_roles.role_finance_manager",
+    "clickerp_roles.role_supply",
+    "clickerp_roles.role_supply_manager"
    ],
    "status": "planned",
    "feature_status": "missing",
@@ -2453,7 +2507,9 @@
    "visibility": "role_restricted",
    "required_permissions": [
     "clickerp_roles.role_accountant",
+    "clickerp_roles.role_finance_manager",
     "clickerp_roles.role_sales",
+    "clickerp_roles.role_sales_admin",
     "clickerp_roles.role_sales_manager",
     "clickerp_roles.role_service",
     "clickerp_roles.role_service_manager"
@@ -2491,10 +2547,12 @@
     "clickerp_roles.role_accountant",
     "clickerp_roles.role_admin",
     "clickerp_roles.role_director",
+    "clickerp_roles.role_finance_manager",
     "clickerp_roles.role_hr_manager",
     "clickerp_roles.role_production_manager",
     "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager"
+    "clickerp_roles.role_service_manager",
+    "clickerp_roles.role_supply_manager"
    ],
    "status": "planned",
    "feature_status": "active",
@@ -2534,11 +2592,13 @@
     "clickerp_roles.role_accountant",
     "clickerp_roles.role_admin",
     "clickerp_roles.role_director",
+    "clickerp_roles.role_finance_manager",
     "clickerp_roles.role_hr_manager",
     "clickerp_roles.role_production_manager",
     "clickerp_roles.role_sales",
     "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager"
+    "clickerp_roles.role_service_manager",
+    "clickerp_roles.role_supply_manager"
    ],
    "status": "planned",
    "feature_status": "active",
@@ -2578,11 +2638,13 @@
     "clickerp_roles.role_accountant",
     "clickerp_roles.role_admin",
     "clickerp_roles.role_director",
+    "clickerp_roles.role_finance_manager",
     "clickerp_roles.role_hr_manager",
     "clickerp_roles.role_production_manager",
     "clickerp_roles.role_sales_manager",
     "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply"
+    "clickerp_roles.role_supply",
+    "clickerp_roles.role_supply_manager"
    ],
    "status": "planned",
    "feature_status": "active",
@@ -2641,6 +2703,7 @@
      "label": "Buka Permintaan Penawaran",
      "url": "/odoo/purchase",
      "required_permissions": [
+      "clickerp_roles.group_business_view",
       "purchase.group_purchase_manager",
       "purchase.group_purchase_user"
      ],
@@ -2685,7 +2748,8 @@
    "required_permissions": [
     "clickerp_roles.role_sales",
     "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_supply"
+    "clickerp_roles.role_supply",
+    "clickerp_roles.role_supply_manager"
    ],
    "status": "planned",
    "feature_status": "active",
@@ -2723,9 +2787,11 @@
    "visibility": "role_restricted",
    "required_permissions": [
     "clickerp_roles.role_accountant",
+    "clickerp_roles.role_finance_manager",
     "clickerp_roles.role_sales",
     "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_supply"
+    "clickerp_roles.role_supply",
+    "clickerp_roles.role_supply_manager"
    ],
    "status": "planned",
    "feature_status": "active",
@@ -2764,11 +2830,14 @@
    "required_permissions": [
     "clickerp_roles.role_admin",
     "clickerp_roles.role_director",
+    "clickerp_roles.role_finance_manager",
     "clickerp_roles.role_hr_manager",
     "clickerp_roles.role_production_manager",
     "clickerp_roles.role_sales_manager",
     "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply"
+    "clickerp_roles.role_supply",
+    "clickerp_roles.role_supply_manager",
+    "clickerp_roles.role_warehouse"
    ],
    "status": "planned",
    "feature_status": "partial",
@@ -2805,7 +2874,8 @@
    "visibility": "role_restricted",
    "required_permissions": [
     "clickerp_roles.role_admin",
-    "clickerp_roles.role_supply"
+    "clickerp_roles.role_supply",
+    "clickerp_roles.role_supply_manager"
    ],
    "status": "planned",
    "feature_status": "active",
@@ -2844,7 +2914,8 @@
    "visibility": "role_restricted",
    "required_permissions": [
     "clickerp_roles.role_admin",
-    "clickerp_roles.role_supply"
+    "clickerp_roles.role_supply",
+    "clickerp_roles.role_supply_manager"
    ],
    "status": "planned",
    "feature_status": "active",
@@ -2881,9 +2952,11 @@
    "visibility": "role_restricted",
    "required_permissions": [
     "clickerp_roles.role_accountant",
+    "clickerp_roles.role_finance_manager",
     "clickerp_roles.role_sales",
     "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_supply"
+    "clickerp_roles.role_supply",
+    "clickerp_roles.role_supply_manager"
    ],
    "status": "planned",
    "feature_status": "active",
@@ -2921,13 +2994,15 @@
    "required_permissions": [
     "clickerp_roles.role_admin",
     "clickerp_roles.role_director",
+    "clickerp_roles.role_finance_manager",
     "clickerp_roles.role_hr_manager",
     "clickerp_roles.role_production",
     "clickerp_roles.role_production_manager",
     "clickerp_roles.role_sales_manager",
     "clickerp_roles.role_service",
     "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply"
+    "clickerp_roles.role_supply",
+    "clickerp_roles.role_supply_manager"
    ],
    "status": "planned",
    "feature_status": "partial",
@@ -3091,7 +3166,9 @@
     "clickerp_roles.role_production_manager",
     "clickerp_roles.role_service",
     "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply"
+    "clickerp_roles.role_supply",
+    "clickerp_roles.role_supply_manager",
+    "clickerp_roles.role_warehouse"
    ],
    "status": "planned",
    "feature_status": "active",
@@ -3132,11 +3209,12 @@
    "required_permissions": [
     "clickerp_roles.role_production",
     "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_sales",
+    "clickerp_roles.role_sales_admin",
     "clickerp_roles.role_sales_manager",
     "clickerp_roles.role_service",
     "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply"
+    "clickerp_roles.role_supply_manager",
+    "clickerp_roles.role_warehouse"
    ],
    "status": "planned",
    "feature_status": "partial",
@@ -3174,12 +3252,14 @@
    "required_permissions": [
     "clickerp_roles.role_admin",
     "clickerp_roles.role_director",
+    "clickerp_roles.role_finance_manager",
     "clickerp_roles.role_hr_manager",
     "clickerp_roles.role_production",
     "clickerp_roles.role_production_manager",
     "clickerp_roles.role_sales_manager",
     "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply"
+    "clickerp_roles.role_supply_manager",
+    "clickerp_roles.role_warehouse"
    ],
    "status": "planned",
    "feature_status": "active",
@@ -3217,7 +3297,10 @@
    "visibility": "role_restricted",
    "required_permissions": [
     "clickerp_roles.role_accountant",
-    "clickerp_roles.role_supply"
+    "clickerp_roles.role_finance_manager",
+    "clickerp_roles.role_supply",
+    "clickerp_roles.role_supply_manager",
+    "clickerp_roles.role_warehouse"
    ],
    "status": "planned",
    "feature_status": "missing",
@@ -3279,6 +3362,7 @@
      "url": "/odoo/action-clickerp_quality.action_quality_alert",
      "required_permissions": [
       "clickerp_quality.group_quality_user",
+      "clickerp_roles.group_business_view",
       "mrp.group_mrp_user",
       "stock.group_stock_user"
      ],
@@ -3319,7 +3403,8 @@
     "clickerp_roles.role_production_manager",
     "clickerp_roles.role_service",
     "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply"
+    "clickerp_roles.role_supply_manager",
+    "clickerp_roles.role_warehouse"
    ],
    "status": "planned",
    "feature_status": "active",
@@ -3359,7 +3444,9 @@
     "clickerp_roles.role_production_manager",
     "clickerp_roles.role_service",
     "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply"
+    "clickerp_roles.role_supply",
+    "clickerp_roles.role_supply_manager",
+    "clickerp_roles.role_warehouse"
    ],
    "status": "planned",
    "feature_status": "partial",
@@ -3400,7 +3487,8 @@
     "clickerp_roles.role_production_manager",
     "clickerp_roles.role_service",
     "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply"
+    "clickerp_roles.role_supply_manager",
+    "clickerp_roles.role_warehouse"
    ],
    "status": "planned",
    "feature_status": "partial",
@@ -3440,6 +3528,7 @@
     "clickerp_roles.role_production",
     "clickerp_roles.role_production_manager",
     "clickerp_roles.role_sales",
+    "clickerp_roles.role_sales_admin",
     "clickerp_roles.role_sales_manager",
     "clickerp_roles.role_service",
     "clickerp_roles.role_service_manager"
@@ -3479,7 +3568,8 @@
     "clickerp_roles.role_production_manager",
     "clickerp_roles.role_service",
     "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply"
+    "clickerp_roles.role_supply_manager",
+    "clickerp_roles.role_warehouse"
    ],
    "status": "planned",
    "feature_status": "partial",
@@ -3519,6 +3609,7 @@
     "clickerp_roles.role_production",
     "clickerp_roles.role_production_manager",
     "clickerp_roles.role_sales",
+    "clickerp_roles.role_sales_admin",
     "clickerp_roles.role_sales_manager",
     "clickerp_roles.role_service",
     "clickerp_roles.role_service_manager"
@@ -3590,6 +3681,7 @@
      "label": "Buka Order Produksi",
      "url": "/odoo/manufacturing",
      "required_permissions": [
+      "clickerp_roles.group_business_view",
       "mrp.group_mrp_manager",
       "mrp.group_mrp_user"
      ],
@@ -3632,7 +3724,8 @@
     "clickerp_roles.role_production_manager",
     "clickerp_roles.role_service",
     "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply"
+    "clickerp_roles.role_supply_manager",
+    "clickerp_roles.role_warehouse"
    ],
    "status": "planned",
    "feature_status": "partial",
@@ -3671,7 +3764,9 @@
    "required_permissions": [
     "clickerp_roles.role_production",
     "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_supply"
+    "clickerp_roles.role_supply",
+    "clickerp_roles.role_supply_manager",
+    "clickerp_roles.role_warehouse"
    ],
    "status": "planned",
    "feature_status": "partial",
@@ -3713,7 +3808,8 @@
     "clickerp_roles.role_production_manager",
     "clickerp_roles.role_service",
     "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply"
+    "clickerp_roles.role_supply",
+    "clickerp_roles.role_supply_manager"
    ],
    "status": "planned",
    "feature_status": "partial",
@@ -3754,7 +3850,8 @@
     "clickerp_roles.role_production_manager",
     "clickerp_roles.role_service",
     "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply"
+    "clickerp_roles.role_supply_manager",
+    "clickerp_roles.role_warehouse"
    ],
    "status": "planned",
    "feature_status": "active",
@@ -3794,12 +3891,15 @@
    "required_permissions": [
     "clickerp_roles.role_admin",
     "clickerp_roles.role_director",
+    "clickerp_roles.role_finance_manager",
     "clickerp_roles.role_hr_manager",
     "clickerp_roles.role_production",
     "clickerp_roles.role_production_manager",
     "clickerp_roles.role_sales_manager",
     "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply"
+    "clickerp_roles.role_supply",
+    "clickerp_roles.role_supply_manager",
+    "clickerp_roles.role_warehouse"
    ],
    "status": "planned",
    "feature_status": "active",
@@ -3839,6 +3939,7 @@
    "required_permissions": [
     "clickerp_roles.role_admin",
     "clickerp_roles.role_sales",
+    "clickerp_roles.role_sales_admin",
     "clickerp_roles.role_sales_manager",
     "clickerp_roles.role_service",
     "clickerp_roles.role_service_manager"
@@ -3861,7 +3962,7 @@
   {
    "id": "ITM-L1-02",
    "title": "Akun karyawan baru dengan peran yang pas",
-   "summary": "Undang dari data karyawannya, lalu beri satu paket peran yang sesuai pekerjaannya, bukan hak administrator.",
+   "summary": "Undang dari data karyawannya, lalu centang kartu peran yang sesuai pekerjaannya, bukan hak administrator.",
    "problem": "Akun baru diberi hak administrator supaya cepat, lalu orangnya bisa membuka data yang bukan urusannya.",
    "primary_role": "it-markom",
    "related_roles": [
@@ -3915,7 +4016,7 @@
      "FRIC-EMP-02"
     ]
    },
-   "searchable_text": "itm l1 02 akun karyawan baru dengan peran yang pas diberi hak administrator supaya cepat lalu orangnya bisa membuka data bukan urusannya undang dari karyawannya beri satu paket sesuai pekerjaannya it digital markom hr ga pengguna akses undangan kata sandi manajemen pengaturan clickerp roles integrasi lintas modul dikerjakan oleh dibantu mendaftarkan dan atasan menyebutkan tugasnya dipakai saat mulai bekerja atau seseorang pindah bagian harus sudah ada beserta email kerjanya hasil akhir masuk hanya melihat menu untuk duduk di mejanya akunnya belum apa pun ia sementara enam bulan kemudian haknya masih sama gaji rekan rekannya mengubah sistem tidak ingat mengapa 1 buka klik staf 2 lihat kelompok tab lain tulisannya abu datang itu jangan orang latihan ini tanyakan kepada atasannya pekerjaan dilakukan pastikan benar dibuat langsung tertaut ke 3 4 pilih paling dekat misalnya pembelian gudang lainnya mengikuti sendiri 5 biarkan pilihan seperti adanya simpan 6 minta membuat sandinya estafet kabari bahwa aktif memeriksa penyetuju cuti pengeluarannya pada berisi saling cocok menambah izin per jabatan punya berbeda jalan pintas pemegangnya siapa termasuk dirinya diskon diberikan terpisah paketnya biaya laba menyetujui pengeluaran bawahan begitu dicatat sebagai perlu diisi sini terjadi penyebab undangannya sampai walau layar menulis dikirim server keluar disiapkan alamatnya salah mengirim baca pesan galatnya pakai ubah tindakan menggantinya pertama tetapi menunya hampir kosong dipilih kerjakan langkah absensi cutinya isi user mencakup dua cukup utama tambahkan aplikasi kurang saja catat alasannya lama menempel ganti periksa tambahan status dikonfirmasi memakai menampilkan kolom"
+   "searchable_text": "itm l1 02 akun karyawan baru dengan peran yang pas diberi hak administrator supaya cepat lalu orangnya bisa membuka data bukan urusannya undang dari karyawannya centang kartu sesuai pekerjaannya it digital markom hr ga pengguna akses undangan kata sandi manajemen pengaturan clickerp roles integrasi lintas modul dikerjakan oleh dibantu mendaftarkan dan atasan menyebutkan tugasnya dipakai saat mulai bekerja atau seseorang pindah bagian harus sudah ada beserta email kerjanya hasil akhir masuk hanya melihat menu untuk duduk di mejanya akunnya belum apa pun ia sementara enam bulan kemudian haknya masih sama gaji rekan rekannya mengubah sistem tidak ingat mengapa 1 buka klik satu staf 2 lihat kelompok tab lain tulisannya abu datang itu jangan orang latihan ini tanyakan kepada atasannya pekerjaan dilakukan pastikan benar dibuat langsung tertaut ke 3 4 misalnya gudang tiap menyebut boleh lainnya mengikuti sendiri 5 biarkan pilihan seperti adanya simpan 6 minta membuat sandinya estafet kabari bahwa aktif memeriksa penyetuju cuti pengeluarannya pada paket berisi saling cocok menambah izin per jabatan punya berbeda jalan pintas pemegangnya siapa termasuk dirinya diskon diberikan terpisah paketnya biaya laba menyetujui pengeluaran bawahan begitu dicatat sebagai perlu diisi sini terjadi penyebab undangannya sampai walau layar menulis dikirim server keluar disiapkan alamatnya salah mengirim baca pesan galatnya pakai ubah tindakan menggantinya pertama tetapi menunya hampir kosong dipilih kerjakan langkah absensi cutinya isi user mencakup dua cukup kedua kartunya pembelian digabung jadi batas satunya hilang merangkap tetap harga beli lama menempel ganti periksa tambahan status dikonfirmasi memakai menampilkan kolom"
   },
   {
    "id": "ITM-L2-01",
@@ -3940,12 +4041,14 @@
    "required_permissions": [
     "clickerp_roles.role_admin",
     "clickerp_roles.role_director",
+    "clickerp_roles.role_finance_manager",
     "clickerp_roles.role_hr_manager",
     "clickerp_roles.role_production_manager",
     "clickerp_roles.role_sales",
     "clickerp_roles.role_sales_manager",
     "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply"
+    "clickerp_roles.role_supply",
+    "clickerp_roles.role_supply_manager"
    ],
    "status": "planned",
    "feature_status": "active",
@@ -4064,10 +4167,12 @@
    "required_permissions": [
     "clickerp_roles.role_admin",
     "clickerp_roles.role_director",
+    "clickerp_roles.role_finance_manager",
     "clickerp_roles.role_hr_manager",
     "clickerp_roles.role_production_manager",
     "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager"
+    "clickerp_roles.role_service_manager",
+    "clickerp_roles.role_supply_manager"
    ],
    "status": "planned",
    "feature_status": "active",
@@ -4106,6 +4211,7 @@
    "required_permissions": [
     "clickerp_roles.role_accountant",
     "clickerp_roles.role_admin",
+    "clickerp_roles.role_finance_manager",
     "clickerp_roles.role_hr",
     "clickerp_roles.role_hr_manager"
    ],
@@ -4145,7 +4251,9 @@
    "visibility": "admin_only",
    "required_permissions": [
     "clickerp_roles.role_admin",
-    "clickerp_roles.role_supply"
+    "clickerp_roles.role_supply",
+    "clickerp_roles.role_supply_manager",
+    "clickerp_roles.role_warehouse"
    ],
    "status": "planned",
    "feature_status": "active",
@@ -4187,7 +4295,8 @@
     "clickerp_roles.role_production_manager",
     "clickerp_roles.role_service",
     "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply"
+    "clickerp_roles.role_supply",
+    "clickerp_roles.role_supply_manager"
    ],
    "status": "planned",
    "feature_status": "active",
@@ -4229,11 +4338,13 @@
    "required_permissions": [
     "clickerp_roles.role_admin",
     "clickerp_roles.role_director",
+    "clickerp_roles.role_finance_manager",
     "clickerp_roles.role_hr",
     "clickerp_roles.role_hr_manager",
     "clickerp_roles.role_production_manager",
     "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager"
+    "clickerp_roles.role_service_manager",
+    "clickerp_roles.role_supply_manager"
    ],
    "status": "planned",
    "feature_status": "partial",
@@ -4273,11 +4384,13 @@
    "required_permissions": [
     "clickerp_roles.role_admin",
     "clickerp_roles.role_director",
+    "clickerp_roles.role_finance_manager",
     "clickerp_roles.role_hr_manager",
     "clickerp_roles.role_production_manager",
     "clickerp_roles.role_sales",
     "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager"
+    "clickerp_roles.role_service_manager",
+    "clickerp_roles.role_supply_manager"
    ],
    "status": "planned",
    "feature_status": "active",
@@ -4316,10 +4429,12 @@
    "required_permissions": [
     "clickerp_roles.role_admin",
     "clickerp_roles.role_director",
+    "clickerp_roles.role_finance_manager",
     "clickerp_roles.role_hr_manager",
     "clickerp_roles.role_production_manager",
     "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager"
+    "clickerp_roles.role_service_manager",
+    "clickerp_roles.role_supply_manager"
    ],
    "status": "planned",
    "feature_status": "active",
@@ -4359,11 +4474,13 @@
    "required_permissions": [
     "clickerp_roles.role_admin",
     "clickerp_roles.role_director",
+    "clickerp_roles.role_finance_manager",
     "clickerp_roles.role_hr_manager",
     "clickerp_roles.role_production_manager",
     "clickerp_roles.role_sales",
     "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager"
+    "clickerp_roles.role_service_manager",
+    "clickerp_roles.role_supply_manager"
    ],
    "status": "planned",
    "feature_status": "missing",
@@ -4397,6 +4514,7 @@
    "visibility": "role_restricted",
    "required_permissions": [
     "clickerp_roles.role_accountant",
+    "clickerp_roles.role_finance_manager",
     "clickerp_roles.role_hr",
     "clickerp_roles.role_hr_manager"
    ],
@@ -4506,7 +4624,8 @@
     "clickerp_roles.role_hr_manager",
     "clickerp_roles.role_production",
     "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_supply"
+    "clickerp_roles.role_supply_manager",
+    "clickerp_roles.role_warehouse"
    ],
    "status": "planned",
    "feature_status": "active",
@@ -4544,6 +4663,7 @@
    "visibility": "role_restricted",
    "required_permissions": [
     "clickerp_roles.role_accountant",
+    "clickerp_roles.role_finance_manager",
     "clickerp_roles.role_hr",
     "clickerp_roles.role_hr_manager"
    ],
@@ -4587,7 +4707,8 @@
     "clickerp_roles.role_hr_manager",
     "clickerp_roles.role_production",
     "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_supply"
+    "clickerp_roles.role_supply_manager",
+    "clickerp_roles.role_warehouse"
    ],
    "status": "planned",
    "feature_status": "partial",
@@ -4623,6 +4744,7 @@
    "visibility": "role_restricted",
    "required_permissions": [
     "clickerp_roles.role_accountant",
+    "clickerp_roles.role_finance_manager",
     "clickerp_roles.role_hr",
     "clickerp_roles.role_hr_manager"
    ],
@@ -4663,11 +4785,13 @@
     "clickerp_roles.role_accountant",
     "clickerp_roles.role_admin",
     "clickerp_roles.role_director",
+    "clickerp_roles.role_finance_manager",
     "clickerp_roles.role_hr",
     "clickerp_roles.role_hr_manager",
     "clickerp_roles.role_production_manager",
     "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager"
+    "clickerp_roles.role_service_manager",
+    "clickerp_roles.role_supply_manager"
    ],
    "status": "planned",
    "feature_status": "partial",
@@ -4744,11 +4868,13 @@
    "required_permissions": [
     "clickerp_roles.role_admin",
     "clickerp_roles.role_director",
+    "clickerp_roles.role_finance_manager",
     "clickerp_roles.role_hr",
     "clickerp_roles.role_hr_manager",
     "clickerp_roles.role_production_manager",
     "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager"
+    "clickerp_roles.role_service_manager",
+    "clickerp_roles.role_supply_manager"
    ],
    "status": "planned",
    "feature_status": "active",
@@ -4786,11 +4912,13 @@
    "required_permissions": [
     "clickerp_roles.role_admin",
     "clickerp_roles.role_director",
+    "clickerp_roles.role_finance_manager",
     "clickerp_roles.role_hr",
     "clickerp_roles.role_hr_manager",
     "clickerp_roles.role_production_manager",
     "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager"
+    "clickerp_roles.role_service_manager",
+    "clickerp_roles.role_supply_manager"
    ],
    "status": "planned",
    "feature_status": "missing",
@@ -4824,6 +4952,7 @@
    "visibility": "role_restricted",
    "required_permissions": [
     "clickerp_roles.role_accountant",
+    "clickerp_roles.role_finance_manager",
     "clickerp_roles.role_hr",
     "clickerp_roles.role_hr_manager"
    ],
@@ -4865,6 +4994,7 @@
    "required_permissions": [
     "clickerp_roles.role_accountant",
     "clickerp_roles.role_admin",
+    "clickerp_roles.role_finance_manager",
     "clickerp_roles.role_hr",
     "clickerp_roles.role_hr_manager"
    ],
@@ -4902,6 +5032,7 @@
    "visibility": "role_restricted",
    "required_permissions": [
     "clickerp_roles.role_accountant",
+    "clickerp_roles.role_finance_manager",
     "clickerp_roles.role_hr",
     "clickerp_roles.role_hr_manager"
    ],
@@ -4939,11 +5070,13 @@
     "clickerp_roles.role_accountant",
     "clickerp_roles.role_admin",
     "clickerp_roles.role_director",
+    "clickerp_roles.role_finance_manager",
     "clickerp_roles.role_hr",
     "clickerp_roles.role_hr_manager",
     "clickerp_roles.role_production_manager",
     "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager"
+    "clickerp_roles.role_service_manager",
+    "clickerp_roles.role_supply_manager"
    ],
    "status": "planned",
    "feature_status": "active",
@@ -5054,11 +5187,13 @@
     "clickerp_roles.role_accountant",
     "clickerp_roles.role_admin",
     "clickerp_roles.role_director",
+    "clickerp_roles.role_finance_manager",
     "clickerp_roles.role_hr_manager",
     "clickerp_roles.role_production_manager",
     "clickerp_roles.role_sales_manager",
     "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply"
+    "clickerp_roles.role_supply",
+    "clickerp_roles.role_supply_manager"
    ],
    "status": "planned",
    "feature_status": "active",
@@ -5094,11 +5229,13 @@
    "required_permissions": [
     "clickerp_roles.role_admin",
     "clickerp_roles.role_director",
+    "clickerp_roles.role_finance_manager",
     "clickerp_roles.role_hr",
     "clickerp_roles.role_hr_manager",
     "clickerp_roles.role_production_manager",
     "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager"
+    "clickerp_roles.role_service_manager",
+    "clickerp_roles.role_supply_manager"
    ],
    "status": "planned",
    "feature_status": "active",
@@ -5138,11 +5275,13 @@
     "clickerp_roles.role_accountant",
     "clickerp_roles.role_admin",
     "clickerp_roles.role_director",
+    "clickerp_roles.role_finance_manager",
     "clickerp_roles.role_hr_manager",
     "clickerp_roles.role_production_manager",
     "clickerp_roles.role_sales",
     "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager"
+    "clickerp_roles.role_service_manager",
+    "clickerp_roles.role_supply_manager"
    ],
    "status": "planned",
    "feature_status": "active",
@@ -5183,11 +5322,13 @@
     "clickerp_roles.role_accountant",
     "clickerp_roles.role_admin",
     "clickerp_roles.role_director",
+    "clickerp_roles.role_finance_manager",
     "clickerp_roles.role_hr_manager",
     "clickerp_roles.role_production_manager",
     "clickerp_roles.role_sales",
     "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager"
+    "clickerp_roles.role_service_manager",
+    "clickerp_roles.role_supply_manager"
    ],
    "status": "planned",
    "feature_status": "partial",
@@ -5225,11 +5366,13 @@
    "required_permissions": [
     "clickerp_roles.role_admin",
     "clickerp_roles.role_director",
+    "clickerp_roles.role_finance_manager",
     "clickerp_roles.role_hr_manager",
     "clickerp_roles.role_production_manager",
     "clickerp_roles.role_sales",
     "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager"
+    "clickerp_roles.role_service_manager",
+    "clickerp_roles.role_supply_manager"
    ],
    "status": "planned",
    "feature_status": "active",
@@ -5271,11 +5414,13 @@
    "required_permissions": [
     "clickerp_roles.role_admin",
     "clickerp_roles.role_director",
+    "clickerp_roles.role_finance_manager",
     "clickerp_roles.role_hr_manager",
     "clickerp_roles.role_production_manager",
     "clickerp_roles.role_sales_manager",
     "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply"
+    "clickerp_roles.role_supply",
+    "clickerp_roles.role_supply_manager"
    ],
    "status": "planned",
    "feature_status": "partial",
@@ -5315,13 +5460,15 @@
    "required_permissions": [
     "clickerp_roles.role_admin",
     "clickerp_roles.role_director",
+    "clickerp_roles.role_finance_manager",
     "clickerp_roles.role_hr",
     "clickerp_roles.role_hr_manager",
     "clickerp_roles.role_production_manager",
     "clickerp_roles.role_sales",
     "clickerp_roles.role_sales_manager",
     "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply"
+    "clickerp_roles.role_supply",
+    "clickerp_roles.role_supply_manager"
    ],
    "status": "planned",
    "feature_status": "active",
@@ -5360,11 +5507,13 @@
    "required_permissions": [
     "clickerp_roles.role_admin",
     "clickerp_roles.role_director",
+    "clickerp_roles.role_finance_manager",
     "clickerp_roles.role_hr",
     "clickerp_roles.role_hr_manager",
     "clickerp_roles.role_production_manager",
     "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager"
+    "clickerp_roles.role_service_manager",
+    "clickerp_roles.role_supply_manager"
    ],
    "status": "planned",
    "feature_status": "active",
@@ -5402,11 +5551,13 @@
    "required_permissions": [
     "clickerp_roles.role_admin",
     "clickerp_roles.role_director",
+    "clickerp_roles.role_finance_manager",
     "clickerp_roles.role_hr",
     "clickerp_roles.role_hr_manager",
     "clickerp_roles.role_production_manager",
     "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager"
+    "clickerp_roles.role_service_manager",
+    "clickerp_roles.role_supply_manager"
    ],
    "status": "planned",
    "feature_status": "active",
@@ -5447,12 +5598,14 @@
     "clickerp_roles.role_accountant",
     "clickerp_roles.role_admin",
     "clickerp_roles.role_director",
+    "clickerp_roles.role_finance_manager",
     "clickerp_roles.role_hr",
     "clickerp_roles.role_hr_manager",
     "clickerp_roles.role_production_manager",
     "clickerp_roles.role_sales",
     "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager"
+    "clickerp_roles.role_service_manager",
+    "clickerp_roles.role_supply_manager"
    ],
    "status": "planned",
    "feature_status": "missing",
@@ -5489,11 +5642,13 @@
    "required_permissions": [
     "clickerp_roles.role_admin",
     "clickerp_roles.role_director",
+    "clickerp_roles.role_finance_manager",
     "clickerp_roles.role_hr_manager",
     "clickerp_roles.role_production_manager",
     "clickerp_roles.role_sales",
     "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager"
+    "clickerp_roles.role_service_manager",
+    "clickerp_roles.role_supply_manager"
    ],
    "status": "planned",
    "feature_status": "missing",
@@ -5535,11 +5690,13 @@
     "clickerp_roles.role_accountant",
     "clickerp_roles.role_admin",
     "clickerp_roles.role_director",
+    "clickerp_roles.role_finance_manager",
     "clickerp_roles.role_hr",
     "clickerp_roles.role_hr_manager",
     "clickerp_roles.role_production_manager",
     "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager"
+    "clickerp_roles.role_service_manager",
+    "clickerp_roles.role_supply_manager"
    ],
    "status": "planned",
    "feature_status": "active",
@@ -5590,12 +5747,15 @@
     "clickerp_roles.role_accountant",
     "clickerp_roles.role_admin",
     "clickerp_roles.role_director",
+    "clickerp_roles.role_finance_manager",
     "clickerp_roles.role_hr_manager",
     "clickerp_roles.role_production_manager",
     "clickerp_roles.role_sales",
     "clickerp_roles.role_sales_manager",
     "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply"
+    "clickerp_roles.role_supply",
+    "clickerp_roles.role_supply_manager",
+    "clickerp_roles.role_warehouse"
    ],
    "status": "planned",
    "feature_status": "partial",
@@ -5779,9 +5939,12 @@
    "visibility": "role_restricted",
    "required_permissions": [
     "clickerp_roles.role_accountant",
+    "clickerp_roles.role_finance_manager",
     "clickerp_roles.role_sales",
     "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_supply"
+    "clickerp_roles.role_supply",
+    "clickerp_roles.role_supply_manager",
+    "clickerp_roles.role_warehouse"
    ],
    "status": "planned",
    "feature_status": "partial",
@@ -5828,13 +5991,16 @@
    "visibility": "role_restricted",
    "required_permissions": [
     "clickerp_roles.role_accountant",
+    "clickerp_roles.role_finance_manager",
     "clickerp_roles.role_production",
     "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_sales",
+    "clickerp_roles.role_sales_admin",
     "clickerp_roles.role_sales_manager",
     "clickerp_roles.role_service",
     "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply"
+    "clickerp_roles.role_supply",
+    "clickerp_roles.role_supply_manager",
+    "clickerp_roles.role_warehouse"
    ],
    "status": "planned",
    "feature_status": "partial",
@@ -5889,7 +6055,8 @@
     "clickerp_roles.role_sales_manager",
     "clickerp_roles.role_service",
     "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply"
+    "clickerp_roles.role_supply",
+    "clickerp_roles.role_supply_manager"
    ],
    "status": "planned",
    "feature_status": "partial",
@@ -5941,12 +6108,14 @@
     "clickerp_roles.role_accountant",
     "clickerp_roles.role_admin",
     "clickerp_roles.role_director",
+    "clickerp_roles.role_finance_manager",
     "clickerp_roles.role_hr",
     "clickerp_roles.role_hr_manager",
     "clickerp_roles.role_production_manager",
     "clickerp_roles.role_sales",
     "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager"
+    "clickerp_roles.role_service_manager",
+    "clickerp_roles.role_supply_manager"
    ],
    "status": "planned",
    "feature_status": "partial",
@@ -5995,11 +6164,14 @@
     "clickerp_roles.role_accountant",
     "clickerp_roles.role_admin",
     "clickerp_roles.role_director",
+    "clickerp_roles.role_finance_manager",
     "clickerp_roles.role_hr_manager",
     "clickerp_roles.role_production_manager",
     "clickerp_roles.role_sales_manager",
     "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply"
+    "clickerp_roles.role_supply",
+    "clickerp_roles.role_supply_manager",
+    "clickerp_roles.role_warehouse"
    ],
    "status": "planned",
    "feature_status": "partial",
@@ -6046,13 +6218,16 @@
    "visibility": "role_restricted",
    "required_permissions": [
     "clickerp_roles.role_accountant",
+    "clickerp_roles.role_finance_manager",
     "clickerp_roles.role_production",
     "clickerp_roles.role_production_manager",
     "clickerp_roles.role_sales",
+    "clickerp_roles.role_sales_admin",
     "clickerp_roles.role_sales_manager",
     "clickerp_roles.role_service",
     "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply"
+    "clickerp_roles.role_supply_manager",
+    "clickerp_roles.role_warehouse"
    ],
    "status": "planned",
    "feature_status": "partial",

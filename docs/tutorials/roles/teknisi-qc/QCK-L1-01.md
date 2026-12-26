@@ -15,7 +15,7 @@ menu_paths:
 deep_links:
   - label: "Buka Peringatan Mutu"
     url: "/odoo/action-clickerp_quality.action_quality_alert"
-    required_permissions: [clickerp_quality.group_quality_user, mrp.group_mrp_user, stock.group_stock_user]
+    required_permissions: [clickerp_quality.group_quality_user, clickerp_roles.group_business_view, mrp.group_mrp_user, stock.group_stock_user]
 tags: [mutu, pemeriksaan, karantina, gagal uji, penerimaan, qc]
 required_permissions: [clickerp_quality.group_quality_user, stock.group_stock_user]
 visibility: role_restricted

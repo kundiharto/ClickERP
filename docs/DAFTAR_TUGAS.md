@@ -72,7 +72,6 @@ Keterangan bukti: **K** = masih terlihat di kode saat daftar ini disusun. **L** 
 | E5 | Kecepatan dengan ribuan produk dan dokumen | Data uji besar |
 
 ## F. Menunggu keputusan pemilik
-- Laporan Penjualan: apakah Direktur atau Pemilik perlu melihat laba kotor; bawaannya tidak.
 - Target SLA, bobot KPI, dan ambang beban Kinerja Kerja; angka bawaannya hanya titik awal.
 - Penyetuju harga dan diskon, serta angka margin dan lantai harga (D11, B3).
 - Aturan komisi (D3).

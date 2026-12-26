@@ -76,8 +76,8 @@ class Inquiry(models.Model):
     line_ids = fields.One2many('pi.inquiry.line', 'inquiry_id', 'Kebutuhan', copy=True)
     line_count = fields.Integer(compute='_compute_counts')
     ready_count = fields.Integer('Baris Siap', compute='_compute_counts')
-    sale_order_ids = fields.Many2many('sale.order', compute='_compute_orders', string='Penawaran')
-    sale_order_count = fields.Integer(compute='_compute_orders')
+    sale_order_ids = fields.Many2many('sale.order', compute='_compute_orders', compute_sudo=True, string='Penawaran')
+    sale_order_count = fields.Integer(compute='_compute_orders', compute_sudo=True)
     similar_count = fields.Integer(compute='_compute_similar')
 
     @api.depends('line_ids.match_status')
@@ -89,8 +89,7 @@ class Inquiry(models.Model):
     @api.depends('line_ids.sale_line_id')
     def _compute_orders(self):
         for rec in self:
-            orders = rec.line_ids.sudo().sale_line_id.order_id
-            orders = self.env['sale.order'].browse(orders.ids) if self.env['sale.order'].has_access('read') else self.env['sale.order']
+            orders = rec.line_ids.sale_line_id.order_id
             rec.sale_order_ids = orders
             rec.sale_order_count = len(orders)
 

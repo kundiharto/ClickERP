@@ -130,12 +130,14 @@ Isinya ditulis di [docs/tutorials](../tutorials/README.md).
 
 **Cara memakai**
 
-1. Buka pengguna dan pilih perannya.
+1. Buka pengguna, lalu centang kartu perannya di **Hak Akses**. Tiap kartu menyebut yang boleh dan yang tidak; boleh lebih dari satu.
 2. Hak pada semua aplikasi terkait ikut aktif; mencabut peran mencabut semuanya.
 
 **Kemampuan**
 
-- Sepuluh peran siap pakai
+- Enam belas templat peran, dari Staf Gudang sampai Direktur atau Pemilik
+- Sales melihat semua dokumen tetapi hanya mengubah miliknya; gudang bekerja tanpa melihat harga beli
+- Ringkasan seluruh perusahaan di Insights hanya dikirim ke bidang yang mengurusnya
 - Penghubung antarmodul
 - Pengayaan lead lewat layanan luar mati sampai Administrator menyalakannya
 - [Rincian izin](../IZIN_DAN_PERAN.md) dan [konvensi integrasi](../KONVENSI_INTEGRASI.md)

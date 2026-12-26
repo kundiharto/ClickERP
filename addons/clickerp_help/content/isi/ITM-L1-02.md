@@ -26,7 +26,7 @@ Jangan mengubah apa pun di akun orang lain dari latihan ini.
 1. Tanyakan kepada atasannya, pekerjaan apa yang dilakukan orang ini di sistem.
 2. Buka karyawannya di **Karyawan ▸ Manajemen**. Pastikan email kerjanya benar, lalu klik **Undang**. Akunnya dibuat dan langsung tertaut ke data karyawan itu.
 3. Buka **Pengaturan ▸ ClickERP ▸ Pengguna & Peran**, lalu klik akun yang baru.
-4. Di **Peran ClickERP**, pilih satu paket yang paling dekat dengan pekerjaannya, misalnya **Staf Pembelian & Gudang**. Hak lainnya mengikuti sendiri.
+4. Di **Peran ClickERP**, centang kartu yang sesuai pekerjaannya, misalnya **Staf Gudang**. Tiap kartu menyebut apa yang boleh dan apa yang tidak. Hak lainnya mengikuti sendiri.
 5. Biarkan pilihan lain seperti adanya, lalu simpan.
 6. Minta karyawannya membuka email undangan dan membuat kata sandinya sendiri.
 
@@ -46,11 +46,11 @@ Jangan mengubah apa pun di akun orang lain dari latihan ini.
 | Undangannya tidak sampai walau layar menulis sudah dikirim | Server email keluar belum disiapkan, atau alamatnya salah | Buka akunnya, klik **Mengirim Email undangan**, dan baca pesan galatnya. Sementara itu, pakai **Ubah Sandi** di menu tindakan, lalu minta orangnya menggantinya saat pertama masuk |
 | Karyawan bisa masuk, tetapi menunya hampir kosong | **Peran ClickERP** belum dipilih | Kerjakan langkah 4 |
 | Absensi atau cutinya tidak bisa dipakai | Akunnya dibuat terpisah dan belum tertaut ke data karyawan | Isi **User** di tab **Pengaturan** pada data karyawannya |
-| Pekerjaannya mencakup dua bagian | Satu paket tidak cukup | Pilih paket yang utama, lalu tambahkan hak aplikasi yang kurang saja. Catat alasannya |
+| Pekerjaannya mencakup dua bagian | Satu peran tidak cukup | Centang kedua kartunya, misalnya **Staf Pembelian** dan **Staf Gudang**. Haknya digabung, jadi batas salah satunya bisa hilang: gudang yang merangkap pembelian tetap melihat harga beli |
 | Orangnya pindah bagian | Peran lama masih menempel | Ganti **Peran ClickERP**, lalu periksa **Penyetuju Diskon** dan hak tambahan lainnya |
 
 ## 7. Checklist Selesai dengan Benar
 
 - [ ] Karyawan sudah masuk sendiri dan status akunnya **Dikonfirmasi**.
-- [ ] Akunnya memakai satu paket peran, bukan **Administrator ClickERP**.
+- [ ] Akunnya memakai kartu peran sesuai pekerjaannya, bukan **Administrator ClickERP**.
 - [ ] Data karyawannya menampilkan akun yang benar di kolom **User**.

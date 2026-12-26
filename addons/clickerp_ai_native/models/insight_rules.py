@@ -27,6 +27,8 @@ def anomalies_open(env):
 
 @rule('cashflow_risk', ['account.move', 'account.journal'])
 def cashflow_risk(env):
+    if not env['clickerp.forecast']._sees_cash():
+        return None
     res = env['clickerp.forecast'].cashflow(8)
     if res['minggu_pertama_negatif'] is None:
         return None

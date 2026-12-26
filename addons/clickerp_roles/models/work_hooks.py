@@ -289,7 +289,7 @@ class KpiProfile(models.Model):
     _inherit = 'clickerp.kpi.profile'
 
     _ROLE_CODES = (('clickerp_roles.role_admin', 'umum'), ('clickerp_roles.role_director', 'manager'), ('clickerp_roles.role_sales_manager', 'manager'), ('clickerp_roles.role_service_manager', 'manager'),
-                   ('clickerp_roles.role_production_manager', 'manager'), ('clickerp_roles.role_hr_manager', 'manager'), ('clickerp_roles.role_service', 'cs'), ('clickerp_roles.role_accountant', 'finance'),
+                   ('clickerp_roles.role_production_manager', 'manager'), ('clickerp_roles.role_hr_manager', 'manager'), ('clickerp_roles.role_supply_manager', 'manager'), ('clickerp_roles.role_finance_manager', 'manager'), ('clickerp_roles.role_service', 'cs'), ('clickerp_roles.role_accountant', 'finance'),
                    ('clickerp_roles.role_supply', 'purchasing'), ('clickerp_roles.role_sales', 'sales'), ('clickerp_pi_core.group_pi_creative', 'markom'), ('clickerp_pi_core.group_pi_content', 'publish'))
 
     def _fallback_code(self, employee):

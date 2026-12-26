@@ -42,7 +42,7 @@ AI: 00 SSCC (→ paket), 01/02 GTIN (→ produk atau kemasan; dicocokkan terhada
 ## 3. Izin & peran
 - Grup `Pengguna Barcode` (mengimplikasikan `stock.group_stock_user`) dan `Administrator Barcode` (pengaturan, log, **terapkan hitungan**). Semua metode layanan memeriksa grup.
 - `ir.access.csv`: log pindaian (pengguna baca; admin baca/hapus) + aturan global perusahaan.
-- Peran `clickerp_roles`: *Staf Pembelian & Gudang* dan *Supervisor Produksi* → Pengguna Barcode; *Manajer Produksi* (dan Administrator ClickERP) → Administrator Barcode. Aturan Insight baru `barcode_unknown_scans` (≥5 pindaian tak dikenal/24 jam).
+- Peran `clickerp_roles`: *Staf Gudang* dan *Supervisor Produksi* → Pengguna Barcode; *Manajer Produksi* (dan Administrator ClickERP) → Administrator Barcode. Aturan Insight baru `barcode_unknown_scans` (≥5 pindaian tak dikenal/24 jam).
 - Pengaturan per perusahaan: GS1, bunyi, masukan manual, pindai melebihi permintaan. Per tipe operasi: "Tampilkan di aplikasi Barcode".
 
 ## 4. Label

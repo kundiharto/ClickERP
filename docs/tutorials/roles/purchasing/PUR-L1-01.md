@@ -14,7 +14,7 @@ menu_paths:
 deep_links:
   - label: "Buka Permintaan Penawaran"
     url: "/odoo/purchase"
-    required_permissions: [purchase.group_purchase_manager, purchase.group_purchase_user]
+    required_permissions: [clickerp_roles.group_business_view, purchase.group_purchase_manager, purchase.group_purchase_user]
   - label: "Buka Rekomendasi"
     url: "/odoo/action-clickerp_insights.action_page_inbox"
     required_permissions: [base.group_user]

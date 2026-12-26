@@ -14,10 +14,10 @@ menu_paths:
 deep_links:
   - label: "Buka daftar penawaran"
     url: "/odoo/sales"
-    required_permissions: [sales_team.group_sale_salesman]
+    required_permissions: [clickerp_roles.group_business_view, sales_team.group_sale_salesman]
   - label: "Pantau pengajuan diskon"
     url: "/odoo/action-clickerp_quotation.action_discount"
-    required_permissions: [clickerp_pi_pricing.group_discount_approver, sales_team.group_sale_salesman]
+    required_permissions: [clickerp_pi_pricing.group_discount_approver, clickerp_roles.group_business_view, sales_team.group_sale_salesman]
 tags: [revisi, nego, diskon, versi, quotation]
 required_permissions: [sales_team.group_sale_salesman]
 visibility: role_restricted

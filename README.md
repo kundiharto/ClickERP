@@ -35,6 +35,7 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 
 Desember 2026:
 
+- **[Templat peran](docs/modul/fondasi.md#peran-dan-integrasi)**: pilih peran dari kartu yang menyebut apa yang boleh dan apa yang tidak. Gudang tidak melihat harga beli, sales hanya mengubah dokumennya sendiri, dan pimpinan melihat semuanya tanpa bisa mengubah.
 - **[Pusat Panduan](docs/modul/fondasi.md#pusat-panduan)**: tombol **?** membuka panduan untuk layar yang sedang dibuka, dan studi kasus disusun per peran. Katalognya baru terisi sebagian.
 - **[Laporan Penjualan](docs/modul/penjualan-layanan.md#laporan-penjualan)**: target, hasil per sales, laba, piutang, dan pelanggan yang mulai menjauh, dihitung sendiri dari dokumen yang ada.
 - **[Proyek & Tugas](docs/kelola-kerja/README.md)**: daftar kerja terisi dan kosong sendiri mengikuti dokumennya. Tugas hanya untuk pekerjaan titipan.
@@ -178,7 +179,7 @@ Desember 2026:
 | **Pusat Panduan**<br><sub><code>clickerp_help</code></sub> | Studi kasus per peran, tombol **?** di setiap layar, dan daftar bagian yang masih ribet | [Baca](docs/modul/fondasi.md#pusat-panduan) |
 | **Isian Cepat**<br><sub><code>clickerp_smartfill</code></sub> | Tempel, seret, dan preset | [Baca](docs/modul/fondasi.md#isian-cepat) |
 | **Cegah Data Ganda**<br><sub><code>clickerp_duplicate_guard</code></sub> | Peringatan dan tautan ke data yang sudah ada saat mengetik, di tagihan, penawaran, lead, Inquiry, karyawan, rekening, dan aset | [Baca](docs/pencegahan-data-ganda.md) |
-| **Peran & Integrasi**<br><sub><code>clickerp_roles</code></sub> | Satu peran untuk seluruh hak yang dibutuhkan | [Baca](docs/modul/fondasi.md#peran-dan-integrasi) |
+| **Peran & Integrasi**<br><sub><code>clickerp_roles</code></sub> | Enam belas templat peran dengan batas boleh dan tidak | [Baca](docs/modul/fondasi.md#peran-dan-integrasi) |
 | **Merek**<br><sub><code>clickerp_brand</code></sub> | Identitas ClickERP di seluruh layar | [Baca](docs/modul/fondasi.md#merek-dan-tema) |
 | **Tema**<br><sub><code>clickerp_theme</code></sub> | Design system, tema terang dan gelap | [Baca](docs/dashboard.md) |
 | **Situs Web**<br><sub><code>clickerp_website</code></sub> | Tampilan ClickERP di halaman masuk saat situs web aktif | [Baca](docs/modul/fondasi.md#merek-dan-tema) |

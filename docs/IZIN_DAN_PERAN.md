@@ -15,22 +15,55 @@ Dibuat pada gelombang 1 perbaikan audit (temuan I-03, C-02). Modul: `clickerp_ro
 
 | Peran | Mengaktifkan |
 |---|---|
-| **Staf Penjualan & Pemasaran** | Penjualan (semua dokumen), pembuatan kontak, Otomasi Pemasaran, Email Massal, Sign, Janji Temu, Langganan (pengguna: **Tagih Sekarang**) |
+| **Staf Penjualan & Pemasaran** | Penjualan (melihat semua dokumen, mengubah miliknya sendiri), pembuatan kontak, Otomasi Pemasaran, Email Massal, Sign, Janji Temu, Langganan (pengguna: **Tagih Sekarang**) |
 | **Manajer Penjualan** | Staf Penjualan + manajer Penjualan, serta melihat harga beli dan margin. Laporan Penjualan seluruh perusahaan, target, dan ekspornya. Tidak otomatis menjadi Penyetuju Diskon |
-| **Staf Pembelian & Gudang** | Pembelian (pengguna), Inventori (pengguna), pembuatan kontak |
+| **Admin Penjualan** | Staf Penjualan + mengubah dokumen semua sales. Tanpa harga beli, margin, dan laporan seluruh perusahaan |
+| **Staf Pembelian** | Pembelian (pengguna), PI Purchasing, tagihan pemasok, pembuatan kontak. Tanpa Inventori dan Barcode: tidak bisa memvalidasi barang datang |
+| **Staf Gudang** | Inventori (pengguna) dan Barcode. Tanpa harga beli, nilai stok, dan tagihan pemasok |
+| **Manajer Pembelian & Gudang** | Staf Pembelian + Staf Gudang + manajer Pembelian, Inventori, dan Barcode |
 | **Akuntan** | Akuntansi penuh (laporan, bank, aset, anggaran, ...), ekspor data, Sign, pembuatan kontak, dan menarik order pembelian ke tagihan lewat **Isi Otomatis** (membaca order; tidak bisa membuat atau menghapusnya) |
+| **Manajer Keuangan** | Akuntan + manajer Akuntansi (bagan akun, jurnal, tutup buku) dan Pajak Indonesia |
 | **Supervisor Produksi** | Manufaktur, Inventori, Mutu (petugas), Planning (pengguna) |
 | **Manajer Produksi** | Supervisor + manajer Manufaktur, Inventori, Mutu |
 | **Staf SDM** | Karyawan (officer), Cuti (officer), Payroll (petugas, termasuk memulai Pay Run), Appraisal (petugas), Planning, Sign. Tanpa Perekrutan dan Absensi |
 | **Manajer SDM** | Staf SDM + manajer Karyawan, Cuti, Payroll, Appraisal, Planning, **Perekrutan, Absensi**. Mengelola aturan Insights bidang SDM |
 | **Agen Layanan Pelanggan** | Helpdesk (agen), Proyek/Layanan Lapangan (pengguna), Planning, Janji Temu, pembuatan kontak, **CS Ringkasan Terbatas** |
 | **Manajer Layanan** | Agen + manajer Helpdesk, Proyek, Planning, Janji Temu. Proyek tertutup hanya yang ia ikuti sebagai anggota tim |
-| **Direktur atau Pemilik** | Kinerja seluruh perusahaan, kebijakan SLA dan profil KPI, target, serta keputusan koreksi. Tidak membuka dokumen penjualan, gaji, atau Pengaturan; gabungkan dengan peran lain bila perlu. Mengelola semua aturan Insights dan melihat rekomendasi organisasi, terbatas pada dokumen yang boleh dibacanya. Membaca Product Intelligence tanpa biaya, dan memverifikasi data teknis produk. Melihat, mengekspor, dan mengunci Laporan Penjualan tanpa laba kotor, serta meminta tanda tangan lewat Sign |
+| **Direktur atau Pemilik** | Membaca seluruh bisnis tanpa bisa mengubahnya: penjualan, pembelian, stok, produksi, tiket, laporan keuangan, harga beli dan laba, serta slip gaji semua orang. Data pribadi karyawan tetap di SDM. Juga memutuskan kebijakan SLA, profil KPI, dan koreksi kinerja; mengelola semua aturan Insights; memverifikasi data teknis produk; melihat, mengekspor, dan mengunci Laporan Penjualan; serta meminta tanda tangan lewat Sign |
 | **Administrator ClickERP** | Seluruh peran di atas + manajer Penjualan, Langganan, Pembelian, Akuntansi, Pemasaran, Persetujuan, Dokumen, Sign, Survei, **Penyetuju Harga** (versi penawaran komersial), dan **menu Pengaturan penuh** (`base.group_system`). Pengguna `admin` otomatis memilikinya. |
+
+### Memilih peran
+
+Peran dipilih lewat kartu di Pengaturan ▸ Pengguna ▸ **Hak Akses**. Tiap kartu menyebut yang boleh dan yang tidak, dan satu orang boleh memegang beberapa peran; haknya digabung. Mengubah hak lain di halaman yang sama tidak melepas peran yang sudah dipilih. Isi kartunya ada di `clickerp_roles/data/role_cards.xml`; ubah bersama batasnya.
+
+Peran lama **Staf Pembelian & Gudang** dipecah dua. Saat pembaruan, pemegangnya otomatis mendapat Staf Pembelian dan Staf Gudang supaya pekerjaannya tidak terputus. Lepaskan yang tidak perlu dari kartu perannya; selama keduanya dipegang, harga beli tetap terlihat.
+
+### Batas ubah dokumen penjualan
+
+- **Staf Penjualan** membaca semua penawaran, pesanan, dan prospek, tetapi hanya mengubah miliknya dan yang belum ada pemegangnya. Pada dokumen rekan ia masih bisa berkomentar dan menyalin; salinannya menjadi miliknya. Ia boleh menyerahkan prospeknya ke rekan. Layar menampilkan siapa pemegangnya.
+- **Admin Penjualan** dan **Manajer Penjualan** mengubah dokumen semua sales. Pemegang Penagihan juga tetap bisa, karena pembuatan faktur memperbarui pesanannya.
+- **Gudang dan Produksi** hanya membaca pesanan. Merangkap peran Gudang tidak melonggarkan batas Staf Penjualan.
+
+Batasnya berupa aturan tanpa grup di `clickerp_roles/security/ir.access.csv` (`limit_…`), jadi berlaku di atas izin dari modul mana pun. Pengguna yang diberi hak Penjualan langsung, tanpa peran, mengikuti hak bawaannya.
+
+### Rekomendasi menurut peran
+
+Hak membaca dokumen belum berarti menerima ringkasan seluruh perusahaan di Insights. Penerimanya diatur di `clickerp_roles/models/insight_audience.py`:
+
+| Ringkasan | Diterima |
+|---|---|
+| Invoice lewat jatuh tempo, risiko telat bayar | Penagihan dan Akuntansi, Manajer Penjualan, Direktur atau Pemilik |
+| Tagihan vendor jatuh tempo | Penagihan dan Akuntansi, Direktur atau Pemilik |
+| Prakiraan saldo kas (juga lewat Asisten AI) | Akuntansi, Direktur atau Pemilik |
+| Penawaran dan prospek yang terdiam | Manajer dan Admin Penjualan, Direktur atau Pemilik. Staf Penjualan hanya menerima miliknya sendiri |
+| Order pembelian menunggu persetujuan | Pembelian, Penagihan dan Akuntansi, Direktur atau Pemilik |
+| Kutipan pemasok dan discovery | Pembelian, Admin Produk, Direktur atau Pemilik |
+
+Ringkasan lama milik yang bukan penerimanya ditutup dan dikosongkan saat pembaruan. Rekomendasi per dokumen tidak berubah: tetap dikirim ke penanggung jawabnya.
 
 **Risiko Administrator ClickERP.** Sejak Desember 2026 peran ini adalah administrator sistem: dapat mengubah hak siapa pun (termasuk dirinya), memasang atau mencopot modul, membaca kunci layanan dan server email, serta mengubah data teknis. Berikan hanya kepada orang yang memang mengelola sistem, bukan sebagai jalan pintas "bisa semua". Manajer bisnis cukup memakai gabungan peran manajer.
 
-**Pusat Panduan.** Grup **Pusat Panduan: Lihat Peluang Penyederhanaan** membuka tab PR Otomasi & Friction, bagian Peluang Penyederhanaan di tiap kasus, dan usulan dari pengguna. Grup ini ikut di paket Manajer Penjualan, Manajer Produksi, Manajer SDM, Manajer Layanan, Direktur atau Pemilik, dan Administrator ClickERP. Peran lain ditolak oleh server, bukan sekadar disembunyikan.
+**Pusat Panduan.** Grup **Pusat Panduan: Lihat Peluang Penyederhanaan** membuka tab PR Otomasi & Friction, bagian Peluang Penyederhanaan di tiap kasus, dan usulan dari pengguna. Grup ini ikut di paket Manajer Penjualan, Manajer Pembelian & Gudang, Manajer Keuangan, Manajer Produksi, Manajer SDM, Manajer Layanan, Direktur atau Pemilik, dan Administrator ClickERP. Peran lain ditolak oleh server, bukan sekadar disembunyikan.
 
 **Atasan dan pengeluaran bawahan.** Siapa pun yang menjadi Manajer, Approver Pengeluaran, atau Manajer Departemen seorang karyawan otomatis memegang hak **Pengeluaran ▸ Approver Tim** lewat grup `clickerp_roles.group_expense_supervisor`, dan kehilangannya saat tidak lagi menjadi atasan. Jangan mengisi grup itu manual; hak yang diberikan langsung lewat Pengeluaran tidak ikut dicabut. Atasan tidak bisa menyetujui pengeluarannya sendiri atau milik tim lain. Hak bawaan ini juga membuka baca jurnal yang berasal dari pengeluaran.
 
@@ -40,10 +73,10 @@ Dibuat pada gelombang 1 perbaikan audit (temuan I-03, C-02). Modul: `clickerp_ro
 
 | Data | Yang boleh membaca |
 |---|---|
-| Biaya Satuan dan margin di penawaran, templat penawaran, dan analisis penjualan | hanya **PI — Boleh Melihat Harga Beli & Margin** (Pembelian, Akuntan, Admin Produk, penyetuju harga) |
-| Modal produk, harga beli pemasok, nilai stok, margin di analisis faktur | grup di atas + petugas Pembelian, Inventori, Manufaktur, Penagihan/Akuntansi, dan pengelola produk |
+| Biaya Satuan dan margin di penawaran, templat penawaran, dan analisis penjualan | hanya **PI — Boleh Melihat Harga Beli & Margin** (Pembelian, Akuntan, Manajer Penjualan, Direktur atau Pemilik, Admin Produk, penyetuju harga) |
+| Modal produk, harga beli pemasok, harga dan total order pembelian, nilai stok, margin di analisis faktur | grup di atas + petugas Pembelian, manajer Inventori, petugas Manufaktur, Penagihan/Akuntansi, dan pengelola produk. Pemasok di portal melihat harga ordernya sendiri |
 
-Staf Penjualan, Agen Layanan, SDM, dan karyawan biasa tidak termasuk keduanya. Perhitungan batas harga, Ajukan Diskon, pemilihan pemasok, dan tarif tetap pengeluaran tetap memakai angka aslinya di server. Kode baru yang membaca field ini atas nama pengguna harus memakai `sudo()` dan tidak mengirim angkanya ke layar.
+Staf Penjualan, Staf Gudang, Agen Layanan, SDM, dan karyawan biasa tidak termasuk keduanya. Gudang tetap bisa menerima, mengirim, meretur, dan menghitung barang; nilainya dihitung server dari harga aslinya. Perhitungan batas harga, Ajukan Diskon, pemilihan pemasok, dan tarif tetap pengeluaran tetap memakai angka aslinya di server. Kode baru yang membaca field ini atas nama pengguna harus memakai `sudo()` dan tidak mengirim angkanya ke layar.
 
 **Tagih Sekarang** (Langganan) membuat **dan memposting** faktur siklus berikutnya dari isi kontrak, sama seperti penagihan otomatis. Penjualan boleh melakukannya tanpa hak membuat faktur bebas. Buka Kembali, Tandai Pembayaran Gagal, dan Konfigurasi Plan hanya untuk Pengelola Langganan (Administrator ClickERP).
 
@@ -75,7 +108,7 @@ Product Intelligence menambah grup **PI — …** (Penjualan, Purchasing, Verifi
 
 **Kinerja Kerja** (`clickerp_performance`): setiap karyawan hanya melihat datanya sendiri. Atasan otomatis melihat bawahan langsung dan tidak langsung serta mengatur kapasitas timnya, dan kehilangan hak itu saat tidak lagi menjadi atasan; jangan mengisi grupnya manual. Staf SDM mengelola kapasitas dan kalender. Manajer SDM melihat seluruh perusahaan, menyetujui target, memutuskan koreksi, dan mengelola penilaian. Kebijakan dan penguncian periode ada pada Direktur atau Pemilik dan Administrator ClickERP. **Tidak ada yang bisa memutuskan koreksi untuk dirinya sendiri.** Tabel izinnya ada di [work-performance.md](work-performance.md#9-izin).
 
-**Laporan Penjualan** (`clickerp_sales_marketing_report`): setiap sales hanya melihat hasilnya sendiri. Ketua tim penjualan melihat timnya dan atasan melihat bawahannya, otomatis. Seluruh perusahaan, target, dan ekspor ada pada Manajer Penjualan; penguncian periode ada pada Direktur atau Pemilik dan Administrator ClickERP. Laba kotor mengikuti hak lihat biaya, jadi **Direktur tidak melihatnya** kecuali diberi grup biaya. Telusur dokumen menampilkan nomor, pelanggan, tanggal, dan nilai; membuka dokumennya tetap memerlukan hak atas dokumen itu. Tabel izinnya ada di [laporan-penjualan.md](laporan-penjualan.md#7-izin).
+**Laporan Penjualan** (`clickerp_sales_marketing_report`): setiap sales hanya melihat hasilnya sendiri. Ketua tim penjualan melihat timnya dan atasan melihat bawahannya, otomatis. Seluruh perusahaan, target, dan ekspor ada pada Manajer Penjualan; penguncian periode ada pada Direktur atau Pemilik dan Administrator ClickERP. Laba kotor mengikuti hak lihat biaya, jadi Manajer Penjualan dan **Direktur atau Pemilik melihatnya**. Telusur dokumen menampilkan nomor, pelanggan, tanggal, dan nilai; membuka dokumennya tetap memerlukan hak atas dokumen itu. Tabel izinnya ada di [laporan-penjualan.md](laporan-penjualan.md#7-izin).
 
 **Sambungan Aplikasi AI** (`clickerp_mcp`) menambah grup **Pengguna Sambungan AI**. Grup ini tidak ada di paket peran mana pun dan tidak dimiliki Administrator secara otomatis, karena pemegangnya dapat mengirim data yang boleh ia baca ke penyedia AI luar. Aplikasi yang tersambung memakai hak pemiliknya; hanya pemilik dan `base.group_system` yang melihat dan mencabut koneksinya.
 
@@ -87,6 +120,7 @@ Mencabut peran mencabut seluruh paketnya (diuji). Pengguna yang butuh hak tambah
 
 - Matriks peran: grup yang harus dan tidak boleh dimiliki tiap peran.
 - Akses fungsional: mis. Agen Layanan tidak dapat membaca faktur/batch gaji; Akuntan tidak dapat membaca tiket Helpdesk; Staf SDM tidak dapat membaca pesanan penjualan.
+- Batas peran (`tests/test_role_limits.py`): dokumen rekan, harga beli di gudang, pimpinan yang hanya membaca, slip gaji, dan penerima ringkasan Insights. Alur terima, kirim, hitung, dan pindah barang dijalankan sebagai Staf Gudang untuk tiga metode penilaian stok.
 - Celah peran (`tests/test_role_gaps.py`): tiap hak di atas diuji dari dua sisi, yang boleh dan yang tidak boleh.
 - Pelaksana tugas (`tests/test_task_links.py`): karyawan tanpa hak aplikasi Proyek bisa menyelesaikan tugasnya sendiri, tetapi tidak bisa memindah proyek, mengganti dokumen terkait, atau melihat tugas orang lain.
 - Isolasi perusahaan: 16 model yang sebelumnya terbuka kini punya aturan perusahaan; diuji perilakunya pada Helpdesk, Planning, dan Mutu.
@@ -96,4 +130,4 @@ Mencabut peran mencabut seluruh paketnya (diuji). Pengguna yang butuh hak tambah
 
 **Analitik** (`clickerp_pi_analytics`) tidak menambah grup. Dasbor Permintaan untuk Penjualan/Purchasing/Admin Produk; Sourcing dan semua angka margin hanya untuk **PI — Boleh Melihat Harga Beli & Margin**; bidang lain untuk semua pengguna PI. Angka dihitung dengan hak akses pengguna. Anomali kutipan dan margin tersembunyi dari analis tanpa hak biaya.
 
-**Dashboard** (`clickerp_dashboard`) tidak menambah grup. Sudut pandang mengikuti hak yang sudah dimiliki: Staf Penjualan dan Manajer Penjualan → Penjualan; Staf Pembelian & Gudang → Pembelian, Gudang; Akuntan → Keuangan; Staf SDM → SDM; Administrator ClickERP → semuanya termasuk Perusahaan. Semua pengguna internal memiliki Ruang Kerja Saya; portal ditolak. Angka dihitung dengan hak akses pengguna.
+**Dashboard** (`clickerp_dashboard`) tidak menambah grup. Sudut pandang mengikuti hak yang sudah dimiliki: Staf Penjualan dan Manajer Penjualan → Penjualan; Staf Pembelian → Pembelian; Staf Gudang → Gudang; Akuntan → Keuangan; Direktur atau Pemilik → Perusahaan, Penjualan, Keuangan, Pembelian, Gudang; Staf SDM → SDM; Administrator ClickERP → semuanya termasuk Perusahaan. Semua pengguna internal memiliki Ruang Kerja Saya; portal ditolak. Angka dihitung dengan hak akses pengguna.

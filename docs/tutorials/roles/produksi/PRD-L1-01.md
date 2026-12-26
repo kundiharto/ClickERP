@@ -17,7 +17,7 @@ deep_links:
     required_permissions: [mrp.group_mrp_user]
   - label: "Buka Order Produksi"
     url: "/odoo/manufacturing"
-    required_permissions: [mrp.group_mrp_manager, mrp.group_mrp_user]
+    required_permissions: [clickerp_roles.group_business_view, mrp.group_mrp_manager, mrp.group_mrp_user]
 tags: [shop floor, perakitan, bengkel, operator, work order, produksi]
 required_permissions: [mrp.group_mrp_user]
 visibility: role_restricted

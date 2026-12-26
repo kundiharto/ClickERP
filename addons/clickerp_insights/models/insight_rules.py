@@ -1,6 +1,7 @@
 """Aturan pendeteksi rekomendasi. Setiap aturan:
 - berjalan dengan env PENGGUNA (hanya melihat data yang boleh dilihatnya; tanpa sudo);
 - dilewati bila modul/model belum terpasang atau pengguna tak berhak membaca modelnya;
+- dilewati bila `clickerp.insight.rule._summary_scope(code)` menyatakan peran pengguna bukan penerimanya. Boleh membaca dokumen belum berarti perlu menerima ringkasan seluruh perusahaan;
 - mengembalikan None bila tak ada yang perlu dilaporkan.
 Menambah aturan: tulis fungsi dan daftarkan dengan @rule(code, requires=[...])."""
 from datetime import timedelta
@@ -21,6 +22,11 @@ def rule(code, requires):
 
 def _usable(env, models):
     return all(m in env and env[m].has_access('read') for m in models)
+
+
+def _scope(env, code):
+    """Syarat tambahan untuk ringkasan yang dipersempit ke dokumen milik pengguna."""
+    return env['clickerp.insight.rule']._summary_scope(code) or []
 
 
 def _sum_company(records, field, date_field=None):
@@ -113,7 +119,7 @@ def slow_stock(env):
 @rule('stale_quotations', ['sale.order'])
 def stale_quotations(env):
     cutoff = fields.Datetime.now() - timedelta(days=14)
-    domain = [('state', 'in', ('draft', 'sent')), ('date_order', '<', cutoff)]
+    domain = [('state', 'in', ('draft', 'sent')), ('date_order', '<', cutoff), *_scope(env, 'stale_quotations')]
     orders = env['sale.order'].search(domain)
     if not orders:
         return None
@@ -128,7 +134,7 @@ def stale_quotations(env):
 @rule('stale_leads', ['crm.lead'])
 def stale_leads(env):
     cutoff = fields.Datetime.now() - timedelta(days=14)
-    domain = [('type', '=', 'opportunity'), ('probability', '<', 100), ('date_last_stage_update', '<', cutoff)]
+    domain = [('type', '=', 'opportunity'), ('probability', '<', 100), ('date_last_stage_update', '<', cutoff), *_scope(env, 'stale_leads')]
     leads = env['crm.lead'].search(domain)
     if not leads:
         return None

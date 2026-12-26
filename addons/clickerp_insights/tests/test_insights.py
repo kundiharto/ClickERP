@@ -169,7 +169,7 @@ class TestInsights(TransactionCase):
 
     def test_99_simultaneous_refresh_is_retried_not_an_error(self):
         """Dashboard dan lampu rekomendasi menyegarkan bersamaan: bentrok harus diulang Odoo, bukan jadi pesan galat."""
-        rule = {**insight_rules.RULES[0], 'requires': [], 'fn': lambda env: {
+        rule = {**insight_rules.RULES[0], 'code': 'uji_serentak', 'requires': [], 'fn': lambda env: {
             'title': 'x', 'body': '', 'severity': 'info', 'res_model': 'res.partner', 'domain': [], 'count': 1, 'amount': 0, 'prompt': ''}}
         with patch('odoo.addons.clickerp_insights.models.insight.RULES', [rule]), \
                 patch.object(type(self.Insight), 'create', side_effect=UniqueViolation()), self.assertRaises(ConcurrencyError):

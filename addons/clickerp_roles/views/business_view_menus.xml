@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Menu yang dibuka untuk pimpinan (hanya baca). Menu yang modelnya tidak terbaca tetap tersembunyi dengan sendirinya. -->
+<odoo>
+    <record id="crm.crm_menu_root" model="ir.ui.menu"><field name="group_ids" eval="[(4, ref('clickerp_roles.group_business_view'))]"/></record>
+    <record id="crm.crm_menu_report" model="ir.ui.menu"><field name="group_ids" eval="[(4, ref('clickerp_roles.group_business_view'))]"/></record>
+    <record id="clickerp_ownership.menu_ownership_history" model="ir.ui.menu"><field name="group_ids" eval="[(4, ref('clickerp_roles.group_business_view'))]"/></record>
+    <record id="sale.res_partner_menu" model="ir.ui.menu"><field name="group_ids" eval="[(4, ref('clickerp_roles.group_business_view'))]"/></record>
+    <record id="sale.menu_sale_order" model="ir.ui.menu"><field name="group_ids" eval="[(4, ref('clickerp_roles.group_business_view'))]"/></record>
+    <record id="sale.menu_sale_quotations" model="ir.ui.menu"><field name="group_ids" eval="[(4, ref('clickerp_roles.group_business_view'))]"/></record>
+    <record id="clickerp_quotation.menu_discount" model="ir.ui.menu"><field name="group_ids" eval="[(4, ref('clickerp_roles.group_business_view'))]"/></record>
+    <record id="clickerp_sale_control.menu_exception" model="ir.ui.menu"><field name="group_ids" eval="[(4, ref('clickerp_roles.group_business_view'))]"/></record>
+    <record id="sale.product_menu_catalog" model="ir.ui.menu"><field name="group_ids" eval="[(4, ref('clickerp_roles.group_business_view'))]"/></record>
+    <record id="sale.menu_sale_report" model="ir.ui.menu"><field name="group_ids" eval="[(4, ref('clickerp_roles.group_business_view'))]"/></record>
+    <record id="clickerp_subscriptions.menu_root" model="ir.ui.menu"><field name="group_ids" eval="[(4, ref('clickerp_roles.group_business_view'))]"/></record>
+    <record id="clickerp_helpdesk.menu_helpdesk_root" model="ir.ui.menu"><field name="group_ids" eval="[(4, ref('clickerp_roles.group_business_view'))]"/></record>
+    <record id="purchase.menu_purchase_root" model="ir.ui.menu"><field name="group_ids" eval="[(4, ref('clickerp_roles.group_business_view'))]"/></record>
+    <record id="purchase.purchase_report_main" model="ir.ui.menu"><field name="group_ids" eval="[(4, ref('clickerp_roles.group_business_view'))]"/></record>
+    <record id="purchase.purchase_report" model="ir.ui.menu"><field name="group_ids" eval="[(4, ref('clickerp_roles.group_business_view'))]"/></record>
+    <record id="stock.menu_stock_root" model="ir.ui.menu"><field name="group_ids" eval="[(4, ref('clickerp_roles.group_business_view'))]"/></record>
+    <record id="stock.in_picking" model="ir.ui.menu"><field name="group_ids" eval="[(4, ref('clickerp_roles.group_business_view'))]"/></record>
+    <record id="stock.out_picking" model="ir.ui.menu"><field name="group_ids" eval="[(4, ref('clickerp_roles.group_business_view'))]"/></record>
+    <record id="stock.menu_warehouse_report" model="ir.ui.menu"><field name="group_ids" eval="[(4, ref('clickerp_roles.group_business_view'))]"/></record>
+    <record id="mrp.menu_mrp_root" model="ir.ui.menu"><field name="group_ids" eval="[(4, ref('clickerp_roles.group_business_view'))]"/></record>
+    <record id="clickerp_quality.menu_quality_root" model="ir.ui.menu"><field name="group_ids" eval="[(4, ref('clickerp_roles.group_business_view'))]"/></record>
+    <record id="clickerp_payroll.menu_payroll_root" model="ir.ui.menu"><field name="group_ids" eval="[(4, ref('clickerp_roles.group_business_view'))]"/></record>
+    <!-- Aplikasi yang tidak ikut terpasang bawaan; dilewati bila tidak ada. -->
+    <function model="res.groups" name="_clickerp_open_optional_apps"/>
+</odoo>

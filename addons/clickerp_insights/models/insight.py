@@ -172,9 +172,13 @@ class Insight(models.Model):
             ('user_id', '=', user.id), ('res_id', '=', False), ('state', '=', 'dismissed'), ('closed_at', '>', fields.Datetime.now() - timedelta(days=IGNORE_DAYS))], order='closed_at')}
         for r in RULES:
             entry = catalog.get(r['code'])
-            if entry and entry.state != 'active' or not _usable(env_user, r['requires']):
+            scope = env_user['clickerp.insight.rule']._summary_scope(r['code'])
+            if entry and entry.state != 'active' or scope is None or not _usable(env_user, r['requires']):
                 if r['code'] in existing:
-                    existing.pop(r['code'])._move('expired', self.env._('Aturan dijeda atau tidak lagi berlaku untuk pengguna ini'))
+                    row = existing.pop(r['code'])
+                    row._move('expired', self.env._('Aturan dijeda atau tidak lagi berlaku untuk pengguna ini'))
+                    if scope is None:
+                        row._withhold()
                 continue
             try:
                 with self.env.cr.savepoint():
@@ -206,6 +210,20 @@ class Insight(models.Model):
                     # lampu rekomendasi dan dashboard menyegarkan bersamaan: minta Odoo mengulang permintaan dengan data terbaru
                     raise ConcurrencyError('Rekomendasi sedang disegarkan bersamaan.') from e
         self.env['ir.config_parameter'].sudo().set_str(f'clickerp_insights.last_refresh.{user.id}', fields.Datetime.to_string(fields.Datetime.now()))
+
+    def _withhold(self):
+        """Kosongkan isi ringkasan yang sudah ditutup karena bukan lagi bagian peran pemiliknya: angkanya jangan tersisa di Riwayat."""
+        self.sudo().write({'title': self.env._('Ringkasan ini tidak termasuk peran Anda'), 'body': False, 'amount': 0, 'count': 0, 'domain': [('id', '=', 0)], 'prompt': False})
+
+    @api.model
+    def _withhold_history(self):
+        """Bersihkan ringkasan lama milik pengguna yang bukan penerimanya. Dipanggil saat pembaruan modul peran."""
+        rows = self.sudo().with_context(active_test=False).search([('res_id', '=', False)])
+        for user, mine in rows.grouped('user_id').items():
+            Rule = self.env['clickerp.insight.rule'].with_user(user)
+            hidden = mine.filtered(lambda i: Rule._summary_scope(i.code) is None)
+            hidden._move('expired', self.env._('Tidak termasuk peran pengguna ini'))
+            hidden._withhold()
 
     @api.model
     def _is_stale(self, user):

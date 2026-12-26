@@ -9,7 +9,9 @@ from odoo.addons.clickerp_dashboard.models.registry import WIDGETS
 
 ROLES = {
     'role_sales': {'sales', 'me'},
-    'role_supply': {'purchase', 'warehouse', 'me'},
+    'role_supply': {'purchase', 'me'},
+    'role_warehouse': {'warehouse', 'me'},
+    'role_director': {'company', 'sales', 'finance', 'purchase', 'warehouse', 'me'},
     'role_accountant': {'finance', 'me'},
     'role_hr': {'hr', 'me'},
     'role_admin': {v['id'] for v in VIEWS},
@@ -69,6 +71,7 @@ class TestDashboardRoles(TransactionCase):
         closed = {'role_sales': ['kpi_payable', 'kpi_net_payment', 'kpi_purchase_value', 'creditors'],
                   'role_hr': ['kpi_revenue', 'kpi_receivable', 'kpi_sales_value', 'kpi_net_payment', 'top_customers'],
                   'role_supply': ['kpi_net_payment', 'kpi_sales_value', 'top_customers'],
+                  'role_warehouse': ['kpi_net_payment', 'kpi_payable', 'kpi_purchase_value', 'top_vendors', 'creditors'],
                   'role_accountant': ['kpi_leave_requests', 'leave_requests']}
         for role, codes in closed.items():
             for code in codes:

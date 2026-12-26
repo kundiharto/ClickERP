@@ -319,6 +319,14 @@ class TestBilling(OperationCase):
 @tagged(*TAGS)
 class TestWarehouse(OperationCase):
 
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.buyer = cls.person('Pembeli Murni Insight', 'role_supply')
+        cls.team.add(cls.buyer)
+        for user in (cls.supply, cls.supply_head):  # merangkap Pembelian dan Gudang
+            user.group_ids += cls.env.ref('clickerp_roles.role_warehouse')
+
     def picking(self, days=-1, qty=2):
         picking = self.order(qty=qty).sudo().picking_ids
         picking.scheduled_date = fields.Datetime.now() + timedelta(days=days)
@@ -385,7 +393,7 @@ class TestWarehouse(OperationCase):
 
     def test_reorder(self):
         point = self.reorder()
-        self.assertEqual(self.who('stock_reorder', point), self.supply | self.supply_head | self.warehouse_head)
+        self.assertEqual(self.who('stock_reorder', point), self.supply | self.supply_head | self.warehouse_head | self.buyer, 'pembeli murni ikut, karena ia yang memesan')
         staff, head = self.mine('stock_reorder', point, self.supply), self.mine('stock_reorder', point, self.warehouse_head)
         self.assertEqual((staff.action_id.code, head.action_id.code, head.res_name), ('open', 'workflow', 'Barang Insight'))
         with self.assertRaises(UserError):

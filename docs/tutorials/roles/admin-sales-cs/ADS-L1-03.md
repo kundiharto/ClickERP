@@ -14,10 +14,10 @@ menu_paths:
 deep_links:
   - label: "Buka Tiket Saya"
     url: "/odoo/action-clickerp_helpdesk.action_ticket_mine"
-    required_permissions: [clickerp_helpdesk.group_helpdesk_user]
+    required_permissions: [clickerp_helpdesk.group_helpdesk_user, clickerp_roles.group_business_view]
   - label: "Lihat semua tiket"
     url: "/odoo/action-clickerp_helpdesk.action_ticket"
-    required_permissions: [clickerp_helpdesk.group_helpdesk_user]
+    required_permissions: [clickerp_helpdesk.group_helpdesk_user, clickerp_roles.group_business_view]
 tags: [keluhan, komplain, tiket, helpdesk, sla, tenggat]
 required_permissions: [clickerp_helpdesk.group_helpdesk_user]
 visibility: role_restricted
