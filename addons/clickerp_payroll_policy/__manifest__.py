@@ -1,0 +1,30 @@
+{
+    'name': 'ClickERP — Kebijakan Penggajian',
+    'summary': 'Aturan perusahaan sendiri untuk lembur, terlambat, tidak hadir, uang harian, dan pengiriman slip gaji',
+    'description': 'Satu menu untuk mengatur bagaimana absensi menjadi gaji. Bisa berbeda per departemen, jabatan, atau orang, punya tanggal berlaku, dan bisa dicoba '
+                   'pada data sungguhan sebelum dipakai. Pengajuan lembur disetujui atasan dan slip gaji dikirim sebagai PDF bersandi. '
+                   'PENTING: minta konsultan memeriksa aturannya sebelum dipakai untuk penggajian sungguhan.',
+    'version': '20.0.0.1.0',
+    'category': 'Human Resources/Payroll',
+    'author': 'ClickERP',
+    'license': 'LGPL-3',
+    'depends': ['clickerp_payroll_id', 'clickerp_guide', 'hr_attendance'],
+    'external_dependencies': {'python': ['PyPDF2']},
+    'data': [
+        'security/ir.access.csv',
+        'data/salary_rules.xml',
+        'data/policy.xml',
+        'data/warnings.xml',
+        'data/mail_template.xml',
+        'data/cron.xml',
+        'views/policy_views.xml',
+        'views/overtime_views.xml',
+        'views/attendance_exception_views.xml',
+        'views/payslip_views.xml',
+        'wizard/policy_trial_views.xml',
+        'views/menus.xml',
+        'data/guide.xml',
+    ],
+    'post_init_hook': 'post_init_hook',
+    'installable': True,
+}

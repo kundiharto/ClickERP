@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="warning_absence_pending" model="hr.payroll.warning">
+        <field name="name">Tidak hadir belum diputuskan</field>
+        <field name="description">Hari kerja tanpa absensi, cuti, atau libur. Selama belum diputuskan, gajinya belum dipotong.</field>
+        <field name="check_key">absence_pending</field>
+        <field name="color_class">warning</field>
+        <field name="sequence">40</field>
+    </record>
+    <record id="warning_overtime_pending" model="hr.payroll.warning">
+        <field name="name">Pengajuan lembur menunggu</field>
+        <field name="description">Lembur yang belum disetujui atau ditolak belum masuk slip gaji.</field>
+        <field name="check_key">overtime_pending</field>
+        <field name="color_class">info</field>
+        <field name="sequence">41</field>
+    </record>
+</odoo>

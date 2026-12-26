@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_policy_trial_form" model="ir.ui.view">
+        <field name="name">hr.payroll.policy.trial.form</field>
+        <field name="model">hr.payroll.policy.trial</field>
+        <field name="arch" type="xml">
+            <form>
+                <p class="text-muted">Pilih karyawan dan bulan, lalu lihat akibatnya. Tidak ada slip atau data yang berubah.</p>
+                <group>
+                    <group><field name="policy_id"/><field name="employee_id" options="{'no_create': True}"/></group>
+                    <group><field name="month" options="{'numeric': true}"/><field name="company_id" invisible="1"/><field name="currency_id" invisible="1"/><field name="done" invisible="1"/></group>
+                </group>
+                <div invisible="not done">
+                    <group>
+                        <group><field name="net_now"/><field name="net_trial"/><field name="difference"/></group>
+                        <group><field name="summary" nolabel="1" colspan="2"/></group>
+                    </group>
+                    <div class="alert alert-warning" role="alert" invisible="not warning"><field name="warning" nolabel="1"/></div>
+                    <notebook>
+                        <page string="Slip Gaji" name="lines">
+                            <field name="line_ids">
+                                <list decoration-bf="is_total"><field name="name"/><field name="amount_now" width="130px" options="{'no_symbol': true}"/><field name="amount_trial" width="165px" options="{'no_symbol': true}"/><field name="difference" width="130px" options="{'no_symbol': true}" decoration-danger="difference &lt; 0" decoration-success="difference &gt; 0"/><field name="is_total" column_invisible="1"/><field name="currency_id" column_invisible="1"/></list>
+                            </field>
+                        </page>
+                        <page string="Per Hari" name="days">
+                            <field name="day_ids">
+                                <list>
+                                    <field name="date"/><field name="day_kind"/><field name="arrival"/><field name="attended_hours" widget="float_time"/>
+                                    <field name="overtime_hours" sum="Jam"/><field name="overtime_weighted" sum="Jam"/><field name="overtime_amount" sum="Total"/>
+                                    <field name="late_minutes" sum="Menit"/><field name="late_amount" sum="Total"/><field name="absence_days" sum="Hari"/><field name="absence_amount" sum="Total"/>
+                                    <field name="allowance_amount" sum="Total"/><field name="note"/><field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </div>
+                <footer>
+                    <button name="action_calculate" type="object" string="Hitung" class="btn-primary"/>
+                    <button string="Tutup" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -40,7 +40,7 @@ Keterangan bukti: **K** = masih terlihat di kode saat daftar ini disusun. **L** 
 |---|---|---|---|
 | D3 | Penjualan | Komisi dan target sales, masuk ke slip gaji | M–L |
 | D4 | Pengeluaran | Ganti biaya lewat slip gaji | S |
-| D5 | Penggajian | Lembur dan kehadiran ke slip gaji, bukti potong 1721-A1, kirim slip lewat email | L |
+| D5 | Penggajian | Selesai: kebijakan penggajian, lembur, kehadiran, slip lewat email, dan rekap pajak. Sisanya: impor bukti potong ke Coretax, dan PPh 21 masa terakhir bagi yang masuk atau keluar di tengah tahun | S |
 | D6 | Helpdesk | Waktu tertahan tidak mengurangi SLA; retur, refund, dan perbaikan dari tiket | M |
 | D7 | Janji Temu | Pengingat WhatsApp, pembayaran di muka, sinkron kalender luar | M |
 | D8 | Planning | Portal jadwal karyawan, jadwal dari pesanan penjualan | M |

@@ -464,7 +464,7 @@
   "files": {
    "addons/clickerp_payroll/models/payslip_run.py": "2c4866d61d0191a7",
    "addons/clickerp_sign/models/request.py": "0f1dda8c63333595",
-   "docs/modul/sdm.md": "d8655108736d08bc"
+   "docs/modul/sdm.md": "966f71f5dff6f8d1"
   }
  },
  "E2E-L3-01": {
@@ -1838,7 +1838,7 @@
    "addons/clickerp_ownership/models/documents.py": "c35a2ffd0b8dafe0",
    "addons/clickerp_ownership/models/history.py": "124251bcc97ae9fe",
    "addons/clickerp_payroll/models/payslip_run.py": "2c4866d61d0191a7",
-   "docs/modul/sdm.md": "d8655108736d08bc"
+   "docs/modul/sdm.md": "966f71f5dff6f8d1"
   }
  },
  "E2E-L4-01": {
@@ -2774,7 +2774,7 @@
   "files": {
    "addons/clickerp_payroll/models/payslip_run.py": "2c4866d61d0191a7",
    "addons/clickerp_payroll/models/warning.py": "9451f239a3c8229e",
-   "addons/clickerp_payroll_id/__manifest__.py": "caadd6f3503bfa38"
+   "addons/clickerp_payroll_id/__manifest__.py": "06441daf9608e6b3"
   }
  },
  "ITM-L1-02": {
@@ -2815,7 +2815,7 @@
    }
   },
   "files": {
-   "addons/clickerp_roles/views/settings_menu.xml": "b8d282c094f6a617",
+   "addons/clickerp_roles/views/settings_menu.xml": "896616659d576de1",
    "docs/IZIN_DAN_PERAN.md": "d9a247ec31470d8f"
   }
  },
@@ -3184,7 +3184,7 @@
   },
   "files": {
    "addons/clickerp_performance/models/adjustment.py": "8b488e0977196021",
-   "docs/modul/sdm.md": "d8655108736d08bc"
+   "docs/modul/sdm.md": "966f71f5dff6f8d1"
   }
  },
  "PRD-L1-01": {

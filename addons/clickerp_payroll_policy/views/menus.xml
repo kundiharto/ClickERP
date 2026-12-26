@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_payroll_attendance" name="Kehadiran" parent="clickerp_payroll.menu_payroll_root" sequence="12"/>
+    <menuitem id="menu_payroll_overtime" name="Pengajuan Lembur" parent="menu_payroll_attendance" action="action_overtime_all" sequence="1"/>
+    <menuitem id="menu_payroll_exception" name="Terlambat dan Tidak Hadir" parent="menu_payroll_attendance" action="action_exception" sequence="2"/>
+    <menuitem id="menu_payroll_policy" name="Kebijakan Penggajian" parent="clickerp_payroll.menu_payroll_config" action="action_policy" sequence="1"/>
+    <!-- Untuk semua karyawan: mengajukan lemburnya sendiri dan menyetujui lembur bawahannya -->
+    <record id="hr_attendance.menu_hr_attendance_root" model="ir.ui.menu"><field name="group_ids" eval="[(4, ref('base.group_user'))]"/></record>
+    <menuitem id="menu_attendance_overtime" name="Lembur" parent="hr_attendance.menu_hr_attendance_root" action="action_overtime_mine" sequence="5"/>
+</odoo>

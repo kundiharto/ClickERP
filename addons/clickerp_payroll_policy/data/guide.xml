@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Panduan pengguna (standar: docs/STANDAR_PANDUAN_PENGGUNA.md) -->
+    <record id="guide_payroll_policy_screen" model="clickerp.guide.rule">
+        <field name="code">guide_payroll_policy_screen</field>
+        <field name="model_id" search="[('model', '=', 'hr.payroll.policy')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada kebijakan penggajian</field>
+        <field name="body">Kebijakan menentukan bagaimana lembur, terlambat, tidak hadir, dan uang harian masuk ke gaji. Tanpa kebijakan yang berlaku, gaji dihitung seperti biasa tanpa melihat absensi.</field>
+        <field name="steps">Klik “Baru”; isinya sudah terisi dengan aturan yang umum dan tinggal disesuaikan.</field>
+    </record>
+    <record id="guide_policy_draft" model="clickerp.guide.rule">
+        <field name="code">guide_policy_draft</field>
+        <field name="model_id" search="[('model', '=', 'hr.payroll.policy')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'draft')]</field>
+        <field name="level">action</field>
+        <field name="title">Kebijakan ini belum berlaku</field>
+        <field name="body">Belum ada gaji yang berubah. Sesuaikan dulu aturannya, lalu coba pada bulan yang sudah lewat.</field>
+        <field name="steps">Sesuaikan tiap bagian, dan isi nilai uang harian bila ada.
+Klik “Coba Hitung”, pilih karyawan dan bulannya, lalu bandingkan hasilnya.
+Sudah cocok? Klik “Berlakukan”.</field>
+        <field name="highlight_buttons">action_try,action_activate</field>
+        <field name="reader_body">Belum dipakai menghitung gaji.</field>
+    </record>
+    <record id="guide_policy_active" model="clickerp.guide.rule">
+        <field name="code">guide_policy_active</field>
+        <field name="model_id" search="[('model', '=', 'hr.payroll.policy')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'active')]</field>
+        <field name="level">success</field>
+        <field name="title">Kebijakan ini sedang dipakai</field>
+        <field name="body">Perubahan di sini langsung dipakai slip yang dihitung sesudahnya, termasuk untuk bulan yang sudah lewat. Bila aturannya berganti mulai tanggal tertentu, klik “Ubah Mulai Bulan Depan”.</field>
+        <field name="reader_body">Dipakai menghitung gaji sejak tanggal mulainya.</field>
+    </record>
+    <record id="guide_overtime_screen" model="clickerp.guide.rule">
+        <field name="code">guide_overtime_screen</field>
+        <field name="model_id" search="[('model', '=', 'hr.overtime.request')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada pengajuan lembur</field>
+        <field name="body">Lembur diajukan karyawan atau atasannya, lalu disetujui atasan. Yang dibayar adalah jam yang disetujui dan tercatat di absensi.</field>
+        <field name="steps">Klik “Baru”, isi tanggal, jam, dan alasannya.</field>
+    </record>
+    <record id="guide_overtime_draft" model="clickerp.guide.rule">
+        <field name="code">guide_overtime_draft</field>
+        <field name="model_id" search="[('model', '=', 'hr.overtime.request')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'draft'), ('employee_id.user_id', '=', uid)]</field>
+        <field name="level">action</field>
+        <field name="title">Lembur ini belum diajukan</field>
+        <field name="body">Atasan baru melihatnya setelah diajukan.</field>
+        <field name="steps">Periksa tanggal dan jamnya.
+Klik “Ajukan”.</field>
+        <field name="highlight_buttons">action_submit</field>
+    </record>
+    <record id="guide_overtime_draft_other" model="clickerp.guide.rule">
+        <field name="code">guide_overtime_draft_other</field>
+        <field name="model_id" search="[('model', '=', 'hr.overtime.request')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'draft'), ('employee_id.user_id', '!=', uid)]</field>
+        <field name="level">info</field>
+        <field name="title">Lembur ini belum disetujui</field>
+        <field name="body">Lembur yang diisi atasannya bisa langsung disetujui tanpa diajukan dulu.</field>
+    </record>
+    <record id="guide_overtime_mine_waiting" model="clickerp.guide.rule">
+        <field name="code">guide_overtime_mine_waiting</field>
+        <field name="model_id" search="[('model', '=', 'hr.overtime.request')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'submitted'), ('approver_id', '!=', uid)]</field>
+        <field name="level">info</field>
+        <field name="title">Menunggu persetujuan atasan</field>
+        <field name="body">Bila kolom Atasan kosong, petugas payroll yang menyetujuinya.</field>
+    </record>
+    <record id="guide_overtime_decide" model="clickerp.guide.rule">
+        <field name="code">guide_overtime_decide</field>
+        <field name="model_id" search="[('model', '=', 'hr.overtime.request')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'submitted'), ('approver_id', '=', uid)]</field>
+        <field name="level">action</field>
+        <field name="title">Lembur ini menunggu keputusan Anda</field>
+        <field name="body">Jamnya boleh Anda betulkan dulu. Yang dibayar paling banyak sebanyak jam yang tertulis di sini.</field>
+        <field name="steps">Periksa jam dan alasannya.
+Klik “Setujui” atau “Tolak”.</field>
+        <field name="highlight_buttons">action_approve</field>
+    </record>
+    <record id="guide_overtime_approved" model="clickerp.guide.rule">
+        <field name="code">guide_overtime_approved</field>
+        <field name="model_id" search="[('model', '=', 'hr.overtime.request')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'approved')]</field>
+        <field name="level">success</field>
+        <field name="title">Lembur disetujui</field>
+        <field name="body">Masuk slip gaji berikutnya sebanyak jam yang juga tercatat di absensi.</field>
+    </record>
+    <record id="guide_overtime_refused" model="clickerp.guide.rule">
+        <field name="code">guide_overtime_refused</field>
+        <field name="model_id" search="[('model', '=', 'hr.overtime.request')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'refused')]</field>
+        <field name="level">info</field>
+        <field name="title">Lembur ditolak</field>
+        <field name="body">Tidak dibayar. Bila ada yang perlu dibetulkan, kembalikan ke draf lalu ajukan lagi.</field>
+    </record>
+    <record id="guide_exception_screen" model="clickerp.guide.rule">
+        <field name="code">guide_exception_screen</field>
+        <field name="model_id" search="[('model', '=', 'hr.attendance.exception')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Tidak ada yang perlu diputuskan</field>
+        <field name="body">Setiap pagi sistem mencatat yang terlambat dan yang tidak absen tanpa cuti, bila ada Kebijakan Penggajian yang berlaku. Barisnya hilang sendiri bila absensi atau cutinya dilengkapi. Yang sudah dipotong otomatis terlihat setelah penyaring “Belum Diputuskan” dilepas.</field>
+    </record>
+</odoo>

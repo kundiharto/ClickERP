@@ -75,6 +75,7 @@
 | Modul | Dokumen |
 |---|---|
 | `clickerp_payroll` | [Payroll](modul/sdm.md#payroll) |
+| `clickerp_payroll_policy` | [Kebijakan Penggajian](modul/sdm.md#kebijakan-penggajian) |
 | `clickerp_appraisals` | [Penilaian Kinerja](modul/sdm.md#penilaian-kinerja) |
 | `clickerp_performance` | [Kinerja Kerja](modul/sdm.md#kinerja-kerja) · [rumus, arsitektur, dan API](work-performance.md) |
 

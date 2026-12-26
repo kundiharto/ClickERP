@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Titik awal yang siap disesuaikan. Belum berlaku sampai seseorang menekan "Berlakukan", jadi memasang modul ini tidak mengubah gaji siapa pun. -->
+    <record id="policy_default" model="hr.payroll.policy">
+        <field name="name">Kebijakan Umum</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="base_rule_ids" eval="[(6, 0, [ref('clickerp_payroll_id.rule_id_tunj_tetap')])]"/>
+        <field name="variable_rule_ids" eval="[(6, 0, [ref('clickerp_payroll_id.rule_id_tunj_tidak_tetap')])]"/>
+        <field name="allowance_ids" eval="[
+            (0, 0, {'name': 'Uang Makan', 'amount': 0, 'sequence': 10}),
+            (0, 0, {'name': 'Uang Transport', 'amount': 0, 'sequence': 20})]"/>
+    </record>
+</odoo>

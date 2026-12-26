@@ -379,10 +379,15 @@ class HrPayslip(models.Model):
                 slip.worked_days_line_ids = [Command.clear()] + [Command.create(v) for v in slip._compute_worked_days_vals()]
             else:
                 slip.worked_days_line_ids = [Command.clear()]
+            slip._apply_extra_inputs()
             slip.line_ids = [Command.clear()] + [Command.create(v) for v in slip._get_payslip_lines(manual)]
             slip.basis_note = slip._get_basis_note()
             slip.leave_modified = False
         return True
+
+    def _apply_extra_inputs(self):
+        """Input yang dihitung modul lain, misalnya lembur dan kehadiran. Dipanggil sesudah penyesuaian dan hari kerja siap, sebelum aturan dihitung."""
+        self.ensure_one()
 
     # ------------------------------------------------------------------ workflow
     def action_validate(self):

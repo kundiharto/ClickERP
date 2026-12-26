@@ -56,6 +56,7 @@ export const CLICKERP = {
   clickerp_account_reports_extra: ['Arus kas dan laporan pajak', 'aplikasi/laporan-dan-tutup-buku'],
   clickerp_account_closing: ['Penutupan tahunan', 'aplikasi/laporan-dan-tutup-buku'],
   clickerp_payroll: ['Payroll', 'aplikasi/payroll'],
+  clickerp_payroll_policy: ['Kebijakan penggajian', 'aplikasi/payroll'],
   clickerp_payroll_id: ['Payroll Indonesia', 'aplikasi/payroll'],
   clickerp_appraisals: ['Penilaian kinerja', 'aplikasi/penilaian-kinerja'],
   clickerp_performance: ['Kinerja kerja', 'aplikasi/kinerja-kerja'],

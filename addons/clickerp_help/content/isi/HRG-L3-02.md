@@ -31,7 +31,7 @@ Akhir bulan HR menjalankan gaji untuk semua orang yang masih terlihat. Dua mingg
 
 > **Estafet ke Administrator:** akunnya ikut nonaktif saat diterapkan. Pastikan serah terimanya sudah selesai.
 
-4. Kumpulkan yang belum selesai: sisa kasbon, sisa cuti yang diuangkan, lembur, dan barang pinjaman. Catat nilainya di **Penyesuaian Slip Gaji**.
+4. Kumpulkan yang belum selesai: sisa kasbon, sisa cuti yang diuangkan, lembur yang belum dihitung lewat Kebijakan Penggajian, dan barang pinjaman. Catat nilainya di **Penyesuaian Slip Gaji**.
 5. Di akhir bulan, buka **Payroll ▸ Slip Gaji ▸ Mulai Pay Run**. Isi periodenya, lalu klik **Lanjutkan**. Karyawan yang sudah diarsipkan tetap ikut.
 6. Buka slipnya. Periksa jumlah hari kerjanya, gaji pokoknya, BPJS, dan PPh.
 7. Klik **Minta Persetujuan** di pay run.

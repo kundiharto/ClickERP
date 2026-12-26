@@ -1,0 +1,24 @@
+id,name,model_id,group_id/id,operation,domain
+access_policy_user,Kebijakan petugas payroll,hr.payroll.policy,clickerp_payroll.group_payroll_user,r,
+access_policy_manager,Kebijakan administrator payroll,hr.payroll.policy,clickerp_payroll.group_payroll_manager,crud,
+access_policy_ot_user,Pengali lembur petugas payroll,hr.payroll.policy.overtime.tier,clickerp_payroll.group_payroll_user,r,
+access_policy_ot_manager,Pengali lembur administrator payroll,hr.payroll.policy.overtime.tier,clickerp_payroll.group_payroll_manager,crud,
+access_policy_late_user,Potongan berjenjang petugas payroll,hr.payroll.policy.late.tier,clickerp_payroll.group_payroll_user,r,
+access_policy_late_manager,Potongan berjenjang administrator payroll,hr.payroll.policy.late.tier,clickerp_payroll.group_payroll_manager,crud,
+access_policy_allowance_user,Uang harian petugas payroll,hr.payroll.policy.allowance,clickerp_payroll.group_payroll_user,r,
+access_policy_allowance_manager,Uang harian administrator payroll,hr.payroll.policy.allowance,clickerp_payroll.group_payroll_manager,crud,
+access_policy_rate_user,Tarif khusus petugas payroll,hr.payroll.policy.allowance.rate,clickerp_payroll.group_payroll_user,r,
+access_policy_rate_manager,Tarif khusus administrator payroll,hr.payroll.policy.allowance.rate,clickerp_payroll.group_payroll_manager,crud,
+access_policy_day_user,Rincian kehadiran petugas payroll,hr.payslip.policy.day,clickerp_payroll.group_payroll_user,crud,
+access_policy_day_self,Rincian kehadiran milik sendiri,hr.payslip.policy.day,base.group_user,r,"[('payslip_id.employee_id.user_id', '=', user.id), ('payslip_id.state', 'in', ['validated', 'paid'])]"
+access_exception_user,Kehadiran petugas payroll,hr.attendance.exception,clickerp_payroll.group_payroll_user,ru,
+access_overtime_user,Lembur petugas payroll,hr.overtime.request,clickerp_payroll.group_payroll_user,crud,
+access_overtime_read,Lembur milik sendiri dan bawahannya,hr.overtime.request,base.group_user,r,"['|', ('employee_id.user_id', '=', user.id), ('approver_id', '=', user.id)]"
+access_overtime_write,Ajukan lembur sendiri atau bawahan,hr.overtime.request,base.group_user,cud,"['|', ('approver_id', '=', user.id), '&', ('employee_id.user_id', '=', user.id), ('state', 'in', ['draft', 'submitted'])]"
+access_trial_manager,Coba hitung,hr.payroll.policy.trial,clickerp_payroll.group_payroll_manager,crud,
+access_trial_line_manager,Perbandingan coba hitung,hr.payroll.policy.trial.line,clickerp_payroll.group_payroll_manager,crud,
+access_trial_day_manager,Hari coba hitung,hr.payroll.policy.trial.day,clickerp_payroll.group_payroll_manager,crud,
+rule_policy_company,Kebijakan multi-perusahaan,hr.payroll.policy,,crud,"[('company_id', 'in', company_ids)]"
+rule_exception_company,Kehadiran multi-perusahaan,hr.attendance.exception,,crud,"[('company_id', 'in', company_ids)]"
+rule_overtime_company,Lembur multi-perusahaan,hr.overtime.request,,crud,"[('company_id', 'in', company_ids)]"
+rule_policy_day_company,Rincian kehadiran multi-perusahaan,hr.payslip.policy.day,,crud,"[('company_id', 'in', company_ids)]"

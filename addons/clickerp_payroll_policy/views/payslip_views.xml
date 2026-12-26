@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_policy_day_list" model="ir.ui.view">
+        <field name="name">hr.payslip.policy.day.list</field>
+        <field name="model">hr.payslip.policy.day</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0" decoration-danger="absence_amount or late_amount" decoration-info="late_claim">
+                <field name="date"/><field name="day_kind"/><field name="arrival"/><field name="attended_hours" widget="float_time" optional="show"/>
+                <field name="overtime_hours" sum="Jam" optional="show"/><field name="overtime_weighted" sum="Jam" optional="hide"/><field name="overtime_amount" sum="Total"/>
+                <field name="late_minutes" sum="Menit" optional="show"/><field name="late_amount" sum="Total"/>
+                <field name="absence_days" sum="Hari" optional="show"/><field name="absence_amount" sum="Total"/>
+                <field name="allowance_amount" sum="Total"/><field name="note"/><field name="late_claim" optional="hide"/><field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_payslip_form" model="ir.ui.view">
+        <field name="name">hr.payslip.form.policy</field>
+        <field name="model">hr.payslip</field>
+        <field name="inherit_id" ref="clickerp_payroll.view_payslip_form"/>
+        <field name="arch" type="xml">
+            <button name="action_print_payslip" position="after">
+                <button name="action_send_slip" string="Kirim lewat Email" type="object" groups="clickerp_payroll.group_payroll_user"
+                        invisible="state not in ('validated', 'paid') or refund_of_id or email_status == 'queued'" confirm="Kirim slip gaji ini ke email karyawannya?"/>
+            </button>
+            <field name="worked_days_total" position="after">
+                <field name="email_status" widget="badge" invisible="state not in ('validated', 'paid') or refund_of_id" decoration-success="email_status == 'sent'" decoration-danger="email_status == 'failed'" decoration-info="email_status == 'queued'"/>
+                <field name="email_problem" invisible="not email_problem"/>
+                <field name="refund_of_id" invisible="1"/>
+            </field>
+            <page name="worked_days_input" position="after">
+                <page string="Rincian Kehadiran" name="policy_days" invisible="not policy_id">
+                    <field name="policy_note" nolabel="1"/>
+                    <field name="policy_day_ids" nolabel="1"/>
+                    <group><field name="policy_id"/><field name="policy_until"/></group>
+                </page>
+            </page>
+            <xpath expr="//field[@name='input_line_ids']//field[@name='attachment_id']" position="after">
+                <field name="from_policy" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_payslip_run_form" model="ir.ui.view">
+        <field name="name">hr.payslip.run.form.policy</field>
+        <field name="model">hr.payslip.run</field>
+        <field name="inherit_id" ref="clickerp_payroll.view_payslip_run_form"/>
+        <field name="arch" type="xml">
+            <button name="action_open_pay_wizard" position="after">
+                <button name="action_send_slips" string="Kirim Slip lewat Email" type="object" groups="clickerp_payroll.group_payroll_user" invisible="not can_send_slips"
+                        confirm="Kirim slip gaji ke email masing-masing karyawan? Yang sudah terkirim tidak dikirim lagi."/>
+            </button>
+            <field name="total_net" position="after">
+                <field name="email_summary" invisible="not email_summary"/>
+                <field name="can_send_slips" invisible="1"/>
+            </field>
+            <xpath expr="//field[@name='slip_ids']//field[@name='basis_note']" position="after">
+                <field name="policy_note" optional="hide"/><field name="email_status" widget="badge" optional="hide"/><field name="email_problem" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+    <template id="report_payslip_document" inherit_id="clickerp_payroll.report_payslip_document">
+        <xpath expr="//p[@t-if='o.basis_note']" position="before">
+            <p t-if="o.policy_note" class="small" t-out="o.policy_note"/>
+        </xpath>
+    </template>
+</odoo>

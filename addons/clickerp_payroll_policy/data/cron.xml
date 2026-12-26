@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="ir_cron_send_slips" model="ir.cron">
+        <field name="name">Payroll: kirim slip gaji lewat email</field>
+        <field name="model_id" ref="clickerp_payroll.model_hr_payslip"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_send_slips()</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">hours</field>
+    </record>
+    <record id="ir_cron_attendance_exceptions" model="ir.cron">
+        <field name="name">Payroll: catat yang terlambat dan tidak hadir</field>
+        <field name="model_id" ref="model_hr_attendance_exception"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_sync()</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+</odoo>

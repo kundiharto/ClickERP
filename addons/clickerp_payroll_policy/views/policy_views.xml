@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_policy_list" model="ir.ui.view">
+        <field name="name">hr.payroll.policy.list</field>
+        <field name="model">hr.payroll.policy</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'draft'">
+                <field name="name"/><field name="scope_label"/><field name="date_from" options="{'numeric': true}"/>
+                <field name="overtime_mode" optional="show"/><field name="late_mode" optional="show"/><field name="absence_mode" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="state" widget="badge" decoration-success="state == 'active'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_policy_search" model="ir.ui.view">
+        <field name="name">hr.payroll.policy.search</field>
+        <field name="model">hr.payroll.policy</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/><field name="employee_ids"/><field name="department_ids"/><field name="job_ids"/>
+                <filter name="active_only" string="Berlaku" domain="[('state', '=', 'active')]"/>
+                <filter name="draft" string="Belum Berlaku" domain="[('state', '=', 'draft')]"/>
+            </search>
+        </field>
+    </record>
+    <record id="view_policy_allowance_form" model="ir.ui.view">
+        <field name="name">hr.payroll.policy.allowance.form</field>
+        <field name="model">hr.payroll.policy.allowance</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group><field name="name"/><field name="amount"/><field name="currency_id" invisible="1"/></group>
+                    <group><field name="min_hours" widget="float_time"/><field name="skip_when_late"/><field name="on_rest_days"/></group>
+                </group>
+                <separator string="Tarif Khusus per Karyawan"/>
+                <p class="text-muted">Isi hanya bila ada yang tarifnya berbeda. Nilai 0 berarti orang itu tidak mendapatnya.</p>
+                <field name="rate_ids">
+                    <list editable="bottom"><field name="employee_id" options="{'no_create': True}"/><field name="amount"/><field name="currency_id" column_invisible="1"/></list>
+                </field>
+            </form>
+        </field>
+    </record>
+    <record id="view_policy_form" model="ir.ui.view">
+        <field name="name">hr.payroll.policy.form</field>
+        <field name="model">hr.payroll.policy</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_try" type="object" string="Coba Hitung" class="btn-primary" groups="clickerp_payroll.group_payroll_manager"/>
+                    <button name="action_activate" type="object" string="Berlakukan" class="btn-primary" invisible="state == 'active'" groups="clickerp_payroll.group_payroll_manager"
+                            confirm="Slip yang dihitung sesudah ini memakai kebijakan ini sejak tanggal mulainya. Slip yang sudah divalidasi tidak berubah."/>
+                    <button name="action_new_version" type="object" string="Ubah Mulai Bulan Depan" invisible="state != 'active'" groups="clickerp_payroll.group_payroll_manager"/>
+                    <button name="action_deactivate" type="object" string="Hentikan" invisible="state != 'active'" groups="clickerp_payroll.group_payroll_manager"
+                            confirm="Slip yang dihitung sesudah ini tidak lagi memakai kebijakan ini, termasuk untuk bulan yang lalu. Bila hanya aturannya yang berganti, pakai “Ubah Mulai Bulan Depan”."/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-warning" role="alert" invisible="not compliance_note"><strong>Perlu diperiksa</strong><field name="compliance_note" nolabel="1"/></div>
+                    <div class="oe_title"><label for="name"/><h1><field name="name" placeholder="Misalnya Staf Kantor atau Tim Gudang"/></h1></div>
+                    <group>
+                        <group><field name="date_from" options="{'numeric': true}"/><field name="company_id" groups="base.group_multi_company"/></group>
+                        <group><field name="scope_label"/><field name="currency_id" invisible="1"/></group>
+                    </group>
+                    <notebook>
+                        <page string="Lembur" name="overtime">
+                            <group>
+                                <group>
+                                    <field name="overtime_mode" widget="radio"/>
+                                </group>
+                                <group invisible="overtime_mode in ('none', 'manual')">
+                                    <field name="overtime_rate" widget="radio"/>
+                                    <field name="overtime_fixed_workday" invisible="overtime_rate != 'fixed'"/>
+                                    <field name="overtime_fixed_rest" invisible="overtime_rate != 'fixed'"/>
+                                    <field name="overtime_min_base" invisible="overtime_rate == 'fixed'"/>
+                                </group>
+                            </group>
+                            <div invisible="overtime_mode in ('none', 'manual') or overtime_rate != 'government'" class="text-muted mb-3">
+                                Hari kerja: jam pertama 1,5 kali, berikutnya 2 kali upah sejam. Hari istirahat dan libur pada 5 hari kerja: 8 jam pertama 2 kali, jam kesembilan 3 kali, sesudahnya 4 kali. Pada 6 hari kerja batasnya 7 jam.
+                            </div>
+                            <div invisible="overtime_mode in ('none', 'manual') or overtime_rate != 'tiers'">
+                                <field name="overtime_tier_ids">
+                                    <list editable="bottom"><field name="day_kind"/><field name="hour_from"/><field name="multiplier"/></list>
+                                </field>
+                                <p class="text-muted">Contoh hari kerja: setelah jam ke-0 pengali 1,5, setelah jam ke-1 pengali 2. Hari libur mengikuti hari istirahat bila tidak diisi.</p>
+                            </div>
+                            <group invisible="overtime_mode in ('none', 'manual')">
+                                <group string="Batas Jam">
+                                    <field name="overtime_max_day"/><field name="overtime_max_week"/><field name="overtime_limit_action"/>
+                                </group>
+                                <group string="Cara Menghitung Jam">
+                                    <field name="overtime_min_minutes"/><field name="overtime_round_minutes"/><field name="overtime_break_after"/>
+                                </group>
+                                <group string="Tidak Mendapat Lembur">
+                                    <field name="overtime_excluded_job_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                                    <field name="overtime_excluded_employee_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                                </group>
+                            </group>
+                            <p class="text-muted" invisible="overtime_mode != 'manual'">HR mengisi nilai lemburnya lewat Penyesuaian Slip Gaji atau langsung di slip.</p>
+                        </page>
+                        <page string="Terlambat dan Tidak Hadir" name="attendance">
+                            <group>
+                                <group string="Terlambat">
+                                    <field name="work_start" widget="float_time" options="{'numeric': true}"/>
+                                    <field name="late_mode"/>
+                                    <field name="late_grace" invisible="late_mode == 'none'"/>
+                                    <field name="late_count_from" invisible="late_mode in ('none', 'fixed', 'allowance')"/>
+                                    <field name="late_fixed_amount" invisible="late_mode != 'fixed'"/>
+                                </group>
+                                <group string="Tidak Hadir">
+                                    <field name="absence_mode"/>
+                                    <field name="absence_divisor" invisible="absence_mode == 'none'"/>
+                                </group>
+                            </group>
+                            <div invisible="late_mode != 'tiers'">
+                                <separator string="Potongan Berjenjang"/>
+                                <field name="late_tier_ids">
+                                    <list editable="bottom"><field name="minutes_from"/><field name="amount"/><field name="currency_id" column_invisible="1"/></list>
+                                </field>
+                            </div>
+                            <group string="Tidak Wajib Absen">
+                                <group><field name="exempt_job_ids" widget="many2many_tags" options="{'no_create': True}"/></group>
+                                <group><field name="exempt_employee_ids" widget="many2many_tags" options="{'no_create': True}"/></group>
+                            </group>
+                        </page>
+                        <page string="Uang Harian" name="allowance">
+                            <p class="text-muted">Dibayar per hari hadir menurut absensi. Klik barisnya untuk mengisi tarif khusus per orang.</p>
+                            <field name="allowance_ids">
+                                <list><field name="sequence" widget="handle"/><field name="name"/><field name="amount"/><field name="min_hours" widget="float_time"/><field name="skip_when_late"/><field name="on_rest_days"/><field name="rate_count"/><field name="currency_id" column_invisible="1"/></list>
+                            </field>
+                        </page>
+                        <page string="Periode dan Dasar Upah" name="basis">
+                            <group>
+                                <group string="Periode Absensi"><field name="cutoff_day"/><field name="break_hours" widget="float_time"/></group>
+                                <group string="Upah Sejam">
+                                    <field name="hourly_divisor"/>
+                                    <field name="base_rule_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                                    <field name="variable_rule_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Kirim Slip" name="slip">
+                            <group>
+                                <group><field name="slip_email_when" widget="radio"/><field name="slip_email_to" widget="radio"/></group>
+                                <group><field name="slip_password" widget="radio"/></group>
+                            </group>
+                            <p class="text-muted">Karyawan yang alamat email atau datanya untuk sandi belum lengkap disebutkan namanya saat pengiriman, dan slipnya tidak dikirim.</p>
+                        </page>
+                        <page string="Untuk Siapa" name="scope">
+                            <p class="text-muted">Kosongkan semuanya supaya berlaku untuk semua karyawan. Bila seseorang cocok dengan beberapa kebijakan, yang dipakai adalah kebijakan untuk orangnya, lalu jabatannya, lalu departemennya, baru yang umum.</p>
+                            <group>
+                                <group><field name="department_ids" widget="many2many_tags" options="{'no_create': True}"/><field name="job_ids" widget="many2many_tags" options="{'no_create': True}"/></group>
+                                <group><field name="employee_ids" widget="many2many_tags" options="{'no_create': True}"/></group>
+                            </group>
+                            <field name="note" placeholder="Catatan, misalnya nomor peraturan perusahaan yang mendasarinya..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_policy" model="ir.actions.act_window">
+        <field name="name">Kebijakan Penggajian</field><field name="res_model">hr.payroll.policy</field><field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_policy_search"/>
+    </record>
+</odoo>

@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_tax_recap_manager,Rekap pajak administrator payroll,hr.payroll.tax.recap,clickerp_payroll.group_payroll_manager,crud,
+access_tax_recap_line_manager,Baris rekap pajak administrator payroll,hr.payroll.tax.recap.line,clickerp_payroll.group_payroll_manager,crud,
+rule_tax_recap_company,Rekap pajak multi-perusahaan,hr.payroll.tax.recap,,crud,"[('company_id', 'in', company_ids)]"
+rule_tax_recap_line_company,Baris rekap pajak multi-perusahaan,hr.payroll.tax.recap.line,,crud,"[('company_id', 'in', company_ids)]"

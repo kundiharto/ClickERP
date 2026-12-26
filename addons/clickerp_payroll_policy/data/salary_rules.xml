@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Penerima hasil Kebijakan Penggajian. Potongannya mengurangi gaji kotor, jadi ikut mengurangi pajaknya, tetapi tidak mengubah dasar iuran BPJS. -->
+    <record id="rule_daily" model="hr.salary.rule">
+        <field name="name">Uang Harian</field>
+        <field name="code">UANG_HARIAN</field>
+        <field name="sequence">4</field>
+        <field name="struct_id" ref="clickerp_payroll_id.structure_id_monthly"/>
+        <field name="category_id" ref="clickerp_payroll.categ_alw"/>
+        <field name="amount_select">input</field>
+        <field name="input_usage">both</field>
+        <field name="condition_select">input</field>
+        <field name="appears_on_payslip">nonzero</field>
+    </record>
+    <record id="rule_late" model="hr.salary.rule">
+        <field name="name">Potongan Terlambat</field>
+        <field name="code">POT_TERLAMBAT</field>
+        <field name="sequence">7</field>
+        <field name="struct_id" ref="clickerp_payroll_id.structure_id_monthly"/>
+        <field name="category_id" ref="clickerp_payroll.categ_alw"/>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = -inputs['POT_TERLAMBAT'].amount</field>
+        <field name="input_usage">both</field>
+        <field name="condition_select">input</field>
+        <field name="appears_on_payslip">nonzero</field>
+    </record>
+    <record id="rule_absence" model="hr.salary.rule">
+        <field name="name">Potongan Tidak Hadir</field>
+        <field name="code">POT_TIDAK_HADIR</field>
+        <field name="sequence">8</field>
+        <field name="struct_id" ref="clickerp_payroll_id.structure_id_monthly"/>
+        <field name="category_id" ref="clickerp_payroll.categ_alw"/>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = -inputs['POT_TIDAK_HADIR'].amount</field>
+        <field name="input_usage">both</field>
+        <field name="condition_select">input</field>
+        <field name="appears_on_payslip">nonzero</field>
+    </record>
+</odoo>

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_overtime_list" model="ir.ui.view">
+        <field name="name">hr.overtime.request.list</field>
+        <field name="model">hr.overtime.request</field>
+        <field name="arch" type="xml">
+            <list decoration-info="state == 'submitted'" decoration-muted="state == 'refused'">
+                <header>
+                    <button name="action_approve" type="object" string="Setujui"/>
+                </header>
+                <field name="date"/><field name="employee_id"/><field name="department_id" optional="hide"/>
+                <field name="hour_from" widget="float_time" options="{'numeric': true}"/><field name="hour_to" widget="float_time" options="{'numeric': true}"/><field name="hours" widget="float_time" sum="Total"/>
+                <field name="reason"/><field name="approver_id" optional="show"/>
+                <field name="payslip_id" optional="hide"/>
+                <field name="state" widget="badge" decoration-success="state == 'approved'" decoration-info="state == 'submitted'" decoration-danger="state == 'refused'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_overtime_search" model="ir.ui.view">
+        <field name="name">hr.overtime.request.search</field>
+        <field name="model">hr.overtime.request</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/><field name="department_id"/><field name="reason"/>
+                <filter name="to_approve" string="Menunggu Saya" domain="[('state', '=', 'submitted'), ('approver_id', '=', uid)]"/>
+                <filter name="mine" string="Lembur Saya" domain="[('employee_id.user_id', '=', uid)]"/>
+                <separator/>
+                <filter name="submitted" string="Menunggu Atasan" domain="[('state', '=', 'submitted')]"/>
+                <filter name="approved" string="Disetujui" domain="[('state', '=', 'approved')]"/>
+                <separator/>
+                <filter name="period" string="Tanggal" date="date"/>
+                <group>
+                    <filter name="by_employee" string="Karyawan" context="{'group_by': 'employee_id'}"/>
+                    <filter name="by_month" string="Bulan" context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="view_overtime_form" model="ir.ui.view">
+        <field name="name">hr.overtime.request.form</field>
+        <field name="model">hr.overtime.request</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_submit" type="object" string="Ajukan" class="btn-primary" invisible="state != 'draft' or can_approve"/>
+                    <button name="action_approve" type="object" string="Setujui" class="btn-primary" invisible="not can_approve"/>
+                    <button name="action_refuse" type="object" string="Tolak" invisible="not can_approve or state != 'submitted'"/>
+                    <button name="action_reset" type="object" string="Kembalikan ke Draf" invisible="state == 'draft'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,submitted,approved"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-info" role="alert" invisible="not policy_hint"><field name="policy_hint" nolabel="1"/></div>
+                    <group>
+                        <group>
+                            <field name="employee_id" readonly="state in ('approved', 'refused')" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="date" readonly="state in ('approved', 'refused')"/>
+                            <field name="hour_from" widget="float_time" options="{'numeric': true}" readonly="state in ('approved', 'refused')"/>
+                            <field name="hour_to" widget="float_time" options="{'numeric': true}" readonly="state in ('approved', 'refused')"/>
+                            <field name="hours" widget="float_time"/>
+                        </group>
+                        <group>
+                            <field name="reason" readonly="state in ('approved', 'refused')" placeholder="Pekerjaan yang harus selesai"/>
+                            <field name="approver_id" groups="!clickerp_payroll.group_payroll_user" readonly="1"/>
+                            <field name="approver_id" groups="clickerp_payroll.group_payroll_user" readonly="state in ('approved', 'refused')"/>
+                            <field name="refuse_reason" invisible="not refuse_reason and (not can_approve or state != 'submitted')" readonly="not can_approve"/>
+                            <field name="decided_by_id" invisible="not decided_by_id"/>
+                            <field name="payslip_id" invisible="not payslip_id"/>
+                            <field name="can_approve" invisible="1"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_overtime_mine" model="ir.actions.act_window">
+        <field name="name">Lembur</field><field name="res_model">hr.overtime.request</field><field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_overtime_search"/>
+        <field name="domain">['|', ('employee_id.user_id', '=', uid), ('approver_id', '=', uid)]</field>
+    </record>
+    <record id="action_overtime_all" model="ir.actions.act_window">
+        <field name="name">Pengajuan Lembur</field><field name="res_model">hr.overtime.request</field><field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_overtime_search"/>
+        <field name="context">{'default_employee_id': False}</field>
+    </record>
+</odoo>

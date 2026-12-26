@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="mail_template_slip" model="mail.template">
+        <field name="name">Payroll: slip gaji</field>
+        <field name="model_id" ref="clickerp_payroll.model_hr_payslip"/>
+        <field name="subject">Slip Gaji {{ object.date_to.strftime('%m/%Y') }}</field>
+        <field name="description">Dikirim ke karyawan dengan slip gaji sebagai lampiran PDF. Variabel: ctx.password_hint.</field>
+        <field name="body_html"><![CDATA[
+<p>Halo <t t-out="object.employee_id.name"/>,</p>
+<p>Slip gaji Anda untuk periode <t t-out="format_date(object.date_from)"/> sampai <t t-out="format_date(object.date_to)"/> terlampir.</p>
+<p t-if="ctx.get('password_hint')">Untuk membukanya, isi sandi: <t t-out="ctx.get('password_hint')"/>.</p>
+<p>Ada yang tidak sesuai? Hubungi bagian SDM.</p>
+]]></field>
+    </record>
+</odoo>

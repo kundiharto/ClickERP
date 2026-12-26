@@ -7,6 +7,7 @@ Penggajian, penilaian, dan kinerja kerja, dengan data gaji yang hanya terlihat o
 | Modul | Kegunaan |
 |---|---|
 | [Payroll](#payroll) | Struktur gaji, slip gaji, pay run, dan jurnal. |
+| [Kebijakan Penggajian](#kebijakan-penggajian) | Aturan perusahaan untuk lembur, terlambat, tidak hadir, uang harian, dan kirim slip. |
 | [Payroll Indonesia](#payroll-indonesia) | BPJS, PPh 21, dan THR di atas Payroll. |
 | [Penilaian kinerja](#penilaian-kinerja) | Siklus penilaian, sasaran, dan umpan balik 360°. |
 | [Kinerja Kerja](#kinerja-kerja) | SLA, nilai kinerja, beban kerja, dan hambatan proses. |
@@ -50,13 +51,65 @@ Karyawan tanpa rekening tidak masuk file transfer dan slipnya tetap **Divalidasi
 
 - Satu aturan gaji terhubung ke satu struktur.
 - Tunjangan tidak ikut diprorata saat gaji berubah; sesuaikan di Input Gaji bila perlu.
-- Integrasi absensi dan pengiriman slip otomatis belum tersedia.
+
+## Kebijakan Penggajian
+
+`clickerp_payroll_policy` — Aturan perusahaan Anda sendiri, dan sistem yang mengikutinya.
+
+**Letak:** Payroll ▸ Konfigurasi ▸ Kebijakan Penggajian · Payroll ▸ Kehadiran · Absensi ▸ Lembur
+
+Tidak ada yang berubah pada slip gaji sampai Anda mengklik **Berlakukan**. Pemasangan hanya menyiapkan **Kebijakan Umum** yang belum berlaku.
+
+**Cara memakai**
+
+1. Buka **Kebijakan Umum**, lalu sesuaikan bagian yang perlu. Tiap bagian bisa dimatikan.
+2. Klik **Coba Hitung** dan pilih karyawan serta bulannya. Slip yang sekarang dan hasil aturan baru tampil berdampingan; tidak ada yang tersimpan.
+3. Klik **Berlakukan**. Slip berikutnya memakai aturan itu.
+
+**Yang bisa diatur**
+
+| Bagian | Pilihan |
+|---|---|
+| Lembur | Disetujui atasan, langsung dari absensi, atau diisi HR · tarif pemerintah, bertingkat sendiri, atau rupiah tetap · batas jam · siapa yang tidak mendapat |
+| Terlambat | Jam masuk dan toleransi · per menit, jumlah tetap, berjenjang, uang harian hangus, atau hanya dilaporkan |
+| Tidak hadir | Dipotong otomatis, menunggu keputusan HR, atau tidak dipotong |
+| Uang harian | Beberapa jenis, misalnya makan dan transpor, dengan tarif dan syarat hadirnya |
+| Periode absensi | Akhir bulan atau tanggal tutup, misalnya tanggal 25 |
+| Kirim slip | Lewat email atau tidak, dan sandi PDF-nya |
+
+**Beda aturan untuk sebagian orang?** Buat kebijakan lain dan isi **Untuk Siapa**: departemen, jabatan, atau orang. Yang paling khusus yang dipakai. Aturan berubah? Klik **Ubah Mulai Bulan Depan**; slip lama tetap memakai aturan lamanya.
+
+**Lembur**
+
+- Karyawan mengajukan di **Absensi ▸ Lembur**, atasannya menyetujui. Tidak ada yang bisa menyetujui lemburnya sendiri.
+- Yang dibayar adalah jam yang disetujui dan benar-benar ada di absensi.
+- Disetujui setelah slipnya divalidasi? Dibayar di slip berikutnya, selama belum lewat 92 hari.
+- Tarif di bawah ketentuan pemerintah diberi catatan, tetapi tidak dihalangi.
+
+**Terlambat dan tidak hadir**
+
+- HR memutuskan di **Payroll ▸ Kehadiran ▸ Terlambat dan Tidak Hadir**: **Dipotong**, **Dinas Luar**, **Lupa Absen**, atau **Tidak Dipotong**. Slip yang masih draf langsung ikut.
+- Ketidakhadiran yang belum diputuskan tidak dipotong. Cuti dan hari libur tidak dihitung tidak hadir.
+- Hari yang belum lewat saat slip dibuat dihitung di slip berikutnya.
+- Rinciannya per hari ada di tab **Rincian Kehadiran** pada slip.
+
+**Kirim slip lewat email**
+
+- Klik **Kirim Slip lewat Email** di pay run. Setiap orang menerima PDF bersandi miliknya sendiri.
+- Bawaannya, sandinya tanggal lahir. Yang datanya belum lengkap atau emailnya gagal disebutkan namanya.
+- Perlu server email keluar yang sudah diatur.
+
+**Batasan saat ini**
+
+- Rumus yang sangat khusus tetap dibuat di **Aturan Gaji**. Tarif BPJS dan PPh 21 tetap di **Parameter Aturan**.
+- **Baru diuji dengan data contoh.** Minta konsultan memeriksa aturan lembur dan potongan sebelum dipakai menggaji sungguhan.
+- Pengiriman email belum dicoba lewat server email sungguhan.
 
 ## Payroll Indonesia
 
 `clickerp_payroll_id` — BPJS, PPh 21, dan THR di atas Payroll.
 
-**Letak:** Payroll ▸ Konfigurasi ▸ Gaji ▸ Parameter Aturan
+**Letak:** Payroll ▸ Konfigurasi ▸ Gaji ▸ Parameter Aturan · Payroll ▸ Laporan ▸ Rekap Pajak Tahunan
 
 **Cara memakai**
 
@@ -70,11 +123,20 @@ Karyawan tanpa rekening tidak masuk file transfer dan slipnya tetap **Divalidasi
 - PPh 21 dengan TER dan penghitungan masa pajak terakhir
 - Iuran BPJS dari gaji yang dibayar bulan itu, termasuk saat gaji berubah di tengah bulan
 - Tarif berversi tanggal, dapat diubah tanpa mengubah kode
+- Rekap pajak tahunan per karyawan, bisa diunduh ke Excel
+
+**Rekap Pajak Tahunan**
+
+Klik **Baru**, pilih tahunnya, lalu simpan. Penghasilan dan PPh 21 setahun tiap karyawan terisi dari slip yang sudah divalidasi, untuk disalin ke bukti potong di Coretax. Kolom **Perlu Diperiksa** menyebut yang NIK/NPWP-nya belum lengkap atau yang dipotong terlalu banyak atau kurang.
+
+Centang **Disetahunkan** hanya untuk orang yang baru menjadi atau berhenti menjadi wajib pajak dalam negeri di tengah tahun, misalnya pekerja asing.
 
 **Batasan saat ini**
 
 - **Verifikasi tarif dan hasil hitungan sebelum dipakai untuk penggajian sungguhan.**
-- THR diisi manual; bukti potong 1721-A1, pesangon, dan lembur otomatis belum tersedia.
+- Slip bulan terakhir karyawan yang masuk atau keluar di tengah tahun masih menyetahunkan penghasilannya. Rekap menampilkan selisihnya; mintakan pendapat konsultan pajak.
+- Rekap pajak bukan formulir resmi, dan belum bisa diimpor langsung ke Coretax.
+- THR diisi manual; pesangon belum tersedia.
 
 ## Penilaian kinerja
 
