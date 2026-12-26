@@ -19,6 +19,7 @@ class TimeCase(HcmCase):
         cls.officer = new_test_user(cls.env, 'waktu_petugas', groups='base.group_user,hr_attendance.group_hr_attendance_user')
         for name in ('hr_attendance.group_hr_attendance_own', 'hr_holidays.group_hr_holidays_employee'):       # sama dengan akun baru sungguhan
             cls.env.ref(name).user_ids |= cls.staff_user | cls.boss_user | cls.other_user | cls.officer
+        cls.company.country_id = cls.env.ref('base.id')         # aturan waktu bawaan yang memecah jam lembur hanya berjalan bila negaranya terisi
         (cls.staff | cls.boss | cls.other).write({'tz': 'Asia/Jakarta'})
         cls.staff.hcm_code, cls.boss.hcm_code = 'UJI-7', 'UJI-8'
         cls.Attendance = cls.env['hr.attendance']
@@ -32,6 +33,11 @@ class TimeCase(HcmCase):
     def rows(self, employee=None):
         return self.Attendance.search([('employee_id', '=', (employee or self.staff).id)], order='check_in')
 
+    def span(self, employee=None):
+        """Satu-satunya kehadiran yang tercatat: (masuk, keluar), setelah pecahan lemburnya disatukan."""
+        (_row, start, stop), = self.rows(employee)._hcm_spans()
+        return start, stop
+
 
 @tagged('post_install', '-at_install')
 class TestImport(TimeCase):
@@ -43,8 +49,7 @@ class TestImport(TimeCase):
         run = self.load('UJI-7;08/06/2026 07:58', 'UJI-7;08/06/2026 07:59', 'UJI-7;08/06/2026 17:03', 'UJI-9;08/06/2026 08:00')
         self.assertEqual((run.ready_count, run.error_count, len(self.rows())), (1, 1, 0))
         run.action_import()
-        row = self.rows()
-        self.assertEqual((row.check_in, row.check_out, row.hcm_single), (datetime(2026, 6, 8, 0, 58), datetime(2026, 6, 8, 10, 3), False))
+        self.assertEqual(self.span(), (datetime(2026, 6, 8, 0, 58), datetime(2026, 6, 8, 10, 3)))
         self.assertEqual((run.state, run.done_count, run.error_count), ('done', 1, 1))
         with self.assertRaises(UserError):
             run.action_import()
@@ -65,7 +70,7 @@ class TestImport(TimeCase):
         first.action_import()
         with self.assertRaises(UserError):
             second.action_import()
-        self.assertEqual(len(self.rows()), 1)
+        self.assertEqual(self.span(), (datetime(2026, 6, 8, 0, 58), datetime(2026, 6, 8, 10, 3)))
 
     def test_single_punch_then_completed(self):
         self.load('UJI-7;08/06/2026 07:58').action_import()
@@ -75,7 +80,7 @@ class TestImport(TimeCase):
         issue = self.env['hcm.attendance.issue'].search([('employee_id', '=', self.staff.id), ('kind', '=', 'single')])
         self.assertEqual(issue.state, 'open')
         self.load('UJI-7;08/06/2026 07:58', 'UJI-7;08/06/2026 17:03').action_import()
-        self.assertEqual((self.rows(), row.hcm_single, row.check_out, issue.state), (row, False, datetime(2026, 6, 8, 10, 3), 'resolved'))
+        self.assertEqual((self.rows()._hcm_spans()[0][0], row.hcm_single, self.span()[1], issue.state), (row, False, datetime(2026, 6, 8, 10, 3), 'resolved'))
 
     def test_manual_attendance_wins(self):
         self.Attendance.create({'employee_id': self.staff.id, 'check_in': '2026-06-08 01:30:00', 'check_out': '2026-06-08 09:00:00'})
@@ -87,7 +92,7 @@ class TestImport(TimeCase):
         run = self.load('UJI-7;08/06/2026 21:55', 'UJI-7;09/06/2026 03:10', 'UJI-7;11/06/2026 08:00')
         self.assertEqual((run.ready_count, run.error_count), (1, 1))
         run.action_import()
-        self.assertEqual((self.rows().check_in, self.rows().check_out), (datetime(2026, 6, 8, 14, 55), datetime(2026, 6, 8, 20, 10)))
+        self.assertEqual(self.span(), (datetime(2026, 6, 8, 14, 55), datetime(2026, 6, 8, 20, 10)))
 
     def test_paid_day_is_refused(self):
         day = self.env['hr.payslip.policy.day']
@@ -131,16 +136,27 @@ class TestCorrection(TimeCase):
         with self.assertRaises(UserError):
             rec.write({'hour_in': 7})
         rec.with_user(self.boss_user).action_approve()
-        self.assertEqual((rec.state, old.check_in, old.check_out, rec.before), ('approved', datetime(2026, 6, 8, 1), datetime(2026, 6, 8, 10), '10.00–17.00'))
+        self.assertEqual((rec.state, rec.attendance_id, self.span(), rec.before), ('approved', old, (datetime(2026, 6, 8, 1), datetime(2026, 6, 8, 10)), '10.00–17.00'))
         self.assertFalse(rec.sudo().activity_ids)
         with self.assertRaises(UserError):
             rec.with_user(self.boss_user).action_approve()
+
+    def test_day_with_overtime_is_one_span(self):
+        """Lembur bawaan memecah harinya. Koreksi tetap melihat dan meninggalkan satu kehadiran."""
+        self.Attendance.create({'employee_id': self.staff.id, 'check_in': '2026-06-08 01:00:00', 'check_out': '2026-06-08 13:00:00'})
+        self.assertGreater(len(self.rows()), 1)
+        rec = self.correction(hour_out=19)
+        self.assertEqual(rec.recorded, '08.00–20.00')
+        rec.action_submit()
+        rec.with_user(self.boss_user).action_approve()
+        self.assertEqual(self.span(), (datetime(2026, 6, 8, 1), datetime(2026, 6, 8, 12)))
+        self.assertAlmostEqual(sum((r.check_out - r.check_in).total_seconds() for r in self.rows()) / 3600, 11)
 
     def test_missing_day_is_created(self):
         rec = self.correction(hour_in=22, hour_out=6)
         rec.action_submit()
         rec.with_user(self.officer).action_approve()
-        self.assertEqual((self.rows().check_in, self.rows().check_out), (datetime(2026, 6, 8, 15), datetime(2026, 6, 8, 23)))
+        self.assertEqual(self.span(), (datetime(2026, 6, 8, 15), datetime(2026, 6, 8, 23)))
 
     def test_officer_cannot_decide_own(self):
         self.other.user_id = self.officer

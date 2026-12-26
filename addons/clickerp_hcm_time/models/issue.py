@@ -91,7 +91,7 @@ class HcmAttendanceIssue(models.Model):
             found[f'{kind}:{employee.id}:{ref}'] = {'kind': kind, 'employee_id': employee.id, 'date': day, 'note': note, 'attendance_id': attendance.id if attendance else False}
 
         edge = to_utc(datetime.combine(first, time.min), ZoneInfo(company.tz or 'Asia/Jakarta'))
-        rows = self.env['hr.attendance'].search([('employee_id.company_id', '=', company.id), ('check_in', '>=', edge), ('state', '!=', 'refused'), ('time_rule_id', '=', False)], order='employee_id, check_in')
+        rows = self.env['hr.attendance'].search([('employee_id.company_id', '=', company.id), ('check_in', '>=', edge), ('state', '!=', 'refused'), ('source_attendance_id', '=', False), ('time_rule_id', '=', False)], order='employee_id, check_in')
         leaves = defaultdict(self.env['hr.leave'].browse)
         for leave in self.env['hr.leave'].search([('employee_id.company_id', '=', company.id), ('state', '=', 'validate'), ('date_to', '>=', edge), ('work_entry_type_id.count_as', '=', 'absence')]):
             leaves[leave.employee_id] |= leave

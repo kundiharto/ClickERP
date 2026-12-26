@@ -11,7 +11,7 @@
                         <group string="Koreksi dan Mesin Absen" name="correction">
                             <field name="self_edit_lock"/>
                             <field name="correction_days"/>
-                            <field name="day_cutoff" widget="float_time"/>
+                            <field name="day_cutoff" widget="float_time" options="{'numeric': true}"/>
                             <field name="punch_gap"/>
                         </group>
                         <group string="Yang Dipantau" name="watch">

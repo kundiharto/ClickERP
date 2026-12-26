@@ -27,6 +27,7 @@
             <xpath expr="//page[@name='personal_information']//field[@name='private_phone']" position="after">
                 <button name="action_hcm_bank_change" type="object" string="Ajukan Ubah Rekening" class="btn btn-link p-0" colspan="2" invisible="not id or not hcm_bank_locked"/>
             </xpath>
+            <xpath expr="//label[@for='barcode']" position="attributes"><attribute name="string">Nomor Badge</attribute></xpath>
             <xpath expr="//page[@name='hr_settings']" position="before">
                 <page string="Dokumen dan Aset" name="hcm_assets" groups="hr.group_hr_user">
                     <div class="o_horizontal_separator mb-2 fw-bold">Dokumen</div>
@@ -64,6 +65,7 @@
         <field name="name">hr.employee.type.list.hcm</field>
         <field name="model">hr.employee.type</field>
         <field name="inherit_id" ref="hr.hr_contract_type_view_tree"/>
-        <field name="arch" type="xml"><field name="name" position="after"><field name="hcm_kind"/></field></field>
+        <field name="arch" type="xml">
+            <field name="name" position="after"><field name="hcm_kind"/></field></field>
     </record>
 </odoo>

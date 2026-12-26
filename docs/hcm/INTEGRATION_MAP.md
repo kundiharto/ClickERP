@@ -1,0 +1,29 @@
+# Titik sambung SDM
+
+Hubungan modul SDM dengan bagian lain ClickERP, dan apa yang terjadi bila bagian itu tidak ada.
+
+[← Kembali ke dokumen](../README.md) · [Arsitektur](ARCHITECTURE.md)
+
+| Bagian | Yang disambungkan | Bila tidak tersedia |
+|---|---|---|
+| Payroll Indonesia | NPWP, BPJS, dan slip sendiri di Kepegawaian Saya | Wajib ada |
+| Pemeliharaan | Daftar barang kantor dan pemegangnya | Wajib ada |
+| Persetujuan | Pengganti penyetuju di semua gerbang, termasuk Kendali Penjualan | Wajib untuk Waktu Kerja |
+| Kebijakan Penggajian | Lembur, terlambat, dan tidak hadir dibaca; hari yang sudah masuk slip dikunci | Wajib untuk Waktu Kerja |
+| Planning | Jadwal dibaca untuk menemukan bentrok | Wajib untuk Waktu Kerja |
+| Penjualan, faktur, pembelian, tiket, proyek | Pekerjaan karyawan yang keluar dihitung dan dialihkan | Barisnya tertulis "Tidak Tersedia" |
+| OmniCRM | Hanya pemetaan akun WhatsApp | Percakapan selalu tertulis "Tidak Tersedia" dan diperiksa di OmniCRM |
+| Insights | Lima aturan SDM, tingkat 2: disiapkan sistem, dijalankan orang | Pengingat biasa tetap berjalan |
+| Dashboard | Pandangan SDM | Kartunya tidak tampil |
+
+## Aturan Insights
+
+| Kode | Muncul saat | Penerima |
+|---|---|---|
+| `hcm_contract_expiring` | Kontrak habis dalam 14 hari dan belum diputuskan | SDM |
+| `hcm_probation_review_due` | Masa percobaan habis dalam 7 hari | SDM |
+| `hcm_attendance_anomaly_nudge` | Absensi sendiri perlu dibetulkan | Karyawannya |
+| `hcm_leave_pending_approval` | Cuti menunggu keputusan dua hari atau lebih | Penyetuju, atau penggantinya |
+| `hcm_asset_return_overdue` | Barang lewat tanggal kembali | Pemegangnya |
+
+Pesan ke luar tidak pernah terkirim sendiri dari aturan ini.

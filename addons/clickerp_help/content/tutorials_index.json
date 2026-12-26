@@ -267,6 +267,20 @@
     "url": "https://kundiharto.github.io/ClickERP/aplikasi/layanan-lapangan/"
    }
   },
+  "clickerp_hcm": {
+   "name": "SDM Terpadu",
+   "chapter": {
+    "title": "Karyawan dan keterampilan",
+    "url": "https://kundiharto.github.io/ClickERP/aplikasi/karyawan/"
+   }
+  },
+  "clickerp_hcm_time": {
+   "name": "Waktu Kerja",
+   "chapter": {
+    "title": "Absensi dan cuti",
+    "url": "https://kundiharto.github.io/ClickERP/aplikasi/absensi-dan-cuti/"
+   }
+  },
   "clickerp_helpdesk": {
    "name": "Helpdesk",
    "chapter": {
@@ -5195,6 +5209,133 @@
    "searchable_text": "hrg l1 03 menyusun dan menerbitkan jadwal shift mingguan yang dibagikan lewat pesan pribadi sering bentrok dengan cuti atau tidak ada mengisi hr ga gudang logistik produksi perakitan planning per sumber daya terbuka terbitkan kirim clickerp"
   },
   {
+   "id": "HRG-L1-04",
+   "title": "Karyawan baru siap bekerja di hari pertamanya",
+   "summary": "Daftar langkah dibuat sendiri begitu karyawannya dicatat, dan langkah yang datanya sudah lengkap selesai sendiri.",
+   "problem": "Karyawan baru datang, tetapi akun, laptop, dan kontraknya belum siap karena tiap bagian mengira sudah diurus yang lain.",
+   "primary_role": "hr-ga",
+   "related_roles": [
+    "it-markom",
+    "manajer-direksi"
+   ],
+   "department": "SDM",
+   "level": "L1",
+   "category": "daily_ops",
+   "modules": [
+    "clickerp_hcm",
+    "hr"
+   ],
+   "tags": [
+    "karyawan baru",
+    "masuk kerja",
+    "kontrak",
+    "akun",
+    "aset"
+   ],
+   "visibility": "role_restricted",
+   "required_permissions": [
+    "hr.group_hr_user"
+   ],
+   "status": "verified",
+   "feature_status": "active",
+   "availability": "ready",
+   "review_state": "current",
+   "review_reasons": [],
+   "sandbox_anchor": "Daftar berstatus Berjalan di Karyawan ▸ Masuk dan Keluar ▸ Masuk Kerja.",
+   "last_verified_at": "2026-12-26",
+   "menu_paths": [
+    "Karyawan ▸ Masuk dan Keluar ▸ Masuk Kerja"
+   ],
+   "deep_links": [
+    {
+     "label": "Buka daftar masuk kerja",
+     "url": "/odoo/action-clickerp_hcm.action_onboarding",
+     "required_permissions": [
+      "hr.group_hr_user"
+     ],
+     "menu_xmlid": "clickerp_hcm.menu_onboarding",
+     "action_xmlid": "clickerp_hcm.action_onboarding"
+    }
+   ],
+   "friction": {
+    "friction_level": "smooth",
+    "current_step_count": 5,
+    "automation_potential": "none",
+    "friction_refs": []
+   },
+   "searchable_text": "hrg l1 04 karyawan baru siap bekerja di hari pertamanya datang tetapi akun laptop dan kontraknya belum karena tiap bagian mengira sudah diurus yang lain daftar langkah dibuat sendiri begitu karyawannya dicatat datanya lengkap selesai hr ga it digital markom manajer direksi masuk kerja kontrak aset keluar clickerp hcm sdm terpadu dikerjakan oleh staf dibantu untuk atasan perkenalan peralatan dipakai saat ada orang mulai harus data menu hasil akhir identitas jabatan asetnya beres sebelum target senin akunnya laptopnya disiapkan bertanggal mengurusnya kertas tidak menolong tahu mana 1 buka daftarnya langsung berisi masih berjalan 2 klik satu baris lihat kolom isinya menyebut kurang latihan ini hanya membaca jangan mengklik batalkan berhenti semua buat kerjanya terbentuk lalu namanya 3 kerjakan layar perlu diisi terbuka 4 isi kembali langkahnya bila bisa diperiksa dari ditandai lewat tandai 5 setelah lagi selesaikan estafet ke tab naskah kalimat disalin grup nama departemen tanpa pribadi wajib dilewati asalkan alasan berbeda pengaturannya konfigurasi kebijakan selesainya dihitung tanggal mengikuti pengaturan sama terjadi penyebab dilakukan tetap padahal baca pembuatan otomatis dimatikan ikon titik tiga sebelah pilih orangnya batal bergabung dilanjutkan arsipkan berstatus setiap punya dengan"
+  },
+  {
+   "id": "HRG-L1-05",
+   "title": "Jam absen yang salah dibetulkan tanpa menghapus catatannya",
+   "summary": "Karyawan mengajukan jam yang benar, atasannya memutuskan, dan jam sebelumnya tetap tersimpan.",
+   "problem": "Mesin absen mati, karyawannya terhitung terlambat, dan potongannya baru ketahuan di slip gaji.",
+   "primary_role": "hr-ga",
+   "related_roles": [
+    "manajer-direksi"
+   ],
+   "department": "SDM",
+   "level": "L1",
+   "category": "daily_ops",
+   "modules": [
+    "clickerp_hcm",
+    "clickerp_hcm_time",
+    "hr_attendance"
+   ],
+   "tags": [
+    "absensi",
+    "lupa absen",
+    "koreksi",
+    "terlambat",
+    "mesin absen"
+   ],
+   "visibility": "all_internal",
+   "required_permissions": [
+    "base.group_user"
+   ],
+   "status": "verified",
+   "feature_status": "active",
+   "availability": "ready",
+   "review_state": "current",
+   "review_reasons": [],
+   "sandbox_anchor": "Kartu Absensi di halaman Kepegawaian Saya.",
+   "last_verified_at": "2026-12-26",
+   "menu_paths": [
+    "Kepegawaian Saya",
+    "Absensi ▸ Koreksi Absensi",
+    "Absensi ▸ Manajemen ▸ Masalah Absensi"
+   ],
+   "deep_links": [
+    {
+     "label": "Buka Kepegawaian Saya",
+     "url": "/odoo/kepegawaian-saya",
+     "required_permissions": [
+      "base.group_user"
+     ],
+     "menu_xmlid": "clickerp_hcm.menu_my_space",
+     "action_xmlid": "clickerp_hcm.action_my_space"
+    },
+    {
+     "label": "Buka koreksi absensi",
+     "url": "/odoo/action-clickerp_hcm_time.action_correction",
+     "required_permissions": [
+      "base.group_user",
+      "hr_attendance.group_hr_attendance_officer",
+      "hr_attendance.group_hr_attendance_own"
+     ],
+     "menu_xmlid": "clickerp_hcm_time.menu_correction",
+     "action_xmlid": "clickerp_hcm_time.action_correction"
+    }
+   ],
+   "friction": {
+    "friction_level": "smooth",
+    "current_step_count": 5,
+    "automation_potential": "none",
+    "friction_refs": []
+   },
+   "searchable_text": "hrg l1 05 jam absen yang salah dibetulkan tanpa menghapus catatannya mesin mati karyawannya terhitung terlambat dan potongannya baru ketahuan di slip gaji karyawan mengajukan benar atasannya memutuskan sebelumnya tetap tersimpan hr ga manajer direksi absensi lupa koreksi kepegawaian saya manajemen masalah clickerp hcm time attendance sdm terpadu waktu kerja dikerjakan oleh absennya dibantu untuk dipakai saat atau jamnya tercatat keliru harus sudah ada akun atasan data hasil akhir mengikuti disetujui lamanya bisa dilihat pagi itu datang pukul 08 00 tetapi sehingga ia mengirim pesan ke bagian pesannya tenggelam keluar 1 buka lihat kartu 2 klik lalu pilih tanggalnya sekarang langsung terisi dari tutup menyimpan bila hanya berlatih membuka mengklik betulkan masuk keluarnya tulis alasannya 3 ajukan 4 pengajuannya menunggu keputusan 5 bandingkan dengan setujui menolak isi alasan ditolak lebih dulu tolak estafet penggajian begitu berubah menghitung tidak menyetujui sendiri termasuk dihapus memuat batas harinya diatur kebijakan tab melihat janggal hari punya satu kali lainnya lengkap tombol perbaiki terjadi penyebab dilakukan sedang cuti keputusannya tertahan pengganti dipilih lewat minta membuatkan koreksinya mengetik setelah diajukan masih tarik draf lagi gajinya disahkan ikut beri tahu supaya dikoreksi berikutnya status sama sampai"
+  },
+  {
    "id": "HRG-L2-01",
    "title": "THR menjelang hari raya untuk semua karyawan",
    "summary": "THR tiap orang berbeda menurut masa kerja, sehingga HR menghitungnya di luar sistem lalu mengetik satu per satu.",
@@ -5484,6 +5625,184 @@
    "searchable_text": "hrg l2 07 slip gaji sampai ke setiap karyawan tanpa dikirim satu per setelah dibayar hr masih mencetak dan mengirim karena tidak punya menu untuk membukanya ga manajer direksi clickerp payroll"
   },
   {
+   "id": "HRG-L2-08",
+   "title": "Data mesin absen masuk ke Absensi tanpa diketik ulang",
+   "summary": "Berkas dari mesin diperiksa dulu baris per baris, dan yang sudah pernah masuk dilewati.",
+   "problem": "Ratusan baris dari mesin absen disalin tangan setiap akhir bulan, dan sebagian tersalin dua kali.",
+   "primary_role": "hr-ga",
+   "related_roles": [
+    "it-markom"
+   ],
+   "department": "SDM",
+   "level": "L2",
+   "category": "variation",
+   "modules": [
+    "clickerp_hcm_time",
+    "hr_attendance"
+   ],
+   "tags": [
+    "mesin absen",
+    "sidik jari",
+    "impor",
+    "csv",
+    "absensi"
+   ],
+   "visibility": "role_restricted",
+   "required_permissions": [
+    "hr_attendance.group_hr_attendance_user"
+   ],
+   "status": "verified",
+   "feature_status": "active",
+   "availability": "ready",
+   "review_state": "current",
+   "review_reasons": [],
+   "sandbox_anchor": "Riwayat berkas di Absensi ▸ Manajemen ▸ Impor Mesin Absen.",
+   "last_verified_at": "2026-12-26",
+   "menu_paths": [
+    "Absensi ▸ Manajemen ▸ Impor Mesin Absen",
+    "Absensi ▸ Manajemen ▸ Masalah Absensi"
+   ],
+   "deep_links": [
+    {
+     "label": "Buka impor mesin absen",
+     "url": "/odoo/action-clickerp_hcm_time.action_import",
+     "required_permissions": [
+      "hr_attendance.group_hr_attendance_user"
+     ],
+     "menu_xmlid": "clickerp_hcm_time.menu_import",
+     "action_xmlid": "clickerp_hcm_time.action_import"
+    }
+   ],
+   "friction": {
+    "friction_level": "smooth",
+    "current_step_count": 5,
+    "automation_potential": "none",
+    "friction_refs": []
+   },
+   "searchable_text": "hrg l2 08 data mesin absen masuk ke absensi tanpa diketik ulang ratusan baris dari disalin tangan setiap akhir bulan dan sebagian tersalin dua kali berkas diperiksa dulu per yang sudah pernah dilewati hr ga it digital markom sidik jari impor csv manajemen masalah clickerp hcm time attendance waktu kerja dikerjakan oleh staf sdm memegang dibantu bila berkasnya sulit diambil dipakai saat perlu harus ada nomor badge di karyawan sama dengan kode hasil jam keluar tercatat sekali janggal daftar untuk bagian menyalin lembar hitungan kadang hanya menempelkan luput perhatian 1 buka lalu klik baru 2 unggah kecil berisi atau tiga pemeriksaannya langsung tampil belum sebelum masukkan diklik jadi memeriksa saja aman ambil kolomnya cukup 3 lihat merah keterangannya betulkan karyawannya periksa 4 5 selesaikan hari punya satu lewat perbaiki biarkan estafet penggajian setelah kosong itu kerjanya siap dihitung diunggah lagi ditandai tidak dikarang pulangnya harinya supaya diputuskan orang urutan tanggal cocok 03 04 bisa berarti april maret pilih sesuai terjadi penyebab dilakukan semua barisnya berbeda samakan isinya tanggalnya meleset berbulan terbalik ganti bermasalah beberapa terdaftar unduh sebagai status dibetulkan memang bukan rentang"
+  },
+  {
+   "id": "HRG-L2-09",
+   "title": "Rekening gaji berganti setelah diperiksa orang kedua",
+   "summary": "Pengajuan ganti rekening dicocokkan dulu oleh orang lain, dan gaji tetap masuk ke rekening lama sampai disetujui.",
+   "problem": "Rekening diubah menjelang gajian karena pesan yang ternyata bukan dari karyawannya.",
+   "primary_role": "hr-ga",
+   "related_roles": [
+    "finance"
+   ],
+   "department": "SDM",
+   "level": "L2",
+   "category": "variation",
+   "modules": [
+    "clickerp_hcm"
+   ],
+   "tags": [
+    "rekening",
+    "gaji",
+    "ganti bank",
+    "persetujuan"
+   ],
+   "visibility": "role_restricted",
+   "required_permissions": [
+    "hr.group_hr_user",
+    "account.group_account_manager"
+   ],
+   "status": "verified",
+   "feature_status": "active",
+   "availability": "ready",
+   "review_state": "current",
+   "review_reasons": [],
+   "sandbox_anchor": "Pengajuan di Karyawan ▸ Berkas dan Aset ▸ Perubahan Rekening.",
+   "last_verified_at": "2026-12-26",
+   "menu_paths": [
+    "Kepegawaian Saya",
+    "Karyawan ▸ Berkas dan Aset ▸ Perubahan Rekening"
+   ],
+   "deep_links": [
+    {
+     "label": "Buka perubahan rekening",
+     "url": "/odoo/action-clickerp_hcm.action_bank_change",
+     "required_permissions": [
+      "account.group_account_manager",
+      "hr.group_hr_user"
+     ],
+     "menu_xmlid": "clickerp_hcm.menu_bank_change",
+     "action_xmlid": "clickerp_hcm.action_bank_change"
+    },
+    {
+     "label": "Buka Kepegawaian Saya",
+     "url": "/odoo/kepegawaian-saya",
+     "required_permissions": [
+      "base.group_user"
+     ],
+     "menu_xmlid": "clickerp_hcm.menu_my_space",
+     "action_xmlid": "clickerp_hcm.action_my_space"
+    }
+   ],
+   "friction": {
+    "friction_level": "smooth",
+    "current_step_count": 5,
+    "automation_potential": "none",
+    "friction_refs": []
+   },
+   "searchable_text": "hrg l2 09 rekening gaji berganti setelah diperiksa orang kedua diubah menjelang gajian karena pesan yang ternyata bukan dari karyawannya pengajuan ganti dicocokkan dulu oleh lain dan tetap masuk ke lama sampai disetujui hr ga finance ar ap tax bank persetujuan kepegawaian saya karyawan berkas aset perubahan clickerp hcm sdm terpadu dikerjakan atau staf mengajukan dibantu manajer keuangan untuk memeriksa dipakai saat pindah nomor rekeningnya salah harus sudah ada nama pemilik hasil akhir berikutnya baru bagian menerima mengaku nomornya langsung sebenarnya tidak pernah mengirim itu gajinya terkirim 1 buka lalu klik di kartu data diri 2 perhatikan sekarang hanya tampil empat angka terakhir tutup tanpa menyimpan bila berlatih membuka mengklik isi barunya lampirkan buktinya ajukan 3 pemeriksa pengajuannya pemberitahuan 4 ikon mata melihat hubungi lewat dikenal cocokkan 5 setujui menolak alasan ditolak tolak estafet penggajian pay run pengaju bisa menyetujui walaupun ia selama belum setiap dibuka tercatat jejak akses aturannya disesuaikan kebijakan tab siapa apakah bukti wajib terjadi penyebab dilakukan dikirim boleh tambahkan pemeriksanya merasa akunnya mungkin minta administrator mengganti sandi file transfer dibuat dengan persetujuannya terlambat beri tahu sebelum berkasnya diunggah dihubungi status menggantung hari"
+  },
+  {
+   "id": "HRG-L2-10",
+   "title": "Dokumen karyawan diperbarui sebelum masa berlakunya habis",
+   "summary": "Kontrak dan sertifikat yang hampir habis muncul lebih dulu, dan versi lamanya tetap tersimpan.",
+   "problem": "Kontrak habis tanpa ada yang ingat, dan orangnya tetap bekerja tanpa kontrak yang berlaku.",
+   "primary_role": "hr-ga",
+   "related_roles": [
+    "manajer-direksi"
+   ],
+   "department": "SDM",
+   "level": "L2",
+   "category": "variation",
+   "modules": [
+    "clickerp_hcm"
+   ],
+   "tags": [
+    "dokumen",
+    "kontrak",
+    "sertifikat",
+    "masa berlaku",
+    "pengingat"
+   ],
+   "visibility": "role_restricted",
+   "required_permissions": [
+    "hr.group_hr_user"
+   ],
+   "status": "verified",
+   "feature_status": "active",
+   "availability": "ready",
+   "review_state": "current",
+   "review_reasons": [],
+   "sandbox_anchor": "Dokumen berstatus Segera Habis di Karyawan ▸ Berkas dan Aset ▸ Dokumen.",
+   "last_verified_at": "2026-12-26",
+   "menu_paths": [
+    "Karyawan ▸ Berkas dan Aset ▸ Dokumen"
+   ],
+   "deep_links": [
+    {
+     "label": "Buka dokumen karyawan",
+     "url": "/odoo/action-clickerp_hcm.action_document",
+     "required_permissions": [
+      "hr.group_hr_user"
+     ],
+     "menu_xmlid": "clickerp_hcm.menu_document",
+     "action_xmlid": "clickerp_hcm.action_document"
+    }
+   ],
+   "friction": {
+    "friction_level": "smooth",
+    "current_step_count": 4,
+    "automation_potential": "none",
+    "friction_refs": []
+   },
+   "searchable_text": "hrg l2 10 dokumen karyawan diperbarui sebelum masa berlakunya habis kontrak tanpa ada yang ingat dan orangnya tetap bekerja berlaku sertifikat hampir muncul lebih dulu versi lamanya tersimpan hr ga manajer direksi pengingat berkas aset clickerp hcm sdm terpadu dikerjakan oleh staf dibantu atasan untuk memutuskan kontraknya diperpanjang atau tidak dipakai saat berstatus segera harus sudah lengkap dengan tanggal hasil akhir baru lama bisa dibuka seorang sampai 15 padahal ia setiap hari 1 buka 2 urutkan menurut lalu paling dekat jangan mengklik perbarui dari latihan ini karena barunya langsung dibuat klik tanyakan keputusannya ke karyawannya 3 terbuka jenis nomor terisi 4 isi unggah berkasnya estafet boleh dilihat tampil di kartu saya halaman kepegawaian pengingatnya bertahap bawaannya 60 30 7 diubah kebijakan satu saja tertimpa tombol kanan atas membukanya medis dibatasi hanya orang ditunjuk pembukaan tercatat terjadi penyebab dilakukan statusnya belum kosong jadi akan diingatkan dokumennya punya nyalakan keluar buat rencana keluarnya masuk kerja milik masih"
+  },
+  {
    "id": "HRG-L3-01",
    "title": "Cuti baru disetujui setelah slip gaji disahkan",
    "summary": "Temukan slip yang salah karena cutinya terlambat disetujui, koreksi lewat pay run tersendiri, dan bayar selisihnya dengan benar.",
@@ -5514,8 +5833,10 @@
    "status": "verified",
    "feature_status": "active",
    "availability": "ready",
-   "review_state": "current",
-   "review_reasons": [],
+   "review_state": "needs_review",
+   "review_reasons": [
+    "addons/clickerp_payroll/wizard/payslip_wizard.py: berkas berubah"
+   ],
    "sandbox_anchor": "Slip yang sudah divalidasi, lalu satu cuti tanpa gaji di bulan yang sama yang baru disetujui sekarang.",
    "last_verified_at": "2026-12-26",
    "menu_paths": [
@@ -5665,6 +5986,73 @@
    "searchable_text": "hrg l3 03 pesangon dan bukti potong pajak karyawan yang berhenti menagih uang pisah 1721 a1 keduanya masih dibuat di luar sistem hr ga finance ar ap tax clickerp payroll id indonesia"
   },
   {
+   "id": "HRG-L3-04",
+   "title": "Karyawan keluar dengan pekerjaan, aset, dan akun yang beres",
+   "summary": "Pekerjaan yang ditinggalkan dipindai dulu, dialihkan ke penerusnya, lalu akunnya berhenti sendiri sesudah hari terakhir.",
+   "problem": "Orangnya sudah keluar, tetapi pekerjaannya tetap atas namanya dan laptopnya belum ada yang menagih.",
+   "primary_role": "hr-ga",
+   "related_roles": [
+    "it-markom",
+    "manajer-direksi"
+   ],
+   "department": "SDM",
+   "level": "L3",
+   "category": "edge_case",
+   "modules": [
+    "clickerp_hcm",
+    "clickerp_ownership"
+   ],
+   "tags": [
+    "resign",
+    "keluar kerja",
+    "serah terima",
+    "aset",
+    "akun"
+   ],
+   "visibility": "role_restricted",
+   "required_permissions": [
+    "hr.group_hr_user"
+   ],
+   "status": "verified",
+   "feature_status": "active",
+   "availability": "ready",
+   "review_state": "current",
+   "review_reasons": [],
+   "sandbox_anchor": "Rencana di Karyawan ▸ Masuk dan Keluar ▸ Keluar Kerja.",
+   "last_verified_at": "2026-12-26",
+   "menu_paths": [
+    "Karyawan ▸ Masuk dan Keluar ▸ Keluar Kerja",
+    "Karyawan ▸ Berkas dan Aset ▸ Serah Terima Aset"
+   ],
+   "deep_links": [
+    {
+     "label": "Buka rencana keluar",
+     "url": "/odoo/action-clickerp_hcm.action_offboarding",
+     "required_permissions": [
+      "hr.group_hr_user"
+     ],
+     "menu_xmlid": "clickerp_hcm.menu_offboarding",
+     "action_xmlid": "clickerp_hcm.action_offboarding"
+    },
+    {
+     "label": "Buka serah terima aset",
+     "url": "/odoo/action-clickerp_hcm.action_handover",
+     "required_permissions": [
+      "hr.group_hr_user"
+     ],
+     "menu_xmlid": "clickerp_hcm.menu_handover",
+     "action_xmlid": "clickerp_hcm.action_handover"
+    }
+   ],
+   "friction": {
+    "friction_level": "smooth",
+    "current_step_count": 7,
+    "automation_potential": "none",
+    "friction_refs": []
+   },
+   "searchable_text": "hrg l3 04 karyawan keluar dengan pekerjaan aset dan akun yang beres orangnya sudah tetapi pekerjaannya tetap atas namanya laptopnya belum ada menagih ditinggalkan dipindai dulu dialihkan ke penerusnya lalu akunnya berhenti sendiri sesudah hari terakhir hr ga it digital markom manajer direksi resign kerja serah terima masuk berkas clickerp hcm ownership sdm terpadu riwayat penanggung jawab dikerjakan oleh staf dibantu atasannya sebagai penerima untuk dipakai saat mengundurkan diri kontraknya tidak diperpanjang atau diberhentikan harus tanggal nama hasil akhir punya pemilik baru asetnya kembali tepat waktu seorang sales seminggu kemudian pelanggan bertanya soal penawaran pernah dijawab semuanya tercatat mati jadi muncul di daftar siapa pun 1 buka satu rencana 2 baca jumlahnya nol tampil pudar masih disiapkan mengubah apa pada karyawannya jangan mengklik jadwalkan dari latihan ini data klik proses isi alasan terimanya lanjut 3 periksa ditemukan alihkan per baris biarkan bila memang perlu semua 4 dipegang akan berakhir 5 tinjau 6 kondisinya catat 7 menjelang pindai ulang melihat estafet langsung berpindah minta menjelaskan berjalan sebelum terakhirnya masuknya sehari walaupun menahan penyelesaian bukan penutupan boleh melepasnya menulis diketahui ditulis tersedia percakapan whatsapp termasuk sini diperiksa omnicrm aturannya bisa disesuaikan kebijakan tab terjadi penyebab dilakukan batal rencananya dijadwalkan batalkan dikembalikan statusnya juga selesai pengembaliannya penerimanya salah pilih buat lagi dilepas gaji pay run lihat help 02"
+  },
+  {
    "id": "HRG-L4-01",
    "title": "Periksa siapa mengubah data gaji lewat Jejak Audit",
    "summary": "Angka slip berbeda dari bulan lalu dan tidak ada yang ingat komponen apa yang diubah, oleh siapa, dan kapan.",
@@ -5707,6 +6095,63 @@
    "deep_links": [],
    "friction": {},
    "searchable_text": "hrg l4 01 periksa siapa mengubah data gaji lewat jejak audit angka slip berbeda dari bulan lalu dan tidak ada yang ingat komponen apa diubah oleh kapan hr ga manajer direksi finance ar ap tax payroll laporan log clickerp"
+  },
+  {
+   "id": "HRG-L4-02",
+   "title": "Aturan SDM yang mengikuti kebiasaan tiap perusahaan",
+   "summary": "Hak melihat data, pemeriksa rekening, pengingat, dan aturan keluar diatur di satu tempat, dengan panduan langkah demi langkah.",
+   "problem": "Dua perusahaan dalam satu grup punya aturan berbeda soal siapa boleh melihat data pribadi dan menyetujui rekening.",
+   "primary_role": "hr-ga",
+   "related_roles": [
+    "manajer-direksi",
+    "it-markom"
+   ],
+   "department": "SDM",
+   "level": "L4",
+   "category": "control_strategy",
+   "modules": [
+    "clickerp_hcm",
+    "clickerp_hcm_time"
+   ],
+   "tags": [
+    "kebijakan",
+    "pengaturan",
+    "hak akses",
+    "aturan perusahaan"
+   ],
+   "visibility": "role_restricted",
+   "required_permissions": [
+    "hr.group_hr_manager"
+   ],
+   "status": "verified",
+   "feature_status": "active",
+   "availability": "ready",
+   "review_state": "current",
+   "review_reasons": [],
+   "sandbox_anchor": "Kebijakan perusahaan aktif di Karyawan ▸ Konfigurasi ▸ Kebijakan SDM.",
+   "last_verified_at": "2026-12-26",
+   "menu_paths": [
+    "Karyawan ▸ Konfigurasi ▸ Panduan Pengaturan",
+    "Karyawan ▸ Konfigurasi ▸ Kebijakan SDM"
+   ],
+   "deep_links": [
+    {
+     "label": "Buka Kebijakan SDM",
+     "url": "/odoo/action-clickerp_hcm.action_policy",
+     "required_permissions": [
+      "hr.group_hr_manager"
+     ],
+     "menu_xmlid": "clickerp_hcm.menu_policy",
+     "action_xmlid": "clickerp_hcm.action_policy"
+    }
+   ],
+   "friction": {
+    "friction_level": "smooth",
+    "current_step_count": 4,
+    "automation_potential": "none",
+    "friction_refs": []
+   },
+   "searchable_text": "hrg l4 02 aturan sdm yang mengikuti kebiasaan tiap perusahaan dua dalam satu grup punya berbeda soal siapa boleh melihat data pribadi dan menyetujui rekening hak pemeriksa pengingat keluar diatur di tempat dengan panduan langkah demi hr ga manajer direksi it digital markom kebijakan pengaturan akses karyawan konfigurasi clickerp hcm time terpadu waktu kerja dikerjakan oleh dibantu untuk memutuskan apa dipakai saat baru mulai memakai menu atau aturannya berubah harus sudah ada tidak isinya terisi umum hasil akhir setiap sendiri mewajibkan alasan kali ktp dibuka lain mengingatkan kontrak 90 hari sebelumnya cukup 30 bila tertanam program salah satunya selalu terpaksa menyesuaikan diri 1 buka 2 baca pertanyaan pertama lalu tutup lewat lanjutkan nanti jawab topik klik lanjut cocok dilewati 3 ringkasan terakhir kembali membetulkan selesai sesuai 4 mengubah hal kemudian tab estafet ke staf beri tahu kini memeriksa perubahan membuka bekerja beberapa pilih perusahaannya dulu kanan atas berlaku sebelum ditinjau hanya membantu tersamar adalah membukanya bukan apakah pembukaannya dicatat tercatat riwayat bawah halamannya terjadi penyebab dilakukan menunya tampil anda minta administrator peran bisa diajukan pemeriksanya orang ia pengajunya tambahkan kedua aktifnya keliru benar ulangi tulisan belum paling sedikit memang memerlukannya"
   },
   {
    "id": "MGT-L1-01",
@@ -7294,7 +7739,7 @@
      "FRIC-OWN-01"
     ]
    },
-   "searchable_text": "e2e l3 06 sales resign pelanggan penawaran dan tagihannya tidak telantar setelah keluar penawarannya tetap atas nama akun yang sudah mati ada menindaklanjuti seorang mengundurkan diri peluang dipindahkan sebelum akunnya dimatikan lalu gaji terakhirnya dibayar lintas peran hr ga it digital markom manajer direksi b2b industri finance ar ap tax serah terima pindah berhenti karyawan manajemen kontak crm laporan pipeline penjualan order keuangan akuntansi faktur riwayat pj pengaturan clickerp pengguna payroll slip pay run ownership sale approvals penanggung jawab persetujuan tugasnya di alur ini staf mencatat tanggal terakhir membayar memilih pengganti memindahkan pesanan akuntan belum lunas administrator memastikan perangkatnya kembali menghubungi diterimanya dipakai saat memberi hasil akhirnya setiap punya masih bekerja tagihan tak bertuan urutannya penting pindahkan pekerjaannya dulu baru akhiri pamit jumat sore hari itu juga pekan depannya dua menelepon menanyakan orang pergi daftar tindak lanjutnya hilang hampir jatuh tempo menagih pilih satu dengan pencarian penjual catat jumlah kontaknya sesudah beberapa saja lihat catatannya mengakhiri kerja sama mematikan lakukan server latihan pada sedang lain 1 beri tahu sedikitnya seminggu sebelumnya estafet ke jangan selesai 2 minta menulis janji terbukanya 3 tentukan penggantinya boleh lebih dari misalnya menurut wilayah 4 buka dalam tampilan tampilkan kolom ikon pilihan cari 5 centang kotak paling klik semua tanpa kedua hanya halaman terlihat ikut 6 sel salah baris perbarui 7 ulangi cara untuk terbuka 8 aktivitas atau tulis ulang berhak mengubah 9 saring milik ganti nya 10 pastikan pergantiannya tercatat jumlahnya masuk akal jadi diakhiri 11 karyawannya menu tiga titik akhir 12 alasan menjadi bawaannya dipecat 13 isi jadwal bila tanggalnya tiba terapkan lewat nonaktif pengakhiran diterapkan 14 cabut akses luar aplikasi email ponsel kantor 15 hubungi dekat kedaluwarsa perkenalkan sebut nomor 16 bulan namanya kerjanya benar dashboard dokumen berpindah sendiri adalah keputusan bukan sistem tersisa kehilangan pemilik bersifat pribadi terhapus karena langkah dikerjakan bisa dokumennya membaca rekannya pergantian lengkap lama waktunya diubah oleh supaya catatan penagihan berubah sepengetahuan mereka dihitung sampai diarsipkan mendapat terjadi penyebab dilakukan 80 diklik lagi sisanya kolomnya tersembunyi sejak awal kanan terlanjur terbalik datanya seperti biasa pribadinya sebagai diganti memperbaikinya data ia atasan bawahannya mengisi tiap permintaannya menunggu penyetuju mengambil alih menemukan aktif dicabut mengenal barunya"
+   "searchable_text": "e2e l3 06 sales resign pelanggan penawaran dan tagihannya tidak telantar setelah keluar penawarannya tetap atas nama akun yang sudah mati ada menindaklanjuti seorang mengundurkan diri peluang dipindahkan sebelum akunnya dimatikan lalu gaji terakhirnya dibayar lintas peran hr ga it digital markom manajer direksi b2b industri finance ar ap tax serah terima pindah berhenti karyawan manajemen kontak crm laporan pipeline penjualan order keuangan akuntansi faktur riwayat pj pengaturan clickerp pengguna payroll slip pay run ownership sale approvals penanggung jawab persetujuan tugasnya di alur ini staf mencatat tanggal terakhir membayar memilih pengganti memindahkan pesanan akuntan belum lunas administrator memastikan perangkatnya kembali menghubungi diterimanya dipakai saat memberi hasil akhirnya setiap punya masih bekerja tagihan tak bertuan urutannya penting pindahkan pekerjaannya dulu baru akhiri bila modul sdm terpadu dipasang langkah 4 sampai 13 bisa dikerjakan dari satu halaman lewat tombol proses data karyawannya pekerjaan ditinggalkan dipindai semua dialihkan sekaligus ditutup pada hari caranya panduan hrg 04 cara bawah berlaku pamit jumat sore itu juga pekan depannya dua menelepon menanyakan orang pergi daftar tindak lanjutnya hilang hampir jatuh tempo menagih pilih dengan pencarian penjual catat jumlah kontaknya sesudah beberapa saja lihat catatannya mengakhiri kerja sama mematikan lakukan server latihan sedang lain 1 beri tahu sedikitnya seminggu sebelumnya estafet ke jangan selesai 2 minta menulis janji terbukanya 3 tentukan penggantinya boleh lebih misalnya menurut wilayah buka dalam tampilan tampilkan kolom ikon pilihan cari 5 centang kotak paling klik tanpa kedua hanya terlihat ikut 6 sel salah baris perbarui 7 ulangi untuk terbuka 8 aktivitas atau tulis ulang berhak mengubah 9 saring milik ganti nya 10 pastikan pergantiannya tercatat jumlahnya masuk akal jadi diakhiri 11 menu tiga titik akhir 12 alasan menjadi bawaannya dipecat isi jadwal tanggalnya tiba terapkan nonaktif pengakhiran diterapkan 14 cabut akses luar aplikasi email ponsel kantor 15 hubungi dekat kedaluwarsa perkenalkan sebut nomor 16 bulan namanya kerjanya benar dashboard dokumen berpindah sendiri adalah keputusan bukan sistem tersisa kehilangan pemilik bersifat pribadi terhapus karena dokumennya membaca rekannya pergantian lengkap lama waktunya diubah oleh supaya catatan penagihan berubah sepengetahuan mereka dihitung diarsipkan mendapat terjadi penyebab dilakukan 80 diklik lagi sisanya kolomnya tersembunyi sejak awal kanan terlanjur terbalik datanya seperti biasa pribadinya sebagai diganti memperbaikinya ia atasan bawahannya mengisi tiap permintaannya menunggu penyetuju mengambil alih menemukan aktif dicabut mengenal barunya"
   },
   {
    "id": "E2E-L4-01",
@@ -7666,6 +8111,37 @@
   "/odoo/action-clickerp_field_service.action_fsm_task": [
    "E2E-L4-02",
    "ADS-L2-03"
+  ],
+  "/odoo/action-clickerp_hcm.action_bank_change": [
+   "HRG-L2-09"
+  ],
+  "/odoo/action-clickerp_hcm.action_document": [
+   "HRG-L2-10"
+  ],
+  "/odoo/action-clickerp_hcm.action_handover": [
+   "HRG-L3-04"
+  ],
+  "/odoo/action-clickerp_hcm.action_offboarding": [
+   "HRG-L3-04"
+  ],
+  "/odoo/action-clickerp_hcm.action_onboarding": [
+   "HRG-L1-04"
+  ],
+  "/odoo/action-clickerp_hcm.action_policy": [
+   "HRG-L4-02"
+  ],
+  "/odoo/action-clickerp_hcm.action_policy_setup": [
+   "HRG-L4-02"
+  ],
+  "/odoo/action-clickerp_hcm_time.action_correction": [
+   "HRG-L1-05"
+  ],
+  "/odoo/action-clickerp_hcm_time.action_import": [
+   "HRG-L2-08"
+  ],
+  "/odoo/action-clickerp_hcm_time.action_issue": [
+   "HRG-L1-05",
+   "HRG-L2-08"
   ],
   "/odoo/action-clickerp_helpdesk.action_ticket": [
    "ADS-L1-03",
@@ -8051,6 +8527,10 @@
    "E2E-L3-01",
    "E2E-L4-01"
   ],
+  "/odoo/kepegawaian-saya": [
+   "HRG-L1-05",
+   "HRG-L2-09"
+  ],
   "/odoo/maintenance-requests": [
    "PRD-L3-01",
    "QCK-L4-01"
@@ -8168,6 +8648,16 @@
   "/odoo/action-clickerp_documents.action_request_wizard": "clickerp.documents.request.wizard",
   "/odoo/action-clickerp_field_service.action_fsm_route": "project.task",
   "/odoo/action-clickerp_field_service.action_fsm_task": "project.task",
+  "/odoo/action-clickerp_hcm.action_bank_change": "hcm.bank.change",
+  "/odoo/action-clickerp_hcm.action_document": "hcm.document",
+  "/odoo/action-clickerp_hcm.action_handover": "hcm.asset.handover",
+  "/odoo/action-clickerp_hcm.action_offboarding": "hcm.offboarding",
+  "/odoo/action-clickerp_hcm.action_onboarding": "hcm.onboarding",
+  "/odoo/action-clickerp_hcm.action_policy": "hcm.policy",
+  "/odoo/action-clickerp_hcm.action_policy_setup": "hcm.policy",
+  "/odoo/action-clickerp_hcm_time.action_correction": "hcm.attendance.correction",
+  "/odoo/action-clickerp_hcm_time.action_import": "hcm.attendance.import",
+  "/odoo/action-clickerp_hcm_time.action_issue": "hcm.attendance.issue",
   "/odoo/action-clickerp_helpdesk.action_ticket": "clickerp.helpdesk.ticket",
   "/odoo/action-clickerp_helpdesk.action_ticket_analysis": "clickerp.helpdesk.ticket",
   "/odoo/action-clickerp_helpdesk.action_ticket_mine": "clickerp.helpdesk.ticket",
@@ -8269,6 +8759,7 @@
   "/odoo/expenses": "hr.expense",
   "/odoo/expenses-to-process": "hr.expense",
   "/odoo/inventory": "stock.picking.type",
+  "/odoo/kepegawaian-saya": "clickerp_hcm_my_space",
   "/odoo/maintenance-requests": "maintenance.request",
   "/odoo/manufacturing": "mrp.production",
   "/odoo/orders": "sale.order",

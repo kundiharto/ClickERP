@@ -1,6 +1,6 @@
 import { Component, proxy, onWillUnmount, onWillUpdateProps, t, useProps } from "@odoo/owl";
 import { registry } from "@web/core/registry";
-import { useService } from "@web/core/utils/hooks";
+import { useBus, useService } from "@web/core/utils/hooks";
 import { standardFieldProps } from "@web/views/fields/standard_field_props";
 
 /**
@@ -15,6 +15,11 @@ export class SecretField extends Component {
         this.orm = useService("orm");
         this.state = proxy({ plain: false, asking: false, reason: "" });
         this.timer = null;
+        // Ketikan yang belum ditinggalkan fokusnya tetap ikut tersimpan, misalnya saat menyimpan lewat papan ketik.
+        this.typing = null;
+        const { bus } = this.props.record.model;
+        useBus(bus, "NEED_LOCAL_CHANGES", ({ detail }) => detail.proms.push(this.commit()));
+        useBus(bus, "WILL_SAVE_URGENTLY", () => this.commit());
         onWillUpdateProps((next) => {
             if (next.record.resId !== this.props.record.resId) {
                 this.hide();
@@ -43,12 +48,25 @@ export class SecretField extends Component {
         clearTimeout(this.timer);
         this.timer = setTimeout(() => this.hide(), res.seconds * 1000);
     }
-    onChange(ev) {
-        const value = ev.target.value.trim();
+    onInput(ev) {
+        this.typing = ev.target.value;
+        const { record, name } = this.props;
+        record.model.bus.trigger("FIELD_IS_DIRTY", true);
+        if (!record.isValid) {
+            record.resetFieldValidity(name);
+        }
+    }
+    async commit() {
+        if (this.typing === null) {
+            return;
+        }
+        const value = this.typing.trim();
+        this.typing = null;
         if (value !== this.value) {
             this.hide();
-            this.props.record.update({ [this.props.name]: value || false });
+            await this.props.record.update({ [this.props.name]: value || false });
         }
+        this.props.record.model.bus.trigger("FIELD_IS_DIRTY", false);
     }
 }
 

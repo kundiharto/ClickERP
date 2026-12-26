@@ -27,6 +27,9 @@ services:
       OMNICRM_ASSERTION_SECRET: ${OMNICRM_ASSERTION_SECRET:-}
       OMNICRM_WEBHOOK_SECRET: ${OMNICRM_WEBHOOK_SECRET:-}
       OMNICRM_ALLOW_PRIVATE_HOSTS: ${OMNICRM_ALLOW_PRIVATE_HOSTS:-}
+      # Sandi data pribadi karyawan (docs/modul/sdm.md#sdm-terpadu).
+      HCM_ENCRYPTION_KEY: ${HCM_ENCRYPTION_KEY:-}
+      HCM_ENCRYPTION_STRICT: ${HCM_ENCRYPTION_STRICT:-}
     command: >
       --db_host=db --db_user=odoo --db_password=${POSTGRES_PASSWORD}
       -d clickerp --dev=xml,reload

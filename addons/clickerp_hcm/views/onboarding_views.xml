@@ -22,7 +22,7 @@
                             <field name="line_ids">
                                 <list editable="bottom" decoration-muted="state != 'pending'">
                                     <field name="sequence" widget="handle"/><field name="code" column_invisible="1"/><field name="automatic" column_invisible="1"/><field name="mandatory" column_invisible="1"/>
-                                    <field name="name"/><field name="guidance" optional="show"/><field name="responsible"/><field name="missing"/>
+                                    <field name="name" width="220px"/><field name="guidance" optional="hide"/><field name="responsible" width="130px"/><field name="missing"/>
                                     <field name="skip_reason" readonly="mandatory or automatic" optional="show"/>
                                     <field name="state" widget="badge" decoration-success="state == 'done'" decoration-warning="state == 'pending'"/>
                                     <button name="action_open" type="object" string="Kerjakan" invisible="state != 'pending' or code in ('intro', 'confirm', 'custom')"/>
@@ -64,5 +64,14 @@
         <field name="view_mode">list,form</field>
         <field name="context">{'search_default_open': 1}</field>
         <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Tidak ada karyawan yang sedang masuk kerja</p><p>Daftar langkahnya dibuat sendiri saat karyawan baru disimpan. Isinya diatur di Kebijakan SDM.</p></field>
+    </record>
+    <record id="action_onboarding_create" model="ir.actions.server">
+        <field name="name">Buat Daftar Masuk Kerja</field>
+        <field name="model_id" ref="hr.model_hr_employee"/>
+        <field name="binding_model_id" ref="hr.model_hr_employee"/>
+        <field name="binding_view_types">form</field>
+        <field name="group_ids" eval="[(4, ref('hr.group_hr_user'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = record.action_hcm_onboarding()</field>
     </record>
 </odoo>

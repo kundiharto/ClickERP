@@ -107,3 +107,20 @@ Panduan ditulis sekali di [docs/tutorials](docs/tutorials/README.md), dibaca di 
 ### Peluang penyederhanaan
 
 Lima yang terpenting sudah diperbaiki dan dipasang. Sisanya belum dikerjakan dan tidak memerlukan AI. Daftarnya disimpan di luar repo; [cara memakainya](docs/tutorials/README.md#daftar-peluang-disimpan-terpisah).
+
+## 2026-12-26 — SDM Terpadu
+
+Karyawan, departemen, jabatan, absensi, cuti, dan slip tetap memakai data yang sudah ada; tidak ada daftar karyawan kedua. Peta pakai ulangnya ada di [HCM_REUSE_VS_GAP_MAP](docs/hcm/HCM_REUSE_VS_GAP_MAP.md) dan rancangannya di [docs/hcm](docs/hcm/ARCHITECTURE.md).
+
+| Gelombang | Isi | Keadaan |
+|---|---|---|
+| 0 | Audit kode dan peta pakai ulang | Selesai |
+| 1 | Data pribadi tersamar, dokumen, aset, absensi, koreksi, hak cuti, pengganti penyetuju, masuk dan keluar kerja, Kepegawaian Saya, dan dasbor SDM | Selesai ditulis dan diuji dengan data contoh; belum dipasang |
+| 2 | Kendali dan pemeriksaan penggajian, komisi, reimbursement, dan kasbon | Sedang dikerjakan |
+| 3 | Penilaian, beban kerja, keahlian, perekrutan, dan dasbor eksekutif | Belum |
+
+### Langkah berikutnya
+
+1. Tinjau **Kebijakan SDM** tiap perusahaan sebelum dipakai karyawan.
+2. Coba impor dengan berkas dari mesin absen yang sebenarnya.
+3. Pasang kunci sandi data pribadi, simpan salinannya di tempat terpisah, lalu klik **Aktifkan Sandi**.

@@ -485,7 +485,7 @@
       "existing_module_and_table": "hr_holidays, hr_attendance, clickerp_payroll (slip sendiri), clickerp_payroll_policy (lembur)",
       "existing_menu_path": "Cuti ▸ Waktu Saya; Absensi ▸ Absensiku; Absensi ▸ Lembur",
       "decision": "EXTEND",
-      "target_model_or_hook": "layar Ruang Saya di aplikasi Karyawan",
+      "target_model_or_hook": "layar Kepegawaian Saya",
       "wave": 1,
       "dependency": [
         "hr_holidays",

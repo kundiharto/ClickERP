@@ -3,7 +3,7 @@
 <img src="docs/assets/hero.svg" alt="ClickERP: ERP yang menunjukkan langkah berikutnya" width="100%">
 
 <img alt="Status: pengembangan aktif" src="https://img.shields.io/badge/Status-pengembangan%20aktif-6552c8?style=flat-square">
-<img alt="Modul: 74" src="https://img.shields.io/badge/Modul-74-6552c8?style=flat-square">
+<img alt="Modul: 76" src="https://img.shields.io/badge/Modul-76-6552c8?style=flat-square">
 <img alt="Tes otomatis: 1.800+" src="https://img.shields.io/badge/Tes%20otomatis-1.800%2B-1d7a5c?style=flat-square">
 <img alt="Bahasa: Indonesia" src="https://img.shields.io/badge/Bahasa-Indonesia-3a62c8?style=flat-square">
 <img alt="Lisensi: LGPL-3" src="https://img.shields.io/badge/Lisensi-LGPL--3-5f6377?style=flat-square">
@@ -40,6 +40,7 @@ Desember 2026:
 - **[Laporan Penjualan](docs/modul/penjualan-layanan.md#laporan-penjualan)**: target, hasil per sales, laba, piutang, dan pelanggan yang mulai menjauh, dihitung sendiri dari dokumen yang ada.
 - **[Proyek & Tugas](docs/kelola-kerja/README.md)**: daftar kerja terisi dan kosong sendiri mengikuti dokumennya. Tugas hanya untuk pekerjaan titipan.
 - **[Insights](docs/insights/README.md)**: masalah dan peluang di dokumen yang berjalan, dari prospek sampai gudang dan tagihan pemasok, ditemukan sendiri, lengkap dengan sebab, data pendukung, dan tindakan yang bisa langsung dijalankan dari sana.
+- **[SDM Terpadu](docs/modul/sdm.md#sdm-terpadu)**: cuti, absen, slip, dan dokumen di satu layar untuk tiap karyawan; data pribadi tersamar; dan pekerjaan orang yang keluar tidak telantar.
 - **[Kebijakan Penggajian](docs/modul/sdm.md#kebijakan-penggajian)**: atur sendiri lembur, terlambat, tidak hadir, dan uang harian, lalu coba hasilnya sebelum diberlakukan.
 - **[Kinerja Kerja](docs/modul/sdm.md#kinerja-kerja)**: ketepatan waktu, beban, dan hambatan terlihat dari pekerjaan yang sudah tercatat, tanpa lembar waktu.
 - **[Sambungan Aplikasi AI](docs/mcp.md)**: pakai aplikasi AI Anda dengan data ClickERP; setiap perubahan menunggu persetujuan Anda.
@@ -48,7 +49,7 @@ Desember 2026:
 
 ## Aplikasi
 
-74 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
+76 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
 
 <details open>
 <summary><b>💰&nbsp; Keuangan dan akuntansi</b> · 15 modul</summary>
@@ -133,11 +134,13 @@ Desember 2026:
 </details>
 
 <details>
-<summary><b>👥&nbsp; Sumber daya manusia</b> · 4 modul</summary>
+<summary><b>👥&nbsp; Sumber daya manusia</b> · 6 modul</summary>
 <br>
 
 | Modul | Fungsi | Dokumen |
 |:---|:---|:---:|
+| **SDM Terpadu**<br><sub><code>clickerp_hcm</code></sub> | Data pribadi bersandi, dokumen, barang kantor, masuk dan keluar kerja, serta layar Kepegawaian Saya | [Baca](docs/modul/sdm.md#sdm-terpadu) |
+| **Waktu Kerja**<br><sub><code>clickerp_hcm_time</code></sub> | Impor mesin absen, koreksi absen, libur, hak cuti, dan pengganti selama cuti | [Baca](docs/modul/sdm.md#waktu-kerja) |
 | **Payroll**<br><sub><code>clickerp_payroll</code></sub> | Struktur gaji, slip gaji, pay run, dan jurnal | [Baca](docs/modul/sdm.md#payroll) |
 | **Kebijakan Penggajian**<br><sub><code>clickerp_payroll_policy</code></sub> | Lembur, terlambat, tidak hadir, uang harian, dan slip lewat email menurut aturan Anda | [Baca](docs/modul/sdm.md#kebijakan-penggajian) |
 | **Penilaian Kinerja**<br><sub><code>clickerp_appraisals</code></sub> | Siklus penilaian, sasaran, umpan balik 360° | [Baca](docs/modul/sdm.md#penilaian-kinerja) |

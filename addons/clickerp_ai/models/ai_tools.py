@@ -18,7 +18,7 @@ _logger = logging.getLogger(__name__)
 MAX_LIMIT = 50
 MAX_RESULT_CHARS = 12000
 BLOCKED_MODELS = ('ir.', 'res.users', 'res.groups', 'base.', 'bus.', 'clickerp.ai.', 'mail.mail', 'mail.message',
-                  'auth_', 'res.device', 'change.password', 'payment.token', 'fetchmail.', 'iap.', 'clickerp.mcp.')
+                  'auth_', 'res.device', 'change.password', 'payment.token', 'fetchmail.', 'iap.', 'clickerp.mcp.', 'hcm.')
 SECRET_FIELDS = {'password', 'password_crypt', 'totp_secret', 'api_key', 'oauth_access_token', 'signature_image',
                  'access_token', 'key', 'secret'}
 SECRET_RE = re.compile(r'(^|_)(password|passwd|secret|token|api_?key|private_key|kiosk_key|shared_key|totp)(_|$)')
@@ -55,7 +55,7 @@ EXTERNAL_HIDDEN_FIELDS = {
     'account.account': {'current_balance', 'opening_debit', 'opening_credit', 'opening_balance'},
 }
 # Data kepegawaian dan gaji: tidak pernah keluar, juga tidak sebagai nama pada kolom relasi.
-EXTERNAL_BLOCKED_MODELS = ('hr.', 'resource.', 'res.partner.bank', 'clickerp.appraisal')
+EXTERNAL_BLOCKED_MODELS = ('hr.', 'hcm.', 'resource.', 'res.partner.bank', 'clickerp.appraisal')
 EXTERNAL_BLOCKED_RE = re.compile(r'(^|_)(wage|salary|payslip|employer_cost|hourly_cost|employee)(_|$)')
 # fn(env, nama_model) -> domain tambahan yang selalu dipasang pada pembacaan alat umum.
 RECORD_GUARDS = []

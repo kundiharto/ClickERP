@@ -62,7 +62,7 @@ class HcmAttendanceCorrection(models.Model):
         if not rows:
             return self.env._('Tidak ada absensi')
         tz = tz_of(self.employee_id.sudo())
-        return ', '.join(f"{to_local(r.check_in, tz):%H.%M}–{to_local(r.check_out, tz):%H.%M}" if r.check_out and not r.hcm_single else f'{to_local(r.check_in, tz):%H.%M}–?' for r in rows)
+        return ', '.join(f"{to_local(began, tz):%H.%M}–{to_local(ended, tz):%H.%M}" if ended else f'{to_local(began, tz):%H.%M}–?' for _row, began, ended in rows._hcm_spans())
 
     @api.depends('employee_id', 'date')
     def _compute_recorded(self):
@@ -76,13 +76,13 @@ class HcmAttendanceCorrection(models.Model):
             if rec.state != 'draft' or not rec.employee_id or not rec.date:
                 rec.hour_in, rec.hour_out = rec.hour_in, rec.hour_out
                 continue
-            person, rows = rec.employee_id.sudo(), rec._rows()
+            person, spans = rec.employee_id.sudo(), rec._rows()._hcm_spans()
             tz, local = tz_of(person), lambda moment: moment.hour + moment.minute / 60.0
             policy = self.env['hr.overtime.request']._policy_for(person, rec.date)
             begin = policy.work_start if policy else 8.0
-            rec.hour_in = local(to_local(rows[0].check_in, tz)) if rows else begin
-            last = rows[-1:] if rows and rows[-1].check_out and not rows[-1].hcm_single else rows.browse()
-            rec.hour_out = local(to_local(last.check_out, tz)) if last else begin + 8.0 + (policy.break_hours if policy else 1.0)
+            rec.hour_in = local(to_local(spans[0][1], tz)) if spans else begin
+            last = spans and spans[-1][2]
+            rec.hour_out = local(to_local(last, tz)) if last else begin + 8.0 + (policy.break_hours if policy else 1.0)
 
     @api.depends_context('uid')
     @api.depends('state', 'approver_id', 'employee_id')
@@ -175,21 +175,22 @@ class HcmAttendanceCorrection(models.Model):
             rec._check_date()
             rows, (start, stop) = rec._rows(), rec._interval()
             before, Attendance = rec._text(rows), self.env['hr.attendance'].sudo()
-            (rows[1:]).unlink()         # hari itu menjadi satu catatan, sesuai yang disetujui
+            row = rows._hcm_spans()[0][0] if rows else rows
+            (rows - row).unlink()       # hari itu menjadi satu catatan, sesuai yang disetujui
             vals = {'check_in': start, 'check_out': stop, 'hcm_single': False}
-            row = rows[:1]
             if row:
                 row.write(vals)
             else:
                 row = Attendance.create(dict(vals, employee_id=rec.employee_id.id))
             if row.state == 'draft':
                 row.action_validate()
-            rec.sudo().write({'state': 'approved', 'decided_by_id': self.env.uid, 'attendance_id': row.id, 'before': before})
+            rec = rec.sudo()        # pengganti tidak lagi berhak membacanya begitu keputusannya tersimpan
+            rec.write({'state': 'approved', 'decided_by_id': self.env.uid, 'attendance_id': row.id, 'before': before})
             row.message_post(body=self.env._('Dikoreksi menjadi %(start)s–%(stop)s, disetujui %(user)s. Sebelumnya: %(before)s. Alasan: %(reason)s', start=clock(rec.hour_in), stop=clock(rec.hour_out),
                                              user=self.env.user.name, before=before, reason=rec.reason))
             rec._close(self.env._('Koreksi absen Anda untuk %s disetujui.', format_date(self.env, rec.date)))
             rec._mark_drafts()
-        self.env['hcm.attendance.issue'].sudo()._sync(self.company_id)
+        self.env['hcm.attendance.issue'].sudo()._sync(self.sudo().company_id)
         return True
 
     def action_refuse(self):
@@ -197,7 +198,8 @@ class HcmAttendanceCorrection(models.Model):
             rec._check_may_decide()
             if not (rec.refuse_reason or '').strip():
                 raise UserError(self.env._('Isi “Alasan Ditolak” dulu, supaya karyawannya tahu apa yang perlu dibetulkan.'))
-            rec.sudo().write({'state': 'refused', 'decided_by_id': self.env.uid})
+            rec = rec.sudo()
+            rec.write({'state': 'refused', 'decided_by_id': self.env.uid})
             rec._close(self.env._('Koreksi absen Anda untuk %(date)s ditolak: %(reason)s', date=format_date(self.env, rec.date), reason=rec.refuse_reason))
         return True
 
@@ -211,10 +213,10 @@ class HcmAttendanceCorrection(models.Model):
         return True
 
     def _close(self, text):
-        self.sudo().activity_unlink(['mail.mail_activity_data_todo'])
-        user = self.employee_id.sudo().user_id
+        self.activity_unlink(['mail.mail_activity_data_todo'])
+        user = self.employee_id.user_id
         if user and user != self.env.user:
-            self.sudo().message_notify(partner_ids=user.partner_id.ids, body=text, subject=self.display_name)
+            self.message_notify(partner_ids=user.partner_id.ids, body=text, subject=self.display_name)
 
     def _mark_drafts(self):
         slips = self.env['hr.payslip'].sudo().search([('employee_id', '=', self.employee_id.id), ('state', '=', 'draft'), ('refund_of_id', '=', False), ('date_to', '>=', self.date)])

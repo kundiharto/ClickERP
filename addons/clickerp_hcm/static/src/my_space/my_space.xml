@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="clickerp_hcm.MySpace">
+        <div class="o_action o_hcm_my_space overflow-auto p-3">
+            <t t-set="d" t-value="this.state.data"/>
+            <div class="d-flex align-items-center gap-3 mb-3">
+                <img t-if="d and d.employee" class="rounded-circle" width="56" height="56" t-att-src="d.employee.image" alt=""/>
+                <div class="flex-grow-1">
+                    <h3 class="mb-0" t-out="d and d.employee ? d.employee.name : 'Kepegawaian Saya'"/>
+                    <div t-if="d and d.employee" class="text-muted">
+                        <t t-out="d.employee.place"/>
+                        <t t-if="d.employee.manager"> · atasan <t t-out="d.employee.manager"/></t>
+                    </div>
+                </div>
+                <button class="btn btn-outline-secondary" t-att-disabled="this.state.busy" t-on-click="() => this.load()">Muat Ulang</button>
+            </div>
+            <div t-if="this.state.error" class="alert alert-warning" role="alert" t-out="this.state.error"/>
+            <div t-if="d and d.message" class="alert alert-info" role="status" t-out="d.message"/>
+            <div t-if="d" class="o_hcm_grid" t-att-class="this.state.busy ? 'opacity-50' : ''">
+                <section t-foreach="d.sections" t-as="s" t-key="s.key" class="card" t-att-data-section="s.key">
+                    <div class="card-body d-flex flex-column gap-2">
+                        <h5 class="mb-0 d-flex align-items-center gap-2"><i class="oi" t-att-data-icon="s.icon"/><t t-out="s.title"/></h5>
+                        <dl t-if="s.facts.length" class="mb-0">
+                            <div t-foreach="s.facts" t-as="f" t-key="f_index" class="d-flex justify-content-between gap-3">
+                                <dt class="fw-normal text-muted" t-out="f.label"/>
+                                <dd class="mb-0 fw-bold text-end" t-att-class="f.tone ? 'text-' + f.tone : ''" t-out="f.value"/>
+                            </div>
+                        </dl>
+                        <div t-foreach="s.rows" t-as="r" t-key="r_index" class="d-flex align-items-start gap-2">
+                            <div class="flex-grow-1">
+                                <a t-if="r.action" href="#" t-on-click.prevent="() => this.run(r)" t-out="r.name"/>
+                                <span t-else="" t-out="r.name"/>
+                                <div t-if="r.sub" class="small text-muted" t-out="r.sub"/>
+                            </div>
+                            <span t-if="r.badge" class="badge" t-att-class="'text-bg-' + (r.tone || 'light')" t-out="r.badge"/>
+                        </div>
+                        <p t-if="s.note" class="small mb-0" t-att-class="s.status === 'error' ? 'text-danger' : 'text-muted'" t-out="s.note"/>
+                        <div t-if="s.buttons.length" class="d-flex flex-wrap gap-2 mt-auto pt-2">
+                            <button t-foreach="s.buttons" t-as="b" t-key="b_index" class="btn btn-sm" t-att-class="b.primary ? 'btn-primary' : 'btn-outline-secondary'" t-att-disabled="this.state.busy"
+                                    t-on-click="() => this.run(b)" t-out="b.label"/>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </t>
+</templates>

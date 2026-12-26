@@ -235,6 +235,8 @@ class HcmOffboardingImpact(models.Model):
         self.ensure_one()
         if not self.res_model:
             raise UserError(self.env._('Datanya tidak tersedia di ClickERP ini.'))
+        if not self.env[self.res_model].has_access('read'):
+            raise UserError(self.env._('Isinya milik bagian lain, jadi hanya jumlahnya yang tampil. Anda tetap bisa mengalihkannya.'))
         return {'type': 'ir.actions.act_window', 'name': self.label, 'res_model': self.res_model, 'view_mode': 'list,form', 'domain': list(self._domain())}
 
     def action_transfer(self):

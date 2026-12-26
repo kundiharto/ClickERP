@@ -27,8 +27,8 @@
                     </group>
                     <field name="line_ids" invisible="not id">
                         <list decoration-danger="state == 'error'" decoration-muted="state == 'duplicate'">
-                            <field name="row"/><field name="code"/><field name="employee_id"/><field name="date"/><field name="check_in"/><field name="check_out"/>
-                            <field name="state" widget="badge" decoration-info="state == 'ready'" decoration-success="state == 'done'" decoration-danger="state == 'error'"/><field name="message"/>
+                            <field name="row" width="60px"/><field name="code" width="90px"/><field name="employee_id"/><field name="date"/><field name="check_in"/><field name="check_out"/>
+                            <field name="state" widget="badge" decoration-info="state == 'ready'" decoration-success="state == 'done'" decoration-danger="state == 'error'" width="130px"/><field name="message" width="220px"/>
                         </list>
                     </field>
                 </sheet>

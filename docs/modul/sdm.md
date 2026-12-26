@@ -1,16 +1,107 @@
 # Sumber Daya Manusia
 
-Penggajian, penilaian, dan kinerja kerja, dengan data gaji yang hanya terlihat oleh peran SDM yang berhak.
+Data karyawan, absensi, cuti, penggajian, penilaian, dan kinerja kerja. Data pribadi dan gaji hanya terlihat oleh yang berhak.
 
 [← Kembali ke README](../../README.md) · [Semua dokumen](../README.md) · [Tutorial langkah demi langkah](../../tutorial/README.md)
 
 | Modul | Kegunaan |
 |---|---|
+| [SDM Terpadu](#sdm-terpadu) | Data pribadi, dokumen, aset, masuk dan keluar kerja, serta Kepegawaian Saya. |
+| [Waktu Kerja](#waktu-kerja) | Mesin absen, koreksi absen, libur, hak cuti, dan pengganti selama cuti. |
 | [Payroll](#payroll) | Struktur gaji, slip gaji, pay run, dan jurnal. |
 | [Kebijakan Penggajian](#kebijakan-penggajian) | Aturan perusahaan untuk lembur, terlambat, tidak hadir, uang harian, dan kirim slip. |
 | [Payroll Indonesia](#payroll-indonesia) | BPJS, PPh 21, dan THR di atas Payroll. |
 | [Penilaian kinerja](#penilaian-kinerja) | Siklus penilaian, sasaran, dan umpan balik 360°. |
 | [Kinerja Kerja](#kinerja-kerja) | SLA, nilai kinerja, beban kerja, dan hambatan proses. |
+
+## SDM Terpadu
+
+`clickerp_hcm` — Dari hari pertama sampai hari terakhir, di atas data karyawan yang sudah Anda punya.
+
+**Letak:** Kepegawaian Saya · Karyawan ▸ Masuk dan Keluar · Karyawan ▸ Berkas dan Aset · Karyawan ▸ Konfigurasi ▸ Kebijakan SDM
+
+**Mulai dari aturannya**
+
+Buka **Karyawan ▸ Konfigurasi ▸ Panduan Pengaturan**. Anda dipandu satu langkah satu keputusan, dan setiap langkah sudah terisi nilai yang wajar. Mengubah satu hal saja? Buka **Kebijakan SDM**. Setiap perusahaan punya aturannya sendiri, dan setiap perubahan tercatat.
+
+| Bagian | Yang diatur |
+|---|---|
+| Data pribadi | Siapa yang boleh membuka NIK, alamat, HP, dan rekening lengkap · perlu alasan atau tidak |
+| Rekening | Siapa yang menyetujui perubahan rekening gaji |
+| Dokumen | Berapa hari sebelum habis diingatkan · siapa yang membuka dokumen medis |
+| Masuk kerja | Langkah karyawan baru dan siapa yang mengerjakannya |
+| Absensi dan cuti | Lihat [Waktu Kerja](#waktu-kerja) |
+| Keluar kerja | Pekerjaan yang harus dialihkan · barang yang belum kembali |
+
+**Untuk setiap karyawan: Kepegawaian Saya**
+
+Satu layar untuk absensi, saldo cuti, lembur, slip gaji, dokumen, barang kantor, dan kegiatan milik sendiri, lengkap dengan tombol pengajuannya. Atasan juga melihat apa yang menunggu keputusannya. Data yang belum ada ditulis belum ada, bukan nol.
+
+**Data pribadi**
+
+- NIK, NPWP, nomor BPJS, alamat, HP, dan email pribadi tampil tersamar. Klik ikon mata untuk membukanya; siapa, kapan, dan alasannya tercatat di **Jejak Akses**, termasuk saat diekspor.
+- **Supaya datanya juga bersandi di database,** isi `HCM_ENCRYPTION_KEY` di `.env`, lalu Administrator menekan **Aktifkan Sandi** di Kebijakan SDM. Simpan salinan kuncinya: tanpa kunci itu datanya tidak bisa dibaca lagi.
+- Rekening gaji baru dipakai setelah disetujui orang lain, tidak pernah oleh pengajunya sendiri.
+
+**Dokumen dan barang kantor**
+
+- Dokumen baru menggantikan yang lama tanpa menghapusnya. Yang hampir habis masa berlakunya diingatkan sendiri.
+- Penyerahan dan pengembalian barang tercatat dengan kondisinya. Satu barang hanya dipegang satu orang.
+
+**Keluar kerja**
+
+1. Klik **Baru** di **Keluar Kerja**, pilih karyawan dan hari terakhirnya.
+2. Periksa yang ditinggalkan: bawahan, pelanggan, prospek, penawaran, pesanan, faktur, pembelian, persetujuan, tiket, proyek, dan tugas.
+3. Pilih penerimanya, lalu alihkan semuanya sekaligus atau satu per satu.
+4. Jadwalkan. Akunnya berakhir pada hari terakhir, dan semua yang sudah selesai tetap atas namanya.
+
+Barang yang belum kembali menahan penyelesaian berkasnya, bukan penutupan akunnya.
+
+**Batasan saat ini**
+
+- Data bersandi tidak bisa dicari menurut isinya, misalnya mencari karyawan dari NIK.
+- Nomor rekening dan status PTKP belum bersandi di database; keduanya dijaga lewat hak akses.
+- Percakapan WhatsApp milik karyawan yang keluar dialihkan di OmniCRM.
+- **Baru diuji dengan data contoh.** Coba aktifkan sandi di salinan database dulu.
+
+## Waktu Kerja
+
+`clickerp_hcm_time` — Absensi dan cuti yang rapi tanpa mengetik ulang.
+
+**Letak:** Absensi ▸ Koreksi Absensi · Absensi ▸ Manajemen ▸ Masalah Absensi dan Impor Mesin Absen · Cuti ▸ Konfigurasi ▸ Isi Hari Libur · Karyawan ▸ Konfigurasi ▸ Kebijakan SDM
+
+**Mesin absen**
+
+1. Isi kode mesin di **Nomor Badge** karyawan; Kode Karyawan juga dikenali.
+2. Unggah CSV-nya di **Impor Mesin Absen**. Kolomnya dikenali dari judulnya.
+3. Lihat hasil pemeriksaannya, lalu klik **Masukkan ke Absensi**.
+
+Berkas yang sama boleh diunggah lagi: yang sudah ada dilewati. Absen yang dicatat orang tidak ditimpa, dan hari yang sudah masuk slip gaji tidak berubah.
+
+**Koreksi dan masalah absensi**
+
+- Karyawan mengajukan jam yang benar, atasannya memutuskan, dan absensinya dibetulkan sendiri. Jam sebelumnya tetap tersimpan.
+- Bawaannya, karyawan tidak bisa mengubah jam absennya langsung. Bisa dimatikan di Kebijakan SDM.
+- Lupa absen keluar, absen berulang, absen saat cuti, dan terlambat berulang muncul di **Masalah Absensi** setiap pagi, lalu hilang sendiri setelah beres.
+
+**Lokasi saat absen** mati secara bawaan. Bila dinyalakan, lokasi dicatat hanya saat tombol absen ditekan dan hanya setelah karyawannya mengizinkan. Izinnya bisa ditarik kapan saja.
+
+**Libur dan cuti**
+
+- Tempel daftar libur dari surat keputusannya di **Isi Hari Libur**. Cuti bersama bisa menjadi libur, memotong cuti tahunan, atau tetap masuk.
+- Hak cuti tahunan dan sisa tahun lalu diberikan sekali klik atau otomatis. Satu orang tidak mungkin mendapat dua kali.
+- Penyetuju diberi tahu bila terlalu banyak anggota tim yang cuti pada hari yang sama.
+
+**Pengganti selama cuti**
+
+Penyetuju memilih penggantinya saat mengajukan cuti; bila kosong, atasannya. Permintaan yang menunggu berpindah ke pengganti, lalu kembali setelah ia masuk. Semua keputusan mencatat siapa yang mewakili siapa. Berlaku untuk semua persetujuan, cuti, lembur, dan koreksi absen. Di luar cuti, isi sendiri di **Persetujuan ▸ Persetujuan Saya ▸ Pengganti Saya**.
+
+**Batasan saat ini**
+
+- Lokasi datang dari perangkat karyawan, jadi bisa dipalsukan. Pakai sebagai petunjuk, bukan bukti tunggal.
+- Belum tersambung langsung ke mesin absen; datanya lewat CSV.
+- Belum dicoba dengan berkas dari mesin sungguhan. Coba satu hari dulu, lalu bandingkan.
+- Daftar libur nasional tidak terisi sendiri, karena keputusannya terbit setiap tahun.
 
 ## Payroll
 

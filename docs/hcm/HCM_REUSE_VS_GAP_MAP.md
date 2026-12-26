@@ -10,6 +10,10 @@ Hasil audit sebelum Smart HCM dibangun, pada kode di commit `60ac678`. Dari 54 k
 
 Tidak ada master karyawan, departemen, jabatan, absensi, cuti, atau aset yang dibuat ulang.
 
+## Berubah saat dibangun
+
+Peta di bawah adalah keadaan saat audit. Satu keputusan berubah: berkas dokumen karyawan disimpan di `hcm.document`, bukan di aplikasi Dokumen, supaya hak dokumen medis dan identitas tidak mengikuti hak folder.
+
 ## Yang ditemukan
 
 - **Data karyawan sudah bertanggal.** Departemen, jabatan, jadwal, kontrak, dan upah tersimpan per versi. Atasan belum.
@@ -50,7 +54,7 @@ Tidak ada master karyawan, departemen, jabatan, absensi, cuti, atau aset yang di
 | Delegasi persetujuan terjadwal | clickerp_approvals: delegasi manual per permintaan (delegated_by_id) | **EXTEND** | `clickerp.approval.delegation; hook clickerp.approval.request._ask_next()`. Penyetuju pengganti dipilih saat permintaan diteruskan; penyetuju asli tetap tercatat. Berlaku untuk Persetujuan umum, gerbang transaksi, dan Pengajuan Syarat Khusus karena semuanya memakai mesin yang sama. | tinggi |
 | Onboarding | hr: mail_activity_plan Onboarding | **EXTEND** | `hcm.checklist (jenis onboarding) di atas mail.activity.plan`. Tahap dan statusnya disimpan; tugas orang tetap aktivitas biasa. Sepuluh tahap, bisa diulang tanpa membuat data ganda. Peran diberikan lewat kartu peran yang ada. | sedang |
 | Offboarding dan pemindai dampak | hr: hr_employee_departure; hr_holidays, hr_maintenance membersihkan cuti dan peralatan | **EXTEND** | `hr.employee.departure; hcm.checklist (jenis offboarding); penyedia dampak di clickerp_roles`. Tiap modul mendaftarkan apa yang masih dipegang orang itu. Peralatan tidak lagi lepas diam-diam sebelum serah terimanya selesai. Riwayat lama tidak diubah. | tinggi |
-| Layanan mandiri karyawan | hr_holidays, hr_attendance, clickerp_payroll (slip sendiri), clickerp_payroll_policy (lembur) | **EXTEND** | `layar Ruang Saya di aplikasi Karyawan`. Satu layar yang membuka data milik sendiri dari modul pemiliknya. Haknya datang dari grup bawaan pengguna baru, bukan dari paket peran, dan tersebar di beberapa aplikasi. | sedang |
+| Layanan mandiri karyawan | hr_holidays, hr_attendance, clickerp_payroll (slip sendiri), clickerp_payroll_policy (lembur) | **EXTEND** | `layar Kepegawaian Saya`. Satu layar yang membuka data milik sendiri dari modul pemiliknya. Haknya datang dari grup bawaan pengguna baru, bukan dari paket peran, dan tersebar di beberapa aplikasi. | sedang |
 | Dashboard SDM | clickerp_dashboard: pandangan SDM | **EXTEND** | `@widget baru di pandangan hr`. Kartu tambahan pada pandangan yang ada | rendah |
 | Playbook SDM | clickerp_insights + clickerp_roles: bidang people, aturan leave_undecided | **EXTEND** | `add_subject/add_fact, RULES di clickerp_roles`. Aturan bawaan tambahan; tingkat 4 tetap ditolak gerbang layar. Jam tenang, tombol henti, batas per orang, dan anti-ganda sudah ada di mesinnya. | sedang |
 | Peran dan izin | clickerp_roles: role_hr, role_hr_manager | **EXTEND** | `grup baru di clickerp_hcm, dibagikan lewat peran yang ada`. Peran lama ditambah; tidak ada peran kembar. Pembagian hak melihat data pribadi menunggu keputusan perusahaan. | tinggi |
@@ -157,7 +161,7 @@ Tidak ada master karyawan, departemen, jabatan, absensi, cuti, atau aset yang di
 
 | Modul | Isi | Gelombang |
 |---|---|---|
-| `clickerp_hcm` | Siklus hidup, data pribadi bersandi, dokumen, serah terima aset, onboarding, offboarding, Ruang Saya | 1 |
+| `clickerp_hcm` | Siklus hidup, data pribadi bersandi, dokumen, serah terima aset, onboarding, offboarding, Kepegawaian Saya | 1 |
 | `clickerp_hcm_time` | Impor dan koreksi absensi, area absen, libur nasional, pemisahan pengaju cuti, pengganti saat cuti | 1 |
 | `clickerp_hcm_payroll` | Verifikasi aturan, tahap pay run, kejanggalan, komisi, kasbon | 2 |
 | `clickerp_hcm_talent` | Penilaian hybrid, beban kerja, keterampilan kritis, pulse, dasbor eksekutif | 3 |

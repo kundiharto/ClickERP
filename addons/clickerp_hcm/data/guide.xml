@@ -237,4 +237,26 @@ Klik “Pindai Ulang” menjelang hari terakhir untuk melihat pekerjaan baru.</f
         <field name="title">Rencana keluar ini dibatalkan</field>
         <field name="body">Karyawannya tetap bekerja. Pekerjaan yang sudah dialihkan tidak kembali sendiri.</field>
     </record>
+    <record id="guide_hcm_onboarding_line" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_onboarding_line</field>
+        <field name="model_id" search="[('model', '=', 'hcm.onboarding.line')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'pending')]</field>
+        <field name="level">action</field>
+        <field name="title">Langkah ini belum selesai</field>
+        <field name="body">Langkah yang diisi dari data karyawan selesai sendiri begitu datanya lengkap.</field>
+        <field name="steps">Klik “Kerjakan” untuk membuka bagian yang harus diisi.
+Langkah lain ditandai lewat “Tandai Selesai”.</field>
+    </record>
+    <record id="guide_hcm_impact" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_impact</field>
+        <field name="model_id" search="[('model', '=', 'hcm.offboarding.impact')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('decision', '=', 'pending'), ('count', '>', 0)]</field>
+        <field name="level">action</field>
+        <field name="title">Pekerjaan ini belum diputuskan</field>
+        <field name="body">Yang sudah selesai tetap atas nama karyawan yang keluar.</field>
+        <field name="steps">Klik “Lihat” untuk memeriksa isinya.
+Pilih penerimanya, lalu klik “Alihkan”. Klik “Biarkan” bila tidak perlu dipindah.</field>
+    </record>
 </odoo>

@@ -13,7 +13,7 @@ CONDITIONAL = [
     ('pi.supplier.quotation', 'Penawaran Pemasok (Sourcing)', 'owner_id', 'negotiation', ['clickerp_pi_core.group_pi_product_admin']),
 ]
 # Tidak pernah bisa dikirim lewat WhatsApp: data SDM, data sistem, serta catatan internal biaya, margin, dan persetujuan.
-DENIED_PREFIXES = ('hr.', 'ir.', 'base.', 'mail.', 'bus.', 'discuss.', 'res.', 'resource.', 'payment.', 'sms.', 'mailing.', 'marketing.', 'rating.', 'website.',
+DENIED_PREFIXES = ('hr.', 'hcm.', 'ir.', 'base.', 'mail.', 'bus.', 'discuss.', 'res.', 'resource.', 'payment.', 'sms.', 'mailing.', 'marketing.', 'rating.', 'website.',
                    'account.analytic.', 'account.loan', 'clickerp.wa.', 'clickerp.ai', 'clickerp.approval', 'clickerp.anomaly', 'clickerp.tax.', 'clickerp.payroll',
                    'clickerp.appraisal', 'clickerp.planning', 'clickerp.ownership', 'clickerp.document.summary', 'clickerp.documents.', 'clickerp.sign',
                    'pi.cost.', 'pi.price.', 'pi.pricing.', 'pi.supplier.', 'pi.verification', 'pi.decision', 'pi.discovery')

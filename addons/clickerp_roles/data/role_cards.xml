@@ -53,12 +53,12 @@
     </record>
     <record id="role_hr" model="res.groups">
         <field name="role_area">SDM</field>
-        <field name="role_allow">Mengurus karyawan, cuti, kehadiran, dan menyiapkan slip gaji.</field>
+        <field name="role_allow">Mengurus karyawan, dokumen, aset, cuti, kehadiran, dan menyiapkan slip gaji.</field>
         <field name="role_deny">Mengubah aturan gaji. Melihat penjualan, pembelian, dan keuangan.</field>
     </record>
     <record id="role_hr_manager" model="res.groups">
         <field name="role_area">SDM</field>
-        <field name="role_allow">Semua pekerjaan SDM, ditambah aturan gaji, perekrutan, dan target kinerja.</field>
+        <field name="role_allow">Semua pekerjaan SDM, ditambah Kebijakan SDM, aturan gaji, perekrutan, dan target kinerja.</field>
         <field name="role_deny">Melihat penjualan, pembelian, dan keuangan.</field>
     </record>
     <record id="role_service" model="res.groups">

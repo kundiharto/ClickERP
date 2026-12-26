@@ -1,0 +1,29 @@
+# Pengujian SDM Terpadu
+
+Yang diuji otomatis, cara menjalankannya, dan yang belum pernah dicoba di kondisi nyata.
+
+[← Kembali ke dokumen](../README.md) · [Arsitektur](ARCHITECTURE.md)
+
+| Kelompok | Tempatnya |
+|---|---|
+| Sandi, rotasi kunci, samaran, jejak akses, ekspor | `clickerp_hcm/tests` |
+| Rekening dua orang, dokumen, aset, masuk dan keluar kerja, isolasi perusahaan | `clickerp_hcm/tests` |
+| CSV, zona WIB, duplikat, koreksi, area, libur, hak cuti, pengganti | `clickerp_hcm_time/tests` |
+| Kepegawaian Saya, termasuk mencoba data orang lain | `clickerp_hcm_time/tests/test_my_space.py` |
+| Pengalihan pekerjaan lintas modul, peran, dashboard, Insights | `clickerp_roles/tests/test_hcm.py` |
+| Rantai pengganti dan pengganti melingkar | `clickerp_approvals/tests` |
+
+Setiap aturan diuji dari dua sisi: yang boleh dan yang ditolak. Semua data ujinya fiktif.
+
+```bash
+odoo -d basis_uji -u clickerp_hcm,clickerp_hcm_time --test-enable --test-tags /clickerp_hcm,/clickerp_hcm_time --stop-after-init
+```
+
+`--test-tags` hanya menjalankan modul yang ikut di `-u` atau `-i`. Jangan memakai database yang sedang dipakai bekerja.
+
+## Belum dicoba di kondisi nyata
+
+- Berkas dari mesin absen sungguhan.
+- Menyandikan database perusahaan yang besar.
+- Lokasi absen dari ponsel di lapangan.
+- Pengiriman email lewat server email sungguhan.

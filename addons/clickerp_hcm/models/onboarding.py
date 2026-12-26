@@ -51,8 +51,8 @@ class HcmOnboarding(models.Model):
 
     employee_id = fields.Many2one('hr.employee', 'Karyawan', required=True, readonly=True, index=True, ondelete='cascade')
     company_id = fields.Many2one('res.company', related='employee_id.company_id', store=True, index=True)
-    department_id = fields.Many2one(related='employee_id.department_id')
-    job_id = fields.Many2one(related='employee_id.job_id')
+    department_id = fields.Many2one(related='employee_id.department_id', string='Departemen')
+    job_id = fields.Many2one(related='employee_id.job_id', string='Jabatan')
     date_start = fields.Date('Mulai', default=fields.Date.context_today, required=True)
     date_due = fields.Date('Target Selesai')
     line_ids = fields.One2many('hcm.onboarding.line', 'onboarding_id', 'Langkah')

@@ -6,7 +6,7 @@
         <field name="arch" type="xml">
             <form string="Dokumen Karyawan">
                 <header>
-                    <button name="action_renew" type="object" string="Perbarui" invisible="not id or not is_latest or not expires" class="btn-primary" groups="hr.group_hr_user"/>
+                    <button name="action_renew" type="object" string="Perbarui" invisible="not id or not is_latest or not expires or state == 'incomplete'" class="btn-primary" groups="hr.group_hr_user"/>
                     <button name="action_open_medical" type="object" string="Buka Berkas" invisible="not medical or not file_name"/>
                     <field name="state" widget="badge" decoration-success="state == 'valid'" decoration-warning="state in ('expiring', 'incomplete')" decoration-danger="state == 'expired'"/>
                 </header>

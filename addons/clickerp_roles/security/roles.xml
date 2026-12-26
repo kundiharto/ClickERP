@@ -125,7 +125,7 @@
         <field name="name">Staf SDM</field>
         <field name="sequence">50</field>
         <field name="privilege_id" ref="privilege_roles"/>
-        <field name="implied_ids" eval="[(4, ref('base.group_user')), (4, ref('hr.group_hr_user')), (4, ref('hr_holidays.group_hr_holidays_user')),
+        <field name="implied_ids" eval="[(4, ref('base.group_user')), (4, ref('hr.group_hr_user')), (4, ref('hr_holidays.group_hr_holidays_user')), (4, ref('hr_attendance.group_hr_attendance_user')),
             (4, ref('clickerp_payroll.group_payroll_user')), (4, ref('clickerp_appraisals.group_appraisal_user')),
             (4, ref('clickerp_performance.group_kpi_capacity')), (4, ref('clickerp_performance.group_kpi_calendars')),
             (4, ref('clickerp_planning.group_planning_user')), (4, ref('clickerp_sign.group_sign_user'))]"/>

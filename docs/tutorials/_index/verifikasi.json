@@ -464,7 +464,7 @@
   "files": {
    "addons/clickerp_payroll/models/payslip_run.py": "2c4866d61d0191a7",
    "addons/clickerp_sign/models/request.py": "0f1dda8c63333595",
-   "docs/modul/sdm.md": "966f71f5dff6f8d1"
+   "docs/modul/sdm.md": "8742cf75b076b0b7"
   }
  },
  "E2E-L3-01": {
@@ -1838,7 +1838,7 @@
    "addons/clickerp_ownership/models/documents.py": "c35a2ffd0b8dafe0",
    "addons/clickerp_ownership/models/history.py": "124251bcc97ae9fe",
    "addons/clickerp_payroll/models/payslip_run.py": "2c4866d61d0191a7",
-   "docs/modul/sdm.md": "966f71f5dff6f8d1"
+   "docs/modul/sdm.md": "8742cf75b076b0b7"
   }
  },
  "E2E-L4-01": {
@@ -2675,7 +2675,226 @@
   },
   "files": {
    "addons/clickerp_planning/models/planning.py": "2c15f579180fd7bb",
-   "addons/clickerp_roles/models/insight_setup.py": "e43d4bc8286b4a01"
+   "addons/clickerp_roles/models/insight_setup.py": "a8ab3c3577a492ce"
+  }
+ },
+ "HRG-L1-04": {
+  "verified_at": "2026-12-26",
+  "screens": {
+   "clickerp_hcm.menu_onboarding": {
+    "menu_path": "Karyawan ▸ Masuk dan Keluar ▸ Masuk Kerja",
+    "route_url": "/odoo/action-clickerp_hcm.action_onboarding",
+    "required_permissions": [
+     "hr.group_hr_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_hr",
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Selesaikan",
+     "Batalkan",
+     "Buka Lagi"
+    ]
+   }
+  },
+  "files": {
+   "addons/clickerp_hcm/models/onboarding.py": "4ad4d652757fd848",
+   "addons/clickerp_hcm/models/policy.py": "5aaf91b6403b1c9f"
+  }
+ },
+ "HRG-L1-05": {
+  "verified_at": "2026-12-26",
+  "screens": {
+   "clickerp_hcm.menu_my_space": {
+    "menu_path": "Kepegawaian Saya",
+    "route_url": "/odoo/kepegawaian-saya",
+    "required_permissions": [
+     "base.group_user"
+    ],
+    "visible_to_roles": [
+     "base.group_user",
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_supply",
+     "clickerp_roles.role_warehouse",
+     "clickerp_roles.role_supply_manager",
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_production",
+     "clickerp_roles.role_production_manager",
+     "clickerp_roles.role_hr",
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_service",
+     "clickerp_roles.role_service_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Muat Ulang"
+    ]
+   },
+   "clickerp_hcm_time.menu_correction": {
+    "menu_path": "Absensi ▸ Koreksi Absensi",
+    "route_url": "/odoo/action-clickerp_hcm_time.action_correction",
+    "required_permissions": [
+     "base.group_user",
+     "hr_attendance.group_hr_attendance_officer",
+     "hr_attendance.group_hr_attendance_own"
+    ],
+    "visible_to_roles": [
+     "base.group_user",
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_supply",
+     "clickerp_roles.role_warehouse",
+     "clickerp_roles.role_supply_manager",
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_production",
+     "clickerp_roles.role_production_manager",
+     "clickerp_roles.role_hr",
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_service",
+     "clickerp_roles.role_service_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Ajukan",
+     "Setujui",
+     "Tolak",
+     "Tarik ke Draf"
+    ]
+   }
+  },
+  "files": {
+   "addons/clickerp_hcm_time/models/correction.py": "71115e73be704542",
+   "addons/clickerp_hcm_time/models/issue.py": "301c93132a892295",
+   "addons/clickerp_hcm_time/models/my_space.py": "5c2049752b71ca74"
+  }
+ },
+ "HRG-L2-08": {
+  "verified_at": "2026-12-26",
+  "screens": {
+   "clickerp_hcm_time.menu_import": {
+    "menu_path": "Absensi ▸ Manajemen ▸ Impor Mesin Absen",
+    "route_url": "/odoo/action-clickerp_hcm_time.action_import",
+    "required_permissions": [
+     "hr_attendance.group_hr_attendance_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_hr",
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Masukkan ke Absensi",
+     "Periksa Ulang",
+     "Unduh Baris Bermasalah"
+    ]
+   }
+  },
+  "files": {
+   "addons/clickerp_hcm_time/models/attendance_import.py": "2a3125e73cce20e0",
+   "addons/clickerp_hcm_time/models/issue.py": "301c93132a892295"
+  }
+ },
+ "HRG-L2-09": {
+  "verified_at": "2026-12-26",
+  "screens": {
+   "clickerp_hcm.menu_bank_change": {
+    "menu_path": "Karyawan ▸ Berkas dan Aset ▸ Perubahan Rekening",
+    "route_url": "/odoo/action-clickerp_hcm.action_bank_change",
+    "required_permissions": [
+     "account.group_account_manager",
+     "hr.group_hr_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_hr",
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Ajukan",
+     "Setujui",
+     "Tolak"
+    ]
+   },
+   "clickerp_hcm.menu_my_space": {
+    "menu_path": "Kepegawaian Saya",
+    "route_url": "/odoo/kepegawaian-saya",
+    "required_permissions": [
+     "base.group_user"
+    ],
+    "visible_to_roles": [
+     "base.group_user",
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_supply",
+     "clickerp_roles.role_warehouse",
+     "clickerp_roles.role_supply_manager",
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_production",
+     "clickerp_roles.role_production_manager",
+     "clickerp_roles.role_hr",
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_service",
+     "clickerp_roles.role_service_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Muat Ulang"
+    ]
+   }
+  },
+  "files": {
+   "addons/clickerp_hcm/models/bank_change.py": "6f57e9cca299b3bf",
+   "addons/clickerp_hcm/models/secret_char.py": "799007d1248f0ab6"
+  }
+ },
+ "HRG-L2-10": {
+  "verified_at": "2026-12-26",
+  "screens": {
+   "clickerp_hcm.menu_document": {
+    "menu_path": "Karyawan ▸ Berkas dan Aset ▸ Dokumen",
+    "route_url": "/odoo/action-clickerp_hcm.action_document",
+    "required_permissions": [
+     "hr.group_hr_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_hr",
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Perbarui",
+     "Buka Berkas"
+    ]
+   }
+  },
+  "files": {
+   "addons/clickerp_hcm/models/document.py": "f9fcc924ff094857",
+   "addons/clickerp_hcm/models/reminder.py": "2e5cf4b3913cab34"
   }
  },
  "HRG-L3-01": {
@@ -2777,6 +2996,90 @@
    "addons/clickerp_payroll_id/__manifest__.py": "06441daf9608e6b3"
   }
  },
+ "HRG-L3-04": {
+  "verified_at": "2026-12-26",
+  "screens": {
+   "clickerp_hcm.menu_handover": {
+    "menu_path": "Karyawan ▸ Berkas dan Aset ▸ Serah Terima Aset",
+    "route_url": "/odoo/action-clickerp_hcm.action_handover",
+    "required_permissions": [
+     "hr.group_hr_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_hr",
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Catat Kembali",
+     "Lepas Kewajiban"
+    ]
+   },
+   "clickerp_hcm.menu_offboarding": {
+    "menu_path": "Karyawan ▸ Masuk dan Keluar ▸ Keluar Kerja",
+    "route_url": "/odoo/action-clickerp_hcm.action_offboarding",
+    "required_permissions": [
+     "hr.group_hr_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_hr",
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Lanjut",
+     "Jadwalkan Keluar",
+     "Kembali",
+     "Pindai Ulang",
+     "Batalkan"
+    ]
+   }
+  },
+  "files": {
+   "addons/clickerp_hcm/models/asset.py": "8886020e655a8729",
+   "addons/clickerp_hcm/models/departure.py": "641f724090738e8d",
+   "addons/clickerp_hcm/models/offboarding.py": "6681920d67ebe967"
+  }
+ },
+ "HRG-L4-02": {
+  "verified_at": "2026-12-26",
+  "screens": {
+   "clickerp_hcm.menu_policy": {
+    "menu_path": "Karyawan ▸ Konfigurasi ▸ Kebijakan SDM",
+    "route_url": "/odoo/action-clickerp_hcm.action_policy",
+    "required_permissions": [
+     "hr.group_hr_manager"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": []
+   },
+   "clickerp_roles.menu_clickerp_settings_hcm": {
+    "menu_path": "Pengaturan ▸ ClickERP ▸ Kebijakan SDM",
+    "route_url": "/odoo/action-clickerp_hcm.action_policy",
+    "required_permissions": [
+     "hr.group_hr_manager"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": []
+   }
+  },
+  "files": {
+   "addons/clickerp_hcm/models/policy.py": "5aaf91b6403b1c9f",
+   "addons/clickerp_hcm/views/policy_views.xml": "15c53641d37bd74b",
+   "addons/clickerp_hcm_time/views/policy_views.xml": "9e11361d3cc07bbd"
+  }
+ },
  "ITM-L1-02": {
   "verified_at": "2026-12-26",
   "screens": {
@@ -2815,8 +3118,8 @@
    }
   },
   "files": {
-   "addons/clickerp_roles/views/settings_menu.xml": "896616659d576de1",
-   "docs/IZIN_DAN_PERAN.md": "d9a247ec31470d8f"
+   "addons/clickerp_roles/views/settings_menu.xml": "90f8c7436e939b77",
+   "docs/IZIN_DAN_PERAN.md": "70d22db9d4ed216d"
   }
  },
  "ITM-L3-01": {
@@ -3184,7 +3487,7 @@
   },
   "files": {
    "addons/clickerp_performance/models/adjustment.py": "8b488e0977196021",
-   "docs/modul/sdm.md": "966f71f5dff6f8d1"
+   "docs/modul/sdm.md": "8742cf75b076b0b7"
   }
  },
  "PRD-L1-01": {
@@ -3557,7 +3860,7 @@
   },
   "files": {
    "addons/clickerp_insights/static/src/workspace/workspace.js": "97f9584b95bf7ddf",
-   "addons/clickerp_roles/models/insight_setup.py": "e43d4bc8286b4a01"
+   "addons/clickerp_roles/models/insight_setup.py": "a8ab3c3577a492ce"
   }
  },
  "PUR-L3-01": {

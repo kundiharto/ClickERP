@@ -141,17 +141,17 @@ class HcmAttendanceImport(models.Model):
             number, code = first_row[employee, day]
             start, stop = to_utc(found[0], tz), to_utc(found[-1], tz) if len(found) > 1 else False
             line = {'row': number, 'code': code[:64], 'employee_id': employee.id, 'date': day, 'check_in': start, 'check_out': stop, 'state': 'ready', 'message': False}
-            old = existing.get(day)
+            old = existing[day]._hcm_spans()
             if start > now or (stop and stop > now):
                 line.update(state='error', message=self.env._('Waktunya belum terjadi. Periksa jam mesin atau urutan tanggalnya.'))
-            elif old and any(abs(o.check_in - start) <= SAME and (not stop or o.check_out and abs(o.check_out - stop) <= SAME) for o in old):
+            elif old and any(abs(began - start) <= SAME and (not stop or ended and abs(ended - stop) <= SAME) for _row, began, ended in old):
                 line.update(state='duplicate', message=self.env._('Sudah tercatat.'))
             elif day in paid:
                 line.update(state='error', message=self.env._('Hari ini sudah masuk slip gaji. Selisihnya diurus lewat slip berikutnya.'))
-            elif old and len(old) == 1 and (not old.check_out or old.hcm_single) and abs(old.check_in - start) <= SAME and stop:
-                line.update(attendance_id=old.id, message=self.env._('Melengkapi absen masuk yang belum punya jam keluar.'))
+            elif len(old) == 1 and not old[0][2] and abs(old[0][1] - start) <= SAME and stop:
+                line.update(attendance_id=old[0][0].id, message=self.env._('Melengkapi absen masuk yang belum punya jam keluar.'))
             elif old:
-                clock = ', '.join(f"{to_local(o.check_in, tz):%H.%M}–{to_local(o.check_out, tz):%H.%M}" if o.check_out else f'{to_local(o.check_in, tz):%H.%M}–?' for o in old)
+                clock = ', '.join(f"{to_local(began, tz):%H.%M}–{to_local(ended, tz):%H.%M}" if ended else f'{to_local(began, tz):%H.%M}–?' for _row, began, ended in old)
                 line.update(state='duplicate', message=self.env._('Sudah ada absensi lain hari itu (%s), jadi dibiarkan.', clock))
             elif not stop:
                 line['message'] = self.env._('Hanya satu kali absen. Dimasukkan, lalu muncul di Masalah Absensi.')

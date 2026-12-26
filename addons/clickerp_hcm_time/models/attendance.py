@@ -16,6 +16,24 @@ class HrAttendance(models.Model):
     hcm_area = fields.Selection([('inside', 'Di Area'), ('outside', 'Di Luar Area'), ('unknown', 'Lokasi Tidak Diketahui')], 'Area Absen', readonly=True, copy=False)
     hcm_area_id = fields.Many2one('hcm.work.area', 'Tempat', readonly=True, copy=False, ondelete='set null')
 
+    def _hcm_spans(self):
+        """[(catatan induk, masuk, keluar)] menurut jam masuk. Aturan waktu memecah satu kehadiran menjadi jam biasa dan lembur;
+        di sini pecahannya disatukan lagi. Keluar kosong berarti belum absen keluar atau hanya sekali absen."""
+        spans = []
+        for parts in self.grouped(lambda r: r._hcm_source()).items():
+            source, own = parts[0], parts[1].filtered(lambda r: r.time_rule_id.threshold_operator != 'less_than')
+            own |= source
+            stop = False if source.hcm_single or not all(r.check_out for r in own) else max(own.mapped('check_out'))
+            spans.append((source, min(own.mapped('check_in')), stop))
+        return sorted(spans, key=lambda span: span[1])
+
+    def _hcm_source(self):
+        self.ensure_one()
+        row = self
+        while row.source_attendance_id:
+            row = row.source_attendance_id
+        return row
+
     def _hcm_check_own_edit(self, vals_list, creating=False):
         """Absen sendiri hanya dicatat pada saat terjadinya. Selebihnya lewat Koreksi Absensi."""
         user = self.env.user
@@ -89,7 +107,7 @@ class HrEmployee(models.Model):
             status, area, meters = person._hcm_locate(policy, *((geo.get('latitude'), geo.get('longitude')) if agreed else (None, None)))
             if policy.area_rule == 'block' and status != 'inside':
                 if not agreed:
-                    raise UserError(self.env._('Absen dicocokkan dengan tempat kerja. Setujui dulu pencatatan lokasi di Ruang Saya, lalu coba lagi.'))
+                    raise UserError(self.env._('Absen dicocokkan dengan tempat kerja. Setujui dulu pencatatan lokasi di Kepegawaian Saya, lalu coba lagi.'))
                 if status == 'unknown':
                     raise UserError(self.env._('Lokasi Anda tidak terbaca. Izinkan peramban memakai lokasi, lalu coba lagi. Bila tetap gagal, buat Koreksi Absensi.'))
                 raise UserError(self.env._('Anda berada sekitar %(meters)s meter dari %(place)s, di luar area absen. Bila sedang bertugas di luar, buat Koreksi Absensi.', meters=meters, place=area.name))
@@ -98,7 +116,7 @@ class HrEmployee(models.Model):
         checking_in = person.attendance_state != 'checked_in'
         notification = super()._attendance_action_change(geo, check_in_image_data)
         if status:
-            row = self.env['hr.attendance'].sudo().search([('employee_id', '=', self.id)], order='check_in desc', limit=1)
+            row = self.env['hr.attendance'].sudo().search([('employee_id', '=', self.id), ('source_attendance_id', '=', False)], order='check_in desc', limit=1)
             if checking_in or status == 'outside':
                 row.write({'hcm_area': status, 'hcm_area_id': area.id})
             if status == 'outside' and not notification:

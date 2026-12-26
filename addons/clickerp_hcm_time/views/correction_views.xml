@@ -23,8 +23,8 @@
                             <field name="before" invisible="state != 'approved'"/>
                         </group>
                         <group>
-                            <field name="hour_in" string="Seharusnya Masuk" widget="float_time" readonly="state != 'draft'"/>
-                            <field name="hour_out" string="Seharusnya Keluar" widget="float_time" readonly="state != 'draft'"/>
+                            <field name="hour_in" string="Seharusnya Masuk" widget="float_time" options="{'numeric': true}" readonly="state != 'draft'"/>
+                            <field name="hour_out" string="Seharusnya Keluar" widget="float_time" options="{'numeric': true}" readonly="state != 'draft'"/>
                             <field name="reason" readonly="state != 'draft'" placeholder="Misalnya mesin absen mati"/>
                             <field name="approver_id"/>
                             <field name="refuse_reason" readonly="not can_decide" invisible="not can_decide and not refuse_reason"/>
@@ -42,7 +42,7 @@
         <field name="arch" type="xml">
             <list>
                 <header><button name="action_approve" type="object" string="Setujui"/></header>
-                <field name="date"/><field name="employee_id" widget="many2one_avatar_employee"/><field name="hour_in" widget="float_time"/><field name="hour_out" widget="float_time"/><field name="reason"/><field name="approver_id" optional="show"/>
+                <field name="date"/><field name="employee_id" widget="many2one_avatar_employee"/><field name="hour_in" widget="float_time" options="{'numeric': true}"/><field name="hour_out" widget="float_time" options="{'numeric': true}"/><field name="reason"/><field name="approver_id" optional="show"/>
                 <field name="state" widget="badge" decoration-info="state == 'submitted'" decoration-success="state == 'approved'" decoration-danger="state == 'refused'"/>
             </list>
         </field>

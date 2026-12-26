@@ -55,6 +55,8 @@ export const CLICKERP = {
   clickerp_account_reports: ['Laporan keuangan', 'aplikasi/laporan-dan-tutup-buku'],
   clickerp_account_reports_extra: ['Arus kas dan laporan pajak', 'aplikasi/laporan-dan-tutup-buku'],
   clickerp_account_closing: ['Penutupan tahunan', 'aplikasi/laporan-dan-tutup-buku'],
+  clickerp_hcm: ['SDM Terpadu', 'aplikasi/karyawan'],
+  clickerp_hcm_time: ['Waktu Kerja', 'aplikasi/absensi-dan-cuti'],
   clickerp_payroll: ['Payroll', 'aplikasi/payroll'],
   clickerp_payroll_policy: ['Kebijakan penggajian', 'aplikasi/payroll'],
   clickerp_payroll_id: ['Payroll Indonesia', 'aplikasi/payroll'],

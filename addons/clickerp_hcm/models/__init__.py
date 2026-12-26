@@ -10,3 +10,4 @@ from . import asset
 from . import onboarding
 from . import offboarding
 from . import departure
+from . import my_space

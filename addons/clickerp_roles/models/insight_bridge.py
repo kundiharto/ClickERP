@@ -111,7 +111,9 @@ class InsightEngine(models.AbstractModel):
 
     @api.model
     def _stand_ins(self, user):
-        return super()._stand_ins(user) | (self._managers(user) if self._away(user) else self.env['res.users'])
+        """Pengganti persetujuan yang sedang berlaku didahulukan; bila tidak ada dan orangnya cuti, atasannya."""
+        chosen = self.env['clickerp.approval.delegation'].sudo()._resolve(user)[0] - user
+        return super()._stand_ins(user) | (chosen or (self._managers(user) if self._away(user) else self.env['res.users']))
 
     @api.model
     def _scopes(self, user):

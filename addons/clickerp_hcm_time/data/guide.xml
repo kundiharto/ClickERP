@@ -131,4 +131,15 @@ Klik “Biarkan” bila memang sudah benar.</field>
         <field name="body">Klik “Buka Lagi” bila ternyata perlu dibetulkan.</field>
         <field name="highlight_buttons">action_reopen</field>
     </record>
+    <record id="guide_hcm_import_line_error" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_import_line_error</field>
+        <field name="model_id" search="[('model', '=', 'hcm.attendance.import.line')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'error')]</field>
+        <field name="level">warning</field>
+        <field name="title">Baris ini tidak akan dimasukkan</field>
+        <field name="body">Alasannya tertulis di Keterangan. Baris lain tetap bisa dimasukkan.</field>
+        <field name="steps">Betulkan data karyawannya atau berkasnya.
+Kembali ke impornya, lalu periksa ulang.</field>
+    </record>
 </odoo>

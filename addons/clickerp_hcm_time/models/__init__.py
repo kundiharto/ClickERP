@@ -7,3 +7,4 @@ from . import holiday
 from . import entitlement
 from . import leave
 from . import delegation
+from . import my_space

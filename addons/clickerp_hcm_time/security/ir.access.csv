@@ -8,6 +8,7 @@ access_correction_self,Koreksi milik sendiri,hcm.attendance.correction,base.grou
 access_correction_team,Koreksi bawahan,hcm.attendance.correction,base.group_user,crud,"[('approver_id', '=', user.id)]"
 access_correction_acting,Koreksi yang diputuskan mewakili,hcm.attendance.correction,base.group_user,ru,"[('can_decide', '=', True)]"
 access_issue_officer,Masalah absensi petugas,hcm.attendance.issue,hr_attendance.group_hr_attendance_user,ru,
+access_issue_self,Masalah absensi sendiri,hcm.attendance.issue,base.group_user,r,"[('employee_id.user_id', '=', user.id)]"
 access_holiday_load,Isi hari libur,hcm.holiday.load,hr.group_hr_manager,crud,
 access_holiday_load_line,Hari libur terbaca,hcm.holiday.load.line,hr.group_hr_manager,crud,
 access_leave_acting,Cuti yang diputuskan mewakili,hr.leave,base.group_user,ru,"[('hcm_acting', '=', True), ('employee_id.user_id', '!=', user.id)]"

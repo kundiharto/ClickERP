@@ -74,11 +74,13 @@
 
 | Modul | Dokumen |
 |---|---|
+| `clickerp_hcm` | [SDM Terpadu](modul/sdm.md#sdm-terpadu) · [arsitektur](hcm/ARCHITECTURE.md), [pemilik data](hcm/DATA_OWNERSHIP.md), [titik sambung](hcm/INTEGRATION_MAP.md), [keamanan](hcm/SECURITY_MODEL.md), dan [pengujian](hcm/TEST_STRATEGY.md) |
+| `clickerp_hcm_time` | [Waktu Kerja](modul/sdm.md#waktu-kerja) |
 | `clickerp_payroll` | [Payroll](modul/sdm.md#payroll) |
 | `clickerp_payroll_policy` | [Kebijakan Penggajian](modul/sdm.md#kebijakan-penggajian) |
 | `clickerp_appraisals` | [Penilaian Kinerja](modul/sdm.md#penilaian-kinerja) |
 | `clickerp_performance` | [Kinerja Kerja](modul/sdm.md#kinerja-kerja) · [rumus, arsitektur, dan API](work-performance.md) |
-| Smart HCM (rancangan) | [Peta yang dipakai, dikembangkan, dan dibuat baru](hcm/HCM_REUSE_VS_GAP_MAP.md) |
+| SDM Terpadu (audit awal) | [Peta yang dipakai, dikembangkan, dan dibuat baru](hcm/HCM_REUSE_VS_GAP_MAP.md) |
 
 ## Manufaktur, gudang, dan mutu
 

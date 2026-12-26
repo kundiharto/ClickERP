@@ -22,12 +22,14 @@
         <field name="name">resource.calendar.leaves.list.hcm</field>
         <field name="model">resource.calendar.leaves</field>
         <field name="inherit_id" ref="hr_holidays.resource_calendar_leaves_tree_inherit"/>
-        <field name="arch" type="xml"><xpath expr="//field[@name='name']" position="after"><field name="hcm_kind"/><field name="hcm_source" optional="show"/></xpath></field>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after"><field name="hcm_kind"/><field name="hcm_source" optional="show"/></xpath></field>
     </record>
     <record id="view_allocation_list" model="ir.ui.view">
         <field name="name">hr.leave.allocation.list.hcm</field>
         <field name="model">hr.leave.allocation</field>
         <field name="inherit_id" ref="hr_holidays.hr_leave_allocation_view_tree"/>
-        <field name="arch" type="xml"><xpath expr="//field[@name='employee_id']" position="after"><field name="hcm_kind" optional="hide"/></xpath></field>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='employee_id']" position="after"><field name="hcm_kind" optional="hide"/></xpath></field>
     </record>
 </odoo>

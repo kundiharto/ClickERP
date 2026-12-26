@@ -1,0 +1,7 @@
+.o_hcm_my_space {
+    .o_hcm_grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 1rem;
+    }
+}

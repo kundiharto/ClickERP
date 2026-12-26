@@ -1,3 +1,23 @@
+# PR_TERAKHIR — SDM Terpadu, Gelombang 1 (`clickerp_hcm`, `clickerp_hcm_time`, `clickerp_approvals`, `clickerp_roles`)
+
+**Ada di cabang `feat/smart-hcm-integrated`. Belum digabung dan belum dipasang di server.**
+
+Urusan karyawan dari hari pertama sampai hari terakhir kini di satu tempat, tanpa data karyawan kedua: semuanya menempel di Karyawan, Kehadiran, dan Cuti yang sudah dipakai.
+
+- **Kebijakan SDM** berisi semua aturan perusahaan, per perusahaan, dengan panduan pengaturan tujuh langkah. Tidak ada aturan perusahaan yang ditanam di kode.
+- **Data pribadi** (KTP, NPWP, BPJS, dan sejenisnya) tampil tersamar. Yang membukanya tercatat di Jejak Akses.
+- **Dokumen dan aset.** Dokumen punya versi dan pengingat habis berlaku. Barang kantor diserahkan dan dikembalikan dengan catatan.
+- **Rekening gaji** diganti lewat pengajuan yang diperiksa orang lain. Karyawan bisa mengajukannya sendiri.
+- **Masuk dan keluar kerja.** Langkahnya selesai sendiri mengikuti data. Pekerjaan orang yang keluar dipindai di semua modul, lalu dialihkan, sebelum akunnya ditutup.
+- **Absensi dan cuti.** Impor mesin absen, koreksi lewat atasan, daftar masalah absensi, area absen, hak cuti tahunan, dan hari libur.
+- **Pengganti penyetuju.** Selama seseorang cuti, permintaan yang menunggunya diputuskan penggantinya, lalu kembali sendiri.
+- **Kepegawaian Saya** untuk setiap karyawan, **dasbor SDM**, dan lima kartu Insights.
+- **Hasil tes:** 155 dari 155 tes SDM, panduan, dan aturan tampilan lulus di database yang memuat hampir semua modul. Dalam uji yang lebih lebar (842 tes), yang masih gagal hanya tes yang juga gagal tanpa perubahan ini di database kosong.
+- **Dicoba di layar** dengan akun Manajer SDM, Keuangan, atasan, dan karyawan: panduan pengaturan sampai selesai, membuka data tersamar, impor mesin absen, koreksi, dokumen, aset, ganti rekening, masuk kerja, dan keluar kerja.
+- **Belum diuji:** berkas dari mesin absen sungguhan, sandi database dengan kunci sungguhan, dan pengajuan cuti dari Kepegawaian Saya di layar.
+- **Batasan:** lokasi absen dari peramban bisa dipalsukan, jadi hanya petunjuk. Data yang bersandi tidak bisa dicari. Nomor rekening dan status PTKP tersamar, tetapi tidak bersandi. Jumlah percakapan WhatsApp orang yang keluar dilihat di OmniCRM.
+- **Pemasangan:** cadangkan database, lalu `-i clickerp_hcm,clickerp_hcm_time -u clickerp_approvals,clickerp_roles,clickerp_dashboard,clickerp_help` dan mulai ulang server. Data karyawan yang ada tidak diubah. Sandi database memerlukan `HCM_ENCRYPTION_KEY` di `.env` dan baru aktif setelah Administrator menyalakannya.
+
 # PR_TERAKHIR — Stock Status mengikuti stok, hari indent menjadi tanggal kirim (`clickerp_quotation`)
 
 Penawaran bisa menulis Ready untuk barang yang sudah dipesan pelanggan lain, dan "Indent 45 hari" dijadwalkan kirim hari itu juga. Keduanya diperbaiki tanpa tombol tambahan.

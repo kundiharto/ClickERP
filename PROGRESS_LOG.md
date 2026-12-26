@@ -280,3 +280,12 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - **Payroll ✅** Gaji terakhir karyawan yang diarsipkan dan prorata menurut gaji tiap hari.
 - **Migrasi:** kolom baru saja, tanpa skrip.
 - **Pelajaran:** lokasi di bawah gudang selalu terhitung siap jual, jadi karantina harus di luar gudang. Jumlah barang jadi baru ditulis ulang saat order produksi diposting, sehingga penahan harus berada di pindahan stoknya, bukan hanya di tombolnya. Pindahan yang digabung sudah terhapus saat `_action_confirm` selesai. Arsip tanpa tanggal keluar tidak boleh dianggap masih bekerja, karena akan digaji penuh terus-menerus.
+
+## 2026-12-26 — SDM Terpadu, Gelombang 1 (`clickerp_hcm`, `clickerp_hcm_time`), branch `feat/smart-hcm-integrated`
+
+- **Data pribadi ✅** Tampil tersamar, dibuka lewat ikon mata, dan pembukaannya tercatat. Sandi database aktif setelah kuncinya dipasang.
+- **Dokumen, aset, dan rekening ✅** Dokumen berversi dengan pengingat, serah terima barang, dan perubahan rekening yang diperiksa orang kedua.
+- **Waktu kerja ✅** Impor mesin absen, koreksi, masalah absensi, area absen, hak cuti, dan hari libur.
+- **Masuk dan keluar ✅** Langkahnya selesai sendiri dari data. Pekerjaan yang ditinggalkan dipindai di semua modul lalu dialihkan.
+- **Kebijakan SDM ✅** Semua aturan perusahaan di satu menu, dengan panduan pengaturan langkah demi langkah.
+- **Pelajaran:** aturan jam kerja memecah satu kehadiran menjadi beberapa baris absensi, jadi hitungan dan koreksi harus membaca kehadirannya, bukan barisnya. Pengganti kehilangan hak baca begitu keputusannya selesai, sehingga langkah sesudah keputusan perlu dijalankan sistem. Widget isian buatan sendiri harus menyerahkan ketikannya sebelum formulir disimpan, kalau tidak pintasan simpan melewatkannya.

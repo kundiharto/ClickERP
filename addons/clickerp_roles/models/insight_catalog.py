@@ -474,10 +474,29 @@ add_subject('pi.publication', label='Publikasi', domain='marketing', base=[('sta
 add_fact('pi.publication', 'planned', 'Rencana terbit', 'date', path='planned_date')
 
 # ---------------------------------------------------------------------- SDM. Jenis cuti dan alasannya sengaja tidak didaftarkan.
+def contract_decided(employee):
+    """Sudah ada kontrak lanjutan, atau sudah dijadwalkan keluar."""
+    person = employee.sudo()
+    end = person.contract_date_end
+    return bool(person.departure_id or end and any(v.contract_date_start and v.contract_date_start > end for v in person.version_ids))
+
+
 add_subject('hr.leave', label='Pengajuan Cuti', domain='people', name=lambda r: 'Cuti ' + (r.sudo().employee_id.name or ''), base=[('state', 'in', ('confirm', 'validate1'))], people={
     'owner': lambda r: r.employee_id.user_id, 'approver': lambda r: r._get_responsible_for_approval()})
 add_fact('hr.leave', 'starts', 'Mulai cuti', 'date', path='request_date_from')
 add_fact('hr.leave', 'length', 'Lama cuti (hari)', 'days', path='number_of_days')
+add_fact('hr.leave', 'waiting', 'Menunggu keputusan (hari)', 'days', compute=each(lambda r: days_since(r, r.create_date)))
+add_subject('hr.employee', label='Karyawan', domain='people', base=[('active', '=', True)], people={'owner': lambda r: r.hr_responsible_id})
+add_fact('hr.employee', 'contract_end', 'Akhir kontrak', 'date', path='contract_date_end')
+add_fact('hr.employee', 'contract_decided', 'Kelanjutan kontrak sudah diputuskan', 'boolean', compute=each(contract_decided))
+add_fact('hr.employee', 'probation_end', 'Akhir masa percobaan', 'date', path='trial_date_end')
+add_subject('hcm.attendance.issue', label='Masalah Absensi', domain='people', base=[('state', '=', 'open')], people={'owner': lambda r: r.employee_id.user_id})
+add_fact('hcm.attendance.issue', 'kind', 'Masalah', 'selection', path='kind')
+add_fact('hcm.attendance.issue', 'day', 'Tanggal', 'date', path='date')
+add_fact('hcm.attendance.issue', 'age', 'Umur masalah (hari)', 'days', compute=each(lambda r: (today(r) - r.date).days))
+add_subject('hcm.asset.handover', label='Barang Kantor', domain='people', base=[('state', '=', 'held')], people={'owner': lambda r: r.employee_id.user_id})
+add_fact('hcm.asset.handover', 'asset', 'Barang', 'text', path='equipment_id.name')
+add_fact('hcm.asset.handover', 'due', 'Harus kembali', 'date', path='date_due')
 add_subject('hr.expense', label='Pengeluaran Karyawan', domain='people', base=[('state', 'in', ('draft', 'submitted', 'approved'))], amount='total', people={
     'owner': lambda r: r.employee_id.user_id, 'approver': lambda r: r.manager_id})
 add_fact('hr.expense', 'total', 'Nilai', 'money', path='total_amount')

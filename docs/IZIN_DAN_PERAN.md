@@ -117,6 +117,19 @@ Product Intelligence menambah grup **PI — …** (Penjualan, Purchasing, Verifi
 
 **Kinerja Kerja** (`clickerp_performance`): setiap karyawan hanya melihat datanya sendiri. Atasan otomatis melihat bawahan langsung dan tidak langsung serta mengatur kapasitas timnya, dan kehilangan hak itu saat tidak lagi menjadi atasan; jangan mengisi grupnya manual. Staf SDM mengelola kapasitas dan kalender. Manajer SDM melihat seluruh perusahaan, menyetujui target, memutuskan koreksi, dan mengelola penilaian. Kebijakan dan penguncian periode ada pada Direktur atau Pemilik dan Administrator ClickERP. **Tidak ada yang bisa memutuskan koreksi untuk dirinya sendiri.** Tabel izinnya ada di [work-performance.md](work-performance.md#9-izin).
 
+**SDM Terpadu dan Waktu Kerja** (`clickerp_hcm`, `clickerp_hcm_time`) tidak menambah kelompok peran baru. Haknya mengikuti peran yang ada dan bisa digeser di **Karyawan ▸ Konfigurasi ▸ Kebijakan SDM**:
+
+| Kemampuan | Bawaannya dipegang |
+|---|---|
+| Melihat data sendiri | Setiap karyawan, lewat Kepegawaian Saya |
+| Memutuskan cuti, lembur, dan koreksi absen tim | Atasan langsung, atau penggantinya selama ia cuti. Tidak pernah untuk diri sendiri |
+| Mengurus data karyawan, dokumen, dan barang kantor | Staf SDM dan Manajer SDM |
+| Membuka data pribadi lengkap | Staf SDM dan Manajer SDM; setiap pembukaan tercatat |
+| Menyetujui perubahan rekening | Manajer SDM atau Manajer Keuangan, selama bukan pengajunya |
+| Mengubah Kebijakan SDM dan membaca Jejak Akses | Manajer SDM |
+
+Asisten AI, Sambungan Aplikasi AI, dan WhatsApp tidak bisa membaca data modul ini.
+
 **Laporan Penjualan** (`clickerp_sales_marketing_report`): setiap sales hanya melihat hasilnya sendiri. Ketua tim penjualan melihat timnya dan atasan melihat bawahannya, otomatis. Seluruh perusahaan, target, dan ekspor ada pada Manajer Penjualan; penguncian periode ada pada Direktur atau Pemilik dan Administrator ClickERP. Laba kotor mengikuti hak lihat biaya, jadi Manajer Penjualan dan **Direktur atau Pemilik melihatnya**. Telusur dokumen menampilkan nomor, pelanggan, tanggal, dan nilai; membuka dokumennya tetap memerlukan hak atas dokumen itu. Tabel izinnya ada di [laporan-penjualan.md](laporan-penjualan.md#7-izin).
 
 **Sambungan Aplikasi AI** (`clickerp_mcp`) menambah grup **Pengguna Sambungan AI**. Grup ini tidak ada di paket peran mana pun dan tidak dimiliki Administrator secara otomatis, karena pemegangnya dapat mengirim data yang boleh ia baca ke penyedia AI luar. Aplikasi yang tersambung memakai hak pemiliknya; hanya pemilik dan `base.group_system` yang melihat dan mencabut koneksinya.
