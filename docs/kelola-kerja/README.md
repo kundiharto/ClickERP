@@ -56,6 +56,8 @@ Linimasa, tanggal mulai, dan batas tugas per tahap **mati sejak awal**. Nyalakan
 | Pembuat tugas | Harus boleh membaca dokumennya. Menaruh tugas di proyek selain Tindak Lanjut perlu hak aplikasi Proyek |
 | Administrator Proyek | Mengelola semua proyek terbuka, dan proyek tertutup yang ia ikuti sebagai anggota tim |
 | Administrator ClickERP | Mengelola semua proyek, termasuk yang tertutup |
+| Pengelola proyek tanpa hak Penjualan | Memilih baris pesanan untuk proyeknya. Order penjualannya tidak ikut diubah, dan pesanan yang ditagih ulang tidak ditampilkan |
+| Pemegang **PI — Boleh Melihat Harga Beli & Margin** | Melihat perkiraan biaya proyek |
 | Rekan lain | Tidak melihat tugas di proyek Tindak Lanjut yang bukan urusannya. Nama dokumen hanya tampil bagi yang berhak membacanya |
 
 ### Proyek tertutup

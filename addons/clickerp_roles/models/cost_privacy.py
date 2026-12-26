@@ -2,6 +2,8 @@
 
 Hak dipasang pada field, jadi berlaku di semua pintu: layar, RPC, filter, pengelompokan, ekspor, dan spreadsheet.
 Perhitungan di server tetap memakai angka aslinya lewat sudo."""
+from lxml import etree
+
 from odoo import api, fields, models
 from odoo.tools.translate import code_translations
 
@@ -171,6 +173,31 @@ class SaleOrderLine(models.Model):
     def _prepare_template_line_values(self):
         vals = super(SaleOrderLine, self.sudo())._prepare_template_line_values()
         return self.env['sale.order.template.line']._without_hidden_cost(vals)
+
+
+class ProjectProject(models.Model):
+    _inherit = 'project.project'
+
+    # Milik `sale_project_margin`, yang tidak selalu terpasang. Tanpa modul itu keduanya tidak tampil di mana pun dan nilainya nol.
+    estimated_cost = fields.Monetary(compute='_compute_estimated_cost', export_string_translation=False, groups=COST)
+    estimated_cost_ratio = fields.Float(compute='_compute_estimated_cost', export_string_translation=False, groups=COST)
+
+    def _compute_estimated_cost(self):
+        compute = getattr(super(), '_compute_estimated_cost', None)
+        if compute:
+            return compute()
+        self.estimated_cost = self.estimated_cost_ratio = 0
+        return None
+
+    @api.model
+    def _get_view(self, view_id=None, view_type='form', **options):
+        """Tanpa hak biaya, tombolnya ikut hilang; kalau tidak, yang tersisa hanya tombol kosong."""
+        arch, view = super()._get_view(view_id, view_type, **options)
+        for button in arch.xpath("//button[@name='action_estimated_margin']"):
+            box = etree.Element('t', groups=COST)
+            button.addprevious(box)
+            box.append(button)
+        return arch, view
 
 
 class SaleOrderTemplateLine(models.Model):

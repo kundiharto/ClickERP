@@ -330,6 +330,56 @@ class TestRoleGaps(RoleGapCommon):
         with self.assertRaises(AccessError):
             Union.with_user(sales).check_access('read')
 
+    # ------------------------------------------------------------------ Manajer Layanan
+    def test_45_service_manager_runs_projects_without_sales_rights(self):
+        """Proyek dan tugas bisa dibuat lewat formulir tanpa hak Penjualan, juga di instalasi yang memasang `sale_project`."""
+        user = self._role('service_manager', 'role_service_manager')
+        self.assertFalse(user.has_group('sales_team.group_sale_salesman'))
+        with Form(self.env['project.project'].with_user(user)) as form:
+            form.name = 'Proyek Layanan'
+        project = form.record
+        self.assertEqual(project.name, 'Proyek Layanan')
+        if 'allow_billable' in project._fields:
+            with Form(project) as form:
+                form.allow_billable = True
+                form.partner_id = self.env['res.partner'].with_user(user).create({'name': 'Pelanggan Layanan'})
+            self.assertTrue(project.partner_id)
+        with Form(self.env['project.task'].with_user(user).with_context(default_project_id=project.id)) as form:
+            form.name = 'Tugas Layanan'
+        self.assertEqual(form.record.project_id, project)
+
+    def test_46_project_forecast_cost_needs_the_cost_right(self):
+        """Penjualan sekaligus Manajer Layanan membuka proyek tanpa melihat perkiraan biayanya (`sale_project_margin`)."""
+        Project = self.env['project.project']
+        both = self._role('sales_service', 'role_sales', 'role_service_manager')
+        holder = self._role('sales_service_cost', 'role_sales', 'role_service_manager', 'clickerp_pi_core.group_pi_cost')
+        names = ('estimated_cost', 'estimated_cost_ratio')
+        for name in names:
+            self.assertFalse(Project.with_user(both).has_field_access(Project._fields[name], 'read'))
+            self.assertTrue(Project.with_user(holder).has_field_access(Project._fields[name], 'read'))
+        project = Project.create({'name': 'Proyek Bersama'})
+        with_margin = 'sale_project_margin' in self.env['ir.module.module']._installed()
+        if with_margin:
+            partner = self.env['res.partner'].create({'name': 'Pelanggan Biaya'})
+            service = self.env['product.product'].create({'name': 'Jasa Biaya', 'type': 'service', 'list_price': 100, 'standard_price': 40})
+            order = self.env['sale.order'].create({
+                'partner_id': partner.id, 'order_line': [(0, 0, {'product_id': service.id, 'product_uom_qty': 1, 'price_unit': 100})]})
+            order.action_confirm()
+            project.write({'allow_billable': True, 'partner_id': partner.id, 'sale_line_id': order.order_line.id})
+        self.env.flush_all()
+        for user, visible in ((both, False), (holder, with_margin)):
+            self.env.invalidate_all()
+            with self.subTest(user=user.name):
+                self.assertEqual(Form(project.with_user(user)).name, 'Proyek Bersama')
+                Form(Project.with_user(user))
+                arch = etree.fromstring(Project.with_user(user).get_views([(False, 'form')])['views']['form']['arch'])
+                self.assertEqual(bool(arch.xpath('//field[@name="estimated_cost_ratio"]')), visible)
+                self.assertEqual(bool(arch.xpath('//button[@name="action_estimated_margin"]')), visible)
+        if with_margin:
+            self.assertEqual(project.with_user(holder).read(names)[0]['estimated_cost'], 40)
+        with self.assertRaises(AccessError):
+            project.with_user(both).read(names)
+
     # ------------------------------------------------------------------ layanan luar
     def test_50_no_lookup_until_switched_on(self):
         self.env['ir.config_parameter'].sudo().search([('key', '=', 'clickerp_roles.partner_lookup_enabled')]).unlink()

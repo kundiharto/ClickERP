@@ -33,6 +33,7 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 - **Berkas yang diunggah dari halaman sebuah produk tetap tertaut ke produk itu.** Sebelumnya **Unggah File** menaruhnya di Kotak Masuk tanpa tautan, jadi tidak terbaca di Product 360°. Berkas lama perlu diunggah ulang dari produknya.
 - **Tautan layar di Pusat Panduan langsung membuka layarnya.** Sebelumnya sebagian tautan memunculkan jendela konfirmasi berbahasa Inggris, misalnya tautan ke templat email dan WhatsApp.
 - **Pita kuning di order produksi hanya muncul bila memang ada barang yang gagal pemeriksaan.** Sebelumnya tampil di setiap order dengan teks yang tidak terbaca.
+- **Proyek bisa dibuat dan dibuka di instalasi baru.** Bila modul inti Sales - Project ikut terpasang, formulir proyek sebelumnya berakhir dengan pesan galat bagi pengelola proyek tanpa hak Penjualan, termasuk Manajer Layanan, dan bagi yang memegang peran Penjualan sekaligus Manajer Layanan. Haknya tidak bertambah: pesanan pada proyek tetap khusus tim penjualan, order penjualannya tidak ikut diubah, dan perkiraan biaya proyek hanya tampil bagi pemegang hak biaya. [Panduan](docs/kelola-kerja/README.md)
 - **Beranda tidak lagi kosong sepulang dari layar penuh** seperti Lantai Produksi. Menu langganan bawaan di profil, yang selalu gagal dibuka, juga dihapus.
 
 ## 25 Desember 2026

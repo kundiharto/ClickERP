@@ -6,3 +6,4 @@ from . import task_type
 from . import timeline
 from . import res_config_settings
 from . import closed_project
+from . import project_form
