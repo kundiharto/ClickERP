@@ -202,6 +202,15 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - **Migrasi:** satu tabel baru, `tutorial_friction_feedback`. Tidak ada data lama yang diubah.
 - **Pelajaran:** langkah yang lolos lewat kode belum tentu cocok di layar. Tombol Penawaran Cepat baru muncul setelah inquiry disegarkan, dan sales ternyata melihat Batas Bawah. Fokus dan gulir setelah perubahan keadaan harus menunggu `onPatched`, bukan `requestAnimationFrame`. Server tiruan di tes antarmuka memakai `onRpc(..., { pure: true })`, karena `mockFetch` tertimpa.
 
+## 2026-12-26 — Kasus harian Pusat Panduan, branch `docs/panduan-harian`
+
+- **Isi ✅** Sembilan kasus L1: SLB-L1-01, SLB-L1-03, ADS-L1-01 sampai 03, FIN-L1-01 sampai 03, dan GDG-L1-01. Alur utamanya dicoba di layar memakai salinan data simulasi 2026, dengan akun Penjualan, Layanan, Akuntan, dan Gudang.
+- **Audit menu ✅** Diulang; tidak ada menu yang berubah.
+- **Tes ✅** Dua tes menganggap setiap kasus punya temuan. Kasus yang memang lancar kini diterima.
+- **Belum:** 102 kasus, dan pemeriksaan isi oleh orang yang mengerjakannya sehari-hari. Pengiriman WhatsApp dan pembacaan struk belum dicoba, karena keduanya belum disiapkan di salinan uji.
+- **Migrasi:** tidak ada.
+- **Pelajaran:** tautan `/help/...` ke kasus peran lain bisa berakhir 403, jadi periksa dengan akun pembacanya. Menu yang dibuka lewat aksi server memunculkan konfirmasi bila dibuka dari tautan; pakai nama menunya di artikel.
+
 ## 2026-12-26 — Lima celah P0 (FRIC-SO-01, APV-01, QC-01, PAY-01, PAY-02), branch `feat/tutorials-framework-help-center`
 
 - **Pesanan ✅** Batas harga dan termin berlaku juga setelah konfirmasi, dengan pengajuan dari pesanan yang sama.

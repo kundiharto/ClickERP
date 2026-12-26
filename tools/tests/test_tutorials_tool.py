@@ -53,7 +53,7 @@ class ToolCase(unittest.TestCase):
         for path in [*self.base.glob('roles/*/*.md'), *self.base.glob('end-to-end/*.md')]:
             text = path.read_text(encoding='utf-8')
             self.route = re.search(r'url: "([^"]+)"', text)[1].removesuffix('/new')
-            for ref in re.search(r'friction_refs: \[([^\]]*)\]', text)[1].split(', '):
+            for ref in re.findall(r'FRIC-[A-Z0-9-]+', re.search(r'friction_refs: \[([^\]]*)\]', text)[1]):
                 cases.setdefault(ref, []).append(path.stem)
         items = [{
             'id': ref, 'tutorial_ids': codes, 'route_url': self.route, 'module_key': 'clickerp_help', 'title': f'Temuan buatan {ref}',

@@ -192,5 +192,5 @@ class TestHelpContent(TransactionCase):
             with self.subTest(code=item['id']):
                 case = admin.get_case(item['id'])
                 self.assertEqual(case['html'].count('<h2>'), 7)
-                self.assertIn('FRIC-', json.dumps(case['internal']))
+                self.assertTrue('FRIC-' in json.dumps(case['internal']) or case['internal']['friction_level'] == 'smooth')
                 self.assertNotIn('FRIC-', case['html'])

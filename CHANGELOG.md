@@ -8,7 +8,7 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Baru**
 
-- **Pusat Panduan.** Tombol **?** di bilah atas membuka panduan untuk layar yang sedang Anda buka, dan halaman **Pusat Panduan** memuat studi kasus menurut peran, dari yang rutin sampai yang jarang terjadi. Bagian yang terasa ribet bisa dilaporkan dari sana. Tiga dari 114 kasus sudah ditulis lengkap; sisanya tampil sebagai rencana. [Panduan](docs/modul/fondasi.md#pusat-panduan)
+- **Pusat Panduan.** Tombol **?** di bilah atas membuka panduan untuk layar yang sedang Anda buka, dan halaman **Pusat Panduan** memuat studi kasus menurut peran, dari yang rutin sampai yang jarang terjadi. Bagian yang terasa ribet bisa dilaporkan dari sana. Dua belas dari 114 kasus sudah ditulis lengkap, termasuk pekerjaan harian Penjualan, Admin Sales, Finance, dan Gudang; sisanya tampil sebagai rencana. [Panduan](docs/modul/fondasi.md#pusat-panduan)
 
 **Lebih baik**
 

@@ -655,7 +655,7 @@
   {
    "id": "SLB-L1-01",
    "title": "Tempel chat pelanggan jadi Inquiry berisi kontak dan daftar alat",
-   "summary": "Pelanggan mengirim daftar alat lewat chat; mengetik ulang satu per satu lama dan mudah salah jumlah.",
+   "summary": "Salin pesan pelanggan ke satu kotak; kontak, daftar alat, dan jumlahnya terisi untuk Anda periksa.",
    "problem": "Pelanggan mengirim daftar alat lewat chat; mengetik ulang satu per satu lama dan mudah salah jumlah.",
    "primary_role": "sales-b2b",
    "related_roles": [
@@ -669,28 +669,59 @@
     "clickerp_smartfill",
     "clickerp_partner_dedupe"
    ],
-   "tags": [],
+   "tags": [
+    "inquiry",
+    "whatsapp",
+    "chat",
+    "tempel",
+    "isian cepat",
+    "permintaan"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_sales",
-    "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service",
-    "clickerp_roles.role_service_manager"
+    "clickerp_pi_core.group_pi_sales"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "active",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Contoh pesan di bagian 3. Tidak perlu mencari data apa pun.",
+   "last_verified_at": "2026-12-26",
    "menu_paths": [
     "Produk Intelijen ▸ Inquiry ▸ Ruang Kerja Inquiry",
     "Produk Intelijen ▸ Inquiry ▸ Semua Inquiry"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "slb l1 01 tempel chat pelanggan jadi inquiry berisi kontak dan daftar alat mengirim lewat mengetik ulang satu per lama mudah salah jumlah sales b2b industri admin cs produk intelijen ruang kerja semua clickerp pi smartfill partner dedupe product intelligence smart fill zero friction data entry anti duplikat 4 lapis lookup maps"
+   "deep_links": [
+    {
+     "label": "Buka Ruang Kerja Inquiry",
+     "url": "/odoo/action-clickerp_pi_inquiry.action_pi_workspace",
+     "required_permissions": [
+      "clickerp_pi_core.group_pi_user"
+     ],
+     "menu_xmlid": "clickerp_pi_inquiry.menu_pi_workspace",
+     "action_xmlid": "clickerp_pi_inquiry.action_pi_workspace"
+    },
+    {
+     "label": "Lihat semua inquiry",
+     "url": "/odoo/action-clickerp_pi_inquiry.action_pi_inquiry",
+     "required_permissions": [
+      "clickerp_pi_core.group_pi_user"
+     ],
+     "menu_xmlid": "clickerp_pi_inquiry.menu_pi_inquiry_all",
+     "action_xmlid": "clickerp_pi_inquiry.action_pi_inquiry"
+    }
+   ],
+   "friction": {
+    "friction_level": "moderate",
+    "current_step_count": 5,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-WA-01",
+     "FRIC-WA-02"
+    ]
+   },
+   "searchable_text": "slb l1 01 tempel chat pelanggan jadi inquiry berisi kontak dan daftar alat mengirim lewat mengetik ulang satu per lama mudah salah jumlah salin pesan ke kotak jumlahnya terisi untuk anda periksa sales b2b industri admin cs whatsapp isian cepat permintaan produk intelijen ruang kerja semua clickerp pi smartfill partner dedupe product intelligence smart fill zero friction data entry anti duplikat 4 lapis lookup maps dikerjakan oleh staf penjualan dibantu bila pesannya masuk nomor kantor dipakai saat email atau potongan excel yang harus sudah ada teks pelanggannya boleh belum terdaftar hasil akhir kebutuhannya lima dalam lengkap dengan teleponnya membacanya di ponsel sambil komputer baris keempat ia terganggu telepon tertukar atasnya terlewat kesalahannya baru ketahuan membaca penawaran ini text selamat pagi saya latihan dari pt contoh test mohon 1 digital caliper 150 mm 3 unit 2 ph meter portable pcs termometer inframerah ketiga sengaja tidak menyebut setelah selesai klik batalkan latihannya lalu ok bacaannya langsung tampil sendiri itu baca cocokkan hasilnya asli kuning bertanda perlu dicek dilihat lebih dulu terutama hilangkan centang ikut pada bukan barang terapkan tersimpan mendapat tab kebutuhan 5 perbaiki ditandai estafet sini melanjutkan help 02 mencatat mengisi pic nama salesnya muncul pekerjaan milik tersebut sebelum diklik hanya bacaan ditimpa kecuali mencentang timpa barisnya disebut diisi usulan isi ukuran tetap menempel adalah dibaca sebagai dikenali namanya sehingga dibuatkan kedua mirip diberi tanda aslinya catatan masih bisa dibandingkan minggu depan terjadi penyebab dilakukan foto pdf pindai menghasilkan isinya gambar berkasnya dilampirkan ketik daftarnya minta teksnya kalimat salam menjadi kalimatnya kenal alamat emailnya lain tercentang centangnya pilih benar lead diterapkan tutup satunya lagi ditutup menang kalah batal buka kembali buat sama setiap ditanyakan terpilih"
   },
   {
    "id": "SLB-L1-02",
@@ -765,7 +796,7 @@
   {
    "id": "SLB-L1-03",
    "title": "Mulai hari dari penawaran yang harus ditindaklanjuti",
-   "summary": "Penawaran yang belum dijawab atau hampir berakhir terlupa karena hanya diingat di kepala.",
+   "summary": "Buka dua halaman setiap pagi: Rekomendasi untuk penawaran yang menunggu jawaban, Pekerjaan Saya untuk yang harus Anda selesaikan.",
    "problem": "Penawaran yang belum dijawab atau hampir berakhir terlupa karena hanya diingat di kepala.",
    "primary_role": "sales-b2b",
    "related_roles": [
@@ -779,31 +810,56 @@
     "clickerp_project",
     "clickerp_roles"
    ],
-   "tags": [],
+   "tags": [
+    "follow up",
+    "tindak lanjut",
+    "penawaran",
+    "rekomendasi",
+    "pekerjaan saya",
+    "pagi"
+   ],
    "visibility": "all_internal",
    "required_permissions": [
-    "clickerp_roles.role_admin",
-    "clickerp_roles.role_director",
-    "clickerp_roles.role_hr_manager",
-    "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_sales",
-    "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager"
+    "base.group_user"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "active",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Rekomendasi dengan bidang Penjualan. Pilih yang berbunyi belum menjawab atau berakhir.",
+   "last_verified_at": "2026-12-26",
    "menu_paths": [
     "Insights ▸ Rekomendasi",
     "Pekerjaan Saya"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "slb l1 03 mulai hari dari penawaran yang harus ditindaklanjuti belum dijawab atau hampir berakhir terlupa karena hanya diingat di kepala sales b2b industri manajer direksi insights rekomendasi pekerjaan saya clickerp project roles proyek tugas peran integrasi lintas modul"
+   "deep_links": [
+    {
+     "label": "Buka Rekomendasi",
+     "url": "/odoo/action-clickerp_insights.action_page_inbox",
+     "required_permissions": [
+      "base.group_user"
+     ],
+     "menu_xmlid": "clickerp_insights.menu_inbox",
+     "action_xmlid": "clickerp_insights.action_page_inbox"
+    },
+    {
+     "label": "Buka Pekerjaan Saya",
+     "url": "/odoo/pekerjaan-saya",
+     "required_permissions": [
+      "base.group_user"
+     ],
+     "menu_xmlid": "clickerp_project.menu_root",
+     "action_xmlid": "clickerp_project.action_my_work"
+    }
+   ],
+   "friction": {
+    "friction_level": "smooth",
+    "current_step_count": 6,
+    "automation_potential": "none",
+    "friction_refs": []
+   },
+   "searchable_text": "slb l1 03 mulai hari dari penawaran yang harus ditindaklanjuti belum dijawab atau hampir berakhir terlupa karena hanya diingat di kepala buka dua halaman setiap pagi rekomendasi untuk menunggu jawaban pekerjaan saya anda selesaikan sales b2b industri manajer direksi follow up tindak lanjut insights clickerp project roles proyek tugas peran integrasi lintas modul dikerjakan oleh staf penjualan dibantu atasan bila pelanggannya sulit dihubungi dipakai saat memulai sebelum membuka pesan masuk sudah ada atas nama hasil akhir mendesak direvisi ditunda dengan sengaja tiga minggu lalu mengirim besar bilang akan mengabari tidak kabar itu hilang ia tertimbun puluhan baru teringat masa berlakunya habis dan pelanggan membeli tempat lain 1 pilih bidang 2 klik satu kalimat berbunyi menjawab panel alasannya terbuka kanan cukup dibaca jangan email latihan ini paling salah satunya baca sebaiknya dilakukan mengapa penting 3 tindakannya terisi beserta pdf penawarannya dokumen misalnya buat revisi 4 minta waktu tunda 7 14 5 kelompok terlambat dulu 6 pada masih draf kerjakan memeriksa mengirimnya estafet ke bantuan perlu didekati orang isi terkirim daftarnya mengikuti begitu diproses barisnya sendiri dicentang menyebut syarat selesainya bagian dianggap selesai disentuh lebih 90 tampil dihitung sebagai menghubungi tulisannya tetap konfirmasi sampai emailnya dikirim terjadi penyebab memuat tindakan lihat akun dipasangkan omnicrm nomor whatsapp disiapkan pakai pengelola memasangkan pengiriman tagihan juga mencakup semua banyak terlalu lama pihak luar inquiry nya melewati target hubungi tandai kalah memang jadi bertanda tinggi kosong sisanya diberi tanggal"
   },
   {
    "id": "SLB-L2-01",
@@ -1463,7 +1519,7 @@
   {
    "id": "ADS-L1-01",
    "title": "Kirim penawaran lewat email atau WhatsApp dari satu dokumen",
-   "summary": "PDF diunduh lalu dikirim dari ponsel sehingga tidak ada catatan kapan dan ke siapa penawaran dikirim.",
+   "summary": "Kirim PDF penawaran langsung dari dokumennya, sehingga waktu, penerima, dan isinya tercatat.",
    "problem": "PDF diunduh lalu dikirim dari ponsel sehingga tidak ada catatan kapan dan ke siapa penawaran dikirim.",
    "primary_role": "admin-sales-cs",
    "related_roles": [
@@ -1477,33 +1533,64 @@
     "clickerp_wa_hub",
     "sale"
    ],
-   "tags": [],
+   "tags": [
+    "penawaran",
+    "email",
+    "whatsapp",
+    "kirim",
+    "pdf",
+    "brosur",
+    "templat"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_sales",
-    "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service",
-    "clickerp_roles.role_service_manager"
+    "sales_team.group_sale_salesman"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "active",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Penawaran berstatus Penawaran mana pun. Cukup buka jendela kirimnya, lalu Buang.",
+   "last_verified_at": "2026-12-26",
    "menu_paths": [
     "Penjualan ▸ Order ▸ Penawaran",
     "Penjualan ▸ Order ▸ Profil Sales Saya"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "ads l1 01 kirim penawaran lewat email atau whatsapp dari satu dokumen pdf diunduh lalu dikirim ponsel sehingga tidak ada catatan kapan dan ke siapa admin sales cs b2b industri penjualan order profil saya clickerp quotation wa hub sale omnicrm"
+   "deep_links": [
+    {
+     "label": "Buka daftar penawaran",
+     "url": "/odoo/sales",
+     "required_permissions": [
+      "sales_team.group_sale_salesman"
+     ],
+     "menu_xmlid": "sale.menu_sale_quotations",
+     "action_xmlid": "sale.action_quotations_with_onboarding"
+    },
+    {
+     "label": "Atur templat email dan WhatsApp",
+     "url": "/odoo/action-clickerp_quotation.action_profile_mine",
+     "required_permissions": [
+      "sales_team.group_sale_salesman"
+     ],
+     "menu_xmlid": "clickerp_quotation.menu_profile_mine",
+     "action_xmlid": "clickerp_quotation.action_profile_mine"
+    }
+   ],
+   "friction": {
+    "friction_level": "moderate",
+    "current_step_count": 5,
+    "automation_potential": "none",
+    "friction_refs": [
+     "FRIC-SO-07"
+    ]
+   },
+   "searchable_text": "ads l1 01 kirim penawaran lewat email atau whatsapp dari satu dokumen pdf diunduh lalu dikirim ponsel sehingga tidak ada catatan kapan dan ke siapa langsung dokumennya waktu penerima isinya tercatat admin sales cs b2b industri brosur templat penjualan order profil saya clickerp quotation wa hub sale omnicrm dikerjakan oleh staf dibantu pengelola untuk memasangkan nomor dipakai saat sudah diperiksa siap yang harus pelanggan di kontak hasil akhir berstatus terkirim dengan nya tersimpan riwayat dipindah pribadi besoknya harganya direvisi kedua cara sama seminggu kemudian membalas setuju kemarin tahu versi mana dimaksud 1 buka masih 2 klik baca isi emailnya buang 3 pratinjaunya batal penawarannya periksa jumlah harga tanggal kedaluwarsa judul terisi kotak kuning atas barang belum punya sesuaikan bila perlu 4 jendela itu statusnya menjadi 5 lihat bawah pastikan ikon merah samping pilih gaya bahasanya tombol baru bisa setelah akun anda dipasangkan kantor estafet dipantau rekomendasi kelanjutannya mulai hari ditindaklanjuti help slb 03 termin terkunci supaya dibaca perubahan dilakukan buat revisi nomornya tetap lamanya batas menahan pengiriman sampai diskonnya disetujui ajukan diskon mode uji coba berarti pesan hanya dicatat diatur sekali semua terjadi penyebab tetapi menerima apa pun gagal keluar status berubah bukan diterima melihat sebabnya perbaiki alamatnya minta administrator memeriksa server lagi disiapkan hubungi ini tampak seperti telepon orangnya tautan aman alamat publik dibuka luar pesannya tanpa diubah beserta tertulis"
   },
   {
    "id": "ADS-L1-02",
    "title": "Cek kontak ganda dan alamat sebelum membuat pelanggan baru",
-   "summary": "Pelanggan yang sama tercatat dua kali, sehingga riwayat dan piutangnya terpecah.",
+   "summary": "Ketik namanya dulu dan lihat kontak yang mirip, supaya riwayat dan piutang satu pelanggan tidak terpecah.",
    "problem": "Pelanggan yang sama tercatat dua kali, sehingga riwayat dan piutangnya terpecah.",
    "primary_role": "admin-sales-cs",
    "related_roles": [
@@ -1518,33 +1605,57 @@
     "clickerp_address",
     "contacts"
    ],
-   "tags": [],
+   "tags": [
+    "kontak",
+    "pelanggan baru",
+    "duplikat",
+    "ganda",
+    "alamat",
+    "npwp",
+    "pic",
+    "cabang"
+   ],
    "visibility": "all_internal",
    "required_permissions": [
-    "clickerp_roles.role_accountant",
-    "clickerp_roles.role_sales",
-    "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service",
-    "clickerp_roles.role_service_manager"
+    "base.group_partner_manager",
+    "base.group_user_regular"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "active",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Nama perusahaan mana pun di Kontak, ditambah kata Tbk di belakangnya.",
+   "last_verified_at": "2026-12-26",
    "menu_paths": [
     "Kontak ▸ Kontak"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "ads l1 02 cek kontak ganda dan alamat sebelum membuat pelanggan baru yang sama tercatat dua kali sehingga riwayat piutangnya terpecah admin sales cs b2b industri finance ar ap tax clickerp partner dedupe address contacts anti duplikat 4 lapis lookup maps mesin engine"
+   "deep_links": [
+    {
+     "label": "Buka Kontak",
+     "url": "/odoo/contacts",
+     "required_permissions": [
+      "base.group_partner_manager",
+      "base.group_user_regular"
+     ],
+     "menu_xmlid": "contacts.res_partner_menu_contacts",
+     "action_xmlid": "contacts.action_contacts"
+    }
+   ],
+   "friction": {
+    "friction_level": "moderate",
+    "current_step_count": 5,
+    "automation_potential": "none",
+    "friction_refs": [
+     "FRIC-KTK-01"
+    ]
+   },
+   "searchable_text": "ads l1 02 cek kontak ganda dan alamat sebelum membuat pelanggan baru yang sama tercatat dua kali sehingga riwayat piutangnya terpecah ketik namanya dulu lihat mirip supaya piutang satu tidak admin sales cs b2b industri finance ar ap tax duplikat npwp pic cabang clickerp partner dedupe address contacts anti 4 lapis lookup maps mesin engine dikerjakan oleh staf penjualan atau dibantu manajer bila sudah terlanjur dipakai saat ada harus nama perusahaannya lebih baik lagi dengan telepon email hasil akhir perusahaan sekali di bawahnya bagian pembelian sebuah pabrik menelepon padahal itu menjadi tiga tahun ejaan sedikit berbeda kini tunggakannya lama sedangkan pesanan barunya masuk ke terlihat bersih 1 buka salin 2 klik ditambah tbk lalu tekan tab panel duplicate radar muncul atas formulir pakai data untuk mengakhiri latihan tersimpan baca tandanya sangat hampir pasti orang mungkin perlu dibandingkan teleponnya 3 pilih salah membuka lamanya tambah sebagai memang lain tetap buat alasannya simpan alasan 5 tempel dari pesan urai periksa hasilnya terapkan dicentang estafet anda isi faktur pajak belum mengirimnya tulis catatan menanyakannya menagih bisa disimpan tanpa selalu ditolak kecuali nitku bawah induk mengubah apa pun sampai diklik terisi ditampilkan berdampingan mengganti juga diperiksa nomor milik akan terjadi penyebab dilakukan menyimpan dijawab tutup tombol beberapa ragu panelnya menampilkan kota daftar bandingkan serta aktif terdaftar nya kelurahan terbaca ditempel lengkap hilangkan centangnya sendiri kontaknya dibuat pemeriksaan ini laporkan digabungkan mencari hanya menghubungi alamatnya punya provinsi"
   },
   {
    "id": "ADS-L1-03",
    "title": "Terima keluhan alat, balas, dan tutup sebelum target waktu",
-   "summary": "Keluhan masuk dari beberapa saluran dan mudah terlewat bila tidak ada penanggung jawab dan tenggat.",
+   "summary": "Setiap keluhan punya penanggung jawab dan tenggat, dibalas dari satu tempat, lalu ditutup dengan jejak yang jelas.",
    "problem": "Keluhan masuk dari beberapa saluran dan mudah terlewat bila tidak ada penanggung jawab dan tenggat.",
    "primary_role": "admin-sales-cs",
    "related_roles": [
@@ -1557,30 +1668,59 @@
    "modules": [
     "clickerp_helpdesk"
    ],
-   "tags": [],
+   "tags": [
+    "keluhan",
+    "komplain",
+    "tiket",
+    "helpdesk",
+    "sla",
+    "tenggat"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_production",
-    "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_sales",
-    "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service",
-    "clickerp_roles.role_service_manager"
+    "clickerp_helpdesk.group_helpdesk_user"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "active",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Tiket latihan buatan sendiri, tanpa pelanggan, supaya tidak ada email yang terkirim.",
+   "last_verified_at": "2026-12-26",
    "menu_paths": [
     "Helpdesk ▸ Tiket ▸ Tiket Saya",
     "Helpdesk ▸ Tiket ▸ Semua Tiket"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "ads l1 03 terima keluhan alat balas dan tutup sebelum target waktu masuk dari beberapa saluran mudah terlewat bila tidak ada penanggung jawab tenggat admin sales cs teknisi qc kalibrasi b2b industri helpdesk tiket saya semua clickerp"
+   "deep_links": [
+    {
+     "label": "Buka Tiket Saya",
+     "url": "/odoo/action-clickerp_helpdesk.action_ticket_mine",
+     "required_permissions": [
+      "clickerp_helpdesk.group_helpdesk_user"
+     ],
+     "menu_xmlid": "clickerp_helpdesk.menu_my_tickets",
+     "action_xmlid": "clickerp_helpdesk.action_ticket_mine"
+    },
+    {
+     "label": "Lihat semua tiket",
+     "url": "/odoo/action-clickerp_helpdesk.action_ticket",
+     "required_permissions": [
+      "clickerp_helpdesk.group_helpdesk_user"
+     ],
+     "menu_xmlid": "clickerp_helpdesk.menu_all_tickets",
+     "action_xmlid": "clickerp_helpdesk.action_ticket"
+    }
+   ],
+   "friction": {
+    "friction_level": "moderate",
+    "current_step_count": 5,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-TKT-01",
+     "FRIC-TKT-02"
+    ]
+   },
+   "searchable_text": "ads l1 03 terima keluhan alat balas dan tutup sebelum target waktu masuk dari beberapa saluran mudah terlewat bila tidak ada penanggung jawab tenggat setiap punya dibalas satu tempat lalu ditutup dengan jejak yang jelas admin sales cs teknisi qc kalibrasi b2b industri komplain tiket helpdesk sla saya semua clickerp dikerjakan oleh atau layanan pelanggan dibantu untuk hasil ukur penjualan berujung pembelian dipakai saat mengeluhkan menanyakan harus sudah tim waktunya akhir tertutup balasan tercatat laboratorium mengeluh timbangannya bergeser pesannya ke ponsel seorang sedang di jalan ia berniat meneruskannya nanti sore dua hari kemudian menelepon lagi nada berbeda pun kantor tahu itu 1 buka kartu bertanda gagal melewati 2 buat latihan kosongkan supaya email terkirim siapa 3 tiketnya setelah selesai daftar klik baru tulis keluhannya sebagai subjek misalnya timbangan 0 g pilih pelanggannya merek model nomor serinya tab deskripsi simpan periksa terisi disimpan jawabnya masih kosong isi 4 lewat kirim pesan riwayat catatan boleh dibaca pakai log 5 setuju masalahnya estafet alatnya diperiksa ganti orang muncul pekerjaan milik tenggatnya berubah dihitung dalam jam kerja sabtu langsung terlambat minggu dibagi otomatis diatur begitu anda tetap menggantinya menutup mencatat hasilnya menulis berhasil sesudahnya hilang tertulis ikut menerima hanya terlihat karyawan terjadi penyebab dilakukan sama mengirim kali menghubungi gabungkan riwayatnya menjadi seri tanggal garansi belum kolomnya pesanannya memakai aturan cocok sepakati tanggalnya pasang aktivitas permintaan ingin mengganti jadikan peluang melanjutkan tetapi perbaikannya tuntas pindahkan tahapnya kembali berada tahap terakhir"
   },
   {
    "id": "ADS-L2-01",
@@ -1841,7 +1981,7 @@
   {
    "id": "FIN-L1-01",
    "title": "Catat tagihan pemasok dan cocokkan dengan barang yang sudah datang",
-   "summary": "Tagihan datang lebih dulu atau jumlahnya beda dengan barang yang diterima, lalu terlanjur dibayar.",
+   "summary": "Isi tagihan dari nomor pesanannya, lalu lihat bedanya dengan barang yang diterima sebelum uangnya keluar.",
    "problem": "Tagihan datang lebih dulu atau jumlahnya beda dengan barang yang diterima, lalu terlanjur dibayar.",
    "primary_role": "finance",
    "related_roles": [
@@ -1856,30 +1996,54 @@
     "purchase",
     "clickerp_purchase_match"
    ],
-   "tags": [],
+   "tags": [
+    "tagihan",
+    "pemasok",
+    "vendor bill",
+    "pencocokan",
+    "penerimaan",
+    "hutang"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_accountant",
-    "clickerp_roles.role_supply"
+    "account.group_account_invoice"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "active",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Tagihan dengan saringan Tidak Cocok.",
+   "last_verified_at": "2026-12-26",
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "fin l1 01 catat tagihan pemasok dan cocokkan dengan barang yang sudah datang lebih dulu atau jumlahnya beda diterima lalu terlanjur dibayar finance ar ap tax purchasing sourcing gudang logistik keuangan akuntansi vendor account purchase clickerp match penagihan pencocokan"
+   "deep_links": [
+    {
+     "label": "Buka Tagihan pemasok",
+     "url": "/odoo/vendor-bills",
+     "required_permissions": [
+      "account.group_account_invoice",
+      "account.group_account_readonly"
+     ],
+     "menu_xmlid": "account.menu_action_move_in_invoice_type",
+     "action_xmlid": "account.action_move_in_invoice"
+    }
+   ],
+   "friction": {
+    "friction_level": "moderate",
+    "current_step_count": 6,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-BILL-01"
+    ]
+   },
+   "searchable_text": "fin l1 01 catat tagihan pemasok dan cocokkan dengan barang yang sudah datang lebih dulu atau jumlahnya beda diterima lalu terlanjur dibayar isi dari nomor pesanannya lihat bedanya sebelum uangnya keluar finance ar ap tax purchasing sourcing gudang logistik vendor bill pencocokan penerimaan hutang keuangan akuntansi account purchase clickerp match penagihan dikerjakan oleh staf dibantu pembelian untuk harga jumlah dipakai saat harus ada pesanan dikonfirmasi hasil akhir terkonfirmasi tertaut ke status jelas menagih sepuluh unit padahal baru menerima delapan tagihannya rapi jatuh temponya dekat jadi langsung dua sisanya tidak pernah merasa perlu menagihnya kembali 1 buka pakai saringan cocok 2 salah satunya baca tab cukup dibaca diubah di klik isian otomatis ketik pembeliannya pilih terisi referensi tanggal persis seperti dokumennya 3 samakan harganya dokumen bukan sebaliknya bila tulis 4 berarti sama 5 alasannya kotak kuning atas formulir tanyakan bagian disebut bawah ini 6 konfirmasi tetap tercatat estafet apakah barangnya tetapi belum divalidasi statusnya berubah sendiri begitu penerimaannya dibandingkan tiga hal diretur ikut dihitung bisa dicatat dapat ditahan adalah pembayarannya perusahaan memilih pengaturan jasa tanpa ditolak supaya kali terjadi penyebab dilakukan jangan mengurangi tinggi order menaikkan ongkos kirimnya digabung diketik kosong wajar listrik sewa buat ulang lewat pembayaran menahan berbeda selesaikan minta pengecualian sistem mewajibkannya itu mencegah ganda pencocokannya menangani terlampir"
   },
   {
    "id": "FIN-L1-02",
    "title": "Impor mutasi rekening rupiah dan cocokkan dengan faktur",
-   "summary": "Uang masuk terlihat di rekening, tetapi fakturnya masih tertulis belum dibayar.",
+   "summary": "Unggah mutasi dari bank, biarkan sistem mencocokkan yang nomornya jelas, lalu selesaikan sisanya satu per satu.",
    "problem": "Uang masuk terlihat di rekening, tetapi fakturnya masih tertulis belum dibayar.",
    "primary_role": "finance",
    "related_roles": [],
@@ -1890,30 +2054,66 @@
     "clickerp_bank_import",
     "clickerp_bank_reconcile"
    ],
-   "tags": [],
+   "tags": [
+    "bank",
+    "mutasi",
+    "rekening",
+    "rekonsiliasi",
+    "pembayaran",
+    "faktur",
+    "lunas"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_accountant"
+    "account.group_account_readonly"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "active",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Transaksi yang belum dicocokkan di layar Rekonsiliasi, pada rekening rupiah mana pun.",
+   "last_verified_at": "2026-12-26",
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Impor Mutasi Bank",
     "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Rekonsiliasi"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "fin l1 02 impor mutasi rekening rupiah dan cocokkan dengan faktur uang masuk terlihat di tetapi fakturnya masih tertulis belum dibayar finance ar ap tax keuangan akuntansi transaksi bank rekonsiliasi clickerp import reconcile"
+   "deep_links": [
+    {
+     "label": "Buka Impor Mutasi Bank",
+     "url": "/odoo/action-clickerp_bank_import.action_clickerp_bank_import",
+     "required_permissions": [
+      "account.group_account_readonly"
+     ],
+     "menu_xmlid": "clickerp_bank_import.menu_clickerp_bank_import",
+     "action_xmlid": "clickerp_bank_import.action_clickerp_bank_import"
+    },
+    {
+     "label": "Buka Rekonsiliasi",
+     "url": "/odoo/action-clickerp_bank_reconcile.action_clickerp_bank_matching",
+     "required_permissions": [
+      "account.group_account_readonly"
+     ],
+     "menu_xmlid": "clickerp_bank_reconcile.menu_clickerp_bank_matching",
+     "action_xmlid": "clickerp_bank_reconcile.action_clickerp_bank_matching"
+    }
+   ],
+   "friction": {
+    "friction_level": "high_friction",
+    "current_step_count": 7,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-BANK-02",
+     "FRIC-BANK-03",
+     "FRIC-BANK-04"
+    ]
+   },
+   "searchable_text": "fin l1 02 impor mutasi rekening rupiah dan cocokkan dengan faktur uang masuk terlihat di tetapi fakturnya masih tertulis belum dibayar unggah dari bank biarkan sistem mencocokkan yang nomornya jelas lalu selesaikan sisanya satu per finance ar ap tax rekonsiliasi pembayaran lunas keuangan akuntansi transaksi clickerp import reconcile dikerjakan oleh staf sebaiknya setiap hari dibantu penjualan bila pengirim uangnya tidak dikenali dipakai saat sudah bisa diunduh harus ada file internet banking hasil akhir berstatus punya penjelasan pelanggan mentransfer senin kamis menulis jadi pengingat tagihan tetap terkirim tersinggung karena merasa membayar memang sejak hanya mencatatnya 1 buka pilih 2 klik otomatis muncul baru pratinjau tersimpan 3 baca pasangannya tutup jendelanya periksa jurnal terisi adalah pertama tentu anda uji gulir ke bawah jendela jumlah baris selisih bersih 4 rekeningnya nomor jumlahnya sama dicentang tombol 5 untuk barisnya nama pelanggannya sesuai keterangan transfer bukan saja 6 biaya isi akunnya akun misalnya administrasi 7 setelah 0 00 validasi estafet kirim tanggal keterangannya terbuka sampai jawaban dua kali pernah diimpor dilewati tumpang tindih aman persis calon lain bertanda perlu dicek menunggu keputusan sisa diberi sehingga tanpa mata asing ditolak layar ini terjadi penyebab dilakukan seperti apa hasilnya bagian paling semua duplikat itu diunggah unduh berikutnya salah diperiksa sebelum jangan dicocokkan minta manajer menghapusnya ulang beberapa berjumlah banyak membeli barang ragu tanyakan atau kurang dipotong pph sekaligus selisihnya hitung dulu potongannya bukti potong terpilih tampilkan cari batalkan kotak merah kesalahan tampilan kami ketahui pembatalannya berhasil kotaknya muat halamannya ditanyakan seseorang"
   },
   {
    "id": "FIN-L1-03",
    "title": "Foto struk perjalanan dan ajukan penggantian biaya",
-   "summary": "Struk tol, bensin, dan hotel menumpuk lalu diketik satu per satu di akhir bulan.",
+   "summary": "Unggah foto struk begitu diterima, lengkapi empat isian, lalu ajukan ke atasan tanpa menunggu akhir bulan.",
    "problem": "Struk tol, bensin, dan hotel menumpuk lalu diketik satu per satu di akhir bulan.",
    "primary_role": "finance",
    "related_roles": [
@@ -1927,32 +2127,59 @@
     "hr_expense",
     "clickerp_expense_ai"
    ],
-   "tags": [],
+   "tags": [
+    "struk",
+    "reimbursement",
+    "penggantian",
+    "biaya",
+    "perjalanan",
+    "bensin",
+    "hotel"
+   ],
    "visibility": "all_internal",
    "required_permissions": [
-    "clickerp_roles.role_accountant",
-    "clickerp_roles.role_admin",
-    "clickerp_roles.role_director",
-    "clickerp_roles.role_hr",
-    "clickerp_roles.role_hr_manager",
-    "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager"
+    "base.group_user"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "active",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Foto struk apa pun milik Anda. Simpan sebagai draf, lalu hapus.",
+   "last_verified_at": "2026-12-26",
    "menu_paths": [
     "Pengeluaran ▸ Pengeluaran Saya ▸ Pengeluaran Saya",
     "Pengeluaran ▸ Pengeluaran Saya ▸ Pengeluaran untuk Diproses"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "fin l1 03 foto struk perjalanan dan ajukan penggantian biaya tol bensin hotel menumpuk lalu diketik satu per di akhir bulan finance ar ap tax hr ga manajer direksi pengeluaran saya untuk diproses expense clickerp ai baca"
+   "deep_links": [
+    {
+     "label": "Buka Pengeluaran Saya",
+     "url": "/odoo/expenses",
+     "required_permissions": [
+      "base.group_user"
+     ],
+     "menu_xmlid": "hr_expense.menu_hr_expense_my_expenses_all",
+     "action_xmlid": "hr_expense.hr_expense_actions_my_all"
+    },
+    {
+     "label": "Buka Pengeluaran untuk Diproses",
+     "url": "/odoo/expenses-to-process",
+     "required_permissions": [
+      "base.group_user"
+     ],
+     "menu_xmlid": "hr_expense.menu_hr_expense_expenses_to_process",
+     "action_xmlid": "hr_expense.hr_expense_actions_to_process"
+    }
+   ],
+   "friction": {
+    "friction_level": "moderate",
+    "current_step_count": 5,
+    "automation_potential": "full_with_permission",
+    "friction_refs": [
+     "FRIC-EXP-01"
+    ]
+   },
+   "searchable_text": "fin l1 03 foto struk perjalanan dan ajukan penggantian biaya tol bensin hotel menumpuk lalu diketik satu per di akhir bulan unggah begitu diterima lengkapi empat isian ke atasan tanpa menunggu finance ar ap tax hr ga manajer direksi reimbursement pengeluaran saya untuk diproses expense clickerp ai baca dikerjakan oleh karyawan yang mengeluarkan uang dibantu menyetujui mengganti dipakai saat ada pekerjaan sebaiknya hari sama harus sudah terbaca hasil berstatus diajukan keputusan teknisi pulang dari kunjungan seminggu dengan dompet penuh diketiknya baru tulisan pudar dua hilang uangnya tidak diganti pun tahu setelah bulannya ditutup 1 buka klik pilih 2 drafnya isi tetapi jangan 3 hapus selesai beberapa boleh dipilih sekaligus setiap menjadi draf deskripsi misalnya servis kategorinya produk total tanggal sesuai 4 dibayar bila memakai anda sendiri atau kartu perusahaan 5 nama akan memutuskan tampil dokumennya estafet menemukannya disetujui bisa memantaunya angka atas daftar ikut tersimpan pengeluarannya jadi perlu memintanya lagi kategori wajib diisi sebelum menentukan siapa menerima salah pembacaan otomatis hanya administrator menyalakannya hasilnya tetap diperiksa terjadi penyebab dilakukan masukkan melanjutkan masih kosong jumlahnya terlanjur diklik reset perbaiki berisi jenis beserta makannya pisahkan struknya langsung difoto tanyakan bukti pengganti mengajukan lama diputuskan belum membukanya lihat ingatkan statusnya bukan fotonya tempat jumlah"
   },
   {
    "id": "FIN-L2-01",
@@ -2626,7 +2853,7 @@
   {
    "id": "GDG-L1-01",
    "title": "Terima kiriman pemasok dengan memindai barcode",
-   "summary": "Barang dihitung di kertas lalu diketik ulang, dan tipe alat yang mirip sering tertukar.",
+   "summary": "Pindai barang yang benar-benar datang, selesaikan pemeriksaan mutunya, lalu catat kekurangannya sebagai backorder.",
    "problem": "Barang dihitung di kertas lalu diketik ulang, dan tipe alat yang mirip sering tertukar.",
    "primary_role": "gudang",
    "related_roles": [
@@ -2639,25 +2866,51 @@
     "stock",
     "clickerp_barcode"
    ],
-   "tags": [],
+   "tags": [
+    "penerimaan",
+    "barcode",
+    "pindai",
+    "scan",
+    "backorder",
+    "stok",
+    "nomor seri"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_supply"
+    "clickerp_barcode.group_barcode_user"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "active",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Kartu Penerimaan di Barcode yang angka siapnya lebih dari nol.",
+   "last_verified_at": "2026-12-26",
    "menu_paths": [
     "Barcode",
     "Inventaris ▸ Operasi ▸ Transfer ▸ Penerimaan"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "gdg l1 01 terima kiriman pemasok dengan memindai barcode barang dihitung di kertas lalu diketik ulang dan tipe alat yang mirip sering tertukar gudang logistik purchasing sourcing inventaris operasi transfer penerimaan stock clickerp"
+   "deep_links": [
+    {
+     "label": "Buka Barcode",
+     "url": "/odoo/action-clickerp_barcode.action_barcode_app",
+     "required_permissions": [
+      "clickerp_barcode.group_barcode_user"
+     ],
+     "menu_xmlid": "clickerp_barcode.menu_barcode_root",
+     "action_xmlid": "clickerp_barcode.action_barcode_app"
+    }
+   ],
+   "friction": {
+    "friction_level": "moderate",
+    "current_step_count": 7,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-SCAN-01",
+     "FRIC-SCAN-02"
+    ]
+   },
+   "searchable_text": "gdg l1 01 terima kiriman pemasok dengan memindai barcode barang dihitung di kertas lalu diketik ulang dan tipe alat yang mirip sering tertukar pindai benar datang selesaikan pemeriksaan mutunya catat kekurangannya sebagai backorder gudang logistik purchasing sourcing penerimaan scan stok nomor seri inventaris operasi transfer stock clickerp dikerjakan oleh staf dibantu pembelian bila barangnya berbeda dari pesanan dipakai saat tiba harus sudah ada dikonfirmasi hasil akhir berstatus selesai bertambah sesuai tiga kardus ukur menjelang jam pulang petugas menghitungnya mengetiknya besok pagi dua caliper hanya beda satu huruf belakang salah stoknya baru ketahuan pelanggan menerima 1 buka kartu angka siap nya lebih nol 2 tanpa pemindai pun bisa ketik kode kolom bawah tekan enter jangan menekan validasi pada bukan milik latihan anda karena langsung penerimaannya juga lewat pilih daftar per setiap pindaian menambah unit 3 untuk bernomor serinya setelah 4 banyak sama ketuk barisnya jumlahnya klik simpan 5 cocokkan surat jalan 6 mutu tertunda lulus atau gagal 7 kembali ke kurang buat supaya sisanya tetap ditunggu tidak akan dikirim estafet finance jumlah menjadi pembanding tagihan perlu mengirim catatan terpisah melihatnya tagihannya pertama mengganti rencana tercatat adalah pegang dipesan dipindai kali dalam luar diberi tanda peringatan jadi kirim wajib diperiksa menahan sampai pemeriksaannya diisi rinciannya periksa sebelum masuk help qck terjadi penyebab dilakukan dikenal tulisannya hilang barcodenya belum produk cari namanya itu minta mencatat layar lain kerjakan langkah serial boleh berjumlah dokumen ini terpindai lanjutkan berikutnya pesanannya memeriksa ikut hapus baris tangan punya nomornya masih"
   },
   {
    "id": "GDG-L2-01",
@@ -5625,8 +5878,8 @@
    "FIN-L1-02"
   ],
   "/odoo/action-clickerp_bank_reconcile.action_clickerp_bank_matching": [
-   "E2E-L4-01",
-   "FIN-L1-02"
+   "FIN-L1-02",
+   "E2E-L4-01"
   ],
   "/odoo/action-clickerp_barcode.action_barcode_app": [
    "GDG-L1-01",
@@ -5667,11 +5920,11 @@
    "MGT-L4-07"
   ],
   "/odoo/action-clickerp_insights.action_page_inbox": [
+   "SLB-L1-03",
    "E2E-L3-03",
    "MGT-L4-02",
    "MGT-L4-07",
    "PUR-L1-01",
-   "SLB-L1-03",
    "SLB-L3-03",
    "SLB-L4-01"
   ],
@@ -5838,9 +6091,9 @@
   ],
   "/odoo/action-clickerp_pi_inquiry.action_pi_workspace": [
    "E2E-L3-02",
+   "SLB-L1-01",
    "SLB-L1-02",
    "E2E-L3-05",
-   "SLB-L1-01",
    "SLP-L2-01",
    "SLP-L3-01"
   ],
@@ -5962,8 +6215,8 @@
    "HRG-L2-02"
   ],
   "/odoo/action-stock.method_action_picking_tree_incoming": [
-   "E2E-L3-03",
    "GDG-L1-01",
+   "E2E-L3-03",
    "GDG-L2-01",
    "GDG-L3-01",
    "QCK-L1-01",
@@ -6031,8 +6284,8 @@
    "SLB-L3-03"
   ],
   "/odoo/pekerjaan-saya": [
-   "MGT-L1-01",
-   "SLB-L1-03"
+   "SLB-L1-03",
+   "MGT-L1-01"
   ],
   "/odoo/physical-inventory": [
    "E2E-L4-01",
@@ -6056,10 +6309,10 @@
    "ADS-L3-02"
   ],
   "/odoo/sales": [
+   "ADS-L1-01",
    "E2E-L3-02",
    "SLB-L1-02",
    "SLB-L3-01",
-   "ADS-L1-01",
    "ADS-L3-01",
    "E2E-L3-01",
    "E2E-L3-05",
@@ -6086,8 +6339,8 @@
    "ITM-L3-03"
   ],
   "/odoo/vendor-bills": [
-   "E2E-L3-03",
    "FIN-L1-01",
+   "E2E-L3-03",
    "FIN-L2-01",
    "FIN-L2-02",
    "FIN-L3-01",

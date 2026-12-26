@@ -1,3 +1,12 @@
+# PR_TERAKHIR — Kasus harian Pusat Panduan (`docs/tutorials`)
+
+Sembilan kasus harian untuk Penjualan, Admin Sales, Finance, dan Gudang. Hanya isi panduan dan dua tes yang berubah; tidak ada logika bisnis atau data yang disentuh.
+
+- **Dicoba:** alur utama setiap kasus dijalankan di layar memakai salinan data simulasi 2026 dan akun menurut perannya. Hak baca kesembilan kasus diperiksa dengan empat akun.
+- **Hasil tes:** `clickerp_help` 20 tes, alat panduan 31 tes, semuanya lulus. `validate`, `tinjau --ketat`, dan `periksa_readme.py` lulus.
+- **Belum diuji:** pengiriman WhatsApp, pembacaan struk otomatis, persetujuan dan penggantian biaya setelah diajukan, serta menyimpan kontak baru dengan alasan. Sebagian jalan cadangan di tabel Jebakan Umum hanya dicocokkan dengan kode atau tombolnya. Isinya belum dibaca orang yang mengerjakannya sehari-hari.
+- **Pemasangan:** tidak ada migrasi. Bila daftar peluang dipasang, salin ulang `_friction/` lalu jalankan `build-index`.
+
 # PR_TERAKHIR — Kunci keputusan persetujuan (`clickerp_approvals`)
 
 **Digabung ke `master` dan dipasang di server utama 26 Desember 2026**, bersama tiga bagian di bawah.

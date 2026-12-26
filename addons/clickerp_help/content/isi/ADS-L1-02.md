@@ -1,0 +1,55 @@
+## 1. Kartu Identitas
+
+| | |
+|---|---|
+| **Dikerjakan oleh** | Admin Sales, Staf Penjualan, atau Finance |
+| **Dibantu oleh** | Manajer Duplikat Kontak, bila sudah terlanjur ganda |
+| **Dipakai saat** | Ada pelanggan, cabang, atau PIC baru |
+| **Yang harus sudah ada** | Nama perusahaannya. Lebih baik lagi dengan telepon, email, atau NPWP |
+| **Hasil akhir** | Satu perusahaan tercatat sekali, dengan cabang dan PIC di bawahnya |
+
+## 2. Skenario Lapangan
+
+Bagian pembelian sebuah pabrik menelepon. Admin membuat kontak baru dengan namanya, padahal pabrik itu sudah menjadi pelanggan tiga tahun dengan ejaan yang sedikit berbeda.
+
+Kini ada dua pelanggan. Tunggakannya tercatat di kontak lama, sedangkan pesanan barunya masuk ke kontak baru yang terlihat bersih.
+
+## 3. Latihan Langsung di Data Sandbox 2026
+
+1. Buka **Kontak** dan salin nama satu perusahaan.
+2. Klik **Baru**, ketik nama itu ditambah "Tbk", lalu tekan Tab.
+
+Panel **Duplicate Radar** muncul di atas formulir. Klik **Pakai data yang ada** untuk mengakhiri latihan. Tidak ada kontak yang tersimpan.
+
+## 4. Langkah Penyelesaian & Titik Estafet
+
+1. Di **Kontak**, klik **Baru**. Ketik nama perusahaannya, lalu tekan Tab.
+2. Bila **Duplicate Radar** muncul, baca tandanya. **Sangat mirip** hampir pasti orang yang sama; **Mungkin sama** perlu dibandingkan teleponnya.
+3. Pilih salah satu. **Pakai data yang ada** membuka kontak lamanya. **Tambah sebagai Cabang/PIC di bawahnya** untuk cabang atau orang baru di perusahaan itu.
+4. Bila memang perusahaan lain, klik **Tetap buat baru**, pilih alasannya, lalu **Simpan alasan**.
+5. Klik **Tempel alamat**, tempel alamat dari pesan pelanggan, klik **Urai**, periksa hasilnya, lalu **Terapkan yang dicentang**. Simpan.
+
+> **Estafet ke Finance:** NPWP yang Anda isi dipakai di faktur pajak. Bila pelanggan belum mengirimnya, tulis di catatan supaya Finance menanyakannya sebelum menagih.
+
+## 5. Aturan & Guardrail di Balik Layar
+
+- **Kontak yang mirip tidak bisa disimpan tanpa alasan.** Alasannya tercatat di riwayat kontak.
+- **NPWP yang sama selalu ditolak**, kecuali cabang dengan NITKU berbeda di bawah induk yang sama.
+- **Alamat hasil tempel belum mengubah apa pun** sampai **Terapkan yang dicentang** diklik. Bagian yang sudah terisi ditampilkan berdampingan dengan yang baru.
+- **Mengganti telepon atau email kontak lama juga diperiksa.** Nomor milik perusahaan lain akan ditolak.
+
+## 6. Jebakan Umum & Rencana Darurat (Fallback)
+
+| Yang terjadi | Penyebab | Yang dilakukan |
+|---|---|---|
+| "Kontak mirip sudah ada (…)" saat menyimpan | Panel Duplicate Radar belum dijawab | Klik **Tutup**, lalu pilih salah satu tombol di panel itu |
+| Ada beberapa nama yang mirip dan Anda ragu | Panelnya belum menampilkan kota | Buka daftar Kontak di tab lain dan bandingkan kota serta teleponnya |
+| "NPWP … sudah dipakai kontak aktif" | Perusahaannya sudah terdaftar | Pakai kontak itu. Untuk cabang, isi NITKU-nya |
+| Kelurahan atau kota salah terbaca | Alamat yang ditempel tidak lengkap | Hilangkan centangnya, lalu isi sendiri |
+| Kontaknya sudah terlanjur ganda | Dibuat sebelum pemeriksaan ini ada | Laporkan ke Manajer Duplikat Kontak untuk digabungkan |
+
+## 7. Checklist Selesai dengan Benar
+
+- [ ] Mencari nama perusahaannya di Kontak hanya menampilkan satu perusahaan.
+- [ ] Orang yang menghubungi Anda tercatat di bawah perusahaannya.
+- [ ] Alamatnya punya kota dan provinsi.
