@@ -83,6 +83,7 @@ Tidak ada yang berubah pada slip gaji sampai Anda mengklik **Berlakukan**. Pemas
 
 - Karyawan mengajukan di **Absensi ▸ Lembur**, atasannya menyetujui. Tidak ada yang bisa menyetujui lemburnya sendiri.
 - Yang dibayar adalah jam yang disetujui dan benar-benar ada di absensi.
+- Lembur yang melewati pukul 00.00 tetap milik hari datangnya. Jam sesudah tengah malam tidak dianggap absen masuk keesokan harinya.
 - Disetujui setelah slipnya divalidasi? Dibayar di slip berikutnya, selama belum lewat 92 hari.
 - Tarif di bawah ketentuan pemerintah diberi catatan, tetapi tidak dihalangi.
 

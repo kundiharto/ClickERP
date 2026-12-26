@@ -13,7 +13,9 @@ class PolicyCase(TransactionCase):
         super().setUpClass()
         cls.env = cls.env(context=dict(cls.env.context, tracking_disable=True, mail_notrack=True))
         cls.company = cls.env.company
-        cls.company.write({'tz': 'Asia/Jakarta', 'country_id': cls.env.ref('base.id').id})
+        # Jenis absensinya ditetapkan: aturan waktu bawaan Indonesia, yang memecah absensi panjang, hanya berlaku untuk jenis ini.
+        cls.company.write({'tz': 'Asia/Jakarta', 'country_id': cls.env.ref('base.id').id,
+                           'attendance_work_entry_type_id': cls.env.ref('hr_work_entry.id_work_entry_type_attendance').id})
         cls.env['hr.payroll.policy'].search([]).write({'state': 'draft'})
         cls.structure_type = cls.env.ref('clickerp_payroll_id.structure_type_id_employee')
         cls.struct = cls.structure_type.default_struct_id

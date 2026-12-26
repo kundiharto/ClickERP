@@ -1,4 +1,4 @@
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 
 from odoo import Command
 from odoo.exceptions import AccessError, UserError, ValidationError
@@ -141,6 +141,79 @@ class TestOvertime(PolicyCase):
         self.assertAlmostEqual(day.attended_hours, 11)
         self.assertAlmostEqual(day.overtime_hours, 2)
         self.assertFalse(day.late_minutes)
+
+    # ------------------------------------------------------------------ lewat tengah malam
+    def _attend_past_midnight(self, day):
+        """Hadir 08.00–01.00. Dipastikan benar-benar dipecah inti pada pukul 00.00, supaya tesnya tidak lulus tanpa menguji apa pun."""
+        source = self._attend(day, 8, 25)
+        pieces = self.env['hr.attendance'].search([('source_attendance_id', '=', source.id)])
+        self.assertIn(day + timedelta(days=1), pieces.mapped('date'))
+        return source
+
+    def _rows(self, slip):
+        return slip.policy_day_ids.grouped('date')
+
+    def test_after_midnight_is_not_an_arrival_the_next_day(self):
+        self._policy(overtime_mode='approved', overtime_break_after=0, late_mode='minute', absence_mode='auto')
+        self._attend_past_midnight(date(2025, 6, 2))
+        self._attend_past_midnight(date(2025, 6, 4))
+        self._attend(date(2025, 6, 5), 9, 17)
+        rows = self._rows(self._slip())
+        self.assertAlmostEqual(rows[date(2025, 6, 2)].attended_hours, 17)
+        self.assertEqual((rows[date(2025, 6, 3)].arrival, rows[date(2025, 6, 3)].attended_hours, rows[date(2025, 6, 3)].absence_days), (False, 0, 1))
+        self.assertEqual((rows[date(2025, 6, 5)].arrival, rows[date(2025, 6, 5)].late_minutes), ('09.00', 55))    # toleransi 5 menit
+        self.assertAlmostEqual(rows[date(2025, 6, 5)].attended_hours, 8)
+
+    def test_past_midnight_at_the_edge_of_the_period(self):
+        """Hari terakhir periode tetap utuh, dan sisanya tidak terbawa ke slip bulan berikutnya."""
+        self._policy(overtime_mode='approved', overtime_break_after=0, absence_mode='auto')
+        self._attend_past_midnight(date(2025, 6, 30))
+        self._overtime(date(2025, 6, 30), 22, 1)
+        self._attend(date(2025, 7, 2))
+        june = self._slip()
+        last = self._rows(june)[date(2025, 6, 30)]
+        self.assertAlmostEqual(last.attended_hours, 17)
+        self.assertAlmostEqual(last.overtime_hours, 3)
+        june.action_validate()
+        july = self._slip(first=date(2025, 7, 1), last=date(2025, 7, 31))
+        first = self._rows(july)[date(2025, 7, 1)]
+        self.assertEqual((first.arrival, first.attended_hours, first.absence_days), (False, 0, 1))
+        self.assertFalse(july.policy_day_ids.filtered('overtime_hours'))
+
+    def test_request_dated_after_midnight(self):
+        """Lembur 00.00–01.00 boleh diajukan dengan tanggal keesokan harinya, juga pada hari pertama periode."""
+        self._policy(overtime_mode='approved', overtime_break_after=0)
+        for day in (date(2025, 6, 2), date(2025, 6, 30)):
+            self._attend_past_midnight(day)
+            self._overtime(day + timedelta(days=1), 0, 1)
+        self.assertAlmostEqual(self._rows(self._slip())[date(2025, 6, 3)].overtime_hours, 1)
+        july = self._slip(first=date(2025, 7, 1), last=date(2025, 7, 31))
+        self.assertAlmostEqual(self._rows(july)[date(2025, 7, 1)].overtime_hours, 1)
+
+    def test_overtime_straight_from_attendance_past_midnight(self):
+        self._policy(overtime_mode='attendance', overtime_break_after=0)
+        self._attend_past_midnight(date(2025, 6, 2))
+        overtime = self._slip().policy_day_ids.filtered('overtime_hours')
+        self.assertEqual(overtime.date, date(2025, 6, 2))
+        self.assertAlmostEqual(overtime.overtime_hours, 8)
+
+    def test_missing_hours_are_not_attendance(self):
+        """Aturan waktu “kurang dari” mencatat jam yang kurang sebagai baris absensi; itu bukan kehadiran."""
+        self._policy(overtime_mode='approved', overtime_break_after=0, absence_mode='auto')
+        self.env['hr.time.rule'].create({
+            'name': 'Jam kurang (uji)', 'threshold_operator': 'less_than', 'calendar_source': 'employee', 'quantity_period': 'day',
+            'condition_work_entry_type_ids': [Command.set(self.company.attendance_work_entry_type_id.ids)],
+            'work_entry_type_id': self.env.ref('hr_work_entry.generic_work_entry_type_overtime').id})
+        short = self._attend(date(2025, 6, 3), 8, 10)
+        # Penanda satu detik pada hari tanpa absensi, seperti yang dibuat pendeteksi ketidakhadiran bawaan.
+        absent = self.env['hr.attendance'].create({
+            'employee_id': self.employee.id, 'check_in': datetime(2025, 6, 3, 17), 'check_out': datetime(2025, 6, 3, 17, 0, 1),
+            'in_mode': 'technical', 'out_mode': 'technical', 'state': 'validated'})
+        for source in (short, absent):
+            self.assertEqual(source.overtime_attendance_ids.time_rule_id.mapped('threshold_operator'), ['less_than'])
+        rows = self._rows(self._slip())
+        self.assertAlmostEqual(rows[date(2025, 6, 3)].attended_hours, 2)
+        self.assertEqual((rows[date(2025, 6, 4)].arrival, rows[date(2025, 6, 4)].absence_days), (False, 1))
 
     # ------------------------------------------------------------------ siapa boleh apa
     def test_employee_asks_and_the_superior_decides(self):

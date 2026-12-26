@@ -8,8 +8,8 @@ from ..lib import hours as H
 
 class Day:
     """Keadaan satu hari kerja, belum ada hitungan uangnya."""
-    __slots__ = ('date', 'version', 'policy', 'calendar', 'kind', 'scheduled', 'expected', 'on_leave', 'flexible', 'intervals', 'arrival', 'open',
-                 'hours', 'exempt', 'late', 'absent')
+    __slots__ = ('date', 'version', 'policy', 'calendar', 'kind', 'scheduled', 'expected', 'on_leave', 'flexible', 'intervals', 'nearby', 'arrival',
+                 'open', 'hours', 'exempt', 'late', 'absent')
 
     @property
     def present(self):
@@ -63,13 +63,28 @@ class AttendanceReader:
 
     # ---- absensi
     def _attendances(self, first, last):
+        """{hari datang: [(mulai, selesai)]}.
+
+        Aturan waktu bawaan memecah satu kehadiran menjadi beberapa baris, termasuk pada pukul 00.00. Semua potongnya ikut hari datang kehadiran asalnya,
+        supaya yang sesudah tengah malam tidak terbaca sebagai kedatangan baru keesokan harinya."""
+        Attendance = self.env['hr.attendance'].sudo()
+        own = ('employee_id', '=', self.employee.id)
+        rows = found = Attendance.search([own, ('check_in', '>=', self._utc(self.at(first, 0))), ('check_in', '<', self._utc(self.at(last, 24)))])
+        while found:        # potongan yang jatuh sesudah rentang ini
+            found = Attendance.search([own, ('source_attendance_id', 'in', found.ids)]) - rows
+            rows |= found
         by_day = defaultdict(list)
-        for row in self.env['hr.attendance'].sudo().search([
-                ('employee_id', '=', self.employee.id), ('state', '!=', 'refused'),
-                ('check_in', '>=', self._utc(self.at(first, 0))), ('check_in', '<', self._utc(self.at(last, 24)))], order='check_in'):
-            start = self._local(row.check_in)
-            by_day[start.date()].append((start, self._local(row.check_out) if row.check_out else None))
+        for row in rows.filtered(self._is_real).sorted('check_in'):
+            source = row
+            while source.source_attendance_id:
+                source = source.source_attendance_id
+            by_day[self._local(source.check_in).date()].append((self._local(row.check_in), self._local(row.check_out) if row.check_out else None))
         return by_day
+
+    @staticmethod
+    def _is_real(row):
+        """Bukan yang ditolak, bukan catatan jam yang kurang, dan bukan penanda satu detik yang dibuat pendeteksi ketidakhadiran bawaan."""
+        return row.state != 'refused' and row.time_rule_id.threshold_operator != 'less_than' and not row.in_mode == row.out_mode == 'technical'
 
     def read(self, first, last, extra_days=()):
         """{tanggal: Day} untuk hari yang punya kontrak dan kebijakan. `extra_days`: hari di luar rentang, untuk lembur susulan."""
@@ -78,7 +93,7 @@ class AttendanceReader:
             return {}
         begin, end = dates[0], dates[-1]
         versions = self.employee._get_versions_with_contract_overlap_with_period(begin, end)
-        attendances = self._attendances(begin, end)
+        attendances = self._attendances(begin - timedelta(days=1), end + timedelta(days=1))
         leaves = self.env['hr.leave'].sudo().search([
             ('employee_id', '=', self.employee.id), ('state', '=', 'validate'),
             ('date_from', '<', self._utc(self.at(end, 24))), ('date_to', '>', self._utc(self.at(begin, 0)))])
@@ -87,7 +102,9 @@ class AttendanceReader:
             version = next((v for v in reversed(versions) if v.date_start <= date and (not v.date_end or date <= v.date_end)), None)
             policy = version and self.policies._pick(version, date)
             if policy:
-                result[date] = self._read_day(date, version, policy, attendances.get(date, []), leaves)
+                day = result[date] = self._read_day(date, version, policy, attendances.get(date, []), leaves)
+                # Lembur sesudah 00.00 boleh diajukan dengan tanggal keesokan harinya, padahal kehadirannya milik hari sebelumnya.
+                day.nearby = H.union([(a, b) for i in (-1, 0, 1) for a, b in attendances.get(date + timedelta(days=i), []) if b])
         return result
 
     def _read_day(self, date, version, policy, rows, leaves):
@@ -155,5 +172,5 @@ class AttendanceReader:
             for start, stop in self.outside_regular(day, *request._interval(self)):
                 hours = (stop - start).total_seconds() / 3600.0
                 approved += hours
-                attended += hours if trusted else H.overlap_hours(day.intervals, start, stop)
+                attended += hours if trusted else H.overlap_hours(day.nearby, start, stop)
         return approved, attended
