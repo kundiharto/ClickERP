@@ -202,6 +202,13 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - **Migrasi:** satu tabel baru, `tutorial_friction_feedback`. Tidak ada data lama yang diubah.
 - **Pelajaran:** langkah yang lolos lewat kode belum tentu cocok di layar. Tombol Penawaran Cepat baru muncul setelah inquiry disegarkan, dan sales ternyata melihat Batas Bawah. Fokus dan gulir setelah perubahan keadaan harus menunggu `onPatched`, bukan `requestAnimationFrame`. Server tiruan di tes antarmuka memakai `onRpc(..., { pure: true })`, karena `mockFetch` tertimpa.
 
+## 2026-12-26 — Penyetuju yang mengajukan sendiri (FRIC-APV-02), branch `fix/penyetuju-permintaan-sendiri`
+
+- **Aturan ✅** Penyetuju kategori yang ikut mengajukan digantikan atasannya. Tanpa atasan yang bisa memutuskan, ia memutuskan sendiri dan riwayatnya mencatat itu.
+- **Cakupan ✅** Permintaan umum, gerbang transaksi, dan pengecualian tagihan. Diskon, harga, pemasok, dan konten menyusun penyetujunya sendiri, jadi tidak berubah.
+- **Migrasi:** tidak ada.
+- **Pelajaran:** atasan dicari ke atas sampai ada yang punya akun aktif di perusahaan yang sama, dengan penjaga untuk data karyawan yang melingkar.
+
 ## 2026-12-26 — Kasus harian Pusat Panduan, branch `docs/panduan-harian`
 
 - **Isi ✅** Sembilan kasus L1: SLB-L1-01, SLB-L1-03, ADS-L1-01 sampai 03, FIN-L1-01 sampai 03, dan GDG-L1-01. Alur utamanya dicoba di layar memakai salinan data simulasi 2026, dengan akun Penjualan, Layanan, Akuntan, dan Gudang.

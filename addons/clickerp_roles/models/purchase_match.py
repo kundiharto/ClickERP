@@ -69,11 +69,12 @@ class AccountMove(models.Model):
             raise UserError(self.env._('Pembayaran tagihan ini tidak ditahan, jadi tidak perlu pengecualian.'))
         gate = self._approval_gate()
         category = gate.category_id
-        others = category.approver_ids.filtered(lambda a: a.user_id != self.env.user)
+        rows = category._approvers_for(self.env.user, self.env.user, self.company_id) if category else []
+        mine = [row for row in rows if row['user_id'] == self.env.uid]   # masih penyetuju karena tidak punya atasan
         if gate and not category.approver_ids and not category.manager_approval:
             raise UserError(self.env._('Penyetuju pengecualian belum diisi. Minta admin mengisinya di Persetujuan ▸ Konfigurasi, kategori “%s”.', category.name))
-        if (category.approver_ids - others).filtered('required') or (category.approver_ids and not others and not category.manager_approval):
-            raise UserError(self.env._('Anda sendiri penyetujunya, jadi pengecualian ini harus diajukan oleh rekan lain.'))
+        if mine and (len(mine) == len(rows) or mine[0]['required']):
+            raise UserError(self.env._('Anda sendiri penyetujunya dan belum punya atasan di data karyawan, jadi pengecualian ini harus diajukan oleh rekan lain.'))
         action = super().action_request_approval()
         move = self.sudo()
         move.match_requested_key = move._match_key()

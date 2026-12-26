@@ -1,3 +1,16 @@
+# PR_TERAKHIR — Penyetuju yang mengajukan sendiri (`clickerp_approvals`)
+
+Bila pengaju juga penyetuju di kategorinya, atasannya yang memutuskan. Bila tidak punya atasan, ia memutuskan sendiri dan itu tercatat di riwayat.
+
+- **Atasan** dibaca dari data karyawan, dari yang terdekat ke atas. Yang tanpa akun aktif atau tanpa akses ke perusahaan permintaan dilewati. Kewajiban dan urutannya ikut pindah, dan tidak ada penyetuju kembar.
+- **Berlaku** untuk permintaan umum, gerbang transaksi, dan permintaan yang dikirim ulang. Mengajukan atas nama orang lain, setujui paksa, dan delegasi tidak mengembalikan keputusannya ke pengaju.
+- **Pengecualian tagihan** yang diajukan satu-satunya penyetujunya kini naik ke atasannya, bukan ditolak. Tanpa atasan tetap harus diajukan rekan lain.
+- **Tidak berubah:** diskon penawaran, harga khusus, termin, pemasok, dan konten menyusun penyetujunya sendiri. Penyetuju Diskon masih boleh memutuskan diskonnya sendiri.
+- **Perubahan kebiasaan:** penyetuju yang digantikan atasannya tidak bisa lagi membuat permintaan atas nama orang lain, sama seperti staf biasa. Petugas persetujuan tetap bisa.
+- **Hasil tes:** di salinan cadangan server utama 26 Desember 2026 pukul 04.56 dengan tabel kurs dikosongkan. `clickerp_approvals` 47 tes, `clickerp_roles` dan `clickerp_help` 377 tes, dua belas modul pemakai lain 631 tes; 0 gagal. Kedua jalur juga dicoba di layar.
+- **Belum diuji:** susunan atasan perusahaan yang sebenarnya, dan karyawan yang punya data di lebih dari satu perusahaan.
+- **Pemasangan:** perbarui `clickerp_approvals`, lalu mulai ulang server. Tidak ada migrasi. Permintaan yang sudah terkirim tidak berubah.
+
 # PR_TERAKHIR — Kasus harian Pusat Panduan (`docs/tutorials`)
 
 Sembilan kasus harian untuk Penjualan, Admin Sales, Finance, dan Gudang. Hanya isi panduan dan dua tes yang berubah; tidak ada logika bisnis atau data yang disentuh.

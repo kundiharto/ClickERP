@@ -94,6 +94,7 @@ Dokumen, tanda tangan, persetujuan, pengetahuan, dan jadwal tim di satu tempat.
 1. Pilih kategori, isi data, lalu klik **Kirim**.
 2. Penyetuju membuka daftar tinjauan, lalu **Setujui** atau **Tolak**.
 3. Berhalangan? Klik **Delegasikan** dan pilih rekan. Nama Anda tetap tercatat.
+   Bila pengajunya sendiri penyetuju, permintaannya beralih ke atasannya menurut data karyawan. Atasan yang akunnya tidak aktif dilewati ke atasan berikutnya. Bila tidak punya atasan, ia memutuskan sendiri dan riwayatnya mencatat itu.
 4. Administrator dapat memasang gerbang agar transaksi tertentu menunggu persetujuan. **Nominal Minimum** diisi dalam mata uang perusahaan; transaksi mata uang asing dikonversi dulu dengan kurs tanggalnya, dan yang belum punya kurs selalu perlu persetujuan.
 5. Pada transaksi yang bergerbang, klik **Minta Persetujuan** di formulirnya. Statusnya tampil di bilah atas.
    Persetujuan gugur bila sesudahnya totalnya naik, atau kontak, mata uang, atau isinya berganti. Klik **Minta Persetujuan** lagi supaya dinilai ulang. Nilai yang turun dan catatan yang diubah tidak membatalkannya.

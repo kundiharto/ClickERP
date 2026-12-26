@@ -371,6 +371,28 @@ class TestApprovalGate(Common):
         request = self._ask(po).sudo()
         self.assertEqual((request.state, request.approver_ids.user_id, request.approver_ids.status), ('pending', self.approver, 'pending'))
 
+    def test_17_approver_asking_goes_to_the_superior(self):
+        """Penyetuju yang mengajukan order pembeliannya sendiri: atasannya yang memutuskan, juga bila permintaan lama dikirim ulang."""
+        self._gate('clickerp_roles.gate_purchase')
+        buyer = self._buyer()
+        self.category.approver_ids = [(5, 0, 0), (0, 0, {'user_id': buyer.id, 'required': True})]
+        po = self._po().with_user(buyer)
+        request = self._ask(po).with_user(buyer)
+        self.assertEqual(request.sudo().approver_ids.user_id, buyer, 'belum punya atasan')
+        request.action_refuse()
+        head = self.env['hr.employee'].create({'name': 'Atasan', 'user_id': self.approver.id})
+        self.env['hr.employee'].create({'name': 'Pembeli', 'user_id': buyer.id, 'parent_id': head.id})
+        request.action_draft()
+        request.action_confirm()
+        self.assertEqual(request.sudo().approver_ids.user_id, self.approver)
+        with self.assertRaises(UserError):
+            request.action_approve()
+        with self.assertRaises(UserError):
+            po.button_confirm()
+        request.with_user(self.approver).action_approve()
+        po.button_confirm()
+        self.assertEqual(po.state, 'purchase')
+
 
 @tagged('post_install', '-at_install', 'clickerp_roles')
 class TestSignMixin(TransactionCase):

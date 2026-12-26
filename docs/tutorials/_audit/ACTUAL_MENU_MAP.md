@@ -493,13 +493,13 @@ Bekerja di layar modul lain atau di belakang layar.
 
 | Menu | Alamat | Status | Peran | Tombol utama | Sumber | Catatan |
 |---|---|---|---|---|---|---|
-| Persetujuan | `/odoo/action-clickerp_approvals.action_category_dashboard` | active | semua | Baru | `addons/clickerp_approvals/views/category_views.xml:90` | - |
+| Persetujuan | `/odoo/action-clickerp_approvals.action_category_dashboard` | active | semua | Baru | `addons/clickerp_approvals/views/category_views.xml:94` | - |
 | Persetujuan Saya ▸ Permintaan Saya | `/odoo/action-clickerp_approvals.action_request_mine` | active | semua | Baru, Buka Rekaman, Kirim, Setujui, Tolak | `addons/clickerp_approvals/views/request_views.xml:139` | - |
 | Manajer ▸ Persetujuan untuk Ditinjau | `/odoo/action-clickerp_approvals.action_request_review` | active | semua | Baru, Buka Rekaman, Kirim, Setujui, Tolak | `addons/clickerp_approvals/views/request_views.xml:139` | - |
 | Manajer ▸ Semua Persetujuan | `/odoo/action-clickerp_approvals.action_request_all` | active | Administrator ClickERP | Baru, Buka Rekaman, Kirim, Setujui, Tolak | `addons/clickerp_approvals/views/request_views.xml:139` | - |
 | Pelaporan ▸ Analisis | `/odoo/action-clickerp_approvals.action_request_report` | active | Administrator ClickERP | Buka Rekaman, Kirim, Setujui, Tolak, Delegasikan | `addons/clickerp_approvals/views/request_views.xml:28` | - |
-| Konfigurasi ▸ Kategori Persetujuan | `/odoo/action-clickerp_approvals.action_category` | active | Administrator ClickERP | Baru | `addons/clickerp_approvals/views/category_views.xml:75` | - |
-| Konfigurasi ▸ Gerbang Persetujuan | `/odoo/action-clickerp_approvals.action_gate` | partial | Administrator ClickERP | Baru | `addons/clickerp_approvals/views/category_views.xml:131` | Semua gerbang mati bawaan. |
+| Konfigurasi ▸ Kategori Persetujuan | `/odoo/action-clickerp_approvals.action_category` | active | Administrator ClickERP | Baru | `addons/clickerp_approvals/views/category_views.xml:79` | - |
+| Konfigurasi ▸ Gerbang Persetujuan | `/odoo/action-clickerp_approvals.action_gate` | partial | Administrator ClickERP | Baru | `addons/clickerp_approvals/views/category_views.xml:135` | Semua gerbang mati bawaan. |
 
 ### Dokumen
 
@@ -979,7 +979,7 @@ Bekerja di layar modul lain atau di belakang layar.
 | Gamification Alat ▸ Penelusuran Karma | `/odoo/action-gamification.gamification_karma_tracking_action` | disabled | - | Baru | `odoo/addons/gamification/views/gamification_karma_tracking_views.xml:30` | Hanya tampil dalam mode pengembang. |
 | ClickERP ▸ Pengguna & Peran | `/odoo/users` | active | Administrator ClickERP | Baru, Mengirim Email undangan, Buat karyawan | `odoo/odoo/addons/base/views/res_users_views.xml:253` | - |
 | ClickERP ▸ AI | `/odoo/action-clickerp_ai.action_ai_settings` | active | Administrator ClickERP | Baru, Simpan | `addons/clickerp_ai/views/ai_views.xml:98` | - |
-| ClickERP ▸ Gerbang Persetujuan | `/odoo/action-clickerp_approvals.action_gate` | active | Administrator ClickERP | Baru | `addons/clickerp_approvals/views/category_views.xml:131` | - |
+| ClickERP ▸ Gerbang Persetujuan | `/odoo/action-clickerp_approvals.action_gate` | active | Administrator ClickERP | Baru | `addons/clickerp_approvals/views/category_views.xml:135` | - |
 | ClickERP ▸ Dokumen | `/odoo/action-clickerp_documents.action_settings` | active | Administrator ClickERP | Baru | `addons/clickerp_documents/views/folder_views.xml:124` | - |
 | ClickERP ▸ Sentralisasi File | `/odoo/action-clickerp_documents.action_central` | active | Administrator ClickERP | Baru | `addons/clickerp_documents/views/central_views.xml:3` | - |
 | ClickERP ▸ Planning | `/odoo/action-clickerp_planning.action_settings` | active | Administrator ClickERP | Baru | `addons/clickerp_planning/views/config_views.xml:40` | - |

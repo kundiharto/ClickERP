@@ -58,6 +58,10 @@
                                 <field name="sequential"/>
                                 <field name="allow_delegation"/>
                             </group>
+                            <div class="text-muted mb-2">
+                                Penyetuju yang mengajukan permintaannya sendiri digantikan atasannya menurut data karyawan.
+                                Bila tidak punya atasan, ia memutuskan sendiri dan itu tercatat di riwayat.
+                            </div>
                             <field name="approver_ids">
                                 <list editable="bottom">
                                     <field name="sequence" widget="handle"/>

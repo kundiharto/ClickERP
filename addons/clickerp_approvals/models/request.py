@@ -110,16 +110,13 @@ class ApprovalRequest(models.Model):
             rec.approver_ids = [(5, 0, 0), *((0, 0, vals) for vals in rec._category_approvers())]
 
     def _category_approvers(self):
-        """Isian baris penyetuju menurut kategori: atasan pengaju (bila diatur), lalu daftar kategorinya."""
         self.ensure_one()
-        cat, found = self.category_id, {}
-        if cat.manager_approval:
-            manager_user = self.request_owner_id.sudo().employee_id.parent_id.user_id if self.request_owner_id else self.env['res.users']
-            if manager_user and manager_user != self.request_owner_id:
-                found[manager_user.id] = {'user_id': manager_user.id, 'required': True, 'sequence': 0}
-        for line in cat.approver_ids:
-            found.setdefault(line.user_id.id, {'user_id': line.user_id.id, 'required': line.required, 'sequence': line.sequence})
-        return list(found.values())
+        return self.category_id._approvers_for(self.request_owner_id, self._applicants(), self.company_id or self.env.company)
+
+    def _applicants(self):
+        """Pemilik permintaan dan pembuatnya. Mengatasnamakan orang lain tidak membuat pembuatnya boleh memutuskan."""
+        self.ensure_one()
+        return self.request_owner_id | (self.create_uid or self.env.user)
 
     @api.depends('category_id.approval_minimum')
     def _compute_minimum(self):
@@ -224,9 +221,11 @@ class ApprovalRequest(models.Model):
 
     def _check_approvers(self):
         """Daftar penyetuju yang disunting pengaju tetap memuat semua penyetuju dari kategorinya, dan pemiliknya tidak menyetujui permintaannya
-        sendiri. Permintaan yang tertaut ke transaksi disusun sistem, jadi tidak disentuh."""
-        for rec in self.sudo().filtered(lambda r: not r.res_model):
+        sendiri selama masih punya atasan. Permintaan yang penyetujunya disusun modulnya sendiri (diskon, harga, konten) tidak disentuh."""
+        for rec in self.sudo().filtered(lambda r: not r.res_model or hasattr(self.env.get(r.res_model), '_approval_gate')):
             expected = {vals['user_id']: vals for vals in rec._category_approvers()}
+            # draf lama, atau yang disusun sebelum atasannya tercatat
+            rec.approver_ids.filtered(lambda a: a.user_id in rec._applicants() & rec.category_id.approver_ids.user_id and a.user_id.id not in expected).unlink()
             lines = {line.user_id.id: line for line in rec.approver_ids}
             if rec.request_owner_id.id in lines and rec.request_owner_id.id not in expected:
                 raise UserError(self.env._('Pemilik permintaan tidak dapat menyetujui permintaannya sendiri.'))
@@ -238,6 +237,19 @@ class ApprovalRequest(models.Model):
                 rec.approver_ids = [(0, 0, vals) for vals in missing]
                 names = self.env['res.users'].sudo().browse([vals['user_id'] for vals in missing]).mapped('name')
                 rec.message_post(body=self.env._('Penyetuju dari kategori ditambahkan kembali: %s.', ', '.join(names)))
+
+    def _note_own_decision(self):
+        """Catat di riwayat siapa yang memutuskan bila pengajunya sendiri penyetuju kategori ini."""
+        for rec in self.sudo():
+            applicants = rec._applicants()
+            if rec.approver_ids.user_id & applicants & rec.category_id.approver_ids.user_id:
+                names = ', '.join((rec.approver_ids.user_id & applicants).mapped('name'))
+                rec.message_post(body=self.env._('%s memutuskan permintaannya sendiri karena tidak punya atasan yang bisa memutuskan.', names))
+                continue
+            for user in applicants & rec.category_id.approver_ids.user_id:
+                above = rec.category_id._superiors(user, rec.company_id) & rec.approver_ids.user_id
+                if above:
+                    rec.message_post(body=self.env._('%(a)s mengajukan permintaan ini, jadi yang memutuskan atasannya: %(b)s.', a=user.name, b=above[:1].name))
 
     # ------------------------------------------------------------------ alur
     def _update_state(self):
@@ -325,6 +337,7 @@ class ApprovalRequest(models.Model):
         self.check_access('write')
         self._check_ready()
         self._check_approvers()
+        self._note_own_decision()
         for rec in self.sudo():
             rec.approver_ids.write({'status': 'new'})
             rec.state = 'pending'
@@ -404,6 +417,9 @@ class ApprovalRequest(models.Model):
         for rec in self:
             if rec.state != 'pending':
                 raise UserError(self.env._('Hanya permintaan berstatus Terkirim yang dapat disetujui paksa.'))
+            above = self.env['clickerp.approval.category']._superiors(self.env.user, rec.company_id) if self.env.user in rec._applicants() else None
+            if above:
+                raise UserError(self.env._('Permintaan Anda sendiri diputuskan atasan Anda, %s, jadi tidak bisa disetujui paksa.', above[:1].name))
             rec.sudo().forced = True
             rec.sudo().approver_ids.filtered(lambda a: a.status == 'pending').write({'status': 'approved'})
             rec.sudo()._finish('approved')
@@ -489,7 +505,7 @@ class ApprovalDelegate(models.TransientModel):
             raise UserError(_('Kategori ini tidak mengizinkan delegasi.'))
         if self.user_id.share or not self.user_id.active or request.company_id not in self.user_id.company_ids:
             raise UserError(_('Pilih pengguna internal aktif di perusahaan yang sama.'))
-        if self.user_id == request.request_owner_id:
+        if self.user_id in request.sudo()._applicants():
             raise UserError(_('Pemilik permintaan tidak dapat menyetujui permintaannya sendiri.'))
         if self.user_id in request.sudo().approver_ids.user_id:
             raise UserError(_('%s sudah menjadi approver permintaan ini.', self.user_id.name))

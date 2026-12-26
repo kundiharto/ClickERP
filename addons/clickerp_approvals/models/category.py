@@ -71,6 +71,40 @@ class ApprovalCategory(models.Model):
             if rec.approval_minimum < 0:
                 raise ValidationError(self.env._('Persetujuan minimum tidak boleh negatif.'))
 
+    # ------------------------------------------------------------------ siapa yang memutuskan
+    @api.model
+    def _superiors(self, user, company):
+        """Atasan `user` dari yang terdekat ke atas. Yang tidak bisa memutuskan (tanpa akun aktif, atau tanpa akses ke perusahaannya) dilewati."""
+        user = user.sudo()
+        employee = user.with_company(company).employee_id or user.employee_ids[:1]
+        found, seen = self.env['res.users'].sudo(), employee
+        while employee.parent_id and employee.parent_id not in seen:
+            employee = employee.parent_id
+            seen |= employee
+            boss = employee.user_id
+            if employee.active and boss.active and not boss.share and boss != user and company in boss.company_ids:
+                found |= boss
+        return found
+
+    def _approvers_for(self, owner, applicants, company):
+        """Isian baris penyetuju: atasan pengaju (bila diatur), lalu daftar kategorinya. Penyetuju yang ikut mengajukan digantikan atasannya;
+        tanpa atasan, ia memutuskan sendiri. `applicants`: pemilik permintaan beserta pembuatnya."""
+        self.ensure_one()
+        rows, found = [], {}
+        if self.manager_approval and owner:
+            manager = owner.sudo().employee_id.parent_id.user_id
+            if manager and manager != owner:
+                rows.append({'user_id': manager.id, 'required': True, 'sequence': 0})
+        rows += [{'user_id': line.user_id.id, 'required': line.required, 'sequence': line.sequence} for line in self.approver_ids]
+        for row in rows:
+            user = self.env['res.users'].browse(row['user_id'])
+            if user in applicants:
+                above = self._superiors(user, company)
+                row['user_id'] = ((above - applicants)[:1] or above[:1] or user).id
+            same = found.setdefault(row['user_id'], row)
+            same['required'] = same['required'] or row['required']
+        return list(found.values())
+
     def _ensure_sequence(self):
         for rec in self:
             if rec.automated_sequence and not rec.sequence_id:

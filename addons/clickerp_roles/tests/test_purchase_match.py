@@ -71,6 +71,24 @@ class TestPurchaseMatchException(MatchCommon):
         with self.assertRaisesRegex(UserError, 'belum diisi'):
             self._request(self._held_bill())
 
+    def test_03b_superior_decides_for_an_approver(self):
+        """Satu-satunya penyetuju yang mengajukan: pengecualiannya naik ke atasannya, bukan buntu."""
+        self.category.approver_ids = [(5, 0, 0), (0, 0, {'user_id': self.officer.id, 'required': True})]
+        head = self.env['hr.employee'].sudo().create({'name': 'Atasan', 'user_id': self.boss.id})
+        self.env['hr.employee'].sudo().create({'name': 'Petugas', 'user_id': self.officer.id, 'parent_id': head.id})
+        bill = self._held_bill()
+        request = self._request(bill, self.officer)
+        self.assertEqual(request.sudo().approver_ids.user_id, self.boss)
+        request.with_user(self.boss).action_approve()
+        bill.invalidate_recordset()
+        self.assertFalse(bill.match_hold)
+
+    def test_03c_without_a_gate(self):
+        bill = self._held_bill()
+        self.gate.active = False
+        with self.assertRaisesRegex(UserError, 'Belum ada gerbang'):
+            self._request(bill)
+
     def test_04_changing_the_bill_voids_the_exception(self):
         bill = self._held_bill()
         self._request(bill).with_user(self.boss).action_approve()
