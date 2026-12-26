@@ -1,3 +1,14 @@
+# PR_TERAKHIR — PPN dobel kredit, rekening bank kosong, dan alamat proyek (`clickerp_l10n_id_tax`, `clickerp_payment_batch`, `clickerp_address`, `clickerp_roles`)
+
+Tiga kelemahan yang ditemukan saat menulis panduan keuangan dan penjualan.
+
+- **Masa PPN.** Tanggal Faktur Pajak dan status kredit tidak bisa diubah bila fakturnya sudah diperhitungkan di masa tertutup, kecuali tanggalnya tetap di masa yang sama. Saat menghitung masa lain, faktur itu dilewati dan disebutkan di riwayat. PPN masukan yang belum pernah dikreditkan tetap bisa dikreditkan belakangan.
+- **Berkas bank.** Validasi dan pembuatan berkas menolak penerima tanpa rekening untuk semua format, dengan namanya. Rekening tunggal yang baru diisi di kontak langsung dipakai; bila lebih dari satu, orang yang memilih. Bila gerbang persetujuan batch aktif, rekeningnya dilengkapi dan diperiksa saat diajukan, jadi penyetuju melihat rekening yang akan dibayar.
+- **Alamat Tujuan.** Isiannya tampil di pesanan bila pelanggan punya dua alamat pengiriman atau lebih, tanpa menyalakan pengaturan Alamat Pelanggan. Ada pengingat selama alamatnya masih pilihan otomatis. `clickerp_order_confirm` hanya berubah letak isian Ekspedisinya, supaya tetap di bawah alamat.
+- **Hasil tes:** 403 tes server di database bersih, semuanya lulus: pajak, pembayaran batch, alamat, Konfirmasi Order, penawaran, kendali penjualan, dan 91 tes gabungan di `clickerp_roles`. Dua tes perlu data uji tambahan: satu pemasok kini diberi rekening, dan satu tes penawaran memerlukan metode pembayaran yang tidak ada di database bersih. Alat panduan 31 tes. Isian alamat dan penolakan berkas bank dicoba di layar, dan penguncian PPN dijalankan di salinan data simulasi 2026 dengan akun akuntan.
+- **Batasan:** alamat bertipe Pengiriman di tab **Alamat Lain** belum ditawarkan di pesanan. Pengingat alamat tidak menahan konfirmasi. Unggah berkas ke bank dan pelaporan Coretax sungguhan belum dicoba.
+- **Pemasangan:** cadangkan database, lalu `-u clickerp_l10n_id_tax,clickerp_payment_batch,clickerp_address,clickerp_order_confirm,clickerp_roles,clickerp_help` dan mulai ulang server. Tidak ada migrasi data.
+
 # PR_TERAKHIR — Variasi pekerjaan penjualan, keuangan, dan pembelian di Pusat Panduan (`docs/tutorials`, `clickerp_help`)
 
 Lima belas kasus baru untuk pekerjaan yang sering ditemui tetapi tidak persis sama setiap kali, misalnya penawaran berisi barang ready dan indent, termin yang lebih panjang dari standar, PPh 23 atas jasa, atau membandingkan tiga pemasok. Enam puluh lima dari 114 kasus kini tertulis.

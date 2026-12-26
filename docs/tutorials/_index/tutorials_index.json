@@ -2063,14 +2063,12 @@
     }
    ],
    "friction": {
-    "friction_level": "moderate",
-    "current_step_count": 6,
+    "friction_level": "smooth",
+    "current_step_count": 5,
     "automation_potential": "partial",
-    "friction_refs": [
-     "FRIC-KTK-02"
-    ]
+    "friction_refs": []
    },
-   "searchable_text": "ads l2 01 tagih ke kantor pusat kirim lokasi proyek barang dikirim alamat penagihan karena hanya ditulis di catatan simpan sebagai pengiriman kontak pelanggan lalu pilih pesanan supaya tagihan dan tidak tertukar admin sales cs gudang logistik finance ar ap tax faktur penjualan order clickerp address sale contacts mesin engine dikerjakan oleh dibantu mengirim keuangan menagih dipakai saat ditujukan tetapi barangnya lain yang harus sudah ada perusahaan serta lengkap dengan nama telepon penerima hasil akhir surat jalan berkantor jakarta proyeknya karawang kolom kurir membaca bukan alat seberat 80 kilogram tiba lobi ongkos keduanya ditanggung sendiri 1 buka satu tab 2 klik tambahkan terkait baris atas jendelanya 3 isi alamatnya tutup 4 buat draf ketik itu muncul pilihan tersendiri periksa apakah bila belum pesanannya selagi masih isian tujuan sana biarkan diikuti tagihannya tetap induk 5 cocokkan 6 konfirmasi diaktifkan tombol baru tampil setelah anda mengklik minta menyetujui datanya estafet jalannya memakai kabari lokasinya punya jam terima atau perlu izin masuk fakturnya jadi npwp pajaknya berubah dinyalakan administrator konfigurasi pengaturan banyak lebih aman ini dibekukan dikonfirmasi mengubah sesudahnya bertipe terisi pelanggannya dipilih untuk beberapa selalu mana terpilih adalah terjadi penyebab dilakukan menuju salah sebelum hubungi keluar pengirimannya diperbaiki ikut beralamat perbaiki memeriksanya tersimpan sama"
+   "searchable_text": "ads l2 01 tagih ke kantor pusat kirim lokasi proyek barang dikirim alamat penagihan karena hanya ditulis di catatan simpan sebagai pengiriman kontak pelanggan lalu pilih pesanan supaya tagihan dan tidak tertukar admin sales cs gudang logistik finance ar ap tax faktur penjualan order clickerp address sale contacts mesin engine dikerjakan oleh dibantu mengirim keuangan menagih dipakai saat ditujukan tetapi barangnya lain yang harus sudah ada perusahaan serta lengkap dengan nama telepon penerima hasil akhir surat jalan berkantor jakarta proyeknya karawang kolom kurir membaca bukan alat seberat 80 kilogram tiba lobi ongkos keduanya ditanggung sendiri 1 buka satu tab 2 klik tambahkan terkait baris atas jendelanya 3 isi alamatnya tutup 4 buat draf ketik itu muncul pilihan tersendiri periksa apakah bila belum pesanannya selagi masih perusahaannya pengirimannya lebih dari isian tujuan tampil cocokkan ganti terpilih otomatis dimaksud tagihannya tetap induk 5 konfirmasi diaktifkan tombol baru setelah anda mengklik minta menyetujui datanya estafet jalannya memakai kabari lokasinya punya jam terima atau perlu izin masuk fakturnya jadi npwp pajaknya berubah untuk dua mendapat tambahan itulah peringatan bawah isiannya berarti tentu dinyalakan administrator konfigurasi pengaturan kedua semua dibekukan dikonfirmasi mengubah sesudahnya adalah terjadi penyebab dilakukan menuju salah beberapa sebelum bertipe hubungi keluar diperbaiki ikut beralamat dipilih perbaiki memeriksanya tersimpan terisi sama"
   },
   {
    "id": "ADS-L2-02",
@@ -2686,14 +2684,12 @@
     }
    ],
    "friction": {
-    "friction_level": "moderate",
+    "friction_level": "smooth",
     "current_step_count": 6,
     "automation_potential": "partial",
-    "friction_refs": [
-     "FRIC-TAX-03"
-    ]
+    "friction_refs": []
    },
-   "searchable_text": "fin l2 01 tagihan ber ppn tanpa nomor faktur pajak boleh dikreditkan atau tidak masukan ikut karena lupa diisi kenali yang belum punya isi dan tanggalnya lalu hitung ulang masa nya finance ar ap tax purchasing sourcing nsfp kredit keuangan akuntansi vendor indonesia account clickerp l10n id penagihan dikerjakan oleh akuntan memegang dibantu pembelian meminta ke pemasok dipakai saat memuat tetapi pajaknya ada harus sudah tagihannya dari bila terbit hasil akhir di benar jelas alasannya masuk tanggal 28 segera dicatat menyusul seminggu kemudian lewat email tenggelam kotak dihitung masukannya mengurangi perusahaan membayar lebih besar seharusnya 1 buka baca kolom catatan masalah 2 satu tab lihat letak no seri 3 bulan berjalan hasilnya jangan menutup masanya catat seperti biasa pun direkam supaya jatuh temponya terlewat cari baris catatannya menyebut nomornya kosong itu daftar ditagih setelah diterima 4 persis dokumennya 5 sesuai klik pembukuan 6 pastikan barisnya kini dapat estafet kirim masih mereka menagih sebelum ditutup administrator semua beres olehnya otomatis disengaja kreditnya bisa dibuktikan menentukan dikosongkan sama ditolak dua kali memang ditandai membukanya hanya terjadi penyebab dilakukan tetap berikutnya terlambat menerbitkan fakturnya datang bicarakan dulu dengan mengubah pada dilaporkan jumlah digitnya salah cocokkan tanda titik strip kunjung mengirim pemasoknya bukan pengusaha kena lalai tanyakan statusnya pkp dokumen alasan tertulis"
+   "searchable_text": "fin l2 01 tagihan ber ppn tanpa nomor faktur pajak boleh dikreditkan atau tidak masukan ikut karena lupa diisi kenali yang belum punya isi dan tanggalnya lalu hitung ulang masa nya finance ar ap tax purchasing sourcing nsfp kredit keuangan akuntansi vendor indonesia account clickerp l10n id penagihan dikerjakan oleh akuntan memegang dibantu pembelian meminta ke pemasok dipakai saat memuat tetapi pajaknya ada harus sudah tagihannya dari bila terbit hasil akhir di benar jelas alasannya masuk tanggal 28 segera dicatat menyusul seminggu kemudian lewat email tenggelam kotak dihitung masukannya mengurangi perusahaan membayar lebih besar seharusnya 1 buka baca kolom catatan masalah 2 satu tab lihat letak no seri 3 bulan berjalan hasilnya jangan menutup masanya catat seperti biasa pun direkam supaya jatuh temponya terlewat cari baris catatannya menyebut nomornya kosong itu daftar ditagih setelah diterima 4 persis dokumennya 5 sesuai klik pembukuan 6 pastikan barisnya kini dapat estafet kirim masih mereka menagih sebelum ditutup administrator semua beres olehnya otomatis disengaja kreditnya bisa dibuktikan menentukan dikosongkan sama ditolak dua kali memang ditandai tertutup terkunci dipindah lain status diubah juga lagi berikutnya datang terlambat tetap selama pernah membukanya hanya terjadi penyebab dilakukan menerbitkan fakturnya bicarakan dulu dengan mana minta membuka kembali perlu dibetulkan jumlah digitnya salah cocokkan tanda titik strip kunjung mengirim pemasoknya bukan pengusaha kena lalai tanyakan statusnya pkp dokumen alasan tertulis"
   },
   {
    "id": "FIN-L2-02",
@@ -2838,14 +2834,12 @@
     }
    ],
    "friction": {
-    "friction_level": "moderate",
+    "friction_level": "smooth",
     "current_step_count": 8,
     "automation_potential": "partial",
-    "friction_refs": [
-     "FRIC-BANK-05"
-    ]
+    "friction_refs": []
    },
-   "searchable_text": "fin l2 03 bayar banyak pemasok sekaligus lewat satu berkas bank puluhan transfer diketik per di situs dan nomor rekeningnya rawan salah kumpulkan pembayaran ke batch periksa rekening penerimanya lalu unggah berkasnya internet banking finance ar ap tax manajer direksi massal keuangan akuntansi vendor tagihan clickerp payment dikerjakan oleh akuntan yang menyiapkan dibantu menyetujui melepas transfernya dipakai saat ada jatuh tempo pada hari sama harus sudah direkam setiap hasil akhir berisi semua pembayarannya tercatat kamis tiga puluh dibayar nama jumlahnya 22 dua angka tertukar uangnya masuk orang lain pemasoknya menagih lagi 1 buka pilih direkonsiliasi 2 cocokkan jumlah dengan dalamnya 3 lihat format file jangan membuat akan klik metode untuk semuanya centang baru dibuat 4 tindakan buat 5 daftarnya kosong lengkapi dulu 6 diterima anda 7 validasi nya menjadi dikirim 8 unduh estafet banyaknya lepaskan tidak mengirim uang adalah kembali setelah mutasi digabung melunasi help l3 01 mata berbeda dipisah hanya bisa supaya ditransfer kali iso 20022 meminta perusahaan penerima terkunci mengembalikannya draf administrator alasan pernyataan bahwa belum memproses persetujuan diwajibkan sebelum mengikuti aturan terjadi penyebab dilakukan ditolak atau kedua sisanya menolak formatnya sesuai minta dikembalikan bila isinya diubah hilang terhapus diunggah ulang ekspor pastikan lama sempat gagal berhasil tutup mengunggah seluruh saja diperbaiki tiba berubah jadi penipuan telepon kenal mengubahnya baris punya dicocokkan"
+   "searchable_text": "fin l2 03 bayar banyak pemasok sekaligus lewat satu berkas bank puluhan transfer diketik per di situs dan nomor rekeningnya rawan salah kumpulkan pembayaran ke batch periksa rekening penerimanya lalu unggah berkasnya internet banking finance ar ap tax manajer direksi massal keuangan akuntansi vendor tagihan clickerp payment dikerjakan oleh akuntan yang menyiapkan dibantu menyetujui melepas transfernya dipakai saat ada jatuh tempo pada hari sama harus sudah direkam setiap hasil akhir berisi semua pembayarannya tercatat kamis tiga puluh dibayar nama jumlahnya 22 dua angka tertukar uangnya masuk orang lain pemasoknya menagih lagi 1 buka pilih direkonsiliasi 2 cocokkan jumlah dengan dalamnya 3 lihat format file jangan membuat akan klik metode untuk semuanya centang baru dibuat 4 tindakan buat 5 daftarnya 6 diterima anda 7 validasi nya menjadi dikirim bila kosong disebutkan belum 8 unduh estafet banyaknya lepaskan tidak mengirim uang adalah kembali setelah mutasi digabung melunasi help l3 01 mata berbeda dipisah hanya bisa supaya ditransfer kali selama penerima tanpa apa pun isi kontak lebih dari sendiri iso 20022 juga meminta perusahaan terkunci mengembalikannya draf administrator alasan pernyataan bahwa memproses persetujuan diwajibkan sebelum mengikuti aturan terjadi penyebab dilakukan ditolak atau kedua sisanya menolak formatnya sesuai minta dikembalikan isinya diubah hilang terhapus diunggah ulang ekspor pastikan lama sempat gagal berhasil tutup mengunggah seluruh saja diperbaiki tiba berubah jadi penipuan telepon kenal mengubahnya baris punya dicocokkan"
   },
   {
    "id": "FIN-L3-01",

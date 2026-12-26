@@ -5,3 +5,4 @@ from . import seeder
 from . import hosts
 from . import snapshot
 from . import settings
+from . import sale_order

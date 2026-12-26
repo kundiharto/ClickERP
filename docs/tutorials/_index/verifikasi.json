@@ -238,6 +238,7 @@
   "files": {
    "addons/clickerp_address/models/hosts.py": "c1632932fb902fa2",
    "addons/clickerp_address/models/partner_address.py": "59660addec853a34",
+   "addons/clickerp_address/models/sale_order.py": "8cd4df5e0bfc4761",
    "addons/clickerp_address/models/snapshot.py": "37ac6c6312585e8a"
   }
  },
@@ -940,7 +941,7 @@
   "files": {
    "addons/clickerp_quotation/models/stock_status.py": "fc496a2863764e02",
    "addons/clickerp_sale_control/models/exception.py": "45dcd5b89ad4f8f6",
-   "docs/modul/penjualan-layanan.md": "ee77df44bc1f30b0"
+   "docs/modul/penjualan-layanan.md": "40936e89ef3729e3"
   }
  },
  "E2E-L3-02": {
@@ -1379,7 +1380,7 @@
   "files": {
    "addons/clickerp_currency_rate/__manifest__.py": "123234f725a9c19b",
    "addons/clickerp_insights/models/insight_rules.py": "5258958173da86fb",
-   "docs/modul/penjualan-layanan.md": "ee77df44bc1f30b0"
+   "docs/modul/penjualan-layanan.md": "40936e89ef3729e3"
   }
  },
  "E2E-L3-04": {
@@ -2561,7 +2562,7 @@
    "addons/clickerp_field_service/models/task.py": "858431bc7703aac5",
    "addons/clickerp_helpdesk/models/ticket.py": "689de1a2c2e0dbd0",
    "addons/clickerp_marketing_automation/models/campaign.py": "e4186094f3d0ea35",
-   "docs/modul/penjualan-layanan.md": "ee77df44bc1f30b0"
+   "docs/modul/penjualan-layanan.md": "40936e89ef3729e3"
   }
  },
  "FIN-L1-01": {
@@ -2827,8 +2828,8 @@
    }
   },
   "files": {
-   "addons/clickerp_l10n_id_tax/models/account_move.py": "51c983d6707336e1",
-   "addons/clickerp_l10n_id_tax/models/vat_period.py": "dee4bb8853982d69"
+   "addons/clickerp_l10n_id_tax/models/account_move.py": "bd4e63b6f66c3697",
+   "addons/clickerp_l10n_id_tax/models/vat_period.py": "39bbf215af1fd1d1"
   }
  },
  "FIN-L2-02": {
@@ -2892,7 +2893,7 @@
    }
   },
   "files": {
-   "addons/clickerp_l10n_id_tax/models/account_move.py": "51c983d6707336e1",
+   "addons/clickerp_l10n_id_tax/models/account_move.py": "bd4e63b6f66c3697",
    "addons/clickerp_l10n_id_tax/models/tax_object.py": "9dcd4233430ea140",
    "addons/clickerp_l10n_id_tax/models/withholding.py": "b4491461c037d853"
   }
@@ -2988,7 +2989,7 @@
    }
   },
   "files": {
-   "addons/clickerp_payment_batch/models/batch_payment.py": "19ee65a70cdda83f",
+   "addons/clickerp_payment_batch/models/batch_payment.py": "ae055dfe1269047d",
    "addons/clickerp_payment_batch/models/batch_reset.py": "49da8f164eb97fb2"
   }
  },
@@ -5594,7 +5595,7 @@
   },
   "files": {
    "addons/clickerp_quotation/models/price_hold.py": "2d477bba55cff1c6",
-   "docs/modul/penjualan-layanan.md": "ee77df44bc1f30b0"
+   "docs/modul/penjualan-layanan.md": "40936e89ef3729e3"
   }
  },
  "SLB-L3-04": {

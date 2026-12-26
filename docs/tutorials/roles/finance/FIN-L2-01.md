@@ -28,10 +28,10 @@ visibility: role_restricted
 status: verified
 sandbox_anchor: "Pajak Indonesia ▸ Faktur Pajak. Baca kolom Kredit dan Catatan/Masalah tanpa mengubah apa pun."
 last_verified_at: "2026-12-26"
-friction_level: moderate
+friction_level: smooth
 current_step_count: 6
 automation_potential: partial
-friction_refs: [FRIC-TAX-03]
+friction_refs: []
 key_buttons: ["Hitung Ulang dari Pembukuan"]
 evidence_files:
   - addons/clickerp_l10n_id_tax/models/account_move.py
@@ -79,6 +79,8 @@ Saat masa PPN dihitung, PPN masukannya tidak ikut mengurangi pajak. Perusahaan m
 - **Tanggal Faktur Pajak menentukan masanya.** Bila dikosongkan, yang dipakai tanggal catat tagihannya.
 - **Nomor yang sama dari pemasok yang sama ditolak**, supaya satu faktur tidak dikreditkan dua kali.
 - **PPN yang memang tidak boleh dikreditkan** ditandai lewat **Kredit Pajak Masukan**, lalu isi alasannya.
+- **Faktur yang sudah dikreditkan di masa tertutup terkunci.** Tanggalnya tidak bisa dipindah ke masa lain dan status kreditnya tidak bisa diubah. PPN-nya juga tidak dihitung lagi di masa berikutnya.
+- **Faktur yang datang terlambat tetap bisa dikreditkan,** selama belum pernah dikreditkan di masa tertutup.
 - **Masa yang sudah ditutup tidak bisa dihitung ulang.** Yang bisa membukanya hanya Administrator Pajak.
 
 ## 6. Jebakan Umum & Rencana Darurat (Fallback)
@@ -87,7 +89,8 @@ Saat masa PPN dihitung, PPN masukannya tidak ikut mengurangi pajak. Perusahaan m
 |---|---|---|
 | Nomornya sudah diisi, tetapi tetap tidak dikreditkan | Masanya belum dihitung ulang | Klik **Hitung Ulang dari Pembukuan** di Masa PPN |
 | Faktur Pajaknya terbit bulan berikutnya | Pemasok terlambat menerbitkan | Isi tanggal sesuai dokumennya. PPN-nya masuk ke masa itu |
-| Masanya sudah ditutup | Fakturnya datang terlambat | Bicarakan dulu dengan Administrator Pajak. Jangan mengubah tanggal faktur pada tagihan yang sudah dilaporkan |
+| Masanya sudah ditutup | Fakturnya datang terlambat | Bicarakan dulu dengan Administrator Pajak masa mana yang dipakai |
+| Tanggal faktur atau status kreditnya ditolak | Fakturnya sudah dihitung di masa yang ditutup | Minta Administrator Pajak membuka kembali masanya bila memang perlu dibetulkan |
 | "Nomor" ditolak | Jumlah digitnya salah, atau nomornya sudah dipakai | Cocokkan dengan dokumennya. Tanda titik dan strip boleh ikut |
 | Pemasok tidak kunjung mengirim | Pemasoknya bukan pengusaha kena pajak, atau lalai | Tanyakan statusnya. Bila bukan PKP, tagihannya tidak boleh memuat PPN |
 

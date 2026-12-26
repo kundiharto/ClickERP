@@ -286,6 +286,55 @@ class TestIdTax(TransactionCase):
         feb.action_compute()
         self.assertEqual(feb.carry_in, 0.0)
 
+    # ------------------------------------------------------------------ PPN yang sudah dihitung di masa tertutup
+    def _closed_january(self, year, **bill):
+        """Tagihan ber-PPN 1,1 juta yang dihitung di Januari, lalu Januarinya ditutup."""
+        move = self._bill(self.v_npwp, [(10_000_000, None)], day=date(year, 1, 20), taxes=self.tax_buy, **{'fp': '0100250000000077', **bill})
+        jan = self._period(year, 1)
+        jan.action_close()
+        return move, jan
+
+    def test_36_credited_tax_invoice_cannot_move_to_another_period(self):
+        bill, jan = self._closed_january(2041)
+        self.assertEqual(jan.in_vat_creditable, 1_100_000)
+        with self.assertRaisesRegex(UserError, 'Masa PPN 01/2041'):
+            bill.clickerp_fp_date = date(2041, 2, 3)
+        bill.clickerp_fp_date = date(2041, 1, 25)       # masih di masa yang sama
+        with self.assertRaisesRegex(UserError, 'Masa PPN 01/2041'):
+            bill.clickerp_credit_status = 'not_creditable'
+        jan.action_reopen()
+        bill.clickerp_fp_date = date(2041, 2, 3)
+        jan.action_compute()
+        self.assertEqual(jan.in_vat_creditable, 0.0)
+
+    def test_37_credited_bill_is_never_counted_twice(self):
+        bill, jan = self._closed_january(2042)
+        bill.button_draft()
+        bill.write({'name': False, 'invoice_date': date(2042, 2, 5), 'date': date(2042, 2, 5)})
+        bill.action_post()
+        self.assertEqual(bill.date, date(2042, 2, 5))
+        feb = self._period(2042, 2)
+        feb.action_compute()
+        self.assertFalse(feb.line_ids.filtered(lambda l: l.move_id == bill))
+        self.assertEqual(feb.in_vat_creditable, 0.0)
+        note = str(feb.message_ids[:1].body)
+        self.assertIn(bill.name, note)
+        self.assertIn(jan.name, note)
+
+    def test_38_late_tax_invoice_is_still_credited_once_it_arrives(self):
+        bill, jan = self._closed_january(2043, fp=None)
+        self.assertEqual((jan.in_vat_creditable, jan.in_vat_not_creditable), (0.0, 1_100_000))
+        bill.write({'clickerp_fp_number': '0100250000000078', 'clickerp_fp_date': date(2043, 2, 4)})
+        feb = self._period(2043, 2)
+        feb.action_compute()
+        self.assertEqual(feb.in_vat_creditable, 1_100_000)
+
+    def test_39_reported_sale_cannot_move_either(self):
+        inv = self._invoice(10_000_000, date(2044, 1, 9), fp='04002500000000044')
+        self._period(2044, 1).action_close()
+        with self.assertRaisesRegex(UserError, 'Masa PPN 01/2044'):
+            inv.clickerp_fp_date = date(2044, 2, 1)
+
     # ------------------------------------------------------------------ laporan
     def test_40_reports_and_exports(self):
         bill = self._bill(self.v_npwp, [(10_000_000, self.o('pph23_jasa_teknik'))], day=date(2037, 3, 10))

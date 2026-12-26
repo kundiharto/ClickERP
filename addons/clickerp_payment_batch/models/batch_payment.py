@@ -153,6 +153,21 @@ class AccountBatchPayment(models.Model):
                 raise UserError('Pembayaran harus diposting (Dibayar) dulu: ' + ', '.join(notpaid.mapped(lambda p: p.name or f'#{p.id}')))
             b.payment_ids._check_one_currency()
 
+    def _fill_bank_accounts(self):
+        """Rekening yang baru diisi di kontak langsung terpakai. Bila lebih dari satu, orang yang memilih."""
+        for p in self.payment_ids.filtered(lambda p: not p.partner_bank_id):
+            banks = p.commercial_partner_id.bank_ids.filtered(lambda b: b.company_id in (b.company_id.browse(), p.company_id))
+            if len(banks) == 1:
+                p.partner_bank_id = banks
+
+    def _check_bank_accounts(self):
+        for b in self:
+            missing = b.payment_ids.filtered(lambda p: not p.partner_bank_id.account_number)
+            if missing:
+                raise UserError(self.env._('Rekening bank penerima ini belum ada: %s. Isi rekeningnya di kontak penerima, lalu klik Validasi lagi. '
+                                           'Bila rekeningnya lebih dari satu, pilih di pembayarannya.',
+                                           ', '.join(f'{p.partner_id.display_name or "-"} ({p.name or f"#{p.id}"})' for p in missing)))
+
     def _check_not_paid_out(self):
         for b in self.filtered(lambda x: x.batch_type == 'outbound'):
             # Bukan `is_matched`: jurnal tanpa akun perantara selalu bertanda cocok walau belum ada mutasinya
@@ -166,6 +181,8 @@ class AccountBatchPayment(models.Model):
                 raise UserError('Batch yang sudah divalidasi tidak dapat divalidasi lagi atau ditambah.')
             b._check_payments()
             b._check_not_paid_out()
+            if b.batch_type == 'outbound' and b.export_format:
+                b._fill_bank_accounts()
             b.sudo().state = 'sent'
             if b.batch_type == 'outbound' and b.export_format:
                 b.action_generate_file()
@@ -227,6 +244,7 @@ class AccountBatchPayment(models.Model):
             if b.state == 'draft':
                 raise UserError(self.env._('Klik Validasi untuk membuat file banknya.'))
             b._check_payments()
+            b._check_bank_accounts()
             key, again = b._content_key(), bool(b.export_filename)
             if again and b.export_key and b.export_key != key:
                 raise UserError(self.env._('Pembayaran, rekening, atau jumlahnya berubah sejak file %s dibuat. Klik “Kembali ke Draf” dulu, supaya '
@@ -261,9 +279,6 @@ class AccountBatchPayment(models.Model):
         jb = self.journal_id.bank_account_id
         if not jb:
             raise UserError(f'Jurnal {self.journal_id.name}: isi Nomor Rekening Bank untuk membuat file ISO 20022.')
-        missing = self.payment_ids.filtered(lambda p: not p.partner_bank_id)
-        if missing:
-            raise UserError('Pembayaran tanpa Rekening Bank Penerima: ' + ', '.join(missing.mapped(lambda p: p.name or f'#{p.id}')))
         total = sum(p.amount for p in self.payment_ids)
         cur = (self.journal_id.currency_id or self.company_id.currency_id).name    # mata uang rekening pengirim
 

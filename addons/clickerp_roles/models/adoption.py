@@ -46,6 +46,13 @@ class BatchPayment(models.Model):
         return {f'{payment.partner_id.id}:{payment.partner_bank_id.id or 0}': ' '.join(filter(None, [
             payment.partner_id.display_name, payment.partner_bank_id.account_number])) for payment in self.payment_ids}
 
+    def action_request_approval(self):
+        # Rekening yang akan dibayar harus sudah terlihat penyetuju, jadi dilengkapi sebelum diajukan dan bukan saat divalidasi.
+        for batch in self.filtered(lambda b: b.state == 'draft' and b.batch_type == 'outbound' and b.export_format):
+            batch._fill_bank_accounts()
+            batch._check_bank_accounts()
+        return super().action_request_approval()
+
     def action_generate_file(self):
         self._approval_check()
         return super().action_generate_file()

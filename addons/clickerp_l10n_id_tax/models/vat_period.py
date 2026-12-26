@@ -136,9 +136,15 @@ class VatPeriod(models.Model):
         for p in self:
             if p.state == 'closed':
                 raise UserError(self.env._('%s sudah ditutup; buka kembali bila perlu mengubah.', p.name))
-            vals = [p._line_values(m) for m in p._source_moves().sorted(lambda m: (m.date, m.id))]
+            Line = self.env['clickerp.tax.vat.line']
+            moves = p._source_moves()
+            settled = Line._settled(moves)
+            vals = [p._line_values(m) for m in (moves - settled.move_id).sorted(lambda m: (m.date, m.id))]
             p.line_ids.unlink()
-            self.env['clickerp.tax.vat.line'].create(vals)
+            Line.create(vals)
+            if settled:
+                p.message_post(body=self.env._('Dilewati karena sudah dihitung di masa yang ditutup: %s.',
+                                               ', '.join(f'{l.move_id.name} ({l.period_id.name})' for l in settled)))
             p.carry_in = p._carry_amount()
             p.invalidate_recordset(['line_ids'])
             p._compute_totals()
@@ -261,7 +267,7 @@ class VatLine(models.Model):
     period_id = fields.Many2one('clickerp.tax.vat.period', 'Masa PPN', required=True, ondelete='cascade', index=True)
     company_id = fields.Many2one(related='period_id.company_id', store=True)
     currency_id = fields.Many2one(related='period_id.currency_id')
-    move_id = fields.Many2one('account.move', 'Dokumen', required=True)
+    move_id = fields.Many2one('account.move', 'Dokumen', required=True, index=True)
     direction = fields.Selection([('out', 'Keluaran'), ('in', 'Masukan')], 'Arah', required=True)
     partner_id = fields.Many2one('res.partner', 'Lawan Transaksi')
     fp_number = fields.Char('No. Seri Faktur Pajak')
@@ -272,3 +278,10 @@ class VatLine(models.Model):
     collected = fields.Monetary('PPN Dipungut Pemungut', currency_field='currency_id')
     credit = fields.Selection([('creditable', 'Dapat dikreditkan'), ('not_creditable', 'Tidak dapat dikreditkan')], 'Kredit', default='creditable')
     issue = fields.Char('Catatan/Masalah')
+
+    @api.model
+    def _settled(self, moves):
+        """Baris yang PPN-nya sudah diperhitungkan di masa tertutup. PPN masukan yang belum dikreditkan tidak termasuk, supaya
+        Faktur Pajak yang datang terlambat tetap bisa dikreditkan."""
+        return self.sudo().search([('move_id', 'in', moves.ids), ('period_id.state', '=', 'closed'),
+                                   '|', ('direction', '=', 'out'), ('credit', '=', 'creditable')])

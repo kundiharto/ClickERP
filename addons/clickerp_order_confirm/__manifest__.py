@@ -1,7 +1,7 @@
 {
     'name': 'ClickERP — Konfirmasi Order',
     'summary': 'Data pesanan dicocokkan Keuangan dan disetujui pelanggan lewat WhatsApp, email, atau portal sebelum pesanan dapat dikonfirmasi',
-    'version': '20.0.0.1.0',
+    'version': '20.0.0.1.1',
     'category': 'Sales/Sales',
     'author': 'ClickERP',
     'license': 'LGPL-3',

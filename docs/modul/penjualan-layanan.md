@@ -53,6 +53,10 @@ Mengelola hubungan pelanggan setelah kontak pertama: langganan, kampanye, tiket,
 
 Manajer Penjualan otomatis punya hak itu. Untuk pengguna lain, aktifkan di **Pengaturan ▸ ClickERP ▸ Pengguna & Peran**.
 
+**Alamat tujuan untuk pelanggan dengan beberapa proyek**
+
+Bila pelanggan punya dua alamat pengiriman atau lebih, isian **Alamat Tujuan** tampil di penawaran dan pesanan. Selama alamatnya masih pilihan otomatis, ada pengingat di bawahnya. Pelanggan dengan satu alamat tidak mendapat isian tambahan. Alamat proyek ditambahkan di kontak pelanggan, tab **Kontak**, dengan tipe **Pengiriman**; yang ditulis di tab **Alamat Lain** belum ikut ditawarkan.
+
 **Templat email dan WhatsApp per sales**
 
 Di Profil Sales ada tab **Templat Email** dan **Templat WhatsApp**. Teks awal sudah tersedia dan contoh hasilnya langsung terlihat.

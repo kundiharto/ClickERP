@@ -248,6 +248,12 @@ Dari mutasi bank sampai penutupan tahun buku. Semua menu berada di aplikasi **Pe
 - Cetak daftar pembayaran
 - Rekonsiliasi sekaligus
 
+**Rekening penerima**
+
+- Berkas bank ditolak selama ada penerima tanpa rekening, untuk format apa pun, dan namanya disebutkan.
+- Rekening yang baru diisi di kontak langsung dipakai saat **Validasi**. Bila penerimanya punya lebih dari satu rekening, pilih sendiri di pembayarannya.
+- Bila batch perlu persetujuan, rekeningnya diperiksa saat diajukan, supaya penyetuju melihat rekening yang akan dibayar.
+
 **Supaya tidak terkirim dua kali**
 
 - **Satu batch satu mata uang.** Pembayaran yang mata uangnya berbeda disebutkan namanya, dan total batch memakai mata uang pembayarannya.

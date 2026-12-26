@@ -173,6 +173,27 @@
         </field>
     </record>
 
+    <!-- Pelanggan dengan beberapa alamat pengiriman: pilih tujuannya di pesanan -->
+    <record id="view_sale_order_shipping_choice" model="ir.ui.view">
+        <field name="name">sale.order.form.clickerp.shipping.choice</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='partner_details']/field[@name='partner_shipping_id']" position="after">
+                <field name="partner_shipping_id" groups="!account.group_delivery_invoice_address" invisible="shipping_choice_count &lt; 2"
+                       domain="[('commercial_partner_id', '=', shipping_customer_id), '|', ('type', '=', 'delivery'), ('id', '=', shipping_customer_id)]"
+                       options="{'no_quick_create': True}" context="{'default_type': 'delivery', 'default_parent_id': partner_id}"
+                       readonly="state == 'cancel' or locked"/>
+                <field name="shipping_customer_id" invisible="1"/>
+                <field name="shipping_choice_count" invisible="1"/>
+                <field name="shipping_auto_picked" invisible="1"/>
+                <div class="text-warning-emphasis small mb-2" colspan="2" invisible="not shipping_auto_picked or state not in ('draft', 'sent')">
+                    Pelanggan ini punya beberapa alamat pengiriman, dan yang tertulis terpilih otomatis. Ganti bila tujuannya lain.
+                </div>
+            </xpath>
+        </field>
+    </record>
+
     <!-- Snapshot alamat (read-only) pada dokumen yang sudah dikonfirmasi -->
     <record id="view_sale_order_snapshot" model="ir.ui.view">
         <field name="name">sale.order.form.clickerp.snapshot</field>

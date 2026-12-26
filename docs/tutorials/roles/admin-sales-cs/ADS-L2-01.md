@@ -24,13 +24,14 @@ visibility: role_restricted
 status: verified
 sandbox_anchor: "Kontak perusahaan mana pun yang punya lebih dari satu lokasi. Tambahkan alamat proyek contoh, lalu arsipkan setelah selesai."
 last_verified_at: "2026-12-26"
-friction_level: moderate
-current_step_count: 6
+friction_level: smooth
+current_step_count: 5
 automation_potential: partial
-friction_refs: [FRIC-KTK-02]
+friction_refs: []
 key_buttons: ["Konfirmasi"]
 evidence_files:
   - addons/clickerp_address/models/partner_address.py
+  - addons/clickerp_address/models/sale_order.py
   - addons/clickerp_address/models/snapshot.py
   - addons/clickerp_address/models/hosts.py
 ---
@@ -62,10 +63,9 @@ Kurir membaca surat jalan, bukan catatan. Alat seberat 80 kilogram tiba di lobi 
 
 1. Buka kontak perusahaan pelanggan. Di tab **Kontak**, periksa apakah alamat proyeknya sudah ada.
 2. Bila belum, klik **Tambahkan Kontak Terkait**, pilih **Pengiriman**, lalu isi nama proyek, alamat, serta nama dan telepon penerima. Klik **Simpan & Tutup**.
-3. Buka pesanannya selagi masih draf. Bila ada isian **Alamat Tujuan**, pilih proyeknya di sana dan biarkan **Alamat Faktur** ke kantor pusat.
-4. Bila isian itu tidak ada, pilih nama perusahaan yang diikuti nama proyek di **Pelanggan**. Tagihannya tetap ke perusahaan induk.
-5. Cocokkan alamatnya dengan surat pesanan pelanggan.
-6. Klik **Konfirmasi**. Bila **Konfirmasi Order** diaktifkan, tombol itu baru tampil setelah Anda mengklik **Minta Penagihan** dan pelanggan menyetujui datanya.
+3. Buka pesanannya selagi masih draf dan pilih perusahaannya di **Pelanggan**. Bila alamat pengirimannya lebih dari satu, isian **Alamat Tujuan** tampil.
+4. Cocokkan **Alamat Tujuan** dengan surat pesanan pelanggan. Ganti bila proyek yang terpilih otomatis bukan yang dimaksud. Tagihannya tetap ke perusahaan induk.
+5. Klik **Konfirmasi**. Bila **Konfirmasi Order** diaktifkan, tombol itu baru tampil setelah Anda mengklik **Minta Penagihan** dan pelanggan menyetujui datanya.
 
 > **Estafet ke Gudang:** surat jalannya memakai alamat proyek. Kabari bila lokasinya punya jam terima barang atau perlu izin masuk.
 
@@ -73,16 +73,17 @@ Kurir membaca surat jalan, bukan catatan. Alat seberat 80 kilogram tiba di lobi 
 
 ## 5. Aturan & Guardrail di Balik Layar
 
-- **Isian Alamat Faktur dan Alamat Tujuan tampil bila Alamat Pelanggan dinyalakan** oleh administrator di **Penjualan ▸ Konfigurasi ▸ Pengaturan**. Pelanggan dengan banyak proyek lebih aman memakai pengaturan ini.
+- **Alamat Tujuan tampil sendiri untuk pelanggan dengan dua alamat pengiriman atau lebih.** Pelanggan dengan satu alamat tidak mendapat isian tambahan, dan alamat itulah yang dipakai.
+- **Peringatan di bawah isiannya** berarti alamatnya masih pilihan otomatis, belum tentu proyek yang dimaksud.
+- **Alamat Faktur tampil bila Alamat Pelanggan dinyalakan** oleh administrator di **Penjualan ▸ Konfigurasi ▸ Pengaturan**. Dengan pengaturan itu, kedua alamat tampil untuk semua pelanggan.
 - **Alamat dibekukan saat pesanan dikonfirmasi.** Mengubah kontak sesudahnya tidak mengubah pesanan yang sudah jadi.
-- **Alamat bertipe Pengiriman terisi sendiri** saat pelanggannya dipilih. Untuk pelanggan dengan beberapa proyek, selalu periksa proyek mana yang terpilih.
 - **Yang dipakai pesanan adalah tab Kontak**, bukan tab **Alamat Lain**.
 
 ## 6. Jebakan Umum & Rencana Darurat (Fallback)
 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
-| Barang menuju proyek yang salah | Pelanggan punya beberapa alamat pengiriman | Pilih sendiri proyeknya sebelum **Konfirmasi** |
+| Barang menuju proyek yang salah | Pelanggan punya beberapa alamat pengiriman | Ganti **Alamat Tujuan** sebelum **Konfirmasi** |
 | Alamat proyek tidak muncul di pesanan | Ditulis di tab **Alamat Lain** atau di catatan | Tambahkan sebagai kontak bertipe **Pengiriman** |
 | Alamatnya salah dan pesanan sudah dikonfirmasi | Alamatnya sudah dibekukan | Hubungi Gudang sebelum barangnya keluar dan minta tujuan pengirimannya diperbaiki |
 | Faktur ikut beralamat proyek | Alamat proyek dipilih di **Alamat Faktur** | Perbaiki di pesanan draf, atau minta Keuangan memeriksanya sebelum faktur dikirim |

@@ -26,9 +26,9 @@ Pada transfer ke-22, dua angka tertukar. Uangnya masuk ke rekening orang lain, d
 2. Klik **Bayar**. Pilih bank dan metode pembayaran yang sama untuk semuanya.
 3. Buka **Vendor ▸ Pembayaran** dan centang pembayaran yang baru dibuat.
 4. Klik **Tindakan**, lalu **Buat pembayaran batch**.
-5. Periksa daftarnya: nama pemasok, nomor rekening, dan jumlah. Buka pembayaran yang rekeningnya kosong dan lengkapi dulu.
+5. Periksa daftarnya: nama pemasok, nomor rekening, dan jumlah.
 6. Pilih **Format File Bank** yang diterima bank Anda.
-7. Klik **Validasi**. Berkasnya dibuat dan batch-nya menjadi **Dikirim**.
+7. Klik **Validasi**. Berkasnya dibuat dan batch-nya menjadi **Dikirim**. Bila ada rekening yang kosong, nama penerimanya disebutkan dan berkasnya belum dibuat.
 8. Unduh berkasnya, lalu unggah ke internet banking.
 
 > **Estafet ke Manajer:** cocokkan jumlah dan banyaknya transfer di situs bank dengan batch-nya, baru lepaskan. ClickERP tidak mengirim uang; yang mengirim adalah bank Anda.
@@ -39,7 +39,8 @@ Pada transfer ke-22, dua angka tertukar. Uangnya masuk ke rekening orang lain, d
 
 - **Satu batch untuk satu bank, satu metode, dan satu mata uang.** Pembayaran yang berbeda harus dipisah.
 - **Satu pembayaran hanya bisa masuk satu batch**, supaya tidak ditransfer dua kali.
-- **Format ISO 20022 meminta nomor rekening bank perusahaan** dan rekening setiap penerima.
+- **Berkas tidak dibuat selama ada penerima tanpa rekening,** untuk format apa pun. Isi rekeningnya di kontak penerima, lalu klik **Validasi** lagi. Bila rekeningnya lebih dari satu, pilih sendiri di pembayarannya.
+- **Format ISO 20022 juga meminta nomor rekening bank perusahaan** Anda.
 - **Batch yang sudah dikirim terkunci.** Yang bisa mengembalikannya ke draf hanya Administrator Akuntansi, dengan alasan dan pernyataan bahwa bank belum memproses berkasnya.
 - **Persetujuan bisa diwajibkan** sebelum berkasnya dibuat, mengikuti aturan perusahaan Anda.
 
@@ -48,7 +49,7 @@ Pada transfer ke-22, dua angka tertukar. Uangnya masuk ke rekening orang lain, d
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
 | **Buat pembayaran batch** ditolak | Bank, metode, atau mata uangnya berbeda | Pilih hanya yang sama, lalu buat batch kedua untuk sisanya |
-| Bank menolak berkasnya | Formatnya tidak sesuai, atau ada rekening yang kosong | Periksa format dan rekening penerimanya. Minta batch-nya dikembalikan ke draf bila isinya harus diubah |
+| Bank menolak berkasnya | Formatnya tidak sesuai, atau ada rekening yang salah | Periksa format dan rekening penerimanya. Minta batch-nya dikembalikan ke draf bila isinya harus diubah |
 | Berkasnya hilang | Terhapus sebelum diunggah | Klik **Buat Ulang File Ekspor**. Pastikan yang lama belum sempat diunggah |
 | Satu transfer gagal, sisanya berhasil | Rekening penerima tutup atau salah | Jangan mengunggah ulang seluruh berkasnya. Bayar yang gagal saja setelah rekeningnya diperbaiki |
 | Rekening pemasok tiba-tiba berubah | Bisa jadi penipuan | Telepon pemasok lewat nomor lama yang sudah Anda kenal sebelum mengubahnya |
