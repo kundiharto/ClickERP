@@ -1,6 +1,12 @@
 # PR_TERAKHIR — Kunci keputusan persetujuan (`clickerp_approvals`)
 
-Cabang `fix/kunci-persetujuan`, di atas `feat/tutorials-framework-help-center` (`9ab1ae2`). **Belum digabung ke `master` atau dipasang.** Gabungkan sesudah cabang itu, karena keduanya mengubah `request.py` dan `gate.py`.
+**Digabung ke `master` dan dipasang di server utama 26 Desember 2026**, bersama tiga bagian di bawah.
+
+## Uji gabungan keempat bagian
+- Seluruh modul ClickERP di salinan cadangan 26 Desember 2026 pukul 04.56, dengan tabel kurs dikosongkan: 2.677 tes, 0 gagal.
+- Tes antarmuka: 24 dari 24 lulus. Pusat Panduan dan formulir persetujuan dilihat di peramban.
+- Di salinan data simulasi 2026, 153 tes dan kelompok tes gagal karena gerbang, aturan, dan dokumen simulasinya bertabrakan dengan isi tes. 148 di antaranya gagal dengan pesan yang sama pada kode sebelum rilis; lima lainnya tes baru dengan sebab yang sama.
+- **Belum diuji:** hitungan gaji oleh akuntan dan mengunggah berkas transfer ke bank sungguhan.
 
 ## Yang diperbaiki
 Perbaikan keamanan pada permintaan persetujuan dan gerbang transaksi (order pembelian, batch pembayaran, batch gaji, ECO, dan gerbang lain yang memakai mixin yang sama).
@@ -28,7 +34,6 @@ Di salinan cadangan server utama 26 Desember 2026 pukul 04.56, dengan tabel kurs
 - `clickerp_approvals`: 33 tes, 0 gagal.
 - Seluruh `clickerp_roles`: 352 tes, 0 gagal.
 - Pemakai lain (`clickerp_pi_core`, `_pi_pricing`, `_pi_sourcing`, `_pi_creative`, `_pi_content`, `clickerp_sale_control`, `clickerp_quotation`, `clickerp_project`): 432 tes, 0 gagal.
-- **Belum diuji:** layar di peramban dan upgrade di server asli.
 
 ## Memasang
 Cadangkan database, lalu `-u clickerp_approvals`. Bila digabung bersama cabang di bawah, modul itu sudah termasuk di daftarnya.
@@ -37,7 +42,7 @@ Cadangkan database, lalu `-u clickerp_approvals`. Bila digabung bersama cabang d
 
 # PR_TERAKHIR — File Transfer Bank di Payroll (`clickerp_payroll`)
 
-Cabang `fix/berkas-transfer-gaji`, di atas Lima celah P0 di bawah. **Belum digabung atau dipasang.**
+**Digabung ke `master` dan dipasang di server utama 26 Desember 2026.**
 
 ## Yang diperbaiki
 - Bayar dengan mode File Transfer Bank selalu gagal bila ada karyawan yang punya rekening, atau bila **Sertakan yang Belum Memiliki Rekening** dicentang. Penyebabnya nama kolom lama `acc_number`; kini `account_number`. Tidak ada pemakaian lain di `addons/`.
@@ -70,7 +75,7 @@ Cadangkan database, lalu `-u clickerp_payroll`, bersama modul di Lima celah P0 d
 
 # PR_TERAKHIR — Lima celah P0 di kendali dan payroll
 
-Cabang `feat/tutorials-framework-help-center`, bersama Pusat Panduan di bawah. **Belum digabung atau dipasang.**
+**Digabung ke `master` dan dipasang di server utama 26 Desember 2026**, bersama Pusat Panduan di bawah.
 
 ## Yang diperbaiki
 | Temuan | Sekarang |
@@ -113,7 +118,7 @@ Cadangkan database, lalu `-u clickerp_address,clickerp_approvals,clickerp_quotat
 
 # PR_TERAKHIR — Pusat Panduan & Studi Kasus (`clickerp_help`, `docs/tutorials`)
 
-Cabang `feat/tutorials-framework-help-center`, di atas `master` 5c0ec76. **Belum digabung dan belum dipasang.** Cara menulis dan merawat isinya: `docs/tutorials/README.md`.
+**Digabung ke `master` dan dipasang di server utama 26 Desember 2026.** Cara menulis dan merawat isinya: `docs/tutorials/README.md`.
 
 ## Sudah ada sebelumnya dan dipakai ulang
 - Banner "Langkah Anda", bantuan layar kosong, paket peran, tema, ikon, sidebar, dan situs tutorial bergambar.
