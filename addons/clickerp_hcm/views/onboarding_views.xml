@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_onboarding_form" model="ir.ui.view">
+        <field name="name">hcm.onboarding.form</field>
+        <field name="model">hcm.onboarding</field>
+        <field name="arch" type="xml">
+            <form string="Masuk Kerja" create="0">
+                <header>
+                    <button name="action_finish" type="object" string="Selesaikan" class="btn-primary" invisible="state != 'open'" groups="hr.group_hr_user"/>
+                    <button name="action_cancel" type="object" string="Batalkan" invisible="state != 'open'" groups="hr.group_hr_user"/>
+                    <button name="action_reopen" type="object" string="Buka Lagi" invisible="state == 'open'" groups="hr.group_hr_user"/>
+                    <field name="state" widget="statusbar" statusbar_visible="open,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="employee_id" readonly="1"/></h1></div>
+                    <group>
+                        <group><field name="job_id"/><field name="department_id"/></group>
+                        <group><field name="date_start"/><field name="date_due"/><field name="progress" widget="progressbar"/></group>
+                    </group>
+                    <notebook>
+                        <page string="Langkah" name="steps">
+                            <field name="line_ids">
+                                <list editable="bottom" decoration-muted="state != 'pending'">
+                                    <field name="sequence" widget="handle"/><field name="code" column_invisible="1"/><field name="automatic" column_invisible="1"/><field name="mandatory" column_invisible="1"/>
+                                    <field name="name"/><field name="guidance" optional="show"/><field name="responsible"/><field name="missing"/>
+                                    <field name="skip_reason" readonly="mandatory or automatic" optional="show"/>
+                                    <field name="state" widget="badge" decoration-success="state == 'done'" decoration-warning="state == 'pending'"/>
+                                    <button name="action_open" type="object" string="Kerjakan" invisible="state != 'pending' or code in ('intro', 'confirm', 'custom')"/>
+                                    <button name="action_done" type="object" string="Tandai Selesai" invisible="state != 'pending' or automatic"/>
+                                    <button name="action_undo" type="object" string="Urungkan" invisible="state == 'pending' or automatic"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Naskah Perkenalan" name="intro"><field name="intro_text"/></page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_onboarding_list" model="ir.ui.view">
+        <field name="name">hcm.onboarding.list</field>
+        <field name="model">hcm.onboarding</field>
+        <field name="arch" type="xml">
+            <list create="0">
+                <field name="employee_id" widget="many2one_avatar_employee"/><field name="job_id"/><field name="date_start"/><field name="next_line"/><field name="date_due" widget="remaining_days"/>
+                <field name="progress" widget="progressbar"/><field name="state" widget="badge" decoration-success="state == 'done'" decoration-info="state == 'open'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_onboarding_search" model="ir.ui.view">
+        <field name="name">hcm.onboarding.search</field>
+        <field name="model">hcm.onboarding</field>
+        <field name="arch" type="xml">
+            <search><field name="employee_id"/>
+                <filter name="open" string="Berjalan" domain="[('state', '=', 'open')]"/>
+                <filter name="late" string="Lewat Target" domain="[('state', '=', 'open'), ('date_due', '&lt;', 'today')]"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_onboarding" model="ir.actions.act_window">
+        <field name="name">Masuk Kerja</field>
+        <field name="res_model">hcm.onboarding</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_open': 1}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Tidak ada karyawan yang sedang masuk kerja</p><p>Daftar langkahnya dibuat sendiri saat karyawan baru disimpan. Isinya diatur di Kebijakan SDM.</p></field>
+    </record>
+</odoo>

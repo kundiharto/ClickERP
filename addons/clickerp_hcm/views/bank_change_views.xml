@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_bank_change_form" model="ir.ui.view">
+        <field name="name">hcm.bank.change.form</field>
+        <field name="model">hcm.bank.change</field>
+        <field name="arch" type="xml">
+            <form string="Ubah Rekening Gaji">
+                <header>
+                    <button name="action_submit" type="object" string="Ajukan" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_approve" type="object" string="Setujui" class="btn-primary" invisible="not can_decide"
+                            confirm="Gaji berikutnya akan dikirim ke rekening baru ini. Sudah dicocokkan dengan pemiliknya?"/>
+                    <button name="action_reject" type="object" string="Tolak" invisible="not can_decide"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,pending_verification,approved"/>
+                </header>
+                <sheet>
+                    <field name="can_decide" invisible="1"/><field name="proof_required" invisible="1"/><field name="proof_name" invisible="1"/>
+                    <group>
+                        <group>
+                            <field name="employee_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+                            <field name="current_account"/>
+                            <field name="bank_name" readonly="state != 'draft'" placeholder="Misalnya BCA"/>
+                            <field name="account_number" readonly="state != 'draft'"/>
+                            <field name="holder_name" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="proof" filename="proof_name" readonly="state != 'draft'" required="proof_required"/>
+                            <field name="reason" readonly="state != 'draft'" placeholder="Misalnya pindah bank"/>
+                            <field name="requested_by_id" invisible="not requested_by_id" widget="many2one_avatar_user"/>
+                            <field name="decided_by_id" invisible="not decided_by_id" widget="many2one_avatar_user"/>
+                            <field name="refuse_reason" invisible="not can_decide and state != 'rejected'" readonly="not can_decide" placeholder="Diisi bila ditolak"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_bank_change_list" model="ir.ui.view">
+        <field name="name">hcm.bank.change.list</field>
+        <field name="model">hcm.bank.change</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="employee_id" widget="many2one_avatar_employee"/><field name="current_account"/><field name="bank_name"/><field name="account_number"/><field name="requested_by_id"/><field name="create_date" string="Dibuat"/>
+                <field name="state" widget="badge" decoration-warning="state == 'pending_verification'" decoration-success="state == 'approved'" decoration-danger="state == 'rejected'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_bank_change_search" model="ir.ui.view">
+        <field name="name">hcm.bank.change.search</field>
+        <field name="model">hcm.bank.change</field>
+        <field name="arch" type="xml">
+            <search><field name="employee_id"/>
+                <filter name="pending" string="Menunggu Pemeriksaan" domain="[('state', '=', 'pending_verification')]"/>
+                <filter name="mine" string="Milik Saya" domain="[('employee_id.user_id', '=', uid)]"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_bank_change" model="ir.actions.act_window">
+        <field name="name">Perubahan Rekening</field>
+        <field name="res_model">hcm.bank.change</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_pending': 1}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Tidak ada perubahan rekening yang menunggu</p><p>Karyawan atau bagian SDM mengajukan rekening baru, lalu orang lain memeriksanya sebelum gaji dikirim ke sana.</p></field>
+    </record>
+</odoo>

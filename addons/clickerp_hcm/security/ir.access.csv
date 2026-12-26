@@ -1,0 +1,30 @@
+id,name,model_id,group_id/id,operation,domain
+access_policy_manager,Kebijakan SDM Manajer SDM,hcm.policy,hr.group_hr_manager,ru,
+access_step_manager,Langkah masuk kerja Manajer SDM,hcm.onboarding.step,hr.group_hr_manager,crud,
+access_audit_manager,Jejak akses Manajer SDM,hcm.audit.log,hr.group_hr_manager,r,
+access_bank_hr,Rekening bagian SDM,hcm.bank.change,hr.group_hr_user,crud,
+access_bank_self,Rekening milik sendiri,hcm.bank.change,base.group_user,crud,"[('employee_id.user_id', '=', user.id)]"
+access_bank_finance,Rekening penyetuju keuangan,hcm.bank.change,account.group_account_manager,ru,"[('state', '!=', 'draft')]"
+access_doctype_user,Jenis dokumen dibaca semua,hcm.document.type,base.group_user,r,
+access_doctype_manager,Jenis dokumen Manajer SDM,hcm.document.type,hr.group_hr_manager,crud,
+access_document_hr,Dokumen bagian SDM,hcm.document,hr.group_hr_user,crud,"[('may_open', '=', True)]"
+access_document_self,Dokumen milik sendiri,hcm.document,base.group_user,r,"[('employee_id.user_id', '=', user.id), ('type_id.employee_visible', '=', True)]"
+access_handover_hr,Serah terima bagian SDM,hcm.asset.handover,hr.group_hr_user,cru,
+access_handover_self,Aset yang dipegang sendiri,hcm.asset.handover,base.group_user,r,"[('employee_id.user_id', '=', user.id)]"
+access_onboarding_hr,Masuk kerja bagian SDM,hcm.onboarding,hr.group_hr_user,cru,
+access_onboarding_team,Masuk kerja sendiri dan bawahan,hcm.onboarding,base.group_user,r,"['|', ('employee_id.user_id', '=', user.id), ('employee_id.parent_id.user_id', '=', user.id)]"
+access_onboarding_line_hr,Langkah bagian SDM,hcm.onboarding.line,hr.group_hr_user,crud,
+access_onboarding_line_team,Langkah sendiri dan bawahan,hcm.onboarding.line,base.group_user,r,"['|', ('employee_id.user_id', '=', user.id), ('employee_id.parent_id.user_id', '=', user.id)]"
+access_offboarding_hr,Keluar kerja bagian SDM,hcm.offboarding,hr.group_hr_user,crud,
+access_impact_hr,Dampak keluar kerja bagian SDM,hcm.offboarding.impact,hr.group_hr_user,ru,
+rule_policy_company,Kebijakan SDM multi-perusahaan,hcm.policy,,crud,"[('company_id', 'in', company_ids)]"
+rule_step_company,Langkah multi-perusahaan,hcm.onboarding.step,,crud,"[('policy_id.company_id', 'in', company_ids)]"
+rule_audit_company,Jejak akses multi-perusahaan,hcm.audit.log,,crud,"[('company_id', 'in', company_ids)]"
+rule_bank_company,Rekening multi-perusahaan,hcm.bank.change,,crud,"[('company_id', 'in', [False] + company_ids)]"
+rule_doctype_company,Jenis dokumen multi-perusahaan,hcm.document.type,,crud,"[('company_id', 'in', [False] + company_ids)]"
+rule_document_company,Dokumen multi-perusahaan,hcm.document,,crud,"[('company_id', 'in', [False] + company_ids)]"
+rule_handover_company,Serah terima multi-perusahaan,hcm.asset.handover,,crud,"[('company_id', 'in', [False] + company_ids)]"
+rule_onboarding_company,Masuk kerja multi-perusahaan,hcm.onboarding,,crud,"[('company_id', 'in', [False] + company_ids)]"
+rule_onboarding_line_company,Langkah masuk kerja multi-perusahaan,hcm.onboarding.line,,crud,"[('company_id', 'in', [False] + company_ids)]"
+rule_offboarding_company,Keluar kerja multi-perusahaan,hcm.offboarding,,crud,"[('company_id', 'in', [False] + company_ids)]"
+rule_impact_company,Dampak multi-perusahaan,hcm.offboarding.impact,,crud,"[('company_id', 'in', [False] + company_ids)]"

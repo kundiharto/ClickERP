@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_policy_form" model="ir.ui.view">
+        <field name="name">hcm.policy.form</field>
+        <field name="model">hcm.policy</field>
+        <field name="priority">10</field>
+        <field name="arch" type="xml">
+            <form string="Kebijakan SDM" create="0" delete="0">
+                <header>
+                    <button name="action_open_setup" type="object" string="Panduan Pengaturan" class="btn-primary" invisible="setup_done"/>
+                    <button name="action_open_setup" type="object" string="Panduan Pengaturan" invisible="not setup_done"/>
+                </header>
+                <sheet>
+                    <field name="setup_done" invisible="1"/>
+                    <div class="oe_title"><h1><field name="company_id" readonly="1" options="{'no_open': True}"/></h1></div>
+                    <notebook>
+                        <page string="Data Pribadi" name="privacy">
+                            <group>
+                                <group string="Siapa yang Boleh Membuka" name="pii">
+                                    <field name="pii_group_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                                    <field name="pii_user_ids" widget="many2many_tags_avatar" options="{'no_create': True}" placeholder="Tambahkan orang bila perlu"/>
+                                    <field name="reveal_reason"/>
+                                    <field name="reveal_seconds"/>
+                                </group>
+                                <group string="Dokumen Medis" name="medical">
+                                    <field name="medical_group_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                                    <field name="medical_user_ids" widget="many2many_tags_avatar" options="{'no_create': True}" placeholder="Misalnya dokter perusahaan"/>
+                                </group>
+                                <group string="Penyimpanan di Database" name="vault" colspan="2">
+                                    <field name="vault_state" widget="badge" decoration-success="vault_state == 'on'" decoration-danger="vault_state in ('off', 'locked')" decoration-warning="vault_state == 'ready'"/>
+                                    <field name="vault_note"/>
+                                    <field name="vault_old" invisible="1"/>
+                                    <button name="action_activate_vault" type="object" string="Aktifkan Sandi" class="btn-primary" groups="base.group_system" invisible="vault_state != 'ready'"
+                                            confirm="Semua data pribadi karyawan akan disandikan. Pastikan salinan kuncinya sudah disimpan terpisah dari cadangan database: tanpa kunci itu datanya tidak bisa dibuka lagi. Lanjutkan?"/>
+                                    <button name="action_activate_vault" type="object" string="Pindahkan ke Kunci Terbaru" class="btn-secondary" groups="base.group_system" invisible="not vault_old"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Rekening" name="bank">
+                            <group>
+                                <group name="bank_who">
+                                    <field name="bank_dual"/>
+                                    <field name="bank_group_ids" widget="many2many_tags" options="{'no_create': True}" invisible="not bank_dual"/>
+                                    <field name="bank_user_ids" widget="many2many_tags_avatar" options="{'no_create': True}" invisible="not bank_dual" placeholder="Tambahkan orang bila perlu"/>
+                                </group>
+                                <group name="bank_how">
+                                    <field name="bank_self"/>
+                                    <field name="bank_proof"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Dokumen dan Kontrak" name="document">
+                            <group>
+                                <group string="Pengingat" name="reminder">
+                                    <field name="reminder_days"/>
+                                    <field name="reminder_user_id" widget="many2one_avatar_user" placeholder="Penanggung jawab SDM karyawannya"/>
+                                </group>
+                                <group string="Masa Percobaan dan Kontrak" name="contract">
+                                    <field name="probation_months"/>
+                                    <field name="probation_days"/>
+                                    <field name="pkwt_max_years"/>
+                                </group>
+                                <group string="Organisasi" name="organization">
+                                    <field name="manager_other_company"/>
+                                    <field name="code_prefix"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Masuk Kerja" name="onboarding">
+                            <group><group><field name="onboarding_auto"/></group><group><field name="onboarding_days"/></group></group>
+                            <field name="onboarding_step_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/><field name="name"/><field name="code" optional="hide"/><field name="responsible"/><field name="mandatory"/>
+                                    <field name="department_ids" widget="many2many_tags" options="{'no_create': True}"/><field name="job_ids" widget="many2many_tags" options="{'no_create': True}" optional="hide"/>
+                                    <field name="guidance"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Keluar Kerja" name="offboarding">
+                            <group>
+                                <group><field name="asset_rule" widget="radio"/><field name="impact_rule" widget="radio"/></group>
+                                <group><field name="offboarding_days"/></group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Panduan Pengaturan: baris yang sama, ditampilkan satu bagian sekali -->
+    <record id="view_policy_setup" model="ir.ui.view">
+        <field name="name">hcm.policy.setup</field>
+        <field name="model">hcm.policy</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <form string="Panduan Pengaturan SDM" create="0" delete="0">
+                <field name="setup_step" widget="statusbar" readonly="1" class="mb-3"/>
+                <div name="step_privacy" invisible="setup_step != 'privacy'">
+                    <h3>Siapa yang boleh membuka data pribadi karyawan?</h3>
+                    <p class="text-muted">KTP, NPWP, telepon, alamat, dan kontak darurat selalu tampil tersamar. Yang ditunjuk di sini bisa membukanya, dan setiap pembukaan tercatat.</p>
+                    <group>
+                        <field name="pii_group_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                        <field name="pii_user_ids" widget="many2many_tags_avatar" options="{'no_create': True}" placeholder="Tambahkan orang bila perlu"/>
+                        <field name="reveal_reason"/>
+                        <field name="medical_group_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                    </group>
+                </div>
+                <div name="step_bank" invisible="setup_step != 'bank'">
+                    <h3>Bagaimana rekening gaji diubah?</h3>
+                    <p class="text-muted">Orang kedua memeriksa sebelum rekening berganti, supaya gaji tidak salah alamat. Pengaju tidak bisa menyetujui pengajuannya sendiri.</p>
+                    <group>
+                        <field name="bank_dual"/>
+                        <field name="bank_group_ids" widget="many2many_tags" options="{'no_create': True}" invisible="not bank_dual"/>
+                        <field name="bank_user_ids" widget="many2many_tags_avatar" options="{'no_create': True}" invisible="not bank_dual" placeholder="Tambahkan orang bila perlu"/>
+                        <field name="bank_self"/>
+                        <field name="bank_proof"/>
+                    </group>
+                </div>
+                <div name="step_document" invisible="setup_step != 'document'">
+                    <h3>Kapan Anda ingin diingatkan?</h3>
+                    <p class="text-muted">Berlaku untuk kontrak dan dokumen yang punya masa berlaku. Setiap jenis dokumen masih bisa punya angkanya sendiri.</p>
+                    <group>
+                        <field name="reminder_days"/>
+                        <field name="reminder_user_id" widget="many2one_avatar_user" placeholder="Penanggung jawab SDM karyawannya"/>
+                        <field name="probation_months"/>
+                        <field name="probation_days" invisible="not probation_months"/>
+                    </group>
+                </div>
+                <div name="step_onboarding" invisible="setup_step != 'onboarding'">
+                    <h3>Apa saja yang dikerjakan saat karyawan baru masuk?</h3>
+                    <p class="text-muted">Daftar ini dibuat untuk setiap karyawan baru. Tambah, hapus, atau batasi langkah untuk departemen tertentu.</p>
+                    <group><field name="onboarding_auto"/><field name="onboarding_days"/></group>
+                    <field name="onboarding_step_ids">
+                        <list editable="bottom"><field name="sequence" widget="handle"/><field name="name"/><field name="responsible"/><field name="mandatory"/><field name="department_ids" widget="many2many_tags" options="{'no_create': True}"/></list>
+                    </field>
+                </div>
+                <div name="step_offboarding" invisible="setup_step != 'offboarding'">
+                    <h3>Apa yang terjadi saat karyawan keluar?</h3>
+                    <p class="text-muted">Akses akun selalu berakhir pada harinya. Yang diatur di sini hanya kapan prosesnya boleh dianggap selesai.</p>
+                    <group><field name="asset_rule" widget="radio"/><field name="impact_rule" widget="radio"/><field name="offboarding_days"/></group>
+                </div>
+                <div name="step_done" invisible="setup_step != 'done'">
+                    <h3>Sudah sesuai?</h3>
+                    <p class="text-muted">Semuanya sudah tersimpan dan bisa diubah kapan saja di Karyawan ▸ Konfigurasi ▸ Kebijakan SDM.</p>
+                    <field name="setup_summary" readonly="1"/>
+                </div>
+                <footer>
+                    <button name="action_finish_setup" type="object" string="Selesai" class="btn-primary" invisible="setup_step != 'done'"/>
+                    <button name="action_next" type="object" string="Lanjut" class="btn-primary" invisible="setup_step == 'done'"/>
+                    <button name="action_previous" type="object" string="Kembali" invisible="setup_step == 'privacy'"/>
+                    <button special="cancel" string="Lanjutkan Nanti"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_policy" model="ir.actions.server">
+        <field name="name">Kebijakan SDM</field>
+        <field name="model_id" ref="model_hcm_policy"/>
+        <field name="state">code</field>
+        <field name="code">action = model._open()</field>
+    </record>
+    <record id="action_policy_setup" model="ir.actions.server">
+        <field name="name">Panduan Pengaturan SDM</field>
+        <field name="model_id" ref="model_hcm_policy"/>
+        <field name="state">code</field>
+        <field name="code">action = model._open(setup=True)</field>
+    </record>
+</odoo>

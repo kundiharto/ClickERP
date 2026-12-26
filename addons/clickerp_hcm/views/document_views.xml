@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_document_form" model="ir.ui.view">
+        <field name="name">hcm.document.form</field>
+        <field name="model">hcm.document</field>
+        <field name="arch" type="xml">
+            <form string="Dokumen Karyawan">
+                <header>
+                    <button name="action_renew" type="object" string="Perbarui" invisible="not id or not is_latest or not expires" class="btn-primary" groups="hr.group_hr_user"/>
+                    <button name="action_open_medical" type="object" string="Buka Berkas" invisible="not medical or not file_name"/>
+                    <field name="state" widget="badge" decoration-success="state == 'valid'" decoration-warning="state in ('expiring', 'incomplete')" decoration-danger="state == 'expired'"/>
+                </header>
+                <sheet>
+                    <field name="is_latest" invisible="1"/><field name="expires" invisible="1"/><field name="medical" invisible="1"/>
+                    <div name="button_box" class="oe_button_box">
+                        <button name="action_history" type="object" class="oe_stat_button" icon="history" invisible="not history_count"><field name="history_count" widget="statinfo" string="Versi Lama"/></button>
+                    </div>
+                    <group>
+                        <group><field name="employee_id" readonly="not is_latest or version > 1" options="{'no_create': True}"/><field name="type_id" readonly="not is_latest or version > 1" options="{'no_create': True}"/><field name="number" readonly="not is_latest"/><field name="version" invisible="version == 1"/></group>
+                        <group><field name="date_issue" readonly="not is_latest"/><field name="date_expiry" readonly="not is_latest" invisible="not expires"/>
+                            <field name="file" filename="file_name" readonly="not is_latest" invisible="medical and id"/><field name="file_name" invisible="not medical or not file_name" readonly="1"/></group>
+                    </group>
+                    <field name="note" placeholder="Catatan"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_document_list" model="ir.ui.view">
+        <field name="name">hcm.document.list</field>
+        <field name="model">hcm.document</field>
+        <field name="arch" type="xml">
+            <list default_order="date_expiry">
+                <field name="employee_id" widget="many2one_avatar_employee"/><field name="type_id"/><field name="number"/><field name="date_expiry" widget="remaining_days"/><field name="version" optional="hide"/>
+                <field name="state" widget="badge" decoration-success="state == 'valid'" decoration-warning="state in ('expiring', 'incomplete')" decoration-danger="state == 'expired'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_document_search" model="ir.ui.view">
+        <field name="name">hcm.document.search</field>
+        <field name="model">hcm.document</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/><field name="type_id"/><field name="number"/>
+                <filter name="latest" string="Versi Terbaru" domain="[('is_latest', '=', True)]"/>
+                <separator/>
+                <filter name="attention" string="Perlu Diurus" domain="[('state', 'in', ['expiring', 'expired', 'incomplete'])]"/>
+                <filter name="expired" string="Habis" domain="[('state', '=', 'expired')]"/>
+                <group><filter name="by_type" string="Jenis" context="{'group_by': 'type_id'}"/><filter name="by_employee" string="Karyawan" context="{'group_by': 'employee_id'}"/></group>
+            </search>
+        </field>
+    </record>
+    <record id="action_document" model="ir.actions.act_window">
+        <field name="name">Dokumen Karyawan</field>
+        <field name="res_model">hcm.document</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_latest': 1}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Simpan kontrak, sertifikat, dan surat karyawan</p><p>Isi tanggal habisnya, dan Anda diingatkan sebelum waktunya. Perpanjangan disimpan sebagai versi baru.</p></field>
+    </record>
+    <record id="view_document_type_list" model="ir.ui.view">
+        <field name="name">hcm.document.type.list</field>
+        <field name="model">hcm.document.type</field>
+        <field name="arch" type="xml">
+            <list editable="bottom"><field name="sequence" widget="handle"/><field name="name"/><field name="expires"/><field name="reminder_days" invisible="not expires" placeholder="Ikut kebijakan"/><field name="employee_visible"/><field name="medical"/><field name="onboarding" optional="hide"/><field name="company_id" groups="base.group_multi_company" placeholder="Semua"/></list>
+        </field>
+    </record>
+    <record id="action_document_type" model="ir.actions.act_window">
+        <field name="name">Jenis Dokumen</field>
+        <field name="res_model">hcm.document.type</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Tambah jenis dokumen</p><p>Setiap jenis bisa punya masa berlaku, pengingat, dan aturan siapa yang boleh membacanya.</p></field>
+    </record>
+</odoo>

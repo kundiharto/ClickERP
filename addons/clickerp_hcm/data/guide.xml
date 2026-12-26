@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Panduan pengguna (standar: docs/STANDAR_PANDUAN_PENGGUNA.md) -->
+    <record id="guide_hcm_policy_new" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_policy_new</field>
+        <field name="model_id" search="[('model', '=', 'hcm.policy')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('setup_done', '=', False)]</field>
+        <field name="level">action</field>
+        <field name="title">Kebijakan ini belum ditinjau</field>
+        <field name="body">Isinya sudah terisi aturan yang umum dan sudah dipakai. Sesuaikan dengan kebiasaan perusahaan Anda.</field>
+        <field name="steps">Klik “Panduan Pengaturan” untuk meninjaunya satu per satu.
+Atau ubah langsung di tab yang perlu.</field>
+        <field name="highlight_buttons">action_open_setup</field>
+    </record>
+    <record id="guide_hcm_policy_ok" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_policy_ok</field>
+        <field name="model_id" search="[('model', '=', 'hcm.policy')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('setup_done', '=', True)]</field>
+        <field name="level">success</field>
+        <field name="title">Kebijakan SDM sedang dipakai</field>
+        <field name="body">Perubahan di sini langsung berlaku untuk pekerjaan berikutnya dan tercatat di riwayat.</field>
+    </record>
+    <record id="guide_hcm_bank_screen" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_bank_screen</field>
+        <field name="model_id" search="[('model', '=', 'hcm.bank.change')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Tidak ada perubahan rekening</field>
+        <field name="body">Rekening gaji berubah lewat pengajuan yang diperiksa orang kedua.</field>
+        <field name="steps">Klik “Baru”, isi rekening barunya, lalu klik “Ajukan”.</field>
+    </record>
+    <record id="guide_hcm_bank_draft" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_bank_draft</field>
+        <field name="model_id" search="[('model', '=', 'hcm.bank.change')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'draft')]</field>
+        <field name="level">action</field>
+        <field name="title">Rekening baru ini belum diajukan</field>
+        <field name="body">Gaji tetap masuk ke rekening lama sampai pengajuannya disetujui.</field>
+        <field name="steps">Periksa nama bank, nomor, dan nama pemiliknya.
+Klik “Ajukan”.</field>
+        <field name="highlight_buttons">action_submit</field>
+    </record>
+    <record id="guide_hcm_bank_check" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_bank_check</field>
+        <field name="model_id" search="[('model', '=', 'hcm.bank.change')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'pending_verification'), ('can_decide', '=', True)]</field>
+        <field name="level">action</field>
+        <field name="title">Cocokkan rekening ini dengan pemiliknya</field>
+        <field name="body">Hubungi karyawannya lewat nomor yang sudah Anda kenal, bukan nomor yang tertulis di pengajuan.</field>
+        <field name="steps">Klik ikon mata di nomor rekening untuk melihatnya.
+Cocokkan dengan buktinya atau tanyakan langsung.
+Klik “Setujui”, atau tulis alasan lalu “Tolak”.</field>
+        <field name="highlight_buttons">action_approve,action_reject</field>
+    </record>
+    <record id="guide_hcm_bank_wait" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_bank_wait</field>
+        <field name="model_id" search="[('model', '=', 'hcm.bank.change')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'pending_verification'), ('can_decide', '=', False)]</field>
+        <field name="level">info</field>
+        <field name="title">Menunggu diperiksa orang lain</field>
+        <field name="body">Pengaju dan pemilik rekening tidak bisa menyetujuinya sendiri. Gaji tetap masuk ke rekening lama.</field>
+    </record>
+    <record id="guide_hcm_bank_ok" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_bank_ok</field>
+        <field name="model_id" search="[('model', '=', 'hcm.bank.change')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'approved')]</field>
+        <field name="level">success</field>
+        <field name="title">Rekening gaji sudah diganti</field>
+        <field name="body">Gaji berikutnya dikirim ke rekening ini.</field>
+    </record>
+    <record id="guide_hcm_bank_no" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_bank_no</field>
+        <field name="model_id" search="[('model', '=', 'hcm.bank.change')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'rejected')]</field>
+        <field name="level">warning</field>
+        <field name="title">Pengajuan rekening ini ditolak</field>
+        <field name="body">Rekening lama tetap dipakai. Alasannya tertulis di bawah.</field>
+        <field name="steps">Buat pengajuan baru dengan data yang sudah dibetulkan.</field>
+    </record>
+    <record id="guide_hcm_document_screen" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_document_screen</field>
+        <field name="model_id" search="[('model', '=', 'hcm.document')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada dokumen karyawan</field>
+        <field name="body">Simpan kontrak, sertifikat, dan surat di sini. Yang punya tanggal habis akan diingatkan.</field>
+        <field name="steps">Klik “Baru”, pilih karyawan dan jenisnya, lalu lampirkan berkasnya.</field>
+    </record>
+    <record id="guide_hcm_document_due" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_document_due</field>
+        <field name="model_id" search="[('model', '=', 'hcm.document')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', 'in', ['expiring', 'expired'])]</field>
+        <field name="level">warning</field>
+        <field name="title">Dokumen ini perlu diperbarui</field>
+        <field name="body">Masa berlakunya hampir atau sudah habis.</field>
+        <field name="steps">Klik “Perbarui” untuk membuat versi baru.
+Isi tanggal barunya dan lampirkan berkasnya.</field>
+        <field name="highlight_buttons">action_renew</field>
+    </record>
+    <record id="guide_hcm_document_incomplete" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_document_incomplete</field>
+        <field name="model_id" search="[('model', '=', 'hcm.document')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'incomplete')]</field>
+        <field name="level">action</field>
+        <field name="title">Tanggal habisnya belum diisi</field>
+        <field name="body">Tanpa tanggal itu Anda tidak akan diingatkan.</field>
+        <field name="steps">Isi “Berlaku Sampai”.</field>
+        <field name="highlight_fields">date_expiry</field>
+    </record>
+    <record id="guide_hcm_document_old" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_document_old</field>
+        <field name="model_id" search="[('model', '=', 'hcm.document')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'replaced')]</field>
+        <field name="level">info</field>
+        <field name="title">Ini versi lama</field>
+        <field name="body">Disimpan sebagai riwayat dan tidak bisa diubah.</field>
+    </record>
+    <record id="guide_hcm_document_ok" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_document_ok</field>
+        <field name="model_id" search="[('model', '=', 'hcm.document')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'valid')]</field>
+        <field name="level">success</field>
+        <field name="title">Dokumen ini masih berlaku</field>
+    </record>
+    <record id="guide_hcm_asset_screen" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_asset_screen</field>
+        <field name="model_id" search="[('model', '=', 'hcm.asset.handover')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada aset yang diserahkan</field>
+        <field name="body">Catat siapa memegang apa, supaya jelas saat orangnya pindah atau keluar.</field>
+        <field name="steps">Klik “Baru”, pilih aset dan karyawannya, lalu simpan.</field>
+    </record>
+    <record id="guide_hcm_asset_held" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_asset_held</field>
+        <field name="model_id" search="[('model', '=', 'hcm.asset.handover')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'held')]</field>
+        <field name="level">info</field>
+        <field name="title">Aset ini sedang dipegang</field>
+        <field name="body">Saat kembali, catat kondisinya di sini.</field>
+        <field name="steps">Isi “Kondisi Saat Kembali”.
+Klik “Catat Kembali”.</field>
+        <field name="highlight_buttons">action_return</field>
+    </record>
+    <record id="guide_hcm_asset_closed" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_asset_closed</field>
+        <field name="model_id" search="[('model', '=', 'hcm.asset.handover')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '!=', 'held')]</field>
+        <field name="level">success</field>
+        <field name="title">Serah terima ini sudah selesai</field>
+        <field name="body">Disimpan sebagai riwayat aset dan karyawannya.</field>
+    </record>
+    <record id="guide_hcm_onboarding_open" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_onboarding_open</field>
+        <field name="model_id" search="[('model', '=', 'hcm.onboarding')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'open')]</field>
+        <field name="level">action</field>
+        <field name="title">Karyawan ini sedang masuk kerja</field>
+        <field name="body">Langkah yang datanya sudah lengkap selesai sendiri. Sisanya ditandai oleh yang mengerjakannya.</field>
+        <field name="steps">Klik “Kerjakan” di langkah yang belum selesai.
+Langkah yang tidak wajib bisa dilewati dengan menulis alasannya.
+Setelah semua selesai, klik “Selesaikan”.</field>
+        <field name="highlight_buttons">action_finish</field>
+    </record>
+    <record id="guide_hcm_onboarding_done" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_onboarding_done</field>
+        <field name="model_id" search="[('model', '=', 'hcm.onboarding')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'done')]</field>
+        <field name="level">success</field>
+        <field name="title">Masuk kerja sudah selesai</field>
+    </record>
+    <record id="guide_hcm_onboarding_cancel" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_onboarding_cancel</field>
+        <field name="model_id" search="[('model', '=', 'hcm.onboarding')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'cancelled')]</field>
+        <field name="level">info</field>
+        <field name="title">Masuk kerja ini dibatalkan</field>
+        <field name="body">Klik “Buka Lagi” bila orangnya jadi bergabung.</field>
+    </record>
+    <record id="guide_hcm_offboarding_draft" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_offboarding_draft</field>
+        <field name="model_id" search="[('model', '=', 'hcm.offboarding')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'draft')]</field>
+        <field name="level">action</field>
+        <field name="title">Rencana keluar ini belum dijadwalkan</field>
+        <field name="body">Belum ada yang berubah pada karyawannya. Periksa dulu apa yang ia tinggalkan.</field>
+        <field name="steps">Isi hari terakhir dan penerima serah terimanya.
+Klik “Lanjut” untuk memindai pekerjaannya.
+Alihkan atau biarkan tiap pekerjaan, lalu periksa asetnya.
+Di langkah terakhir, klik “Jadwalkan Keluar”.</field>
+        <field name="highlight_buttons">action_next,action_schedule</field>
+    </record>
+    <record id="guide_hcm_offboarding_wait" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_offboarding_wait</field>
+        <field name="model_id" search="[('model', '=', 'hcm.offboarding')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'scheduled')]</field>
+        <field name="level">warning</field>
+        <field name="title">Karyawan ini akan keluar</field>
+        <field name="body">Akun masuknya berhenti sehari sesudah hari terakhir. Proses ini selesai setelah asetnya beres.</field>
+        <field name="steps">Catat pengembalian aset di Serah Terima Aset.
+Klik “Pindai Ulang” menjelang hari terakhir untuk melihat pekerjaan baru.</field>
+        <field name="highlight_buttons">action_scan</field>
+    </record>
+    <record id="guide_hcm_offboarding_done" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_offboarding_done</field>
+        <field name="model_id" search="[('model', '=', 'hcm.offboarding')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'done')]</field>
+        <field name="level">success</field>
+        <field name="title">Proses keluar selesai</field>
+        <field name="body">Transaksi dan riwayatnya tetap tersimpan atas namanya.</field>
+    </record>
+    <record id="guide_hcm_offboarding_cancel" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_offboarding_cancel</field>
+        <field name="model_id" search="[('model', '=', 'hcm.offboarding')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'cancelled')]</field>
+        <field name="level">info</field>
+        <field name="title">Rencana keluar ini dibatalkan</field>
+        <field name="body">Karyawannya tetap bekerja. Pekerjaan yang sudah dialihkan tidak kembali sendiri.</field>
+    </record>
+</odoo>

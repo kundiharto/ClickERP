@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_employee_form" model="ir.ui.view">
+        <field name="name">hr.employee.form.hcm</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="priority">60</field>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_hcm_documents" type="object" class="oe_stat_button" icon="description" groups="hr.group_hr_user" invisible="not id"><field name="hcm_document_count" widget="statinfo" string="Dokumen"/></button>
+                <button name="action_hcm_onboarding" type="object" class="oe_stat_button" icon="checklist" groups="hr.group_hr_user" invisible="hcm_state != 'onboarding'"><field name="hcm_onboarding_progress" widget="statinfo" string="% Masuk Kerja"/></button>
+            </xpath>
+            <xpath expr="//notebook" position="before">
+                <div class="d-flex flex-wrap align-items-center gap-3 mb-3" groups="hr.group_hr_user" invisible="not id">
+                    <field name="hcm_state" widget="badge" decoration-success="hcm_state == 'active'" decoration-info="hcm_state in ('candidate', 'onboarding', 'probation')" decoration-warning="hcm_state == 'notice'" decoration-danger="hcm_state in ('resigned', 'terminated')"/>
+                    <span class="text-muted" invisible="not hcm_code"><field name="hcm_code" class="oe_inline" readonly="1"/></span>
+                    <span class="text-muted" invisible="not hcm_join_date">Bergabung <field name="hcm_join_date" class="oe_inline"/> (<field name="hcm_tenure" class="oe_inline"/>)</span>
+                    <span class="text-warning" invisible="not hcm_contract_note"><field name="hcm_contract_note" class="oe_inline"/></span>
+                    <field name="hcm_document_alert" invisible="1"/>
+                    <button name="action_hcm_documents" type="object" class="btn btn-link p-0 text-danger" invisible="not hcm_document_alert"><field name="hcm_document_alert" class="oe_inline"/> dokumen perlu diurus</button>
+                    <button name="action_hcm_offboarding" type="object" string="Proses Keluar" class="btn btn-link p-0 ms-auto" invisible="not active"/>
+                </div>
+            </xpath>
+            <xpath expr="//field[@name='contract_date_end']/ancestor::div[@name='contract_dates']" position="after">
+                <field name="trial_date_end" string="Akhir Masa Percobaan" invisible="not contract_date_start"/>
+            </xpath>
+            <xpath expr="//page[@name='personal_information']//field[@name='private_phone']" position="after">
+                <button name="action_hcm_bank_change" type="object" string="Ajukan Ubah Rekening" class="btn btn-link p-0" colspan="2" invisible="not id or not hcm_bank_locked"/>
+            </xpath>
+            <xpath expr="//page[@name='hr_settings']" position="before">
+                <page string="Dokumen dan Aset" name="hcm_assets" groups="hr.group_hr_user">
+                    <div class="o_horizontal_separator mb-2 fw-bold">Dokumen</div>
+                    <field name="hcm_document_ids" domain="[('is_latest', '=', True)]" context="{'default_employee_id': id}">
+                        <list><field name="type_id"/><field name="number"/><field name="date_expiry" widget="remaining_days"/><field name="state" widget="badge" decoration-success="state == 'valid'" decoration-warning="state in ('expiring', 'incomplete')" decoration-danger="state == 'expired'"/></list>
+                    </field>
+                    <div class="o_horizontal_separator mt-4 mb-2 fw-bold">Aset</div>
+                    <field name="hcm_handover_ids" context="{'default_employee_id': id}">
+                        <list><field name="equipment_id"/><field name="serial_no"/><field name="date_out"/><field name="date_in"/><field name="condition_in"/><field name="state" widget="badge" decoration-info="state == 'held'" decoration-success="state == 'returned'"/></list>
+                    </field>
+                </page>
+                <page string="Jejak Akses" name="hcm_audit" groups="hr.group_hr_manager">
+                    <field name="hcm_audit_ids" readonly="1"><list><field name="date"/><field name="user_id"/><field name="action"/><field name="field_label"/><field name="note"/></list></field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_employee_search" model="ir.ui.view">
+        <field name="name">hr.employee.search.hcm</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='inactive']" position="before">
+                <filter name="hcm_new" string="Masuk Kerja" domain="[('hcm_state', 'in', ['candidate', 'onboarding'])]" groups="hr.group_hr_user"/>
+                <filter name="hcm_probation" string="Masa Percobaan" domain="[('hcm_state', '=', 'probation')]" groups="hr.group_hr_user"/>
+                <filter name="hcm_notice" string="Akan Keluar" domain="[('hcm_state', '=', 'notice')]" groups="hr.group_hr_user"/>
+                <separator/>
+            </xpath>
+            <xpath expr="//filter[@name='group_department']" position="after">
+                <filter name="group_hcm_state" string="Status Kerja" context="{'group_by': 'hcm_state'}" groups="hr.group_hr_user"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_employee_type_list" model="ir.ui.view">
+        <field name="name">hr.employee.type.list.hcm</field>
+        <field name="model">hr.employee.type</field>
+        <field name="inherit_id" ref="hr.hr_contract_type_view_tree"/>
+        <field name="arch" type="xml"><field name="name" position="after"><field name="hcm_kind"/></field></field>
+    </record>
+</odoo>

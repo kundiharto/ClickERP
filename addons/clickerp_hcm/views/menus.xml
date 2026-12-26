@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_lifecycle" name="Masuk dan Keluar" parent="hr.menu_hr_root" sequence="20" groups="hr.group_hr_user"/>
+    <menuitem id="menu_onboarding" name="Masuk Kerja" parent="menu_lifecycle" action="action_onboarding" sequence="10"/>
+    <menuitem id="menu_offboarding" name="Keluar Kerja" parent="menu_lifecycle" action="action_offboarding" sequence="20"/>
+    <menuitem id="menu_records" name="Berkas dan Aset" parent="hr.menu_hr_root" sequence="30"/>
+    <menuitem id="menu_document" name="Dokumen" parent="menu_records" action="action_document" sequence="10" groups="hr.group_hr_user"/>
+    <menuitem id="menu_handover" name="Serah Terima Aset" parent="menu_records" action="action_handover" sequence="20" groups="hr.group_hr_user"/>
+    <menuitem id="menu_bank_change" name="Perubahan Rekening" parent="menu_records" action="action_bank_change" sequence="30" groups="hr.group_hr_user,account.group_account_manager"/>
+    <menuitem id="menu_audit" name="Jejak Akses" parent="menu_records" action="action_audit" sequence="40" groups="hr.group_hr_manager"/>
+    <menuitem id="menu_policy" name="Kebijakan SDM" parent="hr.menu_human_resources_configuration" action="action_policy" sequence="1"/>
+    <menuitem id="menu_policy_setup" name="Panduan Pengaturan" parent="hr.menu_human_resources_configuration" action="action_policy_setup" sequence="2"/>
+    <menuitem id="menu_document_type" name="Jenis Dokumen" parent="hr.menu_config_employee" action="action_document_type" sequence="50"/>
+</odoo>
