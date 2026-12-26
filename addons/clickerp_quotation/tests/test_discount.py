@@ -197,6 +197,69 @@ class TestDiscount(PricingCommon):
         wizard.line_ids.target_price = 4 * M
         self.assertIn('Biaya belum diisi', wizard.self_warning)
 
+    # ------------------------------------------------------------------ penyetuju yang mengajukan: atasannya yang memutuskan
+    def _superior(self, user, boss):
+        """Catat `boss` sebagai atasan `user` di data karyawan."""
+        def employee(who):
+            found = self.env['hr.employee'].sudo().search([('user_id', '=', who.id), ('company_id', '=', self.company.id)], limit=1)
+            return found or self.env['hr.employee'].sudo().create({'name': who.name, 'user_id': who.id, 'company_id': self.company.id})
+        employee(user).parent_id = employee(boss)
+
+    def _wizard(self, user):
+        wizard = self.env['clickerp.quotation.discount.wizard'].with_user(user).browse(self.order.with_user(user).action_request_discount()['res_id'])
+        wizard.write({'line_ids': [Command.update(wizard.line_ids.id, {'target_price': self.floor * 0.97})], 'reason_code': 'volume'})
+        return wizard
+
+    def test_40_superior_decides_for_an_approver(self):
+        self.seller.sudo().group_ids += self.env.ref('clickerp_pi_pricing.group_discount_approver')
+        self._superior(self.seller, self.approver)
+        untouched = self.env['clickerp.quotation.discount.wizard'].with_user(self.seller).browse(
+            self.order.with_user(self.seller).action_request_discount()['res_id'])
+        self.assertFalse(untouched.superior_name, 'belum ada yang perlu diputuskan')
+        wizard = self._wizard(self.seller)
+        self.assertFalse(wizard.can_self_approve)
+        self.assertEqual(wizard.superior_name, self.approver.name)
+        with self.assertRaisesRegex(UserError, 'atasan'), self.cr.savepoint():
+            wizard.action_submit_approve()
+        notice = wizard.action_submit()
+        self.assertIn(self.approver.name, notice['params']['message'])
+        request = self.order.discount_ids
+        self.assertEqual(request.sudo().approval_request_id.approver_ids.user_id, self.approver, 'bukan penyetuju lain, termasuk bawahannya')
+        self.assertFalse(request.with_user(self.seller).can_decide)
+        with self.assertRaises((UserError, AccessError)), self.cr.savepoint():
+            request.with_user(self.seller).decide('approve')
+        self.assertEqual((request.state, self.line.price_unit), ('pending', 20 * M))
+        request.with_user(self.approver).decide('approve')
+        self.assertEqual((request.state, request.decided_by, request.self_approved), ('approved', self.approver, False))
+
+    def test_41_superior_who_may_not_decide_is_skipped(self):
+        """Atasan yang bukan Penyetuju Diskon tidak boleh melihat biaya, jadi naik ke atasan berikutnya. Tidak ada lagi: ia memutuskan sendiri."""
+        self.seller.sudo().group_ids += self.env.ref('clickerp_pi_pricing.group_discount_approver')
+        self._superior(self.seller, self.other)
+        self.assertTrue(self._wizard(self.seller).can_self_approve)
+        self._superior(self.other, self.approver2)
+        wizard = self._wizard(self.seller)
+        self.assertEqual((wizard.can_self_approve, wizard.superior_name), (False, self.approver2.name))
+
+    def test_42_superior_recorded_after_asking(self):
+        self.seller.sudo().group_ids += self.env.ref('clickerp_pi_pricing.group_discount_approver')
+        request = self.ask(price=self.floor * 0.97)
+        self.assertTrue(request.with_user(self.seller).can_decide)
+        self._superior(self.seller, self.approver)
+        request.invalidate_recordset(['can_decide'])
+        self.assertFalse(request.with_user(self.seller).can_decide)
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            request.with_user(self.seller).decide('approve')
+        with self.assertRaisesRegex(UserError, self.approver.name), self.cr.savepoint():   # juga dari halaman Persetujuan
+            request.sudo().approval_request_id.with_user(self.seller).action_approve()
+        request.with_user(self.approver).decide('approve')
+        self.assertEqual(request.state, 'approved')
+
+    def test_43_ordinary_seller_is_not_affected(self):
+        self._superior(self.seller, self.approver)
+        request = self.ask(price=self.floor * 0.97)
+        self.assertLessEqual(self.approver | self.approver2, request.sudo().approval_request_id.approver_ids.user_id)
+
     def test_14_no_approver(self):
         (self.approver | self.approver2).active = False
         self.env['res.users'].search([('all_group_ids', 'in', self.env.ref('clickerp_pi_pricing.group_discount_approver').ids)]).filtered(

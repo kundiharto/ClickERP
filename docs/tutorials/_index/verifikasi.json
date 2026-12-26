@@ -823,7 +823,7 @@
    }
   },
   "files": {
-   "addons/clickerp_quotation/models/discount_wizard.py": "91e0e66ab7833942",
+   "addons/clickerp_quotation/models/discount_wizard.py": "fab4f312753737e0",
    "addons/clickerp_quotation/models/price_hold.py": "fa3dc6bc0739df9f",
    "addons/clickerp_quotation/models/revision.py": "acbef2bf0081c5c8"
   }

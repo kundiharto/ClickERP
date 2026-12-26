@@ -1,3 +1,17 @@
+# PR_TERAKHIR — Diskon dan harga khusus ikut ke atasan (`clickerp_pi_sourcing`, `clickerp_pi_pricing`, `clickerp_quotation`)
+
+**Digabung ke `master` dan dipasang di server utama 26 Desember 2026.**
+
+Penyetuju Diskon yang mengajukan diskon penawaran atau harga khusus kini diputuskan atasannya. Bila tidak punya atasan yang berhak, ia tetap memutuskan sendiri dengan **Ajukan & Setujui**, dan riwayatnya ditandai *Disetujui Sendiri*.
+
+- **Atasan yang berhak** adalah atasan terdekat yang juga Penyetuju Diskon. Yang tidak memegang peran itu dilewati, karena tidak boleh melihat biaya dan laba. Hak akses siapa pun tidak bertambah.
+- **Di layar:** tombol **Ajukan & Setujui** hilang bila ada atasan yang memutuskan, dan nama atasannya tertulis di jendela pengajuan. Server menolak hal yang sama, juga dari halaman Persetujuan.
+- **Tidak berubah:** pengajuan staf yang bukan penyetuju tetap ke semua Penyetuju Diskon. Termin, DP, minimum pesanan, pemasok, dan analisis biaya tetap tidak boleh diputuskan pemohonnya.
+- **Pengajuan yang sudah menunggu** saat pembaruan dipasang tetap bisa diputuskan penyetuju lain di daftarnya, tetapi tidak lagi oleh pemohonnya bila ia punya atasan yang berhak.
+- **Hasil tes:** 885 tes di sebelas modul terkait, 0 gagal, di salinan cadangan server utama 26 Desember 2026 pukul 04.56 dengan tabel kurs dikosongkan. Lima tes baru. Jalur dengan atasan (diskon dan harga khusus) dan jalur tanpa atasan (diskon) juga dicoba di layar; di sana ditemukan dan diperbaiki satu teks yang salah tampil, lalu tes diskon, harga khusus, dan panduan diulang.
+- **Belum diuji:** karyawan yang punya data di lebih dari satu perusahaan.
+- **Pemasangan:** cadangkan database, lalu `-u clickerp_pi_sourcing,clickerp_pi_pricing,clickerp_quotation,clickerp_help` dan mulai ulang server. Tidak ada migrasi.
+
 # PR_TERAKHIR — Penyetuju yang mengajukan sendiri (`clickerp_approvals`)
 
 **Digabung ke `master` dan dipasang di server utama 26 Desember 2026**, menyusul tiga perbaikan layar di bawah. Uji gabungannya: 1.067 tes, 0 gagal.
@@ -7,7 +21,7 @@ Bila pengaju juga penyetuju di kategorinya, atasannya yang memutuskan. Bila tida
 - **Atasan** dibaca dari data karyawan, dari yang terdekat ke atas. Yang tanpa akun aktif atau tanpa akses ke perusahaan permintaan dilewati. Kewajiban dan urutannya ikut pindah, dan tidak ada penyetuju kembar.
 - **Berlaku** untuk permintaan umum, gerbang transaksi, dan permintaan yang dikirim ulang. Mengajukan atas nama orang lain, setujui paksa, dan delegasi tidak mengembalikan keputusannya ke pengaju.
 - **Pengecualian tagihan** yang diajukan satu-satunya penyetujunya kini naik ke atasannya, bukan ditolak. Tanpa atasan tetap harus diajukan rekan lain.
-- **Tidak berubah:** diskon penawaran, harga khusus, termin, pemasok, dan konten menyusun penyetujunya sendiri. Penyetuju Diskon masih boleh memutuskan diskonnya sendiri.
+- **Tidak berubah:** termin, pemasok, dan konten menyusun penyetujunya sendiri. Diskon penawaran dan harga khusus menyusul di bagian di atas.
 - **Perubahan kebiasaan:** penyetuju yang digantikan atasannya tidak bisa lagi membuat permintaan atas nama orang lain, sama seperti staf biasa. Petugas persetujuan tetap bisa.
 - **Hasil tes:** di salinan cadangan server utama 26 Desember 2026 pukul 04.56 dengan tabel kurs dikosongkan. `clickerp_approvals` 47 tes, `clickerp_roles` dan `clickerp_help` 377 tes, dua belas modul pemakai lain 631 tes; 0 gagal. Kedua jalur juga dicoba di layar.
 - **Belum diuji:** susunan atasan perusahaan yang sebenarnya, dan karyawan yang punya data di lebih dari satu perusahaan.

@@ -8,7 +8,7 @@
     <!-- Hanya ditunjuk per orang: jangan dimasukkan ke implied_ids peran mana pun, termasuk Administrator. -->
     <record id="group_discount_approver" model="res.groups">
         <field name="name">Penyetuju Diskon</field>
-        <field name="comment">Memutuskan diskon dan harga di bawah batas, berapa pun besarnya, termasuk pengajuannya sendiri. Dapat melihat biaya dan laba. Tidak didapat otomatis dari peran lain.</field>
+        <field name="comment">Memutuskan diskon dan harga di bawah batas, berapa pun besarnya. Pengajuannya sendiri diputuskan atasannya yang memegang peran sama; bila tidak ada, ia memutuskan sendiri. Dapat melihat biaya dan laba. Tidak didapat otomatis dari peran lain.</field>
         <field name="privilege_id" ref="privilege_pricing_approve"/>
         <field name="implied_ids" eval="[(6, 0, [ref('clickerp_pi_core.group_pi_cost')])]"/>
     </record>

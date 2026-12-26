@@ -155,6 +155,7 @@
                     <label class="form-check-label" for="o_override_confirm">Tetap setujui; keputusan saya tercatat di riwayat</label>
                 </div>
             </div>
+            <div t-if="this.props.data.superior" class="small text-muted mt-3">Diputuskan atasan Anda: <b t-out="this.props.data.superior"/>.</div>
             <div t-if="this.state.error" class="alert alert-danger py-2 mt-3 mb-0" role="alert" t-out="this.state.error"/>
             <t t-set-slot="footer">
                 <t t-if="this.props.data.can_self_approve">

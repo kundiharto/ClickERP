@@ -43,7 +43,7 @@ Contoh acuan (diuji): HPP 10.000.000 + 200.000, variabel 2%, margin 15/25%, lang
 
 - Draf **selalu** dapat disimpan. Pemblokiran keras hanya saat membuat penawaran, dengan pesan per baris.
 - Harga yang diketik sendiri (`manual`) tidak pernah ditimpa oleh hitungan ulang.
-- Harga di bawah batas hanya diputuskan pemegang peran **Penyetuju Diskon**, berapa pun selisihnya. Bila ia sendiri yang mengajukan, ada tombol **Ajukan & Setujui**; riwayatnya ditandai *Disetujui Sendiri*, dan harga rugi atau tanpa biaya meminta konfirmasi dulu. Menolak wajib disertai alasan.
+- Harga di bawah batas hanya diputuskan pemegang peran **Penyetuju Diskon**, berapa pun selisihnya. Bila ia sendiri yang mengajukan, atasan terdekatnya yang memegang peran sama yang memutuskan. Tanpa atasan seperti itu, ada tombol **Ajukan & Setujui**; riwayatnya ditandai *Disetujui Sendiri*, dan harga rugi atau tanpa biaya meminta konfirmasi dulu. Menolak wajib disertai alasan.
 - Persetujuan gugur bila harga diturunkan lagi, jumlah, produk, satuan, atau pelanggan berubah, atau batas naik setelah biaya berubah.
 - Setiap hitungan tercatat di **Log Perhitungan Harga**, yang tidak dapat diubah.
 

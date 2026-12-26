@@ -20,6 +20,7 @@ class DiscountWizard(models.TransientModel):
     line_ids = fields.One2many('clickerp.quotation.discount.wizard.line', 'wizard_id', 'Baris')
     needs_approval = fields.Boolean(compute='_compute_summary')
     can_self_approve = fields.Boolean(compute='_compute_summary')
+    superior_name = fields.Char('Diputuskan Atasan Anda', compute='_compute_summary')
     self_warning = fields.Char(compute='_compute_summary')
     amount_cut = fields.Monetary('Total Potongan', compute='_compute_summary')
     reason_code = fields.Selection(REASONS, 'Alasan')
@@ -45,7 +46,9 @@ class DiscountWizard(models.TransientModel):
         for wizard in self:
             asked = wizard.line_ids.filtered(lambda line: line.status in ('l1', 'l2'))
             wizard.needs_approval = bool(asked)
-            wizard.can_self_approve = bool(asked) and self.env.user.has_group(APPROVER)
+            superior = self.env['clickerp.quotation.discount']._approval_superior(self.env.user, wizard.order_id.company_id) if asked else None
+            wizard.superior_name = superior.name if superior else False
+            wizard.can_self_approve = bool(asked) and not superior and self.env.user.has_group(APPROVER)
             wizard.self_warning = wizard.can_self_approve and asked._profit_warning()
             wizard.amount_cut = sum((line.current_price - line.target_price) * line.qty for line in wizard.line_ids)
 
@@ -78,10 +81,12 @@ class DiscountWizard(models.TransientModel):
             changes.append((source, source.price_unit if exact else target, line.discount if exact else 0.0))
         request = self.env['clickerp.quotation.discount']._request(order, changes, self.reason_code, self.reason_note, self.competitor_ref, self_approve=self_approve)
         waiting = request.state == 'pending'
+        approver = request.sudo().approval_request_id.approver_ids.user_id if waiting else None
+        who = approver.name if approver and len(approver) == 1 else self.env._('penyetuju')
         applied = self.env._('Pesanan langsung memakai harga baru.') if request.after_confirm else self.env._('Penawaran siap dikirim.')
         return {'type': 'ir.actions.client', 'tag': 'display_notification', 'params': {
             'type': 'info' if waiting else 'success', 'title': self.env._('Diskon diajukan') if waiting else self.env._('Diskon diterapkan'),
-            'message': self.env._('Menunggu keputusan penyetuju. Anda akan diberi tahu.') if waiting else applied,
+            'message': self.env._('Menunggu keputusan %s. Anda akan diberi tahu.', who) if waiting else applied,
             'next': {'type': 'ir.actions.client', 'tag': 'soft_reload'}}}
 
 

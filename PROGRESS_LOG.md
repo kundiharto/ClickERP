@@ -209,6 +209,13 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - **Migrasi:** tidak ada.
 - **Pelajaran:** atasan dicari ke atas sampai ada yang punya akun aktif di perusahaan yang sama, dengan penjaga untuk data karyawan yang melingkar.
 
+## 2026-12-26 — Diskon dan harga khusus ikut ke atasan, branch `fix/diskon-ke-atasan`
+
+- **Aturan ✅** Penyetuju Diskon yang mengajukan sendiri diputuskan atasan terdekatnya yang juga Penyetuju Diskon. Tanpa atasan seperti itu, ia memutuskan sendiri. Satu tempat: `_approval_superior` di pola `pi.sourcing.approvable`.
+- **Layar ✅** Nama atasan tertulis di jendela pengajuan, dan tombol **Ajukan & Setujui** hilang bila ia yang memutuskan.
+- **Migrasi:** tidak ada.
+- **Pelajaran:** atasan diperiksa lagi saat memutuskan, bukan hanya saat mengajukan, karena data karyawan bisa berubah di antaranya.
+
 ## 2026-12-26 — Kasus harian Pusat Panduan, branch `docs/panduan-harian`
 
 - **Isi ✅** Sembilan kasus L1: SLB-L1-01, SLB-L1-03, ADS-L1-01 sampai 03, FIN-L1-01 sampai 03, dan GDG-L1-01. Alur utamanya dicoba di layar memakai salinan data simulasi 2026, dengan akun Penjualan, Layanan, Akuntan, dan Gudang.

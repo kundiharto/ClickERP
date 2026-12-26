@@ -11,7 +11,7 @@ Dibuat pada gelombang 1 perbaikan audit (temuan I-03, C-02). Modul: `clickerp_ro
 
 ## Paket peran (Pengaturan ▸ Pengguna ▸ kelompok "Peran ClickERP")
 
-**Penyetuju Diskon** tampil di kelompok yang sama, tetapi bukan bagian dari paket mana pun. Pemegangnya memutuskan semua diskon dan harga di bawah batas, berapa pun besarnya, dan dapat melihat biaya serta laba. Peran ini selalu diberikan per orang; Manajer Penjualan dan Administrator pun tidak mendapatkannya otomatis. Pemegangnya boleh menyetujui pengajuannya sendiri, dan riwayatnya ditandai **Disetujui Sendiri**.
+**Penyetuju Diskon** tampil di kelompok yang sama, tetapi bukan bagian dari paket mana pun. Pemegangnya memutuskan semua diskon dan harga di bawah batas, berapa pun besarnya, dan dapat melihat biaya serta laba. Peran ini selalu diberikan per orang; Manajer Penjualan dan Administrator pun tidak mendapatkannya otomatis. Pengajuan pemegangnya sendiri diputuskan atasan terdekatnya yang juga memegang peran ini. Bila tidak ada, ia memutuskan sendiri dan riwayatnya ditandai **Disetujui Sendiri**.
 
 | Peran | Mengaktifkan |
 |---|---|

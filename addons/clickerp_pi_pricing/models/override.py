@@ -1,5 +1,6 @@
 """Persetujuan harga di bawah batas. Memakai mesin Persetujuan ClickERP lewat pola `pi.sourcing.approvable`:
-hanya pemegang peran Penyetuju Diskon yang memutuskan (boleh pengajuannya sendiri, dan itu ditandai), persetujuan paksa tidak berlaku,
+hanya pemegang peran Penyetuju Diskon yang memutuskan. Pengajuannya sendiri diputuskan atasannya; tanpa atasan yang memegang peran itu,
+ia memutuskan sendiri dan itu ditandai. Persetujuan paksa tidak berlaku,
 keputusan dicatat di pi.decision."""
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
@@ -63,7 +64,8 @@ class PriceOverride(models.Model):
     def _compute_can_decide(self):
         for rec in self:
             waiting = rec.sudo().approval_request_id.approver_ids.filtered(lambda a: a.status == 'pending').user_id
-            rec.can_decide = rec.state == 'pending' and self.env.user in waiting
+            rec.can_decide = rec.state == 'pending' and self.env.user in waiting and not (
+                rec.submitter_id == self.env.user and rec._approval_superior(self.env.user, rec.company_id))
             rec.self_warning = rec.can_decide and rec.submitter_id == self.env.user and rec._without_profit()
 
     def _without_profit(self):

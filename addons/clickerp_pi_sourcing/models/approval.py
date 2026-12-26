@@ -1,7 +1,7 @@
 """Pola persetujuan bersama untuk objek Sourcing (pemasok, analisis biaya): memakai mesin `clickerp_approvals`,
 persetujuan paksa tidak berlaku, dan setiap keputusan dicatat di `pi.decision`. Pemohon tidak boleh menjadi penyetuju, kecuali modelnya
-mengizinkan lewat `_approval_allow_self`."""
-from odoo import fields, models
+mengizinkan lewat `_approval_allow_self` dan ia tidak punya atasan yang berhak memutuskan."""
+from odoo import api, fields, models
 from odoo.exceptions import UserError
 
 from odoo.addons.clickerp_pi_core.models.util import internal
@@ -32,8 +32,17 @@ class ApprovableMixin(models.AbstractModel):
         return 'in_review'
 
     def _approval_allow_self(self):
-        """True: pemohon yang memang anggota grup penyetuju boleh memutuskan pengajuannya sendiri."""
+        """True: pemohon yang memang anggota grup penyetuju boleh memutuskan pengajuannya sendiri, selama tidak ada `_approval_superior`."""
         return False
+
+    @api.model
+    def _approval_superior(self, user, company):
+        """Yang memutuskan pengajuan seorang penyetuju: atasan terdekatnya yang juga anggota grup. Kosong bila `user` bukan penyetuju atau
+        tidak punya atasan seperti itu. Atasan di luar grup dilewati karena tidak berhak melihat biaya."""
+        group, none = self._approval_group(), self.env['res.users']
+        if not self._approval_allow_self() or not user.sudo().has_group(group):
+            return none
+        return self.env['clickerp.approval.category']._superiors(user, company).filtered(lambda u: u.has_group(group))[:1]
 
     def _approval_missing_approver_message(self):
         name = self.env.ref(self._approval_group()).name
@@ -57,7 +66,12 @@ class ApprovableMixin(models.AbstractModel):
         rec, allow_self = self, self._approval_allow_self()
         approvers = self.env.ref(rec._approval_group()).sudo().all_user_ids.filtered(
             lambda u: u.active and not u.share and (allow_self or u.id != self.env.uid) and rec.company_id in u.company_ids)
-        if only is not None:
+        superior = rec._approval_superior(self.env.user, rec.company_id)
+        if superior:
+            if only is not None and superior not in only:
+                raise UserError(self.env._('Pengajuan Anda diputuskan atasan Anda, %s. Ajukan tanpa menyetujuinya sendiri.', superior.name))
+            approvers = superior
+        elif only is not None:
             approvers &= only
         if not approvers:
             raise UserError(rec._approval_missing_approver_message())
@@ -78,6 +92,9 @@ class ApprovableMixin(models.AbstractModel):
             return
         actor = self.env.user
         if state == 'approved':
+            superior = rec._approval_superior(actor, rec.company_id) if actor == rec.submitter_id else None
+            if superior:
+                raise UserError(self.env._('Pengajuan Anda diputuskan atasan Anda, %s.', superior.name))
             approved_users = request.sudo().approver_ids.filtered(lambda a: a.status == 'approved').user_id
             own = actor == rec.submitter_id and not rec._approval_allow_self()
             if request.forced or not actor.has_group(rec._approval_group()) or own or actor not in approved_users:

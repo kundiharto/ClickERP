@@ -231,7 +231,9 @@ class InquiryLine(models.Model):
         price = D(rec.selected_unit_price)
         data = Service._public(res, ctx, price=price, source=rec.price_source or None, override_ok=override._covers(res, price, ctx))
         editable = not rec.sale_line_id and rec.inquiry_id.state not in CLOSED and self.env.user.has_group(SALES) and self.has_access('write')
-        data['can_self_approve'] = self.env.user.has_group(APPROVER)
+        superior = self.env['pi.price.override']._approval_superior(self.env.user, ctx['company'])
+        data['superior'] = superior.name or False
+        data['can_self_approve'] = self.env.user.has_group(APPROVER) and not superior
         data.update(line_id=self.id, name=rec.name, product=ctx['product'].name or '', editable=editable, override=override._panel_data())
         return data
 

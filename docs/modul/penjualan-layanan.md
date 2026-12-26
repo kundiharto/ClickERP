@@ -66,7 +66,8 @@ Bila pelanggan meminta diskon, klik **Ajukan Diskon** di penawaran, lalu isi **D
 
 - **Masih di atas batas:** diskon langsung berlaku tanpa persetujuan.
 - **Di bawah batas:** pilih alasannya, lalu klik **Ajukan**. Yang memutuskan hanya orang yang diberi peran **Penyetuju Diskon**, berapa pun besarnya.
-- **Anda sendiri Penyetuju Diskon:** klik **Ajukan & Setujui**. Diskon langsung berlaku, dan riwayatnya mencatat pemohon, penyetuju, alasan, harga lama, dan harga baru dengan tanda **Disetujui Sendiri**. Bila harganya rugi atau biayanya belum diisi, muncul peringatan dulu. Ingin diputuskan orang lain? Klik **Ajukan Saja**.
+- **Anda sendiri Penyetuju Diskon dan punya atasan yang juga Penyetuju Diskon:** klik **Ajukan**. Atasan itu yang memutuskan, dan namanya tertulis di jendela pengajuan. Atasan dibaca dari data karyawan; yang tidak memegang peran ini dilewati, lalu naik ke atasan berikutnya.
+- **Anda sendiri Penyetuju Diskon dan tidak punya atasan seperti itu:** klik **Ajukan & Setujui**. Diskon langsung berlaku, dan riwayatnya mencatat pemohon, penyetuju, alasan, harga lama, dan harga baru dengan tanda **Disetujui Sendiri**. Bila harganya rugi atau biayanya belum diisi, muncul peringatan dulu. Ingin diputuskan penyetuju lain? Klik **Ajukan Saja**.
 - **Setelah disetujui:** harga baru masuk ke penawaran dan pemohon diberi tahu. Penawaran yang sudah terkirim menjadi **Revisi 1**, **Revisi 2**, dan seterusnya dengan nomor yang sama, seperti saat Anda mengklik **Buat Revisi**, lalu siap dikirim ulang. PDF mencantumkan "Rev. 1".
 - **Setelah ditolak:** harga tidak berubah dan alasannya tercatat. Sales boleh mengajukan lagi.
 - Mengubah produk, jumlah, harga, atau pelanggan selagi menunggu membatalkan pengajuan.

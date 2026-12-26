@@ -5,7 +5,7 @@
                    'menulis product.supplierinfo dan menutupnya saat ditarik/digantikan; analisis biaya mendarat (kurs tabel atau manual, '
                    'freight, bea, PPN impor, PPh 22 bertahap) yang menjadi dasar biaya versi penawaran; Discovery Request dari Inquiry; '
                    'perbandingan kandidat; kinerja pemasok dihitung dari penerimaan.',
-    'version': '20.0.0.2.0',
+    'version': '20.0.0.2.1',
     'category': 'Purchase/Product Intelligence',
     'author': 'ClickERP',
     'license': 'LGPL-3',

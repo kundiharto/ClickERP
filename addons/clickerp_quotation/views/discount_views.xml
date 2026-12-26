@@ -35,6 +35,7 @@
                     </group>
                     <group><field name="reason_note" required="reason_code == 'other'" placeholder="Hal yang perlu diketahui penyetuju"/></group>
                 </group>
+                <p class="text-muted" invisible="not superior_name">Diputuskan atasan Anda: <field name="superior_name" nolabel="1" class="fw-bold"/>. Harganya berubah setelah disetujui.</p>
                 <footer>
                     <button name="action_submit_approve" type="object" string="Ajukan &amp; Setujui" class="btn-primary" invisible="not can_self_approve or self_warning"
                             title="Anda Penyetuju Diskon. Riwayatnya ditandai disetujui sendiri."/>

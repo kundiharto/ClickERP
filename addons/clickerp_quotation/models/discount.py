@@ -1,6 +1,7 @@
 """Pengajuan diskon dari penawaran. Satu pengajuan untuk seluruh penawaran, diputuskan sekali lewat Persetujuan ClickERP.
 
-Yang memutuskan hanya pemegang peran Penyetuju Diskon. Pengajuannya sendiri boleh ia putuskan, dan riwayatnya ditandai "Disetujui Sendiri".
+Yang memutuskan hanya pemegang peran Penyetuju Diskon. Pengajuannya sendiri diputuskan atasannya; tanpa atasan yang
+memegang peran itu, ia memutuskan sendiri dan riwayatnya ditandai "Disetujui Sendiri".
 Setelah disetujui, harga baru langsung masuk ke penawaran yang sama sebagai revisi, dan tiap baris di bawah batas mendapat
 `pi.price.override` sebagai bukti yang dikenali aturan harga."""
 from markupsafe import Markup
@@ -64,7 +65,8 @@ class QuotationDiscount(models.Model):
     def _compute_can_decide(self):
         for rec in self:
             waiting = rec.sudo().approval_request_id.approver_ids.filtered(lambda a: a.status == 'pending').user_id
-            rec.can_decide = rec.state == 'pending' and self.env.user in waiting
+            rec.can_decide = rec.state == 'pending' and self.env.user in waiting and not (
+                rec.submitter_id == self.env.user and rec._approval_superior(self.env.user, rec.company_id))
             rec.self_warning = rec.can_decide and rec.submitter_id == self.env.user and (rec.sudo().below_cost or rec.sudo().cost_missing)
 
     # ------------------------------------------------------------------ CRUD: hanya sistem
@@ -89,7 +91,7 @@ class QuotationDiscount(models.Model):
     @api.model
     def _request(self, order, changes, reason=False, note=False, competitor=False, self_approve=False):
         """`changes`: [(baris penawaran, harga satuan baru, diskon % baru)]. Yang tidak perlu persetujuan langsung berlaku.
-        `self_approve`: pemohon sekaligus memutuskan, hanya bila ia Penyetuju Diskon."""
+        `self_approve`: pemohon sekaligus memutuskan, hanya bila ia Penyetuju Diskon tanpa atasan yang memutuskan."""
         order.check_access('write')
         order.env.cr.execute('SELECT id FROM sale_order WHERE id = %s FOR UPDATE', [order.id])
         blocker = order._discount_blocker()

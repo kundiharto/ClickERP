@@ -84,6 +84,24 @@ class TestOverride(PricingCommon):
         log = self.env['pi.decision'].sudo().search([('subject_model', '=', override._name), ('subject_id', '=', override.id)])
         self.assertIn('disetujui sendiri', log.summary)
 
+    def test_superior_decides_for_an_approver(self):
+        self.sales.group_ids += self.env.ref('clickerp_pi_pricing.group_discount_approver')
+        Employee = self.env['hr.employee'].sudo()
+        head = Employee.create({'name': 'Atasan', 'user_id': self.approver.id, 'company_id': self.company.id})
+        Employee.search([('user_id', '=', self.sales.id)]).unlink()
+        Employee.create({'name': 'Penjual', 'user_id': self.sales.id, 'company_id': self.company.id, 'parent_id': head.id})
+        line = self.below()
+        panel = line.with_user(self.sales).pricing_panel()
+        self.assertEqual((panel['can_self_approve'], panel['superior']), (False, self.approver.name))
+        with self.assertRaisesRegex(UserError, 'atasan'), self.cr.savepoint():
+            line.with_user(self.sales).request_price_override({'reason_code': 'volume', 'approve': True})
+        override = self.ask(line)
+        self.assertEqual(override.approval_request_id.approver_ids.user_id, self.approver)
+        with self.assertRaises((UserError, AccessError)), self.cr.savepoint():
+            override.with_user(self.sales).decide('approve')
+        override.with_user(self.approver).decide('approve')
+        self.assertEqual((override.state, override.self_approved), ('approved', False))
+
     def test_self_approval_warns_about_loss(self):
         self.sales.group_ids += self.env.ref('clickerp_pi_pricing.group_discount_approver')
         for price, warned in ((11.8 * M, False), (9 * M, True)):
