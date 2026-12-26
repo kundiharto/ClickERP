@@ -175,8 +175,7 @@ export class BankMatching extends Component {
                     if (info.is_reconciled) {
                         this.state.expanded = null;
                     } else {
-                        await this.expand({ id: -1 });
-                        this.state.expanded = null;
+                        this.state.expanded = null; // expand() menutup baris yang sedang terbuka
                         await this.expand(info);
                     }
                 }

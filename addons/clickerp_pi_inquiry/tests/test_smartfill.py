@@ -79,6 +79,33 @@ class TestInquirySmartFill(PiCommon):
         self.assertEqual(res['fields']['partner_id']['source'], 'lookup')
         self.assertNotIn('customer_name', res['fields'])
 
+    def test_domain_match_is_only_a_guess(self):
+        """Domain email yang sama belum tentu pelanggan yang sama: nama barunya tetap ditawarkan sebagai pilihan lain."""
+        other = self.env['res.partner'].create({'name': 'CV Tetangga Serumpun', 'is_company': True, 'email': 'info@contoh-latihan.test'})
+        res = self.svc.parse_text('pi.inquiry', 'Saya Rani dari PT Contoh Latihan\nrani@contoh-latihan.test\nBearing 6204 10 pcs')['fields']
+        self.assertEqual((res['partner_id']['value'], res['partner_id']['confidence']), (other.id, 'low'))
+        self.assertEqual(res['customer_name']['value'], 'PT Contoh Latihan')
+        self.assertEqual(res['customer_name']['alternative'], 'partner_id')
+
+    def test_same_name_is_not_a_guess(self):
+        """Nama yang persis sama tetap dianggap pelanggan itu, supaya tidak dibuatkan kontak kedua."""
+        known = self.env['res.partner'].create({'name': 'PT Contoh Latihan', 'is_company': True})
+        text = 'Saya Rani dari PT Contoh Latihan\nBearing 6204 10 pcs'
+        res = self.svc.parse_text('pi.inquiry', text)['fields']
+        self.assertEqual((res['partner_id']['value'], res['partner_id']['confidence']), (known.id, 'medium'))
+        self.assertNotIn('customer_name', res)
+
+        self.env['res.partner'].with_context(skip_dedupe=True).create({'name': 'PT Contoh Latihan', 'is_company': True})
+        res = self.svc.parse_text('pi.inquiry', text)['fields']
+        self.assertEqual(res['partner_id']['confidence'], 'low', 'dua kontak bernama sama: pengguna yang memilih')
+        self.assertIn('customer_name', res)
+
+    def test_similar_name_is_only_a_guess(self):
+        self.env['res.partner'].create({'name': 'PT Contoh Latihan Mandiri', 'is_company': True})
+        res = self.svc.parse_text('pi.inquiry', 'Saya Rani dari PT Contoh Latihan\nBearing 6204 10 pcs')['fields']
+        self.assertEqual(res['partner_id']['confidence'], 'low')
+        self.assertEqual(res['customer_name']['value'], 'PT Contoh Latihan')
+
     def test_internal_profile_has_only_lines(self):
         res = self.svc.parse_text('pi.inquiry.lines', WA)
         self.assertEqual(res['fields'], {})

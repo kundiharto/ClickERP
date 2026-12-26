@@ -118,6 +118,7 @@ Isinya ditulis di [docs/tutorials](../tutorials/README.md).
 **Kemampuan**
 
 - Berjalan tanpa kunci AI
+- Pelanggan yang hanya mirip ditandai **Baru dugaan** dan tidak dicentang; mencentangnya melepas **Nama Pelanggan Baru**, dan sebaliknya
 - Preset tidak menimpa isian yang sudah ada
 - [Standar Zero-Friction](../STANDAR_ZERO_FRICTION.md)
 

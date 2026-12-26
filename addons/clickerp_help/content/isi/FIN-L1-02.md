@@ -48,8 +48,7 @@ Pelanggan tersinggung karena merasa sudah membayar. Uangnya memang ada di rekeni
 | Mutasi masuk ke rekening yang salah | **Jurnal** tidak diperiksa sebelum impor | Jangan dicocokkan. Minta manajer akuntansi menghapusnya, lalu impor ulang |
 | Beberapa faktur berjumlah sama | Banyak pelanggan membeli barang yang sama | Cocokkan nama di keterangan transfer. Bila ragu, tanyakan Penjualan |
 | Satu transfer untuk banyak faktur, atau kurang karena dipotong PPh | Pelanggan membayar sekaligus | Pilih semua fakturnya, lalu isi akun untuk selisihnya. Hitung dulu potongannya dari bukti potong |
-| Salah mencocokkan | Faktur lain yang terpilih | Klik **tampilkan semua**, cari barisnya, lalu **Batalkan** |
-| Muncul kotak merah setelah **Batalkan** | Kesalahan tampilan yang sudah kami ketahui. Pembatalannya tetap berhasil | Tutup kotaknya dan muat ulang halamannya |
+| Salah mencocokkan | Faktur lain yang terpilih | Klik **tampilkan semua**, cari barisnya, lalu **Batalkan**. Barisnya terbuka lagi untuk dicocokkan ulang |
 
 ## 7. Checklist Selesai dengan Benar
 
