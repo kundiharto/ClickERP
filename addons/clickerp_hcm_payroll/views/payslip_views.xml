@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_payslip_form" model="ir.ui.view">
+        <field name="name">hr.payslip.form.control</field>
+        <field name="model">hr.payslip</field>
+        <field name="inherit_id" ref="clickerp_payroll.view_payslip_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[1]" position="before">
+                <field name="pay_controlled" invisible="1"/>
+                <field name="review_state" invisible="1"/>
+                <button name="action_send_review" type="object" string="Kirim untuk Diperiksa" class="btn-primary" groups="clickerp_payroll.group_payroll_user" invisible="not pay_controlled or state != 'draft' or review_state not in ('draft', 'simulated')"/>
+                <button name="action_approve_pay" type="object" string="Setujui Gaji" class="btn-primary" invisible="review_state != 'under_review'"/>
+                <button name="action_lock_pay" type="object" string="Kunci" class="btn-primary" invisible="review_state != 'approved'"/>
+                <button name="action_withdraw" type="object" string="Tarik untuk Diperbaiki" invisible="state != 'draft' or review_state not in ('under_review', 'approved')"/>
+                <button name="action_find" type="object" string="Cari Kejanggalan" invisible="state != 'draft' or review_state == 'draft'"/>
+            </xpath>
+            <xpath expr="//header/button[@name='action_compute_sheet']" position="attributes"><attribute name="invisible">state != 'draft' or review_state in ('under_review', 'approved')</attribute></xpath>
+            <xpath expr="//header/button[@name='action_validate']" position="attributes"><attribute name="invisible">state != 'draft' or pay_controlled</attribute></xpath>
+            <xpath expr="//header/button[@name='action_payslip_draft']" position="attributes"><attribute name="invisible">state not in ('validated', 'cancel') or locked_by_id</attribute></xpath>
+            <xpath expr="//header/button[@name='action_payslip_cancel']" position="attributes"><attribute name="invisible">state not in ('draft', 'validated') or locked_by_id</attribute></xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_findings" type="object" class="oe_stat_button" icon="error" invisible="not blocker_count and not question_count">
+                    <div class="o_stat_info"><span class="o_stat_value"><field name="blocker_count"/> / <field name="question_count"/></span><span class="o_stat_text">Menghalangi / Dijelaskan</span></div>
+                </button>
+            </xpath>
+            <xpath expr="//page[@name='salary_computation']" position="after">
+                <page string="Kenapa Angkanya Segini" name="explanation"><field name="explanation" nolabel="1"/></page>
+            </xpath>
+            <xpath expr="//page[@name='other_info']/group" position="after">
+                <group string="Pemeriksaan" invisible="not prepared_by_id and not locked_by_id">
+                    <group><field name="prepared_by_id"/><field name="prepared_at"/><field name="pay_approved_by_id"/><field name="pay_approved_at"/></group>
+                    <group><field name="locked_by_id"/><field name="locked_at"/><field name="snapshot_ids" widget="many2many_tags" groups="clickerp_payroll.group_payroll_user" invisible="not locked_by_id"/></group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_payslip_search" model="ir.ui.view">
+        <field name="name">hr.payslip.search.control</field>
+        <field name="model">hr.payslip</field>
+        <field name="inherit_id" ref="clickerp_payroll.view_payslip_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='draft']" position="before"><filter name="review" string="Sedang Diperiksa" domain="[('review_state', 'in', ('under_review', 'approved'))]"/><separator/></xpath>
+        </field>
+    </record>
+    <record id="view_employee_tax_method" model="ir.ui.view">
+        <field name="name">hr.employee.tax.method</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="clickerp_payroll_id.view_employee_form_payroll_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='l10n_id_ptkp']" position="after"><field name="l10n_id_tax_method"/></xpath>
+        </field>
+    </record>
+</odoo>

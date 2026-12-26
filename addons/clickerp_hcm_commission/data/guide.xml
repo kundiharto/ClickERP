@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Panduan pengguna (standar: docs/STANDAR_PANDUAN_PENGGUNA.md) -->
+    <record id="guide_hcm_plan_screen" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_commission_plan_screen</field>
+        <field name="model_id" search="[('model', '=', 'hcm.commission.plan')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada skema komisi</field>
+        <field name="body">Skema berisi siapa, dihitung dari apa, dan berapa persen.</field>
+        <field name="steps">Klik “Baru”, pilih karyawan atau jabatannya, lalu isi tarifnya.</field>
+    </record>
+    <record id="guide_hcm_period_screen" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_commission_period_screen</field>
+        <field name="model_id" search="[('model', '=', 'hcm.commission.period')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada komisi bulanan</field>
+        <field name="body">Komisi bulan lalu disiapkan sendiri setelah skemanya ada.</field>
+    </record>
+    <record id="guide_hcm_period_draft" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_commission_period_draft</field>
+        <field name="model_id" search="[('model', '=', 'hcm.commission.period')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'draft')]</field>
+        <field name="level">action</field>
+        <field name="title">Periksa, lalu kirim</field>
+        <field name="body">Angkanya mengikuti faktur yang lunas sampai akhir bulan itu.</field>
+        <field name="steps">Lihat pita kuning: yang masih perkiraan dipastikan Manajer Keuangan.
+Tambahkan baris penyesuaian bila perlu, dengan keterangannya.
+Klik “Kirim untuk Diperiksa”.</field>
+        <field name="highlight_buttons">action_submit</field>
+    </record>
+    <record id="guide_hcm_period_wait" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_commission_period_wait</field>
+        <field name="model_id" search="[('model', '=', 'hcm.commission.period')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'review'), ('can_approve', '=', False)]</field>
+        <field name="level">info</field>
+        <field name="title">Sedang diperiksa</field>
+        <field name="body">Penyetujunya sudah menerima kegiatan. Penyiap dan penerima komisi tidak bisa menyetujui.</field>
+    </record>
+    <record id="guide_hcm_period_decide" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_commission_period_decide</field>
+        <field name="model_id" search="[('model', '=', 'hcm.commission.period')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('can_approve', '=', True)]</field>
+        <field name="level">action</field>
+        <field name="title">Komisi ini menunggu persetujuan Anda</field>
+        <field name="body">Setelah dikunci, jumlahnya masuk ke slip gaji.</field>
+        <field name="steps">Bandingkan “Per Karyawan” dengan “Rincian”.
+Klik “Setujui dan Kunci”, atau “Tarik untuk Diperbaiki”.</field>
+        <field name="highlight_buttons">action_lock</field>
+    </record>
+    <record id="guide_hcm_period_done" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_commission_period_done</field>
+        <field name="model_id" search="[('model', '=', 'hcm.commission.period')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'locked')]</field>
+        <field name="level">success</field>
+        <field name="title">Komisi bulan ini sudah terkunci</field>
+        <field name="body">Retur sesudah ini ditarik kembali di bulan berikutnya.</field>
+    </record>
+    <record id="guide_hcm_split_screen" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_commission_split_screen</field>
+        <field name="model_id" search="[('model', '=', 'hcm.commission.split')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada komisi yang dibagi</field>
+        <field name="body">Tanpa pembagian, komisinya penuh untuk penjual di fakturnya.</field>
+        <field name="steps">Klik “Baru”, pilih fakturnya, lalu isi bagian tiap orang sampai 100%.</field>
+    </record>
+</odoo>

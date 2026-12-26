@@ -289,3 +289,13 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - **Masuk dan keluar ✅** Langkahnya selesai sendiri dari data. Pekerjaan yang ditinggalkan dipindai di semua modul lalu dialihkan.
 - **Kebijakan SDM ✅** Semua aturan perusahaan di satu menu, dengan panduan pengaturan langkah demi langkah.
 - **Pelajaran:** aturan jam kerja memecah satu kehadiran menjadi beberapa baris absensi, jadi hitungan dan koreksi harus membaca kehadirannya, bukan barisnya. Pengganti kehilangan hak baca begitu keputusannya selesai, sehingga langkah sesudah keputusan perlu dijalankan sistem. Widget isian buatan sendiri harus menyerahkan ketikannya sebelum formulir disimpan, kalau tidak pintasan simpan melewatkannya.
+
+## 2026-12-27 — SDM Terpadu, Gelombang 2 (`clickerp_hcm_payroll`, `clickerp_hcm_commission`), branch `feat/smart-hcm-integrated`
+
+- **Pemeriksaan gaji ✅** Disiapkan, diperiksa, dan dikunci oleh orang yang berbeda. Mati bawaan dan dinyalakan di Kebijakan SDM.
+- **Kejanggalan ✅** Yang menghalangi harus dibetulkan, yang lain boleh dijelaskan. Daftarnya dikelompokkan per masalah.
+- **Tarif ✅** Setiap angka pajak dan BPJS punya sumber, versi, dan pemeriksa. Yang berubah harus diperiksa lagi.
+- **Potret gaji ✅** Aturan dan bahan hitungan tersimpan saat gaji dikunci, dan bisa dicocokkan kembali.
+- **Kasbon dan penggantian biaya ✅** Cicilan masuk ke slip setelah uangnya dibayar. Klaim biaya diperiksa dua orang.
+- **Komisi ✅** Dari faktur yang lunas, bertingkat, bisa dibagi, dan ditarik kembali oleh retur.
+- **Pelajaran:** peran bawaan pada kolom banyak-pilihan tidak mengisi kebijakan yang sudah ada saat modul dipasang, jadi modul baru harus mengisinya sendiri. Galat membatalkan catatan yang baru dibuat, sehingga daftar kejanggalan dikembalikan sebagai layar. Satu fungsi hitung untuk kolom terkunci dan kolom yang boleh diubah membuat formulir baru gagal.

@@ -24,7 +24,7 @@ required_permissions: [clickerp_payroll.group_payroll_user, account.group_accoun
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Slip yang sudah divalidasi, lalu satu cuti tanpa gaji di bulan yang sama yang baru disetujui sekarang."
-last_verified_at: "2026-12-26"
+last_verified_at: "2026-12-27"
 friction_level: high_friction
 current_step_count: 8
 automation_potential: partial

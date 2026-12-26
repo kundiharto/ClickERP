@@ -274,6 +274,20 @@
     "url": "https://kundiharto.github.io/ClickERP/aplikasi/karyawan/"
    }
   },
+  "clickerp_hcm_commission": {
+   "name": "Komisi Penjualan",
+   "chapter": {
+    "title": "Penggajian Indonesia",
+    "url": "https://kundiharto.github.io/ClickERP/aplikasi/payroll/"
+   }
+  },
+  "clickerp_hcm_payroll": {
+   "name": "Kendali Penggajian",
+   "chapter": {
+    "title": "Penggajian Indonesia",
+    "url": "https://kundiharto.github.io/ClickERP/aplikasi/payroll/"
+   }
+  },
   "clickerp_hcm_time": {
    "name": "Waktu Kerja",
    "chapter": {
@@ -2879,7 +2893,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Permintaan Penawaran berstatus PPw Dikirim. Klik angka PPw Dikirim di atas daftar.",
-   "last_verified_at": "2026-12-26",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Pembelian ▸ Order ▸ Permintaan Penawaran",
     "Insights ▸ Rekomendasi"
@@ -4460,7 +4474,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Daftar Pengguna & Peran. Buka satu akun staf dan baca Peran ClickERP-nya.",
-   "last_verified_at": "2026-12-26",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Karyawan ▸ Manajemen",
     "Pengaturan ▸ ClickERP ▸ Pengguna & Peran"
@@ -5133,7 +5147,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Pengajuan berstatus Akan Disetujui di Cuti ▸ Manajemen ▸ Cuti.",
-   "last_verified_at": "2026-12-26",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Cuti ▸ Manajemen ▸ Cuti",
     "Cuti ▸ Overview"
@@ -5242,7 +5256,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Daftar berstatus Berjalan di Karyawan ▸ Masuk dan Keluar ▸ Masuk Kerja.",
-   "last_verified_at": "2026-12-26",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Karyawan ▸ Masuk dan Keluar ▸ Masuk Kerja"
    ],
@@ -5420,7 +5434,7 @@
   {
    "id": "HRG-L2-03",
    "title": "Kasbon karyawan dicicil lewat potongan gaji",
-   "summary": "Kasbon dicicil beberapa bulan, lalu tidak ada yang tahu sisa utangnya saat karyawan bertanya atau keluar.",
+   "summary": "Karyawan mengajukan sendiri, Keuangan membayar, dan cicilannya masuk ke slip gaji tanpa dicatat ulang.",
    "problem": "Kasbon dicicil beberapa bulan, lalu tidak ada yang tahu sisa utangnya saat karyawan bertanya atau keluar.",
    "primary_role": "hr-ga",
    "related_roles": [
@@ -5430,29 +5444,57 @@
    "level": "L2",
    "category": "variation",
    "modules": [
-    "clickerp_payroll"
+    "clickerp_hcm_payroll"
    ],
-   "tags": [],
+   "tags": [
+    "kasbon",
+    "cicilan",
+    "potongan gaji"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_accountant",
-    "clickerp_roles.role_finance_manager",
-    "clickerp_roles.role_hr",
-    "clickerp_roles.role_hr_manager"
+    "clickerp_payroll.group_payroll_user",
+    "account.group_account_invoice"
    ],
-   "status": "planned",
-   "feature_status": "partial",
-   "availability": "planned",
-   "review_state": null,
+   "status": "verified",
+   "feature_status": "active",
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Kasbon di Payroll ▸ Slip Gaji ▸ Kasbon.",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
-    "Payroll ▸ Slip Gaji ▸ Penyesuaian Slip Gaji"
+    "Kepegawaian Saya",
+    "Payroll ▸ Slip Gaji ▸ Kasbon"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "hrg l2 03 kasbon karyawan dicicil lewat potongan gaji beberapa bulan lalu tidak ada yang tahu sisa utangnya saat bertanya atau keluar hr ga finance ar ap tax payroll slip penyesuaian clickerp"
+   "deep_links": [
+    {
+     "label": "Buka kasbon",
+     "url": "/odoo/action-clickerp_hcm_payroll.action_advance",
+     "required_permissions": [
+      "clickerp_payroll.group_payroll_user",
+      "clickerp_roles.group_business_view"
+     ],
+     "menu_xmlid": "clickerp_hcm_payroll.menu_advance",
+     "action_xmlid": "clickerp_hcm_payroll.action_advance"
+    },
+    {
+     "label": "Buka Kepegawaian Saya",
+     "url": "/odoo/kepegawaian-saya",
+     "required_permissions": [
+      "base.group_user"
+     ],
+     "menu_xmlid": "clickerp_hcm.menu_my_space",
+     "action_xmlid": "clickerp_hcm.action_my_space"
+    }
+   ],
+   "friction": {
+    "friction_level": "smooth",
+    "current_step_count": 5,
+    "automation_potential": "none",
+    "friction_refs": []
+   },
+   "searchable_text": "hrg l2 03 kasbon karyawan dicicil lewat potongan gaji beberapa bulan lalu tidak ada yang tahu sisa utangnya saat bertanya atau keluar mengajukan sendiri keuangan membayar dan cicilannya masuk ke slip tanpa dicatat ulang hr ga finance ar ap tax cicilan kepegawaian saya payroll clickerp hcm kendali penggajian dikerjakan oleh meminjam dibantu penyetuju petugas dipakai membutuhkan uang sebelum hari gajian harus sudah menyala di kebijakan sdm hasil akhir diterima terpotong sampai lunas buku tiga kemudian karyawannya yakin angkanya lain kerja kasbonnya baru ketahuan setelah terakhirnya dibayar 1 buka klik ajukan kartu penggantian biaya 2 isi jumlah lama lihat per berubah tutup menyimpan bila hanya berlatih mengklik mengisi keperluan membuka dari pemberitahuan pita kuning menyebut kontraknya habis jatahnya terlampaui 3 setujui untuk menolak alasan ditolak tolak 4 bayarkan memeriksa pembayarannya konfirmasi 5 cukup menghitung pay run estafet dibuat dikonfirmasi jadi belum pengaju bisa menyetujui pertama menanyakan kas akun piutangnya kepada manajer pilihannya disimpan seterusnya berstatus batas diatur terjadi penyebab dilakukan tombol meminta pernah dipilih itu sekali melunasi dengan tunai menunggu catat pelunasan akan sisanya masih potong semua terakhir dihitung status berjalan sama dibayarkan memuat potongannya"
   },
   {
    "id": "HRG-L2-04",
@@ -5833,12 +5875,10 @@
    "status": "verified",
    "feature_status": "active",
    "availability": "ready",
-   "review_state": "needs_review",
-   "review_reasons": [
-    "addons/clickerp_payroll/wizard/payslip_wizard.py: berkas berubah"
-   ],
+   "review_state": "current",
+   "review_reasons": [],
    "sandbox_anchor": "Slip yang sudah divalidasi, lalu satu cuti tanpa gaji di bulan yang sama yang baru disetujui sekarang.",
-   "last_verified_at": "2026-12-26",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Payroll ▸ Dashboard",
     "Payroll ▸ Slip Gaji ▸ Slip Gaji",
@@ -6053,6 +6093,152 @@
    "searchable_text": "hrg l3 04 karyawan keluar dengan pekerjaan aset dan akun yang beres orangnya sudah tetapi pekerjaannya tetap atas namanya laptopnya belum ada menagih ditinggalkan dipindai dulu dialihkan ke penerusnya lalu akunnya berhenti sendiri sesudah hari terakhir hr ga it digital markom manajer direksi resign kerja serah terima masuk berkas clickerp hcm ownership sdm terpadu riwayat penanggung jawab dikerjakan oleh staf dibantu atasannya sebagai penerima untuk dipakai saat mengundurkan diri kontraknya tidak diperpanjang atau diberhentikan harus tanggal nama hasil akhir punya pemilik baru asetnya kembali tepat waktu seorang sales seminggu kemudian pelanggan bertanya soal penawaran pernah dijawab semuanya tercatat mati jadi muncul di daftar siapa pun 1 buka satu rencana 2 baca jumlahnya nol tampil pudar masih disiapkan mengubah apa pada karyawannya jangan mengklik jadwalkan dari latihan ini data klik proses isi alasan terimanya lanjut 3 periksa ditemukan alihkan per baris biarkan bila memang perlu semua 4 dipegang akan berakhir 5 tinjau 6 kondisinya catat 7 menjelang pindai ulang melihat estafet langsung berpindah minta menjelaskan berjalan sebelum terakhirnya masuknya sehari walaupun menahan penyelesaian bukan penutupan boleh melepasnya menulis diketahui ditulis tersedia percakapan whatsapp termasuk sini diperiksa omnicrm aturannya bisa disesuaikan kebijakan tab terjadi penyebab dilakukan batal rencananya dijadwalkan batalkan dikembalikan statusnya juga selesai pengembaliannya penerimanya salah pilih buat lagi dilepas gaji pay run lihat help 02"
   },
   {
+   "id": "HRG-L3-05",
+   "title": "Gaji yang janggal tertahan sebelum sempat dibayar",
+   "summary": "Kejanggalan ditemukan sendiri, dibetulkan di sumbernya, lalu gajinya disetujui orang kedua dan dikunci.",
+   "problem": "Rekening baru diganti atau tarifnya masih lama, dan baru ketahuan setelah gajinya terkirim.",
+   "primary_role": "hr-ga",
+   "related_roles": [
+    "finance",
+    "manajer-direksi"
+   ],
+   "department": "SDM",
+   "level": "L3",
+   "category": "edge_case",
+   "modules": [
+    "clickerp_hcm_payroll",
+    "clickerp_payroll"
+   ],
+   "tags": [
+    "pay run",
+    "kejanggalan",
+    "persetujuan gaji",
+    "tarif"
+   ],
+   "visibility": "role_restricted",
+   "required_permissions": [
+    "clickerp_payroll.group_payroll_user"
+   ],
+   "status": "verified",
+   "feature_status": "active",
+   "availability": "ready",
+   "review_state": "current",
+   "review_reasons": [],
+   "sandbox_anchor": "Pay run draf di Payroll ▸ Slip Gaji, dengan Pemeriksaan Gaji menyala di Kebijakan SDM.",
+   "last_verified_at": "2026-12-27",
+   "menu_paths": [
+    "Payroll ▸ Slip Gaji ▸ Pay Run",
+    "Payroll ▸ Slip Gaji ▸ Kejanggalan",
+    "Payroll ▸ Konfigurasi ▸ Gaji ▸ Pemeriksaan Tarif"
+   ],
+   "deep_links": [
+    {
+     "label": "Buka pay run",
+     "url": "/odoo/action-clickerp_payroll.action_payslip_run",
+     "required_permissions": [
+      "clickerp_payroll.group_payroll_user",
+      "clickerp_roles.group_business_view"
+     ],
+     "menu_xmlid": "clickerp_payroll.menu_payroll_runs",
+     "action_xmlid": "clickerp_payroll.action_payslip_run"
+    },
+    {
+     "label": "Buka kejanggalan",
+     "url": "/odoo/action-clickerp_hcm_payroll.action_finding",
+     "required_permissions": [
+      "clickerp_payroll.group_payroll_user",
+      "clickerp_roles.group_business_view"
+     ],
+     "menu_xmlid": "clickerp_hcm_payroll.menu_finding",
+     "action_xmlid": "clickerp_hcm_payroll.action_finding"
+    },
+    {
+     "label": "Buka pemeriksaan tarif",
+     "url": "/odoo/action-clickerp_hcm_payroll.action_tariff",
+     "required_permissions": [
+      "clickerp_payroll.group_payroll_manager"
+     ],
+     "menu_xmlid": "clickerp_hcm_payroll.menu_tariff",
+     "action_xmlid": "clickerp_hcm_payroll.action_tariff"
+    }
+   ],
+   "friction": {
+    "friction_level": "smooth",
+    "current_step_count": 5,
+    "automation_potential": "none",
+    "friction_refs": []
+   },
+   "searchable_text": "hrg l3 05 gaji yang janggal tertahan sebelum sempat dibayar rekening baru diganti atau tarifnya masih lama dan ketahuan setelah gajinya terkirim kejanggalan ditemukan sendiri dibetulkan di sumbernya lalu disetujui orang kedua dikunci hr ga finance ar ap tax manajer direksi pay run persetujuan tarif payroll slip konfigurasi pemeriksaan clickerp hcm kendali penggajian dikerjakan oleh petugas dibantu pemeriksa biasanya keuangan dipakai saat menutup bulanan harus sudah ada diperiksa lain menyala kebijakan sdm hasil akhir terkunci bersama aturan siap seorang karyawan dua hari gajian iurannya keduanya uangnya 1 buka sebuah draf 2 klik cari baca kolom dilakukan mencari tidak mengubah angka kirim untuk bila menghalangi daftarnya langsung terbuka dikelompokkan per masalah barisnya menuju betulkan sana 3 belum berhak mengisi sumber peraturannya mengklik tandai 4 kembali ke hitung ulang 5 membuka dari pemberitahuannya membaca dijelaskan kanan atas setujui estafet angkanya berubah lagi penyiap bisa menyetujui ia siapkan perlu penjelasan boleh diterima asal alasannya ditulis pernah diubah ini berbeda pengubahnya penguncian ketiga aturannya terjadi penyebab sama muncul datanya hanya penyiapnya tambahkan salah terlambat masuk pakai koreksi dibuka selain setiap punya"
+  },
+  {
+   "id": "HRG-L3-06",
+   "title": "Komisi penjualan dihitung dari uang yang sudah diterima",
+   "summary": "Komisi bulan lalu tersusun sendiri dari faktur lunas, diperiksa orang kedua, lalu masuk ke slip gaji.",
+   "problem": "Komisi dibayar saat pesanan masuk, lalu pelanggannya tidak membayar atau barangnya diretur.",
+   "primary_role": "hr-ga",
+   "related_roles": [
+    "finance",
+    "sales-b2b"
+   ],
+   "department": "SDM",
+   "level": "L3",
+   "category": "control_strategy",
+   "modules": [
+    "clickerp_hcm_commission",
+    "clickerp_payroll"
+   ],
+   "tags": [
+    "komisi",
+    "sales",
+    "faktur lunas",
+    "retur"
+   ],
+   "visibility": "role_restricted",
+   "required_permissions": [
+    "clickerp_payroll.group_payroll_user"
+   ],
+   "status": "verified",
+   "feature_status": "active",
+   "availability": "ready",
+   "review_state": "current",
+   "review_reasons": [],
+   "sandbox_anchor": "Skema di Payroll ▸ Konfigurasi ▸ Gaji ▸ Skema Komisi, dan faktur yang sudah lunas.",
+   "last_verified_at": "2026-12-27",
+   "menu_paths": [
+    "Payroll ▸ Komisi ▸ Komisi Bulanan",
+    "Payroll ▸ Konfigurasi ▸ Gaji ▸ Skema Komisi",
+    "Kepegawaian Saya"
+   ],
+   "deep_links": [
+    {
+     "label": "Buka komisi bulanan",
+     "url": "/odoo/action-clickerp_hcm_commission.action_period",
+     "required_permissions": [
+      "clickerp_payroll.group_payroll_user",
+      "clickerp_roles.group_business_view"
+     ],
+     "menu_xmlid": "clickerp_hcm_commission.menu_period",
+     "action_xmlid": "clickerp_hcm_commission.action_period"
+    },
+    {
+     "label": "Buka skema komisi",
+     "url": "/odoo/action-clickerp_hcm_commission.action_plan",
+     "required_permissions": [
+      "clickerp_payroll.group_payroll_manager"
+     ],
+     "menu_xmlid": "clickerp_hcm_commission.menu_plan",
+     "action_xmlid": "clickerp_hcm_commission.action_plan"
+    }
+   ],
+   "friction": {
+    "friction_level": "smooth",
+    "current_step_count": 5,
+    "automation_potential": "none",
+    "friction_refs": []
+   },
+   "searchable_text": "hrg l3 06 komisi penjualan dihitung dari uang yang sudah diterima dibayar saat pesanan masuk lalu pelanggannya tidak membayar atau barangnya diretur bulan tersusun sendiri faktur lunas diperiksa orang kedua ke slip gaji hr ga finance ar ap tax sales b2b industri retur payroll bulanan konfigurasi skema kepegawaian saya clickerp hcm commission dikerjakan oleh petugas penggajian dibantu manajer keuangan untuk memastikan modal dan menyetujui dipakai setiap awal sebelum pay run harus ada karyawan jabatannya hasil akhir terkunci begitu dua kemudian sebagian barang komisinya telanjur menagih kembali 1 buka satu 2 di tab rincian cocokkan dengan tanggal lunasnya hitung ulang aman berlatih selama statusnya masih sekali isi siapa apa tarif tiap tingkatnya 3 bila pita kuning membuka mengisi dasarnya mengklik pastikan 4 memeriksa angkanya kirim 5 penyetuju membandingkan per setujui kunci estafet muncul berikutnya karyawannya melihat rinciannya hanya penuh menghasilkan menarik itu terjadi kekurangan dibawa memotong pokok penyiap penerima bisa menyetujuinya diubah tutup masa berlakunya buat baru penyebab dilakukan seorang belum data baca kotak terhitung lengkapi klik tertahan perkiraan minta memastikannya pembagiannya pembagian sampai 100 status bulannya tertinggal tanpa alasan tampil"
+  },
+  {
    "id": "HRG-L4-01",
    "title": "Periksa siapa mengubah data gaji lewat Jejak Audit",
    "summary": "Angka slip berbeda dari bulan lalu dan tidak ada yang ingat komponen apa yang diubah, oleh siapa, dan kapan.",
@@ -6129,7 +6315,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Kebijakan perusahaan aktif di Karyawan ▸ Konfigurasi ▸ Kebijakan SDM.",
-   "last_verified_at": "2026-12-26",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Karyawan ▸ Konfigurasi ▸ Panduan Pengaturan",
     "Karyawan ▸ Konfigurasi ▸ Kebijakan SDM"
@@ -6302,7 +6488,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Pekerjaan selesai yang dinilai terlambat di periode yang belum dikunci.",
-   "last_verified_at": "2026-12-26",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Kinerja ▸ Kinerja Saya",
     "Kinerja ▸ Pekerjaan ▸ Klarifikasi dan Koreksi"
@@ -6790,7 +6976,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Satu pelamar berstatus Wawancara di Semua Aplikasi, lalu pay run untuk bulan yang belum pernah dibuat.",
-   "last_verified_at": "2026-12-26",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Perekrutan ▸ Lamaran ▸ Semua Aplikasi",
     "Karyawan ▸ Manajemen",
@@ -7626,7 +7812,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Satu sales dengan beberapa kontak, peluang terbuka, penawaran, dan faktur yang belum lunas.",
-   "last_verified_at": "2026-12-26",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Karyawan ▸ Manajemen",
     "Kontak ▸ Kontak",
@@ -8133,6 +8319,21 @@
   "/odoo/action-clickerp_hcm.action_policy_setup": [
    "HRG-L4-02"
   ],
+  "/odoo/action-clickerp_hcm_commission.action_period": [
+   "HRG-L3-06"
+  ],
+  "/odoo/action-clickerp_hcm_commission.action_plan": [
+   "HRG-L3-06"
+  ],
+  "/odoo/action-clickerp_hcm_payroll.action_advance": [
+   "HRG-L2-03"
+  ],
+  "/odoo/action-clickerp_hcm_payroll.action_finding": [
+   "HRG-L3-05"
+  ],
+  "/odoo/action-clickerp_hcm_payroll.action_tariff": [
+   "HRG-L3-05"
+  ],
   "/odoo/action-clickerp_hcm_time.action_correction": [
    "HRG-L1-05"
   ],
@@ -8221,8 +8422,7 @@
   ],
   "/odoo/action-clickerp_payroll.action_attachment": [
    "HRG-L2-01",
-   "HRG-L2-02",
-   "HRG-L2-03"
+   "HRG-L2-02"
   ],
   "/odoo/action-clickerp_payroll.action_audit_trail": [
    "HRG-L4-01"
@@ -8238,6 +8438,7 @@
   "/odoo/action-clickerp_payroll.action_payslip_run": [
    "E2E-L2-01",
    "E2E-L3-06",
+   "HRG-L3-05",
    "HRG-L1-01",
    "HRG-L2-01"
   ],
@@ -8529,6 +8730,7 @@
   ],
   "/odoo/kepegawaian-saya": [
    "HRG-L1-05",
+   "HRG-L2-03",
    "HRG-L2-09"
   ],
   "/odoo/maintenance-requests": [
@@ -8655,6 +8857,11 @@
   "/odoo/action-clickerp_hcm.action_onboarding": "hcm.onboarding",
   "/odoo/action-clickerp_hcm.action_policy": "hcm.policy",
   "/odoo/action-clickerp_hcm.action_policy_setup": "hcm.policy",
+  "/odoo/action-clickerp_hcm_commission.action_period": "hcm.commission.period",
+  "/odoo/action-clickerp_hcm_commission.action_plan": "hcm.commission.plan",
+  "/odoo/action-clickerp_hcm_payroll.action_advance": "hcm.cash.advance",
+  "/odoo/action-clickerp_hcm_payroll.action_finding": "hcm.payroll.finding",
+  "/odoo/action-clickerp_hcm_payroll.action_tariff": "hr.rule.parameter.value",
   "/odoo/action-clickerp_hcm_time.action_correction": "hcm.attendance.correction",
   "/odoo/action-clickerp_hcm_time.action_import": "hcm.attendance.import",
   "/odoo/action-clickerp_hcm_time.action_issue": "hcm.attendance.issue",

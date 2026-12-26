@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_split_list" model="ir.ui.view">
+        <field name="name">hcm.commission.split.list</field>
+        <field name="model">hcm.commission.split</field>
+        <field name="arch" type="xml">
+            <list><field name="invoice_id"/><field name="partner_id"/><field name="line_ids" widget="many2many_tags"/><field name="is_locked"/></list>
+        </field>
+    </record>
+    <record id="view_split_form" model="ir.ui.view">
+        <field name="name">hcm.commission.split.form</field>
+        <field name="model">hcm.commission.split</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <field name="is_locked" invisible="1"/>
+                    <group>
+                        <group><field name="invoice_id" readonly="is_locked" options="{'no_create': True}"/></group>
+                        <group><field name="partner_id"/><field name="total"/></group>
+                    </group>
+                    <field name="line_ids" readonly="is_locked"><list editable="bottom"><field name="employee_id" options="{'no_create': True}"/><field name="percent" sum="Jumlah"/></list></field>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_split" model="ir.actions.act_window">
+        <field name="name">Pembagian Komisi</field>
+        <field name="res_model">hcm.commission.split</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Belum ada komisi yang dibagi</p><p>Hanya perlu diisi bila sebuah faktur dikerjakan lebih dari satu orang.</p></field>
+    </record>
+</odoo>

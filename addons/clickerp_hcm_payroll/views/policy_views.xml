@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_policy_form" model="ir.ui.view">
+        <field name="name">hcm.policy.form.payroll</field>
+        <field name="model">hcm.policy</field>
+        <field name="inherit_id" ref="clickerp_hcm.view_policy_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='offboarding']" position="before">
+                <page string="Penggajian" name="payroll">
+                    <group>
+                        <group string="Siapa yang Memeriksa Gaji" name="pay">
+                            <field name="pay_control"/>
+                            <field name="pay_group_ids" widget="many2many_tags" options="{'no_create': True}" invisible="not pay_control"/>
+                            <field name="pay_user_ids" widget="many2many_tags" options="{'no_create': True}" invisible="not pay_control"/>
+                            <field name="pay_lock" widget="radio" invisible="not pay_control"/>
+                        </group>
+                        <group string="Tarif Pajak dan BPJS" name="tariff">
+                            <field name="verify_rule" widget="radio"/>
+                            <field name="verify_group_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                            <field name="verify_user_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                        </group>
+                        <group string="Kejanggalan yang Dicari" name="finding">
+                            <field name="thp_change_percent"/>
+                            <field name="bank_change_days"/>
+                        </group>
+                    </group>
+                </page>
+                <page string="Kasbon dan Pengeluaran" name="expense">
+                    <group>
+                        <group string="Kasbon" name="advance">
+                            <field name="advance_on"/>
+                            <field name="advance_group_ids" widget="many2many_tags" options="{'no_create': True}" invisible="not advance_on"/>
+                            <field name="advance_user_ids" widget="many2many_tags" options="{'no_create': True}" invisible="not advance_on"/>
+                            <field name="advance_percent" invisible="not advance_on"/>
+                            <field name="advance_months" invisible="not advance_on"/>
+                            <field name="advance_journal_id" options="{'no_create': True}" invisible="not advance_on"/>
+                            <field name="advance_account_id" options="{'no_create': True}" invisible="not advance_on"/>
+                        </group>
+                        <group string="Pengeluaran Karyawan" name="claim">
+                            <field name="company_currency_id" invisible="1"/>
+                            <field name="expense_dual"/>
+                            <field name="expense_receipt_from"/>
+                            <field name="expense_over" widget="radio"/>
+                            <field name="expense_twin" widget="radio"/>
+                            <button name="action_expense_types" type="object" string="Isi Batas per Jabatan" class="btn-secondary" colspan="2"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_policy_setup" model="ir.ui.view">
+        <field name="name">hcm.policy.setup.payroll</field>
+        <field name="model">hcm.policy</field>
+        <field name="inherit_id" ref="clickerp_hcm.view_policy_setup"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='step_offboarding']" position="before">
+                <div name="step_payroll" invisible="setup_step != 'payroll'">
+                    <h3>Siapa yang memeriksa gaji sebelum dibayar?</h3>
+                    <p class="text-muted">Bila dinyalakan, yang menyiapkan gaji tidak bisa menyetujuinya sendiri, dan slip yang sudah terkunci tidak bisa diubah lagi. Rumus gaji tidak berubah.</p>
+                    <group>
+                        <field name="pay_control"/>
+                        <field name="pay_group_ids" widget="many2many_tags" options="{'no_create': True}" invisible="not pay_control"/>
+                        <field name="pay_user_ids" widget="many2many_tags" options="{'no_create': True}" invisible="not pay_control"/>
+                        <field name="pay_lock" widget="radio" invisible="not pay_control"/>
+                        <field name="verify_rule" widget="radio"/>
+                        <field name="thp_change_percent"/>
+                        <field name="bank_change_days"/>
+                    </group>
+                </div>
+                <div name="step_expense" invisible="setup_step != 'expense'">
+                    <h3>Bagaimana kasbon dan pengeluaran karyawan diatur?</h3>
+                    <p class="text-muted">Kasbon baru berjalan setelah uangnya benar-benar dibayarkan, lalu dipotong sendiri dari gaji.</p>
+                    <group>
+                        <field name="advance_on"/>
+                        <field name="advance_group_ids" widget="many2many_tags" options="{'no_create': True}" invisible="not advance_on"/>
+                        <field name="advance_percent" invisible="not advance_on"/>
+                        <field name="advance_months" invisible="not advance_on"/>
+                        <field name="advance_journal_id" options="{'no_create': True}" invisible="not advance_on"/>
+                        <field name="advance_account_id" options="{'no_create': True}" invisible="not advance_on"/>
+                        <field name="expense_dual"/>
+                        <field name="expense_over" widget="radio"/>
+                        <field name="expense_twin" widget="radio"/>
+                    </group>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

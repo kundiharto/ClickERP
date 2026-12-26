@@ -78,6 +78,8 @@
 | `clickerp_hcm_time` | [Waktu Kerja](modul/sdm.md#waktu-kerja) |
 | `clickerp_payroll` | [Payroll](modul/sdm.md#payroll) |
 | `clickerp_payroll_policy` | [Kebijakan Penggajian](modul/sdm.md#kebijakan-penggajian) |
+| `clickerp_hcm_payroll` | [Kendali Penggajian](modul/sdm.md#kendali-penggajian) · [aturan hitungan](hcm/PAYROLL_RULES.md) |
+| `clickerp_hcm_commission` | [Komisi Penjualan](modul/sdm.md#komisi-penjualan) |
 | `clickerp_appraisals` | [Penilaian Kinerja](modul/sdm.md#penilaian-kinerja) |
 | `clickerp_performance` | [Kinerja Kerja](modul/sdm.md#kinerja-kerja) · [rumus, arsitektur, dan API](work-performance.md) |
 | SDM Terpadu (audit awal) | [Peta yang dipakai, dikembangkan, dan dibuat baru](hcm/HCM_REUSE_VS_GAP_MAP.md) |

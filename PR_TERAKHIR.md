@@ -1,3 +1,22 @@
+# PR_TERAKHIR — SDM Terpadu, Gelombang 2 (`clickerp_hcm_payroll`, `clickerp_hcm_commission`, `clickerp_payroll`, `clickerp_hcm`, `clickerp_roles`)
+
+**Ada di cabang `feat/smart-hcm-integrated`. Belum digabung dan belum dipasang di server.**
+
+Gaji diperiksa orang lain sebelum dikunci, komisi dihitung dari uang yang sudah diterima, dan kasbon terpotong sendiri. Mesin hitung gajinya tetap yang sudah ada.
+
+- **Kirim, setujui, kunci.** Penyiap tidak bisa menyetujui gajinya sendiri. Penguncian bisa sekaligus atau oleh orang ketiga. **Mati sejak awal**, dinyalakan di Kebijakan SDM.
+- **Kejanggalan.** Slip ganda, rekening yang baru diganti, gaji yang berubah jauh, tarif yang belum diperiksa, dan lainnya disebut beserta cara membereskannya. Angka gaji tidak pernah diubah sendiri.
+- **Pemeriksaan Tarif.** Setiap tarif pajak dan BPJS mencatat sumber, versi, dan pemeriksanya, dalam kalimat yang terbaca.
+- **Asal angka.** Karyawan dan pemeriksa bisa membuka asal setiap angka slip. Aturan yang dipakai disimpan saat dikunci.
+- **Kasbon** diajukan dari Kepegawaian Saya, dibayar Keuangan, lalu dicicil dari slip. **Klaim biaya** diperiksa dua orang.
+- **Komisi** bertingkat, bisa dibagi, ditahan bila modalnya masih perkiraan, dan ditarik kembali oleh retur.
+- **Empat kartu Insights** baru untuk gaji, komisi, klaim biaya, dan slip.
+- **Hasil tes:** 125 tes penggajian, pemeriksaan gaji, dan aturan tampilan dijalankan di database yang memuat hampir semua modul; satu galat karena nama akun ujinya bentrok, lulus setelah diperbaiki. 30 tes komisi dan kebijakan serta 81 tes waktu kerja, gaji Indonesia, dan kasbon juga lulus.
+- **Dicoba di layar** dengan akun Manajer SDM, Keuangan, atasan, dan karyawan: skema komisi sampai terkunci, kasbon dari pengajuan sampai cicilan, memeriksa tarif, serta gaji dari hitung sampai terkunci. Gaji, komisi, dan potongannya cocok dengan hitungan tangan.
+- **Belum diuji:** gaji perusahaan yang sebenarnya, dan angka tarif terhadap peraturan resminya. Tarif bawaan berstatus **belum diperiksa** sampai orang yang berhak memastikannya.
+- **Batasan:** komisi diakui saat faktur lunas penuh. Perusahaan yang gajinya tidak dijurnal tidak mendapat pengurangan piutang kasbon otomatis. Pemberitahuan slip hanya di aplikasi dan tidak menyebut jumlahnya.
+- **Pemasangan:** cadangkan database, lalu `-i clickerp_hcm_payroll,clickerp_hcm_commission -u clickerp_hcm,clickerp_payroll,clickerp_roles,clickerp_dashboard,clickerp_help` dan mulai ulang server. Gelombang 1 harus ikut terpasang. Slip lama tidak diubah.
+
 # PR_TERAKHIR — SDM Terpadu, Gelombang 1 (`clickerp_hcm`, `clickerp_hcm_time`, `clickerp_approvals`, `clickerp_roles`)
 
 **Ada di cabang `feat/smart-hcm-integrated`. Belum digabung dan belum dipasang di server.**

@@ -20,7 +20,7 @@ required_permissions: [hr.group_hr_manager]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Kebijakan perusahaan aktif di Karyawan ▸ Konfigurasi ▸ Kebijakan SDM."
-last_verified_at: "2026-12-26"
+last_verified_at: "2026-12-27"
 friction_level: smooth
 current_step_count: 4
 automation_potential: none

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_tariff_list" model="ir.ui.view">
+        <field name="name">hr.rule.parameter.value.list.verify</field>
+        <field name="model">hr.rule.parameter.value</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" create="0" delete="0" default_order="is_verified, rule_parameter_id, date_from desc" decoration-warning="not is_verified">
+                <field name="rule_parameter_id" string="Tarif" readonly="1" width="190px"/>
+                <field name="date_from" string="Sejak" readonly="1" width="90px"/>
+                <field name="date_to" optional="hide"/>
+                <field name="value_text" width="240px"/>
+                <field name="parameter_value" readonly="1" optional="hide"/>
+                <field name="source_reference" placeholder="Misalnya nomor peraturannya"/>
+                <field name="version" optional="hide"/>
+                <field name="changed_by_id" optional="hide"/>
+                <field name="verified_by_id" optional="show"/>
+                <field name="verified_at" optional="hide"/>
+                <field name="is_verified" column_invisible="1"/>
+                <button name="action_verify" type="object" string="Tandai Sudah Diperiksa" icon="check_circle" invisible="is_verified"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_tariff_search" model="ir.ui.view">
+        <field name="name">hr.rule.parameter.value.search.verify</field>
+        <field name="model">hr.rule.parameter.value</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="rule_parameter_id"/><field name="source_reference"/>
+                <filter name="todo" string="Belum Diperiksa" domain="[('is_verified', '=', False)]"/>
+                <filter name="done" string="Sudah Diperiksa" domain="[('is_verified', '=', True)]"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_tariff" model="ir.actions.act_window">
+        <field name="name">Pemeriksaan Tarif</field>
+        <field name="res_model">hr.rule.parameter.value</field>
+        <field name="view_mode">list</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('view_tariff_list')})]"/>
+        <field name="search_view_id" ref="view_tariff_search"/>
+        <field name="context">{'search_default_todo': 1}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Semua tarif sudah diperiksa</p><p>Tarif pajak dan BPJS yang baru atau berubah akan muncul di sini.</p></field>
+    </record>
+    <record id="view_rule_parameter_form" model="ir.ui.view">
+        <field name="name">hr.rule.parameter.form.verify</field>
+        <field name="model">hr.rule.parameter</field>
+        <field name="inherit_id" ref="clickerp_payroll.view_rule_parameter_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='parameter_version_ids']/list/field[@name='parameter_value']" position="after">
+                <field name="date_to"/>
+                <field name="source_reference"/>
+                <field name="verified_by_id"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_rule_parameter_list" model="ir.ui.view">
+        <field name="name">hr.rule.parameter.list.verify</field>
+        <field name="model">hr.rule.parameter</field>
+        <field name="inherit_id" ref="clickerp_payroll.view_rule_parameter_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='country_id']" position="after"><field name="unverified_count"/></xpath>
+        </field>
+    </record>
+</odoo>

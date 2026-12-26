@@ -1,0 +1,29 @@
+id,name,model_id,group_id/id,operation,domain
+access_plan_manager,Skema komisi Manajer SDM,hcm.commission.plan,hr.group_hr_manager,crud,
+access_plan_payroll,Skema komisi pengelola gaji,hcm.commission.plan,clickerp_payroll.group_payroll_manager,crud,
+access_plan_user,Skema komisi petugas gaji,hcm.commission.plan,clickerp_payroll.group_payroll_user,r,
+access_plan_finance,Skema komisi Keuangan,hcm.commission.plan,account.group_account_manager,r,
+access_tier_manager,Tarif komisi Manajer SDM,hcm.commission.tier,hr.group_hr_manager,crud,
+access_tier_payroll,Tarif komisi pengelola gaji,hcm.commission.tier,clickerp_payroll.group_payroll_manager,crud,
+access_tier_user,Tarif komisi petugas gaji,hcm.commission.tier,clickerp_payroll.group_payroll_user,r,
+access_tier_finance,Tarif komisi Keuangan,hcm.commission.tier,account.group_account_manager,r,
+access_split_payroll,Pembagian petugas gaji,hcm.commission.split,clickerp_payroll.group_payroll_user,crud,
+access_split_line_payroll,Bagian petugas gaji,hcm.commission.split.line,clickerp_payroll.group_payroll_user,crud,
+access_split_sales,Pembagian Manajer Penjualan,hcm.commission.split,sales_team.group_sale_manager,crud,
+access_split_line_sales,Bagian Manajer Penjualan,hcm.commission.split.line,sales_team.group_sale_manager,crud,
+access_period_payroll,Komisi petugas gaji,hcm.commission.period,clickerp_payroll.group_payroll_user,crud,
+access_period_finance,Komisi Keuangan,hcm.commission.period,account.group_account_manager,r,
+access_period_approver,Komisi penyetuju,hcm.commission.period,base.group_user,r,"[('approver_ids', 'in', user.ids)]"
+access_entry_payroll,Rincian komisi petugas gaji,hcm.commission.entry,clickerp_payroll.group_payroll_user,crud,
+access_entry_finance,Rincian komisi Keuangan,hcm.commission.entry,account.group_account_manager,ru,
+access_entry_approver,Rincian komisi penyetuju,hcm.commission.entry,base.group_user,r,"[('period_id.approver_ids', 'in', user.ids)]"
+access_entry_self,Rincian komisi sendiri,hcm.commission.entry,base.group_user,r,"[('employee_id.user_id', '=', user.id), ('period_id.state', '=', 'locked')]"
+access_statement_payroll,Komisi karyawan petugas gaji,hcm.commission.statement,clickerp_payroll.group_payroll_user,r,
+access_statement_finance,Komisi karyawan Keuangan,hcm.commission.statement,account.group_account_manager,r,
+access_statement_approver,Komisi karyawan penyetuju,hcm.commission.statement,base.group_user,r,"[('period_id.approver_ids', 'in', user.ids)]"
+access_statement_self,Komisi sendiri,hcm.commission.statement,base.group_user,r,"[('employee_id.user_id', '=', user.id), ('period_id.state', '=', 'locked')]"
+rule_plan_company,Skema komisi multi-perusahaan,hcm.commission.plan,,crud,"[('company_id', 'in', company_ids)]"
+rule_split_company,Pembagian komisi multi-perusahaan,hcm.commission.split,,crud,"[('company_id', 'in', company_ids)]"
+rule_period_company,Komisi multi-perusahaan,hcm.commission.period,,crud,"[('company_id', 'in', company_ids)]"
+rule_entry_company,Rincian komisi multi-perusahaan,hcm.commission.entry,,crud,"[('company_id', 'in', company_ids)]"
+rule_statement_company,Komisi karyawan multi-perusahaan,hcm.commission.statement,,crud,"[('company_id', 'in', company_ids)]"

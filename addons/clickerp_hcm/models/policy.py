@@ -141,6 +141,15 @@ class HcmPolicy(models.Model):
         return policy or self.sudo().create({'company_id': company.id})
 
     @api.model
+    def _fill_new_roles(self, *capabilities):
+        """Dipanggil saat modul dipasang. Kebijakan yang sudah ada sebelum modulnya tidak mendapat isi bawaan, sehingga tak seorang pun berhak memutuskan."""
+        for capability in capabilities:
+            groups, users = f'{CONFIGURABLE[capability]}_group_ids', f'{CONFIGURABLE[capability]}_user_ids'
+            for policy in self.sudo().search([]):
+                if not (policy[groups] or policy[users]):
+                    policy.write({groups: self.default_get([groups]).get(groups) or []})
+
+    @api.model
     def _can(self, capability, company=None, user=None):
         """Satu pintu pemeriksaan hak SDM. Yang bisa diatur dibaca dari kebijakan, sisanya dari peran."""
         user = (user or self.env.user).sudo()

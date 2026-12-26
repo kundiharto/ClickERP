@@ -117,7 +117,7 @@ Product Intelligence menambah grup **PI — …** (Penjualan, Purchasing, Verifi
 
 **Kinerja Kerja** (`clickerp_performance`): setiap karyawan hanya melihat datanya sendiri. Atasan otomatis melihat bawahan langsung dan tidak langsung serta mengatur kapasitas timnya, dan kehilangan hak itu saat tidak lagi menjadi atasan; jangan mengisi grupnya manual. Staf SDM mengelola kapasitas dan kalender. Manajer SDM melihat seluruh perusahaan, menyetujui target, memutuskan koreksi, dan mengelola penilaian. Kebijakan dan penguncian periode ada pada Direktur atau Pemilik dan Administrator ClickERP. **Tidak ada yang bisa memutuskan koreksi untuk dirinya sendiri.** Tabel izinnya ada di [work-performance.md](work-performance.md#9-izin).
 
-**SDM Terpadu dan Waktu Kerja** (`clickerp_hcm`, `clickerp_hcm_time`) tidak menambah kelompok peran baru. Haknya mengikuti peran yang ada dan bisa digeser di **Karyawan ▸ Konfigurasi ▸ Kebijakan SDM**:
+**SDM Terpadu, Waktu Kerja, Kendali Penggajian, dan Komisi** (`clickerp_hcm`, `clickerp_hcm_time`, `clickerp_hcm_payroll`, `clickerp_hcm_commission`) tidak menambah kelompok peran baru. Haknya mengikuti peran yang ada dan bisa digeser di **Karyawan ▸ Konfigurasi ▸ Kebijakan SDM**:
 
 | Kemampuan | Bawaannya dipegang |
 |---|---|
@@ -126,6 +126,10 @@ Product Intelligence menambah grup **PI — …** (Penjualan, Purchasing, Verifi
 | Mengurus data karyawan, dokumen, dan barang kantor | Staf SDM dan Manajer SDM |
 | Membuka data pribadi lengkap | Staf SDM dan Manajer SDM; setiap pembukaan tercatat |
 | Menyetujui perubahan rekening | Manajer SDM atau Manajer Keuangan, selama bukan pengajunya |
+| Menyiapkan gaji dan komisi | Staf SDM dan Manajer SDM |
+| Menyetujui gaji, kasbon, dan komisi | Manajer Keuangan atau Manajer SDM, selama bukan penyiapnya. Komisi juga tidak boleh disetujui penerimanya |
+| Memeriksa tarif pajak dan BPJS | Manajer Keuangan atau Manajer SDM, selama bukan yang mengubahnya |
+| Memastikan dasar komisi yang masih perkiraan | Manajer Keuangan |
 | Mengubah Kebijakan SDM dan membaca Jejak Akses | Manajer SDM |
 
 Asisten AI, Sambungan Aplikasi AI, dan WhatsApp tidak bisa membaca data modul ini.

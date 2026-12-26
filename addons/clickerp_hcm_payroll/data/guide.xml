@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Panduan pengguna (standar: docs/STANDAR_PANDUAN_PENGGUNA.md) -->
+    <record id="guide_hcm_advance_screen" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_advance_screen</field>
+        <field name="model_id" search="[('model', '=', 'hcm.cash.advance')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada kasbon</field>
+        <field name="body">Kasbon yang disetujui dan sudah dibayar dipotong sendiri dari slip gaji.</field>
+        <field name="steps">Klik “Baru”, isi jumlah dan keperluannya, lalu klik “Ajukan”.</field>
+    </record>
+    <record id="guide_hcm_advance_draft" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_advance_draft</field>
+        <field name="model_id" search="[('model', '=', 'hcm.cash.advance')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'draft')]</field>
+        <field name="level">action</field>
+        <field name="title">Kasbon ini belum diajukan</field>
+        <field name="body">Cicilan per bulannya sudah dihitung.</field>
+        <field name="steps">Isi jumlah, keperluan, dan lama cicilannya.
+Klik “Ajukan”.</field>
+        <field name="highlight_buttons">action_submit</field>
+    </record>
+    <record id="guide_hcm_advance_wait" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_advance_wait</field>
+        <field name="model_id" search="[('model', '=', 'hcm.cash.advance')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'submitted'), ('can_decide', '=', False)]</field>
+        <field name="level">info</field>
+        <field name="title">Menunggu persetujuan</field>
+        <field name="body">Penyetujunya sudah menerima kegiatan.</field>
+    </record>
+    <record id="guide_hcm_advance_decide" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_advance_decide</field>
+        <field name="model_id" search="[('model', '=', 'hcm.cash.advance')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('can_decide', '=', True)]</field>
+        <field name="level">action</field>
+        <field name="title">Kasbon ini menunggu keputusan Anda</field>
+        <field name="body">Sisa jatah dan akhir kontrak disebut di pita kuning bila perlu diperhatikan.</field>
+        <field name="steps">Periksa jumlah dan lama cicilannya.
+Klik “Setujui”, atau isi alasan lalu klik “Tolak”.</field>
+        <field name="highlight_buttons">action_approve,action_reject</field>
+    </record>
+    <record id="guide_hcm_advance_pay" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_advance_pay</field>
+        <field name="model_id" search="[('model', '=', 'hcm.cash.advance')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'approved')]</field>
+        <field name="level">info</field>
+        <field name="title">Disetujui, uangnya belum dibayarkan</field>
+        <field name="body">Cicilan baru dibuat setelah Keuangan mengonfirmasi pembayarannya.</field>
+        <field name="steps">Keuangan: klik “Bayarkan”, periksa kasnya, lalu konfirmasi pembayarannya.</field>
+        <field name="highlight_buttons">action_pay</field>
+    </record>
+    <record id="guide_hcm_advance_run" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_advance_run</field>
+        <field name="model_id" search="[('model', '=', 'hcm.cash.advance')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'paid')]</field>
+        <field name="level">info</field>
+        <field name="title">Cicilannya sedang berjalan</field>
+        <field name="body">Dipotong sendiri di setiap slip gaji sampai lunas.</field>
+        <field name="steps">Bila dilunasi tunai, klik “Catat Pelunasan”.</field>
+    </record>
+    <record id="guide_hcm_advance_done" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_advance_done</field>
+        <field name="model_id" search="[('model', '=', 'hcm.cash.advance')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'done')]</field>
+        <field name="level">success</field>
+        <field name="title">Kasbon ini sudah lunas</field>
+        <field name="body">Tidak ada potongan lagi.</field>
+    </record>
+    <record id="guide_hcm_advance_no" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_advance_no</field>
+        <field name="model_id" search="[('model', '=', 'hcm.cash.advance')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', 'in', ('rejected', 'cancelled'))]</field>
+        <field name="level">info</field>
+        <field name="title">Kasbon ini tidak dilanjutkan</field>
+        <field name="body">Buat kasbon baru bila masih diperlukan.</field>
+    </record>
+    <record id="guide_hcm_finding_screen" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_finding_screen</field>
+        <field name="model_id" search="[('model', '=', 'hcm.payroll.finding')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Tidak ada kejanggalan</field>
+        <field name="body">Daftar ini terisi saat pay run diperiksa.</field>
+    </record>
+    <record id="guide_hcm_finding_block" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_finding_block</field>
+        <field name="model_id" search="[('model', '=', 'hcm.payroll.finding')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'open'), ('severity', '=', 'block')]</field>
+        <field name="level">warning</field>
+        <field name="title">Harus dibetulkan sebelum gaji dikunci</field>
+        <field name="body">Yang seperti ini tidak bisa diterima dengan penjelasan.</field>
+        <field name="steps">Klik “Buka Sumbernya”, lalu betulkan datanya.
+Hitung ulang slipnya.</field>
+        <field name="highlight_buttons">action_open_source</field>
+    </record>
+    <record id="guide_hcm_finding_ask" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_finding_ask</field>
+        <field name="model_id" search="[('model', '=', 'hcm.payroll.finding')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'open'), ('severity', '=', 'warn')]</field>
+        <field name="level">action</field>
+        <field name="title">Pastikan sebabnya</field>
+        <field name="body">Angkanya mungkin benar, mungkin keliru.</field>
+        <field name="steps">Isi penjelasannya, lalu klik “Terima Penjelasannya”.</field>
+        <field name="highlight_buttons">action_accept</field>
+    </record>
+    <record id="guide_hcm_finding_done" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_finding_done</field>
+        <field name="model_id" search="[('model', '=', 'hcm.payroll.finding')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '!=', 'open')]</field>
+        <field name="level">success</field>
+        <field name="title">Tidak perlu tindakan lagi</field>
+        <field name="body">Penjelasannya ikut tersimpan di potret gaji.</field>
+    </record>
+    <record id="guide_hcm_run_send" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_run_send</field>
+        <field name="model_id" search="[('model', '=', 'hr.payslip.run')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('pay_controlled', '=', True), ('state', '=', 'draft'), ('review_state', 'in', ('draft', 'simulated'))]</field>
+        <field name="level">action</field>
+        <field name="sequence">5</field>
+        <field name="title">Periksa angkanya, lalu kirim</field>
+        <field name="body">Gaji ini diperiksa orang kedua sebelum dibayar.</field>
+        <field name="steps">Klik “Kirim untuk Diperiksa”. Bila ada yang menghalangi, daftarnya langsung terbuka.
+Betulkan sumbernya, klik “Hitung Ulang Slip”, lalu kirim lagi.</field>
+        <field name="highlight_buttons">action_send_review</field>
+    </record>
+    <record id="guide_hcm_run_wait" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_run_wait</field>
+        <field name="model_id" search="[('model', '=', 'hr.payslip.run')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('pay_controlled', '=', True), ('review_state', '=', 'under_review'), ('can_approve_pay', '=', False)]</field>
+        <field name="level">info</field>
+        <field name="sequence">5</field>
+        <field name="title">Sedang diperiksa</field>
+        <field name="body">Pemeriksanya sudah menerima kegiatan. Penyiapnya tidak bisa menyetujui sendiri.</field>
+    </record>
+    <record id="guide_hcm_run_approve" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_run_approve</field>
+        <field name="model_id" search="[('model', '=', 'hr.payslip.run')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('review_state', '=', 'under_review'), ('can_approve_pay', '=', True)]</field>
+        <field name="level">action</field>
+        <field name="sequence">5</field>
+        <field name="title">Gaji ini menunggu persetujuan Anda</field>
+        <field name="body">Setelah terkunci, angkanya tidak berubah lagi.</field>
+        <field name="steps">Buka “Menghalangi / Dijelaskan” di kanan atas, lalu baca temuannya.
+Klik “Setujui Gaji”, atau “Tarik untuk Diperbaiki”.</field>
+        <field name="highlight_buttons">action_approve_pay</field>
+    </record>
+    <record id="guide_hcm_run_lock" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_run_lock</field>
+        <field name="model_id" search="[('model', '=', 'hr.payslip.run')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('review_state', '=', 'approved')]</field>
+        <field name="level">info</field>
+        <field name="sequence">5</field>
+        <field name="title">Sudah disetujui, belum terkunci</field>
+        <field name="body">Setelah dikunci, angkanya tersimpan bersama aturan yang dipakai dan tidak berubah lagi.</field>
+        <field name="steps">Orang ketiga klik “Kunci”.</field>
+        <field name="highlight_buttons">action_lock_pay</field>
+    </record>
+    <!-- Panduan bawaan pay run menyuruh "Validasi"; tombol itu tidak ada selama Pemeriksaan Gaji menyala -->
+    <record id="clickerp_payroll.guide_payrun_draft" model="clickerp.guide.rule">
+        <field name="domain">[('state', '=', 'draft'), ('pay_controlled', '=', False)]</field>
+    </record>
+</odoo>

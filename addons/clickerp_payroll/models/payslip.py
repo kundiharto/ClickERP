@@ -24,7 +24,25 @@ class _Obj:
 
 
 class _Registry(dict):
-    """Kamus kode → objek; kode yang tidak ada mengembalikan objek nol (bukan error)."""
+    """Kamus kode → objek; kode yang tidak ada mengembalikan objek nol (bukan error). `touched` mencatat kode yang dibaca sebuah aturan,
+    supaya hasilnya bisa dijelaskan."""
+    touched = None
+
+    def _touch(self, *keys):
+        if self.touched is not None:
+            self.touched.update(k for k in keys if dict.__contains__(self, k))
+
+    def __getitem__(self, key):
+        self._touch(key)
+        return super().__getitem__(key)
+
+    def get(self, key, default=None):
+        self._touch(key)
+        return super().get(key, default)
+
+    def values(self):
+        self._touch(*self)
+        return super().values()
 
     def __missing__(self, key):
         return _Obj(total=0.0, amount=0.0, quantity=0.0, rate=0.0, days=0.0, hours=0.0, name=key)
@@ -33,7 +51,7 @@ class _Registry(dict):
         return self[item]
 
 
-class _Categories(dict):
+class _Categories(_Registry):
     def __missing__(self, key):
         return 0.0
 
@@ -45,8 +63,10 @@ class _PayslipProxy:
         self.date_to = payslip.date_to
         self.id = payslip.id
         self.worked_days = {}
+        self.parameters = set()     # kode parameter yang dibaca aturan yang sedang dihitung
 
     def rule_parameter(self, code):
+        self.parameters.add(code)
         return self._p.env['hr.rule.parameter']._get_parameter_from_code(code, self._p.date_to)
 
     def ytd(self, code, include_current=False):
@@ -338,12 +358,19 @@ class HrPayslip(models.Model):
         self.ensure_one()
         manual = manual or {}
         localdict = self._get_localdict()
+        registries, proxy = {name: localdict[name] for name in ('result_rules', 'inputs', 'worked_days', 'categories')}, localdict['payslip']
         lines = []
         for rule in self.struct_id.rule_ids.sorted(lambda r: (r.sequence, r.id)):
             if not rule.active or not rule._satisfy_condition(localdict):
                 continue
+            for registry in registries.values():
+                registry.touched = set()
+            proxy.parameters = set()
             amount, qty, rate, name = rule._compute_rule(localdict)
             total = amount * qty * rate / 100.0
+            read = {**{name: registry.touched for name, registry in registries.items()}, 'parameters': proxy.parameters}
+            for registry in registries.values():
+                registry.touched = None
             is_manual = rule.code in manual
             if is_manual:
                 total, amount, qty, rate = manual[rule.code], manual[rule.code], 1.0, 100.0
@@ -358,8 +385,13 @@ class HrPayslip(models.Model):
                 'category_id': rule.category_id.id, 'sequence': rule.sequence,
                 'amount': amount, 'quantity': qty, 'rate': rate, 'total': total,
                 'partner_id': rule.partner_id.id or False, 'manual': is_manual,
+                **self._extra_line_vals(rule, localdict, read),
             })
         return lines
+
+    def _extra_line_vals(self, rule, localdict, read):
+        """Kolom tambahan untuk satu baris. `read`: kode yang dibaca aturan ini, per sumbernya."""
+        return {}
 
     def action_compute_sheet(self):
         for slip in self.filtered(lambda s: s.state == 'draft'):

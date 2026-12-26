@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_finding" name="Kejanggalan" parent="clickerp_payroll.menu_payroll_payslips_root" action="action_finding" sequence="4"/>
+    <menuitem id="menu_advance" name="Kasbon" parent="clickerp_payroll.menu_payroll_payslips_root" action="action_advance" sequence="5"/>
+    <menuitem id="menu_snapshot" name="Potret Gaji" parent="clickerp_payroll.menu_report_logs" action="action_snapshot" sequence="5" groups="clickerp_payroll.group_payroll_manager"/>
+    <menuitem id="menu_tariff" name="Pemeriksaan Tarif" parent="clickerp_payroll.menu_config_salary" action="action_tariff" sequence="6"/>
+</odoo>

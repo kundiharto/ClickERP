@@ -8,7 +8,8 @@ from odoo.tests import new_test_user, tagged
 from odoo.addons.clickerp_hcm.tests.common import HcmCase
 
 TAGS = ('post_install', '-at_install', 'clickerp_roles')
-HCM_RULES = ('hcm_contract_expiring', 'hcm_probation_review_due', 'hcm_attendance_anomaly_nudge', 'hcm_leave_pending_approval', 'hcm_asset_return_overdue')
+HCM_RULES = ('hcm_contract_expiring', 'hcm_probation_review_due', 'hcm_attendance_anomaly_nudge', 'hcm_leave_pending_approval', 'hcm_asset_return_overdue',
+             'hcm_payroll_anomaly_blocker', 'hcm_commission_ready_review', 'hcm_reimbursement_pending', 'hcm_payslip_published')
 
 
 @tagged(*TAGS)

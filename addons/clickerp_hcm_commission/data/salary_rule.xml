@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="rule_commission" model="hr.salary.rule">
+            <field name="name">Komisi</field>
+            <field name="code">COMMISSION</field>
+            <field name="sequence">5</field>
+            <field name="struct_id" ref="clickerp_payroll_id.structure_id_monthly"/>
+            <field name="category_id" ref="clickerp_payroll.categ_alw"/>
+            <field name="amount_select">input</field>
+            <field name="input_usage">both</field>
+            <field name="condition_select">input</field>
+            <field name="appears_on_payslip">nonzero</field>
+        </record>
+    </data>
+</odoo>

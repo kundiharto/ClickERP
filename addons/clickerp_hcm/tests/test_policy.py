@@ -1,5 +1,6 @@
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import tagged
+from odoo.tools import SQL
 
 from .common import HcmCase
 
@@ -64,3 +65,17 @@ class TestPolicy(HcmCase):
         self.assertTrue(can('approve_bank_change', self.finance))
         self.assertFalse(can('view_sensitive_pii', self.finance))
         self.assertFalse(can('manage_core_hr', self.staff_user))
+
+    def test_new_roles_reach_an_existing_policy(self):
+        """Modul yang dipasang belakangan mengisi peran bawaannya, tetapi tidak menimpa pilihan perusahaan."""
+        policy = self.env['hcm.policy']._for(self.env.company)
+        table, column = policy._fields['pii_group_ids'].relation, policy._fields['pii_group_ids'].column1
+        self.env.cr.execute(SQL('DELETE FROM %s WHERE %s = %s', SQL.identifier(table), SQL.identifier(column), policy.id))
+        policy.invalidate_recordset()
+        self.assertFalse(policy.pii_group_ids)
+        policy._fill_new_roles('view_sensitive_pii')
+        self.assertTrue(policy.pii_group_ids)
+        chosen = self.env.ref('base.group_system')
+        policy.pii_group_ids = chosen
+        policy._fill_new_roles('view_sensitive_pii')
+        self.assertEqual(policy.pii_group_ids, chosen)

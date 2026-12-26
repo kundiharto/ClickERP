@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_advance_list" model="ir.ui.view">
+        <field name="name">hcm.cash.advance.list</field>
+        <field name="model">hcm.cash.advance</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state in ('done', 'rejected', 'cancelled')">
+                <field name="name"/><field name="employee_id"/><field name="reason" optional="show"/><field name="amount" sum="Total"/><field name="months" optional="show"/><field name="remaining" sum="Total"/>
+                <field name="state" widget="badge" decoration-warning="state in ('submitted', 'approved')" decoration-info="state == 'paid'" decoration-success="state == 'done'"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_advance_form" model="ir.ui.view">
+        <field name="name">hcm.cash.advance.form</field>
+        <field name="model">hcm.cash.advance</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_submit" type="object" string="Ajukan" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_approve" type="object" string="Setujui" class="btn-primary" invisible="not can_decide"/>
+                    <button name="action_reject" type="object" string="Tolak" invisible="not can_decide"/>
+                    <button name="action_pay" type="object" string="Bayarkan" class="btn-primary" groups="account.group_account_invoice" invisible="state != 'approved'"/>
+                    <button name="action_deduct_all" type="object" string="Potong Semua Sisanya" groups="clickerp_payroll.group_payroll_user" invisible="state != 'paid'" confirm="Seluruh sisanya dipotong di slip gaji berikutnya. Lanjutkan?"/>
+                    <button name="action_settle" type="object" string="Catat Pelunasan" groups="account.group_account_invoice" invisible="state != 'paid'"/>
+                    <button name="action_withdraw" type="object" string="Tarik ke Draf" invisible="state != 'submitted'"/>
+                    <button name="action_cancel" type="object" string="Batalkan" invisible="state not in ('draft', 'submitted', 'approved')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,submitted,approved,paid,done"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-warning" role="alert" invisible="not note"><field name="note" nolabel="1"/></div>
+                    <field name="can_decide" invisible="1"/><field name="currency_id" invisible="1"/>
+                    <div class="oe_title" invisible="state == 'draft'"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="employee_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+                            <field name="amount" readonly="state != 'draft'"/>
+                            <field name="reason" readonly="state != 'draft'"/>
+                            <field name="refuse_reason" invisible="not can_decide and not refuse_reason" readonly="not can_decide" placeholder="Diisi hanya bila ditolak"/>
+                        </group>
+                        <group>
+                            <field name="months" readonly="state != 'draft'"/>
+                            <field name="date_start" readonly="state != 'draft'"/>
+                            <field name="installment"/>
+                            <field name="deducted" invisible="state not in ('paid', 'done')"/>
+                            <field name="settled" invisible="not settled"/>
+                            <field name="remaining" invisible="state not in ('paid', 'done')"/>
+                            <field name="decided_by_id" invisible="not decided_by_id"/>
+                        </group>
+                    </group>
+                    <notebook invisible="state not in ('approved', 'paid', 'done')">
+                        <page string="Cicilan" name="installments" groups="clickerp_payroll.group_payroll_user">
+                            <field name="attachment_ids"><list create="0" delete="0"><field name="date_start" string="Bulan"/><field name="description"/><field name="amount" sum="Total"/><field name="paid_amount" sum="Total"/><field name="state" widget="badge"/><field name="currency_id" column_invisible="1"/></list></field>
+                        </page>
+                        <page string="Pembayaran" name="payments" groups="account.group_account_invoice">
+                            <field name="payment_ids" readonly="1"><list><field name="date"/><field name="name"/><field name="payment_type"/><field name="amount"/><field name="state" widget="badge"/><field name="currency_id" column_invisible="1"/></list></field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_advance_search" model="ir.ui.view">
+        <field name="name">hcm.cash.advance.search</field>
+        <field name="model">hcm.cash.advance</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/><field name="name"/>
+                <filter name="todo" string="Perlu Ditindak" domain="[('state', 'in', ('submitted', 'approved'))]"/>
+                <filter name="running" string="Berjalan" domain="[('state', '=', 'paid')]"/>
+                <group><filter name="g_state" string="Status" context="{'group_by': 'state'}"/><filter name="g_employee" string="Karyawan" context="{'group_by': 'employee_id'}"/></group>
+            </search>
+        </field>
+    </record>
+    <record id="action_advance" model="ir.actions.act_window">
+        <field name="name">Kasbon</field>
+        <field name="res_model">hcm.cash.advance</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_advance_search"/>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Belum ada kasbon</p><p>Setelah disetujui dan dibayar, cicilannya dipotong sendiri dari slip gaji.</p></field>
+    </record>
+    <record id="seq_advance" model="ir.sequence" forcecreate="True">
+        <field name="name">Kasbon</field><field name="code">hcm.cash.advance</field><field name="prefix">KSB/%(year)s/</field><field name="padding">4</field><field name="company_id" eval="False"/>
+    </record>
+    <record id="view_advance_account" model="ir.ui.view">
+        <field name="name">hcm.advance.account.form</field>
+        <field name="model">hcm.advance.account</field>
+        <field name="arch" type="xml">
+            <form>
+                <p class="text-muted">Cukup sekali. Pilihannya disimpan di Kebijakan SDM dan dipakai untuk kasbon berikutnya.</p>
+                <group>
+                    <field name="advance_id" invisible="1"/><field name="company_id" invisible="1"/>
+                    <field name="journal_id" options="{'no_create': True}"/>
+                    <field name="account_id" options="{'no_create': True}" placeholder="Buat akun baru: Piutang Kasbon Karyawan"/>
+                </group>
+                <footer>
+                    <button name="action_apply" type="object" string="Simpan dan Bayarkan" class="btn-primary"/>
+                    <button special="cancel" string="Batal" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

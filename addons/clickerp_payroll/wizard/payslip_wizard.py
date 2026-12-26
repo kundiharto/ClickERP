@@ -9,6 +9,12 @@ from odoo.tools import BinaryBytes
 from odoo.tools.misc import format_date, formatLang
 
 
+def _plain_text(value):
+    """Teks yang tampak seperti rumus tidak dijalankan program lembar kerja. Hanya untuk teks; jumlah uang tidak disentuh."""
+    value = str(value or '')
+    return "'" + value if value.lstrip()[:1] in ('=', '+', '-', '@') or value[:1] in ('\t', '\r') else value
+
+
 class HrPayslipRunWizard(models.TransientModel):
     _name = 'hr.payslip.run.wizard'
     _description = 'Buat Pay Run'
@@ -133,7 +139,7 @@ class HrPayslipPayWizard(models.TransientModel):
         wr.writerow(['Karyawan', 'Bank', 'No. Rekening', 'Pemilik Rekening', 'Jumlah', 'Referensi'])
         for lead, _slips, net, _held in payable:
             acc = lead.bank_account_id
-            wr.writerow([lead.employee_id.name, acc.bank_name or '', acc.account_number or '', acc.holder_name or '', '%.2f' % net, lead.number or lead.name])
+            wr.writerow([*map(_plain_text, [lead.employee_id.name, acc.bank_name, acc.account_number, acc.holder_name]), '%.2f' % net, _plain_text(lead.number or lead.name)])
         self.write({
             'file': BinaryBytes(buf.getvalue().encode(), 'transfer_gaji.csv'), 'filename': 'transfer_gaji.csv',
             'skipped_note': '\n'.join(notes) or False})

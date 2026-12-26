@@ -16,7 +16,7 @@
                             <div><span class="text-muted">Karyawan:</span> <field name="slip_count"/></div>
                             <div><span class="text-muted">Total Biaya:</span> <field name="total_cost"/></div>
                             <div><span class="text-muted">Neto:</span> <field name="total_net"/></div>
-                            <div class="text-warning" t-if="record.warning_count.raw_value"><i class="oi" data-icon="warning"/> <field name="warning_count"/> peringatan</div>
+                            <div class="text-warning" t-if="record.warning_count.raw_value"><i class="oi" data-icon="warning" title="Peringatan"/> <field name="warning_count"/> peringatan</div>
                         </div>
                         <div class="mt-2 d-flex gap-2">
                             <button t-if="record.state.raw_value == 'draft'" name="action_open_slips" type="object" class="btn btn-sm btn-secondary">Lanjutkan</button>

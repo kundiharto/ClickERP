@@ -10,6 +10,8 @@ Data karyawan, absensi, cuti, penggajian, penilaian, dan kinerja kerja. Data pri
 | [Waktu Kerja](#waktu-kerja) | Mesin absen, koreksi absen, libur, hak cuti, dan pengganti selama cuti. |
 | [Payroll](#payroll) | Struktur gaji, slip gaji, pay run, dan jurnal. |
 | [Kebijakan Penggajian](#kebijakan-penggajian) | Aturan perusahaan untuk lembur, terlambat, tidak hadir, uang harian, dan kirim slip. |
+| [Kendali Penggajian](#kendali-penggajian) | Pemeriksaan dua orang, kejanggalan, penjelasan slip, kasbon, dan batas pengeluaran. |
+| [Komisi Penjualan](#komisi-penjualan) | Komisi dari faktur yang sudah lunas, sampai masuk ke slip gaji. |
 | [Payroll Indonesia](#payroll-indonesia) | BPJS, PPh 21, dan THR di atas Payroll. |
 | [Penilaian kinerja](#penilaian-kinerja) | Siklus penilaian, sasaran, dan umpan balik 360°. |
 | [Kinerja Kerja](#kinerja-kerja) | SLA, nilai kinerja, beban kerja, dan hambatan proses. |
@@ -195,6 +197,74 @@ Tidak ada yang berubah pada slip gaji sampai Anda mengklik **Berlakukan**. Pemas
 - Rumus yang sangat khusus tetap dibuat di **Aturan Gaji**. Tarif BPJS dan PPh 21 tetap di **Parameter Aturan**.
 - **Baru diuji dengan data contoh.** Minta konsultan memeriksa aturan lembur dan potongan sebelum dipakai menggaji sungguhan.
 - Pengiriman email belum dicoba lewat server email sungguhan.
+
+## Kendali Penggajian
+
+`clickerp_hcm_payroll` — Gaji diperiksa sebelum dibayar, dan setiap angkanya bisa dijelaskan.
+
+**Letak:** Payroll ▸ Slip Gaji ▸ Kejanggalan dan Kasbon · Payroll ▸ Konfigurasi ▸ Gaji ▸ Pemeriksaan Tarif · Karyawan ▸ Konfigurasi ▸ Kebijakan SDM ▸ Penggajian
+
+Cara menggajian tidak berubah sampai **Gaji Diperiksa Orang Lain Sebelum Dikunci** dinyalakan di Kebijakan SDM.
+
+**Setelah dinyalakan**
+
+1. Hitung pay run seperti biasa. **Kejanggalan** menyebut apa yang ganjil, dari mana datanya, dan cara membereskannya.
+2. Klik **Kirim untuk Diperiksa**. Penyetujunya mendapat kegiatan.
+3. Orang lain menyetujui, lalu gajinya terkunci. Penyiapnya tidak bisa menyetujui sendiri.
+
+**Yang diperiksa sebelum gaji dikunci**
+
+- Slip ganda, gaji minus, dan gaji bersih yang berubah jauh dari bulan lalu
+- Rekening kosong, baru diganti, atau masih menunggu persetujuan
+- Lembur dan cuti yang belum diputuskan, serta karyawan tanpa absensi
+- Tarif pajak dan BPJS yang belum diperiksa Manajer Keuangan
+- Barang kantor atau kasbon karyawan yang keluar
+- Komisi yang belum dikunci
+
+**“Kenapa angka gaji saya seperti ini?”** Di slipnya, karyawan bisa membuka asal setiap angka: dasar hitungannya, tarifnya, dan hari kerjanya.
+
+**Kasbon.** Karyawan mengajukan dari Kepegawaian Saya. Setelah disetujui dan uangnya dibayarkan, cicilannya dipotong sendiri dari slip gaji. Batas jumlah dan lamanya diatur di Kebijakan SDM.
+
+**Pengeluaran karyawan** tetap di Pengeluaran. Yang ditambahkan: wajib berbukti mulai jumlah tertentu, peringatan klaim ganda dan lewat batas jabatan, serta larangan menyetujui klaim sendiri.
+
+**Batasan saat ini**
+
+- Tarif pajak dan BPJS bawaannya hanya untuk mencoba. [Aturan hitungannya](../hcm/PAYROLL_RULES.md) menyebut apa yang harus dipastikan dulu.
+- Bila gaji tidak dijurnal, piutang kasbon di pembukuan tidak berkurang sendiri.
+- **Baru diuji dengan data contoh.** Bandingkan satu bulan dengan hitungan Anda sekarang sebelum dipakai.
+
+## Komisi Penjualan
+
+`clickerp_hcm_commission` — Komisi dari uang yang sudah diterima, bukan dari penawaran atau piutang.
+
+**Letak:** Payroll ▸ Komisi · Payroll ▸ Konfigurasi ▸ Gaji ▸ Skema Komisi
+
+**Cara memakai**
+
+1. Buat **Skema Komisi**: siapa yang memakainya, dihitung dari apa, dan berapa persen. Tarifnya bisa bertingkat.
+2. Komisi bulan lalu disiapkan sendiri setiap hari. Periksa di **Komisi Bulanan**, lalu klik **Kirim untuk Diperiksa**.
+3. Orang lain mengklik **Setujui dan Kunci**. Jumlahnya masuk ke slip gaji berikutnya.
+
+**Yang bisa diatur**
+
+| Bagian | Pilihan |
+|---|---|
+| Dihitung dari | Uang yang sudah diterima, atau margin dari faktur yang sudah dibayar |
+| Untuk penjualan | Semua, pelanggan baru, pelanggan lama, atau dukungan teknis |
+| Bertingkat | Tiap bagian memakai tarif tingkatnya, atau seluruhnya memakai tarif yang tercapai |
+| Penyetuju | Peran atau orang tertentu di Kebijakan SDM |
+
+- **Dikerjakan beberapa orang?** Isi **Pembagian Komisi** pada fakturnya. Tanpa itu, komisinya penuh untuk penjual di faktur.
+- **Barang diretur setelah komisinya dibayar?** Komisinya ditarik kembali di bulan berikutnya, sebanding nilainya. Bila hasilnya minus, sisanya dibawa ke bulan depan dan tidak memotong gaji pokok.
+- **Modal barang belum pasti?** Komisinya ditahan sampai Manajer Keuangan memastikannya, bukan dihitung nol.
+- **Satu faktur tidak bisa dibayar dua kali** untuk orang yang sama.
+- Penerima komisi melihat rinciannya sendiri di Kepegawaian Saya setelah dikunci, dan tidak bisa menyetujuinya.
+
+**Batasan saat ini**
+
+- Komisi diakui saat faktur lunas penuh. Uang muka dan cicilan belum menghasilkan komisi.
+- Skema yang sudah dipakai tidak bisa diubah; akhiri, lalu buat yang baru.
+- Baru diuji dengan data contoh.
 
 ## Payroll Indonesia
 

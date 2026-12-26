@@ -3,7 +3,7 @@
 <img src="docs/assets/hero.svg" alt="ClickERP: ERP yang menunjukkan langkah berikutnya" width="100%">
 
 <img alt="Status: pengembangan aktif" src="https://img.shields.io/badge/Status-pengembangan%20aktif-6552c8?style=flat-square">
-<img alt="Modul: 76" src="https://img.shields.io/badge/Modul-76-6552c8?style=flat-square">
+<img alt="Modul: 78" src="https://img.shields.io/badge/Modul-78-6552c8?style=flat-square">
 <img alt="Tes otomatis: 1.800+" src="https://img.shields.io/badge/Tes%20otomatis-1.800%2B-1d7a5c?style=flat-square">
 <img alt="Bahasa: Indonesia" src="https://img.shields.io/badge/Bahasa-Indonesia-3a62c8?style=flat-square">
 <img alt="Lisensi: LGPL-3" src="https://img.shields.io/badge/Lisensi-LGPL--3-5f6377?style=flat-square">
@@ -49,7 +49,7 @@ Desember 2026:
 
 ## Aplikasi
 
-76 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
+78 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
 
 <details open>
 <summary><b>💰&nbsp; Keuangan dan akuntansi</b> · 15 modul</summary>
@@ -134,7 +134,7 @@ Desember 2026:
 </details>
 
 <details>
-<summary><b>👥&nbsp; Sumber daya manusia</b> · 6 modul</summary>
+<summary><b>👥&nbsp; Sumber daya manusia</b> · 8 modul</summary>
 <br>
 
 | Modul | Fungsi | Dokumen |
@@ -143,6 +143,8 @@ Desember 2026:
 | **Waktu Kerja**<br><sub><code>clickerp_hcm_time</code></sub> | Impor mesin absen, koreksi absen, libur, hak cuti, dan pengganti selama cuti | [Baca](docs/modul/sdm.md#waktu-kerja) |
 | **Payroll**<br><sub><code>clickerp_payroll</code></sub> | Struktur gaji, slip gaji, pay run, dan jurnal | [Baca](docs/modul/sdm.md#payroll) |
 | **Kebijakan Penggajian**<br><sub><code>clickerp_payroll_policy</code></sub> | Lembur, terlambat, tidak hadir, uang harian, dan slip lewat email menurut aturan Anda | [Baca](docs/modul/sdm.md#kebijakan-penggajian) |
+| **Kendali Penggajian**<br><sub><code>clickerp_hcm_payroll</code></sub> | Pemeriksaan dua orang, kejanggalan, penjelasan angka slip, kasbon, dan batas pengeluaran | [Baca](docs/modul/sdm.md#kendali-penggajian) |
+| **Komisi Penjualan**<br><sub><code>clickerp_hcm_commission</code></sub> | Komisi dari faktur yang sudah lunas, bertingkat, bisa dibagi, dan ditarik kembali saat retur | [Baca](docs/modul/sdm.md#komisi-penjualan) |
 | **Penilaian Kinerja**<br><sub><code>clickerp_appraisals</code></sub> | Siklus penilaian, sasaran, umpan balik 360° | [Baca](docs/modul/sdm.md#penilaian-kinerja) |
 | **Kinerja Kerja**<br><sub><code>clickerp_performance</code></sub> | SLA, nilai kinerja, beban kerja, dan peta hambatan dari dokumen yang sudah ada | [Baca](docs/modul/sdm.md#kinerja-kerja) |
 

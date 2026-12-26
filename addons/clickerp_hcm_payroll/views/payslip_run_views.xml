@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_payslip_run_form" model="ir.ui.view">
+        <field name="name">hr.payslip.run.form.control</field>
+        <field name="model">hr.payslip.run</field>
+        <field name="inherit_id" ref="clickerp_payroll.view_payslip_run_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[1]" position="before">
+                <field name="can_approve_pay" invisible="1"/>
+                <field name="pay_controlled" invisible="1"/>
+                <field name="review_state" invisible="1"/>
+                <button name="action_send_review" type="object" string="Kirim untuk Diperiksa" class="btn-primary" groups="clickerp_payroll.group_payroll_user" invisible="not pay_controlled or state != 'draft' or review_state not in ('draft', 'simulated')"/>
+                <button name="action_approve_pay" type="object" string="Setujui Gaji" class="btn-primary" invisible="review_state != 'under_review' or not can_approve_pay"/>
+                <button name="action_lock_pay" type="object" string="Kunci" class="btn-primary" invisible="review_state != 'approved' or not can_approve_pay"/>
+                <button name="action_withdraw" type="object" string="Tarik untuk Diperbaiki" invisible="state != 'draft' or review_state not in ('under_review', 'approved')"/>
+                <button name="action_find" type="object" string="Cari Kejanggalan" invisible="state != 'draft' or review_state == 'draft'"/>
+            </xpath>
+            <xpath expr="//header/button[@name='action_generate_slips']" position="attributes"><attribute name="invisible">state != 'draft' or review_state in ('under_review', 'approved')</attribute></xpath>
+            <xpath expr="//header/button[@name='action_recompute']" position="attributes"><attribute name="invisible">state != 'draft' or review_state in ('under_review', 'approved')</attribute></xpath>
+            <xpath expr="//header/button[@name='action_validate']" position="attributes"><attribute name="invisible">state != 'draft' or pay_controlled</attribute></xpath>
+            <xpath expr="//header/button[@name='action_draft']" position="attributes"><attribute name="invisible">state != 'validated' or locked_by_id</attribute></xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_findings" type="object" class="oe_stat_button" icon="error" invisible="not blocker_count and not question_count">
+                    <div class="o_stat_info"><span class="o_stat_value"><field name="blocker_count"/> / <field name="question_count"/></span><span class="o_stat_text">Menghalangi / Dijelaskan</span></div>
+                </button>
+            </xpath>
+            <xpath expr="//field[@name='total_net']" position="after">
+                <field name="prepared_by_id" invisible="not prepared_by_id"/>
+                <field name="pay_approved_by_id" invisible="not pay_approved_by_id"/>
+                <field name="locked_by_id" invisible="not locked_by_id"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_payslip_run_kanban" model="ir.ui.view">
+        <field name="name">hr.payslip.run.kanban.control</field>
+        <field name="model">hr.payslip.run</field>
+        <field name="inherit_id" ref="clickerp_payroll.view_payslip_run_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_validate']" position="attributes"><attribute name="t-if">record.state.raw_value == 'draft' and !record.pay_controlled.raw_value</attribute></xpath>
+            <xpath expr="//field[@name='currency_id']" position="after"><field name="pay_controlled" invisible="1"/></xpath>
+        </field>
+    </record>
+    <record id="view_payslip_run_list" model="ir.ui.view">
+        <field name="name">hr.payslip.run.list.control</field>
+        <field name="model">hr.payslip.run</field>
+        <field name="inherit_id" ref="clickerp_payroll.view_payslip_run_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='state']" position="after"><field name="review_state" widget="badge" optional="hide"/></xpath>
+        </field>
+    </record>
+</odoo>

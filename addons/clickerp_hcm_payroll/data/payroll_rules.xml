@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <function model="hcm.policy" name="_fill_new_roles">
+            <value>approve_payroll</value>
+            <value>verify_rule</value>
+            <value>approve_advance</value>
+        </function>
+        <record id="rule_tax_allowance" model="hr.salary.rule">
+            <field name="name">Tunjangan PPh 21</field>
+            <field name="code">TUNJ_PPH</field>
+            <field name="sequence">7</field>
+            <field name="struct_id" ref="clickerp_payroll_id.structure_id_monthly"/>
+            <field name="category_id" ref="clickerp_payroll.categ_alw"/>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = tax_allowance</field>
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = version.l10n_id_tax_method == 'gross_up'</field>
+            <field name="appears_on_payslip">nonzero</field>
+        </record>
+        <record id="rule_tax_borne" model="hr.salary.rule">
+            <field name="name">PPh 21 Ditanggung Perusahaan</field>
+            <field name="code">PPH21_DTP</field>
+            <field name="sequence">81</field>
+            <field name="struct_id" ref="clickerp_payroll_id.structure_id_monthly"/>
+            <field name="category_id" ref="clickerp_payroll.categ_ded"/>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = -result_rules['PPH21'].total</field>
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = version.l10n_id_tax_method == 'nett'</field>
+            <field name="appears_on_employee_cost" eval="True"/>
+            <field name="appears_on_payslip">nonzero</field>
+        </record>
+        <record id="rule_advance" model="hr.salary.rule">
+            <field name="name">Cicilan Kasbon</field>
+            <field name="code">CICILAN_KASBON</field>
+            <field name="sequence">91</field>
+            <field name="struct_id" ref="clickerp_payroll_id.structure_id_monthly"/>
+            <field name="category_id" ref="clickerp_payroll.categ_ded"/>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = -inputs['CICILAN_KASBON'].amount</field>
+            <field name="input_usage">both</field>
+            <field name="condition_select">input</field>
+            <field name="appears_on_payslip">nonzero</field>
+        </record>
+    </data>
+</odoo>

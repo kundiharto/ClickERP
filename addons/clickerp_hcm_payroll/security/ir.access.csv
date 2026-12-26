@@ -1,0 +1,20 @@
+id,name,model_id,group_id/id,operation,domain
+access_finding_user,Kejanggalan petugas gaji,hcm.payroll.finding,clickerp_payroll.group_payroll_user,ru,
+access_finding_reviewer,Kejanggalan pemeriksa,hcm.payroll.finding,base.group_user,ru,"[('payslip_id.reviewer_ids', 'in', user.ids)]"
+access_snapshot_user,Potret gaji petugas gaji,hcm.payroll.snapshot,clickerp_payroll.group_payroll_user,r,
+access_snapshot_reviewer,Potret gaji pemeriksa,hcm.payroll.snapshot,base.group_user,r,"[('payslip_id.reviewer_ids', 'in', user.ids)]"
+access_payslip_reviewer,Slip yang diperiksa,hr.payslip,base.group_user,r,"[('reviewer_ids', 'in', user.ids)]"
+access_payslip_line_reviewer,Baris slip yang diperiksa,hr.payslip.line,base.group_user,r,"[('slip_id.reviewer_ids', 'in', user.ids)]"
+access_payslip_wd_reviewer,Hari kerja slip yang diperiksa,hr.payslip.worked.days,base.group_user,r,"[('payslip_id.reviewer_ids', 'in', user.ids)]"
+access_payslip_input_reviewer,Input slip yang diperiksa,hr.payslip.input,base.group_user,r,"[('payslip_id.reviewer_ids', 'in', user.ids)]"
+access_payslip_run_reviewer,Pay run yang diperiksa,hr.payslip.run,base.group_user,r,"[('reviewer_ids', 'in', user.ids)]"
+access_advance_hr,Kasbon petugas SDM,hcm.cash.advance,hr.group_hr_user,crud,
+access_advance_payroll,Kasbon petugas gaji,hcm.cash.advance,clickerp_payroll.group_payroll_user,r,
+access_advance_account,Kasbon Keuangan,hcm.cash.advance,account.group_account_invoice,r,"[('state', 'in', ['approved', 'paid', 'done'])]"
+access_advance_self,Kasbon sendiri,hcm.cash.advance,base.group_user,crud,"[('employee_id.user_id', '=', user.id)]"
+access_advance_approver,Kasbon yang diputuskan,hcm.cash.advance,base.group_user,ru,"[('approver_ids', 'in', user.ids)]"
+access_parameter_verify,Tarif bagi pemeriksa,hr.rule.parameter.value,account.group_account_manager,ru,
+rule_finding_company,Kejanggalan multi-perusahaan,hcm.payroll.finding,,crud,"[('company_id', 'in', company_ids)]"
+rule_snapshot_company,Potret gaji multi-perusahaan,hcm.payroll.snapshot,,crud,"[('company_id', 'in', company_ids)]"
+rule_advance_company,Kasbon multi-perusahaan,hcm.cash.advance,,crud,"[('company_id', 'in', company_ids)]"
+access_advance_account_wizard,Kas dan akun kasbon,hcm.advance.account,account.group_account_manager,crud,

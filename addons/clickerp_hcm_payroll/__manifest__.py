@@ -1,0 +1,25 @@
+{
+    'name': 'ClickERP — Kendali Penggajian',
+    'summary': 'Pemeriksaan dua orang sebelum gaji dikunci, penemu kejanggalan, penjelasan angka slip, metode pajak, kasbon, dan batas pengeluaran',
+    'description': 'Menambah kendali di sekeliling Payroll yang sudah ada: angka aturan diperiksa Keuangan, kejanggalan ditemukan sebelum gajian, hasilnya disetujui orang lain '
+                   'lalu dikunci beserta potret datanya, dan setiap karyawan bisa membaca alasan di balik angka slipnya. Semua aturannya diatur di Kebijakan SDM.',
+    'version': '20.0.0.1.0',
+    'category': 'Human Resources',
+    'author': 'ClickERP',
+    'license': 'LGPL-3',
+    'depends': ['clickerp_hcm_time', 'clickerp_payroll_id', 'hr_expense'],
+    'data': [
+        'security/ir.access.csv',
+        'data/payroll_rules.xml',
+        'views/policy_views.xml',
+        'views/regulation_views.xml',
+        'views/finding_views.xml',
+        'views/payslip_views.xml',
+        'views/payslip_run_views.xml',
+        'views/snapshot_views.xml',
+        'views/advance_views.xml',
+        'views/menus.xml',
+        'data/guide.xml',
+    ],
+    'installable': True,
+}

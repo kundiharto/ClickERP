@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_plan_list" model="ir.ui.view">
+        <field name="name">hcm.commission.plan.list</field>
+        <field name="model">hcm.commission.plan</field>
+        <field name="arch" type="xml">
+            <list><field name="name"/><field name="kind"/><field name="basis"/><field name="date_from"/><field name="date_to"/><field name="company_id" groups="base.group_multi_company" optional="hide"/></list>
+        </field>
+    </record>
+    <record id="view_plan_form" model="ir.ui.view">
+        <field name="name">hcm.commission.plan.form</field>
+        <field name="model">hcm.commission.plan</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <field name="locked_count" invisible="1"/><field name="currency_id" invisible="1"/>
+                    <div class="oe_title"><label for="name"/><h1><field name="name" placeholder="Misalnya Komisi Sales 2026"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="employee_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                            <field name="job_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                            <field name="kind" readonly="locked_count"/>
+                            <field name="basis" widget="radio" readonly="locked_count"/>
+                        </group>
+                        <group>
+                            <field name="date_from" readonly="locked_count"/>
+                            <field name="date_to"/>
+                            <field name="tier_mode" widget="radio" readonly="locked_count"/>
+                            <field name="prorate" readonly="locked_count"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="locked_count"/>
+                        </group>
+                    </group>
+                    <field name="tier_ids" readonly="locked_count"><list editable="bottom"><field name="amount_from"/><field name="rate"/><field name="currency_id" column_invisible="1"/></list></field>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_plan" model="ir.actions.act_window">
+        <field name="name">Skema Komisi</field>
+        <field name="res_model">hcm.commission.plan</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Belum ada skema komisi</p><p>Isi siapa yang memakainya dan tarifnya. Komisi bulan lalu lalu dihitung sendiri.</p></field>
+    </record>
+</odoo>

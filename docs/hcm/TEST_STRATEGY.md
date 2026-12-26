@@ -12,6 +12,8 @@ Yang diuji otomatis, cara menjalankannya, dan yang belum pernah dicoba di kondis
 | Kepegawaian Saya, termasuk mencoba data orang lain | `clickerp_hcm_time/tests/test_my_space.py` |
 | Pengalihan pekerjaan lintas modul, peran, dashboard, Insights | `clickerp_roles/tests/test_hcm.py` |
 | Rantai pengganti dan pengganti melingkar | `clickerp_approvals/tests` |
+| Pemisahan tugas, kejanggalan, tarif, potret gaji, kasbon, klaim biaya | `clickerp_hcm_payroll/tests` |
+| Tingkat komisi, pembagian, retur, penahanan, faktur yang tidak terbayar dua kali | `clickerp_hcm_commission/tests` |
 
 Setiap aturan diuji dari dua sisi: yang boleh dan yang ditolak. Semua data ujinya fiktif.
 
@@ -24,6 +26,7 @@ odoo -d basis_uji -u clickerp_hcm,clickerp_hcm_time --test-enable --test-tags /c
 ## Belum dicoba di kondisi nyata
 
 - Berkas dari mesin absen sungguhan.
+- Gaji dan komisi perusahaan yang sebenarnya. Tarif di tes hanya memeriksa cara hitungnya, bukan kebenaran peraturannya.
 - Menyandikan database perusahaan yang besar.
 - Lokasi absen dari ponsel di lapangan.
 - Pengiriman email lewat server email sungguhan.

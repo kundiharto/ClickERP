@@ -500,6 +500,15 @@ add_fact('hcm.asset.handover', 'due', 'Harus kembali', 'date', path='date_due')
 add_subject('hr.expense', label='Pengeluaran Karyawan', domain='people', base=[('state', 'in', ('draft', 'submitted', 'approved'))], amount='total', people={
     'owner': lambda r: r.employee_id.user_id, 'approver': lambda r: r.manager_id})
 add_fact('hr.expense', 'total', 'Nilai', 'money', path='total_amount')
+add_fact('hr.expense', 'status', 'Status', 'selection', path='state')
+add_fact('hr.expense', 'waiting', 'Umur klaim (hari)', 'days', compute=each(lambda r: days_since(r, r.create_date)))
+add_subject('hr.payslip.run', label='Pay Run', domain='people', base=[('state', '=', 'draft')])
+add_fact('hr.payslip.run', 'blockers', 'Kejanggalan yang menghalangi', 'number', path='blocker_count')
+add_subject('hcm.commission.period', label='Komisi Bulanan', domain='people', base=[('state', '=', 'review')], people={'approver': lambda r: r.approver_ids})
+add_fact('hcm.commission.period', 'people', 'Jumlah penerima', 'number', compute=each(lambda r: len(r.sudo().statement_ids)))
+# Nilai gaji sengaja tidak menjadi fakta: kartunya tampil di luar halaman yang dijaga.
+add_subject('hr.payslip', label='Slip Gaji', domain='people', name=lambda r: 'Slip gaji ' + r._get_pay_period_label(), base=[('state', 'in', ('validated', 'paid')), ('refund_of_id', '=', False)], people={'owner': lambda r: r.employee_id.user_id})
+add_fact('hr.payslip', 'published', 'Terbit sejak (hari)', 'days', compute=each(lambda r: days_since(r, r.sudo().locked_at or r.write_date)))
 
 # ---------------------------------------------------------------------- pekerjaan terukur (SLA)
 def similar_jobs(records):

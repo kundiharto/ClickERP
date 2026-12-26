@@ -4,7 +4,7 @@
 
 Dibaca dari registry menu, aksi, izin, dan tampilan pada server uji berisi semua modul, lalu dicocokkan dengan berkas sumbernya. Terlihat atau tidaknya sebuah menu diuji dengan satu pengguna contoh per paket peran pada pengaturan bawaan. Yang diperiksa adalah menu, izin, dan tombol; isi alurnya baru dijalankan untuk temuan P0 dan tiga artikel pilot.
 
-**767 menu yang membuka layar** dari 130 modul, 708 alamat berbeda: 600 `active`, 14 `partial`, 153 `disabled`.
+**775 menu yang membuka layar** dari 132 modul, 716 alamat berbeda: 608 `active`, 14 `partial`, 153 `disabled`.
 
 - `active`: tampil untuk sedikitnya satu peran pada pengaturan bawaan. `partial`: layarnya ada, tetapi sebagian fungsinya belum ada atau belum terbukti; alasannya di kolom Catatan.
 - `disabled`: menunya ada di kode, tetapi tertutup oleh opsi fitur, mode pengembang, atau diarsipkan.
@@ -358,15 +358,18 @@ Bekerja di layar modul lain atau di belakang layar.
 |---|---|---|---|---|---|---|
 | Dashboard | `/odoo/action-clickerp_payroll.action_dashboard` | active | Staf SDM, Manajer SDM, Administrator ClickERP | Baru | `addons/clickerp_payroll/views/warning_views.xml:3` | - |
 | Karyawan ▸ Karyawan | `/odoo/action-clickerp_payroll.action_payroll_employees` | active | Staf SDM, Manajer SDM, Administrator ClickERP | Baru, Undang, Rencana Peluncuran | `odoo/addons/hr/views/hr_employee_views.xml:526` | - |
-| Slip Gaji ▸ Pay Run | `/odoo/action-clickerp_payroll.action_payslip_run` | active | Staf SDM, Manajer SDM, Direktur atau Pemilik, +1 | Baru, Minta Persetujuan, Tambah Karyawan, Hitung Ulang Slip, Validasi | `addons/clickerp_payroll/views/payslip_run_views.xml:3` | - |
-| Slip Gaji ▸ Slip Gaji | `/odoo/action-clickerp_payroll.action_payslip` | partial | Staf SDM, Manajer SDM, Direktur atau Pemilik, +1 | Baru, Hitung, Validasi, Bayar, Perbarui Slip Gaji | `addons/clickerp_payroll/views/payslip_views.xml:3` | Karyawan belum punya menu untuk membuka slipnya sendiri. |
+| Slip Gaji ▸ Pay Run | `/odoo/action-clickerp_payroll.action_payslip_run` | active | Staf SDM, Manajer SDM, Direktur atau Pemilik, +1 | Baru, Minta Persetujuan, Kirim untuk Diperiksa, Setujui Gaji, Kunci | `addons/clickerp_payroll/views/payslip_run_views.xml:3` | - |
+| Slip Gaji ▸ Slip Gaji | `/odoo/action-clickerp_payroll.action_payslip` | partial | Staf SDM, Manajer SDM, Direktur atau Pemilik, +1 | Baru, Kirim untuk Diperiksa, Setujui Gaji, Kunci, Tarik untuk Diperbaiki | `addons/clickerp_payroll/views/payslip_views.xml:3` | Karyawan belum punya menu untuk membuka slipnya sendiri. |
 | Slip Gaji ▸ Penyesuaian Slip Gaji | `/odoo/action-clickerp_payroll.action_attachment` | partial | Staf SDM, Manajer SDM, Direktur atau Pemilik, +1 | Baru, Selesai, Berjalan | `addons/clickerp_payroll/views/attachment_views.xml:3` | THR dan sisa kasbon tidak dihitung; jumlahnya diketik. Lembur dihitung lewat Kebijakan Penggajian bila diberlakukan. |
+| Slip Gaji ▸ Kejanggalan | `/odoo/action-clickerp_hcm_payroll.action_finding` | active | Staf SDM, Manajer SDM, Direktur atau Pemilik, +1 | Baru, Terima Penjelasannya, Buka Sumbernya, Buka Lagi | `addons/clickerp_hcm_payroll/views/finding_views.xml:3` | - |
+| Slip Gaji ▸ Kasbon | `/odoo/action-clickerp_hcm_payroll.action_advance` | active | Staf SDM, Manajer SDM, Direktur atau Pemilik, +1 | Baru, Ajukan, Setujui, Tolak, Bayarkan | `addons/clickerp_hcm_payroll/views/advance_views.xml:3` | - |
 | Slip Gaji ▸ Mulai Pay Run | `/odoo/action-clickerp_payroll.action_run_wizard` | partial | Staf SDM, Manajer SDM, Administrator ClickERP | Baru | `addons/clickerp_payroll/wizard/payslip_wizard_views.xml:3` | Karyawan yang sudah diarsipkan ikut pay run bulan terakhirnya bila kontraknya punya tanggal akhir. |
-| Cuti | `/odoo/action-clickerp_payroll.action_payroll_leaves` | active | Staf SDM, Manajer SDM, Administrator ClickERP | Baru, Setujui, Validasi, Kembali ke Persetujuan, Tolak | `odoo/addons/hr_holidays/views/hr_leave_views.xml:734` | - |
+| Cuti | `/odoo/action-clickerp_payroll.action_payroll_leaves` | active | Staf SDM, Manajer SDM, Direktur atau Pemilik, +1 | Baru, Setujui, Validasi, Kembali ke Persetujuan, Tolak | `odoo/addons/hr_holidays/views/hr_leave_views.xml:734` | - |
 | Laporan ▸ Slip Gaji ▸ Slip Gaji | `/odoo/action-clickerp_payroll.action_report_payslip_lines` | active | Staf SDM, Manajer SDM, Direktur atau Pemilik, +1 | - | `addons/clickerp_payroll/views/report_views.xml:9` | - |
 | Laporan ▸ Slip Gaji ▸ Hari Kerja | `/odoo/action-clickerp_payroll.action_report_worked_days` | active | Staf SDM, Manajer SDM, Direktur atau Pemilik, +1 | - | `addons/clickerp_payroll/views/report_views.xml:43` | - |
 | Laporan ▸ Slip Gaji ▸ Input Lain | `/odoo/action-clickerp_payroll.action_report_inputs` | active | Staf SDM, Manajer SDM, Direktur atau Pemilik, +1 | - | `addons/clickerp_payroll/views/report_views.xml:60` | - |
 | Laporan ▸ Log ▸ Jejak Audit | `/odoo/action-clickerp_payroll.action_audit_trail` | active | Manajer SDM, Administrator ClickERP | Baru | `addons/clickerp_payroll/views/report_views.xml:70` | - |
+| Laporan ▸ Log ▸ Potret Gaji | `/odoo/action-clickerp_hcm_payroll.action_snapshot` | active | Manajer SDM, Administrator ClickERP | Baru | `addons/clickerp_hcm_payroll/views/snapshot_views.xml:3` | - |
 | Laporan ▸ Rekap Pajak Tahunan | `/odoo/action-clickerp_payroll_id.action_tax_recap` | active | Manajer SDM, Administrator ClickERP | Baru, Unduh Excel, Hitung Ulang | `addons/clickerp_payroll_id/views/tax_recap_views.xml:3` | - |
 | Konfigurasi ▸ Dashboard ▸ Peringatan | `/odoo/action-clickerp_payroll.action_warning` | active | Manajer SDM, Administrator ClickERP | Baru | `addons/clickerp_payroll/views/warning_views.xml:24` | - |
 | Konfigurasi ▸ Gaji ▸ Tipe Struktur | `/odoo/action-clickerp_payroll.action_structure_type` | active | Manajer SDM, Administrator ClickERP | Baru | `addons/clickerp_payroll/views/structure_views.xml:3` | - |
@@ -374,6 +377,8 @@ Bekerja di layar modul lain atau di belakang layar.
 | Konfigurasi ▸ Gaji ▸ Aturan | `/odoo/action-clickerp_payroll.action_salary_rule` | active | Manajer SDM, Administrator ClickERP | Baru | `addons/clickerp_payroll/views/salary_rule_views.xml:3` | - |
 | Konfigurasi ▸ Gaji ▸ Kategori Aturan | `/odoo/action-clickerp_payroll.action_category` | active | Manajer SDM, Administrator ClickERP | Baru | `addons/clickerp_payroll/views/structure_views.xml:81` | - |
 | Konfigurasi ▸ Gaji ▸ Parameter Aturan | `/odoo/action-clickerp_payroll.action_rule_parameter` | active | Manajer SDM, Administrator ClickERP | Baru | `addons/clickerp_payroll/views/salary_rule_views.xml:74` | - |
+| Konfigurasi ▸ Gaji ▸ Pemeriksaan Tarif | `/odoo/action-clickerp_hcm_payroll.action_tariff` | active | Manajer SDM, Administrator ClickERP | Baru | `addons/clickerp_hcm_payroll/views/regulation_views.xml:3` | - |
+| Konfigurasi ▸ Gaji ▸ Skema Komisi | `/odoo/action-clickerp_hcm_commission.action_plan` | active | Manajer SDM, Administrator ClickERP | Baru | `addons/clickerp_hcm_commission/views/plan_views.xml:3` | - |
 | Konfigurasi ▸ Manajemen Waktu ▸ Tipe Waktu | `/odoo/action-clickerp_payroll.action_time_type` | active | Manajer SDM, Administrator ClickERP | Baru | `odoo/addons/hr_work_entry/views/hr_work_entry_type_views.xml:33` | - |
 | Konfigurasi ▸ Manajemen Waktu ▸ Jadwal Kerja | `/odoo/action-clickerp_payroll.action_working_schedule` | active | Manajer SDM, Administrator ClickERP | Baru | `odoo/addons/resource/views/resource_calendar_views.xml:87` | - |
 | Konfigurasi ▸ Manajemen Waktu ▸ Hari Libur Perusahaan | `/odoo/action-clickerp_payroll.action_company_holidays` | active | Manajer SDM, Administrator ClickERP | Baru | `odoo/addons/resource/views/resource_calendar_leaves_views.xml:58` | - |
@@ -381,6 +386,9 @@ Bekerja di layar modul lain atau di belakang layar.
 | Konfigurasi ▸ Kebijakan Penggajian | `/odoo/action-clickerp_payroll_policy.action_policy` | active | Manajer SDM, Administrator ClickERP | Baru, Coba Hitung, Berlakukan, Ubah Mulai Bulan Depan, Hentikan | `addons/clickerp_payroll_policy/views/policy_views.xml:3` | - |
 | Kehadiran ▸ Pengajuan Lembur | `/odoo/action-clickerp_payroll_policy.action_overtime_all` | active | Staf SDM, Manajer SDM, Direktur atau Pemilik, +1 | Baru, Ajukan, Setujui, Tolak, Kembalikan ke Draf | `addons/clickerp_payroll_policy/views/overtime_views.xml:3` | - |
 | Kehadiran ▸ Terlambat dan Tidak Hadir | `/odoo/action-clickerp_payroll_policy.action_exception` | active | Staf SDM, Manajer SDM, Administrator ClickERP | Baru, Dipotong, Dinas Luar, Lupa Absen, Tidak Dipotong | `addons/clickerp_payroll_policy/views/attendance_exception_views.xml:3` | - |
+| Komisi ▸ Komisi Bulanan | `/odoo/action-clickerp_hcm_commission.action_period` | active | Staf SDM, Manajer SDM, Direktur atau Pemilik, +1 | Baru, Kirim untuk Diperiksa, Hitung Ulang, Setujui dan Kunci, Tarik untuk Diperbaiki | `addons/clickerp_hcm_commission/views/period_views.xml:3` | - |
+| Komisi ▸ Komisi per Karyawan | `/odoo/action-clickerp_hcm_commission.action_statement` | active | Staf SDM, Manajer SDM, Direktur atau Pemilik, +1 | Baru | `addons/clickerp_hcm_commission/views/period_views.xml:64` | - |
+| Komisi ▸ Pembagian Komisi | `/odoo/action-clickerp_hcm_commission.action_split` | active | Staf SDM, Manajer SDM, Administrator ClickERP | Baru | `addons/clickerp_hcm_commission/views/split_views.xml:3` | - |
 
 ### Maintenance
 
