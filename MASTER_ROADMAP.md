@@ -96,7 +96,7 @@ Panduan ditulis sekali di [docs/tutorials](docs/tutorials/README.md), dibaca di 
 
 | Gelombang | Isi | Keadaan |
 |---|---|---|
-| 0 | Peta 745 menu, 114 kasus, alat pemeriksa, halaman Pusat Panduan, tombol **?**, dan 3 kasus contoh | Selesai di cabang `feat/tutorials-framework-help-center`, belum digabung |
+| 0 | Peta 745 menu, 114 kasus, alat pemeriksa, halaman Pusat Panduan, tombol **?**, dan 3 kasus contoh | Selesai, dipasang 26 Desember 2026 |
 | 1 | Kasus harian (L1) untuk Penjualan, Admin Sales & CS, Finance, dan Gudang | Belum |
 | 2 | Rantai lintas peran, lalu kasus khusus (L3) | Belum |
 | 3 | Variasi (L2), kendali (L4), dan peran sisanya | Belum |
@@ -104,4 +104,4 @@ Panduan ditulis sekali di [docs/tutorials](docs/tutorials/README.md), dibaca di 
 
 ### Peluang penyederhanaan
 
-Lima yang terpenting sudah diperbaiki di cabang yang sama, belum digabung. Sisanya belum dikerjakan dan tidak memerlukan AI. Daftarnya disimpan di luar repo; [cara memakainya](docs/tutorials/README.md#daftar-peluang-disimpan-terpisah).
+Lima yang terpenting sudah diperbaiki dan dipasang. Sisanya belum dikerjakan dan tidak memerlukan AI. Daftarnya disimpan di luar repo; [cara memakainya](docs/tutorials/README.md#daftar-peluang-disimpan-terpisah).
