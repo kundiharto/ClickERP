@@ -13,7 +13,7 @@ from .common import NIK, HcmCase
 class TestLifecycle(HcmCase):
 
     def test_state_follows_the_data(self):
-        today = fields.Date.today()
+        today = self.today()
         self.assertEqual(self.staff.hcm_state, 'active')
         self.staff.contract_date_start = today + timedelta(days=3)
         self.assertEqual(self.staff.hcm_state, 'candidate')
@@ -50,7 +50,8 @@ class TestLifecycle(HcmCase):
     def test_history_survives_a_move(self):
         department = self.env['hr.department'].create({'name': 'Departemen Baru'})
         old = self.staff.version_id
-        self.staff.create_version({'date_version': fields.Date.today(), 'department_id': department.id})
+        self.staff.create_version({'date_version': fields.Date.today(),       # versi inti dibaca menurut hari UTC
+                                    'department_id': department.id})
         self.assertEqual(self.staff.department_id, department)
         self.assertFalse(old.department_id)
 
@@ -83,7 +84,7 @@ class TestLifecycle(HcmCase):
         with self.assertRaises(UserError):
             onboarding.state = 'done'
         person.write({'identification_id': '3170000101950005', 'birthday': '1995-01-01', 'private_phone': '081200009999', 'department_id': self.env['hr.department'].create({'name': 'D'}).id,
-                      'job_id': self.env['hr.job'].create({'name': 'J'}).id, 'parent_id': self.boss.id, 'contract_date_start': fields.Date.today(), 'user_id': self.env['res.users'].create({'name': 'P', 'login': 'pendatang_uji'}).id})
+                      'job_id': self.env['hr.job'].create({'name': 'J'}).id, 'parent_id': self.boss.id, 'contract_date_start': self.today(), 'user_id': self.env['res.users'].create({'name': 'P', 'login': 'pendatang_uji'}).id})
         person.sudo().employee_type_id = self.env.ref('clickerp_hcm.employee_type_pkwtt')
         for code in ('identity', 'position', 'contract', 'account', 'schedule'):
             self.assertEqual(line[code].state, 'done', code)

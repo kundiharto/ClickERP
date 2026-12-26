@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_applicant_form" model="ir.ui.view">
+        <field name="name">hr.applicant.form.hcm</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_applicant_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='create_employee_from_applicant']" position="attributes">
+                <attribute name="string">Terima sebagai Karyawan</attribute>
+                <attribute name="class">btn-primary</attribute>
+                <attribute name="invisible">employee_id or not active or hcm_state != 'offering'</attribute>
+            </xpath>
+            <xpath expr="//header/button[@name='archive_applicant']" position="before">
+                <field name="hcm_state" invisible="1"/>
+                <button name="action_hcm_score" type="object" string="Isi Lembar Wawancara" invisible="not id or not active or hcm_state not in ('interview', 'technical_test')"/>
+            </xpath>
+            <xpath expr="//page[@name='application_details']" position="after">
+                <page string="Wawancara dan Penawaran" name="hcm_hiring">
+                    <group>
+                        <group string="Penawaran" groups="hr_recruitment.group_hr_recruitment_user">
+                            <field name="salary_proposed" string="Gaji yang Ditawarkan"/>
+                            <field name="hcm_start_date"/>
+                            <field name="hcm_offer_answer"/>
+                            <field name="hcm_missing" invisible="not hcm_missing"/>
+                        </group>
+                        <group string="Wawancara">
+                            <field name="hcm_card_count"/>
+                            <field name="hcm_score" invisible="not hcm_card_count" groups="hr_recruitment.group_hr_recruitment_user"/>
+                        </group>
+                    </group>
+                    <field name="hcm_scorecard_ids" readonly="1">
+                        <list>
+                            <field name="user_id"/>
+                            <field name="kind"/>
+                            <field name="score" invisible="state == 'draft'"/>
+                            <field name="recommendation" invisible="state == 'draft'"/>
+                            <field name="summary"/>
+                            <field name="state" widget="badge" decoration-warning="state == 'draft'" decoration-success="state == 'submitted'"/>
+                        </list>
+                    </field>
+                    <button name="action_hcm_read_cv" type="object" string="Draf Ringkasan CV" class="btn-link" groups="hr_recruitment.group_hr_recruitment_user"/>
+                    <p class="text-muted mt-2">Nilai wawancara membantu membandingkan. Menerima atau menolak pelamar tetap keputusan orang.</p>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_stage_form" model="ir.ui.view">
+        <field name="name">hr.recruitment.stage.form.hcm</field>
+        <field name="model">hr.recruitment.stage</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_recruitment_stage_form"/>
+        <field name="arch" type="xml">
+            <field name="hired_stage" position="before"><field name="hcm_kind"/></field>
+        </field>
+    </record>
+    <record id="view_refuse_reason_list" model="ir.ui.view">
+        <field name="name">hr.applicant.refuse.reason.list.hcm</field>
+        <field name="model">hr.applicant.refuse.reason</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_applicant_refuse_reason_view_tree"/>
+        <field name="arch" type="xml">
+            <field name="name" position="after"><field name="hcm_withdrawn"/></field>
+        </field>
+    </record>
+</odoo>

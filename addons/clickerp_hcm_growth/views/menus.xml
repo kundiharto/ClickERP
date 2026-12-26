@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_workload" name="Radar Beban" parent="clickerp_performance.menu_team" action="action_workload" sequence="40"/>
+    <menuitem id="menu_manpower" name="Tambahan Orang" parent="clickerp_performance.menu_team" action="action_manpower" sequence="50"/>
+    <!-- Menu bawaan yang sudah memuat Sertifikasi dipakai ulang, supaya tidak ada dua kelompok keahlian -->
+    <record id="hr_skills.hr_skill_learning_menu" model="ir.ui.menu">
+        <field name="sequence">40</field>
+    </record>
+    <function model="hcm.policy" name="_name_learning_menu"/>
+    <menuitem id="menu_skill" name="Peta Keahlian" parent="hr_skills.hr_skill_learning_menu" action="action_skill" sequence="1"/>
+    <menuitem id="menu_training" name="Pelatihan" parent="hr_skills.hr_skill_learning_menu" action="action_training" sequence="2"/>
+    <menuitem id="menu_note" name="Penghargaan dan Peringatan" parent="clickerp_hcm.menu_records" action="action_note" sequence="50" groups="hr.group_hr_user"/>
+</odoo>

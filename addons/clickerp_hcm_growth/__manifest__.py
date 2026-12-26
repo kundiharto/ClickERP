@@ -1,0 +1,26 @@
+{
+    'name': 'ClickERP — Kinerja, Keahlian, dan Beban Kerja',
+    'summary': 'Penilaian berbobot yang mengakui data kurang, perjalanan karyawan, radar beban kerja, permintaan tenaga, peta keahlian, dan pelatihan',
+    'description': 'Menambah bobot dan bukti pada penilaian yang sudah ada, mengumpulkan perjalanan karyawan dalam satu daftar, membaca beban kerja dari catatan yang sudah berjalan, '
+                   'menunjuk keahlian yang hanya dikuasai satu orang, lalu mengusulkan pelatihannya. Radar beban adalah petunjuk pekerjaan, bukan penilaian kesehatan.',
+    'version': '20.0.0.1.0',
+    'category': 'Human Resources',
+    'author': 'ClickERP',
+    'license': 'LGPL-3',
+    'depends': ['clickerp_hcm_payroll', 'clickerp_performance', 'hr_skills'],
+    'data': [
+        'security/ir.access.csv',
+        'data/skill_type.xml',
+        'data/cron.xml',
+        'views/review_views.xml',
+        'views/workload_views.xml',
+        'views/manpower_views.xml',
+        'views/skill_views.xml',
+        'views/training_views.xml',
+        'views/journey_views.xml',
+        'views/policy_views.xml',
+        'views/menus.xml',
+        'data/guide.xml',
+    ],
+    'installable': True,
+}

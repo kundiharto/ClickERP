@@ -117,7 +117,7 @@ Product Intelligence menambah grup **PI — …** (Penjualan, Purchasing, Verifi
 
 **Kinerja Kerja** (`clickerp_performance`): setiap karyawan hanya melihat datanya sendiri. Atasan otomatis melihat bawahan langsung dan tidak langsung serta mengatur kapasitas timnya, dan kehilangan hak itu saat tidak lagi menjadi atasan; jangan mengisi grupnya manual. Staf SDM mengelola kapasitas dan kalender. Manajer SDM melihat seluruh perusahaan, menyetujui target, memutuskan koreksi, dan mengelola penilaian. Kebijakan dan penguncian periode ada pada Direktur atau Pemilik dan Administrator ClickERP. **Tidak ada yang bisa memutuskan koreksi untuk dirinya sendiri.** Tabel izinnya ada di [work-performance.md](work-performance.md#9-izin).
 
-**SDM Terpadu, Waktu Kerja, Kendali Penggajian, dan Komisi** (`clickerp_hcm`, `clickerp_hcm_time`, `clickerp_hcm_payroll`, `clickerp_hcm_commission`) tidak menambah kelompok peran baru. Haknya mengikuti peran yang ada dan bisa digeser di **Karyawan ▸ Konfigurasi ▸ Kebijakan SDM**:
+**SDM Terpadu dan modul turunannya** (`clickerp_hcm`, `clickerp_hcm_time`, `clickerp_hcm_payroll`, `clickerp_hcm_commission`, `clickerp_hcm_growth`, `clickerp_hcm_recruit`, `clickerp_hcm_insight`) tidak menambah kelompok peran baru. Haknya mengikuti peran yang ada dan bisa digeser di **Karyawan ▸ Konfigurasi ▸ Kebijakan SDM**:
 
 | Kemampuan | Bawaannya dipegang |
 |---|---|
@@ -131,6 +131,14 @@ Product Intelligence menambah grup **PI — …** (Penjualan, Purchasing, Verifi
 | Memeriksa tarif pajak dan BPJS | Manajer Keuangan atau Manajer SDM, selama bukan yang mengubahnya |
 | Memastikan dasar komisi yang masih perkiraan | Manajer Keuangan |
 | Mengubah Kebijakan SDM dan membaca Jejak Akses | Manajer SDM |
+| Melihat beban kerja, keahlian, dan pelatihan | Staf SDM dan Manajer SDM; atasan untuk timnya |
+| Mengajukan tambahan orang | Atasan dan bagian SDM |
+| Menyetujui tambahan orang dan simulasi tim | Manajer SDM, selama bukan pengajunya |
+| Menyesuaikan nilai penilaian | Manajer SDM, tidak pernah untuk diri sendiri |
+| Mengisi lembar wawancara | Pewawancara yang ditunjuk; hanya lembarnya sendiri |
+| Menerima pelamar sebagai karyawan | Pemegang peran Perekrutan yang juga mengurus data karyawan |
+| Membuka dan menutup survei | Manajer SDM. Hasilnya juga dibaca Staf SDM |
+| Membaca komentar survei | Manajer SDM. Jawaban mentahnya tidak bisa dibuka siapa pun lewat aplikasi |
 
 Asisten AI, Sambungan Aplikasi AI, dan WhatsApp tidak bisa membaca data modul ini.
 
@@ -156,4 +164,4 @@ Mencabut peran mencabut seluruh paketnya (diuji). Pengguna yang butuh hak tambah
 
 **Analitik** (`clickerp_pi_analytics`) tidak menambah grup. Dasbor Permintaan untuk Penjualan/Purchasing/Admin Produk; Sourcing dan semua angka margin hanya untuk **PI — Boleh Melihat Harga Beli & Margin**; bidang lain untuk semua pengguna PI. Angka dihitung dengan hak akses pengguna. Anomali kutipan dan margin tersembunyi dari analis tanpa hak biaya.
 
-**Dashboard** (`clickerp_dashboard`) tidak menambah grup. Sudut pandang mengikuti hak yang sudah dimiliki: Staf Penjualan dan Manajer Penjualan → Penjualan; Staf Pembelian → Pembelian; Staf Gudang → Gudang; Akuntan → Keuangan; Direktur atau Pemilik → Perusahaan, Penjualan, Keuangan, Pembelian, Gudang; Staf SDM → SDM; Administrator ClickERP → semuanya termasuk Perusahaan. Semua pengguna internal memiliki Ruang Kerja Saya; portal ditolak. Angka dihitung dengan hak akses pengguna.
+**Dashboard** (`clickerp_dashboard`) tidak menambah grup. Sudut pandang **Pimpinan SDM** hanya untuk Manajer SDM. Sudut pandang mengikuti hak yang sudah dimiliki: Staf Penjualan dan Manajer Penjualan → Penjualan; Staf Pembelian → Pembelian; Staf Gudang → Gudang; Akuntan → Keuangan; Direktur atau Pemilik → Perusahaan, Penjualan, Keuangan, Pembelian, Gudang; Staf SDM → SDM; Administrator ClickERP → semuanya termasuk Perusahaan. Semua pengguna internal memiliki Ruang Kerja Saya; portal ditolak. Angka dihitung dengan hak akses pengguna.

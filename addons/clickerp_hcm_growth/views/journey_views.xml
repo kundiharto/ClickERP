@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_journey_list" model="ir.ui.view">
+        <field name="name">hcm.journey.event.list</field>
+        <field name="model">hcm.journey.event</field>
+        <field name="arch" type="xml">
+            <list create="false" edit="false" delete="false">
+                <field name="date" width="120px"/>
+                <field name="kind" widget="badge" width="130px"/>
+                <field name="name"/>
+                <field name="detail"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_my_journey" model="ir.actions.server">
+        <field name="name">Perjalanan Saya</field>
+        <field name="model_id" ref="model_hcm_journey_event"/>
+        <field name="state">code</field>
+        <field name="code">action = model._open_for(env.user.employee_id)</field>
+    </record>
+
+    <record id="view_note_list" model="ir.ui.view">
+        <field name="name">hcm.employee.note.list</field>
+        <field name="model">hcm.employee.note</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="date"/>
+                <field name="employee_id"/>
+                <field name="kind" widget="badge" decoration-success="kind == 'achievement'" decoration-warning="kind == 'warning'"/>
+                <field name="level" optional="show"/>
+                <field name="name"/>
+                <field name="date_to" optional="show"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_note_form" model="ir.ui.view">
+        <field name="name">hcm.employee.note.form</field>
+        <field name="model">hcm.employee.note</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="employee_id"/>
+                            <field name="kind"/>
+                            <field name="level" invisible="kind != 'warning'"/>
+                            <field name="name" placeholder="Misalnya: penjualan terbaik semester ini"/>
+                        </group>
+                        <group>
+                            <field name="date"/>
+                            <field name="date_to" invisible="kind != 'warning'"/>
+                            <field name="attachment" filename="attachment_name"/>
+                            <field name="attachment_name" invisible="1"/>
+                        </group>
+                    </group>
+                    <field name="note" placeholder="Kejadiannya, dan kesepakatan sesudahnya"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_note" model="ir.actions.act_window">
+        <field name="name">Penghargaan dan Peringatan</field>
+        <field name="res_model">hcm.employee.note</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada penghargaan atau peringatan</p>
+            <p>Yang dicatat di sini terlihat oleh orangnya, atasannya, dan bagian SDM.</p>
+        </field>
+    </record>
+
+    <record id="view_employee_form" model="ir.ui.view">
+        <field name="name">hr.employee.form.growth</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_hcm_journey" type="object" class="oe_stat_button" icon="history" string="Perjalanan"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

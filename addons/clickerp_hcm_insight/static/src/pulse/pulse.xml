@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="clickerp_hcm_insight.PulseForm">
+        <div class="o_action o_hcm_pulse overflow-auto p-3">
+            <div class="mx-auto" style="max-width: 720px">
+                <t t-set="f" t-value="this.state.form"/>
+                <t t-if="this.state.sent or f.done">
+                    <div class="alert alert-success" role="status" t-out="this.state.sent ? 'Terima kasih. Jawaban Anda sudah masuk tanpa nama.' : 'Survei ini sudah Anda isi atau sudah ditutup.'"/>
+                    <button class="btn btn-primary" t-on-click="() => this.back()">Kembali</button>
+                </t>
+                <t t-else="">
+                    <h3 t-out="f.name"/>
+                    <p class="text-muted">Nama, waktu, dan perangkat Anda tidak disimpan bersama jawaban. Hasilnya baru terlihat setelah survei ditutup, dan hanya bila penjawabnya paling sedikit <t t-out="f.minimum"/> orang. Komentar dihapus <t t-out="f.days"/> hari setelahnya.</p>
+                    <fieldset t-foreach="f.questions" t-as="q" t-key="q.id" class="card mb-3">
+                        <div class="card-body">
+                            <legend class="fs-5" t-out="q.name"/>
+                            <div t-if="q.kind === 'scale'" class="d-flex flex-wrap gap-3">
+                                <label t-foreach="f.scale" t-as="s" t-key="s.value" class="d-flex align-items-center gap-1">
+                                    <input type="radio" class="form-check-input mt-0" t-att-name="'q' + q.id" t-att-checked="this.state.answers[q.id] === s.value" t-on-change="() => this.choose(q, s.value)"/>
+                                    <t t-out="s.label"/>
+                                </label>
+                            </div>
+                            <t t-else="">
+                                <textarea class="form-control" rows="3" maxlength="1000" t-att-aria-label="q.name" t-att-value="this.state.answers[q.id] || ''" t-on-input="(ev) => this.choose(q, ev.target.value)"/>
+                                <small class="text-muted">Boleh dikosongkan. Jangan menulis nama atau kejadian yang hanya Anda yang tahu.</small>
+                            </t>
+                        </div>
+                    </fieldset>
+                    <div t-if="this.state.error" class="alert alert-warning" role="alert" t-out="this.state.error"/>
+                    <button class="btn btn-primary" t-att-disabled="this.state.busy or this.missing" t-on-click="() => this.send()">Kirim Jawaban</button>
+                    <span t-if="this.missing" class="text-muted ms-2"><t t-out="this.missing"/> pertanyaan belum dijawab</span>
+                </t>
+            </div>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Panduan pengguna (standar: docs/STANDAR_PANDUAN_PENGGUNA.md) -->
+    <record id="guide_hcm_applicant_interview" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_recruit_applicant_interview</field>
+        <field name="model_id" search="[('model', '=', 'hr.applicant')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('hcm_state', 'in', ('interview', 'technical_test')), ('employee_id', '=', False)]</field>
+        <field name="level">action</field>
+        <field name="title">Nilai dengan kriteria yang sama</field>
+        <field name="body">Tiap pewawancara mengisi lembarnya sendiri, tanpa melihat lembar yang lain.</field>
+        <field name="steps">Klik “Isi Lembar Wawancara”.
+Setelah lembarnya terkirim, pindahkan ke tahap Penawaran.</field>
+        <field name="highlight_buttons">action_hcm_score</field>
+    </record>
+    <record id="guide_hcm_applicant_offer" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_recruit_applicant_offer</field>
+        <field name="model_id" search="[('model', '=', 'hr.applicant')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('hcm_state', '=', 'offering'), ('employee_id', '=', False)]</field>
+        <field name="level">action</field>
+        <field name="title">Isi penawaran dan jawabannya</field>
+        <field name="body">Karyawan dan langkah masuk kerjanya dibuat sekali klik. Gajinya belum aktif sampai kontraknya diisi.</field>
+        <field name="steps">Buka tab “Wawancara dan Penawaran”, lalu isi gaji, tanggal mulai, dan jawabannya.
+Klik “Terima sebagai Karyawan”.</field>
+        <field name="highlight_buttons">create_employee_from_applicant</field>
+    </record>
+    <record id="guide_hcm_applicant_hired" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_recruit_applicant_hired</field>
+        <field name="model_id" search="[('model', '=', 'hr.applicant')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('employee_id', '!=', False)]</field>
+        <field name="level">success</field>
+        <field name="title">Sudah menjadi karyawan</field>
+        <field name="body">Riwayat lamarannya tetap di sini. Lanjutkan di Karyawan, Masuk Kerja.</field>
+    </record>
+    <record id="guide_hcm_card_screen" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_recruit_card_screen</field>
+        <field name="model_id" search="[('model', '=', 'hcm.interview.scorecard')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada lembar wawancara</field>
+        <field name="body">Buka lamarannya, lalu klik “Isi Lembar Wawancara”.</field>
+    </record>
+    <record id="guide_hcm_card_draft" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_recruit_card_draft</field>
+        <field name="model_id" search="[('model', '=', 'hcm.interview.scorecard')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'draft')]</field>
+        <field name="level">action</field>
+        <field name="title">Isi semua kriteria</field>
+        <field name="body">Tulis yang dikatakan atau dikerjakan pelamar. Jangan menilai usia, agama, suku, atau status keluarga.</field>
+        <field name="steps">Pilih nilai tiap kriteria, lalu isi “Saran”.
+Klik “Kirim Penilaian”. Setelah itu lembarnya tidak berubah lagi.</field>
+        <field name="highlight_buttons">action_submit</field>
+    </record>
+    <record id="guide_hcm_card_done" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_recruit_card_done</field>
+        <field name="model_id" search="[('model', '=', 'hcm.interview.scorecard')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'submitted')]</field>
+        <field name="level">success</field>
+        <field name="title">Penilaian terkirim</field>
+        <field name="body">Perekrut melihatnya bersama lembar pewawancara lain.</field>
+    </record>
+</odoo>

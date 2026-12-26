@@ -4,7 +4,7 @@
 
 Dibaca dari registry menu, aksi, izin, dan tampilan pada server uji berisi semua modul, lalu dicocokkan dengan berkas sumbernya. Terlihat atau tidaknya sebuah menu diuji dengan satu pengguna contoh per paket peran pada pengaturan bawaan. Yang diperiksa adalah menu, izin, dan tombol; isi alurnya baru dijalankan untuk temuan P0 dan tiga artikel pilot.
 
-**775 menu yang membuka layar** dari 132 modul, 716 alamat berbeda: 608 `active`, 14 `partial`, 153 `disabled`.
+**784 menu yang membuka layar** dari 135 modul, 725 alamat berbeda: 617 `active`, 14 `partial`, 153 `disabled`.
 
 - `active`: tampil untuk sedikitnya satu peran pada pengaturan bawaan. `partial`: layarnya ada, tetapi sebagian fungsinya belum ada atau belum terbukti; alasannya di kolom Catatan.
 - `disabled`: menunya ada di kode, tetapi tertutup oleh opsi fitur, mode pengembang, atau diarsipkan.
@@ -323,14 +323,20 @@ Bekerja di layar modul lain atau di belakang layar.
 | Konfigurasi ▸ Tantangan ▸ Lencana | `/odoo/badges` | active | Manajer SDM, Administrator ClickERP | Baru, Hibah Badge ini | `odoo/addons/gamification/views/gamification_badge_views.xml:113` | - |
 | Konfigurasi ▸ Tantangan ▸ Tantangan | `/odoo/action-hr_gamification.challenge_list_action2` | active | Manajer SDM, Administrator ClickERP | Baru, Mulai Tantangan, Segarkan Tantangan, Kirimkan Laporan | `odoo/addons/gamification/views/gamification_challenge_views.xml:126` | - |
 | Konfigurasi ▸ Tantangan ▸ Gol Riwayat | `/odoo/action-hr_gamification.goals_menu_groupby_action2` | active | Manajer SDM, Administrator ClickERP | Baru, Mulai tujuan, Tujuan Tercapai, Tujuan Gagal, Atur ulang Penyelesaian | `odoo/addons/gamification/views/gamification_goal_views.xml:35` | - |
-| Learning ▸ Sertifikasi | `/odoo/action-hr_skills.action_server_hr_employee_skill_certification` | active | Staf SDM, Manajer SDM, Administrator ClickERP | - | `odoo/addons/hr_skills/views/hr_views.xml:617` | Aksi server: tujuannya ditentukan saat diklik. |
-| Learning ▸ Melatih Peserta | `/odoo/action-hr_skills.hr_resume_lines_training_action` | active | Staf SDM, Manajer SDM, Administrator ClickERP | Baru | `odoo/addons/hr_skills/views/hr_views.xml:244` | - |
+| Keahlian dan Pelatihan ▸ Sertifikasi | `/odoo/action-hr_skills.action_server_hr_employee_skill_certification` | active | Staf SDM, Manajer SDM, Administrator ClickERP | - | `odoo/addons/hr_skills/views/hr_views.xml:617` | Aksi server: tujuannya ditentukan saat diklik. |
+| Keahlian dan Pelatihan ▸ Melatih Peserta | `/odoo/action-hr_skills.hr_resume_lines_training_action` | active | Staf SDM, Manajer SDM, Administrator ClickERP | Baru | `odoo/addons/hr_skills/views/hr_views.xml:244` | - |
+| Keahlian dan Pelatihan ▸ Peta Keahlian | `/odoo/action-clickerp_hcm_growth.action_skill` | active | Staf SDM, Manajer SDM, Administrator ClickERP | Baru, Siapkan Pelatihan, Orangnya | `addons/clickerp_hcm_growth/views/skill_views.xml:3` | - |
+| Keahlian dan Pelatihan ▸ Pelatihan | `/odoo/action-clickerp_hcm_growth.action_training` | active | Staf SDM, Manajer SDM, Administrator ClickERP | Baru, Rencanakan, Selesai, Batalkan | `addons/clickerp_hcm_growth/views/training_views.xml:3` | - |
 | Masuk dan Keluar ▸ Masuk Kerja | `/odoo/action-clickerp_hcm.action_onboarding` | active | Staf SDM, Manajer SDM, Administrator ClickERP | Baru, Selesaikan, Batalkan, Buka Lagi | `addons/clickerp_hcm/views/onboarding_views.xml:41` | - |
 | Masuk dan Keluar ▸ Keluar Kerja | `/odoo/action-clickerp_hcm.action_offboarding` | active | Staf SDM, Manajer SDM, Administrator ClickERP | Baru, Lanjut, Jadwalkan Keluar, Kembali, Pindai Ulang | `addons/clickerp_hcm/views/offboarding_views.xml:59` | - |
 | Berkas dan Aset ▸ Dokumen | `/odoo/action-clickerp_hcm.action_document` | active | Staf SDM, Manajer SDM, Administrator ClickERP | Baru, Perbarui, Buka Berkas | `addons/clickerp_hcm/views/document_views.xml:29` | - |
 | Berkas dan Aset ▸ Serah Terima Aset | `/odoo/action-clickerp_hcm.action_handover` | active | Staf SDM, Manajer SDM, Administrator ClickERP | Baru, Catat Kembali, Lepas Kewajiban | `addons/clickerp_hcm/views/asset_views.xml:31` | - |
 | Berkas dan Aset ▸ Perubahan Rekening | `/odoo/action-clickerp_hcm.action_bank_change` | active | Manajer Keuangan, Staf SDM, Manajer SDM, +1 | Baru, Ajukan, Setujui, Tolak | `addons/clickerp_hcm/views/bank_change_views.xml:38` | - |
 | Berkas dan Aset ▸ Jejak Akses | `/odoo/action-clickerp_hcm.action_audit` | active | Manajer SDM, Administrator ClickERP | Baru | `addons/clickerp_hcm/views/audit_views.xml:3` | - |
+| Berkas dan Aset ▸ Penghargaan dan Peringatan | `/odoo/action-clickerp_hcm_growth.action_note` | active | Staf SDM, Manajer SDM, Administrator ClickERP | Baru | `addons/clickerp_hcm_growth/views/journey_views.xml:22` | - |
+| Wawasan ▸ Lima Hal Minggu Ini | `/odoo/action-clickerp_hcm_insight.action_brief` | active | Staf SDM, Manajer SDM, Administrator ClickERP | Baru, Buka Datanya, Saya Kerjakan, Selesai, Lewati | `addons/clickerp_hcm_insight/views/brief_views.xml:3` | - |
+| Wawasan ▸ Survei Karyawan | `/odoo/action-clickerp_hcm_insight.action_pulse` | active | Staf SDM, Manajer SDM, Administrator ClickERP | Baru, Buka Survei, Tutup Survei | `addons/clickerp_hcm_insight/views/pulse_views.xml:3` | - |
+| Wawasan ▸ Simulasi Tim | `/odoo/action-clickerp_hcm_insight.action_scenario` | active | Manajer SDM, Administrator ClickERP | Baru, Ajukan, Setujui, Tolak, Siapkan Permintaan | `addons/clickerp_hcm_insight/views/scenario_views.xml:3` | - |
 
 ### Cuti
 
@@ -357,7 +363,7 @@ Bekerja di layar modul lain atau di belakang layar.
 | Menu | Alamat | Status | Peran | Tombol utama | Sumber | Catatan |
 |---|---|---|---|---|---|---|
 | Dashboard | `/odoo/action-clickerp_payroll.action_dashboard` | active | Staf SDM, Manajer SDM, Administrator ClickERP | Baru | `addons/clickerp_payroll/views/warning_views.xml:3` | - |
-| Karyawan ▸ Karyawan | `/odoo/action-clickerp_payroll.action_payroll_employees` | active | Staf SDM, Manajer SDM, Administrator ClickERP | Baru, Undang, Rencana Peluncuran | `odoo/addons/hr/views/hr_employee_views.xml:526` | - |
+| Karyawan ▸ Karyawan | `/odoo/action-clickerp_payroll.action_payroll_employees` | active | Staf SDM, Manajer SDM, Administrator ClickERP | Baru, Undang, Perjalanan, Rencana Peluncuran | `odoo/addons/hr/views/hr_employee_views.xml:526` | - |
 | Slip Gaji ▸ Pay Run | `/odoo/action-clickerp_payroll.action_payslip_run` | active | Staf SDM, Manajer SDM, Direktur atau Pemilik, +1 | Baru, Minta Persetujuan, Kirim untuk Diperiksa, Setujui Gaji, Kunci | `addons/clickerp_payroll/views/payslip_run_views.xml:3` | - |
 | Slip Gaji ▸ Slip Gaji | `/odoo/action-clickerp_payroll.action_payslip` | partial | Staf SDM, Manajer SDM, Direktur atau Pemilik, +1 | Baru, Kirim untuk Diperiksa, Setujui Gaji, Kunci, Tarik untuk Diperbaiki | `addons/clickerp_payroll/views/payslip_views.xml:3` | Karyawan belum punya menu untuk membuka slipnya sendiri. |
 | Slip Gaji ▸ Penyesuaian Slip Gaji | `/odoo/action-clickerp_payroll.action_attachment` | partial | Staf SDM, Manajer SDM, Direktur atau Pemilik, +1 | Baru, Selesai, Berjalan | `addons/clickerp_payroll/views/attachment_views.xml:3` | THR dan sisa kasbon tidak dihitung; jumlahnya diketik. Lembur dihitung lewat Kebijakan Penggajian bila diberlakukan. |
@@ -656,6 +662,7 @@ Bekerja di layar modul lain atau di belakang layar.
 | Lamaran ▸ Berdasarkan Jabatan Kerja | `/odoo/action-hr_recruitment.action_hr_job_interviewer` | active | Manajer SDM, Administrator ClickERP | Matching Talents | `odoo/addons/hr_recruitment/views/hr_job_views.xml:10` | - |
 | Lamaran ▸ Berdasarkan Kelompok Talenta | `/odoo/talent-pool` | active | Manajer SDM, Administrator ClickERP | Baru | `odoo/addons/hr_recruitment/views/hr_talent_pool_views.xml:41` | - |
 | Lamaran ▸ Semua Aplikasi | `/odoo/recruitment-applications` | active | Manajer SDM, Administrator ClickERP | Baru, Buat Karyawan, Tolak, Pulihkan, Lamar Pekerjaan | `odoo/addons/hr_recruitment/views/hr_applicant_views.xml:380` | - |
+| Lamaran ▸ Lembar Wawancara | `/odoo/action-clickerp_hcm_recruit.action_scorecard` | active | Manajer SDM, Administrator ClickERP | Baru, Kirim Penilaian | `addons/clickerp_hcm_recruit/views/scorecard_views.xml:3` | - |
 | Laporan ▸ Analisis Perekrutan | `/odoo/action-hr_recruitment.hr_applicant_action_analysis` | active | Manajer SDM, Administrator ClickERP | Buat Karyawan, Tolak, Pulihkan, Lamar Pekerjaan, Tambahkan ke Kelompok | `odoo/addons/hr_recruitment/views/hr_applicant_views.xml:79` | - |
 | Konfigurasi ▸ Pengaturan | `/odoo/action-hr_recruitment.action_hr_recruitment_configuration` | active | Administrator ClickERP | Baru | `odoo/odoo/addons/base/views/res_config_settings_views.xml:4` | - |
 | Konfigurasi ▸ Jabatan Kerja ▸ Tahap | `/odoo/action-hr_recruitment.hr_recruitment_stage_act` | disabled | - | Baru | `odoo/addons/hr_recruitment/views/hr_recruitment_stage_views.xml:20` | Hanya tampil dalam mode pengembang. |
@@ -888,6 +895,8 @@ Bekerja di layar modul lain atau di belakang layar.
 | Tim ▸ Anggota Tim | `/odoo/action-clickerp_performance.action_page_team` | active | Manajer SDM, Direktur atau Pemilik, Administrator ClickERP | Cara menghitung, Kembali, Coba lagi | `addons/clickerp_performance/static/src/perf/perf.js` | - |
 | Tim ▸ Peta Hambatan | `/odoo/action-clickerp_performance.action_page_radar` | active | Manajer SDM, Direktur atau Pemilik, Administrator ClickERP | Cara menghitung, Kembali, Coba lagi | `addons/clickerp_performance/static/src/perf/perf.js` | - |
 | Tim ▸ Beban Kerja | `/odoo/action-clickerp_performance.action_page_workload` | active | Manajer SDM, Direktur atau Pemilik, Administrator ClickERP | Cara menghitung, Kembali, Coba lagi | `addons/clickerp_performance/static/src/perf/perf.js` | - |
+| Tim ▸ Radar Beban | `/odoo/action-clickerp_hcm_growth.action_workload` | active | Manajer SDM, Direktur atau Pemilik, Administrator ClickERP | Baru, Lihat Pekerjaannya, Minta Atasan Meninjau, Ajukan Tambahan Orang, Tandai Sudah Ditinjau | `addons/clickerp_hcm_growth/views/workload_views.xml:3` | - |
+| Tim ▸ Tambahan Orang | `/odoo/action-clickerp_hcm_growth.action_manpower` | active | Manajer SDM, Direktur atau Pemilik, Administrator ClickERP | Baru, Ajukan, Setujui, Tolak, Tarik Kembali | `addons/clickerp_hcm_growth/views/manpower_views.xml:3` | - |
 | Organisasi ▸ Ringkasan | `/odoo/action-clickerp_performance.action_page_overview` | active | Manajer SDM, Direktur atau Pemilik, Administrator ClickERP | Cara menghitung, Kembali, Coba lagi | `addons/clickerp_performance/static/src/perf/perf.js` | - |
 | Organisasi ▸ Departemen | `/odoo/action-clickerp_performance.action_page_departments` | active | Manajer SDM, Direktur atau Pemilik, Administrator ClickERP | Cara menghitung, Kembali, Coba lagi | `addons/clickerp_performance/static/src/perf/perf.js` | - |
 | Organisasi ▸ Analisis Proses | `/odoo/action-clickerp_performance.action_page_processes` | active | Manajer SDM, Direktur atau Pemilik, Administrator ClickERP | Cara menghitung, Kembali, Coba lagi | `addons/clickerp_performance/static/src/perf/perf.js` | - |

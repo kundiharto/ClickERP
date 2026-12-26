@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <function model="hr.recruitment.stage" name="_hcm_classify"/>
+        <record id="stage_technical_test" model="hr.recruitment.stage">
+            <field name="name">Tes Teknis</field>
+            <field name="sequence">3</field>
+            <field name="hcm_kind">technical_test</field>
+        </record>
+    </data>
+</odoo>

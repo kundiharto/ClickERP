@@ -12,7 +12,9 @@ Tidak ada master karyawan, departemen, jabatan, absensi, cuti, atau aset yang di
 
 ## Berubah saat dibangun
 
-Peta di bawah adalah keadaan saat audit. Satu keputusan berubah: berkas dokumen karyawan disimpan di `hcm.document`, bukan di aplikasi Dokumen, supaya hak dokumen medis dan identitas tidak mengikuti hak folder.
+Peta di bawah adalah keadaan saat audit. Yang berubah: berkas dokumen karyawan disimpan di `hcm.document`, bukan di aplikasi Dokumen, supaya hak dokumen medis dan identitas tidak mengikuti hak folder.
+
+Tiga hal lain di Gelombang 3: permintaan tenaga kerja memakai `hcm.manpower.request` dengan penyetuju dari Kebijakan SDM, bukan kategori Persetujuan; tingkat beban disimpan di `hcm.workload.signal` supaya potret Kinerja Kerja tetap utuh; dan modulnya menjadi tiga, bukan satu `clickerp_hcm_talent`.
 
 ## Yang ditemukan
 
@@ -81,14 +83,14 @@ Peta di bawah adalah keadaan saat audit. Satu keputusan berubah: berkas dokumen 
 |---|---|---|---|---|
 | Penilaian, sasaran, umpan balik 360° | clickerp_appraisals: hr_appraisal, hr_appraisal_goal | **REUSE** | `hr.appraisal`. Dipakai langsung | rendah |
 | Penilaian hybrid berbobot dan kalibrasi | clickerp_appraisals; clickerp_performance: clickerp_kpi_snapshot, clickerp_kpi_profile | **EXTEND** | `hr.appraisal (komponen berbobot)`. Mengambil nilai KPI yang sudah dikunci. Bobot berjumlah 100%. Data kurang ditandai incomplete, tidak dijadikan nol. | sedang |
-| Radar beban kerja | clickerp_performance: clickerp_workload_snapshot, clickerp_work_capacity | **EXTEND** | `clickerp.workload.snapshot (tingkat, pemicu)`. Tingkat dihitung dari potret yang ada. Indikator operasional, bukan penilaian kesehatan. | sedang |
+| Radar beban kerja | clickerp_performance: clickerp_workload_snapshot, clickerp_work_capacity | **EXTEND** | `hcm.workload.signal`. Tingkat dihitung dari potret yang ada. Indikator operasional, bukan penilaian kesehatan. | sedang |
 | Keterampilan dan sertifikasi | hr_skills: hr_employee_skill, hr_skill_level, hr_job_skill | **EXTEND** | `hr.skill (minimal orang)`. Peringatan bila keterampilan kritis hanya dikuasai satu orang. Tingkatnya memakai master yang ada. | rendah |
 | Pelatihan | hr_skills: hr_resume_line; hr_skills_survey | **EXTEND** | `hr.resume.line`. Dipakai langsung ditambah pengajuan | rendah |
 | Perekrutan | hr_recruitment: hr_applicant, hr_recruitment_stage | **REUSE** | `hr.applicant`. Tahap dipetakan ke tahap yang ada | rendah |
 | Rekrut menjadi karyawan | hr_recruitment: create_employee_from_applicant() | **EXTEND** | `hr.applicant.create_employee_from_applicant()`. Membuka karyawan yang sudah dibuat, lalu memulai onboarding | sedang |
-| Permintaan tenaga kerja | hr: hr_job.no_of_recruitment; clickerp_approvals | **EXTEND** | `kategori Persetujuan + hr.job`. Kategori persetujuan khusus yang menambah target lowongan | rendah |
+| Permintaan tenaga kerja | hr: hr_job.no_of_recruitment; clickerp_approvals | **NEW** | `hcm.manpower.request → hr.job`. Permintaan dengan potret keadaan tim, yang bila disetujui menambah target lowongan | rendah |
 | Pulse anonim | survey: jawaban terhubung ke kontak | **NEW** | `hcm.pulse.answer`. Jawaban disimpan tanpa penunjuk orang; tanda sudah mengisi terpisah. Hasil tampil bila sedikitnya lima jawaban. | tinggi |
-| Dasbor eksekutif SDM dan simulasi tenaga kerja | clickerp_dashboard | **EXTEND** | `@widget; hcm.workforce.scenario (sementara)`. Kartu dan simulasi yang tidak menulis data | sedang |
+| Dasbor eksekutif SDM dan simulasi tenaga kerja | clickerp_dashboard | **EXTEND** | `@widget; hcm.scenario; hcm.brief.item`. Kartu dan simulasi yang tidak menulis data | sedang |
 | Bantuan AI opsional | clickerp_ai: clickerp.ai.service | **EXTEND** | `clickerp.ai.service.ask_text()`. ENABLE_AI_HCM_ASSIST, mati sejak awal. Semua inti berjalan tanpa AI. Data pribadi tidak dikirim. | tinggi |
 
 ## Model baru dan alasannya
@@ -163,8 +165,11 @@ Peta di bawah adalah keadaan saat audit. Satu keputusan berubah: berkas dokumen 
 |---|---|---|
 | `clickerp_hcm` | Siklus hidup, data pribadi bersandi, dokumen, serah terima aset, onboarding, offboarding, Kepegawaian Saya | 1 |
 | `clickerp_hcm_time` | Impor dan koreksi absensi, area absen, libur nasional, pemisahan pengaju cuti, pengganti saat cuti | 1 |
-| `clickerp_hcm_payroll` | Verifikasi aturan, tahap pay run, kejanggalan, komisi, kasbon | 2 |
-| `clickerp_hcm_talent` | Penilaian hybrid, beban kerja, keterampilan kritis, pulse, dasbor eksekutif | 3 |
+| `clickerp_hcm_payroll` | Verifikasi aturan, tahap pay run, kejanggalan, kasbon | 2 |
+| `clickerp_hcm_commission` | Komisi penjualan | 2 |
+| `clickerp_hcm_growth` | Penilaian hybrid, beban kerja, keahlian, pelatihan, tambahan orang | 3 |
+| `clickerp_hcm_recruit` | Lembar wawancara, penawaran, penerimaan, bantuan AI | 3 |
+| `clickerp_hcm_insight` | Survei tanpa nama, simulasi, lima hal mingguan | 3 |
 
 Penghubung ke penjualan, WhatsApp, proyek, dan Insights tetap di `clickerp_roles`, sesuai [konvensi integrasi](../KONVENSI_INTEGRASI.md).
 

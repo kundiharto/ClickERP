@@ -98,6 +98,23 @@ class TestHcmRoles(HcmCase):
             self.assertIn(data[card]['status'], ('ok', 'empty'), card)
         self.assertIn('Karyawan Uji', str(data['hr_expiring']))
 
+    def test_people_view(self):
+        """Kartu yang datanya belum ada berstatus kosong, bukan nol. Staf SDM tidak mendapat sudut pandang pimpinan."""
+        manager, staff = [new_test_user(self.env, f'sdm_pimpin_{r}', groups=f'clickerp_roles.{r}') for r in ('role_hr_manager', 'role_hr')]
+        Board = self.env['clickerp.dashboard']
+        layout = Board.with_user(manager).get_layout('people')
+        self.assertEqual(layout['view'], 'people')
+        self.assertEqual(len(layout['focus']), 6)
+        self.assertNotIn('people', [v['id'] for v in Board.with_user(staff).get_layout()['views']])
+        cards = [*layout['kpis'], *layout['lists'], *layout['focus']]
+        data = Board.with_user(manager).get_data([{'code': c} for c in cards])['widgets']
+        for card in cards:
+            self.assertIn(data[card]['status'], ('ok', 'empty'), card)
+        empty = self.env['res.company'].create({'name': 'Kosong Papan Uji'})
+        manager.company_ids |= empty
+        alone = Board.with_user(manager).with_context(allowed_company_ids=empty.ids).get_data([{'code': c} for c in ('kpi_people_cost', 'hr_load', 'hr_scores', 'hr_training', 'hr_pulse')])['widgets']
+        self.assertEqual({card: row['status'] for card, row in alone.items()}, dict.fromkeys(alone, 'empty'))
+
     def test_my_space_with_every_module(self):
         data = self.env['hcm.my.space'].with_user(self.staff_user).get_data()
         self.assertNotIn('error', [s['status'] for s in data['sections']])

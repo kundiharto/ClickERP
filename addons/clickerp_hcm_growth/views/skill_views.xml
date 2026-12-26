@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_skill_list" model="ir.ui.view">
+        <field name="name">hr.skill.list.growth</field>
+        <field name="model">hr.skill</field>
+        <field name="priority">50</field>
+        <field name="arch" type="xml">
+            <list default_order="hcm_critical desc, name" decoration-danger="hcm_critical and hcm_risk in ('single', 'none')" decoration-warning="hcm_critical and hcm_risk == 'few'">
+                <field name="name" string="Keahlian"/>
+                <field name="hcm_area"/>
+                <field name="skill_type_id" string="Jenis" optional="hide"/>
+                <field name="hcm_critical" widget="boolean_toggle" width="150px"/>
+                <field name="hcm_holder_count" width="130px"/>
+                <field name="hcm_min_people" optional="hide"/>
+                <field name="hcm_risk" widget="badge" width="150px" decoration-danger="hcm_risk in ('single', 'none')" decoration-warning="hcm_risk == 'few'" decoration-success="hcm_risk == 'ok'" invisible="not hcm_critical"/>
+                <field name="hcm_holder_names" optional="show"/>
+                <field name="hcm_owner_id" optional="hide"/>
+                <button name="action_hcm_people" type="object" string="Orangnya" icon="person"/>
+                <button name="action_hcm_train" type="object" string="Latih" title="Siapkan pelatihan" icon="add_alarm" invisible="not hcm_critical or hcm_risk == 'ok'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_skill_form" model="ir.ui.view">
+        <field name="name">hr.skill.form.growth</field>
+        <field name="model">hr.skill</field>
+        <field name="priority">50</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_hcm_train" type="object" string="Siapkan Pelatihan" class="btn-primary" invisible="not id"/>
+                    <button name="action_hcm_people" type="object" string="Orangnya" invisible="not id"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" string="Keahlian" placeholder="Misalnya: kalibrasi alat ukur"/>
+                            <field name="skill_type_id" string="Jenis"/>
+                            <field name="hcm_area"/>
+                        </group>
+                        <group>
+                            <field name="hcm_critical"/>
+                            <field name="hcm_min_people" invisible="not hcm_critical"/>
+                            <field name="hcm_owner_id"/>
+                            <field name="hcm_holder_count"/>
+                            <field name="hcm_holder_names"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_skill_search" model="ir.ui.view">
+        <field name="name">hr.skill.search.growth</field>
+        <field name="model">hr.skill</field>
+        <field name="priority">50</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter name="critical" string="Penting bagi Usaha" domain="[('hcm_critical', '=', True)]"/>
+                <filter name="risk" string="Yang Menguasai Kurang" domain="[('hcm_critical', '=', True), ('hcm_risk', 'in', ('none', 'single', 'few'))]"/>
+                <group><filter name="g_area" string="Bidang" context="{'group_by': 'hcm_area'}"/></group>
+            </search>
+        </field>
+    </record>
+    <record id="action_skill" model="ir.actions.act_window">
+        <field name="name">Peta Keahlian</field>
+        <field name="res_model">hr.skill</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('view_skill_list')}), (0, 0, {'view_mode': 'form', 'view_id': ref('view_skill_form')})]"/>
+        <field name="search_view_id" ref="view_skill_search"/>
+        <field name="context" eval="{'default_skill_type_id': ref('skill_type_work')}"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada keahlian</p>
+            <p>Tandai yang penting bagi usaha. Yang hanya dikuasai satu orang disebutkan di sini.</p>
+        </field>
+    </record>
+
+    <record id="view_employee_skill_list" model="ir.ui.view">
+        <field name="name">hr.employee.skill.list.growth</field>
+        <field name="model">hr.employee.skill</field>
+        <field name="priority">50</field>
+        <field name="arch" type="xml">
+            <list create="false" delete="false">
+                <field name="employee_id"/>
+                <field name="hcm_department_id" optional="show"/>
+                <field name="skill_id" string="Keahlian"/>
+                <field name="skill_level_id" string="Tingkat"/>
+                <field name="level_progress" widget="progressbar" string="Penguasaan"/>
+                <field name="hcm_evidence"/>
+                <field name="valid_to" string="Berlaku Sampai" optional="show"/>
+                <field name="hcm_expiry" widget="badge" decoration-success="hcm_expiry == 'valid'" decoration-warning="hcm_expiry == 'soon'" decoration-danger="hcm_expiry == 'expired'"/>
+                <field name="hcm_assessed_on" optional="show"/>
+                <field name="hcm_assessor_id" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_employee_skill_form" model="ir.ui.view">
+        <field name="name">hr.employee.skill.form.growth</field>
+        <field name="model">hr.employee.skill</field>
+        <field name="inherit_id" ref="hr_skills.employee_skill_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='skill_level_id'][last()]" position="after">
+                <field name="hcm_evidence"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

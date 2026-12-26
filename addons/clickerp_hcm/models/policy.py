@@ -143,11 +143,11 @@ class HcmPolicy(models.Model):
     @api.model
     def _fill_new_roles(self, *capabilities):
         """Dipanggil saat modul dipasang. Kebijakan yang sudah ada sebelum modulnya tidak mendapat isi bawaan, sehingga tak seorang pun berhak memutuskan."""
-        for capability in capabilities:
-            groups, users = f'{CONFIGURABLE[capability]}_group_ids', f'{CONFIGURABLE[capability]}_user_ids'
-            for policy in self.sudo().search([]):
-                if not (policy[groups] or policy[users]):
-                    policy.write({groups: self.default_get([groups]).get(groups) or []})
+        empty = lambda policy, prefix: not (policy[f'{prefix}_group_ids'] or policy[f'{prefix}_user_ids'])
+        for policy in self.sudo().search([]):
+            names = [f'{prefix}_group_ids' for prefix in map(CONFIGURABLE.get, capabilities) if empty(policy, prefix)]
+            if names:
+                policy.write({name: value for name, value in self.default_get(names).items() if name in names})       # sekaligus: pemeriksaan pemegang hak membaca semuanya
 
     @api.model
     def _can(self, capability, company=None, user=None):

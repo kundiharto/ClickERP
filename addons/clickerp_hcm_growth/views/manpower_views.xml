@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_manpower_list" model="ir.ui.view">
+        <field name="name">hcm.manpower.request.list</field>
+        <field name="model">hcm.manpower.request</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state in ('rejected', 'cancelled')">
+                <field name="job_id"/>
+                <field name="department_id"/>
+                <field name="count"/>
+                <field name="kind" optional="show"/>
+                <field name="needed_on" optional="show"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="state" widget="badge" decoration-info="state == 'submitted'" decoration-success="state == 'approved'" decoration-danger="state == 'rejected'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_manpower_form" model="ir.ui.view">
+        <field name="name">hcm.manpower.request.form</field>
+        <field name="model">hcm.manpower.request</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="can_decide" invisible="1"/>
+                    <button name="action_submit" type="object" string="Ajukan" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_approve" type="object" string="Setujui" class="btn-primary" invisible="not can_decide"/>
+                    <button name="action_reject" type="object" string="Tolak" invisible="not can_decide"/>
+                    <button name="action_withdraw" type="object" string="Tarik Kembali" invisible="state != 'submitted' or user_id != uid"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,submitted,approved"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="job_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+                            <field name="department_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+                            <field name="count" readonly="state != 'draft'"/>
+                            <field name="kind" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="needed_on"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="budget" readonly="state != 'draft'"/>
+                            <field name="user_id"/>
+                            <field name="decided_by_id" invisible="not decided_by_id"/>
+                            <field name="reject_reason" invisible="not can_decide and state != 'rejected'" readonly="not can_decide"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="state != 'draft'"/>
+                        </group>
+                    </group>
+                    <field name="reason" placeholder="Pekerjaan apa yang tidak tertangani sekarang?" readonly="state != 'draft'"/>
+                    <group string="Keadaan Saat Diajukan" invisible="not snapshot_text">
+                        <field name="snapshot_text" nolabel="1" colspan="2"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_manpower_search" model="ir.ui.view">
+        <field name="name">hcm.manpower.request.search</field>
+        <field name="model">hcm.manpower.request</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="job_id"/>
+                <field name="department_id"/>
+                <filter name="waiting" string="Menunggu" domain="[('state', '=', 'submitted')]"/>
+                <filter name="mine" string="Pengajuan Saya" domain="[('user_id', '=', uid)]"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_manpower" model="ir.actions.act_window">
+        <field name="name">Tambahan Orang</field>
+        <field name="res_model">hcm.manpower.request</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada permintaan tambahan orang</p>
+            <p>Sebut jabatan dan alasannya. Beban, lembur, dan biaya timnya dilampirkan sendiri saat diajukan.</p>
+        </field>
+    </record>
+</odoo>

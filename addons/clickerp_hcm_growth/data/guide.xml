@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Panduan pengguna (standar: docs/STANDAR_PANDUAN_PENGGUNA.md) -->
+    <record id="guide_hcm_review_pending" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_growth_review_pending</field>
+        <field name="model_id" search="[('model', '=', 'hr.appraisal')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'pending'), ('hcm_status', '=', 'insufficient')]</field>
+        <field name="level">action</field>
+        <field name="title">Nilai akhirnya masih ditahan</field>
+        <field name="body">Datanya belum cukup, jadi tidak ada angka yang ditebak.</field>
+        <field name="steps">Buka tab “Nilai Berbobot”.
+Isi “Menurut Penilai” untuk perilaku, beserta contoh nyatanya.
+Klik “Perbarui Angka” bila data kinerjanya baru masuk.</field>
+        <field name="highlight_buttons">action_hcm_refresh</field>
+    </record>
+    <record id="guide_hcm_workload_screen" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_growth_workload_screen</field>
+        <field name="model_id" search="[('model', '=', 'hcm.workload.signal')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada hitungan beban kerja</field>
+        <field name="body">Dihitung sendiri tiap minggu dari pekerjaan, lembur, dan cuti yang tercatat.</field>
+    </record>
+    <record id="guide_hcm_workload_heavy" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_growth_workload_heavy</field>
+        <field name="model_id" search="[('model', '=', 'hcm.workload.signal')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('overload_level', 'in', ('high', 'critical')), ('handled_by_id', '=', False)]</field>
+        <field name="level">action</field>
+        <field name="title">Bagi pekerjaannya</field>
+        <field name="body">Baca penyebabnya dulu. Beban tinggi belum tentu berarti kurang orang.</field>
+        <field name="steps">Klik “Lihat Pekerjaannya” dan alihkan yang bisa dialihkan.
+Bila seluruh timnya penuh, klik “Ajukan Tambahan Orang”.</field>
+        <field name="highlight_buttons">action_open_work</field>
+    </record>
+    <record id="guide_hcm_manpower_screen" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_growth_manpower_screen</field>
+        <field name="model_id" search="[('model', '=', 'hcm.manpower.request')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada permintaan tambahan orang</field>
+        <field name="body">Beban, lembur, dan biaya timnya dilampirkan sendiri saat diajukan.</field>
+        <field name="steps">Klik “Baru”, pilih jabatannya, lalu tulis alasannya.</field>
+    </record>
+    <record id="guide_hcm_manpower_draft" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_growth_manpower_draft</field>
+        <field name="model_id" search="[('model', '=', 'hcm.manpower.request')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'draft')]</field>
+        <field name="level">action</field>
+        <field name="title">Tulis alasannya, lalu ajukan</field>
+        <field name="body">Sebut pekerjaan yang sekarang tidak tertangani.</field>
+        <field name="steps">Klik “Ajukan”. Keadaan timnya direkam pada saat itu.</field>
+        <field name="highlight_buttons">action_submit</field>
+    </record>
+    <record id="guide_hcm_manpower_decide" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_growth_manpower_decide</field>
+        <field name="model_id" search="[('model', '=', 'hcm.manpower.request')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'submitted'), ('can_decide', '=', True)]</field>
+        <field name="level">action</field>
+        <field name="title">Menunggu keputusan Anda</field>
+        <field name="body">Bandingkan alasannya dengan “Keadaan Saat Diajukan”.</field>
+        <field name="steps">Klik “Setujui”, atau isi alasannya lalu klik “Tolak”.</field>
+        <field name="highlight_buttons">action_approve</field>
+    </record>
+    <record id="guide_hcm_manpower_wait" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_growth_manpower_wait</field>
+        <field name="model_id" search="[('model', '=', 'hcm.manpower.request')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'submitted'), ('can_decide', '=', False)]</field>
+        <field name="level">info</field>
+        <field name="title">Menunggu keputusan</field>
+        <field name="body">Pengajunya masih bisa menariknya kembali.</field>
+    </record>
+    <record id="guide_hcm_manpower_ok" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_growth_manpower_ok</field>
+        <field name="model_id" search="[('model', '=', 'hcm.manpower.request')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'approved')]</field>
+        <field name="level">success</field>
+        <field name="title">Disetujui</field>
+        <field name="body">Target lowongan di jabatannya sudah bertambah. Lowongannya belum diumumkan.</field>
+    </record>
+    <record id="guide_hcm_manpower_no" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_growth_manpower_no</field>
+        <field name="model_id" search="[('model', '=', 'hcm.manpower.request')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'rejected')]</field>
+        <field name="level">warning</field>
+        <field name="title">Ditolak</field>
+        <field name="body">Alasannya tertulis di bawah. Buat permintaan baru bila keadaannya berubah.</field>
+    </record>
+    <record id="guide_hcm_skill_screen" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_growth_skill_screen</field>
+        <field name="model_id" search="[('model', '=', 'hr.skill')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada keahlian</field>
+        <field name="body">Tandai yang penting bagi usaha supaya diperiksa berapa orang yang menguasainya.</field>
+        <field name="steps">Klik “Baru”, isi keahliannya, lalu nyalakan “Penting bagi Usaha”.</field>
+    </record>
+    <record id="guide_hcm_training_screen" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_growth_training_screen</field>
+        <field name="model_id" search="[('model', '=', 'hcm.training')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada pelatihan</field>
+        <field name="body">Usulannya muncul sendiri setiap minggu. Anda juga bisa membuatnya langsung.</field>
+    </record>
+    <record id="guide_hcm_training_suggested" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_growth_training_suggested</field>
+        <field name="model_id" search="[('model', '=', 'hcm.training')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'suggested')]</field>
+        <field name="level">action</field>
+        <field name="title">Usulan yang menunggu Anda</field>
+        <field name="body">Dasarnya tertulis di “Dasarnya”. Usulan yang dibatalkan tidak muncul lagi.</field>
+        <field name="steps">Isi peserta dan tanggalnya, lalu klik “Rencanakan”.</field>
+        <field name="highlight_buttons">action_plan</field>
+    </record>
+    <record id="guide_hcm_training_planned" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_growth_training_planned</field>
+        <field name="model_id" search="[('model', '=', 'hcm.training')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'planned')]</field>
+        <field name="level">action</field>
+        <field name="title">Isi hasil tiap peserta</field>
+        <field name="body">Yang lulus tercatat di riwayatnya, dan tingkat keahliannya naik.</field>
+        <field name="steps">Di tab “Peserta”, isi hasilnya. Untuk sertifikat, isi juga masa berlakunya.
+Klik “Selesai”.</field>
+        <field name="highlight_buttons">action_done</field>
+    </record>
+    <record id="guide_hcm_training_done" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_growth_training_done</field>
+        <field name="model_id" search="[('model', '=', 'hcm.training')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'done')]</field>
+        <field name="level">success</field>
+        <field name="title">Pelatihan selesai</field>
+        <field name="body">Tulis di “Evaluasi” apa yang berubah sesudahnya.</field>
+    </record>
+    <record id="guide_hcm_training_cancelled" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_growth_training_cancelled</field>
+        <field name="model_id" search="[('model', '=', 'hcm.training')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'cancelled')]</field>
+        <field name="level">info</field>
+        <field name="title">Dibatalkan</field>
+        <field name="body">Klik “Rencanakan” untuk memakainya lagi.</field>
+    </record>
+    <record id="guide_hcm_note_new" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_growth_note_new</field>
+        <field name="model_id" search="[('model', '=', 'hcm.employee.note')]"/>
+        <field name="scope">new</field>
+        <field name="level">info</field>
+        <field name="title">Terlihat oleh orangnya</field>
+        <field name="body">Catatan ini juga dibaca atasannya. Tulis kejadiannya, bukan kesannya.</field>
+    </record>
+</odoo>

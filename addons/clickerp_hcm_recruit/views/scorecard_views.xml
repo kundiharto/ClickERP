@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_scorecard_list" model="ir.ui.view">
+        <field name="name">hcm.interview.scorecard.list</field>
+        <field name="model">hcm.interview.scorecard</field>
+        <field name="arch" type="xml">
+            <list create="false" delete="false">
+                <field name="applicant_id"/>
+                <field name="job_id"/>
+                <field name="kind" optional="show"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="score" invisible="state == 'draft'"/>
+                <field name="recommendation" invisible="state == 'draft'"/>
+                <field name="state" widget="badge" decoration-warning="state == 'draft'" decoration-success="state == 'submitted'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_scorecard_form" model="ir.ui.view">
+        <field name="name">hcm.interview.scorecard.form</field>
+        <field name="model">hcm.interview.scorecard</field>
+        <field name="arch" type="xml">
+            <form create="false" delete="false">
+                <header>
+                    <button name="action_submit" type="object" string="Kirim Penilaian" class="btn-primary" invisible="state != 'draft' or user_id != uid"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group><field name="applicant_id"/><field name="job_id"/></group>
+                        <group><field name="user_id"/><field name="kind"/><field name="score"/></group>
+                    </group>
+                    <field name="line_ids" readonly="state != 'draft'">
+                        <list editable="bottom" create="false" delete="false">
+                            <field name="name"/>
+                            <field name="guidance" optional="show"/>
+                            <field name="weight" optional="hide"/>
+                            <field name="rating"/>
+                            <field name="evidence"/>
+                        </list>
+                    </field>
+                    <group>
+                        <field name="recommendation" widget="radio" options="{'horizontal': true}" readonly="state != 'draft'"/>
+                        <field name="summary" placeholder="Apa yang paling menentukan, dan apa yang masih perlu ditanyakan" readonly="state != 'draft'"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_scorecard_search" model="ir.ui.view">
+        <field name="name">hcm.interview.scorecard.search</field>
+        <field name="model">hcm.interview.scorecard</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="applicant_id"/>
+                <field name="user_id"/>
+                <filter name="mine" string="Milik Saya" domain="[('user_id', '=', uid)]"/>
+                <filter name="draft" string="Belum Dikirim" domain="[('state', '=', 'draft')]"/>
+                <group><filter name="g_applicant" string="Pelamar" context="{'group_by': 'applicant_id'}"/></group>
+            </search>
+        </field>
+    </record>
+    <record id="action_scorecard" model="ir.actions.act_window">
+        <field name="name">Lembar Wawancara</field>
+        <field name="res_model">hcm.interview.scorecard</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada lembar wawancara</p>
+            <p>Buka lamarannya, lalu klik “Isi Lembar Wawancara”.</p>
+        </field>
+    </record>
+</odoo>

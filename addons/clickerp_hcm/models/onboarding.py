@@ -95,7 +95,8 @@ class HcmOnboarding(models.Model):
         if found and (found.state == 'open' or not again):
             return found
         policy = self.env['hcm.policy']._for(employee.company_id)
-        start = max(employee.sudo().contract_date_start or fields.Date.today(), fields.Date.today())
+        today = self.env['hcm.reminder']._today(employee.company_id)
+        start = max(employee.sudo().contract_date_start or today, today)
         return self.create({'employee_id': employee.id, 'date_start': start, 'date_due': start + timedelta(days=policy.onboarding_days),
                             'line_ids': [(0, 0, vals) for vals in self.get_checklist(employee)]})
 

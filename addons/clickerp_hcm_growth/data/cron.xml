@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <function model="hcm.policy" name="_fill_new_roles">
+            <value>approve_manpower</value>
+            <value>calibrate_review</value>
+        </function>
+        <record id="cron_workload" model="ir.cron">
+            <field name="name">Beban kerja: hitung minggu lalu</field>
+            <field name="model_id" ref="model_hcm_workload_signal"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_measure()</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="interval_number">1</field>
+            <field name="interval_type">weeks</field>
+        </record>
+        <record id="cron_training" model="ir.cron">
+            <field name="name">Pelatihan: siapkan usulan</field>
+            <field name="model_id" ref="model_hcm_training"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_suggest()</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="interval_number">1</field>
+            <field name="interval_type">weeks</field>
+        </record>
+    </data>
+</odoo>

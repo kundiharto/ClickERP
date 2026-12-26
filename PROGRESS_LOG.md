@@ -299,3 +299,12 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - **Kasbon dan penggantian biaya ✅** Cicilan masuk ke slip setelah uangnya dibayar. Klaim biaya diperiksa dua orang.
 - **Komisi ✅** Dari faktur yang lunas, bertingkat, bisa dibagi, dan ditarik kembali oleh retur.
 - **Pelajaran:** peran bawaan pada kolom banyak-pilihan tidak mengisi kebijakan yang sudah ada saat modul dipasang, jadi modul baru harus mengisinya sendiri. Galat membatalkan catatan yang baru dibuat, sehingga daftar kejanggalan dikembalikan sebagai layar. Satu fungsi hitung untuk kolom terkunci dan kolom yang boleh diubah membuat formulir baru gagal.
+
+## 2026-12-27 — SDM Terpadu, Gelombang 3 (`clickerp_hcm_growth`, `clickerp_hcm_recruit`, `clickerp_hcm_insight`), branch `feat/smart-hcm-integrated`
+
+- **Penilaian ✅** Indikator berbobot dari kinerja, sasaran, penjualan, dan layanan yang sudah tercatat. Yang datanya kurang ditahan.
+- **Beban dan tambahan orang ✅** Indeks mingguan dengan penyebabnya. Permintaan yang disetujui hanya menambah target lowongan.
+- **Keahlian dan pelatihan ✅** Keahlian yang hanya dikuasai satu orang ditandai, usulan pelatihan perlu disetujui orang.
+- **Perekrutan ✅** Lembar wawancara terpisah, penawaran, dan satu jalan menjadi karyawan. Bantuan AI mati bawaan.
+- **Wawasan ✅** Survei tanpa nama, simulasi tim, Lima Hal Minggu Ini, dan sudut pandang Pimpinan SDM.
+- **Pelajaran:** tes yang berjalan sebagai superuser meloloskan tombol yang gagal untuk Manajer SDM, jadi tombol diuji dengan akun perannya. Nama menu dan tahap bawaan punya terjemahan sendiri, sehingga harus ditulis per bahasa. Antara pukul 00.00 dan 07.00 hari UTC masih kemarin; tes yang memakai hari UTC gagal pada jam itu. Kelompok kecil di survei bisa ditebak dari selisih total, jadi kelompok lain harus ikut disembunyikan.

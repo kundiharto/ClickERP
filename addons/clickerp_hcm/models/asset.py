@@ -97,7 +97,7 @@ class HcmAssetHandover(models.Model):
         """Aset yang sudah dipegang sebelum modul ini ada, supaya ikut terhitung saat orangnya keluar."""
         held = self.search([('state', '=', 'held')]).equipment_id
         for equipment in self.env['maintenance.equipment'].search([('employee_id', '!=', False), ('id', 'not in', held.ids)]):
-            self.create({'equipment_id': equipment.id, 'employee_id': equipment.employee_id.id, 'date_out': equipment.assign_date or fields.Date.today(),
+            self.create({'equipment_id': equipment.id, 'employee_id': equipment.employee_id.id, 'date_out': equipment.assign_date or fields.Date.context_today(self),
                          'condition_out': 'unknown', 'note_out': self.env._('Tercatat dari data aset yang sudah ada')})
 
 

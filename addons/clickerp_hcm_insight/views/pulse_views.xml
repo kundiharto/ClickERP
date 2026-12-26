@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pulse_list" model="ir.ui.view">
+        <field name="name">hcm.pulse.list</field>
+        <field name="model">hcm.pulse</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="date_end"/>
+                <field name="answered"/>
+                <field name="invited"/>
+                <field name="result_state" optional="show"/>
+                <field name="state" widget="badge" decoration-info="state == 'open'" decoration-success="state == 'closed'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_pulse_form" model="ir.ui.view">
+        <field name="name">hcm.pulse.form</field>
+        <field name="model">hcm.pulse</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_open" type="object" string="Buka Survei" class="btn-primary" invisible="state != 'draft'" groups="hr.group_hr_manager"/>
+                    <button name="action_close" type="object" string="Tutup Survei" invisible="state != 'open'" groups="hr.group_hr_manager" confirm="Setelah ditutup, survei tidak bisa diisi lagi dan hasilnya dihitung. Tutup sekarang?"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" placeholder="Misalnya: Kabar tim bulan ini"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="date_end" readonly="state == 'closed'"/>
+                            <field name="by_department" readonly="state != 'draft'"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="state != 'draft'"/>
+                        </group>
+                        <group invisible="state == 'draft'">
+                            <field name="answered"/>
+                            <field name="invited"/>
+                            <field name="min_group"/>
+                            <field name="result_state"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Hasil" name="results" invisible="state != 'closed'">
+                            <field name="result_ids">
+                                <list limit="200">
+                                    <field name="question_id"/>
+                                    <field name="group_name" width="190px"/>
+                                    <field name="average" invisible="status != 'available'"/>
+                                    <field name="favorable" invisible="status != 'available'"/>
+                                    <field name="count" invisible="status != 'available'"/>
+                                    <field name="status" widget="badge" width="145px" decoration-success="status == 'available'" decoration-muted="status == 'hidden'"/>
+                                </list>
+                            </field>
+                            <p class="text-muted">Baris tanpa kelompok adalah seluruh perusahaan.</p>
+                        </page>
+                        <page string="Komentar" name="comments" invisible="state != 'closed' or not can_read_comment">
+                            <field name="can_read_comment" invisible="1"/>
+                            <field name="comments_html"/>
+                            <button name="action_summarize_comments" type="object" string="Draf Ringkasan" class="btn-link" invisible="not comments_html"/>
+                            <field name="summary" invisible="not summary"/>
+                        </page>
+                        <page string="Pertanyaan" name="questions">
+                            <field name="question_ids" readonly="state != 'draft'">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="kind"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_pulse" model="ir.actions.act_window">
+        <field name="name">Survei Karyawan</field>
+        <field name="res_model">hcm.pulse</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada survei</p>
+            <p>Klik “Baru”. Contoh pertanyaannya sudah terisi. Jawabannya tanpa nama, dan hasilnya hanya tampil bila penjawabnya cukup banyak.</p>
+        </field>
+    </record>
+</odoo>

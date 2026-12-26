@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_template_form" model="ir.ui.view">
+        <field name="name">hr.appraisal.template.form.growth</field>
+        <field name="model">hr.appraisal.template</field>
+        <field name="inherit_id" ref="clickerp_appraisals.view_template_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook/page[1]" position="before">
+                <page string="Indikator Berbobot" name="indicators">
+                    <p class="text-muted">Kosongkan bila penilaiannya tanpa angka. Bila diisi, jumlah bobotnya harus 100%.</p>
+                    <field name="hcm_indicator_ids">
+                        <list editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="source"/>
+                            <field name="name"/>
+                            <field name="weight" sum="Jumlah"/>
+                            <field name="target" readonly="source == 'behavior'"/>
+                            <field name="mandatory"/>
+                            <field name="min_sample" optional="hide"/>
+                            <field name="guidance" optional="show"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_appraisal_form" model="ir.ui.view">
+        <field name="name">hr.appraisal.form.growth</field>
+        <field name="model">hr.appraisal</field>
+        <field name="inherit_id" ref="clickerp_appraisals.view_appraisal_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_done']" position="after">
+                <field name="hcm_can_calibrate" invisible="1"/>
+                <button name="action_hcm_refresh" type="object" string="Perbarui Angka" invisible="state != 'pending' or is_employee_view"/>
+                <button name="action_hcm_calibrate" type="object" string="Sesuaikan Nilai" invisible="not hcm_can_calibrate"/>
+                <button name="action_hcm_training" type="object" string="Buat Rencana Pelatihan" groups="hr.group_hr_user" invisible="state == 'draft' or is_employee_view"/>
+            </xpath>
+            <xpath expr="//page[@name='employee_feedback']" position="before">
+                <page string="Nilai Berbobot" name="weighted" invisible="hcm_status == 'none'">
+                    <div class="alert alert-warning" role="alert" invisible="hcm_status != 'insufficient'">
+                        <strong>Nilai akhir ditahan.</strong> Yang belum ada: <field name="hcm_missing" nolabel="1" class="d-inline"/>
+                    </div>
+                    <group>
+                        <group>
+                            <label for="hcm_from" string="Periode"/>
+                            <div class="d-flex gap-2"><field name="hcm_from" readonly="state != 'draft'"/> sampai <field name="hcm_to" readonly="state != 'draft'"/></div>
+                            <field name="hcm_status" widget="badge" decoration-success="hcm_status == 'complete'" decoration-warning="hcm_status == 'insufficient'"/>
+                        </group>
+                        <group invisible="hcm_status != 'complete'">
+                            <field name="hcm_calibrated" invisible="1"/>
+                            <field name="hcm_final" class="fw-bold"/>
+                            <field name="hcm_score" string="Sebelum Disesuaikan" invisible="not hcm_calibrated"/>
+                            <field name="hcm_calibration_reason" invisible="not hcm_calibrated"/>
+                            <field name="hcm_calibrated_by_id" invisible="not hcm_calibrated"/>
+                        </group>
+                    </group>
+                    <field name="hcm_line_ids" readonly="state != 'pending'">
+                        <list editable="bottom" create="false" delete="false" decoration-warning="status != 'available'">
+                            <field name="source" column_invisible="1"/>
+                            <field name="name"/>
+                            <field name="weight" sum="Jumlah" width="80px"/>
+                            <field name="target" optional="hide"/>
+                            <field name="actual" readonly="1" optional="hide" invisible="source == 'behavior' or status == 'unavailable'" width="80px"/>
+                            <field name="self_rating" width="150px" readonly="source != 'behavior' or not parent.is_employee_view" invisible="source != 'behavior'"/>
+                            <field name="rating" width="150px" readonly="source != 'behavior' or parent.is_employee_view" invisible="source != 'behavior'"/>
+                            <field name="note" readonly="source != 'behavior' or parent.is_employee_view" invisible="source != 'behavior'"/>
+                            <field name="status" widget="badge" width="150px" decoration-success="status == 'available'" decoration-warning="status != 'available'"/>
+                            <field name="result" optional="show" invisible="status != 'available'" width="70px"/>
+                            <field name="contribution" optional="hide" invisible="status != 'available'" width="90px"/>
+                            <field name="evidence" optional="show"/>
+                            <field name="formula" optional="hide"/>
+                            <field name="guidance" optional="hide"/>
+                        </list>
+                    </field>
+                    <p class="text-muted mt-2">Nilai ini satu bahan pertimbangan. Promosi atau pemutusan kerja tidak diputuskan dari angkanya saja.</p>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_appraisal_list" model="ir.ui.view">
+        <field name="name">hr.appraisal.list.growth</field>
+        <field name="model">hr.appraisal</field>
+        <field name="inherit_id" ref="clickerp_appraisals.view_appraisal_list"/>
+        <field name="arch" type="xml">
+            <field name="state" position="before">
+                <field name="hcm_status" optional="hide"/>
+                <field name="hcm_final" optional="show" invisible="hcm_status != 'complete'"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_calibrate_form" model="ir.ui.view">
+        <field name="name">hcm.review.calibrate.form</field>
+        <field name="model">hcm.review.calibrate</field>
+        <field name="arch" type="xml">
+            <form>
+                <p class="text-muted">Nilai asalnya tetap tersimpan, dan alasannya terlihat oleh penilai dan bagian SDM.</p>
+                <group>
+                    <field name="appraisal_id" invisible="1"/>
+                    <field name="before"/>
+                    <field name="score"/>
+                    <field name="reason" placeholder="Misalnya: penilainya lebih ketat daripada departemen lain"/>
+                </group>
+                <footer>
+                    <button name="action_apply" type="object" string="Simpan" class="btn-primary"/>
+                    <button string="Batal" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

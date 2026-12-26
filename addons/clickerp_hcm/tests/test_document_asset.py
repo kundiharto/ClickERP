@@ -3,7 +3,6 @@ from datetime import timedelta
 from freezegun import freeze_time
 from psycopg2 import IntegrityError
 
-from odoo import fields
 from odoo.exceptions import AccessError, UserError
 from odoo.tests import tagged
 from odoo.tools import mute_logger
@@ -16,7 +15,7 @@ from .common import HcmCase
 class TestDocument(HcmCase):
 
     def document(self, days=None, kind='certificate', **vals):
-        expiry = fields.Date.today() + timedelta(days=days) if days is not None else False
+        expiry = self.today() + timedelta(days=days) if days is not None else False
         return self.env['hcm.document'].create({'employee_id': self.staff.id, 'type_id': self.env.ref(f'clickerp_hcm.doctype_{kind}').id, 'date_expiry': expiry, **vals})
 
     def test_states(self):
@@ -48,7 +47,7 @@ class TestDocument(HcmCase):
         self.assertEqual((len(activity), activity.user_id), (1, self.hr_user))
         radar._cron_radar()
         self.assertEqual(document.activity_ids, activity, 'pengulangan tidak menambah apa pun')
-        with freeze_time(fields.Date.today() + timedelta(days=20)):
+        with freeze_time(self.today() + timedelta(days=20)):
             self.env.invalidate_all()
             radar._cron_radar()
         self.assertEqual(document.activity_ids, activity, 'ambang berikutnya memperbarui kegiatan yang sama')
@@ -63,7 +62,7 @@ class TestDocument(HcmCase):
         self.assertEqual(self.document(45).state, 'valid')
 
     def test_probation_review_goes_to_manager(self):
-        self.staff.write({'contract_date_start': fields.Date.today() - timedelta(days=31), 'trial_date_end': fields.Date.today() + timedelta(days=60)})
+        self.staff.write({'contract_date_start': self.today() - timedelta(days=31), 'trial_date_end': self.today() + timedelta(days=60)})
         self.env['hcm.reminder']._cron_radar()
         self.env['hcm.reminder']._cron_radar()
         activity = self.staff.activity_ids.filtered(lambda a: a.technical_usage == 'hcm_probation')
@@ -71,7 +70,7 @@ class TestDocument(HcmCase):
         self.assertEqual(self.staff.hcm_state, 'probation')
 
     def test_contract_reminder_does_not_double_the_core_one(self):
-        self.staff.write({'contract_date_end': fields.Date.today() + timedelta(days=20), 'hr_responsible_id': self.hr_user.id})
+        self.staff.write({'contract_date_end': self.today() + timedelta(days=20), 'hr_responsible_id': self.hr_user.id})
         self.env['hcm.reminder']._cron_radar()
         self.env['hr.employee'].notify_expiring_contract_work_permit()
         self.env['hcm.reminder']._cron_radar()
@@ -105,7 +104,7 @@ class TestDocument(HcmCase):
 
     def test_dates(self):
         with mute_logger('odoo.sql_db'), self.assertRaises(IntegrityError), self.cr.savepoint():
-            self.document(1, date_issue=fields.Date.today() + timedelta(days=5)).flush_recordset()
+            self.document(1, date_issue=self.today() + timedelta(days=5)).flush_recordset()
 
 
 @tagged('post_install', '-at_install', 'clickerp_hcm')

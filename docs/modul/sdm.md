@@ -15,6 +15,9 @@ Data karyawan, absensi, cuti, penggajian, penilaian, dan kinerja kerja. Data pri
 | [Payroll Indonesia](#payroll-indonesia) | BPJS, PPh 21, dan THR di atas Payroll. |
 | [Penilaian kinerja](#penilaian-kinerja) | Siklus penilaian, sasaran, dan umpan balik 360°. |
 | [Kinerja Kerja](#kinerja-kerja) | SLA, nilai kinerja, beban kerja, dan hambatan proses. |
+| [Pengembangan Karyawan](#pengembangan-karyawan) | Penilaian berbobot, radar beban, peta keahlian, pelatihan, dan tambahan orang. |
+| [Perekrutan Terarah](#perekrutan-terarah) | Lembar wawancara, penawaran, dan pelamar yang diterima langsung menjadi karyawan. |
+| [Wawasan SDM](#wawasan-sdm) | Survei tanpa nama, simulasi tim, dan lima hal terpenting tiap minggu. |
 
 ## SDM Terpadu
 
@@ -352,3 +355,95 @@ Centang **Disetahunkan** hanya untuk orang yang baru menjadi atau berhenti menja
 - Nilai ini bahan pembicaraan, **bukan dasar tunggal** untuk sanksi, gaji, atau pemutusan kerja.
 
 Belajar langkah demi langkah: [tutorial Kinerja kerja](https://kundiharto.github.io/ClickERP/aplikasi/kinerja-kerja/). Rumus dan rincian teknis: [Kinerja Kerja](../work-performance.md).
+
+## Pengembangan Karyawan
+
+`clickerp_hcm_growth` — Penilaian dengan bobot dan bukti, beban kerja, keahlian, dan pelatihan, di atas data yang sudah ada.
+
+**Letak:** Appraisal ▸ Konfigurasi ▸ Templat · Kinerja ▸ Tim ▸ Radar Beban dan Tambahan Orang · Karyawan ▸ Keahlian dan Pelatihan
+
+**Cara memakai**
+
+1. Isi **Indikator Berbobot** di templat penilaian. Jumlah bobotnya harus 100%.
+2. Mulai penilaian seperti biasa. Angka kinerja, sasaran, penjualan, dan layanan terisi sendiri beserta buktinya; penilai mengisi perilaku dan kemampuan.
+3. Bila perlu, pemegang hak **menyesuaikan nilai** dengan alasan. Nilai asalnya tetap tersimpan.
+4. Selesaikan penilaiannya, lalu buat rencana pelatihan dari hal yang paling lemah.
+
+**Sumber angka**
+
+| Sumber | Dari |
+|---|---|
+| Nilai gabungan, kecepatan, produktivitas, kualitas | Kinerja Kerja. Waktu menunggu orang lain disebut terpisah |
+| Sasaran | Sasaran yang jatuh tempo pada periode itu |
+| Penjualan bersih terhadap target | Laporan Penjualan, hanya bulan yang utuh dan punya target |
+| Tiket sesuai SLA dan kepuasan pelanggan | Layanan. Tiket yang tidak dinilai pelanggan tidak ikut dihitung |
+| Perilaku dan kemampuan | Diisi karyawan dan penilainya |
+
+- **Datanya kurang?** Tertulis **Belum Ada Data** atau **Contoh Terlalu Sedikit**, dan nilai akhirnya ditahan. Tidak pernah dianggap nol.
+- **Radar Beban** menghitung indeks tiap minggu dan menyebut penyebabnya. Ini petunjuk pekerjaan, bukan penilaian kesehatan.
+- **Tambahan Orang** diajukan atasan dan diputuskan orang lain. Yang disetujui hanya menambah target lowongan.
+- **Peta Keahlian** menandai keahlian penting yang hanya dikuasai satu orang.
+- **Pelatihan** diusulkan dari keahlian yang kurang, sertifikat yang segera habis, hasil kinerja, dan alasan penawaran kalah yang Anda hubungkan dengan sebuah keahlian. Usulan baru berjalan setelah disetujui orang.
+- **Perjalanan** di data karyawan menyatukan kontrak, jabatan, penilaian, pelatihan, penghargaan, dan peringatan menurut tanggal.
+
+**Batasan saat ini**
+
+- Nilai ini bahan pertimbangan. Jangan dijadikan satu-satunya dasar promosi atau pemutusan hubungan kerja.
+- Usulan pelatihan karena produk baru dibuat sendiri; belum muncul otomatis saat produk diluncurkan.
+- Alasan kalah dan keahlian yang kurang ditampilkan berdampingan. Belum tentu yang satu menyebabkan yang lain.
+- Baru diuji dengan data contoh.
+
+## Perekrutan Terarah
+
+`clickerp_hcm_recruit` — Cara menilai yang sama untuk semua pelamar, sampai pelamarnya menjadi karyawan.
+
+**Letak:** Perekrutan ▸ Lamaran · Jabatan ▸ tab Wawancara
+
+**Cara memakai**
+
+1. Isi **Kriteria Wawancara** di jabatannya. Bila kosong, empat kriteria umum yang dipakai.
+2. Tiap pewawancara mengklik **Isi Lembar Wawancara** lalu mengirimnya. Lembar orang lain tidak terlihat sebelum dikirim.
+3. Pindahkan ke tahap Penawaran, lalu isi gaji, tanggal mulai, dan jawaban pelamar.
+4. Klik **Terima sebagai Karyawan**. Data karyawan dan langkah masuk kerjanya langsung dibuat.
+
+- **Diklik dua kali?** Karyawannya tetap satu, dan riwayat lamarannya tetap ada.
+- **Belum digaji dan belum punya akses.** Karyawan baru ikut penggajian setelah tanggal kontraknya diisi, dan akunnya dibuat lewat langkah masuk kerja.
+- **Tidak ada yang ditolak otomatis,** berapa pun nilainya.
+- **Pelamar yang mundur** dibedakan dari yang ditolak lewat pilihan di alasan penolakan.
+
+**Bantuan AI (mati sejak awal)**
+
+Draf ringkasan CV, uraian jabatan, dan pertanyaan wawancara. Dinyalakan di dua tempat: `ENABLE_AI_HCM_ASSIST=true` di server, dan **Kebijakan SDM ▸ Perekrutan**. Nama, kontak, nomor identitas, dan keterangan pribadi yang dikenali dibuang sebelum dikirim ke penyedia AI Anda sendiri. Hasilnya hanya draf dan baru tersimpan setelah seseorang membacanya. AI tidak memberi nilai dan tidak memutuskan.
+
+**Batasan saat ini**
+
+- CV hasil pindaian tidak bisa dibaca; hanya PDF berisi tulisan atau berkas teks.
+- Pembuangan data pribadi mengenali pola yang umum. Baca lagi CV yang sensitif sebelum memakai AI.
+- Bantuan AI baru diuji dengan penyedia tiruan, belum dengan penyedia sungguhan.
+
+## Wawasan SDM
+
+`clickerp_hcm_insight` — Mendengar karyawan, mencoba perubahan, dan melihat yang paling mendesak.
+
+**Letak:** Karyawan ▸ Wawasan · Dashboard ▸ Pimpinan SDM
+
+**Survei tanpa nama**
+
+1. Buat survei di **Survei Karyawan**, lalu klik **Buka Survei**.
+2. Karyawan mengisinya dari Kepegawaian Saya.
+3. Hasil dihitung setelah surveinya ditutup.
+
+- **Yang disimpan hanya jawabannya,** tanpa nama, akun, waktu, atau penanda yang menyatukan jawaban satu orang. Tanda sudah mengisi disimpan terpisah dan dihapus saat survei ditutup.
+- **Hasil tampil bila penjawabnya sedikitnya lima orang.** Batasnya bisa dinaikkan, tidak bisa diturunkan. Departemen kecil digabung sejak survei dibuka, dan kelompok yang masih bisa ditebak dari selisih ikut disembunyikan.
+- **Komentar** hanya dibaca orang yang ditunjuk di Kebijakan SDM dan dihapus setelah masa simpannya habis.
+
+**Simulasi Tim** menghitung dampak menambah, memindahkan, atau mengganti orang, mengurangi lembur, menambah keahlian, dan menggabungkan departemen: jumlah orang, biaya sebulan, jam kerja, dan keahlian. Data asli tidak berubah, juga setelah disetujui. Salin simulasinya untuk membandingkan beberapa pilihan.
+
+**Lima Hal Minggu Ini** menyebut apa yang terjadi, mengapa penting, buktinya, dampaknya, dan sarannya, lengkap dengan penanggung jawab dan statusnya.
+
+**Batasan saat ini**
+
+- Pengelola server yang memantau database terus-menerus selama survei berjalan, atau membandingkan cadangannya, tetap bisa menebak. Catatan server juga menyimpan siapa membuka halaman, walau tidak menyimpan jawabannya.
+- Komentar bisa mengungkap penulisnya dari isinya. Layarnya mengingatkan itu.
+- Biaya di simulasi adalah perkiraan dari gaji pokok dan rata-rata lembur, belum termasuk iuran, pajak, dan tunjangan.
+- Baru diuji dengan data contoh.

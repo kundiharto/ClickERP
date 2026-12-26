@@ -14,6 +14,8 @@ Siapa yang boleh melihat dan mengubah apa, serta cara memasang dan mengganti kun
 | `hcm.manage_core_hr`, `hcm.manage_assets` | Petugas Karyawan | tidak |
 | `hcm.view_sensitive_pii` | Kebijakan SDM | ya |
 | `hcm.approve_bank_change` | Kebijakan SDM | ya |
+| `hcm.approve_manpower`, `hcm.calibrate_review` | Kebijakan SDM | ya |
+| `hcm.read_pulse_comment` | Kebijakan SDM | ya |
 | `hcm.manage_policies`, `hcm.view_audit_logs` | Administrator Karyawan | tidak |
 
 Hak diperiksa di server untuk setiap permintaan. Menyembunyikan tombol hanya membantu pengguna.
@@ -26,6 +28,17 @@ Hak diperiksa di server untuk setiap permintaan. Menyembunyikan tombol hanya mem
 - Jejak Akses tidak bisa diubah atau dihapus lewat aplikasi.
 - Asisten AI, Sambungan Aplikasi AI, dan WhatsApp menolak semua data `hcm.*`.
 - Isi CSV yang diawali tanda rumus dinetralkan sebelum diunduh kembali.
+
+## Survei tanpa nama
+
+- Tabel jawaban tidak punya kolom karyawan, pengguna, waktu, alamat jaringan, atau perangkat, dan tidak bisa dibuka siapa pun lewat aplikasi, termasuk Administrator.
+- Batas lima penjawab diperiksa database dan tidak bisa diturunkan. Kelompok ditetapkan saat survei dibuka, jadi tidak ada saringan yang bisa mengecilkannya.
+- Kelompok yang masih bisa dihitung dari selisih ikut disembunyikan. Bila penjawabnya kurang, jawaban dan komentarnya dihapus.
+- **Yang tidak dijamin:** orang yang menguasai server bisa memantau database selama survei berjalan atau membandingkan cadangannya. Catatan akses server mencatat siapa membuka halaman.
+
+## Bantuan AI
+
+Mati sampai `ENABLE_AI_HCM_ASSIST=true` di server dan pilihan di Kebijakan SDM sama-sama menyala. Berkas diperiksa jenis, ukuran, dan jumlah halamannya. Data pribadi yang dikenali dibuang, isi dokumen dipagari dengan penanda acak, dan jawaban AI disaring menurut bentuk yang diminta, sehingga nilai atau keputusan yang diselipkan dibuang. Hasilnya draf yang disimpan orang.
 
 ## Kunci sandi
 

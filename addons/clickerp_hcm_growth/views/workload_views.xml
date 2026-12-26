@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_workload_list" model="ir.ui.view">
+        <field name="name">hcm.workload.signal.list</field>
+        <field name="model">hcm.workload.signal</field>
+        <field name="arch" type="xml">
+            <list create="false" edit="false" delete="false">
+                <field name="employee_id"/>
+                <field name="department_id" optional="show"/>
+                <field name="date_from" optional="show" width="80px"/>
+                <field name="overload_level" widget="badge" width="160px" decoration-danger="overload_level == 'critical'" decoration-warning="overload_level in ('high', 'watch')" decoration-success="overload_level == 'normal'"/>
+                <field name="score" invisible="overload_level == 'incomplete'" width="80px"/>
+                <field name="main_driver"/>
+                <field name="advice" optional="hide"/>
+                <field name="handled_note" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_workload_form" model="ir.ui.view">
+        <field name="name">hcm.workload.signal.form</field>
+        <field name="model">hcm.workload.signal</field>
+        <field name="arch" type="xml">
+            <form create="false" edit="false" delete="false">
+                <header>
+                    <button name="action_open_work" type="object" string="Lihat Pekerjaannya" class="btn-primary"/>
+                    <button name="action_tell_manager" type="object" string="Minta Atasan Meninjau" invisible="handled_by_id"/>
+                    <button name="action_manpower" type="object" string="Ajukan Tambahan Orang" groups="clickerp_performance.group_kpi_team,hr.group_hr_user" invisible="overload_level not in ('high', 'critical')"/>
+                    <button name="action_done" type="object" string="Tandai Sudah Ditinjau" invisible="handled_by_id"/>
+                    <field name="overload_level" widget="badge" decoration-danger="overload_level == 'critical'" decoration-warning="overload_level in ('high', 'watch')" decoration-success="overload_level == 'normal'"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="employee_id"/>
+                            <field name="department_id"/>
+                            <label for="date_from" string="Minggu"/>
+                            <div class="d-flex gap-2"><field name="date_from"/> sampai <field name="date_to"/></div>
+                        </group>
+                        <group>
+                            <field name="score" invisible="overload_level == 'incomplete'"/>
+                            <field name="advice"/>
+                            <field name="handled_by_id" invisible="not handled_by_id"/>
+                            <field name="handled_note" invisible="not handled_by_id"/>
+                            <field name="version" groups="base.group_no_one"/>
+                        </group>
+                    </group>
+                    <separator string="Penyebab"/>
+                    <field name="drivers_text" nolabel="1"/>
+                    <p class="text-muted mt-2">Dihitung dari pekerjaan, lembur, dan cuti yang tercatat. Ini petunjuk membagi pekerjaan, bukan penilaian kesehatan atau kinerja orangnya.</p>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_workload_graph" model="ir.ui.view">
+        <field name="name">hcm.workload.signal.graph</field>
+        <field name="model">hcm.workload.signal</field>
+        <field name="arch" type="xml">
+            <graph type="line"><field name="date_from" interval="week"/><field name="department_id"/><field name="score" type="measure"/></graph>
+        </field>
+    </record>
+    <record id="view_workload_search" model="ir.ui.view">
+        <field name="name">hcm.workload.signal.search</field>
+        <field name="model">hcm.workload.signal</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/>
+                <field name="department_id"/>
+                <filter name="latest" string="Minggu Terakhir" domain="[('is_latest', '=', True)]"/>
+                <separator/>
+                <filter name="heavy" string="Tinggi dan Kritis" domain="[('overload_level', 'in', ('high', 'critical'))]"/>
+                <separator/>
+                <filter name="open" string="Belum Ditangani" domain="[('handled_by_id', '=', False)]"/>
+                <group>
+                    <filter name="g_department" string="Departemen" context="{'group_by': 'department_id'}"/>
+                    <filter name="g_level" string="Beban" context="{'group_by': 'overload_level'}"/>
+                    <filter name="g_employee" string="Karyawan" context="{'group_by': 'employee_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_workload" model="ir.actions.act_window">
+        <field name="name">Radar Beban Kerja</field>
+        <field name="res_model">hcm.workload.signal</field>
+        <field name="view_mode">list,form,graph</field>
+        <field name="context">{'search_default_latest': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada hitungan beban kerja</p>
+            <p>Dihitung sendiri setiap minggu dari pekerjaan, lembur, dan cuti yang tercatat. Bobotnya diatur di Kebijakan SDM.</p>
+        </field>
+    </record>
+</odoo>

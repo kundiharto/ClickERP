@@ -14,7 +14,13 @@ Hubungan modul SDM dengan bagian lain ClickERP, dan apa yang terjadi bila bagian
 | Penjualan, faktur, pembelian, tiket, proyek | Pekerjaan karyawan yang keluar dihitung dan dialihkan | Barisnya tertulis "Tidak Tersedia" |
 | OmniCRM | Hanya pemetaan akun WhatsApp | Percakapan selalu tertulis "Tidak Tersedia" dan diperiksa di OmniCRM |
 | Insights | Lima aturan SDM, tingkat 2: disiapkan sistem, dijalankan orang | Pengingat biasa tetap berjalan |
-| Dashboard | Pandangan SDM | Kartunya tidak tampil |
+| Kinerja Kerja | Nilai, beban, dan kapasitas dibaca dari potretnya | Wajib untuk Pengembangan Karyawan |
+| Laporan Penjualan | Penjualan bersih terhadap target sebagai sumber penilaian | Tertulis "Belum Ada Data" |
+| Layanan | SLA dan kepuasan pelanggan sebagai sumber penilaian | Tertulis "Belum Ada Data" atau "Contoh Terlalu Sedikit" |
+| Prospek | Alasan kalah yang dihubungkan dengan keahlian menjadi usulan pelatihan | Tidak ada usulan dari sana |
+| Perekrutan | Tahap, pelamar, dan pembuatan karyawan bawaan | Wajib untuk Perekrutan Terarah |
+| Asisten AI | Draf ringkasan CV, uraian jabatan, pertanyaan, dan ringkasan komentar | Tombolnya menjelaskan bahwa bantuan belum dinyalakan |
+| Dashboard | Pandangan SDM dan Pimpinan SDM | Kartunya tidak tampil atau tertulis "Belum ada data" |
 
 ## Aturan Insights
 

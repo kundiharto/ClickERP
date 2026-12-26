@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_scenario_list" model="ir.ui.view">
+        <field name="name">hcm.scenario.list</field>
+        <field name="model">hcm.scenario</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="people_delta"/>
+                <field name="cost_delta" width="135px"/>
+                <field name="once_cost" width="135px" optional="show"/>
+                <field name="hours_delta"/>
+                <field name="data_state" optional="show"/>
+                <field name="user_id" widget="many2one_avatar_user" optional="show"/>
+                <field name="state" widget="badge" decoration-info="state == 'submitted'" decoration-success="state == 'approved'" decoration-danger="state == 'rejected'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_scenario_form" model="ir.ui.view">
+        <field name="name">hcm.scenario.form</field>
+        <field name="model">hcm.scenario</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="can_decide" invisible="1"/>
+                    <button name="action_submit" type="object" string="Ajukan" class="btn-primary" invisible="state != 'draft' or not id"/>
+                    <button name="action_approve" type="object" string="Setujui" class="btn-primary" invisible="not can_decide"/>
+                    <button name="action_reject" type="object" string="Tolak" invisible="not can_decide"/>
+                    <button name="action_manpower" type="object" string="Siapkan Permintaan" class="btn-primary" invisible="state != 'approved'" groups="hr.group_hr_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,submitted,approved"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" placeholder="Misalnya: Tambah satu teknisi" readonly="state != 'draft'"/></h1></div>
+                    <field name="line_ids" readonly="state != 'draft'">
+                        <list>
+                            <field name="sequence" widget="handle"/>
+                            <field name="currency_id" column_invisible="1"/>
+                            <field name="kind"/>
+                            <field name="summary"/>
+                            <field name="cost" width="135px" invisible="kind not in ('add', 'replace', 'skill')"/>
+                        </list>
+                        <form>
+                            <group>
+                                <field name="company_id" invisible="1"/>
+                                <field name="currency_id" invisible="1"/>
+                                <field name="kind"/>
+                                <field name="employee_id" invisible="kind not in ('leave', 'replace', 'move')" required="kind in ('leave', 'replace', 'move')" options="{'no_create': True}"/>
+                                <field name="job_id" invisible="kind != 'add'" required="kind == 'add'" options="{'no_create': True}"/>
+                                <field name="department_id" invisible="kind not in ('add', 'overtime', 'merge')" required="kind in ('add', 'overtime', 'merge')" options="{'no_create': True}"/>
+                                <field name="target_department_id" invisible="kind not in ('move', 'merge')" required="kind in ('move', 'merge')" options="{'no_create': True}"/>
+                                <field name="skill_id" invisible="kind != 'skill'" required="kind == 'skill'" options="{'no_create': True}"/>
+                                <field name="count" invisible="kind not in ('add', 'skill')"/>
+                                <field name="percent" invisible="kind != 'overtime'"/>
+                                <field name="cost" invisible="kind not in ('add', 'replace', 'skill')"/>
+                            </group>
+                        </form>
+                    </field>
+                    <group string="Dampak">
+                        <group>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="people_delta"/>
+                            <field name="cost_delta"/>
+                            <field name="once_cost" invisible="not once_cost"/>
+                            <field name="hours_delta"/>
+                        </group>
+                        <group>
+                            <field name="data_state"/>
+                            <field name="missing" invisible="not missing"/>
+                            <field name="overtime_rate" readonly="state != 'draft'"/>
+                            <field name="user_id"/>
+                            <field name="decided_by_id" invisible="not decided_by_id"/>
+                            <field name="reject_reason" invisible="not can_decide and state != 'rejected'" readonly="not can_decide"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="state != 'draft'"/>
+                        </group>
+                    </group>
+                    <field name="result_html"/>
+                    <field name="note" placeholder="Hal yang tidak terlihat di angka"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_scenario" model="ir.actions.act_window">
+        <field name="name">Simulasi Tim</field>
+        <field name="res_model">hcm.scenario</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada simulasi</p>
+            <p>Coba dampak menambah orang, mengurangi lembur, atau menggabungkan departemen. Data aslinya tidak berubah.</p>
+        </field>
+    </record>
+</odoo>

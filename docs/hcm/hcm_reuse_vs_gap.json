@@ -752,7 +752,7 @@
       "existing_module_and_table": "clickerp_performance: clickerp_workload_snapshot, clickerp_work_capacity",
       "existing_menu_path": "Kinerja ▸ Tim ▸ Beban Kerja",
       "decision": "EXTEND",
-      "target_model_or_hook": "clickerp.workload.snapshot (tingkat, pemicu)",
+      "target_model_or_hook": "hcm.workload.signal",
       "wave": 3,
       "dependency": [
         "clickerp_performance"
@@ -826,15 +826,15 @@
       "capability": "Permintaan tenaga kerja",
       "existing_module_and_table": "hr: hr_job.no_of_recruitment; clickerp_approvals",
       "existing_menu_path": "Perekrutan; Persetujuan",
-      "decision": "EXTEND",
-      "target_model_or_hook": "kategori Persetujuan + hr.job",
+      "decision": "NEW",
+      "target_model_or_hook": "hcm.manpower.request → hr.job",
       "wave": 3,
       "dependency": [
         "clickerp_approvals",
         "hr_recruitment"
       ],
       "data_owner": "Atasan",
-      "integration_method": "Kategori persetujuan khusus yang menambah target lowongan",
+      "integration_method": "Permintaan dengan potret keadaan tim, yang bila disetujui menambah target lowongan",
       "risk": "rendah",
       "notes": ""
     },
@@ -865,7 +865,7 @@
       "existing_module_and_table": "clickerp_dashboard",
       "existing_menu_path": "Dashboard ▸ SDM",
       "decision": "EXTEND",
-      "target_model_or_hook": "@widget; hcm.workforce.scenario (sementara)",
+      "target_model_or_hook": "@widget; hcm.scenario; hcm.brief.item",
       "wave": 3,
       "dependency": [
         "clickerp_dashboard"

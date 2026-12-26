@@ -1,0 +1,31 @@
+id,name,model_id,group_id/id,operation,domain
+access_indicator_user,Indikator untuk semua,hcm.review.indicator,base.group_user,r,
+access_indicator_manager,Indikator pengelola penilaian,hcm.review.indicator,clickerp_appraisals.group_appraisal_manager,crud,
+access_line_party,Nilai milik sendiri atau yang dinilai,hcm.review.line,base.group_user,ru,"['|', '|', ('appraisal_id.employee_id.user_id', '=', user.id), ('appraisal_id.manager_ids.user_id', '=', user.id), ('appraisal_id.employee_id.parent_id.user_id', '=', user.id)]"
+access_line_officer,Nilai petugas penilaian,hcm.review.line,clickerp_appraisals.group_appraisal_user,ru,
+access_calibrate,Jendela kalibrasi,hcm.review.calibrate,base.group_user,crud,
+access_signal_hr,Beban kerja petugas SDM,hcm.workload.signal,hr.group_hr_user,r,
+access_signal_org,Beban kerja pimpinan,hcm.workload.signal,clickerp_performance.group_kpi_org,r,
+access_signal_manager,Beban kerja bawahan,hcm.workload.signal,base.group_user,r,"[('employee_id', 'child_of', user.employee_ids.ids), ('employee_id.user_id', '!=', user.id)]"
+access_manpower_team,Tambahan orang yang diajukan atasan,hcm.manpower.request,clickerp_performance.group_kpi_team,crud,"[('user_id', '=', user.id)]"
+access_manpower_hr_own,Tambahan orang yang diajukan petugas SDM,hcm.manpower.request,hr.group_hr_user,crud,"[('user_id', '=', user.id)]"
+access_manpower_hr,Tambahan orang petugas SDM,hcm.manpower.request,hr.group_hr_user,r,
+access_manpower_approver,Tambahan orang yang diputuskan,hcm.manpower.request,base.group_user,ru,"[('approver_ids', 'in', user.ids)]"
+access_note_hr,Penghargaan dan peringatan petugas SDM,hcm.employee.note,hr.group_hr_user,crud,
+access_note_team,Penghargaan dan peringatan sendiri dan bawahan,hcm.employee.note,base.group_user,r,"[('employee_id', 'child_of', user.employee_ids.ids)]"
+access_journey,Perjalanan yang dibuka sendiri,hcm.journey.event,base.group_user,crud,"[('create_uid', '=', user.id)]"
+access_training_hr,Pelatihan petugas SDM,hcm.training,hr.group_hr_user,crud,
+access_training_member,Pelatihan yang diikuti,hcm.training,base.group_user,r,"[('state', '!=', 'suggested'), ('member_ids.employee_id', 'child_of', user.employee_ids.ids)]"
+access_training_mentor,Pelatihan yang didampingi,hcm.training,base.group_user,ru,"[('mentor_id.user_id', '=', user.id)]"
+access_member_hr,Peserta petugas SDM,hcm.training.member,hr.group_hr_user,crud,
+access_member_team,Hasil pelatihan sendiri dan bawahan,hcm.training.member,base.group_user,r,"[('training_id.state', '!=', 'suggested'), ('employee_id', 'child_of', user.employee_ids.ids)]"
+access_member_mentor,Peserta yang didampingi,hcm.training.member,base.group_user,crud,"[('training_id.mentor_id.user_id', '=', user.id)]"
+access_step_hr,Materi petugas SDM,hcm.training.step,hr.group_hr_user,crud,
+access_step_member,Materi yang diikuti,hcm.training.step,base.group_user,r,"[('training_id.state', '!=', 'suggested'), ('training_id.member_ids.employee_id', 'child_of', user.employee_ids.ids)]"
+access_step_mentor,Materi yang didampingi,hcm.training.step,base.group_user,crud,"[('training_id.mentor_id.user_id', '=', user.id)]"
+rule_line_company,Nilai multi-perusahaan,hcm.review.line,,crud,"[('company_id', 'in', company_ids)]"
+rule_signal_company,Beban kerja multi-perusahaan,hcm.workload.signal,,crud,"[('company_id', 'in', company_ids)]"
+rule_manpower_company,Tambahan orang multi-perusahaan,hcm.manpower.request,,crud,"[('company_id', 'in', company_ids)]"
+rule_note_company,Penghargaan dan peringatan multi-perusahaan,hcm.employee.note,,crud,"[('company_id', 'in', company_ids)]"
+rule_training_company,Pelatihan multi-perusahaan,hcm.training,,crud,"[('company_id', 'in', company_ids)]"
+rule_member_company,Peserta multi-perusahaan,hcm.training.member,,crud,"[('company_id', 'in', company_ids)]"

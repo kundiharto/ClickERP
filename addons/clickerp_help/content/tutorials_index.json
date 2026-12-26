@@ -281,11 +281,25 @@
     "url": "https://kundiharto.github.io/ClickERP/aplikasi/payroll/"
    }
   },
+  "clickerp_hcm_growth": {
+   "name": "Kinerja, Keahlian, dan Beban Kerja",
+   "chapter": {
+    "title": "Karyawan dan keterampilan",
+    "url": "https://kundiharto.github.io/ClickERP/aplikasi/karyawan/"
+   }
+  },
   "clickerp_hcm_payroll": {
    "name": "Kendali Penggajian",
    "chapter": {
     "title": "Penggajian Indonesia",
     "url": "https://kundiharto.github.io/ClickERP/aplikasi/payroll/"
+   }
+  },
+  "clickerp_hcm_recruit": {
+   "name": "Perekrutan Terarah",
+   "chapter": {
+    "title": "Karyawan dan keterampilan",
+    "url": "https://kundiharto.github.io/ClickERP/aplikasi/karyawan/"
    }
   },
   "clickerp_hcm_time": {
@@ -5313,7 +5327,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Kartu Absensi di halaman Kepegawaian Saya.",
-   "last_verified_at": "2026-12-26",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Kepegawaian Saya",
     "Absensi ▸ Koreksi Absensi",
@@ -5845,6 +5859,217 @@
    "searchable_text": "hrg l2 10 dokumen karyawan diperbarui sebelum masa berlakunya habis kontrak tanpa ada yang ingat dan orangnya tetap bekerja berlaku sertifikat hampir muncul lebih dulu versi lamanya tersimpan hr ga manajer direksi pengingat berkas aset clickerp hcm sdm terpadu dikerjakan oleh staf dibantu atasan untuk memutuskan kontraknya diperpanjang atau tidak dipakai saat berstatus segera harus sudah lengkap dengan tanggal hasil akhir baru lama bisa dibuka seorang sampai 15 padahal ia setiap hari 1 buka 2 urutkan menurut lalu paling dekat jangan mengklik perbarui dari latihan ini karena barunya langsung dibuat klik tanyakan keputusannya ke karyawannya 3 terbuka jenis nomor terisi 4 isi unggah berkasnya estafet boleh dilihat tampil di kartu saya halaman kepegawaian pengingatnya bertahap bawaannya 60 30 7 diubah kebijakan satu saja tertimpa tombol kanan atas membukanya medis dibatasi hanya orang ditunjuk pembukaan tercatat terjadi penyebab dilakukan statusnya belum kosong jadi akan diingatkan dokumennya punya nyalakan keluar buat rencana keluarnya masuk kerja milik masih"
   },
   {
+   "id": "HRG-L2-11",
+   "title": "Nilai kinerja yang bisa dijelaskan asal angkanya",
+   "summary": "Sebagian nilai terisi sendiri dari pekerjaan yang tercatat, sisanya diisi penilai, dan yang datanya kurang ditahan.",
+   "problem": "Karyawan menanyakan asal nilainya, dan penilainya hanya bisa menjawab menurut pengamatan.",
+   "primary_role": "hr-ga",
+   "related_roles": [
+    "manajer-direksi"
+   ],
+   "department": "SDM",
+   "level": "L2",
+   "category": "variation",
+   "modules": [
+    "clickerp_hcm_growth",
+    "clickerp_appraisals"
+   ],
+   "tags": [
+    "penilaian",
+    "kinerja",
+    "bobot",
+    "bukti",
+    "rencana pelatihan"
+   ],
+   "visibility": "role_restricted",
+   "required_permissions": [
+    "hr.group_hr_user"
+   ],
+   "status": "verified",
+   "feature_status": "active",
+   "availability": "ready",
+   "review_state": "current",
+   "review_reasons": [],
+   "sandbox_anchor": "Templat penilaian yang sudah punya Indikator Berbobot, dan satu karyawan dengan atasan.",
+   "last_verified_at": "2026-12-27",
+   "menu_paths": [
+    "Appraisal ▸ Appraisal",
+    "Appraisal ▸ Konfigurasi ▸ Templat Appraisal",
+    "Karyawan ▸ Keahlian dan Pelatihan ▸ Pelatihan"
+   ],
+   "deep_links": [
+    {
+     "label": "Buka penilaian",
+     "url": "/odoo/action-clickerp_appraisals.action_appraisal",
+     "required_permissions": [
+      "base.group_user"
+     ],
+     "menu_xmlid": "clickerp_appraisals.menu_appraisal",
+     "action_xmlid": "clickerp_appraisals.action_appraisal"
+    },
+    {
+     "label": "Buka pelatihan",
+     "url": "/odoo/action-clickerp_hcm_growth.action_training",
+     "required_permissions": [
+      "hr.group_hr_user"
+     ],
+     "menu_xmlid": "clickerp_hcm_growth.menu_training",
+     "action_xmlid": "clickerp_hcm_growth.action_training"
+    }
+   ],
+   "friction": {
+    "friction_level": "smooth",
+    "current_step_count": 5,
+    "automation_potential": "none",
+    "friction_refs": []
+   },
+   "searchable_text": "hrg l2 11 nilai kinerja yang bisa dijelaskan asal angkanya karyawan menanyakan nilainya dan penilainya hanya menjawab menurut pengamatan sebagian terisi sendiri dari pekerjaan tercatat sisanya diisi penilai datanya kurang ditahan hr ga manajer direksi penilaian bobot bukti rencana pelatihan appraisal konfigurasi templat keahlian clickerp hcm growth appraisals beban kerja dikerjakan oleh staf sdm dibantu atasan sebagai karyawannya dipakai saat masa misalnya tiap enam bulan harus sudah ada dengan indikator jumlah bobotnya 100 hasil akhir barisnya seorang bertanya mengapa 78 atasannya saya pembicaraannya berhenti di situ 1 buka satu sedang berjalan lalu tab berbobot 2 kalikan baris cocokkan jumlahnya perbarui angka aman berlatih isian tidak ikut berubah sekali awal isi templatnya buat penilaiannya klik konfirmasi sasaran penjualan layanan 3 mengisi perilaku kemampuan 4 bahas hasilnya bersama tandai selesai 5 periksa isinya rencanakan estafet ke pelatihannya kembali data tampil perjalanan dianggap nol tertulis belum atau contoh terlalu sedikit akhirnya waktu menunggu orang lain disebut terpisah mengerjakan menyesuaikan perlu hak khusus alasan asalnya tetap tersimpan ini bahan pertimbangan bukan satunya dasar promosi pemutusan terjadi penyebab dilakukan kosong cukup baca kolom lengkapi ditolak disimpan sesuaikan bulannya utuh punya target targetnya laporan setiap membahas hal paling lemah"
+  },
+  {
+   "id": "HRG-L2-12",
+   "title": "Keahlian penting tidak bergantung pada satu orang",
+   "summary": "Keahlian yang hanya dikuasai satu orang terlihat lebih dulu, lalu dilatihkan ke orang yang bebannya masih longgar.",
+   "problem": "Pekerjaan berhenti saat satu-satunya orang yang bisa mengerjakannya tidak masuk.",
+   "primary_role": "hr-ga",
+   "related_roles": [
+    "manajer-direksi"
+   ],
+   "department": "SDM",
+   "level": "L2",
+   "category": "variation",
+   "modules": [
+    "clickerp_hcm_growth"
+   ],
+   "tags": [
+    "keahlian",
+    "pelatihan",
+    "beban kerja",
+    "cadangan orang"
+   ],
+   "visibility": "role_restricted",
+   "required_permissions": [
+    "hr.group_hr_user"
+   ],
+   "status": "verified",
+   "feature_status": "active",
+   "availability": "ready",
+   "review_state": "current",
+   "review_reasons": [],
+   "sandbox_anchor": "Satu keahlian yang sudah tercatat pada seorang karyawan di Karyawan ▸ Keahlian dan Pelatihan ▸ Peta Keahlian.",
+   "last_verified_at": "2026-12-27",
+   "menu_paths": [
+    "Karyawan ▸ Keahlian dan Pelatihan ▸ Peta Keahlian",
+    "Karyawan ▸ Keahlian dan Pelatihan ▸ Pelatihan",
+    "Kinerja ▸ Tim ▸ Radar Beban"
+   ],
+   "deep_links": [
+    {
+     "label": "Buka peta keahlian",
+     "url": "/odoo/action-clickerp_hcm_growth.action_skill",
+     "required_permissions": [
+      "hr.group_hr_user"
+     ],
+     "menu_xmlid": "clickerp_hcm_growth.menu_skill",
+     "action_xmlid": "clickerp_hcm_growth.action_skill"
+    },
+    {
+     "label": "Buka pelatihan",
+     "url": "/odoo/action-clickerp_hcm_growth.action_training",
+     "required_permissions": [
+      "hr.group_hr_user"
+     ],
+     "menu_xmlid": "clickerp_hcm_growth.menu_training",
+     "action_xmlid": "clickerp_hcm_growth.action_training"
+    },
+    {
+     "label": "Buka radar beban",
+     "url": "/odoo/action-clickerp_hcm_growth.action_workload",
+     "required_permissions": [
+      "clickerp_performance.group_kpi_org",
+      "clickerp_performance.group_kpi_team"
+     ],
+     "menu_xmlid": "clickerp_hcm_growth.menu_workload",
+     "action_xmlid": "clickerp_hcm_growth.action_workload"
+    }
+   ],
+   "friction": {
+    "friction_level": "smooth",
+    "current_step_count": 5,
+    "automation_potential": "none",
+    "friction_refs": []
+   },
+   "searchable_text": "hrg l2 12 keahlian penting tidak bergantung pada satu orang pekerjaan berhenti saat satunya yang bisa mengerjakannya masuk hanya dikuasai terlihat lebih dulu lalu dilatihkan ke bebannya masih longgar hr ga manajer direksi pelatihan beban kerja cadangan karyawan dan peta kinerja tim radar clickerp hcm growth dikerjakan oleh staf sdm dibantu atasan untuk memilih siapa dilatih dipakai tiap bulan atau sebelum kunci mengambil cuti panjang harus sudah ada tercatat hasil akhir cukup banyak mengkalibrasi ia sakit dua minggu semua pesanan kalibrasi 1 di nyalakan bagi usaha baca kolom ketersediaan 2 klik orangnya melihat menguasainya matikan lagi tandanya setelah selesai berlatih buka menentukan cari tertulis latih 3 membuka peserta 4 isi tanggalnya rencanakan 5 sesudah estafet jumlah menguasai bertambah sendiri beri pesertanya nyata supaya keahliannya terpakai lulus tingkat naik pernah menurunkan ditolak selama tanpa penilaian diri dihitung sebagai dinilai lain adalah petunjuk bukan kesehatan kemauan seseorang terjadi penyebab dilakukan nol padahal belum tingkatnya bawah batas siap lengkapi data karyawannya indeks kosong pekerjaannya tanyakan langsung atasannya sertifikatnya habis buat baru masa berlakunya ditandai rencana terisi"
+  },
+  {
+   "id": "HRG-L2-13",
+   "title": "Pelamar dinilai dengan kriteria yang sama sampai masuk kerja",
+   "summary": "Tiap pewawancara mengisi lembarnya sendiri, lalu pelamar yang diterima menjadi karyawan tanpa diketik ulang.",
+   "problem": "Tiap pewawancara menilai dengan ukuran sendiri, dan alasannya tidak tersimpan.",
+   "primary_role": "hr-ga",
+   "related_roles": [
+    "manajer-direksi",
+    "it-markom"
+   ],
+   "department": "SDM",
+   "level": "L2",
+   "category": "variation",
+   "modules": [
+    "clickerp_hcm_recruit",
+    "clickerp_hcm"
+   ],
+   "tags": [
+    "perekrutan",
+    "wawancara",
+    "pelamar",
+    "penawaran",
+    "karyawan baru"
+   ],
+   "visibility": "role_restricted",
+   "required_permissions": [
+    "hr_recruitment.group_hr_recruitment_user"
+   ],
+   "status": "verified",
+   "feature_status": "active",
+   "availability": "ready",
+   "review_state": "current",
+   "review_reasons": [],
+   "sandbox_anchor": "Satu lamaran di tahap wawancara, dengan pewawancara yang sudah dipilih.",
+   "last_verified_at": "2026-12-27",
+   "menu_paths": [
+    "Perekrutan ▸ Lamaran ▸ Semua Aplikasi",
+    "Perekrutan ▸ Lamaran ▸ Lembar Wawancara"
+   ],
+   "deep_links": [
+    {
+     "label": "Buka lamaran",
+     "url": "/odoo/recruitment-applications",
+     "required_permissions": [
+      "hr_recruitment.group_hr_recruitment_interviewer",
+      "hr_recruitment.group_hr_recruitment_user"
+     ],
+     "menu_xmlid": "hr_recruitment.menu_crm_case_categ_all_app",
+     "action_xmlid": "hr_recruitment.crm_case_categ0_act_job"
+    },
+    {
+     "label": "Buka lembar wawancara",
+     "url": "/odoo/action-clickerp_hcm_recruit.action_scorecard",
+     "required_permissions": [
+      "hr_recruitment.group_hr_recruitment_interviewer",
+      "hr_recruitment.group_hr_recruitment_user"
+     ],
+     "menu_xmlid": "clickerp_hcm_recruit.menu_scorecard",
+     "action_xmlid": "clickerp_hcm_recruit.action_scorecard"
+    }
+   ],
+   "friction": {
+    "friction_level": "smooth",
+    "current_step_count": 5,
+    "automation_potential": "none",
+    "friction_refs": []
+   },
+   "searchable_text": "hrg l2 13 pelamar dinilai dengan kriteria yang sama sampai masuk kerja tiap pewawancara menilai ukuran sendiri dan alasannya tidak tersimpan mengisi lembarnya lalu diterima menjadi karyawan tanpa diketik ulang hr ga manajer direksi it digital markom perekrutan wawancara penawaran baru lamaran semua aplikasi lembar clickerp hcm recruit terarah sdm terpadu dikerjakan oleh staf sebagai perekrut dibantu atasan admin untuk akunnya dipakai saat ada diwawancarai harus sudah lowongan lamarannya pewawancaranya hasil akhir daftar langkah tiga masing pertama bicara memengaruhi dua lainnya sebulan kemudian ingat mengapa orang itu 1 buka satu di tahap klik isi 2 mengirimnya belum dikirim terlihat lain sekali awal jabatannya bila kosong empat umum mengklik menulis dikatakan atau kirim penilaian 3 membandingkan memindahkan ke 4 tab gaji tanggal mulai jawaban 5 terima kerjanya langsung terbuka estafet akun dibuat dari sesuai perannya terkunci terkirim cukup jumlahnya melihat ditawarkan ditolak otomatis berapa pun nilainya diklik kali tetap menghasilkan ikut penggajian kontraknya diisi terjadi penyebab dilakukan bisa dipindah wawancaranya minta mengirim saran lengkapi lagi mundur bukan perusahaan tolak pilih alasan berarti barunya punya sebelum gajian"
+  },
+  {
    "id": "HRG-L3-01",
    "title": "Cuti baru disetujui setelah slip gaji disahkan",
    "summary": "Temukan slip yang salah karena cutinya terlambat disetujui, koreksi lewat pay run tersendiri, dan bayar selisihnya dengan benar.",
@@ -6059,7 +6284,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Rencana di Karyawan ▸ Masuk dan Keluar ▸ Keluar Kerja.",
-   "last_verified_at": "2026-12-26",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Karyawan ▸ Masuk dan Keluar ▸ Keluar Kerja",
     "Karyawan ▸ Berkas dan Aset ▸ Serah Terima Aset"
@@ -6950,6 +7175,8 @@
    "category": "end_to_end",
    "modules": [
     "hr_recruitment",
+    "clickerp_hcm_recruit",
+    "clickerp_hcm",
     "hr",
     "clickerp_roles",
     "clickerp_sign",
@@ -7053,7 +7280,7 @@
      "FRIC-EMP-02"
     ]
    },
-   "searchable_text": "e2e l2 01 pelamar diterima sampai menerima gaji pertama data diketik ulang di tiap bagian lalu karyawan baru tidak punya akun atasan atau rekening saat gajian satu orang diikuti dari lamaran kontrak dan kerja gajinya ditransfer tahu apa yang harus diisi sebelum menyerahkan lintas peran hr ga it digital markom manajer direksi finance ar ap tax payroll perekrutan semua aplikasi manajemen pengaturan clickerp pengguna sign templat slip pay run persetujuan untuk ditinjau mulai recruitment roles integrasi modul tanda tangan elektronik tugasnya alur ini staf memproses melengkapi menjalankan administrator membuat memilih perannya menyetujui akuntan mengunggah berkas transfer ke bank memosting jurnal dipakai seorang hasil akhirnya ia bisa bekerja hari dengan jumlah benar teknisi tanggal 7 datanya sudah ada tetapi rekeningnya dicari slipnya terlanjur dibuat nol namanya ikut menunggu menghitung keuangan kedua pilih masih tahap wawancara ikuti langkah 1 6 bulan belum pernah akan menghasilkan ganda siapkan selesai undangan permintaan dikirim lewat email server tanpa keluar keduanya buka lamarannya geser tahapnya ditandatangani 2 klik buat nama kontak pribadi jabatan departemen terbawa 3 tab isi langsungnya juga kerjanya 4 penggajian dasar status ptkp npwp bpjs 5 banknya menu tiga titik formulir itu minta perjanjian pihak kirim estafet sampaikan melihat tombol undang karyawannya 8 akunnya centang kartu sesuai pekerjaannya pastikan masuk pesan terkirim saja cukup 9 daftar rencana peluncuran onboarding jadwal tugas penyiapannya penanggung jawab masing 10 periode tiba struktur lanjutkan 11 periksa pokoknya pph 12 pengajuannya 13 totalnya setujui 14 kembali validasi bayar unduh serahkan transfernya draf 15 unggah berkasnya posting sengaja menyimpannya jadi mengisinya sekali hanya menentukan boleh dilihat seseorang tengah dihitung menurut harinya hitungannya memakai salah langsung mengubah divalidasi disetujui penyusunnya memutuskan sendiri pembayaran sebagai supaya memeriksanya menjadi angka laporan terjadi penyebab dilakukan terakhir bernilai hitung kosong terpisah dashboard berikutnya muncul dibuatkan hapus sebelumnya dicontoh strukturnya isian wajib menolak memeriksa mengirim kata sandi jangan pertamanya berstatus dibayar diposting oleh"
+   "searchable_text": "e2e l2 01 pelamar diterima sampai menerima gaji pertama data diketik ulang di tiap bagian lalu karyawan baru tidak punya akun atasan atau rekening saat gajian satu orang diikuti dari lamaran kontrak dan kerja gajinya ditransfer tahu apa yang harus diisi sebelum menyerahkan lintas peran hr ga it digital markom manajer direksi finance ar ap tax payroll perekrutan semua aplikasi manajemen pengaturan clickerp pengguna sign templat slip pay run persetujuan untuk ditinjau mulai recruitment hcm recruit roles terarah sdm terpadu integrasi modul tanda tangan elektronik tugasnya alur ini staf memproses melengkapi menjalankan administrator membuat memilih perannya menyetujui akuntan mengunggah berkas transfer ke bank memosting jurnal dipakai seorang hasil akhirnya ia bisa bekerja hari dengan jumlah benar teknisi tanggal 7 datanya sudah ada tetapi rekeningnya dicari slipnya terlanjur dibuat nol namanya ikut menunggu menghitung keuangan kedua pilih masih tahap wawancara ikuti langkah 1 6 bulan belum pernah akan menghasilkan ganda siapkan selesai undangan permintaan dikirim lewat email server tanpa keluar keduanya buka lamarannya geser penawaran isi jawabannya tab 2 klik terima sebagai nama kontak pribadi jabatan departemen terbawa daftar masuk terbuka 3 langsungnya kerjanya 4 penggajian status ptkp npwp bpjs cocokkan dasar penawarannya 5 ajukan aset perubahan berlaku setelah disetujui lain menu tiga titik formulir itu minta perjanjian pihak kirim estafet sampaikan melihat tombol undang karyawannya 8 akunnya centang kartu sesuai pekerjaannya pastikan pesan terkirim saja cukup 9 kerjakan 10 periode tiba struktur lanjutkan 11 periksa pokoknya pph 12 pengajuannya 13 totalnya setujui 14 kembali validasi bayar unduh banknya serahkan transfernya draf 15 unggah berkasnya posting mengisinya sekali hanya menentukan boleh dilihat seseorang tengah dihitung menurut harinya hitungannya memakai jadi salah langsung mengubah divalidasi penyusunnya memutuskan sendiri pembayaran supaya memeriksanya menjadi angka laporan terjadi penyebab dilakukan digeser lembar pewawancaranya mengirim lembarnya bernilai hitung kosong terpisah dashboard berikutnya muncul dibuatkan hapus sebelumnya dicontoh strukturnya isian wajib menolak memeriksa kata sandi jangan ditandatangani pertamanya berstatus dibayar diposting oleh"
   },
   {
    "id": "E2E-L3-01",
@@ -8247,6 +8474,7 @@
    "ADS-L2-02"
   ],
   "/odoo/action-clickerp_appraisals.action_appraisal": [
+   "HRG-L2-11",
    "HRG-L2-06"
   ],
   "/odoo/action-clickerp_appraisals.action_campaign": [
@@ -8254,6 +8482,9 @@
   ],
   "/odoo/action-clickerp_appraisals.action_goal": [
    "HRG-L2-06"
+  ],
+  "/odoo/action-clickerp_appraisals.action_template": [
+   "HRG-L2-11"
   ],
   "/odoo/action-clickerp_approvals.action_category": [
    "MGT-L4-04"
@@ -8325,6 +8556,16 @@
   "/odoo/action-clickerp_hcm_commission.action_plan": [
    "HRG-L3-06"
   ],
+  "/odoo/action-clickerp_hcm_growth.action_skill": [
+   "HRG-L2-12"
+  ],
+  "/odoo/action-clickerp_hcm_growth.action_training": [
+   "HRG-L2-11",
+   "HRG-L2-12"
+  ],
+  "/odoo/action-clickerp_hcm_growth.action_workload": [
+   "HRG-L2-12"
+  ],
   "/odoo/action-clickerp_hcm_payroll.action_advance": [
    "HRG-L2-03"
   ],
@@ -8333,6 +8574,9 @@
   ],
   "/odoo/action-clickerp_hcm_payroll.action_tariff": [
    "HRG-L3-05"
+  ],
+  "/odoo/action-clickerp_hcm_recruit.action_scorecard": [
+   "HRG-L2-13"
   ],
   "/odoo/action-clickerp_hcm_time.action_correction": [
    "HRG-L1-05"
@@ -8772,7 +9016,8 @@
    "SLB-L3-03"
   ],
   "/odoo/recruitment-applications": [
-   "E2E-L2-01"
+   "E2E-L2-01",
+   "HRG-L2-13"
   ],
   "/odoo/repairs": [
    "ADS-L3-02",
@@ -8839,6 +9084,7 @@
   "/odoo/action-clickerp_appraisals.action_appraisal": "hr.appraisal",
   "/odoo/action-clickerp_appraisals.action_campaign": "hr.appraisal.campaign",
   "/odoo/action-clickerp_appraisals.action_goal": "hr.appraisal.goal",
+  "/odoo/action-clickerp_appraisals.action_template": "hr.appraisal.template",
   "/odoo/action-clickerp_approvals.action_category": "clickerp.approval.category",
   "/odoo/action-clickerp_approvals.action_gate": "clickerp.approval.gate",
   "/odoo/action-clickerp_approvals.action_request_review": "clickerp.approval.request",
@@ -8859,9 +9105,13 @@
   "/odoo/action-clickerp_hcm.action_policy_setup": "hcm.policy",
   "/odoo/action-clickerp_hcm_commission.action_period": "hcm.commission.period",
   "/odoo/action-clickerp_hcm_commission.action_plan": "hcm.commission.plan",
+  "/odoo/action-clickerp_hcm_growth.action_skill": "hr.skill",
+  "/odoo/action-clickerp_hcm_growth.action_training": "hcm.training",
+  "/odoo/action-clickerp_hcm_growth.action_workload": "hcm.workload.signal",
   "/odoo/action-clickerp_hcm_payroll.action_advance": "hcm.cash.advance",
   "/odoo/action-clickerp_hcm_payroll.action_finding": "hcm.payroll.finding",
   "/odoo/action-clickerp_hcm_payroll.action_tariff": "hr.rule.parameter.value",
+  "/odoo/action-clickerp_hcm_recruit.action_scorecard": "hcm.interview.scorecard",
   "/odoo/action-clickerp_hcm_time.action_correction": "hcm.attendance.correction",
   "/odoo/action-clickerp_hcm_time.action_import": "hcm.attendance.import",
   "/odoo/action-clickerp_hcm_time.action_issue": "hcm.attendance.issue",

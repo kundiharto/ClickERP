@@ -1,3 +1,21 @@
+# PR_TERAKHIR — SDM Terpadu, Gelombang 3 (`clickerp_hcm_growth`, `clickerp_hcm_recruit`, `clickerp_hcm_insight`, `clickerp_dashboard`, `clickerp_roles`)
+
+**Ada di cabang `feat/smart-hcm-integrated`. Belum digabung dan belum dipasang di server.**
+
+Penilaian, keahlian, perekrutan, dan suara karyawan memakai data yang sudah tercatat, dan semua keputusannya tetap di tangan orang.
+
+- **Penilaian berbobot.** Angka kinerja, sasaran, penjualan, dan layanan terisi sendiri beserta buktinya. Yang datanya kurang ditahan, bukan dianggap nol.
+- **Radar Beban** menyebut penyebab beban tinggi. **Tambahan Orang** diajukan atasan, diputuskan orang lain, dan hanya menambah target lowongan.
+- **Peta Keahlian** menandai yang hanya dikuasai satu orang. Pelatihan yang lulus menaikkan tingkatnya dan masuk ke riwayat.
+- **Perekrutan.** Lembar wawancara terpisah, tahap Penawaran yang terkunci sampai lembarnya cukup, dan satu tombol menjadi karyawan yang aman diklik dua kali.
+- **Survei tanpa nama.** Nama dan waktu mengisi tidak disimpan bersama jawaban. Kelompok kecil disembunyikan, termasuk yang bisa ditebak dari selisih.
+- **Simulasi Tim** menghitung dampak tanpa mengubah data asli. **Lima Hal Minggu Ini** dan sudut pandang **Pimpinan SDM** merangkum yang mendesak.
+- **Hasil tes:** 263 tes data karyawan, waktu kerja, pengembangan, perekrutan, wawasan, dan dasbor, lalu 276 tes gaji, komisi, dan aturan tampilan (sebagian sama), di database yang memuat hampir semua modul. Satu tes gagal di tiap putaran karena tesnya memakai hari yang keliru lewat tengah malam; setelah dibetulkan, 95 tes yang terkait lulus semua.
+- **Dicoba di layar** dengan akun Manajer SDM, atasan, dan karyawan: penilaian, radar beban, tambahan orang, pelatihan, perekrutan sampai masuk kerja, survei dari dibuka sampai hasilnya terbaca, simulasi, dan dasbor.
+- **Belum diuji:** bantuan AI dengan penyedia sungguhan, CV sungguhan, dan perusahaan dengan ratusan karyawan.
+- **Batasan:** biaya di simulasi adalah perkiraan dari gaji pokok dan lembur. Usulan pelatihan untuk produk baru dibuat sendiri. Orang yang memegang server dan memantau database selama survei berjalan masih bisa menebak penjawabnya.
+- **Pemasangan:** cadangkan database, lalu `-i clickerp_hcm_growth,clickerp_hcm_recruit,clickerp_hcm_insight -u clickerp_hcm,clickerp_hcm_time,clickerp_dashboard,clickerp_roles,clickerp_help` dan mulai ulang server. Gelombang 1 dan 2 harus ikut terpasang. Tahap perekrutan bawaan berganti nama; yang sudah diubah pengguna dibiarkan.
+
 # PR_TERAKHIR — SDM Terpadu, Gelombang 2 (`clickerp_hcm_payroll`, `clickerp_hcm_commission`, `clickerp_payroll`, `clickerp_hcm`, `clickerp_roles`)
 
 **Ada di cabang `feat/smart-hcm-integrated`. Belum digabung dan belum dipasang di server.**

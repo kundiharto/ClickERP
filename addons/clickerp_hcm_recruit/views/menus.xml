@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_scorecard" name="Lembar Wawancara" parent="hr_recruitment.menu_crm_case_categ0_act_job" action="action_scorecard" sequence="20"/>
+</odoo>

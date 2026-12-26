@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_policy_form" model="ir.ui.view">
+        <field name="name">hcm.policy.form.growth</field>
+        <field name="model">hcm.policy</field>
+        <field name="inherit_id" ref="clickerp_hcm.view_policy_form"/>
+        <field name="priority">25</field>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='offboarding']" position="before">
+                <page string="Kinerja dan Beban" name="growth">
+                    <group>
+                        <group string="Siapa yang Berhak" name="growth_people">
+                            <field name="calibrate_group_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                            <field name="calibrate_user_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                            <field name="manpower_group_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                            <field name="manpower_user_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                        </group>
+                        <group string="Keahlian" name="growth_skill">
+                            <field name="skill_ready"/>
+                            <field name="certificate_days"/>
+                        </group>
+                        <group string="Bobot Beban Kerja (jumlahnya 100)" name="growth_weight">
+                            <field name="load_on"/>
+                            <field name="load_wpi"/>
+                            <field name="load_overtime"/>
+                            <field name="load_overdue"/>
+                            <field name="load_share"/>
+                            <field name="load_leave"/>
+                            <field name="load_late"/>
+                            <field name="load_skill"/>
+                        </group>
+                        <group string="Batasnya" name="growth_limit">
+                            <field name="load_watch"/>
+                            <field name="load_high"/>
+                            <field name="load_critical"/>
+                            <field name="load_overtime_full"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_policy_setup" model="ir.ui.view">
+        <field name="name">hcm.policy.setup.growth</field>
+        <field name="model">hcm.policy</field>
+        <field name="inherit_id" ref="clickerp_hcm.view_policy_setup"/>
+        <field name="priority">25</field>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='step_offboarding']" position="before">
+                <div name="step_growth" invisible="setup_step != 'growth'">
+                    <h3>Siapa yang menyesuaikan nilai dan menyetujui tambahan orang?</h3>
+                    <p class="text-muted">Beban kerja dihitung tiap minggu dari pekerjaan, lembur, dan cuti. Bobot dan batasnya bisa diubah nanti di Kebijakan SDM.</p>
+                    <group>
+                        <field name="calibrate_group_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                        <field name="manpower_group_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                        <field name="load_on"/>
+                        <field name="certificate_days"/>
+                    </group>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -23,7 +23,7 @@ required_permissions: [hr.group_hr_user]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Rencana di Karyawan ▸ Masuk dan Keluar ▸ Keluar Kerja."
-last_verified_at: "2026-12-26"
+last_verified_at: "2026-12-27"
 friction_level: smooth
 current_step_count: 7
 automation_potential: none

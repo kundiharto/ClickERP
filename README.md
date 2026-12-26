@@ -3,7 +3,7 @@
 <img src="docs/assets/hero.svg" alt="ClickERP: ERP yang menunjukkan langkah berikutnya" width="100%">
 
 <img alt="Status: pengembangan aktif" src="https://img.shields.io/badge/Status-pengembangan%20aktif-6552c8?style=flat-square">
-<img alt="Modul: 78" src="https://img.shields.io/badge/Modul-78-6552c8?style=flat-square">
+<img alt="Modul: 81" src="https://img.shields.io/badge/Modul-81-6552c8?style=flat-square">
 <img alt="Tes otomatis: 1.800+" src="https://img.shields.io/badge/Tes%20otomatis-1.800%2B-1d7a5c?style=flat-square">
 <img alt="Bahasa: Indonesia" src="https://img.shields.io/badge/Bahasa-Indonesia-3a62c8?style=flat-square">
 <img alt="Lisensi: LGPL-3" src="https://img.shields.io/badge/Lisensi-LGPL--3-5f6377?style=flat-square">
@@ -41,6 +41,7 @@ Desember 2026:
 - **[Proyek & Tugas](docs/kelola-kerja/README.md)**: daftar kerja terisi dan kosong sendiri mengikuti dokumennya. Tugas hanya untuk pekerjaan titipan.
 - **[Insights](docs/insights/README.md)**: masalah dan peluang di dokumen yang berjalan, dari prospek sampai gudang dan tagihan pemasok, ditemukan sendiri, lengkap dengan sebab, data pendukung, dan tindakan yang bisa langsung dijalankan dari sana.
 - **[SDM Terpadu](docs/modul/sdm.md#sdm-terpadu)**: cuti, absen, slip, dan dokumen di satu layar untuk tiap karyawan; data pribadi tersamar; dan pekerjaan orang yang keluar tidak telantar.
+- **[Wawasan SDM](docs/modul/sdm.md#wawasan-sdm)**: survei yang jawabannya tidak bisa ditelusuri ke orangnya, simulasi perubahan tim tanpa menyentuh data asli, dan lima hal yang paling perlu dilihat tiap minggu.
 - **[Kebijakan Penggajian](docs/modul/sdm.md#kebijakan-penggajian)**: atur sendiri lembur, terlambat, tidak hadir, dan uang harian, lalu coba hasilnya sebelum diberlakukan.
 - **[Kinerja Kerja](docs/modul/sdm.md#kinerja-kerja)**: ketepatan waktu, beban, dan hambatan terlihat dari pekerjaan yang sudah tercatat, tanpa lembar waktu.
 - **[Sambungan Aplikasi AI](docs/mcp.md)**: pakai aplikasi AI Anda dengan data ClickERP; setiap perubahan menunggu persetujuan Anda.
@@ -49,7 +50,7 @@ Desember 2026:
 
 ## Aplikasi
 
-78 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
+81 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
 
 <details open>
 <summary><b>💰&nbsp; Keuangan dan akuntansi</b> · 15 modul</summary>
@@ -134,7 +135,7 @@ Desember 2026:
 </details>
 
 <details>
-<summary><b>👥&nbsp; Sumber daya manusia</b> · 8 modul</summary>
+<summary><b>👥&nbsp; Sumber daya manusia</b> · 11 modul</summary>
 <br>
 
 | Modul | Fungsi | Dokumen |
@@ -147,6 +148,9 @@ Desember 2026:
 | **Komisi Penjualan**<br><sub><code>clickerp_hcm_commission</code></sub> | Komisi dari faktur yang sudah lunas, bertingkat, bisa dibagi, dan ditarik kembali saat retur | [Baca](docs/modul/sdm.md#komisi-penjualan) |
 | **Penilaian Kinerja**<br><sub><code>clickerp_appraisals</code></sub> | Siklus penilaian, sasaran, umpan balik 360° | [Baca](docs/modul/sdm.md#penilaian-kinerja) |
 | **Kinerja Kerja**<br><sub><code>clickerp_performance</code></sub> | SLA, nilai kinerja, beban kerja, dan peta hambatan dari dokumen yang sudah ada | [Baca](docs/modul/sdm.md#kinerja-kerja) |
+| **Pengembangan Karyawan**<br><sub><code>clickerp_hcm_growth</code></sub> | Penilaian berbobot dengan bukti, radar beban, peta keahlian, pelatihan, dan permintaan tambahan orang | [Baca](docs/modul/sdm.md#pengembangan-karyawan) |
+| **Perekrutan Terarah**<br><sub><code>clickerp_hcm_recruit</code></sub> | Lembar wawancara yang sama untuk semua pelamar, penawaran, dan pelamar yang langsung menjadi karyawan | [Baca](docs/modul/sdm.md#perekrutan-terarah) |
+| **Wawasan SDM**<br><sub><code>clickerp_hcm_insight</code></sub> | Survei tanpa nama, simulasi perubahan tim, dan lima hal terpenting tiap minggu | [Baca](docs/modul/sdm.md#wawasan-sdm) |
 
 [Panduan lengkap Sumber daya manusia →](docs/modul/sdm.md)
 

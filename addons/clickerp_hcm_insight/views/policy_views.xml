@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_policy_form" model="ir.ui.view">
+        <field name="name">hcm.policy.form.insight</field>
+        <field name="model">hcm.policy</field>
+        <field name="inherit_id" ref="clickerp_hcm.view_policy_form"/>
+        <field name="priority">35</field>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='offboarding']" position="before">
+                <page string="Survei dan Wawasan" name="insight">
+                    <group>
+                        <group string="Survei Tanpa Nama">
+                            <field name="pulse_min"/>
+                            <field name="pulse_comment_days"/>
+                            <field name="pulse_group_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                            <field name="pulse_user_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                        </group>
+                        <group string="Ringkasan Mingguan"><field name="brief_on"/></group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

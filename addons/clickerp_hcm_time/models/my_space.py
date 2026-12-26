@@ -2,6 +2,8 @@ from datetime import datetime, time
 
 from odoo import api, fields, models
 
+from odoo.addons.clickerp_hcm.lib.text import plain
+
 from .attendance_import import to_local, to_utc, tz_of
 
 
@@ -59,7 +61,7 @@ class HcmMySpace(models.AbstractModel):
         unit = lambda data: _('jam') if data['unit_of_measure'] == 'hour' else _('hari')
         waiting = self.env['hr.leave'].sudo().search([('employee_id', '=', employee.id), ('state', 'in', ['confirm', 'validate1'])], order='request_date_from')
         return {'title': _('Cuti'), 'icon': 'luggage', 'status': 'available' if balances else 'unavailable', 'note': False if balances else _('Hak cuti Anda belum dicatat.'),
-                'facts': [{'label': name, 'value': f"{data['virtual_remaining_leaves']:g} {unit(data)}"} for name, data, _needs, _id in balances],
+                'facts': [{'label': name, 'value': f"{plain(data['virtual_remaining_leaves'])} {unit(data)}"} for name, data, _needs, _id in balances],
                 'rows': [{'name': f'{self._day(l.request_date_from)} – {self._day(l.request_date_to)}', 'badge': _('menunggu keputusan'), 'action': self._open(_('Cuti'), 'hr.leave', res_id=l.id)} for l in waiting],
                 'buttons': [{'label': _('Ajukan Cuti'), 'action': 'hr_holidays.hr_leave_action_my_request', 'primary': True}, {'label': _('Cuti Saya'), 'action': 'hr_holidays.hr_leave_action_my'}]}
 

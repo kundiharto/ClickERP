@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_policy_form" model="ir.ui.view">
+        <field name="name">hcm.policy.form.recruit</field>
+        <field name="model">hcm.policy</field>
+        <field name="inherit_id" ref="clickerp_hcm.view_policy_form"/>
+        <field name="priority">30</field>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='offboarding']" position="before">
+                <page string="Perekrutan" name="recruit">
+                    <group>
+                        <group><field name="recruit_min_cards"/></group>
+                        <group><field name="ai_assist"/></group>
+                    </group>
+                    <p class="text-muted">Bantuan AI hanya menyusun draf dan tidak pernah memutuskan. Nama, kontak, dan nomor identitas dibuang sebelum dikirim ke penyedia AI perusahaan Anda.</p>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

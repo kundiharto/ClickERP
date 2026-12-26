@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_insight" name="Wawasan" parent="hr.menu_hr_root" sequence="50" groups="hr.group_hr_user"/>
+    <menuitem id="menu_brief" name="Lima Hal Minggu Ini" parent="menu_insight" action="action_brief" sequence="10"/>
+    <menuitem id="menu_pulse" name="Survei Karyawan" parent="menu_insight" action="action_pulse" sequence="20"/>
+    <menuitem id="menu_scenario" name="Simulasi Tim" parent="menu_insight" action="action_scenario" sequence="30" groups="hr.group_hr_manager"/>
+</odoo>

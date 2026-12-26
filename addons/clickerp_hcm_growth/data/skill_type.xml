@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="skill_type_work" model="hr.skill.type">
+            <field name="name">Keahlian Kerja</field>
+            <field name="skill_ids" eval="[(0, 0, {'name': 'Pengetahuan Produk', 'hcm_area': 'product'})]"/>
+            <field name="skill_level_ids" eval="[(0, 0, {'name': 'Pemula', 'level_progress': 25, 'default_level': True}), (0, 0, {'name': 'Dasar', 'level_progress': 50}),
+                                                  (0, 0, {'name': 'Menengah', 'level_progress': 75}), (0, 0, {'name': 'Mahir', 'level_progress': 100})]"/>
+        </record>
+    </data>
+</odoo>

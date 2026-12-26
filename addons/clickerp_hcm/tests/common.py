@@ -31,6 +31,10 @@ class HcmCase(TransactionCase):
                                      'private_email': 'pribadi@contoh.test', 'contract_date_start': date(2024, 1, 1)})
         cls.other = Employee.create({'name': 'Orang Lain Uji', 'user_id': cls.other_user.id})
 
+    def today(self, company=None):
+        """Hari menurut jam perusahaan; antara 00.00 dan 07.00 WIB berbeda dari hari UTC."""
+        return self.env['hcm.reminder']._today(company or self.company)
+
     def keys(self, *keys):
         patcher = patch.dict(os.environ, {'HCM_ENCRYPTION_KEY': ','.join(keys)})
         patcher.start()

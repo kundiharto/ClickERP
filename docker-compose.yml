@@ -30,6 +30,7 @@ services:
       # Sandi data pribadi karyawan (docs/modul/sdm.md#sdm-terpadu).
       HCM_ENCRYPTION_KEY: ${HCM_ENCRYPTION_KEY:-}
       HCM_ENCRYPTION_STRICT: ${HCM_ENCRYPTION_STRICT:-}
+      ENABLE_AI_HCM_ASSIST: ${ENABLE_AI_HCM_ASSIST:-false}
     command: >
       --db_host=db --db_user=odoo --db_password=${POSTGRES_PASSWORD}
       -d clickerp --dev=xml,reload

@@ -25,3 +25,4 @@ from . import sales_report
 from . import session_info
 from . import role_template
 from . import hcm_bridge
+from . import hcm_growth_bridge

@@ -117,7 +117,7 @@ Karyawan, departemen, jabatan, absensi, cuti, dan slip tetap memakai data yang s
 | 0 | Audit kode dan peta pakai ulang | Selesai |
 | 1 | Data pribadi tersamar, dokumen, aset, absensi, koreksi, hak cuti, pengganti penyetuju, masuk dan keluar kerja, Kepegawaian Saya, dan dasbor SDM | Selesai ditulis dan diuji dengan data contoh; belum dipasang |
 | 2 | Kendali dan pemeriksaan penggajian, komisi, reimbursement, dan kasbon | Selesai ditulis dan diuji dengan data contoh; belum dipasang |
-| 3 | Penilaian, beban kerja, keahlian, perekrutan, dan dasbor eksekutif | Sedang dikerjakan |
+| 3 | Penilaian berbobot, beban kerja, keahlian, pelatihan, perekrutan, survei tanpa nama, simulasi tim, dan dasbor Pimpinan SDM | Selesai ditulis dan diuji dengan data contoh; belum dipasang |
 
 ### Langkah berikutnya
 
@@ -126,3 +126,5 @@ Karyawan, departemen, jabatan, absensi, cuti, dan slip tetap memakai data yang s
 3. Pasang kunci sandi data pribadi, simpan salinannya di tempat terpisah, lalu klik **Aktifkan Sandi**.
 4. Cocokkan tarif pajak dan BPJS dengan peraturan resminya di **Pemeriksaan Tarif**, lalu nyalakan pemeriksaan gaji.
 5. Bandingkan satu bulan gaji dan komisi dengan hitungan yang dipakai sekarang sebelum dijadikan dasar pembayaran.
+6. Isi bobot penilaian tiap templat dan tandai keahlian yang penting bagi usaha.
+7. Coba bantuan AI perekrutan dengan penyedia yang sebenarnya sebelum dinyalakan untuk tim.

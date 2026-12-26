@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_lost_reason_list_hcm" model="ir.ui.view">
+        <field name="name">crm.lost.reason.list.hcm</field>
+        <field name="model">crm.lost.reason</field>
+        <field name="inherit_id" ref="crm.crm_lost_reason_view_tree"/>
+        <field name="arch" type="xml">
+            <field name="name" position="after"><field name="hcm_skill_ids" widget="many2many_tags" options="{'no_create': True}"/></field>
+        </field>
+    </record>
+</odoo>

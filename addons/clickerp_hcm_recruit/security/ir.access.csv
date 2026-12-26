@@ -1,0 +1,9 @@
+id,name,model_id,group_id/id,operation,domain
+access_criterion_interviewer,Kriteria bagi pewawancara,hcm.recruit.criterion,hr_recruitment.group_hr_recruitment_interviewer,r,
+access_criterion_user,Kriteria bagi perekrut,hcm.recruit.criterion,hr_recruitment.group_hr_recruitment_user,crud,
+access_card_own,Lembar wawancara sendiri,hcm.interview.scorecard,hr_recruitment.group_hr_recruitment_interviewer,ru,"[('user_id', '=', user.id)]"
+access_card_user,Lembar wawancara yang terkirim,hcm.interview.scorecard,hr_recruitment.group_hr_recruitment_user,r,"['|', ('user_id', '=', user.id), ('state', '=', 'submitted')]"
+access_card_line_own,Nilai kriteria sendiri,hcm.interview.scorecard.line,hr_recruitment.group_hr_recruitment_interviewer,ru,"[('scorecard_id.user_id', '=', user.id)]"
+access_card_line_user,Nilai kriteria yang terkirim,hcm.interview.scorecard.line,hr_recruitment.group_hr_recruitment_user,r,"['|', ('scorecard_id.user_id', '=', user.id), ('scorecard_id.state', '=', 'submitted')]"
+access_ai_draft,Draf AI milik sendiri,hcm.ai.draft,hr_recruitment.group_hr_recruitment_user,crud,"[('create_uid', '=', user.id)]"
+rule_card_company,Lembar wawancara multi-perusahaan,hcm.interview.scorecard,,crud,"[('company_id', 'in', [*company_ids, False])]"

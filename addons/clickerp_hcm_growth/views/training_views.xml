@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_training_list" model="ir.ui.view">
+        <field name="name">hcm.training.list</field>
+        <field name="model">hcm.training</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'cancelled'">
+                <field name="name"/>
+                <field name="reason"/>
+                <field name="why" optional="show"/>
+                <field name="kind" optional="show"/>
+                <field name="member_count"/>
+                <field name="date_start" optional="show"/>
+                <field name="date_end" optional="hide"/>
+                <field name="state" widget="badge" decoration-info="state == 'planned'" decoration-warning="state == 'suggested'" decoration-success="state == 'done'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_training_form" model="ir.ui.view">
+        <field name="name">hcm.training.form</field>
+        <field name="model">hcm.training</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_plan" type="object" string="Rencanakan" class="btn-primary" invisible="state not in ('suggested', 'cancelled')"/>
+                    <button name="action_done" type="object" string="Selesai" class="btn-primary" invisible="state != 'planned'"/>
+                    <button name="action_cancel" type="object" string="Batalkan" invisible="state not in ('suggested', 'planned')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="planned,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" placeholder="Misalnya: Pelatihan produk baru" readonly="state == 'done'"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="kind"/>
+                            <field name="reason"/>
+                            <field name="why" invisible="not why" readonly="1"/>
+                            <field name="skill_id"/>
+                            <field name="skill_type_id" invisible="1"/>
+                            <field name="level_id" invisible="not skill_id"/>
+                        </group>
+                        <group>
+                            <label for="date_start" string="Tanggal"/>
+                            <div class="d-flex gap-2"><field name="date_start"/> sampai <field name="date_end"/></div>
+                            <field name="mentor_id"/>
+                            <field name="provider" invisible="kind != 'external'"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="cost" invisible="kind == 'reading'"/>
+                            <field name="link" widget="url"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Peserta" name="members">
+                            <field name="member_ids" readonly="state in ('done', 'cancelled')">
+                                <list editable="bottom">
+                                    <field name="employee_id"/>
+                                    <field name="state"/>
+                                    <field name="score" optional="show"/>
+                                    <field name="valid_to" optional="show"/>
+                                    <field name="note"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Materi" name="steps">
+                            <field name="step_ids">
+                                <list editable="bottom"><field name="sequence" widget="handle"/><field name="name"/><field name="done"/></list>
+                            </field>
+                        </page>
+                        <page string="Evaluasi" name="result"><field name="result_note" placeholder="Apa yang berubah setelah pelatihan ini?"/></page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_training_search" model="ir.ui.view">
+        <field name="name">hcm.training.search</field>
+        <field name="model">hcm.training</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="skill_id"/>
+                <field name="member_ids" string="Peserta" filter_domain="[('member_ids.employee_id', 'ilike', self)]"/>
+                <filter name="open" string="Usulan dan Rencana" domain="[('state', 'in', ('suggested', 'planned'))]"/>
+                <filter name="suggested" string="Usulan" domain="[('state', '=', 'suggested')]"/>
+                <group>
+                    <filter name="g_reason" string="Alasan" context="{'group_by': 'reason'}"/>
+                    <filter name="g_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_training" model="ir.actions.act_window">
+        <field name="name">Pelatihan</field>
+        <field name="res_model">hcm.training</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_open': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada pelatihan</p>
+            <p>Usulan muncul sendiri setiap minggu dari sertifikat yang akan habis, keahlian yang kurang, dan hasil kinerja.</p>
+        </field>
+    </record>
+</odoo>

@@ -39,6 +39,10 @@ VIEWS = [
      'kpis': ['kpi_employees', 'kpi_leave_today', 'kpi_leave_requests', 'kpi_attendance_issues', 'kpi_overtime', 'kpi_approvals', 'kpi_tasks'],
      'series': ['leave'], 'splits': ['department'],
      'lists': ['hr_expiring', 'hr_moves', 'leave_requests', 'upcoming_leaves'], 'focus': ['attention', 'leave_requests', 'hr_assets', 'deadlines', 'approvals']},
+    {'id': 'people', 'label': 'Pimpinan SDM', 'groups': ['hr.group_hr_manager'], 'focus_count': 6,
+     'kpis': ['kpi_employees', 'kpi_turnover', 'kpi_people_cost', 'kpi_overtime', 'kpi_attendance_issues'],
+     'series': ['leave'], 'splits': ['department'],
+     'lists': ['hr_brief', 'hr_expiring'], 'focus': ['hr_load', 'hr_skill_risk', 'hr_pipeline', 'hr_scores', 'hr_training', 'hr_pulse']},
     {'id': 'me', 'label': 'Ruang Kerja Saya', 'groups': ['base.group_user'],
      'kpis': ['kpi_tasks', 'kpi_project_tasks', 'kpi_approvals', 'kpi_my_leaves'],
      'series': ['activity'], 'splits': ['activity_type', 'project'],
@@ -92,7 +96,7 @@ class Dashboard(models.AbstractModel):
         series = [{'id': s, 'label': SERIES[s][0]} for s in chosen['series'] if can_read(env, SERIES[s][1])]
         splits = [{'id': s, 'label': SPLITS[s][0]} for s in chosen['splits'] if can_read(env, SPLITS[s][1])]
         lists = pick(chosen['lists'], LIST_COUNT)
-        focus = pick([c for c in chosen['focus'] if c not in lists], FOCUS_COUNT)
+        focus = pick([c for c in chosen['focus'] if c not in lists], chosen.get('focus_count', FOCUS_COUNT))
         codes = [*pick(chosen['kpis'], KPI_COUNT), 'trend', 'activity', 'split', *lists, *focus]
         currency = env.company.currency_id
         partial = chosen['id'] == 'sales' and not self._has(['sales_team.group_sale_salesman_all_leads'])

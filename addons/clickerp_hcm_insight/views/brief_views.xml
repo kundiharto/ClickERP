@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_brief_list" model="ir.ui.view">
+        <field name="name">hcm.brief.item.list</field>
+        <field name="model">hcm.brief.item</field>
+        <field name="arch" type="xml">
+            <list create="false" delete="false">
+                <field name="rank" width="70px" optional="hide"/>
+                <field name="what"/>
+                <field name="evidence" optional="hide"/>
+                <field name="priority" widget="badge" width="120px" decoration-danger="priority == 'high'" decoration-warning="priority == 'medium'"/>
+                <field name="owner_id" string="Dikerjakan Oleh" widget="many2one_avatar_user" width="150px"/>
+                <field name="state" widget="badge" width="110px" decoration-info="state == 'doing'" decoration-success="state == 'done'"/>
+                <button name="action_open" type="object" string="Buka" title="Buka datanya"/>
+                <button name="action_take" type="object" string="Saya Kerjakan" invisible="state != 'new'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_brief_form" model="ir.ui.view">
+        <field name="name">hcm.brief.item.form</field>
+        <field name="model">hcm.brief.item</field>
+        <field name="arch" type="xml">
+            <form create="false" delete="false" edit="false">
+                <header>
+                    <button name="action_open" type="object" string="Buka Datanya" class="btn-primary"/>
+                    <button name="action_take" type="object" string="Saya Kerjakan" invisible="state in ('doing', 'done')"/>
+                    <button name="action_done" type="object" string="Selesai" invisible="state != 'doing'"/>
+                    <button name="action_dismiss" type="object" string="Lewati" invisible="state in ('done', 'dismissed')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="new,doing,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="what"/></h1></div>
+                    <group>
+                        <group><field name="why"/><field name="evidence"/><field name="impact"/><field name="advice"/></group>
+                        <group><field name="priority"/><field name="owner_id"/><field name="week"/></group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_brief_search" model="ir.ui.view">
+        <field name="name">hcm.brief.item.search</field>
+        <field name="model">hcm.brief.item</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="what"/>
+                <filter name="recent" string="Dua Minggu Terakhir" domain="[('week', '&gt;=', 'today -13d')]"/>
+                <separator/>
+                <filter name="unfinished" string="Belum Selesai" domain="[('state', 'in', ('new', 'doing'))]"/>
+                <group><filter name="g_week" string="Minggu" context="{'group_by': 'week:week'}"/></group>
+            </search>
+        </field>
+    </record>
+    <record id="action_brief" model="ir.actions.act_window">
+        <field name="name">Lima Hal Minggu Ini</field>
+        <field name="res_model">hcm.brief.item</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_recent': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada yang perlu perhatian</p>
+            <p>Daftar ini disiapkan tiap minggu dari kontrak, beban kerja, absensi, keahlian, dan survei.</p>
+        </field>
+    </record>
+</odoo>

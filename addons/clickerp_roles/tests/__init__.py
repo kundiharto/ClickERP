@@ -39,3 +39,4 @@ from . import test_auto_work
 from . import test_templates
 from . import test_quality_hold
 from . import test_hcm
+from . import test_hcm_growth

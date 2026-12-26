@@ -1,0 +1,15 @@
+id,name,model_id,group_id/id,operation,domain
+access_pulse_hr,Survei petugas SDM,hcm.pulse,hr.group_hr_user,r,
+access_pulse_manager,Survei manajer SDM,hcm.pulse,hr.group_hr_manager,crud,
+access_question_hr,Pertanyaan petugas SDM,hcm.pulse.question,hr.group_hr_user,r,
+access_question_manager,Pertanyaan manajer SDM,hcm.pulse.question,hr.group_hr_manager,crud,
+access_result_hr,Hasil survei petugas SDM,hcm.pulse.result,hr.group_hr_user,r,
+access_scenario_manager,Simulasi manajer SDM,hcm.scenario,hr.group_hr_manager,crud,
+access_scenario_approver,Simulasi yang diputuskan,hcm.scenario,base.group_user,ru,"[('approver_ids', 'in', user.ids)]"
+access_scenario_line_manager,Perubahan simulasi manajer SDM,hcm.scenario.line,hr.group_hr_manager,crud,
+access_scenario_line_approver,Perubahan simulasi yang diputuskan,hcm.scenario.line,base.group_user,r,"[('scenario_id.approver_ids', 'in', user.ids)]"
+access_brief_hr,Lima hal petugas SDM,hcm.brief.item,hr.group_hr_user,r,
+rule_pulse_company,Survei multi-perusahaan,hcm.pulse,,crud,"[('company_id', 'in', company_ids)]"
+rule_result_company,Hasil survei multi-perusahaan,hcm.pulse.result,,crud,"[('company_id', 'in', company_ids)]"
+rule_scenario_company,Simulasi multi-perusahaan,hcm.scenario,,crud,"[('company_id', 'in', company_ids)]"
+rule_brief_company,Lima hal multi-perusahaan,hcm.brief.item,,crud,"[('company_id', 'in', company_ids)]"

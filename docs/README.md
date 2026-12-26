@@ -82,6 +82,9 @@
 | `clickerp_hcm_commission` | [Komisi Penjualan](modul/sdm.md#komisi-penjualan) |
 | `clickerp_appraisals` | [Penilaian Kinerja](modul/sdm.md#penilaian-kinerja) |
 | `clickerp_performance` | [Kinerja Kerja](modul/sdm.md#kinerja-kerja) · [rumus, arsitektur, dan API](work-performance.md) |
+| `clickerp_hcm_growth` | [Pengembangan Karyawan](modul/sdm.md#pengembangan-karyawan) |
+| `clickerp_hcm_recruit` | [Perekrutan Terarah](modul/sdm.md#perekrutan-terarah) |
+| `clickerp_hcm_insight` | [Wawasan SDM](modul/sdm.md#wawasan-sdm) |
 | SDM Terpadu (audit awal) | [Peta yang dipakai, dikembangkan, dan dibuat baru](hcm/HCM_REUSE_VS_GAP_MAP.md) |
 
 ## Manufaktur, gudang, dan mutu
