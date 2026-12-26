@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_delegation_form" model="ir.ui.view">
+        <field name="name">clickerp.approval.delegation.form</field>
+        <field name="model">clickerp.approval.delegation</field>
+        <field name="arch" type="xml">
+            <form string="Pengganti Penyetuju">
+                <header>
+                    <button name="action_cancel" type="object" string="Batalkan" invisible="not id or state not in ('scheduled', 'active')" confirm="Permintaan yang masih menunggu kembali ke orang yang digantikan. Lanjutkan?"/>
+                    <field name="state" widget="statusbar" statusbar_visible="scheduled,active,ended"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="user_id" widget="many2one_avatar_user" readonly="1" groups="!clickerp_approvals.group_approval_manager"/>
+                            <field name="user_id" widget="many2one_avatar_user" readonly="state in ('ended', 'cancelled')" groups="clickerp_approvals.group_approval_manager"/>
+                            <field name="substitute_id" widget="many2one_avatar_user" readonly="state in ('ended', 'cancelled')" options="{'no_create': True}"/>
+                        </group>
+                        <group>
+                            <field name="date_from" string="Berlaku" widget="daterange" options="{'end_date_field': 'date_to', 'always_range': True}" readonly="state in ('ended', 'cancelled')"/>
+                            <field name="date_to" invisible="1"/>
+                            <field name="reason" readonly="state in ('ended', 'cancelled')"/>
+                        </group>
+                    </group>
+                    <field name="line_ids" invisible="not line_ids" readonly="1">
+                        <list><field name="request_id" string="Permintaan"/><field name="delegated_by_id"/><field name="user_id" string="Diputuskan Oleh"/><field name="status" widget="badge" decoration-success="status == 'approved'" decoration-danger="status == 'refused'"/></list>
+                    </field>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_delegation_list" model="ir.ui.view">
+        <field name="name">clickerp.approval.delegation.list</field>
+        <field name="model">clickerp.approval.delegation</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state in ('ended', 'cancelled')">
+                <field name="user_id" widget="many2one_avatar_user"/><field name="substitute_id" widget="many2one_avatar_user"/><field name="date_from"/><field name="date_to"/><field name="reason"/>
+                <field name="line_count" optional="show"/><field name="state" widget="badge" decoration-success="state == 'active'" decoration-info="state == 'scheduled'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_delegation_search" model="ir.ui.view">
+        <field name="name">clickerp.approval.delegation.search</field>
+        <field name="model">clickerp.approval.delegation</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="user_id"/><field name="substitute_id"/>
+                <filter name="current" string="Terjadwal dan Berlaku" domain="[('state', 'in', ['scheduled', 'active'])]"/>
+                <filter name="as_substitute" string="Saya Menggantikan" domain="[('substitute_id', '=', uid)]"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_delegation" model="ir.actions.act_window">
+        <field name="name">Pengganti Penyetuju</field>
+        <field name="res_model">clickerp.approval.delegation</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_current': 1}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Tidak ada pengganti yang terjadwal</p><p>Tunjuk pengganti sebelum Anda cuti supaya permintaan tidak tertahan. Setelah tanggalnya lewat, persetujuan kembali ke Anda dengan sendirinya.</p></field>
+    </record>
+</odoo>

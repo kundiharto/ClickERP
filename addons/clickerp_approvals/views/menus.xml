@@ -5,6 +5,7 @@
               groups="base.group_user"/>
     <menuitem id="menu_my" name="Persetujuan Saya" parent="menu_approval_root" sequence="10"/>
     <menuitem id="menu_my_requests" name="Permintaan Saya" parent="menu_my" action="action_request_mine" sequence="10"/>
+    <menuitem id="menu_delegation" name="Pengganti Penyetuju" parent="menu_my" action="action_delegation" sequence="20"/>
     <menuitem id="menu_manager" name="Manajer" parent="menu_approval_root" sequence="20"/>
     <menuitem id="menu_review" name="Persetujuan untuk Ditinjau" parent="menu_manager" action="action_request_review" sequence="10"/>
     <menuitem id="menu_all" name="Semua Persetujuan" parent="menu_manager" action="action_request_all" sequence="20"

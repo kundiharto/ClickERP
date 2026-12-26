@@ -57,6 +57,7 @@
                                 </div>
                                 <field name="sequential"/>
                                 <field name="allow_delegation"/>
+                                <field name="substitute_absent"/>
                             </group>
                             <div class="text-muted mb-2">
                                 Penyetuju yang mengajukan permintaannya sendiri digantikan atasannya menurut data karyawan.
