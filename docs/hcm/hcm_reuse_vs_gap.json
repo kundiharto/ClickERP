@@ -1,0 +1,894 @@
+{
+  "version": 1,
+  "audited_commit": "60ac678",
+  "audited_at": "2026-12-26",
+  "capabilities": [
+    {
+      "capability": "Master karyawan",
+      "existing_module_and_table": "hr: hr_employee, hr_employee_public",
+      "existing_menu_path": "Karyawan ▸ Manajemen; Karyawan ▸ Direktori",
+      "decision": "REUSE",
+      "target_model_or_hook": "hr.employee",
+      "wave": 1,
+      "dependency": [
+        "hr"
+      ],
+      "data_owner": "SDM",
+      "integration_method": "Dipakai langsung",
+      "risk": "rendah",
+      "notes": "Tetap satu-satunya master orang. Tidak ada tabel karyawan baru."
+    },
+    {
+      "capability": "Master departemen, jabatan, lokasi kerja",
+      "existing_module_and_table": "hr: hr_department, hr_job, hr_work_location",
+      "existing_menu_path": "Karyawan ▸ Departemen; Karyawan ▸ Konfigurasi ▸ Perekrutan ▸ Jabatan Kerja; Karyawan ▸ Konfigurasi ▸ Karyawan ▸ Lokasi Kerja",
+      "decision": "REUSE",
+      "target_model_or_hook": "hr.department, hr.job, hr.work.location",
+      "wave": 1,
+      "dependency": [
+        "hr"
+      ],
+      "data_owner": "SDM",
+      "integration_method": "Dipakai langsung",
+      "risk": "rendah",
+      "notes": "Tidak ada master kembar."
+    },
+    {
+      "capability": "Kontrak dan organisasi bertanggal",
+      "existing_module_and_table": "hr: hr_version (date_version, contract_date_start/end, trial_date_end, department_id, job_id, wage)",
+      "existing_menu_path": "Karyawan ▸ Manajemen (formulir karyawan)",
+      "decision": "REUSE",
+      "target_model_or_hook": "hr.version, hr.employee._get_version()",
+      "wave": 1,
+      "dependency": [
+        "hr"
+      ],
+      "data_owner": "SDM",
+      "integration_method": "Dipakai langsung",
+      "risk": "rendah",
+      "notes": "Departemen, jabatan, jadwal, dan upah sudah bertanggal berlaku. Kontrak tumpang tindih sudah dicegah."
+    },
+    {
+      "capability": "Riwayat atasan bertanggal",
+      "existing_module_and_table": "hr: hr_employee.parent_id (hanya nilai terkini, perubahan di chatter)",
+      "existing_menu_path": "Karyawan ▸ Manajemen",
+      "decision": "EXTEND",
+      "target_model_or_hook": "hr.version.reporting_manager_id, disamakan dengan hr.employee.parent_id",
+      "wave": 1,
+      "dependency": [
+        "hr"
+      ],
+      "data_owner": "SDM",
+      "integration_method": "Kolom tambahan di versi yang sudah ada; penulisan parent_id tetap jalan seperti biasa",
+      "risk": "sedang",
+      "notes": "Atasan ikut versi, sehingga \"siapa atasannya pada tanggal X\" bisa dijawab. Pengecekan lingkaran atasan memakai validasi inti."
+    },
+    {
+      "capability": "Status siklus hidup karyawan",
+      "existing_module_and_table": "hr: active, hr_employee_departure, hr_version.trial_date_end",
+      "existing_menu_path": "Karyawan ▸ Manajemen",
+      "decision": "EXTEND",
+      "target_model_or_hook": "hr.employee.lifecycle_state",
+      "wave": 1,
+      "dependency": [
+        "hr"
+      ],
+      "data_owner": "SDM",
+      "integration_method": "Field di hr.employee, diturunkan dari kontrak, masa percobaan, dan catatan keluar; perpindahan divalidasi",
+      "risk": "sedang",
+      "notes": "Status candidate tetap milik hr.applicant sampai direkrut."
+    },
+    {
+      "capability": "Jenis hubungan kerja (PKWT, PKWTT, magang, lepas)",
+      "existing_module_and_table": "hr: hr_employee_type, hr_version.fixed_term",
+      "existing_menu_path": "Karyawan ▸ Konfigurasi ▸ Karyawan ▸ Tipe Karyawan",
+      "decision": "EXTEND",
+      "target_model_or_hook": "hr.employee.type.contract_kind",
+      "wave": 1,
+      "dependency": [
+        "hr"
+      ],
+      "data_owner": "SDM",
+      "integration_method": "Penanda di master tipe yang sudah ada",
+      "risk": "rendah",
+      "notes": "Nama tipe tetap bebas; penandanya dipakai aturan pengingat."
+    },
+    {
+      "capability": "Karyawan 360°",
+      "existing_module_and_table": "hr: formulir karyawan; appraisals, payroll, hr_maintenance, hr_skills menambah tombol dan tab",
+      "existing_menu_path": "Karyawan ▸ Manajemen",
+      "decision": "EXTEND",
+      "target_model_or_hook": "view hr.view_employee_form",
+      "wave": 1,
+      "dependency": [
+        "hr",
+        "hr_skills",
+        "hr_maintenance",
+        "hr_holidays",
+        "hr_attendance"
+      ],
+      "data_owner": "SDM",
+      "integration_method": "Tab tambahan di formulir yang ada; tiap tab membaca model pemiliknya",
+      "risk": "sedang",
+      "notes": "Tab sensitif hanya dirender untuk grup yang berhak."
+    },
+    {
+      "capability": "Penyimpanan data pribadi terenkripsi",
+      "existing_module_and_table": "hr: hr_version.identification_id, passport_id, private_*; hr_employee.emergency_*; clickerp_payroll_id: hr_version.l10n_id_npwp",
+      "existing_menu_path": "Karyawan ▸ Manajemen",
+      "decision": "EXTEND",
+      "target_model_or_hook": "jenis field terenkripsi pada kolom yang sama; kunci HCM_ENCRYPTION_KEY",
+      "wave": 1,
+      "dependency": [
+        "hr",
+        "clickerp_payroll_id"
+      ],
+      "data_owner": "SDM",
+      "integration_method": "Kolom tetap, isinya menjadi sandi berversi. Kode lama membaca lewat field yang sama",
+      "risk": "tinggi",
+      "notes": "Butuh kunci di .env dan cadangan database sebelum dipasang. Tidak ada tabel identitas kedua."
+    },
+    {
+      "capability": "Rekening gaji",
+      "existing_module_and_table": "base: res_partner_bank; hr: hr_employee.bank_account_ids, salary_distribution",
+      "existing_menu_path": "Karyawan ▸ Manajemen",
+      "decision": "REUSE",
+      "target_model_or_hook": "res.partner.bank",
+      "wave": 1,
+      "dependency": [
+        "hr",
+        "clickerp_payroll"
+      ],
+      "data_owner": "SDM",
+      "integration_method": "Dipakai langsung",
+      "risk": "sedang",
+      "notes": "Nomor rekening tetap di master bank karena dipakai file transfer dan jurnal. Aksesnya sudah dibatasi untuk SDM; tampilannya disamarkan."
+    },
+    {
+      "capability": "Perubahan rekening dengan dua orang",
+      "existing_module_and_table": "Belum ada",
+      "existing_menu_path": "Belum ada",
+      "decision": "NEW",
+      "target_model_or_hook": "hcm.bank.change",
+      "wave": 1,
+      "dependency": [
+        "hr",
+        "clickerp_payroll"
+      ],
+      "data_owner": "SDM",
+      "integration_method": "Pengajuan yang bila disetujui menulis res.partner.bank",
+      "risk": "tinggi",
+      "notes": "pending_verification → approved | rejected. Pengaju dan pemilik rekening tidak bisa menyetujui.",
+      "new_justification": {
+        "evidence_absent": "Tidak ada model pengajuan rekening di hr, clickerp_payroll, atau clickerp_approvals",
+        "why_not_reuse": "clickerp.approval.request menyimpan isi sebagai teks terbuka dan dibaca semua penyetuju kategori; nomor rekening perlu sandi dan jejak lihat",
+        "master_relation": "employee_id → hr.employee; hasilnya ditulis ke res.partner.bank",
+        "duplication_risk": "Rendah: hanya menyimpan usulan, bukan rekening aktif",
+        "migration": "Tabel baru dan kosong; rekening lama tidak berubah"
+      }
+    },
+    {
+      "capability": "Jejak akses data pribadi",
+      "existing_module_and_table": "clickerp_payroll: jejak audit gaji lewat chatter; clickerp_ownership: riwayat hanya-tambah untuk penjualan",
+      "existing_menu_path": "Payroll ▸ Laporan ▸ Log ▸ Jejak Audit",
+      "decision": "NEW",
+      "target_model_or_hook": "hcm.audit.log",
+      "wave": 1,
+      "dependency": [
+        "hr"
+      ],
+      "data_owner": "SDM",
+      "integration_method": "Dicatat layanan data pribadi; tidak bisa diubah atau dihapus",
+      "risk": "sedang",
+      "notes": "Mencatat siapa, kapan, data apa, dan alasannya; nilainya tidak pernah dicatat.",
+      "new_justification": {
+        "evidence_absent": "Tidak ada catatan \"siapa melihat\" di modul mana pun",
+        "why_not_reuse": "Chatter hanya mencatat perubahan dan bisa memuat nilai lamanya; riwayat clickerp_ownership khusus penanggung jawab penjualan",
+        "master_relation": "employee_id → hr.employee, user_id → res.users",
+        "duplication_risk": "Rendah: tidak mengulang isi data",
+        "migration": "Tabel baru dan kosong"
+      }
+    },
+    {
+      "capability": "Dokumen karyawan",
+      "existing_module_and_table": "clickerp_documents: folder berizin, versi, sentralisasi lampiran; clickerp_sign",
+      "existing_menu_path": "Dokumen; Sign",
+      "decision": "REUSE",
+      "target_model_or_hook": "clickerp.documents.document, clickerp.documents.version",
+      "wave": 1,
+      "dependency": [
+        "clickerp_documents"
+      ],
+      "data_owner": "SDM",
+      "integration_method": "Berkas tetap di Dokumen; HCM menyimpan tautan dan masa berlakunya",
+      "risk": "sedang",
+      "notes": "Tidak ada penyimpanan berkas kedua."
+    },
+    {
+      "capability": "Masa berlaku dokumen dan radar kedaluwarsa",
+      "existing_module_and_table": "hr: pengingat kontrak satu ambang; hr_skills: sertifikasi valid_to",
+      "existing_menu_path": "Karyawan ▸ Learning ▸ Sertifikasi",
+      "decision": "NEW",
+      "target_model_or_hook": "hcm.document, hcm.document.type",
+      "wave": 1,
+      "dependency": [
+        "hr",
+        "hr_skills",
+        "clickerp_documents"
+      ],
+      "data_owner": "SDM",
+      "integration_method": "Baris masa berlaku yang menunjuk berkas dan karyawan; kontrak dan sertifikasi dibaca dari master masing-masing",
+      "risk": "sedang",
+      "notes": "Ambang H-60/30/7 dan masa percobaan 30/60/90 hari menjadi pengaturan per jenis dokumen.",
+      "new_justification": {
+        "evidence_absent": "clickerp.documents.document tidak punya tanggal berlaku atau jenis dokumen SDM",
+        "why_not_reuse": "Menambah masa berlaku ke semua dokumen perusahaan mengubah aplikasi yang dipakai semua bagian",
+        "master_relation": "employee_id → hr.employee, document_id → clickerp.documents.document",
+        "duplication_risk": "Rendah: kontrak dan sertifikasi tidak disalin",
+        "migration": "Tabel baru; jenis bawaan bisa diubah"
+      }
+    },
+    {
+      "capability": "Aset kerja karyawan",
+      "existing_module_and_table": "maintenance + hr_maintenance: maintenance_equipment (serial_no, employee_id, assign_date)",
+      "existing_menu_path": "Maintenance ▸ Peralatan",
+      "decision": "REUSE",
+      "target_model_or_hook": "maintenance.equipment",
+      "wave": 1,
+      "dependency": [
+        "hr_maintenance"
+      ],
+      "data_owner": "SDM / Umum",
+      "integration_method": "Dipakai langsung",
+      "risk": "rendah",
+      "notes": "Tetap master aset kerja. Aset akuntansi tetap di clickerp_account_asset."
+    },
+    {
+      "capability": "Serah terima dan clearance aset",
+      "existing_module_and_table": "hr_maintenance: hanya pemegang terakhir",
+      "existing_menu_path": "Maintenance ▸ Peralatan",
+      "decision": "NEW",
+      "target_model_or_hook": "hcm.asset.handover",
+      "wave": 1,
+      "dependency": [
+        "hr_maintenance"
+      ],
+      "data_owner": "SDM / Umum",
+      "integration_method": "Mencatat serah terima lalu memperbarui maintenance.equipment.employee_id",
+      "risk": "sedang",
+      "notes": "Kondisi awal dan akhir, tanggal kembali, bukti, petugas, status.",
+      "new_justification": {
+        "evidence_absent": "maintenance.equipment hanya menyimpan pemegang dan tanggal terakhir",
+        "why_not_reuse": "Satu kolom pemegang tidak bisa memuat riwayat, kondisi, dan bukti",
+        "master_relation": "equipment_id → maintenance.equipment, employee_id → hr.employee",
+        "duplication_risk": "Rendah: pemegang aktif tetap di equipment",
+        "migration": "Pemegang saat ini dibuatkan satu baris awal"
+      }
+    },
+    {
+      "capability": "Absensi",
+      "existing_module_and_table": "hr_attendance: hr_attendance (GPS/IP, foto opsional, auto check-out); clickerp_payroll_policy: hr_attendance_exception",
+      "existing_menu_path": "Absensi ▸ Manajemen ▸ Absensi; Payroll ▸ Kehadiran ▸ Terlambat dan Tidak Hadir",
+      "decision": "REUSE",
+      "target_model_or_hook": "hr.attendance, hr.attendance.exception",
+      "wave": 1,
+      "dependency": [
+        "hr_attendance",
+        "clickerp_payroll_policy"
+      ],
+      "data_owner": "SDM",
+      "integration_method": "Dipakai langsung",
+      "risk": "sedang",
+      "notes": "Terlambat dan tidak hadir tetap dihitung Kebijakan Penggajian; tidak dibuat ulang."
+    },
+    {
+      "capability": "Impor absensi mesin sidik jari",
+      "existing_module_and_table": "Belum ada",
+      "existing_menu_path": "Belum ada",
+      "decision": "NEW",
+      "target_model_or_hook": "hcm.attendance.import",
+      "wave": 1,
+      "dependency": [
+        "hr_attendance"
+      ],
+      "data_owner": "SDM",
+      "integration_method": "CSV diperiksa per baris lalu membuat hr.attendance",
+      "risk": "tinggi",
+      "notes": "Batas ukuran, dedup, idempoten, zona WIB, penangkal rumus di laporan galat.",
+      "new_justification": {
+        "evidence_absent": "hr_attendance hanya menerima kios, tombol, dan input manual",
+        "why_not_reuse": "Impor umum tidak memasangkan ketukan masuk/keluar, tidak idempoten, dan tidak mengenal nomor mesin",
+        "master_relation": "hasilnya hr.attendance; nomor mesin di hr.employee",
+        "duplication_risk": "Rendah: tidak ada tabel absensi kedua",
+        "migration": "Tabel riwayat impor baru"
+      }
+    },
+    {
+      "capability": "Koreksi absensi dengan persetujuan",
+      "existing_module_and_table": "hr_attendance: ubah langsung oleh petugas",
+      "existing_menu_path": "Absensi ▸ Manajemen ▸ Absensi",
+      "decision": "NEW",
+      "target_model_or_hook": "hcm.attendance.correction",
+      "wave": 1,
+      "dependency": [
+        "hr_attendance"
+      ],
+      "data_owner": "SDM",
+      "integration_method": "Pengajuan yang bila disetujui menulis hr.attendance",
+      "risk": "sedang",
+      "notes": "Pola yang sama dengan Pengajuan Lembur: diajukan karyawan, diputuskan atasan.",
+      "new_justification": {
+        "evidence_absent": "Tidak ada pengajuan koreksi di hr_attendance maupun clickerp_payroll_policy",
+        "why_not_reuse": "Karyawan tidak boleh mengubah absensinya langsung, dan Persetujuan umum tidak bisa menulis hasilnya ke absensi",
+        "master_relation": "employee_id → hr.employee, attendance_id → hr.attendance",
+        "duplication_risk": "Rendah",
+        "migration": "Tabel baru"
+      }
+    },
+    {
+      "capability": "Absen lapangan dengan area dan persetujuan privasi",
+      "existing_module_and_table": "hr_attendance: koordinat masuk/keluar",
+      "existing_menu_path": "Absensi ▸ Konfigurasi ▸ Pengaturan",
+      "decision": "EXTEND",
+      "target_model_or_hook": "hr.work.location (koordinat, radius), hr.attendance (hasil area), hr.employee (persetujuan)",
+      "wave": 1,
+      "dependency": [
+        "hr_attendance"
+      ],
+      "data_owner": "SDM",
+      "integration_method": "Kolom tambahan di model yang ada; mati sampai dinyalakan",
+      "risk": "tinggi",
+      "notes": "Tanpa persetujuan karyawan, lokasinya tidak dinilai."
+    },
+    {
+      "capability": "Shift",
+      "existing_module_and_table": "clickerp_planning: clickerp_planning_slot, template, role",
+      "existing_menu_path": "Planning ▸ Jadwal",
+      "decision": "REUSE",
+      "target_model_or_hook": "clickerp.planning.slot",
+      "wave": 1,
+      "dependency": [
+        "clickerp_planning"
+      ],
+      "data_owner": "SDM / Operasional",
+      "integration_method": "Dibaca untuk memeriksa bentrok",
+      "risk": "rendah",
+      "notes": ""
+    },
+    {
+      "capability": "Lembur",
+      "existing_module_and_table": "clickerp_payroll_policy: hr_overtime_request",
+      "existing_menu_path": "Absensi ▸ Lembur; Payroll ▸ Kehadiran ▸ Pengajuan Lembur",
+      "decision": "REUSE",
+      "target_model_or_hook": "hr.overtime.request",
+      "wave": 1,
+      "dependency": [
+        "clickerp_payroll_policy"
+      ],
+      "data_owner": "SDM",
+      "integration_method": "Dipakai langsung",
+      "risk": "rendah",
+      "notes": "Sudah disetujui atasan dan tidak bisa menyetujui milik sendiri."
+    },
+    {
+      "capability": "Cuti, kuota, prorata, dan carry-over",
+      "existing_module_and_table": "hr_holidays: hr_leave, hr_leave_allocation, hr_leave_accrual_plan/level",
+      "existing_menu_path": "Cuti ▸ Manajemen; Cuti ▸ Konfigurasi ▸ Rencana Akrual",
+      "decision": "REUSE",
+      "target_model_or_hook": "hr.leave, hr.leave.allocation, hr.leave.accrual.plan",
+      "wave": 1,
+      "dependency": [
+        "hr_holidays"
+      ],
+      "data_owner": "SDM",
+      "integration_method": "Dipakai langsung",
+      "risk": "sedang",
+      "notes": "Kuota, prorata masa kerja, sisa yang dibawa, dan masa berlakunya sudah bisa diatur di Rencana Akrual."
+    },
+    {
+      "capability": "Pemisahan pengaju dan pemutus cuti; batas cuti tim",
+      "existing_module_and_table": "hr_holidays: persetujuan atasan atau SDM",
+      "existing_menu_path": "Cuti ▸ Manajemen ▸ Cuti",
+      "decision": "EXTEND",
+      "target_model_or_hook": "hook hr.leave._check_approval_update()",
+      "wave": 1,
+      "dependency": [
+        "hr_holidays"
+      ],
+      "data_owner": "SDM",
+      "integration_method": "Pengaturan perusahaan",
+      "risk": "sedang",
+      "notes": "Aturannya disamakan dengan Persetujuan dan Lembur. Persentase tim yang cuti bersamaan menjadi peringatan, bukan larangan."
+    },
+    {
+      "capability": "Libur nasional dan cuti bersama",
+      "existing_module_and_table": "resource: resource_calendar_leaves",
+      "existing_menu_path": "Cuti ▸ Konfigurasi ▸ Libur Perusahaan",
+      "decision": "EXTEND",
+      "target_model_or_hook": "resource.calendar.leaves (jenis, sumber), pengisi daftar per tahun",
+      "wave": 1,
+      "dependency": [
+        "hr_holidays"
+      ],
+      "data_owner": "SDM",
+      "integration_method": "Daftar tanggal ditempel atau diunggah; sumber keputusannya dicatat",
+      "risk": "sedang",
+      "notes": "Data libur bawaan tidak memuat Indonesia. Tanggal tidak ditanam di kode karena ditetapkan pemerintah tiap tahun."
+    },
+    {
+      "capability": "Penemuan masalah absensi",
+      "existing_module_and_table": "clickerp_payroll_policy: hr_attendance_exception (terlambat, tidak hadir)",
+      "existing_menu_path": "Payroll ▸ Kehadiran ▸ Terlambat dan Tidak Hadir",
+      "decision": "EXTEND",
+      "target_model_or_hook": "hcm.attendance.issue (lupa keluar, ganda, bentrok jadwal, telat berulang)",
+      "wave": 1,
+      "dependency": [
+        "clickerp_payroll_policy",
+        "clickerp_planning"
+      ],
+      "data_owner": "SDM",
+      "integration_method": "Membaca absensi dan pengecualian yang ada",
+      "risk": "sedang",
+      "notes": "Terlambat dan tidak hadir tidak dihitung dua kali."
+    },
+    {
+      "capability": "Delegasi persetujuan terjadwal",
+      "existing_module_and_table": "clickerp_approvals: delegasi manual per permintaan (delegated_by_id)",
+      "existing_menu_path": "Persetujuan",
+      "decision": "EXTEND",
+      "target_model_or_hook": "clickerp.approval.delegation; hook clickerp.approval.request._ask_next()",
+      "wave": 1,
+      "dependency": [
+        "clickerp_approvals",
+        "hr_holidays"
+      ],
+      "data_owner": "Pemilik kewenangan",
+      "integration_method": "Penyetuju pengganti dipilih saat permintaan diteruskan; penyetuju asli tetap tercatat",
+      "risk": "tinggi",
+      "notes": "Berlaku untuk Persetujuan umum, gerbang transaksi, dan Pengajuan Syarat Khusus karena semuanya memakai mesin yang sama."
+    },
+    {
+      "capability": "Onboarding",
+      "existing_module_and_table": "hr: mail_activity_plan Onboarding",
+      "existing_menu_path": "Karyawan ▸ Konfigurasi ▸ Karyawan ▸ Onboarding / Offboarding",
+      "decision": "EXTEND",
+      "target_model_or_hook": "hcm.checklist (jenis onboarding) di atas mail.activity.plan",
+      "wave": 1,
+      "dependency": [
+        "hr",
+        "clickerp_roles"
+      ],
+      "data_owner": "SDM",
+      "integration_method": "Tahap dan statusnya disimpan; tugas orang tetap aktivitas biasa",
+      "risk": "sedang",
+      "notes": "Sepuluh tahap, bisa diulang tanpa membuat data ganda. Peran diberikan lewat kartu peran yang ada."
+    },
+    {
+      "capability": "Offboarding dan pemindai dampak",
+      "existing_module_and_table": "hr: hr_employee_departure; hr_holidays, hr_maintenance membersihkan cuti dan peralatan",
+      "existing_menu_path": "Karyawan ▸ Manajemen ▸ Tindakan",
+      "decision": "EXTEND",
+      "target_model_or_hook": "hr.employee.departure; hcm.checklist (jenis offboarding); penyedia dampak di clickerp_roles",
+      "wave": 1,
+      "dependency": [
+        "hr",
+        "hr_maintenance",
+        "clickerp_roles"
+      ],
+      "data_owner": "SDM",
+      "integration_method": "Tiap modul mendaftarkan apa yang masih dipegang orang itu",
+      "risk": "tinggi",
+      "notes": "Peralatan tidak lagi lepas diam-diam sebelum serah terimanya selesai. Riwayat lama tidak diubah."
+    },
+    {
+      "capability": "Layanan mandiri karyawan",
+      "existing_module_and_table": "hr_holidays, hr_attendance, clickerp_payroll (slip sendiri), clickerp_payroll_policy (lembur)",
+      "existing_menu_path": "Cuti ▸ Waktu Saya; Absensi ▸ Absensiku; Absensi ▸ Lembur",
+      "decision": "EXTEND",
+      "target_model_or_hook": "layar Ruang Saya di aplikasi Karyawan",
+      "wave": 1,
+      "dependency": [
+        "hr_holidays",
+        "hr_attendance",
+        "clickerp_payroll"
+      ],
+      "data_owner": "Karyawan",
+      "integration_method": "Satu layar yang membuka data milik sendiri dari modul pemiliknya",
+      "risk": "sedang",
+      "notes": "Haknya datang dari grup bawaan pengguna baru, bukan dari paket peran, dan tersebar di beberapa aplikasi."
+    },
+    {
+      "capability": "Dashboard SDM",
+      "existing_module_and_table": "clickerp_dashboard: pandangan SDM",
+      "existing_menu_path": "Dashboard ▸ SDM",
+      "decision": "EXTEND",
+      "target_model_or_hook": "@widget baru di pandangan hr",
+      "wave": 1,
+      "dependency": [
+        "clickerp_dashboard"
+      ],
+      "data_owner": "SDM",
+      "integration_method": "Kartu tambahan pada pandangan yang ada",
+      "risk": "rendah",
+      "notes": ""
+    },
+    {
+      "capability": "Playbook SDM",
+      "existing_module_and_table": "clickerp_insights + clickerp_roles: bidang people, aturan leave_undecided",
+      "existing_menu_path": "Insights",
+      "decision": "EXTEND",
+      "target_model_or_hook": "add_subject/add_fact, RULES di clickerp_roles",
+      "wave": 1,
+      "dependency": [
+        "clickerp_insights"
+      ],
+      "data_owner": "SDM",
+      "integration_method": "Aturan bawaan tambahan; tingkat 4 tetap ditolak gerbang layar",
+      "risk": "sedang",
+      "notes": "Jam tenang, tombol henti, batas per orang, dan anti-ganda sudah ada di mesinnya."
+    },
+    {
+      "capability": "Peran dan izin",
+      "existing_module_and_table": "clickerp_roles: role_hr, role_hr_manager",
+      "existing_menu_path": "Pengaturan ▸ Pengguna",
+      "decision": "EXTEND",
+      "target_model_or_hook": "grup baru di clickerp_hcm, dibagikan lewat peran yang ada",
+      "wave": 1,
+      "dependency": [
+        "clickerp_roles"
+      ],
+      "data_owner": "Administrator",
+      "integration_method": "Peran lama ditambah; tidak ada peran kembar",
+      "risk": "tinggi",
+      "notes": "Pembagian hak melihat data pribadi menunggu keputusan perusahaan."
+    },
+    {
+      "capability": "Struktur gaji, slip, pay run, jurnal",
+      "existing_module_and_table": "clickerp_payroll: hr_payslip, hr_payslip_run, hr_payroll_structure, hr_salary_rule",
+      "existing_menu_path": "Payroll",
+      "decision": "REUSE",
+      "target_model_or_hook": "hr.payslip, hr.payslip.run",
+      "wave": 2,
+      "dependency": [
+        "clickerp_payroll"
+      ],
+      "data_owner": "SDM / Keuangan",
+      "integration_method": "Dipakai langsung",
+      "risk": "sedang",
+      "notes": "Jurnal seimbang, sekali per slip, sudah ada."
+    },
+    {
+      "capability": "PPh 21 TER, BPJS, dan parameter bertanggal",
+      "existing_module_and_table": "clickerp_payroll_id, clickerp_payroll: hr_rule_parameter(_value)",
+      "existing_menu_path": "Payroll ▸ Konfigurasi ▸ Gaji ▸ Parameter Aturan",
+      "decision": "REUSE",
+      "target_model_or_hook": "hr.rule.parameter.value",
+      "wave": 2,
+      "dependency": [
+        "clickerp_payroll_id"
+      ],
+      "data_owner": "SDM",
+      "integration_method": "Dipakai langsung",
+      "risk": "tinggi",
+      "notes": "Rumus karyawan yang masuk tengah tahun menunggu konsultan pajak dan tidak diubah."
+    },
+    {
+      "capability": "Verifikasi aturan pemerintah",
+      "existing_module_and_table": "clickerp_payroll: hr_rule_parameter_value (tanpa status verifikasi)",
+      "existing_menu_path": "Payroll ▸ Konfigurasi ▸ Gaji ▸ Parameter Aturan",
+      "decision": "EXTEND",
+      "target_model_or_hook": "hr.rule.parameter.value (source_reference, verified_by, verified_at, version, status)",
+      "wave": 2,
+      "dependency": [
+        "clickerp_payroll_id"
+      ],
+      "data_owner": "SDM",
+      "integration_method": "Kolom tambahan; simulasi boleh, finalisasi ditahan selama belum diverifikasi",
+      "risk": "tinggi",
+      "notes": ""
+    },
+    {
+      "capability": "Kebijakan lembur, terlambat, tidak hadir, uang harian, slip bersandi",
+      "existing_module_and_table": "clickerp_payroll_policy: hr_payroll_policy",
+      "existing_menu_path": "Payroll ▸ Konfigurasi ▸ Kebijakan Penggajian",
+      "decision": "REUSE",
+      "target_model_or_hook": "hr.payroll.policy",
+      "wave": 2,
+      "dependency": [
+        "clickerp_payroll_policy"
+      ],
+      "data_owner": "SDM",
+      "integration_method": "Dipakai langsung",
+      "risk": "rendah",
+      "notes": "Keputusan perusahaan tidak dibuka lagi."
+    },
+    {
+      "capability": "Metode pajak gross, nett, gross-up",
+      "existing_module_and_table": "clickerp_payroll_id: gross",
+      "existing_menu_path": "Karyawan ▸ Manajemen",
+      "decision": "EXTEND",
+      "target_model_or_hook": "hr.version.l10n_id_tax_method",
+      "wave": 2,
+      "dependency": [
+        "clickerp_payroll_id"
+      ],
+      "data_owner": "SDM",
+      "integration_method": "Aturan gaji tambahan",
+      "risk": "tinggi",
+      "notes": ""
+    },
+    {
+      "capability": "Tahap periksa, setujui, dan kunci pay run",
+      "existing_module_and_table": "clickerp_payroll: draft → validated → paid",
+      "existing_menu_path": "Payroll ▸ Slip Gaji ▸ Pay Run",
+      "decision": "EXTEND",
+      "target_model_or_hook": "hr.payslip.run.review_state, potret hasil",
+      "wave": 2,
+      "dependency": [
+        "clickerp_payroll"
+      ],
+      "data_owner": "SDM / Keuangan",
+      "integration_method": "Status tambahan di pay run yang sama; penyiap tidak menyetujui",
+      "risk": "tinggi",
+      "notes": "Koreksi setelah dikunci lewat slip koreksi yang sudah ada."
+    },
+    {
+      "capability": "Penjelasan angka gaji",
+      "existing_module_and_table": "clickerp_payroll: basis_note; clickerp_payroll_policy: hr_payslip_policy_day",
+      "existing_menu_path": "Payroll ▸ Slip Gaji",
+      "decision": "EXTEND",
+      "target_model_or_hook": "hr.payslip._explain()",
+      "wave": 2,
+      "dependency": [
+        "clickerp_payroll_policy"
+      ],
+      "data_owner": "Karyawan",
+      "integration_method": "Disusun dari baris slip, tanpa AI",
+      "risk": "rendah",
+      "notes": ""
+    },
+    {
+      "capability": "Pemeriksa kejanggalan sebelum gajian",
+      "existing_module_and_table": "clickerp_payroll: hr_payroll_warning",
+      "existing_menu_path": "Payroll ▸ Dashboard",
+      "decision": "EXTEND",
+      "target_model_or_hook": "hr.payroll.warning.check_key",
+      "wave": 2,
+      "dependency": [
+        "clickerp_payroll"
+      ],
+      "data_owner": "SDM",
+      "integration_method": "Pemeriksaan tambahan",
+      "risk": "sedang",
+      "notes": "Ambang THP dan umur perubahan rekening menjadi pengaturan."
+    },
+    {
+      "capability": "Komisi penjualan",
+      "existing_module_and_table": "clickerp_sales_marketing_report: target dan laporan, tanpa komisi; clickerp_ownership: pencatat pertama",
+      "existing_menu_path": "Laporan Penjualan",
+      "decision": "NEW",
+      "target_model_or_hook": "hcm.commission.plan, hcm.commission.entry",
+      "wave": 2,
+      "dependency": [
+        "account",
+        "clickerp_ownership",
+        "clickerp_payroll"
+      ],
+      "data_owner": "Penjualan / SDM",
+      "integration_method": "Membaca pembayaran faktur; hasilnya menjadi hr.salary.attachment",
+      "risk": "tinggi",
+      "notes": "Skema dan tarif menunggu keputusan perusahaan. Margin tanpa HPP ditandai estimated dan tidak difinalkan.",
+      "new_justification": {
+        "evidence_absent": "Peta menu dan kode tidak memuat perhitungan komisi",
+        "why_not_reuse": "Laporan Penjualan hanya membaca, dan target tidak menyimpan hak per faktur",
+        "master_relation": "source_invoice_id → account.move, employee_id → hr.employee",
+        "duplication_risk": "Rendah: unik per (faktur, karyawan, jenis)",
+        "migration": "Tabel baru; mulai dari tanggal berlaku skema"
+      }
+    },
+    {
+      "capability": "Reimbursement",
+      "existing_module_and_table": "hr_expense, clickerp_expense_ai: hr_expense",
+      "existing_menu_path": "Pengeluaran",
+      "decision": "REUSE",
+      "target_model_or_hook": "hr.expense",
+      "wave": 2,
+      "dependency": [
+        "hr_expense"
+      ],
+      "data_owner": "Karyawan / Keuangan",
+      "integration_method": "Dipakai langsung",
+      "risk": "rendah",
+      "notes": ""
+    },
+    {
+      "capability": "Kasbon",
+      "existing_module_and_table": "clickerp_payroll: hr_salary_attachment (potongan)",
+      "existing_menu_path": "Payroll ▸ Slip Gaji ▸ Penyesuaian Slip Gaji",
+      "decision": "EXTEND",
+      "target_model_or_hook": "hcm.cash.advance → hr.salary.attachment",
+      "wave": 2,
+      "dependency": [
+        "clickerp_payroll"
+      ],
+      "data_owner": "Karyawan / Keuangan",
+      "integration_method": "Pengajuan yang bila dicairkan membuat potongan berulang",
+      "risk": "sedang",
+      "notes": ""
+    },
+    {
+      "capability": "Penilaian, sasaran, umpan balik 360°",
+      "existing_module_and_table": "clickerp_appraisals: hr_appraisal, hr_appraisal_goal",
+      "existing_menu_path": "Appraisal",
+      "decision": "REUSE",
+      "target_model_or_hook": "hr.appraisal",
+      "wave": 3,
+      "dependency": [
+        "clickerp_appraisals"
+      ],
+      "data_owner": "SDM / Atasan",
+      "integration_method": "Dipakai langsung",
+      "risk": "rendah",
+      "notes": ""
+    },
+    {
+      "capability": "Penilaian hybrid berbobot dan kalibrasi",
+      "existing_module_and_table": "clickerp_appraisals; clickerp_performance: clickerp_kpi_snapshot, clickerp_kpi_profile",
+      "existing_menu_path": "Appraisal; Kinerja ▸ Penilaian",
+      "decision": "EXTEND",
+      "target_model_or_hook": "hr.appraisal (komponen berbobot)",
+      "wave": 3,
+      "dependency": [
+        "clickerp_appraisals",
+        "clickerp_performance"
+      ],
+      "data_owner": "SDM",
+      "integration_method": "Mengambil nilai KPI yang sudah dikunci",
+      "risk": "sedang",
+      "notes": "Bobot berjumlah 100%. Data kurang ditandai incomplete, tidak dijadikan nol."
+    },
+    {
+      "capability": "Radar beban kerja",
+      "existing_module_and_table": "clickerp_performance: clickerp_workload_snapshot, clickerp_work_capacity",
+      "existing_menu_path": "Kinerja ▸ Tim ▸ Beban Kerja",
+      "decision": "EXTEND",
+      "target_model_or_hook": "clickerp.workload.snapshot (tingkat, pemicu)",
+      "wave": 3,
+      "dependency": [
+        "clickerp_performance"
+      ],
+      "data_owner": "Atasan",
+      "integration_method": "Tingkat dihitung dari potret yang ada",
+      "risk": "sedang",
+      "notes": "Indikator operasional, bukan penilaian kesehatan."
+    },
+    {
+      "capability": "Keterampilan dan sertifikasi",
+      "existing_module_and_table": "hr_skills: hr_employee_skill, hr_skill_level, hr_job_skill",
+      "existing_menu_path": "Karyawan ▸ Laporan ▸ Inventaris Ketrampilan",
+      "decision": "EXTEND",
+      "target_model_or_hook": "hr.skill (minimal orang)",
+      "wave": 3,
+      "dependency": [
+        "hr_skills"
+      ],
+      "data_owner": "SDM",
+      "integration_method": "Peringatan bila keterampilan kritis hanya dikuasai satu orang",
+      "risk": "rendah",
+      "notes": "Tingkatnya memakai master yang ada."
+    },
+    {
+      "capability": "Pelatihan",
+      "existing_module_and_table": "hr_skills: hr_resume_line; hr_skills_survey",
+      "existing_menu_path": "Karyawan ▸ Learning",
+      "decision": "EXTEND",
+      "target_model_or_hook": "hr.resume.line",
+      "wave": 3,
+      "dependency": [
+        "hr_skills"
+      ],
+      "data_owner": "SDM",
+      "integration_method": "Dipakai langsung ditambah pengajuan",
+      "risk": "rendah",
+      "notes": ""
+    },
+    {
+      "capability": "Perekrutan",
+      "existing_module_and_table": "hr_recruitment: hr_applicant, hr_recruitment_stage",
+      "existing_menu_path": "Perekrutan",
+      "decision": "REUSE",
+      "target_model_or_hook": "hr.applicant",
+      "wave": 3,
+      "dependency": [
+        "hr_recruitment"
+      ],
+      "data_owner": "SDM",
+      "integration_method": "Tahap dipetakan ke tahap yang ada",
+      "risk": "rendah",
+      "notes": ""
+    },
+    {
+      "capability": "Rekrut menjadi karyawan",
+      "existing_module_and_table": "hr_recruitment: create_employee_from_applicant()",
+      "existing_menu_path": "Perekrutan ▸ Lamaran",
+      "decision": "EXTEND",
+      "target_model_or_hook": "hr.applicant.create_employee_from_applicant()",
+      "wave": 3,
+      "dependency": [
+        "hr_recruitment"
+      ],
+      "data_owner": "SDM",
+      "integration_method": "Membuka karyawan yang sudah dibuat, lalu memulai onboarding",
+      "risk": "sedang",
+      "notes": ""
+    },
+    {
+      "capability": "Permintaan tenaga kerja",
+      "existing_module_and_table": "hr: hr_job.no_of_recruitment; clickerp_approvals",
+      "existing_menu_path": "Perekrutan; Persetujuan",
+      "decision": "EXTEND",
+      "target_model_or_hook": "kategori Persetujuan + hr.job",
+      "wave": 3,
+      "dependency": [
+        "clickerp_approvals",
+        "hr_recruitment"
+      ],
+      "data_owner": "Atasan",
+      "integration_method": "Kategori persetujuan khusus yang menambah target lowongan",
+      "risk": "rendah",
+      "notes": ""
+    },
+    {
+      "capability": "Pulse anonim",
+      "existing_module_and_table": "survey: jawaban terhubung ke kontak",
+      "existing_menu_path": "Survei",
+      "decision": "NEW",
+      "target_model_or_hook": "hcm.pulse.answer",
+      "wave": 3,
+      "dependency": [
+        "hr"
+      ],
+      "data_owner": "Karyawan",
+      "integration_method": "Jawaban disimpan tanpa penunjuk orang; tanda sudah mengisi terpisah",
+      "risk": "tinggi",
+      "notes": "Hasil tampil bila sedikitnya lima jawaban.",
+      "new_justification": {
+        "evidence_absent": "survey_user_input menyimpan partner_id dan email",
+        "why_not_reuse": "Anonimitas tidak bisa dijamin bila jawabannya punya penunjuk orang",
+        "master_relation": "Hanya department_id; sengaja tanpa employee_id dan user_id",
+        "duplication_risk": "Rendah",
+        "migration": "Tabel baru"
+      }
+    },
+    {
+      "capability": "Dasbor eksekutif SDM dan simulasi tenaga kerja",
+      "existing_module_and_table": "clickerp_dashboard",
+      "existing_menu_path": "Dashboard ▸ SDM",
+      "decision": "EXTEND",
+      "target_model_or_hook": "@widget; hcm.workforce.scenario (sementara)",
+      "wave": 3,
+      "dependency": [
+        "clickerp_dashboard"
+      ],
+      "data_owner": "Direksi",
+      "integration_method": "Kartu dan simulasi yang tidak menulis data",
+      "risk": "sedang",
+      "notes": ""
+    },
+    {
+      "capability": "Bantuan AI opsional",
+      "existing_module_and_table": "clickerp_ai: clickerp.ai.service",
+      "existing_menu_path": "Pengaturan ▸ ClickERP",
+      "decision": "EXTEND",
+      "target_model_or_hook": "clickerp.ai.service.ask_text()",
+      "wave": 3,
+      "dependency": [
+        "clickerp_ai"
+      ],
+      "data_owner": "Administrator",
+      "integration_method": "ENABLE_AI_HCM_ASSIST, mati sejak awal",
+      "risk": "tinggi",
+      "notes": "Semua inti berjalan tanpa AI. Data pribadi tidak dikirim."
+    }
+  ]
+}
