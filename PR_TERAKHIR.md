@@ -1,4 +1,18 @@
+# PR_TERAKHIR — Kasus khusus untuk setiap peran di Pusat Panduan (`docs/tutorials`, `clickerp_help`)
+
+Dua puluh satu kasus baru untuk keadaan yang jarang terjadi tetapi mahal bila salah, misalnya barang impor yang mundur, alat yang rusak saat kardusnya dibuka, komponen yang diganti saat produksi berjalan, atau cuti yang baru disetujui setelah gajian. Lima puluh dari 114 kasus kini tertulis, dan setiap peran punya kasus harian serta kasus khusus.
+
+- **Isi.** Setiap kasus memuat langkah berurut, siapa yang mengerjakannya, apa yang disampaikan saat pekerjaan berpindah tangan, dan jalan cadangan bila langkahnya tertahan. Langkah yang belum dijaga sistem ditulis terus terang sebagai pekerjaan orang.
+- **Tidak ada perubahan kode.** Hanya artikel, indeks, dan dokumen.
+- **Lima kasus khusus belum ditulis** karena menunggu fiturnya: SLP-L3-02, FIN-L3-02, FIN-L3-03, QCK-L3-03, dan HRG-L3-03.
+- **Hasil tes:** 40 tes server di `clickerp_help` dan batas peran di `clickerp_roles`, di database baru, serta 7 tes antarmuka di peramban, 0 gagal. Alat panduan 31 tes; `validate`, `tinjau --ketat`, dan `periksa_readme.py` lulus. Hak baca kedua puluh satu kasus diperiksa dengan akun menurut perannya.
+- **Dicoba:** alur utama setiap kasus dijalankan di salinan data simulasi 2026 dengan akun yang memegang satu peran, lewat fungsi yang sama dengan tombolnya. Di peramban dilihat Shop Floor, pesanan penjualan, koreksi slip gaji, retur penerimaan, produk ganda, dan Delegasi; layar lainnya dicocokkan dengan definisinya.
+- **Belum diuji:** pengiriman WhatsApp dan email nyata, unggah berkas gaji ke bank, penerbitan ke website sungguhan, dan sebagian jalan cadangan di tabel Jebakan Umum. Isinya belum dibaca orang yang mengerjakannya sehari-hari.
+- **Pemasangan:** cadangkan database, lalu `-u clickerp_help` dan mulai ulang server. Tidak ada migrasi. Bila daftar peluang dipasang, salin ulang `_friction/` lalu jalankan `build-index`.
+
 # PR_TERAKHIR — Delapan rantai kerja lintas peran, dan tautan layar Pusat Panduan (`docs/tutorials`, `clickerp_help`)
+
+**Digabung ke `master` dan dipasang di server utama 26 Desember 2026.**
 
 Kesembilan rantai lintas peran di Pusat Panduan kini lengkap, dari lamaran sampai gaji pertama, dari retur sampai klaim pemasok, dan dari pengingat kalibrasi sampai faktur. Mencobanya menemukan satu cacat yang sudah ada sebelumnya; perbaikannya ikut di sini.
 

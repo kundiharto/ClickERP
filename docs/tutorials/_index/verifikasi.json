@@ -157,6 +157,144 @@
    "addons/clickerp_helpdesk/views/ticket_views.xml": "b26606e82d70287c"
   }
  },
+ "ADS-L3-01": {
+  "verified_at": "2026-12-26",
+  "screens": {
+   "sale.menu_sale_order": {
+    "menu_path": "Penjualan ▸ Order ▸ Order",
+    "route_url": "/odoo/orders",
+    "required_permissions": [
+     "clickerp_roles.group_business_view",
+     "sales_team.group_sale_salesman"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Cetak Transaksi",
+     "Batalkan Transaksi",
+     "Buat Faktur",
+     "Kirim",
+     "Kirim Faktur PRO FORMA",
+     "Konfirmasi",
+     "Kirim WA",
+     "Ajukan Persetujuan",
+     "Ajukan Termin",
+     "Ajukan Diskon",
+     "Buat Revisi",
+     "Batalkan Revisi",
+     "Unduh"
+    ]
+   },
+   "sale.menu_sale_quotations": {
+    "menu_path": "Penjualan ▸ Order ▸ Penawaran",
+    "route_url": "/odoo/sales",
+    "required_permissions": [
+     "clickerp_roles.group_business_view",
+     "sales_team.group_sale_salesman"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Cetak Transaksi",
+     "Batalkan Transaksi",
+     "Buat Faktur",
+     "Kirim",
+     "Kirim Faktur PRO FORMA",
+     "Konfirmasi",
+     "Kirim WA",
+     "Ajukan Persetujuan",
+     "Ajukan Termin",
+     "Ajukan Diskon",
+     "Buat Revisi",
+     "Batalkan Revisi",
+     "Unduh"
+    ]
+   }
+  },
+  "files": {
+   "addons/clickerp_duplicate_guard/models/duplicate_mixin.py": "1bb03ce26a37e534",
+   "addons/clickerp_duplicate_guard/models/sale_order.py": "dee37ae46a46857a"
+  }
+ },
+ "ADS-L3-02": {
+  "verified_at": "2026-12-26",
+  "screens": {
+   "clickerp_helpdesk.menu_my_tickets": {
+    "menu_path": "Helpdesk ▸ Tiket ▸ Tiket Saya",
+    "route_url": "/odoo/action-clickerp_helpdesk.action_ticket_mine",
+    "required_permissions": [
+     "clickerp_helpdesk.group_helpdesk_user",
+     "clickerp_roles.group_business_view"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_service",
+     "clickerp_roles.role_service_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "partial",
+    "key_actions": [
+     "Baru",
+     "Tutup Tiket",
+     "Gabungkan",
+     "Artikel Bantu",
+     "Klasifikasi AI",
+     "Draf Balasan AI",
+     "Terapkan Preset",
+     "Simpan sebagai Preset",
+     "Jadikan Peluang",
+     "Buat Tugas Lapangan"
+    ]
+   },
+   "repair.repair_order_menu": {
+    "menu_path": "Perbaikan ▸ Order",
+    "route_url": "/odoo/repairs",
+    "required_permissions": [
+     "clickerp_roles.group_business_view",
+     "stock.group_stock_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_warehouse",
+     "clickerp_roles.role_supply_manager",
+     "clickerp_roles.role_production",
+     "clickerp_roles.role_production_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Konfirmasi Perbaikan",
+     "Selesaikan Perbaikan",
+     "Reserve",
+     "Quote",
+     "Invoice",
+     "Set ke Rancangan",
+     "Cancel",
+     "Pergerakan Produk",
+     "Order Penjualan"
+    ]
+   }
+  },
+  "files": {
+   "addons/clickerp_helpdesk/models/ticket.py": "689de1a2c2e0dbd0",
+   "addons/clickerp_roles/security/ir.access.csv": "f1c96ddecd760fbe"
+  }
+ },
  "E2E-L2-01": {
   "verified_at": "2026-12-26",
   "screens": {
@@ -2261,6 +2399,46 @@
    "addons/clickerp_expense_ai/views/expense_views.xml": "60590542e80ae32f"
   }
  },
+ "FIN-L3-01": {
+  "verified_at": "2026-12-26",
+  "screens": {
+   "account.menu_action_move_in_invoice_type": {
+    "menu_path": "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan",
+    "route_url": "/odoo/vendor-bills",
+    "required_permissions": [
+     "account.group_account_invoice",
+     "account.group_account_readonly"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Rekam",
+     "Konfirmasi",
+     "Kirim",
+     "Cetak",
+     "Kirim WA",
+     "Bayar",
+     "Cetak Transaksi",
+     "Batalkan Transaksi",
+     "Pratinjau",
+     "Balikkan Entri",
+     "Nota Kredit",
+     "Batalkan Entry",
+     "Batal"
+    ]
+   }
+  },
+  "files": {
+   "addons/clickerp_duplicate_guard/models/account_move.py": "47b51ad7bf606ad5",
+   "addons/clickerp_duplicate_guard/models/duplicate_mixin.py": "1bb03ce26a37e534"
+  }
+ },
  "GDG-L1-01": {
   "verified_at": "2026-12-26",
   "screens": {
@@ -2311,6 +2489,150 @@
    "addons/clickerp_quality/models/integration.py": "1180846150c44da9"
   }
  },
+ "GDG-L3-01": {
+  "verified_at": "2026-12-26",
+  "screens": {
+   "clickerp_quality.menu_quality_alert": {
+    "menu_path": "Mutu ▸ Kontrol ▸ Peringatan Mutu",
+    "route_url": "/odoo/action-clickerp_quality.action_quality_alert",
+    "required_permissions": [
+     "clickerp_quality.group_quality_user",
+     "clickerp_roles.group_business_view",
+     "mrp.group_mrp_user",
+     "stock.group_stock_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_warehouse",
+     "clickerp_roles.role_supply_manager",
+     "clickerp_roles.role_production",
+     "clickerp_roles.role_production_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Lepas dari Karantina"
+    ]
+   },
+   "clickerp_quality.menu_quality_check": {
+    "menu_path": "Mutu ▸ Kontrol ▸ Pemeriksaan Mutu",
+    "route_url": "/odoo/action-clickerp_quality.action_quality_check",
+    "required_permissions": [
+     "clickerp_quality.group_quality_user",
+     "clickerp_roles.group_business_view",
+     "mrp.group_mrp_user",
+     "stock.group_stock_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_warehouse",
+     "clickerp_roles.role_supply_manager",
+     "clickerp_roles.role_production",
+     "clickerp_roles.role_production_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "partial",
+    "key_actions": [
+     "Baru",
+     "Lulus",
+     "Konfirmasi Hasil Ukur",
+     "Gagal",
+     "Periksa Ulang"
+    ]
+   },
+   "mrp.menu_mrp_scrap": {
+    "menu_path": "Manufaktur ▸ Operasi ▸ Pembuangan",
+    "route_url": "/odoo/action-stock.stock_scrapped_moves_action",
+    "required_permissions": [
+     "clickerp_roles.group_business_view",
+     "mrp.group_mrp_manager",
+     "mrp.group_mrp_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_production",
+     "clickerp_roles.role_production_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Konfirmasi"
+    ]
+   },
+   "stock.in_picking": {
+    "menu_path": "Inventaris ▸ Operasi ▸ Transfer ▸ Penerimaan",
+    "route_url": "/odoo/action-stock.method_action_picking_tree_incoming",
+    "required_permissions": [
+     "clickerp_roles.group_business_view",
+     "stock.group_stock_manager",
+     "stock.group_stock_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_warehouse",
+     "clickerp_roles.role_supply_manager",
+     "clickerp_roles.role_production",
+     "clickerp_roles.role_production_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": []
+   },
+   "stock.menu_stock_scrap": {
+    "menu_path": "Inventaris ▸ Operasi ▸ Penyesuaian ▸ Pembuangan",
+    "route_url": "/odoo/action-stock.stock_scrapped_moves_action",
+    "required_permissions": [
+     "clickerp_roles.group_business_view",
+     "stock.group_stock_manager",
+     "stock.group_stock_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_warehouse",
+     "clickerp_roles.role_supply_manager",
+     "clickerp_roles.role_production",
+     "clickerp_roles.role_production_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Konfirmasi"
+    ]
+   }
+  },
+  "files": {
+   "addons/clickerp_quality/models/quarantine.py": "7dee790f07f95d2e",
+   "docs/modul/manufaktur-mutu.md": "77265a9a1ff7370d"
+  }
+ },
+ "GDG-L3-02": {
+  "verified_at": "2026-12-26",
+  "screens": {
+   "clickerp_barcode.menu_barcode_root": {
+    "menu_path": "Barcode",
+    "route_url": "/odoo/action-clickerp_barcode.action_barcode_app",
+    "required_permissions": [
+     "clickerp_barcode.group_barcode_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_warehouse",
+     "clickerp_roles.role_supply_manager",
+     "clickerp_roles.role_production",
+     "clickerp_roles.role_production_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": []
+   }
+  },
+  "files": {
+   "addons/clickerp_barcode/__manifest__.py": "2661b94a9cc31f45",
+   "docs/modul/manufaktur-mutu.md": "77265a9a1ff7370d"
+  }
+ },
  "HRG-L1-02": {
   "verified_at": "2026-12-26",
   "screens": {
@@ -2356,6 +2678,105 @@
    "addons/clickerp_roles/models/insight_setup.py": "e43d4bc8286b4a01"
   }
  },
+ "HRG-L3-01": {
+  "verified_at": "2026-12-26",
+  "screens": {
+   "clickerp_payroll.menu_payroll_dashboard": {
+    "menu_path": "Payroll ▸ Dashboard",
+    "route_url": "/odoo/action-clickerp_payroll.action_dashboard",
+    "required_permissions": [
+     "clickerp_payroll.group_payroll_user",
+     "clickerp_roles.group_business_view"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_hr",
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru"
+    ]
+   },
+   "clickerp_payroll.menu_payroll_payslips": {
+    "menu_path": "Payroll ▸ Slip Gaji ▸ Slip Gaji",
+    "route_url": "/odoo/action-clickerp_payroll.action_payslip",
+    "required_permissions": [
+     "clickerp_payroll.group_payroll_user",
+     "clickerp_roles.group_business_view"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_hr",
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "partial",
+    "key_actions": [
+     "Baru",
+     "Hitung",
+     "Validasi",
+     "Bayar",
+     "Perbarui Slip Gaji",
+     "Cetak",
+     "Tandai Belum Dibayar",
+     "Setel ke Draf",
+     "Batalkan",
+     "Kalender",
+     "Entri Jurnal"
+    ]
+   }
+  },
+  "files": {
+   "addons/clickerp_payroll/models/hr_leave.py": "a45e457f2555f92c",
+   "addons/clickerp_payroll/wizard/payslip_wizard.py": "fa18f573a45b2197"
+  }
+ },
+ "HRG-L3-02": {
+  "verified_at": "2026-12-26",
+  "screens": {
+   "clickerp_payroll.menu_payroll_run_new": {
+    "menu_path": "Payroll ▸ Slip Gaji ▸ Mulai Pay Run",
+    "route_url": "/odoo/action-clickerp_payroll.action_run_wizard",
+    "required_permissions": [
+     "clickerp_payroll.group_payroll_user",
+     "clickerp_roles.group_business_view"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_hr",
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "partial",
+    "key_actions": [
+     "Baru"
+    ]
+   },
+   "hr.menu_hr_employee_payroll": {
+    "menu_path": "Karyawan ▸ Manajemen",
+    "route_url": "/odoo/employees",
+    "required_permissions": [
+     "hr.group_hr_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_hr",
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Undang",
+     "Rencana Peluncuran"
+    ]
+   }
+  },
+  "files": {
+   "addons/clickerp_payroll/models/payslip_run.py": "2c4866d61d0191a7",
+   "addons/clickerp_payroll/models/warning.py": "9451f239a3c8229e",
+   "addons/clickerp_payroll_id/__manifest__.py": "caadd6f3503bfa38"
+  }
+ },
  "ITM-L1-02": {
   "verified_at": "2026-12-26",
   "screens": {
@@ -2396,6 +2817,216 @@
   "files": {
    "addons/clickerp_roles/views/settings_menu.xml": "b8d282c094f6a617",
    "docs/IZIN_DAN_PERAN.md": "d9a247ec31470d8f"
+  }
+ },
+ "ITM-L3-01": {
+  "verified_at": "2026-12-26",
+  "screens": {
+   "clickerp_product_dedupe.menu_logs": {
+    "menu_path": "Penjualan ▸ Produk ▸ Produk Ganda ▸ Jejak Penggabungan",
+    "route_url": "/odoo/action-clickerp_product_dedupe.action_merge_logs",
+    "required_permissions": [
+     "clickerp_product_dedupe.group_product_dedupe_manager"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Buka yang Dipertahankan"
+    ]
+   },
+   "clickerp_product_dedupe.menu_products": {
+    "menu_path": "Penjualan ▸ Produk ▸ Produk Ganda ▸ Produk",
+    "route_url": "/odoo/action-clickerp_product_dedupe.action_product_pairs",
+    "required_permissions": [
+     "clickerp_product_dedupe.group_product_dedupe_manager"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Bandingkan & Gabung",
+     "Bukan Duplikat",
+     "Tinjau Lagi",
+     "Pindai Sekarang"
+    ]
+   }
+  },
+  "files": {
+   "addons/clickerp_product_dedupe/models/merge.py": "64122225b3a47e76",
+   "addons/clickerp_product_dedupe/models/pair.py": "f2709e6f49c013c1"
+  }
+ },
+ "ITM-L3-02": {
+  "verified_at": "2026-12-26",
+  "screens": {
+   "clickerp_pi_content.menu_pi_link_check": {
+    "menu_path": "Produk Intelijen ▸ Kehadiran Digital ▸ Pemeriksa Tautan",
+    "route_url": "/odoo/action-clickerp_pi_content.action_pi_link_check",
+    "required_permissions": [
+     "clickerp_pi_core.group_pi_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_supply",
+     "clickerp_roles.role_supply_manager",
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru"
+    ]
+   },
+   "clickerp_pi_content.menu_pi_product_website": {
+    "menu_path": "Produk Intelijen ▸ Kehadiran Digital ▸ Halaman Produk per Website",
+    "route_url": "/odoo/action-clickerp_pi_content.action_pi_product_website",
+    "required_permissions": [
+     "clickerp_pi_core.group_pi_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_supply",
+     "clickerp_roles.role_supply_manager",
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Periksa Sekarang"
+    ]
+   },
+   "clickerp_pi_content.menu_pi_publication": {
+    "menu_path": "Produk Intelijen ▸ Kehadiran Digital ▸ Publikasi",
+    "route_url": "/odoo/action-clickerp_pi_content.action_pi_publication",
+    "required_permissions": [
+     "clickerp_pi_core.group_pi_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_supply",
+     "clickerp_roles.role_supply_manager",
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "partial",
+    "key_actions": [
+     "Baru",
+     "Catat Terbit",
+     "Periksa Sekarang",
+     "Terbitkan Versi Terbaru",
+     "Minta Ditarik",
+     "Sudah Ditarik"
+    ]
+   },
+   "clickerp_pi_dossier.menu_pi_spec_impact": {
+    "menu_path": "Produk Intelijen ▸ Produk ▸ Dampak Perubahan Spesifikasi",
+    "route_url": "/odoo/action-clickerp_pi_dossier.action_pi_spec_impact",
+    "required_permissions": [
+     "clickerp_pi_core.group_pi_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_supply",
+     "clickerp_roles.role_supply_manager",
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Buka Penawaran",
+     "Tandai Sudah Diperiksa"
+    ]
+   }
+  },
+  "files": {
+   "addons/clickerp_pi_content/models/link_target.py": "ac6d1df3af175d89",
+   "addons/clickerp_pi_content/models/publication.py": "b692a83e88fac2dc",
+   "addons/clickerp_pi_dossier/models/impact.py": "9e06dd357b7f835c"
+  }
+ },
+ "ITM-L3-03": {
+  "verified_at": "2026-12-26",
+  "screens": {
+   "base.menu_action_res_users": {
+    "menu_path": "Pengaturan ▸ User & Perusahaan ▸ User",
+    "route_url": "/odoo/users",
+    "required_permissions": [
+     "base.group_erp_manager",
+     "base.group_system"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Mengirim Email undangan",
+     "Buat karyawan"
+    ]
+   },
+   "clickerp_mcp.menu_connections": {
+    "menu_path": "AI ▸ Aplikasi Tersambung",
+    "route_url": "/odoo/action-clickerp_mcp.action_connection",
+    "required_permissions": [
+     "base.group_system",
+     "clickerp_mcp.group_mcp_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Cabut Akses",
+     "Jeda",
+     "Lanjutkan",
+     "Riwayat",
+     "Sambungkan Aplikasi"
+    ]
+   },
+   "clickerp_roles.menu_clickerp_settings_users": {
+    "menu_path": "Pengaturan ▸ ClickERP ▸ Pengguna & Peran",
+    "route_url": "/odoo/users",
+    "required_permissions": [
+     "base.group_system"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Mengirim Email undangan",
+     "Buat karyawan"
+    ]
+   }
+  },
+  "files": {
+   "addons/clickerp_mcp/models/connection.py": "4d7e94047ee93375",
+   "addons/clickerp_studio/models/studio_automation.py": "5183a8304c399edb"
   }
  },
  "MGT-L1-01": {
@@ -2483,6 +3114,79 @@
    "addons/clickerp_project/models/my_work.py": "bc2adf5e69d4d5d3"
   }
  },
+ "MGT-L3-01": {
+  "verified_at": "2026-12-26",
+  "screens": {
+   "clickerp_performance.menu_my": {
+    "menu_path": "Kinerja ▸ Kinerja Saya",
+    "route_url": "/odoo/action-clickerp_performance.action_page_my",
+    "required_permissions": [
+     "base.group_user"
+    ],
+    "visible_to_roles": [
+     "base.group_user",
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_supply",
+     "clickerp_roles.role_warehouse",
+     "clickerp_roles.role_supply_manager",
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_production",
+     "clickerp_roles.role_production_manager",
+     "clickerp_roles.role_hr",
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_service",
+     "clickerp_roles.role_service_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Cara menghitung",
+     "Kembali",
+     "Coba lagi"
+    ]
+   },
+   "clickerp_performance.menu_work_adjustment": {
+    "menu_path": "Kinerja ▸ Pekerjaan ▸ Klarifikasi dan Koreksi",
+    "route_url": "/odoo/action-clickerp_performance.action_adjustment",
+    "required_permissions": [
+     "base.group_user"
+    ],
+    "visible_to_roles": [
+     "base.group_user",
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_supply",
+     "clickerp_roles.role_warehouse",
+     "clickerp_roles.role_supply_manager",
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_production",
+     "clickerp_roles.role_production_manager",
+     "clickerp_roles.role_hr",
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_service",
+     "clickerp_roles.role_service_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Setujui",
+     "Tolak"
+    ]
+   }
+  },
+  "files": {
+   "addons/clickerp_performance/models/adjustment.py": "8b488e0977196021",
+   "docs/modul/sdm.md": "78ae5f36f6493fb9"
+  }
+ },
  "PRD-L1-01": {
   "verified_at": "2026-12-26",
   "screens": {
@@ -2551,6 +3255,227 @@
    "addons/clickerp_mrp_shopfloor/models/workorder.py": "f7ed42c2c74bebd9",
    "addons/clickerp_mrp_shopfloor/static/src/shopfloor.js": "23e84c426b991746",
    "addons/clickerp_mrp_shopfloor/static/src/shopfloor.xml": "eff8dfdae8e97382"
+  }
+ },
+ "PRD-L3-01": {
+  "verified_at": "2026-12-26",
+  "screens": {
+   "clickerp_mrp_panel.menu_clickerp_mrp_panel": {
+    "menu_path": "Manufaktur ▸ Laporan ▸ Panel Kontrol",
+    "route_url": "/odoo/action-clickerp_mrp_panel.action_clickerp_mrp_panel",
+    "required_permissions": [
+     "mrp.group_mrp_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_production",
+     "clickerp_roles.role_production_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "hari",
+     "Shop Floor",
+     "Jadwal",
+     "Analisis dengan AI"
+    ]
+   },
+   "clickerp_mrp_shopfloor.menu_clickerp_shopfloor": {
+    "menu_path": "Manufaktur ▸ Operasi ▸ Shop Floor",
+    "route_url": "/odoo/action-clickerp_mrp_shopfloor.action_clickerp_shopfloor",
+    "required_permissions": [
+     "mrp.group_mrp_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_production",
+     "clickerp_roles.role_production_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Ringkasan",
+     "WO Saya",
+     "Aktifkan work center",
+     "Segarkan",
+     "Tutup",
+     "Edit Operator",
+     "Work Order",
+     "Tutup Produksi",
+     "Jeda",
+     "Buka blokir",
+     "Catat Lot",
+     "Tandai Selesai",
+     "Opsi",
+     "Blokir"
+    ]
+   },
+   "maintenance.menu_m_request_form": {
+    "menu_path": "Maintenance ▸ Maintenance ▸ Permintaan Maintenance",
+    "route_url": "/odoo/maintenance-requests",
+    "required_permissions": [
+     "base.group_user",
+     "maintenance.group_equipment_manager"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_supply",
+     "clickerp_roles.role_warehouse",
+     "clickerp_roles.role_supply_manager",
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_production",
+     "clickerp_roles.role_production_manager",
+     "clickerp_roles.role_hr",
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_service",
+     "clickerp_roles.role_service_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Batal",
+     "Membuka Kembali Permintaan"
+    ]
+   }
+  },
+  "files": {
+   "addons/clickerp_mrp_shopfloor/models/workorder.py": "f7ed42c2c74bebd9",
+   "addons/clickerp_mrp_shopfloor/static/src/shopfloor.xml": "eff8dfdae8e97382"
+  }
+ },
+ "PRD-L3-02": {
+  "verified_at": "2026-12-26",
+  "screens": {
+   "clickerp_plm.menu_eco": {
+    "menu_path": "Manufaktur ▸ Produk ▸ Perubahan Teknik (ECO)",
+    "route_url": "/odoo/action-clickerp_plm.action_eco",
+    "required_permissions": [
+     "mrp.group_mrp_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_production",
+     "clickerp_roles.role_production_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "partial",
+    "key_actions": [
+     "Baru",
+     "Minta Persetujuan",
+     "Buat / Buka Revisi BoM",
+     "Bandingkan Perubahan",
+     "Tahap Berikutnya",
+     "Terapkan Perubahan",
+     "Batalkan",
+     "Kembalikan ke Draf"
+    ]
+   },
+   "mrp.menu_mrp_production_action": {
+    "menu_path": "Manufaktur ▸ Operasi ▸ Order Produksi",
+    "route_url": "/odoo/manufacturing",
+    "required_permissions": [
+     "clickerp_roles.group_business_view",
+     "mrp.group_mrp_manager",
+     "mrp.group_mrp_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_production",
+     "clickerp_roles.role_production_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Selesaikan Produksi",
+     "Konfirmasi",
+     "Rencana",
+     "Batalkan rencana",
+     "Mulai",
+     "Batal",
+     "Reset ke Draft",
+     "Atur ke Sedang Berlangsung",
+     "Alokasi",
+     "Bisa Ditelusuri",
+     "Paket",
+     "Reservasi"
+    ]
+   }
+  },
+  "files": {
+   "addons/clickerp_plm/models/eco.py": "c7484f790c03e187"
+  }
+ },
+ "PRD-L3-03": {
+  "verified_at": "2026-12-26",
+  "screens": {
+   "mrp.menu_mrp_scrap": {
+    "menu_path": "Manufaktur ▸ Operasi ▸ Pembuangan",
+    "route_url": "/odoo/action-stock.stock_scrapped_moves_action",
+    "required_permissions": [
+     "clickerp_roles.group_business_view",
+     "mrp.group_mrp_manager",
+     "mrp.group_mrp_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_production",
+     "clickerp_roles.role_production_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Konfirmasi"
+    ]
+   },
+   "mrp.menu_mrp_unbuild": {
+    "menu_path": "Manufaktur ▸ Operasi ▸ Order Pembongkaran",
+    "route_url": "/odoo/unbuild-orders",
+    "required_permissions": [
+     "clickerp_roles.group_business_view",
+     "mrp.group_mrp_manager",
+     "mrp.group_mrp_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_production",
+     "clickerp_roles.role_production_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Bongkar"
+    ]
+   },
+   "stock.menu_stock_scrap": {
+    "menu_path": "Inventaris ▸ Operasi ▸ Penyesuaian ▸ Pembuangan",
+    "route_url": "/odoo/action-stock.stock_scrapped_moves_action",
+    "required_permissions": [
+     "clickerp_roles.group_business_view",
+     "stock.group_stock_manager",
+     "stock.group_stock_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_warehouse",
+     "clickerp_roles.role_supply_manager",
+     "clickerp_roles.role_production",
+     "clickerp_roles.role_production_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Konfirmasi"
+    ]
+   }
+  },
+  "files": {
+   "docs/modul/manufaktur-mutu.md": "77265a9a1ff7370d"
   }
  },
  "PUR-L1-01": {
@@ -2635,6 +3560,63 @@
    "addons/clickerp_roles/models/insight_setup.py": "e43d4bc8286b4a01"
   }
  },
+ "PUR-L3-01": {
+  "verified_at": "2026-12-26",
+  "screens": {
+   "clickerp_pi_sourcing.menu_pi_cost": {
+    "menu_path": "Produk Intelijen ▸ Sourcing ▸ Analisis Biaya",
+    "route_url": "/odoo/action-clickerp_pi_sourcing.action_pi_cost",
+    "required_permissions": [
+     "clickerp_pi_core.group_pi_cost"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_supply",
+     "clickerp_roles.role_supply_manager",
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Ajukan ke Finance",
+     "Buka Persetujuan",
+     "Pakai di Versi Penawaran",
+     "Buat Analisis Baru"
+    ]
+   },
+   "clickerp_pi_sourcing.menu_pi_quotation": {
+    "menu_path": "Produk Intelijen ▸ Sourcing ▸ Kutipan Pemasok",
+    "route_url": "/odoo/action-clickerp_pi_sourcing.action_pi_quotation",
+    "required_permissions": [
+     "clickerp_pi_core.group_pi_cost"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_supply",
+     "clickerp_roles.role_supply_manager",
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Verifikasi",
+     "Ekstrak dengan AI",
+     "Analisis Biaya",
+     "Buat Revisi",
+     "Duplikat & Ubah",
+     "Terapkan Preset",
+     "Simpan sebagai Preset",
+     "Tarik"
+    ]
+   }
+  },
+  "files": {
+   "addons/clickerp_pi_sourcing/models/cost.py": "3966fc20547261b0",
+   "addons/clickerp_pi_sourcing/models/quotation.py": "d474646c4b12865e"
+  }
+ },
  "QCK-L1-01": {
   "verified_at": "2026-12-26",
   "screens": {
@@ -2664,6 +3646,137 @@
   },
   "files": {
    "addons/clickerp_quality/models/integration.py": "1180846150c44da9",
+   "addons/clickerp_quality/models/quarantine.py": "7dee790f07f95d2e"
+  }
+ },
+ "QCK-L3-01": {
+  "verified_at": "2026-12-26",
+  "screens": {
+   "clickerp_quality.menu_quality_alert": {
+    "menu_path": "Mutu ▸ Kontrol ▸ Peringatan Mutu",
+    "route_url": "/odoo/action-clickerp_quality.action_quality_alert",
+    "required_permissions": [
+     "clickerp_quality.group_quality_user",
+     "clickerp_roles.group_business_view",
+     "mrp.group_mrp_user",
+     "stock.group_stock_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_warehouse",
+     "clickerp_roles.role_supply_manager",
+     "clickerp_roles.role_production",
+     "clickerp_roles.role_production_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Lepas dari Karantina"
+    ]
+   },
+   "clickerp_quality.menu_quality_check": {
+    "menu_path": "Mutu ▸ Kontrol ▸ Pemeriksaan Mutu",
+    "route_url": "/odoo/action-clickerp_quality.action_quality_check",
+    "required_permissions": [
+     "clickerp_quality.group_quality_user",
+     "clickerp_roles.group_business_view",
+     "mrp.group_mrp_user",
+     "stock.group_stock_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_warehouse",
+     "clickerp_roles.role_supply_manager",
+     "clickerp_roles.role_production",
+     "clickerp_roles.role_production_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "partial",
+    "key_actions": [
+     "Baru",
+     "Lulus",
+     "Konfirmasi Hasil Ukur",
+     "Gagal",
+     "Periksa Ulang"
+    ]
+   },
+   "stock.in_picking": {
+    "menu_path": "Inventaris ▸ Operasi ▸ Transfer ▸ Penerimaan",
+    "route_url": "/odoo/action-stock.method_action_picking_tree_incoming",
+    "required_permissions": [
+     "clickerp_roles.group_business_view",
+     "stock.group_stock_manager",
+     "stock.group_stock_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_warehouse",
+     "clickerp_roles.role_supply_manager",
+     "clickerp_roles.role_production",
+     "clickerp_roles.role_production_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": []
+   }
+  },
+  "files": {
+   "addons/clickerp_quality/models/quality.py": "5c3b7d8968520250",
+   "addons/clickerp_quality/models/quarantine.py": "7dee790f07f95d2e"
+  }
+ },
+ "QCK-L3-02": {
+  "verified_at": "2026-12-26",
+  "screens": {
+   "clickerp_quality.menu_quality_check": {
+    "menu_path": "Mutu ▸ Kontrol ▸ Pemeriksaan Mutu",
+    "route_url": "/odoo/action-clickerp_quality.action_quality_check",
+    "required_permissions": [
+     "clickerp_quality.group_quality_user",
+     "clickerp_roles.group_business_view",
+     "mrp.group_mrp_user",
+     "stock.group_stock_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_warehouse",
+     "clickerp_roles.role_supply_manager",
+     "clickerp_roles.role_production",
+     "clickerp_roles.role_production_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "partial",
+    "key_actions": [
+     "Baru",
+     "Lulus",
+     "Konfirmasi Hasil Ukur",
+     "Gagal",
+     "Periksa Ulang"
+    ]
+   },
+   "stock.in_picking": {
+    "menu_path": "Inventaris ▸ Operasi ▸ Transfer ▸ Penerimaan",
+    "route_url": "/odoo/action-stock.method_action_picking_tree_incoming",
+    "required_permissions": [
+     "clickerp_roles.group_business_view",
+     "stock.group_stock_manager",
+     "stock.group_stock_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_warehouse",
+     "clickerp_roles.role_supply_manager",
+     "clickerp_roles.role_production",
+     "clickerp_roles.role_production_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": []
+   }
+  },
+  "files": {
+   "addons/clickerp_quality/models/quality.py": "5c3b7d8968520250",
    "addons/clickerp_quality/models/quarantine.py": "7dee790f07f95d2e"
   }
  },
@@ -3034,6 +4147,188 @@
    "addons/clickerp_quotation/models/revision.py": "acbef2bf0081c5c8"
   }
  },
+ "SLB-L3-02": {
+  "verified_at": "2026-12-26",
+  "screens": {
+   "sale.menu_sale_order": {
+    "menu_path": "Penjualan ▸ Order ▸ Order",
+    "route_url": "/odoo/orders",
+    "required_permissions": [
+     "clickerp_roles.group_business_view",
+     "sales_team.group_sale_salesman"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Cetak Transaksi",
+     "Batalkan Transaksi",
+     "Buat Faktur",
+     "Kirim",
+     "Kirim Faktur PRO FORMA",
+     "Konfirmasi",
+     "Kirim WA",
+     "Ajukan Persetujuan",
+     "Ajukan Termin",
+     "Ajukan Diskon",
+     "Buat Revisi",
+     "Batalkan Revisi",
+     "Unduh"
+    ]
+   }
+  },
+  "files": {
+   "addons/clickerp_quotation/models/price_hold.py": "fa3dc6bc0739df9f",
+   "addons/clickerp_sale_control/models/sale_order.py": "95bc52fe987e5f09"
+  }
+ },
+ "SLB-L3-03": {
+  "verified_at": "2026-12-26",
+  "screens": {
+   "clickerp_insights.menu_inbox": {
+    "menu_path": "Insights ▸ Rekomendasi",
+    "route_url": "/odoo/action-clickerp_insights.action_page_inbox",
+    "required_permissions": [
+     "base.group_user"
+    ],
+    "visible_to_roles": [
+     "base.group_user",
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_supply",
+     "clickerp_roles.role_warehouse",
+     "clickerp_roles.role_supply_manager",
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_production",
+     "clickerp_roles.role_production_manager",
+     "clickerp_roles.role_hr",
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_service",
+     "clickerp_roles.role_service_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Sebelumnya",
+     "Berikutnya",
+     "Batal",
+     "Tutup",
+     "Buka daftarnya",
+     "Tunda",
+     "Abaikan",
+     "Tanya AI",
+     "hari",
+     "Jelaskan dengan AI",
+     "Atur aturan",
+     "Hapus saringan",
+     "Coba lagi"
+    ]
+   },
+   "purchase.menu_purchase_form_action": {
+    "menu_path": "Pembelian ▸ Order ▸ Order Pembelian",
+    "route_url": "/odoo/purchase-orders",
+    "required_permissions": [
+     "clickerp_roles.group_business_view",
+     "purchase.group_purchase_manager",
+     "purchase.group_purchase_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_supply",
+     "clickerp_roles.role_supply_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Minta Persetujuan",
+     "Kirim PPw",
+     "Terima",
+     "Konfirmasi Order",
+     "Setujui Order",
+     "Kirim PO",
+     "Akui",
+     "Set ke Rancangan",
+     "Cetak",
+     "Batal",
+     "Kunci",
+     "Buka",
+     "Buat Tagihan"
+    ]
+   },
+   "sale.menu_sale_order": {
+    "menu_path": "Penjualan ▸ Order ▸ Order",
+    "route_url": "/odoo/orders",
+    "required_permissions": [
+     "clickerp_roles.group_business_view",
+     "sales_team.group_sale_salesman"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Cetak Transaksi",
+     "Batalkan Transaksi",
+     "Buat Faktur",
+     "Kirim",
+     "Kirim Faktur PRO FORMA",
+     "Konfirmasi",
+     "Kirim WA",
+     "Ajukan Persetujuan",
+     "Ajukan Termin",
+     "Ajukan Diskon",
+     "Buat Revisi",
+     "Batalkan Revisi",
+     "Unduh"
+    ]
+   }
+  },
+  "files": {
+   "addons/clickerp_quotation/models/price_hold.py": "fa3dc6bc0739df9f",
+   "docs/modul/penjualan-layanan.md": "cd2eca6d32e97915"
+  }
+ },
+ "SLB-L3-04": {
+  "verified_at": "2026-12-26",
+  "screens": {
+   "clickerp_wa_hub.menu_wa_delegation": {
+    "menu_path": "WhatsApp ▸ Delegasi",
+    "route_url": "/odoo/action-clickerp_wa_hub.action_wa_delegation",
+    "required_permissions": [
+     "clickerp_wa_hub.group_wa_manager",
+     "sales_team.group_sale_manager"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Akhiri Sekarang"
+    ]
+   }
+  },
+  "files": {
+   "addons/clickerp_wa_hub/models/access.py": "976cc4a16802b0ca",
+   "addons/clickerp_wa_hub/models/inbox.py": "ba07753f634a80f2"
+  }
+ },
  "SLP-L1-01": {
   "verified_at": "2026-12-26",
   "screens": {
@@ -3099,6 +4394,72 @@
    "addons/clickerp_documents/wizard/wizard.py": "ad645174fc75d5a1",
    "addons/clickerp_pi_dossier/models/dossier_service.py": "96ffebf990761851",
    "addons/clickerp_pi_dossier/models/product360.py": "0a289af601160649"
+  }
+ },
+ "SLP-L3-01": {
+  "verified_at": "2026-12-26",
+  "screens": {
+   "clickerp_pi_inquiry.menu_pi_workspace": {
+    "menu_path": "Produk Intelijen ▸ Inquiry ▸ Ruang Kerja Inquiry",
+    "route_url": "/odoo/action-clickerp_pi_inquiry.action_pi_workspace",
+    "required_permissions": [
+     "clickerp_pi_core.group_pi_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_supply",
+     "clickerp_roles.role_supply_manager",
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Cocokkan Produk",
+     "Penawaran Cepat",
+     "Hitung Ulang Harga",
+     "Terapkan Preset",
+     "Simpan sebagai Preset",
+     "Bagikan Hasil",
+     "Tandai Kalah",
+     "Permintaan Kreatif",
+     "Batalkan",
+     "Buka Kembali"
+    ]
+   },
+   "clickerp_pi_sourcing.menu_pi_discovery": {
+    "menu_path": "Produk Intelijen ▸ Sourcing ▸ Permintaan Discovery",
+    "route_url": "/odoo/action-clickerp_pi_sourcing.action_pi_discovery",
+    "required_permissions": [
+     "clickerp_pi_core.group_pi_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_supply",
+     "clickerp_roles.role_supply_manager",
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Mulai Cari",
+     "Kandidat Ditemukan",
+     "Mulai Verifikasi Teknis",
+     "Selesaikan",
+     "Tidak Bisa Dipenuhi",
+     "Batalkan",
+     "Buka Inquiry Asal"
+    ]
+   }
+  },
+  "files": {
+   "addons/clickerp_pi_inquiry/models/inquiry.py": "2edf0c99b1bdfc0c",
+   "addons/clickerp_pi_sourcing/models/discovery.py": "7333af7fb4032cf3"
   }
  }
 }

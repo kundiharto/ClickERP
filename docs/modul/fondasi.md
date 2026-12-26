@@ -98,7 +98,7 @@ Bagian yang dipakai bersama oleh seluruh aplikasi. Asisten AI dibahas di [Penyed
 
 **Batasan**
 
-- Dua puluh sembilan dari 114 kasus sudah ditulis lengkap: paling sedikit satu untuk setiap peran, dan kesembilan rantai lintas peran. Sebelas kasus menunggu fitur yang belum ada.
+- Lima puluh dari 114 kasus sudah ditulis lengkap: paling sedikit satu kasus harian dan satu kasus khusus untuk setiap peran, dan kesembilan rantai lintas peran. Sebelas kasus menunggu fitur yang belum ada.
 - Tautan ke layar yang dibuka di tab baru masih bisa memunculkan jendela konfirmasi berbahasa Inggris untuk beberapa layar. Klik biasa langsung membukanya.
 - Laporan dari pengguna belum bisa diberi status atau dibalas dari aplikasi.
 

@@ -8,7 +8,7 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Baru**
 
-- **Pusat Panduan.** Tombol **?** di bilah atas membuka panduan untuk layar yang sedang Anda buka, dan halaman **Pusat Panduan** memuat studi kasus menurut peran, dari yang rutin sampai yang jarang terjadi. Bagian yang terasa ribet bisa dilaporkan dari sana. Dua puluh sembilan dari 114 kasus sudah ditulis lengkap. Setiap peran punya paling sedikit satu, dan kesembilan rantai kerja lintas peran sudah lengkap, misalnya dari retur sampai klaim pemasok atau dari lamaran sampai gaji pertama. Sisanya tampil sebagai rencana. [Panduan](docs/modul/fondasi.md#pusat-panduan)
+- **Pusat Panduan.** Tombol **?** di bilah atas membuka panduan untuk layar yang sedang Anda buka, dan halaman **Pusat Panduan** memuat studi kasus menurut peran, dari yang rutin sampai yang jarang terjadi. Bagian yang terasa ribet bisa dilaporkan dari sana. Lima puluh dari 114 kasus sudah ditulis lengkap. Setiap peran punya kasus harian dan kasus khusus, misalnya barang impor yang mundur, alat yang rusak saat kardusnya dibuka, atau cuti yang baru disetujui setelah gajian. Kesembilan rantai kerja lintas peran juga sudah lengkap, misalnya dari retur sampai klaim pemasok. Sisanya tampil sebagai rencana. [Panduan](docs/modul/fondasi.md#pusat-panduan)
 - **Templat peran yang tinggal dipilih.** Di data pengguna, tiap peran tampil sebagai kartu yang menyebut apa yang boleh dan apa yang tidak, dan satu orang boleh memegang beberapa. Ada empat templat baru: Admin Penjualan, Staf Gudang, Manajer Pembelian & Gudang, dan Manajer Keuangan. [Panduan](docs/modul/fondasi.md#peran-dan-integrasi)
 
 **Lebih baik**

@@ -100,7 +100,7 @@ Panduan ditulis sekali di [docs/tutorials](docs/tutorials/README.md), dibaca di 
 | 1 | Kasus harian (L1) untuk Penjualan, Admin Sales & CS, Finance, dan Gudang | Selesai ditulis 26 Desember 2026; menunggu dibaca orang dari tiap bagian |
 | 2 | Satu kasus harian untuk tujuh peran sisanya, serta diskon di bawah batas dan barang datang sebagian | Selesai ditulis 26 Desember 2026; menunggu dibaca orang dari tiap bagian |
 | 3 | Kesembilan rantai lintas peran | Selesai ditulis 26 Desember 2026; menunggu dibaca orang dari tiap bagian |
-| 4 | Kasus khusus (L3) per peran | Belum |
+| 4 | Kasus khusus (L3) per peran | 22 dari 27 selesai ditulis 26 Desember 2026, dan menunggu dibaca orang dari tiap bagian; lima sisanya menunggu fitur |
 | 5 | Variasi (L2), kendali (L4), dan kasus harian sisanya | Belum |
 | Menunggu fitur | 11 kasus | Ditulis setelah fiturnya ada |
 

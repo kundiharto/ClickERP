@@ -241,6 +241,13 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - **Migrasi:** tidak ada.
 - **Pelajaran:** isian `location_id` transfer tersembunyi tanpa hak banyak lokasi, jadi saran di dokumen harus dicoba dengan akun perannya, bukan administrator. Faktur uang muka menyalin termin pesanan. Perubahan hak peran bisa membuat panduan keliru tanpa ada tes yang gagal, jadi rantainya dijalankan ulang dengan akun satu peran.
 
+## 2026-12-26 — Kasus khusus tiap peran, branch `docs/panduan-khusus`
+
+- **Isi ✅** 21 kasus L3: SLB-L3-02 sampai 04, SLP-L3-01, ADS-L3-01 dan 02, FIN-L3-01, PUR-L3-01, GDG-L3-01 dan 02, QCK-L3-01 dan 02, PRD-L3-01 sampai 03, ITM-L3-01 sampai 03, HRG-L3-01 dan 02, serta MGT-L3-01. Alur utamanya dijalankan di salinan data simulasi 2026 dengan akun satu peran.
+- **Belum:** 64 kasus, lima di antaranya kasus khusus yang menunggu fitur, dan pemeriksaan isi oleh orang yang mengerjakannya sehari-hari.
+- **Migrasi:** tidak ada.
+- **Pelajaran:** nama tombol di naskah harus dicocokkan dengan layarnya, karena tombol di daftar dan di jendelanya bisa berbeda nama. Menjalankan dua wadah uji sekaligus di Mac ini bisa membuat tugas terjadwal server utama melewati batas waktunya dan memulai ulang server; pakai satu wadah dengan CPU dibatasi.
+
 ## 2026-12-26 — Lima celah P0 (FRIC-SO-01, APV-01, QC-01, PAY-01, PAY-02), branch `feat/tutorials-framework-help-center`
 
 - **Pesanan ✅** Batas harga dan termin berlaku juga setelah konfirmasi, dengan pengajuan dari pesanan yang sama.
