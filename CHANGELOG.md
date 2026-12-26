@@ -38,6 +38,7 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 - **Minta Tanda Tangan dari daftar memproses semua baris yang dicentang.** Sebelumnya hanya baris pertama. Tiap dokumen mendapat permintaannya sendiri dengan kontaknya masing-masing, dan bila ada yang belum punya email, namanya disebutkan sebelum ada yang terkirim. [Panduan](docs/modul/produktivitas.md#tanda-tangan-elektronik)
 - **Pengingat piutang dipisah per perusahaan.** Sebelumnya, bila pengingat menyala di dua perusahaan, surat bisa berulang dan memuat faktur perusahaan lain. Tingkat dan jadwal yang sudah berjalan ikut pindah, jadi tidak ada surat yang terulang. [Panduan](docs/modul/keuangan.md#tindak-lanjut-piutang)
 - **Tombol Buat Faktur hanya tampil di pesanan yang boleh Anda ubah.** Sebelumnya tetap tampil di pesanan milik sales lain, lalu berakhir dengan pesan galat. Dari daftar, pesanan yang dipegang orang lain disebutkan beserta pemegangnya.
+- **Daftar dan laporan besar tidak lagi gagal karena memori database.** Jatah memori bersama database dinaikkan dari 64 MB ke 256 MB. Setelah memperbarui, jalankan `docker compose up -d` agar setelannya berlaku; datanya tidak berubah.
 - **Beranda tidak lagi kosong sepulang dari layar penuh** seperti Lantai Produksi. Menu langganan bawaan di profil, yang selalu gagal dibuka, juga dihapus.
 
 ## 25 Desember 2026

@@ -1,6 +1,9 @@
 services:
   db:
     image: postgres:16-alpine
+    # Bawaan Docker 64 MB habis oleh statistik ribuan tabel, lalu kueri paralel (daftar atau laporan besar) gagal.
+    # Ini batas atas, bukan memori yang langsung terpakai.
+    shm_size: 256mb
     environment:
       POSTGRES_DB: postgres
       POSTGRES_USER: odoo
