@@ -1,5 +1,7 @@
 # PR_TERAKHIR — Penyetuju yang mengajukan sendiri (`clickerp_approvals`)
 
+**Digabung ke `master` dan dipasang di server utama 26 Desember 2026**, menyusul tiga perbaikan layar di bawah. Uji gabungannya: 1.067 tes, 0 gagal.
+
 Bila pengaju juga penyetuju di kategorinya, atasannya yang memutuskan. Bila tidak punya atasan, ia memutuskan sendiri dan itu tercatat di riwayat.
 
 - **Atasan** dibaca dari data karyawan, dari yang terdekat ke atas. Yang tanpa akun aktif atau tanpa akses ke perusahaan permintaan dilewati. Kewajiban dan urutannya ikut pindah, dan tidak ada penyetuju kembar.
@@ -13,7 +15,7 @@ Bila pengaju juga penyetuju di kategorinya, atasannya yang memutuskan. Bila tida
 
 # PR_TERAKHIR — Tiga gangguan kecil (rekonsiliasi bank, penawaran, Isian Cepat)
 
-Cabang `fix/gangguan-kecil`, di atas 5846208. **Belum digabung atau dipasang.**
+**Digabung ke `master` dan dipasang di server utama 26 Desember 2026.**
 
 - **Rekonsiliasi bank:** Batalkan tidak lagi memanggil server dengan id -1, jadi kotak merahnya hilang. Barisnya terbuka lagi untuk dicocokkan ulang.
 - **Penawaran:** pita merah menyebut penerima dan sebab email yang gagal, dengan tombol **Kirim Ulang**. Hanya untuk draf dan penawaran terkirim, dan hanya penerima yang dituju; salinan ke rekan yang gagal tidak dihitung. Panduan "Penawaran sudah di tangan pelanggan" tidak tampil selama pitanya ada. Statusnya tidak diubah.
