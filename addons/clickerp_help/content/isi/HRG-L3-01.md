@@ -4,7 +4,7 @@
 |---|---|
 | Staf HR | Menemukan slip yang terdampak dan mengoreksinya |
 | Direksi | Menyetujui pay run koreksi |
-| Akuntan | Membayar atau menagih selisihnya |
+| Akuntan | Mentransfer selisihnya, atau menagih kelebihannya |
 
 **Dipakai saat** cuti disetujui setelah slip bulan itu disahkan. **Hasil akhirnya** slip yang benar tersimpan bersama slip lamanya, dan uang yang diterima karyawan cocok.
 
@@ -40,28 +40,26 @@ Slipnya terlanjur dihitung penuh. HR mencatat "potong bulan depan" di buku, lalu
 
 7. Kembali ke pay run koreksi, lalu klik **Validasi**.
 
-> **Estafet ke Keuangan:** sebutkan apakah slip lamanya sudah dibayar, dan berapa yang masih harus dibayar atau dikembalikan.
+8. Klik **Bayar**. Kotak biru menyebut jumlah bersih setiap orang. Pilih **File Transfer Bank (CSV)**, lalu klik **Bayar** lagi untuk membuat berkasnya.
 
-**Akuntan**
-
-8. **Bila slip lama belum dibayar:** transfer sebesar slip baru saja. **Bila sudah dibayar:** hanya selisihnya yang diurus, lewat potongan bulan depan atau pengembalian dari karyawan.
-
-**Staf HR**
-
-9. Klik **Bayar** di pay run koreksi dengan cara **Manual**, supaya statusnya sesuai. Bila selisihnya dipotong bulan depan, catat sekarang di **Penyesuaian Slip Gaji**.
+> **Estafet ke Keuangan:** kirim berkasnya. Bila ada yang kelebihan bayar, sebutkan nama dan jumlahnya; ia tidak ada di berkas itu.
 
 ## 5. Aturan & Guardrail di Balik Layar
 
 - **Slip yang sudah disahkan tidak diubah.** Koreksinya dokumen baru, jadi angka yang pernah dilihat karyawan tetap bisa dibuka.
 - **Slip yang masih draf dihitung ulang sendiri** saat cutinya disetujui. Langkah di atas hanya untuk yang sudah divalidasi atau dibayar.
-- **Pay run koreksi juga perlu persetujuan**, sama seperti pay run biasa.
+- **Yang ditransfer hanya selisihnya.** Bila slip lama belum dibayar, jumlahnya sebesar slip baru, dan slip lama ikut ditandai **Dibayar** supaya tidak dibayar dua kali.
+- **Kelebihan bayar tidak masuk berkas dan tetap Divalidasi** sampai uangnya kembali atau dipotong.
+- **Bonus dan potongan sekali jalan ikut pindah ke slip baru**, jadi tidak hilang dan tidak terhitung dua kali.
+- **Pay run koreksi mengikuti gerbang persetujuan** yang sama dengan pay run biasa.
 - **Biarkan** menghapus tandanya tanpa mengubah gaji. Pakai hanya untuk cuti yang memang tidak memengaruhi gaji.
 
 ## 6. Jebakan Umum & Rencana Darurat (Fallback)
 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
-| Berkas transfer bank memuat angka minus | Slip pembalikan ikut tertulis di berkasnya | Jangan unggah berkas itu. Pakai cara **Manual** dan transfer jumlah bersihnya |
+| Karyawan disebut kelebihan bayar | Slip lamanya sudah dibayar lebih besar daripada slip baru | Uangnya kembali: klik **Bayar** lagi dengan mode **Manual**. Dipotong bulan depan: di daftar **Slip Gaji**, centang slip koreksinya dan slip bulan berikutnya, lalu pilih **Bayar** di menu **Tindakan** |
+| Salah menandai **Dibayar** | Berkasnya belum jadi diunggah | Klik **Tandai Belum Dibayar**. Semua slip dalam transfer yang sama ikut terbuka |
 | **Setel ke Draf** ditolak karena jurnal | HR tidak punya akses ke jurnal gajinya | Pakai **Perbarui Slip Gaji** |
 | Slipnya tidak muncul di dashboard | Cutinya belum disetujui sampai tahap terakhir | Periksa status cutinya |
 | Salah memilih **Hanya Balikkan** | Slip lama dibatalkan tanpa pengganti | Buat slip baru untuk karyawan itu di pay run yang sama, lalu periksa sebelum divalidasi |

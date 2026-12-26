@@ -28,10 +28,10 @@ visibility: role_restricted
 status: verified
 sandbox_anchor: "Penerimaan yang punya pemeriksaan berjenis ukur dan belum dicatat hasilnya."
 last_verified_at: "2026-12-26"
-friction_level: moderate
+friction_level: smooth
 current_step_count: 7
 automation_potential: partial
-friction_refs: [FRIC-RET-02, FRIC-RET-03]
+friction_refs: []
 key_buttons: ["Konfirmasi Hasil Ukur", "Periksa Ulang", "Lepas dari Karantina"]
 evidence_files:
   - addons/clickerp_quality/models/quarantine.py
@@ -44,7 +44,7 @@ evidence_files:
 |---|---|
 | Teknisi | Mengukur dan mencatat hasilnya |
 | Staf Gudang | Memvalidasi penerimaan dan memindahkan barangnya |
-| Manajer Mutu | Memutuskan nasib barang di karantina |
+| Manajer Mutu | Mencatat penyebab dan memutuskan nasib barangnya |
 | Staf Pembelian | Menagih tindakan dari pemasok |
 
 **Dipakai saat** barang impor datang dan hasil ukurnya di luar batas. **Hasil akhirnya** barang tidak tercampur, dan pemasok menerima bukti yang tidak bisa dibantah.
@@ -84,15 +84,15 @@ Gudang tidak yakin mana yang dimaksud. Semuanya masuk rak siap jual, dan satu ya
 **Manajer Mutu**
 
 6. Tulis penyebab dan tindakannya di Peringatan Mutu.
-7. Setelah pemasok menjawab, klik **Lepas dari Karantina** dengan alasannya. Lakukan bersamaan dengan retur oleh Gudang.
+7. Setelah pemasok menjawab, putuskan. **Dikembalikan atau dibuang:** minta Gudang mengerjakannya; barangnya tetap di karantina. **Boleh dipakai:** klik **Lepas dari Karantina** dan tulis alasannya.
 
-> **Estafet ke Gudang:** langsung klik **Retur** di penerimaan aslinya. Urutannya ada di [alat rusak saat kardusnya dibuka](/help/GDG-L3-01).
+> **Estafet ke Gudang:** klik **Retur** di penerimaan aslinya. Yang di karantina diambil lebih dulu. Urutannya ada di [alat rusak saat kardusnya dibuka](/help/GDG-L3-01).
 
 ## 5. Aturan & Guardrail di Balik Layar
 
 - **Hasil ukur di luar toleransi tidak bisa diluluskan.** Batasnya ditentukan di titik kontrol, bukan oleh orang yang mengukur.
 - **Penerimaan tidak bisa divalidasi sebelum hasilnya dicatat.** Ini berlaku untuk produk yang diatur wajib diperiksa.
-- **Hanya Manajer Mutu yang melepas karantina, dan alasannya wajib.** Haknya ikut peran Manajer Produksi.
+- **Hanya Manajer Mutu yang melepas karantina ke stok jual, dan alasannya wajib.** Haknya ikut peran Manajer Produksi.
 
 ## 6. Jebakan Umum & Rencana Darurat (Fallback)
 

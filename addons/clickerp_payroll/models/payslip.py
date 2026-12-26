@@ -96,6 +96,8 @@ class HrPayslip(models.Model):
     journal_id = fields.Many2one('account.journal', string='Jurnal Gaji', compute='_compute_journal_id', store=True, readonly=False)
     date = fields.Date('Tanggal Akuntansi', help='Tanggal entri jurnal.')
     refund_of_id = fields.Many2one('hr.payslip', string='Koreksi Dari', readonly=True, copy=False)
+    paid_with_id = fields.Many2one('hr.payslip', string='Dibayar Bersama', readonly=True, copy=False, index='btree_not_null',
+                                   help='Slip yang jumlah bersihnya ditransfer untuk slip ini, karena keduanya bagian dari koreksi yang sama.')
     leave_modified = fields.Boolean('Cuti Berubah', readonly=True, copy=False,
                                     help='Ada cuti yang disetujui setelah slip gaji ini divalidasi.')
     warning_text = fields.Text('Peringatan', compute='_compute_warning_text')
@@ -422,12 +424,58 @@ class HrPayslip(models.Model):
             if slip.state != 'validated':
                 raise UserError(self.env._('Hanya slip gaji berstatus Divalidasi yang bisa dibayar.'))
             slip.write({'state': 'paid', 'paid_date': date})
-            slip.input_line_ids.attachment_id._mark_paid(slip)
+            slip._counted_attachments()._mark_paid(slip)
+
+    def _counted_attachments(self):
+        """Penyesuaian (bonus, potongan) yang benar-benar terpakai lewat slip ini. Slip yang sudah dibalik dan pembaliknya saling
+        menutup, jadi yang terhitung hanya slip penggantinya."""
+        self.ensure_one()
+        if self.refund_of_id or self.search_count([('refund_of_id', '=', self.id), ('state', '!=', 'cancel')], limit=1):
+            return self.env['hr.salary.attachment']
+        return self.input_line_ids.attachment_id
 
     def action_mark_unpaid(self):
-        for slip in self:
+        # Slip yang jumlahnya digabung dalam satu transfer dibuka lagi bersama-sama.
+        leads = self | self.paid_with_id
+        for slip in leads | self.search([('paid_with_id', 'in', leads.ids)]):
             if slip.state == 'paid':
-                slip.write({'state': 'validated', 'paid_date': False})
+                slip._counted_attachments()._give_back(slip)
+                slip.write({'state': 'validated', 'paid_date': False, 'paid_with_id': False})
+
+    def _payment_reference(self):
+        """Penanda pembayaran yang sudah dibuat untuk slip ini di luar status Dibayar; diisi modul yang membuat pembayarannya."""
+        return False
+
+    def _with_corrections(self):
+        """Tambahkan slip lain yang belum dibayar dari koreksi yang sama: slip asal, pembaliknya, dan slip penggantinya."""
+        slips = self
+        while True:
+            refunds = slips.filtered('refund_of_id') | self.search([('refund_of_id', 'in', slips.ids)])
+            for refund in slips.payslip_run_id.slip_ids.filtered('refund_of_id') - refunds:
+                if slips.filtered(lambda s: s.payslip_run_id == refund.payslip_run_id and s._same_period(refund)):
+                    refunds |= refund
+            linked = refunds | refunds.refund_of_id
+            for refund in refunds:
+                linked |= refund.payslip_run_id.slip_ids.filtered(refund._same_period)
+            references = {False, *(slip._payment_reference() for slip in slips)}
+            linked = linked.filtered(lambda s: s.state == 'validated' and s._payment_reference() in references)
+            if linked <= slips:
+                return slips
+            slips |= linked
+
+    def _same_period(self, other):
+        return (self.employee_id, self.date_from, self.date_to) == (other.employee_id, other.date_from, other.date_to)
+
+    def _payment_groups(self):
+        """[(slip utama, semua slip, jumlah bersih, ditahan)]: satu kelompok untuk satu transfer.
+        Slip biasa berdiri sendiri. Karyawan yang gajinya dikoreksi digabung, supaya yang ditransfer hanya selisihnya. `ditahan` berisi
+        slip asal yang belum divalidasi: pembaliknya belum membalik apa pun."""
+        slips, groups = self.filtered(lambda s: s.state == 'validated')._with_corrections(), []
+        for same in slips.grouped(lambda s: (s.employee_id, s.company_id)).values():
+            groups += [same] if same.refund_of_id else list(same)
+        return [((group.filtered(lambda s: not s.refund_of_id) or group).sorted('id')[-1], group,
+                 group.currency_id.round(sum(group.mapped('net_wage'))), group.refund_of_id.filtered(lambda s: s.state in ('draft', 'cancel')))
+                for group in groups]
 
     def action_open_pay_wizard(self):
         return {

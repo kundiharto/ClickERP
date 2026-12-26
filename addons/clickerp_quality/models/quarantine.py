@@ -130,6 +130,12 @@ class QualityAlert(models.Model):
             key = (line.location_dest_id, line.lot_id)
             stored[key] = stored.get(key, 0.0) + line.quantity_product_uom
         result, left, uom = [], check.fail_qty - check.released_qty, check.product_id.uom_id
+        returned, scrapped, _released = check._fail_lines(done=True).move_id._quarantine_exits()
+        for line in returned | scrapped:
+            key = (line.location_id, line.lot_id)
+            if key in stored:
+                stored[key] -= line.quantity_product_uom
+                left -= line.quantity_product_uom
         for (location, lot), qty in stored.items():
             qty = min(qty, left, self.env['stock.quant'].sudo()._get_available_quantity(check.product_id, location, lot_id=lot or None, strict=bool(lot)))
             if uom.compare(qty, 0) > 0:
@@ -300,16 +306,117 @@ class StockMove(models.Model):
             raise UserError(self.env._(
                 '%(doc)s berisi barang yang gagal pemeriksaan mutu (%(c)s). Validasi dari formulirnya untuk memasukkan yang gagal ke karantina.',
                 doc=', '.join(d.display_name for d in failed._fail_documents()), c=', '.join(failed.mapped('title'))))
-        return super()._action_done(cancel_backorder=cancel_backorder)
+        moves = super()._action_done(cancel_backorder=cancel_backorder)
+        moves._note_quarantine_exit()
+        return moves
+
+    def _quarantine_exits(self):
+        """Baris selesai yang mengeluarkan barang penerimaan atau produksi ini dari karantina: (diretur, dibuang, dilepas ke stok)."""
+        moves, none = self.sudo(), self.env['stock.move.line'].sudo()
+        quarantines = self.env['stock.warehouse']._quality_quarantines()
+        if not moves or not quarantines:
+            return none, none, none
+        pickings, productions = moves.picking_id, moves.production_id
+        alerts = (pickings.quality_check_ids | productions.workorder_ids.quality_check_ids).alert_ids
+        done = moves.search([('state', '=', 'done'), ('product_id', 'in', moves.product_id.ids),
+                             '|', '|', ('origin_returned_move_id', 'in', moves.ids),
+                             '&', ('is_scrap', '=', True), '|', ('picking_id', 'in', pickings.ids), ('production_id', 'in', productions.ids),
+                             '&', ('origin', 'in', alerts.mapped('name')), ('picking_id', '=', False)])
+        lines = done.move_line_ids.filtered(lambda l: l.location_id in quarantines and l.location_dest_id not in quarantines)
+        scrapped = lines.filtered(lambda l: l.move_id.is_scrap)
+        returned = (lines - scrapped).filtered(lambda l: l.move_id.origin_returned_move_id)
+        return returned, scrapped, lines - scrapped - returned
 
     def _get_available_move_lines_in(self):
-        """Penerimaan yang sudah dipesan untuk pengiriman tertentu tidak boleh mengambil bagian yang dikarantina."""
+        """Retur ke pemasok mengambil yang dikarantina lebih dulu, sisanya baru dari stok. Pemakai lain, mis. pengiriman yang menunggu
+        penerimaan ini, tidak boleh mengambil bagian yang dikarantina."""
         lines, quarantines = super()._get_available_move_lines_in(), self.env['stock.warehouse']._quality_quarantines()
-        return {key: qty for key, qty in lines.items() if key[0] not in quarantines or self.location_id in quarantines}
+        if not quarantines or self.location_id in quarantines:
+            return lines
+        apart = {key: qty for key, qty in lines.items() if key[0] in quarantines}
+        others = {key: qty for key, qty in lines.items() if key not in apart}
+        if not self.origin_returned_move_id or self.location_dest_id.usage != 'supplier':
+            return others
+        _returned, scrapped, released = self.origin_returned_move_id._quarantine_exits()
+        for line in scrapped | released:
+            key = next((k for k in apart if k[:2] == (line.location_id, line.lot_id)), None)
+            if key:
+                apart[key] -= line.quantity_product_uom
+                if line in released:   # yang sudah dilepas Manajer Mutu kini ada di stok
+                    place = (line.location_dest_id, *key[1:])
+                    others[place] = others.get(place, 0.0) + line.quantity_product_uom
+        return {**apart, **others}
+
+    def _quarantined_for_scrap(self):
+        """{(lokasi, lot): jumlah} barang yang masih dikarantina dari penerimaan atau produksi tempat pembuangan ini dibuat."""
+        self.ensure_one()
+        document = self.sudo().picking_id or self.sudo().production_id
+        if not document or self.location_id != document.location_dest_id:   # lokasi asal yang dipilih sendiri tidak diubah
+            return {}
+        quarantines, moves = self.env['stock.warehouse']._quality_quarantines(), self.sudo().picking_id.move_ids | self.sudo().production_id.move_finished_ids
+        moves, stored = moves.filtered(lambda m: m.state == 'done' and m.product_id == self.product_id), {}
+        for line in moves.move_line_ids.filtered(lambda l: l.location_dest_id in quarantines):
+            key = (line.location_dest_id, line.lot_id)
+            stored[key] = stored.get(key, 0.0) + line.quantity_product_uom
+        for line in self.env['stock.move.line'].union(*moves._quarantine_exits()):
+            key = (line.location_id, line.lot_id)
+            if key in stored:
+                stored[key] -= line.quantity_product_uom
+        for (location, lot), qty in stored.items():
+            stored[location, lot] = max(0.0, min(qty, self.env['stock.quant'].sudo()._get_available_quantity(
+                self.product_id, location, lot_id=lot or None, strict=bool(lot))))
+        return {key: qty for key, qty in stored.items() if qty and (not self.lot_ids or key[1] in self.lot_ids)}
+
+    def check_available_qty(self):
+        apart = sum(self._quarantined_for_scrap().values()) if self.product_id.is_storable else 0
+        if not apart:
+            return super().check_available_qty()
+        product, lots = self.product_id.with_context(location=self.location_id.id, strict=True), self.lot_ids
+        stock = sum(product.with_context(lot_id=lot.id).qty_available for lot in lots) if lots else product.qty_available
+        return self.product_id.uom_id.compare(max(stock, 0) + apart, self.uom_id._compute_quantity(self.quantity, self.product_id.uom_id)) >= 0
+
+    def _action_scrap(self):
+        """Pembuangan dari penerimaan atau produksi mengambil yang dikarantina lebih dulu."""
+        for move in self:
+            for (location, lot), left in move._quarantined_for_scrap().items():
+                for line in move.move_line_ids.filtered(lambda l: l.location_id == move.location_id and l.lot_id == lot):
+                    left -= line._take_from(location, left)
+        return super()._action_scrap()
+
+    def _note_quarantine_exit(self):
+        quarantines = self.env['stock.warehouse']._quality_quarantines()
+        for move in self.filtered(lambda m: m.state == 'done' and (m.is_scrap or m.origin_returned_move_id)):
+            lines = move.sudo().move_line_ids.filtered(lambda l: l.location_id in quarantines and l.location_dest_id not in quarantines)
+            if not lines:
+                continue
+            item = f'{sum(lines.mapped("quantity_product_uom")):g} {move.product_id.uom_id.name} {move.product_id.display_name}'
+            source = (move if move.is_scrap else move.origin_returned_move_id).sudo()
+            checks = (source.picking_id.quality_check_ids | source.production_id.workorder_ids.quality_check_ids).filtered(
+                lambda c: c.product_id == move.product_id and c.fail_action == 'quarantine')
+            if move.is_scrap:
+                body = self.env._('%(item)s dibuang dari karantina (%(doc)s).', item=item, doc=move.reference)
+            else:
+                body = self.env._('%(item)s diretur dari karantina lewat %(doc)s.', item=item, doc=move.picking_id.name)
+            for record in [*checks.alert_ids, *(move.picking_id or move.production_id).sudo()]:
+                record.message_post(body=body, author_id=self.env.user.partner_id.id)
 
 
 class StockMoveLine(models.Model):
     _inherit = 'stock.move.line'
+
+    def _take_from(self, location, qty):
+        """Ambil sampai `qty` (satuan produk) dari lokasi lain; sisanya tetap dari lokasi semula. Hasilnya jumlah yang dipindah."""
+        self.ensure_one()
+        uom, total = self.product_id.uom_id, self.quantity_product_uom
+        part = min(qty, total)
+        if uom.compare(part, 0) <= 0:
+            return 0
+        if uom.compare(part, total) < 0:
+            self.write({'uom_id': uom.id, 'quantity': total - part})
+            self.copy({'location_id': location.id, 'uom_id': uom.id, 'quantity': part, 'picked': self.picked, 'lot_id': self.lot_id.id})
+        else:
+            self.location_id = location
+        return part
 
     def _action_done(self):
         if self.env.context.get('quality_release') is not RELEASE:

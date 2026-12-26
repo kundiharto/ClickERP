@@ -464,7 +464,7 @@
   "files": {
    "addons/clickerp_payroll/models/payslip_run.py": "2c4866d61d0191a7",
    "addons/clickerp_sign/models/request.py": "0f1dda8c63333595",
-   "docs/modul/sdm.md": "78ae5f36f6493fb9"
+   "docs/modul/sdm.md": "d8655108736d08bc"
   }
  },
  "E2E-L3-01": {
@@ -1263,8 +1263,8 @@
   },
   "files": {
    "addons/clickerp_helpdesk/models/ticket.py": "689de1a2c2e0dbd0",
-   "addons/clickerp_quality/models/quarantine.py": "7dee790f07f95d2e",
-   "docs/modul/manufaktur-mutu.md": "77265a9a1ff7370d"
+   "addons/clickerp_quality/models/quarantine.py": "1b987782dbe141ab",
+   "docs/modul/manufaktur-mutu.md": "9886430fd4ca1698"
   }
  },
  "E2E-L3-05": {
@@ -1838,7 +1838,7 @@
    "addons/clickerp_ownership/models/documents.py": "c35a2ffd0b8dafe0",
    "addons/clickerp_ownership/models/history.py": "124251bcc97ae9fe",
    "addons/clickerp_payroll/models/payslip_run.py": "2c4866d61d0191a7",
-   "docs/modul/sdm.md": "78ae5f36f6493fb9"
+   "docs/modul/sdm.md": "d8655108736d08bc"
   }
  },
  "E2E-L4-01": {
@@ -2604,8 +2604,8 @@
    }
   },
   "files": {
-   "addons/clickerp_quality/models/quarantine.py": "7dee790f07f95d2e",
-   "docs/modul/manufaktur-mutu.md": "77265a9a1ff7370d"
+   "addons/clickerp_quality/models/quarantine.py": "1b987782dbe141ab",
+   "docs/modul/manufaktur-mutu.md": "9886430fd4ca1698"
   }
  },
  "GDG-L3-02": {
@@ -2630,7 +2630,7 @@
   },
   "files": {
    "addons/clickerp_barcode/__manifest__.py": "2661b94a9cc31f45",
-   "docs/modul/manufaktur-mutu.md": "77265a9a1ff7370d"
+   "docs/modul/manufaktur-mutu.md": "9886430fd4ca1698"
   }
  },
  "HRG-L1-02": {
@@ -2729,7 +2729,7 @@
   },
   "files": {
    "addons/clickerp_payroll/models/hr_leave.py": "a45e457f2555f92c",
-   "addons/clickerp_payroll/wizard/payslip_wizard.py": "fa18f573a45b2197"
+   "addons/clickerp_payroll/wizard/payslip_wizard.py": "8a30d11c8e33f71a"
   }
  },
  "HRG-L3-02": {
@@ -3184,7 +3184,7 @@
   },
   "files": {
    "addons/clickerp_performance/models/adjustment.py": "8b488e0977196021",
-   "docs/modul/sdm.md": "78ae5f36f6493fb9"
+   "docs/modul/sdm.md": "d8655108736d08bc"
   }
  },
  "PRD-L1-01": {
@@ -3475,7 +3475,7 @@
    }
   },
   "files": {
-   "docs/modul/manufaktur-mutu.md": "77265a9a1ff7370d"
+   "docs/modul/manufaktur-mutu.md": "9886430fd4ca1698"
   }
  },
  "PUR-L1-01": {
@@ -3646,7 +3646,7 @@
   },
   "files": {
    "addons/clickerp_quality/models/integration.py": "1180846150c44da9",
-   "addons/clickerp_quality/models/quarantine.py": "7dee790f07f95d2e"
+   "addons/clickerp_quality/models/quarantine.py": "1b987782dbe141ab"
   }
  },
  "QCK-L3-01": {
@@ -3723,7 +3723,7 @@
   },
   "files": {
    "addons/clickerp_quality/models/quality.py": "5c3b7d8968520250",
-   "addons/clickerp_quality/models/quarantine.py": "7dee790f07f95d2e"
+   "addons/clickerp_quality/models/quarantine.py": "1b987782dbe141ab"
   }
  },
  "QCK-L3-02": {
@@ -3777,7 +3777,7 @@
   },
   "files": {
    "addons/clickerp_quality/models/quality.py": "5c3b7d8968520250",
-   "addons/clickerp_quality/models/quarantine.py": "7dee790f07f95d2e"
+   "addons/clickerp_quality/models/quarantine.py": "1b987782dbe141ab"
   }
  },
  "SLB-L1-01": {

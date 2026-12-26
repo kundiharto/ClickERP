@@ -1,4 +1,19 @@
+# PR_TERAKHIR — Retur dari karantina dan koreksi gaji (`clickerp_quality`, `clickerp_payroll`, `clickerp_roles`)
+
+Dua kelemahan yang ditemukan saat menulis kasus khusus diperbaiki: retur ke pemasok mengurangi stok barang bagus, dan file transfer koreksi gaji memuat angka minus.
+
+- **Retur dan pembuangan.** Dari penerimaan tempat barangnya gagal, **Retur** dan **Pembuangan** mengambil yang di karantina lebih dulu, tanpa dilepas Manajer Mutu. Jumlahnya tercatat di Peringatan Mutu dan di transfernya.
+- **Koreksi gaji.** Satu orang satu jumlah bersih, di File Transfer Bank dan di batch pembayaran. Slip asal yang belum dibayar ikut selesai, dan yang kelebihan bayar disebutkan tanpa masuk file. Jendela **Bayar** menyebut jumlahnya sebelum dibayar.
+- **Ikut diperbaiki.** Bonus dan potongan sekali jalan hilang saat slip yang sudah dibayar dikoreksi. **Bayar** kini ada juga di menu **Tindakan** daftar Slip Gaji, untuk memotong kelebihan dari gaji berikutnya.
+- **Hasil tes:** 505 dari 508 tes lulus di database bersih (`clickerp_roles`, `clickerp_payroll`, `clickerp_quality`, `clickerp_help`), digabung dengan `master` 26 Desember 2026. Tiga yang gagal bukan dari perubahan ini: `TestDefaultViews` 02 dan 03 membutuhkan modul yang tidak dipasang di database itu dan lulus di salinan data simulasi, dan `TestWarehouse.test_early_morning_schedule` juga gagal di `master`. Pembaruan di atas salinan data simulasi: 85 tes terkait, 0 gagal, dengan gerbang persetujuan pay run dimatikan. Alat panduan 31 tes; `validate`, `tinjau --ketat`, dan `periksa_readme.py` lulus.
+- **Dicoba di layar:** dengan akun Staf Gudang, 2 unit diretur dan 1 unit dibuang; stok baik tetap 16 dan karantina habis. Dengan akun Manajer SDM, tiga koreksi: slip asal belum dibayar, kurang bayar, dan kelebihan yang dipotong dari gaji berikutnya. Di sana ditemukan dan diperbaiki jumlah yang tampil dua kali lipat di jendela **Bayar**.
+- **Belum diuji:** unggah file ke bank sungguhan, dan barang bernomor seri lewat layar (hanya lewat tes).
+- **Batasan:** barang yang dikarantina saat kembali dari pelanggan masih harus dilepas dulu, dan **Pembuangan** dari menu Inventaris mengambil stok utama. Retur dan koreksi yang sudah terlanjur tidak dibetulkan otomatis.
+- **Pemasangan:** cadangkan database, lalu `-u clickerp_quality,clickerp_payroll,clickerp_roles,clickerp_help` dan mulai ulang server. Satu kolom baru, tanpa skrip migrasi. Bila daftar peluang dipasang, salin ulang `_friction/` lalu jalankan `build-index`.
+
 # PR_TERAKHIR — Kasus khusus untuk setiap peran di Pusat Panduan (`docs/tutorials`, `clickerp_help`)
+
+**Digabung ke `master` dan dipasang di server utama 26 Desember 2026.**
 
 Dua puluh satu kasus baru untuk keadaan yang jarang terjadi tetapi mahal bila salah, misalnya barang impor yang mundur, alat yang rusak saat kardusnya dibuka, komponen yang diganti saat produksi berjalan, atau cuti yang baru disetujui setelah gajian. Lima puluh dari 114 kasus kini tertulis, dan setiap peran punya kasus harian serta kasus khusus.
 

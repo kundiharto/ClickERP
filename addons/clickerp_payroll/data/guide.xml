@@ -60,7 +60,7 @@ Periksa kolom Dasar Hitungan untuk yang keluar atau yang gajinya berubah, lalu �
         <field name="sequence">10</field>
         <field name="title">Batch tervalidasi — siap dibayar</field>
         <field name="body">Slip sudah dikunci; pembayaran belum dicatat.</field>
-        <field name="steps">Klik “Bayar”, atau gunakan “Buat Batch Pembayaran Gaji” (Tindakan) untuk file transfer bank.</field>
+        <field name="steps">Klik “Bayar”, atau gunakan “Buat Batch Pembayaran Gaji” (Tindakan) untuk file transfer bank. Gaji yang dikoreksi dibayar selisihnya saja; jumlahnya disebut di jendela Bayar.</field>
         <field name="highlight_buttons">action_open_pay_wizard</field>
     </record>
     <record id="guide_payslip_screen" model="clickerp.guide.rule">

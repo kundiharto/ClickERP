@@ -145,7 +145,8 @@ Berlaku untuk pemeriksaan yang ditandai **Wajib**. Pemeriksaan yang tidak wajib 
 
 - **Lepas walau gagal** hanya bisa dilakukan Manajer Mutu, dan alasannya wajib ditulis. Barang yang sudah di karantina dilepas dari Peringatan Mutu lewat **Lepas dari Karantina**.
 - **Lokasi karantina** dibuat sendiri untuk tiap gudang saat pertama kali dipakai. Lokasi lain bisa dipilih di pengaturan gudang, asalkan di luar gudang itu. Lokasi karantina buatan sendiri yang berada di dalam stok tetap terhitung siap jual, jadi pindahkan isinya.
-- **Mengembalikan ke pemasok atau membuangnya:** administrator bisa membuat transfer dengan lokasi asal karantina. Akun gudang biasa tidak melihat isian lokasinya, jadi Manajer Mutu melepas barangnya dulu, lalu langsung klik **Retur** di penerimaannya. Langkah lengkapnya ada di [kasus alat cacat](../tutorials/end-to-end/E2E-L3-04.md).
+- **Mengembalikan ke pemasok:** buka penerimaannya, klik **Retur**, isi jumlahnya, lalu validasi. Yang di karantina diambil lebih dulu, sisanya dari stok. Tidak perlu dilepas dulu.
+- **Membuangnya:** buka penerimaan atau order produksinya, klik tanda titik tiga di samping nomornya, lalu pilih **Pembuangan**. Aturannya sama. Jumlah yang keluar tercatat di Peringatan Mutu.
 
 **Kemampuan**
 
@@ -157,5 +158,5 @@ Berlaku untuk pemeriksaan yang ditandai **Wajib**. Pemeriksaan yang tidak wajib 
 **Batasan saat ini**
 
 - Sampling statistik dan SPC belum tersedia.
-- Tombol **Retur** pada penerimaan mengambil barang dari stok, bukan dari karantina.
+- Karantina hanya dikenali dari dokumen tempat barangnya gagal. Barang yang dikarantina saat kembali dari pelanggan harus dilepas dulu sebelum diretur lewat penerimaan dari pemasok; langkahnya ada di [kasus alat cacat](../tutorials/end-to-end/E2E-L3-04.md). **Pembuangan** yang dibuat dari menu Inventaris mengambil dari stok utama.
 - Produk sampingan produksi tidak ikut dikarantina.

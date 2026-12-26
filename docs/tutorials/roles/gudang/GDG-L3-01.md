@@ -33,10 +33,10 @@ status: verified
 sandbox_anchor: "Penerimaan yang belum divalidasi dan produknya wajib diperiksa."
 last_verified_at: "2026-12-26"
 friction_level: high_friction
-current_step_count: 7
+current_step_count: 6
 automation_potential: partial
-friction_refs: [FRIC-RET-01, FRIC-RET-02, FRIC-RET-03]
-key_buttons: ["Gagal", "Lepas dari Karantina"]
+friction_refs: [FRIC-RET-01]
+key_buttons: ["Gagal"]
 evidence_files:
   - addons/clickerp_quality/models/quarantine.py
   - docs/modul/manufaktur-mutu.md
@@ -47,8 +47,7 @@ evidence_files:
 | Peran | Tugasnya di alur ini |
 |---|---|
 | Staf Gudang | Mencatat kerusakan dan memisahkan barangnya |
-| Manajer Mutu | Memutuskan barang di karantina |
-| Staf Pembelian | Mengajukan klaim ke pemasok |
+| Staf Pembelian | Mengajukan klaim ke pemasok dan menyampaikan jawabannya |
 
 **Dipakai saat** kardus dibuka dan alatnya pecah, penyok, atau tidak lengkap. **Hasil akhirnya** stok jual hanya berisi barang bagus, dan unit yang rusak punya tujuan yang jelas.
 
@@ -77,32 +76,30 @@ Di sistem stoknya tetap dua puluh. Sales menjanjikan semuanya, dan kekurangannya
 
 **Staf Pembelian**
 
-5. Ajukan klaim ke pemasok. Setelah ada jawaban tertulis, sampaikan ke Manajer Mutu: dikembalikan atau dibuang.
+5. Ajukan klaim ke pemasok. Setelah ada jawaban tertulis, sampaikan ke Gudang: dikembalikan atau dibuang.
 
-**Manajer Mutu**
-
-6. Buka peringatannya, lalu klik **Lepas dari Karantina** dan tulis alasannya. Lakukan hanya saat Gudang siap mengerjakan langkah 7.
-
-> **Estafet ke Gudang:** kerjakan langkah berikutnya pada hari yang sama. Selama jeda ini, barang rusak terhitung sebagai stok bagus.
+> **Estafet ke Gudang:** sebutkan jumlahnya dan nomor penerimaan aslinya. Barangnya tetap di karantina sampai langkah berikutnya, jadi tidak perlu dilepas dulu.
 
 **Staf Gudang**
 
-7. **Dikembalikan:** buka penerimaan aslinya, klik **Retur**, isi hanya jumlah yang rusak, lalu validasi. **Dibuang:** buka **Pembuangan**, isi produk, jumlah, dan alasannya, lalu klik **Konfirmasi**.
+6. Buka penerimaan aslinya. **Dikembalikan:** klik **Retur**, isi hanya jumlah yang rusak, lalu klik **Validasi**. **Dibuang:** klik tanda titik tiga di samping nomornya, pilih **Pembuangan**, isi produk, jumlah, dan alasannya, lalu klik **Konfirmasi**.
 
 ## 5. Aturan & Guardrail di Balik Layar
 
 - **Barang gagal ditahan di karantina**, jadi tidak ikut terhitung sebagai stok yang bisa dijual.
-- **Retur dan pembuangan mengambil barang dari stok utama, bukan dari karantina.** Bila karantinanya belum dilepas, stok barang bagus yang berkurang, sedangkan unit rusaknya tetap tercatat. Karena itu langkah 6 tidak boleh dilewati.
-- **Hak melepas karantina hanya ada pada peran Manajer Produksi.** Orang yang menerima barang tidak bisa meluluskannya sendiri.
+- **Retur dan pembuangan dari penerimaan mengambil yang dikarantina lebih dulu.** Bila jumlahnya melebihi yang dikarantina, sisanya diambil dari stok. Riwayat transfer dan Peringatan Mutu mencatat berapa yang keluar dari karantina.
+- **Pembuangan yang dibuka dari menu Inventaris mengambil dari stok utama,** karena tidak tahu penerimaannya. Untuk barang di karantina, mulai dari penerimaannya.
+- **Hak melepas karantina ke stok jual hanya ada pada peran Manajer Produksi.** Orang yang menerima barang tidak bisa meluluskannya sendiri.
 
 ## 6. Jebakan Umum & Rencana Darurat (Fallback)
 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
 | Rusaknya baru ketahuan setelah divalidasi | Barang sudah masuk stok utama | Buat Peringatan Mutu, lalu klik **Retur** di penerimaannya atau catat di **Pembuangan** |
-| Stok produk menjadi minus setelah retur | Retur dibuat sebelum karantina dilepas | Beri tahu Manajer Mutu supaya unit di karantina dilepas. Stoknya kembali cocok |
+| Unit rusak masih di karantina setelah dibuang | Pembuangannya dibuat dari menu Inventaris, jadi yang berkurang stok utama | Minta Manajer Mutu melepas unit itu dari karantina supaya jumlahnya kembali cocok, lalu cek fisiknya |
+| Ternyata alatnya masih baik | Kerusakannya hanya di kemasan | Minta Manajer Mutu klik **Lepas dari Karantina** dan menulis alasannya |
 | Tidak ada pemeriksaan di penerimaan | Produknya tidak diatur wajib diperiksa | Buat pemeriksaannya sendiri sebelum memvalidasi |
-| Pemasok meminta barangnya dimusnahkan di tempat | Tidak perlu dikirim balik | Lepas dari karantina, lalu catat di **Pembuangan** dengan bukti dari pemasok |
+| Pemasok meminta barangnya dimusnahkan di tempat | Tidak perlu dikirim balik | Catat **Pembuangan** dari penerimaannya, dan simpan bukti dari pemasok |
 
 ## 7. Checklist Selesai dengan Benar
 

@@ -133,6 +133,11 @@
         <field name="name">Validasi</field><field name="model_id" ref="model_hr_payslip"/><field name="binding_model_id" ref="model_hr_payslip"/>
         <field name="state">code</field><field name="code">records.action_validate()</field>
     </record>
+    <record id="server_action_payslip_pay" model="ir.actions.server">
+        <field name="name">Bayar</field><field name="model_id" ref="model_hr_payslip"/><field name="binding_model_id" ref="model_hr_payslip"/>
+        <field name="binding_view_types">list</field><field name="group_ids" eval="[(4, ref('clickerp_payroll.group_payroll_user'))]"/>
+        <field name="state">code</field><field name="code">action = records.action_open_pay_wizard()</field>
+    </record>
     <record id="server_action_payslip_compute" model="ir.actions.server">
         <field name="name">Hitung Ulang</field><field name="model_id" ref="model_hr_payslip"/><field name="binding_model_id" ref="model_hr_payslip"/>
         <field name="state">code</field><field name="code">records.action_compute_sheet()</field>

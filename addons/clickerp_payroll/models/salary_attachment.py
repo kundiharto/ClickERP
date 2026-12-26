@@ -53,6 +53,17 @@ class HrSalaryAttachment(models.Model):
             elif att.date_end and att.date_end <= slip.date_to:
                 att.state = 'close'
 
+    def _give_back(self, slip):
+        """Kebalikan _mark_paid: penyesuaian yang selesai lewat slip ini berjalan lagi, supaya terhitung di slip penggantinya."""
+        for att in self:
+            if not att.is_recurring:
+                inp = slip.input_line_ids.filtered(lambda i: i.attachment_id == att)
+                att.paid_amount = max(att.paid_amount - sum(inp.mapped('amount')), 0.0)
+                if att.remaining_amount > 0:
+                    att.state = 'open'
+            elif att.date_end and att.date_end <= slip.date_to:
+                att.state = 'open'
+
     def action_done(self):
         self.state = 'close'
 

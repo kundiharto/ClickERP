@@ -3,7 +3,7 @@
     'summary': 'Penggajian: struktur & aturan gaji, slip gaji, pay run, penyesuaian, jurnal akuntansi, laporan',
     'description': 'Setara fitur aplikasi Payroll Odoo (Enterprise), dibangun dari nol di atas hr.version, tipe waktu, '
                    'jadwal kerja dan cuti milik Community. Aturan khusus negara ada di modul lokalisasi terpisah.',
-    'version': '20.0.0.3.1',
+    'version': '20.0.0.3.2',
     'category': 'Human Resources/Payroll',
     'author': 'ClickERP',
     'license': 'LGPL-3',

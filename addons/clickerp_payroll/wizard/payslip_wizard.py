@@ -3,10 +3,10 @@ import csv
 import io
 from datetime import timedelta
 
-from odoo import fields, models, Command
+from odoo import api, fields, models, Command
 from odoo.exceptions import UserError
 from odoo.tools import BinaryBytes
-from odoo.tools.misc import format_date
+from odoo.tools.misc import format_date, formatLang
 
 
 class HrPayslipRunWizard(models.TransientModel):
@@ -59,39 +59,85 @@ class HrPayslipPayWizard(models.TransientModel):
     file = fields.Binary('File', readonly=True)
     filename = fields.Char('Nama File')
     skipped_note = fields.Text('Belum Dibayar', readonly=True)
+    settlement_note = fields.Text('Hasil Koreksi', compute='_compute_settlement_note')
+
+    @api.depends('payslip_ids')
+    def _compute_settlement_note(self):
+        """Yang akan ditransfer untuk karyawan yang gajinya dikoreksi, supaya terlihat sebelum dibayar."""
+        for wizard in self:
+            notes = []
+            for lead, slips, net, held in wizard.payslip_ids._origin._payment_groups():   # jendelanya belum tersimpan
+                if not slips.refund_of_id:
+                    continue
+                name, amount = lead.employee_id.name, formatLang(self.env, abs(net), currency_obj=lead.currency_id)
+                if held:
+                    notes.append(self.env._('%s: slip asalnya belum divalidasi, jadi koreksinya belum bisa dibayar.', name))
+                elif net > 0:
+                    notes.append(self.env._('%(who)s: yang ditransfer %(amount)s, sudah dihitung dengan koreksinya.', who=name, amount=amount))
+                elif net < 0:
+                    notes.append(self.env._('%(who)s: kelebihan bayar %(amount)s, jadi tidak ada yang ditransfer. Pilih Manual bila uangnya sudah '
+                                            'kembali, atau bayar bersama slip gaji berikutnya supaya terpotong.', who=name, amount=amount))
+                else:
+                    notes.append(self.env._('%s: tidak ada yang perlu ditransfer.', name))
+            wizard.settlement_note = '\n'.join(notes) or False
 
     def action_pay(self):
         self.ensure_one()
         slips = self.payslip_ids.filtered(lambda s: s.state == 'validated')
         if not slips:
             raise UserError(self.env._('Tidak ada slip gaji berstatus Divalidasi.'))
+        groups = slips._payment_groups()
+        held = [group for group in groups if group[3]]
+        if held and (self.mode == 'manual' or len(held) == len(groups)):
+            raise UserError(self.env._('Validasi dulu slip asal karyawan ini, karena koreksinya belum membalik apa pun: %s.', self._names(held)))
         if self.mode == 'csv':
-            # Rekening bisa saja baru diisi sesudah slipnya dibuat.
-            slips.filtered(lambda s: not s.bank_account_id)._compute_bank_account()
-            # Yang tidak masuk berkas belum dibayar, jadi statusnya jangan ikut berubah.
-            skipped = slips.browse() if self.include_unpaid else slips.filtered(lambda s: not s.bank_account_id)
-            names = ', '.join(skipped.mapped('employee_id.name'))
-            slips -= skipped
-            if not slips:
-                raise UserError(self.env._('Tidak ada yang bisa ditransfer. Isi dulu rekening bank karyawan ini: %s.', names))
-            buf = io.StringIO()
-            wr = csv.writer(buf)
-            wr.writerow(['Karyawan', 'Bank', 'No. Rekening', 'Pemilik Rekening', 'Jumlah', 'Referensi'])
-            for s in slips:
-                acc = s.bank_account_id
-                wr.writerow([s.employee_id.name, acc.bank_name or '', acc.account_number or '',
-                             acc.holder_name or '', '%.2f' % s.net_wage, s.number or s.name])
-            self.write({
-                'file': BinaryBytes(buf.getvalue().encode(), 'transfer_gaji.csv'), 'filename': 'transfer_gaji.csv',
-                'skipped_note': self.env._(
-                    'Tidak masuk file ini dan belum dibayar karena rekening banknya kosong: %s. Isi rekeningnya, lalu klik Bayar lagi.',
-                    names) if skipped else False,
-            })
-        slips.with_context(payment_date=self.payment_date).action_payslip_done()
-        if self.mode == 'csv':
+            groups = self._write_file([group for group in groups if not group[3]], held)
+        for lead, members, _net, _held in groups:
+            members.with_context(payment_date=self.payment_date).action_payslip_done()
+            (members - lead).paid_with_id = lead
+        if self.file:
             return {'type': 'ir.actions.act_window', 'res_model': self._name, 'res_id': self.id,
                     'view_mode': 'form', 'target': 'new', 'name': self.env._('File Transfer Bank')}
         return {'type': 'ir.actions.act_window_close'}
+
+    def _names(self, groups):
+        return ', '.join(lead.employee_id.name for lead, *_rest in groups)
+
+    def _write_file(self, groups, held):
+        """Isi berkas transfer, lalu kembalikan kelompok yang boleh ditandai Dibayar. Yang tidak masuk berkas belum dibayar,
+        jadi statusnya jangan ikut berubah."""
+        # Rekening bisa saja baru diisi sesudah slipnya dibuat.
+        self.env['hr.payslip'].union(*(lead for lead, *_rest in groups)).filtered(lambda s: not s.bank_account_id)._compute_bank_account()
+        over = [group for group in groups if group[2] < 0]
+        settled = [group for group in groups if not group[2] and group[1].refund_of_id]   # slip asal dan pembaliknya saling menutup
+        payable = [group for group in groups if group not in over and group not in settled]
+        no_bank = [] if self.include_unpaid else [group for group in payable if not group[0].bank_account_id]
+        payable = [group for group in payable if group not in no_bank]
+        notes = []
+        if no_bank:
+            notes.append(self.env._('Tidak masuk file ini dan belum dibayar karena rekening banknya kosong: %s. Isi rekeningnya, lalu klik Bayar lagi.',
+                                    self._names(no_bank)))
+        if over:
+            notes.append(self.env._(
+                'Tidak masuk file ini karena sudah kelebihan bayar: %s. Bila uangnya sudah kembali, klik Bayar lagi dengan mode Manual. '
+                'Bila dipotong dari gaji berikutnya, centang slip koreksi dan slip gaji berikutnya di daftar Slip Gaji, lalu pilih Bayar di menu Tindakan.',
+                ', '.join(f'{lead.employee_id.name} ({formatLang(self.env, -net, currency_obj=lead.currency_id)})' for lead, _slips, net, _held in over)))
+        if held:
+            notes.append(self.env._('Tidak masuk file ini karena slip asalnya belum divalidasi: %s.', self._names(held)))
+        if not payable:
+            if notes:
+                raise UserError(self.env._('Tidak ada yang bisa ditransfer.') + '\n' + '\n'.join(notes))
+            return settled
+        buf = io.StringIO()
+        wr = csv.writer(buf)
+        wr.writerow(['Karyawan', 'Bank', 'No. Rekening', 'Pemilik Rekening', 'Jumlah', 'Referensi'])
+        for lead, _slips, net, _held in payable:
+            acc = lead.bank_account_id
+            wr.writerow([lead.employee_id.name, acc.bank_name or '', acc.account_number or '', acc.holder_name or '', '%.2f' % net, lead.number or lead.name])
+        self.write({
+            'file': BinaryBytes(buf.getvalue().encode(), 'transfer_gaji.csv'), 'filename': 'transfer_gaji.csv',
+            'skipped_note': '\n'.join(notes) or False})
+        return payable + settled
 
 
 class HrPayslipCorrectionWizard(models.TransientModel):
@@ -106,6 +152,8 @@ class HrPayslipCorrectionWizard(models.TransientModel):
     def _correct(self, slips, revert_only):
         run_model = self.env['hr.payslip.run']
         for slip in slips:
+            if slip.state == 'paid':   # sebelum pembaliknya ada, supaya bonus dan potongannya masuk lagi ke slip pengganti
+                slip._counted_attachments()._give_back(slip)
             # pembalik = cerminan slip asli (nilai negatif), bukan hasil hitung ulang
             refund = slip.copy({'refund_of_id': slip.id, 'payslip_run_id': False, 'name': self.env._('Pembalikan: %s', slip.name)})
             refund.write({

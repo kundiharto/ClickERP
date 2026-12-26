@@ -25,6 +25,14 @@ Penggajian, penilaian, dan kinerja kerja, dengan data gaji yang hanya terlihat o
 
 Karyawan tanpa rekening tidak masuk file transfer dan slipnya tetap **Divalidasi**. Isi rekeningnya, lalu klik **Bayar** lagi. Bila **Sertakan yang Belum Memiliki Rekening** dicentang, namanya masuk file dengan nomor rekening kosong dan slipnya ditandai **Dibayar**.
 
+**Gaji yang dikoreksi**
+
+- **Yang ditransfer hanya jumlah bersihnya,** satu baris untuk satu orang. Slip lama belum dibayar: sebesar slip baru, dan slip lama ikut ditandai **Dibayar**. Sudah dibayar: selisihnya saja. Berlaku di File Transfer Bank dan **Buat Batch Pembayaran Gaji**.
+- **Kelebihan bayar tidak masuk file.** Nama dan jumlahnya disebutkan, dan slipnya tetap **Divalidasi**. Uangnya sudah kembali? Klik **Bayar** dengan mode **Manual**. Dipotong dari gaji berikutnya? Centang slip koreksi dan slip bulan itu di daftar **Slip Gaji**, lalu pilih **Bayar** di menu **Tindakan**.
+- **Jendela Bayar menyebut jumlah bersihnya** sebelum Anda membayar.
+- **Bonus dan potongan sekali jalan** ikut dihitung lagi di slip baru.
+- **Tandai Belum Dibayar** membuka lagi semua slip dalam transfer yang sama.
+
 **Keluar atau naik gaji di tengah bulan**
 
 - **Karyawan yang keluar** tetap mendapat satu slip di bulan terakhirnya walau sudah diarsipkan. Gajinya dihitung sampai tanggal akhir kontrak.

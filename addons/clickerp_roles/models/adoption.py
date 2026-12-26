@@ -184,6 +184,9 @@ class HrPayslip(models.Model):
 
     payment_id = fields.Many2one('account.payment', 'Pembayaran Gaji', copy=False, readonly=True)
 
+    def _payment_reference(self):
+        return self.payment_id.id or super()._payment_reference()
+
 
 class PayslipRunPayment(models.Model):
     _inherit = 'hr.payslip.run'
@@ -204,10 +207,14 @@ class PayslipRunPayment(models.Model):
             raise UserError(self.env._('Hanya Administrator Payroll yang dapat membuat batch pembayaran gaji.'))
         if self.payment_batch_id:
             raise UserError(self.env._('Batch pembayaran sudah dibuat: %s.', self.payment_batch_id.display_name))
-        slips = self.slip_ids.filtered(lambda s: s.state == 'validated' and s.net_wage > 0 and not s.payment_id)
-        if not slips:
-            raise UserError(self.env._('Tidak ada slip gaji berstatus Divalidasi dengan gaji bersih positif.'))
-        missing = slips.filtered(lambda s: not s.employee_id.sudo().work_contact_id)
+        # Karyawan yang gajinya dikoreksi dibayar selisihnya saja, sama seperti di File Transfer Bank.
+        groups = self.slip_ids.filtered(lambda s: s.state == 'validated' and not s.payment_id)._payment_groups()
+        left_out = [lead.employee_id.name for lead, _slips, net, held in groups if held or net < 0]
+        groups = [group for group in groups if group[2] > 0 and not group[3]]
+        if not groups:
+            raise UserError(self.env._('Tidak ada slip gaji berstatus Divalidasi dengan gaji bersih positif.') + (
+                ' ' + self.env._('Tidak ada yang perlu ditransfer untuk: %s.', ', '.join(left_out)) if left_out else ''))
+        missing = self.env['hr.payslip'].union(*(lead for lead, *_rest in groups)).filtered(lambda s: not s.employee_id.sudo().work_contact_id)
         if missing:
             raise UserError(self.env._('Karyawan tanpa kontak kerja: %s.', ', '.join(missing.employee_id.mapped('name'))))
         journal = self._salary_payment_journal()
@@ -218,16 +225,17 @@ class PayslipRunPayment(models.Model):
             raise UserError(self.env._('Jurnal "%s" belum punya metode pembayaran keluar.', journal.name))
         Payment = self.env['account.payment'].sudo()
         payments = Payment
-        for slip in slips:
+        for slip, members, net, _held in groups:
             payment = Payment.create({
                 'payment_type': 'outbound', 'partner_type': 'supplier', 'partner_id': slip.employee_id.sudo().work_contact_id.id,
-                'amount': slip.net_wage, 'journal_id': journal.id, 'payment_method_line_id': method.id,
+                'amount': net, 'journal_id': journal.id, 'payment_method_line_id': method.id,
                 'memo': self.env._('Gaji %(who)s %(p)s', who=slip.employee_id.name, p=slip.date_to), 'date': fields.Date.context_today(self)})
             payment.action_post()
-            slip.sudo().payment_id = payment
+            members.sudo().payment_id = payment
             payments |= payment
         batch = self.env['account.batch.payment'].sudo().create({
             'batch_type': 'outbound', 'journal_id': journal.id, 'payment_method_line_id': method.id, 'payment_ids': [(6, 0, payments.ids)]})
         self.sudo().payment_batch_id = batch
-        self.message_post(body=self.env._('Batch pembayaran gaji %(b)s dibuat untuk %(n)s slip.', b=batch.display_name, n=len(slips)))
+        self.message_post(body=self.env._('Batch pembayaran gaji %(b)s dibuat untuk %(n)s slip.', b=batch.display_name, n=len(groups)) + (
+            ' ' + self.env._('Tidak masuk batch karena kelebihan bayar atau slip asalnya belum divalidasi: %s.', ', '.join(left_out)) if left_out else ''))
         return {'type': 'ir.actions.act_window', 'res_model': batch._name, 'res_id': batch.id, 'view_mode': 'form'}

@@ -3,6 +3,8 @@ from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import Form, new_test_user, tagged
 from odoo.tests.common import TransactionCase
 
+from odoo.addons.clickerp_guide.models.guide import eval_domain
+
 
 @tagged('post_install', '-at_install', 'clickerp_quality')
 class TestQuarantine(TransactionCase):
@@ -292,3 +294,126 @@ class TestQuarantine(TransactionCase):
         wizard.reason = 'Cat kurang rata, fungsi baik'
         wizard.action_release()
         self.assertEqual((order.state, self.at(self.stock)), ('done', 4))
+
+    # ------------------------------------------------------------------ retur ke pemasok dan pembuangan
+    def quarantined(self, failed, qty=5, **kw):
+        """Penerimaan selesai: `failed` unit di karantina, sisanya di stok."""
+        self.point.picking_type_ids = self.warehouse.in_type_id   # barang yang diretur tidak diperiksa lagi
+        picking = self.failed(qty=qty, **kw)
+        wizard = self.window(picking.button_validate())
+        wizard.line_ids.qty = failed
+        wizard.action_quarantine()
+        self.assertEqual(picking.state, 'done')
+        return picking
+
+    def send_back(self, picking, qty):
+        """Klik Retur, isi jumlahnya, lalu Validasi: persis langkah petugas gudang."""
+        back = self.env['stock.picking'].with_user(self.keeper).browse(picking.with_user(self.keeper).action_return()['res_id'])
+        back.move_ids.product_uom_qty = qty
+        self.assertIs(back.button_validate(), True, 'retur tidak boleh berhenti di jendela lain')
+        self.assertEqual((back.state, back.move_ids.quantity), ('done', qty))
+        return back
+
+    def scrap(self, picking, qty, **vals):
+        action = picking.with_user(self.keeper).action_scrap()
+        move = self.env['stock.move'].with_user(self.keeper).with_context(action['context']).create(
+            {'product_id': picking.move_ids.product_id.id, 'quantity': qty, **vals})
+        return move, move.action_scrap()
+
+    def test_50_return_takes_the_quarantined_units_first(self):
+        picking = self.quarantined(2)
+        self.send_back(picking, 2)
+        self.assertEqual((self.at(self.stock), self.at(self.quarantine)), (3, 0), 'barang bagus tetap di stok')
+
+    def test_51_return_takes_the_rest_from_stock(self):
+        picking = self.quarantined(2)
+        self.send_back(picking, 4)
+        self.assertEqual((self.at(self.stock), self.at(self.quarantine)), (1, 0))
+
+    def test_52_partial_returns_do_not_take_another_receipt(self):
+        other, picking = self.quarantined(3), self.quarantined(2)
+        self.send_back(picking, 1)
+        self.assertEqual((self.at(self.stock), self.at(self.quarantine)), (5, 4))
+        self.send_back(picking, 3)   # tinggal 1 yang dikarantina dari penerimaan ini, 2 lagi dari stok
+        self.assertEqual((self.at(self.stock), self.at(self.quarantine)), (3, 3))
+        alerts = (other | picking).quality_check_ids.alert_ids
+        self.assertEqual({a.picking_id: a.quarantine_qty for a in alerts}, {other: 3, picking: 0}, 'sisa di peringatan ikut turun')
+
+    def test_53_return_follows_the_lot_in_quarantine(self):
+        product = self.env['product.product'].create({'name': 'Alat Berlot', 'type': 'consu', 'is_storable': True, 'tracking': 'lot'})
+        self.point.write({'product_ids': [Command.link(product.id)], 'picking_type_ids': [Command.set(self.warehouse.in_type_id.ids)]})
+        good, bad = self.env['stock.lot'].create([{'name': name, 'product_id': product.id} for name in ('BAGUS', 'CACAT')])
+        picking = self.transfer(product=product)
+        move, base = picking.move_ids, {'product_id': product.id, 'picking_id': picking.id, 'location_id': self.supplier.id, 'location_dest_id': self.stock.id}
+        move.move_line_ids.unlink()
+        move.move_line_ids = [Command.create({**base, 'lot_id': good.id, 'quantity': 3}), Command.create({**base, 'lot_id': bad.id, 'quantity': 2})]
+        picking.quality_check_ids.do_fail()
+        wizard = self.window(picking.button_validate())
+        for line in wizard.line_ids:
+            line.qty = 2 if line.lot_label == 'CACAT' else 0
+        wizard.action_quarantine()
+        back = self.send_back(picking, 2)
+        self.assertEqual(back.move_ids.move_line_ids.lot_id, bad)
+        self.assertEqual((self.at(self.stock, product), self.at(self.quarantine, product)), (3, 0))
+
+    def test_54_released_units_are_returned_from_stock(self):
+        picking, other = self.quarantined(2), self.quarantined(3)
+        alert = picking.quality_check_ids.alert_ids
+        wizard = self.window(alert.with_user(self.manager).action_release_quarantine(), self.manager)
+        wizard.reason = 'Hanya kemasan penyok'
+        wizard.action_release()
+        self.send_back(picking, 5)
+        self.assertEqual((self.at(self.stock), self.at(self.quarantine)), (2, 3), 'karantina penerimaan lain tidak tersentuh')
+        self.assertEqual(other.quality_check_ids.alert_ids.quarantine_qty, 3)
+
+    def test_55_return_is_noted_on_the_alert(self):
+        picking = self.quarantined(2)
+        back = self.send_back(picking, 3)
+        notes = ' '.join(picking.quality_check_ids.alert_ids.message_ids.mapped('body'))
+        self.assertIn(back.name, notes)
+        self.assertIn('2 Units', notes)
+        self.assertIn('karantina', ' '.join(back.message_ids.mapped('body')))
+
+    def test_61_banner_goes_away_once_quarantine_is_empty(self):
+        rule = self.env.ref('clickerp_quality.guide_qalert_quarantine')
+        picking = self.quarantined(2)
+        alert = picking.quality_check_ids.alert_ids
+        self.assertTrue(alert.filtered_domain(eval_domain(self.env, rule.domain)))
+        self.send_back(picking, 2)
+        alert.invalidate_recordset()
+        self.assertFalse(alert.filtered_domain(eval_domain(self.env, rule.domain)))
+
+    def test_56_receipt_without_quarantine_returns_from_stock(self):
+        self.quarantined(3)
+        picking = self.transfer()
+        picking.quality_check_ids.do_pass()
+        picking.button_validate()
+        self.send_back(picking, 2)
+        self.assertEqual((self.at(self.stock), self.at(self.quarantine)), (5, 3))
+
+    def test_57_scrap_from_the_receipt_takes_quarantine_first(self):
+        picking = self.quarantined(2)
+        move, _action = self.scrap(picking, 3)
+        self.assertEqual((move.state, self.at(self.stock), self.at(self.quarantine)), ('done', 2, 0))
+        self.assertEqual(picking.quality_check_ids.alert_ids.quarantine_qty, 0)
+        self.assertIn(move.reference, ' '.join(picking.quality_check_ids.alert_ids.message_ids.mapped('body')))
+
+    def test_58_scrap_is_not_short_when_everything_is_in_quarantine(self):
+        picking = self.quarantined(5)
+        move, action = self.scrap(picking, 5)
+        self.assertEqual((move.state, self.at(self.stock), self.at(self.quarantine)), ('done', 0, 0), action)
+
+    def test_59_scrap_elsewhere_leaves_quarantine_alone(self):
+        self.quarantined(2)
+        move = self.env['stock.move'].with_user(self.keeper).with_context(default_is_scrap=True).create({
+            'product_id': self.product.id, 'quantity': 1, 'location_id': self.stock.id})
+        move.action_scrap()
+        self.assertEqual((move.state, self.at(self.stock), self.at(self.quarantine)), ('done', 2, 2))
+
+    def test_60_failed_production_is_scrapped_from_quarantine(self):
+        order = self.production()
+        self.window(order.button_mark_done()).action_quarantine()
+        action = order.with_user(self.keeper).action_scrap()
+        move = self.env['stock.move'].with_user(self.keeper).with_context(action['context']).create({'product_id': order.product_id.id, 'quantity': 4})
+        move.action_scrap()
+        self.assertEqual((move.state, self.at(self.stock), self.at(self.quarantine)), ('done', 0, 0))

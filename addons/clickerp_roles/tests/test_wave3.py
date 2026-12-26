@@ -177,3 +177,37 @@ class TestPayrollToBatch(TransactionCase):
         self.payrun.action_validate()
         with self.assertRaises(UserError):
             self.payrun.with_user(user).action_create_payment_batch()  # hanya Administrator Payroll
+
+    def _correct(self, wage):
+        self.emp.wage = wage
+        self.env['hr.payslip.correction.wizard'].create({'payslip_ids': [Command.set(self.slip.ids)]}).action_correct()
+        run = self.env['hr.payslip'].search([('refund_of_id', '=', self.slip.id)]).payslip_run_id
+        run.slip_ids.filtered(lambda s: s.state == 'draft').action_validate()
+        return run
+
+    def test_03_batch_of_a_correction_pays_the_net_amount(self):
+        self.slip.action_validate()
+        self.slip.action_payslip_done()
+        paid = self.slip.net_wage
+        run = self._correct(7000000)
+        new = run.slip_ids.filtered(lambda s: not s.refund_of_id)
+        self.assertGreater(new.net_wage, paid)
+        batch = self.env['account.batch.payment'].browse(run.action_create_payment_batch()['res_id'])
+        self.assertEqual(batch.payment_ids.mapped('amount'), [new.net_wage - paid])
+        self.assertEqual(run.slip_ids.payment_id, batch.payment_ids)
+
+    def test_04_overpaid_correction_has_no_batch(self):
+        self.slip.action_validate()
+        self.slip.action_payslip_done()
+        run = self._correct(5000000)
+        with self.assertRaisesRegex(UserError, 'Pegawai Gaji'):
+            run.action_create_payment_batch()
+
+    def test_05_slip_already_in_a_batch_counts_as_transferred(self):
+        self.slip.action_validate()
+        self.payrun.action_create_payment_batch()
+        first = self.slip.net_wage
+        run = self._correct(7000000)
+        batch = self.env['account.batch.payment'].browse(run.action_create_payment_batch()['res_id'])
+        self.assertEqual(sum(batch.payment_ids.mapped('amount')), sum(run.slip_ids.mapped('net_wage')))
+        self.assertLess(batch.payment_ids.amount, first)

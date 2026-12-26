@@ -248,6 +248,14 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - **Migrasi:** tidak ada.
 - **Pelajaran:** nama tombol di naskah harus dicocokkan dengan layarnya, karena tombol di daftar dan di jendelanya bisa berbeda nama. Menjalankan dua wadah uji sekaligus di Mac ini bisa membuat tugas terjadwal server utama melewati batas waktunya dan memulai ulang server; pakai satu wadah dengan CPU dibatasi.
 
+## 2026-12-26 — Retur dari karantina dan koreksi gaji (FRIC-RET-03, FRIC-PAY-08), branch `fix/retur-dan-koreksi-gaji`
+
+- **Mutu ✅** Retur ke pemasok dan pembuangan dari dokumen tempat barangnya gagal mengambil karantina lebih dulu.
+- **Payroll ✅** Pembayaran koreksi dikelompokkan per karyawan menjadi satu jumlah bersih. Satu tempat: `_payment_groups` di slip gaji, dipakai jendela **Bayar** dan batch pembayaran.
+- **Belum:** barang yang dikarantina saat kembali dari pelanggan masih harus dilepas dulu.
+- **Migrasi:** satu kolom baru (`paid_with_id`), tanpa skrip.
+- **Pelajaran:** field hitung di jendela yang belum tersimpan menerima rekaman sementara; gabungannya dengan hasil pencarian terhitung dua kali, jadi pakai `_origin` dan uji lewat `Form`. Status penerimaan dihitung ulang saat ada pembuangan, jadi jangan dijadikan syarat.
+
 ## 2026-12-26 — Lima celah P0 (FRIC-SO-01, APV-01, QC-01, PAY-01, PAY-02), branch `feat/tutorials-framework-help-center`
 
 - **Pesanan ✅** Batas harga dan termin berlaku juga setelah konfirmasi, dengan pengajuan dari pesanan yang sama.
