@@ -256,6 +256,14 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - **Migrasi:** satu kolom baru (`paid_with_id`), tanpa skrip.
 - **Pelajaran:** field hitung di jendela yang belum tersimpan menerima rekaman sementara; gabungannya dengan hasil pencarian terhitung dua kali, jadi pakai `_origin` dan uji lewat `Form`. Status penerimaan dihitung ulang saat ada pembuangan, jadi jangan dijadikan syarat.
 
+## 2026-12-26 — Stock Status mengikuti stok (FRIC-SO-02, FRIC-SO-03), branch `fix/penawaran-gagal-kirim`
+
+- **Stock Status ✅** Dihitung saat dibaca selama draf, dibekukan saat dikirim, dan pita kuning muncul bila barang yang dijanjikan ternyata habis. Stok sebagian disebut.
+- **Jadwal kirim ✅** Hari indent yang tertulis menjadi lama waktu baris saat dikonfirmasi. Lama waktu dan Janji Pengiriman yang diisi sales didahulukan.
+- **Ditutup juga:** FRIC-SO-07, FRIC-WA-02, dan FRIC-BANK-04 sudah diperbaiki di `6b29eb7`, FRIC-SO-09 di `cc8dd86`; daftarnya saja yang belum diperbarui.
+- **Migrasi:** `quote_stock_status` menjadi `quote_stock_saved`; teks ketikan di draf disalin ke `quote_stock_manual`.
+- **Pelajaran:** layar mengirim balik nilai hitungannya sendiri saat disimpan. Kolom hitung yang boleh diketik harus membedakan keduanya, kalau tidak hasil hitungan lama ikut terpaku. Cocokkan butir daftar kelemahan dengan kode sebelum mengusulkannya.
+
 ## 2026-12-26 — Uang keluar dua kali (FRIC-PAY-03, FRIC-BILL-01), branch `fix/cegah-bayar-ganda`
 
 - **Batch pembayaran ✅** Satu mata uang per batch, kembali ke draf dengan alasan oleh Administrator Akuntansi, dan berkas bernomor versi.

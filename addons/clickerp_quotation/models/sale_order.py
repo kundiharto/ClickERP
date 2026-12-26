@@ -1,5 +1,3 @@
-import re
-
 from markupsafe import Markup
 
 from odoo import SUPERUSER_ID, api, fields, models
@@ -10,8 +8,6 @@ from ..lib.terbilang import terbilang
 
 PICK = 'clickerp_quotation.group_pick_salesperson'
 SALESMAN = 'sales_team.group_sale_salesman'
-READY = 'Ready'
-AUTO_STOCK = re.compile(r'^(Ready|Indent( \d+ hari)?)$')
 
 
 def number(value, digits=2):
@@ -134,8 +130,6 @@ class SaleOrder(models.Model):
 class SaleOrderLine(models.Model):
     _inherit = 'sale.order.line'
 
-    quote_stock_status = fields.Char('Stock Status', compute='_compute_quote_stock_status', store=True, readonly=False, precompute=True,
-                                     help='Terisi dari stok saat produk atau jumlahnya diisi: Ready bila cukup, Indent bila belum. Boleh diubah; yang tercetak adalah isi kolom ini.')
     quote_warranty = fields.Char('WTY', compute='_compute_quote_warranty', store=True, readonly=False, precompute=True,
                                  help='Masa garansi yang tercetak di penawaran. Terisi dari versi penawaran produk atau kolom Garansi di produk.')
 
@@ -145,30 +139,6 @@ class SaleOrderLine(models.Model):
         offer = self.env['pi.offer'].sudo().search([('product_tmpl_id', '=', self.product_id.product_tmpl_id.id), ('scope', '=', 'default'),
                                                     ('company_id', '=', company.id)], limit=1)
         return offer._effective_version(self.env.cr.now()) if offer else self.env['pi.offer.version'].sudo()
-
-    @api.depends('product_id', 'product_uom_qty', 'product_uom_id')
-    def _compute_quote_stock_status(self):
-        for line in self:
-            product = line.product_id
-            if not product or line.display_type or line.is_downpayment:
-                line.quote_stock_status = False
-                continue
-            typed = line.quote_stock_status and not AUTO_STOCK.match(line.quote_stock_status)
-            if typed and line._origin.product_id == product:
-                continue
-            line.quote_stock_status = line._quote_stock_text() if product.type != 'service' else False
-
-    def _quote_stock_text(self):
-        self.ensure_one()
-        order, product = self.order_id, self.product_id
-        qty = self.product_uom_id._compute_quantity(self.product_uom_qty, product.uom_id) if self.product_uom_id else self.product_uom_qty
-        if not product.is_storable:
-            return False
-        stock = product.sudo().with_company(order.company_id or self.env.company).with_context(warehouse_id=order.warehouse_id.id or False)
-        if stock.free_qty >= qty:
-            return READY
-        days = self._quote_version().lead_time_days or stock.sale_delay
-        return f'Indent {days} hari' if days else 'Indent'
 
     @api.depends('product_id')
     def _compute_quote_warranty(self):
@@ -189,7 +159,7 @@ class SaleOrderLine(models.Model):
         if code and text and text[0].startswith(f'[{code}] '):
             text[0] = text[0][len(code) + 3:]
         qty = self.product_uom_qty
-        return {'code': code, 'text': Markup('<br/>').join(text), 'stock': self.quote_stock_status or '', 'warranty': self.quote_warranty or '',
+        return {'code': code, 'text': Markup('<br/>').join(text), 'stock': (self.quote_stock_status or '').replace(', sisanya ', ',\nsisanya '), 'warranty': self.quote_warranty or '',
                 'qty': f'{qty:,.2f}'.rstrip('0').rstrip('.'), 'price': '' if hidden else number(self.price_unit, digits),
                 'discount': '' if hidden or not self.discount else f'{self.discount:.1f}',
                 'taxes': ', '.join(t.invoice_label or t.name for t in self.tax_ids),

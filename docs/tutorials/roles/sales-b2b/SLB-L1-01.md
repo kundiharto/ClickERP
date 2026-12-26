@@ -27,7 +27,7 @@ last_verified_at: "2026-12-26"
 friction_level: moderate
 current_step_count: 5
 automation_potential: partial
-friction_refs: [FRIC-WA-01, FRIC-WA-02]
+friction_refs: [FRIC-WA-01]
 key_buttons: ["Cocokkan Produk"]
 evidence_files:
   - addons/clickerp_pi_inquiry/models/smartfill.py

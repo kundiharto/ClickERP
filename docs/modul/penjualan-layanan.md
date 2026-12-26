@@ -29,6 +29,20 @@ Mengelola hubungan pelanggan setelah kontak pertama: langganan, kampanye, tiket,
 2. Setiap sales mengisi **Profil Sales Saya**: nama, email, telepon, dan website yang tercetak di penawarannya.
 3. Buat penawaran seperti biasa. **Stock Status** dan **WTY** terisi sendiri dan dapat diubah per baris.
 
+**Stock Status**
+
+| Stok yang belum dipesan pelanggan lain | Yang tertulis |
+|---|---|
+| Cukup | `Ready` |
+| Ada sebagian | `Ready 2, sisanya Indent 45 hari` |
+| Kosong | `Indent 45 hari` |
+
+- **Lama indent** diambil dari versi penawaran produk. Bila kosong, dari Lama Waktu produk, lalu dari lama kirim pemasok utamanya. Bila semuanya kosong, atau pemasoknya masih berisi bawaan 1 hari, hanya tertulis `Indent`.
+- **Selama draf** isinya selalu mengikuti stok, juga saat dicetak dan dikirim. **Setelah terkirim** isinya tetap. Bila barang yang dijanjikan `Ready` ternyata habis, pita kuning muncul di atas penawaran.
+- **Teks yang Anda ketik sendiri** tidak ditimpa, misalnya "Indent 10 hari" atau "Ready di gudang pemasok". Kosongkan untuk kembali otomatis.
+- **Tanggal kirim mengikuti hari indent** saat pesanan dikonfirmasi, termasuk yang diketik sendiri dalam hari, minggu, atau bulan. Janji Pengiriman di pesanan dan Lama Waktu baris yang Anda ubah tetap didahulukan. Satu baris punya satu tanggal, jadi barang yang siap sebagian tetap dijadwalkan pada tanggal sisanya; Gudang boleh mengirimnya lebih dulu.
+- Penyebutan stok sebagian dan pemakaian lama kirim pemasok bisa dimatikan Manajer Penjualan di **Format Penawaran**.
+
 **Siapa salesperson-nya**
 
 | Pengguna | Yang terjadi |

@@ -198,7 +198,7 @@ class TestQuotation(TransactionCase):
         line.product_uom_qty = 3
         self.assertEqual(line.quote_stock_status, 'Ready')
         line.product_uom_qty = 9
-        self.assertEqual(line.quote_stock_status, 'Indent 60 hari')
+        self.assertEqual(line.quote_stock_status, 'Ready 5, sisanya Indent 60 hari')
         line.quote_stock_status = 'Ready 2 unit, sisanya indent'
         line.product_uom_qty = 10
         self.assertEqual(line.quote_stock_status, 'Ready 2 unit, sisanya indent', 'isian manual tidak ditimpa')

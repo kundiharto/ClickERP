@@ -246,7 +246,7 @@
   "clickerp_project": {"name": "ClickERP — Proyek & Tugas", "version": "20.0.0.2.1", "source": "addons/clickerp_project/__manifest__.py", "menus": 1, "active": 1},
   "clickerp_purchase_match": {"name": "ClickERP — Pencocokan Tagihan Vendor", "version": "20.0.0.2.0", "source": "addons/clickerp_purchase_match/__manifest__.py", "menus": 0, "active": 0},
   "clickerp_quality": {"name": "ClickERP — Mutu (Quality)", "version": "20.0.0.4.2", "source": "addons/clickerp_quality/__manifest__.py", "menus": 7, "active": 7},
-  "clickerp_quotation": {"name": "ClickERP — Penawaran", "version": "20.0.0.9.1", "source": "addons/clickerp_quotation/__manifest__.py", "menus": 4, "active": 4},
+  "clickerp_quotation": {"name": "ClickERP — Penawaran", "version": "20.0.0.10.0", "source": "addons/clickerp_quotation/__manifest__.py", "menus": 4, "active": 4},
   "clickerp_roles": {"name": "ClickERP — Peran & Integrasi Lintas Modul", "version": "20.0.0.15.2", "source": "addons/clickerp_roles/__manifest__.py", "menus": 14, "active": 14},
   "clickerp_sale_control": {"name": "ClickERP — Kendali Penjualan", "version": "20.0.0.3.0", "source": "addons/clickerp_sale_control/__manifest__.py", "menus": 2, "active": 2},
   "clickerp_sales_marketing_report": {"name": "ClickERP — Laporan Penjualan & Pemasaran", "version": "20.0.0.2.0", "source": "addons/clickerp_sales_marketing_report/__manifest__.py", "menus": 7, "active": 7},

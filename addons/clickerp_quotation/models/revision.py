@@ -14,7 +14,7 @@ from .version_diff import compare, render
 LOCKED_ORDER = {'partner_id', 'partner_invoice_id', 'currency_id', 'pricelist_id', 'fiscal_position_id', 'payment_term_id', 'prepayment_percent',
                 'prepayment_amount', 'note', 'document_tax_mode'}
 LOCKED_LINE = {'product_id', 'product_template_id', 'product_uom_qty', 'product_uom_id', 'price_unit', 'discount', 'tax_ids', 'name', 'label', 'display_type',
-               'sequence', 'quote_stock_status', 'quote_warranty', 'collapse_prices', 'collapse_composition', 'is_optional'}
+               'sequence', 'quote_stock_status', 'quote_stock_manual', 'quote_stock_saved', 'quote_warranty', 'collapse_prices', 'collapse_composition', 'is_optional'}
 
 # Mengirim dan merevisi penawaran ke pelanggan diputuskan manusia.
 WRITE_DENIED_MODELS.update({'clickerp.quotation.version', 'clickerp.quotation.version.line'})
@@ -257,6 +257,12 @@ class SaleOrder(models.Model):
         if state in ('sent', 'sale') and len(vals) > 1 and {*LOCKED_ORDER, 'order_line'} & set(vals):   # isinya ditulis dulu, supaya yang diperiksa dan disimpan adalah isi yang dikirim
             self.write({name: value for name, value in vals.items() if name != 'state'})
             vals = {'state': state}
+        if state and state != 'draft':
+            self._quote_freeze_stock()
+        if state == 'sale':
+            self.filtered(lambda o: o.state != 'sale')._quote_apply_lead()
+        elif state == 'draft':
+            self._quote_release_lead()
         reopened = self.filtered(lambda o: o.state == 'sent' or (o.state == 'cancel' and o._quote_sent_version())) if state == 'draft' else self.browse()
         sent = self.filtered(lambda o: o.state != 'sent') if state == 'sent' else self.browse()
         for order in sent:
@@ -324,6 +330,9 @@ class SaleOrder(models.Model):
             raise UserError(self.env._('Tidak ada revisi yang dapat dibatalkan.'))
         if self.sudo().discount_pending:
             raise UserError(self.env._('Pengajuan diskon masih menunggu keputusan. Tarik dulu pengajuannya.'))
+        # Stok yang bergerak bukan perubahan isi: Stock Status kembali seperti di versi itu, kecuali yang diketik sales.
+        self = self.with_context(quote_stock_saved=True)
+        self._quote_restore_stock(last)
         if compare(self.env, last, self._quote_snapshot(), dates=False):
             raise UserError(self.env._('Isi penawaran sudah berbeda dari %s. Kembalikan perubahannya lebih dulu, atau kirim sebagai revisi baru.', last._label()))
         internal(self).write({'quote_revision': last.revision, 'quote_revision_note': last.revision_note, 'validity_date': last.validity_date, 'date_order': last.date_order})

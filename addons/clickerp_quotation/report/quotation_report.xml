@@ -92,7 +92,7 @@
                             <t t-set="row" t-value="line._quotation_row(q['digits'])"/>
                             <td style="white-space: nowrap; padding-right: 14px;" t-out="row['code']"/>
                             <td t-out="row['text']"/>
-                            <td t-if="q['show_stock']" style="white-space: nowrap;" t-out="row['stock']"/>
+                            <td t-if="q['show_stock']" style="white-space: pre;" t-out="row['stock']"/>
                             <td class="ck_num" t-out="row['qty']"/>
                             <td t-if="q['show_warranty']" style="white-space: nowrap; padding-left: 10px;" t-out="row['warranty']"/>
                             <td class="ck_num" t-out="row['price']"/>

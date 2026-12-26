@@ -27,7 +27,7 @@ last_verified_at: "2026-12-26"
 friction_level: high_friction
 current_step_count: 7
 automation_potential: partial
-friction_refs: [FRIC-BANK-02, FRIC-BANK-03, FRIC-BANK-04]
+friction_refs: [FRIC-BANK-02, FRIC-BANK-03]
 key_buttons: ["Rekonsiliasi otomatis", "Validasi", "Batalkan"]
 evidence_files:
   - addons/clickerp_bank_import/views/bank_import_views.xml

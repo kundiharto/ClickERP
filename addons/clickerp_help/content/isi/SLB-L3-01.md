@@ -24,7 +24,7 @@ Jangan klik **Kirim** pada kontak yang memakai alamat email sungguhan.
 
 ## 4. Langkah Penyelesaian & Titik Estafet
 
-1. Buka penawarannya, lalu klik **Buat Revisi**. Statusnya kembali draf dan nomornya tetap.
+1. Buka penawarannya, lalu klik **Buat Revisi**. Statusnya kembali draf dan nomornya tetap. **Stock Status** ikut menyesuaikan dengan stok hari ini.
 2. Bila jumlah atau barangnya berubah, ubah langsung di barisnya.
 3. Untuk menurunkan harga, klik **Ajukan Diskon**. Isi **Disc.%** atau **Harga Baru**, lalu bandingkan dengan **Batas Bawah**.
 4. Bila statusnya **Langsung berlaku**, klik **Terapkan Diskon**. Bila **Perlu persetujuan**, pilih alasannya, lalu klik **Ajukan**.

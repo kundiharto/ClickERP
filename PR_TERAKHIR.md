@@ -1,4 +1,22 @@
+# PR_TERAKHIR — Stock Status mengikuti stok, hari indent menjadi tanggal kirim (`clickerp_quotation`)
+
+Penawaran bisa menulis Ready untuk barang yang sudah dipesan pelanggan lain, dan "Indent 45 hari" dijadwalkan kirim hari itu juga. Keduanya diperbaiki tanpa tombol tambahan.
+
+- **Selama draf** Stock Status dihitung dari stok bebas setiap kali dibaca, dicetak, atau dikirim: `Ready`, `Ready 2, sisanya Indent 45 hari`, atau `Indent 45 hari`. Produk yang sama di dua baris berbagi stok yang sama.
+- **Setelah terkirim** isinya tetap. Bila barang yang dijanjikan Ready ternyata habis, pita kuning menyebut barangnya. Membatalkan revisi tetap bisa walau stoknya sudah bergerak.
+- **Lama indent** diambil dari versi penawaran produk, Lama Waktu produk, lalu lama kirim pemasok. Lama kirim 1 hari adalah bawaan kolomnya, jadi tidak dianggap janji.
+- **Tanggal kirim** mengikuti hari indent yang tertulis, dihitung dari tanggal konfirmasi. Lama Waktu baris dan Janji Pengiriman yang diisi sales didahulukan.
+- **Pengaturan baru** di Format Penawaran: **Sebut Stok Sebagian** dan **Pakai Lama Kirim Pemasok**. Keduanya menyala sejak awal.
+- **Hasil tes:** kode ini digabung dengan Kebijakan Penggajian lalu dipasang di database bersih. Dari 565 tes penawaran dan modul terkait, 27 di antaranya baru, semuanya lulus; `TestRevision.test_11` perlu cara bayar contoh lebih dulu karena database bersih tidak punya. Dari 441 tes `clickerp_roles` dan `clickerp_payroll`, tiga gagal dan bukan dari perubahan ini: `TestDefaultViews` 02 dan 03 serta `TestWarehouse.test_early_morning_schedule`.
+- **Pembaruan dicoba** di salinan data simulasi 2026: isi 95 ribu baris lama sama sebelum dan sesudahnya, dan teks ketikan di draf terbawa.
+- **Dicoba di layar** dengan akun Staf Penjualan: jumlah diubah, surat dicetak, penawaran dikirim, stok dihabiskan pesanan lain, lalu dikonfirmasi. Jadwal ketiga barangnya 30, 45, dan 21 hari dari tanggal konfirmasi.
+- **Belum diuji:** pengiriman WhatsApp sungguhan. Status yang dipakai pesan WhatsApp dan surat dihitung dari stok yang sama.
+- **Batasan:** satu baris punya satu tanggal kirim, jadi barang yang siap sebagian dijadwalkan pada tanggal sisanya; Gudang boleh mengirimnya lebih dulu. Barang yang sedang dalam perjalanan belum memperpendek hari indent. Stok yang berubah saat jendela email terbuka tidak mengubah PDF yang sudah terlampir. Penawaran terkirim dan pesanan lama tidak diubah.
+- **Pemasangan:** cadangkan database, lalu `-u clickerp_quotation,clickerp_help` dan mulai ulang server. Ada skrip migrasi yang mengganti nama satu kolom, jadi kembali ke versi lama harus lewat cadangan.
+
 # PR_TERAKHIR — Mencegah uang keluar dua kali (`clickerp_payment_batch`, `clickerp_duplicate_guard`)
+
+**Digabung ke `master` dan dipasang di server utama 26 Desember 2026.**
 
 Dua jalan yang bisa membuat pemasok terbayar dua kali ditutup: batch pembayaran yang dibuka lalu dikirim lagi, dan tagihan pemasok yang dicatat tanpa nomor.
 

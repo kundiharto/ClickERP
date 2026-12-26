@@ -36,6 +36,10 @@
                             groups="sales_team.group_sale_salesman"/>
                     <field name="quote_mail_failure" nolabel="1" class="d-block mb-0"/>
                 </div>
+                <div class="alert alert-warning" role="alert" invisible="not quote_stock_notice">
+                    <strong>Stok berubah sejak penawaran ini dikirim.</strong> Kabari pelanggan, atau klik “Buat Revisi” supaya statusnya mengikuti stok sekarang.
+                    <field name="quote_stock_notice" nolabel="1" class="d-block mb-0"/>
+                </div>
                 <div class="alert alert-info" role="alert" invisible="not quote_revising">
                     Penawaran ini sedang direvisi. Pelanggan masih memegang versi lama dan belum dapat menyetujuinya sampai revisi ini dikirim.
                     <button name="action_compare_versions" type="object" string="Lihat Perubahan" class="btn-link p-0 ms-1" invisible="not version_count" groups="sales_team.group_sale_salesman"/>
@@ -63,10 +67,12 @@
             <xpath expr="//field[@name='fiscal_position_id']" position="attributes"><attribute name="readonly" add="state == 'sent'" separator=" or "/></xpath>
             <xpath expr="//group[@name='order_details']//field[@name='payment_term_id']" position="attributes"><attribute name="readonly">state == 'sent'</attribute></xpath>
             <xpath expr="//field[@name='order_line']/list//field[@name='customer_lead']" position="before">
-                <field name="quote_stock_status" optional="show" width="110px" invisible="display_type or is_downpayment"/>
+                <field name="quote_stock_manual" column_invisible="1"/>
+                <field name="quote_stock_status" optional="show" width="130px" class="text-wrap" invisible="display_type or is_downpayment"/>
                 <field name="quote_warranty" optional="show" width="70px" invisible="display_type or is_downpayment"/>
             </xpath>
             <xpath expr="//field[@name='order_line']/form//label[@for='customer_lead']" position="before">
+                <field name="quote_stock_manual" invisible="1"/>
                 <field name="quote_stock_status"/>
                 <field name="quote_warranty"/>
             </xpath>

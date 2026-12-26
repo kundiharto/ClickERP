@@ -24,10 +24,10 @@ visibility: role_restricted
 status: verified
 sandbox_anchor: "Penawaran berstatus Penawaran mana pun. Cukup buka jendela kirimnya, lalu Buang."
 last_verified_at: "2026-12-26"
-friction_level: moderate
+friction_level: smooth
 current_step_count: 5
 automation_potential: none
-friction_refs: [FRIC-SO-07]
+friction_refs: []
 key_buttons: ["Kirim", "Kirim WA", "Buat Revisi"]
 evidence_files:
   - addons/clickerp_quotation/views/sale_views.xml
@@ -58,7 +58,7 @@ Seminggu kemudian pelanggan membalas, "Saya setuju dengan penawaran kemarin." Ti
 
 ## 4. Langkah Penyelesaian & Titik Estafet
 
-1. Buka penawarannya. Periksa pelanggan, jumlah, harga, dan tanggal **Kedaluwarsa**.
+1. Buka penawarannya. Periksa pelanggan, jumlah, harga, **Stock Status**, dan tanggal **Kedaluwarsa**.
 2. Klik **Kirim**. Email, judul, dan PDF penawarannya sudah terisi.
 3. Baca kotak kuning di atas. Isinya barang yang belum punya brosur. Sesuaikan emailnya bila perlu.
 4. Klik **Kirim** di jendela itu. Statusnya menjadi **Penawaran Terkirim**.
@@ -71,6 +71,7 @@ Untuk WhatsApp, klik **Kirim WA**, pilih gaya bahasanya, lalu klik **Kirim**. To
 ## 5. Aturan & Guardrail di Balik Layar
 
 - **Setelah terkirim, harga, jumlah, dan termin terkunci**, supaya sama dengan yang dibaca pelanggan.
+- **Stock Status mengikuti stok selama masih draf**, lalu tetap begitu terkirim. Teks yang Anda ketik sendiri tidak ditimpa; kosongkan untuk kembali otomatis.
 - **Perubahan dilakukan lewat Buat Revisi.** Nomornya tetap sama dan versi lamanya tersimpan.
 - **Harga di bawah batas menahan pengiriman** sampai diskonnya disetujui lewat **Ajukan Diskon**.
 - **Mode Uji Coba** di jendela WhatsApp berarti pesan hanya dicatat dan tidak sampai ke pelanggan.
@@ -85,6 +86,7 @@ Untuk WhatsApp, klik **Kirim WA**, pilih gaya bahasanya, lalu klik **Kirim**. To
 | "Akun Anda belum dipasangkan dengan OmniCRM" | Nomor WhatsApp Anda belum disiapkan | Kirim lewat email, dan hubungi pengelola WhatsApp |
 | "Nomor ini tampak seperti telepon kantor" | Nomor pelanggan bukan nomor ponsel | Isi nomor WhatsApp orangnya di **Nomor WhatsApp Penerima** |
 | "Tautan aman perlu alamat publik ClickERP" | Server belum punya alamat yang bisa dibuka dari luar | Pesannya tetap bisa dikirim tanpa tautan. Kirim PDF-nya lewat email |
+| Pita kuning "Stok berubah sejak penawaran ini dikirim" | Barang yang dijanjikan **Ready** sudah dipesan pelanggan lain | Kabari pelanggan, lalu klik **Buat Revisi** dan kirim lagi. Statusnya sudah mengikuti stok sekarang |
 | Harga tidak bisa diubah setelah terkirim | Penawarannya terkunci | Klik **Buat Revisi** |
 
 ## 7. Checklist Selesai dengan Benar

@@ -29,6 +29,10 @@ class QuotationLayout(models.Model):
     general_conditions = fields.Text('General Conditions', help='Satu ketentuan per baris.')
     hold_below_limit = fields.Boolean('Tahan Harga di Bawah Batas', default=True, help='Penawaran dengan harga di bawah batas tidak dapat dikirim atau dikonfirmasi sampai diskonnya disetujui. '
                                                                                    'Bila dimatikan, sales hanya diingatkan lewat aturan harga yang sudah ada.')
+    stock_partial = fields.Boolean('Sebut Stok Sebagian', default=True, help='Pelanggan minta 5 dan stoknya 2: tertulis “Ready 2, sisanya Indent 45 hari”. '
+                                                                             'Bila dimatikan, seluruh barisnya ditulis Indent.')
+    stock_vendor_lead = fields.Boolean('Pakai Lama Kirim Pemasok', default=True, help='Lama indent diambil dari versi penawaran produk, lalu Lama Waktu produk. Bila keduanya kosong, '
+                                                                                      'dipakai lama kirim pemasok utamanya. Bila dimatikan, hanya tertulis “Indent”.')
     number_format = fields.Char('Format Nomor', help='Wajib memuat {nomor}. Boleh memakai {bulan} dan {tahun} saat penawaran dibuat. Contoh: Q.{nomor}/QUO/{bulan}/{tahun}. '
                                                      'Kosong berarti nomor tetap seperti sekarang. Penawaran lama tidak berubah.')
     next_number = fields.Integer('Nomor Berikutnya', compute='_compute_next_number', inverse='_inverse_next_number', help='Angka untuk penawaran baru berikutnya. Bertambah sendiri.')

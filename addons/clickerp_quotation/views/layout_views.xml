@@ -27,6 +27,10 @@
                         <group string="Diskon">
                             <field name="hold_below_limit"/>
                         </group>
+                        <group string="Stock Status">
+                            <field name="stock_partial"/>
+                            <field name="stock_vendor_lead"/>
+                        </group>
                     </group>
                     <notebook>
                         <page string="Isi Surat" name="content">
