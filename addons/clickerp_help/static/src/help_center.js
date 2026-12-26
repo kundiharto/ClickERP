@@ -19,6 +19,7 @@ export class HelpCenter extends Component {
     setup() {
         this.notification = useService("notification");
         this.action = useService("action");
+        this.menu = useService("menu");
         this.levels = LEVELS;
         this.levelKeys = Object.keys(LEVELS);
         this.solutionKeys = Object.keys(SOLUTIONS);
@@ -242,12 +243,25 @@ export class HelpCenter extends Component {
         return markup(text || "");
     }
 
-    /** Tautan antar kasus dibuka di halaman ini; tautan ke layar kerja dibiarkan ditangani peramban. */
+    /** Tautan di isi artikel: kasus lain dibuka di halaman ini, layar kerja dibuka lewat `onOpenScreen`. */
     onContentClick(ev) {
-        const link = ev.target.closest?.("a[href^='/help/']");
-        if (link && !ev.ctrlKey && !ev.metaKey && !ev.shiftKey) {
+        const link = ev.target.closest?.("a[href^='/help/'], a[href^='/odoo/']");
+        const href = link?.getAttribute("href");
+        if (href?.startsWith("/odoo/")) {
+            this.onOpenScreen(ev, href);
+        } else if (href) {
+            this.onOpenCase(ev, href.split("/")[2]);
+        }
+    }
+
+    /** Layar dibuka seperti dari menu. Lewat alamatnya, sebagian layar memunculkan jendela konfirmasi berbahasa Inggris. */
+    async onOpenScreen(ev, url) {
+        const action = /^\/odoo\/(?:action-)?([\w.-]+)$/.exec(url)?.[1];
+        if (action && !ev.ctrlKey && !ev.metaKey && !ev.shiftKey) {
             ev.preventDefault();
-            this.openCase(link.getAttribute("href").split("/")[2]);
+            const screen = await this.action.loadAction(action);
+            const menu = this.menu.getAll().find((item) => item.actionID === screen.id);
+            await (menu ? this.menu.selectMenu(menu) : this.action.doAction(screen, { clearBreadcrumbs: true }));
         }
     }
 

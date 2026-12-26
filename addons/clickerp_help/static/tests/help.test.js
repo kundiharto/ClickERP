@@ -1,7 +1,9 @@
 import { expect, test } from "@odoo/hoot";
 import { animationFrame, click, edit, press, queryAllTexts, waitFor } from "@odoo/hoot-dom";
 import { defineMailModels } from "@mail/../tests/mail_test_helpers";
-import { defineModels, getService, models, mountWithCleanup, onRpc } from "@web/../tests/web_test_helpers";
+import { defineActions, defineMenus, defineModels, getService, models, mountWithCleanup, onRpc } from "@web/../tests/web_test_helpers";
+import { Component, xml } from "@odoo/owl";
+import { registry } from "@web/core/registry";
 import { WebClient } from "@web/webclient/webclient";
 import { search } from "@clickerp_help/library";
 
@@ -22,7 +24,7 @@ const KASUS = [
 ];
 
 /** Server buatan. `friction` true berarti pembacanya manajer; `installed` false berarti daftar peluangnya tidak ada di server. */
-function serve({ friction = false, installed = true, calls = [] } = {}) {
+function serve({ friction = false, installed = true, calls = [], links = [{ label: "Terkunci", url: false, badge: "Butuh izin Keuangan" }], html = "" } = {}) {
     onRpc("clickerp.dashboard", "get_layout", () => new Promise(() => {}));
     onRpc("clickerp.dashboard", "get_badges", () => ({}));
     onRpc("clickerp.insight", "get_feed", () => ({ items: [], count: 0, counts: {} }));
@@ -42,7 +44,7 @@ function serve({ friction = false, installed = true, calls = [] } = {}) {
             return friction ? json({ installed, items: [], summary: { total: 0, by_priority: {} }, modules: {}, feedback: [] }) : json({ error: 403, message: "Khusus manajer." }, 403);
         }
         const item = KASUS.find((k) => path === `case/${k.id}`);
-        return item ? json({ ...item, html: item.availability === "ready" ? "<h2>1. Kartu Identitas</h2><p>Isi artikel</p>" : "", links: [{ label: "Terkunci", url: false, badge: "Butuh izin Keuangan" }], previous: null, next: null, chapters: [] }) : json({ error: 404, message: "Tidak ada" }, 404);
+        return item ? json({ ...item, html: item.availability === "ready" ? `<h2>1. Kartu Identitas</h2><p>Isi artikel</p>${html}` : "", links, previous: null, next: null, chapters: [] }) : json({ error: 404, message: "Tidak ada" }, 404);
     }, { pure: true });
     return calls;
 }
@@ -129,4 +131,36 @@ test("tombol ? membuka laci dan Escape menutupnya", async () => {
     await press("Escape");
     await animationFrame();
     expect(".ch-drawer").toHaveCount(0);
+});
+
+class LayarUji extends Component {
+    static template = xml`<div class="uji-layar">Layar uji</div>`;
+}
+
+test("tautan layar langsung terbuka tanpa jendela konfirmasi", async () => {
+    registry.category("actions").add("uji_layar", LayarUji);
+    defineActions([{ id: 90, xml_id: "uji.profil", path: "uji-profil", name: "Profil", type: "ir.actions.server" }]);
+    defineMenus([{ id: 1, appID: 1, name: "Aplikasi Uji", actionID: 90, children: [] }]);
+    onRpc("/web/action/run", async (request) => {
+        const { params } = await request.json();
+        expect.step(`jalankan ${params.action_id}`);
+        return { type: "ir.actions.client", tag: "uji_layar" };
+    });
+    serve({
+        links: [{ label: "Lewat kode aksi", url: "/odoo/action-uji.profil", badge: "" }, { label: "Lewat alamat pendek", url: "/odoo/uji-profil", badge: "" }],
+        html: '<p><a class="uji-isi" href="/odoo/action-uji.profil">Dari isi</a></p>',
+    });
+    await mountWithCleanup(WebClient);
+    const buka = async (sasaran) => {
+        await getService("action").doAction("clickerp_help", { additionalContext: { clickerp_help: { kasus: "SLB-L1-01" } } });
+        await waitFor(".ch-body h2");
+        await click(sasaran);
+        await expect.waitForSteps(["jalankan 90"]);
+        await waitFor(".uji-layar");
+        expect(".modal").toHaveCount(0);
+        expect(getService("menu").getCurrentApp()?.name).toBe("Aplikasi Uji"); // menunya ikut berganti seperti dibuka dari menu
+    };
+    await buka(".ch-links a:eq(0)");
+    await buka(".ch-links a:eq(1)");
+    await buka(".ch-body a.uji-isi");
 });

@@ -174,7 +174,7 @@
                     <section t-if="c.links.length" class="ck-card">
                         <h2>Buka layarnya</h2>
                         <ul class="ch-links"><li t-foreach="c.links" t-as="link" t-key="link_index">
-                            <a t-if="link.url" t-att-href="link.url"><t t-out="link.label"/> <LucideIcon name="'arrow-right'" size="14"/></a>
+                            <a t-if="link.url" t-att-href="link.url" t-on-click="(ev) => this.onOpenScreen(ev, link.url)"><t t-out="link.label"/> <LucideIcon name="'arrow-right'" size="14"/></a>
                             <span t-else="" class="ch-locked"><LucideIcon name="'lock'" size="14"/> <t t-out="link.label"/> <span class="ch-chip ch-neutral" t-out="link.badge"/></span>
                         </li></ul>
                     </section>

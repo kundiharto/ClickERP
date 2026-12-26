@@ -9,6 +9,7 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 **Baru**
 
 - **Pusat Panduan.** Tombol **?** di bilah atas membuka panduan untuk layar yang sedang Anda buka, dan halaman **Pusat Panduan** memuat studi kasus menurut peran, dari yang rutin sampai yang jarang terjadi. Bagian yang terasa ribet bisa dilaporkan dari sana. Dua puluh satu dari 114 kasus sudah ditulis lengkap, dan setiap peran punya paling sedikit satu; sisanya tampil sebagai rencana. [Panduan](docs/modul/fondasi.md#pusat-panduan)
+- **Tautan layar di Pusat Panduan langsung membuka layarnya.** Sebelumnya sebagian tautan memunculkan jendela konfirmasi berbahasa Inggris, misalnya tautan ke templat email dan WhatsApp.
 - **Templat peran yang tinggal dipilih.** Di data pengguna, tiap peran tampil sebagai kartu yang menyebut apa yang boleh dan apa yang tidak, dan satu orang boleh memegang beberapa. Ada empat templat baru: Admin Penjualan, Staf Gudang, Manajer Pembelian & Gudang, dan Manajer Keuangan. [Panduan](docs/modul/fondasi.md#peran-dan-integrasi)
 
 **Lebih baik**
