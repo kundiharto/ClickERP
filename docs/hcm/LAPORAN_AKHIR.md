@@ -103,7 +103,12 @@ Dijalankan di database uji yang memuat hampir semua modul, sesudah digabung deng
   - Satu tes lembur lewat tengah malam gagal, juga tanpa perubahan ini. Lihat bagian penggajian di atas.
 
 - **Dicoba di layar** dengan akun Manajer SDM, Keuangan, atasan, dan karyawan untuk setiap alur utama.
-- **Belum dilakukan:** pembaruan di salinan data 2026, uji beban dengan ratusan karyawan, berkas mesin absen sungguhan, sandi database dengan kunci sungguhan, dan penyedia AI sungguhan.
+- **Dipasang di salinan data simulasi setahun**, tanpa galat, dalam satu setengah menit:
+  - Data karyawan, absensi, cuti, slip, jurnal, dan pesanan sama persis sebelum dan sesudahnya.
+  - Slip tiga bulan terakhir dihitung ulang: tidak ada angka yang berubah.
+  - Dasar komisi sebulan cocok dengan hitungan terpisah langsung dari pembayarannya.
+  - Semua layar SDM dibuka oleh setiap akun yang berhak tanpa galat. Pengajuan cuti dan Isi Hari Libur dicoba di layar.
+- **Belum dilakukan:** uji beban dengan ratusan karyawan, berkas mesin absen sungguhan, sandi database dengan kunci sungguhan, dan penyedia AI sungguhan.
 
 ## Perubahan data
 
@@ -113,7 +118,7 @@ Dijalankan di database uji yang memuat hampir semua modul, sesudah digabung deng
 
 ## Yang perlu disiapkan
 
-1. Cadangkan database, lalu pasang di salinannya lebih dulu.
+1. Cadangkan database sebelum memasang.
 2. Tinjau **Kebijakan SDM** lewat **Panduan Pengaturan** untuk tiap perusahaan.
 3. Periksa tarif pajak dan BPJS, lalu nyalakan pemeriksaan gaji.
 4. Bandingkan satu bulan gaji dan komisi dengan hitungan yang dipakai sekarang.

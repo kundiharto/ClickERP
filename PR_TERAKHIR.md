@@ -13,6 +13,7 @@ Penilaian, keahlian, perekrutan, dan suara karyawan memakai data yang sudah terc
 - **Hasil tes:** 263 tes data karyawan, waktu kerja, pengembangan, perekrutan, wawasan, dan dasbor, lalu 276 tes gaji, komisi, dan aturan tampilan (sebagian sama), di database yang memuat hampir semua modul. Satu tes gagal di tiap putaran karena tesnya memakai hari yang keliru lewat tengah malam; setelah dibetulkan, 95 tes yang terkait lulus semua.
 - **Setelah digabung dengan `master`:** 404 lalu 646 tes. Tiga kegagalan milik SDM Terpadu dibetulkan dan diuji ulang, 222 dari 222 lulus. Sisanya: satu tes Konfirmasi Order yang bergantung jam, dua tes setelan yang butuh modul Website dan Alamat, dan satu tes lembur lewat tengah malam yang juga gagal tanpa perubahan ini. Rinciannya di `docs/hcm/LAPORAN_AKHIR.md`.
 - **Dicoba di layar** dengan akun Manajer SDM, atasan, dan karyawan: penilaian, radar beban, tambahan orang, pelatihan, perekrutan sampai masuk kerja, survei dari dibuka sampai hasilnya terbaca, simulasi, dan dasbor.
+- **Dipasang di salinan data simulasi setahun:** data lama sama persis, slip tiga bulan terakhir tidak berubah saat dihitung ulang, dan semua layar SDM terbuka untuk setiap akun yang berhak.
 - **Belum diuji:** bantuan AI dengan penyedia sungguhan, CV sungguhan, dan perusahaan dengan ratusan karyawan.
 - **Batasan:** biaya di simulasi adalah perkiraan dari gaji pokok dan lembur. Usulan pelatihan untuk produk baru dibuat sendiri. Orang yang memegang server dan memantau database selama survei berjalan masih bisa menebak penjawabnya.
 - **Pemasangan:** cadangkan database, lalu `-i clickerp_hcm_growth,clickerp_hcm_recruit,clickerp_hcm_insight -u clickerp_hcm,clickerp_hcm_time,clickerp_dashboard,clickerp_roles,clickerp_help` dan mulai ulang server. Gelombang 1 dan 2 harus ikut terpasang. Tahap perekrutan bawaan berganti nama; yang sudah diubah pengguna dibiarkan.
@@ -52,7 +53,7 @@ Urusan karyawan dari hari pertama sampai hari terakhir kini di satu tempat, tanp
 - **Kepegawaian Saya** untuk setiap karyawan, **dasbor SDM**, dan lima kartu Insights.
 - **Hasil tes:** 155 dari 155 tes SDM, panduan, dan aturan tampilan lulus di database yang memuat hampir semua modul. Dalam uji yang lebih lebar (842 tes), yang masih gagal hanya tes yang juga gagal tanpa perubahan ini di database kosong.
 - **Dicoba di layar** dengan akun Manajer SDM, Keuangan, atasan, dan karyawan: panduan pengaturan sampai selesai, membuka data tersamar, impor mesin absen, koreksi, dokumen, aset, ganti rekening, masuk kerja, dan keluar kerja.
-- **Belum diuji:** berkas dari mesin absen sungguhan, sandi database dengan kunci sungguhan, dan pengajuan cuti dari Kepegawaian Saya di layar.
+- **Belum diuji:** berkas dari mesin absen sungguhan dan sandi database dengan kunci sungguhan.
 - **Batasan:** lokasi absen dari peramban bisa dipalsukan, jadi hanya petunjuk. Data yang bersandi tidak bisa dicari. Nomor rekening dan status PTKP tersamar, tetapi tidak bersandi. Jumlah percakapan WhatsApp orang yang keluar dilihat di OmniCRM.
 - **Pemasangan:** cadangkan database, lalu `-i clickerp_hcm,clickerp_hcm_time -u clickerp_approvals,clickerp_roles,clickerp_dashboard,clickerp_help` dan mulai ulang server. Data karyawan yang ada tidak diubah. Sandi database memerlukan `HCM_ENCRYPTION_KEY` di `.env` dan baru aktif setelah Administrator menyalakannya.
 
