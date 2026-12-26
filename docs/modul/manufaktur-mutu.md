@@ -145,7 +145,7 @@ Berlaku untuk pemeriksaan yang ditandai **Wajib**. Pemeriksaan yang tidak wajib 
 
 - **Lepas walau gagal** hanya bisa dilakukan Manajer Mutu, dan alasannya wajib ditulis. Barang yang sudah di karantina dilepas dari Peringatan Mutu lewat **Lepas dari Karantina**.
 - **Lokasi karantina** dibuat sendiri untuk tiap gudang saat pertama kali dipakai. Lokasi lain bisa dipilih di pengaturan gudang, asalkan di luar gudang itu. Lokasi karantina buatan sendiri yang berada di dalam stok tetap terhitung siap jual, jadi pindahkan isinya.
-- **Mengembalikan ke pemasok atau membuangnya:** buat transfer atau catat barang rusak dengan lokasi asal karantina.
+- **Mengembalikan ke pemasok atau membuangnya:** administrator bisa membuat transfer dengan lokasi asal karantina. Akun gudang biasa tidak melihat isian lokasinya, jadi Manajer Mutu melepas barangnya dulu, lalu langsung klik **Retur** di penerimaannya. Langkah lengkapnya ada di [kasus alat cacat](../tutorials/end-to-end/E2E-L3-04.md).
 
 **Kemampuan**
 

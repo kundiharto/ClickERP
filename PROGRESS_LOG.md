@@ -233,6 +233,14 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - **Migrasi:** tidak ada.
 - **Pelajaran:** field hitung non-simpan yang membaca model terbatas harus `compute_sudo`, karena formulirnya dibuka semua orang. Rekaman kosong yang dipakai sebagai nilai Char tersimpan sebagai teks nama modelnya, bukan kosong.
 
+## 2026-12-26 — Delapan rantai lintas peran, branch `docs/panduan-rantai`
+
+- **Isi ✅** E2E-L2-01, E2E-L3-01, E2E-L3-03 sampai L3-06, E2E-L4-01, dan E2E-L4-02. Bersama E2E-L3-02, kesembilan rantai sudah lengkap. Setiap rantai dijalankan sampai akhir di salinan data simulasi 2026 dengan akun menurut perannya; layar kuncinya dilihat di peramban, sisanya lewat fungsi yang sama dengan tombolnya.
+- **Cacat yang ditemukan saat mencobanya ✅** Tautan layar di Pusat Panduan memunculkan jendela konfirmasi berbahasa Inggris untuk layar yang dibuka lewat aksi server. Kini layarnya dibuka seperti dari menu, dan menunya ikut berganti.
+- **Belum:** 85 kasus, dan pemeriksaan isi oleh orang yang mengerjakannya sehari-hari.
+- **Migrasi:** tidak ada.
+- **Pelajaran:** isian `location_id` transfer tersembunyi tanpa hak banyak lokasi, jadi saran di dokumen harus dicoba dengan akun perannya, bukan administrator. Faktur uang muka menyalin termin pesanan. Perubahan hak peran bisa membuat panduan keliru tanpa ada tes yang gagal, jadi rantainya dijalankan ulang dengan akun satu peran.
+
 ## 2026-12-26 — Lima celah P0 (FRIC-SO-01, APV-01, QC-01, PAY-01, PAY-02), branch `feat/tutorials-framework-help-center`
 
 - **Pesanan ✅** Batas harga dan termin berlaku juga setelah konfirmasi, dengan pengajuan dari pesanan yang sama.

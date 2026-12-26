@@ -8,8 +8,7 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Baru**
 
-- **Pusat Panduan.** Tombol **?** di bilah atas membuka panduan untuk layar yang sedang Anda buka, dan halaman **Pusat Panduan** memuat studi kasus menurut peran, dari yang rutin sampai yang jarang terjadi. Bagian yang terasa ribet bisa dilaporkan dari sana. Dua puluh satu dari 114 kasus sudah ditulis lengkap, dan setiap peran punya paling sedikit satu; sisanya tampil sebagai rencana. [Panduan](docs/modul/fondasi.md#pusat-panduan)
-- **Tautan layar di Pusat Panduan langsung membuka layarnya.** Sebelumnya sebagian tautan memunculkan jendela konfirmasi berbahasa Inggris, misalnya tautan ke templat email dan WhatsApp.
+- **Pusat Panduan.** Tombol **?** di bilah atas membuka panduan untuk layar yang sedang Anda buka, dan halaman **Pusat Panduan** memuat studi kasus menurut peran, dari yang rutin sampai yang jarang terjadi. Bagian yang terasa ribet bisa dilaporkan dari sana. Dua puluh sembilan dari 114 kasus sudah ditulis lengkap. Setiap peran punya paling sedikit satu, dan kesembilan rantai kerja lintas peran sudah lengkap, misalnya dari retur sampai klaim pemasok atau dari lamaran sampai gaji pertama. Sisanya tampil sebagai rencana. [Panduan](docs/modul/fondasi.md#pusat-panduan)
 - **Templat peran yang tinggal dipilih.** Di data pengguna, tiap peran tampil sebagai kartu yang menyebut apa yang boleh dan apa yang tidak, dan satu orang boleh memegang beberapa. Ada empat templat baru: Admin Penjualan, Staf Gudang, Manajer Pembelian & Gudang, dan Manajer Keuangan. [Panduan](docs/modul/fondasi.md#peran-dan-integrasi)
 
 **Lebih baik**
@@ -32,6 +31,7 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 - **Membatalkan pencocokan bank tidak lagi memunculkan kotak merah.** Pembatalannya memang berhasil; barisnya kini langsung terbuka lagi untuk dicocokkan ulang. [Panduan](docs/modul/keuangan.md#rekonsiliasi-bank)
 - **Mengirim email dari dokumen kini bisa dilakukan semua bagian.** Sebelumnya Pembelian, Gudang, HR, dan Keuangan mendapat galat akses saat membuka jendela email, misalnya lewat **Kirim PPw** atau **Pesan email**. Pasang pembaruan ini bila tim Anda mengirim email dari ClickERP.
 - **Berkas yang diunggah dari halaman sebuah produk tetap tertaut ke produk itu.** Sebelumnya **Unggah File** menaruhnya di Kotak Masuk tanpa tautan, jadi tidak terbaca di Product 360°. Berkas lama perlu diunggah ulang dari produknya.
+- **Tautan layar di Pusat Panduan langsung membuka layarnya.** Sebelumnya sebagian tautan memunculkan jendela konfirmasi berbahasa Inggris, misalnya tautan ke templat email dan WhatsApp.
 - **Pita kuning di order produksi hanya muncul bila memang ada barang yang gagal pemeriksaan.** Sebelumnya tampil di setiap order dengan teks yang tidak terbaca.
 - **Beranda tidak lagi kosong sepulang dari layar penuh** seperti Lantai Produksi. Menu langganan bawaan di profil, yang selalu gagal dibuka, juga dihapus.
 

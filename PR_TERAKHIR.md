@@ -1,3 +1,15 @@
+# PR_TERAKHIR — Delapan rantai kerja lintas peran, dan tautan layar Pusat Panduan (`docs/tutorials`, `clickerp_help`)
+
+Kesembilan rantai lintas peran di Pusat Panduan kini lengkap, dari lamaran sampai gaji pertama, dari retur sampai klaim pemasok, dan dari pengingat kalibrasi sampai faktur. Mencobanya menemukan satu cacat yang sudah ada sebelumnya; perbaikannya ikut di sini.
+
+- **Isi.** Setiap kasus memuat langkah berurut, siapa yang mengerjakannya, dan apa yang harus disampaikan saat pekerjaan berpindah tangan. Semua peran di rantainya bisa membacanya, bukan hanya bagian yang memulai.
+- **Tautan layar.** Tautan di artikel dan di **Buka layarnya** kini membuka layar seperti dari menu. Sebelumnya layar yang memakai aksi server memunculkan jendela konfirmasi berbahasa Inggris. Tautan yang dibuka di tab baru masih memunculkannya.
+- **Hasil tes:** `clickerp_help` 20 tes server di database baru dan 7 tes antarmuka di peramban, 0 gagal. Satu tes antarmuka baru, yang gagal lebih dulu tanpa perbaikannya. Alat panduan 31 tes; `validate`, `tinjau --ketat`, dan `periksa_readme.py` lulus. Hak baca kesembilan rantai diperiksa dengan akun menurut perannya.
+- **Dicoba:** setiap rantai dijalankan sampai akhir di salinan data simulasi 2026. Layar kuncinya dilihat di peramban; langkah lainnya dijalankan lewat fungsi yang sama dengan tombolnya.
+- **Batas peran baru:** setelah batas tiap peran dirapikan, langkah yang bergantung pada hak dijalankan ulang dengan akun yang memegang satu peran saja, termasuk Staf Gudang, Staf Pembelian, Admin Penjualan, dan Direktur. Enam kasus disesuaikan, misalnya Staf Pembelian tidak bisa membuka pesanan penjualan, dan hak melepas karantina hanya ikut peran Manajer Produksi.
+- **Belum diuji:** email undangan dan tanda tangan yang benar-benar keluar, unggah berkas gaji ke bank, tanda tangan pelanggan di ponsel, dan penerbitan ke website sungguhan. Isinya belum dibaca orang yang mengerjakannya sehari-hari.
+- **Pemasangan:** cadangkan database, lalu `-u clickerp_help` dan mulai ulang server. Tidak ada migrasi. Bila daftar peluang dipasang, salin ulang `_friction/` lalu jalankan `build-index`.
+
 # PR_TERAKHIR — Satu kasus panduan untuk setiap peran, dan tiga perbaikan (`docs/tutorials`, `clickerp_quotation`, `clickerp_documents`, `clickerp_quality`)
 
 **Digabung ke `master` dan dipasang di server utama 26 Desember 2026.**

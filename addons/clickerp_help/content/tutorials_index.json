@@ -5665,7 +5665,7 @@
   {
    "id": "E2E-L2-01",
    "title": "Pelamar diterima sampai menerima gaji pertama",
-   "summary": "Data pelamar diketik ulang di tiap bagian, lalu karyawan baru tidak punya akun, atasan, atau rekening saat gajian.",
+   "summary": "Satu orang diikuti dari lamaran, kontrak, dan akun kerja sampai gajinya ditransfer. Tiap bagian tahu apa yang harus diisi sebelum menyerahkan.",
    "problem": "Data pelamar diketik ulang di tiap bagian, lalu karyawan baru tidak punya akun, atasan, atau rekening saat gajian.",
    "primary_role": "end-to-end",
    "related_roles": [
@@ -5684,43 +5684,110 @@
     "clickerp_sign",
     "clickerp_payroll"
    ],
-   "tags": [],
+   "tags": [
+    "karyawan baru",
+    "pelamar",
+    "kontrak",
+    "akun",
+    "payroll",
+    "gaji pertama"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_accountant",
-    "clickerp_roles.role_admin",
-    "clickerp_roles.role_director",
-    "clickerp_roles.role_finance_manager",
-    "clickerp_roles.role_hr",
-    "clickerp_roles.role_hr_manager",
-    "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply_manager"
+    "hr.group_hr_user",
+    "base.group_system",
+    "account.group_account_invoice",
+    "clickerp_roles.group_business_view"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "active",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Satu pelamar berstatus Wawancara di Semua Aplikasi, lalu pay run untuk bulan yang belum pernah dibuat.",
+   "last_verified_at": "2026-12-26",
    "menu_paths": [
     "Perekrutan ▸ Lamaran ▸ Semua Aplikasi",
     "Karyawan ▸ Manajemen",
     "Pengaturan ▸ ClickERP ▸ Pengguna & Peran",
     "Sign ▸ Templat",
-    "Payroll ▸ Slip Gaji ▸ Mulai Pay Run",
-    "Keuangan & Akuntansi ▸ Vendor ▸ Pembayaran Batch"
+    "Payroll ▸ Slip Gaji ▸ Pay Run",
+    "Persetujuan ▸ Manajer ▸ Persetujuan untuk Ditinjau",
+    "Payroll ▸ Slip Gaji ▸ Mulai Pay Run"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "e2e l2 01 pelamar diterima sampai menerima gaji pertama data diketik ulang di tiap bagian lalu karyawan baru tidak punya akun atasan atau rekening saat gajian lintas peran hr ga it digital markom manajer direksi finance ar ap tax perekrutan lamaran semua aplikasi manajemen pengaturan clickerp pengguna sign templat payroll slip mulai pay run keuangan akuntansi vendor pembayaran batch recruitment roles integrasi modul tanda tangan elektronik"
+   "deep_links": [
+    {
+     "label": "HR: Semua Aplikasi",
+     "url": "/odoo/recruitment-applications",
+     "required_permissions": [
+      "hr_recruitment.group_hr_recruitment_interviewer",
+      "hr_recruitment.group_hr_recruitment_user"
+     ],
+     "menu_xmlid": "hr_recruitment.menu_crm_case_categ_all_app",
+     "action_xmlid": "hr_recruitment.crm_case_categ0_act_job"
+    },
+    {
+     "label": "HR: Karyawan",
+     "url": "/odoo/employees",
+     "required_permissions": [
+      "hr.group_hr_user"
+     ],
+     "menu_xmlid": "hr.menu_hr_employee_payroll",
+     "action_xmlid": "hr.open_view_employee_list_my"
+    },
+    {
+     "label": "Administrator: Pengguna & Peran",
+     "url": "/odoo/users",
+     "required_permissions": [
+      "base.group_system"
+     ],
+     "menu_xmlid": "base.menu_action_res_users",
+     "action_xmlid": "base.action_res_users"
+    },
+    {
+     "label": "HR: Templat Tanda Tangan",
+     "url": "/odoo/action-clickerp_sign.action_template",
+     "required_permissions": [
+      "clickerp_sign.group_sign_user"
+     ],
+     "menu_xmlid": "clickerp_sign.menu_templates",
+     "action_xmlid": "clickerp_sign.action_template"
+    },
+    {
+     "label": "HR: Pay Run",
+     "url": "/odoo/action-clickerp_payroll.action_payslip_run",
+     "required_permissions": [
+      "clickerp_payroll.group_payroll_user",
+      "clickerp_roles.group_business_view"
+     ],
+     "menu_xmlid": "clickerp_payroll.menu_payroll_runs",
+     "action_xmlid": "clickerp_payroll.action_payslip_run"
+    },
+    {
+     "label": "Direksi: Persetujuan untuk Ditinjau",
+     "url": "/odoo/action-clickerp_approvals.action_request_review",
+     "required_permissions": [
+      "base.group_user"
+     ],
+     "menu_xmlid": "clickerp_approvals.menu_review",
+     "action_xmlid": "clickerp_approvals.action_request_review"
+    }
+   ],
+   "friction": {
+    "friction_level": "high_friction",
+    "current_step_count": 15,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-EMP-04",
+     "FRIC-EMP-02"
+    ]
+   },
+   "searchable_text": "e2e l2 01 pelamar diterima sampai menerima gaji pertama data diketik ulang di tiap bagian lalu karyawan baru tidak punya akun atasan atau rekening saat gajian satu orang diikuti dari lamaran kontrak dan kerja gajinya ditransfer tahu apa yang harus diisi sebelum menyerahkan lintas peran hr ga it digital markom manajer direksi finance ar ap tax payroll perekrutan semua aplikasi manajemen pengaturan clickerp pengguna sign templat slip pay run persetujuan untuk ditinjau mulai recruitment roles integrasi modul tanda tangan elektronik tugasnya alur ini staf memproses melengkapi menjalankan administrator membuat memilih perannya menyetujui akuntan mengunggah berkas transfer ke bank memosting jurnal dipakai seorang hasil akhirnya ia bisa bekerja hari dengan jumlah benar teknisi tanggal 7 datanya sudah ada tetapi rekeningnya dicari slipnya terlanjur dibuat nol namanya ikut menunggu menghitung keuangan kedua pilih masih tahap wawancara ikuti langkah 1 6 bulan belum pernah akan menghasilkan ganda siapkan selesai undangan permintaan dikirim lewat email server tanpa keluar keduanya buka lamarannya geser tahapnya ditandatangani 2 klik buat nama kontak pribadi jabatan departemen terbawa 3 tab isi langsungnya juga kerjanya 4 penggajian dasar status ptkp npwp bpjs 5 banknya menu tiga titik formulir itu minta perjanjian pihak kirim estafet sampaikan melihat tombol undang karyawannya 8 akunnya centang kartu sesuai pekerjaannya pastikan masuk pesan terkirim saja cukup 9 daftar rencana peluncuran onboarding jadwal tugas penyiapannya penanggung jawab masing 10 periode tiba struktur lanjutkan 11 periksa pokoknya pph 12 pengajuannya 13 totalnya setujui 14 kembali validasi bayar unduh serahkan transfernya draf 15 unggah berkasnya posting sengaja menyimpannya jadi mengisinya sekali hanya menentukan boleh dilihat seseorang tengah dihitung menurut harinya hitungannya memakai salah langsung mengubah divalidasi disetujui penyusunnya memutuskan sendiri pembayaran sebagai supaya memeriksanya menjadi angka laporan terjadi penyebab dilakukan terakhir bernilai hitung kosong terpisah dashboard berikutnya muncul dibuatkan hapus sebelumnya dicontoh strukturnya isian wajib menolak memeriksa mengirim kata sandi jangan pertamanya berstatus dibayar diposting oleh"
   },
   {
    "id": "E2E-L3-01",
    "title": "Ready + indent: syarat khusus, PO impor, kirim parsial, pelunasan",
-   "summary": "Sebagian barang siap kirim dan sebagian diimpor; tiap bagian memegang jadwal dan tagihan berbeda.",
+   "summary": "Satu pesanan berisi barang siap dan barang impor. Ikuti syarat khususnya, uang muka, PO, dua kali kirim, sampai faktur akhirnya lunas.",
    "problem": "Sebagian barang siap kirim dan sebagian diimpor; tiap bagian memegang jadwal dan tagihan berbeda.",
    "primary_role": "end-to-end",
    "related_roles": [
@@ -5741,29 +5808,30 @@
     "stock",
     "account"
    ],
-   "tags": [],
+   "tags": [
+    "ready",
+    "indent",
+    "uang muka",
+    "DP",
+    "kirim sebagian",
+    "backorder",
+    "impor"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_accountant",
-    "clickerp_roles.role_admin",
-    "clickerp_roles.role_director",
-    "clickerp_roles.role_finance_manager",
-    "clickerp_roles.role_hr_manager",
-    "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_sales",
-    "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply",
-    "clickerp_roles.role_supply_manager",
-    "clickerp_roles.role_warehouse"
+    "sales_team.group_sale_salesman",
+    "purchase.group_purchase_user",
+    "stock.group_stock_user",
+    "account.group_account_invoice",
+    "clickerp_roles.group_business_view"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "partial",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Penawaran dengan satu barang bertanda Ready dan satu bertanda Indent, untuk pelanggan yang meminta tempo lebih panjang dari biasanya.",
+   "last_verified_at": "2026-12-26",
    "menu_paths": [
     "Penjualan ▸ Order ▸ Penawaran",
     "Penjualan ▸ Order ▸ Pengajuan Syarat Khusus",
@@ -5773,9 +5841,93 @@
     "Keuangan & Akuntansi ▸ Pelanggan ▸ Faktur",
     "Keuangan & Akuntansi ▸ Pelanggan ▸ Pembayaran"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "e2e l3 01 ready indent syarat khusus po impor kirim parsial pelunasan sebagian barang siap dan diimpor tiap bagian memegang jadwal tagihan berbeda lintas peran sales b2b industri manajer direksi purchasing sourcing gudang logistik finance ar ap tax penjualan order penawaran pengajuan pembelian inventaris overview keuangan akuntansi pelanggan faktur pembayaran clickerp quotation sale control stock purchase account kendali and warehouse management penagihan"
+   "deep_links": [
+    {
+     "label": "Sales: Penawaran",
+     "url": "/odoo/sales",
+     "required_permissions": [
+      "clickerp_roles.group_business_view",
+      "sales_team.group_sale_salesman"
+     ],
+     "menu_xmlid": "sale.menu_sale_quotations",
+     "action_xmlid": "sale.action_quotations_with_onboarding"
+    },
+    {
+     "label": "Penyetuju: Pengajuan Syarat Khusus",
+     "url": "/odoo/action-clickerp_sale_control.action_exception",
+     "required_permissions": [
+      "clickerp_roles.group_business_view",
+      "clickerp_sale_control.group_terms_approver",
+      "sales_team.group_sale_salesman"
+     ],
+     "menu_xmlid": "clickerp_sale_control.menu_exception",
+     "action_xmlid": "clickerp_sale_control.action_exception"
+    },
+    {
+     "label": "Sales: Order",
+     "url": "/odoo/orders",
+     "required_permissions": [
+      "clickerp_roles.group_business_view",
+      "sales_team.group_sale_salesman"
+     ],
+     "menu_xmlid": "sale.menu_sale_order",
+     "action_xmlid": "sale.action_orders"
+    },
+    {
+     "label": "Pembelian: Order Pembelian",
+     "url": "/odoo/purchase-orders",
+     "required_permissions": [
+      "clickerp_roles.group_business_view",
+      "purchase.group_purchase_manager",
+      "purchase.group_purchase_user"
+     ],
+     "menu_xmlid": "purchase.menu_purchase_form_action",
+     "action_xmlid": "purchase.purchase_form_action"
+    },
+    {
+     "label": "Gudang: Overview",
+     "url": "/odoo/inventory",
+     "required_permissions": [
+      "clickerp_roles.group_business_view",
+      "stock.group_stock_manager",
+      "stock.group_stock_user"
+     ],
+     "menu_xmlid": "stock.stock_picking_type_menu",
+     "action_xmlid": "stock.stock_picking_type_action"
+    },
+    {
+     "label": "Keuangan: Faktur",
+     "url": "/odoo/customer-invoices",
+     "required_permissions": [
+      "account.group_account_invoice",
+      "account.group_account_readonly"
+     ],
+     "menu_xmlid": "account.menu_action_move_out_invoice_type",
+     "action_xmlid": "account.action_move_out_invoice"
+    },
+    {
+     "label": "Keuangan: Pembayaran",
+     "url": "/odoo/customer-payments",
+     "required_permissions": [
+      "account.group_account_invoice",
+      "account.group_account_readonly"
+     ],
+     "menu_xmlid": "account.menu_action_account_payments_receivable",
+     "action_xmlid": "account.action_account_payments"
+    }
+   ],
+   "friction": {
+    "friction_level": "high_friction",
+    "current_step_count": 15,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-DP-01",
+     "FRIC-DP-02",
+     "FRIC-SO-02",
+     "FRIC-SO-09"
+    ]
+   },
+   "searchable_text": "e2e l3 01 ready indent syarat khusus po impor kirim parsial pelunasan sebagian barang siap dan diimpor tiap bagian memegang jadwal tagihan berbeda satu pesanan berisi ikuti khususnya uang muka dua kali sampai faktur akhirnya lunas lintas peran sales b2b industri manajer direksi purchasing sourcing gudang logistik finance ar ap tax dp backorder penjualan order penawaran pengajuan pembelian inventaris overview keuangan akuntansi pelanggan pembayaran clickerp quotation sale control stock purchase account kendali and warehouse management penagihan tugasnya di alur ini staf menyusun meminta menagih mengabari penyetuju memutuskan tempo atau luar batas akuntan memosting mencatat memesan ke pemasok mengirim dalam tahap menerima dipakai saat yang ada harus hasil pengiriman sisanya semua tertaut sebuah pabrik alat rak lain perlu sebulan dari mereka minta 60 hari bersedia membayar menjanjikan tanggal untuk semuanya menunggu kabar lengkap tidak tahu mana sudah ditagih buat bertanda pilih termin lebih panjang biasanya supaya muncul siapkan akun 1 susun penawarannya tanda terisi stok tulis lama baris barangnya 2 bila pita permintaan persetujuan klik ajukan alasannya estafet pengajuannya masuk belum bisa dikirim dikonfirmasi 3 baca alasan nilai temponya lalu setujui tolak 4 setelah setuju konfirmasi 5 persentase isi persennya drafnya mukanya masih draf 6 buka itu ganti menjadi kontan 7 uangnya bayar kabari bahwa diterima sebut nomor nama nya karena membuka 8 indentnya sumber dengan riwayat 9 sesuaikan perkiraan kedatangan janji 10 pastikan hanya jumlahnya validasi 11 jendela berangkat punya sendiri 12 datang periksa mutunya penerimaannya langsung dipesankan sisa 13 pemberitahuan otomatis 14 pesanannya biasa dikurangkan 15 pelunasannya tertahan diputuskan tombol menolak mendahului keputusan ikut tertagih selalu berikutnya jadi jangan menguranginya lagi tangan menjaga kiriman memilih berarti dianggap batal nilainya atas sebelum terjadi penyebab dilakukan baru jatuh berminggu minggu mewarisi mengganti terminnya terbayar terbagi misalnya 30 70 sehingga pembagiannya pakai awal teks jendelanya ditutup terburu buru beri berakhir akses eror dipegang namanya tertulis biru pemegangnya admin membuat fakturnya harga beli lihat tersedianya ikon pada membatalkan impornya berjalan hubungi mengubah mungkin disetujui dipesan menyebut kedua berstatus selesai jumlah seluruh sama"
   },
   {
    "id": "E2E-L3-02",
@@ -5916,7 +6068,7 @@
   {
    "id": "E2E-L3-03",
    "title": "Kapal terlambat dua minggu: dari pemasok sampai pelanggan dan kurs tagihan",
-   "summary": "Pemasok mengabari barang mundur, tetapi penjualan baru tahu saat pelanggan menagih janji.",
+   "summary": "Pemasok mengabari barang mundur dua minggu. Satu tanggal diubah di pembelian, lalu gudang, pelanggan, dan kurs tagihannya disesuaikan.",
    "problem": "Pemasok mengabari barang mundur, tetapi penjualan baru tahu saat pelanggan menagih janji.",
    "primary_role": "end-to-end",
    "related_roles": [
@@ -5935,39 +6087,117 @@
     "clickerp_insights",
     "clickerp_currency_rate"
    ],
-   "tags": [],
+   "tags": [
+    "terlambat",
+    "impor",
+    "kapal",
+    "jadwal kirim",
+    "kurs",
+    "dolar",
+    "pemasok"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_accountant",
-    "clickerp_roles.role_finance_manager",
-    "clickerp_roles.role_sales",
-    "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_supply",
-    "clickerp_roles.role_supply_manager",
-    "clickerp_roles.role_warehouse"
+    "purchase.group_purchase_user",
+    "sales_team.group_sale_salesman",
+    "stock.group_stock_user",
+    "account.group_account_invoice",
+    "clickerp_roles.group_business_view"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "partial",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Order pembelian dalam dolar yang belum diterima, dan pesanan pelanggan yang menunggu barangnya.",
+   "last_verified_at": "2026-12-26",
    "menu_paths": [
     "Pembelian ▸ Order ▸ Order Pembelian",
     "Inventaris ▸ Operasi ▸ Transfer ▸ Penerimaan",
+    "Inventaris ▸ Operasi ▸ Transfer ▸ Pengiriman",
     "Penjualan ▸ Order ▸ Order",
     "Insights ▸ Rekomendasi",
     "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "e2e l3 03 kapal terlambat dua minggu dari pemasok sampai pelanggan dan kurs tagihan mengabari barang mundur tetapi penjualan baru tahu saat menagih janji lintas peran purchasing sourcing gudang logistik sales b2b industri finance ar ap tax pembelian order inventaris operasi transfer penerimaan insights rekomendasi keuangan akuntansi vendor purchase stock sale clickerp currency rate otomatis"
+   "deep_links": [
+    {
+     "label": "Pembelian: Order Pembelian",
+     "url": "/odoo/purchase-orders",
+     "required_permissions": [
+      "clickerp_roles.group_business_view",
+      "purchase.group_purchase_manager",
+      "purchase.group_purchase_user"
+     ],
+     "menu_xmlid": "purchase.menu_purchase_form_action",
+     "action_xmlid": "purchase.purchase_form_action"
+    },
+    {
+     "label": "Gudang: Penerimaan",
+     "url": "/odoo/action-stock.method_action_picking_tree_incoming",
+     "required_permissions": [
+      "clickerp_roles.group_business_view",
+      "stock.group_stock_manager",
+      "stock.group_stock_user"
+     ],
+     "menu_xmlid": "stock.in_picking",
+     "action_xmlid": "stock.method_action_picking_tree_incoming"
+    },
+    {
+     "label": "Gudang: Pengiriman",
+     "url": "/odoo/action-stock.method_action_picking_tree_outgoing",
+     "required_permissions": [
+      "clickerp_roles.group_business_view",
+      "stock.group_stock_manager",
+      "stock.group_stock_user"
+     ],
+     "menu_xmlid": "stock.out_picking",
+     "action_xmlid": "stock.method_action_picking_tree_outgoing"
+    },
+    {
+     "label": "Sales: Order",
+     "url": "/odoo/orders",
+     "required_permissions": [
+      "clickerp_roles.group_business_view",
+      "sales_team.group_sale_salesman"
+     ],
+     "menu_xmlid": "sale.menu_sale_order",
+     "action_xmlid": "sale.action_orders"
+    },
+    {
+     "label": "Semua: Rekomendasi",
+     "url": "/odoo/action-clickerp_insights.action_page_inbox",
+     "required_permissions": [
+      "base.group_user"
+     ],
+     "menu_xmlid": "clickerp_insights.menu_inbox",
+     "action_xmlid": "clickerp_insights.action_page_inbox"
+    },
+    {
+     "label": "Keuangan: Tagihan",
+     "url": "/odoo/vendor-bills",
+     "required_permissions": [
+      "account.group_account_invoice",
+      "account.group_account_readonly"
+     ],
+     "menu_xmlid": "account.menu_action_move_in_invoice_type",
+     "action_xmlid": "account.action_move_in_invoice"
+    }
+   ],
+   "friction": {
+    "friction_level": "high_friction",
+    "current_step_count": 13,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-SO-05",
+     "FRIC-BANK-01"
+    ]
+   },
+   "searchable_text": "e2e l3 03 kapal terlambat dua minggu dari pemasok sampai pelanggan dan kurs tagihan mengabari barang mundur tetapi penjualan baru tahu saat menagih janji satu tanggal diubah di pembelian lalu gudang tagihannya disesuaikan lintas peran purchasing sourcing logistik sales b2b industri finance ar ap tax impor jadwal kirim dolar order inventaris operasi transfer penerimaan pengiriman insights rekomendasi keuangan akuntansi vendor purchase stock sale clickerp currency rate otomatis tugasnya alur ini staf mengubah perkiraan datang memberi siapa yang terdampak menyesuaikan menerima barangnya akuntan mencatat dengan benar membayarnya dipakai hasil akhirnya semua memakai sama lebih dulu selisih kursnya tercatat agen pelayaran menulis bahwa membacanya melanjutkan pekerjaan lain sepuluh hari kemudian itu masih menjadwalkan pengirimannya sudah bergerak sejak dibuat cari dalam belum diterima catat pesanan isian sumber undurkan kedatangan empat belas bandingkan tanggalnya untuk melihat bayar pada berbeda 1 buka pembeliannya ubah ke ikut berubah 2 unggah kabar tertulis riwayat 3 lihat nomor nama nya kabari juga estafet sebut lama tidak diberi 4 pesanannya klik ikon stok baris tersedia 5 hubungi sebelum lewat tawarkan sebagian bila ada siap 6 setelah setuju tenggat kerjanya 7 terjadwal 8 periksa mutunya validasi penerimaannya 9 jadi boleh 10 buat serahkan dokumen draf 11 isi sesuai rupiahnya mengikuti 12 cocokkan nilai dolarnya konfirmasi 13 dibayar pembayaran sebenarnya dicatat sendiri menggerakkan jangan hanya mengubahnya sengaja adalah keputusan bicara membantu bukan pengganti halaman menampilkan peringatan kurang muncul kirimnya dekat wajar memesan antara masuk akun harga terjadi penyebab dilakukan perubahan dikirim jadikan langkah kebiasaan bisa membuka sampaikan admin ia pemegang rupiah salah kembalikan perbaiki lagi mutasi rekening dicocokkan layar rekonsiliasi mendukung pembayarannya koran secara manual mau menunggu jalan atau membatalkan tanpa bertanya sejalan dikabari tersimpan lunas"
   },
   {
    "id": "E2E-L3-04",
    "title": "Alat cacat kembali dari pelanggan: retur, nota kredit, lalu klaim pemasok",
-   "summary": "Barang sudah kembali, tetapi nota kredit dan klaim ke pemasok terlupa karena dibuat terpisah.",
+   "summary": "Alat rusak kembali dari pelanggan. Ikuti retur, pemeriksaan, karantina, nota kredit, sampai pemasok mengakui klaimnya.",
    "problem": "Barang sudah kembali, tetapi nota kredit dan klaim ke pemasok terlupa karena dibuat terpisah.",
    "primary_role": "end-to-end",
    "related_roles": [
@@ -5987,51 +6217,126 @@
     "account",
     "purchase"
    ],
-   "tags": [],
+   "tags": [
+    "retur",
+    "barang cacat",
+    "nota kredit",
+    "karantina",
+    "klaim pemasok",
+    "garansi"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_accountant",
-    "clickerp_roles.role_finance_manager",
-    "clickerp_roles.role_production",
-    "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_sales_admin",
-    "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service",
-    "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply",
-    "clickerp_roles.role_supply_manager",
-    "clickerp_roles.role_warehouse"
+    "clickerp_helpdesk.group_helpdesk_user",
+    "stock.group_stock_user",
+    "sales_team.group_sale_salesman",
+    "account.group_account_invoice",
+    "clickerp_roles.group_business_view"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "partial",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Pengiriman alat kualitas air yang sudah selesai dan difakturkan, dengan barang yang dibeli lewat order pembelian.",
+   "last_verified_at": "2026-12-26",
    "menu_paths": [
-    "Helpdesk ▸ Tiket ▸ Semua Tiket",
     "Inventaris ▸ Operasi ▸ Transfer ▸ Pengiriman",
+    "Inventaris ▸ Operasi ▸ Transfer ▸ Penerimaan",
     "Mutu ▸ Kontrol ▸ Peringatan Mutu",
+    "Penjualan ▸ Order ▸ Order",
     "Keuangan & Akuntansi ▸ Pelanggan ▸ Nota Kredit",
-    "Keuangan & Akuntansi ▸ Vendor ▸ Pengembalian"
+    "Keuangan & Akuntansi ▸ Vendor ▸ Pengembalian",
+    "Helpdesk ▸ Tiket ▸ Semua Tiket"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "e2e l3 04 alat cacat kembali dari pelanggan retur nota kredit lalu klaim pemasok barang sudah tetapi dan ke terlupa karena dibuat terpisah lintas peran admin sales cs gudang logistik teknisi qc kalibrasi finance ar ap tax purchasing sourcing helpdesk tiket semua inventaris operasi transfer pengiriman mutu kontrol peringatan keuangan akuntansi vendor pengembalian clickerp stock quality account purchase penagihan"
+   "deep_links": [
+    {
+     "label": "Gudang: Pengiriman",
+     "url": "/odoo/action-stock.method_action_picking_tree_outgoing",
+     "required_permissions": [
+      "clickerp_roles.group_business_view",
+      "stock.group_stock_manager",
+      "stock.group_stock_user"
+     ],
+     "menu_xmlid": "stock.out_picking",
+     "action_xmlid": "stock.method_action_picking_tree_outgoing"
+    },
+    {
+     "label": "Gudang: Penerimaan",
+     "url": "/odoo/action-stock.method_action_picking_tree_incoming",
+     "required_permissions": [
+      "clickerp_roles.group_business_view",
+      "stock.group_stock_manager",
+      "stock.group_stock_user"
+     ],
+     "menu_xmlid": "stock.in_picking",
+     "action_xmlid": "stock.method_action_picking_tree_incoming"
+    },
+    {
+     "label": "Mutu: Peringatan Mutu",
+     "url": "/odoo/action-clickerp_quality.action_quality_alert",
+     "required_permissions": [
+      "clickerp_quality.group_quality_user",
+      "clickerp_roles.group_business_view",
+      "mrp.group_mrp_user",
+      "stock.group_stock_user"
+     ],
+     "menu_xmlid": "clickerp_quality.menu_quality_alert",
+     "action_xmlid": "clickerp_quality.action_quality_alert"
+    },
+    {
+     "label": "Sales: Order",
+     "url": "/odoo/orders",
+     "required_permissions": [
+      "clickerp_roles.group_business_view",
+      "sales_team.group_sale_salesman"
+     ],
+     "menu_xmlid": "sale.menu_sale_order",
+     "action_xmlid": "sale.action_orders"
+    },
+    {
+     "label": "Keuangan: Nota Kredit",
+     "url": "/odoo/customer-credit-notes",
+     "required_permissions": [
+      "account.group_account_invoice",
+      "account.group_account_readonly"
+     ],
+     "menu_xmlid": "account.menu_action_move_out_refund_type",
+     "action_xmlid": "account.action_move_out_refund_type_non_legacy"
+    },
+    {
+     "label": "Keuangan: Pengembalian Vendor",
+     "url": "/odoo/vendor-refunds",
+     "required_permissions": [
+      "account.group_account_invoice",
+      "account.group_account_readonly"
+     ],
+     "menu_xmlid": "account.menu_action_move_in_refund_type",
+     "action_xmlid": "account.action_move_in_refund_type"
+    }
+   ],
+   "friction": {
+    "friction_level": "high_friction",
+    "current_step_count": 15,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-RET-01",
+     "FRIC-RET-02"
+    ]
+   },
+   "searchable_text": "e2e l3 04 alat cacat kembali dari pelanggan retur nota kredit lalu klaim pemasok barang sudah tetapi dan ke terlupa karena dibuat terpisah rusak ikuti pemeriksaan karantina sampai mengakui klaimnya lintas peran admin sales cs gudang logistik teknisi qc kalibrasi finance ar ap tax purchasing sourcing garansi inventaris operasi transfer pengiriman penerimaan mutu kontrol peringatan penjualan order keuangan akuntansi vendor pengembalian helpdesk tiket semua clickerp stock quality account purchase penagihan tugasnya di alur ini agen layanan mencatat keluhan mengabari selesai staf menerima memeriksanya membuat pesanannya manajer melepas mengirimnya akuntan memosting dipakai saat yang dikirim ternyata hasil akhirnya uang tidak pernah masuk stok jual mengurangi tagihannya laboratorium mengembalikan satu layarnya mati menerimanya menaruhnya rak sebulan kemudian masih ditagih penuh cacatnya hampir terkirim lain batas lewat tiap bagian mengira mengurusnya pilih kategori kualitas air difakturkan hanya otomatis meminta unit saja supaya terlihat bahwa kreditnya mengikuti jumlah untuk penerimaannya bisa ditelusuri pembelian 1 buat tulis nomor pesanan nama seri gejalanya judul isi estafet sebut tiketnya membuka 2 buka aslinya klik 3 benar hapus baris ikut kembalikan 4 tandai sebagai to do mutunya 5 temuannya catatan gagal sendiri 6 validasi jendela masukkan barangnya diterima jadi boleh 7 faktur hasilnya draf dengan diretur menunggu diperiksa 8 cocokkan jumlahnya konfirmasi 9 bila uangnya dikembalikan bayar dipotongkan belum lunas urusan sekarang 10 pastikan secara tertulis simpan buktinya 11 lepas alasannya misalnya 12 pada hari sama pemeriksaannya pembeliannya 13 baru terisi sebanyak 14 tanggal sesuai dokumen langkah 15 kabari tutup diam menjadi menahannya melepasnya alasan tombol memuat seluruh pakai pembatalan mengambil utama bukan itu dilepas dulu keduanya lama menahan terjadi penyebab dilakukan ada luar diatur wajib jangan langsung returnya transfernya tertahan dicatat pemeriksanya berperan supervisor produksi memvalidasi keluar menekan setelah bercampur baik jeda antara terlalu lakukan berurutan beri tanda haknya minta banyak mengisi ganti tagihan ordernya seperti mengirim pengganti tetap penggantinya menolak bukti kurang atau biarkan memutuskan diperbaiki dibuang tersedia dibayar keputusan ditutup dikabari"
   },
   {
    "id": "E2E-L3-05",
    "title": "Permintaan yang sering tak terpenuhi: dari pemasok sampai konten dan penawaran",
-   "summary": "Beberapa pelanggan meminta alat yang sama, tetapi belum ada produknya dan permintaan mereka tercecer.",
+   "summary": "Beberapa pelanggan meminta alat yang sama dan belum ada produknya. Satu pencarian menjawab semuanya, lalu produknya ditawarkan dan ditulis.",
    "problem": "Beberapa pelanggan meminta alat yang sama, tetapi belum ada produknya dan permintaan mereka tercecer.",
    "primary_role": "end-to-end",
    "related_roles": [
     "sales-b2b",
     "purchasing",
     "teknisi-qc",
-    "it-markom",
-    "sales-b2b"
+    "it-markom"
    ],
    "department": "Lintas departemen",
    "level": "L3",
@@ -6045,43 +6350,158 @@
     "clickerp_pi_analytics",
     "sale"
    ],
-   "tags": [],
+   "tags": [
+    "permintaan berulang",
+    "discovery",
+    "produk baru",
+    "konten",
+    "dossier",
+    "tak terpenuhi"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_admin",
-    "clickerp_roles.role_production",
-    "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_sales",
-    "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service",
-    "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply",
-    "clickerp_roles.role_supply_manager"
+    "clickerp_pi_core.group_pi_user"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "partial",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Dua inquiry dari pelanggan berbeda yang meminta nama alat yang sama dan belum terdaftar.",
+   "last_verified_at": "2026-12-26",
    "menu_paths": [
     "Produk Intelijen ▸ Inquiry ▸ Permintaan Tak Terpenuhi",
+    "Produk Intelijen ▸ Inquiry ▸ Ruang Kerja Inquiry",
+    "Produk Intelijen ▸ Analitik ▸ Permintaan",
     "Produk Intelijen ▸ Sourcing ▸ Permintaan Discovery",
+    "Produk Intelijen ▸ Produk ▸ Kandidat Produk",
     "Produk Intelijen ▸ Produk ▸ Verifikasi Teknis",
     "Produk Intelijen ▸ Produk ▸ Dossier Produk",
+    "Produk Intelijen ▸ Komersial ▸ Versi Penawaran",
     "Produk Intelijen ▸ Konten ▸ Ide Konten",
-    "Produk Intelijen ▸ Inquiry ▸ Ruang Kerja Inquiry",
+    "Produk Intelijen ▸ Konten ▸ Konten",
+    "Produk Intelijen ▸ Konten ▸ Antrean Publikasi",
     "Penjualan ▸ Order ▸ Penawaran"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "e2e l3 05 permintaan yang sering tak terpenuhi dari pemasok sampai konten dan penawaran beberapa pelanggan meminta alat sama tetapi belum ada produknya mereka tercecer lintas peran sales b2b industri purchasing sourcing teknisi qc kalibrasi it digital markom produk intelijen inquiry discovery verifikasi teknis dossier ide ruang kerja penjualan order clickerp pi core content analytics sale product intelligence biaya inti 360 kehadiran analitik"
+   "deep_links": [
+    {
+     "label": "Sales: Permintaan Tak Terpenuhi",
+     "url": "/odoo/action-clickerp_pi_inquiry.action_pi_unmet",
+     "required_permissions": [
+      "clickerp_pi_core.group_pi_user"
+     ],
+     "menu_xmlid": "clickerp_pi_inquiry.menu_pi_unmet",
+     "action_xmlid": "clickerp_pi_inquiry.action_pi_unmet"
+    },
+    {
+     "label": "Sales: Ruang Kerja Inquiry",
+     "url": "/odoo/action-clickerp_pi_inquiry.action_pi_workspace",
+     "required_permissions": [
+      "clickerp_pi_core.group_pi_user"
+     ],
+     "menu_xmlid": "clickerp_pi_inquiry.menu_pi_workspace",
+     "action_xmlid": "clickerp_pi_inquiry.action_pi_workspace"
+    },
+    {
+     "label": "Pembelian: Analitik Permintaan",
+     "url": "/odoo/action-clickerp_pi_analytics.action_pi_analytics_demand",
+     "required_permissions": [
+      "clickerp_pi_core.group_pi_product_admin",
+      "clickerp_pi_core.group_pi_purchasing",
+      "clickerp_pi_core.group_pi_sales"
+     ],
+     "menu_xmlid": "clickerp_pi_analytics.menu_pi_analytics_demand",
+     "action_xmlid": "clickerp_pi_analytics.action_pi_analytics_demand"
+    },
+    {
+     "label": "Pembelian: Permintaan Discovery",
+     "url": "/odoo/action-clickerp_pi_sourcing.action_pi_discovery",
+     "required_permissions": [
+      "clickerp_pi_core.group_pi_user"
+     ],
+     "menu_xmlid": "clickerp_pi_sourcing.menu_pi_discovery",
+     "action_xmlid": "clickerp_pi_sourcing.action_pi_discovery"
+    },
+    {
+     "label": "Admin Produk: Kandidat Produk",
+     "url": "/odoo/action-clickerp_pi_core.action_pi_candidates",
+     "required_permissions": [
+      "clickerp_pi_core.group_pi_user"
+     ],
+     "menu_xmlid": "clickerp_pi_core.menu_pi_candidates",
+     "action_xmlid": "clickerp_pi_core.action_pi_candidates"
+    },
+    {
+     "label": "Verifikator: Verifikasi Teknis",
+     "url": "/odoo/action-clickerp_pi_core.action_pi_verification",
+     "required_permissions": [
+      "clickerp_pi_core.group_pi_user"
+     ],
+     "menu_xmlid": "clickerp_pi_core.menu_pi_verification",
+     "action_xmlid": "clickerp_pi_core.action_pi_verification"
+    },
+    {
+     "label": "Admin Produk: Dossier Produk",
+     "url": "/odoo/action-clickerp_pi_dossier.action_pi_dossier_products",
+     "required_permissions": [
+      "clickerp_pi_core.group_pi_user"
+     ],
+     "menu_xmlid": "clickerp_pi_dossier.menu_pi_dossier",
+     "action_xmlid": "clickerp_pi_dossier.action_pi_dossier_products"
+    },
+    {
+     "label": "Pembelian: Versi Penawaran",
+     "url": "/odoo/action-clickerp_pi_core.action_pi_version",
+     "required_permissions": [
+      "clickerp_pi_core.group_pi_user"
+     ],
+     "menu_xmlid": "clickerp_pi_core.menu_pi_version",
+     "action_xmlid": "clickerp_pi_core.action_pi_version"
+    },
+    {
+     "label": "Konten: Ide Konten",
+     "url": "/odoo/action-clickerp_pi_content.action_pi_content_idea_wizard",
+     "required_permissions": [
+      "clickerp_pi_core.group_pi_content"
+     ],
+     "menu_xmlid": "clickerp_pi_content.menu_pi_content_idea",
+     "action_xmlid": "clickerp_pi_content.action_pi_content_idea_wizard"
+    },
+    {
+     "label": "Konten: Konten",
+     "url": "/odoo/action-clickerp_pi_content.action_pi_content",
+     "required_permissions": [
+      "clickerp_pi_core.group_pi_user"
+     ],
+     "menu_xmlid": "clickerp_pi_content.menu_pi_content_all",
+     "action_xmlid": "clickerp_pi_content.action_pi_content"
+    },
+    {
+     "label": "Konten: Antrean Publikasi",
+     "url": "/odoo/action-clickerp_pi_content.action_pi_publication_queue",
+     "required_permissions": [
+      "clickerp_pi_core.group_pi_user"
+     ],
+     "menu_xmlid": "clickerp_pi_content.menu_pi_content_queue",
+     "action_xmlid": "clickerp_pi_content.action_pi_publication_queue"
+    }
+   ],
+   "friction": {
+    "friction_level": "high_friction",
+    "current_step_count": 19,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-PI-01",
+     "FRIC-PI-02",
+     "FRIC-WEB-01"
+    ]
+   },
+   "searchable_text": "e2e l3 05 permintaan yang sering tak terpenuhi dari pemasok sampai konten dan penawaran beberapa pelanggan meminta alat sama tetapi belum ada produknya mereka tercecer satu pencarian menjawab semuanya lalu ditawarkan ditulis lintas peran sales b2b industri purchasing sourcing teknisi qc kalibrasi it digital markom berulang discovery produk baru dossier intelijen inquiry ruang kerja analitik kandidat verifikasi teknis komersial versi ide antrean publikasi penjualan order clickerp pi core content analytics sale product intelligence biaya inti 360 kehadiran tugasnya di alur ini staf mencatat dengan nama seragam menawarkan pembelian mencari sekali untuk semua peminta admin membuat menyetujui mengaktifkan verifikator memastikan alatnya memenuhi kebutuhan penyetuju harga jual tim menulis menerbitkan halaman dipakai saat diminta kali dijual hasil akhirnya aktif setiap pertanyaan pembeli berikutnya rincian kutipan analisis terdaftar help 02 sini fokusnya kelanjutannya dalam sebulan dua menolak ukur kelembapan masing mengira itu saja tidak menjumlahkannya ketika menemukan pemasoknya pertama sudah membeli tempat lain kedua pernah dikabari akun buat berbeda tulis persis minta keduanya lihat menjadi ulangi sedikit melihat bahwa hasilnya terpisah penggabungan pencocokan ulang dikerjakan oleh pekerjaan terjadwal server latihan terjadwalnya dimatikan langkah berjalan 1 merek model selengkap mungkin klik cocokkan 2 bila cocok melakukan hal estafet ke digabung lengkap asalnya 3 buka tabel barang dahulukan paling besar nilainya 4 permintaannya mulai cari 5 setelah kandidatnya 6 isi simpan 7 tab perbandingan tambahkan ditemukan menunggu 8 bandingkan spesifikasinya catatannya nyatakan lulus 9 ajukan tinjauan setujui aktifkan 10 lengkapi spesifikasi aplikasi tanya jawabnya bahan 11 pilih selesaikan 12 berisi masa berlaku persetujuan pengajuannya masuk ditinjau 13 periksa terhadap biayanya mengabari nya dicocokkan pemberitahuan 14 pada 15 cepat harganya kirim sebut diajukan 16 centang sesuai 17 kerangkanya diverifikasi 18 manajer website tanggalnya jadwalkan 19 terbitkan tempel alamat halamannya catat terbit memakai terhitung bersama bisa sebelum disetujui ramai alasan melewatinya baris siap tanpa mencegah sementara terkirim penulis tulisannya sendiri klaim diperiksa orang ditolak kecuali mengutip supaya lama tertinggal harus berada tujuannya terjadi penyebab dilakukan namanya menawarkannya membuka tiap pemiliknya sangat kecil bawaan jangan dikirim tunggu teknisnya hubungi kerangka tulisan hampir kosong diisi dossiernya lebih dulu alamatnya bukan dipilih tujuan selesai memuat jualnya berasal kontennya berstatus dibuka"
   },
   {
    "id": "E2E-L3-06",
    "title": "Sales resign: pelanggan, penawaran, dan tagihannya tidak telantar",
-   "summary": "Setelah sales keluar, pelanggan dan penawarannya tetap atas nama akun yang sudah mati dan tidak ada yang menindaklanjuti.",
+   "summary": "Seorang sales mengundurkan diri. Pelanggan, peluang, penawaran, dan tagihannya dipindahkan sebelum akunnya dimatikan, lalu gaji terakhirnya dibayar.",
    "problem": "Setelah sales keluar, pelanggan dan penawarannya tetap atas nama akun yang sudah mati dan tidak ada yang menindaklanjuti.",
    "primary_role": "end-to-end",
    "related_roles": [
@@ -6102,44 +6522,146 @@
     "clickerp_approvals",
     "clickerp_payroll"
    ],
-   "tags": [],
+   "tags": [
+    "resign",
+    "serah terima",
+    "keluar",
+    "pindah pelanggan",
+    "sales berhenti"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_accountant",
-    "clickerp_roles.role_admin",
-    "clickerp_roles.role_director",
-    "clickerp_roles.role_finance_manager",
-    "clickerp_roles.role_hr",
-    "clickerp_roles.role_hr_manager",
-    "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_sales",
-    "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply_manager"
+    "hr.group_hr_user",
+    "sales_team.group_sale_salesman",
+    "account.group_account_invoice",
+    "base.group_system",
+    "clickerp_roles.group_business_view"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "partial",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Satu sales dengan beberapa kontak, peluang terbuka, penawaran, dan faktur yang belum lunas.",
+   "last_verified_at": "2026-12-26",
    "menu_paths": [
     "Karyawan ▸ Manajemen",
     "Kontak ▸ Kontak",
     "CRM ▸ Laporan ▸ Pipeline",
     "Penjualan ▸ Order ▸ Penawaran",
+    "Penjualan ▸ Order ▸ Order",
+    "Keuangan & Akuntansi ▸ Pelanggan ▸ Faktur",
     "CRM ▸ Laporan ▸ Riwayat PJ",
-    "Payroll ▸ Slip Gaji ▸ Mulai Pay Run"
+    "Pengaturan ▸ ClickERP ▸ Pengguna & Peran",
+    "Payroll ▸ Slip Gaji ▸ Pay Run"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "e2e l3 06 sales resign pelanggan penawaran dan tagihannya tidak telantar setelah keluar penawarannya tetap atas nama akun yang sudah mati ada menindaklanjuti lintas peran hr ga it digital markom manajer direksi b2b industri finance ar ap tax karyawan manajemen kontak crm laporan pipeline penjualan order riwayat pj payroll slip gaji mulai pay run clickerp ownership sale approvals penanggung jawab persetujuan"
+   "deep_links": [
+    {
+     "label": "HR: Karyawan",
+     "url": "/odoo/employees",
+     "required_permissions": [
+      "hr.group_hr_user"
+     ],
+     "menu_xmlid": "hr.menu_hr_employee_payroll",
+     "action_xmlid": "hr.open_view_employee_list_my"
+    },
+    {
+     "label": "Manajer: Kontak",
+     "url": "/odoo/contacts",
+     "required_permissions": [
+      "base.group_partner_manager",
+      "base.group_user_regular"
+     ],
+     "menu_xmlid": "contacts.res_partner_menu_contacts",
+     "action_xmlid": "contacts.action_contacts"
+    },
+    {
+     "label": "Manajer: Pipeline",
+     "url": "/odoo/action-crm.crm_opportunity_report_action",
+     "required_permissions": [
+      "clickerp_roles.group_business_view",
+      "sales_team.group_sale_salesman"
+     ],
+     "menu_xmlid": "crm.crm_opportunity_report_menu",
+     "action_xmlid": "crm.crm_opportunity_report_action"
+    },
+    {
+     "label": "Manajer: Penawaran",
+     "url": "/odoo/sales",
+     "required_permissions": [
+      "clickerp_roles.group_business_view",
+      "sales_team.group_sale_salesman"
+     ],
+     "menu_xmlid": "sale.menu_sale_quotations",
+     "action_xmlid": "sale.action_quotations_with_onboarding"
+    },
+    {
+     "label": "Manajer: Order",
+     "url": "/odoo/orders",
+     "required_permissions": [
+      "clickerp_roles.group_business_view",
+      "sales_team.group_sale_salesman"
+     ],
+     "menu_xmlid": "sale.menu_sale_order",
+     "action_xmlid": "sale.action_orders"
+    },
+    {
+     "label": "Keuangan: Faktur",
+     "url": "/odoo/customer-invoices",
+     "required_permissions": [
+      "account.group_account_invoice",
+      "account.group_account_readonly"
+     ],
+     "menu_xmlid": "account.menu_action_move_out_invoice_type",
+     "action_xmlid": "account.action_move_out_invoice"
+    },
+    {
+     "label": "Manajer: Riwayat PJ",
+     "url": "/odoo/action-clickerp_ownership.action_ownership_history",
+     "required_permissions": [
+      "clickerp_roles.group_business_view",
+      "sales_team.group_sale_salesman"
+     ],
+     "menu_xmlid": "clickerp_ownership.menu_ownership_history",
+     "action_xmlid": "clickerp_ownership.action_ownership_history"
+    },
+    {
+     "label": "Administrator: Pengguna & Peran",
+     "url": "/odoo/users",
+     "required_permissions": [
+      "base.group_system"
+     ],
+     "menu_xmlid": "base.menu_action_res_users",
+     "action_xmlid": "base.action_res_users"
+    },
+    {
+     "label": "HR: Pay Run",
+     "url": "/odoo/action-clickerp_payroll.action_payslip_run",
+     "required_permissions": [
+      "clickerp_payroll.group_payroll_user",
+      "clickerp_roles.group_business_view"
+     ],
+     "menu_xmlid": "clickerp_payroll.menu_payroll_runs",
+     "action_xmlid": "clickerp_payroll.action_payslip_run"
+    }
+   ],
+   "friction": {
+    "friction_level": "high_friction",
+    "current_step_count": 16,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-ACT-01",
+     "FRIC-EMP-01",
+     "FRIC-EMP-03",
+     "FRIC-OWN-01"
+    ]
+   },
+   "searchable_text": "e2e l3 06 sales resign pelanggan penawaran dan tagihannya tidak telantar setelah keluar penawarannya tetap atas nama akun yang sudah mati ada menindaklanjuti seorang mengundurkan diri peluang dipindahkan sebelum akunnya dimatikan lalu gaji terakhirnya dibayar lintas peran hr ga it digital markom manajer direksi b2b industri finance ar ap tax serah terima pindah berhenti karyawan manajemen kontak crm laporan pipeline penjualan order keuangan akuntansi faktur riwayat pj pengaturan clickerp pengguna payroll slip pay run ownership sale approvals penanggung jawab persetujuan tugasnya di alur ini staf mencatat tanggal terakhir membayar memilih pengganti memindahkan pesanan akuntan belum lunas administrator memastikan perangkatnya kembali menghubungi diterimanya dipakai saat memberi hasil akhirnya setiap punya masih bekerja tagihan tak bertuan urutannya penting pindahkan pekerjaannya dulu baru akhiri pamit jumat sore hari itu juga pekan depannya dua menelepon menanyakan orang pergi daftar tindak lanjutnya hilang hampir jatuh tempo menagih pilih satu dengan pencarian penjual catat jumlah kontaknya sesudah beberapa saja lihat catatannya mengakhiri kerja sama mematikan lakukan server latihan pada sedang lain 1 beri tahu sedikitnya seminggu sebelumnya estafet ke jangan selesai 2 minta menulis janji terbukanya 3 tentukan penggantinya boleh lebih dari misalnya menurut wilayah 4 buka dalam tampilan tampilkan kolom ikon pilihan cari 5 centang kotak paling klik semua tanpa kedua hanya halaman terlihat ikut 6 sel salah baris perbarui 7 ulangi cara untuk terbuka 8 aktivitas atau tulis ulang berhak mengubah 9 saring milik ganti nya 10 pastikan pergantiannya tercatat jumlahnya masuk akal jadi diakhiri 11 karyawannya menu tiga titik akhir 12 alasan menjadi bawaannya dipecat 13 isi jadwal bila tanggalnya tiba terapkan lewat nonaktif pengakhiran diterapkan 14 cabut akses luar aplikasi email ponsel kantor 15 hubungi dekat kedaluwarsa perkenalkan sebut nomor 16 bulan namanya kerjanya benar dashboard dokumen berpindah sendiri adalah keputusan bukan sistem tersisa kehilangan pemilik bersifat pribadi terhapus karena langkah dikerjakan bisa dokumennya membaca rekannya pergantian lengkap lama waktunya diubah oleh supaya catatan penagihan berubah sepengetahuan mereka dihitung sampai diarsipkan mendapat terjadi penyebab dilakukan 80 diklik lagi sisanya kolomnya tersembunyi sejak awal kanan terlanjur terbalik datanya seperti biasa pribadinya sebagai diganti memperbaikinya data ia atasan bawahannya mengisi tiap permintaannya menunggu penyetuju mengambil alih menemukan aktif dicabut mengenal barunya"
   },
   {
    "id": "E2E-L4-01",
    "title": "Tutup bulan: stok, tagihan, bank, lalu laporan untuk direksi",
-   "summary": "Laporan bulan lalu berubah lagi karena masih ada yang mencatat tagihan mundur.",
+   "summary": "Stok dihitung, tagihan dilengkapi, dan bank dicocokkan sebelum laporan bulanan sampai ke direksi. Sesudah itu angkanya tidak berubah diam-diam.",
    "problem": "Laporan bulan lalu berubah lagi karena masih ada yang mencatat tagihan mundur.",
    "primary_role": "end-to-end",
    "related_roles": [
@@ -6158,42 +6680,154 @@
     "clickerp_account_reports",
     "clickerp_account_closing"
    ],
-   "tags": [],
+   "tags": [
+    "tutup buku",
+    "akhir bulan",
+    "laporan bulanan",
+    "stok opname",
+    "tagihan mundur",
+    "rekonsiliasi"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_accountant",
-    "clickerp_roles.role_admin",
-    "clickerp_roles.role_director",
-    "clickerp_roles.role_finance_manager",
-    "clickerp_roles.role_hr_manager",
-    "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply",
-    "clickerp_roles.role_supply_manager",
-    "clickerp_roles.role_warehouse"
+    "stock.group_stock_user",
+    "purchase.group_purchase_user",
+    "sales_team.group_sale_salesman",
+    "account.group_account_invoice",
+    "account.group_account_readonly",
+    "clickerp_roles.group_business_view"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "partial",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Laba Rugi bulan lalu, satu order pembelian yang sudah diterima tetapi belum ditagih, dan satu lokasi gudang untuk dihitung.",
+   "last_verified_at": "2026-12-26",
    "menu_paths": [
     "Inventaris ▸ Operasi ▸ Penyesuaian ▸ Inventaris Fisik",
+    "Inventaris ▸ Overview",
     "Pembelian ▸ Order ▸ Order Pembelian",
+    "Penjualan ▸ Order ▸ Order",
+    "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan",
+    "Keuangan & Akuntansi ▸ Laporan ▸ Laporan Partner ▸ Umur Piutang",
+    "Keuangan & Akuntansi ▸ Laporan ▸ Laporan Partner ▸ Umur Hutang",
+    "Keuangan & Akuntansi ▸ Laporan ▸ Laporan Statement ▸ Neraca",
+    "Keuangan & Akuntansi ▸ Laporan ▸ Laporan Statement ▸ Laba Rugi",
     "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Rekonsiliasi",
-    "Keuangan & Akuntansi ▸ Laporan ▸ Laporan Statement ▸ Laba Rugi"
+    "Keuangan & Akuntansi ▸ Tinjauan ▸ Penutupan Tahunan"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "e2e l4 01 tutup bulan stok tagihan bank lalu laporan untuk direksi berubah lagi karena masih ada yang mencatat mundur lintas peran gudang logistik purchasing sourcing finance ar ap tax manajer inventaris operasi penyesuaian fisik pembelian order keuangan akuntansi transaksi rekonsiliasi statement laba rugi stock account clickerp reconcile reports closing penagihan penutupan tahunan"
+   "deep_links": [
+    {
+     "label": "Gudang: Inventaris Fisik",
+     "url": "/odoo/physical-inventory",
+     "required_permissions": [
+      "clickerp_roles.group_business_view",
+      "stock.group_stock_manager",
+      "stock.group_stock_user"
+     ],
+     "menu_xmlid": "stock.menu_action_inventory_tree",
+     "action_xmlid": "stock.action_view_inventory_tree"
+    },
+    {
+     "label": "Gudang: Overview",
+     "url": "/odoo/inventory",
+     "required_permissions": [
+      "clickerp_roles.group_business_view",
+      "stock.group_stock_manager",
+      "stock.group_stock_user"
+     ],
+     "menu_xmlid": "stock.stock_picking_type_menu",
+     "action_xmlid": "stock.stock_picking_type_action"
+    },
+    {
+     "label": "Pembelian: Order Pembelian",
+     "url": "/odoo/purchase-orders",
+     "required_permissions": [
+      "clickerp_roles.group_business_view",
+      "purchase.group_purchase_manager",
+      "purchase.group_purchase_user"
+     ],
+     "menu_xmlid": "purchase.menu_purchase_form_action",
+     "action_xmlid": "purchase.purchase_form_action"
+    },
+    {
+     "label": "Sales: Order",
+     "url": "/odoo/orders",
+     "required_permissions": [
+      "clickerp_roles.group_business_view",
+      "sales_team.group_sale_salesman"
+     ],
+     "menu_xmlid": "sale.menu_sale_order",
+     "action_xmlid": "sale.action_orders"
+    },
+    {
+     "label": "Keuangan: Tagihan",
+     "url": "/odoo/vendor-bills",
+     "required_permissions": [
+      "account.group_account_invoice",
+      "account.group_account_readonly"
+     ],
+     "menu_xmlid": "account.menu_action_move_in_invoice_type",
+     "action_xmlid": "account.action_move_in_invoice"
+    },
+    {
+     "label": "Keuangan: Umur Piutang",
+     "url": "/odoo/action-clickerp_account_reports.action_report_aged_receivable",
+     "required_permissions": [
+      "account.group_account_invoice",
+      "account.group_account_readonly"
+     ],
+     "menu_xmlid": "clickerp_account_reports.menu_report_aged_receivable",
+     "action_xmlid": "clickerp_account_reports.action_report_aged_receivable"
+    },
+    {
+     "label": "Keuangan: Umur Hutang",
+     "url": "/odoo/action-clickerp_account_reports.action_report_aged_payable",
+     "required_permissions": [
+      "account.group_account_invoice",
+      "account.group_account_readonly"
+     ],
+     "menu_xmlid": "clickerp_account_reports.menu_report_aged_payable",
+     "action_xmlid": "clickerp_account_reports.action_report_aged_payable"
+    },
+    {
+     "label": "Keuangan dan direksi: Neraca",
+     "url": "/odoo/action-clickerp_account_reports.action_report_neraca",
+     "required_permissions": [
+      "account.group_account_basic",
+      "account.group_account_readonly"
+     ],
+     "menu_xmlid": "clickerp_account_reports.menu_report_neraca",
+     "action_xmlid": "clickerp_account_reports.action_report_neraca"
+    },
+    {
+     "label": "Keuangan dan direksi: Laba Rugi",
+     "url": "/odoo/action-clickerp_account_reports.action_report_laba_rugi",
+     "required_permissions": [
+      "account.group_account_basic",
+      "account.group_account_readonly"
+     ],
+     "menu_xmlid": "clickerp_account_reports.menu_report_laba_rugi",
+     "action_xmlid": "clickerp_account_reports.action_report_laba_rugi"
+    }
+   ],
+   "friction": {
+    "friction_level": "high_friction",
+    "current_step_count": 12,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-CLS-01",
+     "FRIC-CLS-02",
+     "FRIC-CLS-03"
+    ]
+   },
+   "searchable_text": "e2e l4 01 tutup bulan stok tagihan bank lalu laporan untuk direksi berubah lagi karena masih ada yang mencatat mundur dihitung dilengkapi dan dicocokkan sebelum bulanan sampai ke sesudah itu angkanya tidak diam lintas peran gudang logistik purchasing sourcing finance ar ap tax manajer buku akhir opname rekonsiliasi inventaris operasi penyesuaian fisik overview pembelian order penjualan keuangan akuntansi vendor partner umur piutang hutang statement neraca laba rugi transaksi tinjauan penutupan tahunan stock account clickerp reconcile reports closing penagihan tugasnya di alur ini kepala menyelesaikan transfer menghitung staf menagih dokumen pemasok tagihannya belum masuk admin memfakturkan pesanan sudah dikirim akuntan melengkapi jurnal mencocokkan memeriksa membaca menanyakan janggal dipakai saat berakhir hasil akhirnya setelah dibaca menerima november pada tanggal 5 20 angka sama dibuka labanya turun merasa mengubahnya ternyata satu bertanggal baru dicatat dua minggu kemudian dilaporkan catat dari buat lihat isian mengonfirmasinya bandingkan laporannya bila dibiarkan diganti berjalan latihan mengubah lakukan hanya server 1 selesaikan atau batalkan tanggalnya lewat 2 buka hitung barangnya isi jumlah terapkan hari terakhir estafet semua barang keluar tercatat 3 periksa diterima tetapi ditagih minta klik 4 daftar pakai saringan siap difakturkan faktur sebut datang supaya bisa dicadangkan konfirmasi juga draf termasuk gaji 6 impor rekening koran pencocokannya 7 telusuri saldo misalnya pembayaran dipasangkan 8 terbuka setahun penuh jadi pilih periode cepat melihat sebelumnya 9 ekspor xlsx simpan berkasnya sebagai versi beri nama sampaikan beserta hal lengkap 10 baca tanyakan akun besar rinciannya 11 setiap ganti 12 berikutnya cocokkan dengan berkas disimpan langkah walau dibuat menentukan sedangkan tetap mengikuti kunci tersedia tahun menggantikannya memakai diterapkan bukan penghitungan koreksi selalu jejaknya masa pajak punya aturan sendiri memindahkan pencatatan memuat ppn penanggung jawab terjadi penyebab dilakukan dikonfirmasi cari dokumennya laporkan selisihnya terlihat terlalu pencadangannya tulis catatan divalidasi transfernya dulu ulang dolar layarnya mendukung mata uang asing manual perhitungannya jauh berbeda salah lokasi satuan jangan langsung oleh orang kedua selesai terlambat mengirim jelaskan lama menggantung tertinggal mutasi cocok tersimpan diperiksa sebulan"
   },
   {
    "id": "E2E-L4-02",
    "title": "Kalibrasi tahunan alat pelanggan dari pengingat sampai faktur",
-   "summary": "Kalibrasi ulang adalah pendapatan berulang, tetapi hari ini bergantung pada ingatan sales dan catatan terpisah.",
+   "summary": "Alat yang dijual tahun lalu waktunya dikalibrasi lagi. Pengingatnya otomatis, lalu berjalan dari penawaran, pengerjaan teknisi, sampai faktur.",
    "problem": "Kalibrasi ulang adalah pendapatan berulang, tetapi hari ini bergantung pada ingatan sales dan catatan terpisah.",
    "primary_role": "end-to-end",
    "related_roles": [
@@ -6214,48 +6848,118 @@
     "repair",
     "account"
    ],
-   "tags": [],
+   "tags": [
+    "kalibrasi ulang",
+    "pengingat tahunan",
+    "jasa",
+    "teknisi",
+    "lembar kerja",
+    "pendapatan berulang"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_accountant",
-    "clickerp_roles.role_finance_manager",
-    "clickerp_roles.role_production",
-    "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_sales",
-    "clickerp_roles.role_sales_admin",
-    "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service",
-    "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply_manager",
-    "clickerp_roles.role_warehouse"
+    "clickerp_marketing_automation.group_marketing_automation_user",
+    "sales_team.group_sale_salesman",
+    "clickerp_helpdesk.group_helpdesk_user",
+    "project.group_project_user",
+    "stock.group_stock_user",
+    "account.group_account_invoice",
+    "clickerp_roles.group_business_view"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "partial",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Pesanan alat ukur berumur sekitar sebelas bulan, dan produk jasa kalibrasi yang sudah ada di daftar produk.",
+   "last_verified_at": "2026-12-26",
    "menu_paths": [
     "Otomasi Pemasaran ▸ Kampanye",
     "Penjualan ▸ Order ▸ Penawaran",
+    "Layanan Lapangan ▸ Rute Hari Ini",
+    "Perbaikan ▸ Order",
+    "Keuangan & Akuntansi ▸ Pelanggan ▸ Faktur",
     "Helpdesk ▸ Tiket ▸ Tiket Saya",
-    "Layanan Lapangan ▸ Tugas",
-    "Keuangan & Akuntansi ▸ Pelanggan ▸ Faktur"
+    "Layanan Lapangan ▸ Tugas"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "e2e l4 02 kalibrasi tahunan alat pelanggan dari pengingat sampai faktur ulang adalah pendapatan berulang tetapi hari ini bergantung pada ingatan sales dan catatan terpisah lintas peran admin cs b2b industri teknisi qc gudang logistik finance ar ap tax otomasi pemasaran kampanye penjualan order penawaran helpdesk tiket saya layanan lapangan tugas keuangan akuntansi clickerp marketing automation sale field service repair account perbaikan penagihan"
+   "deep_links": [
+    {
+     "label": "Pemasaran: Kampanye",
+     "url": "/odoo/action-clickerp_marketing_automation.action_campaign",
+     "required_permissions": [
+      "clickerp_marketing_automation.group_marketing_automation_user"
+     ],
+     "menu_xmlid": "clickerp_marketing_automation.menu_ma_campaign",
+     "action_xmlid": "clickerp_marketing_automation.action_campaign"
+    },
+    {
+     "label": "Sales: Penawaran",
+     "url": "/odoo/sales",
+     "required_permissions": [
+      "clickerp_roles.group_business_view",
+      "sales_team.group_sale_salesman"
+     ],
+     "menu_xmlid": "sale.menu_sale_quotations",
+     "action_xmlid": "sale.action_quotations_with_onboarding"
+    },
+    {
+     "label": "Teknisi: Rute Hari Ini",
+     "url": "/odoo/action-clickerp_field_service.action_fsm_route",
+     "required_permissions": [
+      "project.group_project_user"
+     ],
+     "menu_xmlid": "clickerp_field_service.menu_fsm_route",
+     "action_xmlid": "clickerp_field_service.action_fsm_route"
+    },
+    {
+     "label": "Gudang: Perbaikan",
+     "url": "/odoo/repairs",
+     "required_permissions": [
+      "clickerp_roles.group_business_view",
+      "stock.group_stock_user"
+     ],
+     "menu_xmlid": "repair.repair_order_menu",
+     "action_xmlid": "repair.action_repair_order_tree"
+    },
+    {
+     "label": "Keuangan: Faktur",
+     "url": "/odoo/customer-invoices",
+     "required_permissions": [
+      "account.group_account_invoice",
+      "account.group_account_readonly"
+     ],
+     "menu_xmlid": "account.menu_action_move_out_invoice_type",
+     "action_xmlid": "account.action_move_out_invoice"
+    }
+   ],
+   "friction": {
+    "friction_level": "high_friction",
+    "current_step_count": 16,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-KAL-01",
+     "FRIC-TKT-01",
+     "FRIC-FSM-01"
+    ]
+   },
+   "searchable_text": "e2e l4 02 kalibrasi tahunan alat pelanggan dari pengingat sampai faktur ulang adalah pendapatan berulang tetapi hari ini bergantung pada ingatan sales dan catatan terpisah yang dijual tahun lalu waktunya dikalibrasi lagi pengingatnya otomatis berjalan penawaran pengerjaan teknisi lintas peran admin cs b2b industri qc gudang logistik finance ar ap tax jasa lembar kerja otomasi pemasaran kampanye penjualan order layanan lapangan rute perbaikan keuangan akuntansi helpdesk tiket saya tugas clickerp marketing automation sale field service repair account penagihan tugasnya di alur manajer membuat satu kali staf menawarkan mengonfirmasi pesanannya agen untuk memilih jadwalnya mengerjakan mengisi meminta tanda tangan akuntan menagih mencatat pembayaran dipakai saat mendekati setahun sejak dibeli hasil akhirnya alatnya terkalibrasi kerjanya ditandatangani jasanya tertagih sebuah laboratorium membeli bulan januari sertifikatnya habis tepat sebelum audit mereka menjualnya sudah lupa menghubungi penyedia lain lebih dulu mengingatkan seharusnya tiap hilang tanpa ada sadar buat daftarkan beberapa pesanan lama dengan peserta supaya tidak perlu menunggu pakai produk daftar siapkan akun punya hak biasa bisa dibuat oleh pekerjaan terjadwal server latihan terjadwalnya dimatikan aktivitasnya akan muncul sendiri sekali saja 1 klik baru pilih target pemicu tanggal 2 sebagai kolom tanggalnya isi jeda 335 saring hanya dikonfirmasi 3 tab aktivitas tambahkan berisi tawarkan tenggat tujuh 4 mulai ke nya lewat estafet pemilik sekitar sebulan genap 5 buka periksa apakah itu memang 6 hubungi tanyakan dikerjakan tempat atau dikirim 7 kirim konfirmasi setelah disetujui kirimkan nomor nama serinya 8 tulis seri judulnya karena isian 9 10 ganti petugasnya berangkat 11 lokasi timer kerjakan kalibrasinya 12 kondisi dilakukan uji fungsinya 13 minta menandatangani layar tandai selesai tiketnya mendapat bahwa pekerjaannya masih terbuka 14 tutup 15 16 bayar uangnya masuk bila bengkel langkah selesaikan menjadi bukan pesan langsung memeriksa menghitung sertifikat sebenarnya tetap ditanyakan ditandai terisi bukti ditagih aslinya tombol kedua jadi jangan milik stok kita mengubah jumlah terjadi penyebab pernah diingatkan dimulai barang membaca jenis menutup persempit saringan kampanyenya haknya orangnya merangkap administrator mencentang kartu juga orang salah menggantinya seperti dua diklik batalkan difakturkan diterima retur pengirimannya dibuka divalidasi lamanya nota kredit lulus diperbaiki biayanya ditutup hasilnya fakturnya lunas"
   }
  ],
  "route_to_tutorials": {
   "/odoo/action-clickerp_account_followup.action_partner_followup": [
    "FIN-L4-02"
   ],
+  "/odoo/action-clickerp_account_reports.action_report_aged_payable": [
+   "E2E-L4-01"
+  ],
   "/odoo/action-clickerp_account_reports.action_report_aged_receivable": [
+   "E2E-L4-01",
    "FIN-L4-02"
   ],
   "/odoo/action-clickerp_account_reports.action_report_laba_rugi": [
+   "E2E-L4-01"
+  ],
+  "/odoo/action-clickerp_account_reports.action_report_neraca": [
    "E2E-L4-01"
   ],
   "/odoo/action-clickerp_ai.action_ai_action": [
@@ -6289,6 +6993,7 @@
    "MGT-L4-04"
   ],
   "/odoo/action-clickerp_approvals.action_request_review": [
+   "E2E-L2-01",
    "E2E-L3-02",
    "MGT-L1-01",
    "FIN-L4-03",
@@ -6299,8 +7004,8 @@
    "FIN-L1-02"
   ],
   "/odoo/action-clickerp_bank_reconcile.action_clickerp_bank_matching": [
-   "FIN-L1-02",
-   "E2E-L4-01"
+   "E2E-L4-01",
+   "FIN-L1-02"
   ],
   "/odoo/action-clickerp_barcode.action_barcode_app": [
    "GDG-L1-01",
@@ -6317,9 +7022,12 @@
   "/odoo/action-clickerp_documents.action_request_wizard": [
    "ITM-L2-05"
   ],
-  "/odoo/action-clickerp_field_service.action_fsm_task": [
-   "ADS-L2-03",
+  "/odoo/action-clickerp_field_service.action_fsm_route": [
    "E2E-L4-02"
+  ],
+  "/odoo/action-clickerp_field_service.action_fsm_task": [
+   "E2E-L4-02",
+   "ADS-L2-03"
   ],
   "/odoo/action-clickerp_helpdesk.action_ticket": [
    "ADS-L1-03",
@@ -6330,9 +7038,9 @@
   ],
   "/odoo/action-clickerp_helpdesk.action_ticket_mine": [
    "ADS-L1-03",
+   "E2E-L4-02",
    "ADS-L2-03",
-   "ADS-L3-02",
-   "E2E-L4-02"
+   "ADS-L3-02"
   ],
   "/odoo/action-clickerp_helpdesk.action_ticket_sla": [
    "ADS-L4-01"
@@ -6341,9 +7049,9 @@
    "MGT-L4-07"
   ],
   "/odoo/action-clickerp_insights.action_page_inbox": [
+   "E2E-L3-03",
    "PUR-L1-01",
    "SLB-L1-03",
-   "E2E-L3-03",
    "MGT-L4-02",
    "MGT-L4-07",
    "SLB-L3-03",
@@ -6414,6 +7122,8 @@
    "HRG-L3-01"
   ],
   "/odoo/action-clickerp_payroll.action_payslip_run": [
+   "E2E-L2-01",
+   "E2E-L3-06",
    "HRG-L1-01",
    "HRG-L2-01"
   ],
@@ -6442,10 +7152,14 @@
   "/odoo/action-clickerp_performance.action_period": [
    "MGT-L4-06"
   ],
+  "/odoo/action-clickerp_pi_analytics.action_pi_analytics_demand": [
+   "E2E-L3-05"
+  ],
   "/odoo/action-clickerp_pi_capability.action_capability_search": [
    "SLP-L2-01"
   ],
   "/odoo/action-clickerp_pi_content.action_pi_content": [
+   "E2E-L3-05",
    "ITM-L2-02"
   ],
   "/odoo/action-clickerp_pi_content.action_pi_content_calendar": [
@@ -6464,8 +7178,12 @@
    "ITM-L2-02",
    "ITM-L3-02"
   ],
+  "/odoo/action-clickerp_pi_content.action_pi_publication_queue": [
+   "E2E-L3-05"
+  ],
   "/odoo/action-clickerp_pi_core.action_pi_candidates": [
-   "E2E-L3-02"
+   "E2E-L3-02",
+   "E2E-L3-05"
   ],
   "/odoo/action-clickerp_pi_core.action_pi_validity": [
    "PUR-L2-05"
@@ -6476,7 +7194,8 @@
    "PUR-L2-04"
   ],
   "/odoo/action-clickerp_pi_core.action_pi_version": [
-   "E2E-L3-02"
+   "E2E-L3-02",
+   "E2E-L3-05"
   ],
   "/odoo/action-clickerp_pi_creative.action_pi_asset": [
    "ITM-L2-01"
@@ -6492,8 +7211,8 @@
    "ITM-L2-01"
   ],
   "/odoo/action-clickerp_pi_dossier.action_pi_dossier_products": [
-   "SLP-L1-01",
    "E2E-L3-05",
+   "SLP-L1-01",
    "PUR-L2-04",
    "PUR-L2-05"
   ],
@@ -6512,9 +7231,9 @@
   ],
   "/odoo/action-clickerp_pi_inquiry.action_pi_workspace": [
    "E2E-L3-02",
+   "E2E-L3-05",
    "SLB-L1-01",
    "SLB-L1-02",
-   "E2E-L3-05",
    "SLP-L2-01",
    "SLP-L3-01"
   ],
@@ -6562,8 +7281,8 @@
    "ITM-L3-01"
   ],
   "/odoo/action-clickerp_quality.action_quality_alert": [
-   "QCK-L1-01",
    "E2E-L3-04",
+   "QCK-L1-01",
    "GDG-L3-01",
    "QCK-L3-01"
   ],
@@ -6637,15 +7356,17 @@
    "HRG-L2-02"
   ],
   "/odoo/action-stock.method_action_picking_tree_incoming": [
+   "E2E-L3-03",
+   "E2E-L3-04",
    "GDG-L1-01",
    "GDG-L2-01",
    "QCK-L1-01",
-   "E2E-L3-03",
    "GDG-L3-01",
    "QCK-L3-01",
    "QCK-L3-02"
   ],
   "/odoo/action-stock.method_action_picking_tree_outgoing": [
+   "E2E-L3-03",
    "E2E-L3-04"
   ],
   "/odoo/action-stock.stock_scrapped_moves_action": [
@@ -6654,8 +7375,8 @@
   ],
   "/odoo/contacts": [
    "ADS-L1-02",
-   "ADS-L2-01",
-   "E2E-L3-06"
+   "E2E-L3-06",
+   "ADS-L2-01"
   ],
   "/odoo/crm": [
    "SLP-L4-01"
@@ -6665,6 +7386,7 @@
   ],
   "/odoo/customer-invoices": [
    "E2E-L3-01",
+   "E2E-L3-06",
    "E2E-L4-02"
   ],
   "/odoo/customer-payments": [
@@ -6687,7 +7409,8 @@
    "FIN-L1-03"
   ],
   "/odoo/inventory": [
-   "E2E-L3-01"
+   "E2E-L3-01",
+   "E2E-L4-01"
   ],
   "/odoo/maintenance-requests": [
    "PRD-L3-01",
@@ -6698,10 +7421,13 @@
    "PRD-L3-02"
   ],
   "/odoo/orders": [
-   "ADS-L2-01",
-   "ADS-L3-01",
    "E2E-L3-01",
    "E2E-L3-03",
+   "E2E-L3-04",
+   "E2E-L3-06",
+   "E2E-L4-01",
+   "ADS-L2-01",
+   "ADS-L3-01",
    "SLB-L3-02",
    "SLB-L3-03"
   ],
@@ -6728,19 +7454,20 @@
    "E2E-L2-01"
   ],
   "/odoo/repairs": [
+   "E2E-L4-02",
    "ADS-L3-02"
   ],
   "/odoo/sales": [
    "ADS-L1-01",
+   "E2E-L3-01",
    "E2E-L3-02",
+   "E2E-L3-05",
+   "E2E-L3-06",
+   "E2E-L4-02",
    "SLB-L1-02",
    "SLB-L2-04",
    "SLB-L3-01",
    "ADS-L3-01",
-   "E2E-L3-01",
-   "E2E-L3-05",
-   "E2E-L3-06",
-   "E2E-L4-02",
    "SLB-L2-01",
    "SLB-L2-02",
    "SLB-L2-03"
@@ -6755,14 +7482,16 @@
    "PRD-L3-03"
   ],
   "/odoo/users": [
-   "ITM-L1-02",
    "E2E-L2-01",
+   "E2E-L3-06",
+   "ITM-L1-02",
    "ITM-L2-03",
    "ITM-L3-03"
   ],
   "/odoo/vendor-bills": [
-   "FIN-L1-01",
    "E2E-L3-03",
+   "E2E-L4-01",
+   "FIN-L1-01",
    "FIN-L2-01",
    "FIN-L2-02",
    "FIN-L3-01",
@@ -6777,8 +7506,10 @@
  },
  "route_targets": {
   "/odoo/action-clickerp_account_followup.action_partner_followup": "res.partner",
+  "/odoo/action-clickerp_account_reports.action_report_aged_payable": "clickerp_account_reports.viewer",
   "/odoo/action-clickerp_account_reports.action_report_aged_receivable": "clickerp_account_reports.viewer",
   "/odoo/action-clickerp_account_reports.action_report_laba_rugi": "clickerp_account_reports.viewer",
+  "/odoo/action-clickerp_account_reports.action_report_neraca": "clickerp_account_reports.viewer",
   "/odoo/action-clickerp_ai.action_ai_action": "clickerp.ai.action",
   "/odoo/action-clickerp_ai.action_ai_log": "clickerp.ai.log",
   "/odoo/action-clickerp_ai.action_ai_settings": "res.config.settings",
@@ -6796,6 +7527,7 @@
   "/odoo/action-clickerp_documents.action_central": "clickerp.documents.central",
   "/odoo/action-clickerp_documents.action_document": "clickerp.documents.document",
   "/odoo/action-clickerp_documents.action_request_wizard": "clickerp.documents.request.wizard",
+  "/odoo/action-clickerp_field_service.action_fsm_route": "project.task",
   "/odoo/action-clickerp_field_service.action_fsm_task": "project.task",
   "/odoo/action-clickerp_helpdesk.action_ticket": "clickerp.helpdesk.ticket",
   "/odoo/action-clickerp_helpdesk.action_ticket_analysis": "clickerp.helpdesk.ticket",
@@ -6829,6 +7561,7 @@
   "/odoo/action-clickerp_performance.action_page_radar": "clickerp_performance",
   "/odoo/action-clickerp_performance.action_page_workload": "clickerp_performance",
   "/odoo/action-clickerp_performance.action_period": "clickerp.kpi.period",
+  "/odoo/action-clickerp_pi_analytics.action_pi_analytics_demand": "clickerp_pi_analytics",
   "/odoo/action-clickerp_pi_capability.action_capability_search": "pi.capability.search",
   "/odoo/action-clickerp_pi_content.action_pi_content": "pi.content",
   "/odoo/action-clickerp_pi_content.action_pi_content_calendar": "pi.content",
@@ -6836,6 +7569,7 @@
   "/odoo/action-clickerp_pi_content.action_pi_link_check": "pi.link.check",
   "/odoo/action-clickerp_pi_content.action_pi_product_website": "pi.product.website",
   "/odoo/action-clickerp_pi_content.action_pi_publication": "pi.publication",
+  "/odoo/action-clickerp_pi_content.action_pi_publication_queue": "pi.publication",
   "/odoo/action-clickerp_pi_core.action_pi_candidates": "product.template",
   "/odoo/action-clickerp_pi_core.action_pi_validity": "pi.validity",
   "/odoo/action-clickerp_pi_core.action_pi_verification": "pi.verification",
