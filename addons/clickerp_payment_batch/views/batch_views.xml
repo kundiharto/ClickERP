@@ -45,6 +45,7 @@
                             <field name="expense_bearer" invisible="batch_type != 'outbound' or export_format != 'pain'" readonly="state != 'draft'"/>
                             <field name="export_file" filename="export_filename" invisible="not export_file"/>
                             <field name="export_filename" invisible="1"/>
+                            <field name="export_version" invisible="export_version &lt; 2"/>
                             <field name="currency_id" invisible="1"/>
                         </group>
                     </group>
@@ -57,6 +58,26 @@
                     </field>
                 </sheet>
                 <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_batch_payment_reset_form" model="ir.ui.view">
+        <field name="name">account.batch.payment.reset.form</field>
+        <field name="model">account.batch.payment.reset</field>
+        <field name="arch" type="xml">
+            <form>
+                <div class="alert alert-warning" role="alert">
+                    Buka internet banking dan pastikan file <field name="export_filename" class="oe_inline fw-bold"/> belum diproses.
+                    Kalau sudah, uangnya bisa keluar dua kali.
+                </div>
+                <group>
+                    <field name="reason" placeholder="mis. rekening pemasok salah"/>
+                    <field name="not_processed"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" string="Kembalikan ke Draf" type="object" class="btn-primary"/>
+                    <button string="Tutup" class="btn-secondary" special="cancel"/>
+                </footer>
             </form>
         </field>
     </record>

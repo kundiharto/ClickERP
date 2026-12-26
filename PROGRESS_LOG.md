@@ -256,6 +256,14 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - **Migrasi:** satu kolom baru (`paid_with_id`), tanpa skrip.
 - **Pelajaran:** field hitung di jendela yang belum tersimpan menerima rekaman sementara; gabungannya dengan hasil pencarian terhitung dua kali, jadi pakai `_origin` dan uji lewat `Form`. Status penerimaan dihitung ulang saat ada pembuangan, jadi jangan dijadikan syarat.
 
+## 2026-12-26 — Uang keluar dua kali (FRIC-PAY-03, FRIC-BILL-01), branch `fix/cegah-bayar-ganda`
+
+- **Batch pembayaran ✅** Satu mata uang per batch, kembali ke draf dengan alasan oleh Administrator Akuntansi, dan berkas bernomor versi.
+- **Tagihan pemasok ✅** Nomor yang kosong ditanyakan saat Konfirmasi, hanya untuk tagihan dari order pembelian.
+- **Ditutup juga:** FRIC-PAY-04, sudah diperbaiki sebelumnya di `c59f20f`.
+- **Migrasi:** tiga kolom baru di batch, tanpa skrip. Batch lama dihitung sebagai versi pertama.
+- **Pelajaran:** tes yang berjalan sebagai superuser melewati semua penjaga, jadi jalan sampingnya diuji dengan akun biasa: hapus, ubah status langsung, dan pindahkan pembayaran ke batch lain.
+
 ## 2026-12-26 — Lima celah P0 (FRIC-SO-01, APV-01, QC-01, PAY-01, PAY-02), branch `feat/tutorials-framework-help-center`
 
 - **Pesanan ✅** Batas harga dan termin berlaku juga setelah konfirmasi, dengan pengajuan dari pesanan yang sama.

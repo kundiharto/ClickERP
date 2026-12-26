@@ -1,15 +1,19 @@
 import csv
+import hashlib
 import io
+import json
 from xml.sax.saxutils import escape
 
 from odoo import api, fields, models
-from odoo.exceptions import UserError
+from odoo.exceptions import UserError, ValidationError
 from odoo.tools import BinaryBytes
 from odoo.tools.misc import formatLang
 
 from odoo.addons.clickerp_smartfill.lib.identifiers import compact
 
 EPS = 0.005
+# Hanya berubah lewat tombolnya. Kalau tidak, batch yang filenya sudah di bank bisa dibuka dan dikirim lagi tanpa jejak.
+LOCKED = {'state', 'export_file', 'export_filename', 'export_key', 'export_version'}
 
 
 class AccountPayment(models.Model):
@@ -24,10 +28,46 @@ class AccountPayment(models.Model):
             raise UserError('Pilih pembayaran yang sudah diposting, belum dicocokkan dengan transaksi bank, dan belum masuk batch.')
         if len(set(pays.mapped('journal_id'))) > 1 or len(set(pays.mapped('payment_type'))) > 1 or len(set(pays.mapped('payment_method_line_id'))) > 1:
             raise UserError('Semua pembayaran dalam satu batch harus memakai bank, jenis, dan metode pembayaran yang sama.')
+        pays._check_one_currency()
         batch = self.env['account.batch.payment'].create({
             'batch_type': pays[0].payment_type, 'journal_id': pays[0].journal_id.id,
             'payment_method_line_id': pays[0].payment_method_line_id.id, 'payment_ids': [(6, 0, pays.ids)]})
         return {'type': 'ir.actions.act_window', 'res_model': 'account.batch.payment', 'res_id': batch.id, 'view_mode': 'form'}
+
+    def _check_one_currency(self):
+        groups = sorted(self.grouped('currency_id').values(), key=len)
+        if len(groups) > 1:
+            others = ', '.join(f'{p.name or p.id} ({p.currency_id.name})' for group in groups[:-1] for p in group)
+            raise ValidationError(self.env._('Satu batch hanya untuk satu mata uang. Buat batch terpisah untuk: %s.', others))
+
+    @api.constrains('batch_payment_id', 'currency_id')
+    def _check_batch_currency(self):
+        for batch in self.batch_payment_id:
+            batch.payment_ids._check_one_currency()
+
+    def write(self, vals):
+        if 'batch_payment_id' in vals and not self.env.su:
+            moved = self.filtered(lambda p: p.batch_payment_id.state in ('sent', 'reconciled') and p.batch_payment_id.id != vals['batch_payment_id'])
+            if moved:
+                raise UserError(self.env._('Pembayaran ini sudah dikirim ke bank lewat batch lain: %s.',
+                                           ', '.join(f'{p.name} ({p.batch_payment_id.name})' for p in moved)))
+        return super().write(vals)
+
+    def _check_not_at_bank(self):
+        """Pembayaran yang sudah ada di file bank tidak boleh dibatalkan lalu dibuat lagi begitu saja. Bila bank hanya menolak satu
+        pembayaran, Administrator Akuntansi tetap bisa membatalkannya sendiri."""
+        sent = self.filtered(lambda p: p.payment_type == 'outbound' and p.batch_payment_id.state == 'sent')
+        if sent and not self.env.su and not self.env.user.has_group('account.group_account_manager'):
+            raise UserError(self.env._('Pembayaran ini sudah ada di file bank: %s. Minta Administrator Akuntansi memastikan bank belum memprosesnya, '
+                                       'lalu membatalkannya.', ', '.join(f'{p.name} ({p.batch_payment_id.name})' for p in sent)))
+
+    def action_draft(self):
+        self._check_not_at_bank()
+        return super().action_draft()
+
+    def action_cancel(self):
+        self._check_not_at_bank()
+        return super().action_cancel()
 
 
 class AccountBatchPayment(models.Model):
@@ -46,7 +86,7 @@ class AccountBatchPayment(models.Model):
     state = fields.Selection([('draft', 'Draf'), ('sent', 'Dikirim'), ('reconciled', 'Direkonsiliasi')], 'Status', default='draft',
                              compute='_compute_state', store=True, readonly=False, tracking=True)
     company_id = fields.Many2one(related='journal_id.company_id', store=True)
-    currency_id = fields.Many2one(related='company_id.currency_id')
+    currency_id = fields.Many2one('res.currency', 'Mata Uang', compute='_compute_currency_id', store=True)
     amount = fields.Monetary('Jumlah', compute='_compute_amount', store=True)
     payment_count = fields.Integer(compute='_compute_amount', store=True)
     export_format = fields.Selection([('pain', 'ISO 20022 (pain.001.001.09)'), ('csv', 'CSV generik')], 'Format File Bank', default='pain')
@@ -54,6 +94,19 @@ class AccountBatchPayment(models.Model):
                                       'Penanggung Biaya', default='SLEV', help='Hanya untuk file ISO 20022.')
     export_file = fields.Binary('File Bank', attachment=True, readonly=True, copy=False)
     export_filename = fields.Char(readonly=True, copy=False)
+    export_version = fields.Integer('Versi File', readonly=True, copy=False, help='Bertambah setiap kali batch dikembalikan ke draf lalu dikirim lagi.')
+    export_key = fields.Char(readonly=True, copy=False)    # sidik isi file yang terakhir dibuat
+
+    @api.depends('payment_ids.currency_id', 'journal_id.currency_id', 'company_id.currency_id')
+    def _compute_currency_id(self):
+        for b in self:
+            currencies = b.payment_ids.currency_id
+            b.currency_id = currencies if len(currencies) == 1 else b.journal_id.currency_id or b.company_id.currency_id
+
+    @api.constrains('payment_ids')
+    def _check_currency(self):
+        for b in self:
+            b.payment_ids._check_one_currency()
 
     @api.depends('payment_ids.amount', 'payment_ids.payment_type')
     def _compute_amount(self):
@@ -80,6 +133,9 @@ class AccountBatchPayment(models.Model):
         for v in vals_list:
             if not v.get('name') or v['name'] == '/':
                 v['name'] = self.env['ir.sequence'].next_by_code('account.batch.payment') or '/'
+            if not self.env.su:
+                for name in LOCKED & set(v):
+                    del v[name]
         return super().create(vals_list)
 
     # ------------------------------------------------------------------ validasi
@@ -95,15 +151,24 @@ class AccountBatchPayment(models.Model):
             notpaid = b.payment_ids.filtered(lambda p: p.state not in ('paid', 'reconciled'))
             if notpaid:
                 raise UserError('Pembayaran harus diposting (Dibayar) dulu: ' + ', '.join(notpaid.mapped(lambda p: p.name or f'#{p.id}')))
+            b.payment_ids._check_one_currency()
+
+    def _check_not_paid_out(self):
+        for b in self.filtered(lambda x: x.batch_type == 'outbound'):
+            # Bukan `is_matched`: jurnal tanpa akun perantara selalu bertanda cocok walau belum ada mutasinya
+            out = b.payment_ids.filtered('reconciled_statement_line_ids')
+            if out:
+                raise UserError(self.env._('Uangnya sudah keluar menurut mutasi bank, jadi tidak boleh dikirim lagi: %s.', ', '.join(out.mapped('name'))))
 
     def validate_batch(self):
         for b in self:
             if b.state != 'draft':
                 raise UserError('Batch yang sudah divalidasi tidak dapat divalidasi lagi atau ditambah.')
             b._check_payments()
+            b._check_not_paid_out()
+            b.sudo().state = 'sent'
             if b.batch_type == 'outbound' and b.export_format:
                 b.action_generate_file()
-            b.state = 'sent'
             b.message_post(body=f'Batch divalidasi: {b.payment_count} pembayaran, total {formatLang(self.env, b.amount, currency_obj=b.currency_id)}.')
         return True
 
@@ -111,25 +176,76 @@ class AccountBatchPayment(models.Model):
         if 'payment_ids' in vals:
             for b in self.filtered(lambda x: x.state != 'draft'):
                 raise UserError(f'Batch {b.name} sudah divalidasi; pembayaran tidak dapat ditambah atau dihapus.')
+        if not self.env.su and LOCKED & set(vals):
+            raise UserError(self.env._('Status dan file bank hanya berubah lewat tombolnya.'))
         return super().write(vals)
 
-    def action_reset_draft(self):
+    @api.ondelete(at_uninstall=False)
+    def _unlink_never_sent(self):
         for b in self:
-            if b.state == 'reconciled':
-                raise UserError('Batch yang sudah direkonsiliasi tidak dapat dikembalikan ke draf.')
-            b.state = 'draft'
+            if b.state != 'draft':
+                raise UserError(self.env._('Batch %s sudah dikirim, jadi tidak bisa dihapus.', b.name))
+            if b.export_version:
+                raise UserError(self.env._('Batch %s pernah dikirim ke bank, jadi riwayatnya disimpan. Bila tidak jadi dipakai, keluarkan '
+                                           'pembayarannya dari daftar.', b.name))
+
+    # ------------------------------------------------------------------ kembali ke draf
+    def _check_reset(self):
+        for b in self:
+            if b.state != 'sent':
+                raise UserError(self.env._('Batch %s tidak bisa dikembalikan ke draf: belum dikirim atau sudah direkonsiliasi.', b.name))
+            b._check_not_paid_out()
+        if any(b.batch_type == 'outbound' for b in self) and not (self.env.su or self.env.user.has_group('account.group_account_manager')):
+            raise UserError(self.env._('File banknya sudah dibuat, jadi hanya Administrator Akuntansi yang bisa mengembalikannya ke draf.'))
+
+    def action_reset_draft(self):
+        """Batch keluar menanyakan alasannya dulu, karena file yang lama mungkin sudah diunggah ke bank."""
+        self._check_reset()
+        outbound = self.filtered(lambda b: b.batch_type == 'outbound')
+        (self - outbound)._back_to_draft()
+        if not outbound:
+            return True
+        outbound.ensure_one()
+        wizard = self.env['account.batch.payment.reset'].create({'batch_id': outbound.id})
+        return {'type': 'ir.actions.act_window', 'name': self.env._('Kembali ke Draf'), 'res_model': wizard._name, 'res_id': wizard.id,
+                'view_mode': 'form', 'target': 'new'}
+
+    def _back_to_draft(self, reason=False):
+        for b in self:
+            if reason:
+                b.message_post(body=self.env._('Dikembalikan ke draf. Alasan: %(reason)s. File %(file)s dinyatakan belum diproses bank.',
+                                               reason=reason, file=b.export_filename or b.name))
+            b.sudo().write({'state': 'draft', 'export_file': False, 'export_filename': False, 'export_key': False,
+                            'export_version': max(b.export_version, 1) if b.batch_type == 'outbound' else 0})
 
     # ------------------------------------------------------------------ file bank
     def action_generate_file(self):
-        """Buat / Buat Ulang File Ekspor."""
+        """Buat / Buat Ulang File Ekspor. Isi yang sama memakai nama dan nomor pesan yang sama, supaya bank bisa menolak kiriman kedua."""
         for b in self:
             if b.batch_type != 'outbound':
                 raise UserError('File bank hanya untuk batch pembayaran keluar.')
+            if b.state == 'draft':
+                raise UserError(self.env._('Klik Validasi untuk membuat file banknya.'))
             b._check_payments()
+            key, again = b._content_key(), bool(b.export_filename)
+            if again and b.export_key and b.export_key != key:
+                raise UserError(self.env._('Pembayaran, rekening, atau jumlahnya berubah sejak file %s dibuat. Klik “Kembali ke Draf” dulu, supaya '
+                                           'jelas file lamanya tidak dipakai.', b.export_filename))
+            b.sudo().write({'export_version': max(b.export_version, 1) if again else b.export_version + 1, 'export_key': key})
             content, ext = (b._pain001(), 'xml') if b.export_format == 'pain' else (b._csv(), 'csv')
-            fname = f'{b.name.replace("/", "-")}.{ext}'
-            b.write({'export_file': BinaryBytes(content.encode('utf-8'), fname), 'export_filename': fname})
+            fname = f'{b._file_reference().replace("-V", "-v")}.{ext}'
+            b.sudo().write({'export_file': BinaryBytes(content.encode('utf-8'), fname), 'export_filename': fname})
+            b.message_post(body=self.env._('File bank %(file)s dibuat ulang, isinya sama.', file=fname) if again else
+                           self.env._('File bank %(file)s dibuat. Sidik isi: %(key)s.', file=fname, key=key[:12]))
         return True
+
+    def _file_reference(self):
+        return self.name.replace('/', '-') + (f'-V{self.export_version}' if self.export_version > 1 else '')
+
+    def _content_key(self):
+        self.ensure_one()
+        rows = [[p.id, p.partner_bank_id.account_number or '', p.currency_id.name, f'{p.amount:.2f}'] for p in self.payment_ids.sorted('id')]
+        return hashlib.sha256(json.dumps([self.journal_id.bank_account_id.account_number or '', str(self.date), rows]).encode()).hexdigest()
 
     def _csv(self):
         out = io.StringIO()
@@ -149,7 +265,7 @@ class AccountBatchPayment(models.Model):
         if missing:
             raise UserError('Pembayaran tanpa Rekening Bank Penerima: ' + ', '.join(missing.mapped(lambda p: p.name or f'#{p.id}')))
         total = sum(p.amount for p in self.payment_ids)
-        cur = self.currency_id.name
+        cur = (self.journal_id.currency_id or self.company_id.currency_id).name    # mata uang rekening pengirim
 
         def acct(num):
             return f'<Id><Othr><Id>{escape(num)}</Id></Othr></Id>'
@@ -166,14 +282,14 @@ class AccountBatchPayment(models.Model):
 <Document xmlns="urn:iso:std:iso:20022:tech:xsd:pain.001.001.09">
   <CstmrCdtTrfInitn>
     <GrpHdr>
-      <MsgId>{escape(self.name.replace('/', '-'))}</MsgId>
+      <MsgId>{escape(self._file_reference())}</MsgId>
       <CreDtTm>{fields.Datetime.now().strftime('%Y-%m-%dT%H:%M:%S')}</CreDtTm>
       <NbOfTxs>{len(self.payment_ids)}</NbOfTxs>
       <CtrlSum>{total:.2f}</CtrlSum>
       <InitgPty><Nm>{escape(self.company_id.name)}</Nm></InitgPty>
     </GrpHdr>
     <PmtInf>
-      <PmtInfId>{escape(self.name.replace('/', '-'))}</PmtInfId>
+      <PmtInfId>{escape(self._file_reference())}</PmtInfId>
       <PmtMtd>TRF</PmtMtd>
       <NbOfTxs>{len(self.payment_ids)}</NbOfTxs>
       <CtrlSum>{total:.2f}</CtrlSum>
@@ -194,13 +310,17 @@ class AccountBatchPayment(models.Model):
 class AccountBankStatementLine(models.Model):
     _inherit = 'account.bank.statement.line'
 
+    def _batch_same_amount(self, batch):
+        """100 rupiah bukan 100 dolar. Batch valuta asing dari rekening rupiah belum bisa dicocokkan, sama seperti mutasinya."""
+        return batch.currency_id == self.currency_id and abs(batch.amount - self.amount) < EPS
+
     def clickerp_batches(self):
         """Batch terkirim yang jumlah bersihnya sama dengan transaksi bank ini."""
         self.ensure_one()
         if self.is_reconciled:
             return []
         batches = self.env['account.batch.payment'].search([('journal_id', '=', self.journal_id.id), ('state', '=', 'sent')])
-        batches = batches.filtered(lambda b: abs(b.amount - self.amount) < EPS)
+        batches = batches.filtered(self._batch_same_amount)
         ref = compact(self.payment_ref)
         items = []
         for b in batches:
@@ -217,7 +337,7 @@ class AccountBankStatementLine(models.Model):
         batch = self.env['account.batch.payment'].browse(int(batch_id)).exists()
         if not batch or batch.state != 'sent':
             raise UserError('Batch tidak ditemukan atau belum divalidasi.')
-        if abs(batch.amount - self.amount) >= EPS:
+        if not self._batch_same_amount(batch):
             raise UserError('Jumlah batch tidak sama dengan jumlah transaksi bank.')
         matches = []
         for p in batch.payment_ids:

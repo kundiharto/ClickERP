@@ -1,4 +1,20 @@
+# PR_TERAKHIR — Mencegah uang keluar dua kali (`clickerp_payment_batch`, `clickerp_duplicate_guard`)
+
+Dua jalan yang bisa membuat pemasok terbayar dua kali ditutup: batch pembayaran yang dibuka lalu dikirim lagi, dan tagihan pemasok yang dicatat tanpa nomor.
+
+- **Batch pembayaran.** Kembali ke Draf untuk batch keluar perlu alasan, pernyataan bahwa bank belum memproses berkasnya, dan hak Administrator Akuntansi. Berkas berikutnya bernomor versi, termasuk nomor pesannya. Satu batch satu mata uang.
+- **Jalan samping ikut ditutup.** Batch yang pernah dikirim tidak bisa dihapus, statusnya tidak bisa diubah langsung, dan pembayarannya tidak bisa dipindah ke batch lain. Akuntan juga tidak bisa membatalkan pembayaran yang sudah ada di berkas bank.
+- **Nomor tagihan pemasok.** Bila kosong, jendela kecil muncul saat **Konfirmasi** pada tagihan dari order pembelian. Nomornya diisi di sana. Pemasok yang tidak memberi nomor tetap bisa dilanjutkan dan tercatat di riwayat.
+- **Yang tidak berubah:** jumlah klik untuk pekerjaan yang lancar, batch masuk, tagihan tanpa order, klaim biaya, nota kredit, dan persetujuan.
+- **Hasil tes:** 92 dari 92 tes kedua modul lulus di database bersih. Pembaruan dicoba di salinan data simulasi 2026: ke-23 batch lama utuh dengan total yang sama. Dari 482 tes di `clickerp_roles`, `clickerp_purchase_match`, `clickerp_help`, `clickerp_guide`, dan transfer gaji, tiga gagal dan bukan dari perubahan ini: `TestDefaultViews` 02 dan 03 membutuhkan modul yang tidak dipasang di database uji, dan `TestWarehouse.test_early_morning_schedule` juga gagal di `master`. Alat panduan 31 tes; `validate`, `tinjau --ketat`, dan `periksa_readme.py` lulus.
+- **Dicoba di layar:** dengan akun Akuntan, tagihan tanpa nomor dikonfirmasi lewat jendelanya dan nomor yang mirip langsung disebut; batch divalidasi, dan **Kembali ke Draf** ditolak dengan penjelasan. Dengan akun Manajer Keuangan, batch dikembalikan dengan alasan lalu dikirim lagi sebagai versi 2.
+- **Belum diuji:** unggah berkas ke bank sungguhan, termasuk apakah bank menolak nomor pesan yang sama.
+- **Batasan:** sistem tidak tahu apa yang sudah diproses bank. Batch valuta asing dari rekening rupiah belum bisa dicocokkan dengan mutasinya. Jendela nomor tagihan muncul dari tombol **Konfirmasi** di formulir, bukan saat mengonfirmasi banyak tagihan sekaligus dari daftar.
+- **Pemasangan:** cadangkan database, lalu `-u clickerp_payment_batch,clickerp_duplicate_guard,clickerp_roles,clickerp_help` dan mulai ulang server. Tiga kolom baru, tanpa skrip migrasi. Bila daftar peluang dipasang, salin ulang `_friction/` lalu jalankan `build-index`.
+
 # PR_TERAKHIR — Retur dari karantina dan koreksi gaji (`clickerp_quality`, `clickerp_payroll`, `clickerp_roles`)
+
+**Digabung ke `master` dan dipasang di server utama 26 Desember 2026.**
 
 Dua kelemahan yang ditemukan saat menulis kasus khusus diperbaiki: retur ke pemasok mengurangi stok barang bagus, dan file transfer koreksi gaji memuat angka minus.
 

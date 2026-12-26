@@ -194,13 +194,13 @@ class TestApprovalGate(Common):
         self._gate('clickerp_roles.gate_batch', min_amount=500000)
         journal = self.env['account.journal'].search([('type', '=', 'bank'), ('company_id', '=', self.env.company.id)], limit=1)
         method = journal.outbound_payment_method_line_ids[:1]
-        partner = self.env['res.partner'].create({'name': 'Vendor Batch Uji'})
+        partner, foreign = self.env['res.partner'].create({'name': 'Vendor Batch Uji'}), self._foreign()
         payments = self.env['account.payment'].create([{
-            'payment_type': 'outbound', 'partner_type': 'supplier', 'partner_id': partner.id, 'amount': amount, 'currency_id': currency.id,
-            'journal_id': journal.id, 'payment_method_line_id': method.id} for amount, currency in ((60, self._foreign()), (1000, self.env.company.currency_id))])
+            'payment_type': 'outbound', 'partner_type': 'supplier', 'partner_id': partner.id, 'amount': amount, 'currency_id': foreign.id,
+            'journal_id': journal.id, 'payment_method_line_id': method.id} for amount in (60, 1)])
         batch = self.env['account.batch.payment'].create({
             'batch_type': 'outbound', 'journal_id': journal.id, 'payment_method_line_id': method.id, 'payment_ids': [(6, 0, payments.ids)]})
-        self.assertAlmostEqual(batch._approval_amount(batch._approval_gate()), 601000)
+        self.assertAlmostEqual(batch._approval_amount(batch._approval_gate()), 610000)
         self.assertTrue(batch._approval_required())
 
     def test_05_gate_without_rule_and_missing_approvers(self):

@@ -2259,7 +2259,7 @@
    }
   },
   "files": {
-   "addons/clickerp_duplicate_guard/models/account_move.py": "47b51ad7bf606ad5",
+   "addons/clickerp_duplicate_guard/models/account_move.py": "e6c7e8b87450cdd7",
    "addons/clickerp_purchase_match/models/account_move.py": "025d3a1ba4db9321",
    "addons/clickerp_roles/views/purchase_match_views.xml": "0f515c36e263beed"
   }
@@ -2435,7 +2435,7 @@
    }
   },
   "files": {
-   "addons/clickerp_duplicate_guard/models/account_move.py": "47b51ad7bf606ad5",
+   "addons/clickerp_duplicate_guard/models/account_move.py": "e6c7e8b87450cdd7",
    "addons/clickerp_duplicate_guard/models/duplicate_mixin.py": "1bb03ce26a37e534"
   }
  },

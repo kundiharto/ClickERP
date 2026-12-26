@@ -77,6 +77,72 @@ class TestVendorBill(GuardCommon):
 
 
 @tagged('post_install', '-at_install', 'clickerp_duplicate_guard')
+class TestMissingBillNumber(GuardCommon):
+    """Tanpa nomor dari pemasok, tagihan ganda tidak dikenali. Nomornya ditanyakan saat Konfirmasi, langsung di jendelanya."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.order = cls.env['purchase.order'].sudo().create({'partner_id': cls.vendor.id, 'order_line': [(0, 0, {
+            'product_id': cls.product.id, 'product_qty': 5, 'price_unit': 250000.0, 'tax_ids': False})]})
+        cls.order.button_confirm()
+
+    def bill(self, ref=False, date='2026-03-05', move_type='in_invoice', ordered=True):
+        return self.env['account.move'].create({'move_type': move_type, 'partner_id': self.vendor.id, 'ref': ref, 'invoice_date': date, 'invoice_line_ids': [
+            (0, 0, {'product_id': self.product.id, 'quantity': 1, 'price_unit': 250000.0, 'tax_ids': False,
+                    'purchase_line_id': self.order.order_line.id if ordered else False})]})
+
+    def press(self, bill):
+        """Tombol Konfirmasi di formulir."""
+        return bill.with_context(clickerp_ask_bill_number=True).action_post()
+
+    def ask(self, bill):
+        action = self.press(bill)
+        self.assertEqual((action['res_model'], bill.state), ('clickerp.bill.number', 'draft'))
+        return self.env['clickerp.bill.number'].browse(action['res_id'])
+
+    def test_number_is_filled_in_the_same_window(self):
+        bill = self.bill()
+        window = self.ask(bill)
+        window.ref = 'INV-501'
+        window.action_confirm()
+        self.assertEqual((bill.ref, bill.state), ('INV-501', 'posted'))
+
+    def test_same_number_and_date_is_still_held(self):
+        self.bill(ref='INV-502').action_post()
+        twin = self.bill()
+        window = self.ask(twin)
+        window.ref = 'inv-502'
+        self.assertIn('nomor', window.duplicate_note)
+        window.ref = 'INV-502'
+        with self.assertRaisesRegex(UserError, 'INV-502'):
+            window.action_confirm()
+
+    def test_supplier_without_a_number(self):
+        bill = self.bill()
+        window = self.ask(bill)
+        with self.assertRaisesRegex(UserError, 'Referensi Tagihan'):
+            window.action_confirm()
+        window.action_confirm_without()
+        self.assertEqual(bill.state, 'posted')
+        self.assertTrue(bill.message_ids.filtered(lambda m: 'tanpa nomor tagihan pemasok' in (m.body or '')))
+
+    def test_not_asked_when_it_does_not_matter(self):
+        for bill in (self.bill(ref='INV-503'), self.bill(ordered=False), self.bill(move_type='in_refund')):
+            self.press(bill)
+            self.assertEqual(bill.state, 'posted')
+
+    def test_automatic_process_is_not_asked(self):
+        bill = self.bill()
+        bill.action_post()
+        self.assertEqual(bill.state, 'posted')
+
+    def test_confirm_button_asks(self):
+        arch = self.env['account.move'].get_view(view_type='form')['arch']
+        self.assertIn('clickerp_ask_bill_number', arch)
+
+
+@tagged('post_install', '-at_install', 'clickerp_duplicate_guard')
 class TestTaxInvoiceNumber(GuardCommon):
     """Satu Faktur Pajak diterbitkan satu penjual. Beberapa tagihan dari penjual itu boleh memakainya (faktur pajak gabungan)."""
 

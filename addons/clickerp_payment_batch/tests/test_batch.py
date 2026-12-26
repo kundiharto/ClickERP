@@ -109,6 +109,186 @@ class TestBatch(TransactionCase):
         with self.assertRaises(UserError):
             inbound.action_generate_file()                           # file bank hanya untuk batch keluar
 
+    # ------------------------------------------------------------------ jangan sampai terbayar dua kali
+    def _sent(self, pays=None):
+        batch = self.env['account.batch.payment'].browse((pays or self._outbound()).action_clickerp_create_batch()['res_id'])
+        batch.validate_batch()
+        return batch
+
+    def _user(self, *groups):
+        return self.env['res.users'].with_context(no_reset_password=True).create({
+            'name': groups[-1], 'login': groups[-1],
+            'group_ids': [(6, 0, [self.env.ref(g).id for g in ('base.group_user', 'account.group_account_user', *groups)])]})
+
+    def _reset(self, batch, user=None, reason='Rekening penerima salah', confirmed=True):
+        batch = batch.with_user(user or self._user('account.group_account_manager'))
+        wizard = batch.env['account.batch.payment.reset'].browse(batch.action_reset_draft()['res_id'])
+        wizard.write({'reason': reason, 'not_processed': confirmed})
+        return wizard.action_confirm()
+
+    def _msg_id(self, batch):
+        return etree.fromstring(batch.export_file.content).findtext('.//{*}GrpHdr/{*}MsgId')
+
+    def test_sent_batch_returns_to_draft_only_with_a_reason(self):
+        batch, manager = self._sent(), self._user('account.group_account_manager')
+        batch.with_user(manager).action_reset_draft()
+        self.assertEqual(batch.state, 'sent', 'jendelanya dibuka dulu')
+        with self.assertRaisesRegex(UserError, 'alasan'):
+            self._reset(batch, manager, reason='  ')
+        with self.assertRaisesRegex(UserError, 'belum memproses'):
+            self._reset(batch, manager, confirmed=False)
+        self.assertEqual(batch.state, 'sent')
+        self._reset(batch, manager, reason='Bank menolak filenya')
+        self.assertEqual(batch.state, 'draft')
+        note = batch.message_ids.filtered(lambda m: 'Bank menolak filenya' in (m.body or ''))
+        self.assertEqual(note.author_id, manager.partner_id)
+        self.assertIn(batch.export_filename or 'BATCH', note.body)
+
+    def test_accountant_asks_the_finance_manager(self):
+        batch = self._sent()
+        with self.assertRaisesRegex(UserError, 'Administrator'):
+            batch.with_user(self._user('account.group_account_user')).action_reset_draft()
+        self.assertEqual(batch.state, 'sent')
+
+    def test_second_export_has_its_own_version(self):
+        batch = self._sent()
+        first, number = batch.export_filename, self._msg_id(batch)
+        self.assertNotIn('-v', first)
+        batch.action_generate_file()
+        self.assertEqual((batch.export_filename, self._msg_id(batch)), (first, number), 'isi sama tetap satu nomor, supaya bank bisa menolak kiriman kedua')
+        self._reset(batch)
+        self.assertFalse(batch.export_file, 'file lama tidak boleh terunggah lagi')
+        batch.validate_batch()
+        self.assertEqual(batch.export_filename, first.replace('.xml', '-v2.xml'))
+        self.assertEqual(self._msg_id(batch), f'{number}-V2')
+        self.assertTrue(batch.message_ids.filtered(lambda m: '-v2.xml' in (m.body or '')))
+
+    def test_changed_content_is_not_exported_again_silently(self):
+        batch = self._sent()
+        payment = batch.payment_ids[0]
+        payment.partner_bank_id = self.env['res.partner.bank'].create({'account_number': '777888', 'partner_id': payment.partner_id.id})
+        with self.assertRaisesRegex(UserError, 'berubah'):
+            batch.action_generate_file()
+
+    def test_journal_that_pays_without_bank_lines_is_not_held(self):
+        """Jurnal yang memakai akun banknya langsung selalu bertanda cocok, padahal belum ada mutasinya. Batch gaji dibuat dengan cara ini."""
+        method = self.journal.outbound_payment_method_line_ids[:1]
+        method.payment_account_id = self.journal.default_account_id
+        pays = self._outbound()
+        self.assertTrue(all(pays.mapped('is_matched')))
+        batch = self.env['account.batch.payment'].create({'batch_type': 'outbound', 'journal_id': self.journal.id, 'payment_method_line_id': method.id,
+                                                          'payment_ids': [(6, 0, pays.ids)]})
+        batch.validate_batch()
+        self.assertTrue(batch.export_file)
+
+    def test_payments_already_at_the_bank_cannot_go_back(self):
+        batch = self._sent()
+        payment = batch.payment_ids[0]
+        line = self.env['account.bank.statement.line'].create({'journal_id': self.journal.id, 'date': D, 'payment_ref': 'x', 'amount': -payment.amount})
+        aml = payment.move_id.line_ids.filtered(lambda l: l.account_id == payment.outstanding_account_id)
+        line.clickerp_reconcile(matches=[{'aml_id': aml.id}])
+        self.assertTrue(payment.is_matched)
+        self.assertEqual(batch.state, 'sent')
+        with self.assertRaisesRegex(UserError, 'mutasi bank'):
+            self._reset(batch)
+
+    def test_sent_batch_has_no_side_door(self):
+        batch = self._sent()
+        payments, manager = batch.payment_ids, self._user('account.group_account_manager')
+        mine = batch.with_user(manager)
+        with self.assertRaises(UserError):
+            mine.unlink()
+        with self.assertRaises(UserError):
+            mine.write({'state': 'draft'})
+        with self.assertRaises(UserError):
+            payments[0].with_user(manager).batch_payment_id = False
+        with self.assertRaises(UserError):
+            self.env['account.batch.payment'].with_user(manager).create({
+                'batch_type': 'outbound', 'journal_id': batch.journal_id.id, 'payment_method_line_id': batch.payment_method_line_id.id,
+                'payment_ids': [(6, 0, payments.ids)]})
+        self.assertEqual((batch.state, batch.payment_ids), ('sent', payments))
+        self._reset(batch, manager)
+        with self.assertRaisesRegex(UserError, 'riwayat'):
+            mine.unlink()
+        mine.write({'payment_ids': [(3, payments[0].id)]})
+        self.assertEqual(batch.payment_ids, payments[1:])
+
+    def test_accountant_still_does_the_daily_round_alone(self):
+        """Dari pembayaran sampai cocok dengan mutasi, tanpa Administrator. Tes lain berjalan sebagai superuser, yang tidak dijaga."""
+        accountant = self._user('account.group_account_user')
+        payments = self._outbound().with_user(accountant)
+        batch = payments.env['account.batch.payment'].browse(payments.action_clickerp_create_batch()['res_id'])
+        batch.validate_batch()
+        batch.action_generate_file()
+        self.assertEqual((batch.state, batch.export_version), ('sent', 1))
+        line = self.env['account.bank.statement.line'].create({'journal_id': self.journal.id, 'date': D, 'payment_ref': 'x', 'amount': batch.amount})
+        self.assertTrue(line.with_user(accountant).clickerp_reconcile_batch(batch.id)['is_reconciled'])
+        self.assertEqual(batch.state, 'reconciled')
+
+    def test_accountant_undoes_an_incoming_batch_without_a_window(self):
+        pays = self._inbound()
+        accountant = self._user('account.group_account_user')
+        batch = self.env['account.batch.payment'].with_user(accountant).browse(pays.action_clickerp_create_batch()['res_id'])
+        batch.validate_batch()
+        batch.action_reset_draft()
+        self.assertEqual(batch.state, 'draft')
+
+    def test_payment_in_a_bank_file_is_not_cancelled_by_anyone(self):
+        payment = self._sent().payment_ids[0]
+        accountant, manager = self._user('account.group_account_user'), self._user('account.group_account_manager')
+        for method in ('action_draft', 'action_cancel'):
+            with self.assertRaisesRegex(UserError, 'file bank'):
+                getattr(payment.with_user(accountant), method)()
+        payment.with_user(manager).action_cancel()      # bank menolak satu pembayaran saja
+        self.assertEqual(payment.state, 'canceled')
+
+    def test_draft_batch_can_still_be_deleted(self):
+        batch = self.env['account.batch.payment'].browse(self._outbound().action_clickerp_create_batch()['res_id'])
+        batch.with_user(self._user('account.group_account_user')).unlink()
+        self.assertFalse(batch.exists())
+
+    def test_batch_from_before_the_update_counts_as_the_first_version(self):
+        batch = self._sent()
+        batch.sudo().write({'export_key': False, 'export_version': 0})
+        self._reset(batch)
+        batch.validate_batch()
+        self.assertTrue(batch.export_filename.endswith('-v2.xml'))
+
+    # ------------------------------------------------------------------ mata uang
+    def _dollar_payment(self):
+        dollar = self.env['res.currency'].with_context(active_test=False).search([('name', '=', 'USD')])
+        dollar.active = True
+        if dollar == self.env.company.currency_id:
+            dollar = self.env['res.currency'].with_context(active_test=False).search([('name', '=', 'EUR')])
+            dollar.active = True
+        self.env['res.currency.rate'].create({'currency_id': dollar.id, 'name': D, 'rate': 0.5, 'company_id': self.env.company.id})
+        bill = self.env['account.move'].create({
+            'move_type': 'in_invoice', 'partner_id': self.vend[0].id, 'invoice_date': D, 'date': D, 'currency_id': dollar.id,
+            'invoice_line_ids': [(0, 0, {'name': 'x', 'quantity': 1, 'price_unit': 100, 'tax_ids': [(5,)]})]})
+        bill.action_post()
+        return self.env['account.payment.register'].with_context(active_model='account.move', active_ids=bill.ids).create(
+            {'payment_date': D, 'amount': 100, 'currency_id': dollar.id, 'journal_id': self.journal.id})._create_payments()
+
+    def test_mixed_currencies_are_refused_by_name(self):
+        rupiah, dollar = self._outbound(), self._dollar_payment()
+        with self.assertRaisesRegex(UserError, dollar.name.replace('/', '.')):
+            (rupiah | dollar).action_clickerp_create_batch()
+        batch = self.env['account.batch.payment'].browse(rupiah.action_clickerp_create_batch()['res_id'])
+        with self.assertRaisesRegex(UserError, 'mata uang'):
+            batch.payment_ids = [(4, dollar.id)]
+
+    def test_foreign_batch_shows_its_own_currency(self):
+        dollar = self._dollar_payment()
+        batch = self._sent(dollar)
+        self.assertEqual((batch.currency_id, batch.amount), (dollar.currency_id, -100.0))
+        root = etree.fromstring(batch.export_file.content)
+        self.assertEqual(root.findtext('.//{*}DbtrAcct/{*}Ccy'), (self.journal.currency_id or self.env.company.currency_id).name)
+        self.assertEqual(root.find('.//{*}InstdAmt').get('Ccy'), dollar.currency_id.name)
+        same_number = self.env['account.bank.statement.line'].create({'journal_id': self.journal.id, 'date': D, 'payment_ref': 'x', 'amount': -100})
+        self.assertEqual(same_number.clickerp_batches(), [], '100 rupiah bukan 100 dolar')
+        with self.assertRaises(UserError):
+            same_number.clickerp_reconcile_batch(batch.id)
+
     # ------------------------------------------------------------------ rekonsiliasi per batch
     def test_reconcile_whole_batch_with_one_bank_line(self):
         pays = self._inbound()

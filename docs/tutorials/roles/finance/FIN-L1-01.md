@@ -20,10 +20,10 @@ visibility: role_restricted
 status: verified
 sandbox_anchor: "Tagihan dengan saringan Tidak Cocok."
 last_verified_at: "2026-12-26"
-friction_level: moderate
+friction_level: smooth
 current_step_count: 6
 automation_potential: partial
-friction_refs: [FRIC-BILL-01]
+friction_refs: []
 key_buttons: ["Konfirmasi"]
 evidence_files:
   - addons/clickerp_purchase_match/models/account_move.py
@@ -69,6 +69,7 @@ Dua unit sisanya tidak pernah datang. Uangnya sudah keluar, dan tidak ada yang m
 - **Tagihan yang tidak cocok tetap bisa dicatat.** Yang dapat ditahan adalah pembayarannya, bila perusahaan memilih begitu di Pengaturan.
 - **Jasa tanpa penerimaan** dibandingkan dengan jumlah pesanannya.
 - **Referensi yang sama** dari pemasok dan tanggal yang sama ditolak, supaya tidak dibayar dua kali.
+- **Referensi yang terlupa ditanyakan saat Konfirmasi,** bila tagihannya berasal dari pesanan. Isi di jendela itu, lalu klik **Simpan dan Konfirmasi**.
 
 ## 6. Jebakan Umum & Rencana Darurat (Fallback)
 
@@ -77,11 +78,12 @@ Dua unit sisanya tidak pernah datang. Uangnya sudah keluar, dan tidak ada yang m
 | "Lebih … dari yang diterima" | Barang belum datang, atau penerimaannya belum divalidasi | Tanyakan Gudang. Jangan mengurangi jumlah di tagihan |
 | "Harga lebih tinggi … dari order" | Pemasok menaikkan harga, atau ongkos kirimnya digabung | Tanyakan Pembelian |
 | **Tanpa Order** | Tagihannya diketik dari kosong | Wajar untuk listrik atau sewa. Untuk barang, buat ulang lewat **Isi Otomatis** |
+| Muncul **Nomor Tagihan Pemasok** | **Referensi Tagihan** masih kosong | Isi nomornya. Bila pemasok memang tidak memberi nomor, klik **Konfirmasi Tanpa Nomor**; itu tercatat di riwayat |
 | "Pembayaran ditahan" | Perusahaan menahan pembayaran tagihan yang berbeda | Selesaikan bedanya, atau klik **Minta Pengecualian** dengan alasannya |
 
 ## 7. Checklist Selesai dengan Benar
 
-- [ ] **Referensi Tagihan** terisi. Sistem tidak mewajibkannya, padahal nomor itu yang mencegah tagihan ganda.
+- [ ] **Referensi Tagihan** terisi. Nomor itulah yang mencegah tagihan ganda.
 - [ ] Nomor dan tanggal tagihan sama dengan dokumen pemasok.
 - [ ] Pencocokannya **Cocok**, atau bedanya sudah ada yang menangani.
 - [ ] Dokumen pemasok terlampir di tagihan.

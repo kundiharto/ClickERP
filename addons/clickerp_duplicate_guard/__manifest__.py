@@ -3,7 +3,7 @@
     'summary': 'Peringatan dengan tautan ke data yang sudah ada saat mengetik; penyimpanan hanya ditahan bila nomor resminya pasti sama',
     'description': 'Tagihan vendor, Faktur Pajak masukan, penawaran, lead, Inquiry, karyawan, rekening bank, dan aset. Simpanan yang terkirim dua kali karena koneksi '
                    'putus dan berkas impor yang sama tidak membuat data kembar.',
-    'version': '20.0.0.3.0',
+    'version': '20.0.0.4.0',
     'category': 'Productivity',
     'author': 'ClickERP',
     'license': 'LGPL-3',

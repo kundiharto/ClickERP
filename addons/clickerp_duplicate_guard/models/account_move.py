@@ -101,7 +101,19 @@ class AccountMove(models.Model):
     def _duplicate_hold_hint(self):
         return self.env._('Tidak bisa disimpan atau dikonfirmasi. Buka tagihan yang sudah ada, atau perbaiki nomornya bila salah ketik.')
 
+    def _needs_bill_number(self):
+        """Tagihan dari order pembelian selalu punya dokumen pemasok, jadi nomornya ditanyakan. Listrik, sewa, dan klaim biaya tidak."""
+        return (len(self) == 1 and self.state == 'draft' and self.move_type in ('in_invoice', 'in_receipt') and not (self.ref or '').strip()
+                and bool(self.invoice_line_ids.purchase_line_id) and not self._duplicate_from_expense())
+
     def action_post(self):
+        if self.env.context.get('clickerp_ask_bill_number'):    # hanya dari tombol di formulir; proses otomatis tidak ditanya
+            self = self.with_context(clickerp_ask_bill_number=False)
+            if self._needs_bill_number():
+                wizard = self.env['clickerp.bill.number'].create({'move_id': self.id})
+                keep = ('validate_analytic', 'disable_abnormal_invoice_detection')
+                return {'type': 'ir.actions.act_window', 'name': self.env._('Nomor Tagihan Pemasok'), 'res_model': wizard._name, 'res_id': wizard.id,
+                        'view_mode': 'form', 'target': 'new', 'context': {k: self.env.context[k] for k in keep if k in self.env.context}}
         if not self.env.su:
             self._duplicate_hold()
         return super().action_post()

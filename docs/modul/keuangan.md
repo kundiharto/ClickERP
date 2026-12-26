@@ -248,8 +248,18 @@ Dari mutasi bank sampai penutupan tahun buku. Semua menu berada di aplikasi **Pe
 - Cetak daftar pembayaran
 - Rekonsiliasi sekaligus
 
+**Supaya tidak terkirim dua kali**
+
+- **Satu batch satu mata uang.** Pembayaran yang mata uangnya berbeda disebutkan namanya, dan total batch memakai mata uang pembayarannya.
+- **Kembali ke Draf** untuk batch keluar hanya bagi Administrator Akuntansi (peran Manajer Keuangan). Alasannya wajib diisi, dan pernyataan bahwa bank belum memproses berkasnya wajib dicentang. Batch masuk tetap sekali klik.
+- **Berkas berikutnya bernomor versi,** misalnya `…-v2.xml`, dan nomor pesannya ikut berubah. **Buat Ulang File Ekspor** dengan isi yang sama memakai nama dan nomor yang sama. Bila rekening atau jumlahnya sudah berubah, tombol itu menolak.
+- **Pembayaran di batch keluar yang sudah dikirim** hanya bisa dibatalkan atau dikembalikan ke draf oleh Administrator Akuntansi, dan batch yang pernah dikirim tidak bisa dihapus.
+- Setiap berkas dan setiap pengembalian ke draf tercatat di riwayat batch: siapa, kapan, dan alasannya.
+
 **Batasan saat ini**
 
+- Sistem tidak tahu apa yang sudah diproses bank. Pernyataan bahwa berkasnya belum diproses tetap harus diperiksa orang.
+- Batch valuta asing yang dibayar dari rekening rupiah belum bisa dicocokkan dengan mutasinya.
 - Templat khusus per bank (BCA, Mandiri, BNI, BRI) belum tersedia.
 
 ## Pencocokan tagihan vendor

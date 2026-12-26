@@ -24,7 +24,7 @@ Klik “Validasi” — file ekspor bank dibuat (bisa butuh persetujuan).</field
         <field name="title">File sudah dibuat — kirim ke bank</field>
         <field name="body">Unggah file ekspor ke internet banking. Setelah bank memproses, mutasi bank akan merekonsiliasinya.</field>
         <field name="steps">Unduh file di lampiran.
-Ada kesalahan? Klik “Kembali ke Draf”.</field>
+Ada kesalahan? Pastikan bank belum memprosesnya, lalu minta Administrator Akuntansi mengembalikannya ke draf.</field>
         <field name="highlight_buttons">action_print</field>
     </record>
 </odoo>

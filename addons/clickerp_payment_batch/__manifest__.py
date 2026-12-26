@@ -1,7 +1,7 @@
 {
     'name': 'ClickERP — Pembayaran Batch',
     'summary': 'Kelompokkan pembayaran masuk/keluar dalam satu batch, file bank (ISO 20022 / CSV), cetak daftar, rekonsiliasi sekaligus',
-    'version': '20.0.0.1.0',
+    'version': '20.0.0.2.0',
     'category': 'Accounting/Accounting',
     'author': 'ClickERP',
     'license': 'LGPL-3',

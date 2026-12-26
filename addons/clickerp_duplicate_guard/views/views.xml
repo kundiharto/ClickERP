@@ -5,6 +5,10 @@
         <field name="model">account.move</field>
         <field name="inherit_id" ref="account.view_move_form"/>
         <field name="arch" type="xml">
+            <!-- Tagihan dari order tanpa nomor pemasok: nomornya ditanyakan saat Konfirmasi (action_post) -->
+            <xpath expr="//header/button[@name='action_post'][contains(@invisible, &quot;move_type == 'entry'&quot;)]" position="attributes">
+                <attribute name="context">{'validate_analytic': True, 'disable_abnormal_invoice_detection': False, 'clickerp_ask_bill_number': True}</attribute>
+            </xpath>
             <xpath expr="//div[@id='alerts']" position="after">
                 <field name="clickerp_duplicates" widget="clickerp_duplicates" nolabel="1" class="w-100"/>
             </xpath>
@@ -15,6 +19,28 @@
             <xpath expr="//div[field[@name='duplicated_ref_ids']][hasclass('alert-warning')]" position="attributes">
                 <attribute name="invisible" add="clickerp_duplicates" separator=" or "/>
             </xpath>
+        </field>
+    </record>
+    <record id="view_bill_number_form" model="ir.ui.view">
+        <field name="name">clickerp.bill.number.form</field>
+        <field name="model">clickerp.bill.number</field>
+        <field name="arch" type="xml">
+            <form>
+                <p>Isi nomor yang tercetak di tagihan <field name="partner_id" class="oe_inline fw-bold" readonly="1" options="{'no_open': True}"/>.
+                    Dari nomor ini sistem tahu bila tagihan yang sama dicatat dua kali.</p>
+                <group>
+                    <field name="ref" placeholder="mis. INV/2026/077"/>
+                </group>
+                <div class="alert alert-warning" role="alert" invisible="not duplicate_note">
+                    <b>Tagihan serupa sudah ada. Periksa dulu sebelum mengonfirmasi:</b>
+                    <field name="duplicate_note" nolabel="1" readonly="1"/>
+                </div>
+                <footer>
+                    <button name="action_confirm" string="Simpan dan Konfirmasi" type="object" class="btn-primary"/>
+                    <button name="action_confirm_without" string="Konfirmasi Tanpa Nomor" type="object" class="btn-secondary"/>
+                    <button string="Tutup" class="btn-link" special="cancel"/>
+                </footer>
+            </form>
         </field>
     </record>
     <record id="view_order_form_duplicates" model="ir.ui.view">
