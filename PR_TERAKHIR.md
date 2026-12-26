@@ -1,3 +1,16 @@
+# PR_TERAKHIR — Satu kasus panduan untuk setiap peran, dan tiga perbaikan (`docs/tutorials`, `clickerp_quotation`, `clickerp_documents`, `clickerp_quality`)
+
+**Digabung ke `master` dan dipasang di server utama 26 Desember 2026.**
+
+Sembilan kasus baru, sehingga setiap peran di Pusat Panduan punya paling sedikit satu. Mencobanya di layar menemukan tiga cacat yang sudah ada sebelumnya; ketiganya diperbaiki di sini.
+
+- **Jendela email.** Siapa pun di luar tim Penjualan mendapat galat akses saat membuka jendela email di dokumen apa pun, karena daftar templat penawaran dibaca dengan hak pengguna. Kini daftarnya dihitung oleh sistem; isi templatnya tetap mengikuti hak Penjualan.
+- **Unggah dari halaman rekaman.** **Unggah File** kini membawa rekaman asalnya. Berkas yang terlanjur di Kotak Masuk tidak dipindahkan otomatis.
+- **Pita mutu di order produksi** hanya tampil bila ada pemeriksaan yang gagal.
+- **Hasil tes:** 201 tes di empat modul, 0 gagal, di salinan bersih cadangan server utama dengan tabel kurs dikosongkan. Tiga tes baru, semuanya gagal lebih dulu tanpa perbaikannya. Alat panduan 31 tes; `validate`, `tinjau --ketat`, dan `periksa_readme.py` lulus. Hak baca kesembilan kasus diperiksa dengan sepuluh akun.
+- **Belum diuji:** email yang benar-benar keluar, sebagian jalan cadangan di tabel Jebakan Umum, dan delegasi persetujuan sampai diputuskan penggantinya. Isinya belum dibaca orang yang mengerjakannya sehari-hari.
+- **Pemasangan:** cadangkan database, lalu `-u clickerp_documents,clickerp_quality,clickerp_quotation,clickerp_help` dan mulai ulang server. Tidak ada migrasi. Bila daftar peluang dipasang, salin ulang `_friction/` lalu jalankan `build-index`.
+
 # PR_TERAKHIR — Diskon dan harga khusus ikut ke atasan (`clickerp_pi_sourcing`, `clickerp_pi_pricing`, `clickerp_quotation`)
 
 **Digabung ke `master` dan dipasang di server utama 26 Desember 2026.**

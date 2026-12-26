@@ -98,8 +98,9 @@ Panduan ditulis sekali di [docs/tutorials](docs/tutorials/README.md), dibaca di 
 |---|---|---|
 | 0 | Peta 745 menu, 114 kasus, alat pemeriksa, halaman Pusat Panduan, tombol **?**, dan 3 kasus contoh | Selesai, dipasang 26 Desember 2026 |
 | 1 | Kasus harian (L1) untuk Penjualan, Admin Sales & CS, Finance, dan Gudang | Selesai ditulis 26 Desember 2026; menunggu dibaca orang dari tiap bagian |
-| 2 | Rantai lintas peran, lalu kasus khusus (L3) | Belum |
-| 3 | Variasi (L2), kendali (L4), dan peran sisanya | Belum |
+| 2 | Satu kasus harian untuk tujuh peran sisanya, serta diskon di bawah batas dan barang datang sebagian | Selesai ditulis 26 Desember 2026; menunggu dibaca orang dari tiap bagian |
+| 3 | Rantai lintas peran, lalu kasus khusus (L3) | Belum |
+| 4 | Variasi (L2), kendali (L4), dan kasus harian sisanya | Belum |
 | Menunggu fitur | 11 kasus | Ditulis setelah fiturnya ada |
 
 ### Peluang penyederhanaan

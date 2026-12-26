@@ -225,6 +225,14 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - **Migrasi:** tidak ada.
 - **Pelajaran:** tautan `/help/...` ke kasus peran lain bisa berakhir 403, jadi periksa dengan akun pembacanya. Menu yang dibuka lewat aksi server memunculkan konfirmasi bila dibuka dari tautan; pakai nama menunya di artikel.
 
+## 2026-12-26 — Satu kasus untuk setiap peran, branch `docs/panduan-gelombang-3`
+
+- **Isi ✅** Sembilan kasus: MGT-L1-01, SLB-L2-04, PUR-L1-01, QCK-L1-01, PRD-L1-01, HRG-L1-02, ITM-L1-02, SLP-L1-01, dan GDG-L2-01. Alur utamanya dicoba di layar memakai salinan data simulasi 2026 dan akun menurut perannya.
+- **Cacat yang ditemukan saat mencobanya ✅** Jendela email tertutup bagi yang bukan Penjualan, berkas dari halaman rekaman tidak tertaut, dan pita mutu tampil di setiap order produksi. Ketiganya diperbaiki dengan tes.
+- **Belum:** 93 kasus, dan pemeriksaan isi oleh orang yang mengerjakannya sehari-hari.
+- **Migrasi:** tidak ada.
+- **Pelajaran:** field hitung non-simpan yang membaca model terbatas harus `compute_sudo`, karena formulirnya dibuka semua orang. Rekaman kosong yang dipakai sebagai nilai Char tersimpan sebagai teks nama modelnya, bukan kosong.
+
 ## 2026-12-26 — Lima celah P0 (FRIC-SO-01, APV-01, QC-01, PAY-01, PAY-02), branch `feat/tutorials-framework-help-center`
 
 - **Pesanan ✅** Batas harga dan termin berlaku juga setelah konfirmasi, dengan pengajuan dari pesanan yang sama.

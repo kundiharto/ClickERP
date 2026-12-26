@@ -1,0 +1,55 @@
+## 1. Kartu Identitas
+
+| | |
+|---|---|
+| **Dikerjakan oleh** | Manajer atau Direksi yang ditunjuk sebagai penyetuju |
+| **Dibantu oleh** | Pengaju, bila dokumennya kurang jelas |
+| **Dipakai saat** | Memulai hari, dan sekali lagi sebelum pulang |
+| **Yang harus sudah ada** | Permintaan yang dikirim kepada Anda |
+| **Hasil akhir** | Tidak ada permintaan yang menunggu Anda semalaman |
+
+## 2. Skenario Lapangan
+
+Pembelian menunggu izin untuk order besar. Permintaannya sudah dikirim kemarin siang, tetapi direkturnya mengira belum ada yang masuk.
+
+Pemasok tidak mengirim barang sebelum order dikonfirmasi. Dua hari hilang hanya karena tidak ada yang membuka halamannya.
+
+## 3. Latihan Langsung di Data Sandbox 2026
+
+1. Buka **Pekerjaan Saya**, lalu pilih tab **Persetujuan**.
+2. Klik **Putuskan** pada salah satu baris, lalu klik **Buka Rekaman** untuk melihat dokumennya.
+
+Cukup sampai di sana. **Setujui** dan **Tolak** langsung berlaku pada dokumennya.
+
+## 4. Langkah Penyelesaian & Titik Estafet
+
+1. Buka **Pekerjaan Saya** dan pilih tab **Persetujuan**. Angkanya menunjukkan berapa yang menunggu Anda.
+2. Klik **Putuskan** pada baris paling atas.
+3. Klik **Buka Rekaman** dan periksa isinya: pihaknya, nilainya, dan alasannya.
+4. Kembali ke permintaannya, lalu klik **Setujui** atau **Tolak**.
+5. Bila menolak, tulis alasannya. Pada pengajuan diskon, isi **Catatan Keputusan** dulu. Pada permintaan lain, klik **Kirim pesan** di bawah halamannya.
+
+> **Estafet ke Pengaju:** setelah disetujui, pengaju melanjutkan dokumennya sendiri. Pada order pembelian, tombol **Konfirmasi Order** baru bisa dipakai setelah keputusan Anda.
+
+## 5. Aturan & Guardrail di Balik Layar
+
+- **Satu penolakan menolak seluruh permintaan**, walaupun penyetuju lain sudah setuju.
+- **Permintaan Anda sendiri diputuskan atasan Anda** bila ia juga penyetujunya. Bila tidak ada, Anda memutuskan sendiri dan riwayatnya menandainya.
+- **Isi dokumen yang berubah setelah disetujui perlu disetujui lagi.** Persetujuan lama tidak terbawa ke nilai yang baru.
+- **Cuti tidak diputuskan di sini.** Pengajuan cuti ada di **Cuti ▸ Manajemen ▸ Cuti**.
+
+## 6. Jebakan Umum & Rencana Darurat (Fallback)
+
+| Yang terjadi | Penyebab | Yang dilakukan |
+|---|---|---|
+| Permintaannya tidak terlihat di daftar pekerjaan | Tidak punya tenggat, jadi letaknya di kelompok **Tanpa tenggat** paling bawah | Pilih tab **Persetujuan**, jangan menggulir daftarnya |
+| Terlanjur menolak | Salah klik | Buka permintaannya, klik **Tarik Keputusan**, lalu putuskan lagi |
+| Terlanjur menyetujui | Salah klik, atau ada kabar baru | Segera hubungi pengajunya sebelum ia melanjutkan. **Tarik Keputusan** hanya ada selama permintaannya masih berjalan |
+| Akan berhalangan beberapa hari | Permintaannya tetap menunggu nama Anda | Klik **Delegasikan**, pilih pengganti, dan isi alasannya. Tombolnya hanya ada pada kategori yang mengizinkan delegasi |
+| Pengaju bilang sudah mengirim, tetapi daftar Anda kosong | Giliran Anda belum tiba, atau penyetujunya orang lain | Minta pengaju membuka tab **Approver** di permintaannya |
+
+## 7. Checklist Selesai dengan Benar
+
+- [ ] Tab **Persetujuan** di Pekerjaan Saya kosong.
+- [ ] Setiap penolakan punya alasan yang bisa ditindaklanjuti pengajunya.
+- [ ] Permintaan bernilai besar sudah dibuka dokumennya, bukan hanya dibaca judulnya.

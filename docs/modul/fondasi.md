@@ -98,7 +98,7 @@ Bagian yang dipakai bersama oleh seluruh aplikasi. Asisten AI dibahas di [Penyed
 
 **Batasan**
 
-- Dua belas dari 114 kasus sudah ditulis lengkap: pekerjaan harian Penjualan, Admin Sales, Finance, dan Gudang, serta tiga kasus lanjutan. Sebelas kasus menunggu fitur yang belum ada.
+- Dua puluh satu dari 114 kasus sudah ditulis lengkap, dan setiap peran punya paling sedikit satu. Sebelas kasus menunggu fitur yang belum ada.
 - Laporan dari pengguna belum bisa diberi status atau dibalas dari aplikasi.
 
 Isinya ditulis di [docs/tutorials](../tutorials/README.md).
