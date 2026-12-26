@@ -201,6 +201,9 @@ class UploadWizard(models.TransientModel):
     sort_by_name = fields.Boolean('Rapikan otomatis', default=True,
                                   help='Berkas yang namanya menyebut nama sebuah folder langsung disimpan di folder itu; sisanya di folder di atas.')
     duplicate_note = fields.Text(compute='_compute_duplicate_note')
+    # diisi dari konteks saat dibuka dari halaman dokumen sebuah rekaman (mis. produk), supaya berkasnya tertaut ke sana
+    res_model = fields.Char('Model Tertaut')
+    res_id = fields.Integer('Rekaman Tertaut')
 
     @api.depends('attachment_ids')
     def _compute_duplicate_note(self):
@@ -231,13 +234,15 @@ class UploadWizard(models.TransientModel):
             raise UserError(self.env._('Pilih minimal satu file.'))
         Doc = self.env['clickerp.documents.document']
         docs = Doc
+        link = {'res_model': self.res_model, 'res_id': self.res_id} if self.res_model and self.res_id else {}
         for att in self.attachment_ids:
             docs |= Doc.create({
                 'name': att.name, 'datas': base64.b64encode(att.raw or b'').decode(),
-                'folder_id': self.folder_id.id, 'tag_ids': [(6, 0, self.tag_ids.ids)],
+                'folder_id': self.folder_id.id, 'tag_ids': [(6, 0, self.tag_ids.ids)], **link,
             })
         self.attachment_ids.sudo().unlink()
         if self.sort_by_name:
             self._sort_by_name(docs)
         return {'type': 'ir.actions.act_window', 'name': self.env._('Dokumen'), 'res_model': Doc._name,
-                'view_mode': 'list,form', 'domain': [('id', 'in', docs.ids)]}
+                'view_mode': 'list,form', 'domain': [('id', 'in', docs.ids)],
+                'context': {'default_%s' % key: value for key, value in link.items()}}

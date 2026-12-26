@@ -56,7 +56,8 @@ class WaComposer(models.TransientModel):
 class MailComposeMessage(models.TransientModel):
     _inherit = 'mail.compose.message'
 
-    sales_template_ids = fields.Many2many('clickerp.sales.template', compute='_compute_sales_template_ids', compute_sudo=False)
+    # sudo: jendela email dipakai semua bagian, dan mengisi kolom ini menuntut hak baca atas templat sales walau isinya kosong. Pemiliknya tetap diperiksa di _sales_template_owner.
+    sales_template_ids = fields.Many2many('clickerp.sales.template', compute='_compute_sales_template_ids', compute_sudo=True)
     sales_template_id = fields.Many2one('clickerp.sales.template', 'Templat Sales', compute='_compute_sales_template_id', store=True, readonly=False,
                                         compute_sudo=False, domain="[('id', 'in', sales_template_ids)]", ondelete='set null',
                                         help='Templat pribadi salesperson penawaran ini. Kosongkan untuk memakai templat umum.')

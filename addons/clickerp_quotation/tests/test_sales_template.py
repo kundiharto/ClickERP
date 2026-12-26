@@ -40,6 +40,17 @@ class TestSalesTemplate(TransactionCase):
         return self.env['clickerp.wa.composer'].with_user(user).browse(action['res_id'])
 
     # ------------------------------------------------------------------ email
+    def test_00_email_window_opens_outside_sales(self):
+        """Pembelian, Gudang, HR, dan Finance memakai jendela email yang sama, tetapi tidak punya hak atas templat sales."""
+        staff = new_test_user(self.env, 'tpl_staff', groups='base.group_user,base.group_partner_manager', name='Staf Lain', email='staf@example.com')
+        form = Form(self.env['mail.compose.message'].with_user(staff).with_context(
+            default_model='res.partner', default_res_ids=self.partner.ids, default_composition_mode='comment', default_partner_ids=self.partner.ids))
+        form.subject, form.body = 'Kabar', '<p>Halo</p>'
+        composer = form.save()
+        with mute_logger('odoo.addons.mail.models.mail_mail'):
+            composer.action_send_mail()
+        self.assertIn('Halo', ' '.join(self.partner.message_ids.mapped('body')))
+
     def test_01_own_email_template_is_used(self):
         self._tpl(self.profile, subject='Penawaran {{nomor}} khusus {{nama}}', body_html='<p>Halo {{nama}}, dari {{salesperson}} {{telepon_sales}} {{website_sales}}</p>')
         order = self._order(self.sales)

@@ -23,10 +23,14 @@ const withUpload = (Controller) =>
         get canUpload() {
             return !this.env.inDialog;
         }
-        /** Folder yang sedang dibuka di panel kiri, bila ada. */
+        /** Folder yang sedang dibuka di panel kiri, dan rekaman asal bila daftar ini dibuka dari sebuah rekaman. */
         get uploadContext() {
             const folder = this.env.searchModel.getSections((s) => s.type === "category" && s.fieldName === "folder_id")[0];
-            return folder && folder.activeValueId ? { default_folder_id: folder.activeValueId } : {};
+            const { default_res_model, default_res_id } = this.props.context || {};
+            return {
+                ...(folder && folder.activeValueId ? { default_folder_id: folder.activeValueId } : {}),
+                ...(default_res_model && default_res_id ? { default_res_model, default_res_id } : {}),
+            };
         }
         openUpload(context = {}) {
             return this.uploadAction.doAction("clickerp_documents.action_upload_wizard", {

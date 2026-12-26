@@ -23,7 +23,7 @@ Dokumen, tanda tangan, persetujuan, pengetahuan, dan jadwal tim di satu tempat.
 **Cara memakai**
 
 1. Susun folder dan tentukan siapa yang boleh membukanya.
-2. Klik **Unggah**; berkas dapat dirapikan otomatis ke folder yang namanya disebut di nama berkas.
+2. Klik **Unggah**, atau **Unggah File** di daftar dokumen sebuah rekaman supaya berkasnya tertaut ke sana; berkas dapat dirapikan otomatis ke folder yang namanya disebut di nama berkas.
 3. Bagikan, kunci, atau minta berkas dari orang lain.
 
 **Kemampuan**

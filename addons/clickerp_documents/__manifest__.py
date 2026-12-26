@@ -2,7 +2,7 @@
     'name': 'ClickERP — Dokumen',
     'summary': 'Gudang dokumen: folder, berbagi & hak akses, versi, kunci, tag, permintaan file, alias email, pisah/gabung PDF, sampah',
     'description': 'Setara aplikasi Documents Odoo 20 (Enterprise), dibangun dari nol di atas mail dan ir.attachment Community.',
-    'version': '20.0.0.1.0',
+    'version': '20.0.0.1.1',
     'category': 'Productivity/Documents',
     'author': 'ClickERP',
     'license': 'LGPL-3',

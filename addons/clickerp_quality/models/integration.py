@@ -118,7 +118,7 @@ class MrpProduction(models.Model):
     def _compute_quality_fail_note(self):
         for mo in self:
             failed = mo.quality_check_ids.filtered(lambda c: c.required and c.quality_state == 'fail' and not c.fail_action)
-            mo.quality_fail_note = failed and mo.state not in ('done', 'cancel') and self.env._(
+            mo.quality_fail_note = bool(failed) and mo.state not in ('done', 'cancel') and self.env._(
                 'Gagal pemeriksaan: %s. Saat order diselesaikan, isi jumlah yang gagal; jumlah itu masuk karantina dan sisanya masuk stok.',
                 ', '.join(failed.mapped('title')))
 

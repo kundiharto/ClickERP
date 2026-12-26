@@ -260,6 +260,12 @@ class TestQuarantine(TransactionCase):
         self.assertEqual((order.state, order.qty_produced, self.at(self.stock), self.at(self.quarantine)), ('done', 4, 3, 1))
         self.assertIn('karantina', ' '.join(order.message_ids.mapped('body')))
 
+    def test_44_note_appears_only_when_something_failed(self):
+        order = self.production()
+        self.assertIn('Uji akhir', order.quality_fail_note)
+        order.workorder_ids.quality_check_ids.do_reset()
+        self.assertFalse(order.quality_fail_note, 'tanpa barang gagal, pitanya tidak tampil')
+
     def test_41_partial_production_asks_in_order(self):
         order = self.production()
         order.qty_producing = 3

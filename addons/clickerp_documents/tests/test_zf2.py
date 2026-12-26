@@ -26,3 +26,15 @@ class TestUploadWizard(TransactionCase):
         att = self.env['ir.attachment'].create({'name': 'izin perizinan zfy.txt', 'raw': b'x'})
         wiz = self.env['clickerp.documents.upload.wizard'].create({'folder_id': inbox.id, 'attachment_ids': [(6, 0, att.ids)], 'sort_by_name': False})
         self.assertEqual(self.env['clickerp.documents.document'].browse(wiz.action_upload()['domain'][0][2]).folder_id, inbox)
+
+    def test_upload_from_a_record_stays_on_that_record(self):
+        """Diunggah dari halaman dokumen sebuah rekaman: berkasnya tertaut ke rekaman itu, bukan hanya masuk Kotak Masuk."""
+        inbox = self.env['clickerp.documents.folder'].create({'name': 'Masuk ZF4', 'access_internal': 'edit'})
+        partner = self.env['res.partner'].create({'name': 'Pemasok ZF4'})
+        att = self.env['ir.attachment'].create({'name': 'lembar data.txt', 'raw': b'zf4'})
+        wiz = self.env['clickerp.documents.upload.wizard'].with_context(default_res_model='res.partner', default_res_id=partner.id).create(
+            {'folder_id': inbox.id, 'attachment_ids': [(6, 0, att.ids)]})
+        action = wiz.with_context({}).action_upload()
+        doc = self.env['clickerp.documents.document'].browse(action['domain'][0][2])
+        self.assertEqual((doc.res_model, doc.res_id), ('res.partner', partner.id))
+        self.assertEqual(action['context'], {'default_res_model': 'res.partner', 'default_res_id': partner.id})

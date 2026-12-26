@@ -25,6 +25,9 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 - **Email penawaran yang gagal keluar langsung terlihat.** Sebelumnya penawaran tampak terkirim, padahal pelanggan tidak menerima apa pun. Kini pita merah di atas penawaran menyebut penerima dan sebabnya, dengan tombol **Kirim Ulang**, dan hilang setelah emailnya berhasil keluar. Email yang gagal sebelum pembaruan ini tidak ditandai. [Panduan](docs/modul/penjualan-layanan.md#penawaran)
 - **Isian Cepat tidak lagi memilihkan pelanggan yang hanya mirip.** Kontak dengan domain email yang sama atau nama yang mirip ditampilkan sebagai dugaan tanpa dicentang, dan **Nama Pelanggan Baru** tetap ditawarkan. Yang email, telepon, atau namanya persis sama tetap tercentang. [Panduan](docs/modul/fondasi.md#isian-cepat)
 - **Membatalkan pencocokan bank tidak lagi memunculkan kotak merah.** Pembatalannya memang berhasil; barisnya kini langsung terbuka lagi untuk dicocokkan ulang. [Panduan](docs/modul/keuangan.md#rekonsiliasi-bank)
+- **Mengirim email dari dokumen kini bisa dilakukan semua bagian.** Sebelumnya Pembelian, Gudang, HR, dan Keuangan mendapat galat akses saat membuka jendela email, misalnya lewat **Kirim PPw** atau **Pesan email**. Pasang pembaruan ini bila tim Anda mengirim email dari ClickERP.
+- **Berkas yang diunggah dari halaman sebuah produk tetap tertaut ke produk itu.** Sebelumnya **Unggah File** menaruhnya di Kotak Masuk tanpa tautan, jadi tidak terbaca di Product 360°. Berkas lama perlu diunggah ulang dari produknya.
+- **Pita kuning di order produksi hanya muncul bila memang ada barang yang gagal pemeriksaan.** Sebelumnya tampil di setiap order dengan teks yang tidak terbaca.
 - **Beranda tidak lagi kosong sepulang dari layar penuh** seperti Lantai Produksi. Menu langganan bawaan di profil, yang selalu gagal dibuka, juga dihapus.
 
 ## 25 Desember 2026
