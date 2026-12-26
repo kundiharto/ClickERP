@@ -87,10 +87,26 @@ class Dashboard(models.AbstractModel):
 class StockPicking(models.Model):
     _inherit = 'stock.picking'
 
-    def button_validate(self):
-        """Yang memesan bukan yang menyatakan barangnya sudah datang. Hak tulis Pembelian atas penerimaan tetap ada karena dipakai saat order diubah atau dibatalkan."""
+    can_validate_goods = fields.Boolean('Boleh memvalidasi', compute='_compute_can_validate_goods', help='Dibaca tombol Validasi dan panduan di layar.')
+
+    @api.depends('picking_type_code')
+    @api.depends_context('uid')
+    def _compute_can_validate_goods(self):
+        for picking in self:
+            picking.can_validate_goods = picking._clickerp_may_validate()
+
+    def _clickerp_may_validate(self):
+        """Barang masuk dan keluar dinyatakan oleh yang memegang barangnya. Hak tulis Penjualan, Pembelian, dan Akuntansi atas transfer tetap ada karena dipakai saat dokumennya
+        diubah atau dibatalkan. Supervisor Produksi punya hak Inventaris untuk bahan, jadi ia hanya memindahkan barang di dalam gudang."""
         user = self.env.user
-        if not self.env.su and user.has_group('clickerp_roles.role_supply') and not user.has_group('stock.group_stock_user'):
+        if self.env.su or user.has_group('stock.group_stock_manager') or user.has_group('clickerp_roles.role_warehouse'):
+            return True
+        if not user.has_group('stock.group_stock_user'):
+            return False
+        return not user.has_group('clickerp_roles.role_production') or not any(picking.picking_type_code in ('incoming', 'outgoing', 'dropship') for picking in self)
+
+    def button_validate(self):
+        if not self._clickerp_may_validate():
             raise AccessError(self.env._('Barang masuk dan keluar divalidasi oleh Staf Gudang. Bila Anda juga bertugas di gudang, minta Administrator menambahkan peran Staf Gudang.'))
         return super().button_validate()
 

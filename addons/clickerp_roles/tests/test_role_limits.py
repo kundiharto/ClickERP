@@ -1,4 +1,6 @@
 """Batas tiap templat peran: yang harus bisa dan yang harus ditolak, dijalankan sebagai penggunanya."""
+from lxml import etree
+
 from odoo import Command
 from odoo.addons.clickerp_ai.models.ai_tools import ToolError
 from odoo.addons.clickerp_ai_native.models.forecast import tool_forecast_cashflow
@@ -163,6 +165,68 @@ class TestRoleLimits(TransactionCase):
         self.assertEqual(second.state, 'cancel', 'pembeli tetap bisa membatalkan order yang barangnya belum datang')
         inquiry = self.env['pi.inquiry'].search([], limit=1) or self.env['pi.inquiry'].create({'customer_name': 'Calon Batas'})
         inquiry.with_user(self.users['supply']).read(['sale_order_count'])
+
+    # ------------------------------------------------------------------ validasi barang
+    def _picking(self, kind, qty=1):
+        kinds = {'incoming': self.warehouse.in_type_id, 'outgoing': self.warehouse.out_type_id, 'internal': self.warehouse.int_type_id}
+        places = {'incoming': (self.env.ref('stock.stock_location_suppliers'), self.stock), 'outgoing': (self.stock, self.env.ref('stock.stock_location_customers')), 'internal': (self.stock, self.stock)}
+        self.env['stock.quant']._update_available_quantity(self.product, self.stock, qty)
+        source, target = places[kind]
+        picking = self.env['stock.picking'].create({'picking_type_id': kinds[kind].id, 'location_id': source.id, 'location_dest_id': target.id, 'move_ids': [Command.create({
+            'product_id': self.product.id, 'product_uom_qty': qty, 'location_id': source.id, 'location_dest_id': target.id})]})
+        picking.action_confirm()
+        picking.move_ids.write({'quantity': qty, 'picked': True})
+        return picking
+
+    def test_09b_only_warehouse_roles_validate_goods_in_and_out(self):
+        users = {**self.users, 'production_manager': self._person('manprod', 'role_production_manager'), 'supply_manager': self._person('mangudang', 'role_supply_manager'),
+                 'finance_manager': self._person('mankeu', 'role_finance_manager')}
+        for kind in ('incoming', 'outgoing'):
+            for role in ('sales', 'sales_admin', 'sales_manager', 'accountant', 'finance_manager', 'supply', 'production', 'director'):
+                with self.subTest(kind=kind, denied=role):
+                    picking = self._picking(kind)
+                    self.denied(lambda: picking.with_user(users[role]).button_validate())
+                    self.assertNotEqual(picking.state, 'done')
+            for role in ('warehouse', 'supply_manager', 'production_manager'):
+                with self.subTest(kind=kind, allowed=role):
+                    picking = self._picking(kind)
+                    picking.with_user(users[role]).button_validate()
+                    self.assertEqual(picking.state, 'done')
+
+    def test_09c_production_moves_materials_but_not_deliveries(self):
+        """Supervisor Produksi tetap memindahkan bahan di dalam gudang. Tombol Validasi hanya tampil bila akan diterima server."""
+        production, both = self.users['production'], self._person('rangkap_produksi', 'role_production', 'role_warehouse')
+        inside, delivery = self._picking('internal'), self._picking('outgoing')
+        self.assertTrue(inside.with_user(production).can_validate_goods)
+        self.assertFalse(delivery.with_user(production).can_validate_goods)
+        self.assertTrue(delivery.with_user(both).can_validate_goods)
+        arch = self.env['stock.picking'].with_user(production).get_view(view_type='form')['arch']
+        buttons = [b.get('invisible') for b in etree.fromstring(arch).iter('button') if b.get('name') == 'button_validate']
+        self.assertTrue(buttons and all('not can_validate_goods' in b for b in buttons), 'tombol Validasi mengikuti hak')
+        guide = lambda user, picking: next(g for g in self.env['clickerp.guide.service'].with_user(user).with_context(lang='id_ID').for_record('stock.picking', picking.id)
+                                           if g['code'].startswith('guide_picking_ready'))
+        for reader in (production, self.users['sales']):
+            found = guide(reader, delivery)
+            self.assertEqual((found['reader'], found['buttons']), (True, []), 'panduan tidak menyuruh menekan tombol yang tidak ada')
+            self.assertIn('Staf Gudang', found['waiting'])
+            self.assertNotIn('Supervisor', found['waiting'])
+        self.assertIn('button_validate', guide(both, delivery)['buttons'])
+        self.assertIn('button_validate', guide(production, inside)['buttons'])
+        inside.with_user(production).button_validate()
+        self.assertEqual(inside.state, 'done')
+        delivery.with_user(both).button_validate()
+        self.assertEqual(delivery.state, 'done')
+
+    def test_09d_production_still_finishes_its_order(self):
+        part = self.env['product.product'].create({'name': 'Bahan Batas', 'is_storable': True})
+        self.env['stock.quant']._update_available_quantity(part, self.stock, 5)
+        bom = self.env['mrp.bom'].create({'product_tmpl_id': self.product.product_tmpl_id.id, 'product_qty': 1, 'bom_line_ids': [Command.create({'product_id': part.id, 'product_qty': 1})]})
+        order = self.as_('production', 'mrp.production').create({'product_id': self.product.id, 'product_qty': 1, 'bom_id': bom.id})
+        order.action_confirm()
+        order.qty_producing = 1
+        order.move_raw_ids.write({'quantity': 1, 'picked': True})
+        order.button_mark_done()
+        self.assertEqual(order.state, 'done')
 
     # ------------------------------------------------------------------ pimpinan
     def test_10_director_sees_everything_and_changes_nothing(self):

@@ -271,7 +271,8 @@ class GuideService(models.AbstractModel):
             return next((s for s in ('yes', 'no', 'later') if s in found), None)
 
         def who(found):
-            return self._who(record._name, [e[3] for e in found if e[0] == 'button' or e[3]], actors, operation) or anyone
+            # pelaku yang disebut aturannya lebih tepat daripada semua pemegang tombolnya
+            return self._who(record._name, [] if actors else [e[3] for e in found if e[0] == 'button' or e[3]], actors, operation) or anyone
 
         buttons = {name: [e for e in elements if e[0] == 'button' and e[1] == name] for name in item['buttons']}
         states = {name: status(found) for name, found in buttons.items()}

@@ -30,4 +30,18 @@
             </xpath>
         </field>
     </record>
+
+    <record id="view_picking_form_validate" model="ir.ui.view">
+        <field name="name">stock.picking.form.clickerp.validate</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='button_validate'][1]" position="attributes">
+                <attribute name="invisible" add="not can_validate_goods" separator=" or "/>
+            </xpath>
+            <xpath expr="//header/button[@name='button_validate'][2]" position="attributes">
+                <attribute name="invisible" add="not can_validate_goods" separator=" or "/>
+            </xpath>
+        </field>
+    </record>
 </odoo>

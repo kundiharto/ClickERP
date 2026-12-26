@@ -23,7 +23,7 @@ Dibuat pada gelombang 1 perbaikan audit (temuan I-03, C-02). Modul: `clickerp_ro
 | **Manajer Pembelian & Gudang** | Staf Pembelian + Staf Gudang + manajer Pembelian, Inventori, dan Barcode |
 | **Akuntan** | Akuntansi penuh (laporan, bank, aset, anggaran, ...), ekspor data, Sign, pembuatan kontak, dan menarik order pembelian ke tagihan lewat **Isi Otomatis** (membaca order; tidak bisa membuat atau menghapusnya) |
 | **Manajer Keuangan** | Akuntan + manajer Akuntansi (bagan akun, jurnal, tutup buku) dan Pajak Indonesia |
-| **Supervisor Produksi** | Manufaktur, Inventori, Mutu (petugas), Planning (pengguna) |
+| **Supervisor Produksi** | Manufaktur, Inventori, Mutu (petugas), Planning (pengguna). Memindahkan bahan di dalam gudang, tanpa memvalidasi barang datang dan keluar |
 | **Manajer Produksi** | Supervisor + manajer Manufaktur, Inventori, Mutu |
 | **Staf SDM** | Karyawan (officer), Cuti (officer), Payroll (petugas, termasuk memulai Pay Run), Appraisal (petugas), Planning, Sign. Tanpa Perekrutan dan Absensi |
 | **Manajer SDM** | Staf SDM + manajer Karyawan, Cuti, Payroll, Appraisal, Planning, **Perekrutan, Absensi**. Mengelola aturan Insights bidang SDM |
@@ -45,6 +45,15 @@ Peran lama **Staf Pembelian & Gudang** dipecah dua. Saat pembaruan, pemegangnya 
 - **Gudang dan Produksi** hanya membaca pesanan. Merangkap peran Gudang tidak melonggarkan batas Staf Penjualan.
 
 Batasnya berupa aturan tanpa grup di `clickerp_roles/security/ir.access.csv` (`limit_…`), jadi berlaku di atas izin dari modul mana pun. Pengguna yang diberi hak Penjualan langsung, tanpa peran, mengikuti hak bawaannya.
+
+### Validasi barang masuk dan keluar
+
+Hanya **Staf Gudang**, **Manajer Pembelian & Gudang**, **Manajer Produksi**, dan **Administrator ClickERP** yang memvalidasi penerimaan dan pengiriman. Pengguna tanpa peran yang diberi hak Inventaris langsung juga tetap bisa.
+
+- **Supervisor Produksi** tetap memindahkan barang di dalam gudang dan menyelesaikan perintah produksi. Yang merangkap gudang diberi peran Staf Gudang juga.
+- **Penjualan, Pembelian, dan Akuntansi** ditolak server, juga lewat Asisten AI dan aplikasi luar. Hak tulisnya atas transfer tetap ada, karena dipakai saat pesanan diubah atau dibatalkan.
+
+Aturannya ada di `clickerp_roles/models/role_template.py` (`_clickerp_may_validate`). Tombol Validasi dan panduan di layar membaca field `can_validate_goods`.
 
 ### Rekomendasi menurut peran
 

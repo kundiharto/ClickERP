@@ -43,8 +43,8 @@
     </record>
     <record id="role_production" model="res.groups">
         <field name="role_area">Produksi</field>
-        <field name="role_allow">Menjalankan perintah produksi, memakai bahan, dan memeriksa mutu.</field>
-        <field name="role_deny">Mengubah penawaran. Melihat tagihan, kas, dan gaji.</field>
+        <field name="role_allow">Menjalankan perintah produksi, memakai dan memindahkan bahan, dan memeriksa mutu.</field>
+        <field name="role_deny">Memvalidasi barang datang dan keluar. Mengubah penawaran. Melihat tagihan, kas, dan gaji.</field>
     </record>
     <record id="role_production_manager" model="res.groups">
         <field name="role_area">Produksi</field>
