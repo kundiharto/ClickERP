@@ -51,7 +51,10 @@ def _profile_inquiry(env, text, ctx):
                                phone=(fields_.get('phone') or {}).get('value'))
     if found:
         fields_['partner_id'] = found
-        fields_.pop('customer_name', None)   # pelanggan sudah ada: jangan usulkan nama baru (anti-duplikat)
+        if found['confidence'] != 'low':
+            fields_.pop('customer_name', None)   # pelanggan sudah ada: jangan usulkan nama baru (anti-duplikat)
+        elif 'customer_name' in fields_:
+            fields_['customer_name']['alternative'] = 'partner_id'   # baru dugaan: pengguna memilih salah satu
     return {'fields': fields_, 'rows': _lines(env, text)}
 
 

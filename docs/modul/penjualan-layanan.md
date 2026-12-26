@@ -47,6 +47,10 @@ Di Profil Sales ada tab **Templat Email** dan **Templat WhatsApp**. Teks awal su
 - Tanpa templat pribadi, untuk Pro Forma, dan setelah pesanan dikonfirmasi, yang dipakai adalah templat umum.
 - Penerima, lampiran PDF, izin nomor, dan aturan STOP tetap sama.
 
+**Bila emailnya gagal keluar**
+
+Status **Penawaran Terkirim** berarti sudah dikirim, belum tentu sampai. Bila emailnya gagal keluar, pita merah di atas penawaran menyebut penerima dan sebabnya. Benahi sebabnya, lalu klik **Kirim Ulang**. Pitanya hilang setelah kiriman itu berhasil.
+
 **Brosur ikut terkirim**
 
 Brosur produk di penawaran otomatis ikut saat **Kirim** dan **Kirim WA**.

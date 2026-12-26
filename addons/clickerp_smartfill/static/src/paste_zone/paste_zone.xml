@@ -34,13 +34,14 @@
                     <tbody>
                         <tr t-foreach="this.state.plan.fields" t-as="f" t-key="f.name" t-att-class="{'o_zf_low': f.item.confidence === 'low'}" t-att-data-field="f.name">
                             <td>
-                                <input t-if="!f.conflict" type="checkbox" class="o_zf_cb_apply" t-att-checked="f.apply" t-on-change="(ev) => this.toggle(f, 'apply', ev)"/>
-                                <label t-else="" class="small"><input type="checkbox" class="o_zf_cb_overwrite" t-att-checked="f.overwrite" t-on-change="(ev) => this.toggle(f, 'overwrite', ev)"/> Timpa</label>
+                                <input t-if="!f.conflict" type="checkbox" class="o_zf_cb_apply" t-att-checked="f.apply" t-on-change="(ev) => this.toggleField(f, 'apply', ev)"/>
+                                <label t-else="" class="small"><input type="checkbox" class="o_zf_cb_overwrite" t-att-checked="f.overwrite" t-on-change="(ev) => this.toggleField(f, 'overwrite', ev)"/> Timpa</label>
                             </td>
                             <td t-out="f.label"/>
                             <td>
                                 <span t-out="f.shown"/>
                                 <div t-if="f.conflict" class="small text-muted">Sudah terisi: <em t-out="f.current"/> — tidak diubah kecuali Anda centang “Timpa”.</div>
+                                <div t-if="f.guess" class="small text-muted">Baru dugaan. Centang bila memang ini.</div>
                             </td>
                             <td t-out="this.sourceLabel(f.item.source)"/>
                             <td><span t-att-class="'badge o_zf_badge o_zf_badge_' + f.item.confidence" t-out="this.confLabel(f.item.confidence)"/></td>

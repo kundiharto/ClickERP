@@ -48,7 +48,7 @@
   },
   "files": {
    "addons/clickerp_quotation/views/menus.xml": "eccba53caa442606",
-   "addons/clickerp_quotation/views/sale_views.xml": "f978eed37680554b"
+   "addons/clickerp_quotation/views/sale_views.xml": "798cb443afc1290f"
   }
  },
  "ADS-L1-02": {
@@ -452,7 +452,7 @@
   "files": {
    "addons/clickerp_bank_import/views/bank_import_views.xml": "72ee2a7d65981ffd",
    "addons/clickerp_bank_reconcile/models/bank_rec.py": "0df7c0c1b6ef3eb3",
-   "addons/clickerp_bank_reconcile/static/src/matching.js": "3ea5c066419f76b4"
+   "addons/clickerp_bank_reconcile/static/src/matching.js": "2f3ac4a25ec0b1dd"
   }
  },
  "FIN-L1-03": {
@@ -615,9 +615,9 @@
    }
   },
   "files": {
-   "addons/clickerp_pi_inquiry/models/smartfill.py": "6ba701d2a161e755",
+   "addons/clickerp_pi_inquiry/models/smartfill.py": "cfe1f5562e024260",
    "addons/clickerp_smartfill/models/parsers.py": "41a0c24b81371084",
-   "addons/clickerp_smartfill/static/src/paste_zone/paste_zone.xml": "8d2c1b013066986d"
+   "addons/clickerp_smartfill/static/src/paste_zone/paste_zone.xml": "971f12df5da826b4"
   }
  },
  "SLB-L1-02": {

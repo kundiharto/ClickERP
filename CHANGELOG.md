@@ -21,6 +21,9 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 - **Jumlah pada pesanan yang sudah dikonfirmasi bisa ditambah lagi.** Sebelumnya berakhir dengan pesan galat.
 - **File Transfer Bank di Payroll bisa dibuat lagi.** Sebelumnya berakhir dengan pesan galat begitu ada karyawan yang punya rekening. Karyawan tanpa rekening kini tidak ikut ditandai Dibayar: namanya disebutkan, dan slipnya menunggu sampai rekeningnya diisi. [Panduan](docs/modul/sdm.md#payroll)
 - **Batas persetujuan berlaku juga untuk mata uang asing.** Sebelumnya pembelian USD 3.370 dibaca sebagai Rp3.370, jadi lolos dari batas Rp25 juta. Kini nilainya dikonversi ke mata uang perusahaan dulu, termasuk untuk batch pembayaran. Yang belum punya kurs selalu perlu persetujuan. [Panduan](docs/modul/produktivitas.md#persetujuan)
+- **Email penawaran yang gagal keluar langsung terlihat.** Sebelumnya penawaran tampak terkirim, padahal pelanggan tidak menerima apa pun. Kini pita merah di atas penawaran menyebut penerima dan sebabnya, dengan tombol **Kirim Ulang**, dan hilang setelah emailnya berhasil keluar. Email yang gagal sebelum pembaruan ini tidak ditandai. [Panduan](docs/modul/penjualan-layanan.md#penawaran)
+- **Isian Cepat tidak lagi memilihkan pelanggan yang hanya mirip.** Kontak dengan domain email yang sama atau nama yang mirip ditampilkan sebagai dugaan tanpa dicentang, dan **Nama Pelanggan Baru** tetap ditawarkan. Yang email, telepon, atau namanya persis sama tetap tercentang. [Panduan](docs/modul/fondasi.md#isian-cepat)
+- **Membatalkan pencocokan bank tidak lagi memunculkan kotak merah.** Pembatalannya memang berhasil; barisnya kini langsung terbuka lagi untuk dicocokkan ulang. [Panduan](docs/modul/keuangan.md#rekonsiliasi-bank)
 - **Beranda tidak lagi kosong sepulang dari layar penuh** seperti Lantai Produksi. Menu langganan bawaan di profil, yang selalu gagal dibuka, juga dihapus.
 
 ## 25 Desember 2026

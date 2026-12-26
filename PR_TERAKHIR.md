@@ -1,3 +1,15 @@
+# PR_TERAKHIR — Tiga gangguan kecil (rekonsiliasi bank, penawaran, Isian Cepat)
+
+Cabang `fix/gangguan-kecil`, di atas 5846208. **Belum digabung atau dipasang.**
+
+- **Rekonsiliasi bank:** Batalkan tidak lagi memanggil server dengan id -1, jadi kotak merahnya hilang. Barisnya terbuka lagi untuk dicocokkan ulang.
+- **Penawaran:** pita merah menyebut penerima dan sebab email yang gagal, dengan tombol **Kirim Ulang**. Hanya untuk draf dan penawaran terkirim, dan hanya penerima yang dituju; salinan ke rekan yang gagal tidak dihitung. Panduan "Penawaran sudah di tangan pelanggan" tidak tampil selama pitanya ada. Statusnya tidak diubah.
+- **Isian Cepat:** pelanggan yang hanya mirip tidak dicentang, dan nama barunya tetap ditawarkan. Mencentang yang satu melepas yang lain. Nama yang persis sama kini dinilai **Cukup yakin** bila hanya satu kontak yang memakainya, supaya tetap tercentang.
+- **Hasil tes:** 18 tes baru: 13 di server dan 5 di antarmuka. Yang menguji perbaikan gagal lebih dulu, lalu semuanya lulus. Dari 938 tes modul terkait, 4 gagal; keempatnya juga gagal di kode sebelum perubahan ini pada DB uji yang sama. Ketiganya dicoba di layar.
+- **Belum diuji:** kegagalan dari server email sungguhan, termasuk email yang ditolak belakangan oleh server penerima.
+- **Dampak pada data:** satu kolom baru di pesanan, tanpa skrip migrasi. Email yang gagal sebelum pembaruan ini tidak ditandai.
+- **Memasang:** cadangkan database, lalu `-u clickerp_bank_reconcile,clickerp_quotation,clickerp_smartfill,clickerp_pi_inquiry,clickerp_help`.
+
 # PR_TERAKHIR — Kasus harian Pusat Panduan (`docs/tutorials`)
 
 Sembilan kasus harian untuk Penjualan, Admin Sales, Finance, dan Gudang. Hanya isi panduan dan dua tes yang berubah; tidak ada logika bisnis atau data yang disentuh.

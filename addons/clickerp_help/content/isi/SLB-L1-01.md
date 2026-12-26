@@ -45,7 +45,7 @@ Baris ketiga sengaja tidak menyebut jumlah. Setelah selesai, klik **Batalkan** d
 - **Isian yang sudah ada tidak ditimpa**, kecuali Anda mencentang **Timpa** di barisnya.
 - **Jumlah yang tidak disebut diisi 1 dan ditandai kuning.** Itu usulan, bukan isi pesan.
 - **Ukuran tetap menempel di nama barang.** "150 mm" adalah ukuran, jadi tidak dibaca sebagai jumlah.
-- **Pelanggan lama dikenali** dari email, telepon, atau namanya, sehingga tidak dibuatkan kontak kedua. Yang hanya mirip diberi tanda **Perlu dicek**.
+- **Pelanggan lama dikenali** dari email, telepon, atau namanya, sehingga tidak dibuatkan kontak kedua. Yang hanya mirip diberi tanda **Perlu dicek** dan tidak dicentang.
 - **Teks aslinya tersimpan** di catatan inquiry, jadi masih bisa dibandingkan minggu depan.
 
 ## 6. Jebakan Umum & Rencana Darurat (Fallback)
@@ -54,8 +54,8 @@ Baris ketiga sengaja tidak menyebut jumlah. Setelah selesai, klik **Batalkan** d
 |---|---|---|
 | Foto atau PDF hasil pindai tidak menghasilkan daftar | Isinya gambar, bukan teks. Berkasnya hanya dilampirkan | Ketik daftarnya di tab **Kebutuhan**, atau minta pelanggan mengirim teksnya |
 | Kalimat salam ikut menjadi barang | Kalimatnya mirip nama barang | Hilangkan centang **Ikut** di barisnya sebelum **Terapkan** |
-| Baris **Pelanggan** berisi nama yang tidak Anda kenal | Alamat emailnya mirip dengan kontak lain. Usulan ini sudah tercentang | Hilangkan centangnya sebelum **Terapkan**, lalu pilih pelanggan yang benar |
-| "Isi "Pelanggan" atau "Nama Pelanggan Baru" (atau pilih lead) lebih dulu" | Tidak ada pelanggan yang ikut diterapkan | Klik **Tutup**, isi salah satunya, lalu **Terapkan** lagi |
+| Baris **Pelanggan** berisi nama yang tidak Anda kenal | Domain email atau namanya mirip dengan kontak lain. Itu baru dugaan, jadi tidak dicentang | Biarkan saja; **Nama Pelanggan Baru** yang dipakai. Bila memang pelanggan itu, centang barisnya |
+| "Isi "Pelanggan" atau "Nama Pelanggan Baru" (atau pilih lead) lebih dulu" | Tidak ada pelanggan yang ikut diterapkan, misalnya karena usulannya baru dugaan | Klik **Tutup**, isi salah satunya, lalu **Terapkan** lagi |
 | "Inquiry … sudah ditutup" | Inquiry itu sudah menang, kalah, atau batal | Klik **Buka Kembali**, atau buat inquiry baru |
 
 ## 7. Checklist Selesai dengan Benar

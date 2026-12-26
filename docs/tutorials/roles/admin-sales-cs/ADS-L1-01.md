@@ -62,7 +62,7 @@ Seminggu kemudian pelanggan membalas, "Saya setuju dengan penawaran kemarin." Ti
 2. Klik **Kirim**. Email, judul, dan PDF penawarannya sudah terisi.
 3. Baca kotak kuning di atas. Isinya barang yang belum punya brosur. Sesuaikan emailnya bila perlu.
 4. Klik **Kirim** di jendela itu. Statusnya menjadi **Penawaran Terkirim**.
-5. Lihat riwayat di bawah dokumen. Pastikan tidak ada ikon merah di samping emailnya.
+5. Pastikan tidak ada pita merah di atas penawarannya. Pita itu berarti emailnya gagal keluar.
 
 Untuk WhatsApp, klik **Kirim WA**, pilih gaya bahasanya, lalu klik **Kirim**. Tombol itu baru bisa dipakai setelah akun Anda dipasangkan dengan nomor kantor.
 
@@ -80,7 +80,7 @@ Untuk WhatsApp, klik **Kirim WA**, pilih gaya bahasanya, lalu klik **Kirim**. To
 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
-| Statusnya **Penawaran Terkirim**, tetapi pelanggan tidak menerima apa pun | Emailnya gagal keluar. Status berubah saat dikirim, bukan saat diterima | Klik ikon merah di riwayat untuk melihat sebabnya. Perbaiki alamatnya, atau minta administrator memeriksa server email, lalu klik **Kirim** lagi |
+| Statusnya **Penawaran Terkirim**, tetapi pelanggan tidak menerima apa pun | Emailnya gagal keluar. Status berubah saat dikirim, bukan saat diterima | Baca sebabnya di pita merah di atas penawaran. Perbaiki alamatnya, atau minta administrator memeriksa server email, lalu klik **Kirim Ulang**. Pitanya hilang setelah berhasil |
 | "Akun Anda belum dipasangkan dengan OmniCRM" | Nomor WhatsApp Anda belum disiapkan | Kirim lewat email, dan hubungi pengelola WhatsApp |
 | "Nomor ini tampak seperti telepon kantor" | Nomor pelanggan bukan nomor ponsel | Isi nomor WhatsApp orangnya di **Nomor WhatsApp Penerima** |
 | "Tautan aman perlu alamat publik ClickERP" | Server belum punya alamat yang bisa dibuka dari luar | Pesannya tetap bisa dikirim tanpa tautan. Kirim PDF-nya lewat email |
@@ -89,5 +89,5 @@ Untuk WhatsApp, klik **Kirim WA**, pilih gaya bahasanya, lalu klik **Kirim**. To
 ## 7. Checklist Selesai dengan Benar
 
 - [ ] Status dokumen **Penawaran Terkirim**.
-- [ ] Email beserta PDF-nya ada di riwayat, tanpa ikon merah.
+- [ ] Email beserta PDF-nya ada di riwayat, tanpa pita merah di atas penawaran.
 - [ ] Tanggal **Kedaluwarsa** sama dengan yang tertulis di email.

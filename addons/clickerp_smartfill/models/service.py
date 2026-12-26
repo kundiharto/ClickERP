@@ -88,11 +88,14 @@ class SmartFillService(models.AbstractModel):
 
     @api.model
     def lookup_partner(self, name=None, email=None, phone=None, company_id=None):
-        """Cari mitra yang sudah ada (internal). Memakai `partner.dedupe.service` bila modulnya terpasang."""
+        """Cari mitra yang sudah ada (internal). Memakai `partner.dedupe.service` bila modulnya terpasang.
+
+        Keyakinan `low` berarti hanya dugaan (domain email sama atau nama mirip); pemanggil tetap menawarkan nama barunya."""
         Partner = self.env['res.partner']
         if 'partner.dedupe.service' in self.env:
+            Dedupe = self.env['partner.dedupe.service']
             try:
-                cands = self.env['partner.dedupe.service'].find_candidates(
+                cands = Dedupe.find_candidates(
                     {'name': name or '', 'email': email, 'phone': phone, 'is_company': True},
                     company_id=company_id or self.env.company.id, limit=5)
             except Exception:  # noqa: BLE001
@@ -101,7 +104,12 @@ class SmartFillService(models.AbstractModel):
                 top = cands[0]
                 reasons = set(top.get('matched_reasons') or [])
                 partner = Partner.browse(top['partner_id']).commercial_partner_id
-                conf = 'high' if reasons & {'email', 'phone', 'npwp'} and len(cands) == 1 else 'medium' if reasons & {'email', 'phone', 'npwp'} else 'low'
+                if reasons & {'email', 'phone', 'npwp'}:
+                    conf = 'high' if len(cands) == 1 else 'medium'
+                else:   # nama yang persis sama, dan hanya satu kontak yang memakainya
+                    key = Dedupe.normalize_payload({'name': name or '', 'is_company': True})['name_normalized']
+                    same = [c['partner_id'] for c in cands if key and Partner.sudo().browse(c['partner_id']).name_normalized == key]
+                    conf = 'medium' if same == [top['partner_id']] else 'low'
                 return hasil(partner.id, 'lookup', conf, display=partner.display_name, candidates=[
                     {'id': c['partner_id'], 'name': c.get('name'), 'reasons': c.get('matched_reasons') or []} for c in cands[:3]])
             return None

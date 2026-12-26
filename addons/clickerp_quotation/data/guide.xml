@@ -54,7 +54,7 @@ Tidak jadi merevisi? Klik “Batalkan Revisi” selama isinya masih sama.</field
         <field name="model_id" ref="sale.model_sale_order"/>
         <field name="scope">record</field>
         <field name="sequence">6</field>
-        <field name="domain">[('state', '=', 'sent')]</field>
+        <field name="domain">[('state', '=', 'sent'), ('quote_mail_failure', '=', False)]</field>
         <field name="level">info</field>
         <field name="title">Penawaran sudah di tangan pelanggan</field>
         <field name="body">Harga, jumlah, baris, dan termin terkunci supaya sama dengan yang dibaca pelanggan.</field>

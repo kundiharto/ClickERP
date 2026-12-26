@@ -95,6 +95,19 @@ export class PasteOrDropZone extends Component {
     toggle(item, key, ev) {
         item[key] = ev.target.checked;
     }
+    /** Dua isian yang saling menggantikan (pelanggan lama atau nama baru): mencentang yang satu melepas yang lain. */
+    toggleField(field, key, ev) {
+        this.toggle(field, key, ev);
+        if (!field[key]) {
+            return;
+        }
+        for (const other of this.state.plan.fields) {
+            if (other.item.alternative === field.name || field.item.alternative === other.name) {
+                other.apply = false;
+                other.overwrite = false;
+            }
+        }
+    }
     onTextInput(ev) {
         this.state.text = ev.target.value;
     }
@@ -142,12 +155,14 @@ export class PasteOrDropZone extends Component {
     buildPlan(res, text) {
         const record = this.props.record;
         const fields = Object.entries(res.fields || {})
-            .filter(([name]) => record.fields[name])
+            .filter(([name, item]) => record.fields[name] && !(item.alternative && record.data[item.alternative]))
             .map(([name, item]) => {
                 const current = record.data[name];
                 // bawaan yang disebut `replaceable` (mis. mata uang perusahaan) dianggap belum dipilih pengguna
                 const isEmpty = !current || (Array.isArray(current) && !current.length) || !!item.replaceable?.includes(current.id ?? current[0]);
                 const same = !!current && this.sameValue(name, current, item);
+                // rekaman lain yang hanya mirip: salah pilih berarti salah pelanggan, jadi pengguna yang mencentang
+                const guess = isEmpty && record.fields[name].type === "many2one" && item.confidence === "low";
                 return {
                     name,
                     label: record.fields[name].string,
@@ -156,7 +171,8 @@ export class PasteOrDropZone extends Component {
                     current: this.displayCurrent(name, current),
                     conflict: !isEmpty && !same,
                     same,
-                    apply: isEmpty,
+                    guess,
+                    apply: isEmpty && !guess,
                     overwrite: false,
                 };
             })
