@@ -2,7 +2,7 @@
 
 Batas yang sebenarnya ada di security/. Keterangan di sini hanya menjelaskannya dengan bahasa sehari-hari."""
 from odoo import api, fields, models
-from odoo.exceptions import AccessError
+from odoo.exceptions import AccessError, UserError
 
 SALES_OWNED = "Dokumen ini dipegang %s. Anda bisa membaca, berkomentar, dan menyalinnya, tetapi perubahan dilakukan pemegangnya atau Admin Penjualan."
 
@@ -60,6 +60,28 @@ class SaleOrder(models.Model):
     def _compute_held_by_note(self):
         for order in self:
             order.held_by_note = order._origin.id and order.user_id and not order.has_access('write') and self.env._(SALES_OWNED, order.user_id.name)
+
+    def _refuse_invoicing_held(self):
+        """Dari daftar, pesanan milik sales lain bisa ikut dicentang. Sebutkan yang mana dan siapa pemegangnya."""
+        held = self.filtered('held_by_note')
+        if held:
+            raise UserError(self.env._('Belum ada faktur yang dibuat. Pesanan ini dipegang orang lain, jadi fakturnya dibuat pemegangnya, Admin Penjualan, atau Akuntan:\n%s',
+                                       '\n'.join(f'{order.name} ({order.user_id.name})' for order in held)))
+
+
+class SaleAdvancePaymentInv(models.TransientModel):
+    _inherit = 'sale.advance.payment.inv'
+
+    @api.model
+    def default_get(self, fields):
+        """Diperiksa saat jendelanya dibuka, sebelum ada yang diisi."""
+        values = super().default_get(fields)
+        self.env['sale.order'].browse(self.env.context.get('active_ids') if self.env.context.get('active_model') == 'sale.order' else [])._refuse_invoicing_held()
+        return values
+
+    def create_invoices(self):
+        self.sale_order_ids._refuse_invoicing_held()
+        return super().create_invoices()
 
 
 class CrmLead(models.Model):

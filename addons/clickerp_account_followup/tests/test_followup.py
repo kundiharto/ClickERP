@@ -25,10 +25,14 @@ class TestFollowup(TransactionCase):
     def _partner(self, name, email='pelanggan@contoh.test'):
         return self.env['res.partner'].create({'name': name, 'email': email})
 
+    def _line(self, amount, company=None):
+        account = self.env['account.account'].with_company(company or self.env.company).search([('account_type', '=', 'income'), ('company_ids', 'parent_of', (company or self.env.company).id)], limit=1)
+        return [(0, 0, {'name': 'x', 'quantity': 1, 'price_unit': amount, 'account_id': account.id, 'tax_ids': [(5,)]})]
+
     def _inv(self, partner, days_overdue, amount=1000000):
         due = self.today - timedelta(days=days_overdue)
         m = self.env['account.move'].create({'move_type': 'out_invoice', 'partner_id': partner.id, 'invoice_date': due - timedelta(days=30), 'invoice_date_due': due, 'date': due - timedelta(days=30),
-                                             'invoice_line_ids': [(0, 0, {'name': 'x', 'quantity': 1, 'price_unit': amount, 'tax_ids': [(5,)]})]})
+                                             'invoice_line_ids': self._line(amount)})
         m.action_post()
         return m
 
@@ -219,3 +223,62 @@ class TestFollowup(TransactionCase):
         self.assertNotIn('&lt;table', body)
         p.clickerp_followup_process()
         self.assertNotIn('&lt;table', self._emails(p).body_html)
+
+    # ------------------------------------------------------------------ dua perusahaan
+    def _second_company(self):
+        company = self.env['res.company'].create({'name': 'Perusahaan Kedua', 'currency_id': self.env.company.currency_id.id, 'country_id': self.env.company.country_id.id})
+        self.env.user.company_ids |= company
+        self.env['account.chart.template'].try_loading('generic_coa', company=company, install_demo=False)
+        level = self.Line.create({'name': 'Pengingat Kedua Perusahaan', 'delay': 7, 'company_id': company.id})
+        return company, level
+
+    def test_each_company_reminds_its_own_invoices_once(self):
+        first = self.env.company
+        second, level = self._second_company()
+        p = self._partner('FU Dua Perusahaan')
+        ours, theirs = self._inv(p, 10), self.with_company_invoice(second, p, 40)
+        (first | second).clickerp_followup_enabled = True
+        for _hari in range(3):
+            self.env['res.partner']._cron_followup()
+        mails = self._emails(p)
+        self.assertEqual(len(mails), 2, 'satu surat dari tiap perusahaan, tidak berulang')
+        for company, own, other in ((first, ours, theirs), (second, theirs, ours)):
+            mail = mails.filtered(lambda m: own.name in m.body_html)
+            self.assertEqual(len(mail), 1)
+            self.assertNotIn(other.name, mail.body_html, 'faktur perusahaan lain tidak ikut')
+            self.assertIn(company.name, mail.subject)
+        self.assertEqual((p.with_company(first).followup_line_id, p.with_company(second).followup_line_id), (self.l7, level))
+        self.assertEqual(p.with_company(first).followup_next_action_date, ours.invoice_date_due + timedelta(days=30))
+        self.assertFalse(p.with_company(second).followup_next_action_date)
+
+    def with_company_invoice(self, company, partner, days):
+        due = self.today - timedelta(days=days)
+        move = self.env['account.move'].with_company(company).create({
+            'move_type': 'out_invoice', 'partner_id': partner.id, 'invoice_date': due, 'invoice_date_due': due, 'name': 'KEDUA/%s' % days,
+            'invoice_line_ids': self._line(500000, company)})
+        move.action_post()
+        return move
+
+    def test_status_and_letter_follow_the_active_company(self):
+        second, _level = self._second_company()
+        p = self._partner('FU Status')
+        theirs = self.with_company_invoice(second, p, 10)
+        there = p.with_company(second)
+        self.assertEqual((p.followup_status, there.followup_status), ('no_action_needed', 'in_need_of_action'))
+        self.assertNotIn(p, self.env['res.partner'].search([('followup_status', '!=', 'no_action_needed')]))
+        self.assertIn(p, self.env['res.partner'].with_company(second).search([('followup_status', '!=', 'no_action_needed')]))
+        wizard = self.env['clickerp.followup.send'].with_context(there.action_clickerp_followup_send()['context']).create({})
+        self.assertIn(theirs.name, wizard.body, 'surat dari kartu faktur perusahaan kedua memuat fakturnya, apa pun perusahaan yang sedang aktif')
+        self.assertIn(second.name, wizard.subject)
+
+    def test_branch_invoices_belong_to_the_parent_unless_it_reminds_by_itself(self):
+        parent = self.env.company
+        branch = self.env['res.company'].create({'name': 'Cabang FU', 'parent_id': parent.id})
+        self.env.user.company_ids |= branch
+        p = self._partner('FU Cabang')
+        p.with_company(branch).property_account_receivable_id = p.property_account_receivable_id
+        move = self.with_company_invoice(branch, p, 10)
+        self.assertEqual(p._clickerp_overdue_invoices(), move)
+        branch.clickerp_followup_enabled = True
+        self.assertFalse(p._clickerp_overdue_invoices(), 'cabang menagih sendiri')
+        self.assertEqual(p.with_company(branch)._clickerp_overdue_invoices(), move)

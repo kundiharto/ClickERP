@@ -5,7 +5,7 @@ from odoo.exceptions import UserError
 class SignMixin(models.AbstractModel):
     """Tambahkan permintaan tanda tangan ke model mana pun: `_inherit = ['clickerp.sign.mixin']`.
 
-    - `action_request_signature()` membuka wizard Minta Tanda Tangan dengan rekaman ini sebagai konteks;
+    - `action_request_signature()` membuka wizard Minta Tanda Tangan dengan rekaman ini sebagai konteks (boleh banyak rekaman);
     - hasil (dokumen + sertifikat) otomatis dilampirkan di chatter rekaman;
     - hook `_clickerp_on_signed(request)` dipanggil saat semua pihak selesai (timpa untuk aksi lanjutan);
     - `_clickerp_sign_partner()` menentukan kontak penandatangan pertama (bawaan: `partner_id`)."""
@@ -30,10 +30,13 @@ class SignMixin(models.AbstractModel):
         return None
 
     def action_request_signature(self):
-        self.ensure_one()
+        """Satu rekaman atau banyak sekaligus dari daftar: tiap rekaman mendapat permintaannya sendiri."""
+        if not self:
+            return False
         if not self.env.user.has_group('clickerp_sign.group_sign_user'):
             raise UserError(self.env._('Anda memerlukan hak Sign (Pengguna) untuk meminta tanda tangan.'))
-        wiz = self.env['clickerp.sign.send.wizard'].with_context(default_res_model=self._name, default_res_id=self.id).create({})
+        wiz = self.env['clickerp.sign.send.wizard'].with_context(
+            default_res_model=self._name, default_res_id=self.id if len(self) == 1 else False).create({'res_ids': self.ids} if len(self) > 1 else {})
         return {'type': 'ir.actions.act_window', 'name': self.env._('Minta Tanda Tangan'), 'res_model': wiz._name, 'res_id': wiz.id, 'view_mode': 'form', 'target': 'new'}
 
     def action_open_sign_requests(self):

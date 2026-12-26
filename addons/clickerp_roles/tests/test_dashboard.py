@@ -78,6 +78,19 @@ class TestDashboardRoles(TransactionCase):
                 self.assertIn(code, WIDGETS)
                 self.assertEqual(self._data(role, code)['status'], 'unavailable', f'{code} terbuka untuk {role}')
 
+    def test_03b_activity_without_prices_for_the_warehouse(self):
+        """Order pembelian di umpan aktivitas tidak boleh menjatuhkan kartunya bagi yang tidak melihat harga."""
+        product = self.env['product.product'].create({'name': 'Barang Aktivitas', 'type': 'consu'})
+        order = self.env['purchase.order'].create({'partner_id': self.partner.id, 'order_line': [Command.create({'product_id': product.id, 'product_qty': 1, 'price_unit': 987654, 'tax_ids': [Command.clear()]})]})
+        order.button_confirm()
+        order.message_post(body='', subtype_xmlid='purchase.mt_rfq_approved')
+        self.env.flush_all()
+        for role, sees_price in (('role_warehouse', False), ('role_supply', True)):
+            data = self._data(role, 'activity')
+            self.assertEqual(data['status'], 'ok', role)
+            line = next(i for i in data['items'] if (i['model'], i['id']) == ('purchase.order', order.id))
+            self.assertEqual('987' in line['detail'], sees_price, line)
+
     def test_04_revenue_equals_the_invoice_report_and_nets_credit_notes(self):
         before = self._data('role_admin', 'kpi_revenue')['value']
         self._invoice('out_invoice', 5000)

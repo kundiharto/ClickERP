@@ -163,11 +163,11 @@ Dari mutasi bank sampai penutupan tahun buku. Semua menu berada di aplikasi **Pe
 - Email dan aktivitas per tingkat
 - Proses massal
 - Penjadwalan otomatis. Tiap tingkat dikirim sekali. Setelah tingkat terakhir, pelanggannya tetap di daftar **Memerlukan Tindak Lanjut** untuk ditindak orang; isi **Pengingat Berikutnya** bila ingin mengirimnya lagi.
+- Beberapa perusahaan. Tiap perusahaan menagih fakturnya sendiri, dengan tingkat, jadwal, dan surat masing-masing. Daftar **Memerlukan Tindak Lanjut** mengikuti perusahaan yang sedang aktif. Faktur cabang ditagih induknya, kecuali pengingatnya dinyalakan di cabang itu.
 
 **Batasan saat ini**
 
 - Pengiriman lewat WhatsApp belum tersedia.
-- Tingkat terakhir pelanggan tidak dipisah per perusahaan. Bila satu database berisi beberapa perusahaan, nyalakan pengingat otomatis di satu perusahaan saja.
 
 ## Pinjaman
 

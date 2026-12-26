@@ -77,6 +77,7 @@ Dokumen, tanda tangan, persetujuan, pengetahuan, dan jadwal tim di satu tempat.
 - Banyak penandatangan berurutan
 - Kode OTP lewat email
 - Jejak audit berantai hash
+- Banyak dokumen sekaligus. Centang barisnya di daftar penawaran, kontak, karyawan, atau tugas, lalu **Tindakan ▸ Minta Tanda Tangan**. Tiap dokumen mendapat permintaannya sendiri.
 
 **Batasan saat ini**
 

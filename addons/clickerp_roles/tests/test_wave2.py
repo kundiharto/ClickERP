@@ -449,6 +449,43 @@ class TestSignMixin(TransactionCase):
         task = self.env['project.task'].create({'name': 'Tugas TTD', 'project_id': project.id, 'partner_id': self.customer.id})
         self._flow(task)
 
+    def _from_list(self, xmlid, records):
+        """Menu Tindakan ▸ Minta Tanda Tangan pada baris-baris yang dicentang di daftar."""
+        action = self.env.ref(xmlid).with_context(active_model=records._name, active_ids=records.ids, active_id=records[:1].id).run()
+        wizard = self.env[action['res_model']].browse(action['res_id'])
+        wizard.template_id = self.template
+        wizard._onchange_template_id()
+        return wizard
+
+    def test_03b_every_selected_row_gets_its_own_request(self):
+        partners = self.customer | self.env['res.partner'].create([{'name': f'Pelanggan TTD {n}', 'email': f'ttd{n}@example.com'} for n in (2, 3)])
+        orders = self.env['sale.order'].create([{'partner_id': partner.id} for partner in partners])
+        wizard = self._from_list('clickerp_roles.action_server_sign_order', orders)
+        self.assertEqual(wizard.record_count, 3)
+        self.assertFalse(wizard.line_ids.partner_id, 'kosong: diisi dari kontak tiap dokumen')
+        result = wizard.action_send()
+        requests = self.env['clickerp.sign.request'].search([('res_model', '=', 'sale.order'), ('res_id', 'in', orders.ids)])
+        self.assertEqual({(r.res_id, r.signer_ids.partner_id, r.name, r.state) for r in requests}, {(o.id, o.partner_id, o.display_name, 'sent') for o in orders})
+        self.assertEqual(set(self.env[result['res_model']].search(result['domain']).ids), set(requests.ids))
+
+    def test_03c_rows_without_contact_are_named_and_nothing_is_sent(self):
+        good = self.env['project.task'].create({'name': 'Tugas Lengkap', 'partner_id': self.customer.id})
+        bad = self.env['project.task'].create({'name': 'Tugas Tanpa Kontak'})
+        no_mail = self.env['project.task'].create({'name': 'Tugas Tanpa Email', 'partner_id': self.env['res.partner'].create({'name': 'Tanpa Surel'}).id})
+        wizard = self._from_list('clickerp_roles.action_server_sign_task', good | bad | no_mail)
+        with self.assertRaises(UserError) as caught:
+            wizard.action_send()
+        self.assertIn('Tugas Tanpa Kontak', str(caught.exception))
+        self.assertIn('Tugas Tanpa Email', str(caught.exception))
+        self.assertNotIn('Tugas Lengkap', str(caught.exception))
+        self.assertFalse(self.env['clickerp.sign.request'].search_count([('res_model', '=', 'project.task'), ('res_id', 'in', (good | bad | no_mail).ids)]))
+
+    def test_03d_one_selected_row_stays_as_before(self):
+        order = self.env['sale.order'].create({'partner_id': self.customer.id})
+        wizard = self._from_list('clickerp_roles.action_server_sign_order', order)
+        self.assertEqual((wizard.record_count, wizard.res_id, wizard.name, wizard.line_ids.partner_id), (1, order.id, order.display_name, self.customer))
+        self.assertEqual(self.env['clickerp.sign.request'].browse(wizard.action_send()['res_id']).res_id, order.id)
+
     def test_04_requires_sign_group_and_template(self):
         user = self.env['res.users'].with_context(no_reset_password=True).create({
             'name': 'Tanpa Sign', 'login': 'tanpa_sign', 'group_ids': [(6, 0, [self.env.ref('base.group_user').id, self.env.ref('sales_team.group_sale_salesman').id])]})

@@ -102,7 +102,7 @@ class InsightActionRun(models.Model):
         return partner if partner.email else move.partner_id
 
     def _open_reminder(self, move):
-        return self._reminded(move).action_clickerp_followup_send()
+        return self._reminded(move).with_company(move.company_id).action_clickerp_followup_send()
 
     @staticmethod
     def _open_rfq(order):

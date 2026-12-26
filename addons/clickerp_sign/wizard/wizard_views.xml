@@ -5,10 +5,14 @@
         <field name="model">clickerp.sign.send.wizard</field>
         <field name="arch" type="xml">
             <form>
+                <div class="alert alert-info" role="status" invisible="record_count &lt; 2">
+                    <b><field name="record_count" class="oe_inline"/> dokumen dipilih.</b> Tiap dokumen mendapat permintaannya sendiri.
+                    Kosongkan kontak di baris pertama agar diisi dari kontak tiap dokumen.
+                </div>
                 <group>
                     <group>
                         <field name="template_id" options="{'no_create': True}" required="1"/>
-                        <field name="name"/>
+                        <field name="name" invisible="record_count &gt; 1"/>
                         <field name="signing_order"/>
                     </group>
                     <group>

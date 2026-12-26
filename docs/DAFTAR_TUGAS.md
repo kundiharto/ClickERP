@@ -16,6 +16,8 @@ Keterangan bukti: **K** = masih terlihat di kode saat daftar ini disusun. **L** 
 - A14, A16, A17: halaman yang gagal sesaat setelah server menyala, pembatalan ECO oleh Supervisor, dan kota yang menempel dengan provinsinya. Bagian A selesai.
 - A19: surat penagihan tingkat terakhir yang terkirim ulang setiap hari, dan hitungan hari Insights yang meleset sehari sebelum pukul 07.00 WIB.
 - A18, A20, A21: tahap persetujuan ECO yang bisa dilewati, penagihan langganan yang terhenti tanpa kabar, dan Minta Persetujuan yang hanya memproses baris pertama.
+- A22, A23, C9: pengingat piutang yang tercampur antarperusahaan, Minta Tanda Tangan yang hanya memproses baris pertama, dan tombol Tindakan yang tertutup penunjuk halaman. Bagian A selesai lagi.
+- Tombol Buat Faktur di pesanan milik sales lain, yang berakhir dengan galat akses.
 - Proyek khusus anggota tim yang masih terlihat oleh Administrator Proyek yang bukan anggotanya.
 - Panduan yang menyuruh semua orang menekan tombol, termasuk yang hanya boleh melihat, dan peringatan "nomor sama" yang keliru pada klaim biaya.
 - B1–B8: paket peran dan hak akses, termasuk modal dan margin yang tertutup bagi Staf Penjualan.
@@ -27,18 +29,11 @@ Keterangan bukti: **K** = masih terlihat di kode saat daftar ini disusun. **L** 
 - Proyek & Tugas (`clickerp_project`): Pekerjaan Saya yang terisi dari dokumen, tugas titipan, serta linimasa dan batas per tahap yang mati sejak awal; panduan di [kelola-kerja/README.md](kelola-kerja/README.md).
 - Laporan Penjualan & Pemasaran (`clickerp_sales_marketing_report`): target, scorecard, laporan bulanan terkunci, dan dasbor eksekutif; panduan di [laporan-penjualan.md](laporan-penjualan.md).
 
-## A. Cacat yang ditemukan 24 Desember 2026
-| No | Masalah | Bukti | Ukuran |
-|---|---|---|---|
-| A22 | Tingkat penagihan pelanggan tidak dipisah per perusahaan: bila pengingat otomatis menyala di dua perusahaan, surat bisa berulang dan memuat faktur perusahaan lain | K | S–M |
-| A23 | Menu Tindakan ▸ Minta Tanda Tangan dari daftar hanya memproses baris pertama | K | S |
-
 ## C. Teks dan tampilan
 | No | Masalah | Bukti | Ukuran |
 |---|---|---|---|
 | C7 | Sebagian kecil pesan yang muncul dari dalam program masih berbahasa Inggris, misalnya konfirmasi menjalankan aksi | L | S |
 | C8 | Gambar tutorial faktur dan produksi masih memperlihatkan nama tombol lama | K | S |
-| C9 | Saat baris dipilih di jendela yang tidak lebar (sekitar 1.200 piksel), penunjuk halaman menutupi tombol Tindakan, misalnya di daftar pembelian | K | S |
 
 ## D. Bagian modul yang belum dibangun
 | No | Modul | Yang belum ada | Ukuran |

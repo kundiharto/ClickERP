@@ -1,7 +1,7 @@
 {
     'name': 'ClickERP — Tindak Lanjut Piutang',
     'summary': 'Pengingat faktur jatuh tempo bertingkat: email, aktivitas, proses massal, penjadwalan otomatis, laporan',
-    'version': '20.0.0.1.0',
+    'version': '20.0.0.2.0',
     'category': 'Accounting/Accounting',
     'author': 'ClickERP',
     'license': 'LGPL-3',

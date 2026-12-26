@@ -119,7 +119,11 @@ action = {'type': 'ir.actions.client', 'tag': 'display_notification', 'params': 
         <field name="model">clickerp.followup.send</field>
         <field name="arch" type="xml">
             <form>
-                <group><field name="partner_id" readonly="1"/><field name="subject"/></group>
+                <group>
+                    <field name="partner_id" readonly="1"/>
+                    <field name="company_id" readonly="1" groups="base.group_multi_company"/>
+                    <field name="subject"/>
+                </group>
                 <field name="body"/>
                 <footer>
                     <button name="action_send" type="object" string="Kirim" class="btn-primary"/>

@@ -48,30 +48,38 @@ class ResPartner(models.Model):
     _inherit = 'res.partner'
 
     followup_reminder_type = fields.Selection([('automatic', 'Otomatis'), ('manual', 'Manual')], 'Pengingat', default='automatic', required=True)
-    followup_next_action_date = fields.Date('Pengingat Berikutnya', copy=False, tracking=True)
+    followup_next_action_date = fields.Date('Pengingat Berikutnya', copy=False, tracking=True, company_dependent=True)
     followup_responsible_id = fields.Many2one('res.users', 'Penanggung Jawab', copy=False)
-    followup_line_id = fields.Many2one('clickerp.followup.line', 'Tingkat Saat Ini', copy=False, readonly=True)
+    followup_line_id = fields.Many2one('clickerp.followup.line', 'Tingkat Saat Ini', copy=False, readonly=True, company_dependent=True)
     followup_status = fields.Selection([('in_need_of_action', 'Memerlukan Tindak Lanjut'), ('with_overdue_invoices', 'Ada Faktur Jatuh Tempo'),
                                         ('no_action_needed', 'Tidak Perlu Tindakan')], 'Status Tindak Lanjut', compute='_compute_followup_status',
                                        search='_search_followup_status')
 
     # ------------------------------------------------------------------ faktur jatuh tempo
+    @api.model
+    def _clickerp_followup_company_ids(self):
+        """Tiap perusahaan menagih fakturnya sendiri. Cabang ikut induknya, kecuali cabang itu menyalakan pengingatnya sendiri."""
+        company, Company = self.env.company, self.env['res.company'].sudo()
+        own = Company.search([('id', 'child_of', company.id)])
+        apart = own.filtered('clickerp_followup_enabled') - company
+        return (own - Company.search([('id', 'child_of', apart.ids)])).ids if apart else own.ids
+
+    @api.model
     def _clickerp_overdue_domain(self):
         return [('move_type', '=', 'out_invoice'), ('state', '=', 'posted'), ('payment_state', 'in', ('not_paid', 'partial')),
-                ('invoice_date_due', '<', fields.Date.context_today(self)), ('commercial_partner_id', 'in', self.commercial_partner_id.ids)]
+                ('invoice_date_due', '<', fields.Date.context_today(self)), ('company_id', 'in', self._clickerp_followup_company_ids())]
 
     def _clickerp_overdue_invoices(self):
         self.ensure_one()
-        return self.env['account.move'].search([('commercial_partner_id', '=', self.commercial_partner_id.id)] + self._clickerp_overdue_domain()[:-1],
-                                               order='invoice_date_due, id')
+        return self.env['account.move'].search([('commercial_partner_id', '=', self.commercial_partner_id.id), *self._clickerp_overdue_domain()], order='invoice_date_due, id')
 
     @api.model
     def _clickerp_overdue_partner_ids(self):
-        rows = self.env['account.move']._read_group([('move_type', '=', 'out_invoice'), ('state', '=', 'posted'), ('payment_state', 'in', ('not_paid', 'partial')),
-                                                      ('invoice_date_due', '<', fields.Date.context_today(self))], ['commercial_partner_id'], ['__count'])
+        rows = self.env['account.move']._read_group(self._clickerp_overdue_domain(), ['commercial_partner_id'], ['__count'])
         return [r[0].id for r in rows if r[0]]
 
     @api.depends('followup_next_action_date', 'commercial_partner_id')
+    @api.depends_context('company')
     def _compute_followup_status(self):
         today = fields.Date.context_today(self)
         overdue = set(self._clickerp_overdue_partner_ids())
@@ -162,7 +170,7 @@ class ResPartner(models.Model):
                 self.message_post(body=f'Tindak lanjut “{level.name}”: email tidak terkirim karena pelanggan tidak punya alamat email.')
             else:
                 tpl = (level.mail_template_id or self.env.ref('clickerp_account_followup.mail_template_followup')).with_context(
-                    followup_table=self._clickerp_followup_table(invoices))
+                    followup_table=self._clickerp_followup_table(invoices), followup_company=self.env.company.name)
                 tpl.send_mail(self.id, force_send=False, email_values={'recipient_ids': [Command.link(self.id)]})
         if level.create_activity:
             user = level.activity_user_id or self.followup_responsible_id or self.env.user
@@ -184,7 +192,7 @@ class ResPartner(models.Model):
     def action_clickerp_followup_send(self):
         self.ensure_one()
         return {'type': 'ir.actions.act_window', 'name': 'Kirim Pengingat', 'res_model': 'clickerp.followup.send', 'view_mode': 'form', 'target': 'new',
-                'context': {'default_partner_id': self.id}}
+                'context': {'default_partner_id': self.id, 'default_company_id': self.env.company.id}}
 
 
 class FollowupSend(models.TransientModel):
@@ -192,16 +200,19 @@ class FollowupSend(models.TransientModel):
     _description = 'Kirim pengingat pembayaran'
 
     partner_id = fields.Many2one('res.partner', 'Pelanggan', required=True)
+    company_id = fields.Many2one('res.company', 'Perusahaan', required=True, default=lambda s: s.env.company)
     subject = fields.Char('Subjek', required=True)
     body = fields.Html('Pesan', required=True)
 
     @api.model
     def default_get(self, fields_list):
         res = super().default_get(fields_list)
-        partner = self.env['res.partner'].browse(res.get('partner_id') or self.env.context.get('default_partner_id'))
+        company = self.env['res.company'].browse(self.env.context.get('default_company_id')) or self.env.company
+        partner = self.env['res.partner'].with_company(company).browse(res.get('partner_id') or self.env.context.get('default_partner_id'))
         if partner:
             invoices = partner._clickerp_overdue_invoices()
-            tpl = self.env.ref('clickerp_account_followup.mail_template_followup').with_context(followup_table=partner._clickerp_followup_table(invoices))
+            tpl = self.env.ref('clickerp_account_followup.mail_template_followup').with_context(
+                followup_table=partner._clickerp_followup_table(invoices), followup_company=company.name)
             res.setdefault('subject', tpl._render_field('subject', partner.ids)[partner.id])
             res.setdefault('body', tpl._render_field('body_html', partner.ids)[partner.id])
         return res

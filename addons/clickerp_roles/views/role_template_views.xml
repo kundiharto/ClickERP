@@ -18,6 +18,12 @@
             <xpath expr="//sheet" position="before">
                 <div class="alert alert-info mb-0" role="status" invisible="not held_by_note"><field name="held_by_note" nolabel="1"/></div>
             </xpath>
+            <xpath expr="//button[@id='create_invoice']" position="attributes">
+                <attribute name="invisible" add="held_by_note" separator=" or "/>
+            </xpath>
+            <xpath expr="//button[@id='create_invoice_percentage']" position="attributes">
+                <attribute name="invisible" add="held_by_note" separator=" or "/>
+            </xpath>
         </field>
     </record>
     <record id="view_lead_form_held" model="ir.ui.view">

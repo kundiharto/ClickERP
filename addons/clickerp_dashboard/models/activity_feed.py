@@ -53,10 +53,10 @@ def _creations(env):
 
 
 def _amount(env, rec):
-    """Nilai dokumen dalam mata uangnya sendiri, bila ada."""
-
+    """Nilai dokumen dalam mata uangnya sendiri, bila ada dan boleh dibaca. Gudang membuka order pembelian tanpa harganya."""
     for fname in ('amount_total', 'amount'):
-        if fname in rec._fields and rec._fields[fname].type == 'monetary' and rec[fname]:
+        field = rec._fields.get(fname)
+        if field and field.type == 'monetary' and rec.has_field_access(field, 'read') and rec[fname]:
             return format_amount(env, rec[fname], rec[rec._fields[fname].get_currency_field(rec)] or env.company.currency_id)
     return ''
 

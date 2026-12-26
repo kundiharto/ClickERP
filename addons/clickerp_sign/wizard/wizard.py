@@ -17,6 +17,13 @@ class SendWizard(models.TransientModel):
     folder_id = fields.Many2one('clickerp.documents.folder', 'Simpan Hasil di Folder')
     res_model = fields.Char()
     res_id = fields.Integer()
+    res_ids = fields.Json('Dokumen Terpilih', help='Diisi bila beberapa baris dipilih dari daftar.')
+    record_count = fields.Integer('Jumlah Dokumen', compute='_compute_record_count')
+
+    @api.depends('res_ids', 'res_id')
+    def _compute_record_count(self):
+        for wizard in self:
+            wizard.record_count = len(wizard.res_ids or []) or 1
 
     @api.model
     def _open(self):
@@ -36,7 +43,7 @@ class SendWizard(models.TransientModel):
             res_model, res_id = self.env.context.get('default_res_model'), self.env.context.get('default_res_id')
             if res_model and res_id and res_model in self.env:
                 record = self.env[res_model].browse(res_id).exists()
-                partner = record._clickerp_sign_partner() if record and hasattr(record, '_clickerp_sign_partner') else False
+                partner = self.new({'res_model': res_model, 'res_id': res_id})._record_partner()
                 if partner:
                     for cmd in vals.get('line_ids', [])[:1]:
                         cmd[2]['partner_id'] = partner.id
@@ -44,6 +51,9 @@ class SendWizard(models.TransientModel):
                 vals.setdefault('res_id', res_id)
                 if record:
                     vals.setdefault('name', record.display_name)
+            elif res_model and vals.get('res_ids'):
+                vals.setdefault('res_model', res_model)
+                vals['name'] = self.env._('%s dokumen', len(vals['res_ids']))
         return super().create(vals_list)
 
     @api.model
@@ -52,6 +62,11 @@ class SendWizard(models.TransientModel):
         kept = any(partner_by_role.get(r.id) for r in roles)
         return [{'role_id': r.id, 'order': i + 1, 'partner_id': partner_by_role.get(r.id) or (first_partner_id if i == 0 and not kept else False)}
                 for i, r in enumerate(roles)]
+
+    def _record_partner(self):
+        """Kontak dokumennya. Kosong bila banyak dokumen: tiap dokumen memakai kontaknya sendiri."""
+        record = self.env[self.res_model].browse(self.res_id).exists() if self.res_id and self.res_model in self.env else None
+        return record._clickerp_sign_partner() if record and hasattr(record, '_clickerp_sign_partner') else self.env['res.partner']
 
     @api.onchange('template_id')
     def _onchange_template_id(self):
@@ -62,24 +77,44 @@ class SendWizard(models.TransientModel):
                 self.valid_until = fields.Date.add(fields.Date.context_today(self), days=tpl.valid_days)
             chosen = {l.role_id.id: l.partner_id.id for l in self.line_ids if l.partner_id}
             self.line_ids = [(5, 0, 0)] + [(0, 0, vals) for vals in self._lines_for_roles(
-                tpl.item_ids.role_id.sorted('sequence'), chosen, self.line_ids[:1].partner_id.id)]
+                tpl.item_ids.role_id.sorted('sequence'), chosen, (self.line_ids[:1].partner_id or self._record_partner()).id)]
 
     def _make_request(self):
         self.ensure_one()
         if not self.template_id:
             raise UserError(self.env._('Pilih templat tanda tangan.'))
+        if self.res_ids:
+            return self._make_requests()
         if not self.line_ids or any(not l.partner_id for l in self.line_ids):
             raise UserError(self.env._('Isi kontak untuk setiap penandatangan.'))
-        return self.env['clickerp.sign.request'].create({
-            'name': self.name, 'template_id': self.template_id.id, 'signing_order': self.signing_order,
+        return self.env['clickerp.sign.request'].create(self._request_vals(self.name, self.res_id))
+
+    def _make_requests(self):
+        """Satu permintaan untuk tiap baris yang dipilih. Penandatangan pertama yang dikosongkan diisi kontak dokumennya. Bila ada yang belum lengkap, tidak satu pun dibuat."""
+        first = self.line_ids[:1]
+        if not first or any(not l.partner_id for l in self.line_ids - first):
+            raise UserError(self.env._('Isi kontak untuk setiap penandatangan. Hanya baris pertama yang boleh kosong: isinya mengikuti kontak tiap dokumen.'))
+        records = self.env[self.res_model].browse(self.res_ids).exists()
+        partners = {record: first.partner_id or record._clickerp_sign_partner() for record in records}
+        incomplete = [record.display_name for record, partner in partners.items() if not partner.email]
+        if incomplete:
+            raise UserError(self.env._('Belum ada yang dikirim. Dokumen ini belum punya kontak dengan alamat email:\n%s', '\n'.join(incomplete)))
+        return self.env['clickerp.sign.request'].create([self._request_vals(record.display_name, record.id, partner) for record, partner in partners.items()])
+
+    def _request_vals(self, name, res_id, first_partner=None):
+        return {
+            'name': name, 'template_id': self.template_id.id, 'signing_order': self.signing_order,
             'valid_until': self.valid_until, 'reminder_days': self.reminder_days, 'message': self.message,
             'cc_partner_ids': [(6, 0, self.cc_partner_ids.ids)], 'folder_id': self.folder_id.id,
-            'res_model': self.res_model or False, 'res_id': self.res_id or False,
-            'signer_ids': [(0, 0, {'role_id': l.role_id.id, 'partner_id': l.partner_id.id, 'order': l.order,
+            'res_model': self.res_model or False, 'res_id': res_id or False,
+            'signer_ids': [(0, 0, {'role_id': l.role_id.id, 'partner_id': (l.partner_id or first_partner).id, 'order': l.order,
                                    'extra_auth': l.extra_auth}) for l in self.line_ids],
-        })
+        }
 
     def _open_request(self, req):
+        if len(req) > 1:
+            return {'type': 'ir.actions.act_window', 'name': self.env._('Permintaan Tanda Tangan'), 'res_model': req._name, 'view_mode': 'list,form',
+                    'views': [(False, 'list'), (False, 'form')], 'domain': [('id', 'in', req.ids)]}
         return {'type': 'ir.actions.act_window', 'res_model': req._name, 'res_id': req.id, 'view_mode': 'form'}
 
     def action_send(self):

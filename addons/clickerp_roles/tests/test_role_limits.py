@@ -4,7 +4,7 @@ from lxml import etree
 from odoo import Command
 from odoo.addons.clickerp_ai.models.ai_tools import ToolError
 from odoo.addons.clickerp_ai_native.models.forecast import tool_forecast_cashflow
-from odoo.exceptions import AccessError
+from odoo.exceptions import AccessError, UserError
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
 
@@ -68,6 +68,25 @@ class TestRoleLimits(TransactionCase):
         order.sudo().user_id = False
         theirs.invalidate_recordset()
         theirs.write({'user_id': self.mate.id})
+
+    def test_01b_invoice_button_follows_the_owner(self):
+        """Pesanan milik sales lain: tombolnya tidak ada, dan dari daftar alasannya disebutkan."""
+        mine, order = self._quotation(self.mate), self._quotation('sales')
+        (mine | order).sudo().action_confirm()
+        arch = etree.fromstring(self.as_(self.mate, 'sale.order').get_view(view_type='form')['arch'])
+        action = str(self.env.ref('sale.action_view_sale_advance_payment_inv').id)
+        buttons = [b.get('invisible') or '' for b in arch.iter('button') if b.get('name') == action]
+        self.assertTrue(buttons and all('held_by_note' in b for b in buttons), buttons)
+        Wizard = self.as_(self.mate, 'sale.advance.payment.inv')
+        with self.assertRaises(UserError) as caught:
+            Wizard.with_context(active_model='sale.order', active_ids=(mine | order).ids).create({'advance_payment_method': 'delivered'}).create_invoices()
+        self.assertNotIsInstance(caught.exception, AccessError)
+        self.assertIn(order.name, str(caught.exception))
+        self.assertIn(self.users['sales'].name, str(caught.exception))
+        self.assertNotIn(mine.name, str(caught.exception))
+        Wizard.with_context(active_model='sale.order', active_ids=mine.ids).create({'advance_payment_method': 'delivered'}).create_invoices()
+        self.assertEqual(len(mine.sudo().invoice_ids), 1)
+        self.assertFalse(order.sudo().invoice_ids)
 
     def test_02_leads_follow_their_owner(self):
         lead = self.as_('sales', 'crm.lead').create({'name': 'Prospek Batas', 'type': 'opportunity'})

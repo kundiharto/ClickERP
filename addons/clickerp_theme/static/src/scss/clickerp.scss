@@ -37,3 +37,21 @@
         &::-webkit-scrollbar { display: block; width: 10px; }
     }
 }
+
+// Baris daftar sedang dipilih: tombolnya tidak boleh tertutup penunjuk halaman. Susunan bawaan mengukur jendela, padahal bilah
+// samping ikut memakan lebar. Pemilih tampilan mengalah dulu; bila tetap tidak muat, tombolnya turun ke baris berikutnya.
+@media screen and (min-width: 992px) {
+    .o_control_panel_main:has(> .o_control_panel_actions > .o_selection_container) {
+        flex-wrap: wrap !important;
+
+        > .o_control_panel_breadcrumbs { height: auto !important; }
+        > .o_control_panel_actions { flex: 0 1 auto; min-width: 0; }
+        > .o_control_panel_navigation { flex: 0 1 auto; margin-left: auto; }
+        .o_selection_container { flex-wrap: wrap; }
+        .o_selection_container .btn, .o_selection_box { white-space: nowrap; }
+
+        @container (max-width: 1300px) {
+            .o_cp_switch_buttons { display: none !important; }
+        }
+    }
+}
