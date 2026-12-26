@@ -16,7 +16,7 @@ from lxml import etree
 ROOTS = [('/mnt/clickerp-addons', 'addons'), ('/opt/odoo/addons', 'odoo/addons'), ('/opt/odoo/odoo/addons', 'odoo/odoo/addons')]
 ctx = {'lang': 'id_ID', 'ir.ui.menu.full_list': True}
 ENV = env(context={**env.context, **ctx})  # noqa: F821  (env disediakan oleh shell)
-MAX_ACTIONS = 14
+MAX_ACTIONS = 20
 
 
 # ---------------------------------------------------------------- bukti berkas

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Diberikan sendiri saat gaji dikirim untuk diperiksa; hanya membuka pay run yang memang diserahkan kepadanya. -->
+    <record id="group_payroll_reviewer" model="res.groups">
+        <field name="name">Pemeriksa Gaji</field>
+        <field name="comment">Terisi sendiri dengan penyetuju gaji di Kebijakan SDM, saat gaji dikirim untuk diperiksa. Hanya membuka pay run yang diserahkan kepadanya.</field>
+    </record>
+</odoo>

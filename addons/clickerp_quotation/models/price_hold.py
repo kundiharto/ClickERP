@@ -191,7 +191,11 @@ class SaleOrder(models.Model):
 
     def action_confirm(self):
         self._quote_check_hold()
-        return super().action_confirm()
+        return super(SaleOrder, self._quote_confirm_as()).action_confirm()
+
+    def _quote_confirm_as(self):
+        """Pelaksana konfirmasi setelah semua pemeriksaan atas nama pengguna lolos. Titik sambung untuk petugas tanpa hak modul penjualan."""
+        return self
 
     # ------------------------------------------------------------------ setelah dikonfirmasi
     def _confirmed_fields(self):

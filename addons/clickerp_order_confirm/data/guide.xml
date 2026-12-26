@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="guide_order_confirm_send" model="clickerp.guide.rule">
+        <field name="code">guide_order_confirm_send</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="scope">record</field>
+        <field name="sequence">4</field>
+        <field name="domain">[('state', '=', 'sent'), ('order_confirm_hold', '=', True), ('order_confirm_state', '=', 'requested'), ('order_confirm_handler', '=', True)]</field>
+        <field name="level">action</field>
+        <field name="title">Pesanan perlu dicocokkan dan dikirim ke pelanggan</field>
+        <field name="body">Sales sudah meminta penagihan. Isi pesannya tersusun sendiri dari pesanan ini.</field>
+        <field name="steps">Cocokkan barang, harga, ekspedisi, dan alamat kirimnya.
+Klik “Kirim Konfirmasi Order” dan pilih WhatsApp, email, atau keduanya.</field>
+        <field name="highlight_buttons">action_order_confirm_send</field>
+        <field name="highlight_fields">expedition_id,partner_shipping_id</field>
+    </record>
+    <record id="guide_order_confirm_answer" model="clickerp.guide.rule">
+        <field name="code">guide_order_confirm_answer</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="scope">record</field>
+        <field name="sequence">4</field>
+        <field name="domain">[('state', '=', 'sent'), ('order_confirm_hold', '=', True), ('order_confirm_state', '=', 'sent'), ('order_confirm_handler', '=', True)]</field>
+        <field name="level">action</field>
+        <field name="title">Jawaban pelanggan belum dicatat</field>
+        <field name="body">Tombol Konfirmasi tampil setelah jawabannya dicatat. Bila pelanggan tanda tangan di portal, pesanan terkonfirmasi sendiri.</field>
+        <field name="steps">Pelanggan menjawab YA: klik “Pelanggan Setuju”.
+Pelanggan menjawab TIDAK: klik “Perlu Direvisi” dan tulis yang diminta.</field>
+        <field name="highlight_buttons">action_order_confirm_yes,action_order_confirm_no</field>
+    </record>
+    <record id="guide_order_confirm_waiting" model="clickerp.guide.rule">
+        <field name="code">guide_order_confirm_waiting</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="scope">record</field>
+        <field name="sequence">5</field>
+        <field name="domain">[('state', '=', 'sent'), ('order_confirm_hold', '=', True), ('order_confirm_state', 'in', ('requested', 'sent')), ('order_confirm_handler', '=', False)]</field>
+        <field name="level">info</field>
+        <field name="title">Penagihan sudah diminta</field>
+        <field name="body">Petugas sedang mengonfirmasi pesanan ini ke pelanggan. Anda diberi tahu bila ada yang perlu direvisi.</field>
+    </record>
+    <record id="guide_order_confirm_revision" model="clickerp.guide.rule">
+        <field name="code">guide_order_confirm_revision</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="scope">record</field>
+        <field name="sequence">4</field>
+        <field name="domain">[('state', '=', 'sent'), ('order_confirm_hold', '=', True), ('order_confirm_state', '=', 'revision')]</field>
+        <field name="level">warning</field>
+        <field name="title">Pelanggan minta pesanan direvisi</field>
+        <field name="body">Yang diminta tertulis di atas formulir ini.</field>
+        <field name="steps">Klik “Buat Revisi”, perbaiki isinya, lalu klik “Minta Penagihan” lagi.</field>
+        <field name="highlight_buttons">action_quote_revise</field>
+        <field name="actor_group_ids" eval="[(6, 0, [ref('sales_team.group_sale_salesman')])]"/>
+    </record>
+    <record id="guide_order_confirm_request" model="clickerp.guide.rule">
+        <field name="code">guide_order_confirm_request</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="scope">record</field>
+        <field name="sequence">6</field>
+        <field name="domain">[('state', '=', 'sent'), ('order_confirm_hold', '=', True), ('order_confirm_state', 'not in', ('requested', 'sent', 'revision'))]</field>
+        <field name="level">action</field>
+        <field name="title">Pelanggan jadi memesan?</field>
+        <field name="body">Pesanan baru dapat dikonfirmasi setelah pelanggan menyetujui datanya.</field>
+        <field name="steps">Pilih ekspedisi dan alamat kirimnya.
+Klik “Minta Penagihan”. Petugas memeriksa lalu mengirim Konfirmasi Order ke pelanggan.
+Pelanggan minta perubahan? Klik “Buat Revisi”.</field>
+        <field name="highlight_buttons">action_order_confirm_request</field>
+        <field name="highlight_fields">expedition_id</field>
+        <field name="actor_group_ids" eval="[(6, 0, [ref('sales_team.group_sale_salesman')])]"/>
+    </record>
+    <record id="guide_order_confirm_done" model="clickerp.guide.rule">
+        <field name="code">guide_order_confirm_done</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="scope">record</field>
+        <field name="sequence">5</field>
+        <field name="domain">[('state', '=', 'sent'), ('order_confirm_hold', '=', False), ('order_confirm_state', '=', 'confirmed')]</field>
+        <field name="level">success</field>
+        <field name="title">Pelanggan sudah menyetujui pesanan ini</field>
+        <field name="steps">Klik “Konfirmasi” untuk melanjutkan ke pengiriman dan faktur.</field>
+        <field name="highlight_buttons">action_confirm</field>
+        <field name="actor_group_ids" eval="[(6, 0, [ref('sales_team.group_sale_salesman'), ref('account.group_account_invoice')])]"/>
+    </record>
+    <!-- Panduan “Klik Konfirmasi” menunggu sampai tombolnya memang ada -->
+    <record id="clickerp_quotation.guide_quotation_sent" model="clickerp.guide.rule">
+        <field name="domain">[('state', '=', 'sent'), ('quote_mail_failure', '=', False), ('order_confirm_hold', '=', False), ('order_confirm_state', '!=', 'confirmed')]</field>
+    </record>
+    <record id="guide_order_confirm_draft" model="clickerp.guide.rule">
+        <field name="code">guide_order_confirm_draft</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="scope">record</field>
+        <field name="sequence">9</field>
+        <field name="domain">[('state', '=', 'draft'), ('order_confirm_hold', '=', True), ('quote_revising', '=', False), ('control_note', '=', False)]</field>
+        <field name="level">action</field>
+        <field name="title">Penawaran masih draf</field>
+        <field name="body">Setelah pelanggan setuju memesan, petugas mengonfirmasi datanya dulu sebelum pesanan dikonfirmasi.</field>
+        <field name="steps">Isi pelanggan dan baris produk.
+Klik “Kirim” untuk mengirim penawaran, atau “Minta Penagihan” bila sudah deal.</field>
+        <field name="highlight_buttons">action_quotation_send,action_order_confirm_request</field>
+        <field name="highlight_fields">partner_id</field>
+        <field name="actor_group_ids" eval="[(6, 0, [ref('sales_team.group_sale_salesman')])]"/>
+    </record>
+    <record id="guide_confirmation_list" model="clickerp.guide.rule">
+        <field name="code">guide_confirmation_list</field>
+        <field name="model_id" ref="model_clickerp_order_confirmation"/>
+        <field name="scope">screen</field>
+        <field name="sequence">10</field>
+        <field name="level">info</field>
+        <field name="title">Pesanan yang menunggu persetujuan pelanggan</field>
+        <field name="body">“Perlu Dikirim” dikerjakan petugas, “Menunggu Jawaban” menunggu pelanggan, dan “Perlu Direvisi” kembali ke sales. Baris tebal berarti pelanggan sudah membalas.</field>
+        <field name="steps">Pilih satu baris untuk membuka pesanannya.</field>
+    </record>
+</odoo>

@@ -14,6 +14,7 @@ Siapa yang boleh melihat dan mengubah apa, serta cara memasang dan mengganti kun
 | `hcm.manage_core_hr`, `hcm.manage_assets` | Petugas Karyawan | tidak |
 | `hcm.view_sensitive_pii` | Kebijakan SDM | ya |
 | `hcm.approve_bank_change` | Kebijakan SDM | ya |
+| `hcm.approve_payroll` | Kebijakan SDM. Pay run hanya terbuka bagi kelompok **Pemeriksa Gaji**, yang terisi sendiri saat gaji dikirim, dan hanya yang diserahkan kepadanya | ya |
 | `hcm.approve_manpower`, `hcm.calibrate_review` | Kebijakan SDM | ya |
 | `hcm.read_pulse_comment` | Kebijakan SDM | ya |
 | `hcm.manage_policies`, `hcm.view_audit_logs` | Administrator Karyawan | tidak |

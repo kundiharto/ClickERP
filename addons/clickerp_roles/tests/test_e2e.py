@@ -79,6 +79,29 @@ class TestProcureToPay(E2ECase):
         doc = self.env['clickerp.documents.document'].search([('source_attachment_id', '=', att.id)])
         self.assertEqual(doc.folder_id, self.env.ref('clickerp_documents.folder_purchase'))
 
+    def test_approver_sees_the_account_that_will_be_paid(self):
+        """Rekening yang baru diisi di kontak ikut terbaca penyetuju, bukan menyusul sesudah batch-nya disetujui."""
+        if not self.bank:
+            self.skipTest('Tidak ada jurnal bank')
+        self.bank.bank_account_id = self.env['res.partner.bank'].create({
+            'account_number': '9990001888', 'partner_id': self.company.partner_id.id, 'bank_name': 'Bank Uji', 'bank_bic': 'BUJIIDJA'})
+        self.env.ref('clickerp_roles.gate_batch').active = True
+        vendor = self.env['res.partner'].create({'name': 'Pemasok Rekening Menyusul'})
+        bill = self.env['account.move'].create({'move_type': 'in_invoice', 'partner_id': vendor.id, 'invoice_date': D, 'date': D, 'invoice_line_ids': [
+            (0, 0, {'name': 'Jasa', 'quantity': 1, 'price_unit': 250000, 'tax_ids': [(5,)]})]})
+        bill.action_post()
+        payment = self.env['account.payment.register'].with_context(active_model='account.move', active_ids=bill.ids).create(
+            {'payment_date': D, 'amount': bill.amount_total, 'journal_id': self.bank.id})._create_payments()
+        batch = self.env['account.batch.payment'].browse(payment.action_clickerp_create_batch()['res_id'])
+        with self.assertRaisesRegex(UserError, 'Pemasok Rekening Menyusul'), self.cr.savepoint():
+            batch.action_request_approval()
+        account = self.env['res.partner.bank'].create({'account_number': '88800012', 'partner_id': vendor.id, 'bank_name': 'Bank Uji'})
+        request = self._approve(batch)
+        self.assertEqual(payment.partner_bank_id, account)
+        self.assertIn('88800012', str(request.record_snapshot))
+        batch.validate_batch()
+        self.assertEqual(batch.state, 'sent')
+
 
 @tagged('post_install', '-at_install', 'clickerp_roles')
 class TestSupportToCash(E2ECase):

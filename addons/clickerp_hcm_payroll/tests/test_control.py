@@ -112,8 +112,11 @@ class TestControl(PayCase):
         run = self.env['hr.payslip.run'].create({'name': 'Uji', 'date_start': '2025-06-01', 'date_end': '2025-06-30', 'struct_id': self.struct.id})
         slips = self.env['hr.payslip'].create([{'employee_id': e.id, 'date_from': '2025-06-01', 'date_to': '2025-06-30', 'struct_id': self.struct.id, 'payslip_run_id': run.id} for e in (self.employee, self.boss)])
         slips.action_compute_sheet()
+        self.assertFalse(run.with_user(self.checker).has_access('read'))
         run.with_user(self.maker).action_send_review()
         self.assertEqual(run.review_state, 'under_review')
+        with self.assertRaises(AccessError):    # yang tidak diminta memeriksa tidak punya izin apa pun ke pay run
+            self.env['hr.payslip.run'].with_user(self.staff_user).check_access('read')
         self.assertFalse(run.with_user(self.maker).can_approve_pay)
         mine = run.with_user(self.checker)
         self.assertTrue(mine.can_approve_pay)

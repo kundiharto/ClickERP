@@ -5,7 +5,7 @@
         <field name="code">guide_so_draft</field>
         <field name="model_id" search="[('model', '=', 'sale.order')]"/>
         <field name="scope">record</field>
-        <field name="domain">[('state', '=', 'draft'), ('plan_id', '=', False), ('quote_revising', '=', False), ('control_note', '=', False)]</field>
+        <field name="domain">[('state', '=', 'draft'), ('plan_id', '=', False), ('quote_revising', '=', False), ('control_note', '=', False), ('order_confirm_hold', '=', False)]</field>
         <field name="level">action</field>
         <field name="sequence">10</field>
         <field name="title">Penawaran belum dikonfirmasi</field>

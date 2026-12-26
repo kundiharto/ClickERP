@@ -46,6 +46,7 @@
 |---|---|
 | `clickerp_quotation` | [Penawaran](modul/penjualan-layanan.md#penawaran) |
 | `clickerp_sale_control` | [Kendali Penjualan](modul/penjualan-layanan.md#kendali-penjualan) |
+| `clickerp_order_confirm` | [Konfirmasi Order](modul/penjualan-layanan.md#konfirmasi-order) |
 | `clickerp_sales_marketing_report` | [Laporan Penjualan](modul/penjualan-layanan.md#laporan-penjualan) · [rumus, izin, dan rancangan](laporan-penjualan.md) |
 | `clickerp_subscriptions` | [Langganan](modul/penjualan-layanan.md#langganan) |
 | `clickerp_marketing_automation` | [Otomasi Pemasaran](modul/penjualan-layanan.md#otomasi-pemasaran) |
@@ -85,6 +86,7 @@
 | `clickerp_hcm_growth` | [Pengembangan Karyawan](modul/sdm.md#pengembangan-karyawan) |
 | `clickerp_hcm_recruit` | [Perekrutan Terarah](modul/sdm.md#perekrutan-terarah) |
 | `clickerp_hcm_insight` | [Wawasan SDM](modul/sdm.md#wawasan-sdm) |
+| SDM Terpadu (laporan) | [Yang selesai, yang belum, dan yang perlu disiapkan](hcm/LAPORAN_AKHIR.md) |
 | SDM Terpadu (audit awal) | [Peta yang dipakai, dikembangkan, dan dibuat baru](hcm/HCM_REUSE_VS_GAP_MAP.md) |
 
 ## Manufaktur, gudang, dan mutu

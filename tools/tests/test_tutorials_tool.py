@@ -263,6 +263,7 @@ class TestInvalid(ToolCase):
         self.refuse('menghapus langkah kendali')
 
     def test_simplified_friction_shortens_tutorial(self):
+        self.pilot = next(p for p in sorted(self.base.glob('roles/*/*.md')) if 'friction_refs: [FRIC-' in p.read_text(encoding='utf-8'))
         ref = re.search(r'friction_refs: \[(FRIC-[A-Z0-9-]+)', self.pilot.read_text(encoding='utf-8'))[1]
         self.friction(lambda items: next(i for i in items if i['id'] == ref).update(status='done_simplified', resolution_evidence=['tes lulus']))
         self.head('current_step_count', '40')

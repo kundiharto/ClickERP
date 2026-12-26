@@ -29,6 +29,7 @@ export const CLICKERP = {
   clickerp_marketing_automation: ['Otomasi pemasaran', 'aplikasi/otomasi-pemasaran'],
   clickerp_wa_marketing: ['Kampanye WhatsApp', 'aplikasi/otomasi-pemasaran'],
   clickerp_quotation: ['Format surat penawaran dan profil sales', 'aplikasi/penawaran-dan-pesanan'],
+  clickerp_order_confirm: ['Konfirmasi Order ke pelanggan sebelum pesanan dikonfirmasi', 'aplikasi/penawaran-dan-pesanan'],
   clickerp_sale_control: ['Kendali termin, DP, dan minimum pesanan', 'aplikasi/penawaran-dan-pesanan'],
   clickerp_sales_marketing_report: ['Laporan penjualan', 'aplikasi/penawaran-dan-pesanan'],
   clickerp_wa_hub: ['WhatsApp', 'aplikasi/whatsapp'],

@@ -158,4 +158,22 @@ Klik “Selesai”.</field>
         <field name="title">Terlihat oleh orangnya</field>
         <field name="body">Catatan ini juga dibaca atasannya. Tulis kejadiannya, bukan kesannya.</field>
     </record>
+    <record id="guide_hcm_growth_review_line" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_growth_review_line</field>
+        <field name="model_id" search="[('model', '=', 'hcm.review.line')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('status', '!=', 'available')]</field>
+        <field name="level">info</field>
+        <field name="title">Datanya belum cukup</field>
+        <field name="body">Baris ini belum punya nilai, jadi nilai akhirnya ditahan. Tidak dianggap nol.</field>
+    </record>
+    <record id="guide_hcm_growth_training_member" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_growth_training_member</field>
+        <field name="model_id" search="[('model', '=', 'hcm.training.member')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'registered')]</field>
+        <field name="level">info</field>
+        <field name="title">Hasilnya belum diisi</field>
+        <field name="body">Pelatihan baru bisa diselesaikan setelah semua peserta punya hasil.</field>
+    </record>
 </odoo>

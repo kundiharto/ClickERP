@@ -9,6 +9,7 @@
     'license': 'LGPL-3',
     'depends': ['clickerp_hcm_time', 'clickerp_payroll_id', 'hr_expense'],
     'data': [
+        'security/groups.xml',
         'security/ir.access.csv',
         'data/payroll_rules.xml',
         'views/policy_views.xml',

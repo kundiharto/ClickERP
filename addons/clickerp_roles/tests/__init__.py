@@ -40,3 +40,4 @@ from . import test_templates
 from . import test_quality_hold
 from . import test_hcm
 from . import test_hcm_growth
+from . import test_order_confirm_flow

@@ -53,6 +53,27 @@ class AccountMove(models.Model):
             if m.clickerp_fp_number and not 13 <= len(digits(m.clickerp_fp_number)) <= 17:
                 raise ValidationError(self.env._('Nomor seri Faktur Pajak harus 13–17 digit (diisi: %s).', m.clickerp_fp_number))
 
+    def write(self, vals):
+        self._clickerp_check_closed_vat(vals)
+        return super().write(vals)
+
+    def _clickerp_check_closed_vat(self, vals):
+        """Faktur yang sudah dihitung di Masa PPN tertutup tidak boleh pindah masa atau berubah status kreditnya."""
+        if not {'clickerp_fp_date', 'clickerp_credit_status'} & set(vals):
+            return
+        for line in self.env['clickerp.tax.vat.line']._settled(self):
+            move, period = line.move_id, line.period_id
+            moved = recredited = False
+            if 'clickerp_fp_date' in vals:
+                day = fields.Date.to_date(vals['clickerp_fp_date']) or fields.Date.to_date(vals.get('date')) or move.date
+                moved = not period.date_from <= day <= period.date_to
+            if line.direction == 'in' and 'clickerp_credit_status' in vals:
+                recredited = vals['clickerp_credit_status'] != move.clickerp_credit_status
+            if moved or recredited:
+                raise UserError(self.env._('%(m)s sudah dihitung di %(p)s yang ditutup, jadi masa dan status kreditnya tidak bisa diubah. '
+                                           'Minta Administrator Pajak membuka kembali masanya bila memang perlu dibetulkan.',
+                                           m=move.display_name, p=period.name))
+
     def action_view_withholdings(self):
         self.ensure_one()
         return {'type': 'ir.actions.act_window', 'name': self.env._('Bukti Potong'), 'res_model': 'clickerp.tax.withholding',

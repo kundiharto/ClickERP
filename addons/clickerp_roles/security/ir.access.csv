@@ -15,6 +15,7 @@ view_clickerp_quotation_layout,Pimpinan membaca clickerp.quotation.layout,clicke
 view_clickerp_quotation_remark,Pimpinan membaca clickerp.quotation.remark,clickerp.quotation.remark,clickerp_roles.group_business_view,r,
 view_clickerp_quotation_version,Pimpinan membaca clickerp.quotation.version,clickerp.quotation.version,clickerp_roles.group_business_view,r,
 view_clickerp_quotation_version_line,Pimpinan membaca clickerp.quotation.version.line,clickerp.quotation.version.line,clickerp_roles.group_business_view,r,
+view_clickerp_order_confirmation,Pimpinan membaca clickerp.order.confirmation,clickerp.order.confirmation,clickerp_roles.group_business_view,r,
 view_clickerp_sale_exception,Pimpinan membaca clickerp.sale.exception,clickerp.sale.exception,clickerp_roles.group_business_view,r,
 view_clickerp_sale_exception_line,Pimpinan membaca clickerp.sale.exception.line,clickerp.sale.exception.line,clickerp_roles.group_business_view,r,
 view_clickerp_sales_profile,Pimpinan membaca clickerp.sales.profile,clickerp.sales.profile,clickerp_roles.group_business_view,r,

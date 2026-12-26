@@ -256,6 +256,20 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - **Migrasi:** satu kolom baru (`paid_with_id`), tanpa skrip.
 - **Pelajaran:** field hitung di jendela yang belum tersimpan menerima rekaman sementara; gabungannya dengan hasil pencarian terhitung dua kali, jadi pakai `_origin` dan uji lewat `Form`. Status penerimaan dihitung ulang saat ada pembuangan, jadi jangan dijadikan syarat.
 
+## 2026-12-26 — PPN dobel kredit, rekening bank kosong, dan alamat proyek (FRIC-TAX-03, FRIC-BANK-05, FRIC-KTK-02), branch `fix/ppn-rekening-alamat`
+
+- **Kode ✅** `clickerp_l10n_id_tax` 20.0.0.3.0, `clickerp_payment_batch` 20.0.0.3.0, `clickerp_address` 20.0.0.2.0, `clickerp_order_confirm` 20.0.0.1.1, `clickerp_roles` 20.0.0.15.4. Tiga panduan ikut diperbarui.
+- **Migrasi:** tidak ada.
+- **Belum:** alamat di tab Alamat Lain belum ditawarkan di pesanan.
+- **Pelajaran:** persetujuan batch mencatat rekening penerima, jadi apa pun yang mengisi rekening harus berjalan sebelum pengajuan, bukan saat validasi. Jangan memanggil `_compute_available_partner_bank_ids` pada pembayaran yang rekeningnya kosong; isian rekeningnya ikut terhitung ulang dan diam-diam memakai rekening pertama. Tes pajak dan batch perlu database bersih, karena data simulasi punya masa PPN yang masih terbuka.
+
+## 2026-12-26 — Variasi pekerjaan penjualan, keuangan, dan pembelian, branch `docs/panduan-variasi`
+
+- **Isi ✅** 15 kasus: SLB-L2-01 sampai 03, ADS-L2-01 sampai 03, FIN-L2-01 sampai 03, PUR-L2-01 sampai 05, dan ITM-L1-01. Alur utamanya dijalankan di salinan data simulasi 2026 dengan akun satu peran.
+- **Belum:** 49 kasus, sebelas di antaranya milik SDM, dan pemeriksaan isi oleh orang yang mengerjakannya sehari-hari.
+- **Migrasi:** tidak ada.
+- **Pelajaran:** `master` bisa maju saat artikel ditulis. Samakan cabang dan ulangi `tinjau --ketat` sebelum menyajikan hasil, karena tombol yang disebut artikel bisa ikut berubah.
+
 ## 2026-12-26 — Stock Status mengikuti stok (FRIC-SO-02, FRIC-SO-03), branch `fix/penawaran-gagal-kirim`
 
 - **Stock Status ✅** Dihitung saat dibaca selama draf, dibekukan saat dikirim, dan pita kuning muncul bila barang yang dijanjikan ternyata habis. Stok sebagian disebut.

@@ -1,6 +1,6 @@
 # Peta HCM: yang dipakai, dikembangkan, dan dibuat baru
 
-Hasil audit sebelum Smart HCM dibangun, pada kode di commit `60ac678`. Dari 54 kebutuhan, 16 dipakai apa adanya, 30 dikembangkan dari yang sudah ada, dan 8 benar-benar baru.
+Hasil audit sebelum Smart HCM dibangun, pada kode di commit `60ac678`. Dari 54 kebutuhan, 16 dipakai apa adanya, 29 dikembangkan dari yang sudah ada, dan 9 benar-benar baru.
 
 [← Kembali ke dokumen](../README.md) · [Versi JSON](hcm_reuse_vs_gap.json) · [Modul SDM](../modul/sdm.md)
 

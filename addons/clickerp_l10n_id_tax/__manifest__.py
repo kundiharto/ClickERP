@@ -5,7 +5,7 @@
                    'bukti potong, rekap Masa PPN (keluaran/masukan, kredit pajak masukan, kompensasi lebih bayar, jurnal penutup) dan laporan. '
                    'PENTING: tarif, kode objek, dan aturan adalah data awal berdasarkan riset per 20 Des 2026 dan HARUS diverifikasi terhadap '
                    'regulasi yang berlaku (lihat docs/pajak-indonesia.md).',
-    'version': '20.0.0.2.0',
+    'version': '20.0.0.3.0',
     'category': 'Accounting/Localizations',
     'author': 'ClickERP',
     'license': 'LGPL-3',

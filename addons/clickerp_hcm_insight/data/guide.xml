@@ -15,7 +15,7 @@
         <field name="scope">record</field>
         <field name="domain">[('state', '=', 'draft')]</field>
         <field name="level">action</field>
-        <field name="title">Periksa pertanyaannya, lalu buka surveinya</field>
+        <field name="title">Survei belum dibuka untuk karyawan</field>
         <field name="body">Setelah dibuka, pertanyaan dan kelompoknya tidak bisa diubah supaya jawaban tetap tanpa nama.</field>
         <field name="steps">Klik “Buka Survei”.
 Karyawan mengisinya dari Kepegawaian Saya.</field>
@@ -132,5 +132,14 @@ Klik “Saya Kerjakan”.</field>
         <field name="level">info</field>
         <field name="title">Sedang dikerjakan</field>
         <field name="body">Bila masih ada minggu depan, penanggung jawabnya terbawa.</field>
+    </record>
+    <record id="guide_hcm_insight_pulse_result" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_insight_pulse_result</field>
+        <field name="model_id" search="[('model', '=', 'hcm.pulse.result')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('status', '=', 'hidden')]</field>
+        <field name="level">info</field>
+        <field name="title">Sengaja disembunyikan</field>
+        <field name="body">Penjawabnya terlalu sedikit, atau jumlahnya bisa ditebak dari kelompok lain.</field>
     </record>
 </odoo>

@@ -129,7 +129,7 @@ Hitung ulang slipnya.</field>
         <field name="domain">[('pay_controlled', '=', True), ('state', '=', 'draft'), ('review_state', 'in', ('draft', 'simulated'))]</field>
         <field name="level">action</field>
         <field name="sequence">5</field>
-        <field name="title">Periksa angkanya, lalu kirim</field>
+        <field name="title">Gaji belum dikirim untuk diperiksa</field>
         <field name="body">Gaji ini diperiksa orang kedua sebelum dibayar.</field>
         <field name="steps">Klik “Kirim untuk Diperiksa”. Bila ada yang menghalangi, daftarnya langsung terbuka.
 Betulkan sumbernya, klik “Hitung Ulang Slip”, lalu kirim lagi.</field>

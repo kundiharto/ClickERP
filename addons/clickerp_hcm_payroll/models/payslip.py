@@ -130,6 +130,10 @@ class HrPayslip(models.Model):
             if not people:
                 raise UserError(self.env._('Belum ada orang lain yang berhak menyetujui gaji di %s. Atur di Kebijakan SDM.', company.name))
             group.sudo().write({'prepared_by_id': self.env.uid, 'prepared_at': fields.Datetime.now(), 'pay_approved_by_id': False, 'pay_approved_at': False, 'reviewer_ids': [(6, 0, people.ids)]})
+            # Pay run hanya terbuka bagi yang diminta memeriksanya, bukan bagi semua karyawan.
+            reviewers = self.env.ref('clickerp_hcm_payroll.group_payroll_reviewer').sudo()
+            if new := people - reviewers.user_ids:
+                reviewers.user_ids = [(4, user.id) for user in new]
             for target in group.payslip_run_id or group:
                 for user in people:
                     target.sudo().activity_schedule('mail.mail_activity_data_todo', user_id=user.id, summary=self.env._('Periksa %s', target.display_name))

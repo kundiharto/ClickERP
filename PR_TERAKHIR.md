@@ -11,6 +11,7 @@ Penilaian, keahlian, perekrutan, dan suara karyawan memakai data yang sudah terc
 - **Survei tanpa nama.** Nama dan waktu mengisi tidak disimpan bersama jawaban. Kelompok kecil disembunyikan, termasuk yang bisa ditebak dari selisih.
 - **Simulasi Tim** menghitung dampak tanpa mengubah data asli. **Lima Hal Minggu Ini** dan sudut pandang **Pimpinan SDM** merangkum yang mendesak.
 - **Hasil tes:** 263 tes data karyawan, waktu kerja, pengembangan, perekrutan, wawasan, dan dasbor, lalu 276 tes gaji, komisi, dan aturan tampilan (sebagian sama), di database yang memuat hampir semua modul. Satu tes gagal di tiap putaran karena tesnya memakai hari yang keliru lewat tengah malam; setelah dibetulkan, 95 tes yang terkait lulus semua.
+- **Setelah digabung dengan `master`:** 404 lalu 646 tes. Tiga kegagalan milik SDM Terpadu dibetulkan dan diuji ulang, 222 dari 222 lulus. Sisanya: satu tes Konfirmasi Order yang bergantung jam, dua tes setelan yang butuh modul Website, dan satu tes lembur lewat tengah malam yang juga gagal tanpa perubahan ini. Rinciannya di `docs/hcm/LAPORAN_AKHIR.md`.
 - **Dicoba di layar** dengan akun Manajer SDM, atasan, dan karyawan: penilaian, radar beban, tambahan orang, pelatihan, perekrutan sampai masuk kerja, survei dari dibuka sampai hasilnya terbaca, simulasi, dan dasbor.
 - **Belum diuji:** bantuan AI dengan penyedia sungguhan, CV sungguhan, dan perusahaan dengan ratusan karyawan.
 - **Batasan:** biaya di simulasi adalah perkiraan dari gaji pokok dan lembur. Usulan pelatihan untuk produk baru dibuat sendiri. Orang yang memegang server dan memantau database selama survei berjalan masih bisa menebak penjawabnya.
@@ -55,7 +56,32 @@ Urusan karyawan dari hari pertama sampai hari terakhir kini di satu tempat, tanp
 - **Batasan:** lokasi absen dari peramban bisa dipalsukan, jadi hanya petunjuk. Data yang bersandi tidak bisa dicari. Nomor rekening dan status PTKP tersamar, tetapi tidak bersandi. Jumlah percakapan WhatsApp orang yang keluar dilihat di OmniCRM.
 - **Pemasangan:** cadangkan database, lalu `-i clickerp_hcm,clickerp_hcm_time -u clickerp_approvals,clickerp_roles,clickerp_dashboard,clickerp_help` dan mulai ulang server. Data karyawan yang ada tidak diubah. Sandi database memerlukan `HCM_ENCRYPTION_KEY` di `.env` dan baru aktif setelah Administrator menyalakannya.
 
+# PR_TERAKHIR — PPN dobel kredit, rekening bank kosong, dan alamat proyek (`clickerp_l10n_id_tax`, `clickerp_payment_batch`, `clickerp_address`, `clickerp_roles`)
+
+Tiga kelemahan yang ditemukan saat menulis panduan keuangan dan penjualan.
+
+- **Masa PPN.** Tanggal Faktur Pajak dan status kredit tidak bisa diubah bila fakturnya sudah diperhitungkan di masa tertutup, kecuali tanggalnya tetap di masa yang sama. Saat menghitung masa lain, faktur itu dilewati dan disebutkan di riwayat. PPN masukan yang belum pernah dikreditkan tetap bisa dikreditkan belakangan.
+- **Berkas bank.** Validasi dan pembuatan berkas menolak penerima tanpa rekening untuk semua format, dengan namanya. Rekening tunggal yang baru diisi di kontak langsung dipakai; bila lebih dari satu, orang yang memilih. Bila gerbang persetujuan batch aktif, rekeningnya dilengkapi dan diperiksa saat diajukan, jadi penyetuju melihat rekening yang akan dibayar.
+- **Alamat Tujuan.** Isiannya tampil di pesanan bila pelanggan punya dua alamat pengiriman atau lebih, tanpa menyalakan pengaturan Alamat Pelanggan. Ada pengingat selama alamatnya masih pilihan otomatis. `clickerp_order_confirm` hanya berubah letak isian Ekspedisinya, supaya tetap di bawah alamat.
+- **Hasil tes:** 403 tes server di database bersih, semuanya lulus: pajak, pembayaran batch, alamat, Konfirmasi Order, penawaran, kendali penjualan, dan 91 tes gabungan di `clickerp_roles`. Dua tes perlu data uji tambahan: satu pemasok kini diberi rekening, dan satu tes penawaran memerlukan metode pembayaran yang tidak ada di database bersih. Alat panduan 31 tes. Isian alamat dan penolakan berkas bank dicoba di layar, dan penguncian PPN dijalankan di salinan data simulasi 2026 dengan akun akuntan.
+- **Batasan:** alamat bertipe Pengiriman di tab **Alamat Lain** belum ditawarkan di pesanan. Pengingat alamat tidak menahan konfirmasi. Unggah berkas ke bank dan pelaporan Coretax sungguhan belum dicoba.
+- **Pemasangan:** cadangkan database, lalu `-u clickerp_l10n_id_tax,clickerp_payment_batch,clickerp_address,clickerp_order_confirm,clickerp_roles,clickerp_help` dan mulai ulang server. Tidak ada migrasi data.
+
+# PR_TERAKHIR — Variasi pekerjaan penjualan, keuangan, dan pembelian di Pusat Panduan (`docs/tutorials`, `clickerp_help`)
+
+Lima belas kasus baru untuk pekerjaan yang sering ditemui tetapi tidak persis sama setiap kali, misalnya penawaran berisi barang ready dan indent, termin yang lebih panjang dari standar, PPh 23 atas jasa, atau membandingkan tiga pemasok. Enam puluh lima dari 114 kasus kini tertulis.
+
+- **Isi.** Penjualan (SLB-L2-01 sampai 03), Admin Penjualan (ADS-L2-01 sampai 03), Keuangan (FIN-L2-01 sampai 03), Pembelian (PUR-L2-01 sampai 05), dan Markom (ITM-L1-01). Peran yang menerima estafetnya juga bisa membaca kasus yang menyangkut mereka.
+- **Tidak ada perubahan kode.** Hanya artikel, indeks, dan dokumen.
+- **SDM belum.** Sebelas kasusnya menunggu pekerjaan SDM yang sedang berjalan, supaya tidak ditulis dua kali.
+- **Hasil tes:** 20 tes server di `clickerp_help` di salinan data simulasi 2026, 0 gagal. Alat panduan 31 tes; `validate`, `tinjau --ketat`, dan `periksa_readme.py` lulus. Tes antarmuka di peramban tidak diulang karena kodenya tidak berubah.
+- **Dicoba:** alur utama setiap kasus dijalankan di salinan data simulasi 2026 dengan akun yang memegang satu peran, lewat fungsi yang sama dengan tombolnya. Nama tombol dan isian dicocokkan di layar. Hak baca dan tautan kelima belas kasus diperiksa dengan sebelas akun.
+- **Belum diuji:** email janji temu, unggah berkas ke bank, dan pelaporan Coretax sungguhan, serta sebagian jalan cadangan di tabel Jebakan Umum. Isinya belum dibaca orang yang mengerjakannya sehari-hari. Ketentuan pajaknya sebaiknya dibaca dulu oleh yang memegang pajak di perusahaan Anda.
+- **Pemasangan:** cadangkan database, lalu `-u clickerp_help` dan mulai ulang server. Tidak ada migrasi. Bila daftar peluang dipasang, salin ulang `_friction/` lalu jalankan `build-index`.
+
 # PR_TERAKHIR — Stock Status mengikuti stok, hari indent menjadi tanggal kirim (`clickerp_quotation`)
+
+**Digabung ke `master` dan dipasang di server utama 26 Desember 2026.**
 
 Penawaran bisa menulis Ready untuk barang yang sudah dipesan pelanggan lain, dan "Indent 45 hari" dijadwalkan kirim hari itu juga. Keduanya diperbaiki tanpa tombol tambahan.
 

@@ -7,7 +7,7 @@ access_payslip_reviewer,Slip yang diperiksa,hr.payslip,base.group_user,r,"[('rev
 access_payslip_line_reviewer,Baris slip yang diperiksa,hr.payslip.line,base.group_user,r,"[('slip_id.reviewer_ids', 'in', user.ids)]"
 access_payslip_wd_reviewer,Hari kerja slip yang diperiksa,hr.payslip.worked.days,base.group_user,r,"[('payslip_id.reviewer_ids', 'in', user.ids)]"
 access_payslip_input_reviewer,Input slip yang diperiksa,hr.payslip.input,base.group_user,r,"[('payslip_id.reviewer_ids', 'in', user.ids)]"
-access_payslip_run_reviewer,Pay run yang diperiksa,hr.payslip.run,base.group_user,r,"[('reviewer_ids', 'in', user.ids)]"
+access_payslip_run_reviewer,Pay run yang diperiksa,hr.payslip.run,group_payroll_reviewer,r,"[('reviewer_ids', 'in', user.ids)]"
 access_advance_hr,Kasbon petugas SDM,hcm.cash.advance,hr.group_hr_user,crud,
 access_advance_payroll,Kasbon petugas gaji,hcm.cash.advance,clickerp_payroll.group_payroll_user,r,
 access_advance_account,Kasbon Keuangan,hcm.cash.advance,account.group_account_invoice,r,"[('state', 'in', ['approved', 'paid', 'done'])]"

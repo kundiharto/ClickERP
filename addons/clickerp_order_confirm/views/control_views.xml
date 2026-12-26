@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_control_form" model="ir.ui.view">
+        <field name="name">clickerp.sale.control.form.order.confirm</field>
+        <field name="model">clickerp.sale.control</field>
+        <field name="inherit_id" ref="clickerp_sale_control.view_control_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <separator string="Konfirmasi Order"/>
+                <p class="text-muted">Sebelum pesanan dikonfirmasi, petugas mencocokkan datanya lalu mengirimkannya ke pelanggan. Tombol “Konfirmasi” baru tampil setelah pelanggan setuju.</p>
+                <group>
+                    <group>
+                        <field name="currency_id" invisible="1"/>
+                        <field name="confirm_mode" widget="radio" readonly="not can_edit_standard"/>
+                        <field name="confirm_min_amount" invisible="confirm_mode != 'above'" readonly="not can_edit_standard"/>
+                        <field name="confirm_skip_with_po" invisible="confirm_mode == 'off'" readonly="not can_edit_standard"/>
+                    </group>
+                    <group invisible="confirm_mode == 'off'">
+                        <field name="confirm_handler_ids" widget="many2many_tags_avatar" readonly="not can_edit_approvers" options="{'no_create': True}" placeholder="Semua staf Keuangan"/>
+                        <field name="confirm_bypass_ids" widget="many2many_tags_avatar" readonly="not can_edit_approvers" options="{'no_create': True}" placeholder="Tidak ada"/>
+                    </group>
+                </group>
+                <group invisible="confirm_mode == 'off'">
+                    <group>
+                        <field name="confirm_channel" widget="radio" readonly="not can_edit_standard"/>
+                        <field name="confirm_remind_days" readonly="not can_edit_standard"/>
+                    </group>
+                    <group>
+                        <field name="confirm_portal" widget="radio" readonly="not can_edit_standard"/>
+                        <field name="confirm_auto" readonly="not can_edit_standard"/>
+                        <button name="action_confirm_template" type="object" string="Ubah Isi Pesan" class="btn-link ps-0" groups="clickerp_wa_hub.group_wa_manager" colspan="2"/>
+                    </group>
+                </group>
+                <p class="text-muted" invisible="confirm_mode == 'off'">Pelanggan tertentu dapat dikecualikan lewat “Tanpa Konfirmasi Order” di kontaknya.</p>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,57 @@
+## 1. Kartu Identitas
+
+| | |
+|---|---|
+| **Dikerjakan oleh** | Staf Pembelian |
+| **Dibantu oleh** | Penjualan (menyebut jumlah yang dibutuhkan pelanggan) |
+| **Dipakai saat** | Pemasok memberi harga berbeda untuk jumlah yang berbeda |
+| **Yang harus sudah ada** | Penawaran dari pemasok, dan produknya sudah terdaftar |
+| **Hasil akhir** | Semua tingkat harga tercatat, dan pesanan pembelian memakai yang sesuai jumlahnya |
+
+## 2. Skenario Lapangan
+
+Pemasok menulis: 1 unit 900 dolar, 20 unit 780 dolar, minimal pesan 5. Yang diingat hanya angka 900 dari obrolan bulan lalu.
+
+Pesanan berikutnya 25 unit, dan tetap dibeli dengan harga satuan. Selisihnya ribuan dolar, dan tidak ada yang sadar.
+
+## 3. Latihan Langsung di Data Sandbox 2026
+
+1. Buka **Sourcing ▸ Harga Beli per Produk**. Perhatikan kolom **Jumlah Minimal (tingkat harga)**.
+2. Buka satu kutipan yang masih berlaku. Bedakan kolom **Jumlah Minimal (tingkat harga)** dan **MOQ (minimal pesan)**.
+
+## 4. Langkah Penyelesaian & Titik Estafet
+
+1. Buka **Kutipan Pemasok**, lalu klik **Baru**. Pilih pemasoknya.
+2. Tempel isi emailnya di **Isian Cepat**, lalu klik **Baca Teks**. Bila hasilnya kurang pas, isi barisnya sendiri.
+3. Buat satu baris untuk setiap tingkat harga. Produknya sama, **Jumlah Minimal (tingkat harga)** berbeda.
+4. Isi **MOQ (minimal pesan)**, **Lead Time (hari)**, dan **Berlaku Sampai**.
+5. Bandingkan setiap baris dengan dokumen pemasoknya, lalu centang **Sudah Saya Periksa**.
+6. Klik **Verifikasi**. Harganya mulai dipakai selama masa berlakunya.
+7. Saat memesan, buat **Permintaan Penawaran** ke pemasok itu. Isi jumlahnya, lalu pastikan harganya sesuai tingkatnya dan jumlahnya tidak di bawah MOQ.
+
+> **Estafet ke Penjualan:** sebutkan pada jumlah berapa harganya turun. Sales sering bisa mengajak pelanggan menambah beberapa unit untuk mencapai tingkat berikutnya.
+
+## 5. Aturan & Guardrail di Balik Layar
+
+- **Jumlah Minimal berbeda dari MOQ.** Yang pertama menentukan harga mana yang berlaku, yang kedua batas pesanan terkecil yang diterima pemasok.
+- **Harga dipilih sendiri dari jumlah pesanan.** Untuk tingkat 1, 10, dan 50, pesanan 10 unit memakai harga tingkat 10.
+- **Kutipan terkunci setelah diverifikasi.** Untuk harga baru, klik **Buat Revisi**, supaya harga lamanya tetap bisa ditelusuri.
+- **Harga berhenti dipakai setelah masa berlakunya lewat.**
+- **Sales tidak melihat harga beli.**
+
+## 6. Jebakan Umum & Rencana Darurat (Fallback)
+
+| Yang terjadi | Penyebab | Yang dilakukan |
+|---|---|---|
+| Pesanan memakai harga satuan | Tingkat harganya belum dicatat, atau kutipannya belum diverifikasi | Lengkapi kutipannya, klik **Verifikasi**, lalu periksa lagi pesanannya |
+| Pemasok menolak jumlah pesanannya | Jumlahnya di bawah MOQ | Lihat MOQ di kutipannya sebelum mengirim pesanan |
+| Produknya tidak ada di pilihan | Barang baru | Ajukan dulu lewat Kandidat Produk |
+| Harganya salah ketik dan sudah diverifikasi | Kutipannya terkunci | Klik **Buat Revisi**, perbaiki, lalu verifikasi lagi |
+| Pemasok membatalkan penawarannya | Stok atau kursnya berubah | Klik **Tarik** dan tulis alasannya |
+
+## 7. Checklist Selesai dengan Benar
+
+- [ ] Setiap tingkat harga punya baris sendiri.
+- [ ] MOQ, lama kirim, dan masa berlakunya terisi.
+- [ ] Harga di pesanan sama dengan tingkat jumlahnya.
+- [ ] Penjualan tahu di jumlah berapa harganya turun.

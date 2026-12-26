@@ -31,5 +31,11 @@ Hubungan modul SDM dengan bagian lain ClickERP, dan apa yang terjadi bila bagian
 | `hcm_attendance_anomaly_nudge` | Absensi sendiri perlu dibetulkan | Karyawannya |
 | `hcm_leave_pending_approval` | Cuti menunggu keputusan dua hari atau lebih | Penyetuju, atau penggantinya |
 | `hcm_asset_return_overdue` | Barang lewat tanggal kembali | Pemegangnya |
+| `hcm_payroll_anomaly_blocker` | Pay run tertahan kejanggalan yang harus dibetulkan | Petugas penggajian |
+| `hcm_commission_ready_review` | Komisi sebulan menunggu persetujuan | Penyetujunya |
+| `hcm_reimbursement_pending` | Klaim biaya menunggu tiga hari atau lebih | Penyetujunya |
+| `hcm_payslip_published` | Slip gaji baru tersedia; jumlahnya tidak disebut | Karyawannya |
+
+Semuanya diperiksa sekali sehari, dan satu kejadian menghasilkan satu kartu. Tombolnya hanya membuka layar atau membuat aktivitas setelah diklik. Tidak ada yang berjalan sendiri sampai mengubah data.
 
 Pesan ke luar tidak pernah terkirim sendiri dari aturan ini.

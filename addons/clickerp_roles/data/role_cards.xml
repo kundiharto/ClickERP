@@ -33,7 +33,7 @@
     </record>
     <record id="role_accountant" model="res.groups">
         <field name="role_area">Keuangan</field>
-        <field name="role_allow">Mencatat faktur, tagihan, pembayaran, bank, pajak, dan membaca laporan keuangan.</field>
+        <field name="role_allow">Mencatat faktur, tagihan, pembayaran, bank, pajak, dan membaca laporan keuangan. Mengirim Konfirmasi Order ke pelanggan.</field>
         <field name="role_deny">Mengubah bagan akun dan pengaturan pembukuan. Melihat gaji per orang.</field>
     </record>
     <record id="role_finance_manager" model="res.groups">

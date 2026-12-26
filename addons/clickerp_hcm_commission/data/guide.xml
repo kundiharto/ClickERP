@@ -24,7 +24,7 @@
         <field name="scope">record</field>
         <field name="domain">[('state', '=', 'draft')]</field>
         <field name="level">action</field>
-        <field name="title">Periksa, lalu kirim</field>
+        <field name="title">Komisi belum dikirim untuk diperiksa</field>
         <field name="body">Angkanya mengikuti faktur yang lunas sampai akhir bulan itu.</field>
         <field name="steps">Lihat pita kuning: yang masih perkiraan dipastikan Manajer Keuangan.
 Tambahkan baris penyesuaian bila perlu, dengan keterangannya.

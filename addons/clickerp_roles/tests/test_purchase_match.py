@@ -150,6 +150,7 @@ class TestPurchaseMatchException(MatchCommon):
     def test_10_batch_is_held_too(self):
         """Dibayar saat kebijakan masih menandai, lalu dimasukkan ke batch setelah kebijakan menahan."""
         self.company.match_policy = 'flag'
+        self.env['res.partner.bank'].create({'account_number': '5550007777', 'partner_id': self.vendor.id, 'bank_name': 'Bank Uji'})
         bill = self._held_bill()
         payment = self._pay(bill)
         batch = self.env['account.batch.payment'].browse(payment.action_clickerp_create_batch()['res_id'])

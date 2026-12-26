@@ -109,6 +109,43 @@ class TestBatch(TransactionCase):
         with self.assertRaises(UserError):
             inbound.action_generate_file()                           # file bank hanya untuk batch keluar
 
+    def _batch_without_account(self, name, export_format):
+        """Satu penerima punya rekening, satu lagi belum."""
+        partner = self.env['res.partner'].create({'name': name})
+        pays = self._pay(self._inv(self.vend[0], 300000, 'in_invoice')) | self._pay(self._inv(partner, 100000, 'in_invoice'))
+        batch = self.env['account.batch.payment'].browse(pays.action_clickerp_create_batch()['res_id'])
+        batch.export_format = export_format
+        return batch, partner, pays.filtered(lambda p: p.partner_id == partner)
+
+    def _account(self, partner, number):
+        return self.env['res.partner.bank'].create({'account_number': number, 'partner_id': partner.id, 'bank_name': 'Bank Uji'})
+
+    def test_file_with_an_empty_account_is_refused_by_name(self):
+        for export_format in ('csv', 'pain'):
+            batch = self._batch_without_account('Pemasok Tanpa Rekening', export_format)[0]
+            with self.assertRaisesRegex(UserError, 'Pemasok Tanpa Rekening') as error, self.cr.savepoint():
+                batch.validate_batch()
+            self.assertNotIn('Pemasok Batch 0', str(error.exception))
+            batch.invalidate_recordset()
+            self.assertEqual((batch.state, bool(batch.export_file)), ('draft', False))
+
+    def test_account_added_to_the_contact_is_used_right_away(self):
+        batch, partner, payment = self._batch_without_account('Pemasok Baru', 'csv')
+        account = self._account(partner, '77700011')
+        batch.validate_batch()
+        self.assertEqual(payment.partner_bank_id, account)
+        self.assertIn('77700011', batch.export_file.content.decode())
+
+    def test_two_accounts_are_never_guessed(self):
+        batch, partner, payment = self._batch_without_account('Pemasok Dua Rekening', 'csv')
+        self._account(partner, '77700021')
+        account = self._account(partner, '77700022')
+        with self.assertRaisesRegex(UserError, 'Pemasok Dua Rekening'), self.cr.savepoint():
+            batch.validate_batch()
+        payment.partner_bank_id = account
+        batch.validate_batch()
+        self.assertIn('77700022', batch.export_file.content.decode())
+
     # ------------------------------------------------------------------ jangan sampai terbayar dua kali
     def _sent(self, pays=None):
         batch = self.env['account.batch.payment'].browse((pays or self._outbound()).action_clickerp_create_batch()['res_id'])
