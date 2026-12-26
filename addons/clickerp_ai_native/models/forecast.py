@@ -175,24 +175,29 @@ class ClickerpForecast(models.AbstractModel):
         for product, week, qty in rows:
             per_product[product.id][fields.Date.to_date(week)] = qty
         out = []
-        for pid, data in per_product.items():
+        # Satu kumpulan, bukan satu per satu: stok semua produk dihitung database dalam beberapa kueri saja.
+        for product in self.env['product.product'].browse(per_product):
+            data = per_product[product.id]
             weeks = sorted(data)
             labels, values = self._fill(weeks, data, 'week')
             values = values[-12:]
             slope, _ = stats.linear_fit(values)
             rate_week = max(stats.ewma(values) + max(slope, 0) * 2, 0.0)
             rate = rate_week / 7.0
-            product = self.env['product.product'].browse(pid)
             available = product.virtual_available
             cover = stats.days_of_cover(available, rate)
             if math.isinf(cover):
                 continue
             target = rate * (lead + 30)
-            out.append({'product_id': pid, 'produk': product.display_name, 'stok_tersedia': round(available, 2),
+            out.append({'product_id': product.id, 'produk': '', 'stok_tersedia': round(available, 2),
                         'laju_harian': round(rate, 3), 'hari_cukup': round(cover, 1), 'lead_hari': lead,
                         'berisiko': cover < lead, 'saran_pesan': round(max(target - available, 0), 2)})
         out.sort(key=lambda r: r['hari_cukup'])
-        return out[:max(1, min(int(limit), 100))]
+        out = out[:max(1, min(int(limit), 100))]
+        names = {p.id: p.display_name for p in self.env['product.product'].browse(r['product_id'] for r in out)}
+        for row in out:
+            row['produk'] = names[row['product_id']]
+        return out
 
 
 # ---------------------------------------------------------------------- alat asisten AI

@@ -25,6 +25,9 @@ Klik angka di **Semua Metrik** untuk melihat dokumen pembentuknya. Dokumennya ha
 - Penawaran, pesanan, dan faktur dihitung menurut himpunan dokumennya masing-masing, jadi pengiriman atau pembayaran sebagian tidak menggandakan nilai.
 - Hasil dihitung untuk sales yang memegang pesanan **pada tanggal transaksinya** menurut Riwayat PJ. Faktur tidak punya riwayat, jadi memakai sales yang tertulis di faktur.
 - Tidak ada AI dalam perhitungan.
+- Layar menampilkan hasil terakhir beserta jamnya. Bila umurnya lebih dari 5 menit, hitungan baru berjalan di belakang dan angkanya berganti sendiri. **Perbarui** menghitung saat itu juga.
+- Hasil tersimpan per pengguna selama paling lama 7 hari. Perubahan hak, target, pengaturan, dan penguncian periode langsung berlaku.
+- Ekspor dan **Kunci Periode** selalu menghitung langsung, tidak memakai hasil tersimpan.
 
 Keadaan angka: **Data tidak tersedia** (belum ada datanya), **Belum didukung** (sumbernya belum ada atau belum diatur), **Estimasi**, dan **Perlu hak lihat biaya**. Keempatnya tidak pernah diganti dengan nol.
 
@@ -105,6 +108,7 @@ Laba kotor hanya untuk pemegang hak lihat biaya. Manajer Penjualan dan Direktur 
 | `models/report.py` | Menyusun hasil satu cakupan, menutup angka biaya |
 | `models/snapshot.py` | Penguncian, nomor, revisi |
 | `models/page.py`, `static/src/report` | Layar. Peramban tidak menghitung apa pun |
+| `models/cache.py` | Hasil layar yang disimpan sementara |
 | `models/export.py`, `report/report.xml` | Berkas |
 | `models/access.py` | Pemeriksaan hak |
 

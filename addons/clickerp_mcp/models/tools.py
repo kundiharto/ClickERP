@@ -217,7 +217,7 @@ def tool_open_tickets(env, args, ctx):
 def tool_today(env, args, ctx):
     if 'clickerp.insight' not in env:
         raise ToolError('Modul Insight belum terpasang.')
-    items = env['clickerp.insight'].get_feed()['items']
+    items = env['clickerp.insight'].get_feed(wait=True)['items']
     areas = _areas(ctx)
     if areas is not None:
         everything = ctx['conversation'].sudo().connection_id.free_search

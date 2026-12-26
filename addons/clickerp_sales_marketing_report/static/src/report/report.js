@@ -22,6 +22,49 @@ export class SalesReport extends WorkPerformance {
         return "clickerp.sales.report.page";
     }
 
+    /** Hasil terakhir tampil lebih dulu. Bila sudah lama, hitungan barunya berjalan di belakang lalu menggantikannya. */
+    fetch(fresh = false) {
+        const orm = fresh ? this.orm.silent : this.orm;
+        return orm.call(this.service, "view_page", [this.state.page, { ...this.state.params }, fresh]);
+    }
+
+    async load() {
+        await super.load();
+        if (this.state.data?.stale) {
+            this.renew();
+        }
+    }
+
+    async renew() {
+        const request = this.request;
+        this.state.renewing = request;
+        try {
+            const data = await this.fetch(true);
+            if (request === this.request) {
+                this.state.data = data;
+            }
+        } catch (e) {
+            if (request === this.request) {
+                this.notification.add(e?.data?.message || "Angka terbaru belum bisa dihitung. Yang tampil hasil terakhir.", { type: "warning" });
+            }
+        } finally {
+            if (this.state.renewing === request) {
+                this.state.renewing = 0;
+            }
+        }
+    }
+
+    get renewing() {
+        return Boolean(this.state.renewing) && this.state.renewing === this.request;
+    }
+
+    get updated() {
+        const at = new Date(`${this.state.data.updated_at.replace(" ", "T")}Z`);
+        const time = at.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+        const today = at.toDateString() === new Date().toDateString();
+        return today ? `Diperbarui pukul ${time}` : `Diperbarui ${at.toLocaleDateString("id-ID", { day: "numeric", month: "short" })}, ${time}`;
+    }
+
     /** Periode yang sedang dilihat ikut terbawa ke halaman lain. */
     get carried() {
         const { kind, year, number } = this.state.data?.period || {};

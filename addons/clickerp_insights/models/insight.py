@@ -226,11 +226,26 @@ class Insight(models.Model):
             hidden._withhold()
 
     @api.model
-    def _is_stale(self, user):
+    def _refreshed_at(self, user):
         raw = self.env['ir.config_parameter'].sudo().get_str(f'clickerp_insights.last_refresh.{user.id}')
-        if not raw:
+        return fields.Datetime.from_string(raw) if raw else None
+
+    @api.model
+    def _is_stale(self, user):
+        at = self._refreshed_at(user)
+        return not at or at < fields.Datetime.now() - timedelta(minutes=STALE_MINUTES)
+
+    @api.model
+    def _ensure_fresh(self, wait=False):
+        """Hitung ulang ringkasan pengguna ini bila perlu. Layar tidak menunggu: ia menampilkan hasil tersimpan, lalu meminta lagi dengan `wait`.
+        Pengguna yang belum pernah dihitung tetap ditunggu, supaya daftar kosong tidak terbaca sebagai “semua aman”. → masih usang?"""
+        user = self.env.user
+        if not self._is_stale(user):
+            return False
+        if not wait and self._refreshed_at(user):
             return True
-        return fields.Datetime.from_string(raw) < fields.Datetime.now() - timedelta(minutes=STALE_MINUTES)
+        self._refresh_for(user)
+        return False
 
     @api.model
     def _cron_refresh_all(self):
@@ -268,15 +283,19 @@ class Insight(models.Model):
         return out
 
     @api.model
-    def get_feed(self, force=False):
-        user = self.env.user
-        if force or self._is_stale(user):
+    def get_feed(self, force=False, wait=False):
+        """`stale`: isinya hasil terakhir yang tersimpan; panggil lagi dengan `wait` untuk hasil terbaru."""
+        user, stale = self.env.user, False
+        if force:
             self._refresh_for(user)
+        else:
+            stale = self._ensure_fresh(wait)
         mine = [('user_id', '=', user.id), ('state', 'in', SHOWN)]
         if force:
             self.env['clickerp.insight.engine'].sudo()._recheck(self.sudo().search([*mine, ('res_id', '!=', False)], limit=100))
         items = sorted(self.search(mine)._uncovered(), key=lambda i: (SEVERITY_ORDER[i.severity], i.rank if i.res_id else 99, -i.amount, i.id))
         return {
+            'stale': stale,
             'items': [{
                 'id': i.id, 'code': i.code, 'title': i.title, 'body': i.body or '', 'severity': i.severity,
                 'res_model': i.res_model, 'domain': i.domain or [], 'count': i.count, 'prompt': i.prompt or '',

@@ -101,6 +101,33 @@ class TestForecast(TransactionCase):
         self.assertTrue(mine[0]['berisiko'])
         self.assertGreater(mine[0]['saran_pesan'], 0)
 
+    def test_05b_stock_cover_reads_all_products_together(self):
+        """Jumlah kueri tidak ikut tumbuh bersama jumlah produk: rekapan ini dibuka setiap hari."""
+        wh = self.env['stock.warehouse'].search([('company_id', '=', self.env.company.id)], limit=1)
+        customers = self.env.ref('stock.stock_location_customers')
+
+        def sold(count):
+            products = self.env['product.product'].create([{'name': f'Barang Banyak {i}', 'is_storable': True, 'type': 'consu'} for i in range(count)])
+            for product in products:
+                self.env['stock.quant']._update_available_quantity(product, wh.lot_stock_id, 10)
+            moves = self.env['stock.move'].create([{'product_id': p.id, 'product_uom_qty': 5, 'location_id': wh.lot_stock_id.id, 'location_dest_id': customers.id} for p in products])
+            moves._action_confirm()
+            moves.quantity = 5
+            moves.picked = True
+            moves._action_done()
+
+        def queries():
+            self.env.flush_all()
+            self.env.invalidate_all()
+            before = self.env.cr.sql_log_count
+            self.F.stock_cover(5)
+            return self.env.cr.sql_log_count - before
+        sold(3)
+        queries()   # pengisian cache pendaftaran pertama tidak dihitung
+        few = queries()
+        sold(40)
+        self.assertLess(queries() - few, 40, 'tambahan 40 produk tidak boleh menambah satu kueri per produk')
+
     def test_06_ai_tools_registered_and_respect_access(self):
         conv = self.env['clickerp.ai.conversation'].create({})
         for tool, args in (('forecast_cashflow', {}), ('stock_cover', {}), ('payment_profile', {}),

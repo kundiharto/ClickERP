@@ -78,9 +78,8 @@ class InsightWorkspace(models.AbstractModel):
         params = params if isinstance(params, dict) else {}
         if page not in ('inbox', 'priority', 'history', 'analytics'):
             page = 'inbox'
-        if page in ('inbox', 'priority') and (params.get('scope') or 'mine') == 'mine' and self.env['clickerp.insight'].sudo()._is_stale(self.env.user):
-            self.env['clickerp.insight']._refresh_for(self.env.user)
-        return {'page': page, **self._frame(params), **getattr(self, f'_page_{page}')(params)}
+        stale = page in ('inbox', 'priority') and (params.get('scope') or 'mine') == 'mine' and self.env['clickerp.insight']._ensure_fresh(wait=bool(params.get('wait')))
+        return {'page': page, 'stale': stale, **self._frame(params), **getattr(self, f'_page_{page}')(params)}
 
     @api.model
     def _page_inbox(self, params):

@@ -162,6 +162,24 @@ class TestInsights(TransactionCase):
         self.assertEqual(feed['counts']['critical'], sev.count('critical'))
         self.assertTrue({'id', 'title', 'body', 'res_model', 'domain', 'prompt'} <= set(feed['items'][0]))
 
+    def test_stored_feed_is_shown_first_and_renewed_after(self):
+        """Layar tidak menunggu hitungan ulang: hasil terakhir tampil, ditandai usang, lalu diminta lagi."""
+        mine = self.Insight.with_user(self.admin)
+        self.env['ir.config_parameter'].sudo().search([('key', '=', f'clickerp_insights.last_refresh.{self.admin.id}')]).unlink()
+        self.assertFalse(mine.get_feed()['stale'], 'yang belum pernah dihitung langsung dihitung')
+        self._stale_so()
+        old = fields.Datetime.to_string(fields.Datetime.now() - timedelta(hours=1))
+        self.env['ir.config_parameter'].sudo().set_str(f'clickerp_insights.last_refresh.{self.admin.id}', old)
+        with patch.object(type(self.Insight), '_refresh_for', side_effect=AssertionError('tidak boleh menghitung')):
+            feed = mine.get_feed()
+            page = self.env['clickerp.insight.workspace'].with_user(self.admin).get_page('inbox')
+        self.assertTrue(feed['stale'] and page['stale'])
+        self.assertNotIn('stale_quotations', [i['code'] for i in feed['items']])
+        feed = mine.get_feed(wait=True)
+        self.assertFalse(feed['stale'])
+        self.assertIn('stale_quotations', [i['code'] for i in feed['items']])
+        self.assertFalse(self.env['clickerp.insight.workspace'].with_user(self.admin).get_page('inbox')['stale'])
+
     def test_cron_runs(self):
         self._stale_so()
         self.Insight._cron_refresh_all()

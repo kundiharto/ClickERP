@@ -267,7 +267,7 @@ Dipanggil lewat ORM dengan hak pengguna sendiri.
 
 | Metode | Hasil |
 |---|---|
-| `clickerp.insight.get_feed(force)` | Daftar lampu; bentuk lamanya dipertahankan |
+| `clickerp.insight.get_feed(force, wait)` | Daftar lampu; bentuk lamanya dipertahankan. Hasil yang lebih tua dari 10 menit tetap dikirim dengan `stale`, dan layar memanggil lagi dengan `wait` di belakang |
 | `clickerp.insight.dismiss()` · `snooze(days)` · `ignore(reason)` · `reopen()` · `mark_seen()` | Keputusan penerima |
 | `clickerp.insight.workspace.get_page(page, params)` | `inbox`, `priority`, `history`, atau `analytics` |
 | `clickerp.insight.workspace.get_detail(id)` | Isi panel satu rekomendasi |
