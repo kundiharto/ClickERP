@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="activity_order_confirm" model="mail.activity.type">
+        <field name="name">Konfirmasi Order</field>
+        <field name="icon">fact_check</field>
+        <field name="delay_count">0</field>
+        <field name="res_model">sale.order</field>
+    </record>
+    <record id="template_order_confirm" model="clickerp.wa.template">
+        <field name="name">Konfirmasi Order</field>
+        <field name="binding_id" ref="clickerp_wa_hub.binding_sale"/>
+        <field name="message_category">transactional</field>
+        <field name="recipient_role">customer</field>
+        <field name="condition_facts">stage=quotation,intent=order_confirm</field>
+        <field name="priority">30</field>
+        <field name="required_vars">nomor,rincian,total_lengkap</field>
+        <field name="optional_fallbacks">nama=Bapak/Ibu
+ekspedisi=kami informasikan menyusul
+alamat_kirim=mohon dilengkapi</field>
+        <field name="smart_link_scope">portal</field>
+        <field name="body">{{salam}}, {{nama}}.
+
+Kami dari {{perusahaan}} ingin mengonfirmasi pesanan Anda sesuai penawaran *{{nomor}}*:
+
+*Produk*
+{{rincian}}
+
+*Total:* {{total_lengkap}}
+*Ekspedisi:* {{ekspedisi}}
+
+*Alamat pengiriman*
+{{alamat_kirim}}
+
+Mohon balas *YA* bila data di atas sudah benar, dan kami segera mengirimkan invoicenya. Balas *TIDAK* bila masih ada yang perlu direvisi.
+
+Anda juga dapat menyetujuinya di sini: {{tautan}}
+
+Terima kasih,
+{{pengirim}}, {{perusahaan}}</field>
+    </record>
+</odoo>

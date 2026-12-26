@@ -39,6 +39,12 @@
      "Buat Faktur",
      "Kirim",
      "Kirim Faktur PRO FORMA",
+     "Pelanggan Setuju",
+     "Perlu Direvisi",
+     "Kirim Konfirmasi Order",
+     "Kirim Ulang Konfirmasi",
+     "Minta Penagihan",
+     "Lewati Konfirmasi Order",
      "Konfirmasi",
      "Kirim WA",
      "Ajukan Persetujuan",
@@ -182,6 +188,12 @@
      "Buat Faktur",
      "Kirim",
      "Kirim Faktur PRO FORMA",
+     "Pelanggan Setuju",
+     "Perlu Direvisi",
+     "Kirim Konfirmasi Order",
+     "Kirim Ulang Konfirmasi",
+     "Minta Penagihan",
+     "Lewati Konfirmasi Order",
      "Konfirmasi",
      "Kirim WA",
      "Ajukan Persetujuan",
@@ -214,6 +226,12 @@
      "Buat Faktur",
      "Kirim",
      "Kirim Faktur PRO FORMA",
+     "Pelanggan Setuju",
+     "Perlu Direvisi",
+     "Kirim Konfirmasi Order",
+     "Kirim Ulang Konfirmasi",
+     "Minta Penagihan",
+     "Lewati Konfirmasi Order",
      "Konfirmasi",
      "Kirim WA",
      "Ajukan Persetujuan",
@@ -292,7 +310,7 @@
   },
   "files": {
    "addons/clickerp_helpdesk/models/ticket.py": "689de1a2c2e0dbd0",
-   "addons/clickerp_roles/security/ir.access.csv": "f1c96ddecd760fbe"
+   "addons/clickerp_roles/security/ir.access.csv": "527d4ed23c691441"
   }
  },
  "E2E-L2-01": {
@@ -375,6 +393,7 @@
      "Hitung Ulang Slip",
      "Validasi",
      "Bayar",
+     "Kirim Slip lewat Email",
      "Setel ke Draf",
      "Tandai Belum Dibayar",
      "Waktu Kerja",
@@ -524,7 +543,13 @@
      "Balikkan Entri",
      "Nota Kredit",
      "Batalkan Entry",
-     "Batal"
+     "Batal",
+     "Reset ke Draft",
+     "Kunci",
+     "Minta Pembatalan",
+     "Muat Ulang Data",
+     "Digitalisasi Dokumen",
+     "Order Perbaikan"
     ]
    },
    "clickerp_sale_control.menu_exception": {
@@ -605,6 +630,12 @@
      "Buat Faktur",
      "Kirim",
      "Kirim Faktur PRO FORMA",
+     "Pelanggan Setuju",
+     "Perlu Direvisi",
+     "Kirim Konfirmasi Order",
+     "Kirim Ulang Konfirmasi",
+     "Minta Penagihan",
+     "Lewati Konfirmasi Order",
      "Konfirmasi",
      "Kirim WA",
      "Ajukan Persetujuan",
@@ -637,6 +668,12 @@
      "Buat Faktur",
      "Kirim",
      "Kirim Faktur PRO FORMA",
+     "Pelanggan Setuju",
+     "Perlu Direvisi",
+     "Kirim Konfirmasi Order",
+     "Kirim Ulang Konfirmasi",
+     "Minta Penagihan",
+     "Lewati Konfirmasi Order",
      "Konfirmasi",
      "Kirim WA",
      "Ajukan Persetujuan",
@@ -672,7 +709,7 @@
   "files": {
    "addons/clickerp_quotation/models/stock_status.py": "fc496a2863764e02",
    "addons/clickerp_sale_control/models/exception.py": "45dcd5b89ad4f8f6",
-   "docs/modul/penjualan-layanan.md": "9e106404b966331a"
+   "docs/modul/penjualan-layanan.md": "ee77df44bc1f30b0"
   }
  },
  "E2E-L3-02": {
@@ -948,7 +985,13 @@
      "Balikkan Entri",
      "Nota Kredit",
      "Batalkan Entry",
-     "Batal"
+     "Batal",
+     "Reset ke Draft",
+     "Kunci",
+     "Minta Pembatalan",
+     "Muat Ulang Data",
+     "Digitalisasi Dokumen",
+     "Order Perbaikan"
     ]
    },
    "clickerp_insights.menu_inbox": {
@@ -1047,6 +1090,12 @@
      "Buat Faktur",
      "Kirim",
      "Kirim Faktur PRO FORMA",
+     "Pelanggan Setuju",
+     "Perlu Direvisi",
+     "Kirim Konfirmasi Order",
+     "Kirim Ulang Konfirmasi",
+     "Minta Penagihan",
+     "Lewati Konfirmasi Order",
      "Konfirmasi",
      "Kirim WA",
      "Ajukan Persetujuan",
@@ -1099,7 +1148,7 @@
   "files": {
    "addons/clickerp_currency_rate/__manifest__.py": "123234f725a9c19b",
    "addons/clickerp_insights/models/insight_rules.py": "5258958173da86fb",
-   "docs/modul/penjualan-layanan.md": "9e106404b966331a"
+   "docs/modul/penjualan-layanan.md": "ee77df44bc1f30b0"
   }
  },
  "E2E-L3-04": {
@@ -1133,7 +1182,13 @@
      "Balikkan Entri",
      "Nota Kredit",
      "Batalkan Entry",
-     "Batal"
+     "Batal",
+     "Reset ke Draft",
+     "Kunci",
+     "Minta Pembatalan",
+     "Muat Ulang Data",
+     "Digitalisasi Dokumen",
+     "Order Perbaikan"
     ]
    },
    "account.menu_action_move_out_refund_type": {
@@ -1164,7 +1219,13 @@
      "Balikkan Entri",
      "Nota Kredit",
      "Batalkan Entry",
-     "Batal"
+     "Batal",
+     "Reset ke Draft",
+     "Kunci",
+     "Minta Pembatalan",
+     "Muat Ulang Data",
+     "Digitalisasi Dokumen",
+     "Order Perbaikan"
     ]
    },
    "clickerp_quality.menu_quality_alert": {
@@ -1212,6 +1273,12 @@
      "Buat Faktur",
      "Kirim",
      "Kirim Faktur PRO FORMA",
+     "Pelanggan Setuju",
+     "Perlu Direvisi",
+     "Kirim Konfirmasi Order",
+     "Kirim Ulang Konfirmasi",
+     "Minta Penagihan",
+     "Lewati Konfirmasi Order",
      "Konfirmasi",
      "Kirim WA",
      "Ajukan Persetujuan",
@@ -1610,7 +1677,13 @@
      "Balikkan Entri",
      "Nota Kredit",
      "Batalkan Entry",
-     "Batal"
+     "Batal",
+     "Reset ke Draft",
+     "Kunci",
+     "Minta Pembatalan",
+     "Muat Ulang Data",
+     "Digitalisasi Dokumen",
+     "Order Perbaikan"
     ]
    },
    "base.menu_action_res_users": {
@@ -1670,6 +1743,7 @@
      "Hitung Ulang Slip",
      "Validasi",
      "Bayar",
+     "Kirim Slip lewat Email",
      "Setel ke Draf",
      "Tandai Belum Dibayar",
      "Waktu Kerja",
@@ -1791,6 +1865,12 @@
      "Buat Faktur",
      "Kirim",
      "Kirim Faktur PRO FORMA",
+     "Pelanggan Setuju",
+     "Perlu Direvisi",
+     "Kirim Konfirmasi Order",
+     "Kirim Ulang Konfirmasi",
+     "Minta Penagihan",
+     "Lewati Konfirmasi Order",
      "Konfirmasi",
      "Kirim WA",
      "Ajukan Persetujuan",
@@ -1823,6 +1903,12 @@
      "Buat Faktur",
      "Kirim",
      "Kirim Faktur PRO FORMA",
+     "Pelanggan Setuju",
+     "Perlu Direvisi",
+     "Kirim Konfirmasi Order",
+     "Kirim Ulang Konfirmasi",
+     "Minta Penagihan",
+     "Lewati Konfirmasi Order",
      "Konfirmasi",
      "Kirim WA",
      "Ajukan Persetujuan",
@@ -1872,7 +1958,13 @@
      "Balikkan Entri",
      "Nota Kredit",
      "Batalkan Entry",
-     "Batal"
+     "Batal",
+     "Reset ke Draft",
+     "Kunci",
+     "Minta Pembatalan",
+     "Muat Ulang Data",
+     "Digitalisasi Dokumen",
+     "Order Perbaikan"
     ]
    },
    "clickerp_account_reports.menu_report_aged_payable": {
@@ -2013,6 +2105,12 @@
      "Buat Faktur",
      "Kirim",
      "Kirim Faktur PRO FORMA",
+     "Pelanggan Setuju",
+     "Perlu Direvisi",
+     "Kirim Konfirmasi Order",
+     "Kirim Ulang Konfirmasi",
+     "Minta Penagihan",
+     "Lewati Konfirmasi Order",
      "Konfirmasi",
      "Kirim WA",
      "Ajukan Persetujuan",
@@ -2101,7 +2199,13 @@
      "Balikkan Entri",
      "Nota Kredit",
      "Batalkan Entry",
-     "Batal"
+     "Batal",
+     "Reset ke Draft",
+     "Kunci",
+     "Minta Pembatalan",
+     "Muat Ulang Data",
+     "Digitalisasi Dokumen",
+     "Order Perbaikan"
     ]
    },
    "clickerp_field_service.menu_fsm_route": {
@@ -2205,6 +2309,12 @@
      "Buat Faktur",
      "Kirim",
      "Kirim Faktur PRO FORMA",
+     "Pelanggan Setuju",
+     "Perlu Direvisi",
+     "Kirim Konfirmasi Order",
+     "Kirim Ulang Konfirmasi",
+     "Minta Penagihan",
+     "Lewati Konfirmasi Order",
      "Konfirmasi",
      "Kirim WA",
      "Ajukan Persetujuan",
@@ -2220,7 +2330,7 @@
    "addons/clickerp_field_service/models/task.py": "858431bc7703aac5",
    "addons/clickerp_helpdesk/models/ticket.py": "689de1a2c2e0dbd0",
    "addons/clickerp_marketing_automation/models/campaign.py": "e4186094f3d0ea35",
-   "docs/modul/penjualan-layanan.md": "9e106404b966331a"
+   "docs/modul/penjualan-layanan.md": "ee77df44bc1f30b0"
   }
  },
  "FIN-L1-01": {
@@ -2254,7 +2364,13 @@
      "Balikkan Entri",
      "Nota Kredit",
      "Batalkan Entry",
-     "Batal"
+     "Batal",
+     "Reset ke Draft",
+     "Kunci",
+     "Minta Pembatalan",
+     "Muat Ulang Data",
+     "Digitalisasi Dokumen",
+     "Order Perbaikan"
     ]
    }
   },
@@ -2430,7 +2546,13 @@
      "Balikkan Entri",
      "Nota Kredit",
      "Batalkan Entry",
-     "Batal"
+     "Batal",
+     "Reset ke Draft",
+     "Kunci",
+     "Minta Pembatalan",
+     "Muat Ulang Data",
+     "Digitalisasi Dokumen",
+     "Order Perbaikan"
     ]
    }
   },
@@ -2719,6 +2841,7 @@
      "Bayar",
      "Perbarui Slip Gaji",
      "Cetak",
+     "Kirim lewat Email",
      "Tandai Belum Dibayar",
      "Setel ke Draf",
      "Batalkan",
@@ -3216,7 +3339,13 @@
      "Catat Lot",
      "Tandai Selesai",
      "Opsi",
-     "Blokir"
+     "Blokir",
+     "Buat Peringatan Mutu",
+     "Minta Perawatan",
+     "Tambah Komponen",
+     "Tambah By-product",
+     "Ubah Rute",
+     "Perbarui Instruksi"
     ]
    },
    "mrp.menu_mrp_production_action": {
@@ -3305,7 +3434,13 @@
      "Catat Lot",
      "Tandai Selesai",
      "Opsi",
-     "Blokir"
+     "Blokir",
+     "Buat Peringatan Mutu",
+     "Minta Perawatan",
+     "Tambah Komponen",
+     "Tambah By-product",
+     "Ubah Rute",
+     "Perbarui Instruksi"
     ]
    },
    "maintenance.menu_m_request_form": {
@@ -3911,6 +4046,12 @@
      "Buat Faktur",
      "Kirim",
      "Kirim Faktur PRO FORMA",
+     "Pelanggan Setuju",
+     "Perlu Direvisi",
+     "Kirim Konfirmasi Order",
+     "Kirim Ulang Konfirmasi",
+     "Minta Penagihan",
+     "Lewati Konfirmasi Order",
      "Konfirmasi",
      "Kirim WA",
      "Ajukan Persetujuan",
@@ -4065,6 +4206,12 @@
      "Buat Faktur",
      "Kirim",
      "Kirim Faktur PRO FORMA",
+     "Pelanggan Setuju",
+     "Perlu Direvisi",
+     "Kirim Konfirmasi Order",
+     "Kirim Ulang Konfirmasi",
+     "Minta Penagihan",
+     "Lewati Konfirmasi Order",
      "Konfirmasi",
      "Kirim WA",
      "Ajukan Persetujuan",
@@ -4130,6 +4277,12 @@
      "Buat Faktur",
      "Kirim",
      "Kirim Faktur PRO FORMA",
+     "Pelanggan Setuju",
+     "Perlu Direvisi",
+     "Kirim Konfirmasi Order",
+     "Kirim Ulang Konfirmasi",
+     "Minta Penagihan",
+     "Lewati Konfirmasi Order",
      "Konfirmasi",
      "Kirim WA",
      "Ajukan Persetujuan",
@@ -4143,7 +4296,7 @@
   },
   "files": {
    "addons/clickerp_quotation/models/discount_wizard.py": "fab4f312753737e0",
-   "addons/clickerp_quotation/models/price_hold.py": "fa3dc6bc0739df9f",
+   "addons/clickerp_quotation/models/price_hold.py": "2d477bba55cff1c6",
    "addons/clickerp_quotation/models/revision.py": "de83ec2376294761"
   }
  },
@@ -4172,6 +4325,12 @@
      "Buat Faktur",
      "Kirim",
      "Kirim Faktur PRO FORMA",
+     "Pelanggan Setuju",
+     "Perlu Direvisi",
+     "Kirim Konfirmasi Order",
+     "Kirim Ulang Konfirmasi",
+     "Minta Penagihan",
+     "Lewati Konfirmasi Order",
      "Konfirmasi",
      "Kirim WA",
      "Ajukan Persetujuan",
@@ -4184,7 +4343,7 @@
    }
   },
   "files": {
-   "addons/clickerp_quotation/models/price_hold.py": "fa3dc6bc0739df9f",
+   "addons/clickerp_quotation/models/price_hold.py": "2d477bba55cff1c6",
    "addons/clickerp_sale_control/models/sale_order.py": "95bc52fe987e5f09"
   }
  },
@@ -4287,6 +4446,12 @@
      "Buat Faktur",
      "Kirim",
      "Kirim Faktur PRO FORMA",
+     "Pelanggan Setuju",
+     "Perlu Direvisi",
+     "Kirim Konfirmasi Order",
+     "Kirim Ulang Konfirmasi",
+     "Minta Penagihan",
+     "Lewati Konfirmasi Order",
      "Konfirmasi",
      "Kirim WA",
      "Ajukan Persetujuan",
@@ -4299,8 +4464,8 @@
    }
   },
   "files": {
-   "addons/clickerp_quotation/models/price_hold.py": "fa3dc6bc0739df9f",
-   "docs/modul/penjualan-layanan.md": "9e106404b966331a"
+   "addons/clickerp_quotation/models/price_hold.py": "2d477bba55cff1c6",
+   "docs/modul/penjualan-layanan.md": "ee77df44bc1f30b0"
   }
  },
  "SLB-L3-04": {
@@ -4325,8 +4490,8 @@
    }
   },
   "files": {
-   "addons/clickerp_wa_hub/models/access.py": "976cc4a16802b0ca",
-   "addons/clickerp_wa_hub/models/inbox.py": "ba07753f634a80f2"
+   "addons/clickerp_wa_hub/models/access.py": "5aaae881cc196605",
+   "addons/clickerp_wa_hub/models/inbox.py": "d49720f97777e9eb"
   }
  },
  "SLP-L1-01": {

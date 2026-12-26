@@ -11,7 +11,7 @@ INBOX_TYPES = [('sales_user', 'Nomor Sales'), ('cs_shared', 'CS Bersama'), ('fin
 SCOPE = {
     'sales_user': (['sale.order', 'crm.lead', 'res.partner', 'pi.inquiry'], ['negotiation', 'transactional']),
     'cs_shared': (['sale.order', 'res.partner', 'clickerp.helpdesk.ticket', 'pi.supplier.quotation'], ['negotiation', 'transactional']),
-    'finance': (['account.move'], ['transactional']),
+    'finance': (['account.move', 'sale.order'], ['transactional']),
     'hr': (['hr.applicant'], ['transactional', 'negotiation']),
     'system_erp': (['sale.order', 'account.move', 'generic'], ['transactional', 'marketing']),
 }

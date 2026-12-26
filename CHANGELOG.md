@@ -8,6 +8,7 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Baru**
 
+- **Konfirmasi Order sebelum pesanan dikonfirmasi.** Sales mengklik **Minta Penagihan**, Keuangan mencocokkan datanya, lalu mengirimnya ke pelanggan lewat WhatsApp, email, atau keduanya. Pesannya tersusun sendiri dari pesanan, dan tombol **Konfirmasi** baru tampil setelah pelanggan setuju atau menandatangani di portal. Bawaannya mati; belum dicoba dengan nomor WhatsApp dan server email sungguhan. [Panduan](docs/modul/penjualan-layanan.md#konfirmasi-order)
 - **Kebijakan Penggajian.** Satu menu untuk aturan perusahaan Anda sendiri: lembur, terlambat, tidak hadir, uang makan dan transpor, tanggal tutup absensi, dan slip lewat email. Aturannya bisa berbeda per departemen, jabatan, atau orang, dan **Coba Hitung** memperlihatkan hasilnya sebelum diberlakukan. Slip gaji tidak berubah sampai Anda mengklik **Berlakukan**. Baru diuji dengan data contoh; minta konsultan memeriksa aturannya dulu. [Panduan](docs/modul/sdm.md#kebijakan-penggajian)
 - **Lembur diajukan karyawan dan disetujui atasannya.** Yang dibayar adalah jam yang disetujui dan benar-benar ada di absensi. Tidak ada yang bisa menyetujui lemburnya sendiri. [Panduan](docs/modul/sdm.md#kebijakan-penggajian)
 - **Slip gaji lewat email sebagai PDF bersandi.** Satu klik di pay run, dan yang datanya belum lengkap disebutkan namanya. Perlu server email keluar; belum dicoba lewat server email sungguhan. [Panduan](docs/modul/sdm.md#kebijakan-penggajian)

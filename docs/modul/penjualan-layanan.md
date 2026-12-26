@@ -8,6 +8,7 @@ Mengelola hubungan pelanggan setelah kontak pertama: langganan, kampanye, tiket,
 |---|---|
 | [Penawaran](#penawaran) | Surat penawaran bermerek perusahaan dengan identitas salesperson. |
 | [Kendali Penjualan](#kendali-penjualan) | Termin, uang muka, dan minimum pesanan di luar standar menunggu persetujuan. |
+| [Konfirmasi Order](#konfirmasi-order) | Data pesanan dicocokkan dan disetujui pelanggan sebelum pesanan dikonfirmasi. |
 | [Laporan Penjualan](#laporan-penjualan) | Target, hasil per sales, dan laporan bulanan dari dokumen yang sudah ada. |
 | [Langganan](#langganan) | Penjualan berulang dengan penagihan otomatis. |
 | [Otomasi pemasaran](#otomasi-pemasaran) | Kampanye bercabang yang berjalan sendiri menurut perilaku pelanggan. |
@@ -168,6 +169,50 @@ Penawaran baru langsung terisi termin dan DP standar, jadi penawaran biasa tidak
 - Penawaran ber-DP yang ditandatangani pelanggan di portal menunggu pembayaran, jadi sales yang mengonfirmasinya bila DP ditransfer langsung.
 - Tagihan pekerjaan lapangan yang sudah selesai, bagian paket, hadiah promo, dan ongkos kirim tidak diperiksa.
 - Daftar penyetuju berlaku di semua perusahaan yang dapat dibuka orang itu.
+
+## Konfirmasi Order
+
+`clickerp_order_confirm` — Data pesanan dicocokkan dan disetujui pelanggan sebelum pesanan dikonfirmasi.
+
+**Letak:** Penjualan ▸ Pesanan ▸ Konfirmasi Order · Akuntansi ▸ Pelanggan ▸ Konfirmasi Order · aturannya di Penjualan ▸ Konfigurasi ▸ Kendali Penjualan
+
+**Yang perlu disiapkan**
+
+Bawaannya mati. Di **Kendali Penjualan**, bagian **Konfirmasi Order**, pilih pesanan mana yang wajib: semua, atau hanya di atas nilai tertentu. Sisanya boleh dibiarkan:
+
+| Pengaturan | Kegunaan |
+|---|---|
+| Petugas | Yang mencocokkan, mengirim, dan mencatat jawaban. Kosong berarti semua staf Keuangan. |
+| Kirim Lewat | WhatsApp, email, atau keduanya. Petugas tetap bisa menggantinya setiap kali mengirim. |
+| Pelanggan Menyetujui di Portal | Setelah petugas memeriksa, atau kapan saja. |
+| Langsung Konfirmasi Pesanan | Pesanan langsung terkonfirmasi begitu petugas mencatat “Pelanggan Setuju”. |
+| Ingatkan Setelah | Berapa hari menunggu jawaban sebelum petugas diingatkan. 0 berarti tidak diingatkan. |
+| Boleh Melewati | Orang yang dapat mengonfirmasi tanpa jawaban pelanggan, dengan alasan. |
+
+Pelanggan yang tidak memerlukannya dikecualikan lewat **Tanpa Konfirmasi Order** di kontaknya. Pesanan yang sudah punya nomor PO pelanggan juga dapat dikecualikan.
+
+**Cara memakai**
+
+1. **Sales** memilih ekspedisi, lalu mengklik **Minta Penagihan** di penawarannya. Isinya terkunci dan petugas mendapat tugas.
+2. **Petugas** mencocokkan barang, harga, dan alamat kirim, lalu mengklik **Kirim Konfirmasi Order**. Pesannya sudah tersusun dari pesanan itu: barang dan jumlah, Ready atau Indent, total, ekspedisi, dan alamat. Yang belum lengkap disebutkan sebelum dikirim.
+3. Petugas memilih **WhatsApp**, **email**, atau **keduanya**. Bila WhatsApp dan email tidak dapat dipakai, pilih **Disampaikan sendiri**, salin teksnya, dan kirim dari ponsel.
+4. Setelah pelanggan menjawab, petugas mengklik **Pelanggan Setuju** atau **Perlu Direvisi**. Tombol **Konfirmasi** baru tampil setelah pelanggan setuju.
+
+Pelanggan yang menandatangani di portal tidak perlu dicatat lagi: pesanannya langsung terkonfirmasi.
+
+**Aturannya**
+
+- Yang disetujui adalah isi yang dikirim. Bila barang, harga, ekspedisi, atau alamat kirimnya berubah sesudah itu, konfirmasinya gugur dan harus dikirim ulang.
+- Petugas dapat mengirim WhatsApp dari nomor Keuangan untuk pesanan yang sedang ia konfirmasi saja, walaupun pelanggannya dipegang sales lain.
+- Mode **Uji Coba** WhatsApp tidak pernah dihitung sebagai terkirim.
+- Hanya administrator yang dapat menentukan petugas dan siapa yang boleh melewati.
+
+**Batasan saat ini**
+
+- Jawaban YA atau TIDAK tidak ditafsirkan otomatis. Petugas diberi tahu ada balasan, membacanya, lalu mencatatnya.
+- Tautan portal baru ikut terkirim setelah ClickERP punya alamat publik. Sebelum itu, pesannya tetap lengkap tanpa tautan.
+- Belum dicoba dengan nomor WhatsApp dan server email sungguhan.
+- Pesanan yang dikonfirmasi sistem, misalnya dari langganan atau toko online, tidak ditahan.
 
 ## Laporan Penjualan
 

@@ -33,7 +33,7 @@ Jangan klik **Kirim** pada kontak yang memakai alamat email sungguhan.
 
 5. Setelah disetujui, klik **Lihat Perubahan** untuk membandingkan dengan versi yang dipegang pelanggan.
 6. Klik **Kirim**. Versi baru tercatat, dan versi lama tidak bisa disetujui lagi.
-7. Bila pelanggan menawar lagi, ulangi dari langkah 1. Setelah sepakat, klik **Konfirmasi**.
+7. Bila pelanggan menawar lagi, ulangi dari langkah 1. Setelah sepakat, klik **Konfirmasi**. Bila **Konfirmasi Order** diaktifkan, tombol itu baru tampil setelah Anda mengklik **Minta Penagihan** dan pelanggan menyetujui datanya.
 
 ## 5. Aturan & Guardrail di Balik Layar
 

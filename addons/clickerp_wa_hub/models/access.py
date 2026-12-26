@@ -60,7 +60,7 @@ class WaAccess(models.AbstractModel):
         out['owner'] = owner
         if not owner or owner == user:
             out['authority'] = 'own'
-        elif binding.free_group_ids & user.all_group_ids:
+        elif binding.free_group_ids & user.all_group_ids or self._in_charge(user, record):
             out['authority'] = 'free'
         elif self._delegations(user, owner):
             out['authority'] = 'delegate'
@@ -68,6 +68,16 @@ class WaAccess(models.AbstractModel):
             return deny('document_owner', env._('Dokumen ini milik %s. Minta delegasi aktif kepada Manajer Penjualan atau Pengelola WhatsApp.', owner.name))
         out['ok'] = True
         return out
+
+    @api.model
+    def _in_charge(self, user, record):
+        """Petugas yang sedang mengerjakan dokumen ini walau bukan penanggung jawabnya. Bawaannya tidak ada; modul lain melengkapi."""
+        return False
+
+    @api.model
+    def _departments(self, user, record):
+        """Jenis nomor departemen yang didahulukan bila pengguna tidak punya nomor sendiri."""
+        return DEPARTMENTS.get(record._name, DEFAULT_DEPARTMENTS)
 
     @api.model
     def _delegations(self, user, owner):
@@ -128,7 +138,7 @@ class WaAccess(models.AbstractModel):
         category = category or document['binding'].default_category or 'transactional'
         Permission = env['clickerp.wa.inbox.permission']
         inboxes = Permission._current(user).inbox_id
-        wanted = DEPARTMENTS.get(record._name, DEFAULT_DEPARTMENTS)
+        wanted = self._departments(user, record)
         options, denied = [], []
         for inbox in inboxes:
             result = self._evaluate(user, record, inbox, category, document=document, **limits)

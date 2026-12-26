@@ -38,3 +38,4 @@ from . import test_work_queue
 from . import test_auto_work
 from . import test_templates
 from . import test_quality_hold
+from . import test_order_confirm_flow

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_confirm_send_form" model="ir.ui.view">
+        <field name="name">clickerp.order.confirm.send.form</field>
+        <field name="model">clickerp.order.confirm.send</field>
+        <field name="arch" type="xml">
+            <form string="Kirim Konfirmasi Order">
+                <field name="wa_problem" invisible="1"/><field name="email_problem" invisible="1"/><field name="wa_dry_run" invisible="1"/>
+                <field name="inbox_ids" invisible="1"/><field name="link_available" invisible="1"/><field name="rendered_body" invisible="1"/>
+                <div class="alert alert-warning" role="alert" invisible="not checks">
+                    <strong>Periksa dulu sebelum mengirim</strong>
+                    <field name="checks" nolabel="1" class="d-block mb-0"/>
+                </div>
+                <group>
+                    <group>
+                        <field name="partner_id" string="Pelanggan" options="{'no_open': True}"/>
+                        <field name="channel" widget="radio"/>
+                    </group>
+                    <group>
+                        <field name="phone" invisible="channel not in ('whatsapp', 'both')" placeholder="Misalnya 0812 3456 7890"/>
+                        <field name="inbox_id" invisible="channel not in ('whatsapp', 'both') or not inbox_id" options="{'no_open': True, 'no_create': True}"/>
+                        <field name="email" invisible="channel not in ('email', 'both')"/>
+                        <field name="subject" invisible="channel not in ('email', 'both')"/>
+                        <field name="include_link" invisible="not link_available"/>
+                    </group>
+                </group>
+                <div class="alert alert-danger" role="alert" invisible="not wa_problem or channel not in ('whatsapp', 'both')">
+                    <strong>WhatsApp belum dapat dipakai.</strong> <field name="wa_problem" nolabel="1" class="d-block mb-0"/>
+                </div>
+                <div class="alert alert-info" role="alert" invisible="not wa_problem or channel in ('whatsapp', 'both')">
+                    WhatsApp belum dapat dipakai untuk pesanan ini, jadi dipilihkan jalur lain. <field name="wa_problem" nolabel="1" class="d-block mb-0"/>
+                </div>
+                <div class="alert alert-warning" role="alert" invisible="wa_problem or not wa_dry_run or channel not in ('whatsapp', 'both')">
+                    WhatsApp masih mode Uji Coba. Pesannya dicatat, tetapi tidak dikirim ke pelanggan.
+                </div>
+                <div class="alert alert-danger" role="alert" invisible="not email_problem or channel not in ('email', 'both')">
+                    <field name="email_problem" nolabel="1" class="d-block mb-0"/>
+                </div>
+                <div class="alert alert-info" role="alert" invisible="channel != 'self'">
+                    Salin teks di bawah dan kirim dari ponsel Anda, atau bacakan lewat telepon. Lalu klik “Tandai Sudah Disampaikan”.
+                </div>
+                <separator string="Isi Pesan"/>
+                <field name="body" nolabel="1"/>
+                <footer>
+                    <button name="action_send" type="object" string="Kirim" class="btn-primary" data-hotkey="q" invisible="channel == 'self'"/>
+                    <button name="action_send" type="object" string="Tandai Sudah Disampaikan" class="btn-primary" data-hotkey="q" invisible="channel != 'self'"/>
+                    <button special="cancel" string="Tutup" class="btn-secondary" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="view_confirm_answer_form" model="ir.ui.view">
+        <field name="name">clickerp.order.confirm.answer.form</field>
+        <field name="model">clickerp.order.confirm.answer</field>
+        <field name="arch" type="xml">
+            <form string="Catatan Konfirmasi Order">
+                <field name="kind" invisible="1"/>
+                <p invisible="kind != 'revision'">Tulis yang diminta pelanggan. Sales diberi tahu, lalu mengubahnya lewat “Buat Revisi”.</p>
+                <p invisible="kind != 'bypassed'">Pesanan langsung dikonfirmasi tanpa jawaban pelanggan. Alasan dan nama Anda tercatat di riwayat.</p>
+                <field name="note" nolabel="1" placeholder="Misalnya: jumlahnya jadi 3 unit"/>
+                <footer>
+                    <button name="action_save" type="object" string="Simpan" class="btn-primary" data-hotkey="q" invisible="kind != 'revision'"/>
+                    <button name="action_save" type="object" string="Konfirmasi Pesanan" class="btn-primary" data-hotkey="q" invisible="kind != 'bypassed'"/>
+                    <button special="cancel" string="Batal" class="btn-secondary" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

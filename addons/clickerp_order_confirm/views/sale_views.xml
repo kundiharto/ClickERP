@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form" model="ir.ui.view">
+        <field name="name">sale.order.form.clickerp.order.confirm</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="clickerp_sale_control.view_order_form"/>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <field name="order_confirm_hold" invisible="1"/><field name="order_confirm_state" invisible="1"/><field name="order_confirm_id" invisible="1"/>
+                <field name="order_confirm_handler" invisible="1"/><field name="order_confirm_bypasser" invisible="1"/>
+            </xpath>
+            <!-- Konfirmasi tampil lagi begitu pelanggan setuju; server memeriksanya juga -->
+            <xpath expr="//header/button[@id='action_confirm']" position="attributes"><attribute name="invisible" add="order_confirm_hold" separator=" or "/></xpath>
+            <xpath expr="//header/button[@name='action_confirm' and not(@id)]" position="attributes"><attribute name="invisible" add="order_confirm_hold" separator=" or "/></xpath>
+            <xpath expr="//header/button[@id='action_confirm']" position="before">
+                <button name="action_order_confirm_yes" type="object" string="Pelanggan Setuju" class="btn-primary"
+                        invisible="not order_confirm_hold or order_confirm_state != 'sent' or not order_confirm_handler"/>
+                <button name="action_order_confirm_no" type="object" string="Perlu Direvisi"
+                        invisible="not order_confirm_hold or order_confirm_state != 'sent' or not order_confirm_handler"/>
+                <button name="action_order_confirm_send" type="object" string="Kirim Konfirmasi Order" class="btn-primary"
+                        invisible="not order_confirm_hold or state != 'sent' or order_confirm_state != 'requested' or not order_confirm_handler"/>
+                <button name="action_order_confirm_send" type="object" string="Kirim Ulang Konfirmasi"
+                        invisible="not order_confirm_hold or state != 'sent' or order_confirm_state != 'sent' or not order_confirm_handler"/>
+                <button name="action_order_confirm_request" type="object" string="Minta Penagihan" class="btn-primary"
+                        invisible="not id or not order_confirm_hold or state != 'sent' or order_confirm_state in ('requested', 'sent')"/>
+                <button name="action_order_confirm_request" type="object" string="Minta Penagihan"
+                        invisible="not id or not order_confirm_hold or state != 'draft' or quote_hold_note or control_note"/>
+                <button name="action_order_confirm_bypass" type="object" string="Lewati Konfirmasi Order" invisible="not id or not order_confirm_hold or not order_confirm_bypasser"/>
+            </xpath>
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-info" role="alert" invisible="not order_confirm_hold or order_confirm_state != 'sent' or order_confirm_problem or order_confirm_replied">
+                    Konfirmasi Order sudah dikirim. Menunggu jawaban pelanggan.
+                </div>
+                <div class="alert alert-success" role="alert" invisible="not order_confirm_hold or order_confirm_state != 'sent' or order_confirm_problem or not order_confirm_replied">
+                    Pelanggan membalas Konfirmasi Order pada <field name="order_confirm_replied" class="d-inline"/>. Baca jawabannya, lalu catat.
+                </div>
+                <div class="alert alert-danger" role="alert" invisible="not order_confirm_hold or not order_confirm_problem">
+                    <strong>Konfirmasi Order tidak sampai ke pelanggan.</strong> <field name="order_confirm_problem" class="d-block mb-0"/>
+                </div>
+                <div class="alert alert-warning" role="alert" invisible="not order_confirm_hold or order_confirm_state != 'revision'">
+                    <strong>Pelanggan minta direvisi.</strong> <field name="order_confirm_note" class="d-block mb-0"/>
+                </div>
+            </xpath>
+            <xpath expr="//group[@name='partner_details']/field[@name='partner_shipping_id']" position="after">
+                <field name="expedition_id" placeholder="Misalnya: TIKI" options="{'no_open': True}" readonly="state == 'cancel' or locked"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="%(action_confirmation)d" type="action" class="oe_stat_button" icon="fact_check" invisible="not order_confirm_id"
+                        context="{'search_default_open': 0, 'search_default_order_id': id}" groups="sales_team.group_sale_salesman,account.group_account_invoice,account.group_account_readonly">
+                    <field name="order_confirm_state" string="Konfirmasi Order" widget="statinfo"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_order_search" model="ir.ui.view">
+        <field name="name">sale.order.search.clickerp.order.confirm</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_sales_order_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <filter name="order_confirm_requested" string="Konfirmasi Order Perlu Dikirim" domain="[('order_confirm_id.state', '=', 'requested')]"/>
+                <filter name="order_confirm_waiting" string="Menunggu Jawaban Pelanggan" domain="[('order_confirm_id.state', '=', 'sent')]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

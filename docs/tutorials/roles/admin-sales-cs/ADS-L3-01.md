@@ -61,7 +61,7 @@ Dua admin mencatatnya. Gudang menyiapkan dua kiriman, dan kelebihannya baru keta
 2. Bila belum ada, buat penawarannya dan isi nomor PO persis seperti di dokumen.
 3. Bila muncul pita peringatan, buka pesanan yang disebut dan bandingkan barang serta jumlahnya.
 4. **Bila PO-nya memang sama:** klik **Batal** di dokumen yang baru.
-5. **Bila memang kiriman kedua:** bedakan nomornya, misalnya dengan menambahkan "kiriman 2", lalu klik **Konfirmasi**.
+5. **Bila memang kiriman kedua:** bedakan nomornya, misalnya dengan menambahkan "kiriman 2", lalu klik **Konfirmasi**. Bila **Konfirmasi Order** diaktifkan, tombol itu baru tampil setelah Anda mengklik **Minta Penagihan** dan pelanggan menyetujui datanya.
 6. Bila keduanya terlanjur dikonfirmasi dan belum terkirim, klik **Batal** di pesanan yang lebih baru. Surat jalannya ikut batal.
 
 > **Estafet ke Gudang:** sebutkan nomor surat jalan yang dibatalkan, terutama bila barangnya sudah disiapkan.

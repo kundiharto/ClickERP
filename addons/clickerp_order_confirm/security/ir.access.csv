@@ -1,0 +1,11 @@
+id,name,model_id,group_id/id,operation,domain
+access_confirmation_sales,order.confirmation.sales,clickerp.order.confirmation,sales_team.group_sale_salesman,r,"[('order_id', 'access', 'read')]"
+access_confirmation_finance,order.confirmation.finance,clickerp.order.confirmation,account.group_account_invoice,r,
+access_confirmation_readonly,order.confirmation.readonly,clickerp.order.confirmation,account.group_account_readonly,r,
+access_confirmation_company,order.confirmation.company,clickerp.order.confirmation,,crud,"[('company_id', 'in', company_ids)]"
+access_expedition_user,expedition.user,clickerp.expedition,base.group_user,r,
+access_expedition_sales,expedition.sales,clickerp.expedition,sales_team.group_sale_salesman,cru,
+access_expedition_finance,expedition.finance,clickerp.expedition,account.group_account_invoice,cru,
+access_expedition_manager,expedition.manager,clickerp.expedition,sales_team.group_sale_manager,crud,
+access_confirm_send_user,order.confirm.send.user,clickerp.order.confirm.send,base.group_user,cru,"[('create_uid', '=', user.id)]"
+access_confirm_answer_user,order.confirm.answer.user,clickerp.order.confirm.answer,base.group_user,cru,"[('create_uid', '=', user.id)]"
