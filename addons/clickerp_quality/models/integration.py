@@ -63,6 +63,32 @@ class StockPicking(models.Model):
                     p=picking.name, c=', '.join(pending.mapped('title'))))
         return super().button_validate()
 
+    def _pre_action_done_hook(self):
+        res = super()._pre_action_done_hook()
+        failed = self.quality_check_ids._fail_unsettled() if res is True else False
+        if not failed:
+            return res
+        sending = failed.filtered(lambda c: 'customer' in c._fail_lines().location_dest_id.mapped('usage'))
+        if sending and not self.env.user.has_group('clickerp_quality.group_quality_manager'):
+            raise UserError(self.env._(
+                'Pengiriman %(p)s ditahan karena gagal pemeriksaan mutu: %(c)s. Ganti barangnya lalu klik “Periksa Ulang”, atau minta Manajer Mutu melepasnya.',
+                p=', '.join(sending.picking_id.mapped('name')), c=', '.join(sending.mapped('title'))))
+        return failed._fail_window()
+
+    quality_fail_note = fields.Char(compute='_compute_quality_fail_note', string='Barang Gagal Pemeriksaan')
+
+    @api.depends('state', 'quality_check_ids.quality_state', 'quality_check_ids.required', 'quality_check_ids.fail_action')
+    def _compute_quality_fail_note(self):
+        for p in self:
+            failed = p.quality_check_ids.filtered(lambda c: c.required and c.quality_state == 'fail' and not c.fail_action)
+            p.quality_fail_note = False
+            if failed and p.state not in ('done', 'cancel'):
+                titles = ', '.join(failed.mapped('title'))
+                p.quality_fail_note = self.env._(
+                    'Gagal pemeriksaan: %s. Pengiriman ditahan sampai barangnya diganti dan diperiksa ulang, atau dilepas Manajer Mutu.', titles
+                ) if p.location_dest_id.usage == 'customer' else self.env._(
+                    'Gagal pemeriksaan: %s. Klik “Validasi”, lalu isi jumlah yang gagal; jumlah itu masuk karantina dan sisanya masuk stok.', titles)
+
     def action_open_quality_checks(self):
         self.ensure_one()
         self._create_quality_checks()
@@ -85,6 +111,29 @@ class MrpProduction(models.Model):
 
     def _quality_hold_checks(self):
         return self.workorder_ids._quality_hold_checks()
+
+    quality_fail_note = fields.Char(compute='_compute_quality_fail_note', string='Barang Gagal Pemeriksaan')
+
+    @api.depends('state', 'quality_check_ids.quality_state', 'quality_check_ids.required', 'quality_check_ids.fail_action')
+    def _compute_quality_fail_note(self):
+        for mo in self:
+            failed = mo.quality_check_ids.filtered(lambda c: c.required and c.quality_state == 'fail' and not c.fail_action)
+            mo.quality_fail_note = failed and mo.state not in ('done', 'cancel') and self.env._(
+                'Gagal pemeriksaan: %s. Saat order diselesaikan, isi jumlah yang gagal; jumlah itu masuk karantina dan sisanya masuk stok.',
+                ', '.join(failed.mapped('title')))
+
+    def pre_button_mark_done(self):
+        res = super().pre_button_mark_done()
+        failed = self.workorder_ids.sudo().filtered(lambda w: w.state != 'cancel').quality_check_ids.filtered(
+            lambda c: c.required and c.quality_state == 'fail') if res is True else False
+        if not failed:
+            return res
+        for mo in failed.production_id.with_env(self.env):   # jumlah jadi belum tentu sudah tertulis di baris barangnya, mis. dari pemindai
+            moves = mo.move_finished_ids.filtered(lambda m: m.product_id == mo.product_id and m.state not in ('done', 'cancel'))
+            if len(moves) == 1 and mo.uom_id.compare(moves.quantity, mo.qty_producing - mo.qty_produced):
+                moves._set_quantity_done(mo.qty_producing - mo.qty_produced)
+        failed = failed.with_env(self.env)._fail_unsettled()
+        return failed._fail_window() if failed else res
 
     def _button_mark_done_sanity_checks(self):
         # Diperiksa di awal, sebelum jendela konsumsi/backorder; work order yang sudah selesai pun tetap harus diperiksa.
@@ -137,7 +186,7 @@ class MrpWorkorder(models.Model):
             self.env['clickerp.quality.check'].sudo().create(vals)
 
     def _quality_hold_checks(self):
-        """Pemeriksaan wajib yang belum dilakukan. Hasil Gagal tidak menahan: peringatan mutunya sudah dibuat."""
+        """Pemeriksaan wajib yang belum dilakukan. Hasil Gagal ditahan belakangan, saat barangnya akan masuk stok."""
         self._create_quality_checks()
         return self.sudo().filtered(lambda w: w.state != 'cancel').quality_check_ids.filtered(lambda c: c.required and c.quality_state == 'none')
 
@@ -185,7 +234,7 @@ class MrpWorkorder(models.Model):
 
     def _sf_pending_required(self):
         pending = super()._sf_pending_required()
-        # pemeriksaan mutu yang gagal tidak menghalangi (peringatan sudah dibuat); yang belum diperiksa menghalangi
+        # langkah yang gagal boleh ditutup (peringatan sudah dibuat, barangnya ditahan saat order diselesaikan); yang belum diperiksa menghalangi
         return pending.filtered(lambda r: not (r.check_id and r.state == 'fail'))
 
 

@@ -2,7 +2,7 @@
     'name': 'ClickERP — AI Inti',
     'summary': 'Kotak perintah AI: bertanya ke data, mengusulkan tindakan, dan mengeksekusi setelah disetujui',
     'description': 'Lapisan alat terhadap ORM dengan hak pengguna (tanpa sudo), persetujuan manusia untuk setiap perubahan, dan log audit.',
-    'version': '20.0.0.1.0',
+    'version': '20.0.0.1.1',
     'category': 'Productivity',
     'author': 'ClickERP',
     'license': 'LGPL-3',

@@ -59,6 +59,12 @@ class HrEmployee(models.Model):
         for emp in self:
             emp.payslip_count = counts.get(emp.id, 0)
 
+    def _has_payslip(self, date_from, date_to):
+        self.ensure_one()
+        return bool(self.env['hr.payslip'].sudo().search_count([
+            ('employee_id', '=', self.id), ('state', '!=', 'cancel'), ('refund_of_id', '=', False),
+            ('date_from', '<=', date_to), ('date_to', '>=', date_from)], limit=1))
+
     def action_open_payslips(self):
         self.ensure_one()
         return {'type': 'ir.actions.act_window', 'name': self.env._('Slip Gaji'), 'res_model': 'hr.payslip',

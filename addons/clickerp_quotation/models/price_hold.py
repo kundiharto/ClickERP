@@ -1,11 +1,14 @@
 """Batas harga di penawaran: baris di bawah batas ditahan saat dikirim atau dikonfirmasi sampai diskonnya disetujui.
 
 Batasnya dihitung mesin harga yang sama dengan Inquiry. Harga yang sudah lolos saat dikirim tidak ditahan lagi saat dikonfirmasi,
-meskipun biaya naik sesudahnya: pelanggan memegang penawaran yang sah."""
+meskipun biaya naik sesudahnya: pelanggan memegang penawaran yang sah.
+
+Setelah pesanan dikonfirmasi, yang ditahan hanya perubahan yang menambah risiko dibanding isi sebelumnya. Jalan keluarnya tetap “Ajukan Diskon”."""
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
+from odoo.tools.misc import formatLang
 
-from odoo.addons.clickerp_pi_core.models.util import internal, is_internal
+from odoo.addons.clickerp_pi_core.models.util import INTERNAL, internal, is_internal
 from odoo.addons.clickerp_pi_pricing.lib.calculator import D, override_tier
 
 LINE_TERMS = {'product_id', 'product_uom_qty', 'product_uom_id', 'price_unit', 'discount', 'tax_ids'}
@@ -29,8 +32,8 @@ class SaleOrderLine(models.Model):
                     and not self._is_delivery() and not ('is_reward_line' in self._fields and self.is_reward_line)
                     and self.product_uom_qty > 0 and self.price_unit >= 0)
 
-    def _quote_limit(self, price=None):
-        """Nilai satu harga bersih (mata uang penawaran, dasar yang sama dengan Harga Satuan) terhadap batasnya.
+    def _quote_limit(self, price=None, qty=None):
+        """Nilai satu harga bersih (mata uang penawaran, dasar yang sama dengan Harga Satuan) terhadap batasnya. `qty` kosong = jumlah di baris.
 
         `tier` kosong = boleh langsung. Bila batas tidak dapat dihitung, pembandingnya daftar harga dan penyetujunya tingkat tertinggi."""
         self.ensure_one()
@@ -40,7 +43,7 @@ class SaleOrderLine(models.Model):
         Service = self.env['pi.pricing.service'].sudo()
         source = self.env['pi.inquiry.line'].sudo().search([('sale_line_id', '=', line.id)], limit=1) if line.id else self.env['pi.inquiry.line'].sudo()
         ctx = Service._context(
-            line.product_id.product_tmpl_id, line.product_uom_qty, line.product_uom_id, company, partner=order.partner_id,
+            line.product_id.product_tmpl_id, line.product_uom_qty if qty is None else qty, line.product_uom_id, company, partner=order.partner_id,
             payment_term=order.payment_term_id, priority=source.inquiry_id.priority or '0', inquiry=source.inquiry_id, addons=source.pricing_addon_ids)
         res = Service._calculate(ctx)
         # Batas dihitung sebelum PPN; Harga Satuan bisa sudah memuat pajak.
@@ -72,6 +75,17 @@ class SaleOrderLine(models.Model):
                 held |= line
         return held
 
+    def _quote_change_is_safe(self, old):
+        """Benar bila baris pesanan terkonfirmasi ini tidak lebih berisiko daripada isinya sebelum diubah (`old`)."""
+        self.ensure_one()
+        if not old or not old['checked'] or (self.product_id, self.product_uom_id) != (old['product'], old['uom']):
+            return False
+        if self.currency_id.compare_amounts(self._quote_net_price(), old['price']) < 0:
+            return False
+        change = self.product_uom_id.compare(self.product_uom_qty, old['qty'])
+        # Jumlah yang berkurang menaikkan batasnya. Yang sejak awal sudah di bawah batas tidak ditahan lagi karenanya.
+        return not change or change < 0 and self._quote_limit(old['price'], old['qty'])['below']
+
     # ------------------------------------------------------------------ CRUD
     def _quote_guard_cleared(self, vals_list):
         if any(vals.get('quote_cleared_price') for vals in vals_list) and not is_internal(self.env):
@@ -80,7 +94,12 @@ class SaleOrderLine(models.Model):
     @api.model_create_multi
     def create(self, vals_list):
         self._quote_guard_cleared(vals_list)
-        return super().create(vals_list)
+        lines = super().create(vals_list)
+        before = lines.order_id._confirmed_before()
+        for state in before.values():
+            state['lines'] = {line_id: old for line_id, old in state['lines'].items() if line_id not in lines._ids}
+        lines.order_id._check_confirmed_change(before)
+        return lines
 
     def write(self, vals):
         self._quote_guard_cleared([vals])
@@ -89,9 +108,12 @@ class SaleOrderLine(models.Model):
                 name in vals and (l[name].id if l._fields[name].type == 'many2one' else l[name]) != vals[name]
                 for name in ('product_id', 'product_uom_id', 'product_uom_qty')))
             super(SaleOrderLine, changed.sudo()).write({'quote_cleared_price': 0.0})
+        if not LINE_TERMS & set(vals):
+            return super().write(vals)
+        before = self.order_id._confirmed_before()
         result = super().write(vals)
-        if LINE_TERMS & set(vals):
-            self.order_id._sync_discounts()
+        self.order_id._check_confirmed_change(before)
+        self.order_id._sync_discounts()
         return result
 
     def unlink(self):
@@ -131,10 +153,11 @@ class SaleOrder(models.Model):
     # ------------------------------------------------------------------ penahan
     def _quote_held_lines(self):
         self.ensure_one()
+        return self.order_line._quote_held() if self._quote_hold_on() else self.order_line.browse()
+
+    def _quote_hold_on(self):
         layout = self.env['clickerp.quotation.layout']._for(self.company_id)
-        if self._quote_from_finished_work():
-            return self.order_line.browse()
-        return self.order_line._quote_held() if not layout or layout.hold_below_limit else self.order_line.browse()
+        return (not layout or layout.hold_below_limit) and not self._quote_from_finished_work()
 
     def _quote_from_finished_work(self):
         """Tagihan tugas layanan lapangan: pekerjaannya sudah selesai, jadi tidak ada penawaran yang perlu ditahan."""
@@ -170,12 +193,61 @@ class SaleOrder(models.Model):
         self._quote_check_hold()
         return super().action_confirm()
 
+    # ------------------------------------------------------------------ setelah dikonfirmasi
+    def _confirmed_fields(self):
+        """Isian pesanan yang perubahannya diperiksa. Titik sambung untuk pemeriksaan lain."""
+        return ORDER_TERMS
+
+    def _confirmed_before(self):
+        """{pesanan: isinya sekarang} untuk pesanan terkonfirmasi yang akan diubah pengguna internal. Kode sistem (`sudo`) tidak diperiksa."""
+        if self.env.su or self.env.context.get('confirmed_change') is INTERNAL or not self.env.user._is_internal():
+            return {}
+        return {order: order._confirmed_state() for order in self if order.state == 'sale'}
+
+    def _confirmed_state(self):
+        self.ensure_one()
+        return {'partner': self.partner_id, 'currency': self.currency_id, 'lines': {line.id: {
+            'checked': line._quote_price_checked(), 'product': line.product_id, 'uom': line.product_uom_id, 'qty': line.product_uom_qty,
+            'price': line._quote_net_price()} for line in self.order_line}}
+
+    def _check_confirmed_change(self, before):
+        for order in self.filtered(lambda o: o in before and o.state == 'sale'):
+            message = order._confirmed_hold_message(before[order])
+            if message:
+                raise UserError(message)
+            order._log_price_changes(before[order])
+
+    def _confirmed_hold_message(self, before):
+        """Alasan perubahan pada pesanan terkonfirmasi ini belum boleh disimpan. Titik sambung untuk pemeriksaan lain."""
+        self.ensure_one()
+        if not self._quote_hold_on():
+            return False
+        same_deal = (self.partner_id, self.currency_id) == (before['partner'], before['currency'])
+        held = self.order_line.filtered(lambda l: not (same_deal and l._quote_change_is_safe(before['lines'].get(l.id))))._quote_held()
+        if not held:
+            return False
+        return self.env._('Harga di bawah batas: %s. Pesanan ini sudah dikonfirmasi, jadi harganya hanya dapat turun lewat “Ajukan Diskon”. '
+                          'Untuk barang baru atau jumlah lain, simpan dulu dengan harga normal, lalu ajukan diskonnya.',
+                          ', '.join(dict.fromkeys(held.product_id.mapped('name'))))
+
+    def _log_price_changes(self, before):
+        self.ensure_one()
+        for line in self.order_line:
+            old = before['lines'].get(line.id)
+            if old and old['checked'] and line.product_id == old['product'] and self.currency_id == before['currency'] \
+                    and self.currency_id.compare_amounts(line._quote_net_price(), old['price']):
+                money = [formatLang(self.env, value, currency_obj=self.currency_id) for value in (old['price'], line._quote_net_price())]
+                self.message_post(body=self.env._('Harga %(p)s diubah: %(a)s → %(b)s.', p=line.product_id.name, a=money[0], b=money[1]))
+
     def write(self, vals):
         if vals.get('state') == 'sent':
             self._quote_check_hold(states=('draft', 'cancel'))
         elif vals.get('state') == 'sale':   # impor dan panggilan langsung tidak lewat `action_confirm`
             self._quote_check_hold()
-        result = super().write(vals)
+        before = self._confirmed_before() if self._confirmed_fields() & set(vals) else {}
+        # Baris diperiksa sekali setelah semuanya tersimpan, bukan di tengah penyimpanan.
+        result = super(SaleOrder, self.with_context(confirmed_change=INTERNAL) if before else self).write(vals)
+        self._check_confirmed_change(before)
         if vals.get('state') == 'sent':
             for line in self.sudo().order_line.filtered(lambda l: l._quote_price_checked()):
                 internal(line).write({'quote_cleared_price': line._quote_net_price()})
@@ -193,6 +265,25 @@ class SaleOrder(models.Model):
                 request._invalidate()
 
     # ------------------------------------------------------------------ mengajukan
+    def _discount_lines(self):
+        """Baris yang harganya masih dapat diturunkan. Baris pesanan yang sudah difakturkan diurus lewat nota kredit."""
+        return self.order_line.filtered(lambda l: l._quote_price_checked() and not (l.state == 'sale' and l.sudo().qty_invoiced))
+
+    def _discount_blocker(self):
+        """Alasan diskon belum dapat diajukan sekarang; False bila boleh."""
+        self.ensure_one()
+        if self.state == 'cancel':
+            return self.env._('Diskon tidak dapat diajukan karena sudah dibatalkan.')
+        if self.state == 'sale' and self.locked:
+            return self.env._('Pesanan ini terkunci. Buka kuncinya dulu, lalu ajukan diskonnya.')
+        if self.sudo().discount_pending:
+            return self.env._('Pengajuan diskon untuk penawaran ini masih menunggu keputusan. Tarik dulu bila ingin mengubahnya.')
+        if not self._discount_lines():
+            if self.order_line.filtered(lambda l: l._quote_price_checked()):
+                return self.env._('Semua baris sudah difakturkan. Potongan sesudah faktur dibuat lewat nota kredit.')
+            return self.env._('Tambahkan produk berharga ke penawaran lebih dulu.')
+        return False
+
     def action_request_discount(self):
         self.ensure_one()
         return self.env['clickerp.quotation.discount.wizard']._open(self)

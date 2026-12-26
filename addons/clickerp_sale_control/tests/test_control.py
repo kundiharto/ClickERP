@@ -368,3 +368,57 @@ class TestSaleControl(PricingCommon):
         self.assertEqual(titles(), ['Penawaran sudah di tangan pelanggan'])
         self.order.action_quote_revise()
         self.assertEqual(titles(), ['Revisi siap dikirim ulang'])
+
+    # ------------------------------------------------------------------ setelah pesanan dikonfirmasi
+    def ask_term(self, order, term, reason='Pelanggan minta mundur'):
+        wizard = self.env['clickerp.sale.exception.wizard'].with_user(self.seller).browse(order.with_user(self.seller).action_request_exception()['res_id'])
+        with Form(wizard) as form:
+            form.payment_term_id = term
+            form.reason_note = reason
+        wizard.action_submit()
+        return order.exception_ids.sorted('id')[-1]
+
+    def test_40_confirmed_longer_term_is_held(self):
+        self.order.action_confirm()
+        for vals in ({'payment_term_id': self.term60.id}, {'prepayment_percent': 0.05}):
+            with self.assertRaisesRegex(UserError, 'Ajukan Termin'), self.cr.savepoint():
+                self.order.write(vals)
+        self.assertEqual(self.order.payment_term_id, self.term30)
+        self.order.write({'payment_term_id': False})
+        self.assertFalse(self.order.payment_term_id, 'lebih cepat lunas tidak menambah risiko')
+        self.order.write({'payment_term_id': self.term30.id, 'client_order_ref': 'PO-2'})
+
+    def test_41_confirmed_order_already_riskier_can_still_be_edited(self):
+        """Standar diperketat sesudah konfirmasi: isi lain tetap bisa diubah, hanya termin yang tidak boleh makin panjang."""
+        self.order.action_confirm()
+        self.control.payment_term_id = self.env['account.payment.term'].create({'name': 'Tunai uji'})
+        self.order.write({'client_order_ref': 'PO-3', 'payment_term_id': self.term30.id})
+        self.order.order_line.product_uom_qty = 2
+        with self.assertRaisesRegex(UserError, 'Ajukan Termin'):
+            self.order.payment_term_id = self.term60
+
+    def test_42_confirmed_term_request_applies(self):
+        self.order.action_confirm()
+        request = self.ask_term(self.order, self.term60)
+        self.assertEqual((request.state, request.term_days, self.order.payment_term_id), ('pending', 60, self.term30))
+        self.assertIn('pelunasan 60 hari, standarnya 30 hari', request.summary)
+        with self.assertRaisesRegex(UserError, 'orang lain'):
+            request.decide('approve')
+        request.with_user(self.boss).decide('approve')
+        self.assertEqual((request.state, self.order.payment_term_id, self.order.state), ('approved', self.term60, 'sale'))
+        self.assertNotIn('siap dikirim', ' '.join(self.order.message_ids.mapped('body')))
+
+    def test_43_confirmed_term_request_refused_or_stale(self):
+        self.order.action_confirm()
+        request = self.ask_term(self.order, self.term60)
+        request.with_user(self.boss).decide('reject', 'Masih menunggak')
+        self.assertEqual(self.order.payment_term_id, self.term30)
+        request = self.ask_term(self.order, self.term60)
+        self.assertIn('menunggu keputusan', self.order.control_note)
+        self.order.order_line.product_uom_qty = 5
+        self.assertEqual(request.state, 'invalidated', 'nilainya naik sejak diajukan')
+        with self.assertRaisesRegex(UserError, 'tidak perlu persetujuan'):
+            self.ask_term(self.order, self.term30)
+        self.order.sudo().action_lock()
+        with self.assertRaisesRegex(UserError, 'terkunci'):
+            self.order.action_request_exception()

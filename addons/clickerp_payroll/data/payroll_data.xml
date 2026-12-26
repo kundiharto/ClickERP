@@ -98,6 +98,11 @@
             <field name="description">Ada karyawan dengan lebih dari satu slip gaji pada periode yang tumpang tindih.</field>
             <field name="check_key">duplicate</field><field name="color_class">danger</field><field name="sequence">40</field>
         </record>
+        <record id="warning_left_unpaid" model="hr.payroll.warning">
+            <field name="name">Karyawan Keluar Belum Punya Slip</field>
+            <field name="description">Gaji bulan terakhirnya belum dibuat. Klik “Tambah Karyawan” di pay run bulan itu; bila tidak muncul, isi dulu tanggal akhir kontraknya.</field>
+            <field name="check_key">left_unpaid</field><field name="color_class">danger</field><field name="sequence">35</field>
+        </record>
         <record id="warning_leave_modified" model="hr.payroll.warning">
             <field name="name">Slip Gaji Perlu Dikoreksi</field>
             <field name="description">Cuti disetujui setelah slip gaji divalidasi.</field>

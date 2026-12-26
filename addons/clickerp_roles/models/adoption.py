@@ -17,6 +17,9 @@ class PurchaseOrder(models.Model):
     def _approval_date(self):
         return fields.Date.context_today(self, self.date_order) if self.date_order else super()._approval_date()
 
+    def _approval_items(self):
+        return {str(line.product_id.id): line.product_id.display_name for line in self.order_line if line.product_id}
+
     def button_confirm(self):
         self._approval_check()
         return super().button_confirm()
@@ -38,6 +41,11 @@ class BatchPayment(models.Model):
             return [(payment.amount, payment.currency_id) for payment in self.payment_ids]
         return super()._approval_parts(gate)
 
+    def _approval_items(self):
+        # Penerima beserta rekeningnya: mengganti rekening tujuan sesudah disetujui sama berbahayanya dengan menaikkan nilainya.
+        return {f'{payment.partner_id.id}:{payment.partner_bank_id.id or 0}': ' '.join(filter(None, [
+            payment.partner_id.display_name, payment.partner_bank_id.account_number])) for payment in self.payment_ids}
+
     def action_generate_file(self):
         self._approval_check()
         return super().action_generate_file()
@@ -49,6 +57,11 @@ class PayslipRun(models.Model):
 
     def _approval_applicable(self):
         return self.state == 'draft'
+
+    def _approval_content(self):
+        # Gerbangnya tanpa nominal, jadi total gaji bersih dan karyawannya dicatat di sini.
+        return {**super()._approval_content(), 'totals': {str(self.company_id.currency_id.id): self.total_net},
+                'items': {str(slip.employee_id.id): slip.employee_id.name for slip in self.slip_ids}}
 
     def action_validate(self):
         self._approval_check()
@@ -70,6 +83,9 @@ class Eco(models.Model):
 
     def _approval_applicable(self):
         return self.state not in ('done', 'cancel')
+
+    def _approval_items(self):
+        return {f'{line.product_id.id}:{line.product_qty}': line.product_id.display_name for line in self.new_bom_id.bom_line_ids}
 
     def action_apply(self):
         self._approval_check()

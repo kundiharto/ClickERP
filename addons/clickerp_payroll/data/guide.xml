@@ -47,8 +47,8 @@ Banyak karyawan? Lebih mudah lewat Pay Run.</field>
         <field name="sequence">10</field>
         <field name="title">Batch slip masih draf</field>
         <field name="body">Semua slip di dalamnya belum divalidasi.</field>
-        <field name="steps">Klik “Tambah Karyawan” bila belum lengkap, lalu “Hitung Ulang Slip”.
-Periksa, lalu “Validasi”.</field>
+        <field name="steps">Klik “Tambah Karyawan” bila belum lengkap, lalu “Hitung Ulang Slip”. Karyawan yang keluar bulan ini ikut masuk walau sudah diarsipkan.
+Periksa kolom Dasar Hitungan untuk yang keluar atau yang gajinya berubah, lalu “Validasi”.</field>
         <field name="highlight_buttons">action_generate_slips,action_recompute,action_validate</field>
     </record>
     <record id="guide_payrun_validated" model="clickerp.guide.rule">

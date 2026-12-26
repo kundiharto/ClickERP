@@ -8,6 +8,12 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Lebih baik**
 
+- **Harga dan termin tetap dijaga setelah pesanan dikonfirmasi.** Sebelumnya harga bisa diturunkan di bawah batas dan termin diperpanjang tanpa persetujuan siapa pun. Kini keduanya diajukan dari pesanan yang sama dan langsung berlaku setelah disetujui. [Panduan](docs/modul/penjualan-layanan.md#kendali-penjualan)
+- **Persetujuan gugur bila isinya berubah.** Order, batch pembayaran, batch gaji, dan ECO yang totalnya naik atau yang penerima atau barangnya berganti harus disetujui ulang. Sebelumnya statusnya tetap Disetujui. Berlaku pada gerbang yang Anda nyalakan. [Panduan](docs/modul/produktivitas.md#persetujuan)
+- **Barang yang gagal pemeriksaan wajib masuk karantina,** bukan stok siap jual. Isi jumlah yang gagal saat validasi; sisanya masuk stok seperti biasa. Pengiriman ke pelanggan ditahan, dan hanya Manajer Mutu yang bisa melepasnya dengan alasan. [Panduan](docs/modul/manufaktur-mutu.md#mutu)
+- **Karyawan yang keluar tetap mendapat gaji terakhirnya.** Sebelumnya yang sudah diarsipkan hilang dari pay run tanpa peringatan. Kini ia ikut, dan yang belum punya slip muncul di Dashboard Payroll. [Panduan](docs/modul/sdm.md#payroll)
+- **Gaji yang naik di tengah bulan dihitung menurut harinya.** Sebelumnya sebulan penuh memakai gaji baru. Slip mencantumkan gaji lama, gaji baru, dan jumlah harinya. Periksa hasilnya sebelum dipakai menggaji sungguhan. [Panduan](docs/modul/sdm.md#payroll)
+- **Jumlah pada pesanan yang sudah dikonfirmasi bisa ditambah lagi.** Sebelumnya berakhir dengan pesan galat.
 - **Batas persetujuan berlaku juga untuk mata uang asing.** Sebelumnya pembelian USD 3.370 dibaca sebagai Rp3.370, jadi lolos dari batas Rp25 juta. Kini nilainya dikonversi ke mata uang perusahaan dulu, termasuk untuk batch pembayaran. Yang belum punya kurs selalu perlu persetujuan. [Panduan](docs/modul/produktivitas.md#persetujuan)
 - **Beranda tidak lagi kosong sepulang dari layar penuh** seperti Lantai Produksi. Menu langganan bawaan di profil, yang selalu gagal dibuka, juga dihapus.
 

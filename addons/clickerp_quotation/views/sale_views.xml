@@ -14,7 +14,7 @@
             <xpath expr="//header/button[@name='sale.action_report_saleorder']" position="before">
                 <field name="discount_pending" invisible="1"/>
                 <button name="action_request_discount" type="object" string="Ajukan Diskon" groups="sales_team.group_sale_salesman"
-                        invisible="not id or state not in ('draft', 'sent') or discount_pending"/>
+                        invisible="not id or state not in ('draft', 'sent', 'sale') or discount_pending or state == 'sale' and (locked or invoice_status == 'invoiced')"/>
                 <field name="quote_revising" invisible="1"/>
                 <button name="action_quote_revise" type="object" string="Buat Revisi" groups="sales_team.group_sale_salesman" invisible="state != 'sent'"/>
                 <button name="action_quote_cancel_revision" type="object" string="Batalkan Revisi" groups="sales_team.group_sale_salesman" invisible="not quote_revising or not version_count"/>
@@ -35,7 +35,7 @@
                     <button name="action_compare_versions" type="object" string="Lihat Perubahan" class="btn-link p-0 ms-1" invisible="not version_count" groups="sales_team.group_sale_salesman"/>
                 </div>
                 <div class="alert alert-info" role="alert" invisible="not discount_pending">
-                    Diskon sedang menunggu keputusan. Harga di penawaran belum berubah. Mengubah isi penawaran membatalkan pengajuan.
+                    Diskon sedang menunggu keputusan. Harganya belum berubah. Mengubah isinya membatalkan pengajuan.
                     <button name="action_view_discounts" type="object" string="Lihat Pengajuan" class="btn-link p-0 ms-1" groups="sales_team.group_sale_salesman"/>
                 </div>
                 <div class="alert alert-warning" role="alert" invisible="not quote_hold_note or discount_pending">

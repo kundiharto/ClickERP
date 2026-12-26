@@ -190,3 +190,12 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - **Belum:** isian pesaing pada penawaran yang kalah, saran di Insights, dan bab tutorial bergambar.
 - **Migrasi:** dua kolom waktu di pesanan, terisi oleh sistem. Tidak ada skrip dan tidak ada data lama yang diubah.
 - **Pelajaran:** kolom tersimpan yang mengikuti kolom lain ditulis lewat `UPDATE` kedua, sehingga pemicu pengunci menolak barisnya sendiri. Riwayat kosong harus dikirim ke grafik sebagai kosong, bukan nol. Pembanding untuk periode berjalan harus sama panjangnya; bila tidak, setiap awal bulan tampak turun. Tes yang membuat PDF sungguhan harus memakai `allow_pdf_render()`; tanpa itu tesnya macet di database baru. Batas grup di templat Sign hanya cocok dengan grup yang diberikan langsung, jadi paket peran harus ikut disebut.
+
+## 2026-12-26 — Lima celah P0 (FRIC-SO-01, APV-01, QC-01, PAY-01, PAY-02), branch `feat/tutorials-framework-help-center`
+
+- **Pesanan ✅** Batas harga dan termin berlaku juga setelah konfirmasi, dengan pengajuan dari pesanan yang sama.
+- **Persetujuan ✅** Isi dokumen dicatat saat diajukan dan dibandingkan lagi sebelum diproses.
+- **Mutu ✅** Karantina di luar gudang, pelepasan oleh Manajer Mutu, dan penahan yang sama untuk produksi, barcode, dan AI.
+- **Payroll ✅** Gaji terakhir karyawan yang diarsipkan dan prorata menurut gaji tiap hari.
+- **Migrasi:** kolom baru saja, tanpa skrip.
+- **Pelajaran:** lokasi di bawah gudang selalu terhitung siap jual, jadi karantina harus di luar gudang. Jumlah barang jadi baru ditulis ulang saat order produksi diposting, sehingga penahan harus berada di pindahan stoknya, bukan hanya di tombolnya. Pindahan yang digabung sudah terhapus saat `_action_confirm` selesai. Arsip tanpa tanggal keluar tidak boleh dianggap masih bekerja, karena akan digaji penuh terus-menerus.

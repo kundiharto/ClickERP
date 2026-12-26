@@ -69,6 +69,8 @@ Bila pelanggan meminta diskon, klik **Ajukan Diskon** di penawaran, lalu isi **D
 
 Harga di bawah batas yang diketik langsung di penawaran juga ditahan: **Kirim**, **Kirim WA**, dan **Konfirmasi** menunggu persetujuan. Harga yang sudah lolos saat dikirim tidak ditahan lagi saat dikonfirmasi, meskipun biaya naik sesudahnya. Penahan dapat dimatikan di **Format Penawaran ▸ Tahan Harga di Bawah Batas**.
 
+**Setelah pesanan dikonfirmasi,** harga di bawah batas tidak bisa disimpan langsung. Klik **Ajukan Diskon** di pesanan yang sama; begitu disetujui, harga barunya langsung berlaku. Kenaikan harga dan perubahan yang tidak menambah risiko langsung tersimpan. Setiap perubahan harga tercatat di riwayat beserta harga lamanya.
+
 Batasnya sama dengan **Batas Bawah** di Rincian Harga pada Inquiry. Bila biaya produk belum diketahui, pembandingnya daftar harga.
 
 **Yang perlu disiapkan:** beri peran **Penyetuju Diskon** kepada orang yang ditunjuk di Pengaturan ▸ Pengguna. Peran ini tidak didapat otomatis, termasuk oleh Manajer Penjualan dan Administrator. Tanpa penyetuju, diskon di bawah batas tidak dapat diajukan.
@@ -128,6 +130,7 @@ Penawaran baru langsung terisi termin dan DP standar, jadi penawaran biasa tidak
 1. Klik **Ajukan Persetujuan**, tulis alasannya, lalu klik **Ajukan**. Satu pengajuan mencakup termin, DP, dan minimum sekaligus.
 2. Penyetuju melihat yang diminta, standarnya, dan piutang pelanggan, lalu klik **Setujui** atau **Tolak**.
 3. Setelah disetujui, penawaran dapat dikirim seperti biasa.
+4. Termin pesanan yang sudah dikonfirmasi: klik **Ajukan Termin**, pilih termin barunya, lalu tulis alasannya. Termin berganti sendiri setelah disetujui. Termin yang lebih aman bisa langsung diganti.
 
 **Aturannya**
 

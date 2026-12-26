@@ -62,6 +62,7 @@ class ApprovalRequest(models.Model):
     rfq_id = fields.Many2one('purchase.order', 'RFQ', copy=False, readonly=True)
     res_model = fields.Char('Model Terkait', copy=False, index=True)
     res_id = fields.Many2oneReference('Rekaman Terkait', model_field='res_model', copy=False)
+    record_snapshot = fields.Json('Isi Saat Diajukan', copy=False, readonly=True)   # diisi sistem; pembanding bila transaksinya diubah
 
     # ------------------------------------------------------------------ compute
     @api.depends('category_id', 'request_owner_id')
@@ -117,6 +118,8 @@ class ApprovalRequest(models.Model):
     # ------------------------------------------------------------------ CRUD
     @api.model_create_multi
     def create(self, vals_list):
+        if not self.env.su and any('record_snapshot' in vals for vals in vals_list):
+            raise AccessError(self.env._('Isi saat diajukan hanya dicatat oleh sistem.'))
         for vals in vals_list:
             if not vals.get('name') and vals.get('category_id'):
                 cat = self.env['clickerp.approval.category'].browse(vals['category_id'])
@@ -128,6 +131,8 @@ class ApprovalRequest(models.Model):
         return super().create(vals_list)
 
     def write(self, vals):
+        if not self.env.su and 'record_snapshot' in vals:
+            raise AccessError(self.env._('Isi saat diajukan hanya dicatat oleh sistem.'))
         if not self.env.su and BUSINESS_FIELDS & set(vals) \
                 and not self.env.user.has_group('clickerp_approvals.group_approval_user'):
             for rec in self:
@@ -207,6 +212,14 @@ class ApprovalRequest(models.Model):
             self._on_approved()
         else:
             self.message_post(body=self.env._('Permintaan ditolak.'))
+
+    def _supersede(self):
+        """Tutup permintaan yang isinya sudah berubah karena diganti permintaan baru."""
+        for rec in self.sudo():
+            rec.approver_ids.write({'status': 'cancel'})
+            rec._clear_activities()
+            rec.state = 'cancel'
+            rec.message_post(body=self.env._('Digantikan permintaan baru karena isi transaksinya berubah.'))
 
     def _linked_record(self):
         self.ensure_one()

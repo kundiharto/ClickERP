@@ -5,9 +5,11 @@
         <field name="model">clickerp.sale.exception.wizard</field>
         <field name="arch" type="xml">
             <form string="Ajukan Persetujuan">
-                <field name="order_id" invisible="1"/>
+                <field name="order_id" invisible="1"/><field name="after_confirm" invisible="1"/>
                 <group>
-                    <field name="summary"/>
+                    <field name="payment_term_id" invisible="not after_confirm" required="after_confirm" options="{'no_create': True, 'no_open': True}"
+                           help="Pesanan langsung memakai termin ini begitu disetujui."/>
+                    <field name="summary" invisible="not summary"/>
                     <field name="reason_note" required="1" placeholder="Misalnya: pelanggan lama, pembayarannya selalu lancar"/>
                 </group>
                 <footer>

@@ -830,7 +830,7 @@ class ClickerpBarcodeService(models.AbstractModel):
             if wiz == 'stock.backorder.confirmation':
                 return self._res('backorder', env._('Sebagian barang belum lengkap. Buat backorder untuk sisanya?'),
                                  data=self._data(doc))
-            return self._res('warning', env._('Validasi butuh langkah tambahan (%s); selesaikan di form operasi.', wiz or '?'),
+            return self._res('warning', env._('Validasi butuh langkah tambahan (%s); selesaikan di form operasi.', res.get('name') or '?'),
                              redirect={'type': 'form', 'model': picks[:1]._name, 'id': picks[:1].id}, data=self._data(doc))
         doc.invalidate_recordset()
         back = picks.backorder_ids

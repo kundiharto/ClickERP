@@ -29,13 +29,10 @@ class DiscountWizard(models.TransientModel):
     @api.model
     def _open(self, order):
         order.check_access('write')
-        if order.state not in ('draft', 'sent'):
-            raise UserError(self.env._('Diskon hanya dapat diajukan sebelum penawaran dikonfirmasi.'))
-        if order.sudo().discount_pending:
-            raise UserError(self.env._('Pengajuan diskon untuk penawaran ini masih menunggu keputusan. Tarik dulu bila ingin mengubahnya.'))
-        lines = order.order_line.filtered(lambda l: l._quote_price_checked())
-        if not lines:
-            raise UserError(self.env._('Tambahkan produk berharga ke penawaran lebih dulu.'))
+        blocker = order._discount_blocker()
+        if blocker:
+            raise UserError(blocker)
+        lines = order._discount_lines()
         held = order._quote_held_lines()
         wizard = self.create({'order_id': order.id, 'line_ids': [(0, 0, {
             'order_line_id': line.id, 'discount': line.discount, 'target_price': line._quote_net_price(), 'is_held': line in held}) for line in lines]})
@@ -81,9 +78,10 @@ class DiscountWizard(models.TransientModel):
             changes.append((source, source.price_unit if exact else target, line.discount if exact else 0.0))
         request = self.env['clickerp.quotation.discount']._request(order, changes, self.reason_code, self.reason_note, self.competitor_ref, self_approve=self_approve)
         waiting = request.state == 'pending'
+        applied = self.env._('Pesanan langsung memakai harga baru.') if request.after_confirm else self.env._('Penawaran siap dikirim.')
         return {'type': 'ir.actions.client', 'tag': 'display_notification', 'params': {
             'type': 'info' if waiting else 'success', 'title': self.env._('Diskon diajukan') if waiting else self.env._('Diskon diterapkan'),
-            'message': self.env._('Menunggu keputusan penyetuju. Anda akan diberi tahu.') if waiting else self.env._('Penawaran siap dikirim.'),
+            'message': self.env._('Menunggu keputusan penyetuju. Anda akan diberi tahu.') if waiting else applied,
             'next': {'type': 'ir.actions.client', 'tag': 'soft_reload'}}}
 
 

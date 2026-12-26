@@ -354,7 +354,10 @@ def execute_step(env, step):
     if kind == 'method':
         if step.get('method') not in METHOD_WHITELIST.get(model, ()):
             raise UserError(env._('Metode tidak diizinkan.'))
-        getattr(recs, step['method'])()
+        res = getattr(recs, step['method'])()
+        if isinstance(res, dict) and res.get('target') == 'new':   # berhenti di jendela pertanyaan, jadi belum terjadi apa-apa
+            raise UserError(env._('%(r)s butuh keputusan Anda di layar: %(w)s. Buka dokumennya, lalu lanjutkan dari sana.',
+                                  r=', '.join(recs.mapped('display_name')[:3]), w=res.get('name') or '?'))
         expect = step.get('expect')
         if expect:
             recs.invalidate_recordset([expect['field']])

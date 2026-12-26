@@ -23,6 +23,13 @@ Penggajian, penilaian, dan kinerja kerja, dengan data gaji yang hanya terlihat o
 2. Mulai pay run untuk satu periode; slip dihitung dari jadwal kerja, libur, dan cuti.
 3. Tinjau, validasi, lalu catat pembayarannya.
 
+**Keluar atau naik gaji di tengah bulan**
+
+- **Karyawan yang keluar** tetap mendapat satu slip di bulan terakhirnya walau sudah diarsipkan. Gajinya dihitung sampai tanggal akhir kontrak.
+- **Belum punya slip?** Namanya muncul di Dashboard Payroll pada **Karyawan Keluar Belum Punya Slip**. Yang diarsipkan tanpa tanggal keluar juga muncul di sana, tetapi tidak dibuatkan slip sampai tanggalnya diisi.
+- **Gaji yang berubah** dihitung menurut hari kerjanya: gaji lama sampai sehari sebelum berlaku, lalu gaji baru. Slip mencantumkan kedua angkanya.
+- Slip yang sudah divalidasi tidak dihitung ulang.
+
 **Kemampuan**
 
 - Aturan gaji tetap, persentase, atau rumus
@@ -32,6 +39,7 @@ Penggajian, penilaian, dan kinerja kerja, dengan data gaji yang hanya terlihat o
 **Batasan saat ini**
 
 - Satu aturan gaji terhubung ke satu struktur.
+- Tunjangan tidak ikut diprorata saat gaji berubah; sesuaikan di Input Gaji bila perlu.
 - Integrasi absensi dan pengiriman slip otomatis belum tersedia.
 
 ## Payroll Indonesia
@@ -50,6 +58,7 @@ Penggajian, penilaian, dan kinerja kerja, dengan data gaji yang hanya terlihat o
 
 - BPJS Kesehatan, JHT, JP, JKK, dan JKM
 - PPh 21 dengan TER dan penghitungan masa pajak terakhir
+- Iuran BPJS dari gaji yang dibayar bulan itu, termasuk saat gaji berubah di tengah bulan
 - Tarif berversi tanggal, dapat diubah tanpa mengubah kode
 
 **Batasan saat ini**

@@ -2,6 +2,7 @@ from lxml import etree
 
 from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
+from odoo.tools.misc import formatLang
 
 STATUS = [('none', 'Belum Diajukan'), ('pending', 'Menunggu'), ('approved', 'Disetujui'), ('refused', 'Ditolak')]
 
@@ -52,12 +53,15 @@ class ApprovalMixin(models.AbstractModel):
 
     Pemakaian pada model: `_inherit = ['clickerp.approval.mixin']`, lalu panggil `self._approval_check()` di awal
     aksi yang harus dijaga. Aturan (aktif/nonaktif, kategori, nominal) diatur di Persetujuan ▸ Konfigurasi ▸ Gerbang.
+    Isi dokumen dicatat saat diajukan. Persetujuan gugur bila totalnya naik, atau kontak, mata uang, atau barangnya berganti;
+    model yang isinya bukan `partner_id` dan nominal gerbang mengisi `_approval_items()` atau `_approval_content()`.
     Hook `_clickerp_on_approval(request, state)` dipanggil saat permintaan selesai (disetujui/ditolak)."""
     _name = 'clickerp.approval.mixin'
     _description = 'Mixin Persetujuan Transaksi'
 
     approval_status = fields.Selection(STATUS, compute='_compute_approval_status', string='Status Persetujuan')
     approval_needed = fields.Boolean(compute='_compute_approval_status', help='Transaksi ini harus disetujui sebelum dilanjutkan.')
+    approval_note = fields.Char(compute='_compute_approval_status', string='Perubahan Sejak Diajukan')
 
     def _approval_requests(self):
         self.ensure_one()
@@ -70,12 +74,59 @@ class ApprovalMixin(models.AbstractModel):
         last = self._approval_requests()[:1]
         if not last:
             return 'none'
-        return {'approved': 'approved', 'refused': 'refused'}.get(last.state, 'pending' if last.state in ('new', 'pending') else 'none')
+        state = {'approved': 'approved', 'refused': 'refused'}.get(last.state, 'pending' if last.state in ('new', 'pending') else 'none')
+        # Yang sudah lewat langkahnya tetap tampil Disetujui supaya jejaknya tidak hilang; perubahannya terbaca di `approval_note`.
+        return 'none' if state in ('approved', 'pending') and self._approval_applicable() and self._approval_changes() else state
+
+    # ------------------------------------------------------------------ isi yang diajukan
+    def _approval_items(self):
+        """{kunci: nama} barang atau penerima. Kunci baru yang belum pernah diajukan membatalkan persetujuan."""
+        return {}
+
+    def _approval_content(self):
+        """Isi yang dinilai penyetuju: total per mata uang, kontak, dan barang."""
+        self.ensure_one()
+        totals, company = {}, self._approval_company()
+        for amount, currency in self._approval_parts(self._approval_gate()):
+            key = str((currency or company.currency_id).id)
+            totals[key] = totals.get(key, 0.0) + amount
+        return {'totals': totals, 'partner': self.partner_id.id if 'partner_id' in self._fields else False, 'items': self._approval_items()}
+
+    def _approval_changes(self):
+        """Uraian perubahan yang menggugurkan permintaan terakhir. Nilai yang turun, barang yang dikurangi, dan catatan tidak termasuk.
+        Permintaan yang dibuat sebelum isi dicatat diperlakukan apa adanya."""
+        self.ensure_one()
+        last = self._approval_requests()[:1]
+        old = last.record_snapshot if last.state in ('new', 'pending', 'approved') else None
+        if not old:
+            return []
+        _, rec, texts = self.env._, self.sudo(), []
+        new = rec._approval_content()
+        for key, amount in new['totals'].items():
+            currency, before = self.env['res.currency'].browse(int(key)), old['totals'].get(key)
+            money = lambda value: formatLang(self.env, abs(value), currency_obj=currency)
+            if before is None:
+                if old['totals'] and amount:
+                    texts.append(_('mata uang berganti menjadi %s', currency.name))
+            elif currency.compare_amounts(abs(amount), abs(before)) > 0:
+                texts.append(_('total naik dari %(a)s menjadi %(b)s', a=money(before), b=money(amount)))
+        if new['partner'] != old['partner']:
+            name = lambda partner: self.env['res.partner'].sudo().browse(partner or []).exists().display_name or '-'
+            texts.append(_('kontak berganti dari %(a)s menjadi %(b)s', a=name(old['partner']), b=name(new['partner'])))
+        added = [label for key, label in new['items'].items() if key not in old['items']]
+        if added:
+            texts.append(_('isi baru: %s', ', '.join(added)))
+        return texts
 
     def _compute_approval_status(self):
         for rec in self:
             rec.approval_status = rec._approval_state() if rec.id else 'none'
             rec.approval_needed = bool(rec.id) and rec._approval_applicable() and rec._approval_required()
+            changes = rec._approval_changes() if rec.id else []
+            note = changes and self.env._('Isinya berubah sejak persetujuan diminta: %s.', '; '.join(changes))
+            if note and rec.approval_needed:
+                note = self.env._('%s Klik “Minta Persetujuan” supaya dinilai ulang.', note)
+            rec.approval_note = note or False
 
     def _approval_applicable(self):
         """Apakah langkah yang dijaga masih di depan. Diisi model pemakainya supaya tombolnya tidak tampil pada transaksi yang sudah selesai."""
@@ -108,6 +159,8 @@ class ApprovalMixin(models.AbstractModel):
                         <span class="o_stat_text">Persetujuan</span>
                     </div>
                 </button>"""))
+            box.getparent().addprevious(etree.fromstring("""
+                <div class="alert alert-warning" role="alert" invisible="not approval_note"><field name="approval_note" nolabel="1"/></div>"""))
         return arch, view
 
     def _approval_gate(self):
@@ -155,6 +208,10 @@ class ApprovalMixin(models.AbstractModel):
         for rec in self:
             if rec._approval_required() and rec._approval_state() != 'approved':
                 gate = rec._approval_gate()
+                changes = rec._approval_changes()
+                if changes:
+                    raise UserError(self.env._('%(rec)s berubah sejak persetujuannya diminta: %(c)s. Klik “Minta Persetujuan” supaya dinilai ulang.',
+                                               rec=rec.display_name, c='; '.join(changes)))
                 raise UserError(self.env._(
                     '%(rec)s memerlukan persetujuan "%(cat)s" sebelum dilanjutkan. Klik “Minta Persetujuan”.',
                     rec=rec.display_name, cat=gate.category_id.name))
@@ -167,6 +224,9 @@ class ApprovalMixin(models.AbstractModel):
         state = self._approval_state()
         if state in ('pending', 'approved'):
             raise UserError(self.env._('Persetujuan sudah %s.', dict(STATUS)[state].lower()))
+        previous, changes = self._approval_requests()[:1], self._approval_changes()
+        if previous.state in ('new', 'pending'):   # isinya sudah berubah, jadi penyetuju cukup melihat yang baru
+            previous._supersede()
         cat = gate.category_id
         vals = {'category_id': cat.id, 'name': '%s — %s' % (self._description or self._name, self.display_name),
                 'request_owner_id': self.env.uid, 'res_model': self._name, 'res_id': self.id}
@@ -174,7 +234,10 @@ class ApprovalMixin(models.AbstractModel):
             vals['amount'] = self._approval_amount(gate)
         if cat.has_reference != 'no':
             vals['reference'] = self.display_name
+        if changes:
+            vals['reason'] = self.env._('Diajukan ulang karena %s.', '; '.join(changes))
         request = self.env['clickerp.approval.request'].create(vals)
+        request.sudo().record_snapshot = self.sudo()._approval_content()
         # lampiran transaksi ikut, supaya pemohon tidak mengunggah ulang dan penyetuju bisa membacanya
         for attachment in self.env['ir.attachment'].search([('res_model', '=', self._name), ('res_id', '=', self.id), ('res_field', '=', False)]):
             attachment.copy({'res_model': request._name, 'res_id': request.id})
@@ -213,6 +276,10 @@ class ApprovalMixin(models.AbstractModel):
             'message': message, 'type': 'warning' if notes else 'success', 'sticky': bool(notes), 'next': {'type': 'ir.actions.client', 'tag': 'soft_reload'}}}
 
     def _clickerp_on_approval(self, request, state):
+        changes = self._approval_changes() if state == 'approved' and request == self._approval_requests()[:1] else []
+        if changes:
+            raise UserError(self.env._('%(rec)s berubah sejak diajukan: %(c)s. Tolak permintaan ini, lalu minta diajukan ulang.',
+                                       rec=self.display_name, c='; '.join(changes)))
         if hasattr(self, 'message_post'):
             label = self.env._('disetujui') if state == 'approved' else self.env._('ditolak')
             self.message_post(body=self.env._('Permintaan persetujuan %(n)s %(s)s.', n=request.name, s=label))

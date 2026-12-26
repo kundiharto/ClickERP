@@ -53,9 +53,11 @@ class HrPayslipRun(models.Model):
             run.warning_count = len(run.slip_ids.filtered(lambda s: s.state != 'cancel' and s.warning_text))
 
     def _eligible_employees(self):
-        """Karyawan dengan kontrak yang mencakup periode, kategori gaji punya struktur ini, dan belum punya slip."""
+        """Karyawan dengan kontrak yang mencakup periode, kategori gaji punya struktur ini, dan belum punya slip.
+        Yang sudah diarsipkan ikut selama tanggal keluarnya diketahui dan gajinya belum dibuat di pay run lain. Kontrak yang tanpa akhir,
+        atau berakhir sesudah periode ini tanpa catatan keluar, tidak menunjukkan hari terakhirnya, jadi hanya muncul di peringatan dashboard."""
         self.ensure_one()
-        employees = self.env['hr.employee'].sudo().search([('company_id', '=', self.company_id.id)])
+        employees = self.env['hr.employee'].sudo().with_context(active_test=False).search([('company_id', '=', self.company_id.id)])
         res = self.env['hr.employee']
         taken = self.slip_ids.employee_id
         for emp in employees - taken:
@@ -63,6 +65,9 @@ class HrPayslipRun(models.Model):
             if not versions:
                 continue
             v = versions[-1]
+            known = v.contract_date_end and (v.contract_date_end <= self.date_end or v.departure_id)
+            if not emp.active and (not known or emp._has_payslip(self.date_start, self.date_end)):
+                continue
             st = v.structure_type_id
             if not st:
                 continue
@@ -76,7 +81,7 @@ class HrPayslipRun(models.Model):
             if self.struct_id and self.struct_id.employee_type_ids and v.employee_type_id not in self.struct_id.employee_type_ids:
                 continue
             res |= emp
-        return res
+        return res.with_context(active_test=True)
 
     def action_generate_slips(self):
         for run in self:

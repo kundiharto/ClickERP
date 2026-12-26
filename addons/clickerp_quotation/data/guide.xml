@@ -79,7 +79,7 @@ Pelanggan minta perubahan? Klik “Buat Revisi”. Nomornya tetap sama dan versi
         <field name="domain">[('state', '=', 'pending'), ('approval_request_id.approver_ids.user_id', '=', uid)]</field>
         <field name="level">action</field>
         <field name="title">Putuskan diskon ini</field>
-        <field name="body">Bila disetujui, harga baru langsung masuk ke penawaran dan pemohon diberi tahu. Pengajuan Anda sendiri ditandai “Disetujui Sendiri”.</field>
+        <field name="body">Bila disetujui, harga baru langsung masuk ke penawaran atau pesanannya, dan pemohon diberi tahu. Pengajuan Anda sendiri ditandai “Disetujui Sendiri”.</field>
         <field name="steps">Baca alasan pemohon, selisih, dan proyeksi laba.
 Isi “Catatan Keputusan” (wajib bila menolak).
 Klik “Setujui” atau “Tolak”.</field>
@@ -96,7 +96,7 @@ Klik “Setujui” atau “Tolak”.</field>
         <field name="title">Menunggu keputusan penyetuju</field>
         <field name="body">Yang dapat memutuskan hanya orang yang diberi peran Penyetuju Diskon.</field>
         <field name="steps">Tunggu pemberitahuan keputusan.
-Untuk mengubah angkanya, klik “Tarik Pengajuan”, lalu ajukan lagi dari penawaran.</field>
+Untuk mengubah angkanya, klik “Tarik Pengajuan”, lalu ajukan lagi dari penawaran atau pesanannya.</field>
     </record>
     <record id="guide_discount_rejected" model="clickerp.guide.rule">
         <field name="code">guide_discount_rejected</field>
@@ -104,7 +104,7 @@ Untuk mengubah angkanya, klik “Tarik Pengajuan”, lalu ajukan lagi dari penaw
         <field name="scope">record</field>
         <field name="domain">[('state', 'in', ('rejected', 'invalidated', 'cancelled'))]</field>
         <field name="level">info</field>
-        <field name="title">Harga penawaran tidak berubah</field>
+        <field name="title">Harganya tidak berubah</field>
         <field name="body">Pengajuan ini tidak berlaku. Bila ditolak, alasannya ada di “Catatan Keputusan”.</field>
         <field name="steps">Klik “Buka Penawaran”, lalu ajukan lagi dengan harga lain bila perlu.</field>
         <field name="highlight_buttons">action_open_order</field>

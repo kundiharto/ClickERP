@@ -130,14 +130,32 @@ Tahap yang punya persetujuan wajib tidak bisa dilewati. ECO yang dimundurkan, at
 
 1. Buat titik kontrol untuk produk atau operasi tertentu.
 2. Pemeriksaan muncul otomatis; isi hasil ukur atau klik **Lulus** / **Gagal**.
-3. Tindak lanjuti yang gagal lewat Peringatan Mutu.
+3. Ada yang gagal? Saat transfer divalidasi atau order produksi diselesaikan, isi jumlah yang gagal, lalu klik **Masukkan ke Karantina**. Sisanya masuk stok seperti biasa.
+4. Tindak lanjuti yang gagal lewat Peringatan Mutu.
+
+**Barang yang gagal**
+
+Berlaku untuk pemeriksaan yang ditandai **Wajib**. Pemeriksaan yang tidak wajib hanya membuat peringatan.
+
+| Keadaan | Yang terjadi |
+|---|---|
+| Penerimaan, pindah gudang, hasil produksi | Jumlah yang gagal masuk karantina dan tidak terhitung siap jual. Nilainya tetap tercatat sebagai persediaan |
+| Pengiriman ke pelanggan | Ditahan sampai barangnya diganti dan diperiksa ulang, atau dilepas Manajer Mutu |
+| Retur ke pemasok dan barang rusak | Tidak ditahan |
+
+- **Lepas walau gagal** hanya bisa dilakukan Manajer Mutu, dan alasannya wajib ditulis. Barang yang sudah di karantina dilepas dari Peringatan Mutu lewat **Lepas dari Karantina**.
+- **Lokasi karantina** dibuat sendiri untuk tiap gudang saat pertama kali dipakai. Lokasi lain bisa dipilih di pengaturan gudang, asalkan di luar gudang itu. Lokasi karantina buatan sendiri yang berada di dalam stok tetap terhitung siap jual, jadi pindahkan isinya.
+- **Mengembalikan ke pemasok atau membuangnya:** buat transfer atau catat barang rusak dengan lokasi asal karantina.
 
 **Kemampuan**
 
 - Ukur dengan toleransi, foto, atau lulus/gagal
 - Transfer ditahan sampai pemeriksaan wajib selesai
+- Barang gagal masuk karantina, per lot atau nomor seri
 - Tampil sebagai langkah di Shop Floor
 
 **Batasan saat ini**
 
 - Sampling statistik dan SPC belum tersedia.
+- Tombol **Retur** pada penerimaan mengambil barang dari stok, bukan dari karantina.
+- Produk sampingan produksi tidak ikut dikarantina.

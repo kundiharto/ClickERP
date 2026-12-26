@@ -1,6 +1,7 @@
 """Pengajuan syarat khusus: termin, DP, dan MOQ suatu penawaran, diputuskan sekali lewat Persetujuan ClickERP.
 
-Persetujuan tidak mengubah isi penawaran; ia hanya membuka penahannya selama pelanggan, nilai, dan syaratnya tidak lebih berisiko dari yang disetujui."""
+Persetujuan tidak mengubah isi penawaran; ia hanya membuka penahannya selama pelanggan, nilai, dan syaratnya tidak lebih berisiko dari yang disetujui.
+Untuk pesanan yang sudah dikonfirmasi, yang diajukan adalah termin baru, dan termin itu langsung dipakai pesanan begitu disetujui."""
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 from odoo.tools import float_compare
@@ -34,6 +35,8 @@ class SaleException(models.Model):
     standard_dp = fields.Float('DP Standar', readonly=True)
     term_name = fields.Char('Termin Diminta', readonly=True)
     term_days = fields.Integer('Lunas Diminta (hari)', readonly=True)
+    after_confirm = fields.Boolean('Setelah Konfirmasi', readonly=True, help='Diajukan dari pesanan yang sudah dikonfirmasi.')
+    new_term_id = fields.Many2one('account.payment.term', 'Termin Baru', readonly=True, ondelete='restrict')
     dp_percent = fields.Float('DP Diminta', readonly=True)
     line_ids = fields.One2many('clickerp.sale.exception.line', 'exception_id', 'Di Bawah Minimum', readonly=True)
     company_currency_id = fields.Many2one(related='company_id.currency_id', string='Mata Uang Perusahaan')
@@ -78,16 +81,21 @@ class SaleException(models.Model):
 
     # ------------------------------------------------------------------ mengajukan
     @api.model
-    def _request(self, order, reason):
+    def _request(self, order, reason, term=None):
+        """`term`: termin baru yang diminta, hanya untuk pesanan yang sudah dikonfirmasi."""
         order.ensure_one()
         order.check_access('write')
         self.env.cr.execute('SELECT id FROM sale_order WHERE id = %s FOR UPDATE', [order.id])
-        if order.state != 'draft':
-            raise UserError(self.env._('Persetujuan diajukan dari penawaran draf. Klik “Buat Revisi” dulu bila penawarannya sudah terkirim.'))
-        if order.sudo().exception_pending:
-            raise UserError(self.env._('Pengajuan untuk penawaran ini masih menunggu keputusan. Tarik dulu bila ingin mengubahnya.'))
-        issues = order._control_issues()
-        if not issues['open']:
+        blocker = order._exception_blocker()
+        if blocker:
+            raise UserError(blocker)
+        confirmed = order.state == 'sale'
+        if confirmed and not term:
+            raise UserError(self.env._('Pilih termin yang diminta pelanggan.'))
+        issues = {**order._control_issues(term=term), 'moq': []} if confirmed else order._control_issues()
+        if confirmed and not order._riskier_terms(order._control_terms(), term):
+            raise UserError(self.env._('Termin ini tidak perlu persetujuan. Ubah langsung di pesanan.'))
+        if not confirmed and not issues['open']:
             raise UserError(self.env._('Termin, DP, dan jumlah penawaran ini sudah memenuhi syarat, jadi tidak perlu persetujuan.'))
         reason = (reason or '').strip()
         if not reason:
@@ -99,8 +107,8 @@ class SaleException(models.Model):
             'order_id': order.id, 'company_id': order.company_id.id, 'currency_id': order.currency_id.id, 'partner_id': order.partner_id.id,
             'submitter_id': self.env.uid, 'amount_total': order.amount_total, 'summary': '\n'.join(order._control_texts(issues)), 'reason_note': reason,
             'terms_needed': bool(terms.get('texts')), 'standard_term': standard['term'].name if standard else False, 'standard_days': standard.get('days', 0),
-            'standard_dp': standard.get('dp', 0.0), 'term_name': order.payment_term_id.name or self.env._('Tunai'), 'term_days': terms.get('days', 0),
-            'dp_percent': terms.get('dp', 0.0), 'partner_due': due, 'partner_overdue': overdue, 'line_ids': [(0, 0, {
+            'standard_dp': standard.get('dp', 0.0), 'term_name': (term if confirmed else order.payment_term_id).name or self.env._('Tunai'), 'term_days': terms.get('days', 0),
+            'after_confirm': confirmed, 'new_term_id': term.id if confirmed else False, 'dp_percent': terms.get('dp', 0.0), 'partner_due': due, 'partner_overdue': overdue, 'line_ids': [(0, 0, {
                 'product_id': product.id, 'minimum': minimum, 'qty': qty}) for product, minimum, qty in issues['moq']]})
         request.with_env(self.env)._submit_approval()
         order.message_post(body=self.env._('Persetujuan diajukan: %s', '; '.join(order._control_texts(issues))))
@@ -133,6 +141,8 @@ class SaleException(models.Model):
         """Isi penawaran sekarang lebih berisiko daripada yang diajukan, atau (selama menunggu) tidak lagi sama kebutuhannya."""
         self.ensure_one()
         order = self.order_id
+        if self.after_confirm:
+            return order.state != 'sale' or order.locked or not self._same_deal(order) or not order._riskier_terms(order._control_terms(), self.new_term_id)
         if order.state == 'cancel' or not self._same_deal(order):
             return True
         needed = order._control_issues(approvals=self.browse())
@@ -178,7 +188,12 @@ class SaleException(models.Model):
         if self._outdated():
             raise UserError(self.env._('Isi penawaran sudah berubah sejak diajukan. Minta pemohon mengajukan ulang.'))
         self._decide('approved', request, actor)
-        self.order_id.message_post(body=self.env._('Syarat khusus disetujui oleh %s. Penawaran siap dikirim.', actor.name),
+        text = self.env._('Syarat khusus disetujui oleh %s. Penawaran siap dikirim.', actor.name)
+        if self.after_confirm:
+            text = self.env._('Termin baru disetujui oleh %(u)s: %(a)s → %(b)s. Pesanan langsung memakainya. Faktur yang sudah dibuat tidak berubah.', u=actor.name,
+                              a=self.order_id.payment_term_id.name or self.env._('Tunai'), b=self.new_term_id.name)
+            self.order_id.sudo().write({'payment_term_id': self.new_term_id.id})
+        self.order_id.message_post(body=text,
                                    partner_ids=self.submitter_id.partner_id.ids, message_type='comment', subtype_xmlid='mail.mt_note')
 
     def _on_refused(self, request, actor):
@@ -261,17 +276,31 @@ class SaleExceptionWizard(models.TransientModel):
     _description = 'Ajukan Persetujuan'
 
     order_id = fields.Many2one('sale.order', 'Penawaran', required=True, readonly=True, ondelete='cascade')
+    after_confirm = fields.Boolean(compute='_compute_after_confirm')
+    payment_term_id = fields.Many2one('account.payment.term', 'Termin yang Diminta')
     summary = fields.Text('Yang Diminta', compute='_compute_summary')
     reason_note = fields.Text('Alasan')
 
     @api.depends('order_id')
+    def _compute_after_confirm(self):
+        for rec in self:
+            rec.after_confirm = rec.order_id.state == 'sale'
+
+    @api.depends('order_id', 'payment_term_id')
     def _compute_summary(self):
         for rec in self:
-            rec.summary = '\n'.join(rec.order_id._control_texts(rec.order_id._control_issues()))
+            order = rec.order_id
+            if not rec.after_confirm:
+                rec.summary = '\n'.join(order._control_texts(order._control_issues()))
+            elif rec.payment_term_id:
+                rec.summary = '\n'.join(order._riskier_terms(order._control_terms(), rec.payment_term_id)) \
+                    or self.env._('Termin ini tidak perlu persetujuan. Ubah langsung di pesanan.')
+            else:
+                rec.summary = False
 
     def action_submit(self):
         self.ensure_one()
-        self.env['clickerp.sale.exception']._request(self.order_id, self.reason_note)
+        self.env['clickerp.sale.exception']._request(self.order_id, self.reason_note, self.payment_term_id)
         return {'type': 'ir.actions.client', 'tag': 'display_notification', 'params': {
             'type': 'info', 'title': self.env._('Persetujuan diajukan'), 'message': self.env._('Menunggu keputusan penyetuju. Anda akan diberi tahu.'),
             'next': {'type': 'ir.actions.client', 'tag': 'soft_reload'}}}

@@ -44,6 +44,7 @@ class QuotationDiscount(models.Model):
     net_profit = fields.Monetary('Proyeksi Laba Bersih', readonly=True, groups=COST, help='Hanya baris yang didiskon dan biayanya diketahui.')
     cost_missing = fields.Boolean('Ada Biaya Belum Diketahui', readonly=True, groups=COST)
     revision = fields.Integer('Revisi', readonly=True)
+    after_confirm = fields.Boolean('Setelah Konfirmasi', readonly=True, help='Diajukan dari pesanan yang sudah dikonfirmasi.')
     state = fields.Selection(STATES, 'Status', default='pending', required=True, readonly=True, index=True, tracking=True)
     decision_note = fields.Text('Catatan Keputusan')
     decided_by = fields.Many2one('res.users', 'Diputuskan Oleh', readonly=True)
@@ -91,14 +92,13 @@ class QuotationDiscount(models.Model):
         `self_approve`: pemohon sekaligus memutuskan, hanya bila ia Penyetuju Diskon."""
         order.check_access('write')
         order.env.cr.execute('SELECT id FROM sale_order WHERE id = %s FOR UPDATE', [order.id])
-        if order.state not in ('draft', 'sent'):
-            raise UserError(self.env._('Diskon hanya dapat diajukan sebelum penawaran dikonfirmasi.'))
-        if order.sudo().discount_pending:
-            raise UserError(self.env._('Pengajuan diskon untuk penawaran ini masih menunggu keputusan. Tarik dulu bila ingin mengubahnya.'))
-        rows, tiers, profits = [], set(), []
+        blocker = order._discount_blocker()
+        if blocker:
+            raise UserError(blocker)
+        rows, tiers, profits, allowed = [], set(), [], order._discount_lines()
         currency = order.currency_id
         for line, price_unit, discount in changes:
-            if line.order_id != order or not line._quote_price_checked():
+            if line not in allowed:
                 raise UserError(self.env._('Baris “%s” tidak dapat didiskon dari sini.', line.name))
             new = currency.round(price_unit * (1 - discount / 100))
             info = line._quote_limit(new)
@@ -123,7 +123,7 @@ class QuotationDiscount(models.Model):
         profit = company.currency_id._convert(float(sum(p['net_profit'] for p in profits if p)), currency, company, fields.Date.context_today(self))
         request = internal(self.sudo()).create({
             'order_id': order.id, 'company_id': company.id, 'currency_id': currency.id, 'partner_id': order.partner_id.id,
-            'submitter_id': self.env.uid, 'reason_code': reason or False, 'reason_note': note or False,
+            'submitter_id': self.env.uid, 'after_confirm': order.state == 'sale', 'reason_code': reason or False, 'reason_note': note or False,
             'competitor_ref': (competitor or '').strip()[:200] or False, 'tier': tier, 'state': 'pending' if tier else 'direct', 'line_ids': rows,
             'amount_cut': sum((r[2]['old_price'] - r[2]['new_price']) * r[2]['qty'] for r in rows),
             'amount_new': sum(r[2]['new_price'] * r[2]['qty'] for r in rows), 'net_profit': profit, 'cost_missing': not all(profits),
@@ -133,7 +133,7 @@ class QuotationDiscount(models.Model):
             request.with_env(self.env).decide('approve')
         elif tier:
             request.with_env(self.env)._submit_approval()
-            order.message_post(body=self.env._('Diskon diajukan dan menunggu keputusan. Harga di penawaran belum berubah.') + request._rows_html())
+            order.message_post(body=self.env._('Diskon diajukan dan menunggu keputusan. Harganya belum berubah.') + request._rows_html())
         else:
             request._apply()
         return request.with_env(self.env)
@@ -147,11 +147,12 @@ class QuotationDiscount(models.Model):
     def _mismatch(self):
         self.ensure_one()
         order, currency = self.order_id, self.currency_id
-        if order.state not in ('draft', 'sent') or order.partner_id != self.partner_id or order.currency_id != currency:
+        if order.state not in (('sale',) if self.after_confirm else ('draft', 'sent')) or (self.after_confirm and order.locked) or order.partner_id != self.partner_id or order.currency_id != currency:
             return True
         return any(
             not row.order_line_id or row.order_line_id.product_id != row.product_id or row.order_line_id.product_uom_id != row.uom_id
             or row.uom_id.compare(row.order_line_id.product_uom_qty, row.qty) or currency.compare_amounts(row.order_line_id._quote_net_price(), row.old_price)
+            or self.after_confirm and row.order_line_id.qty_invoiced
             for row in self.line_ids)
 
     def _invalidate(self):
@@ -160,7 +161,11 @@ class QuotationDiscount(models.Model):
         self._close_request()
         self.env['pi.decision']._log('price_override', self, 'invalidated', self.env._('Diskon %s tidak berlaku lagi', self.display_name),
                                      approval=self.approval_request_id)
-        self.order_id.message_post(body=self.env._('Pengajuan diskon gugur karena isi penawaran berubah. Ajukan lagi bila masih diperlukan.'),
+        if self.order_id.state == 'sale' and not self.after_confirm:
+            text = self.env._('Pengajuan diskon gugur karena penawarannya sudah dikonfirmasi dengan harga lama. Ajukan lagi dari pesanannya bila masih diperlukan.')
+        else:
+            text = self.env._('Pengajuan diskon gugur karena isi penawaran berubah. Ajukan lagi bila masih diperlukan.')
+        self.order_id.message_post(body=text,
                                    partner_ids=self.submitter_id.partner_id.ids, message_type='comment', subtype_xmlid='mail.mt_note')
 
     def _close_request(self):
@@ -188,7 +193,7 @@ class QuotationDiscount(models.Model):
 
     def _on_approved(self, request, actor):
         if self._mismatch():
-            raise UserError(self.env._('Isi penawaran sudah berubah sejak diajukan. Minta pemohon mengajukan ulang.'))
+            raise UserError(self.env._('Isinya sudah berubah, difakturkan, atau dikunci sejak diajukan. Minta pemohon mengajukan ulang.'))
         self._decide('approved', request, actor)
         self._apply()
 
@@ -197,7 +202,7 @@ class QuotationDiscount(models.Model):
             raise UserError(self.env._('Tulis alasan penolakan di “Catatan Keputusan”, lalu klik “Tolak”.'))
         self._decide('rejected', request, actor)
         self.order_id.message_post(
-            body=self.env._('Diskon ditolak oleh %(u)s: %(n)s Harga penawaran tidak berubah.', u=actor.name, n=self.decision_note),
+            body=self.env._('Diskon ditolak oleh %(u)s: %(n)s Harganya tidak berubah.', u=actor.name, n=self.decision_note),
             partner_ids=self.submitter_id.partner_id.ids, message_type='comment', subtype_xmlid='mail.mt_note')
 
     def _on_cancelled(self, request):
@@ -218,7 +223,8 @@ class QuotationDiscount(models.Model):
 
     # ------------------------------------------------------------------ menerapkan
     def _apply(self):
-        """Harga baru masuk ke penawaran. Bila pelanggan sudah menerima versi lama, penawaran kembali ke draf sebagai revisi berikutnya."""
+        """Harga baru masuk ke penawaran. Bila pelanggan sudah menerima versi lama, penawaran kembali ke draf sebagai revisi berikutnya.
+        Pesanan yang sudah dikonfirmasi tetap berjalan; hanya harganya yang diganti."""
         self.ensure_one()
         order = self.order_id.sudo().with_context(discount_applying=True)
         revised = order.state == 'sent'
@@ -236,7 +242,10 @@ class QuotationDiscount(models.Model):
             head = self.env._('Diskon disetujui oleh %s.', self.decided_by.name)
         else:
             head = self.env._('Diskon diterapkan. Harganya masih di atas batas, jadi tidak perlu persetujuan.')
-        tail = self.env._('Revisi %s siap dikirim ulang.', order.quote_revision) if revised else self.env._('Penawaran siap dikirim.')
+        if self.after_confirm:
+            tail = self.env._('Pesanan langsung memakai harga baru.')
+        else:
+            tail = self.env._('Revisi %s siap dikirim ulang.', order.quote_revision) if revised else self.env._('Penawaran siap dikirim.')
         body = Markup('<p>%s %s</p>%s') % (head, tail, self._rows_html())
         body += self._why_html()
         notify = {'partner_ids': self.submitter_id.partner_id.ids, 'message_type': 'comment', 'subtype_xmlid': 'mail.mt_note'} if self.state == 'approved' else {}

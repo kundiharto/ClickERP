@@ -96,6 +96,7 @@ Dokumen, tanda tangan, persetujuan, pengetahuan, dan jadwal tim di satu tempat.
 3. Berhalangan? Klik **Delegasikan** dan pilih rekan. Nama Anda tetap tercatat.
 4. Administrator dapat memasang gerbang agar transaksi tertentu menunggu persetujuan. **Nominal Minimum** diisi dalam mata uang perusahaan; transaksi mata uang asing dikonversi dulu dengan kurs tanggalnya, dan yang belum punya kurs selalu perlu persetujuan.
 5. Pada transaksi yang bergerbang, klik **Minta Persetujuan** di formulirnya. Statusnya tampil di bilah atas.
+   Persetujuan gugur bila sesudahnya totalnya naik, atau kontak, mata uang, atau isinya berganti. Klik **Minta Persetujuan** lagi supaya dinilai ulang. Nilai yang turun dan catatan yang diubah tidak membatalkannya.
 6. Untuk beberapa pembelian, batch pembayaran, batch gaji, atau ECO sekaligus, centang barisnya di daftar, lalu **Tindakan ▸ Minta Persetujuan**. Baris yang dilewati disebutkan beserta alasannya.
 
 **Kemampuan**
@@ -108,6 +109,8 @@ Dokumen, tanda tangan, persetujuan, pengetahuan, dan jadwal tim di satu tempat.
 **Batasan saat ini**
 
 - Gerbang persetujuan nonaktif sampai diatur.
+- Order pembelian yang nilainya dinaikkan setelah dikonfirmasi hanya ditandai di layarnya, tidak ditahan.
+- Permintaan yang dibuat sebelum pembaruan 26 Desember 2026 tidak punya catatan isi, jadi perubahannya tidak terdeteksi.
 
 ## Knowledge
 

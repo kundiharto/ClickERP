@@ -1,7 +1,7 @@
 import base64
 import io
 
-from odoo.exceptions import UserError
+from odoo.exceptions import AccessError, UserError
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
 from odoo.tools.pdf import PdfWriter
@@ -224,6 +224,122 @@ class TestApprovalGate(Common):
         self.assertIn('persetujuan', str(ctx.exception))
         self.assertTrue(hasattr(self.env['account.batch.payment'], '_approval_check'))
         self.assertTrue(hasattr(self.env['clickerp.eco'], '_approval_check'))
+
+    # ------------------------------------------------------------------ isi berubah setelah diajukan atau disetujui
+    def _ask(self, record):
+        return self.env['clickerp.approval.request'].browse(record.action_request_approval()['res_id'])
+
+    def _approved(self, record):
+        request = self._ask(record)
+        request.with_user(self.approver).action_approve()
+        record.invalidate_recordset()
+        self.assertEqual(record.approval_status, 'approved')
+        return request
+
+    def test_07_purchase_total_rises_after_approval(self):
+        self._gate('clickerp_roles.gate_purchase')
+        po = self._po()
+        first = self._approved(po)
+        po.order_line.price_unit = 90000
+        po.invalidate_recordset()
+        self.assertEqual(po.approval_status, 'none')
+        self.assertRegex(po.approval_note, 'total naik dari .+ menjadi .+')
+        with self.assertRaisesRegex(UserError, 'total naik dari'):
+            po.button_confirm()
+        second = self._ask(po)
+        self.assertNotEqual(first, second)
+        self.assertIn('total naik dari', second.reason)
+        second.with_user(self.approver).action_approve()
+        po.button_confirm()
+        self.assertEqual(po.state, 'purchase')
+
+    def test_08_purchase_harmless_changes_keep_the_approval(self):
+        self._gate('clickerp_roles.gate_purchase')
+        po = self._po()
+        self._approved(po)
+        po.order_line.write({'price_unit': 40000, 'product_qty': 1})
+        po.write({'note': 'Kirim pagi', 'partner_ref': 'V-1'})
+        self.assertFalse(po.approval_note)
+        po.button_confirm()
+        self.assertEqual(po.state, 'purchase')
+
+    def test_09_purchase_other_vendor_item_or_currency_needs_approval(self):
+        self._gate('clickerp_roles.gate_purchase')
+        other = self._po()
+        for change, text in ((lambda po: po.write({'partner_id': other.partner_id.id}), 'kontak berganti'),
+                             (lambda po: po.order_line.write({'product_id': other.order_line.product_id.id, 'price_unit': 10}), 'isi baru'),
+                             (lambda po: po.write({'currency_id': self._foreign().id}), 'mata uang berganti')):
+            po = self._po()
+            self._approved(po)
+            change(po)
+            with self.assertRaisesRegex(UserError, text):
+                po.button_confirm()
+
+    def test_10_change_while_waiting(self):
+        self._gate('clickerp_roles.gate_purchase')
+        po = self._po()
+        request = self._ask(po)
+        po.order_line.price_unit = 90000
+        with self.assertRaisesRegex(UserError, 'berubah sejak diajukan'), self.cr.savepoint():
+            request.with_user(self.approver).action_approve()
+        again = self._ask(po)
+        self.assertEqual((request.state, again.state), ('cancel', 'pending'), 'yang lama ditutup, jadi penyetuju hanya melihat satu')
+        self.assertFalse(request.activity_ids)
+
+    def test_11_approved_content_cannot_be_rewritten(self):
+        self._gate('clickerp_roles.gate_purchase')
+        request = self._approved(self._po())
+        with self.assertRaises(AccessError):
+            request.with_user(self.approver).write({'record_snapshot': False})
+        with self.assertRaises(AccessError):
+            self.env['clickerp.approval.request'].with_user(self.approver).create({'category_id': self.category.id, 'record_snapshot': {}})
+
+    def test_12_request_from_before_the_update_still_counts(self):
+        self._gate('clickerp_roles.gate_purchase')
+        po = self._po()
+        self._approved(po).sudo().record_snapshot = False
+        po.order_line.price_unit = 90000
+        self.assertEqual(po._approval_state(), 'approved')
+
+    def test_13_batch_payment_changes_after_approval(self):
+        self._gate('clickerp_roles.gate_batch')
+        journal = self.env['account.journal'].search([('type', '=', 'bank'), ('company_id', '=', self.env.company.id)], limit=1)
+        method = journal.outbound_payment_method_line_ids[:1]
+        partner = self.env['res.partner'].create({'name': 'Penerima Uji'})
+        bank = self.env['res.partner.bank'].create({'account_number': 'UJI-001', 'partner_id': partner.id})
+        pay = lambda amount: self.env['account.payment'].create({
+            'payment_type': 'outbound', 'partner_type': 'supplier', 'partner_id': partner.id, 'amount': amount, 'journal_id': journal.id,
+            'payment_method_line_id': method.id, 'partner_bank_id': bank.id})
+        batch = self.env['account.batch.payment'].create({
+            'batch_type': 'outbound', 'journal_id': journal.id, 'payment_method_line_id': method.id, 'payment_ids': [(6, 0, pay(1000).ids)]})
+        self._approved(batch)
+        batch._approval_check()
+        extra = pay(500)
+        batch.payment_ids = [(4, extra.id)]
+        with self.assertRaisesRegex(UserError, 'total naik dari'):
+            batch.action_generate_file()
+        batch.payment_ids = [(3, extra.id)]
+        batch._approval_check()
+        batch.payment_ids.partner_bank_id = self.env['res.partner.bank'].create({'account_number': 'UJI-002', 'partner_id': partner.id})
+        with self.assertRaisesRegex(UserError, 'isi baru: .*UJI-002'):
+            batch.action_generate_file()
+
+    def test_14_pay_run_changes_after_approval(self):
+        self._gate('clickerp_roles.gate_payslip_run')
+        structure = self.env.ref('clickerp_payroll.structure_type_employee')
+        employee = self.env['hr.employee'].create({'name': 'Karyawan Gerbang', 'contract_date_start': '2037-01-01', 'wage': 5000000, 'structure_type_id': structure.id})
+        run = self.env['hr.payslip.run'].create({'name': 'Run Uji', 'date_start': '2037-01-01', 'date_end': '2037-01-31', 'struct_id': structure.default_struct_id.id})
+        slip = self.env['hr.payslip'].create({'employee_id': employee.id, 'date_from': '2037-01-01', 'date_to': '2037-01-31', 'payslip_run_id': run.id,
+                                              'struct_id': structure.default_struct_id.id})
+        slip.action_compute_sheet()
+        self._approved(run)
+        employee.wage = 6000000
+        slip.action_compute_sheet()
+        with self.assertRaisesRegex(UserError, 'total naik dari'):
+            run.action_validate()
+        self._ask(run).with_user(self.approver).action_approve()
+        run.action_validate()
+        self.assertEqual(run.state, 'validated')
 
 
 @tagged('post_install', '-at_install', 'clickerp_roles')

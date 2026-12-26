@@ -114,3 +114,32 @@ class TestPayrollId(TransactionCase):
         pkp = int(max(neto * 12 - 54000000, 0) / 1000) * 1000
         tax = (min(pkp, 60000000) * 0.05 + max(min(pkp, 250000000) - 60000000, 0) * 0.15) / 12
         self.assertAlmostEqual(self._l(dec, 'PPH21'), -round(tax), delta=1)
+
+    def test_archived_employee_gets_the_final_tax_calculation(self):
+        """Keluar bulan Maret dan sudah diarsipkan: pay run memakai hitungan PPh 21 masa pajak terakhir, bukan tarif bulanan."""
+        emp = self._emp()
+        for month in (1, 2):
+            self._slip(emp, month).action_validate()
+        self.env['hr.employee.departure'].create({'employee_id': emp.id, 'dismissal_date': date(2037, 3, 13), 'departure_date': date(2037, 3, 13)})
+        emp.action_archive()
+        run = self.env['hr.payslip.run'].create({
+            'name': 'Maret', 'date_start': date(2037, 3, 1), 'date_end': date(2037, 3, 31), 'struct_id': self.struct.id})
+        run.action_generate_slips()
+        slip = run.slip_ids.filtered(lambda s: s.employee_id == emp)
+        self.assertEqual(len(slip), 1)
+        ytd = lambda code: sum(self.Slip.search([('employee_id', '=', emp.id), ('id', '!=', slip.id)]).line_ids.filtered(lambda l: l.code == code).mapped('total'))
+        gross = ytd('BRUTO_PAJAK') + self._l(slip, 'BRUTO_PAJAK')
+        net = gross - min(gross * 0.05, 1500000) - ytd('IURAN_PENSIUN') - self._l(slip, 'IURAN_PENSIUN')
+        taxable = int(max(net * 4 - 54000000, 0) / 1000) * 1000
+        tax = (min(taxable, 60000000) * 0.05 + max(taxable - 60000000, 0) * 0.15) / 4
+        self.assertAlmostEqual(self._l(slip, 'PPH21') + ytd('PPH21'), -round(tax), delta=1)
+
+    def test_contributions_follow_the_wage_actually_paid(self):
+        """Gaji naik di tengah bulan: iuran dihitung dari gaji pokok gabungan bulan itu."""
+        emp = self._emp(wage=8000000)
+        emp.create_version({'date_version': date(2037, 1, 16), 'wage': 10000000})
+        slip = self._slip(emp, 1)
+        basic = self._l(slip, 'BASIC')
+        self.assertTrue(8000000 < basic < 10000000)
+        self.assertAlmostEqual(self._l(slip, 'JHT_EMP'), -basic * 0.02, delta=1)
+        self.assertAlmostEqual(self._l(slip, 'BPJS_KES_CO'), basic * 0.04, delta=1)

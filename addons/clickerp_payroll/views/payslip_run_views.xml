@@ -64,7 +64,7 @@
                             <field name="currency_id" invisible="1"/></group>
                     </group>
                     <field name="slip_ids" readonly="state != 'draft'">
-                        <list><field name="employee_id"/><field name="worked_days_total"/><field name="employer_cost"/><field name="basic_wage"/><field name="net_wage"/><field name="state" widget="badge"/><field name="warning_text"/></list>
+                        <list decoration-info="basis_note"><field name="employee_id"/><field name="worked_days_total"/><field name="employer_cost"/><field name="basic_wage"/><field name="net_wage"/><field name="state" widget="badge"/><field name="warning_text"/><field name="basis_note" optional="show"/></list>
                     </field>
                 </sheet>
                 <chatter/>

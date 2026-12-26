@@ -6,7 +6,8 @@ import pytz
 
 from odoo import api, fields, models, Command
 from odoo.exceptions import UserError, ValidationError
-from odoo.tools import float_compare, float_is_zero
+from odoo.tools import float_compare, float_is_zero, format_date
+from odoo.tools.misc import formatLang
 
 
 class _Zero(float):
@@ -98,6 +99,7 @@ class HrPayslip(models.Model):
     leave_modified = fields.Boolean('Cuti Berubah', readonly=True, copy=False,
                                     help='Ada cuti yang disetujui setelah slip gaji ini divalidasi.')
     warning_text = fields.Text('Peringatan', compute='_compute_warning_text')
+    basis_note = fields.Char('Dasar Hitungan', readonly=True, copy=False, help='Dicatat saat slip dihitung: gaji yang berubah di tengah periode dan karyawan yang keluar.')
     basic_wage = fields.Monetary('Gaji Pokok', compute='_compute_totals', store=True)
     gross_wage = fields.Monetary('Gaji Kotor', compute='_compute_totals', store=True)
     net_wage = fields.Monetary('Gaji Bersih', compute='_compute_totals', store=True)
@@ -210,7 +212,8 @@ class HrPayslip(models.Model):
         return vals
 
     def _compute_worked_days_vals(self):
-        """Hitung waktu kerja per tipe waktu dari jadwal kerja, libur umum, dan cuti disetujui."""
+        """Hitung waktu kerja per tipe waktu dari jadwal kerja, libur umum, dan cuti disetujui.
+        Jamnya dikelompokkan menurut gaji yang berlaku pada hari itu, sehingga kenaikan di tengah periode dihitung sejak tanggalnya."""
         self.ensure_one()
         employee = self.employee_id.sudo()
         versions = self._get_versions()
@@ -225,7 +228,15 @@ class HrPayslip(models.Model):
         attendance = self.struct_id.type_id.default_work_entry_type_id or self.env.ref(
             'hr_work_entry.generic_work_entry_type_attendance')
         holiday_type = self.env.ref('hr_work_entry.generic_work_entry_type_public_holiday')
-        data = defaultdict(lambda: {'days': 0.0, 'hours': 0.0, 'paid_hours': 0.0})
+        hourly = self.struct_id.type_id.wage_type == 'hourly'
+        wages = {v: self._hourly_wage(v) if hourly else v._get_contract_wage() or 0.0 for v in versions}
+        data = defaultdict(lambda: {'days': 0.0, 'hours': 0.0, 'by_wage': defaultdict(float)})
+
+        def add(wet, hours, total, wage):
+            data[wet.id]['days'] += hours / total
+            data[wet.id]['hours'] += hours
+            data[wet.id]['by_wage'][wage] += hours
+
         period_hours = 0.0
         last_cal = versions[-1].resource_calendar_id or self.company_id.resource_calendar_id
         day = self.date_from
@@ -240,39 +251,54 @@ class HrPayslip(models.Model):
                 remaining = cal.get_work_hours_count(day, day, compute_leaves=True)
                 holiday_hours = max(total - remaining, 0.0)
                 if holiday_hours:
-                    wet = holiday_type
-                    data[wet.id]['days'] += holiday_hours / total
-                    data[wet.id]['hours'] += holiday_hours
+                    add(holiday_type, holiday_hours, total, wages[v])
                 leave_hours = 0.0
                 for leave in leaves.filtered(lambda l: l.date_from < end and l.date_to > start):
                     h = cal.get_work_hours_count(max(leave.date_from, start), min(leave.date_to, end), compute_leaves=True)
                     h = min(h, remaining - leave_hours)
                     if h > 0:
-                        wet = leave.work_entry_type_id
-                        data[wet.id]['days'] += h / total
-                        data[wet.id]['hours'] += h
+                        add(leave.work_entry_type_id, h, total, wages[v])
                         leave_hours += h
                 worked = max(remaining - leave_hours, 0.0)
                 if worked:
-                    data[attendance.id]['days'] += worked / total
-                    data[attendance.id]['hours'] += worked
+                    add(attendance, worked, total, wages[v])
             day += timedelta(days=1)
-        version = versions[-1]
-        wage = version._get_contract_wage() or 0.0
-        hourly = self._hourly_wage(version)
         res = []
         for wet_id, d in data.items():
             wet = self.env['hr.work.entry.type'].browse(wet_id)
             rate = wet.amount_rate if wet.amount_rate is not None else 1.0
-            if self.struct_id.type_id.wage_type == 'hourly':
-                amount = hourly * d['hours'] * rate
+            if hourly:
+                amount = sum(wage * hours * rate for wage, hours in d['by_wage'].items())
             else:
-                amount = wage * (d['hours'] / period_hours) * rate if period_hours else 0.0
+                amount = sum(wage * (hours / period_hours) * rate for wage, hours in d['by_wage'].items()) if period_hours else 0.0
             res.append({
                 'work_entry_type_id': wet_id, 'number_of_days': d['days'], 'number_of_hours': d['hours'],
                 'amount': amount,
             })
         return res
+
+    def _get_basis_note(self):
+        """Alasan gaji pokok bulan ini berbeda dari gaji di kontrak, supaya petugas dan karyawan bisa memeriksanya."""
+        self.ensure_one()
+        _, notes, versions = self.env._, [], self._get_versions()
+        end = versions[-1:].contract_date_end
+        if end and self.date_from <= end < self.date_to:
+            notes.append(_('Keluar atau kontraknya berakhir pada %s; gaji dihitung sampai hari itu.', format_date(self.env, end)))
+        if self.struct_id.use_worked_day_lines:
+            hourly, parts, day = self.struct_id.type_id.wage_type == 'hourly', [], self.date_from
+            while day <= self.date_to:
+                v = self._version_on(day, versions)
+                if v and (v.resource_calendar_id or self.company_id.resource_calendar_id).get_work_hours_count(day, day, compute_leaves=False):
+                    wage = self._hourly_wage(v) if hourly else v._get_contract_wage() or 0.0
+                    if not parts or parts[-1][0] != wage:
+                        parts.append([wage, 0])
+                    parts[-1][1] += 1
+                day += timedelta(days=1)
+            if len(parts) > 1:
+                money = lambda value: formatLang(self.env, value, currency_obj=self.currency_id)
+                notes.append(_('Gaji berubah di tengah periode: %s.', _(', lalu ').join(
+                    _('%(wage)s%(unit)s untuk %(days)s hari kerja', wage=money(wage), unit=_(' per jam') if hourly else '', days=days) for wage, days in parts)))
+        return ' '.join(notes) or False
 
     def _hourly_wage(self, version):
         if 'hourly_wage' in version._fields and version.hourly_wage:
@@ -352,6 +378,7 @@ class HrPayslip(models.Model):
             else:
                 slip.worked_days_line_ids = [Command.clear()]
             slip.line_ids = [Command.clear()] + [Command.create(v) for v in slip._get_payslip_lines(manual)]
+            slip.basis_note = slip._get_basis_note()
             slip.leave_modified = False
         return True
 

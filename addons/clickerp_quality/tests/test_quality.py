@@ -80,7 +80,7 @@ class TestQuality(TransactionCase):
         self.assertEqual(step['kind'], 'measure')
         with self.assertRaises(UserError):
             wo.sf_finish()
-        # nilai di luar toleransi: gagal, peringatan dibuat, tapi work order boleh dilanjutkan
+        # nilai di luar toleransi: gagal, peringatan dibuat, tapi work order boleh dilanjutkan; barangnya ditahan saat order diselesaikan
         d = wo.sf_step(step['id'], 'done', value=120)
         self.assertEqual([s for s in d['steps'] if s['source'] == 'quality'][0]['state'], 'fail')
         self.assertEqual(wo.quality_check_ids.alert_count, 1)
@@ -117,7 +117,7 @@ class TestQuality(TransactionCase):
         self.assertEqual(mo.state, 'done')
 
     def test_09_point_added_after_confirm_and_failed_check(self):
-        """Titik kontrol yang dibuat setelah order dikonfirmasi ikut menahan; hasil Gagal tidak menahan (sudah jadi peringatan)."""
+        """Titik kontrol yang dibuat setelah order dikonfirmasi ikut menahan; hasil Gagal masuk karantina saat order diselesaikan."""
         self.point_mo.required = False
         mo = self.env['mrp.production'].create({'product_id': self.product.id, 'bom_id': self.bom.id, 'product_qty': 1})
         mo.action_confirm()
@@ -125,8 +125,10 @@ class TestQuality(TransactionCase):
         with self.assertRaisesRegex(UserError, 'Periksa las'):
             mo.button_mark_done()
         mo._quality_hold_checks().do_fail()
-        mo.with_context(skip_consumption=True).button_mark_done()
-        self.assertEqual(mo.state, 'done')
+        action = mo.with_context(skip_consumption=True).button_mark_done()
+        self.assertNotEqual(mo.state, 'done')
+        self.env[action['res_model']].with_context(action['context']).browse(action['res_id']).action_quarantine()
+        self.assertEqual((mo.state, mo.move_finished_ids.move_line_ids.location_dest_id), ('done', mo.picking_type_id.warehouse_id.quality_quarantine_id))
 
     def test_10_cancelled_workorder_does_not_hold(self):
         mo = self.env['mrp.production'].create({'product_id': self.product.id, 'bom_id': self.bom.id, 'product_qty': 1})

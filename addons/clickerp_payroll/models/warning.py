@@ -1,4 +1,6 @@
-from odoo import api, fields, models
+from datetime import timedelta
+
+from odoo import fields, models
 
 
 class HrPayrollWarning(models.Model):
@@ -15,6 +17,7 @@ class HrPayrollWarning(models.Model):
          ('no_bank', 'Rekening bank belum diisi'),
          ('duplicate', 'Slip gaji ganda'),
          ('no_structure', 'Karyawan tanpa kategori gaji'),
+         ('left_unpaid', 'Karyawan keluar belum punya slip'),
          ('leave_modified', 'Slip gaji perlu dikoreksi karena cuti')],
         string='Pemeriksaan', required=True)
     active = fields.Boolean(default=True)
@@ -37,6 +40,14 @@ class HrPayrollWarning(models.Model):
             emps = Emp.search([('company_id', 'in', self.env.companies.ids)])
             return emps.filtered(lambda e: (v := e._get_versions_with_contract_overlap_with_period(today, today))
                                  and not v[-1].structure_type_id), 'hr.employee'
+        if self.check_key == 'left_unpaid':
+            # Yang keluar sejak awal bulan lalu, ditambah arsip yang tanggal keluarnya tidak diketahui.
+            since = (today.replace(day=1) - timedelta(days=1)).replace(day=1)
+            emps = Emp.with_context(active_test=False).search([
+                ('company_id', 'in', self.env.companies.ids), ('contract_date_start', '!=', False),
+                '|', '&', '&', ('active', '=', False), ('departure_id', '=', False), '|', ('contract_date_end', '=', False), ('contract_date_end', '>', today),
+                '&', ('contract_date_end', '>=', since), ('contract_date_end', '<=', today)])
+            return emps.filtered(lambda e: not e.contract_date_end or e.contract_date_end > today or not e._has_payslip(e.contract_date_end, e.contract_date_end)), 'hr.employee'
         if self.check_key == 'duplicate':
             slips = Slip.search([('state', '!=', 'cancel'), ('refund_of_id', '=', False)])
             dup = Slip
@@ -55,4 +66,4 @@ class HrPayrollWarning(models.Model):
         self.ensure_one()
         recs, model = self._get_records()
         return {'type': 'ir.actions.act_window', 'name': self.name, 'res_model': model, 'view_mode': 'list,form',
-                'domain': [('id', 'in', recs.ids)]}
+                'domain': [('id', 'in', recs.ids)], 'context': {'active_test': False}}

@@ -1,7 +1,9 @@
 """Penahan termin, DP, dan MOQ. Draf selalu boleh disimpan; yang ditahan adalah mengirim dan mengonfirmasi.
 
-Yang sudah terkirim tidak dinilai ulang terhadap standar baru: isinya terkunci dan sudah lolos saat dikirim."""
+Yang sudah terkirim tidak dinilai ulang terhadap standar baru: isinya terkunci dan sudah lolos saat dikirim.
+Setelah pesanan dikonfirmasi, yang ditahan hanya termin yang lebih panjang atau DP yang lebih kecil. Jalan keluarnya “Ajukan Termin”."""
 from odoo import api, fields, models
+from odoo.exceptions import UserError
 from odoo.tools import float_compare
 
 SYNC_ORDER = {'partner_id', 'state', 'currency_id', 'pricelist_id', 'payment_term_id', 'prepayment_percent', 'prepayment_amount', 'order_line', 'fiscal_position_id'}
@@ -41,7 +43,10 @@ class SaleOrder(models.Model):
                  'order_line.product_id', 'order_line.product_uom_qty', 'order_line.product_uom_id')
     def _compute_control_note(self):
         for order in self:
-            order.control_note = order._control_message() if order.state in ('draft', 'sent') else False
+            if order.state == 'sale':
+                order.control_note = order.exception_pending and self.env._('Termin baru sedang menunggu keputusan. Pesanan masih memakai termin lama.')
+            else:
+                order.control_note = order._control_message() if order.state in ('draft', 'sent') else False
 
     # ------------------------------------------------------------------ terisi dari standar, supaya penawaran biasa tidak pernah tertahan
     @api.depends('partner_id')
@@ -59,10 +64,10 @@ class SaleOrder(models.Model):
                 order.prepayment_percent = standard['dp']
 
     # ------------------------------------------------------------------ menilai
-    def _control_terms(self):
-        """(hari terlama sampai lunas, bagian yang dibayar di muka) menurut termin dan DP penawaran ini."""
+    def _control_terms(self, term=None):
+        """(hari terlama sampai lunas, bagian yang dibayar di muka) menurut termin dan DP penawaran ini, atau menurut `term` yang diminta."""
         self.ensure_one()
-        Control, term = self.env['clickerp.sale.control'], self.payment_term_id
+        Control, term = self.env['clickerp.sale.control'], self.payment_term_id if term is None else term
         dp = max(self.prepayment_percent, Control._term_upfront(term))
         return (0 if float_compare(dp, 1.0, precision_digits=4) >= 0 else Control._term_days(term)), dp
 
@@ -76,8 +81,9 @@ class SaleOrder(models.Model):
         return [(product, product.sudo().sale_moq, product.uom_id.round(qty)) for product, qty in totals.items()
                 if product.sudo().sale_moq > 0 and product.uom_id.compare(qty, product.sudo().sale_moq) < 0]
 
-    def _control_issues(self, approvals=None):
-        """Yang masih perlu persetujuan: {'terms': {...} | None, 'moq': [...], 'open': bool}. `approvals`: persetujuan yang ikut diperhitungkan."""
+    def _control_issues(self, approvals=None, term=None):
+        """Yang masih perlu persetujuan: {'terms': {...} | None, 'moq': [...], 'open': bool}. `approvals`: persetujuan yang ikut diperhitungkan.
+        `term`: menilai termin yang diminta, bukan termin yang sedang dipakai."""
         self.ensure_one()
         if approvals is None:
             approvals = self.sudo().exception_ids.filtered(lambda e: e.state == 'approved')
@@ -85,7 +91,7 @@ class SaleOrder(models.Model):
             return {'terms': None, 'moq': [], 'open': False}
         terms, texts = None, []
         if self.partner_id:
-            days, dp = self._control_terms()
+            days, dp = self._control_terms(term)
             standard = self.env['clickerp.sale.control']._standard(self.partner_id, self.company_id or self.env.company)
             if standard and not any(e._covers_terms(self, days, dp) for e in approvals):
                 if days > standard['days']:
@@ -116,6 +122,25 @@ class SaleOrder(models.Model):
     def _quote_hold_message(self):
         return ' '.join(filter(None, (super()._quote_hold_message(), self._control_message()))) or False
 
+    # ------------------------------------------------------------------ setelah dikonfirmasi
+    def _confirmed_fields(self):
+        return super()._confirmed_fields() | {'payment_term_id', 'prepayment_percent', 'prepayment_amount'}
+
+    def _confirmed_state(self):
+        return {**super()._confirmed_state(), 'terms': self._control_terms()}
+
+    def _riskier_terms(self, old, term=None):
+        """Termin sekarang (atau `term`) lebih berisiko daripada `old` = (hari, DP) dan melampaui standar: uraiannya; kosong bila tidak."""
+        days, dp = self._control_terms(term)
+        if days <= old[0] and float_compare(dp, old[1], precision_digits=4) >= 0:
+            return []
+        return (self._control_issues(term=term)['terms'] or {}).get('texts') or []
+
+    def _confirmed_hold_message(self, before):
+        texts = self._riskier_terms(before['terms'])
+        text = texts and self.env._('Perlu persetujuan: %s. Pesanan ini sudah dikonfirmasi, jadi terminnya hanya dapat dilonggarkan lewat “Ajukan Termin”.', '; '.join(texts))
+        return ' '.join(filter(None, (super()._confirmed_hold_message(before), text))) or False
+
     def _quote_portal_blocker(self, revision=None):
         """Pelanggan dapat mengubah jumlah produk opsional; jumlahnya tetap harus memenuhi minimum."""
         blocker = super()._quote_portal_blocker(revision)
@@ -141,18 +166,34 @@ class SaleOrder(models.Model):
     def _sync_exceptions(self):
         if self.env.context.get('sale_control_defer') or not self.ids:
             return
-        active = self.env['clickerp.sale.exception'].sudo().search([('order_id', 'in', self.ids), ('state', 'in', ('pending', 'approved')),
-                                                                    ('order_id.state', 'in', ('draft', 'cancel'))])
+        active = self.env['clickerp.sale.exception'].sudo().search([
+            ('order_id', 'in', self.ids), '|', '&', ('state', 'in', ('pending', 'approved')), ('order_id.state', 'in', ('draft', 'cancel')),
+            '&', ('state', '=', 'pending'), ('after_confirm', '=', True)])
         for request in active:
             if request._outdated():
                 request._invalidate()
 
     # ------------------------------------------------------------------ tombol
+    def _exception_blocker(self):
+        """Alasan pengajuan belum dapat dibuat sekarang; False bila boleh."""
+        self.ensure_one()
+        if self.state not in ('draft', 'sale'):
+            return self.env._('Persetujuan diajukan dari penawaran draf. Klik “Buat Revisi” dulu bila penawarannya sudah terkirim.')
+        if self.state == 'sale' and self.locked:
+            return self.env._('Pesanan ini terkunci. Buka kuncinya dulu, lalu ajukan terminnya.')
+        if self.sudo().exception_pending:
+            return self.env._('Pengajuan untuk penawaran ini masih menunggu keputusan. Tarik dulu bila ingin mengubahnya.')
+        return False
+
     def action_request_exception(self):
         self.ensure_one()
         self.check_access('write')
+        blocker = self._exception_blocker()
+        if blocker:
+            raise UserError(blocker)
         wizard = self.env['clickerp.sale.exception.wizard'].create({'order_id': self.id})
-        return {'type': 'ir.actions.act_window', 'name': self.env._('Ajukan Persetujuan'), 'res_model': wizard._name, 'res_id': wizard.id,
+        title = self.env._('Ajukan Termin') if self.state == 'sale' else self.env._('Ajukan Persetujuan')
+        return {'type': 'ir.actions.act_window', 'name': title, 'res_model': wizard._name, 'res_id': wizard.id,
                 'view_mode': 'form', 'target': 'new'}
 
     def action_view_exceptions(self):

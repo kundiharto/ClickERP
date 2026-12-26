@@ -1,3 +1,46 @@
+# PR_TERAKHIR — Lima celah P0 di kendali dan payroll
+
+Cabang `feat/tutorials-framework-help-center`. **Belum digabung atau dipasang.**
+
+## Yang diperbaiki
+| Temuan | Sekarang |
+|---|---|
+| FRIC-SO-01 | Harga di bawah batas dan termin yang lebih berisiko di pesanan terkonfirmasi harus diajukan dari pesanan itu, lalu berlaku sendiri setelah disetujui |
+| FRIC-APV-01 | Persetujuan gugur bila totalnya naik, atau kontak, mata uang, atau isinya berganti. Berlaku untuk order pembelian, batch pembayaran, batch gaji, dan ECO yang gerbangnya dinyalakan |
+| FRIC-QC-01 | Jumlah yang gagal pemeriksaan wajib masuk lokasi karantina di luar gudang. Pengiriman ke pelanggan ditahan, dan hanya Manajer Mutu yang bisa melepasnya dengan alasan |
+| FRIC-PAY-01 | Karyawan yang sudah diarsipkan ikut pay run bulan terakhirnya. Yang belum punya slip muncul di Dashboard Payroll |
+| FRIC-PAY-02 | Gaji dihitung menurut nilai yang berlaku pada tiap hari kerja, dengan keterangan di slip |
+
+## Ikut diperbaiki karena menghalangi
+- `clickerp_address`: menambah jumlah pada pesanan terkonfirmasi berakhir dengan galat karena pindahan stoknya sudah digabung.
+- `clickerp_ai`: langkah yang berhenti di jendela pertanyaan kini dilaporkan belum tuntas. Sebelumnya dianggap berhasil.
+- `clickerp_barcode`: pesan validasi menyebut nama jendelanya, bukan nama teknis.
+
+## Keputusan pemilik
+- Harga pesanan: ditahan dan bisa diajukan.
+- Setuju ulang: bila total naik berapa pun, atau isinya berganti. Penurunan nilai tetap lolos.
+- Gagal uji: karantina otomatis, produksi ikut aturan yang sama.
+- BPJS: dari gaji yang dibayar bulan itu.
+
+## Keterbatasan
+Yang perlu diketahui saat memakainya ada di `docs/modul`. Rincian lain dicatat pemilik di luar repo.
+
+## Dampak pada data yang ada
+- Kolom baru di pengajuan diskon, pengajuan syarat khusus, permintaan persetujuan, pemeriksaan mutu, gudang, dan slip gaji. Tidak ada skrip migrasi, dan tidak ada data lama yang diubah.
+- Lokasi karantina dibuat saat pertama kali dipakai.
+
+## Hasil tes
+- Setiap temuan: tesnya gagal dulu, lalu lulus. `clickerp_quality` 36, `clickerp_payroll` dan `clickerp_payroll_id` 47, `clickerp_approvals` beserta gerbang 53, `clickerp_sale_control` 30, `TestDiscount` 33, semuanya tanpa kegagalan.
+- Regresi modul terkait di salinan data simulasi: 1.426 tes, 3 gagal. Ketiganya tes kurs (`TestEngine.test_fx_spike`, `TestCost.test_fx_drift_cron_flags_basis`, `TestCost.test_fx_from_odoo_rate_table_and_missing_rate_warning`) yang terganggu kurs USD di data simulasi, dan lulus setelah tabel kurs uji dikosongkan.
+- `clickerp_roles` diulang setelah perubahan terakhir: 350 tes, 0 gagal.
+- Dilihat di peramban: jendela Barang Gagal Pemeriksaan, Lepas dari Karantina, peringatan persetujuan di order pembelian, slip dan pay run, Dashboard Payroll, serta Ajukan Termin dan Ajukan Diskon sebagai Staf Penjualan.
+- **Belum diuji:** pemakaian sungguhan, hasil gaji terhadap hitungan akuntan, alur pemindai dengan perangkat fisik, dan upgrade di server asli.
+
+## Memasang
+Cadangkan database, lalu `-u clickerp_address,clickerp_approvals,clickerp_quotation,clickerp_sale_control,clickerp_quality,clickerp_payroll,clickerp_barcode,clickerp_ai,clickerp_roles`.
+
+---
+
 # PR_TERAKHIR — Laporan Penjualan & Pemasaran (`clickerp_sales_marketing_report`, `clickerp_roles`)
 
 Cabang `feat/sales-marketing-report-mvp`, di atas `master` 59b5d9f. Digabung ke `master` dan dipasang di database `clickerp` pada 25 Desember 2026 (cadangan: `~/ClickERP-backups/clickerp-20261225-0156-sebelum-laporan-db.dump` dan `-filestore.tar.gz`). Rincian: `docs/laporan-penjualan.md` dan `SALES_MARKETING_REPORT_ARCHITECTURE_AUDIT.md`.

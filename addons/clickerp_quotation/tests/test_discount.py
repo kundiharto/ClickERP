@@ -313,3 +313,91 @@ class TestDiscount(PricingCommon):
                                          'fsm_sale_order_id': self.order.id})
         self.order.with_user(self.seller).action_confirm()
         self.assertEqual(self.order.state, 'sale')
+
+    # ------------------------------------------------------------------ setelah pesanan dikonfirmasi
+    def confirmed(self, price=20 * M, qty=1):
+        order = self.quote_for(self.product, price=price)
+        order.order_line.product_uom_qty = qty
+        order.order_line.price_unit = price   # mengubah jumlah menghitung ulang harga daftar
+        order.with_user(self.seller).action_confirm()
+        self.assertEqual(order.state, 'sale')
+        return order.with_user(self.seller)
+
+    def test_30_confirmed_price_cut_is_held(self):
+        order = self.confirmed()
+        for change in (lambda: order.order_line.write({'price_unit': self.floor * 0.9}), lambda: order.order_line.write({'discount': 60}),
+                       lambda: order.write({'order_line': [Command.update(order.order_line.id, {'price_unit': self.floor * 0.9})]})):
+            with self.assertRaisesRegex(UserError, 'Ajukan Diskon'), self.cr.savepoint():
+                change()
+        self.assertEqual((order.order_line.price_unit, order.order_line.discount), (20 * M, 0))
+
+    def test_31_confirmed_harmless_changes_are_saved(self):
+        order = self.confirmed()
+        order.order_line.price_unit = 19 * M
+        order.order_line.price_unit = 21 * M
+        order.order_line.product_uom_qty = 2
+        order.write({'client_order_ref': 'PO-9'})
+        self.assertEqual(order.order_line._quote_net_price(), 21 * M)
+        self.assertIn('Harga Mesin Uji Diskon diubah', ' '.join(order.message_ids.mapped('body')), 'harga lama dan baru terbaca di riwayat')
+
+    def test_32_confirmed_after_cost_rise(self):
+        """Biaya naik sesudah konfirmasi: mengurangi jumlah tetap boleh, menambah jumlah pada harga rugi tidak."""
+        order = self.confirmed(price=self.floor, qty=5)
+        self.sheet(self.product, cost=15 * M)
+        order.order_line.product_uom_qty = 4
+        order.order_line.price_unit = self.floor * 1.01
+        self.assertEqual((order.order_line.product_uom_qty, order.order_line.price_unit), (4, self.floor * 1.01))
+        with self.assertRaisesRegex(UserError, 'Ajukan Diskon'):
+            order.order_line.product_uom_qty = 50
+
+    def test_33_confirmed_new_line_is_checked(self):
+        order = self.confirmed()
+        values = {'product_id': self.product.product_variant_id.id, 'price_unit': self.floor * 0.5}
+        with self.assertRaisesRegex(UserError, 'Ajukan Diskon'), self.cr.savepoint():
+            order.write({'order_line': [Command.create(values)]})
+        with self.assertRaisesRegex(UserError, 'Ajukan Diskon'), self.cr.savepoint():
+            self.env['sale.order.line'].with_user(self.seller).create({**values, 'order_id': order.id})
+        order.write({'order_line': [Command.create({**values, 'price_unit': 20 * M})]})
+        self.assertEqual(len(order.order_line), 2)
+
+    def test_34_confirmed_discount_request_applies(self):
+        order = self.confirmed()
+        price = self.floor * 0.97
+        request = self.ask(price=price, order=order)
+        self.assertEqual((request.state, order.order_line.price_unit), ('pending', 20 * M))
+        request.with_user(self.approver).decide('approve')
+        self.assertEqual((order.state, order.quote_revision), ('sale', 0), 'pesanan tetap berjalan, tidak menjadi draf')
+        self.assertAlmostEqual(order.order_line._quote_net_price(), price, 0)
+        self.assertNotIn('siap dikirim', ' '.join(order.message_ids.mapped('body')))
+        with self.assertRaisesRegex(UserError, 'Ajukan Diskon'), self.cr.savepoint():
+            order.order_line.price_unit = price * 0.9
+        with self.assertRaisesRegex(UserError, 'Ajukan Diskon'), self.cr.savepoint():
+            order.order_line.product_uom_qty = 10
+
+    def test_35_confirming_drops_the_draft_request(self):
+        """Pelanggan sepakat pada harga lama, jadi pengajuan dari masa draf tidak boleh mengubah pesanannya."""
+        request = self.ask(price=self.floor * 0.97)
+        self.order.with_user(self.seller).action_confirm()
+        self.assertEqual(request.state, 'invalidated')
+
+    def test_36_confirmed_request_limits(self):
+        order = self.confirmed()
+        order.sudo().action_lock()
+        with self.assertRaisesRegex(UserError, 'terkunci'):
+            order.action_request_discount()
+        order.sudo().action_unlock()
+        self.product.invoice_policy = 'order'
+        request = self.ask(price=self.floor * 0.97, order=order)
+        order.sudo()._create_invoices()
+        with self.assertRaisesRegex(UserError, 'berubah'), self.cr.savepoint():
+            request.with_user(self.approver).decide('approve')
+        request.with_user(self.seller).action_cancel_request()
+        with self.assertRaisesRegex(UserError, 'difakturkan'):
+            order.action_request_discount()
+
+    def test_37_confirmed_hold_can_be_off(self):
+        self.env['clickerp.quotation.layout'].search([('company_id', '=', self.company.id)]).unlink()
+        self.env['clickerp.quotation.layout'].create({'company_id': self.company.id, 'hold_below_limit': False})
+        order = self.confirmed()
+        order.order_line.price_unit = self.floor * 0.5
+        self.assertEqual(order.order_line.price_unit, self.floor * 0.5)

@@ -60,6 +60,7 @@
                 </header>
                 <sheet>
                     <div class="alert alert-warning" role="alert" invisible="not warning_text"><field name="warning_text" nolabel="1"/></div>
+                    <div class="alert alert-info" role="alert" invisible="not basis_note"><field name="basis_note" nolabel="1"/></div>
                     <div class="oe_button_box" name="button_box">
                         <button name="action_open_worked_days" type="object" class="oe_stat_button" icon="calendar_today" string="Kalender"/>
                         <button name="action_open_move" type="object" class="oe_stat_button" icon="book" string="Entri Jurnal" invisible="not move_id"/>

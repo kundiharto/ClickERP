@@ -14,4 +14,17 @@
 Pindahkan ke tahap berikutnya seiring kemajuan; tutup bila terbukti beres.</field>
         <field name="highlight_fields">stage_id</field>
     </record>
+    <record id="guide_qalert_quarantine" model="clickerp.guide.rule">
+        <field name="code">guide_qalert_quarantine</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.quality.alert')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('check_id.fail_action', '=', 'quarantine')]</field>
+        <field name="level">warning</field>
+        <field name="sequence">5</field>
+        <field name="title">Barang yang gagal ada di karantina</field>
+        <field name="body">Barangnya tidak terhitung siap jual sampai dilepas, diretur, atau dibuang.</field>
+        <field name="steps">Diretur ke pemasok atau dibuang: buat transfer atau catat barang rusak dengan lokasi asal karantina.
+Boleh dipakai: Manajer Mutu klik “Lepas dari Karantina” dan menulis alasannya.</field>
+        <field name="highlight_fields">quarantine_qty</field>
+    </record>
 </odoo>

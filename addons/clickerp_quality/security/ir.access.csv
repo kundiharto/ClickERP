@@ -25,3 +25,9 @@ access_quality_multi_company_check,quality.check.company,clickerp.quality.check,
 access_company_clickerp_quality_alert,clickerp.quality.alert.company,clickerp.quality.alert,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
 access_company_clickerp_quality_point,clickerp.quality.point.company,clickerp.quality.point,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
 access_company_clickerp_quality_team,clickerp.quality.team.company,clickerp.quality.team,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_quality_fail_wizard_stock,quality.fail.wizard.stock,clickerp.quality.fail.wizard,stock.group_stock_user,crud,
+access_quality_fail_wizard_mrp,quality.fail.wizard.mrp,clickerp.quality.fail.wizard,mrp.group_mrp_user,crud,
+access_quality_fail_wizard_user,quality.fail.wizard.user,clickerp.quality.fail.wizard,group_quality_user,crud,
+access_quality_fail_line_stock,quality.fail.line.stock,clickerp.quality.fail.wizard.line,stock.group_stock_user,crud,
+access_quality_fail_line_mrp,quality.fail.line.mrp,clickerp.quality.fail.wizard.line,mrp.group_mrp_user,crud,
+access_quality_fail_line_user,quality.fail.line.user,clickerp.quality.fail.wizard.line,group_quality_user,crud,

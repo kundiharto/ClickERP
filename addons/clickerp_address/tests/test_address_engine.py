@@ -275,6 +275,15 @@ class TestAddressEngine(TransactionCase):
         for pick in so.picking_ids:
             self.assertIn('Jl. Awal 1', pick.address_formatted_snapshot)
 
+    def test_60b_confirmed_order_quantity_can_grow(self):
+        """Pindahan tambahan digabung ke pindahan lama, jadi rekamannya sudah hilang saat potret alamat diambil."""
+        product = self.env['product.product'].create({'name': 'Barang Tambah', 'type': 'consu', 'is_storable': True})
+        order = self.env['sale.order'].create({'partner_id': self.env['res.partner'].create({'name': 'Pembeli Tambah'}).id, 'order_line': [
+            (0, 0, {'product_id': product.id, 'product_uom_qty': 1, 'price_unit': 1000})]})
+        order.action_confirm()
+        order.order_line.product_uom_qty = 3
+        self.assertEqual(sum(order.picking_ids.move_ids.mapped('product_uom_qty')), 3)
+
     def test_61_snapshot_purchase_and_invoice(self):
         vendor = self.env['res.partner'].create({'name': 'Vendor Snap', 'street': 'Jl. Vendor 7', 'zip': '40153', 'country_id': self.ID.id})
         prod = self.env['product.product'].create({'name': 'Bahan', 'type': 'consu', 'standard_price': 5})
