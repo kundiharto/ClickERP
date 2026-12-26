@@ -341,6 +341,36 @@ class TestApprovalGate(Common):
         run.action_validate()
         self.assertEqual(run.state, 'validated')
 
+    def _buyer(self):
+        return self.env['res.users'].with_context(no_reset_password=True).create({
+            'name': 'Pembeli Gerbang', 'login': 'pembeli_gate', 'email': 'pg@example.com', 'group_ids': [(6, 0, [self.env.ref('clickerp_roles.role_supply').id])]})
+
+    def test_15_requester_cannot_open_the_gate(self):
+        self._gate('clickerp_roles.gate_purchase')
+        buyer = self._buyer()
+        po = self._po().with_user(buyer)
+        request = self._ask(po).with_user(buyer)
+        self.assertEqual((request.create_uid, request.request_owner_id, request.state), (buyer, buyer, 'pending'))
+        line = request.sudo().approver_ids.with_user(buyer)
+        for record, vals in ((request, {'state': 'approved'}), (line, {'status': 'approved'}), (line, {'user_id': buyer.id})):
+            with self.subTest(vals=vals), self.assertRaises(AccessError):
+                record.write(vals)
+        loose = self.env['clickerp.approval.category'].create({'name': 'Longgar', 'approver_ids': [(0, 0, {'user_id': buyer.id})]})
+        with self.assertRaises(AccessError):
+            self.env['clickerp.approval.request'].with_user(buyer).create({'category_id': loose.id, 'res_model': po._name, 'res_id': po.id})
+        with self.assertRaises(UserError):
+            po.button_confirm()
+        request.with_user(self.approver).action_approve()
+        po.button_confirm()
+        self.assertEqual(po.state, 'purchase')
+
+    def test_16_request_ignores_defaults_from_the_client(self):
+        self._gate('clickerp_roles.gate_purchase')
+        buyer = self._buyer()
+        po = self._po().with_user(buyer).with_context(default_state='approved', default_status='approved', default_approver_ids=[(0, 0, {'user_id': buyer.id})])
+        request = self._ask(po).sudo()
+        self.assertEqual((request.state, request.approver_ids.user_id, request.approver_ids.status), ('pending', self.approver, 'pending'))
+
 
 @tagged('post_install', '-at_install', 'clickerp_roles')
 class TestSignMixin(TransactionCase):

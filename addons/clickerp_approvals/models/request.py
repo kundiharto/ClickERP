@@ -6,16 +6,53 @@ STATES = [('new', 'Baru'), ('pending', 'Terkirim'), ('approved', 'Disetujui'),
 APPROVER_STATUS = [('new', 'Baru'), ('pending', 'Untuk Disetujui'), ('approved', 'Disetujui'),
                    ('refused', 'Ditolak'), ('cancel', 'Dibatalkan')]
 TODO = 'clickerp_approvals.mail_activity_data_approval'
-# field bisnis yang tidak boleh diubah oleh approver non-pemilik
-BUSINESS_FIELDS = {'name', 'category_id', 'request_owner_id', 'partner_id', 'date', 'date_start', 'date_end',
-                   'quantity', 'amount', 'reference', 'location', 'reason', 'product_line_ids', 'approver_ids'}
+# isi permintaan: hanya diubah pemiliknya (atau petugas), dan hanya sebelum dikirim
+BUSINESS_FIELDS = {'name', 'category_id', 'request_owner_id', 'company_id', 'partner_id', 'date', 'date_start', 'date_end', 'quantity', 'amount',
+                   'reference', 'location', 'reason', 'request_properties', 'product_line_ids', 'approver_ids'}
+# isi yang berasal dari transaksinya, jadi tidak pernah diubah tangan
+LINKED_FIELDS = {'name', 'category_id', 'request_owner_id', 'company_id', 'partner_id', 'amount', 'reference', 'product_line_ids', 'approver_ids'}
+
+
+class DecisionLock(models.AbstractModel):
+    """Kolom yang hanya ditulis sistem. Metode resmi memeriksa haknya dulu, lalu menulis dengan sudo; panggilan dari luar tidak pernah
+    bersudo, dan tidak ada kunci konteks yang membukanya. `_system_fields`: {kolom: nilai awal yang boleh ikut terkirim formulir}."""
+    _name = 'clickerp.approval.lock'
+    _description = 'Kunci Keputusan Persetujuan'
+
+    _system_fields = {}
+
+    def _check_system_fields(self, vals_list, creating=False):
+        if self.env.su:
+            return
+        for vals in vals_list:
+            if any(name in vals and not (creating and vals[name] == initial) for name, initial in self._system_fields.items()):
+                raise AccessError(self.env._('Status, keputusan, dan tautan persetujuan hanya diubah oleh sistem lewat tombolnya.'))
+
+    @api.model
+    def default_get(self, fields):
+        """Nilai bawaan dari konteks atau yang disimpan pengguna tidak berlaku untuk kolom sistem, juga saat sistem yang membuat rekamannya."""
+        names = set(self._system_fields)
+        return {**super().default_get([f for f in fields if f not in names]),
+                **{f: self._system_fields[f] for f in fields if f in names and self._fields[f].default}}
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        self._check_system_fields(vals_list, creating=True)
+        return super().create(vals_list)
+
+    def write(self, vals):
+        self._check_system_fields([vals])
+        return super().write(vals)
 
 
 class ApprovalRequest(models.Model):
     _name = 'clickerp.approval.request'
     _description = 'Permintaan Persetujuan'
-    _inherit = ['mail.thread', 'mail.activity.mixin']
+    _inherit = ['clickerp.approval.lock', 'mail.thread', 'mail.activity.mixin']
     _order = 'id desc'
+
+    # `approval_minimum` tidak punya nilai awal yang sah dari luar: selalu dihitung dari kategori
+    _system_fields = {'state': 'new', 'forced': False, 'approval_minimum': None, 'rfq_id': False, 'res_model': False, 'res_id': False, 'record_snapshot': None}
 
     name = fields.Char('Subjek Persetujuan', tracking=True)
     category_id = fields.Many2one('clickerp.approval.category', 'Kategori', required=True, tracking=True)
@@ -23,7 +60,7 @@ class ApprovalRequest(models.Model):
     request_owner_id = fields.Many2one('res.users', 'Pemilik Permintaan', required=True,
                                        default=lambda s: s.env.user, tracking=True,
                                        domain=[('share', '=', False)])
-    state = fields.Selection(STATES, 'Status', default='new', tracking=True, copy=False, index=True)
+    state = fields.Selection(STATES, 'Status', default='new', tracking=True, copy=False, index=True, readonly=True)
     reason = fields.Html('Deskripsi')
 
     # field dinamis menurut kategori
@@ -60,8 +97,8 @@ class ApprovalRequest(models.Model):
     attachment_count = fields.Integer('Jumlah Dokumen', compute='_compute_attachment_count')
     forced = fields.Boolean('Disetujui Paksa', copy=False, readonly=True)
     rfq_id = fields.Many2one('purchase.order', 'RFQ', copy=False, readonly=True)
-    res_model = fields.Char('Model Terkait', copy=False, index=True)
-    res_id = fields.Many2oneReference('Rekaman Terkait', model_field='res_model', copy=False)
+    res_model = fields.Char('Model Terkait', copy=False, index=True, readonly=True)
+    res_id = fields.Many2oneReference('Rekaman Terkait', model_field='res_model', copy=False, readonly=True)
     record_snapshot = fields.Json('Isi Saat Diajukan', copy=False, readonly=True)   # diisi sistem; pembanding bila transaksinya diubah
 
     # ------------------------------------------------------------------ compute
@@ -70,20 +107,19 @@ class ApprovalRequest(models.Model):
         for rec in self:
             if rec.state not in ('new', False) or not rec.category_id:
                 continue
-            cmds = [(5, 0, 0)]
-            seen = set()
-            cat = rec.category_id
-            if cat.manager_approval:
-                manager_user = rec.request_owner_id.sudo().employee_id.parent_id.user_id \
-                    if rec.request_owner_id else self.env['res.users']
-                if manager_user and manager_user != rec.request_owner_id:
-                    cmds.append((0, 0, {'user_id': manager_user.id, 'required': True, 'sequence': 0}))
-                    seen.add(manager_user.id)
-            for line in cat.approver_ids:
-                if line.user_id.id not in seen:
-                    cmds.append((0, 0, {'user_id': line.user_id.id, 'required': line.required, 'sequence': line.sequence}))
-                    seen.add(line.user_id.id)
-            rec.approver_ids = cmds
+            rec.approver_ids = [(5, 0, 0), *((0, 0, vals) for vals in rec._category_approvers())]
+
+    def _category_approvers(self):
+        """Isian baris penyetuju menurut kategori: atasan pengaju (bila diatur), lalu daftar kategorinya."""
+        self.ensure_one()
+        cat, found = self.category_id, {}
+        if cat.manager_approval:
+            manager_user = self.request_owner_id.sudo().employee_id.parent_id.user_id if self.request_owner_id else self.env['res.users']
+            if manager_user and manager_user != self.request_owner_id:
+                found[manager_user.id] = {'user_id': manager_user.id, 'required': True, 'sequence': 0}
+        for line in cat.approver_ids:
+            found.setdefault(line.user_id.id, {'user_id': line.user_id.id, 'required': line.required, 'sequence': line.sequence})
+        return list(found.values())
 
     @api.depends('category_id.approval_minimum')
     def _compute_minimum(self):
@@ -116,10 +152,13 @@ class ApprovalRequest(models.Model):
             rec.attachment_count = counts.get(rec.id, 0)
 
     # ------------------------------------------------------------------ CRUD
+    @api.model
+    def default_get(self, fields):
+        # Penyetuju berasal dari kategori, bukan dari nilai bawaan yang dibawa klien.
+        return super().default_get([f for f in fields if f != 'approver_ids'])
+
     @api.model_create_multi
     def create(self, vals_list):
-        if not self.env.su and any('record_snapshot' in vals for vals in vals_list):
-            raise AccessError(self.env._('Isi saat diajukan hanya dicatat oleh sistem.'))
         for vals in vals_list:
             if not vals.get('name') and vals.get('category_id'):
                 cat = self.env['clickerp.approval.category'].browse(vals['category_id'])
@@ -131,13 +170,8 @@ class ApprovalRequest(models.Model):
         return super().create(vals_list)
 
     def write(self, vals):
-        if not self.env.su and 'record_snapshot' in vals:
-            raise AccessError(self.env._('Isi saat diajukan hanya dicatat oleh sistem.'))
-        if not self.env.su and BUSINESS_FIELDS & set(vals) \
-                and not self.env.user.has_group('clickerp_approvals.group_approval_user'):
-            for rec in self:
-                if rec.request_owner_id != self.env.user:
-                    raise AccessError(self.env._('Hanya pemilik permintaan yang dapat mengubahnya.'))
+        if not self.env.su and BUSINESS_FIELDS & set(vals):
+            self._check_content_editable(linked=bool(LINKED_FIELDS & set(vals)))
         for rec in self:
             if rec.state not in ('new',) and ({'category_id', 'request_owner_id'} & set(vals)):
                 raise UserError(self.env._('Kategori dan pemilik tidak dapat diubah setelah dikirim.'))
@@ -147,6 +181,20 @@ class ApprovalRequest(models.Model):
         if any(r.state == 'approved' for r in self):
             raise UserError(self.env._('Permintaan yang sudah disetujui tidak dapat dihapus, hanya diarsipkan.'))
         return super().unlink()
+
+    def _check_content_editable(self, linked=True):
+        """Isi, baris produk, dan penyetuju hanya disusun pemiliknya (atau petugas) sebelum dikirim, supaya yang diputuskan sama dengan yang diajukan.
+        `linked`: perubahannya menyentuh bagian yang ditentukan transaksinya."""
+        if self.env.su:
+            return
+        officer = self.env.user.has_group('clickerp_approvals.group_approval_user')
+        for rec in self:
+            if not officer and self.env.user not in rec.request_owner_id | rec.create_uid:
+                raise AccessError(self.env._('Hanya pemilik permintaan yang dapat mengubahnya.'))
+            if linked and rec.res_model:
+                raise AccessError(self.env._('Isi dan penyetuju permintaan ini mengikuti transaksinya. Ubah transaksinya, lalu minta persetujuan lagi.'))
+            if rec.state != 'new':
+                raise UserError(self.env._('Permintaan yang sudah dikirim tidak dapat diubah. Klik “Batalkan”, lalu “Kembali ke Draft” untuk memperbaikinya.'))
 
     # ------------------------------------------------------------------ validasi
     def _check_ready(self):
@@ -173,6 +221,23 @@ class ApprovalRequest(models.Model):
                 raise UserError(_('Tanggal selesai tidak boleh sebelum tanggal mulai.'))
             if not rec.approver_ids:
                 raise UserError(_('Tambahkan setidaknya satu approver sebelum mengirim.'))
+
+    def _check_approvers(self):
+        """Daftar penyetuju yang disunting pengaju tetap memuat semua penyetuju dari kategorinya, dan pemiliknya tidak menyetujui permintaannya
+        sendiri. Permintaan yang tertaut ke transaksi disusun sistem, jadi tidak disentuh."""
+        for rec in self.sudo().filtered(lambda r: not r.res_model):
+            expected = {vals['user_id']: vals for vals in rec._category_approvers()}
+            lines = {line.user_id.id: line for line in rec.approver_ids}
+            if rec.request_owner_id.id in lines and rec.request_owner_id.id not in expected:
+                raise UserError(self.env._('Pemilik permintaan tidak dapat menyetujui permintaannya sendiri.'))
+            missing = [vals for user, vals in expected.items() if user not in lines and user != rec.request_owner_id.id]
+            for user, vals in expected.items():
+                if user in lines and vals['required'] and not lines[user].required:
+                    lines[user].required = True
+            if missing:
+                rec.approver_ids = [(0, 0, vals) for vals in missing]
+                names = self.env['res.users'].sudo().browse([vals['user_id'] for vals in missing]).mapped('name')
+                rec.message_post(body=self.env._('Penyetuju dari kategori ditambahkan kembali: %s.', ', '.join(names)))
 
     # ------------------------------------------------------------------ alur
     def _update_state(self):
@@ -257,8 +322,10 @@ class ApprovalRequest(models.Model):
         for rec in self:
             if rec.state != 'new':
                 raise UserError(self.env._('Hanya permintaan berstatus Baru yang dapat dikirim.'))
+        self.check_access('write')
         self._check_ready()
-        for rec in self:
+        self._check_approvers()
+        for rec in self.sudo():
             rec.approver_ids.write({'status': 'new'})
             rec.state = 'pending'
             rec._ask_next()
@@ -356,17 +423,51 @@ class ApprovalRequest(models.Model):
 class ApprovalApprover(models.Model):
     _name = 'clickerp.approval.approver'
     _description = 'Approver Permintaan'
+    _inherit = ['clickerp.approval.lock']
     _order = 'sequence, id'
+
+    _system_fields = {'status': 'new', 'delegated_by_id': False}
 
     request_id = fields.Many2one('clickerp.approval.request', required=True, ondelete='cascade', index=True)
     sequence = fields.Integer(default=10)
     user_id = fields.Many2one('res.users', 'Pengguna', required=True, domain=[('share', '=', False)])
-    status = fields.Selection(APPROVER_STATUS, 'Status', default='new', required=True)
+    status = fields.Selection(APPROVER_STATUS, 'Status', default='new', required=True, readonly=True)
     required = fields.Boolean('Wajib')
     delegated_by_id = fields.Many2one('res.users', 'Mewakili', readonly=True, copy=False)
     company_id = fields.Many2one(related='request_id.company_id', store=True)
 
     _unique_user = models.Constraint('unique(request_id, user_id)', 'Pengguna ini sudah menjadi approver permintaan.')
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        lines = super().create(vals_list)
+        lines.request_id._check_content_editable()
+        lines._check_not_self()
+        return lines
+
+    def write(self, vals):
+        self.request_id._check_content_editable()
+        if 'request_id' in vals and not self.env.su:
+            raise AccessError(self.env._('Penyetuju tidak dapat dipindahkan ke permintaan lain.'))
+        res = super().write(vals)
+        if 'user_id' in vals:
+            self._check_not_self()
+        return res
+
+    def unlink(self):
+        self.request_id._check_content_editable()
+        return super().unlink()
+
+    def _check_not_self(self):
+        """Pengaju tidak menambahkan dirinya sendiri; yang sudah ditunjuk kategorinya tetap boleh."""
+        if self.env.su:
+            return
+        officer = self.env.user.has_group('clickerp_approvals.group_approval_user')
+        for line in self:
+            request = line.request_id
+            if line.user_id in (request.request_owner_id if officer else request.request_owner_id | self.env.user) \
+                    and line.user_id.id not in [vals['user_id'] for vals in request.sudo()._category_approvers()]:
+                raise UserError(self.env._('Pemilik permintaan tidak dapat menyetujui permintaannya sendiri.'))
 
 
 class ApprovalDelegate(models.TransientModel):
@@ -421,6 +522,23 @@ class ApprovalProductLine(models.Model):
     def _compute_uom(self):
         for rec in self:
             rec.uom_id = rec.product_id.uom_id
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        lines = super().create(vals_list)
+        lines.request_id._check_content_editable()
+        return lines
+
+    def write(self, vals):
+        self.request_id._check_content_editable()
+        res = super().write(vals)
+        if 'request_id' in vals:   # juga permintaan tujuannya
+            self.request_id._check_content_editable()
+        return res
+
+    def unlink(self):
+        self.request_id._check_content_editable()
+        return super().unlink()
 
 
 class MailActivity(models.Model):

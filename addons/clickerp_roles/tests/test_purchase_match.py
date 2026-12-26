@@ -101,7 +101,10 @@ class TestPurchaseMatchException(MatchCommon):
             bill.with_user(self.accountant).write({'match_approved_key': bill._match_key()})
         # Permintaan buatan sendiri di kategori lain tidak melepas tahanan
         other = self.env['clickerp.approval.category'].sudo().create({'name': 'Kategori longgar', 'approver_ids': [(0, 0, {'user_id': self.boss.id})]})
-        fake = self.env['clickerp.approval.request'].with_user(self.accountant).create({'category_id': other.id, 'res_model': 'account.move', 'res_id': bill.id})
+        Request, vals = self.env['clickerp.approval.request'].with_user(self.accountant), {'category_id': other.id, 'res_model': 'account.move', 'res_id': bill.id}
+        with self.assertRaises(AccessError):
+            Request.create(vals)
+        fake = Request.sudo().create(vals)   # lapis kedua: kategorinya tetap diperiksa walau tertaut
         fake.action_confirm()
         fake.with_user(self.boss).action_approve()
         bill.invalidate_recordset()

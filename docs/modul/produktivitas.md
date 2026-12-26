@@ -104,6 +104,9 @@ Dokumen, tanda tangan, persetujuan, pengetahuan, dan jadwal tim di satu tempat.
 - Penyetuju wajib dan jumlah minimum
 - Penyetuju bersamaan atau berurutan, menurut kategorinya
 - Sembilan kategori siap pakai
+- Pengaju boleh menambah penyetuju sebelum mengirim, tetapi tidak dirinya sendiri. Penyetuju dari kategori yang terhapus ditambahkan kembali saat dikirim, dan tercatat di riwayatnya
+- Setelah dikirim, isi dan baris produknya terkunci. Untuk memperbaikinya, klik **Batalkan**, lalu **Kembali ke Draft**, dan kirim lagi
+- Setelah dikirim, daftar penyetuju hanya berubah lewat **Delegasikan**. Pada permintaan dari transaksi, isi dan daftarnya selalu mengikuti transaksinya
 - Permintaan penawaran pembelian dibuat otomatis
 
 **Batasan saat ini**

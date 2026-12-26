@@ -59,8 +59,10 @@ class WorkCase(TransactionCase):
         category = self.env['clickerp.approval.category'].create({
             'name': 'Uji Hook', 'company_id': self.company.id, 'approval_minimum': len(users), 'sequential': sequential, 'allow_delegation': True,
             'approver_ids': [(0, 0, {'user_id': u.id, 'required': True, 'sequence': i}) for i, u in enumerate(users)]})
-        return self.env['clickerp.approval.request'].with_user(self.staff).create({'name': 'Uji', 'category_id': category.id, 'request_owner_id': self.staff.id,
-                                                                                   'res_model': record._name if record else False, 'res_id': record.id if record else False})
+        # Tautan ke dokumen hanya boleh dibuat sistem; selebihnya permintaan ini milik staf
+        return self.env['clickerp.approval.request'].with_user(self.staff).sudo().create({
+            'name': 'Uji', 'category_id': category.id, 'request_owner_id': self.staff.id,
+            'res_model': record._name if record else False, 'res_id': record.id if record else False}).sudo(False)
 
 
 @tagged('post_install', '-at_install', 'clickerp_roles')

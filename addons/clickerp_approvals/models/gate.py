@@ -236,8 +236,9 @@ class ApprovalMixin(models.AbstractModel):
             vals['reference'] = self.display_name
         if changes:
             vals['reason'] = self.env._('Diajukan ulang karena %s.', '; '.join(changes))
-        request = self.env['clickerp.approval.request'].create(vals)
-        request.sudo().record_snapshot = self.sudo()._approval_content()
+        vals['record_snapshot'] = self.sudo()._approval_content()
+        # Tautan ke transaksi dan isinya hanya dicatat sistem; selebihnya berjalan dengan hak pengajunya.
+        request = self.env['clickerp.approval.request'].sudo().create(vals).with_env(self.env)
         # lampiran transaksi ikut, supaya pemohon tidak mengunggah ulang dan penyetuju bisa membacanya
         for attachment in self.env['ir.attachment'].search([('res_model', '=', self._name), ('res_id', '=', self.id), ('res_field', '=', False)]):
             attachment.copy({'res_model': request._name, 'res_id': request.id})

@@ -1,3 +1,40 @@
+# PR_TERAKHIR — Kunci keputusan persetujuan (`clickerp_approvals`)
+
+Cabang `fix/kunci-persetujuan`, di atas `feat/tutorials-framework-help-center` (`9ab1ae2`). **Belum digabung ke `master` atau dipasang.** Gabungkan sesudah cabang itu, karena keduanya mengubah `request.py` dan `gate.py`.
+
+## Yang diperbaiki
+Perbaikan keamanan pada permintaan persetujuan dan gerbang transaksi (order pembelian, batch pembayaran, batch gaji, ECO, dan gerbang lain yang memakai mixin yang sama).
+
+- Status, keputusan, delegasi, jumlah minimum, dan tautan ke transaksi hanya ditulis sistem lewat tombol resmi, juga saat permintaan dibuat. Berlaku untuk semua pengguna, termasuk petugas persetujuan.
+- Daftar penyetuju hanya bisa disusun pengaju atau petugas sebelum dikirim. Sesudahnya hanya **Delegasikan** yang menggantinya.
+- Isi permintaan dan baris produknya terkunci setelah dikirim. Untuk memperbaikinya: **Batalkan**, **Kembali ke Draft**, lalu kirim lagi.
+- Pada permintaan dari transaksi, nama, nominal, referensi, kontak, kategori, pemilik, dan penyetujunya selalu mengikuti transaksinya, juga setelah dikembalikan ke draf. Deskripsinya tetap bisa ditambah pengaju, dan formulirnya menampilkan yang lain hanya-baca.
+- Pengaju tidak bisa menambahkan dirinya sendiri sebagai penyetuju.
+- Penyetuju dari kategori yang terhapus atau diturunkan dari wajib dikembalikan saat dikirim, dan tercatat di riwayat.
+- Kartu di papan persetujuan tidak bisa digeser antar status.
+
+## Untuk pengembang
+- Kode yang membuat atau menutup permintaan harus memakai `sudo()` setelah memeriksa hak penggunanya. Lihat `docs/KONVENSI_INTEGRASI.md`. Semua pemakai yang ada sudah begitu, kecuali gerbang transaksi yang kini disesuaikan.
+- `TestPurchaseMatchException.test_06` diperketat: permintaan bertautan buatan sendiri kini ditolak saat dibuat. Pemeriksaan kategorinya tetap diuji sebagai lapis kedua.
+- Permintaan bertautan di `test_work_performance.py` kini dibuat dengan `sudo()`, seperti yang dilakukan sistem.
+
+## Dampak pada data yang ada
+Tidak ada migrasi dan tidak ada data lama yang diubah. Pada cadangan server utama 26 Desember 2026 pukul 04.56 tidak ada permintaan berstatus Disetujui tanpa keputusan penyetuju atau tanda setujui paksa.
+
+## Hasil tes
+Di salinan cadangan server utama 26 Desember 2026 pukul 04.56, dengan tabel kurs dikosongkan karena kurs USD-nya bertabrakan dengan data tes:
+
+- 17 tes baru. Lima belas gagal pada kode lama lalu lulus; dua lagi menjaga alur resmi dan isian formulir tetap diterima.
+- `clickerp_approvals`: 33 tes, 0 gagal.
+- Seluruh `clickerp_roles`: 352 tes, 0 gagal.
+- Pemakai lain (`clickerp_pi_core`, `_pi_pricing`, `_pi_sourcing`, `_pi_creative`, `_pi_content`, `clickerp_sale_control`, `clickerp_quotation`, `clickerp_project`): 432 tes, 0 gagal.
+- **Belum diuji:** layar di peramban dan upgrade di server asli.
+
+## Memasang
+Cadangkan database, lalu `-u clickerp_approvals`. Bila digabung bersama cabang di bawah, modul itu sudah termasuk di daftarnya.
+
+---
+
 # PR_TERAKHIR — File Transfer Bank di Payroll (`clickerp_payroll`)
 
 Cabang `fix/berkas-transfer-gaji`, di atas Lima celah P0 di bawah. **Belum digabung atau dipasang.**

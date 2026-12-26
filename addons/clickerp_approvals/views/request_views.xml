@@ -63,14 +63,14 @@
                     </div>
                     <div class="oe_title">
                         <label for="name"/>
-                        <h1><field name="name" placeholder="Subjek persetujuan" readonly="state != 'new'"/></h1>
+                        <h1><field name="name" placeholder="Subjek persetujuan" readonly="state != 'new' or res_id"/></h1>
                     </div>
                     <group>
                         <group name="main">
-                            <field name="category_id" readonly="state != 'new'" options="{'no_create': True}"/>
-                            <field name="request_owner_id" readonly="state != 'new'"/>
+                            <field name="category_id" readonly="state != 'new' or res_id" options="{'no_create': True}"/>
+                            <field name="request_owner_id" readonly="state != 'new' or res_id"/>
                             <field name="partner_id" invisible="has_partner == 'no'"
-                                   readonly="state != 'new'"/>
+                                   readonly="state != 'new' or res_id"/>
                             <field name="date" invisible="has_date == 'no'"
                                    readonly="state != 'new'"/>
                             <label for="date_start" string="Periode" invisible="has_period == 'no'"/>
@@ -84,12 +84,12 @@
                             <field name="quantity" invisible="has_quantity == 'no'"
                                    readonly="state != 'new'"/>
                             <field name="amount" invisible="has_amount == 'no'"
-                                   readonly="state != 'new'"/>
+                                   readonly="state != 'new' or res_id"/>
                             <field name="reference" invisible="has_reference == 'no'"
-                                   readonly="state != 'new'"/>
+                                   readonly="state != 'new' or res_id"/>
                             <field name="location" invisible="has_location == 'no'"
                                    readonly="state != 'new'"/>
-                            <field name="company_id" groups="base.group_multi_company" readonly="state != 'new'"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="state != 'new' or res_id"/>
                             <field name="rfq_id" invisible="not rfq_id"/>
                             <field name="forced" invisible="not forced"/>
                             <field name="has_date" invisible="1"/><field name="has_period" invisible="1"/>
@@ -101,7 +101,7 @@
                     </group>
                     <notebook>
                         <page string="Produk" name="products" invisible="has_item == 'no'">
-                            <field name="product_line_ids" readonly="state != 'new'">
+                            <field name="product_line_ids" readonly="state != 'new' or res_id">
                                 <list editable="bottom">
                                     <field name="product_id"/>
                                     <field name="description"/>
@@ -119,7 +119,7 @@
                                 Disetujui bila semua approver wajib setuju dan jumlah persetujuan mencapai minimum
                                 (<field name="approval_minimum" class="oe_inline"/>). Satu penolakan menolak permintaan.
                             </div>
-                            <field name="approver_ids" readonly="state != 'new'">
+                            <field name="approver_ids" readonly="state != 'new' or res_id">
                                 <list editable="bottom" decoration-success="status == 'approved'" decoration-danger="status == 'refused'">
                                     <field name="sequence" widget="handle"/>
                                     <field name="user_id"/>
