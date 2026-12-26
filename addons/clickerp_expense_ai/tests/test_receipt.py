@@ -34,6 +34,8 @@ class TestReceipt(TransactionCase):
         super().setUpClass()
         cls.company = cls.env.company
         cls.company.clickerp_receipt_mode = 'manual'
+        if 'hcm.policy' in cls.env:  # yang diuji hak akuntansinya, bukan aturan persetujuan SDM Terpadu
+            cls.env['hcm.policy']._for(cls.company).expense_dual = False
         cls.currency = cls.company.currency_id
         cls.today = fields.Date.context_today(cls.env['hr.expense'])
         cls.day = cls.today - timedelta(days=3)

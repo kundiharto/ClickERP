@@ -66,12 +66,16 @@ export class WorkPerformance extends Component {
         return "clickerp.work.dashboard";
     }
 
+    fetch() {
+        return this.orm.call(this.service, "get_page", [this.state.page, { ...this.state.params }]);
+    }
+
     async load() {
         const request = ++this.request;
         this.state.loading = true;
         this.state.error = "";
         try {
-            const data = await this.orm.call(this.service, "get_page", [this.state.page, { ...this.state.params }]);
+            const data = await this.fetch();
             if (request === this.request) {
                 this.state.data = data;
                 this.env.config?.setDisplayName?.(data.title);

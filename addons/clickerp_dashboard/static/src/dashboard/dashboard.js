@@ -67,6 +67,12 @@ export class ClickDashboard extends Component {
         useBus(this.env.bus, "CLICKERP:NAVBAR-READY", () => {
             this.state.navbar = true;
         });
+        // Rekomendasi selesai dihitung ulang di belakang: kartunya ikut berganti
+        useBus(this.env.bus, "CLICKERP:INSIGHTS", () => {
+            if (this.state.data.attention) {
+                this.reload("attention");
+            }
+        });
         this.request = 0;
         this.partial = {};
         onMounted(() => {

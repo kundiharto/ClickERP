@@ -61,6 +61,9 @@ export class InsightsWorkspace extends Component {
             const data = await this.orm.call("clickerp.insight.workspace", "get_page", [this.state.page, { ...this.state.params }]);
             if (request === this.request) {
                 this.state.data = data;
+                if (data.stale) {
+                    this.renew(request);
+                }
             }
         } catch (e) {
             if (request === this.request) {
@@ -71,6 +74,18 @@ export class InsightsWorkspace extends Component {
             if (request === this.request) {
                 this.state.loading = false;
             }
+        }
+    }
+
+    /** Hitungan baru berjalan di belakang selagi hasil terakhir dibaca. Batal bila pengguna sudah berpindah atau menyaring. */
+    async renew(request) {
+        try {
+            const data = await this.orm.silent.call("clickerp.insight.workspace", "get_page", [this.state.page, { ...this.state.params, wait: true }]);
+            if (request === this.request) {
+                this.state.data = data;
+            }
+        } catch {
+            // Hasil terakhir tetap tampil.
         }
     }
 

@@ -127,6 +127,7 @@ Penilaian, prioritas, dan tindakan sepenuhnya memakai aturan, jadi Insights berj
 - Dokumen operasional dinilai berkala, setiap 2 sampai 24 jam menurut aturannya.
 - Lama di suatu tahap dicatat sejak fitur ini terpasang. Untuk dokumen lama, angkanya diberi keterangan perkiraan.
 - Perubahan dokumen dinilai lewat antrean, biasanya dalam beberapa menit, bukan seketika.
+- Lampu Insights dan kartu di Ringkasan menampilkan hasil terakhir lebih dulu, lalu berganti sendiri setelah hitungan baru selesai.
 - Isi percakapan WhatsApp tetap di OmniCRM. Insights hanya melihat apakah pesan terkirim atau dibalas.
 - Pengiriman lewat OmniCRM dan server email yang sebenarnya belum diuji. Mulailah dengan mode uji coba.
 - Penawaran yang terkirim sebelum ada riwayat revisi tidak punya tanggal kirim. Lamanya dihitung dari kontak terakhir, atau dari tanggal penawarannya.

@@ -24,6 +24,22 @@ class SalesReportPage(models.AbstractModel):
 
     # ------------------------------------------------------------------ pintu
     @api.model
+    def view_page(self, page, params=None, fresh=False):
+        """Pintu layar: hasil terakhir yang tersimpan bila ada, lengkap dengan jamnya. `stale`: layar perlu memanggil lagi dengan `fresh`."""
+        params, cache = dict(params or {}), self.env['clickerp.sales.report.cache']
+        if page not in PAGES:
+            raise UserError(self.env._('Halaman tidak dikenal.'))
+        period, scope = self._period(params), self._scope(page, params)
+        self.env['clickerp.sales.report.access']._check(*scope)
+        rest = {k: v for k, v in params.items() if k not in ('kind', 'year', 'number', 'scope')}
+        key = cache._key([page, period.kind, period.year, period.number, *scope, rest])
+        data, at = (None, None) if fresh else cache._get(key)
+        if not data:
+            data = self.get_page(page, params)
+            at = cache._put(key, data)
+        return {**data, 'updated_at': fields.Datetime.to_string(at), 'stale': not cache._is_fresh(at)}
+
+    @api.model
     def get_page(self, page, params=None):
         params = dict(params or {})
         if page not in PAGES:

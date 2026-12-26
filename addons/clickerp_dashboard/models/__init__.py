@@ -6,3 +6,4 @@ from . import widgets_list
 from . import widgets_hr
 from . import activity_feed
 from . import dashboard
+from . import mail_message

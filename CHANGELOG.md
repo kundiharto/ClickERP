@@ -4,6 +4,12 @@
 
 Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak dicatat di sini; rinciannya ada di [riwayat commit](https://github.com/kundiharto/ClickERP/commits/master).
 
+## 27 Desember 2026
+
+**Lebih baik**
+
+- **Lembur yang melewati pukul 00.00 dihitung utuh.** Sebelumnya hadir 08.00–01.00 dengan lembur disetujui 22.00–01.00 hanya terhitung 2 jam, bukan 3. Jam sesudah tengah malam juga terbaca sebagai absen masuk keesokan harinya, sehingga yang terlambat atau tidak hadir pada hari itu tidak tercatat. Slip yang masih draf ikut betul setelah Anda mengklik **Hitung**. Slip yang sudah divalidasi tidak diubah; periksa yang memuat lembur lewat tengah malam. [Panduan](docs/modul/sdm.md#kebijakan-penggajian)
+
 ## 26 Desember 2026
 
 **Baru**
@@ -33,6 +39,8 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 - **Pelamar menjadi karyawan lewat satu tombol.** Tahap bawaannya kini bernama **Penawaran** dan **Diterima**; tahap yang sudah Anda ganti namanya tidak diubah. Pindah ke Penawaran perlu lembar wawancara yang sudah dikirim, dan jumlahnya bisa diatur di Kebijakan SDM. [Panduan](docs/modul/sdm.md#perekrutan-terarah)
 - **Karyawan tidak lagi bisa mengubah jam absennya sendiri secara langsung;** perubahannya lewat Koreksi Absensi. Petugas SDM juga tidak bisa menyetujui cutinya sendiri. Keduanya bisa diatur di Kebijakan SDM. [Panduan](docs/modul/sdm.md#waktu-kerja)
+- **Pengeluaran karyawan tanpa atasan kini menunggu persetujuan bagian keuangan,** tidak lagi langsung disetujui. Bila ingin seperti sebelumnya, matikan **Pengeluaran Sendiri Disetujui Orang Lain** di Kebijakan SDM.
+- **Laporan Penjualan, Ringkasan, dan Insights terbuka jauh lebih cepat.** Laporan yang pernah Anda buka langsung menampilkan hasil terakhir beserta jamnya, lalu angkanya diganti sendiri begitu hitungan baru selesai. Perlu angka saat itu juga? Klik **Perbarui**. Pembukaan pertama tiap laporan masih menunggu beberapa detik. Ekspor dan **Kunci Periode** selalu dihitung langsung. [Panduan](docs/modul/penjualan-layanan.md#laporan-penjualan)
 - **Batas tiap peran dirapikan. Periksa peran tim Anda setelah memperbarui.** Staf Penjualan melihat semua penawaran dan prospek, tetapi hanya mengubah miliknya sendiri. Gudang bekerja tanpa melihat harga beli, nilai stok, dan tagihan pemasok, dan barang masuk atau keluar hanya divalidasi peran yang mengurus gudang. Direktur melihat seluruh bisnis termasuk laba dan slip gaji, tanpa bisa mengubahnya. Pemegang Staf Pembelian & Gudang otomatis mendapat kedua peran penggantinya; lepaskan yang tidak perlu. [Panduan](docs/IZIN_DAN_PERAN.md#paket-peran-pengaturan--pengguna--kelompok-peran-clickerp)
 - **Rekomendasi di Insights mengikuti peran.** Sebelumnya staf bisa menerima total piutang, tagihan, dan prakiraan kas seluruh perusahaan. Kini ringkasan itu hanya sampai ke bidang yang mengurusnya, dan Staf Penjualan hanya menerima miliknya sendiri. [Panduan](docs/IZIN_DAN_PERAN.md#rekomendasi-menurut-peran)
 - **Memberi dua peran ke satu orang kini aman.** Sebelumnya peran kedua bisa hilang tanpa peringatan begitu hak lainnya diubah.

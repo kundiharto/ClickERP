@@ -41,8 +41,29 @@ export class InsightsMenu extends Component {
             this.state.items = feed.items;
             this.state.counts = feed.counts;
             this.round = Date.now();
+            if (feed.stale) {
+                this.renew();
+            }
         } finally {
             this.state.loaded = true;
+        }
+    }
+    /** Yang tampil hasil terakhir; hitungan barunya berjalan di belakang, lalu menggantikannya di sini dan di Ringkasan. */
+    async renew() {
+        if (this.renewing) {
+            return;
+        }
+        this.renewing = true;
+        try {
+            const feed = await this.orm.silent.call("clickerp.insight", "get_feed", [], { wait: true });
+            this.state.items = feed.items;
+            this.state.counts = feed.counts;
+            this.round = Date.now();
+            this.env.bus.trigger("CLICKERP:INSIGHTS");
+        } catch {
+            // Hasil terakhir tetap tampil dan dicoba lagi pada pemuatan berikutnya.
+        } finally {
+            this.renewing = false;
         }
     }
     onBeforeOpen() {

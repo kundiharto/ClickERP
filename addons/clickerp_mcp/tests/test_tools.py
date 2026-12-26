@@ -237,7 +237,7 @@ class TestTools(McpCase):
         items = [{'code': c, 'title': c, 'body': 'Rp 90.000', 'severity': 'info', 'res_model': m, 'count': 1} for c, m in (
             ('slow_stock', 'product.product'), ('stale_leads', 'crm.lead'), ('aturan_baru', 'sale.order'), ('payslips_unpaid', 'hr.payslip'))]
         Insight = type(self.env['clickerp.insight'])
-        with patch.object(Insight, 'get_feed', lambda self, force=False: {'items': items}):
+        with patch.object(Insight, 'get_feed', lambda self, force=False, wait=False: {'items': items}):
             connection, _key = self.connect(self.user, free_search=True, area_product=True)
             data, err = self.tool(connection, 'pekerjaan_hari_ini')
             self.assertFalse(err, data)
