@@ -147,6 +147,7 @@
 | [Konvensi Integrasi](KONVENSI_INTEGRASI.md) | Aturan penghubung antarmodul |
 | [Standar Panduan Pengguna](STANDAR_PANDUAN_PENGGUNA.md) | Kewajiban petunjuk di layar |
 | [Standar Zero-Friction](STANDAR_ZERO_FRICTION.md) | Kewajiban isian ringan |
+| [Merawat README](MERAWAT_README.md) | Menambah pembaruan bertanggal dan mengganti gambar |
 | [Peta Cakupan Fitur](KESENJANGAN.md) | Fitur yang sudah dan belum dibangun, beserta batasannya |
 | [Daftar Tugas](DAFTAR_TUGAS.md) | Perbaikan dan bagian modul yang belum selesai, menurut prioritas |
 | [Audit Integrasi](AUDIT_INTEGRASI.md) | Pemeriksaan hubungan antarmodul |

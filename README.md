@@ -8,7 +8,7 @@
 <img alt="Bahasa: Indonesia" src="https://img.shields.io/badge/Bahasa-Indonesia-3a62c8?style=flat-square">
 <img alt="Lisensi: LGPL-3" src="https://img.shields.io/badge/Lisensi-LGPL--3-5f6377?style=flat-square">
 
-**[Yang baru](#yang-baru)** · **[Aplikasi](#aplikasi)** · **[Product Intelligence](#product-intelligence)** · **[Memulai](#memulai)** · **[Tutorial](https://kundiharto.github.io/ClickERP/)** · **[Dokumentasi](docs/README.md)** · **[Status](#status-dan-batasan)**
+**[Pembaruan Terbaru](#pembaruan-terbaru)** · **[Lihat layarnya](#lihat-layarnya)** · **[Aplikasi](#aplikasi)** · **[Product Intelligence](#product-intelligence)** · **[Memulai](#memulai)** · **[Tutorial](https://kundiharto.github.io/ClickERP/)** · **[Dokumentasi](docs/README.md)** · **[Status](#status-dan-batasan)**
 
 </div>
 
@@ -16,37 +16,74 @@
 
 ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah berikutnya:** menemukan hal yang janggal, menyarankan tindakan, lalu menjalankannya setelah Anda setujui. Semuanya berbahasa Indonesia, dengan pajak, penggajian, dan alamat Indonesia di dalamnya.
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/layar/ringkasan.gelap.webp"><img src="docs/assets/layar/ringkasan.webp" alt="Ringkasan ClickERP: pendapatan, perkiraan enam bulan, target, perjalanan Inquiry sampai lunas, dan peta pengiriman per provinsi" width="100%"></picture>
+
+## Pembaruan Terbaru
+
+| Waktu | Yang baru |
+|:---|:---|
+| 27 Desember 2026, 15.13 WIB | **Pemasok bermasalah ditahan sebelum dipesani.** Statusnya tampil di order sejak pemasok dipilih, dan jadwal induk produksi menghitung kiriman yang terlambat. [Panduan](docs/product-intelligence-sourcing.md) |
+| 27 Desember 2026, 14.44 WIB | **THR disiapkan sekali klik.** Jumlah tiap orang diusulkan menurut masa kerja dan upahnya. Gaji sebulan juga tidak lagi terbuat dua kali tanpa sengaja. [Panduan](docs/modul/sdm.md#kebijakan-penggajian) |
+| 27 Desember 2026, 13.46 WIB | **Faktur terlambat tidak hilang dari rekap PPN.** Faktur yang tanggalnya jatuh di masa tertutup ditahan, dengan penjelasan apa yang bisa dilakukan. [Panduan](docs/pajak-indonesia.md) |
+| 27 Desember 2026, 13.20 WIB | **Tampilan baru dengan sembilan grafik.** Ringkasan, Insights, dan Laporan Penjualan lebih tegas, dan kartu Ringkasan bisa Anda susun sendiri. [Panduan](docs/dashboard.md) |
+| 27 Desember 2026, 12.09 WIB | **PO pelanggan dicocokkan dengan penawaran.** Barang, jumlah, dan harga yang berbeda tampil sebelum pesanan dikonfirmasi. Garansi juga terlihat di tiket. [Panduan](docs/modul/penjualan-layanan.md#cocokkan-po-pelanggan) |
+| 27 Desember 2026, 10.36 WIB | **Rekonsiliasi untuk dolar dan transfer gabungan.** Satu transfer untuk banyak faktur dikenali sendiri, dan kurs tampil sebelum divalidasi. [Panduan](docs/modul/keuangan.md#rekonsiliasi-bank) |
+| 26 Desember 2026, 21.56 WIB | **Pelanggan menyetujui data pesanan.** Konfirmasi Order dikirim lewat WhatsApp, email, atau portal sebelum pesanan dikonfirmasi. [Panduan](docs/modul/penjualan-layanan.md#konfirmasi-order) |
+| 26 Desember 2026, 07.52 WIB | **Pusat Panduan di setiap layar.** Tombol **?** membuka panduan untuk layar yang sedang Anda buka, disusun per peran. [Panduan](docs/modul/fondasi.md#pusat-panduan) |
+
+**[Lihat semua pembaruan →](CHANGELOG.md)**
+
 ## Mengapa ClickERP
 
 <table>
 <tr>
-<td width="33%" valign="top"><b>🧭 Selalu ada petunjuk</b><br><br>Formulir menunjukkan keadaannya, langkah berikutnya, dan tombol yang perlu ditekan.<br><br><a href="docs/STANDAR_PANDUAN_PENGGUNA.md">Standar panduan</a></td>
-<td width="33%" valign="top"><b>⚡ Sedikit mengetik</b><br><br>Paling banyak lima isian wajib saat membuat draf. Sisanya ditempel, diseret, atau terisi dari data yang ada.<br><br><a href="docs/STANDAR_ZERO_FRICTION.md">Standar Zero-Friction</a></td>
-<td width="33%" valign="top"><b>🤖 AI yang meminta izin</b><br><br>AI memakai hak akses pengguna dan mengusulkan perubahan. Manusia yang memutuskan.<br><br><a href="docs/ai-native.md">Cara kerja AI</a></td>
+<td width="50%" valign="top"><b>🧭 Selalu ada petunjuk</b><br><br>Formulir menunjukkan keadaannya, langkah berikutnya, dan tombol yang perlu ditekan.<br><br><a href="docs/STANDAR_PANDUAN_PENGGUNA.md">Standar panduan</a></td>
+<td width="50%" valign="top"><b>⚡ Sedikit mengetik</b><br><br>Paling banyak lima isian wajib saat membuat draf. Sisanya ditempel, diseret, atau terisi dari data yang ada.<br><br><a href="docs/STANDAR_ZERO_FRICTION.md">Standar Zero-Friction</a></td>
 </tr>
 <tr>
-<td valign="top"><b>🇮🇩 Dibuat untuk Indonesia</b><br><br>PPN, PPh, BPJS, THR, dan wilayah sampai kelurahan.<br><br><a href="docs/pajak-indonesia.md">Pajak Indonesia</a></td>
-<td valign="top"><b>🔗 Satu sistem</b><br><br>Penawaran, stok, faktur, tiket, dan dokumen saling terhubung tanpa entri ulang.<br><br><a href="docs/KONVENSI_INTEGRASI.md">Integrasi antarmodul</a></td>
-<td valign="top"><b>🔒 Aman sejak awal</b><br><br>Hak akses per peran, data terpisah per perusahaan, dan persetujuan untuk tindakan berisiko.<br><br><a href="docs/IZIN_DAN_PERAN.md">Izin dan peran</a></td>
+<td width="50%" valign="top"><b>🤖 AI yang meminta izin</b><br><br>AI memakai hak akses pengguna dan mengusulkan perubahan. Manusia yang memutuskan.<br><br><a href="docs/ai-native.md">Cara kerja AI</a></td>
+<td width="50%" valign="top"><b>🇮🇩 Dibuat untuk Indonesia</b><br><br>PPN, PPh, BPJS, THR, dan wilayah sampai kelurahan.<br><br><a href="docs/pajak-indonesia.md">Pajak Indonesia</a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><b>🔗 Satu sistem</b><br><br>Penawaran, stok, faktur, tiket, dan dokumen saling terhubung tanpa entri ulang.<br><br><a href="docs/KONVENSI_INTEGRASI.md">Integrasi antarmodul</a></td>
+<td width="50%" valign="top"><b>🔒 Aman sejak awal</b><br><br>Hak akses per peran, data terpisah per perusahaan, dan persetujuan untuk tindakan berisiko.<br><br><a href="docs/IZIN_DAN_PERAN.md">Izin dan peran</a></td>
 </tr>
 </table>
 
-## Yang baru
+## Lihat layarnya
 
-Desember 2026:
+Semua gambar diambil dari ClickERP yang berjalan. Nama dan angkanya data contoh.
 
-- **[Templat peran](docs/modul/fondasi.md#peran-dan-integrasi)**: pilih peran dari kartu yang menyebut apa yang boleh dan apa yang tidak. Gudang tidak melihat harga beli, sales hanya mengubah dokumennya sendiri, dan pimpinan melihat semuanya tanpa bisa mengubah.
-- **[Pusat Panduan](docs/modul/fondasi.md#pusat-panduan)**: tombol **?** membuka panduan untuk layar yang sedang dibuka, dan studi kasus disusun per peran. Katalognya baru terisi sebagian.
-- **[Laporan Penjualan](docs/modul/penjualan-layanan.md#laporan-penjualan)**: target, hasil per sales, laba, piutang, dan pelanggan yang mulai menjauh, dihitung sendiri dari dokumen yang ada.
-- **[Proyek & Tugas](docs/kelola-kerja/README.md)**: daftar kerja terisi dan kosong sendiri mengikuti dokumennya. Tugas hanya untuk pekerjaan titipan.
-- **[Insights](docs/insights/README.md)**: masalah dan peluang di dokumen yang berjalan, dari prospek sampai gudang dan tagihan pemasok, ditemukan sendiri, lengkap dengan sebab, data pendukung, dan tindakan yang bisa langsung dijalankan dari sana.
-- **[SDM Terpadu](docs/modul/sdm.md#sdm-terpadu)**: cuti, absen, slip, dan dokumen di satu layar untuk tiap karyawan; data pribadi tersamar; dan pekerjaan orang yang keluar tidak telantar.
-- **[Wawasan SDM](docs/modul/sdm.md#wawasan-sdm)**: survei yang jawabannya tidak bisa ditelusuri ke orangnya, simulasi perubahan tim tanpa menyentuh data asli, dan lima hal yang paling perlu dilihat tiap minggu.
-- **[Kebijakan Penggajian](docs/modul/sdm.md#kebijakan-penggajian)**: atur sendiri lembur, terlambat, tidak hadir, uang harian, dan THR, lalu coba hasilnya sebelum diberlakukan.
-- **[Kinerja Kerja](docs/modul/sdm.md#kinerja-kerja)**: ketepatan waktu, beban, dan hambatan terlihat dari pekerjaan yang sudah tercatat, tanpa lembar waktu.
-- **[Sambungan Aplikasi AI](docs/mcp.md)**: pakai aplikasi AI Anda dengan data ClickERP; setiap perubahan menunggu persetujuan Anda.
+### Insights: yang perlu ditangani lebih dulu
 
-**[Lihat semua pembaruan →](CHANGELOG.md)**
+Masalah dan peluang ditemukan dari dokumen yang ada, lalu dokumennya bisa langsung dibuka dari sana. [Baca panduannya](docs/insights/README.md)
+
+<img src="docs/assets/layar/insights.webp" alt="Insights: daftar rekomendasi menurut prioritas, dengan faktur yang melewati jatuh tempo terbuka di sampingnya" width="100%">
+
+### Laporan Penjualan: angka beserta langkah berikutnya
+
+Target, laba, piutang, dan risiko pelanggan dihitung sendiri dari dokumen, disertai hal yang perlu diputuskan. [Baca panduannya](docs/modul/penjualan-layanan.md#laporan-penjualan)
+
+<img src="docs/assets/layar/laporan-penjualan.webp" alt="Laporan Penjualan: penjualan bersih, kas diterima, margin, win rate, dan daftar yang perlu keputusan" width="100%">
+
+### Pekerjaan sehari-hari
+
+Diambil dari [Tutorial ClickERP](https://kundiharto.github.io/ClickERP/); angka oranye menandai bagian yang dijelaskan di sana.
+
+<table>
+<tr>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="tutorial/src/assets/layar/penjualan/04-siap-kirim.gelap.webp"><img src="tutorial/src/assets/layar/penjualan/04-siap-kirim.webp" alt="Formulir penawaran dengan kotak Langkah Anda di atasnya" width="100%"></picture><br><b>Penawaran</b><br>“Langkah Anda” menyebut apa yang dilakukan berikutnya.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="tutorial/src/assets/layar/bank/03-pratinjau.gelap.webp"><img src="tutorial/src/assets/layar/bank/03-pratinjau.webp" alt="Pratinjau rekonsiliasi bank otomatis" width="100%"></picture><br><b>Rekonsiliasi bank</b><br>Pasangan yang cocok sudah tercentang; Anda tinggal memeriksa.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="tutorial/src/assets/layar/inquiry/02-kelayakan.gelap.webp"><img src="tutorial/src/assets/layar/inquiry/02-kelayakan.webp" alt="Jendela kebutuhan Inquiry dengan rekomendasi harga dan kelayakan produk" width="100%"></picture><br><b>Harga di Inquiry</b><br>Harga lantai, rekomendasi, dan daftar berdampingan.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="tutorial/src/assets/layar/shop-floor/03-berjalan.gelap.webp"><img src="tutorial/src/assets/layar/shop-floor/03-berjalan.webp" alt="Layar Shop Floor dengan komponen, jumlah, dan tombol Tandai Selesai" width="100%"></picture><br><b>Shop Floor</b><br>Satu kartu untuk satu pekerjaan operator produksi.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="tutorial/src/assets/layar/kinerja-kerja/10-ringkasan.gelap.webp"><img src="tutorial/src/assets/layar/kinerja-kerja/10-ringkasan.webp" alt="Ringkasan Kinerja: SLA, kecepatan, kualitas, dan hambatan" width="100%"></picture><br><b>Kinerja Kerja</b><br>Ketepatan waktu dan hambatan dari pekerjaan yang tercatat.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="tutorial/src/assets/layar/payroll/04-slip.gelap.webp"><img src="tutorial/src/assets/layar/payroll/04-slip.webp" alt="Slip gaji dengan rincian BPJS, PPh 21, dan gaji bersih" width="100%"></picture><br><b>Payroll</b><br>BPJS dan PPh 21 terurai baris demi baris.</td>
+</tr>
+</table>
 
 ## Aplikasi
 
