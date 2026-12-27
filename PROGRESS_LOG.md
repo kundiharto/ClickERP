@@ -402,3 +402,8 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - **Masa PPN ✅** Dokumen yang tidak akan terhitung di masa mana pun ditahan, dan menutup masa yang masih bermasalah meminta alasan.
 - **Rekonsiliasi ✅** Baris pendapatan dan biaya tidak lagi disarankan, juga oleh aturan otomatis.
 - **Pelajaran:** isian wajib di dialog menahan semua tombolnya, termasuk tombol untuk melihat data. Kewajibannya diperiksa di tombol yang membutuhkannya. Tes server baru menangkapnya setelah memakai `Form`.
+
+## 2026-12-27 — Enam panduan analisis dan kendali, branch `docs/panduan-analisis-peran`
+
+- **Panduan ✅** Target sales, prakiraan proyek, tiket terlambat, pemasok baru, kalibrasi alat standar, dan rencana produksi mingguan. Terverifikasi 114 dari 126 kasus.
+- **Pelajaran:** laporan perlu dibuka dengan data setahun sebelum ditulis panduannya. Dengan data sedikit, jumlah jam dan rata-ratanya sama-sama tampak wajar.

@@ -1,3 +1,12 @@
+# PR_TERAKHIR — Enam panduan analisis dan kendali di Pusat Panduan (`clickerp_help`)
+
+- **Panduan baru:** SLB-L4-01 (scorecard dan penawaran yang dikejar), SLP-L4-01 (prakiraan proyek), ADS-L4-01 (penyebab tiket terlambat), PUR-L4-01 (persetujuan pemasok baru), QCK-L4-01 (kalibrasi alat standar), PRD-L4-01 (rencana produksi mingguan). Terverifikasi: 114 dari 126 kasus.
+- **Kode aplikasi** tidak berubah.
+- **Cara diperiksa:** alurnya dijalankan di server salinan data simulasi dengan akun sales, staf dan manajer pembelian, manajer layanan, manajer produksi, dan staf gudang. Yang dibuka di peramban: Prakiraan, Scorecard, Penawaran, Analisis Tiket, Analisis SLA, Profil Pemasok, Jadwal Induk Produksi, Permintaan Maintenance, dan Peralatan.
+- **Hasil tes:** 25 tes server Pusat Panduan dan 31 tes alat panduan lulus, 0 gagal. `validate`, `tinjau --ketat`, dan `periksa_readme.py` lulus.
+- **Belum diuji:** Jadwal Produksi (Gantt), jendela Tinjau Sebelum Dibuat, Pengaturan Sourcing, dan Rekomendasi tidak dibuka di layar pada putaran ini. Ramalan, persetujuan pemasok, dan jadwal kalibrasi berulang dijalankan lewat akun perannya di server, tidak diklik.
+- **Pemasangan:** `-u clickerp_help`, lalu mulai ulang server. Tidak ada migrasi.
+
 # PR_TERAKHIR — Masa PPN yang tertutup dan saran Rekonsiliasi
 
 - **Dokumen di masa tertutup (`clickerp_l10n_id_tax`).** Faktur, tagihan, dan nota kredit ber-PPN yang tidak akan terhitung di masa mana pun ditolak saat dikonfirmasi atau saat tanggal Faktur Pajaknya dipindah. Yang sudah dihitung tidak bisa kembali ke draf atau dibatalkan. Tagihan yang ditandai tidak dapat dikreditkan tidak ditahan.

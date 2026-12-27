@@ -1,0 +1,62 @@
+## 1. Kartu Identitas
+
+| Peran | Tugasnya di alur ini |
+|---|---|
+| Manajer Layanan | Membaca analisis dan memutuskan perbaikannya |
+| Agen Layanan | Menjelaskan sebab di tiket yang gagal |
+| Teknisi | Menjawab bila keterlambatannya di pengerjaan |
+
+**Dipakai saat** evaluasi bulanan, atau ketika pelanggan mulai sering menagih. **Hasil akhirnya** satu sebab utama dan satu perbaikan yang jelas pemiliknya.
+
+## 2. Skenario Lapangan
+
+Empat dari sepuluh tiket lewat target. Tim diminta "lebih cepat", dan bulan berikutnya angkanya sama saja.
+
+Setelah dipilah, yang terlambat kebanyakan keluhan alat rusak. Agen menjawab dalam beberapa jam, tetapi tiketnya menunggu suku cadang berhari-hari. Meminta agen lebih cepat tidak akan mengubah apa pun.
+
+## 3. Latihan Langsung di Data Sandbox 2026
+
+1. Buka **Helpdesk ▸ Pelaporan ▸ Analisis Tiket**, lalu pasang saringan **SLA Gagal**.
+2. Pecah datanya menurut **Tipe Tiket** seperti di langkah 3.
+3. Cari jenis yang jumlahnya paling banyak, lalu buka beberapa tiketnya.
+
+Membaca analisis tidak mengubah data.
+
+## 4. Langkah Penyelesaian & Titik Estafet
+
+**Manajer Layanan**
+
+1. Buka **Helpdesk ▸ Pelaporan ▸ Analisis Status SLA**. Klik **Pengukuran**, lalu centang **Hitung**. Bandingkan kolom **Berhasil** dan **Gagal**.
+2. Klik **Layanan Pelanggan**, lalu pilih **Kebijakan** untuk melihat target mana yang paling sering gagal.
+3. Buka **Analisis Tiket**, pasang saringan **SLA Gagal**, dan centang **Hitung** lagi. Klik nama timnya, lalu pilih **Kelompok Kustom ▸ Tipe Tiket**.
+4. Ulangi dengan **Penanggung Jawab**, **Prioritas**, dan **Bulan**. Cari satu kelompok yang jauh lebih banyak dari yang lain.
+5. Bandingkan **Jam hingga Respons Pertama** dengan **Jam hingga Ditutup**. Angkanya jumlah semua tiket, jadi bagi dulu dengan jumlah tiketnya. Respons cepat tetapi lama ditutup berarti hambatannya di pengerjaan, bukan di agen.
+6. Klik angkanya untuk membuka daftar tiketnya. Baca lima sampai sepuluh tiket, lalu catat apa yang ditunggu.
+
+> **Estafet ke Agen Layanan dan Teknisi:** kirim daftar tiketnya dan tanyakan apa yang ditunggu, bukan siapa yang salah.
+
+7. Tetapkan satu perbaikan dengan pemilik dan tanggalnya, misalnya stok suku cadang yang paling sering ditunggu.
+8. Bulan berikutnya, ulangi langkah 3 dengan kelompok yang sama dan bandingkan.
+
+## 5. Aturan & Guardrail di Balik Layar
+
+- **Satu tiket bisa punya beberapa target.** Tiket mendesak juga terkena target prioritas di bawahnya, jadi jumlah di Analisis Status SLA lebih besar daripada jumlah tiketnya.
+- **Tenggat memakai jam kerja**, sedangkan **Jam hingga Ditutup** memakai jam kalender. Keduanya tidak bisa dibandingkan langsung.
+- **Waktu menunggu pelanggan ikut dihitung.** Baca isi tiketnya sebelum menyimpulkan timnya lambat.
+- **Lama di setiap tahap tidak ada di laporan ini.** Bacanya dari riwayat di tiketnya.
+- **Hanya Manajer Layanan yang bisa mengubah Kebijakan SLA.**
+
+## 6. Jebakan Umum & Rencana Darurat (Fallback)
+
+| Yang terjadi | Penyebab | Yang dilakukan |
+|---|---|---|
+| Jamnya puluhan ribu | Angkanya jumlah, bukan rata-rata | Tampilkan **Hitung**, lalu bagi |
+| Semua jenis tiket sama banyaknya | **Tipe Tiket** diisi asal | Minta agen mengisinya dengan benar sebulan, baru dianalisis lagi |
+| Satu orang paling banyak gagal | Bisa jadi ia memegang tiket paling banyak atau paling sulit | Bandingkan dengan jumlah semua tiketnya, tanpa saringan |
+| Targetnya selalu gagal untuk semua orang | Targetnya tidak sesuai kemampuan | Bahas dengan Manajer. Ubah target setelah sebabnya diketahui, bukan supaya angkanya bagus |
+
+## 7. Checklist Selesai dengan Benar
+
+- [ ] Jenis tiket yang paling sering terlambat sudah diketahui.
+- [ ] Sebabnya diambil dari isi tiket, bukan dari dugaan.
+- [ ] Ada satu perbaikan dengan pemilik dan tanggal.

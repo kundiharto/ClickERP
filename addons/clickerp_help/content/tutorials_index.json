@@ -1504,7 +1504,7 @@
   {
    "id": "SLB-L4-01",
    "title": "Baca scorecard sendiri lalu pilih penawaran yang dikejar minggu ini",
-   "summary": "Target baru dilihat di akhir bulan, ketika penawaran yang bisa menutup kekurangannya sudah dingin.",
+   "summary": "Lihat kekurangan target bulan ini, lalu pilih penawaran terbuka yang paling mungkin menutupnya.",
    "problem": "Target baru dilihat di akhir bulan, ketika penawaran yang bisa menutup kekurangannya sudah dingin.",
    "primary_role": "sales-b2b",
    "related_roles": [
@@ -1517,33 +1517,67 @@
     "clickerp_sales_marketing_report",
     "clickerp_insights"
    ],
-   "tags": [],
+   "tags": [
+    "target",
+    "scorecard",
+    "penawaran",
+    "tindak lanjut",
+    "win rate"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_admin",
-    "clickerp_roles.role_director",
-    "clickerp_roles.role_finance_manager",
-    "clickerp_roles.role_hr_manager",
-    "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_sales",
-    "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply_manager"
+    "sales_team.group_sale_salesman"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "active",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Scorecard satu sales yang punya target bulan ini dan puluhan penawaran terbuka.",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Laporan Penjualan ▸ Scorecard Sales",
     "Insights ▸ Rekomendasi"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "slb l4 01 baca scorecard sendiri lalu pilih penawaran yang dikejar minggu ini target baru dilihat di akhir bulan ketika bisa menutup kekurangannya sudah dingin sales b2b industri manajer direksi laporan penjualan insights rekomendasi clickerp marketing report pemasaran"
+   "deep_links": [
+    {
+     "label": "Buka Scorecard Sales",
+     "url": "/odoo/action-clickerp_sales_marketing_report.action_page_user",
+     "required_permissions": [
+      "clickerp_sales_marketing_report.group_self"
+     ],
+     "menu_xmlid": "clickerp_sales_marketing_report.menu_user",
+     "action_xmlid": "clickerp_sales_marketing_report.action_page_user"
+    },
+    {
+     "label": "Buka Rekomendasi",
+     "url": "/odoo/action-clickerp_insights.action_page_inbox",
+     "required_permissions": [
+      "base.group_user"
+     ],
+     "menu_xmlid": "clickerp_insights.menu_inbox",
+     "action_xmlid": "clickerp_insights.action_page_inbox"
+    },
+    {
+     "label": "Buka Penawaran",
+     "url": "/odoo/sales",
+     "required_permissions": [
+      "clickerp_roles.group_business_view",
+      "sales_team.group_sale_salesman"
+     ],
+     "menu_xmlid": "sale.menu_sale_quotations",
+     "action_xmlid": "sale.action_quotations_with_onboarding"
+    }
+   ],
+   "friction": {
+    "friction_level": "moderate",
+    "current_step_count": 7,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-KPI-02"
+    ]
+   },
+   "searchable_text": "slb l4 01 baca scorecard sendiri lalu pilih penawaran yang dikejar minggu ini target baru dilihat di akhir bulan ketika bisa menutup kekurangannya sudah dingin lihat kekurangan terbuka paling mungkin menutupnya sales b2b industri manajer direksi tindak lanjut win rate laporan penjualan insights rekomendasi clickerp marketing report pemasaran dikerjakan oleh untuk angkanya dibaca juga ketua tim dan dipakai saat awal terutama mulai pertengahan harus ada diisi hasil daftar pendek masing punya jadwal tanggal 28 seorang membuka penjualannya kurang 40 juta dari tiga cukup dikirim sejak 5 dua lewat masa berlaku satu pelanggan membeli tempat lain 1 masuk sebagai buka 2 ganti bulannya beberapa kali cari bersih nya belum mencapai 3 hitung lanjutkan langkah menyaring membaca tidak mengubah data pastikan periodenya bulanan benar klik perbarui bila jamnya lama pencapaian kolom kemajuan dahulukan metrik kemajuannya rendah bobot besar dikurangi bagi dengan perkiraan kasar nilai perlu 20 berarti sekitar 200 4 order biarkan saringan saya tambahkan dikonfirmasi judul total sampai terbesar atas ambil nilainya utamakan barangnya siap pelanggannya pernah 6 anda hampir berakhir atau dijawab sana 7 setiap dipilih aktivitas jadwalkan telepon pesan estafet ke seluruh pun katakan sekarang dibutuhkan adalah prospek bukan dihitung faktur pesanan 29 tetapi difakturkan depan jumlah karena itu hanya patokan skor tinggi 120 sangat bagus sepenuhnya melihat targetnya terjadi penyebab dilakukan minta mengisinya menu banyak tanyakan admin pengiriman terlalu ditindaklanjuti masih butuh buat revisi harga terasa salah dokumen tercatat nama semua dokumennya diketahui dalam rupiah menurut terjadwal"
   },
   {
    "id": "SLP-L1-01",
@@ -1886,7 +1920,7 @@
   {
    "id": "SLP-L4-01",
    "title": "Prakiraan nilai proyek dari peluang yang belum diputuskan",
-   "summary": "Proyek besar jatuh di bulan yang sama, tetapi tanggal keputusannya tidak pernah diperbarui sehingga prakiraan meleset.",
+   "summary": "Isi nilai, peluang menang, dan tanggal keputusan setiap proyek supaya prakiraan per bulan bisa dipercaya.",
    "problem": "Proyek besar jatuh di bulan yang sama, tetapi tanggal keputusannya tidak pernah diperbarui sehingga prakiraan meleset.",
    "primary_role": "sales-proyek",
    "related_roles": [
@@ -1898,33 +1932,60 @@
    "modules": [
     "crm"
    ],
-   "tags": [],
+   "tags": [
+    "proyek",
+    "prakiraan",
+    "peluang",
+    "tender",
+    "pipeline"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_admin",
-    "clickerp_roles.role_director",
-    "clickerp_roles.role_finance_manager",
-    "clickerp_roles.role_hr_manager",
-    "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_sales",
-    "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply_manager"
+    "sales_team.group_sale_salesman"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "active",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Peluang terbuka di kolom Tidak Ada pada Prakiraan, yaitu yang belum punya tanggal keputusan.",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "CRM ▸ Laporan ▸ Prakiraan",
     "CRM ▸ Penjualan ▸ Pipeline Saya"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "slp l4 01 prakiraan nilai proyek dari peluang yang belum diputuskan besar jatuh di bulan sama tetapi tanggal keputusannya tidak pernah diperbarui sehingga meleset sales instansi manajer direksi crm laporan penjualan pipeline saya"
+   "deep_links": [
+    {
+     "label": "Buka Prakiraan",
+     "url": "/odoo/action-crm.crm_lead_action_forecast",
+     "required_permissions": [
+      "clickerp_roles.group_business_view",
+      "sales_team.group_sale_salesman"
+     ],
+     "menu_xmlid": "crm.crm_menu_forecast",
+     "action_xmlid": "crm.crm_lead_action_forecast"
+    },
+    {
+     "label": "Buka Pipeline Saya",
+     "url": "/odoo/crm",
+     "required_permissions": [
+      "clickerp_roles.group_business_view",
+      "sales_team.group_sale_manager",
+      "sales_team.group_sale_salesman"
+     ],
+     "menu_xmlid": "crm.menu_crm_opportunities",
+     "action_xmlid": "crm.crm_lead_action_pipeline"
+    }
+   ],
+   "friction": {
+    "friction_level": "high_friction",
+    "current_step_count": 7,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-CRM-02"
+    ]
+   },
+   "searchable_text": "slp l4 01 prakiraan nilai proyek dari peluang yang belum diputuskan besar jatuh di bulan sama tetapi tanggal keputusannya tidak pernah diperbarui sehingga meleset isi menang dan keputusan setiap supaya per bisa dipercaya sales instansi manajer direksi tender pipeline crm laporan penjualan saya peran tugasnya alur ini mengisi membaca seluruh tim menanyakan janggal dipakai saat rapat mingguan atau menyusun rencana kas hasil akhirnya perkiraan tanggalnya masih masuk akal lima diperkirakan selesai november menyiapkan pembelian barang impor berdasarkan angka itu panitia ternyata mengundurkan tiga pengumuman ke tahun anggaran berikutnya sudah tahu sejak dua minggu sebelumnya diubah 1 buka punya berkumpul kolom ada 2 satu penutupan depan lalu simpan 3 kembali kartunya pindah latihan mengubah data lakukan server mulai karena sana mana pun peluangnya pendapatan dengan penawaran terakhir sebelum pajak periksa probabilitas ganti bila anda alasan jelas misalnya lolos evaluasi teknis 4 pemenang tanda tangan kontrak bukan 5 saringan terlambat perbarui tandai kalah estafet sebut berpindah sebabnya 6 hapus atas adalah dikalikan menangnya 7 beberapa tanyakan dasar memakainya untuk 500 juta 40 dihitung 200 awal sistem riwayat serupa setelah mengubahnya dimulai berjalan tampil sampai merevisi juga terjadi penyebab dilakukan kartu menampilkan nol terakhirnya hilang lewat cari diketahui jadwal keluar paling lambat tulis dasarnya catatan permintaannya dicatat kali gabungkan nilainya terbuka"
   },
   {
    "id": "ADS-L1-01",
@@ -2501,7 +2562,7 @@
   {
    "id": "ADS-L4-01",
    "title": "Cari penyebab tiket terlambat dari analisis SLA",
-   "summary": "Keluhan sering lewat target, tetapi tidak jelas tahap mana dan jenis keluhan apa yang paling lambat.",
+   "summary": "Temukan jenis keluhan dan orang yang paling sering melewati target, lalu putuskan apa yang diperbaiki.",
    "problem": "Keluhan sering lewat target, tetapi tidak jelas tahap mana dan jenis keluhan apa yang paling lambat.",
    "primary_role": "admin-sales-cs",
    "related_roles": [
@@ -2514,35 +2575,60 @@
    "modules": [
     "clickerp_helpdesk"
    ],
-   "tags": [],
+   "tags": [
+    "tiket",
+    "sla",
+    "keluhan",
+    "terlambat",
+    "analisis"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_admin",
-    "clickerp_roles.role_director",
-    "clickerp_roles.role_finance_manager",
-    "clickerp_roles.role_hr_manager",
-    "clickerp_roles.role_production",
-    "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_sales_admin",
-    "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service",
-    "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply_manager"
+    "clickerp_helpdesk.group_helpdesk_user"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "active",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Tiket satu tahun dengan empat kebijakan SLA; pakai saringan SLA Gagal di Analisis Tiket.",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Helpdesk ▸ Pelaporan ▸ Analisis Status SLA",
     "Helpdesk ▸ Pelaporan ▸ Analisis Tiket"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "ads l4 01 cari penyebab tiket terlambat dari analisis sla keluhan sering lewat target tetapi tidak jelas tahap mana dan jenis apa yang paling lambat admin sales cs manajer direksi teknisi qc kalibrasi helpdesk pelaporan status clickerp"
+   "deep_links": [
+    {
+     "label": "Buka Analisis Status SLA",
+     "url": "/odoo/action-clickerp_helpdesk.action_ticket_sla",
+     "required_permissions": [
+      "clickerp_helpdesk.group_helpdesk_user",
+      "clickerp_roles.group_business_view"
+     ],
+     "menu_xmlid": "clickerp_helpdesk.menu_sla_analysis",
+     "action_xmlid": "clickerp_helpdesk.action_ticket_sla"
+    },
+    {
+     "label": "Buka Analisis Tiket",
+     "url": "/odoo/action-clickerp_helpdesk.action_ticket_analysis",
+     "required_permissions": [
+      "clickerp_helpdesk.group_helpdesk_user",
+      "clickerp_roles.group_business_view"
+     ],
+     "menu_xmlid": "clickerp_helpdesk.menu_analysis",
+     "action_xmlid": "clickerp_helpdesk.action_ticket_analysis"
+    }
+   ],
+   "friction": {
+    "friction_level": "high_friction",
+    "current_step_count": 8,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-SLA-01",
+     "FRIC-SLA-02"
+    ]
+   },
+   "searchable_text": "ads l4 01 cari penyebab tiket terlambat dari analisis sla keluhan sering lewat target tetapi tidak jelas tahap mana dan jenis apa yang paling lambat temukan orang melewati lalu putuskan diperbaiki admin sales cs manajer direksi teknisi qc kalibrasi helpdesk pelaporan status clickerp peran tugasnya di alur ini layanan membaca memutuskan perbaikannya agen menjelaskan sebab gagal menjawab bila keterlambatannya pengerjaan dipakai saat evaluasi bulanan atau ketika pelanggan mulai menagih hasil akhirnya satu utama perbaikan pemiliknya empat sepuluh tim diminta lebih cepat bulan berikutnya angkanya sama saja setelah dipilah kebanyakan alat rusak dalam beberapa jam tiketnya menunggu suku cadang berhari hari meminta akan mengubah pun 1 buka pasang saringan 2 pecah datanya menurut tipe seperti langkah 3 jumlahnya banyak data klik pengukuran centang hitung bandingkan kolom berhasil pilih kebijakan untuk melihat lagi nama timnya kelompok kustom 4 ulangi dengan penanggung jawab prioritas jauh lain 5 hingga respons pertama ditutup jumlah semua jadi bagi dulu lama berarti hambatannya bukan 6 membuka daftar baca lima sampai catat ditunggu estafet ke kirim tanyakan siapa salah 7 tetapkan pemilik tanggalnya misalnya stok 8 bisa punya mendesak juga terkena bawahnya besar daripada tenggat memakai kerja sedangkan kalender keduanya dibandingkan langsung waktu ikut dihitung isi sebelum menyimpulkan setiap ada laporan bacanya riwayat hanya terjadi dilakukan jamnya puluhan ribu rata tampilkan banyaknya diisi asal minta mengisinya benar sebulan baru dianalisis ia memegang sulit tanpa targetnya selalu sesuai kemampuan bahas ubah sebabnya diketahui supaya bagus sudah diambil dugaan tanggal"
   },
   {
    "id": "FIN-L1-01",
@@ -3881,7 +3967,7 @@
   {
    "id": "PUR-L4-01",
    "title": "Jangan membeli dari pemasok yang belum disetujui",
-   "summary": "Order dikirim ke pemasok baru sebelum legalitas dan mutunya diperiksa.",
+   "summary": "Tinjau legalitas, rekening, dan mutu pemasok baru, lalu minta persetujuan sebelum order pertama dikirim.",
    "problem": "Order dikirim ke pemasok baru sebelum legalitas dan mutunya diperiksa.",
    "primary_role": "purchasing",
    "related_roles": [
@@ -3895,35 +3981,59 @@
     "clickerp_pi_sourcing",
     "clickerp_insights"
    ],
-   "tags": [],
+   "tags": [
+    "pemasok baru",
+    "persetujuan pemasok",
+    "legalitas",
+    "rekening",
+    "risiko"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_admin",
-    "clickerp_roles.role_director",
-    "clickerp_roles.role_finance_manager",
-    "clickerp_roles.role_hr_manager",
-    "clickerp_roles.role_production",
-    "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service",
-    "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply",
-    "clickerp_roles.role_supply_manager"
+    "clickerp_pi_core.group_pi_purchasing",
+    "purchase.group_purchase_manager"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "partial",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Profil pemasok berstatus Draf; pakai saringan Perlu tindakan.",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Produk Intelijen ▸ Sourcing ▸ Profil Pemasok",
     "Produk Intelijen ▸ Sourcing ▸ Pengaturan Sourcing"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "pur l4 01 jangan membeli dari pemasok yang belum disetujui order dikirim ke baru sebelum legalitas dan mutunya diperiksa purchasing sourcing teknisi qc kalibrasi manajer direksi produk intelijen profil pengaturan clickerp pi insights product intelligence verifikasi biaya"
+   "deep_links": [
+    {
+     "label": "Buka Profil Pemasok",
+     "url": "/odoo/action-clickerp_pi_sourcing.action_pi_supplier",
+     "required_permissions": [
+      "clickerp_pi_core.group_pi_cost"
+     ],
+     "menu_xmlid": "clickerp_pi_sourcing.menu_pi_supplier",
+     "action_xmlid": "clickerp_pi_sourcing.action_pi_supplier"
+    },
+    {
+     "label": "Buka Pengaturan Sourcing",
+     "url": "/odoo/action-clickerp_pi_sourcing.action_pi_sourcing_settings",
+     "required_permissions": [
+      "clickerp_pi_core.group_pi_finance",
+      "clickerp_pi_core.group_pi_governance_admin"
+     ],
+     "menu_xmlid": "clickerp_pi_sourcing.menu_pi_sourcing_settings",
+     "action_xmlid": "clickerp_pi_sourcing.action_pi_sourcing_settings"
+    }
+   ],
+   "friction": {
+    "friction_level": "high_friction",
+    "current_step_count": 8,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-PUR-06"
+    ]
+   },
+   "searchable_text": "pur l4 01 jangan membeli dari pemasok yang belum disetujui order dikirim ke baru sebelum legalitas dan mutunya diperiksa tinjau rekening mutu lalu minta persetujuan pertama purchasing sourcing teknisi qc kalibrasi manajer direksi risiko produk intelijen profil pengaturan clickerp pi insights product intelligence verifikasi biaya peran tugasnya di alur ini staf pembelian membuat mengisi daftar periksa menilai contoh barang atau riwayat gudang menyetujui pemasoknya akuntan menghidupkan pagar kutipan bila sudah siap dipakai saat ada lama bermasalah hasil akhirnya berstatus buktinya bisa dibuka lagi kapan saja menawarkan alat ukur 20 lebih murah karena pelanggan menunggu ordernya langsung uang mukanya dibayar rekeningnya ternyata atas nama pribadi surat penunjukan mereknya tidak pernah barangnya datang tanpa garansi pabrik 1 buka pasang saringan perlu tindakan 2 pilih satu draf ikuti langkah sampai 5 3 masuk sebagai untuk menyetujuinya lakukan server latihan status ikut berubah dikenal cari namanya klik kontaknya isi merek resmi dilayani baca peringatan kemungkinan duplikat kontak muncul mulai tinjauan referensi pemilik setiap butir lampirkan estafet sertifikatnya lanjut 4 nyatakan lulus syarat tulis catatannya bersyarat kembali profilnya ajukan pengajuannya ditinjau 6 cocokkan dengan badan usahanya tingkat setujui 7 kirim setelah statusnya siapa pun 8 alasannya tangguhkan kabari rekan biasa memesan sana batalkan tahan masih terbuka wajib dilewati ditolak selama mengajukan sendiri persetujuannya milik pagarnya tolak dihidupkan lain diverifikasi bawaannya mati hanya keuangan admin tata kelola mengubahnya adalah rujukannya mengirim juga kinerja dihitung penerimaan 12 bulan terakhir bukan diisi terjadi penyebab dilakukan butirnya asal supaya lewat periksanya diputuskan selesaikan mendesak tinjauannya dimulai memutuskan hari itu beli mengganti nomor perubahan sah penipuan telepon email tepat waktu tertulis 0 memang selalu terlambat catatan tab bukti terlampir verifikasinya ditangguhkan punya alasan ditangani"
   },
   {
    "id": "GDG-L1-01",
@@ -4703,7 +4813,7 @@
   {
    "id": "QCK-L4-01",
    "title": "Jadwalkan kalibrasi ulang alat standar milik sendiri",
-   "summary": "Alat standar yang lewat jadwal kalibrasi membuat semua hasil uji diragukan.",
+   "summary": "Buat jadwal kalibrasi yang berulang sendiri dan pisahkan alat standar yang sudah lewat jadwal.",
    "problem": "Alat standar yang lewat jadwal kalibrasi membuat semua hasil uji diragukan.",
    "primary_role": "teknisi-qc",
    "related_roles": [
@@ -4716,30 +4826,59 @@
    "modules": [
     "maintenance"
    ],
-   "tags": [],
+   "tags": [
+    "kalibrasi",
+    "alat standar",
+    "jadwal",
+    "sertifikat",
+    "maintenance"
+   ],
    "visibility": "all_internal",
    "required_permissions": [
-    "clickerp_roles.role_production",
-    "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_service",
-    "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply_manager",
-    "clickerp_roles.role_warehouse"
+    "base.group_user"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "partial",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Empat alat standar bernomor seri STD di Maintenance ▸ Peralatan, dengan riwayat kalibrasi 2026.",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Maintenance ▸ Peralatan",
     "Maintenance ▸ Maintenance ▸ Permintaan Maintenance"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "qck l4 01 jadwalkan kalibrasi ulang alat standar milik sendiri yang lewat jadwal membuat semua hasil uji diragukan teknisi qc produksi perakitan gudang logistik maintenance peralatan permintaan"
+   "deep_links": [
+    {
+     "label": "Buka Peralatan",
+     "url": "/odoo/equipments",
+     "required_permissions": [
+      "base.group_user",
+      "maintenance.group_equipment_manager"
+     ],
+     "menu_xmlid": "maintenance.menu_equipment_form",
+     "action_xmlid": "maintenance.hr_equipment_action"
+    },
+    {
+     "label": "Buka Permintaan Maintenance",
+     "url": "/odoo/maintenance-requests",
+     "required_permissions": [
+      "base.group_user",
+      "maintenance.group_equipment_manager"
+     ],
+     "menu_xmlid": "maintenance.menu_m_request_form",
+     "action_xmlid": "maintenance.hr_equipment_request_action"
+    }
+   ],
+   "friction": {
+    "friction_level": "moderate",
+    "current_step_count": 8,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-MNT-01"
+    ]
+   },
+   "searchable_text": "qck l4 01 jadwalkan kalibrasi ulang alat standar milik sendiri yang lewat jadwal membuat semua hasil uji diragukan buat berulang dan pisahkan sudah teknisi qc produksi perakitan gudang logistik sertifikat maintenance peralatan permintaan peran tugasnya di alur ini mengirim menyimpan supervisor mengatur pekerjaan selama alatnya dikalibrasi menerima dipakai saat baru datang atau lama belum punya akhirnya setiap satu masih terbuka pelanggan menolak meminta kalibrator suhu sertifikatnya habis dua bulan sebelumnya diuji dalam itu harus diperiksa termasuk dikirim 1 buka lalu nomor serinya berawalan std 2 klik tombol atasnya untuk melihat riwayat kalibrasinya hapus saringan bila daftarnya kosong 3 berikutnya seperti langkah sampai 4 kumpulkan catat seri tanggal habisnya isi judulnya misalnya nama pilih tipe pencegahan terencana sekitar sebelum laboratorium butuh waktu centang 12 sesuai ketentuan selamanya juga petugas 5 baris bawah aktivitas pengingat diri minggu estafet ke kabari tidak ada supaya pengujian dijadwalkan sesudahnya 6 geser tahapnya proses simpan pengganti tempat kerja serahkan dengan kemasan aslinya minta lagi kembali 7 setelah lampirkan barunya baca hasilnya bukan hanya tanggalnya 8 ubah statusnya menjadi selesai terbentuk cocokkan pengingatnya dibuat dicentang dihitung dari mundur membatalkan menghentikan pengulangannya pemisahan dikerjakan orang tempel pindahkan meja mendaftarkan dilakukan manajer sdm administrator karena sama aset karyawan terjadi penyebab muncul tipenya perbaikan pengaturan benar memeriksa berhenti memakainya hari sejak bahas luar batas bergeser jangan periksa terakhir baik berkasnya terlampir"
   },
   {
    "id": "QCK-L4-02",
@@ -5160,7 +5299,7 @@
   {
    "id": "PRD-L4-01",
    "title": "Susun rencana produksi mingguan dari ramalan dan stok pengaman",
-   "summary": "Produksi dan pembelian dibuat mendadak karena kebutuhan minggu depan tidak pernah dihitung.",
+   "summary": "Isi ramalan per minggu, tinjau usulannya, lalu buat order produksi dan permintaan pembelian sebelum terlambat.",
    "problem": "Produksi dan pembelian dibuat mendadak karena kebutuhan minggu depan tidak pernah dihitung.",
    "primary_role": "produksi",
    "related_roles": [
@@ -5175,36 +5314,69 @@
     "clickerp_mrp_mps",
     "clickerp_mrp_planning"
    ],
-   "tags": [],
+   "tags": [
+    "rencana produksi",
+    "ramalan",
+    "stok pengaman",
+    "replenish",
+    "mps"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_admin",
-    "clickerp_roles.role_director",
-    "clickerp_roles.role_finance_manager",
-    "clickerp_roles.role_hr_manager",
-    "clickerp_roles.role_production",
-    "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply",
-    "clickerp_roles.role_supply_manager",
-    "clickerp_roles.role_warehouse"
+    "mrp.group_mrp_user"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "active",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Dua belas produk yang sudah terdaftar di Jadwal Induk Produksi dengan stok pengaman.",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Manufaktur ▸ Perencanaan ▸ Jadwal Induk Produksi (MPS)",
     "Manufaktur ▸ Konfigurasi ▸ Produk Jadwal Induk",
     "Manufaktur ▸ Perencanaan ▸ Jadwal Produksi (Gantt)"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "prd l4 01 susun rencana produksi mingguan dari ramalan dan stok pengaman pembelian dibuat mendadak karena kebutuhan minggu depan tidak pernah dihitung perakitan purchasing sourcing gudang logistik manajer direksi manufaktur perencanaan jadwal induk mps konfigurasi produk gantt clickerp mrp planning penjadwalan"
+   "deep_links": [
+    {
+     "label": "Buka Jadwal Induk Produksi",
+     "url": "/odoo/action-clickerp_mrp_mps.action_clickerp_mps",
+     "required_permissions": [
+      "mrp.group_mrp_user"
+     ],
+     "menu_xmlid": "clickerp_mrp_mps.menu_clickerp_mps",
+     "action_xmlid": "clickerp_mrp_mps.action_clickerp_mps"
+    },
+    {
+     "label": "Buka Produk Jadwal Induk",
+     "url": "/odoo/action-clickerp_mrp_mps.action_mps_line",
+     "required_permissions": [
+      "mrp.group_mrp_manager"
+     ],
+     "menu_xmlid": "clickerp_mrp_mps.menu_clickerp_mps_config",
+     "action_xmlid": "clickerp_mrp_mps.action_mps_line"
+    },
+    {
+     "label": "Buka Jadwal Produksi",
+     "url": "/odoo/action-clickerp_mrp_planning.action_clickerp_planning",
+     "required_permissions": [
+      "mrp.group_mrp_user"
+     ],
+     "menu_xmlid": "clickerp_mrp_planning.menu_clickerp_planning_gantt",
+     "action_xmlid": "clickerp_mrp_planning.action_clickerp_planning"
+    }
+   ],
+   "friction": {
+    "friction_level": "high_friction",
+    "current_step_count": 9,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-MPS-02",
+     "FRIC-MPS-03",
+     "FRIC-MPS-04"
+    ]
+   },
+   "searchable_text": "prd l4 01 susun rencana produksi mingguan dari ramalan dan stok pengaman pembelian dibuat mendadak karena kebutuhan minggu depan tidak pernah dihitung isi per tinjau usulannya lalu buat order permintaan sebelum terlambat perakitan purchasing sourcing gudang logistik manajer direksi replenish mps manufaktur perencanaan jadwal induk konfigurasi produk gantt clickerp mrp planning penjadwalan peran tugasnya di alur ini mengatur mengisi membuat pasokannya staf memproses yang terbentuk memastikan transfer lewat tanggal sudah dibereskan penjualan memberi perkiraan dipakai saat awal hasil akhirnya beberapa ke punya atau pesanan 30 paket uji air masuk hari senin harus dikirim jumat salah satu isinya habis pemasoknya butuh tiga sebenarnya tahu sejak bulan angkanya hanya ada percakapan sampai 1 buka dengan tampilan 2 pilih peramalan 20 untuk dua lagi lihat usulan akhir berubah 3 klik itu baca pratinjaunya batal bila ingin melihat selesaikan jadwalkan ulang tanggalnya membaca mulai periode berjalan jadi benar menentukan hasilnya atur baru minimum jumlah minta baris 4 angka merah berarti stoknya bawah 5 semua periksa jenis pasokan tercentang terdekat 6 centang juga berikutnya barang lama datangnya bandingkan waktu kirim kebutuhannya estafet pembeliannya masih draf nomor nya tertulis sumber sebut mana paling mendesak 7 permintaannya pemasok perbarui sesuai jawaban mereka 8 produksinya menumpuk sama 9 bertambah setelah jumlahkan kekurangannya pratinjau membuatnya memakai lebih besar antara nyata bukan keduanya mengurangi menambahnya sendiri terdaftar disetujui dibuka pembuatannya ditolak diisi orang belum bisa menambah terjadi penyebab dilakukan pada produknya dibeli tetapi kosong mengisinya daftar bahan bom resepnya dulu saja lain tutup minggunya keliru riwayat nomornya batalkan akan datang dibutuhkan sisa waktunya cari kabari dikejar dipesan rencananya"
   },
   {
    "id": "ITM-L1-01",
@@ -10027,8 +10199,8 @@
    "PUR-L1-01",
    "SLB-L1-03",
    "SLB-L3-03",
-   "MGT-L4-07",
-   "SLB-L4-01"
+   "SLB-L4-01",
+   "MGT-L4-07"
   ],
   "/odoo/action-clickerp_l10n_id_tax.action_number_import": [
    "FIN-L4-01"
@@ -10318,8 +10490,8 @@
    "MGT-L4-03"
   ],
   "/odoo/action-clickerp_sales_marketing_report.action_page_user": [
-   "MGT-L4-03",
-   "SLB-L4-01"
+   "SLB-L4-01",
+   "MGT-L4-03"
   ],
   "/odoo/action-clickerp_sales_marketing_report.action_report": [
    "MGT-L4-03"
@@ -10483,7 +10655,8 @@
    "SLB-L2-02",
    "SLB-L2-03",
    "SLB-L2-04",
-   "SLB-L3-01"
+   "SLB-L3-01",
+   "SLB-L4-01"
   ],
   "/odoo/time-off-approval": [
    "HRG-L1-02"
