@@ -55,8 +55,10 @@ Setiap modul/fitur baru mengikuti **`docs/STANDAR_ZERO_FRICTION.md`**: maks 5 fi
 ## 8. README dan Riwayat Pembaruan (wajib)
 Setiap modul baru atau perubahan yang terasa oleh pengguna dicatat **di commit atau branch yang sama**:
 
-1. **`CHANGELOG.md`**: tambahkan di tanggal penggabungannya, di bawah **Baru**, **Lebih baik**, atau **Perhatikan saat memperbarui**. Tulis manfaatnya dalam satu atau dua kalimat, beserta tautan panduannya.
-2. **`README.md`**: tambahkan modul baru ke tabelnya, sesuaikan jumlah modul, dan perbarui **Yang baru** (paling banyak lima, yang paling bermanfaat).
+1. **`CHANGELOG.md`**: tambahkan di tanggal dan jam commit-nya (WIB), paling atas di bawah **Baru** atau **Lebih baik**. Hal yang harus dilakukan admin masuk ke **Perhatikan saat memperbarui**, tanpa jam. Tulis manfaatnya dalam satu atau dua kalimat, beserta tautan panduannya.
+2. **`README.md`**: tambahkan modul baru ke tabelnya, sesuaikan jumlah modul, dan tambahkan yang paling bermanfaat ke **Pembaruan Terbaru** (paling banyak sepuluh baris) dengan waktu yang sama.
 3. Jalankan `python3 tools/periksa_readme.py`.
+
+Contoh tulisannya ada di [Merawat README](MERAWAT_README.md).
 
 Yang dicatat: fitur baru, perubahan cara kerja, keamanan dan privasi, serta hal yang harus dilakukan admin. Yang tidak dicatat: perbaikan kecil, perapian kode, dan perubahan tes. Sebutkan terus terang bila sebuah fitur belum diuji di keadaan nyata.
