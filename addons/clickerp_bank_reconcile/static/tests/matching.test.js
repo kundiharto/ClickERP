@@ -132,3 +132,29 @@ test("item mata uang asing menampilkan kurs dan selisih kurs sebelum divalidasi"
     expect(queryText(".clickerp_plan tbody tr")).toInclude("laba");
     expect(".clickerp_panel button:contains(Validasi)").toBeEnabled();
 });
+
+test.tags("desktop");
+test("kelebihan bayar disimpan atas nama pelanggannya dengan satu klik", async () => {
+    onRpc(ST, "clickerp_reconcile", ({ args }) => {
+        expect.step(JSON.stringify(args.slice(1)));
+        return { ...baris(7, true) };
+    });
+    const satu = item(1, "INV/1", 600, { owner: 5, owner_name: "PT Contoh" });
+    const dua = item(2, "INV/2", 300, { owner: 6, owner_name: "PT Lain" });
+    await bukaPanel(baris(7, false), { suggest: [satu, dua] });
+    expect(".clickerp_keep_credit").toHaveCount(0);
+
+    await click(".clickerp_panel .clickerp_item:contains(INV/1)");
+    await animationFrame();
+    expect(queryText(".clickerp_keep_credit")).toBe("Lunasi, sisanya kredit PT Contoh");
+
+    await click(".clickerp_panel .clickerp_item:contains(INV/2)");
+    await animationFrame();
+    expect(".clickerp_keep_credit").toHaveCount(0);
+    await click(".clickerp_panel .clickerp_item:contains(INV/2)");
+    await animationFrame();
+
+    await click(".clickerp_keep_credit");
+    await animationFrame();
+    expect.verifySteps(['[[{"aml_id":1,"amount":null,"full":false}],{"keep_credit":true}]']);
+});

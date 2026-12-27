@@ -13,3 +13,6 @@ access_exception_line_approver,sale.exception.line.approver,clickerp.sale.except
 access_exception_line_company,sale.exception.line.company,clickerp.sale.exception.line,,crud,"[('company_id', 'in', company_ids)]"
 access_exception_wizard_user,sale.exception.wizard.user,clickerp.sale.exception.wizard,sales_team.group_sale_salesman,cru,"[('create_uid', '=', user.id)]"
 access_purchase_without_dp,purchase.without.dp,clickerp.purchase.without.dp,purchase.group_purchase_user,cru,"[('create_uid', '=', user.id)]"
+access_delivery_without_dp,delivery.without.dp,clickerp.delivery.without.dp,stock.group_stock_user,cru,"[('create_uid', '=', user.id)]"
+access_sale_cancel_dp_sales,sale.cancel.dp.sales,clickerp.sale.cancel.dp,sales_team.group_sale_salesman,cru,"[('create_uid', '=', user.id)]"
+access_sale_cancel_dp_finance,sale.cancel.dp.finance,clickerp.sale.cancel.dp,account.group_account_invoice,cru,"[('create_uid', '=', user.id)]"

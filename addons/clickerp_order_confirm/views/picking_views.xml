@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_picking_form" model="ir.ui.view">
+        <field name="name">stock.picking.form.clickerp.expedition</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group//field[@name='origin']" position="after">
+                <field name="expedition_id" options="{'no_open': True}" invisible="picking_type_code != 'outgoing' or not expedition_id"/>
+                <field name="expedition_ref" placeholder="Boleh menyusul" invisible="picking_type_code != 'outgoing' or state == 'cancel'"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_picking_list" model="ir.ui.view">
+        <field name="name">stock.picking.list.clickerp.expedition</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.vpicktree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='origin']" position="after">
+                <field name="expedition_id" optional="hide"/>
+                <field name="expedition_ref" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_picking_search" model="ir.ui.view">
+        <field name="name">stock.picking.search.clickerp.expedition</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_internal_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search/field[1]" position="after"><field name="expedition_ref"/></xpath>
+        </field>
+    </record>
+    <template id="report_delivery_document" inherit_id="stock.report_delivery_document">
+        <xpath expr="//div[@name='div_origin']" position="after">
+            <div t-if="o.picking_type_id.code == 'outgoing' and o.expedition_id" class="col col-3 mw-100 mb-2" name="div_expedition">
+                <strong>Ekspedisi</strong>
+                <div class="m-0"><span t-out="o.expedition_id.sudo().name"/><t t-if="o.expedition_ref"> · <span t-out="o.expedition_ref"/></t></div>
+            </div>
+        </xpath>
+    </template>
+</odoo>

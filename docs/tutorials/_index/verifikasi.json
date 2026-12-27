@@ -174,6 +174,53 @@
    "addons/clickerp_helpdesk_stock/models/ticket.py": "fd492283ff760a05"
   }
  },
+ "ADS-L1-04": {
+  "verified_at": "2026-12-28",
+  "screens": {
+   "sale.menu_sale_quotations": {
+    "menu_path": "Penjualan ▸ Order ▸ Penawaran",
+    "route_url": "/odoo/sales",
+    "required_permissions": [
+     "clickerp_roles.group_business_view",
+     "sales_team.group_sale_salesman"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Cetak Transaksi",
+     "Batalkan Transaksi",
+     "Buat Faktur",
+     "Kirim",
+     "Kirim Faktur PRO FORMA",
+     "Pelanggan Setuju",
+     "Perlu Direvisi",
+     "Kirim Konfirmasi Order",
+     "Kirim Ulang Konfirmasi",
+     "Minta Penagihan",
+     "Lewati Konfirmasi Order",
+     "Konfirmasi",
+     "Kirim WA",
+     "Ajukan Persetujuan",
+     "Ajukan Termin",
+     "Ajukan Diskon",
+     "Buat Revisi",
+     "Cocokkan PO",
+     "Batalkan Revisi"
+    ]
+   }
+  },
+  "files": {
+   "addons/clickerp_po_match/models/po_match.py": "fc2d07da1c6b3918",
+   "addons/clickerp_po_match/views/po_match_views.xml": "7ff9c34b55d363a7"
+  }
+ },
  "ADS-L2-01": {
   "verified_at": "2026-12-27",
   "screens": {
@@ -1059,7 +1106,7 @@
    "addons/clickerp_quotation/models/stock_status.py": "fc496a2863764e02",
    "addons/clickerp_sale_control/models/down_payment.py": "652cfbf47fbcd9e1",
    "addons/clickerp_sale_control/models/exception.py": "a419cc085348c2d5",
-   "docs/modul/penjualan-layanan.md": "7292d43379f971d6"
+   "docs/modul/penjualan-layanan.md": "f57f283be675f613"
   }
  },
  "E2E-L3-02": {
@@ -1505,7 +1552,7 @@
    "addons/clickerp_currency_rate/__manifest__.py": "123234f725a9c19b",
    "addons/clickerp_insights/models/insight_rules.py": "5258958173da86fb",
    "addons/clickerp_roles/models/sale_supply.py": "5bf81c448a7b52eb",
-   "docs/modul/penjualan-layanan.md": "7292d43379f971d6"
+   "docs/modul/penjualan-layanan.md": "f57f283be675f613"
   }
  },
  "E2E-L3-04": {
@@ -2134,7 +2181,7 @@
   }
  },
  "E2E-L4-01": {
-  "verified_at": "2026-12-27",
+  "verified_at": "2026-12-28",
   "screens": {
    "account.menu_action_move_in_invoice_type": {
     "menu_path": "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan",
@@ -2399,7 +2446,7 @@
   "files": {
    "addons/clickerp_account_closing/models/closing.py": "0789be5b64919bdc",
    "addons/clickerp_account_reports/__manifest__.py": "2f1fe67694fbd7e1",
-   "addons/clickerp_bank_reconcile/__manifest__.py": "61b8b48e1c46d6e4"
+   "addons/clickerp_bank_reconcile/__manifest__.py": "37da3f698aab595f"
   }
  },
  "E2E-L4-02": {
@@ -2568,7 +2615,7 @@
    "addons/clickerp_customer_calibration/models/my_work.py": "2790ebf36b4250dd",
    "addons/clickerp_customer_calibration/models/result.py": "5b5ad5345ad50c08",
    "addons/clickerp_customer_calibration/models/unit.py": "61214d54da534a9d",
-   "docs/modul/penjualan-layanan.md": "7292d43379f971d6"
+   "docs/modul/penjualan-layanan.md": "f57f283be675f613"
   }
  },
  "FIN-L1-01": {
@@ -2619,7 +2666,7 @@
   }
  },
  "FIN-L1-02": {
-  "verified_at": "2026-12-27",
+  "verified_at": "2026-12-28",
   "screens": {
    "clickerp_bank_import.menu_clickerp_bank_import": {
     "menu_path": "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Impor Mutasi Bank",
@@ -2662,14 +2709,15 @@
      "Cocokkan batch",
      "Cari",
      "×",
-     "Validasi"
+     "Validasi",
+     "Lunasi, sisanya kredit"
     ]
    }
   },
   "files": {
    "addons/clickerp_bank_import/views/bank_import_views.xml": "2a1de4faeab231aa",
-   "addons/clickerp_bank_reconcile/models/bank_rec.py": "c39f62b153eef690",
-   "addons/clickerp_bank_reconcile/static/src/matching.js": "e7061321698e590e"
+   "addons/clickerp_bank_reconcile/models/bank_rec.py": "3ab4dbf08887115c",
+   "addons/clickerp_bank_reconcile/static/src/matching.js": "fd0fe423e87607a6"
   }
  },
  "FIN-L1-03": {
@@ -2751,6 +2799,110 @@
   "files": {
    "addons/clickerp_expense_ai/models/hr_expense.py": "8da0240ada640483",
    "addons/clickerp_expense_ai/views/expense_views.xml": "60590542e80ae32f"
+  }
+ },
+ "FIN-L1-04": {
+  "verified_at": "2026-12-28",
+  "screens": {
+   "account.menu_action_move_out_invoice_type": {
+    "menu_path": "Keuangan & Akuntansi ▸ Pelanggan ▸ Faktur",
+    "route_url": "/odoo/customer-invoices",
+    "required_permissions": [
+     "account.group_account_invoice",
+     "account.group_account_readonly"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Rekam",
+     "Konfirmasi",
+     "Kirim",
+     "Cetak",
+     "Kirim WA",
+     "Bayar",
+     "Cetak Transaksi",
+     "Batalkan Transaksi",
+     "Pratinjau",
+     "Balikkan Entri",
+     "Nota Kredit",
+     "Batalkan Entry",
+     "Batal",
+     "Reset ke Draft",
+     "Kunci",
+     "Minta Pembatalan",
+     "Muat Ulang Data",
+     "Bagi ke Nilai Stok",
+     "Digitalisasi Dokumen"
+    ]
+   },
+   "clickerp_l10n_id_tax.menu_number_import": {
+    "menu_path": "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Impor Nomor Coretax",
+    "route_url": "/odoo/action-clickerp_l10n_id_tax.action_number_import",
+    "required_permissions": [
+     "clickerp_l10n_id_tax.group_tax_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Isi Nomor yang Dicentang",
+     "Batalkan Impor",
+     "Impor Nomor dari Coretax"
+    ]
+   },
+   "sale.menu_sale_order": {
+    "menu_path": "Penjualan ▸ Order ▸ Order",
+    "route_url": "/odoo/orders",
+    "required_permissions": [
+     "clickerp_roles.group_business_view",
+     "sales_team.group_sale_salesman"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Cetak Transaksi",
+     "Batalkan Transaksi",
+     "Buat Faktur",
+     "Kirim",
+     "Kirim Faktur PRO FORMA",
+     "Pelanggan Setuju",
+     "Perlu Direvisi",
+     "Kirim Konfirmasi Order",
+     "Kirim Ulang Konfirmasi",
+     "Minta Penagihan",
+     "Lewati Konfirmasi Order",
+     "Konfirmasi",
+     "Kirim WA",
+     "Ajukan Persetujuan",
+     "Ajukan Termin",
+     "Ajukan Diskon",
+     "Buat Revisi",
+     "Cocokkan PO",
+     "Batalkan Revisi"
+    ]
+   }
+  },
+  "files": {
+   "addons/clickerp_l10n_id_tax/models/number_import.py": "dc58721e9b34d081",
+   "addons/clickerp_sale_control/models/down_payment.py": "652cfbf47fbcd9e1",
+   "docs/pajak-indonesia.md": "8cfbe8c0f8f5ee58"
   }
  },
  "FIN-L2-01": {
@@ -3048,7 +3200,7 @@
   }
  },
  "FIN-L3-02": {
-  "verified_at": "2026-12-27",
+  "verified_at": "2026-12-28",
   "screens": {
    "clickerp_bank_reconcile.menu_clickerp_bank_matching": {
     "menu_path": "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Rekonsiliasi",
@@ -3075,18 +3227,19 @@
      "Cocokkan batch",
      "Cari",
      "×",
-     "Validasi"
+     "Validasi",
+     "Lunasi, sisanya kredit"
     ]
    }
   },
   "files": {
-   "addons/clickerp_bank_reconcile/models/bank_rec.py": "c39f62b153eef690",
-   "addons/clickerp_bank_reconcile/static/src/matching.xml": "d50fa8f057b2888d",
+   "addons/clickerp_bank_reconcile/models/bank_rec.py": "3ab4dbf08887115c",
+   "addons/clickerp_bank_reconcile/static/src/matching.xml": "abfb88b92307ecaf",
    "addons/clickerp_bank_reconcile/tests/test_foreign.py": "7d97d80c3a3c2e82"
   }
  },
  "FIN-L3-03": {
-  "verified_at": "2026-12-27",
+  "verified_at": "2026-12-28",
   "screens": {
    "clickerp_bank_reconcile.menu_clickerp_bank_matching": {
     "menu_path": "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Rekonsiliasi",
@@ -3113,7 +3266,8 @@
      "Cocokkan batch",
      "Cari",
      "×",
-     "Validasi"
+     "Validasi",
+     "Lunasi, sisanya kredit"
     ]
    },
    "clickerp_l10n_id_tax.menu_withheld": {
@@ -3137,6 +3291,202 @@
    "addons/clickerp_bank_reconcile/models/bank_combo.py": "41281da6dbab6250",
    "addons/clickerp_bank_tax/models/bank_tax.py": "03199bd67b3854f6",
    "addons/clickerp_l10n_id_tax/models/withheld.py": "e4e53a8305fbb210"
+  }
+ },
+ "FIN-L3-04": {
+  "verified_at": "2026-12-28",
+  "screens": {
+   "account.menu_action_move_out_invoice_type": {
+    "menu_path": "Keuangan & Akuntansi ▸ Pelanggan ▸ Faktur",
+    "route_url": "/odoo/customer-invoices",
+    "required_permissions": [
+     "account.group_account_invoice",
+     "account.group_account_readonly"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Rekam",
+     "Konfirmasi",
+     "Kirim",
+     "Cetak",
+     "Kirim WA",
+     "Bayar",
+     "Cetak Transaksi",
+     "Batalkan Transaksi",
+     "Pratinjau",
+     "Balikkan Entri",
+     "Nota Kredit",
+     "Batalkan Entry",
+     "Batal",
+     "Reset ke Draft",
+     "Kunci",
+     "Minta Pembatalan",
+     "Muat Ulang Data",
+     "Bagi ke Nilai Stok",
+     "Digitalisasi Dokumen"
+    ]
+   },
+   "account.menu_action_move_out_refund_type": {
+    "menu_path": "Keuangan & Akuntansi ▸ Pelanggan ▸ Nota Kredit",
+    "route_url": "/odoo/customer-credit-notes",
+    "required_permissions": [
+     "account.group_account_invoice",
+     "account.group_account_readonly"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Rekam",
+     "Konfirmasi",
+     "Kirim",
+     "Cetak",
+     "Kirim WA",
+     "Bayar",
+     "Cetak Transaksi",
+     "Batalkan Transaksi",
+     "Pratinjau",
+     "Balikkan Entri",
+     "Nota Kredit",
+     "Batalkan Entry",
+     "Batal",
+     "Reset ke Draft",
+     "Kunci",
+     "Minta Pembatalan",
+     "Muat Ulang Data",
+     "Bagi ke Nilai Stok",
+     "Digitalisasi Dokumen"
+    ]
+   },
+   "sale.menu_sale_order": {
+    "menu_path": "Penjualan ▸ Order ▸ Order",
+    "route_url": "/odoo/orders",
+    "required_permissions": [
+     "clickerp_roles.group_business_view",
+     "sales_team.group_sale_salesman"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Cetak Transaksi",
+     "Batalkan Transaksi",
+     "Buat Faktur",
+     "Kirim",
+     "Kirim Faktur PRO FORMA",
+     "Pelanggan Setuju",
+     "Perlu Direvisi",
+     "Kirim Konfirmasi Order",
+     "Kirim Ulang Konfirmasi",
+     "Minta Penagihan",
+     "Lewati Konfirmasi Order",
+     "Konfirmasi",
+     "Kirim WA",
+     "Ajukan Persetujuan",
+     "Ajukan Termin",
+     "Ajukan Diskon",
+     "Buat Revisi",
+     "Cocokkan PO",
+     "Batalkan Revisi"
+    ]
+   }
+  },
+  "files": {
+   "addons/clickerp_roles/models/cancelled_money.py": "7bba8c187393d3b5",
+   "addons/clickerp_sale_control/models/cancel.py": "d72084a45af818a5",
+   "docs/pajak-indonesia.md": "8cfbe8c0f8f5ee58"
+  }
+ },
+ "FIN-L3-05": {
+  "verified_at": "2026-12-28",
+  "screens": {
+   "account.menu_action_move_out_invoice_type": {
+    "menu_path": "Keuangan & Akuntansi ▸ Pelanggan ▸ Faktur",
+    "route_url": "/odoo/customer-invoices",
+    "required_permissions": [
+     "account.group_account_invoice",
+     "account.group_account_readonly"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Rekam",
+     "Konfirmasi",
+     "Kirim",
+     "Cetak",
+     "Kirim WA",
+     "Bayar",
+     "Cetak Transaksi",
+     "Batalkan Transaksi",
+     "Pratinjau",
+     "Balikkan Entri",
+     "Nota Kredit",
+     "Batalkan Entry",
+     "Batal",
+     "Reset ke Draft",
+     "Kunci",
+     "Minta Pembatalan",
+     "Muat Ulang Data",
+     "Bagi ke Nilai Stok",
+     "Digitalisasi Dokumen"
+    ]
+   },
+   "clickerp_bank_reconcile.menu_clickerp_bank_matching": {
+    "menu_path": "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Rekonsiliasi",
+    "route_url": "/odoo/action-clickerp_bank_reconcile.action_clickerp_bank_matching",
+    "required_permissions": [
+     "account.group_account_readonly"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Impor file",
+     "Temukan Transaksi Duplikat",
+     "Rekonsiliasi otomatis",
+     "Rekonsiliasi transaksi",
+     "Batal",
+     "Batalkan",
+     "Buka Entri Jurnal",
+     "Hapus",
+     "Cocokkan batch",
+     "Cari",
+     "×",
+     "Validasi",
+     "Lunasi, sisanya kredit"
+    ]
+   }
+  },
+  "files": {
+   "addons/clickerp_bank_reconcile/models/bank_rec.py": "3ab4dbf08887115c"
   }
  },
  "FIN-L4-01": {
@@ -3355,6 +3705,52 @@
    "addons/clickerp_barcode_quality/static/src/scan_quality.xml": "538ee056077eda02"
   }
  },
+ "GDG-L1-02": {
+  "verified_at": "2026-12-28",
+  "screens": {
+   "clickerp_barcode.menu_barcode_root": {
+    "menu_path": "Barcode",
+    "route_url": "/odoo/action-clickerp_barcode.action_barcode_app",
+    "required_permissions": [
+     "clickerp_barcode.group_barcode_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_warehouse",
+     "clickerp_roles.role_supply_manager",
+     "clickerp_roles.role_production",
+     "clickerp_roles.role_production_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": []
+   },
+   "stock.out_picking": {
+    "menu_path": "Inventaris ▸ Operasi ▸ Transfer ▸ Pengiriman",
+    "route_url": "/odoo/action-stock.method_action_picking_tree_outgoing",
+    "required_permissions": [
+     "clickerp_roles.group_business_view",
+     "stock.group_stock_manager",
+     "stock.group_stock_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_warehouse",
+     "clickerp_roles.role_supply_manager",
+     "clickerp_roles.role_production",
+     "clickerp_roles.role_production_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": []
+   }
+  },
+  "files": {
+   "addons/clickerp_barcode/static/src/js/barcode_app.js": "e1c306c49b2dcdab",
+   "addons/clickerp_order_confirm/models/picking.py": "222baaef095e0ad5",
+   "addons/clickerp_quality/models/integration.py": "b543d74fb825581f",
+   "addons/clickerp_sale_control/models/delivery.py": "ca55c280021e7694"
+  }
+ },
  "GDG-L2-01": {
   "verified_at": "2026-12-27",
   "screens": {
@@ -3542,6 +3938,96 @@
    "docs/modul/manufaktur-mutu.md": "c7fc32762fff69fe"
   }
  },
+ "GDG-L3-03": {
+  "verified_at": "2026-12-28",
+  "screens": {
+   "purchase.menu_purchase_form_action": {
+    "menu_path": "Pembelian ▸ Order ▸ Order Pembelian",
+    "route_url": "/odoo/purchase-orders",
+    "required_permissions": [
+     "clickerp_roles.group_business_view",
+     "purchase.group_purchase_manager",
+     "purchase.group_purchase_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_supply",
+     "clickerp_roles.role_supply_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Minta Persetujuan",
+     "Kirim PPw",
+     "Terima",
+     "Konfirmasi Order",
+     "Setujui Order",
+     "Kirim PO",
+     "Akui",
+     "Ajukan Kenaikan",
+     "Set ke Rancangan",
+     "Cetak",
+     "Batal",
+     "Kunci",
+     "Buka",
+     "Pesan Tanpa DP",
+     "Minta Izin Pemasok",
+     "Buat Tagihan"
+    ]
+   },
+   "stock.in_picking": {
+    "menu_path": "Inventaris ▸ Operasi ▸ Transfer ▸ Penerimaan",
+    "route_url": "/odoo/action-stock.method_action_picking_tree_incoming",
+    "required_permissions": [
+     "clickerp_roles.group_business_view",
+     "stock.group_stock_manager",
+     "stock.group_stock_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_warehouse",
+     "clickerp_roles.role_supply_manager",
+     "clickerp_roles.role_production",
+     "clickerp_roles.role_production_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": []
+   }
+  },
+  "files": {
+   "addons/clickerp_quality/models/integration.py": "b543d74fb825581f",
+   "addons/clickerp_return_claim/models/__init__.py": "61b9ef27359c28a5"
+  }
+ },
+ "GDG-L3-04": {
+  "verified_at": "2026-12-28",
+  "screens": {
+   "stock.out_picking": {
+    "menu_path": "Inventaris ▸ Operasi ▸ Transfer ▸ Pengiriman",
+    "route_url": "/odoo/action-stock.method_action_picking_tree_outgoing",
+    "required_permissions": [
+     "clickerp_roles.group_business_view",
+     "stock.group_stock_manager",
+     "stock.group_stock_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_warehouse",
+     "clickerp_roles.role_supply_manager",
+     "clickerp_roles.role_production",
+     "clickerp_roles.role_production_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": []
+   }
+  },
+  "files": {
+   "docs/modul/penjualan-layanan.md": "f57f283be675f613"
+  }
+ },
  "GDG-L4-01": {
   "verified_at": "2026-12-27",
   "screens": {
@@ -3653,6 +4139,7 @@
      "Batal",
      "Kunci",
      "Buka",
+     "Kirim Tanpa DP",
      "Pembuangan",
      "Kemasan",
      "Batch"
@@ -3970,6 +4457,45 @@
    "addons/clickerp_hcm_time/models/correction.py": "71115e73be704542",
    "addons/clickerp_hcm_time/models/issue.py": "301c93132a892295",
    "addons/clickerp_hcm_time/models/my_space.py": "6f83204ec34b3a2e"
+  }
+ },
+ "HRG-L1-06": {
+  "verified_at": "2026-12-28",
+  "screens": {
+   "clickerp_hcm.menu_my_space": {
+    "menu_path": "Kepegawaian Saya",
+    "route_url": "/odoo/kepegawaian-saya",
+    "required_permissions": [
+     "base.group_user"
+    ],
+    "visible_to_roles": [
+     "base.group_user",
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_supply",
+     "clickerp_roles.role_warehouse",
+     "clickerp_roles.role_supply_manager",
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_production",
+     "clickerp_roles.role_production_manager",
+     "clickerp_roles.role_hr",
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_service",
+     "clickerp_roles.role_service_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Muat Ulang"
+    ]
+   }
+  },
+  "files": {
+   "addons/clickerp_hcm/models/my_space.py": "1836edce3067cbd6",
+   "addons/clickerp_hcm/static/src/my_space/my_space.xml": "1408eb15b8473aef"
   }
  },
  "HRG-L2-01": {
@@ -8331,6 +8857,66 @@
    "addons/clickerp_roles/models/insight_setup.py": "0663e2a21b17aa82"
   }
  },
+ "PUR-L1-02": {
+  "verified_at": "2026-12-28",
+  "screens": {
+   "clickerp_roles.menu_buyer_reorder": {
+    "menu_path": "Pembelian ▸ Order ▸ Perlu Dipesan Ulang",
+    "route_url": "/odoo/action-clickerp_roles.action_buyer_reorder",
+    "required_permissions": [
+     "purchase.group_purchase_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_supply",
+     "clickerp_roles.role_supply_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Buat Permintaan Pembelian"
+    ]
+   },
+   "purchase.menu_purchase_rfq": {
+    "menu_path": "Pembelian ▸ Order ▸ Permintaan Penawaran",
+    "route_url": "/odoo/purchase",
+    "required_permissions": [
+     "clickerp_roles.group_business_view",
+     "purchase.group_purchase_manager",
+     "purchase.group_purchase_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_supply",
+     "clickerp_roles.role_supply_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Minta Persetujuan",
+     "Kirim PPw",
+     "Terima",
+     "Konfirmasi Order",
+     "Setujui Order",
+     "Kirim PO",
+     "Akui",
+     "Ajukan Kenaikan",
+     "Set ke Rancangan",
+     "Cetak",
+     "Batal",
+     "Kunci",
+     "Buka",
+     "Pesan Tanpa DP",
+     "Minta Izin Pemasok"
+    ]
+   }
+  },
+  "files": {
+   "addons/clickerp_roles/models/buyer_reorder.py": "596c10fbe85088ca",
+   "addons/clickerp_roles/views/buyer_reorder_views.xml": "1917adf10dcb461d"
+  }
+ },
  "PUR-L2-01": {
   "verified_at": "2026-12-27",
   "screens": {
@@ -9520,6 +10106,113 @@
    "addons/clickerp_roles/models/my_work_documents.py": "b71b96614a383456"
   }
  },
+ "SLB-L1-04": {
+  "verified_at": "2026-12-28",
+  "screens": {
+   "clickerp_order_confirm.menu_confirmation_account": {
+    "menu_path": "Keuangan & Akuntansi ▸ Pelanggan ▸ Konfirmasi Order",
+    "route_url": "/odoo/action-clickerp_order_confirm.action_confirmation",
+    "required_permissions": [
+     "account.group_account_invoice"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Buka Pesanan"
+    ]
+   },
+   "clickerp_order_confirm.menu_confirmation_sale": {
+    "menu_path": "Penjualan ▸ Order ▸ Konfirmasi Order",
+    "route_url": "/odoo/action-clickerp_order_confirm.action_confirmation",
+    "required_permissions": [
+     "account.group_account_basic",
+     "account.group_account_invoice",
+     "account.group_account_manager",
+     "account.group_account_readonly",
+     "account.group_account_user",
+     "clickerp_l10n_id_tax.group_tax_manager",
+     "clickerp_l10n_id_tax.group_tax_user",
+     "clickerp_pi_core.group_pi_sales",
+     "clickerp_quotation.group_pick_salesperson",
+     "clickerp_roles.group_business_view",
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_admin",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_subscriptions.group_subscription_manager",
+     "clickerp_subscriptions.group_subscription_user",
+     "sales_team.group_sale_manager",
+     "sales_team.group_sale_salesman",
+     "sales_team.group_sale_salesman_all_leads"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Buka Pesanan"
+    ]
+   },
+   "sale.menu_sale_quotations": {
+    "menu_path": "Penjualan ▸ Order ▸ Penawaran",
+    "route_url": "/odoo/sales",
+    "required_permissions": [
+     "clickerp_roles.group_business_view",
+     "sales_team.group_sale_salesman"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Cetak Transaksi",
+     "Batalkan Transaksi",
+     "Buat Faktur",
+     "Kirim",
+     "Kirim Faktur PRO FORMA",
+     "Pelanggan Setuju",
+     "Perlu Direvisi",
+     "Kirim Konfirmasi Order",
+     "Kirim Ulang Konfirmasi",
+     "Minta Penagihan",
+     "Lewati Konfirmasi Order",
+     "Konfirmasi",
+     "Kirim WA",
+     "Ajukan Persetujuan",
+     "Ajukan Termin",
+     "Ajukan Diskon",
+     "Buat Revisi",
+     "Cocokkan PO",
+     "Batalkan Revisi"
+    ]
+   }
+  },
+  "files": {
+   "addons/clickerp_order_confirm/models/sale_order.py": "5160c53f9844f5ce",
+   "addons/clickerp_order_confirm/views/sale_views.xml": "cb9aaeb94d3b22f0",
+   "addons/clickerp_order_confirm/wizard/confirm_send.py": "172af2d4ff4397a0"
+  }
+ },
  "SLB-L2-01": {
   "verified_at": "2026-12-27",
   "screens": {
@@ -10061,7 +10754,7 @@
   },
   "files": {
    "addons/clickerp_roles/models/sale_supply.py": "5bf81c448a7b52eb",
-   "docs/modul/penjualan-layanan.md": "7292d43379f971d6"
+   "docs/modul/penjualan-layanan.md": "f57f283be675f613"
   }
  },
  "SLB-L3-04": {

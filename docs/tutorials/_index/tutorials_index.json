@@ -417,6 +417,13 @@
     "url": "https://kundiharto.github.io/ClickERP/aplikasi/shop-floor/"
    }
   },
+  "clickerp_order_confirm": {
+   "name": "Konfirmasi Order",
+   "chapter": {
+    "title": "Penawaran dan pesanan",
+    "url": "https://kundiharto.github.io/ClickERP/aplikasi/penawaran-dan-pesanan/"
+   }
+  },
   "clickerp_ownership": {
    "name": "Riwayat Penanggung Jawab",
    "chapter": {
@@ -548,6 +555,13 @@
    "chapter": {
     "title": "Perubahan teknik (ECO)",
     "url": "https://kundiharto.github.io/ClickERP/aplikasi/perubahan-teknik/"
+   }
+  },
+  "clickerp_po_match": {
+   "name": "Cocokkan PO Pelanggan",
+   "chapter": {
+    "title": "Penawaran dan pesanan",
+    "url": "https://kundiharto.github.io/ClickERP/aplikasi/penawaran-dan-pesanan/"
    }
   },
   "clickerp_product_dedupe": {
@@ -975,6 +989,78 @@
     "friction_refs": []
    },
    "searchable_text": "slb l1 03 mulai hari dari penawaran yang harus ditindaklanjuti belum dijawab atau hampir berakhir terlupa karena hanya diingat di kepala buka dua halaman setiap pagi rekomendasi untuk menunggu jawaban pekerjaan saya anda selesaikan sales b2b industri manajer direksi follow up tindak lanjut insights clickerp project roles proyek tugas peran integrasi lintas modul dikerjakan oleh staf penjualan dibantu atasan bila pelanggannya sulit dihubungi dipakai saat memulai sebelum membuka pesan masuk sudah ada atas nama hasil akhir mendesak direvisi ditunda dengan sengaja tiga minggu lalu mengirim besar bilang akan mengabari tidak kabar itu hilang ia tertimbun puluhan baru teringat masa berlakunya habis dan pelanggan membeli tempat lain 1 pilih bidang 2 klik satu kalimat berbunyi menjawab panel alasannya terbuka kanan cukup dibaca jangan email latihan ini paling salah satunya baca sebaiknya dilakukan mengapa penting 3 tindakannya terisi beserta pdf penawarannya dokumen misalnya buat revisi 4 minta waktu tunda 7 14 5 kelompok terlambat dulu 6 pada masih draf kerjakan memeriksa mengirimnya estafet ke bantuan perlu didekati orang isi terkirim daftarnya mengikuti begitu diproses barisnya sendiri dicentang menyebut syarat selesainya bagian dianggap selesai disentuh lebih 90 tampil peluang lewat perkiraan penutupan sebagai baris perbarui tanggalnya tandai kalah dihitung menghubungi tulisannya tetap konfirmasi sampai emailnya dikirim terjadi penyebab memuat tindakan lihat akun dipasangkan omnicrm nomor whatsapp disiapkan pakai pengelola memasangkan pengiriman tagihan juga mencakup semua banyak terlalu lama pihak luar inquiry nya melewati target hubungi memang jadi bertanda tinggi kosong sisanya diberi tanggal"
+  },
+  {
+   "id": "SLB-L1-04",
+   "title": "Minta Penagihan sampai pelanggan menyetujui Konfirmasi Order",
+   "summary": "Serahkan pesanan ke petugas, pastikan pelanggan menyetujui datanya, lalu konfirmasi tanpa data yang keliru.",
+   "problem": "Barang sudah berangkat, lalu ketahuan alamat atau jumlahnya salah karena tidak ada yang memastikannya ke pelanggan.",
+   "primary_role": "sales-b2b",
+   "related_roles": [
+    "finance",
+    "admin-sales-cs"
+   ],
+   "department": "Penjualan & Pemasaran",
+   "level": "L1",
+   "category": "daily_ops",
+   "modules": [
+    "clickerp_order_confirm",
+    "sale"
+   ],
+   "tags": [
+    "konfirmasi order",
+    "minta penagihan",
+    "ekspedisi",
+    "alamat kirim",
+    "pelanggan setuju",
+    "petugas"
+   ],
+   "visibility": "role_restricted",
+   "required_permissions": [
+    "sales_team.group_sale_salesman",
+    "account.group_account_invoice",
+    "clickerp_roles.group_business_view"
+   ],
+   "status": "verified",
+   "feature_status": "active",
+   "availability": "ready",
+   "review_state": "current",
+   "review_reasons": [],
+   "sandbox_anchor": "Penawaran Terkirim milik sendiri. Pengaturan Konfirmasi Order menyala untuk semua pesanan.",
+   "last_verified_at": "2026-12-28",
+   "menu_paths": [
+    "Penjualan ▸ Order ▸ Penawaran",
+    "Penjualan ▸ Order ▸ Konfirmasi Order",
+    "Keuangan & Akuntansi ▸ Pelanggan ▸ Konfirmasi Order"
+   ],
+   "deep_links": [
+    {
+     "label": "Sales: Penawaran",
+     "url": "/odoo/sales",
+     "required_permissions": [
+      "clickerp_roles.group_business_view",
+      "sales_team.group_sale_salesman"
+     ],
+     "menu_xmlid": "sale.menu_sale_quotations",
+     "action_xmlid": "sale.action_quotations_with_onboarding"
+    },
+    {
+     "label": "Petugas: Konfirmasi Order",
+     "url": "/odoo/action-clickerp_order_confirm.action_confirmation",
+     "required_permissions": [
+      "account.group_account_invoice"
+     ],
+     "menu_xmlid": "clickerp_order_confirm.menu_confirmation_account",
+     "action_xmlid": "clickerp_order_confirm.action_confirmation"
+    }
+   ],
+   "friction": {
+    "friction_level": "smooth",
+    "current_step_count": 7,
+    "automation_potential": "partial",
+    "friction_refs": []
+   },
+   "searchable_text": "slb l1 04 minta penagihan sampai pelanggan menyetujui konfirmasi order barang sudah berangkat lalu ketahuan alamat atau jumlahnya salah karena tidak ada yang memastikannya ke serahkan pesanan petugas pastikan datanya tanpa data keliru sales b2b industri finance ar ap tax admin cs ekspedisi kirim setuju penjualan penawaran keuangan akuntansi clickerp confirm sale dikerjakan oleh meminta dan memastikan petugasnya orang ditunjuk di kendali bila semua staf dipakai saat memesan harus terkirim kirimnya hasil akhir terkonfirmasi surat jalannya muncul gudang tombol langsung tampil perusahaan anda mewajibkan langkah ini untuk itu bilang jadi ya lewat chat mengonfirmasi mengirim hari juga barangnya kantor lama proyeknya hanya disebut telepon ongkos kedua ditanggung sendiri 1 buka milik berstatus 2 lihat isian keduanya ikut tertulis pesan 3 melihat sedang menunggu jangan klik jendela pesannya bisa benar penawarannya pilih estafet permintaannya masuk dengan status perlu dikirim pesanannya cocokkan harga 4 baca kotak periksa dulu sebelum jalurnya disampaikan ponsel tandai 5 setelah menjawab 6 direvisi tulis diminta disetujui atas 7 revisi buat perbaiki ulangi dari terbentuk isinya terkunci perubahan supaya sama persetujuannya gugur berubah diganti dikonfirmasi ulang whatsapp mode uji coba dihitung menandatangani portal dicatat lagi melewati dilakukan alasan tercatat terjadi penyebab memilih akunnya belum dipasangkan nomor pakai email hubungi pengelola dipilih kosong lengkapi kontaknya jendelanya tombolnya pernah diklik tunggu terlewat catat jawabannya emailnya keterangan merah betulkan bertuliskan dijawab"
   },
   {
    "id": "SLB-L2-01",
@@ -1482,7 +1568,7 @@
     "automation_potential": "none",
     "friction_refs": []
    },
-   "searchable_text": "slb l3 03 impor mundur sales harus mengabari pelanggan lebih dulu tanggal datang diubah pembelian tetapi baru tahu setelah jadwal kirim lewat begitu barang pemilik pesanan mendapat saran berisi lama dan kabari lalu ubah janji kirimnya b2b industri purchasing sourcing gudang logistik indent terlambat kabar penjualan order insights rekomendasi sale stock purchase clickerp roles and warehouse management peran integrasi lintas modul tugasnya di alur ini staf mengubah menyesuaikan dipakai saat pemasok memundurkan pengiriman yang sudah dijanjikan ke hasil akhirnya sebelum lamanya memberi bahwa kapalnya lima minggu pembeliannya melanjutkan pekerjaan lain tidak menelepon pada hari jawabannya dicari itu 1 buka lihat kolom perkiraan lengkap merah lambat dari 2 saring dengan untuk melihat semuanya 3 satu klik ikon grafik baris barangnya rinciannya jangan wa kontak nomor sungguhan kedatangan simpan penerimaan ikut berubah estafet dalam beberapa menit menunggu manajernya juga anda perlu mencari pesanannya pilih menyebut barunya tertulis sana tentukan akan janjikan beri jarak pemeriksaan mutu 4 pesan whatsapp atau email drafnya sesuaikan tanggalnya tawarkan sebagian bila ada 5 dokumen batas waktu surat jalan mengikuti jadwalnya belum minta menyesuaikannya terbuka karena harga beli tetap terlihat setiap perubahan lagi sarannya muncul walau pertama abaikan hilang sendiri dikirimi diperbarui stok dibagikan menurut urutan kebutuhannya didahulukan jadi bisa nama tampil baik maupun draf pesannya kesepakatan memutuskan terjadi penyebab dilakukan bertanya menanyakan dikabari telepon masih terbaca sistem bertulis datangnya mengisi tanyakan menjanjikan dipesan dikonfirmasi apakah perkiraannya penerimaannya dijadwal ulang tersendiri memeriksa membatalkan ikuti uang mukanya tersedia menjawab dicatat memegang sama"
+   "searchable_text": "slb l3 03 impor mundur sales harus mengabari pelanggan lebih dulu tanggal datang diubah pembelian tetapi baru tahu setelah jadwal kirim lewat begitu barang pemilik pesanan mendapat saran berisi lama dan kabari lalu ubah janji kirimnya b2b industri purchasing sourcing gudang logistik indent terlambat kabar penjualan order insights rekomendasi sale stock purchase clickerp roles and warehouse management peran integrasi lintas modul tugasnya di alur ini staf mengubah menyesuaikan dipakai saat pemasok memundurkan pengiriman yang sudah dijanjikan ke hasil akhirnya sebelum lamanya memberi bahwa kapalnya lima minggu pembeliannya melanjutkan pekerjaan lain tidak menelepon pada hari jawabannya dicari itu 1 buka lihat kolom perkiraan lengkap merah lambat dari 2 saring dengan untuk melihat semuanya 3 satu klik ikon grafik baris barangnya rinciannya jangan wa kontak nomor sungguhan kedatangan simpan penerimaan ikut berubah estafet dalam beberapa menit menunggu manajernya juga anda perlu mencari pesanannya pilih menyebut barunya tertulis sana tentukan akan janjikan beri jarak pemeriksaan mutu 4 pesan whatsapp atau email drafnya sesuaikan tanggalnya tawarkan sebagian bila ada 5 dokumen batas waktu surat jalan mengikuti jadwalnya belum minta menyesuaikannya terbuka karena harga beli tetap terlihat setiap perubahan lagi sarannya muncul walau pertama abaikan hilang sendiri dikirimi diperbarui stok dibagikan menurut urutan kebutuhannya didahulukan jadi bisa nama tampil baik maupun draf pesannya kesepakatan memutuskan terjadi penyebab dilakukan bertanya menanyakan dikabari telepon masih terbaca sistem bertulis datangnya mengisi tanyakan menjanjikan dipesan dikonfirmasi apakah perkiraannya penerimaannya dijadwal ulang tersendiri memeriksa membatalkan ikuti dibatalkan dp dibayar help fin 04 tersedia menjawab dicatat memegang sama"
   },
   {
    "id": "SLB-L3-04",
@@ -2251,6 +2337,67 @@
    "searchable_text": "ads l1 03 terima keluhan alat balas dan tutup sebelum target waktu masuk dari beberapa saluran mudah terlewat bila tidak ada penanggung jawab tenggat setiap punya dibalas satu tempat lalu ditutup dengan jejak yang jelas admin sales cs teknisi qc kalibrasi b2b industri komplain tiket helpdesk sla saya semua clickerp stock barang garansi dikerjakan oleh atau layanan pelanggan dibantu untuk hasil ukur penjualan berujung pembelian dipakai saat mengeluhkan menanyakan harus sudah tim waktunya akhir tertutup balasan tercatat laboratorium mengeluh timbangannya bergeser pesannya ke ponsel seorang sedang di jalan ia berniat meneruskannya nanti sore dua hari kemudian menelepon lagi nada berbeda pun kantor tahu itu 1 buka kartu bertanda gagal melewati 2 buat latihan kosongkan supaya email terkirim siapa 3 tiketnya setelah selesai daftar klik baru tulis keluhannya sebagai subjek misalnya timbangan 0 g pilih timnya ketik nomor seri alatnya produk garansinya terisi sendiri serinya isi pelanggannya pengiriman simpan periksa disimpan jawabnya masih kosong 4 lewat kirim pesan riwayat catatan boleh dibaca pakai log 5 setuju masalahnya estafet diperiksa ganti orang muncul pekerjaan milik tenggatnya berubah dihitung dalam jam kerja sabtu langsung terlambat minggu dibagi otomatis diatur begitu anda tetap menggantinya menutup mencatat hasilnya tab menulis berhasil sesudahnya beserta lamanya dibatalkan ditulis bisa diubah tertulis ikut menerima hanya terlihat karyawan respons pertama sampai jadi laporan lebih cepat kenyataannya terjadi penyebab dilakukan sama mengirim kali menghubungi gabungkan riwayatnya menjadi ditemukan salah barangnya dikirim tanpa labelnya belum diketahui masa pesanan maupun data tanyakan bulan memakai aturan cocok sepakati tanggalnya pasang aktivitas permintaan ingin mengganti jadikan peluang melanjutkan tetapi perbaikannya tuntas pindahkan tahapnya kembali berada tahap terakhir"
   },
   {
+   "id": "ADS-L1-04",
+   "title": "PO pelanggan datang: cocokkan dengan penawaran sebelum dikonfirmasi",
+   "summary": "Baca PO pelanggan, lihat bedanya dengan penawaran, lalu putuskan: sesuai, direvisi, atau diterima dengan alasan.",
+   "problem": "PO berbeda satu unit atau beberapa ribu rupiah dari penawaran, dan baru ketahuan setelah barang dikirim atau difakturkan.",
+   "primary_role": "admin-sales-cs",
+   "related_roles": [
+    "sales-b2b"
+   ],
+   "department": "Penjualan & Pemasaran",
+   "level": "L1",
+   "category": "daily_ops",
+   "modules": [
+    "clickerp_po_match",
+    "sale"
+   ],
+   "tags": [
+    "po pelanggan",
+    "cocokkan po",
+    "beda harga",
+    "beda jumlah",
+    "nomor po",
+    "lampiran po"
+   ],
+   "visibility": "role_restricted",
+   "required_permissions": [
+    "sales_team.group_sale_salesman",
+    "clickerp_roles.group_business_view"
+   ],
+   "status": "verified",
+   "feature_status": "active",
+   "availability": "ready",
+   "review_state": "current",
+   "review_reasons": [],
+   "sandbox_anchor": "Penawaran berstatus Penawaran Terkirim. Isi PO-nya boleh ditempel dari contoh di bagian 3.",
+   "last_verified_at": "2026-12-28",
+   "menu_paths": [
+    "Penjualan ▸ Order ▸ Penawaran"
+   ],
+   "deep_links": [
+    {
+     "label": "Buka Penawaran",
+     "url": "/odoo/sales",
+     "required_permissions": [
+      "clickerp_roles.group_business_view",
+      "sales_team.group_sale_salesman"
+     ],
+     "menu_xmlid": "sale.menu_sale_quotations",
+     "action_xmlid": "sale.action_quotations_with_onboarding"
+    }
+   ],
+   "friction": {
+    "friction_level": "moderate",
+    "current_step_count": 6,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-PO-03"
+    ]
+   },
+   "searchable_text": "ads l1 04 po pelanggan datang cocokkan dengan penawaran sebelum dikonfirmasi berbeda satu unit atau beberapa ribu rupiah dari dan baru ketahuan setelah barang dikirim difakturkan baca lihat bedanya lalu putuskan sesuai direvisi diterima alasan admin sales cs b2b industri beda harga jumlah nomor lampiran penjualan order clickerp match sale dikerjakan oleh pemilik penawarannya dipakai saat mengirim atas yang sudah harus ada berstatus terkirim berkas isi nya hasil akhir tercatat setiap perbedaan diputuskan dua tiga sama hanya melihat nama barangnya mengonfirmasi gudang menagih ketiga semua orang membuka email lama untuk mencari siapa keliru 1 buka klik 2 di kotak tempel tulis karangan baris judul satuan bawahnya itu sengaja dilebihkan 3 tabel berhenti sampai situ buat revisi terima langsung lampirkan isinya pindai tidak terbaca ketik sendiri periksa kolom pilih belum dikenali 4 simpan 5 memang mau begitu ubah harganya perubahan kirim ulang 6 perbedaannya mengubah kesepakatan contohnya ditulis istilah estafet ke bila tanyakan dulu pemiliknya memilih pembandingnya terakhir draf ditagih tetap angka wajib diisi tersimpan bersama pemutusnya disimpan bisa diubah pengganti dicocokkan sebagai sejenis disamakan lusin dianggap 24 terjadi penyebab dilakukan tombol masih menulis termasuk ppn hitung betulkan jumlahnya angkanya pernah ditawarkan menambah tambahkan lagi lewat chat ikuti masuk kali help l3 01 tampil menunjukkan hasilnya menerima versi barunya"
+  },
+  {
    "id": "ADS-L2-01",
    "title": "Tagih ke kantor pusat, kirim ke lokasi proyek",
    "summary": "Simpan alamat proyek sebagai alamat pengiriman di kontak pelanggan, lalu pilih di pesanan supaya tagihan dan barang tidak tertukar.",
@@ -2769,7 +2916,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Transaksi yang belum dicocokkan di layar Rekonsiliasi, pada rekening rupiah mana pun.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-28",
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Impor Mutasi Bank",
     "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Rekonsiliasi"
@@ -2800,7 +2947,7 @@
     "automation_potential": "partial",
     "friction_refs": []
    },
-   "searchable_text": "fin l1 02 impor mutasi rekening rupiah dan cocokkan dengan faktur uang masuk terlihat di tetapi fakturnya masih tertulis belum dibayar unggah dari bank biarkan sistem mencocokkan yang nomornya jelas lalu selesaikan sisanya satu per finance ar ap tax rekonsiliasi pembayaran lunas keuangan akuntansi transaksi clickerp import reconcile dikerjakan oleh staf sebaiknya setiap hari dibantu penjualan bila pengirim uangnya tidak dikenali dipakai saat sudah bisa diunduh harus ada file internet banking hasil akhir berstatus punya penjelasan pelanggan mentransfer senin kamis menulis jadi pengingat tagihan tetap terkirim tersinggung karena merasa membayar memang sejak hanya mencatatnya 1 buka pilih 2 klik otomatis muncul baru pratinjau tersimpan 3 baca pasangannya tutup jendelanya periksa jurnal terisi adalah pertama tentu anda uji gulir ke bawah jendela jumlah baris selisih bersih daftar hasilnya menampilkan tanggal keterangan tiap 4 rekeningnya nomor jumlahnya sama dicentang tombol 5 untuk barisnya saran namanya transfer paling atas beserta alasannya sebelum memilih 6 biaya isi akunnya akun misalnya administrasi 7 setelah 0 00 validasi estafet kirim keterangannya terbuka sampai jawaban dua kali pernah diimpor dilewati tumpang tindih aman persis calon lain bertanda perlu dicek menunggu keputusan sisa diberi sehingga tanpa mata asing juga dicocokkan kurs kursnya tampil gabungan ditawarkan dibukukan sendiri memutuskan terjadi penyebab dilakukan seperti apa bagian semua duplikat itu diunggah unduh berikutnya salah diperiksa jangan minta manajer menghapusnya ulang bertulisan nama mirip hampir ragu tanyakan banyak atau kurang dipotong pph sekaligus pada rincian tercatat bukti potongnya ditunggu potong terpilih tampilkan cari batalkan lagi ditanyakan seseorang"
+   "searchable_text": "fin l1 02 impor mutasi rekening rupiah dan cocokkan dengan faktur uang masuk terlihat di tetapi fakturnya masih tertulis belum dibayar unggah dari bank biarkan sistem mencocokkan yang nomornya jelas lalu selesaikan sisanya satu per finance ar ap tax rekonsiliasi pembayaran lunas keuangan akuntansi transaksi clickerp import reconcile dikerjakan oleh staf sebaiknya setiap hari dibantu penjualan bila pengirim uangnya tidak dikenali dipakai saat sudah bisa diunduh harus ada file internet banking hasil akhir berstatus punya penjelasan pelanggan mentransfer senin kamis menulis jadi pengingat tagihan tetap terkirim tersinggung karena merasa membayar memang sejak hanya mencatatnya 1 buka pilih 2 klik otomatis muncul baru pratinjau tersimpan 3 baca pasangannya tutup jendelanya periksa jurnal terisi adalah pertama tentu anda uji gulir ke bawah jendela jumlah baris selisih bersih daftar hasilnya menampilkan tanggal keterangan tiap 4 rekeningnya nomor jumlahnya sama dicentang tombol 5 untuk barisnya saran namanya transfer paling atas beserta alasannya sebelum memilih 6 biaya isi akunnya akun misalnya administrasi 7 setelah 0 00 validasi estafet kirim keterangannya terbuka sampai jawaban dua kali pernah diimpor dilewati tumpang tindih aman persis calon lain bertanda perlu dicek menunggu keputusan sisa diberi sehingga tanpa mata asing juga dicocokkan kurs kursnya tampil gabungan ditawarkan dibukukan sendiri memutuskan terjadi penyebab dilakukan seperti apa bagian semua duplikat itu diunggah unduh berikutnya salah diperiksa jangan minta manajer menghapusnya ulang bertulisan nama mirip hampir ragu tanyakan banyak atau kurang dipotong pph sekaligus pada rincian tercatat bukti potongnya ditunggu potong melebihi lebih lunasi kredit kelebihannya terpilih tampilkan cari batalkan lagi ditanyakan seseorang"
   },
   {
    "id": "FIN-L1-03",
@@ -2872,6 +3019,90 @@
     ]
    },
    "searchable_text": "fin l1 03 foto struk perjalanan dan ajukan penggantian biaya tol bensin hotel menumpuk lalu diketik satu per di akhir bulan unggah begitu diterima lengkapi empat isian ke atasan tanpa menunggu finance ar ap tax hr ga manajer direksi reimbursement pengeluaran saya untuk diproses expense clickerp ai baca dikerjakan oleh karyawan yang mengeluarkan uang dibantu menyetujui mengganti dipakai saat ada pekerjaan sebaiknya hari sama harus sudah terbaca hasil berstatus diajukan keputusan teknisi pulang dari kunjungan seminggu dengan dompet penuh diketiknya baru tulisan pudar dua hilang uangnya tidak diganti pun tahu setelah bulannya ditutup 1 buka klik pilih 2 drafnya isi tetapi jangan 3 hapus selesai beberapa boleh dipilih sekaligus setiap menjadi draf deskripsi misalnya servis kategorinya produk total tanggal sesuai 4 dibayar bila memakai anda sendiri atau kartu perusahaan 5 nama akan memutuskan tampil dokumennya estafet menemukannya disetujui bisa memantaunya angka atas daftar ikut tersimpan pengeluarannya jadi perlu memintanya lagi kategori wajib diisi sebelum menentukan siapa menerima salah pembacaan otomatis hanya administrator menyalakannya hasilnya tetap diperiksa terjadi penyebab dilakukan masukkan melanjutkan masih kosong jumlahnya terlanjur diklik reset perbaiki berisi jenis beserta makannya pisahkan struknya langsung difoto tanyakan bukti pengganti mengajukan lama diputuskan belum membukanya lihat ingatkan statusnya bukan fotonya tempat jumlah"
+  },
+  {
+   "id": "FIN-L1-04",
+   "title": "Faktur DP, pelunasan, dan nomor Faktur Pajak dari Coretax",
+   "summary": "Tagih uang muka, lalu sisanya setelah barang dikirim, dan isi nomor Faktur Pajaknya sekaligus.",
+   "problem": "DP lupa ditagih, faktur pelunasannya menagih penuh, dan nomor Faktur Pajak diketik satu per satu.",
+   "primary_role": "finance",
+   "related_roles": [
+    "admin-sales-cs",
+    "sales-b2b"
+   ],
+   "department": "Keuangan",
+   "level": "L1",
+   "category": "daily_ops",
+   "modules": [
+    "clickerp_sale_control",
+    "clickerp_l10n_id_tax",
+    "account",
+    "sale"
+   ],
+   "tags": [
+    "faktur dp",
+    "uang muka",
+    "pelunasan",
+    "faktur pajak",
+    "coretax",
+    "nomor seri faktur",
+    "e-faktur"
+   ],
+   "visibility": "role_restricted",
+   "required_permissions": [
+    "account.group_account_invoice",
+    "sales_team.group_sale_salesman"
+   ],
+   "status": "verified",
+   "feature_status": "active",
+   "availability": "ready",
+   "review_state": "current",
+   "review_reasons": [],
+   "sandbox_anchor": "Pesanan yang isian DP-nya terisi. Saring daftar Order dengan Uang Muka Belum Ditagih.",
+   "last_verified_at": "2026-12-28",
+   "menu_paths": [
+    "Penjualan ▸ Order ▸ Order",
+    "Keuangan & Akuntansi ▸ Pelanggan ▸ Faktur",
+    "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Impor Nomor Coretax"
+   ],
+   "deep_links": [
+    {
+     "label": "Buka Faktur",
+     "url": "/odoo/customer-invoices",
+     "required_permissions": [
+      "account.group_account_invoice",
+      "account.group_account_readonly"
+     ],
+     "menu_xmlid": "account.menu_action_move_out_invoice_type",
+     "action_xmlid": "account.action_move_out_invoice"
+    },
+    {
+     "label": "Admin Penjualan: Order",
+     "url": "/odoo/orders",
+     "required_permissions": [
+      "clickerp_roles.group_business_view",
+      "sales_team.group_sale_salesman"
+     ],
+     "menu_xmlid": "sale.menu_sale_order",
+     "action_xmlid": "sale.action_orders"
+    },
+    {
+     "label": "Impor Nomor Coretax",
+     "url": "/odoo/action-clickerp_l10n_id_tax.action_number_import",
+     "required_permissions": [
+      "clickerp_l10n_id_tax.group_tax_user"
+     ],
+     "menu_xmlid": "clickerp_l10n_id_tax.menu_number_import",
+     "action_xmlid": "clickerp_l10n_id_tax.action_number_import"
+    }
+   ],
+   "friction": {
+    "friction_level": "smooth",
+    "current_step_count": 9,
+    "automation_potential": "partial",
+    "friction_refs": []
+   },
+   "searchable_text": "fin l1 04 faktur dp pelunasan dan nomor pajak dari coretax lupa ditagih pelunasannya menagih penuh diketik satu per tagih uang muka lalu sisanya setelah barang dikirim isi pajaknya sekaligus finance ar ap tax admin sales cs b2b industri seri e penjualan order keuangan akuntansi pelanggan indonesia impor clickerp sale control l10n id account kendali penagihan dikerjakan oleh akuntan dibantu yang menyiapkan draf fakturnya dipakai saat pesanan memakai atau barangnya sudah harus ada dikonfirmasi hasil akhir tertagih setiap ber ppn punya bentuk berkas untuk daftar nomornya baru diuji dengan contoh buatan pada pemakaian pertama coba dua dulu 50 nya lewat chat tanpa minggu kemudian ditulis menolak membayar menghitung ulang mutasi bank 1 buka pasang saringan belum 2 lihat isian serta 3 klik buat pilihan persentase angkanya terisi buang keluar di pesanannya periksa persentasenya draft estafet ke drafnya cocokkan nilainya konfirmasi kirim uangnya masuk help 02 bila mutasinya diimpor bayar pilih rekeningnya jurnal pembayaran gudang berubah menjadi diterima pita kuning pengirimannya hilang sendiri 4 lagi kali ini terpilih reguler mukanya muncul sebagai pengurang 5 bahwa totalnya tinggal 6 centang perlu tindakan unduh 7 unggah berkasnya terbit keluarannya xlsx csv 8 9 baca baris tidak tercentang dicentang jatuh tempo hari itu juga mengikuti termin sama masing sebesar berstatus pembayarannya dicocokkan bukan hanya bisa mengonfirmasi berhenti ditimpa masa tertutup diisi terjadi penyebab dilakukan dibuatkan batalkan ulangi langkah rekan dipegang lain minta pemiliknya kode transaksi npwp lengkap alasannya lengkapi kontaknya kolom dikenali judul kolomnya berbeda layar pilihannya diingat salah mengunggah bulan jumlah total sebelum ditutup l4 01"
   },
   {
    "id": "FIN-L2-01",
@@ -3195,7 +3426,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Tagihan vendor bermata uang asing yang belum dibayar, di daftar Tagihan.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-28",
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Rekonsiliasi"
    ],
@@ -3255,7 +3486,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Buat faktur jasa untuk pelanggan contoh, lalu catat transfer yang kurang 2% dari DPP-nya.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-28",
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Rekonsiliasi",
     "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Bukti Potong dari Pelanggan"
@@ -3287,6 +3518,160 @@
     "friction_refs": []
    },
    "searchable_text": "fin l3 03 pelanggan membayar kurang karena memotong pph kita faktur jasa dibayar 2 persen dan bukti potongnya lupa diminta sampai masa lapor pajak kenali potongan dari transfernya lunasi fakturnya tunggu diterima finance ar ap tax sales proyek instansi admin cs 23 potong bayar transfer rekonsiliasi keuangan akuntansi transaksi indonesia clickerp l10n id bank reconcile dikerjakan oleh akuntan dibantu penjualan untuk meminta ke dipakai saat nilai biasanya yang harus sudah ada dikonfirmasi mutasi diimpor hasil akhir lunas potongannya punya kalibrasi memang wajib jadi uangnya tidak akan ditransfer dibiarkan bersisa sedikit terus menerima pengingat menjelang baru diketahui pernah 1 buat contoh lalu konfirmasi catat sebesar dikurangi dpp dengan nomor di keterangannya 3 buka pada itu muncul gabungan klik baca bagian sana tertulis jumlahnya menjelaskan selisihnya cocokkan jenis rincian pilih periksa sekali lagi validasi penuh 4 barisnya status menunggu berkas estafet atau kirim nama jumlah dipotong minta minggu sama 5 setelah berkasnya datang unggah isi tanggalnya 6 statusnya menjadi dihitung bukan termasuk ppn pas ditawarkan dikenali sejak awal adalah 22 pemungut lainnya ditambahkan manajer konfigurasi biaya ia dicatat sebagai muka bisa diperhitungkan kembali bila berubah diunggah mengisi saja belum cukup ditunggu lebih 30 hari diingatkan sendiri kartunya insights salesperson pelanggannya mendapat aktivitas jaraknya diatur mengikuti pencocokan pencocokannya dibatalkan ikut terjadi penyebab dilakukan tawaran tarifnya berbeda sebagian centang akun mukanya padahal hanya barang kebetulan jangan divalidasi tanyakan dasar satu kemungkinan kuatnya beberapa menyebut lain membetulkan mengubah angka sistem agar kunjung menerbitkannya pakai saringan tagih mulai terlama berstatus tanpa sisa kecil setiap baris masih ditagih"
+  },
+  {
+   "id": "FIN-L3-04",
+   "title": "Pesanan dibatalkan setelah DP dibayar",
+   "summary": "Batalkan pesanannya, lalu selesaikan uang mukanya: dikembalikan atau dipakai untuk pesanan lain.",
+   "problem": "Pesanannya sudah batal, tetapi uang pelanggan tertahan tanpa ada yang menyelesaikannya.",
+   "primary_role": "finance",
+   "related_roles": [
+    "admin-sales-cs",
+    "sales-b2b",
+    "gudang"
+   ],
+   "department": "Keuangan",
+   "level": "L3",
+   "category": "edge_case",
+   "modules": [
+    "sale",
+    "account",
+    "clickerp_sale_control"
+   ],
+   "tags": [
+    "batal pesanan",
+    "dp kembali",
+    "refund",
+    "nota kredit",
+    "uang muka hangus",
+    "pembatalan"
+   ],
+   "visibility": "role_restricted",
+   "required_permissions": [
+    "account.group_account_invoice",
+    "sales_team.group_sale_salesman"
+   ],
+   "status": "verified",
+   "feature_status": "active",
+   "availability": "ready",
+   "review_state": "current",
+   "review_reasons": [],
+   "sandbox_anchor": "Pesanan dengan Uang Muka berstatus Diterima dan barangnya belum dikirim.",
+   "last_verified_at": "2026-12-28",
+   "menu_paths": [
+    "Penjualan ▸ Order ▸ Order",
+    "Keuangan & Akuntansi ▸ Pelanggan ▸ Faktur",
+    "Keuangan & Akuntansi ▸ Pelanggan ▸ Nota Kredit"
+   ],
+   "deep_links": [
+    {
+     "label": "Penjualan: Order",
+     "url": "/odoo/orders",
+     "required_permissions": [
+      "clickerp_roles.group_business_view",
+      "sales_team.group_sale_salesman"
+     ],
+     "menu_xmlid": "sale.menu_sale_order",
+     "action_xmlid": "sale.action_orders"
+    },
+    {
+     "label": "Keuangan: Faktur",
+     "url": "/odoo/customer-invoices",
+     "required_permissions": [
+      "account.group_account_invoice",
+      "account.group_account_readonly"
+     ],
+     "menu_xmlid": "account.menu_action_move_out_invoice_type",
+     "action_xmlid": "account.action_move_out_invoice"
+    },
+    {
+     "label": "Keuangan: Nota Kredit",
+     "url": "/odoo/customer-credit-notes",
+     "required_permissions": [
+      "account.group_account_invoice",
+      "account.group_account_readonly"
+     ],
+     "menu_xmlid": "account.menu_action_move_out_refund_type",
+     "action_xmlid": "account.action_move_out_refund_type_non_legacy"
+    }
+   ],
+   "friction": {
+    "friction_level": "smooth",
+    "current_step_count": 6,
+    "automation_potential": "partial",
+    "friction_refs": []
+   },
+   "searchable_text": "fin l3 04 pesanan dibatalkan setelah dp dibayar pesanannya sudah batal tetapi uang pelanggan tertahan tanpa ada yang menyelesaikannya batalkan lalu selesaikan mukanya dikembalikan atau dipakai untuk lain finance ar ap tax admin sales cs b2b industri gudang logistik kembali refund nota kredit muka hangus pembatalan penjualan order keuangan akuntansi faktur sale account clickerp control penagihan kendali dikerjakan oleh membatalkan dan akuntan menyelesaikan uangnya saat masuk harus pernyataan tertulis kesepakatan soal hasil akhir ppn nya terkoreksi jelas nasibnya boleh tidaknya ditahan mengikuti perjanjian anda dengan perlakuan pajaknya bila perlu ditanyakan ke konsultan pajak panduan ini tidak membahasnya mengabari lewat chat pesannya tenggelam dua bulan kemudian menagih terlanjur dilaporkan 1 buka cari diterima 2 klik baca jendelanya jumlah di sana 3 jadi keluar minta pembatalannya sepakati sesuai pastikan barangnya belum dikirim dipesankan pemasok bicarakan dulu pembelian pilih nasib tulis kesepakatannya catatan surat jalannya ikut estafet langsung tampil pekerjaan saya milik tetap sampai selesai 4 dari buat periksa drafnya konfirmasi 5 menurut pilihan transfer kreditnya bayar rekeningnya pembayaran barunya bagian lunas tambah pada itu cocokkan perjanjiannya 6 barisnya hilang selama masih kabari bahwa dipindahkan supaya diberi tahu bukti koreksinya mengoreksi masa terbuka juga coretax atas nama ditawarkan berikutnya dihitung dokumennya bukan tanda dicentang terbit daftar impor tercatat pilihannya diputuskan menanyakannya terjadi penyebab dilakukan menarik barang membuat returnya baru salah terpilih tetapkan penawaran lagi hanya sebagian jalan jangan ikuti mengubah dikonfirmasi help slb 02 menanyakan cukup memakai difakturkan bisa dipasang biarkan pasang terpasang transfernya terlampir"
+  },
+  {
+   "id": "FIN-L3-05",
+   "title": "Transfer masuk tanpa keterangan atau lebih dari tagihannya",
+   "summary": "Cari pemilik uangnya tanpa menebak, dan simpan kelebihannya atas nama pelanggan yang benar.",
+   "problem": "Uang pelanggan mengendap tanpa nama, sementara pelanggannya terus ditagih.",
+   "primary_role": "finance",
+   "related_roles": [
+    "sales-b2b",
+    "admin-sales-cs"
+   ],
+   "department": "Keuangan",
+   "level": "L3",
+   "category": "edge_case",
+   "modules": [
+    "clickerp_bank_reconcile",
+    "account"
+   ],
+   "tags": [
+    "transfer tidak dikenal",
+    "lebih bayar",
+    "kelebihan transfer",
+    "kredit pelanggan",
+    "mutasi bank",
+    "uang masuk"
+   ],
+   "visibility": "role_restricted",
+   "required_permissions": [
+    "account.group_account_invoice",
+    "account.group_account_readonly"
+   ],
+   "status": "verified",
+   "feature_status": "active",
+   "availability": "ready",
+   "review_state": "current",
+   "review_reasons": [],
+   "sandbox_anchor": "Mutasi yang belum dicocokkan di Rekonsiliasi, bila ada.",
+   "last_verified_at": "2026-12-28",
+   "menu_paths": [
+    "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Rekonsiliasi",
+    "Keuangan & Akuntansi ▸ Pelanggan ▸ Faktur"
+   ],
+   "deep_links": [
+    {
+     "label": "Buka Rekonsiliasi",
+     "url": "/odoo/action-clickerp_bank_reconcile.action_clickerp_bank_matching",
+     "required_permissions": [
+      "account.group_account_readonly"
+     ],
+     "menu_xmlid": "clickerp_bank_reconcile.menu_clickerp_bank_matching",
+     "action_xmlid": "clickerp_bank_reconcile.action_clickerp_bank_matching"
+    },
+    {
+     "label": "Buka Faktur",
+     "url": "/odoo/customer-invoices",
+     "required_permissions": [
+      "account.group_account_invoice",
+      "account.group_account_readonly"
+     ],
+     "menu_xmlid": "account.menu_action_move_out_invoice_type",
+     "action_xmlid": "account.action_move_out_invoice"
+    }
+   ],
+   "friction": {
+    "friction_level": "smooth",
+    "current_step_count": 6,
+    "automation_potential": "partial",
+    "friction_refs": []
+   },
+   "searchable_text": "fin l3 05 transfer masuk tanpa keterangan atau lebih dari tagihannya uang pelanggan mengendap nama sementara pelanggannya terus ditagih cari pemilik uangnya menebak dan simpan kelebihannya atas yang benar finance ar ap tax sales b2b industri admin cs tidak dikenal bayar kelebihan kredit mutasi bank keuangan akuntansi transaksi rekonsiliasi faktur clickerp reconcile account penagihan dikerjakan oleh akuntan dibantu penjualan untuk mengenali pengirimnya dipakai saat ada jelas pemiliknya jumlahnya melebihi harus sudah diimpor hasil akhir setiap rupiah tercatat bisa lagi setoran tunai rp 1 5 juta karena bulan dekat dicatat sebagai pendapatan lain fakturnya lewat jatuh tempo ia dua kali lalu mengirim foto bukti setornya dengan kesal buka pilih rekeningnya 2 klik di satu baris lihat saran coba ketik kotak 3 tutup menekan validasi barisnya potongan nomor keterangannya bila ketemu biarkan terbuka jangan memilih akun estafet ke kirim tanggal jumlah mutasinya minta jawaban batas hari setelah tagihan 4 lunasi sisanya diikuti lunas itu tanyakan dikembalikan 6 lainnya tambah pada belum cocokkan dicocokkan tetap duduk rekening perantara jadi saldo banknya walau mengikuti kreditnya tampil berikutnya piutang layarnya meminta anda dulu menunggu perusahaan memakai buku bulanan sejak awal pencocokan dibatalkan kembali terjadi penyebab dilakukan tombol dipilih milik saja lama muncul dibukukan selisih tampilkan semua batalkan ulangi langkah hanya beberapa ratus membulatkan isi pembulatan sesuai kebijakan ternyata bukan gabungan ditawarkan mengaku sama memuat jam salah kita ditransfer balik disebut chat pengirim mengurusnya diketahui masih punya orang sedang mencarinya"
   },
   {
    "id": "FIN-L4-01",
@@ -3560,6 +3945,77 @@
     "friction_refs": []
    },
    "searchable_text": "pur l1 01 kejar permintaan harga yang belum dijawab pemasok dikirim lalu terlupakan sampai penjualan menanyakannya biarkan sistem menunjukkan menjawab tegur lewat email sudah berisi permintaannya purchasing sourcing rfq follow up penawaran pembelian order insights rekomendasi purchase clickerp dikerjakan oleh staf dibantu bila tenggat pelanggannya perlu dipastikan dipakai saat setiap pagi setelah ada harus alamat di kontaknya hasil akhir ditegur atau dibatalkan ke tiga hari senin satu dua diam pekerjaan lain datang dan keduanya jumat sales menelepon harganya barulah pemasoknya dihubungi lagi pelanggan menunggu seminggu lebih lama 1 buka 2 klik angka ppw pada baris saya daftarnya tersaring menjadi cukup dibaca jangan mengirim dari latihan ini buat isi produknya kirim statusnya sejak itu harinya dihitung keesokan paginya cari tanpa kabar lima muncul sana 3 barisnya pesan emailnya sama beserta pdf nya tambahkan kalimat teguran 4 telepon dokumen ketik produk 5 minta waktu tunda pilih lamanya 6 cocok konfirmasi tidak ditutup dengan batal estafet gudang begitu dikonfirmasi penerimaannya sendiri perkiraan kedatangan tanggal dijanjikan hilang rekomendasinya selesai memberi balasan masuk dokumennya sebagai obrolan terbaca tulis catatannya log catatan tepi kanan atas batas nilai disetujui dulu tombol persetujuan sebelum bisa beberapa terakhir ikut dijumlahkan jadi gabungkan kebutuhannya dalam terjadi penyebab dilakukan masih draf karena lihat daftar salah kosong perbaiki ditolak nilainya jumlahnya mencapai tunggu keputusannya jumlah dinaikkan melewati ajukan kenaikan pesannya alasannya ubah ordernya untuk sebagian barang saja semua mereka jual hapus ditawarkan anda diketik"
+  },
+  {
+   "id": "PUR-L1-02",
+   "title": "Dari Perlu Dipesan Ulang sampai order terkirim ke pemasok",
+   "summary": "Pesan barang yang stoknya hampir habis dari satu daftar, minta persetujuan, lalu kirim ordernya.",
+   "problem": "Barang laris baru dipesan setelah habis, dan jumlahnya dikira-kira dari ingatan.",
+   "primary_role": "purchasing",
+   "related_roles": [
+    "gudang",
+    "manajer-direksi"
+   ],
+   "department": "Pembelian & Gudang",
+   "level": "L1",
+   "category": "daily_ops",
+   "modules": [
+    "clickerp_roles",
+    "purchase",
+    "stock"
+   ],
+   "tags": [
+    "pesan ulang",
+    "stok habis",
+    "stok minimum",
+    "saran pesan",
+    "order pembelian",
+    "replenish"
+   ],
+   "visibility": "role_restricted",
+   "required_permissions": [
+    "purchase.group_purchase_user"
+   ],
+   "status": "verified",
+   "feature_status": "active",
+   "availability": "ready",
+   "review_state": "current",
+   "review_reasons": [],
+   "sandbox_anchor": "Barang di Perlu Dipesan Ulang yang tanggal Pesan Sebelum-nya berwarna merah.",
+   "last_verified_at": "2026-12-28",
+   "menu_paths": [
+    "Pembelian ▸ Order ▸ Perlu Dipesan Ulang",
+    "Pembelian ▸ Order ▸ Permintaan Penawaran"
+   ],
+   "deep_links": [
+    {
+     "label": "Buka Perlu Dipesan Ulang",
+     "url": "/odoo/action-clickerp_roles.action_buyer_reorder",
+     "required_permissions": [
+      "purchase.group_purchase_user"
+     ],
+     "menu_xmlid": "clickerp_roles.menu_buyer_reorder",
+     "action_xmlid": "clickerp_roles.action_buyer_reorder"
+    },
+    {
+     "label": "Buka Permintaan Penawaran",
+     "url": "/odoo/purchase",
+     "required_permissions": [
+      "clickerp_roles.group_business_view",
+      "purchase.group_purchase_manager",
+      "purchase.group_purchase_user"
+     ],
+     "menu_xmlid": "purchase.menu_purchase_rfq",
+     "action_xmlid": "purchase.purchase_rfq"
+    }
+   ],
+   "friction": {
+    "friction_level": "smooth",
+    "current_step_count": 7,
+    "automation_potential": "partial",
+    "friction_refs": []
+   },
+   "searchable_text": "pur l1 02 dari perlu dipesan ulang sampai order terkirim ke pemasok barang laris baru setelah habis dan jumlahnya dikira kira ingatan pesan yang stoknya hampir satu daftar minta persetujuan lalu kirim ordernya purchasing sourcing gudang logistik manajer direksi stok minimum saran pembelian replenish permintaan penawaran clickerp roles purchase stock peran integrasi lintas modul inventaris dikerjakan oleh staf dibantu penyetuju pengelola mengatur batas minimumnya dipakai saat setiap pagi atau minimal dua kali seminggu harus sudah ada di data produknya hasil akhir penerimaannya ditunggu sales menjanjikan biasanya selalu ternyata nol sejak minggu barangnya diimpor butuh tiga seandainya tersisa lima unit tidak pelanggan menunggu 1 buka 2 cari tanggal sebelum merah itu lewat waktunya 3 bandingkan perkiraan dengan sekarang selisihnya dijanjikan sedang dalam perjalanan dahulukan nya centang klik buat sama masuk draf nomor pemberitahuannya bila hilang 4 periksa jumlah harga mata uang datangnya harganya lama ppw untuk meminta terbaru tunggu jawabannya 5 tombolnya estafet permintaannya persetujuannya hubungi langsung mendesak 6 disetujui konfirmasi 7 po membalas cocokkan muncul lengkap mengisi maksimum menghitung datang dibuatkan jadi terpesan dibuat hanya anda mengirimnya atas nilai tertahan orang lain dirakit sendiri sini kekurangannya rencana produksi terjadi penyebab dilakukan belum diatur mengisinya diisi produk punya isi tab terlalu banyak maksimumnya cocok ubah batasnya diperbarui bawah pesanan ikuti bertingkat help l2 01 menolak perusahaan menyerahkan pemesanan memesan tertinggal tanpa alasan bukan dikonfirmasi janji"
   },
   {
    "id": "PUR-L2-01",
@@ -4124,6 +4580,80 @@
    "searchable_text": "gdg l1 01 terima kiriman pemasok dengan memindai barcode barang dihitung di kertas lalu diketik ulang dan tipe alat yang mirip sering tertukar pindai benar datang selesaikan pemeriksaan mutunya catat kekurangannya sebagai backorder gudang logistik purchasing sourcing penerimaan scan stok nomor seri inventaris operasi transfer stock clickerp quality mutu dikerjakan oleh staf dibantu pembelian bila barangnya berbeda dari pesanan dipakai saat tiba harus sudah ada dikonfirmasi hasil akhir berstatus selesai bertambah sesuai tiga kardus ukur menjelang jam pulang petugas menghitungnya mengetiknya besok pagi dua caliper hanya beda satu huruf belakang salah stoknya baru ketahuan pelanggan menerima 1 buka kartu angka siap nya lebih nol 2 tanpa pemindai pun bisa ketik kode kolom bawah tekan enter jangan menekan validasi pada bukan milik latihan anda karena langsung penerimaannya juga lewat pilih daftar per setiap pindaian menambah unit 3 untuk bernomor serinya setelah 4 banyak sama ketuk barisnya jumlahnya klik simpan 5 cocokkan surat jalan 6 wajib daftarnya tampil layar lakukan ujinya lulus atau gagal ukurnya semuanya terisi validasinya berlanjut sendiri isi jumlah masukkan karantina 7 kurang buat supaya sisanya tetap ditunggu tidak akan dikirim estafet ke finance menjadi pembanding tagihan perlu mengirim catatan terpisah melihatnya tagihannya pertama mengganti rencana tercatat adalah pegang dipesan dipindai kali dalam luar diberi tanda peringatan jadi kirim dikenal tertulis sampai berikutnya minta didaftarkan membuat tugas orang boleh mengubah produk diminta diperiksa menahan pemeriksaannya diisi tombol atas membukanya kapan saja rinciannya periksa sebelum masuk help qck terjadi penyebab dilakukan barcodenya belum lanjutkan cari namanya memilih terburu buru selama divalidasi serial berjumlah dokumen ini terpindai pesanannya memeriksa lain ikut hapus baris tangan punya nomornya masih"
   },
   {
+   "id": "GDG-L1-02",
+   "title": "Siapkan dan kirim barang pesanan beserta surat jalannya",
+   "summary": "Ambil barang yang benar, kirim sejumlah yang ada, dan bawa surat jalan yang sama dengan isinya.",
+   "problem": "Barang dikirim tanpa surat jalan yang cocok, lalu pelanggan dan gudang berbeda hitungan.",
+   "primary_role": "gudang",
+   "related_roles": [
+    "admin-sales-cs",
+    "sales-b2b"
+   ],
+   "department": "Pembelian & Gudang",
+   "level": "L1",
+   "category": "daily_ops",
+   "modules": [
+    "stock",
+    "clickerp_barcode",
+    "clickerp_order_confirm",
+    "clickerp_sale_control"
+   ],
+   "tags": [
+    "kirim barang",
+    "surat jalan",
+    "pengiriman",
+    "ekspedisi",
+    "resi",
+    "kemas",
+    "kirim sebagian"
+   ],
+   "visibility": "role_restricted",
+   "required_permissions": [
+    "stock.group_stock_user",
+    "clickerp_barcode.group_barcode_user"
+   ],
+   "status": "verified",
+   "feature_status": "active",
+   "availability": "ready",
+   "review_state": "current",
+   "review_reasons": [],
+   "sandbox_anchor": "Pengiriman berstatus Siap. Urutkan menurut tanggal terjadwalnya.",
+   "last_verified_at": "2026-12-28",
+   "menu_paths": [
+    "Inventaris ▸ Operasi ▸ Transfer ▸ Pengiriman",
+    "Barcode"
+   ],
+   "deep_links": [
+    {
+     "label": "Buka Pengiriman",
+     "url": "/odoo/action-stock.method_action_picking_tree_outgoing",
+     "required_permissions": [
+      "clickerp_roles.group_business_view",
+      "stock.group_stock_manager",
+      "stock.group_stock_user"
+     ],
+     "menu_xmlid": "stock.out_picking",
+     "action_xmlid": "stock.method_action_picking_tree_outgoing"
+    },
+    {
+     "label": "Buka Barcode",
+     "url": "/odoo/action-clickerp_barcode.action_barcode_app",
+     "required_permissions": [
+      "clickerp_barcode.group_barcode_user"
+     ],
+     "menu_xmlid": "clickerp_barcode.menu_barcode_root",
+     "action_xmlid": "clickerp_barcode.action_barcode_app"
+    }
+   ],
+   "friction": {
+    "friction_level": "smooth",
+    "current_step_count": 6,
+    "automation_potential": "partial",
+    "friction_refs": []
+   },
+   "searchable_text": "gdg l1 02 siapkan dan kirim barang pesanan beserta surat jalannya dikirim tanpa jalan yang cocok lalu pelanggan gudang berbeda hitungan ambil benar sejumlah ada bawa sama dengan isinya logistik admin sales cs b2b industri pengiriman ekspedisi resi kemas sebagian inventaris operasi transfer barcode stock clickerp order confirm sale control konfirmasi kendali penjualan dikerjakan oleh staf dibantu bila uang mukanya belum masuk dipakai saat berstatus siap harus sudah dikonfirmasi stoknya cukup hasil akhir stok berkurang berangkat ikut sopir menunggu petugas mengambil dari ingatan menulis tangan berniat mencatatnya di sistem nanti sore sorenya lupa masih melihat itu dijual menerima dua unit padahal suratnya tertulis tiga 1 buka pilih satu 2 bandingkan kolom permintaan kuantitas baca alamat dibekukan bagian bawah 3 klik cetak untuk bentuk jangan menekan validasi pada bukan milik latihan anda karena langsung pengirimannya jumlah nya pita kuning tentang muka tanyakan ke sebelum barangnya lanjut cocokkan kode produk nomor serinya layar pemindai pindai setiap 4 kurang ubah menjadi 5 jumlahnya buat backorder supaya sisanya tetap ditunggu 6 masukkan paket setelah diserahkan isi estafet resinya terbaca pesanannya jadi bisa mengabari bertanya keuangan divalidasi difakturkan ekspedisinya pilihan disetujui menggantinya lewat diterima selalu diberi tahu perusahaan memilih menahannya baru uangnya atau dp alasan tercatat hanya dipesan ini alamatnya perubahan kontak sesudahnya tidak pindah pemeriksaan mutu wajib menahan sampai hasilnya diisi adalah tersendiri dokumen membuat terjadi penyebab dilakukan statusnya lain perkiraan datangnya pembelian jatah perlu daftar pengambilan tombol mencetak tanda titik samping nomornya picking ditahan hubungi buktinya dilihat kosong memilihnya minta mengisinya terisi terlanjur dicatat belakangan hari juga salah diubah ikuti help l3 04 tahan membetulkan selesai dalam"
+  },
+  {
    "id": "GDG-L2-01",
    "title": "Barang datang sebagian, sisanya menyusul minggu depan",
    "summary": "Terima yang datang hari ini, dan biarkan sistem menyimpan sisanya sebagai penerimaan tersendiri yang tetap ditunggu.",
@@ -4350,6 +4880,143 @@
     "friction_refs": []
    },
    "searchable_text": "gdg l3 02 lacak alat ini masuk kapan dan dikirim ke siapa lewat nomor serinya pelanggan menyebut seri untuk klaim tetapi petugas tidak tahu asal alatnya dari satu temukan diterima pemasok mana gudang logistik teknisi qc kalibrasi admin sales cs riwayat lot barcode inventaris produk stock clickerp dikerjakan oleh staf atau penjualan dipakai saat ada penarikan barang ditemukan tanpa dokumen yang harus sudah dicatat hasil akhir tanggal keluar pelanggannya mengirim foto label bertanya apakah masih garansi hanya itu pernah dijual puluhan unit membuka surat jalan per setengah hari habis jawabannya tetap perkiraan 1 pastikan administrator menyalakan di pengaturan menunya tampil 2 terima dilacak dengan isi nomornya lalu kirim contoh 3 cari lagi langkah bawah salin bukan kardusnya buka klik barisnya cocokkan nama produknya dipegang 4 penelusuran baris menunjukkan penerimaan tanggalnya pengirimannya 5 pesanan estafet kirimkan riwayatnya selengkap pencatatannya bisa ditelusuri pelacakan diatur akan meminta aplikasi mengenali menampilkan pakai memastikan terdaftar lanjutkan menu harga beli dokumennya cukup menelusuri terjadi penyebab dilakukan salah baca antara huruf o angka 0 sebagian bila telusuri pengiriman memilih catat temuannya pengaturannya belum dinyalakan minta menyalakannya sama tangan tertukar dua merek juga modelnya sebelum menjawab layar tercatat jawaban punya dilaporkan supaya berikutnya"
+  },
+  {
+   "id": "GDG-L3-03",
+   "title": "Pemasok salah kirim barang atau mengirim lebih dari pesanan",
+   "summary": "Pisahkan yang tidak sesuai sebelum divalidasi, supaya stok dan tagihannya tidak ikut salah.",
+   "problem": "Barang yang tidak dipesan masuk stok, lalu ikut tertagih dan dibayar.",
+   "primary_role": "gudang",
+   "related_roles": [
+    "purchasing",
+    "finance"
+   ],
+   "department": "Pembelian & Gudang",
+   "level": "L3",
+   "category": "edge_case",
+   "modules": [
+    "stock",
+    "purchase",
+    "clickerp_return_claim"
+   ],
+   "tags": [
+    "salah kirim",
+    "kelebihan kirim",
+    "barang tidak dipesan",
+    "retur pemasok",
+    "penerimaan"
+   ],
+   "visibility": "role_restricted",
+   "required_permissions": [
+    "stock.group_stock_user",
+    "purchase.group_purchase_user"
+   ],
+   "status": "verified",
+   "feature_status": "active",
+   "availability": "ready",
+   "review_state": "current",
+   "review_reasons": [],
+   "sandbox_anchor": "Penerimaan berstatus Siap yang punya order pembelian.",
+   "last_verified_at": "2026-12-28",
+   "menu_paths": [
+    "Inventaris ▸ Operasi ▸ Transfer ▸ Penerimaan",
+    "Pembelian ▸ Order ▸ Order Pembelian"
+   ],
+   "deep_links": [
+    {
+     "label": "Gudang: Penerimaan",
+     "url": "/odoo/action-stock.method_action_picking_tree_incoming",
+     "required_permissions": [
+      "clickerp_roles.group_business_view",
+      "stock.group_stock_manager",
+      "stock.group_stock_user"
+     ],
+     "menu_xmlid": "stock.in_picking",
+     "action_xmlid": "stock.method_action_picking_tree_incoming"
+    },
+    {
+     "label": "Pembelian: Order Pembelian",
+     "url": "/odoo/purchase-orders",
+     "required_permissions": [
+      "clickerp_roles.group_business_view",
+      "purchase.group_purchase_manager",
+      "purchase.group_purchase_user"
+     ],
+     "menu_xmlid": "purchase.menu_purchase_form_action",
+     "action_xmlid": "purchase.purchase_form_action"
+    }
+   ],
+   "friction": {
+    "friction_level": "moderate",
+    "current_step_count": 6,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-RCV-01"
+    ]
+   },
+   "searchable_text": "gdg l3 03 pemasok salah kirim barang atau mengirim lebih dari pesanan yang tidak dipesan masuk stok lalu ikut tertagih dan dibayar pisahkan sesuai sebelum divalidasi supaya tagihannya gudang logistik purchasing sourcing finance ar ap tax kelebihan retur penerimaan inventaris operasi transfer pembelian order stock purchase clickerp return claim klaim dikerjakan oleh staf menerima dibantu memutuskan dengan dipakai saat datang bukan jumlahnya harus sudah ada berstatus siap pembeliannya hasil akhir hanya disepakati ditagih tujuh alat sembilan petugas semuanya karena toh barangnya di depan mata stoknya bertambah dua pernah terbayar tanpa bertanya 1 buka satu 2 bandingkan kolom permintaan surat jalan 3 klik nomor dokumen sumber untuk melihat bila anda punya haknya jangan menekan validasi pada milik latihan hitung cocokkan kode produknya membuka layar beri tanda foto beserta jalannya terima kuantitas boleh besar sebagian isi jumlah benar saja pilih buat backorder estafet ke dipisahkan dicatat sistem sampai keputusan tanyakan diambil kembali ditukar dibeli sekalian minta jawabannya tertulis 4 kabari tanggal penjemputannya penggantinya diterima tadi 5 naikkan tambahkan harga penerimaannya sebutkan keputusannya 6 serahkan setelah ordernya diubah tagihan mengikuti akan ditawarkan mengubah itu perlu menambah sendiri pemeriksaan mutu wajib tetap menahan juga ditambahkan belakangan terjadi penyebab dilakukan kelebihannya terlanjur disamakan tandai sebagai to do hapus baris ditanya soal nol keluar kodenya dicocokkan tahu hari menagih dikirim keuangan pembayarannya membetulkan rusak kerusakan alurnya ikuti kardusnya dibuka help 01 menjemput titipan menumpuk batas simpan terpisah label melebihi kita tersimpan berlabel jawaban"
+  },
+  {
+   "id": "GDG-L3-04",
+   "title": "Kita salah kirim ke pelanggan: tarik kembali dan tukar",
+   "summary": "Catat barang yang kembali, lalu kirim penggantinya tanpa membuat pesanan baru.",
+   "problem": "Pelanggan menerima alat yang keliru, dan stok dua barang sekaligus menjadi tidak cocok.",
+   "primary_role": "gudang",
+   "related_roles": [
+    "admin-sales-cs",
+    "finance"
+   ],
+   "department": "Pembelian & Gudang",
+   "level": "L3",
+   "category": "edge_case",
+   "modules": [
+    "stock",
+    "sale_stock"
+   ],
+   "tags": [
+    "salah kirim",
+    "tukar barang",
+    "retur pelanggan",
+    "exchange",
+    "kirim ulang"
+   ],
+   "visibility": "role_restricted",
+   "required_permissions": [
+    "stock.group_stock_user",
+    "sales_team.group_sale_salesman"
+   ],
+   "status": "verified",
+   "feature_status": "active",
+   "availability": "ready",
+   "review_state": "current",
+   "review_reasons": [],
+   "sandbox_anchor": "Pengiriman berstatus Selesai. Lihat tombol Retur di atasnya, tanpa mengkliknya.",
+   "last_verified_at": "2026-12-28",
+   "menu_paths": [
+    "Inventaris ▸ Operasi ▸ Transfer ▸ Pengiriman"
+   ],
+   "deep_links": [
+    {
+     "label": "Buka Pengiriman",
+     "url": "/odoo/action-stock.method_action_picking_tree_outgoing",
+     "required_permissions": [
+      "clickerp_roles.group_business_view",
+      "stock.group_stock_manager",
+      "stock.group_stock_user"
+     ],
+     "menu_xmlid": "stock.out_picking",
+     "action_xmlid": "stock.method_action_picking_tree_outgoing"
+    }
+   ],
+   "friction": {
+    "friction_level": "moderate",
+    "current_step_count": 7,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-RET-04"
+    ]
+   },
+   "searchable_text": "gdg l3 04 kita salah kirim ke pelanggan tarik kembali dan tukar menerima alat yang keliru stok dua barang sekaligus menjadi tidak cocok catat lalu penggantinya tanpa membuat pesanan baru gudang logistik admin sales cs finance ar ap tax retur exchange ulang inventaris operasi transfer pengiriman stock sale and warehouse management dikerjakan oleh staf dibantu penjualan atau mengatur dengan dipakai saat sampai bukan dipesan padahal surat jalannya benar harus sudah ada berstatus selesai hasil akhir stoknya lagi barangnya tetapi rusak cacat ikuti dari help e2e tertulis a masuk kardus b karena kotaknya mirip mengirim begitu saja mencatat apa pun di sistem hanya keluar satu kali sedangkan rak berkurang pada opname berikutnya bila pernah 1 buka 2 lihat tombol atasnya baca dokumen sumber nya 3 jangan mengklik dokumennya langsung terbentuk walaupun belum memindahkan minta foto nomor serinya sepakati cara siapa menanggung ongkosnya estafet sebut jalan kapan kembalinya aslinya klik isi permintaan untuk diterima kembalikan semua mengisi semuanya 4 tandai sebagai to do muncul peringatan jumlah nol hapus baris supaya memang ikut diretur 5 validasi setelah anda cocokkan itu raknya 6 sama ambil kodenya 7 cetak pengganti resinya adalah mengira itulah jadi returnya mengembalikan catatannya tercatat pesanannya tetap terhubung terkirimnya utuh fakturnya perlu diubah selama akhirnya dikirim boleh lebih dulu tampil sejak ditandai sebelum terjadi penyebab dilakukan memuat berjumlah dipertahankan masih draf mau menyimpan ternyata juga buat membeli terlanjur kecewa selesaikan keuangan nota kredit hilang ditahan laporkan atasan kekurangannya atas nama berseri pilih seri meretur pengirimannya terkirim"
   },
   {
    "id": "GDG-L4-01",
@@ -7173,6 +7840,71 @@
    "searchable_text": "hrg l1 05 jam absen yang salah dibetulkan tanpa menghapus catatannya mesin mati karyawannya terhitung terlambat dan potongannya baru ketahuan di slip gaji karyawan mengajukan benar atasannya memutuskan sebelumnya tetap tersimpan hr ga manajer direksi absensi lupa koreksi kepegawaian saya manajemen masalah clickerp hcm time attendance sdm terpadu waktu kerja dikerjakan oleh absennya dibantu untuk dipakai saat atau jamnya tercatat keliru harus sudah ada akun atasan data hasil akhir mengikuti disetujui lamanya bisa dilihat pagi itu datang pukul 08 00 tetapi sehingga ia mengirim pesan ke bagian pesannya tenggelam keluar 1 buka lihat kartu 2 klik lalu pilih tanggalnya sekarang langsung terisi dari tutup menyimpan bila hanya berlatih membuka mengklik betulkan masuk keluarnya tulis alasannya 3 ajukan 4 pengajuannya menunggu keputusan 5 bandingkan dengan setujui menolak isi alasan ditolak lebih dulu tolak estafet penggajian begitu berubah menghitung tidak menyetujui sendiri termasuk dihapus memuat batas harinya diatur kebijakan tab melihat janggal hari punya satu kali lainnya lengkap tombol perbaiki terjadi penyebab dilakukan sedang cuti keputusannya tertahan pengganti dipilih lewat minta membuatkan koreksinya mengetik setelah diajukan masih tarik draf lagi gajinya disahkan ikut beri tahu supaya dikoreksi berikutnya status sama sampai"
   },
   {
+   "id": "HRG-L1-06",
+   "title": "Absen, cuti, sakit, dan slip gaji dari Kepegawaian Saya",
+   "summary": "Semua urusan kepegawaian Anda sendiri ada di satu halaman, lengkap dengan status pengajuannya.",
+   "problem": "Karyawan bertanya ke SDM lewat chat untuk hal yang bisa dilihat dan diajukan sendiri.",
+   "primary_role": "hr-ga",
+   "related_roles": [
+    "manajer-direksi"
+   ],
+   "department": "SDM",
+   "level": "L1",
+   "category": "daily_ops",
+   "modules": [
+    "clickerp_hcm",
+    "clickerp_hcm_time",
+    "hr_attendance",
+    "hr_holidays"
+   ],
+   "tags": [
+    "absen",
+    "cuti",
+    "sakit",
+    "surat dokter",
+    "slip gaji",
+    "izin",
+    "kerja dari rumah",
+    "kasbon",
+    "karyawan"
+   ],
+   "visibility": "all_internal",
+   "required_permissions": [
+    "base.group_user"
+   ],
+   "status": "verified",
+   "feature_status": "active",
+   "availability": "ready",
+   "review_state": "current",
+   "review_reasons": [],
+   "sandbox_anchor": "Halaman Kepegawaian Saya milik akun Anda sendiri.",
+   "last_verified_at": "2026-12-28",
+   "menu_paths": [
+    "Kepegawaian Saya"
+   ],
+   "deep_links": [
+    {
+     "label": "Buka Kepegawaian Saya",
+     "url": "/odoo/kepegawaian-saya",
+     "required_permissions": [
+      "base.group_user"
+     ],
+     "menu_xmlid": "clickerp_hcm.menu_my_space",
+     "action_xmlid": "clickerp_hcm.action_my_space"
+    }
+   ],
+   "friction": {
+    "friction_level": "moderate",
+    "current_step_count": 6,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-ATT-01",
+     "FRIC-LEV-01"
+    ]
+   },
+   "searchable_text": "hrg l1 06 absen cuti sakit dan slip gaji dari kepegawaian saya karyawan bertanya ke sdm lewat chat untuk hal yang bisa dilihat diajukan sendiri semua urusan anda ada di satu halaman lengkap dengan status pengajuannya hr ga manajer direksi surat dokter izin kerja rumah kasbon clickerp hcm time attendance holidays terpadu waktu absensi dikerjakan oleh dibantu atasan memutuskan dipakai saat setiap hari kali perlu harus sudah akun terhubung data hasil akhir kehadiran tercatat jadi gajinya dihitung benar demam mengabari membalas istirahat dulu bulan itu tidak hadir tanpa keterangan suratnya tetapi pernah masuk sistem 1 buka lalu baca kartu 2 klik ajukan daftar jenisnya sisa tahunan tertulis samping namanya buang keluar 3 salah bulatan merah bilah atas check in bulatannya menjadi hijau pulang lagi ikut berubah setelah muat ulang atau pilih jenis tanggalnya tulis keterangannya simpan setengah pagi sore langkahnya sama lampirkan file dokternya bila belum susulkan estafet menunggu keputusannya kabari juga mendadak 4 memantau statusnya riwayatnya akan disetujui berarti masih keputusan 5 lupa koreksi ikuti jam help 05 6 bulannya lebih lama hanya tampil rekan melihat ini mengajukan saja mengurangi jatahnya rekening baru orang lain melindungi diubah langsung kecuali perusahaan mengizinkannya jalannya terjadi penyebab dilakukan halamannya bilang karyawannya dikaitkan hubungi administrator cutinya diberikan tanyakan sakitnya membuka aplikasi besok tanggal terlanjur selama betulkan minta disahkan tunggu kabar menampilkan beserta terlampir sebelum"
+  },
+  {
    "id": "HRG-L2-01",
    "title": "THR menjelang hari raya untuk semua karyawan",
    "summary": "Periksa usulan THR menurut masa kerja, buat untuk semua orang sekaligus, dan bayar sebelum batas waktunya.",
@@ -9808,7 +10540,7 @@
     "automation_potential": "none",
     "friction_refs": []
    },
-   "searchable_text": "e2e l3 01 ready indent syarat khusus po impor kirim parsial pelunasan sebagian barang siap dan diimpor tiap bagian memegang jadwal tagihan berbeda satu pesanan berisi ikuti khususnya uang muka dua kali sampai faktur akhirnya lunas lintas peran sales b2b industri manajer direksi purchasing sourcing gudang logistik finance ar ap tax dp backorder penjualan order penawaran pengajuan pembelian inventaris overview keuangan akuntansi pelanggan pembayaran clickerp quotation sale control stock purchase account kendali and warehouse management penagihan tugasnya di alur ini staf menyusun meminta menagih mengabari penyetuju memutuskan tempo atau luar batas akuntan memosting mencatat memesan ke pemasok mengirim dalam tahap menerima dipakai saat yang ada harus hasil pengiriman sisanya semua tertaut sebuah pabrik alat rak lain perlu sebulan dari mereka minta 60 hari bersedia membayar menjanjikan tanggal untuk semuanya menunggu kabar lengkap tidak tahu mana sudah ditagih buat bertanda pilih termin lebih panjang biasanya supaya muncul siapkan akun 1 susun penawarannya status mengikuti stok bila cukup beserta jumlah harinya belum ganti teksnya hanya memberi waktu 2 pita permintaan persetujuan klik ajukan tulis alasannya estafet pengajuannya masuk bisa dikirim dikonfirmasi 3 baca alasan nilai temponya lalu setujui tolak 4 setelah setuju konfirmasi diaktifkan tombol itu baru tampil anda mengklik menyetujui datanya 5 pastikan pilihannya persentase persennya terisi drafnya mukanya masih draf 6 buka periksa jumlahnya uangnya bayar menjadi diterima pembayarannya dicocokkan kabari sebut nomor nama nya karena membuka 7 indentnya isi sumber dengan riwayat peringatan atas 8 sesuaikan perkiraan kedatangan janji 9 validasi 10 jendela berangkat punya sendiri 11 datang mutunya penerimaannya barangnya langsung dipesankan sisa 12 pemberitahuan otomatis pesanannya berubah 13 biasa dikurangkan 14 pelunasannya tertahan diputuskan menolak mendahului keputusan ikut tertagih dihitung konfirmasinya diisi didahulukan jatuh perusahaan menahan pengaturan menyala ditolak jalan keluarnya pesan tanpa selalu berikutnya jadi jangan menguranginya lagi tangan menjaga kiriman memilih berarti dianggap batal mundur dikabarkan lewat insights melewati kirimnya kolom daftar menampilkan tanggalnya nilainya sebelum terjadi penyebab dilakukan ditransfer tetapi statusnya fakturnya mencocokkannya rekonsiliasi tertulis lama pun ketik lamanya misalnya 45 mengisi pemasoknya jendelanya ditutup terburu buru beri dipegang namanya biru pemegangnya admin membuat harga beli lihat ikon pada baris membatalkan impornya berjalan hubungi mengubah mungkin disetujui dipesan menyebut kedua berstatus selesai seluruh sama"
+   "searchable_text": "e2e l3 01 ready indent syarat khusus po impor kirim parsial pelunasan sebagian barang siap dan diimpor tiap bagian memegang jadwal tagihan berbeda satu pesanan berisi ikuti khususnya uang muka dua kali sampai faktur akhirnya lunas lintas peran sales b2b industri manajer direksi purchasing sourcing gudang logistik finance ar ap tax dp backorder penjualan order penawaran pengajuan pembelian inventaris overview keuangan akuntansi pelanggan pembayaran clickerp quotation sale control stock purchase account kendali and warehouse management penagihan tugasnya di alur ini staf menyusun meminta menagih mengabari penyetuju memutuskan tempo atau luar batas akuntan memosting mencatat memesan ke pemasok mengirim dalam tahap menerima dipakai saat yang ada harus hasil pengiriman sisanya semua tertaut sebuah pabrik alat rak lain perlu sebulan dari mereka minta 60 hari bersedia membayar menjanjikan tanggal untuk semuanya menunggu kabar lengkap tidak tahu mana sudah ditagih buat bertanda pilih termin lebih panjang biasanya supaya muncul siapkan akun 1 susun penawarannya status mengikuti stok bila cukup beserta jumlah harinya belum ganti teksnya hanya memberi waktu 2 pita permintaan persetujuan klik ajukan tulis alasannya estafet pengajuannya masuk bisa dikirim dikonfirmasi 3 baca alasan nilai temponya lalu setujui tolak 4 setelah setuju konfirmasi diaktifkan tombol itu baru tampil anda mengklik menyetujui datanya 5 pastikan pilihannya persentase persennya terisi drafnya mukanya masih draf 6 buka periksa jumlahnya uangnya bayar menjadi diterima pembayarannya dicocokkan kabari sebut nomor nama nya karena membuka 7 indentnya isi sumber dengan riwayat peringatan atas 8 sesuaikan perkiraan kedatangan janji 9 validasi 10 jendela berangkat punya sendiri 11 datang mutunya penerimaannya barangnya langsung dipesankan sisa 12 pemberitahuan otomatis pesanannya berubah 13 biasa dikurangkan 14 pelunasannya tertahan diputuskan menolak mendahului keputusan ikut tertagih dihitung konfirmasinya diisi didahulukan jatuh perusahaan menahan pengaturan menyala ditolak jalan keluarnya pesan tanpa sama selalu berikutnya jadi jangan menguranginya lagi tangan menjaga kiriman memilih berarti dianggap batal mundur dikabarkan lewat insights melewati kirimnya kolom daftar menampilkan tanggalnya nilainya sebelum terjadi penyebab dilakukan ditransfer tetapi statusnya fakturnya mencocokkannya rekonsiliasi tertulis lama pun ketik lamanya misalnya 45 mengisi pemasoknya jendelanya ditutup terburu buru beri dipegang namanya biru pemegangnya admin membuat harga beli lihat ikon pada baris membatalkan impornya berjalan hubungi mengubah mungkin disetujui dipesan menyebut kedua berstatus selesai seluruh"
   },
   {
    "id": "E2E-L3-02",
@@ -10523,7 +11255,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Laba Rugi bulan lalu, satu order pembelian yang sudah diterima tetapi belum ditagih, dan satu lokasi gudang untuk dihitung.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-28",
    "menu_paths": [
     "Inventaris ▸ Operasi ▸ Penyesuaian ▸ Inventaris Fisik",
     "Inventaris ▸ Overview",
@@ -10852,10 +11584,12 @@
    "E2E-L4-01",
    "FIN-L1-02",
    "FIN-L3-02",
-   "FIN-L3-03"
+   "FIN-L3-03",
+   "FIN-L3-05"
   ],
   "/odoo/action-clickerp_barcode.action_barcode_app": [
    "GDG-L1-01",
+   "GDG-L1-02",
    "GDG-L2-01",
    "GDG-L3-02",
    "GDG-L4-01"
@@ -10996,6 +11730,7 @@
    "SLB-L4-01"
   ],
   "/odoo/action-clickerp_l10n_id_tax.action_number_import": [
+   "FIN-L1-04",
    "FIN-L4-01"
   ],
   "/odoo/action-clickerp_l10n_id_tax.action_tax_vat_line": [
@@ -11047,6 +11782,9 @@
    "PRD-L1-01",
    "PRD-L2-01",
    "PRD-L3-01"
+  ],
+  "/odoo/action-clickerp_order_confirm.action_confirmation": [
+   "SLB-L1-04"
   ],
   "/odoo/action-clickerp_ownership.action_ownership_history": [
    "E2E-L3-06"
@@ -11284,6 +12022,9 @@
    "E2E-L3-04",
    "GDG-L3-01"
   ],
+  "/odoo/action-clickerp_roles.action_buyer_reorder": [
+   "PUR-L1-02"
+  ],
   "/odoo/action-clickerp_sale_control.action_control_current": [
    "MGT-L4-01"
   ],
@@ -11345,13 +12086,16 @@
    "GDG-L1-01",
    "GDG-L2-01",
    "GDG-L3-01",
+   "GDG-L3-03",
    "QCK-L1-01",
    "QCK-L3-01",
    "QCK-L3-02"
   ],
   "/odoo/action-stock.method_action_picking_tree_outgoing": [
    "E2E-L3-03",
-   "E2E-L3-04"
+   "E2E-L3-04",
+   "GDG-L1-02",
+   "GDG-L3-04"
   ],
   "/odoo/action-stock.stock_scrapped_moves_action": [
    "GDG-L3-01",
@@ -11368,11 +12112,15 @@
    "SLP-L4-01"
   ],
   "/odoo/customer-credit-notes": [
-   "E2E-L3-04"
+   "E2E-L3-04",
+   "FIN-L3-04"
   ],
   "/odoo/customer-invoices": [
    "E2E-L3-01",
    "E2E-L4-02",
+   "FIN-L1-04",
+   "FIN-L3-04",
+   "FIN-L3-05",
    "SLP-L3-02"
   ],
   "/odoo/customer-payments": [
@@ -11400,6 +12148,7 @@
   ],
   "/odoo/kepegawaian-saya": [
    "HRG-L1-05",
+   "HRG-L1-06",
    "HRG-L2-03",
    "HRG-L2-06",
    "HRG-L2-07",
@@ -11420,6 +12169,8 @@
    "E2E-L3-01",
    "E2E-L3-03",
    "E2E-L4-01",
+   "FIN-L1-04",
+   "FIN-L3-04",
    "SLB-L2-01",
    "SLB-L3-02",
    "SLB-L3-03"
@@ -11434,6 +12185,7 @@
   ],
   "/odoo/purchase": [
    "PUR-L1-01",
+   "PUR-L1-02",
    "PUR-L2-01",
    "PUR-L2-03"
   ],
@@ -11441,6 +12193,7 @@
    "E2E-L3-01",
    "E2E-L3-03",
    "E2E-L4-01",
+   "GDG-L3-03",
    "SLB-L3-03"
   ],
   "/odoo/recruitment-applications": [
@@ -11452,12 +12205,14 @@
   ],
   "/odoo/sales": [
    "ADS-L1-01",
+   "ADS-L1-04",
    "ADS-L3-01",
    "E2E-L3-01",
    "E2E-L3-02",
    "E2E-L3-05",
    "E2E-L4-02",
    "SLB-L1-02",
+   "SLB-L1-04",
    "SLB-L2-01",
    "SLB-L2-02",
    "SLB-L2-03",
@@ -11582,6 +12337,7 @@
   "/odoo/action-clickerp_mrp_panel.action_clickerp_mrp_panel": "clickerp_mrp_panel",
   "/odoo/action-clickerp_mrp_planning.action_clickerp_planning": "clickerp_planning",
   "/odoo/action-clickerp_mrp_shopfloor.action_clickerp_shopfloor": "clickerp_shopfloor",
+  "/odoo/action-clickerp_order_confirm.action_confirmation": "clickerp.order.confirmation",
   "/odoo/action-clickerp_ownership.action_ownership_history": "clickerp.ownership.history",
   "/odoo/action-clickerp_payment_batch.action_batch_payment_outbound": "account.batch.payment",
   "/odoo/action-clickerp_payroll.action_attachment": "hr.salary.attachment",
@@ -11645,6 +12401,7 @@
   "/odoo/action-clickerp_quotation.action_discount": "clickerp.quotation.discount",
   "/odoo/action-clickerp_quotation.action_profile_mine": "clickerp.sales.profile",
   "/odoo/action-clickerp_return_claim.action_vendor_claims": "clickerp.quality.alert",
+  "/odoo/action-clickerp_roles.action_buyer_reorder": "stock.warehouse.orderpoint",
   "/odoo/action-clickerp_sale_control.action_control_current": "clickerp.sale.control",
   "/odoo/action-clickerp_sale_control.action_exception": "clickerp.sale.exception",
   "/odoo/action-clickerp_sales_marketing_report.action_page_team": "clickerp_sales_report",

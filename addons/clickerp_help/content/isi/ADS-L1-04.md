@@ -1,0 +1,57 @@
+## 1. Kartu Identitas
+
+| | |
+|---|---|
+| **Dikerjakan oleh** | Admin Penjualan atau sales pemilik penawarannya |
+| **Dipakai saat** | Pelanggan mengirim PO atas penawaran yang sudah dikirim |
+| **Yang harus sudah ada** | Penawaran berstatus **Penawaran Terkirim**, dan berkas atau isi PO-nya |
+| **Hasil akhir** | Nomor PO tercatat, dan setiap perbedaan sudah diputuskan |
+
+## 2. Skenario Lapangan
+
+Penawarannya dua unit. PO yang datang tiga unit, dengan harga yang sama.
+
+Admin hanya melihat nama barangnya lalu mengonfirmasi. Gudang mengirim dua, pelanggan menagih yang ketiga, dan semua orang membuka email lama untuk mencari siapa yang keliru.
+
+## 3. Latihan Langsung di Data Sandbox 2026
+
+1. Buka satu penawaran berstatus **Penawaran Terkirim**, lalu klik **Cocokkan PO**.
+2. Di kotak tempel, tulis nomor PO karangan, lalu satu baris judul **Barang**, **Jumlah**, **Satuan**, dan **Harga**. Di bawahnya, tulis barang dari penawaran itu dengan jumlah yang sengaja dilebihkan satu.
+3. Klik **Baca PO**, lalu lihat tabel **Perbedaan**.
+
+Berhenti sampai di situ. **Buat Revisi** dan **Terima Perbedaan** langsung tercatat di penawarannya.
+
+## 4. Langkah Penyelesaian & Titik Estafet
+
+1. Buka penawarannya, lalu klik **Cocokkan PO**.
+2. Lampirkan **Berkas PO**, atau tempel isinya, lalu klik **Baca PO**. PO hasil pindai tidak terbaca: klik **Ketik Sendiri**.
+3. Periksa **Nomor PO** dan kolom **Baris Penawaran**. Pilih sendiri barang yang belum dikenali.
+4. **Tidak ada perbedaan:** klik **Simpan, PO Sesuai**.
+5. **Ada perbedaan dan pelanggan memang mau begitu:** klik **Buat Revisi**. Ubah jumlah atau harganya di penawaran, periksa dengan **Lihat Perubahan**, lalu kirim ulang.
+6. **Perbedaannya tidak mengubah kesepakatan:** isi **Alasan Diterima**, lalu klik **Terima Perbedaan**. Contohnya, nama barang di PO ditulis dengan istilah pelanggan.
+
+> **Estafet ke Sales:** bila harganya yang berbeda, tanyakan dulu ke sales pemiliknya sebelum memilih revisi atau diterima.
+
+## 5. Aturan & Guardrail di Balik Layar
+
+- **Pembandingnya penawaran yang terakhir dikirim.** Draf revisi yang belum terkirim tidak dipakai.
+- **Terima Perbedaan tidak mengubah isi penawaran.** Yang dikirim dan ditagih tetap angka di penawaran.
+- **Alasan wajib diisi** saat perbedaan diterima, dan tersimpan bersama nama pemutusnya.
+- **Hasil yang sudah disimpan tidak bisa diubah.** PO pengganti dicocokkan sebagai yang baru.
+- **Satuan sejenis disamakan dulu.** Dua lusin dianggap sama dengan 24 unit.
+
+## 6. Jebakan Umum & Rencana Darurat (Fallback)
+
+| Yang terjadi | Penyebab | Yang dilakukan |
+|---|---|---|
+| Tombol **Cocokkan PO** tidak ada | Penawarannya masih draf | Kirim dulu penawarannya |
+| Semua harga terbaca berbeda | PO menulis harga sudah termasuk PPN | Hitung harga sebelum PPN, lalu betulkan kolom harganya |
+| Setelah direvisi, jumlahnya masih yang lama | Revisi membuka penawaran, angkanya diubah sendiri | Ketik jumlah dan harga sesuai PO, lalu periksa **Lihat Perubahan** |
+| Barang di PO tidak pernah ditawarkan | Pelanggan menambah barang | Klik **Buat Revisi**, lalu tambahkan barangnya |
+| PO yang sama datang lagi | Dikirim lewat email dan chat | Ikuti [PO pelanggan yang sama masuk dua kali](/help/ADS-L3-01) |
+
+## 7. Checklist Selesai dengan Benar
+
+- [ ] Nomor PO tampil di penawarannya.
+- [ ] Tombol **PO Pelanggan** di atas penawaran menunjukkan hasilnya.
+- [ ] Bila direvisi, pelanggan sudah menerima versi barunya.

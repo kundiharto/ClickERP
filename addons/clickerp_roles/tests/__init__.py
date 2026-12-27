@@ -52,3 +52,4 @@ from . import test_order_delay
 from . import test_quote_cost_alert
 from . import test_candidate_by_buyer
 from . import test_customer_calibration
+from . import test_cancelled_money

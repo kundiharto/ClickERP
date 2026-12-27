@@ -72,10 +72,18 @@ class AccountBankStatementLine(models.Model):
     def _clickerp_item(self, aml):
         cc = self.company_id.currency_id
         foreign = aml.currency_id != cc or self._clickerp_currency() != cc
-        return {'foreign': foreign, 'currency': aml.currency_id.name, 'residual_currency': aml.amount_residual_currency,
+        owner = self._clickerp_owner(aml)
+        return {'foreign': foreign, 'owner': owner.commercial_partner_id.id, 'owner_name': owner.display_name or '', 'currency': aml.currency_id.name, 'residual_currency': aml.amount_residual_currency,
                 'id': aml.id, 'move_name': aml.move_id.name or '', 'label': aml.name or '', 'partner': aml.partner_id.display_name or '',
                 'date': str(aml.date), 'due': str(aml.date_maturity or ''), 'account': f'{aml.account_id.code} {aml.account_id.name}',
                 'residual': aml.amount_residual, 'ref': aml.move_id.ref or aml.move_id.payment_reference or ''}
+
+    @api.model
+    def _clickerp_owner(self, amls):
+        """Pemilik uangnya bila semua dokumen yang dipilih piutang atau utang satu mitra; selain itu kosong, karena orang yang harus menentukan."""
+        if not amls or any(aml.account_id.account_type not in RECV_PAY for aml in amls) or len(amls.account_id) != 1 or len(amls.partner_id.commercial_partner_id) != 1:
+            return self.env['res.partner']
+        return amls.partner_id if len(amls.partner_id) == 1 else amls.partner_id.commercial_partner_id
 
     def _clickerp_vals(self, name, account, partner, currency, amount_currency, balance):
         return {'name': name, 'account_id': account.id, 'partner_id': partner.id, 'currency_id': currency.id, 'amount_currency': amount_currency,
@@ -337,11 +345,22 @@ class AccountBankStatementLine(models.Model):
                 else:
                     plan.append((self._clickerp_vals(aml.move_id.name or self.payment_ref, aml.account_id, aml.partner_id, aml.currency_id, amount, balance), aml, {}))
             need = need_cc = 0.0
+        chosen = AML.browse(seen)
+        owner = self._clickerp_owner(chosen)
+        if writeoff and writeoff.get('keep_credit') and not self._clickerp_over(plan, need, owner):
+            raise UserError('Kelebihannya belum bisa disimpan sebagai kredit. Pilih dokumen dari satu pelanggan atau pemasok yang nilainya lebih kecil dari transaksinya.')
         if not currency.is_zero(need) and writeoff:
-            if not writeoff.get('account_id'):
+            if writeoff.get('keep_credit'):
+                account, label = chosen.account_id, writeoff.get('label') or f'Kelebihan bayar {self.payment_ref or ""}'.strip()
+            elif not writeoff.get('account_id'):
                 raise UserError('Pilih akun untuk selisih.')
-            account = self.env['account.account'].browse(int(writeoff['account_id'])).exists()
-            plan.append((self._clickerp_vals(writeoff.get('label') or self.payment_ref, account, self.partner_id, currency, need, need_cc), None, {'writeoff': True}))
+            else:
+                account, label = self.env['account.account'].browse(int(writeoff['account_id'])).exists(), writeoff.get('label') or self.payment_ref
+            open_account = account.account_type in RECV_PAY
+            partner = owner or self.partner_id if open_account else self.partner_id or owner
+            if open_account and not partner:
+                raise UserError('Uang ini milik siapa? Pilih dulu faktur atau tagihannya, supaya sisanya tercatat atas nama pelanggan atau pemasok itu.')
+            plan.append((self._clickerp_vals(label, account, partner, currency, need, need_cc), None, {'writeoff': True}))
             need = need_cc = 0.0
         elif not currency.is_zero(need) and model_id:
             model = self.env['account.reconcile.model'].browse(int(model_id)).exists()
@@ -357,6 +376,11 @@ class AccountBankStatementLine(models.Model):
             need = left
         return plan, need, need_cc
 
+    def _clickerp_over(self, plan, need, owner):
+        """Transaksinya lebih besar dari dokumen yang dilunasi, dan pemiliknya jelas."""
+        paid = sum(vals['amount_currency'] for vals, aml, _extra in plan if aml)
+        return bool(owner) and need * paid > 0 and not self._clickerp_currency().is_zero(need)
+
     def _clickerp_exchange_account(self, balance):
         """Akun selisih kurs perusahaan: debit = rugi, kredit = laba."""
         company = self.company_id
@@ -370,7 +394,7 @@ class AccountBankStatementLine(models.Model):
         try:
             plan, need, need_cc = self._clickerp_plan(matches, writeoff, model_id)
         except UserError as error:
-            return {'error': str(error), 'rows': [], 'remainder': 0, 'exchange': 0}
+            return {'error': str(error), 'rows': [], 'remainder': 0, 'exchange': 0, 'credit_to': ''}
         cc, rows, exchange = self.company_id.currency_id, [], 0.0
         need_open, need_open_cc = self._clickerp_open()
         for vals, aml, extra in plan:
@@ -385,10 +409,12 @@ class AccountBankStatementLine(models.Model):
             rate = abs(need_open_cc / need_open) if aml.currency_id == cc and need_open else abs(balance / vals['amount_currency'])
             rows.append({'id': aml.id, 'name': aml.move_id.name, 'currency': aml.currency_id.name, 'amount': abs(vals['amount_currency']), 'rate': rate,
                          'balance': abs(extra.get('given', balance)), 'exchange': gain, 'left': abs(residual) - abs(vals['amount_currency'])})
-        return {'rows': rows, 'remainder': -need, 'remainder_cc': -need_cc, 'exchange': cc.round(exchange), 'currency': self._clickerp_currency().name}
+        owner = self._clickerp_owner(self.env['account.move.line'].browse([aml.id for _vals, aml, _extra in plan if aml]))
+        return {'credit_to': owner.display_name if self._clickerp_over(plan, need, owner) else '', 'rows': rows, 'remainder': -need, 'remainder_cc': -need_cc, 'exchange': cc.round(exchange), 'currency': self._clickerp_currency().name}
 
     def clickerp_reconcile(self, matches=None, writeoff=None, model_id=None):
-        """matches: [{aml_id, amount?, full?}], jumlah dalam mata uang item; writeoff: {account_id, label?}; model_id: model rekonsiliasi untuk sisa."""
+        """matches: [{aml_id, amount?, full?}], jumlah dalam mata uang item; model_id: model rekonsiliasi untuk sisa.
+        writeoff: {account_id, label?}, atau {keep_credit: True} supaya kelebihannya menjadi kredit pemilik dokumennya."""
         plan, need, need_cc = self._clickerp_plan(matches, writeoff, model_id)
         if not plan:
             raise UserError('Tidak ada yang dicocokkan. Pilih item, akun, atau model.')

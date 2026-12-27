@@ -57,7 +57,7 @@ Jangan klik **Kirim WA** pada kontak dengan nomor sungguhan.
 | **Perkiraan Lengkap** bertulis belum datang | Tanggal datangnya sudah lewat, dan Pembelian belum mengisi tanggal baru | Tanyakan ke Pembelian. Jangan menjanjikan tanggal sebelum ada jawabannya |
 | **Perkiraan Lengkap** bertulis Belum dipesan | Belum ada order pembelian yang dikonfirmasi | Tanyakan ke Pembelian apakah barangnya sudah dipesan |
 | Tanggal di order pembelian berubah, tetapi perkiraannya tidak | Penerimaannya sudah dijadwal ulang tersendiri | Minta Gudang memeriksa tanggal penerimaannya |
-| Pelanggan membatalkan | Tidak bisa menunggu | Ikuti kesepakatan uang mukanya, lalu beri tahu Pembelian sebelum membatalkan pesanan |
+| Pelanggan membatalkan | Tidak bisa menunggu | Beri tahu Pembelian lebih dulu, lalu ikuti [pesanan dibatalkan setelah DP dibayar](/help/FIN-L3-04) |
 
 ## 7. Checklist Selesai dengan Benar
 

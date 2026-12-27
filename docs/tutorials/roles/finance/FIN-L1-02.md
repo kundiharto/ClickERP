@@ -23,7 +23,7 @@ required_permissions: [account.group_account_readonly]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Transaksi yang belum dicocokkan di layar Rekonsiliasi, pada rekening rupiah mana pun."
-last_verified_at: "2026-12-27"
+last_verified_at: "2026-12-28"
 friction_level: smooth
 current_step_count: 7
 automation_potential: partial
@@ -86,6 +86,7 @@ Pelanggan tersinggung karena merasa sudah membayar. Uangnya memang ada di rekeni
 | Mutasi masuk ke rekening yang salah | **Jurnal** tidak diperiksa sebelum impor | Jangan dicocokkan. Minta manajer akuntansi menghapusnya, lalu impor ulang |
 | Dua saran bertulisan **Nama mirip dengan keterangan** | Ada dua pelanggan yang namanya hampir sama | Cocokkan nomor faktur dan jumlahnya. Bila ragu, tanyakan Penjualan |
 | Satu transfer untuk banyak faktur, atau kurang karena dipotong PPh | Pelanggan membayar sekaligus | Klik **Pilih** pada gabungan yang ditawarkan, lalu cocokkan dengan rincian dari pelanggan. PPh yang dipotong tercatat dan bukti potongnya ditunggu di **Bukti Potong dari Pelanggan** |
+| Uangnya melebihi fakturnya | Pelanggan membayar lebih | Pilih fakturnya, lalu klik **Lunasi, sisanya kredit**. Kelebihannya tersimpan atas nama pelanggan itu |
 | Salah mencocokkan | Faktur lain yang terpilih | Klik **tampilkan semua**, cari barisnya, lalu **Batalkan**. Barisnya terbuka lagi untuk dicocokkan ulang |
 
 ## 7. Checklist Selesai dengan Benar

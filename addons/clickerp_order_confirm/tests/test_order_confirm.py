@@ -515,3 +515,43 @@ class TestOrderConfirmPortal(ConfirmSetup, WaCase, HttpCase):
         self.assertNotIn('error', self._sign(order))
         order.invalidate_recordset()
         self.assertEqual((order.state, order.order_confirm_id.answered_via), ('sale', 'portal'))
+
+
+@tagged('post_install', '-at_install', 'clickerp_order_confirm')
+class TestExpeditionInWarehouse(ConfirmSetup, WaCase):
+    """Gudang melihat ekspedisi pilihan pelanggan tanpa bertanya, dan resinya terbaca sales."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.setup_confirm()
+        cls.control.confirm_mode = 'off'
+        cls.gudang = new_test_user(cls.env, 'ko_gudang', 'base.group_user,stock.group_stock_user', email='gudang@contoh.test')
+        cls.goods = cls.env['product.product'].create({'name': 'Barang Kirim Uji', 'type': 'consu', 'is_storable': True})
+        cls.env['stock.quant']._update_available_quantity(cls.goods, cls.env['stock.warehouse'].search([('company_id', '=', cls.company.id)], limit=1).lot_stock_id, 5)
+
+    def shipped(self):
+        order = self.order(order_line=[Command.create({'product_id': self.goods.id, 'product_uom_qty': 1, 'price_unit': 10})])
+        order.with_user(self.sales_a).action_confirm()
+        return order, order.picking_ids.with_user(self.gudang)
+
+    def test_expedition_reaches_the_delivery(self):
+        order, picking = self.shipped()
+        self.assertEqual(picking.expedition_id.name, 'Kirim Cepat Uji')
+        self.assertIn('expedition_id', picking.get_view(view_type='form')['arch'])
+        html = self.env['ir.actions.report'].with_user(self.gudang)._render_qweb_html('stock.report_deliveryslip', picking.ids)[0].decode()
+        self.assertIn('Kirim Cepat Uji', html)
+
+    def test_waybill_number_is_read_by_sales(self):
+        order, picking = self.shipped()
+        picking.move_ids.quantity = 1
+        picking.button_validate()
+        picking.expedition_ref = 'JP-0099'
+        self.assertEqual(order.with_user(self.sales_a).expedition_ref, 'JP-0099', 'boleh diisi sesudah barang berangkat')
+
+    def test_print_button_gives_the_delivery_slip(self):
+        self.company.external_report_layout_id = self.env.ref('web.external_layout_standard')
+        _order, picking = self.shipped()
+        self.assertEqual(picking.do_print_picking()['report_name'], 'stock.report_deliveryslip')
+        receipt = self.env['stock.picking'].create({'picking_type_id': self.env['stock.picking.type'].search([('code', '=', 'incoming'), ('company_id', '=', self.company.id)], limit=1).id})
+        self.assertEqual(receipt.do_print_picking()['report_name'], 'stock.report_picking')

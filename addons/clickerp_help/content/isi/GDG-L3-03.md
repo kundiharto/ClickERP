@@ -1,0 +1,66 @@
+## 1. Kartu Identitas
+
+| | |
+|---|---|
+| **Dikerjakan oleh** | Staf Gudang yang menerima |
+| **Dibantu oleh** | Staf Pembelian, yang memutuskan dengan pemasok |
+| **Dipakai saat** | Barang yang datang bukan yang dipesan, atau jumlahnya lebih |
+| **Yang harus sudah ada** | Penerimaan berstatus **Siap** dari order pembeliannya |
+| **Hasil akhir** | Hanya barang yang disepakati yang masuk stok dan ditagih |
+
+## 2. Skenario Lapangan
+
+Tujuh alat dipesan, sembilan yang datang. Petugas menerima semuanya, karena toh barangnya sudah di depan mata.
+
+Stoknya bertambah sembilan. Tagihannya ikut sembilan, dan dua alat yang tidak pernah dipesan terbayar tanpa ada yang bertanya.
+
+## 3. Latihan Langsung di Data Sandbox 2026
+
+1. Buka satu penerimaan berstatus **Siap**.
+2. Bandingkan kolom **Permintaan** dengan barang di surat jalan pemasok.
+3. Klik nomor di **Dokumen Sumber** untuk melihat order pembeliannya, bila Anda punya haknya.
+
+Jangan menekan **Validasi** pada penerimaan yang bukan milik latihan Anda.
+
+## 4. Langkah Penyelesaian & Titik Estafet
+
+**Staf Gudang**
+
+1. Hitung dan cocokkan kode produknya sebelum membuka layar. Pisahkan yang tidak sesuai, beri tanda, lalu foto beserta surat jalannya.
+2. Terima hanya yang sesuai pesanan. **Kuantitas** tidak boleh lebih besar dari **Permintaan**. Bila sebagian barangnya salah, isi jumlah yang benar saja, klik **Validasi**, lalu pilih **Buat Backorder**.
+
+> **Estafet ke Pembelian:** kirim nomor penerimaan, foto, dan jumlah yang dipisahkan. Barangnya tidak dicatat di sistem sampai ada keputusan.
+
+**Staf Pembelian**
+
+3. Tanyakan ke pemasok: diambil kembali, ditukar, atau dibeli sekalian. Minta jawabannya tertulis.
+4. **Diambil kembali atau ditukar:** kabari Gudang tanggal penjemputannya. Barang penggantinya diterima di backorder tadi.
+5. **Dibeli sekalian:** buka order pembeliannya. Naikkan jumlahnya, atau tambahkan barangnya beserta harga yang disepakati. Penerimaannya ikut bertambah.
+
+> **Estafet ke Gudang:** sebutkan keputusannya.
+
+**Staf Gudang**
+
+6. Serahkan barangnya dengan tanda terima, atau terima di sistem setelah ordernya diubah.
+
+## 5. Aturan & Guardrail di Balik Layar
+
+- **Tagihan mengikuti jumlah yang diterima.** Kelebihan yang ikut divalidasi akan ikut ditawarkan di tagihannya.
+- **Mengubah order pembelian ikut mengubah penerimaannya.** Karena itu Gudang tidak perlu menambah barang sendiri di penerimaan.
+- **Pemeriksaan mutu wajib tetap menahan Validasi,** juga untuk barang yang ditambahkan belakangan.
+
+## 6. Jebakan Umum & Rencana Darurat (Fallback)
+
+| Yang terjadi | Penyebab | Yang dilakukan |
+|---|---|---|
+| Kelebihannya terlanjur divalidasi | Jumlahnya disamakan dengan yang datang | Buka penerimaannya, klik **Retur**, isi hanya kelebihannya, lalu klik **Tandai sebagai To Do**. Pilih **Hapus baris** bila ditanya soal jumlah nol. Klik **Validasi** saat barangnya keluar |
+| Barang yang salah terlanjur masuk sebagai barang yang benar | Kodenya tidak dicocokkan | Klik **Retur** untuk jumlah yang salah, lalu beri tahu Pembelian hari itu juga |
+| Tagihan pemasok menagih kelebihannya | Pemasok menagih sesuai yang dikirim | Minta Keuangan menahan pembayarannya sampai pemasok membetulkan tagihannya |
+| Barangnya rusak, bukan salah | Kerusakan punya alurnya sendiri | Ikuti [alat rusak saat kardusnya dibuka](/help/GDG-L3-01) |
+| Pemasok tidak pernah menjemput | Barang titipan menumpuk | Beri batas tanggal tertulis, dan simpan terpisah dengan label |
+
+## 7. Checklist Selesai dengan Benar
+
+- [ ] Jumlah yang diterima tidak melebihi order pembeliannya.
+- [ ] Barang yang bukan milik kita tersimpan terpisah dan berlabel.
+- [ ] Ada jawaban tertulis dari pemasok.

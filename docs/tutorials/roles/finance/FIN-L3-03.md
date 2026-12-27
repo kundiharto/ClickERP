@@ -23,7 +23,7 @@ required_permissions: [clickerp_l10n_id_tax.group_tax_user]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Buat faktur jasa untuk pelanggan contoh, lalu catat transfer yang kurang 2% dari DPP-nya."
-last_verified_at: "2026-12-27"
+last_verified_at: "2026-12-28"
 friction_level: smooth
 current_step_count: 6
 automation_potential: partial

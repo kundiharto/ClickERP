@@ -259,6 +259,10 @@ Bila jumlah transfer tidak sama dengan satu faktur mana pun, layar mencari gabun
 
 Mengklik **Pilih** hanya mengisi pilihan. Tidak ada yang dibukukan sebelum **Validasi**. Bila ada beberapa gabungan yang sama kuatnya, layar mengatakannya supaya Anda bertanya ke pelanggan.
 
+**Uang yang melebihi tagihannya**
+
+Pilih fakturnya, lalu klik **Lunasi, sisanya kredit** yang diikuti nama pelanggannya. Kelebihannya tampil di faktur berikutnya, dan bisa dicocokkan dengan mutasi pengembaliannya. Sisa di akun piutang atau utang tanpa nama ditolak.
+
 **Pengaturan** di **Pengaturan ▸ Penagihan ▸ Rekonsiliasi Bank**
 
 - **Batas beda kurs (%)**

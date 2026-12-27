@@ -11,6 +11,88 @@
             </xpath>
         </field>
     </record>
+    <!-- Pesanan yang sudah ditagih memakai tombol Batal sendiri: satu jendela, bukan konfirmasi umum lalu jendela lagi -->
+    <record id="view_order_form_cancel_dp" model="ir.ui.view">
+        <field name="name">sale.order.form.clickerp.cancel.dp</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="clickerp_sale_control.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_cancel']" position="attributes"><attribute name="invisible" add="dp_cancel_ask" separator=" or "/></xpath>
+            <xpath expr="//header/button[@name='action_cancel']" position="after">
+                <field name="dp_cancel_ask" invisible="1"/><field name="dp_cancel_open" invisible="1"/><field name="dp_cancel_decision" invisible="1"/>
+                <button name="action_cancel_dp" type="object" string="Batal" invisible="not dp_cancel_ask or not id or locked"/>
+                <button name="action_dp_credit_note" type="object" string="Buat Nota Kredit" class="btn-primary" groups="account.group_account_invoice"
+                        invisible="not dp_cancel_open or dp_cancel_decision == 'keep'"/>
+                <button name="action_dp_settled" type="object" string="Boleh Ditahan" class="btn-primary" groups="account.group_account_invoice"
+                        invisible="not dp_cancel_open or dp_cancel_decision != 'keep'"/>
+            </xpath>
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-warning mb-0" role="alert" invisible="not dp_cancel_open">
+                    Pesanan ini batal, tetapi uangnya belum selesai: <field name="dp_cancel_amount" nolabel="1" class="d-inline fw-bold"/>.
+                    <field name="dp_cancel_decision" nolabel="1" readonly="1" class="d-inline"/>.
+                </div>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_sale_cancel_dp" model="ir.ui.view">
+        <field name="name">clickerp.sale.cancel.dp.form</field>
+        <field name="model">clickerp.sale.cancel.dp</field>
+        <field name="arch" type="xml">
+            <form string="Batalkan Pesanan">
+                <field name="currency_id" invisible="1"/><field name="order_id" invisible="1"/>
+                <p>Pesanan dan pengirimannya dibatalkan. Uangnya tidak kembali sendiri, jadi Keuangan melihat pilihan Anda sampai selesai.</p>
+                <group>
+                    <field name="received" invisible="not received"/>
+                    <field name="billed" invisible="not billed"/>
+                    <field name="decision" widget="radio" invisible="not received"/>
+                    <field name="note" placeholder="Misalnya: proyeknya ditunda, kembalikan ke rekening yang sama"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Batalkan Pesanan" class="btn-primary"/>
+                    <button string="Tidak Jadi" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="view_picking_form_dp" model="ir.ui.view">
+        <field name="name">stock.picking.form.clickerp.dp</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_deliver_without_dp" type="object" string="Kirim Tanpa DP" invisible="not dp_held"/>
+            </xpath>
+            <xpath expr="//sheet" position="before">
+                <field name="dp_held" invisible="1"/>
+                <div class="alert alert-warning mb-0" role="alert" invisible="not dp_note or dp_override_reason">
+                    Uang muka pelanggan belum diterima: <field name="dp_note" nolabel="1" class="d-inline"/>.
+                    <span invisible="not dp_held">Pengiriman ini ditahan sampai uangnya masuk.</span>
+                    <span invisible="dp_held">Tanyakan ke Penjualan sebelum barangnya berangkat.</span>
+                </div>
+                <div class="alert alert-info mb-0" role="alert" invisible="not dp_override_reason">
+                    Dikirim tanpa menunggu uang muka oleh <field name="dp_override_uid" nolabel="1" class="d-inline" options="{'no_open': True}"/>:
+                    <field name="dp_override_reason" nolabel="1" class="d-inline"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_delivery_without_dp" model="ir.ui.view">
+        <field name="name">clickerp.delivery.without.dp.form</field>
+        <field name="model">clickerp.delivery.without.dp</field>
+        <field name="arch" type="xml">
+            <form string="Kirim Tanpa DP">
+                <p class="text-muted">Uang muka pelanggan belum diterima: <field name="dp_note" nolabel="1" class="d-inline"/>. Nama Anda dan alasannya dicatat di pesanannya.</p>
+                <group>
+                    <field name="picking_id" invisible="1"/>
+                    <field name="reason" placeholder="Misalnya: Keuangan sudah melihat bukti transfernya"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Boleh Dikirim" class="btn-primary"/>
+                    <button string="Batal" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
     <record id="view_order_search_dp" model="ir.ui.view">
         <field name="name">sale.order.search.clickerp.dp</field>
         <field name="model">sale.order</field>
@@ -20,6 +102,7 @@
                 <separator/>
                 <filter name="dp_to_invoice" string="Uang Muka Belum Ditagih" domain="[('dp_state', '=', 'to_invoice')]"/>
                 <filter name="dp_waiting" string="Uang Muka Menunggu Pembayaran" domain="[('dp_state', '=', 'waiting')]"/>
+                <filter name="dp_cancel_open" string="Batal, Uangnya Belum Selesai" domain="[('dp_cancel_open', '=', True)]"/>
             </xpath>
         </field>
     </record>
@@ -30,6 +113,7 @@
         <field name="arch" type="xml">
             <xpath expr="//field[@name='dp_percent']" position="after">
                 <field name="dp_hold_purchase" readonly="not can_edit_standard"/>
+                <field name="dp_hold_delivery" readonly="not can_edit_standard"/>
             </xpath>
         </field>
     </record>

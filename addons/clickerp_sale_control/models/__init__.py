@@ -4,6 +4,8 @@ from . import product
 from . import exception
 from . import sale_order
 from . import down_payment
+from . import delivery
+from . import cancel
 from . import approval_request
 from . import inquiry
 from . import account_move

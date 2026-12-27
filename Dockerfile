@@ -5,6 +5,7 @@ ENV DEBIAN_FRONTEND=noninteractive PYTHONUNBUFFERED=1
 RUN apt-get update && apt-get install -y --no-install-recommends \
       build-essential libpq-dev libldap2-dev libsasl2-dev libxml2-dev libxslt1-dev \
       libjpeg-dev zlib1g-dev libfreetype6-dev libffi-dev libssl-dev \
+      libcairo2-dev pkg-config \
       fonts-noto-core fonts-noto-mono xfonts-75dpi xfonts-base \
       node-less npm curl ca-certificates postgresql-client git \
     && npm install -g rtlcss \
@@ -18,6 +19,9 @@ COPY odoo/requirements.txt /tmp/requirements.txt
 RUN pip install --no-cache-dir -r /tmp/requirements.txt && pip install --no-cache-dir psycopg2-binary || true
 # phonenumbers: validasi/normalisasi telepon E.164 untuk clickerp_partner_dedupe (opsional; tanpa ini dipakai fallback ID)
 RUN pip install --no-cache-dir phonenumbers
+# rlPyCairo: penggambar barcode dan QR untuk reportlab 4. Tanpa ini semua cetakan berbarcode gagal, jadi diperiksa saat image dibangun.
+RUN pip install --no-cache-dir rlPyCairo==0.3.0 \
+    && python -c "from reportlab.graphics.barcode import createBarcodeDrawing as b; [b(k, value='UJI-1', format='png').asString('png') for k in ('Code128', 'QR')]"
 
 COPY odoo /opt/odoo
 COPY addons /mnt/clickerp-addons

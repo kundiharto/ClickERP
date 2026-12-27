@@ -173,6 +173,7 @@
                                                 </t>
                                                 <div class="d-flex align-items-center gap-3 mt-3">
                                                     <button class="btn btn-primary btn-sm" t-att-disabled="this.state.panel.plan and this.state.panel.plan.error" t-on-click="() => this.validate(line)">Validasi</button>
+                                                    <button t-if="this.creditTo(line)" class="btn btn-outline-primary btn-sm clickerp_keep_credit" title="Dokumen terpilih dilunasi. Kelebihannya bisa dipakai untuk tagihan berikutnya atau dikembalikan." t-on-click="() => this.keepCredit(line)">Lunasi, sisanya kredit <t t-out="this.creditTo(line)"/></button>
                                                     <span t-if="this.state.panel.plan and !this.state.panel.plan.error" class="small text-muted">Sisa setelah item dipilih: <b t-out="this.fmt(this.state.panel.plan.remainder)"/> <t t-out="this.state.panel.plan.currency"/></span>
                                                     <span t-elif="!line.foreign and !this.state.panel.plan" class="small text-muted">Sisa setelah item dipilih: <b t-out="this.fmt(this.remainder(line))"/></span>
                                                 </div>

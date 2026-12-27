@@ -38,6 +38,36 @@ Bila sebabnya termin, DP, atau jumlah, sesuaikan isinya. Bila sebabnya tunggakan
 Periksa fakturnya, lalu terbitkan.</field>
         <field name="actor_group_ids" eval="[(6, 0, [ref('account.group_account_invoice')])]"/>
     </record>
+    <record id="guide_order_cancel_money" model="clickerp.guide.rule">
+        <field name="code">guide_order_cancel_money</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="scope">record</field>
+        <field name="sequence">4</field>
+        <field name="domain">[('dp_cancel_open', '=', True), ('dp_cancel_decision', '!=', 'keep')]</field>
+        <field name="level">action</field>
+        <field name="title">Selesaikan uang pesanan yang batal</field>
+        <field name="reader_title">Uangnya sedang diselesaikan Keuangan</field>
+        <field name="body">Pesannya hilang sendiri setelah nota kreditnya terbit dan uangnya kembali atau dipakai.</field>
+        <field name="steps">Klik “Buat Nota Kredit”, periksa, lalu konfirmasi.
+Uangnya dikembalikan: klik “Bayar” di nota kreditnya.
+Dipakai untuk pesanan lain: pasang kreditnya di faktur pesanan itu.</field>
+        <field name="highlight_buttons">action_dp_credit_note</field>
+        <field name="actor_group_ids" eval="[(6, 0, [ref('account.group_account_invoice')])]"/>
+    </record>
+    <record id="guide_order_cancel_keep" model="clickerp.guide.rule">
+        <field name="code">guide_order_cancel_keep</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="scope">record</field>
+        <field name="sequence">4</field>
+        <field name="domain">[('dp_cancel_open', '=', True), ('dp_cancel_decision', '=', 'keep')]</field>
+        <field name="level">action</field>
+        <field name="title">Periksa dasar penahanan uang mukanya</field>
+        <field name="reader_title">Uang muka ini sedang diperiksa Keuangan</field>
+        <field name="body">Catatan sales ada di riwayat pesanan. Perlakuan pajaknya ditentukan konsultan pajak Anda.</field>
+        <field name="steps">Cocokkan dengan perjanjiannya, lalu klik “Boleh Ditahan”.</field>
+        <field name="highlight_buttons">action_dp_settled</field>
+        <field name="actor_group_ids" eval="[(6, 0, [ref('account.group_account_invoice')])]"/>
+    </record>
     <record id="guide_exception_review" model="clickerp.guide.rule">
         <field name="code">guide_exception_review</field>
         <field name="model_id" ref="model_clickerp_sale_exception"/>

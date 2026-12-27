@@ -187,6 +187,24 @@ export class BankMatching extends Component {
         }
         return left;
     }
+    /** Nama pemilik kelebihannya, bila transaksinya melebihi dokumen terpilih dan semuanya milik satu mitra. */
+    creditTo(line) {
+        const p = this.state.panel;
+        if (!p.selected.length || p.account || p.modelId || p.writeoff) {
+            return "";
+        }
+        if (p.plan) {
+            return p.plan.credit_to || "";
+        }
+        const left = this.remainder(line);
+        const [first] = p.selected;
+        const same = first.owner && p.selected.every((s) => s.owner === first.owner && Math.sign(s.residual) === Math.sign(line.amount));
+        return !line.foreign && same && Math.abs(left) >= 0.005 && Math.sign(left) === Math.sign(line.amount) ? first.owner_name : "";
+    }
+    async keepCredit(line) {
+        const [matches] = this.choice();
+        await this.run(line, () => this.orm.call(ST, "clickerp_reconcile", [[line.id], matches, { keep_credit: true }]));
+    }
     onAccountInput(ev) {
         const hadAccount = this.state.panel.account;
         this.state.panel.accountQuery = ev.target.value;

@@ -250,12 +250,19 @@ Pesanan yang terminnya meminta uang muka menampilkan statusnya sendiri: **Belum 
 - **Buat Faktur** langsung terisi persen uang mukanya, dan faktur uang muka jatuh tempo hari itu juga, tidak mengikuti termin pesanan.
 - Daftar pesanan punya saringan **Uang Muka Belum Ditagih** dan **Uang Muka Menunggu Pembayaran**.
 - Order pembelian untuk pesanan yang uang mukanya belum masuk menampilkan peringatan. Pesanan dikenali dari kaitan sistem atau dari nomornya di **Sumber**.
-- Perusahaan yang ingin lebih ketat menyalakan **Tahan Pembelian Sampai Uang Muka Diterima** di **Kendali Penjualan**. Bagian Pembelian tetap bisa memesan lewat **Pesan Tanpa DP** dengan alasan yang tercatat. Bawaannya mati.
+- Pengiriman yang uang mukanya belum masuk juga menampilkan peringatan, jadi Gudang tahu sebelum barangnya berangkat.
+- Perusahaan yang ingin lebih ketat menyalakan **Tahan Pembelian Sampai Uang Muka Diterima** atau **Tahan Pengiriman Sampai Uang Muka Diterima** di **Kendali Penjualan**. Jalan keluarnya **Pesan Tanpa DP** dan **Kirim Tanpa DP**, dengan alasan yang tercatat. Bawaannya mati.
+
+**Pesanan yang batal setelah ditagih**
+
+Tombol **Batal** menyebut uang yang sudah diterima, lalu sales memilih: dikembalikan, dipakai untuk pesanan lain, atau ditahan sesuai perjanjian. Pesanannya tampil di **Pekerjaan Saya** milik Keuangan sampai uangnya benar-benar selesai. **Buat Nota Kredit** menyiapkan nota kreditnya. [Panduan](../tutorials/roles/finance/FIN-L3-04.md)
 
 **Batasan saat ini**
 
 - Selama **Termin Standar** kosong, pelanggan tanpa termin sendiri belum diperiksa termin dan DP-nya.
-- Uang muka yang belum diterima tidak menahan konfirmasi pesanan oleh sales. Yang dapat ditahan adalah order pembeliannya.
+- Uang muka yang belum diterima tidak menahan konfirmasi pesanan oleh sales. Yang dapat ditahan adalah order pembelian dan pengirimannya.
+- Layar Barcode belum menampilkan peringatan uang mukanya. Penahannya tetap berlaku di sana.
+- Pesanan yang dibatalkan sebelum pembaruan ini tidak ikut tampil.
 - Status uang muka baru menjadi **Diterima** setelah pembayarannya dicocokkan ke faktur.
 - Penawaran ber-DP yang ditandatangani pelanggan di portal menunggu pembayaran, jadi sales yang mengonfirmasinya bila DP ditransfer langsung.
 - Tagihan pekerjaan lapangan yang sudah selesai, bagian paket, hadiah promo, dan ongkos kirim tidak diperiksa.
@@ -290,6 +297,10 @@ Pelanggan yang tidak memerlukannya dikecualikan lewat **Tanpa Konfirmasi Order**
 4. Setelah pelanggan menjawab, petugas mengklik **Pelanggan Setuju** atau **Perlu Direvisi**. Tombol **Konfirmasi** baru tampil setelah pelanggan setuju.
 
 Pelanggan yang menandatangani di portal tidak perlu dicatat lagi: pesanannya langsung terkonfirmasi.
+
+**Ekspedisi sampai ke Gudang**
+
+Ekspedisi yang disetujui pelanggan tampil di pengiriman dan surat jalan. Gudang mengisi **Nomor Resi**, dan sales membacanya di pesanan. Tombol **Cetak** pada pengiriman langsung mencetak surat jalan.
 
 **Aturannya**
 
