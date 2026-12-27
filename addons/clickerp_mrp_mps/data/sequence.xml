@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="seq_mps_run" model="ir.sequence">
+        <field name="name">Pasokan dari Jadwal Induk</field>
+        <field name="code">clickerp.mps.run</field>
+        <field name="prefix">MPS/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

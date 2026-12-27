@@ -23,7 +23,7 @@
   "maintenance.menu_equipment_form": {"status": "partial", "note": "Tidak ada tanggal jatuh tempo kalibrasi atau pengingat sebelum jatuh tempo.", "evidence": ["odoo/addons/maintenance/models/maintenance.py:311"]},
   "clickerp_sale_control.menu_control": {"note": "Standar berlaku untuk penawaran draf dan terkirim; pesanan yang sudah dikonfirmasi tidak diperiksa ulang.", "evidence": ["addons/clickerp_sale_control/models/sale_order.py:145"]},
   "sale.menu_sale_order": {"note": "Setelah konfirmasi, harga di bawah batas dan termin yang lebih berisiko harus diajukan dulu.", "evidence": ["addons/clickerp_quotation/models/price_hold.py:156"]},
-  "clickerp_mrp_mps.menu_clickerp_mps": {"note": "\"Replenish Semua\" langsung membuat produksi dan pembelian tanpa pratinjau.", "evidence": ["addons/clickerp_mrp_mps/static/src/mps.js:83"]}
+  "clickerp_mrp_mps.menu_clickerp_mps": {"note": "\"Replenish Semua\" menampilkan pratinjau lebih dulu; hasilnya bernomor dan bisa dibatalkan selama belum berjalan.", "evidence": ["addons/clickerp_mrp_mps/static/src/preview.js", "addons/clickerp_mrp_mps/models/mps_run.py"]}
  },
  "gaps": [
   {"name": "sales_marketing_report", "status": "active", "actual": "Ada sebagai `clickerp_sales_marketing_report` (Laporan Penjualan): dasbor eksekutif, laporan tim, scorecard sales, target, dan laporan terkunci. Komisi sales belum ada.", "evidence": ["addons/clickerp_sales_marketing_report/views/menus.xml"]},

@@ -70,9 +70,15 @@ Merencanakan, mengerjakan, dan mengawasi produksi. Untuk pemindaian stok, lihat 
 
 1. Daftarkan produk dan stok pengamannya.
 2. Isi ramalan per periode.
-3. Tinjau usulan, lalu buat produksi atau pembeliannya.
+3. Klik **Replenish Semua**, atau **Replenish** pada satu produk. Daftar pasokannya tampil lebih dulu; belum ada yang dibuat.
+4. Centang yang disetujui, lalu klik **Buat Pasokan**. Dari awal yang tercentang hanya periode terdekat.
+5. Salah buat? Buka **Riwayat Replenish**, pilih nomornya, lalu klik **Batalkan yang Belum Berjalan**. Jumlahnya kembali muncul di jadwal induk.
 
 **Kemampuan**
+
+- Pratinjau dengan jenis pasokan dan pemasoknya. Produk tanpa rute, daftar bahan, atau pemasok disebutkan dan tidak bisa dicentang
+- Setiap pembuatan bernomor dan mencatat pembuatnya. Nomornya tertulis di **Sumber** order produksi dan permintaan pembelian
+- Klik dua kali tidak menggandakan. Bila angkanya berubah sejak pratinjau dibuka, tidak ada yang dibuat sampai ditinjau lagi
 
 - Kebutuhan tidak langsung dari BoM bertingkat
 - Usulan dengan batas minimum dan maksimum
@@ -80,6 +86,7 @@ Merencanakan, mengerjakan, dan mengawasi produksi. Untuk pemindaian stok, lihat 
 **Batasan saat ini**
 
 - Ramalan diisi manual, belum dihitung dari penjualan lampau.
+- Order produksi yang sudah dikerjakan dan permintaan pembelian yang sudah dikirim ke pemasok dibatalkan dari dokumennya, bukan dari Riwayat Replenish.
 
 ## Panel kontrol manufaktur
 
@@ -131,7 +138,7 @@ Tahap yang punya persetujuan wajib tidak bisa dilewati. ECO yang dimundurkan, at
 
 **Cara memakai**
 
-1. Buat titik kontrol untuk produk atau operasi tertentu.
+1. Buat titik kontrol untuk produk, kategori, atau operasi tertentu. Memilih kategori induk sudah mencakup semua kategori di bawahnya, dan tombol **Produk Diperiksa** menampilkan daftarnya.
 2. Pemeriksaan muncul otomatis; isi hasil ukur atau klik **Lulus** / **Gagal**.
 3. Ada yang gagal? Saat transfer divalidasi atau order produksi diselesaikan, isi jumlah yang gagal, lalu klik **Masukkan ke Karantina**. Sisanya masuk stok seperti biasa.
 4. Tindak lanjuti yang gagal lewat Peringatan Mutu.

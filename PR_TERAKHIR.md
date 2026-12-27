@@ -1,3 +1,15 @@
+# PR_TERAKHIR — Pratinjau replenish, kategori anak di titik mutu, dan pengingat pajak lebih awal
+
+- **Jadwal induk (`clickerp_mrp_mps`).** Replenish menampilkan pratinjau dulu. Yang dibuat hanya yang dicentang, dalam satu kelompok bernomor yang bisa dibatalkan selama belum berjalan. Produk tanpa pemasok dulu ditandai "sudah dibuat" padahal tidak terbentuk apa pun; sekarang ditolak dengan sebabnya.
+- **Mutu (`clickerp_quality`).** Kategori yang dipilih mencakup semua kategori di bawahnya, dan jumlah produknya tampil di formulir.
+- **Pajak (`clickerp_l10n_id_tax`, `clickerp_roles`).** Kartu Masa PPN dan bukti potong muncul sebelum batas lapor. Jarak harinya menjadi pengaturan per perusahaan.
+- **Insights (`clickerp_insights`).** Ringkasan yang hanya berisi satu dokumen langsung membuka dokumennya.
+- **Hasil tes:** 212 tes modul terkait lulus, 0 gagal, ditambah 31 tes alat panduan. Pemasangan dicoba di salinan data simulasi tanpa galat.
+- **Dicoba di layar** di salinan data simulasi: pratinjau, klik ganda, pembatalan sekelompok, jumlah yang kembali ditawarkan, daftar produk titik mutu, dan setelan pengingat pajak.
+- **Belum diuji:** pratinjau dengan produk yang diproduksi sendiri hanya lewat tes otomatis, karena data simulasinya hanya berisi pembelian.
+- **Batasan:** ramalan MPS tetap diisi manual, batas lapor yang jatuh pada hari libur tidak digeser, dan siapa pun yang boleh membuka jadwal induk masih boleh menjalankan replenish.
+- **Pemasangan:** cadangkan database, lalu `-u clickerp_mrp_mps,clickerp_quality,clickerp_l10n_id_tax,clickerp_insights,clickerp_roles,clickerp_help` dan mulai ulang server. Tidak ada migrasi.
+
 # PR_TERAKHIR — Nomor komponen yang tidak ada di stok ditolak (`clickerp_mrp_shopfloor`)
 
 - **Ditolak sebelum tercatat:** nomor yang tidak dikenal, yang ada di gudang lain, yang sudah keluar dari stok, yang terpasang di order lain, dan lot yang sisanya kurang. Pesannya menyebut sebabnya.

@@ -72,6 +72,12 @@ class QualityPoint(models.Model):
     check_count = fields.Integer(compute='_compute_check_count')
 
     scope_warning = fields.Char(compute='_compute_scope_warning')
+    product_count = fields.Integer('Produk yang Diperiksa', compute='_compute_product_count')
+
+    @api.depends('product_ids', 'category_ids')
+    def _compute_product_count(self):
+        for p in self:
+            p.product_count = self.env['product.product'].search_count(p._product_domain())
 
     @api.depends('product_ids', 'category_ids', 'picking_type_ids', 'operation_ids', 'required')
     def _compute_scope_warning(self):
@@ -107,7 +113,23 @@ class QualityPoint(models.Model):
         self.ensure_one()
         if not self.product_ids and not self.category_ids:
             return True
-        return product in self.product_ids or product.categ_id in self.category_ids
+        if product in self.product_ids:
+            return True
+        # Kategori yang dipilih mencakup semua kategori di bawahnya.
+        chain = {int(i) for i in (product.categ_id.parent_path or '').split('/') if i}
+        return not chain.isdisjoint(self.category_ids.ids)
+
+    def action_view_products(self):
+        """Buka daftar produk yang terkena titik kontrol ini."""
+        self.ensure_one()
+        return {'type': 'ir.actions.act_window', 'name': self.env._('Produk yang Diperiksa'), 'res_model': 'product.product',
+                'view_mode': 'list,form', 'domain': self._product_domain(), 'context': {'create': False}}
+
+    def _product_domain(self):
+        self.ensure_one()
+        if not self.product_ids and not self.category_ids:
+            return [('type', '=', 'consu')]
+        return ['|', ('id', 'in', self.product_ids.ids), ('categ_id', 'child_of', self.category_ids.ids)]
 
     def action_view_checks(self):
         self.ensure_one()

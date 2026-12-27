@@ -1,5 +1,5 @@
 from odoo import api, fields, models
-from odoo.exceptions import UserError
+from odoo.exceptions import UserError, ValidationError
 
 
 class TaxConfig(models.Model):
@@ -17,7 +17,24 @@ class TaxConfig(models.Model):
     ppn_payable_account_id = fields.Many2one('account.account', 'Akun Utang PPN (Kurang Bayar)', domain="[('company_ids', 'in', company_id)]")
     ppn_overpaid_account_id = fields.Many2one('account.account', 'Akun PPN Lebih Bayar / Kompensasi', domain="[('company_ids', 'in', company_id)]")
 
+    remind_days = fields.Integer('Ingatkan Sebelum Batas Lapor (hari)', default=10,
+                                 help='Kartu Insights untuk Masa PPN dan bukti potong mulai muncul sekian hari sebelum batas lapornya.')
+    urgent_days = fields.Integer('Menjadi Mendesak (hari)', default=3,
+                                 help='Sekian hari terakhir sebelum batas lapor, kartunya menjadi mendesak dan tetap begitu bila terlambat.')
+
     _company_unique = models.Constraint('unique(company_id)', 'Konfigurasi pajak untuk perusahaan ini sudah ada.')
+
+    @api.constrains('remind_days', 'urgent_days')
+    def _check_reminder_days(self):
+        for conf in self:
+            if not 0 <= conf.urgent_days <= conf.remind_days:
+                raise ValidationError(self.env._('Jarak mendesak tidak boleh negatif atau lebih panjang dari jarak mulai diingatkan.'))
+
+    @api.model
+    def _reminder_days(self):
+        """(mulai diingatkan, menjadi mendesak) dalam hari sebelum batas lapor, menurut perusahaan yang aktif."""
+        conf = self.sudo().search([('company_id', '=', self.env.company.id)], limit=1)
+        return (conf.remind_days, conf.urgent_days) if conf else (10, 3)
 
     @api.model
     def _get(self, company=None):

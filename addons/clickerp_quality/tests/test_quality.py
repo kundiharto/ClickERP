@@ -92,6 +92,40 @@ class TestQuality(TransactionCase):
         self.assertFalse(self.point_mo._matches_product(other))
         self.assertTrue(self.point_mo._matches_product(self.product))
 
+    def test_06b_category_covers_children(self):
+        """Memilih kategori induk mengenai anak dan cucunya, tidak kategori di sampingnya."""
+        Category = self.env['product.category']
+        parent = Category.create({'name': 'Alat QC'})
+        child = Category.create({'name': 'Sensor QC', 'parent_id': parent.id})
+        grandchild = Category.create({'name': 'Sensor Getar QC', 'parent_id': child.id})
+        sibling = Category.create({'name': 'Suku Cadang QC'})
+        products = {c: self.env['product.product'].create({'name': f'Produk {c.name}', 'type': 'consu', 'categ_id': c.id}) for c in (parent, child, grandchild, sibling)}
+        point = self.env['clickerp.quality.point'].create({'title': 'Periksa segel', 'category_ids': [(6, 0, parent.ids)], 'operation_ids': [(6, 0, self.op.ids)]})
+        self.assertEqual([point._matches_product(products[c]) for c in (parent, child, grandchild, sibling)], [True, True, True, False])
+        self.assertEqual(point.product_count, 3)
+        self.assertEqual(self.env['product.product'].search(point.action_view_products()['domain']), products[parent] | products[child] | products[grandchild])
+        point.category_ids = child
+        self.assertFalse(point._matches_product(products[parent]), 'kategori induknya sendiri tidak ikut')
+        self.assertEqual(point.product_count, 2)
+        point.write({'category_ids': [(5, 0)], 'product_ids': [(6, 0, products[sibling].ids)]})
+        self.assertEqual(point.product_count, 1)
+
+    def test_06c_child_category_held_at_receipt(self):
+        parent = self.env['product.category'].create({'name': 'Alat Terima QC'})
+        child = self.env['product.category'].create({'name': 'Sensor Terima QC', 'parent_id': parent.id})
+        product = self.env['product.product'].create({'name': 'Sensor Diterima', 'type': 'consu', 'is_storable': True, 'categ_id': child.id})
+        ptype = self.env['stock.picking.type'].search([('code', '=', 'incoming'), ('company_id', '=', self.env.company.id)], limit=1)
+        self.env['clickerp.quality.point'].create({'title': 'Periksa saat terima', 'category_ids': [(6, 0, parent.ids)], 'picking_type_ids': [(6, 0, ptype.ids)]})
+        src = self.env.ref('stock.stock_location_suppliers')
+        picking = self.env['stock.picking'].create({
+            'picking_type_id': ptype.id, 'location_id': src.id, 'location_dest_id': ptype.default_location_dest_id.id,
+            'move_ids': [(0, 0, {'product_id': product.id, 'product_uom_qty': 1, 'uom_id': product.uom_id.id, 'location_id': src.id,
+                                 'location_dest_id': ptype.default_location_dest_id.id, 'description_picking': 'x'})]})
+        picking.action_confirm()
+        self.assertEqual(picking.quality_check_ids.title, 'Periksa saat terima')
+        with self.assertRaisesRegex(UserError, 'Periksa saat terima'):
+            picking.button_validate()
+
     def test_07_alert_from_shopfloor(self):
         mo = self.env['mrp.production'].create({'product_id': self.product.id, 'bom_id': self.bom.id, 'product_qty': 1})
         mo.action_confirm()

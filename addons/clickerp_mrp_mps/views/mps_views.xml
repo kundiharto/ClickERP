@@ -19,6 +19,59 @@
         <field name="res_model">clickerp.mps.line</field>
         <field name="view_mode">list</field>
     </record>
+    <record id="view_mps_run_list" model="ir.ui.view">
+        <field name="name">clickerp.mps.run.list</field>
+        <field name="model">clickerp.mps.run</field>
+        <field name="arch" type="xml">
+            <list create="false" edit="false" delete="false">
+                <field name="name"/>
+                <field name="create_date" string="Dibuat pada"/>
+                <field name="user_id"/>
+                <field name="line_ids" string="Jumlah Pasokan"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_mps_run_form" model="ir.ui.view">
+        <field name="name">clickerp.mps.run.form</field>
+        <field name="model">clickerp.mps.run</field>
+        <field name="arch" type="xml">
+            <form create="false" edit="false" delete="false">
+                <header>
+                    <field name="can_cancel" invisible="1"/>
+                    <button name="action_cancel_open" type="object" string="Batalkan yang Belum Berjalan" invisible="not can_cancel"
+                            confirm="Order produksi dan permintaan pembelian di kelompok ini yang belum dikerjakan akan dibatalkan, dan jumlahnya kembali muncul di jadwal induk. Lanjutkan?"
+                            confirm-label="Ya, batalkan" cancel-label="Tidak jadi"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group><field name="user_id"/></group>
+                        <group><field name="create_date" string="Dibuat pada"/></group>
+                    </group>
+                    <field name="line_ids">
+                        <list decoration-muted="state == 'cancel'">
+                            <field name="product_id"/>
+                            <field name="date"/>
+                            <field name="qty"/>
+                            <field name="uom_id"/>
+                            <field name="kind"/>
+                            <field name="document_names" width="130px"/>
+                            <field name="state" widget="badge" decoration-success="state == 'done'"/>
+                            <button name="action_open" type="object" string="Buka" icon="open_in_new" invisible="document_names == '-'"/>
+                            <button name="action_cancel" type="object" string="Batalkan" icon="close" invisible="state == 'cancel'"
+                                    confirm="Dokumennya dibatalkan dan jumlahnya kembali muncul di jadwal induk. Lanjutkan?"
+                                    confirm-label="Ya, batalkan" cancel-label="Tidak jadi"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_mps_run" model="ir.actions.act_window">
+        <field name="name">Riwayat Replenish</field>
+        <field name="res_model">clickerp.mps.run</field>
+        <field name="view_mode">list,form</field>
+    </record>
     <record id="action_clickerp_mps" model="ir.actions.client">
         <field name="name">Jadwal Induk Produksi</field>
         <field name="tag">clickerp_mps</field>

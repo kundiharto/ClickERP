@@ -1,3 +1,7 @@
+from datetime import date
+
+from freezegun import freeze_time
+
 from odoo.exceptions import UserError
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
@@ -35,3 +39,56 @@ class TestTaxIdIntegration(TransactionCase):
         fn = next(r['fn'] for r in RULES if r['code'] == 'tax_vat_period_overdue')
         result = fn(self.env)
         self.assertTrue(result)
+
+    # ---------- diingatkan sebelum batas lapor ----------
+    def _card(self, code, day):
+        from odoo.addons.clickerp_insights.models.insight_rules import RULES
+        with freeze_time(f'{day} 05:00:00'):
+            return next(r['fn'] for r in RULES if r['code'] == code)(self.env)
+
+    def test_05_vat_reminder_before_deadline(self):
+        self.env['clickerp.tax.vat.period'].search([('state', '=', 'draft')]).unlink()
+        period = self.env['clickerp.tax.vat.period'].create({'year': 2044, 'month': '3'})
+        self.assertEqual(period.due_report, date(2044, 4, 30))
+        card = lambda day: self._card('tax_vat_period_overdue', day)
+        self.assertIsNone(card('2044-04-19'), 'H-11 belum muncul')
+        early = card('2044-04-20')
+        self.assertEqual((early['severity'], early['count']), ('warning', 1))
+        self.assertIn('dalam 10 hari', early['title'])
+        self.assertIn(period.name, early['title'])
+        self.assertEqual(card('2044-04-26')['severity'], 'warning')
+        self.assertEqual(card('2044-04-27')['severity'], 'critical', 'H-3 mendesak')
+        self.assertIn('hari ini', card('2044-04-30')['title'])
+        late = card('2044-05-01')
+        self.assertEqual(late['severity'], 'critical')
+        self.assertIn('terlambat 1 hari', late['title'])
+        self.assertEqual(self.env['clickerp.tax.vat.period'].search(late['domain']), period)
+        period.state = 'closed'
+        self.assertIsNone(card('2044-05-01'), 'masa yang ditutup tidak diingatkan')
+
+    def test_06_reminder_days_are_settings(self):
+        self.env['clickerp.tax.vat.period'].search([('state', '=', 'draft')]).unlink()
+        self.env['clickerp.tax.vat.period'].create({'year': 2044, 'month': '3'})
+        config = self.env['clickerp.tax.config']._get()
+        config.write({'remind_days': 20, 'urgent_days': 7})
+        self.assertEqual(self._card('tax_vat_period_overdue', '2044-04-10')['severity'], 'warning')
+        self.assertEqual(self._card('tax_vat_period_overdue', '2044-04-23')['severity'], 'critical')
+        with self.assertRaises(UserError):
+            config.write({'remind_days': 2, 'urgent_days': 5})
+
+    def test_07_withholding_reminder(self):
+        """Batas lapor bukti potong bulan Maret adalah 20 April."""
+        Slip = self.env['clickerp.tax.withholding']
+        Slip.search([('state', '=', 'draft')]).unlink()
+        kind = self.env['clickerp.tax.object'].search([], limit=1)
+        partner = self.env['res.partner'].create({'name': 'Penerima Potongan'})
+        slip = Slip.create({'partner_id': partner.id, 'tax_object_id': kind.id, 'date': '2044-03-31'})
+        card = lambda day: self._card('tax_withholding_draft_old', day)
+        self.assertIsNone(card('2044-04-09'))
+        self.assertEqual(card('2044-04-10')['severity'], 'warning')
+        self.assertIn('dalam 10 hari', card('2044-04-10')['title'])
+        self.assertEqual(card('2044-04-17')['severity'], 'critical')
+        self.assertIn('terlambat 1 hari', card('2044-04-21')['title'])
+        slip.date = '2044-04-01'
+        self.assertIsNone(card('2044-04-30'), 'masa April baru jatuh tempo 20 Mei')
+        self.assertEqual(card('2044-05-10')['count'], 1)

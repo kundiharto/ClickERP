@@ -106,8 +106,15 @@ export class InsightsMenu extends Component {
         return this.action.doAction({ type: "ir.actions.client", tag: "clickerp_insights.workspace", name: "Insights", params: { page: "inbox", ...params } }, { clearBreadcrumbs: true });
     }
 
-    openList(item) {
+    async openList(item) {
         this.dropdown.close();
+        if (item.count === 1) {
+            // Hanya satu dokumen: buka langsung, tanpa singgah di daftar berisi satu baris.
+            const ids = await this.orm.search(item.res_model, item.domain, { limit: 2 });
+            if (ids.length === 1) {
+                return this.action.doAction({ type: "ir.actions.act_window", res_model: item.res_model, res_id: ids[0], views: [[false, "form"]] });
+            }
+        }
         this.action.doAction({
             type: "ir.actions.act_window",
             name: item.title,

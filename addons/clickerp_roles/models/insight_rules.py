@@ -1,7 +1,10 @@
 """Aturan Insight untuk modul-modul layanan, SDM, dan keuangan (audit I-05). Mengikuti pola clickerp_mrp_panel."""
 from datetime import timedelta
 
+from dateutil.relativedelta import relativedelta
+
 from odoo import fields
+from odoo.tools import format_date
 
 from odoo.addons.clickerp_insights.models.insight_rules import _result, rule
 
@@ -121,29 +124,55 @@ def bank_unreconciled_old(env):
                    'Analisis mutasi bank yang belum direkonsiliasi lebih dari 30 hari dan sarankan pencocokan.')
 
 
+def _due_text(days):
+    if days < 0:
+        return f'terlambat {-days} hari'
+    return {0: 'jatuh tempo hari ini', 1: 'jatuh tempo besok'}.get(days, f'jatuh tempo dalam {days} hari')
+
+
 @rule('tax_vat_period_overdue', ['clickerp.tax.vat.period'])
 def tax_vat_period_overdue(env):
-    domain = [('state', '=', 'draft'), ('due_report', '<', fields.Date.context_today(env['clickerp.tax.vat.period']))]
-    periods = env['clickerp.tax.vat.period'].search(domain)
+    """Muncul sebelum batas lapor, menjadi mendesak menjelang batasnya, dan bertahan sampai masanya ditutup."""
+    today = env.company._clickerp_local_day()
+    remind, urgent = env['clickerp.tax.config']._reminder_days()
+    domain = [('state', '=', 'draft'), ('due_report', '<=', today + timedelta(days=remind))]
+    periods = env['clickerp.tax.vat.period'].search(domain, order='due_report, id')
     if not periods:
         return None
-    return _result(f'{len(periods)} Masa PPN belum ditutup padahal batas lapor/setor umum sudah lewat',
-                   'Periksa rekap PPN, tutup masa, lalu laporkan melalui Coretax agar terhindar dari sanksi administrasi.',
-                   'critical', 'clickerp.tax.vat.period', domain, len(periods), None,
+    first = periods[0]
+    days = (first.due_report - today).days
+    title = f'{first.name} belum ditutup, {_due_text(days)}' if len(periods) == 1 else f'{len(periods)} Masa PPN belum ditutup, yang paling awal {_due_text(days)}'
+    issues = sum(periods.mapped('issue_count'))
+    check = (f'{issues} faktur bermasalah perlu dibetulkan dulu.' if issues
+             else 'Tidak ada faktur bermasalah.' if all(p.line_ids for p in periods) else 'Rekap fakturnya masih kosong; klik Hitung Ulang dari Pembukuan dulu.')
+    return _result(title,
+                   f'Batas lapor {format_date(env, first.due_report)}. {check} Setelah itu tutup masanya dan laporkan melalui Coretax.',
+                   'critical' if days <= urgent else 'warning', 'clickerp.tax.vat.period', domain, len(periods), None,
                    'Ringkas Masa PPN yang belum ditutup: selisih kurang/lebih bayar dan faktur bermasalah per masa.')
+
+
+def _withholding_due(day):
+    """Batas lapor SPT Masa PPh: umumnya tanggal 20 bulan berikutnya."""
+    return day.replace(day=1) + relativedelta(months=1, day=20)
 
 
 @rule('tax_withholding_draft_old', ['clickerp.tax.withholding'])
 def tax_withholding_draft_old(env):
-    limit = fields.Date.context_today(env['clickerp.tax.withholding']) - timedelta(days=20)
-    domain = [('state', '=', 'draft'), ('date', '<', limit)]
-    rows = env['clickerp.tax.withholding'].search(domain)
+    today = env.company._clickerp_local_day()
+    remind, urgent = env['clickerp.tax.config']._reminder_days()
+    horizon = today + timedelta(days=remind)
+    # Bukti potong sebelum tanggal ini batas lapornya sudah masuk jangka pengingat.
+    before = horizon.replace(day=1) - relativedelta(months=0 if horizon.day >= 20 else 1)
+    domain = [('state', '=', 'draft'), ('date', '<', before)]
+    rows = env['clickerp.tax.withholding'].search(domain, order='date, id')
     if not rows:
         return None
-    return _result(f'{len(rows)} bukti potong PPh masih draf lebih dari 20 hari',
-                   'Bukti potong perlu diterbitkan di Coretax/e-Bupot paling lambat batas lapor SPT Masa PPh (umumnya tanggal 20 bulan berikutnya).',
-                   'warning', 'clickerp.tax.withholding', domain, len(rows), None,
-                   'Tampilkan bukti potong PPh draf yang sudah lama, dikelompokkan per masa pajak dan penerima.')
+    due = _withholding_due(rows[0].date)
+    days = (due - today).days
+    return _result(f'{len(rows)} bukti potong PPh masih draf, {_due_text(days)}',
+                   f'Batas lapor SPT Masa PPh yang paling awal {format_date(env, due)}. Periksa, lalu terbitkan bukti potongnya di Coretax/e-Bupot.',
+                   'critical' if days <= urgent else 'warning', 'clickerp.tax.withholding', domain, len(rows), None,
+                   'Tampilkan bukti potong PPh draf yang mendekati batas lapor, dikelompokkan per masa pajak dan penerima.')
 
 
 @rule('barcode_unknown_scans', ['clickerp.barcode.scan.log'])

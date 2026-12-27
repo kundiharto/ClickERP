@@ -2,6 +2,7 @@ import { Component, proxy, onMounted, useProps } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { standardActionServiceProps } from "@web/webclient/actions/action_plugin";
+import { ReplenishPreview } from "./preview";
 
 const M = "clickerp.mps.line";
 const nf = new Intl.NumberFormat("id-ID", { maximumFractionDigits: 2 });
@@ -15,6 +16,7 @@ export class MasterSchedule extends Component {
         this.orm = useService("orm");
         this.action = useService("action");
         this.notification = useService("notification");
+        this.dialog = useService("dialog");
         this.state = proxy({ loading: true, data: null, period: "week", count: 12, offset: 0, busy: false });
         onMounted(() => this.load());
     }
@@ -77,19 +79,39 @@ export class MasterSchedule extends Component {
     async replenishLine(line) {
         await this.replenish([line.id]);
     }
+    /** Perlihatkan dulu apa yang akan dibuat; tidak ada dokumen yang terbentuk sebelum disetujui. */
     async replenish(ids) {
+        const range = { date_from: this.dateFrom, count: this.state.count, period: this.state.period };
         this.state.busy = true;
         try {
-            const n = await this.orm.call(M, "mps_replenish", [], {
-                line_ids: ids || null, date_from: this.dateFrom, count: this.state.count, period: this.state.period,
+            const preview = await this.orm.call(M, "mps_preview", [], { line_ids: ids || null, ...range });
+            if (!preview.rows.length) {
+                this.notification.add("Tidak ada yang perlu di-replenish.", { type: "info" });
+                return;
+            }
+            this.dialog.add(ReplenishPreview, {
+                rows: preview.rows,
+                submit: (rows) => this.orm.call(M, "mps_execute", [rows], range),
+                done: (run) => this.replenished(run),
             });
-            this.notification.add(n ? `${n} pasokan dibuat (MO/pembelian).` : "Tidak ada yang perlu di-replenish.", { type: n ? "success" : "info" });
-            await this.load();
         } catch (e) {
             this.fail(e);
         } finally {
             this.state.busy = false;
         }
+    }
+    async replenished(run) {
+        this.notification.add(`${run.name}: ${run.count} pasokan dibuat.`, {
+            type: "success",
+            buttons: [{ name: "Lihat Hasil", onClick: () => this.openRun(run.id) }],
+        });
+        await this.load();
+    }
+    openRun(id) {
+        this.action.doAction({ type: "ir.actions.act_window", res_model: "clickerp.mps.run", res_id: id, views: [[false, "form"]] });
+    }
+    history() {
+        this.action.doAction("clickerp_mrp_mps.action_mps_run");
     }
     configure() {
         this.action.doAction("clickerp_mrp_mps.action_mps_line");

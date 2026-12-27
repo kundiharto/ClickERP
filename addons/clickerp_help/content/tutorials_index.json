@@ -4213,7 +4213,7 @@
   {
    "id": "QCK-L2-01",
    "title": "Siapkan titik pemeriksaan untuk kategori alat ukur tertentu",
-   "summary": "Buat uji ukur bertoleransi untuk satu jenis alat, dan pastikan setiap kategorinya terpilih agar tidak ada barang yang lolos tanpa diperiksa.",
+   "summary": "Buat uji ukur bertoleransi untuk satu jenis alat, dan pastikan produk yang kena sesuai agar tidak ada barang yang lolos tanpa diperiksa.",
    "problem": "Tidak semua barang perlu diuji; alat ukur butuh uji ukur bertoleransi, sedangkan aksesori cukup dilihat.",
    "primary_role": "teknisi-qc",
    "related_roles": [
@@ -4275,15 +4275,14 @@
     }
    ],
    "friction": {
-    "friction_level": "high_friction",
+    "friction_level": "moderate",
     "current_step_count": 7,
     "automation_potential": "partial",
     "friction_refs": [
-     "FRIC-QC-03",
      "FRIC-QC-02"
     ]
    },
-   "searchable_text": "qck l2 01 siapkan titik pemeriksaan untuk kategori alat ukur tertentu tidak semua barang perlu diuji butuh uji bertoleransi sedangkan aksesori cukup dilihat buat satu jenis dan pastikan setiap kategorinya terpilih agar ada yang lolos tanpa diperiksa teknisi qc kalibrasi gudang logistik produksi perakitan kontrol toleransi mutu penerimaan konfigurasi clickerp quality dikerjakan oleh manajer dibantu menjalankan ujinya menerima barangnya dipakai saat diukur lain harus sudah nilai acuan dari datasheet serta pembandingnya hasil akhir itu tertahan sampai ukurnya masuk pressure gauge datang bersama lima puluh kabel kabelnya dihitung tetapi nya dibandingkan dengan hanya menanyakan lulus atau gagal mengklik setelah melihat bentuknya sebulan kemudian pelanggan mengembalikan pembacaannya meleset 1 buka lalu fisik kelengkapan nomor seri 2 baca daftar produk ditulis per 3 bandingkan fungsi sebelum kirim perhatikan tipe operasi stok jangan mengubahnya klik baru beri judul menyebut misalnya tekanan 10 bar pilih pengukuran isi batas bawah atas satuan memeriksa order pengiriman 4 tambahkan dimaksud termasuk di bawahnya 5 biarkan wajib tercentang tulis cara mengujinya petunjuk 6 peringatan formulirnya bila tertulis ini berlaku belum 7 coba sungguhan berikutnya pemeriksaannya muncul estafet ke tahu mana berapa toleransinya ia mengisi konfirmasi kabari bahwa akan supaya jadwal kirimnya memperhitungkan waktu luar bisa diluluskan menandainya menahan transfernya tombol validasi menyebutkan dilakukan induk mencakup memilih otomatis digital transfer ikut disiapkan titiknya dibuat berubah membuat mengerjakan terjadi penyebab alatnya produknya berada anak dipilih kontrolnya periksa terlanjur baut kosong jadi pernah batasnya ditolak lebih besar daripada angkanya bukan selisihnya 20 unit dalam ikuti berisi berseri tiap help l3 02 impor diterima tahan catat minta tindakan berasal anaknya tampil memunculkan"
+   "searchable_text": "qck l2 01 siapkan titik pemeriksaan untuk kategori alat ukur tertentu tidak semua barang perlu diuji butuh uji bertoleransi sedangkan aksesori cukup dilihat buat satu jenis dan pastikan produk yang kena sesuai agar ada lolos tanpa diperiksa teknisi qc kalibrasi gudang logistik produksi perakitan kontrol toleransi mutu penerimaan konfigurasi clickerp quality dikerjakan oleh manajer dibantu menjalankan ujinya menerima barangnya dipakai saat diukur lain harus sudah nilai acuan dari datasheet serta pembandingnya hasil akhir setiap itu tertahan sampai ukurnya masuk pressure gauge datang bersama lima puluh kabel kabelnya dihitung tetapi nya dibandingkan dengan hanya menanyakan lulus atau gagal mengklik setelah melihat bentuknya sebulan kemudian pelanggan mengembalikan pembacaannya meleset 1 buka lalu fisik kelengkapan nomor seri 2 baca daftar klik di atas formulirnya mana saja 3 bandingkan fungsi sebelum kirim perhatikan tipe operasi stok jangan mengubahnya baru beri judul menyebut misalnya tekanan 10 bar pilih pengukuran isi batas bawah satuan memeriksa order pengiriman 4 induknya bawahnya ikut 5 biarkan wajib tercentang tulis cara mengujinya petunjuk 6 jumlah bila tertulis ini berlaku kategorinya belum terpilih 7 coba sungguhan berikutnya pemeriksaannya muncul estafet ke tahu berapa toleransinya ia mengisi konfirmasi kabari bahwa akan supaya jadwal kirimnya memperhitungkan waktu luar bisa diluluskan menandainya menahan transfernya tombol validasi menyebutkan dilakukan induk mencakup memilih digital sebaliknya mengenai divalidasi walau disiapkan titiknya dibuat diklik membuat mengerjakan terjadi penyebab alatnya produknya dipilih memastikan tambahkan periksa terlanjur baut kosong juga memuat lebih pernah batasnya ditolak besar daripada angkanya bukan selisihnya 20 unit per dalam transfer ikuti berisi berseri tiap help l3 02 impor diterima tahan catat minta tindakan berasal dimaksud peringatan tampil memunculkan"
   },
   {
    "id": "QCK-L3-01",
@@ -4321,7 +4320,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Penerimaan yang punya pemeriksaan berjenis ukur dan belum dicatat hasilnya.",
-   "last_verified_at": "2026-12-26",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Mutu ▸ Kontrol ▸ Pemeriksaan Mutu",
     "Mutu ▸ Kontrol ▸ Peringatan Mutu",
@@ -4406,7 +4405,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Data latihan belum memuat nomor seri. Pakai satu produk yang dilacak per nomor seri dan penerimaan beberapa unit.",
-   "last_verified_at": "2026-12-26",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Inventaris ▸ Operasi ▸ Transfer ▸ Penerimaan",
     "Mutu ▸ Kontrol ▸ Pemeriksaan Mutu"
@@ -6957,7 +6956,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Karyawan contoh dengan kontrak berjalan dan bulan yang pay run-nya belum dibuat.",
-   "last_verified_at": "2026-12-26",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Karyawan ▸ Manajemen",
     "Payroll ▸ Slip Gaji ▸ Mulai Pay Run",

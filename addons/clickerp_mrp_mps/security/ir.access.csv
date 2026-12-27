@@ -3,3 +3,7 @@ access_mps_line_user,mps.line.user,clickerp.mps.line,mrp.group_mrp_user,r,
 access_mps_line_manager,mps.line.manager,clickerp.mps.line,mrp.group_mrp_manager,crud,
 access_mps_forecast_user,mps.forecast.user,clickerp.mps.forecast,mrp.group_mrp_user,crud,
 access_mps_line_company,mps.line.company,clickerp.mps.line,,crud,"[('company_id', 'in', company_ids)]"
+access_mps_run_user,mps.run.user,clickerp.mps.run,mrp.group_mrp_user,r,
+access_mps_run_company,mps.run.company,clickerp.mps.run,,crud,"[('company_id', 'in', company_ids)]"
+access_mps_run_line_user,mps.run.line.user,clickerp.mps.run.line,mrp.group_mrp_user,r,
+access_mps_run_line_company,mps.run.line.company,clickerp.mps.run.line,,crud,"[('company_id', 'in', company_ids)]"

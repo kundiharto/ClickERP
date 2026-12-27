@@ -34,6 +34,9 @@
                         <button name="action_view_checks" type="object" class="oe_stat_button" icon="check_box">
                             <field name="check_count" widget="statinfo" string="Pemeriksaan"/>
                         </button>
+                        <button name="action_view_products" type="object" class="oe_stat_button" icon="inventory_2" invisible="not id">
+                            <field name="product_count" widget="statinfo" string="Produk Diperiksa"/>
+                        </button>
                     </div>
                     <div class="oe_title">
                         <label for="title"/>
@@ -45,6 +48,7 @@
                         <group string="Kapan Berlaku">
                             <field name="product_ids" widget="many2many_tags"/>
                             <field name="category_ids" widget="many2many_tags"/>
+                            <div class="text-muted small" colspan="2" invisible="not category_ids">Kategori di bawahnya ikut diperiksa. Titik ini mengenai <field name="product_count" class="oe_inline"/> produk.</div>
                             <field name="picking_type_ids" widget="many2many_tags"/>
                             <field name="operation_ids" widget="many2many_tags"/>
                         </group>

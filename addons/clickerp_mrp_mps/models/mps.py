@@ -1,5 +1,5 @@
 from collections import defaultdict
-from datetime import date, datetime, timedelta
+from datetime import datetime, timedelta
 
 from dateutil.relativedelta import relativedelta
 
@@ -219,37 +219,11 @@ class MpsLine(models.Model):
 
     @api.model
     def mps_replenish(self, line_ids=None, date_from=None, count=12, period='week', only_before=None):
-        """Buat pasokan (MO/PO lewat aturan rute stok) untuk jumlah replenish yang tersisa."""
-        data = self.mps_get_data(date_from, count, period)
-        wanted = set(line_ids or [l['id'] for l in data['lines']])
-        procurements, marks = [], []
-        Procurement = self.env['stock.rule'].Procurement
-        for ldata in data['lines']:
-            if ldata['id'] not in wanted:
-                continue
-            line = self.browse(ldata['id'])
-            for row in ldata['rows']:
-                if row['remaining'] <= 1e-9:
-                    continue
-                start = fields.Date.to_date(row['start'])
-                if only_before and start >= fields.Date.to_date(only_before):
-                    continue
-                when = datetime.combine(max(start, fields.Date.context_today(self)), datetime.min.time()) + timedelta(hours=8)
-                procurements.append(Procurement(
-                    line.product_id, row['remaining'], line.uom_id, line.warehouse_id.lot_stock_id,
-                    self.env._('MPS %s', line.product_id.display_name), self.env._('MPS'), line.company_id,
-                    {'date_planned': when, 'warehouse_id': line.warehouse_id, 'date_deadline': when}))
-                marks.append((line, start, row['remaining']))
-        if not procurements:
-            return 0
-        self.env['stock.rule'].run(procurements)
-        for line, start, qty in marks:
-            rec = line.forecast_ids.filtered(lambda r: r.date == start)[:1]
-            if rec:
-                rec.done_qty += qty
-            else:
-                self.env['clickerp.mps.forecast'].create({'line_id': line.id, 'date': start, 'done_qty': qty})
-        return len(procurements)
+        """Buat semua pasokan yang tersisa tanpa pratinjau. Layar memakai mps_preview lalu mps_execute."""
+        rows = self._mps_open_rows(self.mps_get_data(date_from, count, period), line_ids)
+        if only_before:
+            rows = [r for r in rows if fields.Date.to_date(r['start']) < fields.Date.to_date(only_before)]
+        return self.mps_execute(rows, date_from, count, period)['count'] if rows else 0
 
 
 class MpsForecast(models.Model):

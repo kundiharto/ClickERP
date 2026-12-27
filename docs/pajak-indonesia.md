@@ -28,7 +28,7 @@ Dibangun di atas `l10n_id` (bagan akun & pajak PPN) dan `l10n_id_efaktur_coretax
 - **Faktur yang sudah dihitung di masa tertutup terkunci.** Tanggal Faktur Pajaknya tidak bisa dipindah ke masa lain dan status kreditnya tidak bisa diubah sampai masanya dibuka kembali. Saat masa berikutnya dihitung, faktur itu dilewati dan disebutkan di riwayat masanya. PPN masukan yang belum pernah dikreditkan, misalnya karena Faktur Pajaknya terlambat, tetap bisa dikreditkan.
 - **Persetujuan**: penutupan masa memanggil `_approval_check()`; gerbang `gate_vat_period` dipasang (nonaktif bawaan) di `clickerp_roles`.
 - **Peran**: grup *Akuntan Pajak* (`group_tax_user`) dan *Administrator Pajak* (`group_tax_manager`; hanya ia yang boleh menutup/membuka masa PPN & mengubah objek pajak/konfigurasi). Peran **Akuntan** mendapat Akuntan Pajak; **Administrator ClickERP** mendapat Administrator Pajak. Aturan perusahaan pada semua model ber-`company_id`.
-- **Insight** (di `clickerp_roles`): Masa PPN belum ditutup lewat batas; bukti potong draf > 20 hari.
+- **Insight** (di `clickerp_roles`): kartu Masa PPN yang belum ditutup (batas lapor akhir bulan berikutnya) dan bukti potong yang masih draf (batas lapor tanggal 20 bulan berikutnya). Keduanya muncul 10 hari sebelum batasnya, menjadi mendesak di 3 hari terakhir, dan bertahan bila terlambat. Jaraknya diatur per perusahaan di **Konfigurasi ▸ Pengingat Batas Lapor**, dan kartunya bisa dijeda di Insights. Batas yang jatuh pada hari libur tidak digeser.
 - **Laporan**: Rekap PPN masa (PDF/CSV/XLSX), Daftar Bukti Potong (PDF/CSV/XLSX), Rekap PPh per jenis/objek/masa (PDF/XLSX). Menu: Akuntansi ▸ Pajak Indonesia.
 
 ## 3. NPWP / NIK / NITKU pada mitra

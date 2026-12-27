@@ -12,6 +12,7 @@
                 <div class="btn-group btn-group-sm">
                     <button t-foreach="this.periods" t-as="p" t-key="p.key" class="btn" t-att-class="this.state.period === p.key ? 'btn-primary' : 'btn-outline-secondary'" t-on-click="() => this.setPeriod(p.key)" t-out="p.label"/>
                 </div>
+                <button class="btn btn-sm btn-outline-secondary" t-on-click="this.history">Riwayat Replenish</button>
                 <button class="btn btn-sm btn-outline-secondary" t-on-click="this.configure">Atur Produk</button>
                 <button class="btn btn-sm btn-primary" t-att-disabled="this.state.busy" t-on-click="() => this.replenish(null)">Replenish Semua</button>
             </div>

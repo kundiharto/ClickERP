@@ -1,7 +1,7 @@
 ---
 id: QCK-L2-01
 title: "Siapkan titik pemeriksaan untuk kategori alat ukur tertentu"
-summary: "Buat uji ukur bertoleransi untuk satu jenis alat, dan pastikan setiap kategorinya terpilih agar tidak ada barang yang lolos tanpa diperiksa."
+summary: "Buat uji ukur bertoleransi untuk satu jenis alat, dan pastikan produk yang kena sesuai agar tidak ada barang yang lolos tanpa diperiksa."
 primary_role: teknisi-qc
 related_roles: [gudang, produksi]
 department: "Teknik & Layanan"
@@ -24,10 +24,10 @@ visibility: role_restricted
 status: verified
 sandbox_anchor: "Mutu ▸ Konfigurasi ▸ Titik Kontrol. Ada dua titik lulus atau gagal: pemeriksaan fisik saat penerimaan dan uji fungsi sebelum kirim."
 last_verified_at: "2026-12-27"
-friction_level: high_friction
+friction_level: moderate
 current_step_count: 7
 automation_potential: partial
-friction_refs: [FRIC-QC-03, FRIC-QC-02]
+friction_refs: [FRIC-QC-02]
 key_buttons: ["Terapkan Preset", "Simpan sebagai Preset", "Konfirmasi Hasil Ukur", "Gagal"]
 evidence_files:
   - addons/clickerp_quality/models/quality.py
@@ -53,7 +53,7 @@ Titik kontrol yang ada hanya menanyakan "lulus atau gagal". Teknisi mengklik lul
 ## 3. Latihan Langsung di Data Sandbox 2026
 
 1. Buka **Mutu ▸ Konfigurasi ▸ Titik Kontrol**, lalu buka "Fisik, kelengkapan, dan nomor seri".
-2. Baca daftar **Kategori Produk**-nya. Setiap jenis alat ditulis satu per satu.
+2. Baca daftar **Kategori Produk**-nya. Lalu klik **Produk Diperiksa** di atas formulirnya untuk melihat produk mana saja yang kena.
 3. Bandingkan dengan "Uji fungsi sebelum kirim". Perhatikan **Tipe Operasi Stok** dan **Jenis Uji**-nya. Jangan mengubahnya.
 
 ## 4. Langkah Penyelesaian & Titik Estafet
@@ -61,9 +61,9 @@ Titik kontrol yang ada hanya menanyakan "lulus atau gagal". Teknisi mengklik lul
 1. Buka **Titik Kontrol** dan klik **Baru**. Beri judul yang menyebut ujinya, misalnya "Uji ukur tekanan 10 bar".
 2. Pilih **Jenis Uji** **Pengukuran**, lalu isi **Nilai Acuan**, **Batas Bawah**, **Batas Atas**, dan **Satuan**.
 3. Pilih **Tipe Operasi Stok**: **Penerimaan** untuk memeriksa saat datang, atau **Order Pengiriman** untuk memeriksa sebelum kirim.
-4. Pilih **Kategori Produk**. Tambahkan setiap kategori yang dimaksud satu per satu, termasuk kategori di bawahnya.
+4. Pilih **Kategori Produk**. Cukup pilih kategori induknya; semua kategori di bawahnya ikut diperiksa.
 5. Biarkan **Wajib** tercentang, lalu tulis cara mengujinya di **Petunjuk**.
-6. Baca peringatan di formulirnya. Bila tertulis titik ini berlaku untuk semua produk, kategorinya belum terpilih.
+6. Baca jumlah produk yang kena di bawah **Kategori Produk**. Bila tertulis titik ini berlaku untuk semua produk, kategorinya belum terpilih.
 7. Coba dengan satu penerimaan sungguhan yang berikutnya, dan pastikan pemeriksaannya muncul.
 
 > **Estafet ke Teknisi QC:** beri tahu alat acuan mana yang dipakai dan berapa toleransinya. Ia mengisi **Hasil Ukur**, lalu mengklik **Konfirmasi Hasil Ukur**.
@@ -74,16 +74,16 @@ Titik kontrol yang ada hanya menanyakan "lulus atau gagal". Teknisi mengklik lul
 
 - **Hasil di luar toleransi tidak bisa diluluskan.** Teknisi harus menandainya **Gagal**.
 - **Titik yang wajib menahan transfernya.** Tombol validasi menyebutkan pemeriksaan mana yang belum dilakukan.
-- **Kategori induk tidak mencakup kategori di bawahnya.** Memilih "Pressure" tidak otomatis memeriksa "Pressure ▸ Digital Gauge".
-- **Hanya transfer baru yang ikut diperiksa.** Penerimaan yang sudah disiapkan sebelum titiknya dibuat tidak berubah.
+- **Kategori induk mencakup semua kategori di bawahnya.** Memilih "Pressure" ikut memeriksa "Pressure ▸ Digital Gauge". Sebaliknya tidak: memilih kategori bawah tidak mengenai induknya.
+- **Penerimaan yang belum divalidasi ikut diperiksa,** walau disiapkan sebelum titiknya dibuat. Pemeriksaannya muncul saat tombol validasi diklik.
 - **Hanya Manajer Mutu yang bisa membuat titik kontrol.** Teknisi mengerjakan pemeriksaannya.
 
 ## 6. Jebakan Umum & Rencana Darurat (Fallback)
 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
-| Alatnya masuk stok tanpa diperiksa | Produknya berada di kategori anak yang tidak dipilih | Tambahkan kategori itu ke titik kontrolnya, lalu periksa barang yang terlanjur masuk |
-| Kabel dan baut ikut tertahan | Kategori dan produknya kosong, jadi berlaku untuk semua | Isi kategorinya |
+| Alatnya masuk stok tanpa diperiksa | Kategori produknya di luar kategori yang dipilih | Klik **Produk Diperiksa** untuk memastikan, tambahkan kategorinya, lalu periksa barang yang terlanjur masuk |
+| Kabel dan baut ikut tertahan | Kategori dan produknya kosong, atau kategori induknya juga memuat kabel | Pilih kategori yang lebih bawah |
 | Titiknya tidak pernah muncul | **Tipe Operasi Stok** belum dipilih | Pilih **Penerimaan** atau **Order Pengiriman** |
 | Batasnya ditolak | **Batas Bawah** lebih besar daripada **Batas Atas** | Periksa angkanya. Tulis batasnya, bukan selisihnya |
 | Satu pemeriksaan untuk 20 unit | Pemeriksaan dibuat per barang dalam transfer, bukan per unit | Ikuti [Satu penerimaan berisi 20 unit berseri dan tiap unit harus diukur](/help/QCK-L3-02) |
@@ -92,6 +92,6 @@ Titik kontrol yang ada hanya menanyakan "lulus atau gagal". Teknisi mengklik lul
 ## 7. Checklist Selesai dengan Benar
 
 - [ ] Batas bawah dan batas atas berasal dari datasheet.
-- [ ] Setiap kategori yang dimaksud terpilih, termasuk kategori anaknya.
+- [ ] Daftar **Produk Diperiksa** memuat alat yang dimaksud, dan tidak memuat barang lain.
 - [ ] Peringatan "berlaku untuk SEMUA produk" tidak tampil.
 - [ ] Penerimaan berikutnya memunculkan pemeriksaannya.

@@ -24,7 +24,7 @@ required_permissions: [hr.group_hr_user, account.group_account_invoice, base.gro
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Karyawan contoh dengan kontrak berjalan dan bulan yang pay run-nya belum dibuat."
-last_verified_at: "2026-12-26"
+last_verified_at: "2026-12-27"
 friction_level: moderate
 current_step_count: 9
 automation_potential: partial
