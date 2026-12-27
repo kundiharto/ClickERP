@@ -1,3 +1,15 @@
+# PR_TERAKHIR — Masa PPN yang tertutup dan saran Rekonsiliasi
+
+- **Dokumen di masa tertutup (`clickerp_l10n_id_tax`).** Faktur, tagihan, dan nota kredit ber-PPN yang tidak akan terhitung di masa mana pun ditolak saat dikonfirmasi atau saat tanggal Faktur Pajaknya dipindah. Yang sudah dihitung tidak bisa kembali ke draf atau dibatalkan. Tagihan yang ditandai tidak dapat dikreditkan tidak ditahan.
+- **Tutup Masa PPN** meminta alasan bila masih ada faktur bermasalah. Dialognya sekaligus menjadi konfirmasi, jadi jumlah langkahnya tetap.
+- **Impor Nomor Coretax** tidak mencentang baris yang tanggalnya jatuh di masa tertutup.
+- **Rekonsiliasi (`clickerp_bank_reconcile`).** Saran dan aturan otomatis hanya memakai piutang, utang, pembayaran, dan saldo terbuka di jurnal biasa. Pencarian tidak berubah.
+- **Data baru:** satu kolom alasan di Masa PPN dan satu dialog. Tidak ada migrasi.
+- **Hasil tes:** di database bersih, tes `clickerp_l10n_id_tax`, `clickerp_bank_reconcile`, dan modul keuangan yang terkait lulus, 0 gagal.
+- **Dicoba di salinan data simulasi:** akuntan mengonfirmasi, mengembalikan ke draf, dan membatalkan faktur di masa tertutup; manajer keuangan menutup masa dengan 708 faktur bermasalah di layar; saran untuk transfer ke pemasok.
+- **Belum diuji:** tagihan langganan otomatis yang tanggalnya jatuh di masa tertutup, dan berkas Coretax sungguhan.
+- **Pemasangan:** `-u clickerp_l10n_id_tax,clickerp_bank_reconcile,clickerp_help`, lalu mulai ulang server.
+
 # PR_TERAKHIR — Tampilan baru Ringkasan, Insights, dan Laporan Penjualan
 
 - **Gaya timbul (`clickerp_theme`).** Token baru untuk tiga layar itu dan sidebar, terang dan gelap. Formulir, daftar, dan layar lain tidak berubah. Tombol tema pindah ke bilah atas.

@@ -396,3 +396,9 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - **Gaya ✅** Tiga layar dan sidebar memakai token gaya timbul; layar lain tetap.
 - **Grafik ✅** Sembilan kartu baru di Ringkasan, dihitung dengan hak pengguna dan bisa disusun sendiri.
 - **Pelajaran:** kategori produk yang banyak membuat pembagian jadi "Lainnya" semua, jadi kelompoknya dinaikkan ke induk sebelum digambar. Gerak yang dijalankan browser sendiri lebih ringan daripada menggambar ulang tiap saat, dan yang digambar ulang perlu mengukur dirinya supaya laptop lambat tidak tersendat.
+
+## 2026-12-27 — Masa PPN yang tertutup dan saran Rekonsiliasi, branch `fix/masa-ppn-rekonsiliasi`
+
+- **Masa PPN ✅** Dokumen yang tidak akan terhitung di masa mana pun ditahan, dan menutup masa yang masih bermasalah meminta alasan.
+- **Rekonsiliasi ✅** Baris pendapatan dan biaya tidak lagi disarankan, juga oleh aturan otomatis.
+- **Pelajaran:** isian wajib di dialog menahan semua tombolnya, termasuk tombol untuk melihat data. Kewajibannya diperiksa di tombol yang membutuhkannya. Tes server baru menangkapnya setelah memakai `Form`.

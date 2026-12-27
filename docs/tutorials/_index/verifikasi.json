@@ -2386,7 +2386,7 @@
   "files": {
    "addons/clickerp_account_closing/models/closing.py": "18aed723476d73c8",
    "addons/clickerp_account_reports/__manifest__.py": "2f1fe67694fbd7e1",
-   "addons/clickerp_bank_reconcile/__manifest__.py": "0014a2c4868a6959"
+   "addons/clickerp_bank_reconcile/__manifest__.py": "08aa180c706f1c3b"
   }
  },
  "E2E-L4-02": {
@@ -2651,7 +2651,7 @@
   },
   "files": {
    "addons/clickerp_bank_import/views/bank_import_views.xml": "72ee2a7d65981ffd",
-   "addons/clickerp_bank_reconcile/models/bank_rec.py": "1b49d110082863fa",
+   "addons/clickerp_bank_reconcile/models/bank_rec.py": "87cec9614718f2c7",
    "addons/clickerp_bank_reconcile/static/src/matching.js": "e7061321698e590e"
   }
  },
@@ -2818,8 +2818,8 @@
    }
   },
   "files": {
-   "addons/clickerp_l10n_id_tax/models/account_move.py": "bd4e63b6f66c3697",
-   "addons/clickerp_l10n_id_tax/models/vat_period.py": "39bbf215af1fd1d1"
+   "addons/clickerp_l10n_id_tax/models/account_move.py": "0c20df2e73faeb51",
+   "addons/clickerp_l10n_id_tax/models/vat_period.py": "c68c68f66109e264"
   }
  },
  "FIN-L2-02": {
@@ -2884,7 +2884,7 @@
    }
   },
   "files": {
-   "addons/clickerp_l10n_id_tax/models/account_move.py": "bd4e63b6f66c3697",
+   "addons/clickerp_l10n_id_tax/models/account_move.py": "0c20df2e73faeb51",
    "addons/clickerp_l10n_id_tax/models/tax_object.py": "9dcd4233430ea140",
    "addons/clickerp_l10n_id_tax/models/withholding.py": "b4491461c037d853"
   }
@@ -3063,7 +3063,7 @@
    }
   },
   "files": {
-   "addons/clickerp_bank_reconcile/models/bank_rec.py": "1b49d110082863fa",
+   "addons/clickerp_bank_reconcile/models/bank_rec.py": "87cec9614718f2c7",
    "addons/clickerp_bank_reconcile/static/src/matching.xml": "bb05a5d0aabd6e42",
    "addons/clickerp_bank_reconcile/tests/test_foreign.py": "7d97d80c3a3c2e82"
   }
@@ -3169,9 +3169,11 @@
    }
   },
   "files": {
-   "addons/clickerp_l10n_id_tax/models/number_import.py": "57826655e1fdd127",
-   "addons/clickerp_l10n_id_tax/models/vat_period.py": "39bbf215af1fd1d1",
-   "addons/clickerp_l10n_id_tax/views/tax_views.xml": "439fedcfa44b6bdd"
+   "addons/clickerp_l10n_id_tax/models/account_move.py": "0c20df2e73faeb51",
+   "addons/clickerp_l10n_id_tax/models/number_import.py": "dc58721e9b34d081",
+   "addons/clickerp_l10n_id_tax/models/vat_period.py": "c68c68f66109e264",
+   "addons/clickerp_l10n_id_tax/views/tax_views.xml": "d24f66d95eb88916",
+   "addons/clickerp_l10n_id_tax/wizard/vat_close.py": "72fc03f541115650"
   }
  },
  "FIN-L4-02": {

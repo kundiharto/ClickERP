@@ -222,6 +222,8 @@ Dari mutasi bank sampai penutupan tahun buku. Semua menu berada di aplikasi **Pe
 3. Periksa tabel di bawah pilihan: berapa yang dilunasi, kursnya, dan selisih kursnya. Lalu klik **Validasi**.
 4. Rekonsiliasi otomatis menampilkan pratinjau dulu; tekan sekali lagi untuk membukukan.
 
+Yang disarankan hanya piutang, utang, pembayaran, dan saldo terbuka seperti utang gaji. Baris pendapatan atau biaya yang jumlahnya kebetulan sama tidak ditawarkan, tetapi tetap bisa dicari.
+
 **Mata uang asing**
 
 Rekening dolar maupun tagihan dolar yang dibayar dari rekening rupiah dapat dicocokkan. Kursnya dihitung dari uang yang benar-benar keluar atau masuk, dan selisihnya masuk ke akun laba atau rugi selisih kurs perusahaan. Bila kurs itu berbeda jauh dari tabel kurs, pasangannya bertanda **Perlu dicek**. Batasnya 5% dan dapat diubah.

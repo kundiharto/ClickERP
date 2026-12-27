@@ -1,4 +1,5 @@
 import calendar
+from collections import Counter
 from datetime import date
 
 from odoo import Command, api, fields, models
@@ -45,6 +46,7 @@ class VatPeriod(models.Model):
     move_id = fields.Many2one('account.move', 'Jurnal Penutup', readonly=True, copy=False)
     closed_by = fields.Many2one('res.users', 'Ditutup oleh', readonly=True, copy=False)
     closed_date = fields.Datetime('Ditutup pada', readonly=True, copy=False)
+    close_reason = fields.Char('Alasan Ditutup dengan Masalah', readonly=True, copy=False)
     due_pay = fields.Date('Batas Setor', compute='_compute_dates', store=True,
                           help='Akhir bulan berikutnya (ketentuan umum; verifikasi terhadap aturan berlaku).')
     due_report = fields.Date('Batas Lapor', compute='_compute_dates', store=True)
@@ -82,6 +84,19 @@ class VatPeriod(models.Model):
             p.amount_total = abs(p.net)
             p.issue_count = len(p.line_ids.filtered('issue'))
 
+    @api.model
+    def _closed(self, companies):
+        return self.sudo().search([('company_id', 'in', companies.ids), ('state', '=', 'closed')])
+
+    def _covering(self, company, day):
+        return self.filtered(lambda p: p.company_id == company and p.date_from <= day <= p.date_to)[:1]
+
+    def _issue_summary(self):
+        """Jumlah faktur per jenis masalah, terbanyak dulu. Satu faktur bisa punya beberapa masalah."""
+        self.ensure_one()
+        kinds = Counter(kind for line in self.line_ids if line.issue for kind in line.issue.split('; '))
+        return '\n'.join(f'{count} × {kind}' for kind, count in kinds.most_common())
+
     # ------------------------------------------------------------------ penghitungan
     def _previous_period(self):
         self.ensure_one()
@@ -100,8 +115,7 @@ class VatPeriod(models.Model):
                 ('move_type', 'in', ('out_invoice', 'out_refund', 'in_invoice', 'in_refund'))]
         in_range = ['|', '&', ('clickerp_fp_date', '>=', self.date_from), ('clickerp_fp_date', '<=', self.date_to),
                     '&', ('clickerp_fp_date', '=', False), '&', ('date', '>=', self.date_from), ('date', '<=', self.date_to)]
-        moves = Move.search(base + in_range)
-        return moves.filtered(lambda m: m.line_ids.filtered(lambda l: l.display_type == 'product' and l.tax_ids.filtered(lambda t: t.clickerp_ppn_kind == 'ppn')))
+        return Move.search(base + in_range)._clickerp_with_ppn()
 
     def _line_values(self, move):
         outgoing = move.is_sale_document()
@@ -184,13 +198,23 @@ class VatPeriod(models.Model):
             if prev and prev.state != 'closed':
                 raise UserError(self.env._('Tutup %s terlebih dahulu.', prev.name))
             p.action_compute()
+            if p.issue_count and not p.close_reason:
+                return p._ask_close_reason()
             vals = p._closing_move_vals()
             move = self.env['account.move'].create(vals)
             if move.line_ids:
                 move.action_post()
             p.write({'state': 'closed', 'move_id': move.id, 'closed_by': self.env.uid, 'closed_date': fields.Datetime.now()})
             p.message_post(body=self.env._('Masa ditutup. Kurang bayar: %(u)s, lebih bayar: %(o)s.', u=p.underpaid, o=p.overpaid))
+            if p.close_reason:
+                p.message_post(body=self.env._('Ditutup dengan %(n)s faktur bermasalah. Alasan: %(r)s', n=p.issue_count, r=p.close_reason))
         return True
+
+    def _ask_close_reason(self):
+        self.ensure_one()
+        wizard = self.env['clickerp.tax.vat.close'].create({'period_id': self.id})
+        return {'type': 'ir.actions.act_window', 'name': self.env._('Masih ada faktur bermasalah'), 'res_model': wizard._name,
+                'res_id': wizard.id, 'view_mode': 'form', 'target': 'new'}
 
     def action_reopen(self):
         if not self.env.user.has_group('clickerp_l10n_id_tax.group_tax_manager'):
@@ -204,7 +228,7 @@ class VatPeriod(models.Model):
             if p.move_id and p.move_id.state == 'posted':
                 p.move_id.button_draft()
                 p.move_id.button_cancel()
-            p.write({'state': 'draft', 'closed_by': False, 'closed_date': False})
+            p.write({'state': 'draft', 'closed_by': False, 'closed_date': False, 'close_reason': False})
             p.message_post(body=self.env._('Masa dibuka kembali.'))
         return True
 

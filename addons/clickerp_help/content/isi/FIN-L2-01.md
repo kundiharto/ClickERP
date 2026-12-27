@@ -49,7 +49,7 @@ Saat masa PPN dihitung, PPN masukannya tidak ikut mengurangi pajak. Perusahaan m
 |---|---|---|
 | Nomornya sudah diisi, tetapi tetap tidak dikreditkan | Masanya belum dihitung ulang | Klik **Hitung Ulang dari Pembukuan** di Masa PPN |
 | Faktur Pajaknya terbit bulan berikutnya | Pemasok terlambat menerbitkan | Isi tanggal sesuai dokumennya. PPN-nya masuk ke masa itu |
-| Masanya sudah ditutup | Fakturnya datang terlambat | Bicarakan dulu dengan Administrator Pajak masa mana yang dipakai |
+| Tagihannya ditolak karena masanya sudah ditutup | Fakturnya datang terlambat | Tanyakan ke Administrator Pajak masa mana yang dipakai, lalu isi **Tanggal Faktur Pajak** dengan masa itu |
 | Tanggal faktur atau status kreditnya ditolak | Fakturnya sudah dihitung di masa yang ditutup | Minta Administrator Pajak membuka kembali masanya bila memang perlu dibetulkan |
 | "Nomor" ditolak | Jumlah digitnya salah, atau nomornya sudah dipakai | Cocokkan dengan dokumennya. Tanda titik dan strip boleh ikut |
 | Pemasok tidak kunjung mengirim | Pemasoknya bukan pengusaha kena pajak, atau lalai | Tanyakan statusnya. Bila bukan PKP, tagihannya tidak boleh memuat PPN |

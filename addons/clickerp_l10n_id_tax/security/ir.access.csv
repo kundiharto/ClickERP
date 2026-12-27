@@ -26,3 +26,4 @@ access_withheld_user,clickerp.tax.withheld user,clickerp.tax.withheld,group_tax_
 access_withheld_invoice,clickerp.tax.withheld akuntansi,clickerp.tax.withheld,account.group_account_user,cru,
 access_withheld_readonly,clickerp.tax.withheld readonly akuntansi,clickerp.tax.withheld,account.group_account_readonly,r,
 access_withheld_company,clickerp.tax.withheld company,clickerp.tax.withheld,,crud,"[('company_id', 'in', company_ids)]"
+access_vat_close_manager,clickerp.tax.vat.close manager,clickerp.tax.vat.close,group_tax_manager,crud,"[('create_uid', '=', user.id)]"

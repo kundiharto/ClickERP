@@ -16,6 +16,7 @@ from odoo.tools.misc import formatLang
 
 EPS = 0.005
 RECV_PAY = ('asset_receivable', 'liability_payable')
+OPEN_BALANCE = ('asset_current', 'asset_prepayments', 'asset_non_current', 'liability_current', 'liability_non_current')
 
 
 def _num(text):
@@ -58,6 +59,12 @@ class AccountBankStatementLine(models.Model):
             dom &= Domain(e)
         return dom
 
+    def _clickerp_offer_dom(self, *extra):
+        """Yang boleh ditawarkan sendiri: piutang, utang, pembayaran, dan saldo terbuka di jurnal biasa (mis. utang gaji). Baris pendapatan,
+        biaya, dan mutasi bank lain bisa saja berjumlah sama, tetapi bukan yang dibayar transaksi ini; itu hanya lewat pencarian."""
+        return self._clickerp_dom(Domain('account_id.account_type', 'in', RECV_PAY) | Domain('payment_id', '!=', False) | (
+            Domain('move_id.move_type', '=', 'entry') & Domain('account_id.account_type', 'in', OPEN_BALANCE)), *extra)
+
     def _clickerp_item(self, aml):
         cc = self.company_id.currency_id
         foreign = aml.currency_id != cc or self._clickerp_currency() != cc
@@ -93,7 +100,7 @@ class AccountBankStatementLine(models.Model):
             return []
         AML, cc = self.env['account.move.line'], self.company_id.currency_id
         currency, amount = self._clickerp_currency(), self._clickerp_amount()
-        cands = AML.search(self._clickerp_dom([('currency_id', '=', currency.id), ('amount_residual_currency', '=', amount)]), limit=30)
+        cands = AML.search(self._clickerp_offer_dom([('currency_id', '=', currency.id), ('amount_residual_currency', '=', amount)]), limit=30)
         if self.partner_id:
             # Mitra sama saja hanya berarti untuk piutang, utang, dan pembayaran; bukan baris pendapatan atau biaya di fakturnya.
             cands |= AML.search(self._clickerp_dom([('partner_id', '=', self.partner_id.id), '|', ('account_id.account_type', 'in', RECV_PAY), ('payment_id', '!=', False)]), limit=50)
@@ -394,7 +401,7 @@ class AccountBankStatementLine(models.Model):
         extra = [('currency_id', '=', self.company_id.currency_id.id), ('amount_residual', '>=', min(self.amount - tol, self.amount + tol)), ('amount_residual', '<=', max(self.amount - tol, self.amount + tol))]
         if self.partner_id:
             extra.append(('partner_id', '=', self.partner_id.id))
-        return AML.search(self._clickerp_dom(extra), limit=5)
+        return AML.search(self._clickerp_offer_dom(extra), limit=5)
 
     def _clickerp_auto_plan(self, auto_models, used=None):
         """Rencana untuk satu transaksi tanpa menulis apa pun: {'model': ...} atau {'aml': ...}; kosong bila tidak ada yang cocok.

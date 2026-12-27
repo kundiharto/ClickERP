@@ -26,6 +26,8 @@ Dibangun di atas `l10n_id` (bagan akun & pajak PPN) dan `l10n_id_efaktur_coretax
 - **Bukti Potong** (`clickerp.tax.withholding`): nomor internal berurutan saat diterbitkan, nomor resmi Coretax (diisi manual), masa pajak, status draf/diterbitkan/dibatalkan, terkait tagihan & pembayaran, cetak PDF (QWeb), snapshot NPWP penerima, penanda *tarif tanpa NPWP*. Bisa dibuat manual tanpa tagihan.
 - **Masa PPN** (`clickerp.tax.vat.period`): hitung ulang dari pembukuan → daftar faktur pajak keluaran/masukan (no. seri faktur, tanggal, kode transaksi, DPP, PPN), status **kredit pajak masukan** (dapat/tidak dapat dikreditkan; tanpa nomor faktur otomatis ditandai tidak dikreditkan), **PPN dipungut pemungut** (pajak pengimbang WAPU tidak ikut disetor sendiri), kurang/lebih bayar, **kompensasi** lebih bayar ke masa berikutnya atau pilihan restitusi, **jurnal penutup** (idempoten; urutan masa dipaksa; buka kembali hanya masa terakhir), ekspor CSV/XLSX, cetak rekap.
 - **Faktur yang sudah dihitung di masa tertutup terkunci.** Tanggal Faktur Pajaknya tidak bisa dipindah ke masa lain dan status kreditnya tidak bisa diubah sampai masanya dibuka kembali. Saat masa berikutnya dihitung, faktur itu dilewati dan disebutkan di riwayat masanya. PPN masukan yang belum pernah dikreditkan, misalnya karena Faktur Pajaknya terlambat, tetap bisa dikreditkan.
+- **Dokumen terlambat ditahan.** Faktur ber-PPN yang tanggalnya jatuh di masa tertutup tidak bisa dikonfirmasi, karena PPN-nya tidak akan masuk rekap mana pun. Dokumen yang sudah dihitung di masa itu juga tidak bisa dikembalikan ke draf atau dibatalkan. Pesannya menyebut masanya dan pilihannya: memakai tanggal di masa yang masih terbuka, membuat nota kredit, atau membuka kembali masanya. Tagihan yang ditandai **Tidak dapat dikreditkan** tidak ditahan.
+- **Menutup masa yang masih bermasalah meminta alasan.** Dialognya menyebut jumlah faktur bermasalah menurut jenisnya dan bisa langsung membuka daftarnya. Alasannya tersimpan di riwayat masa. Masa tanpa masalah tetap ditutup seperti biasa.
 - **Persetujuan**: penutupan masa memanggil `_approval_check()`; gerbang `gate_vat_period` dipasang (nonaktif bawaan) di `clickerp_roles`.
 - **Peran**: grup *Akuntan Pajak* (`group_tax_user`) dan *Administrator Pajak* (`group_tax_manager`; hanya ia yang boleh menutup/membuka masa PPN & mengubah objek pajak/konfigurasi). Peran **Akuntan** mendapat Akuntan Pajak; **Administrator ClickERP** mendapat Administrator Pajak. Aturan perusahaan pada semua model ber-`company_id`.
 - **Insight** (di `clickerp_roles`): kartu Masa PPN yang belum ditutup (batas lapor akhir bulan berikutnya) dan bukti potong yang masih draf (batas lapor tanggal 20 bulan berikutnya). Keduanya muncul 10 hari sebelum batasnya, menjadi mendesak di 3 hari terakhir, dan bertahan bila terlambat. Jaraknya diatur per perusahaan di **Konfigurasi ▸ Pengingat Batas Lapor**, dan kartunya bisa dijeda di Insights. Batas yang jatuh pada hari libur tidak digeser.
@@ -65,7 +67,7 @@ Legenda: [P] primer terbaca · [S] sekunder · [TV] tidak terverifikasi.
 2. Tinjau/ubah **Objek Pajak PPh** (tarif, kode, dasar hukum) — wajib.
 3. Tagihan vendor: pilih Objek Pajak per baris → Posting → bukti potong draf + jurnal. Buka bukti potong → *Terbitkan* → cetak/isi nomor Coretax.
 4. Faktur: isi *No. Seri Faktur Pajak* (tab Pajak) dan, untuk masukan, status kredit. Nomor masukan yang sudah dipakai tagihan lain [diperingatkan atau ditahan](pencegahan-data-ganda.md).
-5. Masa PPN: buat masa (atau cron), *Hitung Ulang*, periksa faktur bermasalah, *Tutup Masa PPN* (Administrator Pajak).
+5. Masa PPN: buat masa (atau cron), *Hitung Ulang*, periksa faktur bermasalah, *Tutup Masa PPN* (Administrator Pajak). Bila masih ada yang bermasalah, isi alasannya.
 6. Laporan PPh: Pajak Indonesia ▸ Laporan PPh.
 
 ### Mengisi nomor dari Coretax sekaligus
@@ -73,6 +75,8 @@ Legenda: [P] primer terbaca · [S] sekunder · [TV] tidak terverifikasi.
 2. Buka **Pajak Indonesia ▸ Impor Nomor Coretax**, klik **Impor Nomor dari Coretax**, pilih berkasnya, lalu klik **Cocokkan**.
 3. Baris yang nomor dokumen, nilai, dan NPWP-nya cocok sudah dicentang. Baca keterangan baris lainnya, lalu centang atau pilih dokumennya bila memang benar.
 4. Klik **Isi Nomor yang Dicentang**. Nomor yang sudah terisi tidak ditimpa.
+
+Baris yang tanggalnya jatuh di Masa PPN tertutup tidak dicentang, dan tidak bisa diisi sebelum masanya dibuka kembali.
 
 Bila berkasnya keliru, klik **Batalkan Impor**. Nomor yang masuk ke Masa PPN tertutup tidak bisa ditarik sebelum masanya dibuka kembali.
 
@@ -94,7 +98,7 @@ Yang dikenali sejak awal adalah PPh 23 jasa dan PPh 22 pemungut. Pilihan dan aku
 - Tidak ada penegakan batas waktu (pengkreditan 3 masa, batas lapor); hanya aturan Insight peringatan.
 
 ## 7. Pengujian
-- Tes server `clickerp_l10n_id_tax` (27 tes): NPWP/NIK/NITKU; objek seed; PPh 23 (2%/4%, 15%/30%), PPh 21 DPP 50%, PPh 22, PPh 4(2) final (tanpa tarif lebih tinggi); banyak objek/baris per tagihan; idempotensi posting ulang; terbit/batal/blokir draf; bukti potong manual; akun belum diisi; akun per objek; Masa PPN (hitung, tanggal faktur menentukan masa, retur, WAPU, penutupan idempoten & jurnal seimbang, kompensasi lebih bayar, urutan masa, buka kembali, restitusi); laporan HTML & ekspor CSV/XLSX; izin; isolasi perusahaan.
+- Tes server `clickerp_l10n_id_tax`: NPWP/NIK/NITKU; objek seed; PPh 23 (2%/4%, 15%/30%), PPh 21 DPP 50%, PPh 22, PPh 4(2) final (tanpa tarif lebih tinggi); banyak objek/baris per tagihan; idempotensi posting ulang; terbit/batal/blokir draf; bukti potong manual; akun belum diisi; akun per objek; Masa PPN (hitung, tanggal faktur menentukan masa, retur, WAPU, penutupan idempoten & jurnal seimbang, kompensasi lebih bayar, urutan masa, buka kembali, restitusi); laporan HTML & ekspor CSV/XLSX; izin; isolasi perusahaan.
 - Tes `clickerp_roles` (`test_tax_id.py`): peran, gerbang persetujuan, aturan Insight; plus regresi seluruh `clickerp_roles` (ikon unik, aturan perusahaan).
 - **Belum diverifikasi**: semua tampilan UI di browser (form, menu, wizard, tombol), render PDF sungguhan (wkhtmltopdf), unduhan lampiran dari tombol ekspor di browser, cron, impor ke Coretax.
 

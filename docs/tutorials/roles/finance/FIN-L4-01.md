@@ -24,13 +24,15 @@ visibility: role_restricted
 status: verified
 sandbox_anchor: "Masa PPN Desember 2026 yang masih draf."
 last_verified_at: "2026-12-27"
-friction_level: high_friction
+friction_level: smooth
 current_step_count: 8
 automation_potential: partial
-friction_refs: [FRIC-TAX-04, FRIC-TAX-06]
+friction_refs: []
 key_buttons: ["Hitung Ulang dari Pembukuan", "Tutup Masa PPN", "Impor Nomor dari Coretax"]
 evidence_files:
   - addons/clickerp_l10n_id_tax/models/vat_period.py
+  - addons/clickerp_l10n_id_tax/models/account_move.py
+  - addons/clickerp_l10n_id_tax/wizard/vat_close.py
   - addons/clickerp_l10n_id_tax/models/number_import.py
   - addons/clickerp_l10n_id_tax/views/tax_views.xml
 ---
@@ -68,7 +70,7 @@ Masanya tetap ditutup supaya tidak terlambat. Bulan berikutnya, angka di pembuku
 > **Estafet ke Manajer Keuangan:** kirim jumlah kurang atau lebih bayarnya. Bila masih ada masalah yang tersisa, sebutkan fakturnya dan alasannya.
 
 6. **Manajer Keuangan:** buka masanya, lalu periksa **Faktur Bermasalah** dan bandingkan jumlah PPN dengan Coretax.
-7. **Manajer Keuangan:** klik **Tutup Masa PPN**. Jurnal penutupnya dibuat pada tanggal akhir masa.
+7. **Manajer Keuangan:** klik **Tutup Masa PPN**. Bila masih ada yang bermasalah, baca jumlahnya, lalu klik **Lihat Fakturnya**, atau isi alasannya dan klik **Tetap Tutup**. Jurnal penutupnya dibuat pada tanggal akhir masa.
 8. **Manajer Keuangan:** laporkan lewat Coretax, lalu simpan rekapnya dengan **Ekspor XLSX**.
 
 ## 5. Aturan & Guardrail di Balik Layar
@@ -76,6 +78,8 @@ Masanya tetap ditutup supaya tidak terlambat. Bulan berikutnya, angka di pembuku
 - **Hanya Manajer Keuangan yang menutup dan membuka kembali.** Akuntan menyiapkan sampai siap ditutup.
 - **Masa ditutup berurutan.** Bulan sebelumnya harus tertutup dulu.
 - **Masanya mengikuti tanggal Faktur Pajak.** Bila kosong, yang dipakai tanggal pencatatannya.
+- **Masa tertutup menolak dokumen baru.** Faktur ber-PPN di masa itu tidak bisa dikonfirmasi, dan yang sudah dihitung tidak bisa dikembalikan ke draf.
+- **Menutup dengan masalah butuh alasan.** Alasannya tersimpan di riwayat masa.
 - **PPN masukan tanpa nomor tidak dikreditkan.** Bila nomornya datang sebelum masa ditutup, isi lalu hitung ulang.
 - **Lebih bayar terbawa ke masa berikutnya**, kecuali ditandai restitusi.
 - **Batas lapor diingatkan di Insights** beberapa hari sebelumnya, beserta jumlah faktur bermasalahnya.
@@ -89,7 +93,8 @@ Masanya tetap ditutup supaya tidak terlambat. Bulan berikutnya, angka di pembuku
 | Baris impor bertanda **Periksa dulu** | Nilai atau NPWP di berkas berbeda | Baca keterangannya. Betulkan di sumber yang keliru sebelum dicentang |
 | "Hanya Administrator Pajak yang boleh menutup Masa PPN." | Anda masuk sebagai Akuntan | Serahkan ke Manajer Keuangan |
 | "Tutup … terlebih dahulu." | Bulan sebelumnya masih draf | Selesaikan bulan itu dulu |
-| Ada faktur yang perlu dibuat atau dibetulkan setelah masa ditutup | Dokumennya terlambat | Beri tahu Manajer Keuangan sebelum mengubah apa pun. Masanya dibuka kembali, dihitung ulang, lalu laporannya dibetulkan di Coretax |
+| Faktur ditolak karena tanggalnya di masa yang sudah ditutup | Dokumennya terlambat | Pakai tanggal di masa yang masih terbuka bila memang boleh. Bila tidak, minta Manajer Keuangan membuka kembali masanya, lalu laporannya dibetulkan di Coretax |
+| Faktur yang sudah dilaporkan tidak bisa dikembalikan ke draf | PPN-nya sudah dihitung di masa tertutup | Buat nota kredit di masa yang masih terbuka, atau minta masanya dibuka kembali |
 
 ## 7. Checklist Selesai dengan Benar
 

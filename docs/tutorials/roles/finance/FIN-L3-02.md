@@ -20,10 +20,10 @@ visibility: role_restricted
 status: verified
 sandbox_anchor: "Tagihan vendor bermata uang asing yang belum dibayar, di daftar Tagihan."
 last_verified_at: "2026-12-27"
-friction_level: moderate
+friction_level: smooth
 current_step_count: 6
 automation_potential: partial
-friction_refs: [FRIC-BANK-06]
+friction_refs: []
 key_buttons: ["Validasi", "Batalkan"]
 evidence_files:
   - addons/clickerp_bank_reconcile/models/bank_rec.py

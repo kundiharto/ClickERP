@@ -275,9 +275,19 @@ class NumberImport(models.Model):
             doc = line.pop('doc')
             if doc and line['state'] == 'ready' and targets[doc.id] > 1:
                 line.update(state='check', note=self.env._('Beberapa nomor untuk dokumen yang sama'))
+            closed = doc and line['state'] == 'ready' and self._closed_target(doc, line['date'])
+            if closed:
+                line.update(state='check', note=self.env._('Tanggal di Coretax jatuh di %s yang sudah ditutup', closed.name))
             line['selected'] = line['state'] == 'ready'
             line['move_id' if self.kind == 'invoice' else 'withholding_id'] = doc.id if doc else False
         self.env['clickerp.tax.number.import.line'].create(lines)
+
+    def _closed_target(self, doc, day):
+        """Masa tertutup yang akan dituju faktur ini bila tanggal dari berkasnya diisikan, padahal ia belum dihitung di sana."""
+        Period = self.env['clickerp.tax.vat.period']
+        if self.kind != 'invoice' or not day or doc.clickerp_fp_date or self.env['clickerp.tax.vat.line']._settled(doc):
+            return Period
+        return Period._closed(doc.company_id)._covering(doc.company_id, day)
 
     def _match(self, row, number, by_name, by_number, by_day, field):
         """(status, catatan, dokumen) untuk satu baris, sebelum melihat baris lainnya."""
@@ -349,6 +359,8 @@ class NumberImport(models.Model):
                 problems.append(self.env._('%s sudah punya nomor', doc.name))
             elif doc in taken or number in used:
                 problems.append(self.env._('nomor atau dokumen pada baris %s dipakai dua kali', line.row))
+            elif closed := self._closed_target(doc, line.date):
+                problems.append(self.env._('tanggal pada baris %(r)s jatuh di %(p)s yang sudah ditutup', r=line.row, p=closed.name))
             taken.add(doc)
             used.add(number)
         if problems:

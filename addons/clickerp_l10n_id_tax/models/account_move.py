@@ -55,7 +55,41 @@ class AccountMove(models.Model):
 
     def write(self, vals):
         self._clickerp_check_closed_vat(vals)
-        return super().write(vals)
+        result = super().write(vals)
+        if {'clickerp_fp_date', 'clickerp_credit_status'} & set(vals):
+            self.filtered(lambda m: m.state == 'posted')._clickerp_check_left_out()
+        return result
+
+    def _clickerp_with_ppn(self):
+        return self.filtered(lambda m: m.is_invoice() and m.line_ids.filtered(
+            lambda l: l.display_type == 'product' and 'ppn' in l.tax_ids.mapped('clickerp_ppn_kind')))
+
+    def _clickerp_check_left_out(self):
+        """Dokumen ber-PPN yang tanggalnya di masa tertutup, tetapi tidak ikut dihitung di sana, tidak akan masuk rekap mana pun."""
+        moves = self._clickerp_with_ppn().filtered(lambda m: m.is_sale_document() or m.clickerp_credit_status != 'not_creditable')
+        closed = self.env['clickerp.tax.vat.period']._closed(moves.company_id)
+        if not closed:
+            return
+        for move in moves:
+            period = closed._covering(move.company_id, move.clickerp_fp_date or move.date)
+            if not period or self.env['clickerp.tax.vat.line'].sudo().search_count([('move_id', '=', move.id), ('period_id', '=', period.id)], limit=1):
+                continue
+            who = f'{move.display_name}, {move.commercial_partner_id.display_name}'
+            if move.is_sale_document():
+                raise UserError(self.env._('%(m)s bertanggal di %(p)s yang sudah ditutup, jadi PPN-nya tidak akan terhitung di masa mana pun. '
+                                           'Pakai tanggal di masa yang masih terbuka, atau minta Administrator Pajak membuka kembali masanya.',
+                                           m=who, p=period.name))
+            raise UserError(self.env._('%(m)s bertanggal di %(p)s yang sudah ditutup, jadi PPN masukannya tidak akan dikreditkan di masa mana pun. '
+                                       'Isi Tanggal Faktur Pajak dengan masa yang masih terbuka, pilih “Tidak dapat dikreditkan”, '
+                                       'atau minta Administrator Pajak membuka kembali masanya.', m=who, p=period.name))
+
+    def _clickerp_check_reported(self):
+        """Dokumen yang PPN-nya sudah dihitung di masa tertutup tidak boleh ditarik kembali: angkanya sudah dilaporkan."""
+        line = self.env['clickerp.tax.vat.line']._settled(self)[:1]
+        if line:
+            raise UserError(self.env._('%(m)s sudah dihitung di %(p)s yang ditutup, jadi tidak bisa dikembalikan ke draf atau dibatalkan. '
+                                       'Buat nota kredit di masa yang masih terbuka, atau minta Administrator Pajak membuka kembali masanya.',
+                                       m=line.move_id.display_name, p=line.period_id.name))
 
     def _clickerp_check_closed_vat(self, vals):
         """Faktur yang sudah dihitung di Masa PPN tertutup tidak boleh pindah masa atau berubah status kreditnya."""
@@ -83,6 +117,7 @@ class AccountMove(models.Model):
     def _post(self, soft=True):
         self.filtered(lambda m: m.move_type == 'in_invoice')._clickerp_check_before_post()
         posted = super()._post(soft)
+        posted._clickerp_check_left_out()   # sesudah posting: tanggalnya bisa baru ditentukan di sana
         for move in posted.filtered(lambda m: m.move_type == 'in_invoice'):
             move._clickerp_create_withholdings()
         return posted
@@ -119,6 +154,7 @@ class AccountMove(models.Model):
             Withholding._create_from_bill(self, obj, gross)
 
     def button_draft(self):
+        self._clickerp_check_reported()
         for move in self:
             issued = move.clickerp_withholding_ids.filtered(lambda w: w.state == 'issued')
             if issued:

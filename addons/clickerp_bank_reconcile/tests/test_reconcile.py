@@ -48,6 +48,37 @@ class TestBankReconcile(TransactionCase):
         self.assertLess([s for s in sug if s['move_name'] == other.name][0]['score'], sug[0]['score'])
         self.assertEqual(self._st(5, 'x').clickerp_suggest()[0:0], [])
 
+    def _income_line(self, inv):
+        """Baris pendapatan fakturnya, dengan akun yang bisa direkonsiliasi seperti bawaan bagan akun Indonesia."""
+        line = inv.line_ids.filtered(lambda l: l.account_id.account_type == 'income')
+        line.account_id.reconcile = True
+        return line
+
+    def test_transfer_to_vendor_is_not_offered_customer_income(self):
+        inv, bill = self._inv(751300), self._inv(751300, 'in_invoice')
+        income = self._income_line(inv)
+        st = self._st(-751300)
+        offered = [s['id'] for s in st.clickerp_suggest()]
+        self.assertNotIn(income.id, offered)
+        self.assertIn(self._recv(bill).id, offered)
+        self.assertIn(income.id, [i['id'] for i in st.clickerp_search_items(inv.name)])     # tetap bisa dicari
+
+    def test_same_amount_on_a_plain_entry_is_still_offered(self):
+        payable = self.env['account.account'].create({'code': '999401', 'name': 'Utang Gaji Uji', 'account_type': 'liability_current', 'reconcile': True})
+        cost = self.expense.copy({'code': '999402', 'reconcile': True})
+        entry = self.env['account.move'].create({'move_type': 'entry', 'date': D, 'line_ids': [
+            (0, 0, {'account_id': cost.id, 'debit': 751700, 'name': 'Gaji'}), (0, 0, {'account_id': payable.id, 'credit': 751700, 'name': 'Gaji'})]})
+        entry.action_post()
+        salary, expense = entry.line_ids.filtered(lambda l: l.credit), entry.line_ids.filtered(lambda l: l.debit)
+        self.assertIn(salary.id, [s['id'] for s in self._st(-751700).clickerp_suggest()])
+        self.assertNotIn(expense.id, [s['id'] for s in self._st(751700).clickerp_suggest()])
+
+    def test_auto_rule_never_takes_customer_income(self):
+        inv = self._inv(751900)
+        self._income_line(inv)
+        model = self.env['account.reconcile.model'].create({'name': 'Cocokkan otomatis uji', 'rule_type': 'matching_rule', 'trigger': 'auto_reconcile'})
+        self.assertFalse(self._st(-751900, 'Pengembalian', partner=self.cust)._clickerp_auto_plan(model))
+
     def test_search_items_by_term_and_amount(self):
         inv = self._inv(777770)
         st = self._st(100, 'apapun')

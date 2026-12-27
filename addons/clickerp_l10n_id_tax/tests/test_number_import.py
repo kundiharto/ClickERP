@@ -146,6 +146,17 @@ class TestNumberImport(Fixture):
         with self.assertRaisesRegex(UserError, 'ditutup'):
             record.action_undo()
 
+    def test_10_date_in_a_closed_period_is_not_ticked(self):
+        move = self.invoices(1)[0]
+        self.env['clickerp.tax.vat.period'].create({'year': 2030, 'month': '2'}).action_close()
+        record = self.start([self.row(move, 1, date='28/02/2030')])
+        self.assertEqual((record.line_ids.state, record.line_ids.selected), ('check', False))
+        self.assertIn('Masa PPN 02/2030', record.line_ids.note)
+        record.line_ids.selected = True
+        with self.assertRaisesRegex(UserError, 'baris 2.*Masa PPN 02/2030'):
+            record.action_apply()
+        self.assertFalse(move.clickerp_fp_number)
+
     def test_07_withholding_numbers(self):
         self._bill(self.v_npwp, [(1_000_000.0, self.o('pph23_jasa_teknik'))])
         wh = self.env['clickerp.tax.withholding'].search([('partner_id', '=', self.v_npwp.id)], limit=1)

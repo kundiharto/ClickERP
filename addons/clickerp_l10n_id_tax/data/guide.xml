@@ -12,7 +12,7 @@
         <field name="body">Rekap dihitung dari faktur terposting pada masa pajak ini.</field>
         <field name="steps">Klik “Hitung Ulang dari Pembukuan”.
 Periksa rekap (keluaran, masukan, kurang/lebih bayar).
-Klik “Tutup Masa PPN” lalu laporkan di Coretax.</field>
+Klik “Tutup Masa PPN” lalu laporkan di Coretax. Bila masih ada faktur bermasalah, alasannya diminta.</field>
         <field name="highlight_buttons">action_compute,action_close</field>
     </record>
     <record id="guide_vat_closed" model="clickerp.guide.rule">
@@ -23,7 +23,7 @@ Klik “Tutup Masa PPN” lalu laporkan di Coretax.</field>
         <field name="level">success</field>
         <field name="sequence">10</field>
         <field name="title">Masa PPN sudah ditutup</field>
-        <field name="body">Angka final. Salah hitung? Klik “Buka Kembali”.</field>
+        <field name="body">Angka final. Faktur di masa ini tidak bisa ditambah atau dikembalikan ke draf. Perlu dibetulkan? Klik “Buka Kembali”.</field>
         <field name="steps">Cetak atau ekspor rekap untuk pelaporan.</field>
         <field name="highlight_buttons">action_print</field>
     </record>

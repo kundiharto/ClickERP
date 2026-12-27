@@ -1,8 +1,9 @@
 from datetime import date
+from unittest.mock import patch
 
 from odoo import Command
 from odoo.exceptions import AccessError, UserError, ValidationError
-from odoo.tests import tagged
+from odoo.tests import Form, tagged
 from odoo.tests.common import TransactionCase
 
 
@@ -291,8 +292,17 @@ class TestIdTax(TransactionCase):
         """Tagihan ber-PPN 1,1 juta yang dihitung di Januari, lalu Januarinya ditutup."""
         move = self._bill(self.v_npwp, [(10_000_000, None)], day=date(year, 1, 20), taxes=self.tax_buy, **{'fp': '0100250000000077', **bill})
         jan = self._period(year, 1)
-        jan.action_close()
+        self._close(jan)
         return move, jan
+
+    def _close(self, period, reason='Nomor fakturnya menyusul'):
+        """Menutup masa seperti di layar: alasannya diisi bila diminta."""
+        action = period.action_close()
+        if period.state == 'draft':
+            wizard = self.env[action['res_model']].browse(action['res_id'])
+            wizard.reason = reason
+            wizard.action_confirm()
+        self.assertEqual(period.state, 'closed')
 
     def test_36_credited_tax_invoice_cannot_move_to_another_period(self):
         bill, jan = self._closed_january(2041)
@@ -309,7 +319,8 @@ class TestIdTax(TransactionCase):
 
     def test_37_credited_bill_is_never_counted_twice(self):
         bill, jan = self._closed_january(2042)
-        bill.button_draft()
+        with patch.object(self.registry['account.move'], '_clickerp_check_reported'):   # dikembalikan ke draf sebelum pengaman ini ada
+            bill.button_draft()
         bill.write({'name': False, 'invoice_date': date(2042, 2, 5), 'date': date(2042, 2, 5)})
         bill.action_post()
         self.assertEqual(bill.date, date(2042, 2, 5))
@@ -334,6 +345,97 @@ class TestIdTax(TransactionCase):
         self._period(2044, 1).action_close()
         with self.assertRaisesRegex(UserError, 'Masa PPN 01/2044'):
             inv.clickerp_fp_date = date(2044, 2, 1)
+
+    # ------------------------------------------------------------------ dokumen baru di masa yang sudah ditutup
+    def test_43_late_invoice_is_refused_until_the_period_reopens(self):
+        jan = self._period(2045, 1)
+        self._close(jan)
+        with self.assertRaisesRegex(UserError, 'Masa PPN 01/2045'), self.cr.savepoint():
+            self._invoice(10_000_000, date(2045, 1, 15))
+        self.assertEqual(self._invoice(10_000_000, date(2045, 2, 1)).state, 'posted')   # masa yang masih terbuka
+        jan.action_reopen()
+        inv = self._invoice(10_000_000, date(2045, 1, 15))
+        jan.action_compute()
+        self.assertEqual(jan.line_ids.move_id, inv)
+
+    def test_44_only_documents_that_count_are_refused(self):
+        jan = self._period(2046, 1)
+        self._close(jan)
+        day = date(2046, 1, 15)
+        plain = self.env['account.tax'].create({'name': 'Bukan PPN Uji', 'amount': 1, 'amount_type': 'percent', 'type_tax_use': 'sale'})
+        self.assertEqual(self._invoice(1_000_000, day, taxes=plain).state, 'posted')
+        self.assertEqual(self._bill(self.v_npwp, [(1_000_000, None)], day=day).state, 'posted')
+        self.assertEqual(self._bill(self.v_npwp, [(1_000_000, None)], day=day, taxes=self.tax_buy, credit='not_creditable').state, 'posted')
+        with self.assertRaisesRegex(UserError, 'Masa PPN 01/2046'), self.cr.savepoint():
+            self._bill(self.v_npwp, [(1_000_000, None)], day=day, taxes=self.tax_buy, fp='0100250000000046')
+        late = self._bill(self.v_npwp, [(1_000_000, None)], day=day, taxes=self.tax_buy, fp='0100250000000046', post=False)
+        late.clickerp_fp_date = date(2046, 2, 3)      # dikreditkan di masa yang masih terbuka
+        late.action_post()
+        self.assertEqual(late.state, 'posted')
+
+    def test_45_reported_document_cannot_go_back_to_draft(self):
+        inv = self._invoice(10_000_000, date(2047, 1, 9), fp='04002500000000047')
+        jan = self._period(2047, 1)
+        self._close(jan)
+        for action in (inv.button_draft, inv.button_cancel):
+            with self.assertRaisesRegex(UserError, 'Masa PPN 01/2047'), self.cr.savepoint():
+                action()
+            self.assertEqual(inv.state, 'posted')
+        jan.action_reopen()
+        inv.button_draft()
+        self.assertEqual(inv.state, 'draft')
+
+    def test_46_uncredited_bill_can_still_be_corrected(self):
+        bill, jan = self._closed_january(2048, fp=None)
+        bill.button_draft()
+        bill.ref = 'Dibetulkan'
+        bill.action_post()
+        self.assertEqual((bill.state, jan.state), ('posted', 'closed'))
+
+    def test_47_posted_document_cannot_slip_into_a_closed_period(self):
+        inv = self._invoice(10_000_000, date(2049, 2, 9), fp='04002500000000049')
+        jan = self._period(2049, 1)
+        self._close(jan)
+        with self.assertRaisesRegex(UserError, 'Masa PPN 01/2049'), self.cr.savepoint():
+            inv.clickerp_fp_date = date(2049, 1, 31)
+        bill = self._bill(self.v_npwp, [(1_000_000, None)], day=date(2049, 1, 15), taxes=self.tax_buy, fp='0100250000000049', credit='not_creditable')
+        with self.assertRaisesRegex(UserError, 'Masa PPN 01/2049'), self.cr.savepoint():
+            bill.clickerp_credit_status = 'creditable'
+
+    def test_48_guard_works_for_people_without_tax_access(self):
+        self._close(self._period(2050, 1))
+        clerk = self._user('penagih_uji', ['base.group_user', 'account.group_account_invoice'])
+        draft = self._bill(self.v_npwp, [(1_000_000, None)], day=date(2050, 1, 15), taxes=self.tax_buy, fp='0100250000000050', post=False)
+        with self.assertRaisesRegex(UserError, 'Masa PPN 01/2050'):
+            draft.with_user(clerk).action_post()
+
+    def test_49_closing_with_problems_needs_a_reason(self):
+        self._invoice(10_000_000, date(2051, 1, 9), fp='04002500000000051')
+        jan = self._period(2051, 1)
+        self.assertIs(jan.action_close(), True)      # tanpa masalah: langsung tertutup
+        self.assertEqual(jan.state, 'closed')
+        self._invoice(10_000_000, date(2051, 2, 9))
+        self._invoice(10_000_000, date(2051, 2, 10), partner=self.v_none)
+        feb = self._period(2051, 2)
+        action = feb.action_close()
+        self.assertEqual((feb.state, feb.move_id.id), ('draft', False))
+        wizard = self.env[action['res_model']].browse(action['res_id'])
+        self.assertEqual(wizard.issue_count, 2)
+        self.assertIn('2 × Nomor Faktur Pajak kosong', wizard.issue_summary)
+        self.assertIn('1 × Lawan transaksi tanpa NPWP/NIK', wizard.issue_summary)
+        Form(wizard).save()       # “Lihat Fakturnya” menyimpan dialognya dulu, jadi alasan yang masih kosong tidak boleh menahannya
+        self.assertEqual(self.env['clickerp.tax.vat.line'].search(wizard.action_view_issues()['domain']), feb.line_ids)
+        for reason in (False, '   '):
+            wizard.reason = reason
+            with self.assertRaisesRegex(UserError, 'alasan'):
+                wizard.action_confirm()
+        wizard.reason = 'Nomor menyusul dari Coretax'
+        wizard.action_confirm()
+        self.assertEqual((feb.state, feb.close_reason), ('closed', 'Nomor menyusul dari Coretax'))
+        self.assertIn('Nomor menyusul dari Coretax', str(feb.message_ids[:1].body))
+        feb.action_reopen()
+        self.assertFalse(feb.close_reason)
+        self.assertEqual(feb.action_close()['res_model'], wizard._name)     # ditanya lagi, bukan memakai alasan lama
 
     # ------------------------------------------------------------------ laporan
     def test_40_reports_and_exports(self):
