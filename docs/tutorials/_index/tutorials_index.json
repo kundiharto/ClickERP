@@ -3935,7 +3935,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Penerimaan yang belum divalidasi dan produknya wajib diperiksa.",
-   "last_verified_at": "2026-12-26",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Inventaris ▸ Operasi ▸ Transfer ▸ Penerimaan",
     "Mutu ▸ Kontrol ▸ Pemeriksaan Mutu",
@@ -4036,7 +4036,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Data latihan belum memuat nomor seri. Terima dan kirim satu produk berseri lebih dulu.",
-   "last_verified_at": "2026-12-26",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Barcode",
     "Inventaris ▸ Produk ▸ Nomor Seri / Lot"
@@ -4603,7 +4603,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Order di Shop Floor dengan saringan MO Siap menyala.",
-   "last_verified_at": "2026-12-26",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Manufaktur ▸ Operasi ▸ Shop Floor",
     "Manufaktur ▸ Operasi ▸ Order Produksi"
@@ -4639,7 +4639,7 @@
      "FRIC-SHF-02"
     ]
    },
-   "searchable_text": "prd l1 01 kerjakan perakitan dari layar bengkel sampai produksi ditutup operator perlu tahu urutan langkah mencatat waktu dan menyelesaikan uji wajib tanpa membuka banyak satu untuk memulai kerja mengikuti langkahnya mengisi menutup produksinya teknisi qc kalibrasi gudang logistik shop floor work order manufaktur operasi clickerp mrp shopfloor quality mutu dikerjakan oleh dibantu akhirnya bahannya dipakai saat ada yang siap harus sudah dikonfirmasi tersedia hasil akhir barang jadinya masuk stok perakitannya di kertas ditempel dinding waktunya dicatat buku diingat ingat unitnya dikemas baru ketahuan wajibnya terlewat kemasannya dibuka lagi tidak berapa jam pengerjaannya 1 buka bila muncul jendela aktifkan center centang tempat anda lalu klik konfirmasi 2 pilih tab kerjanya baca kartu jangan menekan mulai pada bukan milik latihan karena langsung berjalan nama panel kiri belum edit selesai ordernya penghitung 3 pertama validasi setelah layarnya berpindah ke berikutnya 4 isi ukur atau foto memintanya boleh dilewati dengan lewati 5 jeda berhenti istirahat kembali 6 semua tandai 7 ringkasan pekerjaannya berstatus tutup estafet bertambah serahkan beserta nomor serinya menahan pesannya menyebut mana tertinggal atas dipilih ganti dulu operatornya mengerjakan berbeda orang memakai pin memasukkannya supaya lain terisi izin saringan mo menyembunyikan lengkap matikan ingin melihat semuanya terjadi penyebab dilakukan tampil jadi tersaring saringannya benar kurang hubungi masih sesuai disebut dalam seri komponen salah ketik dikenal bisa tercatat sebagai pindai nomornya diketik cocokkan label sebelum menyimpan mesin alat rusak tengah perbaikan opsi minta perawatan tulis alatnya keterangan pakai blokir hasilnya cacat bahan bermasalah buat peringatan lupa terus sekarang beri supervisor jamnya dibetulkan diisi sebenarnya perkiraan"
+   "searchable_text": "prd l1 01 kerjakan perakitan dari layar bengkel sampai produksi ditutup operator perlu tahu urutan langkah mencatat waktu dan menyelesaikan uji wajib tanpa membuka banyak satu untuk memulai kerja mengikuti langkahnya mengisi menutup produksinya teknisi qc kalibrasi gudang logistik shop floor work order manufaktur operasi clickerp mrp shopfloor quality mutu dikerjakan oleh dibantu akhirnya bahannya dipakai saat ada yang siap harus sudah dikonfirmasi tersedia hasil akhir barang jadinya masuk stok perakitannya di kertas ditempel dinding waktunya dicatat buku diingat ingat unitnya dikemas baru ketahuan wajibnya terlewat kemasannya dibuka lagi tidak berapa jam pengerjaannya 1 buka bila muncul jendela aktifkan center centang tempat anda lalu klik konfirmasi 2 pilih tab kerjanya baca kartu jangan menekan mulai pada bukan milik latihan karena langsung berjalan nama panel kiri belum edit selesai ordernya penghitung 3 pertama validasi setelah layarnya berpindah ke berikutnya 4 isi ukur atau foto memintanya boleh dilewati dengan lewati 5 jeda berhenti istirahat kembali 6 semua tandai 7 ringkasan pekerjaannya berstatus tutup estafet bertambah serahkan beserta nomor serinya menahan pesannya menyebut mana tertinggal atas dipilih ganti dulu operatornya mengerjakan berbeda orang memakai pin memasukkannya supaya lain terisi izin saringan mo menyembunyikan lengkap matikan ingin melihat semuanya terjadi penyebab dilakukan tampil jadi tersaring saringannya benar kurang hubungi masih sesuai disebut dalam pesan komponen salah ketik barangnya diterima nomornya tetap tercatat sebagai pindai diketik keliru catat lot lepas mesin alat rusak tengah perbaikan opsi minta perawatan tulis alatnya keterangan pakai blokir bisa hasilnya cacat bahan bermasalah buat peringatan lupa terus sekarang beri supervisor jamnya dibetulkan diisi sebenarnya perkiraan"
   },
   {
    "id": "PRD-L2-01",
@@ -4706,15 +4706,14 @@
     }
    ],
    "friction": {
-    "friction_level": "high_friction",
+    "friction_level": "moderate",
     "current_step_count": 7,
     "automation_potential": "partial",
     "friction_refs": [
-     "FRIC-SHF-01",
-     "FRIC-SHF-04"
+     "FRIC-SHF-01"
     ]
    },
-   "searchable_text": "prd l2 01 catat nomor seri sensor dan unit jadi saat merakit bila bermasalah tim harus tahu mana yang memakainya pastikan terpasang sama dengan tercatat supaya memakai bisa ditemukan produksi perakitan teknisi qc kalibrasi gudang logistik rakit telusur shop floor komponen manufaktur operasi order clickerp mrp shopfloor stock inventaris dikerjakan oleh supervisor dibantu menyerahkan sensornya menguji unitnya dipakai panel atau punya sudah ada pelacakan menyala serta jadinya dilacak per hasil akhir setiap berapa pabrik mengumumkan satu itu di salah dari dua belas terkirim nomornya benar anda menghubungi pelanggan tidak membongkar kota 1 buka lalu selesai 2 baca tab itulah tempat pelacakannya 3 lihat kartunya jangan mengklik lot berlatih produksinya klik perincian pada baris dipesankan sistem ambil cocokkan labelnya perlu dicatat terpakai sendiri ditutup 4 lain lagi ganti barisnya simpan jumlahnya tetap 5 kerjakan perakitannya seperti biasa 6 registrasi tulis untuk 7 tempel label sebelum pindah meja tutup estafet minta sesuai bukan sembarang tipe ke serahkan ujinya menyebut memesankan begitu stoknya tersedia dipotong menambah mengganti gunakan hanya belum boleh sekali ditolak tanpa membuatkan urut tentu terjadi penyebab dilakukan padahal hapus pesan telah ditetapkan kembalikan dikenal muncul ketik baru dibuat peringatan pilih tetapi periksa sebelumnya kolom produknya administrator menyalakan mengatur ingin ini diumumkan ikuti lacak alat masuk kapan dikirim siapa lewat serinya help gdg l3 02 berjumlah ditempel asing daftar"
+   "searchable_text": "prd l2 01 catat nomor seri sensor dan unit jadi saat merakit bila bermasalah tim harus tahu mana yang memakainya pastikan terpasang sama dengan tercatat supaya memakai bisa ditemukan produksi perakitan teknisi qc kalibrasi gudang logistik rakit telusur shop floor komponen manufaktur operasi order clickerp mrp shopfloor stock inventaris dikerjakan oleh supervisor dibantu menyerahkan sensornya menguji unitnya dipakai panel atau punya sudah ada pelacakan menyala serta jadinya dilacak per hasil akhir setiap berapa pabrik mengumumkan satu itu di salah dari dua belas terkirim nomornya benar anda menghubungi pelanggan tidak membongkar kota 1 buka lalu selesai 2 baca tab itulah tempat pelacakannya 3 lihat kartunya jangan mengklik lot berlatih kartu pekerjaannya bagian tertulis dipesankan ambil cocokkan labelnya perlu dicatat terpakai sendiri produksinya ditutup 4 lain klik pindai dipasang simpan dilepas otomatis 5 kerjakan perakitannya seperti biasa 6 registrasi pada tulis baris untuk 7 tempel label sebelum pindah meja tutup estafet minta sesuai bukan sembarang tipe ke serahkan ujinya menyebut sistem memesankan begitu stoknya tersedia dipotong mengganti menambah menggantikan mencatat kali mengubah jumlahnya kelebihan ditolak kebutuhannya lengkap lepas dulu keliru catatan hanya boleh sekali tanpa membuatkan urut belum tentu terjadi penyebab dilakukan ternyata samping pesan memang lebih banyak opsi tambah stok ketik diterima tetap lagi muncul peringatan konsumsi jumlah berbeda kebutuhan misalnya ditambah lewat perincian konfirmasi buang perbaiki barisnya telah ditetapkan periksa sebelumnya kolom produknya administrator menyalakan mengatur ingin ini diumumkan ikuti lacak alat masuk kapan dikirim siapa serinya help gdg l3 02 berjumlah ditempel asing daftar"
   },
   {
    "id": "PRD-L3-01",
@@ -4753,7 +4752,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Order produksi yang sudah dikonfirmasi dan memuat work order. Bila tidak ada, buat satu untuk jumlah kecil.",
-   "last_verified_at": "2026-12-26",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Manufaktur ▸ Operasi ▸ Shop Floor",
     "Manufaktur ▸ Laporan ▸ Panel Kontrol",
@@ -4910,7 +4909,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Order produksi berstatus selesai yang produk jadinya masih ada di stok.",
-   "last_verified_at": "2026-12-26",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Manufaktur ▸ Operasi ▸ Order Pembongkaran",
     "Manufaktur ▸ Operasi ▸ Pembuangan"
@@ -8533,7 +8532,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Pengiriman alat kualitas air yang sudah selesai dan difakturkan, dengan barang yang dibeli lewat order pembelian.",
-   "last_verified_at": "2026-12-26",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Inventaris ▸ Operasi ▸ Transfer ▸ Pengiriman",
     "Inventaris ▸ Operasi ▸ Transfer ▸ Penerimaan",

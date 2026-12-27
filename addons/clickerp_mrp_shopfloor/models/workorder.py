@@ -162,6 +162,9 @@ class MrpWorkorder(models.Model):
             'id': m.id, 'product': m.product_id.display_name, 'qty': m.product_uom_qty, 'uom': m.uom_id.name,
             'picked': m.quantity if m.picked else 0.0, 'tracking': m.has_tracking or '',
             'lots': m.move_line_ids.lot_id.mapped('name'),
+            'recorded': [{'lot': l.lot_id.name, 'qty': m._sf_sum(l)} for l in m._sf_recorded_lines()],
+            'reserved': (m.move_line_ids - m._sf_recorded_lines()).lot_id.mapped('name'),
+            'need': m._sf_need(), 'open': max(m._sf_need() - m._sf_sum(m._sf_recorded_lines()), 0),
         } for m in moves.filtered(lambda m: m.state != 'cancel')]
 
     @api.model
@@ -240,30 +243,73 @@ class MrpWorkorder(models.Model):
         lot = Lot.search([('name', '=', name), ('product_id', '=', product.id), ('company_id', 'in', (self.company_id.id, False))], limit=1)
         return lot or Lot.create({'name': name, 'product_id': product.id, 'company_id': self.company_id.id})
 
-    def sf_register_component(self, move_id, lot_name, qty):
-        """Catat lot/serial komponen yang dipakai (Register Quantity/Lot)."""
+    def _sf_tracked_move(self, move_id):
         self.ensure_one()
+        self._sf_check_open()
         move = self.env['stock.move'].browse(move_id).exists()
         if not move or move.raw_material_production_id != self.production_id:
             raise UserError(self.env._('Komponen bukan bagian dari pesanan produksi ini.'))
         if move.has_tracking not in ('lot', 'serial'):
             raise UserError(self.env._('Komponen ini tidak dilacak per lot/serial.'))
+        return move
+
+    def sf_register_component(self, move_id, lot_name, qty):
+        """Catat nomor yang benar-benar dipasang. Nomor itu menggantikan yang dipesankan, dan jumlahnya ditetapkan, bukan ditambahkan."""
+        move = self._sf_tracked_move(move_id)
         if move.has_tracking == 'serial' and qty != 1:
             raise UserError(self.env._('Nomor serial hanya boleh berjumlah 1.'))
         if qty <= 0:
             raise UserError(self.env._('Jumlah harus lebih dari nol.'))
         lot = self._sf_get_lot(move.product_id, lot_name)
-        line = move.move_line_ids.filtered(lambda l: l.lot_id == lot)[:1]
+        source = move._sf_source(lot)
+        recorded = move._sf_recorded_lines()
+        own = recorded.filtered(lambda l: l.lot_id == lot)
+        others = move._sf_sum(recorded - own)
+        need = move._sf_need()
+        if move.uom_id.compare(others + qty, need) > 0:
+            raise UserError(self.env._(
+                '%(p)s hanya perlu %(need)g %(uom)s dan sudah tercatat %(have)g: %(lots)s. Bila ada yang keliru, lepas dulu nomornya. '
+                'Bila memang memakai lebih banyak, pakai Tambah Komponen.',
+                p=move.product_id.display_name, need=need, uom=move.uom_id.name, have=others, lots=', '.join((recorded - own).lot_id.mapped('name')) or '-'))
+        before = move.move_line_ids.lot_id
+        line = own[:1] or move.move_line_ids.filtered(lambda l: l.lot_id == lot)[:1]
+        (own - line).unlink()
         if line:
-            line.write({'quantity': line.quantity + qty, 'picked': True})
+            line.write({'quantity': move.uom_id._compute_quantity(qty, line.uom_id, round=False), 'picked': True, 'sf_recorded': True})
         else:
             self.env['stock.move.line'].create({
-                'move_id': move.id, 'product_id': move.product_id.id, 'lot_id': lot.id, 'quantity': qty,
-                'picked': True, 'location_id': move.location_id.id, 'location_dest_id': move.location_dest_id.id,
-                'company_id': move.company_id.id,
+                'move_id': move.id, 'product_id': move.product_id.id, 'lot_id': lot.id, 'quantity': qty, 'uom_id': move.uom_id.id,
+                'picked': True, 'sf_recorded': True, 'location_id': (source.location_id or move.location_id).id, 'location_dest_id': move.location_dest_id.id,
+                'package_id': source.package_id.id, 'owner_id': source.owner_id.id, 'company_id': move.company_id.id,
             })
-        move.picked = True
+        move._sf_align()
+        if not own:
+            gone = ', '.join((before - move.move_line_ids.lot_id).mapped('name'))
+            self.production_id.message_post(body=self.env._('%(p)s: nomor %(lot)s dicatat, menggantikan %(old)s.', p=move.product_id.display_name, lot=lot.name, old=gone) if gone
+                                            else self.env._('%(p)s: nomor %(lot)s dicatat.', p=move.product_id.display_name, lot=lot.name))
+        warning = '' if source else self.env._('Nomor %s tidak ada di stok. Cocokkan dengan labelnya; bila keliru, lepas lalu catat lagi.', lot.name)
+        return {'warning': warning}
+
+    def sf_release_component(self, move_id, lot_name):
+        """Lepas nomor yang keliru dicatat; tempatnya kembali diisi nomor yang dipesankan dari stok."""
+        move = self._sf_tracked_move(move_id)
+        lines = move._sf_recorded_lines().filtered(lambda l: l.lot_id.name == lot_name)
+        if not lines:
+            raise UserError(self.env._('Nomor %s belum dicatat di komponen ini.', lot_name))
+        lines.unlink()
+        move._sf_align()
+        self.production_id.message_post(body=self.env._('%(p)s: nomor %(lot)s dilepas.', p=move.product_id.display_name, lot=lot_name))
         return True
+
+    def _sf_align_components(self):
+        """Sesuaikan komponen bernomor setelah jumlah dikerjakan berubah."""
+        moves = self.production_id.move_raw_ids.filtered(lambda m: m._sf_recorded_lines())
+        for move in moves:
+            have, need = move._sf_sum(move._sf_recorded_lines()), move._sf_need()
+            if move.uom_id.compare(have, need) > 0:
+                raise UserError(self.env._('%(p)s sudah tercatat %(have)g, padahal hanya perlu %(need)g untuk jumlah yang dikerjakan. Lepas dulu nomor yang tidak dipasang: %(lots)s.',
+                                           p=move.product_id.display_name, have=have, need=need, lots=', '.join(move._sf_recorded_lines().lot_id.mapped('name'))))
+        moves._sf_align()
 
     def sf_log_note(self, note):
         self.ensure_one()
@@ -324,6 +370,7 @@ class MrpWorkorder(models.Model):
                 self.blocked_by_workorder_ids.filtered(lambda w: w.state not in ('done', 'cancel')).mapped('name')) or self.blocked_reason or '-'))
         self.blocked_reason = False
         self.button_start()
+        self._sf_align_components()
         entry = self.time_ids.filtered(lambda t: not t.date_end and t.user_id == self.env.user and not t.employee_id)
         if emp and entry:
             entry.write({'employee_id': emp.id, 'description': self.env._('Waktu kerja: %s', emp.name)})
@@ -339,6 +386,7 @@ class MrpWorkorder(models.Model):
         if qty < 0:
             raise UserError(self.env._('Jumlah tidak boleh negatif.'))
         self.qty_producing = qty
+        self._sf_align_components()
         return self.sf_detail()
 
     def sf_step(self, result_id, action, value=None, note=None, employee_id=False, pin='', photo=None):
@@ -393,7 +441,9 @@ class MrpWorkorder(models.Model):
     def sf_close_mo(self):
         self.ensure_one()
         mo = self.production_id
-        res = mo.with_context(skip_consumption=True).button_mark_done()
+        # Komponen bernomor yang jumlahnya berbeda dari kebutuhan, misalnya ditambah di Perincian karena yang pertama rusak: tanyakan, jangan diubah diam-diam.
+        odd = mo.move_raw_ids.filtered(lambda m: m._sf_recorded_lines() and m.uom_id.compare(m._sf_sum(m.move_line_ids), m._sf_need()))
+        res = mo.with_context(skip_consumption=not odd).button_mark_done()
         return res if isinstance(res, dict) else True
 
     def sf_step_image(self, step_id):
@@ -440,4 +490,5 @@ class MrpProduction(models.Model):
         self.lot_producing_ids = [(6, 0, lots.ids)]
         if tracking == 'serial':
             self.qty_producing = len(lots)
+            self.workorder_ids[:1]._sf_align_components()
         return lots.mapped('name')

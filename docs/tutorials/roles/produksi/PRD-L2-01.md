@@ -24,13 +24,14 @@ visibility: role_restricted
 status: verified
 sandbox_anchor: "Manufaktur ▸ Operasi ▸ Order Produksi. Buka satu order yang sudah selesai dan baca tab Komponen. Sensor di data latihan belum dilacak per nomor seri."
 last_verified_at: "2026-12-27"
-friction_level: high_friction
+friction_level: moderate
 current_step_count: 7
 automation_potential: partial
-friction_refs: [FRIC-SHF-01, FRIC-SHF-04]
+friction_refs: [FRIC-SHF-01]
 key_buttons: ["Catat Lot"]
 evidence_files:
   - addons/clickerp_mrp_shopfloor/models/workorder.py
+  - addons/clickerp_mrp_shopfloor/models/component.py
   - addons/clickerp_mrp_shopfloor/static/src/shopfloor.xml
 ---
 
@@ -58,11 +59,11 @@ Bila nomornya tercatat benar, Anda menghubungi satu pelanggan. Bila tidak, Anda 
 
 ## 4. Langkah Penyelesaian & Titik Estafet
 
-1. Buka order produksinya, lalu klik **Perincian** pada baris sensor. Baca nomor seri yang sudah dipesankan sistem.
+1. Buka **Shop Floor**, lalu buka kartu pekerjaannya. Di bagian **Komponen** tertulis nomor sensor yang dipesankan.
 2. Ambil sensor dengan nomor yang sama dari gudang, dan cocokkan dengan labelnya.
 3. Bila nomornya sama, tidak ada yang perlu dicatat. Sensor itu terpakai sendiri saat produksinya ditutup.
-4. Bila Anda memakai sensor lain, buka **Perincian** lagi, ganti barisnya dengan nomor yang benar, lalu klik **Simpan**. Jumlahnya harus tetap 1.
-5. Buka **Shop Floor** dan kerjakan perakitannya seperti biasa.
+4. Bila Anda memakai sensor lain, klik **Catat Lot**, pindai nomor yang benar-benar dipasang, lalu klik **Simpan**. Nomor yang dipesankan dilepas otomatis.
+5. Kerjakan perakitannya seperti biasa.
 6. Klik **Registrasi Produksi** pada kartunya, lalu tulis satu nomor seri per baris untuk unit jadinya.
 7. Tempel label nomor unit sebelum unitnya pindah meja, lalu tutup produksinya.
 
@@ -73,7 +74,9 @@ Bila nomornya tercatat benar, Anda menghubungi satu pelanggan. Bila tidak, Anda 
 ## 5. Aturan & Guardrail di Balik Layar
 
 - **Sistem memesankan satu sensor per unit** begitu stoknya tersedia. Nomor itulah yang dipotong saat produksi ditutup.
-- **Catat Lot menambah, bukan mengganti.** Gunakan hanya bila sensornya belum punya nomor yang dipesankan.
+- **Catat Lot mengganti, bukan menambah.** Nomor yang Anda catat menggantikan nomor yang dipesankan, dan mencatat nomor yang sama dua kali tidak mengubah jumlahnya.
+- **Kelebihan ditolak.** Bila kebutuhannya sudah lengkap, lepas dulu nomor yang keliru.
+- **Setiap nomor yang dicatat atau dilepas tertulis** di catatan order produksinya.
 - **Satu nomor seri hanya boleh dipakai sekali.** Sensor yang sudah terpasang di unit lain ditolak.
 - **Tanpa nomor unit, sistem membuatkan nomor urut** saat produksi ditutup, dan nomor itu belum tentu sama dengan labelnya.
 
@@ -81,16 +84,17 @@ Bila nomornya tercatat benar, Anda menghubungi satu pelanggan. Bila tidak, Anda 
 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
-| Dua sensor tercatat untuk satu unit | **Catat Lot** dipakai padahal sudah ada nomor yang dipesankan | Sebelum produksi ditutup, buka **Perincian** dan hapus baris yang tidak terpasang |
-| Pesan "Nomor seri telah ditetapkan" dan jumlahnya 2 | Nomor yang sudah dipesankan dicatat sekali lagi | Kembalikan jumlahnya ke 1 di **Perincian** |
-| Nomor yang tidak dikenal muncul | Salah ketik di **Catat Lot**. Nomor baru dibuat tanpa peringatan | Hapus barisnya, lalu pilih nomor yang benar di **Perincian** |
-| Pesan yang sama, tetapi jumlahnya 1 | Nomor itu sudah tercatat di unit lain | Baca labelnya sekali lagi. Bila benar, periksa unit sebelumnya |
+| Nomor yang dicatat ternyata keliru | Salah ambil atau salah pindai | Klik **Catat Lot**, klik **Lepas** di samping nomornya, lalu catat yang benar |
+| Pesan "hanya perlu … dan sudah tercatat …" | Kebutuhannya sudah lengkap | Lepas nomor yang tidak dipasang. Bila memang memakai lebih banyak, buka **Opsi ▸ Tambah Komponen** |
+| Pesan "tidak ada di stok" | Salah ketik, atau sensornya belum diterima di gudang. Nomornya tetap tercatat | Cocokkan dengan labelnya. Bila keliru, klik **Lepas** lalu catat lagi |
+| Muncul **Peringatan Konsumsi** saat produksi ditutup | Jumlah sensor berbeda dari kebutuhan, misalnya ditambah lewat **Perincian** | Bila memang terpakai, klik **Konfirmasi**. Bila tidak, klik **Buang** dan perbaiki barisnya di **Perincian** |
+| Pesan "Nomor seri telah ditetapkan" | Nomor itu sudah tercatat di unit lain | Baca labelnya sekali lagi. Bila benar, periksa unit sebelumnya |
 | Kolom nomor seri tidak ada | Pelacakannya belum menyala, atau produknya belum dilacak | Minta Administrator menyalakan **Nomor Seri & Lot**, dan Gudang mengatur produknya |
 | Ingin tahu unit mana yang memakai sensor ini | Sensornya diumumkan bermasalah | Ikuti [Lacak alat ini masuk kapan dan dikirim ke siapa lewat nomor serinya](/help/GDG-L3-02) |
 
 ## 7. Checklist Selesai dengan Benar
 
 - [ ] Setiap baris sensor berjumlah 1 per unit.
-- [ ] Nomor di **Perincian** sama dengan label sensornya.
+- [ ] Nomor yang tertulis **terpasang** atau **dipesankan** di kartunya sama dengan label sensornya.
 - [ ] Nomor unit jadi sama dengan label yang ditempel.
 - [ ] Tidak ada nomor asing di daftar nomor seri.

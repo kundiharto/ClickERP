@@ -46,7 +46,7 @@ Jangan menekan **Mulai** pada order yang bukan milik latihan Anda, karena waktun
 |---|---|---|
 | Ordernya tidak tampil | Bahannya belum lengkap, jadi tersaring oleh **MO Siap** | Matikan saringannya. Bila benar kurang, hubungi Gudang |
 | "Masih ada langkah wajib yang belum selesai/sesuai" | Ada uji atau foto yang terlewat | Buka langkah yang disebut dalam pesannya |
-| Nomor seri komponen salah ketik | Nomor yang belum dikenal bisa langsung tercatat sebagai nomor baru | Pindai nomornya, jangan diketik. Cocokkan dengan label sebelum menyimpan |
+| Pesan "tidak ada di stok" saat mencatat nomor komponen | Salah ketik, atau barangnya belum diterima. Nomornya tetap tercatat sebagai nomor baru | Pindai nomornya, jangan diketik. Bila keliru, klik **Catat Lot**, **Lepas**, lalu catat yang benar |
 | Mesin atau alat rusak di tengah kerja | Perlu perbaikan | Klik **Opsi**, lalu **Minta Perawatan**. Tulis nama alatnya di keterangan. Pakai **Blokir** bila tempat kerjanya tidak bisa dipakai |
 | Hasilnya cacat | Bahan atau perakitannya bermasalah | Klik **Opsi**, lalu **Buat Peringatan Mutu** |
 | Lupa menekan **Jeda** | Waktunya terus berjalan | Klik **Jeda** sekarang, lalu beri tahu supervisor supaya jamnya dibetulkan |

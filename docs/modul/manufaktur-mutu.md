@@ -30,10 +30,13 @@ Merencanakan, mengerjakan, dan mengawasi produksi. Untuk pemindaian stok, lihat 
 - Instruksi kerja bertahap
 - Timer dan pencatatan hasil
 - Langkah dapat disalin dari operasi lain
+- **Catat Lot** untuk komponen bernomor seri atau lot: nomor yang dipasang menggantikan nomor yang dipesankan, jadi stok berkurang tepat sebanyak yang dipakai. Nomor yang keliru bisa dilepas selama produksi belum ditutup
 
 **Batasan saat ini**
 
 - Pemindaian memakai alat pemindai, belum kamera ponsel.
+- Nomor komponen yang tidak ada di stok diberi peringatan, tetapi tetap tercatat.
+- Catat Lot baru diuji dengan data contoh, belum dengan produksi nyata.
 
 ## Jadwal produksi
 

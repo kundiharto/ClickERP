@@ -27,7 +27,7 @@ required_permissions: [mrp.group_mrp_user, stock.group_stock_user, purchase.grou
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Order produksi yang sudah dikonfirmasi dan memuat work order. Bila tidak ada, buat satu untuk jumlah kecil."
-last_verified_at: "2026-12-26"
+last_verified_at: "2026-12-27"
 friction_level: high_friction
 current_step_count: 7
 automation_potential: partial

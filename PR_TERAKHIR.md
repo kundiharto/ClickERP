@@ -1,3 +1,16 @@
+# PR_TERAKHIR — Catat Lot memotong tepat sebanyak yang dipasang (`clickerp_mrp_shopfloor`)
+
+- **Mengganti, bukan menambah.** Nomor yang dicatat operator menggantikan nomor yang dipesankan. Mencatat nomor yang sama berulang kali tidak mengubah jumlahnya.
+- **Lepas.** Nomor yang keliru bisa dilepas selama produksi belum ditutup. Kelebihan ditolak dengan pesan yang menyebut nomor yang sudah tercatat.
+- **Kartu dan jendelanya** membedakan nomor yang terpasang dari yang dipesankan. Nomor yang dipesankan cukup diklik, dan isian jumlah tidak lagi tampil untuk nomor seri.
+- **Jumlah dikerjakan** yang lebih kecil dari nomor yang sudah tercatat ditolak, dan angkanya kembali seperti semula.
+- **Penutupan.** Bila jumlah komponen bernomor berbeda dari kebutuhan, misalnya ditambah lewat Perincian, sistem bertanya dulu.
+- **Hasil tes:** 15 tes baru. Bersama tes lama Shop Floor, panel produksi, mutu, dan standar panduan: 87 lulus, 0 gagal, di salinan data simulasi. `validate`, `tinjau --ketat`, dan `periksa_readme.py` lulus.
+- **Dicoba di layar** sebagai Supervisor Produksi di salinan data simulasi dengan produk contoh: catat, lepas, salah ketik, tiga kiriman bersamaan, dan penutupan. Stok akhirnya cocok.
+- **Belum diuji:** produksi nyata. Data simulasi belum punya komponen bernomor seri.
+- **Batasan:** nomor yang tidak ada di stok hanya diperingatkan, belum ditolak. Produksi yang sudah ditutup tidak diperbaiki.
+- **Pemasangan:** cadangkan database, lalu `-u clickerp_mrp_shopfloor,clickerp_help` dan mulai ulang server. Tidak ada migrasi.
+
 # PR_TERAKHIR — Langganan hanya menagih masa yang dilayani (`clickerp_subscriptions`)
 
 - **Tagih Sekarang.** Periode yang sudah dimulai langsung ditagih. Yang belum dimulai ditanyakan dulu, lengkap dengan periode dan jumlah termasuk pajak. Tiga klik bersamaan menghasilkan satu faktur.

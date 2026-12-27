@@ -118,7 +118,7 @@
                                 <div class="sf_rows sf_comps" t-if="c.components.length">
                                     <div class="sf_sub">Komponen</div>
                                     <div t-foreach="c.components" t-as="cp" t-key="cp.id" class="sf_row sf_comp">
-                                        <span class="flex-grow-1"><t t-out="cp.product"/> <span class="text-muted small" t-if="cp.lots.length">· lot <t t-out="cp.lots.join(', ')"/></span></span>
+                                        <span class="flex-grow-1"><t t-out="cp.product"/> <span class="small text-success" t-if="cp.recorded.length"> · terpasang <t t-out="this.recordedText(cp)"/></span><span class="text-muted small" t-if="cp.reserved.length"> · dipesankan <t t-out="cp.reserved.join(', ')"/></span></span>
                                         <span class="small text-muted"><t t-out="cp.qty"/> <t t-out="cp.uom"/></span>
                                         <button t-if="cp.tracking" class="btn btn-sm btn-outline-primary" t-on-click="() => this.openForm('complot', {card: c, comp: cp})">Catat Lot</button>
                                     </div>
@@ -276,12 +276,29 @@
                         <textarea class="form-control mb-3" rows="4" placeholder="Nomor lot/serial" t-model.proxy="fm.lots"/>
                     </t>
                     <t t-if="fm.kind === 'complot'">
-                        <div class="fw-bold mb-2" t-out="fm.comp.product"/>
-                        <input class="form-control mb-2" placeholder="Nomor lot/serial (boleh dipindai)" t-model.proxy="fm.lot"/>
-                        <label class="small text-muted">Jumlah</label>
-                        <input type="number" step="any" class="form-control mb-3" t-model.proxy="fm.qty"/>
+                        <t t-set="comp" t-value="this.formComp"/>
+                        <div class="fw-bold mb-2"><t t-out="comp.product"/> <span class="text-muted small">perlu <t t-out="comp.need"/> <t t-out="comp.uom"/></span></div>
+                        <div class="sf_lots mb-2" t-if="comp.recorded.length">
+                            <div class="small text-muted">Sudah tercatat terpasang</div>
+                            <div t-foreach="comp.recorded" t-as="rec" t-key="rec.lot" class="d-flex align-items-center gap-2">
+                                <span class="flex-grow-1"><t t-out="rec.lot"/> <span class="text-muted small" t-if="comp.tracking === 'lot'">(<t t-out="rec.qty"/> <t t-out="comp.uom"/>)</span></span>
+                                <button class="btn btn-sm btn-link" t-att-disabled="this.state.busy" t-on-click="() => this.releaseLot(fm, rec.lot)">Lepas</button>
+                            </div>
+                        </div>
+                        <t t-if="comp.open or comp.tracking === 'lot'">
+                            <div class="small text-muted mb-1" t-if="comp.reserved.length">Dipesankan dari gudang. Pilih bila ini yang dipasang, atau tulis nomor lain; nomor lama dilepas otomatis.</div>
+                            <div class="d-flex flex-wrap gap-1 mb-2" t-if="comp.reserved.length">
+                                <button t-foreach="comp.reserved" t-as="name" t-key="name" class="btn btn-sm" t-att-class="fm.lot === name ? 'btn-primary' : 'btn-outline-secondary'" t-on-click="() => this.pickLot(fm, name)" t-out="name"/>
+                            </div>
+                            <input class="form-control mb-2" placeholder="Nomor lot/serial (boleh dipindai)" t-model.proxy="fm.lot"/>
+                            <t t-if="comp.tracking === 'lot'">
+                                <label class="small text-muted">Jumlah seluruhnya dari lot ini</label>
+                                <input type="number" step="any" class="form-control mb-3" t-model.proxy="fm.qty"/>
+                            </t>
+                        </t>
+                        <div class="small mb-3" t-else="">Kebutuhannya sudah lengkap. Bila ada nomor yang keliru, klik <b>Lepas</b> lalu catat yang benar.</div>
                     </t>
-                    <div class="sf_dlg_foot"><button class="btn btn-light" t-on-click="this.closeForm">Batal</button><button class="btn btn-primary" t-att-disabled="this.state.busy" t-on-click="this.submitForm">Simpan</button></div>
+                    <div class="sf_dlg_foot"><button class="btn btn-light" t-on-click="this.closeForm" t-out="this.formClosed ? 'Tutup' : 'Batal'"/><button t-if="!this.formClosed" class="btn btn-primary" t-att-disabled="this.state.busy" t-on-click="this.submitForm">Simpan</button></div>
                 </div>
             </div>
 

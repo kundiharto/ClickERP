@@ -31,7 +31,7 @@ required_permissions: [stock.group_stock_user, clickerp_quality.group_quality_us
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Penerimaan yang belum divalidasi dan produknya wajib diperiksa."
-last_verified_at: "2026-12-26"
+last_verified_at: "2026-12-27"
 friction_level: high_friction
 current_step_count: 6
 automation_potential: partial

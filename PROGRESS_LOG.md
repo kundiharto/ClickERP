@@ -256,6 +256,15 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - **Migrasi:** satu kolom baru (`paid_with_id`), tanpa skrip.
 - **Pelajaran:** field hitung di jendela yang belum tersimpan menerima rekaman sementara; gabungannya dengan hasil pencarian terhitung dua kali, jadi pakai `_origin` dan uji lewat `Form`. Status penerimaan dihitung ulang saat ada pembuangan, jadi jangan dijadikan syarat.
 
+## 2026-12-27 — Catat Lot mengganti nomor yang dipesankan, branch `fix/catat-lot-sensor`
+
+- `clickerp_mrp_shopfloor` 20.0.0.2.0: `models/component.py` menambah `sf_recorded` di `stock.move.line` (nomor dicatat operator) dan `_sf_align` di `stock.move`. `sf_register_component` menetapkan jumlah, bukan menambah; `sf_release_component` melepas nomor yang keliru.
+- Stok berkurang dari rak tempat nomornya tersimpan, bukan selalu dari lokasi induk.
+- Saat ditutup, komponen bernomor yang jumlahnya berbeda dari kebutuhan ditanyakan lewat jendela pemakaian bawaan, tidak diubah sendiri.
+- Tes `test_component_lots.py` (15).
+- **Migrasi:** satu kolom baru, tanpa skrip.
+- **Pelajaran:** `picked` tidak membedakan nomor yang dicatat orang dari nomor yang dipesankan sistem, dan inti berhenti menyesuaikan jumlah begitu satu baris ditandai. Penyesuaian otomatis juga bisa menghapus isian tangan; bila ragu, tanyakan.
+
 ## 2026-12-27 — Langganan hanya menagih masa yang dilayani, branch `fix/tagihan-langganan`
 
 - `clickerp_subscriptions` 20.0.0.3.0: `_sub_period` dan `_sub_period_amount` dipakai bersama oleh faktur dan jendela konfirmasi, jadi jumlahnya tidak bisa berbeda. Wizard `clickerp.subscription.invoice.wizard` dan `clickerp.subscription.resume.wizard`.

@@ -1391,7 +1391,7 @@
   }
  },
  "E2E-L3-04": {
-  "verified_at": "2026-12-26",
+  "verified_at": "2026-12-27",
   "screens": {
    "account.menu_action_move_in_refund_type": {
     "menu_path": "Keuangan & Akuntansi ▸ Vendor ▸ Pengembalian",
@@ -1570,7 +1570,7 @@
   "files": {
    "addons/clickerp_helpdesk/models/ticket.py": "689de1a2c2e0dbd0",
    "addons/clickerp_quality/models/quarantine.py": "1b987782dbe141ab",
-   "docs/modul/manufaktur-mutu.md": "9886430fd4ca1698"
+   "docs/modul/manufaktur-mutu.md": "2263bbf948e8f4c7"
   }
  },
  "E2E-L3-05": {
@@ -3102,7 +3102,7 @@
   }
  },
  "GDG-L3-01": {
-  "verified_at": "2026-12-26",
+  "verified_at": "2026-12-27",
   "screens": {
    "clickerp_quality.menu_quality_alert": {
     "menu_path": "Mutu ▸ Kontrol ▸ Peringatan Mutu",
@@ -3217,11 +3217,11 @@
   },
   "files": {
    "addons/clickerp_quality/models/quarantine.py": "1b987782dbe141ab",
-   "docs/modul/manufaktur-mutu.md": "9886430fd4ca1698"
+   "docs/modul/manufaktur-mutu.md": "2263bbf948e8f4c7"
   }
  },
  "GDG-L3-02": {
-  "verified_at": "2026-12-26",
+  "verified_at": "2026-12-27",
   "screens": {
    "clickerp_barcode.menu_barcode_root": {
     "menu_path": "Barcode",
@@ -3242,7 +3242,7 @@
   },
   "files": {
    "addons/clickerp_barcode/__manifest__.py": "2661b94a9cc31f45",
-   "docs/modul/manufaktur-mutu.md": "9886430fd4ca1698"
+   "docs/modul/manufaktur-mutu.md": "2263bbf948e8f4c7"
   }
  },
  "HRG-L1-02": {
@@ -5097,7 +5097,7 @@
   }
  },
  "PRD-L1-01": {
-  "verified_at": "2026-12-26",
+  "verified_at": "2026-12-27",
   "screens": {
    "clickerp_mrp_shopfloor.menu_clickerp_shopfloor": {
     "menu_path": "Manufaktur ▸ Operasi ▸ Shop Floor",
@@ -5167,9 +5167,9 @@
    }
   },
   "files": {
-   "addons/clickerp_mrp_shopfloor/models/workorder.py": "f7ed42c2c74bebd9",
-   "addons/clickerp_mrp_shopfloor/static/src/shopfloor.js": "23e84c426b991746",
-   "addons/clickerp_mrp_shopfloor/static/src/shopfloor.xml": "eff8dfdae8e97382"
+   "addons/clickerp_mrp_shopfloor/models/workorder.py": "b4d5ce9fe5dfb9f3",
+   "addons/clickerp_mrp_shopfloor/static/src/shopfloor.js": "6b77af58854043e7",
+   "addons/clickerp_mrp_shopfloor/static/src/shopfloor.xml": "c4403a51454c3fe7"
   }
  },
  "PRD-L2-01": {
@@ -5243,12 +5243,13 @@
    }
   },
   "files": {
-   "addons/clickerp_mrp_shopfloor/models/workorder.py": "f7ed42c2c74bebd9",
-   "addons/clickerp_mrp_shopfloor/static/src/shopfloor.xml": "eff8dfdae8e97382"
+   "addons/clickerp_mrp_shopfloor/models/component.py": "b4a77188bdfa9166",
+   "addons/clickerp_mrp_shopfloor/models/workorder.py": "b4d5ce9fe5dfb9f3",
+   "addons/clickerp_mrp_shopfloor/static/src/shopfloor.xml": "c4403a51454c3fe7"
   }
  },
  "PRD-L3-01": {
-  "verified_at": "2026-12-26",
+  "verified_at": "2026-12-27",
   "screens": {
    "clickerp_mrp_panel.menu_clickerp_mrp_panel": {
     "menu_path": "Manufaktur ▸ Laporan ▸ Panel Kontrol",
@@ -5338,8 +5339,8 @@
    }
   },
   "files": {
-   "addons/clickerp_mrp_shopfloor/models/workorder.py": "f7ed42c2c74bebd9",
-   "addons/clickerp_mrp_shopfloor/static/src/shopfloor.xml": "eff8dfdae8e97382"
+   "addons/clickerp_mrp_shopfloor/models/workorder.py": "b4d5ce9fe5dfb9f3",
+   "addons/clickerp_mrp_shopfloor/static/src/shopfloor.xml": "c4403a51454c3fe7"
   }
  },
  "PRD-L3-02": {
@@ -5405,7 +5406,7 @@
   }
  },
  "PRD-L3-03": {
-  "verified_at": "2026-12-26",
+  "verified_at": "2026-12-27",
   "screens": {
    "mrp.menu_mrp_scrap": {
     "menu_path": "Manufaktur ▸ Operasi ▸ Pembuangan",
@@ -5471,7 +5472,7 @@
    }
   },
   "files": {
-   "docs/modul/manufaktur-mutu.md": "9886430fd4ca1698"
+   "docs/modul/manufaktur-mutu.md": "2263bbf948e8f4c7"
   }
  },
  "PUR-L1-01": {

@@ -357,8 +357,11 @@ export class ShopFloor extends Component {
             this.notification.add(`${mo.name} ditutup.`, { type: "success" });
         }
     }
-    setQty(card, ev) {
-        return this.call("sf_set_qty", card.id, [parseFloat(ev.target.value) || 0]);
+    async setQty(card, ev) {
+        const input = ev.target;
+        if ((await this.call("sf_set_qty", card.id, [parseFloat(input.value) || 0])) === null) {
+            input.value = card.qty_producing;   // ditolak: kembalikan angkanya
+        }
     }
     toggleMenu(card, ev) {
         ev.stopPropagation();
@@ -498,8 +501,31 @@ export class ShopFloor extends Component {
             base.duration = String(Math.round(ctx.card.duration_expected));
         } else if (kind === "prodlot") {
             base.lots = (ctx.mo.lots || []).join("\n");
+        } else if (kind === "complot") {
+            base.qty = String(ctx.comp.open || ctx.comp.need);
         }
         this.state.fm = base;
+    }
+    // komponen di jendela Catat Lot dibaca dari kartu terbaru, supaya berubah begitu nomor dilepas
+    get formComp() {
+        const fm = this.state.fm;
+        const card = this.state.cards.find((c) => c.id === fm.card.id);
+        return (card && card.components.find((c) => c.id === fm.comp.id)) || fm.comp;
+    }
+    get formClosed() {
+        const fm = this.state.fm;
+        return fm.kind === "complot" && this.formComp.tracking === "serial" && !this.formComp.open;
+    }
+    recordedText(comp) {
+        return comp.recorded.map((r) => (comp.tracking === "lot" ? `${r.lot} (${r.qty} ${comp.uom})` : r.lot)).join(", ");
+    }
+    pickLot(fm, name) {
+        fm.lot = name;
+    }
+    async releaseLot(fm, name) {
+        if ((await this.call("sf_release_component", fm.card.id, [fm.comp.id, name])) !== null) {
+            this.notification.add(`Nomor ${name} dilepas.`, { type: "success" });
+        }
     }
     closeForm() {
         this.state.fm = null;
@@ -537,7 +563,12 @@ export class ShopFloor extends Component {
             const names = fm.lots.split(/[\n,;]+/).map((x) => x.trim()).filter(Boolean);
             res = await this.call("sf_register_lots", fm.mo.id, [names], "mrp.production");
         } else if (fm.kind === "complot") {
-            res = await this.call("sf_register_component", fm.card.id, [fm.comp.id, fm.lot, qty || 0]);
+            res = await this.call("sf_register_component", fm.card.id, [fm.comp.id, fm.lot, fm.comp.tracking === "serial" ? 1 : qty || 0]);
+            if (res && res.warning) {
+                this.state.fm = null;
+                this.notification.add(res.warning, { type: "warning", sticky: true });
+                return;
+            }
         }
         if (res !== null) {
             this.state.fm = null;
