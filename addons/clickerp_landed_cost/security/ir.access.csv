@@ -1,0 +1,12 @@
+id,name,model_id,group_id/id,operation,domain
+access_landed_cost_purchase_read,stock.landed.cost pembelian baca,stock.landed.cost,purchase.group_purchase_user,r,
+access_landed_cost_purchase,stock.landed.cost pembelian isi,stock.landed.cost,purchase.group_purchase_user,cud,"[('state', '=', 'draft')]"
+access_landed_cost_account,stock.landed.cost akuntan,stock.landed.cost,account.group_account_user,crud,
+access_landed_cost_readonly,stock.landed.cost baca akuntansi,stock.landed.cost,account.group_account_readonly,r,
+access_landed_line_purchase_read,stock.landed.cost.lines pembelian baca,stock.landed.cost.lines,purchase.group_purchase_user,r,
+access_landed_line_purchase,stock.landed.cost.lines pembelian isi,stock.landed.cost.lines,purchase.group_purchase_user,cud,"[('cost_id.state', '=', 'draft')]"
+access_landed_line_account,stock.landed.cost.lines akuntan,stock.landed.cost.lines,account.group_account_user,crud,
+access_landed_line_readonly,stock.landed.cost.lines baca akuntansi,stock.landed.cost.lines,account.group_account_readonly,r,
+access_landed_adjust_purchase,stock.valuation.adjustment.lines pembelian,stock.valuation.adjustment.lines,purchase.group_purchase_user,r,
+access_landed_adjust_readonly,stock.valuation.adjustment.lines akuntansi,stock.valuation.adjustment.lines,account.group_account_readonly,r,
+access_landed_line_company,stock.landed.cost.lines company,stock.landed.cost.lines,,crud,"[('cost_id.company_id', 'in', company_ids)]"

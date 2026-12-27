@@ -26,6 +26,7 @@
 | `clickerp_account_loan` | [Pinjaman](modul/keuangan.md#pinjaman) |
 | `clickerp_bank_import` | [Impor Mutasi Bank](modul/keuangan.md#impor-mutasi-bank) |
 | `clickerp_bank_reconcile` | [Rekonsiliasi Bank](modul/keuangan.md#rekonsiliasi-bank) |
+| `clickerp_landed_cost` | [Biaya Impor ke Nilai Stok](modul/keuangan.md#biaya-impor-ke-nilai-stok) |
 | `clickerp_payment_batch` | [Pembayaran Batch](modul/keuangan.md#pembayaran-batch) |
 | `clickerp_purchase_match` | [Pencocokan Tagihan Vendor](modul/keuangan.md#pencocokan-tagihan-vendor) |
 | `clickerp_currency_rate` | [Kurs Otomatis](modul/keuangan.md#kurs-otomatis) |
@@ -37,6 +38,7 @@
 | Modul | Dokumen |
 |---|---|
 | `clickerp_l10n_id_tax` | [Pajak Indonesia](pajak-indonesia.md) |
+| `clickerp_bank_tax` | [PPh yang Dipotong Pelanggan](pajak-indonesia.md#pph-yang-dipotong-pelanggan) |
 | `clickerp_payroll_id` | [Payroll Indonesia](modul/sdm.md#payroll-indonesia) |
 | `clickerp_address` | [Mesin Alamat](address-engine.md) |
 

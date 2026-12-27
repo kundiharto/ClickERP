@@ -27,7 +27,7 @@
                         <label class="clickerp_item d-flex align-items-center gap-2">
                             <input type="checkbox" t-att-checked="r.selected" t-on-change="() => this.togglePreview(r)"/>
                             <div class="flex-grow-1"><t t-out="r.date"/> · <t t-out="r.label"/> → <b t-out="r.target"/> <span class="small text-muted" t-out="r.why"/></div>
-                            <span t-if="r.confidence !== 'high'" class="badge text-bg-warning">Perlu dicek</span>
+                            <span t-if="r.confidence !== 'high'" class="badge flex-shrink-0 text-bg-warning">Perlu dicek</span>
                             <div class="text-end" t-out="this.fmt(r.amount)"/>
                         </label>
                     </t>
@@ -56,8 +56,8 @@
                                             <div t-out="line.label"/>
                                             <div t-foreach="line.counterparts" t-as="c" t-key="c.id" class="small text-muted">↳ <t t-out="c.name"/> · <t t-out="c.account"/> · <t t-out="this.fmt(Math.abs(c.balance))"/></div>
                                         </td>
-                                        <td><t t-out="line.partner"/> <span t-if="line.partner_unsure" class="badge text-bg-warning" title="Mitra ditebak dari nama pada mutasi, bukan dari nomor rekening">Cek mitra</span></td>
-                                        <td t-attf-class="text-end clickerp_amt {{line.amount &lt; 0 ? 'clickerp_neg' : ''}}"><t t-out="this.fmt(line.amount)"/></td>
+                                        <td><t t-out="line.partner"/> <span t-if="line.partner_unsure" class="badge flex-shrink-0 text-bg-warning" title="Mitra ditebak dari nama pada mutasi, bukan dari nomor rekening">Cek mitra</span></td>
+                                        <td t-attf-class="text-end clickerp_amt {{line.amount &lt; 0 ? 'clickerp_neg' : ''}}"><t t-out="this.fmt(line.transaction_amount ?? line.amount)"/><t t-if="line.foreign"> <t t-out="line.transaction_currency"/><div class="small text-muted"><t t-out="this.fmt(line.balance)"/> <t t-out="line.company_currency"/></div></t></td>
                                         <td class="text-end text-nowrap">
                                             <t t-if="line.is_reconciled">
                                                 <button class="btn btn-sm btn-outline-secondary" t-on-click="() => this.undo(line)" title="Hapus semua item lawan sehingga rekonsiliasi dibatalkan">Batalkan</button>
@@ -83,12 +83,28 @@
                                                     <t t-foreach="this.state.panel.batches" t-as="b" t-key="b.id">
                                                         <div class="clickerp_item d-flex align-items-center gap-2">
                                                             <div class="flex-grow-1"><b t-out="b.name"/> · <t t-out="b.count"/> pembayaran · <t t-out="b.date"/> <span class="small text-muted" t-out="b.why"/></div>
-                                                            <span t-if="b.confidence === 'high'" class="badge text-bg-success">Yakin</span>
-                                                            <span t-elif="b.confidence === 'low'" class="badge text-bg-warning">Perlu dicek</span>
+                                                            <span t-if="b.confidence === 'high'" class="badge flex-shrink-0 text-bg-success">Yakin</span>
+                                                            <span t-elif="b.confidence === 'low'" class="badge flex-shrink-0 text-bg-warning">Perlu dicek</span>
                                                             <div class="text-end" t-out="this.fmt(b.amount)"/>
                                                             <button class="btn btn-sm btn-outline-primary" t-on-click="() => this.applyBatch(line, b)">Cocokkan batch</button>
                                                         </div>
                                                     </t>
+                                                </t>
+                                                <t t-if="this.state.panel.combos.length">
+                                                    <div class="fw-semibold small mb-1">Transfer gabungan</div>
+                                                    <div t-if="this.state.panel.combosAmbiguous" class="small text-warning-emphasis mb-1">Ada lebih dari satu kemungkinan yang sama kuatnya. Tanyakan ke pelanggan bila ragu, lalu pilih salah satu.</div>
+                                                    <t t-foreach="this.state.panel.combos" t-as="c" t-key="c.key">
+                                                        <div t-attf-class="clickerp_item clickerp_combo d-flex align-items-center gap-2 {{this.state.panel.combo === c.key ? 'clickerp_combo_on' : ''}}">
+                                                            <div class="flex-grow-1">
+                                                                <b t-out="c.items.map((i) => i.move_name).join(', ')"/>
+                                                                <div class="small text-muted" t-out="this.comboText(c)"/>
+                                                            </div>
+                                                            <span t-if="c.confidence === 'high'" class="badge flex-shrink-0 text-bg-success">Paling mungkin</span>
+                                                            <span t-elif="c.confidence === 'low'" class="badge flex-shrink-0 text-bg-warning">Perlu dicek</span>
+                                                            <button class="btn btn-sm btn-outline-primary" t-on-click="() => this.pickCombo(c)" t-out="this.state.panel.combo === c.key ? 'Dipilih' : 'Pilih'"/>
+                                                        </div>
+                                                    </t>
+                                                    <div t-if="this.state.panel.combosMore" class="small text-muted mb-2">Masih ada kemungkinan lain yang tidak ditampilkan.</div>
                                                 </t>
                                                 <div class="fw-semibold small mb-1">Saran</div>
                                                 <div t-if="!this.state.panel.suggestions.length" class="small text-muted mb-2">Tidak ada saran. Gunakan pencarian di bawah.</div>
@@ -96,9 +112,9 @@
                                                     <div class="clickerp_item d-flex align-items-center gap-2" t-on-click="() => this.toggleItem(s)">
                                                         <input type="checkbox" t-att-checked="this.isSelected(s)"/>
                                                         <div class="flex-grow-1"><b t-out="s.move_name"/> · <t t-out="s.partner"/> <span class="small text-muted" t-out="s.why"/></div>
-                                                        <span t-if="s.confidence === 'high'" class="badge text-bg-success">Yakin</span>
-                                                        <span t-elif="s.confidence === 'low'" class="badge text-bg-warning">Perlu dicek</span>
-                                                        <div class="text-end" t-out="this.fmt(s.residual)"/>
+                                                        <span t-if="s.confidence === 'high'" class="badge flex-shrink-0 text-bg-success">Yakin</span>
+                                                        <span t-elif="s.confidence === 'low'" class="badge flex-shrink-0 text-bg-warning">Perlu dicek</span>
+                                                        <div class="text-end text-nowrap"><t t-if="s.foreign"><t t-out="this.fmt(s.residual_currency)"/> <t t-out="s.currency"/></t><t t-else="" t-out="this.fmt(s.residual)"/></div>
                                                     </div>
                                                 </t>
                                                 <div class="d-flex gap-2 my-2">
@@ -109,16 +125,16 @@
                                                     <div class="clickerp_item d-flex align-items-center gap-2" t-on-click="() => this.toggleItem(s)">
                                                         <input type="checkbox" t-att-checked="this.isSelected(s)"/>
                                                         <div class="flex-grow-1"><b t-out="s.move_name"/> · <t t-out="s.partner"/> <span class="small text-muted" t-out="s.account"/></div>
-                                                        <div class="text-end" t-out="this.fmt(s.residual)"/>
+                                                        <div class="text-end text-nowrap"><t t-if="s.foreign"><t t-out="this.fmt(s.residual_currency)"/> <t t-out="s.currency"/></t><t t-else="" t-out="this.fmt(s.residual)"/></div>
                                                     </div>
                                                 </t>
                                                 <t t-if="this.state.panel.selected.length">
                                                     <div class="fw-semibold small mt-3 mb-1">Dipilih</div>
                                                     <t t-foreach="this.state.panel.selected" t-as="s" t-key="s.id">
                                                         <div class="d-flex align-items-center gap-2 mb-1">
-                                                            <span class="flex-grow-1"><b t-out="s.move_name"/> <span class="text-muted">sisa <t t-out="this.fmt(s.residual)"/></span></span>
-                                                            <input class="form-control form-control-sm clickerp_amt_input" placeholder="jumlah (opsional)" t-att-value="s.amount" t-on-input="(ev) =&gt; s.amount = ev.target.value"/>
-                                                            <label class="small mb-0"><input type="checkbox" t-att-checked="s.full" t-on-change="(ev) =&gt; s.full = ev.target.checked"/> lunas penuh</label>
+                                                            <span class="flex-grow-1"><b t-out="s.move_name"/> <span class="text-muted">sisa <t t-if="s.foreign"><t t-out="this.fmt(s.residual_currency)"/> <t t-out="s.currency"/></t><t t-else="" t-out="this.fmt(s.residual)"/></span></span>
+                                                            <input class="form-control form-control-sm clickerp_amt_input" t-att-placeholder="s.foreign ? 'jumlah ' + s.currency + ' (opsional)' : 'jumlah (opsional)'" t-att-value="s.amount" t-on-change="(ev) =&gt; this.setAmount(s, ev.target.value)"/>
+                                                            <label class="small mb-0"><input type="checkbox" t-att-checked="s.full" t-on-change="(ev) =&gt; this.setFull(s, ev.target.checked)"/> lunas penuh</label>
                                                             <button class="btn btn-sm btn-link text-danger" t-on-click="() => this.toggleItem(s)">×</button>
                                                         </div>
                                                     </t>
@@ -134,15 +150,31 @@
                                                     <div class="col-md-3"><label class="small text-muted">Label</label><input class="form-control form-control-sm" t-att-value="this.state.panel.label" t-on-input="(ev) =&gt; this.state.panel.label = ev.target.value"/></div>
                                                     <div class="col-md-3" t-if="this.state.panel.models.length and !this.state.panel.account">
                                                         <label class="small text-muted">atau model untuk sisa</label>
-                                                        <select class="form-select form-select-sm" t-on-change="(ev) =&gt; this.state.panel.modelId = ev.target.value">
+                                                        <select class="form-select form-select-sm" t-on-change="(ev) =&gt; this.setModel(ev.target.value)">
                                                             <option value="">—</option>
                                                             <t t-foreach="this.state.panel.models" t-as="m" t-key="m.id"><option t-att-value="m.id" t-out="m.name"/></t>
                                                         </select>
                                                     </div>
                                                 </div>
+                                                <t t-if="this.state.panel.plan">
+                                                    <div t-if="this.state.panel.plan.error" class="alert alert-warning small mt-3 mb-0 clickerp_plan_error" t-out="this.state.panel.plan.error"/>
+                                                    <table t-else="" class="table table-sm small mt-3 mb-0 clickerp_plan">
+                                                        <thead><tr><th>Yang akan dibukukan</th><th class="text-end">Dilunasi</th><th class="text-end">Kurs</th><th class="text-end">Nilai <t t-out="line.company_currency"/></th><th class="text-end">Selisih kurs</th></tr></thead>
+                                                        <tbody>
+                                                            <tr t-foreach="this.state.panel.plan.rows" t-as="r" t-key="r.id">
+                                                                <td><t t-out="r.name"/> <span t-if="r.left > 0.004" class="text-muted">sisa <t t-out="this.fmt(r.left)"/> <t t-out="r.currency"/></span></td>
+                                                                <td class="text-end"><t t-out="this.fmt(r.amount)"/> <t t-out="r.currency"/></td>
+                                                                <td class="text-end" t-out="this.fmtRate(r.rate)"/>
+                                                                <td class="text-end" t-out="this.fmt(r.balance)"/>
+                                                                <td class="text-end"><t t-if="r.exchange"><t t-out="r.exchange > 0 ? 'laba' : 'rugi'"/> <t t-out="this.fmt(Math.abs(r.exchange))"/></t><t t-else="">tidak ada</t></td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </t>
                                                 <div class="d-flex align-items-center gap-3 mt-3">
-                                                    <button class="btn btn-primary btn-sm" t-on-click="() => this.validate(line)">Validasi</button>
-                                                    <span class="small text-muted">Sisa setelah item dipilih: <b t-out="this.fmt(this.remainder(line))"/></span>
+                                                    <button class="btn btn-primary btn-sm" t-att-disabled="this.state.panel.plan and this.state.panel.plan.error" t-on-click="() => this.validate(line)">Validasi</button>
+                                                    <span t-if="this.state.panel.plan and !this.state.panel.plan.error" class="small text-muted">Sisa setelah item dipilih: <b t-out="this.fmt(this.state.panel.plan.remainder)"/> <t t-out="this.state.panel.plan.currency"/></span>
+                                                    <span t-elif="!line.foreign and !this.state.panel.plan" class="small text-muted">Sisa setelah item dipilih: <b t-out="this.fmt(this.remainder(line))"/></span>
                                                 </div>
                                             </div>
                                         </td>

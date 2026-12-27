@@ -40,4 +40,17 @@ Klik “Tutup Masa PPN” lalu laporkan di Coretax.</field>
 Klik “Terbitkan” lalu “Cetak PDF”.</field>
         <field name="highlight_buttons">action_issue</field>
     </record>
+    <record id="guide_number_import_draft" model="clickerp.guide.rule">
+        <field name="code">guide_number_import_draft</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.tax.number.import')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'draft'), ('line_ids', '!=', False)]</field>
+        <field name="level">action</field>
+        <field name="sequence">10</field>
+        <field name="title">Periksa pasangannya, lalu isi</field>
+        <field name="body">Yang dicentang sendiri hanya baris yang nomor dokumen, nilai, dan NPWP-nya cocok. Nomor yang sudah terisi tidak ditimpa.</field>
+        <field name="steps">Lihat baris kuning: baca keterangannya, lalu centang atau pilih dokumennya bila memang benar.
+Klik “Isi Nomor yang Dicentang”.</field>
+        <field name="highlight_buttons">action_apply</field>
+    </record>
 </odoo>

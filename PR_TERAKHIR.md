@@ -1,3 +1,17 @@
+# PR_TERAKHIR — Lima perbaikan keuangan: uang muka, nomor Coretax, bank, dan biaya impor
+
+- **Uang muka (`clickerp_sale_control`).** Status di pesanan mengikuti faktur dan pembayaran. Persennya terisi saat menagih, dan faktur uang muka tidak lagi mewarisi termin pesanan. Pembelian diberi peringatan, atau ditahan bila pengaturannya dinyalakan.
+- **Nomor dari Coretax (`clickerp_l10n_id_tax`).** Daftar .xlsx atau .csv dicocokkan dengan faktur dan bukti potong, lalu nomornya diisi sekaligus. Bisa dibatalkan.
+- **Rekonsiliasi (`clickerp_bank_reconcile`).** Mata uang asing dengan pratinjau selisih kurs, dan pencarian gabungan faktur untuk satu transfer.
+- **PPh yang dipotong pelanggan (`clickerp_bank_tax`, baru).** Potongannya dikenali saat pencocokan, dan bukti potongnya ditunggu sampai berkasnya diunggah.
+- **Biaya impor (`clickerp_landed_cost`, baru).** Dibagi ke nilai barang yang diterima, hanya dari tagihan atau jurnal yang sudah diposting. Bawaannya mati.
+- **Hasil tes:** 834 tes server di database kosong. Delapan yang semula gagal sudah diperbaiki atau diulang dengan modul lengkap, dan semuanya lulus. Ditambah 3 tes layar dan 31 tes alat panduan. Pemasangan dicoba di salinan data simulasi tanpa galat.
+- **Diuji per peran:** Pembelian menyiapkan biaya impor, hanya Akuntan yang membukukan, Gudang dan Penjualan ditolak.
+- **Dicoba di layar** di salinan data simulasi: transfer gabungan yang dipotong PPh, tagihan mata uang asing yang dibayar dari rekening rupiah, membukukan dan membatalkan biaya impor, status uang muka, daftar impor, dan pengaturannya.
+- **Belum diuji:** berkas Coretax sungguhan dan mutasi rekening dolar sungguhan.
+- **Batasan:** akun selisih belum bisa digabung dengan dokumen yang mata uangnya berbeda dari rekeningnya. Harga pokok barang yang sudah terjual dikoreksi pada tanggal pembukuan biaya impornya.
+- **Pemasangan:** cadangkan database, lalu `-u clickerp_bank_reconcile,clickerp_l10n_id_tax,clickerp_sale_control,clickerp_smartfill,clickerp_pi_measure,clickerp_help,clickerp_roles` dan mulai ulang server. Dua modul baru ikut terpasang. Tidak ada migrasi.
+
 # PR_TERAKHIR — Hasil tanda tangan tertutup dan Jejak Audit gaji lengkap (`clickerp_sign`, `clickerp_payroll`, `clickerp_roles`)
 
 Perbaikan keamanan dan kendali.

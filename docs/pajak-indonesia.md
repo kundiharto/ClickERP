@@ -68,9 +68,23 @@ Legenda: [P] primer terbaca · [S] sekunder · [TV] tidak terverifikasi.
 5. Masa PPN: buat masa (atau cron), *Hitung Ulang*, periksa faktur bermasalah, *Tutup Masa PPN* (Administrator Pajak).
 6. Laporan PPh: Pajak Indonesia ▸ Laporan PPh.
 
+### Mengisi nomor dari Coretax sekaligus
+1. Unduh daftar Faktur Pajak keluaran atau bukti potong dari Coretax (.xlsx atau .csv).
+2. Buka **Pajak Indonesia ▸ Impor Nomor Coretax**, klik **Impor Nomor dari Coretax**, pilih berkasnya, lalu klik **Cocokkan**.
+3. Baris yang nomor dokumen, nilai, dan NPWP-nya cocok sudah dicentang. Baca keterangan baris lainnya, lalu centang atau pilih dokumennya bila memang benar.
+4. Klik **Isi Nomor yang Dicentang**. Nomor yang sudah terisi tidak ditimpa.
+
+Bila berkasnya keliru, klik **Batalkan Impor**. Nomor yang masuk ke Masa PPN tertutup tidak bisa ditarik sebelum masanya dibuka kembali.
+
+### PPh yang dipotong pelanggan
+Pelanggan yang memotong PPh membayar kurang dari nilai fakturnya. [Rekonsiliasi bank](modul/keuangan.md#rekonsiliasi-bank) mengenali selisih itu, membukukannya ke akun PPh dibayar dimuka, lalu membuat barisnya di **Pajak Indonesia ▸ Bukti Potong dari Pelanggan** dengan status **Menunggu berkas**. Setelah pelanggan mengirim bukti potongnya, isi nomornya dan unggah berkasnya; statusnya menjadi **Diterima**.
+
+Yang dikenali sejak awal adalah PPh 23 jasa dan PPh 22 pemungut. Pilihan dan akunnya diatur di **Konfigurasi**, bagian **PPh yang Dipotong Pelanggan**. Tarifnya mengikuti Objek Pajak PPh, jadi periksa dulu seperti yang lain.
+
 ## 6. Batasan yang diketahui
 - Pemotongan otomatis hanya untuk **tagihan vendor** (`in_invoice`); nota debit/retur pembelian (`in_refund`) tidak membalik potongan otomatis.
-- PPh yang **dipotong pihak lain** atas penghasilan kita (kredit pajak) belum ditangani.
+- PPh yang **dipotong pelanggan** dicatat dan ditagih bukti potongnya, tetapi belum dihitung ke SPT Tahunan. PPh 4(2) yang dipotong pelanggan tidak dikenali otomatis.
+- Impor nomor dari Coretax mencari kolom dari judulnya. **Belum pernah dicoba dengan berkas Coretax sungguhan**, jadi periksa tab Kolom Berkas pada pemakaian pertama.
 - PPh 21 pegawai: lihat modul Payroll; tidak digabung ke rekap PPh modul ini.
 - PPN masukan yang **tidak dapat dikreditkan** tetap berada di akun PPN Masukan setelah penutupan (tidak direklasifikasi ke beban).
 - PPN keluaran yang dipungut pemungut (WAPU) tetap di akun keluaran; rekonsiliasi dengan piutang pemungut dilakukan manual.

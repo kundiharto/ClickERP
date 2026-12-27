@@ -27,7 +27,7 @@ required_permissions: [account.group_account_invoice]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Vendor ▸ Pembayaran Batch. Buka satu batch yang sudah direkonsiliasi dan lihat isinya."
-last_verified_at: "2026-12-26"
+last_verified_at: "2026-12-27"
 friction_level: smooth
 current_step_count: 8
 automation_potential: partial

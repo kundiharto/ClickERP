@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_landed_cost_form" model="ir.ui.view">
+        <field name="name">stock.landed.cost.form.clickerp</field>
+        <field name="model">stock.landed.cost</field>
+        <field name="inherit_id" ref="stock_landed_costs.view_stock_landed_cost_form"/>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='button_validate']" position="attributes">
+                <attribute name="string">Bukukan ke Stok</attribute>
+                <attribute name="invisible">state != 'draft' or not company_active</attribute>
+                <attribute name="groups">account.group_account_user</attribute>
+                <attribute name="confirm">Biaya ini ditambahkan ke nilai stok dan dijurnal sesuai Pratinjau. Lanjutkan?</attribute>
+                <attribute name="confirm-label">Bukukan</attribute>
+                <attribute name="cancel-label">Kembali</attribute>
+            </xpath>
+            <xpath expr="//header/button[@name='button_cancel']" position="replace">
+                <button name="action_fill_estimate" type="object" string="Isi dari Analisis Biaya" invisible="state != 'draft' or cost_lines or not picking_ids"/>
+                <button name="button_cancel" type="object" string="Batalkan Draf" invisible="state != 'draft'"/>
+                <button name="action_reverse" type="object" string="Batalkan Pembagian" groups="account.group_account_user"
+                        invisible="state != 'done' or reversed_by_id or reversal_of_id"
+                        confirm="Nilai stok dan jurnalnya dikembalikan lewat pembagian lawan. Tagihannya bisa dibagi lagi sesudahnya. Lanjutkan?"
+                        confirm-label="Batalkan pembagian" cancel-label="Kembali"/>
+            </xpath>
+            <xpath expr="//div[hasclass('oe_title')]" position="before">
+                <widget name="web_ribbon" title="Dibatalkan" bg_color="text-bg-danger" invisible="not reversed_by_id"/>
+                <field name="company_active" invisible="1"/>
+            </xpath>
+            <xpath expr="//label[@for='name']" position="attributes"><attribute name="string">Biaya Impor</attribute></xpath>
+            <xpath expr="//field[@name='target_model']" position="attributes"><attribute name="invisible">1</attribute></xpath>
+            <xpath expr="//field[@name='picking_ids']" position="attributes">
+                <attribute name="string">Penerimaan</attribute>
+                <attribute name="domain">[('company_id', '=', company_id), ('state', '=', 'done'), ('picking_type_code', '=', 'incoming')]</attribute>
+            </xpath>
+            <xpath expr="//field[@name='account_journal_id']" position="attributes"><attribute name="groups">account.group_account_readonly,account.group_account_invoice</attribute></xpath>
+            <xpath expr="//label[@for='account_journal_id']" position="attributes">
+                <attribute name="groups">account.group_account_readonly,account.group_account_invoice</attribute>
+                <attribute name="string">Jurnal</attribute>
+            </xpath>
+            <xpath expr="//field[@name='vendor_bill_id']" position="replace">
+                <field name="vendor_bill_id" invisible="1"/>
+                <field name="reversal_of_id" invisible="not reversal_of_id"/>
+                <field name="reversed_by_id" invisible="not reversed_by_id"/>
+            </xpath>
+            <xpath expr="//page[@name='additional_costs']" position="attributes"><attribute name="string">Biaya</attribute></xpath>
+            <xpath expr="//page[@name='valuation_adjustments']" position="attributes"><attribute name="invisible">1</attribute></xpath>
+            <xpath expr="//page[@name='additional_costs']/field[@name='cost_lines']" position="attributes"><attribute name="readonly">state != 'draft'</attribute></xpath>
+            <xpath expr="//field[@name='cost_lines']/list/field[@name='product_id']" position="attributes">
+                <attribute name="string">Jenis Biaya</attribute>
+                <attribute name="width">180px</attribute>
+                <attribute name="options">{'no_create': True}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='cost_lines']/list/field[@name='product_id']" position="after">
+                <field name="company_id" column_invisible="1"/>
+                <field name="estimate" optional="show"/>
+                <field name="source_line_id" options="{'no_create': True}" placeholder="Pilih tagihannya"/>
+            </xpath>
+            <xpath expr="//field[@name='cost_lines']/list/field[@name='price_unit']" position="attributes">
+                <attribute name="string">Jumlah</attribute>
+                <attribute name="width">150px</attribute>
+                <attribute name="readonly">source_line_id</attribute>
+                <attribute name="force_save">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='cost_lines']/list/field[@name='name']" position="attributes"><attribute name="optional">hide</attribute></xpath>
+            <xpath expr="//field[@name='cost_lines']/list/field[@name='account_id']" position="attributes">
+                <attribute name="optional">hide</attribute>
+                <attribute name="readonly">source_line_id</attribute>
+                <attribute name="force_save">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='cost_lines']/list/field[@name='split_method']" position="attributes"><attribute name="string">Dibagi Menurut</attribute></xpath>
+            <xpath expr="//field[@name='cost_lines']/list/field[@name='apply_on_product_ids']" position="attributes">
+                <attribute name="string">Untuk Barang</attribute>
+                <attribute name="placeholder">Semua barang</attribute>
+                <attribute name="optional">show</attribute>
+            </xpath>
+            <xpath expr="//button[@name='compute_landed_cost']" position="replace"/>
+            <xpath expr="//group[hasclass('oe_subtotal_footer')]" position="after">
+                <field name="missing_source_count" invisible="1"/>
+                <div class="alert alert-warning" role="alert" invisible="not warning"><field name="warning"/></div>
+                <separator string="Pratinjau" invisible="not split_preview"/>
+                <field name="split_preview" nolabel="1" readonly="1" invisible="not split_preview"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_landed_cost_list" model="ir.ui.view">
+        <field name="name">stock.landed.cost.list.clickerp</field>
+        <field name="model">stock.landed.cost</field>
+        <field name="inherit_id" ref="stock_landed_costs.view_stock_landed_cost_tree"/>
+        <field name="arch" type="xml">
+            <field name="date" position="after">
+                <field name="picking_ids" widget="many2many_tags" string="Penerimaan"/>
+                <field name="amount_total" sum="Total"/>
+                <field name="missing_source_count" optional="show"/>
+                <field name="reversed_by_id" optional="hide"/>
+            </field>
+        </field>
+    </record>
+    <record id="action_landed_cost" model="ir.actions.act_window">
+        <field name="name">Biaya Impor</field>
+        <field name="res_model">stock.landed.cost</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Belum ada biaya impor</p>
+            <p>Buka penerimaan barangnya, lalu klik Biaya Impor. Isian awalnya diambil dari Analisis Biaya.</p></field>
+    </record>
+    <record id="view_move_form" model="ir.ui.view">
+        <field name="name">account.move.form.clickerp.landed.cost</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="stock_landed_costs.account_view_move_form_inherited"/>
+        <field name="arch" type="xml">
+            <button name="button_create_landed_costs" position="attributes">
+                <attribute name="string">Bagi ke Nilai Stok</attribute>
+                <attribute name="class"/>
+            </button>
+        </field>
+    </record>
+
+    <menuitem id="menu_landed_cost_account" name="Biaya Impor" parent="account.menu_finance_payables" action="action_landed_cost" sequence="60" groups="account.group_account_user"/>
+    <menuitem id="menu_landed_cost_purchase" name="Biaya Impor" parent="purchase.menu_procurement_management" action="action_landed_cost" sequence="60" groups="purchase.group_purchase_user"/>
+    <menuitem id="stock_landed_costs.menu_stock_landed_cost" active="False"/>
+
+    <record id="view_product_landed_kind" model="ir.ui.view">
+        <field name="name">product.template.landed.kind</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="stock_landed_costs.view_product_landed_cost_form"/>
+        <field name="arch" type="xml">
+            <field name="split_method_landed_cost" position="after"><field name="landed_cost_kind" invisible="not landed_cost_ok"/></field>
+        </field>
+    </record>
+</odoo>

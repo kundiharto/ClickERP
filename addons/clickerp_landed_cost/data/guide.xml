@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <record id="guide_landed_inactive" model="clickerp.guide.rule">
+            <field name="code">guide_landed_inactive</field>
+            <field name="model_id" ref="stock_landed_costs.model_stock_landed_cost"/>
+            <field name="scope">record</field>
+            <field name="domain">[('state', '=', 'draft'), ('company_active', '=', False)]</field>
+            <field name="level">warning</field>
+            <field name="sequence">5</field>
+            <field name="title">Biaya impor ke nilai stok belum aktif</field>
+            <field name="body">Isian boleh disimpan, tetapi belum bisa dibukukan. Bagian keuangan perlu menyetujui metode penilaian stoknya, lalu Administrator mengaktifkannya di Pengaturan Stok.</field>
+        </record>
+        <record id="guide_landed_source" model="clickerp.guide.rule">
+            <field name="code">guide_landed_source</field>
+            <field name="model_id" ref="stock_landed_costs.model_stock_landed_cost"/>
+            <field name="scope">record</field>
+            <field name="domain">[('state', '=', 'draft'), ('company_active', '=', True), ('missing_source_count', '>', 0)]</field>
+            <field name="level">action</field>
+            <field name="sequence">10</field>
+            <field name="title">Angkanya masih perkiraan</field>
+            <field name="steps">Pada tiap baris, pilih Tagihan / Jurnal. Jumlah dan akunnya terisi sendiri.
+Hapus baris yang biayanya tidak ada.
+Periksa pembagiannya di Pratinjau.</field>
+        </record>
+        <record id="guide_landed_post" model="clickerp.guide.rule">
+            <field name="code">guide_landed_post</field>
+            <field name="model_id" ref="stock_landed_costs.model_stock_landed_cost"/>
+            <field name="scope">record</field>
+            <field name="domain">[('state', '=', 'draft'), ('company_active', '=', True), ('cost_lines', '!=', False), ('missing_source_count', '=', 0)]</field>
+            <field name="level">action</field>
+            <field name="sequence">20</field>
+            <field name="title">Siap dibukukan oleh Akuntan</field>
+            <field name="steps">Periksa pembagian dan jurnalnya di Pratinjau.
+Klik Bukukan ke Stok.</field>
+            <field name="highlight_buttons">button_validate</field>
+            <field name="actor_group_ids" eval="[(6, 0, [ref('account.group_account_user')])]"/>
+            <field name="reader_title">Menunggu Akuntan membukukan</field>
+        </record>
+    </data>
+</odoo>

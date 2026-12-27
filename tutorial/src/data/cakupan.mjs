@@ -47,6 +47,8 @@ export const CLICKERP = {
   clickerp_currency_rate: ['Kurs otomatis', 'aplikasi/kurs'],
   clickerp_bank_import: ['Impor mutasi bank', 'aplikasi/bank'],
   clickerp_bank_reconcile: ['Rekonsiliasi bank', 'aplikasi/bank'],
+  clickerp_bank_tax: ['PPh yang dipotong pelanggan', 'aplikasi/bank'],
+  clickerp_landed_cost: ['Biaya impor ke nilai stok', 'aplikasi/sourcing'],
   clickerp_account_followup: ['Tindak lanjut piutang', 'aplikasi/tindak-lanjut-piutang'],
   clickerp_l10n_id_tax: ['Pajak Indonesia', 'aplikasi/pajak'],
   clickerp_account_asset: ['Aset tetap', 'aplikasi/aset-dan-penangguhan'],

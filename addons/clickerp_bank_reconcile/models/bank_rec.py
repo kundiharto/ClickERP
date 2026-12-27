@@ -1,7 +1,11 @@
 """Mesin rekonsiliasi bank di atas struktur transaksi bawaan Community:
 jurnal transaksi = 1 baris likuiditas + baris penampung (suspense). Rekonsiliasi mengganti baris penampung dengan baris lawan
 yang dicocokkan (`reconcile()`) ke item jurnal yang ada; sisa jumlah menjadi selisih (write-off) atau tetap di penampung.
-Semua dengan env pengguna (tanpa sudo)."""
+Semua dengan env pengguna (tanpa sudo).
+
+Mata uang asing: T = mata uang transaksi (baris penampung), C = mata uang perusahaan. Dokumen dalam T dinilai dengan kurs transaksi itu sendiri;
+dokumen dalam mata uang lain dinilai dengan kurs yang benar-benar terjadi (rupiah keluar ÷ valas dilunasi). Selisihnya terhadap nilai buku
+dibukukan ke akun selisih kurs perusahaan oleh `reconcile()` bawaan."""
 import math
 import re
 
@@ -27,11 +31,25 @@ class AccountBankStatementLine(models.Model):
     _inherit = 'account.bank.statement.line'
 
     # ------------------------------------------------------------------ bantu
-    def _clickerp_check_ready(self):
+    def _clickerp_currency(self):
+        """Mata uang transaksi: mata uang asing di mutasi, atau mata uang jurnalnya, atau rupiah."""
         self.ensure_one()
+        return self.foreign_currency_id or self.journal_id.currency_id or self.company_id.currency_id
+
+    def _clickerp_amount(self):
+        """Jumlah transaksi dalam mata uang transaksi."""
+        self.ensure_one()
+        return self.amount_currency if self.foreign_currency_id else self.amount
+
+    def _clickerp_open(self):
+        """Yang masih harus ditutup: (dalam mata uang transaksi, dalam mata uang perusahaan), bertanda saldo jurnal."""
+        self.ensure_one()
+        liquidity, suspense, other = self._seek_for_lines()
         cc = self.company_id.currency_id
-        if (self.foreign_currency_id and self.foreign_currency_id != cc) or (self.journal_id.currency_id and self.journal_id.currency_id != cc):
-            raise UserError('Rekonsiliasi transaksi bermata uang asing belum didukung pada versi ini.')
+        if self._clickerp_currency() == cc:
+            need = cc.round(-(liquidity.balance + sum(other.mapped('balance'))))
+            return need, need
+        return sum(suspense.mapped('amount_currency')), sum(suspense.mapped('balance'))
 
     def _clickerp_dom(self, *extra):
         """Domain item terbuka bawaan Community digabung (AND) dengan kondisi tambahan."""
@@ -41,14 +59,16 @@ class AccountBankStatementLine(models.Model):
         return dom
 
     def _clickerp_item(self, aml):
-        return {'id': aml.id, 'move_name': aml.move_id.name or '', 'label': aml.name or '', 'partner': aml.partner_id.display_name or '',
+        cc = self.company_id.currency_id
+        foreign = aml.currency_id != cc or self._clickerp_currency() != cc
+        return {'foreign': foreign, 'currency': aml.currency_id.name, 'residual_currency': aml.amount_residual_currency,
+                'id': aml.id, 'move_name': aml.move_id.name or '', 'label': aml.name or '', 'partner': aml.partner_id.display_name or '',
                 'date': str(aml.date), 'due': str(aml.date_maturity or ''), 'account': f'{aml.account_id.code} {aml.account_id.name}',
                 'residual': aml.amount_residual, 'ref': aml.move_id.ref or aml.move_id.payment_reference or ''}
 
-    def _clickerp_counter_vals(self, aml, balance):
-        cc = self.company_id.currency_id
-        return {'name': aml.move_id.name or aml.name or self.payment_ref, 'account_id': aml.account_id.id, 'partner_id': aml.partner_id.id,
-                'currency_id': cc.id, 'amount_currency': balance, 'debit': max(balance, 0.0), 'credit': max(-balance, 0.0)}
+    def _clickerp_vals(self, name, account, partner, currency, amount_currency, balance):
+        return {'name': name, 'account_id': account.id, 'partner_id': partner.id, 'currency_id': currency.id, 'amount_currency': amount_currency,
+                'debit': max(balance, 0.0), 'credit': max(-balance, 0.0)}
 
     @api.model
     def _clickerp_label_has(self, label, number):
@@ -71,22 +91,30 @@ class AccountBankStatementLine(models.Model):
         self.ensure_one()
         if self.is_reconciled:
             return []
-        AML = self.env['account.move.line']
-        cands = AML.search(self._clickerp_dom([('amount_residual', '=', self.amount)]), limit=30)
+        AML, cc = self.env['account.move.line'], self.company_id.currency_id
+        currency, amount = self._clickerp_currency(), self._clickerp_amount()
+        cands = AML.search(self._clickerp_dom([('currency_id', '=', currency.id), ('amount_residual_currency', '=', amount)]), limit=30)
         if self.partner_id:
-            cands |= AML.search(self._clickerp_dom([('partner_id', '=', self.partner_id.id)]), limit=50)
+            # Mitra sama saja hanya berarti untuk piutang, utang, dan pembayaran; bukan baris pendapatan atau biaya di fakturnya.
+            cands |= AML.search(self._clickerp_dom([('partner_id', '=', self.partner_id.id), '|', ('account_id.account_type', 'in', RECV_PAY), ('payment_id', '!=', False)]), limit=50)
         if self.payment_ref:
             cands |= AML.search(self._clickerp_dom([('account_id.account_type', 'in', RECV_PAY)]), order='date desc, id desc', limit=300).filtered(
                 self._clickerp_label_matches)
+        # Tagihan valas yang dibayar dari rekening bermata uang lain: jumlahnya hanya mendekati, menurut kurs hari itu.
+        cands |= AML.search(self._clickerp_dom([('currency_id', 'not in', (currency | cc).ids), ('account_id.account_type', 'in', RECV_PAY),
+                                                ('balance', '>' if self.amount > 0 else '<', 0)]), order='date desc, id desc', limit=200).filtered(self._clickerp_near)
         scored = []
         for a in cands:
             score, why = 0, []
             if self._clickerp_label_matches(a):
                 score += 50
                 why.append('Label memuat nomor/rujukan')
-            if abs(a.amount_residual - self.amount) < EPS:
+            if a.currency_id == currency and currency.compare_amounts(a.amount_residual_currency, amount) == 0:
                 score += 30
                 why.append('Jumlah sama')
+            elif a.currency_id != currency and self._clickerp_near(a):
+                score += 20
+                why.append(f'Jumlah mendekati menurut kurs {self.date}')
             if self.partner_id and a.partner_id == self.partner_id:
                 score += 10
                 why.append('Mitra sama')
@@ -104,7 +132,7 @@ class AccountBankStatementLine(models.Model):
             conds = [[('move_id.name', 'ilike', term)], [('move_id.ref', 'ilike', term)], [('name', 'ilike', term)], [('partner_id.name', 'ilike', term)]]
             try:
                 value = _num(term)
-                conds += [[('amount_residual', '=', value)], [('amount_residual', '=', -value)]]
+                conds += [[(name, '=', signed)] for name in ('amount_residual', 'amount_residual_currency') for signed in (value, -value)]
             except ValueError:
                 pass
             dom &= Domain.OR(conds)
@@ -146,16 +174,15 @@ class AccountBankStatementLine(models.Model):
         models_ = self.env['account.reconcile.model'].search([('rule_type', '=', 'reco_model'), ('trigger', '=', 'manual')], order='sequence, id')
         return [{'id': m.id, 'name': m.name} for m in models_ if self._clickerp_model_applies(m)]
 
-    def _clickerp_model_vals(self, model, need):
-        """Baris lawan dari baris-baris model. `need` = saldo yang masih harus ditutup (tanda saldo jurnal)."""
-        liquidity = self._seek_for_lines()[0][:1]
-        cc = self.company_id.currency_id
+    def _clickerp_model_vals(self, model, need, rate):
+        """Baris lawan dari baris-baris model. `need` = saldo yang masih harus ditutup dalam mata uang transaksi; `rate` = nilai rupiahnya per satuan."""
+        currency, cc = self._clickerp_currency(), self.company_id.currency_id
         vals, remaining = [], need
         for line in model.line_ids.sorted('sequence'):
             if line.amount_type == 'percentage':
                 b = remaining * line.amount / 100.0
             elif line.amount_type == 'percentage_st_line':
-                b = -liquidity.balance * line.amount / 100.0
+                b = -self._clickerp_amount() * line.amount / 100.0
             elif line.amount_type == 'fixed':
                 b = -line.amount
             else:  # regex
@@ -164,8 +191,8 @@ class AccountBankStatementLine(models.Model):
                     continue
                 groups = [g for g in m.groups() if g is not None]
                 b = math.copysign(_num(groups[0] if len(groups) == 1 else f'{groups[0]}.{groups[1]}') if groups else _num(m.group(0)), need or 1.0)
-            b = cc.round(b)
-            if abs(b) < EPS:
+            b = currency.round(b)
+            if currency.is_zero(b):
                 continue
             partner = line.partner_id or self.partner_id
             account = line.account_id
@@ -173,78 +200,171 @@ class AccountBankStatementLine(models.Model):
                 account = partner.property_account_receivable_id if need < 0 else partner.property_account_payable_id
             if not account:
                 raise UserError(f'Model “{model.name}”: baris tanpa akun dan tanpa mitra.')
-            vals.append({'name': line.label or model.name, 'account_id': account.id, 'partner_id': partner.id, 'currency_id': cc.id,
-                         'amount_currency': b, 'debit': max(b, 0.0), 'credit': max(-b, 0.0)})
-            remaining = cc.round(remaining - b)
+            vals.append(self._clickerp_vals(line.label or model.name, account, partner, currency, b, cc.round(b * rate)))
+            remaining = currency.round(remaining - b)
         return vals, remaining
 
+    # ------------------------------------------------------------------ mata uang asing
+    def _clickerp_table_rate(self, currency):
+        """Rupiah per satuan valas pada tanggal transaksi, menurut tabel kurs."""
+        return currency._get_conversion_rate(currency, self.company_id.currency_id, self.company_id, self.date)
+
+    def _clickerp_value_now(self, aml, part=None):
+        """Nilai item menurut kurs tanggal transaksi, dalam mata uang perusahaan."""
+        part = aml.amount_residual_currency if part is None else part
+        return part * self._clickerp_table_rate(aml.currency_id)
+
+    def _clickerp_within_tolerance(self, actual, expected):
+        limit = self.company_id.clickerp_fx_tolerance or 0.0
+        return bool(expected) and abs(actual / expected - 1) * 100 <= limit + 1e-9
+
+    def _clickerp_near(self, aml):
+        liquidity = self._seek_for_lines()[0]
+        return self._clickerp_within_tolerance(sum(liquidity.mapped('balance')), self._clickerp_value_now(aml))
+
+    def _clickerp_cross(self, amls, need):
+        """Item yang mata uangnya bukan mata uang transaksi. `amls` = [(item, bagian yang dilunasi dalam mata uang item)], `need` = rupiah yang tersedia.
+        Rupiahnya dibagi menurut nilai masing-masing, sehingga semuanya memakai satu kurs yang benar-benar terjadi."""
+        cc = self.company_id.currency_id
+        expected = [self._clickerp_value_now(aml, part) for aml, part in amls]
+        total = sum(expected)
+        if not self._clickerp_within_tolerance(-need, total):
+            raise UserError(f'Nilai transaksi {formatLang(self.env, abs(need), currency_obj=cc)} terlalu jauh dari nilai dokumennya menurut kurs {self.date}, '
+                            f'yaitu {formatLang(self.env, abs(total), currency_obj=cc)}. Untuk pembayaran sebagian, isi jumlah valas yang dibayar. '
+                            f'Batas perbedaannya {self.company_id.clickerp_fx_tolerance:g}% (Pengaturan Akuntansi).')
+        result, left = [], need
+        for index, ((aml, part), value) in enumerate(zip(amls, expected)):
+            balance = left if index == len(amls) - 1 else cc.round(need * value / total)
+            left = cc.round(left - balance)
+            result.append((aml, part, balance))
+        return result
+
     # ------------------------------------------------------------------ rekonsiliasi inti
-    def clickerp_reconcile(self, matches=None, writeoff=None, model_id=None):
-        """matches: [{aml_id, amount?, full?}]; writeoff: {account_id, label?}; model_id: model rekonsiliasi untuk sisa."""
+    def _clickerp_plan(self, matches=None, writeoff=None, model_id=None):
+        """Menghitung baris lawan tanpa menulis apa pun: ([(nilai baris, item | None, rincian)], sisa mata uang transaksi, sisa rupiah).
+        Dipakai pratinjau maupun Validasi, jadi yang terlihat sama dengan yang dibukukan."""
         self.ensure_one()
-        self._clickerp_check_ready()
         if self.is_reconciled:
             raise UserError('Transaksi ini sudah direkonsiliasi.')
-        liquidity, suspense, other = self._seek_for_lines()
-        if len(liquidity) != 1:
+        if len(self._seek_for_lines()[0]) != 1:
             raise UserError('Jurnal transaksi tidak konsisten (harus tepat satu baris bank/kas).')
-        AML, cc = self.env['account.move.line'], self.company_id.currency_id
-        allowed = AML.search(self._clickerp_dom())
-        need = cc.round(-(liquidity.balance + sum(other.mapped('balance'))))
-        counter, planned = [], []
+        AML, cc, currency = self.env['account.move.line'], self.company_id.currency_id, self._clickerp_currency()
+        allowed = AML.search(self._clickerp_dom([('id', 'in', [int(m['aml_id']) for m in matches or []])]))
+        need, need_cc = self._clickerp_open()
+        rate = need_cc / need if need else 0.0   # rupiah per satuan mata uang transaksi
+        plan, cross, seen = [], [], set()
         for m in matches or []:
             aml = AML.browse(int(m['aml_id'])).exists()
-            if not aml or aml not in allowed:
+            if not aml or aml not in allowed or aml.id in seen:
                 raise UserError('Salah satu item tidak dapat dicocokkan (sudah lunas, draf, atau bukan item yang boleh direkonsiliasi).')
-            if aml.currency_id != cc:
-                raise UserError(f'Item {aml.move_id.name} bermata uang asing; belum didukung pada versi ini.')
-            if m.get('full'):  # 'Lunas penuh': item ditutup seluruhnya, selisihnya dibukukan sebagai write-off
-                b = cc.round(-aml.amount_residual)
-            else:
-                want = abs(float(m['amount'])) if m.get('amount') else abs(aml.amount_residual)
-                part = math.copysign(min(abs(aml.amount_residual), want), aml.amount_residual)
-                b = cc.round(-part)
-                if b * need > 0:  # searah kebutuhan: dibatasi sisa
-                    b = math.copysign(min(abs(b), abs(need)), need)
-            if abs(b) < EPS:
+            seen.add(aml.id)
+            residual = aml.amount_residual_currency
+            want = abs(float(m['amount'])) if m.get('amount') and not m.get('full') else abs(residual)
+            part = math.copysign(min(abs(residual), want), residual)
+            if aml.currency_id != currency:
+                cross.append((aml, part))
                 continue
-            counter.append(self._clickerp_counter_vals(aml, b))
-            planned.append(aml)
-            need = cc.round(need - b)
-        if abs(need) >= EPS and writeoff:
+            b = currency.round(-part)
+            if not m.get('full') and b * need > 0:  # searah kebutuhan: dibatasi sisa. 'Lunas penuh' menutup seluruhnya, selisihnya jadi write-off.
+                b = math.copysign(min(abs(b), abs(need)), need)
+            if currency.is_zero(b):
+                continue
+            left = currency.round(need - b)
+            # Bagian yang menghabiskan transaksi mengambil semua sisa rupiahnya, supaya pembulatan kurs tidak menyisakan apa pun.
+            balance = need_cc if currency.is_zero(left) else cc.round(b * rate)
+            plan.append((self._clickerp_vals(aml.move_id.name or aml.name or self.payment_ref, aml.account_id, aml.partner_id, currency, b, balance), aml, {}))
+            need, need_cc = left, cc.round(need_cc - balance)
+        if cross:
+            if writeoff or model_id:
+                raise UserError('Pembayaran beda mata uang memakai seluruh nilai transaksi, dan selisihnya menjadi selisih kurs. Kosongkan akun atau model selisihnya.')
+            if currency.is_zero(need) or any(part * need > 0 for _aml, part in cross):
+                raise UserError('Transaksi ini tidak punya sisa untuk melunasi item bermata uang lain itu.')
+            for aml, part, balance in self._clickerp_cross(cross, need_cc):
+                amount = -part
+                if aml.currency_id == cc:
+                    # Dokumen rupiah dibayar dari rekening valas: dokumennya lunas senilai rupiahnya, sisanya selisih kurs.
+                    plan.append((self._clickerp_vals(aml.move_id.name or self.payment_ref, aml.account_id, aml.partner_id, cc, amount, amount), aml, {'given': balance}))
+                    gap = cc.round(balance - amount)
+                    if not cc.is_zero(gap):
+                        plan.append((self._clickerp_vals('Selisih kurs', self._clickerp_exchange_account(gap), aml.partner_id, cc, gap, gap), None, {}))
+                else:
+                    plan.append((self._clickerp_vals(aml.move_id.name or self.payment_ref, aml.account_id, aml.partner_id, aml.currency_id, amount, balance), aml, {}))
+            need = need_cc = 0.0
+        if not currency.is_zero(need) and writeoff:
             if not writeoff.get('account_id'):
                 raise UserError('Pilih akun untuk selisih.')
-            counter.append({'name': writeoff.get('label') or self.payment_ref, 'account_id': int(writeoff['account_id']),
-                            'partner_id': self.partner_id.id, 'currency_id': cc.id, 'amount_currency': need,
-                            'debit': max(need, 0.0), 'credit': max(-need, 0.0)})
-            planned.append(None)
-            need = 0.0
-        elif abs(need) >= EPS and model_id:
+            account = self.env['account.account'].browse(int(writeoff['account_id'])).exists()
+            plan.append((self._clickerp_vals(writeoff.get('label') or self.payment_ref, account, self.partner_id, currency, need, need_cc), None, {'writeoff': True}))
+            need = need_cc = 0.0
+        elif not currency.is_zero(need) and model_id:
             model = self.env['account.reconcile.model'].browse(int(model_id)).exists()
             if not model:
                 raise UserError('Model rekonsiliasi tidak ditemukan.')
-            mvals, need = self._clickerp_model_vals(model, need)
-            counter += mvals
-            planned += [None] * len(mvals)
-        if not counter:
+            vals, left = self._clickerp_model_vals(model, need, rate)
+            if vals and currency.is_zero(left):   # sisa pembulatan rupiah ikut ke baris terakhir
+                gap = cc.round(need_cc - sum(v['debit'] - v['credit'] for v in vals))
+                balance = vals[-1]['debit'] - vals[-1]['credit'] + gap
+                vals[-1].update(debit=max(balance, 0.0), credit=max(-balance, 0.0))
+            plan += [(v, None, {}) for v in vals]
+            need_cc = cc.round(need_cc - sum(v['debit'] - v['credit'] for v in vals))
+            need = left
+        return plan, need, need_cc
+
+    def _clickerp_exchange_account(self, balance):
+        """Akun selisih kurs perusahaan: debit = rugi, kredit = laba."""
+        company = self.company_id
+        account = company.expense_currency_exchange_account_id if balance > 0 else company.income_currency_exchange_account_id
+        if not account:
+            raise UserError('Akun laba/rugi selisih kurs belum diisi. Lengkapi di Pengaturan Akuntansi.')
+        return account
+
+    def clickerp_preview(self, matches=None, writeoff=None, model_id=None):
+        """Yang akan dibukukan bila Validasi diklik: valas, kurs, rupiah, dan selisih kurs per item (laba positif, rugi negatif)."""
+        try:
+            plan, need, need_cc = self._clickerp_plan(matches, writeoff, model_id)
+        except UserError as error:
+            return {'error': str(error), 'rows': [], 'remainder': 0, 'exchange': 0}
+        cc, rows, exchange = self.company_id.currency_id, [], 0.0
+        need_open, need_open_cc = self._clickerp_open()
+        for vals, aml, extra in plan:
+            balance = vals['debit'] - vals['credit']
+            if not aml:
+                continue
+            residual = aml.amount_residual_currency
+            booked = aml.amount_residual * abs(vals['amount_currency'] / residual) if residual else 0.0
+            gain = cc.round(-(extra.get('given', balance) + booked))
+            exchange += gain
+            # Kurs yang terjadi: untuk dokumen rupiah yang dibayar dari rekening valas, kursnya milik transaksinya.
+            rate = abs(need_open_cc / need_open) if aml.currency_id == cc and need_open else abs(balance / vals['amount_currency'])
+            rows.append({'id': aml.id, 'name': aml.move_id.name, 'currency': aml.currency_id.name, 'amount': abs(vals['amount_currency']), 'rate': rate,
+                         'balance': abs(extra.get('given', balance)), 'exchange': gain, 'left': abs(residual) - abs(vals['amount_currency'])})
+        return {'rows': rows, 'remainder': -need, 'remainder_cc': -need_cc, 'exchange': cc.round(exchange), 'currency': self._clickerp_currency().name}
+
+    def clickerp_reconcile(self, matches=None, writeoff=None, model_id=None):
+        """matches: [{aml_id, amount?, full?}], jumlah dalam mata uang item; writeoff: {account_id, label?}; model_id: model rekonsiliasi untuk sisa."""
+        plan, need, need_cc = self._clickerp_plan(matches, writeoff, model_id)
+        if not plan:
             raise UserError('Tidak ada yang dicocokkan. Pilih item, akun, atau model.')
-        new_vals = list(counter)
-        if abs(need) >= EPS:  # sisa tetap di akun penampung
-            sus = suspense[:1]
-            new_vals.append({'name': self.payment_ref, 'account_id': (sus.account_id or self.journal_id.suspense_account_id).id,
-                             'partner_id': self.partner_id.id, 'currency_id': cc.id, 'amount_currency': need,
-                             'debit': max(need, 0.0), 'credit': max(-need, 0.0)})
+        currency, cc = self._clickerp_currency(), self.company_id.currency_id
+        suspense = self._seek_for_lines()[1]
+        new_vals = [vals for vals, _aml, _extra in plan]
+        if not currency.is_zero(need) or not cc.is_zero(need_cc):  # sisa tetap di akun penampung
+            account = suspense[:1].account_id or self.journal_id.suspense_account_id
+            new_vals.append(self._clickerp_vals(self.payment_ref, account, self.partner_id, currency, need, need_cc))
         before = self.move_id.line_ids
         self.with_context(force_delete=True, skip_readonly_check=True).write(
             {'line_ids': [Command.delete(s.id) for s in suspense] + [Command.create(v) for v in new_vals]})
-        fresh, used = self.move_id.line_ids - before, AML
-        for aml, v in zip(planned, counter):
+        fresh, used = self.move_id.line_ids - before, self.env['account.move.line']
+        for vals, aml, _extra in plan:
             if not aml:
                 continue
-            line = (fresh - used).filtered(lambda l: l.account_id == aml.account_id and abs(l.balance - v['amount_currency']) < EPS)[:1]
-            if line:
-                (aml | line).reconcile()
-                used |= line
+            line = (fresh - used).filtered(lambda l: l.account_id == aml.account_id and l.currency_id == aml.currency_id
+                                           and abs(l.balance - (vals['debit'] - vals['credit'])) < EPS
+                                           and aml.currency_id.compare_amounts(l.amount_currency, vals['amount_currency']) == 0)[:1]
+            if not line:   # jangan pernah membukukan tanpa melunasi dokumennya
+                raise UserError(f'Baris lawan untuk {aml.move_id.name} tidak terbentuk. Tidak ada yang dibukukan.')
+            (aml | line).reconcile()
+            used |= line
         return self.clickerp_line_info()
 
     def clickerp_set_account(self, account_id, label=None):
@@ -271,7 +391,7 @@ class AccountBankStatementLine(models.Model):
         tol = 0.0
         if model and model.payment_tolerance:
             tol = model.payment_tolerance if model.payment_tolerance_type == 'amount' else abs(self.amount) * model.payment_tolerance / 100.0
-        extra = [('amount_residual', '>=', min(self.amount - tol, self.amount + tol)), ('amount_residual', '<=', max(self.amount - tol, self.amount + tol))]
+        extra = [('currency_id', '=', self.company_id.currency_id.id), ('amount_residual', '>=', min(self.amount - tol, self.amount + tol)), ('amount_residual', '<=', max(self.amount - tol, self.amount + tol))]
         if self.partner_id:
             extra.append(('partner_id', '=', self.partner_id.id))
         return AML.search(self._clickerp_dom(extra), limit=5)
@@ -280,6 +400,8 @@ class AccountBankStatementLine(models.Model):
         """Rencana untuk satu transaksi tanpa menulis apa pun: {'model': ...} atau {'aml': ...}; kosong bila tidak ada yang cocok.
         Model otomatis dulu; lalu aturan bawaan (jumlah sama + nomor/rujukan ada di label). `used` = item yang sudah direncanakan."""
         self.ensure_one()
+        if self._clickerp_currency() != self.company_id.currency_id:
+            return {}   # valas selalu dilihat orang: kursnya menentukan laba rugi
         used = used if used is not None else self.env['account.move.line']
         for model in auto_models:
             if not self._clickerp_model_applies(model):
@@ -345,10 +467,14 @@ class AccountBankStatementLine(models.Model):
     def clickerp_line_info(self):
         self.ensure_one()
         liquidity, _susp, other = self._seek_for_lines()
+        cc, currency = self.company_id.currency_id, self._clickerp_currency()
+        foreign = currency != cc
         return {
+            'foreign': foreign, 'balance': sum(liquidity.mapped('balance')), 'company_currency': cc.name, 'transaction_currency': currency.name,
+            'transaction_amount': self._clickerp_amount(),
             'id': self.id, 'date': str(self.date), 'label': self.payment_ref or '', 'partner': self.partner_id.display_name or self.partner_name or '',
             'partner_unsure': self.clickerp_partner_confidence == 'medium' and not self.is_reconciled,
-            'partner_id': self.partner_id.id or False, 'amount': self.amount, 'currency': self.currency_id.name,
+            'partner_id': self.partner_id.id or False, 'amount': self.amount, 'currency': (self.journal_id.currency_id or cc).name,
             'is_reconciled': self.is_reconciled, 'residual': self.amount_residual,
             'counterparts': [{'id': l.id, 'name': l.name or l.move_id.name, 'account': f'{l.account_id.code} {l.account_id.name}', 'balance': l.balance}
                              for l in other],

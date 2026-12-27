@@ -10,3 +10,6 @@
 .clickerp_amt_input { max-width: 150px; }
 .clickerp_dd { position: absolute; z-index: 10; left: .75rem; right: .75rem; background: var(--ck-surface); border: 1px solid var(--ck-border-strong); border-radius: .5rem; box-shadow: 0 8px 24px rgba(15,23,42,.12); }
 .clickerp_dd_item { padding: .4rem .7rem; cursor: pointer; &:hover { background: var(--ck-surface-2); } }
+.clickerp_combo { cursor: default; border: 1px solid var(--ck-border); background: var(--ck-surface); margin-bottom: .35rem; }
+.clickerp_combo_on { border-color: var(--ck-border-strong); background: var(--ck-blue-soft); }
+.clickerp_plan td, .clickerp_plan th { font-variant-numeric: tabular-nums; background: transparent; }

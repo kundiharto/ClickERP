@@ -1,11 +1,11 @@
 {
     'name': 'ClickERP — Kendali Penjualan',
-    'summary': 'Persetujuan termin dan uang muka yang lebih berisiko, serta minimum pesanan (MOQ), sebelum penawaran dikirim atau dikonfirmasi',
-    'version': '20.0.0.3.0',
+    'summary': 'Persetujuan termin dan uang muka yang lebih berisiko, minimum pesanan (MOQ), serta status uang muka di pesanan dan pembelian',
+    'version': '20.0.0.4.0',
     'category': 'Sales/Sales',
     'author': 'ClickERP',
     'license': 'LGPL-3',
-    'depends': ['clickerp_quotation'],
+    'depends': ['clickerp_quotation', 'sale_purchase_stock'],
     'data': [
         'security/control_security.xml',
         'security/ir.access.csv',
@@ -13,6 +13,7 @@
         'views/exception_views.xml',
         'views/control_views.xml',
         'views/sale_views.xml',
+        'views/down_payment_views.xml',
         'views/partner_views.xml',
         'views/product_views.xml',
         'data/guide.xml',

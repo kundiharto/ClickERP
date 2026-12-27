@@ -39,6 +39,7 @@ Dua minggu setelah pengiriman, Keuangan menagih seperti biasa. Pelanggan menunju
 - **Standarnya diatur perusahaan** di **Penjualan ▸ Konfigurasi ▸ Kendali Penjualan**. Pelanggan tertentu boleh punya standar sendiri di kontaknya, dan yang bisa mengubahnya hanya penyetuju.
 - **Persetujuan berlaku untuk isi yang diajukan.** Bila totalnya naik, terminnya lebih panjang, DP-nya lebih kecil, atau pelanggannya diganti, pengajuannya gugur dan harus diajukan lagi.
 - **Pemohon tidak memutuskan pengajuannya sendiri** selama ada atasan yang juga penyetuju.
+- **Uang muka yang disepakati ikut terpantau.** Setelah pesanan dikonfirmasi, **Uang Muka** menunjukkan apakah sudah ditagih dan diterima.
 - **Diskon diajukan terpisah.** Bila pelanggan juga menawar harga, pakai [Ajukan Diskon](/help/SLB-L2-04).
 
 ## 6. Jebakan Umum & Rencana Darurat (Fallback)

@@ -6,8 +6,17 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 ## 27 Desember 2026
 
+**Baru**
+
+- **Biaya impor masuk ke nilai stok.** Ongkos kirim, bea masuk, dan biaya lokal dibagi ke barang yang diterima, sehingga laba per barang tidak tampak terlalu besar. Isian awalnya dari Analisis Biaya, dan yang dibukukan hanya angka dari tagihan sungguhan. Pembagian yang keliru bisa dibatalkan. Bawaannya mati sampai bagian keuangan menyetujui dan Administrator menyalakannya. Baru diuji dengan data contoh. [Panduan](docs/modul/keuangan.md#biaya-impor-ke-nilai-stok)
+- **Rekonsiliasi bank untuk mata uang asing.** Rekening dolar, dan tagihan dolar yang dibayar dari rekening rupiah, kini bisa dicocokkan. Kurs dan selisih kursnya tampil sebelum Anda mengklik **Validasi**. Belum dicoba dengan mutasi rekening dolar sungguhan. [Panduan](docs/modul/keuangan.md#rekonsiliasi-bank)
+- **Satu transfer untuk banyak faktur dikenali sendiri.** Layar menawarkan gabungan faktur yang jumlahnya pas, termasuk bila pelanggan memotong PPh atau biaya transfer. Tinggal diklik lalu diperiksa. [Panduan](docs/modul/keuangan.md#rekonsiliasi-bank)
+- **Bukti potong dari pelanggan tidak lagi terlupa.** PPh yang dipotong pelanggan tercatat saat transfernya dicocokkan, lalu ditunggu sampai berkas bukti potongnya diunggah. [Panduan](docs/pajak-indonesia.md#pph-yang-dipotong-pelanggan)
+- **Nomor Faktur Pajak dan bukti potong diisi sekaligus.** Unggah daftar dari Coretax, periksa pasangannya, lalu isi semuanya dengan satu klik. Belum dicoba dengan berkas Coretax sungguhan. [Panduan](docs/pajak-indonesia.md#mengisi-nomor-dari-coretax-sekaligus)
+
 **Lebih baik**
 
+- **Status uang muka terlihat di pesanan.** Belum ditagih, menunggu pembayaran, atau diterima, dan statusnya berubah sendiri. Faktur uang muka langsung terisi persennya dan jatuh tempo hari itu juga. Bagian Pembelian diberi tahu bila uangnya belum masuk, dan pemesanannya bisa ditahan lewat pengaturan. [Panduan](docs/modul/penjualan-layanan.md#kendali-penjualan)
 - **Hasil tanda tangan mengikuti izin data asalnya.** Perbaikan keamanan. Sebelumnya dokumen yang ditandatangani tanpa memilih folder masuk Kotak Masuk dan terbaca semua akun internal. Kini kontrak karyawan masuk folder SDM dan hanya terbaca petugasnya, dan perjanjian pelanggan hanya terbaca orang yang boleh membuka pesanannya. Hasil lama ikut ditutup saat Anda memperbarui, kecuali yang foldernya dulu dipilih sendiri. Rekan yang selama ini membukanya dari Kotak Masuk mungkin tidak melihatnya lagi. [Panduan](docs/modul/produktivitas.md#tanda-tangan-elektronik)
 - **Jejak Audit gaji menampilkan semua perubahan nilai.** Sebelumnya perubahan gaji, PTKP, dan penyesuaian tidak tampil di sana, dan isi slip atau tarif yang diubah manual tidak tercatat sama sekali. Kini semuanya tampil dengan nilai lama, nilai baru, dan orangnya, dan bisa dicari menurut nama karyawan. Isi slip dan tarif baru tercatat sejak pembaruan ini. [Panduan](docs/modul/sdm.md#payroll)
 - **Replenish ditinjau dulu sebelum dibuat.** Jadwal induk produksi kini menampilkan produk, jumlah, dan pemasoknya, dan yang tercentang hanya periode terdekat. Hasilnya bernomor, sehingga pasokan yang belum berjalan bisa dibatalkan sekaligus lewat **Riwayat Replenish**. Produk tanpa pemasok tidak lagi ditandai "sudah dibuat" padahal belum dipesan. [Panduan](docs/modul/manufaktur-mutu.md#jadwal-induk-produksi)

@@ -3,7 +3,7 @@
 <img src="docs/assets/hero.svg" alt="ClickERP: ERP yang menunjukkan langkah berikutnya" width="100%">
 
 <img alt="Status: pengembangan aktif" src="https://img.shields.io/badge/Status-pengembangan%20aktif-6552c8?style=flat-square">
-<img alt="Modul: 82" src="https://img.shields.io/badge/Modul-82-6552c8?style=flat-square">
+<img alt="Modul: 84" src="https://img.shields.io/badge/Modul-84-6552c8?style=flat-square">
 <img alt="Tes otomatis: 1.800+" src="https://img.shields.io/badge/Tes%20otomatis-1.800%2B-1d7a5c?style=flat-square">
 <img alt="Bahasa: Indonesia" src="https://img.shields.io/badge/Bahasa-Indonesia-3a62c8?style=flat-square">
 <img alt="Lisensi: LGPL-3" src="https://img.shields.io/badge/Lisensi-LGPL--3-5f6377?style=flat-square">
@@ -50,10 +50,10 @@ Desember 2026:
 
 ## Aplikasi
 
-82 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
+84 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
 
 <details open>
-<summary><b>💰&nbsp; Keuangan dan akuntansi</b> · 15 modul</summary>
+<summary><b>💰&nbsp; Keuangan dan akuntansi</b> · 16 modul</summary>
 <br>
 
 | Modul | Fungsi | Dokumen |
@@ -67,7 +67,8 @@ Desember 2026:
 | **Tindak Lanjut Piutang**<br><sub><code>clickerp_account_followup</code></sub> | Pengingat bertingkat untuk faktur jatuh tempo | [Baca](docs/modul/keuangan.md#tindak-lanjut-piutang) |
 | **Pinjaman**<br><sub><code>clickerp_account_loan</code></sub> | Jadwal angsuran dan jurnal otomatis | [Baca](docs/modul/keuangan.md#pinjaman) |
 | **Impor Mutasi Bank**<br><sub><code>clickerp_bank_import</code></sub> | CAMT.053, CSV, XLSX, OFX, dan QIF | [Baca](docs/modul/keuangan.md#impor-mutasi-bank) |
-| **Rekonsiliasi Bank**<br><sub><code>clickerp_bank_reconcile</code></sub> | Pencocokan transaksi bank dengan faktur dan pembayaran | [Baca](docs/modul/keuangan.md#rekonsiliasi-bank) |
+| **Rekonsiliasi Bank**<br><sub><code>clickerp_bank_reconcile</code></sub> | Pencocokan bank dengan faktur, termasuk mata uang asing dan transfer gabungan | [Baca](docs/modul/keuangan.md#rekonsiliasi-bank) |
+| **Biaya Impor ke Nilai Stok**<br><sub><code>clickerp_landed_cost</code></sub> | Ongkos kirim dan bea masuk dibagi ke nilai barang yang diterima | [Baca](docs/modul/keuangan.md#biaya-impor-ke-nilai-stok) |
 | **Pembayaran Batch**<br><sub><code>clickerp_payment_batch</code></sub> | Pembayaran berkelompok dan berkas untuk bank | [Baca](docs/modul/keuangan.md#pembayaran-batch) |
 | **Pencocokan Tagihan Vendor**<br><sub><code>clickerp_purchase_match</code></sub> | Tagihan dibandingkan dengan order dan barang diterima | [Baca](docs/modul/keuangan.md#pencocokan-tagihan-vendor) |
 | **Kurs Otomatis**<br><sub><code>clickerp_currency_rate</code></sub> | Kurs harian Bank Indonesia masuk sendiri ke tabel kurs | [Baca](docs/modul/keuangan.md#kurs-otomatis) |
@@ -79,12 +80,13 @@ Desember 2026:
 </details>
 
 <details>
-<summary><b>🇮🇩&nbsp; Lokalisasi Indonesia</b> · 3 modul</summary>
+<summary><b>🇮🇩&nbsp; Lokalisasi Indonesia</b> · 4 modul</summary>
 <br>
 
 | Modul | Fungsi | Dokumen |
 |:---|:---|:---:|
-| **Pajak Indonesia**<br><sub><code>clickerp_l10n_id_tax</code></sub> | PPN masa, PPh 21/22/23/4(2), dan bukti potong | [Baca](docs/pajak-indonesia.md) |
+| **Pajak Indonesia**<br><sub><code>clickerp_l10n_id_tax</code></sub> | PPN masa, PPh 21/22/23/4(2), bukti potong, dan impor nomor dari Coretax | [Baca](docs/pajak-indonesia.md) |
+| **PPh yang Dipotong Pelanggan**<br><sub><code>clickerp_bank_tax</code></sub> | Potongan PPh dikenali saat transfer dicocokkan, dan bukti potongnya ditagih | [Baca](docs/pajak-indonesia.md#pph-yang-dipotong-pelanggan) |
 | **Payroll Indonesia**<br><sub><code>clickerp_payroll_id</code></sub> | BPJS, PPh 21 (TER), THR, dan rekap pajak tahunan | [Baca](docs/modul/sdm.md#payroll-indonesia) |
 | **Mesin Alamat**<br><sub><code>clickerp_address</code></sub> | Wilayah sampai kelurahan dan kode pos, tempel alamat | [Baca](docs/address-engine.md) |
 

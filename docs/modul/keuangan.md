@@ -16,6 +16,7 @@ Dari mutasi bank sampai penutupan tahun buku. Semua menu berada di aplikasi **Pe
 | [Pinjaman](#pinjaman) | Jadwal angsuran, jurnal otomatis, dan analisis pinjaman. |
 | [Impor mutasi bank](#impor-mutasi-bank) | Memasukkan mutasi bank dari berkas dan menandai yang ganda. |
 | [Rekonsiliasi bank](#rekonsiliasi-bank) | Mencocokkan transaksi bank dengan faktur, tagihan, dan pembayaran. |
+| [Biaya impor ke nilai stok](#biaya-impor-ke-nilai-stok) | Membagi ongkos kirim, bea masuk, dan biaya lokal ke nilai barang yang diterima. |
 | [Pembayaran batch](#pembayaran-batch) | Mengelompokkan pembayaran dan membuat berkas untuk bank. |
 | [Pencocokan tagihan vendor](#pencocokan-tagihan-vendor) | Membandingkan tagihan dengan order dan barang yang diterima, lalu menandai atau menahan pembayarannya. |
 | [Kurs otomatis](#kurs-otomatis) | Mengisi tabel kurs setiap hari dari sumber resmi dan memberi tahu bila gagal. |
@@ -218,17 +219,72 @@ Dari mutasi bank sampai penutupan tahun buku. Semua menu berada di aplikasi **Pe
 
 1. Pilih transaksi bank di layar pencocokan.
 2. Terima pasangan yang disarankan atau pilih sendiri.
-3. Rekonsiliasi otomatis menampilkan pratinjau dulu; tekan sekali lagi untuk membukukan.
+3. Periksa tabel di bawah pilihan: berapa yang dilunasi, kursnya, dan selisih kursnya. Lalu klik **Validasi**.
+4. Rekonsiliasi otomatis menampilkan pratinjau dulu; tekan sekali lagi untuk membukukan.
+
+**Mata uang asing**
+
+Rekening dolar maupun tagihan dolar yang dibayar dari rekening rupiah dapat dicocokkan. Kursnya dihitung dari uang yang benar-benar keluar atau masuk, dan selisihnya masuk ke akun laba atau rugi selisih kurs perusahaan. Bila kurs itu berbeda jauh dari tabel kurs, pasangannya bertanda **Perlu dicek**. Batasnya 5% dan dapat diubah.
+
+**Satu transfer untuk banyak faktur**
+
+Bila jumlah transfer tidak sama dengan satu faktur mana pun, layar mencari gabungan faktur pelanggan itu yang jumlahnya pas. Potongan yang wajar ikut diperhitungkan:
+
+- PPh 23 atas jasa dan PPh 22 oleh pemungut, dihitung dari DPP fakturnya. Setelah divalidasi, potongannya tercatat di [Bukti Potong dari Pelanggan](../pajak-indonesia.md#pph-yang-dipotong-pelanggan).
+- Biaya transfer, bila batasnya sudah diisi.
+
+Mengklik **Pilih** hanya mengisi pilihan. Tidak ada yang dibukukan sebelum **Validasi**. Bila ada beberapa gabungan yang sama kuatnya, layar mengatakannya supaya Anda bertanya ke pelanggan.
+
+**Pengaturan** di **Pengaturan ▸ Penagihan ▸ Rekonsiliasi Bank**
+
+- **Batas beda kurs (%)**
+- **Biaya Transfer**: jumlah paling besar yang dianggap biaya transfer, dan akunnya. Selama kosong, kekurangan kecil tidak ditebak sebagai biaya transfer.
 
 **Kemampuan**
 
 - Saran pencocokan
 - Model rekonsiliasi dan selisih
 - Pratinjau sebelum membukukan
+- Rekening dan dokumen mata uang asing, dengan selisih kurs
+- Transfer gabungan, potongan PPh, dan biaya transfer
 
 **Batasan saat ini**
 
-- Mata uang asing belum didukung.
+- Akun selisih dan model rekonsiliasi belum bisa digabung dengan dokumen yang mata uangnya berbeda dari rekeningnya. Catat biayanya sebagai transaksi terpisah.
+- Pencarian gabungan mencakup 40 dokumen terbuka per mitra dan paling banyak 8 dokumen per transfer. Di luar itu, pilih sendiri.
+- Baru diuji dengan data contoh, belum dengan mutasi rekening dolar sungguhan.
+
+## Biaya impor ke nilai stok
+
+`clickerp_landed_cost` — Membagi ongkos kirim, bea masuk, dan biaya lokal ke nilai barang yang diterima, supaya laba per barang tidak tampak terlalu besar.
+
+**Letak:** Penagihan ▸ Vendor ▸ Biaya Impor · Pembelian ▸ Order ▸ Biaya Impor · Pembelian ▸ Order ▸ Penerimaan Perlu Biaya Impor
+
+**Yang perlu disiapkan**
+
+1. Bagian keuangan menyetujui metode penilaian stoknya. Fitur ini berlaku untuk barang berharga rata-rata atau FIFO.
+2. Administrator mencentang **Izinkan dibukukan ke nilai stok** di **Pengaturan ▸ Inventaris ▸ Penilaian**, lalu mengisi **Tandai penerimaan impor sejak**. Bawaannya mati, dan selama mati tidak ada nilai stok yang berubah.
+
+**Cara memakai**
+
+1. Buka penerimaan dari pemasok luar negeri yang sudah divalidasi, lalu klik **Biaya Impor**. Baris awalnya diambil dari Analisis Biaya yang sudah disetujui dan masih berupa perkiraan.
+2. Setelah tagihan ekspedisi atau bea masuknya diposting, pilih tagihan itu di kolom **Tagihan / Jurnal**. Jumlah dan akunnya terisi sendiri.
+3. Akuntan memeriksa **Pratinjau**: tambahan per barang, nilai baru per unit, dan jurnalnya. Lalu klik **Bukukan ke Stok**.
+4. Bila keliru, klik **Batalkan Pembagian**. Nilai stok dan jurnalnya dikembalikan, dan tagihannya bisa dibagi lagi.
+
+**Aturannya**
+
+- Angka perkiraan tidak bisa dibukukan. Setiap baris harus menunjuk tagihan atau entri jurnal yang sudah diposting.
+- Satu baris tagihan hanya bisa dibagi sekali, dan tagihan yang sudah dibagi tidak bisa dikembalikan ke draf.
+- Untuk barang yang sudah terjual, bagian biayanya masuk ke harga pokok penjualan.
+- PPN impor dan PPh 22 tidak ikut, karena dapat dikreditkan.
+- Staf Pembelian boleh menyiapkan isiannya. Yang membukukan dan membatalkan hanya Akuntan.
+
+**Batasan saat ini**
+
+- Barang yang nilainya memakai harga standar tidak ikut dibagi.
+- Harga pokok barang yang sudah terjual dikoreksi pada tanggal pembukuannya, bukan pada bulan barang itu terjual.
+- Baru diuji dengan data contoh. Minta bagian keuangan memeriksa jurnal pertamanya.
 
 ## Pembayaran batch
 

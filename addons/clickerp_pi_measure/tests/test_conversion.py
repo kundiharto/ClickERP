@@ -144,7 +144,8 @@ class TestConversion(MeasureCommon):
                 self.assertFalse([n for n, f in self.env[model]._fields.items() if getattr(f, 'comodel_name', None) == 'pi.measurement.unit'], model)
 
     def test_no_dynamic_code_in_the_engine(self):
-        for name in ('lib/engine.py', 'lib/terms.py', 'lib/tabular.py', 'models/unit.py', 'models/lookup.py', 'models/seed.py'):
-            with file_open(f'clickerp_pi_measure/{name}') as handle:
+        for name in ('clickerp_pi_measure/lib/engine.py', 'clickerp_pi_measure/lib/terms.py', 'clickerp_smartfill/lib/tabular.py', 'clickerp_pi_measure/models/unit.py',
+                     'clickerp_pi_measure/models/lookup.py', 'clickerp_pi_measure/models/seed.py'):
+            with file_open(name) as handle:
                 source = re.sub(r'"""[\s\S]*?"""|#.*', '', handle.read())
             self.assertFalse(re.search(r'\b(?:safe_eval|eval|exec|compile|__import__)\s*\(', source), name)

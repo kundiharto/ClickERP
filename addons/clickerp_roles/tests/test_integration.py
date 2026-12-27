@@ -32,7 +32,10 @@ class TestCompanyIsolation(TransactionCase):
             if not name.startswith('clickerp.') or model._transient or model._abstract or 'company_id' not in model._fields:
                 continue
             model_id = self.env['ir.model']._get_id(name)
-            rules = Access.search([('model_id', '=', model_id), ('domain', 'like', 'company_id')])
+            access = Access.search([('model_id', '=', model_id)])
+            if access and all(rule.domain == "[(0, '=', 1)]" for rule in access):
+                continue    # tabel sistem yang tidak terbaca siapa pun
+            rules = access.filtered(lambda rule: 'company_id' in (rule.domain or ''))
             if not rules:
                 missing.append(name)
         self.assertEqual(missing, [], 'model ber-company_id tanpa aturan perusahaan: %s' % missing)

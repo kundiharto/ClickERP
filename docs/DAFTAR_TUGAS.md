@@ -49,7 +49,7 @@ Keterangan bukti: **K** = masih terlihat di kode saat daftar ini disusun. **L** 
 | D11 | Product Intelligence | Dampak perubahan harga ke penawaran terbuka, sinkron daftar harga, matriks persetujuan, pengecualian | L |
 | D12 | Konten, Analitik | Sambungan ke website, Search Console, dan Analytics | L |
 | D13 | WhatsApp | Kirim dari daftar, modul lain, panel ERP di OmniCRM | L |
-| D14 | Bank | Rekonsiliasi mata uang asing, templat file bank per bank | M |
+| D14 | Bank | Templat file bank per bank, selisih dan mata uang asing dalam satu transaksi | M |
 | D15 | Penilaian Kinerja | Laporan perkembangan keterampilan, pengingat umpan balik, PDF | M |
 | D16 | Mutu, Perawatan | Lembar kerja pemeriksaan, sampling | M |
 | D17 | Kurs | Kurs pajak mingguan dari Kementerian Keuangan untuk faktur pajak | S–M |
@@ -65,6 +65,8 @@ Keterangan bukti: **K** = masih terlihat di kode saat daftar ini disusun. **L** 
 | E3 | Pemindaian barcode di gudang | Pemindai atau ponsel |
 | E4 | Tarif pajak, PPh 21, dan BPJS | Pemeriksaan konsultan pajak |
 | E5 | Kecepatan dengan ribuan produk dan dokumen | Data uji besar |
+| E6 | Impor nomor Faktur Pajak dan bukti potong | Berkas unduhan Coretax sungguhan |
+| E7 | Rekonsiliasi rekening dolar | Mutasi rekening dolar sungguhan |
 
 ## F. Menunggu keputusan pemilik
 - Target SLA, bobot KPI, dan ambang beban Kinerja Kerja; angka bawaannya hanya titik awal.

@@ -789,8 +789,8 @@
      "Kunci",
      "Minta Pembatalan",
      "Muat Ulang Data",
-     "Digitalisasi Dokumen",
-     "Order Perbaikan"
+     "Bagi ke Nilai Stok",
+     "Digitalisasi Dokumen"
     ]
    },
    "clickerp_sale_control.menu_exception": {
@@ -846,6 +846,7 @@
      "Batal",
      "Kunci",
      "Buka",
+     "Pesan Tanpa DP",
      "Buat Tagihan"
     ]
    },
@@ -949,8 +950,9 @@
   },
   "files": {
    "addons/clickerp_quotation/models/stock_status.py": "fc496a2863764e02",
+   "addons/clickerp_sale_control/models/down_payment.py": "652cfbf47fbcd9e1",
    "addons/clickerp_sale_control/models/exception.py": "45dcd5b89ad4f8f6",
-   "docs/modul/penjualan-layanan.md": "de9604c4820300a4"
+   "docs/modul/penjualan-layanan.md": "e3f8fe6c2c50a889"
   }
  },
  "E2E-L3-02": {
@@ -1231,8 +1233,8 @@
      "Kunci",
      "Minta Pembatalan",
      "Muat Ulang Data",
-     "Digitalisasi Dokumen",
-     "Order Perbaikan"
+     "Bagi ke Nilai Stok",
+     "Digitalisasi Dokumen"
     ]
    },
    "clickerp_insights.menu_inbox": {
@@ -1306,6 +1308,7 @@
      "Batal",
      "Kunci",
      "Buka",
+     "Pesan Tanpa DP",
      "Buat Tagihan"
     ]
    },
@@ -1389,7 +1392,7 @@
   "files": {
    "addons/clickerp_currency_rate/__manifest__.py": "123234f725a9c19b",
    "addons/clickerp_insights/models/insight_rules.py": "5258958173da86fb",
-   "docs/modul/penjualan-layanan.md": "de9604c4820300a4"
+   "docs/modul/penjualan-layanan.md": "e3f8fe6c2c50a889"
   }
  },
  "E2E-L3-04": {
@@ -1428,8 +1431,8 @@
      "Kunci",
      "Minta Pembatalan",
      "Muat Ulang Data",
-     "Digitalisasi Dokumen",
-     "Order Perbaikan"
+     "Bagi ke Nilai Stok",
+     "Digitalisasi Dokumen"
     ]
    },
    "account.menu_action_move_out_refund_type": {
@@ -1465,8 +1468,8 @@
      "Kunci",
      "Minta Pembatalan",
      "Muat Ulang Data",
-     "Digitalisasi Dokumen",
-     "Order Perbaikan"
+     "Bagi ke Nilai Stok",
+     "Digitalisasi Dokumen"
     ]
    },
    "clickerp_quality.menu_quality_alert": {
@@ -1923,8 +1926,8 @@
      "Kunci",
      "Minta Pembatalan",
      "Muat Ulang Data",
-     "Digitalisasi Dokumen",
-     "Order Perbaikan"
+     "Bagi ke Nilai Stok",
+     "Digitalisasi Dokumen"
     ]
    },
    "base.menu_action_res_users": {
@@ -2175,7 +2178,7 @@
   }
  },
  "E2E-L4-01": {
-  "verified_at": "2026-12-26",
+  "verified_at": "2026-12-27",
   "screens": {
    "account.menu_action_move_in_invoice_type": {
     "menu_path": "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan",
@@ -2210,8 +2213,8 @@
      "Kunci",
      "Minta Pembatalan",
      "Muat Ulang Data",
-     "Digitalisasi Dokumen",
-     "Order Perbaikan"
+     "Bagi ke Nilai Stok",
+     "Digitalisasi Dokumen"
     ]
    },
    "clickerp_account_reports.menu_report_aged_payable": {
@@ -2327,6 +2330,7 @@
      "Batal",
      "Kunci",
      "Buka",
+     "Pesan Tanpa DP",
      "Buat Tagihan"
     ]
    },
@@ -2412,7 +2416,7 @@
   "files": {
    "addons/clickerp_account_closing/models/closing.py": "18aed723476d73c8",
    "addons/clickerp_account_reports/__manifest__.py": "2f1fe67694fbd7e1",
-   "addons/clickerp_bank_reconcile/__manifest__.py": "6daff1fc0dfd5fd4"
+   "addons/clickerp_bank_reconcile/__manifest__.py": "0014a2c4868a6959"
   }
  },
  "E2E-L4-02": {
@@ -2451,8 +2455,8 @@
      "Kunci",
      "Minta Pembatalan",
      "Muat Ulang Data",
-     "Digitalisasi Dokumen",
-     "Order Perbaikan"
+     "Bagi ke Nilai Stok",
+     "Digitalisasi Dokumen"
     ]
    },
    "clickerp_field_service.menu_fsm_route": {
@@ -2577,11 +2581,11 @@
    "addons/clickerp_field_service/models/task.py": "858431bc7703aac5",
    "addons/clickerp_helpdesk/models/ticket.py": "689de1a2c2e0dbd0",
    "addons/clickerp_marketing_automation/models/campaign.py": "e4186094f3d0ea35",
-   "docs/modul/penjualan-layanan.md": "de9604c4820300a4"
+   "docs/modul/penjualan-layanan.md": "e3f8fe6c2c50a889"
   }
  },
  "FIN-L1-01": {
-  "verified_at": "2026-12-26",
+  "verified_at": "2026-12-27",
   "screens": {
    "account.menu_action_move_in_invoice_type": {
     "menu_path": "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan",
@@ -2616,8 +2620,8 @@
      "Kunci",
      "Minta Pembatalan",
      "Muat Ulang Data",
-     "Digitalisasi Dokumen",
-     "Order Perbaikan"
+     "Bagi ke Nilai Stok",
+     "Digitalisasi Dokumen"
     ]
    }
   },
@@ -2628,7 +2632,7 @@
   }
  },
  "FIN-L1-02": {
-  "verified_at": "2026-12-26",
+  "verified_at": "2026-12-27",
   "screens": {
    "clickerp_bank_import.menu_clickerp_bank_import": {
     "menu_path": "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Impor Mutasi Bank",
@@ -2658,7 +2662,7 @@
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
-    "implementation_status": "partial",
+    "implementation_status": "active",
     "key_actions": [
      "Impor file",
      "Temukan Transaksi Duplikat",
@@ -2677,8 +2681,8 @@
   },
   "files": {
    "addons/clickerp_bank_import/views/bank_import_views.xml": "72ee2a7d65981ffd",
-   "addons/clickerp_bank_reconcile/models/bank_rec.py": "0df7c0c1b6ef3eb3",
-   "addons/clickerp_bank_reconcile/static/src/matching.js": "2f3ac4a25ec0b1dd"
+   "addons/clickerp_bank_reconcile/models/bank_rec.py": "1b49d110082863fa",
+   "addons/clickerp_bank_reconcile/static/src/matching.js": "e7061321698e590e"
   }
  },
  "FIN-L1-03": {
@@ -2763,7 +2767,7 @@
   }
  },
  "FIN-L2-01": {
-  "verified_at": "2026-12-26",
+  "verified_at": "2026-12-27",
   "screens": {
    "account.menu_action_move_in_invoice_type": {
     "menu_path": "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan",
@@ -2798,8 +2802,8 @@
      "Kunci",
      "Minta Pembatalan",
      "Muat Ulang Data",
-     "Digitalisasi Dokumen",
-     "Order Perbaikan"
+     "Bagi ke Nilai Stok",
+     "Digitalisasi Dokumen"
     ]
    },
    "clickerp_l10n_id_tax.menu_tax_vat_line": {
@@ -2815,7 +2819,8 @@
     ],
     "implementation_status": "active",
     "key_actions": [
-     "Baru"
+     "Baru",
+     "Impor Nomor dari Coretax"
     ]
    },
    "clickerp_l10n_id_tax.menu_tax_vat_period": {
@@ -2848,7 +2853,7 @@
   }
  },
  "FIN-L2-02": {
-  "verified_at": "2026-12-26",
+  "verified_at": "2026-12-27",
   "screens": {
    "account.menu_action_move_in_invoice_type": {
     "menu_path": "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan",
@@ -2883,8 +2888,8 @@
      "Kunci",
      "Minta Pembatalan",
      "Muat Ulang Data",
-     "Digitalisasi Dokumen",
-     "Order Perbaikan"
+     "Bagi ke Nilai Stok",
+     "Digitalisasi Dokumen"
     ]
    },
    "clickerp_l10n_id_tax.menu_tax_withholding": {
@@ -2903,7 +2908,8 @@
      "Baru",
      "Terbitkan",
      "Cetak PDF",
-     "Batalkan"
+     "Batalkan",
+     "Impor Nomor dari Coretax"
     ]
    }
   },
@@ -2914,7 +2920,7 @@
   }
  },
  "FIN-L2-03": {
-  "verified_at": "2026-12-26",
+  "verified_at": "2026-12-27",
   "screens": {
    "account.menu_action_account_payments_payable": {
     "menu_path": "Keuangan & Akuntansi ▸ Vendor ▸ Pembayaran",
@@ -2975,8 +2981,8 @@
      "Kunci",
      "Minta Pembatalan",
      "Muat Ulang Data",
-     "Digitalisasi Dokumen",
-     "Order Perbaikan"
+     "Bagi ke Nilai Stok",
+     "Digitalisasi Dokumen"
     ]
    },
    "clickerp_payment_batch.menu_batch_payment_outbound": {
@@ -3009,7 +3015,7 @@
   }
  },
  "FIN-L3-01": {
-  "verified_at": "2026-12-26",
+  "verified_at": "2026-12-27",
   "screens": {
    "account.menu_action_move_in_invoice_type": {
     "menu_path": "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan",
@@ -3044,8 +3050,8 @@
      "Kunci",
      "Minta Pembatalan",
      "Muat Ulang Data",
-     "Digitalisasi Dokumen",
-     "Order Perbaikan"
+     "Bagi ke Nilai Stok",
+     "Digitalisasi Dokumen"
     ]
    }
   },
@@ -6228,7 +6234,8 @@
      "Cetak",
      "Batal",
      "Kunci",
-     "Buka"
+     "Buka",
+     "Pesan Tanpa DP"
     ]
    }
   },
@@ -6238,7 +6245,7 @@
   }
  },
  "PUR-L2-01": {
-  "verified_at": "2026-12-26",
+  "verified_at": "2026-12-27",
   "screens": {
    "clickerp_pi_sourcing.menu_pi_quotation": {
     "menu_path": "Produk Intelijen ▸ Sourcing ▸ Kutipan Pemasok",
@@ -6312,7 +6319,8 @@
      "Cetak",
      "Batal",
      "Kunci",
-     "Buka"
+     "Buka",
+     "Pesan Tanpa DP"
     ]
    }
   },
@@ -6380,7 +6388,7 @@
   }
  },
  "PUR-L2-03": {
-  "verified_at": "2026-12-26",
+  "verified_at": "2026-12-27",
   "screens": {
    "clickerp_pi_sourcing.menu_pi_discovery": {
     "menu_path": "Produk Intelijen ▸ Sourcing ▸ Permintaan Discovery",
@@ -6435,7 +6443,8 @@
      "Cetak",
      "Batal",
      "Kunci",
-     "Buka"
+     "Buka",
+     "Pesan Tanpa DP"
     ]
    }
   },
@@ -7610,6 +7619,7 @@
      "Batal",
      "Kunci",
      "Buka",
+     "Pesan Tanpa DP",
      "Buat Tagihan"
     ]
    },
@@ -7654,7 +7664,7 @@
   },
   "files": {
    "addons/clickerp_quotation/models/price_hold.py": "2d477bba55cff1c6",
-   "docs/modul/penjualan-layanan.md": "de9604c4820300a4"
+   "docs/modul/penjualan-layanan.md": "e3f8fe6c2c50a889"
   }
  },
  "SLB-L3-04": {

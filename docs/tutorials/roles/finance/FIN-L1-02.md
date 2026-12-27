@@ -23,11 +23,11 @@ required_permissions: [account.group_account_readonly]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Transaksi yang belum dicocokkan di layar Rekonsiliasi, pada rekening rupiah mana pun."
-last_verified_at: "2026-12-26"
-friction_level: high_friction
+last_verified_at: "2026-12-27"
+friction_level: moderate
 current_step_count: 7
 automation_potential: partial
-friction_refs: [FRIC-BANK-02, FRIC-BANK-03]
+friction_refs: [FRIC-BANK-03]
 key_buttons: ["Rekonsiliasi otomatis", "Validasi", "Batalkan"]
 evidence_files:
   - addons/clickerp_bank_import/views/bank_import_views.xml
@@ -74,7 +74,8 @@ Pelanggan tersinggung karena merasa sudah membayar. Uangnya memang ada di rekeni
 - **Mutasi yang sama tidak masuk dua kali.** Baris yang sudah pernah diimpor dilewati, jadi file dengan tanggal yang tumpang tindih tetap aman.
 - **Hanya nomor dan jumlah yang sama persis yang dicentang otomatis.** Calon lain bertanda **Perlu dicek** dan menunggu keputusan Anda.
 - **Validasi menunggu sisa 0,00.** Selisih harus diberi akun, sehingga tidak ada uang tanpa penjelasan.
-- **Hanya rekening rupiah.** Mutasi rekening mata uang asing ditolak di layar ini.
+- **Rekening dan tagihan mata uang asing juga bisa dicocokkan.** Kurs dan selisih kursnya tampil sebelum **Validasi**.
+- **Gabungan faktur hanya ditawarkan, tidak dibukukan sendiri.** Yang memutuskan tetap Anda.
 
 ## 6. Jebakan Umum & Rencana Darurat (Fallback)
 
@@ -84,7 +85,7 @@ Pelanggan tersinggung karena merasa sudah membayar. Uangnya memang ada di rekeni
 | "Semua … transaksi sudah pernah diimpor (duplikat)" | File itu sudah pernah diunggah | Tidak perlu apa-apa. Unduh mutasi tanggal berikutnya |
 | Mutasi masuk ke rekening yang salah | **Jurnal** tidak diperiksa sebelum impor | Jangan dicocokkan. Minta manajer akuntansi menghapusnya, lalu impor ulang |
 | Beberapa faktur berjumlah sama | Banyak pelanggan membeli barang yang sama | Cocokkan nama di keterangan transfer. Bila ragu, tanyakan Penjualan |
-| Satu transfer untuk banyak faktur, atau kurang karena dipotong PPh | Pelanggan membayar sekaligus | Pilih semua fakturnya, lalu isi akun untuk selisihnya. Hitung dulu potongannya dari bukti potong |
+| Satu transfer untuk banyak faktur, atau kurang karena dipotong PPh | Pelanggan membayar sekaligus | Klik **Pilih** pada gabungan yang ditawarkan, lalu cocokkan dengan rincian dari pelanggan. PPh yang dipotong tercatat dan bukti potongnya ditunggu di **Bukti Potong dari Pelanggan** |
 | Salah mencocokkan | Faktur lain yang terpilih | Klik **tampilkan semua**, cari barisnya, lalu **Batalkan**. Barisnya terbuka lagi untuk dicocokkan ulang |
 
 ## 7. Checklist Selesai dengan Benar

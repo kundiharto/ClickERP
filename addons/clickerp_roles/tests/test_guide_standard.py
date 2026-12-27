@@ -12,7 +12,7 @@ LEGACY_UNCOVERED = {
     # baris/anak (tampil di dalam form induknya, panduannya ada di model induk)
     'account.loan.line', 'clickerp.approval.approver', 'clickerp.budget.line', 'clickerp.closing.check', 'clickerp.eco.approval',
     'clickerp.eco.approval.template', 'clickerp.helpdesk.sla', 'clickerp.helpdesk.ticket.sla', 'clickerp.mrp.step.result',
-    'clickerp.sign.signer', 'hr.payslip.input', 'hr.payslip.line', 'hr.payslip.worked.days', 'marketing.participant', 'marketing.trace',
+    'clickerp.mps.run.line', 'clickerp.sign.signer', 'clickerp.tax.number.import.line', 'hr.payslip.input', 'hr.payslip.line', 'hr.payslip.worked.days', 'marketing.participant', 'marketing.trace',
     # model sistem tanpa form kerja bagi pengguna
     'clickerp.insight',
 }

@@ -15,3 +15,14 @@ access_company_tax_config,clickerp.tax.config company,clickerp.tax.config,,crud,
 access_company_tax_wh,clickerp.tax.withholding company,clickerp.tax.withholding,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
 access_company_tax_vat,clickerp.tax.vat.period company,clickerp.tax.vat.period,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
 access_company_tax_vat_line,clickerp.tax.vat.line company,clickerp.tax.vat.line,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_number_import_user,clickerp.tax.number.import user,clickerp.tax.number.import,group_tax_user,crud,
+access_number_import_company,clickerp.tax.number.import company,clickerp.tax.number.import,,crud,"[('company_id', 'in', company_ids)]"
+access_number_import_column_user,clickerp.tax.number.import.column user,clickerp.tax.number.import.column,group_tax_user,crud,
+access_number_import_column_company,clickerp.tax.number.import.column company,clickerp.tax.number.import.column,,crud,"[('import_id.company_id', 'in', company_ids)]"
+access_number_import_line_user,clickerp.tax.number.import.line user,clickerp.tax.number.import.line,group_tax_user,crud,
+access_number_import_line_company,clickerp.tax.number.import.line company,clickerp.tax.number.import.line,,crud,"[('import_id.company_id', 'in', company_ids)]"
+access_number_import_start_user,clickerp.tax.number.import.start user,clickerp.tax.number.import.start,group_tax_user,crud,"[('create_uid', '=', user.id)]"
+access_withheld_user,clickerp.tax.withheld user,clickerp.tax.withheld,group_tax_user,crud,
+access_withheld_invoice,clickerp.tax.withheld akuntansi,clickerp.tax.withheld,account.group_account_user,cru,
+access_withheld_readonly,clickerp.tax.withheld readonly akuntansi,clickerp.tax.withheld,account.group_account_readonly,r,
+access_withheld_company,clickerp.tax.withheld company,clickerp.tax.withheld,,crud,"[('company_id', 'in', company_ids)]"

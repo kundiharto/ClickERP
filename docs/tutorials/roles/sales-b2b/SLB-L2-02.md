@@ -27,7 +27,7 @@ last_verified_at: "2026-12-26"
 friction_level: moderate
 current_step_count: 5
 automation_potential: partial
-friction_refs: [FRIC-DP-01, FRIC-SO-06]
+friction_refs: [FRIC-SO-06]
 key_buttons: ["Ajukan Persetujuan", "Setujui", "Tolak", "Tarik Pengajuan"]
 evidence_files:
   - addons/clickerp_sale_control/models/exception.py
@@ -76,6 +76,7 @@ Dua minggu setelah pengiriman, Keuangan menagih seperti biasa. Pelanggan menunju
 - **Standarnya diatur perusahaan** di **Penjualan ▸ Konfigurasi ▸ Kendali Penjualan**. Pelanggan tertentu boleh punya standar sendiri di kontaknya, dan yang bisa mengubahnya hanya penyetuju.
 - **Persetujuan berlaku untuk isi yang diajukan.** Bila totalnya naik, terminnya lebih panjang, DP-nya lebih kecil, atau pelanggannya diganti, pengajuannya gugur dan harus diajukan lagi.
 - **Pemohon tidak memutuskan pengajuannya sendiri** selama ada atasan yang juga penyetuju.
+- **Uang muka yang disepakati ikut terpantau.** Setelah pesanan dikonfirmasi, **Uang Muka** menunjukkan apakah sudah ditagih dan diterima.
 - **Diskon diajukan terpisah.** Bila pelanggan juga menawar harga, pakai [Ajukan Diskon](/help/SLB-L2-04).
 
 ## 6. Jebakan Umum & Rencana Darurat (Fallback)

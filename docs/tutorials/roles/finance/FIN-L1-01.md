@@ -19,7 +19,7 @@ required_permissions: [account.group_account_invoice]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Tagihan dengan saringan Tidak Cocok."
-last_verified_at: "2026-12-26"
+last_verified_at: "2026-12-27"
 friction_level: smooth
 current_step_count: 6
 automation_potential: partial

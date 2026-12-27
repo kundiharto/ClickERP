@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="product_freight" model="product.product">
+            <field name="name">Ongkos Kirim Impor</field>
+            <field name="type">service</field>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="landed_cost_ok" eval="True"/>
+            <field name="landed_cost_kind">freight</field>
+            <field name="split_method_landed_cost">by_current_cost_price</field>
+            <field name="taxes_id" eval="[(5,)]"/>
+            <field name="supplier_taxes_id" eval="[(5,)]"/>
+        </record>
+        <record id="product_insurance" model="product.product">
+            <field name="name">Asuransi Pengiriman</field>
+            <field name="type">service</field>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="landed_cost_ok" eval="True"/>
+            <field name="landed_cost_kind">insurance</field>
+            <field name="split_method_landed_cost">by_current_cost_price</field>
+            <field name="taxes_id" eval="[(5,)]"/>
+            <field name="supplier_taxes_id" eval="[(5,)]"/>
+        </record>
+        <record id="product_duty" model="product.product">
+            <field name="name">Bea Masuk</field>
+            <field name="type">service</field>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="landed_cost_ok" eval="True"/>
+            <field name="landed_cost_kind">duty</field>
+            <field name="split_method_landed_cost">by_current_cost_price</field>
+            <field name="taxes_id" eval="[(5,)]"/>
+            <field name="supplier_taxes_id" eval="[(5,)]"/>
+        </record>
+        <record id="product_excise" model="product.product">
+            <field name="name">Cukai</field>
+            <field name="type">service</field>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="landed_cost_ok" eval="True"/>
+            <field name="landed_cost_kind">excise</field>
+            <field name="split_method_landed_cost">by_current_cost_price</field>
+            <field name="taxes_id" eval="[(5,)]"/>
+            <field name="supplier_taxes_id" eval="[(5,)]"/>
+        </record>
+        <record id="product_handling" model="product.product">
+            <field name="name">Biaya Lokal (gudang, pelabuhan, trucking)</field>
+            <field name="type">service</field>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="landed_cost_ok" eval="True"/>
+            <field name="landed_cost_kind">handling</field>
+            <field name="split_method_landed_cost">by_current_cost_price</field>
+            <field name="taxes_id" eval="[(5,)]"/>
+            <field name="supplier_taxes_id" eval="[(5,)]"/>
+        </record>
+        <record id="product_other" model="product.product">
+            <field name="name">Biaya Impor Lainnya</field>
+            <field name="type">service</field>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="landed_cost_ok" eval="True"/>
+            <field name="landed_cost_kind">other</field>
+            <field name="split_method_landed_cost">by_current_cost_price</field>
+            <field name="taxes_id" eval="[(5,)]"/>
+            <field name="supplier_taxes_id" eval="[(5,)]"/>
+        </record>
+    </data>
+</odoo>

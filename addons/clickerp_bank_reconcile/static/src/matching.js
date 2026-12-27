@@ -16,7 +16,7 @@ export class BankMatching extends Component {
         this.state = proxy({
             journals: [], journalId: null, onlyOpen: true, lines: [], total: 0, openTotal: 0,
             loading: true, error: "", notice: "", expanded: null, preview: null,
-            panel: { suggestions: [], results: [], batches: [], term: "", selected: [], models: [], accounts: [], accountQuery: "", account: null, label: "", modelId: "" },
+            panel: { combos: [], combosMore: false, combosAmbiguous: false, combo: null, writeoff: null, plan: null, suggestions: [], results: [], batches: [], term: "", selected: [], models: [], accounts: [], accountQuery: "", account: null, label: "", modelId: "" },
         });
         onMounted(() => this.init());
     }
@@ -73,14 +73,19 @@ export class BankMatching extends Component {
             return;
         }
         const p = this.state.panel;
-        Object.assign(p, { suggestions: [], results: [], batches: [], term: "", selected: [], models: [], accounts: [], accountQuery: "", account: null, label: "", modelId: "" });
+        Object.assign(p, { combos: [], combosMore: false, combosAmbiguous: false, combo: null, writeoff: null, plan: null, suggestions: [], results: [], batches: [], term: "", selected: [], models: [], accounts: [], accountQuery: "", account: null, label: "", modelId: "" });
         this.state.expanded = line.id;
         try {
-            [p.suggestions, p.models, p.batches] = await Promise.all([
+            let combos;
+            [p.suggestions, p.models, p.batches, combos] = await Promise.all([
                 this.orm.call(ST, "clickerp_suggest", [[line.id]]),
                 this.orm.call(ST, "clickerp_models", [[line.id]]),
                 this.orm.call(ST, "clickerp_batches", [[line.id]]),
+                this.orm.call(ST, "clickerp_combos", [[line.id]]),
             ]);
+            p.combos = combos.combos;
+            p.combosMore = combos.more;
+            p.combosAmbiguous = combos.ambiguous;
         } catch (e) {
             this.fail(e);
         }
@@ -93,16 +98,88 @@ export class BankMatching extends Component {
     }
     toggleItem(item) {
         const sel = this.state.panel.selected;
+        this.dropCombo();
         const i = sel.findIndex((s) => s.id === item.id);
         if (i >= 0) {
             sel.splice(i, 1);
         } else {
             sel.push({ ...item, amount: "", full: false });
         }
+        return this.refreshPlan();
+    }
+
+    // ---- transfer gabungan
+    comboText(c) {
+        const parts = [`${c.items.length} dokumen, jumlahnya ${this.fmt(c.total)}`];
+        if (c.deduction) {
+            parts.push(`${c.gap > 0 ? "dikurangi" : "ditambah"} ${c.deduction.label} ${this.fmt(Math.abs(c.gap))}`);
+        }
+        parts.push(`= ${this.fmt(c.amount)}`);
+        return parts.join(" ");
+    }
+    /** Mengisi pilihan di panel. Belum membukukan apa pun: pengguna tetap menekan Validasi. */
+    pickCombo(c) {
+        const p = this.state.panel;
+        p.selected = c.items.map((item) => ({ ...item, amount: "", full: true }));
+        p.writeoff = c.deduction;
+        p.combo = c.key;
+        p.account = c.deduction ? { id: c.deduction.account_id } : null;
+        p.accountQuery = c.deduction ? c.deduction.account : "";
+        p.accounts = [];
+        p.label = c.deduction ? c.deduction.label : "";
+        p.plan = null;
+    }
+    /** Pilihannya diubah sendiri: potongan dari saran tidak berlaku lagi. */
+    dropCombo() {
+        const p = this.state.panel;
+        if (p.writeoff) {
+            Object.assign(p, { writeoff: null, account: null, accountQuery: "", label: "" });
+        }
+        p.combo = null;
+    }
+
+    // ---- mata uang asing: hitungannya selalu dari server, sama dengan yang dibukukan
+    isForeign(line) {
+        return line.foreign || this.state.panel.selected.some((s) => s.foreign);
+    }
+    choice() {
+        const p = this.state.panel;
+        const matches = p.selected.map((s) => ({ aml_id: s.id, amount: s.amount !== "" ? parseFloat(s.amount) : null, full: s.full }));
+        const writeoff = p.account ? { ...(p.writeoff || {}), account_id: p.account.id, label: p.label || null } : null;
+        return [matches, writeoff, !p.account && p.modelId ? parseInt(p.modelId, 10) : null];
+    }
+    async refreshPlan() {
+        const p = this.state.panel;
+        const line = this.state.lines.find((l) => l.id === this.state.expanded);
+        if (!line || !p.selected.length || !this.isForeign(line)) {
+            p.plan = null;
+            return;
+        }
+        const ticket = (this.planTicket = (this.planTicket || 0) + 1);
+        const plan = await this.orm.call(ST, "clickerp_preview", [[line.id], ...this.choice()]);
+        if (ticket === this.planTicket) {
+            p.plan = plan;
+        }
+    }
+    setAmount(item, value) {
+        item.amount = value;
+        this.dropCombo();
+        return this.refreshPlan();
+    }
+    setFull(item, value) {
+        item.full = value;
+        this.dropCombo();
+        return this.refreshPlan();
+    }
+    setModel(value) {
+        this.state.panel.modelId = value;
+        return this.refreshPlan();
+    }
+    fmtRate(v) {
+        return new Intl.NumberFormat("id-ID", { maximumFractionDigits: 4 }).format(v || 0);
     }
     remainder(line) {
-        let left = line.residual !== undefined && line.residual !== null ? Math.abs(line.residual) * Math.sign(line.amount) : line.amount;
-        left = line.amount;
+        let left = line.amount;
         for (const s of this.state.panel.selected) {
             const want = s.amount !== "" ? Math.abs(parseFloat(s.amount) || 0) : Math.abs(s.residual);
             const part = Math.sign(s.residual) * (s.full ? Math.abs(s.residual) : Math.min(Math.abs(s.residual), want));
@@ -111,8 +188,13 @@ export class BankMatching extends Component {
         return left;
     }
     onAccountInput(ev) {
+        const hadAccount = this.state.panel.account;
         this.state.panel.accountQuery = ev.target.value;
         this.state.panel.account = null;
+        this.state.panel.writeoff = null;
+        if (hadAccount) {
+            this.refreshPlan();
+        }
         return this.searchAccounts();
     }
     async searchAccounts() {
@@ -127,13 +209,10 @@ export class BankMatching extends Component {
         this.state.panel.account = a;
         this.state.panel.accounts = [];
         this.state.panel.accountQuery = `${a.code} ${a.name}`;
+        return this.refreshPlan();
     }
     async validate(line) {
-        const p = this.state.panel;
-        const matches = p.selected.map((s) => ({ aml_id: s.id, amount: s.amount !== "" ? parseFloat(s.amount) : null, full: s.full }));
-        const writeoff = p.account ? { account_id: p.account.id, label: p.label || null } : null;
-        const model_id = !p.account && p.modelId ? parseInt(p.modelId, 10) : null;
-        await this.run(line, () => this.orm.call(ST, "clickerp_reconcile", [[line.id], matches, writeoff, model_id]));
+        await this.run(line, () => this.orm.call(ST, "clickerp_reconcile", [[line.id], ...this.choice()]));
     }
     async applyModel(line, m) {
         await this.run(line, () => this.orm.call(ST, "clickerp_apply_model", [[line.id], m.id]));

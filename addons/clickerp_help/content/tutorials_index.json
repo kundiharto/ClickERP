@@ -225,6 +225,13 @@
     "url": "https://kundiharto.github.io/ClickERP/aplikasi/bank/"
    }
   },
+  "clickerp_bank_tax": {
+   "name": "Rekonsiliasi Bank dan PPh Pelanggan",
+   "chapter": {
+    "title": "Mutasi dan rekonsiliasi bank",
+    "url": "https://kundiharto.github.io/ClickERP/aplikasi/bank/"
+   }
+  },
   "clickerp_barcode": {
    "name": "Barcode",
    "chapter": {
@@ -328,6 +335,13 @@
    "chapter": {
     "title": "Pajak Indonesia",
     "url": "https://kundiharto.github.io/ClickERP/aplikasi/pajak/"
+   }
+  },
+  "clickerp_landed_cost": {
+   "name": "Biaya Impor ke Nilai Stok",
+   "chapter": {
+    "title": "Sourcing dan biaya",
+    "url": "https://kundiharto.github.io/ClickERP/aplikasi/sourcing/"
    }
   },
   "clickerp_marketing_automation": {
@@ -696,13 +710,6 @@
     "title": "Inventaris",
     "url": "https://kundiharto.github.io/ClickERP/aplikasi/inventaris/"
    }
-  },
-  "stock_account": {
-   "name": "Akuntansi WMS",
-   "chapter": {
-    "title": "Inventaris",
-    "url": "https://kundiharto.github.io/ClickERP/aplikasi/inventaris/"
-   }
   }
  },
  "tutorials": [
@@ -1058,11 +1065,10 @@
     "current_step_count": 5,
     "automation_potential": "partial",
     "friction_refs": [
-     "FRIC-DP-01",
      "FRIC-SO-06"
     ]
    },
-   "searchable_text": "slb l2 02 pelanggan minta termin lebih panjang atau dp kecil dari standar sales menjanjikan 60 hari tanpa persetujuan dan finance baru tahu saat menagih tulis yang diminta di penawaran lalu keputusan penyetuju sebelum menjanjikannya b2b industri manajer direksi ar ap tax tempo uang muka piutang penjualan order pengajuan syarat khusus clickerp sale control approvals kendali dikerjakan oleh staf dibantu biasanya keuangan dipakai bayar lama harus sudah ada draf berisi produk harga hasil akhir nya disetujui tercatat alasannya penawarannya boleh dikirim meminta setelah barang tiba langsung mengiyakan supaya pesanannya tidak lari dua minggu pengiriman seperti biasa menunjukkan janji chat uangnya masuk bulan kemudian padahal pemasok dibayar ini 1 buka satu milik anda 2 ubah pembayaran menjadi 30 simpan muncul pita perlu menyebut standarnya 3 klik ajukan untuk melihat isiannya batal 4 kembalikan terminnya semula pitanya hilang sendiri isi persis permintaan baca atasnya bila syaratnya masih dalam batas alasan tunggu keputusannya ke cukup bilang permintaannya sedang diproses 5 kirim estafet pekerjaan saya sana tampil belum lunas lewat jatuh pilih setujui tolak dengan catatan terbawa fakturnya jadi tanggal penagihannya sesuai tertahan bisa dikonfirmasi tetap disimpan diatur perusahaan konfigurasi tertentu punya kontaknya mengubahnya hanya berlaku diajukan totalnya naik pelanggannya diganti pengajuannya gugur lagi pemohon memutuskan selama atasan juga diskon terpisah menawar pakai help 04 terjadi penyebab dilakukan ditolak luar diubah sesudahnya terbaru terkirim berubah buat revisi pesanan salah mengajukan angkanya keliru lihat tarik risikonya terlalu besar catatannya tawarkan pendek pdf sama dibicarakan keluar"
+   "searchable_text": "slb l2 02 pelanggan minta termin lebih panjang atau dp kecil dari standar sales menjanjikan 60 hari tanpa persetujuan dan finance baru tahu saat menagih tulis yang diminta di penawaran lalu keputusan penyetuju sebelum menjanjikannya b2b industri manajer direksi ar ap tax tempo uang muka piutang penjualan order pengajuan syarat khusus clickerp sale control approvals kendali dikerjakan oleh staf dibantu biasanya keuangan dipakai bayar lama harus sudah ada draf berisi produk harga hasil akhir nya disetujui tercatat alasannya penawarannya boleh dikirim meminta setelah barang tiba langsung mengiyakan supaya pesanannya tidak lari dua minggu pengiriman seperti biasa menunjukkan janji chat uangnya masuk bulan kemudian padahal pemasok dibayar ini 1 buka satu milik anda 2 ubah pembayaran menjadi 30 simpan muncul pita perlu menyebut standarnya 3 klik ajukan untuk melihat isiannya batal 4 kembalikan terminnya semula pitanya hilang sendiri isi persis permintaan baca atasnya bila syaratnya masih dalam batas alasan tunggu keputusannya ke cukup bilang permintaannya sedang diproses 5 kirim estafet pekerjaan saya sana tampil belum lunas lewat jatuh pilih setujui tolak dengan catatan terbawa fakturnya jadi tanggal penagihannya sesuai tertahan bisa dikonfirmasi tetap disimpan diatur perusahaan konfigurasi tertentu punya kontaknya mengubahnya hanya berlaku diajukan totalnya naik pelanggannya diganti pengajuannya gugur lagi pemohon memutuskan selama atasan juga disepakati ikut terpantau pesanan apakah ditagih diterima diskon terpisah menawar pakai help 04 terjadi penyebab dilakukan ditolak luar diubah sesudahnya terbaru terkirim berubah buat revisi salah mengajukan angkanya keliru lihat tarik risikonya terlalu besar catatannya tawarkan pendek pdf sama dibicarakan keluar"
   },
   {
    "id": "SLB-L2-03",
@@ -2565,7 +2571,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Tagihan dengan saringan Tidak Cocok.",
-   "last_verified_at": "2026-12-26",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan"
    ],
@@ -2622,7 +2628,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Transaksi yang belum dicocokkan di layar Rekonsiliasi, pada rekening rupiah mana pun.",
-   "last_verified_at": "2026-12-26",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Impor Mutasi Bank",
     "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Rekonsiliasi"
@@ -2648,15 +2654,14 @@
     }
    ],
    "friction": {
-    "friction_level": "high_friction",
+    "friction_level": "moderate",
     "current_step_count": 7,
     "automation_potential": "partial",
     "friction_refs": [
-     "FRIC-BANK-02",
      "FRIC-BANK-03"
     ]
    },
-   "searchable_text": "fin l1 02 impor mutasi rekening rupiah dan cocokkan dengan faktur uang masuk terlihat di tetapi fakturnya masih tertulis belum dibayar unggah dari bank biarkan sistem mencocokkan yang nomornya jelas lalu selesaikan sisanya satu per finance ar ap tax rekonsiliasi pembayaran lunas keuangan akuntansi transaksi clickerp import reconcile dikerjakan oleh staf sebaiknya setiap hari dibantu penjualan bila pengirim uangnya tidak dikenali dipakai saat sudah bisa diunduh harus ada file internet banking hasil akhir berstatus punya penjelasan pelanggan mentransfer senin kamis menulis jadi pengingat tagihan tetap terkirim tersinggung karena merasa membayar memang sejak hanya mencatatnya 1 buka pilih 2 klik otomatis muncul baru pratinjau tersimpan 3 baca pasangannya tutup jendelanya periksa jurnal terisi adalah pertama tentu anda uji gulir ke bawah jendela jumlah baris selisih bersih 4 rekeningnya nomor jumlahnya sama dicentang tombol 5 untuk barisnya nama pelanggannya sesuai keterangan transfer bukan saja 6 biaya isi akunnya akun misalnya administrasi 7 setelah 0 00 validasi estafet kirim tanggal keterangannya terbuka sampai jawaban dua kali pernah diimpor dilewati tumpang tindih aman persis calon lain bertanda perlu dicek menunggu keputusan sisa diberi sehingga tanpa mata asing ditolak layar ini terjadi penyebab dilakukan seperti apa hasilnya bagian paling semua duplikat itu diunggah unduh berikutnya salah diperiksa sebelum jangan dicocokkan minta manajer menghapusnya ulang beberapa berjumlah banyak membeli barang ragu tanyakan atau kurang dipotong pph sekaligus selisihnya hitung dulu potongannya bukti potong terpilih tampilkan cari batalkan lagi ditanyakan seseorang"
+   "searchable_text": "fin l1 02 impor mutasi rekening rupiah dan cocokkan dengan faktur uang masuk terlihat di tetapi fakturnya masih tertulis belum dibayar unggah dari bank biarkan sistem mencocokkan yang nomornya jelas lalu selesaikan sisanya satu per finance ar ap tax rekonsiliasi pembayaran lunas keuangan akuntansi transaksi clickerp import reconcile dikerjakan oleh staf sebaiknya setiap hari dibantu penjualan bila pengirim uangnya tidak dikenali dipakai saat sudah bisa diunduh harus ada file internet banking hasil akhir berstatus punya penjelasan pelanggan mentransfer senin kamis menulis jadi pengingat tagihan tetap terkirim tersinggung karena merasa membayar memang sejak hanya mencatatnya 1 buka pilih 2 klik otomatis muncul baru pratinjau tersimpan 3 baca pasangannya tutup jendelanya periksa jurnal terisi adalah pertama tentu anda uji gulir ke bawah jendela jumlah baris selisih bersih 4 rekeningnya nomor jumlahnya sama dicentang tombol 5 untuk barisnya nama pelanggannya sesuai keterangan transfer bukan saja 6 biaya isi akunnya akun misalnya administrasi 7 setelah 0 00 validasi estafet kirim tanggal keterangannya terbuka sampai jawaban dua kali pernah diimpor dilewati tumpang tindih aman persis calon lain bertanda perlu dicek menunggu keputusan sisa diberi sehingga tanpa mata asing juga dicocokkan kurs kursnya tampil sebelum gabungan ditawarkan dibukukan sendiri memutuskan terjadi penyebab dilakukan seperti apa hasilnya bagian paling semua duplikat itu diunggah unduh berikutnya salah diperiksa jangan minta manajer menghapusnya ulang beberapa berjumlah banyak membeli barang ragu tanyakan atau kurang dipotong pph sekaligus pada rincian tercatat bukti potongnya ditunggu potong terpilih tampilkan cari batalkan lagi ditanyakan seseorang"
   },
   {
    "id": "FIN-L1-03",
@@ -2765,7 +2770,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Pajak Indonesia ▸ Faktur Pajak. Baca kolom Kredit dan Catatan/Masalah tanpa mengubah apa pun.",
-   "last_verified_at": "2026-12-26",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan",
     "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Faktur Pajak",
@@ -2847,7 +2852,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Pajak Indonesia ▸ Bukti Potong PPh. Buka satu bukti yang sudah diterbitkan dan telusuri tagihannya.",
-   "last_verified_at": "2026-12-26",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan",
     "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Bukti Potong PPh"
@@ -2913,7 +2918,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Vendor ▸ Pembayaran Batch. Buka satu batch yang sudah direkonsiliasi dan lihat isinya.",
-   "last_verified_at": "2026-12-26",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan",
     "Keuangan & Akuntansi ▸ Vendor ▸ Pembayaran",
@@ -2992,7 +2997,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Tagihan pemasok yang nomor referensinya terisi, untuk dicoba dicatat ulang.",
-   "last_verified_at": "2026-12-26",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan"
    ],
@@ -3021,8 +3026,8 @@
   {
    "id": "FIN-L3-02",
    "title": "Cocokkan mutasi rekening dolar setelah membayar pemasok luar negeri",
-   "summary": "Mutasi rekening dolar ditolak saat dicocokkan, sehingga terus menggantung.",
-   "problem": "Mutasi rekening dolar ditolak saat dicocokkan, sehingga terus menggantung.",
+   "summary": "Kurs saat membayar berbeda dari saat tagihan dicatat, sehingga mutasinya terus menggantung dan selisihnya dihitung di luar sistem.",
+   "problem": "Kurs saat membayar berbeda dari saat tagihan dicatat, sehingga mutasinya terus menggantung dan selisihnya dihitung di luar sistem.",
    "primary_role": "finance",
    "related_roles": [
     "purchasing"
@@ -3042,22 +3047,24 @@
     "clickerp_roles.role_supply_manager"
    ],
    "status": "planned",
-   "feature_status": "missing",
-   "availability": "gap_waiting_feature",
+   "feature_status": "active",
+   "availability": "planned",
    "review_state": null,
    "review_reasons": [],
    "sandbox_anchor": null,
    "last_verified_at": null,
-   "menu_paths": [],
+   "menu_paths": [
+    "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Rekonsiliasi"
+   ],
    "deep_links": [],
    "friction": {},
-   "searchable_text": "fin l3 02 cocokkan mutasi rekening dolar setelah membayar pemasok luar negeri ditolak saat dicocokkan sehingga terus menggantung finance ar ap tax purchasing sourcing clickerp bank reconcile rekonsiliasi"
+   "searchable_text": "fin l3 02 cocokkan mutasi rekening dolar setelah membayar pemasok luar negeri kurs saat berbeda dari tagihan dicatat sehingga mutasinya terus menggantung dan selisihnya dihitung di sistem finance ar ap tax purchasing sourcing keuangan akuntansi transaksi rekonsiliasi clickerp bank reconcile"
   },
   {
    "id": "FIN-L3-03",
    "title": "Pelanggan membayar kurang karena memotong PPh kita",
-   "summary": "Faktur jasa dibayar kurang 2 persen dan bukti potong dari pelanggan tidak punya tempat pencatatan.",
-   "problem": "Faktur jasa dibayar kurang 2 persen dan bukti potong dari pelanggan tidak punya tempat pencatatan.",
+   "summary": "Faktur jasa dibayar kurang 2 persen, dan bukti potongnya lupa diminta sampai masa lapor pajak.",
+   "problem": "Faktur jasa dibayar kurang 2 persen, dan bukti potongnya lupa diminta sampai masa lapor pajak.",
    "primary_role": "finance",
    "related_roles": [
     "sales-proyek",
@@ -3068,7 +3075,8 @@
    "category": "edge_case",
    "modules": [
     "clickerp_l10n_id_tax",
-    "clickerp_bank_reconcile"
+    "clickerp_bank_reconcile",
+    "clickerp_bank_tax"
    ],
    "tags": [],
    "visibility": "role_restricted",
@@ -3082,16 +3090,19 @@
     "clickerp_roles.role_service_manager"
    ],
    "status": "planned",
-   "feature_status": "missing",
-   "availability": "gap_waiting_feature",
+   "feature_status": "active",
+   "availability": "planned",
    "review_state": null,
    "review_reasons": [],
    "sandbox_anchor": null,
    "last_verified_at": null,
-   "menu_paths": [],
+   "menu_paths": [
+    "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Rekonsiliasi",
+    "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Bukti Potong dari Pelanggan"
+   ],
    "deep_links": [],
    "friction": {},
-   "searchable_text": "fin l3 03 pelanggan membayar kurang karena memotong pph kita faktur jasa dibayar 2 persen dan bukti potong dari tidak punya tempat pencatatan finance ar ap tax sales proyek instansi admin cs clickerp l10n id bank reconcile pajak indonesia rekonsiliasi"
+   "searchable_text": "fin l3 03 pelanggan membayar kurang karena memotong pph kita faktur jasa dibayar 2 persen dan bukti potongnya lupa diminta sampai masa lapor pajak finance ar ap tax sales proyek instansi admin cs keuangan akuntansi transaksi rekonsiliasi indonesia potong dari clickerp l10n id bank reconcile"
   },
   {
    "id": "FIN-L4-01",
@@ -3329,7 +3340,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Sourcing ▸ Harga Beli per Produk. Cari produk yang punya lebih dari satu Jumlah Minimal.",
-   "last_verified_at": "2026-12-26",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Produk Intelijen ▸ Sourcing ▸ Kutipan Pemasok",
     "Produk Intelijen ▸ Sourcing ▸ Harga Beli per Produk",
@@ -3439,14 +3450,12 @@
     }
    ],
    "friction": {
-    "friction_level": "moderate",
+    "friction_level": "smooth",
     "current_step_count": 7,
     "automation_potential": "partial",
-    "friction_refs": [
-     "FRIC-STK-01"
-    ]
+    "friction_refs": []
    },
-   "searchable_text": "pur l2 02 hitung biaya mendarat alat impor dalam dolar harga jual dihitung dari pabrik saja ongkos kirim dan bea masuk terlupa tambahkan angkut asuransi ke minta keuangan memeriksanya lalu pakai angkanya untuk purchasing sourcing finance ar ap tax sales b2b industri landed cost kurs freight pokok produk intelijen kutipan pemasok analisis clickerp pi currency rate product intelligence verifikasi otomatis dikerjakan oleh staf pembelian dibantu memeriksa tarif penjualan memakai hasilnya dipakai saat mata uang asing barangnya diimpor yang harus sudah ada diverifikasi hasil akhir per unit sampai di gudang rupiah disetujui 1 000 dikalikan ditambah laba ditawarkan pelanggan datang bersama tagihan kapal labanya habis sebelum keluar pelabuhan buka satu 2 tab komponen lihat mana bertanda ikut tidak 3 bandingkan dengan pemasoknya baris produknya klik periksa jumlah dasar perhitungan dibagi ini jadi isi benar akan dibeli kursnya terisi tabel lengkap tanggalnya 4 komponennya sesuai kode hs barang mirip salin terakhir 5 hilangkan tanda asumsi angka pasti biarkan pada masih perkiraan 6 baca ajukan 7 setelah versi penawaran supaya jualnya estafet permintaannya menu persetujuan menyetujui itu menutup impornya melihat bukan rincian biayanya ppn pph 22 karena bisa diperhitungkan kembali keduanya tetap tampil sebagai disiapkan 0 berarti belum diisi bebas nya manual wajib disertai alasan masa berlaku boleh melewati kutipannya diajukan terkunci bila berubah buat baru juga dua pasang terjadi penyebab dilakukan terlalu tinggi dasarnya sehingga ditanggung rendah muncul atau bergeser menawar ekspedisinya aman diperbarui sama analisisnya dikirim"
+   "searchable_text": "pur l2 02 hitung biaya mendarat alat impor dalam dolar harga jual dihitung dari pabrik saja ongkos kirim dan bea masuk terlupa tambahkan angkut asuransi ke minta keuangan memeriksanya lalu pakai angkanya untuk purchasing sourcing finance ar ap tax sales b2b industri landed cost kurs freight pokok produk intelijen kutipan pemasok analisis clickerp pi currency rate product intelligence verifikasi otomatis dikerjakan oleh staf pembelian dibantu memeriksa tarif penjualan memakai hasilnya dipakai saat mata uang asing barangnya diimpor yang harus sudah ada diverifikasi hasil akhir per unit sampai di gudang rupiah disetujui 1 000 dikalikan ditambah laba ditawarkan pelanggan datang bersama tagihan kapal labanya habis sebelum keluar pelabuhan buka satu 2 tab komponen lihat mana bertanda ikut tidak 3 bandingkan dengan pemasoknya baris produknya klik periksa jumlah dasar perhitungan dibagi ini jadi isi benar akan dibeli kursnya terisi tabel lengkap tanggalnya 4 komponennya sesuai kode hs barang mirip salin terakhir 5 hilangkan tanda asumsi angka pasti biarkan pada masih perkiraan 6 baca ajukan 7 setelah versi penawaran supaya jualnya estafet permintaannya menu persetujuan menyetujui itu menutup impornya melihat bukan rincian biayanya penerimaannya sebagai diganti sebenarnya tombolnya tampil bila diaktifkan perusahaan ppn pph 22 karena bisa diperhitungkan kembali keduanya tetap disiapkan 0 berarti belum diisi bebas nya manual wajib disertai alasan masa berlaku boleh melewati kutipannya diajukan terkunci berubah buat baru juga dua pasang terjadi penyebab dilakukan terlalu tinggi dasarnya sehingga ditanggung rendah muncul atau bergeser menawar ekspedisinya aman diperbarui sama analisisnya dikirim"
   },
   {
    "id": "PUR-L2-03",
@@ -3484,7 +3493,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Sourcing ▸ Permintaan Discovery. Buka satu yang sudah selesai dan baca tab Kandidat & Perbandingan.",
-   "last_verified_at": "2026-12-26",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Produk Intelijen ▸ Sourcing ▸ Permintaan Discovery",
     "Pembelian ▸ Order ▸ Permintaan Penawaran"
@@ -4127,7 +4136,7 @@
    "level": "L4",
    "category": "control_strategy",
    "modules": [
-    "stock_account",
+    "clickerp_landed_cost",
     "clickerp_pi_sourcing"
    ],
    "tags": [],
@@ -4140,16 +4149,19 @@
     "clickerp_roles.role_warehouse"
    ],
    "status": "planned",
-   "feature_status": "missing",
-   "availability": "gap_waiting_feature",
+   "feature_status": "active",
+   "availability": "planned",
    "review_state": null,
    "review_reasons": [],
    "sandbox_anchor": null,
    "last_verified_at": null,
-   "menu_paths": [],
+   "menu_paths": [
+    "Pembelian ▸ Order ▸ Penerimaan Perlu Biaya Impor",
+    "Pembelian ▸ Order ▸ Biaya Impor"
+   ],
    "deep_links": [],
    "friction": {},
-   "searchable_text": "gdg l4 02 masukkan ongkos kirim impor dan bea masuk ke nilai stok alat hanya sebesar harga pabrik sehingga labanya tampak terlalu besar gudang logistik finance ar ap tax purchasing sourcing stock account clickerp pi akuntansi wms product intelligence verifikasi biaya"
+   "searchable_text": "gdg l4 02 masukkan ongkos kirim impor dan bea masuk ke nilai stok alat hanya sebesar harga pabrik sehingga labanya tampak terlalu besar gudang logistik finance ar ap tax purchasing sourcing pembelian order penerimaan perlu biaya clickerp landed cost pi product intelligence verifikasi"
   },
   {
    "id": "QCK-L1-01",
@@ -8486,14 +8498,13 @@
    ],
    "friction": {
     "friction_level": "high_friction",
-    "current_step_count": 15,
+    "current_step_count": 14,
     "automation_potential": "partial",
     "friction_refs": [
-     "FRIC-DP-01",
-     "FRIC-DP-02"
+     "FRIC-SO-05"
     ]
    },
-   "searchable_text": "e2e l3 01 ready indent syarat khusus po impor kirim parsial pelunasan sebagian barang siap dan diimpor tiap bagian memegang jadwal tagihan berbeda satu pesanan berisi ikuti khususnya uang muka dua kali sampai faktur akhirnya lunas lintas peran sales b2b industri manajer direksi purchasing sourcing gudang logistik finance ar ap tax dp backorder penjualan order penawaran pengajuan pembelian inventaris overview keuangan akuntansi pelanggan pembayaran clickerp quotation sale control stock purchase account kendali and warehouse management penagihan tugasnya di alur ini staf menyusun meminta menagih mengabari penyetuju memutuskan tempo atau luar batas akuntan memosting mencatat memesan ke pemasok mengirim dalam tahap menerima dipakai saat yang ada harus hasil pengiriman sisanya semua tertaut sebuah pabrik alat rak lain perlu sebulan dari mereka minta 60 hari bersedia membayar menjanjikan tanggal untuk semuanya menunggu kabar lengkap tidak tahu mana sudah ditagih buat bertanda pilih termin lebih panjang biasanya supaya muncul siapkan akun 1 susun penawarannya status mengikuti stok bila cukup beserta jumlah harinya belum ganti teksnya hanya memberi waktu 2 pita permintaan persetujuan klik ajukan tulis alasannya estafet pengajuannya masuk bisa dikirim dikonfirmasi 3 baca alasan nilai temponya lalu setujui tolak 4 setelah setuju konfirmasi diaktifkan tombol itu baru tampil anda mengklik menyetujui datanya 5 persentase isi persennya drafnya mukanya masih draf 6 buka menjadi kontan 7 uangnya bayar kabari bahwa diterima sebut nomor nama nya karena membuka 8 indentnya sumber dengan riwayat 9 sesuaikan perkiraan kedatangan janji 10 pastikan terisi jumlahnya validasi 11 jendela berangkat punya sendiri 12 datang periksa mutunya penerimaannya barangnya langsung dipesankan sisa 13 pemberitahuan otomatis 14 pesanannya biasa dikurangkan 15 pelunasannya tertahan diputuskan menolak mendahului keputusan ikut tertagih dihitung konfirmasinya diisi didahulukan selalu berikutnya jadi jangan menguranginya lagi tangan menjaga kiriman memilih berarti dianggap batal nilainya atas sebelum terjadi penyebab dilakukan jatuh berminggu minggu mewarisi mengganti terminnya terbayar terbagi misalnya 30 70 sehingga pembagiannya pakai tertulis tanpa kirimnya lama pun ketik lamanya 45 mengisi pemasoknya jendelanya ditutup terburu buru beri dipegang namanya biru pemegangnya admin membuat fakturnya harga beli lihat tersedianya ikon pada baris membatalkan impornya berjalan hubungi mengubah mungkin disetujui dipesan menyebut kedua berstatus selesai seluruh sama"
+   "searchable_text": "e2e l3 01 ready indent syarat khusus po impor kirim parsial pelunasan sebagian barang siap dan diimpor tiap bagian memegang jadwal tagihan berbeda satu pesanan berisi ikuti khususnya uang muka dua kali sampai faktur akhirnya lunas lintas peran sales b2b industri manajer direksi purchasing sourcing gudang logistik finance ar ap tax dp backorder penjualan order penawaran pengajuan pembelian inventaris overview keuangan akuntansi pelanggan pembayaran clickerp quotation sale control stock purchase account kendali and warehouse management penagihan tugasnya di alur ini staf menyusun meminta menagih mengabari penyetuju memutuskan tempo atau luar batas akuntan memosting mencatat memesan ke pemasok mengirim dalam tahap menerima dipakai saat yang ada harus hasil pengiriman sisanya semua tertaut sebuah pabrik alat rak lain perlu sebulan dari mereka minta 60 hari bersedia membayar menjanjikan tanggal untuk semuanya menunggu kabar lengkap tidak tahu mana sudah ditagih buat bertanda pilih termin lebih panjang biasanya supaya muncul siapkan akun 1 susun penawarannya status mengikuti stok bila cukup beserta jumlah harinya belum ganti teksnya hanya memberi waktu 2 pita permintaan persetujuan klik ajukan tulis alasannya estafet pengajuannya masuk bisa dikirim dikonfirmasi 3 baca alasan nilai temponya lalu setujui tolak 4 setelah setuju konfirmasi diaktifkan tombol itu baru tampil anda mengklik menyetujui datanya 5 pastikan pilihannya persentase persennya terisi drafnya mukanya masih draf 6 buka periksa jumlahnya uangnya bayar menjadi diterima pembayarannya dicocokkan kabari sebut nomor nama nya karena membuka 7 indentnya isi sumber dengan riwayat peringatan atas 8 sesuaikan perkiraan kedatangan janji 9 validasi 10 jendela berangkat punya sendiri 11 datang mutunya penerimaannya barangnya langsung dipesankan sisa 12 pemberitahuan otomatis 13 pesanannya biasa dikurangkan 14 pelunasannya tertahan diputuskan menolak mendahului keputusan ikut tertagih dihitung konfirmasinya diisi didahulukan jatuh perusahaan menahan pengaturan menyala ditolak jalan keluarnya pesan tanpa selalu berikutnya jadi jangan menguranginya lagi tangan menjaga kiriman memilih berarti dianggap batal nilainya sebelum terjadi penyebab dilakukan ditransfer tetapi statusnya fakturnya mencocokkannya rekonsiliasi tertulis kirimnya lama pun ketik lamanya misalnya 45 mengisi pemasoknya jendelanya ditutup terburu buru beri dipegang namanya biru pemegangnya admin membuat harga beli lihat tersedianya ikon pada baris membatalkan impornya berjalan hubungi mengubah mungkin disetujui dipesan menyebut kedua berstatus selesai seluruh sama"
   },
   {
    "id": "E2E-L3-02",
@@ -8754,11 +8765,10 @@
     "current_step_count": 13,
     "automation_potential": "partial",
     "friction_refs": [
-     "FRIC-SO-05",
-     "FRIC-BANK-01"
+     "FRIC-SO-05"
     ]
    },
-   "searchable_text": "e2e l3 03 kapal terlambat dua minggu dari pemasok sampai pelanggan dan kurs tagihan mengabari barang mundur tetapi penjualan baru tahu saat menagih janji satu tanggal diubah di pembelian lalu gudang tagihannya disesuaikan lintas peran purchasing sourcing logistik sales b2b industri finance ar ap tax impor jadwal kirim dolar order inventaris operasi transfer penerimaan pengiriman insights rekomendasi keuangan akuntansi vendor purchase stock sale clickerp currency rate otomatis tugasnya alur ini staf mengubah perkiraan datang memberi siapa yang terdampak menyesuaikan menerima barangnya akuntan mencatat dengan benar membayarnya dipakai hasil akhirnya semua memakai sama lebih dulu selisih kursnya tercatat agen pelayaran menulis bahwa membacanya melanjutkan pekerjaan lain sepuluh hari kemudian itu masih menjadwalkan pengirimannya sudah bergerak sejak dibuat cari dalam belum diterima catat pesanan isian sumber undurkan kedatangan empat belas bandingkan tanggalnya untuk melihat bayar pada berbeda 1 buka pembeliannya ubah ke ikut berubah 2 unggah kabar tertulis riwayat 3 lihat nomor nama nya kabari juga estafet sebut lama tidak diberi 4 pesanannya klik ikon stok baris tersedia 5 hubungi sebelum lewat tawarkan sebagian bila ada siap 6 setelah setuju tenggat kerjanya 7 terjadwal 8 periksa mutunya validasi penerimaannya 9 jadi boleh 10 buat serahkan dokumen draf 11 isi sesuai rupiahnya mengikuti 12 cocokkan nilai dolarnya konfirmasi 13 dibayar pembayaran sebenarnya dicatat sendiri menggerakkan jangan hanya mengubahnya sengaja adalah keputusan bicara membantu bukan pengganti halaman menampilkan peringatan kurang muncul kirimnya dekat wajar memesan antara masuk akun harga terjadi penyebab dilakukan perubahan dikirim jadikan langkah kebiasaan bisa membuka sampaikan admin ia pemegang rupiah salah kembalikan perbaiki lagi mutasi rekening dicocokkan layar rekonsiliasi mendukung pembayarannya koran secara manual mau menunggu jalan atau membatalkan tanpa bertanya sejalan dikabari tersimpan lunas"
+   "searchable_text": "e2e l3 03 kapal terlambat dua minggu dari pemasok sampai pelanggan dan kurs tagihan mengabari barang mundur tetapi penjualan baru tahu saat menagih janji satu tanggal diubah di pembelian lalu gudang tagihannya disesuaikan lintas peran purchasing sourcing logistik sales b2b industri finance ar ap tax impor jadwal kirim dolar order inventaris operasi transfer penerimaan pengiriman insights rekomendasi keuangan akuntansi vendor purchase stock sale clickerp currency rate otomatis tugasnya alur ini staf mengubah perkiraan datang memberi siapa yang terdampak menyesuaikan menerima barangnya akuntan mencatat dengan benar membayarnya dipakai hasil akhirnya semua memakai sama lebih dulu selisih kursnya tercatat agen pelayaran menulis bahwa membacanya melanjutkan pekerjaan lain sepuluh hari kemudian itu masih menjadwalkan pengirimannya sudah bergerak sejak dibuat cari dalam belum diterima catat pesanan isian sumber undurkan kedatangan empat belas bandingkan tanggalnya untuk melihat bayar pada berbeda 1 buka pembeliannya ubah ke ikut berubah 2 unggah kabar tertulis riwayat 3 lihat nomor nama nya kabari juga estafet sebut lama tidak diberi 4 pesanannya klik ikon stok baris tersedia 5 hubungi sebelum lewat tawarkan sebagian bila ada siap 6 setelah setuju tenggat kerjanya 7 terjadwal 8 periksa mutunya validasi penerimaannya 9 jadi boleh 10 buat serahkan dokumen draf 11 isi sesuai rupiahnya mengikuti 12 cocokkan nilai dolarnya konfirmasi 13 dibayar pembayaran sebenarnya dicatat sendiri menggerakkan jangan hanya mengubahnya sengaja adalah keputusan bicara membantu bukan pengganti halaman menampilkan peringatan kurang muncul kirimnya dekat wajar memesan antara masuk akun harga terjadi penyebab dilakukan perubahan dikirim jadikan langkah kebiasaan bisa membuka sampaikan admin ia pemegang rupiah salah kembalikan perbaiki lagi pembayarannya mutasi bank pilih langsung rekonsiliasi rekening maupun selisihnya tampil mau menunggu jalan atau membatalkan tanpa bertanya sejalan dikabari tersimpan lunas"
   },
   {
    "id": "E2E-L3-04",
@@ -9269,7 +9279,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Laba Rugi bulan lalu, satu order pembelian yang sudah diterima tetapi belum ditagih, dan satu lokasi gudang untuk dihitung.",
-   "last_verified_at": "2026-12-26",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Inventaris ▸ Operasi ▸ Penyesuaian ▸ Inventaris Fisik",
     "Inventaris ▸ Overview",
@@ -9388,7 +9398,7 @@
      "FRIC-CLS-03"
     ]
    },
-   "searchable_text": "e2e l4 01 tutup bulan stok tagihan bank lalu laporan untuk direksi berubah lagi karena masih ada yang mencatat mundur dihitung dilengkapi dan dicocokkan sebelum bulanan sampai ke sesudah itu angkanya tidak diam lintas peran gudang logistik purchasing sourcing finance ar ap tax manajer buku akhir opname rekonsiliasi inventaris operasi penyesuaian fisik overview pembelian order penjualan keuangan akuntansi vendor partner umur piutang hutang statement neraca laba rugi transaksi tinjauan penutupan tahunan stock account clickerp reconcile reports closing penagihan tugasnya di alur ini kepala menyelesaikan transfer menghitung staf menagih dokumen pemasok tagihannya belum masuk admin memfakturkan pesanan sudah dikirim akuntan melengkapi jurnal mencocokkan memeriksa membaca menanyakan janggal dipakai saat berakhir hasil akhirnya setelah dibaca menerima november pada tanggal 5 20 angka sama dibuka labanya turun merasa mengubahnya ternyata satu bertanggal baru dicatat dua minggu kemudian dilaporkan catat dari buat lihat isian mengonfirmasinya bandingkan laporannya bila dibiarkan diganti berjalan latihan mengubah lakukan hanya server 1 selesaikan atau batalkan tanggalnya lewat 2 buka hitung barangnya isi jumlah terapkan hari terakhir estafet semua barang keluar tercatat 3 periksa diterima tetapi ditagih minta klik 4 daftar pakai saringan siap difakturkan faktur sebut datang supaya bisa dicadangkan konfirmasi juga draf termasuk gaji 6 impor rekening koran pencocokannya 7 telusuri saldo misalnya pembayaran dipasangkan 8 terbuka setahun penuh jadi pilih periode cepat melihat sebelumnya 9 ekspor xlsx simpan berkasnya sebagai versi beri nama sampaikan beserta hal lengkap 10 baca tanyakan akun besar rinciannya 11 setiap ganti 12 berikutnya cocokkan dengan berkas disimpan langkah walau dibuat menentukan sedangkan tetap mengikuti kunci tersedia tahun menggantikannya memakai diterapkan bukan penghitungan koreksi selalu jejaknya masa pajak punya aturan sendiri memindahkan pencatatan memuat ppn penanggung jawab terjadi penyebab dilakukan dikonfirmasi cari dokumennya laporkan selisihnya terlihat terlalu pencadangannya tulis catatan divalidasi transfernya dulu ulang dolar layarnya mendukung mata uang asing manual perhitungannya jauh berbeda salah lokasi satuan jangan langsung oleh orang kedua selesai terlambat mengirim jelaskan lama menggantung tertinggal mutasi cocok tersimpan diperiksa sebulan"
+   "searchable_text": "e2e l4 01 tutup bulan stok tagihan bank lalu laporan untuk direksi berubah lagi karena masih ada yang mencatat mundur dihitung dilengkapi dan dicocokkan sebelum bulanan sampai ke sesudah itu angkanya tidak diam lintas peran gudang logistik purchasing sourcing finance ar ap tax manajer buku akhir opname rekonsiliasi inventaris operasi penyesuaian fisik overview pembelian order penjualan keuangan akuntansi vendor partner umur piutang hutang statement neraca laba rugi transaksi tinjauan penutupan tahunan stock account clickerp reconcile reports closing penagihan tugasnya di alur ini kepala menyelesaikan transfer menghitung staf menagih dokumen pemasok tagihannya belum masuk admin memfakturkan pesanan sudah dikirim akuntan melengkapi jurnal mencocokkan memeriksa membaca menanyakan janggal dipakai saat berakhir hasil akhirnya setelah dibaca menerima november pada tanggal 5 20 angka sama dibuka labanya turun merasa mengubahnya ternyata satu bertanggal baru dicatat dua minggu kemudian dilaporkan catat dari buat lihat isian mengonfirmasinya bandingkan laporannya bila dibiarkan diganti berjalan latihan mengubah lakukan hanya server 1 selesaikan atau batalkan tanggalnya lewat 2 buka hitung barangnya isi jumlah terapkan hari terakhir estafet semua barang keluar tercatat 3 periksa diterima tetapi ditagih minta klik 4 daftar pakai saringan siap difakturkan faktur sebut datang supaya bisa dicadangkan konfirmasi juga draf termasuk gaji 6 impor rekening koran pencocokannya 7 telusuri saldo misalnya pembayaran dipasangkan 8 terbuka setahun penuh jadi pilih periode cepat melihat sebelumnya 9 ekspor xlsx simpan berkasnya sebagai versi beri nama sampaikan beserta hal lengkap 10 baca tanyakan akun besar rinciannya 11 setiap ganti 12 berikutnya cocokkan dengan berkas disimpan langkah walau dibuat menentukan sedangkan tetap mengikuti kunci tersedia tahun menggantikannya memakai diterapkan bukan penghitungan koreksi selalu jejaknya masa pajak punya aturan sendiri memindahkan pencatatan memuat ppn penanggung jawab terjadi penyebab dilakukan dikonfirmasi cari dokumennya laporkan selisihnya terlihat terlalu pencadangannya tulis catatan divalidasi transfernya dulu ulang mutasi dolar kurs validasi jauh berbeda salah lokasi satuan jangan langsung oleh orang kedua selesai terlambat mengirim jelaskan lama menggantung tertinggal cocok tersimpan diperiksa sebulan"
   },
   {
    "id": "E2E-L4-02",
@@ -9572,7 +9582,9 @@
   ],
   "/odoo/action-clickerp_bank_reconcile.action_clickerp_bank_matching": [
    "E2E-L4-01",
-   "FIN-L1-02"
+   "FIN-L1-02",
+   "FIN-L3-02",
+   "FIN-L3-03"
   ],
   "/odoo/action-clickerp_barcode.action_barcode_app": [
    "GDG-L1-01",
@@ -9697,6 +9709,15 @@
   ],
   "/odoo/action-clickerp_l10n_id_tax.action_tax_withholding": [
    "FIN-L2-02"
+  ],
+  "/odoo/action-clickerp_l10n_id_tax.action_withheld": [
+   "FIN-L3-03"
+  ],
+  "/odoo/action-clickerp_landed_cost.action_landed_cost": [
+   "GDG-L4-02"
+  ],
+  "/odoo/action-clickerp_landed_cost.action_receipts_need_cost": [
+   "GDG-L4-02"
   ],
   "/odoo/action-clickerp_marketing_automation.action_campaign": [
    "E2E-L4-02",
@@ -10214,6 +10235,9 @@
   "/odoo/action-clickerp_l10n_id_tax.action_tax_vat_line": "clickerp.tax.vat.line",
   "/odoo/action-clickerp_l10n_id_tax.action_tax_vat_period": "clickerp.tax.vat.period",
   "/odoo/action-clickerp_l10n_id_tax.action_tax_withholding": "clickerp.tax.withholding",
+  "/odoo/action-clickerp_l10n_id_tax.action_withheld": "clickerp.tax.withheld",
+  "/odoo/action-clickerp_landed_cost.action_landed_cost": "stock.landed.cost",
+  "/odoo/action-clickerp_landed_cost.action_receipts_need_cost": "stock.picking",
   "/odoo/action-clickerp_marketing_automation.action_campaign": "marketing.campaign",
   "/odoo/action-clickerp_mcp.action_client": "clickerp.mcp.client",
   "/odoo/action-clickerp_mcp.action_connection": "clickerp.mcp.connection",

@@ -24,10 +24,10 @@ visibility: role_restricted
 status: verified
 sandbox_anchor: "Sourcing ▸ Analisis Biaya. Buka satu analisis yang sudah disetujui dan bandingkan harga kutipan dengan biaya mendaratnya."
 last_verified_at: "2026-12-26"
-friction_level: moderate
+friction_level: smooth
 current_step_count: 7
 automation_potential: partial
-friction_refs: [FRIC-STK-01]
+friction_refs: []
 key_buttons: ["Analisis Biaya", "Ajukan ke Finance", "Pakai di Versi Penawaran", "Buat Analisis Baru"]
 evidence_files:
   - addons/clickerp_pi_sourcing/models/cost.py
@@ -70,6 +70,8 @@ Barangnya datang bersama tagihan ongkos kapal, asuransi, dan bea masuk. Labanya 
 > **Estafet ke Keuangan:** permintaannya ada di menu Persetujuan. Periksa kurs, tarif bea masuk, dan angka yang masih bertanda asumsi sebelum menyetujui.
 
 > **Estafet ke Penjualan:** harga jual dari versi penawaran itu sudah menutup biaya impornya. Sales melihat harga jualnya, bukan rincian biayanya.
+
+> **Setelah barangnya datang:** klik **Biaya Impor** di penerimaannya. Komponen dari analisis ini terisi sebagai perkiraan, lalu diganti dengan tagihan yang sebenarnya. Tombolnya tampil bila Biaya Impor sudah diaktifkan perusahaan.
 
 ## 5. Aturan & Guardrail di Balik Layar
 

@@ -351,6 +351,7 @@ class TestWarehouse(OperationCase):
 
     def test_early_morning_schedule(self):
         """Pukul 06.00 WIB masih tanggal kemarin menurut jam server."""
+        self.company.sudo().tz = 'Asia/Jakarta'
         picking = self.picking()
         picking.scheduled_date = '2027-03-09 23:00:00'
         self.assertEqual(self.Engine._facts(picking, ['scheduled'])[picking.id]['scheduled'], '2027-03-10')

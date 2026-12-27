@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_bank" model="ir.ui.view">
+        <field name="name">res.config.settings.form.clickerp.bank</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='pay_invoice_online_setting_container']" position="before">
+                <block title="Rekonsiliasi Bank" id="clickerp_bank_reconcile">
+                    <setting id="clickerp_fx_tolerance" string="Mata Uang Asing" company_dependent="1" help="Selisih kurs dibukukan ke akun laba dan rugi selisih kurs perusahaan.">
+                        <div class="d-flex align-items-baseline gap-2 mt-2">
+                            <label for="clickerp_fx_tolerance" string="Batas beda kurs (%)" class="text-nowrap"/>
+                            <field name="clickerp_fx_tolerance" class="oe_inline"/>
+                        </div>
+                    </setting>
+                    <setting id="clickerp_bank_fee" string="Biaya Transfer" company_dependent="1" help="Transfer pelanggan yang kurang sedikit disarankan sebagai biaya transfer. Tetap Anda yang memvalidasi.">
+                        <div class="d-flex align-items-baseline gap-2 mt-2">
+                            <label for="clickerp_bank_fee_max" string="Paling besar" class="text-nowrap"/>
+                            <field name="clickerp_bank_fee_max" class="oe_inline"/>
+                        </div>
+                        <div class="d-flex align-items-baseline gap-2">
+                            <label for="clickerp_bank_fee_account_id" string="Dibukukan ke" class="text-nowrap"/>
+                            <field name="clickerp_bank_fee_account_id" options="{'no_create': True}"/>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

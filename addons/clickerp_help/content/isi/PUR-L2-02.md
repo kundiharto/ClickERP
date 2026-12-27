@@ -34,6 +34,8 @@ Barangnya datang bersama tagihan ongkos kapal, asuransi, dan bea masuk. Labanya 
 
 > **Estafet ke Penjualan:** harga jual dari versi penawaran itu sudah menutup biaya impornya. Sales melihat harga jualnya, bukan rincian biayanya.
 
+> **Setelah barangnya datang:** klik **Biaya Impor** di penerimaannya. Komponen dari analisis ini terisi sebagai perkiraan, lalu diganti dengan tagihan yang sebenarnya. Tombolnya tampil bila Biaya Impor sudah diaktifkan perusahaan.
+
 ## 5. Aturan & Guardrail di Balik Layar
 
 - **PPN impor dan PPh 22 tidak masuk biaya mendarat**, karena bisa diperhitungkan kembali. Keduanya tetap tampil sebagai uang yang harus disiapkan.

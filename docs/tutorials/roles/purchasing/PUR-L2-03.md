@@ -23,7 +23,7 @@ required_permissions: [clickerp_pi_core.group_pi_cost, purchase.group_purchase_u
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Sourcing ▸ Permintaan Discovery. Buka satu yang sudah selesai dan baca tab Kandidat & Perbandingan."
-last_verified_at: "2026-12-26"
+last_verified_at: "2026-12-27"
 friction_level: moderate
 current_step_count: 8
 automation_potential: partial

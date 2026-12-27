@@ -8,7 +8,6 @@
  },
  "menus": {
   "clickerp_quality.menu_quality_check": {"status": "partial", "note": "Pemeriksaan dibuat per produk, bukan per nomor seri.", "evidence": ["addons/clickerp_quality/models/integration.py:59", "addons/clickerp_quality/models/integration.py:46"]},
-  "clickerp_bank_reconcile.menu_clickerp_bank_matching": {"status": "partial", "note": "Hanya mata uang perusahaan; mutasi rekening asing ditolak.", "evidence": ["addons/clickerp_bank_reconcile/models/bank_rec.py:34"]},
   "clickerp_payment_batch.menu_batch_payment_outbound": {"status": "partial", "note": "Berkas tersedia dalam ISO 20022 dan CSV umum; templat khusus tiap bank lokal belum ada.", "evidence": ["addons/clickerp_payment_batch/models/batch_payment.py:86"]},
   "clickerp_account_closing.menu_closing": {"status": "partial", "note": "Hanya untuk tahun buku. Tutup bulan dan layar tanggal kunci belum ada.", "evidence": ["addons/clickerp_account_closing/models/closing.py:147"]},
   "clickerp_approvals.menu_gate": {"status": "partial", "note": "Semua gerbang mati bawaan.", "evidence": ["addons/clickerp_approvals/models/gate.py:67", "addons/clickerp_approvals/models/gate.py:156"]},

@@ -166,10 +166,20 @@ Penawaran baru langsung terisi termin dan DP standar, jadi penawaran biasa tidak
 - Setelah ada penyetuju, hanya mereka yang dapat mengubah termin dan DP standar pelanggan.
 - Penawaran yang sudah terkirim tidak dinilai ulang ketika standarnya berubah.
 
+**Status uang muka**
+
+Pesanan yang terminnya meminta uang muka menampilkan statusnya sendiri: **Belum ditagih**, **Menunggu pembayaran**, atau **Diterima**. Statusnya mengikuti faktur dan pembayaran yang sudah dicocokkan, jadi tidak perlu diubah dengan tangan.
+
+- **Buat Faktur** langsung terisi persen uang mukanya, dan faktur uang muka jatuh tempo hari itu juga, tidak mengikuti termin pesanan.
+- Daftar pesanan punya saringan **Uang Muka Belum Ditagih** dan **Uang Muka Menunggu Pembayaran**.
+- Order pembelian untuk pesanan yang uang mukanya belum masuk menampilkan peringatan. Pesanan dikenali dari kaitan sistem atau dari nomornya di **Sumber**.
+- Perusahaan yang ingin lebih ketat menyalakan **Tahan Pembelian Sampai Uang Muka Diterima** di **Kendali Penjualan**. Bagian Pembelian tetap bisa memesan lewat **Pesan Tanpa DP** dengan alasan yang tercatat. Bawaannya mati.
+
 **Batasan saat ini**
 
 - Selama **Termin Standar** kosong, pelanggan tanpa termin sendiri belum diperiksa termin dan DP-nya.
-- Yang diperiksa adalah syarat DP, bukan uangnya. DP yang belum diterima tidak menahan konfirmasi oleh sales.
+- Uang muka yang belum diterima tidak menahan konfirmasi pesanan oleh sales. Yang dapat ditahan adalah order pembeliannya.
+- Status uang muka baru menjadi **Diterima** setelah pembayarannya dicocokkan ke faktur.
 - Penawaran ber-DP yang ditandatangani pelanggan di portal menunggu pembayaran, jadi sales yang mengonfirmasinya bila DP ditransfer langsung.
 - Tagihan pekerjaan lapangan yang sudah selesai, bagian paket, hadiah promo, dan ongkos kirim tidak diperiksa.
 - Daftar penyetuju berlaku di semua perusahaan yang dapat dibuka orang itu.
