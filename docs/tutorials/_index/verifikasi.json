@@ -722,9 +722,9 @@
   "files": {
    "addons/clickerp_hcm/models/onboarding.py": "ebe4b2cbaf65ab17",
    "addons/clickerp_hcm_recruit/models/applicant.py": "21fad7d6b466ca56",
-   "addons/clickerp_payroll/models/payslip_run.py": "2c4866d61d0191a7",
-   "addons/clickerp_sign/models/request.py": "0f1dda8c63333595",
-   "docs/modul/sdm.md": "a49dfed2415189ca"
+   "addons/clickerp_payroll/models/payslip_run.py": "6344c9fe336b0434",
+   "addons/clickerp_sign/models/request.py": "e72ae5594abefeb4",
+   "docs/modul/sdm.md": "2ab9e14e286577a6"
   }
  },
  "E2E-L3-01": {
@@ -2170,8 +2170,8 @@
   "files": {
    "addons/clickerp_ownership/models/documents.py": "c35a2ffd0b8dafe0",
    "addons/clickerp_ownership/models/history.py": "124251bcc97ae9fe",
-   "addons/clickerp_payroll/models/payslip_run.py": "2c4866d61d0191a7",
-   "docs/modul/sdm.md": "a49dfed2415189ca"
+   "addons/clickerp_payroll/models/payslip_run.py": "6344c9fe336b0434",
+   "docs/modul/sdm.md": "2ab9e14e286577a6"
   }
  },
  "E2E-L4-01": {
@@ -3248,6 +3248,65 @@
    "docs/modul/manufaktur-mutu.md": "384a3b98c7e1334a"
   }
  },
+ "HRG-L1-01": {
+  "verified_at": "2026-12-27",
+  "screens": {
+   "clickerp_payroll.menu_payroll_run_new": {
+    "menu_path": "Payroll ▸ Slip Gaji ▸ Mulai Pay Run",
+    "route_url": "/odoo/action-clickerp_payroll.action_run_wizard",
+    "required_permissions": [
+     "clickerp_payroll.group_payroll_user",
+     "clickerp_roles.group_business_view"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_hr",
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "partial",
+    "key_actions": [
+     "Baru"
+    ]
+   },
+   "clickerp_payroll.menu_payroll_runs": {
+    "menu_path": "Payroll ▸ Slip Gaji ▸ Pay Run",
+    "route_url": "/odoo/action-clickerp_payroll.action_payslip_run",
+    "required_permissions": [
+     "clickerp_payroll.group_payroll_user",
+     "clickerp_roles.group_business_view"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_hr",
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Minta Persetujuan",
+     "Kirim untuk Diperiksa",
+     "Setujui Gaji",
+     "Kunci",
+     "Tarik untuk Diperbaiki",
+     "Cari Kejanggalan",
+     "Tambah Karyawan",
+     "Hitung Ulang Slip",
+     "Validasi",
+     "Bayar",
+     "Kirim Slip lewat Email",
+     "Setel ke Draf",
+     "Tandai Belum Dibayar",
+     "Waktu Kerja",
+     "Jurnal Payroll"
+    ]
+   }
+  },
+  "files": {
+   "addons/clickerp_payroll/models/payslip_run.py": "6344c9fe336b0434",
+   "addons/clickerp_payroll/wizard/payslip_wizard.py": "23a5a7d423d50223"
+  }
+ },
  "HRG-L1-02": {
   "verified_at": "2026-12-27",
   "screens": {
@@ -3291,6 +3350,89 @@
   "files": {
    "addons/clickerp_planning/models/planning.py": "2c15f579180fd7bb",
    "addons/clickerp_roles/models/insight_setup.py": "02042fa43164530a"
+  }
+ },
+ "HRG-L1-03": {
+  "verified_at": "2026-12-27",
+  "screens": {
+   "clickerp_planning.menu_grid": {
+    "menu_path": "Planning ▸ Jadwal ▸ Jadwal per Sumber Daya",
+    "route_url": "/odoo/action-clickerp_planning.action_grid",
+    "required_permissions": [
+     "clickerp_planning.group_planning_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_production",
+     "clickerp_roles.role_production_manager",
+     "clickerp_roles.role_hr",
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_service",
+     "clickerp_roles.role_service_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Hari Ini",
+     "Terbitkan & Kirim",
+     "Daftar"
+    ]
+   },
+   "clickerp_planning.menu_open": {
+    "menu_path": "Planning ▸ Jadwal ▸ Shift Terbuka",
+    "route_url": "/odoo/action-clickerp_planning.action_slot_open",
+    "required_permissions": [
+     "clickerp_planning.group_planning_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_production",
+     "clickerp_roles.role_production_manager",
+     "clickerp_roles.role_hr",
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_service",
+     "clickerp_roles.role_service_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Terbitkan",
+     "Jadikan Draf",
+     "Rencana Otomatis",
+     "Terapkan Preset",
+     "Simpan sebagai Preset",
+     "Saya Ambil",
+     "Minta Tukar",
+     "Batalkan Permintaan Tukar",
+     "Saya Ambil (Tukar)",
+     "Saya Tidak Bisa Hadir"
+    ]
+   },
+   "clickerp_planning.menu_planning_root": {
+    "menu_path": "Planning",
+    "route_url": "/odoo/action-clickerp_planning.action_grid",
+    "required_permissions": [
+     "clickerp_planning.group_planning_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_production",
+     "clickerp_roles.role_production_manager",
+     "clickerp_roles.role_hr",
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_service",
+     "clickerp_roles.role_service_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Hari Ini",
+     "Terbitkan & Kirim",
+     "Daftar"
+    ]
+   }
+  },
+  "files": {
+   "addons/clickerp_planning/models/planning.py": "2c15f579180fd7bb",
+   "addons/clickerp_planning/wizard/wizard.py": "973d14c930d241ee"
   }
  },
  "HRG-L1-04": {
@@ -3397,6 +3539,154 @@
    "addons/clickerp_hcm_time/models/my_space.py": "6f83204ec34b3a2e"
   }
  },
+ "HRG-L2-01": {
+  "verified_at": "2026-12-27",
+  "screens": {
+   "clickerp_payroll.menu_payroll_attachments": {
+    "menu_path": "Payroll ▸ Slip Gaji ▸ Penyesuaian Slip Gaji",
+    "route_url": "/odoo/action-clickerp_payroll.action_attachment",
+    "required_permissions": [
+     "clickerp_payroll.group_payroll_user",
+     "clickerp_roles.group_business_view"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_hr",
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "partial",
+    "key_actions": [
+     "Baru",
+     "Selesai",
+     "Berjalan"
+    ]
+   },
+   "clickerp_payroll.menu_payroll_runs": {
+    "menu_path": "Payroll ▸ Slip Gaji ▸ Pay Run",
+    "route_url": "/odoo/action-clickerp_payroll.action_payslip_run",
+    "required_permissions": [
+     "clickerp_payroll.group_payroll_user",
+     "clickerp_roles.group_business_view"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_hr",
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Minta Persetujuan",
+     "Kirim untuk Diperiksa",
+     "Setujui Gaji",
+     "Kunci",
+     "Tarik untuk Diperbaiki",
+     "Cari Kejanggalan",
+     "Tambah Karyawan",
+     "Hitung Ulang Slip",
+     "Validasi",
+     "Bayar",
+     "Kirim Slip lewat Email",
+     "Setel ke Draf",
+     "Tandai Belum Dibayar",
+     "Waktu Kerja",
+     "Jurnal Payroll"
+    ]
+   },
+   "hr.menu_hr_employee_payroll": {
+    "menu_path": "Karyawan ▸ Manajemen",
+    "route_url": "/odoo/employees",
+    "required_permissions": [
+     "hr.group_hr_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_hr",
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Undang",
+     "Perjalanan",
+     "Rencana Peluncuran"
+    ]
+   }
+  },
+  "files": {
+   "addons/clickerp_payroll/models/salary_attachment.py": "3d54eb0a765ceeec",
+   "addons/clickerp_payroll_id/data/structure.xml": "4c26a638de592074"
+  }
+ },
+ "HRG-L2-02": {
+  "verified_at": "2026-12-27",
+  "screens": {
+   "clickerp_payroll_policy.menu_attendance_overtime": {
+    "menu_path": "Absensi ▸ Lembur",
+    "route_url": "/odoo/action-clickerp_payroll_policy.action_overtime_mine",
+    "required_permissions": [
+     "base.group_user",
+     "hr_attendance.group_hr_attendance_officer",
+     "hr_attendance.group_hr_attendance_own"
+    ],
+    "visible_to_roles": [
+     "base.group_user",
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_supply",
+     "clickerp_roles.role_warehouse",
+     "clickerp_roles.role_supply_manager",
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_production",
+     "clickerp_roles.role_production_manager",
+     "clickerp_roles.role_hr",
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_service",
+     "clickerp_roles.role_service_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Ajukan",
+     "Setujui",
+     "Tolak",
+     "Kembalikan ke Draf"
+    ]
+   },
+   "clickerp_payroll_policy.menu_payroll_overtime": {
+    "menu_path": "Payroll ▸ Kehadiran ▸ Pengajuan Lembur",
+    "route_url": "/odoo/action-clickerp_payroll_policy.action_overtime_all",
+    "required_permissions": [
+     "clickerp_payroll.group_payroll_user",
+     "clickerp_roles.group_business_view"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_hr",
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Ajukan",
+     "Setujui",
+     "Tolak",
+     "Kembalikan ke Draf"
+    ]
+   }
+  },
+  "files": {
+   "addons/clickerp_payroll_policy/models/overtime.py": "76b2c3b4213a3760",
+   "addons/clickerp_payroll_policy/models/payslip.py": "1ee819618d7f4837"
+  }
+ },
  "HRG-L2-03": {
   "verified_at": "2026-12-27",
   "screens": {
@@ -3459,6 +3749,364 @@
   },
   "files": {
    "addons/clickerp_hcm_payroll/models/advance.py": "dd34e12dde04f9f0"
+  }
+ },
+ "HRG-L2-04": {
+  "verified_at": "2026-12-27",
+  "screens": {
+   "clickerp_payroll.menu_payroll_runs": {
+    "menu_path": "Payroll ▸ Slip Gaji ▸ Pay Run",
+    "route_url": "/odoo/action-clickerp_payroll.action_payslip_run",
+    "required_permissions": [
+     "clickerp_payroll.group_payroll_user",
+     "clickerp_roles.group_business_view"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_hr",
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Minta Persetujuan",
+     "Kirim untuk Diperiksa",
+     "Setujui Gaji",
+     "Kunci",
+     "Tarik untuk Diperbaiki",
+     "Cari Kejanggalan",
+     "Tambah Karyawan",
+     "Hitung Ulang Slip",
+     "Validasi",
+     "Bayar",
+     "Kirim Slip lewat Email",
+     "Setel ke Draf",
+     "Tandai Belum Dibayar",
+     "Waktu Kerja",
+     "Jurnal Payroll"
+    ]
+   },
+   "hr.menu_hr_employee_payroll": {
+    "menu_path": "Karyawan ▸ Manajemen",
+    "route_url": "/odoo/employees",
+    "required_permissions": [
+     "hr.group_hr_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_hr",
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Undang",
+     "Perjalanan",
+     "Rencana Peluncuran"
+    ]
+   }
+  },
+  "files": {
+   "addons/clickerp_payroll/models/payslip.py": "f3ccf7d90cf14ede",
+   "addons/clickerp_payroll/wizard/payslip_wizard.py": "23a5a7d423d50223"
+  }
+ },
+ "HRG-L2-05": {
+  "verified_at": "2026-12-27",
+  "screens": {
+   "clickerp_hcm.menu_document": {
+    "menu_path": "Karyawan ▸ Berkas dan Aset ▸ Dokumen",
+    "route_url": "/odoo/action-clickerp_hcm.action_document",
+    "required_permissions": [
+     "hr.group_hr_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_hr",
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Perbarui",
+     "Buka Berkas"
+    ]
+   },
+   "clickerp_sign.menu_requests": {
+    "menu_path": "Sign ▸ Dokumen",
+    "route_url": "/odoo/action-clickerp_sign.action_request",
+    "required_permissions": [
+     "clickerp_sign.group_sign_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_hr",
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Kirim",
+     "Kirim Ulang / Ingatkan",
+     "Batalkan",
+     "Kembali ke Draf",
+     "Unduh Dokumen",
+     "Unduh Sertifikat"
+    ]
+   },
+   "clickerp_sign.menu_sign_root": {
+    "menu_path": "Sign",
+    "route_url": "/odoo/action-clickerp_sign.action_request",
+    "required_permissions": [
+     "clickerp_sign.group_sign_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_hr",
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Kirim",
+     "Kirim Ulang / Ingatkan",
+     "Batalkan",
+     "Kembali ke Draf",
+     "Unduh Dokumen",
+     "Unduh Sertifikat"
+    ]
+   },
+   "clickerp_sign.menu_templates": {
+    "menu_path": "Sign ▸ Templat",
+    "route_url": "/odoo/action-clickerp_sign.action_template",
+    "required_permissions": [
+     "clickerp_sign.group_sign_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_hr",
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Minta Tanda Tangan",
+     "Duplikat"
+    ]
+   },
+   "hr.menu_hr_employee_payroll": {
+    "menu_path": "Karyawan ▸ Manajemen",
+    "route_url": "/odoo/employees",
+    "required_permissions": [
+     "hr.group_hr_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_hr",
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Undang",
+     "Perjalanan",
+     "Rencana Peluncuran"
+    ]
+   }
+  },
+  "files": {
+   "addons/clickerp_hcm/models/document.py": "f9fcc924ff094857",
+   "addons/clickerp_sign/models/request.py": "e72ae5594abefeb4",
+   "addons/clickerp_sign/wizard/wizard.py": "62d3946e928ff1ae"
+  }
+ },
+ "HRG-L2-06": {
+  "verified_at": "2026-12-27",
+  "screens": {
+   "clickerp_appraisals.menu_appraisal": {
+    "menu_path": "Appraisal ▸ Appraisal",
+    "route_url": "/odoo/action-clickerp_appraisals.action_appraisal",
+    "required_permissions": [
+     "base.group_user"
+    ],
+    "visible_to_roles": [
+     "base.group_user",
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_supply",
+     "clickerp_roles.role_warehouse",
+     "clickerp_roles.role_supply_manager",
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_production",
+     "clickerp_roles.role_production_manager",
+     "clickerp_roles.role_hr",
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_service",
+     "clickerp_roles.role_service_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Konfirmasi",
+     "Tandai Selesai",
+     "Perbarui Angka",
+     "Sesuaikan Nilai",
+     "Buat Rencana Pelatihan",
+     "Buka Kembali",
+     "Reset",
+     "Jadwalkan Rapat",
+     "Minta Umpan Balik",
+     "Kirim Melalui Email",
+     "Beri Tanggapan",
+     "Luncurkan Kampanye"
+    ]
+   },
+   "clickerp_appraisals.menu_campaign": {
+    "menu_path": "Appraisal ▸ Luncurkan Kampanye",
+    "route_url": "/odoo/action-clickerp_appraisals.action_campaign",
+    "required_permissions": [
+     "clickerp_appraisals.group_appraisal_user",
+     "hr.group_hr_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_hr",
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru"
+    ]
+   },
+   "clickerp_hcm.menu_my_space": {
+    "menu_path": "Kepegawaian Saya",
+    "route_url": "/odoo/kepegawaian-saya",
+    "required_permissions": [
+     "base.group_user"
+    ],
+    "visible_to_roles": [
+     "base.group_user",
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_supply",
+     "clickerp_roles.role_warehouse",
+     "clickerp_roles.role_supply_manager",
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_production",
+     "clickerp_roles.role_production_manager",
+     "clickerp_roles.role_hr",
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_service",
+     "clickerp_roles.role_service_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Muat Ulang"
+    ]
+   }
+  },
+  "files": {
+   "addons/clickerp_appraisals/models/appraisal.py": "a4273a9b4b90b14e",
+   "addons/clickerp_appraisals/wizard/wizard.py": "4f273b987873704c"
+  }
+ },
+ "HRG-L2-07": {
+  "verified_at": "2026-12-27",
+  "screens": {
+   "clickerp_hcm.menu_my_space": {
+    "menu_path": "Kepegawaian Saya",
+    "route_url": "/odoo/kepegawaian-saya",
+    "required_permissions": [
+     "base.group_user"
+    ],
+    "visible_to_roles": [
+     "base.group_user",
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_supply",
+     "clickerp_roles.role_warehouse",
+     "clickerp_roles.role_supply_manager",
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_production",
+     "clickerp_roles.role_production_manager",
+     "clickerp_roles.role_hr",
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_service",
+     "clickerp_roles.role_service_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Muat Ulang"
+    ]
+   },
+   "clickerp_payroll.menu_payroll_runs": {
+    "menu_path": "Payroll ▸ Slip Gaji ▸ Pay Run",
+    "route_url": "/odoo/action-clickerp_payroll.action_payslip_run",
+    "required_permissions": [
+     "clickerp_payroll.group_payroll_user",
+     "clickerp_roles.group_business_view"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_hr",
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Minta Persetujuan",
+     "Kirim untuk Diperiksa",
+     "Setujui Gaji",
+     "Kunci",
+     "Tarik untuk Diperbaiki",
+     "Cari Kejanggalan",
+     "Tambah Karyawan",
+     "Hitung Ulang Slip",
+     "Validasi",
+     "Bayar",
+     "Kirim Slip lewat Email",
+     "Setel ke Draf",
+     "Tandai Belum Dibayar",
+     "Waktu Kerja",
+     "Jurnal Payroll"
+    ]
+   }
+  },
+  "files": {
+   "addons/clickerp_payroll/security/ir.access.csv": "0ef7747f78fab763",
+   "addons/clickerp_payroll_policy/models/payslip_email.py": "55e1663eec8a6257"
   }
  },
  "HRG-L2-08": {
@@ -3819,7 +4467,7 @@
   },
   "files": {
    "addons/clickerp_payroll/models/hr_leave.py": "a45e457f2555f92c",
-   "addons/clickerp_payroll/wizard/payslip_wizard.py": "c6fde6c186856733"
+   "addons/clickerp_payroll/wizard/payslip_wizard.py": "23a5a7d423d50223"
   }
  },
  "HRG-L3-02": {
@@ -3863,7 +4511,7 @@
    }
   },
   "files": {
-   "addons/clickerp_payroll/models/payslip_run.py": "2c4866d61d0191a7",
+   "addons/clickerp_payroll/models/payslip_run.py": "6344c9fe336b0434",
    "addons/clickerp_payroll/models/warning.py": "9451f239a3c8229e",
    "addons/clickerp_payroll_id/__manifest__.py": "06441daf9608e6b3"
   }
@@ -4040,6 +4688,30 @@
   "files": {
    "addons/clickerp_hcm_commission/models/period.py": "43c29fe297247b58",
    "addons/clickerp_hcm_commission/models/plan.py": "be72d544b711ceef"
+  }
+ },
+ "HRG-L4-01": {
+  "verified_at": "2026-12-27",
+  "screens": {
+   "clickerp_payroll.menu_audit_trail": {
+    "menu_path": "Payroll ▸ Laporan ▸ Log ▸ Jejak Audit",
+    "route_url": "/odoo/action-clickerp_payroll.action_audit_trail",
+    "required_permissions": [
+     "clickerp_payroll.group_payroll_manager"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru"
+    ]
+   }
+  },
+  "files": {
+   "addons/clickerp_payroll/models/audit.py": "5ffaedc52468abca",
+   "addons/clickerp_payroll/views/report_views.xml": "f523581dc381ceb8"
   }
  },
  "HRG-L4-02": {
@@ -5101,7 +5773,7 @@
   },
   "files": {
    "addons/clickerp_performance/models/adjustment.py": "8b488e0977196021",
-   "docs/modul/sdm.md": "a49dfed2415189ca"
+   "docs/modul/sdm.md": "2ab9e14e286577a6"
   }
  },
  "PRD-L1-01": {

@@ -12,6 +12,16 @@ Perbaikan keamanan dan kendali.
 - **Batasan:** isi slip dan tarif baru tercatat sejak pembaruan ini. Riwayat ikut hilang bila slip atau penyesuaiannya dihapus. Kontrak yang selesai masih diunggah sendiri ke dokumen karyawan.
 - **Pemasangan:** cadangkan database, lalu `-u clickerp_sign,clickerp_payroll,clickerp_roles,clickerp_help` dan mulai ulang server. Ada migrasi: izin hasil tanda tangan lama.
 
+# PR_TERAKHIR — Sembilan panduan SDM di Pusat Panduan (`clickerp_help`)
+
+- **Panduan baru:** HRG-L1-01 (pay run), HRG-L1-03 (jadwal shift), HRG-L2-01 (THR), HRG-L2-02 (lembur), HRG-L2-04 (naik gaji di tengah bulan), HRG-L2-05 (kontrak ditandatangani dari jauh), HRG-L2-06 (penilaian satu departemen), HRG-L2-07 (slip gaji ke setiap karyawan), HRG-L4-01 (Jejak Audit). Terverifikasi: 97 dari 126 kasus.
+- **Disesuaikan:** HRG-L3-02 memakai fitur Kasbon untuk sisa pinjaman. Status fitur HRG-L2-02, HRG-L2-04, dan HRG-L2-07 di katalog menjadi `active`.
+- **Kode aplikasi** hanya berubah pada perbaikan di bawah ini.
+- **Cara diperiksa:** alurnya dijalankan di salinan data simulasi dengan akun Staf SDM, Manajer SDM, atasan, dan karyawan. Pesan galat di bagian Jebakan dimunculkan sungguhan, kecuali pesan konfirmasi penilaian yang sudah berjalan dan pesan sebagian lembur, yang dibaca dari kodenya. Layar yang dibuka di peramban: pay run, data karyawan, jadwal, lembur, kampanye penilaian, dan Kepegawaian Saya.
+- **Hasil tes:** 20 tes Pusat Panduan dan 31 tes alat panduan lulus, 0 gagal. `validate`, `tinjau --ketat`, dan `periksa_readme.py` lulus.
+- **Belum diuji:** penggajian nyata, pengiriman email sungguhan, dan halaman tanda tangan di peramban penerima.
+- **Pemasangan:** `-u clickerp_help`, lalu mulai ulang server. Tidak ada migrasi.
+
 # PR_TERAKHIR — Pratinjau replenish, kategori anak di titik mutu, dan pengingat pajak lebih awal
 
 - **Jadwal induk (`clickerp_mrp_mps`).** Replenish menampilkan pratinjau dulu. Yang dibuat hanya yang dicentang, dalam satu kelompok bernomor yang bisa dibatalkan selama belum berjalan. Produk tanpa pemasok dulu ditandai "sudah dibuat" padahal tidak terbentuk apa pun; sekarang ditolak dengan sebabnya.

@@ -256,6 +256,12 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - **Migrasi:** satu kolom baru (`paid_with_id`), tanpa skrip.
 - **Pelajaran:** field hitung di jendela yang belum tersimpan menerima rekaman sementara; gabungannya dengan hasil pencarian terhitung dua kali, jadi pakai `_origin` dan uji lewat `Form`. Status penerimaan dihitung ulang saat ada pembuangan, jadi jangan dijadikan syarat.
 
+## 2026-12-27 — Delapan panduan SDM, branch `docs/panduan-lanjutan`
+
+- Delapan kasus HRG menjadi `verified`; katalog HRG-L2-07 pindah ke Siap ditulis karena slipnya kini tampil di Kepegawaian Saya.
+- **Migrasi:** tidak ada.
+- **Pelajaran:** buktikan juga jalan keluar di tabel Jebakan, bukan hanya galatnya.
+
 ## 2026-12-27 — Nomor komponen yang tidak ada di stok ditolak, branch `fix/nomor-komponen`
 
 - `clickerp_mrp_shopfloor` 20.0.0.3.0: `_sf_objection` memeriksa nomor sebelum dicatat. `sf_register_component` mengembalikan `rejected`, `similar`, `can_create`, dan `ask_manager`; tidak ada yang ditulis bila ditolak.

@@ -25,10 +25,10 @@ visibility: role_restricted
 status: verified
 sandbox_anchor: "Karyawan contoh dengan kontrak berjalan dan bulan yang pay run-nya belum dibuat."
 last_verified_at: "2026-12-27"
-friction_level: moderate
+friction_level: smooth
 current_step_count: 9
-automation_potential: partial
-friction_refs: [FRIC-PAY-07]
+automation_potential: none
+friction_refs: []
 evidence_files:
   - addons/clickerp_payroll/models/payslip_run.py
   - addons/clickerp_payroll/models/warning.py
@@ -68,7 +68,7 @@ Akhir bulan HR menjalankan gaji untuk semua orang yang masih terlihat. Dua mingg
 
 > **Estafet ke Administrator:** akunnya ikut nonaktif saat diterapkan. Pastikan serah terimanya sudah selesai.
 
-4. Kumpulkan yang belum selesai: sisa kasbon, sisa cuti yang diuangkan, lembur yang belum dihitung lewat Kebijakan Penggajian, dan barang pinjaman. Catat nilainya di **Penyesuaian Slip Gaji**.
+4. Selesaikan yang belum beres. Sisa kasbon: buka **Payroll ▸ Slip Gaji ▸ Kasbon**, lalu klik **Potong Semua Sisanya**. Sisa cuti yang diuangkan, lembur di luar Kebijakan Penggajian, dan barang pinjaman: catat nilainya di **Penyesuaian Slip Gaji**.
 5. Di akhir bulan, buka **Payroll ▸ Slip Gaji ▸ Mulai Pay Run**. Isi periodenya, lalu klik **Lanjutkan**. Karyawan yang sudah diarsipkan tetap ikut.
 6. Buka slipnya. Periksa jumlah hari kerjanya, gaji pokoknya, BPJS, dan PPh.
 7. Klik **Minta Persetujuan** di pay run.
@@ -91,7 +91,7 @@ Akhir bulan HR menjalankan gaji untuk semua orang yang masih terlihat. Dua mingg
 - **Karyawan yang diarsipkan tetap mendapat slip** selama kontraknya masih mencakup periode itu.
 - **PPh bulan terakhir dihitung ulang untuk seluruh tahunnya.** Karena itu bisa muncul pengembalian pajak, dan jumlah bersihnya lebih besar dari gaji pokoknya.
 - **Dashboard mengingatkan yang tertinggal** lewat **Karyawan Keluar Belum Punya Slip**.
-- **Sisa cuti, kasbon, dan pesangon tidak dihitung otomatis.** Semuanya diisi HR sesuai perjanjian dan peraturan yang berlaku.
+- **Sisa kasbon dihitung sistem.** Sisa cuti dan pesangon diisi HR sesuai perjanjian dan peraturan yang berlaku.
 
 ## 6. Jebakan Umum & Rencana Darurat (Fallback)
 

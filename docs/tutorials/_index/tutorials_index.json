@@ -407,6 +407,13 @@
     "url": "https://kundiharto.github.io/ClickERP/aplikasi/payroll/"
    }
   },
+  "clickerp_payroll_policy": {
+   "name": "Kebijakan Penggajian",
+   "chapter": {
+    "title": "Penggajian Indonesia",
+    "url": "https://kundiharto.github.io/ClickERP/aplikasi/payroll/"
+   }
+  },
   "clickerp_performance": {
    "name": "Kinerja Kerja",
    "chapter": {
@@ -5868,7 +5875,7 @@
   {
    "id": "HRG-L1-01",
    "title": "Memulai pay run bulanan sampai slip gaji disahkan",
-   "summary": "Gaji satu perusahaan harus selesai sebelum akhir bulan tanpa ada rekening kosong, slip ganda, atau kontrak yang terlewat.",
+   "summary": "Dari periode kosong sampai slip yang sah: baca peringatannya, minta persetujuan, lalu validasi.",
    "problem": "Gaji satu perusahaan harus selesai sebelum akhir bulan tanpa ada rekening kosong, slip ganda, atau kontrak yang terlewat.",
    "primary_role": "hr-ga",
    "related_roles": [
@@ -5881,29 +5888,59 @@
     "clickerp_payroll",
     "clickerp_payroll_id"
    ],
-   "tags": [],
+   "tags": [
+    "pay run",
+    "gaji bulanan",
+    "validasi",
+    "slip gaji"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_accountant",
-    "clickerp_roles.role_finance_manager",
-    "clickerp_roles.role_hr",
-    "clickerp_roles.role_hr_manager"
+    "clickerp_payroll.group_payroll_user"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "active",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Pay run Gaji Desember 2026 yang sudah divalidasi.",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Payroll ▸ Dashboard",
     "Payroll ▸ Slip Gaji ▸ Mulai Pay Run",
     "Payroll ▸ Slip Gaji ▸ Pay Run"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "hrg l1 01 memulai pay run bulanan sampai slip gaji disahkan satu perusahaan harus selesai sebelum akhir bulan tanpa ada rekening kosong ganda atau kontrak yang terlewat hr ga finance ar ap tax payroll dashboard mulai clickerp id indonesia"
+   "deep_links": [
+    {
+     "label": "Mulai pay run",
+     "url": "/odoo/action-clickerp_payroll.action_run_wizard",
+     "required_permissions": [
+      "clickerp_payroll.group_payroll_user",
+      "clickerp_roles.group_business_view"
+     ],
+     "menu_xmlid": "clickerp_payroll.menu_payroll_run_new",
+     "action_xmlid": "clickerp_payroll.action_run_wizard"
+    },
+    {
+     "label": "Buka Pay Run",
+     "url": "/odoo/action-clickerp_payroll.action_payslip_run",
+     "required_permissions": [
+      "clickerp_payroll.group_payroll_user",
+      "clickerp_roles.group_business_view"
+     ],
+     "menu_xmlid": "clickerp_payroll.menu_payroll_runs",
+     "action_xmlid": "clickerp_payroll.action_payslip_run"
+    }
+   ],
+   "friction": {
+    "friction_level": "moderate",
+    "current_step_count": 6,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-PAY-10"
+    ]
+   },
+   "searchable_text": "hrg l1 01 memulai pay run bulanan sampai slip gaji disahkan satu perusahaan harus selesai sebelum akhir bulan tanpa ada rekening kosong ganda atau kontrak yang terlewat dari periode sah baca peringatannya minta persetujuan lalu validasi hr ga finance ar ap tax payroll dashboard mulai clickerp id indonesia dikerjakan oleh staf dibantu direksi menyetujui dan manajer sdm dipakai saat setiap sudah karyawan berlaku hasil semua berstatus divalidasi siap ditransfer tanggal 28 24 orang dalam dua hari tidak menerima transfer karena rekeningnya baru diketahui ia bertanya kekurangan seperti itu tertulis di sejak pertama dibuat kolom peringatan 1 buka pilih desember 2026 2 dasar hitungan baris 3 cocokkan pokok bpjs pph bersihnya cukup dibaca jangan membuat untuk pastikan ini belum punya periksa struktur klik lanjutkan langsung terhitung betulkan datanya sumbernya hitung ulang 4 estafet ke sebutkan total neto bedanya dengan sebabnya 5 totalnya setujui 6 juga bisa melakukannya bila tersisa keuangan slipnya pembayaran lewat tombol bayar sama masih memuat hanya ditolak diminta aturannya menyala penyetuju memutuskan keluar tetap ikut walau diarsipkan menjelaskan penuh sebulan misalnya masuk gajinya berubah dihapus setelah membuka sendiri terjadi penyebab dilakukan administrator memvalidasi salah selesaikan memeriksa memerlukan tunggu keputusannya bank diisi mengajukan ganti kepegawaian saya tetapi lain pada pernah hapus draf jumlah seharusnya digaji"
   },
   {
    "id": "HRG-L1-02",
@@ -5975,7 +6012,7 @@
   {
    "id": "HRG-L1-03",
    "title": "Menyusun dan menerbitkan jadwal shift mingguan",
-   "summary": "Shift yang dibagikan lewat pesan pribadi sering bentrok dengan cuti atau tidak ada yang mengisi.",
+   "summary": "Isi jadwal dalam satu layar, terbitkan sekali, dan biarkan yang kosong diambil rekan yang bisa.",
    "problem": "Shift yang dibagikan lewat pesan pribadi sering bentrok dengan cuti atau tidak ada yang mengisi.",
    "primary_role": "hr-ga",
    "related_roles": [
@@ -5988,31 +6025,58 @@
    "modules": [
     "clickerp_planning"
    ],
-   "tags": [],
+   "tags": [
+    "shift",
+    "jadwal mingguan",
+    "tukar shift"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_hr",
-    "clickerp_roles.role_hr_manager",
-    "clickerp_roles.role_production",
-    "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_supply_manager",
-    "clickerp_roles.role_warehouse"
+    "clickerp_planning.group_planning_user"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "active",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Shift Teknisi dan Staf Umum pada minggu 21 Desember 2026.",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Planning ▸ Jadwal ▸ Jadwal per Sumber Daya",
     "Planning ▸ Jadwal ▸ Shift Terbuka",
     "Planning ▸ Jadwal ▸ Terbitkan & Kirim"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "hrg l1 03 menyusun dan menerbitkan jadwal shift mingguan yang dibagikan lewat pesan pribadi sering bentrok dengan cuti atau tidak ada mengisi hr ga gudang logistik produksi perakitan planning per sumber daya terbuka terbitkan kirim clickerp"
+   "deep_links": [
+    {
+     "label": "Buka jadwal mingguan",
+     "url": "/odoo/action-clickerp_planning.action_grid",
+     "required_permissions": [
+      "clickerp_planning.group_planning_user"
+     ],
+     "menu_xmlid": "clickerp_planning.menu_planning_root",
+     "action_xmlid": "clickerp_planning.action_grid"
+    },
+    {
+     "label": "Buka shift terbuka",
+     "url": "/odoo/action-clickerp_planning.action_slot_open",
+     "required_permissions": [
+      "clickerp_planning.group_planning_user"
+     ],
+     "menu_xmlid": "clickerp_planning.menu_open",
+     "action_xmlid": "clickerp_planning.action_slot_open"
+    }
+   ],
+   "friction": {
+    "friction_level": "moderate",
+    "current_step_count": 6,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-PLN-01",
+     "FRIC-PLN-02",
+     "FRIC-PLN-03"
+    ]
+   },
+   "searchable_text": "hrg l1 03 menyusun dan menerbitkan jadwal shift mingguan yang dibagikan lewat pesan pribadi sering bentrok dengan cuti atau tidak ada mengisi isi dalam satu layar terbitkan sekali biarkan kosong diambil rekan bisa hr ga gudang logistik produksi perakitan tukar planning per sumber daya terbuka kirim clickerp dikerjakan oleh manajer sdm dibantu karyawan dijadwalkan dipakai saat setiap akhir minggu untuk berikutnya harus sudah peran templat hasil terbit orang tahu jam kerjanya senin pagi ternyata dua datang sama sedangkan sore karena orangnya 1 buka 2 pindah ke 21 desember 2026 tombol panah di samping hari ini 3 baca jumlah jamnya kolom paling kanan jangan klik berlatih jadwalnya dikirim email lalu depan kali kotak pada baris diinginkan pilih terisi sendiri centang ulangi satuannya sampai 4 belum siapa kosongkan itu menjadi 5 cocokkan disetujui periksa tanggal dari lagi estafet tiba tampil saya 6 ambil sanggup diisi memegang bertabrakan sistem menolak menyebut namanya hanya memiliki perannya setelah dibuat mengubah supaya rekannya hadir minta mengambilnya layanan staf membacanya terjadi penyebab dilakukan punya waktu tersebut ubah lain kerja data karyawannya bila mendesak saja kabari langsung anda mengambil terdaftar menambahkannya konfigurasi melihat menu mencakup tetap ia perlu administrator menambahkan aksesnya diubah perubahan mendadak berubah semua berstatus sebelum harinya"
   },
   {
    "id": "HRG-L1-04",
@@ -6144,7 +6208,7 @@
   {
    "id": "HRG-L2-01",
    "title": "THR menjelang hari raya untuk semua karyawan",
-   "summary": "THR tiap orang berbeda menurut masa kerja, sehingga HR menghitungnya di luar sistem lalu mengetik satu per satu.",
+   "summary": "Hitung THR menurut masa kerja, masukkan ke slip lewat Penyesuaian Slip Gaji, dan bayar sebelum batas waktunya.",
    "problem": "THR tiap orang berbeda menurut masa kerja, sehingga HR menghitungnya di luar sistem lalu mengetik satu per satu.",
    "primary_role": "hr-ga",
    "related_roles": [
@@ -6157,33 +6221,74 @@
     "clickerp_payroll",
     "clickerp_payroll_id"
    ],
-   "tags": [],
+   "tags": [
+    "THR",
+    "hari raya",
+    "masa kerja",
+    "tunjangan"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_accountant",
-    "clickerp_roles.role_finance_manager",
-    "clickerp_roles.role_hr",
-    "clickerp_roles.role_hr_manager"
+    "clickerp_payroll.group_payroll_user"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "partial",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Daftar karyawan dengan tanggal bergabung yang berbeda-beda.",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
+    "Karyawan ▸ Manajemen",
     "Payroll ▸ Slip Gaji ▸ Penyesuaian Slip Gaji",
     "Payroll ▸ Slip Gaji ▸ Pay Run"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "hrg l2 01 thr menjelang hari raya untuk semua karyawan tiap orang berbeda menurut masa kerja sehingga hr menghitungnya di luar sistem lalu mengetik satu per ga finance ar ap tax payroll slip gaji penyesuaian pay run clickerp id indonesia"
+   "deep_links": [
+    {
+     "label": "Buka Penyesuaian Slip Gaji",
+     "url": "/odoo/action-clickerp_payroll.action_attachment",
+     "required_permissions": [
+      "clickerp_payroll.group_payroll_user",
+      "clickerp_roles.group_business_view"
+     ],
+     "menu_xmlid": "clickerp_payroll.menu_payroll_attachments",
+     "action_xmlid": "clickerp_payroll.action_attachment"
+    },
+    {
+     "label": "Buka Pay Run",
+     "url": "/odoo/action-clickerp_payroll.action_payslip_run",
+     "required_permissions": [
+      "clickerp_payroll.group_payroll_user",
+      "clickerp_roles.group_business_view"
+     ],
+     "menu_xmlid": "clickerp_payroll.menu_payroll_runs",
+     "action_xmlid": "clickerp_payroll.action_payslip_run"
+    },
+    {
+     "label": "Buka data karyawan",
+     "url": "/odoo/employees",
+     "required_permissions": [
+      "hr.group_hr_user"
+     ],
+     "menu_xmlid": "hr.menu_hr_employee_payroll",
+     "action_xmlid": "hr.open_view_employee_list_my"
+    }
+   ],
+   "friction": {
+    "friction_level": "high_friction",
+    "current_step_count": 8,
+    "automation_potential": "full_with_permission",
+    "friction_refs": [
+     "FRIC-THR-01",
+     "FRIC-PAY-13"
+    ]
+   },
+   "searchable_text": "hrg l2 01 thr menjelang hari raya untuk semua karyawan tiap orang berbeda menurut masa kerja sehingga hr menghitungnya di luar sistem lalu mengetik satu per hitung masukkan ke slip lewat penyesuaian gaji dan bayar sebelum batas waktunya ga finance ar ap tax tunjangan manajemen payroll pay run clickerp id indonesia dikerjakan oleh staf dibantu direksi keuangan dipakai saat sebulan yang harus sudah ada tanggal bergabung setiap benar hasil akhir tampil sebagai baris tersendiri lengkap dengan pajaknya tinggal lima minggu tujuh tahun bekerja baru bulan kalau diberi sebagian kelebihan salah kekurangan 1 buka bandingkan dua 2 keduanya memakai aturan langkah 3 lihat pilihan tutup tanpa menyimpan bila hanya berlatih catat berhak jumlahnya 12 atau lebih upah sampai 11 jumlah dibagi dikali pastikan ini belum pernah dimasukkan 4 klik isi pilih mulai dalam pembayarannya ulangi 5 itu ulang periksa pph beberapa 6 minta persetujuan estafet sebutkan total secara terpisah dari 7 setujui manajer sdm 8 validasi wajib diterima paling lambat menjadi tidak tercampur pokok 21 ikut naik karena penghasilannya besar bpjs berubah sebab dihitung tetap bukan berulang sekali jadi terbawa berikutnya diisi peraturan perusahaan boleh memberi daripada minimum terjadi penyebab dilakukan nya sama perlu daftar centang orangnya menu tindakan muncul berada periode betulkan tanggalnya angka kali lipat satunya selesai jatuh gajian terlambat sebelumnya punya tepat hitungan uangnya"
   },
   {
    "id": "HRG-L2-02",
    "title": "Jam lembur sebulan masuk ke slip gaji",
-   "summary": "Jam lembur ada di absensi, tetapi rupiahnya harus dihitung sendiri dan diketik ulang ke penggajian.",
+   "summary": "Karyawan mengajukan, atasan menyetujui, dan upahnya masuk ke slip tanpa diketik ulang.",
    "problem": "Jam lembur ada di absensi, tetapi rupiahnya harus dihitung sendiri dan diketik ulang ke penggajian.",
    "primary_role": "hr-ga",
    "related_roles": [
@@ -6194,34 +6299,63 @@
    "level": "L2",
    "category": "variation",
    "modules": [
+    "clickerp_payroll_policy",
     "hr_attendance",
-    "clickerp_payroll",
-    "clickerp_payroll_id"
+    "clickerp_payroll"
    ],
-   "tags": [],
+   "tags": [
+    "lembur",
+    "absensi",
+    "upah lembur",
+    "persetujuan atasan"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_hr",
-    "clickerp_roles.role_hr_manager",
-    "clickerp_roles.role_production",
-    "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_supply_manager",
-    "clickerp_roles.role_warehouse"
+    "clickerp_payroll.group_payroll_user",
+    "hr_attendance.group_hr_attendance_own"
    ],
-   "status": "planned",
-   "feature_status": "partial",
-   "availability": "planned",
-   "review_state": null,
+   "status": "verified",
+   "feature_status": "active",
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Absensi Desember 2026 yang jam pulangnya melewati jam kerja.",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
-    "Absensi ▸ Manajemen ▸ Absensi",
-    "Payroll ▸ Slip Gaji ▸ Penyesuaian Slip Gaji"
+    "Absensi ▸ Lembur",
+    "Payroll ▸ Kehadiran ▸ Pengajuan Lembur",
+    "Payroll ▸ Slip Gaji ▸ Pay Run"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "hrg l2 02 jam lembur sebulan masuk ke slip gaji ada di absensi tetapi rupiahnya harus dihitung sendiri dan diketik ulang penggajian hr ga gudang logistik produksi perakitan manajemen payroll penyesuaian attendance clickerp id indonesia"
+   "deep_links": [
+    {
+     "label": "Buka lembur saya",
+     "url": "/odoo/action-clickerp_payroll_policy.action_overtime_mine",
+     "required_permissions": [
+      "base.group_user",
+      "hr_attendance.group_hr_attendance_officer",
+      "hr_attendance.group_hr_attendance_own"
+     ],
+     "menu_xmlid": "clickerp_payroll_policy.menu_attendance_overtime",
+     "action_xmlid": "clickerp_payroll_policy.action_overtime_mine"
+    },
+    {
+     "label": "Buka semua pengajuan lembur",
+     "url": "/odoo/action-clickerp_payroll_policy.action_overtime_all",
+     "required_permissions": [
+      "clickerp_payroll.group_payroll_user",
+      "clickerp_roles.group_business_view"
+     ],
+     "menu_xmlid": "clickerp_payroll_policy.menu_payroll_overtime",
+     "action_xmlid": "clickerp_payroll_policy.action_overtime_all"
+    }
+   ],
+   "friction": {
+    "friction_level": "smooth",
+    "current_step_count": 3,
+    "automation_potential": "none",
+    "friction_refs": []
+   },
+   "searchable_text": "hrg l2 02 jam lembur sebulan masuk ke slip gaji ada di absensi tetapi rupiahnya harus dihitung sendiri dan diketik ulang penggajian karyawan mengajukan atasan menyetujui upahnya tanpa hr ga gudang logistik produksi perakitan upah persetujuan payroll kehadiran pengajuan pay run clickerp policy attendance kebijakan dikerjakan oleh yang dibantu atasannya staf dipakai saat bekerja melewati kerja sudah berlaku memakai hasil akhir muncul dengan bisa ditelusuri tiga orang menyiapkan kiriman besar bulan menyalin pulang mereka lembar hitung mengalikannya lalu mengetik hasilnya satu terlewat 1 buka klik baru 2 isi mulai sampai lama terhitung terisi 3 baca kotak bagian atas isinya menyebut apakah ini akan dibayar otomatis tutup menyimpan bila hanya berlatih membuka kepegawaian saya mengklik ajukan mengisi tanggal alasannya pengajuannya mencocokkan pekerjaannya setujui atau tolak estafet tidak perlu dikirim disetujui dibaca langsung menghitung seperti biasa baris kolom dasar hitungan adalah tercatat nyatanya lain pun lemburnya sama diajukan dua kali setelah gajinya berikutnya sebagai susulan pengali pembulatannya diatur manajer sdm konfigurasi terjadi penyebab dilakukan dicatat belum mencoba angkanya lewat coba berlakukan punya pada jamnya bertabrakan ubah diputuskan diubah menolak kembalikan draf betulkan lagi lebih sedikit daripada awal koreksi absen absennya salah itu masih menunggu terbukti tampil tepat"
   },
   {
    "id": "HRG-L2-03",
@@ -6291,7 +6425,7 @@
   {
    "id": "HRG-L2-04",
    "title": "Naik gaji di tengah bulan",
-   "summary": "Gaji baru berlaku mulai tanggal 16, tetapi slip bulan itu harus memuat dua tarif.",
+   "summary": "Catat gaji baru dengan tanggal berlakunya, dan biarkan slip menghitung dua tarif dalam satu bulan.",
    "problem": "Gaji baru berlaku mulai tanggal 16, tetapi slip bulan itu harus memuat dua tarif.",
    "primary_role": "hr-ga",
    "related_roles": [
@@ -6305,39 +6439,63 @@
     "hr",
     "clickerp_payroll"
    ],
-   "tags": [],
+   "tags": [
+    "naik gaji",
+    "kontrak",
+    "prorata",
+    "dua tarif"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_accountant",
-    "clickerp_roles.role_admin",
-    "clickerp_roles.role_director",
-    "clickerp_roles.role_finance_manager",
-    "clickerp_roles.role_hr",
-    "clickerp_roles.role_hr_manager",
-    "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply_manager"
+    "hr.group_hr_user",
+    "clickerp_payroll.group_payroll_user"
    ],
-   "status": "planned",
-   "feature_status": "partial",
-   "availability": "planned",
-   "review_state": null,
+   "status": "verified",
+   "feature_status": "active",
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Karyawan mana pun yang gajinya belum berubah sejak bergabung.",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Karyawan ▸ Manajemen",
-    "Payroll ▸ Slip Gaji ▸ Slip Gaji"
+    "Payroll ▸ Slip Gaji ▸ Pay Run"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "hrg l2 04 naik gaji di tengah bulan baru berlaku mulai tanggal 16 tetapi slip itu harus memuat dua tarif hr ga manajer direksi finance ar ap tax karyawan manajemen payroll clickerp"
+   "deep_links": [
+    {
+     "label": "Buka data karyawan",
+     "url": "/odoo/employees",
+     "required_permissions": [
+      "hr.group_hr_user"
+     ],
+     "menu_xmlid": "hr.menu_hr_employee_payroll",
+     "action_xmlid": "hr.open_view_employee_list_my"
+    },
+    {
+     "label": "Buka Pay Run",
+     "url": "/odoo/action-clickerp_payroll.action_payslip_run",
+     "required_permissions": [
+      "clickerp_payroll.group_payroll_user",
+      "clickerp_roles.group_business_view"
+     ],
+     "menu_xmlid": "clickerp_payroll.menu_payroll_runs",
+     "action_xmlid": "clickerp_payroll.action_payslip_run"
+    }
+   ],
+   "friction": {
+    "friction_level": "moderate",
+    "current_step_count": 5,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-PAY-11"
+    ]
+   },
+   "searchable_text": "hrg l2 04 naik gaji di tengah bulan baru berlaku mulai tanggal 16 tetapi slip itu harus memuat dua tarif catat dengan berlakunya dan biarkan menghitung dalam satu hr ga manajer direksi finance ar ap tax kontrak prorata karyawan manajemen payroll pay run clickerp dikerjakan oleh sdm dibantu staf dipakai saat bukan 1 yang sudah ada surat keputusan kenaikan disetujui hasil akhir menurut hari kerjanya seorang teknisi bila angka lama ditimpa ia menerima untuk sebulan penuh ditunda ke depan kehilangan setengah kenaikannya buka lalu pilih 2 lihat kanan atas awal data sedang dibuka 3 klik tombol sampingnya kalender terbuka tutup kalendernya tanpa memilih hanya berlatih karyawannya samping barunya tab penggajian ubah dasar simpan estafet sebutkan nama sebelum disahkan 4 hitung ulang 5 baca hitungan slipnya isinya menyebut kedua jumlah kerja masing cocokkan keputusannya tidak setiap menyimpan angkanya sendiri jadi riwayat gajinya utuh pembaginya contoh rp 800 000 11 280 10 menjadi 028 571 bisa mengubah ditolak berubah pernah dilihat tetap terjadi penyebab dilakukan seluruh memakai diubah lewat kembalikan buat belum dihitung atau luar periksa tanggalnya terlambat sampai selisihnya masukkan berikutnya penyesuaian tulis asalnya deskripsi benar penjelasan tertulis tentang"
   },
   {
    "id": "HRG-L2-05",
    "title": "Kontrak kerja ditandatangani dari jarak jauh",
-   "summary": "Kontrak kertas bolak-balik ke cabang, dan salinan yang sudah ditandatangani sering tidak tersimpan.",
+   "summary": "Kirim kontrak dari data karyawan, tanda tangani lewat email, dan simpan hasilnya di dokumen karyawan.",
    "problem": "Kontrak kertas bolak-balik ke cabang, dan salinan yang sudah ditandatangani sering tidak tersimpan.",
    "primary_role": "hr-ga",
    "related_roles": [
@@ -6347,37 +6505,86 @@
    "level": "L2",
    "category": "variation",
    "modules": [
-    "hr",
     "clickerp_sign",
-    "clickerp_documents"
+    "hr",
+    "clickerp_hcm"
    ],
-   "tags": [],
+   "tags": [
+    "kontrak kerja",
+    "tanda tangan elektronik",
+    "dokumen karyawan"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_admin",
-    "clickerp_roles.role_hr",
-    "clickerp_roles.role_hr_manager"
+    "hr.group_hr_user",
+    "clickerp_sign.group_sign_user"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "active",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Templat Perjanjian Kerja di Sign ▸ Templat.",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Sign ▸ Templat",
+    "Karyawan ▸ Manajemen",
     "Sign ▸ Dokumen",
-    "Karyawan ▸ Manajemen"
+    "Karyawan ▸ Berkas dan Aset ▸ Dokumen"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "hrg l2 05 kontrak kerja ditandatangani dari jarak jauh kertas bolak balik ke cabang dan salinan yang sudah sering tidak tersimpan hr ga it digital markom sign templat dokumen karyawan manajemen clickerp documents tanda tangan elektronik"
+   "deep_links": [
+    {
+     "label": "Buka templat dokumen",
+     "url": "/odoo/action-clickerp_sign.action_template",
+     "required_permissions": [
+      "clickerp_sign.group_sign_user"
+     ],
+     "menu_xmlid": "clickerp_sign.menu_templates",
+     "action_xmlid": "clickerp_sign.action_template"
+    },
+    {
+     "label": "Buka permintaan tanda tangan",
+     "url": "/odoo/action-clickerp_sign.action_request",
+     "required_permissions": [
+      "clickerp_sign.group_sign_user"
+     ],
+     "menu_xmlid": "clickerp_sign.menu_sign_root",
+     "action_xmlid": "clickerp_sign.action_request"
+    },
+    {
+     "label": "Buka data karyawan",
+     "url": "/odoo/employees",
+     "required_permissions": [
+      "hr.group_hr_user"
+     ],
+     "menu_xmlid": "hr.menu_hr_employee_payroll",
+     "action_xmlid": "hr.open_view_employee_list_my"
+    },
+    {
+     "label": "Buka dokumen karyawan",
+     "url": "/odoo/action-clickerp_hcm.action_document",
+     "required_permissions": [
+      "hr.group_hr_user"
+     ],
+     "menu_xmlid": "clickerp_hcm.menu_document",
+     "action_xmlid": "clickerp_hcm.action_document"
+    }
+   ],
+   "friction": {
+    "friction_level": "moderate",
+    "current_step_count": 7,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-SGN-02",
+     "FRIC-SGN-03"
+    ]
+   },
+   "searchable_text": "hrg l2 05 kontrak kerja ditandatangani dari jarak jauh kertas bolak balik ke cabang dan salinan yang sudah sering tidak tersimpan kirim data karyawan tanda tangani lewat email simpan hasilnya di dokumen hr ga it digital markom tangan elektronik sign templat manajemen berkas aset clickerp hcm sdm terpadu dikerjakan oleh staf dibantu wakil perusahaan berwenang dipakai saat baru atau perpanjangan untuk orang lokasi lain harus ada dalam bentuk pdf alamat hasil akhir bertanda dua pihak bersama sertifikatnya bekerja kertasnya dikirim lalu minggu kemudian salinannya ditemukan dibutuhkan 1 buka pilih perjanjian 2 lihat daftar bidangnya jenis peran penandatangan halamannya jangan klik berlatih karena penandatangannya menerima unggah kontraknya tambahkan bidang setiap beserta halaman posisinya ini bisa lagi isi sama karyawannya menu tiga titik minta 3 templatnya terisi baris pertama berikutnya pastikan perannya tertukar 4 folder periksa isian lainnya estafet tautannya tiba perlu akun 5 baca isinya tandatangani bila sesuai tolak tulis alasannya 6 setelah statusnya selesai permintaannya unduh 7 tanggalnya berkasnya hanya terbaca petugas juga foldernya diganti terbuka mulailah bukan kontak pengirimnya administrator punya sendiri lengkap berurutan membuat kedua mencatat siapa menandatangani kapan diubah supaya lama tetap cocok dengan tersertifikasi mewajibkan pakai penyelenggara resmi terjadi penyebab dilakukan belum dipilih kontaknya kosong datanya emailnya dapat berubah duplikat ubah menolak disepakati kembali draf buat terlewat ulang ingatkan semua tercatat tanggal berakhir benar"
   },
   {
    "id": "HRG-L2-06",
    "title": "Penilaian kinerja serentak satu departemen",
-   "summary": "Penilaian tahunan molor karena formulir dibuat satu per satu dan sebagian orang belum punya atasan di sistem.",
+   "summary": "Buat penilaian satu departemen sekaligus, konfirmasi bersama-sama, lalu pantau sampai selesai.",
    "problem": "Penilaian tahunan molor karena formulir dibuat satu per satu dan sebagian orang belum punya atasan di sistem.",
    "primary_role": "hr-ga",
    "related_roles": [
@@ -6389,39 +6596,72 @@
    "modules": [
     "clickerp_appraisals"
    ],
-   "tags": [],
+   "tags": [
+    "penilaian kinerja",
+    "appraisal",
+    "kampanye",
+    "umpan balik"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_admin",
-    "clickerp_roles.role_director",
-    "clickerp_roles.role_finance_manager",
-    "clickerp_roles.role_hr",
-    "clickerp_roles.role_hr_manager",
-    "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply_manager"
+    "clickerp_appraisals.group_appraisal_user"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "active",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Departemen Sales & Business Development dengan sembilan karyawan.",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Appraisal ▸ Luncurkan Kampanye",
     "Appraisal ▸ Appraisal",
-    "Appraisal ▸ Sasaran"
+    "Kepegawaian Saya"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "hrg l2 06 penilaian kinerja serentak satu departemen tahunan molor karena formulir dibuat per dan sebagian orang belum punya atasan di sistem hr ga manajer direksi appraisal luncurkan kampanye sasaran clickerp appraisals"
+   "deep_links": [
+    {
+     "label": "Luncurkan kampanye",
+     "url": "/odoo/action-clickerp_appraisals.action_campaign",
+     "required_permissions": [
+      "clickerp_appraisals.group_appraisal_user",
+      "hr.group_hr_user"
+     ],
+     "menu_xmlid": "clickerp_appraisals.menu_campaign",
+     "action_xmlid": "clickerp_appraisals.action_campaign"
+    },
+    {
+     "label": "Buka daftar appraisal",
+     "url": "/odoo/action-clickerp_appraisals.action_appraisal",
+     "required_permissions": [
+      "base.group_user"
+     ],
+     "menu_xmlid": "clickerp_appraisals.menu_appraisal",
+     "action_xmlid": "clickerp_appraisals.action_appraisal"
+    },
+    {
+     "label": "Buka Kepegawaian Saya",
+     "url": "/odoo/kepegawaian-saya",
+     "required_permissions": [
+      "base.group_user"
+     ],
+     "menu_xmlid": "clickerp_hcm.menu_my_space",
+     "action_xmlid": "clickerp_hcm.action_my_space"
+    }
+   ],
+   "friction": {
+    "friction_level": "moderate",
+    "current_step_count": 7,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-APR-01"
+    ]
+   },
+   "searchable_text": "hrg l2 06 penilaian kinerja serentak satu departemen tahunan molor karena formulir dibuat per dan sebagian orang belum punya atasan di sistem buat sekaligus konfirmasi bersama sama lalu pantau sampai selesai hr ga manajer direksi appraisal kampanye umpan balik luncurkan kepegawaian saya clickerp appraisals dikerjakan oleh staf dibantu karyawan atasannya dipakai saat tengah tahun atau akhir yang harus sudah ada setiap datanya hasil semua dengan rating dua arah dimulai desember baru maret formulirnya ternyata tidak penilai diisi 1 buka 2 kosongkan baca kotak kuning isinya nama klik batal bila hanya berlatih pilih departemennya isi dulu disebut data karyawannya 3 periksa templat tanggal jadwalkan 4 daftar terbuka tampilan centang semuanya menu tindakan estafet ke keduanya menerima pesan mendapat tugas tenggat 5 penilaiannya dari nyalakan bagikan 6 7 bicarakan hasilnya orangnya tandai isian tersembunyi ia membagikannya sendiri bisa mengisi ratingnya terkunci petugas membukanya lagi lewat kembali kosong berarti boleh dinilai pembuat kampanyenya namanya terjadi penyebab dilakukan sebelum mengklik melihat dibagikan minta menyalakan berstatus draft dikonfirmasi abaikan masih draf tetap diproses perlu dibetulkan setelah betulkan selesaikan jumlah tenggatnya"
   },
   {
    "id": "HRG-L2-07",
    "title": "Slip gaji sampai ke setiap karyawan tanpa dikirim satu per satu",
-   "summary": "Setelah gaji dibayar, HR masih mencetak dan mengirim slip satu per satu karena karyawan tidak punya menu untuk membukanya.",
+   "summary": "Karyawan membuka slipnya sendiri, dan yang perlu lewat email dikirim sekaligus dari pay run.",
    "problem": "Setelah gaji dibayar, HR masih mencetak dan mengirim slip satu per satu karena karyawan tidak punya menu untuk membukanya.",
    "primary_role": "hr-ga",
    "related_roles": [
@@ -6431,32 +6671,59 @@
    "level": "L2",
    "category": "variation",
    "modules": [
-    "clickerp_payroll"
+    "clickerp_hcm",
+    "clickerp_payroll",
+    "clickerp_payroll_policy"
    ],
-   "tags": [],
+   "tags": [
+    "slip gaji",
+    "kepegawaian saya",
+    "email slip"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_admin",
-    "clickerp_roles.role_director",
-    "clickerp_roles.role_finance_manager",
-    "clickerp_roles.role_hr",
-    "clickerp_roles.role_hr_manager",
-    "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply_manager"
+    "clickerp_payroll.group_payroll_user",
+    "base.group_user"
    ],
-   "status": "planned",
-   "feature_status": "missing",
-   "availability": "gap_waiting_feature",
-   "review_state": null,
+   "status": "verified",
+   "feature_status": "active",
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
-   "menu_paths": [],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "hrg l2 07 slip gaji sampai ke setiap karyawan tanpa dikirim satu per setelah dibayar hr masih mencetak dan mengirim karena tidak punya menu untuk membukanya ga manajer direksi clickerp payroll"
+   "sandbox_anchor": "Kartu Slip Gaji di Kepegawaian Saya.",
+   "last_verified_at": "2026-12-27",
+   "menu_paths": [
+    "Kepegawaian Saya",
+    "Payroll ▸ Slip Gaji ▸ Pay Run"
+   ],
+   "deep_links": [
+    {
+     "label": "Buka Kepegawaian Saya",
+     "url": "/odoo/kepegawaian-saya",
+     "required_permissions": [
+      "base.group_user"
+     ],
+     "menu_xmlid": "clickerp_hcm.menu_my_space",
+     "action_xmlid": "clickerp_hcm.action_my_space"
+    },
+    {
+     "label": "Buka Pay Run",
+     "url": "/odoo/action-clickerp_payroll.action_payslip_run",
+     "required_permissions": [
+      "clickerp_payroll.group_payroll_user",
+      "clickerp_roles.group_business_view"
+     ],
+     "menu_xmlid": "clickerp_payroll.menu_payroll_runs",
+     "action_xmlid": "clickerp_payroll.action_payslip_run"
+    }
+   ],
+   "friction": {
+    "friction_level": "smooth",
+    "current_step_count": 3,
+    "automation_potential": "none",
+    "friction_refs": []
+   },
+   "searchable_text": "hrg l2 07 slip gaji sampai ke setiap karyawan tanpa dikirim satu per setelah dibayar hr masih mencetak dan mengirim karena tidak punya menu untuk membukanya membuka slipnya sendiri yang perlu lewat email sekaligus dari pay run ga manajer direksi kepegawaian saya payroll clickerp hcm policy sdm terpadu kebijakan penggajian dikerjakan oleh staf dibantu dipakai saat disahkan harus sudah ada akun hasil akhir semua memegang salah kirim bulan 24 mengganti nama berkasnya lalu mengirimnya sekali waktu seseorang terkirim rekan kerjanya 1 buka cari kartu 2 klik periodenya lihat rinciannya 3 melihat sebelumnya memastikan itu divalidasi sejak bisa dibuka pemiliknya estafet umumkan bahwa ini di mengklik dicetak bila membutuhkan pesan muncul menyebut siapa belum dikirimi beserta sebabnya hanya draf tampil berkas terkunci sandi bawaannya tanggal lahir penerima delapan angka spasi petunjuknya emailnya isi jumlah kabar tersedia aturan pengingatnya menyala lama tetap jadi meminta salinan terjadi penyebab dilakukan lahirnya diisi dibuat data lagi nya tunggu pernah diundang atau undang akunnya disebut ditindaklanjuti"
   },
   {
    "id": "HRG-L2-08",
@@ -6914,7 +7181,8 @@
     "current_step_count": 8,
     "automation_potential": "partial",
     "friction_refs": [
-     "FRIC-PAY-09"
+     "FRIC-PAY-09",
+     "FRIC-PAY-12"
     ]
    },
    "searchable_text": "hrg l3 01 cuti baru disetujui setelah slip gaji disahkan tanpa yang terlambat dicatat membuat sudah salah bayar temukan karena cutinya koreksi lewat pay run tersendiri dan selisihnya dengan benar hr ga finance ar ap tax payroll pembalikan dashboard clickerp holidays peran tugasnya di alur ini staf menemukan terdampak mengoreksinya direksi menyetujui akuntan mentransfer atau menagih kelebihannya dipakai saat bulan itu hasil akhirnya tersimpan bersama lamanya uang diterima karyawan cocok mengambil satu hari atasannya tanggal gajian slipnya terlanjur dihitung penuh mencatat potong depan buku lalu lupa enam kemudian tidak ada tahu dipotong belum 1 pilih divalidasi 2 buat sama setujui 3 buka muncul perlu dikoreksi klik riwayatnya menyebut siapa perbarui untuk saja semua 4 sistem bernama berisi dua lama 5 bandingkan minta persetujuan estafet ke sebutkan nama 6 periksa 7 kembali validasi 8 kotak biru jumlah bersih setiap orang file transfer bank csv lagi berkasnya keuangan kirim bila kelebihan jumlahnya ia berkas diubah koreksinya dokumen jadi angka pernah dilihat tetap bisa dibuka masih draf ulang sendiri langkah atas hanya dibayar ditransfer sebesar ikut ditandai supaya kali masuk sampai uangnya bonus potongan sekali jalan pindah hilang terhitung mengikuti gerbang biasa biarkan menghapus tandanya mengubah pakai memang memengaruhi terjadi penyebab dilakukan disebut lebih besar daripada mode manual daftar centang berikutnya menu tindakan menandai diunggah tandai dalam terbuka setel ditolak jurnal punya akses gajinya tahap terakhir status memilih balikkan dibatalkan pengganti sebelum sering terulang batas penggajian umumkan dibuat tercatat bersihnya diberi sebab"
@@ -6984,14 +7252,12 @@
     }
    ],
    "friction": {
-    "friction_level": "moderate",
+    "friction_level": "smooth",
     "current_step_count": 9,
-    "automation_potential": "partial",
-    "friction_refs": [
-     "FRIC-PAY-07"
-    ]
+    "automation_potential": "none",
+    "friction_refs": []
    },
-   "searchable_text": "hrg l3 02 gaji terakhir karyawan yang keluar di tengah bulan tanggal 10 akunnya diarsipkan esok harinya sementara 7 hari kerjanya masih harus masuk pay run akhir pastikan tetap ikut dibayar sesuai dan semua urusannya selesai hr ga finance ar ap tax it digital markom prorata payroll pph manajemen slip mulai dashboard clickerp id indonesia peran tugasnya alur ini staf mencatat menghitung direksi menyetujui akuntan mentransfer gajinya administrator memastikan sudah nonaktif dipakai saat seseorang sebelum hasil akhirnya terakhirnya benar tepat waktu tidak perlu disusulkan keesokan namanya terlihat lagi daftar menjalankan untuk orang dua minggu kemudian mantan itu menagih sendiri berapa ia bekerja 1 pilih contoh belum ada 2 jalankan kerja sama dengan 3 buka angka punya bertambah satu lalu kembali nol setelah dibuat karyawannya klik menu tiga titik ganti alasan kenyataannya bawaannya dipecat isi jadwal bila tanggalnya tiba atau terapkan lewat estafet ke diterapkan serah terimanya 4 kumpulkan sisa kasbon cuti diuangkan lembur dihitung kebijakan penggajian barang pinjaman catat nilainya penyesuaian 5 periodenya lanjutkan 6 slipnya periksa jumlah pokoknya bpjs minta persetujuan sebutkan bahwa memuat 8 setujui 9 validasi bayar rekeningnya aktif berkas transfernya diserahkan keuangan transfer bersama lainnya kirim buktinya menurut sampai bukan dibagi kalender mendapat selama kontraknya mencakup periode ulang seluruh tahunnya karena bisa muncul pengembalian pajak bersihnya lebih besar dari mengingatkan tertinggal pesangon otomatis semuanya diisi perjanjian peraturan berlaku terjadi penyebab dilakukan sebulan penuh hitung draf kurang sehari awal betulkan kosong dihapus bernilai minus kasbonnya sepakati cara melunasinya secara tertulis divalidasi catatan kehadirannya menerima bukti"
+   "searchable_text": "hrg l3 02 gaji terakhir karyawan yang keluar di tengah bulan tanggal 10 akunnya diarsipkan esok harinya sementara 7 hari kerjanya masih harus masuk pay run akhir pastikan tetap ikut dibayar sesuai dan semua urusannya selesai hr ga finance ar ap tax it digital markom prorata payroll pph manajemen slip mulai dashboard clickerp id indonesia peran tugasnya alur ini staf mencatat menghitung direksi menyetujui akuntan mentransfer gajinya administrator memastikan sudah nonaktif dipakai saat seseorang sebelum hasil akhirnya terakhirnya benar tepat waktu tidak perlu disusulkan keesokan namanya terlihat lagi daftar menjalankan untuk orang dua minggu kemudian mantan itu menagih sendiri berapa ia bekerja 1 pilih contoh belum ada 2 jalankan kerja sama dengan 3 buka angka punya bertambah satu lalu kembali nol setelah dibuat karyawannya klik menu tiga titik ganti alasan kenyataannya bawaannya dipecat isi jadwal bila tanggalnya tiba atau terapkan lewat estafet ke diterapkan serah terimanya 4 selesaikan beres sisa kasbon potong sisanya cuti diuangkan lembur luar kebijakan penggajian barang pinjaman catat nilainya penyesuaian 5 periodenya lanjutkan 6 slipnya periksa jumlah pokoknya bpjs minta persetujuan sebutkan bahwa memuat 8 setujui 9 validasi bayar rekeningnya aktif berkas transfernya diserahkan keuangan transfer bersama lainnya kirim buktinya dihitung menurut sampai bukan dibagi kalender mendapat selama kontraknya mencakup periode ulang seluruh tahunnya karena bisa muncul pengembalian pajak bersihnya lebih besar dari mengingatkan tertinggal sistem pesangon diisi perjanjian peraturan berlaku terjadi penyebab dilakukan sebulan penuh hitung draf kurang sehari awal betulkan kosong dihapus bernilai minus kasbonnya sepakati cara melunasinya secara tertulis divalidasi catatan kehadirannya menerima bukti"
   },
   {
    "id": "HRG-L3-03",
@@ -7244,7 +7510,7 @@
   {
    "id": "HRG-L4-01",
    "title": "Periksa siapa mengubah data gaji lewat Jejak Audit",
-   "summary": "Angka slip berbeda dari bulan lalu dan tidak ada yang ingat komponen apa yang diubah, oleh siapa, dan kapan.",
+   "summary": "Temukan siapa mengubah gaji, PTKP, penyesuaian, isi slip, atau tarif, beserta nilai lama dan barunya.",
    "problem": "Angka slip berbeda dari bulan lalu dan tidak ada yang ingat komponen apa yang diubah, oleh siapa, dan kapan.",
    "primary_role": "hr-ga",
    "related_roles": [
@@ -7257,33 +7523,44 @@
    "modules": [
     "clickerp_payroll"
    ],
-   "tags": [],
+   "tags": [
+    "jejak audit",
+    "perubahan gaji",
+    "pemeriksaan",
+    "tarif"
+   ],
    "visibility": "management_only",
    "required_permissions": [
-    "clickerp_roles.role_accountant",
-    "clickerp_roles.role_admin",
-    "clickerp_roles.role_director",
-    "clickerp_roles.role_finance_manager",
-    "clickerp_roles.role_hr",
-    "clickerp_roles.role_hr_manager",
-    "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply_manager"
+    "clickerp_payroll.group_payroll_manager"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "active",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Riwayat perubahan 2026 di Payroll ▸ Laporan ▸ Log ▸ Jejak Audit.",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Payroll ▸ Laporan ▸ Log ▸ Jejak Audit"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "hrg l4 01 periksa siapa mengubah data gaji lewat jejak audit angka slip berbeda dari bulan lalu dan tidak ada yang ingat komponen apa diubah oleh kapan hr ga manajer direksi finance ar ap tax payroll laporan log clickerp"
+   "deep_links": [
+    {
+     "label": "Buka Jejak Audit",
+     "url": "/odoo/action-clickerp_payroll.action_audit_trail",
+     "required_permissions": [
+      "clickerp_payroll.group_payroll_manager"
+     ],
+     "menu_xmlid": "clickerp_payroll.menu_audit_trail",
+     "action_xmlid": "clickerp_payroll.action_audit_trail"
+    }
+   ],
+   "friction": {
+    "friction_level": "smooth",
+    "current_step_count": 4,
+    "automation_potential": "none",
+    "friction_refs": []
+   },
+   "searchable_text": "hrg l4 01 periksa siapa mengubah data gaji lewat jejak audit angka slip berbeda dari bulan lalu dan tidak ada yang ingat komponen apa diubah oleh kapan temukan ptkp penyesuaian isi atau tarif beserta nilai lama barunya hr ga manajer direksi finance ar ap tax perubahan pemeriksaan payroll laporan log clickerp dikerjakan sdm dibantu keuangan untuk mencocokkan dengan uang dibayar dipakai saat sebelum disahkan harus sudah nama karyawan perkiraan tanggal perubahannya hasil akhir diketahui berubah berapa ke bersih seorang staf gudang naik mana tanpa catatan pemeriksaannya menjadi saling bertanya 1 buka 2 klik saringan baca kolom layar ini hanya bisa dibaca jadi aman berlatih ketik karyawannya di kotak pencarian tekan enter menyala rutin ikut tampil 3 kiri panah baru kanannya menyebut mengubahnya melihat datanya 4 bila semua hapus namanya pajak bpjs mengenai estafet keliru slipnya sebutkan nomor supaya pembayarannya ditahan sampai koreksinya selesai tercatat kontrak pay run serta setiap baris input hari kerja ditambah dihapus orang perhitungan sistem dicatat sebagai manual menekan hitung mengganti tetapi bukan perbuatan perlu diperiksa catatannya menunya membuka pribadi seperti ktp rekening terpisah akses terjadi penyebab dilakukan sejak 27 desember 2026 bandingkan sebelumnya penyesuaiannya daftar terhapus minta administrator memeriksa cadangan biasakan batalkan panjang sebagian ditampilkan bagian seluruh tarifnya berisi clickbot pembaruan aplikasi tugas terjadwal tanyakan kepada diperbarui orangnya jelas alasannya ditanyakan dibetulkan dihitung ulang dikoreksi"
   },
   {
    "id": "HRG-L4-02",
@@ -9267,13 +9544,10 @@
    "ADS-L2-02"
   ],
   "/odoo/action-clickerp_appraisals.action_appraisal": [
-   "HRG-L2-11",
-   "HRG-L2-06"
+   "HRG-L2-06",
+   "HRG-L2-11"
   ],
   "/odoo/action-clickerp_appraisals.action_campaign": [
-   "HRG-L2-06"
-  ],
-  "/odoo/action-clickerp_appraisals.action_goal": [
    "HRG-L2-06"
   ],
   "/odoo/action-clickerp_appraisals.action_template": [
@@ -9329,6 +9603,7 @@
    "HRG-L2-09"
   ],
   "/odoo/action-clickerp_hcm.action_document": [
+   "HRG-L2-05",
    "HRG-L2-10"
   ],
   "/odoo/action-clickerp_hcm.action_handover": [
@@ -9462,32 +9737,39 @@
    "FIN-L2-03"
   ],
   "/odoo/action-clickerp_payroll.action_attachment": [
-   "HRG-L2-01",
-   "HRG-L2-02"
+   "HRG-L2-01"
   ],
   "/odoo/action-clickerp_payroll.action_audit_trail": [
    "HRG-L4-01"
   ],
   "/odoo/action-clickerp_payroll.action_dashboard": [
-   "HRG-L3-01",
-   "HRG-L1-01"
+   "HRG-L1-01",
+   "HRG-L3-01"
   ],
   "/odoo/action-clickerp_payroll.action_payslip": [
-   "HRG-L3-01",
-   "HRG-L2-04"
+   "HRG-L3-01"
   ],
   "/odoo/action-clickerp_payroll.action_payslip_run": [
    "E2E-L2-01",
    "E2E-L3-06",
-   "HRG-L3-05",
    "HRG-L1-01",
-   "HRG-L2-01"
+   "HRG-L2-01",
+   "HRG-L2-02",
+   "HRG-L2-04",
+   "HRG-L2-07",
+   "HRG-L3-05"
   ],
   "/odoo/action-clickerp_payroll.action_run_wizard": [
    "E2E-L2-01",
    "E2E-L3-06",
-   "HRG-L3-02",
-   "HRG-L1-01"
+   "HRG-L1-01",
+   "HRG-L3-02"
+  ],
+  "/odoo/action-clickerp_payroll_policy.action_overtime_all": [
+   "HRG-L2-02"
+  ],
+  "/odoo/action-clickerp_payroll_policy.action_overtime_mine": [
+   "HRG-L2-02"
   ],
   "/odoo/action-clickerp_performance.action_adjustment": [
    "MGT-L3-01",
@@ -9716,9 +9998,6 @@
   "/odoo/action-crm.crm_opportunity_report_action": [
    "E2E-L3-06"
   ],
-  "/odoo/action-hr_attendance.hr_attendance_management_action": [
-   "HRG-L2-02"
-  ],
   "/odoo/action-stock.method_action_picking_tree_incoming": [
    "E2E-L3-03",
    "E2E-L3-04",
@@ -9759,9 +10038,10 @@
   "/odoo/employees": [
    "E2E-L2-01",
    "E2E-L3-06",
-   "HRG-L3-02",
+   "HRG-L2-01",
    "HRG-L2-04",
-   "HRG-L2-05"
+   "HRG-L2-05",
+   "HRG-L3-02"
   ],
   "/odoo/equipments": [
    "QCK-L4-01"
@@ -9779,6 +10059,8 @@
   "/odoo/kepegawaian-saya": [
    "HRG-L1-05",
    "HRG-L2-03",
+   "HRG-L2-06",
+   "HRG-L2-07",
    "HRG-L2-09"
   ],
   "/odoo/maintenance-requests": [
@@ -9891,7 +10173,6 @@
   "/odoo/action-clickerp_appointment.action_type": "clickerp.appointment.type",
   "/odoo/action-clickerp_appraisals.action_appraisal": "hr.appraisal",
   "/odoo/action-clickerp_appraisals.action_campaign": "hr.appraisal.campaign",
-  "/odoo/action-clickerp_appraisals.action_goal": "hr.appraisal.goal",
   "/odoo/action-clickerp_appraisals.action_template": "hr.appraisal.template",
   "/odoo/action-clickerp_approvals.action_category": "clickerp.approval.category",
   "/odoo/action-clickerp_approvals.action_gate": "clickerp.approval.gate",
@@ -9950,6 +10231,8 @@
   "/odoo/action-clickerp_payroll.action_payslip": "hr.payslip",
   "/odoo/action-clickerp_payroll.action_payslip_run": "hr.payslip.run",
   "/odoo/action-clickerp_payroll.action_run_wizard": "hr.payslip.run.wizard",
+  "/odoo/action-clickerp_payroll_policy.action_overtime_all": "hr.overtime.request",
+  "/odoo/action-clickerp_payroll_policy.action_overtime_mine": "hr.overtime.request",
   "/odoo/action-clickerp_performance.action_adjustment": "clickerp.work.adjustment",
   "/odoo/action-clickerp_performance.action_page_my": "clickerp_performance",
   "/odoo/action-clickerp_performance.action_page_processes": "clickerp_performance",
@@ -10013,7 +10296,6 @@
   "/odoo/action-clickerp_wa_marketing.action_wa_auto_control": "clickerp.wa.auto.control",
   "/odoo/action-crm.crm_lead_action_forecast": "crm.lead",
   "/odoo/action-crm.crm_opportunity_report_action": "crm.lead",
-  "/odoo/action-hr_attendance.hr_attendance_management_action": "hr.attendance",
   "/odoo/action-stock.method_action_picking_tree_incoming": "stock.picking",
   "/odoo/action-stock.method_action_picking_tree_outgoing": "stock.picking",
   "/odoo/action-stock.stock_scrapped_moves_action": "stock.move",

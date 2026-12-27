@@ -28,7 +28,7 @@ last_verified_at: "2026-12-27"
 friction_level: high_friction
 current_step_count: 8
 automation_potential: partial
-friction_refs: [FRIC-PAY-09]
+friction_refs: [FRIC-PAY-09, FRIC-PAY-12]
 key_buttons: ["Perbarui Slip Gaji", "Validasi", "Bayar"]
 evidence_files:
   - addons/clickerp_payroll/wizard/payslip_wizard.py
