@@ -425,3 +425,8 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 
 - **Pesan Paling Lambat ✅** Tampil di pratinjau Replenish dari waktu kirim pemasok atau waktu produksi, merah bila sudah lewat, dan yang tenggatnya di periode berjalan ikut tercentang.
 - **Pelajaran:** hitungan waktu kirim bawaan ikut menyebut horizon perusahaan. Untuk tenggat pesan, horizon harus dikeluarkan; bawaannya 365 hari.
+
+## 2026-12-27 — Tanggal datang pasokan yang telat, branch `fix/tanggal-datang-jadwal-induk`
+
+- **Tanggal datang ✅** Order dari Replenish memakai waktu kirim, kekurangannya tetap terlihat, dan tidak ditawarkan dua kali.
+- **Pelajaran:** memundurkan tanggal permintaan bisa membuat aturan stok memilih pemasok lain, jadi pemasok yang ditampilkan harus dikunci.

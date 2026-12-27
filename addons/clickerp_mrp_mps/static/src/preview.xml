@@ -18,7 +18,7 @@
                         <td><t t-out="row.product"/><div class="small text-muted" t-out="row.warehouse"/></td>
                         <td class="text-end text-nowrap"><t t-out="this.fmt(row.qty)"/> <t t-out="row.uom"/><div t-if="row.later" class="small text-muted text-wrap"><t t-out="this.fmt(row.later)"/> sudah dipesan, datang sesudahnya</div></td>
                         <td t-out="row.kind_label"/>
-                        <td class="text-nowrap"><t t-out="row.order_by_label"/><div t-if="row.late_days" class="mps_overdue">lewat <t t-out="this.fmt(row.late_days)"/> hari</div></td>
+                        <td class="text-nowrap"><t t-out="row.order_by_label"/><div t-if="row.late_days" class="mps_overdue">lewat <t t-out="this.fmt(row.late_days)"/> hari</div><div t-if="row.late_days" class="small text-muted">datang <t t-out="row.arrive_label"/></div></td>
                         <td><t t-out="row.vendor"/><span t-if="row.problem" class="text-danger small" t-out="row.problem"/></td>
                     </tr>
                 </tbody>

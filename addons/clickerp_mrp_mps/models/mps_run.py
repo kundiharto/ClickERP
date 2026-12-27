@@ -68,16 +68,21 @@ class MpsLine(models.Model):
         return [{
             'line_id': line['id'], 'product': line['product'], 'warehouse': line['warehouse'], 'uom': line['uom'],
             'start': row['start'], 'label': labels[row['start']], 'qty': row['remaining'],
-            'later': sum(r['supply'] for r in line['rows'] if r['start'] > row['start']),
+            # Yang menyusul untuk kebutuhan yang sudah dipesan tidak dihitung menutup kekurangan ini.
+            'later': max(0.0, sum(r['supply'] for r in line['rows'] if r['start'] > row['start']) - row['owed']),
         } for line in data['lines'] if wanted is None or line['id'] in wanted for row in line['rows'] if row['remaining'] > 1e-9]
 
-    def _mps_procurement(self, start, qty):
+    def _mps_procurement(self, start, qty, arrive=None, supplierinfo_id=None):
+        """`arrive`: tanggal barangnya bisa ada bila lebih akhir daripada tanggal kebutuhan, yang tetap menjadi tenggat dokumennya."""
         self.ensure_one()
         when = datetime.combine(max(fields.Date.to_date(start), fields.Date.context_today(self)), datetime.min.time()) + timedelta(hours=8)
+        planned = datetime.combine(fields.Date.to_date(arrive), when.time()) if arrive else when
+        # Pemasoknya dikunci ke yang ditampilkan: tanggal datang yang mundur bisa membuat aturan stok memilih pemasok lain.
+        seller = {'supplierinfo_id': self.env['product.supplierinfo'].sudo().browse(supplierinfo_id)} if supplierinfo_id else {}
         # Asal 'MPS' dikenali aturan stok: setiap permintaan menjadi order produksi sendiri, tidak digabung ke order lain.
         return self.env['stock.rule'].Procurement(
             self.product_id, qty, self.uom_id, self.warehouse_id.lot_stock_id, self.env._('MPS %s', self.product_id.display_name), 'MPS', self.company_id,
-            {'date_planned': when, 'warehouse_id': self.warehouse_id, 'date_deadline': when, 'company_id': self.company_id})
+            {'date_planned': planned, 'warehouse_id': self.warehouse_id, 'date_deadline': when, 'company_id': self.company_id, **seller})
 
     @api.model
     def _mps_supply(self, row):
@@ -99,22 +104,26 @@ class MpsLine(models.Model):
         return {'kind': kind, 'kind_label': dict(KINDS)[kind], 'vendor': vendor, 'problem': problem, **line._mps_order_by(need, not problem and rule, seller)}
 
     def _mps_order_by(self, need, rule=False, seller=None):
-        """Tanggal paling lambat memesan supaya barangnya ada saat dibutuhkan, dan berapa hari sudah lewat. Tanpa `rule`: belum bisa dibuat, jadi tanpa tanggal."""
+        """Tanggal paling lambat memesan supaya barangnya ada saat dibutuhkan, berapa hari sudah lewat, dan kapan barangnya datang bila dipesan sekarang.
+        Tanpa `rule`: belum bisa dibuat, jadi tanpa tanggal."""
         if not rule:
-            return {'order_by': False, 'order_by_label': '', 'late_days': 0}
+            return {'order_by': False, 'order_by_label': '', 'late_days': 0, 'arrive': False, 'arrive_label': '', 'supplierinfo_id': False}
         values = {'supplierinfo': seller['supplierinfo']} if (seller or {}).get('supplierinfo') else {}
         # Horizon hanya mengatur kapan kebutuhan dilihat, bukan lamanya barang datang.
         rules = need.product_id.sudo()._get_rules_from_location(need.location_id) if rule.action in ('pull', 'pull_push') else rule
         delays, _text = rules.with_context(bypass_global_horizon_days=True)._get_lead_days(need.product_id.sudo(), bypass_delay_description=True, **values)
-        day = need.values['date_planned'].date() - timedelta(days=int(delays['total_delay']))
+        lead, today, needed = timedelta(days=int(delays['total_delay'])), fields.Date.context_today(self), need.values['date_planned'].date()
+        day, arrive = needed - lead, max(needed, today + lead)
         return {
             'order_by': day.isoformat(), 'order_by_label': format_date(self.env, day, date_format='d MMM yyyy'),
-            'late_days': max(0, (fields.Date.context_today(self) - day).days)}
+            'late_days': max(0, (today - day).days),
+            'arrive': arrive.isoformat(), 'arrive_label': format_date(self.env, arrive, date_format='d MMM yyyy'),
+            'supplierinfo_id': values['supplierinfo'].id if values else False}
 
     # ---------- pasokan yang sudah dibuat ----------
     def _mps_made(self, periods):
         """Keadaan sekarang dari pasokan yang pernah dibuat di sini, per baris jadwal induk:
-        `draft` jumlah yang dokumennya masih draf sehingga belum terbaca sebagai gerakan stok, `gone` yang dokumennya sudah dibatalkan, dan
+        `draft` jumlah yang dokumennya masih draf sehingga belum terbaca sebagai gerakan stok, menurut tanggal datangnya, `gone` yang dokumennya sudah dibatalkan, dan
         `owed` yang dibuat untuk periode itu atau sebelumnya tetapi baru datang sesudahnya."""
         count, today = len(periods), fields.Date.context_today(self)
         found = {line.id: {'draft': [0.0] * count, 'draft_before': 0.0, 'gone': [0.0] * count, 'owed': [0.0] * count} for line in self}
@@ -135,7 +144,11 @@ class MpsLine(models.Model):
                     others[model, res_id] = (line, rec)
                     take = min(share, rest)
                     left[model, res_id] = rest - take
-                    drafts[line].append((row.date, take))
+                    # Dokumennya bisa memuat kebutuhan beberapa periode dengan satu tanggal; yang datang lebih awal tetap dihitung di periodenya.
+                    day = max(row.date, line._day(_draft(rec, line.uom_id)[0]))
+                    drafts[line].append((day, take))
+                    for i, (start, end) in enumerate(periods):
+                        mine['owed'][i] += take if row.date < end <= day else 0.0
                 else:
                     moves = [(max(line._day(move.date), today), move.uom_id._compute_quantity(move.product_uom_qty, line.uom_id)) for move in _open_moves(rec, line.product_id)]
                     for i, (start, end) in enumerate(periods):
@@ -178,13 +191,14 @@ class MpsLine(models.Model):
     def _mps_make(self, run, row):
         self.ensure_one()
         before = self._mps_documents()
-        self.env['stock.rule'].with_context(manual_replenishment=True).run([self._mps_procurement(row['start'], row['qty'])])
+        self.env['stock.rule'].with_context(manual_replenishment=True).run([self._mps_procurement(row['start'], row['qty'], row['arrive'], row['supplierinfo_id'])])
         documents = []
         for key, qty in self._mps_documents(before['since']).items():
             if key != 'since' and qty > before.get(key, 0.0):
                 documents.append([*key, qty - before.get(key, 0.0)])
         if not documents:
             raise UserError(self.env._('Pasokan %s tidak terbentuk. Periksa rute dan pemasok pada produknya.', self.product_id.display_name))
+        self._mps_bring_forward(documents, row)
         self._mps_mark(row['start'], row['qty'])
         made = self.env['clickerp.mps.run.line'].sudo().create({
             'run_id': run.id, 'mps_line_id': self.id, 'product_id': self.product_id.id, 'date': row['start'], 'qty': row['qty'],
@@ -192,6 +206,17 @@ class MpsLine(models.Model):
         for order in made._orders():
             if run.name not in (order.origin or ''):
                 order.origin = ', '.join(filter(None, [order.origin if order.origin != 'MPS' else '', run.name]))
+
+    def _mps_bring_forward(self, documents, row):
+        """Kebutuhan yang lebih mendesak bisa digabung ke baris draf yang datangnya lebih akhir. Tanggalnya dimajukan; yang sudah lebih awal dibiarkan."""
+        for model, res_id, _qty in documents:
+            if model != 'purchase.order.line':
+                continue
+            made, arrive = self.env[model].sudo().browse(res_id), fields.Date.to_date(row['arrive'])
+            if self._day(made.date_planned) > arrive:
+                order_by = datetime.combine(max(fields.Date.to_date(row['order_by']), fields.Date.context_today(self)), made.date_planned.time())
+                made.date_planned = datetime.combine(arrive, made.date_planned.time())
+                made.order_id.date_order = min(made.order_id.date_order, order_by)
 
     def _mps_documents(self, since=None):
         """Jumlah pada dokumen terbuka produk ini, untuk mengetahui apa yang bertambah setelah aturan stok dijalankan."""

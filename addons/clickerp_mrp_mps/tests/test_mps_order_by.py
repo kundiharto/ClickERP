@@ -110,3 +110,96 @@ class TestMpsOrderBy(TransactionCase):
         move._action_confirm()
         move.date = fields.Datetime.to_datetime(self.starts[3]) + timedelta(hours=5)
         self.assertEqual([(r['qty'], r['later'], r['pick']) for r in self._preview(line)], [(5, 5, False), (5, 5, True)])
+
+    # ------------------------------------------------------------------ tanggal di dokumennya
+    def _forecast(self, line, needs):
+        line.forecast_ids.unlink()
+        for i, qty in needs.items():
+            line.mps_set(self.starts[i], 'forecast_qty', qty)
+
+    def _make(self, line, *weeks):
+        """Buat pasokan untuk minggu yang disebut, atau semuanya."""
+        rows = [r for r in self._preview(line) if not weeks or self.starts.index(fields.Date.to_date(r['start'])) in weeks]
+        self.Line.with_user(self.planner).mps_execute(rows, self.today, 8, 'week')
+
+    def _order_line(self, line):
+        return self.env['purchase.order.line'].search([('product_id', '=', line.product_id.id)])
+
+    def _rows(self, line):
+        return next(l for l in self.Line.mps_get_data(self.today, 8, 'week')['lines'] if l['id'] == line.id)['rows']
+
+    def test_late_purchase_gets_a_reachable_date(self):
+        line = self._bought({0: 4}, (21, 0))
+        self.assertEqual(self._preview(line)[0]['arrive'], (self.today + timedelta(days=21)).isoformat())
+        self._make(line)
+        made = self._order_line(line)
+        self.assertEqual((made.date_planned.date(), made.order_id.date_order.date()), (self.today + timedelta(days=21), self.today))
+
+    def test_purchase_in_time_keeps_the_needed_date(self):
+        line = self._bought({5: 4}, (21, 0))
+        self.assertEqual(self._preview(line)[0]['arrive'], self.starts[5].isoformat())
+        self._make(line)
+        made = self._order_line(line)
+        self.assertEqual((made.date_planned.date(), made.order_id.date_order.date()), (self.starts[5], self.starts[5] - timedelta(days=21)))
+
+    def test_late_production_gets_a_reachable_date(self):
+        line = self._line(self.wh.manufacture_pull_id.route_id, {0: 4})
+        part = self.env['product.product'].create({'name': 'Bahan', 'type': 'consu', 'is_storable': True})
+        self.env['mrp.bom'].create({
+            'product_tmpl_id': line.product_id.product_tmpl_id.id, 'produce_delay': 5, 'days_to_prepare_mo': 4,
+            'bom_line_ids': [(0, 0, {'product_id': part.id, 'product_qty': 1})]})
+        self._make(line)
+        made = self.env['mrp.production'].search([('product_id', '=', line.product_id.id)])
+        self.assertEqual((made.date_start.date(), made.date_deadline.date()), (self.today + timedelta(days=4), self.today), 'tenggatnya tetap tanggal kebutuhan')
+
+    def test_shortage_stays_visible_until_goods_arrive(self):
+        line = self._bought({}, (21, 0))
+        self._forecast(line, {0: 4})
+        self._make(line)
+        made, expected = self._order_line(line), [-4, -4, -4, 0, 0, 0, 0, 0]
+        for step in ('draf', 'dikonfirmasi'):
+            if step == 'dikonfirmasi':
+                made.order_id.button_confirm()
+            rows = self._rows(line)
+            self.assertEqual([r['end_inv'] for r in rows], expected, step)
+            self.assertEqual(sum(r['remaining'] for r in rows), 0, f'{step}: tidak ditawarkan dua kali')
+
+    def test_date_changed_by_buyer_moves_the_supply(self):
+        line = self._bought({}, (0, 0))
+        self._forecast(line, {1: 4})
+        self._make(line)
+        self._order_line(line).date_planned = fields.Datetime.to_datetime(self.starts[4]) + timedelta(hours=5)
+        rows = self._rows(line)
+        self.assertEqual([r['end_inv'] for r in rows], [0, -4, -4, -4, 0, 0, 0, 0])
+        self.assertEqual(sum(r['remaining'] for r in rows), 0)
+
+    def test_new_need_is_ticked_although_earlier_order_is_on_the_way(self):
+        """Yang menyusul sudah dijatah untuk kebutuhan lama, jadi tidak menutup tambahannya."""
+        line = self._bought({}, (21, 0))
+        self._forecast(line, {0: 5})
+        self._make(line)
+        line.mps_set(self.starts[0], 'forecast_qty', 8)
+        self.assertEqual([(r['qty'], r['later'], r['pick']) for r in self._preview(line)], [(3, 0, True)])
+
+    def test_urgent_need_brings_the_draft_order_forward(self):
+        line = self._bought({0: 4, 6: 9}, (21, 0))
+        self._make(line, 6)
+        made = self._order_line(line)
+        self.assertEqual(made.date_planned.date(), self.starts[6])
+        self._make(line, 0)
+        self.assertEqual((made.product_qty, made.date_planned.date(), made.order_id.date_order.date()), (13, self.today + timedelta(days=21), self.today))
+
+    def test_later_need_does_not_push_the_draft_order_back(self):
+        line = self._bought({0: 4, 6: 9}, (21, 0))
+        self._make(line, 0)
+        self._make(line, 6)
+        made = self._order_line(line)
+        self.assertEqual((made.product_qty, made.date_planned.date()), (13, self.today + timedelta(days=21)))
+
+    def test_order_goes_to_the_supplier_shown(self):
+        """Harga pemasok yang habis sebelum barangnya datang tidak memindahkan order ke pemasok lain."""
+        line = self._bought({0: 4}, (21, 0), (7, 0))
+        line.product_id.seller_ids[0].date_end = self.today + timedelta(days=5)
+        self.assertEqual(self._preview(line)[0]['vendor'], 'Pemasok 21 hari')
+        self._make(line)
+        self.assertEqual(self._order_line(line).order_id.partner_id.name, 'Pemasok 21 hari')

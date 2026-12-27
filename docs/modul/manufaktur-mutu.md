@@ -77,6 +77,7 @@ Merencanakan, mengerjakan, dan mengawasi produksi. Untuk pemindaian stok, lihat 
 **Kemampuan**
 
 - **Pesan Paling Lambat** di pratinjau, dihitung dari waktu kirim pemasok atau waktu produksi, dengan tanda merah bila sudah lewat. Ketepatannya bergantung pada waktu kirim yang diisi di produk
+- Order yang dibuat setelah tenggatnya memakai tanggal datang yang masuk akal: hari ini ditambah waktu kirim. **Stok akhir** tetap merah sampai barangnya datang
 - Pratinjau dengan jenis pasokan dan pemasoknya. Produk tanpa rute, daftar bahan, atau pemasok disebutkan dan tidak bisa dicentang
 - Setiap pembuatan bernomor dan mencatat pembuatnya. Nomornya tertulis di **Sumber** order produksi dan permintaan pembelian
 - Klik dua kali tidak menggandakan. Bila angkanya berubah sejak pratinjau dibuka, tidak ada yang dibuat sampai ditinjau lagi

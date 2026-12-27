@@ -28,10 +28,10 @@ visibility: role_restricted
 status: verified
 sandbox_anchor: "Dua belas produk yang sudah terdaftar di Jadwal Induk Produksi dengan stok pengaman."
 last_verified_at: "2026-12-27"
-friction_level: high_friction
+friction_level: smooth
 current_step_count: 9
 automation_potential: partial
-friction_refs: [FRIC-MPS-05]
+friction_refs: []
 key_buttons: ["Replenish Semua", "Atur Produk", "Riwayat Replenish"]
 evidence_files:
   - addons/clickerp_mrp_mps/models/mps.py
@@ -76,13 +76,13 @@ Penjualan sebenarnya sudah tahu sejak bulan lalu. Angkanya hanya ada di percakap
 3. Minta perkiraan permintaan dari Penjualan, lalu isi di baris **Peramalan** per minggu.
 4. Baca **Stok akhir**. Angka merah berarti stoknya di bawah stok pengaman.
 5. Klik **Replenish Semua**. Di **Tinjau Sebelum Dibuat**, periksa jumlah, jenis pasokan, dan pemasoknya. Yang tercentang dari awal adalah periode terdekat dan semua yang **Pesan Paling Lambat**-nya jatuh di periode ini atau sudah lewat. Barang yang kekurangannya tertutup kiriman menyusul tidak dicentang; centang bila tidak bisa menunggu.
-6. Baca baris yang bertanda merah **lewat … hari**. Barangnya tidak akan sampai pada waktunya dengan pemasok itu, jadi cari pemasok lain atau kabari Penjualan. Lalu klik **Buat … Pasokan**.
+6. Baca baris yang bertanda merah **lewat … hari**. Barangnya tidak akan sampai pada waktunya dengan pemasok itu, dan perkiraan datangnya tertulis di bawahnya. Cari pemasok lain, atau kabari Penjualan dengan tanggal itu. Lalu klik **Buat … Pasokan**.
 
 > **Estafet ke Staf Pembelian:** permintaan pembeliannya masih draf. Nomor MPS-nya tertulis di **Sumber**. Sebut mana yang paling mendesak.
 
 **Staf Pembelian**
 
-7. Kirim permintaannya ke pemasok, lalu perbarui tanggal datangnya sesuai jawaban mereka.
+7. Kirim permintaannya ke pemasok. Tanggal datangnya sudah terisi dari waktu kirim mereka; ubah bila jawabannya berbeda, dan jadwal induk mengikutinya.
 
 **Manajer Produksi**
 
@@ -94,6 +94,7 @@ Penjualan sebenarnya sudah tahu sejak bulan lalu. Angkanya hanya ada di percakap
 - **Kebutuhan memakai angka yang lebih besar** antara ramalan dan pesanan nyata, bukan jumlah keduanya. Pesanan yang masuk mengurangi ramalan, bukan menambahnya.
 - **Pasokan yang sudah dibuat dihitung sekali,** sejak masih draf sampai barangnya masuk. Yang dibatalkan ditawarkan lagi.
 - **Pesanan yang mundur tidak dipesan dua kali.** **Stok akhir** tetap merah pada minggu barangnya belum datang.
+- **Tanggal datang tidak lebih cepat dari waktu kirim pemasok.** Bila tenggatnya sudah lewat, order memakai hari ini ditambah waktu kirim. Kebutuhan mendesak yang digabung ke order draf lama memajukan tanggal order itu.
 - **Isi paket dihitung sendiri** bila isinya juga terdaftar di jadwal induk. Yang tidak terdaftar tidak dihitung.
 - **Pesan Paling Lambat dihitung mundur** dari tanggal kebutuhan: waktu kirim pemasok yang akan dipakai, ditambah hari persiapan pembelian. Barang produksi memakai waktu produksi dan hari persiapan bahannya.
 - **Tidak ada yang dibuat sebelum pratinjaunya disetujui.** Bila angkanya berubah sejak pratinjau dibuka, pembuatannya ditolak.
@@ -108,7 +109,7 @@ Penjualan sebenarnya sudah tahu sejak bulan lalu. Angkanya hanya ada di percakap
 | "Belum ada daftar bahan (BoM)" | Resepnya belum dibuat | Buat resepnya dulu |
 | "Angkanya sudah berubah sejak pratinjau dibuka" | Pasokannya baru saja dibuat orang lain | Tutup, lalu buka lagi pratinjaunya |
 | Salah membuat pasokan | Jumlah atau minggunya keliru | Buka **Riwayat Replenish**, pilih nomornya, lalu klik **Batalkan yang Belum Berjalan** |
-| **Stok akhir** merah, tetapi tidak ada yang bisa dibuat | Pasokannya sudah dipesan, tetapi datangnya mundur | Tagih pemasoknya, atau isi angka lebih besar di baris **Replenish** bila memang perlu pengganti |
+| **Stok akhir** merah, tetapi tidak ada yang bisa dibuat | Pasokannya sudah dipesan, tetapi datangnya setelah dibutuhkan | Tagih pemasoknya, atau isi angka lebih besar di baris **Replenish** bila memang perlu pengganti |
 | Barisnya bertanda merah **lewat … hari** | Waktu kirim pemasoknya lebih lama dari sisa waktunya | Cari pemasok lain, atau kabari Penjualan hari itu juga |
 | **Pesan Paling Lambat** terasa keliru | Waktu kirim di pemasok produknya belum sesuai kenyataan | Minta Pembelian membetulkannya di produk, lalu buka lagi pratinjaunya |
 

@@ -189,7 +189,7 @@ class MpsLine(models.Model):
                 to_rep_eff.append(remaining)
                 rows.append({
                     'start': s.isoformat(), 'forecast': fc[i], 'actual': actual[i], 'indirect': ind[i],
-                    'demand': demand, 'supply': arriving, 'draft': mine['draft'][i], 'late_actual': late_actual[i], 'late_supply': late_supply[i], 'start_inv': start_inv, 'suggested': suggested,
+                    'demand': demand, 'supply': arriving, 'draft': mine['draft'][i], 'owed': mine['owed'][i], 'late_actual': late_actual[i], 'late_supply': late_supply[i], 'start_inv': start_inv, 'suggested': suggested,
                     'manual': manual[i], 'to_replenish': chosen, 'done': already, 'remaining': remaining,
                     'end_inv': end_inv, 'short': end_inv < line.safety_stock - 1e-9,
                 })

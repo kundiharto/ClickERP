@@ -1,3 +1,16 @@
+# PR_TERAKHIR — Tanggal datang pasokan yang telat dipesan
+
+- **Order dari jadwal induk (`clickerp_mrp_mps`)** memakai tanggal datang yang lebih akhir antara tanggal kebutuhan dan hari ini ditambah waktu kirim pemasok atau waktu produksi. Tenggat dokumennya tetap tanggal kebutuhan.
+- **Jadwal induk** membaca tanggal datang di order draf. **Stok akhir** tetap merah sampai barangnya datang, dan yang sudah dipesan tidak ditawarkan lagi.
+- **Pratinjau** menyebut perkiraan datang pada baris yang lewat tenggat. Kiriman yang sudah dijatah untuk kebutuhan lama tidak dihitung menutup kebutuhan baru.
+- **Order draf gabungan:** kebutuhan yang lebih mendesak memajukan tanggal datang dan batas pesannya. Kebutuhan yang lebih longgar tidak memundurkannya.
+- **Pemasoknya** selalu yang ditampilkan di pratinjau.
+- **Data:** tidak ada tabel, kolom, atau migrasi baru. Order yang sudah ada tidak diubah.
+- **Hasil tes:** 47 tes `clickerp_mrp_mps` lulus di database bersih, 9 di antaranya baru.
+- **Dicoba di layar** sebagai manajer produksi di salinan data simulasi, sampai lima pasokannya terbentuk.
+- **Belum diuji:** pasokan antargudang dan pemasok yang ordernya dikelompokkan per hari atau per minggu.
+- **Pemasangan:** `-u clickerp_mrp_mps,clickerp_help`, lalu mulai ulang server.
+
 # PR_TERAKHIR — Tenggat pesan di jadwal induk
 
 - **Pratinjau Replenish (`clickerp_mrp_mps`)** menampilkan **Pesan Paling Lambat** per baris: tanggal kebutuhan dikurangi waktu kirim pemasok yang akan dipakai dan hari persiapan pembelian. Barang produksi memakai waktu produksi dan hari persiapan bahannya. Yang sudah lewat bertanda merah beserta jumlah harinya.
