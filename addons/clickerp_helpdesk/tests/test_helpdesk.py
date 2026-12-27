@@ -114,6 +114,9 @@ class TestHelpdesk(Common):
     def test_07_first_response(self):
         t = self._ticket()
         self.assertFalse(t.first_response_date)
+        t.with_user(self.a1).message_post(body='Tolong cek stoknya', message_type='comment', subtype_xmlid='mail.mt_note')
+        t.with_user(self.a1).message_post(body='Tanpa jenis', message_type='comment')
+        self.assertFalse(t.first_response_date, 'catatan internal tidak sampai ke pelanggan')
         t.with_user(self.a1).message_post(body='Halo', message_type='comment', subtype_xmlid='mail.mt_comment')
         self.assertTrue(t.first_response_date)
         self.assertIsInstance(t.hours_to_first_response, float)

@@ -185,11 +185,24 @@ export class BarcodeApp extends Component {
         const n = this.state.fb.n + 1;
         this.state.fb = { status, message: res.message || "", n };
         this.beep(res.sound || (status === "ok" ? "ok" : "error"));
+        if (status === "unknown") {
+            return; // tetap tampil sampai pindaian berikutnya atau ditutup, supaya kodenya sempat dibaca
+        }
         setTimeout(() => {
             if (this.state.fb.n === n) {
                 this.state.fb.status = "";
             }
         }, 1800);
+    }
+
+    closeFeedback() {
+        this.state.fb = { status: "", message: "", n: this.state.fb.n + 1 };
+    }
+
+    leaveUnknown() {
+        if (this.state.fb.status === "unknown") {
+            this.closeFeedback();
+        }
     }
 
     // ------------------------------------------------------------ pemindai
@@ -313,10 +326,7 @@ export class BarcodeApp extends Component {
         }
         if (res.type === "unknown") {
             this.feedback({ status: "unknown", message: `Kode "${code}" tidak dikenal.`, sound: "error" });
-            if (res.can_link) {
-                this.state.linkDlg = { code, q: "", results: [] };
-            }
-            return;
+            return this.offerRegister(code, res);
         }
         this.feedback({ status: "warning", message: "Buka dokumen operasi dulu, lalu pindai barang.", sound: "warn" });
     }
@@ -386,6 +396,7 @@ export class BarcodeApp extends Component {
         this.state.cfg = this.state.home.config;
     }
     async goHome() {
+        this.leaveUnknown();
         this.stopCamera();
         this.state.screen = "home";
         this.state.doc = null;
@@ -394,6 +405,7 @@ export class BarcodeApp extends Component {
         await this.loadHome();
     }
     async openList(kind, typeId, title) {
+        this.leaveUnknown();
         this.state.list = { kind, typeId: typeId || false, title, items: [], search: "" };
         this.state.screen = "list";
         await this.reloadList();
@@ -517,8 +529,29 @@ export class BarcodeApp extends Component {
     // Kode belum dikenal → tautkan ke produk yang sudah ada (hanya bila pengguna boleh mengubah produk).
     async offerLink(code) {
         const res = await this.call("resolve", { barcode: code });
-        if (res.type === "unknown" && res.can_link) {
+        if (res.type === "unknown") {
+            this.offerRegister(code, res);
+        }
+    }
+    // Yang boleh mengubah produk langsung menautkan; yang lain meminta didaftarkan.
+    offerRegister(code, res) {
+        if (res.can_link) {
             this.state.linkDlg = { code, q: "", results: [] };
+        } else if (this.state.fb.status === "unknown") {
+            this.state.fb.ask = code;
+        }
+    }
+    async requestBarcode() {
+        const barcode = this.state.fb.ask;
+        const doc = this.state.screen === "op" ? this.state.doc : null;
+        if (!barcode || this.state.busy) {
+            return;
+        }
+        this.state.busy = true;
+        try {
+            this.feedback(await this.call("request_barcode", { barcode, model: doc?.model, res_id: doc?.id }));
+        } finally {
+            this.state.busy = false;
         }
     }
     async onLinkSearch(ev) {

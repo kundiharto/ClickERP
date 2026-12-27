@@ -38,13 +38,14 @@ Jangan menekan **Validasi** pada penerimaan yang bukan milik latihan Anda, karen
 - **Pindaian pertama mengganti jumlah rencana menjadi 1.** Yang tercatat adalah barang yang Anda pegang, bukan yang dipesan.
 - **Nomor seri yang sama tidak bisa dipindai dua kali** dalam satu penerimaan.
 - **Barang di luar pesanan diberi tanda peringatan**, karena bisa jadi salah kirim.
+- **Kode yang tidak dikenal tetap tertulis di layar** sampai pindaian berikutnya. **Minta Didaftarkan** membuat tugas untuk orang yang boleh mengubah produk, dan kode yang sama tidak diminta dua kali.
 - **Barang yang wajib diperiksa menahan Validasi** sampai pemeriksaannya diisi. Tombol **Isi Pemeriksaan** di atas layar juga membukanya kapan saja. Rinciannya ada di [Periksa alat datang sebelum masuk stok](/help/QCK-L1-01).
 
 ## 6. Jebakan Umum & Rencana Darurat (Fallback)
 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
-| "Kode … tidak dikenal", lalu tulisannya hilang | Barcodenya belum tercatat di produk | Klik **Produk** dan cari namanya. Setelah itu minta Pembelian mencatat barcodenya |
+| "Kode … tidak dikenal" | Barcodenya belum tercatat di produk | Klik **Minta Didaftarkan**, lalu lanjutkan dengan **Produk** dan cari namanya |
 | Salah memilih **Lulus** atau **Gagal** | Terburu-buru | Selama belum divalidasi, klik **Pemeriksaan** di atas layar, lalu **Periksa Ulang** di barisnya |
 | "Nomor serial hanya boleh berjumlah 1" | Jumlahnya diketik untuk barang bernomor seri | Pindai nomor serinya satu per satu |
 | "Serial … sudah dipindai pada dokumen ini" | Barang yang sama terpindai dua kali | Lanjutkan ke barang berikutnya |

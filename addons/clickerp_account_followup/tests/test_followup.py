@@ -282,3 +282,102 @@ class TestFollowup(TransactionCase):
         branch.clickerp_followup_enabled = True
         self.assertFalse(p._clickerp_overdue_invoices(), 'cabang menagih sendiri')
         self.assertEqual(p.with_company(branch)._clickerp_overdue_invoices(), move)
+
+    # ------------------------------------------------------------------ daftar penunggak
+    def test_list_shows_companies_only_oldest_first(self):
+        first, second = self._partner('FU Lama'), self._partner('FU Baru')
+        contact = self.env['res.partner'].create({'name': 'Narahubung FU', 'parent_id': first.id})
+        self._inv(contact, 50, amount=1000)
+        self._inv(first, 10, amount=2000)
+        self._inv(second, 20, amount=9000)
+        ours = [('id', 'in', (first | second | contact).ids)]
+        for status in (('in', ('in_need_of_action', 'with_overdue_invoices')), ('!=', 'no_action_needed'), ('=', 'in_need_of_action')):
+            found = self.env['res.partner'].search([*ours, ('followup_status', *status)], order='followup_days_overdue desc')
+            self.assertEqual(found, first | second, status)
+            self.assertEqual(found[0], first)
+        self.assertEqual((first.followup_days_overdue, first.followup_amount_overdue, second.followup_days_overdue), (50, 3000, 20))
+        self.assertEqual(self.env['res.partner'].search(ours, order='followup_amount_overdue desc', limit=1), second)
+        first.followup_next_action_date = self.today + timedelta(days=3)
+        self.assertEqual((first.followup_status, contact.followup_status), ('with_overdue_invoices', 'with_overdue_invoices'), 'narahubung mengikuti perusahaannya')
+
+    def test_run_from_list_reports_skipped(self):
+        a, b = self._partner('FU Proses A'), self._partner('FU Proses B')
+        self._inv(a, 10)
+        self._inv(b, 3)
+        done = (a | b).action_clickerp_followup_run()['params']
+        self.assertIn('1 pelanggan diproses', done['message'])
+        self.assertIn('1 dilewati', done['message'])
+        self.assertEqual((a.followup_last_date, b.followup_last_date), (self.today, False))
+
+    # ------------------------------------------------------------------ kirim manual dihitung
+    def _send_by_hand(self, partner):
+        wizard = self.env['clickerp.followup.send'].with_context(partner.action_clickerp_followup_send()['context']).create({})
+        wizard.action_send()
+        return wizard
+
+    def test_manual_reminder_counts_as_the_level(self):
+        p = self._partner('FU Manual')
+        inv = self._inv(p, 35)
+        self.assertFalse(self.env['clickerp.followup.send'].new({'partner_id': p.id, 'company_id': self.env.company.id}).last_note)
+        self._send_by_hand(p)
+        self.assertEqual((p.followup_line_id, p.followup_last_date, p.followup_next_action_date), (self.l30, self.today, inv.invoice_date_due + timedelta(days=60)))
+        self.assertEqual(len(p.activity_ids.filtered(lambda a: a.summary == 'Telepon pelanggan')), 1, 'tugas tingkatnya tetap dibuat')
+        self.assertEqual(p.clickerp_followup_process(), 0, 'tingkat yang sama tidak dikirim lagi')
+        self.assertIn('Pengingat Kedua', self.env['clickerp.followup.send'].new({'partner_id': p.id, 'company_id': self.env.company.id}).last_note)
+
+    def test_manual_reminder_keeps_a_promised_date(self):
+        p = self._partner('FU Janji')
+        self._inv(p, 10)
+        p.followup_next_action_date = promised = self.today + timedelta(days=5)
+        self._send_by_hand(p)
+        self.assertEqual((p.followup_line_id, p.followup_next_action_date), (self.l7, promised))
+
+    # ------------------------------------------------------------------ tunda satu faktur
+    def _hold(self, moves, days=14, **vals):
+        wizard = self.env['clickerp.followup.hold'].create({'move_ids': [(6, 0, moves.ids)], 'reason': 'Jumlah dipersoalkan', 'until': self.today + timedelta(days=days), **vals})
+        return wizard.action_hold()
+
+    def test_held_invoice_is_left_out(self):
+        p = self._partner('FU Tunda')
+        disputed, other = self._inv(p, 40), self._inv(p, 10)
+        self._hold(disputed)
+        self.assertTrue(disputed.followup_held)
+        self.assertEqual(p._clickerp_overdue_invoices(), other)
+        self.assertEqual(p.followup_days_overdue, 10)
+        p.clickerp_followup_process()
+        self.assertEqual(p.followup_line_id, self.l7, 'tingkatnya dari faktur yang masih ditagih')
+        self.assertNotIn(disputed.name, self._emails(p).body_html)
+        self.assertEqual(p.action_clickerp_overdue_invoices()['domain'], [('id', 'in', (disputed | other).ids)])
+        self.assertIn('Jumlah dipersoalkan', ' '.join(disputed.message_ids.mapped('body')))
+        with freeze_time(self.today + timedelta(days=15)):
+            disputed.invalidate_recordset(['followup_held'])
+            self.assertFalse(disputed.followup_held)
+            self.assertIn(disputed, p._clickerp_overdue_invoices(), 'sesudah tanggalnya lewat ditagih lagi')
+        disputed.action_clickerp_followup_resume()
+        self.assertEqual((disputed.followup_hold_until, disputed.followup_hold_reason), (False, False))
+
+    def test_all_held_keeps_the_level(self):
+        p = self._partner('FU Tunda Semua')
+        inv = self._inv(p, 10)
+        p.clickerp_followup_process()
+        self._hold(inv)
+        self.assertEqual(p.followup_status, 'no_action_needed')
+        self.assertEqual(p.clickerp_followup_process(), 0)
+        self.assertEqual(p.followup_line_id, self.l7)
+        with self.assertRaises(UserError):
+            p.action_clickerp_followup_send()
+
+    def test_hold_rules(self):
+        p = self._partner('FU Aturan Tunda')
+        inv = self._inv(p, 10)
+        with self.assertRaises(UserError):
+            self._hold(inv, days=-1)
+        draft = inv.copy()
+        with self.assertRaises(UserError):
+            self._hold(draft)
+        clerk = self.env['res.users'].create({'name': 'Staf Faktur FU', 'login': 'faktur_fu', 'group_ids': [(6, 0, [self.env.ref('account.group_account_invoice').id])]})
+        with self.assertRaises(AccessError):
+            inv.with_user(clerk).write({'followup_hold_until': self.today})
+        accountant = self.env['res.users'].create({'name': 'Akuntan FU', 'login': 'akuntan_fu', 'group_ids': [(6, 0, [self.env.ref('account.group_account_user').id])]})
+        self.env['clickerp.followup.hold'].with_user(accountant).create({'move_ids': [(6, 0, inv.ids)], 'reason': 'Retur'}).action_hold()
+        self.assertEqual(inv.followup_hold_until, self.today + timedelta(days=14))

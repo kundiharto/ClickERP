@@ -28,6 +28,7 @@ perintah `O-CMD.*` → GS1 (bila opsi aktif & lolos uji bentuk) → barcode prod
 
 ### Perilaku pindai pada operasi
 - **Produk:** pindai pertama pada baris yang belum dipindai *mengganti* jumlah cadangan dengan 1 dan menandai `picked`; berikutnya +1. Baris dipilih dari move yang permintaannya belum terpenuhi (urut), baru kemudian kelebihan. Kelebihan = `warning` (atau `error` bila opsi "pindai melebihi permintaan" dimatikan). Produk di luar permintaan membuat baris/move baru dengan `warning`.
+- **Kode tidak dikenal:** tulisannya tetap tampil sampai pindaian berikutnya. Yang boleh mengubah produk langsung menautkannya; yang lain mengklik **Minta Didaftarkan**. Tugasnya ke pembeli pesanan itu bila ia boleh mengubah produk, lalu ke **Penerima Kode Tak Dikenal** di Pengaturan Barcode, lalu ke pengguna pertama yang boleh. Satu kode satu tugas, dan catatannya menyebut produk di dokumen itu yang belum punya barcode.
 - **Lot/serial:** produk berlot meminta nomor (status `need_lot`; konteks menyimpan produk). Nomor yang ada → `lot_id`; nomor baru pada tipe operasi `use_create_lots` → `lot_name` (lot dibuat saat validasi oleh Odoo). Serial ganda pada dokumen yang sama ditolak. Pengiriman dengan lot tak dikenal ditolak.
 - **Lokasi:** penerimaan → tujuan; pengiriman → sumber; transfer internal → pindai pertama sumber, kedua tujuan. Lokasi di luar jangkauan operasi ditolak. Chip konteks di UI bisa dihapus.
 - **Paket:** paket berisi stok pada pengiriman/internal → seluruh isinya ditambahkan (`package_id` & `result_package_id`); paket kosong/baru → menjadi paket tujuan bagi baris terpindai; barcode tipe paket + tombol/`O-CMD.PACK` → "Masukkan ke paket" (`action_put_in_pack`).
@@ -43,7 +44,7 @@ AI: 00 SSCC (→ paket), 01/02 GTIN (→ produk atau kemasan; dicocokkan terhada
 - Grup `Pengguna Barcode` (mengimplikasikan `stock.group_stock_user`) dan `Administrator Barcode` (pengaturan, log, **terapkan hitungan**). Semua metode layanan memeriksa grup.
 - `ir.access.csv`: log pindaian (pengguna baca; admin baca/hapus) + aturan global perusahaan.
 - Peran `clickerp_roles`: *Staf Gudang* dan *Supervisor Produksi* → Pengguna Barcode; *Manajer Produksi* (dan Administrator ClickERP) → Administrator Barcode. Aturan Insight baru `barcode_unknown_scans` (≥5 pindaian tak dikenal/24 jam).
-- Pengaturan per perusahaan: GS1, bunyi, masukan manual, pindai melebihi permintaan. Per tipe operasi: "Tampilkan di aplikasi Barcode".
+- Pengaturan per perusahaan: GS1, bunyi, masukan manual, pindai melebihi permintaan, penerima kode tak dikenal. Per tipe operasi: "Tampilkan di aplikasi Barcode".
 
 ## 4. Label
 Laporan QWeb (kertas 62×34 mm per label, Code 128 lewat `/report/barcode`): Produk, Lokasi, Lot/Serial, dan Operasi (nomor operasi sebagai barcode agar bisa dipindai untuk membukanya). Dicetak dari layar "Cetak Label" (pilih jenis, cari, centang, Cetak) atau tombol cetak di layar operasi.

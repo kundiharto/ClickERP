@@ -113,6 +113,7 @@ Bila pelanggan meminta diskon, klik **Ajukan Diskon** di penawaran, lalu isi **D
 - **Di bawah batas:** pilih alasannya, lalu klik **Ajukan**. Yang memutuskan hanya orang yang diberi peran **Penyetuju Diskon**, berapa pun besarnya.
 - **Anda sendiri Penyetuju Diskon dan punya atasan yang juga Penyetuju Diskon:** klik **Ajukan**. Atasan itu yang memutuskan, dan namanya tertulis di jendela pengajuan. Atasan dibaca dari data karyawan; yang tidak memegang peran ini dilewati, lalu naik ke atasan berikutnya.
 - **Anda sendiri Penyetuju Diskon dan tidak punya atasan seperti itu:** klik **Ajukan & Setujui**. Diskon langsung berlaku, dan riwayatnya mencatat pemohon, penyetuju, alasan, harga lama, dan harga baru dengan tanda **Disetujui Sendiri**. Bila harganya rugi atau biayanya belum diisi, muncul peringatan dulu. Ingin diputuskan penyetuju lain? Klik **Ajukan Saja**.
+- **Selama menunggu:** layar kirim email dan WhatsApp mengingatkan bahwa pesannya masih memakai harga lama. Mengirimnya tetap boleh.
 - **Setelah disetujui:** harga baru masuk ke penawaran dan pemohon diberi tahu. Penawaran yang sudah terkirim menjadi **Revisi 1**, **Revisi 2**, dan seterusnya dengan nomor yang sama, seperti saat Anda mengklik **Buat Revisi**, lalu siap dikirim ulang. PDF mencantumkan "Rev. 1".
 - **Setelah ditolak:** harga tidak berubah dan alasannya tercatat. Sales boleh mengajukan lagi.
 - Mengubah produk, jumlah, harga, atau pelanggan selagi menunggu membatalkan pengajuan.
@@ -468,6 +469,7 @@ Bawaannya mati. Administrator menyalakannya di **Pengaturan ▸ CRM ▸ Ambil In
 
 **Hasil target waktu**
 
+- **Respons Pertama** dihitung dari balasan yang sampai ke pelanggan. **Log catatan** tidak dihitung. Tiket lama yang waktunya sudah tercatat tidak diubah.
 - Target yang terlewat tetap **Gagal**, tetapi jam selesainya ikut dicatat, jadi rata-rata di **Analisis Status SLA** tidak lagi terlihat terlalu bagus. Target yang belum tercapai tidak ikut dirata-rata.
 - Tiket yang masuk tahap pembatalan ditulis **Tiket Dibatalkan**, bukan berhasil. Tahapnya ditandai di **Helpdesk ▸ Konfigurasi ▸ Tahap**.
 - Hasilnya hanya ditulis sistem. Agen dan manajer bisa membacanya, tidak bisa mengubahnya.

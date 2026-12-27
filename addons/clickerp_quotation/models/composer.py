@@ -52,6 +52,13 @@ class WaComposer(models.TransientModel):
         record = self._record()
         return record._sales_template_owner() if record._name == 'sale.order' else super()._template_owner()
 
+    def _analyse(self):
+        state, record = super()._analyse(), self._record()
+        if record._name == 'sale.order' and record.discount_pending:
+            note = self.env._('Diskon yang diajukan masih menunggu keputusan. Pesan ini memakai harga lama.')
+            state['warning'] = '\n'.join(filter(None, [state['warning'], note]))
+        return state
+
 
 class MailComposeMessage(models.TransientModel):
     _inherit = 'mail.compose.message'
@@ -61,6 +68,15 @@ class MailComposeMessage(models.TransientModel):
     sales_template_id = fields.Many2one('clickerp.sales.template', 'Templat Sales', compute='_compute_sales_template_id', store=True, readonly=False,
                                         compute_sudo=False, domain="[('id', 'in', sales_template_ids)]", ondelete='set null',
                                         help='Templat pribadi salesperson penawaran ini. Kosongkan untuk memakai templat umum.')
+
+    discount_note = fields.Char(compute='_compute_discount_note', compute_sudo=False)
+
+    @api.depends('model', 'res_ids')
+    def _compute_discount_note(self):
+        """Pengirim diberi tahu, tidak dihalangi: pelanggan kadang memang menunggu penawaran dengan harga yang sekarang."""
+        for composer in self:
+            orders = self.env['sale.order'].browse(composer._evaluate_res_ids() if composer.model == 'sale.order' else [])
+            composer.discount_note = any(orders.mapped('discount_pending')) and self.env._('Diskon yang diajukan masih menunggu keputusan. Email ini memakai harga lama.')
 
     def _sales_order(self):
         """Penawaran yang sedang dikirim dari tombol Kirim, selain itu kosong."""

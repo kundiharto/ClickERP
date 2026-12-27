@@ -102,6 +102,8 @@ class MarketingActivity(models.Model):
     def _wa_followup_reason(self, move):
         """Faktur yang lewat jatuh tempo hanya ditagih satu jalur: Tindak Lanjut Piutang bila aktif untuk pelanggan itu, selain itu WhatsApp."""
         partner = move.commercial_partner_id
+        if move._fields.get('followup_held') and move.followup_held:
+            return self.env._('Penagihan faktur ini sedang ditunda.')
         if 'followup_reminder_type' not in partner._fields or move.payment_state not in UNPAID or not move.invoice_date_due:
             return ''
         if move.invoice_date_due < fields.Date.context_today(self.with_context(tz=self.env.user.tz or 'Asia/Jakarta')) \

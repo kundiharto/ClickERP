@@ -24,10 +24,10 @@ visibility: role_restricted
 status: verified
 sandbox_anchor: "Tiket latihan buatan sendiri, tanpa pelanggan, supaya tidak ada email yang terkirim."
 last_verified_at: "2026-12-27"
-friction_level: moderate
+friction_level: smooth
 current_step_count: 5
 automation_potential: partial
-friction_refs: [FRIC-TKT-02]
+friction_refs: []
 key_buttons: ["Tutup Tiket", "Gabungkan", "Jadikan Peluang"]
 evidence_files:
   - addons/clickerp_helpdesk/models/ticket.py
@@ -73,6 +73,7 @@ Ia berniat meneruskannya nanti sore. Dua hari kemudian pelanggan menelepon lagi 
 - **Penanggung jawab dibagi otomatis** bila tim Helpdesk diatur begitu. Anda tetap boleh menggantinya.
 - **Menutup tiket mencatat hasilnya.** Tab **SLA** menulis **Berhasil** bila sebelum tenggat, atau **Gagal** bila sesudahnya, beserta lamanya. Tiket yang dibatalkan ditulis **Tiket Dibatalkan**. Hasilnya tidak bisa diubah.
 - **Pelanggan yang tertulis di tiket ikut menerima balasan** dari **Kirim pesan**. Isi **Log catatan** hanya terlihat oleh karyawan.
+- **Respons Pertama dihitung dari balasan yang sampai ke pelanggan.** **Log catatan** tidak dihitung, jadi laporan waktunya tidak terlihat lebih cepat dari kenyataannya.
 
 ## 6. Jebakan Umum & Rencana Darurat (Fallback)
 

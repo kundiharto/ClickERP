@@ -1,5 +1,6 @@
 """Titik sambung ke modul standar: jenis keputusan baru dan peringatan pembelian dengan kutipan kedaluwarsa (DK-05)."""
-from odoo import fields, models
+from odoo import api, fields, models
+from odoo.tools.misc import formatLang
 
 
 class Decision(models.Model):
@@ -12,6 +13,32 @@ class Decision(models.Model):
 
 class PurchaseOrder(models.Model):
     _inherit = 'purchase.order'
+
+    moq_note = fields.Char(compute='_compute_moq_note')
+
+    @api.depends('state', 'partner_id', 'company_id', 'date_order', 'order_line.product_id', 'order_line.product_qty', 'order_line.uom_id')
+    def _compute_moq_note(self):
+        for order in self:
+            order.moq_note = ' '.join(order._pi_moq_notes()) if order.state in ('draft', 'sent', 'to approve') else False
+
+    def _pi_moq_notes(self):
+        """Barang yang jumlahnya di bawah minimal pesan di kutipan yang berlaku. Baris barang yang sama dijumlahkan dulu."""
+        self.ensure_one()
+        ordered = {}
+        for line in self.order_line.filtered('product_id'):
+            template = line.product_id.product_tmpl_id._origin
+            ordered[template] = ordered.get(template, 0.0) + line.uom_id._compute_quantity(line.product_qty, line.product_id.uom_id)
+        partner = self.partner_id.commercial_partner_id._origin
+        if not ordered or not partner:
+            return []
+        at, minimum = self.date_order or self.env.cr.now(), {}
+        for quote in self.env['pi.supplier.quotation.line'].sudo().search([
+                ('product_tmpl_id', 'in', [t.id for t in ordered]), ('partner_id', '=', partner.id), ('moq', '>', 0), ('company_id', 'in', (False, self.company_id.id)),
+                ('quotation_id.state', 'in', ('verified', 'valid', 'expiring')), ('quotation_id.valid_from', '<=', at), ('quotation_id.valid_until', '>', at)]):
+            minimum[quote.product_tmpl_id] = min(quote.moq, minimum.get(quote.product_tmpl_id, quote.moq))
+        return [self.env._('%(product)s dipesan %(qty)s %(uom)s, padahal minimal pesan dari %(vendor)s %(moq)s %(uom)s.', product=template.name, uom=template.uom_id.name, vendor=partner.name,
+                           qty=formatLang(self.env, qty, digits=0 if qty == int(qty) else 2), moq=formatLang(self.env, minimum[template], digits=0 if minimum[template] == int(minimum[template]) else 2))
+                for template, qty in ordered.items() if qty > 0 and template in minimum and template.uom_id.compare(qty, minimum[template]) < 0]
 
     def button_confirm(self):
         """DK-05: kutipan pemasok kedaluwarsa adalah PERINGATAN, bukan blokir. Dicatat di pesan pesanan beli."""
@@ -38,4 +65,4 @@ class PurchaseOrder(models.Model):
                 continue
             if not any(q.quotation_id.valid_from <= at < q.quotation_id.valid_until and q.quotation_id.state not in ('superseded', 'withdrawn') for q in quotes):
                 notes.append(self.env._('%s tidak punya kutipan %s yang berlaku pada tanggal pesanan', template.display_name, self.partner_id.display_name))
-        return notes
+        return notes + [note.rstrip('.') for note in self._pi_moq_notes()]

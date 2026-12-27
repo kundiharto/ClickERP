@@ -1,5 +1,7 @@
 from datetime import timedelta
 
+from freezegun import freeze_time
+
 from odoo import fields
 from odoo.exceptions import UserError
 from odoo.tests import new_test_user, tagged
@@ -93,6 +95,21 @@ class TestMyWork(TransactionCase):
         found = [i for i in self.Work.get_items()['items'] if i['res_id'] == request.id and i['model'] == request._name]
         self.assertEqual([i['kind'] for i in found], ['approval'])
         self.assertFalse(found[0]['can_done'])
+        self.assertEqual(found[0]['bucket'], 'today', 'keputusan ditunggu hari ini')
+
+    def test_approval_late_after_one_working_day(self):
+        category = self.env['clickerp.approval.category'].create({'name': 'Izin Tenggat', 'approver_ids': [(0, 0, {'user_id': self.me.id, 'required': True})]})
+        request = self.env['clickerp.approval.request'].create({'name': 'Minta izin tenggat', 'category_id': category.id, 'request_owner_id': self.env.uid})
+        request.action_confirm()
+        line = request.approver_ids
+        self.assertTrue(line.asked_at)
+        # Senin 7 Desember 2026 sampai Senin berikutnya; diminta pukul 10.00 WIB
+        for asked, today, bucket in (('2026-12-07', '2026-12-08', 'today'), ('2026-12-07', '2026-12-09', 'late'), ('2026-12-11', '2026-12-14', 'today'),
+                                     ('2026-12-11', '2026-12-15', 'late'), ('2026-12-12', '2026-12-14', 'today')):
+            line.sudo().asked_at = f'{asked} 03:00:00'
+            with freeze_time(f'{today} 04:00:00'):
+                item = next(i for i in self.Work.get_items()['items'] if i['res_id'] == request.id and i['kind'] == 'approval')
+            self.assertEqual(item['bucket'], bucket, f'diminta {asked}, dibuka {today}')
 
     def test_private_task(self):
         self.Work.add_private('  Beli tinta ')

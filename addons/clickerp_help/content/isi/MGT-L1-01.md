@@ -36,13 +36,14 @@ Cukup sampai di sana. **Setujui** dan **Tolak** langsung berlaku pada dokumennya
 - **Satu penolakan menolak seluruh permintaan**, walaupun penyetuju lain sudah setuju.
 - **Permintaan Anda sendiri diputuskan atasan Anda** bila ia juga penyetujunya. Bila tidak ada, Anda memutuskan sendiri dan riwayatnya menandainya.
 - **Isi dokumen yang berubah setelah disetujui perlu disetujui lagi.** Persetujuan lama tidak terbawa ke nilai yang baru.
+- **Permintaan tampil di kelompok Hari ini.** Setelah lewat satu hari kerja sejak giliran Anda, barisnya pindah ke **Terlambat**. Sabtu dan Minggu tidak dihitung; hari libur nasional masih dihitung.
 - **Cuti tidak diputuskan di sini.** Pengajuan cuti ada di **Cuti ▸ Manajemen ▸ Cuti**.
 
 ## 6. Jebakan Umum & Rencana Darurat (Fallback)
 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
-| Permintaannya tidak terlihat di daftar pekerjaan | Tidak punya tenggat, jadi letaknya di kelompok **Tanpa tenggat** paling bawah | Pilih tab **Persetujuan**, jangan menggulir daftarnya |
+| Permintaannya bertanda **Terlambat** padahal baru sekali Anda lihat | Sudah menunggu lebih dari satu hari kerja | Putuskan yang itu lebih dulu |
 | Terlanjur menolak | Salah klik | Buka permintaannya, klik **Tarik Keputusan**, lalu putuskan lagi |
 | Terlanjur menyetujui | Salah klik, atau ada kabar baru | Segera hubungi pengajunya sebelum ia melanjutkan. **Tarik Keputusan** hanya ada selama permintaannya masih berjalan |
 | Akan berhalangan beberapa hari | Permintaannya tetap menunggu nama Anda | Klik **Delegasikan**, pilih pengganti, dan isi alasannya. Tombolnya hanya ada pada kategori yang mengizinkan delegasi |

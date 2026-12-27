@@ -66,6 +66,7 @@
                 <group string="Tindak Lanjut Faktur" groups="account.group_account_invoice" name="clickerp_followup">
                     <group>
                         <field name="followup_line_id"/>
+                        <field name="followup_last_date" invisible="not followup_last_date"/>
                         <field name="followup_reminder_type"/>
                         <field name="followup_next_action_date"/>
                         <field name="followup_responsible_id"/>
@@ -105,11 +106,36 @@ n = records.clickerp_followup_process()
 action = {'type': 'ir.actions.client', 'tag': 'display_notification', 'params': {'title': 'Tindak Lanjut', 'message': '%s pelanggan diproses.' % n, 'type': 'success'}}
         </field>
     </record>
+    <record id="view_partner_followup_list" model="ir.ui.view">
+        <field name="name">res.partner.list.followup</field>
+        <field name="model">res.partner</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list string="Tindak Lanjut" create="0" delete="0" default_order="followup_days_overdue desc, followup_amount_overdue desc">
+                <header>
+                    <button name="action_clickerp_followup_run" type="object" string="Proses Tindak Lanjut" class="btn-primary" groups="account.group_account_user"/>
+                </header>
+                <field name="display_name" string="Pelanggan"/>
+                <field name="followup_line_id" string="Tingkat" width="135px"/>
+                <field name="followup_days_overdue" string="Telat (hari)" width="112px"/>
+                <field name="followup_currency_id" column_invisible="1"/>
+                <field name="followup_amount_overdue" sum="Total" width="145px"/>
+                <field name="followup_last_date" string="Diingatkan" width="95px"/>
+                <field name="followup_next_action_date" string="Berikutnya" width="95px"/>
+                <field name="followup_reminder_type" optional="hide"/>
+                <field name="followup_responsible_id" widget="many2one_avatar_user" optional="hide"/>
+                <button name="action_clickerp_overdue_invoices" type="object" string="Faktur" class="btn-link"/>
+                <button name="action_clickerp_followup_send" type="object" string="Kirim Pengingat" class="btn-link" groups="account.group_account_user"/>
+            </list>
+        </field>
+    </record>
     <record id="action_partner_followup" model="ir.actions.act_window">
         <field name="name">Tindak Lanjut</field>
         <field name="res_model">res.partner</field>
         <field name="view_mode">list,form</field>
-        <field name="domain">[('followup_status', '!=', 'no_action_needed')]</field>
+        <field name="view_id" ref="view_partner_followup_list"/>
+        <field name="group_ids" eval="[(6, 0, [ref('account.group_account_invoice'), ref('account.group_account_readonly')])]"/>
+        <field name="domain">[('followup_status', 'in', ('in_need_of_action', 'with_overdue_invoices'))]</field>
         <field name="context">{'search_default_followup_need_action': 1}</field>
     </record>
     <menuitem id="menu_followup_partners" name="Tindak Lanjut" parent="account.menu_finance_receivables" action="action_partner_followup" sequence="30"/>
@@ -119,6 +145,7 @@ action = {'type': 'ir.actions.client', 'tag': 'display_notification', 'params': 
         <field name="model">clickerp.followup.send</field>
         <field name="arch" type="xml">
             <form>
+                <div class="alert alert-info py-2 mb-2" role="status" invisible="not last_note"><field name="last_note" readonly="1" nolabel="1"/></div>
                 <group>
                     <field name="partner_id" readonly="1"/>
                     <field name="company_id" readonly="1" groups="base.group_multi_company"/>

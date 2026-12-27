@@ -169,7 +169,7 @@
    }
   },
   "files": {
-   "addons/clickerp_helpdesk/models/ticket.py": "b86880b2da1be039",
+   "addons/clickerp_helpdesk/models/ticket.py": "9c2d06aff63beff9",
    "addons/clickerp_helpdesk/views/ticket_views.xml": "352a81041d3a42b2",
    "addons/clickerp_helpdesk_stock/models/ticket.py": "fd492283ff760a05"
   }
@@ -410,7 +410,7 @@
    "addons/clickerp_field_service/models/task.py": "fca7379c1bb7986d",
    "addons/clickerp_field_service/models/ticket.py": "28ac6d6367d5a0fc",
    "addons/clickerp_field_service/models/worksheet.py": "56d5955cfb12063a",
-   "addons/clickerp_helpdesk/models/ticket.py": "b86880b2da1be039"
+   "addons/clickerp_helpdesk/models/ticket.py": "9c2d06aff63beff9"
   }
  },
  "ADS-L3-01": {
@@ -565,7 +565,7 @@
    }
   },
   "files": {
-   "addons/clickerp_helpdesk/models/ticket.py": "b86880b2da1be039",
+   "addons/clickerp_helpdesk/models/ticket.py": "9c2d06aff63beff9",
    "addons/clickerp_helpdesk_repair/models/repair.py": "941e85efc7b2c79d",
    "addons/clickerp_helpdesk_repair/models/ticket.py": "5ff7ba129984c1f8",
    "addons/clickerp_helpdesk_stock/models/ticket.py": "fd492283ff760a05",
@@ -625,7 +625,7 @@
   },
   "files": {
    "addons/clickerp_helpdesk/models/sla.py": "95e6f52a679694bc",
-   "addons/clickerp_helpdesk/models/ticket.py": "b86880b2da1be039",
+   "addons/clickerp_helpdesk/models/ticket.py": "9c2d06aff63beff9",
    "addons/clickerp_helpdesk/views/ticket_views.xml": "352a81041d3a42b2"
   }
  },
@@ -1038,7 +1038,7 @@
    "addons/clickerp_quotation/models/stock_status.py": "fc496a2863764e02",
    "addons/clickerp_sale_control/models/down_payment.py": "652cfbf47fbcd9e1",
    "addons/clickerp_sale_control/models/exception.py": "a419cc085348c2d5",
-   "docs/modul/penjualan-layanan.md": "f715e027948d7c44"
+   "docs/modul/penjualan-layanan.md": "b031a61e24925e59"
   }
  },
  "E2E-L3-02": {
@@ -1481,7 +1481,7 @@
   "files": {
    "addons/clickerp_currency_rate/__manifest__.py": "123234f725a9c19b",
    "addons/clickerp_insights/models/insight_rules.py": "5258958173da86fb",
-   "docs/modul/penjualan-layanan.md": "f715e027948d7c44"
+   "docs/modul/penjualan-layanan.md": "b031a61e24925e59"
   }
  },
  "E2E-L3-04": {
@@ -1622,7 +1622,7 @@
    }
   },
   "files": {
-   "addons/clickerp_helpdesk/models/ticket.py": "b86880b2da1be039",
+   "addons/clickerp_helpdesk/models/ticket.py": "9c2d06aff63beff9",
    "addons/clickerp_quality/models/quarantine.py": "417f41552ab4da7c",
    "addons/clickerp_return_claim/models/alert.py": "0aefaa9e3b0c9924",
    "docs/modul/manufaktur-mutu.md": "51398e7e4e3b63e0"
@@ -2657,9 +2657,9 @@
   },
   "files": {
    "addons/clickerp_field_service/models/task.py": "fca7379c1bb7986d",
-   "addons/clickerp_helpdesk/models/ticket.py": "b86880b2da1be039",
+   "addons/clickerp_helpdesk/models/ticket.py": "9c2d06aff63beff9",
    "addons/clickerp_marketing_automation/models/campaign.py": "e4186094f3d0ea35",
-   "docs/modul/penjualan-layanan.md": "f715e027948d7c44"
+   "docs/modul/penjualan-layanan.md": "b031a61e24925e59"
   }
  },
  "FIN-L1-01": {
@@ -3302,7 +3302,8 @@
     ],
     "implementation_status": "active",
     "key_actions": [
-     "Baru"
+     "Baru",
+     "Proses Tindak Lanjut"
     ]
    },
    "clickerp_account_followup.menu_report_followup": {
@@ -3328,7 +3329,8 @@
    }
   },
   "files": {
-   "addons/clickerp_account_followup/models/followup.py": "d072473943cd1787",
+   "addons/clickerp_account_followup/models/followup.py": "5a64436b33601258",
+   "addons/clickerp_account_followup/models/hold.py": "2a553ecc327908d8",
    "addons/clickerp_account_followup/models/report_handler.py": "20d19e5d45eee005"
   }
  },
@@ -3438,8 +3440,8 @@
    }
   },
   "files": {
-   "addons/clickerp_barcode/models/service.py": "5005ed136b0e3766",
-   "addons/clickerp_barcode/static/src/js/barcode_app.js": "d0dd275d42389fbe",
+   "addons/clickerp_barcode/models/service.py": "e0d83167abe98f88",
+   "addons/clickerp_barcode/static/src/js/barcode_app.js": "e1c306c49b2dcdab",
    "addons/clickerp_barcode_quality/models/service.py": "9f443c1da79d73b2",
    "addons/clickerp_barcode_quality/static/src/scan_quality.xml": "538ee056077eda02"
   }
@@ -3465,7 +3467,7 @@
    }
   },
   "files": {
-   "addons/clickerp_barcode/static/src/js/barcode_app.js": "d0dd275d42389fbe",
+   "addons/clickerp_barcode/static/src/js/barcode_app.js": "e1c306c49b2dcdab",
    "addons/clickerp_quality/models/integration.py": "b543d74fb825581f"
   }
  },
@@ -3627,7 +3629,7 @@
    }
   },
   "files": {
-   "addons/clickerp_barcode/__manifest__.py": "2e8ddaa0b6921a74",
+   "addons/clickerp_barcode/__manifest__.py": "f4dbb8497827a842",
    "docs/modul/manufaktur-mutu.md": "51398e7e4e3b63e0"
   }
  },
@@ -3671,9 +3673,9 @@
    }
   },
   "files": {
-   "addons/clickerp_barcode/models/service.py": "5005ed136b0e3766",
+   "addons/clickerp_barcode/models/service.py": "e0d83167abe98f88",
    "addons/clickerp_barcode/models/stock_quant.py": "e9e7ae6ecd8c1e98",
-   "addons/clickerp_barcode/static/src/xml/barcode_app.xml": "0d0268f3d4bfddfb"
+   "addons/clickerp_barcode/static/src/xml/barcode_app.xml": "0c1420e28ab78c17"
   }
  },
  "GDG-L4-02": {
@@ -6924,9 +6926,9 @@
    }
   },
   "files": {
-   "addons/clickerp_approvals/models/request.py": "b52ff735ec27245a",
+   "addons/clickerp_approvals/models/request.py": "09d666a4ee285654",
    "addons/clickerp_approvals/views/request_views.xml": "0914b9ffe62ecaba",
-   "addons/clickerp_project/models/my_work.py": "de1aa69fb904a805"
+   "addons/clickerp_project/models/my_work.py": "aacc71bf573876b6"
   }
  },
  "MGT-L2-01": {
@@ -6974,7 +6976,7 @@
   },
   "files": {
    "addons/clickerp_approvals/models/category.py": "b41bda465e1a26bb",
-   "addons/clickerp_approvals/models/request.py": "b52ff735ec27245a"
+   "addons/clickerp_approvals/models/request.py": "09d666a4ee285654"
   }
  },
  "MGT-L3-01": {
@@ -8487,6 +8489,7 @@
    }
   },
   "files": {
+   "addons/clickerp_pi_sourcing/models/integration.py": "e05f5ac513a87e3a",
    "addons/clickerp_pi_sourcing/models/quotation.py": "d474646c4b12865e",
    "addons/clickerp_pi_sourcing/models/quotation_parser.py": "844d8a00e9209633"
   }
@@ -9349,7 +9352,7 @@
   "files": {
    "addons/clickerp_field_service/models/task.py": "fca7379c1bb7986d",
    "addons/clickerp_field_service/views/task_views.xml": "1f3857cf9f481273",
-   "addons/clickerp_project/models/my_work.py": "de1aa69fb904a805"
+   "addons/clickerp_project/models/my_work.py": "aacc71bf573876b6"
   }
  },
  "SLB-L1-01": {
@@ -9593,7 +9596,7 @@
   },
   "files": {
    "addons/clickerp_insights/static/src/workspace/workspace.js": "3abad4e96cc49b03",
-   "addons/clickerp_project/models/my_work.py": "de1aa69fb904a805",
+   "addons/clickerp_project/models/my_work.py": "aacc71bf573876b6",
    "addons/clickerp_roles/models/my_work_documents.py": "b71b96614a383456"
   }
  },
@@ -9893,6 +9896,7 @@
    }
   },
   "files": {
+   "addons/clickerp_quotation/models/composer.py": "376fb64d43a0e368",
    "addons/clickerp_quotation/models/discount.py": "b3ac9b794a381a21",
    "addons/clickerp_quotation/models/discount_wizard.py": "fab4f312753737e0"
   }
@@ -10137,7 +10141,7 @@
   },
   "files": {
    "addons/clickerp_quotation/models/price_hold.py": "2d477bba55cff1c6",
-   "docs/modul/penjualan-layanan.md": "f715e027948d7c44"
+   "docs/modul/penjualan-layanan.md": "b031a61e24925e59"
   }
  },
  "SLB-L3-04": {
@@ -10772,7 +10776,7 @@
    "addons/clickerp_pi_inquiry/wizard/forecast_suggest.py": "dd686ba2d42823b5",
    "addons/clickerp_pi_inquiry/wizard/forecast_suggest_views.xml": "88722a0f24a8d6c8",
    "addons/clickerp_roles/models/my_work_documents.py": "b71b96614a383456",
-   "docs/tutorials/_audit/ACTUAL_MENU_MAP.md": "be7bab07cb860d36"
+   "docs/tutorials/_audit/ACTUAL_MENU_MAP.md": "9a315402fa72fc8d"
   }
  }
 }

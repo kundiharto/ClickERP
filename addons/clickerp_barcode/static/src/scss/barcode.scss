@@ -17,6 +17,7 @@
         &.cbc_banner_ok { background: var(--cbc-ok); }
         &.cbc_banner_warning { background: var(--cbc-warn); }
         &.cbc_banner_error, &.cbc_banner_unknown { background: var(--cbc-err); }
+        &.cbc_banner_unknown { position: static; transform: none; max-width: none; margin: .5rem 1rem; display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
     }
     .cbc_grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem; padding: 1rem; overflow: auto; flex: 1; align-content: start; }
     .cbc_card { text-align: left; border: 1px solid var(--bs-border-color, var(--ck-border)); border-radius: .75rem; background: var(--bs-body-bg, var(--ck-surface));

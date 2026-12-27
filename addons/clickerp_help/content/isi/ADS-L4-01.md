@@ -30,7 +30,7 @@ Membaca analisis tidak mengubah data.
 2. Klik **Layanan Pelanggan**, lalu pilih **Kebijakan** untuk melihat target mana yang paling sering gagal.
 3. Buka **Analisis Tiket**, pasang saringan **SLA Gagal**, dan centang **Hitung** lagi. Klik nama timnya, lalu pilih **Kelompok Kustom ▸ Tipe Tiket**.
 4. Ulangi dengan **Penanggung Jawab**, **Prioritas**, dan **Bulan**. Cari satu kelompok yang jauh lebih banyak dari yang lain.
-5. Bandingkan **Jam hingga Respons Pertama** dengan **Jam hingga Ditutup**. Angkanya jumlah semua tiket, jadi bagi dulu dengan jumlah tiketnya. Respons cepat tetapi lama ditutup berarti hambatannya di pengerjaan, bukan di agen.
+5. Bandingkan **Jam hingga Respons Pertama** dengan **Jam hingga Ditutup**. Angkanya jumlah semua tiket, jadi bagi dulu dengan jumlah tiketnya. Respons dihitung dari balasan ke pelanggan, bukan dari **Log catatan**. Respons cepat tetapi lama ditutup berarti hambatannya di pengerjaan, bukan di agen.
 6. Klik angkanya untuk membuka daftar tiketnya. Baca lima sampai sepuluh tiket, lalu catat apa yang ditunggu.
 
 > **Estafet ke Agen Layanan dan Teknisi:** kirim daftar tiketnya dan tanyakan apa yang ditunggu, bukan siapa yang salah.

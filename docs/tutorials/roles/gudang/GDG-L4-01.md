@@ -85,7 +85,7 @@ Rak berisi delapan unit, sistem mencatat sepuluh. Penghitungnya langsung menguba
 | "Ada konflik jumlah (stok berubah sejak dihitung)." | Ada barang keluar atau masuk sesudah dihitung | Hitung ulang barang itu dan isi lagi jumlahnya, lalu terapkan |
 | Hitungan rekan hilang | **Buang** menghapus semua hitungan yang tampil, termasuk milik orang lain | Hitung ulang. Untuk satu barang, ubah jumlah di barisnya, jangan pakai **Buang** |
 | "Jumlah stok hanya berubah setelah hitungannya diterapkan manajer gudang." | Staf mengubah jumlah stok langsung | Isi hitungannya di Barcode, lalu kabari manajer |
-| Kode barang tidak dikenal | Barcode produknya belum terdaftar | Catat kodenya, dan minta datanya dilengkapi |
+| Kode barang tidak dikenal | Barcode produknya belum terdaftar | Klik **Minta Didaftarkan** di layar pindai, lalu lanjutkan ke barang berikutnya |
 | Selisih sudah diterapkan, lalu barangnya ditemukan | Barang tersimpan di lokasi lain | Hitung lagi kedua lokasi itu. Jangan menghapus riwayat lamanya |
 
 ## 7. Checklist Selesai dengan Benar

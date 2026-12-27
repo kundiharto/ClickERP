@@ -8,6 +8,8 @@ Inventori Community berlaku apa adanya.
 
 import re
 
+from markupsafe import Markup
+
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 
@@ -133,6 +135,49 @@ class ClickerpBarcodeService(models.AbstractModel):
                                        product=product.display_name, code=product.barcode))
         product.barcode = code
         return self.resolve(code)
+
+    @api.model
+    def _barcode_registrar(self, purchase):
+        """Orang yang bisa menindaklanjuti: harus boleh mengubah produk. Pembeli pesanannya didahulukan."""
+        company = self.env.company.sudo()
+        for user in (purchase.user_id if purchase else None, company.clickerp_barcode_contact_id):
+            if user and user.active and user.has_group('product.group_product_manager'):
+                return user
+        users = self.env.ref('product.group_product_manager').sudo().all_user_ids
+        return users.filtered(lambda u: u.active and not u.share and company in u.company_ids).sorted('id')[:1]
+
+    @api.model
+    def request_barcode(self, barcode, model=None, res_id=None):
+        """Petugas yang tidak boleh mengubah produk meminta kodenya didaftarkan. Satu kode satu tugas, walau diminta berkali-kali."""
+        self._check_access()
+        code, _ = (barcode or '').strip(), self.env._
+        if not code or self._resolve(code)['type'] != 'unknown':
+            raise UserError(_('Kode ini sudah dikenal. Pindai lagi.'))
+        doc = self._container(model, res_id) if model and res_id else None
+        summary = _('Daftarkan barcode %s', code)
+        Activity = self.env['mail.activity'].sudo()
+        waiting = Activity.search([('summary', '=', summary)], limit=1)
+        if waiting:
+            return self._res('ok', _('Kode "%(code)s" sudah diminta ke %(name)s.', code=code, name=waiting.user_id.name))
+        purchase = None
+        if doc is not None and 'purchase_id' in self.env['stock.picking']._fields:
+            purchase = self._pickings(doc).sudo().purchase_id[:1]
+        user = self._barcode_registrar(purchase)
+        if not user:
+            return self._res('error', _('Belum ada pengguna yang boleh mendaftarkan barcode. Hubungi administrator.'))
+        note = Markup('<p>%s</p>') % (_('%(user)s memindai kode %(code)s di %(place)s, tetapi belum ada produk yang memakainya. Isi kode itu di kolom Barcode produknya.',
+                                        user=self.env.user.name, code=code, place=doc.display_name if doc is not None else _('aplikasi Barcode')))
+        bare = self._moves(doc).product_id.filtered(lambda p: not p.barcode)[:10] if doc is not None else self.env['product.product']
+        if bare:
+            note += Markup('<p>%s</p><ul>%s</ul>') % (_('Produk di dokumen itu yang belum punya barcode:'), Markup().join(Markup('<li>%s</li>') % p.display_name for p in bare))
+        kind = self.env.ref('mail.mail_activity_data_todo')
+        for record in (purchase, doc):
+            if record and hasattr(record, 'activity_schedule') and record.with_user(user).has_access('read'):
+                record.sudo().activity_schedule('mail.mail_activity_data_todo', user_id=user.id, summary=summary, note=note)
+                break
+        else:
+            Activity.create({'activity_type_id': kind.id, 'user_id': user.id, 'summary': summary, 'note': note})
+        return self._res('ok', _('%(name)s diminta mendaftarkan kode "%(code)s".', name=user.name, code=code))
 
     @api.model
     def _resolve(self, barcode, context=None):

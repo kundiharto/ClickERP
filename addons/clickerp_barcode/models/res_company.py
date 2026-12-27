@@ -1,4 +1,5 @@
-from odoo import fields, models
+from odoo import api, fields, models
+from odoo.exceptions import ValidationError
 
 
 class ResCompany(models.Model):
@@ -15,3 +16,13 @@ class ResCompany(models.Model):
     clickerp_barcode_overscan = fields.Boolean(
         'Izinkan pindai melebihi permintaan', default=True,
         help='Bila nonaktif, memindai melebihi jumlah permintaan ditolak.')
+    clickerp_barcode_contact_id = fields.Many2one(
+        'res.users', 'Penerima Kode Tak Dikenal', domain=[('share', '=', False)],
+        help='Mendapat tugas saat petugas gudang meminta kode didaftarkan. Bila kosong, tugasnya ke pengguna pertama yang boleh mengubah produk.')
+
+    @api.constrains('clickerp_barcode_contact_id')
+    def _check_clickerp_barcode_contact(self):
+        for company in self:
+            user = company.clickerp_barcode_contact_id
+            if user and not user.has_group('product.group_product_manager'):
+                raise ValidationError(self.env._('%s belum boleh mengubah produk, jadi tidak bisa mendaftarkan barcode. Pilih pengguna lain.', user.name))

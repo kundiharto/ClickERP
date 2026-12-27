@@ -61,6 +61,7 @@
                             <field name="clickerp_barcode_gs1"/>
                             <field name="clickerp_barcode_manual"/>
                             <field name="clickerp_barcode_overscan"/>
+                            <field name="clickerp_barcode_contact_id" options="{'no_create': True}"/>
                         </group>
                         <group string="Umpan balik">
                             <field name="clickerp_barcode_sound"/>

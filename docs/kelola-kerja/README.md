@@ -8,7 +8,7 @@ Cukup kerjakan dokumennya. Daftar kerja terisi sendiri, dan barisnya hilang send
 
 ## Memakainya sehari-hari
 
-**Memulai hari.** Buka **Pekerjaan Saya** di sidebar. Dokumen, persetujuan, aktivitas, dan tugas yang menunggu Anda tampil di satu daftar, dari yang terlambat sampai yang tanpa tenggat.
+**Memulai hari.** Buka **Pekerjaan Saya** di sidebar. Dokumen, persetujuan, aktivitas, dan tugas yang menunggu Anda tampil di satu daftar, dari yang terlambat sampai yang tanpa tenggat. Persetujuan masuk ke **Hari ini**, lalu **Terlambat** setelah lewat satu hari kerja sejak giliran Anda.
 
 **Dokumen: tidak ada yang perlu diisi atau ditandai.** Setiap baris menyebut langkah berikutnya, misalnya “Periksa, lalu kirim ke pelanggan”. Klik **Kerjakan**, proses dokumennya, dan barisnya hilang.
 

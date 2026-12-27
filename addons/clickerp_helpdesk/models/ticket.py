@@ -176,7 +176,8 @@ class HelpdeskTicket(models.Model):
     # ------------------------------------------------------------------ respons pertama
     def message_post(self, **kwargs):
         message = super().message_post(**kwargs)
-        if kwargs.get('message_type', 'notification') == 'comment' and not self.env.user.share:
+        # Catatan internal tidak pernah sampai ke pelanggan, jadi bukan respons.
+        if message.message_type == 'comment' and not message.is_internal and not message.subtype_id.internal and message.subtype_id and not self.env.user.share:
             for rec in self.sudo().filtered(lambda t: not t.first_response_date):
                 rec.first_response_date = fields.Datetime.now()
         return message

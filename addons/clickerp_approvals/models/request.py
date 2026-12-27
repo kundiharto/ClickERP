@@ -273,7 +273,7 @@ class ApprovalRequest(models.Model):
         waiting = self.approver_ids.filtered(lambda a: a.status == 'new').sorted(lambda a: (a.sequence, a.id))
         if self.category_id.sequential:
             waiting = self.approver_ids.browse() if self.approver_ids.filtered(lambda a: a.status == 'pending') else waiting[:1]
-        waiting.write({'status': 'pending'})
+        waiting.write({'status': 'pending', 'asked_at': fields.Datetime.now()})
         for approver in waiting:
             self.activity_schedule(TODO, user_id=approver.user_id.id, summary=self.env._('Tinjau persetujuan: %s', self.name or self.category_id.name))
 
@@ -381,7 +381,7 @@ class ApprovalRequest(models.Model):
                 raise UserError(self.env._('Anda belum mengambil keputusan pada permintaan ini.'))
             if rec.state == 'refused':
                 rec.sudo().state = 'pending'
-            lines.sudo().write({'status': 'pending'})
+            lines.sudo().write({'status': 'pending', 'asked_at': fields.Datetime.now()})
             if rec.category_id.sequential:   # yang sesudahnya kembali menunggu giliran
                 later = rec.sudo().approver_ids.filtered(lambda a: a.status == 'pending' and a not in lines and (a.sequence, a.id) > (lines[0].sequence, lines[0].id))
                 later.write({'status': 'new'})
@@ -442,7 +442,7 @@ class ApprovalApprover(models.Model):
     _inherit = ['clickerp.approval.lock']
     _order = 'sequence, id'
 
-    _system_fields = {'status': 'new', 'delegated_by_id': False}
+    _system_fields = {'status': 'new', 'delegated_by_id': False, 'asked_at': False}
 
     request_id = fields.Many2one('clickerp.approval.request', required=True, ondelete='cascade', index=True)
     sequence = fields.Integer(default=10)
@@ -450,6 +450,7 @@ class ApprovalApprover(models.Model):
     status = fields.Selection(APPROVER_STATUS, 'Status', default='new', required=True, readonly=True)
     required = fields.Boolean('Wajib')
     delegated_by_id = fields.Many2one('res.users', 'Mewakili', readonly=True, copy=False)
+    asked_at = fields.Datetime('Diminta Sejak', readonly=True, copy=False, help='Saat permintaan ini mulai menunggu keputusan penyetuju ini.')
     company_id = fields.Many2one(related='request_id.company_id', store=True)
 
     _unique_user = models.Constraint('unique(request_id, user_id)', 'Pengguna ini sudah menjadi approver permintaan.')
@@ -509,7 +510,7 @@ class ApprovalDelegate(models.TransientModel):
             raise UserError(_('Pemilik permintaan tidak dapat menyetujui permintaannya sendiri.'))
         if self.user_id in request.sudo().approver_ids.user_id:
             raise UserError(_('%s sudah menjadi approver permintaan ini.', self.user_id.name))
-        line.sudo().write({'user_id': self.user_id.id, 'delegated_by_id': line.sudo().delegated_by_id.id or self.env.uid})
+        line.sudo().write({'user_id': self.user_id.id, 'delegated_by_id': line.sudo().delegated_by_id.id or self.env.uid, 'asked_at': fields.Datetime.now()})
         todo = self.env.ref(TODO)
         request.sudo().activity_ids.filtered(lambda a: a.activity_type_id == todo and a.user_id == self.env.user).unlink()
         request.sudo().activity_schedule(TODO, user_id=self.user_id.id, summary=_('Tinjau persetujuan: %s', request.name or ''))

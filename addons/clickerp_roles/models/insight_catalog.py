@@ -127,6 +127,8 @@ def reminder_days(move):
     due = move.invoice_date_due
     if not due:
         return None
+    if move.followup_held:       # penagihannya sengaja ditunda, jadi belum perlu disarankan
+        return 0
     partner = move.partner_id | move.commercial_partner_id
     automatic = [moment for moment in partner.sudo().with_company(move.company_id).mapped(lambda p: p._followup_reminder()) if moment and local_day(move, moment) >= due]
     dates = [*contacts(move, since=due), *contacts(move, 'res.partner', partner.ids, since=due), *automatic]
@@ -377,7 +379,7 @@ add_fact('account.move', 'residual', 'Sisa tagihan', 'money', path='amount_resid
 add_fact('account.move', 'customer', 'Pelanggan', 'text', path='partner_id.name')
 add_fact('account.move', 'due', 'Jatuh tempo', 'date', path='invoice_date_due')
 add_fact('account.move', 'reminder_days', 'Hari sejak pengingat terakhir', 'days', compute=each(reminder_days),
-         help='WhatsApp atau email ke pelanggan sesudah jatuh tempo, termasuk pengingat otomatis. Kosong bila belum pernah diingatkan.')
+         help='WhatsApp atau email ke pelanggan sesudah jatuh tempo, termasuk pengingat otomatis. Kosong bila belum pernah diingatkan, nol selama penagihannya ditunda.')
 add_fact('account.move', 'late_share', 'Kebiasaan bayar terlambat', 'percent', kind='prediction', compute=each(late_share), reads=(lambda r: late_history(r)[1],),
          detail=lambda r: '%s dari %s faktur setahun terakhir' % (late_history(r)[0], len(late_history(r)[1])), help='Kosong bila faktur lunasnya kurang dari lima.')
 add_fact('account.move', 'reply_days', 'Balasan WhatsApp menunggu (hari)', 'days', compute=each(lambda r: days_since(r, waiting_reply(r).replied_at)), reads=(waiting_reply,), source=lambda r: waiting_reply(r),

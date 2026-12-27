@@ -22,6 +22,7 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 
 | Waktu | Yang baru |
 |:---|:---|
+| 27 Desember 2026, 19.04 WIB | **Penagihan yang lebih terarah.** Penunggak terlama tampil paling atas, faktur yang dipersoalkan bisa ditunda, dan pengingat yang sama tidak terkirim dua kali. [Panduan](docs/modul/keuangan.md#tindak-lanjut-piutang) |
 | 27 Desember 2026, 18.25 WIB | **Mutu di layar pindai, dan ramalan dari penjualan.** Pemeriksaan diisi tanpa pindah halaman, jadwal induk terisi dari rata-rata penjualan, dan order yang terkena perubahan resep diputuskan dulu. [Panduan](docs/barcode.md#pemeriksaan-mutu) |
 | 27 Desember 2026, 17.46 WIB | **Servis dan mutu tanpa ketik ulang.** Perbaikan dibuat dari tiket dengan garansi yang terisi sendiri, laporan teknisi menjadi PDF, dan 20 unit berseri diuji dalam satu tabel. [Panduan](docs/modul/penjualan-layanan.md#perbaikan-dari-tiket) |
 | 27 Desember 2026, 15.53 WIB | **Tutup buku per bulan dan kendali yang lebih rapat.** Bulan yang sudah dilaporkan bisa dikunci, penawaran untuk pelanggan yang menunggak bisa ditahan, dan pembelian yang dipecah kecil ikut terjaring. [Panduan](docs/modul/keuangan.md#penutupan-tahun-buku) |
@@ -31,7 +32,6 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 | 27 Desember 2026, 13.46 WIB | **Faktur terlambat tidak hilang dari rekap PPN.** Faktur yang tanggalnya jatuh di masa tertutup ditahan, dengan penjelasan apa yang bisa dilakukan. [Panduan](docs/pajak-indonesia.md) |
 | 27 Desember 2026, 13.20 WIB | **Tampilan baru dengan sembilan grafik.** Ringkasan, Insights, dan Laporan Penjualan lebih tegas, dan kartu Ringkasan bisa Anda susun sendiri. [Panduan](docs/dashboard.md) |
 | 27 Desember 2026, 12.09 WIB | **PO pelanggan dicocokkan dengan penawaran.** Barang, jumlah, dan harga yang berbeda tampil sebelum pesanan dikonfirmasi. Garansi juga terlihat di tiket. [Panduan](docs/modul/penjualan-layanan.md#cocokkan-po-pelanggan) |
-| 27 Desember 2026, 10.36 WIB | **Rekonsiliasi untuk dolar dan transfer gabungan.** Satu transfer untuk banyak faktur dikenali sendiri, dan kurs tampil sebelum divalidasi. [Panduan](docs/modul/keuangan.md#rekonsiliasi-bank) |
 
 **[Lihat semua pembaruan →](CHANGELOG.md)**
 

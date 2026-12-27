@@ -8,6 +8,10 @@
             <div t-if="this.state.fb.status" class="cbc_banner" t-att-class="'cbc_banner_' + this.state.fb.status">
                 <i class="oi" t-att-data-icon="this.state.fb.status === 'ok' ? 'check_circle' : (this.state.fb.status === 'warning' ? 'warning' : 'cancel')"/>
                 <span t-out="this.state.fb.message"/>
+                <t t-if="this.state.fb.status === 'unknown'">
+                    <button t-if="this.state.fb.ask" class="btn btn-light btn-sm" t-att-disabled="this.state.busy" t-on-click="this.requestBarcode">Minta Didaftarkan</button>
+                    <button class="btn btn-link btn-sm text-white ms-auto" title="Tutup" aria-label="Tutup" t-on-click="this.closeFeedback"><i class="oi" data-icon="close"/></button>
+                </t>
             </div>
 
             <!-- ========== LAYAR UTAMA ========== -->

@@ -174,6 +174,30 @@ class TestQuotation(SourcingCommon):
         self.assertEqual(order.state, 'purchase', 'DK-05: kutipan kedaluwarsa hanya peringatan, tidak memblokir')
         self.assertIn('Peringatan Product Intelligence', ' '.join(order.message_ids.mapped('body')))
 
+    def test_purchase_order_warns_below_moq(self):
+        product = self.make_product('Sensor MOQ')
+        line = {'product_tmpl_id': product.id, 'min_qty': 1.0, 'unit_price': 100.0, 'moq': 10.0, 'description_supplier': 'S-10'}
+        quotation = self.make_quotation(product=product, days=10, verify=True, lines=[line])
+        variant = product.product_variant_id.id
+        order = self.env['purchase.order'].create({'partner_id': self.supplier.id, 'order_line': [
+            (0, 0, {'product_id': variant, 'product_qty': qty, 'price_unit': 100.0}) for qty in (4, 3)]})
+        self.assertIn('dipesan 7', order.moq_note, 'baris barang yang sama dijumlahkan')
+        self.assertIn('10', order.moq_note)
+        order.order_line[0].product_qty = 7
+        self.assertFalse(order.moq_note)
+        order.order_line[0].product_qty = 4
+        order.partner_id = self.supplier2
+        self.assertFalse(order.moq_note, 'MOQ pemasok lain tidak berlaku')
+        order.partner_id = self.supplier
+        order.button_confirm()
+        self.assertEqual(order.state, 'purchase', 'hanya peringatan')
+        self.assertFalse(order.moq_note)
+        self.assertIn('minimal pesan', ' '.join(order.message_ids.mapped('body')))
+        internal(quotation).write({'valid_from_date': self.today - timedelta(days=30), 'valid_until_date': self.today - timedelta(days=2)})
+        quotation._sync_validity()
+        late = self.env['purchase.order'].create({'partner_id': self.supplier.id, 'order_line': [(0, 0, {'product_id': variant, 'product_qty': 1, 'price_unit': 100.0})]})
+        self.assertFalse(late.moq_note, 'kutipan yang sudah habis masanya tidak dipakai')
+
 
 @tagged('post_install', '-at_install', 'clickerp_pi_sourcing')
 class TestQuotationSmartFill(SourcingCommon):

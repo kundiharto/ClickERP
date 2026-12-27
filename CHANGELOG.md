@@ -8,6 +8,9 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Baru**
 
+- `19.04 WIB` · **Tunda penagihan satu faktur.** Faktur yang sedang dipersoalkan dilewati pengingat sampai tanggal yang Anda pilih, dan faktur lain milik pelanggan itu tetap ditagih. [Panduan](docs/modul/keuangan.md#tindak-lanjut-piutang)
+- `19.04 WIB` · **Minta kode didaftarkan dari layar pindai.** Kode yang tidak dikenal tetap terbaca, dan satu klik mengirim tugas ke orang yang bisa mendaftarkannya. Belum dicoba dengan pemindai sungguhan. [Panduan](docs/barcode.md)
+- `19.04 WIB` · **Peringatan pesanan di bawah minimal pemasok.** Order pembelian menyebut barang yang jumlahnya kurang dari MOQ di kutipan yang berlaku. Konfirmasinya tidak ditahan. [Panduan](docs/product-intelligence-sourcing.md)
 - `18.25 WIB` · **Pemeriksaan mutu diisi di layar pindai.** Saat **Validasi** diklik, pemeriksaan yang wajib langsung tampil di Barcode. Setelah terisi, validasinya berlanjut sendiri, dan barang yang gagal dikarantina dari situ juga. Belum dicoba dengan pemindai sungguhan. [Panduan](docs/barcode.md#pemeriksaan-mutu)
 - `18.25 WIB` · **Order yang terkena perubahan resep diputuskan dulu.** Sebelum ECO berlaku, order produksi dan pembelian yang masih terbuka tampil dalam satu daftar: lanjut dengan resep lama atau diperbarui. Yang sudah mulai tidak pernah diubah; pemegangnya mendapat tugas. Baru diuji dengan data contoh. [Panduan](docs/modul/manufaktur-mutu.md#perubahan-teknik-plm)
 - `18.25 WIB` · **Ramalan jadwal induk diusulkan dari penjualan.** Klik **Isi Usulan**, periksa rata-ratanya, lalu isi semua produk sekaligus. Angka yang Anda ketik tidak ditimpa, dan hasilnya bisa diurungkan. Musim dan promosi belum diperhitungkan. [Panduan](docs/modul/manufaktur-mutu.md#jadwal-induk-produksi)
@@ -41,6 +44,10 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Lebih baik**
 
+- `19.04 WIB` · **Daftar penagihan menunjukkan siapa yang didahulukan.** Satu baris per pelanggan dengan lama terlambat, totalnya, dan pengingat terakhirnya. Pengingat yang dikirim sendiri kini dihitung, jadi pelanggan tidak ditagih dua kali untuk tingkat yang sama. [Panduan](docs/modul/keuangan.md#tindak-lanjut-piutang)
+- `19.04 WIB` · **Persetujuan tidak lagi tersembunyi di bawah.** Di Pekerjaan Saya, permintaan masuk ke Hari ini, lalu Terlambat setelah satu hari kerja. [Panduan](docs/kelola-kerja/README.md)
+- `19.04 WIB` · **Layar kirim mengingatkan diskon yang belum diputuskan,** supaya penawaran tidak terkirim dengan harga lama tanpa sengaja. [Panduan](docs/modul/penjualan-layanan.md)
+- `19.04 WIB` · **Respons Pertama tiket dihitung dari balasan ke pelanggan,** bukan dari catatan internal. Tiket lama tidak diubah. [Panduan](docs/modul/penjualan-layanan.md#helpdesk)
 - `18.58 WIB` · **Semua kasus di Pusat Panduan sudah ditulis.** Dua belas yang terakhir antara lain promo WhatsApp dengan persetujuan orang kedua, memeriksa perubahan lewat AI, mengunci laporan penjualan dan nilai kinerja, serta mencari penyebab pesanan tersendat. Enam di antaranya memakai jalan sementara karena fiturnya belum ada, misalnya sewa alat, pesangon, dan pengingat kalibrasi pelanggan. Batasnya disebut di awal panduannya. [Panduan](docs/modul/fondasi.md#pusat-panduan)
 - `18.25 WIB` · **Semua peran bisa mengajukan cuti dan mencatat absensi sendiri.** Akun yang diimpor cukup diberi peran; haknya tidak perlu ditambahkan satu per satu. [Panduan](docs/IZIN_DAN_PERAN.md)
 - `18.25 WIB` · **Pengusul ECO tidak menyetujui usulannya sendiri** selama ada penyetuju lain. [Panduan](docs/modul/manufaktur-mutu.md#perubahan-teknik-plm)

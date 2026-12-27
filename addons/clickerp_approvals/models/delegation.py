@@ -168,7 +168,7 @@ class ApprovalDelegation(models.Model):
 class ApprovalApprover(models.Model):
     _inherit = 'clickerp.approval.approver'
 
-    _system_fields = {'status': 'new', 'delegated_by_id': False, 'delegation_id': False}
+    _system_fields = {'status': 'new', 'delegated_by_id': False, 'delegation_id': False, 'asked_at': False}
 
     delegation_id = fields.Many2one('clickerp.approval.delegation', 'Penggantian', readonly=True, copy=False, index='btree_not_null', ondelete='set null')
 

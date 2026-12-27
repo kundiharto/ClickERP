@@ -34,6 +34,7 @@ Ternyata harganya di bawah batas. Sales harus menarik ucapannya, atau perusahaan
 ## 5. Aturan & Guardrail di Balik Layar
 
 - **Harga lama tetap berlaku selama menunggu.** Itu termasuk baris yang tadinya langsung berlaku, karena satu pengajuan diputuskan sekaligus.
+- **Layar kirim mengingatkan.** Selama diskonnya menunggu, email dan WhatsApp menulis bahwa pesannya memakai harga lama. Anda tetap boleh mengirimnya.
 - **Mengubah isi penawaran membatalkan pengajuannya**, supaya yang disetujui sama dengan yang dikirim.
 - **Alasan "Menyamai harga pesaing" meminta rujukannya.** Tulis dari mana Anda tahu harga itu.
 - **Anda tidak melihat biaya atau labanya.** Yang tampil hanya boleh atau perlu persetujuan.
@@ -43,7 +44,7 @@ Ternyata harganya di bawah batas. Sales harus menarik ucapannya, atau perusahaan
 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
-| Penawaran terkirim dengan harga lama | **Kirim** diklik saat pengajuannya masih menunggu | Lihat pita di atas penawaran sebelum mengirim. Bila terlanjur, kabari pelanggan dan kirim lagi setelah disetujui |
+| Penawaran terkirim dengan harga lama | **Kirim** diklik saat pengajuannya masih menunggu | Baca peringatan kuning di layar kirim. Bila terlanjur, kabari pelanggan dan kirim lagi setelah disetujui |
 | Tombol **Ajukan Diskon** hilang | Masih ada pengajuan yang menunggu | Klik **Lihat Pengajuan** di pitanya |
 | Pengajuannya batal sendiri | Isi penawarannya diubah | Ajukan lagi dengan isi yang terbaru |
 | Ditolak | Harganya terlalu rendah | Baca **Catatan Keputusan**, lalu tawarkan jumlah, termin, atau barang pengganti |

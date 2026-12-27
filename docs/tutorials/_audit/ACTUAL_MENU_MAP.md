@@ -102,7 +102,7 @@ Bekerja di layar modul lain atau di belakang layar.
 | Pelanggan ▸ Produk | `/odoo/customer-products` | active | Akuntan, Manajer Keuangan, Direktur atau Pemilik, +1 | Baru, Verifikasi Teknis, Ajukan Tinjauan, Setujui Produk, Aktifkan Produk | `odoo/addons/account/views/product_view.xml:4` | Judul aplikasi di bilah atas: Penagihan. |
 | Pelanggan ▸ Pelanggan | `/odoo/customers` | active | Akuntan, Manajer Keuangan, Direktur atau Pemilik, +1 | Baru | `odoo/odoo/addons/base/views/res_partner_views.xml:13` | Judul aplikasi di bilah atas: Penagihan. |
 | Pelanggan ▸ Pembayaran Batch | `/odoo/action-clickerp_payment_batch.action_batch_payment_inbound` | active | Akuntan, Manajer Keuangan, Direktur atau Pemilik, +1 | Baru, Minta Persetujuan, Validasi, Cetak, Buat Ulang File Ekspor | `addons/clickerp_payment_batch/views/batch_views.xml:10` | Judul aplikasi di bilah atas: Penagihan. |
-| Pelanggan ▸ Tindak Lanjut | `/odoo/action-clickerp_account_followup.action_partner_followup` | active | Akuntan, Manajer Keuangan, Direktur atau Pemilik, +1 | Baru | `odoo/odoo/addons/base/views/res_partner_views.xml:13` | Judul aplikasi di bilah atas: Penagihan. |
+| Pelanggan ▸ Tindak Lanjut | `/odoo/action-clickerp_account_followup.action_partner_followup` | active | Akuntan, Manajer Keuangan, Direktur atau Pemilik, +1 | Baru, Proses Tindak Lanjut | `addons/clickerp_account_followup/views/followup_views.xml:109` | Judul aplikasi di bilah atas: Penagihan. |
 | Pelanggan ▸ Konfirmasi Order | `/odoo/action-clickerp_order_confirm.action_confirmation` | active | Akuntan, Manajer Keuangan, Administrator ClickERP | Baru, Buka Pesanan | `addons/clickerp_order_confirm/views/confirmation_views.xml:3` | Judul aplikasi di bilah atas: Penagihan. |
 | Vendor ▸ Biaya Impor | `/odoo/action-clickerp_landed_cost.action_landed_cost` | active | Akuntan, Manajer Keuangan, Administrator ClickERP | Baru, Bukukan ke Stok, Isi dari Analisis Biaya, Batalkan Draf, Batalkan Pembagian | `odoo/addons/stock_landed_costs/views/stock_landed_cost_views.xml:123` | Judul aplikasi di bilah atas: Penagihan. |
 | Vendor ▸ Tagihan | `/odoo/vendor-bills` | active | Akuntan, Manajer Keuangan, Direktur atau Pemilik, +1 | Baru, Rekam, Konfirmasi, Kirim, Cetak | `odoo/addons/account/views/account_move_views.xml:712` | Judul aplikasi di bilah atas: Penagihan. |
@@ -1141,13 +1141,13 @@ Bukan menu: halaman publik, unduhan, dan titik akhir yang dipanggil layar.
 | `/clickerp_help/onboarding` | http | user | `addons/clickerp_help/controllers/main.py:54` |
 | `/clickerp_help/friction` | http | user | `addons/clickerp_help/controllers/main.py:58` |
 | `/clickerp_help/feedback` | http | user | `addons/clickerp_help/controllers/main.py:62` |
-| `/helpdesk/<int:team_id>` | http | public | `addons/clickerp_helpdesk/controllers/main.py:36` |
-| `/helpdesk/<int:team_id>/submit` | http | public | `addons/clickerp_helpdesk/controllers/main.py:50` |
-| `/helpdesk/rate/<string:token>/<int:score>` | http | public | `addons/clickerp_helpdesk/controllers/main.py:69` |
-| `/helpdesk/rate/<string:token>` | http | public | `addons/clickerp_helpdesk/controllers/main.py:82` |
-| `/my/tickets` | http | user | `addons/clickerp_helpdesk/controllers/main.py:96` |
-| `/my/tickets/<int:ticket_id>` | http | user | `addons/clickerp_helpdesk/controllers/main.py:102` |
-| `/my/tickets/<int:ticket_id>/reply` | http | user | `addons/clickerp_helpdesk/controllers/main.py:118` |
+| `/my/tickets/<int:ticket_id>/close` | http | user | `addons/clickerp_helpdesk/controllers/main.py:128` |
+| `/my/tickets/<int:ticket_id>/close` | http | user | `addons/clickerp_helpdesk/controllers/main.py:128` |
+| `/my/tickets/<int:ticket_id>/close` | http | user | `addons/clickerp_helpdesk/controllers/main.py:128` |
+| `/my/tickets/<int:ticket_id>/close` | http | user | `addons/clickerp_helpdesk/controllers/main.py:128` |
+| `/my/tickets/<int:ticket_id>/close` | http | user | `addons/clickerp_helpdesk/controllers/main.py:128` |
+| `/my/tickets/<int:ticket_id>/close` | http | user | `addons/clickerp_helpdesk/controllers/main.py:128` |
+| `/my/tickets/<int:ticket_id>/close` | http | user | `addons/clickerp_helpdesk/controllers/main.py:128` |
 | `/my/tickets/<int:ticket_id>/close` | http | user | `addons/clickerp_helpdesk/controllers/main.py:128` |
 | `/knowledge/share/<string:token>` | http | public | `addons/clickerp_knowledge/controllers/main.py:21` |
 | `/my/knowledge/<int:article_id>` | http | user | `addons/clickerp_knowledge/controllers/main.py:29` |

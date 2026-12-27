@@ -73,8 +73,15 @@ class MyWork(models.AbstractModel):
     def _approvals(self):
         lines = self.env['clickerp.approval.approver'].sudo().search([('user_id', '=', self.env.uid), ('status', '=', 'pending'), ('request_id.state', '=', 'pending'),
                                                                       ('company_id', 'in', self.env.companies.ids)], order='id', limit=LIMIT)
-        return [self._item('approval', line.request_id.id, line.request_id.name, None, sub=line.request_id.category_id.name, chip=f'Diajukan {line.request_id.request_owner_id.name}',
+        return [self._item('approval', line.request_id.id, line.request_id.name, self._decide_by(line), sub=line.request_id.category_id.name, chip=f'Diajukan {line.request_id.request_owner_id.name}',
                            model='clickerp.approval.request', res_id=line.request_id.id) for line in lines]
+
+    def _decide_by(self, line):
+        """Persetujuan diputuskan hari ini. Terlambat bila sudah lewat satu hari kerja sejak giliran penyetuju ini."""
+        today = fields.Date.context_today(self)
+        due = self._local_day(line.asked_at or line.request_id.create_date)
+        due += timedelta(days={4: 3, 5: 2}.get(due.weekday(), 1))       # Jumat dan Sabtu ditunggu sampai Senin
+        return due if due < today else today
 
     def _documents(self, taken):
         """Dokumen yang sedang menunggu pengguna ini. Diisi `clickerp_roles`; `taken` berisi dokumen yang sudah diwakili tugas atau aktivitas."""

@@ -1,3 +1,15 @@
+# PR_TERAKHIR — Penagihan yang lebih terarah dan lima perbaikan harian
+
+- **Penagihan (`clickerp_account_followup`).** Daftar Tindak Lanjut berisi satu baris per pelanggan, dari yang paling lama terlambat. **Kirim Pengingat** dihitung sebagai tingkatnya. **Tunda Penagihan** mengeluarkan satu faktur dari pengingat email, WhatsApp, dan Insights sampai tanggal tertentu; hanya Akuntan yang bisa, dengan alasan.
+- **Barcode (`clickerp_barcode`).** Kode tidak dikenal tetap tampil sampai pindaian berikutnya. **Minta Didaftarkan** membuat satu tugas untuk orang yang boleh mengubah produk. Pengaturan baru: **Penerima Kode Tak Dikenal**.
+- **Pekerjaan Saya (`clickerp_project`, `clickerp_approvals`).** Persetujuan masuk ke Hari ini, lalu Terlambat setelah satu hari kerja sejak giliran penyetujunya. Permintaan lama memakai waktu dibuatnya.
+- **Penawaran (`clickerp_quotation`).** Layar kirim email dan WhatsApp mengingatkan diskon yang belum diputuskan. Pengirimannya tidak ditahan.
+- **Pembelian (`clickerp_pi_sourcing`).** Order di bawah MOQ kutipan yang berlaku diperingatkan, dan peringatannya tercatat saat dikonfirmasi.
+- **Helpdesk (`clickerp_helpdesk`).** Respons Pertama hanya dihitung dari balasan yang sampai ke pelanggan. Waktu di tiket lama tidak diubah.
+- **Hasil tes:** 494 tes modul terkait di database baru: 493 lulus. Satu butuh metode pembayaran yang belum ada di sana, dan lulus di salinan data. Ditambah 77 tes peran, bantuan, dan penagihan: semuanya lulus.
+- **Dicoba di layar** dengan salinan data 210 penunggak: daftar penagihan, pengingat, penundaan, dan **Pekerjaan Saya** sebagai Akuntan; barcode di ukuran ponsel sebagai petugas gudang; kirim penawaran sebagai penjual; order di bawah MOQ sebagai pembeli.
+- **Belum diuji:** pemindai sungguhan, pengiriman email sungguhan, dan lebih dari satu perusahaan di layar. Hari libur nasional masih dihitung sebagai hari kerja di tenggat persetujuan.
+- **Pemasangan:** cadangkan database, lalu `-u clickerp_approvals,clickerp_helpdesk,clickerp_project,clickerp_account_followup,clickerp_barcode,clickerp_quotation,clickerp_pi_sourcing,clickerp_wa_marketing,clickerp_roles,clickerp_help`, dan mulai ulang server.
 # PR_TERAKHIR — Dua belas panduan terakhir
 
 - **Pusat Panduan (`clickerp_help`)** kini memuat semua 126 kasus. Yang baru: SLP-L3-02, QCK-L3-03, QCK-L4-02, ITM-L4-01 sampai 03, HRG-L3-03, MGT-L4-03, 05, 06, 07, dan 09.

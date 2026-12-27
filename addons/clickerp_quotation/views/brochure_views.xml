@@ -6,6 +6,7 @@
         <field name="inherit_id" ref="clickerp_quotation.view_mail_composer_form"/>
         <field name="arch" type="xml">
             <xpath expr="/form/group[1]" position="before">
+                <div class="alert alert-warning py-2 mb-2" role="status" invisible="not discount_note"><field name="discount_note" readonly="1" nolabel="1"/></div>
                 <div class="alert alert-warning py-2 mb-2" role="status" invisible="not brochure_note"><field name="brochure_note" readonly="1" nolabel="1"/></div>
             </xpath>
         </field>

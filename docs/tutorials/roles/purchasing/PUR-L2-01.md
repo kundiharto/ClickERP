@@ -31,11 +31,12 @@ last_verified_at: "2026-12-27"
 friction_level: moderate
 current_step_count: 7
 automation_potential: partial
-friction_refs: [FRIC-PO-01, FRIC-PO-02]
+friction_refs: [FRIC-PO-01]
 key_buttons: ["Verifikasi", "Buat Revisi", "Tarik"]
 evidence_files:
   - addons/clickerp_pi_sourcing/models/quotation.py
   - addons/clickerp_pi_sourcing/models/quotation_parser.py
+  - addons/clickerp_pi_sourcing/models/integration.py
 ---
 
 ## 1. Kartu Identitas
@@ -67,7 +68,7 @@ Pesanan berikutnya 25 unit, dan tetap dibeli dengan harga satuan. Selisihnya rib
 4. Isi **MOQ (minimal pesan)**, **Lead Time (hari)**, dan **Berlaku Sampai**.
 5. Bandingkan setiap baris dengan dokumen pemasoknya, lalu centang **Sudah Saya Periksa**.
 6. Klik **Verifikasi**. Harganya mulai dipakai selama masa berlakunya.
-7. Saat memesan, buat **Permintaan Penawaran** ke pemasok itu. Isi jumlahnya, lalu pastikan harganya sesuai tingkatnya dan jumlahnya tidak di bawah MOQ.
+7. Saat memesan, buat **Permintaan Penawaran** ke pemasok itu. Isi jumlahnya, lalu pastikan harganya sesuai tingkatnya. Bila jumlahnya di bawah MOQ, peringatan kuning tampil di atas pesanannya.
 
 > **Estafet ke Penjualan:** sebutkan pada jumlah berapa harganya turun. Sales sering bisa mengajak pelanggan menambah beberapa unit untuk mencapai tingkat berikutnya.
 
@@ -75,6 +76,7 @@ Pesanan berikutnya 25 unit, dan tetap dibeli dengan harga satuan. Selisihnya rib
 
 - **Jumlah Minimal berbeda dari MOQ.** Yang pertama menentukan harga mana yang berlaku, yang kedua batas pesanan terkecil yang diterima pemasok.
 - **Harga dipilih sendiri dari jumlah pesanan.** Untuk tingkat 1, 10, dan 50, pesanan 10 unit memakai harga tingkat 10.
+- **Pesanan di bawah MOQ diperingatkan, tidak ditahan.** Barang yang sama di beberapa baris dijumlahkan dulu. Bila tetap dikonfirmasi, peringatannya tercatat di riwayat pesanan. Hanya kutipan yang masih berlaku yang dipakai.
 - **Kutipan terkunci setelah diverifikasi.** Untuk harga baru, klik **Buat Revisi**, supaya harga lamanya tetap bisa ditelusuri.
 - **Harga berhenti dipakai setelah masa berlakunya lewat.**
 - **Sales tidak melihat harga beli.**
@@ -84,7 +86,7 @@ Pesanan berikutnya 25 unit, dan tetap dibeli dengan harga satuan. Selisihnya rib
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
 | Pesanan memakai harga satuan | Tingkat harganya belum dicatat, atau kutipannya belum diverifikasi | Lengkapi kutipannya, klik **Verifikasi**, lalu periksa lagi pesanannya |
-| Pemasok menolak jumlah pesanannya | Jumlahnya di bawah MOQ | Lihat MOQ di kutipannya sebelum mengirim pesanan |
+| Pemasok menolak jumlah pesanannya | Jumlahnya di bawah MOQ | Baca peringatan kuning di pesanannya, lalu tambah jumlahnya atau tanyakan dulu ke pemasok |
 | Produknya tidak ada di pilihan | Barang baru | Ajukan dulu lewat Kandidat Produk |
 | Harganya salah ketik dan sudah diverifikasi | Kutipannya terkunci | Klik **Buat Revisi**, perbaiki, lalu verifikasi lagi |
 | Pemasok membatalkan penawarannya | Stok atau kursnya berubah | Klik **Tarik** dan tulis alasannya |

@@ -467,3 +467,10 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 
 - **Pusat Panduan ✅** Semua 126 kasus sudah ditulis. Enam di antaranya memakai jalan sementara dan menyebut batasnya.
 - **Pelajaran:** kasus yang fiturnya belum ada tetap bisa berguna bila jalan sementaranya dicoba dulu dengan hak tiap peran, dan judulnya tidak menjanjikan lebih dari hasilnya.
+
+## 2026-12-27 — Paket pertama prioritas sedang, branch `feat/prioritas-sedang-1`
+
+- **Penagihan ✅** Satu baris per pelanggan, dari yang paling lama terlambat. Pengingat manual dihitung sebagai tingkatnya, dan satu faktur bisa ditunda dengan alasan.
+- **Pekerjaan harian ✅** Kode barcode yang tidak dikenal bisa diminta didaftarkan, persetujuan punya tenggat, dan order di bawah MOQ diperingatkan.
+- **Pelayanan ✅** Respons Pertama tidak lagi dihitung dari catatan internal, dan pengirim penawaran diingatkan bila diskonnya belum diputuskan.
+- **Pelajaran:** pembeli tidak boleh mengubah produk, jadi permintaan mendaftarkan barcode harus dikirim ke orang yang izinnya cukup, bukan otomatis ke pembuat order.

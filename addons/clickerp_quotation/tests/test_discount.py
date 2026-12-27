@@ -464,3 +464,17 @@ class TestDiscount(PricingCommon):
         order = self.confirmed()
         order.order_line.price_unit = self.floor * 0.5
         self.assertEqual(order.order_line.price_unit, self.floor * 0.5)
+
+    # ------------------------------------------------------------------ pengirim tahu diskonnya belum diputuskan
+    def test_sender_is_told_about_pending_discount(self):
+        Compose = self.env['mail.compose.message'].with_user(self.seller)
+
+        def note():
+            return Compose.create({'model': 'sale.order', 'res_ids': repr(self.order.ids), 'composition_mode': 'comment'}).discount_note
+        self.assertFalse(note())
+        request = self.ask(price=self.floor * 0.97)
+        self.assertEqual(request.state, 'pending')
+        self.assertIn('harga lama', note())
+        self.assertFalse(Compose.create({'model': 'res.partner', 'res_ids': repr(self.partner.ids), 'composition_mode': 'comment'}).discount_note)
+        wizard = self.env['clickerp.wa.composer'].browse(self.env['clickerp.wa.composer'].action_open('sale.order', self.order.id)['res_id'])
+        self.assertIn('harga lama', wizard.warning)

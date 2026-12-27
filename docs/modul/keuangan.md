@@ -172,13 +172,16 @@ Bawaannya mati. Administrator menyalakan **Tutup Bulan** di **Pengaturan ▸ Pen
 **Cara memakai**
 
 1. Atur tingkat pengingatnya.
-2. Buka pelanggan yang menunggak, lalu klik **Kirim Pengingat**.
-3. Untuk banyak pelanggan, pakai **Proses Tindak Lanjut**.
+2. Buka **Tindak Lanjut**. Tiap pelanggan satu baris, lengkap dengan lama terlambat, totalnya, dan pengingat terakhirnya. Yang paling lama ada di atas.
+3. Centang pelanggannya, lalu klik **Proses Tindak Lanjut**. Untuk satu pelanggan, klik **Kirim Pengingat** di barisnya.
+4. Faktur yang sedang dipersoalkan: buka fakturnya, lalu klik **Tunda Penagihan**.
 
 **Kemampuan**
 
 - Email dan aktivitas per tingkat
 - Proses massal
+- Tunda satu faktur sampai tanggal tertentu, dengan alasan. Email, WhatsApp, dan saran Insights melewatinya, sedangkan faktur lain milik pelanggan itu tetap ditagih. Lihat semuanya dengan saringan **Penagihan Ditunda** di daftar faktur. Hanya Akuntan yang bisa menundanya.
+- **Kirim Pengingat** dihitung sebagai tingkatnya, jadi tingkat yang sama tidak terkirim lagi. Tanggal janji yang sudah diisi tidak berubah.
 - Penjadwalan otomatis. Tiap tingkat dikirim sekali. Setelah tingkat terakhir, pelanggannya tetap di daftar **Memerlukan Tindak Lanjut** untuk ditindak orang; isi **Pengingat Berikutnya** bila ingin mengirimnya lagi.
 - Beberapa perusahaan. Tiap perusahaan menagih fakturnya sendiri, dengan tingkat, jadwal, dan surat masing-masing. Daftar **Memerlukan Tindak Lanjut** mengikuti perusahaan yang sedang aktif. Faktur cabang ditagih induknya, kecuali pengingatnya dinyalakan di cabang itu.
 
