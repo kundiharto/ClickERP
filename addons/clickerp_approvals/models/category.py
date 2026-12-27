@@ -76,7 +76,8 @@ class ApprovalCategory(models.Model):
     def _superiors(self, user, company):
         """Atasan `user` dari yang terdekat ke atas. Yang tidak bisa memutuskan (tanpa akun aktif, atau tanpa akses ke perusahaannya) dilewati."""
         user = user.sudo()
-        employee = user.with_company(company).employee_id or user.employee_ids[:1]
+        employee = user.with_company(company).employee_id or user.employee_ids[:1] or self.env['hr.employee'].sudo().with_context(active_test=False).search(
+            [('user_id', '=', user.id)], order='active desc, id desc', limit=1)      # yang sudah keluar masih tercatat atasannya
         found, seen = self.env['res.users'].sudo(), employee
         while employee.parent_id and employee.parent_id not in seen:
             employee = employee.parent_id
@@ -88,12 +89,12 @@ class ApprovalCategory(models.Model):
 
     def _approvers_for(self, owner, applicants, company):
         """Isian baris penyetuju: atasan pengaju (bila diatur), lalu daftar kategorinya. Penyetuju yang ikut mengajukan digantikan atasannya;
-        tanpa atasan, ia memutuskan sendiri. `applicants`: pemilik permintaan beserta pembuatnya."""
+        tanpa atasan, ia memutuskan sendiri. Penyetuju yang akunnya sudah nonaktif juga digantikan atasannya. `applicants`: pemilik permintaan beserta pembuatnya."""
         self.ensure_one()
         rows, found = [], {}
         if self.manager_approval and owner:
-            manager = owner.sudo().employee_id.parent_id.user_id
-            if manager and manager != owner:
+            manager = self._superiors(owner, company)[:1]
+            if manager:
                 rows.append({'user_id': manager.id, 'required': True, 'sequence': 0})
         rows += [{'user_id': line.user_id.id, 'required': line.required, 'sequence': line.sequence} for line in self.approver_ids]
         for row in rows:
@@ -101,9 +102,16 @@ class ApprovalCategory(models.Model):
             if user in applicants:
                 above = self._superiors(user, company)
                 row['user_id'] = ((above - applicants)[:1] or above[:1] or user).id
+            elif not user.sudo().active:
+                row['user_id'] = ((self._superiors(user, company) - applicants)[:1] or user).id
             same = found.setdefault(row['user_id'], row)
             same['required'] = same['required'] or row['required']
         return list(found.values())
+
+    def _lacks_superior(self, owner, company):
+        """Atasannya wajib menyetujui, tetapi belum tercatat atau sudah tidak aktif. Pimpinan yang memang tidak punya atasan tidak ikut ditahan."""
+        employee = owner.sudo().with_company(company).employee_id
+        return bool(self.manager_approval and employee and not employee.child_ids and not self._superiors(owner, company))
 
     def _ensure_sequence(self):
         for rec in self:

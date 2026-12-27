@@ -189,7 +189,17 @@ class ApprovalApprover(models.Model):
             if person:
                 line._assign(person, delegation)
 
-    def _assign(self, user, delegation):
+    def _hand_over(self, candidates, reason):
+        """Serahkan ke orang pertama yang boleh memutuskan permintaan ini. False: tidak ada yang bisa, jadi barisnya tidak berubah."""
+        self.ensure_one()
+        request = self.request_id
+        taken = request.approver_ids.user_id | request._applicants()
+        person = next((u for u in candidates if u.active and not u.share and u not in taken and request.company_id in u.company_ids), None)
+        if person:
+            self._assign(person, self.env['clickerp.approval.delegation'], reason)
+        return bool(person)
+
+    def _assign(self, user, delegation, reason=None):
         self.ensure_one()
         request, before = self.request_id, self.user_id
         if user == before or user in (request.approver_ids - self).user_id:
@@ -204,7 +214,7 @@ class ApprovalApprover(models.Model):
             request.message_post(body=self.env._('%(user)s memutuskan mewakili %(original)s sampai %(date)s. Alasan: %(reason)s', user=user.name, original=original.name,
                                                  date=format_date(self.env, delegation.date_to), reason=delegation.reason))
         else:
-            request.message_post(body=self.env._('Persetujuan kembali ke %s.', user.name))
+            request.message_post(body=reason or self.env._('Persetujuan kembali ke %s.', user.name))
 
 
 class ApprovalCategory(models.Model):

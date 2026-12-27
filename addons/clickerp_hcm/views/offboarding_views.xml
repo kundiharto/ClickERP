@@ -7,8 +7,9 @@
             <form string="Keluar Kerja">
                 <header>
                     <button name="action_next" type="object" string="Lanjut" class="btn-primary" invisible="state != 'draft' or step == 'review'"/>
-                    <button name="action_schedule" type="object" string="Jadwalkan Keluar" class="btn-primary" invisible="state != 'draft' or step != 'review'"
-                            confirm="Akun masuknya akan berakhir sesudah hari terakhir. Lanjutkan?"/>
+                    <button name="action_schedule" type="object" string="Jadwalkan Keluar" class="btn-primary" invisible="state != 'draft' or step != 'review' or is_late"
+                            confirm="Akun masuknya berakhir sesudah hari terakhir, dan pekerjaan yang masih Belum ikut berpindah ke penerimanya saat itu. Lanjutkan?"/>
+                    <button name="action_finish_late" type="object" string="Alihkan dan Selesaikan" class="btn-primary" invisible="not is_late or step != 'review'"/>
                     <button name="action_previous" type="object" string="Kembali" invisible="state != 'draft' or step == 'impact'"/>
                     <button name="action_scan" type="object" string="Pindai Ulang" invisible="state not in ('draft', 'scheduled') or not scanned"/>
                     <button name="action_cancel" type="object" string="Batalkan" invisible="state not in ('draft', 'scheduled') or not id" confirm="Rencana keluar ini dibatalkan. Pekerjaan yang sudah dialihkan tidak dikembalikan. Lanjutkan?"/>
@@ -16,26 +17,26 @@
                 </header>
                 <sheet>
                     <field name="step" widget="statusbar" readonly="1" class="mb-3" invisible="state != 'draft'"/>
-                    <field name="scanned" invisible="1"/><field name="open_impacts" invisible="1"/>
+                    <field name="is_late" invisible="1"/><field name="scanned" invisible="1"/><field name="open_impacts" invisible="1"/><field name="any_moved" invisible="1"/>
                     <group>
                         <group><field name="employee_id" readonly="state != 'draft'" options="{'no_create': True}"/><field name="reason_id" readonly="state != 'draft'" options="{'no_create': True}"/>
                             <field name="successor_id" options="{'no_create': True}"/></group>
                         <group><field name="notice_date" readonly="state != 'draft'"/><field name="last_day" readonly="state != 'draft'"/><field name="blocker" invisible="not blocker"/></group>
                     </group>
-                    <div invisible="state == 'draft' and step not in ('impact', 'handover', 'review')">
+                    <div invisible="not scanned or state == 'draft' and step not in ('impact', 'handover', 'review')">
                         <div class="o_horizontal_separator mt-4 mb-2 fw-bold">Pekerjaan yang Ditinggalkan</div>
                         <button name="action_transfer_all" type="object" string="Alihkan Semua yang Belum" class="btn-secondary mb-2" invisible="step == 'impact' or not open_impacts or state not in ('draft', 'scheduled')"/>
                         <field name="impact_ids" readonly="state not in ('draft', 'scheduled')">
                             <list editable="bottom" create="0" delete="0" decoration-muted="status == 'unavailable' or not count">
                                 <field name="res_model" column_invisible="1"/><field name="owner_field" column_invisible="1"/><field name="status" column_invisible="1"/><field name="critical" column_invisible="1"/>
-                                <field name="label" width="260px" decoration-danger="critical and count"/>
-                                <field name="count" width="70px" invisible="status == 'unavailable'"/><field name="status" widget="badge" invisible="status == 'available'" string=" "/>
-                                <field name="note" optional="show"/><field name="moved" optional="hide"/>
-                                <field name="successor_id" readonly="not owner_field or decision != 'pending'" options="{'no_create': True}"/>
-                                <field name="decision" widget="badge" decoration-success="decision == 'done'" invisible="not count and decision == 'pending'"/>
-                                <button name="action_open" type="object" string="Lihat" invisible="not count"/>
-                                <button name="action_transfer" type="object" string="Alihkan" invisible="not count or not owner_field or decision != 'pending'"/>
-                                <button name="action_keep" type="object" string="Biarkan" invisible="not count or decision != 'pending'"/>
+                                <field name="label" width="205px" decoration-danger="critical and count"/>
+                                <field name="count" width="62px" invisible="status == 'unavailable'"/><field name="moved" width="85px" invisible="not moved" column_invisible="not parent.any_moved"/>
+                                <field name="note" optional="show"/>
+                                <field name="successor_id" width="125px" invisible="not owner_field or not count" readonly="not owner_field or decision != 'pending'" options="{'no_create': True}"/>
+                                <field name="decision" widget="badge" width="82px" decoration-success="decision == 'done'" invisible="not count and decision == 'pending'"/>
+                                <button name="action_open" type="object" string="Lihat" width="50px" invisible="not count"/>
+                                <button name="action_transfer" type="object" string="Alihkan" width="62px" invisible="not count or not owner_field or decision != 'pending'"/>
+                                <button name="action_keep" type="object" string="Biarkan" width="65px" invisible="not count or decision != 'pending'"/>
                             </list>
                         </field>
                     </div>
@@ -48,7 +49,7 @@
                         </field>
                         <div class="o_horizontal_separator mt-4 mb-2 fw-bold">Akses</div>
                         <group><field name="user_id"/><field name="user_active" invisible="not user_id"/></group>
-                        <p class="text-muted" invisible="not user_id">Akun ini berhenti sehari sesudah hari terakhir, walau asetnya belum kembali.</p>
+                        <p class="text-muted" invisible="not user_id or is_late">Akun ini berhenti sehari sesudah hari terakhir, walau asetnya belum kembali.</p>
                     </div>
                     <field name="note" placeholder="Catatan untuk bagian SDM"/>
                 </sheet>

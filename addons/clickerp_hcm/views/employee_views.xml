@@ -19,6 +19,7 @@
                     <field name="hcm_document_alert" invisible="1"/>
                     <button name="action_hcm_documents" type="object" class="btn btn-link p-0 text-danger" invisible="not hcm_document_alert"><field name="hcm_document_alert" class="oe_inline"/> dokumen perlu diurus</button>
                     <button name="action_hcm_offboarding" type="object" string="Proses Keluar" class="btn btn-link p-0 ms-auto" invisible="not active"/>
+                    <button name="action_hcm_offboarding" type="object" string="Serah Terima Susulan" class="btn btn-link p-0 ms-auto" invisible="active"/>
                 </div>
             </xpath>
             <xpath expr="//field[@name='contract_date_end']/ancestor::div[@name='contract_dates']" position="after">

@@ -79,7 +79,7 @@
                         <page string="Keluar Kerja" name="offboarding">
                             <group>
                                 <group><field name="asset_rule" widget="radio"/><field name="impact_rule" widget="radio"/></group>
-                                <group><field name="offboarding_days"/></group>
+                                <group><field name="offboarding_days"/><field name="final_handover"/></group>
                             </group>
                         </page>
                     </notebook>
@@ -139,7 +139,7 @@
                 <div name="step_offboarding" invisible="setup_step != 'offboarding'">
                     <h3>Apa yang terjadi saat karyawan keluar?</h3>
                     <p class="text-muted">Akses akun selalu berakhir pada harinya. Yang diatur di sini hanya kapan prosesnya boleh dianggap selesai.</p>
-                    <group><field name="asset_rule" widget="radio"/><field name="impact_rule" widget="radio"/><field name="offboarding_days"/></group>
+                    <group><field name="asset_rule" widget="radio"/><field name="impact_rule" widget="radio"/><field name="offboarding_days"/><field name="final_handover"/></group>
                 </div>
                 <div name="step_done" invisible="setup_step != 'done'">
                     <h3>Sudah sesuai?</h3>

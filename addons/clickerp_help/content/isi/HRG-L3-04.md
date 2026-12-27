@@ -17,7 +17,7 @@ Semuanya tercatat atas nama akun yang sudah mati, jadi tidak muncul di daftar ke
 ## 3. Latihan Langsung di Data Sandbox 2026
 
 1. Buka **Karyawan ▸ Masuk dan Keluar ▸ Keluar Kerja**, lalu buka satu rencana.
-2. Baca daftar **Pekerjaan yang Ditinggalkan**. Yang jumlahnya nol tampil pudar.
+2. Baca daftar **Pekerjaan yang Ditinggalkan**. Yang masih harus diurus berada di atas, dan yang jumlahnya nol tampil pudar di bawahnya.
 
 Rencana yang masih **Disiapkan** belum mengubah apa pun pada karyawannya. Jangan mengklik **Jadwalkan Keluar** dari latihan ini.
 
@@ -25,16 +25,20 @@ Rencana yang masih **Disiapkan** belum mengubah apa pun pada karyawannya. Jangan
 
 1. Buka data karyawannya, lalu klik **Proses Keluar**.
 2. Isi alasan, hari terakhir, dan penerima serah terimanya. Klik **Lanjut**.
-3. Periksa pekerjaan yang ditemukan. Klik **Alihkan** per baris, **Biarkan** bila memang tidak perlu, atau **Alihkan Semua yang Belum**.
+3. Periksa pekerjaan yang ditemukan. Isi **Dialihkan ke** bila penerimanya berbeda, dan klik **Biarkan** bila memang tidak perlu dipindah. Klik **Alihkan** hanya untuk yang harus berpindah hari ini.
 4. Klik **Lanjut**. Periksa aset yang masih dipegang dan akun yang akan berakhir.
-5. Klik **Lanjut**, tinjau semuanya, lalu klik **Jadwalkan Keluar**.
+5. Klik **Lanjut**, tinjau semuanya, lalu klik **Jadwalkan Keluar**. Yang masih **Belum** berpindah sendiri pada hari terakhirnya.
 6. Saat asetnya kembali, buka **Karyawan ▸ Berkas dan Aset ▸ Serah Terima Aset**. Isi kondisinya, lalu klik **Catat Kembali**.
-7. Menjelang hari terakhir, klik **Pindai Ulang** untuk melihat pekerjaan yang baru muncul.
+7. Sesudah hari terakhir, buka lagi rencananya. Bila masih ada baris **Belum**, baca keterangannya dan pilih penerima lain.
 
-> **Estafet ke Penerima:** pekerjaan yang dialihkan langsung berpindah ke namanya. Minta karyawan yang keluar menjelaskan yang masih berjalan sebelum hari terakhirnya.
+> **Estafet ke Penerima:** ia mendapat satu tugas berisi jumlah dan yang harus didahulukan. Minta karyawan yang keluar menjelaskan yang masih berjalan sebelum hari terakhirnya.
 
 ## 5. Aturan & Guardrail di Balik Layar
 
+- **Pekerjaan yang baru masuk ikut berpindah** pada hari terakhir, tepat sebelum akunnya ditutup. Bisa dimatikan di **Kebijakan SDM** lewat **Alihkan Sisanya pada Hari Terakhir**.
+- **Penerimanya tidak dibanjiri email.** Ribuan pelanggan pun menjadi satu tugas.
+- **Akhir Kerja Sama** di menu tiga titik membuka halaman yang sama, jadi tidak ada jalan yang melewati serah terima.
+- **Mengarsipkan langsung pun tidak menghilangkan pekerjaan.** Kegiatan, persetujuan yang menunggu, dan bawahannya naik ke atasannya. Pelanggan dan dokumen tetap menunggu keputusan Anda, dan HR diingatkan di Insights.
 - **Akun masuknya berhenti sehari sesudah hari terakhir**, walaupun asetnya belum kembali.
 - **Aset yang belum kembali menahan penyelesaian**, bukan menahan penutupan akun. Manajer SDM boleh melepasnya dengan menulis alasan.
 - **Pekerjaan yang jumlahnya tidak diketahui ditulis Tidak Tersedia**, bukan nol. Percakapan WhatsApp termasuk di sini dan perlu diperiksa di OmniCRM.
@@ -46,7 +50,8 @@ Rencana yang masih **Disiapkan** belum mengubah apa pun pada karyawannya. Jangan
 |---|---|---|
 | Orangnya batal keluar | Rencananya sudah dijadwalkan | Klik **Batalkan**. Pekerjaan yang sudah dialihkan perlu dikembalikan sendiri |
 | Statusnya tidak juga **Selesai** | Masih ada aset yang dipegang | Catat pengembaliannya, atau minta Manajer SDM melepasnya |
-| Penerimanya juga keluar | Penerusnya salah pilih | Buat rencana keluar untuk penerimanya dan alihkan lagi |
+| Penerimanya juga keluar | Penerusnya salah pilih | Pada hari terakhir, sisanya otomatis ke atasannya. Yang sudah berpindah: buat rencana keluar untuk penerimanya |
+| Orangnya sudah diarsipkan sebelum serah terima | Akunnya dihentikan mendadak | Buka datanya, klik **Serah Terima Susulan**, lalu **Alihkan dan Selesaikan** di langkah terakhir |
 
 ## 7. Checklist Selesai dengan Benar
 

@@ -234,8 +234,39 @@ class HrEmployee(models.Model):
 
     def action_hcm_offboarding(self):
         self.ensure_one()
-        record = self.env['hcm.offboarding'].search([('employee_id', '=', self.id), ('state', 'in', ('draft', 'scheduled'))], limit=1)
-        return self._hcm_action(self.env._('Keluar Kerja'), 'hcm.offboarding', view_mode='form', res_id=record.id)
+        record, person = self.env['hcm.offboarding'].search([('employee_id', '=', self.id), ('state', 'in', ('draft', 'scheduled'))], limit=1), self.sudo()
+        action = self._hcm_action(self.env._('Keluar Kerja'), 'hcm.offboarding', view_mode='form', res_id=record.id)
+        end = person.contract_date_end or not person.active and person.departure_id.departure_date       # hari terakhirnya sudah tercatat
+        if not record and end and end < fields.Date.context_today(self):
+            action['context'] = {**action['context'], 'default_dismissal_date': end}
+        return action
+
+    def action_new_departure(self):
+        """“Akhir Kerja Sama” membuka proses yang sama, supaya pekerjaannya tidak tertinggal."""
+        self.ensure_one()
+        if self.departure_id and not self.env['hcm.offboarding'].search_count([('employee_id', '=', self.id), ('state', 'in', ('draft', 'scheduled'))]):
+            return super().action_new_departure()
+        return {**self.action_hcm_offboarding(), 'views': [(False, 'form')]}
+
+    def _hcm_superior(self, without=None, with_account=False):
+        """Atasan terdekat yang masih bekerja. `without`: yang ikut keluar bersamaan."""
+        self.ensure_one()
+        person, seen, gone = self.sudo(), self.sudo(), (without or self.browse()).sudo()
+        while person.parent_id and person.parent_id not in seen:
+            person = person.parent_id
+            seen |= person
+            if person.active and person not in gone and (not with_account or person.user_id.active):
+                return person.sudo(self.env.su)
+        return self.browse()
+
+    def action_archive(self):
+        """Bawahannya naik ke atasan di atasnya, bukan kehilangan atasan."""
+        leaving = self.filtered('active')
+        for person in leaving:
+            heir = person._hcm_superior(without=leaving)
+            if heir:
+                (self.env['hr.employee'].sudo().search([('parent_id', '=', person.id)]) - leaving.sudo() - heir.sudo()).write({'parent_id': heir.id})
+        return super().action_archive()
 
     def action_hcm_bank_change(self):
         self.ensure_one()

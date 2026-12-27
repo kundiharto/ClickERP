@@ -34,6 +34,7 @@ Cukup sampai di sana. **Setujui** dan **Tolak** langsung berlaku pada dokumennya
 ## 5. Aturan & Guardrail di Balik Layar
 
 - **Satu penolakan menolak seluruh permintaan**, walaupun penyetuju lain sudah setuju.
+- **Permintaan yang menunggu orang yang sudah keluar naik ke atasannya.** Karena itu permintaan orang lain bisa muncul di daftar Anda, dengan alasannya tertulis di riwayat.
 - **Permintaan Anda sendiri diputuskan atasan Anda** bila ia juga penyetujunya. Bila tidak ada, Anda memutuskan sendiri dan riwayatnya menandainya.
 - **Isi dokumen yang berubah setelah disetujui perlu disetujui lagi.** Persetujuan lama tidak terbawa ke nilai yang baru.
 - **Permintaan tampil di kelompok Hari ini.** Setelah lewat satu hari kerja sejak giliran Anda, barisnya pindah ke **Terlambat**. Sabtu dan Minggu tidak dihitung; hari libur nasional masih dihitung.

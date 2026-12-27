@@ -653,7 +653,11 @@
    }
   },
   "clickerp_website_crm": {
-   "name": "Permintaan dari Situs"
+   "name": "Permintaan dari Situs",
+   "chapter": {
+    "title": "Prospek dan CRM",
+    "url": "https://kundiharto.github.io/ClickERP/aplikasi/crm/"
+   }
   },
   "contacts": {
    "name": "Kontak",
@@ -6181,7 +6185,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Buat satu akun latihan. Jangan mencoba langkah ini pada akun yang sedang dipakai.",
-   "last_verified_at": "2026-12-26",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Pengaturan ▸ User & Perusahaan ▸ User",
     "AI ▸ Aplikasi Tersambung",
@@ -6210,15 +6214,12 @@
     }
    ],
    "friction": {
-    "friction_level": "moderate",
+    "friction_level": "smooth",
     "current_step_count": 6,
     "automation_potential": "partial",
-    "friction_refs": [
-     "FRIC-ACT-01",
-     "FRIC-APV-03"
-    ]
+    "friction_refs": []
    },
-   "searchable_text": "itm l3 03 mencabut akses karyawan pada hari terakhirnya orangnya sudah keluar tetapi akun aplikasi ai dan otomasi atas namanya belum tentu berhenti tutup semua pintu masuk yang sesi tanpa mengganggu serah terimanya it digital markom hr ga manajer direksi pengaturan user perusahaan tersambung studio clickerp mcp sambungan workflow dikerjakan oleh administrator diminta staf setelah selesai dipakai saat terakhir seorang atau aksesnya harus dihentikan segera ada konfirmasi dari manajernya bahwa dokumennya berpindah hasil akhir tidak jalan tersisa nama orang itu jumat akunnya dimatikan merasa sebulan kemudian bertanya mengapa laporan mingguan datang ternyata milik tersebut di laptop pribadinya juga masih tercatat 1 buat latihan dengan satu peran 2 lalu sederhana 3 arsipkan sebagai periksa apa terjadi otomasinya jadwalnya tiba pastikan memindahkan pelanggan penawaran aktivitas terbuka urutannya sales resign help e2e 06 buka cari pemiliknya catat isi dibutuhkan estafet ke penggantinya bisa dipindahkan membuat ulang sendiri selagi pemilik lamanya ditanya klik cabut setiap koneksi miliknya 4 daftar pengguna bila menerapkan kerja sama nonaktif menu tiga titik 5 tampilkan diarsipkan sana 6 luar ini email kantor penyimpanan berkas whatsapp perangkat dipinjamkan kirim dicabut beserta jamnya lagi riwayat pekerjaannya tetap ikut tertolak begitu karena haknya diperiksa kali koneksinya tertulis aktif sampai dijeda jadwal berikutnya alasannya hanya menjeda mengaktifkan melihat mengarsipkan lebih aman daripada menghapus memutus jejak siapa mengerjakan penyebab dilakukan waktu terima dulu hilang otomatis persetujuan bergerak penyetujunya ganti kategori ajukan tertahan kembali bekerja aktifkan perannya disambungkan berada berjalan lain"
+   "searchable_text": "itm l3 03 mencabut akses karyawan pada hari terakhirnya orangnya sudah keluar tetapi akun aplikasi ai dan otomasi atas namanya belum tentu berhenti tutup semua pintu masuk yang sesi tanpa mengganggu serah terimanya it digital markom hr ga manajer direksi pengaturan user perusahaan tersambung studio clickerp mcp sambungan workflow dikerjakan oleh administrator diminta staf setelah selesai dipakai saat terakhir seorang atau aksesnya harus dihentikan segera ada konfirmasi dari manajernya bahwa dokumennya berpindah hasil akhir tidak jalan tersisa nama orang itu jumat akunnya dimatikan merasa sebulan kemudian bertanya mengapa laporan mingguan datang ternyata milik tersebut di laptop pribadinya juga masih tercatat 1 buat latihan dengan satu peran 2 lalu sederhana 3 arsipkan sebagai periksa apa terjadi otomasinya jadwalnya tiba pastikan membuat proses untuknya supaya pekerjaannya punya penerima urutannya sales resign help e2e 06 buka cari pemiliknya catat isi dibutuhkan estafet ke penggantinya bisa dipindahkan ulang sendiri selagi pemilik lamanya ditanya klik cabut setiap koneksi miliknya 4 daftar pengguna bila lewat nonaktif menu tiga titik 5 tampilkan diarsipkan sana 6 luar ini email kantor penyimpanan berkas whatsapp perangkat dipinjamkan kirim dicabut beserta jamnya lagi riwayat tetap kegiatan persetujuan menunggunya naik atasannya menurut data pelanggan ikut penerimanya dipilih tertolak begitu karena haknya diperiksa kali koneksinya tertulis aktif sampai dijeda jadwal berikutnya alasannya hanya menjeda mengaktifkan melihat mengarsipkan lebih aman daripada menghapus memutus jejak siapa mengerjakan penyebab dilakukan waktu terima dulu minta menyerahkan susulan otomatis permintaan baru ditolak pesan penyetujunya atasan menggantikan ganti kategori pengajunya mengirim kembali bekerja aktifkan perannya disambungkan berada berjalan lain"
   },
   {
    "id": "ITM-L4-01",
@@ -8214,7 +8215,7 @@
     "automation_potential": "none",
     "friction_refs": []
    },
-   "searchable_text": "hrg l3 02 gaji terakhir karyawan yang keluar di tengah bulan tanggal 10 akunnya diarsipkan esok harinya sementara 7 hari kerjanya masih harus masuk pay run akhir pastikan tetap ikut dibayar sesuai dan semua urusannya selesai hr ga finance ar ap tax it digital markom prorata payroll pph manajemen slip mulai dashboard clickerp id indonesia peran tugasnya alur ini staf mencatat menghitung direksi menyetujui akuntan mentransfer gajinya administrator memastikan sudah nonaktif dipakai saat seseorang sebelum hasil akhirnya terakhirnya benar tepat waktu tidak perlu disusulkan keesokan namanya terlihat lagi daftar menjalankan untuk orang dua minggu kemudian mantan itu menagih sendiri berapa ia bekerja 1 pilih contoh belum ada 2 jalankan kerja sama dengan 3 buka angka punya bertambah satu lalu kembali nol setelah dibuat karyawannya klik menu tiga titik ganti alasan kenyataannya bawaannya dipecat isi jadwal bila tanggalnya tiba atau terapkan lewat estafet ke diterapkan serah terimanya 4 selesaikan beres sisa kasbon potong sisanya cuti diuangkan lembur luar kebijakan penggajian barang pinjaman catat nilainya penyesuaian 5 periodenya lanjutkan 6 slipnya periksa jumlah pokoknya bpjs minta persetujuan sebutkan bahwa memuat 8 setujui 9 validasi bayar rekeningnya aktif berkas transfernya diserahkan keuangan transfer bersama lainnya kirim buktinya dihitung menurut sampai bukan dibagi kalender mendapat selama kontraknya mencakup periode ulang seluruh tahunnya karena bisa muncul pengembalian pajak bersihnya lebih besar dari mengingatkan tertinggal sistem pesangon diisi perjanjian peraturan berlaku terjadi penyebab dilakukan sebulan penuh hitung draf kurang sehari awal betulkan kosong dihapus bernilai minus kasbonnya sepakati cara melunasinya secara tertulis divalidasi catatan kehadirannya menerima bukti"
+   "searchable_text": "hrg l3 02 gaji terakhir karyawan yang keluar di tengah bulan tanggal 10 akunnya diarsipkan esok harinya sementara 7 hari kerjanya masih harus masuk pay run akhir pastikan tetap ikut dibayar sesuai dan semua urusannya selesai hr ga finance ar ap tax it digital markom prorata payroll pph manajemen slip mulai dashboard clickerp id indonesia peran tugasnya alur ini staf mencatat menghitung direksi menyetujui akuntan mentransfer gajinya administrator memastikan sudah nonaktif dipakai saat seseorang sebelum hasil akhirnya terakhirnya benar tepat waktu tidak perlu disusulkan keesokan namanya terlihat lagi daftar menjalankan untuk orang dua minggu kemudian mantan itu menagih sendiri berapa ia bekerja 1 pilih contoh belum ada 2 jalankan proses dengan 3 buka angka punya bertambah satu lalu kembali nol setelah dibuat karyawannya klik isi alasan kenyataannya bekerjanya lanjut sampai langkah jadwalkan bila tanggalnya lewat langsung diterapkan bagian serah terimanya help 04 estafet ke sehari sesudah sisa pekerjaannya berpindah penerimanya 4 selesaikan beres kasbon potong sisanya cuti diuangkan lembur luar kebijakan penggajian barang pinjaman catat nilainya penyesuaian 5 periodenya lanjutkan 6 slipnya periksa jumlah pokoknya bpjs minta persetujuan sebutkan bahwa memuat 8 setujui 9 validasi bayar rekeningnya aktif berkas transfernya diserahkan keuangan transfer bersama lainnya kirim buktinya dihitung menurut kerja bukan dibagi kalender mendapat selama kontraknya mencakup periode ulang seluruh tahunnya karena bisa muncul pengembalian pajak bersihnya lebih besar dari mengingatkan tertinggal sistem pesangon diisi perjanjian peraturan berlaku terjadi penyebab dilakukan sebulan penuh hitung draf kurang awal betulkan kosong atau dihapus bernilai minus kasbonnya sepakati cara melunasinya secara tertulis divalidasi sama catatan kehadirannya menerima bukti"
   },
   {
    "id": "HRG-L3-03",
@@ -8349,7 +8350,7 @@
     "automation_potential": "none",
     "friction_refs": []
    },
-   "searchable_text": "hrg l3 04 karyawan keluar dengan pekerjaan aset dan akun yang beres orangnya sudah tetapi pekerjaannya tetap atas namanya laptopnya belum ada menagih ditinggalkan dipindai dulu dialihkan ke penerusnya lalu akunnya berhenti sendiri sesudah hari terakhir hr ga it digital markom manajer direksi resign kerja serah terima masuk berkas clickerp hcm ownership sdm terpadu riwayat penanggung jawab dikerjakan oleh staf dibantu atasannya sebagai penerima untuk dipakai saat mengundurkan diri kontraknya tidak diperpanjang atau diberhentikan harus tanggal nama hasil akhir punya pemilik baru asetnya kembali tepat waktu seorang sales seminggu kemudian pelanggan bertanya soal penawaran pernah dijawab semuanya tercatat mati jadi muncul di daftar siapa pun 1 buka satu rencana 2 baca jumlahnya nol tampil pudar masih disiapkan mengubah apa pada karyawannya jangan mengklik jadwalkan dari latihan ini data klik proses isi alasan terimanya lanjut 3 periksa ditemukan alihkan per baris biarkan bila memang perlu semua 4 dipegang akan berakhir 5 tinjau 6 kondisinya catat 7 menjelang pindai ulang melihat estafet langsung berpindah minta menjelaskan berjalan sebelum terakhirnya masuknya sehari walaupun menahan penyelesaian bukan penutupan boleh melepasnya menulis diketahui ditulis tersedia percakapan whatsapp termasuk sini diperiksa omnicrm aturannya bisa disesuaikan kebijakan tab terjadi penyebab dilakukan batal rencananya dijadwalkan batalkan dikembalikan statusnya juga selesai pengembaliannya penerimanya salah pilih buat lagi dilepas gaji pay run lihat help 02"
+   "searchable_text": "hrg l3 04 karyawan keluar dengan pekerjaan aset dan akun yang beres orangnya sudah tetapi pekerjaannya tetap atas namanya laptopnya belum ada menagih ditinggalkan dipindai dulu dialihkan ke penerusnya lalu akunnya berhenti sendiri sesudah hari terakhir hr ga it digital markom manajer direksi resign kerja serah terima masuk berkas clickerp hcm ownership sdm terpadu riwayat penanggung jawab dikerjakan oleh staf dibantu atasannya sebagai penerima untuk dipakai saat mengundurkan diri kontraknya tidak diperpanjang atau diberhentikan harus tanggal nama hasil akhir punya pemilik baru asetnya kembali tepat waktu seorang sales seminggu kemudian pelanggan bertanya soal penawaran pernah dijawab semuanya tercatat mati jadi muncul di daftar siapa pun 1 buka satu rencana 2 baca masih diurus berada jumlahnya nol tampil pudar bawahnya disiapkan mengubah apa pada karyawannya jangan mengklik jadwalkan dari latihan ini data klik proses isi alasan terimanya lanjut 3 periksa ditemukan bila penerimanya berbeda biarkan memang perlu dipindah alihkan hanya berpindah 4 dipegang akan berakhir 5 tinjau terakhirnya 6 kondisinya catat 7 lagi rencananya baris keterangannya pilih lain estafet ia mendapat tugas berisi jumlah didahulukan minta menjelaskan berjalan sebelum ikut ditutup bisa dimatikan kebijakan lewat sisanya dibanjiri email ribuan menjadi sama menu tiga titik membuka halaman jalan melewati mengarsipkan langsung menghilangkan kegiatan persetujuan menunggu bawahannya naik dokumen keputusan anda diingatkan insights masuknya sehari walaupun menahan penyelesaian bukan penutupan boleh melepasnya menulis diketahui ditulis tersedia percakapan whatsapp termasuk sini diperiksa omnicrm aturannya disesuaikan tab terjadi penyebab dilakukan batal dijadwalkan batalkan dikembalikan statusnya juga selesai pengembaliannya salah otomatis buat diarsipkan dihentikan mendadak datanya susulan selesaikan langkah semua dilepas gaji pay run lihat help 02"
   },
   {
    "id": "HRG-L3-05",
@@ -8672,14 +8673,12 @@
     }
    ],
    "friction": {
-    "friction_level": "moderate",
+    "friction_level": "smooth",
     "current_step_count": 5,
     "automation_potential": "partial",
-    "friction_refs": [
-     "FRIC-APV-03"
-    ]
+    "friction_refs": []
    },
-   "searchable_text": "mgt l1 01 memutuskan persetujuan yang menunggu setiap pagi order dan pembayaran tertahan karena penyetuju tidak tahu ada permintaan menunggunya buka satu halaman periksa dokumen di balik permintaannya lalu setujui atau tolak dengan alasan manajer direksi purchasing sourcing finance ar ap tax hr ga putuskan delegasi atasan pekerjaan saya untuk ditinjau clickerp project approvals proyek tugas dikerjakan oleh ditunjuk sebagai dibantu pengaju bila dokumennya kurang jelas dipakai saat memulai hari sekali lagi sebelum pulang harus sudah dikirim kepada anda hasil akhir semalaman pembelian izin besar kemarin siang tetapi direkturnya mengira belum masuk pemasok mengirim barang dikonfirmasi dua hilang hanya membuka halamannya 1 pilih tab 2 klik pada salah baris rekaman melihat cukup sampai sana langsung berlaku angkanya menunjukkan berapa paling atas 3 isinya pihaknya nilainya alasannya 4 kembali ke 5 menolak tulis pengajuan diskon isi catatan keputusan dulu lain pesan tepi kanan kirim estafet setelah disetujui melanjutkan sendiri tombol konfirmasi baru bisa penolakan seluruh walaupun setuju diputuskan ia juga penyetujunya riwayatnya menandainya berubah perlu lama terbawa nilai tampil kelompok ini lewat kerja sejak giliran barisnya pindah terlambat sabtu minggu dihitung libur nasional masih cuti sini manajemen terjadi penyebab dilakukan bertanda padahal lihat lebih dari itu terlanjur tarik menyetujui kabar segera hubungi pengajunya selama berjalan akan berhalangan beberapa tetap nama delegasikan pengganti tombolnya kategori mengizinkan bilang daftar kosong tiba orang minta approver punya ditindaklanjuti bernilai dibuka bukan dibaca judulnya"
+   "searchable_text": "mgt l1 01 memutuskan persetujuan yang menunggu setiap pagi order dan pembayaran tertahan karena penyetuju tidak tahu ada permintaan menunggunya buka satu halaman periksa dokumen di balik permintaannya lalu setujui atau tolak dengan alasan manajer direksi purchasing sourcing finance ar ap tax hr ga putuskan delegasi atasan pekerjaan saya untuk ditinjau clickerp project approvals proyek tugas dikerjakan oleh ditunjuk sebagai dibantu pengaju bila dokumennya kurang jelas dipakai saat memulai hari sekali lagi sebelum pulang harus sudah dikirim kepada anda hasil akhir semalaman pembelian izin besar kemarin siang tetapi direkturnya mengira belum masuk pemasok mengirim barang dikonfirmasi dua hilang hanya membuka halamannya 1 pilih tab 2 klik pada salah baris rekaman melihat cukup sampai sana langsung berlaku angkanya menunjukkan berapa paling atas 3 isinya pihaknya nilainya alasannya 4 kembali ke 5 menolak tulis pengajuan diskon isi catatan keputusan dulu lain pesan tepi kanan kirim estafet setelah disetujui melanjutkan sendiri tombol konfirmasi baru bisa penolakan seluruh walaupun setuju orang keluar naik atasannya itu muncul daftar tertulis riwayat diputuskan ia juga penyetujunya riwayatnya menandainya berubah perlu lama terbawa nilai tampil kelompok ini lewat kerja sejak giliran barisnya pindah terlambat sabtu minggu dihitung libur nasional masih cuti sini manajemen terjadi penyebab dilakukan bertanda padahal lihat lebih dari terlanjur tarik menyetujui kabar segera hubungi pengajunya selama berjalan akan berhalangan beberapa tetap nama delegasikan pengganti tombolnya kategori mengizinkan bilang kosong tiba minta approver punya ditindaklanjuti bernilai dibuka bukan dibaca judulnya"
   },
   {
    "id": "MGT-L2-01",
@@ -10363,14 +10362,14 @@
     "hr-ga",
     "it-markom",
     "manajer-direksi",
-    "sales-b2b",
-    "finance"
+    "sales-b2b"
    ],
    "department": "Lintas departemen",
    "level": "L3",
    "category": "end_to_end",
    "modules": [
     "hr",
+    "clickerp_hcm",
     "clickerp_ownership",
     "crm",
     "sale",
@@ -10388,7 +10387,6 @@
    "required_permissions": [
     "hr.group_hr_user",
     "sales_team.group_sale_salesman",
-    "account.group_account_invoice",
     "base.group_system",
     "clickerp_roles.group_business_view"
    ],
@@ -10402,10 +10400,7 @@
    "menu_paths": [
     "Karyawan ▸ Manajemen",
     "Kontak ▸ Kontak",
-    "CRM ▸ Laporan ▸ Pipeline",
-    "Penjualan ▸ Order ▸ Penawaran",
-    "Penjualan ▸ Order ▸ Order",
-    "Keuangan & Akuntansi ▸ Pelanggan ▸ Faktur",
+    "Karyawan ▸ Masuk dan Keluar ▸ Keluar Kerja",
     "CRM ▸ Laporan ▸ Riwayat PJ",
     "Pengaturan ▸ ClickERP ▸ Pengguna & Peran",
     "Payroll ▸ Slip Gaji ▸ Pay Run"
@@ -10421,6 +10416,15 @@
      "action_xmlid": "hr.open_view_employee_list_my"
     },
     {
+     "label": "HR: Keluar Kerja",
+     "url": "/odoo/action-clickerp_hcm.action_offboarding",
+     "required_permissions": [
+      "hr.group_hr_user"
+     ],
+     "menu_xmlid": "clickerp_hcm.menu_offboarding",
+     "action_xmlid": "clickerp_hcm.action_offboarding"
+    },
+    {
      "label": "Manajer: Kontak",
      "url": "/odoo/contacts",
      "required_permissions": [
@@ -10429,46 +10433,6 @@
      ],
      "menu_xmlid": "contacts.res_partner_menu_contacts",
      "action_xmlid": "contacts.action_contacts"
-    },
-    {
-     "label": "Manajer: Pipeline",
-     "url": "/odoo/action-crm.crm_opportunity_report_action",
-     "required_permissions": [
-      "clickerp_roles.group_business_view",
-      "sales_team.group_sale_salesman"
-     ],
-     "menu_xmlid": "crm.crm_opportunity_report_menu",
-     "action_xmlid": "crm.crm_opportunity_report_action"
-    },
-    {
-     "label": "Manajer: Penawaran",
-     "url": "/odoo/sales",
-     "required_permissions": [
-      "clickerp_roles.group_business_view",
-      "sales_team.group_sale_salesman"
-     ],
-     "menu_xmlid": "sale.menu_sale_quotations",
-     "action_xmlid": "sale.action_quotations_with_onboarding"
-    },
-    {
-     "label": "Manajer: Order",
-     "url": "/odoo/orders",
-     "required_permissions": [
-      "clickerp_roles.group_business_view",
-      "sales_team.group_sale_salesman"
-     ],
-     "menu_xmlid": "sale.menu_sale_order",
-     "action_xmlid": "sale.action_orders"
-    },
-    {
-     "label": "Keuangan: Faktur",
-     "url": "/odoo/customer-invoices",
-     "required_permissions": [
-      "account.group_account_invoice",
-      "account.group_account_readonly"
-     ],
-     "menu_xmlid": "account.menu_action_move_out_invoice_type",
-     "action_xmlid": "account.action_move_out_invoice"
     },
     {
      "label": "Manajer: Riwayat PJ",
@@ -10501,17 +10465,12 @@
     }
    ],
    "friction": {
-    "friction_level": "high_friction",
-    "current_step_count": 16,
-    "automation_potential": "partial",
-    "friction_refs": [
-     "FRIC-ACT-01",
-     "FRIC-EMP-01",
-     "FRIC-EMP-03",
-     "FRIC-OWN-01"
-    ]
+    "friction_level": "smooth",
+    "current_step_count": 11,
+    "automation_potential": "none",
+    "friction_refs": []
    },
-   "searchable_text": "e2e l3 06 sales resign pelanggan penawaran dan tagihannya tidak telantar setelah keluar penawarannya tetap atas nama akun yang sudah mati ada menindaklanjuti seorang mengundurkan diri peluang dipindahkan sebelum akunnya dimatikan lalu gaji terakhirnya dibayar lintas peran hr ga it digital markom manajer direksi b2b industri finance ar ap tax serah terima pindah berhenti karyawan manajemen kontak crm laporan pipeline penjualan order keuangan akuntansi faktur riwayat pj pengaturan clickerp pengguna payroll slip pay run ownership sale approvals penanggung jawab persetujuan tugasnya di alur ini staf mencatat tanggal terakhir membayar memilih pengganti memindahkan pesanan akuntan belum lunas administrator memastikan perangkatnya kembali menghubungi diterimanya dipakai saat memberi hasil akhirnya setiap punya masih bekerja tagihan tak bertuan urutannya penting pindahkan pekerjaannya dulu baru akhiri bila modul sdm terpadu dipasang langkah 4 sampai 13 bisa dikerjakan dari satu halaman lewat tombol proses data karyawannya pekerjaan ditinggalkan dipindai semua dialihkan sekaligus ditutup pada hari caranya panduan hrg 04 cara bawah berlaku pamit jumat sore itu juga pekan depannya dua menelepon menanyakan orang pergi daftar tindak lanjutnya hilang hampir jatuh tempo menagih pilih dengan pencarian penjual catat jumlah kontaknya sesudah beberapa saja lihat catatannya mengakhiri kerja sama mematikan lakukan server latihan sedang lain 1 beri tahu sedikitnya seminggu sebelumnya estafet ke jangan selesai 2 minta menulis janji terbukanya 3 tentukan penggantinya boleh lebih misalnya menurut wilayah buka dalam tampilan tampilkan kolom ikon pilihan cari 5 centang kotak paling klik tanpa kedua hanya terlihat ikut 6 sel salah baris perbarui 7 ulangi untuk terbuka 8 aktivitas atau tulis ulang berhak mengubah 9 saring milik ganti nya 10 pastikan pergantiannya tercatat jumlahnya masuk akal jadi diakhiri 11 menu tiga titik akhir 12 alasan menjadi bawaannya dipecat isi jadwal tanggalnya tiba terapkan nonaktif pengakhiran diterapkan 14 cabut akses luar aplikasi email ponsel kantor 15 hubungi dekat kedaluwarsa perkenalkan sebut nomor 16 bulan namanya kerjanya benar dashboard dokumen berpindah sendiri adalah keputusan bukan sistem tersisa kehilangan pemilik bersifat pribadi terhapus karena dokumennya membaca rekannya pergantian lengkap lama waktunya diubah oleh supaya catatan penagihan berubah sepengetahuan mereka dihitung diarsipkan mendapat terjadi penyebab dilakukan 80 diklik lagi sisanya kolomnya tersembunyi sejak awal kanan terlanjur terbalik datanya seperti biasa pribadinya sebagai diganti memperbaikinya ia atasan bawahannya mengisi tiap permintaannya menunggu penyetuju mengambil alih menemukan aktif dicabut mengenal barunya"
+   "searchable_text": "e2e l3 06 sales resign pelanggan penawaran dan tagihannya tidak telantar setelah keluar penawarannya tetap atas nama akun yang sudah mati ada menindaklanjuti seorang mengundurkan diri peluang dipindahkan sebelum akunnya dimatikan lalu gaji terakhirnya dibayar lintas peran hr ga it digital markom manajer direksi b2b industri serah terima pindah berhenti karyawan manajemen kontak masuk kerja crm laporan riwayat pj pengaturan clickerp pengguna payroll slip pay run hcm ownership sale approvals sdm terpadu penanggung jawab persetujuan tugasnya di alur ini staf menjalankan proses membayar terakhir penjualan menentukan penggantinya membagi bila lebih dari satu administrator memastikan perangkatnya kembali pengganti menghubungi diterimanya dipakai saat memberi tanggal hasil akhirnya setiap punya masih bekerja tagihan tak bertuan semuanya lewat halaman tombol data karyawannya rincian halamannya help hrg 04 pamit jumat sore hari itu juga pekan depannya dua menelepon menanyakan orang pergi daftar tindak lanjutnya hilang faktur hampir jatuh tempo menagih pilih dengan pencarian penjual catat jumlah kontaknya sesudah buka untuk server latihan klik lanjut baca pekerjaan ditemukan rencana belum dijadwalkan mengubah apa pun mengakhiri sama mematikan lakukan pada sedang lain 1 2 isi alasan penerima terisi atasannya ganti 3 ditinggalkan sampaikan jumlahnya ke estafet tentukan siapa menerima 4 minta menulis janji selesai terbukanya 5 sebutkan pelanggannya dibagi beberapa bagi sekarang cari centang barisnya sekaligus sisanya mengikuti kirim penerimanya tiap jenis 6 dialihkan baris berbeda alihkan hanya perlu berpindah 7 sampai langkah jadwalkan baru sendiri ia tugas berjudul 8 saya hubungi dulu disebut dahulukan sebut nomornya memperkenalkan 9 pastikan pergantiannya tercatat akal 10 nonaktif cabut akses luar aplikasi misalnya email ponsel kantor 11 bulan namanya ikut kerjanya benar lihat dashboard lama terbuka belakangan tepat ditutup ditandai dibiarkan disentuh mendapat bukan per dokumen balasan ternyata diganti bisa menjadi pergantian lengkap waktu alasannya dihitung menurut diarsipkan terjadi penyebab dilakukan terlanjur langsung susulan selesaikan 80 semua diklik ulangi atau biarkan keterangan menyebut membuka isinya perannya mencakup bagian menambah pekerjaannya sebagian boleh diterima ajukan percakapan whatsapp nya tertinggal datanya omnicrm sana lagi menemukan aktif lunas dicabut mengenal barunya"
   },
   {
    "id": "E2E-L4-01",
@@ -10936,6 +10895,7 @@
    "HRG-L3-04"
   ],
   "/odoo/action-clickerp_hcm.action_offboarding": [
+   "E2E-L3-06",
    "HRG-L3-04"
   ],
   "/odoo/action-clickerp_hcm.action_onboarding": [
@@ -11363,9 +11323,6 @@
   "/odoo/action-crm.crm_lead_action_forecast": [
    "SLP-L4-01"
   ],
-  "/odoo/action-crm.crm_opportunity_report_action": [
-   "E2E-L3-06"
-  ],
   "/odoo/action-link_tracker.link_tracker_action": [
    "ITM-L4-03"
   ],
@@ -11402,7 +11359,6 @@
   ],
   "/odoo/customer-invoices": [
    "E2E-L3-01",
-   "E2E-L3-06",
    "E2E-L4-02",
    "SLP-L3-02"
   ],
@@ -11450,7 +11406,6 @@
    "ADS-L3-01",
    "E2E-L3-01",
    "E2E-L3-03",
-   "E2E-L3-06",
    "E2E-L4-01",
    "SLB-L2-01",
    "SLB-L3-02",
@@ -11489,7 +11444,6 @@
    "E2E-L3-01",
    "E2E-L3-02",
    "E2E-L3-05",
-   "E2E-L3-06",
    "E2E-L4-02",
    "SLB-L1-02",
    "SLB-L2-01",
@@ -11693,7 +11647,6 @@
   "/odoo/action-clickerp_wa_marketing.action_wa_approval": "marketing.campaign",
   "/odoo/action-clickerp_wa_marketing.action_wa_auto_control": "clickerp.wa.auto.control",
   "/odoo/action-crm.crm_lead_action_forecast": "crm.lead",
-  "/odoo/action-crm.crm_opportunity_report_action": "crm.lead",
   "/odoo/action-link_tracker.link_tracker_action": "link.tracker",
   "/odoo/action-stock.method_action_picking_tree_incoming": "stock.picking",
   "/odoo/action-stock.method_action_picking_tree_outgoing": "stock.picking",

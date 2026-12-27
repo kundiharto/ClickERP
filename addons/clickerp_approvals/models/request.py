@@ -224,8 +224,16 @@ class ApprovalRequest(models.Model):
         sendiri selama masih punya atasan. Permintaan yang penyetujunya disusun modulnya sendiri (diskon, harga, konten) tidak disentuh."""
         for rec in self.sudo().filtered(lambda r: not r.res_model or hasattr(self.env.get(r.res_model), '_approval_gate')):
             expected = {vals['user_id']: vals for vals in rec._category_approvers()}
-            # draf lama, atau yang disusun sebelum atasannya tercatat
-            rec.approver_ids.filtered(lambda a: a.user_id in rec._applicants() & rec.category_id.approver_ids.user_id and a.user_id.id not in expected).unlink()
+            if rec.category_id._lacks_superior(rec.request_owner_id, rec.company_id):
+                raise UserError(self.env._('Atasan %s belum diisi atau akunnya sudah tidak aktif, padahal kategori ini wajib disetujui atasan. Minta bagian SDM mengisinya di data karyawan, lalu kirim lagi.',
+                                           rec.request_owner_id.name))
+            # draf lama: disusun sebelum atasannya tercatat, atau sebelum penyetujunya keluar
+            rec.approver_ids.filtered(lambda a: a.user_id.id not in expected and (
+                a.user_id in rec._applicants() & rec.category_id.approver_ids.user_id or not a.user_id.active)).unlink()
+            gone = self.env['res.users'].sudo().browse(expected).filtered(lambda u: not u.active)
+            if gone:
+                raise UserError(self.env._('%(who)s sudah tidak aktif dan belum ada penggantinya. Minta administrator menggantinya di kategori persetujuan “%(category)s”, lalu kirim lagi.',
+                                           who=', '.join(gone.mapped('name')), category=rec.category_id.name))
             lines = {line.user_id.id: line for line in rec.approver_ids}
             if rec.request_owner_id.id in lines and rec.request_owner_id.id not in expected:
                 raise UserError(self.env._('Pemilik permintaan tidak dapat menyetujui permintaannya sendiri.'))

@@ -197,15 +197,29 @@ Setelah semua selesai, klik “Selesaikan”.</field>
         <field name="code">guide_hcm_offboarding_draft</field>
         <field name="model_id" search="[('model', '=', 'hcm.offboarding')]"/>
         <field name="scope">record</field>
-        <field name="domain">[('state', '=', 'draft')]</field>
+        <field name="domain">[('state', '=', 'draft'), ('employee_id.active', '=', True)]</field>
         <field name="level">action</field>
         <field name="title">Rencana keluar ini belum dijadwalkan</field>
         <field name="body">Belum ada yang berubah pada karyawannya. Periksa dulu apa yang ia tinggalkan.</field>
         <field name="steps">Isi hari terakhir dan penerima serah terimanya.
 Klik “Lanjut” untuk memindai pekerjaannya.
-Alihkan atau biarkan tiap pekerjaan, lalu periksa asetnya.
+Klik “Alihkan” bila perlu berpindah hari ini. Yang dibiarkan berstatus Belum berpindah sendiri pada hari terakhir.
+Klik “Biarkan” bila memang tidak perlu dipindah, lalu periksa asetnya.
 Di langkah terakhir, klik “Jadwalkan Keluar”.</field>
         <field name="highlight_buttons">action_next,action_schedule</field>
+    </record>
+    <record id="guide_hcm_offboarding_late" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_offboarding_late</field>
+        <field name="model_id" search="[('model', '=', 'hcm.offboarding')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'draft'), ('employee_id.active', '=', False)]</field>
+        <field name="level">warning</field>
+        <field name="title">Karyawan ini sudah keluar, tetapi pekerjaannya masih atas namanya</field>
+        <field name="body">Akunnya tidak berubah. Yang diurus di sini hanya siapa penerima pekerjaannya.</field>
+        <field name="steps">Pilih penerima serah terimanya.
+Klik “Lanjut” dan periksa pekerjaan yang ditemukan. Ganti penerimanya per baris bila perlu.
+Di langkah terakhir, klik “Alihkan dan Selesaikan”.</field>
+        <field name="highlight_buttons">action_next,action_finish_late</field>
     </record>
     <record id="guide_hcm_offboarding_wait" model="clickerp.guide.rule">
         <field name="code">guide_hcm_offboarding_wait</field>
@@ -216,7 +230,7 @@ Di langkah terakhir, klik “Jadwalkan Keluar”.</field>
         <field name="title">Karyawan ini akan keluar</field>
         <field name="body">Akun masuknya berhenti sehari sesudah hari terakhir. Proses ini selesai setelah asetnya beres.</field>
         <field name="steps">Catat pengembalian aset di Serah Terima Aset.
-Klik “Pindai Ulang” menjelang hari terakhir untuk melihat pekerjaan baru.</field>
+Pekerjaan yang baru masuk ikut berpindah ke penerimanya pada hari terakhir. Klik “Pindai Ulang” untuk melihatnya lebih dulu.</field>
         <field name="highlight_buttons">action_scan</field>
     </record>
     <record id="guide_hcm_offboarding_done" model="clickerp.guide.rule">

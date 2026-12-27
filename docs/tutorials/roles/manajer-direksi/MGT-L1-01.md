@@ -24,10 +24,10 @@ visibility: all_internal
 status: verified
 sandbox_anchor: "Permintaan berstatus Terkirim di Persetujuan untuk Ditinjau. Kosong bila Anda bukan penyetujunya."
 last_verified_at: "2026-12-27"
-friction_level: moderate
+friction_level: smooth
 current_step_count: 5
 automation_potential: partial
-friction_refs: [FRIC-APV-03]
+friction_refs: []
 key_buttons: []
 evidence_files:
   - addons/clickerp_approvals/models/request.py
@@ -71,6 +71,7 @@ Cukup sampai di sana. **Setujui** dan **Tolak** langsung berlaku pada dokumennya
 ## 5. Aturan & Guardrail di Balik Layar
 
 - **Satu penolakan menolak seluruh permintaan**, walaupun penyetuju lain sudah setuju.
+- **Permintaan yang menunggu orang yang sudah keluar naik ke atasannya.** Karena itu permintaan orang lain bisa muncul di daftar Anda, dengan alasannya tertulis di riwayat.
 - **Permintaan Anda sendiri diputuskan atasan Anda** bila ia juga penyetujunya. Bila tidak ada, Anda memutuskan sendiri dan riwayatnya menandainya.
 - **Isi dokumen yang berubah setelah disetujui perlu disetujui lagi.** Persetujuan lama tidak terbawa ke nilai yang baru.
 - **Permintaan tampil di kelompok Hari ini.** Setelah lewat satu hari kerja sejak giliran Anda, barisnya pindah ke **Terlambat**. Sabtu dan Minggu tidak dihitung; hari libur nasional masih dihitung.

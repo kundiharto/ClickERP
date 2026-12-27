@@ -121,7 +121,8 @@ class TestPayrollId(TransactionCase):
         emp = self._emp()
         for month in (1, 2):
             self._slip(emp, month).action_validate()
-        self.env['hr.employee.departure'].create({'employee_id': emp.id, 'dismissal_date': date(2037, 3, 13), 'departure_date': date(2037, 3, 13)})
+        self.env['hr.employee.departure'].create({'employee_id': emp.id, 'departure_reason_id': self.env.ref('hr.departure_resigned').id,
+                                                   'dismissal_date': date(2037, 3, 13), 'departure_date': date(2037, 3, 13)})
         emp.action_archive()
         run = self.env['hr.payslip.run'].create({
             'name': 'Maret', 'date_start': date(2037, 3, 1), 'date_end': date(2037, 3, 31), 'struct_id': self.struct.id})

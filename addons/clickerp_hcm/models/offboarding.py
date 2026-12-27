@@ -1,10 +1,15 @@
 import json
+import logging
 from datetime import timedelta
+
+from markupsafe import Markup
 
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 from odoo.fields import Domain
 
+_logger = logging.getLogger(__name__)
+TODO = 'mail.mail_activity_data_todo'
 STEPS = [('impact', 'Dampak'), ('handover', 'Serah Terima'), ('clearance', 'Aset dan Akses'), ('review', 'Tinjau dan Jadwalkan')]
 
 
@@ -28,10 +33,12 @@ class HcmOffboarding(models.Model):
     asset_ids = fields.Many2many('hcm.asset.handover', compute='_compute_asset_ids', string='Aset yang Dipegang')
     open_assets = fields.Integer('Aset Belum Kembali', compute='_compute_asset_ids')
     open_impacts = fields.Integer('Belum Diputuskan', compute='_compute_open_impacts')
+    any_moved = fields.Boolean(compute='_compute_open_impacts')
     blocker = fields.Char('Yang Menahan', compute='_compute_blocker')
     departure_id = fields.Many2one('hr.employee.departure', readonly=True, copy=False)
     user_id = fields.Many2one('res.users', 'Akun Masuk', compute='_compute_user', compute_sudo=True)
     user_active = fields.Boolean('Akun Masih Aktif', compute='_compute_user', compute_sudo=True)
+    is_late = fields.Boolean('Sudah Keluar', compute='_compute_is_late', help='Datanya sudah diarsipkan sebelum pekerjaannya diserahkan.')
     state = fields.Selection([('draft', 'Disiapkan'), ('scheduled', 'Dijadwalkan'), ('done', 'Selesai'), ('cancelled', 'Dibatalkan')], 'Status', default='draft', required=True,
                              readonly=True, copy=False, tracking=True, index=True)
 
@@ -43,11 +50,26 @@ class HcmOffboarding(models.Model):
         for record in self:
             record.display_name = self.env._('Keluar Kerja %s', record.employee_id.name or '')
 
+    @api.model
+    def default_get(self, fields):
+        """Kontrak yang sudah diberi tanggal akhir: tanggal itulah hari terakhirnya."""
+        values, end = super().default_get(fields), self.env.context.get('default_dismissal_date')
+        if end:
+            end = self._fields['last_day'].to_date(end)
+            values.update(last_day=end, notice_date=min(end, self._fields['last_day'].context_today(self)))
+        return values
+
     @api.depends('notice_date', 'employee_id')
     def _compute_last_day(self):
         for record in self:
             if record.notice_date and not record.last_day:
-                record.last_day = record.notice_date + timedelta(days=self.env['hcm.policy']._for(record.employee_id.company_id).offboarding_days)
+                days = self.env['hcm.policy']._for(record.employee_id.company_id).offboarding_days if record.employee_id.active or not record.employee_id else 0
+                record.last_day = record.notice_date + timedelta(days=days)
+
+    @api.depends('employee_id.active', 'state')
+    def _compute_is_late(self):
+        for record in self:
+            record.is_late = record.state == 'draft' and bool(record.employee_id) and not record.employee_id.active
 
     @api.depends('employee_id')
     def _compute_successor_id(self):
@@ -60,10 +82,11 @@ class HcmOffboarding(models.Model):
             record.asset_ids = record.employee_id.sudo().hcm_handover_ids.filtered(lambda h: h.state == 'held').ids
             record.open_assets = len(record.asset_ids)
 
-    @api.depends('impact_ids.decision', 'impact_ids.count')
+    @api.depends('impact_ids.decision', 'impact_ids.count', 'impact_ids.moved')
     def _compute_open_impacts(self):
         for record in self:
             record.open_impacts = len(record.impact_ids.filtered(lambda i: i.decision == 'pending' and i.count))
+            record.any_moved = any(record.impact_ids.mapped('moved'))
 
     @api.depends('employee_id.user_id.active')
     def _compute_user(self):
@@ -99,8 +122,13 @@ class HcmOffboarding(models.Model):
             {'key': 'subordinate', 'label': _('Bawahan langsung'), 'model': 'hr.employee', 'domain': [('parent_id', '=', person.id)], 'owner': 'parent_id', 'kind': 'employee'},
             {'key': 'department', 'label': _('Departemen yang dipimpin'), 'model': 'hr.department', 'domain': [('manager_id', '=', person.id)], 'owner': 'manager_id', 'kind': 'employee'}]
         if user:
-            sources.append({'key': 'activity', 'label': _('Kegiatan yang belum selesai'), 'model': 'mail.activity', 'domain': [('user_id', '=', user.id)], 'owner': 'user_id', 'kind': 'user'})
+            sources.append({'key': 'activity', 'label': _('Kegiatan yang belum selesai'), 'model': 'mail.activity', 'domain': self._activity_domain(user), 'owner': 'user_id', 'kind': 'user'})
         return sources
+
+    @api.model
+    def _activity_domain(self, users):
+        """Tugas persetujuan tidak ikut di sini: ia berpindah bersama persetujuannya."""
+        return [('user_id', 'in', users.ids), ('res_model', '!=', 'clickerp.approval.request')]
 
     def action_scan(self):
         """Boleh diulang. Keputusan dan penerima yang sudah dipilih tidak hilang."""
@@ -112,10 +140,13 @@ class HcmOffboarding(models.Model):
                 model = source.get('model')
                 available = bool(model) and model in self.env
                 count = self.env[model].sudo().search_count(source['domain']) if available else 0
+                note = ' '.join(filter(None, [not available and self.env._('Tidak Tersedia.'), source.get('note')]))
                 vals = {'label': source['label'], 'res_model': model if available else False, 'domain': json.dumps(source['domain'], default=str) if available else False,
                         'count': count, 'owner_field': source.get('owner') or False, 'owner_kind': source.get('kind') or False, 'critical': bool(source.get('critical')),
-                        'status': 'available' if available else 'unavailable', 'note': source.get('note') or False}
+                        'status': 'available' if available else 'unavailable', 'note': note or False}
                 line = known.get(source['key'])
+                if line and not vals['note']:
+                    del vals['note']        # keterangan dari pengalihan sebelumnya
                 if line:
                     if count and line.decision == 'done':
                         vals['decision'] = 'pending'
@@ -158,6 +189,8 @@ class HcmOffboarding(models.Model):
         """Menjadwalkan keluar. Akses berakhir pada harinya walau aset belum kembali; yang tertahan hanya penyelesaiannya."""
         self._check_hr()
         for record in self.filtered(lambda r: r.state == 'draft'):
+            if record.is_late:
+                raise UserError(self.env._('%s sudah keluar, jadi tidak ada yang perlu dijadwalkan. Klik “Alihkan dan Selesaikan”.', record.employee_id.name))
             record.action_scan()
             if record.open_impacts and self.env['hcm.policy']._for(record.company_id).impact_rule == 'block':
                 raise UserError(self.env._('Putuskan dulu %s pekerjaan yang ditinggalkan: alihkan, atau tandai dibiarkan.', record.open_impacts))
@@ -169,6 +202,59 @@ class HcmOffboarding(models.Model):
             if departure.action_date and departure.action_date <= fields.Date.context_today(self):
                 departure.sudo().action_register()
         return True
+
+    def action_finish_late(self):
+        """Karyawannya sudah diarsipkan: yang belum diputuskan dialihkan sekaligus, lalu prosesnya selesai."""
+        self._check_hr()
+        self.ensure_one()
+        if not self.is_late:
+            raise UserError(self.env._('%s masih bekerja. Klik “Jadwalkan Keluar”.', self.employee_id.name))
+        self._hand_over_rest()
+        if self.open_impacts:
+            return {'type': 'ir.actions.client', 'tag': 'display_notification', 'params': {
+                'type': 'warning', 'message': self.env._('%s jenis pekerjaan belum bisa dialihkan. Baca keterangannya, lalu pilih penerima lain atau klik “Biarkan”.', self.open_impacts),
+                'next': {'type': 'ir.actions.client', 'tag': 'soft_reload'}}}
+        self.sudo().state = 'done'
+        return True
+
+    # ------------------------------------------------------------------ hari terakhir
+    def _final_handover(self):
+        """Tepat sebelum akunnya ditutup: yang masuk sesudah dijadwalkan ikut berpindah. Kegagalan di sini tidak menahan penutupan akun."""
+        for record in self:
+            if self.env['hcm.policy']._for(record.company_id).final_handover:
+                record._hand_over_rest()
+            else:
+                record.action_scan()
+            if record.open_impacts:
+                record._tell_hr()
+
+    def _hand_over_rest(self):
+        """Alihkan semua yang belum diputuskan. Yang ditandai “Dibiarkan” tidak disentuh."""
+        self.ensure_one()
+        self.action_scan()
+        user = self.employee_id.sudo().user_id
+        stays = bool(user.employee_ids.filtered('active') - self.employee_id)      # masih bekerja di perusahaan lain dengan akun yang sama
+        moved = []
+        for line in self.impact_ids.filtered(lambda i: i.count and i.decision != 'keep' and i.owner_field and i.res_model and not (stays and i.owner_kind == 'user')):
+            before = line.moved
+            try:
+                with self.env.cr.savepoint():
+                    line._transfer(final=True)
+            except Exception:  # pylint: disable=broad-except
+                _logger.warning('Serah terima %s pada %s gagal', line.key, self, exc_info=True)
+                line.sudo().note = self.env._('Gagal dialihkan otomatis. Klik “Alihkan” untuk mencobanya lagi.')
+            if line.moved > before:
+                moved.append(f'{line.label}: {line.moved - before}')
+        if moved:
+            self.sudo().message_post(body=Markup('%s<ul>%s</ul>') % (self.env._('Sisa pekerjaan dialihkan ke penerimanya:'), Markup('').join(Markup('<li>%s</li>') % m for m in moved)))
+
+    def _tell_hr(self):
+        self.ensure_one()
+        leaver, reminder = self.employee_id.sudo().user_id, self.env['hcm.policy']._for(self.company_id).reminder_user_id
+        keeper = next((u for u in (self.create_uid, reminder) if u.active and not u._is_superuser() and u != leaver), None)
+        if keeper:
+            self.sudo().activity_schedule(TODO, user_id=keeper.id, summary=self.env._('Pekerjaan %s belum semuanya berpindah', self.employee_id.name),
+                                          note=self.env._('%s jenis pekerjaan masih atas namanya. Pilih penerimanya, lalu klik “Alihkan”.', self.open_impacts))
 
     def action_cancel(self):
         self._check_hr()
@@ -208,7 +294,7 @@ class HcmOffboarding(models.Model):
 class HcmOffboardingImpact(models.Model):
     _name = 'hcm.offboarding.impact'
     _description = 'Pekerjaan yang Ditinggalkan'
-    _order = 'critical desc, count desc, id'
+    _order = 'count desc, moved desc, status desc, critical desc, id'      # yang masih harus diurus selalu di atas
 
     offboarding_id = fields.Many2one('hcm.offboarding', required=True, ondelete='cascade', index=True)
     company_id = fields.Many2one(related='offboarding_id.company_id', store=True)
@@ -224,7 +310,7 @@ class HcmOffboardingImpact(models.Model):
     status = fields.Selection([('available', 'Tersedia'), ('unavailable', 'Tidak Tersedia')], 'Data', default='available', readonly=True)
     successor_id = fields.Many2one('hr.employee', 'Dialihkan ke', help='Kosong berarti mengikuti penerima di atas.')
     decision = fields.Selection([('pending', 'Belum'), ('done', 'Dialihkan'), ('keep', 'Dibiarkan')], 'Keputusan', default='pending', required=True, readonly=True)
-    moved = fields.Integer('Sudah Dialihkan', readonly=True)
+    moved = fields.Integer('Berpindah', default=0, readonly=True)
 
     _key_unique = models.Constraint('unique(offboarding_id, key)', 'Sumber ini sudah ada.')
 
@@ -249,26 +335,73 @@ class HcmOffboardingImpact(models.Model):
         self.sudo().write({'decision': 'keep'})
         return True
 
-    def _transfer(self):
+    def _heir(self, final=False):
+        """Penerima baris ini, lalu penerima umumnya. Pada hari terakhir, yang sudah tidak aktif diganti atasan karyawan yang keluar."""
+        self.ensure_one()
+        record, by_user = self.offboarding_id, self.owner_kind != 'employee'
+        chosen = self.successor_id or record.successor_id
+        if final:
+            above = record.employee_id._hcm_superior(with_account=by_user)
+            chosen = next((e for e in (self.successor_id, record.successor_id, above)
+                           if e and e.active and e != record.employee_id and (not by_user or e.sudo().user_id.active)), chosen.browse())
+        return chosen
+
+    def _transfer(self, final=False):
+        """Baris yang masih bersisa tetap “Belum”, dengan sebabnya."""
         for line in self.filtered(lambda i: i.owner_field and i.res_model):
-            record = line.offboarding_id
-            heir = line.successor_id or record.successor_id
+            record, _ = line.offboarding_id, self.env._
+            heir = line._heir(final)
+            if not heir and final:
+                line.sudo().note = _('Belum ada penerima yang masih aktif.')
+                continue
             if not heir or heir == record.employee_id or not heir.active:
-                raise UserError(self.env._('Pilih penerima yang masih aktif untuk “%s”.', line.label))
-            target = heir if line.owner_kind == 'employee' else heir.sudo().user_id
+                raise UserError(_('Pilih penerima yang masih aktif untuk “%s”.', line.label))
+            user = heir.sudo().user_id
+            target = heir if line.owner_kind == 'employee' else user
             if not target:
-                raise UserError(self.env._('%(name)s belum punya akun, jadi tidak bisa menerima “%(what)s”.', name=heir.name, what=line.label))
+                raise UserError(_('%(name)s belum punya akun, jadi tidak bisa menerima “%(what)s”.', name=heir.name, what=line.label))
             records = self.env[line.res_model].sudo().search(line._domain())
-            moved = line._reassign(records, target, heir)
-            line.sudo().write({'decision': 'done', 'moved': line.moved + moved, 'count': self.env[line.res_model].sudo().search_count(line._domain())})
+            highlights = line._highlights(records)
+            moved = line._reassign(records.with_context(mail_auto_subscribe_no_notify=True, mail_notrack=True, mail_activity_quick_update=True), target, heir)
+            left = self.env[line.res_model].sudo().search_count(line._domain())
+            line.sudo().write({'decision': 'pending' if left else 'done', 'moved': line.moved + moved, 'count': left,
+                               'note': _('%(left)s belum bisa dialihkan ke %(name)s. Pilih penerima lain.', left=left, name=heir.name) if left else line._access_note(target)})
+            if moved and user.active:
+                line._tell_heir(user, moved, highlights)
+
+    def _access_note(self, target):
+        """Tetap dialihkan, karena akun yang mati lebih buruk. Yang kurang haknya disebutkan supaya bisa segera dibereskan."""
+        if self.owner_kind != 'user' or self.key == 'activity' or self.env[self.res_model].with_user(target).has_access('read'):
+            return False
+        return self.env._('%s belum bisa membuka isinya. Minta administrator menambah perannya.', target.name)
+
+    def _highlights(self, records):
+        """Yang perlu didahulukan penerimanya, sebagai Markup. Diisi modul pemilik datanya."""
+        return []
+
+    def _tell_heir(self, user, moved, highlights):
+        """Satu tugas untuk semua yang diterimanya, bukan satu pemberitahuan per dokumen."""
+        name = self.offboarding_id.employee_id.name
+        summary, Activity = self.env._('Serah terima dari %s', name), self.env['mail.activity'].sudo()
+        item = Markup('<li>%s: %s%s</li>') % (self.label, moved, (Markup('<br/>%s ') % self.env._('Dahulukan:') + Markup(', ').join(highlights)) if highlights else '')
+        found = Activity.search([('user_id', '=', user.id), ('res_model', '=', False), ('summary', '=', summary)], limit=1)
+        if found:
+            found.note = (found.note or Markup('')) + Markup('<ul>%s</ul>') % item
+        else:
+            Activity.create({'activity_type_id': self.env.ref(TODO).id, 'summary': summary, 'user_id': user.id, 'date_deadline': fields.Date.context_today(self),
+                             'note': Markup('<p>%s</p><ul>%s</ul>') % (self.env._('Pekerjaan ini sekarang atas nama Anda:'), item)})
 
     def _reassign(self, records, target, heir):
-        """Hanya pekerjaan yang masih terbuka (sesuai domain sumbernya) yang berganti penanggung jawab. Yang sudah selesai tetap atas nama lama."""
-        person = self.offboarding_id.employee_id
-        if self.owner_field == 'parent_id':
-            records = records.filtered(lambda r: r != heir)
-        records.write({self.owner_field: target.id})
-        if hasattr(records, 'message_post') and self.key != 'activity':
-            for record in records:
-                record.message_post(body=self.env._('Dialihkan dari %(old)s ke %(new)s karena %(old)s keluar kerja.', old=person.name, new=heir.name))
-        return len(records)
+        """Hanya pekerjaan yang masih terbuka (sesuai domain sumbernya) yang berganti penanggung jawab. Yang sudah selesai tetap atas nama lama. → jumlah yang berpindah."""
+        person, field, count = self.offboarding_id.employee_id, self.owner_field, len(records)
+        if field == 'parent_id' and heir in records:        # penerimanya bawahan orang yang keluar: naik ke atasannya
+            heir.sudo().parent_id = person._hcm_superior()
+            records -= heir
+        if records._fields[field].type == 'many2many':
+            records.write({field: [(3, person.sudo().user_id.id), (4, target.id)]})
+        else:
+            records.write({field: target.id})
+        if records and hasattr(records, '_message_log_batch') and self.key != 'activity':
+            body = self.env._('Dialihkan dari %(old)s ke %(new)s karena %(old)s keluar kerja.', old=person.name, new=heir.name)
+            records._message_log_batch(bodies=dict.fromkeys(records.ids, body))
+        return count

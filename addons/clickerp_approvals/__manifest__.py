@@ -2,7 +2,7 @@
     'name': 'ClickERP — Persetujuan (Approvals)',
     'summary': 'Permintaan persetujuan umum: kategori, approver wajib/minimum, berurutan, delegasi, pengganti saat berhalangan, lampiran, paksa setujui, buat RFQ',
     'description': 'Setara aplikasi Approvals Odoo 20 (Enterprise), dibangun dari nol di atas hr, product, purchase, dan mail Community.',
-    'version': '20.0.0.7.4',
+    'version': '20.0.0.8.0',
     'category': 'Human Resources/Approvals',
     'author': 'ClickERP',
     'license': 'LGPL-3',

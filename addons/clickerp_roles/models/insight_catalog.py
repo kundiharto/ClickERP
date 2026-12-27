@@ -512,6 +512,9 @@ add_subject('hr.employee', label='Karyawan', domain='people', base=[('active', '
 add_fact('hr.employee', 'contract_end', 'Akhir kontrak', 'date', path='contract_date_end')
 add_fact('hr.employee', 'contract_decided', 'Kelanjutan kontrak sudah diputuskan', 'boolean', compute=each(contract_decided))
 add_fact('hr.employee', 'probation_end', 'Akhir masa percobaan', 'date', path='trial_date_end')
+add_subject('res.users', label='Akun Nonaktif', domain='people', base=[('active', '=', False), ('share', '=', False), ('id', '!=', 1)])
+add_fact('res.users', 'left_work', 'Pekerjaan yang ditinggalkan', 'number', compute=lambda records: {u: sum(n for _l, n in rows) for u, rows in records._insight_open_work().items()})
+add_fact('res.users', 'left_list', 'Rinciannya', 'text', compute=lambda records: {u: ', '.join(f'{label.lower()} {n}' for label, n in rows) for u, rows in records._insight_open_work().items()})
 add_subject('hcm.attendance.issue', label='Masalah Absensi', domain='people', base=[('state', '=', 'open')], people={'owner': lambda r: r.employee_id.user_id})
 add_fact('hcm.attendance.issue', 'kind', 'Masalah', 'selection', path='kind')
 add_fact('hcm.attendance.issue', 'day', 'Tanggal', 'date', path='date')
@@ -582,6 +585,9 @@ add_workflow('stock.picking', 'action_assign', 'Cek Ketersediaan', ready=lambda 
              short=lambda r: 'Stok belum cukup: %s.' % lacking(r) if unreserved(r) else False)
 add_workflow('stock.warehouse.orderpoint', 'action_insight_replenish', 'Buat Permintaan Pembelian', ready=lambda r: reorder_problem(r), may=lambda r: r._may_reorder(),
              ask=lambda r: f'Buat draf permintaan pembelian {reorder_qty(r):g} {r.uom_id.name} {r.product_id.display_name} ke {reorder_supplier(r).name}?')
+
+add_workflow('res.users', 'action_insight_handover', 'Mulai Serah Terima', may=lambda r: r.env['hcm.policy']._can('manage_core_hr'),
+             makes=lambda r: r._insight_employee().hcm_offboarding_ids, ready=lambda r: False if r._insight_employee() else 'Akun ini tidak punya data karyawan. Minta administrator memindahkan pekerjaannya.')
 
 
 def reorder_problem(orderpoint):

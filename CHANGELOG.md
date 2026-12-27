@@ -8,6 +8,9 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Baru**
 
+- `22.49 WIB` · **Pekerjaan karyawan yang keluar tidak lagi telantar.** Pelanggan, penawaran, pesanan, faktur, dan persetujuannya diserahkan dari satu halaman. Yang masih tersisa atau baru masuk berpindah sendiri pada hari terakhirnya. Penerimanya mendapat satu tugas berisi yang harus didahulukan, bukan satu email per dokumen. Baru diuji dengan data contoh. [Panduan](docs/modul/sdm.md#sdm-terpadu)
+- `22.49 WIB` · **Serah terima susulan.** Karyawan yang terlanjur diarsipkan tetap bisa diserahterimakan. HR diingatkan di Insights bila akun nonaktif masih memegang pelanggan, penawaran, atau faktur. [Panduan](docs/modul/sdm.md#sdm-terpadu)
+- `22.49 WIB` · **Persetujuan tidak lagi macet di orang yang sudah keluar.** Permintaan yang menunggu naik ke atasannya, dan permintaan baru tidak lagi dikirim ke akun yang mati. Pengajuan ditolak dengan alasan yang jelas bila atasan pengajunya belum diisi. [Panduan](docs/modul/produktivitas.md#persetujuan)
 - `22.03 WIB` · **Staf Pembelian mengusulkan produk baru sendiri.** Dari permintaan pencarian, klik **Buat Kandidat**: namanya sudah terisi dan produknya langsung masuk ke daftar perbandingan. Kandidat belum bisa dijual atau dibeli sampai disetujui orang lain. [Panduan](docs/product-intelligence-sourcing.md)
 - `22.03 WIB` · **Manajer ikut dikabari saat barang pesanan mundur.** Kabarnya sampai ke sales pemilik pesanan dan atasannya sekaligus. [Panduan](docs/modul/penjualan-layanan.md#barang-mundur-dan-modal-naik)
 - `22.03 WIB` · **Modal naik karena ongkos kirim atau kurs juga terbaca.** Penawaran yang masih terbuka ditandai, dan batas kenaikannya diatur di **Pengaturan Sourcing**. Bawaannya setiap kenaikan. Harga yang diubah langsung di data produk belum terbaca. [Panduan](docs/modul/penjualan-layanan.md#barang-mundur-dan-modal-naik)

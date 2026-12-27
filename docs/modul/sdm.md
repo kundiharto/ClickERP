@@ -55,10 +55,16 @@ Satu layar untuk absensi, saldo cuti, lembur, slip gaji, dokumen, barang kantor,
 
 **Keluar kerja**
 
-1. Klik **Baru** di **Keluar Kerja**, pilih karyawan dan hari terakhirnya.
-2. Periksa yang ditinggalkan: bawahan, pelanggan, prospek, penawaran, pesanan, faktur, pembelian, persetujuan, tiket, proyek, dan tugas.
-3. Pilih penerimanya, lalu alihkan semuanya sekaligus atau satu per satu.
-4. Jadwalkan. Akunnya berakhir pada hari terakhir, dan semua yang sudah selesai tetap atas namanya.
+1. Klik **Proses Keluar** di data karyawannya, lalu isi alasan dan hari terakhirnya. **Akhir Kerja Sama** di menu tiga titik membuka halaman yang sama.
+2. Periksa yang ditinggalkan: bawahan, kegiatan, pelanggan, prospek, penawaran, pesanan, langganan, faktur, pemasok, pembelian, persetujuan, pertemuan, janji temu, produksi, mutu, tiket, proyek, dan tugas.
+3. Pilih penerimanya, satu untuk semua atau berbeda per baris. Klik **Alihkan** hanya untuk yang harus berpindah hari ini.
+4. Jadwalkan. Pada hari terakhir, sisanya dan yang baru masuk berpindah sendiri, lalu akunnya berakhir. Semua yang sudah selesai tetap atas namanya.
+
+- **Penerimanya mendapat satu tugas** berisi jumlah dan yang harus didahulukan, bukan satu email per dokumen.
+- **Yang tidak bisa berpindah disebut sebabnya** dan menjadi tugas HR. Baris yang ditandai **Dibiarkan** tidak disentuh.
+- **Terlanjur diarsipkan?** Buka datanya, lalu klik **Serah Terima Susulan**. HR juga diingatkan di Insights bila akun nonaktif masih memegang pelanggan, penawaran, atau faktur.
+- **Mengarsipkan akun langsung** meneruskan kegiatan, persetujuan yang menunggu, dan bawahannya ke atasannya. Bila tidak punya atasan, kegiatannya hilang seperti sebelumnya.
+- Perpindahan otomatis bisa dimatikan di **Kebijakan SDM** lewat **Alihkan Sisanya pada Hari Terakhir**.
 
 Barang yang belum kembali menahan penyelesaian berkasnya, bukan penutupan akunnya.
 
@@ -66,7 +72,7 @@ Barang yang belum kembali menahan penyelesaian berkasnya, bukan penutupan akunny
 
 - Data bersandi tidak bisa dicari menurut isinya, misalnya mencari karyawan dari NIK.
 - Nomor rekening dan status PTKP belum bersandi di database; keduanya dijaga lewat hak akses.
-- Percakapan WhatsApp milik karyawan yang keluar dialihkan di OmniCRM.
+- Percakapan WhatsApp milik karyawan yang keluar dialihkan di OmniCRM, dan otomasi Studio miliknya dibuat ulang oleh penggantinya.
 - **Baru diuji dengan data contoh.** Coba aktifkan sandi di salinan database dulu.
 
 ## Waktu Kerja

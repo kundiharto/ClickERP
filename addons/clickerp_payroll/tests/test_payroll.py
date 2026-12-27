@@ -296,7 +296,7 @@ class TestPayroll(PayrollCommon):
     # ------------------------------------------------------------------ karyawan keluar
     def _depart(self, emp, day):
         """Akhiri kontrak lewat alur resmi, lalu arsipkan seperti yang dilakukan jadwal harian sesudah tanggal keluar."""
-        self.env['hr.employee.departure'].create({'employee_id': emp.id, 'dismissal_date': day, 'departure_date': day})
+        self.env['hr.employee.departure'].create({'employee_id': emp.id, 'dismissal_date': day, 'departure_date': day, 'departure_reason_id': self.env.ref('hr.departure_resigned').id})
         emp.action_archive()
         return emp
 

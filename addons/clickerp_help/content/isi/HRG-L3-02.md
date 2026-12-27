@@ -18,18 +18,18 @@ Akhir bulan HR menjalankan gaji untuk semua orang yang masih terlihat. Dua mingg
 ## 3. Latihan Langsung di Data Sandbox 2026
 
 1. Pilih karyawan contoh yang slip bulan ini belum ada.
-2. Jalankan **Akhir Kerja Sama** dengan tanggal terakhir di tengah bulan.
+2. Jalankan **Proses Keluar** dengan hari terakhir di tengah bulan.
 3. Buka **Payroll ▸ Dashboard**. Angka **Karyawan Keluar Belum Punya Slip** bertambah satu, lalu kembali nol setelah pay run dibuat.
 
 ## 4. Langkah Penyelesaian & Titik Estafet
 
 **Staf HR**
 
-1. Buka karyawannya di **Karyawan ▸ Manajemen**, klik menu tiga titik, lalu **Akhir Kerja Sama**.
-2. Ganti **Alasan Keluar** sesuai kenyataannya. Bawaannya **Dipecat**.
-3. Isi tanggal terakhir bekerja. Klik **Jadwal** bila tanggalnya belum tiba, atau **Terapkan** bila sudah lewat.
+1. Buka karyawannya di **Karyawan ▸ Manajemen**, lalu klik **Proses Keluar**.
+2. Isi **Alasan Keluar** sesuai kenyataannya dan **Hari Terakhir** bekerjanya.
+3. Klik **Lanjut** sampai langkah terakhir, lalu **Jadwalkan Keluar**. Bila tanggalnya sudah lewat, langsung diterapkan. Bagian serah terimanya ada di [karyawan keluar](/help/HRG-L3-04).
 
-> **Estafet ke Administrator:** akunnya ikut nonaktif saat diterapkan. Pastikan serah terimanya sudah selesai.
+> **Estafet ke Administrator:** akunnya nonaktif sehari sesudah hari terakhir, dan sisa pekerjaannya berpindah ke penerimanya.
 
 4. Selesaikan yang belum beres. Sisa kasbon: buka **Payroll ▸ Slip Gaji ▸ Kasbon**, lalu klik **Potong Semua Sisanya**. Sisa cuti yang diuangkan, lembur di luar Kebijakan Penggajian, dan barang pinjaman: catat nilainya di **Penyesuaian Slip Gaji**.
 5. Di akhir bulan, buka **Payroll ▸ Slip Gaji ▸ Mulai Pay Run**. Isi periodenya, lalu klik **Lanjutkan**. Karyawan yang sudah diarsipkan tetap ikut.
@@ -60,7 +60,7 @@ Akhir bulan HR menjalankan gaji untuk semua orang yang masih terlihat. Dua mingg
 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
-| Gajinya dihitung sebulan penuh | Tanggal terakhirnya belum diisi | Isi lewat **Akhir Kerja Sama**, lalu klik **Hitung Ulang Slip** selama pay run masih draf |
+| Gajinya dihitung sebulan penuh | Tanggal terakhirnya belum diisi | Isi lewat **Proses Keluar**, lalu klik **Hitung Ulang Slip** selama pay run masih draf |
 | Hari kerjanya kurang satu | Tanggal terakhir diisi sehari lebih awal | Betulkan tanggalnya, lalu hitung ulang |
 | Ia tidak ikut di berkas transfer | Rekeningnya kosong atau sudah dihapus | Isi rekeningnya, lalu klik **Bayar** lagi |
 | Slipnya bernilai minus | Kasbonnya lebih besar dari gajinya | Sepakati cara melunasinya secara tertulis sebelum divalidasi |

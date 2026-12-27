@@ -67,6 +67,8 @@ class HcmPolicy(models.Model):
     asset_rule = fields.Selection([('block', 'Tahan penyelesaian sampai aset kembali'), ('warn', 'Ingatkan saja')], 'Aset Belum Kembali', default='block', required=True, tracking=True,
                                   help='Akses akun tetap berakhir tepat waktu pada kedua pilihan. Manajer SDM bisa melepas kewajiban satu aset dengan alasan tertulis.')
     impact_rule = fields.Selection([('block', 'Semua serah terima harus diputuskan dulu'), ('warn', 'Ingatkan saja')], 'Pekerjaan yang Ditinggalkan', default='warn', required=True, tracking=True)
+    final_handover = fields.Boolean('Alihkan Sisanya pada Hari Terakhir', default=True, tracking=True,
+                                    help='Pekerjaan yang belum diputuskan atau baru masuk ikut berpindah ke penerimanya tepat sebelum akunnya ditutup. Yang ditandai Dibiarkan tidak disentuh.')
     offboarding_days = fields.Integer('Jarak Pemberitahuan (hari)', default=30, required=True, tracking=True, help='Dipakai mengisi hari terakhir saat pengunduran diri dicatat.')
 
     # Sandi data pribadi (berlaku untuk seluruh database)

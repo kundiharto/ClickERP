@@ -63,6 +63,129 @@ class TestHcmOffboarding(HcmCase):
             record.impact_ids.filtered(lambda i: i.key == 'quotation').action_open()
 
 
+    # ------------------------------------------------------------------ serah terima dalam jumlah besar
+    def scanned(self, heir=None):
+        record = self.leaving()
+        record.successor_id = heir or self.boss
+        record.action_scan()
+        return record
+
+    def line(self, record, key):
+        return record.impact_ids.filtered(lambda i: i.key == key)
+
+    def test_many_documents_make_one_notice(self):
+        self.boss_user.notification_type = 'email'
+        self.env['res.partner'].create([{'name': f'Pelanggan {n}', 'user_id': self.staff_user.id} for n in range(5)])
+        quote = self.order()
+        record = self.scanned()
+        mails = lambda: self.env['mail.mail'].search_count([])  # noqa: E731
+        before = mails()
+        record.action_transfer_all()
+        self.assertLessEqual(mails() - before, 1)
+        self.assertEqual(quote.user_id, self.boss_user)
+        self.assertIn(self.boss_user.partner_id, quote.message_partner_ids, 'penerima tetap mendapat balasan pelanggan')
+        note = self.env['mail.activity'].search([('user_id', '=', self.boss_user.id), ('res_model', '=', False)])
+        self.assertEqual(len(note), 1)
+        self.assertIn('Pelanggan dan kontak: 6', note.note)
+        self.assertIn(quote.name, note.note)
+
+    def test_live_quotations_are_named_before_expired_ones(self):
+        today = fields.Date.today()
+        expired, later, soon = [self.order(validity_date=today + timedelta(days=days)) for days in (-20, 9, 2)]
+        found = self.line(self.scanned(), 'quotation')._highlights(expired | later | soon)
+        self.assertEqual([next(o.name for o in (expired, later, soon) if o.name in text) for text in found], [soon.name, later.name, expired.name])
+
+    def test_open_work_is_listed_above_empty_rows(self):
+        self.order()
+        record = self.scanned()
+        record.impact_ids.invalidate_recordset()
+        rows = self.env['hcm.offboarding.impact'].search([('offboarding_id', '=', record.id)])
+        filled = [bool(r.count) for r in rows]
+        self.assertEqual(filled, sorted(filled, reverse=True))
+        self.assertEqual(rows.filtered(lambda r: not r.count)[0].status, 'unavailable')
+        self.assertTrue(self.line(record, 'wa_chat').note.startswith('Tidak Tersedia. '))
+        self.assertFalse(record.any_moved)
+        record.impact_ids.filtered(lambda i: i.key == 'quotation').action_transfer()
+        rows = self.env['hcm.offboarding.impact'].search([('offboarding_id', '=', record.id)])
+        self.assertEqual(rows.filtered(lambda r: not r.count)[0].key, 'quotation')      # yang baru dialihkan tidak tenggelam di bawah
+        self.assertTrue(record.any_moved)
+
+    def test_reason_reaches_the_ownership_history(self):
+        self.scanned().action_transfer_all()
+        history = self.env['clickerp.ownership.history'].search([('res_model', '=', 'res.partner'), ('res_id', '=', self.partner.id), ('new_owner_id', '=', self.boss_user.id)])
+        self.assertIn('keluar kerja', history.change_reason)
+
+    def test_approval_of_the_heir_goes_one_level_up(self):
+        """Penerima yang mengajukan sendiri tidak menjadi penyetuju permintaannya."""
+        top_user = new_test_user(self.env, 'sdm_puncak', groups='base.group_user')
+        self.boss.parent_id = self.env['hr.employee'].create({'name': 'Pimpinan Uji', 'user_id': top_user.id})
+        category = self.env['clickerp.approval.category'].create({'name': 'Uji Keluar', 'approver_ids': [(0, 0, {'user_id': self.staff_user.id, 'required': True})]})
+        request = self.env['clickerp.approval.request'].with_user(self.boss_user).create({'name': 'Uji', 'category_id': category.id, 'request_owner_id': self.boss_user.id})
+        request.action_confirm()
+        record = self.scanned()
+        self.assertFalse(self.line(record, 'activity').count, 'persetujuan dihitung di barisnya sendiri')
+        record.action_transfer_all()
+        self.assertEqual(request.sudo().approver_ids.user_id, top_user)
+        self.assertEqual(request.sudo().activity_ids.user_id, top_user)
+        self.assertEqual(self.line(record, 'approval').decision, 'done')
+
+    def test_what_cannot_move_stays_undecided(self):
+        category = self.env['clickerp.approval.category'].create({'name': 'Uji Keluar', 'approver_ids': [(0, 0, {'user_id': self.staff_user.id}), (0, 0, {'user_id': self.boss_user.id})]})
+        request = self.env['clickerp.approval.request'].with_user(self.other_user).create({'name': 'Uji', 'category_id': category.id, 'request_owner_id': self.other_user.id})
+        request.action_confirm()
+        record = self.scanned()
+        record.action_transfer_all()
+        line = self.line(record, 'approval')
+        self.assertEqual((line.decision, line.count), ('pending', 1))
+        self.assertTrue(line.note)
+
+    def test_heir_without_access_is_reported(self):
+        self.order()
+        record = self.scanned()
+        record.action_transfer_all()
+        self.assertIn('belum bisa membuka', self.line(record, 'quotation').note)
+        self.assertFalse(self.line(record, 'activity').note)
+
+    def test_other_work_is_found_too(self):
+        now = fields.Datetime.now()
+        supplier = self.env['res.partner'].create({'name': 'Pemasok Uji', 'buyer_id': self.staff_user.id})
+        meeting, past = self.env['calendar.event'].create([
+            {'name': 'Rapat', 'user_id': self.staff_user.id, 'partner_ids': [(6, 0, (self.staff_user.partner_id | self.partner).ids)], 'start': now + timedelta(days=shift), 'stop': now + timedelta(days=shift, hours=1)}
+            for shift in (2, -2)])
+        team = self.env['crm.team'].create({'name': 'Tim Uji', 'user_id': self.staff_user.id})
+        booking = self.env['clickerp.appointment.type'].create({'name': 'Kunjungan Uji', 'user_ids': [(6, 0, (self.staff_user | self.other_user).ids)]})
+        record = self.scanned()
+        found = {i.key: i.count for i in record.impact_ids}
+        self.assertEqual([found[key] for key in ('supplier', 'meeting', 'team', 'booking')], [1, 1, 1, 1])
+        record.action_transfer_all()
+        self.assertEqual((supplier.buyer_id, meeting.user_id, past.user_id, team.user_id), (self.boss_user, self.boss_user, self.staff_user, self.boss_user))
+        self.assertEqual(meeting.partner_ids, self.boss_user.partner_id | self.partner)
+        self.assertEqual(booking.user_ids, self.boss_user | self.other_user)
+
+    def test_leave_approver_follows(self):
+        self.other.leave_manager_id = self.staff_user
+        self.scanned().action_transfer_all()
+        self.assertEqual(self.other.leave_manager_id, self.boss_user)
+
+    # ------------------------------------------------------------------ akun yang terlanjur dimatikan
+    def test_inactive_account_holding_work_is_raised_to_hr(self):
+        self.order()
+        user = self.staff_user
+        rule = self.env['clickerp.insight.rule'].sudo().search([('code', '=', 'inactive_owner')])
+        rows = lambda: (self.env['clickerp.insight.engine'].sudo()._evaluate(rule, user), self.env['clickerp.insight'].sudo().search([('rule_id', '=', rule.id), ('res_id', '=', user.id)]))[1]  # noqa: E731
+        self.assertEqual(rule.state, 'active')
+        self.assertFalse(rows())
+        user.active = False
+        found = rows()
+        self.assertIn(self.hr_user, found.user_id)
+        self.assertFalse(found.user_id & (self.boss_user | self.other_user))
+        action = user.with_user(self.hr_user).action_insight_handover()
+        self.assertEqual((action['res_model'], action['context']['default_employee_id']), ('hcm.offboarding', self.staff.id))
+        record = self.env['hcm.offboarding'].with_user(self.hr_user).with_context(action['context']).create({'successor_id': self.boss.id})
+        record.action_scan()
+        record.action_transfer_all()
+        self.assertFalse(user._insight_open_work()[user.id])
+
 @tagged(*TAGS)
 class TestHcmRoles(HcmCase):
 
