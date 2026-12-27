@@ -480,4 +480,4 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - **Situs ✅** Formulir kontak bawaan membuat peluang dengan penanggung jawabnya.
 - **AI ✅** Perubahan lewat AI bisa ditelusuri dari log sampai dokumennya, sebatas hak baca.
 - **Insights ✅** Yang belum memegang bidang diberi tahu sebelum mengisi aturan.
-- **Pelajaran:** halaman situs jangan diubah lewat tampilan turunan, karena bagian yang disentuh tidak bisa lagi disunting di editornya. Ubah isi halaman bawaannya setiap modul diperbarui, dan biarkan salinan yang sudah disunting.
+- **Pelajaran:** halaman situs jangan diubah lewat tampilan turunan, karena bagian yang disentuh tidak bisa lagi disunting di editornya. Ubah isi halaman bawaannya setiap modul diperbarui, dan biarkan salinan yang sudah disunting. Tandai juga halamannya sudah diubah (`arch_updated`), karena server dengan `--dev=xml` membaca halaman dari berkasnya. Server uji perlu dijalankan dengan pilihan yang sama seperti server aslinya.

@@ -1,8 +1,10 @@
 import json
+from unittest.mock import patch
 
 from lxml import html
 
 from odoo.tests import HttpCase, tagged
+from odoo.tools import config
 
 from odoo.addons.clickerp_website_crm import uninstall_hook
 
@@ -98,3 +100,14 @@ class TestContactForm(HttpCase):
         uninstall_hook(self.env)
         self.assertIn('data-model_name="mail.mail"', self.page.arch_db)
         self.assertIn('contact7', self.page.arch_db)
+
+    def test_server_that_reads_pages_from_files(self):
+        """Server dengan --dev=xml menampilkan berkas aslinya, kecuali halamannya ditandai sudah diubah."""
+        with patch.dict(config.options, {'dev_mode': ['xml']}):
+            self.page.invalidate_recordset(['arch'])
+            self.assertIn('data-model_name="crm.lead"', self.page.arch)
+
+    def test_page_converted_before_it_was_marked(self):
+        self.page.arch_updated = False
+        self.env['website']._contact_form_to_crm()
+        self.assertTrue(self.page.arch_updated)

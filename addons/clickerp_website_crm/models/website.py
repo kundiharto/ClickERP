@@ -24,6 +24,8 @@ class Website(models.Model):
         root = etree.fromstring(view.arch_db)
         form = next(iter(root.xpath("//form[@id='contactus_form'][@data-model_name='mail.mail']")), None)
         if form is None:
+            if not view.arch_updated and root.xpath("//form[@id='contactus_form'][@data-model_name='crm.lead']"):
+                view.arch_updated = True
             return
         inputs = {key: next(iter(form.xpath('.//*[@id=$key]', key=key)), None) for key in FIELDS}
         if any(el is None or el.get('name') != FIELDS[key][0] for key, el in inputs.items()):
@@ -43,7 +45,8 @@ class Website(models.Model):
                                     't-value': "dict(contactus_form_values, name=request.params.get('subject') or request.params.get('name', ''))"})
         extra.tail = filled.tail
         filled.addnext(extra)
-        view.arch_db = etree.tostring(root, encoding='unicode')
+        # Tanpa `arch_updated`, server dengan --dev=xml tetap menampilkan berkas aslinya.
+        view.write({'arch_db': etree.tostring(root, encoding='unicode'), 'arch_updated': True})
 
     def _contact_form_team(self):
         """Tim penjualan untuk permintaan dari situs bila belum diatur. Tim yang punya ketua didahulukan."""
