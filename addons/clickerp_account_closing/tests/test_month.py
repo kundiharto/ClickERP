@@ -7,9 +7,7 @@ from odoo.tests import Form, new_test_user, tagged
 from odoo.tests.common import TransactionCase
 
 
-@tagged('post_install', '-at_install', 'clickerp_account_closing')
-class TestMonthClosing(TransactionCase):
-    """Tutup bulan: disiapkan Akuntan, dikunci dan dibuka kembali hanya oleh Administrator Akuntansi."""
+class MonthCommon(TransactionCase):
 
     @classmethod
     def setUpClass(cls):
@@ -46,6 +44,11 @@ class TestMonthClosing(TransactionCase):
             closing.action_review()
         self._wizard(closing.action_lock()).action_confirm()
         return closing
+
+
+@tagged('post_install', '-at_install', 'clickerp_account_closing')
+class TestMonthClosing(MonthCommon):
+    """Tutup bulan: disiapkan Akuntan, dikunci dan dibuka kembali hanya oleh Administrator Akuntansi."""
 
     def test_01_off_by_default(self):
         other = self.env['res.company'].create({'name': 'Belum Menyalakan'})

@@ -22,7 +22,21 @@ Klik “Terbitkan” (atau “Terbitkan &amp; Kirim” dari daftar untuk memberi
         <field name="level">success</field>
         <field name="sequence">10</field>
         <field name="title">Shift sudah diterbitkan</field>
-        <field name="body">Karyawan dapat melihat shift ini. Perlu perubahan? Klik “Jadikan Draf”, ubah, lalu terbitkan lagi.</field>
+        <field name="body">Karyawan dapat melihat shift ini. Perlu perubahan? Ubah langsung di sini dan simpan, lalu kabarkan ke orangnya.</field>
+    </record>
+    <record id="guide_slot_untold" model="clickerp.guide.rule">
+        <field name="code">guide_slot_untold</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.planning.slot')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'published'), ('needs_notice', '=', True)]</field>
+        <field name="level">action</field>
+        <field name="sequence">5</field>
+        <field name="title">Shift berubah, orangnya belum tahu</field>
+        <field name="body">Email hanya dikirim ke orang yang terdampak, bukan ke seluruh tim.</field>
+        <field name="steps">Pastikan perubahannya sudah benar.
+Klik “Kabarkan Perubahan”.</field>
+        <field name="highlight_buttons">action_send_changes</field>
+        <field name="reader_title">Shift ini baru saja diubah</field>
     </record>
     <record id="guide_slot_screen" model="clickerp.guide.rule">
         <field name="code">guide_slot_screen</field>

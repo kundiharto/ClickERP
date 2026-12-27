@@ -173,7 +173,7 @@
                 <button name="action_send_fsm_report" type="object" string="Kirim Laporan Kerja" invisible="not fsm_done or not fsm_report_id or closed"/>
             </xpath>
             <xpath expr="//button[@name='action_convert_to_lead']" position="after">
-                <button name="action_create_fsm_task" type="object" string="Buat Tugas Lapangan" invisible="fsm_task_id or not active"/>
+                <button name="action_plan_fsm_task" type="object" string="Buat Tugas Lapangan" invisible="fsm_task_id or not active"/>
             </xpath>
             <xpath expr="//field[@name='merged_into_id']" position="after">
                 <field name="fsm_task_id" invisible="not fsm_task_id"/>

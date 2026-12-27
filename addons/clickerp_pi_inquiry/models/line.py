@@ -247,7 +247,9 @@ class InquiryLine(models.Model):
 
     @on_event('pi.discovery.resolved')
     def _handle_discovery_resolved(self, event, payload):
-        """Purchasing menutup Discovery: baris dicocokkan ulang (produk baru) atau ditandai tidak bisa dipenuhi."""
+        """Purchasing menutup Discovery: baris dicocokkan ulang (produk baru) atau ditandai tidak bisa dipenuhi, lalu PIC inquiry dikabari."""
+        product = self.env['product.template'].sudo().browse(payload.get('product_tmpl_id') or []).exists()
+        news = {}
         for origin in payload.get('origins') or []:
             if origin.get('model') != 'pi.inquiry.line':
                 continue
@@ -257,13 +259,16 @@ class InquiryLine(models.Model):
             state = payload.get('state')
             if state == 'resolved':
                 line._match()
-                note = self.env._('Discovery selesai: produk ditemukan. Baris dicocokkan ulang; periksa kecocokannya.')
+                note = self.env._('Discovery selesai: produk ditemukan (%s). Baris dicocokkan ulang; periksa kecocokannya.', product.display_name or '-')
             elif state == 'cannot_fulfill':
                 line.write({'unfulfillable_reason': (payload.get('note') or self.env._('Purchasing tidak menemukan produk.'))[:200]})
                 note = self.env._('Discovery ditutup: tidak bisa dipenuhi (%s).', payload.get('note') or '-')
             else:
                 note = self.env._('Discovery dibatalkan: %s', payload.get('note') or '-')
             line.inquiry_id.message_post(body=self.env._('Baris "%(l)s": %(n)s', l=line.name, n=note))
+            news.setdefault(line.inquiry_id, []).append((line, note))
+        for inquiry, items in news.items():
+            inquiry._announce_discovery(payload.get('state'), product, items)
 
     def action_request_revalidation(self):
         for line in self:

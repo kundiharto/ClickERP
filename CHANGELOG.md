@@ -8,6 +8,12 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Baru**
 
+- `20.12 WIB` · **Perubahan jadwal shift langsung dikabarkan.** Shift terbit yang berubah ditandai lonceng, lalu satu klik mengirim email ke orang yang terdampak saja. Shift yang jatuh pada cuti disebut sebelum terbit dan bisa dijadikan shift terbuka. Email belum dicoba ke alamat sungguhan. [Panduan](docs/modul/produktivitas.md#planning)
+- `20.12 WIB` · **Kerusakan alat dilaporkan dari kartu pekerjaan.** Pilih alatnya, lampirkan foto, dan blokir pusat kerjanya dalam satu simpan. Permintaan yang masih terbuka tidak digandakan. Daftar alatnya terisi setelah **Pusat Kerja** diisi di data peralatan. [Panduan](docs/modul/manufaktur-mutu.md#shop-floor)
+- `20.12 WIB` · **Tugas lapangan dibuat bersama teknisi dan jadwalnya.** Teknisi terakhir untuk pelanggan itu sudah terpilih, dan ia mendapat satu aktivitas pada tanggal kunjungannya. [Panduan](docs/modul/penjualan-layanan.md#layanan-lapangan)
+- `20.12 WIB` · **Janji yang bentrok terlihat saat dicatat.** Layarnya menyebut janji yang sudah ada dan tiga waktu kosong terdekat. Janjinya tetap bisa disimpan. [Panduan](docs/modul/penjualan-layanan.md#janji-temu)
+- `20.12 WIB` · **Tagihan yang datang terlambat diperingatkan.** Draf yang akan masuk ke bulan lalu bisa dipindah ke bulan berjalan dengan satu klik. [Panduan](docs/modul/keuangan.md#penutupan-tahun-buku)
+- `20.12 WIB` · **Sales dikabari saat pencarian produknya selesai.** Penanggung jawab tiap Inquiry mendapat aktivitas berisi hasilnya, juga bila produknya tidak ditemukan. [Panduan](docs/product-intelligence-sourcing.md)
 - `19.37 WIB` · **Permintaan dari situs langsung masuk CRM.** Formulir Hubungi Kami kini membuat peluang dengan penanggung jawabnya, bukan mengirim email yang bisa terlewat. Penerimanya diatur di pengaturan situs. Halaman kontak yang pernah Anda sunting tidak diubah. [Panduan](docs/modul/penjualan-layanan.md#permintaan-dari-situs)
 - `19.04 WIB` · **Tunda penagihan satu faktur.** Faktur yang sedang dipersoalkan dilewati pengingat sampai tanggal yang Anda pilih, dan faktur lain milik pelanggan itu tetap ditagih. [Panduan](docs/modul/keuangan.md#tindak-lanjut-piutang)
 - `19.04 WIB` · **Minta kode didaftarkan dari layar pindai.** Kode yang tidak dikenal tetap terbaca, dan satu klik mengirim tugas ke orang yang bisa mendaftarkannya. Belum dicoba dengan pemindai sungguhan. [Panduan](docs/barcode.md)

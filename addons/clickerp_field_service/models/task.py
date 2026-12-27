@@ -4,6 +4,8 @@ from urllib.parse import quote_plus
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 
+VISIT = 'clickerp_field_service.activity_fsm_visit'
+
 
 class FsmTime(models.Model):
     _name = 'clickerp.fsm.time'
@@ -145,6 +147,10 @@ class Task(models.Model):
         return True
 
     # ------------------------------------------------------------------ timer
+    def _field_technician(self):
+        """Pelaksana tugas ini yang masih aktif dan masih boleh mengerjakan tugas lapangan."""
+        return self.user_ids.filtered(lambda u: u.active and u.has_group('project.group_project_user'))[:1]
+
     def _my_running_timer(self):
         self.ensure_one()
         return self.fsm_time_ids.filtered(lambda t: not t.stop and t.user_id == self.env.user)
@@ -200,6 +206,8 @@ class Task(models.Model):
             if rec.project_id.fsm_track_stock and rec.fsm_material_ids and not rec.fsm_picking_id:
                 rec._fsm_create_picking()
             rec.write({'state': '1_done', 'fsm_done_date': fields.Datetime.now()})
+            kind = self.env.ref(VISIT, raise_if_not_found=False)
+            rec.sudo().activity_ids.filtered(lambda a: kind and a.activity_type_id == kind).action_feedback(feedback=self.env._('Pekerjaan selesai.'))
         return True
 
     # ------------------------------------------------------------------ biaya (analitik) dan stok
@@ -313,10 +321,31 @@ class HelpdeskTicket(models.Model):
 
     fsm_task_id = fields.Many2one('project.task', 'Tugas Lapangan', copy=False, ondelete='set null')
 
-    def action_create_fsm_task(self):
+    def _last_field_task(self):
+        """Tugas lapangan terakhir untuk pelanggan ini yang ada teknisinya, dari siapa pun; hanya dipakai sebagai usulan."""
+        partner = self.partner_id.commercial_partner_id
+        if not partner:
+            return self.env['project.task']
+        return self.env['project.task'].sudo().search([
+            ('is_fsm', '=', True), ('partner_id', 'child_of', partner.id), ('state', '!=', '1_canceled'), ('user_ids.active', '=', True)],
+            order='fsm_start desc nulls last, id desc', limit=1)
+
+    def action_plan_fsm_task(self):
+        """Tanyakan teknisi dan jadwalnya sekali, supaya tugasnya langsung lengkap."""
         self.ensure_one()
+        self._check_no_fsm_task()
+        wizard = self.env['clickerp.fsm.plan.task'].create({'ticket_id': self.id, 'user_id': self._last_field_task()._field_technician().id})
+        return {'type': 'ir.actions.act_window', 'name': self.env._('Buat Tugas Lapangan'), 'res_model': wizard._name, 'res_id': wizard.id,
+                'view_mode': 'form', 'views': [(False, 'form')], 'target': 'new'}
+
+    def _check_no_fsm_task(self):
         if self.fsm_task_id:
             raise UserError(self.env._('Tiket ini sudah punya tugas lapangan.'))
+
+    def action_create_fsm_task(self, technician=None, start=False, end=False):
+        """Buat tugasnya. Agen tiket tidak otomatis menjadi pelaksana, karena yang berangkat adalah teknisi."""
+        self.ensure_one()
+        self._check_no_fsm_task()
         previous = self.search([('team_id', '=', self.team_id.id), ('fsm_task_id.project_id.is_fsm', '=', True)], order='id desc', limit=1)
         project = previous.fsm_task_id.project_id or self.env['project.project'].search([('is_fsm', '=', True)], limit=1)
         if not project:
@@ -324,8 +353,13 @@ class HelpdeskTicket(models.Model):
         task = self.env['project.task'].create({
             'name': '%s: %s' % (self.code, self.name), 'project_id': project.id, 'partner_id': self.partner_id.id,
             'priority': '1' if self.priority in ('2', '3') else '0',
-            'description': self.description, 'user_ids': [(6, 0, self.user_id.ids)] if self.user_id else False})
+            'description': self.description, 'user_ids': [(6, 0, technician.ids)] if technician else [(5, 0, 0)],
+            'fsm_start': start, 'fsm_end': end if start else False})
         self.fsm_task_id = task
+        if technician:
+            day = fields.Datetime.context_timestamp(self.with_context(tz=technician.tz or self.env.company.tz), start).date() if start else False
+            task.activity_schedule(VISIT, date_deadline=day or fields.Date.context_today(self), user_id=technician.id,
+                                   summary=self.env._('Kunjungi %s', self.partner_id.name) if self.partner_id else None)
         for attachment in self.env['ir.attachment'].search([('res_model', '=', self._name), ('res_id', '=', self.id), ('res_field', '=', False)]):
             attachment.copy({'res_model': task._name, 'res_id': task.id})
         self.message_post(body=self.env._('Tugas lapangan dibuat: %s', task.name))

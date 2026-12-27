@@ -28,10 +28,10 @@ visibility: role_restricted
 status: verified
 sandbox_anchor: "Order produksi yang sudah dikonfirmasi dan memuat work order. Bila tidak ada, buat satu untuk jumlah kecil."
 last_verified_at: "2026-12-27"
-friction_level: high_friction
+friction_level: smooth
 current_step_count: 7
 automation_potential: partial
-friction_refs: [FRIC-SHF-02, FRIC-SHF-03]
+friction_refs: []
 key_buttons: ["Blokir", "Opsi"]
 evidence_files:
   - addons/clickerp_mrp_shopfloor/models/workorder.py
@@ -67,7 +67,7 @@ Perencana mengira pekerjaannya berjalan. Keesokan harinya pelanggan menelepon, d
 
 1. Di **Shop Floor**, buka tab tempat kerjanya. Di kartu pekerjaannya, klik **Opsi**, lalu **Blokir**.
 2. Pilih alasannya, misalnya **Ketersediaan Material** atau **Kegagalan Peralatan**. Tulis bahan yang kurang beserta jumlahnya, atau gejala alatnya, lalu klik **Kirim**.
-3. **Bila alat rusak:** buka **Maintenance ▸ Maintenance ▸ Permintaan Maintenance**, lalu buat permintaan baru. Isi judul dan **Peralatan** yang rusak.
+3. **Bila alat rusak:** pakai **Opsi ▸ Minta Perawatan** saja, tanpa langkah 1 dan 2. Pilih alatnya, tulis gejalanya, dan lampirkan foto bila membantu. Centang **Alat tidak dapat dipakai, blokir juga pusat kerjanya** bila pekerjaannya terhenti, lalu klik **Kirim**.
 
 > **Estafet ke petugas perawatan:** permintaannya masuk ke petugas alat itu. Untuk alat yang menghentikan produksi, telepon juga.
 
@@ -93,13 +93,15 @@ Perencana mengira pekerjaannya berjalan. Keesokan harinya pelanggan menelepon, d
 
 - **Alasan wajib dipilih.** Laporan produksi memakainya untuk membedakan mesin rusak dari bahan yang terlambat.
 - **Blokir berlaku untuk pusat kerjanya**, bukan hanya satu pekerjaan. Pekerjaan lain di tempat yang sama ikut terlihat terhambat.
+- **Satu alat, satu permintaan.** Bila permintaan untuk alat itu masih terbuka, keterangan Anda ditambahkan ke sana. Nama permintaannya tampil di jendelanya sebelum dikirim.
+- **Daftar alat mengikuti isian Pusat Kerja** di data peralatannya. Bila alatnya hanya satu, langsung terpilih.
 - **Memblokir tidak mengirim pesan ke siapa pun.** Manajer melihatnya di Panel Kontrol, jadi estafetnya tetap dikerjakan orang.
 
 ## 6. Jebakan Umum & Rencana Darurat (Fallback)
 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
-| **Minta Perawatan** di Shop Floor ditolak karena tidak punya akses | Tombol itu belum berfungsi untuk Supervisor maupun Manajer Produksi | Buat lewat menu **Permintaan Maintenance**, seperti langkah 3 |
+| Alatnya tidak ada di pilihan **Minta Perawatan** | **Pusat Kerja** di data peralatannya masih kosong | Kirim saja dengan menyebut nama alatnya di keterangan. Minta pengelola peralatan mengisi pusat kerjanya |
 | Pusat kerja tetap terblokir setelah alatnya beres | Blokirnya lupa dilepas | Klik **Buka blokir** di kartu yang mencatat hambatannya |
 | Order yang bahannya kurang tidak tampil di **Ringkasan** | Saringan **MO Siap** menyala sejak awal | Hapus saringannya di kotak pencarian, atau buka tab tempat kerjanya |
 | Pekerjaan berjalan padahal masih terblokir | **Mulai** diklik sebelum blokir dilepas | Lepaskan blokirnya, supaya catatan waktunya benar |

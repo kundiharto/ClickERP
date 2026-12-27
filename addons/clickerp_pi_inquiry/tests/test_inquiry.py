@@ -7,8 +7,7 @@ from odoo.tests import tagged
 from odoo.addons.clickerp_pi_core.tests.common import PiCommon
 
 
-@tagged('post_install', '-at_install', 'clickerp_pi_inquiry')
-class TestInquiry(PiCommon):
+class InquiryCommon(PiCommon):
 
     @classmethod
     def setUpClass(cls):
@@ -32,6 +31,10 @@ class TestInquiry(PiCommon):
         self.verify(product)
         self.make_version(product, approve=True)
         return product
+
+
+@tagged('post_install', '-at_install', 'clickerp_pi_inquiry')
+class TestInquiry(InquiryCommon):
 
     # ------------------------------------------------------------------ asal & lead
     def test_customer_inquiry_creates_lead_and_links_existing_partner_by_email(self):

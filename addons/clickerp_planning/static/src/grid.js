@@ -29,6 +29,7 @@ export class PlanningGrid extends Component {
     setup() {
         this.orm = useService("orm");
         this.action = useService("action");
+        this.notification = useService("notification");
         this.state = proxy({ loading: true, data: null, start: mondayOf(new Date()), days: 7, error: "" });
         onWillStart(() => this.load());
     }
@@ -67,6 +68,14 @@ export class PlanningGrid extends Component {
         const s = parseUtc(slot.start);
         const e = parseUtc(slot.end);
         return `${pad(s.getHours())}:${pad(s.getMinutes())}–${pad(e.getHours())}:${pad(e.getMinutes())}`;
+    }
+
+    slotTitle(slot) {
+        return [
+            slot.note,
+            slot.conflict ? "Bentrok dengan cuti orangnya" : "",
+            slot.untold ? `Berubah, belum dikabarkan ke ${slot.untold}` : "",
+        ].filter(Boolean).join("\n");
     }
 
     rowTotal(row) {
@@ -121,6 +130,17 @@ export class PlanningGrid extends Component {
 
     openSendWizard() {
         return this.action.doAction("clickerp_planning.action_send_wizard", { onClose: () => this.load() });
+    }
+
+    async sendChanges() {
+        this.state.loading = true;
+        try {
+            const result = await this.orm.call(MODEL, "action_send_changes", [[]]);
+            this.notification.add(result.params.message, { type: result.params.type, sticky: result.params.sticky });
+        } catch (error) {
+            this.notification.add((error && error.data && error.data.message) || String(error), { type: "danger" });
+        }
+        await this.load();
     }
 
     openList() {

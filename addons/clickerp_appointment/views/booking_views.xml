@@ -12,6 +12,11 @@
                     <field name="state" widget="statusbar" statusbar_visible="pending,confirmed"/>
                 </header>
                 <sheet>
+                    <div class="alert alert-warning" role="alert" invisible="not clash_text">
+                        <strong>Waktunya bentrok</strong>
+                        <field name="clash_text" nolabel="1"/>
+                        <div invisible="not free_text"><span>Waktu kosong terdekat:</span><field name="free_text" nolabel="1"/></div>
+                    </div>
                     <group>
                         <group>
                             <field name="type_id"/><field name="partner_id"/><field name="name"/><field name="email"/><field name="phone"/>

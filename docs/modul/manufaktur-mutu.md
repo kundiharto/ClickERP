@@ -30,12 +30,15 @@ Merencanakan, mengerjakan, dan mengawasi produksi. Untuk pemindaian stok, lihat 
 - Instruksi kerja bertahap
 - Timer dan pencatatan hasil
 - Langkah dapat disalin dari operasi lain
+- **Minta Perawatan** dari kartu pekerjaan: pilih alatnya, lampirkan foto, dan blokir pusat kerjanya dalam satu simpan. Permintaan yang masih terbuka untuk alat yang sama tidak digandakan
 - **Catat Lot** untuk komponen bernomor seri atau lot: nomor yang dipasang menggantikan nomor yang dipesankan, jadi stok berkurang tepat sebanyak yang dipakai. Nomor yang keliru bisa dilepas selama produksi belum ditutup
 - Nomor komponen yang tidak ada di stok ditolak, dan nomor tersedia yang mirip ditawarkan. Manajer Produksi bisa tetap mencatatnya dengan alasan. Supaya semua operator boleh, nyalakan **Buat Nomor Seri/Lot Baru untuk Komponen** di tipe operasi manufaktur
 
 **Batasan saat ini**
 
 - Pemindaian memakai alat pemindai, belum kamera ponsel.
+- Daftar alat di **Minta Perawatan** terisi setelah **Pusat Kerja** diisi di data peralatannya.
+- Menyelesaikan permintaan perawatan tidak membuka blokirnya. Klik **Buka blokir** di kartunya.
 - Catat Lot baru diuji dengan data contoh, belum dengan produksi nyata.
 
 ## Jadwal produksi

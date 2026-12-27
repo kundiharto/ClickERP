@@ -86,9 +86,9 @@ class HelpdeskTicket(models.Model):
     def _task_end(self):
         return [('closed', '=', True)], [('closed', '=', False), ('active', '=', False)]
 
-    def action_create_fsm_task(self):
+    def action_create_fsm_task(self, technician=None, start=False, end=False):
         """Tugas lapangan ikut tertaut, sehingga petugasnya dapat kembali ke tiket."""
-        action = super().action_create_fsm_task()
+        action = super().action_create_fsm_task(technician, start, end)
         self.fsm_task_id.sudo().write({'pi_origin_model': self._name, 'pi_origin_id': self.id})
         return action
 

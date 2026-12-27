@@ -536,7 +536,7 @@ Bawaannya mati. Administrator menyalakannya di **Pengaturan ▸ CRM ▸ Ambil In
 
 **Cara memakai**
 
-1. Buat tugas, atau buat dari tiket Helpdesk.
+1. Buat tugas, atau klik **Buat Tugas Lapangan** di tiket Helpdesk. Teknisi terakhir untuk pelanggan itu sudah terpilih; isi jadwalnya, dan teknisinya mendapat satu aktivitas.
 2. Di lokasi: **Mulai Timer**, catat material, dan isi lembar kerja.
 3. Minta tanda tangan pelanggan, lalu klik **Tandai Selesai** dan **Buat Pesanan/Faktur**.
 4. Untuk tugas dari tiket, agennya membuka tiket itu, mengklik **Kirim Laporan Kerja**, lalu **Tutup Tiket**.
@@ -569,6 +569,7 @@ Bawaannya mati. Administrator menyalakannya di **Pengaturan ▸ CRM ▸ Ambil In
 **Kemampuan**
 
 - Pengguna atau sumber daya dengan kapasitas
+- Janji yang dicatat staf diperiksa seperti halaman tamu. Bila bentrok, janji yang sudah ada dan tiga waktu kosong terdekat ditampilkan, dan janjinya tetap bisa disimpan
 - Pertanyaan untuk pemesan dan pengingat email
 - Peluang CRM dari pemesanan
 

@@ -132,7 +132,7 @@
                                     <button class="btn btn-success" t-att-disabled="this.state.busy or c.state === 'ready' or c.state === 'blocked'" t-on-click="() => this.finish(c)">Tandai Selesai</button>
                                     <div class="sf_menu_wrap">
                                         <button class="btn btn-light" t-on-click="(ev) => this.toggleMenu(c, ev)"><i class="oi" data-icon="more_vert"/> Opsi</button>
-                                        <div t-if="this.state.menuFor === c.id" class="sf_menu">
+                                        <div t-if="this.state.menuFor === c.id" class="sf_menu" t-att-class="{'sf_menu_down': this.state.menuDown}">
                                             <button t-on-click="() => this.openNote('block', c)"><i class="oi" data-icon="block"/> Blokir</button>
                                             <button t-if="this.state.caps.quality" t-on-click="() => this.openNote('alert', c)"><i class="oi" data-icon="notifications"/> Buat Peringatan Mutu</button>
                                             <button t-if="this.state.caps.maintenance" t-on-click="() => this.openNote('maint', c)"><i class="oi" data-icon="build"/> Minta Perawatan</button>
@@ -231,7 +231,21 @@
                     <select t-if="n.kind === 'block'" class="form-select mb-2" t-model.proxy="n.loss">
                         <option t-foreach="this.state.losses" t-as="l" t-key="l.id" t-att-value="l.id" t-out="l.name"/>
                     </select>
+                    <t t-if="n.kind === 'maint' and n.equipment.length">
+                        <label class="small text-muted" for="sf_equipment">Alat</label>
+                        <select id="sf_equipment" class="form-select mb-2" t-model.proxy="n.equipmentId">
+                            <option value="">Tidak tahu / bukan alat tertentu</option>
+                            <option t-foreach="n.equipment" t-as="e" t-key="e.id" t-att-value="e.id" t-out="e.name"/>
+                        </select>
+                    </t>
+                    <div t-if="n.kind === 'maint' and this.openRequest" class="alert alert-info py-2 mb-2">Sudah ada permintaan terbuka: <b t-out="this.openRequest"/>. Keterangan ini ditambahkan ke sana.</div>
                     <textarea class="form-control mb-3" rows="3" placeholder="Keterangan" t-model.proxy="n.text"/>
+                    <t t-if="n.kind === 'maint'">
+                        <label class="sf_check d-flex align-items-center gap-2 mb-3" t-if="!n.blocked"><input type="checkbox" class="form-check-input m-0" t-model.proxy="n.block"/> Alat tidak dapat dipakai, blokir juga pusat kerjanya</label>
+                        <label class="small text-muted" for="sf_maint_photo">Foto (bila perlu)</label>
+                        <input id="sf_maint_photo" type="file" accept="image/*" capture="environment" class="form-control mb-1" t-on-change="(ev) => this.onPhoto(ev, n)"/>
+                        <div class="small text-success mb-3" t-if="n.photoName">Foto dipilih: <t t-out="n.photoName"/></div>
+                    </t>
                     <div class="sf_dlg_foot"><button class="btn btn-light" t-on-click="this.closeNote">Batal</button><button class="btn btn-primary" t-att-disabled="this.state.busy" t-on-click="this.submitNote">Kirim</button></div>
                 </div>
             </div>

@@ -135,12 +135,19 @@ class AppointmentType(models.Model):
 
     def _busy_user(self, user, start, stop):
         """User sibuk bila ada pemesanan lain atau event kalender 'sibuk' yang bertabrakan."""
-        if self.env['clickerp.appointment.booking'].sudo().search_count([
-                ('user_id', '=', user.id), ('state', 'in', ('pending', 'confirmed')), ('start', '<', stop), ('stop', '>', start)]):
-            return True
-        return bool(self.env['calendar.event'].sudo().search_count([
+        return bool(self._clashing_bookings('user_id', user, start, stop) or self._clashing_events(user, start, stop))
+
+    def _clashing_bookings(self, field, assignee, start, stop):
+        """Pemesanan aktif yang bertabrakan; pemesanan yang sedang diperiksa sendiri (konteks `skip_booking`) tidak dihitung."""
+        return self.env['clickerp.appointment.booking'].sudo().search([
+            (field, '=', assignee.id), ('state', 'in', ('pending', 'confirmed')), ('start', '<', stop), ('stop', '>', start),
+            ('id', '!=', self.env.context.get('skip_booking') or 0)])
+
+    def _clashing_events(self, user, start, stop):
+        skip = self.env['clickerp.appointment.booking'].sudo().browse(self.env.context.get('skip_booking') or []).event_id
+        return self.env['calendar.event'].sudo().search([
             ('partner_ids', 'in', user.partner_id.ids), ('show_as', '=', 'busy'), ('active', '=', True),
-            ('start', '<', stop), ('stop', '>', start)]))
+            ('start', '<', stop), ('stop', '>', start), ('id', 'not in', skip.ids)])
 
     def _in_work_hours(self, user, start, stop):
         emp = self.env['hr.employee'].sudo().search([('user_id', '=', user.id)], limit=1)
@@ -153,10 +160,7 @@ class AppointmentType(models.Model):
         return hours >= (stop - start).total_seconds() / 3600 - 0.01
 
     def _remaining(self, resource, start, stop):
-        used = sum(self.env['clickerp.appointment.booking'].sudo().search([
-            ('resource_id', '=', resource.id), ('state', 'in', ('pending', 'confirmed')),
-            ('start', '<', stop), ('stop', '>', start)]).mapped('guests'))
-        return resource.capacity - used
+        return resource.capacity - sum(self._clashing_bookings('resource_id', resource, start, stop).mapped('guests'))
 
     def _is_available(self, assignee, start, stop, guests=1):
         self.ensure_one()
@@ -166,9 +170,20 @@ class AppointmentType(models.Model):
             return not self.employee_schedule or self._in_work_hours(assignee, start, stop)
         return self._remaining(assignee, start, stop) >= guests
 
-    def get_slots(self, date_from, date_to, guests=1):
+    def _nearest_slots(self, assignee, start, guests=1, count=3):
+        """Waktu kosong terdekat dengan `start` untuk satu tuan rumah atau resource; pencariannya dilebarkan hanya bila belum cukup."""
+        self.ensure_one()
+        day, found = pytz.utc.localize(start).astimezone(pytz.timezone(self.tz)).date(), []
+        for reach in (1, 4, 14):
+            found = self.get_slots(day - timedelta(days=reach), day + timedelta(days=reach), guests, assignees=assignee)
+            if len(found) >= count:
+                break
+        times = sorted((fields.Datetime.to_datetime(s['start']) for s in found), key=lambda t: abs(t - start))[:count]
+        return sorted(times)
+
+    def get_slots(self, date_from, date_to, guests=1, assignees=None):
         """Slot tersedia antara dua tanggal (tanggal lokal zona jenis ini). Mengembalikan daftar
-        {'start','stop' (UTC string), 'assignee_ids': [...]}; urut waktu."""
+        {'start','stop' (UTC string), 'assignee_ids': [...]}; urut waktu. `assignees` membatasi ke tuan rumah tertentu."""
         self.ensure_one()
         date_from, date_to = fields.Date.to_date(date_from), fields.Date.to_date(date_to)
         if date_to < date_from:
@@ -178,7 +193,7 @@ class AppointmentType(models.Model):
         tz = pytz.timezone(self.tz)
         now = fields.Datetime.now()
         earliest, latest = now + timedelta(hours=self.min_schedule_hours), now + timedelta(days=self.max_schedule_days)
-        assignees = self._assignees()
+        assignees = self._assignees() if assignees is None else assignees
         result = {}
         day = date_from
         while day <= date_to:
@@ -320,6 +335,8 @@ class AppointmentBooking(models.Model):
     reminded = fields.Boolean(copy=False)
     company_id = fields.Many2one(related='type_id.company_id', store=True)
     assignee_name = fields.Char(compute='_compute_assignee_name')
+    clash_text = fields.Text(compute='_compute_clash_text')
+    free_text = fields.Text(compute='_compute_clash_text')
 
     @api.onchange('partner_id')
     def _onchange_partner_contact(self):
@@ -356,6 +373,42 @@ class AppointmentBooking(models.Model):
     def _compute_assignee_name(self):
         for rec in self:
             rec.assignee_name = rec.user_id.name or rec.resource_id.name or ''
+
+    @api.depends('type_id', 'user_id', 'resource_id', 'start', 'stop', 'guests', 'state')
+    def _compute_clash_text(self):
+        """Pemeriksaan yang sama dengan halaman tamu. Hanya mengingatkan; pemesanan tetap boleh disimpan."""
+        now = fields.Datetime.now()
+        for rec in self:
+            rec.clash_text = rec.free_text = False
+            kind = rec.type_id
+            who = rec.user_id if kind.book_on == 'user' else rec.resource_id
+            if not (kind and who and rec.start and rec.stop) or rec.stop <= rec.start or rec.start < now or rec.state not in ('pending', 'confirmed'):
+                continue
+            kind, guests = kind._origin.sudo().with_context(skip_booking=rec._origin.id), max(rec.guests, 1)
+            who = who._origin.sudo()
+            if kind._is_available(who, rec.start, rec.stop, guests):
+                continue
+            rec.clash_text = rec._clash_reason(kind, who, guests)
+            company = self.env['res.company']
+            rec.free_text = '\n'.join(company._clickerp_period_text(start, start + timedelta(hours=kind.duration), kind.tz)
+                                      for start in kind._nearest_slots(who, rec.start, guests)) or False
+
+    def _clash_reason(self, kind, who, guests):
+        self.ensure_one()
+        when = lambda record: self.env['res.company']._clickerp_period_text(record.start, record.stop, kind.tz)
+        if kind.book_on != 'user':
+            taken = kind._clashing_bookings('resource_id', who, self.start, self.stop)
+            return self.env._('%(who)s tidak cukup untuk %(guests)s tamu (kapasitas %(cap)s). Yang sudah memesan: %(names)s.', who=who.name, guests=guests,
+                              cap=who.capacity, names='; '.join(f'{b.name} ({b.guests})' for b in taken) or '-')
+        bookings = kind._clashing_bookings('user_id', who, self.start, self.stop)
+        items = [self.env._('janji %(type)s dengan %(name)s, %(when)s', type=b.type_id.name, name=b.name, when=when(b)) for b in bookings]
+        for event in kind._clashing_events(who, self.start, self.stop) - bookings.event_id:
+            # Judul acara pribadi orang lain tidak ditampilkan.
+            hidden = event.effective_privacy == 'private' and event.user_id != self.env.user
+            items.append(self.env._('acara pribadi, %s', when(event)) if hidden else self.env._('acara %(name)s, %(when)s', name=event.name, when=when(event)))
+        if items:
+            return self.env._('%(who)s sudah punya %(items)s.', who=who.name, items='; '.join(items[:3]))
+        return self.env._('%s sedang tidak bertugas pada waktu ini (di luar jam kerja, cuti, atau shift).', who.name)
 
     # ------------------------------------------------------------------ siklus
     def _after_create(self):

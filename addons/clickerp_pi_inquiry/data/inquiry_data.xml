@@ -15,6 +15,14 @@
         <record id="channel_event" model="pi.inquiry.channel"><field name="name">Pameran / acara</field><field name="code">event</field><field name="sequence">50</field></record>
         <record id="channel_other" model="pi.inquiry.channel"><field name="name">Lainnya</field><field name="code">other</field><field name="sequence">90</field></record>
 
+        <record id="activity_discovery_result" model="mail.activity.type">
+            <field name="name">Hasil pencarian produk</field>
+            <field name="summary">Periksa hasil pencarian produk</field>
+            <field name="icon">fa-search</field>
+            <field name="delay_count">0</field>
+            <field name="res_model">pi.inquiry</field>
+        </record>
+
         <record id="pi_project_discovery" model="project.project">
             <field name="name">PI — Discovery Produk</field>
             <field name="company_id" eval="False"/>

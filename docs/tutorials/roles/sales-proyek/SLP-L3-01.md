@@ -24,10 +24,10 @@ visibility: role_restricted
 status: verified
 sandbox_anchor: "Inquiry baru dengan satu kebutuhan yang namanya tidak ada di daftar produk."
 last_verified_at: "2026-12-27"
-friction_level: moderate
+friction_level: smooth
 current_step_count: 7
 automation_potential: partial
-friction_refs: [FRIC-PI-02]
+friction_refs: []
 key_buttons: ["Cocokkan Produk", "Mulai Cari", "Kandidat Ditemukan", "Tidak Bisa Dipenuhi"]
 evidence_files:
   - addons/clickerp_pi_sourcing/models/discovery.py
@@ -72,11 +72,11 @@ Dua minggu kemudian sales lain menanyakan barang yang sama. Tidak ada yang tahu 
 5. Bila ada kandidat, catat di tab **Kandidat & Perbandingan**, lalu klik **Kandidat Ditemukan**. Teknisi memeriksa spesifikasinya sebelum permintaan diselesaikan.
 6. Bila tidak ada, isi **Catatan Hasil** dengan sebabnya, lalu klik **Tidak Bisa Dipenuhi**.
 
-> **Estafet ke Sales Proyek:** hasilnya tertulis di riwayat Inquiry, tetapi tidak muncul sebagai pekerjaan sales. Kabari langsung.
+> **Estafet ke Sales Proyek:** penanggung jawab Inquiry mendapat satu aktivitas berisi hasilnya, baik produknya ditemukan maupun tidak.
 
 **Sales Proyek**
 
-7. Buka Inquiry-nya dan baca hasilnya. Bila produknya sudah siap, lanjutkan ke penawaran. Bila tidak, tawarkan pengganti atau beri tahu pelanggan.
+7. Buka aktivitasnya, lalu baca hasilnya di Inquiry. Bila produknya sudah siap, lanjutkan ke penawaran. Bila tidak, tawarkan pengganti atau beri tahu pelanggan.
 
 ## 5. Aturan & Guardrail di Balik Layar
 
@@ -92,7 +92,7 @@ Alur dari kandidat sampai harga jual ada di [barang belum ada di katalog](/help/
 |---|---|---|
 | Kandidatnya tidak cocok | Kebutuhannya hanya ditulis nama merek | Lengkapi rentang, ketelitian, dan standar sebelum meminta |
 | Barangnya ternyata sudah ada | **Cocokkan Produk** dilewati | Pilih produknya di baris, lalu minta Pembelian membatalkan pencarian |
-| Tidak ada kabar | Hasilnya hanya tertulis di riwayat | Buka Inquiry-nya, lalu lihat status pencariannya |
+| Tidak ada kabar | Pencariannya belum selesai | Buka Inquiry-nya, lalu lihat status pencariannya |
 | Tender hampir tutup | Pencarian belum selesai | Tanyakan perkiraan ke Pembelian. Jangan menawarkan barang yang belum pasti ada |
 
 ## 7. Checklist Selesai dengan Benar

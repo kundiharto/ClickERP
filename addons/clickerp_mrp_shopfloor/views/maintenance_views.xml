@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_equipment_form_shopfloor" model="ir.ui.view">
+        <field name="name">maintenance.equipment.form.shopfloor</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='technician_user_id']" position="after">
+                <field name="workcenter_id" options="{'no_create': True}" groups="mrp.group_mrp_user" placeholder="Bila alatnya dipakai di produksi"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_request_form_shopfloor" model="ir.ui.view">
+        <field name="name">maintenance.request.form.shopfloor</field>
+        <field name="model">maintenance.request</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_request_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='equipment_id']" position="after">
+                <field name="workcenter_id" invisible="not workcenter_id" groups="mrp.group_mrp_user"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

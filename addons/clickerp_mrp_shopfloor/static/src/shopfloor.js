@@ -63,6 +63,7 @@ export class ShopFloor extends Component {
             pinInput: "",
             step: null, // { card, step, html, value, note, photo }
             menuFor: null,
+            menuDown: false,
             noteDlg: null, // { kind, card, text, loss }
             image: null,
             fm: null, // dialog formulir tambahan
@@ -365,7 +366,14 @@ export class ShopFloor extends Component {
     }
     toggleMenu(card, ev) {
         ev.stopPropagation();
+        const button = ev.currentTarget;
+        const main = button.closest(".sf_main");
+        // Menunya terbuka ke atas hanya bila muat; pada kartu di baris pertama bagian atasnya terpotong dan tidak bisa digulir.
+        this.state.menuDown = !main || button.getBoundingClientRect().top - main.getBoundingClientRect().top < 380;
         this.state.menuFor = this.state.menuFor === card.id ? null : card.id;
+        if (this.state.menuFor && this.state.menuDown) {
+            setTimeout(() => button.parentElement?.querySelector(".sf_menu")?.scrollIntoView({ block: "nearest" }), 50);
+        }
     }
     openMo(card) {
         this.state.menuFor = null;
@@ -385,7 +393,27 @@ export class ShopFloor extends Component {
         this.state.menuFor = null;
         this.state.noteDlg = {
             kind, card, text: "", loss: this.state.losses.length ? String(this.state.losses[0].id) : "",
+            equipment: [], equipmentId: "", block: false, open: "", blocked: false, photo: null, photoName: "",
         };
+        if (kind === "maint") {
+            return this.loadMaintenance(this.state.noteDlg);
+        }
+    }
+    async loadMaintenance(d) {
+        try {
+            const options = await this.orm.call(WO, "sf_maintenance_options", [[d.card.id]]);
+            // id-nya teks, sama seperti nilai dari <select>; bila berbeda jenis, pilihannya tidak tampil terpilih
+            const equipment = options.equipment.map((e) => ({ ...e, id: String(e.id) }));
+            Object.assign(d, options, { equipment, equipmentId: equipment.length === 1 ? equipment[0].id : "" });
+        } catch (e) {
+            this.fail(e);
+        }
+    }
+    /** Nama permintaan yang masih terbuka untuk alat yang dipilih. */
+    get openRequest() {
+        const d = this.state.noteDlg;
+        const equipment = d.equipment.find((e) => e.id === d.equipmentId);
+        return equipment ? equipment.open : d.open;
     }
     closeNote() {
         this.state.noteDlg = null;
@@ -400,12 +428,16 @@ export class ShopFloor extends Component {
         } else if (d.kind === "alert") {
             ok = await this.call("sf_create_alert", d.card.id, [d.text]);
         } else if (d.kind === "maint") {
-            ok = await this.call("sf_request_maintenance", d.card.id, [d.text]);
+            ok = await this.call("sf_request_maintenance", d.card.id, [d.text, parseInt(d.equipmentId) || false, d.block, d.photo, d.photoName]);
         }
         if (ok !== null) {
             this.state.noteDlg = null;
-            this.notification.add("Tersimpan.", { type: "success" });
+            this.notification.add(d.kind === "maint" ? this.maintenanceDone(ok) : "Tersimpan.", { type: "success" });
         }
+    }
+    maintenanceDone(res) {
+        const text = res.existing ? `Keterangan ditambahkan ke ${res.name}.` : `${res.name} dikirim.`;
+        return res.blocked ? `${text} Pusat kerja diblokir.` : text;
     }
     unblock(card) {
         return this.call("sf_unblock", card.id);
@@ -434,15 +466,16 @@ export class ShopFloor extends Component {
     closeImage() {
         this.state.image = null;
     }
-    onPhoto(ev) {
+    /** Foto untuk langkah kerja atau permintaan perawatan, sesuai `target`. */
+    onPhoto(ev, target = this.state.step) {
         const file = ev.target.files && ev.target.files[0];
         if (!file) {
             return;
         }
         const reader = new FileReader();
         reader.onload = () => {
-            this.state.step.photo = String(reader.result).split(",")[1];
-            this.state.step.photoName = file.name;
+            target.photo = String(reader.result).split(",")[1];
+            target.photoName = file.name;
         };
         reader.readAsDataURL(file);
     }

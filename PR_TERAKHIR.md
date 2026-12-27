@@ -1,3 +1,18 @@
+# PR_TERAKHIR — Perubahan sampai ke orang yang tepat
+
+- **Planning (`clickerp_planning`).** Shift terbit yang jam, orang, atau perannya berubah ditandai, dan **Kabarkan Perubahan** mengirim email hanya ke yang terdampak, termasuk orang yang digantikan. Shift yang jatuh pada cuti disebut sebelum terbit dan bisa dijadikan shift terbuka. Pengulangan menyebut tanggal yang dilewati.
+- **Shop Floor (`clickerp_mrp_shopfloor`).** **Minta Perawatan** kini bisa dipakai operator, supervisor, dan manajer. Pilih alat, lampirkan foto, dan blokir pusat kerja dalam satu simpan; permintaan yang masih terbuka tidak digandakan. Menu **Opsi** di kartu baris pertama tidak lagi terpotong.
+- **Janji Temu (`clickerp_appointment`).** Janji yang dicatat staf diperingatkan bila bentrok, dengan tiga waktu kosong terdekat. Judul acara pribadi tidak ditampilkan.
+- **Layanan Lapangan (`clickerp_field_service`).** **Buat Tugas Lapangan** menanyakan teknisi dan jadwalnya. Agen tiket tidak lagi otomatis menjadi petugasnya.
+- **Akuntansi (`clickerp_account_closing`).** Draf faktur dan tagihan yang akan masuk ke bulan lalu diberi peringatan, dengan tombol untuk mencatatnya di bulan berjalan.
+- **Inquiry (`clickerp_pi_inquiry`).** Penanggung jawab Inquiry mendapat aktivitas saat pencarian produknya selesai, tidak bisa dipenuhi, atau dibatalkan.
+- **Hak akses tidak berubah,** kecuali jendela Buat Tugas Lapangan yang dibuka untuk Agen Layanan Pelanggan.
+- **Hasil tes:** setelah digabung dengan master, 279 tes modul yang berubah dan yang terkait lulus di database baru, dan 114 tes lulus di salinan data simulasi. Sebelumnya, tes absensi, mutu, dan kalibrasi juga dijalankan: satu gagal, `test_day_with_overtime_is_one_span`, yang memang sudah gagal di database kosong sebelum perubahan ini.
+- **Dicoba di layar** dengan salinan data simulasi: jadwal shift sebagai Manajer SDM, Shop Floor sebagai Supervisor Produksi, tiket dan janji sebagai Agen Layanan, dan tagihan sebagai Akuntan.
+- **Belum diuji:** pengiriman email sungguhan, foto dari kamera tablet, dan aktivitas Inquiry di layar.
+- **Setelah dipasang:** isi **Pusat Kerja** di data peralatan supaya alatnya muncul di Shop Floor. Email perubahan shift perlu server email keluar.
+- **Pemasangan:** cadangkan database, lalu `-u clickerp_planning,clickerp_mrp_shopfloor,clickerp_appointment,clickerp_field_service,clickerp_account_closing,clickerp_pi_inquiry,clickerp_roles,clickerp_help`, dan mulai ulang server.
+
 # PR_TERAKHIR — Permintaan dari situs, log AI, dan petunjuk Aturan
 
 - **Formulir situs (`clickerp_website_crm`, baru).** Terpasang sendiri bila Situs Web dan CRM ada. Formulir Hubungi Kami bawaan membuat peluang dengan tim dan penanggung jawab. Penerimanya diatur di pengaturan situs. Halaman yang pernah disunting tidak diubah.

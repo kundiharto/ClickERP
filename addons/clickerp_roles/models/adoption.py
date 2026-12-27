@@ -161,7 +161,7 @@ class HrLeave(models.Model):
             slots = Slot.search([('resource_id', '=', resource.id), ('start_datetime', '<', leave.date_to), ('end_datetime', '>', leave.date_from)])
             for slot in slots:
                 if opens:
-                    slot.write({'resource_id': False, 'request_to_switch': False})
+                    slot.with_context(planning_known=True).write({'resource_id': False, 'request_to_switch': False})
                     slot.message_post(body=self.env._('Dibuka kembali karena cuti %s disetujui.', leave.employee_id.name))
                 else:
                     slot.message_post(body=self.env._('Bertabrakan dengan cuti %s yang disetujui.', leave.employee_id.name))

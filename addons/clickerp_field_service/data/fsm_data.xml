@@ -7,6 +7,13 @@
         <field name="delay_count">0</field>
         <field name="res_model">clickerp.helpdesk.ticket</field>
     </record>
+    <record id="activity_fsm_visit" model="mail.activity.type">
+        <field name="name">Kunjungan lapangan</field>
+        <field name="summary">Kunjungi pelanggan</field>
+        <field name="icon">fa-map-marker</field>
+        <field name="delay_count">0</field>
+        <field name="res_model">project.task</field>
+    </record>
     <record id="worksheet_service" model="clickerp.fsm.worksheet.template">
         <field name="name">Laporan Servis Umum</field>
     </record>

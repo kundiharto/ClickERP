@@ -14,4 +14,16 @@
 </ul>
 ]]></field>
     </record>
+    <record id="mail_template_change" model="mail.template">
+        <field name="name">Planning: perubahan jadwal karyawan</field>
+        <field name="model_id" ref="hr.model_hr_employee"/>
+        <field name="subject">Jadwal kerja Anda berubah</field>
+        <field name="description">Dikirim ke orang yang shiftnya berubah setelah terbit. Variabel: ctx.slot_ids (daftar id shift).</field>
+        <field name="body_html"><![CDATA[
+<p>Halo <t t-out="object.name"/>, ada perubahan pada jadwal kerja Anda:</p>
+<ul>
+    <li t-foreach="object.env['clickerp.planning.slot'].browse(ctx.get('slot_ids') or [])" t-as="slot"><t t-out="slot.get_change_text(object)"/></li>
+</ul>
+]]></field>
+    </record>
 </odoo>

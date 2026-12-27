@@ -8,8 +8,7 @@ from odoo.tests.common import TransactionCase
 S = 'clickerp.planning.slot'
 
 
-@tagged('post_install', '-at_install', 'clickerp_planning')
-class TestPlanning(TransactionCase):
+class PlanningCommon(TransactionCase):
 
     @classmethod
     def setUpClass(cls):
@@ -38,6 +37,10 @@ class TestPlanning(TransactionCase):
                 'start_datetime': start, 'end_datetime': start + timedelta(hours=hours)}
         vals.update(kw)
         return self.env[S].create(vals)
+
+
+@tagged('post_install', '-at_install', 'clickerp_planning')
+class TestPlanning(PlanningCommon):
 
     def test_00_hr_officer_without_planning_creates_employee(self):
         hr = new_test_user(self.env, 'sdm_plan', groups='hr.group_hr_user')

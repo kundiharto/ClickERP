@@ -10,6 +10,12 @@
                     <field name="employee_ids" widget="many2many_tags" placeholder="Kosong = semua karyawan"/>
                     <field name="shift_count"/>
                 </group>
+                <div class="alert alert-warning" role="alert" invisible="not conflict_text">
+                    <strong>Shift berikut jatuh pada cuti orangnya:</strong>
+                    <field name="conflict_text" nolabel="1" readonly="1" class="mb-2"/>
+                    <field name="open_conflicts" class="d-inline-block w-auto mb-0"/>
+                    <label for="open_conflicts" string="Jadikan shift terbuka, supaya bisa diambil rekannya"/>
+                </div>
                 <footer>
                     <button name="action_publish_send" type="object" string="Terbitkan &amp; Kirim" class="btn-primary"/>
                     <button name="action_publish" type="object" string="Terbitkan Saja"/>

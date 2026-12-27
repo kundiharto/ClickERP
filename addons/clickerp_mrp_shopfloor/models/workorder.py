@@ -1,3 +1,7 @@
+import base64
+
+from markupsafe import Markup
+
 from odoo import api, fields, models
 from odoo.exceptions import UserError, AccessError
 
@@ -99,7 +103,7 @@ class MrpWorkorder(models.Model):
 
     @api.model
     def sf_capabilities(self):
-        return {'maintenance': 'maintenance.request' in self.env, 'quality': False}
+        return {'maintenance': True, 'quality': False}
 
     @api.model
     def sf_board(self, employee_id=False, search='', only_ready=False):
@@ -321,16 +325,66 @@ class MrpWorkorder(models.Model):
         self.production_id.message_post(body=self.env._('[%(wo)s] %(note)s', wo=self.name, note=note))
         return True
 
-    def sf_request_maintenance(self, note=''):
+    def _sf_equipment(self):
+        """Alat di pusat kerja ini yang masih dipakai."""
         self.ensure_one()
-        if 'maintenance.request' not in self.env:
-            raise UserError(self.env._('Modul perawatan belum terpasang.'))
-        req = self.env['maintenance.request'].create({
-            'name': self.env._('Perawatan %(wc)s (%(wo)s)', wc=self.workcenter_id.name, wo=self.production_id.name),
-            'description': note or self.env._('Diminta dari Shop Floor oleh %s.', self.env.user.name),
-        })
-        self.production_id.message_post(body=self.env._('Permintaan perawatan dibuat: %s', req.name))
-        return req.id
+        return self.env['maintenance.equipment'].search([('workcenter_id', '=', self.workcenter_id.id), ('company_id', 'in', (False, self.company_id.id))])
+
+    def _sf_open_request(self, equipment):
+        """Permintaan yang masih terbuka untuk alat ini; tanpa alat, untuk pusat kerjanya. Dibaca sebagai sistem, karena pembuatnya bisa orang lain."""
+        target = [('equipment_id', '=', equipment.id)] if equipment else [('equipment_id', '=', False), ('workcenter_id', '=', self.workcenter_id.id)]
+        return self.env['maintenance.request'].sudo().search(target + [
+            ('maintenance_type', '=', 'corrective'),
+            ('state', 'not in', ('done', 'cancelled')), ('company_id', '=', self.company_id.id)], limit=1)
+
+    def sf_maintenance_options(self):
+        """Isi jendela Minta Perawatan: alat di pusat kerja ini, beserta permintaan yang masih terbuka."""
+        self.ensure_one()
+        return {'equipment': [{'id': e.id, 'name': e.display_name, 'open': self._sf_open_request(e).name or ''} for e in self._sf_equipment()],
+                'open': self._sf_open_request(self.env['maintenance.equipment']).name or '', 'blocked': self.workcenter_id.working_state == 'blocked'}
+
+    def sf_request_maintenance(self, note='', equipment_id=False, block=False, photo=None, photo_name=''):
+        """Satu simpan: permintaan perawatan, hambatan bila alatnya tidak dapat dipakai, dan riwayat di pesanan produksi.
+        Bila permintaan untuk alat yang sama masih terbuka, keterangannya ditambahkan ke sana."""
+        self.ensure_one()
+        note = (note or '').strip()
+        equipment = self._sf_equipment().filtered(lambda e: e.id == equipment_id)
+        if equipment_id and not equipment:
+            raise UserError(self.env._('Alat ini tidak terdaftar di pusat kerja %s.', self.workcenter_id.name))
+        request = self._sf_open_request(equipment)
+        existing = bool(request)
+        if not existing:
+            # Lewat sudo: pemiliknya dihitung ulang dari karyawan pemegang alat, sehingga aturan "permintaan milik sendiri" menolak operator.
+            request = self.env['maintenance.request'].sudo().create({
+                'name': self.env._('Perawatan %(what)s (%(mo)s)', what=equipment.name or self.workcenter_id.name, mo=self.production_id.name),
+                'description': Markup('<p>%s</p>') % (note or self.env._('Diminta dari Shop Floor.')),
+                'equipment_id': equipment.id, 'workcenter_id': self.workcenter_id.id, 'company_id': self.company_id.id,
+                'priority': '3' if block else False})
+            request.owner_user_id = self.env.uid
+        elif block:
+            request.priority = '3'
+        request.message_subscribe(partner_ids=self.env.user.partner_id.ids)
+        files = [(photo_name or self.env._('Foto.jpg'), base64.b64decode(photo))] if photo else []
+        if existing:
+            request.message_post(body=self.env._('Dari Shop Floor, %(mo)s: %(note)s', mo=self.production_id.name, note=note or self.env._('masih bermasalah.')),
+                                 attachments=files)
+        elif files:
+            request.message_post(body=self.env._('Foto dari Shop Floor.'), attachments=files)
+        blocked = bool(block) and self.workcenter_id.working_state != 'blocked'
+        if blocked:
+            self.sf_block(self._sf_breakdown_loss().id, ' · '.join(x for x in (note, request.name) if x))
+        self.production_id.message_post(body=Markup('%s %s %s') % (
+            self.env._('Keterangan ditambahkan ke permintaan perawatan yang masih terbuka:') if existing else self.env._('Permintaan perawatan dibuat:'),
+            request._get_html_link(), self.env._('Pusat kerja %s diblokir.', self.workcenter_id.name) if blocked else ''))
+        return {'id': request.id, 'name': request.name, 'existing': existing, 'blocked': blocked}
+
+    def _sf_breakdown_loss(self):
+        """Alasan hambatan "kerusakan alat"; bila sudah dihapus, alasan ketersediaan yang pertama."""
+        Loss = self.env['mrp.workcenter.productivity.loss']
+        loss = self.env.ref('mrp.block_reason1', raise_if_not_found=False) or Loss.search([('loss_type', '=', 'availability')], limit=1)
+        if not loss:
+            raise UserError(self.env._('Belum ada alasan hambatan jenis ketersediaan. Minta Manajer Produksi menambahkannya.'))
+        return loss
 
     def sf_detail(self):
         self.ensure_one()

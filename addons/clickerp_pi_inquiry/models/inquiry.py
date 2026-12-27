@@ -262,6 +262,22 @@ class Inquiry(models.Model):
             rec._update_state()
         return True
 
+    def _announce_discovery(self, state, product, items):
+        """Satu aktivitas untuk PIC begitu pencarian produknya selesai, ditemukan ataupun tidak. `items`: pasangan (baris, catatan)."""
+        self.ensure_one()
+        user = self.owner_id if self.owner_id.active else self.create_uid
+        if self.state in CLOSED or not user.active or user._is_superuser():
+            return
+        names = ', '.join(line.name for line, _note in items)
+        if state == 'resolved':
+            summary = self.env._('Produk ditemukan: %s', product.display_name) if product else self.env._('Produk ditemukan untuk %s', names)
+        elif state == 'cannot_fulfill':
+            summary = self.env._('Tidak ada produk untuk %s', names)
+        else:
+            summary = self.env._('Pencarian dibatalkan: %s', names)
+        note = Markup('<ul>%s</ul>') % Markup('').join(Markup('<li>%s: %s</li>') % (line.name, text) for line, text in items)
+        self.sudo().activity_schedule('clickerp_pi_inquiry.activity_discovery_result', user_id=user.id, summary=summary[:200], note=note)
+
     def action_share_result(self):
         """Inquiry internal: kirim ringkasan hasil ke pemohon."""
         for rec in self:

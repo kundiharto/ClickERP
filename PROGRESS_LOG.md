@@ -481,3 +481,10 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - **AI ✅** Perubahan lewat AI bisa ditelusuri dari log sampai dokumennya, sebatas hak baca.
 - **Insights ✅** Yang belum memegang bidang diberi tahu sebelum mengisi aturan.
 - **Pelajaran:** halaman situs jangan diubah lewat tampilan turunan, karena bagian yang disentuh tidak bisa lagi disunting di editornya. Ubah isi halaman bawaannya setiap modul diperbarui, dan biarkan salinan yang sudah disunting. Tandai juga halamannya sudah diubah (`arch_updated`), karena server dengan `--dev=xml` membaca halaman dari berkasnya. Server uji perlu dijalankan dengan pilihan yang sama seperti server aslinya.
+
+## 2026-12-27 — Paket kedua prioritas sedang, branch `feat/prioritas-sedang-2`
+
+- **Jadwal ✅** Perubahan shift dikabarkan ke orangnya, bentrok cuti terlihat sebelum terbit, dan janji yang bentrok diperingatkan.
+- **Lapangan dan produksi ✅** Tugas lapangan langsung punya teknisi dan jadwal. Kerusakan alat dilaporkan dari kartu pekerjaan, tanpa permintaan ganda.
+- **Penjualan dan keuangan ✅** Sales dikabari saat pencarian produknya selesai. Tagihan bulan lalu diperingatkan sebelum dikonfirmasi.
+- **Pelajaran:** tes yang lulus belum membuktikan tombolnya bisa diklik. Menu yang terpotong dan pilihan alat yang tidak tampil baru ketahuan saat dicoba di layar.

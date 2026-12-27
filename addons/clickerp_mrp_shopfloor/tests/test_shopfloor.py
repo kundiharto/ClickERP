@@ -3,8 +3,7 @@ from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
 
 
-@tagged('post_install', '-at_install', 'clickerp_mrp_shopfloor')
-class TestShopFloor(TransactionCase):
+class ShopFloorCommon(TransactionCase):
 
     @classmethod
     def setUpClass(cls):
@@ -29,6 +28,10 @@ class TestShopFloor(TransactionCase):
         cls.mo.action_confirm()
         cls.wo = cls.mo.workorder_ids
         cls.emp = env['hr.employee'].create({'name': 'Operator Satu', 'pin': '1234'})
+
+
+@tagged('post_install', '-at_install', 'clickerp_mrp_shopfloor')
+class TestShopFloor(ShopFloorCommon):
 
     def test_01_steps_created_and_card(self):
         d = self.wo.sf_detail()
@@ -119,9 +122,8 @@ class TestShopFloor(TransactionCase):
         self.assertTrue(self.mo.message_ids.filtered(lambda m: 'Cek mesin' in (m.body or '')))
         with self.assertRaises(UserError):
             self.wo.sf_log_note('  ')
-        if 'maintenance.request' in self.env:
-            rid = self.wo.sf_request_maintenance('Bearing berisik')
-            self.assertTrue(self.env['maintenance.request'].browse(rid).exists())
+        result = self.wo.sf_request_maintenance('Bearing berisik')
+        self.assertTrue(self.env['maintenance.request'].browse(result['id']).exists())
 
     def test_11_add_workorder_component_byproduct(self):
         extra_wc = self.env['mrp.workcenter'].create({'name': 'Gudang Finishing SF'})

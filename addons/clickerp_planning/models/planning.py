@@ -6,7 +6,7 @@ import pytz
 
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
-from odoo.tools import html_escape
+from odoo.tools import format_date, html_escape
 
 UNITS = [('day', 'Hari'), ('week', 'Minggu'), ('month', 'Bulan')]
 DEFAULT_REPEAT_MONTHS = 6
@@ -92,6 +92,15 @@ class PlanningSlot(models.Model):
     request_to_switch = fields.Boolean('Minta Tukar', copy=False, tracking=True)
     leave_conflict = fields.Boolean('Bentrok Cuti', compute='_compute_leave_conflict')
     overlap_warning = fields.Boolean(compute='_compute_overlap')
+    repeat_note = fields.Text('Catatan Pengulangan', copy=False, readonly=True)
+    # Yang terakhir diketahui orangnya. Bila shift terbit berbeda dari ini, ada orang yang belum dikabari.
+    told_employee_id = fields.Many2one('hr.employee', copy=False, readonly=True)
+    told_role_id = fields.Many2one('clickerp.planning.role', copy=False, readonly=True)
+    told_start = fields.Datetime(copy=False, readonly=True)
+    told_end = fields.Datetime(copy=False, readonly=True)
+    needs_notice = fields.Boolean('Belum Dikabarkan', compute='_compute_needs_notice', store=True,
+                                  help='Shift ini berubah setelah terbit, dan orangnya belum diberi tahu.')
+    notice_text = fields.Char(compute='_compute_notice_text')
     mine = fields.Boolean(compute='_compute_mine')
 
     # ------------------------------------------------------------------ compute
@@ -137,13 +146,39 @@ class PlanningSlot(models.Model):
         return self.env['res.company']._clickerp_period_text(self.start_datetime, self.end_datetime, self.resource_id.tz)
 
     def _compute_leave_conflict(self):
+        slots = self.filtered(lambda s: s.employee_id and s.start_datetime and s.end_datetime)
+        leaves = {}
+        if slots and 'hr.leave' in self.env:
+            for leave in self.env['hr.leave'].sudo().search([
+                    ('employee_id', 'in', slots.employee_id.ids), ('state', '=', 'validate'),
+                    ('date_from', '<', max(slots.mapped('end_datetime'))), ('date_to', '>', min(slots.mapped('start_datetime')))]):
+                leaves.setdefault(leave.employee_id.id, []).append((leave.date_from, leave.date_to))
         for rec in self:
-            conflict = False
-            if rec.employee_id and 'hr.leave' in self.env and rec.start_datetime and rec.end_datetime:
-                conflict = bool(self.env['hr.leave'].sudo().search_count([
-                    ('employee_id', '=', rec.employee_id.id), ('state', '=', 'validate'),
-                    ('date_from', '<', rec.end_datetime), ('date_to', '>', rec.start_datetime)]))
-            rec.leave_conflict = conflict
+            rec.leave_conflict = rec in slots and any(start < rec.end_datetime and end > rec.start_datetime
+                                                      for start, end in leaves.get(rec.employee_id._origin.id, ()))
+
+    @api.depends('state', 'employee_id', 'role_id', 'start_datetime', 'end_datetime', 'told_employee_id', 'told_role_id', 'told_start', 'told_end')
+    def _compute_needs_notice(self):
+        for rec in self:
+            rec.needs_notice = bool(rec.state == 'published' and rec.told_start and rec._notice_employees())
+
+    @api.depends('needs_notice', 'employee_id', 'told_employee_id')
+    def _compute_notice_text(self):
+        for rec in self:
+            rec.notice_text = ', '.join(rec.sudo()._notice_employees().mapped('name')) if rec.needs_notice else False
+
+    def _notice_employees(self):
+        """Orang yang jadwalnya berubah sejak terakhir dikabari: pemegang lama dan baru bila orangnya diganti."""
+        self.ensure_one()
+        if self.employee_id != self.told_employee_id:
+            return self.told_employee_id | self.employee_id
+        same = (self.start_datetime, self.end_datetime, self.role_id) == (self.told_start, self.told_end, self.told_role_id)
+        return self.env['hr.employee'] if same else self.employee_id
+
+    def _mark_told(self):
+        for rec in self:
+            super(PlanningSlot, rec).write({'told_employee_id': rec.employee_id.id, 'told_role_id': rec.role_id.id,
+                                            'told_start': rec.start_datetime, 'told_end': rec.end_datetime})
 
     def _compute_overlap(self):
         for rec in self:
@@ -201,9 +236,19 @@ class PlanningSlot(models.Model):
                 vals['end_datetime'] = start + timedelta(hours=tpl.duration, days=tpl.span_days - 1)
                 vals.setdefault('role_id', tpl.role_id.id)
         slots = super().create(vals_list)
+        slots.filtered(lambda s: s.state == 'published')._mark_told()
         for slot in slots.filtered('repeat'):
             slot._generate_recurrence()
         return slots
+
+    def write(self, vals):
+        """Shift yang baru pertama kali terbit menjadi patokan. Sesudah itu patokannya hanya bergerak saat orangnya dikabari, saat ia sendiri
+        yang mengubah (konteks `planning_known`), atau bila shiftnya sudah lewat."""
+        res = super().write(vals)
+        if {'state', 'resource_id', 'role_id', 'start_datetime', 'end_datetime'} & set(vals):
+            known, now = self.env.context.get('planning_known'), fields.Datetime.now()
+            self.filtered(lambda s: s.state == 'published' and (known or not s.told_start or s.end_datetime < now))._mark_told()
+        return res
 
     def _generate_recurrence(self):
         self.ensure_one()
@@ -223,16 +268,32 @@ class PlanningSlot(models.Model):
                            'allocated_percentage': self.allocated_percentage, 'name': self.name, 'repeat': False,
                            'recurrence_uid': uid, 'template_id': self.template_id.id, 'state': 'draft'})
             n += 1
-        # lewati kejadian yang bentrok alih-alih menggagalkan seluruhnya
-        created = self.browse()
+        # lewati kejadian yang bentrok alih-alih menggagalkan seluruhnya, lalu sebutkan tanggalnya
+        created, skipped = self.browse(), []
         for vals in copies:
             try:
                 with self.env.cr.savepoint():
                     created |= self.create([vals])
             except ValidationError:
-                continue
+                skipped.append(vals['start_datetime'])
         self.repeat = False
+        notes = []
+        if skipped:
+            notes.append(self.env._('%(count)s tanggal dilewati karena %(who)s sudah punya shift lain: %(days)s.', count=len(skipped),
+                                    who=self.resource_id.name, days=self._days_text(skipped)))
+        on_leave = (self | created).filtered('leave_conflict')
+        if on_leave:
+            notes.append(self.env._('%(count)s shift jatuh pada cuti %(who)s: %(days)s.', count=len(on_leave), who=self.resource_id.name,
+                                    days=self._days_text(on_leave.mapped('start_datetime'))))
+        self.repeat_note = '\n'.join(notes) or False
         return created
+
+    def _days_text(self, starts):
+        """Tanggal setempat yang ringkas, mis. '5 Jan, 12 Jan 2026'. Lebih dari sepuluh diringkas."""
+        zone = pytz.timezone(self[:1].resource_id.tz or self.env.company.tz or 'Asia/Jakarta')
+        days = sorted({pytz.utc.localize(start).astimezone(zone).date() for start in starts})
+        shown = [format_date(self.env, day, lang_code='id_ID', date_format='d MMM' if day != days[-1] and len(days) <= 10 else 'd MMM y') for day in days[:10]]
+        return ', '.join(shown) + (self.env._(', dan %s tanggal lain', len(days) - 10) if len(days) > 10 else '')
 
     # ------------------------------------------------------------------ penerbitan
     def action_publish(self):
@@ -301,7 +362,7 @@ class PlanningSlot(models.Model):
             if emp and emp == rec.employee_id:
                 raise UserError(self.env._('Anda tidak dapat mengambil shift Anda sendiri.'))
             rec._can_take(emp)
-            rec.sudo().write({'resource_id': emp.resource_id.id, 'request_to_switch': False})
+            rec.sudo().with_context(planning_known=True).write({'resource_id': emp.resource_id.id, 'request_to_switch': False})
             rec.sudo().message_post(body=self.env._('Shift diambil alih oleh %s.', emp.name))
         return True
 
@@ -311,7 +372,7 @@ class PlanningSlot(models.Model):
                 raise UserError(self.env._('Hanya shift terbuka yang sudah terbit yang dapat diambil.'))
             emp = rec._my_employee()
             rec._can_take(emp)
-            rec.sudo().resource_id = emp.resource_id
+            rec.sudo().with_context(planning_known=True).resource_id = emp.resource_id
         return True
 
     def action_unassign(self):
@@ -323,7 +384,7 @@ class PlanningSlot(models.Model):
             rec._check_mine_future()
             if rec.start_datetime - timedelta(days=conf['unassign_days']) < fields.Datetime.now():
                 raise UserError(self.env._('Batas pelepasan shift adalah %s hari sebelum mulai.', conf['unassign_days']))
-            rec.sudo().write({'resource_id': False, 'request_to_switch': False})
+            rec.sudo().with_context(planning_known=True).write({'resource_id': False, 'request_to_switch': False})
         return True
 
     # ------------------------------------------------------------------ rencana otomatis
@@ -365,7 +426,7 @@ class PlanningSlot(models.Model):
     def planning_grid(self, date_from, days=7):
         """Data untuk tampilan jadwal: baris sumber daya + baris Shift Terbuka, kolom hari."""
         start = fields.Datetime.to_datetime(date_from).replace(hour=0, minute=0, second=0)
-        end = start + timedelta(days=days)
+        end, now = start + timedelta(days=days), fields.Datetime.now()
         # margin 1 hari agar aman terhadap selisih zona waktu antara UTC dan tampilan pengguna
         slots = self.search([('start_datetime', '<', end + timedelta(days=1)), ('end_datetime', '>', start - timedelta(days=1))])
         rows = {}
@@ -375,17 +436,64 @@ class PlanningSlot(models.Model):
             row['slots'].append({
                 'id': slot.id, 'start': fields.Datetime.to_string(slot.start_datetime), 'end': fields.Datetime.to_string(slot.end_datetime),
                 'role': slot.role_id.name or '', 'color': slot.role_id.color or 0, 'state': slot.state, 'hours': slot.allocated_hours,
-                'note': slot.name or '', 'conflict': slot.leave_conflict, 'switch': slot.request_to_switch})
+                'note': slot.name or '', 'conflict': slot.leave_conflict, 'switch': slot.request_to_switch,
+                'untold': slot.notice_text if slot.needs_notice and slot.end_datetime > now else False})
         # sertakan karyawan tanpa shift pada periode bagi manajer
         if self.env.user.has_group('clickerp_planning.group_planning_manager'):
             for emp in self.env['hr.employee'].sudo().search([('active', '=', True)], limit=200):
                 if emp.resource_id and emp.resource_id.id not in rows:
                     rows[emp.resource_id.id] = {'id': emp.resource_id.id, 'name': emp.name, 'slots': []}
         ordered = sorted(rows.values(), key=lambda r: (r['id'] != 0, r['name']))
-        return {'from': fields.Datetime.to_string(start), 'days': days, 'rows': ordered,
-                'can_manage': self.env.user.has_group('clickerp_planning.group_planning_manager')}
+        manager = self.env.user.has_group('clickerp_planning.group_planning_manager')
+        return {'from': fields.Datetime.to_string(start), 'days': days, 'rows': ordered, 'can_manage': manager,
+                'untold': self.search_count(self._untold_domain()) if manager else 0}
 
     # ------------------------------------------------------------------ kirim jadwal
     def _send_schedule_mail(self, employee, slots):
         self.env.ref('clickerp_planning.mail_template_schedule').clickerp_send(
             employee, employee.work_email, slot_ids=slots.sorted('start_datetime').ids)
+
+    @api.model
+    def _untold_domain(self):
+        return [('needs_notice', '=', True), ('end_datetime', '>', fields.Datetime.now())]
+
+    def get_change_text(self, employee):
+        """Satu kalimat perubahan untuk `employee`; dipakai templat email perubahan jadwal."""
+        self.ensure_one()
+        before = self.env['res.company']._clickerp_period_text(self.told_start, self.told_end, employee.resource_id.tz)
+        if self.employee_id != employee:
+            return self.env._('%s: Anda tidak lagi bertugas di shift ini.', before)
+        role = f' ({self.role_id.name})' if self.role_id else ''
+        if self.told_employee_id != employee:
+            return self.env._('%s: shift baru untuk Anda.', self.get_time_text() + role)
+        if (self.told_start, self.told_end) != (self.start_datetime, self.end_datetime):
+            return self.env._('%(now)s, sebelumnya %(before)s.', now=self.get_time_text() + role, before=before)
+        return self.env._('%(when)s: peran Anda sekarang %(role)s.', when=self.get_time_text(), role=self.role_id.name or '-')
+
+    def _send_changes(self, only=None):
+        """Kabari orang yang terdampak saja, satu email per orang. Shift yang orangnya belum punya email kerja tetap ditandai."""
+        slots = self.filtered('needs_notice').sudo()
+        affected = {slot: slot._notice_employees() & only if only is not None else slot._notice_employees() for slot in slots}
+        people = self.env['hr.employee'].sudo().union(*affected.values())
+        silent = people.filtered(lambda e: not e.work_email)
+        for employee in people - silent:
+            mine = slots.filtered(lambda s: employee in affected[s]).sorted('start_datetime')
+            self.env.ref('clickerp_planning.mail_template_change').clickerp_send(employee, employee.work_email, slot_ids=mine.ids)
+        slots.filtered(lambda s: not affected[s] & silent)._mark_told()
+        return people - silent, silent
+
+    def action_send_changes(self):
+        """Dari satu shift, daftar pilihan, atau (tanpa rekaman) seluruh shift mendatang yang belum dikabarkan."""
+        self.check_access('write')
+        slots = self.filtered('needs_notice') if self else self.search(self._untold_domain())
+        if not slots:
+            raise UserError(self.env._('Tidak ada perubahan yang perlu dikabarkan.'))
+        told, silent = slots._send_changes()
+        if not told:
+            raise UserError(self.env._('Isi email kerja untuk: %s.', ', '.join(silent.mapped('name'))))
+        message = self.env._('Perubahan dikirim ke %s.', ', '.join(told.mapped('name')))
+        if silent:
+            message += ' ' + self.env._('Belum terkirim ke %s karena email kerjanya kosong.', ', '.join(silent.mapped('name')))
+        return {'type': 'ir.actions.client', 'tag': 'display_notification', 'params': {
+            'title': self.env._('Jadwal'), 'message': message, 'type': 'warning' if silent else 'success', 'sticky': bool(silent),
+            'next': {'type': 'ir.actions.client', 'tag': 'soft_reload'}}}

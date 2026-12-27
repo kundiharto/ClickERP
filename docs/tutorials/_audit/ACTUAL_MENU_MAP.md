@@ -608,13 +608,13 @@ Bekerja di layar modul lain atau di belakang layar.
 
 | Menu | Alamat | Status | Peran | Tombol utama | Sumber | Catatan |
 |---|---|---|---|---|---|---|
-| Planning | `/odoo/action-clickerp_planning.action_grid` | active | Supervisor Produksi, Manajer Produksi, Staf SDM, +4 | Hari Ini, Terbitkan & Kirim, Daftar | `addons/clickerp_planning/static/src/grid.js` | - |
-| Jadwal ▸ Jadwal per Sumber Daya | `/odoo/action-clickerp_planning.action_grid` | active | Supervisor Produksi, Manajer Produksi, Staf SDM, +4 | Hari Ini, Terbitkan & Kirim, Daftar | `addons/clickerp_planning/static/src/grid.js` | - |
-| Jadwal ▸ Jadwal Saya | `/odoo/action-clickerp_planning.action_slot_mine` | active | Supervisor Produksi, Manajer Produksi, Staf SDM, +4 | Terbitkan, Jadikan Draf, Rencana Otomatis, Terapkan Preset, Simpan sebagai Preset | `addons/clickerp_planning/views/planning_views.xml:3` | - |
-| Jadwal ▸ Semua Shift | `/odoo/action-clickerp_planning.action_slot` | active | Manajer SDM, Manajer Layanan, Administrator ClickERP | Terbitkan, Jadikan Draf, Rencana Otomatis, Terapkan Preset, Simpan sebagai Preset | `addons/clickerp_planning/views/planning_views.xml:3` | - |
-| Jadwal ▸ Shift Terbuka | `/odoo/action-clickerp_planning.action_slot_open` | active | Supervisor Produksi, Manajer Produksi, Staf SDM, +4 | Baru, Terbitkan, Jadikan Draf, Rencana Otomatis, Terapkan Preset | `addons/clickerp_planning/views/planning_views.xml:52` | - |
+| Planning | `/odoo/action-clickerp_planning.action_grid` | active | Supervisor Produksi, Manajer Produksi, Staf SDM, +4 | Hari Ini, Kabarkan Perubahan (), Terbitkan & Kirim, Daftar | `addons/clickerp_planning/static/src/grid.js` | - |
+| Jadwal ▸ Jadwal per Sumber Daya | `/odoo/action-clickerp_planning.action_grid` | active | Supervisor Produksi, Manajer Produksi, Staf SDM, +4 | Hari Ini, Kabarkan Perubahan (), Terbitkan & Kirim, Daftar | `addons/clickerp_planning/static/src/grid.js` | - |
+| Jadwal ▸ Jadwal Saya | `/odoo/action-clickerp_planning.action_slot_mine` | active | Supervisor Produksi, Manajer Produksi, Staf SDM, +4 | Terbitkan, Kabarkan Perubahan, Jadikan Draf, Rencana Otomatis, Terapkan Preset | `addons/clickerp_planning/views/planning_views.xml:3` | - |
+| Jadwal ▸ Semua Shift | `/odoo/action-clickerp_planning.action_slot` | active | Manajer SDM, Manajer Layanan, Administrator ClickERP | Terbitkan, Kabarkan Perubahan, Jadikan Draf, Rencana Otomatis, Terapkan Preset | `addons/clickerp_planning/views/planning_views.xml:3` | - |
+| Jadwal ▸ Shift Terbuka | `/odoo/action-clickerp_planning.action_slot_open` | active | Supervisor Produksi, Manajer Produksi, Staf SDM, +4 | Baru, Terbitkan, Kabarkan Perubahan, Jadikan Draf, Rencana Otomatis | `addons/clickerp_planning/views/planning_views.xml:61` | - |
 | Jadwal ▸ Terbitkan & Kirim | `/odoo/action-clickerp_planning.action_send_wizard` | active | Manajer SDM, Manajer Layanan, Administrator ClickERP | Baru | `addons/clickerp_planning/wizard/wizard_views.xml:3` | - |
-| Pelaporan ▸ Analisis | `/odoo/action-clickerp_planning.action_slot_analysis` | active | Manajer SDM, Manajer Layanan, Administrator ClickERP | Terbitkan, Jadikan Draf, Rencana Otomatis, Terapkan Preset, Simpan sebagai Preset | `addons/clickerp_planning/views/planning_views.xml:3` | - |
+| Pelaporan ▸ Analisis | `/odoo/action-clickerp_planning.action_slot_analysis` | active | Manajer SDM, Manajer Layanan, Administrator ClickERP | Terbitkan, Kabarkan Perubahan, Jadikan Draf, Rencana Otomatis, Terapkan Preset | `addons/clickerp_planning/views/planning_views.xml:3` | - |
 | Konfigurasi ▸ Peran | `/odoo/action-clickerp_planning.action_role` | active | Manajer SDM, Manajer Layanan, Administrator ClickERP | Baru | `addons/clickerp_planning/views/config_views.xml:3` | - |
 | Konfigurasi ▸ Templat Shift | `/odoo/action-clickerp_planning.action_template` | active | Manajer SDM, Manajer Layanan, Administrator ClickERP | Baru | `addons/clickerp_planning/views/config_views.xml:17` | - |
 | Konfigurasi ▸ Material | `/odoo/action-clickerp_planning.action_material` | active | Manajer SDM, Manajer Layanan, Administrator ClickERP | Baru | `addons/clickerp_planning/views/config_views.xml:25` | - |
@@ -626,7 +626,7 @@ Bekerja di layar modul lain atau di belakang layar.
 |---|---|---|---|---|---|---|
 | Janji Temu | `/odoo/action-clickerp_appointment.action_type` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +3 | Baru, Publikasikan, Batalkan Publikasi | `addons/clickerp_appointment/views/type_views.xml:72` | - |
 | Janji Temu | `/odoo/action-clickerp_appointment.action_type` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +3 | Baru, Publikasikan, Batalkan Publikasi | `addons/clickerp_appointment/views/type_views.xml:72` | - |
-| Pemesanan | `/odoo/action-clickerp_appointment.action_booking` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +3 | Baru, Konfirmasi, Tolak, Batalkan | `addons/clickerp_appointment/views/booking_views.xml:30` | - |
+| Pemesanan | `/odoo/action-clickerp_appointment.action_booking` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +3 | Baru, Konfirmasi, Tolak, Batalkan | `addons/clickerp_appointment/views/booking_views.xml:35` | - |
 | Pelaporan ▸ Analisis | `/odoo/action-clickerp_appointment.action_booking_report` | active | Manajer Layanan, Administrator ClickERP | Konfirmasi, Tolak, Batalkan | `addons/clickerp_appointment/views/booking_views.xml:3` | - |
 | Konfigurasi ▸ Resource | `/odoo/action-clickerp_appointment.action_resource` | active | Manajer Layanan, Administrator ClickERP | Baru | `addons/clickerp_appointment/views/type_views.xml:103` | - |
 

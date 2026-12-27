@@ -139,6 +139,7 @@ Bawaannya mati. Administrator menyalakan **Tutup Bulan** di **Pengaturan ▸ Pen
 - Akuntan menyiapkan. Yang mengunci dan membuka hanya Administrator Akuntansi, hak yang dimiliki peran Manajer Keuangan.
 - **Buka Kembali** wajib beralasan, dan alasannya tersimpan di riwayat. Yang terbuka hanya periode itu; buka dari yang terbaru dulu.
 - **Buku Terkunci Sampai** tampil di layar yang sama.
+- Draf tagihan atau faktur yang akan masuk ke bulan lalu diberi peringatan, walau **Tutup Bulan** mati. Tombol **Catat di** bulan berjalan hanya memindahkan tanggal akuntansinya; tanggal dokumennya tetap.
 
 **Batasan saat ini**
 

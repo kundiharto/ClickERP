@@ -24,10 +24,10 @@ visibility: role_restricted
 status: verified
 sandbox_anchor: "Tiket mana pun yang sedang dikerjakan dan belum punya tugas lapangan. Buka saja, tidak perlu membuat tugasnya."
 last_verified_at: "2026-12-27"
-friction_level: moderate
+friction_level: smooth
 current_step_count: 8
 automation_potential: partial
-friction_refs: [FRIC-FSM-02]
+friction_refs: []
 key_buttons: ["Buat Tugas Lapangan", "Kirim Laporan Kerja", "Tutup Tiket", "Mulai Timer", "Tandai Selesai"]
 evidence_files:
   - addons/clickerp_field_service/models/ticket.py
@@ -61,15 +61,15 @@ Sampai di sana ia tidak tahu alat yang mana, dan kabel penggantinya tertinggal. 
 ## 4. Langkah Penyelesaian & Titik Estafet
 
 1. Buka tiketnya. Lengkapi deskripsinya: nama alat, nomor seri, gejala, dan apa yang sudah dicoba.
-2. Klik **Buat Tugas Lapangan**. Tugasnya terbuka dengan nomor tiket di judulnya.
-3. Ganti **Petugas** menjadi teknisi yang berangkat. Awalnya yang tertulis adalah nama Anda.
-4. Di tab **Layanan Lapangan**, isi **Jadwal Mulai** dan **Jadwal Selesai**, lalu periksa **Alamat**.
+2. Klik **Buat Tugas Lapangan**. Jendela kecil terbuka.
+3. Pilih **Teknisi** yang berangkat dan isi **Jadwal Mulai**. Teknisi yang terakhir menangani pelanggan itu sudah terpilih; ganti bila perlu. Lalu klik **Buat Tugas**.
+4. Tugasnya terbuka dengan nomor tiket di judulnya. Periksa **Alamat** di tab **Layanan Lapangan**.
 5. Teknisi mengklik **Mulai Timer** saat mulai bekerja, lalu mengisi barang yang terpakai dan **Lembar Kerja**. Pilihan dan ya/tidak tinggal diketuk.
 6. Teknisi meminta tanda tangan pelanggan di layar dan mengisi nama penandatangannya.
 7. Teknisi mengklik **Tandai Selesai**. Anda mendapat aktivitas, dan laporan PDF-nya terlampir di tiket.
 8. Anda membuka tiketnya, mengklik **Kirim Laporan Kerja**, memeriksa isi emailnya, lalu mengirim. Setelah itu klik **Tutup Tiket**.
 
-> **Estafet ke Teknisi:** tugasnya ada di **Layanan Lapangan ▸ Tugas**. Tombol **Navigasi** membuka peta ke alamat pelanggan.
+> **Estafet ke Teknisi:** ia mendapat satu aktivitas pada tanggal kunjungannya, dan tugasnya ada di **Layanan Lapangan ▸ Tugas**. Tombol **Navigasi** membuka peta ke alamat pelanggan.
 
 > **Estafet kembali ke Agen Layanan:** setelah tugasnya selesai, baca saran untuk pelanggan di lembar kerja. Bila ada biaya, teruskan ke Sales.
 
@@ -85,7 +85,7 @@ Sampai di sana ia tidak tahu alat yang mana, dan kabel penggantinya tertinggal. 
 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
-| Teknisi tidak melihat tugasnya | **Petugas** masih nama Anda | Ganti ke nama teknisinya |
+| Teknisi tidak melihat tugasnya | **Teknisi** dikosongkan saat tugasnya dibuat | Isi **Petugas** di tugasnya |
 | **Tandai Selesai** ditolak | Tanda tangan atau lembar kerja belum lengkap | Lengkapi yang disebut di pesannya |
 | Lembar kerja tidak bisa diubah | Tugasnya sudah ditandai selesai | Buka lagi tugasnya, perbaiki, lalu selesaikan lagi. Laporan di tiket ikut diperbarui |
 | Pelanggan tidak ada di tempat | Jadwal tidak dikonfirmasi | Telepon sehari sebelumnya, lalu ubah jadwalnya di tugas yang sama |

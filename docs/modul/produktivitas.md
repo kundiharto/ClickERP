@@ -158,14 +158,17 @@ Dokumen, tanda tangan, persetujuan, pengetahuan, dan jadwal tim di satu tempat.
 
 1. Siapkan peran dan templat shift.
 2. Susun jadwal sendiri atau klik **Rencana Otomatis**.
-3. Klik **Terbitkan & Kirim** agar karyawan melihat jadwalnya.
+3. Klik **Terbitkan & Kirim** agar karyawan melihat jadwalnya. Shift yang jatuh pada cuti disebut dulu, dan bisa langsung dijadikan shift terbuka.
+4. Bila shift berubah setelah terbit, klik **Kabarkan Perubahan**.
 
 **Kemampuan**
 
 - Bentrok jadwal dicegah
 - Shift terbuka, tukar, dan lepas shift
-- Pengulangan jadwal
+- Pengulangan jadwal, beserta daftar tanggal yang dilewati karena bentrok
+- Perubahan setelah terbit ditandai lonceng, dan emailnya hanya dikirim ke orang yang terdampak. Yang diganti dan penggantinya sama-sama dikabari
 
 **Batasan saat ini**
 
+- Menghapus shift yang sudah terbit tidak mengabari orangnya. Jadikan shift terbuka dulu, lalu kabarkan.
 - Jadwal dari pesanan penjualan dan halaman portal karyawan belum tersedia.
