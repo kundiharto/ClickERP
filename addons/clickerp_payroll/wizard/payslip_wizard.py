@@ -161,8 +161,8 @@ class HrPayslipCorrectionWizard(models.TransientModel):
             if slip.state == 'paid':   # sebelum pembaliknya ada, supaya bonus dan potongannya masuk lagi ke slip pengganti
                 slip._counted_attachments()._give_back(slip)
             # pembalik = cerminan slip asli (nilai negatif), bukan hasil hitung ulang
-            refund = slip.copy({'refund_of_id': slip.id, 'payslip_run_id': False, 'name': self.env._('Pembalikan: %s', slip.name)})
-            refund.write({
+            refund = slip._as_engine().copy({'refund_of_id': slip.id, 'payslip_run_id': False, 'name': self.env._('Pembalikan: %s', slip.name)}).with_env(self.env)
+            refund._as_engine().write({
                 'worked_days_line_ids': [Command.create({
                     'work_entry_type_id': w.work_entry_type_id.id, 'number_of_days': -w.number_of_days,
                     'number_of_hours': -w.number_of_hours, 'amount': -w.amount}) for w in slip.worked_days_line_ids],
@@ -178,7 +178,7 @@ class HrPayslipCorrectionWizard(models.TransientModel):
             refund.payslip_run_id = run
             refund.action_validate()
             if not revert_only:
-                new = slip.copy({'payslip_run_id': run.id, 'refund_of_id': False, 'name': False})
+                new = slip._as_engine().copy({'payslip_run_id': run.id, 'refund_of_id': False, 'name': False}).with_env(self.env)
                 new.action_compute_sheet()
             slip.leave_modified = False
         return True

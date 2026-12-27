@@ -84,7 +84,7 @@
             <form><sheet>
                 <group><field name="name"/><field name="code"/><field name="country_id"/><field name="description"/></group>
                 <field name="parameter_version_ids"><list editable="bottom"><field name="date_from"/><field name="parameter_value"/></list></field>
-            </sheet></form>
+            </sheet><chatter/></form>
         </field>
     </record>
     <record id="action_rule_parameter" model="ir.actions.act_window">

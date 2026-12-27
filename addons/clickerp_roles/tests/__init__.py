@@ -42,3 +42,4 @@ from . import test_hcm
 from . import test_hcm_growth
 from . import test_order_confirm_flow
 from . import test_hr_files
+from . import test_sign_results

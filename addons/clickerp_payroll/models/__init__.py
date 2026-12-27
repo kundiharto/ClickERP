@@ -1,3 +1,4 @@
+from . import audit
 from . import payroll_structure
 from . import salary_rule
 from . import payslip

@@ -1,3 +1,17 @@
+# PR_TERAKHIR — Hasil tanda tangan tertutup dan Jejak Audit gaji lengkap (`clickerp_sign`, `clickerp_payroll`, `clickerp_roles`)
+
+Perbaikan keamanan dan kendali.
+
+- **Hasil tanda tangan** tanpa folder pilihan mengikuti izin data asalnya, bukan lagi terbuka di Kotak Masuk. Kontrak dari data karyawan terisi folder SDM dan selalu hanya terbaca petugas SDM, juga bila foldernya diganti. Yang dikirim dari Kontak atau langsung dari Sign hanya terbaca pengirimnya dan Administrator Sign.
+- **Hasil lama** ditutup dengan aturan yang sama saat pembaruan. Yang foldernya dulu dipilih orang tidak diubah.
+- **Jejak Audit** menampilkan perubahan gaji, PTKP, dan penyesuaian yang selama ini tidak tampil. Isi slip dan tarif yang ditambah, diubah, atau dihapus orang kini dicatat. Bisa dicari menurut karyawan; catatan rutin tersaring sejak dibuka.
+- **Slip yang sudah divalidasi** tidak lagi bisa diubah dengan mengirim penanda perhitungan dari luar.
+- **Hasil tes:** 23 tes baru lulus. Tes Payroll, Tanda Tangan, berkas SDM, dan Pusat Panduan: 125 lulus, 0 gagal, di salinan data simulasi. Di modul gaji lainnya dua tes `clickerp_hcm_payroll` gagal (`test_payroll_entry_reduces_the_same_receivable`, `test_off_keeps_the_old_flow`), dan gagal sama persis dengan kode lama di salinan data itu. Tes yang terhalang aturan persetujuan di data itu diulang dengan aturannya dimatikan dan lulus.
+- **Dicoba di layar** sebagai Manajer SDM: Jejak Audit, pencarian karyawan, tombol Buka, dan riwayat tarif.
+- **Belum diuji:** penggajian nyata dan halaman tanda tangan di peramban penerima.
+- **Batasan:** isi slip dan tarif baru tercatat sejak pembaruan ini. Riwayat ikut hilang bila slip atau penyesuaiannya dihapus. Kontrak yang selesai masih diunggah sendiri ke dokumen karyawan.
+- **Pemasangan:** cadangkan database, lalu `-u clickerp_sign,clickerp_payroll,clickerp_roles,clickerp_help` dan mulai ulang server. Ada migrasi: izin hasil tanda tangan lama.
+
 # PR_TERAKHIR — Pratinjau replenish, kategori anak di titik mutu, dan pengingat pajak lebih awal
 
 - **Jadwal induk (`clickerp_mrp_mps`).** Replenish menampilkan pratinjau dulu. Yang dibuat hanya yang dicentang, dalam satu kelompok bernomor yang bisa dibatalkan selama belum berjalan. Produk tanpa pemasok dulu ditandai "sudah dibuat" padahal tidak terbentuk apa pun; sekarang ditolak dengan sebabnya.

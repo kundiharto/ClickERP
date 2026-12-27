@@ -82,6 +82,7 @@ Dokumen, tanda tangan, persetujuan, pengetahuan, dan jadwal tim di satu tempat.
 - Banyak penandatangan berurutan
 - Kode OTP lewat email
 - Jejak audit berantai hash
+- **Hasilnya mengikuti izin data asalnya.** Tanpa memilih folder, perjanjian pelanggan hanya terbaca orang yang boleh membuka pesanannya. Kontrak yang dikirim dari data karyawan masuk folder SDM dan hanya terbaca petugas SDM. Yang dikirim dari Kontak, atau langsung dari Sign, hanya terbaca pengirimnya dan Administrator Sign. Folder yang Anda pilih sendiri memakai izin folder itu, kecuali untuk kontrak karyawan.
 - Banyak dokumen sekaligus. Centang barisnya di daftar penawaran, kontak, karyawan, atau tugas, lalu **Tindakan ▸ Minta Tanda Tangan**. Tiap dokumen mendapat permintaannya sendiri.
 
 **Batasan saat ini**

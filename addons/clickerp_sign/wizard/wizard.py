@@ -14,7 +14,9 @@ class SendWizard(models.TransientModel):
     reminder_days = fields.Integer('Pengingat Tiap (hari)', default=0)
     message = fields.Text('Pesan')
     cc_partner_ids = fields.Many2many('res.partner', 'clickerp_sign_wiz_cc_rel', 'wizard_id', 'partner_id', string='Tembusan (CC)')
-    folder_id = fields.Many2one('clickerp.documents.folder', 'Simpan Hasil di Folder')
+    folder_id = fields.Many2one(
+        'clickerp.documents.folder', 'Simpan Hasil di Folder',
+        help='Kosong: masuk Kotak Masuk dan hanya terbaca orang yang boleh membuka data asalnya. Kontrak karyawan selalu hanya terbaca petugas SDM.')
     res_model = fields.Char()
     res_id = fields.Integer()
     res_ids = fields.Json('Dokumen Terpilih', help='Diisi bila beberapa baris dipilih dari daftar.')
@@ -41,6 +43,8 @@ class SendWizard(models.TransientModel):
                     vals.setdefault('valid_until', fields.Date.add(fields.Date.context_today(self), days=tpl.valid_days))
                 vals.setdefault('line_ids', [(0, 0, {'role_id': r.id, 'order': i + 1}) for i, r in enumerate(tpl.item_ids.role_id.sorted('sequence'))])
             res_model, res_id = self.env.context.get('default_res_model'), self.env.context.get('default_res_id')
+            if res_model in self.env and hasattr(self.env[res_model], '_clickerp_sign_folder') and (closed := self.env[res_model]._clickerp_sign_folder()):
+                vals.setdefault('folder_id', closed.id)
             if res_model and res_id and res_model in self.env:
                 record = self.env[res_model].browse(res_id).exists()
                 partner = self.new({'res_model': res_model, 'res_id': res_id})._record_partner()

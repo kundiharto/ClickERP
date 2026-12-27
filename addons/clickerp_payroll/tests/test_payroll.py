@@ -6,8 +6,7 @@ from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
 
 
-@tagged('post_install', '-at_install', 'clickerp_payroll')
-class TestPayroll(TransactionCase):
+class PayrollCommon(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -38,6 +37,10 @@ class TestPayroll(TransactionCase):
 
     def _line(self, slip, code):
         return slip.line_ids.filtered(lambda l: l.code == code).total
+
+
+@tagged('post_install', '-at_install', 'clickerp_payroll')
+class TestPayroll(PayrollCommon):
 
     # ------------------------------------------------------------------ dasar
     def test_full_month_equals_wage(self):

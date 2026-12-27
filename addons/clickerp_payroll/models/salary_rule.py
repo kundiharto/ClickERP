@@ -1,6 +1,9 @@
 from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
+from odoo.tools import format_date
 from odoo.tools.safe_eval import safe_eval
+
+from .audit import difference
 
 PYTHON_HELP = """# Variabel yang tersedia:
 #   payslip, employee, version, company, categories, result_rules,
@@ -124,10 +127,11 @@ class HrSalaryRule(models.Model):
 class HrRuleParameter(models.Model):
     _name = 'hr.rule.parameter'
     _description = 'Parameter Aturan Gaji'
+    _inherit = ['mail.thread']
     _order = 'code'
 
-    name = fields.Char('Nama', required=True)
-    code = fields.Char('Kode', required=True, help='Dipakai pada aturan: payslip.rule_parameter("kode").')
+    name = fields.Char('Nama', required=True, tracking=True)
+    code = fields.Char('Kode', required=True, tracking=True, help='Dipakai pada aturan: payslip.rule_parameter("kode").')
     country_id = fields.Many2one('res.country', string='Negara')
     parameter_version_ids = fields.One2many('hr.rule.parameter.value', 'rule_parameter_id', string='Versi')
     description = fields.Text('Keterangan')
@@ -170,3 +174,37 @@ class HrRuleParameterValue(models.Model):
                 safe_eval(rec.parameter_value)
             except Exception as e:  # noqa: BLE001
                 raise ValidationError(self.env._('Nilai parameter bukan ekspresi Python yang valid: %s', e))
+
+    # ------------------------------------------------------------------ jejak: tarif mengubah gaji semua orang
+    def _audit_state(self):
+        return {value.id: (value.rule_parameter_id, value.date_from, value.parameter_value or '') for value in self.sudo()}
+
+    def _audit_note(self, parameter, body):
+        if parameter.exists():
+            parameter.with_env(self.env)._message_log(body=body)
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        values = super().create(vals_list)
+        for parameter, day, text in values._audit_state().values():
+            self._audit_note(parameter, self.env._('Tarif ditambahkan, berlaku mulai %(date)s: %(value)s', date=format_date(self.env, day), value=text))
+        return values
+
+    def write(self, vals):
+        before = self._audit_state()
+        result = super().write(vals)
+        for key, (parameter, day, text) in self._audit_state().items():
+            _parameter, old_day, old_text = before[key]
+            if text != old_text:
+                old, new = difference(old_text, text)
+                self._audit_note(parameter, self.env._('Tarif yang berlaku mulai %(date)s diubah: %(old)s → %(new)s', date=format_date(self.env, day), old=old, new=new))
+            if day != old_day:
+                self._audit_note(parameter, self.env._('Tanggal berlaku diubah: %(old)s → %(new)s', old=format_date(self.env, old_day), new=format_date(self.env, day)))
+        return result
+
+    def unlink(self):
+        before = self._audit_state()
+        result = super().unlink()
+        for parameter, day, text in before.values():
+            self._audit_note(parameter, self.env._('Tarif yang berlaku mulai %(date)s dihapus: %(value)s', date=format_date(self.env, day), value=text))
+        return result

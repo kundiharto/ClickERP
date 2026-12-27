@@ -9,6 +9,8 @@ from odoo.exceptions import UserError, ValidationError
 from odoo.tools import float_compare, float_is_zero, format_date
 from odoo.tools.misc import formatLang
 
+from .audit import ENGINE
+
 
 class _Zero(float):
     """Angka 0 yang tetap bisa diakses atributnya (total/amount/quantity/rate/days/hours)."""
@@ -204,6 +206,10 @@ class HrPayslip(models.Model):
             slip.input_line_ids = [Command.clear()] + [Command.create(v) for v in slip._get_input_vals()]
 
     # ------------------------------------------------------------------ data helpers
+    def _as_engine(self):
+        """Untuk perhitungan sistem: isi slip yang diganti tidak dicatat sebagai perubahan manual."""
+        return self.with_context(payslip_engine=ENGINE)
+
     def _get_versions(self):
         self.ensure_one()
         return self.employee_id.sudo()._get_versions_with_contract_overlap_with_period(self.date_from, self.date_to)
@@ -394,7 +400,7 @@ class HrPayslip(models.Model):
         return {}
 
     def action_compute_sheet(self):
-        for slip in self.filtered(lambda s: s.state == 'draft'):
+        for slip in self._as_engine().filtered(lambda s: s.state == 'draft'):
             versions = slip._get_versions()
             if not versions:
                 raise UserError(self.env._('%s tidak memiliki kontrak yang mencakup periode slip gaji.', slip.employee_id.name))
@@ -613,6 +619,9 @@ class HrPayslip(models.Model):
 
 class HrPayslipLine(models.Model):
     _name = 'hr.payslip.line'
+    _inherit = ['hr.payslip.part']
+    _audit_slip = 'slip_id'
+    _audit_values = ('total',)
     _description = 'Baris Slip Gaji'
     _order = 'slip_id, sequence, id'
 
@@ -640,7 +649,7 @@ class HrPayslipLine(models.Model):
     appears_on_payslip = fields.Selection(related='salary_rule_id.appears_on_payslip')
 
     def write(self, vals):
-        if 'total' in vals and not self.env.context.get('payslip_engine'):
+        if 'total' in vals and not self._by_engine():
             for line in self:
                 if line.slip_id.state != 'draft':
                     raise UserError(self.env._('Total hanya bisa diubah pada slip gaji berstatus Draf.'))
@@ -652,6 +661,8 @@ class HrPayslipLine(models.Model):
 
 class HrPayslipWorkedDays(models.Model):
     _name = 'hr.payslip.worked.days'
+    _inherit = ['hr.payslip.part']
+    _audit_values = ('number_of_days', 'number_of_hours', 'amount')
     _description = 'Hari Kerja Slip Gaji'
     _order = 'payslip_id, sequence'
 
@@ -681,6 +692,8 @@ class HrPayslipWorkedDays(models.Model):
 
 class HrPayslipInput(models.Model):
     _name = 'hr.payslip.input'
+    _inherit = ['hr.payslip.part']
+    _audit_values = ('amount', 'description')
     _description = 'Input Slip Gaji'
     _order = 'payslip_id, id'
 

@@ -4,6 +4,7 @@ from datetime import date
 from odoo import Command
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
+from odoo.tools.safe_eval import safe_eval
 
 
 @tagged('post_install', '-at_install', 'clickerp_payroll_id')
@@ -143,3 +144,12 @@ class TestPayrollId(TransactionCase):
         self.assertTrue(8000000 < basic < 10000000)
         self.assertAlmostEqual(self._l(slip, 'JHT_EMP'), -basic * 0.02, delta=1)
         self.assertAlmostEqual(self._l(slip, 'BPJS_KES_CO'), basic * 0.04, delta=1)
+
+    def test_tax_status_change_is_in_the_audit_trail(self):
+        employee = self._emp(l10n_id_ptkp='TK/0')
+        employee.l10n_id_ptkp = 'K/2'
+        self.env.flush_all()
+        self.cr.precommit.run()
+        domain = safe_eval(self.env.ref('clickerp_payroll.action_audit_trail').domain)
+        found = self.env['mail.message'].search(domain + [('model', '=', 'hr.employee'), ('res_id', '=', employee.id)])
+        self.assertTrue(found.filtered(lambda m: 'K/2' in (m.body or '')))

@@ -119,10 +119,16 @@ class HrEmployee(models.Model):
         self.ensure_one()
         return self.sudo().work_contact_id
 
+    @api.model
+    def _clickerp_sign_folder(self):
+        """Kontrak kerja memuat gaji: hasilnya masuk folder SDM dan hanya terbaca petugasnya."""
+        return self.env.ref('clickerp_documents.folder_hr', raise_if_not_found=False) or self.env['clickerp.documents.folder']
+
 
 class ResPartner(models.Model):
     _name = 'res.partner'
     _inherit = ['res.partner', 'clickerp.sign.mixin']
+    _clickerp_sign_follow = False
 
     def _clickerp_sign_partner(self):
         self.ensure_one()

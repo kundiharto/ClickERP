@@ -43,7 +43,9 @@ class SignRequest(models.Model):
     last_reminder = fields.Date(copy=False)
     message = fields.Text('Pesan untuk Penandatangan')
     cc_partner_ids = fields.Many2many('res.partner', 'clickerp_sign_req_cc_rel', 'request_id', 'partner_id', string='Tembusan (CC)')
-    folder_id = fields.Many2one('clickerp.documents.folder', 'Simpan Hasil di Folder')
+    folder_id = fields.Many2one(
+        'clickerp.documents.folder', 'Simpan Hasil di Folder',
+        help='Kosong: masuk Kotak Masuk dan hanya terbaca orang yang boleh membuka data asalnya. Kontrak karyawan selalu hanya terbaca petugas SDM.')
     res_model = fields.Char('Model Terkait')
     res_id = fields.Many2oneReference('Rekaman Terkait', model_field='res_model')
     signed_datas = fields.Binary('PDF Bertanda Tangan', attachment=True, copy=False)
@@ -217,13 +219,10 @@ class SignRequest(models.Model):
         self.certificate_datas = base64.b64encode(certificate).decode()
         self.state = 'signed'
         self.signer_ids.write({'token': False})
-        folder = self.folder_id or self.env.ref('clickerp_documents.folder_inbox')
-        Doc = self.env['clickerp.documents.document'].sudo()
         base = re.sub(r'\.pdf$', '', self.name, flags=re.I)
-        Doc.create({'name': '%s (ditandatangani).pdf' % base, 'folder_id': folder.id,
-                    'datas': base64.b64encode(final).decode(), 'res_model': self._name, 'res_id': self.id})
-        Doc.create({'name': '%s (sertifikat).pdf' % base, 'folder_id': folder.id,
-                    'datas': base64.b64encode(certificate).decode(), 'res_model': self._name, 'res_id': self.id})
+        self.env['clickerp.documents.document'].sudo().create([
+            {'name': name % base, 'datas': base64.b64encode(content).decode(), **self._result_place()}
+            for name, content in (('%s (ditandatangani).pdf', final), ('%s (sertifikat).pdf', certificate))])
         attachments = self.env['ir.attachment'].sudo().create([
             {'name': '%s (ditandatangani).pdf' % base, 'raw': final, 'res_model': self._name, 'res_id': self.id},
             {'name': '%s (sertifikat).pdf' % base, 'raw': certificate, 'res_model': self._name, 'res_id': self.id}])
@@ -240,6 +239,34 @@ class SignRequest(models.Model):
                                     attachment_ids=attachments.ids)
             if record and hasattr(record, '_clickerp_on_signed'):
                 record._clickerp_on_signed(self)
+
+    def _result_place(self):
+        """Folder dan izin hasilnya. Folder yang dipilih pengirim menentukan siapa yang membacanya. Tanpa pilihan, dan selalu untuk dokumen
+        tertutup seperti kontrak kerja, hasilnya hanya terbaca orang yang boleh membuka data asalnya."""
+        self.ensure_one()
+        record = self.sudo()._linked_record()
+        closed = record._clickerp_sign_folder() if hasattr(record, '_clickerp_sign_folder') else self.env['clickerp.documents.folder']
+        source = self if record is None or not getattr(record, '_clickerp_sign_follow', True) else record
+        return {'folder_id': (self.folder_id or closed or self.env.ref('clickerp_documents.folder_inbox')).id,
+                'follow_source': bool(closed) or not self.folder_id, 'res_model': source._name, 'res_id': source.id}
+
+    def _linked_record(self):
+        self.ensure_one()
+        return (self.env[self.res_model].browse(self.res_id).exists() or None) if self.res_id and self.res_model in self.env else None
+
+    @api.model
+    def _close_open_results(self):
+        """Hasil lama yang tersimpan tanpa folder pilihan ikut aturan `_result_place`. Dijalankan sekali saat pembaruan."""
+        documents = self.env['clickerp.documents.document'].sudo().with_context(active_test=False).search([
+            ('res_model', '=', self._name), ('follow_source', '=', False), ('name', 'like', '.pdf')])
+        inbox = self.env.ref('clickerp_documents.folder_inbox')
+        for request in self.sudo().browse(set(documents.mapped('res_id'))).exists():
+            place = request._result_place()
+            if place['follow_source']:
+                mine = documents.filtered(lambda d: d.res_id == request.id)
+                # Yang sudah dipindahkan orang ke folder lain tetap di sana.
+                mine.filtered(lambda d: d.folder_id != inbox).write({k: v for k, v in place.items() if k != 'folder_id'})
+                mine.filtered(lambda d: d.folder_id == inbox).write(place)
 
     def _compose_signed_pdf(self, original):
         from reportlab.lib.utils import ImageReader, simpleSplit

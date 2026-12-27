@@ -169,5 +169,5 @@ class HrPayslipExt(models.Model):
     _inherit = 'hr.payslip'
 
     def _attach_default_inputs(self):
-        for slip in self:
+        for slip in self._as_engine():
             slip.input_line_ids = [Command.create(v) for v in slip._get_input_vals() if not v.get('attachment_id')]

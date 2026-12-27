@@ -141,7 +141,8 @@ Karyawan tanpa rekening tidak masuk file transfer dan slipnya tetap **Divalidasi
 
 - Aturan gaji tetap, persentase, atau rumus
 - Penyesuaian sekali atau berulang
-- Laporan dan jejak audit
+- Laporan
+- **Jejak Audit** di **Payroll ▸ Laporan ▸ Log**: perubahan gaji, PTKP, penyesuaian, isi slip yang diubah manual, dan tarif, lengkap dengan nilai lama, nilai baru, dan orangnya. Cari menurut nama karyawan atau saring menurut tanggal. Riwayat ikut hilang bila slip atau penyesuaiannya dihapus.
 
 **Batasan saat ini**
 

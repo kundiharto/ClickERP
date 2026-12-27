@@ -1,4 +1,4 @@
-from odoo import fields, models
+from odoo import api, fields, models
 from odoo.exceptions import UserError
 
 
@@ -8,9 +8,11 @@ class SignMixin(models.AbstractModel):
     - `action_request_signature()` membuka wizard Minta Tanda Tangan dengan rekaman ini sebagai konteks (boleh banyak rekaman);
     - hasil (dokumen + sertifikat) otomatis dilampirkan di chatter rekaman;
     - hook `_clickerp_on_signed(request)` dipanggil saat semua pihak selesai (timpa untuk aksi lanjutan);
-    - `_clickerp_sign_partner()` menentukan kontak penandatangan pertama (bawaan: `partner_id`)."""
+    - `_clickerp_sign_partner()` menentukan kontak penandatangan pertama (bawaan: `partner_id`);
+    - `_clickerp_sign_folder()` menentukan folder hasil untuk dokumen yang harus tertutup, misalnya kontrak kerja (bawaan: tidak ada)."""
     _name = 'clickerp.sign.mixin'
     _description = 'Mixin Tanda Tangan'
+    _clickerp_sign_follow = True   # False bila datanya terbaca hampir semua orang: hasilnya hanya untuk pengirim dan administrator Sign
 
     sign_request_count = fields.Integer(compute='_compute_sign_request_count', string='Permintaan Tanda Tangan')
 
@@ -24,6 +26,11 @@ class SignMixin(models.AbstractModel):
     def _clickerp_sign_partner(self):
         self.ensure_one()
         return self.partner_id if 'partner_id' in self._fields else self.env['res.partner']
+
+    @api.model
+    def _clickerp_sign_folder(self):
+        """Folder tertutup untuk hasil tanda tangan model ini. Kosong: folder pilihan pengirim, atau Kotak Masuk."""
+        return self.env['clickerp.documents.folder']
 
     def _clickerp_on_signed(self, request):
         """Hook: dipanggil setelah semua penandatangan selesai. Bawaan: tidak melakukan apa-apa."""

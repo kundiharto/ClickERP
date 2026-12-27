@@ -72,11 +72,34 @@
         <field name="model">mail.message</field>
         <field name="priority">99</field>
         <field name="arch" type="xml">
-            <list create="0" edit="0" delete="0"><field name="date"/><field name="author_id"/><field name="model"/><field name="record_name"/><field name="body"/></list></field>
+            <list create="0" edit="0" delete="0"><field name="date" width="120px"/><field name="author_id" string="Oleh" width="150px"/><field name="payroll_kind" width="125px"/><field name="payroll_employee" width="150px"/>
+                <field name="payroll_change"/><field name="record_name" string="Data" optional="hide"/><button name="action_open_document" type="object" string="Buka" class="btn-link"/></list></field>
+    </record>
+    <record id="view_audit_search" model="ir.ui.view">
+        <field name="name">mail.message.audit.search</field>
+        <field name="model">mail.message</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="payroll_employee" string="Karyawan"/><field name="author_id" string="Oleh"/><field name="body" string="Perubahan"/>
+                <filter name="values" string="Nilai yang Berubah" domain="['|', '|', '|', ('message_type', '=', 'tracking'), ('body', 'like', '→'), ('body', 'like', ' manual: '), ('body', 'like', 'Tarif ')]"/>
+                <separator/>
+                <filter name="employee" string="Data Karyawan" domain="[('model', 'in', ['hr.employee', 'hr.version'])]"/>
+                <filter name="payslip" string="Slip Gaji" domain="[('model', 'in', ['hr.payslip', 'hr.payslip.run'])]"/>
+                <filter name="adjustment" string="Penyesuaian" domain="[('model', '=', 'hr.salary.attachment')]"/>
+                <filter name="rate" string="Tarif" domain="[('model', '=', 'hr.rule.parameter')]"/>
+                <separator/>
+                <filter name="date" string="Tanggal" date="date"/>
+                <group><filter name="by_author" string="Oleh" context="{'group_by': 'author_id'}"/><filter name="by_day" string="Tanggal" context="{'group_by': 'date:day'}"/></group>
+            </search>
+        </field>
     </record>
     <record id="action_audit_trail" model="ir.actions.act_window">
         <field name="name">Jejak Audit</field><field name="res_model">mail.message</field><field name="view_mode">list</field>
         <field name="view_id" ref="view_audit_list"/>
-        <field name="domain">[('model', 'in', ('hr.payslip', 'hr.payslip.run', 'hr.salary.attachment', 'hr.employee', 'hr.version')), ('message_type', 'in', ('notification', 'comment'))]</field>
+        <field name="search_view_id" ref="view_audit_search"/>
+        <field name="context">{'search_default_values': 1}</field>
+        <field name="domain">[('model', 'in', ('hr.payslip', 'hr.payslip.run', 'hr.salary.attachment', 'hr.employee', 'hr.version', 'hr.rule.parameter')), ('message_type', 'in', ('notification', 'comment', 'tracking'))]</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Tidak ada catatan yang cocok</p><p>Setiap perubahan gaji, PTKP, penyesuaian, isi slip, dan tarif tercatat di sini beserta siapa yang mengubahnya. Cari nama karyawan, atau saring menurut tanggal.</p></field>
     </record>
 </odoo>

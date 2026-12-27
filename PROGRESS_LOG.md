@@ -362,3 +362,9 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - **Perekrutan ✅** Lembar wawancara terpisah, penawaran, dan satu jalan menjadi karyawan. Bantuan AI mati bawaan.
 - **Wawasan ✅** Survei tanpa nama, simulasi tim, Lima Hal Minggu Ini, dan sudut pandang Pimpinan SDM.
 - **Pelajaran:** tes yang berjalan sebagai superuser meloloskan tombol yang gagal untuk Manajer SDM, jadi tombol diuji dengan akun perannya. Nama menu dan tahap bawaan punya terjemahan sendiri, sehingga harus ditulis per bahasa. Antara pukul 00.00 dan 07.00 hari UTC masih kemarin; tes yang memakai hari UTC gagal pada jam itu. Kelompok kecil di survei bisa ditebak dari selisih total, jadi kelompok lain harus ikut disembunyikan.
+
+## 2026-12-27 — Hasil tanda tangan dan Jejak Audit gaji, branch `docs/panduan-lanjutan`
+
+- **Hasil tanda tangan ✅** Tanpa folder pilihan, hasilnya mengikuti izin data asalnya. Kontrak karyawan selalu tertutup.
+- **Jejak Audit ✅** Semua perubahan nilai yang memengaruhi gaji tampil, termasuk isi slip dan tarif yang diubah manual.
+- **Pelajaran:** data kontak terbaca hampir semua orang, jadi izinnya tidak boleh diwariskan ke perjanjiannya. Penanda "dikerjakan sistem" di context bisa dikirim dari luar bila berupa nilai biasa; pakai objek yang hanya ada di server. Riwayat perubahan nilai berjenis `tracking`, bukan `notification`.
