@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ticket_form_return" model="ir.ui.view">
+        <field name="name">clickerp.helpdesk.ticket.form.return</field>
+        <field name="model">clickerp.helpdesk.ticket</field>
+        <field name="inherit_id" ref="clickerp_helpdesk_stock.view_ticket_form_asset"/>
+        <field name="arch" type="xml">
+            <button name="action_convert_to_lead" position="before">
+                <button name="action_return_case" type="object" string="Buka Kasus Retur" invisible="not product_id or return_case_count or not active"/>
+            </button>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <field name="return_case_count" invisible="1"/>
+                <button name="action_return_case" type="object" class="oe_stat_button" icon="undo" invisible="not return_case_count"><field name="return_case_count" widget="statinfo" string="Kasus Retur"/></button>
+            </xpath>
+            <xpath expr="//group[@name='asset']" position="after">
+                <group string="Langkah Retur" invisible="not return_steps"><field name="return_steps" nolabel="1" colspan="2"/></group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

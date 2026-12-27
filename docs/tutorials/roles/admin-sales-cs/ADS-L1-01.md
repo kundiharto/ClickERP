@@ -23,7 +23,7 @@ required_permissions: [sales_team.group_sale_salesman]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Penawaran berstatus Penawaran mana pun. Cukup buka jendela kirimnya, lalu Buang."
-last_verified_at: "2026-12-26"
+last_verified_at: "2026-12-27"
 friction_level: smooth
 current_step_count: 5
 automation_potential: none

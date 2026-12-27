@@ -13,6 +13,7 @@
         <field name="steps">Isi penyebab utama dan tindakan korektif/pencegahan.
 Pindahkan ke tahap berikutnya seiring kemajuan; tutup bila terbukti beres.</field>
         <field name="highlight_fields">stage_id</field>
+        <field name="actor_group_ids" eval="[(6, 0, [ref('clickerp_quality.group_quality_user')])]"/>
     </record>
     <record id="guide_qalert_quarantine" model="clickerp.guide.rule">
         <field name="code">guide_qalert_quarantine</field>

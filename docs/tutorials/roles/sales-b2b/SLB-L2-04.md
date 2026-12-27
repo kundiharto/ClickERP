@@ -23,7 +23,7 @@ required_permissions: [sales_team.group_sale_salesman, clickerp_pi_pricing.group
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Penawaran draf mana pun milik Anda yang sudah berisi produk dan harga."
-last_verified_at: "2026-12-26"
+last_verified_at: "2026-12-27"
 friction_level: moderate
 current_step_count: 6
 automation_potential: partial

@@ -50,6 +50,6 @@ class CrmLead(models.Model):
         wizard = self.env['pi.quick.quote'].with_context(default_lead_id=self.id).create({'lead_id': self.id})
         ready = self.pi_inquiry_ids.filtered(lambda i: i.state not in ('lost', 'cancelled')).line_ids.filtered(
             lambda l: not l.sale_line_id and l.match_status == 'ready')
-        wizard.line_ids = [(0, 0, {'product_tmpl_id': l.product_tmpl_id.id, 'qty': l.qty, 'inquiry_line_id': l.id}) for l in ready]
+        wizard.line_ids = [(0, 0, {'product_tmpl_id': l.product_tmpl_id.id, 'product_id': l.product_id.id, 'qty': l.qty, 'inquiry_line_id': l.id}) for l in ready]
         return {'type': 'ir.actions.act_window', 'name': self.env._('Penawaran Cepat'), 'res_model': 'pi.quick.quote',
                 'res_id': wizard.id, 'view_mode': 'form', 'target': 'new'}

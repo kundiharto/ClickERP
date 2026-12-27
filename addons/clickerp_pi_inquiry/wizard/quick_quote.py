@@ -21,7 +21,7 @@ class QuickQuote(models.TransientModel):
     def action_create(self):
         self.ensure_one()
         self.lead_id.check_access('write')
-        items = [{'product': l.product_tmpl_id, 'qty': l.qty, 'inquiry_line': l.inquiry_line_id} for l in self.line_ids]
+        items = [{'product': l.product_tmpl_id, 'variant': l.product_id, 'qty': l.qty, 'inquiry_line': l.inquiry_line_id} for l in self.line_ids]
         if not items:
             raise UserError(self.env._('Tambahkan minimal satu produk yang layak.'))
         order = self.env['pi.quote.builder']._create_order(self.lead_id, self.partner_id, items,
@@ -35,6 +35,8 @@ class QuickQuoteLine(models.TransientModel):
 
     wizard_id = fields.Many2one('pi.quick.quote', required=True, ondelete='cascade')
     product_tmpl_id = fields.Many2one('product.template', 'Produk', required=True, domain=[('sale_ok', '=', True)])
+    product_id = fields.Many2one('product.product', 'Varian', domain="[('product_tmpl_id', '=', product_tmpl_id)]")
+    needs_variant = fields.Boolean(compute='_compute_eligibility')
     qty = fields.Float('Jumlah', default=1.0, required=True)
     inquiry_line_id = fields.Many2one('pi.inquiry.line', readonly=True)
     eligibility_status = fields.Selection(lambda s: s.env['product.template']._fields['pi_eligibility_status'].selection,
@@ -44,5 +46,12 @@ class QuickQuoteLine(models.TransientModel):
     def _compute_eligibility(self):
         for rec in self:
             product = rec.product_tmpl_id
+            rec.needs_variant = len(product.product_variant_ids) > 1
             rec.eligibility_status = self.env['pi.commercial.service'].check_offer_eligibility(
                 product, context='quotation', qty=rec.qty)[product.id]['status'] if product else False
+
+    @api.onchange('product_tmpl_id')
+    def _onchange_product_tmpl_id(self):
+        for rec in self:
+            if rec.product_id.product_tmpl_id != rec.product_tmpl_id:
+                rec.product_id = False

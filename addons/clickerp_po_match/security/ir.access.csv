@@ -1,0 +1,7 @@
+id,name,model_id,group_id/id,operation,domain
+access_po_match_sales,po.match.sales,clickerp.po.match,sales_team.group_sale_salesman,cru,"['|', ('order_id.user_id', '=', user.id), ('order_id.user_id', '=', False)]"
+access_po_match_all_leads,po.match.all.leads,clickerp.po.match,sales_team.group_sale_salesman_all_leads,cru,
+access_po_match_company,po.match.company,clickerp.po.match,,crud,"[('company_id', 'in', company_ids)]"
+access_po_match_line_sales,po.match.line.sales,clickerp.po.match.line,sales_team.group_sale_salesman,crud,"['|', ('match_id.order_id.user_id', '=', user.id), ('match_id.order_id.user_id', '=', False)]"
+access_po_match_line_all_leads,po.match.line.all.leads,clickerp.po.match.line,sales_team.group_sale_salesman_all_leads,crud,
+access_po_match_line_company,po.match.line.company,clickerp.po.match.line,,crud,"[('company_id', 'in', company_ids)]"

@@ -72,7 +72,7 @@ Cukup dibaca. Jangan mengirim email dari latihan ini.
 
 - **Hilang sendiri setelah dijawab.** Rekomendasinya selesai bila pemasok memberi harga atau permintaannya dibatalkan.
 - **Balasan email pemasok masuk ke dokumennya** dan dihitung sebagai kabar.
-- **Telepon dan obrolan tidak terbaca sistem.** Ketik harganya, atau tulis catatannya lewat **Log catatan**.
+- **Telepon dan obrolan tidak terbaca sistem.** Ketik harganya, atau tulis catatannya lewat **Pesan ▸ Log catatan** di tepi kanan.
 - **Order di atas batas nilai perlu disetujui dulu.** Tombol **Minta Persetujuan** muncul di dokumennya sebelum bisa dikonfirmasi.
 
 ## 6. Jebakan Umum & Rencana Darurat (Fallback)

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="guide_ticket_warranty_expired" model="clickerp.guide.rule">
+        <field name="code">guide_ticket_warranty_expired</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.helpdesk.ticket')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('closed', '=', False), ('warranty_state', '=', 'expired')]</field>
+        <field name="level">warning</field>
+        <field name="sequence">20</field>
+        <field name="title">Garansi barang ini sudah habis</field>
+        <field name="body">Masa garansinya dihitung dari tanggal kirim di pesanan.</field>
+        <field name="steps">Periksa “Garansi Sampai” dan pesanannya.
+Beri tahu pelanggan bahwa perbaikannya berbayar sebelum barang diterima.</field>
+        <field name="highlight_fields">warranty_state</field>
+    </record>
+</odoo>

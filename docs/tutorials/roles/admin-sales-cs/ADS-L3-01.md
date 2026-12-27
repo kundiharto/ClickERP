@@ -23,14 +23,15 @@ required_permissions: [sales_team.group_sale_salesman, stock.group_stock_user]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Pesanan terkonfirmasi yang nomor PO pelanggannya terisi, untuk dicoba dicatat ulang."
-last_verified_at: "2026-12-26"
+last_verified_at: "2026-12-27"
 friction_level: moderate
 current_step_count: 6
 automation_potential: partial
-friction_refs: [FRIC-SO-04, FRIC-SO-10]
+friction_refs: [FRIC-SO-10]
 key_buttons: ["Konfirmasi"]
 evidence_files:
   - addons/clickerp_duplicate_guard/models/sale_order.py
+  - addons/clickerp_po_match/models/po_match.py
   - addons/clickerp_duplicate_guard/models/duplicate_mixin.py
 ---
 
@@ -71,6 +72,7 @@ Dua admin mencatatnya. Gudang menyiapkan dua kiriman, dan kelebihannya baru keta
 - **PO, barang, dan jumlah yang sama tidak bisa dikonfirmasi dua kali.** Penawarannya masih bisa disimpan, supaya Anda sempat membandingkan.
 - **Nomor sama tetapi jumlahnya beda hanya diperingatkan.** Pelanggan memang kadang merevisi PO.
 - **Tanda baca berbeda dianggap mirip, bukan sama.** "PO-15" dan "PO/15" hanya diperingatkan, jadi pitanya wajib dibaca.
+- **Isi PO dibandingkan lewat Cocokkan PO.** Tombolnya ada di penawaran yang sudah dikirim, dan nomor PO-nya ikut terisi.
 - **Tanpa nomor PO, tidak ada yang diperiksa.** Isian seperti "via WhatsApp" juga tidak dihitung sebagai nomor.
 
 ## 6. Jebakan Umum & Rencana Darurat (Fallback)

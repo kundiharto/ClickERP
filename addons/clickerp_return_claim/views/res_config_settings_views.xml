@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_claim" model="ir.ui.view">
+        <field name="name">res.config.settings.form.clickerp.claim</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="purchase.res_config_settings_view_form_purchase"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='purchase_setting_container']" position="inside">
+                <setting id="vendor_claim_days" string="Klaim Pemasok" help="Klaim yang belum dijawab muncul di Insights bagian Pembelian." company_dependent="1">
+                    <div class="mt-2">Ingatkan setelah <field name="vendor_claim_days" class="oe_inline text-center" style="width: 4rem;"/> hari</div>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

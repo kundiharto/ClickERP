@@ -23,11 +23,11 @@ required_permissions: [clickerp_helpdesk.group_helpdesk_user, project.group_proj
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Tiket mana pun yang sedang dikerjakan dan belum punya tugas lapangan. Buka saja, tidak perlu membuat tugasnya."
-last_verified_at: "2026-12-26"
+last_verified_at: "2026-12-27"
 friction_level: moderate
 current_step_count: 8
 automation_potential: partial
-friction_refs: [FRIC-FSM-01, FRIC-TKT-01, FRIC-FSM-02]
+friction_refs: [FRIC-FSM-01, FRIC-FSM-02]
 key_buttons: ["Buat Tugas Lapangan", "Tutup Tiket", "Mulai Timer", "Tandai Selesai"]
 evidence_files:
   - addons/clickerp_field_service/models/task.py

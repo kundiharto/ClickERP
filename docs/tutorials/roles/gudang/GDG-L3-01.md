@@ -13,6 +13,7 @@ menu_paths:
   - "Mutu ▸ Kontrol ▸ Pemeriksaan Mutu"
   - "Mutu ▸ Kontrol ▸ Peringatan Mutu"
   - "Inventaris ▸ Operasi ▸ Penyesuaian ▸ Pembuangan"
+  - "Pembelian ▸ Order ▸ Klaim Pemasok"
 deep_links:
   - label: "Buka Penerimaan"
     url: "/odoo/action-stock.method_action_picking_tree_incoming"
@@ -26,19 +27,23 @@ deep_links:
   - label: "Buka Pembuangan"
     url: "/odoo/action-stock.stock_scrapped_moves_action"
     required_permissions: [clickerp_roles.group_business_view, stock.group_stock_manager, stock.group_stock_user]
+  - label: "Pembelian: Klaim Pemasok"
+    url: "/odoo/action-clickerp_return_claim.action_vendor_claims"
+    required_permissions: [purchase.group_purchase_user]
 tags: [barang rusak, penerimaan, karantina, retur pemasok, pembuangan]
 required_permissions: [stock.group_stock_user, clickerp_quality.group_quality_user, purchase.group_purchase_user]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Penerimaan yang belum divalidasi dan produknya wajib diperiksa."
 last_verified_at: "2026-12-27"
-friction_level: high_friction
+friction_level: smooth
 current_step_count: 6
 automation_potential: partial
-friction_refs: [FRIC-RET-01]
+friction_refs: []
 key_buttons: ["Gagal"]
 evidence_files:
   - addons/clickerp_quality/models/quarantine.py
+  - addons/clickerp_return_claim/models/alert.py
   - docs/modul/manufaktur-mutu.md
 ---
 
@@ -72,11 +77,11 @@ Di sistem stoknya tetap dua puluh. Sales menjanjikan semuanya, dan kekurangannya
 3. Tulis kerusakannya di catatan, lalu klik **Gagal**.
 4. Kembali ke penerimaan, klik **Validasi**. Di jendela **Barang Gagal Pemeriksaan**, isi jumlah yang gagal, lalu klik **Masukkan ke Karantina**.
 
-> **Estafet ke Pembelian:** kirim nomor penerimaan, jumlah yang rusak, dan fotonya. Pembelian bisa membaca Peringatan Mutu, tetapi tidak mengubahnya.
+> **Estafet ke Pembelian:** kirim nomor penerimaan, jumlah yang rusak, dan fotonya. Pembelian membuka kasusnya di **Pembelian ▸ Order ▸ Klaim Pemasok**.
 
 **Staf Pembelian**
 
-5. Ajukan klaim ke pemasok. Setelah ada jawaban tertulis, sampaikan ke Gudang: dikembalikan atau dibuang.
+5. Buka kasusnya, lalu di halaman **Klaim** klik **Tulis Email Klaim**. Setelah ada jawaban tertulis, klik **Disetujui Pemasok** atau **Ditolak Pemasok**, lalu sampaikan ke Gudang: dikembalikan atau dibuang.
 
 > **Estafet ke Gudang:** sebutkan jumlahnya dan nomor penerimaan aslinya. Barangnya tetap di karantina sampai langkah berikutnya, jadi tidak perlu dilepas dulu.
 

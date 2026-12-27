@@ -1,3 +1,18 @@
+# PR_TERAKHIR — Lima perbaikan penjualan dan layanan, dan kotak pesan yang bisa dilipat
+
+- **Penawaran Cepat (`clickerp_pi_inquiry`, `clickerp_pi_pricing`).** Varian dipilih di baris Inquiry, atau terisi bila permintaannya menyebut tepat satu. Baris yang belum siap ditinggal dan disebutkan, bukan menggagalkan semuanya. Pelanggan baru dibuatkan kontak.
+- **Cocokkan PO (`clickerp_po_match`, baru).** PO dari Excel, CSV, PDF berteks, atau tempelan dibandingkan dengan versi penawaran yang terakhir dikirim. Perbedaannya direvisi atau diterima dengan alasan.
+- **Inquiry dari WhatsApp (`clickerp_inquiry_chat`, baru).** Membaca percakapan lewat API OmniCRM yang sudah ada, dengan hak akun penggunanya. Hanya pesan yang dicentang yang tersimpan. Bawaannya mati.
+- **Barang dan garansi di tiket (`clickerp_helpdesk_stock`, baru).** Dari nomor seri atau riwayat pengiriman. Agen Layanan tidak melihat harga.
+- **Retur dan klaim (`clickerp_return_claim`, baru).** Satu kasus untuk Layanan, Gudang, Keuangan, dan Pembelian. Klaim yang lama tidak dijawab masuk Insights.
+- **Kotak pesan (`clickerp_theme`).** Di samping formulir terlipat menjadi bilah berisi jumlah pesan, aktivitas, dan lampiran. Pilihannya diingat per jenis dokumen di peramban itu. Tiket terbuka sejak awal.
+- **Hak akses yang bertambah:** Pembelian boleh mengubah Peringatan Mutu untuk mencatat klaim. Agen Layanan membaca kasus yang berasal dari tiket, dan Akuntan membaca kasus yang punya pengiriman atau penerimaan.
+- **Hasil tes:** sekitar 1.280 tes server di database kosong, lulus semua kecuali satu yang butuh metode pembayaran; tes itu lulus di salinan data simulasi. Di salinan yang sama, dua tes revisi penawaran gagal karena termin bawaannya sudah 30 hari, sama dengan termin yang dipakai tesnya. Ditambah 4 tes layar dan latihan pemasangan tanpa galat.
+- **Dicoba di layar** di salinan data simulasi, per peran: mengambil Inquiry dari percakapan OmniCRM tiruan, mencocokkan PO dan menerima perbedaannya, tiket dengan nomor seri, lalu kasus returnya sebagai Gudang, Pembelian, dan Akuntan.
+- **Belum diuji:** OmniCRM yang sebenarnya, PO pelanggan sungguhan, dan pengiriman email klaim. Data simulasinya tidak memuat nomor seri, varian, maupun masa garansi, jadi ketiganya diuji dengan data contoh.
+- **Batasan:** termin dan alamat di PO masih dibaca orang. Foto dan berkas di WhatsApp dibuka di OmniCRM. Barang yang pernah diterima lebih dari sekali tanpa nomor seri, penerimaan asalnya dipilih sendiri.
+- **Pemasangan:** cadangkan database, lalu `-u clickerp_pi_inquiry,clickerp_pi_pricing,clickerp_smartfill,clickerp_quality,clickerp_theme,clickerp_approvals,clickerp_roles,clickerp_help` dan mulai ulang server. Empat modul baru ikut terpasang. Tidak ada migrasi.
+
 # PR_TERAKHIR — Tujuh panduan kendali di Pusat Panduan (`clickerp_help`)
 
 - **Panduan baru:** FIN-L4-02 (penagihan bertingkat), FIN-L4-03 (tagihan yang tidak cocok), GDG-L4-01 (opname gudang), MGT-L4-01 (standar termin dan DP), MGT-L4-02 (pelanggan menunggak minta penawaran), MGT-L4-04 (batas nilai pembelian), MGT-L4-08 (komisi sales). Terverifikasi: 104 dari 126 kasus.

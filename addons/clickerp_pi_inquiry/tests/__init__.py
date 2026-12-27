@@ -2,3 +2,4 @@ from . import test_inquiry
 from . import test_smartfill
 from . import test_carry_over
 from . import test_contact_link
+from . import test_variant

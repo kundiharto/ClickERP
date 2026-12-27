@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="clickerp_inquiry_chat.InquiryChat">
+        <div class="o_inquiry_chat p-3">
+            <div t-if="this.state.problem" class="alert alert-warning" role="alert" t-out="this.state.problem"/>
+            <t t-if="!this.state.current">
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                    <input type="search" class="form-control flex-grow-1 w-auto o_chat_search" placeholder="Cari nama atau nomor" aria-label="Cari nama atau nomor" t-on-input="this.onSearch"/>
+                    <input type="text" class="form-control flex-grow-1 w-auto o_chat_link" placeholder="Atau tempel tautan percakapan OmniCRM" aria-label="Tautan percakapan" t-on-change="this.onLink"/>
+                </div>
+                <div class="list-group">
+                    <button t-foreach="this.shown" t-as="row" t-key="row.id" type="button" class="list-group-item list-group-item-action o_chat_row" t-on-click="() => this.open(row.id)" t-att-disabled="this.state.busy">
+                        <div class="d-flex justify-content-between gap-2">
+                            <strong><t t-out="row.name"/><span t-if="row.unread" class="badge text-bg-primary ms-2" t-out="row.unread"/></strong>
+                            <span class="text-muted small text-nowrap" t-out="row.at"/>
+                        </div>
+                        <div class="text-muted text-truncate" t-out="row.preview"/>
+                        <div class="small text-muted"><t t-out="row.inbox"/><span t-if="row.inquiry" class="ms-2 text-warning-emphasis">Sudah ada <t t-out="row.inquiry.name"/></span></div>
+                    </button>
+                </div>
+                <p t-if="!this.shown.length and !this.state.busy and !this.state.problem" class="text-muted text-center my-4">Tidak ada percakapan yang cocok.</p>
+            </t>
+            <t t-else="">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <button type="button" class="btn btn-secondary btn-sm o_chat_back" t-on-click="this.back"><i class="oi me-1" data-icon="arrow_back"/>Percakapan Lain</button>
+                    <strong t-out="this.state.current.name"/><span class="text-muted" t-out="this.state.current.phone"/>
+                </div>
+                <p class="text-muted mb-2">Centang pesan yang berisi permintaan. Hanya pesan itu yang tersimpan.</p>
+                <div class="row">
+                    <div class="col-lg-7 o_chat_messages overflow-auto">
+                        <label t-foreach="this.state.messages" t-as="m" t-key="m.id" class="d-flex gap-2 border rounded p-2 mb-2 o_chat_message"
+                               t-att-class="{'text-muted ms-5 bg-100': m.mine, 'border-primary': this.state.chosen[m.id]}">
+                            <input t-if="!m.mine and m.text" type="checkbox" class="form-check-input flex-shrink-0" t-att-checked="this.state.chosen[m.id]" t-on-change="() => this.toggle(m)"/>
+                            <span class="flex-grow-1">
+                                <span class="o_chat_text" t-out="m.text"/>
+                                <em t-if="m.files" class="d-block small"><t t-out="m.files"/> lampiran, buka di OmniCRM</em>
+                                <span class="d-block small text-muted"><t t-if="m.mine">Kita · </t><t t-out="m.at"/></span>
+                            </span>
+                        </label>
+                        <p t-if="!this.state.messages.length" class="text-muted">Belum ada pesan di percakapan ini.</p>
+                    </div>
+                    <div class="col-lg-5">
+                        <h5>Yang Terbaca</h5>
+                        <p t-if="!this.chosenIds.length" class="text-muted">Belum ada pesan yang dicentang.</p>
+                        <p t-elif="!this.state.lines.length and !this.state.busy" class="text-muted">Barangnya tidak terbaca. Inquiry tetap bisa dibuat, lalu kebutuhannya Anda isi.</p>
+                        <table t-if="this.state.lines.length" class="table table-sm o_chat_lines">
+                            <thead><tr><th>Kebutuhan</th><th class="text-end">Jumlah</th></tr></thead>
+                            <tbody><tr t-foreach="this.state.lines" t-as="line" t-key="line_index" t-att-class="{'table-warning': line.low}">
+                                <td t-out="line.name"/><td class="text-end text-nowrap"><t t-out="line.qty"/> <t t-out="line.uom"/></td>
+                            </tr></tbody>
+                        </table>
+                        <p t-if="this.state.lines.some((l) => l.low)" class="small text-muted">Yang kuning perlu dicek setelah Inquiry dibuat.</p>
+                        <div t-if="this.state.exists" class="alert alert-warning">
+                            Percakapan ini masih punya <strong t-out="this.state.exists.name"/><t t-if="this.state.exists.owner"> milik <t t-out="this.state.exists.owner"/></t>.
+                            <div class="d-flex flex-wrap gap-2 mt-2">
+                                <button t-if="this.state.exists.mine" type="button" class="btn btn-primary btn-sm o_chat_existing" t-on-click="() => this.openInquiry(this.state.exists.id)">Buka Inquiry Itu</button>
+                                <button type="button" class="btn btn-secondary btn-sm o_chat_again" t-on-click="() => this.create(true)" t-att-disabled="this.state.busy">Tetap Buat Baru</button>
+                            </div>
+                        </div>
+                        <button t-else="" type="button" class="btn btn-primary o_chat_create" t-on-click="() => this.create()" t-att-disabled="this.state.busy or !this.chosenIds.length">Buat Inquiry</button>
+                    </div>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_inquiry_chat" model="res.groups">
+        <field name="name">Ambil Inquiry dari WhatsApp</field>
+        <field name="comment">Diberikan ke semua pembuat Inquiry pelanggan saat saklarnya dinyalakan di Pengaturan.</field>
+    </record>
+</odoo>

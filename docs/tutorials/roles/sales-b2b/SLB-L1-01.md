@@ -23,11 +23,11 @@ required_permissions: [clickerp_pi_core.group_pi_sales]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Contoh pesan di bagian 3. Tidak perlu mencari data apa pun."
-last_verified_at: "2026-12-26"
-friction_level: moderate
+last_verified_at: "2026-12-27"
+friction_level: smooth
 current_step_count: 5
 automation_potential: partial
-friction_refs: [FRIC-WA-01]
+friction_refs: []
 key_buttons: ["Cocokkan Produk"]
 evidence_files:
   - addons/clickerp_pi_inquiry/models/smartfill.py
@@ -83,6 +83,7 @@ Baris ketiga sengaja tidak menyebut jumlah. Setelah selesai, klik **Batalkan** d
 - **Jumlah yang tidak disebut diisi 1 dan ditandai kuning.** Itu usulan, bukan isi pesan.
 - **Ukuran tetap menempel di nama barang.** "150 mm" adalah ukuran, jadi tidak dibaca sebagai jumlah.
 - **Pelanggan lama dikenali** dari email, telepon, atau namanya, sehingga tidak dibuatkan kontak kedua. Yang hanya mirip diberi tanda **Perlu dicek** dan tidak dicentang.
+- **Pesan WhatsApp bisa diambil tanpa disalin** lewat **Ambil dari WhatsApp** di daftar Inquiry, bila administrator sudah menyalakannya dan akun OmniCRM Anda sudah dipasangkan. Hanya pesan yang dicentang yang tersimpan.
 - **Teks aslinya tersimpan** di catatan inquiry, jadi masih bisa dibandingkan minggu depan.
 
 ## 6. Jebakan Umum & Rencana Darurat (Fallback)

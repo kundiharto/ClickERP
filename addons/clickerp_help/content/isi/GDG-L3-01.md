@@ -28,11 +28,11 @@ Di sistem stoknya tetap dua puluh. Sales menjanjikan semuanya, dan kekurangannya
 3. Tulis kerusakannya di catatan, lalu klik **Gagal**.
 4. Kembali ke penerimaan, klik **Validasi**. Di jendela **Barang Gagal Pemeriksaan**, isi jumlah yang gagal, lalu klik **Masukkan ke Karantina**.
 
-> **Estafet ke Pembelian:** kirim nomor penerimaan, jumlah yang rusak, dan fotonya. Pembelian bisa membaca Peringatan Mutu, tetapi tidak mengubahnya.
+> **Estafet ke Pembelian:** kirim nomor penerimaan, jumlah yang rusak, dan fotonya. Pembelian membuka kasusnya di **Pembelian ▸ Order ▸ Klaim Pemasok**.
 
 **Staf Pembelian**
 
-5. Ajukan klaim ke pemasok. Setelah ada jawaban tertulis, sampaikan ke Gudang: dikembalikan atau dibuang.
+5. Buka kasusnya, lalu di halaman **Klaim** klik **Tulis Email Klaim**. Setelah ada jawaban tertulis, klik **Disetujui Pemasok** atau **Ditolak Pemasok**, lalu sampaikan ke Gudang: dikembalikan atau dibuang.
 
 > **Estafet ke Gudang:** sebutkan jumlahnya dan nomor penerimaan aslinya. Barangnya tetap di karantina sampai langkah berikutnya, jadi tidak perlu dilepas dulu.
 

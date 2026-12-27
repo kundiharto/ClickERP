@@ -1,6 +1,6 @@
 {
  "ADS-L1-01": {
-  "verified_at": "2026-12-26",
+  "verified_at": "2026-12-27",
   "screens": {
    "clickerp_quotation.menu_profile_mine": {
     "menu_path": "Penjualan ▸ Order ▸ Profil Sales Saya",
@@ -51,8 +51,8 @@
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
-     "Batalkan Revisi",
-     "Unduh"
+     "Cocokkan PO",
+     "Batalkan Revisi"
     ]
    }
   },
@@ -101,7 +101,7 @@
   }
  },
  "ADS-L1-03": {
-  "verified_at": "2026-12-26",
+  "verified_at": "2026-12-27",
   "screens": {
    "clickerp_helpdesk.menu_all_tickets": {
     "menu_path": "Helpdesk ▸ Tiket ▸ Semua Tiket",
@@ -126,6 +126,7 @@
      "Draf Balasan AI",
      "Terapkan Preset",
      "Simpan sebagai Preset",
+     "Buka Kasus Retur",
      "Jadikan Peluang",
      "Buat Tugas Lapangan"
     ]
@@ -153,6 +154,7 @@
      "Draf Balasan AI",
      "Terapkan Preset",
      "Simpan sebagai Preset",
+     "Buka Kasus Retur",
      "Jadikan Peluang",
      "Buat Tugas Lapangan"
     ]
@@ -160,11 +162,12 @@
   },
   "files": {
    "addons/clickerp_helpdesk/models/ticket.py": "689de1a2c2e0dbd0",
-   "addons/clickerp_helpdesk/views/ticket_views.xml": "b26606e82d70287c"
+   "addons/clickerp_helpdesk/views/ticket_views.xml": "b26606e82d70287c",
+   "addons/clickerp_helpdesk_stock/models/ticket.py": "fd492283ff760a05"
   }
  },
  "ADS-L2-01": {
-  "verified_at": "2026-12-26",
+  "verified_at": "2026-12-27",
   "screens": {
    "contacts.res_partner_menu_contacts": {
     "menu_path": "Kontak ▸ Kontak",
@@ -230,8 +233,8 @@
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
-     "Batalkan Revisi",
-     "Unduh"
+     "Cocokkan PO",
+     "Batalkan Revisi"
     ]
    }
   },
@@ -316,7 +319,7 @@
   }
  },
  "ADS-L2-03": {
-  "verified_at": "2026-12-26",
+  "verified_at": "2026-12-27",
   "screens": {
    "clickerp_field_service.menu_fsm_root": {
     "menu_path": "Layanan Lapangan",
@@ -385,6 +388,7 @@
      "Draf Balasan AI",
      "Terapkan Preset",
      "Simpan sebagai Preset",
+     "Buka Kasus Retur",
      "Jadikan Peluang",
      "Buat Tugas Lapangan"
     ]
@@ -396,7 +400,7 @@
   }
  },
  "ADS-L3-01": {
-  "verified_at": "2026-12-26",
+  "verified_at": "2026-12-27",
   "screens": {
    "sale.menu_sale_order": {
     "menu_path": "Penjualan ▸ Order ▸ Order",
@@ -432,8 +436,8 @@
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
-     "Batalkan Revisi",
-     "Unduh"
+     "Cocokkan PO",
+     "Batalkan Revisi"
     ]
    },
    "sale.menu_sale_quotations": {
@@ -470,18 +474,19 @@
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
-     "Batalkan Revisi",
-     "Unduh"
+     "Cocokkan PO",
+     "Batalkan Revisi"
     ]
    }
   },
   "files": {
    "addons/clickerp_duplicate_guard/models/duplicate_mixin.py": "1bb03ce26a37e534",
-   "addons/clickerp_duplicate_guard/models/sale_order.py": "dee37ae46a46857a"
+   "addons/clickerp_duplicate_guard/models/sale_order.py": "dee37ae46a46857a",
+   "addons/clickerp_po_match/models/po_match.py": "fc2d07da1c6b3918"
   }
  },
  "ADS-L3-02": {
-  "verified_at": "2026-12-26",
+  "verified_at": "2026-12-27",
   "screens": {
    "clickerp_helpdesk.menu_my_tickets": {
     "menu_path": "Helpdesk ▸ Tiket ▸ Tiket Saya",
@@ -506,6 +511,7 @@
      "Draf Balasan AI",
      "Terapkan Preset",
      "Simpan sebagai Preset",
+     "Buka Kasus Retur",
      "Jadikan Peluang",
      "Buat Tugas Lapangan"
     ]
@@ -542,6 +548,7 @@
   },
   "files": {
    "addons/clickerp_helpdesk/models/ticket.py": "689de1a2c2e0dbd0",
+   "addons/clickerp_helpdesk_stock/models/ticket.py": "fd492283ff760a05",
    "addons/clickerp_roles/security/ir.access.csv": "527d4ed23c691441"
   }
  },
@@ -884,8 +891,8 @@
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
-     "Batalkan Revisi",
-     "Unduh"
+     "Cocokkan PO",
+     "Batalkan Revisi"
     ]
    },
    "sale.menu_sale_quotations": {
@@ -922,8 +929,8 @@
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
-     "Batalkan Revisi",
-     "Unduh"
+     "Cocokkan PO",
+     "Batalkan Revisi"
     ]
    },
    "stock.stock_picking_type_menu": {
@@ -952,11 +959,11 @@
    "addons/clickerp_quotation/models/stock_status.py": "fc496a2863764e02",
    "addons/clickerp_sale_control/models/down_payment.py": "652cfbf47fbcd9e1",
    "addons/clickerp_sale_control/models/exception.py": "45dcd5b89ad4f8f6",
-   "docs/modul/penjualan-layanan.md": "e3f8fe6c2c50a889"
+   "docs/modul/penjualan-layanan.md": "7b524f6794f73a1e"
   }
  },
  "E2E-L3-02": {
-  "verified_at": "2026-12-26",
+  "verified_at": "2026-12-27",
   "screens": {
    "clickerp_approvals.menu_review": {
     "menu_path": "Persetujuan ▸ Manajer ▸ Persetujuan untuk Ditinjau",
@@ -1112,7 +1119,8 @@
      "Tandai Kalah",
      "Permintaan Kreatif",
      "Batalkan",
-     "Buka Kembali"
+     "Buka Kembali",
+     "Ambil dari WhatsApp"
     ]
    },
    "clickerp_pi_sourcing.menu_pi_cost": {
@@ -1191,7 +1199,7 @@
   },
   "files": {
    "addons/clickerp_pi_core/models/product.py": "a4d2113cb94b1c19",
-   "addons/clickerp_pi_inquiry/models/line.py": "a14d3b90f179d034",
+   "addons/clickerp_pi_inquiry/models/line.py": "34f9c535ff3f25e5",
    "addons/clickerp_pi_sourcing/models/cost.py": "3966fc20547261b0",
    "addons/clickerp_pi_sourcing/models/discovery.py": "7333af7fb4032cf3",
    "addons/clickerp_pi_sourcing/wizard/cost_to_version.py": "fce53f2d40617bf1"
@@ -1346,8 +1354,8 @@
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
-     "Batalkan Revisi",
-     "Unduh"
+     "Cocokkan PO",
+     "Batalkan Revisi"
     ]
    },
    "stock.in_picking": {
@@ -1392,7 +1400,7 @@
   "files": {
    "addons/clickerp_currency_rate/__manifest__.py": "123234f725a9c19b",
    "addons/clickerp_insights/models/insight_rules.py": "5258958173da86fb",
-   "docs/modul/penjualan-layanan.md": "e3f8fe6c2c50a889"
+   "docs/modul/penjualan-layanan.md": "7b524f6794f73a1e"
   }
  },
  "E2E-L3-04": {
@@ -1495,42 +1503,21 @@
      "Lepas dari Karantina"
     ]
    },
-   "sale.menu_sale_order": {
-    "menu_path": "Penjualan ▸ Order ▸ Order",
-    "route_url": "/odoo/orders",
+   "clickerp_return_claim.menu_vendor_claims": {
+    "menu_path": "Pembelian ▸ Order ▸ Klaim Pemasok",
+    "route_url": "/odoo/action-clickerp_return_claim.action_vendor_claims",
     "required_permissions": [
-     "clickerp_roles.group_business_view",
-     "sales_team.group_sale_salesman"
+     "purchase.group_purchase_user"
     ],
     "visible_to_roles": [
-     "clickerp_roles.role_sales",
-     "clickerp_roles.role_sales_admin",
-     "clickerp_roles.role_sales_manager",
-     "clickerp_roles.role_director",
+     "clickerp_roles.role_supply",
+     "clickerp_roles.role_supply_manager",
      "clickerp_roles.role_admin"
     ],
     "implementation_status": "active",
     "key_actions": [
      "Baru",
-     "Cetak Transaksi",
-     "Batalkan Transaksi",
-     "Buat Faktur",
-     "Kirim",
-     "Kirim Faktur PRO FORMA",
-     "Pelanggan Setuju",
-     "Perlu Direvisi",
-     "Kirim Konfirmasi Order",
-     "Kirim Ulang Konfirmasi",
-     "Minta Penagihan",
-     "Lewati Konfirmasi Order",
-     "Konfirmasi",
-     "Kirim WA",
-     "Ajukan Persetujuan",
-     "Ajukan Termin",
-     "Ajukan Diskon",
-     "Buat Revisi",
-     "Batalkan Revisi",
-     "Unduh"
+     "Lepas dari Karantina"
     ]
    },
    "stock.in_picking": {
@@ -1551,35 +1538,17 @@
     ],
     "implementation_status": "active",
     "key_actions": []
-   },
-   "stock.out_picking": {
-    "menu_path": "Inventaris ▸ Operasi ▸ Transfer ▸ Pengiriman",
-    "route_url": "/odoo/action-stock.method_action_picking_tree_outgoing",
-    "required_permissions": [
-     "clickerp_roles.group_business_view",
-     "stock.group_stock_manager",
-     "stock.group_stock_user"
-    ],
-    "visible_to_roles": [
-     "clickerp_roles.role_warehouse",
-     "clickerp_roles.role_supply_manager",
-     "clickerp_roles.role_production",
-     "clickerp_roles.role_production_manager",
-     "clickerp_roles.role_director",
-     "clickerp_roles.role_admin"
-    ],
-    "implementation_status": "active",
-    "key_actions": []
    }
   },
   "files": {
    "addons/clickerp_helpdesk/models/ticket.py": "689de1a2c2e0dbd0",
    "addons/clickerp_quality/models/quarantine.py": "1b987782dbe141ab",
-   "docs/modul/manufaktur-mutu.md": "384a3b98c7e1334a"
+   "addons/clickerp_return_claim/models/alert.py": "0aefaa9e3b0c9924",
+   "docs/modul/manufaktur-mutu.md": "c0c8df2b2cb26b7a"
   }
  },
  "E2E-L3-05": {
-  "verified_at": "2026-12-26",
+  "verified_at": "2026-12-27",
   "screens": {
    "clickerp_pi_analytics.menu_pi_analytics_demand": {
     "menu_path": "Produk Intelijen ▸ Analitik ▸ Permintaan",
@@ -1854,7 +1823,8 @@
      "Tandai Kalah",
      "Permintaan Kreatif",
      "Batalkan",
-     "Buka Kembali"
+     "Buka Kembali",
+     "Ambil dari WhatsApp"
     ]
    },
    "clickerp_pi_sourcing.menu_pi_discovery": {
@@ -1886,7 +1856,7 @@
   "files": {
    "addons/clickerp_pi_analytics/models/demand.py": "4c9c8df457b6de9b",
    "addons/clickerp_pi_content/models/publication.py": "b692a83e88fac2dc",
-   "addons/clickerp_pi_inquiry/models/line.py": "a14d3b90f179d034",
+   "addons/clickerp_pi_inquiry/models/line.py": "34f9c535ff3f25e5",
    "addons/clickerp_pi_sourcing/models/discovery.py": "7333af7fb4032cf3"
   }
  },
@@ -2127,8 +2097,8 @@
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
-     "Batalkan Revisi",
-     "Unduh"
+     "Cocokkan PO",
+     "Batalkan Revisi"
     ]
    },
    "sale.menu_sale_quotations": {
@@ -2165,8 +2135,8 @@
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
-     "Batalkan Revisi",
-     "Unduh"
+     "Cocokkan PO",
+     "Batalkan Revisi"
     ]
    }
   },
@@ -2368,8 +2338,8 @@
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
-     "Batalkan Revisi",
-     "Unduh"
+     "Cocokkan PO",
+     "Batalkan Revisi"
     ]
    },
    "stock.menu_action_inventory_tree": {
@@ -2572,8 +2542,8 @@
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
-     "Batalkan Revisi",
-     "Unduh"
+     "Cocokkan PO",
+     "Batalkan Revisi"
     ]
    }
   },
@@ -2581,7 +2551,7 @@
    "addons/clickerp_field_service/models/task.py": "858431bc7703aac5",
    "addons/clickerp_helpdesk/models/ticket.py": "689de1a2c2e0dbd0",
    "addons/clickerp_marketing_automation/models/campaign.py": "e4186094f3d0ea35",
-   "docs/modul/penjualan-layanan.md": "e3f8fe6c2c50a889"
+   "docs/modul/penjualan-layanan.md": "7b524f6794f73a1e"
   }
  },
  "FIN-L1-01": {
@@ -3295,6 +3265,23 @@
      "Periksa Ulang"
     ]
    },
+   "clickerp_return_claim.menu_vendor_claims": {
+    "menu_path": "Pembelian ▸ Order ▸ Klaim Pemasok",
+    "route_url": "/odoo/action-clickerp_return_claim.action_vendor_claims",
+    "required_permissions": [
+     "purchase.group_purchase_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_supply",
+     "clickerp_roles.role_supply_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Lepas dari Karantina"
+    ]
+   },
    "mrp.menu_mrp_scrap": {
     "menu_path": "Manufaktur ▸ Operasi ▸ Pembuangan",
     "route_url": "/odoo/action-stock.stock_scrapped_moves_action",
@@ -3359,7 +3346,8 @@
   },
   "files": {
    "addons/clickerp_quality/models/quarantine.py": "1b987782dbe141ab",
-   "docs/modul/manufaktur-mutu.md": "384a3b98c7e1334a"
+   "addons/clickerp_return_claim/models/alert.py": "0aefaa9e3b0c9924",
+   "docs/modul/manufaktur-mutu.md": "c0c8df2b2cb26b7a"
   }
  },
  "GDG-L3-02": {
@@ -3384,7 +3372,7 @@
   },
   "files": {
    "addons/clickerp_barcode/__manifest__.py": "2661b94a9cc31f45",
-   "docs/modul/manufaktur-mutu.md": "384a3b98c7e1334a"
+   "docs/modul/manufaktur-mutu.md": "c0c8df2b2cb26b7a"
   }
  },
  "GDG-L4-01": {
@@ -3532,7 +3520,7 @@
   },
   "files": {
    "addons/clickerp_planning/models/planning.py": "2c15f579180fd7bb",
-   "addons/clickerp_roles/models/insight_setup.py": "02042fa43164530a"
+   "addons/clickerp_roles/models/insight_setup.py": "82acdd1f3eb1fc6a"
   }
  },
  "HRG-L1-03": {
@@ -6643,7 +6631,7 @@
    }
   },
   "files": {
-   "docs/modul/manufaktur-mutu.md": "384a3b98c7e1334a"
+   "docs/modul/manufaktur-mutu.md": "c0c8df2b2cb26b7a"
   }
  },
  "PUR-L1-01": {
@@ -6726,7 +6714,7 @@
   },
   "files": {
    "addons/clickerp_insights/static/src/workspace/workspace.js": "dfd54fb434f6539f",
-   "addons/clickerp_roles/models/insight_setup.py": "02042fa43164530a"
+   "addons/clickerp_roles/models/insight_setup.py": "82acdd1f3eb1fc6a"
   }
  },
  "PUR-L2-01": {
@@ -7370,7 +7358,7 @@
   }
  },
  "SLB-L1-01": {
-  "verified_at": "2026-12-26",
+  "verified_at": "2026-12-27",
   "screens": {
    "clickerp_pi_inquiry.menu_pi_inquiry_all": {
     "menu_path": "Produk Intelijen ▸ Inquiry ▸ Semua Inquiry",
@@ -7401,7 +7389,8 @@
      "Tandai Kalah",
      "Permintaan Kreatif",
      "Batalkan",
-     "Buka Kembali"
+     "Buka Kembali",
+     "Ambil dari WhatsApp"
     ]
    },
    "clickerp_pi_inquiry.menu_pi_workspace": {
@@ -7433,7 +7422,8 @@
      "Tandai Kalah",
      "Permintaan Kreatif",
      "Batalkan",
-     "Buka Kembali"
+     "Buka Kembali",
+     "Ambil dari WhatsApp"
     ]
    }
   },
@@ -7444,7 +7434,7 @@
   }
  },
  "SLB-L1-02": {
-  "verified_at": "2026-12-26",
+  "verified_at": "2026-12-27",
   "screens": {
    "clickerp_pi_inquiry.menu_pi_workspace": {
     "menu_path": "Produk Intelijen ▸ Inquiry ▸ Ruang Kerja Inquiry",
@@ -7475,7 +7465,8 @@
      "Tandai Kalah",
      "Permintaan Kreatif",
      "Batalkan",
-     "Buka Kembali"
+     "Buka Kembali",
+     "Ambil dari WhatsApp"
     ]
    },
    "sale.menu_sale_quotations": {
@@ -7512,15 +7503,15 @@
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
-     "Batalkan Revisi",
-     "Unduh"
+     "Cocokkan PO",
+     "Batalkan Revisi"
     ]
    }
   },
   "files": {
-   "addons/clickerp_pi_inquiry/models/line.py": "a14d3b90f179d034",
-   "addons/clickerp_pi_inquiry/models/quote.py": "f7602b8b3d594b39",
-   "addons/clickerp_pi_pricing/models/quote.py": "3e7119fc92161171"
+   "addons/clickerp_pi_inquiry/models/line.py": "34f9c535ff3f25e5",
+   "addons/clickerp_pi_inquiry/models/quote.py": "14e4b5cae59cf52f",
+   "addons/clickerp_pi_pricing/models/quote.py": "2bbdac387570c728"
   }
  },
  "SLB-L1-03": {
@@ -7612,7 +7603,7 @@
   }
  },
  "SLB-L2-01": {
-  "verified_at": "2026-12-26",
+  "verified_at": "2026-12-27",
   "screens": {
    "sale.menu_sale_order": {
     "menu_path": "Penjualan ▸ Order ▸ Order",
@@ -7648,8 +7639,8 @@
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
-     "Batalkan Revisi",
-     "Unduh"
+     "Cocokkan PO",
+     "Batalkan Revisi"
     ]
    },
    "sale.menu_sale_quotations": {
@@ -7686,8 +7677,8 @@
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
-     "Batalkan Revisi",
-     "Unduh"
+     "Cocokkan PO",
+     "Batalkan Revisi"
     ]
    }
   },
@@ -7697,7 +7688,7 @@
   }
  },
  "SLB-L2-02": {
-  "verified_at": "2026-12-26",
+  "verified_at": "2026-12-27",
   "screens": {
    "clickerp_sale_control.menu_exception": {
     "menu_path": "Penjualan ▸ Order ▸ Pengajuan Syarat Khusus",
@@ -7757,8 +7748,8 @@
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
-     "Batalkan Revisi",
-     "Unduh"
+     "Cocokkan PO",
+     "Batalkan Revisi"
     ]
    }
   },
@@ -7769,7 +7760,7 @@
   }
  },
  "SLB-L2-03": {
-  "verified_at": "2026-12-26",
+  "verified_at": "2026-12-27",
   "screens": {
    "clickerp_sale_control.menu_exception": {
     "menu_path": "Penjualan ▸ Order ▸ Pengajuan Syarat Khusus",
@@ -7829,8 +7820,8 @@
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
-     "Batalkan Revisi",
-     "Unduh"
+     "Cocokkan PO",
+     "Batalkan Revisi"
     ]
    }
   },
@@ -7841,7 +7832,7 @@
   }
  },
  "SLB-L2-04": {
-  "verified_at": "2026-12-26",
+  "verified_at": "2026-12-27",
   "screens": {
    "clickerp_quotation.menu_discount": {
     "menu_path": "Penjualan ▸ Order ▸ Pengajuan Diskon",
@@ -7901,8 +7892,8 @@
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
-     "Batalkan Revisi",
-     "Unduh"
+     "Cocokkan PO",
+     "Batalkan Revisi"
     ]
    }
   },
@@ -7912,7 +7903,7 @@
   }
  },
  "SLB-L3-01": {
-  "verified_at": "2026-12-26",
+  "verified_at": "2026-12-27",
   "screens": {
    "clickerp_quotation.menu_discount": {
     "menu_path": "Penjualan ▸ Order ▸ Pengajuan Diskon",
@@ -7972,8 +7963,8 @@
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
-     "Batalkan Revisi",
-     "Unduh"
+     "Cocokkan PO",
+     "Batalkan Revisi"
     ]
    }
   },
@@ -7984,7 +7975,7 @@
   }
  },
  "SLB-L3-02": {
-  "verified_at": "2026-12-26",
+  "verified_at": "2026-12-27",
   "screens": {
    "sale.menu_sale_order": {
     "menu_path": "Penjualan ▸ Order ▸ Order",
@@ -8020,8 +8011,8 @@
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
-     "Batalkan Revisi",
-     "Unduh"
+     "Cocokkan PO",
+     "Batalkan Revisi"
     ]
    }
   },
@@ -8142,14 +8133,14 @@
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
-     "Batalkan Revisi",
-     "Unduh"
+     "Cocokkan PO",
+     "Batalkan Revisi"
     ]
    }
   },
   "files": {
    "addons/clickerp_quotation/models/price_hold.py": "2d477bba55cff1c6",
-   "docs/modul/penjualan-layanan.md": "e3f8fe6c2c50a889"
+   "docs/modul/penjualan-layanan.md": "7b524f6794f73a1e"
   }
  },
  "SLB-L3-04": {
@@ -8325,7 +8316,8 @@
      "Tandai Kalah",
      "Permintaan Kreatif",
      "Batalkan",
-     "Buka Kembali"
+     "Buka Kembali",
+     "Ambil dari WhatsApp"
     ]
    }
   },
@@ -8372,8 +8364,8 @@
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
-     "Batalkan Revisi",
-     "Unduh"
+     "Cocokkan PO",
+     "Batalkan Revisi"
     ]
    },
    "clickerp_subscriptions.menu_sub_quotes": {
@@ -8410,8 +8402,8 @@
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
-     "Batalkan Revisi",
-     "Unduh"
+     "Cocokkan PO",
+     "Batalkan Revisi"
     ]
    }
   },
@@ -8423,7 +8415,7 @@
   }
  },
  "SLP-L3-01": {
-  "verified_at": "2026-12-26",
+  "verified_at": "2026-12-27",
   "screens": {
    "clickerp_pi_inquiry.menu_pi_workspace": {
     "menu_path": "Produk Intelijen ▸ Inquiry ▸ Ruang Kerja Inquiry",
@@ -8454,7 +8446,8 @@
      "Tandai Kalah",
      "Permintaan Kreatif",
      "Batalkan",
-     "Buka Kembali"
+     "Buka Kembali",
+     "Ambil dari WhatsApp"
     ]
    },
    "clickerp_pi_sourcing.menu_pi_discovery": {
@@ -8484,7 +8477,7 @@
    }
   },
   "files": {
-   "addons/clickerp_pi_inquiry/models/inquiry.py": "2edf0c99b1bdfc0c",
+   "addons/clickerp_pi_inquiry/models/inquiry.py": "8f900ca7aa94dfc1",
    "addons/clickerp_pi_sourcing/models/discovery.py": "7333af7fb4032cf3"
   }
  }

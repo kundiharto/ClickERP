@@ -232,7 +232,7 @@ CODE_RULES = {
     'pi_asset_retired_unrenewed': ('Materi ditarik tanpa pengganti', 'marketing'), 'pi_asset_claims_unchecked': ('Klaim materi belum diperiksa', 'marketing'), 'pi_creative_blocked': ('Permintaan materi terhalang', 'marketing'),
     'pi_repeated_unmet_demand': ('Permintaan berulang tak terpenuhi', 'product'), 'pi_content_stale': ('Konten perlu diperbarui', 'marketing'), 'pi_publication_broken': ('Halaman rusak', 'marketing'), 'pi_product_link_broken': ('Tautan produk rusak', 'marketing'),
     'pi_presence_missing': ('Produk belum tampil di website', 'marketing'), 'pi_unpublish_pending': ('Halaman menunggu diturunkan', 'marketing'), 'currency_feed_problem': ('Kurs gagal diperbarui', 'finance'), 'pi_dossier_incomplete': ('Data produk belum lengkap', 'product'),
-    'pi_spec_impact_open': ('Dampak perubahan spesifikasi', 'product')}
+    'pi_spec_impact_open': ('Dampak perubahan spesifikasi', 'product'), 'vendor_claims_waiting': ('Klaim pemasok belum dijawab', 'purchase')}
 
 
 class InsightRule(models.Model):

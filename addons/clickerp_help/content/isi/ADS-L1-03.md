@@ -23,7 +23,7 @@ Ia berniat meneruskannya nanti sore. Dua hari kemudian pelanggan menelepon lagi 
 ## 4. Langkah Penyelesaian & Titik Estafet
 
 1. Di daftar tiket, klik **Baru**. Tulis keluhannya sebagai subjek, misalnya "Hasil timbangan bergeser 0,2 g".
-2. Pilih tim dan pelanggannya. Tulis merek, model, dan nomor serinya di tab **Deskripsi**, lalu simpan.
+2. Pilih timnya, lalu ketik **Nomor Seri** alatnya. Pelanggan, produk, dan garansinya terisi sendiri. Nomor serinya tidak ada? Isi pelanggannya, lalu klik **Pilih dari Pengiriman**. Setelah itu simpan.
 3. Periksa **Penanggung Jawab** dan **Tenggat SLA** yang terisi setelah disimpan. Bila penanggung jawabnya masih kosong, isi.
 4. Balas lewat **Kirim pesan** di riwayat tiket. Untuk catatan yang tidak boleh dibaca pelanggan, pakai **Log catatan**.
 5. Setelah pelanggan setuju masalahnya selesai, klik **Tutup Tiket**.
@@ -42,7 +42,8 @@ Ia berniat meneruskannya nanti sore. Dua hari kemudian pelanggan menelepon lagi 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
 | Pelanggan yang sama mengirim keluhan dua kali | Ia menghubungi lewat dua saluran | Klik **Gabungkan** supaya riwayatnya menjadi satu |
-| Tidak ada tempat untuk nomor seri atau tanggal garansi | Tiket belum punya kolomnya | Tulis di **Deskripsi**: merek, model, nomor seri, dan nomor pesanannya |
+| "Nomor seri … tidak ditemukan" | Salah ketik, atau barangnya dikirim tanpa mencatat serinya | Periksa labelnya, atau klik **Pilih dari Pengiriman** |
+| **Garansi** tertulis **Belum Diketahui** | Masa garansinya tidak tercatat di pesanan maupun data produk | Tanyakan ke Penjualan, lalu isi **Garansi (bulan)** |
 | Tidak ada tenggat | Tim itu tidak memakai SLA, atau tidak ada aturan yang cocok | Sepakati tanggalnya dengan pelanggan, lalu pasang lewat **Aktivitas** |
 | Keluhannya berubah menjadi permintaan alat baru | Pelanggan ingin mengganti alatnya | Klik **Jadikan Peluang** supaya Penjualan melanjutkan |
 | Tiket sudah ditutup, tetapi masalahnya muncul lagi | Perbaikannya belum tuntas | Pindahkan tahapnya kembali ke **Sedang Dikerjakan** |
@@ -51,4 +52,4 @@ Ia berniat meneruskannya nanti sore. Dua hari kemudian pelanggan menelepon lagi 
 
 - [ ] Tiket berada di tahap **Selesai**.
 - [ ] Balasan terakhir ke pelanggan ada di riwayat tiket.
-- [ ] Merek, model, dan nomor seri alatnya tertulis.
+- [ ] **Produk** terisi, dan nomor serinya bila ada.

@@ -158,6 +158,25 @@ Berlaku untuk pemeriksaan yang ditandai **Wajib**. Pemeriksaan yang tidak wajib 
 - **Mengembalikan ke pemasok:** buka penerimaannya, klik **Retur**, isi jumlahnya, lalu validasi. Yang di karantina diambil lebih dulu, sisanya dari stok. Tidak perlu dilepas dulu.
 - **Membuangnya:** buka penerimaan atau order produksinya, klik tanda titik tiga di samping nomornya, lalu pilih **Pembuangan**. Aturannya sama. Jumlah yang keluar tercatat di Peringatan Mutu.
 
+### Retur dan klaim pemasok
+
+`clickerp_return_claim` — Satu kasus dari keluhan pelanggan sampai jawaban pemasok, di halaman **Klaim** pada Peringatan Mutu.
+
+**Letak:** tombol **Buka Kasus Retur** di tiket · halaman **Klaim** di Peringatan Mutu · Pembelian ▸ Order ▸ Klaim Pemasok
+
+Kasusnya menemukan sendiri pengiriman ke pelanggan dan penerimaan dari pemasoknya. Yang belum ketemu bisa dipilih. Setiap peran lalu mengerjakan bagiannya:
+
+| Peran | Yang dikerjakan |
+|---|---|
+| Layanan | **Buka Kasus Retur** dari tiket, lalu mengikuti langkahnya dari tiket itu |
+| Gudang | **Retur dari Pelanggan** dan **Retur ke Pemasok** |
+| Keuangan | **Nota Kredit Pelanggan** dan **Nota Kredit Pemasok** |
+| Pembelian | **Tulis Email Klaim**, lalu mencatat jawaban pemasok |
+
+- Setiap tombol menyiapkan dokumen dengan jumlah kasusnya. Tidak ada yang divalidasi, diposting, atau dikirim sendiri. Dokumen yang sudah ada dibuka, bukan dibuat dua kali.
+- Klaim yang belum dijawab setelah 7 hari muncul di Insights bagian Pembelian. Harinya diubah di **Pengaturan ▸ Pembelian ▸ Klaim Pemasok**.
+- Nota kredit pelanggan tidak menunggu jawaban pemasok.
+
 **Kemampuan**
 
 - Ukur dengan toleransi, foto, atau lulus/gagal

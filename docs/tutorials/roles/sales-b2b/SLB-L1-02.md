@@ -23,11 +23,11 @@ required_permissions: [clickerp_pi_core.group_pi_sales]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Pelanggan perusahaan mana pun yang sudah ada di Kontak, dan satu produk yang kelayakannya Siap Ditawarkan."
-last_verified_at: "2026-12-26"
+last_verified_at: "2026-12-27"
 friction_level: moderate
 current_step_count: 7
 automation_potential: partial
-friction_refs: [FRIC-INQ-01, FRIC-INQ-02]
+friction_refs: [FRIC-INQ-02]
 key_buttons: ["Cocokkan Produk", "Penawaran Cepat", "Kirim"]
 evidence_files:
   - addons/clickerp_pi_inquiry/models/quote.py
@@ -42,7 +42,7 @@ evidence_files:
 | **Dikerjakan oleh** | Staf Penjualan |
 | **Dibantu oleh** | Pembelian, bila barangnya belum terdaftar |
 | **Dipakai saat** | Pelanggan menyebut barang yang dibutuhkan, lewat pesan, telepon, atau surat |
-| **Yang harus sudah ada** | Pelanggan di Kontak dan produk yang kelayakannya **Siap Ditawarkan** |
+| **Yang harus sudah ada** | Pelanggan di Kontak, atau nama pelanggan barunya, dan produk yang kelayakannya **Siap Ditawarkan** |
 | **Hasil akhir** | Satu penawaran draf yang tertaut ke inquiry asalnya |
 
 ## 2. Skenario Lapangan
@@ -86,8 +86,8 @@ Latihan ini membuat satu inquiry dan satu penawaran draf. Setelah selesai, batal
 | Tombol **Penawaran Cepat** tidak terlihat, padahal barisnya **Siap Ditawarkan** | Bagian atas inquiry belum diperbarui | Klik **Cocokkan Produk** sekali lagi, atau muat ulang halaman. Pilihan Anda tidak berubah |
 | Tombol itu tidak muncul juga | Belum ada baris yang siap | Buka tiap baris, klik **Pilih**, dan selesaikan **Langkah Berikutnya** yang tertulis |
 | "Belum ada baris yang siap ditawarkan" | Semua baris sudah pernah ditawarkan, atau belum ada yang dipilih | Klik tombol penawaran di bagian atas inquiry untuk membuka yang sudah ada |
-| "… punya beberapa varian" | Produknya punya pilihan, misalnya ukuran atau rentang | Lepas baris itu, buat penawaran dari baris lain, lalu tambahkan variannya langsung di penawaran |
-| "Pilih pelanggan lebih dulu" | Pelanggannya baru ditulis sebagai nama, belum menjadi kontak | Buat kontaknya, lalu pilih di inquiry |
+| "… pilih variannya dulu" | Produknya punya pilihan, misalnya ukuran atau rentang, dan permintaannya tidak menyebut yang mana | Buka barisnya, isi **Varian**, lalu klik **Penawaran Cepat** lagi |
+| "… kebutuhan belum ikut di penawaran ini" | Baris itu belum siap. Baris lain tetap ditawarkan | Selesaikan **Langkah Berikutnya** di baris yang disebut |
 | Baris tetap tidak siap setelah dipilih | Data atau harga produknya belum lengkap | Klik **Minta Revalidasi**, lalu tunggu Pembelian atau penyetuju harga |
 
 ## 7. Checklist Selesai dengan Benar

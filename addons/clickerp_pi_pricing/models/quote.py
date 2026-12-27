@@ -5,6 +5,7 @@ from odoo.exceptions import AccessError, UserError
 from odoo.addons.clickerp_pi_core.models.util import INTERNAL
 
 from ..lib.calculator import D
+from .inquiry import FIXED_SOURCES
 
 
 class QuoteBuilder(models.AbstractModel):
@@ -19,6 +20,13 @@ class QuoteBuilder(models.AbstractModel):
             raise UserError(self.env._('Penawaran belum dapat dibuat. Selesaikan harga baris berikut:\n%s',
                                        '\n'.join(f"• {p['name']}: {p['message']}" for p in problems)))
 
+    def _held_lines(self, lines):
+        held = super()._held_lines(lines)
+        by_id = {line.id: line for line in lines}
+        for problem in lines._pricing_blockers():
+            held.setdefault(by_id[problem['line_id']], problem['message'])
+        return held
+
     def _item_values(self, item, uom, currency, company):
         values = super()._item_values(item, uom, currency, company)
         line = item.get('inquiry_line')
@@ -29,6 +37,8 @@ class QuoteBuilder(models.AbstractModel):
             raise UserError(self.env._('Baris "%s" belum punya harga.', rec.name))
         price, own = rec.selected_unit_price, rec.pricing_currency_id
         values['price_unit'] = price if own == currency else own._convert(price, currency, company, self.env['pi.pricing.service']._today(company))
+        if rec.price_source not in FIXED_SOURCES:   # harga otomatis dihitung per produk; harga yang diketik atau disetujui sudah final
+            values['price_unit'] += item.get('variant_extra') or 0.0
         if rec.pricing_status == 'approved_override':
             values['pi_price_override_id'] = rec.price_override_id.id
         return values

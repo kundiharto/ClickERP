@@ -23,7 +23,7 @@ required_permissions: [sales_team.group_sale_salesman, purchase.group_purchase_u
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Penawaran draf mana pun yang berisi satu barang bertuliskan Ready dan satu barang bertuliskan Indent di kolom Stock Status."
-last_verified_at: "2026-12-26"
+last_verified_at: "2026-12-27"
 friction_level: smooth
 current_step_count: 6
 automation_potential: partial

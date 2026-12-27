@@ -3,7 +3,7 @@
 <img src="docs/assets/hero.svg" alt="ClickERP: ERP yang menunjukkan langkah berikutnya" width="100%">
 
 <img alt="Status: pengembangan aktif" src="https://img.shields.io/badge/Status-pengembangan%20aktif-6552c8?style=flat-square">
-<img alt="Modul: 84" src="https://img.shields.io/badge/Modul-84-6552c8?style=flat-square">
+<img alt="Modul: 88" src="https://img.shields.io/badge/Modul-88-6552c8?style=flat-square">
 <img alt="Tes otomatis: 1.800+" src="https://img.shields.io/badge/Tes%20otomatis-1.800%2B-1d7a5c?style=flat-square">
 <img alt="Bahasa: Indonesia" src="https://img.shields.io/badge/Bahasa-Indonesia-3a62c8?style=flat-square">
 <img alt="Lisensi: LGPL-3" src="https://img.shields.io/badge/Lisensi-LGPL--3-5f6377?style=flat-square">
@@ -50,7 +50,7 @@ Desember 2026:
 
 ## Aplikasi
 
-84 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
+88 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
 
 <details open>
 <summary><b>💰&nbsp; Keuangan dan akuntansi</b> · 16 modul</summary>
@@ -95,7 +95,7 @@ Desember 2026:
 </details>
 
 <details>
-<summary><b>🤝&nbsp; Penjualan, pemasaran, dan layanan</b> · 14 modul</summary>
+<summary><b>🤝&nbsp; Penjualan, pemasaran, dan layanan</b> · 17 modul</summary>
 <br>
 
 | Modul | Fungsi | Dokumen |
@@ -103,15 +103,18 @@ Desember 2026:
 | **Penawaran**<br><sub><code>clickerp_quotation</code></sub> | Surat penawaran bermerek perusahaan dengan identitas dan templat pesan salesperson, dikirim beserta brosur produk, status stok yang mengikuti stok sebenarnya, pengajuan diskon, dan riwayat revisi | [Baca](docs/modul/penjualan-layanan.md#penawaran) |
 | **Kendali Penjualan**<br><sub><code>clickerp_sale_control</code></sub> | Termin, uang muka, dan minimum pesanan di luar standar menunggu persetujuan | [Baca](docs/modul/penjualan-layanan.md#kendali-penjualan) |
 | **Konfirmasi Order**<br><sub><code>clickerp_order_confirm</code></sub> | Data pesanan dicocokkan dan disetujui pelanggan sebelum pesanan dikonfirmasi, lewat WhatsApp, email, atau portal | [Baca](docs/modul/penjualan-layanan.md#konfirmasi-order) |
+| **Cocokkan PO**<br><sub><code>clickerp_po_match</code></sub> | PO pelanggan dibandingkan dengan penawaran per baris, dan selisihnya diputuskan sebelum pesanan dikonfirmasi | [Baca](docs/modul/penjualan-layanan.md#cocokkan-po-pelanggan) |
 | **Laporan Penjualan**<br><sub><code>clickerp_sales_marketing_report</code></sub> | Target, scorecard, funnel, laba, piutang, dan risiko pelanggan dari dokumen yang ada, dengan laporan bulanan yang bisa dikunci | [Baca](docs/modul/penjualan-layanan.md#laporan-penjualan) |
 | **Langganan**<br><sub><code>clickerp_subscriptions</code></sub> | Penagihan berulang, perpanjangan, MRR dan churn | [Baca](docs/modul/penjualan-layanan.md#langganan) |
 | **Otomasi Pemasaran**<br><sub><code>clickerp_marketing_automation</code></sub> | Kampanye bercabang lewat email, SMS, dan WhatsApp | [Baca](docs/modul/penjualan-layanan.md#otomasi-pemasaran) |
 | **Anti-Duplikat Kontak**<br><sub><code>clickerp_partner_dedupe</code></sub> | Pencegahan empat lapis dan penggabungan aman | [Baca](docs/partner-dedupe-and-places.md) |
 | **Anti-Duplikat Produk**<br><sub><code>clickerp_product_dedupe</code></sub> | Menemukan produk dan kategori yang ganda, lalu menggabungkannya tanpa mengubah pembukuan dan nilai stok | [Baca](docs/duplikat-produk.md) |
 | **WhatsApp**<br><sub><code>clickerp_wa_hub</code></sub> | Kirim penawaran dan faktur dari dokumennya lewat OmniCRM, dengan izin per nomor | [Baca](docs/modul/penjualan-layanan.md#whatsapp) |
+| **Inquiry dari WhatsApp**<br><sub><code>clickerp_inquiry_chat</code></sub> | Pesan pelanggan yang dipilih langsung menjadi Inquiry, tanpa disalin | [Baca](docs/modul/penjualan-layanan.md#mengambil-inquiry-dari-whatsapp) |
 | **Kampanye WhatsApp**<br><sub><code>clickerp_wa_marketing</code></sub> | Langkah WhatsApp di kampanye, dengan persetujuan promosi dan batas harian | [Baca](docs/modul/penjualan-layanan.md#otomasi-pemasaran) |
 | **Riwayat Penanggung Jawab**<br><sub><code>clickerp_ownership</code></sub> | Siapa yang memegang pelanggan, sejak kapan, dan mengapa berganti | [Baca](docs/modul/penjualan-layanan.md#riwayat-pj) |
 | **Helpdesk**<br><sub><code>clickerp_helpdesk</code></sub> | Tiket, SLA, penugasan otomatis, dan portal | [Baca](docs/modul/penjualan-layanan.md#helpdesk) |
+| **Barang dan Garansi di Tiket**<br><sub><code>clickerp_helpdesk_stock</code></sub> | Barang, nomor seri, pesanan asal, dan sisa garansi terlihat di tiket | [Baca](docs/modul/penjualan-layanan.md#barang-dan-garansi) |
 | **Layanan Lapangan**<br><sub><code>clickerp_field_service</code></sub> | Jadwal, material, lembar kerja, tanda tangan pelanggan | [Baca](docs/modul/penjualan-layanan.md#layanan-lapangan) |
 | **Janji Temu**<br><sub><code>clickerp_appointment</code></sub> | Halaman pemesanan dan pengingat | [Baca](docs/modul/penjualan-layanan.md#janji-temu) |
 
@@ -160,7 +163,7 @@ Desember 2026:
 </details>
 
 <details>
-<summary><b>🏭&nbsp; Manufaktur, gudang, dan mutu</b> · 7 modul</summary>
+<summary><b>🏭&nbsp; Manufaktur, gudang, dan mutu</b> · 8 modul</summary>
 <br>
 
 | Modul | Fungsi | Dokumen |
@@ -171,6 +174,7 @@ Desember 2026:
 | **Panel Kontrol**<br><sub><code>clickerp_mrp_panel</code></sub> | OEE, keterlambatan, dan waktu henti | [Baca](docs/modul/manufaktur-mutu.md#panel-kontrol-manufaktur) |
 | **Perubahan Teknik**<br><sub><code>clickerp_plm</code></sub> | ECO dan revisi BoM berversi | [Baca](docs/modul/manufaktur-mutu.md#perubahan-teknik-plm) |
 | **Mutu**<br><sub><code>clickerp_quality</code></sub> | Titik kontrol, pemeriksaan, peringatan mutu | [Baca](docs/modul/manufaktur-mutu.md#mutu) |
+| **Retur dan Klaim**<br><sub><code>clickerp_return_claim</code></sub> | Retur pelanggan, nota kredit, dan klaim pemasok dalam satu kasus | [Baca](docs/modul/manufaktur-mutu.md#retur-dan-klaim-pemasok) |
 | **Barcode**<br><sub><code>clickerp_barcode</code></sub> | Pemindaian operasi stok dan hitung stok | [Baca](docs/barcode.md) |
 
 [Panduan lengkap Manufaktur, gudang, dan mutu →](docs/modul/manufaktur-mutu.md)

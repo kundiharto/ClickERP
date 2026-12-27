@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_alert_form_claim" model="ir.ui.view">
+        <field name="name">clickerp.quality.alert.form.claim</field>
+        <field name="model">clickerp.quality.alert</field>
+        <field name="inherit_id" ref="clickerp_quality.view_quality_alert_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/notebook" position="inside">
+                <page string="Klaim" name="claim" invisible="not product_id" autofocus="autofocus">
+                    <p class="text-muted">Kerjakan menurut peran Anda. Setiap tombol menyiapkan dokumennya untuk Anda periksa; yang sudah ada langsung dibuka.</p>
+                    <field name="claim_steps" nolabel="1" invisible="not claim_steps"/>
+                    <group>
+                        <group string="Pelanggan">
+                            <field name="customer_id" invisible="not customer_id"/>
+                            <field name="customer_delivery_id" options="{'no_create': True}" placeholder="Pilih pengiriman asalnya"/>
+                            <field name="claim_qty"/>
+                            <field name="ticket_id" invisible="not ticket_id"/>
+                            <div colspan="2" class="d-flex flex-wrap gap-2" invisible="not id or not customer_delivery_id">
+                                <button name="action_customer_return" type="object" string="Retur dari Pelanggan" class="btn-secondary" groups="stock.group_stock_user"/>
+                                <button name="action_customer_refund" type="object" string="Nota Kredit Pelanggan" class="btn-secondary" groups="account.group_account_invoice"/>
+                            </div>
+                        </group>
+                        <group string="Pemasok">
+                            <field name="vendor_id" invisible="not vendor_id"/>
+                            <field name="vendor_receipt_id" options="{'no_create': True}" placeholder="Pilih penerimaan asalnya"/>
+                            <field name="claim_state" widget="badge" invisible="not vendor_receipt_id" decoration-warning="claim_state == 'sent'" decoration-success="claim_state == 'accepted'" decoration-danger="claim_state == 'rejected'" decoration-muted="claim_state in ('none', 'skip')"/>
+                            <field name="claim_sent_on" invisible="not claim_sent_on"/>
+                            <field name="claim_answered_on" invisible="not claim_answered_on"/>
+                            <field name="claim_note" invisible="not vendor_receipt_id" placeholder="Nomor klaim, atau alasan bila ditolak"/>
+                            <div colspan="2" class="d-flex flex-wrap gap-2" invisible="not id or not vendor_receipt_id" groups="purchase.group_purchase_user">
+                                <button name="action_claim_email" type="object" string="Tulis Email Klaim" class="btn-primary" invisible="claim_state != 'none'"/>
+                                <button name="action_claim_sent" type="object" string="Sudah Diajukan" class="btn-secondary" invisible="claim_state not in ('none', 'rejected', 'skip')"/>
+                                <button name="action_claim_skip" type="object" string="Tidak Diklaim" class="btn-secondary" invisible="claim_state != 'none'"/>
+                                <button name="action_claim_accepted" type="object" string="Disetujui Pemasok" class="btn-primary" invisible="claim_state != 'sent'"/>
+                                <button name="action_claim_rejected" type="object" string="Ditolak Pemasok" class="btn-secondary" invisible="claim_state != 'sent'"/>
+                            </div>
+                            <div colspan="2" class="d-flex flex-wrap gap-2" invisible="not id or not vendor_receipt_id or claim_state in ('rejected', 'skip')">
+                                <button name="action_vendor_return" type="object" string="Retur ke Pemasok" class="btn-secondary" groups="stock.group_stock_user"/>
+                                <button name="action_vendor_refund" type="object" string="Nota Kredit Pemasok" class="btn-secondary" groups="account.group_account_invoice"/>
+                            </div>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_alert_list_claim" model="ir.ui.view">
+        <field name="name">clickerp.quality.alert.list.claim</field>
+        <field name="model">clickerp.quality.alert</field>
+        <field name="inherit_id" ref="clickerp_quality.view_quality_alert_list"/>
+        <field name="arch" type="xml">
+            <field name="reason_id" position="after">
+                <field name="customer_id" optional="hide"/><field name="vendor_id" optional="hide"/>
+                <field name="claim_state" optional="show" widget="badge" decoration-warning="claim_state == 'sent'" decoration-success="claim_state == 'accepted'" decoration-danger="claim_state == 'rejected'"/>
+                <field name="claim_sent_on" optional="hide"/>
+            </field>
+        </field>
+    </record>
+    <record id="view_alert_search_claim" model="ir.ui.view">
+        <field name="name">clickerp.quality.alert.search.claim</field>
+        <field name="model">clickerp.quality.alert</field>
+        <field name="inherit_id" ref="clickerp_quality.view_quality_alert_search"/>
+        <field name="arch" type="xml">
+            <filter name="open" position="after">
+                <separator/>
+                <filter name="claim_todo" string="Klaim Belum Diajukan" domain="[('claim_state', '=', 'none'), ('vendor_receipt_id', '!=', False), ('customer_delivery_id', '!=', False)]"/>
+                <filter name="claim_waiting" string="Klaim Menunggu Jawaban" domain="[('claim_state', '=', 'sent')]"/>
+            </filter>
+            <field name="product_id" position="after"><field name="customer_id"/><field name="vendor_id"/><field name="lot_id"/></field>
+            <filter name="by_team" position="after"><filter name="by_vendor" string="Pemasok" context="{'group_by': 'vendor_id'}"/></filter>
+        </field>
+    </record>
+    <record id="action_vendor_claims" model="ir.actions.act_window">
+        <field name="name">Klaim Pemasok</field>
+        <field name="res_model">clickerp.quality.alert</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('vendor_receipt_id', '!=', False)]</field>
+        <field name="context">{'search_default_open': 1}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Belum ada barang bermasalah dari pemasok</p>
+            <p>Kasusnya muncul di sini dari Peringatan Mutu, atau saat Layanan membuka Kasus Retur dari tiket.</p></field>
+    </record>
+    <menuitem id="menu_vendor_claims" name="Klaim Pemasok" parent="purchase.menu_procurement_management" action="action_vendor_claims" sequence="40" groups="purchase.group_purchase_user"/>
+</odoo>

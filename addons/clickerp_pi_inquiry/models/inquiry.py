@@ -274,6 +274,25 @@ class Inquiry(models.Model):
                              message_type='comment', subtype_xmlid='mail.mt_comment')
         return True
 
+    def _create_contact(self):
+        """Kontak pelanggan baru dari data Inquiry, dipakai saat penawaran dibuat. Berhenti bila ada kontak yang mirip."""
+        self.ensure_one()
+        Partner = self.env['res.partner']
+        name = (self.customer_name or self.lead_id.partner_name or '').strip()
+        if not name:
+            return Partner
+        values = {'name': name, 'email': self.email_from, 'phone': self.phone, 'is_company': True}
+        blockers = Partner._dedupe_blockers(dict(values, company_id=self.company_id.id))
+        if blockers:
+            raise UserError(self.env._(
+                'Kontak yang mirip dengan "%(n)s" sudah ada: %(c)s. Pilih kontak itu di isian Pelanggan. Bila memang perusahaan lain, '
+                'buat kontaknya dari isian Pelanggan dan isi alasannya.', n=name, c=', '.join(c['name'] for c in blockers[:3])))
+        partner = Partner.create(dict(values, user_id=self.owner_id.id))
+        self.partner_id = partner
+        self.lead_id.partner_id = partner
+        self.message_post(body=self.env._('Kontak %s dibuat dari data inquiry ini. Lengkapi alamat dan NPWP-nya sebelum menagih.', partner.name))
+        return partner
+
     def action_quick_quote(self):
         self.ensure_one()
         order = self.env['pi.quote.builder']._from_inquiry(self)

@@ -27,7 +27,7 @@ Jangan mengklik **Setujui** atau **Tolak** dari latihan ini, karena karyawannya 
 2. Klik barisnya. Periksa tanggal, keterangan, dan sisa cutinya.
 3. Buka **Cuti ▸ Overview** untuk melihat rekan satu tim yang libur di tanggal yang sama.
 4. Klik **Setujui** atau **Tolak**.
-5. Bila menolak, klik **Kirim pesan** di bawah halamannya. Tulis alasannya dan tanggal lain yang bisa dipakai.
+5. Bila menolak, buka **Pesan** di tepi kanan halamannya, lalu klik **Kirim pesan**. Tulis alasannya dan tanggal lain yang bisa dipakai.
 
 > **Estafet ke Karyawan:** keputusannya tercatat di pengajuan, dan karyawannya mendapat kabar. Bila disetujui, minta ia menyerahkan pekerjaannya sebelum libur.
 

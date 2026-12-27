@@ -27,7 +27,7 @@ Cukup sampai di sana. **Setujui** dan **Tolak** langsung berlaku pada dokumennya
 2. Klik **Putuskan** pada baris paling atas.
 3. Klik **Buka Rekaman** dan periksa isinya: pihaknya, nilainya, dan alasannya.
 4. Kembali ke permintaannya, lalu klik **Setujui** atau **Tolak**.
-5. Bila menolak, tulis alasannya. Pada pengajuan diskon, isi **Catatan Keputusan** dulu. Pada permintaan lain, klik **Kirim pesan** di bawah halamannya.
+5. Bila menolak, tulis alasannya. Pada pengajuan diskon, isi **Catatan Keputusan** dulu. Pada permintaan lain, buka **Pesan** di tepi kanan halamannya, lalu klik **Kirim pesan**.
 
 > **Estafet ke Pengaju:** setelah disetujui, pengaju melanjutkan dokumennya sendiri. Pada order pembelian, tombol **Konfirmasi Order** baru bisa dipakai setelah keputusan Anda.
 

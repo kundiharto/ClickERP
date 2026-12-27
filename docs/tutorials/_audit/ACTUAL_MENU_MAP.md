@@ -4,7 +4,7 @@
 
 Dibaca dari registry menu, aksi, izin, dan tampilan pada server uji berisi semua modul, lalu dicocokkan dengan berkas sumbernya. Terlihat atau tidaknya sebuah menu diuji dengan satu pengguna contoh per paket peran pada pengaturan bawaan. Yang diperiksa adalah menu, izin, dan tombol; isi alurnya baru dijalankan untuk temuan P0 dan tiga artikel pilot.
 
-**793 menu yang membuka layar** dari 139 modul, 732 alamat berbeda: 626 `active`, 13 `partial`, 154 `disabled`.
+**795 menu yang membuka layar** dari 143 modul, 734 alamat berbeda: 628 `active`, 13 `partial`, 154 `disabled`.
 
 - `active`: tampil untuk sedikitnya satu peran pada pengaturan bawaan. `partial`: layarnya ada, tetapi sebagian fungsinya belum ada atau belum terbukti; alasannya di kolom Catatan.
 - `disabled`: menunya ada di kode, tetapi tertutup oleh opsi fitur, mode pengembang, atau diarsipkan.
@@ -34,8 +34,10 @@ Bekerja di layar modul lain atau di belakang layar.
 - `clickerp_brand`: ClickERP — Merek
 - `clickerp_duplicate_guard`: ClickERP — Cegah Data Ganda
 - `clickerp_expense_ai`: ClickERP — Baca Struk Pengeluaran
+- `clickerp_helpdesk_stock`: ClickERP — Tiket: Barang dan Garansi
 - `clickerp_invoice_ai`: ClickERP — Digitalisasi Faktur dengan AI
 - `clickerp_pi_creative_inquiry`: ClickERP — PI: Jembatan Inquiry ↔ Studio Kreatif
+- `clickerp_po_match`: ClickERP — Cocokkan PO Pelanggan
 - `clickerp_purchase_match`: ClickERP — Pencocokan Tagihan Vendor
 - `clickerp_smartfill`: ClickERP — Smart Fill (Zero-Friction Data Entry)
 - `clickerp_theme`: ClickERP — Tema
@@ -245,6 +247,7 @@ Bekerja di layar modul lain atau di belakang layar.
 |---|---|---|---|---|---|---|
 | Order ▸ Biaya Impor | `/odoo/action-clickerp_landed_cost.action_landed_cost` | active | Staf Pembelian, Manajer Pembelian & Gudang, Administrator ClickERP | Baru, Bukukan ke Stok, Isi dari Analisis Biaya, Batalkan Draf, Batalkan Pembagian | `odoo/addons/stock_landed_costs/views/stock_landed_cost_views.xml:123` | Judul aplikasi di bilah atas: Purchase. |
 | Order ▸ Penerimaan Perlu Biaya Impor | `/odoo/action-clickerp_landed_cost.action_receipts_need_cost` | active | Staf Pembelian, Manajer Pembelian & Gudang, Administrator ClickERP | Tandai sebagai To Do, Reservasi, Validasi, Cetak, Retur | `odoo/addons/stock/views/stock_picking_views.xml:66` | Judul aplikasi di bilah atas: Purchase. |
+| Order ▸ Klaim Pemasok | `/odoo/action-clickerp_return_claim.action_vendor_claims` | active | Staf Pembelian, Manajer Pembelian & Gudang, Administrator ClickERP | Baru, Lepas dari Karantina | `addons/clickerp_quality/views/quality_views.xml:255` | Judul aplikasi di bilah atas: Purchase. |
 | Order ▸ Vendor | `/odoo/vendors` | active | Staf Pembelian, Manajer Pembelian & Gudang, Direktur atau Pemilik, +1 | Baru | `odoo/odoo/addons/base/views/res_partner_views.xml:13` | Judul aplikasi di bilah atas: Purchase. |
 | Order ▸ Permintaan Penawaran | `/odoo/purchase` | active | Staf Pembelian, Manajer Pembelian & Gudang, Direktur atau Pemilik, +1 | Baru, Minta Persetujuan, Kirim PPw, Terima, Konfirmasi Order | `odoo/addons/purchase/views/purchase_views.xml:618` | Judul aplikasi di bilah atas: Purchase. |
 | Order ▸ Order Pembelian | `/odoo/purchase-orders` | active | Staf Pembelian, Manajer Pembelian & Gudang, Direktur atau Pemilik, +1 | Baru, Minta Persetujuan, Kirim PPw, Terima, Konfirmasi Order | `odoo/addons/purchase/views/purchase_views.xml:663` | Judul aplikasi di bilah atas: Purchase. |
@@ -776,7 +779,7 @@ Bekerja di layar modul lain atau di belakang layar.
 | Konfigurasi ▸ Kebijakan Kelayakan | `/odoo/action-clickerp_pi_core.action_pi_policy` | active | Administrator ClickERP | Baru | `addons/clickerp_pi_core/views/config_views.xml:3` | - |
 | Konfigurasi ▸ Jenis Dokumen Produk | `/odoo/action-clickerp_pi_core.action_pi_doctype` | active | Administrator ClickERP | Baru | `addons/clickerp_pi_core/views/config_views.xml:36` | - |
 | Konfigurasi ▸ Peristiwa Sistem | `/odoo/action-clickerp_pi_core.action_pi_event` | active | Administrator ClickERP | Baru, Coba Lagi | `addons/clickerp_pi_core/views/config_views.xml:129` | - |
-| Konfigurasi ▸ Kanal Inquiry | `/odoo/action-clickerp_pi_inquiry.action_pi_channel` | active | Administrator ClickERP | Baru | `addons/clickerp_pi_inquiry/views/inquiry_views.xml:250` | - |
+| Konfigurasi ▸ Kanal Inquiry | `/odoo/action-clickerp_pi_inquiry.action_pi_channel` | active | Administrator ClickERP | Baru | `addons/clickerp_pi_inquiry/views/inquiry_views.xml:253` | - |
 | Konfigurasi ▸ Peran Pemasok | `/odoo/action-clickerp_pi_sourcing.action_pi_supplier_role` | active | Administrator ClickERP | Baru | `addons/clickerp_pi_sourcing/views/supplier_views.xml:102` | - |
 | Konfigurasi ▸ Daftar Periksa Verifikasi | `/odoo/action-clickerp_pi_sourcing.action_pi_vtemplate` | active | Administrator ClickERP | Baru | `addons/clickerp_pi_sourcing/views/verification_views.xml:87` | - |
 | Konfigurasi ▸ Atribut Spesifikasi | `/odoo/action-clickerp_pi_dossier.action_pi_spec_attribute` | active | Administrator ClickERP | Baru | `addons/clickerp_pi_dossier/views/spec_views.xml:4` | - |
@@ -793,9 +796,10 @@ Bekerja di layar modul lain atau di belakang layar.
 | Konfigurasi ▸ Master Pengukuran ▸ Standar & Sertifikasi | `/odoo/action-clickerp_pi_measure.action_standard` | active | Administrator ClickERP | Baru | `addons/clickerp_pi_measure/views/master_views.xml:172` | - |
 | Konfigurasi ▸ Master Pengukuran ▸ Industri | `/odoo/action-clickerp_pi_measure.action_industry` | active | Administrator ClickERP | Baru | `addons/clickerp_pi_measure/views/master_views.xml:299` | - |
 | Konfigurasi ▸ Master Pengukuran ▸ Baris Siap Isi per Kategori | `/odoo/action-clickerp_pi_capability.action_capability_preset` | active | Administrator ClickERP | Baru | `addons/clickerp_pi_capability/views/capability_views.xml:114` | - |
-| Inquiry ▸ Ruang Kerja Inquiry | `/odoo/action-clickerp_pi_inquiry.action_pi_workspace` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +6 | Baru, Cocokkan Produk, Penawaran Cepat, Hitung Ulang Harga, Terapkan Preset | `addons/clickerp_pi_inquiry/views/inquiry_views.xml:203` | - |
-| Inquiry ▸ Semua Inquiry | `/odoo/action-clickerp_pi_inquiry.action_pi_inquiry` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +6 | Baru, Cocokkan Produk, Penawaran Cepat, Hitung Ulang Harga, Terapkan Preset | `addons/clickerp_pi_inquiry/views/inquiry_views.xml:192` | - |
-| Inquiry ▸ Permintaan Tak Terpenuhi | `/odoo/action-clickerp_pi_inquiry.action_pi_unmet` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +6 | Baru, Cocokkan Produk, Usulan AI, Minta Discovery, Minta Revalidasi | `addons/clickerp_pi_inquiry/views/inquiry_views.xml:67` | - |
+| Inquiry ▸ Ambil dari WhatsApp | `/odoo/action-clickerp_inquiry_chat.action_inquiry_chat` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +1 | Sudah ada, Percakapan Lain, Buka Inquiry Itu, Tetap Buat Baru, Buat Inquiry | `addons/clickerp_inquiry_chat/static/src/inquiry_chat.js` | - |
+| Inquiry ▸ Ruang Kerja Inquiry | `/odoo/action-clickerp_pi_inquiry.action_pi_workspace` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +6 | Baru, Cocokkan Produk, Penawaran Cepat, Hitung Ulang Harga, Terapkan Preset | `addons/clickerp_pi_inquiry/views/inquiry_views.xml:206` | - |
+| Inquiry ▸ Semua Inquiry | `/odoo/action-clickerp_pi_inquiry.action_pi_inquiry` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +6 | Baru, Cocokkan Produk, Penawaran Cepat, Hitung Ulang Harga, Terapkan Preset | `addons/clickerp_pi_inquiry/views/inquiry_views.xml:195` | - |
+| Inquiry ▸ Permintaan Tak Terpenuhi | `/odoo/action-clickerp_pi_inquiry.action_pi_unmet` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +6 | Baru, Cocokkan Produk, Usulan AI, Minta Discovery, Minta Revalidasi | `addons/clickerp_pi_inquiry/views/inquiry_views.xml:69` | - |
 | Sourcing ▸ Permintaan Discovery | `/odoo/action-clickerp_pi_sourcing.action_pi_discovery` | active | Staf Pembelian, Manajer Pembelian & Gudang, Akuntan, +2 | Baru, Mulai Cari, Kandidat Ditemukan, Mulai Verifikasi Teknis, Selesaikan | `addons/clickerp_pi_sourcing/views/discovery_views.xml:90` | - |
 | Sourcing ▸ Kutipan Pemasok | `/odoo/action-clickerp_pi_sourcing.action_pi_quotation` | active | Staf Pembelian, Manajer Pembelian & Gudang, Akuntan, +2 | Baru, Verifikasi, Ekstrak dengan AI, Analisis Biaya, Buat Revisi | `addons/clickerp_pi_sourcing/views/quotation_views.xml:80` | - |
 | Sourcing ▸ Harga Beli per Produk | `/odoo/action-clickerp_pi_sourcing.action_pi_quotation_line` | active | Staf Pembelian, Manajer Pembelian & Gudang, Akuntan, +2 | Baru | `addons/clickerp_pi_sourcing/views/quotation_views.xml:114` | - |

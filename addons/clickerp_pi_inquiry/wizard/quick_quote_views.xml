@@ -11,6 +11,8 @@
                 <field name="line_ids">
                     <list editable="bottom">
                         <field name="product_tmpl_id"/>
+                        <field name="needs_variant" column_invisible="1"/>
+                        <field name="product_id" optional="show" readonly="not needs_variant" required="needs_variant" options="{'no_create': True}"/>
                         <field name="qty"/>
                         <field name="eligibility_status" widget="badge" decoration-success="eligibility_status == 'eligible'" decoration-warning="eligibility_status == 'conditional'" decoration-danger="eligibility_status in ('blocked', 'no_offer')"/>
                         <field name="inquiry_line_id" column_invisible="1"/>

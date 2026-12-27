@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_inquiry_chat" model="ir.actions.client">
+        <field name="name">Inquiry dari WhatsApp</field>
+        <field name="tag">clickerp_inquiry_chat</field>
+        <field name="target">new</field>
+    </record>
+    <menuitem id="menu_inquiry_chat" name="Ambil dari WhatsApp" parent="clickerp_pi_inquiry.menu_pi_inquiry_root" action="action_inquiry_chat" sequence="15"
+              groups="clickerp_inquiry_chat.group_inquiry_chat"/>
+    <record id="view_pi_inquiry_list_chat" model="ir.ui.view">
+        <field name="name">pi.inquiry.list.chat</field>
+        <field name="model">pi.inquiry</field>
+        <field name="inherit_id" ref="clickerp_pi_inquiry.view_pi_inquiry_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list/field[@name='name']" position="before">
+                <header><button name="%(action_inquiry_chat)d" type="action" string="Ambil dari WhatsApp" display="always" groups="clickerp_inquiry_chat.group_inquiry_chat"/></header>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_pi_inquiry_form_chat" model="ir.ui.view">
+        <field name="name">pi.inquiry.form.chat</field>
+        <field name="model">pi.inquiry</field>
+        <field name="inherit_id" ref="clickerp_pi_inquiry.view_pi_inquiry_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <field name="chat_conversation_id" invisible="1"/>
+                <button name="action_open_chat" type="object" class="oe_stat_button" icon="chat" invisible="not chat_conversation_id"><div class="o_stat_info"><span class="o_stat_text">Percakapan</span></div></button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

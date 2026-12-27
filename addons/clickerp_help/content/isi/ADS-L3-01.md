@@ -35,6 +35,7 @@ Dua admin mencatatnya. Gudang menyiapkan dua kiriman, dan kelebihannya baru keta
 - **PO, barang, dan jumlah yang sama tidak bisa dikonfirmasi dua kali.** Penawarannya masih bisa disimpan, supaya Anda sempat membandingkan.
 - **Nomor sama tetapi jumlahnya beda hanya diperingatkan.** Pelanggan memang kadang merevisi PO.
 - **Tanda baca berbeda dianggap mirip, bukan sama.** "PO-15" dan "PO/15" hanya diperingatkan, jadi pitanya wajib dibaca.
+- **Isi PO dibandingkan lewat Cocokkan PO.** Tombolnya ada di penawaran yang sudah dikirim, dan nomor PO-nya ikut terisi.
 - **Tanpa nomor PO, tidak ada yang diperiksa.** Isian seperti "via WhatsApp" juga tidak dihitung sebagai nomor.
 
 ## 6. Jebakan Umum & Rencana Darurat (Fallback)

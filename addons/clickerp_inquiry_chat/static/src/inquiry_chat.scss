@@ -1,0 +1,9 @@
+.o_inquiry_chat {
+    .o_chat_messages {
+        max-height: 60vh;
+    }
+    .o_chat_text {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+}

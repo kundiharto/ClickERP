@@ -152,13 +152,17 @@ Isinya ditulis di [docs/tutorials](../tutorials/README.md).
 **Cara memakai**
 
 1. Buka menu profil di kanan atas, lalu nyalakan atau matikan **Tema gelap**.
+2. Klik bilah **Pesan** di tepi kanan formulir untuk membuka percakapan, catatan, dan aktivitasnya. Klik panah ganda untuk melipatnya lagi.
 
 **Kemampuan**
 
 - Warna, huruf, dan ikon yang seragam
 - Halaman masuk bertema
+- Kotak pesan yang terlipat menampilkan jumlah pesan, aktivitas, dan lampiran. Angka aktivitasnya merah bila ada yang terlambat. Catatan otomatis dari sistem tidak ikut dihitung.
+- Pilihan buka atau lipat diingat per jenis dokumen. Tiket pelanggan terbuka sejak awal, dan tautan dari notifikasi selalu membuka pesannya.
 - [Design system](../dashboard.md)
 
 **Batasan saat ini**
 
+- Pilihan buka atau lipat tersimpan di peramban itu saja. Di layar sempit percakapannya tetap di bawah formulir.
 - Sebagian layar Product Intelligence dan Spreadsheet belum disesuaikan untuk tema gelap.

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ticket_form_asset" model="ir.ui.view">
+        <field name="name">clickerp.helpdesk.ticket.form.asset</field>
+        <field name="model">clickerp.helpdesk.ticket</field>
+        <field name="inherit_id" ref="clickerp_helpdesk.view_ticket_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/notebook" position="before">
+                <div class="alert alert-warning" role="alert" invisible="not asset_warning"><field name="asset_warning" nolabel="1"/></div>
+                <group string="Barang dan Garansi" name="asset">
+                    <group>
+                        <field name="serial" placeholder="Ketik atau pindai"/>
+                        <field name="product_id" options="{'no_create': True}"/>
+                        <button name="action_pick_delivered" type="object" string="Pilih dari Pengiriman" class="btn-link ps-0" colspan="2"
+                                invisible="not partner_id or closed"/>
+                    </group>
+                    <group>
+                        <field name="warranty_state" widget="badge" invisible="not product_id" decoration-success="warranty_state == 'valid'" decoration-danger="warranty_state == 'expired'" decoration-muted="warranty_state == 'unknown'"/>
+                        <field name="warranty_end" invisible="not warranty_end"/>
+                        <field name="order_name" invisible="not order_name"/>
+                        <field name="delivered_on" invisible="not product_id"/>
+                        <field name="warranty_months" invisible="not product_id"/>
+                        <field name="warranty_note" invisible="not warranty_note"/>
+                    </group>
+                </group>
+            </xpath>
+            <xpath expr="//sheet/div[hasclass('oe_title')]" position="before">
+                <div class="oe_button_box" name="button_box">
+                    <button name="action_open_asset_order" type="object" class="oe_stat_button" icon="shopping_cart" invisible="not order_name"
+                            groups="sales_team.group_sale_salesman,account.group_account_readonly,account.group_account_invoice"><field name="order_name" widget="statinfo" string="Pesanan"/></button>
+                </div>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_ticket_list_asset" model="ir.ui.view">
+        <field name="name">clickerp.helpdesk.ticket.list.asset</field>
+        <field name="model">clickerp.helpdesk.ticket</field>
+        <field name="inherit_id" ref="clickerp_helpdesk.view_ticket_list"/>
+        <field name="arch" type="xml">
+            <field name="team_id" position="before">
+                <field name="product_id" optional="hide"/><field name="serial" optional="hide"/>
+                <field name="warranty_state" optional="hide" widget="badge" decoration-success="warranty_state == 'valid'" decoration-danger="warranty_state == 'expired'"/>
+            </field>
+        </field>
+    </record>
+    <record id="view_ticket_search_asset" model="ir.ui.view">
+        <field name="name">clickerp.helpdesk.ticket.search.asset</field>
+        <field name="model">clickerp.helpdesk.ticket</field>
+        <field name="inherit_id" ref="clickerp_helpdesk.view_ticket_search"/>
+        <field name="arch" type="xml">
+            <field name="partner_id" position="after"><field name="serial"/><field name="product_id"/><field name="order_name"/></field>
+            <filter name="urgent" position="after">
+                <separator/>
+                <filter name="in_warranty" string="Masih Garansi" domain="[('warranty_state', '=', 'valid')]"/>
+                <filter name="out_of_warranty" string="Garansi Habis" domain="[('warranty_state', '=', 'expired')]"/>
+            </filter>
+            <filter name="g_partner" position="after"><filter name="g_product" string="Produk" context="{'group_by': 'product_id'}"/></filter>
+        </field>
+    </record>
+</odoo>

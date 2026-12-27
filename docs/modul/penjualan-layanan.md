@@ -9,12 +9,13 @@ Mengelola hubungan pelanggan setelah kontak pertama: langganan, kampanye, tiket,
 | [Penawaran](#penawaran) | Surat penawaran bermerek perusahaan dengan identitas salesperson. |
 | [Kendali Penjualan](#kendali-penjualan) | Termin, uang muka, dan minimum pesanan di luar standar menunggu persetujuan. |
 | [Konfirmasi Order](#konfirmasi-order) | Data pesanan dicocokkan dan disetujui pelanggan sebelum pesanan dikonfirmasi. |
+| [Cocokkan PO](#cocokkan-po-pelanggan) | PO pelanggan dibandingkan dengan penawaran sebelum pesanan dikonfirmasi. |
 | [Laporan Penjualan](#laporan-penjualan) | Target, hasil per sales, dan laporan bulanan dari dokumen yang sudah ada. |
 | [Langganan](#langganan) | Penjualan berulang dengan penagihan otomatis. |
 | [Otomasi pemasaran](#otomasi-pemasaran) | Kampanye bercabang yang berjalan sendiri menurut perilaku pelanggan. |
 | [WhatsApp](#whatsapp) | Kirim penawaran dan faktur dari dokumennya, dengan status kembali ke sana. |
 | [Riwayat PJ](#riwayat-pj) | Siapa penanggung jawab pelanggan, sejak kapan, dan mengapa berganti. |
-| [Helpdesk](#helpdesk) | Tiket dukungan dengan target layanan (SLA). |
+| [Helpdesk](#helpdesk) | Tiket dukungan dengan target layanan (SLA), barang, dan garansinya. |
 | [Layanan lapangan](#layanan-lapangan) | Pekerjaan di lokasi pelanggan, dari jadwal sampai tagihan. |
 | [Janji temu](#janji-temu) | Halaman publik untuk memesan waktu bertemu. |
 
@@ -228,6 +229,31 @@ Pelanggan yang menandatangani di portal tidak perlu dicatat lagi: pesanannya lan
 - Belum dicoba dengan nomor WhatsApp dan server email sungguhan.
 - Pesanan yang dikonfirmasi sistem, misalnya dari langganan atau toko online, tidak ditahan.
 
+## Cocokkan PO pelanggan
+
+`clickerp_po_match` — Isi PO pelanggan dibandingkan dengan penawaran, dan selisihnya diputuskan sebelum pesanan dikonfirmasi.
+
+**Letak:** tombol **Cocokkan PO** di penawaran yang sudah dikirim
+
+**Cara memakai**
+
+1. Di penawarannya, klik **Cocokkan PO**. Lampirkan berkas PO (Excel, CSV, atau PDF berteks), atau tempel isinya, lalu klik **Baca PO**.
+2. Periksa **Perbedaan** di bagian atas: barang, jumlah, atau harga yang tidak sama dengan penawaran. Barang yang tidak dikenali dipilih di kolom **Baris Penawaran**.
+3. Semuanya sama? Klik **Simpan, PO Sesuai**. Nomor PO dan berkasnya masuk ke penawaran.
+4. Ada perbedaan? Klik **Buat Revisi**, atau tulis alasannya lalu klik **Terima Perbedaan**.
+
+**Aturannya**
+
+- Yang dibandingkan adalah penawaran yang terakhir dikirim ke pelanggan. Isinya tidak pernah diubah oleh hasil bacaan PO.
+- Harga satuan dibandingkan sesudah diskon dan sebelum PPN. Satuan yang sejenis disamakan dulu, jadi 2 lusin sama dengan 24 unit.
+- Hasil yang sudah disimpan tidak dapat diubah, dan tercatat di riwayat penawaran.
+- PO hasil pindai tidak terbaca. Klik **Ketik Sendiri**, lalu isi jumlah dan harganya.
+
+**Batasan saat ini**
+
+- Belum dicoba dengan PO pelanggan sungguhan. Bentuk tabel yang tidak lazim mungkin perlu dipasangkan sendiri.
+- Termin, alamat kirim, dan tanggal minta di PO masih dibaca orang.
+
 ## Laporan Penjualan
 
 `clickerp_sales_marketing_report` — Target, hasil per sales, dan laporan bulanan yang dihitung dari dokumen yang sudah ada.
@@ -355,9 +381,24 @@ Pengingat Faktur mendaftarkan faktur tepat 3 hari sebelum jatuh tempo, sejak kam
 - Dokumen lain yang punya kontak bisa ditambah admin di **Konfigurasi ▸ Mode Kirim per Dokumen ▸ Baru**, tanpa kode
 - Penawaran pemasok (Sourcing), tanpa harga dan nama pemasok lain
 
+### Mengambil Inquiry dari WhatsApp
+
+`clickerp_inquiry_chat` — Pesan pelanggan yang dipilih menjadi Inquiry, tanpa disalin.
+
+Bawaannya mati. Administrator menyalakannya di **Pengaturan ▸ CRM ▸ Ambil Inquiry dari WhatsApp**.
+
+1. Di daftar Inquiry, klik **Ambil dari WhatsApp**, lalu pilih percakapannya. Tautan percakapan dari OmniCRM juga bisa ditempel.
+2. Centang pesan yang berisi permintaan. Barang dan jumlah yang terbaca langsung tampil di samping.
+3. Klik **Buat Inquiry**. Kontak, kebutuhan, dan tautan percakapannya sudah terisi.
+
+- Hanya pesan yang dicentang yang tersimpan. Sisanya tetap di OmniCRM.
+- Yang tampil hanya percakapan dari nomor sendiri, nomor yang didelegasikan, dan nomor CS bersama, sepanjang akun OmniCRM Anda juga boleh membukanya. Percakapan nomor Keuangan dan SDM tidak pernah tampil.
+- Percakapan yang masih punya Inquiry berjalan ditandai, supaya satu permintaan tidak dikerjakan dua orang.
+- Yang dimuat 50 percakapan dan 50 pesan terbaru. Foto dan berkas dibuka di OmniCRM.
+
 **Batasan saat ini**
 
-- Belum dicoba dengan nomor WhatsApp nyata.
+- Belum dicoba dengan nomor WhatsApp nyata, termasuk **Ambil dari WhatsApp**.
 - Kirim langsung ke banyak penerima dari daftar belum tersedia; pakai [kampanye](#otomasi-pemasaran).
 - Promosi rutin sebaiknya lewat WhatsApp Resmi. WhatsApp Biasa dibatasi per hari karena nomornya bisa diblokir.
 - Lampiran PDF aktif setelah `PUBLIC_BASE_URL` diisi, karena OmniCRM mengambil berkasnya lewat alamat itu.
@@ -394,6 +435,17 @@ Pengingat Faktur mendaftarkan faktur tepat 3 hari sebelum jatuh tempo, sejak kam
 - Penugasan bergiliran, seimbang, atau menurut keahlian
 - Rating pelanggan dan penggabungan tiket
 - Klasifikasi tiket dan draf balasan dengan bantuan AI
+
+### Barang dan garansi
+
+`clickerp_helpdesk_stock` — Tiket menyimpan barang, nomor seri, pesanan asal, dan sisa garansinya.
+
+1. Ketik atau pindai **Nomor Seri**. Barang, pelanggan, pesanan, dan garansinya terisi sendiri.
+2. Nomor serinya tidak ada? Isi pelanggannya, klik **Pilih dari Pengiriman**, lalu pilih barangnya.
+
+- Garansi dihitung dari tanggal kirim dan masa garansi yang tertulis di pesanan. Bila datanya kurang, tiket menulis sebabnya, bukan menebak.
+- Agen Layanan melihat ringkasan pengiriman tanpa harga. Pesanannya hanya bisa dibuka oleh yang berhak.
+- Barang yang harus kembali diteruskan lewat **Buka Kasus Retur**; lihat [Retur dan klaim pemasok](manufaktur-mutu.md#retur-dan-klaim-pemasok).
 
 **Batasan saat ini**
 

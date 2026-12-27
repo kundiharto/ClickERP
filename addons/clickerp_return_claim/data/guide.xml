@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="guide_claim_todo" model="clickerp.guide.rule">
+        <field name="code">guide_claim_todo</field>
+        <field name="model_id" ref="clickerp_quality.model_clickerp_quality_alert"/>
+        <field name="scope">record</field>
+        <field name="domain">[('vendor_receipt_id', '!=', False), ('customer_delivery_id', '!=', False), ('claim_state', '=', 'none')]</field>
+        <field name="level">action</field>
+        <field name="sequence">8</field>
+        <field name="title">Klaim ke pemasok belum diajukan</field>
+        <field name="body">Barang ini dibeli dari pemasok dan dikeluhkan pelanggan.</field>
+        <field name="steps">Buka halaman “Klaim”, lalu periksa penerimaan asalnya.
+Klik “Tulis Email Klaim”. Sudah diajukan lewat jalur lain? Klik “Sudah Diajukan”.
+Tidak perlu diklaim? Isi alasannya, lalu klik “Tidak Diklaim”.</field>
+        <field name="highlight_buttons">action_claim_email</field>
+        <field name="actor_group_ids" eval="[(6, 0, [ref('purchase.group_purchase_user')])]"/>
+        <field name="reader_title">Menunggu Pembelian mengajukan klaim</field>
+        <field name="reader_body">Retur dan nota kredit pelanggan tidak perlu menunggu klaim ini.</field>
+    </record>
+    <record id="guide_claim_sent" model="clickerp.guide.rule">
+        <field name="code">guide_claim_sent</field>
+        <field name="model_id" ref="clickerp_quality.model_clickerp_quality_alert"/>
+        <field name="scope">record</field>
+        <field name="domain">[('claim_state', '=', 'sent')]</field>
+        <field name="level">action</field>
+        <field name="sequence">8</field>
+        <field name="title">Klaim menunggu jawaban pemasok</field>
+        <field name="body">Klaim yang terlalu lama tanpa jawaban muncul di Insights.</field>
+        <field name="steps">Pemasok sudah menjawab? Buka halaman “Klaim”.
+Klik “Disetujui Pemasok” atau “Ditolak Pemasok”.</field>
+        <field name="highlight_buttons">action_claim_accepted</field>
+        <field name="actor_group_ids" eval="[(6, 0, [ref('purchase.group_purchase_user')])]"/>
+        <field name="reader_title">Klaim menunggu jawaban pemasok</field>
+        <field name="reader_body">Pembelian mencatat jawabannya di halaman “Klaim”.</field>
+    </record>
+</odoo>

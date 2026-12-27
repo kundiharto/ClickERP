@@ -1,0 +1,9 @@
+id,name,model_id,group_id/id,operation,domain
+access_alert_helpdesk,quality.alert.helpdesk,clickerp.quality.alert,clickerp_helpdesk.group_helpdesk_user,r,"[('ticket_id', '!=', False)]"
+access_alert_stage_helpdesk,quality.stage.helpdesk,clickerp.quality.alert.stage,clickerp_helpdesk.group_helpdesk_user,r,
+access_alert_purchase,quality.alert.purchase,clickerp.quality.alert,purchase.group_purchase_user,ru,
+access_alert_stage_purchase,quality.stage.purchase,clickerp.quality.alert.stage,purchase.group_purchase_user,r,
+access_alert_reason_purchase,quality.reason.purchase,clickerp.quality.reason,purchase.group_purchase_user,r,
+access_alert_team_purchase,quality.team.purchase,clickerp.quality.team,purchase.group_purchase_user,r,
+access_alert_invoice,quality.alert.invoice,clickerp.quality.alert,account.group_account_invoice,r,"['|', ('customer_delivery_id', '!=', False), ('vendor_receipt_id', '!=', False)]"
+access_alert_stage_invoice,quality.stage.invoice,clickerp.quality.alert.stage,account.group_account_invoice,r,

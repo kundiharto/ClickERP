@@ -77,7 +77,7 @@ class InquiryLine(models.Model):
         if not self.env.su and set(vals) & set(self.SYSTEM_FIELDS):
             raise UserError(self.env._('Kesiapan dan status penawaran dihitung sistem dan tidak dapat diubah langsung.'))
         res = super().write(vals)
-        if {'product_tmpl_id', 'qty', 'unfulfillable_reason'} & set(vals):
+        if {'product_tmpl_id', 'product_id', 'qty', 'unfulfillable_reason'} & set(vals):
             self._classify()
         return res
 
@@ -117,6 +117,10 @@ class InquiryLine(models.Model):
                 note += [f'Klausa wajib: {c}' for c in result['clauses']]
                 values.update(eligibility_status=result['status'], eligibility_note='\n'.join(note) or False,
                               next_action=result['next_action'])
+                if status == 'ready' and not line._chosen_variant():
+                    status = 'pending'
+                    values['next_action'] = self.env._('Pilih varian.') if product.product_variant_ids else self.env._(
+                        'Produk ini belum punya varian. Tambahkan lewat penawaran biasa.')
             elif line.unfulfillable_reason:
                 status = 'unfulfillable'
             elif line.match_ids.filtered(lambda m: m.score >= THRESHOLD and not m.rejected_reason):

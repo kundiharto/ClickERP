@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_po_match" model="ir.ui.view">
+        <field name="name">sale.order.form.clickerp.po.match</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="clickerp_quotation.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_quote_revise']" position="after">
+                <button name="action_match_po" type="object" string="Cocokkan PO" groups="sales_team.group_sale_salesman" invisible="state not in ('sent', 'sale') or not version_count"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_po_matches" type="object" class="oe_stat_button" icon="fact_check" invisible="not po_match_state" groups="sales_team.group_sale_salesman">
+                    <div class="o_stat_info"><span class="o_stat_text">PO Pelanggan</span><span class="o_stat_value"><field name="po_match_state"/></span></div>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

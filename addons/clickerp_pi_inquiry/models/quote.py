@@ -28,13 +28,37 @@ class QuoteBuilder(models.AbstractModel):
         ready = lines.filtered(lambda l: l.match_status == 'ready')
         if not ready:
             raise UserError(self.env._('Belum ada baris yang siap ditawarkan. Cocokkan produk dan selesaikan alasan pada tiap baris.'))
-        items = [{'product': l.product_tmpl_id, 'qty': l.qty, 'inquiry_line': l} for l in ready]
-        partner = inquiry.partner_id or inquiry.lead_id.partner_id
-        return self._create_order(inquiry.lead_id, partner, items, inquiry.company_id)
+        held = self._held_lines(ready)
+        if len(held) < len(ready):   # semua tertahan: biarkan pemeriksaan di bawah yang menyebut alasannya
+            ready = ready.filtered(lambda l: l not in held)
+        else:
+            held = {}
+        items = [{'product': l.product_tmpl_id, 'variant': l._chosen_variant(), 'qty': l.qty, 'inquiry_line': l} for l in ready]
+        partner = inquiry.partner_id or inquiry.lead_id.partner_id or inquiry._create_contact()
+        order = self._create_order(inquiry.lead_id, partner, items, inquiry.company_id)
+        self._tell_left_behind(order, [(l, held.get(l) or l.next_action or dict(
+            l._fields['match_status']._description_selection(self.env))[l.match_status]) for l in lines - ready])
+        return order
+
+    @api.model
+    def _held_lines(self, lines):
+        """{baris: alasan} yang siap menurut kelayakan tetapi belum boleh ditawarkan, mis. harganya menunggu persetujuan."""
+        return {}
+
+    @api.model
+    def _tell_left_behind(self, order, rows):
+        """Baris yang belum ikut disebut di penawaran dan sebagai pemberitahuan, supaya tidak dikira sudah ditawarkan."""
+        if not rows:
+            return
+        title = self.env._('%s kebutuhan belum ikut di penawaran ini', len(rows))
+        order.message_post(subtype_xmlid='mail.mt_note', body=Markup('<p>%s:</p><ul>%s</ul>') % (
+            title, Markup('').join(Markup('<li>%s — %s</li>') % (line.name, reason) for line, reason in rows)))
+        self.env.user._bus_send('simple_notification', {
+            'type': 'warning', 'sticky': True, 'title': title, 'message': '\n'.join(f'{line.name}: {reason}' for line, reason in rows[:5])})
 
     @api.model
     def _create_order(self, lead, partner, items, company):
-        """items: [{'product': template, 'qty': float, 'inquiry_line': opsional}]. Semua harus layak."""
+        """items: [{'product': template, 'variant': opsional bila variannya cuma satu, 'qty': float, 'inquiry_line': opsional}]. Semua harus layak."""
         if not self.env.user.has_group('clickerp_pi_core.group_pi_sales'):
             raise AccessError(self.env._('Hanya peran Penjualan & Pemasaran yang dapat membuat penawaran.'))
         if not partner:
@@ -63,8 +87,11 @@ class QuoteBuilder(models.AbstractModel):
             if result['status'] not in ALLOWED:
                 rejected.append(f"{product.name}: " + ' '.join(r['message'] for r in result['reasons']))
                 continue
-            if len(product.product_variant_ids) != 1:
-                rejected.append(self.env._('%s punya beberapa varian; tambahkan lewat penawaran biasa.', product.name))
+            variants = product.product_variant_ids
+            variant = item.get('variant') or (variants if len(variants) == 1 else variants.browse())
+            if not variant or variant.product_tmpl_id != product:
+                rejected.append(self.env._('%s: pilih variannya dulu.', product.name) if variants else
+                                self.env._('%s belum punya varian; tambahkan lewat penawaran biasa.', product.name))
                 continue
             version = Service.get_offer_version(product)
             price = version.sudo()._unit_price_for(qty)
@@ -73,9 +100,13 @@ class QuoteBuilder(models.AbstractModel):
             if result['customer_quotation_max_valid_until']:
                 limits.append(result['customer_quotation_max_valid_until'])
             clauses += result['clauses']
+            # tambahan harga varian ada di data produk, sedangkan harga penawaran disetujui untuk produknya
+            item['variant_extra'] = product.uom_id._compute_price(
+                product.currency_id._convert(variant.price_extra, order_currency, company, now.date()), uom) if variant.price_extra else 0.0
             if uom != product.uom_id:
                 price = product.uom_id._compute_price(price, uom)
-            values = {'product_id': product.product_variant_id.id, 'product_uom_qty': line_qty, 'product_uom_id': uom.id, 'price_unit': price}
+            price += item['variant_extra']
+            values = {'product_id': variant.id, 'product_uom_qty': line_qty, 'product_uom_id': uom.id, 'price_unit': price}
             values.update(self._item_values(item, uom, order_currency, company))
             order_lines.append((item, values))
         if rejected:
