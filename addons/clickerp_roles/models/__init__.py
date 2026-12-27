@@ -8,6 +8,7 @@ from . import partner_lookup
 from . import account_move
 from . import lead_enrichment
 from . import purchase_match
+from . import purchase_raise
 from . import inventory_view
 from . import core_translation
 from . import work_hooks

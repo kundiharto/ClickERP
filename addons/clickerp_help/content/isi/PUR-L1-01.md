@@ -46,6 +46,7 @@ Cukup dibaca. Jangan mengirim email dari latihan ini.
 | Permintaannya tidak muncul di Rekomendasi | Belum lima hari, atau statusnya masih draf karena belum dikirim dari sistem | Lihat **PPw Dikirim** di daftar Permintaan Penawaran |
 | Email teguran tidak sampai | Alamat email pemasok salah atau kosong | Perbaiki di kontaknya, lalu kirim lagi |
 | **Konfirmasi Order** ditolak | Nilainya di atas batas dan belum disetujui | Klik **Minta Persetujuan**, lalu tunggu keputusannya |
+| Harga atau jumlah tidak bisa dinaikkan setelah dikonfirmasi | Nilainya melewati batas, atau melewati nilai yang disetujui | Klik **Ajukan Kenaikan** di pesannya, isi alasannya, lalu ubah ordernya setelah disetujui |
 | Pemasok menjawab untuk sebagian barang saja | Tidak semua barang mereka jual | Hapus baris yang tidak ditawarkan, lalu minta ke pemasok lain |
 
 ## 7. Checklist Selesai dengan Benar

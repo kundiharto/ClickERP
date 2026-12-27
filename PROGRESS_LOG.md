@@ -379,3 +379,9 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 
 - **Panduan ✅** Penagihan bertingkat, tagihan tidak cocok, opname, standar termin dan DP, pelanggan menunggak, batas nilai pembelian, dan komisi sales. Terverifikasi: 104 dari 126 kasus.
 - **Pelajaran:** kasus kendali harus dicoba dengan akun yang ingin melewatinya, bukan hanya dengan penyetujunya. Daftar yang memuat perusahaan beserta narahubungnya membuat jumlah barisnya menyesatkan.
+
+## 2026-12-27 — Batas pembelian dan penerapan hitungan stok, branch `fix/kendali-pembelian-opname`
+
+- **Order pembelian ✅** Kenaikan nilai sesudah konfirmasi diperiksa terhadap batas dan isi yang disetujui, dan bisa diajukan langsung dari pesannya.
+- **Hitungan stok ✅** Hanya Administrator Inventaris yang menerapkan selisih, di layar mana pun hitungannya diisi.
+- **Pelajaran:** menyembunyikan tombol tidak cukup, jadi pemeriksaannya ada di server. Tombol yang hilang perlu diganti keterangan, supaya pengguna tahu siapa yang melanjutkan. Kolom hitungan di formulir yang sedang diubah membaca salinan sementara, sehingga tombolnya hilang bila tidak dibaca dari rekaman aslinya. Tes yang gagal karena isi data dibandingkan dengan kode lama, lalu diulang di database kosong yang punya bagan akun.

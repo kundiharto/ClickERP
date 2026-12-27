@@ -31,11 +31,12 @@ last_verified_at: "2026-12-27"
 friction_level: high_friction
 current_step_count: 6
 automation_potential: partial
-friction_refs: [FRIC-PUR-04, FRIC-PUR-05, FRIC-APV-06, FRIC-APV-07]
+friction_refs: [FRIC-PUR-05, FRIC-APV-06, FRIC-APV-07]
 key_buttons: []
 evidence_files:
   - addons/clickerp_approvals/models/gate.py
   - addons/clickerp_approvals/views/category_views.xml
+  - addons/clickerp_roles/models/purchase_raise.py
 ---
 
 ## 1. Kartu Identitas
@@ -56,6 +57,7 @@ Order bernilai besar sudah dikirim ke pemasok saat Direksi baru mendengarnya. Me
 
 1. Dengan akun staf pembelian, buat order bernilai tepat di batasnya, lalu klik **Konfirmasi Order**. Pesannya menyebut persetujuan yang diperlukan.
 2. Turunkan jumlahnya sampai di bawah batas, lalu konfirmasi lagi.
+3. Naikkan lagi jumlahnya di order itu, lalu simpan. Pesannya menawarkan **Ajukan Kenaikan**. Klik **Tutup**, lalu buang perubahannya.
 
 ## 4. Langkah Penyelesaian & Titik Estafet
 
@@ -71,7 +73,8 @@ Order bernilai besar sudah dikirim ke pemasok saat Direksi baru mendengarnya. Me
 ## 5. Aturan & Guardrail di Balik Layar
 
 - **Nilai yang sama dengan batas sudah kena.** Yang dibandingkan adalah total order, termasuk pajaknya.
-- **Pemeriksaannya terjadi saat order dikonfirmasi.** Tambahan barang sesudah itu dibuat sebagai order baru, supaya nilainya diperiksa lagi.
+- **Batasnya tetap berlaku setelah order dikonfirmasi.** Kenaikan yang melewati batas, atau melewati nilai yang disetujui, ditolak saat disimpan. Pembelian mengajukannya lewat **Ajukan Kenaikan**.
+- **Yang disetujui pada kenaikan adalah nilai tertingginya.** Barang di dalamnya boleh disesuaikan sampai nilai itu, jadi baca alasannya sebelum menyetujui.
 - **Mata uang asing dihitung ke rupiah lebih dulu.**
 - **Nilai yang naik sebelum dikonfirmasi membatalkan persetujuannya.** Order itu perlu diajukan lagi. Nilai yang turun tetap sah.
 - **Pengaju tidak bisa menyetujui permintaannya sendiri**, walaupun namanya ada di daftar penyetuju.
@@ -83,11 +86,13 @@ Order bernilai besar sudah dikirim ke pemasok saat Direksi baru mendengarnya. Me
 |---|---|---|
 | Permintaan menunggu berhari-hari | Penyetujunya cuti, dan tidak ada penggantinya | Tunjuk lebih dari satu penyetuju, dan alihkan sebelum cuti menurut [panduan pengalihan persetujuan](/help/MGT-L2-01) |
 | Penyetuju membuat order sendiri, lalu tidak bisa menyetujuinya | Aturannya memang begitu | Penyetuju yang lain memutuskannya |
+| Pembelian tidak bisa menaikkan harga order yang sudah dikonfirmasi | Nilai barunya belum disetujui | Pembelian mengklik **Ajukan Kenaikan**. Order diubah setelah disetujui |
 | Hampir semua order perlu persetujuan | Batasnya terlalu rendah | Naikkan batasnya. Persetujuan yang terlalu sering biasanya tidak dibaca lagi |
 | Tidak ada yang tahu kapan batasnya diubah | Gerbang tidak menyimpan riwayat perubahan | Catat tanggal, nilai lama, dan nilai barunya di keputusan Direksi |
 
 ## 7. Checklist Selesai dengan Benar
 
 - [ ] Order di atas batas berhenti saat dicoba dengan akun staf.
+- [ ] Order yang sudah dikonfirmasi tidak bisa dinaikkan melewati batas dengan akun staf.
 - [ ] Order di bawah batas tetap bisa dikonfirmasi tanpa menunggu.
 - [ ] Penyetujunya sedikitnya dua orang yang masih aktif.

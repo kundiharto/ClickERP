@@ -147,9 +147,12 @@ class TestRoleLimits(TransactionCase):
                 delivery.button_validate()
                 self.assertEqual(sale.order_line.qty_delivered, 3)
 
-    def test_07_warehouse_adjusts_and_moves(self):
+    def test_07_warehouse_counts_and_moves(self):
         user = self.users['warehouse']
-        self.env['stock.quant'].with_user(user).with_context(inventory_mode=True).create({'product_id': self.product.id, 'location_id': self.stock.id, 'inventory_quantity': 20}).action_apply_inventory()
+        count = self.env['stock.quant'].with_user(user).with_context(inventory_mode=True).create({'product_id': self.product.id, 'location_id': self.stock.id, 'inventory_quantity': 20})
+        with self.assertRaisesRegex(UserError, 'diterapkan manajer gudang'):   # staf menghitung, manajer yang menerapkan
+            count.action_apply_inventory()
+        count.with_user(self._person('kepala gudang', 'role_supply_manager')).action_apply_inventory()
         self.assertEqual(self.product.qty_available, 20)
         shelf = self.env['stock.location'].create({'name': 'Rak Batas', 'location_id': self.stock.id, 'usage': 'internal'})
         transfer = self.as_('warehouse', 'stock.picking').create({

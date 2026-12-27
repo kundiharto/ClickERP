@@ -1,3 +1,14 @@
+# PR_TERAKHIR — Batas persetujuan pembelian dan penerapan hitungan stok (`clickerp_approvals`, `clickerp_roles`, `clickerp_barcode`)
+
+- **Order pembelian.** Batas persetujuan juga diperiksa saat order yang sudah dikonfirmasi disimpan. Kenaikan yang melewati batas atau nilai yang disetujui ditolak, dan pesannya membuka **Ajukan Kenaikan** dengan nilai yang sudah terisi. Setelah disetujui, order bisa diubah sampai nilai itu.
+- **Yang tetap bebas:** menurunkan nilai, mengubah catatan dan tanggal, menerima barang, dan menagih. Tanpa gerbang persetujuan pembelian, tidak ada yang berubah.
+- **Hitungan stok.** Selisih di Inventaris Fisik, laporan stok, dan formulir produk hanya diterapkan Administrator Inventaris. Staf Gudang tetap mengisi hitungannya, dan barisnya ditandai **Menunggu**.
+- **Perubahan perilaku:** Staf Gudang yang selama ini menerapkan sendiri hitungannya perlu diberi peran manajer gudang. Tes `test_07` di `test_role_limits.py` diubah mengikuti aturan ini.
+- **Hasil tes:** 882 tes server di database kosong, termasuk 26 tes baru. Empat gagal di sana dan lulus di salinan data simulasi: dua karena modul Alamat dan Website tidak terpasang, satu karena format angka Inggris, dan satu (pesanan ganda) belum ditelusuri sebabnya. 31 tes alat panduan lulus. Latihan pemasangan di salinan data simulasi tanpa galat, dan jumlah datanya tidak berubah.
+- **Dicoba di layar** di salinan data simulasi sebagai staf pembelian, staf gudang, dan manajer: dari kenaikan yang ditolak, diajukan, disetujui, sampai order tersimpan, dan dari hitungan staf sampai diterapkan manajer.
+- **Batasan:** pemasok atau mata uang order yang sudah disetujui hanya bisa diganti dengan membatalkan order dan membuat yang baru. Order lama yang disetujui sebelum isi persetujuan dicatat perlu diajukan lagi bila nilainya naik. Manajer yang ikut menghitung masih bisa menerapkan hitungannya sendiri.
+- **Pemasangan:** cadangkan database, lalu `-u clickerp_approvals,clickerp_barcode,clickerp_roles,clickerp_help` dan mulai ulang server. Tidak ada migrasi.
+
 # PR_TERAKHIR — Lima perbaikan penjualan dan layanan, dan kotak pesan yang bisa dilipat
 
 - **Penawaran Cepat (`clickerp_pi_inquiry`, `clickerp_pi_pricing`).** Varian dipilih di baris Inquiry, atau terisi bila permintaannya menyebut tepat satu. Baris yang belum siap ditinggal dan disebutkan, bukan menggagalkan semuanya. Pelanggan baru dibuatkan kontak.
@@ -12,6 +23,7 @@
 - **Belum diuji:** OmniCRM yang sebenarnya, PO pelanggan sungguhan, dan pengiriman email klaim. Data simulasinya tidak memuat nomor seri, varian, maupun masa garansi, jadi ketiganya diuji dengan data contoh.
 - **Batasan:** termin dan alamat di PO masih dibaca orang. Foto dan berkas di WhatsApp dibuka di OmniCRM. Barang yang pernah diterima lebih dari sekali tanpa nomor seri, penerimaan asalnya dipilih sendiri.
 - **Pemasangan:** cadangkan database, lalu `-u clickerp_pi_inquiry,clickerp_pi_pricing,clickerp_smartfill,clickerp_quality,clickerp_theme,clickerp_approvals,clickerp_roles,clickerp_help` dan mulai ulang server. Empat modul baru ikut terpasang. Tidak ada migrasi.
+
 
 # PR_TERAKHIR — Tujuh panduan kendali di Pusat Panduan (`clickerp_help`)
 

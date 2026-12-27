@@ -549,7 +549,7 @@
   "files": {
    "addons/clickerp_helpdesk/models/ticket.py": "689de1a2c2e0dbd0",
    "addons/clickerp_helpdesk_stock/models/ticket.py": "fd492283ff760a05",
-   "addons/clickerp_roles/security/ir.access.csv": "527d4ed23c691441"
+   "addons/clickerp_roles/security/ir.access.csv": "0b4a4a646559ed69"
   }
  },
  "E2E-L2-01": {
@@ -3371,7 +3371,7 @@
    }
   },
   "files": {
-   "addons/clickerp_barcode/__manifest__.py": "2661b94a9cc31f45",
+   "addons/clickerp_barcode/__manifest__.py": "04c12cb546dfadc8",
    "docs/modul/manufaktur-mutu.md": "c0c8df2b2cb26b7a"
   }
  },
@@ -3416,6 +3416,7 @@
   },
   "files": {
    "addons/clickerp_barcode/models/service.py": "a7c7b13b8f730052",
+   "addons/clickerp_barcode/models/stock_quant.py": "e9e7ae6ecd8c1e98",
    "addons/clickerp_barcode/static/src/xml/barcode_app.xml": "0d0268f3d4bfddfb"
   }
  },
@@ -6188,8 +6189,9 @@
    }
   },
   "files": {
-   "addons/clickerp_approvals/models/gate.py": "9b86b84828c613b2",
-   "addons/clickerp_approvals/views/category_views.xml": "8d5047888a40d682"
+   "addons/clickerp_approvals/models/gate.py": "21349ef20df98833",
+   "addons/clickerp_approvals/views/category_views.xml": "8d5047888a40d682",
+   "addons/clickerp_roles/models/purchase_raise.py": "b030a1961660904e"
   }
  },
  "MGT-L4-08": {

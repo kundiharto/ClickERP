@@ -3,7 +3,7 @@
     'summary': 'Paket peran pengguna lintas modul (Akuntan, Staf Penjualan, Staf SDM, Agen Layanan, dst.) dan uji integrasi lintas modul',
     'description': 'Satu grup peran mengaktifkan kumpulan grup modul yang sesuai sehingga pengguna baru cukup diberi satu peran. '
                    'Modul ini juga memuat tes integrasi lintas modul (matriks izin, isolasi perusahaan, audit AI).',
-    'version': '20.0.0.18.2',
+    'version': '20.0.0.19.0',
     'category': 'Hidden/Tools',
     'author': 'ClickERP',
     'license': 'LGPL-3',
@@ -28,6 +28,7 @@
         'views/role_template_views.xml',
         'views/adoption_views.xml',
         'views/purchase_match_views.xml',
+        'views/purchase_raise_views.xml',
         'views/settings_menu.xml',
         'views/partner_lookup_views.xml',
         'views/lead_enrichment_views.xml',

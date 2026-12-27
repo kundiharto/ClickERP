@@ -98,10 +98,11 @@ class ApprovalMixin(models.AbstractModel):
         self.ensure_one()
         last = self._approval_requests()[:1]
         old = last.record_snapshot if last.state in ('new', 'pending', 'approved') else None
-        if not old:
-            return []
-        _, rec, texts = self.env._, self.sudo(), []
-        new = rec._approval_content()
+        return self._approval_diff(old, self.sudo()._approval_content()) if old else []
+
+    def _approval_diff(self, old, new):
+        """Uraian perubahan dari isi `old` ke `new` yang perlu dinilai lagi. `items` kosong (None) pada `old` berarti barangnya tidak dibatasi."""
+        _, texts = self.env._, []
         for key, amount in new['totals'].items():
             currency, before = self.env['res.currency'].browse(int(key)), old['totals'].get(key)
             money = lambda value: formatLang(self.env, abs(value), currency_obj=currency)
@@ -113,7 +114,7 @@ class ApprovalMixin(models.AbstractModel):
         if new['partner'] != old['partner']:
             name = lambda partner: self.env['res.partner'].sudo().browse(partner or []).exists().display_name or '-'
             texts.append(_('kontak berganti dari %(a)s menjadi %(b)s', a=name(old['partner']), b=name(new['partner'])))
-        added = [label for key, label in new['items'].items() if key not in old['items']]
+        added = [label for key, label in new['items'].items() if key not in old['items']] if old['items'] is not None else []
         if added:
             texts.append(_('isi baru: %s', ', '.join(added)))
         return texts
@@ -206,9 +207,11 @@ class ApprovalMixin(models.AbstractModel):
     def _approval_check(self):
         """Panggil di awal aksi yang dijaga; UserError bila wajib tetapi belum disetujui."""
         for rec in self:
-            if rec._approval_required() and rec._approval_state() != 'approved':
+            if not rec._approval_required():
+                continue
+            changes = rec._approval_changes()
+            if changes or rec._approval_state() != 'approved':
                 gate = rec._approval_gate()
-                changes = rec._approval_changes()
                 if changes:
                     raise UserError(self.env._('%(rec)s berubah sejak persetujuannya diminta: %(c)s. Klik “Minta Persetujuan” supaya dinilai ulang.',
                                                rec=rec.display_name, c='; '.join(changes)))
@@ -227,16 +230,23 @@ class ApprovalMixin(models.AbstractModel):
         previous, changes = self._approval_requests()[:1], self._approval_changes()
         if previous.state in ('new', 'pending'):   # isinya sudah berubah, jadi penyetuju cukup melihat yang baru
             previous._supersede()
+        reason = self.env._('Diajukan ulang karena %s.', '; '.join(changes)) if changes else False
+        request = self._approval_send(gate, self.sudo()._approval_content(), self._approval_amount(gate), reason)
+        return {'type': 'ir.actions.act_window', 'res_model': request._name, 'res_id': request.id, 'view_mode': 'form'}
+
+    def _approval_send(self, gate, content, amount, reason=False):
+        """Buat dan kirim permintaan untuk `content`, yaitu isi yang dinilai penyetuju."""
+        self.ensure_one()
         cat = gate.category_id
         vals = {'category_id': cat.id, 'name': '%s — %s' % (self._description or self._name, self.display_name),
                 'request_owner_id': self.env.uid, 'res_model': self._name, 'res_id': self.id}
         if cat.has_amount != 'no':
-            vals['amount'] = self._approval_amount(gate)
+            vals['amount'] = amount
         if cat.has_reference != 'no':
             vals['reference'] = self.display_name
-        if changes:
-            vals['reason'] = self.env._('Diajukan ulang karena %s.', '; '.join(changes))
-        vals['record_snapshot'] = self.sudo()._approval_content()
+        if reason:
+            vals['reason'] = reason
+        vals['record_snapshot'] = content
         # Tautan ke transaksi dan isinya hanya dicatat sistem; selebihnya berjalan dengan hak pengajunya.
         request = self.env['clickerp.approval.request'].sudo().create(vals).with_env(self.env)
         # lampiran transaksi ikut, supaya pemohon tidak mengunggah ulang dan penyetuju bisa membacanya
@@ -245,7 +255,7 @@ class ApprovalMixin(models.AbstractModel):
         request.invalidate_recordset(['attachment_count'])
         request.action_confirm()
         self.message_post(body=self.env._('Persetujuan diminta: %s', request.name)) if hasattr(self, 'message_post') else None
-        return {'type': 'ir.actions.act_window', 'res_model': request._name, 'res_id': request.id, 'view_mode': 'form'}
+        return request
 
     def action_request_approval_selected(self):
         """Untuk menu Tindakan di daftar: semua baris yang dipilih diajukan, dan yang dilewati disebut alasannya."""
