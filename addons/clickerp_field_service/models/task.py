@@ -5,69 +5,6 @@ from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 
 
-class WorksheetTemplate(models.Model):
-    _name = 'clickerp.fsm.worksheet.template'
-    _description = 'Templat Lembar Kerja'
-
-    name = fields.Char('Nama', required=True)
-    active = fields.Boolean(default=True)
-    line_ids = fields.One2many('clickerp.fsm.worksheet.template.line', 'template_id', 'Isian', copy=True)
-
-
-class WorksheetTemplateLine(models.Model):
-    _name = 'clickerp.fsm.worksheet.template.line'
-    _description = 'Isian Templat Lembar Kerja'
-    _order = 'sequence, id'
-
-    template_id = fields.Many2one('clickerp.fsm.worksheet.template', required=True, ondelete='cascade')
-    sequence = fields.Integer(default=10)
-    name = fields.Char('Label', required=True)
-    kind = fields.Selection([('char', 'Teks'), ('text', 'Teks Panjang'), ('number', 'Angka'), ('checkbox', 'Ya/Tidak'), ('select', 'Pilihan')],
-                            'Jenis', default='char', required=True)
-    options = fields.Char('Pilihan (pisahkan koma)')
-    required = fields.Boolean('Wajib')
-
-
-class Worksheet(models.Model):
-    _name = 'clickerp.fsm.worksheet'
-    _description = 'Lembar Kerja'
-
-    task_id = fields.Many2one('project.task', required=True, ondelete='cascade', index=True)
-    template_id = fields.Many2one('clickerp.fsm.worksheet.template', 'Templat')
-    line_ids = fields.One2many('clickerp.fsm.worksheet.line', 'worksheet_id', 'Isian')
-
-    def _fill_from_template(self):
-        for rec in self:
-            rec.line_ids.unlink()
-            rec.write({'line_ids': [(0, 0, {'name': l.name, 'kind': l.kind, 'options': l.options, 'required': l.required,
-                                            'sequence': l.sequence}) for l in rec.template_id.line_ids]})
-
-
-class WorksheetLine(models.Model):
-    _name = 'clickerp.fsm.worksheet.line'
-    _description = 'Isian Lembar Kerja'
-    _order = 'sequence, id'
-
-    worksheet_id = fields.Many2one('clickerp.fsm.worksheet', required=True, ondelete='cascade')
-    sequence = fields.Integer(default=10)
-    name = fields.Char('Label', required=True)
-    kind = fields.Selection([('char', 'Teks'), ('text', 'Teks Panjang'), ('number', 'Angka'), ('checkbox', 'Ya/Tidak'), ('select', 'Pilihan')], default='char')
-    options = fields.Char()
-    required = fields.Boolean()
-    value = fields.Text('Isian')
-
-    @api.constrains('value', 'kind', 'options')
-    def _check_value(self):
-        for rec in self.filtered('value'):
-            if rec.kind == 'number':
-                try:
-                    float(rec.value.replace(',', '.'))
-                except ValueError:
-                    raise ValidationError(self.env._('Isian "%s" harus berupa angka.', rec.name))
-            if rec.kind == 'select' and rec.value not in [o.strip() for o in (rec.options or '').split(',')]:
-                raise ValidationError(self.env._('Pilihan tidak valid untuk "%s".', rec.name))
-
-
 class FsmTime(models.Model):
     _name = 'clickerp.fsm.time'
     _description = 'Catatan Waktu Lapangan'
@@ -263,8 +200,6 @@ class Task(models.Model):
             if rec.project_id.fsm_track_stock and rec.fsm_material_ids and not rec.fsm_picking_id:
                 rec._fsm_create_picking()
             rec.write({'state': '1_done', 'fsm_done_date': fields.Datetime.now()})
-            for ticket in rec.fsm_ticket_ids:
-                ticket.message_post(body=self.env._('Tugas lapangan "%s" selesai.', rec.name))
         return True
 
     # ------------------------------------------------------------------ biaya (analitik) dan stok

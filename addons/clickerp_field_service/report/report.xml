@@ -3,8 +3,9 @@
     <record id="action_report_fsm" model="ir.actions.report">
         <field name="name">Laporan Kerja Lapangan</field>
         <field name="model">project.task</field>
-        <field name="report_type">qweb-html</field>
+        <field name="report_type">qweb-pdf</field>
         <field name="report_name">clickerp_field_service.report_fsm_document</field>
+        <field name="print_report_name">'Laporan Kerja %s' % object.name</field>
         <field name="binding_model_id" ref="project.model_project_task"/>
         <field name="binding_type">report</field>
     </record>
@@ -12,23 +13,25 @@
         <t t-call="web.html_container">
             <t t-foreach="docs" t-as="o">
                 <t t-call="web.external_layout">
+                    <t t-set="currency" t-value="(o.company_id or o.env.company).currency_id"/>
+                    <t t-set="filled" t-value="o.fsm_worksheet_id.line_ids.filtered('value')"/>
                     <div class="page">
                         <h2>Laporan Kerja Lapangan</h2>
                         <p><b><t t-out="o.name"/></b></p>
                         <table class="table table-sm">
                             <tr><td>Pelanggan</td><td><t t-out="o.partner_id.name"/></td></tr>
-                            <tr><td>Alamat</td><td><t t-out="o.fsm_address"/></td></tr>
-                            <tr><td>Jadwal</td><td><t t-out="o.env['res.company']._clickerp_period_text(o.fsm_start, o.fsm_end)"/></td></tr>
-                            <tr><td>Jam terpakai</td><td><t t-out="'%.2f' % o.fsm_hours"/></td></tr>
+                            <tr t-if="o.fsm_address"><td>Alamat</td><td><t t-out="o.fsm_address"/></td></tr>
+                            <tr t-if="o.fsm_start"><td>Jadwal</td><td><t t-out="o.env['res.company']._clickerp_period_text(o.fsm_start, o.fsm_end)"/></td></tr>
+                            <tr t-if="o.fsm_hours"><td>Waktu kerja</td><td><t t-out="('%.2f' % o.fsm_hours).replace('.', ',')"/> jam</td></tr>
                         </table>
                         <h4 t-if="o.fsm_material_ids">Material</h4>
                         <table class="table table-sm" t-if="o.fsm_material_ids">
                             <thead><tr><th>Produk</th><th>Kuantitas</th><th>Harga</th><th>Subtotal</th></tr></thead>
-                            <tbody><tr t-foreach="o.fsm_material_ids" t-as="m"><td t-out="m.product_id.display_name"/><td t-out="m.quantity"/><td t-out="m.price_unit"/><td t-out="m.subtotal"/></tr></tbody>
+                            <tbody><tr t-foreach="o.fsm_material_ids" t-as="m"><td t-out="m.product_id.display_name"/><td t-out="('%g' % m.quantity).replace('.', ',')"/><td t-out="m.price_unit" t-options="{'widget': 'monetary', 'display_currency': currency}"/><td t-out="m.subtotal" t-options="{'widget': 'monetary', 'display_currency': currency}"/></tr></tbody>
                         </table>
-                        <h4 t-if="o.fsm_worksheet_id.line_ids">Lembar Kerja</h4>
-                        <table class="table table-sm" t-if="o.fsm_worksheet_id.line_ids">
-                            <tbody><tr t-foreach="o.fsm_worksheet_id.line_ids" t-as="l"><td t-out="l.name"/><td t-out="l.value"/></tr></tbody>
+                        <h4 t-if="filled">Lembar Kerja</h4>
+                        <table class="table table-sm" t-if="filled">
+                            <tbody><tr t-foreach="filled" t-as="l"><td t-out="l.name"/><td style="white-space: pre-wrap" t-out="l.display_value"/></tr></tbody>
                         </table>
                         <div t-if="o.fsm_signature">
                             <p>Ditandatangani oleh: <t t-out="o.fsm_signed_by"/> pada <t t-out="o.env['res.company']._clickerp_period_text(o.fsm_signed_on)"/></p>

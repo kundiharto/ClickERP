@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="guide_ticket_repair_done" model="clickerp.guide.rule">
+        <field name="code">guide_ticket_repair_done</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.helpdesk.ticket')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('closed', '=', False), ('repair_done', '=', True)]</field>
+        <field name="level">action</field>
+        <field name="sequence">6</field>
+        <field name="title">Perbaikan alatnya sudah selesai</field>
+        <field name="body">Pelanggan belum dikabari oleh sistem.</field>
+        <field name="steps">Balas pelanggan bahwa alatnya siap.
+Klik “Tutup Tiket”.</field>
+        <field name="highlight_buttons">action_close</field>
+    </record>
+</odoo>

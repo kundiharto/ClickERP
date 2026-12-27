@@ -10,6 +10,7 @@ class HelpdeskStage(models.Model):
     sequence = fields.Integer(default=10)
     fold = fields.Boolean('Terlipat di Kanban (Tiket Dianggap Tertutup)',
                           help='Tiket yang mencapai tahap ini dianggap tertutup.')
+    is_cancel = fields.Boolean('Tahap Pembatalan', help='Tiket di tahap ini dihitung batal, bukan selesai, sehingga tidak menambah target layanan yang berhasil.')
     team_ids = fields.Many2many('clickerp.helpdesk.team', 'clickerp_hd_stage_team_rel', 'stage_id', 'team_id', string='Tim')
     template_id = fields.Many2one('mail.template', 'Templat Email', domain=[('model', '=', 'clickerp.helpdesk.ticket')],
                                   help='Dikirim ke pelanggan saat tiket mencapai tahap ini.')

@@ -1,6 +1,7 @@
 from datetime import timedelta
 
 from odoo import api, fields, models
+from odoo.tools import SQL
 
 
 class HelpdeskSla(models.Model):
@@ -52,15 +53,43 @@ class HelpdeskTicketSla(models.Model):
     sla_id = fields.Many2one('clickerp.helpdesk.sla', required=True, ondelete='cascade')
     team_id = fields.Many2one(related='ticket_id.team_id', store=True)
     deadline = fields.Datetime('Tenggat')
-    reached_on = fields.Datetime('Tercapai Pada')
-    status = fields.Selection([('ongoing', 'Berjalan'), ('success', 'Berhasil'), ('failed', 'Gagal')], default='ongoing', required=True)
-    hours_to_reach = fields.Float('Jam hingga Tercapai', compute='_compute_hours', store=True)
+    reached_on = fields.Datetime('Tercapai Pada', help='Diisi juga bila targetnya sudah terlewat, supaya lamanya tetap terlihat.')
+    status = fields.Selection([('ongoing', 'Berjalan'), ('success', 'Berhasil'), ('failed', 'Gagal'), ('cancelled', 'Tiket Dibatalkan')], default='ongoing', required=True)
+    hours_to_reach = fields.Float('Jam hingga Tercapai', compute='_compute_hours', store=True, aggregator='avg')
 
     @api.depends('reached_on', 'ticket_id.create_date')
     def _compute_hours(self):
         for rec in self:
             start = rec.ticket_id.create_date
             rec.hours_to_reach = (rec.reached_on - start).total_seconds() / 3600 if rec.reached_on and start else 0.0
+
+    def _read_group_select(self, table, aggregate_spec):
+        """Target yang belum tercapai tidak ikut rata-rata; nol di sana berarti belum ada waktunya."""
+        if aggregate_spec == 'hours_to_reach:avg':
+            return SQL('AVG(%s) FILTER (WHERE %s IS NOT NULL)', table.hours_to_reach, table.reached_on)
+        return super()._read_group_select(table, aggregate_spec)
+
+    def _on_ticket_stage(self, stage, now):
+        """Catat hasil target saat tiketnya masuk ke sebuah tahap. Yang terlanjur gagal tetap gagal, tetapi waktu selesainya tetap dicatat."""
+        if stage.is_cancel:
+            self.filtered(lambda l: l.status == 'ongoing').write({'status': 'cancelled'})
+            return
+        self.filtered(lambda l: l.status == 'cancelled').write({'status': 'ongoing'})
+        for line in self.filtered(lambda l: not l.reached_on and stage.sequence >= l.sla_id.stage_id.sequence):
+            late = line.status == 'failed' or (line.deadline and line.deadline < now)
+            line.write({'status': 'failed' if late else 'success', 'reached_on': now})
+
+    @api.model
+    def _fill_history(self):
+        """Lengkapi catatan lama. Waktu yang tidak bisa dipastikan dibiarkan kosong."""
+        late = self.search([('status', '=', 'failed'), ('reached_on', '=', False), ('ticket_id.close_date', '!=', False),
+                            ('ticket_id.stage_id.is_cancel', '=', False), ('sla_id.stage_id.fold', '=', True)])
+        for line in late:
+            line.reached_on = line.ticket_id.close_date
+        cancelled = self.search([('status', '=', 'success'), ('ticket_id.stage_id.is_cancel', '=', True)])
+        cancelled = cancelled.filtered(lambda l: not l.reached_on or not l.ticket_id.close_date or l.reached_on >= l.ticket_id.close_date)
+        cancelled.write({'status': 'cancelled', 'reached_on': False})
+        return len(late), len(cancelled)
 
     @api.model
     def _cron_fail_overdue(self):

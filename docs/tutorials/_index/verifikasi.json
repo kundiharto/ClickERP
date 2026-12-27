@@ -120,15 +120,19 @@
     "key_actions": [
      "Baru",
      "Tutup Tiket",
+     "Kirim Laporan Kerja",
      "Gabungkan",
      "Artikel Bantu",
      "Klasifikasi AI",
      "Draf Balasan AI",
      "Terapkan Preset",
      "Simpan sebagai Preset",
+     "Minta Perbaikan",
+     "Ubah Garansi Perbaikan",
      "Buka Kasus Retur",
      "Jadikan Peluang",
-     "Buat Tugas Lapangan"
+     "Buat Tugas Lapangan",
+     "Perbaikan"
     ]
    },
    "clickerp_helpdesk.menu_my_tickets": {
@@ -148,21 +152,25 @@
     "key_actions": [
      "Baru",
      "Tutup Tiket",
+     "Kirim Laporan Kerja",
      "Gabungkan",
      "Artikel Bantu",
      "Klasifikasi AI",
      "Draf Balasan AI",
      "Terapkan Preset",
      "Simpan sebagai Preset",
+     "Minta Perbaikan",
+     "Ubah Garansi Perbaikan",
      "Buka Kasus Retur",
      "Jadikan Peluang",
-     "Buat Tugas Lapangan"
+     "Buat Tugas Lapangan",
+     "Perbaikan"
     ]
    }
   },
   "files": {
-   "addons/clickerp_helpdesk/models/ticket.py": "689de1a2c2e0dbd0",
-   "addons/clickerp_helpdesk/views/ticket_views.xml": "b26606e82d70287c",
+   "addons/clickerp_helpdesk/models/ticket.py": "b86880b2da1be039",
+   "addons/clickerp_helpdesk/views/ticket_views.xml": "352a81041d3a42b2",
    "addons/clickerp_helpdesk_stock/models/ticket.py": "fd492283ff760a05"
   }
  },
@@ -382,21 +390,27 @@
     "key_actions": [
      "Baru",
      "Tutup Tiket",
+     "Kirim Laporan Kerja",
      "Gabungkan",
      "Artikel Bantu",
      "Klasifikasi AI",
      "Draf Balasan AI",
      "Terapkan Preset",
      "Simpan sebagai Preset",
+     "Minta Perbaikan",
+     "Ubah Garansi Perbaikan",
      "Buka Kasus Retur",
      "Jadikan Peluang",
-     "Buat Tugas Lapangan"
+     "Buat Tugas Lapangan",
+     "Perbaikan"
     ]
    }
   },
   "files": {
-   "addons/clickerp_field_service/models/task.py": "858431bc7703aac5",
-   "addons/clickerp_helpdesk/models/ticket.py": "689de1a2c2e0dbd0"
+   "addons/clickerp_field_service/models/task.py": "fca7379c1bb7986d",
+   "addons/clickerp_field_service/models/ticket.py": "28ac6d6367d5a0fc",
+   "addons/clickerp_field_service/models/worksheet.py": "56d5955cfb12063a",
+   "addons/clickerp_helpdesk/models/ticket.py": "b86880b2da1be039"
   }
  },
  "ADS-L3-01": {
@@ -505,15 +519,19 @@
     "key_actions": [
      "Baru",
      "Tutup Tiket",
+     "Kirim Laporan Kerja",
      "Gabungkan",
      "Artikel Bantu",
      "Klasifikasi AI",
      "Draf Balasan AI",
      "Terapkan Preset",
      "Simpan sebagai Preset",
+     "Minta Perbaikan",
+     "Ubah Garansi Perbaikan",
      "Buka Kasus Retur",
      "Jadikan Peluang",
-     "Buat Tugas Lapangan"
+     "Buat Tugas Lapangan",
+     "Perbaikan"
     ]
    },
    "repair.repair_order_menu": {
@@ -547,7 +565,9 @@
    }
   },
   "files": {
-   "addons/clickerp_helpdesk/models/ticket.py": "689de1a2c2e0dbd0",
+   "addons/clickerp_helpdesk/models/ticket.py": "b86880b2da1be039",
+   "addons/clickerp_helpdesk_repair/models/repair.py": "941e85efc7b2c79d",
+   "addons/clickerp_helpdesk_repair/models/ticket.py": "5ff7ba129984c1f8",
    "addons/clickerp_helpdesk_stock/models/ticket.py": "fd492283ff760a05",
    "addons/clickerp_roles/security/ir.access.csv": "0b4a4a646559ed69"
   }
@@ -571,15 +591,19 @@
     "implementation_status": "active",
     "key_actions": [
      "Tutup Tiket",
+     "Kirim Laporan Kerja",
      "Gabungkan",
      "Artikel Bantu",
      "Klasifikasi AI",
      "Draf Balasan AI",
      "Terapkan Preset",
      "Simpan sebagai Preset",
+     "Minta Perbaikan",
+     "Ubah Garansi Perbaikan",
      "Buka Kasus Retur",
      "Jadikan Peluang",
-     "Buat Tugas Lapangan"
+     "Buat Tugas Lapangan",
+     "Perbaikan"
     ]
    },
    "clickerp_helpdesk.menu_sla_analysis": {
@@ -600,9 +624,9 @@
    }
   },
   "files": {
-   "addons/clickerp_helpdesk/models/sla.py": "8fabc06ef371877a",
-   "addons/clickerp_helpdesk/models/ticket.py": "689de1a2c2e0dbd0",
-   "addons/clickerp_helpdesk/views/ticket_views.xml": "b26606e82d70287c"
+   "addons/clickerp_helpdesk/models/sla.py": "95e6f52a679694bc",
+   "addons/clickerp_helpdesk/models/ticket.py": "b86880b2da1be039",
+   "addons/clickerp_helpdesk/views/ticket_views.xml": "352a81041d3a42b2"
   }
  },
  "E2E-L2-01": {
@@ -1014,7 +1038,7 @@
    "addons/clickerp_quotation/models/stock_status.py": "fc496a2863764e02",
    "addons/clickerp_sale_control/models/down_payment.py": "652cfbf47fbcd9e1",
    "addons/clickerp_sale_control/models/exception.py": "a419cc085348c2d5",
-   "docs/modul/penjualan-layanan.md": "b60019bd32b2f79f"
+   "docs/modul/penjualan-layanan.md": "c73adf586a2a7c92"
   }
  },
  "E2E-L3-02": {
@@ -1457,7 +1481,7 @@
   "files": {
    "addons/clickerp_currency_rate/__manifest__.py": "123234f725a9c19b",
    "addons/clickerp_insights/models/insight_rules.py": "5258958173da86fb",
-   "docs/modul/penjualan-layanan.md": "b60019bd32b2f79f"
+   "docs/modul/penjualan-layanan.md": "c73adf586a2a7c92"
   }
  },
  "E2E-L3-04": {
@@ -1598,10 +1622,10 @@
    }
   },
   "files": {
-   "addons/clickerp_helpdesk/models/ticket.py": "689de1a2c2e0dbd0",
-   "addons/clickerp_quality/models/quarantine.py": "1b987782dbe141ab",
+   "addons/clickerp_helpdesk/models/ticket.py": "b86880b2da1be039",
+   "addons/clickerp_quality/models/quarantine.py": "417f41552ab4da7c",
    "addons/clickerp_return_claim/models/alert.py": "0aefaa9e3b0c9924",
-   "docs/modul/manufaktur-mutu.md": "432a056aed4668cc"
+   "docs/modul/manufaktur-mutu.md": "57a344bc1c5eaa5a"
   }
  },
  "E2E-L3-05": {
@@ -2632,10 +2656,10 @@
    }
   },
   "files": {
-   "addons/clickerp_field_service/models/task.py": "858431bc7703aac5",
-   "addons/clickerp_helpdesk/models/ticket.py": "689de1a2c2e0dbd0",
+   "addons/clickerp_field_service/models/task.py": "fca7379c1bb7986d",
+   "addons/clickerp_helpdesk/models/ticket.py": "b86880b2da1be039",
    "addons/clickerp_marketing_automation/models/campaign.py": "e4186094f3d0ea35",
-   "docs/modul/penjualan-layanan.md": "b60019bd32b2f79f"
+   "docs/modul/penjualan-layanan.md": "c73adf586a2a7c92"
   }
  },
  "FIN-L1-01": {
@@ -3419,7 +3443,7 @@
   }
  },
  "GDG-L2-01": {
-  "verified_at": "2026-12-26",
+  "verified_at": "2026-12-27",
   "screens": {
    "clickerp_barcode.menu_barcode_root": {
     "menu_path": "Barcode",
@@ -3440,7 +3464,7 @@
   },
   "files": {
    "addons/clickerp_barcode/static/src/js/barcode_app.js": "00b31c263176f177",
-   "addons/clickerp_quality/models/integration.py": "1180846150c44da9"
+   "addons/clickerp_quality/models/integration.py": "b543d74fb825581f"
   }
  },
  "GDG-L3-01": {
@@ -3575,9 +3599,9 @@
    }
   },
   "files": {
-   "addons/clickerp_quality/models/quarantine.py": "1b987782dbe141ab",
+   "addons/clickerp_quality/models/quarantine.py": "417f41552ab4da7c",
    "addons/clickerp_return_claim/models/alert.py": "0aefaa9e3b0c9924",
-   "docs/modul/manufaktur-mutu.md": "432a056aed4668cc"
+   "docs/modul/manufaktur-mutu.md": "57a344bc1c5eaa5a"
   }
  },
  "GDG-L3-02": {
@@ -3602,7 +3626,7 @@
   },
   "files": {
    "addons/clickerp_barcode/__manifest__.py": "04c12cb546dfadc8",
-   "docs/modul/manufaktur-mutu.md": "432a056aed4668cc"
+   "docs/modul/manufaktur-mutu.md": "57a344bc1c5eaa5a"
   }
  },
  "GDG-L4-01": {
@@ -3828,7 +3852,7 @@
   },
   "files": {
    "addons/clickerp_planning/models/planning.py": "2c15f579180fd7bb",
-   "addons/clickerp_roles/models/insight_setup.py": "cb70a53f3c7f5f5b"
+   "addons/clickerp_roles/models/insight_setup.py": "727ec930a182c2d2"
   }
  },
  "HRG-L1-03": {
@@ -6939,7 +6963,7 @@
    }
   },
   "files": {
-   "docs/modul/manufaktur-mutu.md": "432a056aed4668cc"
+   "docs/modul/manufaktur-mutu.md": "57a344bc1c5eaa5a"
   }
  },
  "PRD-L4-01": {
@@ -7095,7 +7119,7 @@
   },
   "files": {
    "addons/clickerp_insights/static/src/workspace/workspace.js": "3abad4e96cc49b03",
-   "addons/clickerp_roles/models/insight_setup.py": "cb70a53f3c7f5f5b"
+   "addons/clickerp_roles/models/insight_setup.py": "727ec930a182c2d2"
   }
  },
  "PUR-L2-01": {
@@ -7580,7 +7604,7 @@
   }
  },
  "QCK-L1-01": {
-  "verified_at": "2026-12-26",
+  "verified_at": "2026-12-27",
   "screens": {
    "clickerp_quality.menu_quality_alert": {
     "menu_path": "Mutu ▸ Kontrol ▸ Peringatan Mutu",
@@ -7607,8 +7631,8 @@
    }
   },
   "files": {
-   "addons/clickerp_quality/models/integration.py": "1180846150c44da9",
-   "addons/clickerp_quality/models/quarantine.py": "1b987782dbe141ab"
+   "addons/clickerp_quality/models/integration.py": "b543d74fb825581f",
+   "addons/clickerp_quality/models/quarantine.py": "417f41552ab4da7c"
   }
  },
  "QCK-L2-01": {
@@ -7659,7 +7683,7 @@
    }
   },
   "files": {
-   "addons/clickerp_quality/models/integration.py": "1180846150c44da9",
+   "addons/clickerp_quality/models/integration.py": "b543d74fb825581f",
    "addons/clickerp_quality/models/quality.py": "cb2105aca4b1d488"
   }
  },
@@ -7737,7 +7761,7 @@
   },
   "files": {
    "addons/clickerp_quality/models/quality.py": "cb2105aca4b1d488",
-   "addons/clickerp_quality/models/quarantine.py": "1b987782dbe141ab"
+   "addons/clickerp_quality/models/quarantine.py": "417f41552ab4da7c"
   }
  },
  "QCK-L3-02": {
@@ -7790,13 +7814,37 @@
    }
   },
   "files": {
-   "addons/clickerp_quality/models/quality.py": "cb2105aca4b1d488",
-   "addons/clickerp_quality/models/quarantine.py": "1b987782dbe141ab"
+   "addons/clickerp_quality/models/quarantine.py": "417f41552ab4da7c",
+   "addons/clickerp_quality/models/units.py": "8aa38fc610168f1e",
+   "addons/clickerp_quality/views/unit_views.xml": "aadbc0f8b1057e98"
   }
  },
  "QCK-L4-01": {
   "verified_at": "2026-12-27",
   "screens": {
+   "clickerp_calibration.menu_standard_equipment": {
+    "menu_path": "Mutu ▸ Kontrol ▸ Alat Standar",
+    "route_url": "/odoo/action-clickerp_calibration.action_standard_equipment",
+    "required_permissions": [
+     "clickerp_quality.group_quality_user",
+     "clickerp_roles.group_business_view",
+     "mrp.group_mrp_user",
+     "stock.group_stock_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_warehouse",
+     "clickerp_roles.role_supply_manager",
+     "clickerp_roles.role_production",
+     "clickerp_roles.role_production_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Serah Terima"
+    ]
+   },
    "maintenance.menu_equipment_form": {
     "menu_path": "Maintenance ▸ Peralatan",
     "route_url": "/odoo/equipments",
@@ -7862,6 +7910,8 @@
    }
   },
   "files": {
+   "addons/clickerp_calibration/models/equipment.py": "d3cd906c13cbd030",
+   "addons/clickerp_calibration/views/equipment_views.xml": "a3def20918bf5e38",
    "addons/clickerp_hcm/models/asset.py": "2335b2b8cf1c7926",
    "addons/clickerp_hcm/views/asset_views.xml": "305cefa87040800e"
   }
@@ -8108,7 +8158,7 @@
   "files": {
    "addons/clickerp_insights/static/src/workspace/workspace.js": "3abad4e96cc49b03",
    "addons/clickerp_project/models/my_work.py": "bc2adf5e69d4d5d3",
-   "addons/clickerp_roles/models/my_work_documents.py": "8fc2a065c0e8bc25"
+   "addons/clickerp_roles/models/my_work_documents.py": "65626294074528a0"
   }
  },
  "SLB-L2-01": {
@@ -8651,7 +8701,7 @@
   },
   "files": {
    "addons/clickerp_quotation/models/price_hold.py": "2d477bba55cff1c6",
-   "docs/modul/penjualan-layanan.md": "b60019bd32b2f79f"
+   "docs/modul/penjualan-layanan.md": "c73adf586a2a7c92"
   }
  },
  "SLB-L3-04": {
@@ -9199,7 +9249,7 @@
   },
   "files": {
    "addons/clickerp_pi_inquiry/models/crm_lead.py": "3d6bb863cc9b54b4",
-   "docs/tutorials/_audit/ACTUAL_MENU_MAP.md": "68236b7f1d96a882"
+   "docs/tutorials/_audit/ACTUAL_MENU_MAP.md": "f9d51fff5dfb15c5"
   }
  }
 }

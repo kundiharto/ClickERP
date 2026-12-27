@@ -26,7 +26,7 @@ Membaca analisis tidak mengubah data.
 
 **Manajer Layanan**
 
-1. Buka **Helpdesk ▸ Pelaporan ▸ Analisis Status SLA**. Klik **Pengukuran**, lalu centang **Hitung**. Bandingkan kolom **Berhasil** dan **Gagal**.
+1. Buka **Helpdesk ▸ Pelaporan ▸ Analisis Status SLA**. Klik **Pengukuran**, lalu centang **Hitung** dan **Jam hingga Tercapai**. Bandingkan kolom **Berhasil** dan **Gagal**: seberapa banyak, dan seberapa lama.
 2. Klik **Layanan Pelanggan**, lalu pilih **Kebijakan** untuk melihat target mana yang paling sering gagal.
 3. Buka **Analisis Tiket**, pasang saringan **SLA Gagal**, dan centang **Hitung** lagi. Klik nama timnya, lalu pilih **Kelompok Kustom ▸ Tipe Tiket**.
 4. Ulangi dengan **Penanggung Jawab**, **Prioritas**, dan **Bulan**. Cari satu kelompok yang jauh lebih banyak dari yang lain.
@@ -41,7 +41,9 @@ Membaca analisis tidak mengubah data.
 ## 5. Aturan & Guardrail di Balik Layar
 
 - **Satu tiket bisa punya beberapa target.** Tiket mendesak juga terkena target prioritas di bawahnya, jadi jumlah di Analisis Status SLA lebih besar daripada jumlah tiketnya.
-- **Tenggat memakai jam kerja**, sedangkan **Jam hingga Ditutup** memakai jam kalender. Keduanya tidak bisa dibandingkan langsung.
+- **Tiket yang terlambat ikut dihitung lamanya.** **Jam hingga Tercapai** adalah rata-rata, dan target yang belum tercapai tidak ikut.
+- **Tiket yang dibatalkan punya kelompok sendiri**, jadi tidak menaikkan jumlah yang berhasil.
+- **Tenggat memakai jam kerja**, sedangkan **Jam hingga Ditutup** dan **Jam hingga Tercapai** memakai jam kalender. Keduanya tidak bisa dibandingkan langsung.
 - **Waktu menunggu pelanggan ikut dihitung.** Baca isi tiketnya sebelum menyimpulkan timnya lambat.
 - **Lama di setiap tahap tidak ada di laporan ini.** Bacanya dari riwayat di tiketnya.
 - **Hanya Manajer Layanan yang bisa mengubah Kebijakan SLA.**
@@ -50,7 +52,7 @@ Membaca analisis tidak mengubah data.
 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
-| Jamnya puluhan ribu | Angkanya jumlah, bukan rata-rata | Tampilkan **Hitung**, lalu bagi |
+| Jamnya puluhan ribu | Di **Analisis Tiket** angkanya jumlah, bukan rata-rata | Tampilkan **Hitung**, lalu bagi |
 | Semua jenis tiket sama banyaknya | **Tipe Tiket** diisi asal | Minta agen mengisinya dengan benar sebulan, baru dianalisis lagi |
 | Satu orang paling banyak gagal | Bisa jadi ia memegang tiket paling banyak atau paling sulit | Bandingkan dengan jumlah semua tiketnya, tanpa saringan |
 | Targetnya selalu gagal untuk semua orang | Targetnya tidak sesuai kemampuan | Bahas dengan Manajer. Ubah target setelah sebabnya diketahui, bukan supaya angkanya bagus |

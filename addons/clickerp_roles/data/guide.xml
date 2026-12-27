@@ -206,6 +206,19 @@ Pilih kategori yang sesuai.</field>
         <field name="field_hints">categ_id|Menentukan akun dan cara penilaian stok.
 barcode|Pindai kodenya; pemindaian di gudang langsung mengenali produk ini.</field>
     </record>
+    <record id="guide_ticket_fsm_done" model="clickerp.guide.rule">
+        <field name="code">guide_ticket_fsm_done</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.helpdesk.ticket')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('closed', '=', False), ('fsm_done', '=', True)]</field>
+        <field name="level">action</field>
+        <field name="sequence">5</field>
+        <field name="title">Pekerjaan lapangannya sudah selesai</field>
+        <field name="body">Laporan teknisi terlampir di tiket ini. Pelanggan belum dikabari oleh sistem.</field>
+        <field name="steps">Klik “Kirim Laporan Kerja”, periksa isinya, lalu kirim.
+Klik “Tutup Tiket”.</field>
+        <field name="highlight_buttons">action_send_fsm_report,action_close</field>
+    </record>
     <!-- Pengecualiannya sudah disetujui: jangan menyuruh memeriksa ulang sebelum membayar. -->
     <record id="clickerp_purchase_match.guide_match_mismatch" model="clickerp.guide.rule">
         <field name="domain">[('match_state', '=', 'mismatch'), ('match_hold', '=', False), ('approval_status', '!=', 'approved'), ('move_type', 'in', ('in_invoice', 'in_receipt')), ('state', '!=', 'cancel'), ('payment_state', 'in', ('not_paid', 'partial'))]</field>

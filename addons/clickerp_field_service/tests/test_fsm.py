@@ -13,6 +13,11 @@ class TestFieldService(TransactionCase):
     def setUpClass(cls):
         super().setUpClass()
         cls.project = cls.env.ref('clickerp_field_service.project_fsm')
+        template = cls.env['clickerp.fsm.worksheet.template'].create({'name': 'Servis Uji', 'line_ids': [
+            (0, 0, {'name': 'Kondisi awal', 'kind': 'text'}), (0, 0, {'name': 'Pekerjaan', 'kind': 'text', 'required': True}),
+            (0, 0, {'name': 'Hasil', 'kind': 'select', 'options': 'Selesai, Perlu tindak lanjut', 'required': True})]})
+        # Tugas dari tiket memakai proyek yang terakhir dipakai timnya, jadi semua proyek lapangan disamakan.
+        (cls.project | cls.env['project.project'].search([('is_fsm', '=', True)])).write({'fsm_require_signature': False, 'fsm_worksheet_template_id': template.id})
         cls.customer = cls.env['res.partner'].create({'name': 'Pelanggan Lapangan', 'street': 'Jl. Merdeka 1', 'city': 'Bandung', 'email': 'p@example.com'})
         cls.worker = cls.env['res.users'].with_context(no_reset_password=True).create({
             'name': 'Teknisi Lapangan', 'login': 'teknisi_fsm', 'email': 't@example.com',

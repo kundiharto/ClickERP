@@ -6,9 +6,7 @@ from odoo.tests.common import TransactionCase
 from odoo.addons.clickerp_guide.models.guide import eval_domain
 
 
-@tagged('post_install', '-at_install', 'clickerp_quality')
-class TestQuarantine(TransactionCase):
-    """Barang yang gagal pemeriksaan wajib tidak boleh menjadi stok siap jual."""
+class QuarantineCommon(TransactionCase):
 
     @classmethod
     def setUpClass(cls):
@@ -49,6 +47,11 @@ class TestQuarantine(TransactionCase):
     @property
     def quarantine(self):
         return self.warehouse.quality_quarantine_id
+
+
+@tagged('post_install', '-at_install', 'clickerp_quality')
+class TestQuarantine(QuarantineCommon):
+    """Barang yang gagal pemeriksaan wajib tidak boleh menjadi stok siap jual."""
 
     # ------------------------------------------------------------------ penerimaan
     def test_01_failed_receipt_goes_to_quarantine(self):

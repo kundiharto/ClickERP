@@ -106,7 +106,7 @@
         <field name="name">clickerp.helpdesk.stage.list</field>
         <field name="model">clickerp.helpdesk.stage</field>
         <field name="arch" type="xml">
-<list editable="bottom"><field name="sequence" widget="handle"/><field name="name"/><field name="fold"/><field name="rating_request"/><field name="template_id"/><field name="team_ids" widget="many2many_tags"/></list></field>
+<list editable="bottom"><field name="sequence" widget="handle"/><field name="name"/><field name="fold"/><field name="is_cancel"/><field name="rating_request"/><field name="template_id"/><field name="team_ids" widget="many2many_tags"/></list></field>
     </record>
     <record id="action_stage" model="ir.actions.act_window"><field name="name">Tahap</field><field name="res_model">clickerp.helpdesk.stage</field><field name="view_mode">list</field></record>
 

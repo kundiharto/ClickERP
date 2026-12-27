@@ -24,7 +24,7 @@ Jangan mengklik **Lulus** atau **Gagal** pada pemeriksaan yang bukan milik latih
 ## 4. Langkah Penyelesaian & Titik Estafet
 
 1. Buka penerimaannya di **Inventaris ▸ Operasi ▸ Transfer ▸ Penerimaan**, lalu klik **Mutu Tertunda** di atas halamannya.
-2. Buka satu pemeriksaan. Lakukan ujinya, lalu tulis temuannya di kolom catatan pemeriksa.
+2. Buka satu pemeriksaan. Bila yang tampil tabel **Uji per Unit**, ikuti [cara mengukur 20 unit berseri](/help/QCK-L3-02), lalu lanjutkan ke langkah 4. Lakukan ujinya, lalu tulis temuannya di kolom catatan pemeriksa.
 3. Klik **Lulus** atau **Gagal**. Ulangi sampai semua pemeriksaan selesai.
 4. Kembali ke penerimaannya. Di tab **Operasi**, samakan **Kuantitas** dengan jumlah yang benar-benar datang.
 5. Klik **Validasi**.
@@ -47,7 +47,7 @@ Jangan mengklik **Lulus** atau **Gagal** pada pemeriksaan yang bukan milik latih
 |---|---|---|
 | "… belum bisa divalidasi. Pemeriksaan mutu wajib yang belum dilakukan" | Ada pemeriksaan yang terlewat | Klik **Mutu Tertunda** dan selesaikan |
 | Salah klik **Lulus** atau **Gagal** | Terburu-buru | Buka pemeriksaannya, lalu klik **Periksa Ulang** sebelum penerimaannya divalidasi |
-| Sepuluh unit datang, hanya satu yang rusak | Satu pemeriksaan mewakili semua unit | Klik **Gagal**, lalu isi 1 di **Yang Gagal**. Sembilan sisanya tetap masuk stok |
+| Sepuluh unit datang, hanya satu yang rusak | Satu pemeriksaan mewakili semua unit | Klik **Gagal**, lalu isi 1 di **Yang Gagal**. Sembilan sisanya tetap masuk stok. Pada tabel **Uji per Unit**, klik **Gagal** di baris unit itu saja |
 | Alat ujinya sedang dipakai | Tidak ada alat untuk memeriksa | Biarkan penerimaannya belum divalidasi. Jangan meluluskan tanpa uji |
 | Barang gagal ternyata masih baik | Uji pertama keliru | Minta Manajer Mutu melepasnya dari karantina |
 

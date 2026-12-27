@@ -26,10 +26,10 @@ Sampai di sana ia tidak tahu alat yang mana, dan kabel penggantinya tertinggal. 
 2. Klik **Buat Tugas Lapangan**. Tugasnya terbuka dengan nomor tiket di judulnya.
 3. Ganti **Petugas** menjadi teknisi yang berangkat. Awalnya yang tertulis adalah nama Anda.
 4. Di tab **Layanan Lapangan**, isi **Jadwal Mulai** dan **Jadwal Selesai**, lalu periksa **Alamat**.
-5. Teknisi mengklik **Mulai Timer** saat mulai bekerja, lalu mengisi barang yang terpakai dan **Lembar Kerja**.
+5. Teknisi mengklik **Mulai Timer** saat mulai bekerja, lalu mengisi barang yang terpakai dan **Lembar Kerja**. Pilihan dan ya/tidak tinggal diketuk.
 6. Teknisi meminta tanda tangan pelanggan di layar dan mengisi nama penandatangannya.
-7. Teknisi mengklik **Tandai Selesai**.
-8. Anda membuka tiketnya lagi, mengabari pelanggan, lalu mengklik **Tutup Tiket**.
+7. Teknisi mengklik **Tandai Selesai**. Anda mendapat aktivitas, dan laporan PDF-nya terlampir di tiket.
+8. Anda membuka tiketnya, mengklik **Kirim Laporan Kerja**, memeriksa isi emailnya, lalu mengirim. Setelah itu klik **Tutup Tiket**.
 
 > **Estafet ke Teknisi:** tugasnya ada di **Layanan Lapangan ▸ Tugas**. Tombol **Navigasi** membuka peta ke alamat pelanggan.
 
@@ -38,8 +38,9 @@ Sampai di sana ia tidak tahu alat yang mana, dan kabel penggantinya tertinggal. 
 ## 5. Aturan & Guardrail di Balik Layar
 
 - **Tidak bisa ditandai selesai tanpa tanda tangan pelanggan**, dan isian wajib di lembar kerja harus lengkap.
-- **Tiket ditutup oleh orang, bukan otomatis.** Itu memberi kesempatan memastikan pelanggannya puas.
-- **Jawaban berpilihan harus sama persis** dengan pilihan yang tertulis di lembar kerja.
+- **Laporan kerja dan tiket diselesaikan oleh orang, bukan otomatis.** Itu memberi kesempatan memastikan pelanggannya puas.
+- **Isian lembar kerja diperiksa jenisnya.** Angka harus angka, dan pilihan hanya yang tersedia.
+- **Lembar kerja terkunci setelah tugasnya selesai,** supaya sama dengan yang ditandatangani pelanggan.
 - **Tiket dan tugasnya tetap terhubung.** Dari tugasnya, tiket asalnya bisa dibuka lagi.
 
 ## 6. Jebakan Umum & Rencana Darurat (Fallback)
@@ -48,9 +49,9 @@ Sampai di sana ia tidak tahu alat yang mana, dan kabel penggantinya tertinggal. 
 |---|---|---|
 | Teknisi tidak melihat tugasnya | **Petugas** masih nama Anda | Ganti ke nama teknisinya |
 | **Tandai Selesai** ditolak | Tanda tangan atau lembar kerja belum lengkap | Lengkapi yang disebut di pesannya |
-| "Pilihan tidak valid" | Jawabannya diketik berbeda dari pilihannya | Ketik persis seperti pilihan yang tertulis |
+| Lembar kerja tidak bisa diubah | Tugasnya sudah ditandai selesai | Buka lagi tugasnya, perbaiki, lalu selesaikan lagi. Laporan di tiket ikut diperbarui |
 | Pelanggan tidak ada di tempat | Jadwal tidak dikonfirmasi | Telepon sehari sebelumnya, lalu ubah jadwalnya di tugas yang sama |
-| Alatnya harus dibawa pulang | Tidak bisa diperbaiki di lokasi | Tulis di lembar kerja, lalu lanjutkan sebagai perbaikan di bengkel |
+| Alatnya harus dibawa pulang | Tidak bisa diperbaiki di lokasi | Tulis di lembar kerja, lalu klik **Minta Perbaikan** di tiketnya |
 | Tiket tidak bisa dibuka | Akun Anda bukan Agen Layanan Pelanggan | Minta agen layanan membuat tugasnya |
 
 ## 7. Checklist Selesai dengan Benar
@@ -58,4 +59,4 @@ Sampai di sana ia tidak tahu alat yang mana, dan kabel penggantinya tertinggal. 
 - [ ] Nama alat, nomor seri, dan gejalanya ada di deskripsi.
 - [ ] **Petugas** dan jadwalnya sudah terisi sebelum hari kunjungan.
 - [ ] Tugasnya selesai dan ditandatangani pelanggan.
-- [ ] Tiketnya sudah ditutup setelah pelanggan dikabari.
+- [ ] Laporan kerjanya sudah dikirim ke pelanggan, dan tiketnya ditutup.

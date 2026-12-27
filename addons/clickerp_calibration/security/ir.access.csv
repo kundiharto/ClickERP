@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_calibration_category_quality,Manajer Mutu mengatur kalibrasi per kategori,maintenance.equipment.category,clickerp_quality.group_quality_manager,ru,
+access_calibration_request_quality,Petugas mutu menjadwalkan kalibrasi alat standar,maintenance.request,clickerp_quality.group_quality_user,cru,"[('maintenance_type', '=', 'preventive'), ('equipment_id.needs_calibration', '=', True)]"

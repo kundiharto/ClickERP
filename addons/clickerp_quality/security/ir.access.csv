@@ -31,3 +31,6 @@ access_quality_fail_wizard_user,quality.fail.wizard.user,clickerp.quality.fail.w
 access_quality_fail_line_stock,quality.fail.line.stock,clickerp.quality.fail.wizard.line,stock.group_stock_user,crud,
 access_quality_fail_line_mrp,quality.fail.line.mrp,clickerp.quality.fail.wizard.line,mrp.group_mrp_user,crud,
 access_quality_fail_line_user,quality.fail.line.user,clickerp.quality.fail.wizard.line,group_quality_user,crud,
+access_quality_pass_wizard_stock,quality.pass.wizard.stock,clickerp.quality.pass.wizard,stock.group_stock_user,crud,
+access_quality_pass_wizard_mrp,quality.pass.wizard.mrp,clickerp.quality.pass.wizard,mrp.group_mrp_user,crud,
+access_quality_pass_wizard_user,quality.pass.wizard.user,clickerp.quality.pass.wizard,group_quality_user,crud,

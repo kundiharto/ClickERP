@@ -239,6 +239,13 @@
     "url": "https://kundiharto.github.io/ClickERP/aplikasi/barcode/"
    }
   },
+  "clickerp_calibration": {
+   "name": "Kalibrasi Alat Standar",
+   "chapter": {
+    "title": "Mutu",
+    "url": "https://kundiharto.github.io/ClickERP/aplikasi/mutu/"
+   }
+  },
   "clickerp_currency_rate": {
    "name": "Kurs Otomatis",
    "chapter": {
@@ -318,6 +325,13 @@
   },
   "clickerp_helpdesk": {
    "name": "Helpdesk",
+   "chapter": {
+    "title": "Helpdesk",
+    "url": "https://kundiharto.github.io/ClickERP/aplikasi/helpdesk/"
+   }
+  },
+  "clickerp_helpdesk_repair": {
+   "name": "Perbaikan dari Tiket",
    "chapter": {
     "title": "Helpdesk",
     "url": "https://kundiharto.github.io/ClickERP/aplikasi/helpdesk/"
@@ -2192,7 +2206,7 @@
      "FRIC-TKT-02"
     ]
    },
-   "searchable_text": "ads l1 03 terima keluhan alat balas dan tutup sebelum target waktu masuk dari beberapa saluran mudah terlewat bila tidak ada penanggung jawab tenggat setiap punya dibalas satu tempat lalu ditutup dengan jejak yang jelas admin sales cs teknisi qc kalibrasi b2b industri komplain tiket helpdesk sla saya semua clickerp stock barang garansi dikerjakan oleh atau layanan pelanggan dibantu untuk hasil ukur penjualan berujung pembelian dipakai saat mengeluhkan menanyakan harus sudah tim waktunya akhir tertutup balasan tercatat laboratorium mengeluh timbangannya bergeser pesannya ke ponsel seorang sedang di jalan ia berniat meneruskannya nanti sore dua hari kemudian menelepon lagi nada berbeda pun kantor tahu itu 1 buka kartu bertanda gagal melewati 2 buat latihan kosongkan supaya email terkirim siapa 3 tiketnya setelah selesai daftar klik baru tulis keluhannya sebagai subjek misalnya timbangan 0 g pilih timnya ketik nomor seri alatnya produk garansinya terisi sendiri serinya isi pelanggannya pengiriman simpan periksa disimpan jawabnya masih kosong 4 lewat kirim pesan riwayat catatan boleh dibaca pakai log 5 setuju masalahnya estafet diperiksa ganti orang muncul pekerjaan milik tenggatnya berubah dihitung dalam jam kerja sabtu langsung terlambat minggu dibagi otomatis diatur begitu anda tetap menggantinya menutup mencatat hasilnya tab menulis berhasil sesudahnya hilang tertulis ikut menerima hanya terlihat karyawan terjadi penyebab dilakukan sama mengirim kali menghubungi gabungkan riwayatnya menjadi ditemukan salah barangnya dikirim tanpa labelnya belum diketahui masa pesanan maupun data tanyakan bulan memakai aturan cocok sepakati tanggalnya pasang aktivitas permintaan ingin mengganti jadikan peluang melanjutkan tetapi perbaikannya tuntas pindahkan tahapnya kembali berada tahap terakhir"
+   "searchable_text": "ads l1 03 terima keluhan alat balas dan tutup sebelum target waktu masuk dari beberapa saluran mudah terlewat bila tidak ada penanggung jawab tenggat setiap punya dibalas satu tempat lalu ditutup dengan jejak yang jelas admin sales cs teknisi qc kalibrasi b2b industri komplain tiket helpdesk sla saya semua clickerp stock barang garansi dikerjakan oleh atau layanan pelanggan dibantu untuk hasil ukur penjualan berujung pembelian dipakai saat mengeluhkan menanyakan harus sudah tim waktunya akhir tertutup balasan tercatat laboratorium mengeluh timbangannya bergeser pesannya ke ponsel seorang sedang di jalan ia berniat meneruskannya nanti sore dua hari kemudian menelepon lagi nada berbeda pun kantor tahu itu 1 buka kartu bertanda gagal melewati 2 buat latihan kosongkan supaya email terkirim siapa 3 tiketnya setelah selesai daftar klik baru tulis keluhannya sebagai subjek misalnya timbangan 0 g pilih timnya ketik nomor seri alatnya produk garansinya terisi sendiri serinya isi pelanggannya pengiriman simpan periksa disimpan jawabnya masih kosong 4 lewat kirim pesan riwayat catatan boleh dibaca pakai log 5 setuju masalahnya estafet diperiksa ganti orang muncul pekerjaan milik tenggatnya berubah dihitung dalam jam kerja sabtu langsung terlambat minggu dibagi otomatis diatur begitu anda tetap menggantinya menutup mencatat hasilnya tab menulis berhasil sesudahnya beserta lamanya dibatalkan ditulis bisa diubah tertulis ikut menerima hanya terlihat karyawan terjadi penyebab dilakukan sama mengirim kali menghubungi gabungkan riwayatnya menjadi ditemukan salah barangnya dikirim tanpa labelnya belum diketahui masa pesanan maupun data tanyakan bulan memakai aturan cocok sepakati tanggalnya pasang aktivitas permintaan ingin mengganti jadikan peluang melanjutkan tetapi perbaikannya tuntas pindahkan tahapnya kembali berada tahap terakhir"
   },
   {
    "id": "ADS-L2-01",
@@ -2403,11 +2417,10 @@
     "current_step_count": 8,
     "automation_potential": "partial",
     "friction_refs": [
-     "FRIC-FSM-01",
      "FRIC-FSM-02"
     ]
    },
-   "searchable_text": "ads l2 03 kirim teknisi ke lokasi pelanggan dari tiket keluhan butuh keterangan lengkap dan bukti pekerjaan selesai buat tugas lapangan tiketnya tunjuk jadwalnya lalu tutup setelah ada tanda tangan admin sales cs qc kalibrasi b2b industri kunjungan lembar kerja layanan helpdesk saya clickerp field service dikerjakan oleh agen dibantu yang berangkat memegang pelanggannya dipakai saat tidak bisa diselesaikan lewat telepon atau chat harus sudah dengan nama benar hasil akhir ditandatangani ditutup mengeluh alat ukurnya menampilkan angka loncat hanya pesan tolong cek di pabrik a sampai sana ia tahu mana kabel penggantinya tertinggal menunggu kedua 1 buka satu lihat letak tombol 2 pilih 3 tab material lengkapi deskripsinya nomor seri gejala apa dicoba klik tugasnya terbuka judulnya ganti petugas menjadi awalnya tertulis adalah anda 4 isi jadwal mulai periksa alamat 5 mengklik timer bekerja mengisi barang terpakai 6 meminta layar penandatangannya 7 tandai 8 membuka lagi mengabari estafet navigasi peta kembali baca saran untuk bila biaya teruskan ditandai tanpa isian wajib orang bukan otomatis itu memberi kesempatan memastikan puas jawaban berpilihan sama persis pilihan tetap terhubung asalnya dibuka terjadi penyebab dilakukan melihat masih teknisinya ditolak belum disebut pesannya valid jawabannya diketik berbeda pilihannya ketik seperti tempat dikonfirmasi sehari sebelumnya ubah alatnya dibawa pulang diperbaiki tulis lanjutkan sebagai perbaikan bengkel akun minta membuat gejalanya deskripsi terisi sebelum hari dikabari"
+   "searchable_text": "ads l2 03 kirim teknisi ke lokasi pelanggan dari tiket keluhan butuh keterangan lengkap dan bukti pekerjaan selesai buat tugas lapangan tiketnya tunjuk jadwalnya lalu tutup setelah ada tanda tangan admin sales cs qc kalibrasi b2b industri kunjungan lembar kerja layanan helpdesk saya clickerp field service dikerjakan oleh agen dibantu yang berangkat memegang pelanggannya dipakai saat tidak bisa diselesaikan lewat telepon atau chat harus sudah dengan nama benar hasil akhir ditandatangani ditutup mengeluh alat ukurnya menampilkan angka loncat hanya pesan tolong cek di pabrik a sampai sana ia tahu mana kabel penggantinya tertinggal menunggu kedua 1 buka satu lihat letak tombol 2 pilih 3 tab material lengkapi deskripsinya nomor seri gejala apa dicoba klik tugasnya terbuka judulnya ganti petugas menjadi awalnya tertulis adalah anda 4 isi jadwal mulai periksa alamat 5 mengklik timer bekerja mengisi barang terpakai pilihan ya tinggal diketuk 6 meminta layar penandatangannya 7 tandai mendapat aktivitas laporan pdf nya terlampir 8 membuka memeriksa emailnya mengirim itu estafet navigasi peta kembali baca saran untuk bila biaya teruskan ditandai tanpa isian wajib orang bukan otomatis memberi kesempatan memastikan puas diperiksa jenisnya tersedia terkunci supaya sama tetap terhubung asalnya dibuka lagi terjadi penyebab dilakukan melihat masih teknisinya ditolak belum disebut pesannya diubah perbaiki selesaikan ikut diperbarui tempat dikonfirmasi sehari sebelumnya ubah alatnya dibawa pulang diperbaiki tulis minta perbaikan akun membuat gejalanya deskripsi terisi sebelum hari kerjanya dikirim"
   },
   {
    "id": "ADS-L3-01",
@@ -2483,7 +2496,7 @@
   {
    "id": "ADS-L3-02",
    "title": "Alat pelanggan rusak: cek garansi lalu buka perbaikan",
-   "summary": "Ketik nomor serinya di tiket untuk melihat garansinya, lalu buka order perbaikan dengan data yang benar.",
+   "summary": "Ketik nomor serinya di tiket untuk melihat garansinya, lalu minta perbaikan ke Gudang tanpa mengetik ulang.",
    "problem": "Pelanggan mengaku masih garansi, tetapi admin harus mencari faktur dan nomor seri untuk memastikannya.",
    "primary_role": "admin-sales-cs",
    "related_roles": [
@@ -2497,6 +2510,7 @@
    "modules": [
     "clickerp_helpdesk",
     "clickerp_helpdesk_stock",
+    "clickerp_helpdesk_repair",
     "repair"
    ],
    "tags": [
@@ -2549,15 +2563,14 @@
     }
    ],
    "friction": {
-    "friction_level": "moderate",
+    "friction_level": "smooth",
     "current_step_count": 7,
     "automation_potential": "partial",
     "friction_refs": [
-     "FRIC-RPR-01",
      "FRIC-RPR-02"
     ]
    },
-   "searchable_text": "ads l3 02 alat pelanggan rusak cek garansi lalu buka perbaikan mengaku masih tetapi admin harus mencari faktur dan nomor seri untuk memastikannya ketik serinya di tiket melihat garansinya order dengan data yang benar sales cs teknisi qc kalibrasi gudang logistik finance ar ap tax klaim helpdesk saya inventaris produk lot penjualan penawaran clickerp stock repair barang peran tugasnya alur ini agen layanan mencatat keluhan sebagai membaca menawarkan luar staf menerima membuat akuntan menagih dipakai saat melaporkan meminta hasil akhirnya ada satu keputusan punya bukti menelepon alatnya mati menurutnya ia hanya menyebut nama perkiraan bulan beli per karena lama diiyakan saja padahal itu dibeli dua tahun 1 minta menyiapkan berseri sudah dikirim ke contoh 2 cari 3 lanjutkan akun sesuai perannya tidak bisa mengerjakan seluruh menu tampil bila administrator menyalakan pengaturan buat labelnya tulis gejalanya sejak kapan terbaca klik pilih dari pengiriman baca sampai dasar hitungan tanggal kirim sumber masa estafet sampaikan tiba baru isi 4 centang bergaransi tiketnya menulis konfirmasi 5 setelah selesai catat suku cadang selesaikan 6 biasa berisi jasa cadangnya mintalah persetujuan sebelum dikerjakan keuangan disetujui ditagih seperti pesanan 7 kabari tutup dihitung dibuat jadi berubah selama tetap diisi orang saling terhubung lain harga adalah urusan terjadi penyebab dilakukan ditemukan tanpa cocokkan tanggalnya tertulis belum diketahui tercatat maupun tanyakan quote atau invoice ditolak tombolnya berhak penawarannya jendela peringatan menyelesaikan terpakai periksa jumlah lagi tempat atas perlakukan berbayar beserta hitungannya memuat sama label"
+   "searchable_text": "ads l3 02 alat pelanggan rusak cek garansi lalu buka perbaikan mengaku masih tetapi admin harus mencari faktur dan nomor seri untuk memastikannya ketik serinya di tiket melihat garansinya minta ke gudang tanpa mengetik ulang sales cs teknisi qc kalibrasi logistik finance ar ap tax klaim helpdesk saya order inventaris produk lot penjualan penawaran clickerp stock repair barang dari peran tugasnya alur ini agen layanan mencatat keluhan sebagai membaca meminta manajer mengubah bila ada alasan khusus menawarkan luar staf menerima mengerjakan perbaikannya akuntan menagih dipakai saat melaporkan hasil akhirnya satu dengan keputusan yang punya bukti menelepon alatnya mati menurutnya ia hanya menyebut nama perkiraan bulan beli per karena lama diiyakan saja padahal itu dibeli dua tahun 1 menyiapkan berseri sudah dikirim contoh 2 cari 3 lanjutkan akun sesuai perannya tidak bisa seluruh menu tampil administrator menyalakan pengaturan buat labelnya tulis gejalanya sejak kapan terbaca klik pilih pengiriman baca sampai dasar hitungan tanggal kirim sumber masa periksa keluhannya tertulis berbayar kabari sebelum estafet daftar lengkap lampirannya 4 tiba ordernya cocokkan label konfirmasi 5 setelah selesai catat suku cadang selesaikan 6 biasa berisi jasa cadangnya mintalah persetujuan dikerjakan keuangan disetujui ditagih seperti pesanan 7 anda mendapat aktivitas tiketnya tutup dihitung dibuat jadi berubah selama mengikuti diganti maupun mengubahnya lewat ubah alasannya wajib ditulis berjalan mengklik kali membuat kedua harga adalah urusan terjadi penyebab dilakukan ditemukan tanggalnya belum diketahui tercatat data tanyakan isi quote atau invoice ditolak tombolnya berhak penawarannya jendela peringatan menyelesaikan terpakai jumlah lagi segera datanya buktinya tempat lain atas perlakukan menulis beserta hitungannya sama"
   },
   {
    "id": "ADS-L4-01",
@@ -2624,11 +2637,10 @@
     "current_step_count": 8,
     "automation_potential": "partial",
     "friction_refs": [
-     "FRIC-SLA-01",
      "FRIC-SLA-02"
     ]
    },
-   "searchable_text": "ads l4 01 cari penyebab tiket terlambat dari analisis sla keluhan sering lewat target tetapi tidak jelas tahap mana dan jenis apa yang paling lambat temukan orang melewati lalu putuskan diperbaiki admin sales cs manajer direksi teknisi qc kalibrasi helpdesk pelaporan status clickerp peran tugasnya di alur ini layanan membaca memutuskan perbaikannya agen menjelaskan sebab gagal menjawab bila keterlambatannya pengerjaan dipakai saat evaluasi bulanan atau ketika pelanggan mulai menagih hasil akhirnya satu utama perbaikan pemiliknya empat sepuluh tim diminta lebih cepat bulan berikutnya angkanya sama saja setelah dipilah kebanyakan alat rusak dalam beberapa jam tiketnya menunggu suku cadang berhari hari meminta akan mengubah pun 1 buka pasang saringan 2 pecah datanya menurut tipe seperti langkah 3 jumlahnya banyak data klik pengukuran centang hitung bandingkan kolom berhasil pilih kebijakan untuk melihat lagi nama timnya kelompok kustom 4 ulangi dengan penanggung jawab prioritas jauh lain 5 hingga respons pertama ditutup jumlah semua jadi bagi dulu lama berarti hambatannya bukan 6 membuka daftar baca lima sampai catat ditunggu estafet ke kirim tanyakan siapa salah 7 tetapkan pemilik tanggalnya misalnya stok 8 bisa punya mendesak juga terkena bawahnya besar daripada tenggat memakai kerja sedangkan kalender keduanya dibandingkan langsung waktu ikut dihitung isi sebelum menyimpulkan setiap ada laporan bacanya riwayat hanya terjadi dilakukan jamnya puluhan ribu rata tampilkan banyaknya diisi asal minta mengisinya benar sebulan baru dianalisis ia memegang sulit tanpa targetnya selalu sesuai kemampuan bahas ubah sebabnya diketahui supaya bagus sudah diambil dugaan tanggal"
+   "searchable_text": "ads l4 01 cari penyebab tiket terlambat dari analisis sla keluhan sering lewat target tetapi tidak jelas tahap mana dan jenis apa yang paling lambat temukan orang melewati lalu putuskan diperbaiki admin sales cs manajer direksi teknisi qc kalibrasi helpdesk pelaporan status clickerp peran tugasnya di alur ini layanan membaca memutuskan perbaikannya agen menjelaskan sebab gagal menjawab bila keterlambatannya pengerjaan dipakai saat evaluasi bulanan atau ketika pelanggan mulai menagih hasil akhirnya satu utama perbaikan pemiliknya empat sepuluh tim diminta lebih cepat bulan berikutnya angkanya sama saja setelah dipilah kebanyakan alat rusak dalam beberapa jam tiketnya menunggu suku cadang berhari hari meminta akan mengubah pun 1 buka pasang saringan 2 pecah datanya menurut tipe seperti langkah 3 jumlahnya banyak data klik pengukuran centang hitung hingga tercapai bandingkan kolom berhasil seberapa lama pilih kebijakan untuk melihat lagi nama timnya kelompok kustom 4 ulangi dengan penanggung jawab prioritas jauh lain 5 respons pertama ditutup jumlah semua jadi bagi dulu berarti hambatannya bukan 6 membuka daftar baca lima sampai catat ditunggu estafet ke kirim tanyakan siapa salah 7 tetapkan pemilik tanggalnya misalnya stok 8 bisa punya mendesak juga terkena bawahnya besar daripada ikut dihitung lamanya adalah rata belum dibatalkan sendiri menaikkan tenggat memakai kerja sedangkan kalender keduanya dibandingkan langsung waktu isi sebelum menyimpulkan setiap ada laporan bacanya riwayat hanya terjadi dilakukan jamnya puluhan ribu tampilkan banyaknya diisi asal minta mengisinya benar sebulan baru dianalisis ia memegang sulit tanpa targetnya selalu sesuai kemampuan bahas ubah sebabnya diketahui supaya bagus sudah diambil dugaan tanggal"
   },
   {
    "id": "FIN-L1-01",
@@ -4126,7 +4138,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Penerimaan berstatus Siap dengan jumlah lebih dari satu unit.",
-   "last_verified_at": "2026-12-26",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Inventaris ▸ Operasi ▸ Transfer ▸ Penerimaan",
     "Barcode"
@@ -4499,7 +4511,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Mutu ▸ Kontrol ▸ Pemeriksaan Mutu, dengan saringan Belum Diperiksa.",
-   "last_verified_at": "2026-12-26",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Inventaris ▸ Operasi ▸ Transfer ▸ Penerimaan",
     "Mutu ▸ Kontrol ▸ Pemeriksaan Mutu",
@@ -4520,14 +4532,12 @@
     }
    ],
    "friction": {
-    "friction_level": "moderate",
+    "friction_level": "smooth",
     "current_step_count": 7,
     "automation_potential": "partial",
-    "friction_refs": [
-     "FRIC-QC-02"
-    ]
+    "friction_refs": []
    },
-   "searchable_text": "qck l1 01 periksa alat datang sebelum masuk stok penerimaan tidak bisa divalidasi karena pemeriksaan mutu wajib belum diisi sementara barang sudah ditunggu sales isi hasil langsung dari penerimaannya dan pisahkan unit yang gagal ke karantina supaya terjual teknisi qc kalibrasi gudang logistik purchasing sourcing uji inventaris operasi transfer kontrol peringatan clickerp quality stock dikerjakan oleh atau staf memeriksa dibantu pembelian bila barangnya perlu diklaim pemasok dipakai saat harus ada berstatus siap akhir baik menunggu alatnya hari ini menekan validasi tetapi ditolak wajibnya tergoda seseorang mengklik lulus tanpa menyalakan seminggu kemudian pelanggan mengembalikannya layarnya mati 1 buka daftarnya menampilkan diperiksa 2 satu baris baca instruksinya jangan pada bukan milik latihan anda di lalu klik tertunda atas halamannya lakukan ujinya tulis temuannya kolom catatan pemeriksa 3 ulangi sampai semua selesai 4 kembali tab samakan kuantitas dengan jumlah benar 5 6 jendela terbuka masukkan 7 tombol lengkapi masalahnya selagi masih tangan juga terkumpul odoo action alert estafet kirim nomor mutunya foto kerusakannya segera dihubungi menahan hasilnya pesannya menyebut mana tertinggal terhitung jual sisanya seperti biasa jadi rusak semuanya dibuat sendiri ukur luar toleransi diluluskan meminta fotonya melepas hanya manajer begitu mengubah menjadi terjadi penyebab dilakukan terlewat selesaikan salah terburu buru pemeriksaannya ulang sepuluh mewakili sembilan tetap sedang untuk biarkan meluluskan ternyata pertama keliru minta melepasnya disimpan terpisah secara fisik diberi tanda setiap punya penjelasan"
+   "searchable_text": "qck l1 01 periksa alat datang sebelum masuk stok penerimaan tidak bisa divalidasi karena pemeriksaan mutu wajib belum diisi sementara barang sudah ditunggu sales isi hasil langsung dari penerimaannya dan pisahkan unit yang gagal ke karantina supaya terjual teknisi qc kalibrasi gudang logistik purchasing sourcing uji inventaris operasi transfer kontrol peringatan clickerp quality stock dikerjakan oleh atau staf memeriksa dibantu pembelian bila barangnya perlu diklaim pemasok dipakai saat harus ada berstatus siap akhir baik menunggu alatnya hari ini menekan validasi tetapi ditolak wajibnya tergoda seseorang mengklik lulus tanpa menyalakan seminggu kemudian pelanggan mengembalikannya layarnya mati 1 buka daftarnya menampilkan diperiksa 2 satu baris baca instruksinya jangan pada bukan milik latihan anda di lalu klik tertunda atas halamannya tampil tabel per ikuti cara mengukur 20 berseri help l3 02 lanjutkan langkah 4 lakukan ujinya tulis temuannya kolom catatan pemeriksa 3 ulangi sampai semua selesai kembali tab samakan kuantitas dengan jumlah benar 5 6 jendela terbuka masukkan 7 tombol lengkapi masalahnya selagi masih tangan juga terkumpul odoo action alert estafet kirim nomor mutunya foto kerusakannya segera dihubungi menahan hasilnya pesannya menyebut mana tertinggal terhitung jual sisanya seperti biasa jadi rusak semuanya dibuat sendiri ukur luar toleransi diluluskan meminta fotonya melepas hanya manajer begitu mengubah menjadi terjadi penyebab dilakukan terlewat selesaikan salah terburu buru pemeriksaannya ulang sepuluh mewakili sembilan tetap itu saja sedang untuk biarkan meluluskan ternyata pertama keliru minta melepasnya disimpan terpisah secara fisik diberi tanda setiap punya penjelasan"
   },
   {
    "id": "QCK-L2-01",
@@ -4594,14 +4604,12 @@
     }
    ],
    "friction": {
-    "friction_level": "moderate",
+    "friction_level": "smooth",
     "current_step_count": 7,
     "automation_potential": "partial",
-    "friction_refs": [
-     "FRIC-QC-02"
-    ]
+    "friction_refs": []
    },
-   "searchable_text": "qck l2 01 siapkan titik pemeriksaan untuk kategori alat ukur tertentu tidak semua barang perlu diuji butuh uji bertoleransi sedangkan aksesori cukup dilihat buat satu jenis dan pastikan produk yang kena sesuai agar ada lolos tanpa diperiksa teknisi qc kalibrasi gudang logistik produksi perakitan kontrol toleransi mutu penerimaan konfigurasi clickerp quality dikerjakan oleh manajer dibantu menjalankan ujinya menerima barangnya dipakai saat diukur lain harus sudah nilai acuan dari datasheet serta pembandingnya hasil akhir setiap itu tertahan sampai ukurnya masuk pressure gauge datang bersama lima puluh kabel kabelnya dihitung tetapi nya dibandingkan dengan hanya menanyakan lulus atau gagal mengklik setelah melihat bentuknya sebulan kemudian pelanggan mengembalikan pembacaannya meleset 1 buka lalu fisik kelengkapan nomor seri 2 baca daftar klik di atas formulirnya mana saja 3 bandingkan fungsi sebelum kirim perhatikan tipe operasi stok jangan mengubahnya baru beri judul menyebut misalnya tekanan 10 bar pilih pengukuran isi batas bawah satuan memeriksa order pengiriman 4 induknya bawahnya ikut 5 biarkan wajib tercentang tulis cara mengujinya petunjuk 6 jumlah bila tertulis ini berlaku kategorinya belum terpilih 7 coba sungguhan berikutnya pemeriksaannya muncul estafet ke tahu berapa toleransinya ia mengisi konfirmasi kabari bahwa akan supaya jadwal kirimnya memperhitungkan waktu luar bisa diluluskan menandainya menahan transfernya tombol validasi menyebutkan dilakukan induk mencakup memilih digital sebaliknya mengenai divalidasi walau disiapkan titiknya dibuat diklik membuat mengerjakan terjadi penyebab alatnya produknya dipilih memastikan tambahkan periksa terlanjur baut kosong juga memuat lebih pernah batasnya ditolak besar daripada angkanya bukan selisihnya 20 unit per dalam transfer ikuti berisi berseri tiap help l3 02 impor diterima tahan catat minta tindakan berasal dimaksud peringatan tampil memunculkan"
+   "searchable_text": "qck l2 01 siapkan titik pemeriksaan untuk kategori alat ukur tertentu tidak semua barang perlu diuji butuh uji bertoleransi sedangkan aksesori cukup dilihat buat satu jenis dan pastikan produk yang kena sesuai agar ada lolos tanpa diperiksa teknisi qc kalibrasi gudang logistik produksi perakitan kontrol toleransi mutu penerimaan konfigurasi clickerp quality dikerjakan oleh manajer dibantu menjalankan ujinya menerima barangnya dipakai saat diukur lain harus sudah nilai acuan dari datasheet serta pembandingnya hasil akhir setiap itu tertahan sampai ukurnya masuk pressure gauge datang bersama lima puluh kabel kabelnya dihitung tetapi nya dibandingkan dengan hanya menanyakan lulus atau gagal mengklik setelah melihat bentuknya sebulan kemudian pelanggan mengembalikan pembacaannya meleset 1 buka lalu fisik kelengkapan nomor seri 2 baca daftar klik di atas formulirnya mana saja 3 bandingkan fungsi sebelum kirim perhatikan tipe operasi stok jangan mengubahnya baru beri judul menyebut misalnya tekanan 10 bar pilih pengukuran isi batas bawah satuan memeriksa order pengiriman bila tiap unit punya sendiri ganti cara menjadi lot 4 induknya bawahnya ikut 5 biarkan wajib tercentang tulis mengujinya petunjuk 6 jumlah tertulis ini berlaku kategorinya belum terpilih 7 coba sungguhan berikutnya pemeriksaannya muncul estafet ke tahu berapa toleransinya ia mengisi konfirmasi kabari bahwa akan supaya jadwal kirimnya memperhitungkan waktu luar bisa diluluskan menandainya menahan transfernya tombol validasi menyebutkan dilakukan induk mencakup memilih digital sebaliknya mengenai divalidasi walau disiapkan titiknya dibuat diklik membuat mengerjakan terjadi penyebab alatnya produknya dipilih memastikan tambahkan periksa terlanjur baut kosong juga memuat lebih pernah batasnya ditolak besar daripada angkanya bukan selisihnya 20 masih sekali per ikuti berisi berseri help l3 02 impor diterima tahan catat minta tindakan berasal dimaksud peringatan tampil memunculkan"
   },
   {
    "id": "QCK-L3-01",
@@ -4693,7 +4701,7 @@
   {
    "id": "QCK-L3-02",
    "title": "Satu penerimaan berisi 20 unit berseri dan tiap unit harus diukur",
-   "summary": "Ukur setiap unit berseri dalam satu penerimaan dan simpan hasilnya per nomor seri, walau sistem hanya membuat satu pemeriksaan.",
+   "summary": "Ukur semua unit dalam satu tabel: pindai nomor serinya, ketik hasilnya, lalu luluskan yang memenuhi batas sekaligus.",
    "problem": "Hasil ukur harus bisa ditelusuri per nomor seri, bukan satu angka untuk seluruh kiriman.",
    "primary_role": "teknisi-qc",
    "related_roles": [
@@ -4719,7 +4727,7 @@
     "stock.group_stock_user"
    ],
    "status": "verified",
-   "feature_status": "partial",
+   "feature_status": "active",
    "availability": "ready",
    "review_state": "current",
    "review_reasons": [],
@@ -4755,14 +4763,12 @@
     }
    ],
    "friction": {
-    "friction_level": "high_friction",
+    "friction_level": "smooth",
     "current_step_count": 6,
     "automation_potential": "partial",
-    "friction_refs": [
-     "FRIC-QC-02"
-    ]
+    "friction_refs": []
    },
-   "searchable_text": "qck l3 02 satu penerimaan berisi 20 unit berseri dan tiap harus diukur hasil ukur bisa ditelusuri per nomor seri bukan angka untuk seluruh kiriman setiap dalam simpan hasilnya walau sistem hanya membuat pemeriksaan teknisi qc kalibrasi gudang logistik uji sertifikat inventaris operasi transfer mutu kontrol clickerp quality stock dikerjakan oleh yang mengukur staf menerima dipakai saat banyak punya sendiri sudah ada pelacakan menyala produknya akhir dicari lewat serinya dua puluh alat datang pelanggan meminta ia beli rata menulis angkanya di kertas mengetik tiga bulan kemudian kertasnya hilang 1 pilih produk dilacak dengan buat sampai lima 2 isi lalu ikuti langkah bawah 3 jadikan gagal supaya terlihat bagaimana dipisahkan buka penerimaannya semua sebelum pengukuran dimulai berurutan dibuat sekaligus estafet ke beri tahu jangan klik validasi dulu itu lot serial pertama konfirmasi baru berikutnya sama berbeda 4 ulangi urutkan menurut tidak terlewat 5 cocokkan jumlah sebutkan 6 bila jendela barang masukkan karantina berapa pun unitnya sisanya ditambahkan menghitung apakah ditahan masih menunggu jadi adalah satunya pengaman dipilih sehingga masuk tepat menyimpang terjadi penyebab dilakukan belum diisi minta mengisinya isian tampil sekali pelacakannya dinyalakan administrator menyalakannya pengaturan waktunya cukup terlalu sepakati sampel manajer tulis kesepakatannya catatan terlanjur dicatat salah tertukar periksa ulang catat atau sampelnya disepakati tertulis memuat ukurnya benar"
+   "searchable_text": "qck l3 02 satu penerimaan berisi 20 unit berseri dan tiap harus diukur hasil ukur bisa ditelusuri per nomor seri bukan angka untuk seluruh kiriman semua dalam tabel pindai serinya ketik hasilnya lalu luluskan yang memenuhi batas sekaligus teknisi qc kalibrasi gudang logistik uji sertifikat inventaris operasi transfer mutu kontrol pemeriksaan clickerp quality stock dikerjakan oleh mengukur staf menerima dipakai saat banyak punya sendiri sudah ada produknya dilacak dengan cara memeriksa di titik kontrolnya setiap atau lot akhir dicari lewat dua puluh alat datang pelanggan meminta ia beli rata menulis angkanya kertas hanya mengetik sistem tiga bulan kemudian kertasnya hilang 1 minta manajer mengatur pada produk 2 buat sampai lima isi ikuti langkah bawah 3 jadikan gagal supaya terlihat bagaimana dipisahkan buka penerimaannya sebelum pengukuran dimulai berurutan dibuat estafet ke beri tahu jangan klik validasi dulu itu tertunda tampil pertama ukurnya tekan enter ulangi berikutnya kursornya kembali kotak tanpa pemindai langsung kolom dari atas 4 lihat dibanding luar ulang bila memang menyimpang 5 konfirmasi lulus baca daftarnya tandai sebutkan 6 periksa jendela barang masukkan karantina barisnya mengikuti diisi ditahan pesannya menyebut tertinggal belum tidak ikut diluluskan ditandai menurut sehingga masuk tepat memilih sampel menentukan unitnya secara acak pilihannya berganti layarnya dibuka lagi terjadi penyebab dilakukan masih sekali tetap mengubah isian sama pelacakannya dinyalakan administrator menyalakannya pengaturan dipindai ditemukan labelnya berbeda cocokkan membetulkan waktunya cukup terlalu sebagian persentasenya terlanjur dicatat salah tertukar baris catat diperiksa benar mencari"
   },
   {
    "id": "QCK-L3-03",
@@ -4807,7 +4813,7 @@
   {
    "id": "QCK-L4-01",
    "title": "Jadwalkan kalibrasi ulang alat standar milik sendiri",
-   "summary": "Buat jadwal kalibrasi yang berulang sendiri dan pisahkan alat standar yang sudah lewat jadwal.",
+   "summary": "Jadwalkan kalibrasi dari satu daftar, dapat pengingat sebelum waktunya, dan pisahkan alat standar yang sudah lewat jadwal.",
    "problem": "Alat standar yang lewat jadwal kalibrasi membuat semua hasil uji diragukan.",
    "primary_role": "teknisi-qc",
    "related_roles": [
@@ -4818,6 +4824,7 @@
    "level": "L4",
    "category": "control_strategy",
    "modules": [
+    "clickerp_calibration",
     "maintenance"
    ],
    "tags": [
@@ -4832,17 +4839,31 @@
     "base.group_user"
    ],
    "status": "verified",
-   "feature_status": "partial",
+   "feature_status": "active",
    "availability": "ready",
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Empat alat standar bernomor seri STD di Maintenance ▸ Peralatan, dengan riwayat kalibrasi 2026.",
    "last_verified_at": "2026-12-27",
    "menu_paths": [
+    "Mutu ▸ Kontrol ▸ Alat Standar",
+    "Mutu ▸ Konfigurasi ▸ Aturan Kalibrasi",
     "Maintenance ▸ Peralatan",
     "Maintenance ▸ Maintenance ▸ Permintaan Maintenance"
    ],
    "deep_links": [
+    {
+     "label": "Buka Alat Standar",
+     "url": "/odoo/action-clickerp_calibration.action_standard_equipment",
+     "required_permissions": [
+      "clickerp_quality.group_quality_user",
+      "clickerp_roles.group_business_view",
+      "mrp.group_mrp_user",
+      "stock.group_stock_user"
+     ],
+     "menu_xmlid": "clickerp_calibration.menu_standard_equipment",
+     "action_xmlid": "clickerp_calibration.action_standard_equipment"
+    },
     {
      "label": "Buka Peralatan",
      "url": "/odoo/equipments",
@@ -4865,14 +4886,12 @@
     }
    ],
    "friction": {
-    "friction_level": "moderate",
-    "current_step_count": 8,
+    "friction_level": "smooth",
+    "current_step_count": 7,
     "automation_potential": "partial",
-    "friction_refs": [
-     "FRIC-MNT-01"
-    ]
+    "friction_refs": []
    },
-   "searchable_text": "qck l4 01 jadwalkan kalibrasi ulang alat standar milik sendiri yang lewat jadwal membuat semua hasil uji diragukan buat berulang dan pisahkan sudah teknisi qc produksi perakitan gudang logistik sertifikat maintenance peralatan permintaan peran tugasnya di alur ini mengirim menyimpan supervisor mengatur pekerjaan selama alatnya dikalibrasi menerima dipakai saat baru datang atau lama belum punya akhirnya setiap satu masih terbuka pelanggan menolak meminta kalibrator suhu sertifikatnya habis dua bulan sebelumnya diuji dalam itu harus diperiksa termasuk dikirim 1 buka lalu nomor serinya berawalan std 2 klik tombol atasnya untuk melihat riwayat kalibrasinya hapus saringan bila daftarnya kosong 3 berikutnya seperti langkah sampai 4 kumpulkan catat seri tanggal habisnya isi judulnya misalnya nama pilih tipe pencegahan terencana sekitar sebelum laboratorium butuh waktu centang 12 sesuai ketentuan selamanya juga petugas 5 baris bawah aktivitas pengingat diri minggu estafet ke kabari tidak ada supaya pengujian dijadwalkan sesudahnya 6 geser tahapnya proses simpan pengganti tempat kerja serahkan dengan kemasan aslinya minta lagi kembali 7 setelah lampirkan barunya baca hasilnya bukan hanya tanggalnya 8 ubah statusnya menjadi selesai terbentuk cocokkan pengingatnya dibuat dicentang dihitung dari mundur membatalkan menghentikan pengulangannya pemisahan dikerjakan orang tempel pindahkan meja mendaftarkan dilakukan manajer sdm administrator karena sama aset karyawan terjadi penyebab muncul tipenya perbaikan pengaturan benar memeriksa berhenti memakainya hari sejak bahas luar batas bergeser jangan periksa terakhir baik berkasnya terlampir"
+   "searchable_text": "qck l4 01 jadwalkan kalibrasi ulang alat standar milik sendiri yang lewat jadwal membuat semua hasil uji diragukan dari satu daftar dapat pengingat sebelum waktunya dan pisahkan sudah teknisi qc produksi perakitan gudang logistik sertifikat maintenance mutu kontrol konfigurasi aturan peralatan permintaan clickerp calibration peran tugasnya di alur ini mengirim menyimpan manajer menentukan kategori jarak hari pengingatnya supervisor mengatur pekerjaan selama alatnya dikalibrasi menerima dipakai saat baru datang atau lama belum punya akhirnya setiap masih terbuka pelanggan menolak meminta kalibrator suhu sertifikatnya habis dua bulan sebelumnya diuji dalam itu harus diperiksa termasuk dikirim 1 buka lihat kolom status 2 nomor serinya berawalan std klik tombol atasnya untuk melihat riwayatnya hapus saringan bila daftarnya kosong 3 buat berikutnya seperti langkah kumpulkan catat seri tanggal habisnya lalu pada dijadwalkan judul petugas pengulangannya terisi ganti terencana menjadi sekitar karena laboratorium butuh waktu simpan estafet ke kabari tidak ada supaya pengujian sesudahnya 4 mendekati permintaannya muncul saya sana 5 geser tahapnya proses pengganti tempat kerja serahkan dengan kemasan aslinya minta lagi kembali 6 setelah lampirkan barunya baca hasilnya bukan hanya tanggalnya 7 ubah statusnya selesai terbentuk cocokkan diingatkan adalah dicentang ingatkan mengaturnya bersama jumlah tampil insights memunculkan peringatan dipilih pemeriksaan keadaannya ikut tersimpan ujinya ditahan jadi tetap dipindahkan meja dihitung kalibrasinya mundur membatalkan menghentikan berstatus mendaftarkan dilakukan sdm administrator sama aset karyawan terjadi penyebab menu akun anda menjadwalkannya kategorinya menyalakannya dibuat tanpa berulang tipenya perbaikan diabaikan berhenti memakainya sejak bahas luar batas bergeser jangan periksa terakhir baik berkasnya terlampir"
   },
   {
    "id": "QCK-L4-02",
@@ -10001,11 +10020,10 @@
     "current_step_count": 16,
     "automation_potential": "partial",
     "friction_refs": [
-     "FRIC-KAL-01",
-     "FRIC-FSM-01"
+     "FRIC-KAL-01"
     ]
    },
-   "searchable_text": "e2e l4 02 kalibrasi tahunan alat pelanggan dari pengingat sampai faktur ulang adalah pendapatan berulang tetapi hari ini bergantung pada ingatan sales dan catatan terpisah yang dijual tahun lalu waktunya dikalibrasi lagi pengingatnya otomatis berjalan penawaran pengerjaan teknisi lintas peran admin cs b2b industri qc gudang logistik finance ar ap tax jasa lembar kerja otomasi pemasaran kampanye penjualan order layanan lapangan rute perbaikan keuangan akuntansi helpdesk tiket saya tugas clickerp marketing automation sale field service repair account penagihan tugasnya di alur manajer membuat satu kali staf menawarkan mengonfirmasi pesanannya agen untuk memilih jadwalnya mengerjakan mengisi meminta tanda tangan akuntan menagih mencatat pembayaran dipakai saat mendekati setahun sejak dibeli hasil akhirnya alatnya terkalibrasi kerjanya ditandatangani jasanya tertagih sebuah laboratorium membeli bulan januari sertifikatnya habis tepat sebelum audit mereka menjualnya sudah lupa menghubungi penyedia lain lebih dulu mengingatkan seharusnya tiap hilang tanpa ada sadar buat daftarkan beberapa pesanan lama dengan peserta supaya tidak perlu menunggu pakai produk daftar siapkan akun punya hak biasa bisa dibuat oleh pekerjaan terjadwal server latihan terjadwalnya dimatikan aktivitasnya akan muncul sendiri sekali saja 1 klik baru pilih target pemicu tanggal 2 sebagai kolom tanggalnya isi jeda 335 saring hanya dikonfirmasi 3 tab aktivitas tambahkan berisi tawarkan tenggat tujuh 4 mulai ke nya lewat estafet pemilik sekitar sebulan genap 5 buka periksa apakah itu memang 6 hubungi tanyakan dikerjakan tempat atau dikirim 7 kirim konfirmasi setelah disetujui bila diaktifkan tombol tampil anda mengklik minta menyetujui datanya kirimkan nomor nama serinya 8 tulis seri judulnya karena isian 9 10 ganti petugasnya berangkat 11 lokasi timer kerjakan kalibrasinya 12 kondisi dilakukan uji fungsinya 13 menandatangani layar tandai selesai tiketnya mendapat bahwa pekerjaannya masih terbuka 14 tutup 15 16 bayar uangnya masuk bengkel langkah selesaikan menjadi bukan pesan langsung memeriksa menghitung sertifikat sebenarnya tetap ditanyakan ditandai terisi bukti ditagih aslinya kedua jadi jangan milik stok kita mengubah jumlah terjadi penyebab pernah diingatkan dimulai barang membaca jenis menutup persempit saringan kampanyenya haknya orangnya merangkap administrator mencentang kartu juga orang salah menggantinya seperti dua diklik batalkan difakturkan diterima retur pengirimannya dibuka divalidasi lamanya nota kredit lulus diperbaiki biayanya ditutup hasilnya fakturnya lunas"
+   "searchable_text": "e2e l4 02 kalibrasi tahunan alat pelanggan dari pengingat sampai faktur ulang adalah pendapatan berulang tetapi hari ini bergantung pada ingatan sales dan catatan terpisah yang dijual tahun lalu waktunya dikalibrasi lagi pengingatnya otomatis berjalan penawaran pengerjaan teknisi lintas peran admin cs b2b industri qc gudang logistik finance ar ap tax jasa lembar kerja otomasi pemasaran kampanye penjualan order layanan lapangan rute perbaikan keuangan akuntansi helpdesk tiket saya tugas clickerp marketing automation sale field service repair account penagihan tugasnya di alur manajer membuat satu kali staf menawarkan mengonfirmasi pesanannya agen untuk memilih jadwalnya mengerjakan mengisi meminta tanda tangan akuntan menagih mencatat pembayaran dipakai saat mendekati setahun sejak dibeli hasil akhirnya alatnya terkalibrasi kerjanya ditandatangani jasanya tertagih sebuah laboratorium membeli bulan januari sertifikatnya habis tepat sebelum audit mereka menjualnya sudah lupa menghubungi penyedia lain lebih dulu mengingatkan seharusnya tiap hilang tanpa ada sadar buat daftarkan beberapa pesanan lama dengan peserta supaya tidak perlu menunggu pakai produk daftar siapkan akun punya hak biasa bisa dibuat oleh pekerjaan terjadwal server latihan terjadwalnya dimatikan aktivitasnya akan muncul sendiri sekali saja 1 klik baru pilih target pemicu tanggal 2 sebagai kolom tanggalnya isi jeda 335 saring hanya dikonfirmasi 3 tab aktivitas tambahkan berisi tawarkan tenggat tujuh 4 mulai ke nya lewat estafet pemilik sekitar sebulan genap 5 buka periksa apakah itu memang 6 hubungi tanyakan dikerjakan tempat atau dikirim 7 kirim konfirmasi setelah disetujui bila diaktifkan tombol tampil anda mengklik minta menyetujui datanya kirimkan nomor nama serinya 8 ketik seri tulis judul 9 10 ganti petugasnya berangkat 11 lokasi timer kerjakan kalibrasinya 12 kondisi dilakukan uji fungsinya 13 menandatangani layar tandai selesai laporan terlampir mendapat tiketnya masih terbuka 14 lampirkan tutup 15 16 bayar uangnya masuk bengkel langkah selesaikan menjadi bukan pesan langsung memeriksa menghitung sertifikat sebenarnya tetap ditanyakan ditandai terisi bukti ditagih aslinya kedua jadi jangan milik stok kita mengubah jumlah terjadi penyebab pernah diingatkan dimulai barang membaca jenis menutup persempit saringan kampanyenya haknya orangnya merangkap administrator mencentang kartu juga orang salah menggantinya seperti dua diklik batalkan difakturkan diterima retur pengirimannya dibuka divalidasi lamanya nota kredit lulus diperbaiki biayanya ditutup hasilnya fakturnya lunas"
   }
  ],
  "route_to_tutorials": {
@@ -10086,6 +10104,12 @@
    "GDG-L2-01",
    "GDG-L3-02",
    "GDG-L4-01"
+  ],
+  "/odoo/action-clickerp_calibration.action_calibration_rules": [
+   "QCK-L4-01"
+  ],
+  "/odoo/action-clickerp_calibration.action_standard_equipment": [
+   "QCK-L4-01"
   ],
   "/odoo/action-clickerp_documents.action_central": [
    "ITM-L2-05"
@@ -10716,6 +10740,8 @@
   "/odoo/action-clickerp_bank_import.action_clickerp_bank_import": "clickerp.bank.import",
   "/odoo/action-clickerp_bank_reconcile.action_clickerp_bank_matching": "clickerp_bank_reconcile.matching",
   "/odoo/action-clickerp_barcode.action_barcode_app": "clickerp_barcode.main",
+  "/odoo/action-clickerp_calibration.action_calibration_rules": "maintenance.equipment.category",
+  "/odoo/action-clickerp_calibration.action_standard_equipment": "maintenance.equipment",
   "/odoo/action-clickerp_documents.action_central": "clickerp.documents.central",
   "/odoo/action-clickerp_documents.action_document": "clickerp.documents.document",
   "/odoo/action-clickerp_documents.action_folder": "clickerp.documents.folder",

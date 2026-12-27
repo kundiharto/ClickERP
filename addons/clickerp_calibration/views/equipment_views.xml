@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_equipment_form_calibration" model="ir.ui.view">
+        <field name="name">maintenance.equipment.form.calibration</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='service_info_group']" position="after">
+                <group string="Kalibrasi" name="calibration" invisible="not needs_calibration">
+                    <group>
+                        <field name="needs_calibration" invisible="1"/>
+                        <field name="calibration_state" widget="badge" decoration-success="calibration_state == 'ok'" decoration-warning="calibration_state in ('soon', 'none')" decoration-danger="calibration_state in ('urgent', 'late')"/>
+                        <button name="action_plan_calibration" type="object" string="Jadwalkan Kalibrasi" class="btn-link ps-0" colspan="2" invisible="calibration_due"
+                                groups="clickerp_quality.group_quality_user,maintenance.group_equipment_manager"/>
+                    </group>
+                    <group><field name="calibration_due"/><field name="calibration_last"/></group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_equipment_calibration_list" model="ir.ui.view">
+        <field name="name">maintenance.equipment.calibration.list</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <list create="0">
+                <field name="name"/><field name="serial_no"/><field name="category_id" optional="hide"/><field name="technician_user_id" optional="show"/>
+                <field name="calibration_last" string="Terakhir"/><field name="calibration_due" string="Berikutnya"/>
+                <field name="calibration_state" widget="badge" decoration-success="calibration_state == 'ok'" decoration-warning="calibration_state in ('soon', 'none')" decoration-danger="calibration_state in ('urgent', 'late')"/>
+                <button name="action_plan_calibration" type="object" string="Jadwalkan" invisible="calibration_due" groups="clickerp_quality.group_quality_user,maintenance.group_equipment_manager"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_standard_equipment" model="ir.actions.act_window">
+        <field name="name">Alat Standar</field>
+        <field name="res_model">maintenance.equipment</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('needs_calibration', '=', True)]</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('view_equipment_calibration_list')})]"/>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Belum ada alat standar</p><p>Nyalakan “Ingatkan Kalibrasi” pada kategori alatnya di Mutu › Konfigurasi › Aturan Kalibrasi.</p></field>
+    </record>
+
+    <record id="view_category_form_calibration" model="ir.ui.view">
+        <field name="name">maintenance.equipment.category.form.calibration</field>
+        <field name="model">maintenance.equipment.category</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_category_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='note']/.." position="before">
+                <group string="Kalibrasi" name="calibration">
+                    <field name="needs_calibration"/>
+                    <field name="calibration_months" invisible="not needs_calibration"/>
+                    <field name="calibration_warn_days" invisible="not needs_calibration"/>
+                    <field name="calibration_urgent_days" invisible="not needs_calibration"/>
+                </group>
+            </xpath>
+            <xpath expr="//sheet" position="after"><chatter/></xpath>
+        </field>
+    </record>
+    <record id="view_category_calibration_list" model="ir.ui.view">
+        <field name="name">maintenance.equipment.category.calibration.list</field>
+        <field name="model">maintenance.equipment.category</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" create="0" delete="0" open_form_view="1">
+                <field name="name" readonly="1"/><field name="equipment_count" string="Alat"/>
+                <field name="needs_calibration" widget="boolean_toggle"/><field name="calibration_months" string="Setiap (bulan)" width="120px"/><field name="calibration_warn_days" string="Ingatkan (hari)" width="130px"/><field name="calibration_urgent_days" string="Mendesak (hari)" width="140px"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_calibration_rules" model="ir.actions.act_window">
+        <field name="name">Aturan Kalibrasi</field>
+        <field name="res_model">maintenance.equipment.category</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('view_category_calibration_list')})]"/>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Belum ada kategori alat</p><p>Kategori alat dibuat di aplikasi Perawatan.</p></field>
+    </record>
+
+    <menuitem id="menu_standard_equipment" name="Alat Standar" parent="clickerp_quality.menu_quality_control" action="action_standard_equipment" sequence="30"/>
+    <menuitem id="menu_calibration_rules" name="Aturan Kalibrasi" parent="clickerp_quality.menu_quality_config" action="action_calibration_rules" sequence="50"/>
+</odoo>

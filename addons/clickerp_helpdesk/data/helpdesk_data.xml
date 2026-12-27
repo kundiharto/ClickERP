@@ -10,7 +10,7 @@
     <record id="stage_new" model="clickerp.helpdesk.stage"><field name="name">Baru</field><field name="sequence">10</field></record>
     <record id="stage_progress" model="clickerp.helpdesk.stage"><field name="name">Sedang Dikerjakan</field><field name="sequence">20</field></record>
     <record id="stage_solved" model="clickerp.helpdesk.stage"><field name="name">Selesai</field><field name="sequence">30</field><field name="fold" eval="True"/><field name="rating_request" eval="True"/></record>
-    <record id="stage_cancel" model="clickerp.helpdesk.stage"><field name="name">Dibatalkan</field><field name="sequence">40</field><field name="fold" eval="True"/></record>
+    <record id="stage_cancel" model="clickerp.helpdesk.stage"><field name="name">Dibatalkan</field><field name="sequence">40</field><field name="fold" eval="True"/><field name="is_cancel" eval="True"/></record>
 
     <record id="team_support" model="clickerp.helpdesk.team">
         <field name="name">Dukungan Pelanggan</field>

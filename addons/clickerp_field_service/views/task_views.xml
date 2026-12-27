@@ -40,9 +40,9 @@
                     <separator string="Lembar Kerja"/>
                     <field name="fsm_worksheet_id" invisible="1"/>
                     <button name="action_fill_worksheet" type="object" string="Isi dari Templat" class="btn-link" invisible="fsm_worksheet_id"/>
-                    <field name="fsm_worksheet_line_ids" invisible="not fsm_worksheet_id" nolabel="1">
-                        <list editable="bottom" create="0" delete="0"><field name="name" readonly="1"/><field name="value"/><field name="required" readonly="1"/></list>
-                    </field>
+                    <field name="fsm_worksheet_line_ids" widget="clickerp_fsm_worksheet" invisible="not fsm_worksheet_id" nolabel="1" class="w-100" readonly="state == '1_done' and fsm_done_date"/>
+                    <!-- Di ponsel tombol di atas terlipat ke menu; teknisi menutup pekerjaannya tepat di bawah isian terakhir. -->
+                    <button name="action_fsm_validate" type="object" string="Tandai Selesai" class="btn-primary d-md-none w-100 py-2 mb-3" invisible="state in ('1_done', '1_canceled')"/>
                     <separator string="Catatan Waktu"/>
                     <field name="fsm_time_ids" readonly="1"><list><field name="user_id"/><field name="start"/><field name="stop"/><field name="hours" widget="float_time" sum="Total"/></list></field>
                 </page>
@@ -55,7 +55,7 @@
         <field name="model">clickerp.fsm.worksheet</field>
         <field name="arch" type="xml">
             <form><sheet><group><field name="task_id"/><field name="template_id"/></group>
-                <field name="line_ids"><list editable="bottom" create="0" delete="0"><field name="name" readonly="1"/><field name="value"/><field name="required" readonly="1"/></list></field></sheet></form>
+                <field name="line_ids" widget="clickerp_fsm_worksheet" nolabel="1"/></sheet></form>
         </field>
     </record>
 
@@ -169,11 +169,16 @@
         <field name="model">clickerp.helpdesk.ticket</field>
         <field name="inherit_id" ref="clickerp_helpdesk.view_ticket_form"/>
         <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_close']" position="after">
+                <button name="action_send_fsm_report" type="object" string="Kirim Laporan Kerja" invisible="not fsm_done or not fsm_report_id or closed"/>
+            </xpath>
             <xpath expr="//button[@name='action_convert_to_lead']" position="after">
                 <button name="action_create_fsm_task" type="object" string="Buat Tugas Lapangan" invisible="fsm_task_id or not active"/>
             </xpath>
             <xpath expr="//field[@name='merged_into_id']" position="after">
                 <field name="fsm_task_id" invisible="not fsm_task_id"/>
+                <field name="fsm_done" invisible="1"/>
+                <field name="fsm_report_id" invisible="1"/>
             </xpath>
         </field>
     </record>

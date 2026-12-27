@@ -146,7 +146,7 @@ class HelpdeskTicket(models.Model):
         for ticket in self:
             slas = ticket.team_id.sla_ids if ticket.team_id.use_sla else ticket.env['clickerp.helpdesk.sla']
             matching = slas.filtered(lambda s: s._matches(ticket))
-            existing = ticket.sla_ids
+            existing = ticket.sla_ids.sudo()   # hasil target hanya ditulis sistem
             # hapus yang tidak lagi cocok dan belum selesai/gagal
             stale = existing.filtered(lambda l: l.sla_id not in matching and l.status == 'ongoing')
             kept_slas = (existing - stale).sla_id
@@ -154,9 +154,10 @@ class HelpdeskTicket(models.Model):
             for sla in matching - kept_slas:
                 start = fields.Datetime.now()
                 reached = ticket.stage_id.sequence >= sla.stage_id.sequence and ticket.stage_id in ticket.team_id.stage_ids and ticket.closed
-                self.env['clickerp.helpdesk.ticket.sla'].create({
+                self.env['clickerp.helpdesk.ticket.sla'].sudo().create({
                     'ticket_id': ticket.id, 'sla_id': sla.id, 'deadline': sla._deadline_from(start),
-                    'status': 'success' if reached else 'ongoing', 'reached_on': start if reached else False})
+                    'status': 'cancelled' if ticket.stage_id.is_cancel else 'success' if reached else 'ongoing',
+                    'reached_on': start if reached and not ticket.stage_id.is_cancel else False})
 
     def _on_stage_entered(self):
         self.ensure_one()
@@ -166,9 +167,7 @@ class HelpdeskTicket(models.Model):
             self.close_date = now
         elif not stage.fold and self.close_date:
             self.close_date = False
-        for line in self.sla_ids.filtered(lambda l: l.status == 'ongoing'):
-            if stage.sequence >= line.sla_id.stage_id.sequence:
-                line.write({'status': 'failed' if line.deadline and line.deadline < now else 'success', 'reached_on': now})
+        self.sla_ids.sudo()._on_ticket_stage(stage, now)
         if stage.template_id and self.partner_email:
             stage.template_id.send_mail(self.id, force_send=False)
         if stage.rating_request and self.team_id.use_rating and self.partner_email:

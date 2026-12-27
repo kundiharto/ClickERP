@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="clickerp_quality.UnitListRenderer" t-inherit="web.ListRenderer" t-inherit-mode="primary">
+        <xpath expr="//table" position="before">
+            <div class="d-flex flex-wrap align-items-center gap-2 p-2">
+                <input type="text" class="form-control o_clickerp_unit_scan" style="max-width: 22rem" t-ref="this.scanRef" autocomplete="off"
+                       aria-label="Pindai atau ketik nomor seri" placeholder="Pindai atau ketik nomor seri" t-on-keydown="(ev) => this.onScanKeydown(ev)"/>
+                <span class="text-muted small">Pindai, ketik hasilnya, lalu Enter. Atau isi langsung di tabel dari atas ke bawah.</span>
+            </div>
+        </xpath>
+    </t>
+</templates>

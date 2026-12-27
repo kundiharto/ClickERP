@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo noupdate="1">
+    <record id="activity_fsm_finished" model="mail.activity.type">
+        <field name="name">Pekerjaan lapangan selesai</field>
+        <field name="summary">Kabari pelanggan, lalu tutup tiket</field>
+        <field name="icon">fa-check-square-o</field>
+        <field name="delay_count">0</field>
+        <field name="res_model">clickerp.helpdesk.ticket</field>
+    </record>
     <record id="worksheet_service" model="clickerp.fsm.worksheet.template">
         <field name="name">Laporan Servis Umum</field>
     </record>

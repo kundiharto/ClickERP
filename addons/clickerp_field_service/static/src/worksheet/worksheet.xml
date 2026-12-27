@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="clickerp_field_service.Worksheet">
+        <div class="o_clickerp_worksheet w-100" style="max-width: 44rem">
+            <p t-if="this.progress.total and !this.props.readonly" class="small mb-3" t-att-class="this.progress.done ? 'text-success' : 'text-muted'">
+                <t t-out="this.progress.filled"/> dari <t t-out="this.progress.total"/> isian wajib sudah lengkap
+            </p>
+            <div t-foreach="this.lines" t-as="line" t-key="line.id" class="mb-4">
+                <label class="form-label fw-bold mb-1" t-att-for="'fsm_' + line.id"><t t-out="line.name"/><span t-if="line.required" class="text-danger ms-1" title="Wajib diisi">*</span></label>
+                <div t-if="this.props.readonly" class="text-break" style="white-space: pre-wrap"><t t-out="line.shown or '-'"/></div>
+                <div t-elif="line.buttons" class="d-flex flex-wrap gap-2" role="group" t-att-aria-label="line.name">
+                    <button t-foreach="line.choices" t-as="choice" t-key="choice" type="button" class="btn px-4 py-2" t-att-class="line.text === choice ? 'btn-primary' : 'btn-secondary'"
+                            t-att-aria-pressed="line.text === choice ? 'true' : 'false'" t-on-click="() => this.choose(line, choice)"><t t-out="choice"/></button>
+                </div>
+                <select t-elif="line.kind === 'select'" class="form-select py-2" t-att-id="'fsm_' + line.id" t-on-change="(ev) => this.set(line, ev.target.value)">
+                    <option value="" t-att-selected="!line.text">Pilih…</option>
+                    <option t-foreach="line.choices" t-as="choice" t-key="choice" t-att-value="choice" t-att-selected="line.text === choice"><t t-out="choice"/></option>
+                </select>
+                <textarea t-elif="line.kind === 'text'" class="form-control" rows="3" t-att-id="'fsm_' + line.id" t-att-value="line.text" t-on-input="(ev) => this.set(line, ev.target.value)"/>
+                <input t-elif="line.kind === 'date'" type="date" class="form-control py-2" style="max-width: 14rem" t-att-id="'fsm_' + line.id" t-att-value="line.text" t-on-change="(ev) => this.set(line, ev.target.value)"/>
+                <input t-else="" type="text" class="form-control py-2" t-att-class="{ 'is-invalid': line.invalid }" t-att-inputmode="line.kind === 'number' ? 'decimal' : 'text'" t-att-id="'fsm_' + line.id"
+                       t-att-value="line.text" t-on-input="(ev) => this.set(line, ev.target.value)"/>
+                <div t-if="line.invalid" class="text-danger small mt-1">Isi dengan angka, misalnya 10,5</div>
+            </div>
+        </div>
+    </t>
+</templates>

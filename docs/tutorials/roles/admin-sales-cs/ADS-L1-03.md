@@ -71,7 +71,7 @@ Ia berniat meneruskannya nanti sore. Dua hari kemudian pelanggan menelepon lagi 
 
 - **Tenggat dihitung dalam jam kerja.** Tiket yang masuk Sabtu tidak langsung terlambat hari Minggu.
 - **Penanggung jawab dibagi otomatis** bila tim Helpdesk diatur begitu. Anda tetap boleh menggantinya.
-- **Menutup tiket mencatat hasilnya.** Tab **SLA** menulis **Berhasil** bila sebelum tenggat, atau **Gagal** bila sesudahnya. Catatan itu tidak hilang.
+- **Menutup tiket mencatat hasilnya.** Tab **SLA** menulis **Berhasil** bila sebelum tenggat, atau **Gagal** bila sesudahnya, beserta lamanya. Tiket yang dibatalkan ditulis **Tiket Dibatalkan**. Hasilnya tidak bisa diubah.
 - **Pelanggan yang tertulis di tiket ikut menerima balasan** dari **Kirim pesan**. Isi **Log catatan** hanya terlihat oleh karyawan.
 
 ## 6. Jebakan Umum & Rencana Darurat (Fallback)

@@ -77,7 +77,7 @@ class QualityCheck(models.Model):
         moves = self.sudo().picking_id.move_ids | self.sudo().production_id.move_finished_ids
         return moves.filtered(lambda m: m.state == 'done' if done else m.state not in ('done', 'cancel')).move_line_ids.filtered(
             lambda l: l.product_id == self.product_id and l.quantity_product_uom > 0
-            and (not self.lot_id or l.lot_id == self.lot_id or l.lot_name == self.lot_id.name))
+            and (not self.serial or l._quality_serial() == self.serial))
 
     def _fail_unsettled(self):
         """Pemeriksaan wajib yang gagal, tetapi barangnya masih akan masuk stok atau dikirim ke pelanggan. Retur ke pemasok tidak termasuk."""
@@ -215,7 +215,7 @@ class FailWizard(models.TransientModel):
         failed = self.line_ids.filtered(lambda l: l.uom_id.compare(l.qty, 0) > 0)
         for line in failed:
             line._send_to_quarantine()
-        self._note(self.env._('%(items)s masuk karantina karena gagal pemeriksaan: %(checks)s.', items=self._labels(failed), checks=', '.join(checks.mapped('title'))))
+        self._note(self.env._('%(items)s masuk karantina karena gagal pemeriksaan: %(checks)s.', items=self._labels(failed), checks=checks._titles()))
         return self._resume()
 
     def action_release(self):
@@ -227,7 +227,7 @@ class FailWizard(models.TransientModel):
             return self._release_from_quarantine()
         self.check_ids.sudo().write({
             'fail_action': 'release', 'fail_qty': 0, 'released_qty': 0, 'fail_reason': self.reason, 'fail_user_id': self.env.uid})
-        self._note(self.env._('Dilepas walau gagal pemeriksaan: %(checks)s. Alasan: %(reason)s', checks=', '.join(self.check_ids.mapped('title')), reason=self.reason))
+        self._note(self.env._('Dilepas walau gagal pemeriksaan: %(checks)s. Alasan: %(reason)s', checks=self.check_ids._titles(), reason=self.reason))
         return self._resume()
 
     def _release_from_quarantine(self):
@@ -305,7 +305,7 @@ class StockMove(models.Model):
         if failed:   # jalur yang tidak lewat jendela, mis. kode lain atau agen
             raise UserError(self.env._(
                 '%(doc)s berisi barang yang gagal pemeriksaan mutu (%(c)s). Validasi dari formulirnya untuk memasukkan yang gagal ke karantina.',
-                doc=', '.join(d.display_name for d in failed._fail_documents()), c=', '.join(failed.mapped('title'))))
+                doc=', '.join(d.display_name for d in failed._fail_documents()), c=failed._titles()))
         moves = super()._action_done(cancel_backorder=cancel_backorder)
         moves._note_quarantine_exit()
         return moves

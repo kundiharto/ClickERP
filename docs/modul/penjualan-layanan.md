@@ -438,7 +438,14 @@ Bawaannya mati. Administrator menyalakannya di **Pengaturan ▸ CRM ▸ Ambil In
 
 - Penugasan bergiliran, seimbang, atau menurut keahlian
 - Rating pelanggan dan penggabungan tiket
+- Lamanya penyelesaian tercatat juga untuk tiket yang melewati target
 - Klasifikasi tiket dan draf balasan dengan bantuan AI
+
+**Hasil target waktu**
+
+- Target yang terlewat tetap **Gagal**, tetapi jam selesainya ikut dicatat, jadi rata-rata di **Analisis Status SLA** tidak lagi terlihat terlalu bagus. Target yang belum tercapai tidak ikut dirata-rata.
+- Tiket yang masuk tahap pembatalan ditulis **Tiket Dibatalkan**, bukan berhasil. Tahapnya ditandai di **Helpdesk ▸ Konfigurasi ▸ Tahap**.
+- Hasilnya hanya ditulis sistem. Agen dan manajer bisa membacanya, tidak bisa mengubahnya.
 
 ### Barang dan garansi
 
@@ -450,6 +457,19 @@ Bawaannya mati. Administrator menyalakannya di **Pengaturan ▸ CRM ▸ Ambil In
 - Garansi dihitung dari tanggal kirim dan masa garansi yang tertulis di pesanan. Bila datanya kurang, tiket menulis sebabnya, bukan menebak.
 - Agen Layanan melihat ringkasan pengiriman tanpa harga. Pesanannya hanya bisa dibuka oleh yang berhak.
 - Barang yang harus kembali diteruskan lewat **Buka Kasus Retur**; lihat [Retur dan klaim pemasok](manufaktur-mutu.md#retur-dan-klaim-pemasok).
+
+### Perbaikan dari tiket
+
+`clickerp_helpdesk_repair` — Order perbaikan dibuat dari tiketnya, dan garansinya mengikuti tanggal kirim.
+
+1. Di tiket yang sudah punya barang, klik **Minta Perbaikan**.
+2. Periksa alat, garansi, dan keluhannya, lalu klik **Kirim ke Gudang**. Keluhan dan lampirannya ikut terbawa.
+3. Gudang mengerjakannya seperti biasa di **Perbaikan ▸ Order**. Saat selesai, agen mendapat aktivitas untuk mengabari pelanggan.
+
+- Perbaikan menjadi **ditanggung garansi** hanya bila tiketnya **Masih Garansi**. Selain itu dibuat berbayar, dan agen diingatkan memberi tahu pelanggan lebih dulu.
+- Garansinya tidak bisa diganti di order perbaikan. Hanya Manajer Layanan yang mengubahnya, lewat **Ubah Garansi Perbaikan** di tiket, dan alasannya wajib ditulis.
+- Selama perbaikannya belum selesai, tiket yang sama tidak membuat order kedua untuk barang itu.
+- Order perbaikan yang dibuat langsung oleh Gudang, tanpa tiket, tetap diisi seperti biasa.
 
 **Batasan saat ini**
 
@@ -468,17 +488,20 @@ Bawaannya mati. Administrator menyalakannya di **Pengaturan ▸ CRM ▸ Ambil In
 1. Buat tugas, atau buat dari tiket Helpdesk.
 2. Di lokasi: **Mulai Timer**, catat material, dan isi lembar kerja.
 3. Minta tanda tangan pelanggan, lalu klik **Tandai Selesai** dan **Buat Pesanan/Faktur**.
+4. Untuk tugas dari tiket, agennya membuka tiket itu, mengklik **Kirim Laporan Kerja**, lalu **Tutup Tiket**.
 
 **Kemampuan**
 
-- Lembar kerja bertemplat
+- Lembar kerja bertemplat, dengan isian teks, angka, ya/tidak, pilihan, dan tanggal. Pilihan tinggal diketuk, dan isian yang keliru ditandai sebelum tugasnya diselesaikan
+- Laporan kerja PDF, terlampir sendiri di tiket saat tugasnya selesai
 - Material dan jam kerja menjadi pesanan
 - Tautan navigasi dan rute harian
 
 **Batasan saat ini**
 
 - Rute ditampilkan sebagai daftar, belum di atas peta.
-- Laporan kerja berformat HTML, belum PDF.
+- Lembar kerja terkunci setelah tugasnya selesai. Buka lagi tugasnya bila ada yang perlu diperbaiki; laporannya diperbarui saat diselesaikan lagi.
+- Laporan kerja tidak dikirim sendiri. Agen memeriksa draf emailnya, lalu mengirim.
 
 ## Janji temu
 

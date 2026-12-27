@@ -24,10 +24,10 @@ visibility: role_restricted
 status: verified
 sandbox_anchor: "Mutu ▸ Konfigurasi ▸ Titik Kontrol. Ada dua titik lulus atau gagal: pemeriksaan fisik saat penerimaan dan uji fungsi sebelum kirim."
 last_verified_at: "2026-12-27"
-friction_level: moderate
+friction_level: smooth
 current_step_count: 7
 automation_potential: partial
-friction_refs: [FRIC-QC-02]
+friction_refs: []
 key_buttons: ["Terapkan Preset", "Simpan sebagai Preset", "Konfirmasi Hasil Ukur", "Gagal"]
 evidence_files:
   - addons/clickerp_quality/models/quality.py
@@ -60,7 +60,7 @@ Titik kontrol yang ada hanya menanyakan "lulus atau gagal". Teknisi mengklik lul
 
 1. Buka **Titik Kontrol** dan klik **Baru**. Beri judul yang menyebut ujinya, misalnya "Uji ukur tekanan 10 bar".
 2. Pilih **Jenis Uji** **Pengukuran**, lalu isi **Nilai Acuan**, **Batas Bawah**, **Batas Atas**, dan **Satuan**.
-3. Pilih **Tipe Operasi Stok**: **Penerimaan** untuk memeriksa saat datang, atau **Order Pengiriman** untuk memeriksa sebelum kirim.
+3. Pilih **Tipe Operasi Stok**: **Penerimaan** untuk memeriksa saat datang, atau **Order Pengiriman** untuk memeriksa sebelum kirim. Bila tiap unit harus punya hasil sendiri, ganti **Cara Memeriksa** menjadi **Setiap Nomor Seri atau Lot**.
 4. Pilih **Kategori Produk**. Cukup pilih kategori induknya; semua kategori di bawahnya ikut diperiksa.
 5. Biarkan **Wajib** tercentang, lalu tulis cara mengujinya di **Petunjuk**.
 6. Baca jumlah produk yang kena di bawah **Kategori Produk**. Bila tertulis titik ini berlaku untuk semua produk, kategorinya belum terpilih.
@@ -86,7 +86,7 @@ Titik kontrol yang ada hanya menanyakan "lulus atau gagal". Teknisi mengklik lul
 | Kabel dan baut ikut tertahan | Kategori dan produknya kosong, atau kategori induknya juga memuat kabel | Pilih kategori yang lebih bawah |
 | Titiknya tidak pernah muncul | **Tipe Operasi Stok** belum dipilih | Pilih **Penerimaan** atau **Order Pengiriman** |
 | Batasnya ditolak | **Batas Bawah** lebih besar daripada **Batas Atas** | Periksa angkanya. Tulis batasnya, bukan selisihnya |
-| Satu pemeriksaan untuk 20 unit | Pemeriksaan dibuat per barang dalam transfer, bukan per unit | Ikuti [Satu penerimaan berisi 20 unit berseri dan tiap unit harus diukur](/help/QCK-L3-02) |
+| Satu pemeriksaan untuk 20 unit | **Cara Memeriksa** masih **Sekali per Produk** | Ganti menjadi **Setiap Nomor Seri atau Lot**, lalu ikuti [Satu penerimaan berisi 20 unit berseri dan tiap unit harus diukur](/help/QCK-L3-02) |
 | Alatnya gagal uji | Pembacaannya di luar toleransi | Ikuti [Barang impor gagal uji saat diterima: tahan, catat, minta tindakan](/help/QCK-L3-01) |
 
 ## 7. Checklist Selesai dengan Benar

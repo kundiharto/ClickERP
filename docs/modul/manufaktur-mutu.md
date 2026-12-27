@@ -163,6 +163,35 @@ Berlaku untuk pemeriksaan yang ditandai **Wajib**. Pemeriksaan yang tidak wajib 
 - **Mengembalikan ke pemasok:** buka penerimaannya, klik **Retur**, isi jumlahnya, lalu validasi. Yang di karantina diambil lebih dulu, sisanya dari stok. Tidak perlu dilepas dulu.
 - **Membuangnya:** buka penerimaan atau order produksinya, klik tanda titik tiga di samping nomornya, lalu pilih **Pembuangan**. Aturannya sama. Jumlah yang keluar tercatat di Peringatan Mutu.
 
+### Uji per nomor seri
+
+Untuk kiriman berisi banyak unit yang masing-masing harus punya hasil sendiri.
+
+1. Di titik kontrol, pilih **Cara Memeriksa**: **Setiap Nomor Seri atau Lot**, atau **Sebagian Nomor Seri atau Lot** dengan **Jumlah Sampel (%)**.
+2. Isi nomor seri di penerimaannya, lalu klik **Mutu Tertunda**. Semua unit tampil dalam satu tabel.
+3. Pindai atau ketik nomor serinya, ketik hasilnya, lalu tekan Enter. Kursor kembali ke kotak pindai untuk unit berikutnya.
+4. Klik **Gagal** pada unit yang di luar batas, lalu **Konfirmasi Semua yang Lulus**.
+
+- **Konfirmasi Semua yang Lulus** menampilkan dulu unit mana saja yang diluluskan. Unit yang belum diukur dan yang di luar batas tidak ikut.
+- Penerimaan ditahan sampai semua unit yang harus diperiksa punya hasil. Pesannya menyebut nomor serinya.
+- Sampelnya dipilih acak oleh sistem dan tidak berganti setiap kali layarnya dibuka.
+- Berlaku pada transfer stok, untuk produk yang dilacak dengan nomor seri atau lot. Titik kontrol yang sudah ada tetap sekali per produk sampai diubah.
+
+### Kalibrasi alat standar
+
+`clickerp_calibration` — Alat acuan milik sendiri diingatkan sebelum jadwal kalibrasinya lewat.
+
+**Letak:** Mutu ▸ Kontrol ▸ Alat Standar · Mutu ▸ Konfigurasi ▸ Aturan Kalibrasi
+
+1. Di **Aturan Kalibrasi**, nyalakan **Ingatkan Kalibrasi** untuk kategori alat standar, lalu isi jarak kalibrasi dan berapa hari sebelumnya diingatkan. Bawaannya 12 bulan, 30 hari, dan 7 hari.
+2. Buka **Alat Standar**. Yang berstatus **Belum Dijadwalkan** diselesaikan dengan **Jadwalkan**; tanggal, petugas, dan pengulangannya sudah terisi, tinggal diperiksa.
+3. Petugasnya melihat jadwal itu di **Pekerjaan Saya**. Setelah kalibrasinya ditandai selesai, jadwal berikutnya terbentuk sendiri.
+
+- Manajer Mutu, pengelola perawatan, dan teknisi alatnya diingatkan di Insights.
+- Titik kontrol dan pemeriksaan punya isian **Alat Standar**. Alat yang lewat jadwal memunculkan peringatan saat dipakai menguji, dan keadaannya ikut tercatat di hasilnya. Ujinya tidak ditahan.
+- Kategori yang namanya memuat "alat standar", "alat ukur", "kalibrasi", atau "kalibrator" dinyalakan sendiri saat modulnya dipasang. Periksa daftarnya.
+- Tanggalnya diambil dari permintaan perawatan, bukan dari sertifikat. Cocokkan keduanya setiap kali alatnya kembali.
+
 ### Retur dan klaim pemasok
 
 `clickerp_return_claim` — Satu kasus dari keluhan pelanggan sampai jawaban pemasok, di halaman **Klaim** pada Peringatan Mutu.
@@ -191,6 +220,6 @@ Kasusnya menemukan sendiri pengiriman ke pelanggan dan penerimaan dari pemasokny
 
 **Batasan saat ini**
 
-- Sampling statistik dan SPC belum tersedia.
+- Sampel ditentukan dengan persentase. Tabel sampling baku dan SPC belum tersedia.
 - Karantina hanya dikenali dari dokumen tempat barangnya gagal. Barang yang dikarantina saat kembali dari pelanggan harus dilepas dulu sebelum diretur lewat penerimaan dari pemasok; langkahnya ada di [kasus alat cacat](../tutorials/end-to-end/E2E-L3-04.md). **Pembuangan** yang dibuat dari menu Inventaris mengambil dari stok utama.
 - Produk sampingan produksi tidak ikut dikarantina.

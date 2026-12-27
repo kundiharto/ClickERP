@@ -443,3 +443,10 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 
 - **Batas persetujuan ✅** Order yang sudah dilihat penyetuju tidak dinilai dua kali, dan kenaikan harga menyebut order lain yang digabung.
 - **Pelajaran:** di data simulasi, jangka 7 hari menahan sekitar 27 order sebulan dan 3 hari sekitar 17, jadi panduan menyarankan 3.
+
+## 2026-12-27 — Servis dan kalibrasi, branch `feat/servis-kalibrasi`
+
+- **Tiket ✅** Jam selesai target yang terlewat tercatat, dan pembatalan tidak dihitung berhasil.
+- **Perbaikan dan lapangan ✅** Order perbaikan dibuat dari tiket dengan garansinya, dan laporan teknisi menjadi PDF di tiket.
+- **Mutu ✅** Hasil per nomor seri dalam satu tabel, dan kalibrasi alat standar diingatkan.
+- **Pelajaran:** kolom yang dipakai widget buatan sendiri dianggap hanya-baca oleh layar kecuali ditulis `readonly: false`, jadi isiannya hilang tanpa pesan. Tes server tidak menangkapnya; layarnya harus dicoba.

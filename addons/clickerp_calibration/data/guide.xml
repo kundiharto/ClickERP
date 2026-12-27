@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="guide_equipment_calibration_none" model="clickerp.guide.rule">
+        <field name="code">guide_equipment_calibration_none</field>
+        <field name="model_id" search="[('model', '=', 'maintenance.equipment')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('needs_calibration', '=', True), ('calibration_due', '=', False)]</field>
+        <field name="level">warning</field>
+        <field name="sequence">10</field>
+        <field name="title">Alat standar ini belum punya jadwal kalibrasi</field>
+        <field name="body">Tanpa jadwal, tidak ada yang diingatkan saat masa kalibrasinya habis.</field>
+        <field name="steps">Klik “Jadwalkan Kalibrasi”.
+Periksa tanggalnya, lalu simpan. Jadwal berikutnya dibuat sendiri setiap kali yang ini selesai.</field>
+        <field name="highlight_buttons">action_plan_calibration</field>
+    </record>
+</odoo>

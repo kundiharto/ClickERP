@@ -8,6 +8,9 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Baru**
 
+- `17.46 WIB` · **Perbaikan alat diminta langsung dari tiket.** Pelanggan, alat, nomor seri, keluhan, dan lampirannya ikut terbawa ke Gudang, dan garansinya mengikuti tanggal kirim. Hanya Manajer Layanan yang bisa mengubahnya, dengan alasan. Agen diberi tahu saat perbaikannya selesai. Baru diuji dengan data contoh. [Panduan](docs/modul/penjualan-layanan.md#perbaikan-dari-tiket)
+- `17.46 WIB` · **Uji banyak unit dalam satu tabel.** Pindai nomor serinya, ketik hasilnya, tekan Enter, lalu luluskan semua yang memenuhi batas sekaligus. Bisa juga hanya sebagian unit sebagai sampel. Titik kontrol lama tidak berubah sampai diatur. Belum dicoba dengan pemindai sungguhan. [Panduan](docs/modul/manufaktur-mutu.md#uji-per-nomor-seri)
+- `17.46 WIB` · **Kalibrasi alat standar diingatkan.** Alat acuan milik sendiri tampil di satu daftar beserta status kalibrasinya, dan petugasnya diingatkan sebelum waktunya. Memakai alat yang lewat jadwal memunculkan peringatan. [Panduan](docs/modul/manufaktur-mutu.md#kalibrasi-alat-standar)
 - `15.53 WIB` · **Tutup buku per bulan.** Akuntan memeriksa bulannya, lalu Manajer Keuangan menguncinya setelah membaca ringkasannya. Membuka kembali wajib beralasan dan tercatat. Bawaannya mati. Baru diuji dengan data contoh. [Panduan](docs/modul/keuangan.md#penutupan-tahun-buku)
 - `15.53 WIB` · **Penawaran untuk pelanggan yang menunggak bisa ditahan.** Batas hari dan nilainya diatur sendiri. Penahannya lepas begitu tagihannya dibayar, atau setelah penyetuju mengizinkan. Bawaannya mati. Baru diuji dengan data contoh. [Panduan](docs/modul/penjualan-layanan.md#kendali-penjualan)
 - `15.53 WIB` · **Pembelian yang dipecah menjadi order kecil ikut terjaring.** Order ke pemasok yang sama dalam beberapa hari dijumlahkan, dan permintaan persetujuannya menyebut order lainnya. Bawaannya mati. Baru diuji dengan data contoh. [Panduan](docs/modul/produktivitas.md#persetujuan)
@@ -35,6 +38,8 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Lebih baik**
 
+- `17.46 WIB` · **Lembar kerja teknisi tinggal diketuk, dan laporannya PDF.** Isian angka, pilihan, dan tanggal diperiksa sebelum tugasnya selesai. Laporannya terlampir sendiri di tiket, dan agen mengirimnya lewat **Kirim Laporan Kerja**. Lembar kerja terkunci setelah tugasnya selesai. [Panduan](docs/modul/penjualan-layanan.md#layanan-lapangan)
+- `17.46 WIB` · **Lamanya tiket yang terlambat kini tercatat.** Dulu jamnya nol, sehingga rata-ratanya terlihat terlalu bagus. Tiket yang dibatalkan juga tidak lagi dihitung berhasil, jadi angka SLA lama bisa sedikit turun. [Panduan](docs/modul/penjualan-layanan.md#helpdesk)
 - `16.48 WIB` · **Order yang digabung tidak lagi dinilai dua kali.** Order yang sudah disebut di permintaan yang disetujui tidak menahan order berikutnya, dan saat nilai order dinaikkan, penyetuju melihat order lain yang ikut dijumlahkan. [Panduan](docs/modul/produktivitas.md#persetujuan)
 - `16.11 WIB` · **Warna Ringkasan kembali cerah.** Latar abu pada Ringkasan, Insights, Laporan Penjualan, dan bilah menu diganti dengan warna asli ClickERP. Grafik, gerak, dan susunan kartunya tetap, dan kartu yang sudah selesai dihitung tidak lagi tampak pudar. [Panduan](docs/dashboard.md)
 - `16.06 WIB` · **Barang yang telat dipesan tidak lagi tampak cukup di jadwal induk.** Order dari Replenish kini tertulis datang sesuai waktu kirim pemasoknya, bukan hari ini, dan **Stok akhir** tetap merah sampai barangnya tiba. Order lama tidak ikut berubah; betulkan tanggal datangnya bila perlu. [Panduan](docs/modul/manufaktur-mutu.md#jadwal-induk-produksi)

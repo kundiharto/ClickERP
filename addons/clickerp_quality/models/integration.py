@@ -43,7 +43,11 @@ class StockPicking(models.Model):
             vals = []
             for point in points:
                 for product in picking.move_ids.product_id:
-                    if point._matches_product(product) and (point.id, product.id) not in existing:
+                    if not point._matches_product(product):
+                        continue
+                    if point._per_unit(product):
+                        vals += picking._quality_unit_vals(point, product)
+                    elif (point.id, product.id) not in existing:
                         vals.append(Mixin._quality_check_vals(point, product, picking_id=picking.id))
             if vals:
                 self.env['clickerp.quality.check'].sudo().create(vals)
@@ -56,11 +60,11 @@ class StockPicking(models.Model):
     def button_validate(self):
         self._create_quality_checks()
         for picking in self:
-            pending = picking.quality_check_ids.filtered(lambda c: c.required and c.quality_state == 'none')
+            pending = picking.quality_check_ids.filtered(lambda c: c.required and c.quality_state == 'none')._due_now()
             if pending:
                 raise UserError(self.env._(
                     'Transfer %(p)s belum bisa divalidasi. Pemeriksaan mutu wajib yang belum dilakukan: %(c)s',
-                    p=picking.name, c=', '.join(pending.mapped('title'))))
+                    p=picking.name, c=pending._titles()))
         return super().button_validate()
 
     def _pre_action_done_hook(self):
@@ -72,7 +76,7 @@ class StockPicking(models.Model):
         if sending and not self.env.user.has_group('clickerp_quality.group_quality_manager'):
             raise UserError(self.env._(
                 'Pengiriman %(p)s ditahan karena gagal pemeriksaan mutu: %(c)s. Ganti barangnya lalu klik “Periksa Ulang”, atau minta Manajer Mutu melepasnya.',
-                p=', '.join(sending.picking_id.mapped('name')), c=', '.join(sending.mapped('title'))))
+                p=', '.join(sending.picking_id.mapped('name')), c=sending._titles()))
         return failed._fail_window()
 
     quality_fail_note = fields.Char(compute='_compute_quality_fail_note', string='Barang Gagal Pemeriksaan')
@@ -83,7 +87,7 @@ class StockPicking(models.Model):
             failed = p.quality_check_ids.filtered(lambda c: c.required and c.quality_state == 'fail' and not c.fail_action)
             p.quality_fail_note = False
             if failed and p.state not in ('done', 'cancel'):
-                titles = ', '.join(failed.mapped('title'))
+                titles = failed._titles()
                 p.quality_fail_note = self.env._(
                     'Gagal pemeriksaan: %s. Pengiriman ditahan sampai barangnya diganti dan diperiksa ulang, atau dilepas Manajer Mutu.', titles
                 ) if p.location_dest_id.usage == 'customer' else self.env._(

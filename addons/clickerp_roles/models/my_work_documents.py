@@ -32,7 +32,7 @@ class MyWork(models.AbstractModel):
 
     def _documents(self, taken):
         since = fields.Datetime.now() - timedelta(days=STALE_DAYS)
-        out = []
+        out = super()._documents(taken)
         for model, (owner, domain, label, step) in DOCUMENTS.items():
             if not self.env[model].has_access('read'):
                 continue

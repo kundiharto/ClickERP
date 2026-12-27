@@ -66,9 +66,26 @@ Aturan **QP00002** berlaku untuk semua penerimaan AC yang belum divalidasi, term
 Status pemeriksaannya **Gagal**, dan satu peringatan mutu dibuat atas nama Wulan.
 </Hasil>
 
-<Aside type="caution" title="Gagal tidak menahan barang">
-Yang ditahan hanya kiriman yang belum diperiksa. Setelah hasilnya dicatat, lulus maupun gagal, tombol **Validasi** bisa dipakai lagi. Bila barangnya memang ditolak, kurangi **Kuantitas** di penerimaan sebelum memvalidasi. Caranya ada di <TautanBab id="aplikasi/pembelian" />.
+<Aside title="Barang yang gagal dipisahkan saat divalidasi">
+Setelah semua hasilnya dicatat, klik **Validasi**. ClickERP menanyakan berapa yang gagal, lalu memasukkannya ke karantina. Sisanya masuk stok seperti biasa.
 </Aside>
+
+## Banyak unit dengan nomor seri
+
+Bila setiap unit harus punya hasil sendiri, ganti **Cara Memeriksa** di titik kontrolnya menjadi **Setiap Nomor Seri atau Lot**. Setelah nomor serinya diisi di penerimaan:
+
+<Steps>
+1. Klik **Mutu Tertunda**. Semua unit tampil dalam satu tabel.
+2. Pindai nomor serinya, ketik hasilnya, lalu tekan Enter. Ulangi untuk unit berikutnya.
+3. Klik **Gagal** pada unit yang di luar batas.
+4. Klik **Konfirmasi Semua yang Lulus**, baca daftarnya, lalu klik **Tandai Lulus**.
+</Steps>
+
+Kirimannya terlalu banyak? Pilih **Sebagian Nomor Seri atau Lot**, lalu isi persentasenya.
+
+## Alat ukur milik sendiri
+
+Alat acuan juga harus dikalibrasi. Di **Kontrol ▸ Alat Standar**, klik **Jadwalkan** pada alat yang belum punya jadwal. Petugasnya diingatkan sebelum waktunya, dan jadwal berikutnya terbentuk sendiri setelah selesai. Kategori alat dan jumlah hari pengingatnya diatur Manajer Mutu di **Konfigurasi ▸ Aturan Kalibrasi**.
 
 ## Menindaklanjuti yang gagal
 

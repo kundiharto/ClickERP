@@ -43,7 +43,7 @@
                         <page string="SLA" name="sla">
                             <field name="sla_ids" readonly="1">
                                 <list decoration-success="status == 'success'" decoration-danger="status == 'failed'">
-                                    <field name="sla_id"/><field name="deadline"/><field name="reached_on"/><field name="status"/>
+                                    <field name="sla_id"/><field name="deadline"/><field name="reached_on"/><field name="hours_to_reach"/><field name="status"/>
                                 </list>
                             </field>
                         </page>
@@ -191,7 +191,7 @@
         <field name="model">clickerp.helpdesk.ticket.sla</field>
         <field name="arch" type="xml">
 <search><field name="ticket_id"/><field name="sla_id"/>
-            <filter name="failed" string="Gagal" domain="[('status', '=', 'failed')]"/><filter name="ongoing" string="Berjalan" domain="[('status', '=', 'ongoing')]"/><filter name="success" string="Berhasil" domain="[('status', '=', 'success')]"/>
+            <filter name="failed" string="Gagal" domain="[('status', '=', 'failed')]"/><filter name="ongoing" string="Berjalan" domain="[('status', '=', 'ongoing')]"/><filter name="success" string="Berhasil" domain="[('status', '=', 'success')]"/><filter name="cancelled" string="Tiket Dibatalkan" domain="[('status', '=', 'cancelled')]"/>
             <group><filter name="g_team" string="Tim" context="{'group_by': 'team_id'}"/><filter name="g_sla" string="Kebijakan" context="{'group_by': 'sla_id'}"/></group></search></field>
     </record>
     <record id="action_ticket_sla" model="ir.actions.act_window">

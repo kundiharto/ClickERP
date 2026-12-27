@@ -20,7 +20,7 @@ required_permissions: [stock.group_stock_user, clickerp_barcode.group_barcode_us
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Penerimaan berstatus Siap dengan jumlah lebih dari satu unit."
-last_verified_at: "2026-12-26"
+last_verified_at: "2026-12-27"
 friction_level: moderate
 current_step_count: 5
 automation_potential: partial

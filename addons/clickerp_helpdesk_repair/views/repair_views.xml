@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ticket_form_repair" model="ir.ui.view">
+        <field name="name">clickerp.helpdesk.ticket.form.repair</field>
+        <field name="model">clickerp.helpdesk.ticket</field>
+        <field name="inherit_id" ref="clickerp_helpdesk_stock.view_ticket_form_asset"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_convert_to_lead']" position="before">
+                <button name="action_request_repair" type="object" string="Minta Perbaikan" invisible="not product_id or repair_open or closed or not active"/>
+                <button name="action_change_repair_warranty" type="object" string="Ubah Garansi Perbaikan" invisible="not repair_open" groups="clickerp_helpdesk.group_helpdesk_manager"/>
+            </xpath>
+            <field name="warranty_note" position="after">
+                <field name="repair_open" invisible="1"/><field name="repair_done" invisible="1"/>
+                <field name="repair_summary" invisible="not repair_summary"/>
+            </field>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_repairs" type="object" class="oe_stat_button" icon="construction" string="Perbaikan" invisible="not repair_summary" groups="stock.group_stock_user"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_repair_form_ticket" model="ir.ui.view">
+        <field name="name">repair.order.form.ticket</field>
+        <field name="model">repair.order</field>
+        <field name="inherit_id" ref="repair.view_repair_order_form"/>
+        <field name="arch" type="xml">
+            <field name="under_warranty" position="attributes"><attribute name="readonly">ticket_label or state in ('done', 'cancel')</attribute></field>
+            <field name="under_warranty" position="after">
+                <field name="ticket_label" invisible="not ticket_label"/>
+                <field name="warranty_basis" invisible="not ticket_label"/>
+            </field>
+        </field>
+    </record>
+</odoo>

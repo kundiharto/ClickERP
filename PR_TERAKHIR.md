@@ -1,3 +1,16 @@
+# PR_TERAKHIR — Servis, uji per unit, dan kalibrasi alat standar
+
+- **Target tiket (`clickerp_helpdesk`).** Target yang terlewat tetap Gagal, tetapi waktu dan jam selesainya dicatat. Tahap pembatalan punya hasil sendiri, **Tiket Dibatalkan**. Hasil target hanya ditulis sistem. Migrasinya melengkapi catatan lama; yang waktunya tidak bisa dipastikan dibiarkan kosong.
+- **Perbaikan dari tiket (`clickerp_helpdesk_repair`, baru).** **Minta Perbaikan** menampilkan pratinjau, lalu membuat order perbaikan dengan garansi dari tiketnya. Agen tidak perlu hak Gudang. **Ubah Garansi Perbaikan** hanya untuk Manajer Layanan, dengan alasan.
+- **Lembar kerja teknisi (`clickerp_field_service`).** Isian berjenis dengan pemeriksaan di layar dan di server, jenis Tanggal, dan kunci setelah selesai. Laporannya PDF, terlampir di tiket, dan dikirim agen lewat draf email.
+- **Uji per nomor seri (`clickerp_quality`).** **Cara Memeriksa** di titik kontrol: sekali per produk, setiap nomor seri, atau sampel. Bawaannya sekali per produk, sama seperti sebelumnya.
+- **Kalibrasi alat standar (`clickerp_calibration`, baru).** Dibaca dari permintaan perawatan preventif. Muncul di Pekerjaan Saya, Insights, dan peringatan di pemeriksaan mutu. Tidak menahan ujinya.
+- **Perubahan hak:** agen tidak bisa lagi mengubah hasil SLA. Manajer Mutu boleh mengatur kalibrasi di kategori alat, dan hanya itu. Petugas Mutu boleh membuat jadwal kalibrasi alat standar.
+- **Hasil tes:** 150 tes tiket, mutu, lapangan, kalibrasi, perbaikan, dan retur lulus di database bersih. Dari 453 tes peran dan lapangan di salinan data simulasi, 32 kejadian gagal berasal dari 26 tes; semuanya juga gagal di versi sebelumnya dengan data yang sama, dan semuanya lulus di database bersih.
+- **Dicoba di layar** di salinan data simulasi sebagai teknisi mutu, teknisi lapangan di ukuran ponsel, agen, dan manajer. Dari situ ketahuan isian lembar kerja tidak ikut tersimpan, dan sudah diperbaiki.
+- **Belum diuji:** pemindai sungguhan, tanda tangan di ponsel sungguhan, dan pengiriman email ke pelanggan.
+- **Pemasangan:** cadangkan database, lalu `-i clickerp_calibration,clickerp_helpdesk_repair -u clickerp_helpdesk,clickerp_quality,clickerp_field_service,clickerp_roles,clickerp_help`, dan mulai ulang server.
+
 # PR_TERAKHIR — Penjumlahan order ke pemasok yang sama dirapikan
 
 - **Yang sudah dilihat penyetuju (`clickerp_roles`)** tidak dihitung lagi, termasuk order yang disebut di permintaan order lain. Bila nilainya dinaikkan sesudah itu, ordernya dihitung lagi.

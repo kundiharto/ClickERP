@@ -130,10 +130,10 @@ class HelpdeskTicket(models.Model):
         return ('helpdesk',)
 
     def _work_state(self):
-        if self.closed:
-            phase = 'done'
-        elif not self.active:
+        if not self.active or self.stage_id.is_cancel:
             phase = 'cancelled'
+        elif self.closed:
+            phase = 'done'
         else:
             phase = 'external' if self.stage_id in self.sla_ids.sla_id.exclude_stage_ids else 'active'
         return {'process': 'helpdesk', 'stage': self.stage_id.name or '-', 'phase': phase, 'owner': person(self.user_id), 'responded': bool(self.first_response_date)}

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_quality_point_form_standard" model="ir.ui.view">
+        <field name="name">clickerp.quality.point.form.standard</field>
+        <field name="model">clickerp.quality.point</field>
+        <field name="inherit_id" ref="clickerp_quality.view_quality_point_form"/>
+        <field name="arch" type="xml">
+            <field name="team_id" position="before"><field name="standard_id" options="{'no_create': True}"/></field>
+        </field>
+    </record>
+    <record id="view_quality_check_form_standard" model="ir.ui.view">
+        <field name="name">clickerp.quality.check.form.standard</field>
+        <field name="model">clickerp.quality.check</field>
+        <field name="inherit_id" ref="clickerp_quality.view_quality_check_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('oe_title')]" position="after">
+                <div class="alert alert-warning" role="alert" invisible="not standard_warning"><field name="standard_warning" nolabel="1"/></div>
+            </xpath>
+            <field name="lot_id" position="after"><field name="standard_id" options="{'no_create': True}" readonly="quality_state != 'none'"/></field>
+        </field>
+    </record>
+    <record id="view_quality_check_list_standard" model="ir.ui.view">
+        <field name="name">clickerp.quality.check.list.standard</field>
+        <field name="model">clickerp.quality.check</field>
+        <field name="inherit_id" ref="clickerp_quality.view_quality_check_list"/>
+        <field name="arch" type="xml">
+            <field name="team_id" position="before"><field name="standard_id" optional="hide"/><field name="standard_note" optional="hide"/></field>
+        </field>
+    </record>
+</odoo>

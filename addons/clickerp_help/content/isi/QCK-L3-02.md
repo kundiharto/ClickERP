@@ -4,7 +4,7 @@
 |---|---|
 | **Dikerjakan oleh** | Teknisi yang mengukur dan Staf Gudang yang menerima |
 | **Dipakai saat** | Satu kiriman berisi banyak unit berseri dan tiap unit harus punya hasil sendiri |
-| **Yang harus sudah ada** | Pelacakan nomor seri menyala untuk produknya |
+| **Yang harus sudah ada** | Produknya dilacak dengan nomor seri, dan **Cara Memeriksa** di titik kontrolnya **Setiap Nomor Seri atau Lot** |
 | **Hasil akhir** | Hasil ukur setiap unit bisa dicari lewat nomor serinya |
 
 ## 2. Skenario Lapangan
@@ -15,8 +15,8 @@ Teknisi menulis angkanya di kertas dan hanya mengetik satu di sistem. Tiga bulan
 
 ## 3. Latihan Langsung di Data Sandbox 2026
 
-1. Pilih produk yang dilacak dengan nomor seri. Buat penerimaan berisi tiga sampai lima unit.
-2. Isi nomor serinya, lalu ikuti langkah di bawah untuk tiap unit.
+1. Minta Manajer Mutu mengatur **Cara Memeriksa** pada titik kontrol untuk satu produk berseri.
+2. Buat penerimaan berisi tiga sampai lima unit, isi nomor serinya, lalu ikuti langkah di bawah.
 3. Jadikan satu unit gagal, supaya terlihat bagaimana ia dipisahkan.
 
 ## 4. Langkah Penyelesaian & Titik Estafet
@@ -29,34 +29,37 @@ Teknisi menulis angkanya di kertas dan hanya mengetik satu di sistem. Tiga bulan
 
 **Teknisi**
 
-2. Buka pemeriksaan yang dibuat sistem untuk penerimaan itu. Pilih **Lot/Serial** unit pertama, isi **Hasil Ukur**, lalu klik **Konfirmasi Hasil Ukur**.
-3. Di **Mutu ▸ Kontrol ▸ Pemeriksaan Mutu**, buat pemeriksaan baru untuk unit berikutnya: transfer yang sama, produk yang sama, dan nomor seri yang berbeda.
-4. Ulangi sampai semua unit punya satu hasil. Urutkan menurut nomor seri supaya tidak ada yang terlewat.
-5. Cocokkan jumlah pemeriksaan dengan jumlah unit.
+2. Di penerimaan itu, klik **Mutu Tertunda**. Semua unit tampil dalam satu tabel.
+3. Pindai nomor seri unit pertama, ketik hasil ukurnya, lalu tekan Enter. Ulangi untuk unit berikutnya; kursornya sudah kembali ke kotak pindai. Tanpa pemindai, isi langsung kolom **Hasil Ukur** dari atas ke bawah.
+4. Lihat kolom **Dibanding Batas**. Unit yang **Di Luar Batas** diukur ulang, lalu klik **Gagal** bila memang menyimpang.
+5. Klik **Konfirmasi Semua yang Lulus**. Baca daftarnya, lalu klik **Tandai Lulus**.
 
 > **Estafet ke Gudang:** sebutkan nomor seri yang gagal.
 
 **Staf Gudang**
 
-6. Klik **Validasi**. Bila ada yang gagal, pilih nomor serinya di jendela **Barang Gagal Pemeriksaan**, lalu klik **Masukkan ke Karantina**.
+6. Klik **Validasi**. Bila ada yang gagal, periksa nomor serinya di jendela **Barang Gagal Pemeriksaan**, lalu klik **Masukkan ke Karantina**.
 
 ## 5. Aturan & Guardrail di Balik Layar
 
-- **Sistem hanya membuat satu pemeriksaan per produk dalam satu penerimaan**, berapa pun jumlah unitnya. Sisanya ditambahkan sendiri.
-- **Penerimaan tidak menghitung apakah semua unit sudah diukur.** Yang ditahan hanya pemeriksaan yang masih menunggu, jadi langkah 5 adalah satu-satunya pengaman.
-- **Unit gagal dipilih menurut nomor serinya**, sehingga yang masuk karantina tepat unit yang menyimpang.
+- **Setiap nomor seri punya barisnya sendiri.** Barisnya mengikuti nomor yang diisi di penerimaan.
+- **Penerimaan ditahan sampai semua unit punya hasil,** dan pesannya menyebut nomor seri yang tertinggal.
+- **Yang belum diukur dan yang di luar batas tidak ikut diluluskan sekaligus.** Unit di luar batas harus ditandai **Gagal**.
+- **Unit gagal dipisahkan menurut nomor serinya**, sehingga yang masuk karantina tepat unit yang menyimpang.
+- **Bila Manajer Mutu memilih sampel,** sistem yang menentukan unitnya secara acak. Pilihannya tidak berganti saat layarnya dibuka lagi.
 
 ## 6. Jebakan Umum & Rencana Darurat (Fallback)
 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
-| **Lot/Serial** tidak bisa dipilih | Nomor serinya belum diisi di penerimaan | Minta Gudang mengisinya dulu |
+| Hanya ada satu pemeriksaan untuk semua unit | **Cara Memeriksa** masih **Sekali per Produk**, atau nomor serinya belum diisi | Isi nomor serinya. Bila tetap satu, minta Manajer Mutu mengubah titik kontrolnya |
 | Isian nomor seri tidak tampil sama sekali | Pelacakannya belum dinyalakan | Minta Administrator menyalakannya di pengaturan Inventaris |
-| Waktunya tidak cukup untuk semua unit | Kiriman terlalu banyak | Sepakati jumlah sampel dengan Manajer Mutu dan tulis kesepakatannya di catatan |
-| Hasil terlanjur dicatat untuk seri yang salah | Unit tertukar | Klik **Periksa Ulang**, lalu catat ulang |
+| Nomor yang dipindai tidak ditemukan | Labelnya berbeda dari yang diisi Gudang | Cocokkan labelnya, lalu minta Gudang membetulkan nomor di penerimaannya |
+| Waktunya tidak cukup untuk semua unit | Kiriman terlalu banyak | Minta Manajer Mutu memilih **Sebagian Nomor Seri atau Lot** dan menentukan persentasenya |
+| Hasil terlanjur dicatat untuk seri yang salah | Unit tertukar | Klik **Periksa Ulang** di baris itu, lalu catat ulang |
 
 ## 7. Checklist Selesai dengan Benar
 
-- [ ] Jumlah pemeriksaan sama dengan jumlah unit, atau jumlah sampelnya disepakati tertulis.
-- [ ] Setiap pemeriksaan memuat nomor seri dan hasil ukurnya.
+- [ ] Tidak ada lagi baris **Belum Diperiksa**.
 - [ ] Unit yang gagal ada di karantina dengan nomor seri yang benar.
+- [ ] Hasil satu unit bisa ditemukan dengan mencari nomor serinya di **Pemeriksaan Mutu**.

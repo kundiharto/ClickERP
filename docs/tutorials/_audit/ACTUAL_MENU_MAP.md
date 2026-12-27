@@ -4,7 +4,7 @@
 
 Dibaca dari registry menu, aksi, izin, dan tampilan pada server uji berisi semua modul, lalu dicocokkan dengan berkas sumbernya. Terlihat atau tidaknya sebuah menu diuji dengan satu pengguna contoh per paket peran pada pengaturan bawaan. Yang diperiksa adalah menu, izin, dan tombol; isi alurnya baru dijalankan untuk temuan P0 dan tiga artikel pilot.
 
-**797 menu yang membuka layar** dari 143 modul, 736 alamat berbeda: 630 `active`, 13 `partial`, 154 `disabled`.
+**799 menu yang membuka layar** dari 145 modul, 738 alamat berbeda: 632 `active`, 13 `partial`, 154 `disabled`.
 
 - `active`: tampil untuk sedikitnya satu peran pada pengaturan bawaan. `partial`: layarnya ada, tetapi sebagian fungsinya belum ada atau belum terbukti; alasannya di kolom Catatan.
 - `disabled`: menunya ada di kode, tetapi tertutup oleh opsi fitur, mode pengembang, atau diarsipkan.
@@ -34,6 +34,7 @@ Bekerja di layar modul lain atau di belakang layar.
 - `clickerp_brand`: ClickERP — Merek
 - `clickerp_duplicate_guard`: ClickERP — Cegah Data Ganda
 - `clickerp_expense_ai`: ClickERP — Baca Struk Pengeluaran
+- `clickerp_helpdesk_repair`: ClickERP — Perbaikan dari Tiket
 - `clickerp_helpdesk_stock`: ClickERP — Tiket: Barang dan Garansi
 - `clickerp_invoice_ai`: ClickERP — Digitalisasi Faktur dengan AI
 - `clickerp_pi_creative_inquiry`: ClickERP — PI: Jembatan Inquiry ↔ Studio Kreatif
@@ -247,7 +248,7 @@ Bekerja di layar modul lain atau di belakang layar.
 |---|---|---|---|---|---|---|
 | Order ▸ Biaya Impor | `/odoo/action-clickerp_landed_cost.action_landed_cost` | active | Staf Pembelian, Manajer Pembelian & Gudang, Administrator ClickERP | Baru, Bukukan ke Stok, Isi dari Analisis Biaya, Batalkan Draf, Batalkan Pembagian | `odoo/addons/stock_landed_costs/views/stock_landed_cost_views.xml:123` | Judul aplikasi di bilah atas: Purchase. |
 | Order ▸ Penerimaan Perlu Biaya Impor | `/odoo/action-clickerp_landed_cost.action_receipts_need_cost` | active | Staf Pembelian, Manajer Pembelian & Gudang, Administrator ClickERP | Tandai sebagai To Do, Reservasi, Validasi, Cetak, Retur | `odoo/addons/stock/views/stock_picking_views.xml:66` | Judul aplikasi di bilah atas: Purchase. |
-| Order ▸ Klaim Pemasok | `/odoo/action-clickerp_return_claim.action_vendor_claims` | active | Staf Pembelian, Manajer Pembelian & Gudang, Administrator ClickERP | Baru, Lepas dari Karantina | `addons/clickerp_quality/views/quality_views.xml:255` | Judul aplikasi di bilah atas: Purchase. |
+| Order ▸ Klaim Pemasok | `/odoo/action-clickerp_return_claim.action_vendor_claims` | active | Staf Pembelian, Manajer Pembelian & Gudang, Administrator ClickERP | Baru, Lepas dari Karantina | `addons/clickerp_quality/views/quality_views.xml:260` | Judul aplikasi di bilah atas: Purchase. |
 | Order ▸ Vendor | `/odoo/vendors` | active | Staf Pembelian, Manajer Pembelian & Gudang, Direktur atau Pemilik, +1 | Baru | `odoo/odoo/addons/base/views/res_partner_views.xml:13` | Judul aplikasi di bilah atas: Purchase. |
 | Order ▸ Permintaan Penawaran | `/odoo/purchase` | active | Staf Pembelian, Manajer Pembelian & Gudang, Direktur atau Pemilik, +1 | Baru, Minta Persetujuan, Kirim PPw, Terima, Konfirmasi Order | `odoo/addons/purchase/views/purchase_views.xml:618` | Judul aplikasi di bilah atas: Purchase. |
 | Order ▸ Order Pembelian | `/odoo/purchase-orders` | active | Staf Pembelian, Manajer Pembelian & Gudang, Direktur atau Pemilik, +1 | Baru, Minta Persetujuan, Kirim PPw, Terima, Konfirmasi Order | `odoo/addons/purchase/views/purchase_views.xml:663` | Judul aplikasi di bilah atas: Purchase. |
@@ -460,13 +461,15 @@ Bekerja di layar modul lain atau di belakang layar.
 
 | Menu | Alamat | Status | Peran | Tombol utama | Sumber | Catatan |
 |---|---|---|---|---|---|---|
-| Kontrol ▸ Pemeriksaan Mutu | `/odoo/action-clickerp_quality.action_quality_check` | partial | Staf Gudang, Manajer Pembelian & Gudang, Supervisor Produksi, +3 | Baru, Lulus, Konfirmasi Hasil Ukur, Gagal, Periksa Ulang | `addons/clickerp_quality/views/quality_views.xml:101` | Pemeriksaan dibuat per produk, bukan per nomor seri. |
-| Kontrol ▸ Peringatan Mutu | `/odoo/action-clickerp_quality.action_quality_alert` | active | Staf Gudang, Manajer Pembelian & Gudang, Supervisor Produksi, +3 | Baru, Lepas dari Karantina | `addons/clickerp_quality/views/quality_views.xml:236` | - |
-| Pelaporan ▸ Analisis Pemeriksaan | `/odoo/action-clickerp_quality.action_quality_check_report` | active | Staf Gudang, Manajer Pembelian & Gudang, Supervisor Produksi, +3 | Lulus, Konfirmasi Hasil Ukur, Gagal, Periksa Ulang | `addons/clickerp_quality/views/quality_views.xml:119` | - |
+| Kontrol ▸ Pemeriksaan Mutu | `/odoo/action-clickerp_quality.action_quality_check` | partial | Staf Gudang, Manajer Pembelian & Gudang, Supervisor Produksi, +3 | Baru, Lulus, Konfirmasi Hasil Ukur, Gagal, Periksa Ulang | `addons/clickerp_quality/views/quality_views.xml:103` | Pemeriksaan dibuat per produk, bukan per nomor seri. |
+| Kontrol ▸ Peringatan Mutu | `/odoo/action-clickerp_quality.action_quality_alert` | active | Staf Gudang, Manajer Pembelian & Gudang, Supervisor Produksi, +3 | Baru, Lepas dari Karantina | `addons/clickerp_quality/views/quality_views.xml:241` | - |
+| Kontrol ▸ Alat Standar | `/odoo/action-clickerp_calibration.action_standard_equipment` | active | Staf Gudang, Manajer Pembelian & Gudang, Supervisor Produksi, +3 | Baru, Serah Terima | `addons/clickerp_calibration/views/equipment_views.xml:21` | - |
+| Pelaporan ▸ Analisis Pemeriksaan | `/odoo/action-clickerp_quality.action_quality_check_report` | active | Staf Gudang, Manajer Pembelian & Gudang, Supervisor Produksi, +3 | Lulus, Konfirmasi Hasil Ukur, Gagal, Periksa Ulang | `addons/clickerp_quality/views/quality_views.xml:122` | - |
 | Konfigurasi ▸ Titik Kontrol | `/odoo/action-clickerp_quality.action_quality_point` | active | Manajer Produksi, Administrator ClickERP | Baru, Terapkan Preset, Simpan sebagai Preset | `addons/clickerp_quality/views/quality_views.xml:4` | - |
-| Konfigurasi ▸ Tim Mutu | `/odoo/action-clickerp_quality.action_quality_team` | active | Manajer Produksi, Administrator ClickERP | Baru | `addons/clickerp_quality/views/quality_views.xml:329` | - |
-| Konfigurasi ▸ Penyebab Masalah | `/odoo/action-clickerp_quality.action_quality_reason` | active | Manajer Produksi, Administrator ClickERP | Baru | `addons/clickerp_quality/views/quality_views.xml:334` | - |
-| Konfigurasi ▸ Tahap Peringatan | `/odoo/action-clickerp_quality.action_quality_stage` | active | Manajer Produksi, Administrator ClickERP | Baru | `addons/clickerp_quality/views/quality_views.xml:339` | - |
+| Konfigurasi ▸ Tim Mutu | `/odoo/action-clickerp_quality.action_quality_team` | active | Manajer Produksi, Administrator ClickERP | Baru | `addons/clickerp_quality/views/quality_views.xml:334` | - |
+| Konfigurasi ▸ Penyebab Masalah | `/odoo/action-clickerp_quality.action_quality_reason` | active | Manajer Produksi, Administrator ClickERP | Baru | `addons/clickerp_quality/views/quality_views.xml:339` | - |
+| Konfigurasi ▸ Tahap Peringatan | `/odoo/action-clickerp_quality.action_quality_stage` | active | Manajer Produksi, Administrator ClickERP | Baru | `addons/clickerp_quality/views/quality_views.xml:344` | - |
+| Konfigurasi ▸ Aturan Kalibrasi | `/odoo/action-clickerp_calibration.action_calibration_rules` | active | Manajer Produksi, Administrator ClickERP | Baru | `addons/clickerp_calibration/views/equipment_views.xml:59` | - |
 
 ### Survei
 
@@ -588,11 +591,11 @@ Bekerja di layar modul lain atau di belakang layar.
 | Menu | Alamat | Status | Peran | Tombol utama | Sumber | Catatan |
 |---|---|---|---|---|---|---|
 | Helpdesk | `/odoo/action-clickerp_helpdesk.action_team_dashboard` | active | Direktur atau Pemilik, Agen Layanan Pelanggan, Manajer Layanan, +1 | Baru | `addons/clickerp_helpdesk/views/team_views.xml:71` | - |
-| Tiket ▸ Tiket Saya | `/odoo/action-clickerp_helpdesk.action_ticket_mine` | partial | Direktur atau Pemilik, Agen Layanan Pelanggan, Manajer Layanan, +1 | Baru, Tutup Tiket, Gabungkan, Artikel Bantu, Klasifikasi AI | `addons/clickerp_helpdesk/views/ticket_views.xml:65` | Tiket belum menyimpan produk, nomor seri, pesanan, atau garansi. |
-| Tiket ▸ Semua Tiket | `/odoo/action-clickerp_helpdesk.action_ticket` | partial | Direktur atau Pemilik, Agen Layanan Pelanggan, Manajer Layanan, +1 | Baru, Tutup Tiket, Gabungkan, Artikel Bantu, Klasifikasi AI | `addons/clickerp_helpdesk/views/ticket_views.xml:65` | Tiket belum menyimpan produk, nomor seri, pesanan, atau garansi. |
-| Pelaporan ▸ Analisis Tiket | `/odoo/action-clickerp_helpdesk.action_ticket_analysis` | active | Direktur atau Pemilik, Agen Layanan Pelanggan, Manajer Layanan, +1 | Tutup Tiket, Gabungkan, Artikel Bantu, Klasifikasi AI, Draf Balasan AI | `addons/clickerp_helpdesk/views/ticket_views.xml:3` | - |
+| Tiket ▸ Tiket Saya | `/odoo/action-clickerp_helpdesk.action_ticket_mine` | partial | Direktur atau Pemilik, Agen Layanan Pelanggan, Manajer Layanan, +1 | Baru, Tutup Tiket, Kirim Laporan Kerja, Gabungkan, Artikel Bantu | `addons/clickerp_helpdesk/views/ticket_views.xml:65` | Tiket belum menyimpan produk, nomor seri, pesanan, atau garansi. |
+| Tiket ▸ Semua Tiket | `/odoo/action-clickerp_helpdesk.action_ticket` | partial | Direktur atau Pemilik, Agen Layanan Pelanggan, Manajer Layanan, +1 | Baru, Tutup Tiket, Kirim Laporan Kerja, Gabungkan, Artikel Bantu | `addons/clickerp_helpdesk/views/ticket_views.xml:65` | Tiket belum menyimpan produk, nomor seri, pesanan, atau garansi. |
+| Pelaporan ▸ Analisis Tiket | `/odoo/action-clickerp_helpdesk.action_ticket_analysis` | active | Direktur atau Pemilik, Agen Layanan Pelanggan, Manajer Layanan, +1 | Tutup Tiket, Kirim Laporan Kerja, Gabungkan, Artikel Bantu, Klasifikasi AI | `addons/clickerp_helpdesk/views/ticket_views.xml:3` | - |
 | Pelaporan ▸ Analisis Status SLA | `/odoo/action-clickerp_helpdesk.action_ticket_sla` | active | Direktur atau Pemilik, Agen Layanan Pelanggan, Manajer Layanan, +1 | - | `addons/clickerp_helpdesk/views/ticket_views.xml:171` | - |
-| Pelaporan ▸ Rating Pelanggan | `/odoo/action-clickerp_helpdesk.action_ticket_rating` | active | Direktur atau Pemilik, Agen Layanan Pelanggan, Manajer Layanan, +1 | Baru, Tutup Tiket, Gabungkan, Artikel Bantu, Klasifikasi AI | `addons/clickerp_helpdesk/views/ticket_views.xml:157` | - |
+| Pelaporan ▸ Rating Pelanggan | `/odoo/action-clickerp_helpdesk.action_ticket_rating` | active | Direktur atau Pemilik, Agen Layanan Pelanggan, Manajer Layanan, +1 | Baru, Tutup Tiket, Kirim Laporan Kerja, Gabungkan, Artikel Bantu | `addons/clickerp_helpdesk/views/ticket_views.xml:157` | - |
 | Konfigurasi ▸ Tim Helpdesk | `/odoo/action-clickerp_helpdesk.action_team` | active | Manajer Layanan, Administrator ClickERP | Baru | `addons/clickerp_helpdesk/views/team_views.xml:88` | - |
 | Konfigurasi ▸ Tahap | `/odoo/action-clickerp_helpdesk.action_stage` | active | Manajer Layanan, Administrator ClickERP | Baru | `addons/clickerp_helpdesk/views/team_views.xml:105` | - |
 | Konfigurasi ▸ Kebijakan SLA | `/odoo/action-clickerp_helpdesk.action_sla` | active | Manajer Layanan, Administrator ClickERP | Baru | `addons/clickerp_helpdesk/views/team_views.xml:113` | - |
