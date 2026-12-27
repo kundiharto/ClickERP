@@ -4,7 +4,7 @@
         <div class="clickerp_bm o_action">
             <div class="clickerp_bm_top px-4 py-3">
                 <div class="d-flex align-items-center gap-2 flex-wrap mb-2">
-                    <h4 class="mb-0 me-auto">Bank Matching</h4>
+                    <h4 class="mb-0 me-auto">Rekonsiliasi Bank</h4>
                     <button class="btn btn-sm btn-outline-secondary" t-on-click="this.importFile">Impor file</button>
                     <button class="btn btn-sm btn-outline-secondary" t-on-click="this.findDuplicates">Temukan Transaksi Duplikat</button>
                     <button class="btn btn-sm btn-primary" t-on-click="this.autoReconcile">Rekonsiliasi otomatis</button>

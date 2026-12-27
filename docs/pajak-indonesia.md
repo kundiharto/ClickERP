@@ -83,6 +83,8 @@ Bila berkasnya keliru, klik **Batalkan Impor**. Nomor yang masuk ke Masa PPN ter
 ### PPh yang dipotong pelanggan
 Pelanggan yang memotong PPh membayar kurang dari nilai fakturnya. [Rekonsiliasi bank](modul/keuangan.md#rekonsiliasi-bank) mengenali selisih itu, membukukannya ke akun PPh dibayar dimuka, lalu membuat barisnya di **Pajak Indonesia ▸ Bukti Potong dari Pelanggan** dengan status **Menunggu berkas**. Setelah pelanggan mengirim bukti potongnya, isi nomornya dan unggah berkasnya; statusnya menjadi **Diterima**.
 
+Bukti potong yang ditunggu lebih dari 30 hari muncul di **Insights**, dan salesperson pelanggannya mendapat aktivitas **Minta Bukti Potong** di kontak pelanggan itu. Aktivitasnya hilang sendiri setelah berkasnya diterima. Jaraknya diatur di **Ingatkan Bukti Potong Setelah (hari)**; 0 berarti tidak diingatkan.
+
 Yang dikenali sejak awal adalah PPh 23 jasa dan PPh 22 pemungut. Pilihan dan akunnya diatur di **Konfigurasi**, bagian **PPh yang Dipotong Pelanggan**. Tarifnya mengikuti Objek Pajak PPh, jadi periksa dulu seperti yang lain.
 
 ## 6. Batasan yang diketahui

@@ -37,7 +37,7 @@
                     <div class="oe_title"><h1><field name="display_name"/></h1></div>
                     <group>
                         <group string="Permintaan">
-                            <field name="partner_id"/><field name="submitter_id"/><field name="amount_total"/><field name="reason_note"/>
+                            <field name="partner_id"/><field name="submitter_id"/><field name="amount_total"/><field name="summary"/><field name="reason_note"/>
                         </group>
                         <group string="Termin dan DP" invisible="not terms_needed">
                             <field name="term_name"/><field name="term_days"/><field name="standard_days"/>
@@ -90,7 +90,7 @@
         <field name="view_mode">list,form</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">Belum ada pengajuan</p>
-            <p>Penawaran yang termin, DP, atau jumlahnya di luar standar diajukan dari penawarannya, lewat “Ajukan Persetujuan”.</p>
+            <p>Penawaran yang termin, DP, atau jumlahnya di luar standar, atau yang pelanggannya menunggak, diajukan dari penawarannya, lewat “Ajukan Persetujuan”.</p>
         </field>
     </record>
     <menuitem id="menu_exception" name="Pengajuan Syarat Khusus" parent="sale.sale_order_menu" action="action_exception" sequence="81"

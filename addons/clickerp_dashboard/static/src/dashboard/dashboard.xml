@@ -61,7 +61,7 @@
     <t t-name="clickerp_dashboard.KpiCard">
         <article class="ck-card ck-kpi" t-att-class="{ 'ck-busy': this.props.busy and this.props.data }">
             <div class="ck-kpi-top">
-                <span t-attf-class="ck-tile ck-ink-{{this.props.meta.color}}"><LucideIcon name="this.props.meta.icon" size="15"/></span>
+                <span t-attf-class="ck-tile ck-{{this.props.meta.color}}"><LucideIcon name="this.props.meta.icon" size="15"/></span>
                 <h2 t-out="this.props.meta.label" t-att-data-tooltip="this.props.meta.source" data-tooltip-delay="250"/>
                 <ChangePill t-if="this.hasChange" value="this.props.data.change" good="this.props.data.good"/>
             </div>
@@ -264,16 +264,16 @@
                                     <button type="button" t-attf-aria-label="Sembunyikan {{this.name(code)}}" title="Sembunyikan kartu" t-on-click="() => this.hide(code)"><LucideIcon name="'x'" size="14"/></button>
                                 </div>
                                 <KpiCard t-if="this.kind(code) === 'kpi'" meta="this.state.layout.widgets[code]" data="this.state.data[code]"
-                                         currency="this.state.layout.currency" busy="this.state.busy" open.bind="this.open" retry="() => this.retry(code)"/>
+                                         currency="this.state.layout.currency" busy="!!this.state.old[code]" open.bind="this.open" retry="() => this.retry(code)"/>
                                 <TrendCard t-elif="code === 'trend'" data="this.state.data.trend" period="this.state.range" series="this.state.layout.series" selected="this.state.series"
-                                           currency="this.state.layout.currency" busy="this.state.busy" select.bind="this.setSeries" open.bind="this.open" retry="() => this.retry('trend')"/>
-                                <ActivityCard t-elif="code === 'activity'" meta="this.state.layout.widgets.activity" data="this.state.data.activity" expanded="this.state.expanded" busy="this.state.busy"
+                                           currency="this.state.layout.currency" busy="!!this.state.old[code]" select.bind="this.setSeries" open.bind="this.open" retry="() => this.retry('trend')"/>
+                                <ActivityCard t-elif="code === 'activity'" meta="this.state.layout.widgets.activity" data="this.state.data.activity" expanded="this.state.expanded" busy="!!this.state.old[code]"
                                               openItem.bind="this.openItem" expand.bind="this.expand" retry="() => this.retry('activity')"/>
                                 <VisualCard t-elif="this.kind(code) === 'visual'" type="code" meta="this.meta(code)" data="this.state.data[code]" period="this.state.range"
                                             splits="code === 'split' ? this.state.layout.splits : []" selected="this.state.split" select.bind="this.setSplit"
-                                            currency="this.state.layout.currency" busy="this.state.busy" open.bind="this.open" retry="() => this.retry(code)"/>
+                                            currency="this.state.layout.currency" busy="!!this.state.old[code]" open.bind="this.open" retry="() => this.retry(code)"/>
                                 <ListCard t-else="" meta="this.state.layout.widgets[code]" data="this.state.data[code]"
-                                          currency="this.state.layout.currency" busy="this.state.busy" openItem.bind="this.openItem" open.bind="this.open" retry="() => this.retry(code)"/>
+                                          currency="this.state.layout.currency" busy="!!this.state.old[code]" openItem.bind="this.openItem" open.bind="this.open" retry="() => this.retry(code)"/>
                             </div>
                         </div>
                     </t>

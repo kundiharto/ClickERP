@@ -1,8 +1,14 @@
 """Bukti potong yang diterima dari pelanggan. PPh yang mereka potong baru dapat dikreditkan bila bukti potongnya ada,
 jadi setiap potongan dicatat sejak uangnya masuk dan tetap terbuka sampai berkasnya diterima."""
-from odoo import api, fields, models
-from odoo.exceptions import UserError
+from datetime import timedelta
 
+from markupsafe import Markup
+
+from odoo import api, fields, models
+from odoo.exceptions import UserError, ValidationError
+from odoo.tools import format_date, formatLang
+
+ASK = 'clickerp_l10n_id_tax.activity_ask_withheld'
 PREPAID = {'pph21': '11510010', 'pph22': '11510020', 'pph23': '11510030'}
 
 
@@ -26,9 +32,22 @@ class TaxConfig(models.Model):
 
     withheld_account_id = fields.Many2one('account.account', 'Akun PPh Dibayar Dimuka', domain="[('company_ids', 'in', company_id)]",
                                           help='Untuk PPh yang dipotong pelanggan. Kosong = akun PPh dibayar dimuka bawaan bagan akun.')
+    withheld_remind_days = fields.Integer('Ingatkan Bukti Potong Setelah (hari)', default=30,
+                                          help='Bukti potong dari pelanggan yang ditunggu lebih lama dari ini muncul di Insights, dan salesperson pelanggannya '
+                                               'mendapat aktivitas untuk memintanya. 0 = tidak diingatkan.')
     customer_tax_object_ids = fields.Many2many('clickerp.tax.object', string='PPh yang Biasa Dipotong Pelanggan', domain="[('kind', '!=', 'pph4a2')]",
                                                help='Dipakai untuk menjelaskan transfer yang kurang dari nilai fakturnya. Kosong = PPh 23 jasa dan PPh 22 pemungut. '
                                                     'Cukup satu objek per tarif.')
+
+    @api.constrains('withheld_remind_days')
+    def _check_withheld_remind_days(self):
+        if any(conf.withheld_remind_days < 0 for conf in self):
+            raise ValidationError(self.env._('Jarak pengingat bukti potong tidak boleh negatif.'))
+
+    @api.model
+    def _withheld_remind_days(self, company=None):
+        conf = self.sudo().search([('company_id', '=', (company or self.env.company).id)], limit=1)
+        return conf.withheld_remind_days if conf else 30
 
     def _customer_tax_objects(self):
         self.ensure_one()
@@ -81,6 +100,44 @@ class TaxWithheld(models.Model):
     def _compute_display_name(self):
         for rec in self:
             rec.display_name = rec.name or self.env._('PPh %(partner)s %(date)s', partner=rec.partner_id.name or '', date=rec.date or '')
+
+    # ------------------------------------------------------------------ diminta ke pelanggan
+    @api.model
+    def _late_domain(self, company=None):
+        """Bukti potong yang ditunggu lebih lama dari batas perusahaan; None bila pengingatnya dimatikan."""
+        company = company or self.env.company
+        days = self.env['clickerp.tax.config']._withheld_remind_days(company)
+        if not days:
+            return None
+        return [('state', '=', 'waiting'), ('company_id', '=', company.id), ('date', '<', fields.Date.context_today(self) - timedelta(days=days))]
+
+    @api.model
+    def _cron_ask_salesperson(self):
+        """Satu aktivitas per pelanggan untuk salesperson-nya, dipasang di kontak supaya dapat dibuka tanpa hak akuntansi."""
+        for company in self.env['res.company'].sudo().search([]):
+            domain = self.sudo()._late_domain(company)
+            for owner, slips in self.sudo().search(domain).grouped(lambda s: s.partner_id.commercial_partner_id).items() if domain else ():
+                user = (slips.partner_id.user_id | owner.user_id | slips.invoice_ids.invoice_user_id).filtered(lambda u: u.active and not u.share)[:1]
+                if not user or owner.activity_search([ASK]):
+                    continue
+                rows = Markup('').join(Markup('<li>%s</li>') % ' · '.join(filter(None, [
+                    ', '.join(slip.invoice_ids.mapped('name')), format_date(self.env, slip.date), formatLang(self.env, slip.amount, currency_obj=slip.currency_id)])) for slip in slips)
+                # Tanpa email: aktivitasnya sudah tampil di layar salesperson.
+                owner.with_context(mail_activity_quick_update=True).activity_schedule(
+                    ASK, user_id=user.id, summary=self.env._('Minta bukti potong PPh (%s)', len(slips)),
+                    note=self.env._('Pelanggan ini memotong PPh, tetapi bukti potongnya belum kita terima. Minta berkasnya, lalu teruskan ke bagian keuangan.') + Markup('<ul>%s</ul>') % rows)
+
+    def _close_asks(self):
+        """Aktivitasnya hilang sendiri begitu tidak ada lagi yang ditunggu dari pelanggan itu."""
+        for owner in self.sudo().partner_id.commercial_partner_id:
+            if not self.sudo().search_count([('state', '=', 'waiting'), ('partner_id', 'child_of', owner.id)], limit=1):
+                owner.activity_unlink([ASK])
+
+    def write(self, vals):
+        result = super().write(vals)
+        if {'file', 'cancelled'} & set(vals):
+            self._close_asks()
+        return result
 
     def _cancel(self, reason):
         for rec in self.filtered(lambda r: not r.cancelled):

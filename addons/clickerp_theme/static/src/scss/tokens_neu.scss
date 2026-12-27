@@ -1,45 +1,16 @@
-// Gaya timbul untuk layar ringkasan (Ringkasan, Insights, Laporan Penjualan) dan bilah menu. Formulir dan daftar tetap memakai tokens.scss.
-// Layar menyalakannya dengan `useNeu()` dari theme/neu.js; bilah menu selalu memakainya. Nilai gelapnya di tokens_neu_dark.scss.
-body.ck-neu-on, .ck-sidebar {
-    --ck-bg: #e6e8ee;
-    --ck-sidebar: #e6e8ee;
-    --ck-surface: #ebedf2;
-    --ck-surface-2: #e4e7ed;
-    --ck-border: #d5d9e2;
-    --ck-border-strong: #c0c6d4;
-    --ck-text: #1f2333;
-    --ck-text-2: #565b70;
-
-    --ck-primary-strong: #5644b8;
-    --ck-primary-soft: #dedaf3;
-    --ck-nav-active: #e4e7ed;
-    --ck-violet-soft: #dedaf3; --ck-violet-ink: #5644b8;
-    --ck-mint-soft: #d7ecdf;   --ck-mint-ink: #1c6f4c;
-    --ck-coral-soft: #f7ddd2;  --ck-coral-ink: #9c3d1d;
-    --ck-blue-soft: #d5e1f7;   --ck-blue-ink: #2a55b0;
-    --ck-amber-soft: #f6e5c9;  --ck-amber-ink: #7a4f09;
-    --ck-rose-soft: #f6dcdc;   --ck-rose-ink: #a52f35;
-
-    // Urutan lolos uji buta warna antar-tetangga di atas latar abu; `on` = tulisan di atas warnanya
+// Warna grafik untuk Ringkasan, Insights, dan Laporan Penjualan. Latar, kartu, tulisan, dan bayangannya memakai tokens.scss seperti layar lain.
+// Layar menyalakannya dengan `useNeu()` dari theme/neu.js. Nilai gelapnya di tokens_neu_dark.scss.
+body.ck-neu-on {
+    // Urutan lolos uji buta warna antar-tetangga; `on` = tulisan di atas warnanya
     --ck-chart-1: #6a4fd0; --ck-on-1: #fff;
     --ck-chart-2: #0d8f86; --ck-on-2: #04100f;
     --ck-chart-3: #d9731a; --ck-on-3: #1b1405;
     --ck-chart-4: #1f6fd1; --ck-on-4: #fff;
     --ck-chart-5: #c93b86; --ck-on-5: #fff;
-    --ck-chart-other: #b4b9c8;
+    --ck-chart-other: #b9bccb;
     --ck-chart-compare: #868ca2;
-    --ck-chart-grid: #d6dae3;
-    --ck-track: #d9dde6;
+    --ck-chart-grid: #e6e6f0;
+    --ck-track: #e6e4f3;
     // Kepadatan: satu warna, dari sepi ke ramai
-    --ck-heat-0: #d9d8ea; --ck-heat-1: #beb4ea; --ck-heat-2: #9c8be0; --ck-heat-3: #7b63d6; --ck-heat-4: #4f35b0;
-
-    --ck-radius: 17px;
-    --ck-high: #fff;
-    --ck-low: #c6cbd7;
-    --ck-shadow: 5px 5px 13px var(--ck-low), -5px -5px 12px var(--ck-high);
-    --ck-shadow-hover: 7px 7px 17px var(--ck-low), -6px -6px 14px var(--ck-high);
-    --ck-shadow-sm: 2px 2px 6px var(--ck-low), -2px -2px 5px var(--ck-high);
-    --ck-shadow-in: inset 2px 2px 6px var(--ck-low), inset -2px -2px 5px var(--ck-high);
-    --ck-shadow-pop: 0 8px 28px rgba(20, 22, 40, .22);
-    --ck-highlight: 0 0 transparent;
+    --ck-heat-0: #e9e6f9; --ck-heat-1: #c9bff2; --ck-heat-2: #a493e6; --ck-heat-3: #7b63d6; --ck-heat-4: #4f35b0;
 }

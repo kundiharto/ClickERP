@@ -88,7 +88,7 @@
     position: relative; padding: 13px 14px;
     &:hover { box-shadow: var(--ck-shadow-hover), var(--ck-highlight); transform: translateY(-2px); }
     h2 { flex: 1; min-width: 0; font-size: 12px; font-weight: 500; line-height: 1.25; color: var(--ck-text-2); position: relative; z-index: 1; cursor: help; }
-    .ck-kpi-top { display: flex; align-items: center; gap: 7px; min-height: 32px; .ck-tile { width: 28px; height: 28px; border-radius: 9px; box-shadow: var(--ck-shadow-sm, none); } .ck-pill { font-size: 11px; padding: 1px 6px; gap: 1px; } }
+    .ck-kpi-top { display: flex; align-items: center; gap: 7px; min-height: 32px; .ck-tile { width: 28px; height: 28px; border-radius: 9px; } .ck-pill { font-size: 11px; padding: 1px 6px; gap: 1px; } }
     .ck-kpi-value {
         border: 0; background: none; padding: 0; margin: 8px 0 2px; text-align: left; align-self: flex-start; max-width: 100%;
         font-size: 24px; line-height: 1.2; font-weight: 700; letter-spacing: -.025em; color: var(--ck-text); white-space: nowrap;
@@ -138,7 +138,7 @@
 // ---------------------------------------------------------------- kartu bergambar
 .ck-visual-sub { margin: -10px 0 10px; font-size: 12.5px; color: var(--ck-text-2); }
 .ck-visual-hold { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
-.ck-well { border-radius: 12px; box-shadow: var(--ck-shadow-in, none); background: var(--ck-surface-2); border: 1px solid var(--ck-border); padding: 9px; }
+.ck-well { border-radius: 12px; background: var(--ck-surface-2); border: 1px solid var(--ck-border); padding: 9px; }
 .ck-visual {
     min-width: 0; width: 100%;
     svg { display: block; }
@@ -171,7 +171,7 @@
 }
 
 // ---------------------------------------------------------------- mengatur kartu
-.ck-arrange[aria-pressed="true"] { color: var(--ck-primary-strong); box-shadow: var(--ck-shadow-in, none); }
+.ck-arrange[aria-pressed="true"] { color: var(--ck-primary-strong); }
 .ck-arrange-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; padding: 9px 13px; border-radius: 12px; background: var(--ck-surface-2); border: 1px solid var(--ck-border); font-size: 13px; color: var(--ck-text-2); .ck-restore { margin-left: auto; } }
 .ck-arranging .ck-slot {
     cursor: grab; border-radius: var(--ck-radius); outline: 1.5px dashed var(--ck-primary); outline-offset: 3px;

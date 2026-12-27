@@ -5,6 +5,7 @@ from freezegun import freeze_time
 from odoo.exceptions import UserError
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
+from odoo.tools import BinaryBytes
 
 
 @tagged('post_install', '-at_install', 'clickerp_roles')
@@ -92,3 +93,29 @@ class TestTaxIdIntegration(TransactionCase):
         slip.date = '2044-04-01'
         self.assertIsNone(card('2044-04-30'), 'masa April baru jatuh tempo 20 Mei')
         self.assertEqual(card('2044-05-10')['count'], 1)
+
+    # ---------- bukti potong yang ditunggu dari pelanggan ----------
+    def _withheld(self, day, **vals):
+        customer = vals.pop('partner', None) or self.env['res.partner'].create({'name': 'Pelanggan Pemotong'})
+        return self.env['clickerp.tax.withheld'].create({
+            'partner_id': customer.id, 'tax_object_id': self.env['clickerp.tax.object'].search([], limit=1).id, 'date': day, 'amount': 20000, **vals})
+
+    def test_08_awaited_slip_card(self):
+        self.env['clickerp.tax.withheld'].search([]).write({'cancelled': True})
+        card = lambda day: self._card('tax_withheld_waiting_old', day)
+        slip = self._withheld('2044-03-01')
+        self.assertIsNone(card('2044-03-31'), 'tepat 30 hari')
+        found = card('2044-04-01')
+        self.assertEqual((found['count'], found['amount']), (1, 20000))
+        self.assertIn('Pelanggan Pemotong, sudah ditunggu 31 hari', found['body'])
+        self.assertEqual(self.env['clickerp.tax.withheld'].search(found['domain']), slip)
+        config = self.env['clickerp.tax.config']._get()
+        config.withheld_remind_days = 60
+        self.assertIsNone(card('2044-04-01'), 'jaraknya mengikuti pengaturan')
+        config.withheld_remind_days = 0
+        self.assertIsNone(card('2045-04-01'), 'dimatikan')
+        config.withheld_remind_days = 30
+        slip.file = BinaryBytes(b'%PDF-1.4')
+        self.assertIsNone(card('2044-04-01'), 'sudah diterima')
+        self._withheld('2044-03-01', cancelled=True)
+        self.assertIsNone(card('2044-04-01'), 'dibatalkan')

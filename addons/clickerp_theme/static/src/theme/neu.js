@@ -2,7 +2,7 @@ import { onMounted, onWillUnmount } from "@odoo/owl";
 
 let screens = 0;
 
-/** Pakai gaya timbul selama layar ini terbuka. Dihitung, karena layar baru dipasang sebelum layar lama dilepas. */
+/** Pakai warna grafik dan ukuran padat selama layar ini terbuka. Dihitung, karena layar baru dipasang sebelum layar lama dilepas. */
 export function useNeu() {
     onMounted(() => {
         screens++;

@@ -64,6 +64,7 @@ export class ClickDashboard extends Component {
             range: null,
             data: {},
             busy: false,
+            old: {}, // kartu yang masih menampilkan angka sebelumnya
             series: "",
             split: "",
             expanded: false,
@@ -158,6 +159,7 @@ export class ClickDashboard extends Component {
         const half = Math.ceil(rest.length / 2);
         const waves = [[wanted.filter((c) => kpis.includes(c)), charts.slice(0, FIRST)], [rest.slice(0, half), rest.slice(half)]];
         this.state.busy = true;
+        this.state.old = Object.fromEntries(wanted.filter((c) => this.state.data[c]).map((c) => [c, true]));
         for (const wave of waves) {
             await Promise.all(wave.filter((g) => g.length).map((g) => this.loadGroup(g, request)));
             if (request !== this.request) {
@@ -165,6 +167,7 @@ export class ClickDashboard extends Component {
             }
         }
         this.state.busy = false;
+        this.state.old = {};
         this.env.bus.trigger("CLICKERP:BADGES");
     }
     async loadGroup(codes, request = this.request) {
@@ -172,6 +175,7 @@ export class ClickDashboard extends Component {
             const result = await this.fetch(codes);
             if (request === this.request) {
                 Object.assign(this.state.data, result.widgets);
+                codes.forEach((c) => delete this.state.old[c]);
                 this.state.range = result.period;
             }
         } catch (e) {

@@ -144,7 +144,8 @@ class ClickerpBankImport(models.TransientModel):
             statement.balance_end_real = end
         statement.message_post(body=f'Impor {fmt.upper()}: {len(new)} transaksi ditambahkan, {dup} duplikat dilewati.') if hasattr(statement, 'message_post') else None
         return {'type': 'ir.actions.act_window', 'name': f'Hasil impor: {len(new)} transaksi', 'res_model': 'account.bank.statement.line',
-                'view_mode': 'list,form', 'domain': [('id', 'in', lines.ids)]}
+                'view_mode': 'list,form', 'views': [(self.env.ref('clickerp_bank_import.view_import_result_list').id, 'list'), (False, 'form')],
+                'domain': [('id', 'in', lines.ids)]}
 
 
 class AccountJournal(models.Model):

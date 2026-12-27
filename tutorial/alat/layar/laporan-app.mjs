@@ -20,7 +20,7 @@ await alur(async (hal) => {
   await potret(hal, 'laporan-app/02-buku-besar', { tanda: [[bank.locator('td').first(), 'kanan']] });
 
   await sebagai(hal, 'ratna', 'Keuangan & Akuntansi');
-  await menuLagi(hal, 'Tinjauan', 'Penutupan Tahunan');
+  await menuLagi(hal, 'Tinjauan', 'Penutupan Buku');
   await baru(hal);
   await isiTanggal(hal, 'date_from', '01/01/2026');
   await isiTanggal(hal, 'date_to', '31/12/2026');

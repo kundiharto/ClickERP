@@ -38,6 +38,7 @@ Fakturnya dibiarkan bersisa sedikit, dan pelanggan terus menerima pengingat. Men
 - **Yang dikenali sejak awal adalah PPh 23 jasa dan PPh 22 pemungut.** Jenis lainnya ditambahkan Manajer Keuangan di **Konfigurasi** pajak.
 - **Potongannya bukan biaya.** Ia dicatat sebagai pajak dibayar di muka, dan bisa diperhitungkan kembali bila bukti potongnya ada.
 - **Status baru berubah setelah berkasnya diunggah.** Mengisi nomor saja belum cukup.
+- **Yang ditunggu lebih dari 30 hari diingatkan sendiri.** Kartunya muncul di **Insights**, dan salesperson pelanggannya mendapat aktivitas **Minta Bukti Potong**. Jaraknya diatur Manajer Keuangan di **Konfigurasi** pajak.
 - **Barisnya mengikuti pencocokan bank.** Bila pencocokannya dibatalkan, bukti potongnya ikut dibatalkan.
 
 ## 6. Jebakan Umum & Rencana Darurat (Fallback)
@@ -48,7 +49,7 @@ Fakturnya dibiarkan bersisa sedikit, dan pelanggan terus menerima pengingat. Men
 | Yang ditawarkan PPh 23, padahal fakturnya hanya barang | Selisihnya kebetulan 2% dari DPP | Jangan divalidasi. Tanyakan dasar potongannya ke pelanggan |
 | Tertulis ada lebih dari satu kemungkinan yang sama kuatnya | Beberapa gabungan faktur jumlahnya sama | Minta pelanggan menyebut nomor faktur yang dibayar |
 | Jumlah di bukti potong berbeda | Pelanggan memotong dari dasar yang lain | Minta pelanggan membetulkan. Jangan mengubah angka di sistem agar sama |
-| Bukti potongnya tidak kunjung datang | Belum ada yang meminta | Lihat kolom **Menunggu (hari)**, lalu tagih mulai dari yang terlama |
+| Bukti potongnya tidak kunjung datang | Pelanggan belum menerbitkannya | Pakai saringan **Ditunggu Lebih dari 30 Hari**, lalu tagih mulai dari yang terlama |
 
 ## 7. Checklist Selesai dengan Benar
 

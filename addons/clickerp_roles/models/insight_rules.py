@@ -4,7 +4,7 @@ from datetime import timedelta
 from dateutil.relativedelta import relativedelta
 
 from odoo import fields
-from odoo.tools import format_date
+from odoo.tools import format_amount, format_date
 
 from odoo.addons.clickerp_insights.models.insight_rules import _result, rule
 
@@ -173,6 +173,20 @@ def tax_withholding_draft_old(env):
                    f'Batas lapor SPT Masa PPh yang paling awal {format_date(env, due)}. Periksa, lalu terbitkan bukti potongnya di Coretax/e-Bupot.',
                    'critical' if days <= urgent else 'warning', 'clickerp.tax.withholding', domain, len(rows), None,
                    'Tampilkan bukti potong PPh draf yang mendekati batas lapor, dikelompokkan per masa pajak dan penerima.')
+
+
+@rule('tax_withheld_waiting_old', ['clickerp.tax.withheld'])
+def tax_withheld_waiting_old(env):
+    """Kebalikan dari kartu di atas: bukti potong yang diterbitkan pelanggan dan belum kita terima."""
+    domain = env['clickerp.tax.withheld']._late_domain()
+    slips = env['clickerp.tax.withheld'].search(domain, order='date, id') if domain else None
+    if not slips:
+        return None
+    total, oldest = sum(slips.mapped('amount')), slips[0]
+    return _result(f'{len(slips)} bukti potong dari pelanggan belum diterima ({format_amount(env, total, env.company.currency_id)})',
+                   f'Yang tertua dari {oldest.partner_id.name}, sudah ditunggu {oldest.days_waiting} hari. PPh yang dipotong baru dapat dikreditkan bila bukti potongnya ada.',
+                   'warning', 'clickerp.tax.withheld', domain, len(slips), total,
+                   'Kelompokkan bukti potong yang belum diterima per pelanggan, urut dari yang paling lama ditunggu.')
 
 
 @rule('barcode_unknown_scans', ['clickerp.barcode.scan.log'])

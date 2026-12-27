@@ -82,14 +82,14 @@ class SaleOrder(models.Model):
                 if product.sudo().sale_moq > 0 and product.uom_id.compare(qty, product.sudo().sale_moq) < 0]
 
     def _control_issues(self, approvals=None, term=None):
-        """Yang masih perlu persetujuan: {'terms': {...} | None, 'moq': [...], 'open': bool}. `approvals`: persetujuan yang ikut diperhitungkan.
+        """Yang masih perlu persetujuan: {'terms': {...} | None, 'moq': [...], 'overdue': hari | None, 'open': bool}. `approvals`: persetujuan yang ikut diperhitungkan.
         `term`: menilai termin yang diminta, bukan termin yang sedang dipakai."""
         self.ensure_one()
         if approvals is None:
             approvals = self.sudo().exception_ids.filtered(lambda e: e.state == 'approved')
         if self._quote_from_finished_work():
-            return {'terms': None, 'moq': [], 'open': False}
-        terms, texts = None, []
+            return {'terms': None, 'moq': [], 'overdue': None, 'open': False}
+        terms, texts, overdue = None, [], None
         if self.partner_id:
             days, dp = self._control_terms(term)
             standard = self.env['clickerp.sale.control']._standard(self.partner_id, self.company_id or self.env.company)
@@ -100,10 +100,16 @@ class SaleOrder(models.Model):
                     texts.append(self.env._('DP %(a)s, standarnya %(b)s', a=_pct(dp), b=_pct(standard['dp'])))
             terms = {'days': days, 'dp': dp, 'standard': standard, 'texts': texts}
         moq = [row for row in self._control_moq() if not any(e._covers_moq(self, row[0], row[2]) for e in approvals)]
-        return {'terms': terms, 'moq': moq, 'open': bool(texts or moq)}
+        # Pesanan yang sudah dikonfirmasi tidak ditahan karena tunggakan; yang ditahan penawaran berikutnya.
+        company, Control = self.company_id or self.env.company, self.env['clickerp.sale.control']
+        if self.state != 'sale' and not any(e._covers_overdue(self) for e in approvals) and Control._overdue(self.partner_id, company):
+            overdue = Control._for(company).overdue_days
+        return {'terms': terms, 'moq': moq, 'overdue': overdue, 'open': bool(texts or moq or overdue is not None)}
 
     def _control_texts(self, issues):
         texts = list((issues['terms'] or {}).get('texts') or [])
+        if issues['overdue'] is not None:   # nilainya hanya untuk penyetuju
+            texts.append(self.env._('pelanggan punya tagihan yang lewat jatuh tempo lebih dari %s hari', issues['overdue']))
         return texts + [self.env._('%(p)s minimum %(m)s %(u)s, diminta %(q)s %(u)s', p=product.display_name, m=_qty(minimum), q=_qty(qty), u=product.uom_id.name)
                         for product, minimum, qty in issues['moq']]
 
@@ -117,6 +123,8 @@ class SaleOrder(models.Model):
         text = '; '.join(self._control_texts(issues))
         if self.sudo().exception_pending:
             return self.env._('Menunggu persetujuan: %s.', text)
+        if issues['overdue'] is not None and not issues['moq'] and not (issues['terms'] or {}).get('texts'):   # mengubah isi penawaran tidak menolong
+            return self.env._('Perlu persetujuan: %s. Penawaran dapat dikirim setelah tagihannya dibayar, atau klik “Ajukan Persetujuan”.', text)
         return self.env._('Perlu persetujuan: %s. Klik “Ajukan Persetujuan”, atau sesuaikan isinya, sebelum penawaran dikirim atau dikonfirmasi.', text)
 
     def _quote_hold_message(self):
@@ -167,8 +175,7 @@ class SaleOrder(models.Model):
         if self.env.context.get('sale_control_defer') or not self.ids:
             return
         active = self.env['clickerp.sale.exception'].sudo().search([
-            ('order_id', 'in', self.ids), '|', '&', ('state', 'in', ('pending', 'approved')), ('order_id.state', 'in', ('draft', 'cancel')),
-            '&', ('state', '=', 'pending'), ('after_confirm', '=', True)])
+            ('order_id', 'in', self.ids), '|', ('state', '=', 'pending'), '&', ('state', '=', 'approved'), ('order_id.state', 'in', ('draft', 'cancel'))])
         for request in active:
             if request._outdated():
                 request._invalidate()

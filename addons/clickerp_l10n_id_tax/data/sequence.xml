@@ -15,4 +15,18 @@
         <field name="interval_number">1</field>
         <field name="interval_type">days</field>
     </record>
+    <record id="activity_ask_withheld" model="mail.activity.type">
+        <field name="name">Minta Bukti Potong</field>
+        <field name="icon">receipt_long</field>
+        <field name="res_model">res.partner</field>
+        <field name="delay_count">3</field>
+    </record>
+    <record id="cron_ask_withheld" model="ir.cron">
+        <field name="name">Pajak: minta bukti potong yang lama ditunggu</field>
+        <field name="model_id" ref="model_clickerp_tax_withheld"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_ask_salesperson()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
 </odoo>

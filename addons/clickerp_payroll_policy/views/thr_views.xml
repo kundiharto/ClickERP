@@ -40,6 +40,8 @@
         <field name="name">hr.salary.attachment.form.thr</field>
         <field name="model">hr.salary.attachment</field>
         <field name="inherit_id" ref="clickerp_payroll.view_attachment_form"/>
-        <field name="arch" type="xml"><field name="date_start" position="after"><field name="thr_date" invisible="not thr_date"/></field></field>
+        <field name="arch" type="xml">
+            <field name="date_start" position="after"><field name="thr_date" invisible="not thr_date"/></field>
+        </field>
     </record>
 </odoo>

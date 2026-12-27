@@ -1,3 +1,18 @@
+# PR_TERAKHIR — Tutup bulan, pelanggan menunggak, order terpecah, bukti potong, dan nama di mutasi bank
+
+- **Tutup bulan (`clickerp_account_closing`).** Menu **Penutupan Buku** kini punya jenis Bulanan dengan daftar periksa yang sama. **Kunci Bulan Ini** menampilkan ringkasan dulu. **Buka Kembali** wajib beralasan, berlaku juga untuk tahunan, dan hanya untuk Administrator Akuntansi. Akuntan menyiapkan. Bawaannya mati.
+- **Pelanggan menunggak (`clickerp_sale_control`).** Batas hari dan nilai di **Kendali Penjualan**. Penawaran yang kena masuk ke **Pengajuan Syarat Khusus** dan lepas sendiri setelah dibayar. Bawaannya mati.
+- **Order terpecah (`clickerp_roles`, `clickerp_approvals`).** **Gabungkan Order (hari)** di gerbang Order Pembelian. Permintaannya menyebut order lain yang ikut dihitung. Bawaannya 0, artinya mati.
+- **Bukti potong pelanggan (`clickerp_l10n_id_tax`).** Kartu Insights dan aktivitas untuk salesperson setelah 30 hari. **Menyala sejak dipasang**; isi 0 untuk mematikannya.
+- **Nama di mutasi bank (`clickerp_bank_reconcile`, `clickerp_bank_import`).** Nama yang tertulis di keterangan menaikkan saran. Tidak ada yang tercentang atau tervalidasi sendiri. Daftar hasil impor menampilkan tanggal, keterangan, dan jumlah.
+- **Warna dashboard (`clickerp_theme`, `clickerp_dashboard`, `clickerp_insights`, `clickerp_sales_marketing_report`).** Latar abu dan bayangan timbul dilepas, jadi layarnya memakai token yang sama dengan layar lain. Warna grafiknya tetap dan lolos uji buta warna di latar terang dan gelap. Kartu Ringkasan hanya dipudarkan selama angkanya masih yang lama; dulu semuanya pudar sampai kartu terakhir selesai.
+- **Data baru:** satu setelan perusahaan, dua kolom di penutupan, tiga di Kendali Penjualan, satu di pengajuan, satu di gerbang, satu di konfigurasi pajak, satu dialog, satu jenis aktivitas, dan satu tugas terjadwal harian. Tidak ada migrasi.
+- **Hasil tes:** 148 tes tutup buku, bank, dan pajak lulus. Dari 525 tes kendali penjualan, peran, dan panduan, 5 gagal di database bersih. Satu nyata (penulisan XML di layar THR) dan sudah diperbaiki. Empat lainnya karena database itu tidak memasang semua modul atau masih mengaktifkan bahasa Inggris; semuanya lulus di lingkungan yang sesuai. Tes modul yang berubah sesudahnya diulang dan lulus.
+- **Dicoba di layar** di salinan data simulasi sebagai Akuntan, Administrator Akuntansi, Penjualan, Pembelian, dan Administrator.
+- **Belum diuji:** mutasi bank sungguhan, dan tutup bulan pada pembukuan sungguhan.
+- **Batasan:** barang yang sudah diterima tetapi belum ditagih tidak diperiksa saat tutup bulan. Tanpa salesperson di pelanggannya, bukti potong hanya tampil sebagai kartu Insights.
+- **Pemasangan:** cadangkan database, lalu `-u clickerp_approvals,clickerp_roles,clickerp_sale_control,clickerp_account_closing,clickerp_bank_reconcile,clickerp_bank_import,clickerp_l10n_id_tax,clickerp_payroll_policy,clickerp_theme,clickerp_dashboard,clickerp_insights,clickerp_sales_marketing_report,clickerp_help`, dan mulai ulang server.
+
 # PR_TERAKHIR — Tanggal datang pasokan yang telat dipesan
 
 - **Order dari jadwal induk (`clickerp_mrp_mps`)** memakai tanggal datang yang lebih akhir antara tanggal kebutuhan dan hari ini ditambah waktu kirim pemasok atau waktu produksi. Tenggat dokumennya tetap tanggal kebutuhan.

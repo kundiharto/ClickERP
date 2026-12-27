@@ -141,6 +141,7 @@ Satu penawaran dapat direvisi berkali-kali tanpa membuat penawaran baru. Nomorny
 2. Isi **Termin Standar** dan **DP Standar**. Ini dipakai untuk semua pelanggan yang belum punya standar sendiri.
 3. Pelanggan yang perlakuannya berbeda: penyetuju mengisi termin dan DP-nya di kontak, tab **Sales & Purchase**.
 4. Produk yang punya minimum: isi **Minimum Pesanan** di produk, tab **Penjualan**, dalam satuan dasarnya.
+5. Bila pelanggan yang menunggak perlu ditahan, nyalakan **Tahan penawarannya** di **Kendali Penjualan**, lalu isi batas hari dan nilainya. Bawaannya mati.
 
 **Cara memakai**
 
@@ -151,8 +152,9 @@ Penawaran baru langsung terisi termin dan DP standar, jadi penawaran biasa tidak
 | Pelunasan lebih lama dari standar | 60 hari, padahal standarnya 30 hari |
 | DP lebih kecil dari standar | DP 10%, padahal standarnya 20% |
 | Jumlah di bawah minimum | Diminta 12, minimumnya 24 |
+| Pelanggan menunggak, bila penahannya dinyalakan | Tagihan Rp 40 juta lewat jatuh tempo 45 hari, batasnya 30 hari dan Rp 10 juta |
 
-1. Klik **Ajukan Persetujuan**, tulis alasannya, lalu klik **Ajukan**. Satu pengajuan mencakup termin, DP, dan minimum sekaligus.
+1. Klik **Ajukan Persetujuan**, tulis alasannya, lalu klik **Ajukan**. Satu pengajuan mencakup termin, DP, minimum, dan tunggakan sekaligus.
 2. Penyetuju melihat yang diminta, standarnya, dan piutang pelanggan, lalu klik **Setujui** atau **Tolak**.
 3. Setelah disetujui, penawaran dapat dikirim seperti biasa.
 4. Termin pesanan yang sudah dikonfirmasi: klik **Ajukan Termin**, pilih termin barunya, lalu tulis alasannya. Termin berganti sendiri setelah disetujui. Termin yang lebih aman bisa langsung diganti.
@@ -166,6 +168,8 @@ Penawaran baru langsung terisi termin dan DP standar, jadi penawaran biasa tidak
 - Pemeriksaan berlaku untuk penawaran dari formulir, Inquiry, impor, dan AI. Pelanggan yang mengurangi produk opsional di portal juga tidak dapat menyetujui jumlah di bawah minimum.
 - Setelah ada penyetuju, hanya mereka yang dapat mengubah termin dan DP standar pelanggan.
 - Penawaran yang sudah terkirim tidak dinilai ulang ketika standarnya berubah.
+- Penahan karena tunggakan lepas sendiri begitu tagihannya dibayar, dan pengajuan yang masih menunggu ikut ditutup. Pembayaran yang belum dipasangkan ke faktur sudah dihitung.
+- Sales hanya melihat bahwa pelanggannya menunggak. Nilainya tampil untuk penyetuju.
 
 **Status uang muka**
 

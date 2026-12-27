@@ -23,7 +23,7 @@ class Meja extends Component {
     state = proxy({ a: true, b: true });
 }
 
-test("gaya timbul hanya selama layarnya terbuka, juga saat dua layar bertumpuk", async () => {
+test("warna grafik khusus hanya selama layarnya terbuka, juga saat dua layar bertumpuk", async () => {
     const meja = await mountWithCleanup(Meja);
     expect(document.body).toHaveClass("ck-neu-on");
     meja.state.a = false;

@@ -16,6 +16,10 @@ from odoo.tools.misc import formatLang
 
 EPS = 0.005
 RECV_PAY = ('asset_receivable', 'liability_payable')
+# Kata yang ada di hampir semua keterangan bank atau nama perusahaan, jadi tidak menunjuk siapa pun.
+COMMON_WORDS = frozenset('pt cv ud pd tb fa tbk persero perseroan terbatas toko bapak ibu trf trsf tf transfer pembayaran bayar pelunasan setoran kiriman uang dana dari ke '
+                         'untuk an atas nama no nomor ref inv invoice faktur tagihan order po so dp bi fast bifast rtgs skn llg kliring ebanking banking mbanking internet mobile '
+                         'cr db kr dr via online atm edc switching biaya admin rp idr dan the ltd inc co'.split())
 OPEN_BALANCE = ('asset_current', 'asset_prepayments', 'asset_non_current', 'liability_current', 'liability_non_current')
 
 
@@ -92,9 +96,37 @@ class AccountBankStatementLine(models.Model):
     def _clickerp_label_matches(self, aml):
         return any(self._clickerp_label_has(self.payment_ref, n) for n in (aml.move_id.name, aml.move_id.payment_reference, aml.move_id.ref))
 
+    # ------------------------------------------------------------------ nama di keterangan
+    @api.model
+    def _clickerp_words(self, text):
+        """Kata yang dapat menunjuk seseorang atau perusahaan, tanpa kata umum, angka, dan singkatan dua huruf."""
+        return [w for w in re.findall(r'[^\W_]+', (text or '').lower()) if len(w) > 2 and w not in COMMON_WORDS and not any(ch.isdigit() for ch in w)]
+
+    def _clickerp_name_score(self, words, partner):
+        """Bagian (0–1) kata nama mitra yang tertulis di keterangan. Bank sering memotong nama, jadi potongan awal minimal empat huruf ikut dihitung."""
+        name = dict.fromkeys(self._clickerp_words(partner.name))
+        found = sum(any(w == n or (len(w) > 3 and n.startswith(w)) for w in words) for n in name)
+        return found / len(name) if name else 0.0
+
+    def _clickerp_named(self):
+        """{mitra: 'sole' | 'similar'} yang namanya tertulis di keterangan dan masih punya tagihan terbuka searah transaksi ini.
+        'similar' = ada lebih dari satu nama yang sama cocoknya, jadi orang yang memilih."""
+        self.ensure_one()
+        words = self._clickerp_words(f'{self.payment_ref or ""} {self.partner_name or ""}')
+        if not words or self.partner_id:   # mitra yang sudah terisi lebih kuat daripada tebakan nama
+            return {}
+        groups = self.env['account.move.line']._read_group(self._clickerp_dom([
+            ('account_id.account_type', 'in', RECV_PAY), ('partner_id', '!=', False), ('balance', '>' if self.amount > 0 else '<', 0)]), ['partner_id'])
+        scores = {}
+        for partner, in groups:
+            owner = partner.commercial_partner_id
+            scores[owner] = max(scores.get(owner, 0.0), self._clickerp_name_score(words, owner), self._clickerp_name_score(words, partner))
+        found = [owner for owner, score in scores.items() if score > 0.5]   # separuh nama saja terlalu sering kebetulan
+        return {owner: 'sole' if len(found) == 1 else 'similar' for owner in found}
+
     # ------------------------------------------------------------------ saran & pencarian
     def clickerp_suggest(self):
-        """Saran item untuk dicocokkan: skor dari label (nomor/rujukan), jumlah sama, dan mitra."""
+        """Saran item untuk dicocokkan: skor dari label (nomor/rujukan), jumlah sama, mitra, dan nama yang tertulis di keterangan."""
         self.ensure_one()
         if self.is_reconciled:
             return []
@@ -110,6 +142,10 @@ class AccountBankStatementLine(models.Model):
         # Tagihan valas yang dibayar dari rekening bermata uang lain: jumlahnya hanya mendekati, menurut kurs hari itu.
         cands |= AML.search(self._clickerp_dom([('currency_id', 'not in', (currency | cc).ids), ('account_id.account_type', 'in', RECV_PAY),
                                                 ('balance', '>' if self.amount > 0 else '<', 0)]), order='date desc, id desc', limit=200).filtered(self._clickerp_near)
+        named = self._clickerp_named()
+        for owner in named:
+            cands |= AML.search(self._clickerp_dom([('partner_id', 'child_of', owner.id), ('account_id.account_type', 'in', RECV_PAY),
+                                                    ('balance', '>' if self.amount > 0 else '<', 0)]), order='date_maturity, date, id', limit=20)
         scored = []
         for a in cands:
             score, why = 0, []
@@ -125,6 +161,10 @@ class AccountBankStatementLine(models.Model):
             if self.partner_id and a.partner_id == self.partner_id:
                 score += 10
                 why.append('Mitra sama')
+            match = named.get(a.partner_id.commercial_partner_id)
+            if match:
+                score += 20 if match == 'sole' else 10
+                why.append('Nama tertulis di keterangan' if match == 'sole' else 'Nama mirip dengan keterangan, pilih yang benar')
             if score:
                 scored.append((score, a, why))
         scored.sort(key=lambda x: (-x[0], x[1].date_maturity or x[1].date))

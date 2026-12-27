@@ -113,21 +113,37 @@ Dari mutasi bank sampai penutupan tahun buku. Semua menu berada di aplikasi **Pe
 
 ## Penutupan tahun buku
 
-`clickerp_account_closing` — Daftar periksa, entri penutup, dan penguncian periode.
+`clickerp_account_closing` — Daftar periksa, entri penutup, dan penguncian per tahun atau per bulan.
 
-**Letak:** Penagihan ▸ Tinjauan ▸ Penutupan Tahunan
+**Letak:** Penagihan ▸ Tinjauan ▸ Penutupan Buku
 
-**Cara memakai**
+**Menutup tahun**
 
-1. Klik **Tinjau** agar sistem memeriksa hal yang sering terlewat.
+1. Klik **Baru**, lalu **Tinjau** agar sistem memeriksa hal yang sering terlewat.
 2. Perbaiki temuan, lalu klik **Periksa Ulang**.
-3. Klik **Validasi**, lalu **Buat Entri Penutup**.
+3. Klik **Validasi**, lalu **Buat Entri Penutup** bila dipakai.
+4. Klik **Kunci Tahun Buku**.
 
-**Kemampuan**
+**Menutup bulan**
 
-- Pemeriksaan sebelum tutup buku
-- Entri penutup laba/rugi
-- Penguncian periode
+Bawaannya mati. Administrator menyalakan **Tutup Bulan** di **Pengaturan ▸ Penagihan ▸ Tutup Buku**.
+
+1. Akuntan mengklik **Baru**. Bulan berikutnya yang belum terkunci sudah terisi.
+2. Klik **Tinjau**. Mutasi bank yang belum dicocokkan, entri draf, dan penyusutan yang belum diposting harus diselesaikan dulu.
+3. Administrator Akuntansi mengklik **Kunci Bulan Ini**, membaca ringkasannya, lalu mengklik **Kunci**.
+
+**Aturannya**
+
+- Tanggal kuncinya satu untuk perusahaan. Mengunci satu bulan ikut mengunci semua tanggal sebelumnya, jadi sisa bulan lama ikut diperiksa.
+- Dokumen di periode terkunci tidak dapat diubah. Dokumen susulan dicatat ke bulan yang masih terbuka.
+- Akuntan menyiapkan. Yang mengunci dan membuka hanya Administrator Akuntansi, hak yang dimiliki peran Manajer Keuangan.
+- **Buka Kembali** wajib beralasan, dan alasannya tersimpan di riwayat. Yang terbuka hanya periode itu; buka dari yang terbaru dulu.
+- **Buku Terkunci Sampai** tampil di layar yang sama.
+
+**Batasan saat ini**
+
+- Bila memakai entri penutup tahunan, posting dulu sebelum bulan terakhir tahun itu dikunci.
+- Barang yang sudah diterima tetapi belum ditagih tidak diperiksa di sini. Periksa dari daftar order pembelian.
 
 ## Pendapatan dan beban ditangguhkan
 
@@ -198,7 +214,7 @@ Dari mutasi bank sampai penutupan tahun buku. Semua menu berada di aplikasi **Pe
 
 1. Pilih berkas mutasi dan jurnal banknya.
 2. Klik **Uji** untuk melihat hasil bacaannya.
-3. Klik **Impor**, lalu lanjutkan ke [Rekonsiliasi bank](#rekonsiliasi-bank).
+3. Klik **Impor**. Daftarnya menampilkan tanggal, keterangan, dan jumlah tiap baris. Lalu lanjutkan ke [Rekonsiliasi bank](#rekonsiliasi-bank).
 
 **Kemampuan**
 
@@ -221,6 +237,8 @@ Dari mutasi bank sampai penutupan tahun buku. Semua menu berada di aplikasi **Pe
 2. Terima pasangan yang disarankan atau pilih sendiri.
 3. Periksa tabel di bawah pilihan: berapa yang dilunasi, kursnya, dan selisih kursnya. Lalu klik **Validasi**.
 4. Rekonsiliasi otomatis menampilkan pratinjau dulu; tekan sekali lagi untuk membukukan.
+
+Nama pelanggan atau pemasok yang tertulis di keterangan bank mendahulukan tagihannya, dan alasannya tampil di baris saran. Kata umum seperti PT, CV, dan TRF diabaikan. Bila dua nama sama miripnya, keduanya bertanda **Perlu dicek** dan Anda yang memilih.
 
 Yang disarankan hanya piutang, utang, pembayaran, dan saldo terbuka seperti utang gaji. Baris pendapatan atau biaya yang jumlahnya kebetulan sama tidak ditawarkan, tetapi tetap bisa dicari.
 

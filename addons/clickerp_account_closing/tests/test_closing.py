@@ -12,6 +12,7 @@ class TestClosing(TransactionCase):
     def setUpClass(cls):
         super().setUpClass()
         cls.company = cls.env.company
+        cls.company.clickerp_month_closing = False   # tahunan adalah bawaannya; bulanan diuji di test_month
         cls.y = 2034
         cls.cust = cls.env['res.partner'].create({'name': 'Pelanggan Tutup'})
         cls.Closing = cls.env['clickerp.closing']

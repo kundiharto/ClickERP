@@ -138,6 +138,9 @@ class TestBankImport(TransactionCase):
         wiz.action_test()
         self.assertIn('Baru: 2', wiz.result)
         action = wiz.action_import()
+        columns = self.env['account.bank.statement.line'].get_view(action['views'][0][0], 'list')['arch']
+        for name in ('date', 'payment_ref', 'amount'):
+            self.assertIn(f'name="{name}"', columns)
         lines = self.env['account.bank.statement.line'].search(action['domain'])
         self.assertEqual(sorted(lines.mapped('amount')), [-25000.0, 1500000.0])
         self.assertEqual(lines[0].statement_id.reference, 'mutasi.csv')

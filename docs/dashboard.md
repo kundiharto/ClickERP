@@ -68,7 +68,7 @@ Tiap widget berjalan dalam savepoint sendiri, sehingga satu yang gagal tidak men
 
 - Token warna, jarak, dan radius `--ck-*` ada di `clickerp_theme/static/src/scss/tokens.scss`; pasangan gelapnya di `tokens_dark_values.scss`. **Pakai token, jangan menulis hex** di modul baru, supaya tema gelap ikut benar.
 - Tema gelap: tombol bulan di bilah atas, atau menu profil ▸ **Tema gelap** (cookie `color_scheme`, per peramban).
-- Gaya timbul (`tokens_neu.scss`) dipakai Ringkasan, Insights, Laporan Penjualan, dan sidebar. Layar menyalakannya dengan `useNeu()` dari `theme/neu.js`; formulir dan daftar tetap memakai `tokens.scss`. Urutan lima warna grafiknya sudah diperiksa untuk buta warna, jadi jangan diacak.
+- Ringkasan, Insights, dan Laporan Penjualan memakai latar dan kartu yang sama dengan layar lain. Yang khusus hanya warna grafiknya (`tokens_neu.scss`), yang dinyalakan layar lewat `useNeu()` dari `theme/neu.js`. Urutan lima warnanya sudah diperiksa untuk buta warna, jadi jangan diacak.
 - Halaman masuk, daftar, dan atur ulang kata sandi (`login.scss`, `views/login_templates.xml`) mengikuti tema yang sama, termasuk gelap. Gayanya terkurung di `.ck-login`; halaman portal pelanggan tidak berubah.
 - Huruf Inter dan ikon Lucide disimpan lokal, tanpa CDN.
 - Grafik adalah SVG buatan sendiri di `static/src/charts`, dengan tooltip, navigasi panah, dan tabel data.

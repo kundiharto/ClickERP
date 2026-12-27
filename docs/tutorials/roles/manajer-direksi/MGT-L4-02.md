@@ -1,7 +1,7 @@
 ---
 id: MGT-L4-02
 title: "Pelanggan masih menunggak tetapi minta penawaran baru"
-summary: "Temukan penawaran untuk pelanggan yang menunggak, lalu wajibkan pelunasan atau uang muka sebelum pesanannya jalan."
+summary: "Tahan penawaran untuk pelanggan yang menunggak, lalu putuskan: lunasi dulu, uang muka, atau tetap jalan dengan alasan."
 primary_role: manajer-direksi
 related_roles: [sales-b2b, finance]
 department: "Manajemen"
@@ -12,6 +12,7 @@ menu_paths:
   - "Insights ▸ Rekomendasi"
   - "CRM ▸ Penjualan ▸ Pelanggan"
   - "Penjualan ▸ Order ▸ Pengajuan Syarat Khusus"
+  - "Penjualan ▸ Konfigurasi ▸ Kendali Penjualan"
 deep_links:
   - label: "Buka Rekomendasi"
     url: "/odoo/action-clickerp_insights.action_page_inbox"
@@ -28,8 +29,8 @@ visibility: management_only
 status: verified
 sandbox_anchor: "Di Rekomendasi, pilih Tim saya lalu cari kata menunggak."
 last_verified_at: "2026-12-27"
-friction_level: high_friction
-current_step_count: 6
+friction_level: moderate
+current_step_count: 5
 automation_potential: full_with_permission
 friction_refs: [FRIC-SO-12, FRIC-SO-11]
 key_buttons: []
@@ -59,18 +60,19 @@ Pelanggan lama meminta barang lagi. Sales senang dan langsung mengirimnya. Dua b
 
 ## 4. Langkah Penyelesaian & Titik Estafet
 
-1. Buka **Insights ▸ Rekomendasi**, klik **Tim saya**, lalu cari "menunggak".
-2. Tanyakan kepada Keuangan apakah uangnya sudah masuk tetapi belum dicatat, atau ada faktur yang dipersoalkan.
-3. Putuskan syaratnya: lunasi dulu, uang muka penuh, atau tetap seperti biasa karena ada alasannya.
-4. Bila diperketat, buka kontaknya di **CRM ▸ Penjualan ▸ Pelanggan**, tab **Sales & Purchase**. Pilih termin **Kontan**, tandai **DP Khusus Pelanggan Ini**, lalu isi **DP Standar Pelanggan** 100%. Tulis alasannya di catatan kontak.
-5. Bila sales mengajukan syarat yang lebih longgar, buka **Penjualan ▸ Order ▸ Pengajuan Syarat Khusus**. Baca **Piutang Belum Lunas** dan **Sudah Lewat Jatuh Tempo**, lalu putuskan. Menolak wajib mengisi **Catatan Keputusan**.
-6. Setelah tunggakannya lunas, kembalikan termin dan uang mukanya ke standar umum.
+1. **Sekali saja:** buka **Penjualan ▸ Konfigurasi ▸ Kendali Penjualan**. Nyalakan **Tahan penawarannya**, lalu isi batas hari dan nilainya. Sejak itu penawaran untuk pelanggan yang melewati batas menunggu keputusan.
+2. Buka **Penjualan ▸ Order ▸ Pengajuan Syarat Khusus** dan pilih yang menunggu. Baca **Piutang Belum Lunas**, **Sudah Lewat Jatuh Tempo**, dan alasan salesnya.
+3. Tanyakan kepada Keuangan apakah uangnya sudah masuk tetapi belum dicatat, atau ada faktur yang dipersoalkan.
+4. Klik **Setujui** bila ada alasannya, atau **Tolak** dengan **Catatan Keputusan** yang menyebut syaratnya, misalnya lunasi dulu.
+5. Bila pelanggan itu perlu uang muka penuh untuk seterusnya, buka kontaknya di **CRM ▸ Penjualan ▸ Pelanggan**, tab **Sales & Purchase**. Pilih termin **Kontan**, tandai **DP Khusus Pelanggan Ini**, lalu isi **DP Standar Pelanggan** 100%.
 
 > **Estafet ke Sales:** sampaikan syaratnya sebelum penawarannya dikirim. Pelanggan lebih mudah menerima syarat baru daripada pesanan yang tiba-tiba berhenti.
 
 ## 5. Aturan & Guardrail di Balik Layar
 
-- **Rekomendasi hanya mengingatkan.** Yang membuat penawaran menunggu persetujuan adalah standar khusus di kontaknya.
+- **Penahannya mati sampai dinyalakan.** Selama mati, tunggakan hanya diingatkan di **Insights ▸ Rekomendasi**.
+- **Penahannya lepas sendiri begitu tunggakannya dibayar.** Pengajuan yang masih menunggu ikut ditutup, dan salesnya diberi tahu.
+- **Persetujuan berlaku untuk satu penawaran itu.** Penawaran berikutnya diperiksa lagi.
 - **Standar khusus langsung mengenai penawaran draf yang sudah ada**, dan penawaran baru otomatis memakai terminnya. Penawaran yang sudah dikirim tidak ikut berubah, jadi bicarakan langsung dengan salesnya.
 - **Hanya penyetuju yang melihat angka piutang** di pengajuan. Sales melihat statusnya, bukan jumlahnya.
 - **Sales tidak bisa mengubah standar pelanggan.** Kelonggaran untuk satu penawaran diajukan dari penawarannya.
@@ -79,7 +81,7 @@ Pelanggan lama meminta barang lagi. Sales senang dan langsung mengirimnya. Dua b
 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
-| Rekomendasinya muncul, padahal pelanggan sudah membayar | Pembayarannya belum dicatat | Minta Keuangan mencatatnya, lalu periksa lagi |
+| Penawarannya ditahan, padahal pelanggan sudah membayar | Pembayarannya belum dicatat | Minta Keuangan mencatatnya, lalu periksa lagi |
 | Daftar **Milik saya** kosong | Rekomendasinya ditujukan ke sales pemilik penawaran | Pilih **Tim saya** |
 | Pelanggan yang sudah lunas masih diminta uang muka penuh | Standar khususnya belum dikembalikan | Hapus tanda **DP Khusus Pelanggan Ini** dan pilih lagi termin standarnya |
 | Pesanan mendesak untuk rumah sakit atau produksi yang berhenti | Barangnya lebih penting daripada tagihannya | Setujui satu penawaran itu saja, dan tulis alasannya di **Catatan Keputusan** |

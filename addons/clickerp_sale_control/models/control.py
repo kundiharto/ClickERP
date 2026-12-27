@@ -1,4 +1,6 @@
 """Pengaturan Kendali Penjualan: penyetuju yang ditunjuk dan standar pembayaran umum. Satu per perusahaan."""
+from datetime import timedelta
+
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, ValidationError
 
@@ -29,11 +31,19 @@ class SaleControl(models.Model):
                                       help='Dipakai untuk pelanggan yang belum punya termin sendiri. Selama kosong, termin dan DP pelanggan tersebut belum diperiksa. '
                                            'Untuk penjualan tunai, pilih termin pembayaran langsung.')
     dp_percent = fields.Float('DP Standar', tracking=True, help='Uang muka paling kecil tanpa persetujuan. 0% berarti DP tidak diwajibkan.')
+    overdue_hold = fields.Boolean('Tahan Penawaran Pelanggan yang Menunggak', tracking=True,
+                                  help='Mati: tunggakan hanya terlihat oleh penyetuju. Menyala: penawaran untuk pelanggan yang menunggak melewati batas di bawah '
+                                       'perlu disetujui dulu. Penahannya lepas sendiri begitu tunggakannya dibayar.')
+    overdue_days = fields.Integer('Menunggak Lebih dari (hari)', default=30, tracking=True, help='Dihitung dari tanggal jatuh tempo tiap tagihan.')
+    overdue_amount = fields.Monetary('Dan Nilainya Lebih dari', tracking=True, help='Jumlah tagihan yang lewat batas hari itu, setelah dikurangi pembayaran yang belum dipasangkan. 0 = berapa pun.')
+    currency_id = fields.Many2one(related='company_id.currency_id')
     can_edit_approvers = fields.Boolean(compute='_compute_can_edit')
     can_edit_standard = fields.Boolean(compute='_compute_can_edit')
 
     _company_unique = models.Constraint('unique(company_id)', 'Perusahaan ini sudah punya pengaturan Kendali Penjualan.')
     _dp_range = models.Constraint('CHECK(dp_percent >= 0 AND dp_percent <= 1)', 'DP Standar harus antara 0% dan 100%.')
+
+    _overdue_range = models.Constraint('CHECK(overdue_days >= 0 AND overdue_amount >= 0)', 'Batas tunggakan tidak boleh negatif.')
 
     @api.depends('company_id')
     def _compute_display_name(self):
@@ -68,7 +78,7 @@ class SaleControl(models.Model):
         self.invalidate_recordset(['approver_ids'])
 
     def write(self, vals):
-        if {'payment_term_id', 'dp_percent'} & set(vals) and not (self.env.su or self.env.user.has_group(ADMIN) or self.env.user.has_group(APPROVER)):
+        if {'payment_term_id', 'dp_percent', 'overdue_hold', 'overdue_days', 'overdue_amount'} & set(vals) and not (self.env.su or self.env.user.has_group(ADMIN) or self.env.user.has_group(APPROVER)):
             raise AccessError(self.env._('Standar pembayaran hanya dapat diubah oleh penyetuju yang ditunjuk atau Administrator.'))
         return super().write(vals)
 
@@ -96,6 +106,20 @@ class SaleControl(models.Model):
             return 1.0   # tunai penuh
         now = lines.filtered(lambda l: l.value == 'percent' and l.delay_type == 'days_after' and not l.nb_days)
         return min(sum(now.mapped('value_amount')) / 100, 1.0)
+
+    @api.model
+    def _overdue(self, partner, company):
+        """Tunggakan pelanggan yang melewati batas, dalam mata uang perusahaan; 0 bila penahannya mati atau belum melewati batas."""
+        control = self._for(company)
+        if not control.overdue_hold or not partner:
+            return 0.0
+        base = [('partner_id', 'child_of', partner.commercial_partner_id.id), ('company_id', '=', company.id), ('parent_state', '=', 'posted'),
+                ('account_id.account_type', '=', 'asset_receivable'), ('reconciled', '=', False)]
+        Line, limit = self.env['account.move.line'].sudo(), fields.Date.context_today(self) - timedelta(days=control.overdue_days)
+        total = lambda extra: Line._read_group(base + extra, [], ['amount_residual:sum'])[0][0] or 0.0
+        late = total([('amount_residual', '>', 0), ('date_maturity', '<', limit)])
+        amount = late and late + total([('amount_residual', '<', 0)])   # pembayaran yang belum dipasangkan sudah berarti uangnya masuk
+        return amount if company.currency_id.compare_amounts(amount, control.overdue_amount) > 0 else 0.0
 
     @api.model
     def _standard(self, partner, company):

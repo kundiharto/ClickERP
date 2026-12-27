@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_gate_list_window" model="ir.ui.view">
+        <field name="name">clickerp.approval.gate.list.window</field>
+        <field name="model">clickerp.approval.gate</field>
+        <field name="inherit_id" ref="clickerp_approvals.view_gate_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='min_amount']" position="attributes"><attribute name="width">150px</attribute></xpath>
+            <xpath expr="//field[@name='min_amount']" position="after">
+                <field name="is_purchase" column_invisible="1"/>
+                <field name="window_days" invisible="not is_purchase" width="170px"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

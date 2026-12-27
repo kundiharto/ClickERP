@@ -22,6 +22,7 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 
 | Waktu | Yang baru |
 |:---|:---|
+| 27 Desember 2026, 15.53 WIB | **Tutup buku per bulan dan kendali yang lebih rapat.** Bulan yang sudah dilaporkan bisa dikunci, penawaran untuk pelanggan yang menunggak bisa ditahan, dan pembelian yang dipecah kecil ikut terjaring. [Panduan](docs/modul/keuangan.md#penutupan-tahun-buku) |
 | 27 Desember 2026, 15.40 WIB | **Tenggat memesan terlihat di jadwal induk.** Pratinjaunya menyebut kapan paling lambat memesan ke pemasok, dan menandai merah yang sudah lewat. [Panduan](docs/modul/manufaktur-mutu.md#jadwal-induk-produksi) |
 | 27 Desember 2026, 15.13 WIB | **Pemasok bermasalah ditahan sebelum dipesani.** Statusnya tampil di order sejak pemasok dipilih, dan jadwal induk produksi menghitung kiriman yang terlambat. [Panduan](docs/product-intelligence-sourcing.md) |
 | 27 Desember 2026, 14.44 WIB | **THR disiapkan sekali klik.** Jumlah tiap orang diusulkan menurut masa kerja dan upahnya. Gaji sebulan juga tidak lagi terbuat dua kali tanpa sengaja. [Panduan](docs/modul/sdm.md#kebijakan-penggajian) |
@@ -100,7 +101,7 @@ Diambil dari [Tutorial ClickERP](https://kundiharto.github.io/ClickERP/); angka 
 | **Arus Kas & Laporan Pajak**<br><sub><code>clickerp_account_reports_extra</code></sub> | Arus kas metode langsung dan rekap pajak per kode | [Baca](docs/modul/keuangan.md#arus-kas-dan-laporan-pajak) |
 | **Aset Tetap**<br><sub><code>clickerp_account_asset</code></sub> | Pencatatan aset, penyusutan, dan pelepasan | [Baca](docs/modul/keuangan.md#aset-tetap-dan-penyusutan) |
 | **Anggaran**<br><sub><code>clickerp_account_budget</code></sub> | Dianggarkan, tercapai, teoritis, dan revisi | [Baca](docs/modul/keuangan.md#anggaran-analitik) |
-| **Penutupan Tahunan**<br><sub><code>clickerp_account_closing</code></sub> | Daftar periksa, entri penutup, penguncian periode | [Baca](docs/modul/keuangan.md#penutupan-tahun-buku) |
+| **Penutupan Buku**<br><sub><code>clickerp_account_closing</code></sub> | Daftar periksa, entri penutup, penguncian per bulan atau tahun | [Baca](docs/modul/keuangan.md#penutupan-tahun-buku) |
 | **Penangguhan**<br><sub><code>clickerp_account_deferred</code></sub> | Pendapatan diterima di muka dan beban dibayar di muka | [Baca](docs/modul/keuangan.md#pendapatan-dan-beban-ditangguhkan) |
 | **Tindak Lanjut Piutang**<br><sub><code>clickerp_account_followup</code></sub> | Pengingat bertingkat untuk faktur jatuh tempo | [Baca](docs/modul/keuangan.md#tindak-lanjut-piutang) |
 | **Pinjaman**<br><sub><code>clickerp_account_loan</code></sub> | Jadwal angsuran dan jurnal otomatis | [Baca](docs/modul/keuangan.md#pinjaman) |

@@ -38,6 +38,7 @@ class SaleException(models.Model):
     after_confirm = fields.Boolean('Setelah Konfirmasi', readonly=True, help='Diajukan dari pesanan yang sudah dikonfirmasi.')
     new_term_id = fields.Many2one('account.payment.term', 'Termin Baru', readonly=True, ondelete='restrict')
     dp_percent = fields.Float('DP Diminta', readonly=True)
+    overdue_needed = fields.Boolean('Tunggakan', readonly=True, help='Pelanggan menunggak melewati batas di Kendali Penjualan saat pengajuan dibuat.')
     line_ids = fields.One2many('clickerp.sale.exception.line', 'exception_id', 'Di Bawah Minimum', readonly=True)
     company_currency_id = fields.Many2one(related='company_id.currency_id', string='Mata Uang Perusahaan')
     partner_due = fields.Monetary('Piutang Belum Lunas', readonly=True, currency_field='company_currency_id', groups=APPROVER, help='Saat pengajuan dibuat.')
@@ -92,11 +93,11 @@ class SaleException(models.Model):
         confirmed = order.state == 'sale'
         if confirmed and not term:
             raise UserError(self.env._('Pilih termin yang diminta pelanggan.'))
-        issues = {**order._control_issues(term=term), 'moq': []} if confirmed else order._control_issues()
+        issues = {**order._control_issues(term=term), 'moq': [], 'overdue': None} if confirmed else order._control_issues()
         if confirmed and not order._riskier_terms(order._control_terms(), term):
             raise UserError(self.env._('Termin ini tidak perlu persetujuan. Ubah langsung di pesanan.'))
         if not confirmed and not issues['open']:
-            raise UserError(self.env._('Termin, DP, dan jumlah penawaran ini sudah memenuhi syarat, jadi tidak perlu persetujuan.'))
+            raise UserError(self.env._('Penawaran ini sudah memenuhi syarat, jadi tidak perlu persetujuan.'))
         reason = (reason or '').strip()
         if not reason:
             raise UserError(self.env._('Tulis alasannya supaya penyetuju dapat memutuskan.'))
@@ -106,7 +107,7 @@ class SaleException(models.Model):
         request = internal(self.sudo()).create({
             'order_id': order.id, 'company_id': order.company_id.id, 'currency_id': order.currency_id.id, 'partner_id': order.partner_id.id,
             'submitter_id': self.env.uid, 'amount_total': order.amount_total, 'summary': '\n'.join(order._control_texts(issues)), 'reason_note': reason,
-            'terms_needed': bool(terms.get('texts')), 'standard_term': standard['term'].name if standard else False, 'standard_days': standard.get('days', 0),
+            'terms_needed': bool(terms.get('texts')), 'overdue_needed': issues['overdue'] is not None, 'standard_term': standard['term'].name if standard else False, 'standard_days': standard.get('days', 0),
             'standard_dp': standard.get('dp', 0.0), 'term_name': (term if confirmed else order.payment_term_id).name or self.env._('Tunai'), 'term_days': terms.get('days', 0),
             'after_confirm': confirmed, 'new_term_id': term.id if confirmed else False, 'dp_percent': terms.get('dp', 0.0), 'partner_due': due, 'partner_overdue': overdue, 'line_ids': [(0, 0, {
                 'product_id': product.id, 'minimum': minimum, 'qty': qty}) for product, minimum, qty in issues['moq']]})
@@ -127,6 +128,10 @@ class SaleException(models.Model):
     def _covers_terms(self, order, days, dp):
         self.ensure_one()
         return self.terms_needed and self._same_deal(order) and days <= self.term_days and float_compare(dp, self.dp_percent, precision_digits=4) >= 0
+
+    def _covers_overdue(self, order):
+        self.ensure_one()
+        return self.overdue_needed and self._same_deal(order)
 
     def _covers_moq(self, order, product, qty):
         self.ensure_one()
@@ -155,7 +160,7 @@ class SaleException(models.Model):
         approved = order.sudo().exception_ids.filtered(lambda e: e.state == 'approved')
         return not order._control_issues(approvals=approved)['open'] or order._control_issues(approvals=approved | self)['open']
 
-    def _invalidate(self):
+    def _invalidate(self, note=None):
         self.ensure_one()
         internal(self).write({'state': 'invalidated'})
         request = self.sudo().approval_request_id
@@ -165,7 +170,7 @@ class SaleException(models.Model):
             request.state = 'cancel'
         self.env['pi.decision']._log('commercial_exception', self, 'invalidated', self.env._('Syarat khusus %s tidak berlaku lagi', self.display_name),
                                      approval=request)
-        self.order_id.message_post(body=self.env._('Persetujuan syarat khusus gugur karena pelanggan, nilai, atau syaratnya berubah. Ajukan lagi bila masih diperlukan.'),
+        self.order_id.message_post(body=note or self.env._('Persetujuan syarat khusus gugur karena pelanggan, nilai, atau syaratnya berubah. Ajukan lagi bila masih diperlukan.'),
                                    partner_ids=self.submitter_id.partner_id.ids, message_type='comment', subtype_xmlid='mail.mt_note')
 
     # ------------------------------------------------------------------ kait persetujuan
@@ -213,7 +218,7 @@ class SaleException(models.Model):
         self.env['pi.decision']._log('commercial_exception', self, state, self.env._('Syarat khusus %(n)s %(s)s', n=self.display_name, s=label),
                                      reason=self.decision_note, approval=request, user=actor, evidence={
                                          'term_days': self.term_days, 'dp': self.dp_percent, 'standard_days': self.standard_days, 'standard_dp': self.standard_dp,
-                                         'amount_total': self.amount_total, 'moq': [{'product': l.product_id.id, 'minimum': l.minimum, 'qty': l.qty} for l in self.line_ids]})
+                                         'amount_total': self.amount_total, 'overdue': self.overdue_needed and self.partner_overdue, 'moq': [{'product': l.product_id.id, 'minimum': l.minimum, 'qty': l.qty} for l in self.line_ids]})
 
     # ------------------------------------------------------------------ tombol
     def decide(self, decision, note=None):

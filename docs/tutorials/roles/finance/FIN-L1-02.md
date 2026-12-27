@@ -61,9 +61,9 @@ Pelanggan tersinggung karena merasa sudah membayar. Uangnya memang ada di rekeni
 
 1. Buka **Impor Mutasi Bank**. Periksa **Jurnal**, karena yang terisi adalah rekening pertama dan belum tentu rekening Anda. Lalu pilih **File mutasi**.
 2. Klik **Uji** dan gulir ke bawah jendela. Cocokkan jumlah baris dan **Selisih bersih** dengan file dari bank.
-3. Klik **Impor**.
+3. Klik **Impor**. Daftar hasilnya menampilkan tanggal, keterangan, dan jumlah tiap baris.
 4. Buka **Rekonsiliasi**, pilih rekeningnya, lalu klik **Rekonsiliasi otomatis**. Transaksi yang nomor faktur dan jumlahnya sama sudah dicentang. Periksa, lalu klik tombol **Rekonsiliasi … transaksi**.
-5. Untuk sisanya, klik **Rekonsiliasi** di barisnya. Pilih faktur yang nama pelanggannya sesuai dengan keterangan transfer, bukan yang jumlahnya saja.
+5. Untuk sisanya, klik **Rekonsiliasi** di barisnya. Saran yang namanya tertulis di keterangan transfer ada di paling atas beserta alasannya. Baca nomor dan namanya sebelum memilih.
 6. Untuk biaya bank, isi akunnya di **Selisih / akun**, misalnya Biaya Administrasi Bank.
 7. Setelah sisanya **0,00**, klik **Validasi**.
 
@@ -84,7 +84,7 @@ Pelanggan tersinggung karena merasa sudah membayar. Uangnya memang ada di rekeni
 | Setelah klik **Uji** seperti tidak terjadi apa-apa | Hasilnya ada di bagian paling bawah jendela | Gulir ke bawah |
 | "Semua … transaksi sudah pernah diimpor (duplikat)" | File itu sudah pernah diunggah | Tidak perlu apa-apa. Unduh mutasi tanggal berikutnya |
 | Mutasi masuk ke rekening yang salah | **Jurnal** tidak diperiksa sebelum impor | Jangan dicocokkan. Minta manajer akuntansi menghapusnya, lalu impor ulang |
-| Beberapa faktur berjumlah sama | Banyak pelanggan membeli barang yang sama | Cocokkan nama di keterangan transfer. Bila ragu, tanyakan Penjualan |
+| Dua saran bertulisan **Nama mirip dengan keterangan** | Ada dua pelanggan yang namanya hampir sama | Cocokkan nomor faktur dan jumlahnya. Bila ragu, tanyakan Penjualan |
 | Satu transfer untuk banyak faktur, atau kurang karena dipotong PPh | Pelanggan membayar sekaligus | Klik **Pilih** pada gabungan yang ditawarkan, lalu cocokkan dengan rincian dari pelanggan. PPh yang dipotong tercatat dan bukti potongnya ditunggu di **Bukti Potong dari Pelanggan** |
 | Salah mencocokkan | Faktur lain yang terpilih | Klik **tampilkan semua**, cari barisnya, lalu **Batalkan**. Barisnya terbuka lagi untuk dicocokkan ulang |
 

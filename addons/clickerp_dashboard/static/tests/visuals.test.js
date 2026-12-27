@@ -70,6 +70,36 @@ test("kartu bisa disembunyikan, dimunculkan lagi, dan digeser lewat tombol", asy
     expect.verifySteps([`[["order_hours","funnel"],[]]`, `[["funnel"],["order_hours"]]`, `[["funnel","order_hours"],[]]`]);
 });
 
+test.tags("desktop");
+test("kartu hanya dipudarkan selama angkanya masih yang lama", async () => {
+    const meta = { label: "Lain", icon: "circle-help", source: "Uji" };
+    const late = { status: "error", message: "" };
+    openDashboard({ cards: ["funnel", "order_hours", "forecast", "provinces", "goods_flow"], widgets: { funnel: meta, order_hours: meta, forecast: meta, provinces: meta, goods_flow: meta } });
+    let first = null;
+    let last = Promise.withResolvers();
+    onRpc("clickerp.dashboard", "get_data", async ({ args }) => {
+        await (args[0].some((c) => c.code === "goods_flow") ? last : first)?.promise;
+        return { widgets: Object.fromEntries(args[0].map(({ code }) => [code, { funnel: { status: "ok", ...FUNNEL }, order_hours: { status: "ok", ...HOURS } }[code] || late])), period: { label: "Uji" } };
+    });
+    await mountWithCleanup(WebClient);
+    await getService("action").doAction("clickerp_dashboard");
+    await waitFor(".ck-slot svg path");
+    expect(".ck-btn.ck-spin").toHaveCount(1); // kartu terakhir masih dihitung
+    expect(".ck-busy").toHaveCount(0);
+
+    last.resolve();
+    await animationFrame();
+    first = Promise.withResolvers();
+    last = Promise.withResolvers();
+    await click("[aria-label='Muat ulang data']");
+    await animationFrame();
+    expect(".ck-slot:first-child .ck-busy").toHaveCount(1);
+    first.resolve();
+    await animationFrame();
+    expect(".ck-slot:first-child .ck-busy").toHaveCount(0);
+    last.resolve();
+});
+
 test("setiap jenis grafik punya tabel angka", () => {
     for (const [name, visual] of Object.entries(VISUALS)) {
         expect(typeof visual.build).toBe("function", { message: name });

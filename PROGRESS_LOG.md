@@ -430,3 +430,11 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 
 - **Tanggal datang ✅** Order dari Replenish memakai waktu kirim, kekurangannya tetap terlihat, dan tidak ditawarkan dua kali.
 - **Pelajaran:** memundurkan tanggal permintaan bisa membuat aturan stok memilih pemasok lain, jadi pemasok yang ditampilkan harus dikunci.
+
+## 2026-12-27 — Tutup buku dan kendali, branch `fix/tutup-buku-kendali`
+
+- **Tutup bulan ✅** Diperiksa Akuntan, dikunci Administrator Akuntansi, dibuka kembali dengan alasan.
+- **Kendali ✅** Penawaran pelanggan yang menunggak ditahan, dan order kecil ke pemasok yang sama dijumlahkan.
+- **Pengingat dan bank ✅** Bukti potong yang lama ditunggu diminta lewat salesperson, dan nama di keterangan bank mendahulukan tagihannya.
+- **Warna dashboard ✅** Kembali ke warna asli atas permintaan pengguna; grafiknya tetap.
+- **Pelajaran:** `@api.constrains` dijalankan sebagai sistem, jadi pemeriksaan hak di dalamnya tidak pernah berlaku. Hak diperiksa di `create` dan `write`, atau lewat aturan akses. Celah ini tertangkap tes sebelum dirilis.

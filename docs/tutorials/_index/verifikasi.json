@@ -908,6 +908,7 @@
      "Kunci",
      "Buka",
      "Pesan Tanpa DP",
+     "Minta Izin Pemasok",
      "Buat Tagihan"
     ]
    },
@@ -1012,8 +1013,8 @@
   "files": {
    "addons/clickerp_quotation/models/stock_status.py": "fc496a2863764e02",
    "addons/clickerp_sale_control/models/down_payment.py": "652cfbf47fbcd9e1",
-   "addons/clickerp_sale_control/models/exception.py": "45dcd5b89ad4f8f6",
-   "docs/modul/penjualan-layanan.md": "7b524f6794f73a1e"
+   "addons/clickerp_sale_control/models/exception.py": "a419cc085348c2d5",
+   "docs/modul/penjualan-layanan.md": "b60019bd32b2f79f"
   }
  },
  "E2E-L3-02": {
@@ -1372,6 +1373,7 @@
      "Kunci",
      "Buka",
      "Pesan Tanpa DP",
+     "Minta Izin Pemasok",
      "Buat Tagihan"
     ]
    },
@@ -1455,7 +1457,7 @@
   "files": {
    "addons/clickerp_currency_rate/__manifest__.py": "123234f725a9c19b",
    "addons/clickerp_insights/models/insight_rules.py": "5258958173da86fb",
-   "docs/modul/penjualan-layanan.md": "7b524f6794f73a1e"
+   "docs/modul/penjualan-layanan.md": "b60019bd32b2f79f"
   }
  },
  "E2E-L3-04": {
@@ -2242,6 +2244,31 @@
      "Digitalisasi Dokumen"
     ]
    },
+   "clickerp_account_closing.menu_closing": {
+    "menu_path": "Keuangan & Akuntansi ▸ Tinjauan ▸ Penutupan Buku",
+    "route_url": "/odoo/action-clickerp_account_closing.action_closing",
+    "required_permissions": [
+     "account.group_account_manager",
+     "account.group_account_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "partial",
+    "key_actions": [
+     "Baru",
+     "Tinjau",
+     "Kunci Bulan Ini",
+     "Periksa Ulang",
+     "Validasi",
+     "Buat Entri Penutup",
+     "Kunci Tahun Buku",
+     "Setel Ulang ke Draf",
+     "Buka Kembali"
+    ]
+   },
    "clickerp_account_reports.menu_report_aged_payable": {
     "menu_path": "Keuangan & Akuntansi ▸ Laporan ▸ Laporan Partner ▸ Umur Hutang",
     "route_url": "/odoo/action-clickerp_account_reports.action_report_aged_payable",
@@ -2357,6 +2384,7 @@
      "Kunci",
      "Buka",
      "Pesan Tanpa DP",
+     "Minta Izin Pemasok",
      "Buat Tagihan"
     ]
    },
@@ -2440,9 +2468,9 @@
    }
   },
   "files": {
-   "addons/clickerp_account_closing/models/closing.py": "18aed723476d73c8",
+   "addons/clickerp_account_closing/models/closing.py": "0789be5b64919bdc",
    "addons/clickerp_account_reports/__manifest__.py": "2f1fe67694fbd7e1",
-   "addons/clickerp_bank_reconcile/__manifest__.py": "08aa180c706f1c3b"
+   "addons/clickerp_bank_reconcile/__manifest__.py": "61b8b48e1c46d6e4"
   }
  },
  "E2E-L4-02": {
@@ -2607,7 +2635,7 @@
    "addons/clickerp_field_service/models/task.py": "858431bc7703aac5",
    "addons/clickerp_helpdesk/models/ticket.py": "689de1a2c2e0dbd0",
    "addons/clickerp_marketing_automation/models/campaign.py": "e4186094f3d0ea35",
-   "docs/modul/penjualan-layanan.md": "7b524f6794f73a1e"
+   "docs/modul/penjualan-layanan.md": "b60019bd32b2f79f"
   }
  },
  "FIN-L1-01": {
@@ -2706,8 +2734,8 @@
    }
   },
   "files": {
-   "addons/clickerp_bank_import/views/bank_import_views.xml": "72ee2a7d65981ffd",
-   "addons/clickerp_bank_reconcile/models/bank_rec.py": "87cec9614718f2c7",
+   "addons/clickerp_bank_import/views/bank_import_views.xml": "2a1de4faeab231aa",
+   "addons/clickerp_bank_reconcile/models/bank_rec.py": "c39f62b153eef690",
    "addons/clickerp_bank_reconcile/static/src/matching.js": "e7061321698e590e"
   }
  },
@@ -3119,8 +3147,8 @@
    }
   },
   "files": {
-   "addons/clickerp_bank_reconcile/models/bank_rec.py": "87cec9614718f2c7",
-   "addons/clickerp_bank_reconcile/static/src/matching.xml": "bb05a5d0aabd6e42",
+   "addons/clickerp_bank_reconcile/models/bank_rec.py": "c39f62b153eef690",
+   "addons/clickerp_bank_reconcile/static/src/matching.xml": "d50fa8f057b2888d",
    "addons/clickerp_bank_reconcile/tests/test_foreign.py": "7d97d80c3a3c2e82"
   }
  },
@@ -3175,7 +3203,7 @@
   "files": {
    "addons/clickerp_bank_reconcile/models/bank_combo.py": "41281da6dbab6250",
    "addons/clickerp_bank_tax/models/bank_tax.py": "03199bd67b3854f6",
-   "addons/clickerp_l10n_id_tax/models/withheld.py": "2f0d804444afac39"
+   "addons/clickerp_l10n_id_tax/models/withheld.py": "e4e53a8305fbb210"
   }
  },
  "FIN-L4-01": {
@@ -3800,7 +3828,7 @@
   },
   "files": {
    "addons/clickerp_planning/models/planning.py": "2c15f579180fd7bb",
-   "addons/clickerp_roles/models/insight_setup.py": "82acdd1f3eb1fc6a"
+   "addons/clickerp_roles/models/insight_setup.py": "cb70a53f3c7f5f5b"
   }
  },
  "HRG-L1-03": {
@@ -6282,7 +6310,7 @@
    }
   },
   "files": {
-   "addons/clickerp_sale_control/models/control.py": "b025823db8e31a9b",
+   "addons/clickerp_sale_control/models/control.py": "c0aa9a14c2a0b15e",
    "addons/clickerp_sale_control/models/partner.py": "5894251ff4ab8c7f"
   }
  },
@@ -6378,7 +6406,7 @@
   },
   "files": {
    "addons/clickerp_sale_control/models/partner.py": "5894251ff4ab8c7f",
-   "addons/clickerp_sale_control/views/exception_views.xml": "5efa9607dd8adb77"
+   "addons/clickerp_sale_control/views/exception_views.xml": "d71b1dd8ed363cb3"
   }
  },
  "MGT-L4-04": {
@@ -6467,9 +6495,9 @@
    }
   },
   "files": {
-   "addons/clickerp_approvals/models/gate.py": "21349ef20df98833",
+   "addons/clickerp_approvals/models/gate.py": "9628566f82d01ea3",
    "addons/clickerp_approvals/views/category_views.xml": "8d5047888a40d682",
-   "addons/clickerp_roles/models/purchase_raise.py": "b030a1961660904e"
+   "addons/clickerp_roles/models/purchase_raise.py": "8f006ec1d75e08ba"
   }
  },
  "MGT-L4-08": {
@@ -6935,6 +6963,7 @@
      "Atur Produk",
      "Replenish Semua",
      "Replenish",
+     "lewat tanggal",
      "Buat Pasokan",
      "Batal"
     ]
@@ -7059,13 +7088,14 @@
      "Batal",
      "Kunci",
      "Buka",
-     "Pesan Tanpa DP"
+     "Pesan Tanpa DP",
+     "Minta Izin Pemasok"
     ]
    }
   },
   "files": {
    "addons/clickerp_insights/static/src/workspace/workspace.js": "3abad4e96cc49b03",
-   "addons/clickerp_roles/models/insight_setup.py": "82acdd1f3eb1fc6a"
+   "addons/clickerp_roles/models/insight_setup.py": "cb70a53f3c7f5f5b"
   }
  },
  "PUR-L2-01": {
@@ -7145,7 +7175,8 @@
      "Batal",
      "Kunci",
      "Buka",
-     "Pesan Tanpa DP"
+     "Pesan Tanpa DP",
+     "Minta Izin Pemasok"
     ]
    }
   },
@@ -7270,7 +7301,8 @@
      "Batal",
      "Kunci",
      "Buka",
-     "Pesan Tanpa DP"
+     "Pesan Tanpa DP",
+     "Minta Izin Pemasok"
     ]
    }
   },
@@ -8231,9 +8263,9 @@
    }
   },
   "files": {
-   "addons/clickerp_sale_control/models/control.py": "b025823db8e31a9b",
-   "addons/clickerp_sale_control/models/exception.py": "45dcd5b89ad4f8f6",
-   "addons/clickerp_sale_control/models/sale_order.py": "95bc52fe987e5f09"
+   "addons/clickerp_sale_control/models/control.py": "c0aa9a14c2a0b15e",
+   "addons/clickerp_sale_control/models/exception.py": "a419cc085348c2d5",
+   "addons/clickerp_sale_control/models/sale_order.py": "c0760fe96d167ae1"
   }
  },
  "SLB-L2-03": {
@@ -8303,9 +8335,9 @@
    }
   },
   "files": {
-   "addons/clickerp_sale_control/models/exception.py": "45dcd5b89ad4f8f6",
+   "addons/clickerp_sale_control/models/exception.py": "a419cc085348c2d5",
    "addons/clickerp_sale_control/models/product.py": "3c115b8864f52684",
-   "addons/clickerp_sale_control/models/sale_order.py": "95bc52fe987e5f09"
+   "addons/clickerp_sale_control/models/sale_order.py": "c0760fe96d167ae1"
   }
  },
  "SLB-L2-04": {
@@ -8495,7 +8527,7 @@
   },
   "files": {
    "addons/clickerp_quotation/models/price_hold.py": "2d477bba55cff1c6",
-   "addons/clickerp_sale_control/models/sale_order.py": "95bc52fe987e5f09"
+   "addons/clickerp_sale_control/models/sale_order.py": "c0760fe96d167ae1"
   }
  },
  "SLB-L3-03": {
@@ -8574,6 +8606,7 @@
      "Kunci",
      "Buka",
      "Pesan Tanpa DP",
+     "Minta Izin Pemasok",
      "Buat Tagihan"
     ]
    },
@@ -8618,7 +8651,7 @@
   },
   "files": {
    "addons/clickerp_quotation/models/price_hold.py": "2d477bba55cff1c6",
-   "docs/modul/penjualan-layanan.md": "7b524f6794f73a1e"
+   "docs/modul/penjualan-layanan.md": "b60019bd32b2f79f"
   }
  },
  "SLB-L3-04": {
@@ -9166,7 +9199,7 @@
   },
   "files": {
    "addons/clickerp_pi_inquiry/models/crm_lead.py": "3d6bb863cc9b54b4",
-   "docs/tutorials/_audit/ACTUAL_MENU_MAP.md": "812f6fd7259537ba"
+   "docs/tutorials/_audit/ACTUAL_MENU_MAP.md": "68236b7f1d96a882"
   }
  }
 }

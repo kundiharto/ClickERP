@@ -128,7 +128,7 @@ class PurchaseRaise(models.TransientModel):
             raise UserError(_('Nilai yang diminta lebih kecil dari nilai sekarang. Nilai order boleh diturunkan tanpa persetujuan.'))
         company, currency = order._approval_company(), self.currency_id
         amount = currency._convert(self.new_amount, company.currency_id, company, order._approval_date())
-        if amount < gate.min_amount and not order.sudo()._approval_unrated(gate):
+        if amount < gate.min_amount and not order.sudo()._approval_unrated(gate) and not order.sudo()._approval_window(gate, amount)[0]:
             raise UserError(_('Nilai ini masih di bawah batas, jadi tidak memerlukan persetujuan. Langsung ubah ordernya.'))
         content = order.sudo()._approval_content()
         # Penyetuju menilai nilai tertinggi beserta alasannya, jadi barang di dalamnya tidak dibatasi lagi.

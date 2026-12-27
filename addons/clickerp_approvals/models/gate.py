@@ -61,7 +61,7 @@ class ApprovalMixin(models.AbstractModel):
 
     approval_status = fields.Selection(STATUS, compute='_compute_approval_status', string='Status Persetujuan')
     approval_needed = fields.Boolean(compute='_compute_approval_status', help='Transaksi ini harus disetujui sebelum dilanjutkan.')
-    approval_note = fields.Char(compute='_compute_approval_status', string='Perubahan Sejak Diajukan')
+    approval_note = fields.Char(compute='_compute_approval_status', string='Catatan Persetujuan')
 
     def _approval_requests(self):
         self.ensure_one()
@@ -127,6 +127,8 @@ class ApprovalMixin(models.AbstractModel):
             note = changes and self.env._('Isinya berubah sejak persetujuan diminta: %s.', '; '.join(changes))
             if note and rec.approval_needed:
                 note = self.env._('%s Klik “Minta Persetujuan” supaya dinilai ulang.', note)
+            elif rec.approval_needed and rec.approval_status in ('none', 'refused'):
+                note = rec._approval_reason()
             rec.approval_note = note or False
 
     def _approval_applicable(self):
@@ -204,6 +206,10 @@ class ApprovalMixin(models.AbstractModel):
         gate = self._approval_gate()
         return bool(gate) and (self._approval_unrated(gate) or self._approval_amount(gate) >= gate.min_amount)
 
+    def _approval_reason(self):
+        """Sebab wajib yang tidak terbaca dari dokumen ini sendiri, misalnya nilainya digabung dengan dokumen lain. Tampil di dokumen dan di permintaannya."""
+        return False
+
     def _approval_check(self):
         """Panggil di awal aksi yang dijaga; UserError bila wajib tetapi belum disetujui."""
         for rec in self:
@@ -215,9 +221,9 @@ class ApprovalMixin(models.AbstractModel):
                 if changes:
                     raise UserError(self.env._('%(rec)s berubah sejak persetujuannya diminta: %(c)s. Klik “Minta Persetujuan” supaya dinilai ulang.',
                                                rec=rec.display_name, c='; '.join(changes)))
-                raise UserError(self.env._(
+                raise UserError(' '.join(filter(None, [self.env._(
                     '%(rec)s memerlukan persetujuan "%(cat)s" sebelum dilanjutkan. Klik “Minta Persetujuan”.',
-                    rec=rec.display_name, cat=gate.category_id.name))
+                    rec=rec.display_name, cat=gate.category_id.name), rec._approval_reason()])))
 
     def action_request_approval(self):
         self.ensure_one()
@@ -230,7 +236,7 @@ class ApprovalMixin(models.AbstractModel):
         previous, changes = self._approval_requests()[:1], self._approval_changes()
         if previous.state in ('new', 'pending'):   # isinya sudah berubah, jadi penyetuju cukup melihat yang baru
             previous._supersede()
-        reason = self.env._('Diajukan ulang karena %s.', '; '.join(changes)) if changes else False
+        reason = ' '.join(filter(None, [changes and self.env._('Diajukan ulang karena %s.', '; '.join(changes)), self._approval_reason()])) or False
         request = self._approval_send(gate, self.sudo()._approval_content(), self._approval_amount(gate), reason)
         return {'type': 'ir.actions.act_window', 'res_model': request._name, 'res_id': request.id, 'view_mode': 'form'}
 

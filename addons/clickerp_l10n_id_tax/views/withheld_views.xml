@@ -48,6 +48,7 @@
                 <field name="partner_id"/><field name="name"/><field name="invoice_ids"/>
                 <filter name="waiting" string="Menunggu Berkas" domain="[('state', '=', 'waiting')]"/>
                 <filter name="received" string="Diterima" domain="[('state', '=', 'received')]"/>
+                <filter name="late" string="Ditunggu Lebih dari 30 Hari" domain="[('state', '=', 'waiting'), ('date', '&lt;', 'today -30d')]"/>
                 <separator/>
                 <filter name="date" string="Tanggal" date="date"/>
                 <group>
@@ -75,6 +76,7 @@
             <xpath expr="//field[@name='remind_days']/.." position="after">
                 <group string="PPh yang Dipotong Pelanggan">
                     <field name="customer_tax_object_ids" widget="many2many_tags" options="{'no_create': True}" placeholder="PPh 23 jasa dan PPh 22 pemungut"/>
+                    <field name="withheld_remind_days"/>
                     <field name="withheld_account_id" options="{'no_create': True}" placeholder="Akun bawaan bagan akun"/>
                 </group>
             </xpath>

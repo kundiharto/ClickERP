@@ -106,6 +106,7 @@ Dokumen, tanda tangan, persetujuan, pengetahuan, dan jadwal tim di satu tempat.
 5. Pada transaksi yang bergerbang, klik **Minta Persetujuan** di formulirnya. Statusnya tampil di bilah atas.
    Persetujuan gugur bila sesudahnya totalnya naik, atau kontak, mata uang, atau isinya berganti. Klik **Minta Persetujuan** lagi supaya dinilai ulang. Nilai yang turun dan catatan yang diubah tidak membatalkannya.
    Order pembelian yang sudah dikonfirmasi juga dijaga: kenaikan yang melewati batas atau nilai yang disetujui, dan barang baru di order sebesar itu, ditolak saat disimpan. Klik **Ajukan Kenaikan**, isi nilai tertinggi dan alasannya, lalu ubah ordernya setelah disetujui.
+   Supaya satu pembelian tidak dipecah menjadi beberapa order kecil, isi **Gabungkan Order (hari)** di gerbang Order Pembelian. Order ke pemasok yang sama yang dikonfirmasi dalam sekian hari dijumlahkan, dan bila mencapai batas, order berikutnya menunggu persetujuan dengan menyebut order lainnya. Order yang sudah pernah disetujui tidak dihitung lagi. 0 berarti tiap order dinilai sendiri.
 6. Untuk beberapa pembelian, batch pembayaran, batch gaji, atau ECO sekaligus, centang barisnya di daftar, lalu **Tindakan ▸ Minta Persetujuan**. Baris yang dilewati disebutkan beserta alasannya.
 
 **Kemampuan**

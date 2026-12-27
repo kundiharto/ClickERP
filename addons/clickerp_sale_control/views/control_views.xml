@@ -9,7 +9,7 @@
                     <field name="can_edit_approvers" invisible="1"/><field name="can_edit_standard" invisible="1"/>
                     <div class="oe_title">
                         <h1><field name="company_id" readonly="1" options="{'no_open': True}"/></h1>
-                        <p class="text-muted">Penawaran yang pelunasannya lebih lama, DP-nya lebih kecil, atau jumlahnya di bawah minimum ditahan sampai disetujui.</p>
+                        <p class="text-muted">Penawaran yang pelunasannya lebih lama, DP-nya lebih kecil, jumlahnya di bawah minimum, atau pelanggannya menunggak ditahan sampai disetujui.</p>
                     </div>
                     <group>
                         <group string="Siapa yang Menyetujui">
@@ -19,6 +19,12 @@
                         <group string="Standar Pembayaran Umum">
                             <field name="payment_term_id" readonly="not can_edit_standard" options="{'no_create': True}" placeholder="Misalnya: 30 hari"/>
                             <field name="dp_percent" widget="percentage" readonly="not can_edit_standard"/>
+                        </group>
+                        <group string="Pelanggan yang Menunggak">
+                            <field name="currency_id" invisible="1"/>
+                            <field name="overdue_hold" string="Tahan penawarannya" widget="boolean_toggle" readonly="not can_edit_standard"/>
+                            <field name="overdue_days" readonly="not can_edit_standard" invisible="not overdue_hold"/>
+                            <field name="overdue_amount" readonly="not can_edit_standard" invisible="not overdue_hold"/>
                         </group>
                     </group>
                     <p class="text-muted">Standar umum dipakai untuk pelanggan yang belum punya standar sendiri. Standar khusus diisi di kontak pelanggan,

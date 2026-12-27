@@ -20,7 +20,7 @@
 | `clickerp_account_reports_extra` | [Arus Kas & Laporan Pajak](modul/keuangan.md#arus-kas-dan-laporan-pajak) |
 | `clickerp_account_asset` | [Aset Tetap](modul/keuangan.md#aset-tetap-dan-penyusutan) |
 | `clickerp_account_budget` | [Anggaran](modul/keuangan.md#anggaran-analitik) |
-| `clickerp_account_closing` | [Penutupan Tahunan](modul/keuangan.md#penutupan-tahun-buku) |
+| `clickerp_account_closing` | [Penutupan Buku](modul/keuangan.md#penutupan-tahun-buku) |
 | `clickerp_account_deferred` | [Penangguhan](modul/keuangan.md#pendapatan-dan-beban-ditangguhkan) |
 | `clickerp_account_followup` | [Tindak Lanjut Piutang](modul/keuangan.md#tindak-lanjut-piutang) |
 | `clickerp_account_loan` | [Pinjaman](modul/keuangan.md#pinjaman) |

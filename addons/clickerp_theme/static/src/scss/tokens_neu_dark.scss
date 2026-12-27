@@ -1,36 +1,13 @@
 // Bundel tema gelap: pasangan tokens_neu.scss.
-body.ck-neu-on, .ck-sidebar {
-    --ck-bg: #171a22;
-    --ck-sidebar: #171a22;
-    --ck-surface: #1d212b;
-    --ck-surface-2: #191c25;
-    --ck-border: #2c3240;
-    --ck-border-strong: #3d4557;
-    --ck-text: #eceef6;
-    --ck-text-2: #a3a9bd;
-
-    --ck-primary-strong: #b6a8f6;
-    --ck-primary-soft: #2e2a4d;
-    --ck-nav-active: #191c25;
-    --ck-violet-soft: #2e2a4d; --ck-violet-ink: #b9adf7;
-    --ck-mint-soft: #1c362c;   --ck-mint-ink: #7fd3ab;
-    --ck-coral-soft: #432b28;  --ck-coral-ink: #f5ac97;
-    --ck-blue-soft: #233253;   --ck-blue-ink: #9db7f7;
-    --ck-amber-soft: #3e3222;  --ck-amber-ink: #f2bf72;
-    --ck-rose-soft: #40252a;   --ck-rose-ink: #f2a0a4;
-
+body.ck-neu-on {
     --ck-chart-1: #8f78ee; --ck-on-1: #0d0b18;
     --ck-chart-2: #18a396; --ck-on-2: #04100f;
     --ck-chart-3: #d9773a; --ck-on-3: #1b1405;
     --ck-chart-4: #3f86e8; --ck-on-4: #060d18;
     --ck-chart-5: #d9559b; --ck-on-5: #17060f;
-    --ck-chart-other: #596178;
+    --ck-chart-other: #5d6280;
     --ck-chart-compare: #7f869c;
-    --ck-chart-grid: #2a2f3c;
-    --ck-track: #2a2f3c;
-    --ck-heat-0: #262a38; --ck-heat-1: #40377a; --ck-heat-2: #5c4caa; --ck-heat-3: #7d68d8; --ck-heat-4: #b0a0fa;
-
-    --ck-high: #252a36;
-    --ck-low: #0c0e13;
-    --ck-shadow-pop: 0 10px 34px rgba(0, 0, 0, .55);
+    --ck-chart-grid: #30354a;
+    --ck-track: #32374c;
+    --ck-heat-0: #2b2f45; --ck-heat-1: #40377a; --ck-heat-2: #5c4caa; --ck-heat-3: #7d68d8; --ck-heat-4: #b0a0fa;
 }

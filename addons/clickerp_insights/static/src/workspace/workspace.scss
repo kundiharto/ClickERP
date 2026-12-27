@@ -104,15 +104,8 @@
 }
 .o_field_insight_conditions, .o_field_insight_given { width: 100%; }
 
-// Gaya timbul: baris dan panel ikut token, yang diatur di sini hanya cekungan, tonjolan, dan gerak batang sekali saat dibuka.
-body.ck-neu-on .ins-page {
-    .ins-list { padding: 8px; }
-    .ins-row.ins-active { background: var(--ck-surface-2); box-shadow: var(--ck-shadow-in); }
-    .ins-track { background: var(--ck-track); box-shadow: var(--ck-shadow-in); }
-    .ins-drawer { background: var(--ck-bg); border-left: 0; box-shadow: var(--ck-shadow); }
-    .ins-do { box-shadow: var(--ck-shadow-in); }
-    .ins-form .o_input { box-shadow: var(--ck-shadow-in); }
-}
+// Batang bergerak sekali saat layarnya dibuka.
+body.ck-neu-on .ins-page .ins-track { background: var(--ck-track); }
 @media (prefers-reduced-motion: no-preference) {
     body.ck-neu-on .ins-track i { transform-origin: left; animation: ins-grow 1.4s cubic-bezier(.2, .7, .2, 1) backwards; }
 }

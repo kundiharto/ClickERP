@@ -4,7 +4,7 @@
         <field name="name">clickerp.closing.list</field>
         <field name="model">clickerp.closing</field>
         <field name="arch" type="xml">
-            <list><field name="name"/><field name="date_from"/><field name="date_to"/><field name="profit"/>
+            <list><field name="name"/><field name="kind" optional="hide"/><field name="date_from" options="{'numeric': true}"/><field name="date_to" options="{'numeric': true}"/><field name="profit"/>
                 <field name="state" widget="badge" decoration-info="state == 'draft'" decoration-warning="state in ('reviewed','validated')" decoration-success="state == 'submitted'"/></list>
         </field>
     </record>
@@ -14,28 +14,34 @@
         <field name="arch" type="xml">
             <form>
                 <header>
-                    <button name="action_review" groups="account.group_account_manager" type="object" string="Tinjau" class="btn-primary" invisible="state != 'draft'"/>
-                    <button name="action_refresh_checks" groups="account.group_account_manager" type="object" string="Periksa Ulang" invisible="state not in ('draft','reviewed')"/>
-                    <button name="action_validate" groups="account.group_account_manager" type="object" string="Validasi" class="btn-primary" invisible="state != 'reviewed'"/>
-                    <button name="action_closing_entry" groups="account.group_account_manager" type="object" string="Buat Entri Penutup" invisible="closing_move_id or state == 'submitted'"/>
-                    <button name="action_submit" groups="account.group_account_manager" type="object" string="Tandai sebagai Diajukan" class="btn-primary" invisible="state != 'validated'"/>
-                    <button name="action_reset" groups="account.group_account_manager" type="object" string="Setel Ulang ke Draf" invisible="state in ('draft','submitted')"/>
-                    <field name="state" widget="statusbar"/>
+                    <button name="action_review" groups="account.group_account_user,account.group_account_manager" type="object" string="Tinjau" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_lock" groups="account.group_account_manager" type="object" string="Kunci Bulan Ini" class="btn-primary" invisible="kind != 'month' or state != 'reviewed'"/>
+                    <button name="action_refresh_checks" groups="account.group_account_user,account.group_account_manager" type="object" string="Periksa Ulang" invisible="state not in ('draft','reviewed')"/>
+                    <button name="action_validate" groups="account.group_account_manager" type="object" string="Validasi" class="btn-primary" invisible="kind != 'year' or state != 'reviewed'"/>
+                    <button name="action_closing_entry" groups="account.group_account_manager" type="object" string="Buat Entri Penutup" invisible="kind != 'year' or closing_move_id or state == 'submitted'"/>
+                    <button name="action_submit" groups="account.group_account_manager" type="object" string="Kunci Tahun Buku" class="btn-primary" invisible="kind != 'year' or state != 'validated'"/>
+                    <button name="action_reset" groups="account.group_account_user,account.group_account_manager" type="object" string="Setel Ulang ke Draf" invisible="state in ('draft','submitted')"/>
+                    <button name="action_reopen" groups="account.group_account_manager" type="object" string="Buka Kembali" invisible="state != 'submitted'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,reviewed,submitted"/>
                 </header>
                 <sheet>
                     <div class="oe_title"><h1><field name="name"/></h1></div>
                     <group>
                         <group>
                             <field name="company_id" groups="base.group_multi_company" readonly="state != 'draft'"/>
-                            <field name="date_from" readonly="state != 'draft'"/>
-                            <field name="date_to" readonly="state != 'draft'"/>
-                            <field name="journal_id"/>
+                            <field name="month_enabled" invisible="1"/>
+                            <field name="kind" widget="radio" options="{'horizontal': true}" readonly="state != 'draft'" invisible="not month_enabled and kind == 'year'"/>
+                            <field name="date_from" options="{'numeric': true}" readonly="state != 'draft'"/>
+                            <field name="date_to" options="{'numeric': true}" readonly="state != 'draft' or kind == 'month'" force_save="1"/>
+                            <label for="lock_date"/>
+                            <div><field name="lock_date" options="{'numeric': true}" invisible="not lock_date"/><span class="text-muted" invisible="lock_date">Belum ada yang dikunci</span></div>
+                            <field name="journal_id" invisible="kind == 'month'"/>
                         </group>
                         <group>
                             <field name="receivable_total"/>
                             <field name="payable_total"/>
                             <field name="profit"/>
-                            <field name="closing_move_id"/>
+                            <field name="closing_move_id" invisible="kind == 'month'"/>
                         </group>
                     </group>
                     <field name="has_errors" invisible="1"/>
@@ -54,10 +60,38 @@
             </form>
         </field>
     </record>
+    <record id="view_closing_lock_form" model="ir.ui.view">
+        <field name="name">clickerp.closing.lock.form</field>
+        <field name="model">clickerp.closing.lock</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="reopening" invisible="1"/><field name="currency_id" invisible="1"/><field name="closing_id" invisible="1"/>
+                <div class="alert alert-info" role="alert" invisible="reopening">Setelah dikunci, dokumen bulan ini tidak dapat diubah. Dokumen susulan dicatat ke bulan yang masih terbuka.</div>
+                <div class="alert alert-warning" role="alert" invisible="not reopening">Angka yang sudah dilaporkan bisa berubah selama periode ini terbuka. Kunci lagi setelah koreksinya selesai.</div>
+                <group>
+                    <group><field name="current_lock_date" options="{'numeric': true}" invisible="not current_lock_date"/><field name="new_lock_date" options="{'numeric': true}"/></group>
+                    <group><field name="entry_count"/><field name="profit"/></group>
+                </group>
+                <group>
+                    <field name="warnings" invisible="not warnings"/>
+                    <field name="reason" invisible="not reopening" required="reopening" placeholder="Misalnya: tagihan listrik salah akun"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Kunci" class="btn-primary" invisible="reopening"/>
+                    <button name="action_confirm" type="object" string="Buka Kembali" class="btn-primary" invisible="not reopening"/>
+                    <button special="cancel" string="Batal"/>
+                </footer>
+            </form>
+        </field>
+    </record>
     <record id="action_closing" model="ir.actions.act_window">
-        <field name="name">Penutupan Tahunan</field>
+        <field name="name">Penutupan Buku</field>
         <field name="res_model">clickerp.closing</field>
         <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada penutupan</p>
+            <p>Klik “Baru”. Periodenya sudah terisi, lalu “Tinjau” memeriksa hal yang biasanya terlewat sebelum buku dikunci.</p>
+        </field>
     </record>
-    <menuitem id="menu_closing" name="Penutupan Tahunan" parent="account.account_audit_menu" action="action_closing" sequence="30" groups="account.group_account_manager"/>
+    <menuitem id="menu_closing" name="Penutupan Buku" parent="account.account_audit_menu" action="action_closing" sequence="30" groups="account.group_account_manager,account.group_account_user"/>
 </odoo>

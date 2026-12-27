@@ -1,7 +1,7 @@
 {
     'name': 'ClickERP — Rekonsiliasi Bank',
-    'summary': 'Layar Bank Matching: cocokkan transaksi bank dengan faktur/tagihan/pembayaran, model rekonsiliasi, selisih, mata uang asing, transfer gabungan, rekonsiliasi otomatis',
-    'version': '20.0.0.3.0',
+    'summary': 'Layar Rekonsiliasi Bank: cocokkan transaksi bank dengan faktur/tagihan/pembayaran, model rekonsiliasi, selisih, mata uang asing, transfer gabungan, rekonsiliasi otomatis',
+    'version': '20.0.0.4.0',
     'category': 'Accounting/Accounting',
     'author': 'ClickERP',
     'license': 'LGPL-3',

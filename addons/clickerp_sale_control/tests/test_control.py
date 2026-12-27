@@ -359,7 +359,7 @@ class TestSaleControl(PricingCommon):
         def titles():
             return [g['title'] for g in self.env['clickerp.guide.service'].with_user(self.seller).for_record('sale.order', self.order.id)]
         self.order.payment_term_id = self.term60
-        self.assertIn('Syaratnya di luar standar', titles())
+        self.assertIn('Penawaran ini perlu persetujuan', titles())
         request = self.ask()
         self.assertIn('Menunggu keputusan penyetuju', titles())
         self.assertNotIn('Penawaran belum dikonfirmasi', titles(), 'jangan menyarankan Kirim selagi tertahan')
