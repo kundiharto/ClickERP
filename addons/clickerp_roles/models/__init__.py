@@ -10,6 +10,8 @@ from . import lead_enrichment
 from . import purchase_match
 from . import purchase_window
 from . import purchase_raise
+from . import buyer_reorder
+from . import sale_supply
 from . import inventory_view
 from . import core_translation
 from . import work_hooks

@@ -396,9 +396,7 @@ class TestWarehouse(OperationCase):
         point = self.reorder()
         self.assertEqual(self.who('stock_reorder', point), self.supply | self.supply_head | self.warehouse_head | self.buyer, 'pembeli murni ikut, karena ia yang memesan')
         staff, head = self.mine('stock_reorder', point, self.supply), self.mine('stock_reorder', point, self.warehouse_head)
-        self.assertEqual((staff.action_id.code, head.action_id.code, head.res_name), ('open', 'workflow', 'Barang Insight'))
-        with self.assertRaises(UserError):
-            self.press(staff, 'workflow')
+        self.assertEqual((staff.action_id.code, head.action_id.code, head.res_name), ('workflow', 'workflow', 'Barang Insight'))
         asked = self.press(head, key='a')
         self.assertEqual((asked['state'], bool(self.drafts())), ('ask', False))
         self.assertIn('20', asked['message'])
@@ -411,6 +409,23 @@ class TestWarehouse(OperationCase):
         again = self.press(head, key='b', confirmed=True)
         self.assertEqual((len(self.drafts()), self.drafts().product_qty), (1, 20), f'klik kedua tidak menambah pesanan: {again}')
         self.assertFalse(self.evaluate('stock_reorder', point))
+
+    def test_purchasing_orders_from_its_own_card(self):
+        point = self.reorder()
+        row = self.mine('stock_reorder', point, self.supply)
+        done = self.press(row, key='beli', confirmed=True)
+        self.assertTrue(done['ok'], done)
+        line = self.drafts()
+        self.assertEqual((line.product_qty, line.order_id.state, line.order_id.user_id, line.partner_id), (20, 'draft', self.supply, self.vendor))
+        self.assertIn(line.order_id.name, row.run_ids[:1].result)
+        self.assertFalse(self.evaluate('stock_reorder', point))
+
+    def test_purchasing_card_when_the_company_keeps_it_with_the_warehouse(self):
+        self.env['ir.config_parameter'].sudo().set_str('clickerp_roles.buyer_reorder', '0')
+        row = self.mine('stock_reorder', self.reorder(), self.supply)
+        result = self.press(row, confirmed=True)
+        self.assertFalse(result['ok'])
+        self.assertFalse(self.drafts())
 
     def test_reorder_point_cleaned_up_by_the_system(self):
         """Titik buatan sistem dihapus sesudah dipesan. Itu bukan "dokumennya dihapus"."""

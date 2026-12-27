@@ -1,7 +1,7 @@
 ---
 id: PUR-L3-01
 title: "Pemasok menaikkan harga setelah kutipannya dipakai"
-summary: "Catat kenaikan harga pemasok sebagai revisi kutipan, hitung ulang modalnya, dan beri tahu sales sebelum harga lama terlanjur dijanjikan."
+summary: "Catat kenaikan harga pemasok sebagai revisi kutipan dan hitung ulang modalnya. Sales dikabari sendiri untuk penawaran yang masih terbuka."
 primary_role: purchasing
 related_roles: [sales-b2b, finance]
 department: "Pembelian & Gudang"
@@ -11,6 +11,7 @@ modules: [clickerp_pi_sourcing]
 menu_paths:
   - "Produk Intelijen ▸ Sourcing ▸ Kutipan Pemasok"
   - "Produk Intelijen ▸ Sourcing ▸ Analisis Biaya"
+  - "Insights ▸ Rekomendasi"
 deep_links:
   - label: "Buka Kutipan Pemasok"
     url: "/odoo/action-clickerp_pi_sourcing.action_pi_quotation"
@@ -23,15 +24,16 @@ required_permissions: [clickerp_pi_core.group_pi_cost, sales_team.group_sale_sal
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Kutipan pemasok berstatus terverifikasi yang sudah dipakai di satu analisis biaya."
-last_verified_at: "2026-12-26"
-friction_level: high_friction
+last_verified_at: "2026-12-27"
+friction_level: smooth
 current_step_count: 9
-automation_potential: partial
-friction_refs: [FRIC-PI-03]
+automation_potential: none
+friction_refs: []
 key_buttons: ["Buat Revisi", "Verifikasi", "Tarik", "Buat Analisis Baru", "Ajukan ke Finance", "Pakai di Versi Penawaran"]
 evidence_files:
   - addons/clickerp_pi_sourcing/models/quotation.py
   - addons/clickerp_pi_sourcing/models/cost.py
+  - addons/clickerp_pi_sourcing/models/quote_cost.py
 ---
 
 ## 1. Kartu Identitas
@@ -65,7 +67,7 @@ Satu di antaranya disetujui pelanggan minggu itu. Labanya hilang, dan tidak ada 
 2. Ubah harga dan masa berlakunya sesuai surat pemasok. Lampirkan suratnya.
 3. Klik **Verifikasi**. Kutipan lama berubah menjadi **Digantikan**.
 
-> **Estafet ke Sales:** kabari sales yang penawarannya memuat produk itu. Penawaran yang masih terbuka tidak diberi tanda oleh sistem.
+> **Estafet ke Sales:** dalam beberapa menit, penawaran terbuka yang memuat produk itu diberi tanda dan pemiliknya mendapat saran di **Insights**. Anda tidak perlu mengabari satu per satu.
 
 4. Buka analisis biaya lamanya. Setelah beberapa menit, analisis itu ditandai bahwa dasar biayanya berubah. Klik **Buat Analisis Baru**.
 5. Periksa komponen biayanya, lalu klik **Ajukan ke Finance**.
@@ -88,14 +90,16 @@ Satu di antaranya disetujui pelanggan minggu itu. Labanya hilang, dan tidak ada 
 
 **Sales**
 
-9. Perbarui penawaran yang masih terbuka dengan harga baru. Untuk yang sudah terkirim, klik **Buat Revisi** dulu.
+9. Buka penawaran yang bertanda dari **Insights ▸ Rekomendasi**, lalu ubah harganya. Untuk yang sudah terkirim, klik **Buat Revisi** dulu. Bila harganya tidak perlu diubah, klik **Harga Tetap**.
 
 ## 5. Aturan & Guardrail di Balik Layar
 
 - **Harga jual tidak berubah sendiri.** Versi penawaran yang lama tetap berlaku sampai versi barunya disetujui.
 - **Pemilik produk mendapat tugas "Revalidasi komersial"** setiap kali modal produknya berubah.
 - **Kutipan lama tidak dihapus.** Riwayatnya menjawab kapan harga berubah dan siapa yang mencatat.
-- **Janji yang sudah disepakati tetap berlaku.** Pesanan yang sudah dikonfirmasi tidak ikut naik.
+- **Janji yang sudah disepakati tetap berlaku.** Pesanan yang sudah dikonfirmasi tidak ikut naik dan tidak ditandai.
+- **Sales hanya melihat nama produknya.** Harga beli, pemasok, dan besar kenaikannya tidak ditampilkan.
+- **Tandanya hilang** setelah harganya diubah atau **Harga Tetap** diklik. Pilihan itu tercatat di riwayat penawaran.
 
 ## 6. Jebakan Umum & Rencana Darurat (Fallback)
 
@@ -103,6 +107,7 @@ Satu di antaranya disetujui pelanggan minggu itu. Labanya hilang, dan tidak ada 
 |---|---|---|
 | Kutipannya terkunci | Sudah diverifikasi | Klik **Buat Revisi** |
 | Analisis lama belum bertanda | Prosesnya berjalan di latar belakang | Tunggu beberapa menit, lalu segarkan halamannya |
+| Penawarannya tidak bertanda padahal modalnya naik | Yang naik kurs atau ongkos kirimnya, atau barangnya kini diambil dari pemasok lain yang tidak lebih mahal | Tanda ini hanya untuk harga di kutipan pemasok. Kabari sales-nya sendiri |
 | Pemasok membatalkan harganya, tanpa harga pengganti | Tidak ada angka untuk direvisi | Klik **Tarik** dan tulis alasannya |
 | Pelanggan menyetujui harga lama lebih dulu | Penawarannya masih berlaku | Hormati harganya, atau negosiasikan bersama Manajer Penjualan |
 
@@ -110,4 +115,4 @@ Satu di antaranya disetujui pelanggan minggu itu. Labanya hilang, dan tidak ada 
 
 - [ ] Kutipan lama berstatus **Digantikan**, dan yang baru terverifikasi.
 - [ ] Versi penawaran yang aktif memakai analisis biaya yang baru.
-- [ ] Tidak ada penawaran terbuka yang masih memakai harga lama tanpa sepengetahuan sales-nya.
+- [ ] Tidak ada penawaran terbuka yang masih bertanda perlu ditinjau.

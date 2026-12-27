@@ -259,4 +259,4 @@ class Orderpoint(models.Model):
 
     def action_insight_replenish(self):
         self.ensure_one()
-        return self.with_company(self.company_id).action_replenish()
+        return self.action_buyer_reorder()

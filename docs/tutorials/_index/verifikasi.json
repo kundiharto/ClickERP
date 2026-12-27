@@ -51,6 +51,7 @@
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
+     "Harga Tetap",
      "Cocokkan PO",
      "Batalkan Revisi"
     ]
@@ -241,6 +242,7 @@
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
+     "Harga Tetap",
      "Cocokkan PO",
      "Batalkan Revisi"
     ]
@@ -450,6 +452,7 @@
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
+     "Harga Tetap",
      "Cocokkan PO",
      "Batalkan Revisi"
     ]
@@ -488,6 +491,7 @@
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
+     "Harga Tetap",
      "Cocokkan PO",
      "Batalkan Revisi"
     ]
@@ -970,6 +974,7 @@
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
+     "Harga Tetap",
      "Cocokkan PO",
      "Batalkan Revisi"
     ]
@@ -1008,6 +1013,7 @@
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
+     "Harga Tetap",
      "Cocokkan PO",
      "Batalkan Revisi"
     ]
@@ -1038,7 +1044,7 @@
    "addons/clickerp_quotation/models/stock_status.py": "fc496a2863764e02",
    "addons/clickerp_sale_control/models/down_payment.py": "652cfbf47fbcd9e1",
    "addons/clickerp_sale_control/models/exception.py": "a419cc085348c2d5",
-   "docs/modul/penjualan-layanan.md": "a86c8e56b63bd505"
+   "docs/modul/penjualan-layanan.md": "87ea7ae3f6216a89"
   }
  },
  "E2E-L3-02": {
@@ -1266,6 +1272,7 @@
     "key_actions": [
      "Baru",
      "Verifikasi",
+     "Buat Permintaan Pembelian",
      "Ekstrak dengan AI",
      "Analisis Biaya",
      "Buat Revisi",
@@ -1435,6 +1442,7 @@
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
+     "Harga Tetap",
      "Cocokkan PO",
      "Batalkan Revisi"
     ]
@@ -1481,7 +1489,8 @@
   "files": {
    "addons/clickerp_currency_rate/__manifest__.py": "123234f725a9c19b",
    "addons/clickerp_insights/models/insight_rules.py": "5258958173da86fb",
-   "docs/modul/penjualan-layanan.md": "a86c8e56b63bd505"
+   "addons/clickerp_roles/models/sale_supply.py": "5bf81c448a7b52eb",
+   "docs/modul/penjualan-layanan.md": "87ea7ae3f6216a89"
   }
  },
  "E2E-L3-04": {
@@ -2178,6 +2187,7 @@
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
+     "Harga Tetap",
      "Cocokkan PO",
      "Batalkan Revisi"
     ]
@@ -2216,6 +2226,7 @@
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
+     "Harga Tetap",
      "Cocokkan PO",
      "Batalkan Revisi"
     ]
@@ -2446,6 +2457,7 @@
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
+     "Harga Tetap",
      "Cocokkan PO",
      "Batalkan Revisi"
     ]
@@ -2650,6 +2662,7 @@
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
+     "Harga Tetap",
      "Cocokkan PO",
      "Batalkan Revisi"
     ]
@@ -2659,7 +2672,7 @@
    "addons/clickerp_field_service/models/task.py": "991ebd5aae98f58b",
    "addons/clickerp_helpdesk/models/ticket.py": "9c2d06aff63beff9",
    "addons/clickerp_marketing_automation/models/campaign.py": "e4186094f3d0ea35",
-   "docs/modul/penjualan-layanan.md": "a86c8e56b63bd505"
+   "docs/modul/penjualan-layanan.md": "87ea7ae3f6216a89"
   }
  },
  "FIN-L1-01": {
@@ -3869,7 +3882,7 @@
   },
   "files": {
    "addons/clickerp_planning/models/planning.py": "28ce0ee704e657ba",
-   "addons/clickerp_roles/models/insight_setup.py": "727ec930a182c2d2"
+   "addons/clickerp_roles/models/insight_setup.py": "cbf1615d3b24834e"
   }
  },
  "HRG-L1-03": {
@@ -8410,7 +8423,7 @@
   },
   "files": {
    "addons/clickerp_insights/static/src/workspace/workspace.js": "3abad4e96cc49b03",
-   "addons/clickerp_roles/models/insight_setup.py": "727ec930a182c2d2"
+   "addons/clickerp_roles/models/insight_setup.py": "cbf1615d3b24834e"
   }
  },
  "PUR-L2-01": {
@@ -8433,6 +8446,7 @@
     "key_actions": [
      "Baru",
      "Verifikasi",
+     "Buat Permintaan Pembelian",
      "Ekstrak dengan AI",
      "Analisis Biaya",
      "Buat Revisi",
@@ -8496,8 +8510,9 @@
    }
   },
   "files": {
-   "addons/clickerp_pi_sourcing/models/integration.py": "e05f5ac513a87e3a",
-   "addons/clickerp_pi_sourcing/models/quotation.py": "d474646c4b12865e",
+   "addons/clickerp_pi_sourcing/models/integration.py": "09b03ae4ba0e5ed4",
+   "addons/clickerp_pi_sourcing/models/quotation.py": "26f481bc48e850ad",
+   "addons/clickerp_pi_sourcing/models/quotation_order.py": "2e791538dedd7aee",
    "addons/clickerp_pi_sourcing/models/quotation_parser.py": "844d8a00e9209633"
   }
  },
@@ -8543,6 +8558,7 @@
     "key_actions": [
      "Baru",
      "Verifikasi",
+     "Buat Permintaan Pembelian",
      "Ekstrak dengan AI",
      "Analisis Biaya",
      "Buat Revisi",
@@ -8787,7 +8803,7 @@
   }
  },
  "PUR-L3-01": {
-  "verified_at": "2026-12-26",
+  "verified_at": "2026-12-27",
   "screens": {
    "clickerp_pi_sourcing.menu_pi_cost": {
     "menu_path": "Produk Intelijen ▸ Sourcing ▸ Analisis Biaya",
@@ -8828,6 +8844,7 @@
     "key_actions": [
      "Baru",
      "Verifikasi",
+     "Buat Permintaan Pembelian",
      "Ekstrak dengan AI",
      "Analisis Biaya",
      "Buat Revisi",
@@ -8840,7 +8857,8 @@
   },
   "files": {
    "addons/clickerp_pi_sourcing/models/cost.py": "3966fc20547261b0",
-   "addons/clickerp_pi_sourcing/models/quotation.py": "d474646c4b12865e"
+   "addons/clickerp_pi_sourcing/models/quotation.py": "26f481bc48e850ad",
+   "addons/clickerp_pi_sourcing/models/quote_cost.py": "329f9e595e5ed261"
   }
  },
  "PUR-L4-01": {
@@ -9508,6 +9526,7 @@
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
+     "Harga Tetap",
      "Cocokkan PO",
      "Batalkan Revisi"
     ]
@@ -9644,6 +9663,7 @@
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
+     "Harga Tetap",
      "Cocokkan PO",
      "Batalkan Revisi"
     ]
@@ -9682,6 +9702,7 @@
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
+     "Harga Tetap",
      "Cocokkan PO",
      "Batalkan Revisi"
     ]
@@ -9753,6 +9774,7 @@
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
+     "Harga Tetap",
      "Cocokkan PO",
      "Batalkan Revisi"
     ]
@@ -9825,6 +9847,7 @@
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
+     "Harga Tetap",
      "Cocokkan PO",
      "Batalkan Revisi"
     ]
@@ -9897,6 +9920,7 @@
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
+     "Harga Tetap",
      "Cocokkan PO",
      "Batalkan Revisi"
     ]
@@ -9969,6 +9993,7 @@
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
+     "Harga Tetap",
      "Cocokkan PO",
      "Batalkan Revisi"
     ]
@@ -10017,6 +10042,7 @@
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
+     "Harga Tetap",
      "Cocokkan PO",
      "Batalkan Revisi"
     ]
@@ -10141,14 +10167,15 @@
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
+     "Harga Tetap",
      "Cocokkan PO",
      "Batalkan Revisi"
     ]
    }
   },
   "files": {
-   "addons/clickerp_quotation/models/price_hold.py": "2d477bba55cff1c6",
-   "docs/modul/penjualan-layanan.md": "a86c8e56b63bd505"
+   "addons/clickerp_roles/models/sale_supply.py": "5bf81c448a7b52eb",
+   "docs/modul/penjualan-layanan.md": "87ea7ae3f6216a89"
   }
  },
  "SLB-L3-04": {
@@ -10281,6 +10308,7 @@
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
+     "Harga Tetap",
      "Cocokkan PO",
      "Batalkan Revisi"
     ]
@@ -10677,6 +10705,7 @@
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
+     "Harga Tetap",
      "Cocokkan PO",
      "Batalkan Revisi"
     ]
@@ -10783,7 +10812,7 @@
    "addons/clickerp_pi_inquiry/wizard/forecast_suggest.py": "dd686ba2d42823b5",
    "addons/clickerp_pi_inquiry/wizard/forecast_suggest_views.xml": "88722a0f24a8d6c8",
    "addons/clickerp_roles/models/my_work_documents.py": "b71b96614a383456",
-   "docs/tutorials/_audit/ACTUAL_MENU_MAP.md": "3d50b528035a7f4d"
+   "docs/tutorials/_audit/ACTUAL_MENU_MAP.md": "499a4bf55e1312f9"
   }
  }
 }

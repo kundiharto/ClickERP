@@ -151,5 +151,6 @@ for code, label, kind in (
         ('pi.supplier.quotation.received', 'Penawaran pemasok diterima', 'domain'), ('pi.supplier.quotation.expired', 'Penawaran pemasok berakhir', 'domain'),
         ('pi.offer.version.submitted', 'Harga diajukan', 'process'), ('pi.offer.version.activated', 'Harga aktif', 'process'), ('pi.offer.version.expired', 'Harga berakhir', 'domain'), ('pi.validity.expiring', 'Masa berlaku hampir habis', 'domain'),
         ('pi.validity.expired', 'Masa berlaku habis', 'domain'), ('pi.content.update_needed', 'Konten perlu diperbarui', 'domain'), ('pi.publication.broken', 'Halaman rusak', 'technical'), ('pi.publication.stale', 'Halaman usang', 'domain'),
-        ('pi.creative.escalated', 'Revisi materi melewati batas', 'process')):
+        ('pi.creative.escalated', 'Revisi materi melewati batas', 'process'),
+        ('sale.cost.raised', 'Harga beli barang di penawaran naik', 'domain'), ('sale.ready.changed', 'Jadwal barang pesanan berubah', 'domain')):
     add_event(code, label, kind)

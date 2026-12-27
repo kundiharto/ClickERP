@@ -22,6 +22,7 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 
 | Waktu | Yang baru |
 |:---|:---|
+| 27 Desember 2026, 21.23 WIB | **Dari pemasok sampai sales tanpa ketik ulang.** Kutipan langsung menjadi permintaan pembelian, dan sales dikabari saat barangnya mundur atau harga belinya naik. [Panduan](docs/modul/penjualan-layanan.md#barang-mundur-dan-modal-naik) |
 | 27 Desember 2026, 20.12 WIB | **Perubahan sampai ke orang yang tepat.** Shift yang berubah dikabarkan ke orangnya, teknisi dan sales mendapat aktivitasnya, dan jadwal yang bentrok terlihat sebelum disimpan. [Panduan](docs/modul/produktivitas.md#planning) |
 | 27 Desember 2026, 19.37 WIB | **Permintaan dari situs langsung masuk CRM.** Formulir Hubungi Kami membuat peluang dengan penanggung jawabnya, dan perubahan lewat AI bisa ditelusuri dari log sampai dokumennya. [Panduan](docs/modul/penjualan-layanan.md#permintaan-dari-situs) |
 | 27 Desember 2026, 19.04 WIB | **Penagihan yang lebih terarah.** Penunggak terlama tampil paling atas, faktur yang dipersoalkan bisa ditunda, dan pengingat yang sama tidak terkirim dua kali. [Panduan](docs/modul/keuangan.md#tindak-lanjut-piutang) |
@@ -31,7 +32,6 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 | 27 Desember 2026, 15.40 WIB | **Tenggat memesan terlihat di jadwal induk.** Pratinjaunya menyebut kapan paling lambat memesan ke pemasok, dan menandai merah yang sudah lewat. [Panduan](docs/modul/manufaktur-mutu.md#jadwal-induk-produksi) |
 | 27 Desember 2026, 15.13 WIB | **Pemasok bermasalah ditahan sebelum dipesani.** Statusnya tampil di order sejak pemasok dipilih, dan jadwal induk produksi menghitung kiriman yang terlambat. [Panduan](docs/product-intelligence-sourcing.md) |
 | 27 Desember 2026, 14.44 WIB | **THR disiapkan sekali klik.** Jumlah tiap orang diusulkan menurut masa kerja dan upahnya. Gaji sebulan juga tidak lagi terbuat dua kali tanpa sengaja. [Panduan](docs/modul/sdm.md#kebijakan-penggajian) |
-| 27 Desember 2026, 13.46 WIB | **Faktur terlambat tidak hilang dari rekap PPN.** Faktur yang tanggalnya jatuh di masa tertutup ditahan, dengan penjelasan apa yang bisa dilakukan. [Panduan](docs/pajak-indonesia.md) |
 
 **[Lihat semua pembaruan →](CHANGELOG.md)**
 

@@ -299,7 +299,7 @@ class InsightEngine(models.AbstractModel):
         """Buat atau perbarui satu baris per penerima. → baris lama yang penerimanya tidak lagi berhak."""
         definition, Insight, now = version.definition, self.env['clickerp.insight'].sudo(), fields.Datetime.now()
         left, evidence, fingerprint = dict(rows), None, None
-        key = f'rule:{rule.id}:{record._name}:{record.id}'
+        key = ':'.join(map(str, ('rule', rule.id, record._name, record.id, *(values.get(c) for c in definition['facts'] if registry.facts_of(record._name)[c].renews))))
         actions = {a.code: a.id for a in self.env['clickerp.insight.action'].sudo().search([])}
         for user, line, label in self._recipients(definition, record, memo):
             if user.id not in left and load.get(user.id, 0) >= definition['max_per_user']:
@@ -328,7 +328,7 @@ class InsightEngine(models.AbstractModel):
                 'alternative_ids': [(6, 0, [actions[c] for c in line['alternatives'] if c in actions])], 'correlation': self._correlation(record),
                 'prompt': self.env._('Jelaskan rekomendasi “%(t)s” pada %(d)s %(n)s, dan langkah yang sebaiknya saya ambil.', t=text['title'], d=registry.reach(record._name, definition['facts']).label.lower(), n=registry.name_of(record))}
             if row:
-                self._refresh_row(row, vals, weight, fingerprint, definition)
+                self._refresh_row(row, {**vals, 'dedup_key': key}, weight, fingerprint, definition)
                 continue
             try:
                 with self.env.cr.savepoint():
@@ -348,7 +348,9 @@ class InsightEngine(models.AbstractModel):
         """Perbarui isi. Status pilihan pengguna dihormati, kecuali masalahnya bertambah berat atau tindakannya tidak menyelesaikan apa pun."""
         now, _ = fields.Datetime.now(), self.env._
         worse = weight[2] < row.rank
-        if row.state == 'snoozed' and worse:
+        if row.dedup_key != vals['dedup_key']:
+            row._move('new', _('Datanya berubah lagi'), snooze_until=False)
+        elif row.state == 'snoozed' and worse:
             row._move('new', _('Bertambah mendesak saat ditunda'), snooze_until=False)
         elif row.state == 'actioned' and row.acted_at and row.acted_at < now - timedelta(hours=max(definition['cooldown_hours'], 1)) and not self._waiting(row):
             row._move('new', _('Sudah ditindaklanjuti, tetapi kondisinya belum berubah'))

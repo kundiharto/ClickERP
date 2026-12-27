@@ -29,7 +29,7 @@ Yang termurah dipilih. Belakangan ketahuan harganya belum termasuk ongkos kirim,
 5. Buat **Analisis Biaya** untuk yang barangnya diimpor, supaya yang dibandingkan biaya sampai gudang.
 6. Klik **Kandidat Ditemukan**, lalu **Mulai Verifikasi Teknis**.
 7. Bandingkan harga, lama kirim, dan garansinya, lalu klik **Pilih** di baris yang terbaik.
-8. Tulis alasannya di tab **Hasil**, lalu klik **Selesaikan**. Setelah itu, buat pesanannya di **Pembelian ▸ Order ▸ Permintaan Penawaran**.
+8. Tulis alasannya di tab **Hasil**, lalu klik **Selesaikan**. Setelah itu, buka kutipan yang terpilih dan klik **Buat Permintaan Pembelian**.
 
 > **Estafet ke Verifikator Teknis:** yang menyatakan spesifikasinya cocok adalah Verifikator Teknis. Kirim datasheet setiap kandidat.
 
@@ -40,7 +40,7 @@ Yang termurah dipilih. Belakangan ketahuan harganya belum termasuk ongkos kirim,
 - **Tanda Termurah, Tercepat, dan Garansi Terlama dihitung sendiri.** Termurah dihitung dari biaya mendarat, jadi kandidat tanpa analisis biaya tidak ikut dibandingkan.
 - **Tidak bisa diselesaikan sebelum yang dipilih lulus verifikasi teknis.** Murah tetapi tidak cocok bukan pilihan.
 - **Alasan menolak kandidat ikut tersimpan**, sehingga tahun depan tidak perlu mengulang dari nol.
-- **Permintaan ini tidak membuat pesanan.** Pesanannya tetap dibuat dan dikonfirmasi di Pembelian.
+- **Pesanannya lahir dari kutipan yang terpilih**, sebagai draf. Isinya sudah tersalin, dan Anda yang memeriksa lalu mengonfirmasinya.
 
 ## 6. Jebakan Umum & Rencana Darurat (Fallback)
 

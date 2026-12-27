@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_tree_ready" model="ir.ui.view">
+        <field name="name">sale.order.list.ready</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_tree"/>
+        <field name="arch" type="xml">
+            <field name="commitment_date" position="after">
+                <field name="ready_late_days" column_invisible="1"/>
+                <field name="ready_state" column_invisible="1"/>
+                <field name="ready_date" column_invisible="1"/>
+                <field name="ready_label" string="Perkiraan Lengkap" optional="show" width="200px" decoration-danger="ready_late_days &gt; 0 or ready_state == 'waiting' and ready_date &lt; current_date"/>
+            </field>
+        </field>
+    </record>
+    <!-- daftar yang dibuka menu Order -->
+    <record id="view_order_dashboard_ready" model="ir.ui.view">
+        <field name="name">sale.order.list.dashboard.ready</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.sale_order_list_with_dashboard"/>
+        <field name="arch" type="xml">
+            <field name="commitment_date" position="after">
+                <field name="ready_late_days" column_invisible="1"/>
+                <field name="ready_state" column_invisible="1"/>
+                <field name="ready_date" column_invisible="1"/>
+                <field name="ready_label" string="Perkiraan Lengkap" optional="show" width="200px" decoration-danger="ready_late_days &gt; 0 or ready_state == 'waiting' and ready_date &lt; current_date"/>
+            </field>
+        </field>
+    </record>
+    <record id="view_order_search_ready" model="ir.ui.view">
+        <field name="name">sale.order.search.ready</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.sale_order_view_search_inherit_sale"/>
+        <field name="arch" type="xml">
+            <filter name="my_sale_orders_filter" position="after">
+                <separator/>
+                <filter name="ready_late" string="Barang Mundur" domain="['|', ('ready_late_days', '&gt;', 0), '&amp;', ('ready_state', '=', 'waiting'), ('ready_date', '&lt;', 'today')]"/>
+                <filter name="ready_short" string="Barang Belum Dipesan" domain="[('ready_state', '=', 'short')]"/>
+                <separator/>
+            </filter>
+        </field>
+    </record>
+    <record id="view_order_form_ready" model="ir.ui.view">
+        <field name="name">sale.order.form.ready</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='commitment_date_div']" position="after">
+                <field name="ready_label" string="Perkiraan Lengkap" invisible="not ready_label"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

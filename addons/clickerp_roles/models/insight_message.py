@@ -5,10 +5,13 @@ import json
 import logging
 from datetime import timedelta
 
+from markupsafe import Markup
+
 from odoo import api, fields, models
 from odoo.addons.clickerp_insights.lib.guard import system
 from odoo.addons.clickerp_insights.lib.registry import Channel
 from odoo.addons.clickerp_insights.models.run import BUSY
+from odoo.addons.clickerp_wa_hub.models.adapter import ADAPTERS, day, wa_adapter
 
 from .insight_catalog import waiting_reply
 
@@ -16,7 +19,16 @@ _logger = logging.getLogger(__name__)
 RUN = 'clickerp.insight.action.run'
 FAILED = ('exception', 'bounce', 'canceled')
 UNSENT = ('ready', 'process')
+_read_order = ADAPTERS['sale.order']
 SILENT = 7      # hari tanpa kabar dari OmniCRM sebelum pesannya dianggap tidak pasti; selaras dengan batas pencocokan statusnya
+
+
+@wa_adapter('sale.order')
+def _order_with_delay(env, order, data):
+    """Pesanan yang barangnya mundur membawa jadwal lama dan barunya."""
+    _read_order(env, order, data)
+    if order._is_delayed():
+        data['variables'].update(jadwal_awal=day(env, order.ready_promise), jadwal_baru=day(env, order.ready_late_date))
 
 
 def refuse(env, reason):
@@ -65,7 +77,8 @@ class InsightActionRun(models.Model):
 
         def compose(rec):
             follow = not waiting_reply(rec) and (rec._name != 'sale.order' or rec.state == 'sent')
-            return rec.env['clickerp.wa.composer'].with_context(wa_intent='followup' if follow else False).action_open(rec._name, rec.id)
+            intent = 'delay' if rec._name == 'sale.order' and rec._is_delayed() else 'followup' if follow else False
+            return rec.env['clickerp.wa.composer'].with_context(wa_intent=intent).action_open(rec._name, rec.id)
         return Channel('whatsapp', 'WhatsApp', compose, icon='message-circle', note=_('Mode uji coba: pesan dicatat, tidak dikirim ke pelanggan.') if trial else '', blocked=blocked)
 
     @api.model
@@ -80,9 +93,9 @@ class InsightActionRun(models.Model):
         vendor = record._name == 'purchase.order'
         blocked = '' if (self._reminded(record) if overdue else partner).email else env._('Email pemasok belum diisi.') if vendor else env._('Email pelanggan belum diisi.')
         if record._name == 'sale.order':
-            if record.state not in ('draft', 'sent') or not record.has_access('write'):
+            if not record.has_access('write') or record.state not in ('draft', 'sent') and not record._is_delayed():
                 return None
-            opened = type(record).action_quotation_send
+            opened = self._open_delay if record._is_delayed() else type(record).action_quotation_send
         elif overdue:
             if not env['clickerp.followup.send'].has_access('create'):
                 return None
@@ -115,6 +128,16 @@ class InsightActionRun(models.Model):
         return {'type': 'ir.actions.act_window', 'name': record.env._('Kirim Email'), 'res_model': 'mail.compose.message', 'view_mode': 'form', 'views': [[False, 'form']], 'target': 'new',
                 'context': {'default_model': record._name, 'default_res_ids': record.ids, 'default_composition_mode': 'comment', 'default_partner_ids': partner.ids,
                             'default_subject': record.env._('Pesan dari %s', record.env.company.name) if partner == record else record.display_name, 'force_email': True}}
+
+    def _open_delay(self, order):
+        """Email berisi kabar jadwal baru. Penerima dan isinya masih bisa diubah sebelum dikirim."""
+        _, data = order.env._, order.env['clickerp.wa.adapter']._read(order)['variables']
+        body = Markup('<p>%s</p><p>%s</p><p>%s</p><p>%s<br/>%s</p>') % (
+            _('Yth. %s,', data['nama']), _('Ada perubahan jadwal untuk pesanan %(n)s. Semula kami jadwalkan %(a)s, sekarang barangnya diperkirakan lengkap %(b)s.', n=order.name, a=data['jadwal_awal'], b=data['jadwal_baru']),
+            _('Mohon maaf atas perubahan ini. Kami kabari lagi begitu barangnya siap dikirim.'), data['pengirim'], data['perusahaan'])
+        action = self._open_mail(order)
+        action['context'].update(default_subject=_('Perubahan jadwal pesanan %s', order.name), default_body=body)
+        return action
 
     def _attach(self, opened):
         """Layar WhatsApp sudah berupa baris; nomornya ditulis di sana. Layar email membawanya di konteks."""

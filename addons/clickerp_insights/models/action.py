@@ -153,7 +153,7 @@ class WorkflowButton(Handler):
         spec = cls.spec(record, values)
         if not spec:
             return env._('Tombol ini tidak ada dalam daftar yang diizinkan.')
-        if not record.has_access('write'):
+        if not (spec.may(record) if spec.may else record.has_access('write')):
             return env._('Anda tidak berhak mengubah dokumen ini.')
         return spec.ready(record) if spec.ready else False
 

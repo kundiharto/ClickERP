@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_buyer_reorder_list" model="ir.ui.view">
+        <field name="name">stock.warehouse.orderpoint.list.buyer</field>
+        <field name="model">stock.warehouse.orderpoint</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0" default_order="deadline_date, id">
+                <header>
+                    <button name="action_buyer_reorder" type="object" string="Buat Permintaan Pembelian" class="btn-primary" help="Membuat draf sejumlah Saran Pesan. Barang dari pemasok yang sama masuk ke satu draf."/>
+                </header>
+                <field name="product_id"/>
+                <field name="effective_vendor_id" string="Pemasok"/>
+                <field name="qty_on_hand" string="Stok Sekarang"/>
+                <field name="qty_forecast" string="Perkiraan Stok"/>
+                <field name="product_min_qty" string="Minimum" optional="show"/>
+                <field name="product_max_qty" string="Maksimum" optional="hide"/>
+                <field name="qty_to_order" string="Saran Pesan" decoration-bf="1"/>
+                <field name="product_uom_name" string="Satuan" optional="show"/>
+                <field name="deadline_date" string="Pesan Sebelum" optional="show" decoration-danger="deadline_date and deadline_date &lt; current_date"/>
+                <field name="location_id" string="Lokasi" optional="hide"/>
+                <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+                <field name="can_buyer_reorder" column_invisible="1"/>
+                <button name="action_buyer_reorder" type="object" string="Buat Permintaan" class="btn-link" invisible="not can_buyer_reorder"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_buyer_reorder_search" model="ir.ui.view">
+        <field name="name">stock.warehouse.orderpoint.search.buyer</field>
+        <field name="model">stock.warehouse.orderpoint</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="product_id"/>
+                <field name="effective_vendor_id" string="Pemasok"/>
+                <field name="product_category_id" string="Kategori"/>
+                <filter name="not_snoozed" string="Tidak ditunda" domain="['|', ('snoozed_until', '=', False), ('snoozed_until', '&lt;=', 'today')]"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_buyer_reorder" model="ir.actions.act_window">
+        <field name="name">Perlu Dipesan Ulang</field>
+        <field name="res_model">stock.warehouse.orderpoint</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_buyer_reorder_list"/>
+        <field name="search_view_id" ref="view_buyer_reorder_search"/>
+        <field name="domain">[('qty_to_order', '&gt;', 0)]</field>
+        <field name="context">{'search_default_not_snoozed': 1}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Tidak ada yang perlu dipesan ulang</p><p>Barang muncul di sini saat perkiraan stoknya di bawah batas minimum. Centang barangnya, lalu klik “Buat Permintaan Pembelian”. Batas minimum dan pemasoknya diatur pengelola stok di Inventaris.</p></field>
+    </record>
+    <menuitem id="menu_buyer_reorder" name="Perlu Dipesan Ulang" parent="purchase.menu_procurement_management" action="action_buyer_reorder" sequence="8" groups="purchase.group_purchase_user"/>
+
+    <record id="res_config_settings_view_buyer_reorder" model="ir.ui.view">
+        <field name="name">res.config.settings.clickerp.buyer.reorder</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="purchase.res_config_settings_view_form_purchase"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='purchase_setting_container']" position="inside">
+                <setting id="clickerp_buyer_reorder" help="Staf Pembelian boleh membuat draf permintaan pembelian dari daftar “Perlu Dipesan Ulang”. Batas stok dan pemasok bawaan tetap diatur pengelola stok.">
+                    <field name="clickerp_buyer_reorder"/>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

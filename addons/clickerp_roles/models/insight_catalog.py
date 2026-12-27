@@ -264,6 +264,9 @@ add_fact('sale.order', 'options', 'Produk pelengkap yang belum ditawarkan', 'num
          detail=lambda r: ', '.join(missing_options(r)[:5].mapped('name')))
 add_fact('sale.order', 'reply_days', 'Balasan WhatsApp menunggu (hari)', 'days', compute=each(lambda r: days_since(r, waiting_reply(r).replied_at)), reads=(waiting_reply,), source=lambda r: waiting_reply(r),
          detail=lambda r: waiting_reply(r).reply_summary or '')
+add_fact('sale.order', 'cost_raised', 'Harga beli naik sejak', 'date', renews=True, compute=each(lambda r: None if (days_left(r) or 0) < 0 else local_day(r, max(r._pi_raised_lines().mapped('pi_cost_raised_at'), default=None))),
+         help='Dari revisi kutipan pemasok yang terverifikasi, selama sales belum mengubah harganya atau memilih “Harga Tetap”. Kosong bila penawarannya sudah berakhir.')
+add_fact('sale.order', 'raised_items', 'Produk yang harga belinya naik', 'text', compute=each(lambda r: r._pi_raised_names() or None))
 add_fact('sale.order', 'anomaly', 'Temuan diskon janggal', 'number', compute=each(lambda r: len(open_anomalies(r))), reads=(open_anomalies,), source=lambda r: open_anomalies(r)[:1],
          detail=lambda r: (open_anomalies(r)[:1].explanation or '')[:200])
 
@@ -297,6 +300,23 @@ add_fact('sale.order', 'order_total', 'Nilai pesanan', 'money', path='amount_tot
 add_fact('sale.order', 'uninvoiced', 'Siap ditagih, sebelum pajak', 'money', compute=each(billable_amount), scope='billing', help='Menurut jumlah yang boleh ditagih sekarang, sesudah dikurangi uang muka.')
 add_fact('sale.order', 'billable_days', 'Hari sejak boleh difakturkan', 'days', compute=each(lambda r: days_since(r, billable_since(r))), scope='billing',
          help='Dihitung dari pengiriman terakhir, atau dari tanggal pesanan bila fakturnya tidak menunggu pengiriman. Langganan tidak ikut karena ditagih otomatis.')
+
+
+def told_since(record, moment):
+    """Pelanggan sudah dikirimi pesan dari dokumen ini sesudah waktu itu."""
+    if not moment:
+        return False
+    logs = link(record.env, 'clickerp.wa.dispatch.log', [('res_model', '=', record._name), ('res_id', '=', record.id), ('state', 'in', ('sent', 'delivered', 'read')), ('sent_at', '>', moment)], limit=1)
+    return bool(logs or link(record.env, 'mail.message', [('model', '=', record._name), ('res_id', '=', record.id), ('date', '>', moment), ('notification_ids', 'any', [
+        ('notification_type', '=', 'email'), ('notification_status', '=', 'sent'), ('res_partner_id.partner_share', '=', True)])], limit=1))
+
+
+add_scope('sale.order', 'delivery', label='Pesanan Penjualan', kind=[('state', '=', 'sale')], amount='total', base=[('state', '=', 'sale'), ('ready_state', '!=', False)])
+add_fact('sale.order', 'delay_days', 'Barang mundur (hari)', 'days', compute=each(lambda r: None if told_since(r, r.ready_changed_at) else r.ready_late_days), scope='delivery',
+         help='Selisih perkiraan barang tersedia dengan jadwal kirimnya. Kosong bila pelanggan sudah dikirimi WhatsApp atau email dari pesanan ini sesudah jadwalnya mundur.')
+add_fact('sale.order', 'promise', 'Jadwal kirim semula', 'date', path='ready_promise', scope='delivery')
+add_fact('sale.order', 'arrival', 'Barang tersedia', 'date', path='ready_late_date', scope='delivery', renews=True)
+add_fact('sale.order', 'late_items', 'Barang yang mundur', 'text', path='ready_late_items', scope='delivery')
 
 # ---------------------------------------------------------------------- prospek
 def touched(records):
@@ -552,6 +572,7 @@ add_workflow('pi.supplier.profile', 'action_start_review', 'Mulai Tinjauan', rea
 add_workflow('pi.supplier.profile', 'action_submit_approval', 'Ajukan Persetujuan Pemasok', ready=lambda r: False if r.state == 'under_review' and r.latest_verification_result in ('passed', 'passed_with_conditions') else 'Verifikasi pemasoknya belum lulus.')
 add_workflow('sale.order', 'action_quote_revise', 'Buat Revisi', opens=True, ready=lambda r: False if r.state == 'sent' else 'Hanya penawaran terkirim yang bisa direvisi.',
              ask=lambda r: f'{r.name} masih berlaku. Selama revisinya disusun, pelanggan tidak bisa menyetujui versi yang sudah dikirim. Lanjutkan?' if days_left(r) is None or days_left(r) >= 0 else False)
+add_workflow('sale.order', 'action_pi_keep_price', 'Harga Tetap', ready=lambda r: False if r._pi_raised_lines() else 'Harganya sudah ditinjau.')
 add_workflow('product.template', 'action_pi_submit_review', 'Ajukan Tinjauan Produk', ready=lambda r: False if r.pi_state == 'candidate' else 'Produknya sudah ditinjau.')
 add_workflow('pi.offer.version', 'action_request_revalidation', 'Minta Revalidasi Harga')
 add_workflow('sale.order', 'action_insight_invoice', 'Buat Faktur', makes=lambda r: r.invoice_ids, ready=lambda r: False if r.state == 'sale' and r.invoice_status == 'to invoice' else 'Tidak ada lagi yang bisa difakturkan.')
@@ -559,7 +580,7 @@ add_workflow('account.move', 'action_register_payment', 'Catat Pembayaran', make
              ready=lambda r: 'Pembayarannya ditahan: %s.' % ((r.match_issues or '').split('\n')[0] or 'tidak ada pesanan pembelian') if r.match_hold else False if r.state == 'posted' and r.payment_state in ('not_paid', 'partial') else 'Tidak ada sisa yang harus dibayar.')
 add_workflow('stock.picking', 'action_assign', 'Cek Ketersediaan', ready=lambda r: False if r.state in ('confirmed', 'assigned') else 'Pengirimannya masih menunggu proses gudang sebelumnya, atau sudah selesai.',
              short=lambda r: 'Stok belum cukup: %s.' % lacking(r) if unreserved(r) else False)
-add_workflow('stock.warehouse.orderpoint', 'action_insight_replenish', 'Buat Permintaan Pembelian', ready=lambda r: reorder_problem(r),
+add_workflow('stock.warehouse.orderpoint', 'action_insight_replenish', 'Buat Permintaan Pembelian', ready=lambda r: reorder_problem(r), may=lambda r: r._may_reorder(),
              ask=lambda r: f'Buat draf permintaan pembelian {reorder_qty(r):g} {r.uom_id.name} {r.product_id.display_name} ke {reorder_supplier(r).name}?')
 
 

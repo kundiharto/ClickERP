@@ -53,6 +53,7 @@ class Fact:
     source: object = None           # fn(dokumen) → rekaman yang menjadi sumbernya
     detail: object = None           # fn(dokumen) → penjelasan singkat, misalnya "14 dari 20 pekerjaan serupa"
     scope: str = ''                 # kode Scope; kosong = berlaku di lingkup mana pun
+    renews: bool = False            # nilai baru berarti kabar baru: rekomendasi yang sudah ditindak atau diabaikan muncul lagi
 
 
 @dataclass
@@ -106,6 +107,7 @@ class Workflow:
     opens: bool = False             # menyiapkan draf yang masih harus dilanjutkan pengguna, jadi dokumennya dibuka sesudahnya
     ask: object = None              # fn(dokumen) → pertanyaan yang harus dijawab ya sebelum berjalan, atau False
     makes: object = None            # fn(dokumen) → rekaman yang dihasilkan layar tombol ini. Diisi bila tombolnya hanya membuka layar: baru berhasil setelah rekaman baru ada
+    may: object = None              # fn(dokumen) → boleh dijalankan. Bawaan: penekannya punya hak ubah atas dokumennya
     short: object = None            # fn(dokumen) → alasan tujuannya belum tercapai sesudah tombol berjalan, atau False
     module: str = 'clickerp_roles'
     version: str = '1'

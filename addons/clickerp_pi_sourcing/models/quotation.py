@@ -249,6 +249,7 @@ class SupplierQuotation(models.Model):
                                                 key=f'pi.supplier.quotation.superseded:{self.id}')
         if changed:
             self._emit_cost_changed(changed, self.env._('Harga kutipan berubah pada %s', new.display_name))
+            self.env['clickerp.domain.event']._emit('pi.purchase.price.changed', self, {'by': new.id}, key=f'pi.purchase.price.changed:{self.id}')
 
     def _price_changes(self, new):
         """Baris lama yang harganya berubah (atau tidak ada lagi) pada kutipan baru, kunci: (produk, jumlah minimal)."""

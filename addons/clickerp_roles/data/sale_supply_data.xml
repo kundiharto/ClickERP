@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Dibangunkan begitu tanggal datang barang berubah atau pesanan dikonfirmasi, dan tiap jam untuk perubahan stok lainnya. -->
+    <record id="ir_cron_ready_date" model="ir.cron">
+        <field name="name">ClickERP: perkiraan barang lengkap pada pesanan</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_sync_ready_date()</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">hours</field>
+    </record>
+    <!-- Hanya disarankan saat barang pesanannya mundur (intent=delay). -->
+    <record id="template_order_delay" model="clickerp.wa.template">
+        <field name="name">Pesanan: Jadwal Mundur</field>
+        <field name="binding_id" ref="clickerp_wa_hub.binding_sale"/>
+        <field name="message_category">transactional</field>
+        <field name="recipient_role">customer</field>
+        <field name="condition_facts">stage=order,intent=delay</field>
+        <field name="priority">30</field>
+        <field name="required_vars">nomor,jadwal_awal,jadwal_baru</field>
+        <field name="optional_fallbacks">nama=Bapak/Ibu</field>
+        <field name="respect_business_hours" eval="True"/>
+        <field name="official_params">nama,nomor,jadwal_awal,jadwal_baru</field>
+        <field name="body">Halo {{nama}}, ada perubahan jadwal untuk pesanan *{{nomor}}*.
+
+Semula kami jadwalkan {{jadwal_awal}}, sekarang barangnya diperkirakan lengkap {{jadwal_baru}}. Mohon maaf atas perubahan ini. Kami kabari lagi begitu barangnya siap dikirim.
+
+{{pengirim}}, {{perusahaan}}</field>
+        <field name="body_formal">Yth. {{nama}},
+
+Kami informasikan perubahan jadwal pesanan nomor *{{nomor}}*. Semula dijadwalkan {{jadwal_awal}}, kini barangnya diperkirakan lengkap {{jadwal_baru}}. Kami mohon maaf atas perubahan ini dan akan mengabari kembali saat barang siap dikirim.
+
+Hormat kami,
+{{pengirim}}
+{{perusahaan}}</field>
+        <field name="body_brief">Halo {{nama}}, jadwal pesanan *{{nomor}}* berubah dari {{jadwal_awal}} menjadi {{jadwal_baru}}. Mohon maaf. {{pengirim}}, {{perusahaan}}</field>
+    </record>
+</odoo>

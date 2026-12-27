@@ -83,7 +83,7 @@ Minggu berikutnya datang dua dus. Bagian penerimaan pabrik menolak menandatangan
 | Kemarin Ready, hari ini Indent | Stoknya terpakai pesanan lain yang lebih dulu dikonfirmasi | Kabari pelanggan sebelum mengonfirmasi, lalu tawarkan kirim bertahap |
 | Pelanggan mengira kirimannya kurang | Pengiriman bertahap tidak dijelaskan | Balas dengan daftar barang yang menyusul dan tanggalnya |
 | Barang yang siap ikut tertahan | Kebijakannya **Ketika semua produk siap** | Minta gudang mengirim yang ada dulu, dan sepakati ulang dengan pelanggan |
-| Barang impor mundur dari janji | Pemasok atau pengapalan terlambat | Tanyakan tanggal baru ke Pembelian, lalu kabari pelanggan hari itu juga |
+| Barang impor mundur dari janji | Pemasok atau pengapalan terlambat | Buka sarannya di **Insights**, lalu kabari pelanggan hari itu juga. Caranya ada di [Barang indent mundur](/help/SLB-L3-03) |
 
 ## 7. Checklist Selesai dengan Benar
 

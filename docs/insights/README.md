@@ -71,11 +71,11 @@ Pengelola hanya bisa mengubah aturan di bidang yang dipegangnya. Pembagiannya di
 
 ### Aturan bawaan
 
-37 aturan per dokumen sudah aktif dan 3 aturan tugas dijeda, ditambah 56 ringkasan yang sudah ada sebelumnya. Semuanya bisa dijeda. Aturan per dokumen juga bisa diubah, dan pembaruan sistem tidak menimpa ubahan Anda.
+48 aturan per dokumen sudah aktif dan 3 aturan tugas dijeda, ditambah 59 ringkasan yang sudah ada sebelumnya. Semuanya bisa dijeda. Aturan per dokumen juga bisa diubah, dan pembaruan sistem tidak menimpa ubahan Anda.
 
 | Bidang | Yang diperiksa |
 |---|---|
-| Penjualan | Inquiry belum diproses, siap tetapi belum ditawarkan, atau terhambat sourcing; balasan pelanggan belum ditanggapi; penawaran 5 hari tanpa jawaban, berakhir dalam 3 hari, atau sudah berakhir; pelanggan waktunya memesan lagi; produk pelengkap; penawaran untuk pelanggan yang menunggak; prospek 2 hari belum dihubungi; peluang 14 hari tidak bergerak; pesanan yang 2 hari sudah boleh ditagih tetapi belum difakturkan |
+| Penjualan | Inquiry belum diproses, siap tetapi belum ditawarkan, atau terhambat sourcing; balasan pelanggan belum ditanggapi; penawaran 5 hari tanpa jawaban, berakhir dalam 3 hari, atau sudah berakhir; pelanggan waktunya memesan lagi; produk pelengkap; penawaran untuk pelanggan yang menunggak; harga beli yang naik saat penawarannya masih terbuka; barang pesanan yang mundur dari jadwal kirim; prospek 2 hari belum dihubungi; peluang 14 hari tidak bergerak; pesanan yang 2 hari sudah boleh ditagih tetapi belum difakturkan |
 | Sourcing dan pemasok | Pencarian produk yang menahan inquiry atau belum ada yang mengerjakan; verifikasi pemasok mandek |
 | Produk dan harga | Produk diminta tetapi belum siap dijual; harga hampir berakhir tanpa pengganti; pengecualian harga dan persetujuan yang menunggu lama |
 | Pembelian | Permintaan harga 5 hari tanpa jawaban; barang terlambat datang; harga beli janggal; pesanan ke pemasok yang belum disetujui |

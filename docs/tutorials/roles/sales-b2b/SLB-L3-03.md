@@ -1,7 +1,7 @@
 ---
 id: SLB-L3-03
 title: "Impor mundur: sales harus mengabari pelanggan lebih dulu"
-summary: "Temukan perubahan tanggal datang barang impor dari pesanan sendiri, ubah janji kirimnya, dan kabari pelanggan sebelum ia bertanya."
+summary: "Begitu tanggal datang barang mundur, sales pemilik pesanan mendapat saran berisi tanggal lama dan baru. Kabari pelanggan, lalu ubah janji kirimnya."
 primary_role: sales-b2b
 related_roles: [purchasing, gudang]
 department: "Penjualan & Pemasaran"
@@ -28,13 +28,13 @@ visibility: role_restricted
 status: verified
 sandbox_anchor: "Pesanan yang stoknya belum cukup dan produknya sedang dipesan ke pemasok."
 last_verified_at: "2026-12-27"
-friction_level: high_friction
-current_step_count: 6
-automation_potential: partial
-friction_refs: [FRIC-SO-05]
+friction_level: smooth
+current_step_count: 5
+automation_potential: none
+friction_refs: []
 key_buttons: ["Kirim WA"]
 evidence_files:
-  - addons/clickerp_quotation/models/price_hold.py
+  - addons/clickerp_roles/models/sale_supply.py
   - docs/modul/penjualan-layanan.md
 ---
 
@@ -42,8 +42,8 @@ evidence_files:
 
 | Peran | Tugasnya di alur ini |
 |---|---|
-| Staf Pembelian | Mengubah tanggal datang dan memberi tahu sales |
-| Staf Penjualan | Mengubah janji kirim dan mengabari pelanggan |
+| Staf Pembelian | Mengubah tanggal datang |
+| Staf Penjualan | Mengabari pelanggan dan mengubah janji kirim |
 | Staf Gudang | Menyesuaikan jadwal kirim |
 
 **Dipakai saat** pemasok memundurkan pengiriman barang yang sudah dijanjikan ke pelanggan. **Hasil akhirnya** pelanggan mendapat tanggal baru sebelum tanggal lamanya lewat.
@@ -56,9 +56,9 @@ Sales tidak tahu. Pelanggan menelepon pada hari barang dijanjikan, dan jawabanny
 
 ## 3. Latihan Langsung di Data Sandbox 2026
 
-1. Buka **Penjualan ▸ Order ▸ Order**. Pilih pesanan yang belum terkirim.
-2. Di baris barangnya, klik ikon grafik di sebelah jumlah. Kotak kecilnya menampilkan stok dan perkiraan tersedianya.
-3. Cari baris yang perkiraannya lebih lambat dari tanggal kirim yang dijanjikan.
+1. Buka **Penjualan ▸ Order ▸ Order**, lalu lihat kolom **Perkiraan Lengkap**. Yang merah lebih lambat dari jadwal kirimnya.
+2. Saring dengan **Barang Mundur** untuk melihat semuanya.
+3. Buka satu pesanan, lalu klik ikon grafik di baris barangnya untuk melihat rinciannya.
 
 Jangan klik **Kirim WA** pada kontak dengan nomor sungguhan.
 
@@ -67,31 +67,35 @@ Jangan klik **Kirim WA** pada kontak dengan nomor sungguhan.
 **Staf Pembelian**
 
 1. Buka order pembeliannya, ubah **Perkiraan Kedatangan**, lalu simpan. Jadwal penerimaan barang ikut berubah.
-2. Cari pesanan pelanggan yang menunggu barang itu. Tulis pesan di pesanannya dengan menyebut nama sales-nya: tanggal lama, tanggal baru, dan sebabnya.
 
-> **Estafet ke Staf Penjualan:** langkah 2 wajib dikerjakan orang. Sistem tidak mengirim kabar apa pun ke sales saat tanggalnya berubah.
+> **Estafet ke Staf Penjualan:** dalam beberapa menit, sales pemilik pesanan yang menunggu barang itu mendapat saran di **Insights**. Anda tidak perlu mencari pesanannya.
 
 **Staf Penjualan**
 
-3. Buka pesanannya, lalu klik ikon grafik di baris barang. Bandingkan perkiraan tersedianya dengan janji Anda.
-4. Tentukan tanggal baru. Beri jarak untuk pemeriksaan mutu dan pengiriman, jangan memakai tanggal datangnya.
-5. Ubah **Janji Pengiriman** di bagian atas pesanan itu, lalu simpan.
-6. Kabari pelanggan dengan **Kirim WA** atau telepon. Sebut tanggal baru dan pilihannya: menunggu, menerima sebagian dulu, atau barang pengganti.
+2. Buka **Insights ▸ Rekomendasi**, lalu pilih saran yang menyebut barangnya mundur. Tanggal lama dan barunya tertulis di sana.
+3. Tentukan tanggal yang akan Anda janjikan. Beri jarak untuk pemeriksaan mutu dan pengiriman.
+4. Klik **Pesan WhatsApp** atau **Pesan email**. Drafnya sudah menyebut nomor pesanan, jadwal lama, dan perkiraan barunya. Sesuaikan tanggalnya, tawarkan kirim sebagian bila ada, lalu kirim.
+5. Klik **Buka dokumen**, ubah **Janji Pengiriman**, lalu simpan.
 
 > **Estafet ke Gudang:** batas waktu di surat jalan sudah mengikuti tanggal baru, tetapi jadwalnya belum. Minta Gudang menyesuaikannya.
 
 ## 5. Aturan & Guardrail di Balik Layar
 
 - **Order pembelian tidak terbuka untuk sales**, karena berisi harga beli. Tanggalnya tetap terlihat lewat ikon grafik di pesanan.
-- **Barang yang dibeli untuk stok tidak terikat ke satu pesanan.** Karena itu sistem tidak bisa memastikan pesanan mana yang terdampak, dan tidak mengirim pemberitahuan.
+- **Satu saran untuk setiap perubahan tanggal.** Bila tanggalnya mundur lagi, sarannya muncul lagi, walau yang pertama sudah Anda abaikan.
+- **Sarannya hilang sendiri** setelah pelanggan dikirimi pesan dari pesanan itu, atau setelah **Janji Pengiriman** diperbarui.
+- **Barang untuk stok dibagikan menurut urutan kebutuhannya.** Pesanan yang jadwalnya lebih dulu didahulukan, jadi perkiraan Anda bisa berubah karena pesanan lain.
+- **Nama pemasok dan harga beli tidak ikut tampil**, baik di saran maupun di draf pesannya.
 - **Janji kirim tidak berubah sendiri.** Tanggal itu kesepakatan dengan pelanggan, jadi sales yang memutuskan.
 
 ## 6. Jebakan Umum & Rencana Darurat (Fallback)
 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
-| Pelanggan bertanya lebih dulu | Pembelian tidak mengabari | Periksa pesanan indent Anda sedikitnya seminggu sekali lewat ikon grafiknya |
-| Perkiraannya tidak menampilkan tanggal | Belum ada order pembelian yang dikonfirmasi | Tanyakan ke Pembelian apakah barangnya sudah dipesan |
+| Pelanggan bertanya lebih dulu | Tanggal di order pembelian belum diperbarui | Minta Pembelian menanyakan ke pemasok. Sarannya baru muncul setelah tanggalnya diubah |
+| Pelanggan sudah dikabari lewat telepon, tetapi sarannya masih ada | Telepon tidak terbaca sistem | Ubah **Janji Pengiriman**, atau klik **Abaikan** |
+| **Perkiraan Lengkap** bertulis belum datang | Tanggal datangnya sudah lewat, dan Pembelian belum mengisi tanggal baru | Tanyakan ke Pembelian. Jangan menjanjikan tanggal sebelum ada jawabannya |
+| **Perkiraan Lengkap** bertulis Belum dipesan | Belum ada order pembelian yang dikonfirmasi | Tanyakan ke Pembelian apakah barangnya sudah dipesan |
 | Tanggal di order pembelian berubah, tetapi perkiraannya tidak | Penerimaannya sudah dijadwal ulang tersendiri | Minta Gudang memeriksa tanggal penerimaannya |
 | Pelanggan membatalkan | Tidak bisa menunggu | Ikuti kesepakatan uang mukanya, lalu beri tahu Pembelian sebelum membatalkan pesanan |
 

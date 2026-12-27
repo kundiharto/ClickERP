@@ -8,7 +8,7 @@ from odoo.addons.clickerp_insights.lib.guard import system
 
 _logger = logging.getLogger(__name__)
 DONE = 'clickerp_roles.insight_defaults'
-REVISED = {'po_late': 2}        # aturan bawaan yang penerima atau tindakannya diperbarui; hanya dipasang bila penggunanya belum pernah mengubahnya
+REVISED = {'po_late': 2, 'stock_reorder': 2}        # aturan bawaan yang penerima atau tindakannya diperbarui; hanya dipasang bila penggunanya belum pernah mengubahnya
 IN = '2000-01-01'       # tanggal lampau untuk contoh "sudah lewat"
 FAR = '2999-01-01'
 
@@ -93,6 +93,10 @@ RULES = [
       '{name} untuk {customer} sudah berakhir', 'Penawaran senilai {total} berakhir {expires} dan belum disetujui.', 'Pelanggan tidak bisa menyetujui penawaran yang sudah berakhir.',
       [to('owner', 'Buat revisi dengan masa berlaku baru, atau tanyakan apakah masih dibutuhkan', 'workflow', 'message', 'open', workflow='action_quote_revise')], {'stage': 'sent', 'expires': IN}, {'stage': 'sent', 'expires': FAR},
       trigger='schedule', schedule_hours=24, max_per_user=5, expected='Revisinya mulai disusun, atau penawarannya dibatalkan.'),
+    r('quote_cost_raised', 'Harga beli naik saat penawaran masih terbuka', 'sale.order', when(('cost_raised', 'set')), 'warning',
+      'Tinjau harga {name} untuk {customer}', 'Harga beli {raised_items} naik sejak penawaran ini dibuat.', 'Pelanggan bisa menyetujui harga yang belum memperhitungkan kenaikan itu.',
+      [to('owner', 'Tinjau harganya. Pilih “Harga Tetap” bila tidak perlu diubah', 'open', 'workflow', 'activity', workflow='action_pi_keep_price')],
+      {'cost_raised': IN}, {}, expected='Harganya diperbarui, atau dipastikan tetap.'),
     r('quote_overdue_customer', 'Penawaran untuk pelanggan yang menunggak', 'sale.order', when(('overdue_amount', '>', 0)), 'warning',
       '{customer} masih menunggak {overdue_amount}', '{name} senilai {total} sedang ditawarkan ke pelanggan yang punya faktur lewat jatuh tempo.', 'Piutang macet bisa bertambah.',
       [to('owner', 'Sepakati pelunasan atau uang muka sebelum pesanan dikonfirmasi', 'activity', 'message', 'escalate')], {'overdue_amount': 1000000}, {'overdue_amount': 0}),
@@ -177,6 +181,10 @@ RULES = [
       '{supplier} belum menjawab {name}', 'Permintaan harga ini sudah {quiet_days} tanpa kabar dari pemasok.', 'Pembelian tertunda dan barangnya bisa datang terlambat.',
       [to('owner', 'Tanyakan jawabannya, atau minta harga ke pemasok lain', 'message', 'activity', 'open')], {'stage': 'sent', 'quiet_days': 6}, {'stage': 'sent', 'quiet_days': 1},
       trigger='schedule', schedule_hours=12, max_per_user=5, expected='Pemasok memberi harga, atau permintaannya dibatalkan.'),
+    r('order_delayed', 'Barang pesanan mundur dari jadwal', 'sale.order', when(('delay_days', '>=', 1)), 'warning',
+      '{name}: barangnya mundur ke {arrival}', 'Jadwal kirimnya {promise}. Yang mundur: {late_items}.', 'Pelanggan masih menunggu barangnya di tanggal lama.',
+      [to('owner', 'Kabari pelanggan jadwal barunya, lalu ubah Janji Pengiriman di pesanannya', 'message', 'activity', 'open')],
+      {'delay_days': 5}, {'delay_days': 0}, expected='Pelanggan tahu jadwal barunya sebelum tanggal lama lewat.'),
     r('order_to_invoice', 'Pesanan siap ditagih', 'sale.order', when(('billable_days', '>=', 2)), 'warning',
       '{name} untuk {customer} belum difakturkan', 'Sudah boleh ditagih sejak {billable_days} lalu. Yang siap ditagih {uninvoiced} sebelum pajak, dari pesanan {order_total}.', 'Uang masuk mundur selama fakturnya belum dibuat.',
       [to('owner', 'Buat fakturnya sekarang', 'workflow', 'activity', 'open', workflow='action_insight_invoice')], {'billable_days': 3}, {'billable_days': 0},
@@ -193,7 +201,7 @@ RULES = [
     r('stock_reorder', 'Stok perlu dipesan ulang', 'stock.warehouse.orderpoint', when(('supply', 'in', ['buy']), ('to_order', '>', 0)), 'warning',
       '{name} perlu dipesan ulang', 'Perkiraan stok {forecast}, batas minimum {minimum}. Pesan {to_order} dari {supplier} untuk {place}.', 'Barang bisa habis sebelum pasokan berikutnya datang.',
       [to('group', 'Buat permintaan pembeliannya', 'workflow', 'open', workflow='action_insight_replenish', group='stock.group_stock_manager'),
-       to('group', 'Buat permintaan pembeliannya, atau minta pengelola stok memesan ulang', 'open', group='purchase.group_purchase_user')],
+       to('group', 'Buat permintaan pembeliannya, lalu periksa harga dan jumlahnya', 'workflow', 'open', workflow='action_insight_replenish', group='purchase.group_purchase_user')],
       {'supply': 'buy', 'to_order': 10}, {'supply': 'buy', 'to_order': 0}, due_fact='need_by', trigger='schedule', schedule_hours=12, max_per_user=5, expected='Permintaan pembeliannya dibuat.'),
     r('bill_due', 'Tagihan pemasok jatuh tempo', 'account.move', both(when(('held', 'no')), when(('bill_due', 'overdue'), ('bill_due', 'within', 3), match='any')), 'warning',
       'Tagihan {vendor} jatuh tempo {bill_due}', 'Nomor {name}, sisa {payable}.', 'Terlambat membayar bisa kena denda atau menahan pasokan berikutnya.',

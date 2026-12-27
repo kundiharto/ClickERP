@@ -276,6 +276,25 @@ class TestLifecycle(InsightCase):
         self.Engine._evaluate(rule)
         self.assertEqual(self._rows(doc).priority, 'high', 'muncul lagi karena bertambah mendesak')
 
+    def test_a_renewing_fact_makes_an_answered_recommendation_new_again(self):
+        """Yang sudah diabaikan atau ditindak untuk satu tanggal tetap diam, tetapi tanggal baru adalah kabar baru."""
+        registry.add_fact(MODEL, 'moved', 'Tanggal baru', 'date', compute=lambda rs: {r.id: r.zip or None for r in rs}, renews=True)
+        rule, doc = self._rule(conditions=self._when(('moved', 'set')), tests=[(0, 0, {'name': 'ada', 'given': {'moved': '2035-03-05'}, 'expected': True}), (0, 0, {'name': 'kosong', 'given': {}, 'expected': False})]), self._doc(zip='2035-03-05')
+        self.Engine._evaluate(rule)
+        self._rows(doc).with_user(self.sari).ignore('Sudah dikabari lewat telepon')
+        self.Engine._evaluate(rule)
+        self.assertFalse(self._rows(doc), 'tanggalnya masih sama')
+        doc.zip = '2035-03-20'
+        self.Engine._evaluate(rule)
+        row = self._rows(doc)
+        self.assertEqual((len(row), row.state), (1, 'new'))
+        row._move('actioned', 'Pesan dikirim', acted_at=fields.Datetime.now())
+        self.Engine._evaluate(rule)
+        self.assertEqual(row.state, 'actioned')
+        doc.zip = '2035-04-01'
+        self.Engine._evaluate(rule)
+        self.assertEqual((self._rows(doc), row.state), (row, 'new'))
+
     def test_snooze_and_wake(self):
         rule, doc = self._rule(), self._doc()
         self.Engine._evaluate(rule)

@@ -130,9 +130,10 @@ Klik “Verifikasi”.</field>
         <field name="domain">[('state', 'in', ('verified', 'valid'))]</field>
         <field name="title">Kutipan berlaku — harga beli sudah tercatat</field>
         <field name="body">Harga dipakai pembelian selama masa berlakunya. Isi kutipan terkunci.</field>
-        <field name="steps">Hitung biaya mendarat: klik “Analisis Biaya” di baris harga (jumlah dan berkas kutipan ikut terbawa).
+        <field name="steps">Mau memesan? Klik “Buat Permintaan Pembelian”. Barang, harga, dan lama kirimnya sudah terisi; periksa jumlahnya.
+Hitung biaya mendarat: klik “Analisis Biaya” di baris harga (jumlah dan berkas kutipan ikut terbawa).
 Harga berubah? Klik “Buat Revisi”.</field>
-        <field name="highlight_buttons">action_open_cost_analyses</field>
+        <field name="highlight_buttons">action_create_purchase_order</field>
     </record>
     <record id="guide_pi_quotation_expiring" model="clickerp.guide.rule">
         <field name="code">guide_pi_quotation_expiring</field>

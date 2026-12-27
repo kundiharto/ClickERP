@@ -94,6 +94,25 @@ Mengelola hubungan pelanggan setelah kontak pertama: langganan, kampanye, tiket,
 - **Tanggal kirim mengikuti hari indent** saat pesanan dikonfirmasi, termasuk yang diketik sendiri dalam hari, minggu, atau bulan. Janji Pengiriman di pesanan dan Lama Waktu baris yang Anda ubah tetap didahulukan. Satu baris punya satu tanggal, jadi barang yang siap sebagian tetap dijadwalkan pada tanggal sisanya; Gudang boleh mengirimnya lebih dulu.
 - Penyebutan stok sebagian dan pemakaian lama kirim pemasok bisa dimatikan Manajer Penjualan di **Format Penawaran**.
 
+### Barang mundur dan modal naik
+
+| Yang terjadi | Yang diterima sales pemiliknya |
+|---|---|
+| Barang pesanan baru tersedia sesudah jadwal kirimnya | Saran di **Insights** berisi tanggal lama, tanggal baru, dan nama barangnya, beserta draf pesan untuk pelanggan |
+| Pemasok menaikkan harga saat penawarannya masih terbuka | Pita kuning di penawaran dan saran untuk meninjau harganya |
+
+- **Kolom Perkiraan Lengkap** di daftar pesanan menampilkan kapan semua barangnya tersedia: tanggal, **Siap**, atau **Belum dipesan**. Saringan **Barang Mundur** mengumpulkan yang melewati jadwal kirim dan yang belum datang padahal tanggalnya sudah lewat.
+- Satu saran untuk setiap perubahan. Tanggal yang mundur lagi, atau harga yang naik lagi, memunculkan saran baru.
+- Saran barang mundur selesai setelah pelanggan dikirimi pesan dari pesanan itu, atau **Janji Pengiriman** diperbarui. Pesannya tetap Anda yang mengirim.
+- Tanda modal naik hilang setelah harganya diubah atau **Harga Tetap** diklik. Pesanan yang sudah dikonfirmasi tidak ikut ditandai.
+- Harga beli, nama pemasok, dan besar kenaikannya tidak pernah ditampilkan ke sales.
+
+**Batasan saat ini**
+
+- Tanggalnya berasal dari **Perkiraan Kedatangan** di order pembelian. Bila tanggal itu sudah lewat dan barangnya belum tiba, daftarnya bertulis "belum datang". Sales baru dikabari setelah Pembelian mengisi tanggal barunya.
+- Modal naik hanya terbaca dari revisi kutipan pemasok di Sourcing. Kenaikan karena kurs, ongkos kirim, atau order tanpa kutipan belum terbaca.
+- Kabar lewat telepon tidak terbaca. Ubah **Janji Pengiriman** atau abaikan sarannya.
+
 **Siapa salesperson-nya**
 
 | Pengguna | Yang terjadi |

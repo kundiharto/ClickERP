@@ -35,11 +35,11 @@ flowchart LR
 | `clickerp_insights/models/run.py` | Gerbang eksekusi, status, dan riwayat tindakan |
 | `clickerp_insights/models/{context,process,workspace}.py` | Penjawab konteks, pembaca proses, API layar |
 | `clickerp_roles/models/insight_catalog.py` | 21 jenis dokumen, lingkup, fakta, dan tombol yang diizinkan |
-| `clickerp_roles/models/insight_processes.py` | 15 proses, hubungan antardokumen, 20 peristiwa |
+| `clickerp_roles/models/insight_processes.py` | 15 proses, hubungan antardokumen, 22 peristiwa |
 | `clickerp_roles/models/insight_tasks.py` | Tugas proyek: subjek, fakta, dan proses |
 | `clickerp_roles/models/insight_bridge.py` | Peristiwa, struktur organisasi, SLA, WhatsApp, persetujuan |
 | `clickerp_roles/models/insight_message.py` | Jalur WhatsApp dan email, serta hasil kirimnya |
-| `clickerp_roles/models/insight_setup.py` | 37 aturan bawaan beserta kasus ujinya, dan pembaruan aturan lama (`REVISED`) |
+| `clickerp_roles/models/insight_setup.py` | 51 aturan bawaan beserta kasus ujinya, dan pembaruan aturan lama (`REVISED`) |
 
 **Dua jenis rekomendasi berdampingan.** Ringkasan `@rule` (satu baris per aturan per orang, dihitung dengan hak pengguna) tetap seperti semula. Rekomendasi per dokumen dihitung sekali oleh sistem, lalu disaring menurut hak tiap penerima.
 

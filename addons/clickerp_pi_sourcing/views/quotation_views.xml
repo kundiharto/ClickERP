@@ -8,6 +8,9 @@
                 <header>
                     <button name="action_verify" type="object" string="Verifikasi" class="oe_highlight" invisible="state != 'received' or not id" groups="clickerp_pi_core.group_pi_purchasing"/>
                     <button name="action_extract_ai" type="object" string="Ekstrak dengan AI" invisible="state != 'received' or not id" groups="clickerp_pi_core.group_pi_purchasing"/>
+                    <button name="action_create_purchase_order" type="object" string="Buat Permintaan Pembelian" class="oe_highlight" invisible="waiting_order_id or effective_state not in ('valid', 'expiring')" groups="clickerp_pi_core.group_pi_purchasing"/>
+                    <button name="action_create_purchase_order" type="object" string="Buka Permintaan Pembelian" invisible="not waiting_order_id" groups="clickerp_pi_core.group_pi_purchasing"/>
+                    <field name="waiting_order_id" invisible="1"/>
                     <button name="action_open_cost_analyses" type="object" string="Analisis Biaya" invisible="state not in ('verified', 'valid', 'expiring', 'expired')"/>
                     <button name="action_revise" type="object" string="Buat Revisi" invisible="state in ('received', 'withdrawn', 'superseded')" groups="clickerp_pi_core.group_pi_purchasing"/>
                     <button name="action_duplicate_modify" type="object" string="Duplikat &amp; Ubah" invisible="not id" groups="clickerp_pi_core.group_pi_purchasing"/>
