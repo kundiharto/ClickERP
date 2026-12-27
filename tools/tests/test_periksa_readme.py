@@ -12,7 +12,13 @@ alat = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(alat)
 
 SEKARANG = datetime(2026, 12, 27, 16, 0)
-RIWAYAT = '## 27 Desember 2026\n\n## 26 Desember 2026\n'
+
+
+def riwayat(*butir, tanggal='27 Desember 2026'):
+    return f'# Riwayat\n\n## {tanggal}\n\n**Baru**\n\n' + ''.join(f'- {b}\n' for b in butir)
+
+
+RIWAYAT = riwayat('`14.45 WIB` · **A.** Isi.') + '\n' + riwayat('`07.52 WIB` · **B.** Isi.', tanggal='26 Desember 2026')
 
 
 def readme(*waktu):
@@ -35,11 +41,38 @@ class Pembaruan(unittest.TestCase):
         self.assertIn('terbaru di atas', self.periksa('26 Desember 2026, 07.52 WIB', '27 Desember 2026, 14.45 WIB'))
         self.assertIn('belum terjadi', self.periksa('27 Desember 2026, 16.01 WIB'))
         self.assertIn('CHANGELOG', self.periksa('25 Desember 2026, 10.00 WIB'))
+        self.assertIn('CHANGELOG', self.periksa('27 Desember 2026, 14.44 WIB'))
 
     def test_jumlah_dan_bagian(self):
         self.assertIn('paling banyak', self.periksa(*['27 Desember 2026, 14.45 WIB'] * 11))
         self.assertIn('kosong', self.periksa())
         self.assertIn('tidak ada', '\n'.join(alat.periksa_pembaruan('# README', RIWAYAT, SEKARANG)))
+
+
+class Riwayat(unittest.TestCase):
+    def periksa(self, teks):
+        return '\n'.join(alat.periksa_riwayat(teks, SEKARANG)[0])
+
+    def test_benar(self):
+        self.assertEqual(self.periksa(RIWAYAT), '')
+        self.assertEqual(alat.periksa_riwayat(RIWAYAT, SEKARANG)[1], {datetime(2026, 12, 27, 14, 45), datetime(2026, 12, 26, 7, 52)})
+
+    def test_jam_hilang_atau_salah(self):
+        for salah in ('**A.** Isi.', '`14:45 WIB` · **A.** Isi.', '`14.45` · **A.** Isi.', '`25.10 WIB` · **A.** Isi.', '14.45 WIB · **A.** Isi.'):
+            with self.subTest(salah):
+                self.assertIn('jam', self.periksa(riwayat(salah)))
+
+    def test_urutan_dan_masa_depan(self):
+        self.assertIn('terbaru di atas', self.periksa(riwayat('`07.00 WIB` · A.', '`08.00 WIB` · B.')))
+        self.assertIn('belum terjadi', self.periksa(riwayat('`16.01 WIB` · A.')))
+        self.assertIn('terbaru di atas', self.periksa(riwayat('`07.00 WIB` · A.', tanggal='26 Desember 2026') + '\n' + riwayat('`07.00 WIB` · B.')))
+        self.assertIn('tanggal', self.periksa(riwayat('`07.00 WIB` · A.', tanggal='31 November 2026')))
+
+    def test_urutan_dihitung_per_kelompok(self):
+        self.assertEqual(self.periksa(riwayat('`07.00 WIB` · A.') + '\n**Lebih baik**\n\n- `08.00 WIB` · B.\n'), '')
+
+    def test_catatan_pembaruan_tanpa_jam(self):
+        self.assertEqual(self.periksa(riwayat('`07.00 WIB` · A.') + '\n**Perhatikan saat memperbarui**\n\n- Tinjau aturannya.\n'), '')
 
 
 class Gambar(unittest.TestCase):

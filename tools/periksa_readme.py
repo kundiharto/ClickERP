@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Periksa README dan CHANGELOG: semua modul tercatat, jumlahnya benar, tautan lokal hidup, waktu pembaruan tertulis benar, dan gambarnya ada.
+"""Periksa README dan CHANGELOG: semua modul tercatat, jumlahnya benar, tautan lokal hidup, jam tiap pembaruan tertulis benar, dan gambarnya ada.
 
 Cara menambah pembaruan dan gambar: docs/MERAWAT_README.md"""
 import re
@@ -11,6 +11,7 @@ AKAR = Path(__file__).resolve().parent.parent
 BULAN = ("Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember")
 WAKTU = re.compile(rf"(\d{{1,2}}) ({'|'.join(BULAN)}) (\d{{4}}), (\d{{2}})\.(\d{{2}}) WIB")
 MAKS_BARIS, MAKS_KB = 10, 300
+TANPA_JAM = "Perhatikan saat memperbarui"  # catatan pemasangan, bukan pembaruan
 
 
 def baca_waktu(teks):
@@ -24,6 +25,37 @@ def baca_waktu(teks):
         return None
 
 
+def periksa_riwayat(riwayat, sekarang):
+    """Jam tiap butir CHANGELOG. Mengembalikan daftar galat dan semua waktu yang tercatat."""
+    galat, tercatat, hari_sebelumnya = [], set(), None
+    for blok in re.split(r"^## ", riwayat, flags=re.M)[1:]:
+        tanggal, *baris = blok.splitlines()
+        hari = baca_waktu(f"{tanggal}, 00.00 WIB")
+        if not hari:
+            galat.append(f"CHANGELOG: judul tanggal salah {tanggal!r}")
+            continue
+        if hari_sebelumnya and hari >= hari_sebelumnya:
+            galat.append(f"CHANGELOG: urutan tanggal salah, yang terbaru di atas: {tanggal}")
+        hari_sebelumnya, kelompok, sebelumnya = hari, "", None
+        for b in baris:
+            if judul := re.fullmatch(r"\*\*(.+)\*\*", b):
+                kelompok, sebelumnya = judul[1], None
+            if not b.startswith("- ") or kelompok == TANPA_JAM:
+                continue
+            jam = re.match(r"- `(\d{2}\.\d{2}) WIB` · ", b)
+            waktu = jam and baca_waktu(f"{tanggal}, {jam[1]} WIB")
+            if not waktu:
+                galat.append(f"CHANGELOG {tanggal}: jam belum ada atau salah tulis. Contoh: - `14.45 WIB` · **Judul.** Didapat: {b[:70]}")
+                continue
+            if waktu > sekarang:
+                galat.append(f"CHANGELOG {tanggal}: belum terjadi: {b[:70]}")
+            if sebelumnya and waktu > sebelumnya:
+                galat.append(f"CHANGELOG {tanggal}: urutan jam salah, yang terbaru di atas: {b[:70]}")
+            sebelumnya = waktu
+            tercatat.add(waktu)
+    return galat, tercatat
+
+
 def periksa_pembaruan(readme, riwayat, sekarang):
     """Tabel Pembaruan Terbaru. `sekarang` dalam WIB, tanpa zona waktu."""
     bagian = re.search(r"^## Pembaruan Terbaru\n(.*?)(?=^## |\Z)", readme, re.M | re.S)
@@ -32,6 +64,7 @@ def periksa_pembaruan(readme, riwayat, sekarang):
     baris = [b.split("|")[1].strip() for b in bagian[1].splitlines() if b.startswith("|")][2:]  # tanpa kepala tabel
     if not baris:
         return ["Tabel Pembaruan Terbaru kosong"]
+    tercatat = periksa_riwayat(riwayat, sekarang)[1]
     galat, sebelumnya = [], None
     if len(baris) > MAKS_BARIS:
         galat.append(f"Pembaruan Terbaru berisi {len(baris)} baris, paling banyak {MAKS_BARIS}")
@@ -44,8 +77,8 @@ def periksa_pembaruan(readme, riwayat, sekarang):
             galat.append(f"Pembaruan belum terjadi: {teks}")
         if sebelumnya and waktu > sebelumnya:
             galat.append(f"Urutan salah, yang terbaru di atas: {teks}")
-        if f"## {teks.split(',')[0]}\n" not in riwayat:
-            galat.append(f"Tanggalnya belum ada di CHANGELOG: {teks}")
+        if waktu not in tercatat:
+            galat.append(f"Tidak ada butir CHANGELOG pada waktu ini: {teks}")
         sebelumnya = waktu
     return galat
 
@@ -118,10 +151,12 @@ def main():
                 galat.append(f"{nama}: bagian tidak ditemukan {tujuan}")
 
     riwayat = (AKAR / "CHANGELOG.md").read_text(encoding="utf-8")
-    galat += periksa_pembaruan(readme, riwayat, datetime.now(timezone(timedelta(hours=7))).replace(tzinfo=None))
+    sekarang = datetime.now(timezone(timedelta(hours=7))).replace(tzinfo=None)
+    galat += periksa_riwayat(riwayat, sekarang)[0]
+    galat += periksa_pembaruan(readme, riwayat, sekarang)
     galat += periksa_gambar(AKAR, readme)
 
-    print("\n".join(galat) if galat else f"Beres: {len(modul)} modul tercatat, tautan lokal hidup, waktu pembaruan benar, dan semua gambar ada.")
+    print("\n".join(galat) if galat else f"Beres: {len(modul)} modul tercatat, tautan lokal hidup, jam pembaruan benar, dan semua gambar ada.")
     return bool(galat)
 
 

@@ -6,14 +6,19 @@ README adalah halaman depan ClickERP. Setiap fitur penting ditambahkan ke sana d
 
 ## Menambah pembaruan
 
-1. Tulis entrinya di `CHANGELOG.md`, di bawah tanggal hari itu.
-2. Ambil waktunya:
+1. Ambil waktunya:
 
    ```bash
    TZ=Asia/Jakarta date '+%d/%m/%Y %H.%M'
    ```
 
-3. Tambahkan satu baris di paling atas tabel **Pembaruan Terbaru** di `README.md`:
+2. Tulis entrinya di `CHANGELOG.md`, di bawah tanggal hari itu, paling atas di kelompok **Baru** atau **Lebih baik**:
+
+   ```text
+   - `14.45 WIB` · **Judul singkat.** Penjelasannya. [Panduan](docs/...)
+   ```
+
+3. Bila penting, tambahkan juga satu baris paling atas di tabel **Pembaruan Terbaru** di `README.md`, dengan waktu yang sama:
 
    ```text
    | 27 Desember 2026, 14.45 WIB | **Judul singkat.** Satu kalimat manfaatnya. [Panduan](docs/...) |
@@ -26,6 +31,8 @@ Untuk pembaruan yang sudah di-commit, pakai waktu commit-nya, jangan dikira-kira
 ```bash
 TZ=Asia/Jakarta git log -5 --date=format-local:'%d/%m/%Y %H.%M' --format='%ad  %s'
 ```
+
+Bila commit-nya lewat tengah malam, entrinya masuk ke tanggal yang baru. Catatan di **Perhatikan saat memperbarui** tidak memakai jam.
 
 Tulis hanya yang terasa oleh pengguna. Perbaikan kecil cukup di riwayat commit.
 
@@ -42,4 +49,4 @@ python3 tools/periksa_readme.py
 python3 -m unittest discover -s tools/tests -p 'test_periksa_readme.py'
 ```
 
-Alatnya memeriksa daftar modul, tautan, tulisan dan urutan waktu pembaruan, serta keberadaan, ukuran, dan teks pengganti gambar.
+Alatnya memeriksa daftar modul, tautan, jam dan urutan di CHANGELOG maupun README, serta keberadaan, ukuran, dan teks pengganti gambar.
