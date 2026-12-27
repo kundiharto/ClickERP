@@ -3,8 +3,9 @@ from datetime import datetime, timedelta
 
 from odoo import api, fields, models
 from odoo.exceptions import LockError, UserError
+from odoo.tools.misc import format_date
 
-from .mps import OPEN_MOVE_STATES
+from .mps import OPEN_MOVE_STATES, PERIODS, _next, _period_start
 
 KINDS = [('make', 'Produksi'), ('buy', 'Pembelian'), ('move', 'Pindah stok')]
 KIND_BY_ACTION = {'manufacture': 'make', 'buy': 'buy'}
@@ -41,15 +42,24 @@ class MpsLine(models.Model):
     # ---------- pratinjau ----------
     @api.model
     def mps_preview(self, line_ids=None, date_from=None, count=12, period='week'):
-        """Pasokan yang akan dibuat bila disetujui. Tidak membuat apa pun. Yang tercentang dari awal hanya periode terdekat yang belum ada kiriman menyusul."""
+        """Pasokan yang akan dibuat bila disetujui. Tidak membuat apa pun.
+        Yang tercentang dari awal: periode terdekat dan yang tenggat pesannya jatuh di periode berjalan, kecuali yang kekurangannya tertutup kiriman menyusul."""
         rows = self._mps_open_rows(self.mps_get_data(date_from, count, period), line_ids)
         for row in rows:
             row.update(self._mps_supply(row))
+        rows.sort(key=lambda r: r['start'])
         nearest = min((r['start'] for r in rows if not r['problem']), default=False)
+        period = period if period in PERIODS else 'week'
+        # Menunggu periode berikutnya berarti terlambat memesan yang tenggatnya sebelum hari ini.
+        next_period = _next(_period_start(fields.Date.context_today(self), period), period).isoformat()
+        covered = defaultdict(float)
         for row in rows:
-            # Kekurangan yang sudah tertutup kiriman menyusul tidak dicentang: memesannya lagi berarti dobel.
-            row['pick'] = not row['problem'] and row['start'] == nearest and row['later'] < row['qty']
-        return {'rows': sorted(rows, key=lambda r: r['start']), 'nearest': nearest}
+            row['pick'] = not row['problem'] and (row['start'] == nearest or row['order_by'] < next_period)
+            # Kekurangan yang sudah tertutup kiriman menyusul tidak dicentang: memesannya lagi berarti dobel. Satu kiriman hanya menutup satu kekurangan.
+            if row['pick'] and row['later'] >= covered[row['line_id']] + row['qty']:
+                covered[row['line_id']] += row['qty']
+                row['pick'] = False
+        return {'rows': rows, 'nearest': nearest}
 
     @api.model
     def _mps_open_rows(self, data, line_ids=None):
@@ -78,15 +88,28 @@ class MpsLine(models.Model):
         Rule = self.env['stock.rule'].sudo()
         rule = Rule._get_rule(need.product_id, need.location_id, need.values)
         if not rule:
-            return {'kind': False, 'kind_label': '-', 'vendor': '', 'problem': self.env._('Belum ada rute produksi atau pembelian pada produknya.')}
-        kind, vendor, problem = KIND_BY_ACTION.get(rule.action, 'move'), '', ''
+            return {'kind': False, 'kind_label': '-', 'vendor': '', 'problem': self.env._('Belum ada rute produksi atau pembelian pada produknya.'), **line._mps_order_by(need)}
+        kind, vendor, problem, seller = KIND_BY_ACTION.get(rule.action, 'move'), '', '', {}
         if kind == 'buy':
             seller = Rule._find_procurement_supplier(line.company_id, need) or {}
             vendor = seller['partner_id'].display_name if seller.get('partner_id') else ''
             problem = '' if vendor else self.env._('Belum ada pemasok pada produknya.')
         elif kind == 'make' and not Rule._get_matching_bom(need.product_id, need.company_id, need.values):
             problem = self.env._('Belum ada daftar bahan (BoM).')
-        return {'kind': kind, 'kind_label': dict(KINDS)[kind], 'vendor': vendor, 'problem': problem}
+        return {'kind': kind, 'kind_label': dict(KINDS)[kind], 'vendor': vendor, 'problem': problem, **line._mps_order_by(need, not problem and rule, seller)}
+
+    def _mps_order_by(self, need, rule=False, seller=None):
+        """Tanggal paling lambat memesan supaya barangnya ada saat dibutuhkan, dan berapa hari sudah lewat. Tanpa `rule`: belum bisa dibuat, jadi tanpa tanggal."""
+        if not rule:
+            return {'order_by': False, 'order_by_label': '', 'late_days': 0}
+        values = {'supplierinfo': seller['supplierinfo']} if (seller or {}).get('supplierinfo') else {}
+        # Horizon hanya mengatur kapan kebutuhan dilihat, bukan lamanya barang datang.
+        rules = need.product_id.sudo()._get_rules_from_location(need.location_id) if rule.action in ('pull', 'pull_push') else rule
+        delays, _text = rules.with_context(bypass_global_horizon_days=True)._get_lead_days(need.product_id.sudo(), bypass_delay_description=True, **values)
+        day = need.values['date_planned'].date() - timedelta(days=int(delays['total_delay']))
+        return {
+            'order_by': day.isoformat(), 'order_by_label': format_date(self.env, day, date_format='d MMM yyyy'),
+            'late_days': max(0, (fields.Date.context_today(self) - day).days)}
 
     # ---------- pasokan yang sudah dibuat ----------
     def _mps_made(self, periods):

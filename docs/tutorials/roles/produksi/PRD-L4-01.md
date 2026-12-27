@@ -31,13 +31,14 @@ last_verified_at: "2026-12-27"
 friction_level: high_friction
 current_step_count: 9
 automation_potential: partial
-friction_refs: [FRIC-MPS-04]
+friction_refs: [FRIC-MPS-05]
 key_buttons: ["Replenish Semua", "Atur Produk", "Riwayat Replenish"]
 evidence_files:
   - addons/clickerp_mrp_mps/models/mps.py
   - addons/clickerp_mrp_mps/models/mps_run.py
   - addons/clickerp_mrp_mps/views/mps_views.xml
   - addons/clickerp_mrp_mps/static/src/mps.xml
+  - addons/clickerp_mrp_mps/static/src/preview.xml
 ---
 
 ## 1. Kartu Identitas
@@ -74,8 +75,8 @@ Penjualan sebenarnya sudah tahu sejak bulan lalu. Angkanya hanya ada di percakap
 2. Klik **Atur Produk** bila ada produk baru. Isi **Stok Pengaman**, dan **Minimum Replenish** bila pemasoknya punya jumlah minimum.
 3. Minta perkiraan permintaan dari Penjualan, lalu isi di baris **Peramalan** per minggu.
 4. Baca **Stok akhir**. Angka merah berarti stoknya di bawah stok pengaman.
-5. Klik **Replenish Semua**. Di **Tinjau Sebelum Dibuat**, periksa jumlah, jenis pasokan, dan pemasoknya. Yang tercentang dari awal hanya periode terdekat. Barang yang kekurangannya tertutup kiriman menyusul tidak dicentang; centang bila tidak bisa menunggu.
-6. Centang juga minggu berikutnya untuk barang yang lama datangnya. Bandingkan waktu kirim pemasoknya dengan tanggal kebutuhannya, lalu klik **Buat … Pasokan**.
+5. Klik **Replenish Semua**. Di **Tinjau Sebelum Dibuat**, periksa jumlah, jenis pasokan, dan pemasoknya. Yang tercentang dari awal adalah periode terdekat dan semua yang **Pesan Paling Lambat**-nya jatuh di periode ini atau sudah lewat. Barang yang kekurangannya tertutup kiriman menyusul tidak dicentang; centang bila tidak bisa menunggu.
+6. Baca baris yang bertanda merah **lewat … hari**. Barangnya tidak akan sampai pada waktunya dengan pemasok itu, jadi cari pemasok lain atau kabari Penjualan. Lalu klik **Buat … Pasokan**.
 
 > **Estafet ke Staf Pembelian:** permintaan pembeliannya masih draf. Nomor MPS-nya tertulis di **Sumber**. Sebut mana yang paling mendesak.
 
@@ -94,6 +95,7 @@ Penjualan sebenarnya sudah tahu sejak bulan lalu. Angkanya hanya ada di percakap
 - **Pasokan yang sudah dibuat dihitung sekali,** sejak masih draf sampai barangnya masuk. Yang dibatalkan ditawarkan lagi.
 - **Pesanan yang mundur tidak dipesan dua kali.** **Stok akhir** tetap merah pada minggu barangnya belum datang.
 - **Isi paket dihitung sendiri** bila isinya juga terdaftar di jadwal induk. Yang tidak terdaftar tidak dihitung.
+- **Pesan Paling Lambat dihitung mundur** dari tanggal kebutuhan: waktu kirim pemasok yang akan dipakai, ditambah hari persiapan pembelian. Barang produksi memakai waktu produksi dan hari persiapan bahannya.
 - **Tidak ada yang dibuat sebelum pratinjaunya disetujui.** Bila angkanya berubah sejak pratinjau dibuka, pembuatannya ditolak.
 - **Ramalan diisi orang,** belum dihitung dari penjualan yang lalu.
 - **Hanya Manajer Produksi yang bisa menambah produk** ke jadwal induk.
@@ -107,10 +109,11 @@ Penjualan sebenarnya sudah tahu sejak bulan lalu. Angkanya hanya ada di percakap
 | "Angkanya sudah berubah sejak pratinjau dibuka" | Pasokannya baru saja dibuat orang lain | Tutup, lalu buka lagi pratinjaunya |
 | Salah membuat pasokan | Jumlah atau minggunya keliru | Buka **Riwayat Replenish**, pilih nomornya, lalu klik **Batalkan yang Belum Berjalan** |
 | **Stok akhir** merah, tetapi tidak ada yang bisa dibuat | Pasokannya sudah dipesan, tetapi datangnya mundur | Tagih pemasoknya, atau isi angka lebih besar di baris **Replenish** bila memang perlu pengganti |
-| Barang baru akan datang setelah dibutuhkan | Waktu kirim pemasoknya lebih lama dari sisa waktunya | Cari pemasok lain, atau kabari Penjualan hari itu juga |
+| Barisnya bertanda merah **lewat … hari** | Waktu kirim pemasoknya lebih lama dari sisa waktunya | Cari pemasok lain, atau kabari Penjualan hari itu juga |
+| **Pesan Paling Lambat** terasa keliru | Waktu kirim di pemasok produknya belum sesuai kenyataan | Minta Pembelian membetulkannya di produk, lalu buka lagi pratinjaunya |
 
 ## 7. Checklist Selesai dengan Benar
 
 - [ ] Tidak ada **Stok akhir** merah untuk minggu yang masih bisa dikejar.
-- [ ] Barang dengan waktu kirim lama sudah dipesan untuk minggu kebutuhannya.
+- [ ] Tidak ada **Pesan Paling Lambat** di minggu ini yang belum dipesan.
 - [ ] Tidak ada tanda **lewat tanggal** yang belum ditindaklanjuti.

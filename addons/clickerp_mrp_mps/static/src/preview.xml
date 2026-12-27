@@ -2,19 +2,23 @@
 <templates xml:space="preserve">
     <t t-name="clickerp_mrp_mps.ReplenishPreview">
         <Dialog title="'Tinjau Sebelum Dibuat'" size="'lg'">
-            <p class="text-muted mb-3">Belum ada yang dibuat. Yang tercentang hanya periode terdekat, kecuali yang kekurangannya tertutup kiriman menyusul. Centang yang lain bila memang mau dibuat sekarang.</p>
+            <p class="text-muted mb-3">Belum ada yang dibuat. Yang tercentang periode terdekat dan yang harus dipesan sebelum periode ini berakhir, kecuali yang kekurangannya tertutup kiriman menyusul. Ubah centangnya bila perlu.</p>
             <div t-if="this.state.error" class="alert alert-danger" role="alert" t-out="this.state.error"/>
             <table class="table table-sm align-middle mps_preview">
+                <thead>
+                    <tr class="small text-muted"><th/><th>Produk</th><th class="text-end">Jumlah</th><th>Pasokan</th><th>Pesan Paling Lambat</th><th>Pemasok</th></tr>
+                </thead>
                 <tbody t-foreach="this.groups" t-as="group" t-key="group.start">
                     <tr class="mps_preview_period">
                         <td><input type="checkbox" class="form-check-input" t-att-aria-label="'Pilih semua ' + group.label" t-att-checked="this.allPicked(group)" t-on-change="() => this.toggleGroup(group)"/></td>
-                        <td colspan="4" class="fw-bold" t-out="group.label"/>
+                        <td colspan="5" class="fw-bold" t-out="group.label"/>
                     </tr>
                     <tr t-foreach="group.rows" t-as="row" t-key="row.line_id + row.start" t-att-class="{'text-muted': row.problem}">
                         <td><input type="checkbox" class="form-check-input" t-att-aria-label="'Pilih ' + row.product" t-att-disabled="row.problem ? true : false" t-att-checked="row.pick" t-on-change="() => row.pick = !row.pick"/></td>
                         <td><t t-out="row.product"/><div class="small text-muted" t-out="row.warehouse"/></td>
-                        <td class="text-end text-nowrap"><t t-out="this.fmt(row.qty)"/> <t t-out="row.uom"/><div t-if="row.later" class="small text-muted"><t t-out="this.fmt(row.later)"/> sudah dipesan, datang sesudahnya</div></td>
+                        <td class="text-end text-nowrap"><t t-out="this.fmt(row.qty)"/> <t t-out="row.uom"/><div t-if="row.later" class="small text-muted text-wrap"><t t-out="this.fmt(row.later)"/> sudah dipesan, datang sesudahnya</div></td>
                         <td t-out="row.kind_label"/>
+                        <td class="text-nowrap"><t t-out="row.order_by_label"/><div t-if="row.late_days" class="mps_overdue">lewat <t t-out="this.fmt(row.late_days)"/> hari</div></td>
                         <td><t t-out="row.vendor"/><span t-if="row.problem" class="text-danger small" t-out="row.problem"/></td>
                     </tr>
                 </tbody>

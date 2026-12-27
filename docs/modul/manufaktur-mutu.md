@@ -71,11 +71,12 @@ Merencanakan, mengerjakan, dan mengawasi produksi. Untuk pemindaian stok, lihat 
 1. Daftarkan produk dan stok pengamannya.
 2. Isi ramalan per periode.
 3. Klik **Replenish Semua**, atau **Replenish** pada satu produk. Daftar pasokannya tampil lebih dulu; belum ada yang dibuat.
-4. Centang yang disetujui, lalu klik **Buat Pasokan**. Dari awal yang tercentang hanya periode terdekat.
+4. Centang yang disetujui, lalu klik **Buat Pasokan**. Dari awal yang tercentang adalah periode terdekat dan yang harus dipesan sebelum periode berjalan berakhir.
 5. Salah buat? Buka **Riwayat Replenish**, pilih nomornya, lalu klik **Batalkan yang Belum Berjalan**. Jumlahnya kembali muncul di jadwal induk.
 
 **Kemampuan**
 
+- **Pesan Paling Lambat** di pratinjau, dihitung dari waktu kirim pemasok atau waktu produksi, dengan tanda merah bila sudah lewat. Ketepatannya bergantung pada waktu kirim yang diisi di produk
 - Pratinjau dengan jenis pasokan dan pemasoknya. Produk tanpa rute, daftar bahan, atau pemasok disebutkan dan tidak bisa dicentang
 - Setiap pembuatan bernomor dan mencatat pembuatnya. Nomornya tertulis di **Sumber** order produksi dan permintaan pembelian
 - Klik dua kali tidak menggandakan. Bila angkanya berubah sejak pratinjau dibuka, tidak ada yang dibuat sampai ditinjau lagi

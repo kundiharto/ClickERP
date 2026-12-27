@@ -420,3 +420,8 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - **Pemasok ✅** Yang ditangguhkan atau ditolak selalu ditahan; yang belum disetujui mengikuti pengaturan. Tombol Tangguhkan kini berfungsi.
 - **Jadwal induk ✅** Tambahan kebutuhan ditawarkan penuh, transfer terlambat ikut dihitung, dan kiriman yang menyusul disebutkan di pratinjau.
 - **Pelajaran:** saringan yang dikirim ke layar harus dicoba lewat JSON. Batas lokasi stok memuat SQL, sehingga daftarnya kosong di peramban walau tes servernya lulus.
+
+## 2026-12-27 — Tenggat pesan di jadwal induk, branch `fix/tenggat-pesan-jadwal-induk`
+
+- **Pesan Paling Lambat ✅** Tampil di pratinjau Replenish dari waktu kirim pemasok atau waktu produksi, merah bila sudah lewat, dan yang tenggatnya di periode berjalan ikut tercentang.
+- **Pelajaran:** hitungan waktu kirim bawaan ikut menyebut horizon perusahaan. Untuk tenggat pesan, horizon harus dikeluarkan; bawaannya 365 hari.

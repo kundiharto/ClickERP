@@ -1,3 +1,15 @@
+# PR_TERAKHIR — Tenggat pesan di jadwal induk
+
+- **Pratinjau Replenish (`clickerp_mrp_mps`)** menampilkan **Pesan Paling Lambat** per baris: tanggal kebutuhan dikurangi waktu kirim pemasok yang akan dipakai dan hari persiapan pembelian. Barang produksi memakai waktu produksi dan hari persiapan bahannya. Yang sudah lewat bertanda merah beserta jumlah harinya.
+- **Yang tercentang dari awal** kini periode terdekat dan semua yang tenggatnya jatuh di periode berjalan atau sudah lewat. Sebelumnya hanya periode terdekat.
+- **Kiriman menyusul** hanya dihitung menutup satu kekurangan, tidak sekaligus kekurangan minggu berikutnya.
+- **Horizon perusahaan** tidak ikut dihitung, karena hanya mengatur kapan kebutuhan dilihat.
+- **Data:** tidak ada tabel, kolom, atau migrasi baru.
+- **Hasil tes:** 38 tes `clickerp_mrp_mps` lulus di database bersih, 11 di antaranya baru.
+- **Dicoba di layar** sebagai manajer produksi di salinan data simulasi, dengan ramalan contoh untuk beberapa minggu ke depan.
+- **Belum diuji:** pasokan antargudang dan waktu kirim yang sebenarnya dari pemasok.
+- **Pemasangan:** `-u clickerp_mrp_mps,clickerp_help`, lalu mulai ulang server.
+
 # PR_TERAKHIR — Pemasok bermasalah di order dan hitungan jadwal induk
 
 - **Pemasok di order (`clickerp_pi_sourcing`).** Order ke pemasok yang ditangguhkan atau ditolak tidak bisa dikonfirmasi. Untuk yang belum disetujui atau belum punya profil, **Pengaturan Sourcing** menentukan: peringatkan (bawaan), minta izin manajer untuk order itu, atau tolak. Statusnya tampil di order sejak pemasok dipilih. Pemasok yang disetujui tidak mendapat langkah tambahan.

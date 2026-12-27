@@ -22,6 +22,7 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 
 | Waktu | Yang baru |
 |:---|:---|
+| 27 Desember 2026, 15.40 WIB | **Tenggat memesan terlihat di jadwal induk.** Pratinjaunya menyebut kapan paling lambat memesan ke pemasok, dan menandai merah yang sudah lewat. [Panduan](docs/modul/manufaktur-mutu.md#jadwal-induk-produksi) |
 | 27 Desember 2026, 15.13 WIB | **Pemasok bermasalah ditahan sebelum dipesani.** Statusnya tampil di order sejak pemasok dipilih, dan jadwal induk produksi menghitung kiriman yang terlambat. [Panduan](docs/product-intelligence-sourcing.md) |
 | 27 Desember 2026, 14.44 WIB | **THR disiapkan sekali klik.** Jumlah tiap orang diusulkan menurut masa kerja dan upahnya. Gaji sebulan juga tidak lagi terbuat dua kali tanpa sengaja. [Panduan](docs/modul/sdm.md#kebijakan-penggajian) |
 | 27 Desember 2026, 13.46 WIB | **Faktur terlambat tidak hilang dari rekap PPN.** Faktur yang tanggalnya jatuh di masa tertutup ditahan, dengan penjelasan apa yang bisa dilakukan. [Panduan](docs/pajak-indonesia.md) |
