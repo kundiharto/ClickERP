@@ -60,6 +60,7 @@
                             <field name="sub_origin_id"/>
                             <field name="sub_start_date"/>
                             <field name="sub_next_invoice_date"/>
+                            <field name="sub_pause_date" invisible="sub_state != 'paused'"/>
                             <field name="sub_close_date"/>
                             <field name="sub_close_reason_id"/>
                         </group>

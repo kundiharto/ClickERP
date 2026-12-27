@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_invoice_wizard" model="ir.ui.view">
+        <field name="name">clickerp.subscription.invoice.wizard.form</field>
+        <field name="model">clickerp.subscription.invoice.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <div class="alert alert-warning" role="alert">
+                    Periode ini belum dimulai. Fakturnya terbit otomatis saat waktunya tiba, jadi Anda tidak perlu melakukan apa pun.
+                    Tagih sekarang hanya bila pelanggan meminta fakturnya lebih awal.
+                </div>
+                <group>
+                    <field name="order_id"/>
+                    <field name="period_start"/>
+                    <field name="period_end"/>
+                    <field name="currency_id" invisible="1"/>
+                    <field name="amount"/>
+                </group>
+                <footer>
+                    <button string="Tunggu Jadwalnya" class="btn-primary" special="cancel"/>
+                    <button name="action_invoice" type="object" string="Tagih Lebih Awal" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="view_resume_wizard" model="ir.ui.view">
+        <field name="name">clickerp.subscription.resume.wizard.form</field>
+        <field name="model">clickerp.subscription.resume.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <div class="alert alert-info" role="status">
+                    Ada periode yang belum ditagih karena kontrak ini dijeda. Bila jasanya tidak diberikan selama jeda, biarkan pilihan pertama.
+                </div>
+                <div class="alert alert-warning" role="alert" invisible="not pause_date or missed_from &gt;= pause_date">
+                    Sebagian periode itu mulai sebelum kontrak dijeda. Periksa apakah jasanya sudah diberikan.
+                </div>
+                <group>
+                    <group>
+                        <field name="order_id"/>
+                        <field name="mode" widget="radio"/>
+                        <field name="start_date" invisible="mode != 'skip'" required="mode == 'skip'"/>
+                    </group>
+                    <group>
+                        <field name="pause_date" invisible="not pause_date"/>
+                        <field name="missed_from"/>
+                        <field name="missed_count"/>
+                        <field name="currency_id" invisible="1"/>
+                        <field name="missed_amount"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_resume" type="object" string="Lanjutkan" class="btn-primary"/>
+                    <button string="Batal" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

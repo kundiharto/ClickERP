@@ -261,16 +261,21 @@ Rumus, aturan skor, dan izin: [Laporan Penjualan & Pemasaran](../laporan-penjual
 1. Buat penawaran dan pilih plan berulangnya.
 2. Konfirmasi; langganan mulai berjalan dan ditagih tiap periode.
 3. Gunakan **Perpanjang**, **Upsell**, **Jeda**, atau **Tutup Langganan** sesuai kebutuhan.
-4. Bila penagihannya terhenti, penjual mendapat aktivitas berisi penyebabnya. Perbaiki, lalu klik **Keluarkan dari Pengecualian**. Tombol ini hanya untuk Administrator Langganan, jadi satu di antaranya ikut dikabari bila penjualnya tidak berhak.
+4. **Tagih Sekarang** tidak wajib, karena penagihannya otomatis. Bila periode berikutnya belum dimulai, periode dan jumlahnya ditampilkan dulu sebelum fakturnya terbit.
+5. Saat kontrak yang dijeda dilanjutkan dan ada periode yang terlewat, pilih penagihan mulai tanggal baru (bawaan) atau menagih juga masa jeda.
+6. Bila penagihannya terhenti, penjual mendapat aktivitas berisi penyebabnya. Perbaiki, lalu klik **Keluarkan dari Pengecualian**. Tombol ini hanya untuk Administrator Langganan, jadi satu di antaranya ikut dikabari bila penjualnya tidak berhak.
 
 **Kemampuan**
 
 - Penagihan dan penutupan otomatis
+- Kontrak yang dijadwalkan berhenti tidak ditagih untuk periode sesudahnya
+- Perpanjangan membawa jasa berulang saja; biaya sekali bayar ditinggalkan dan disebutkan di catatan pesanan
 - Alasan berhenti berlangganan
 - Laporan MRR, ARR, retensi, dan churn
 
 **Batasan saat ini**
 
+- Sisa periode yang sudah dibayar sebelum jeda tidak dihitung otomatis. Bila perlu diganti, geser **Mulai Ditagih** saat melanjutkan.
 - Pembayaran otomatis dengan kartu tersimpan dan layanan mandiri penuh di portal belum tersedia.
 
 ## Otomasi pemasaran

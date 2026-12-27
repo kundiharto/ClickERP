@@ -948,7 +948,7 @@
   "files": {
    "addons/clickerp_quotation/models/stock_status.py": "fc496a2863764e02",
    "addons/clickerp_sale_control/models/exception.py": "45dcd5b89ad4f8f6",
-   "docs/modul/penjualan-layanan.md": "e3af97744d04ea6c"
+   "docs/modul/penjualan-layanan.md": "de9604c4820300a4"
   }
  },
  "E2E-L3-02": {
@@ -1387,7 +1387,7 @@
   "files": {
    "addons/clickerp_currency_rate/__manifest__.py": "123234f725a9c19b",
    "addons/clickerp_insights/models/insight_rules.py": "5258958173da86fb",
-   "docs/modul/penjualan-layanan.md": "e3af97744d04ea6c"
+   "docs/modul/penjualan-layanan.md": "de9604c4820300a4"
   }
  },
  "E2E-L3-04": {
@@ -2574,7 +2574,7 @@
    "addons/clickerp_field_service/models/task.py": "858431bc7703aac5",
    "addons/clickerp_helpdesk/models/ticket.py": "689de1a2c2e0dbd0",
    "addons/clickerp_marketing_automation/models/campaign.py": "e4186094f3d0ea35",
-   "docs/modul/penjualan-layanan.md": "e3af97744d04ea6c"
+   "docs/modul/penjualan-layanan.md": "de9604c4820300a4"
   }
  },
  "FIN-L1-01": {
@@ -4165,7 +4165,7 @@
   },
   "files": {
    "addons/clickerp_roles/views/settings_menu.xml": "90f8c7436e939b77",
-   "docs/IZIN_DAN_PERAN.md": "069d71a0c8c85248"
+   "docs/IZIN_DAN_PERAN.md": "2beb51453ba85761"
   }
  },
  "ITM-L2-01": {
@@ -6973,7 +6973,7 @@
   },
   "files": {
    "addons/clickerp_quotation/models/price_hold.py": "2d477bba55cff1c6",
-   "docs/modul/penjualan-layanan.md": "e3af97744d04ea6c"
+   "docs/modul/penjualan-layanan.md": "de9604c4820300a4"
   }
  },
  "SLB-L3-04": {
@@ -7240,9 +7240,10 @@
    }
   },
   "files": {
+   "addons/clickerp_subscriptions/models/billing_wizard.py": "6f5c4a6760e6d5d3",
    "addons/clickerp_subscriptions/models/plan.py": "893b57b7815382d6",
-   "addons/clickerp_subscriptions/models/subscription.py": "f5e7948d9c910de9",
-   "addons/clickerp_subscriptions/views/order_views.xml": "839e77344c6ab903"
+   "addons/clickerp_subscriptions/models/subscription.py": "c2d5ed1145397996",
+   "addons/clickerp_subscriptions/views/order_views.xml": "852222ec765c059f"
   }
  },
  "SLP-L3-01": {

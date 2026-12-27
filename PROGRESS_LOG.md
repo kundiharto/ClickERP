@@ -256,6 +256,14 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - **Migrasi:** satu kolom baru (`paid_with_id`), tanpa skrip.
 - **Pelajaran:** field hitung di jendela yang belum tersimpan menerima rekaman sementara; gabungannya dengan hasil pencarian terhitung dua kali, jadi pakai `_origin` dan uji lewat `Form`. Status penerimaan dihitung ulang saat ada pembuangan, jadi jangan dijadikan syarat.
 
+## 2026-12-27 — Langganan hanya menagih masa yang dilayani, branch `fix/tagihan-langganan`
+
+- `clickerp_subscriptions` 20.0.0.3.0: `_sub_period` dan `_sub_period_amount` dipakai bersama oleh faktur dan jendela konfirmasi, jadi jumlahnya tidak bisa berbeda. Wizard `clickerp.subscription.invoice.wizard` dan `clickerp.subscription.resume.wizard`.
+- `_sub_serves` menahan penagihan mulai tanggal penutupan terjadwal, di penagihan otomatis maupun manual.
+- `sub_prorate_next` menjaga plan yang diselaraskan ke awal periode setelah penagihan mulai lagi di tengah periode.
+- Perpanjangan menyaring baris lewat `_get_copiable_order_lines` dengan konteks `sub_renewal`; duplikat biasa tidak berubah.
+- Tes `test_billing_guard.py` (19). `test_10_pause_stops_billing` disesuaikan, karena melanjutkan setelah jadwal tagih terlewat kini bertanya dulu.
+
 ## 2026-12-27 — Variasi pekerjaan proyek, teknisi, produksi, IT, dan manajer, branch `docs/panduan-variasi-2`
 
 - **Isi ✅** 10 kasus: SLP-L2-01 dan 02, QCK-L2-01, PRD-L2-01, ITM-L2-01 sampai 05, dan MGT-L2-01. Alur utamanya dijalankan di salinan data simulasi 2026 dengan akun perannya.

@@ -113,7 +113,7 @@ class TestSubscription(TransactionCase):
         order.action_sub_pause()
         self.env['sale.order']._cron_invoice_subscriptions()
         self.assertEqual(order.sub_invoice_count, 0)
-        order.action_sub_resume()
+        self.env['clickerp.subscription.resume.wizard'].browse(order.action_sub_resume()['res_id']).action_resume()   # jadwalnya terlewat: ditanya dulu
         self.assertEqual(order.sub_state, 'progress')
 
     def test_11_renewal_closes_origin_without_churn(self):

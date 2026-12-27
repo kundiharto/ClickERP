@@ -7,6 +7,7 @@ from markupsafe import Markup
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 from odoo.sql_db import PG_CONCURRENCY_EXCEPTIONS_TO_RETRY
+from odoo.tools import format_date
 
 _logger = logging.getLogger(__name__)
 
@@ -77,6 +78,8 @@ class SaleOrder(models.Model):
     sub_next_invoice_date = fields.Date('Faktur Berikutnya', copy=False, tracking=True)
     sub_close_date = fields.Date('Tanggal Penutupan', copy=False)
     sub_close_reason_id = fields.Many2one('clickerp.subscription.close.reason', 'Alasan Penutupan', copy=False)
+    sub_pause_date = fields.Date('Dijeda Sejak', copy=False, readonly=True)
+    sub_prorate_next = fields.Boolean(copy=False, readonly=True, help='Periode berikutnya dihitung sebagian sampai awal periode kalender, karena penagihannya mulai lagi di tengah periode.')
     sub_exception = fields.Boolean('Kontrak dalam Pengecualian', copy=False, tracking=True,
                                    help='Menghentikan penagihan dan penutupan otomatis sampai dihapus centangnya.')
     sub_payment_failed = fields.Boolean('Pembayaran Gagal', copy=False, tracking=True)
@@ -198,19 +201,49 @@ class SaleOrder(models.Model):
                                  'discount': line.discount, 'tax_ids': [(6, 0, line.tax_ids.ids)], 'product_uom_id': line.product_uom_id.id}))
         return lines
 
+    def _sub_period(self, date=None, opening=True):
+        """(mulai, mulai periode sesudahnya, bagian yang ditagih, faktur pertama?) untuk satu siklus; bawaannya siklus berikutnya."""
+        self.ensure_one()
+        plan = self.plan_id
+        date = date or self.sub_next_invoice_date
+        first = opening and not self.sudo().sub_invoice_ids
+        factor, next_date = 1.0, date + plan._delta()
+        if plan.align_period_start and (first or opening and self.sub_prorate_next):
+            boundary = plan._period_end_aligned(date)
+            if boundary != date:
+                full = (next_date - date).days or 1
+                factor = max(min((boundary - date).days / full, 1.0), 0.0)
+                next_date = boundary
+        return date, next_date, factor, first
+
+    def _sub_period_amount(self, factor=1.0, first=False):
+        """Nilai faktur satu siklus termasuk pajak, dihitung dari baris yang sama dengan fakturnya."""
+        self.ensure_one()
+        Product, Tax = self.env['product.product'].sudo(), self.env['account.tax'].sudo()
+        return sum(Tax.browse(l['tax_ids'][0][2]).compute_all(
+            l['price_unit'] * (1 - l['discount'] / 100), self.currency_id, l['quantity'], Product.browse(l['product_id']), self.partner_id)['total_included']
+            for _c, _i, l in self._sub_invoice_lines(first, factor))
+
+    def _sub_serves(self, date):
+        """Kontrak masih berjalan pada tanggal itu; yang dijadwalkan berhenti tidak ditagih untuk masa sesudahnya."""
+        self.ensure_one()
+        return not self.sub_close_date or date < self.sub_close_date
+
+    def _sub_unbilled_periods(self, until):
+        """Periode yang sudah dimulai tetapi belum ditagih: daftar (mulai, mulai periode sesudahnya, jumlah)."""
+        self.ensure_one()
+        periods, date, opening = [], self.sub_next_invoice_date, True
+        while date and date <= until and self._sub_serves(date):
+            start, date, factor, first = self._sub_period(date, opening)
+            periods.append((start, date, self._sub_period_amount(factor, first)))
+            opening = False
+        return periods
+
     def _sub_create_invoice(self):
         """Buat dan posting satu faktur siklus; majukan tanggal faktur berikutnya."""
         self.ensure_one()
         plan = self.plan_id
-        date = self.sub_next_invoice_date
-        first = not self.sub_invoice_ids
-        factor, next_date = 1.0, date + plan._delta()
-        if first and plan.align_period_start:
-            boundary = plan._period_end_aligned(date)
-            if boundary != date:
-                full = (date + plan._delta() - date).days or 1
-                factor = max(min((boundary - date).days / full, 1.0), 0.0)
-                next_date = boundary
+        date, next_date, factor, first = self._sub_period()
         lines = self._sub_invoice_lines(first, factor)
         if not lines:
             raise UserError(self.env._('Langganan %s tidak punya baris untuk ditagih.', self.name))
@@ -219,7 +252,7 @@ class SaleOrder(models.Model):
             'invoice_origin': self.name, 'clickerp_subscription_id': self.id, 'currency_id': self.currency_id.id,
             'invoice_payment_term_id': self.payment_term_id.id, 'company_id': self.company_id.id, 'invoice_line_ids': lines})
         move.action_post()
-        self.sub_next_invoice_date = next_date
+        self.write({'sub_next_invoice_date': next_date, 'sub_prorate_next': False})
         self.message_post(body=self.env._('Faktur %(f)s dibuat untuk periode mulai %(d)s.', f=move.name, d=date))
         if plan.send_invoice_email and move.partner_id.email:
             template = self.env.ref('account.email_template_edi_invoice', raise_if_not_found=False)
@@ -227,13 +260,25 @@ class SaleOrder(models.Model):
                 template.sudo().send_mail(move.id, force_send=False)
         return move
 
-    def action_invoice_now(self):
+    def _sub_check_manual_billing(self):
         if not self.env.su and not self.env.user.has_group('clickerp_subscriptions.group_subscription_user'):
             raise AccessError(self.env._('Hanya petugas Langganan yang dapat menagih. Minta hak "Langganan" kepada Administrator.'))
         self.check_access('write')
         for rec in self:
             if rec.sub_state != 'progress':
                 raise UserError(self.env._('Hanya langganan Dalam Proses yang dapat ditagih.'))
+            if not rec._sub_serves(rec.sub_next_invoice_date):
+                raise UserError(self.env._('%(n)s dijadwalkan berhenti pada %(d)s, jadi periode sesudahnya tidak ditagih.', n=rec.name, d=format_date(self.env, rec.sub_close_date)))
+
+    def action_invoice_now(self):
+        """Tagih periode yang sudah dimulai. Periode yang belum dimulai ditanyakan dulu, sehingga klik beruntun tidak menagih masa depan."""
+        self._sub_check_manual_billing()
+        early = self.filtered(lambda o: o.sub_next_invoice_date > fields.Date.context_today(o))
+        if early and len(self) > 1:
+            raise UserError(self.env._('Periode berikutnya belum dimulai: %s. Tagih kontrak ini satu per satu.', ', '.join(early.mapped('name'))))
+        if early:
+            return self.env['clickerp.subscription.invoice.wizard']._ask(self)
+        for rec in self:
             # sudo: penjual tidak punya hak Akuntansi. Isi faktur selalu dari kontrak, sama dengan yang dibuat penagihan otomatis.
             rec.sudo()._sub_create_invoice()
         return True
@@ -247,7 +292,7 @@ class SaleOrder(models.Model):
         for order in due:
             try:
                 with self.env.cr.savepoint():
-                    while order.sub_next_invoice_date and order.sub_next_invoice_date <= today and order.sub_state == 'progress':
+                    while order.sub_next_invoice_date and order.sub_next_invoice_date <= today and order.sub_state == 'progress' and order._sub_serves(order.sub_next_invoice_date):
                         order._sub_create_invoice()
                         count += 1
                         if count > 5000:
@@ -323,15 +368,28 @@ class SaleOrder(models.Model):
         for rec in self:
             if rec.sub_state != 'progress':
                 raise UserError(self.env._('Hanya langganan Dalam Proses yang dapat dijeda.'))
-            rec.sub_state = 'paused'
+            rec.write({'sub_state': 'paused', 'sub_pause_date': fields.Date.context_today(rec)})
         return True
 
     def action_sub_resume(self):
         for rec in self:
             if rec.sub_state != 'paused':
                 raise UserError(self.env._('Langganan tidak sedang dijeda.'))
-            rec.sub_state = 'progress'
+        missed = self.filtered(lambda o: o.sub_next_invoice_date and o.sub_next_invoice_date < fields.Date.context_today(o))
+        if missed and len(self) > 1:
+            raise UserError(self.env._('Ada periode yang belum ditagih selama jeda: %s. Lanjutkan kontrak ini satu per satu.', ', '.join(missed.mapped('name'))))
+        if missed:
+            return self.env['clickerp.subscription.resume.wizard']._ask(self)
+        self._sub_resume()
         return True
+
+    def _sub_resume(self, start=None):
+        """Lanjutkan. `start` memulai penagihan dari tanggal itu, sehingga masa jeda sebelumnya tidak ditagih."""
+        for rec in self:
+            vals = {'sub_state': 'progress', 'sub_pause_date': False}
+            if start:
+                vals.update(sub_next_invoice_date=start, sub_prorate_next=rec.plan_id.align_period_start)
+            rec.write(vals)
 
     def action_sub_reopen(self):
         for rec in self:
@@ -392,9 +450,35 @@ class SaleOrder(models.Model):
         self.ensure_one()
         if self.sub_state not in ('progress', 'paused') or not self.sub_invoice_ids:
             raise UserError(self.env._('Perpanjangan memerlukan langganan Dalam Proses yang sudah ditagih.'))
-        new = self.copy({'sub_kind': 'renewal', 'sub_origin_id': self.id, 'sub_state': 'draft', 'plan_id': self.plan_id.id})
-        new.message_post(body=self.env._('Penawaran perpanjangan dari %s.', self.name))
+        new = self.with_context(sub_renewal=True).copy({'sub_kind': 'renewal', 'sub_origin_id': self.id, 'sub_state': 'draft', 'plan_id': self.plan_id.id}).with_context(sub_renewal=False)
+        body = self.env._('Penawaran perpanjangan dari %s.', self.name)
+        left = (self.order_line - self._sub_renewable_lines()).filtered(lambda l: not l.display_type and l.product_id and not l.is_downpayment)
+        if left:
+            body += ' ' + self.env._('Biaya sekali bayar tidak ikut: %s.', ', '.join(left.product_id.mapped('name')))
+        new.message_post(body=body)
         return {'type': 'ir.actions.act_window', 'res_model': 'sale.order', 'res_id': new.id, 'view_mode': 'form'}
+
+    def _sub_renewable_lines(self):
+        """Baris yang ikut diperpanjang: yang berulang, beserta judul dan catatannya. Bagian yang isinya hanya biaya sekali bayar ditinggalkan."""
+        self.ensure_one()
+        recurring = lambda l: l.product_id.product_tmpl_id.clickerp_recurring or l.linked_line_id.product_id.product_tmpl_id.clickerp_recurring
+        if not self.order_line.filtered(recurring):
+            return self.order_line
+        blocks = [self.env['sale.order.line']]
+        for line in self.order_line:
+            if line.display_type in ('line_section', 'line_subsection'):
+                blocks.append(self.env['sale.order.line'])
+            blocks[-1] |= line
+        keep = self.env['sale.order.line']
+        for block in blocks:
+            products = block.filtered('product_id')
+            if not products or products.filtered(recurring):
+                keep |= block.filtered(lambda l: l.display_type or recurring(l))
+        return keep
+
+    def _get_copiable_order_lines(self):
+        lines = super()._get_copiable_order_lines()
+        return lines & self._sub_renewable_lines() if self.env.context.get('sub_renewal') else lines
 
     def action_sub_upsell(self):
         self.ensure_one()

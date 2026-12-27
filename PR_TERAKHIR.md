@@ -1,3 +1,16 @@
+# PR_TERAKHIR — Langganan hanya menagih masa yang dilayani (`clickerp_subscriptions`)
+
+- **Tagih Sekarang.** Periode yang sudah dimulai langsung ditagih. Yang belum dimulai ditanyakan dulu, lengkap dengan periode dan jumlah termasuk pajak. Tiga klik bersamaan menghasilkan satu faktur.
+- **Lanjutkan setelah jeda.** Bila ada periode yang terlewat, sistem bertanya sekali: mulai dari tanggal baru (bawaan) atau tagih juga masa jeda. Jeda pendek yang belum melewati jadwal tagih tetap langsung dilanjutkan.
+- **Penutupan terjadwal.** Kontrak yang berhenti di akhir periode tidak lagi ditagih satu periode tambahan pada hari penutupannya.
+- **Perpanjang.** Hanya jasa berulang yang disalin. Biaya sekali bayar yang ditinggalkan disebutkan di catatan pesanan.
+- **Asisten AI** berhenti di jendela pertanyaan dan tidak menjawabnya sendiri; perilaku ini sudah ada sebelumnya.
+- **Hasil tes:** 19 tes baru, semuanya bersama tes lama langganan lulus (45). Jumlah yang ditampilkan sama dengan faktur nyata pada 41 kontrak simulasi. Sebelas tes `clickerp_ai_native` dan satu tes `clickerp_roles` gagal di salinan data simulasi, dan gagal persis sama di `master`.
+- **Dicoba di layar** sebagai penjual: Tagih Sekarang, Lanjutkan, dan Perpanjang.
+- **Belum diuji:** kontrak nyata, dan plan yang diselaraskan ke awal periode di luar tes otomatis. Penutupan lewat portal pelanggan juga belum dicoba.
+- **Batasan:** sisa periode yang sudah dibayar sebelum jeda tidak dihitung otomatis.
+- **Pemasangan:** cadangkan database, lalu `-u clickerp_subscriptions,clickerp_help` dan mulai ulang server. Tidak ada migrasi.
+
 # PR_TERAKHIR — Variasi pekerjaan proyek, teknisi, produksi, IT, dan manajer di Pusat Panduan (`docs/tutorials`, `clickerp_help`)
 
 Sepuluh kasus baru untuk pekerjaan yang sering ditemui tetapi tidak persis sama setiap kali. Delapan puluh delapan dari 126 kasus kini tertulis.
