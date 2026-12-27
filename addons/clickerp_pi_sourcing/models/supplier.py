@@ -10,7 +10,7 @@ PURCHASING = 'clickerp_pi_core.group_pi_purchasing'
 SUPPLIER_APPROVER_GROUP = 'purchase.group_purchase_manager'
 APPROVAL_STATES = [('draft', 'Draf'), ('under_review', 'Ditinjau'), ('approved', 'Disetujui'), ('suspended', 'Ditangguhkan'),
                    ('rejected', 'Ditolak')]
-SYSTEM_FIELDS = {'approval_request_id', 'submitter_id', 'approved_by', 'approved_at', 'state'}
+SYSTEM_FIELDS = {'approval_request_id', 'submitter_id', 'approved_by', 'approved_at', 'state', 'state_reason'}
 
 
 class SupplierRole(models.Model):
@@ -189,16 +189,23 @@ class SupplierProfile(models.Model):
             rec._submit_approval()
         return True
 
+    def action_open_suspend(self):
+        """Tombol Tangguhkan: tanyakan alasannya dan perlihatkan order yang masih terbuka."""
+        self.ensure_one()
+        self._check_purchasing()
+        return {'type': 'ir.actions.act_window', 'name': self.env._('Tangguhkan Pemasok'), 'res_model': 'pi.supplier.suspend', 'views': [[False, 'form']],
+                'target': 'new', 'context': {'default_profile_id': self.id}}
+
     def action_suspend(self):
         self._check_purchasing()
         self.check_access('write')
         for rec in self:
             if rec.state != 'approved':
                 raise UserError(self.env._('Hanya pemasok Disetujui yang dapat ditangguhkan.'))
-            reason = self.env.context.get('pi_reason') or self.state_reason
-            if not (reason or '').strip():
-                raise UserError(self.env._('Isi "Alasan Status Terakhir" lebih dulu, lalu klik "Tangguhkan".'))
-            internal(rec).write({'state': 'suspended'})
+            reason = (self.env.context.get('pi_reason') or '').strip()
+            if not reason:
+                raise UserError(self.env._('Alasan menangguhkan belum diisi. Klik “Tangguhkan” di profilnya, lalu tulis alasannya.'))
+            internal(rec).write({'state': 'suspended', 'state_reason': reason})
             self.env['pi.decision']._log('supplier_approval', rec, 'suspended', self.env._('Pemasok %s ditangguhkan', rec.display_name), reason=reason)
             self.env['clickerp.domain.event']._emit('pi.supplier.suspended', rec, {'partner_id': rec.partner_id.id},
                                                     key=f'pi.supplier.suspended:{rec.id}:{self.env.cr.now().isoformat()}')
@@ -219,7 +226,7 @@ class SupplierProfile(models.Model):
                           'pengguna ke grup Purchase "Manajer".')
 
     def _on_approved(self, request, actor):
-        internal(self).write({'state': 'approved'})
+        internal(self).write({'state': 'approved', 'state_reason': False})
         self.env['pi.decision']._log('supplier_approval', self, 'approved', self.env._('Pemasok %s disetujui', self.display_name),
                                      approval=request, user=actor)
         self.env['clickerp.domain.event']._emit('pi.supplier.approved', self, {'partner_id': self.partner_id.id},

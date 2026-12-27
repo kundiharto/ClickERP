@@ -31,6 +31,10 @@ class ApprovableMixin(models.AbstractModel):
     def _approval_pending_state(self):
         return 'in_review'
 
+    def _approval_cancellable_states(self):
+        """Status yang ikut gugur bila permintaan persetujuannya dibatalkan."""
+        return (self._approval_pending_state(),)
+
     def _approval_allow_self(self):
         """True: pemohon yang memang anggota grup penyetuju boleh memutuskan pengajuannya sendiri, selama tidak ada `_approval_superior`."""
         return False
@@ -120,8 +124,8 @@ class ApprovalRequest(models.Model):
         """Permintaan dibatalkan → objek Sourcing kembali ke status sebelum diajukan (tidak tertahan)."""
         res = super().action_cancel()
         for request in self:
-            if request.res_model in ('pi.supplier.profile', 'pi.cost.analysis'):
+            if request.res_model in ('pi.supplier.profile', 'pi.cost.analysis', 'pi.supplier.exception'):
                 rec = self.env[request.res_model].sudo().browse(request.res_id).exists()
-                if rec and rec.state == rec._approval_pending_state() and rec.approval_request_id == request:
+                if rec and rec.state in rec._approval_cancellable_states() and rec.approval_request_id == request:
                     rec._on_cancelled(request)
         return res

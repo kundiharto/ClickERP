@@ -110,6 +110,9 @@ export class MasterSchedule extends Component {
     openRun(id) {
         this.action.doAction({ type: "ir.actions.act_window", res_model: "clickerp.mps.run", res_id: id, views: [[false, "form"]] });
     }
+    async openOverdue(line, incoming) {
+        this.action.doAction(await this.orm.call(M, "mps_open_overdue", [[line.id], incoming]));
+    }
     history() {
         this.action.doAction("clickerp_mrp_mps.action_mps_run");
     }

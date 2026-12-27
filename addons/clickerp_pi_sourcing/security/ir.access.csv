@@ -56,3 +56,7 @@ access_pi_verification_purchasing_sourcing,pi.verification.purchasing_sourcing,p
 access_pi_sourcing_settings_governance,pi.sourcing.settings.governance,pi.sourcing.settings,clickerp_pi_core.group_pi_governance_admin,crud,
 access_pi_sourcing_settings_finance,pi.sourcing.settings.finance,pi.sourcing.settings,clickerp_pi_core.group_pi_finance,crud,
 access_pi_verification_cost_sourcing,pi.verification.cost_sourcing,pi.verification,clickerp_pi_core.group_pi_cost,r,
+access_pi_supplier_exception_purchase,pi.supplier.exception.purchase,pi.supplier.exception,purchase.group_purchase_user,r,
+access_pi_supplier_exception_company,pi.supplier.exception.company,pi.supplier.exception,,crud,"[('company_id', 'in', company_ids)]"
+access_pi_supplier_exception_request_purchase,pi.supplier.exception.request.purchase,pi.supplier.exception.request,purchase.group_purchase_user,cru,"[('create_uid', '=', user.id)]"
+access_pi_supplier_suspend_purchasing,pi.supplier.suspend.purchasing,pi.supplier.suspend,clickerp_pi_core.group_pi_purchasing,cru,"[('create_uid', '=', user.id)]"

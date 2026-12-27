@@ -17,6 +17,7 @@ Rujukan: `docs/product-intelligence/` (Roadmap Fase 3, Data Architecture §4.3�
 | Verifikasi | `pi.verification` diperluas dengan jenis **Pemasok** (diputuskan Purchasing) dan **Komersial** (diputuskan Finance), daftar periksa bawaan yang dapat diubah, butir wajib harus diperiksa, lulus bersyarat wajib catatan; evaluasi komersial yang gagal menghalangi "Setujui Produk". Verifikasi pemasok gagal → pemasok Ditolak |
 | Ekstraksi AI | "Ekstrak dengan AI" menyusun baris **draf** dari teks kutipan yang ditempel; baris bertanda kuning dan kutipan **tidak dapat diverifikasi** sebelum tiap baris dicentang "Sudah Saya Periksa" |
 | Pembelian | Konfirmasi PO ke pemasok yang kutipannya sudah tidak berlaku mencatat **peringatan** di pesan PO (DK-05: peringatan, bukan blokir) |
+| Status pemasok di order | Order ke pemasok **Ditangguhkan** atau **Ditolak** selalu ditahan. Yang belum disetujui atau belum punya profil mengikuti Pengaturan Sourcing: peringatan, minta izin Manajer Pembelian untuk order itu, atau ditolak. Statusnya tampil di formulir order sejak pemasok dipilih. Diperiksa saat dikonfirmasi, disetujui, diimpor, dan saat pemasok order yang sudah dikonfirmasi diganti |
 | Insight | kutipan segera berakhir, discovery lewat tenggat, analisis biaya perlu dibuat ulang, kutipan dari pemasok belum disetujui |
 | Peran & izin | memakai grup `pi_core`: Purchasing (kutipan, analisis, discovery, verifikasi pemasok), Finance (persetujuan biaya, evaluasi komersial, pengaturan), Manajer Purchasing Odoo (persetujuan pemasok), Verifikator Teknis, Penyetuju Harga. **Sales tidak dapat membaca** profil, kutipan, biaya, kandidat, maupun sumber biaya versi penawaran; Sales hanya melihat status Discovery. Semua model punya `company_id` + aturan perusahaan (DK-15). Daftar tolak AI mencakup semua model baru |
 
@@ -25,6 +26,7 @@ Rujukan: `docs/product-intelligence/` (Roadmap Fase 3, Data Architecture §4.3�
 - **Pengaturan Sourcing** (menu *Sourcing ▸ Pengaturan Sourcing*, untuk Finance dan Admin Tata Kelola):
   | Pengaturan | Bawaan | Arti |
   |---|---|---|
+  | Order ke pemasok yang belum disetujui | Peringatkan saja | Minta izin Manajer Pembelian = izin per order; Tolak = tidak bisa dikonfirmasi. Peringatan baru tampil setelah ada pemasok yang disetujui |
   | Tolak kutipan dari pemasok belum disetujui | mati | mati = hanya peringatan; hidup = verifikasi kutipan ditolak bila pemasok belum Disetujui |
   | Ambang selisih kurs (%) | 0 (tidak diperiksa) | **Finance wajib menetapkan** (DK-12). Lewat ambang → versi penawaran diminta revalidasi |
   | Batas nilai pemisahan Biaya ↔ Harga | 0 (selalu) | harga jual di bawah nilai ini boleh disetujui orang yang sama dengan penyetuju biaya |
@@ -62,7 +64,7 @@ Jalankan sebagai pengguna berperan sesuai. Konsol peramban harus bebas galat mer
 | 11 | Discovery berkandidat → tab Kandidat & Perbandingan | termurah/tercepat/garansi terlama berwarna hijau; **Mulai Verifikasi Teknis** membuat verifikasi "Menunggu" |
 | 12 | Kanban Permintaan Discovery | kolom menurut status, kartu menampilkan jumlah inquiry & tenggat |
 | 13 | Produk (kandidat) | tombol **Evaluasi Komersial** di header; tombol pintar "Kutipan Pemasok" (di menu "Selengkapnya" bila layar sempit) |
-| 14 | *Sourcing ▸ Pengaturan Sourcing* | dialog lima pengaturan, tombol Simpan |
+| 14 | *Sourcing ▸ Pengaturan Sourcing* | dialog enam pengaturan, tombol Simpan |
 
 **Dijalankan 2026-12-22** pada DB dev baru (pengguna Administrator, peramban pane aplikasi, lebar ±1024): no. 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 (lewat RPC lalu dilihat di UI), 11, 12, 13 (tombol header; tombol pintar tidak diperiksa), 14 (dibuka; tombol Simpan tidak diklik). **Belum dijalankan di peramban:** persetujuan Finance/Manajer lewat layar Persetujuan (diuji server saja), "Pakai di Versi Penawaran", "Ekstrak dengan AI" (butuh kunci AI), peran selain Administrator, lebar ponsel, tema gelap.
 Temuan (bukan dari modul ini, perilaku `clickerp_guide`): setelah mengklik tombol alur, status dan tombol langsung berubah tetapi **banner "Langkah Anda" baru berganti setelah halaman dimuat ulang**.

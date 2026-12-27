@@ -1,10 +1,11 @@
 from collections import defaultdict
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 from dateutil.relativedelta import relativedelta
 
 from odoo import api, fields, models
 from odoo.exceptions import UserError
+from odoo.fields import Domain
 from odoo.tools.misc import format_date
 
 PERIODS = {'day': 'Hari', 'week': 'Minggu', 'month': 'Bulan'}
@@ -66,28 +67,50 @@ class MpsLine(models.Model):
         return out
 
     # ---------- perhitungan ----------
-    def _moves_by_period(self, periods, incoming):
-        """Jumlah gerakan stok terbuka per periode (masuk: pasokan terjadwal; keluar: kebutuhan aktual)."""
-        self.ensure_one()
-        wh = self.warehouse_id
-        stock_loc = wh.lot_stock_id
-        domain = [('product_id', '=', self.product_id.id), ('state', 'in', OPEN_MOVE_STATES),
-                  ('date', '>=', datetime.combine(periods[0][0], datetime.min.time())),
-                  ('date', '<', datetime.combine(periods[-1][1], datetime.min.time()))]
-        inside = self.env['stock.location'].search([('id', 'child_of', stock_loc.id)]).ids
-        if incoming:
-            domain += [('location_dest_id', 'in', inside), ('location_id', 'not in', inside)]
-        else:
-            domain += [('location_id', 'in', inside), ('location_dest_id', 'not in', inside)]
-        res = [0.0] * len(periods)
-        for move in self.env['stock.move'].search(domain):
-            qty = move.uom_id._compute_quantity(move.product_uom_qty, self.uom_id)
-            d = move.date.date()
-            for i, (s, e) in enumerate(periods):
-                if s <= d < e:
-                    res[i] += qty
+    def _day(self, moment):
+        return fields.Datetime.context_timestamp(self, moment).date()
+
+    def _spread(self, periods, items):
+        """[(tanggal, jumlah)] → (jumlah per periode, jumlah sebelum rentang). Yang lewat tanggal belum terjadi, jadi dihitung di periode berjalan."""
+        today, rows, before = fields.Date.context_today(self), [0.0] * len(periods), 0.0
+        for day, qty in items:
+            day = max(day, today)
+            if day < periods[0][0]:
+                before += qty
+                continue
+            for i, (start, end) in enumerate(periods):
+                if start <= day < end:
+                    rows[i] += qty
                     break
-        return res
+        return rows, before
+
+    def _move_domain(self, incoming):
+        """Gerakan terbuka yang keluar-masuk gudang ini, dengan batas lokasi yang sama seperti stok di tangan."""
+        self.ensure_one()
+        product = self.product_id.with_context(warehouse_id=self.warehouse_id.id)
+        _stock, move_in, move_out, *_done = product._get_domain_locations()
+        return Domain('product_id', '=', product.id) & Domain('state', 'in', OPEN_MOVE_STATES) & (move_in if incoming else move_out)
+
+    def _moves_by_period(self, periods, incoming):
+        """Gerakan stok terbuka (masuk: pasokan terjadwal; keluar: kebutuhan aktual): per periode, sebelum rentang, dan bagian yang lewat tanggal."""
+        self.ensure_one()
+        today = fields.Date.context_today(self)
+        moves = self.env['stock.move'].search(self._move_domain(incoming))
+        items = [(self._day(move.date), move.uom_id._compute_quantity(move.product_uom_qty, self.uom_id)) for move in moves]
+        rows, before = self._spread(periods, items)
+        late, _before = self._spread(periods, [item for item in items if item[0] < today])
+        return rows, before, late
+
+    def mps_open_overdue(self, incoming):
+        """Daftar penerimaan atau pengiriman produk ini yang tanggalnya sudah lewat."""
+        self.ensure_one()
+        midnight = datetime.combine(fields.Date.context_today(self), datetime.min.time(), tzinfo=self.env.tz).astimezone(timezone.utc).replace(tzinfo=None)
+        # Batas lokasinya memuat SQL yang tidak bisa dikirim ke peramban, jadi yang dikirim daftar nomornya.
+        moves = self.env['stock.move'].search(self._move_domain(incoming) & Domain('date', '<', midnight))
+        return {
+            'type': 'ir.actions.act_window', 'res_model': 'stock.move', 'views': [[self.env.ref('stock.view_move_tree').id, 'list'], [False, 'form']],
+            'name': self.env._('Penerimaan lewat tanggal') if incoming else self.env._('Pengiriman lewat tanggal'),
+            'domain': [('id', 'in', moves.ids)]}
 
     def _forecast_map(self, periods):
         self.ensure_one()
@@ -134,35 +157,40 @@ class MpsLine(models.Model):
         periods = self._periods(d0, count, period)
         lines = self.search([])
         level = self._levels(lines)
+        made = lines._mps_made(periods)
         ordered = lines.sorted(lambda l: (level.get(l.product_id.id, 0), l.sequence, l.id))
         indirect = defaultdict(lambda: [0.0] * count)  # (produk, gudang) -> kebutuhan tidak langsung
         result = {}
         for line in ordered:
             fc, manual, done = line._forecast_map(periods)
-            actual = line._moves_by_period(periods, incoming=False)
-            supply = line._moves_by_period(periods, incoming=True)
+            actual, out_before, late_actual = line._moves_by_period(periods, incoming=False)
+            supply, in_before, late_supply = line._moves_by_period(periods, incoming=True)
+            mine = made[line.id]
             ind = indirect[(line.product_id.id, line.warehouse_id.id)]
             stock = line.product_id.with_context(warehouse_id=line.warehouse_id.id).qty_available
-            inv = stock
+            inv = stock + in_before + mine['draft_before'] - out_before
             rows = []
             to_rep_eff = []
             for i, (s, e) in enumerate(periods):
                 demand = max(fc[i], actual[i]) + ind[i]
                 start_inv = inv
-                suggested = max(0.0, demand + line.safety_stock - (start_inv + supply[i]))
+                # Pasokan yang sudah dibuat dihitung sekali: dari dokumennya bila masih draf, dari gerakan stok sesudah dikonfirmasi.
+                arriving, already = supply[i] + mine['draft'][i], max(0.0, done[i] - mine['gone'][i])
+                # Yang dibuat untuk periode ini tetapi baru datang sesudahnya tidak dipesan lagi; kekurangannya tetap terlihat di stok akhir.
+                suggested = max(0.0, demand + line.safety_stock - (start_inv + arriving) - mine['owed'][i])
                 if suggested and line.min_replenish and suggested < line.min_replenish:
                     suggested = line.min_replenish
-                if suggested and line.max_replenish and suggested > line.max_replenish:
-                    suggested = line.max_replenish
-                chosen = manual[i] if manual[i] is not None else suggested
-                remaining = max(0.0, chosen - done[i])
-                end_inv = start_inv + supply[i] + chosen - demand
+                if suggested and line.max_replenish:
+                    suggested = min(suggested, max(0.0, line.max_replenish - already))
+                remaining = suggested if manual[i] is None else max(0.0, manual[i] - already)
+                chosen = already + suggested if manual[i] is None else manual[i]
+                end_inv = start_inv + arriving + remaining - demand
                 inv = end_inv
                 to_rep_eff.append(remaining)
                 rows.append({
                     'start': s.isoformat(), 'forecast': fc[i], 'actual': actual[i], 'indirect': ind[i],
-                    'demand': demand, 'supply': supply[i], 'start_inv': start_inv, 'suggested': suggested,
-                    'manual': manual[i], 'to_replenish': chosen, 'done': done[i], 'remaining': remaining,
+                    'demand': demand, 'supply': arriving, 'draft': mine['draft'][i], 'late_actual': late_actual[i], 'late_supply': late_supply[i], 'start_inv': start_inv, 'suggested': suggested,
+                    'manual': manual[i], 'to_replenish': chosen, 'done': already, 'remaining': remaining,
                     'end_inv': end_inv, 'short': end_inv < line.safety_stock - 1e-9,
                 })
             # kebutuhan tidak langsung untuk komponen

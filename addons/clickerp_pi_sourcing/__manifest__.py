@@ -19,6 +19,7 @@
         'views/discovery_views.xml',
         'views/verification_views.xml',
         'views/settings_views.xml',
+        'views/supplier_order_views.xml',
         'wizard/wizard_views.xml',
         'views/menus.xml',
         'data/guide.xml',

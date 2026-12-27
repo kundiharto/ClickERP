@@ -6,6 +6,7 @@
         <field name="arch" type="xml">
             <form>
                 <group string="Pemasok &amp; kutipan">
+                    <field name="unapproved_supplier_order" widget="radio"/>
                     <field name="require_approved_supplier"/>
                 </group>
                 <group string="Biaya &amp; kurs">

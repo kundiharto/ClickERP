@@ -29,6 +29,13 @@
             <field name="approval_minimum">1</field>
             <field name="company_id" eval="False"/>
         </record>
+        <record id="pi_category_supplier_exception" model="clickerp.approval.category">
+            <field name="name">PI — Izin Pemasok untuk Satu Order</field>
+            <field name="has_amount">no</field>
+            <field name="has_reference">optional</field>
+            <field name="approval_minimum">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
         <record id="pi_category_cost" model="clickerp.approval.category">
             <field name="name">PI — Persetujuan Biaya</field>
             <field name="has_amount">optional</field>

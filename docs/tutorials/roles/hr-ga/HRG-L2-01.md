@@ -32,7 +32,7 @@ last_verified_at: "2026-12-27"
 friction_level: smooth
 current_step_count: 7
 automation_potential: partial
-friction_refs: [FRIC-THR-01, FRIC-PAY-13]
+friction_refs: []
 key_buttons: ["Hitung Ulang Slip", "Minta Persetujuan", "Validasi"]
 evidence_files:
   - addons/clickerp_payroll/models/salary_attachment.py

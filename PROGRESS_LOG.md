@@ -414,3 +414,9 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - **Koreksi ✅** Perubahan gaji dan penyesuaian menandai slip yang sudah divalidasi, dengan selisihnya. Penyesuaian yang dihapus ikut hilang dari slip draf.
 - **THR ✅** Usulan menurut masa kerja, dibuat sekaligus, dengan aturan per perusahaan dan pengingat.
 - **Pelajaran:** menandai semua perubahan membuat tandanya tidak dibaca, jadi kenaikan penyesuaian berulang tidak membuka bulan yang sudah lewat. Pay run lama bisa tidak menyimpan strukturnya, dan itu baru terlihat saat jendelanya dibuka di salinan data. Beberapa tes lama gagal di salinan data karena aturan persetujuan di dalamnya, lalu lulus di database kosong.
+
+## 2026-12-27 — Pemasok di order dan jadwal induk, branch `fix/pemasok-jadwal-induk`
+
+- **Pemasok ✅** Yang ditangguhkan atau ditolak selalu ditahan; yang belum disetujui mengikuti pengaturan. Tombol Tangguhkan kini berfungsi.
+- **Jadwal induk ✅** Tambahan kebutuhan ditawarkan penuh, transfer terlambat ikut dihitung, dan kiriman yang menyusul disebutkan di pratinjau.
+- **Pelajaran:** saringan yang dikirim ke layar harus dicoba lewat JSON. Batas lokasi stok memuat SQL, sehingga daftarnya kosong di peramban walau tes servernya lulus.

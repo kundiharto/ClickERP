@@ -1,10 +1,38 @@
+from collections import defaultdict
 from datetime import datetime, timedelta
 
 from odoo import api, fields, models
 from odoo.exceptions import LockError, UserError
 
+from .mps import OPEN_MOVE_STATES
+
 KINDS = [('make', 'Produksi'), ('buy', 'Pembelian'), ('move', 'Pindah stok')]
 KIND_BY_ACTION = {'manufacture': 'make', 'buy': 'buy'}
+
+
+def _status(rec):
+    """'cancel', 'draft' (belum menjadi gerakan stok), atau 'open'. Dokumennya order produksi, baris permintaan pembelian, atau transfer."""
+    state = rec.order_id.state if rec._name == 'purchase.order.line' else rec.state
+    if state == 'cancel':
+        return state
+    if rec._name == 'purchase.order.line':
+        return 'open' if state == 'purchase' else 'draft'
+    return 'draft' if state == 'draft' else 'open'
+
+
+def _draft(rec, uom):
+    """(waktu, jumlah dalam `uom`) pada dokumen yang masih draf."""
+    if rec._name == 'purchase.order.line':
+        return rec.date_planned or rec.order_id.date_order, rec.uom_id._compute_quantity(rec.product_qty, uom)
+    if rec._name == 'mrp.production':
+        return rec.date_finished or rec.date_start, rec.uom_id._compute_quantity(rec.product_qty, uom)
+    return rec.date, rec.uom_id._compute_quantity(rec.product_uom_qty, uom)
+
+
+def _open_moves(rec, product):
+    """Gerakan stok dokumen ini yang belum selesai."""
+    moves = {'purchase.order.line': lambda r: r.move_ids, 'mrp.production': lambda r: r.move_finished_ids}.get(rec._name, lambda r: r)(rec)
+    return moves.filtered(lambda m: m.product_id == product and m.state in OPEN_MOVE_STATES)
 
 
 class MpsLine(models.Model):
@@ -13,13 +41,14 @@ class MpsLine(models.Model):
     # ---------- pratinjau ----------
     @api.model
     def mps_preview(self, line_ids=None, date_from=None, count=12, period='week'):
-        """Pasokan yang akan dibuat bila disetujui. Tidak membuat apa pun. Yang tercentang dari awal hanya periode terdekat."""
+        """Pasokan yang akan dibuat bila disetujui. Tidak membuat apa pun. Yang tercentang dari awal hanya periode terdekat yang belum ada kiriman menyusul."""
         rows = self._mps_open_rows(self.mps_get_data(date_from, count, period), line_ids)
         for row in rows:
             row.update(self._mps_supply(row))
         nearest = min((r['start'] for r in rows if not r['problem']), default=False)
         for row in rows:
-            row['pick'] = not row['problem'] and row['start'] == nearest
+            # Kekurangan yang sudah tertutup kiriman menyusul tidak dicentang: memesannya lagi berarti dobel.
+            row['pick'] = not row['problem'] and row['start'] == nearest and row['later'] < row['qty']
         return {'rows': sorted(rows, key=lambda r: r['start']), 'nearest': nearest}
 
     @api.model
@@ -29,6 +58,7 @@ class MpsLine(models.Model):
         return [{
             'line_id': line['id'], 'product': line['product'], 'warehouse': line['warehouse'], 'uom': line['uom'],
             'start': row['start'], 'label': labels[row['start']], 'qty': row['remaining'],
+            'later': sum(r['supply'] for r in line['rows'] if r['start'] > row['start']),
         } for line in data['lines'] if wanted is None or line['id'] in wanted for row in line['rows'] if row['remaining'] > 1e-9]
 
     def _mps_procurement(self, start, qty):
@@ -57,6 +87,42 @@ class MpsLine(models.Model):
         elif kind == 'make' and not Rule._get_matching_bom(need.product_id, need.company_id, need.values):
             problem = self.env._('Belum ada daftar bahan (BoM).')
         return {'kind': kind, 'kind_label': dict(KINDS)[kind], 'vendor': vendor, 'problem': problem}
+
+    # ---------- pasokan yang sudah dibuat ----------
+    def _mps_made(self, periods):
+        """Keadaan sekarang dari pasokan yang pernah dibuat di sini, per baris jadwal induk:
+        `draft` jumlah yang dokumennya masih draf sehingga belum terbaca sebagai gerakan stok, `gone` yang dokumennya sudah dibatalkan, dan
+        `owed` yang dibuat untuk periode itu atau sebelumnya tetapi baru datang sesudahnya."""
+        count, today = len(periods), fields.Date.context_today(self)
+        found = {line.id: {'draft': [0.0] * count, 'draft_before': 0.0, 'gone': [0.0] * count, 'owed': [0.0] * count} for line in self}
+        drafts, left, others = defaultdict(list), {}, {}
+        for row in self.env['clickerp.mps.run.line'].search([('mps_line_id', 'in', self.ids), ('state', '=', 'done')], order='date, id'):
+            line, mine = row.mps_line_id, found[row.mps_line_id.id]
+            alive = {(rec._name, rec.id): rec for rec, _qty in row._records()}
+            total = sum(qty for _model, _id, qty in row.documents or []) or 1.0
+            for model, res_id, qty in row.documents or []:
+                share, rec = row.qty * qty / total, alive.get((model, res_id))
+                status = _status(rec) if rec is not None else 'cancel'
+                if status == 'cancel':
+                    for i, (start, end) in enumerate(periods):
+                        mine['gone'][i] += share if start <= row.date < end else 0.0
+                elif status == 'draft':
+                    # Jumlah di dokumennya bisa sudah diubah, atau memuat kebutuhan lain dari periode berbeda.
+                    rest = left.setdefault((model, res_id), _draft(rec, line.uom_id)[1])
+                    others[model, res_id] = (line, rec)
+                    take = min(share, rest)
+                    left[model, res_id] = rest - take
+                    drafts[line].append((row.date, take))
+                else:
+                    moves = [(max(line._day(move.date), today), move.uom_id._compute_quantity(move.product_uom_qty, line.uom_id)) for move in _open_moves(rec, line.product_id)]
+                    for i, (start, end) in enumerate(periods):
+                        if row.date < end:
+                            mine['owed'][i] += min(share, sum(qty for day, qty in moves if day >= end))
+        for key, (line, rec) in others.items():
+            drafts[line].append((line._day(_draft(rec, line.uom_id)[0]), left[key]))
+        for line, items in drafts.items():
+            found[line.id]['draft'], found[line.id]['draft_before'] = line._spread(periods, items)
+        return found
 
     # ---------- pembuatan ----------
     @api.model

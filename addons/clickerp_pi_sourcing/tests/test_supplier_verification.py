@@ -38,7 +38,6 @@ class TestSupplierVerification(SourcingCommon):
         # tertutup untuk pemutus yang salah
         with self.assertRaises((AccessError, UserError)):
             profile.with_user(self.tech).action_suspend()
-        profile.state_reason = False
         with self.assertRaisesRegex(UserError, 'Alasan'):
             profile.with_user(self.buyer).action_suspend()
         profile.with_user(self.buyer).with_context(pi_reason='Barang palsu ditemukan').action_suspend()

@@ -10,7 +10,7 @@
                     <button name="action_open_verification" type="object" string="Buka Verifikasi" invisible="state != 'under_review'" groups="clickerp_pi_core.group_pi_purchasing"/>
                     <button name="action_submit_approval" type="object" string="Ajukan Persetujuan" class="oe_highlight" invisible="state != 'under_review' or latest_verification_result not in ('passed', 'passed_with_conditions')" groups="clickerp_pi_core.group_pi_purchasing"/>
                     <button name="action_open_approval" type="object" string="Buka Persetujuan" invisible="not approval_request_id or state != 'under_review'"/>
-                    <button name="action_suspend" type="object" string="Tangguhkan" invisible="state != 'approved'" groups="clickerp_pi_core.group_pi_purchasing" confirm="Kutipan pemasok ini tidak lagi layak jadi dasar penawaran baru. Lanjutkan?"/>
+                    <button name="action_open_suspend" type="object" string="Tangguhkan" invisible="state != 'approved'" groups="clickerp_pi_core.group_pi_purchasing"/>
                     <field name="state" widget="statusbar" statusbar_visible="draft,under_review,approved"/>
                 </header>
                 <sheet>

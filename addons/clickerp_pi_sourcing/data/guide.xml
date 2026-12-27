@@ -50,8 +50,8 @@ Klik “Nyatakan Lulus”.</field>
         <field name="domain">[('state', '=', 'approved')]</field>
         <field name="title">Pemasok disetujui</field>
         <field name="body">Kutipannya layak jadi dasar penawaran. Kinerja dihitung dari penerimaan barang.</field>
-        <field name="steps">Ada masalah serius? Isi “Alasan Status Terakhir” di tab Risiko lalu klik “Tangguhkan”.</field>
-        <field name="highlight_buttons">action_suspend</field>
+        <field name="steps">Ada masalah serius? Klik “Tangguhkan”, lalu tulis alasannya.</field>
+        <field name="highlight_buttons">action_open_suspend</field>
     </record>
     <record id="guide_pi_supplier_blocked" model="clickerp.guide.rule">
         <field name="code">guide_pi_supplier_blocked</field>
@@ -60,9 +60,43 @@ Klik “Nyatakan Lulus”.</field>
         <field name="level">warning</field>
         <field name="domain">[('state', 'in', ('suspended', 'rejected'))]</field>
         <field name="title">Pemasok ditangguhkan atau ditolak</field>
-        <field name="body">Kutipan baru dari pemasok ini sebaiknya tidak dipakai sebagai dasar penawaran.</field>
+        <field name="body">Order pembelian ke pemasok ini tidak bisa dikonfirmasi, dan kutipan barunya sebaiknya tidak dipakai.</field>
         <field name="steps">Klik “Mulai Tinjauan” bila ingin menilai ulang.</field>
         <field name="highlight_buttons">action_start_review</field>
+    </record>
+    <record id="guide_pi_supplier_exception_pending" model="clickerp.guide.rule">
+        <field name="code">guide_pi_supplier_exception_pending</field>
+        <field name="model_id" search="[('model', '=', 'pi.supplier.exception')]"/>
+        <field name="scope">record</field>
+        <field name="level">warning</field>
+        <field name="domain">[('state', '=', 'pending')]</field>
+        <field name="title">Menunggu keputusan Manajer Pembelian</field>
+        <field name="body">Pemasok ini belum disetujui. Izinnya hanya berlaku untuk order ini.</field>
+        <field name="steps">Klik “Buka Order” dan periksa barang serta nilainya.
+Klik “Buka Persetujuan”, lalu setujui atau tolak.</field>
+        <field name="highlight_buttons">action_open_approval</field>
+    </record>
+    <record id="guide_pi_supplier_exception_approved" model="clickerp.guide.rule">
+        <field name="code">guide_pi_supplier_exception_approved</field>
+        <field name="model_id" search="[('model', '=', 'pi.supplier.exception')]"/>
+        <field name="scope">record</field>
+        <field name="level">success</field>
+        <field name="domain">[('state', '=', 'approved')]</field>
+        <field name="title">Order ini boleh dikonfirmasi</field>
+        <field name="body">Order berikutnya ke pemasok yang sama perlu izin baru sampai pemasoknya disetujui.</field>
+        <field name="steps">Klik “Buka Order”, lalu konfirmasi ordernya.</field>
+        <field name="highlight_buttons">action_open_order</field>
+    </record>
+    <record id="guide_pi_supplier_exception_closed" model="clickerp.guide.rule">
+        <field name="code">guide_pi_supplier_exception_closed</field>
+        <field name="model_id" search="[('model', '=', 'pi.supplier.exception')]"/>
+        <field name="scope">record</field>
+        <field name="level">info</field>
+        <field name="domain">[('state', 'in', ('refused', 'cancelled'))]</field>
+        <field name="title">Izin tidak diberikan</field>
+        <field name="body">Order ini belum bisa dikonfirmasi.</field>
+        <field name="steps">Klik “Buka Order”, lalu pilih pemasok lain atau minta izin lagi dengan alasan yang lebih jelas.</field>
+        <field name="highlight_buttons">action_open_order</field>
     </record>
     <record id="guide_pi_supplier_screen" model="clickerp.guide.rule">
         <field name="code">guide_pi_supplier_screen</field>

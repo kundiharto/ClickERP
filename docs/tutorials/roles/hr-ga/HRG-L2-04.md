@@ -24,10 +24,10 @@ visibility: role_restricted
 status: verified
 sandbox_anchor: "Karyawan mana pun yang gajinya belum berubah sejak bergabung."
 last_verified_at: "2026-12-27"
-friction_level: moderate
+friction_level: smooth
 current_step_count: 5
 automation_potential: partial
-friction_refs: [FRIC-PAY-11]
+friction_refs: []
 key_buttons: ["Hitung Ulang Slip"]
 evidence_files:
   - addons/clickerp_payroll/models/payslip.py

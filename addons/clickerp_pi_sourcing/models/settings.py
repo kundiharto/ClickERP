@@ -2,7 +2,10 @@
 from odoo import api, fields, models
 from odoo.exceptions import AccessError
 
+from .supplier_order import LEVEL_KEY, LEVELS, supplier_level
+
 KEYS = {
+    'unapproved_supplier_order': LEVEL_KEY,
     'require_approved_supplier': 'clickerp_pi_sourcing.require_approved_supplier', 'fx_drift_pct': 'clickerp_pi_sourcing.fx_drift_pct',
     'sod_min_amount': 'clickerp_pi_sourcing.sod_min_amount', 'default_ppn_pct': 'clickerp_pi_sourcing.default_ppn_pct',
     'default_pph22_pct': 'clickerp_pi_sourcing.default_pph22_pct'}
@@ -13,6 +16,9 @@ class SourcingSettings(models.TransientModel):
     _name = 'pi.sourcing.settings'
     _description = 'Pengaturan Sourcing PI'
 
+    unapproved_supplier_order = fields.Selection(
+        LEVELS, 'Order ke pemasok yang belum disetujui', required=True, default='warn',
+        help='Berlaku saat order pembelian dikonfirmasi, juga untuk pemasok yang belum punya profil. Pemasok yang ditangguhkan atau ditolak selalu ditahan.')
     require_approved_supplier = fields.Boolean(
         'Tolak kutipan dari pemasok yang belum disetujui',
         help='Mati (bawaan): hanya peringatan. Hidupkan setelah profil pemasok utama selesai disetujui; kutipan dari pemasok lain akan ditolak saat diverifikasi.')
@@ -29,7 +35,9 @@ class SourcingSettings(models.TransientModel):
         res = super().default_get(fields_list)
         params = self.env['ir.config_parameter'].sudo()
         for name, key in KEYS.items():
-            if name in fields_list:
+            if name == 'unapproved_supplier_order' and name in fields_list:
+                res[name] = supplier_level(self.env)
+            elif name in fields_list:
                 res[name] = params.get_bool(key) if name == 'require_approved_supplier' else params.get_float(key)
         return res
 

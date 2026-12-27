@@ -5,6 +5,7 @@ from . import cost
 from . import discovery
 from . import verification
 from . import integration
+from . import supplier_order
 from . import events
 from . import settings
 from . import insight_rules

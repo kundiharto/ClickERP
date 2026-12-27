@@ -3643,7 +3643,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Sourcing ▸ Analisis Biaya. Buka satu analisis yang sudah disetujui dan bandingkan harga kutipan dengan biaya mendaratnya.",
-   "last_verified_at": "2026-12-26",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Produk Intelijen ▸ Sourcing ▸ Kutipan Pemasok",
     "Produk Intelijen ▸ Sourcing ▸ Analisis Biaya"
@@ -4026,14 +4026,12 @@
     }
    ],
    "friction": {
-    "friction_level": "high_friction",
+    "friction_level": "smooth",
     "current_step_count": 8,
     "automation_potential": "partial",
-    "friction_refs": [
-     "FRIC-PUR-06"
-    ]
+    "friction_refs": []
    },
-   "searchable_text": "pur l4 01 jangan membeli dari pemasok yang belum disetujui order dikirim ke baru sebelum legalitas dan mutunya diperiksa tinjau rekening mutu lalu minta persetujuan pertama purchasing sourcing teknisi qc kalibrasi manajer direksi risiko produk intelijen profil pengaturan clickerp pi insights product intelligence verifikasi biaya peran tugasnya di alur ini staf pembelian membuat mengisi daftar periksa menilai contoh barang atau riwayat gudang menyetujui pemasoknya akuntan menghidupkan pagar kutipan bila sudah siap dipakai saat ada lama bermasalah hasil akhirnya berstatus buktinya bisa dibuka lagi kapan saja menawarkan alat ukur 20 lebih murah karena pelanggan menunggu ordernya langsung uang mukanya dibayar rekeningnya ternyata atas nama pribadi surat penunjukan mereknya tidak pernah barangnya datang tanpa garansi pabrik 1 buka pasang saringan perlu tindakan 2 pilih satu draf ikuti langkah sampai 5 3 masuk sebagai untuk menyetujuinya lakukan server latihan status ikut berubah dikenal cari namanya klik kontaknya isi merek resmi dilayani baca peringatan kemungkinan duplikat kontak muncul mulai tinjauan referensi pemilik setiap butir lampirkan estafet sertifikatnya lanjut 4 nyatakan lulus syarat tulis catatannya bersyarat kembali profilnya ajukan pengajuannya ditinjau 6 cocokkan dengan badan usahanya tingkat setujui 7 kirim setelah statusnya siapa pun 8 alasannya tangguhkan kabari rekan biasa memesan sana batalkan tahan masih terbuka wajib dilewati ditolak selama mengajukan sendiri persetujuannya milik pagarnya tolak dihidupkan lain diverifikasi bawaannya mati hanya keuangan admin tata kelola mengubahnya adalah rujukannya mengirim juga kinerja dihitung penerimaan 12 bulan terakhir bukan diisi terjadi penyebab dilakukan butirnya asal supaya lewat periksanya diputuskan selesaikan mendesak tinjauannya dimulai memutuskan hari itu beli mengganti nomor perubahan sah penipuan telepon email tepat waktu tertulis 0 memang selalu terlambat catatan tab bukti terlampir verifikasinya ditangguhkan punya alasan ditangani"
+   "searchable_text": "pur l4 01 jangan membeli dari pemasok yang belum disetujui order dikirim ke baru sebelum legalitas dan mutunya diperiksa tinjau rekening mutu lalu minta persetujuan pertama purchasing sourcing teknisi qc kalibrasi manajer direksi risiko produk intelijen profil pengaturan clickerp pi insights product intelligence verifikasi biaya peran tugasnya di alur ini staf pembelian membuat mengisi daftar periksa menilai contoh barang atau riwayat gudang menyetujui pemasoknya akuntan mengatur seketat apa ditahan dipakai saat ada lama bermasalah hasil akhirnya berstatus buktinya bisa dibuka lagi kapan saja menawarkan alat ukur 20 lebih murah karena pelanggan sudah menunggu ordernya langsung uang mukanya dibayar rekeningnya ternyata atas nama pribadi surat penunjukan mereknya tidak pernah barangnya datang tanpa garansi pabrik 1 buka pasang saringan perlu tindakan 2 pilih satu draf ikuti langkah sampai 5 3 masuk sebagai untuk menyetujuinya lakukan server latihan status ikut berubah bila muncul peringatan bahwa ia punya klik buat itu juga dibuat dulu lewat isi merek resmi dilayani baca kemungkinan duplikat kontak mulai tinjauan referensi pemilik setiap butir lampirkan estafet sertifikatnya lanjut 4 nyatakan lulus syarat tulis catatannya bersyarat kembali profilnya ajukan pengajuannya ditinjau 6 cocokkan dengan badan usahanya tingkat setujui 7 konfirmasi setelah statusnya peringatannya hilang sendiri siapa pun 8 tangguhkan alasannya dialognya menyebut masih terbuka dikonfirmasi tertahan harus anda tangani wajib dilewati ditolak selama mengajukan persetujuannya milik ditangguhkan selalu oleh memakai lain perusahaan sama mengikuti pilihannya peringatkan bawaan izin tolak hanya keuangan admin tata kelola mengubahnya tingkatnya meminta berikutnya kutipan pagar bawaannya mati kinerja dihitung penerimaan 12 bulan terakhir bukan diisi terjadi penyebab dilakukan butirnya asal supaya periksanya diputuskan selesaikan masalah selesai tertulis ulang mendesak tinjauannya dimulai tombolnya beli mengganti nomor perubahan sah penipuan telepon dikenal email tepat waktu 0 memang terlambat catatan tab bukti terlampir verifikasinya alasan ditangani"
   },
   {
    "id": "GDG-L1-01",
@@ -5371,12 +5369,10 @@
     "current_step_count": 9,
     "automation_potential": "partial",
     "friction_refs": [
-     "FRIC-MPS-02",
-     "FRIC-MPS-03",
      "FRIC-MPS-04"
     ]
    },
-   "searchable_text": "prd l4 01 susun rencana produksi mingguan dari ramalan dan stok pengaman pembelian dibuat mendadak karena kebutuhan minggu depan tidak pernah dihitung isi per tinjau usulannya lalu buat order permintaan sebelum terlambat perakitan purchasing sourcing gudang logistik manajer direksi replenish mps manufaktur perencanaan jadwal induk konfigurasi produk gantt clickerp mrp planning penjadwalan peran tugasnya di alur ini mengatur mengisi membuat pasokannya staf memproses yang terbentuk memastikan transfer lewat tanggal sudah dibereskan penjualan memberi perkiraan dipakai saat awal hasil akhirnya beberapa ke punya atau pesanan 30 paket uji air masuk hari senin harus dikirim jumat salah satu isinya habis pemasoknya butuh tiga sebenarnya tahu sejak bulan angkanya hanya ada percakapan sampai 1 buka dengan tampilan 2 pilih peramalan 20 untuk dua lagi lihat usulan akhir berubah 3 klik itu baca pratinjaunya batal bila ingin melihat selesaikan jadwalkan ulang tanggalnya membaca mulai periode berjalan jadi benar menentukan hasilnya atur baru minimum jumlah minta baris 4 angka merah berarti stoknya bawah 5 semua periksa jenis pasokan tercentang terdekat 6 centang juga berikutnya barang lama datangnya bandingkan waktu kirim kebutuhannya estafet pembeliannya masih draf nomor nya tertulis sumber sebut mana paling mendesak 7 permintaannya pemasok perbarui sesuai jawaban mereka 8 produksinya menumpuk sama 9 bertambah setelah jumlahkan kekurangannya pratinjau membuatnya memakai lebih besar antara nyata bukan keduanya mengurangi menambahnya sendiri terdaftar disetujui dibuka pembuatannya ditolak diisi orang belum bisa menambah terjadi penyebab dilakukan pada produknya dibeli tetapi kosong mengisinya daftar bahan bom resepnya dulu saja lain tutup minggunya keliru riwayat nomornya batalkan akan datang dibutuhkan sisa waktunya cari kabari dikejar dipesan rencananya"
+   "searchable_text": "prd l4 01 susun rencana produksi mingguan dari ramalan dan stok pengaman pembelian dibuat mendadak karena kebutuhan minggu depan tidak pernah dihitung isi per tinjau usulannya lalu buat order permintaan sebelum terlambat perakitan purchasing sourcing gudang logistik manajer direksi replenish mps manufaktur perencanaan jadwal induk konfigurasi produk gantt clickerp mrp planning penjadwalan peran tugasnya di alur ini mengatur mengisi membuat pasokannya staf memproses yang terbentuk membereskan transfer lewat tanggal penjualan memberi perkiraan dipakai saat awal hasil akhirnya beberapa ke sudah punya atau pesanan 30 paket uji air masuk hari senin harus dikirim jumat salah satu isinya habis pemasoknya butuh tiga sebenarnya tahu sejak bulan angkanya hanya ada percakapan sampai 1 buka dengan tampilan 2 pilih peramalan 20 untuk dua lagi lihat usulan akhir berubah 3 klik itu baca pratinjaunya batal bila ingin melihat bereskan bertanda tandanya membuka daftarnya jumlahnya ikut periode berjalan tetapi penerimaan ternyata tampak lebih banyak atur baru minimum jumlah minta baris 4 angka merah berarti stoknya bawah 5 semua periksa jenis pasokan tercentang terdekat barang kekurangannya tertutup kiriman menyusul dicentang centang bisa menunggu 6 juga berikutnya lama datangnya bandingkan waktu kirim kebutuhannya estafet pembeliannya masih draf nomor nya tertulis sumber sebut mana paling mendesak 7 permintaannya pemasok perbarui sesuai jawaban mereka 8 produksinya memastikan menumpuk sama 9 bertambah setelah ubah ramalannya saja menawarkan tambahannya tanpa mengulang dipesan memakai besar antara nyata bukan keduanya mengurangi menambahnya sekali barangnya dibatalkan ditawarkan mundur kali tetap pada belum datang sendiri terdaftar disetujui pratinjau dibuka pembuatannya ditolak diisi orang menambah terjadi penyebab dilakukan produknya dibeli kosong mengisinya daftar bahan bom resepnya dulu lain tutup minggunya keliru riwayat nomornya batalkan tagih memang perlu pengganti akan dibutuhkan sisa waktunya cari kabari dikejar tanda ditindaklanjuti"
   },
   {
    "id": "ITM-L1-01",
@@ -6313,12 +6309,10 @@
     }
    ],
    "friction": {
-    "friction_level": "moderate",
+    "friction_level": "smooth",
     "current_step_count": 6,
     "automation_potential": "partial",
-    "friction_refs": [
-     "FRIC-PAY-10"
-    ]
+    "friction_refs": []
    },
    "searchable_text": "hrg l1 01 memulai pay run bulanan sampai slip gaji disahkan satu perusahaan harus selesai sebelum akhir bulan tanpa ada rekening kosong ganda atau kontrak yang terlewat dari periode sah baca peringatannya minta persetujuan lalu validasi hr ga finance ar ap tax payroll dashboard mulai clickerp id indonesia dikerjakan oleh staf dibantu direksi menyetujui dan manajer sdm dipakai saat setiap sudah karyawan berlaku hasil semua berstatus divalidasi siap ditransfer tanggal 28 24 orang dalam dua hari tidak menerima transfer karena rekeningnya baru diketahui ia bertanya kekurangan seperti itu tertulis di sejak pertama dibuat kolom peringatan 1 buka pilih desember 2026 2 dasar hitungan baris 3 cocokkan pokok bpjs pph bersihnya cukup dibaca ini punya jadi perlu periksa struktur bila namanya disebut klik lanjutkan belum langsung terhitung betulkan datanya sumbernya hitung ulang 4 estafet ke sebutkan total neto bedanya dengan sebabnya 5 totalnya setujui 6 juga bisa melakukannya tersisa keuangan slipnya pembayaran lewat tombol bayar sama masih memuat hanya ditolak dilewati kedua tetap buat tambahan alasan diminta aturannya menyala penyetuju memutuskan keluar ikut walau diarsipkan menjelaskan penuh sebulan misalnya masuk gajinya berubah dihapus setelah membuka sendiri terjadi penyebab dilakukan administrator memvalidasi salah selesaikan memeriksa memerlukan tunggu keputusannya bank diisi mengajukan ganti kepegawaian saya tetapi lain pada per luar lama hapus draf untuk jumlah seharusnya digaji"
   },
@@ -6661,10 +6655,7 @@
     "friction_level": "smooth",
     "current_step_count": 7,
     "automation_potential": "partial",
-    "friction_refs": [
-     "FRIC-THR-01",
-     "FRIC-PAY-13"
-    ]
+    "friction_refs": []
    },
    "searchable_text": "hrg l2 01 thr menjelang hari raya untuk semua karyawan tiap orang berbeda menurut masa kerja sehingga mudah salah hitung dobel atau terlambat dibayar periksa usulan buat sekaligus dan bayar sebelum batas waktunya hr ga finance ar ap tax tunjangan payroll slip gaji siapkan penyesuaian pay run konfigurasi aturan clickerp id policy indonesia kebijakan penggajian dikerjakan oleh staf dibantu direksi keuangan dipakai saat sebulan yang harus sudah ada tanggal mulai kontrak setiap benar hasil akhir tampil sebagai baris tersendiri di lengkap dengan pajaknya tinggal lima minggu tujuh tahun bekerja baru bulan kalau diberi satu sebagian kelebihan kekurangan 1 buka lalu isi 2 bandingkan dua kerjanya mendapat 5 12 dari upah 3 ganti tanggalnya lihat usulannya ikut berubah klik batal bila hanya berlatih baca kolom keadaan catatan perlu diperiksa saja keluar datanya belum centang memang berhak ubah jumlah disesuaikan 4 itu ulang pph beberapa minta persetujuan estafet ke sebutkan total secara terpisah 6 setujui manajer sdm 7 validasi wajib diterima paling lambat mengikuti bawaannya lebih sampai 11 dibagi upahnya pokok ditambah tetap aturannya bisa diubah kelipatan pembulatan tidak punya termasuk diketik manual ditandai dilewati pengingat selama rayanya diketahui masih dibuatkan menjadi tercampur 21 naik karena penghasilannya besar bpjs sebab dihitung terjadi penyebab dilakukan lama tertulis kontraknya terlalu betulkan data lagi muncul slipnya sesudah periode draf ketik memeriksa hapus nya lewat peringatan bahwa jatuh awal pertengahan pilih sebelumnya tanpa keputusan sama jendela uangnya"
   },
@@ -6866,12 +6857,10 @@
     }
    ],
    "friction": {
-    "friction_level": "moderate",
+    "friction_level": "smooth",
     "current_step_count": 5,
     "automation_potential": "partial",
-    "friction_refs": [
-     "FRIC-PAY-11"
-    ]
+    "friction_refs": []
    },
    "searchable_text": "hrg l2 04 naik gaji di tengah bulan baru berlaku mulai tanggal 16 tetapi slip itu harus memuat dua tarif catat dengan berlakunya dan biarkan menghitung dalam satu hr ga manajer direksi finance ar ap tax kontrak prorata karyawan manajemen payroll pay run clickerp dikerjakan oleh sdm dibantu staf dipakai saat bukan 1 yang sudah ada surat keputusan kenaikan disetujui hasil akhir menurut hari kerjanya seorang teknisi bila angka lama ditimpa ia menerima untuk sebulan penuh ditunda ke depan kehilangan setengah kenaikannya buka lalu pilih 2 lihat kanan atas awal data sedang dibuka 3 klik tombol sampingnya kalender terbuka tutup kalendernya tanpa memilih hanya berlatih karyawannya samping barunya tab penggajian ubah dasar simpan estafet sebutkan nama sebelum disahkan 4 hitung ulang 5 baca hitungan slipnya isinya menyebut kedua jumlah kerja masing cocokkan keputusannya tidak setiap menyimpan angkanya sendiri jadi riwayat gajinya utuh pembaginya contoh rp 800 000 11 280 10 menjadi 028 571 bisa mengubah ditolak berubah ditandai muncul perlu dikoreksi lengkap selisihnya terjadi penyebab dilakukan seluruh memakai atau banyak ikut diubah lewat kembalikan buat tandanya hilang belum dihitung luar periksa tanggalnya terlambat sampai dashboard perbarui koreksi benar penjelasan tertulis tentang"
   },

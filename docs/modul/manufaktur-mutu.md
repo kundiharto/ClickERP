@@ -79,6 +79,9 @@ Merencanakan, mengerjakan, dan mengawasi produksi. Untuk pemindaian stok, lihat 
 - Pratinjau dengan jenis pasokan dan pemasoknya. Produk tanpa rute, daftar bahan, atau pemasok disebutkan dan tidak bisa dicentang
 - Setiap pembuatan bernomor dan mencatat pembuatnya. Nomornya tertulis di **Sumber** order produksi dan permintaan pembelian
 - Klik dua kali tidak menggandakan. Bila angkanya berubah sejak pratinjau dibuka, tidak ada yang dibuat sampai ditinjau lagi
+- Pasokan yang sudah dibuat dihitung sekali, sejak masih draf. Bila kebutuhannya bertambah, hanya tambahannya yang ditawarkan
+- Pengiriman dan penerimaan yang lewat tanggal dihitung di periode berjalan. Tandanya bisa diklik untuk membuka daftarnya
+- Pratinjau menyebut barang yang sudah dipesan dan datang sesudahnya, dan tidak mencentangnya bila kekurangannya sudah tertutup
 
 - Kebutuhan tidak langsung dari BoM bertingkat
 - Usulan dengan batas minimum dan maksimum

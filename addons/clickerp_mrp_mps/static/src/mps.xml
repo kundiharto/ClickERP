@@ -43,9 +43,9 @@
                                     <td class="mps_rowlabel">Peramalan</td>
                                     <td t-foreach="line.rows" t-as="r" t-key="r.start" class="mps_edit"><input class="mps_input" t-att-value="r.forecast || ''" t-on-change="(ev) => this.save(line, r, 'forecast_qty', ev)"/></td>
                                 </tr>
-                                <tr><td class="mps_rowlabel">Permintaan aktual</td><td t-foreach="line.rows" t-as="r" t-key="r.start" class="text-end" t-out="this.fmt(r.actual)"/></tr>
+                                <tr><td class="mps_rowlabel">Permintaan aktual</td><td t-foreach="line.rows" t-as="r" t-key="r.start" class="text-end"><t t-out="this.fmt(r.actual)"/><button t-if="r.late_actual" type="button" class="btn btn-link mps_late" title="Buka pengiriman yang tanggalnya sudah lewat" t-on-click="() => this.openOverdue(line, false)"><t t-out="this.fmt(r.late_actual)"/> lewat tanggal</button></td></tr>
                                 <tr><td class="mps_rowlabel">Kebutuhan tidak langsung</td><td t-foreach="line.rows" t-as="r" t-key="r.start" class="text-end" t-out="this.fmt(r.indirect)"/></tr>
-                                <tr><td class="mps_rowlabel">Pasokan terjadwal</td><td t-foreach="line.rows" t-as="r" t-key="r.start" class="text-end" t-out="this.fmt(r.supply)"/></tr>
+                                <tr><td class="mps_rowlabel">Pasokan terjadwal</td><td t-foreach="line.rows" t-as="r" t-key="r.start" class="text-end"><t t-out="this.fmt(r.supply)"/><div t-if="r.draft" class="mps_draft"><t t-out="this.fmt(r.draft)"/> masih draf</div><button t-if="r.late_supply" type="button" class="btn btn-link mps_late" title="Buka penerimaan yang tanggalnya sudah lewat" t-on-click="() => this.openOverdue(line, true)"><t t-out="this.fmt(r.late_supply)"/> lewat tanggal</button></td></tr>
                                 <tr><td class="mps_rowlabel">Stok awal</td><td t-foreach="line.rows" t-as="r" t-key="r.start" class="text-end" t-out="this.fmt(r.start_inv)"/></tr>
                                 <tr><td class="mps_rowlabel text-muted">Usulan</td><td t-foreach="line.rows" t-as="r" t-key="r.start" class="text-end text-muted" t-out="this.fmt(r.suggested)"/></tr>
                                 <tr class="mps_replenish"><td class="mps_rowlabel fw-bold">Replenish</td>

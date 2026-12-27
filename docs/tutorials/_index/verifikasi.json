@@ -1599,7 +1599,7 @@
    "addons/clickerp_helpdesk/models/ticket.py": "689de1a2c2e0dbd0",
    "addons/clickerp_quality/models/quarantine.py": "1b987782dbe141ab",
    "addons/clickerp_return_claim/models/alert.py": "0aefaa9e3b0c9924",
-   "docs/modul/manufaktur-mutu.md": "c0c8df2b2cb26b7a"
+   "docs/modul/manufaktur-mutu.md": "8e1f2941726d63a4"
   }
  },
  "E2E-L3-05": {
@@ -3549,7 +3549,7 @@
   "files": {
    "addons/clickerp_quality/models/quarantine.py": "1b987782dbe141ab",
    "addons/clickerp_return_claim/models/alert.py": "0aefaa9e3b0c9924",
-   "docs/modul/manufaktur-mutu.md": "c0c8df2b2cb26b7a"
+   "docs/modul/manufaktur-mutu.md": "8e1f2941726d63a4"
   }
  },
  "GDG-L3-02": {
@@ -3574,7 +3574,7 @@
   },
   "files": {
    "addons/clickerp_barcode/__manifest__.py": "04c12cb546dfadc8",
-   "docs/modul/manufaktur-mutu.md": "c0c8df2b2cb26b7a"
+   "docs/modul/manufaktur-mutu.md": "8e1f2941726d63a4"
   }
  },
  "GDG-L4-01": {
@@ -6911,7 +6911,7 @@
    }
   },
   "files": {
-   "docs/modul/manufaktur-mutu.md": "c0c8df2b2cb26b7a"
+   "docs/modul/manufaktur-mutu.md": "8e1f2941726d63a4"
   }
  },
  "PRD-L4-01": {
@@ -6977,9 +6977,9 @@
    }
   },
   "files": {
-   "addons/clickerp_mrp_mps/models/mps.py": "ff7d788e4003f9b9",
-   "addons/clickerp_mrp_mps/models/mps_run.py": "984dd9fab7e512b8",
-   "addons/clickerp_mrp_mps/static/src/mps.xml": "10107971b34c99fe",
+   "addons/clickerp_mrp_mps/models/mps.py": "16db03d7e4acb338",
+   "addons/clickerp_mrp_mps/models/mps_run.py": "06e29d433c323598",
+   "addons/clickerp_mrp_mps/static/src/mps.xml": "e574c34b4f348987",
    "addons/clickerp_mrp_mps/views/mps_views.xml": "e8a0b95d4293587b"
   }
  },
@@ -7154,7 +7154,7 @@
   }
  },
  "PUR-L2-02": {
-  "verified_at": "2026-12-26",
+  "verified_at": "2026-12-27",
   "screens": {
    "clickerp_pi_sourcing.menu_pi_cost": {
     "menu_path": "Produk Intelijen ▸ Sourcing ▸ Analisis Biaya",
@@ -7207,7 +7207,7 @@
   },
   "files": {
    "addons/clickerp_currency_rate/models/currency_feed.py": "73c2def98ce57d7e",
-   "addons/clickerp_pi_sourcing/models/approval.py": "aeed7bf4fc84cff9",
+   "addons/clickerp_pi_sourcing/models/approval.py": "7f511f0ba053e56a",
    "addons/clickerp_pi_sourcing/models/cost.py": "3966fc20547261b0"
   }
  },
@@ -7539,10 +7539,11 @@
    }
   },
   "files": {
-   "addons/clickerp_pi_sourcing/models/settings.py": "510d5f770f847315",
-   "addons/clickerp_pi_sourcing/models/supplier.py": "9fcdbb01dc703fd3",
+   "addons/clickerp_pi_sourcing/models/settings.py": "4c34a7f0e2c6d2f0",
+   "addons/clickerp_pi_sourcing/models/supplier.py": "debf63d33c841c73",
+   "addons/clickerp_pi_sourcing/models/supplier_order.py": "afd54fab0be69ff1",
    "addons/clickerp_pi_sourcing/models/verification.py": "c9a5aebf40dcacee",
-   "addons/clickerp_pi_sourcing/views/supplier_views.xml": "ce7713a084f64704"
+   "addons/clickerp_pi_sourcing/views/supplier_views.xml": "238d93c1e0a0d9f2"
   }
  },
  "QCK-L1-01": {

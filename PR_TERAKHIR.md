@@ -1,3 +1,15 @@
+# PR_TERAKHIR — Pemasok bermasalah di order dan hitungan jadwal induk
+
+- **Pemasok di order (`clickerp_pi_sourcing`).** Order ke pemasok yang ditangguhkan atau ditolak tidak bisa dikonfirmasi. Untuk yang belum disetujui atau belum punya profil, **Pengaturan Sourcing** menentukan: peringatkan (bawaan), minta izin manajer untuk order itu, atau tolak. Statusnya tampil di order sejak pemasok dipilih. Pemasok yang disetujui tidak mendapat langkah tambahan.
+- **Tombol Tangguhkan** sebelumnya selalu gagal karena alasannya tidak bisa diisi di layar. Kini alasannya ditanyakan, disimpan, dan tampil di order. Dialognya menyebut order yang masih terbuka.
+- **Jadwal induk (`clickerp_mrp_mps`).** Pasokan yang sudah dibuat dihitung sekali, sejak masih draf. Transfer yang lewat tanggal masuk ke periode berjalan dan bisa dibuka dari tandanya. Pratinjau menyebut barang yang sudah dipesan dan menyusul.
+- **Data baru:** satu tabel izin pemasok dan satu pengaturan. Tidak ada migrasi.
+- **Hasil tes:** di database bersih, tes `clickerp_pi_sourcing`, `clickerp_mrp_mps`, `clickerp_pi_core`, `clickerp_pi_pricing`, `clickerp_sale_control`, `clickerp_purchase_match`, `clickerp_landed_cost`, dan `clickerp_help` lulus. Di `clickerp_quotation` dan `clickerp_roles` ada empat tes yang gagal, dan keempatnya juga gagal pada kode sebelum perubahan ini: `test_11_old_payment_does_not_confirm`, `test_duplicate_order_is_still_held_for_finance`, `test_02_general_settings_open_the_full_page`, dan `test_03_special_settings_keep_their_own_menu`.
+- **Dicoba di layar** di salinan data simulasi sebagai staf pembelian, manajer pembelian, dan manajer produksi: peringatan di order, menangguhkan pemasok, meminta dan memberi izin, jadwal induk, daftar transfer terlambat, dan pratinjaunya.
+- **Belum diuji:** gudang dengan pengiriman bertahap di layar, dan impor order lewat berkas.
+- **Setelah dipasang:** usulan jadwal induk bisa berubah karena transfer terlambat ikut dihitung. Tinjau dulu sebelum membuat pasokan.
+- **Pemasangan:** `-u clickerp_pi_sourcing,clickerp_mrp_mps,clickerp_help`, lalu mulai ulang server.
+
 # PR_TERAKHIR — Slip ganda, slip yang perlu dikoreksi, dan THR
 
 - **Pay Run Baru (`clickerp_payroll`)** menyebut pay run yang sudah ada di periode itu, melewati karyawan yang sudah punya slip, dan meminta alasan untuk slip tambahan.
