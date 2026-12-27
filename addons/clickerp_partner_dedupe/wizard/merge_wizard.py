@@ -169,7 +169,8 @@ class PartnerSafeMergeWizard(models.TransientModel):
             else:
                 old.write({'partner_id': survivor.id})
         # 3) baris kandidat yang menyentuh loser dilepas dulu agar pemindah FK tidak bentrok dengan CHECK/UNIQUE
-        pair_candidate = self.candidate_id.sudo()
+        pair = self.candidate_id.sudo().exists()
+        score, reasons = pair.score or 1.0, pair.matched_reasons or 'manual'    # dibaca sekarang: barisnya ikut dilepas
         Candidate.search(['|', ('partner_a_id', '=', loser.id), ('partner_b_id', '=', loser.id)]).unlink()
         # 4) pemindah FK generik bawaan Odoo (ORM-aware, aman unik) — TANPA langkah hapusnya
         W = env['base.partner.merge.automatic.wizard'].sudo()
@@ -189,8 +190,8 @@ class PartnerSafeMergeWizard(models.TransientModel):
         # 6) status kandidat + jejak + chatter
         a, b = Candidate._canonical(survivor.id, loser.id)
         Candidate.create({'partner_a_id': a, 'partner_b_id': b, 'status': 'merged', 'reviewed_by': env.user.id,
-                          'reviewed_at': fields.Datetime.now(), 'score': pair_candidate.score or 1.0,
-                          'matched_reasons': pair_candidate.matched_reasons or 'manual'})
+                          'reviewed_at': fields.Datetime.now(), 'score': score,
+                          'matched_reasons': reasons})
         log.write({'fields_json': json.dumps(sorted(take)), 'counts_json': json.dumps(counts)})
         labels = Log._relation_labels()
         rows = Markup('').join(Markup('<li>%s: %s</li>') % (labels.get(k, k), v) for k, v in counts.items() if v)

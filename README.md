@@ -22,6 +22,7 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 
 | Waktu | Yang baru |
 |:---|:---|
+| 28 Desember 2026, 06.54 WIB | **Dua puluh panduan baru, dari aset tetap sampai server mati.** Tutup tahun, lapor PPh, kontrak yang habis, surat peringatan, dan permintaan auditor kini ada langkahnya. Kontak ganda juga bisa digabung dari daftarnya. [Panduan](docs/modul/fondasi.md) |
 | 28 Desember 2026, 05.50 WIB | **Pengiriman dan uang muka yang lebih aman.** Gudang melihat ekspedisi dan uang muka yang belum masuk, uang pesanan yang batal sampai ke Keuangan, kelebihan bayar tersimpan sekali klik, dan sepuluh panduan baru. [Panduan](docs/modul/penjualan-layanan.md#kendali-penjualan) |
 | 28 Desember 2026, 04.38 WIB | **Alat pelanggan diingatkan sebelum jatuh tempo kalibrasi.** Daftarnya terisi dari pengiriman, penawarannya dibuat sekali klik, dan hasilnya terbit per nomor seri dengan penerbit orang kedua. [Panduan](docs/modul/penjualan-layanan.md#kalibrasi-alat-pelanggan) |
 | 28 Desember 2026, 03.11 WIB | **Pekerjaan harian yang lebih lancar.** Gudang meminta penawaran perbaikan langsung ke sales, PO yang sama ditahan walau tanda bacanya beda, dan lampiran lama bisa dikumpulkan ke foldernya. [Panduan](docs/modul/penjualan-layanan.md#perbaikan-dari-tiket) |
@@ -31,7 +32,6 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 | 27 Desember 2026, 21.23 WIB | **Dari pemasok sampai sales tanpa ketik ulang.** Kutipan langsung menjadi permintaan pembelian, dan sales dikabari saat barangnya mundur atau harga belinya naik. [Panduan](docs/modul/penjualan-layanan.md#barang-mundur-dan-modal-naik) |
 | 27 Desember 2026, 20.12 WIB | **Perubahan sampai ke orang yang tepat.** Shift yang berubah dikabarkan ke orangnya, teknisi dan sales mendapat aktivitasnya, dan jadwal yang bentrok terlihat sebelum disimpan. [Panduan](docs/modul/produktivitas.md#planning) |
 | 27 Desember 2026, 19.37 WIB | **Permintaan dari situs langsung masuk CRM.** Formulir Hubungi Kami membuat peluang dengan penanggung jawabnya, dan perubahan lewat AI bisa ditelusuri dari log sampai dokumennya. [Panduan](docs/modul/penjualan-layanan.md#permintaan-dari-situs) |
-| 27 Desember 2026, 19.04 WIB | **Penagihan yang lebih terarah.** Penunggak terlama tampil paling atas, faktur yang dipersoalkan bisa ditunda, dan pengingat yang sama tidak terkirim dua kali. [Panduan](docs/modul/keuangan.md#tindak-lanjut-piutang) |
 
 **[Lihat semua pembaruan →](CHANGELOG.md)**
 

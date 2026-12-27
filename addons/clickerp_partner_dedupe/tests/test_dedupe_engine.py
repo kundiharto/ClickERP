@@ -196,6 +196,19 @@ class TestDedupeEngine(TransactionCase):
         self.assertIn(survivor.id, self.ids(res))
         self.assertNotIn(loser.id, self.ids(res))  # loser terarsip tidak jadi kandidat
 
+    def test_merge_from_the_candidate_list(self):
+        """Tombol di daftar duplikat: baris pasangannya sendiri ikut dilepas saat digabung, tetapi alasannya harus tetap tercatat."""
+        a, b = self.company('PT Daftar Satu', phone='021-6670001'), self.company('PT Daftar Dua', phone='021-6670002')
+        Candidate = self.env['partner.duplicate.candidate']
+        pair = Candidate.create({'partner_a_id': a.id, 'partner_b_id': b.id, 'score': 0.72, 'matched_reasons': 'name'})
+        wiz = self.env['partner.safe.merge.wizard'].browse(pair.action_compare_merge()['res_id'])
+        wiz.confirm = True
+        wiz.action_merge()
+        loser = (a | b) - wiz.survivor_id
+        self.assertFalse(loser.active)
+        merged = Candidate.search([('partner_a_id', '=', a.id), ('partner_b_id', '=', b.id)])
+        self.assertEqual((merged.status, merged.score, merged.matched_reasons), ('merged', 0.72, 'name'))
+
     def test_safe_merge_rollback_is_clean(self):
         survivor = self.company('PT Rollback A', phone='021-6660001')
         loser = self.company('PT Rollback B', phone='021-6660002')

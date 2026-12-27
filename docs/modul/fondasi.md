@@ -98,7 +98,7 @@ Bagian yang dipakai bersama oleh seluruh aplikasi. Asisten AI dibahas di [Penyed
 
 **Batasan**
 
-- Semua 136 kasus sudah ditulis. Empat di antaranya memakai jalan sementara karena fiturnya belum ada: sewa alat, kunjungan web yang berujung permintaan, pesangon, dan pencatatan pesaing. Batasnya ditulis di awal setiap panduan.
+- Semua 156 kasus sudah ditulis. Empat di antaranya memakai jalan sementara karena fiturnya belum ada: sewa alat, kunjungan web yang berujung permintaan, pesangon, dan pencatatan pesaing. Batasnya ditulis di awal setiap panduan.
 - Tautan ke layar yang dibuka di tab baru masih bisa memunculkan jendela konfirmasi berbahasa Inggris untuk beberapa layar. Klik biasa langsung membukanya.
 - Laporan dari pengguna belum bisa diberi status atau dibalas dari aplikasi.
 

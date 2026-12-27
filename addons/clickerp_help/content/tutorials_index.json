@@ -148,11 +148,32 @@
     "url": "https://kundiharto.github.io/ClickERP/aplikasi/faktur-dan-pembayaran/"
    }
   },
+  "base": {
+   "name": "Base",
+   "chapter": {
+    "title": "Administrasi sistem",
+    "url": "https://kundiharto.github.io/ClickERP/aplikasi/administrasi/"
+   }
+  },
+  "clickerp_account_asset": {
+   "name": "Aset Tetap dan Penyusutan",
+   "chapter": {
+    "title": "Aset, penyusutan, dan penangguhan",
+    "url": "https://kundiharto.github.io/ClickERP/aplikasi/aset-dan-penangguhan/"
+   }
+  },
   "clickerp_account_closing": {
    "name": "Penutupan Buku",
    "chapter": {
     "title": "Laporan keuangan dan tutup buku",
     "url": "https://kundiharto.github.io/ClickERP/aplikasi/laporan-dan-tutup-buku/"
+   }
+  },
+  "clickerp_account_deferred": {
+   "name": "Pendapatan dan Beban Ditangguhkan",
+   "chapter": {
+    "title": "Aset, penyusutan, dan penangguhan",
+    "url": "https://kundiharto.github.io/ClickERP/aplikasi/aset-dan-penangguhan/"
    }
   },
   "clickerp_account_followup": {
@@ -359,6 +380,13 @@
    "chapter": {
     "title": "Asisten AI dan rekomendasi",
     "url": "https://kundiharto.github.io/ClickERP/aplikasi/asisten-ai/"
+   }
+  },
+  "clickerp_invoice_ai": {
+   "name": "Digitalisasi Faktur dengan AI",
+   "chapter": {
+    "title": "Tagihan vendor dan pembayaran batch",
+    "url": "https://kundiharto.github.io/ClickERP/aplikasi/tagihan-vendor/"
    }
   },
   "clickerp_l10n_id_tax": {
@@ -744,6 +772,13 @@
    "chapter": {
     "title": "Manufaktur",
     "url": "https://kundiharto.github.io/ClickERP/aplikasi/manufaktur/"
+   }
+  },
+  "project": {
+   "name": "Project",
+   "chapter": {
+    "title": "Proyek dan daftar tugas",
+    "url": "https://kundiharto.github.io/ClickERP/aplikasi/proyek/"
    }
   },
   "purchase": {
@@ -3105,6 +3140,73 @@
    "searchable_text": "fin l1 04 faktur dp pelunasan dan nomor pajak dari coretax lupa ditagih pelunasannya menagih penuh diketik satu per tagih uang muka lalu sisanya setelah barang dikirim isi pajaknya sekaligus finance ar ap tax admin sales cs b2b industri seri e penjualan order keuangan akuntansi pelanggan indonesia impor clickerp sale control l10n id account kendali penagihan dikerjakan oleh akuntan dibantu yang menyiapkan draf fakturnya dipakai saat pesanan memakai atau barangnya sudah harus ada dikonfirmasi hasil akhir tertagih setiap ber ppn punya bentuk berkas untuk daftar nomornya baru diuji dengan contoh buatan pada pemakaian pertama coba dua dulu 50 nya lewat chat tanpa minggu kemudian ditulis menolak membayar menghitung ulang mutasi bank 1 buka pasang saringan belum 2 lihat isian serta 3 klik buat pilihan persentase angkanya terisi buang keluar di pesanannya periksa persentasenya draft estafet ke drafnya cocokkan nilainya konfirmasi kirim uangnya masuk help 02 bila mutasinya diimpor bayar pilih rekeningnya jurnal pembayaran gudang berubah menjadi diterima pita kuning pengirimannya hilang sendiri 4 lagi kali ini terpilih reguler mukanya muncul sebagai pengurang 5 bahwa totalnya tinggal 6 centang perlu tindakan unduh 7 unggah berkasnya terbit keluarannya xlsx csv 8 9 baca baris tidak tercentang dicentang jatuh tempo hari itu juga mengikuti termin sama masing sebesar berstatus pembayarannya dicocokkan bukan hanya bisa mengonfirmasi berhenti ditimpa masa tertutup diisi terjadi penyebab dilakukan dibuatkan batalkan ulangi langkah rekan dipegang lain minta pemiliknya kode transaksi npwp lengkap alasannya lengkapi kontaknya kolom dikenali judul kolomnya berbeda layar pilihannya diingat salah mengunggah bulan jumlah total sebelum ditutup l4 01"
   },
   {
+   "id": "FIN-L1-05",
+   "title": "Setor dan lapor PPh yang dipotong setiap bulan",
+   "summary": "Kumpulkan semua PPh yang dipotong bulan lalu, terbitkan buktinya, lalu siapkan rekap untuk setor dan lapor.",
+   "problem": "PPh sudah dipotong dari pemasok, tetapi terlambat disetor karena tidak ada yang mengumpulkannya.",
+   "primary_role": "finance",
+   "related_roles": [
+    "hr-ga",
+    "purchasing"
+   ],
+   "department": "Keuangan",
+   "level": "L1",
+   "category": "daily_ops",
+   "modules": [
+    "clickerp_l10n_id_tax"
+   ],
+   "tags": [
+    "pph 23",
+    "pph 4 ayat 2",
+    "setor pajak",
+    "lapor spt masa",
+    "bukti potong",
+    "rekap pph"
+   ],
+   "visibility": "role_restricted",
+   "required_permissions": [
+    "clickerp_l10n_id_tax.group_tax_user"
+   ],
+   "status": "verified",
+   "feature_status": "active",
+   "availability": "ready",
+   "review_state": "current",
+   "review_reasons": [],
+   "sandbox_anchor": "Bukti potong PPh bulan lalu, baik yang draf maupun yang sudah terbit.",
+   "last_verified_at": "2026-12-28",
+   "menu_paths": [
+    "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Bukti Potong PPh",
+    "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Laporan PPh"
+   ],
+   "deep_links": [
+    {
+     "label": "Buka Bukti Potong PPh",
+     "url": "/odoo/action-clickerp_l10n_id_tax.action_tax_withholding",
+     "required_permissions": [
+      "clickerp_l10n_id_tax.group_tax_user"
+     ],
+     "menu_xmlid": "clickerp_l10n_id_tax.menu_tax_withholding",
+     "action_xmlid": "clickerp_l10n_id_tax.action_tax_withholding"
+    },
+    {
+     "label": "Buka Laporan PPh",
+     "url": "/odoo/action-clickerp_l10n_id_tax.action_tax_report_wizard",
+     "required_permissions": [
+      "clickerp_l10n_id_tax.group_tax_user"
+     ],
+     "menu_xmlid": "clickerp_l10n_id_tax.menu_tax_report",
+     "action_xmlid": "clickerp_l10n_id_tax.action_tax_report_wizard"
+    }
+   ],
+   "friction": {
+    "friction_level": "smooth",
+    "current_step_count": 5,
+    "automation_potential": "partial",
+    "friction_refs": []
+   },
+   "searchable_text": "fin l1 05 setor dan lapor pph yang dipotong setiap bulan sudah dari pemasok tetapi terlambat disetor karena tidak ada mengumpulkannya kumpulkan semua lalu terbitkan buktinya siapkan rekap untuk finance ar ap tax hr ga purchasing sourcing 23 4 ayat 2 pajak spt masa bukti potong keuangan akuntansi indonesia laporan clickerp l10n id dikerjakan oleh akuntan memegang dibantu staf sdm 21 karyawan dipakai saat awal pemotongan sebelumnya harus tagihan jasa sewa diposting hasil akhir per jenis siap dilaporkan tujuh dua di antaranya masih draf satu dibuat hari terakhir hanya lima menanyakan potongnya dendanya baru datang beberapa kemudian 1 buka saring isi sampai dengan cetak mencetak mengubah data apa pun tiap periksa npwp objek pajaknya klik ambil daftar nyalakan sertakan sekali saja memastikan tertinggal 3 cocokkan totalnya saldo utang pembukuan buat kode billing laporkan coretax mentahnya bisa diambil ekspor xlsx atau csv sama 5 setelah nomor resminya terbit lewat impor kirim pdf ke estafet dihitung payroll masuk ini minta angkanya supaya bersama lahir tagihannya cara memotongnya bayar help l2 02 ikut kecuali anda memintanya batas dijaga aplikasi umumnya tanggal 15 20 berikutnya pastikan konsultan aturannya berubah bukan resmi sah adalah terjadi penyebab dilakukan beda jurnal manual ulang bandingkan barisnya sekarang mengirim tanyakan mana jangan memundurkan tanggalnya sendiri punya tarifnya berbeda dulu pilih sesuai sebelum diterbitkan terlanjur salah nilainya keliru batalkan betulkan jumlah rekapnya tersimpan folder bulannya"
+  },
+  {
    "id": "FIN-L2-01",
    "title": "Tagihan ber-PPN tanpa nomor Faktur Pajak: boleh dikreditkan atau tidak?",
    "summary": "Kenali tagihan ber-PPN yang belum punya nomor Faktur Pajak, isi nomor dan tanggalnya, lalu hitung ulang masa PPN-nya.",
@@ -3333,6 +3435,378 @@
     "friction_refs": []
    },
    "searchable_text": "fin l2 03 bayar banyak pemasok sekaligus lewat satu berkas bank puluhan transfer diketik per di situs dan nomor rekeningnya rawan salah kumpulkan pembayaran ke batch periksa rekening penerimanya lalu unggah berkasnya internet banking finance ar ap tax manajer direksi massal keuangan akuntansi vendor tagihan clickerp payment dikerjakan oleh akuntan yang menyiapkan dibantu menyetujui melepas transfernya dipakai saat ada jatuh tempo pada hari sama harus sudah direkam setiap hasil akhir berisi semua pembayarannya tercatat kamis tiga puluh dibayar nama jumlahnya 22 dua angka tertukar uangnya masuk orang lain pemasoknya menagih lagi 1 buka pilih direkonsiliasi 2 cocokkan jumlah dengan dalamnya 3 lihat format file jangan membuat akan klik metode untuk semuanya centang baru dibuat 4 tindakan buat 5 daftarnya 6 diterima anda 7 validasi nya menjadi dikirim bila kosong disebutkan belum 8 unduh estafet banyaknya lepaskan tidak mengirim uang adalah kembali setelah mutasi digabung melunasi help l3 01 mata berbeda dipisah hanya bisa supaya ditransfer kali selama penerima tanpa apa pun isi kontak lebih dari sendiri iso 20022 juga meminta perusahaan terkunci mengembalikannya draf administrator alasan pernyataan bahwa memproses persetujuan diwajibkan sebelum mengikuti aturan terjadi penyebab dilakukan ditolak atau kedua sisanya menolak formatnya sesuai minta dikembalikan isinya diubah hilang terhapus diunggah ulang ekspor pastikan lama sempat gagal berhasil tutup mengunggah seluruh saja diperbaiki tiba berubah jadi penipuan telepon kenal mengubahnya baris punya dicocokkan"
+  },
+  {
+   "id": "FIN-L2-04",
+   "title": "Aset tetap dari dibeli, disusutkan, sampai dijual atau hilang",
+   "summary": "Catat laptop, kendaraan, dan alat kerja sebagai aset, susutkan tiap bulan, lalu lepaskan dengan benar saat dijual atau rusak.",
+   "problem": "Laptop dan kendaraan dicatat sebagai biaya sekaligus, lalu tidak ada yang tahu barangnya masih ada atau tidak.",
+   "primary_role": "finance",
+   "related_roles": [
+    "manajer-direksi"
+   ],
+   "department": "Keuangan",
+   "level": "L2",
+   "category": "variation",
+   "modules": [
+    "clickerp_account_asset",
+    "account"
+   ],
+   "tags": [
+    "aset tetap",
+    "penyusutan",
+    "jual aset",
+    "aset hilang",
+    "aset rusak",
+    "inventaris kantor"
+   ],
+   "visibility": "role_restricted",
+   "required_permissions": [
+    "account.group_account_readonly"
+   ],
+   "status": "verified",
+   "feature_status": "active",
+   "availability": "ready",
+   "review_state": "current",
+   "review_reasons": [],
+   "sandbox_anchor": "Tagihan pemasok untuk barang yang dipakai sendiri, bukan untuk dijual.",
+   "last_verified_at": "2026-12-28",
+   "menu_paths": [
+    "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan",
+    "Keuangan & Akuntansi ▸ Tinjauan ▸ Kontrol ▸ Item Jurnal",
+    "Keuangan & Akuntansi ▸ Akuntansi ▸ Aset",
+    "Keuangan & Akuntansi ▸ Konfigurasi ▸ Akuntansi ▸ Model Penyusutan"
+   ],
+   "deep_links": [
+    {
+     "label": "Buka Tagihan",
+     "url": "/odoo/vendor-bills",
+     "required_permissions": [
+      "account.group_account_invoice",
+      "account.group_account_readonly"
+     ],
+     "menu_xmlid": "account.menu_action_move_in_invoice_type",
+     "action_xmlid": "account.action_move_in_invoice"
+    },
+    {
+     "label": "Buka Item Jurnal",
+     "url": "/odoo/items",
+     "required_permissions": [
+      "account.group_account_readonly"
+     ],
+     "menu_xmlid": "account.menu_action_account_moves_all",
+     "action_xmlid": "account.action_account_moves_all"
+    },
+    {
+     "label": "Buka Aset",
+     "url": "/odoo/action-clickerp_account_asset.action_account_asset",
+     "required_permissions": [
+      "account.group_account_readonly"
+     ],
+     "menu_xmlid": "clickerp_account_asset.menu_account_asset",
+     "action_xmlid": "clickerp_account_asset.action_account_asset"
+    },
+    {
+     "label": "Buka Model Penyusutan",
+     "url": "/odoo/action-clickerp_account_asset.action_account_asset_model",
+     "required_permissions": [
+      "account.group_account_manager"
+     ],
+     "menu_xmlid": "clickerp_account_asset.menu_account_asset_model",
+     "action_xmlid": "clickerp_account_asset.action_account_asset_model"
+    }
+   ],
+   "friction": {
+    "friction_level": "moderate",
+    "current_step_count": 8,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-AST-01"
+    ]
+   },
+   "searchable_text": "fin l2 04 aset tetap dari dibeli disusutkan sampai dijual atau hilang laptop dan kendaraan dicatat sebagai biaya sekaligus lalu tidak ada yang tahu barangnya masih catat alat kerja susutkan tiap bulan lepaskan dengan benar saat rusak finance ar ap tax manajer direksi penyusutan jual inventaris kantor keuangan akuntansi vendor tagihan tinjauan kontrol item jurnal konfigurasi model clickerp account asset penagihan dikerjakan oleh akuntan dibantu menyiapkan dipakai perusahaan membeli barang lebih setahun harus sudah pembeliannya masa manfaat disepakati hasil akhir nilai asetnya turun pelepasannya tercatat beserta untung ruginya mobil operasional harganya masuk itu sehingga labanya anjlok dua tahun kemudian mobilnya uangnya pendapatan sementara tertulis di daftar seseorang 1 buka lihat kolom statusnya 2 centang satu baris menu tindakan memuat buat berhenti sebelum mengklik bila ingin menambah data siapkan sekali saja membuat untuk golongan misalnya peralatan isinya metode akun beban jurnalnya posting tagihannya seperti biasa pilih barisnya bukan 3 cari nomor klik barunya berstatus draf 4 periksa tanggal mulainya hitung melihat jadwalnya 5 konfirmasi 6 jatuh tempo diposting sendiri hari apakah tertinggal 7 faktur penjualannya lepas fakturnya 8 dibuang isi kerugiannya estafet ke bagian umum sebutkan nama supaya ikut diberi label dipegang karyawan juga karyawannya bisa dikonfirmasi tanpa mengisinya belum menahan penutupan tutup buku help l4 sisa nilainya dihitung dilepas selisihnya harga menjadi rugi menurut pajak berbeda pembukuan panduan ini hanya mencakup tanyakan tarif pajaknya konsultan anda terjadi penyebab dilakukan ditolak karena kosong dipilih dibuat modelnya terlanjur keliru minta memindahkannya entri penjualan menjual memakai kembalikan ganti akunnya lagi sedang direnovasi jeda lanjutkan manfaatnya ternyata salah baru ketahuan setelah berjalan ubah berubah setiap tampil"
+  },
+  {
+   "id": "FIN-L2-05",
+   "title": "Biaya dibayar di muka: sewa, asuransi, dan langganan setahun",
+   "summary": "Bayar setahun sekali, tetapi biayanya dibagi rata tiap bulan tanpa menghitung dan menjurnal sendiri.",
+   "problem": "Sewa setahun masuk semua ke biaya satu bulan, sehingga laba bulan itu tampak jatuh.",
+   "primary_role": "finance",
+   "related_roles": [
+    "manajer-direksi"
+   ],
+   "department": "Keuangan",
+   "level": "L2",
+   "category": "variation",
+   "modules": [
+    "clickerp_account_deferred",
+    "account"
+   ],
+   "tags": [
+    "dibayar di muka",
+    "prepaid",
+    "sewa",
+    "asuransi",
+    "langganan tahunan",
+    "amortisasi"
+   ],
+   "visibility": "role_restricted",
+   "required_permissions": [
+    "account.group_account_invoice",
+    "account.group_account_readonly"
+   ],
+   "status": "verified",
+   "feature_status": "active",
+   "availability": "ready",
+   "review_state": "current",
+   "review_reasons": [],
+   "sandbox_anchor": "Tagihan pemasok berstatus draf untuk jasa yang berlaku beberapa bulan.",
+   "last_verified_at": "2026-12-28",
+   "menu_paths": [
+    "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan",
+    "Keuangan & Akuntansi ▸ Laporan ▸ Manajemen ▸ Beban Dibayar di Muka"
+   ],
+   "deep_links": [
+    {
+     "label": "Buka Tagihan",
+     "url": "/odoo/vendor-bills",
+     "required_permissions": [
+      "account.group_account_invoice",
+      "account.group_account_readonly"
+     ],
+     "menu_xmlid": "account.menu_action_move_in_invoice_type",
+     "action_xmlid": "account.action_move_in_invoice"
+    },
+    {
+     "label": "Buka Beban Dibayar di Muka",
+     "url": "/odoo/action-clickerp_account_deferred.action_report_deferred_expense",
+     "required_permissions": [
+      "account.group_account_invoice",
+      "account.group_account_readonly"
+     ],
+     "menu_xmlid": "clickerp_account_deferred.menu_report_deferred_expense",
+     "action_xmlid": "clickerp_account_deferred.action_report_deferred_expense"
+    }
+   ],
+   "friction": {
+    "friction_level": "smooth",
+    "current_step_count": 5,
+    "automation_potential": "none",
+    "friction_refs": []
+   },
+   "searchable_text": "fin l2 05 biaya dibayar di muka sewa asuransi dan langganan setahun masuk semua ke satu bulan sehingga laba itu tampak jatuh bayar sekali tetapi biayanya dibagi rata tiap tanpa menghitung menjurnal sendiri finance ar ap tax manajer direksi prepaid tahunan amortisasi keuangan akuntansi vendor tagihan laporan manajemen beban clickerp account deferred pendapatan ditangguhkan penagihan dikerjakan oleh akuntan dipakai saat tagihannya mencakup lebih dari misalnya domain atau lisensi yang harus sudah ada pemasok beserta masa berlakunya hasil akhir tercatat sesuai kantor januari rugi besar sebelas berikutnya terlalu bagus lalu membuat jurnal pembagi catatan juli terlewat baru ketahuan tutup tahun 1 buka untuk melihat sedang berjalan 2 buat draf dengan baris tampilkan kolom mulai penangguhan ikon pengatur ujung kanan tabel 3 isi keduanya jangan diposting hapus drafnya setelah selesai mencoba catat akun sebenarnya barisnya bila kolomnya tidak munculkan klik konfirmasi entri pembaginya langsung dibuat memindahkan dimuka 4 seperti biasa jadwal pembayarannya memengaruhi pembagian 5 cocokkan sisanya menurut bukan tanggal bayarnya belum tiba tetap sampai tanggalnya kesalahan seharusnya masih menahan penutupan akunnya disiapkan pengaturan perusahaan jadi perlu dipilih kali terjadi penyebab dilakukan penangguhannya disembunyikan judul centang berlaku selama masanya ditutup reset draft lagi langganannya dihentikan tengah jalan mengembalikan minta nota kredit periksa terposting bersama nilainya kecil sebanding pekerjaannya biayakan sepakati batas seluruh ini hanya seperduabelas tampil"
+  },
+  {
+   "id": "FIN-L2-06",
+   "title": "Menagih instansi atau BUMN yang memungut PPN sendiri",
+   "summary": "Atur sekali di kontak pelanggan supaya fakturnya memakai kode transaksi yang benar dan PPN-nya tidak ikut ditagih.",
+   "problem": "Fakturnya menagih PPN yang tidak akan dibayar, sehingga piutangnya tersisa selamanya.",
+   "primary_role": "finance",
+   "related_roles": [
+    "sales-proyek",
+    "admin-sales-cs"
+   ],
+   "department": "Keuangan",
+   "level": "L2",
+   "category": "variation",
+   "modules": [
+    "account",
+    "clickerp_l10n_id_tax"
+   ],
+   "tags": [
+    "pemungut ppn",
+    "wapu",
+    "bendahara",
+    "bumn",
+    "kode transaksi 02",
+    "kode transaksi 03",
+    "instansi"
+   ],
+   "visibility": "role_restricted",
+   "required_permissions": [
+    "account.group_account_invoice"
+   ],
+   "status": "verified",
+   "feature_status": "active",
+   "availability": "ready",
+   "review_state": "current",
+   "review_reasons": [],
+   "sandbox_anchor": "Pelanggan instansi atau BUMN yang membayar tanpa PPN.",
+   "last_verified_at": "2026-12-28",
+   "menu_paths": [
+    "Kontak ▸ Kontak",
+    "Keuangan & Akuntansi ▸ Pelanggan ▸ Faktur",
+    "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Masa PPN"
+   ],
+   "deep_links": [
+    {
+     "label": "Buka Kontak",
+     "url": "/odoo/contacts",
+     "required_permissions": [
+      "base.group_partner_manager",
+      "base.group_user_regular"
+     ],
+     "menu_xmlid": "contacts.res_partner_menu_contacts",
+     "action_xmlid": "contacts.action_contacts"
+    },
+    {
+     "label": "Buka Faktur",
+     "url": "/odoo/customer-invoices",
+     "required_permissions": [
+      "account.group_account_invoice",
+      "account.group_account_readonly"
+     ],
+     "menu_xmlid": "account.menu_action_move_out_invoice_type",
+     "action_xmlid": "account.action_move_out_invoice"
+    },
+    {
+     "label": "Buka Masa PPN",
+     "url": "/odoo/action-clickerp_l10n_id_tax.action_tax_vat_period",
+     "required_permissions": [
+      "clickerp_l10n_id_tax.group_tax_user"
+     ],
+     "menu_xmlid": "clickerp_l10n_id_tax.menu_tax_vat_period",
+     "action_xmlid": "clickerp_l10n_id_tax.action_tax_vat_period"
+    }
+   ],
+   "friction": {
+    "friction_level": "moderate",
+    "current_step_count": 6,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-TAX-07"
+    ]
+   },
+   "searchable_text": "fin l2 06 menagih instansi atau bumn yang memungut ppn sendiri fakturnya tidak akan dibayar sehingga piutangnya tersisa selamanya atur sekali di kontak pelanggan supaya memakai kode transaksi benar dan nya ikut ditagih finance ar ap tax sales proyek admin cs pemungut wapu bendahara 02 03 keuangan akuntansi faktur pajak indonesia masa account clickerp l10n id penagihan dikerjakan oleh staf membuat dibantu memastikan status pelanggannya dipakai saat pemerintah badan lain harus sudah ada kepastian tertulis dari bahwa mereka jenisnya hasil akhir tagihannya tanpa pajaknya berkode rumah sakit daerah membayar tagihan karena menyetor itu pembukuan tampak kurang bayar setiap bulan bagian sisa pernah ditolak kodenya salah 1 buka satu perusahaan cari posisi fiskal tab purchase lalu 2 lihat pilihannya tinggalkan menyimpan tanyakan ke apakah sebagai apa perusahaannya isi dengan 3 juga keduanya wajib diisi mengubah 4 buat barisnya berganti menjadi versi totalnya 5 periksa transaksinya sebelum mengklik konfirmasi 6 pembayarannya masuk cocokkan nilai langsung lunas estafet petugas minta bukti setor simpan bersama tampil kolom dipungut pada mengikuti dua isian penawaran dibuat kontaknya diatur berubah difakturkan batas daftar peraturan bisa pastikan konsultan anda terjadi penyebab dilakukan masih menulis 04 hanya betulkan diposting total termasuk setelah pilih lagi draf ganti penuh ternyata bukan nilainya bawah jangan diterima kelebihan lewat nota kredit piutang sebesar terlanjur lama terbitkan ulang sama diminta"
+  },
+  {
+   "id": "FIN-L2-07",
+   "title": "Bayar DP ke pemasok lalu potongkan dari tagihan akhirnya",
+   "summary": "Uang muka ke pemasok tidak tercecer: tercatat saat dibayar, lalu mengurangi tagihan akhir.",
+   "problem": "DP sudah ditransfer, tetapi tagihan akhirnya tetap dibayar penuh.",
+   "primary_role": "finance",
+   "related_roles": [
+    "purchasing"
+   ],
+   "department": "Keuangan",
+   "level": "L2",
+   "category": "variation",
+   "modules": [
+    "account",
+    "purchase"
+   ],
+   "tags": [
+    "dp pemasok",
+    "uang muka",
+    "down payment",
+    "indent",
+    "pelunasan",
+    "faktur dp"
+   ],
+   "visibility": "role_restricted",
+   "required_permissions": [
+    "account.group_account_invoice"
+   ],
+   "status": "verified",
+   "feature_status": "active",
+   "availability": "ready",
+   "review_state": "current",
+   "review_reasons": [],
+   "sandbox_anchor": "Order pembelian yang pemasoknya meminta DP sebelum mengirim.",
+   "last_verified_at": "2026-12-28",
+   "menu_paths": [
+    "Keuangan & Akuntansi ▸ Vendor ▸ Pembayaran",
+    "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan"
+   ],
+   "deep_links": [
+    {
+     "label": "Buka Pembayaran Vendor",
+     "url": "/odoo/vendor-payments",
+     "required_permissions": [
+      "account.group_account_invoice",
+      "account.group_account_readonly"
+     ],
+     "menu_xmlid": "account.menu_action_account_payments_payable",
+     "action_xmlid": "account.action_account_payments_payable"
+    },
+    {
+     "label": "Buka Tagihan",
+     "url": "/odoo/vendor-bills",
+     "required_permissions": [
+      "account.group_account_invoice",
+      "account.group_account_readonly"
+     ],
+     "menu_xmlid": "account.menu_action_move_in_invoice_type",
+     "action_xmlid": "account.action_move_in_invoice"
+    }
+   ],
+   "friction": {
+    "friction_level": "moderate",
+    "current_step_count": 6,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-DP-04"
+    ]
+   },
+   "searchable_text": "fin l2 07 bayar dp ke pemasok lalu potongkan dari tagihan akhirnya sudah ditransfer tetapi tetap dibayar penuh uang muka tidak tercecer tercatat saat mengurangi akhir finance ar ap tax purchasing sourcing down payment indent pelunasan faktur keuangan akuntansi vendor pembayaran account purchase penagihan dikerjakan oleh akuntan dibantu staf pembelian yang meminta dan mengirim dokumennya dipakai sebelum barang dikirim harus ada order dikonfirmasi permintaan hasil hanya menyisakan benar belum untuk alat diindent uangnya hari itu juga dua bulan kemudian barangnya datang beserta orang mentransfer sedang cuti tagihannya 1 buka cari dikaitkan 2 satu lunas sama bila menganggur tampil tulisan debet di bawah totalnya tanyakan apakah nya disertai pajak jawabannya menentukan jalurnya tanpa baru pilih jenis kirim pemasoknya jumlahnya tulis nomor pembeliannya memo klik konfirmasi 3 catat tambah pada sisanya berkurang dengan 4 fakturnya sebagai baris akun ppn sesuai pajaknya 5 tambahkan bernilai minus sebesar seperti langkah menjadi sisa 6 estafet kabari bahwa tanggalnya supaya mulai memproses bukan biaya stok nilainya duduk sampai ditagih dikreditkan karena minusnya wajib memakai kali mengaitkan langsung bisa dilakukan peran cara atas terjadi penyebab buat menghasilkan nilai nol diterima wajar salah jalur pembayarannya berbeda atau lain periksa total selisih isi pesanannya dibatalkan setelah gagal memenuhi minta pengembalian masuknya nama cocokkan tertulis lama masih"
+  },
+  {
+   "id": "FIN-L2-08",
+   "title": "Tagihan PDF dibaca otomatis supaya tidak diketik ulang",
+   "summary": "Unggah PDF dari pemasok, biarkan nomor dan tanggalnya terisi, lalu periksa sebelum dikonfirmasi.",
+   "problem": "Nomor, tanggal, dan jatuh tempo diketik ulang dari PDF, dan satu angka yang salah baru ketahuan saat ditagih.",
+   "primary_role": "finance",
+   "related_roles": [
+    "purchasing"
+   ],
+   "department": "Keuangan",
+   "level": "L2",
+   "category": "variation",
+   "modules": [
+    "account",
+    "clickerp_invoice_ai"
+   ],
+   "tags": [
+    "pdf",
+    "baca otomatis",
+    "ocr",
+    "digitalisasi",
+    "unggah tagihan",
+    "ketik ulang"
+   ],
+   "visibility": "role_restricted",
+   "required_permissions": [
+    "account.group_account_invoice"
+   ],
+   "status": "verified",
+   "feature_status": "partial",
+   "availability": "ready",
+   "review_state": "current",
+   "review_reasons": [],
+   "sandbox_anchor": "Satu PDF tagihan yang teksnya bisa disorot dengan kursor.",
+   "last_verified_at": "2026-12-28",
+   "menu_paths": [
+    "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan"
+   ],
+   "deep_links": [
+    {
+     "label": "Buka Tagihan",
+     "url": "/odoo/vendor-bills",
+     "required_permissions": [
+      "account.group_account_invoice",
+      "account.group_account_readonly"
+     ],
+     "menu_xmlid": "account.menu_action_move_in_invoice_type",
+     "action_xmlid": "account.action_move_in_invoice"
+    }
+   ],
+   "friction": {
+    "friction_level": "smooth",
+    "current_step_count": 5,
+    "automation_potential": "partial",
+    "friction_refs": []
+   },
+   "searchable_text": "fin l2 08 tagihan pdf dibaca otomatis supaya tidak diketik ulang nomor tanggal dan jatuh tempo dari satu angka yang salah baru ketahuan saat ditagih unggah pemasok biarkan tanggalnya terisi lalu periksa sebelum dikonfirmasi finance ar ap tax purchasing sourcing baca ocr digitalisasi ketik keuangan akuntansi vendor account clickerp invoice ai penagihan faktur dengan dikerjakan oleh akuntan atau staf dibantu administrator menyalakannya sekali dipakai datang sebagai harus sudah ada dokumen di pengaturan dimatikan hasil akhir draf sebagian isinya diperiksa tiap minggu puluhan kotak masuk semuanya per tertukar angkanya menagih lagi bisa menemukannya sistem 1 ambil teksnya disorot disalin 2 buka seret itu ke daftarnya terbentuk sampingnya 3 hapus drafnya setelah selesai mencoba awal membuka memeriksa pilih manual atas permintaan anda menentukan kapan nya daftar klik ditemukan langsung 4 bandingkan isi sendiri masih kosong terutama belum terdaftar rincian barangnya 5 lanjutkan seperti biasa kaitkan order pembeliannya ikuti mencocokkan barang help l1 01 bacanya hanya mengisi layarnya menyebut isian mana dicocokkan diposting bila penyedia perusahaan aktif dokumennya dikirim sana tanpa berteks server foto pindai disetel kembar tetap diperingatkan nomornya jadi pastikan benar terjadi penyebab dilakukan muncul pesan dinonaktifkan pilihannya jangan minta langkah pemasoknya namanya kontak buat kontaknya dulu punya teks mengirim aslinya barisnya tabel terbaca pembelian bukan bulan hari luar menulis lebih betulkan selalu negeri layar sama persis temponya terlampir tagihannya"
   },
   {
    "id": "FIN-L3-01",
@@ -3674,6 +4148,87 @@
    "searchable_text": "fin l3 05 transfer masuk tanpa keterangan atau lebih dari tagihannya uang pelanggan mengendap nama sementara pelanggannya terus ditagih cari pemilik uangnya menebak dan simpan kelebihannya atas yang benar finance ar ap tax sales b2b industri admin cs tidak dikenal bayar kelebihan kredit mutasi bank keuangan akuntansi transaksi rekonsiliasi faktur clickerp reconcile account penagihan dikerjakan oleh akuntan dibantu penjualan untuk mengenali pengirimnya dipakai saat ada jelas pemiliknya jumlahnya melebihi harus sudah diimpor hasil akhir setiap rupiah tercatat bisa lagi setoran tunai rp 1 5 juta karena bulan dekat dicatat sebagai pendapatan lain fakturnya lewat jatuh tempo ia dua kali lalu mengirim foto bukti setornya dengan kesal buka pilih rekeningnya 2 klik di satu baris lihat saran coba ketik kotak 3 tutup menekan validasi barisnya potongan nomor keterangannya bila ketemu biarkan terbuka jangan memilih akun estafet ke kirim tanggal jumlah mutasinya minta jawaban batas hari setelah tagihan 4 lunasi sisanya diikuti lunas itu tanyakan dikembalikan 6 lainnya tambah pada belum cocokkan dicocokkan tetap duduk rekening perantara jadi saldo banknya walau mengikuti kreditnya tampil berikutnya piutang layarnya meminta anda dulu menunggu perusahaan memakai buku bulanan sejak awal pencocokan dibatalkan kembali terjadi penyebab dilakukan tombol dipilih milik saja lama muncul dibukukan selisih tampilkan semua batalkan ulangi langkah hanya beberapa ratus membulatkan isi pembulatan sesuai kebijakan ternyata bukan gabungan ditawarkan mengaku sama memuat jam salah kita ditransfer balik disebut chat pengirim mengurusnya diketahui masih punya orang sedang mencarinya"
   },
   {
+   "id": "FIN-L3-06",
+   "title": "Pelanggan bangkrut atau menghilang: hapus piutang tak tertagih",
+   "summary": "Keluarkan piutang yang tidak akan dibayar dari daftar tagihan, dengan persetujuan dan bukti yang bisa ditelusuri.",
+   "problem": "Piutang yang mustahil tertagih tetap dihitung sebagai harta, dan terus ditagih tiap bulan.",
+   "primary_role": "finance",
+   "related_roles": [
+    "manajer-direksi",
+    "sales-b2b"
+   ],
+   "department": "Keuangan",
+   "level": "L3",
+   "category": "edge_case",
+   "modules": [
+    "account",
+    "clickerp_account_reports"
+   ],
+   "tags": [
+    "piutang tak tertagih",
+    "hapus buku",
+    "write off",
+    "pelanggan bangkrut",
+    "macet"
+   ],
+   "visibility": "role_restricted",
+   "required_permissions": [
+    "account.group_account_readonly"
+   ],
+   "status": "verified",
+   "feature_status": "active",
+   "availability": "ready",
+   "review_state": "current",
+   "review_reasons": [],
+   "sandbox_anchor": "Faktur yang sudah lewat jatuh tempo lebih dari setahun di Umur Piutang.",
+   "last_verified_at": "2026-12-28",
+   "menu_paths": [
+    "Keuangan & Akuntansi ▸ Laporan ▸ Laporan Partner ▸ Umur Piutang",
+    "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Entri Jurnal",
+    "Keuangan & Akuntansi ▸ Pelanggan ▸ Faktur"
+   ],
+   "deep_links": [
+    {
+     "label": "Buka Umur Piutang",
+     "url": "/odoo/action-clickerp_account_reports.action_report_aged_receivable",
+     "required_permissions": [
+      "account.group_account_invoice",
+      "account.group_account_readonly"
+     ],
+     "menu_xmlid": "clickerp_account_reports.menu_report_aged_receivable",
+     "action_xmlid": "clickerp_account_reports.action_report_aged_receivable"
+    },
+    {
+     "label": "Buka Entri Jurnal",
+     "url": "/odoo/entries",
+     "required_permissions": [
+      "account.group_account_readonly"
+     ],
+     "menu_xmlid": "account.menu_action_move_journal_line_form",
+     "action_xmlid": "account.action_move_journal_line"
+    },
+    {
+     "label": "Buka Faktur",
+     "url": "/odoo/customer-invoices",
+     "required_permissions": [
+      "account.group_account_invoice",
+      "account.group_account_readonly"
+     ],
+     "menu_xmlid": "account.menu_action_move_out_invoice_type",
+     "action_xmlid": "account.action_move_out_invoice"
+    }
+   ],
+   "friction": {
+    "friction_level": "moderate",
+    "current_step_count": 7,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-BAD-01"
+    ]
+   },
+   "searchable_text": "fin l3 06 pelanggan bangkrut atau menghilang hapus piutang tak tertagih yang mustahil tetap dihitung sebagai harta dan terus ditagih tiap bulan keluarkan tidak akan dibayar dari daftar tagihan dengan persetujuan bukti bisa ditelusuri finance ar ap tax manajer direksi sales b2b industri buku write off macet keuangan akuntansi laporan partner umur transaksi entri jurnal faktur account clickerp reports penagihan dikerjakan oleh akuntan dibantu direktur pemilik memutuskan dipakai saat tutup pailit dihubungi setelah berkali kali harus sudah ada riwayat keputusan tertulis untuk menghapusnya hasil akhir fakturnya lunas lewat penghapusan kerugiannya tercatat seorang menutup usahanya tahun lalu masih tampil di setiap orang meneleponnya neraca itu dianggap uang datang 1 buka urutkan paling lama 2 pilih satu baca penagihannya perlu membuat apa pun latihan ini kumpulkan buktinya surat peringatan keterangan bahwa pelanggannya minta lampirkan estafet ke pimpinan sertakan jumlahnya saja dicoba 3 tentukan akun bebannya bersama bila belum khusus dibuatkan sekali supaya tercampur beban lain 4 baru baris pertama debit kedua kredit dagang nama keputusannya konfirmasi 5 klik tambah pada bawah totalnya menjadi 6 tulis catatan lunasnya karena dihapus bukan 7 beri tahu penjualan diberi termin lagi wajib diisi tanpa kreditnya muncul jangan memakai nota berarti penjualannya dibatalkan ppn nya ikut berubah tentu boleh dikurangkan pajak syarat dilaporkan tanyakan konsultan anda sebelum termasuk soal disetor pisahkan mencatat menagih menghapus sendiri terjadi penyebab dilakukan kosong berbeda balikkan entrinya buat sama persis ternyata membayar berjalan batalkan pengaitan cocokkan uangnya bermasalah hanya sebagian sepakat separuh terima pembayarannya dulu sisanya terlambat benar ikuti bertingkat help l4 02 tertulisnya terlampir"
+  },
+  {
    "id": "FIN-L4-01",
    "title": "Tutup Masa PPN tanpa ada faktur bermasalah yang terlewat",
    "summary": "Lengkapi nomor Faktur Pajak dan NPWP lebih dulu, lalu tutup masanya setelah daftar masalahnya kosong.",
@@ -3878,6 +4433,68 @@
     ]
    },
    "searchable_text": "fin l4 03 tahan pembayaran tagihan yang tidak cocok sampai ada pengecualian dengan harga lebih tinggi dari order tetap lolos dibayar cari penyebab ditahan betulkan sumbernya dan minta hanya bila memang harus finance ar ap tax purchasing sourcing manajer direksi vendor pencocokan selisih keuangan akuntansi persetujuan untuk ditinjau clickerp purchase match approvals dikerjakan oleh akuntan mencatat dibantu pembelian urusan gudang jumlah diputuskan penyetuju ditunjuk dipakai saat bertanda hasil akhir tagihannya atau pengecualiannya tercatat beserta alasannya menagih baru padahal ordernya memakai lama selisihnya kecil per unit jadi curiga setelah uangnya sulit diminta kembali 1 pilih barangnya sudah diterima belum ditagih lalu buat 2 naikkan harganya 10 konfirmasi pita muncul 3 kembalikan ke draft pitanya hilang buka baca di kuning tab melihat barisnya cocokkan asli salah ketik klik reset 4 vendornya keliru nota kredit pengganti lengkap tunggu penerimaannya dicatat tahanannya lepas sendiri 5 terisi tambahkan mengapa itu estafet permintaannya membuka memeriksa memutuskan disetujui tombol bayar bisa dicocokkan tiga lain boleh lewat menurut batas diatur administrator bawaannya 0 rendah juga berbeda berlaku isi diubah sesudah pembayarannya lagi perlu ulang pengaju menyetujui tanpa contohnya listrik sewa periksa seperti ini bukti terjadi dilakukan menunggu tanyakan kepada penyetujunya jangan membuat beberapa dipilih semuanya gagal satu antaranya keluarkan disebut pesannya sisanya menyebut barang dua kali dobel semua sebelum membatalkan dagangan dibuat memilih batalkan pembeliannya diketahui bukan dibetulkan setiap punya alasan dibaca orang"
+  },
+  {
+   "id": "FIN-L4-04",
+   "title": "Tutup tahun buku tanpa ada yang tertinggal di draf",
+   "summary": "Periksa sepuluh hal sekaligus, bereskan yang merah, lalu kunci tahunnya supaya angkanya tidak berubah lagi.",
+   "problem": "Laporan tahunan yang sudah dikirim ke direksi dan pajak berubah karena masih ada dokumen lama yang diposting.",
+   "primary_role": "finance",
+   "related_roles": [
+    "manajer-direksi",
+    "hr-ga"
+   ],
+   "department": "Keuangan",
+   "level": "L4",
+   "category": "control_strategy",
+   "modules": [
+    "clickerp_account_closing",
+    "clickerp_account_asset",
+    "clickerp_account_deferred"
+   ],
+   "tags": [
+    "tutup tahun",
+    "tutup buku",
+    "entri penutup",
+    "kunci buku",
+    "akhir tahun",
+    "laba ditahan"
+   ],
+   "visibility": "role_restricted",
+   "required_permissions": [
+    "account.group_account_user"
+   ],
+   "status": "verified",
+   "feature_status": "active",
+   "availability": "ready",
+   "review_state": "current",
+   "review_reasons": [],
+   "sandbox_anchor": "Penutupan untuk tahun berjalan. Hasil periksanya tampil setelah mengklik Tinjau.",
+   "last_verified_at": "2026-12-28",
+   "menu_paths": [
+    "Keuangan & Akuntansi ▸ Tinjauan ▸ Penutupan Buku"
+   ],
+   "deep_links": [
+    {
+     "label": "Buka Penutupan Buku",
+     "url": "/odoo/action-clickerp_account_closing.action_closing",
+     "required_permissions": [
+      "account.group_account_manager",
+      "account.group_account_user"
+     ],
+     "menu_xmlid": "clickerp_account_closing.menu_closing",
+     "action_xmlid": "clickerp_account_closing.action_closing"
+    }
+   ],
+   "friction": {
+    "friction_level": "moderate",
+    "current_step_count": 7,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-CLS-02"
+    ]
+   },
+   "searchable_text": "fin l4 04 tutup tahun buku tanpa ada yang tertinggal di draf laporan tahunan sudah dikirim ke direksi dan pajak berubah karena masih dokumen lama diposting periksa sepuluh hal sekaligus bereskan merah lalu kunci tahunnya supaya angkanya tidak lagi finance ar ap tax manajer hr ga entri penutup akhir laba ditahan keuangan akuntansi tinjauan penutupan clickerp account closing asset deferred aset tetap penyusutan pendapatan beban ditangguhkan dikerjakan oleh akuntan menyiapkan dibantu mengesahkan mengunci dipakai saat januari setelah bulan desember harus mutasi bank stok tagihan beres hasil bukunya terkunci labanya berpindah setahun seminggu kemudian seseorang memposting bertanggal november tahu angka mana benar spt diisi 1 buka baru pilih berjalan klik tinjau 2 baca daftar pemeriksaannya bertanda galat dibereskan peringatan cukup ditinjau 3 berhenti situ meninjau mengubah pembukuan selesaikan dulu help e2e 01 semua tiga paling sering posting atau hapus belum lihat l2 biaya dibayar muka 05 4 juga peringatannya misalnya piutang utang sangat ulang sampai galatnya habis estafet dari sini hanya administrator bisa melanjutkan 5 validasi buat entrinya 31 6 itu akun ditahannya sendiri langkah ini terlupa 7 cetak neraca rugi simpan ditolak selama menahan menolak terlambat datang dicatat berikutnya kembali tersedia untuk jejaknya tersimpan pakai bila laporannya memang dikoreksi koreksi fiskal dihitung serahkan konsultan anda terjadi penyebab dilakukan tombol tampak peran bukan tampil sebagai penutupnya auditor meminta dikunci ditemukan belakangan mengklik mencatat koreksinya opname opnamenya sebelum nilainya ikut masuk pemeriksaan berstatus final"
   },
   {
    "id": "PUR-L1-01",
@@ -5298,6 +5915,79 @@
    "searchable_text": "qck l2 01 siapkan titik pemeriksaan untuk kategori alat ukur tertentu tidak semua barang perlu diuji butuh uji bertoleransi sedangkan aksesori cukup dilihat buat satu jenis dan pastikan produk yang kena sesuai agar ada lolos tanpa diperiksa teknisi qc kalibrasi gudang logistik produksi perakitan kontrol toleransi mutu penerimaan konfigurasi clickerp quality dikerjakan oleh manajer dibantu menjalankan ujinya menerima barangnya dipakai saat diukur lain harus sudah nilai acuan dari datasheet serta pembandingnya hasil akhir setiap itu tertahan sampai ukurnya masuk pressure gauge datang bersama lima puluh kabel kabelnya dihitung tetapi nya dibandingkan dengan hanya menanyakan lulus atau gagal mengklik setelah melihat bentuknya sebulan kemudian pelanggan mengembalikan pembacaannya meleset 1 buka lalu fisik kelengkapan nomor seri 2 baca daftar klik di atas formulirnya mana saja 3 bandingkan fungsi sebelum kirim perhatikan tipe operasi stok jangan mengubahnya baru beri judul menyebut misalnya tekanan 10 bar pilih pengukuran isi batas bawah satuan memeriksa order pengiriman bila tiap unit punya sendiri ganti cara menjadi lot 4 induknya bawahnya ikut 5 biarkan wajib tercentang tulis mengujinya petunjuk 6 jumlah tertulis ini berlaku kategorinya belum terpilih 7 coba sungguhan berikutnya pemeriksaannya muncul estafet ke tahu berapa toleransinya ia mengisi konfirmasi kabari bahwa akan supaya jadwal kirimnya memperhitungkan waktu luar bisa diluluskan menandainya menahan transfernya tombol validasi menyebutkan dilakukan induk mencakup memilih digital sebaliknya mengenai divalidasi walau disiapkan titiknya dibuat diklik membuat mengerjakan terjadi penyebab alatnya produknya dipilih memastikan tambahkan periksa terlanjur baut kosong juga memuat lebih pernah batasnya ditolak besar daripada angkanya bukan selisihnya 20 masih sekali per ikuti berisi berseri help l3 02 impor diterima tahan catat minta tindakan berasal dimaksud peringatan tampil memunculkan"
   },
   {
+   "id": "QCK-L2-02",
+   "title": "Proyek instalasi di lokasi pelanggan dari survei sampai serah terima",
+   "summary": "Satu proyek berisi semua tugas lintas bagian, dengan tenggat dan penanggung jawab yang jelas.",
+   "problem": "Alatnya sudah dikirim, tetapi teknisi, listrik di lokasi, dan berita acaranya belum disiapkan siapa pun.",
+   "primary_role": "teknisi-qc",
+   "related_roles": [
+    "sales-proyek",
+    "gudang",
+    "finance"
+   ],
+   "department": "Teknik & Layanan",
+   "level": "L2",
+   "category": "variation",
+   "modules": [
+    "project",
+    "clickerp_field_service"
+   ],
+   "tags": [
+    "instalasi",
+    "proyek",
+    "pemasangan",
+    "commissioning",
+    "berita acara",
+    "serah terima",
+    "pelatihan"
+   ],
+   "visibility": "role_restricted",
+   "required_permissions": [
+    "project.group_project_manager"
+   ],
+   "status": "verified",
+   "feature_status": "active",
+   "availability": "ready",
+   "review_state": "current",
+   "review_reasons": [],
+   "sandbox_anchor": "Proyek yang sudah punya tugas dan tanggal rencana.",
+   "last_verified_at": "2026-12-28",
+   "menu_paths": [
+    "Proyek ▸ Project",
+    "Layanan Lapangan ▸ Tugas"
+   ],
+   "deep_links": [
+    {
+     "label": "Buka Proyek",
+     "url": "/odoo/project",
+     "required_permissions": [
+      "project.group_project_manager",
+      "project.group_project_user"
+     ],
+     "menu_xmlid": "project.menu_projects",
+     "action_xmlid": "project.open_view_project_all"
+    },
+    {
+     "label": "Buka Tugas Lapangan",
+     "url": "/odoo/action-clickerp_field_service.action_fsm_task",
+     "required_permissions": [
+      "project.group_project_user"
+     ],
+     "menu_xmlid": "clickerp_field_service.menu_fsm_root",
+     "action_xmlid": "clickerp_field_service.action_fsm_task"
+    }
+   ],
+   "friction": {
+    "friction_level": "moderate",
+    "current_step_count": 7,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-PRJ-01"
+    ]
+   },
+   "searchable_text": "qck l2 02 proyek instalasi di lokasi pelanggan dari survei sampai serah terima alatnya sudah dikirim tetapi teknisi listrik dan berita acaranya belum disiapkan siapa pun satu berisi semua tugas lintas bagian dengan tenggat penanggung jawab yang jelas qc kalibrasi sales instansi gudang logistik finance ar ap tax pemasangan commissioning acara pelatihan project layanan lapangan clickerp field service dikerjakan oleh manajer dibantu penjualan keuangan sesuai tugasnya dipakai saat pesanan memuat uji coba atau harus ada dikonfirmasi narahubung hasil akhir alat terpasang ditandatangani tagihan akhirnya bisa keluar besar ke pabrik teknisinya datang ternyata stopkontaknya tidak kunjungannya diulang minggu depan baru diminta sebulan kemudian pelunasannya ikut tertahan 1 buka masuk salah punya perhatikan tahapnya dalam proses selesai 2 lihat tenggatnya cukup dibaca beri nama nomor isi tanggal rencananya lalu klik buat masing air meja akses siapkan kirim barang pasang pengguna estafet boleh diberikan lain ditugasi menemukannya pekerjaan saya 3 jangan mengirim sebelum tulis surveinya lengkap foto 4 untuk hari kunjungan sana timer material lembar kerja tanda tangan 5 mengklik mulai mengisi meminta tandai 6 unggah terakhirnya 7 kabari menagih hanya administrator membuat mengerjakan dalamnya tersambung otomatis karena itu pesanannya wajib memakai layar tersendiri supaya jam materialnya ditagih langkah lengkapnya help ads 03 terjadi penyebab dilakukan lokasinya siap ruangannya geser setelahnya juga menunda masih dikeluhkan keluhannya sebagai menandai proyeknya jawabnya kosong setiap mirip diketik ulang gandakan lama ganti tanggalnya terunggah dikabari pelunasan"
+  },
+  {
    "id": "QCK-L3-01",
    "title": "Barang impor gagal uji saat diterima: tahan, catat, minta tindakan",
    "summary": "Catat hasil ukur yang di luar toleransi, tahan barangnya di karantina, dan kawal keputusannya sampai pemasok menjawab.",
@@ -5850,6 +6540,78 @@
     "friction_refs": []
    },
    "searchable_text": "prd l2 01 catat nomor seri sensor dan unit jadi saat merakit bila bermasalah tim harus tahu mana yang memakainya pastikan terpasang sama dengan tercatat supaya memakai bisa ditemukan produksi perakitan teknisi qc kalibrasi gudang logistik rakit telusur shop floor komponen manufaktur operasi order clickerp mrp shopfloor stock inventaris dikerjakan oleh supervisor dibantu menyerahkan sensornya menguji unitnya dipakai panel atau punya sudah ada pelacakan menyala serta jadinya dilacak per hasil akhir setiap berapa pabrik mengumumkan satu itu di salah dari dua belas terkirim nomornya benar anda menghubungi pelanggan tidak membongkar kota 1 buka lalu selesai 2 baca tab itulah tempat pelacakannya 3 lihat kartunya jangan mengklik lot berlatih kartu pekerjaannya bagian tertulis dipesankan ambil cocokkan labelnya perlu dicatat terpakai sendiri produksinya ditutup 4 lain klik pindai dipasang simpan dilepas otomatis 5 kerjakan perakitannya seperti biasa 6 registrasi pada tulis baris untuk 7 tempel label sebelum pindah meja tutup estafet minta sesuai bukan sembarang tipe ke serahkan ujinya menyebut sistem memesankan begitu stoknya tersedia dipotong mengganti menambah menggantikan mencatat kali mengubah jumlahnya hanya stok diterima pengecualiannya manajer alasan alasannya kelebihan ditolak kebutuhannya lengkap lepas dulu keliru catatan boleh sekali tanpa membuatkan urut belum tentu terjadi penyebab dilakukan ternyata samping pesan memang lebih banyak opsi tambah ketik pilih mirip ditawarkan ulang penerimaannya mencatatnya lewat tetap lokasi masih memindahkannya pasang keluar dikirim lagi periksa disebut baru pertama lama muncul peringatan konsumsi jumlah berbeda kebutuhan misalnya ditambah perincian konfirmasi buang perbaiki barisnya telah ditetapkan sebelumnya kolom produknya administrator menyalakan mengatur ingin ini diumumkan ikuti lacak alat masuk kapan siapa serinya help gdg l3 02 berjumlah ditempel asing daftar"
+  },
+  {
+   "id": "PRD-L2-02",
+   "title": "Membuat resep (BOM) untuk produk rakitan baru",
+   "summary": "Daftar komponen yang benar sejak awal, supaya biaya, kebutuhan stok, dan order produksinya ikut benar.",
+   "problem": "Komponen yang lupa dicatat baru ketahuan saat merakit, dan biaya jualnya sudah terlanjur diberikan ke pelanggan.",
+   "primary_role": "produksi",
+   "related_roles": [
+    "purchasing",
+    "teknisi-qc"
+   ],
+   "department": "Teknik & Layanan",
+   "level": "L2",
+   "category": "variation",
+   "modules": [
+    "mrp",
+    "clickerp_plm"
+   ],
+   "tags": [
+    "bom",
+    "resep",
+    "komponen",
+    "produk rakitan",
+    "paket",
+    "biaya produksi"
+   ],
+   "visibility": "role_restricted",
+   "required_permissions": [
+    "mrp.group_mrp_manager"
+   ],
+   "status": "verified",
+   "feature_status": "active",
+   "availability": "ready",
+   "review_state": "current",
+   "review_reasons": [],
+   "sandbox_anchor": "BOM yang sudah ada, untuk melihat susunan dan biayanya.",
+   "last_verified_at": "2026-12-28",
+   "menu_paths": [
+    "Manufaktur ▸ Produk ▸ Daftar Kebutuhan Material (BOM)",
+    "Manufaktur ▸ Operasi ▸ Order Produksi"
+   ],
+   "deep_links": [
+    {
+     "label": "Buka BOM",
+     "url": "/odoo/boms",
+     "required_permissions": [
+      "clickerp_roles.group_business_view",
+      "mrp.group_mrp_manager",
+      "mrp.group_mrp_user"
+     ],
+     "menu_xmlid": "mrp.menu_mrp_bom_form_action",
+     "action_xmlid": "mrp.mrp_bom_form_action"
+    },
+    {
+     "label": "Buka Order Produksi",
+     "url": "/odoo/manufacturing",
+     "required_permissions": [
+      "clickerp_roles.group_business_view",
+      "mrp.group_mrp_manager",
+      "mrp.group_mrp_user"
+     ],
+     "menu_xmlid": "mrp.menu_mrp_production_action",
+     "action_xmlid": "mrp.mrp_production_action"
+    }
+   ],
+   "friction": {
+    "friction_level": "smooth",
+    "current_step_count": 7,
+    "automation_potential": "none",
+    "friction_refs": []
+   },
+   "searchable_text": "prd l2 02 membuat resep bom untuk produk rakitan baru komponen yang lupa dicatat ketahuan saat merakit dan biaya jualnya sudah terlanjur diberikan ke pelanggan daftar benar sejak awal supaya kebutuhan stok order produksinya ikut produksi perakitan purchasing sourcing teknisi qc kalibrasi paket manufaktur material operasi mrp clickerp plm perubahan teknik dikerjakan oleh manajer dibantu staf pembelian data barangnya dipakai perusahaan mulai menjual atau unit harus ada jadi semua komponennya terdaftar hasil akhir bisa langsung tim uji ditulis di kertas ketiga disadari kabel kotaknya tidak pernah dihitung harga ternyata lebih rendah dari biayanya 1 buka pilih satu lalu klik gambaran umum 2 lihat tiap satuan bawahnya ubah angka kuantitas atas melihat sepuluh tersimpan pastikan estafet belum dibuat lengkap dengan beli pemasoknya jadinya isi kecuali sekali rakit memang menghasilkan beberapa 3 jenisnya ini bila dirakit lewat set hanya dijual sepaket dikirim apa adanya 4 tab masukkan termasuk baut kotak label 5 waktu kerjanya perlu 6 periksa kabari angkanya penjualan sebelum harganya ditetapkan 7 buat dulu setelah rakitannya cocok daftarnya banyak sini memakai pokok tanpa nol supervisor resepnya mengubah dibuka berubah diedit mengganti berjalan pakai eco help l3 terjadi penyebab dilakukan produknya dipilih anda berhak membuatnya minta membuatkannya terlalu kecil pokoknya kosong cari nilainya melengkapinya menerima terpisah bukan ganti pesanan berikutnya bernomor seri pelacakannya diatur atur pertama ikuti mencatat nomor 01 bernilai percobaan tambahan barang luar"
   },
   {
    "id": "PRD-L3-01",
@@ -6665,6 +7427,65 @@
    "searchable_text": "itm l2 05 lampiran faktur dan karyawan terkumpul sendiri di folder berkas tersebar tiap transaksi harus dicari satu per saat pemeriksaan pesanan bisa masuk ke yang tepat salinannya hanya terbuka untuk orang boleh melihat data asalnya it digital markom finance ar ap tax hr ga arsip dokumen izin konfigurasi sentralisasi file minta clickerp documents dikerjakan oleh administrator tim dibantu keuangan sdm menentukan siapa membuka foldernya dipakai sudah ada daftar berhak setiap hasil akhir baru tersalin benar auditor meminta semua pemasok bulan maret berkasnya tetapi menempel 180 tagihan berbeda dua menghabiskan hari mengunduhnya 1 buka baca tujuan aturan 2 lalu layanan pelanggan lihat dari tugas mana 3 pilih tab berbagi akses jangan mengubahnya berlatih periksa arsipkan tidak pada legal ketiganya dibatasi lewat peran isi kolom sama lain luar itu misalnya atau staf tambahkan namanya beserta tanggal kedaluwarsa 4 coba dengan unggah ikon penjepit kertas sebuah cari tujuannya 5 seseorang mencarinya terlihat 6 belum gunakan mengunggahnya estafet kirim saja mereka konfirmasi tertulis orangnya bukan salinan mengikuti slip gaji juga apa pun pengecualiannya diunggah langsung karena batasi sebelum diubah pemiliknya editor subfolder induknya kecuali diatur jurnal dibuat otomatis disalin baik maupun pesan log catatan lebih lama aturannya klik kumpulkan baris menghapus transaksinya memindahkan sampah jenis punya terjadi penyebab dilakukan digandakan ia butuhkan perannya termasuk perbaiki masih lagi akun sementara lupa dicabut perlu seminggu menambahkan izinnya dicoba percobaan diperlukan dikumpulkan pemilik menyetujui"
   },
   {
+   "id": "ITM-L2-06",
+   "title": "Pelanggan minta berhenti dikirimi WhatsApp",
+   "summary": "Hormati permintaannya hari itu juga, bedakan antara promosi dan semua pesan, lalu simpan buktinya.",
+   "problem": "Pelanggan sudah minta berhenti lewat sales, tetapi promosi berikutnya tetap terkirim dan nomornya dilaporkan.",
+   "primary_role": "it-markom",
+   "related_roles": [
+    "sales-b2b",
+    "admin-sales-cs"
+   ],
+   "department": "Penjualan & Pemasaran",
+   "level": "L2",
+   "category": "variation",
+   "modules": [
+    "clickerp_wa_hub"
+   ],
+   "tags": [
+    "stop",
+    "berhenti berlangganan",
+    "opt out",
+    "blokir",
+    "jangan dihubungi",
+    "whatsapp"
+   ],
+   "visibility": "all_internal",
+   "required_permissions": [
+    "base.group_user"
+   ],
+   "status": "verified",
+   "feature_status": "active",
+   "availability": "ready",
+   "review_state": "current",
+   "review_reasons": [],
+   "sandbox_anchor": null,
+   "last_verified_at": "2026-12-28",
+   "menu_paths": [
+    "WhatsApp ▸ Permintaan STOP"
+   ],
+   "deep_links": [
+    {
+     "label": "Buka Permintaan STOP",
+     "url": "/odoo/action-clickerp_wa_hub.action_wa_preference",
+     "required_permissions": [
+      "clickerp_wa_hub.group_wa_manager"
+     ],
+     "menu_xmlid": "clickerp_wa_hub.menu_wa_preference",
+     "action_xmlid": "clickerp_wa_hub.action_wa_preference"
+    }
+   ],
+   "friction": {
+    "friction_level": "moderate",
+    "current_step_count": 5,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-WA-03"
+    ]
+   },
+   "searchable_text": "itm l2 06 pelanggan minta berhenti dikirimi whatsapp sudah lewat sales tetapi promosi berikutnya tetap terkirim dan nomornya dilaporkan hormati permintaannya hari itu juga bedakan antara semua pesan lalu simpan buktinya it digital markom b2b industri admin cs stop berlangganan opt out blokir jangan dihubungi permintaan clickerp wa hub omnicrm dikerjakan oleh pengelola dibantu atau yang menerima dipakai saat meminta tidak lagi harus ada nomor pelanggannya maksud hasil akhir tercatat dilarang bisa dikirim seorang menulis ke salesnya tolong kirim promo mengiakan minggu depannya masuk memblokir melaporkan beberapa laporan seperti membuat perusahaan dibatasi 1 buka baca kolom sumbernya dari balasan dicatat staf 2 klik baru untuk melihat isiannya keluar tanpa menyimpan tanyakan maksudnya dengan sopan diinginkan promosinya saja estafet jawaban daftarnya mengubahnya cari bila belum isi 3 hanya nyalakan penawaran tagihan info pengiriman 4 hubungi sama sekali setelah pakai email telepon urusan pesanannya 5 kabari bahwa sendiri tersambung larangan dicabut luar aplikasi dijaga hp pribadi mengirim jadi orangnya diberi tahu setiap perubahan beserta waktu sebagai bukti keluhan diatur terpisah di menghentikan terjadi penyebab dilakukan punya dua satu catat keduanya bertanda mematikan tandanya berubah pikiran ingin pernyataannya secara tertulis matikan tulis alasannya catatan sedang antre datang segera periksa apakah masih menunggu persetujuan tampil tanda benar"
+  },
+  {
    "id": "ITM-L3-01",
    "title": "Satu alat tercatat sebagai dua produk",
    "summary": "Gabungkan dua catatan produk untuk barang yang sama, supaya stok, riwayat, dan harganya berada di satu tempat.",
@@ -6888,6 +7709,217 @@
     "friction_refs": []
    },
    "searchable_text": "itm l3 03 mencabut akses karyawan pada hari terakhirnya orangnya sudah keluar tetapi akun aplikasi ai dan otomasi atas namanya belum tentu berhenti tutup semua pintu masuk yang sesi tanpa mengganggu serah terimanya it digital markom hr ga manajer direksi pengaturan user perusahaan tersambung studio clickerp mcp sambungan workflow dikerjakan oleh administrator diminta staf setelah selesai dipakai saat terakhir seorang atau aksesnya harus dihentikan segera ada konfirmasi dari manajernya bahwa dokumennya berpindah hasil akhir tidak jalan tersisa nama orang itu jumat akunnya dimatikan merasa sebulan kemudian bertanya mengapa laporan mingguan datang ternyata milik tersebut di laptop pribadinya juga masih tercatat 1 buat latihan dengan satu peran 2 lalu sederhana 3 arsipkan sebagai periksa apa terjadi otomasinya jadwalnya tiba pastikan membuat proses untuknya supaya pekerjaannya punya penerima urutannya sales resign help e2e 06 buka cari pemiliknya catat isi dibutuhkan estafet ke penggantinya bisa dipindahkan ulang sendiri selagi pemilik lamanya ditanya klik cabut setiap koneksi miliknya 4 daftar pengguna bila lewat nonaktif menu tiga titik 5 tampilkan diarsipkan sana 6 luar ini email kantor penyimpanan berkas whatsapp perangkat dipinjamkan kirim dicabut beserta jamnya lagi riwayat tetap kegiatan persetujuan menunggunya naik atasannya menurut data pelanggan ikut penerimanya dipilih tertolak begitu karena haknya diperiksa kali koneksinya tertulis aktif sampai dijeda jadwal berikutnya alasannya hanya menjeda mengaktifkan melihat mengarsipkan lebih aman daripada menghapus memutus jejak siapa mengerjakan penyebab dilakukan waktu terima dulu minta menyerahkan susulan otomatis permintaan baru ditolak pesan penyetujunya atasan menggantikan ganti kategori pengajunya mengirim kembali bekerja aktifkan perannya disambungkan berada berjalan lain"
+  },
+  {
+   "id": "ITM-L3-04",
+   "title": "Menggabungkan kontak pelanggan yang tercatat dua kali",
+   "summary": "Satukan dua kontak yang ternyata sama tanpa kehilangan pesanan, tagihan, dan riwayatnya.",
+   "problem": "Satu pelanggan punya dua kontak, sehingga piutangnya tampak kecil di masing-masing dan batas kreditnya jebol.",
+   "primary_role": "it-markom",
+   "related_roles": [
+    "admin-sales-cs",
+    "finance"
+   ],
+   "department": "Penjualan & Pemasaran",
+   "level": "L3",
+   "category": "edge_case",
+   "modules": [
+    "clickerp_partner_dedupe"
+   ],
+   "tags": [
+    "kontak ganda",
+    "gabung kontak",
+    "duplikat",
+    "pelanggan dobel",
+    "bersih data"
+   ],
+   "visibility": "admin_only",
+   "required_permissions": [
+    "base.group_system"
+   ],
+   "status": "verified",
+   "feature_status": "active",
+   "availability": "ready",
+   "review_state": "current",
+   "review_reasons": [],
+   "sandbox_anchor": "Daftar Kandidat Duplikat berstatus menunggu tinjauan.",
+   "last_verified_at": "2026-12-28",
+   "menu_paths": [
+    "Kontak ▸ Kebersihan Duplikat ▸ Kandidat Duplikat",
+    "Kontak ▸ Kebersihan Duplikat ▸ Jejak Penggabungan"
+   ],
+   "deep_links": [
+    {
+     "label": "Buka Kandidat Duplikat",
+     "url": "/odoo/action-clickerp_partner_dedupe.action_candidates",
+     "required_permissions": [
+      "clickerp_partner_dedupe.group_partner_dedupe_manager"
+     ],
+     "menu_xmlid": "clickerp_partner_dedupe.menu_dedupe_candidates",
+     "action_xmlid": "clickerp_partner_dedupe.action_candidates"
+    },
+    {
+     "label": "Buka Jejak Penggabungan",
+     "url": "/odoo/action-clickerp_partner_dedupe.action_merge_logs",
+     "required_permissions": [
+      "clickerp_partner_dedupe.group_partner_dedupe_manager"
+     ],
+     "menu_xmlid": "clickerp_partner_dedupe.menu_dedupe_logs",
+     "action_xmlid": "clickerp_partner_dedupe.action_merge_logs"
+    }
+   ],
+   "friction": {
+    "friction_level": "moderate",
+    "current_step_count": 6,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-MRG-01"
+    ]
+   },
+   "searchable_text": "itm l3 04 menggabungkan kontak pelanggan yang tercatat dua kali satu punya sehingga piutangnya tampak kecil di masing dan batas kreditnya jebol satukan ternyata sama tanpa kehilangan pesanan tagihan riwayatnya it digital markom admin sales cs finance ar ap tax ganda gabung duplikat dobel bersih data kebersihan kandidat jejak penggabungan clickerp partner dedupe anti 4 lapis lookup maps dikerjakan oleh administrator dibantu penjualan memastikan keduanya memang orang atau perusahaan dipakai saat ditemukan pemasok harus sudah ada kepastian dari mengenal pelanggannya hasil akhir aktif memuat seluruh riwayat pt cv dengan nama terdaftar separuh pesanannya pertama lagi kedua keuangan menagih sementara lain menunggak tiga bulan 1 buka lalu baca kolom 2 klik bandingkan pada baris kolomnya batal membandingkan tidak mengubah apa pun bisa dibatalkan jadi jangan untuk latihan pindai sekarang bila kontaknya baru ditambahkan kerjakan npwp telepon emailnya lebih dulu hanya bernama mirip sering berbeda estafet ke tanyakan apakah benar badan usaha 3 bukan pasangan itu ditawarkan pilih dipertahankan tentukan nilai mana tiap 5 jumlah faktur pembayaran ikut pindah centang saya memeriksa pratinjau gabungkan 6 langsung terbuka periksa alamat terminnya jejaknya kalah diarsipkan dihapus email lamanya tetap dicari semua transaksi cetakan ulang dokumen lama memakai dibuat tersimpan akun pengguna digabung layarnya menjelaskan sebabnya walau pemiliknya terjadi penyebab dilakukan kandidatnya ribuan banyak sedikit demi mulai bertransaksi terlanjur melihat namanya hentikan transaksinya memisahkannya bantuan pengelola sistem terus dicek sebelum bagikan cek membuat help ads l1 02 pasangannya daftar tindakan aman muncul mencari bertambah penggabungannya"
+  },
+  {
+   "id": "ITM-L3-05",
+   "title": "Lupa kata sandi, HP hilang, atau akun terasa dipakai orang lain",
+   "summary": "Pulihkan akses dalam beberapa menit, dan putuskan akses orang lain lebih dulu bila perangkatnya hilang.",
+   "problem": "HP yang hilang masih terbuka di akun penjualan, dan tidak ada yang memutus aksesnya.",
+   "primary_role": "it-markom",
+   "related_roles": [
+    "hr-ga",
+    "manajer-direksi"
+   ],
+   "department": "Penjualan & Pemasaran",
+   "level": "L3",
+   "category": "edge_case",
+   "modules": [
+    "base"
+   ],
+   "tags": [
+    "lupa kata sandi",
+    "lupa password",
+    "hp hilang",
+    "laptop hilang",
+    "akun dibajak",
+    "2fa",
+    "autentikator"
+   ],
+   "visibility": "all_internal",
+   "required_permissions": [
+    "base.group_user"
+   ],
+   "status": "verified",
+   "feature_status": "active",
+   "availability": "ready",
+   "review_state": "current",
+   "review_reasons": [],
+   "sandbox_anchor": null,
+   "last_verified_at": "2026-12-28",
+   "menu_paths": [
+    "Pengaturan ▸ User & Perusahaan ▸ User"
+   ],
+   "deep_links": [
+    {
+     "label": "Buka User",
+     "url": "/odoo/users",
+     "required_permissions": [
+      "base.group_erp_manager",
+      "base.group_system"
+     ],
+     "menu_xmlid": "base.menu_action_res_users",
+     "action_xmlid": "base.action_res_users"
+    }
+   ],
+   "friction": {
+    "friction_level": "smooth",
+    "current_step_count": 7,
+    "automation_potential": "none",
+    "friction_refs": []
+   },
+   "searchable_text": "itm l3 05 lupa kata sandi hp hilang atau akun terasa dipakai orang lain yang masih terbuka di penjualan dan tidak ada memutus aksesnya pulihkan akses dalam beberapa menit putuskan lebih dulu bila perangkatnya it digital markom hr ga manajer direksi password laptop dibajak 2fa autentikator pengaturan user perusahaan base dikerjakan oleh administrator segera setelah diberi tahu karyawannya dibantu atasan memastikan permintaannya benar dari orangnya saat pengguna bisa masuk kehilangan perangkat melihat perubahan ia lakukan harus sudah kepastian bahwa meminta memang pemilik akunnya hasil akhir pemiliknya lagi lama seorang sales kereta mengabari temannya bukan dua hari kemudian baru ingat itu ke daftar pelanggan harga 1 buka pilih percobaan lalu tab keamanan lihat ubah copy reset link status autentikasi faktor 2 jangan mengklik apa pun pada rekan kerja karyawan telepon juga menunggu barangnya ketemu pastikan nomor tercatat data percaya chat 3 klik isi sementara acak semua langsung keluar 4 nya untuk kode menu tiga titik nonaktifkan pasang barunya hanya 5 kirim tautannya grup membuat sandinya sendiri pulih 6 periksa berubah sejak pesanan rekening pemasok gaji 7 luar aplikasi ini email kantor omnicrm whatsapp estafet sdm laporkan kejadiannya termasuk saja terlihat mengganti mengeluarkan karena mencari siapa menonaktifkan nonaktif dipilih sebagai penanggung jawab tetap bekerja dianjurkan keuangan terjadi penyebab dilakukan sampai pengiriman emailnya belum disetel spam pakai berlaku terlalu buat tautan mengaku pimpinan mendesak jadi penipuan lamanya pengecualian jabatan satu satunya kedua selalu punya hubungi pengelola server dengan buatannya membuka aktif"
+  },
+  {
+   "id": "ITM-L3-06",
+   "title": "Listrik, internet, atau server mati: tetap melayani, lalu susulkan datanya",
+   "summary": "Tentukan apa yang boleh jalan di kertas, siapa yang menghidupkan lagi, dan bagaimana mencatatnya tanpa dobel.",
+   "problem": "Aplikasinya tidak bisa dibuka, setiap orang mencatat dengan caranya sendiri, dan besoknya ada pesanan yang masuk dua kali.",
+   "primary_role": "it-markom",
+   "related_roles": [
+    "gudang",
+    "admin-sales-cs",
+    "finance"
+   ],
+   "department": "Penjualan & Pemasaran",
+   "level": "L3",
+   "category": "edge_case",
+   "modules": [
+    "base"
+   ],
+   "tags": [
+    "server mati",
+    "internet mati",
+    "listrik padam",
+    "gangguan",
+    "darurat",
+    "manual",
+    "offline"
+   ],
+   "visibility": "all_internal",
+   "required_permissions": [
+    "base.group_user"
+   ],
+   "status": "verified",
+   "feature_status": "active",
+   "availability": "ready",
+   "review_state": "current",
+   "review_reasons": [],
+   "sandbox_anchor": null,
+   "last_verified_at": "2026-12-28",
+   "menu_paths": [
+    "Ringkasan",
+    "Penjualan ▸ Order ▸ Penawaran",
+    "Inventaris ▸ Operasi ▸ Transfer ▸ Pengiriman"
+   ],
+   "deep_links": [
+    {
+     "label": "Buka Ringkasan",
+     "url": "/odoo/ringkasan",
+     "required_permissions": [
+      "base.group_user"
+     ],
+     "menu_xmlid": "clickerp_dashboard.menu_root",
+     "action_xmlid": "clickerp_dashboard.action_dashboard"
+    },
+    {
+     "label": "Buka Penawaran",
+     "url": "/odoo/sales",
+     "required_permissions": [
+      "clickerp_roles.group_business_view",
+      "sales_team.group_sale_salesman"
+     ],
+     "menu_xmlid": "sale.menu_sale_quotations",
+     "action_xmlid": "sale.action_quotations_with_onboarding"
+    },
+    {
+     "label": "Buka Pengiriman",
+     "url": "/odoo/action-stock.method_action_picking_tree_outgoing",
+     "required_permissions": [
+      "clickerp_roles.group_business_view",
+      "stock.group_stock_manager",
+      "stock.group_stock_user"
+     ],
+     "menu_xmlid": "stock.out_picking",
+     "action_xmlid": "stock.method_action_picking_tree_outgoing"
+    }
+   ],
+   "friction": {
+    "friction_level": "moderate",
+    "current_step_count": 7,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-SRV-01"
+    ]
+   },
+   "searchable_text": "itm l3 06 listrik internet atau server mati tetap melayani lalu susulkan datanya aplikasinya tidak bisa dibuka setiap orang mencatat dengan caranya sendiri dan besoknya ada pesanan yang masuk dua kali tentukan apa boleh jalan di kertas siapa menghidupkan lagi bagaimana mencatatnya tanpa dobel it digital markom gudang logistik admin sales cs finance ar ap tax padam gangguan darurat manual offline ringkasan penjualan order penawaran inventaris operasi transfer pengiriman base dikerjakan oleh semua bagian dipandu satu koordinator dibantu pengelola dipakai saat lebih dari lima menit harus sudah buku catatan tiap nomor hasil akhir pelanggan terlayani tepat kantor jam sepuluh pagi listriknya kembali setengah kemudian tetapi mengirim barang sorenya memasukkan sama latihan data lakukan latihannya meja tanyakan ke kalau sekarang anda menulis mana telepon 1 pastikan masalahnya buka situs lain bila juga hanya aplikasi ini 2 jangan menutup halaman sedang diisi selama halamannya terbuka tulisannya masih salin penting 3 menghubungi mengumumkan keadaannya perlu ikut menelepon 4 catat bernomor urut jumlah nama menerima surat jalannya tercetak ditunda pembayaran pemasok perubahan harga janji stok estafet nyalakan database dulu baru perintahnya petunjuk pemasangan memasang ulang menghapus pun 5 setelah hidup dokumen terakhir sebelum periksa isinya 6 per kertasnya tanggal kejadian sebenarnya tulis dokumennya itu coret 7 mengumpulkan memastikan semuanya dicoret belum disimpan hilang tersimpan aman dibuat mengarang faktur tentu menyala pengelolanya tahu cadangan luar komputer pernah dicoba dipulihkan diandalkan terjadi penyebab dilakukan membuka masalah coba hp sangat lambat memulihkan diri tunggu beberapa mengklik tombol simpan berulang ragu apakah sempat menyimpan cari membuat rusak berat hentikan input mengulang tercatat penyebabnya lamanya dicatat"
   },
   {
    "id": "ITM-L4-01",
@@ -8812,6 +9844,202 @@
    "searchable_text": "hrg l2 13 pelamar dinilai dengan kriteria yang sama sampai masuk kerja tiap pewawancara menilai ukuran sendiri dan alasannya tidak tersimpan mengisi lembarnya lalu diterima menjadi karyawan tanpa diketik ulang hr ga manajer direksi it digital markom perekrutan wawancara penawaran baru lamaran semua aplikasi lembar clickerp hcm recruit terarah sdm terpadu dikerjakan oleh staf sebagai perekrut dibantu atasan admin untuk akunnya dipakai saat ada diwawancarai harus sudah lowongan lamarannya pewawancaranya hasil akhir daftar langkah tiga masing pertama bicara memengaruhi dua lainnya sebulan kemudian ingat mengapa orang itu 1 buka satu di tahap klik isi 2 mengirimnya belum dikirim terlihat lain sekali awal jabatannya bila kosong empat umum mengklik menulis dikatakan atau kirim penilaian 3 membandingkan memindahkan ke 4 tab gaji tanggal mulai jawaban 5 terima kerjanya langsung terbuka estafet akun dibuat dari sesuai perannya terkunci terkirim cukup jumlahnya melihat ditawarkan ditolak otomatis berapa pun nilainya diklik kali tetap menghasilkan kontraknya pada disetujui atasannya diisi kepala departemen masih disebut data karyawannya terjadi penyebab dilakukan bisa dipindah wawancaranya minta mengirim saran lengkapi lagi mundur bukan perusahaan tolak pilih alasan berarti barunya punya peringatan siap digaji datanya hilang sebelum gajian"
   },
   {
+   "id": "HRG-L2-14",
+   "title": "Kontrak kerja hampir habis: perpanjang, angkat tetap, atau akhiri",
+   "summary": "Putuskan sebelum tanggalnya lewat, lalu catat perpanjangannya sebagai versi baru supaya riwayatnya utuh.",
+   "problem": "Kontraknya sudah habis, orangnya tetap bekerja, dan tidak ada yang menyadarinya sampai ada masalah.",
+   "primary_role": "hr-ga",
+   "related_roles": [
+    "manajer-direksi"
+   ],
+   "department": "SDM",
+   "level": "L2",
+   "category": "variation",
+   "modules": [
+    "clickerp_hcm",
+    "hr"
+   ],
+   "tags": [
+    "kontrak habis",
+    "pkwt",
+    "perpanjang kontrak",
+    "karyawan tetap",
+    "masa percobaan",
+    "pengingat kontrak"
+   ],
+   "visibility": "role_restricted",
+   "required_permissions": [
+    "hr.group_hr_user"
+   ],
+   "status": "verified",
+   "feature_status": "active",
+   "availability": "ready",
+   "review_state": "current",
+   "review_reasons": [],
+   "sandbox_anchor": "Karyawan yang tanggal akhir kontraknya kurang dari 60 hari lagi.",
+   "last_verified_at": "2026-12-28",
+   "menu_paths": [
+    "Karyawan ▸ Manajemen",
+    "Karyawan ▸ Konfigurasi ▸ Kebijakan SDM"
+   ],
+   "deep_links": [
+    {
+     "label": "Buka Karyawan",
+     "url": "/odoo/employees",
+     "required_permissions": [
+      "hr.group_hr_user"
+     ],
+     "menu_xmlid": "hr.menu_hr_employee_payroll",
+     "action_xmlid": "hr.open_view_employee_list_my"
+    },
+    {
+     "label": "Buka Kebijakan SDM",
+     "url": "/odoo/action-clickerp_hcm.action_policy",
+     "required_permissions": [
+      "hr.group_hr_manager"
+     ],
+     "menu_xmlid": "clickerp_hcm.menu_policy",
+     "action_xmlid": "clickerp_hcm.action_policy"
+    }
+   ],
+   "friction": {
+    "friction_level": "moderate",
+    "current_step_count": 7,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-REM-01"
+    ]
+   },
+   "searchable_text": "hrg l2 14 kontrak kerja hampir habis perpanjang angkat tetap atau akhiri kontraknya sudah orangnya bekerja dan tidak ada yang menyadarinya sampai masalah putuskan sebelum tanggalnya lewat lalu catat perpanjangannya sebagai versi baru supaya riwayatnya utuh hr ga manajer direksi pkwt karyawan masa percobaan pengingat manajemen konfigurasi kebijakan sdm clickerp hcm terpadu dikerjakan oleh staf dibantu atasan karyawannya menilai mengusulkan dipakai saat muncul dua bulan harus tanggal mulai akhir terisi di data hasil barunya berlaku tanpa jeda proses keluarnya dimulai tepat waktu seorang teknisi atasannya mengira mengurus menunggu kabar dari ia masuk selama tiga minggu 1 buka pilih satu orang tab penggajian lihat kapan 2 kanan atas formulirnya itu datanya tombol sebelahnya membuat jangan diklik latihan sekali awal membuka dokumen mengisi penerima bawaannya mengingatkan 60 30 7 hari pengingatnya datang tanyakan ke diperpanjang diangkat diakhiri estafet beri batas menjawab paling lambat 3 klik 4 ubah gajinya juga bila memang naik 5 langkahnya sama tetapi kosongkan akhirnya sesuaikan jenis perjanjiannya 6 keluar help l3 04 buat surat ikuti tanda tangan jarak jauh 05 lama hilang untuk melihat jabatan gaji sebelumnya jatuh penanggung jawab keduanya kosong diingatkan kegiatan diperbarui bukan menumpuk kali uang kompensasinya diatur undang tahunnya bisa diisi pastikan hitungannya dengan penasihat ketenagakerjaan terjadi penyebab dilakukan pernah penerimanya belum isi langkah diubah langsung lamanya tertimpa kembalikan terlambat diputuskan memundurkan hubungi perpanjangan kenaikan tengah perlu dibagi antara masih dilihat ditandatangani tersimpan"
+  },
+  {
+   "id": "HRG-L2-15",
+   "title": "Cuti melahirkan atau sakit panjang tanpa mengganggu gaji dan pekerjaan",
+   "summary": "Catat cuti yang berbulan-bulan dengan jenis yang benar, siapkan penggantinya, dan periksa gajinya sebelum dikunci.",
+   "problem": "Orangnya cuti tiga bulan, tetapi gajinya terpotong dan pekerjaannya berhenti di mejanya.",
+   "primary_role": "hr-ga",
+   "related_roles": [
+    "manajer-direksi"
+   ],
+   "department": "SDM",
+   "level": "L2",
+   "category": "variation",
+   "modules": [
+    "hr_holidays",
+    "clickerp_hcm_time"
+   ],
+   "tags": [
+    "cuti melahirkan",
+    "cuti hamil",
+    "sakit panjang",
+    "rawat inap",
+    "pengganti",
+    "cuti panjang"
+   ],
+   "visibility": "role_restricted",
+   "required_permissions": [
+    "hr.group_hr_user"
+   ],
+   "status": "verified",
+   "feature_status": "active",
+   "availability": "ready",
+   "review_state": "current",
+   "review_reasons": [],
+   "sandbox_anchor": "Pengajuan cuti yang lamanya lebih dari dua minggu.",
+   "last_verified_at": "2026-12-28",
+   "menu_paths": [
+    "Cuti ▸ Manajemen ▸ Cuti",
+    "Karyawan ▸ Manajemen"
+   ],
+   "deep_links": [
+    {
+     "label": "Buka daftar cuti",
+     "url": "/odoo/time-off-approval",
+     "required_permissions": [
+      "hr_holidays.group_hr_holidays_responsible"
+     ],
+     "menu_xmlid": "hr_holidays.menu_open_department_leave_approve",
+     "action_xmlid": "hr_holidays.hr_leave_action_action_approve_department"
+    },
+    {
+     "label": "Buka Karyawan",
+     "url": "/odoo/employees",
+     "required_permissions": [
+      "hr.group_hr_user"
+     ],
+     "menu_xmlid": "hr.menu_hr_employee_payroll",
+     "action_xmlid": "hr.open_view_employee_list_my"
+    }
+   ],
+   "friction": {
+    "friction_level": "moderate",
+    "current_step_count": 7,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-LVT-01"
+    ]
+   },
+   "searchable_text": "hrg l2 15 cuti melahirkan atau sakit panjang tanpa mengganggu gaji dan pekerjaan orangnya tiga bulan tetapi gajinya terpotong pekerjaannya berhenti di mejanya catat yang berbulan dengan jenis benar siapkan penggantinya periksa sebelum dikunci hr ga manajer direksi hamil rawat inap pengganti manajemen karyawan holidays clickerp hcm time waktu kerja dikerjakan oleh staf sdm dibantu atasan karyawannya mengatur dipakai saat akan dirawat harus istirahat lama sudah ada surat dokter tanggal mulai diperkirakan hasil akhir cutinya tercatat berpindah tangan seorang admin selama dicatat sebagai izin biasa karena jenisnya tidak ketemu pertama pelanggannya mengirim pertanyaan ke emailnya membalas 1 dari kepegawaian saya klik ajukan lalu buka daftar cari ibu ayah 2 buang untuk keluar mengajukan membuatkannya pilih isi seluruh rentang tanggalnya sekaligus lampirkan dokternya 3 persetujuan pengajuannya bila juga menyetujui orang lain itu panduan mengalihkan keputusan help mgt 01 4 memeriksa cukup disetujui menunggu atasannya estafet sebutkan perkiraan masuk kembali minta dipindahkan minggu ini 5 pindahkan pelanggan tiket tugasnya hari 6 pada penggajian berikutnya slipnya pastikan potongan keliru 7 seminggu hubungi bergeser perbaiki rentangnya menentukan memotong sedangkan mengurangi jatah tahunan besar upah diatur undang bisa berubah menurut lamanya aplikasi menurunkan upahnya sendiri angkanya lewat penyesuaian slip termasuk data pribadi bukan grup chat terjadi penyebab dilakukan banyak asing berbahasa inggris daftarnya masih memuat bawaan nama langkah mengarsipkan lebih cepat belum dibuat setelahnya suratnya terlambat ikuti setelah disahkan l3 sakitnya menjadi awalnya hanya buat pengajuan lanjutan baru jangan mengubah tugas diperiksa"
+  },
+  {
+   "id": "HRG-L2-16",
+   "title": "Promosi, mutasi, atau pindah departemen mulai tanggal tertentu",
+   "summary": "Jabatan, departemen, dan atasan berganti pada tanggalnya, sementara riwayat lamanya tetap bisa dilihat.",
+   "problem": "Jabatan lama tertimpa, dan tidak ada yang ingat sejak kapan orangnya pindah.",
+   "primary_role": "hr-ga",
+   "related_roles": [
+    "manajer-direksi",
+    "it-markom"
+   ],
+   "department": "SDM",
+   "level": "L2",
+   "category": "variation",
+   "modules": [
+    "hr",
+    "clickerp_hcm_growth"
+   ],
+   "tags": [
+    "promosi",
+    "mutasi",
+    "pindah departemen",
+    "naik jabatan",
+    "ganti atasan",
+    "perjalanan karyawan"
+   ],
+   "visibility": "role_restricted",
+   "required_permissions": [
+    "hr.group_hr_user"
+   ],
+   "status": "verified",
+   "feature_status": "active",
+   "availability": "ready",
+   "review_state": "current",
+   "review_reasons": [],
+   "sandbox_anchor": "Data seorang karyawan yang punya lebih dari satu tanggal di kanan atas formulirnya.",
+   "last_verified_at": "2026-12-28",
+   "menu_paths": [
+    "Karyawan ▸ Manajemen"
+   ],
+   "deep_links": [
+    {
+     "label": "Buka Karyawan",
+     "url": "/odoo/employees",
+     "required_permissions": [
+      "hr.group_hr_user"
+     ],
+     "menu_xmlid": "hr.menu_hr_employee_payroll",
+     "action_xmlid": "hr.open_view_employee_list_my"
+    }
+   ],
+   "friction": {
+    "friction_level": "smooth",
+    "current_step_count": 6,
+    "automation_potential": "none",
+    "friction_refs": []
+   },
+   "searchable_text": "hrg l2 16 promosi mutasi atau pindah departemen mulai tanggal tertentu jabatan lama tertimpa dan tidak ada yang ingat sejak kapan orangnya atasan berganti pada tanggalnya sementara riwayat lamanya tetap bisa dilihat hr ga manajer direksi it digital markom naik ganti perjalanan karyawan manajemen clickerp hcm growth kinerja keahlian beban kerja dikerjakan oleh staf sdm dibantu baru dipakai saat bagian harus sudah keputusan tertulis memuat berlakunya hasil akhir data barunya berlaku persetujuannya masuk ke benar seorang sales menjadi supervisor awal bulan jabatannya diganti tetapi atasannya lupa diubah selama dua pengajuan cutinya masih mengira itu bukan urusannya lagi 1 buka satu lalu klik semua perubahan kontrak penilaiannya tersusun menurut 2 tab lihat cukup dibaca karyawannya di kanan atas pilih boleh masa depan pastikan sedang dipilih ubah 3 juga nya isian ini ikut berubah departemennya 4 bila gajinya penggajian sama panduannya gaji tengah help 04 5 lampirkan surat keputusannya dokumen estafet administrator minta peran akunnya disesuaikan dilepas 6 kini punya bawahan tiap bawahannya menentukan mana salah berarti mengubah hak akses mengikuti otomatis membuka layar menutup persetujuan cuti lain karena langkah paling penting terjadi penyebab dilakukan langsung hari versi berjalan kembalikan isinya buat dengan belum sekarang memutuskan terlanjur promosinya batal versinya dibuat untuk nanti seperti semula sebelum tiba mutasinya cabang lokasi jam kerjanya menampilkan orang"
+  },
+  {
    "id": "HRG-L3-01",
    "title": "Cuti baru disetujui setelah slip gaji disahkan",
    "summary": "Temukan slip yang salah karena cutinya terlambat disetujui, koreksi lewat pay run tersendiri, dan bayar selisihnya dengan benar.",
@@ -9235,6 +10463,73 @@
    "searchable_text": "hrg l3 06 komisi penjualan dihitung dari uang yang sudah diterima dibayar saat pesanan masuk lalu pelanggannya tidak membayar atau barangnya diretur bulan tersusun sendiri faktur lunas diperiksa orang kedua ke slip gaji hr ga finance ar ap tax sales b2b industri retur payroll bulanan konfigurasi skema kepegawaian saya clickerp hcm commission dikerjakan oleh petugas penggajian dibantu manajer keuangan untuk memastikan modal dan menyetujui dipakai setiap awal sebelum pay run harus ada karyawan jabatannya hasil akhir terkunci begitu dua kemudian sebagian barang komisinya telanjur menagih kembali 1 buka satu 2 di tab rincian cocokkan dengan tanggal lunasnya hitung ulang aman berlatih selama statusnya masih sekali isi siapa apa tarif tiap tingkatnya 3 bila pita kuning membuka mengisi dasarnya mengklik pastikan 4 memeriksa angkanya kirim 5 penyetuju membandingkan per setujui kunci estafet muncul berikutnya karyawannya melihat rinciannya hanya penuh menghasilkan menarik itu terjadi kekurangan dibawa memotong pokok penyiap penerima bisa menyetujuinya diubah tutup masa berlakunya buat baru penyebab dilakukan seorang belum data baca kotak terhitung lengkapi klik tertahan perkiraan minta memastikannya pembagiannya pembagian sampai 100 status bulannya tertinggal tanpa alasan tampil"
   },
   {
+   "id": "HRG-L3-07",
+   "title": "Memberi surat peringatan yang adil dan bisa dibuktikan",
+   "summary": "Catat teguran sampai SP3 beserta kejadian, bukti, dan masa berlakunya, supaya tidak menjadi sengketa.",
+   "problem": "Karyawan diberhentikan setelah SP3, tetapi SP1 dan SP2-nya hanya pernah disampaikan lisan.",
+   "primary_role": "hr-ga",
+   "related_roles": [
+    "manajer-direksi"
+   ],
+   "department": "SDM",
+   "level": "L3",
+   "category": "edge_case",
+   "modules": [
+    "clickerp_hcm_growth"
+   ],
+   "tags": [
+    "surat peringatan",
+    "sp1",
+    "sp2",
+    "sp3",
+    "teguran",
+    "pelanggaran",
+    "disiplin"
+   ],
+   "visibility": "role_restricted",
+   "required_permissions": [
+    "hr.group_hr_user"
+   ],
+   "status": "verified",
+   "feature_status": "active",
+   "availability": "ready",
+   "review_state": "current",
+   "review_reasons": [],
+   "sandbox_anchor": null,
+   "last_verified_at": "2026-12-28",
+   "menu_paths": [
+    "Karyawan ▸ Berkas dan Aset ▸ Penghargaan dan Peringatan",
+    "Karyawan ▸ Manajemen"
+   ],
+   "deep_links": [
+    {
+     "label": "Buka Penghargaan dan Peringatan",
+     "url": "/odoo/action-clickerp_hcm_growth.action_note",
+     "required_permissions": [
+      "hr.group_hr_user"
+     ],
+     "menu_xmlid": "clickerp_hcm_growth.menu_note",
+     "action_xmlid": "clickerp_hcm_growth.action_note"
+    },
+    {
+     "label": "Buka Karyawan",
+     "url": "/odoo/employees",
+     "required_permissions": [
+      "hr.group_hr_user"
+     ],
+     "menu_xmlid": "hr.menu_hr_employee_payroll",
+     "action_xmlid": "hr.open_view_employee_list_my"
+    }
+   ],
+   "friction": {
+    "friction_level": "smooth",
+    "current_step_count": 6,
+    "automation_potential": "none",
+    "friction_refs": []
+   },
+   "searchable_text": "hrg l3 07 memberi surat peringatan yang adil dan bisa dibuktikan karyawan diberhentikan setelah sp3 tetapi sp1 sp2 nya hanya pernah disampaikan lisan catat teguran sampai beserta kejadian bukti masa berlakunya supaya tidak menjadi sengketa hr ga manajer direksi pelanggaran disiplin berkas aset penghargaan manajemen clickerp hcm growth kinerja keahlian beban kerja dikerjakan oleh staf sdm dibantu atasannya melaporkan buktinya dipakai saat ada perlu dicatat resmi harus sudah jelas tanggalnya penjelasan dari karyawannya hasil akhir peringatannya tercatat dibaca orangnya punya tanggal berakhir seorang berkali kali mangkir menegur tiga semuanya lewat obrolan ia berkata diperingatkan perusahaan satu pun catatan 1 buka baru pilih jenis lalu lihat pilihan tingkat berlaku 2 tinggalkan tanpa menyimpan tersimpan langsung kumpulkan faktanya misalnya data absensi atau laporan pelanggan dengarkan dulu bersama 3 isi tentang 4 5 tulis kesepakatan perbaikannya di unggah ditandatangani simpan 6 sampaikan kepada jadwalkan pertemuan untuk melihat estafet ke pimpinan pemberhentian jangan diputuskan sendiri minta keputusan tertulis lebih membaca ini kejadiannya bukan kesan rekan bagian lain membacanya catatannya masuk perjalanan menurut aplikasi menaikkan tingkatnya mengingatkan habis urutan mengikuti peraturan undang umumnya enam bulan pastikan sebelum menerbitkan terjadi penyebab dilakukan menolak menandatangani setuju dengan isinya penolakannya sebutkan saksinya suratnya sebelumnya barunya jauh setelahnya mulai lagi sesuai melanjutkan salah memilih namanya mirip hapus segera beri tahu orang sempat menerimanya masalahnya targetnya tercapai pakai penilaian rencana perbaikan terunggah terisi berikutnya disepakati"
+  },
+  {
    "id": "HRG-L4-01",
    "title": "Periksa siapa mengubah data gaji lewat Jejak Audit",
    "summary": "Temukan siapa mengubah gaji, PTKP, penyesuaian, isi slip, atau tarif, beserta nilai lama dan barunya.",
@@ -9345,6 +10640,94 @@
     "friction_refs": []
    },
    "searchable_text": "hrg l4 02 aturan sdm yang mengikuti kebiasaan tiap perusahaan dua dalam satu grup punya berbeda soal siapa boleh melihat data pribadi dan menyetujui rekening hak pemeriksa pengingat keluar diatur di tempat dengan panduan langkah demi hr ga manajer direksi it digital markom kebijakan pengaturan akses karyawan konfigurasi clickerp hcm time terpadu waktu kerja dikerjakan oleh dibantu untuk memutuskan apa dipakai saat baru mulai memakai menu atau aturannya berubah harus sudah ada tidak isinya terisi umum hasil akhir setiap sendiri mewajibkan alasan kali ktp dibuka lain mengingatkan kontrak 90 hari sebelumnya cukup 30 bila tertanam program salah satunya selalu terpaksa menyesuaikan diri 1 buka 2 baca pertanyaan pertama lalu tutup lewat lanjutkan nanti jawab topik klik lanjut cocok dilewati 3 ringkasan terakhir kembali membetulkan selesai sesuai 4 mengubah hal kemudian tab estafet ke staf beri tahu kini memeriksa perubahan membuka bekerja beberapa pilih perusahaannya dulu kanan atas berlaku sebelum ditinjau hanya membantu tersamar adalah membukanya bukan apakah pembukaannya dicatat tercatat riwayat bawah halamannya terjadi penyebab dilakukan menunya tampil anda minta administrator peran bisa diajukan pemeriksanya orang ia pengajunya tambahkan kedua aktifnya keliru benar ulangi tulisan belum paling sedikit memang memerlukannya"
+  },
+  {
+   "id": "HRG-L4-03",
+   "title": "Siapkan hari libur, cuti bersama, dan jatah cuti untuk tahun baru",
+   "summary": "Sekali isi di akhir tahun, supaya absensi, cuti, dan gaji setahun ke depan memakai kalender yang benar.",
+   "problem": "Tanggal merah belum diisi, sehingga orang yang libur dihitung tidak hadir dan gajinya terpotong.",
+   "primary_role": "hr-ga",
+   "related_roles": [
+    "manajer-direksi",
+    "finance"
+   ],
+   "department": "SDM",
+   "level": "L4",
+   "category": "control_strategy",
+   "modules": [
+    "clickerp_hcm_time",
+    "hr_holidays"
+   ],
+   "tags": [
+    "hari libur",
+    "cuti bersama",
+    "tahun baru",
+    "jatah cuti",
+    "kalender kerja",
+    "skb"
+   ],
+   "visibility": "role_restricted",
+   "required_permissions": [
+    "hr.group_hr_manager"
+   ],
+   "status": "verified",
+   "feature_status": "active",
+   "availability": "ready",
+   "review_state": "current",
+   "review_reasons": [],
+   "sandbox_anchor": "Daftar libur tahun berjalan di Libur Perusahaan.",
+   "last_verified_at": "2026-12-28",
+   "menu_paths": [
+    "Cuti ▸ Konfigurasi ▸ Isi Hari Libur",
+    "Cuti ▸ Konfigurasi ▸ Libur Perusahaan",
+    "Cuti ▸ Manajemen ▸ Alokasi",
+    "Karyawan ▸ Konfigurasi ▸ Kebijakan SDM"
+   ],
+   "deep_links": [
+    {
+     "label": "Buka Isi Hari Libur",
+     "url": "/odoo/action-clickerp_hcm_time.action_holiday_load",
+     "required_permissions": [
+      "hr.group_hr_manager"
+     ],
+     "menu_xmlid": "clickerp_hcm_time.menu_holiday_load",
+     "action_xmlid": "clickerp_hcm_time.action_holiday_load"
+    },
+    {
+     "label": "Buka Libur Perusahaan",
+     "url": "/odoo/action-hr_holidays.open_view_public_holiday",
+     "required_permissions": [
+      "hr_holidays.group_hr_holidays_manager"
+     ],
+     "menu_xmlid": "hr_holidays.hr_holidays_public_time_off_menu_configuration",
+     "action_xmlid": "hr_holidays.open_view_public_holiday"
+    },
+    {
+     "label": "Buka Alokasi Cuti",
+     "url": "/odoo/action-hr_holidays.hr_leave_allocation_action_approve_department",
+     "required_permissions": [
+      "hr_holidays.group_hr_holidays_responsible"
+     ],
+     "menu_xmlid": "hr_holidays.hr_holidays_menu_manager_approve_allocations",
+     "action_xmlid": "hr_holidays.hr_leave_allocation_action_approve_department"
+    },
+    {
+     "label": "Buka Kebijakan SDM",
+     "url": "/odoo/action-clickerp_hcm.action_policy",
+     "required_permissions": [
+      "hr.group_hr_manager"
+     ],
+     "menu_xmlid": "clickerp_hcm.menu_policy",
+     "action_xmlid": "clickerp_hcm.action_policy"
+    }
+   ],
+   "friction": {
+    "friction_level": "smooth",
+    "current_step_count": 6,
+    "automation_potential": "none",
+    "friction_refs": []
+   },
+   "searchable_text": "hrg l4 03 siapkan hari libur cuti bersama dan jatah untuk tahun baru tanggal merah belum diisi sehingga orang yang dihitung tidak hadir gajinya terpotong sekali isi di akhir supaya absensi gaji setahun ke depan memakai kalender benar hr ga manajer direksi finance ar ap tax kerja skb konfigurasi perusahaan manajemen alokasi karyawan kebijakan sdm clickerp hcm time holidays waktu dikerjakan oleh dibantu keuangan kalendernya thr dipakai saat desember setelah pemerintah menerbitkan daftar harus sudah ada surat keputusan hasil siap sebelum 1 januari bulan tiga mengisinya semua tampak membetulkannya satu per gajian buka lihat ini 2 lalu tempel baris misalnya 17 agustus 2027 kemerdekaan bacanya klik batal salin dari keputusannya diikuti namanya daftarnya tulis nomor 3 pilih perlakuan menjadi memotong tahunan atau tetap masuk 4 periksa tabel terbaca disebutkan layar betulkan simpan 5 atur cutinya salah otomatis tab jenis jumlah harinya nyalakan beri hak manual kelompok berhak 6 umumkan batas bayar ikut rayanya estafet kabari bahwa penggajian dimulai nasional terisi sendiri karena terbit setiap kadang direvisi menempel ulang sama aman diperbarui bukan digandakan bawaannya mati selama jatahnya dibagikan sisa hanya terbawa bila diizinkan terjadi penyebab dilakukan format tanggalnya umum seperti menambah tengah tambahannya saja lewat bisa mengajukan barunya diberikan kerjakan langkah toko gudang jadwalnya berbeda biarkan liburnya tercatat jadwal shift lembur tampil contoh punya diumumkan"
   },
   {
    "id": "MGT-L1-01",
@@ -10271,6 +11654,99 @@
     ]
    },
    "searchable_text": "mgt l4 09 catat pesaing yang memenangkan penawaran kita kalah berulang kali tetapi tidak diketahui dari siapa dan karena harga atau waktu alasan nama lalu baca polanya setiap bulan di laporan tim manajer direksi sales b2b industri proyek instansi win rate penjualan crm pipeline saya produk intelijen inquiry semua sale clickerp quotation marketing report pemasaran peran tugasnya alur ini mencatat merapikan daftar memeriksa kelengkapannya direktur membaca memutuskan tindakannya dipakai saat pelanggan menyebut hasil akhirnya kekalahan punya sering muncul belum ada namanya diketik dua tempat mengajukan diskon catatan peluang gagal hanya pertama tiga untuk rumah sakit dalam sebulan menjawab harganya kemahalan setelah ditelusuri antaranya stok bisa mengirim besok 1 buka cari bagian 2 bandingkan jumlah dicatat dengan lainnya itu ukuran kelengkapan datanya 3 satu klik lihat pilihan alasannya buang keluar tanpa menyimpan penawarannya ajukan pilih menyamai isi referensi tulis ejaan sama tanyakan hal ke dipilih apa menentukan hari juga selagi masih ingat peluangnya tutup kirimnya 4 tandai sebagai 5 bila berasal nya keduanya saling menutup estafet sudah tercatat ditutup jumat 6 rapikan konfigurasi arsipkan artinya supaya terbagi 7 pengajuan disebut bawah judulnya keputusan masuk akal pada tawar ulang pemasok tentukan khusus kirim siapkan barang diminta spesifikasi pengganti ditambahkan kabar perbaiki tindak lanjutnya bukan mengambil lebih dulu kosong tertulis diskonnya ikut dihitung dibaca per menandai membatalkan batalkan sendiri berlaku informasi cerita jangan meminta dokumen milik terjadi penyebab dilakukan sebagian besar dibiarkan kedaluwarsa lama memilih paling mudah pesaingnya tahu pasti berbeda bebas sepakati ejaannya knowledge terbuka terpisah ternyata jadi membeli terlanjur saringan pulihkan ditulis mengecil dibanding diambil"
+  },
+  {
+   "id": "MGT-L4-10",
+   "title": "Menyiapkan data untuk auditor atau pemeriksa pajak",
+   "summary": "Kumpulkan laporan, dokumen, dan jejak perubahannya dalam satu folder, tanpa membuka gaji dan harga ke orang luar.",
+   "problem": "Auditor meminta data satu per satu lewat chat, dan akhirnya diberi akun yang bisa membuka gaji semua orang.",
+   "primary_role": "manajer-direksi",
+   "related_roles": [
+    "finance",
+    "it-markom"
+   ],
+   "department": "Manajemen",
+   "level": "L4",
+   "category": "control_strategy",
+   "modules": [
+    "clickerp_account_reports",
+    "account",
+    "clickerp_documents"
+   ],
+   "tags": [
+    "auditor",
+    "pemeriksaan pajak",
+    "sp2dk",
+    "audit laporan keuangan",
+    "jejak audit",
+    "buku besar"
+   ],
+   "visibility": "role_restricted",
+   "required_permissions": [
+    "account.group_account_readonly"
+   ],
+   "status": "verified",
+   "feature_status": "active",
+   "availability": "ready",
+   "review_state": "current",
+   "review_reasons": [],
+   "sandbox_anchor": "Laporan tahun lalu yang bukunya sudah dikunci.",
+   "last_verified_at": "2026-12-28",
+   "menu_paths": [
+    "Keuangan & Akuntansi ▸ Laporan ▸ Laporan Statement ▸ Neraca Saldo",
+    "Keuangan & Akuntansi ▸ Laporan ▸ Laporan Statement ▸ Buku Besar",
+    "Keuangan & Akuntansi ▸ Tinjauan ▸ Kontrol ▸ Audit Trail",
+    "Dokumen"
+   ],
+   "deep_links": [
+    {
+     "label": "Buka Neraca Saldo",
+     "url": "/odoo/action-clickerp_account_reports.action_report_trial_balance",
+     "required_permissions": [
+      "account.group_account_basic",
+      "account.group_account_readonly"
+     ],
+     "menu_xmlid": "clickerp_account_reports.menu_report_trial_balance",
+     "action_xmlid": "clickerp_account_reports.action_report_trial_balance"
+    },
+    {
+     "label": "Buka Buku Besar",
+     "url": "/odoo/action-clickerp_account_reports.action_report_general_ledger",
+     "required_permissions": [
+      "account.group_account_basic",
+      "account.group_account_readonly"
+     ],
+     "menu_xmlid": "clickerp_account_reports.menu_report_general_ledger",
+     "action_xmlid": "clickerp_account_reports.action_report_general_ledger"
+    },
+    {
+     "label": "Buka Audit Trail",
+     "url": "/odoo/action-account.action_account_audit_trail_report",
+     "required_permissions": [
+      "account.group_account_readonly"
+     ],
+     "menu_xmlid": "account.account_audit_trail_menu",
+     "action_xmlid": "account.action_account_audit_trail_report"
+    },
+    {
+     "label": "Buka Dokumen",
+     "url": "/odoo/action-clickerp_documents.action_document",
+     "required_permissions": [
+      "base.group_user"
+     ],
+     "menu_xmlid": "clickerp_documents.menu_documents_root",
+     "action_xmlid": "clickerp_documents.action_document"
+    }
+   ],
+   "friction": {
+    "friction_level": "moderate",
+    "current_step_count": 7,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-AUD-02"
+    ]
+   },
+   "searchable_text": "mgt l4 10 menyiapkan data untuk auditor atau pemeriksa pajak meminta satu per lewat chat dan akhirnya diberi akun yang bisa membuka gaji semua orang kumpulkan laporan dokumen jejak perubahannya dalam folder tanpa harga ke luar manajer direksi finance ar ap tax it digital markom pemeriksaan sp2dk audit keuangan buku besar akuntansi statement neraca saldo tinjauan kontrol trail clickerp account reports documents penagihan dikerjakan oleh dibantu direktur menyetujui apa boleh diserahkan dipakai saat ada tahunan permintaan bank surat dari kantor harus sudah menyebut periode diminta hasil akhir berisi catatan datang faktur kontrak setiap hari baru supaya cepat seseorang memberinya itu kini slip 1 buka pilih tahun lalu klik ekspor xlsx 2 saring minggu lihat siapa mengubah keduanya tidak baca suratnya catat jenis tenggatnya hubungi konsultan anda sebelum menjawab pun minta persetujuan tentang 3 pastikan bukunya dikunci angkanya berubah selama diperiksa caranya di tutup help fin 04 4 ambil laporannya sama laba rugi umur piutang hutang pakai diolah cetak ditandatangani 5 buat khusus simpan semuanya sana bersama estafet bagian lain mintalah sertifikat bukti kirim pemiliknya dengan tenggat dua lebih awal 6 bila ditanya sebuah jurnal jawab 7 berkas tanggal isinya penerimanya jangan memberi peran membaca seluruh pembukuan juga penjualan pembelian serahkan bukan akses terkunci setelannya dinyalakan bawaannya mati sehingga catatannya masih dihapus administrator menyalakan terbatas pengaturan jauh karyawan pelanggan dilindungi undang hanya secara tertulis terjadi penyebab dilakukan beda dulu dikirim lama diposting setelahnya cari sejak jelaskan fakturnya ribuan tawarkan contoh acak biasanya memilih sendiri sampelnya tetap masuk aplikasi ingin memeriksa dampingi layar memegang tetikus aslinya hilang email keluar salinannya pemasok bahwa salinan setelan menyala daftar serah terimanya dibuat tersimpan setelah"
   },
   {
    "id": "E2E-L2-01",
@@ -11508,11 +12984,24 @@
   }
  ],
  "route_to_tutorials": {
+  "/odoo/action-account.action_account_audit_trail_report": [
+   "MGT-L4-10"
+  ],
   "/odoo/action-base.action_partner_form": [
    "MGT-L4-02"
   ],
+  "/odoo/action-clickerp_account_asset.action_account_asset": [
+   "FIN-L2-04"
+  ],
+  "/odoo/action-clickerp_account_asset.action_account_asset_model": [
+   "FIN-L2-04"
+  ],
   "/odoo/action-clickerp_account_closing.action_closing": [
-   "E2E-L4-01"
+   "E2E-L4-01",
+   "FIN-L4-04"
+  ],
+  "/odoo/action-clickerp_account_deferred.action_report_deferred_expense": [
+   "FIN-L2-05"
   ],
   "/odoo/action-clickerp_account_followup.action_partner_followup": [
    "FIN-L4-02"
@@ -11524,13 +13013,20 @@
    "E2E-L4-01"
   ],
   "/odoo/action-clickerp_account_reports.action_report_aged_receivable": [
-   "E2E-L4-01"
+   "E2E-L4-01",
+   "FIN-L3-06"
+  ],
+  "/odoo/action-clickerp_account_reports.action_report_general_ledger": [
+   "MGT-L4-10"
   ],
   "/odoo/action-clickerp_account_reports.action_report_laba_rugi": [
    "E2E-L4-01"
   ],
   "/odoo/action-clickerp_account_reports.action_report_neraca": [
    "E2E-L4-01"
+  ],
+  "/odoo/action-clickerp_account_reports.action_report_trial_balance": [
+   "MGT-L4-10"
   ],
   "/odoo/action-clickerp_ai.action_ai_action": [
    "ITM-L4-02"
@@ -11621,7 +13117,8 @@
    "ITM-L2-05"
   ],
   "/odoo/action-clickerp_documents.action_document": [
-   "ITM-L2-05"
+   "ITM-L2-05",
+   "MGT-L4-10"
   ],
   "/odoo/action-clickerp_documents.action_folder": [
    "ITM-L2-05"
@@ -11630,7 +13127,8 @@
    "ITM-L2-05"
   ],
   "/odoo/action-clickerp_field_service.action_fsm_task": [
-   "ADS-L2-03"
+   "ADS-L2-03",
+   "QCK-L2-02"
   ],
   "/odoo/action-clickerp_hcm.action_bank_change": [
    "HRG-L2-09"
@@ -11651,7 +13149,9 @@
    "HRG-L1-04"
   ],
   "/odoo/action-clickerp_hcm.action_policy": [
-   "HRG-L4-02"
+   "HRG-L2-14",
+   "HRG-L4-02",
+   "HRG-L4-03"
   ],
   "/odoo/action-clickerp_hcm.action_policy_setup": [
    "HRG-L4-02"
@@ -11666,6 +13166,9 @@
   ],
   "/odoo/action-clickerp_hcm_commission.action_split": [
    "MGT-L4-08"
+  ],
+  "/odoo/action-clickerp_hcm_growth.action_note": [
+   "HRG-L3-07"
   ],
   "/odoo/action-clickerp_hcm_growth.action_skill": [
    "HRG-L2-12"
@@ -11691,6 +13194,9 @@
   ],
   "/odoo/action-clickerp_hcm_time.action_correction": [
    "HRG-L1-05"
+  ],
+  "/odoo/action-clickerp_hcm_time.action_holiday_load": [
+   "HRG-L4-03"
   ],
   "/odoo/action-clickerp_hcm_time.action_import": [
    "HRG-L2-08"
@@ -11733,15 +13239,20 @@
    "FIN-L1-04",
    "FIN-L4-01"
   ],
+  "/odoo/action-clickerp_l10n_id_tax.action_tax_report_wizard": [
+   "FIN-L1-05"
+  ],
   "/odoo/action-clickerp_l10n_id_tax.action_tax_vat_line": [
    "FIN-L2-01",
    "FIN-L4-01"
   ],
   "/odoo/action-clickerp_l10n_id_tax.action_tax_vat_period": [
    "FIN-L2-01",
+   "FIN-L2-06",
    "FIN-L4-01"
   ],
   "/odoo/action-clickerp_l10n_id_tax.action_tax_withholding": [
+   "FIN-L1-05",
    "FIN-L2-02"
   ],
   "/odoo/action-clickerp_l10n_id_tax.action_withheld": [
@@ -11788,6 +13299,12 @@
   ],
   "/odoo/action-clickerp_ownership.action_ownership_history": [
    "E2E-L3-06"
+  ],
+  "/odoo/action-clickerp_partner_dedupe.action_candidates": [
+   "ITM-L3-04"
+  ],
+  "/odoo/action-clickerp_partner_dedupe.action_merge_logs": [
+   "ITM-L3-04"
   ],
   "/odoo/action-clickerp_payment_batch.action_batch_payment_outbound": [
    "E2E-L2-01",
@@ -12068,6 +13585,9 @@
   "/odoo/action-clickerp_wa_hub.action_wa_delegation": [
    "SLB-L3-04"
   ],
+  "/odoo/action-clickerp_wa_hub.action_wa_preference": [
+   "ITM-L2-06"
+  ],
   "/odoo/action-clickerp_wa_marketing.action_wa_approval": [
    "ITM-L4-01"
   ],
@@ -12076,6 +13596,12 @@
   ],
   "/odoo/action-crm.crm_lead_action_forecast": [
    "SLP-L4-01"
+  ],
+  "/odoo/action-hr_holidays.hr_leave_allocation_action_approve_department": [
+   "HRG-L4-03"
+  ],
+  "/odoo/action-hr_holidays.open_view_public_holiday": [
+   "HRG-L4-03"
   ],
   "/odoo/action-link_tracker.link_tracker_action": [
    "ITM-L4-03"
@@ -12095,16 +13621,21 @@
    "E2E-L3-03",
    "E2E-L3-04",
    "GDG-L1-02",
-   "GDG-L3-04"
+   "GDG-L3-04",
+   "ITM-L3-06"
   ],
   "/odoo/action-stock.stock_scrapped_moves_action": [
    "GDG-L3-01",
    "PRD-L3-03"
   ],
+  "/odoo/boms": [
+   "PRD-L2-02"
+  ],
   "/odoo/contacts": [
    "ADS-L1-02",
    "ADS-L2-01",
-   "E2E-L3-06"
+   "E2E-L3-06",
+   "FIN-L2-06"
   ],
   "/odoo/crm": [
    "ITM-L4-03",
@@ -12119,8 +13650,10 @@
    "E2E-L3-01",
    "E2E-L4-02",
    "FIN-L1-04",
+   "FIN-L2-06",
    "FIN-L3-04",
    "FIN-L3-05",
+   "FIN-L3-06",
    "SLP-L3-02"
   ],
   "/odoo/customer-payments": [
@@ -12131,7 +13664,14 @@
    "E2E-L3-06",
    "HRG-L2-04",
    "HRG-L2-05",
-   "HRG-L3-02"
+   "HRG-L2-14",
+   "HRG-L2-15",
+   "HRG-L2-16",
+   "HRG-L3-02",
+   "HRG-L3-07"
+  ],
+  "/odoo/entries": [
+   "FIN-L3-06"
   ],
   "/odoo/equipments": [
    "QCK-L4-01"
@@ -12145,6 +13685,9 @@
   "/odoo/inventory": [
    "E2E-L3-01",
    "E2E-L4-01"
+  ],
+  "/odoo/items": [
+   "FIN-L2-04"
   ],
   "/odoo/kepegawaian-saya": [
    "HRG-L1-05",
@@ -12161,6 +13704,7 @@
   "/odoo/manufacturing": [
    "PRD-L1-01",
    "PRD-L2-01",
+   "PRD-L2-02",
    "PRD-L3-02"
   ],
   "/odoo/orders": [
@@ -12183,6 +13727,9 @@
    "E2E-L4-01",
    "GDG-L4-01"
   ],
+  "/odoo/project": [
+   "QCK-L2-02"
+  ],
   "/odoo/purchase": [
    "PUR-L1-01",
    "PUR-L1-02",
@@ -12203,6 +13750,9 @@
   "/odoo/repairs": [
    "ADS-L3-02"
   ],
+  "/odoo/ringkasan": [
+   "ITM-L3-06"
+  ],
   "/odoo/sales": [
    "ADS-L1-01",
    "ADS-L1-04",
@@ -12211,6 +13761,7 @@
    "E2E-L3-02",
    "E2E-L3-05",
    "E2E-L4-02",
+   "ITM-L3-06",
    "SLB-L1-02",
    "SLB-L1-04",
    "SLB-L2-01",
@@ -12222,7 +13773,8 @@
    "SLP-L3-02"
   ],
   "/odoo/time-off-approval": [
-   "HRG-L1-02"
+   "HRG-L1-02",
+   "HRG-L2-15"
   ],
   "/odoo/time-off-overview": [
    "HRG-L1-02"
@@ -12235,7 +13787,8 @@
    "E2E-L3-06",
    "ITM-L1-02",
    "ITM-L2-03",
-   "ITM-L3-03"
+   "ITM-L3-03",
+   "ITM-L3-05"
   ],
   "/odoo/vendor-bills": [
    "E2E-L3-03",
@@ -12244,12 +13797,17 @@
    "FIN-L2-01",
    "FIN-L2-02",
    "FIN-L2-03",
+   "FIN-L2-04",
+   "FIN-L2-05",
+   "FIN-L2-07",
+   "FIN-L2-08",
    "FIN-L3-01",
    "FIN-L4-03",
    "HRG-L3-03"
   ],
   "/odoo/vendor-payments": [
-   "FIN-L2-03"
+   "FIN-L2-03",
+   "FIN-L2-07"
   ],
   "/odoo/vendor-refunds": [
    "E2E-L3-04"
@@ -12259,14 +13817,20 @@
   ]
  },
  "route_targets": {
+  "/odoo/action-account.action_account_audit_trail_report": "mail.message",
   "/odoo/action-base.action_partner_form": "res.partner",
+  "/odoo/action-clickerp_account_asset.action_account_asset": "account.asset",
+  "/odoo/action-clickerp_account_asset.action_account_asset_model": "account.asset",
   "/odoo/action-clickerp_account_closing.action_closing": "clickerp.closing",
+  "/odoo/action-clickerp_account_deferred.action_report_deferred_expense": "clickerp_account_reports.viewer",
   "/odoo/action-clickerp_account_followup.action_partner_followup": "res.partner",
   "/odoo/action-clickerp_account_followup.action_report_followup": "clickerp_account_reports.viewer",
   "/odoo/action-clickerp_account_reports.action_report_aged_payable": "clickerp_account_reports.viewer",
   "/odoo/action-clickerp_account_reports.action_report_aged_receivable": "clickerp_account_reports.viewer",
+  "/odoo/action-clickerp_account_reports.action_report_general_ledger": "clickerp_account_reports.viewer",
   "/odoo/action-clickerp_account_reports.action_report_laba_rugi": "clickerp_account_reports.viewer",
   "/odoo/action-clickerp_account_reports.action_report_neraca": "clickerp_account_reports.viewer",
+  "/odoo/action-clickerp_account_reports.action_report_trial_balance": "clickerp_account_reports.viewer",
   "/odoo/action-clickerp_ai.action_ai_action": "clickerp.ai.action",
   "/odoo/action-clickerp_ai.action_ai_log": "clickerp.ai.log",
   "/odoo/action-clickerp_ai.action_ai_settings": "res.config.settings",
@@ -12304,6 +13868,7 @@
   "/odoo/action-clickerp_hcm_commission.action_period": "hcm.commission.period",
   "/odoo/action-clickerp_hcm_commission.action_plan": "hcm.commission.plan",
   "/odoo/action-clickerp_hcm_commission.action_split": "hcm.commission.split",
+  "/odoo/action-clickerp_hcm_growth.action_note": "hcm.employee.note",
   "/odoo/action-clickerp_hcm_growth.action_skill": "hr.skill",
   "/odoo/action-clickerp_hcm_growth.action_training": "hcm.training",
   "/odoo/action-clickerp_hcm_growth.action_workload": "hcm.workload.signal",
@@ -12312,6 +13877,7 @@
   "/odoo/action-clickerp_hcm_payroll.action_tariff": "hr.rule.parameter.value",
   "/odoo/action-clickerp_hcm_recruit.action_scorecard": "hcm.interview.scorecard",
   "/odoo/action-clickerp_hcm_time.action_correction": "hcm.attendance.correction",
+  "/odoo/action-clickerp_hcm_time.action_holiday_load": "hcm.holiday.load",
   "/odoo/action-clickerp_hcm_time.action_import": "hcm.attendance.import",
   "/odoo/action-clickerp_hcm_time.action_issue": "hcm.attendance.issue",
   "/odoo/action-clickerp_helpdesk.action_ticket": "clickerp.helpdesk.ticket",
@@ -12322,6 +13888,7 @@
   "/odoo/action-clickerp_insights.action_insight_rule": "clickerp.insight.rule",
   "/odoo/action-clickerp_insights.action_page_inbox": "clickerp_insights.workspace",
   "/odoo/action-clickerp_l10n_id_tax.action_number_import": "clickerp.tax.number.import",
+  "/odoo/action-clickerp_l10n_id_tax.action_tax_report_wizard": "clickerp.tax.report.wizard",
   "/odoo/action-clickerp_l10n_id_tax.action_tax_vat_line": "clickerp.tax.vat.line",
   "/odoo/action-clickerp_l10n_id_tax.action_tax_vat_period": "clickerp.tax.vat.period",
   "/odoo/action-clickerp_l10n_id_tax.action_tax_withholding": "clickerp.tax.withholding",
@@ -12339,6 +13906,8 @@
   "/odoo/action-clickerp_mrp_shopfloor.action_clickerp_shopfloor": "clickerp_shopfloor",
   "/odoo/action-clickerp_order_confirm.action_confirmation": "clickerp.order.confirmation",
   "/odoo/action-clickerp_ownership.action_ownership_history": "clickerp.ownership.history",
+  "/odoo/action-clickerp_partner_dedupe.action_candidates": "partner.duplicate.candidate",
+  "/odoo/action-clickerp_partner_dedupe.action_merge_logs": "partner.merge.log",
   "/odoo/action-clickerp_payment_batch.action_batch_payment_outbound": "account.batch.payment",
   "/odoo/action-clickerp_payroll.action_attachment": "hr.salary.attachment",
   "/odoo/action-clickerp_payroll.action_audit_trail": "mail.message",
@@ -12414,33 +13983,41 @@
   "/odoo/action-clickerp_subscriptions.action_subscription_all": "sale.order",
   "/odoo/action-clickerp_subscriptions.action_subscription_quotes": "sale.order",
   "/odoo/action-clickerp_wa_hub.action_wa_delegation": "clickerp.wa.inbox.permission",
+  "/odoo/action-clickerp_wa_hub.action_wa_preference": "clickerp.wa.contact.preference",
   "/odoo/action-clickerp_wa_marketing.action_wa_approval": "marketing.campaign",
   "/odoo/action-clickerp_wa_marketing.action_wa_auto_control": "clickerp.wa.auto.control",
   "/odoo/action-crm.crm_lead_action_forecast": "crm.lead",
+  "/odoo/action-hr_holidays.hr_leave_allocation_action_approve_department": "hr.leave.allocation",
+  "/odoo/action-hr_holidays.open_view_public_holiday": "resource.calendar.leaves",
   "/odoo/action-link_tracker.link_tracker_action": "link.tracker",
   "/odoo/action-stock.method_action_picking_tree_incoming": "stock.picking",
   "/odoo/action-stock.method_action_picking_tree_outgoing": "stock.picking",
   "/odoo/action-stock.stock_scrapped_moves_action": "stock.move",
+  "/odoo/boms": "mrp.bom",
   "/odoo/contacts": "res.partner",
   "/odoo/crm": "crm.lead",
   "/odoo/customer-credit-notes": "account.move",
   "/odoo/customer-invoices": "account.move",
   "/odoo/customer-payments": "account.payment",
   "/odoo/employees": "hr.employee",
+  "/odoo/entries": "account.move",
   "/odoo/equipments": "maintenance.equipment",
   "/odoo/expenses": "hr.expense",
   "/odoo/expenses-to-process": "hr.expense",
   "/odoo/inventory": "stock.picking.type",
+  "/odoo/items": "account.move.line",
   "/odoo/kepegawaian-saya": "clickerp_hcm_my_space",
   "/odoo/maintenance-requests": "maintenance.request",
   "/odoo/manufacturing": "mrp.production",
   "/odoo/orders": "sale.order",
   "/odoo/pekerjaan-saya": "clickerp_my_work",
   "/odoo/physical-inventory": "stock.quant",
+  "/odoo/project": "project.project",
   "/odoo/purchase": "purchase.order",
   "/odoo/purchase-orders": "purchase.order",
   "/odoo/recruitment-applications": "hr.applicant",
   "/odoo/repairs": "repair.order",
+  "/odoo/ringkasan": "clickerp_dashboard",
   "/odoo/sales": "sale.order",
   "/odoo/time-off-approval": "hr.leave",
   "/odoo/time-off-overview": "hr.leave.report.calendar",
