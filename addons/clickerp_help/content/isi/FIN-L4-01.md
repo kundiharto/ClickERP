@@ -1,0 +1,61 @@
+## 1. Kartu Identitas
+
+| | |
+|---|---|
+| **Disiapkan oleh** | Akuntan |
+| **Ditutup oleh** | Manajer Keuangan |
+| **Dipakai saat** | Awal bulan, untuk masa bulan sebelumnya |
+| **Yang harus sudah ada** | Semua faktur dan tagihan bulan itu sudah dikonfirmasi |
+| **Hasil akhir** | Masa tertutup, jurnal PPN terbentuk, dan rekapnya siap dibandingkan dengan Coretax |
+
+## 2. Skenario Lapangan
+
+Rekap PPN dibuka sehari sebelum batas lapor. Ratusan faktur belum punya nomor Faktur Pajak, dan sebagian pelanggannya belum punya NPWP.
+
+Masanya tetap ditutup supaya tidak terlambat. Bulan berikutnya, angka di pembukuan tidak sama dengan yang dilaporkan.
+
+## 3. Latihan Langsung di Data Sandbox 2026
+
+1. Buka **Masa PPN**, lalu buka masa Desember 2026.
+2. Klik **Hitung Ulang dari Pembukuan**. Lihat **Faktur Bermasalah** dan bandingkan dengan jumlah barisnya.
+3. Baris yang bermasalah berwarna. Baca kolom **Catatan/Masalah** di paling kanan. Jangan menutup masanya.
+
+## 4. Langkah Penyelesaian & Titik Estafet
+
+1. **Akuntan:** pastikan faktur dan tagihan bulan itu tidak ada yang masih draf.
+2. **Akuntan:** buka **Masa PPN**, pilih masanya, lalu klik **Hitung Ulang dari Pembukuan**.
+3. **Akuntan:** buka **Impor Nomor Coretax**, klik **Impor Nomor dari Coretax**, pilih daftar Faktur Pajak dari Coretax, lalu klik **Cocokkan**.
+4. **Akuntan:** periksa baris yang belum dicentang, lalu klik **Isi Nomor yang Dicentang**. Masalahnya di Masa PPN langsung berkurang.
+5. **Akuntan:** lengkapi NPWP atau NIK di kontak pelanggan, dan nomor Faktur Pajak di tagihan vendor. Lalu hitung ulang sampai **Faktur Bermasalah** nol.
+
+> **Estafet ke Manajer Keuangan:** kirim jumlah kurang atau lebih bayarnya. Bila masih ada masalah yang tersisa, sebutkan fakturnya dan alasannya.
+
+6. **Manajer Keuangan:** buka masanya, lalu periksa **Faktur Bermasalah** dan bandingkan jumlah PPN dengan Coretax.
+7. **Manajer Keuangan:** klik **Tutup Masa PPN**. Jurnal penutupnya dibuat pada tanggal akhir masa.
+8. **Manajer Keuangan:** laporkan lewat Coretax, lalu simpan rekapnya dengan **Ekspor XLSX**.
+
+## 5. Aturan & Guardrail di Balik Layar
+
+- **Hanya Manajer Keuangan yang menutup dan membuka kembali.** Akuntan menyiapkan sampai siap ditutup.
+- **Masa ditutup berurutan.** Bulan sebelumnya harus tertutup dulu.
+- **Masanya mengikuti tanggal Faktur Pajak.** Bila kosong, yang dipakai tanggal pencatatannya.
+- **PPN masukan tanpa nomor tidak dikreditkan.** Bila nomornya datang sebelum masa ditutup, isi lalu hitung ulang.
+- **Lebih bayar terbawa ke masa berikutnya**, kecuali ditandai restitusi.
+- **Batas lapor diingatkan di Insights** beberapa hari sebelumnya, beserta jumlah faktur bermasalahnya.
+- **Rekap ini bukan SPT.** Pelaporan resminya tetap lewat Coretax.
+
+## 6. Jebakan Umum & Rencana Darurat (Fallback)
+
+| Yang terjadi | Penyebab | Yang dilakukan |
+|---|---|---|
+| Hampir semua faktur bermasalah | Nomor dari Coretax belum diisi | Impor daftarnya sekaligus, jangan diketik satu per satu |
+| Baris impor bertanda **Periksa dulu** | Nilai atau NPWP di berkas berbeda | Baca keterangannya. Betulkan di sumber yang keliru sebelum dicentang |
+| "Hanya Administrator Pajak yang boleh menutup Masa PPN." | Anda masuk sebagai Akuntan | Serahkan ke Manajer Keuangan |
+| "Tutup … terlebih dahulu." | Bulan sebelumnya masih draf | Selesaikan bulan itu dulu |
+| Ada faktur yang perlu dibuat atau dibetulkan setelah masa ditutup | Dokumennya terlambat | Beri tahu Manajer Keuangan sebelum mengubah apa pun. Masanya dibuka kembali, dihitung ulang, lalu laporannya dibetulkan di Coretax |
+
+## 7. Checklist Selesai dengan Benar
+
+- [ ] **Faktur Bermasalah** nol, atau setiap sisanya punya alasan tertulis.
+- [ ] Jumlah faktur dan PPN sama dengan di Coretax.
+- [ ] Masanya berstatus ditutup sebelum batas lapor.

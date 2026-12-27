@@ -385,3 +385,8 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - **Order pembelian ✅** Kenaikan nilai sesudah konfirmasi diperiksa terhadap batas dan isi yang disetujui, dan bisa diajukan langsung dari pesannya.
 - **Hitungan stok ✅** Hanya Administrator Inventaris yang menerapkan selisih, di layar mana pun hitungannya diisi.
 - **Pelajaran:** menyembunyikan tombol tidak cukup, jadi pemeriksaannya ada di server. Tombol yang hilang perlu diganti keterangan, supaya pengguna tahu siapa yang melanjutkan. Kolom hitungan di formulir yang sedang diubah membaca salinan sementara, sehingga tombolnya hilang bila tidak dibaca dari rekaman aslinya. Tes yang gagal karena isi data dibandingkan dengan kode lama, lalu diulang di database kosong yang punya bagan akun.
+
+## 2026-12-27 — Empat panduan keuangan dan gudang, branch `docs/panduan-keuangan-gudang`
+
+- **Panduan ✅** Mutasi rekening dolar, potongan PPh dari pelanggan, tutup Masa PPN, dan biaya impor ke nilai stok. Terverifikasi: 108 dari 126 kasus.
+- **Pelajaran:** skrip yang mencatat dokumen di database yang sama tidak bisa dijalankan bersamaan, karena nomor urutnya saling mengunci. Tombol di formulir penerimaan bisa tersembunyi di balik **Selengkapnya**, jadi letaknya diperiksa di layar sebelum ditulis.

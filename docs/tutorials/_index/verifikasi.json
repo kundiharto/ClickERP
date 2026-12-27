@@ -3030,6 +3030,150 @@
    "addons/clickerp_duplicate_guard/models/duplicate_mixin.py": "1bb03ce26a37e534"
   }
  },
+ "FIN-L3-02": {
+  "verified_at": "2026-12-27",
+  "screens": {
+   "clickerp_bank_reconcile.menu_clickerp_bank_matching": {
+    "menu_path": "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Rekonsiliasi",
+    "route_url": "/odoo/action-clickerp_bank_reconcile.action_clickerp_bank_matching",
+    "required_permissions": [
+     "account.group_account_readonly"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Impor file",
+     "Temukan Transaksi Duplikat",
+     "Rekonsiliasi otomatis",
+     "Rekonsiliasi transaksi",
+     "Batal",
+     "Batalkan",
+     "Buka Entri Jurnal",
+     "Hapus",
+     "Cocokkan batch",
+     "Cari",
+     "×",
+     "Validasi"
+    ]
+   }
+  },
+  "files": {
+   "addons/clickerp_bank_reconcile/models/bank_rec.py": "1b49d110082863fa",
+   "addons/clickerp_bank_reconcile/static/src/matching.xml": "bb05a5d0aabd6e42",
+   "addons/clickerp_bank_reconcile/tests/test_foreign.py": "7d97d80c3a3c2e82"
+  }
+ },
+ "FIN-L3-03": {
+  "verified_at": "2026-12-27",
+  "screens": {
+   "clickerp_bank_reconcile.menu_clickerp_bank_matching": {
+    "menu_path": "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Rekonsiliasi",
+    "route_url": "/odoo/action-clickerp_bank_reconcile.action_clickerp_bank_matching",
+    "required_permissions": [
+     "account.group_account_readonly"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Impor file",
+     "Temukan Transaksi Duplikat",
+     "Rekonsiliasi otomatis",
+     "Rekonsiliasi transaksi",
+     "Batal",
+     "Batalkan",
+     "Buka Entri Jurnal",
+     "Hapus",
+     "Cocokkan batch",
+     "Cari",
+     "×",
+     "Validasi"
+    ]
+   },
+   "clickerp_l10n_id_tax.menu_withheld": {
+    "menu_path": "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Bukti Potong dari Pelanggan",
+    "route_url": "/odoo/action-clickerp_l10n_id_tax.action_withheld",
+    "required_permissions": [
+     "clickerp_l10n_id_tax.group_tax_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru"
+    ]
+   }
+  },
+  "files": {
+   "addons/clickerp_bank_reconcile/models/bank_combo.py": "41281da6dbab6250",
+   "addons/clickerp_bank_tax/models/bank_tax.py": "03199bd67b3854f6",
+   "addons/clickerp_l10n_id_tax/models/withheld.py": "2f0d804444afac39"
+  }
+ },
+ "FIN-L4-01": {
+  "verified_at": "2026-12-27",
+  "screens": {
+   "clickerp_l10n_id_tax.menu_number_import": {
+    "menu_path": "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Impor Nomor Coretax",
+    "route_url": "/odoo/action-clickerp_l10n_id_tax.action_number_import",
+    "required_permissions": [
+     "clickerp_l10n_id_tax.group_tax_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Isi Nomor yang Dicentang",
+     "Batalkan Impor",
+     "Impor Nomor dari Coretax"
+    ]
+   },
+   "clickerp_l10n_id_tax.menu_tax_vat_period": {
+    "menu_path": "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Masa PPN",
+    "route_url": "/odoo/action-clickerp_l10n_id_tax.action_tax_vat_period",
+    "required_permissions": [
+     "clickerp_l10n_id_tax.group_tax_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Minta Persetujuan",
+     "Hitung Ulang dari Pembukuan",
+     "Tutup Masa PPN",
+     "Buka Kembali",
+     "Cetak Rekap",
+     "Ekspor XLSX",
+     "Ekspor CSV"
+    ]
+   }
+  },
+  "files": {
+   "addons/clickerp_l10n_id_tax/models/number_import.py": "57826655e1fdd127",
+   "addons/clickerp_l10n_id_tax/models/vat_period.py": "39bbf215af1fd1d1",
+   "addons/clickerp_l10n_id_tax/views/tax_views.xml": "439fedcfa44b6bdd"
+  }
+ },
  "FIN-L4-02": {
   "verified_at": "2026-12-27",
   "screens": {
@@ -3418,6 +3562,83 @@
    "addons/clickerp_barcode/models/service.py": "a7c7b13b8f730052",
    "addons/clickerp_barcode/models/stock_quant.py": "e9e7ae6ecd8c1e98",
    "addons/clickerp_barcode/static/src/xml/barcode_app.xml": "0d0268f3d4bfddfb"
+  }
+ },
+ "GDG-L4-02": {
+  "verified_at": "2026-12-27",
+  "screens": {
+   "clickerp_landed_cost.menu_landed_cost_account": {
+    "menu_path": "Keuangan & Akuntansi ▸ Vendor ▸ Biaya Impor",
+    "route_url": "/odoo/action-clickerp_landed_cost.action_landed_cost",
+    "required_permissions": [
+     "account.group_account_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Bukukan ke Stok",
+     "Isi dari Analisis Biaya",
+     "Batalkan Draf",
+     "Batalkan Pembagian"
+    ]
+   },
+   "clickerp_landed_cost.menu_landed_cost_purchase": {
+    "menu_path": "Pembelian ▸ Order ▸ Biaya Impor",
+    "route_url": "/odoo/action-clickerp_landed_cost.action_landed_cost",
+    "required_permissions": [
+     "purchase.group_purchase_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_supply",
+     "clickerp_roles.role_supply_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Bukukan ke Stok",
+     "Isi dari Analisis Biaya",
+     "Batalkan Draf",
+     "Batalkan Pembagian"
+    ]
+   },
+   "clickerp_landed_cost.menu_receipts_need_cost": {
+    "menu_path": "Pembelian ▸ Order ▸ Penerimaan Perlu Biaya Impor",
+    "route_url": "/odoo/action-clickerp_landed_cost.action_receipts_need_cost",
+    "required_permissions": [
+     "purchase.group_purchase_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_supply",
+     "clickerp_roles.role_supply_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Tandai sebagai To Do",
+     "Reservasi",
+     "Validasi",
+     "Cetak",
+     "Retur",
+     "Exchange",
+     "Batal",
+     "Kunci",
+     "Buka",
+     "Pembuangan",
+     "Kemasan",
+     "Batch"
+    ]
+   }
+  },
+  "files": {
+   "addons/clickerp_landed_cost/models/landed_cost.py": "66a25b02a1dcc98a",
+   "addons/clickerp_landed_cost/models/picking.py": "32e7a7414b3538d3",
+   "addons/clickerp_landed_cost/views/landed_cost_views.xml": "b8a743b400cdcf0c"
   }
  },
  "HRG-L1-01": {

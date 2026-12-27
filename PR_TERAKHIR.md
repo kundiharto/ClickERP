@@ -1,3 +1,12 @@
+# PR_TERAKHIR — Empat panduan keuangan dan gudang di Pusat Panduan (`clickerp_help`)
+
+- **Panduan baru:** FIN-L3-02 (mutasi rekening dolar), FIN-L3-03 (pelanggan memotong PPh), FIN-L4-01 (tutup Masa PPN), GDG-L4-02 (biaya impor ke nilai stok). Terverifikasi: 108 dari 126 kasus. Peran Keuangan kini lengkap.
+- **Kode aplikasi** tidak berubah.
+- **Cara diperiksa:** alurnya dijalankan di salinan data simulasi dengan akun akuntan, manajer keuangan, staf pembelian, staf gudang, manajer gudang, dan sales. Yang dibuka di peramban: Rekonsiliasi untuk transfer rupiah, transfer yang dipotong PPh, dan rekening dolar; Masa PPN sampai dihitung ulang; serta Biaya Impor dari penerimaan sampai drafnya dibatalkan.
+- **Hasil tes:** 25 tes server Pusat Panduan dan 31 tes alat panduan lulus, 0 gagal. `validate`, `tinjau --ketat`, dan `periksa_readme.py` lulus.
+- **Belum diuji:** mutasi rekening dolar, berkas Coretax, dan jurnal biaya impor yang sebenarnya. Penutupan Masa PPN dan pembukuan biaya impor dijalankan lewat akun perannya di server, tidak diklik di layar.
+- **Pemasangan:** `-u clickerp_help`, lalu mulai ulang server. Tidak ada migrasi.
+
 # PR_TERAKHIR — Batas persetujuan pembelian dan penerapan hitungan stok (`clickerp_approvals`, `clickerp_roles`, `clickerp_barcode`)
 
 - **Order pembelian.** Batas persetujuan juga diperiksa saat order yang sudah dikonfirmasi disimpan. Kenaikan yang melewati batas atau nilai yang disetujui ditolak, dan pesannya membuka **Ajukan Kenaikan** dengan nilai yang sudah terisi. Setelah disetujui, order bisa diubah sampai nilai itu.

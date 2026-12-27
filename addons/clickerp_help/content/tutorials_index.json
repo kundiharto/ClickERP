@@ -3035,7 +3035,7 @@
   {
    "id": "FIN-L3-02",
    "title": "Cocokkan mutasi rekening dolar setelah membayar pemasok luar negeri",
-   "summary": "Kurs saat membayar berbeda dari saat tagihan dicatat, sehingga mutasinya terus menggantung dan selisihnya dihitung di luar sistem.",
+   "summary": "Pasangkan pembayaran ke pemasok luar negeri dengan tagihannya, dan biarkan sistem membukukan selisih kursnya.",
    "problem": "Kurs saat membayar berbeda dari saat tagihan dicatat, sehingga mutasinya terus menggantung dan selisihnya dihitung di luar sistem.",
    "primary_role": "finance",
    "related_roles": [
@@ -3047,32 +3047,55 @@
    "modules": [
     "clickerp_bank_reconcile"
    ],
-   "tags": [],
+   "tags": [
+    "bank",
+    "dolar",
+    "valas",
+    "kurs",
+    "selisih kurs",
+    "pemasok luar negeri",
+    "rekonsiliasi",
+    "impor"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_accountant",
-    "clickerp_roles.role_finance_manager",
-    "clickerp_roles.role_supply",
-    "clickerp_roles.role_supply_manager"
+    "account.group_account_readonly"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "active",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Tagihan vendor bermata uang asing yang belum dibayar, di daftar Tagihan.",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Rekonsiliasi"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "fin l3 02 cocokkan mutasi rekening dolar setelah membayar pemasok luar negeri kurs saat berbeda dari tagihan dicatat sehingga mutasinya terus menggantung dan selisihnya dihitung di sistem finance ar ap tax purchasing sourcing keuangan akuntansi transaksi rekonsiliasi clickerp bank reconcile"
+   "deep_links": [
+    {
+     "label": "Buka Rekonsiliasi",
+     "url": "/odoo/action-clickerp_bank_reconcile.action_clickerp_bank_matching",
+     "required_permissions": [
+      "account.group_account_readonly"
+     ],
+     "menu_xmlid": "clickerp_bank_reconcile.menu_clickerp_bank_matching",
+     "action_xmlid": "clickerp_bank_reconcile.action_clickerp_bank_matching"
+    }
+   ],
+   "friction": {
+    "friction_level": "moderate",
+    "current_step_count": 6,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-BANK-06"
+    ]
+   },
+   "searchable_text": "fin l3 02 cocokkan mutasi rekening dolar setelah membayar pemasok luar negeri kurs saat berbeda dari tagihan dicatat sehingga mutasinya terus menggantung dan selisihnya dihitung di sistem pasangkan pembayaran ke dengan tagihannya biarkan membukukan selisih kursnya finance ar ap tax purchasing sourcing bank valas rekonsiliasi impor keuangan akuntansi transaksi clickerp reconcile dikerjakan oleh akuntan dibantu pembelian bila pemasoknya belum jelas dipakai sudah muncul yang harus ada dikonfirmasi hari pembayarannya terisi hasil akhir lunas tercatat sendiri bulan lalu dibayar bergeser jadi rupiahnya tidak sama dibiarkan karena pas lembar kerja lain tahun ingat asalnya 1 buka cari satu bermata uang asing catat nomor jumlahnya 2 pilih biasa membayarnya 3 klik pada tadi lihat jumlah tampil dalam mata tutup panelnya tanpa mengklik validasi atau rupiah barisnya centang nama sesuai saran nomornya baru sebagian isi dolarnya kotak terbaca 4 baca tabel akan dibukukan dilunasi menjadi laba rugi bukti transfer 5 ikut dipotong biaya akun biayanya 6 bersamaan estafet cocok mana pun kirim tanggal keterangannya terbuka sampai benar keluar dibagi memakai itu periksa sebelum terutama tabelnya diperbarui terlalu jauh ditolak batasnya bisa diubah pengaturan penyebab paling sering adalah salah keterangan memudahkan pencocokan tertulis sana bertanda yakin atas dicocokkan otomatis menentukan selalu dilihat orang masuk perusahaan akunnya perlu dipilih terjadi dilakukan nilai dokumennya keliru beda seluruh diisi kosongkan minta memisahkan sebagai ditawarkan bukan milik kebetulan abaikan urutannya masih lewat tombol bayar baris memasangkan tercentang tampilkan semua batalkan dibatalkan berstatus sisanya memang lama"
   },
   {
    "id": "FIN-L3-03",
    "title": "Pelanggan membayar kurang karena memotong PPh kita",
-   "summary": "Faktur jasa dibayar kurang 2 persen, dan bukti potongnya lupa diminta sampai masa lapor pajak.",
+   "summary": "Kenali potongan PPh dari transfernya, lunasi fakturnya, dan tunggu bukti potongnya sampai diterima.",
    "problem": "Faktur jasa dibayar kurang 2 persen, dan bukti potongnya lupa diminta sampai masa lapor pajak.",
    "primary_role": "finance",
    "related_roles": [
@@ -3087,36 +3110,64 @@
     "clickerp_bank_reconcile",
     "clickerp_bank_tax"
    ],
-   "tags": [],
+   "tags": [
+    "pph 23",
+    "bukti potong",
+    "kurang bayar",
+    "potongan pajak",
+    "jasa",
+    "transfer",
+    "rekonsiliasi"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_accountant",
-    "clickerp_roles.role_finance_manager",
-    "clickerp_roles.role_sales",
-    "clickerp_roles.role_sales_admin",
-    "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service",
-    "clickerp_roles.role_service_manager"
+    "clickerp_l10n_id_tax.group_tax_user"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "active",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Buat faktur jasa untuk pelanggan contoh, lalu catat transfer yang kurang 2% dari DPP-nya.",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Rekonsiliasi",
     "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Bukti Potong dari Pelanggan"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "fin l3 03 pelanggan membayar kurang karena memotong pph kita faktur jasa dibayar 2 persen dan bukti potongnya lupa diminta sampai masa lapor pajak finance ar ap tax sales proyek instansi admin cs keuangan akuntansi transaksi rekonsiliasi indonesia potong dari clickerp l10n id bank reconcile"
+   "deep_links": [
+    {
+     "label": "Buka Rekonsiliasi",
+     "url": "/odoo/action-clickerp_bank_reconcile.action_clickerp_bank_matching",
+     "required_permissions": [
+      "account.group_account_readonly"
+     ],
+     "menu_xmlid": "clickerp_bank_reconcile.menu_clickerp_bank_matching",
+     "action_xmlid": "clickerp_bank_reconcile.action_clickerp_bank_matching"
+    },
+    {
+     "label": "Buka Bukti Potong dari Pelanggan",
+     "url": "/odoo/action-clickerp_l10n_id_tax.action_withheld",
+     "required_permissions": [
+      "clickerp_l10n_id_tax.group_tax_user"
+     ],
+     "menu_xmlid": "clickerp_l10n_id_tax.menu_withheld",
+     "action_xmlid": "clickerp_l10n_id_tax.action_withheld"
+    }
+   ],
+   "friction": {
+    "friction_level": "smooth",
+    "current_step_count": 6,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-TAX-05"
+    ]
+   },
+   "searchable_text": "fin l3 03 pelanggan membayar kurang karena memotong pph kita faktur jasa dibayar 2 persen dan bukti potongnya lupa diminta sampai masa lapor pajak kenali potongan dari transfernya lunasi fakturnya tunggu diterima finance ar ap tax sales proyek instansi admin cs 23 potong bayar transfer rekonsiliasi keuangan akuntansi transaksi indonesia clickerp l10n id bank reconcile dikerjakan oleh akuntan dibantu penjualan untuk meminta ke dipakai saat nilai biasanya yang harus sudah ada dikonfirmasi mutasi diimpor hasil akhir lunas potongannya punya kalibrasi memang wajib jadi uangnya tidak akan ditransfer dibiarkan bersisa sedikit terus menerima pengingat menjelang baru diketahui pernah 1 buat contoh lalu konfirmasi catat sebesar dikurangi dpp dengan nomor di keterangannya 3 buka pada itu muncul gabungan klik baca bagian sana tertulis jumlahnya menjelaskan selisihnya cocokkan jenis rincian pilih periksa sekali lagi validasi penuh 4 barisnya status menunggu berkas estafet atau kirim nama jumlah dipotong minta minggu sama 5 setelah berkasnya datang unggah isi tanggalnya 6 statusnya menjadi dihitung bukan termasuk ppn pas ditawarkan dikenali sejak awal adalah 22 pemungut lainnya ditambahkan manajer konfigurasi biaya ia dicatat sebagai muka bisa diperhitungkan kembali bila berubah diunggah mengisi saja belum cukup mengikuti pencocokan pencocokannya dibatalkan ikut terjadi penyebab dilakukan tawaran tarifnya berbeda sebagian centang akun mukanya sendiri padahal hanya barang kebetulan jangan divalidasi tanyakan dasar lebih satu kemungkinan kuatnya beberapa menyebut lain membetulkan mengubah angka sistem agar kunjung lihat kolom hari tagih mulai terlama berstatus tanpa sisa kecil setiap baris masih ditagih pelanggannya"
   },
   {
    "id": "FIN-L4-01",
    "title": "Tutup Masa PPN tanpa ada faktur bermasalah yang terlewat",
-   "summary": "Rekap PPN disusun mendekati batas lapor dan baru ketahuan ada nomor faktur kosong.",
+   "summary": "Lengkapi nomor Faktur Pajak dan NPWP lebih dulu, lalu tutup masanya setelah daftar masalahnya kosong.",
    "problem": "Rekap PPN disusun mendekati batas lapor dan baru ketahuan ada nomor faktur kosong.",
    "primary_role": "finance",
    "related_roles": [
@@ -3128,33 +3179,60 @@
    "modules": [
     "clickerp_l10n_id_tax"
    ],
-   "tags": [],
+   "tags": [
+    "ppn",
+    "masa ppn",
+    "faktur pajak",
+    "coretax",
+    "npwp",
+    "lapor pajak",
+    "tutup masa"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_accountant",
-    "clickerp_roles.role_admin",
-    "clickerp_roles.role_director",
-    "clickerp_roles.role_finance_manager",
-    "clickerp_roles.role_hr_manager",
-    "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply_manager"
+    "clickerp_l10n_id_tax.group_tax_user"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "active",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Masa PPN Desember 2026 yang masih draf.",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Masa PPN",
     "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Faktur Pajak"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "fin l4 01 tutup masa ppn tanpa ada faktur bermasalah yang terlewat rekap disusun mendekati batas lapor dan baru ketahuan nomor kosong finance ar ap tax manajer direksi keuangan akuntansi pajak indonesia clickerp l10n id"
+   "deep_links": [
+    {
+     "label": "Buka Masa PPN",
+     "url": "/odoo/action-clickerp_l10n_id_tax.action_tax_vat_period",
+     "required_permissions": [
+      "clickerp_l10n_id_tax.group_tax_user"
+     ],
+     "menu_xmlid": "clickerp_l10n_id_tax.menu_tax_vat_period",
+     "action_xmlid": "clickerp_l10n_id_tax.action_tax_vat_period"
+    },
+    {
+     "label": "Buka Impor Nomor Coretax",
+     "url": "/odoo/action-clickerp_l10n_id_tax.action_number_import",
+     "required_permissions": [
+      "clickerp_l10n_id_tax.group_tax_user"
+     ],
+     "menu_xmlid": "clickerp_l10n_id_tax.menu_number_import",
+     "action_xmlid": "clickerp_l10n_id_tax.action_number_import"
+    }
+   ],
+   "friction": {
+    "friction_level": "high_friction",
+    "current_step_count": 8,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-TAX-04",
+     "FRIC-TAX-06"
+    ]
+   },
+   "searchable_text": "fin l4 01 tutup masa ppn tanpa ada faktur bermasalah yang terlewat rekap disusun mendekati batas lapor dan baru ketahuan nomor kosong lengkapi pajak npwp lebih dulu lalu masanya setelah daftar masalahnya finance ar ap tax manajer direksi coretax keuangan akuntansi indonesia clickerp l10n id disiapkan oleh akuntan ditutup dipakai saat awal bulan untuk sebelumnya harus sudah semua tagihan itu dikonfirmasi hasil akhir tertutup jurnal terbentuk rekapnya siap dibandingkan dengan dibuka sehari sebelum ratusan belum punya sebagian pelanggannya tetap supaya tidak terlambat berikutnya angka di pembukuan sama dilaporkan 1 buka desember 2026 2 klik hitung ulang dari lihat bandingkan jumlah barisnya 3 baris berwarna baca kolom catatan masalah paling kanan jangan menutup pastikan masih draf pilih impor cocokkan 4 periksa dicentang isi langsung berkurang 5 atau nik kontak pelanggan vendor sampai nol estafet ke kirim kurang bayarnya bila tersisa sebutkan fakturnya alasannya 6 7 penutupnya dibuat pada tanggal 8 laporkan lewat simpan ekspor xlsx hanya membuka kembali menyiapkan berurutan mengikuti pencatatannya masukan dikreditkan nomornya datang bayar terbawa kecuali ditandai restitusi diingatkan insights beberapa hari beserta bermasalahnya ini bukan spt pelaporan resminya terjadi penyebab dilakukan hampir diisi daftarnya sekaligus diketik satu per bertanda nilai berkas berbeda keterangannya betulkan sumber keliru administrator boleh anda masuk sebagai serahkan terlebih dahulu selesaikan perlu dibetulkan dokumennya beri tahu mengubah apa pun dihitung laporannya setiap sisanya alasan tertulis berstatus"
   },
   {
    "id": "FIN-L4-02",
@@ -4218,7 +4296,7 @@
   {
    "id": "GDG-L4-02",
    "title": "Masukkan ongkos kirim impor dan bea masuk ke nilai stok",
-   "summary": "Nilai stok alat impor hanya sebesar harga pabrik, sehingga labanya tampak terlalu besar.",
+   "summary": "Isi biaya impor dari tagihan yang sebenarnya di penerimaan barangnya, lalu Akuntan membukukannya ke nilai stok.",
    "problem": "Nilai stok alat impor hanya sebesar harga pabrik, sehingga labanya tampak terlalu besar.",
    "primary_role": "gudang",
    "related_roles": [
@@ -4232,29 +4310,59 @@
     "clickerp_landed_cost",
     "clickerp_pi_sourcing"
    ],
-   "tags": [],
+   "tags": [
+    "biaya impor",
+    "landed cost",
+    "ongkos kirim",
+    "bea masuk",
+    "nilai stok",
+    "harga pokok",
+    "laba"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_accountant",
-    "clickerp_roles.role_finance_manager",
-    "clickerp_roles.role_supply",
-    "clickerp_roles.role_supply_manager",
-    "clickerp_roles.role_warehouse"
+    "account.group_account_user",
+    "purchase.group_purchase_user",
+    "stock.group_stock_user"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "active",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Penerimaan dari pemasok luar negeri yang sudah divalidasi, setelah Biaya Impor diaktifkan.",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Pembelian ▸ Order ▸ Penerimaan Perlu Biaya Impor",
     "Pembelian ▸ Order ▸ Biaya Impor"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "gdg l4 02 masukkan ongkos kirim impor dan bea masuk ke nilai stok alat hanya sebesar harga pabrik sehingga labanya tampak terlalu besar gudang logistik finance ar ap tax purchasing sourcing pembelian order penerimaan perlu biaya clickerp landed cost pi product intelligence verifikasi"
+   "deep_links": [
+    {
+     "label": "Buka Penerimaan Perlu Biaya Impor",
+     "url": "/odoo/action-clickerp_landed_cost.action_receipts_need_cost",
+     "required_permissions": [
+      "purchase.group_purchase_user"
+     ],
+     "menu_xmlid": "clickerp_landed_cost.menu_receipts_need_cost",
+     "action_xmlid": "clickerp_landed_cost.action_receipts_need_cost"
+    },
+    {
+     "label": "Buka Biaya Impor",
+     "url": "/odoo/action-clickerp_landed_cost.action_landed_cost",
+     "required_permissions": [
+      "account.group_account_user"
+     ],
+     "menu_xmlid": "clickerp_landed_cost.menu_landed_cost_account",
+     "action_xmlid": "clickerp_landed_cost.action_landed_cost"
+    }
+   ],
+   "friction": {
+    "friction_level": "smooth",
+    "current_step_count": 7,
+    "automation_potential": "partial",
+    "friction_refs": []
+   },
+   "searchable_text": "gdg l4 02 masukkan ongkos kirim impor dan bea masuk ke nilai stok alat hanya sebesar harga pabrik sehingga labanya tampak terlalu besar isi biaya dari tagihan yang sebenarnya di penerimaan barangnya lalu akuntan membukukannya gudang logistik finance ar ap tax purchasing sourcing landed cost pokok laba pembelian order perlu clickerp pi product intelligence verifikasi dimulai oleh dengan memvalidasi barang diisi dibukukan harus sudah ada diaktifkan administrator atas persetujuan keuangan ongkosnya dicatat hasil akhir memuat masuknya luar negeri kapal datang belakangan sebagai biasa laporan penjualan memberi diskon berdasarkan angka itu padahal hampir tidak untung 1 buka bila daftarnya kosong fiturnya belum atau semua 2 satu klik analisis disetujui perkiraannya terisi 3 lihat kolom jurnal masih batalkan draf hitung validasi penerimaannya sesuai jumlah diterima estafet muncul sendiri deretan tombol selengkapnya periksa jenis biayanya setiap baris pilih jumlahnya mengikuti 4 dibagi menurut biasanya berat volume isiannya tersimpan berstatus menunggu beri tahu nomornya 5 baca pratinjau tambahan tiap baru per unit jurnalnya 6 cocokkan ekspedisi dokumen 7 bukukan status menjadi perkiraan bisa menunjuk diposting sekali juga dikembalikan keluar ikut dihitung bagian ppn pph 22 dimasukkan karena diperhitungkan kembali membukukan membatalkan menyiapkan memakai standar terjadi penyebab dilakukan pengaturannya mati minta menyetujui metodenya dulu mengaktifkannya tagihannya dipilih memang hapus barisnya pilihan lain mengonfirmasi pembagian sebelumnya untuk beberapa kedatangan bertahap bagi pembagiannya keliru salah dasar mengklik ulang punya sama lagi"
   },
   {
    "id": "QCK-L1-01",
@@ -9927,6 +10035,9 @@
    "MGT-L4-07",
    "SLB-L4-01"
   ],
+  "/odoo/action-clickerp_l10n_id_tax.action_number_import": [
+   "FIN-L4-01"
+  ],
   "/odoo/action-clickerp_l10n_id_tax.action_tax_vat_line": [
    "FIN-L2-01",
    "FIN-L4-01"
@@ -10466,6 +10577,7 @@
   "/odoo/action-clickerp_helpdesk.action_ticket_sla": "clickerp.helpdesk.ticket.sla",
   "/odoo/action-clickerp_insights.action_insight_rule": "clickerp.insight.rule",
   "/odoo/action-clickerp_insights.action_page_inbox": "clickerp_insights.workspace",
+  "/odoo/action-clickerp_l10n_id_tax.action_number_import": "clickerp.tax.number.import",
   "/odoo/action-clickerp_l10n_id_tax.action_tax_vat_line": "clickerp.tax.vat.line",
   "/odoo/action-clickerp_l10n_id_tax.action_tax_vat_period": "clickerp.tax.vat.period",
   "/odoo/action-clickerp_l10n_id_tax.action_tax_withholding": "clickerp.tax.withholding",
