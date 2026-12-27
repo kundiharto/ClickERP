@@ -23,7 +23,7 @@ Order bernilai besar sudah dikirim ke pemasok saat Direksi baru mendengarnya. Me
 1. **Direksi:** lihat nilai order beberapa bulan terakhir. Pilih batas yang menangkap order besar, bukan hampir semuanya.
 2. **Direksi:** tunjuk sedikitnya dua penyetuju, dan tentukan berapa orang yang harus setuju.
 3. **Administrator:** buka **Persetujuan ▸ Konfigurasi ▸ Kategori Persetujuan**. Di tab **Approver**, isi orangnya dan **Persetujuan Minimum**.
-4. **Administrator:** buka **Gerbang Persetujuan**. Di baris **Order Pembelian**, pilih kategorinya, isi **Nominal Minimum** dan **Gabungkan Order (hari)**, misalnya 7, lalu nyalakan **Aktif**.
+4. **Administrator:** buka **Gerbang Persetujuan**. Di baris **Order Pembelian**, pilih kategorinya, isi **Nominal Minimum** dan **Gabungkan Order (hari)**, misalnya 3, lalu nyalakan **Aktif**.
 5. **Administrator:** coba dengan satu order di bawah batas dan satu di atasnya, memakai akun staf pembelian. Coba juga dua order kecil ke pemasok yang sama.
 6. **Direksi:** sebulan sekali, periksa apakah batas dan jumlah harinya masih sesuai dengan nilai belanja.
 
@@ -32,9 +32,10 @@ Order bernilai besar sudah dikirim ke pemasok saat Direksi baru mendengarnya. Me
 ## 5. Aturan & Guardrail di Balik Layar
 
 - **Nilai yang sama dengan batas sudah kena.** Yang dibandingkan adalah total order, termasuk pajaknya.
-- **Order kecil ke pemasok yang sama bisa dijumlahkan.** Bila jumlah harinya diisi, order yang dikonfirmasi dalam rentang itu dinilai bersama, dan permintaannya menyebut order lainnya. Order yang sudah pernah disetujui tidak dihitung lagi. 0 berarti dinilai satu per satu.
+- **Order kecil ke pemasok yang sama bisa dijumlahkan.** Bila jumlah harinya diisi, order yang dikonfirmasi dalam rentang itu dinilai bersama, dan permintaannya menyebut order lainnya. 0 berarti dinilai satu per satu.
+- **Yang sudah dilihat penyetuju tidak dinilai dua kali.** Itu berlaku untuk order yang disetujui sendiri dan yang disebut di permintaan order lain. Bila nilainya dinaikkan sesudah itu, ordernya dihitung lagi.
 - **Batasnya tetap berlaku setelah order dikonfirmasi.** Kenaikan yang melewati batas, atau melewati nilai yang disetujui, ditolak saat disimpan. Pembelian mengajukannya lewat **Ajukan Kenaikan**.
-- **Yang disetujui pada kenaikan adalah nilai tertingginya.** Barang di dalamnya boleh disesuaikan sampai nilai itu, jadi baca alasannya sebelum menyetujui.
+- **Yang disetujui pada kenaikan adalah nilai tertingginya.** Barang di dalamnya boleh disesuaikan sampai nilai itu, jadi baca alasannya sebelum menyetujui. Order lain yang ikut digabung disebut di sana.
 - **Mata uang asing dihitung ke rupiah lebih dulu.**
 - **Nilai yang naik sebelum dikonfirmasi membatalkan persetujuannya.** Order itu perlu diajukan lagi. Nilai yang turun tetap sah.
 - **Pengaju tidak bisa menyetujui permintaannya sendiri**, walaupun namanya ada di daftar penyetuju.
@@ -48,7 +49,7 @@ Order bernilai besar sudah dikirim ke pemasok saat Direksi baru mendengarnya. Me
 | Penyetuju membuat order sendiri, lalu tidak bisa menyetujuinya | Aturannya memang begitu | Penyetuju yang lain memutuskannya |
 | Order kecil tiba-tiba perlu persetujuan | Digabung dengan order lain ke pemasok yang sama | Baca keterangan kuning di ordernya; order lainnya disebut di sana |
 | Pembelian tidak bisa menaikkan harga order yang sudah dikonfirmasi | Nilai barunya belum disetujui | Pembelian mengklik **Ajukan Kenaikan**. Order diubah setelah disetujui |
-| Hampir semua order perlu persetujuan | Batasnya terlalu rendah | Naikkan batasnya. Persetujuan yang terlalu sering biasanya tidak dibaca lagi |
+| Hampir semua order perlu persetujuan | Batasnya terlalu rendah, atau jumlah harinya terlalu panjang | Naikkan batasnya atau perpendek harinya. Persetujuan yang terlalu sering biasanya tidak dibaca lagi |
 | Tidak ada yang tahu kapan batasnya diubah | Gerbang tidak menyimpan riwayat perubahan | Catat tanggal, nilai lama, dan nilai barunya di keputusan Direksi |
 
 ## 7. Checklist Selesai dengan Benar

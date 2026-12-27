@@ -2,7 +2,7 @@
 
 Nilai yang naik, barang baru, dan mata uang lain dibandingkan dengan isi sebelum disimpan. Bila gerbangnya menuntut persetujuan dan
 belum ada yang mencakup isi baru itu, perubahannya ditolak dan pesannya membuka “Ajukan Kenaikan”. Penurunan dan catatan tetap bebas."""
-from markupsafe import escape
+from markupsafe import Markup
 
 from odoo import api, fields, models
 from odoo.exceptions import RedirectWarning, UserError
@@ -64,6 +64,7 @@ class PurchaseOrder(models.Model):
             if not changes or not order.sudo()._approval_required() or order._approval_covers(new):
                 continue
             text = _('%(o)s sudah dikonfirmasi, jadi perubahan ini perlu disetujui dulu: %(c)s.', o=order.name, c='; '.join(changes))
+            text = ' '.join(filter(None, [text, order._approval_reason()]))
             if new['partner'] != old['partner'] or set(new['totals']) != set(old['totals']):
                 raise UserError(_('%s Pemasok dan mata uang hanya bisa diganti dengan membatalkan order ini, lalu membuat order baru.', text))
             if order._approval_requests()[:1].state in WAITING:
@@ -134,9 +135,9 @@ class PurchaseRaise(models.TransientModel):
         # Penyetuju menilai nilai tertinggi beserta alasannya, jadi barang di dalamnya tidak dibatasi lagi.
         content.update(totals={key: self.new_amount for key in content['totals']}, items=None)
         money = lambda value: formatLang(self.env, value, currency_obj=currency)
-        order._approval_send(gate, content, amount, escape(_(
-            'Order ini sudah dikonfirmasi senilai %(a)s. Diminta naik sampai %(b)s. Alasan: %(r)s',
-            a=money(self.current_amount), b=money(self.new_amount), r=self.reason)))
+        text = _('Order ini sudah dikonfirmasi senilai %(a)s. Diminta naik sampai %(b)s. Alasan: %(r)s',
+                 a=money(self.current_amount), b=money(self.new_amount), r=self.reason)
+        order._approval_send(gate, content, amount, Markup('<br/>').join(filter(None, [text, order._approval_window_text(gate, amount)])))
         return {'type': 'ir.actions.client', 'tag': 'display_notification', 'params': {
             'type': 'success', 'message': _('Kenaikan %s sudah diajukan. Ubah ordernya setelah disetujui.', order.name),
             'next': {'type': 'ir.actions.act_window_close'}}}

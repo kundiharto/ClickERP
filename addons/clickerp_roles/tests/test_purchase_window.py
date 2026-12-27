@@ -73,6 +73,61 @@ class TestPurchaseWindow(test_purchase_raise.TestPurchaseRaise):
         with self.assertRaises(ValidationError):
             self.env.ref('clickerp_roles.gate_batch').window_days = 5
 
+    # ------------------------------------------------------------------ yang sudah dilihat penyetuju
+    def _together(self, first=600, second=700):
+        """Order kedua disetujui sambil menyebut order pertama, lalu dikonfirmasi."""
+        first, second = self._confirmed(first), self._po(second)
+        self._approve(self.env['clickerp.approval.request'].browse(second.action_request_approval()['res_id']))
+        second.button_confirm()
+        return first, second
+
+    def test_57_mentioned_order_is_not_judged_twice(self):
+        self._together()
+        self.assertEqual(self._confirmed(600).state, 'purchase', 'keduanya sudah dilihat penyetuju')
+
+    def test_58_raised_after_it_was_mentioned(self):
+        first, _second = self._together()
+        first.order_line.price_unit = 900   # sendirian masih di bawah batas
+        with self.assertRaisesRegex(UserError, first.name):
+            self._po(200).button_confirm()
+
+    def test_59_raised_after_its_own_approval(self):
+        _first, second = self._together()
+        second.order_line.price_unit = 900
+        with self.assertRaisesRegex(UserError, second.name):
+            self._po(200).button_confirm()
+
+    def test_60_refused_request_is_not_seen(self):
+        first, second = self._confirmed(600), self._po(700)
+        self.env['clickerp.approval.request'].browse(second.action_request_approval()['res_id']).with_user(self.approver).action_refuse()
+        self.env.invalidate_all()
+        with self.assertRaisesRegex(UserError, first.name):
+            self._po(500).button_confirm()
+
+    def test_61_large_order_from_before_the_gate(self):
+        self.gate.active = False
+        self._po(5000).button_confirm()
+        self.gate.active = True
+        self.assertEqual(self._confirmed(600).state, 'purchase', 'yang sendirian mencapai batas bukan order yang dipecah')
+
+    def test_62_raise_names_the_neighbours(self):
+        first, po = self._confirmed(600), self._confirmed(300)
+        self._assert_held(po, lambda: po.order_line.write({'price_unit': 500}), first.name)
+        request = self._ask(po, 500)
+        self.assertIn(first.name, request.reason, 'penyetuju tahu apa yang digabung')
+        self.assertIn('Pemasok menaikkan harga', request.reason)
+        self._approve(request)
+        po.order_line.price_unit = 500
+        self.assertEqual(self._confirmed(600).state, 'purchase')
+
+    def test_63_small_order_does_not_cancel_the_approval(self):
+        self._confirmed(600)
+        second = self._po(700)
+        self._approve(self.env['clickerp.approval.request'].browse(second.action_request_approval()['res_id']))
+        self._confirmed(100)
+        second.button_confirm()
+        self.assertEqual(second.state, 'purchase')
+
 
 # Hanya meminjam penyiapan; tes kenaikan nilai dijalankan di berkasnya sendiri.
 for _name in dir(test_purchase_raise.TestPurchaseRaise):

@@ -32,7 +32,7 @@ last_verified_at: "2026-12-27"
 friction_level: moderate
 current_step_count: 5
 automation_potential: full_with_permission
-friction_refs: [FRIC-SO-12, FRIC-SO-11]
+friction_refs: [FRIC-SO-11]
 key_buttons: []
 evidence_files:
   - addons/clickerp_sale_control/models/partner.py

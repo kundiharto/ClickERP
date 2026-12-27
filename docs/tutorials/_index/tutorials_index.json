@@ -2749,12 +2749,10 @@
     }
    ],
    "friction": {
-    "friction_level": "moderate",
+    "friction_level": "smooth",
     "current_step_count": 7,
     "automation_potential": "partial",
-    "friction_refs": [
-     "FRIC-BANK-03"
-    ]
+    "friction_refs": []
    },
    "searchable_text": "fin l1 02 impor mutasi rekening rupiah dan cocokkan dengan faktur uang masuk terlihat di tetapi fakturnya masih tertulis belum dibayar unggah dari bank biarkan sistem mencocokkan yang nomornya jelas lalu selesaikan sisanya satu per finance ar ap tax rekonsiliasi pembayaran lunas keuangan akuntansi transaksi clickerp import reconcile dikerjakan oleh staf sebaiknya setiap hari dibantu penjualan bila pengirim uangnya tidak dikenali dipakai saat sudah bisa diunduh harus ada file internet banking hasil akhir berstatus punya penjelasan pelanggan mentransfer senin kamis menulis jadi pengingat tagihan tetap terkirim tersinggung karena merasa membayar memang sejak hanya mencatatnya 1 buka pilih 2 klik otomatis muncul baru pratinjau tersimpan 3 baca pasangannya tutup jendelanya periksa jurnal terisi adalah pertama tentu anda uji gulir ke bawah jendela jumlah baris selisih bersih daftar hasilnya menampilkan tanggal keterangan tiap 4 rekeningnya nomor jumlahnya sama dicentang tombol 5 untuk barisnya saran namanya transfer paling atas beserta alasannya sebelum memilih 6 biaya isi akunnya akun misalnya administrasi 7 setelah 0 00 validasi estafet kirim keterangannya terbuka sampai jawaban dua kali pernah diimpor dilewati tumpang tindih aman persis calon lain bertanda perlu dicek menunggu keputusan sisa diberi sehingga tanpa mata asing juga dicocokkan kurs kursnya tampil gabungan ditawarkan dibukukan sendiri memutuskan terjadi penyebab dilakukan seperti apa bagian semua duplikat itu diunggah unduh berikutnya salah diperiksa jangan minta manajer menghapusnya ulang bertulisan nama mirip hampir ragu tanyakan banyak atau kurang dipotong pph sekaligus pada rincian tercatat bukti potongnya ditunggu potong terpilih tampilkan cari batalkan lagi ditanyakan seseorang"
   },
@@ -3242,9 +3240,7 @@
     "friction_level": "smooth",
     "current_step_count": 6,
     "automation_potential": "partial",
-    "friction_refs": [
-     "FRIC-TAX-05"
-    ]
+    "friction_refs": []
    },
    "searchable_text": "fin l3 03 pelanggan membayar kurang karena memotong pph kita faktur jasa dibayar 2 persen dan bukti potongnya lupa diminta sampai masa lapor pajak kenali potongan dari transfernya lunasi fakturnya tunggu diterima finance ar ap tax sales proyek instansi admin cs 23 potong bayar transfer rekonsiliasi keuangan akuntansi transaksi indonesia clickerp l10n id bank reconcile dikerjakan oleh akuntan dibantu penjualan untuk meminta ke dipakai saat nilai biasanya yang harus sudah ada dikonfirmasi mutasi diimpor hasil akhir lunas potongannya punya kalibrasi memang wajib jadi uangnya tidak akan ditransfer dibiarkan bersisa sedikit terus menerima pengingat menjelang baru diketahui pernah 1 buat contoh lalu konfirmasi catat sebesar dikurangi dpp dengan nomor di keterangannya 3 buka pada itu muncul gabungan klik baca bagian sana tertulis jumlahnya menjelaskan selisihnya cocokkan jenis rincian pilih periksa sekali lagi validasi penuh 4 barisnya status menunggu berkas estafet atau kirim nama jumlah dipotong minta minggu sama 5 setelah berkasnya datang unggah isi tanggalnya 6 statusnya menjadi dihitung bukan termasuk ppn pas ditawarkan dikenali sejak awal adalah 22 pemungut lainnya ditambahkan manajer konfigurasi biaya ia dicatat sebagai muka bisa diperhitungkan kembali bila berubah diunggah mengisi saja belum cukup ditunggu lebih 30 hari diingatkan sendiri kartunya insights salesperson pelanggannya mendapat aktivitas jaraknya diatur mengikuti pencocokan pencocokannya dibatalkan ikut terjadi penyebab dilakukan tawaran tarifnya berbeda sebagian centang akun mukanya padahal hanya barang kebetulan jangan divalidasi tanyakan dasar satu kemungkinan kuatnya beberapa menyebut lain membetulkan mengubah angka sistem agar kunjung menerbitkannya pakai saringan tagih mulai terlama berstatus tanpa sisa kecil setiap baris masih ditagih"
   },
@@ -3523,7 +3519,7 @@
     "automation_potential": "none",
     "friction_refs": []
    },
-   "searchable_text": "pur l1 01 kejar permintaan harga yang belum dijawab pemasok dikirim lalu terlupakan sampai penjualan menanyakannya biarkan sistem menunjukkan menjawab tegur lewat email sudah berisi permintaannya purchasing sourcing rfq follow up penawaran pembelian order insights rekomendasi purchase clickerp dikerjakan oleh staf dibantu bila tenggat pelanggannya perlu dipastikan dipakai saat setiap pagi setelah ada harus alamat di kontaknya hasil akhir ditegur atau dibatalkan ke tiga hari senin satu dua diam pekerjaan lain datang dan keduanya jumat sales menelepon harganya barulah pemasoknya dihubungi lagi pelanggan menunggu seminggu lebih lama 1 buka 2 klik angka ppw pada baris saya daftarnya tersaring menjadi cukup dibaca jangan mengirim dari latihan ini buat isi produknya kirim statusnya sejak itu harinya dihitung keesokan paginya cari tanpa kabar lima muncul sana 3 barisnya pesan emailnya sama beserta pdf nya tambahkan kalimat teguran 4 telepon dokumen ketik produk 5 minta waktu tunda pilih lamanya 6 cocok konfirmasi tidak ditutup dengan batal estafet gudang begitu dikonfirmasi penerimaannya sendiri perkiraan kedatangan tanggal dijanjikan hilang rekomendasinya selesai memberi balasan masuk dokumennya sebagai obrolan terbaca tulis catatannya log catatan tepi kanan atas batas nilai disetujui dulu tombol persetujuan sebelum bisa terjadi penyebab dilakukan masih draf karena lihat daftar salah kosong perbaiki ditolak nilainya tunggu keputusannya jumlah dinaikkan melewati ajukan kenaikan pesannya alasannya ubah ordernya untuk sebagian barang saja semua mereka jual hapus ditawarkan anda diketik jadi"
+   "searchable_text": "pur l1 01 kejar permintaan harga yang belum dijawab pemasok dikirim lalu terlupakan sampai penjualan menanyakannya biarkan sistem menunjukkan menjawab tegur lewat email sudah berisi permintaannya purchasing sourcing rfq follow up penawaran pembelian order insights rekomendasi purchase clickerp dikerjakan oleh staf dibantu bila tenggat pelanggannya perlu dipastikan dipakai saat setiap pagi setelah ada harus alamat di kontaknya hasil akhir ditegur atau dibatalkan ke tiga hari senin satu dua diam pekerjaan lain datang dan keduanya jumat sales menelepon harganya barulah pemasoknya dihubungi lagi pelanggan menunggu seminggu lebih lama 1 buka 2 klik angka ppw pada baris saya daftarnya tersaring menjadi cukup dibaca jangan mengirim dari latihan ini buat isi produknya kirim statusnya sejak itu harinya dihitung keesokan paginya cari tanpa kabar lima muncul sana 3 barisnya pesan emailnya sama beserta pdf nya tambahkan kalimat teguran 4 telepon dokumen ketik produk 5 minta waktu tunda pilih lamanya 6 cocok konfirmasi tidak ditutup dengan batal estafet gudang begitu dikonfirmasi penerimaannya sendiri perkiraan kedatangan tanggal dijanjikan hilang rekomendasinya selesai memberi balasan masuk dokumennya sebagai obrolan terbaca tulis catatannya log catatan tepi kanan atas batas nilai disetujui dulu tombol persetujuan sebelum bisa beberapa terakhir ikut dijumlahkan jadi gabungkan kebutuhannya dalam terjadi penyebab dilakukan masih draf karena lihat daftar salah kosong perbaiki ditolak nilainya jumlahnya mencapai tunggu keputusannya jumlah dinaikkan melewati ajukan kenaikan pesannya alasannya ubah ordernya untuk sebagian barang saja semua mereka jual hapus ditawarkan anda diketik"
   },
   {
    "id": "PUR-L2-01",
@@ -8343,7 +8339,6 @@
     "current_step_count": 5,
     "automation_potential": "full_with_permission",
     "friction_refs": [
-     "FRIC-SO-12",
      "FRIC-SO-11"
     ]
    },
@@ -8469,12 +8464,11 @@
     "current_step_count": 6,
     "automation_potential": "partial",
     "friction_refs": [
-     "FRIC-PUR-05",
      "FRIC-APV-06",
      "FRIC-APV-07"
     ]
    },
-   "searchable_text": "mgt l4 04 pembelian di atas batas nilai wajib disetujui dulu order besar terlanjur dikonfirmasi sebelum manajemen melihat nilainya tentukan tunjuk penyetujunya lalu coba dipakai semua orang manajer direksi purchasing sourcing it digital markom persetujuan penyetuju konfigurasi kategori gerbang untuk ditinjau clickerp approvals purchase roles peran integrasi lintas modul diputuskan oleh dipasang administrator dijalankan sebagai pengaju saat awal pemakaian atau batasnya sudah tidak sesuai dengan belanja sekarang hasil akhir bisa bernilai dikirim ke pemasok baru mendengarnya membatalkannya berarti kehilangan uang muka dan ada yang tahu siapa mengizinkan 1 akun staf buat tepat klik konfirmasi pesannya menyebut diperlukan 2 turunkan jumlahnya sampai bawah lagi 3 naikkan itu simpan menawarkan ajukan kenaikan tutup buang perubahannya lihat beberapa bulan terakhir pilih menangkap bukan hampir semuanya sedikitnya dua berapa harus setuju buka tab approver isi orangnya minimum 4 baris kategorinya nominal gabungkan hari misalnya 7 nyalakan aktif 5 satu atasnya memakai juga kecil sama 6 sebulan sekali periksa apakah jumlah harinya masih estafet umumkan kena menampilkan minta melihatnya dibandingkan adalah total termasuk pajaknya dijumlahkan bila diisi dalam rentang dinilai bersama permintaannya lainnya pernah dihitung 0 per tetap berlaku setelah melewati ditolak disimpan mengajukannya lewat pada tertingginya barang dalamnya boleh disesuaikan jadi baca alasannya menyetujui mata asing rupiah lebih naik membatalkan persetujuannya perlu diajukan turun sah sendiri walaupun namanya daftar hanya diubah terjadi penyebab dilakukan permintaan menunggu berhari cuti penggantinya dari alihkan menurut panduan pengalihan help l2 01 membuat menyetujuinya aturannya memang begitu lain memutuskannya tiba digabung keterangan kuning ordernya disebut sana menaikkan harga barunya belum mengklik terlalu rendah sering biasanya dibaca kapan menyimpan riwayat perubahan catat tanggal lama keputusan berhenti dicoba dinaikkan tanpa kedua"
+   "searchable_text": "mgt l4 04 pembelian di atas batas nilai wajib disetujui dulu order besar terlanjur dikonfirmasi sebelum manajemen melihat nilainya tentukan tunjuk penyetujunya lalu coba dipakai semua orang manajer direksi purchasing sourcing it digital markom persetujuan penyetuju konfigurasi kategori gerbang untuk ditinjau clickerp approvals purchase roles peran integrasi lintas modul diputuskan oleh dipasang administrator dijalankan sebagai pengaju saat awal pemakaian atau batasnya sudah tidak sesuai dengan belanja sekarang hasil akhir bisa bernilai dikirim ke pemasok baru mendengarnya membatalkannya berarti kehilangan uang muka dan ada yang tahu siapa mengizinkan 1 akun staf buat tepat klik konfirmasi pesannya menyebut diperlukan 2 turunkan jumlahnya sampai bawah lagi 3 naikkan itu simpan menawarkan ajukan kenaikan tutup buang perubahannya lihat beberapa bulan terakhir pilih menangkap bukan hampir semuanya sedikitnya dua berapa harus setuju buka tab approver isi orangnya minimum 4 baris kategorinya nominal gabungkan hari misalnya nyalakan aktif 5 satu atasnya memakai juga kecil sama 6 sebulan sekali periksa apakah jumlah harinya masih estafet umumkan kena menampilkan minta melihatnya dibandingkan adalah total termasuk pajaknya dijumlahkan bila diisi dalam rentang dinilai bersama permintaannya lainnya 0 per dilihat kali berlaku sendiri disebut permintaan lain dinaikkan sesudah ordernya dihitung tetap setelah melewati ditolak disimpan mengajukannya lewat pada tertingginya barang dalamnya boleh disesuaikan jadi baca alasannya menyetujui ikut digabung sana mata asing rupiah lebih naik membatalkan persetujuannya perlu diajukan turun sah walaupun namanya daftar hanya diubah terjadi penyebab dilakukan menunggu berhari cuti penggantinya dari alihkan menurut panduan pengalihan help l2 01 membuat menyetujuinya aturannya memang begitu memutuskannya tiba keterangan kuning menaikkan harga barunya belum mengklik terlalu rendah panjang perpendek sering biasanya dibaca kapan menyimpan riwayat perubahan catat tanggal lama keputusan berhenti dicoba tanpa kedua"
   },
   {
    "id": "MGT-L4-05",
@@ -9888,7 +9882,6 @@
     "current_step_count": 11,
     "automation_potential": "partial",
     "friction_refs": [
-     "FRIC-CLS-01",
      "FRIC-CLS-02",
      "FRIC-CLS-03"
     ]

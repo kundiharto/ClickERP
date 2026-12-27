@@ -24,10 +24,10 @@ visibility: role_restricted
 status: verified
 sandbox_anchor: "Transaksi yang belum dicocokkan di layar Rekonsiliasi, pada rekening rupiah mana pun."
 last_verified_at: "2026-12-27"
-friction_level: moderate
+friction_level: smooth
 current_step_count: 7
 automation_potential: partial
-friction_refs: [FRIC-BANK-03]
+friction_refs: []
 key_buttons: ["Rekonsiliasi otomatis", "Validasi", "Batalkan"]
 evidence_files:
   - addons/clickerp_bank_import/views/bank_import_views.xml

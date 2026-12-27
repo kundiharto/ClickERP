@@ -35,6 +35,7 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Lebih baik**
 
+- `16.48 WIB` · **Order yang digabung tidak lagi dinilai dua kali.** Order yang sudah disebut di permintaan yang disetujui tidak menahan order berikutnya, dan saat nilai order dinaikkan, penyetuju melihat order lain yang ikut dijumlahkan. [Panduan](docs/modul/produktivitas.md#persetujuan)
 - `16.11 WIB` · **Warna Ringkasan kembali cerah.** Latar abu pada Ringkasan, Insights, Laporan Penjualan, dan bilah menu diganti dengan warna asli ClickERP. Grafik, gerak, dan susunan kartunya tetap, dan kartu yang sudah selesai dihitung tidak lagi tampak pudar. [Panduan](docs/dashboard.md)
 - `16.06 WIB` · **Barang yang telat dipesan tidak lagi tampak cukup di jadwal induk.** Order dari Replenish kini tertulis datang sesuai waktu kirim pemasoknya, bukan hari ini, dan **Stok akhir** tetap merah sampai barangnya tiba. Order lama tidak ikut berubah; betulkan tanggal datangnya bila perlu. [Panduan](docs/modul/manufaktur-mutu.md#jadwal-induk-produksi)
 - `15.53 WIB` · **Bukti potong yang lama ditunggu diingatkan sendiri.** Setelah 30 hari kartunya muncul di Insights, dan salesperson pelanggannya mendapat aktivitas untuk memintanya. Jaraknya bisa diubah. [Panduan](docs/pajak-indonesia.md#pph-yang-dipotong-pelanggan)

@@ -438,3 +438,8 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - **Pengingat dan bank ✅** Bukti potong yang lama ditunggu diminta lewat salesperson, dan nama di keterangan bank mendahulukan tagihannya.
 - **Warna dashboard ✅** Kembali ke warna asli atas permintaan pengguna; grafiknya tetap.
 - **Pelajaran:** `@api.constrains` dijalankan sebagai sistem, jadi pemeriksaan hak di dalamnya tidak pernah berlaku. Hak diperiksa di `create` dan `write`, atau lewat aturan akses. Celah ini tertangkap tes sebelum dirilis.
+
+## 2026-12-27 — Penjumlahan order dirapikan, branch `fix/order-gabungan-rapi`
+
+- **Batas persetujuan ✅** Order yang sudah dilihat penyetuju tidak dinilai dua kali, dan kenaikan harga menyebut order lain yang digabung.
+- **Pelajaran:** di data simulasi, jangka 7 hari menahan sekitar 27 order sebulan dan 3 hari sekitar 17, jadi panduan menyarankan 3.

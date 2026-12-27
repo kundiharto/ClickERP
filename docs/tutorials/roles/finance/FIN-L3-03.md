@@ -27,7 +27,7 @@ last_verified_at: "2026-12-27"
 friction_level: smooth
 current_step_count: 6
 automation_potential: partial
-friction_refs: [FRIC-TAX-05]
+friction_refs: []
 key_buttons: ["Validasi"]
 evidence_files:
   - addons/clickerp_bank_tax/models/bank_tax.py

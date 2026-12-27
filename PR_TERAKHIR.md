@@ -1,3 +1,15 @@
+# PR_TERAKHIR — Penjumlahan order ke pemasok yang sama dirapikan
+
+- **Yang sudah dilihat penyetuju (`clickerp_roles`)** tidak dihitung lagi, termasuk order yang disebut di permintaan order lain. Bila nilainya dinaikkan sesudah itu, ordernya dihitung lagi.
+- **Order yang sendirian mencapai batas** tidak ikut dijumlahkan. Itu sudah dinilai sendiri, atau dikonfirmasi sebelum gerbangnya dinyalakan.
+- **Kenaikan setelah dikonfirmasi:** pesan dan permintaannya menyebut order lain yang digabung.
+- **Pusat Panduan:** lima panduan yang celahnya sudah ditutup di rilis sebelumnya kini juga tercatat selesai, dan indeksnya dibangun ulang.
+- **Data:** tidak ada kolom atau migrasi baru. Permintaan yang disetujui sebelum pembaruan ini tidak mencatat order yang disebutnya, jadi order itu masih bisa dihitung sekali lagi.
+- **Hasil tes:** 30 tes penjumlahan dan kenaikan order lulus di database bersih, 7 di antaranya baru.
+- **Dicoba** di salinan data simulasi dengan jangka 3 hari.
+- **Belum diuji:** lebih dari satu perusahaan.
+- **Pemasangan:** `-u clickerp_roles,clickerp_help`, lalu mulai ulang server.
+
 # PR_TERAKHIR — Tutup bulan, pelanggan menunggak, order terpecah, bukti potong, dan nama di mutasi bank
 
 - **Tutup bulan (`clickerp_account_closing`).** Menu **Penutupan Buku** kini punya jenis Bulanan dengan daftar periksa yang sama. **Kunci Bulan Ini** menampilkan ringkasan dulu. **Buka Kembali** wajib beralasan, berlaku juga untuk tahunan, dan hanya untuk Administrator Akuntansi. Akuntan menyiapkan. Bawaannya mati.

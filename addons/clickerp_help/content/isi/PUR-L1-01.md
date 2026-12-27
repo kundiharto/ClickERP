@@ -37,7 +37,7 @@ Cukup dibaca. Jangan mengirim email dari latihan ini.
 - **Hilang sendiri setelah dijawab.** Rekomendasinya selesai bila pemasok memberi harga atau permintaannya dibatalkan.
 - **Balasan email pemasok masuk ke dokumennya** dan dihitung sebagai kabar.
 - **Telepon dan obrolan tidak terbaca sistem.** Ketik harganya, atau tulis catatannya lewat **Pesan ▸ Log catatan** di tepi kanan.
-- **Order di atas batas nilai perlu disetujui dulu.** Tombol **Minta Persetujuan** muncul di dokumennya sebelum bisa dikonfirmasi.
+- **Order di atas batas nilai perlu disetujui dulu.** Tombol **Minta Persetujuan** muncul di dokumennya sebelum bisa dikonfirmasi. Order lain ke pemasok yang sama beberapa hari terakhir bisa ikut dijumlahkan, jadi gabungkan kebutuhannya dalam satu order.
 
 ## 6. Jebakan Umum & Rencana Darurat (Fallback)
 
@@ -45,7 +45,7 @@ Cukup dibaca. Jangan mengirim email dari latihan ini.
 |---|---|---|
 | Permintaannya tidak muncul di Rekomendasi | Belum lima hari, atau statusnya masih draf karena belum dikirim dari sistem | Lihat **PPw Dikirim** di daftar Permintaan Penawaran |
 | Email teguran tidak sampai | Alamat email pemasok salah atau kosong | Perbaiki di kontaknya, lalu kirim lagi |
-| **Konfirmasi Order** ditolak | Nilainya di atas batas dan belum disetujui | Klik **Minta Persetujuan**, lalu tunggu keputusannya |
+| **Konfirmasi Order** ditolak | Nilainya, atau jumlahnya dengan order lain ke pemasok yang sama, mencapai batas dan belum disetujui | Klik **Minta Persetujuan**, lalu tunggu keputusannya |
 | Harga atau jumlah tidak bisa dinaikkan setelah dikonfirmasi | Nilainya melewati batas, atau melewati nilai yang disetujui | Klik **Ajukan Kenaikan** di pesannya, isi alasannya, lalu ubah ordernya setelah disetujui |
 | Pemasok menjawab untuk sebagian barang saja | Tidak semua barang mereka jual | Hapus baris yang tidak ditawarkan, lalu minta ke pemasok lain |
 
