@@ -388,7 +388,7 @@ Centang **Disetahunkan** hanya untuk orang yang baru menjadi atau berhenti menja
 2. Pastikan atasan, departemen, dan jadwal kerja setiap karyawan terisi.
 3. Bekerjalah seperti biasa. Inquiry, sourcing, penawaran, pembelian, tagihan, tiket, konten, cuti, aktivitas, dan persetujuan terukur sendiri.
 4. Setiap orang membuka **Kinerja Saya**; atasan membuka **Anggota Tim** dan **Beban Kerja**. Klik angka untuk melihat dokumennya.
-5. Angka terasa keliru? Klik **Ajukan klarifikasi** pada pekerjaannya. Orang lain yang memutuskan, dan koreksinya tercatat.
+5. Angka terasa keliru? Klik **Ajukan klarifikasi** pada pekerjaannya. Pemutusnya mendapat aktivitas, Anda dikabari hasilnya, dan koreksinya tercatat.
 6. Setelah semua klarifikasi selesai, kunci periodenya.
 
 **Kemampuan**

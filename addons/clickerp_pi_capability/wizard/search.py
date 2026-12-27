@@ -17,6 +17,7 @@ class CapabilitySearch(models.TransientModel):
     category_id = fields.Many2one('product.category', 'Kategori')
     verified_only = fields.Boolean('Hanya yang Terverifikasi')
     searched = fields.Boolean()
+    filled_count = fields.Integer('Produk yang Sudah Terisi', readonly=True, help='Produk yang kemampuannya untuk besaran ini sudah diisi, tanpa melihat saringan.')
     notes = fields.Text('Keterangan', readonly=True)
     line_ids = fields.One2many('pi.capability.search.line', 'search_id', 'Hasil', readonly=True)
 
@@ -36,7 +37,9 @@ class CapabilitySearch(models.TransientModel):
         answer = self.env['pi.capability.service'].search_range(
             self.parameter_id.id, self.range_min if ranged else None, self.range_max if ranged else None, self.unit_id.id, match=self.match,
             category_id=self.category_id.id, verified_only=self.verified_only)
-        self.write({'searched': True, 'notes': '\n'.join(answer['notes']) or False, 'line_ids': [(5,), *(
+        filled = self.env['pi.product.capability']._read_group(
+            [('parameter_id', '=', self.parameter_id.id), ('is_excluded', '=', False)], [], ['product_tmpl_id:count_distinct'])[0][0]
+        self.write({'searched': True, 'filled_count': filled, 'notes': '\n'.join(answer['notes']) or False, 'line_ids': [(5,), *(
             (0, 0, {k: r[k] for k in ('product_id', 'capability_id', 'basis', 'is_approximate')}) for r in answer['results'])]})
         return True
 

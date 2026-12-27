@@ -45,7 +45,8 @@ Jangan mengubah apa pun di akun orang lain dari latihan ini.
 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
-| **Undangan belum terkirim** | Server email keluar belum disiapkan, atau menolak | Akunnya sudah jadi. Perbaiki pengaturan emailnya dari tautan di pesan itu, lalu kirim ulang. Sementara itu, pakai **Ubah Sandi** di menu tindakan, lalu minta orangnya menggantinya saat pertama masuk |
+| **Undangan belum terkirim** | Server email keluar belum disiapkan, atau menolak | Akunnya sudah jadi. Klik status akun di data karyawannya, pilih **Salin Link Undangan**, lalu kirim lewat chat ke orangnya langsung. Pengaturan emailnya diperbaiki dari tautan di pesan itu |
+| Undangannya tidak sampai padahal terkirim | Alamat emailnya salah, atau masuk folder spam | Periksa alamatnya, lalu kirim ulang |
 | Karyawan bisa masuk, tetapi menunya hampir kosong | **Peran ClickERP** belum dipilih | Kerjakan langkah 4 |
 | Absensi atau cutinya tidak bisa dipakai | Akunnya dibuat terpisah dan belum tertaut ke data karyawan | Isi **User** di tab **Pengaturan** pada data karyawannya |
 | Pekerjaannya mencakup dua bagian | Satu peran tidak cukup | Centang kedua kartunya, misalnya **Staf Pembelian** dan **Staf Gudang**. Haknya digabung, jadi batas salah satunya bisa hilang: gudang yang merangkap pembelian tetap melihat harga beli |

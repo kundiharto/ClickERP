@@ -199,6 +199,8 @@ class TestNewcomer(HcmCase, MailCase):
         self.assertTrue(person.sudo().user_id, 'akunnya tetap jadi')
         self.assertEqual((result['tag'], result['params'].get('type'), result['params']['sticky']), ('display_notification', 'danger', True))
         self.assertIn('belum terkirim', result['params']['message'])
+        self.assertIn('Salin Link Undangan', result['params']['message'])
+        self.assertTrue(person.sudo().action_copy_invitation_link())
 
     def test_an_invitation_refused_by_the_server_is_told(self):
         person = self.newcomer(work_email='gagal@contoh.test')

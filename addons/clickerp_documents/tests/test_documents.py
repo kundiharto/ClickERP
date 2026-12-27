@@ -281,6 +281,29 @@ class TestDocumentsExtra(Common):
         self.assertEqual(self.env['clickerp.documents.document'].search_count([('source_attachment_id', '=', att.id)]), 1)
         att.unlink()
         self.assertFalse(doc.active)
+        # lampiran dari kotak pesan: disimpan dulu tanpa pemilik, dipindahkan saat pesannya dikirim
+        Doc = self.env['clickerp.documents.document']
+        loose = self.env['ir.attachment'].create({'name': 'foto.txt', 'raw': b'foto', 'res_model': 'mail.compose.message', 'res_id': 0})
+        self.assertFalse(Doc.search([('source_attachment_id', '=', loose.id)]))
+        partner.message_post(body='Ini fotonya', attachment_ids=loose.ids)
+        self.assertEqual(loose.res_id, partner.id)
+        self.assertEqual(Doc.search([('source_attachment_id', '=', loose.id)]).folder_id.name, 'Pak Budi')
+        loose.write({'res_id': partner.id, 'name': 'foto-2.txt'})
+        self.assertEqual(Doc.search_count([('source_attachment_id', '=', loose.id)]), 1)
+
+    def test_22_collect_what_was_there_before(self):
+        partner = self.env['res.partner'].create({'name': 'Bu Sari'})
+        old = self.env['ir.attachment'].create([{'name': f'lama-{n}.txt', 'raw': b'lama', 'res_model': 'res.partner', 'res_id': partner.id} for n in range(2)])
+        rule = self.env['clickerp.documents.central'].create({'name': 'Kontak', 'res_model': 'res.partner', 'folder_id': self.shared.id, 'group_field': '__self__'})
+        Doc = self.env['clickerp.documents.document']
+        self.assertFalse(Doc.search([('source_attachment_id', 'in', old.ids)]))
+        rule.action_collect_existing()
+        self.assertEqual(Doc.search_count([('source_attachment_id', 'in', old.ids)]), 2)
+        rule.action_collect_existing()
+        self.assertEqual(Doc.search_count([('source_attachment_id', 'in', old.ids)]), 2, 'Klik kedua tidak menggandakan')
+
+    def test_23_other_models_are_left_alone(self):
+        partner = self.env['res.partner'].create({'name': 'Pak Budi'})
         # model lain tidak terpengaruh
         before = self.env['clickerp.documents.document'].search_count([])
         self.env['ir.attachment'].create({'name': 'x', 'raw': b'x', 'res_model': 'res.company', 'res_id': 1})

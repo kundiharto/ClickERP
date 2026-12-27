@@ -44,7 +44,7 @@ Jangan mengunggah berkas percobaan, karena rekan Anda bisa mengiranya dokumen as
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
 | Berkas sudah diunggah, tetapi tidak tampil di Product 360° | Diunggah lewat menu Dokumen, bukan dari produknya | Unggah lagi lewat **Kelola Dokumen** di Product 360°, lalu buang yang salah tempat |
-| Tombol **Dokumen** di atas halaman produk menampilkan daftar kosong | Tombol itu untuk lampiran penjualan, bukan dokumen teknisnya | Pakai **Kelola Dokumen** di Product 360° |
+| **Lampiran Penjualan** di atas halaman produk kosong | Itu berkas yang ikut dikirim bersama penawaran, bukan dokumen teknisnya | Klik **Dokumen Teknis** di sebelahnya |
 | "Berkas dengan isi yang sama sudah ada" | Rekan Anda sudah mengunggahnya | Pakai yang sudah ada |
 | Spesifikasinya belum diverifikasi, padahal tenggatnya hari ini | Verifikator Teknis belum memeriksa | Hubungi langsung. Jangan menyalin angka dari situs lain ke berkas pengadaan |
 | Alatnya tidak ditemukan | Belum terdaftar, atau dicari dengan nama dagang | Cari dengan tipe atau nomor modelnya, lalu tanyakan Pembelian |

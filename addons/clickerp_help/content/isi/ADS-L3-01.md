@@ -34,7 +34,7 @@ Dua admin mencatatnya. Gudang menyiapkan dua kiriman, dan kelebihannya baru keta
 
 - **PO, barang, dan jumlah yang sama tidak bisa dikonfirmasi dua kali.** Penawarannya masih bisa disimpan, supaya Anda sempat membandingkan.
 - **Nomor sama tetapi jumlahnya beda hanya diperingatkan.** Pelanggan memang kadang merevisi PO.
-- **Tanda baca berbeda dianggap mirip, bukan sama.** "PO-15" dan "PO/15" hanya diperingatkan, jadi pitanya wajib dibaca.
+- **Tanda baca dan spasi tidak membedakan nomor.** "PO-15" dan "PO/15" dianggap satu nomor, jadi ikut ditahan bila barang dan jumlahnya juga sama.
 - **Isi PO dibandingkan lewat Cocokkan PO.** Tombolnya ada di penawaran yang sudah dikirim, dan nomor PO-nya ikut terisi.
 - **Tanpa nomor PO, tidak ada yang diperiksa.** Isian seperti "via WhatsApp" juga tidak dihitung sebagai nomor.
 
@@ -43,7 +43,7 @@ Dua admin mencatatnya. Gudang menyiapkan dua kiriman, dan kelebihannya baru keta
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
 | "Data ini sudah ada: … Tidak bisa dikonfirmasi" | PO yang sama sudah menjadi pesanan | Buka pesanan yang disebut, lalu batalkan salinannya |
-| Pitanya hanya memperingatkan, dan pesanannya terlanjur ganda | Nomor diketik dengan tanda baca lain | Batalkan yang belum terkirim, lalu seragamkan cara menulis nomornya |
+| Pitanya hanya memperingatkan, dan pesanannya terlanjur ganda | Barang atau jumlahnya ditulis berbeda | Batalkan yang belum terkirim, lalu bandingkan isinya dengan PO |
 | Satu dari dua kiriman sudah berangkat | Terlambat diketahui | Hubungi pelanggan. Barang yang kembali dicatat lewat retur di surat jalannya |
 | Keduanya sudah difakturkan | Fakturnya juga ganda | Minta Keuangan membuat nota kredit |
 

@@ -19,11 +19,11 @@ required_permissions: [base.group_partner_manager, base.group_user_regular]
 visibility: all_internal
 status: verified
 sandbox_anchor: "Nama perusahaan mana pun di Kontak, ditambah kata Tbk di belakangnya."
-last_verified_at: "2026-12-26"
-friction_level: moderate
+last_verified_at: "2026-12-28"
+friction_level: smooth
 current_step_count: 5
 automation_potential: none
-friction_refs: [FRIC-KTK-01]
+friction_refs: []
 key_buttons: []
 evidence_files:
   - addons/clickerp_partner_dedupe/static/src/radar/radar.xml
@@ -66,6 +66,7 @@ Panel **Duplicate Radar** muncul di atas formulir. Klik **Pakai data yang ada** 
 ## 5. Aturan & Guardrail di Balik Layar
 
 - **Kontak yang mirip tidak bisa disimpan tanpa alasan.** Alasannya tercatat di riwayat kontak.
+- **Rekan satu perusahaan tidak dianggap ganda** hanya karena alamat atau telepon kantornya sama. Nama yang mirip dengan ponsel atau email pribadi yang sama tetap ditandai.
 - **NPWP yang sama selalu ditolak**, kecuali cabang dengan NITKU berbeda di bawah induk yang sama.
 - **Alamat hasil tempel belum mengubah apa pun** sampai **Terapkan yang dicentang** diklik. Bagian yang sudah terisi ditampilkan berdampingan dengan yang baru.
 - **Mengganti telepon atau email kontak lama juga diperiksa.** Nomor milik perusahaan lain akan ditolak.

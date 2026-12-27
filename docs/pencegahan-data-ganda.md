@@ -17,7 +17,8 @@ Modul: `clickerp_duplicate_guard`, kecuali yang disebut lain di bawah.
 |---|---|---|
 | **Tagihan vendor** | Pemasok sama dan nomornya sama atau hanya beda tanda baca; atau tanggal dan nilainya sama | Pemasok, nomor, dan tanggalnya sama: saat disimpan dan dikonfirmasi |
 | **Faktur Pajak masukan** (tagihan dan nota kredit vendor) | Nomor seri sama dari pemasok yang sama, karena satu faktur pajak gabungan boleh mencakup beberapa tagihan; atau serinya sama dengan kode berbeda, misalnya faktur pengganti | Nomor seri sama dari pemasok lain, atau dari pemasok yang sama dengan nomor tagihan yang sama |
-| **Penawaran dan pesanan** | Nomor PO pelanggan yang sama atau mirip, termasuk dari kontak lain di perusahaan yang sama | Saat dikonfirmasi, bila sudah ada pesanan terkonfirmasi dengan nomor PO, barang, dan jumlah yang sama |
+| **Penawaran dan pesanan** | Nomor PO pelanggan yang sama atau mirip, termasuk dari kontak lain di perusahaan yang sama | Saat dikonfirmasi, bila sudah ada pesanan terkonfirmasi dengan barang dan jumlah yang sama, dan nomor PO-nya sama atau hanya beda tanda baca dan spasi |
+| **Order pembelian yang sudah ditagih penuh** | – | **Buat Tagihan** tidak lagi membuat tagihan bernilai nol; tagihan yang sudah ada disebutkan |
 | **Lead dan peluang** | Pelanggan sama dan kebutuhannya sama, selama masih terbuka | Tidak pernah |
 | **Inquiry** | Pelanggan sama dan ada barang yang sama, selama masih terbuka | Tidak pernah |
 | **Karyawan** | Email kerja sama; atau NIK milik karyawan yang sudah diarsipkan | NIK sama di perusahaan yang sama |

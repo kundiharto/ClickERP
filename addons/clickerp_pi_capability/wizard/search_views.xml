@@ -24,7 +24,9 @@
                         </group>
                     </group>
                     <div class="alert alert-info" role="status" invisible="not notes"><field name="notes" nolabel="1"/></div>
-                    <p invisible="not searched or line_ids">Tidak ada alat yang cocok. Coba “Beririsan dengan rentang”, atau kosongkan rentangnya.</p>
+                    <field name="filled_count" invisible="1"/>
+                    <p invisible="not searched or line_ids or not filled_count">Tidak ada yang cocok dari <field name="filled_count" class="oe_inline" readonly="1"/> produk yang kemampuannya sudah terisi. Coba “Beririsan dengan rentang”, atau kosongkan rentangnya.</p>
+                    <p invisible="not searched or line_ids or filled_count">Belum ada produk yang kemampuannya diisi untuk besaran ini, jadi mengubah rentang tidak akan membantu. Kemampuan diisi di produknya, pada tab Kemampuan.</p>
                     <field name="line_ids" nolabel="1" invisible="not line_ids">
                         <list create="0" delete="0" edit="0">
                             <field name="product_id"/>

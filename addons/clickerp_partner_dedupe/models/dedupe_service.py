@@ -177,7 +177,10 @@ class PartnerDedupeService(models.AbstractModel):
             p = partners.get(pid)
             if not p:
                 continue
+            colleagues = self._family_reasons(norm, p, exclude_id, h['reasons'])
             reasons = list(h['reasons'])
+            if not reasons:
+                continue
             score = h['sim']
             # sinyal eksak punya skor dasar sendiri; tiap sinyal tambahan menaikkan skor
             signals = {'phone': 0.65, 'email': 0.75, 'address': 0.62, 'domain': 0.30, 'alias': 0.85}
@@ -187,9 +190,9 @@ class PartnerDedupeService(models.AbstractModel):
                 extra = len(present) - 1 + (1 if h['sim'] >= cfg['warn'] else 0)
                 score += 0.12 * max(extra, 0)
             if not norm['is_company']:
-                if norm['city'] and p.city and nz._plain(p.city) == norm['city']:
+                if not colleagues and norm['city'] and p.city and nz._plain(p.city) == norm['city']:
                     reasons.append('city'); score += 0.15
-                if norm['parent_id'] and p.parent_id.id == norm['parent_id']:
+                if not colleagues and norm['parent_id'] and p.parent_id.id == norm['parent_id']:
                     reasons.append('parent'); score += 0.20
                 if reasons == ['name'] or set(reasons) <= {'name'}:
                     score = min(score, cfg['warn'] - 0.05)  # nama saja = peringatan ringan
@@ -218,6 +221,25 @@ class PartnerDedupeService(models.AbstractModel):
                         'reason_labels': [REASON_LABELS.get(r, r) for r in reasons]})
         out.sort(key=lambda c: (-c['score'], c['partner_id']))
         return out[:limit]
+
+    @api.model
+    def _family_reasons(self, norm, partner, exclude_id, reasons):
+        """Orang-orang di satu perusahaan wajar memakai alamat, telepon kantor, dan email umum yang sama. Tanda itu dibuang dari `reasons`.
+        Yang tetap dihitung: nama mirip, ponsel pribadi, dan email pribadi. → benar bila keduanya rekan satu perusahaan."""
+        person = not (partner.is_company or partner.entity_type)
+        if not norm['is_company'] and norm['parent_id'] == partner.id or person and exclude_id and partner.parent_id.id == exclude_id:
+            reasons[:] = [r for r in reasons if r not in ('address', 'phone', 'email', 'domain')]
+            return False
+        if norm['is_company'] or not person or not norm['parent_id'] or partner.parent_id.id != norm['parent_id']:
+            return False
+        office = partner.parent_id
+        shared = {'address', 'domain'}
+        if not norm['mobile_e164'] or norm['mobile_e164'] in (office.phone_e164, office.mobile_e164):
+            shared.add('phone')
+        if norm['email_normalized'] and norm['email_normalized'] == office.email_normalized:
+            shared.add('email')
+        reasons[:] = [r for r in reasons if r not in shared]
+        return True
 
     @api.model
     def _alias_hits(self, norm, company_id, exclude_id, hit):

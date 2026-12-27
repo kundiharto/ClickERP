@@ -1,8 +1,9 @@
 {
     'name': 'ClickERP — Perbaikan dari Tiket',
-    'summary': 'Agen Layanan meminta perbaikan alat dari tiket; pelanggan, alat, nomor seri, keluhan, dan garansinya sudah terisi',
-    'description': 'Agen tidak perlu hak Gudang. Status garansi mengikuti pengiriman asal, dan hanya Manajer Layanan yang dapat mengubahnya dengan alasan.',
-    'version': '20.0.0.1.1',
+    'summary': 'Agen Layanan meminta perbaikan alat dari tiket, dan Gudang meminta penawarannya ke Penjualan; isinya sudah terisi',
+    'description': 'Agen tidak perlu hak Gudang. Status garansi mengikuti pengiriman asal, dan hanya Manajer Layanan yang dapat mengubahnya dengan alasan. '
+                   'Gudang tidak perlu hak Penjualan: drafnya masuk ke sales pelanggan, dan harganya diisi Penjualan.',
+    'version': '20.0.0.2.0',
     'category': 'Services/Helpdesk',
     'author': 'ClickERP',
     'license': 'LGPL-3',

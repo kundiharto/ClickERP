@@ -231,6 +231,33 @@ class TestDedupeEngine(TransactionCase):
             with self.env.cr.savepoint():
                 Cand.create({'partner_a_id': a.id, 'partner_b_id': a.id})
 
+    def test_colleagues_are_not_duplicates(self):
+        where = {'street': 'Jl. Contoh Raya No. 88', 'city': 'Surabaya', 'zip': '60111'}
+        office = self.company('PT Kvartal Rekan', phone='031-7770001', email='info@kvartalrekan.example', **where)
+        names = ('Andini Prameswari', 'Bagus Wicaksono', 'Citra Lestari', 'Dimas Nugroho', 'Eka Puspita')
+        staff = self.P.create([{'name': n, 'parent_id': office.id, 'phone': '031-7770001', 'email': 'info@kvartalrekan.example', **where} for n in names])
+        family = staff | office
+        Candidate = self.env['partner.duplicate.candidate']
+        pairs = [('partner_a_id', 'in', family.ids), ('partner_b_id', 'in', family.ids)]
+
+        def scan(people):   # kontaknya sendiri saja; database besar memindai semuanya di latar belakang
+            for person in people:
+                Candidate._scan_partner(person, self.svc)
+            Candidate.search([('status', '=', 'pending'), ('partner_a_id', 'in', people.ids)])._recheck()
+
+        old = Candidate.create({'partner_a_id': staff[0].id, 'partner_b_id': staff[1].id, 'score': 0.97, 'matched_reasons': 'address,city,parent'})
+        scan(family)
+        self.assertEqual(old.status, 'resolved', 'Pasangan lama yang hanya sama alamat keluar dari antrean')
+        self.assertFalse(Candidate.search([*pairs, ('status', '=', 'pending')]))
+        twice = self.P.create({'name': 'Bagus Wicaksana', 'parent_id': office.id, 'phone': '0812-7001-2002', **where})
+        staff[1].phone = '0812 7001 2002'
+        scan(family | twice)
+        found = Candidate.search([('status', '=', 'pending'), '|', ('partner_a_id', '=', twice.id), ('partner_b_id', '=', twice.id)])
+        self.assertEqual(found.partner_a_id | found.partner_b_id, twice | staff[1])
+        self.assertIn('phone', found.matched_reasons)
+        stranger = self.P.create({'name': 'Fajar Hidayat', **where})
+        self.assertTrue(self.ids(self.svc.find_candidates(stranger._dedupe_payload(), exclude_id=stranger.id)) & set(family.ids), 'Orang dari luar tetap dibandingkan alamatnya')
+
     # ------------------------------------------------------------ RBAC
     def _user(self, login, groups):
         return self.env['res.users'].with_context(no_reset_password=True).create({

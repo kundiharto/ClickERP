@@ -34,6 +34,7 @@ Panel **Duplicate Radar** muncul di atas formulir. Klik **Pakai data yang ada** 
 ## 5. Aturan & Guardrail di Balik Layar
 
 - **Kontak yang mirip tidak bisa disimpan tanpa alasan.** Alasannya tercatat di riwayat kontak.
+- **Rekan satu perusahaan tidak dianggap ganda** hanya karena alamat atau telepon kantornya sama. Nama yang mirip dengan ponsel atau email pribadi yang sama tetap ditandai.
 - **NPWP yang sama selalu ditolak**, kecuali cabang dengan NITKU berbeda di bawah induk yang sama.
 - **Alamat hasil tempel belum mengubah apa pun** sampai **Terapkan yang dicentang** diklik. Bagian yang sudah terisi ditampilkan berdampingan dengan yang baru.
 - **Mengganti telepon atau email kontak lama juga diperiksa.** Nomor milik perusahaan lain akan ditolak.

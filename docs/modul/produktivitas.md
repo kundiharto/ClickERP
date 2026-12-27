@@ -31,13 +31,12 @@ Dokumen, tanda tangan, persetujuan, pengetahuan, dan jadwal tim di satu tempat.
 - Versi, kunci, label, dan sampah
 - Tautan berbagi dan halaman portal
 - Gabung dan pisah PDF
-- Lampiran transaksi otomatis masuk ke folder (Sentralisasi File). Salinannya hanya terbaca oleh orang yang boleh membuka data asalnya, atau yang ditambahkan di **Izin**
+- Lampiran transaksi otomatis masuk ke folder (Sentralisasi File), juga yang dikirim lewat kotak pesan. Untuk lampiran yang lebih lama dari aturannya, klik **Kumpulkan yang Lama**. Salinannya hanya terbaca oleh orang yang boleh membuka data asalnya, atau yang ditambahkan di **Izin**
 - Akses folder hanya bisa diubah oleh pemiliknya, editor di daftar **Izin**, atau Administrator Dokumen. Tautan berbagi folder tidak menyertakan salinan lampiran
 - Sejak awal, folder SDM hanya untuk petugas SDM, Keuangan untuk bagian keuangan dan Direktur, dan Legal untuk Direktur
 
 **Batasan saat ini**
 
-- Lampiran yang dikirim lewat kotak pesan dan lampiran lama sebelum aturannya ada belum ikut tersalin ke folder.
 - Belum ada peran khusus bagian legal. Tambahkan orangnya di **Izin** folder Legal, atau perannya di **Hanya untuk Peran**.
 - Staf Pembelian membuka lampiran tagihan pemasok dari tagihannya, bukan dari folder Keuangan.
 - Area seret-lepas di daftar dokumen dan kata sandi pada tautan belum tersedia.

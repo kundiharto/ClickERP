@@ -2,6 +2,8 @@ from odoo import models
 from odoo.tools import format_date
 from odoo.tools.misc import formatLang
 
+from odoo.addons.clickerp_smartfill.lib.identifiers import compact
+
 from .duplicate_mixin import Match
 
 
@@ -28,9 +30,11 @@ class SaleOrder(models.Model):
                     ('id', '!=', self._origin.id), ('company_id', '=', self.company_id.id), ('state', '!=', 'cancel'),
                     ('partner_id.commercial_partner_id', '=', partner._origin.id)]):
                 exact = self._duplicate_same_text(ref, order.client_order_ref)
-                certain = bool(exact and goods and order.state == 'sale' and goods == order._duplicate_goods())
-                matches.append(Match(order, self.env._('PO, barang, dan jumlah sama') if certain else self.env._('nomor PO sama')
-                                     if exact else self.env._('nomor PO mirip'), certain))
+                certain = bool(goods and order.state == 'sale' and goods == order._duplicate_goods())
+                reason = self.env._('nomor PO sama') if exact else self.env._('nomor PO mirip')
+                if certain:
+                    reason = self.env._('PO, barang, dan jumlah sama') if exact else self.env._('nomor PO hanya beda tanda baca, barang dan jumlahnya sama')
+                matches.append(Match(order, reason, certain))
         return matches + [Match(order, self.env._('dokumen asal penawaran ini'), False) for order in self.duplicated_order_ids._origin
                           if self.origin and order.name == self.origin]
 
@@ -40,7 +44,7 @@ class SaleOrder(models.Model):
                                         formatLang(self.env, self.amount_total, currency_obj=self.currency_id), state)))
 
     def _duplicate_keys(self):
-        ref = (self.client_order_ref or '').strip().lower()
+        ref = compact(self.client_order_ref) or (self.client_order_ref or '').strip().lower()     # sama dengan yang dianggap satu nomor
         return [f'{self.company_id.id}|{self.partner_id.commercial_partner_id.id}|{ref}'] if ref else []
 
     def _duplicate_hold_hint(self):

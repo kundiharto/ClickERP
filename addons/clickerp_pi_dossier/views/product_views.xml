@@ -15,10 +15,13 @@
                 <button name="action_pi_open_relations" type="object" class="oe_stat_button" icon="link" invisible="not id" groups="clickerp_pi_core.group_pi_user">
                     <field name="pi_relation_count" widget="statinfo" string="Relasi"/>
                 </button>
+            </xpath>
+            <xpath expr="//button[@name='action_open_documents']" position="before">
                 <button name="action_pi_open_documents" type="object" class="oe_stat_button" icon="description" invisible="not id" groups="clickerp_pi_core.group_pi_user">
-                    <field name="pi_document_count" widget="statinfo" string="Dokumen"/>
+                    <field name="pi_document_count" widget="statinfo" string="Dokumen Teknis"/>
                 </button>
             </xpath>
+            <xpath expr="//field[@name='product_document_count']" position="attributes"><attribute name="string">Lampiran Penjualan</attribute></xpath>
             <xpath expr="//page[@name='pi']//group" position="after">
                 <widget name="clickerp_paste_zone" profile="pi.product.specs" options="{'always_editable': true}" columns="name:Atribut,value:Nilai,unit:Satuan" invisible="not id"
                         hint="Tempel tabel spesifikasi dari datasheet (satu per baris: “Rentang kecepatan: 0,4–60 m/s”) — atribut dicocokkan dengan master; yang belum ada dilewati."

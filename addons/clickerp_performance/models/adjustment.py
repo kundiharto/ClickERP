@@ -10,7 +10,7 @@ from ..lib.text import duration, number
 class WorkAdjustment(models.Model):
     _name = 'clickerp.work.adjustment'
     _description = 'Klarifikasi dan Koreksi'
-    _inherit = ['mail.thread']
+    _inherit = ['mail.thread', 'mail.activity.mixin']
     _order = 'id desc'
 
     name = fields.Char(compute='_compute_name')
@@ -88,6 +88,7 @@ class WorkAdjustment(models.Model):
         for rec in records:
             (rec.instance_id or rec.snapshot_id).check_access('read')
             rec._check_request()
+            rec._ask_decision()
         return records
 
     def write(self, vals):
@@ -123,6 +124,31 @@ class WorkAdjustment(models.Model):
             if period := self._locked_period():
                 raise UserError(_('Pekerjaan ini masuk periode %s yang sudah terkunci. Ajukan koreksi dari hasil periodenya.', period.name))
 
+    def _deciders(self):
+        """Atasan karyawannya bila ia berhak memutuskan. Bila tidak, semua yang berhak. Pengaju dan karyawan terkait tidak pernah termasuk."""
+        self.ensure_one()
+        rec = self.sudo()
+        group = self.env.ref('clickerp_performance.group_kpi_adjustments').sudo()
+        users = group.all_user_ids.filtered(lambda u: u.active and not u.share and rec.company_id in u.company_ids) - rec.requester_id - rec.subject_id
+        users -= self.env.ref('base.user_root').sudo()
+        return users & rec.subject_id.employee_ids.parent_id.user_id or users
+
+    def _ask_decision(self):
+        rec = self.sudo()
+        for user in self._deciders():
+            rec.activity_schedule('clickerp_performance.activity_adjustment', user_id=user.id, note=self.env._(
+                'Diajukan %(r)s untuk %(s)s: %(t)s', r=rec.requester_id.name, s=rec.subject_id.name or rec.name, t=rec.reason))
+
+    def _tell_decision(self):
+        """Pekerjaan pemutus selesai, dan pengaju serta karyawannya tahu hasilnya tanpa membuka lagi pengajuannya."""
+        for rec in self.sudo():
+            rec.activity_unlink(['clickerp_performance.activity_adjustment'])
+            users = (rec.requester_id | rec.subject_id).filtered(lambda u: u.active and u != rec.decided_by_id)
+            if users:
+                result = self.env._('disetujui') if rec.state == 'approved' else self.env._('ditolak')
+                body = self.env._('Pengajuan “%(n)s” %(h)s oleh %(u)s.', n=rec.name, h=result, u=rec.decided_by_id.name)
+                rec.message_notify(partner_ids=users.partner_id.ids, subject=self.env._('Klarifikasi kinerja %s', result), body=' '.join(filter(None, (body, rec.decision_note))))
+
     def _check_decision(self):
         for rec in self:
             if rec.state != 'submitted':
@@ -153,11 +179,13 @@ class WorkAdjustment(models.Model):
             if rec.kind in ('exclude', 'time'):
                 self.env['clickerp.sla.lifecycle']._log(instance, 'adjust', now, f'adjustment:{rec.id}', self.env.uid, rec.reason, {'before': before, 'after': after})
             rec.write({'state': 'approved', 'decided_by_id': self.env.uid, 'decided_at': now, 'before': before, 'after': after, 'result_snapshot_id': result.id})
+        self._tell_decision()
         return True
 
     def action_reject(self):
         self._check_decision()
         internal(self.sudo()).write({'state': 'rejected', 'decided_by_id': self.env.uid, 'decided_at': self.env['clickerp.work.hours']._now()})
+        self._tell_decision()
         return True
 
     def _revise(self):

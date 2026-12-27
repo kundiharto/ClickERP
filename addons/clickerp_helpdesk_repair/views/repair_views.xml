@@ -27,7 +27,18 @@
             <field name="under_warranty" position="after">
                 <field name="ticket_label" invisible="not ticket_label"/>
                 <field name="warranty_basis" invisible="not ticket_label"/>
+                <field name="quote_label" invisible="not quote_label"/>
             </field>
+            <xpath expr="//button[@name='action_create_sale_order']" position="attributes">
+                <attribute name="invisible">not can_create_sale_or_invoice or not can_quote_myself</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_create_sale_order']" position="after">
+                <field name="can_quote_myself" invisible="1"/><field name="can_invoice_myself" invisible="1"/>
+                <button name="action_request_quote" type="object" string="Minta Penawaran" invisible="not can_create_sale_or_invoice or can_quote_myself"/>
+            </xpath>
+            <xpath expr="//button[@name='action_create_invoice']" position="attributes">
+                <attribute name="invisible">not (can_create_sale_or_invoice or can_create_extra_invoice) or state != 'done' or not can_invoice_myself</attribute>
+            </xpath>
         </field>
     </record>
 </odoo>

@@ -147,6 +147,10 @@ class KpiPeriod(models.Model):
         waiting = self.env['clickerp.work.adjustment'].sudo().search_count([('state', '=', 'submitted'), ('kind', '!=', 'note'), ('instance_id.company_id', '=', period.company_id.id), ('create_date', '>=', start), ('create_date', '<', now)])
         if waiting:
             blocking.append(_('%s koreksi masih menunggu keputusan.', waiting))
+        notes = self.env['clickerp.work.adjustment'].sudo().search_count([
+            ('state', '=', 'submitted'), ('kind', '=', 'note'), ('instance_id.company_id', '=', period.company_id.id), ('create_date', '>=', start), ('create_date', '<', now)])
+        if notes:
+            warnings.append(_('%s klarifikasi belum ditanggapi.', notes))
         if not period.aggregated_at or period.aggregated_at < end:
             warnings.append(_('Hasil akhir dihitung ulang saat dikunci.'))
         people = period.snapshot_ids.filtered(lambda s: s.scope == 'employee')

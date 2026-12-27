@@ -46,7 +46,7 @@ Keduanya masuk daftar bayar. Bila lolos, uangnya baru kembali setelah berminggu-
 |---|---|---|
 | "Data ini sudah ada: … Tidak bisa disimpan atau dikonfirmasi" | Tagihannya sudah dicatat | Buka tagihan yang disebut. Lampirkan dokumen barunya di sana |
 | Tidak ada peringatan sama sekali | Nomor tagihannya dikosongkan | Isi nomornya. Untuk tagihan dari pesanan, nomornya ditanyakan saat **Konfirmasi**; untuk listrik atau sewa tidak |
-| **Buat Tagihan** di order pembelian menghasilkan tagihan bernilai nol | Order itu sudah ditagih penuh | Batalkan yang nol, lalu buka tagihan lamanya |
+| **Buat Tagihan** di order pembelian menjawab "sudah ditagih seluruhnya" | Tidak ada sisa yang bisa ditagih | Klik **Buka Tagihannya** untuk melihat tagihan yang lama |
 | Dua-duanya sudah dibayar | Terlambat diketahui | Minta Pembelian menagih pengembalian atau nota kredit dari pemasok |
 
 ## 7. Checklist Selesai dengan Benar

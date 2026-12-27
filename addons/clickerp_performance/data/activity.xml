@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="activity_adjustment" model="mail.activity.type">
+        <field name="name">Klarifikasi kinerja</field>
+        <field name="summary">Putuskan klarifikasi kinerja</field>
+        <field name="icon">rule</field>
+        <field name="delay_count">2</field>
+        <field name="res_model">clickerp.work.adjustment</field>
+    </record>
+</odoo>

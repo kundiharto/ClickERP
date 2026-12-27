@@ -83,6 +83,25 @@ class TestGovernance(PerformanceCase):
         with self.assertRaises(UserError):
             request.sudo().unlink()
 
+    def test_04b_both_sides_are_told(self):
+        instance = self.finished(1, hours=4)
+        kind = self.env.ref('clickerp_performance.activity_adjustment')
+        ask = lambda: self.env['clickerp.work.adjustment'].with_user(self.staff).create({'instance_id': instance.id, 'kind': 'note', 'reason': 'Menunggu suku cadang'})
+        request = ask()
+        waiting = request.sudo().activity_ids.filtered(lambda a: a.activity_type_id == kind)
+        self.assertIn(self.director, waiting.user_id)
+        self.assertEqual(len(waiting), len(waiting.user_id), 'Satu aktivitas per pemutus')
+        self.assertFalse(waiting.user_id & (self.staff | self.boss))
+        self.assertIn('Menunggu suku cadang', waiting[0].note)
+        request.with_user(self.director).action_reject()
+        self.assertFalse(request.sudo().activity_ids)
+        told = self.env['mail.notification'].sudo().search([('res_partner_id', '=', self.staff.partner_id.id), ('mail_message_id.res_id', '=', request.id),
+                                                            ('mail_message_id.model', '=', request._name)])
+        self.assertEqual(len(told), 1)
+        self.assertIn('ditolak', told.mail_message_id.body)
+        self.boss.sudo().group_ids += self.env.ref('clickerp_performance.group_kpi_adjustments')
+        self.assertEqual(ask().sudo().activity_ids.user_id, self.boss, 'Atasannya yang memutuskan bila ia berhak')
+
     def test_05_nobody_decides_their_own(self):
         instance = self.finished(1, owner=self.director)
         request = self.env['clickerp.work.adjustment'].with_user(self.staff).sudo().create({'instance_id': instance.id, 'kind': 'exclude', 'reason': 'Uji'}).with_user(self.director)

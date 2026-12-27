@@ -25,15 +25,16 @@ required_permissions: [clickerp_helpdesk.group_helpdesk_user, sales_team.group_s
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Produk yang sudah pernah terkirim ke pelanggan. Data latihan hampir tidak memuat nomor seri, jadi buat satu dulu bersama Gudang."
-last_verified_at: "2026-12-27"
+last_verified_at: "2026-12-28"
 friction_level: smooth
 current_step_count: 7
 automation_potential: partial
-friction_refs: [FRIC-RPR-02]
-key_buttons: ["Minta Perbaikan", "Konfirmasi Perbaikan", "Selesaikan Perbaikan", "Tutup Tiket"]
+friction_refs: []
+key_buttons: ["Minta Perbaikan", "Minta Penawaran", "Konfirmasi Perbaikan", "Selesaikan Perbaikan", "Tutup Tiket"]
 evidence_files:
   - addons/clickerp_helpdesk_repair/models/ticket.py
   - addons/clickerp_helpdesk_repair/models/repair.py
+  - addons/clickerp_helpdesk_repair/models/quote.py
   - addons/clickerp_helpdesk/models/ticket.py
   - addons/clickerp_helpdesk_stock/models/ticket.py
   - addons/clickerp_roles/security/ir.access.csv
@@ -81,9 +82,9 @@ Menu nomor seri hanya tampil bila administrator sudah menyalakan **Nomor Lot & S
 4. Saat alatnya tiba, buka ordernya di **Perbaikan ▸ Order**. Cocokkan nomor serinya dengan label alat, lalu klik **Konfirmasi Perbaikan**.
 5. Setelah selesai, catat suku cadang yang dipakai, lalu klik **Selesaikan Perbaikan**.
 
-**Admin Penjualan**
+**Sales pelanggan atau Admin Penjualan**
 
-6. Untuk perbaikan di luar garansi, buat penawaran biasa berisi jasa dan suku cadangnya. Mintalah persetujuan pelanggan sebelum alatnya dikerjakan.
+6. Untuk perbaikan di luar garansi, Gudang mengklik **Minta Penawaran** di order perbaikannya. Drafnya masuk ke sales pelanggan sebagai aktivitas, sudah berisi suku cadang dan jasanya. Periksa harganya, kirim, dan mintalah persetujuan pelanggan sebelum alatnya dikerjakan.
 
 > **Estafet ke Keuangan:** penawaran yang disetujui ditagih seperti pesanan biasa.
 
@@ -96,7 +97,9 @@ Menu nomor seri hanya tampil bila administrator sudah menyalakan **Nomor Lot & S
 - **Garansi di tiket dihitung sampai tanggal tiketnya dibuat,** jadi tidak berubah selama dikerjakan. Order perbaikannya mengikuti hasil itu.
 - **Garansi di order perbaikan tidak bisa diganti Gudang maupun agen.** Manajer Layanan mengubahnya lewat **Ubah Garansi Perbaikan** di tiket, dan alasannya wajib ditulis.
 - **Satu barang di satu tiket hanya punya satu perbaikan yang berjalan.** Mengklik **Minta Perbaikan** dua kali tidak membuat order kedua.
-- **Gudang tidak bisa membuat penawaran.** Harga adalah urusan Penjualan.
+- **Gudang hanya meminta penawaran, tidak mengisi harganya.** Pelanggan yang belum punya sales diteruskan ke Admin Penjualan.
+- **Selama penawarannya masih draf atau baru dikirim, isinya mengikuti order perbaikan.** Suku cadang yang ditambah Gudang ikut masuk.
+- **Setelah disetujui, pesanannya tidak diubah oleh Gudang.** Bila yang dipakai berbeda, sales mendapat aktivitas berisi selisihnya.
 
 ## 6. Jebakan Umum & Rencana Darurat (Fallback)
 
@@ -104,7 +107,7 @@ Menu nomor seri hanya tampil bila administrator sudah menyalakan **Nomor Lot & S
 |---|---|---|
 | Nomor serinya tidak ditemukan | Barang dikirim tanpa mencatat serinya | Klik **Pilih dari Pengiriman**, lalu cocokkan tanggalnya dengan pelanggan |
 | **Garansi** tertulis **Belum Diketahui** | Masa garansinya tidak tercatat di pesanan maupun data produk | Tanyakan ke Admin Penjualan, lalu isi **Garansi (bulan)** |
-| **Quote** atau **Invoice** di order perbaikan ditolak | Tombolnya tampil, tetapi perannya tidak berhak | Minta Admin Penjualan membuat penawarannya |
+| **Minta Penawaran** ditolak | Pelanggannya belum diisi, atau belum ada yang bisa menerimanya | Isi pelanggannya, lalu isi **Salesperson** di kontaknya |
 | Jendela peringatan saat menyelesaikan perbaikan | Suku cadangnya belum tercatat terpakai | Periksa jumlah yang dipakai, lalu selesaikan lagi |
 | Garansinya **Belum Diketahui**, tetapi alatnya harus segera dikerjakan | Datanya belum lengkap | Perbaikan dibuat berbayar. Minta Manajer Layanan mengubahnya setelah buktinya ada |
 | Alat dibeli dari tempat lain | Tidak ada pesanan atas nomor seri itu | Perlakukan sebagai perbaikan berbayar |

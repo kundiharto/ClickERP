@@ -27,11 +27,11 @@ required_permissions: [clickerp_insights.group_insight_rule]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Aturan bawaan di Insights bisa diduplikat untuk latihan."
-last_verified_at: "2026-12-27"
-friction_level: moderate
+last_verified_at: "2026-12-28"
+friction_level: smooth
 current_step_count: 9
 automation_potential: none
-friction_refs: [FRIC-INS-02]
+friction_refs: []
 key_buttons: []
 evidence_files:
   - addons/clickerp_insights/models/rule.py

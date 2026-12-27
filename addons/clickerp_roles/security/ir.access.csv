@@ -59,6 +59,7 @@ view_mrp_production_group,Pimpinan membaca mrp.production.group,mrp.production.g
 view_mrp_workorder,Pimpinan membaca mrp.workorder,mrp.workorder,clickerp_roles.group_business_view,r,
 view_mrp_workcenter,Pimpinan membaca mrp.workcenter,mrp.workcenter,clickerp_roles.group_business_view,r,
 view_mrp_workcenter_tag,Pimpinan membaca mrp.workcenter.tag,mrp.workcenter.tag,clickerp_roles.group_business_view,r,
+view_mrp_workcenter_productivity,Pimpinan membaca mrp.workcenter.productivity,mrp.workcenter.productivity,clickerp_roles.group_business_view,r,
 view_mrp_routing_workcenter,Pimpinan membaca mrp.routing.workcenter,mrp.routing.workcenter,clickerp_roles.group_business_view,r,
 view_mrp_bom_byproduct,Pimpinan membaca mrp.bom.byproduct,mrp.bom.byproduct,clickerp_roles.group_business_view,r,
 view_mrp_unbuild,Pimpinan membaca mrp.unbuild,mrp.unbuild,clickerp_roles.group_business_view,r,

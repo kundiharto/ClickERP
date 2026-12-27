@@ -7,4 +7,18 @@
         <field name="delay_count">0</field>
         <field name="res_model">clickerp.helpdesk.ticket</field>
     </record>
+    <record id="activity_repair_quote" model="mail.activity.type">
+        <field name="name">Penawaran perbaikan</field>
+        <field name="summary">Periksa harga penawaran perbaikan, lalu kirim</field>
+        <field name="icon">build</field>
+        <field name="delay_count">0</field>
+        <field name="res_model">sale.order</field>
+    </record>
+    <record id="activity_repair_changed" model="mail.activity.type">
+        <field name="name">Isi perbaikan berubah</field>
+        <field name="summary">Isi perbaikan berbeda dari pesanannya</field>
+        <field name="icon">rule</field>
+        <field name="delay_count">0</field>
+        <field name="res_model">sale.order</field>
+    </record>
 </odoo>

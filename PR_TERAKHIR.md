@@ -1,3 +1,18 @@
+# PR_TERAKHIR — Perbaikan harian
+
+- **Perbaikan alat (`clickerp_helpdesk_repair`).** Tombol **Minta Penawaran** untuk yang tidak berhak menjual. Drafnya masuk ke sales pelanggan; bila belum ada, ke Admin Penjualan. Sebelum disetujui, isinya mengikuti perbaikan. Sesudahnya pesanan dibiarkan, dan sales mendapat aktivitas berisi selisihnya.
+- **Celah lama yang ikut diperbaiki:** Gudang sebelumnya ditolak saat menyelesaikan perbaikan yang punya pesanan, karena sistem ikut menulis ke baris penjualan.
+- **Data ganda (`clickerp_duplicate_guard`, `clickerp_partner_dedupe`).** Nomor PO dibandingkan tanpa tanda baca dan spasi. Order pembelian yang sudah ditagih penuh menunjuk tagihannya. Rekan satu perusahaan tidak lagi dianggap ganda karena alamat atau telepon kantornya sama.
+- **Dokumen (`clickerp_documents`).** Lampiran dari kotak pesan ikut tersalin, dan **Kumpulkan yang Lama** menyalin yang lebih lama dari aturannya. Setiap klik mengolah 200 berkas.
+- **Kinerja (`clickerp_performance`).** Pemutus klarifikasi mendapat aktivitas, pengaju dan karyawannya dikabari, dan layar kunci periode menyebut yang belum dijawab.
+- **Akun (`clickerp_hcm`).** Pesan undangan yang gagal terkirim kini juga menyebut cara menyalin tautannya.
+- **Produk (`clickerp_pi_inquiry`, `clickerp_pi_dossier`, `clickerp_pi_capability`).** Tombol **Penawaran Cepat** muncul begitu produknya dipilih, dokumen teknis punya tombol sendiri di produk, dan hasil pencarian kemampuan yang kosong menyebut sebabnya.
+- **Hak akses yang berubah:** peran yang membaca data usaha kini bisa membaca catatan waktu pusat kerja, supaya kartu OEE tidak menolak.
+- **Hasil tes:** setelah digabung dengan master, 659 tes modul yang berubah dan yang terkait lulus di database baru, dan 100 tes lulus di salinan data simulasi. Di salinan itu, empat tes PO ganda tidak bisa dijalankan karena **Konfirmasi Order** aktif; keempatnya lulus di database baru.
+- **Dicoba di layar** dengan salinan data simulasi: perbaikan sebagai Staf Gudang, penawaran dan Inquiry sebagai Staf Penjualan, dan Sentralisasi File sebagai Administrator.
+- **Belum diuji:** server email sungguhan, dan pengumpulan lampiran lama dalam jumlah besar.
+- **Pemasangan:** cadangkan database, lalu `-u clickerp_documents,clickerp_duplicate_guard,clickerp_hcm,clickerp_helpdesk_repair,clickerp_mrp_panel,clickerp_partner_dedupe,clickerp_performance,clickerp_pi_capability,clickerp_pi_dossier,clickerp_pi_inquiry,clickerp_roles,clickerp_help`, dan mulai ulang server.
+
 # PR_TERAKHIR — Dari pemasok sampai sales, bagian kedua
 
 Melengkapi rilis 21.23 (kutipan jadi permintaan pembelian, daftar pesan ulang, kabar barang mundur, dan tanda modal naik).

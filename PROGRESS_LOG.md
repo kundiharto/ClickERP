@@ -494,3 +494,10 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - **Pembelian ✅** Staf Pembelian mengusulkan produk baru sebagai Kandidat dari permintaan pencariannya. Persetujuannya tetap di orang lain.
 - **Penjualan ✅** Atasan sales ikut dikabari saat barang mundur. Modal yang naik karena ongkos atau kurs ikut menandai penawaran terbuka, dengan batas di pengaturan.
 - **Pelajaran:** dua sesi sempat mengerjakan paket yang sama. Periksa master dan sesi lain sebelum mulai, bukan hanya sebelum menggabungkan.
+
+## 2026-12-28 — Perbaikan harian, branch `feat/perbaikan-harian`
+
+- **Penjualan dan servis ✅** Gudang meminta penawaran perbaikan tanpa hak menjual. PO yang sama ditahan walau tanda bacanya beda.
+- **Keuangan dan dokumen ✅** Order yang sudah ditagih penuh menunjuk tagihannya, dan lampiran lama bisa dikumpulkan.
+- **Kinerja dan akun ✅** Klarifikasi punya pemberitahuan, dan pesan undangan yang gagal menyebut cara menyalin tautannya.
+- **Pelajaran:** coba alurnya sampai akhir dengan peran yang mengerjakannya. Membuat penawarannya berhasil, tetapi menyelesaikan perbaikannya ternyata ditolak karena hak di dokumen lain. Pastikan juga modul yang diuji memang terpasang; tes modul yang tidak terpasang dilewati tanpa pesan.

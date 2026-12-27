@@ -2,7 +2,7 @@
     'name': 'ClickERP — Panel Kontrol Manufaktur',
     'summary': 'Dasbor manufaktur: pesanan terlambat, kekurangan bahan, OEE, waktu henti, throughput, mutu, plus rekomendasi AI',
     'description': 'Pusat kendali produksi. Menambah aturan rekomendasi proaktif (clickerp_insights) khusus manufaktur.',
-    'version': '20.0.0.1.0',
+    'version': '20.0.0.1.1',
     'category': 'Manufacturing/Manufacturing',
     'author': 'ClickERP',
     'license': 'LGPL-3',

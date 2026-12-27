@@ -32,7 +32,7 @@ Satu service yang sama dipakai form kontak (`web_save`), lead (`crm.lead._dedupe
 - **Dilarang UNIQUE keras** pada email, telepon, nama.
 
 **SOFT WARNING** (`find_candidates` → `{partner_id,name,is_company,parent_name,score,match_level,matched_reasons,…}`):
-nama (pg_trgm, `warn`=0,60 / `high`=0,78), telepon eksak, domain email non-publik (saran PIC), alamat eksak (sidik jari), alias lama, ID tempat/NPWP/NIK (level `exact`), saran hierarki ("PT X - Gudang", "PT X Cabang", "Budi (PT X)"). Nama orang saja = level `low` (peringatan ringan); naik bila bersama kota/telepon/email/induk.
+nama (pg_trgm, `warn`=0,60 / `high`=0,78), telepon eksak, domain email non-publik (saran PIC), alamat eksak (sidik jari; tidak dihitung untuk rekan satu perusahaan, begitu juga telepon dan email milik kantornya), alias lama, ID tempat/NPWP/NIK (level `exact`), saran hierarki ("PT X - Gudang", "PT X Cabang", "Budi (PT X)"). Nama orang saja = level `low` (peringatan ringan); naik bila bersama kota/telepon/email/induk.
 Mode (`clickerp_dedupe.override_mode`): `warn` (hanya tampilkan) | `require_reason` (kandidat level `high`/`warn` mewajibkan `duplicate_override_reason`; alasan + kandidat dicatat di chatter).
 
 `evaluate_incoming_partner(payload)` → `{decision: exact_match|review_required|safe_to_create, best_partner_id, candidates}`.

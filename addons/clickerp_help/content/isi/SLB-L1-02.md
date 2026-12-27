@@ -27,10 +27,9 @@ Latihan ini membuat satu inquiry dan satu penawaran draf. Setelah selesai, batal
 1. Di Ruang Kerja Inquiry, klik **Baru**. Pilih pelanggannya.
 2. Di tab **Kebutuhan**, tulis nama barang seperti yang disebut pelanggan, lalu isi jumlahnya. Satu barang satu baris.
 3. Klik **Cocokkan Produk**. ClickERP mengisi daftar kecocokan untuk setiap baris.
-4. Buka barisnya. Di tab **Kecocokan**, bandingkan calon produknya, lalu klik **Pilih** pada yang benar. Harga rekomendasinya langsung terisi. Klik **Simpan**.
-5. Pastikan **Kesiapan** barisnya **Siap Ditawarkan**, lalu klik **Cocokkan Produk** sekali lagi supaya tombol **Penawaran Cepat** muncul.
-6. Klik **Penawaran Cepat**.
-7. Periksa jumlah, harga, dan masa berlaku di penawaran yang terbuka, lalu klik **Kirim**.
+4. Buka barisnya. Di tab **Kecocokan**, bandingkan calon produknya, lalu klik **Pilih** pada yang benar. Harga rekomendasinya langsung terisi, dan Anda kembali ke inquiry-nya.
+5. Pastikan **Kesiapan** barisnya **Siap Ditawarkan**, lalu klik **Penawaran Cepat**.
+6. Periksa jumlah, harga, dan masa berlaku di penawaran yang terbuka, lalu klik **Kirim**.
 
 > **Estafet ke Pembelian:** bila tidak ada produk yang cocok, klik **Minta Discovery** di baris itu. Pembelian menerimanya di Permintaan Discovery. Kelanjutannya ada di [Alat belum terdaftar](/help/E2E-L3-02).
 
@@ -46,8 +45,7 @@ Latihan ini membuat satu inquiry dan satu penawaran draf. Setelah selesai, batal
 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
-| Tombol **Penawaran Cepat** tidak terlihat, padahal barisnya **Siap Ditawarkan** | Bagian atas inquiry belum diperbarui | Klik **Cocokkan Produk** sekali lagi, atau muat ulang halaman. Pilihan Anda tidak berubah |
-| Tombol itu tidak muncul juga | Belum ada baris yang siap | Buka tiap baris, klik **Pilih**, dan selesaikan **Langkah Berikutnya** yang tertulis |
+| Tombol **Penawaran Cepat** tidak terlihat | Belum ada baris yang siap | Buka tiap baris, klik **Pilih**, dan selesaikan **Langkah Berikutnya** yang tertulis |
 | "Belum ada baris yang siap ditawarkan" | Semua baris sudah pernah ditawarkan, atau belum ada yang dipilih | Klik tombol penawaran di bagian atas inquiry untuk membuka yang sudah ada |
 | "… pilih variannya dulu" | Produknya punya pilihan, misalnya ukuran atau rentang, dan permintaannya tidak menyebut yang mana | Buka barisnya, isi **Varian**, lalu klik **Penawaran Cepat** lagi |
 | "… kebutuhan belum ikut di penawaran ini" | Baris itu belum siap. Baris lain tetap ditawarkan | Selesaikan **Langkah Berikutnya** di baris yang disebut |

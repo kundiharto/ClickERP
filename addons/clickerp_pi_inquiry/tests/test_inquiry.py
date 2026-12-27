@@ -151,7 +151,7 @@ class TestInquiry(InquiryCommon):
         self.assertEqual(line.match_status, 'pending', 'menemukan produk tidak menyelesaikan baris')
         self.assertFalse(line.product_tmpl_id)
         match = line.match_ids[0]
-        match.action_choose()
+        self.assertEqual(match.action_choose()['tag'], 'soft_reload', 'Tombol Penawaran Cepat bergantung pada inquiry-nya, jadi layarnya dimuat ulang')
         self.assertEqual((line.product_tmpl_id, line.match_status), (product, 'ready'))
         self.assertTrue(match.chosen and match.reasons)
         self.assertFalse(line.quoted)

@@ -2,6 +2,8 @@ import base64
 
 from odoo import api, fields, models
 
+BATCH = 200     # lampiran sekali klik
+
 
 class DocumentsCentralization(models.Model):
     _name = 'clickerp.documents.central'
@@ -24,6 +26,28 @@ class DocumentsCentralization(models.Model):
     @api.ormcache()
     def _central_models(self):
         return frozenset(self.sudo().search([]).mapped('res_model'))
+
+    def action_collect_existing(self):
+        """Kumpulkan lampiran yang sudah ada sebelum aturan ini dibuat. Yang sudah punya salinan dilewati."""
+        self.ensure_one()
+        self.check_access('write')
+        copied = self.env['clickerp.documents.document'].sudo().with_context(active_test=False)._search([('source_attachment_id', '!=', False)])
+        waiting = self.env['ir.attachment'].sudo().search([
+            ('res_model', '=', self.res_model), ('res_id', '!=', 0), ('res_field', '=', False), ('type', '=', 'binary'),
+            ('id', 'not in', copied.subselect(copied.table.source_attachment_id))], order='id')
+        alive = set(self.env[self.res_model].sudo().browse(set(waiting.mapped('res_id'))).exists().ids) if self.res_model in self.env else set()
+        waiting = waiting.filtered(lambda a: a.res_id in alive)
+        batch = waiting[:BATCH]
+        batch._centralize()
+        left = len(waiting) - len(batch)
+        _ = self.env._
+        if not batch:
+            message = _('Tidak ada lampiran lama yang perlu dikumpulkan.')
+        elif left:
+            message = _('%(n)s lampiran dikumpulkan ke folder %(f)s. Masih ada %(l)s; klik lagi untuk melanjutkan.', n=len(batch), f=self.folder_id.name, l=left)
+        else:
+            message = _('%(n)s lampiran dikumpulkan ke folder %(f)s.', n=len(batch), f=self.folder_id.name)
+        return {'type': 'ir.actions.client', 'tag': 'display_notification', 'params': {'type': 'success', 'title': self.name, 'message': message}}
 
     def _target_folder(self, record):
         self.ensure_one()
@@ -53,11 +77,22 @@ class IrAttachment(models.Model):
         atts = super().create(vals_list)
         if self.env.context.get('clickerp_documents_skip'):
             return atts
+        atts._centralize_if_ruled()
+        return atts
+
+    def write(self, vals):
+        # Lampiran dari kotak pesan disimpan dulu tanpa pemilik, lalu dipindahkan ke dokumennya saat pesannya dikirim.
+        arriving = {'res_model', 'res_id'} & set(vals) and not self.env.context.get('clickerp_documents_skip')
+        before = {att.id: (att.res_model, att.res_id) for att in self} if arriving else {}
+        result = super().write(vals)
+        if arriving:
+            self.filtered(lambda a: (a.res_model, a.res_id) != before[a.id])._centralize_if_ruled()
+        return result
+
+    def _centralize_if_ruled(self):
         models_set = self.env['clickerp.documents.central']._central_models()
         if models_set:
-            atts.filtered(lambda a: a.res_model in models_set and a.res_id and not a.res_field
-                          and a.type == 'binary')._centralize()
-        return atts
+            self.filtered(lambda a: a.res_model in models_set and a.res_id and not a.res_field and a.type == 'binary')._centralize()
 
     def _centralize(self):
         Central = self.env['clickerp.documents.central'].sudo()

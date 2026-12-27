@@ -27,11 +27,11 @@ required_permissions: [clickerp_pi_core.group_pi_user]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Produk ▸ Cari Alat Menurut Kemampuan. Data sandbox belum berisi kemampuan produk, jadi isi dulu satu alat bersama Staf Pembelian sebelum mencari."
-last_verified_at: "2026-12-27"
-friction_level: moderate
+last_verified_at: "2026-12-28"
+friction_level: smooth
 current_step_count: 7
 automation_potential: partial
-friction_refs: [FRIC-CAP-01]
+friction_refs: []
 key_buttons: ["Cari", "Verifikasi"]
 evidence_files:
   - addons/clickerp_pi_capability/models/service.py
@@ -86,7 +86,8 @@ Datasheet alat yang cocok menulis 0–150 psi. Anda mencari "10 bar" di daftar p
 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
-| Tidak ada alat yang cocok | Kemampuan alatnya belum diisi, atau rentangnya memang tidak tersedia | Kosongkan rentangnya dan cari lagi. Bila tetap kosong, kemampuan untuk jenis itu belum diisi |
+| "Belum ada produk yang kemampuannya diisi" | Besaran itu belum pernah diisi di produk mana pun | Minta Staf Pembelian mengisinya. Mengubah rentang tidak membantu |
+| "Tidak ada yang cocok dari … produk" | Datanya ada, tetapi rentangnya tidak tersedia | Pilih **Beririsan dengan rentang**, atau kosongkan rentangnya |
 | Semua alat muncul | Angka **Dari** dan **Sampai** keduanya 0 | Isi rentangnya |
 | Hasil hilang saat **Hanya yang Terverifikasi** dicentang | Angkanya belum disahkan | Minta Verifikator Teknis memeriksanya |
 | Pesan memilih **Yang Diukur** | Kolom itu masih kosong | Pilih dari daftar, misalnya Suhu atau Tekanan |

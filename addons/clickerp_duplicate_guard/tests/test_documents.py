@@ -249,6 +249,20 @@ class TestCustomerOrder(GuardCommon):
         twin.action_confirm()
         self.assertEqual(twin.state, 'sale')
 
+    def test_other_punctuation_is_still_the_same_po(self):
+        first = self.order()
+        first.action_confirm()
+        twin = self.order(ref='po 2026/15')
+        self.assertTrue(twin.clickerp_duplicates['hold'])
+        self.assertIn('beda tanda baca', twin.clickerp_duplicates['items'][0]['info'])
+        self.assertEqual(first._duplicate_keys(), twin._duplicate_keys(), 'Dua orang yang mengonfirmasi bersamaan saling menunggu')
+        with self.assertRaisesRegex(UserError, first.name):
+            twin.action_confirm()
+        twin.order_line.product_uom_qty += 1
+        self.assertFalse(twin.clickerp_duplicates['hold'], 'Jumlah berbeda cukup diperingatkan')
+        twin.action_confirm()
+        self.assertEqual(twin.state, 'sale')
+
     def test_customer_confirming_online_is_not_held(self):
         self.order().action_confirm()
         twin = self.order()

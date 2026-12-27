@@ -23,11 +23,11 @@ required_permissions: [clickerp_pi_core.group_pi_user]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Dossier Produk dengan saringan Dossier kurang dari 50%."
-last_verified_at: "2026-12-26"
-friction_level: moderate
+last_verified_at: "2026-12-28"
+friction_level: smooth
 current_step_count: 6
 automation_potential: partial
-friction_refs: [FRIC-DOC-01]
+friction_refs: []
 key_buttons: ["Product 360°"]
 evidence_files:
   - addons/clickerp_pi_dossier/models/dossier_service.py
@@ -81,7 +81,7 @@ Jangan mengunggah berkas percobaan, karena rekan Anda bisa mengiranya dokumen as
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
 | Berkas sudah diunggah, tetapi tidak tampil di Product 360° | Diunggah lewat menu Dokumen, bukan dari produknya | Unggah lagi lewat **Kelola Dokumen** di Product 360°, lalu buang yang salah tempat |
-| Tombol **Dokumen** di atas halaman produk menampilkan daftar kosong | Tombol itu untuk lampiran penjualan, bukan dokumen teknisnya | Pakai **Kelola Dokumen** di Product 360° |
+| **Lampiran Penjualan** di atas halaman produk kosong | Itu berkas yang ikut dikirim bersama penawaran, bukan dokumen teknisnya | Klik **Dokumen Teknis** di sebelahnya |
 | "Berkas dengan isi yang sama sudah ada" | Rekan Anda sudah mengunggahnya | Pakai yang sudah ada |
 | Spesifikasinya belum diverifikasi, padahal tenggatnya hari ini | Verifikator Teknis belum memeriksa | Hubungi langsung. Jangan menyalin angka dari situs lain ke berkas pengadaan |
 | Alatnya tidak ditemukan | Belum terdaftar, atau dicari dengan nama dagang | Cari dengan tipe atau nomor modelnya, lalu tanyakan Pembelian |

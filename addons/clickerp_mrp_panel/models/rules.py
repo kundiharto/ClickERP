@@ -53,7 +53,7 @@ def mrp_workcenter_blocked(env):
         'Jelaskan work center yang terhambat, alasan hambatan terakhir, dan dampaknya ke jadwal produksi.')
 
 
-@mrp_rule('mrp_low_oee', ['mrp.workcenter'])
+@mrp_rule('mrp_low_oee', ['mrp.workcenter', 'mrp.workcenter.productivity'])     # OEE dihitung dari catatan waktu mesin
 def mrp_low_oee(env):
     wcs = env['mrp.workcenter'].search([]).filtered(lambda w: w.oee and w.oee < 60)
     if not wcs:

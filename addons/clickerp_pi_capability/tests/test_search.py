@@ -18,6 +18,19 @@ class TestSearch(CapabilityCommon):
         self.cap(thermometer, 'temperature', -58, 572, 'fahrenheit')
         self.assertTrue(self.search_range('temperature', -50, 300, 'celsius')['results'])
 
+    def test_empty_answer_says_why(self):
+        gauge = self.make_product('Gauge Contoh')
+        self.cap(gauge, 'pressure', 0, 10, 'bar')
+        pressure = self.cap(self.make_product('Gauge Lain'), 'pressure', 0, 20, 'bar').parameter_id
+        empty = self.env['pi.measurement.parameter'].create({'name_id': 'Besaran Tanpa Produk', 'code': 'uji_tanpa_produk'})
+        search = self.env['pi.capability.search'].create({'parameter_id': pressure.id, 'range_min': 500, 'range_max': 600, 'unit_id': pressure.default_unit_id.id})
+        search.action_search()
+        self.assertFalse(search.line_ids)
+        self.assertGreaterEqual(search.filled_count, 2)
+        search.parameter_id = empty
+        search.action_search()
+        self.assertEqual((len(search.line_ids), search.filled_count), (0, 0))
+
     def test_overlap_and_open_ended(self):
         balance = self.make_product('Timbangan Contoh')
         self.cap(balance, 'mass', None, 220, 'g', min_unbounded=True)

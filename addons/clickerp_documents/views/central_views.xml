@@ -6,6 +6,7 @@
         <field name="arch" type="xml">
             <list editable="bottom">
                 <field name="name"/><field name="res_model"/><field name="folder_id"/><field name="group_field"/><field name="active" widget="boolean_toggle"/>
+                <button name="action_collect_existing" type="object" string="Kumpulkan yang Lama" title="Salin lampiran yang sudah ada sebelum aturan ini dibuat"/>
             </list>
         </field>
     </record>

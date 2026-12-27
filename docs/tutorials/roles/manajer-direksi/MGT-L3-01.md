@@ -23,11 +23,11 @@ required_permissions: [base.group_user]
 visibility: all_internal
 status: verified
 sandbox_anchor: "Pekerjaan selesai yang dinilai terlambat di periode yang belum dikunci."
-last_verified_at: "2026-12-27"
-friction_level: moderate
+last_verified_at: "2026-12-28"
+friction_level: smooth
 current_step_count: 6
 automation_potential: partial
-friction_refs: [FRIC-KPI-01]
+friction_refs: []
 key_buttons: ["Setujui", "Tolak"]
 evidence_files:
   - addons/clickerp_performance/models/adjustment.py
@@ -65,14 +65,14 @@ Nilainya turun. Ia mengeluh secara lisan, manajernya setuju, tetapi angkanya tid
 3. Klik **Ajukan Klarifikasi**. Pilih permintaannya: hanya klarifikasi, mengeluarkan sebagian waktu, atau tidak dinilai sama sekali.
 4. Tulis alasannya beserta buktinya: siapa yang ditunggu, sejak kapan, dan nomor dokumennya. Lalu kirim.
 
-> **Estafet ke pemutus:** sistem tidak mengirim pemberitahuan. Sampaikan sendiri bahwa ada pengajuan yang menunggu.
+> **Estafet ke pemutus:** atasan Anda mendapat aktivitas bila ia berhak memutuskan. Bila tidak, aktivitasnya masuk ke semua yang berhak.
 
 **Direktur atau Manajer SDM**
 
-5. Buka **Kinerja ▸ Pekerjaan ▸ Klarifikasi dan Koreksi**. Buka pengajuannya dan bandingkan dengan garis waktu dokumennya.
+5. Buka pengajuannya dari aktivitas Anda, atau dari **Kinerja ▸ Pekerjaan ▸ Klarifikasi dan Koreksi**. Baca alasannya dan bandingkan dengan garis waktu dokumennya.
 6. Isi catatan keputusan, lalu klik **Setujui** atau **Tolak**.
 
-> **Estafet ke karyawan:** sampaikan keputusan dan alasannya langsung.
+> **Estafet ke karyawan:** pengaju dan karyawan terkait mendapat kabar keputusannya beserta catatan Anda.
 
 ## 5. Aturan & Guardrail di Balik Layar
 
@@ -85,7 +85,7 @@ Nilainya turun. Ia mengeluh secara lisan, manajernya setuju, tetapi angkanya tid
 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
-| Pengajuannya lama tidak dijawab | Pemutusnya tidak tahu | Ingatkan langsung sebelum periodenya dikunci |
+| Pengajuannya lama tidak dijawab | Pemutusnya sedang tidak di tempat | Ingatkan sebelum periodenya dikunci. Layar **Kunci Periode** juga menyebut jumlah yang belum dijawab |
 | Alasannya salah tulis | Pengajuan tidak bisa diubah | Minta pemutus menolaknya, lalu ajukan yang baru |
 | Banyak orang mengajukan sebab yang sama | Targetnya mungkin tidak realistis | Tinjau targetnya, jangan mengoreksi satu per satu setiap bulan |
 | Pekerjaannya sudah masuk bulan yang dikunci | Terlambat mengajukan | Buka hasil periodenya, lalu ajukan koreksi dari sana |

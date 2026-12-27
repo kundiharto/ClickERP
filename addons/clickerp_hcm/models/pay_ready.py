@@ -99,7 +99,7 @@ class HrEmployee(models.Model):
             return result
         return {'type': 'ir.actions.client', 'tag': 'display_notification', 'params': {
             'type': 'danger', 'sticky': True,
-            'message': self.env._('Undangan %s belum terkirim, tetapi akunnya sudah jadi. Periksa %%s, lalu klik Diundang untuk mengirim ulang.', self.name.replace('%', '%%')),
+            'message': self.env._('Undangan %s belum terkirim, tetapi akunnya sudah jadi. Periksa %%s, lalu klik Diundang untuk mengirim ulang, atau pilih Salin Link Undangan dan kirim lewat chat.', self.name.replace('%', '%%')),
             'links': [{'label': self.env._('server email'), 'url': '/odoo/action-base.action_ir_mail_server_list'}],
             'next': {'type': 'ir.actions.client', 'tag': 'soft_reload'}}}
 

@@ -536,12 +536,14 @@ Bawaannya mati. Administrator menyalakannya di **Pengaturan ▸ CRM ▸ Ambil In
 
 1. Di tiket yang sudah punya barang, klik **Minta Perbaikan**.
 2. Periksa alat, garansi, dan keluhannya, lalu klik **Kirim ke Gudang**. Keluhan dan lampirannya ikut terbawa.
-3. Gudang mengerjakannya seperti biasa di **Perbaikan ▸ Order**. Saat selesai, agen mendapat aktivitas untuk mengabari pelanggan.
+3. Untuk perbaikan berbayar, Gudang mengklik **Minta Penawaran** di ordernya. Draf berisi suku cadang dan jasanya masuk ke sales pelanggan sebagai aktivitas; harganya diperiksa Penjualan.
+4. Gudang mengerjakannya seperti biasa di **Perbaikan ▸ Order**. Saat selesai, agen mendapat aktivitas untuk mengabari pelanggan.
 
 - Perbaikan menjadi **ditanggung garansi** hanya bila tiketnya **Masih Garansi**. Selain itu dibuat berbayar, dan agen diingatkan memberi tahu pelanggan lebih dulu.
 - Garansinya tidak bisa diganti di order perbaikan. Hanya Manajer Layanan yang mengubahnya, lewat **Ubah Garansi Perbaikan** di tiket, dan alasannya wajib ditulis.
 - Selama perbaikannya belum selesai, tiket yang sama tidak membuat order kedua untuk barang itu.
 - Order perbaikan yang dibuat langsung oleh Gudang, tanpa tiket, tetap diisi seperti biasa.
+- Pelanggan yang belum punya sales diteruskan ke Admin Penjualan. Selama penawarannya belum disetujui, suku cadang yang ditambah Gudang ikut masuk. Setelah disetujui, pesanannya dibiarkan dan sales mendapat aktivitas berisi selisihnya.
 
 **Batasan saat ini**
 

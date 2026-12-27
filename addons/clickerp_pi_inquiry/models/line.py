@@ -346,7 +346,8 @@ class Match(models.Model):
         line.write({'product_tmpl_id': self.product_tmpl_id.id})
         self.env['clickerp.domain.event']._emit('pi.inquiry.line.matched', line, {'product_tmpl_id': self.product_tmpl_id.id},
                                                 key=f'pi.inquiry.line.matched:{line.id}:{self.product_tmpl_id.id}')
-        return True
+        # Jendela baris ditutup dan inquiry dimuat ulang, supaya statusnya dan tombol Penawaran Cepat langsung sesuai.
+        return {'type': 'ir.actions.client', 'tag': 'soft_reload'}
 
     def action_reject(self):
         for rec in self:

@@ -8,6 +8,10 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Baru**
 
+- `03.11 WIB` · **Gudang meminta penawaran dari order perbaikan.** Klik **Minta Penawaran**, dan draf berisi suku cadang serta jasanya masuk ke sales pelanggan. Bila yang dipakai ternyata berbeda dari yang disetujui, sales dikabari selisihnya dan pesanannya tidak berubah diam-diam. [Panduan](docs/modul/penjualan-layanan.md#perbaikan-dari-tiket)
+- `03.11 WIB` · **PO pelanggan yang sama ditahan walau tanda bacanya beda.** `PO-15` dan `PO/15` dianggap satu nomor saat pelanggan, barang, dan jumlahnya juga sama. **Buat Tagihan** pada order yang sudah ditagih penuh menunjukkan tagihan lamanya, bukan membuat tagihan nol. [Panduan](docs/pencegahan-data-ganda.md)
+- `03.11 WIB` · **Lampiran lama bisa dikumpulkan ke foldernya.** Klik **Kumpulkan yang Lama** di Sentralisasi File. Lampiran yang dikirim lewat kotak pesan kini juga tersalin sendiri. [Panduan](docs/modul/produktivitas.md#dokumen)
+- `03.11 WIB` · **Klarifikasi kinerja tidak lagi menunggu tanpa kabar.** Pemutusnya mendapat aktivitas, dan karyawan dikabari hasilnya. [Panduan](docs/modul/sdm.md)
 - `03.00 WIB` · **Karyawan baru siap digaji sebelum hari gajian.** Yang masih kosong disebut di atas datanya, lalu atasan, kontrak, gaji, dan rekeningnya diisi dari satu jendela. HR diingatkan seminggu sebelum ia mulai bekerja. Baru diuji dengan data contoh. [Panduan](docs/modul/sdm.md#sdm-terpadu)
 - `03.00 WIB` · **Tanggal kontrak mengikuti lamarannya.** Pelamar yang diterima langsung punya atasan dan tanggal mulai kontrak, jadi ikut digaji sejak hari pertamanya. Bisa dimatikan di Kebijakan SDM. [Panduan](docs/modul/sdm.md#perekrutan-terarah)
 - `03.00 WIB` · **Pay run menyebut siapa yang tertinggal.** Sebelum dihitung, jendelanya menyebut yang tidak dibuatkan slip, yang slipnya akan nol, dan yang belum punya rekening. [Panduan](docs/modul/sdm.md#payroll)

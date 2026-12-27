@@ -31,11 +31,11 @@ required_permissions: [clickerp_documents.group_documents_manager]
 visibility: admin_only
 status: verified
 sandbox_anchor: "Dokumen ▸ Konfigurasi ▸ Sentralisasi File. Ada dua belas aturan. Folder Layanan Pelanggan sudah berisi lampiran tugas lapangan."
-last_verified_at: "2026-12-27"
+last_verified_at: "2026-12-28"
 friction_level: smooth
 current_step_count: 6
 automation_potential: partial
-friction_refs: [FRIC-DOC-03]
+friction_refs: []
 key_buttons: []
 evidence_files:
   - addons/clickerp_documents/models/central.py
@@ -83,7 +83,7 @@ Dua orang menghabiskan dua hari untuk membuka dan mengunduhnya satu per satu.
 - **Berkas yang diunggah langsung ke folder** mengikuti izin foldernya. Karena itu batasi foldernya sebelum dipakai.
 - **Akses folder hanya bisa diubah** oleh pemiliknya, editor di daftar **Izin**, atau Administrator Dokumen.
 - **Subfolder mengikuti folder induknya**, kecuali diatur sendiri. Subfolder karyawan dan jurnal dibuat otomatis.
-- **Hanya lampiran baru yang disalin.** Berkas yang diunggah sebelum aturannya ada tidak ikut.
+- **Lampiran baru disalin sendiri,** baik lewat ikon penjepit kertas maupun lewat **Kirim pesan** dan **Log catatan**. Untuk berkas yang lebih lama dari aturannya, klik **Kumpulkan yang Lama** di baris aturannya.
 - **Menghapus lampiran di transaksinya** memindahkan salinannya ke **Sampah**.
 - **Satu jenis data hanya punya satu aturan.**
 
@@ -91,8 +91,7 @@ Dua orang menghabiskan dua hari untuk membuka dan mengunduhnya satu per satu.
 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
-| Lampirannya tidak muncul di folder | Dikirim lewat **Kirim pesan** atau **Log catatan** | Unggah lewat ikon penjepit kertas di transaksinya |
-| Berkas lama tidak ada | Diunggah sebelum aturannya dibuat | Unggah manual ke foldernya lewat **Dokumen ▸ Unggah** |
+| Berkas lama tidak ada | Diunggah sebelum aturannya dibuat | Klik **Kumpulkan yang Lama** di aturannya. Berkas yang sudah tersalin tidak digandakan |
 | Seseorang tidak melihat berkas yang ia butuhkan | Ia tidak boleh membuka data asalnya, atau perannya tidak termasuk di **Hanya untuk Peran** | Perbaiki perannya, atau tambahkan namanya di **Izin** |
 | Orang yang tidak berhak masih bisa membuka | Berkasnya diunggah langsung ke folder yang belum dibatasi, atau namanya ada di **Izin** | Isi **Hanya untuk Peran** di foldernya, periksa **Izin**, lalu coba lagi dengan akun orang itu |
 | Izin sementara lupa dicabut | Auditor hanya perlu seminggu | Isi **Kedaluwarsa** saat menambahkan izinnya |
@@ -101,5 +100,5 @@ Dua orang menghabiskan dua hari untuk membuka dan mengunduhnya satu per satu.
 
 - [ ] Folder SDM, Keuangan, dan Legal sudah dicoba dengan akun yang tidak berhak.
 - [ ] Satu lampiran percobaan masuk ke folder yang benar.
-- [ ] Tim tahu lampiran harus diunggah lewat ikon penjepit kertas.
+- [ ] Lampiran lama yang masih diperlukan sudah dikumpulkan.
 - [ ] Pemilik folder sudah menyetujui daftar orangnya.

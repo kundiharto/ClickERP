@@ -19,11 +19,11 @@ required_permissions: [account.group_account_invoice, purchase.group_purchase_us
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Tagihan pemasok yang nomor referensinya terisi, untuk dicoba dicatat ulang."
-last_verified_at: "2026-12-27"
-friction_level: moderate
+last_verified_at: "2026-12-28"
+friction_level: smooth
 current_step_count: 6
 automation_potential: partial
-friction_refs: [FRIC-BILL-02]
+friction_refs: []
 key_buttons: ["Konfirmasi", "Batal"]
 evidence_files:
   - addons/clickerp_duplicate_guard/models/account_move.py
@@ -78,7 +78,7 @@ Keduanya masuk daftar bayar. Bila lolos, uangnya baru kembali setelah berminggu-
 |---|---|---|
 | "Data ini sudah ada: … Tidak bisa disimpan atau dikonfirmasi" | Tagihannya sudah dicatat | Buka tagihan yang disebut. Lampirkan dokumen barunya di sana |
 | Tidak ada peringatan sama sekali | Nomor tagihannya dikosongkan | Isi nomornya. Untuk tagihan dari pesanan, nomornya ditanyakan saat **Konfirmasi**; untuk listrik atau sewa tidak |
-| **Buat Tagihan** di order pembelian menghasilkan tagihan bernilai nol | Order itu sudah ditagih penuh | Batalkan yang nol, lalu buka tagihan lamanya |
+| **Buat Tagihan** di order pembelian menjawab "sudah ditagih seluruhnya" | Tidak ada sisa yang bisa ditagih | Klik **Buka Tagihannya** untuk melihat tagihan yang lama |
 | Dua-duanya sudah dibayar | Terlambat diketahui | Minta Pembelian menagih pengembalian atau nota kredit dari pemasok |
 
 ## 7. Checklist Selesai dengan Benar
