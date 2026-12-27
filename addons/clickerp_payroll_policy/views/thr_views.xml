@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_thr_policy_form" model="ir.ui.view">
+        <field name="name">hr.thr.policy.form</field>
+        <field name="model">hr.thr.policy</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0" string="Aturan THR">
+                <header><button name="%(action_thr_wizard)d" type="action" string="Siapkan THR" class="btn-primary"/></header>
+                <sheet>
+                    <div class="alert alert-warning" role="alert" invisible="not compliance_note"><strong>Perlu diperiksa</strong><field name="compliance_note" nolabel="1"/></div>
+                    <div class="alert alert-info" role="alert" invisible="next_holiday">Tanggal hari raya berikutnya belum diketahui, jadi belum ada pengingat. Isi Tanggal Hari Raya di bawah, atau tambahkan di Hari Libur Perusahaan.</div>
+                    <group>
+                        <group string="Siapa dan Berapa">
+                            <field name="min_months"/><field name="full_months"/><field name="month_count"/>
+                            <field name="base_rule_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                            <field name="rounding"/><field name="leaver_days"/>
+                        </group>
+                        <group string="Kapan">
+                            <field name="holiday_name"/><field name="holiday_date" options="{'numeric': true}"/><field name="deadline_days"/><field name="remind_days"/>
+                            <field name="next_holiday" invisible="not next_holiday"/><field name="deadline" invisible="not next_holiday"/><field name="remind_from" invisible="not next_holiday or not remind_days"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="1"/>
+                        </group>
+                    </group>
+                    <separator string="Kelipatan Menurut Masa Kerja"/>
+                    <p class="text-muted">Isi hanya bila yang sudah lama bekerja mendapat lebih, misalnya mulai 5 tahun 1,5 kali. Bila kosong, semua orang 1 kali upah sebulan.</p>
+                    <field name="tier_ids"><list editable="bottom"><field name="years_from"/><field name="multiplier"/></list></field>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_thr_policy" model="ir.actions.server">
+        <field name="name">Aturan THR</field>
+        <field name="model_id" ref="model_hr_thr_policy"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_rule()</field>
+        <field name="group_ids" eval="[(4, ref('clickerp_payroll.group_payroll_manager'))]"/>
+    </record>
+    <record id="view_attachment_form_thr" model="ir.ui.view">
+        <field name="name">hr.salary.attachment.form.thr</field>
+        <field name="model">hr.salary.attachment</field>
+        <field name="inherit_id" ref="clickerp_payroll.view_attachment_form"/>
+        <field name="arch" type="xml"><field name="date_start" position="after"><field name="thr_date" invisible="not thr_date"/></field></field>
+    </record>
+</odoo>

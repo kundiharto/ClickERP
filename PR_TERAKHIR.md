@@ -1,3 +1,17 @@
+# PR_TERAKHIR — Slip ganda, slip yang perlu dikoreksi, dan THR
+
+- **Pay Run Baru (`clickerp_payroll`)** menyebut pay run yang sudah ada di periode itu, melewati karyawan yang sudah punya slip, dan meminta alasan untuk slip tambahan.
+- **Slip yang perlu dikoreksi** kini juga ditandai saat gaji, tanggal berlaku, atau penyesuaiannya berubah. Jendela koreksi menampilkan selisih gaji bersihnya, dan **Biarkan** wajib beralasan.
+- **Penyesuaian yang dihapus** hilang dari slip draf dan tercatat di karyawannya. Yang sudah dipakai slip tervalidasi ditolak dan diarahkan ke **Selesai**.
+- **THR (`clickerp_payroll_policy`).** **Siapkan THR** mengusulkan jumlah per orang dan membuat semuanya sekaligus. Syarat, tunjangan, kelipatan, pembulatan, dan batas bayarnya ada di **Aturan THR**, satu untuk tiap perusahaan. Pengingatnya berupa aktivitas dan peringatan di Dashboard Payroll.
+- **Kejanggalan gaji (`clickerp_hcm_payroll`).** Slip tambahan yang beralasan tidak lagi menghalangi, cukup menjadi catatan.
+- **Data baru:** aturan THR, tanggal hari raya di penyesuaian, alasan slip tambahan, dan catatan perubahan di slip. Migrasinya hanya memperbarui keterangan satu peringatan.
+- **Hasil tes:** 288 tes modul penggajian, kendali, komisi, dan waktu kerja di database kosong: 286 lulus. Dua yang gagal juga gagal pada kode sebelum perubahan ini: satu mengharapkan format rupiah di database dolar, satu tentang pemecahan jam lembur.
+- **Dicoba di layar** di salinan data simulasi sebagai Administrator Payroll: Pay Run Baru untuk bulan yang sudah digaji, jendela koreksi setelah gaji naik, THR 24 karyawan, menjalankannya lagi, dan Aturan THR.
+- **Belum diuji:** pembayaran THR sungguhan, pengingat di hari kerja sebenarnya, upah per jam, dan karyawan yang baru keluar di luar data contoh.
+- **Batasan:** THR dibayar bersama slip gaji; belum ada slip khusus THR.
+- **Pemasangan:** cadangkan database, lalu `-u clickerp_payroll,clickerp_payroll_policy,clickerp_hcm_payroll,clickerp_help`, dan mulai ulang server. Setelahnya, isi tanggal hari raya berikutnya di **Aturan THR**.
+
 # PR_TERAKHIR — Enam panduan analisis dan kendali di Pusat Panduan (`clickerp_help`)
 
 - **Panduan baru:** SLB-L4-01 (scorecard dan penawaran yang dikejar), SLP-L4-01 (prakiraan proyek), ADS-L4-01 (penyebab tiket terlambat), PUR-L4-01 (persetujuan pemasok baru), QCK-L4-01 (kalibrasi alat standar), PRD-L4-01 (rencana produksi mingguan). Terverifikasi: 114 dari 126 kasus.

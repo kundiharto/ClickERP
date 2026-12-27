@@ -4,7 +4,7 @@
 
 Dibaca dari registry menu, aksi, izin, dan tampilan pada server uji berisi semua modul, lalu dicocokkan dengan berkas sumbernya. Terlihat atau tidaknya sebuah menu diuji dengan satu pengguna contoh per paket peran pada pengaturan bawaan. Yang diperiksa adalah menu, izin, dan tombol; isi alurnya baru dijalankan untuk temuan P0 dan tiga artikel pilot.
 
-**795 menu yang membuka layar** dari 143 modul, 734 alamat berbeda: 628 `active`, 13 `partial`, 154 `disabled`.
+**797 menu yang membuka layar** dari 143 modul, 736 alamat berbeda: 630 `active`, 13 `partial`, 154 `disabled`.
 
 - `active`: tampil untuk sedikitnya satu peran pada pengaturan bawaan. `partial`: layarnya ada, tetapi sebagian fungsinya belum ada atau belum terbukti; alasannya di kolom Catatan.
 - `disabled`: menunya ada di kode, tetapi tertutup oleh opsi fitur, mode pengembang, atau diarsipkan.
@@ -162,7 +162,7 @@ Bekerja di layar modul lain atau di belakang layar.
 | Pajak Indonesia ▸ Masa PPN | `/odoo/action-clickerp_l10n_id_tax.action_tax_vat_period` | active | Akuntan, Manajer Keuangan, Administrator ClickERP | Baru, Minta Persetujuan, Hitung Ulang dari Pembukuan, Tutup Masa PPN, Buka Kembali | `addons/clickerp_l10n_id_tax/views/tax_views.xml:190` | Judul aplikasi di bilah atas: Penagihan. |
 | Pajak Indonesia ▸ Faktur Pajak | `/odoo/action-clickerp_l10n_id_tax.action_tax_vat_line` | active | Akuntan, Manajer Keuangan, Administrator ClickERP | Baru, Impor Nomor dari Coretax | `addons/clickerp_l10n_id_tax/views/tax_views.xml:178` | Judul aplikasi di bilah atas: Penagihan. |
 | Pajak Indonesia ▸ Bukti Potong PPh | `/odoo/action-clickerp_l10n_id_tax.action_tax_withholding` | active | Akuntan, Manajer Keuangan, Administrator ClickERP | Baru, Terbitkan, Cetak PDF, Batalkan, Impor Nomor dari Coretax | `addons/clickerp_l10n_id_tax/views/tax_views.xml:95` | Judul aplikasi di bilah atas: Penagihan. |
-| Pajak Indonesia ▸ Laporan PPh | `/odoo/action-clickerp_l10n_id_tax.action_tax_report_wizard` | active | Akuntan, Manajer Keuangan, Administrator ClickERP | Baru | `addons/clickerp_l10n_id_tax/views/tax_views.xml:256` | Judul aplikasi di bilah atas: Penagihan. |
+| Pajak Indonesia ▸ Laporan PPh | `/odoo/action-clickerp_l10n_id_tax.action_tax_report_wizard` | active | Akuntan, Manajer Keuangan, Administrator ClickERP | Baru | `addons/clickerp_l10n_id_tax/views/tax_views.xml:279` | Judul aplikasi di bilah atas: Penagihan. |
 | Pajak Indonesia ▸ Objek Pajak PPh | `/odoo/action-clickerp_l10n_id_tax.action_tax_object` | active | Akuntan, Manajer Keuangan, Administrator ClickERP | Baru | `addons/clickerp_l10n_id_tax/views/tax_views.xml:4` | Judul aplikasi di bilah atas: Penagihan. |
 | Pajak Indonesia ▸ Konfigurasi | `/odoo/action-clickerp_l10n_id_tax.action_tax_config` | active | Manajer Keuangan, Administrator ClickERP | Baru, Isi Akun PPN dari Pajak l10n_id | `addons/clickerp_l10n_id_tax/views/tax_views.xml:82` | Judul aplikasi di bilah atas: Penagihan. |
 
@@ -387,6 +387,7 @@ Bekerja di layar modul lain atau di belakang layar.
 | Karyawan ▸ Karyawan | `/odoo/action-clickerp_payroll.action_payroll_employees` | active | Staf SDM, Manajer SDM, Administrator ClickERP | Baru, Undang, Perjalanan, Rencana Peluncuran | `odoo/addons/hr/views/hr_employee_views.xml:526` | - |
 | Slip Gaji ▸ Kejanggalan | `/odoo/action-clickerp_hcm_payroll.action_finding` | active | Staf SDM, Manajer SDM, Direktur atau Pemilik, +1 | Baru, Terima Penjelasannya, Buka Sumbernya, Buka Lagi | `addons/clickerp_hcm_payroll/views/finding_views.xml:3` | - |
 | Slip Gaji ▸ Kasbon | `/odoo/action-clickerp_hcm_payroll.action_advance` | active | Staf SDM, Manajer SDM, Direktur atau Pemilik, +1 | Baru, Ajukan, Setujui, Tolak, Bayarkan | `addons/clickerp_hcm_payroll/views/advance_views.xml:3` | - |
+| Slip Gaji ▸ Siapkan THR | `/odoo/action-clickerp_payroll_policy.action_thr_wizard` | active | Staf SDM, Manajer SDM, Administrator ClickERP | Baru | `addons/clickerp_payroll_policy/wizard/thr_wizard_views.xml:3` | - |
 | Slip Gaji ▸ Pay Run | `/odoo/action-clickerp_payroll.action_payslip_run` | active | Staf SDM, Manajer SDM, Direktur atau Pemilik, +1 | Baru, Minta Persetujuan, Kirim untuk Diperiksa, Setujui Gaji, Kunci | `addons/clickerp_payroll/views/payslip_run_views.xml:3` | - |
 | Slip Gaji ▸ Slip Gaji | `/odoo/action-clickerp_payroll.action_payslip` | partial | Staf SDM, Manajer SDM, Direktur atau Pemilik, +1 | Baru, Kirim untuk Diperiksa, Setujui Gaji, Kunci, Tarik untuk Diperbaiki | `addons/clickerp_payroll/views/payslip_views.xml:3` | Karyawan belum punya menu untuk membuka slipnya sendiri. |
 | Slip Gaji ▸ Penyesuaian Slip Gaji | `/odoo/action-clickerp_payroll.action_attachment` | partial | Staf SDM, Manajer SDM, Direktur atau Pemilik, +1 | Baru, Selesai, Berjalan | `addons/clickerp_payroll/views/attachment_views.xml:3` | THR dan sisa kasbon tidak dihitung; jumlahnya diketik. Lembur dihitung lewat Kebijakan Penggajian bila diberlakukan. |
@@ -398,6 +399,7 @@ Bekerja di layar modul lain atau di belakang layar.
 | Laporan ▸ Log ▸ Potret Gaji | `/odoo/action-clickerp_hcm_payroll.action_snapshot` | active | Manajer SDM, Administrator ClickERP | Baru | `addons/clickerp_hcm_payroll/views/snapshot_views.xml:3` | - |
 | Laporan ▸ Log ▸ Jejak Audit | `/odoo/action-clickerp_payroll.action_audit_trail` | active | Manajer SDM, Administrator ClickERP | Baru | `addons/clickerp_payroll/views/report_views.xml:70` | - |
 | Laporan ▸ Rekap Pajak Tahunan | `/odoo/action-clickerp_payroll_id.action_tax_recap` | active | Manajer SDM, Administrator ClickERP | Baru, Unduh Excel, Hitung Ulang | `addons/clickerp_payroll_id/views/tax_recap_views.xml:3` | - |
+| Konfigurasi ▸ Aturan THR | `/odoo/action-clickerp_payroll_policy.action_thr_policy` | active | Manajer SDM, Administrator ClickERP | - | `addons/clickerp_payroll_policy/views/menus.xml:7` | Aksi server: tujuannya ditentukan saat diklik. |
 | Konfigurasi ▸ Dashboard ▸ Peringatan | `/odoo/action-clickerp_payroll.action_warning` | active | Manajer SDM, Administrator ClickERP | Baru | `addons/clickerp_payroll/views/warning_views.xml:24` | - |
 | Konfigurasi ▸ Gaji ▸ Pemeriksaan Tarif | `/odoo/action-clickerp_hcm_payroll.action_tariff` | active | Manajer SDM, Administrator ClickERP | Baru | `addons/clickerp_hcm_payroll/views/regulation_views.xml:3` | - |
 | Konfigurasi ▸ Gaji ▸ Skema Komisi | `/odoo/action-clickerp_hcm_commission.action_plan` | active | Manajer SDM, Administrator ClickERP | Baru | `addons/clickerp_hcm_commission/views/plan_views.xml:3` | - |

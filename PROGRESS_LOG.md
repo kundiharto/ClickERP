@@ -407,3 +407,10 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 
 - **Panduan ✅** Target sales, prakiraan proyek, tiket terlambat, pemasok baru, kalibrasi alat standar, dan rencana produksi mingguan. Terverifikasi 114 dari 126 kasus.
 - **Pelajaran:** laporan perlu dibuka dengan data setahun sebelum ditulis panduannya. Dengan data sedikit, jumlah jam dan rata-ratanya sama-sama tampak wajar.
+
+## 2026-12-27 — Slip ganda, slip yang perlu dikoreksi, dan THR, branch `fix/penggajian-thr`
+
+- **Pay run ✅** Periode yang sudah digaji disebutkan, dan slip kedua hanya dibuat dengan alasan.
+- **Koreksi ✅** Perubahan gaji dan penyesuaian menandai slip yang sudah divalidasi, dengan selisihnya. Penyesuaian yang dihapus ikut hilang dari slip draf.
+- **THR ✅** Usulan menurut masa kerja, dibuat sekaligus, dengan aturan per perusahaan dan pengingat.
+- **Pelajaran:** menandai semua perubahan membuat tandanya tidak dibaca, jadi kenaikan penyesuaian berulang tidak membuka bulan yang sudah lewat. Pay run lama bisa tidak menyimpan strukturnya, dan itu baru terlihat saat jendelanya dibuka di salinan data. Beberapa tes lama gagal di salinan data karena aturan persetujuan di dalamnya, lalu lulus di database kosong.

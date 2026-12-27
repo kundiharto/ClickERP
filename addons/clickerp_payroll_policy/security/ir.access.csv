@@ -15,6 +15,12 @@ access_exception_user,Kehadiran petugas payroll,hr.attendance.exception,clickerp
 access_overtime_user,Lembur petugas payroll,hr.overtime.request,clickerp_payroll.group_payroll_user,crud,
 access_overtime_read,Lembur milik sendiri dan bawahannya,hr.overtime.request,base.group_user,r,"['|', ('employee_id.user_id', '=', user.id), ('approver_id', '=', user.id)]"
 access_overtime_write,Ajukan lembur sendiri atau bawahan,hr.overtime.request,base.group_user,cud,"['|', ('approver_id', '=', user.id), '&', ('employee_id.user_id', '=', user.id), ('state', 'in', ['draft', 'submitted'])]"
+access_thr_policy_user,Aturan THR petugas payroll,hr.thr.policy,clickerp_payroll.group_payroll_user,r,
+access_thr_policy_manager,Aturan THR administrator payroll,hr.thr.policy,clickerp_payroll.group_payroll_manager,crud,
+access_thr_tier_user,Kelipatan THR petugas payroll,hr.thr.policy.tier,clickerp_payroll.group_payroll_user,r,
+access_thr_tier_manager,Kelipatan THR administrator payroll,hr.thr.policy.tier,clickerp_payroll.group_payroll_manager,crud,
+access_thr_wizard_user,Siapkan THR,hr.thr.wizard,clickerp_payroll.group_payroll_user,crud,
+access_thr_wizard_line_user,Usulan THR,hr.thr.wizard.line,clickerp_payroll.group_payroll_user,crud,
 access_trial_manager,Coba hitung,hr.payroll.policy.trial,clickerp_payroll.group_payroll_manager,crud,
 access_trial_line_manager,Perbandingan coba hitung,hr.payroll.policy.trial.line,clickerp_payroll.group_payroll_manager,crud,
 access_trial_day_manager,Hari coba hitung,hr.payroll.policy.trial.day,clickerp_payroll.group_payroll_manager,crud,
@@ -22,3 +28,4 @@ rule_policy_company,Kebijakan multi-perusahaan,hr.payroll.policy,,crud,"[('compa
 rule_exception_company,Kehadiran multi-perusahaan,hr.attendance.exception,,crud,"[('company_id', 'in', company_ids)]"
 rule_overtime_company,Lembur multi-perusahaan,hr.overtime.request,,crud,"[('company_id', 'in', company_ids)]"
 rule_policy_day_company,Rincian kehadiran multi-perusahaan,hr.payslip.policy.day,,crud,"[('company_id', 'in', company_ids)]"
+rule_thr_policy_company,Aturan THR multi-perusahaan,hr.thr.policy,,crud,"[('company_id', 'in', company_ids)]"

@@ -42,7 +42,7 @@ Desember 2026:
 - **[Insights](docs/insights/README.md)**: masalah dan peluang di dokumen yang berjalan, dari prospek sampai gudang dan tagihan pemasok, ditemukan sendiri, lengkap dengan sebab, data pendukung, dan tindakan yang bisa langsung dijalankan dari sana.
 - **[SDM Terpadu](docs/modul/sdm.md#sdm-terpadu)**: cuti, absen, slip, dan dokumen di satu layar untuk tiap karyawan; data pribadi tersamar; dan pekerjaan orang yang keluar tidak telantar.
 - **[Wawasan SDM](docs/modul/sdm.md#wawasan-sdm)**: survei yang jawabannya tidak bisa ditelusuri ke orangnya, simulasi perubahan tim tanpa menyentuh data asli, dan lima hal yang paling perlu dilihat tiap minggu.
-- **[Kebijakan Penggajian](docs/modul/sdm.md#kebijakan-penggajian)**: atur sendiri lembur, terlambat, tidak hadir, dan uang harian, lalu coba hasilnya sebelum diberlakukan.
+- **[Kebijakan Penggajian](docs/modul/sdm.md#kebijakan-penggajian)**: atur sendiri lembur, terlambat, tidak hadir, uang harian, dan THR, lalu coba hasilnya sebelum diberlakukan.
 - **[Kinerja Kerja](docs/modul/sdm.md#kinerja-kerja)**: ketepatan waktu, beban, dan hambatan terlihat dari pekerjaan yang sudah tercatat, tanpa lembar waktu.
 - **[Sambungan Aplikasi AI](docs/mcp.md)**: pakai aplikasi AI Anda dengan data ClickERP; setiap perubahan menunggu persetujuan Anda.
 
@@ -149,7 +149,7 @@ Desember 2026:
 | **SDM Terpadu**<br><sub><code>clickerp_hcm</code></sub> | Data pribadi bersandi, dokumen, barang kantor, masuk dan keluar kerja, serta layar Kepegawaian Saya | [Baca](docs/modul/sdm.md#sdm-terpadu) |
 | **Waktu Kerja**<br><sub><code>clickerp_hcm_time</code></sub> | Impor mesin absen, koreksi absen, libur, hak cuti, dan pengganti selama cuti | [Baca](docs/modul/sdm.md#waktu-kerja) |
 | **Payroll**<br><sub><code>clickerp_payroll</code></sub> | Struktur gaji, slip gaji, pay run, dan jurnal | [Baca](docs/modul/sdm.md#payroll) |
-| **Kebijakan Penggajian**<br><sub><code>clickerp_payroll_policy</code></sub> | Lembur, terlambat, tidak hadir, uang harian, dan slip lewat email menurut aturan Anda | [Baca](docs/modul/sdm.md#kebijakan-penggajian) |
+| **Kebijakan Penggajian**<br><sub><code>clickerp_payroll_policy</code></sub> | Lembur, terlambat, tidak hadir, uang harian, THR, dan slip lewat email menurut aturan Anda | [Baca](docs/modul/sdm.md#kebijakan-penggajian) |
 | **Kendali Penggajian**<br><sub><code>clickerp_hcm_payroll</code></sub> | Pemeriksaan dua orang, kejanggalan, penjelasan angka slip, kasbon, dan batas pengeluaran | [Baca](docs/modul/sdm.md#kendali-penggajian) |
 | **Komisi Penjualan**<br><sub><code>clickerp_hcm_commission</code></sub> | Komisi dari faktur yang sudah lunas, bertingkat, bisa dibagi, dan ditarik kembali saat retur | [Baca](docs/modul/sdm.md#komisi-penjualan) |
 | **Penilaian Kinerja**<br><sub><code>clickerp_appraisals</code></sub> | Siklus penilaian, sasaran, umpan balik 360° | [Baca](docs/modul/sdm.md#penilaian-kinerja) |

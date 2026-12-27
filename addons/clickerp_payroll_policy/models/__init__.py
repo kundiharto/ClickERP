@@ -6,3 +6,4 @@ from . import payslip
 from . import payslip_run
 from . import payslip_email
 from . import warning
+from . import thr

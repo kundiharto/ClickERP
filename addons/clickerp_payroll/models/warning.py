@@ -18,7 +18,7 @@ class HrPayrollWarning(models.Model):
          ('duplicate', 'Slip gaji ganda'),
          ('no_structure', 'Karyawan tanpa kategori gaji'),
          ('left_unpaid', 'Karyawan keluar belum punya slip'),
-         ('leave_modified', 'Slip gaji perlu dikoreksi karena cuti')],
+         ('leave_modified', 'Slip gaji perlu dikoreksi')],
         string='Pemeriksaan', required=True)
     active = fields.Boolean(default=True)
     sequence = fields.Integer(default=10)
@@ -51,9 +51,9 @@ class HrPayrollWarning(models.Model):
         if self.check_key == 'duplicate':
             slips = Slip.search([('state', '!=', 'cancel'), ('refund_of_id', '=', False)])
             dup = Slip
-            for emp, group in slips.grouped('employee_id').items():
+            for emp, group in slips._not_reversed().filtered(lambda s: not s.payslip_run_id.extra_reason).grouped('employee_id').items():
                 for s in group:
-                    if group.filtered(lambda o: o != s and o.date_from <= s.date_to and o.date_to >= s.date_from):
+                    if group.filtered(lambda o: o != s and o.date_from <= s.date_to and o.date_to >= s.date_from and o._pays_same(s.struct_id)):
                         dup |= s
             return dup, 'hr.payslip'
         return Slip.search([('leave_modified', '=', True)]), 'hr.payslip'

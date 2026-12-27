@@ -1,5 +1,6 @@
 from odoo import api, fields, models
 from odoo.exceptions import UserError
+from odoo.tools import format_date, formatLang
 
 
 class HrSalaryAttachment(models.Model):
@@ -88,9 +89,41 @@ class HrSalaryAttachment(models.Model):
         return recs
 
     def _flag_draft_payslips(self):
+        """Penyesuaian berulang yang menurut tanggalnya harus ada (atau tidak ada) di slip yang sudah divalidasi. Jumlah yang diubah
+        dianggap berlaku mulai sekarang, jadi slip bulan yang sudah lewat tidak ditandai hanya karena jumlahnya berbeda.
+        Yang satu kali tidak perlu ditandai: ia, atau sisanya, ikut slip berikutnya."""
+        today = fields.Date.context_today(self)
         for att in self:
-            slips = self.env['hr.payslip'].sudo().search([
-                ('employee_id', '=', att.employee_id.id), ('state', 'in', ('validated', 'paid')),
-                ('date_from', '<=', att.date_end or att.date_start), ('date_to', '>=', att.date_start)])
-            for s in slips:
-                s.message_post(body=self.env._('Penyesuaian "%s" berubah setelah slip gaji ini divalidasi.', att.salary_rule_id.name))
+            source = f'attachment:{att.id}'
+            slips = self.env['hr.payslip'].sudo().search([('employee_id', '=', att.employee_id.id), ('state', 'in', ('validated', 'paid')), ('refund_of_id', '=', False)])._not_reversed()
+            for slip in slips.filtered(lambda s: s.struct_id == att.salary_rule_id.struct_id or att in s.input_line_ids.attachment_id):
+                inputs = slip.input_line_ids.filtered(lambda i: i.attachment_id == att)
+                if not (att.is_recurring and (att.state == 'open' or inputs)):
+                    slip._forget_change(source)
+                    continue
+                due = att.date_start <= slip.date_to and (not att.date_end or att.date_end >= slip.date_from) and slip.struct_id == att.salary_rule_id.struct_id
+                old, new = sum(inputs.mapped('amount')), att.amount if due else 0.0
+                if due == bool(inputs) and (slip.date_to < today or slip.currency_id.is_zero(new - old)):
+                    slip._forget_change(source)
+                    continue
+                money = lambda value: formatLang(self.env, value, currency_obj=slip.currency_id)
+                slip._note_change(source, self.env._('Penyesuaian “%(name)s” berubah: untuk periode ini sekarang %(new)s, sedangkan di slip %(old)s.',
+                                                     name=att.description or att.salary_rule_id.name, new=money(new), old=money(old)))
+
+    def unlink(self):
+        """Isi slip draf yang berasal dari penyesuaian ini ikut dibuang; bila tidak, ia tertinggal seperti input yang diketik orang dan tetap dibayar."""
+        inputs = self.env['hr.payslip.input'].sudo().search([('attachment_id', 'in', self.ids)])
+        if used := inputs.filtered(lambda i: i.payslip_id.state in ('validated', 'paid')):
+            raise UserError(self.env._('Penyesuaian “%(name)s” sudah dipakai di slip %(slip)s, jadi tidak bisa dihapus. Klik “Selesai” supaya tidak ikut slip berikutnya.',
+                                       name=used[0].attachment_id.description or used[0].attachment_id.salary_rule_id.name, slip=used[0].payslip_id.name))
+        gone = [(att.employee_id, self.env._('Dihapus manual: Penyesuaian %(name)s (%(amount)s, mulai %(date)s)', name=' - '.join(filter(None, [att.salary_rule_id.name, att.description])),
+                                             amount=formatLang(self.env, att.amount, currency_obj=att.currency_id), date=format_date(self.env, att.date_start))) for att in self.sudo()]
+        for slip, rows in inputs.grouped('payslip_id').items():
+            names = ', '.join(rows.salary_rule_id.mapped('name'))
+            rows.unlink()       # tercatat di riwayat slipnya
+            if slip.state == 'draft' and slip.line_ids:
+                slip._note_change('deleted', self.env._('Penyesuaian %s sudah dihapus.', names))
+        result = super().unlink()
+        for employee, body in gone:                         # catatan milik penyesuaiannya ikut terhapus, jadi jejaknya disimpan di karyawannya
+            employee._message_log(body=body)
+        return result

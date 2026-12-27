@@ -85,6 +85,10 @@ class _PayslipProxy:
         return getattr(self._p, item)
 
 
+class _Undo(Exception):
+    pass
+
+
 class HrPayslip(models.Model):
     _name = 'hr.payslip'
     _description = 'Slip Gaji'
@@ -120,8 +124,10 @@ class HrPayslip(models.Model):
     refund_of_id = fields.Many2one('hr.payslip', string='Koreksi Dari', readonly=True, copy=False)
     paid_with_id = fields.Many2one('hr.payslip', string='Dibayar Bersama', readonly=True, copy=False, index='btree_not_null',
                                    help='Slip yang jumlah bersihnya ditransfer untuk slip ini, karena keduanya bagian dari koreksi yang sama.')
-    leave_modified = fields.Boolean('Cuti Berubah', readonly=True, copy=False,
-                                    help='Ada cuti yang disetujui setelah slip gaji ini divalidasi.')
+    leave_modified = fields.Boolean('Perlu Dikoreksi', readonly=True, copy=False,
+                                    help='Ada cuti, gaji, atau penyesuaian yang berubah setelah slip gaji ini divalidasi.')
+    change_causes = fields.Json(readonly=True, copy=False)      # {sumber: kalimatnya}; satu sumber satu kalimat, yang terbaru yang dipakai
+    change_note = fields.Text('Yang Berubah', compute='_compute_change_note')
     warning_text = fields.Text('Peringatan', compute='_compute_warning_text')
     basis_note = fields.Char('Dasar Hitungan', readonly=True, copy=False, help='Dicatat saat slip dihitung: gaji yang berubah di tengah periode dan karyawan yang keluar.')
     basic_wage = fields.Monetary('Gaji Pokok', compute='_compute_totals', store=True)
@@ -169,7 +175,12 @@ class HrPayslip(models.Model):
             slip.worked_days_total = sum(paid.mapped('number_of_days'))
             slip.worked_hours_total = sum(paid.mapped('number_of_hours'))
 
-    @api.depends('employee_id', 'date_from', 'date_to', 'state', 'leave_modified', 'version_id', 'struct_id')
+    @api.depends('change_causes')
+    def _compute_change_note(self):
+        for slip in self:
+            slip.change_note = '\n'.join((slip.change_causes or {}).values()) or False
+
+    @api.depends('employee_id', 'date_from', 'date_to', 'state', 'leave_modified', 'change_causes', 'version_id', 'struct_id')
     def _compute_warning_text(self):
         for slip in self:
             msgs = []
@@ -178,13 +189,12 @@ class HrPayslip(models.Model):
                     msgs.append(self.env._('Karyawan tidak memiliki kontrak berjalan pada periode ini.'))
                 if not slip.employee_id.sudo().primary_bank_account_id:
                     msgs.append(self.env._('Rekening bank karyawan belum diisi.'))
-                if slip.employee_id and self.search_count([
-                        ('id', '!=', slip._origin.id or 0), ('employee_id', '=', slip.employee_id.id),
-                        ('state', '!=', 'cancel'), ('date_from', '<=', slip.date_to), ('date_to', '>=', slip.date_from),
-                        ('refund_of_id', '=', False)]):
+                if slip.date_from and slip.date_to and slip._twins():
                     msgs.append(self.env._('Ada slip gaji lain untuk karyawan ini pada periode yang tumpang tindih.'))
+                if slip.change_causes:
+                    msgs.append(self.env._('%s Klik “Hitung” supaya slip ini ikut.', slip.change_note))
             if slip.leave_modified:
-                msgs.append(self.env._('Cuti telah diubah setelah slip gaji divalidasi. Koreksi slip gaji ini.'))
+                msgs.append(self.env._('Ada yang berubah setelah slip gaji ini divalidasi. Klik “Perbarui Slip Gaji”.') + '\n' + (slip.change_note or ''))
             slip.warning_text = '\n'.join(msgs) or False
 
     @api.constrains('date_from', 'date_to')
@@ -204,6 +214,105 @@ class HrPayslip(models.Model):
             if slip.version_id:
                 slip.struct_id = slip.version_id.sudo().structure_type_id.default_struct_id
             slip.input_line_ids = [Command.clear()] + [Command.create(v) for v in slip._get_input_vals()]
+
+    # ------------------------------------------------------------------ slip lain di periode yang sama
+    def _not_reversed(self):
+        """Tanpa slip pembalik dan tanpa slip yang sudah dibalik: tinggal slip yang gajinya benar-benar berlaku."""
+        slips = self.filtered(lambda s: not s.refund_of_id)
+        return slips - self.sudo().search([('refund_of_id', 'in', slips.ids), ('state', '!=', 'cancel')]).refund_of_id.with_env(self.env)
+
+    @api.model
+    def _in_period(self, employees, date_from, date_to):
+        """Slip yang berlaku milik karyawan ini dan beririsan dengan periodenya."""
+        return self.search([('employee_id', 'in', employees.ids), ('state', '!=', 'cancel'), ('refund_of_id', '=', False),
+                            ('date_from', '<=', date_to), ('date_to', '>=', date_from)])._not_reversed()
+
+    def _pays_same(self, struct):
+        """Slip ini membayar hal yang sama dengan struktur itu. Struktur yang tidak memakai hari kerja, misalnya khusus bonus, tidak dianggap mengulang gaji bulanan."""
+        self.ensure_one()
+        return not struct or self.struct_id == struct or bool(self.struct_id.use_worked_day_lines and struct.use_worked_day_lines)
+
+    def _twins(self):
+        """Slip lain yang membayar gaji yang sama. Slip tambahan yang sengaja dibuat dengan alasan tidak dihitung."""
+        self.ensure_one()
+        if self.refund_of_id or self.payslip_run_id.extra_reason:
+            return self.browse()
+        others = self._in_period(self.employee_id, self.date_from, self.date_to) - self._origin
+        return others.filtered(lambda s: s._pays_same(self.struct_id) and not s.payslip_run_id.extra_reason)
+
+    # ------------------------------------------------------------------ data berubah setelah slip dibuat
+    def _note_change(self, source, text):
+        """Catat yang berubah. Slip draf cukup dihitung ulang; slip yang sudah divalidasi masuk daftar yang perlu dikoreksi."""
+        for slip in self.sudo():
+            causes = dict(slip.change_causes or {})
+            if causes.get(source) == text:
+                continue
+            causes[source] = text
+            done = slip.state in ('validated', 'paid')
+            slip.write({'change_causes': causes, 'leave_modified': done})
+            if done:
+                slip._message_log(body=text)
+
+    def _forget_change(self, source):
+        """Perubahannya dikembalikan seperti semula, jadi slipnya sudah benar lagi."""
+        for slip in self.sudo().filtered(lambda s: source in (s.change_causes or {})):
+            causes = {key: text for key, text in slip.change_causes.items() if key != source}
+            slip.write({'change_causes': causes or False, 'leave_modified': bool(causes) and slip.leave_modified})
+
+    def _wage_basis(self):
+        """{slip: [[mulai, sampai, gaji], …]}: gaji yang berlaku sepanjang periode slip menurut data karyawan saat ini."""
+        basis = {}
+        for slip in self.sudo():
+            hourly, parts = slip.struct_id.type_id.wage_type == 'hourly', []
+            for version in slip._get_versions().sorted('date_start'):
+                start, stop = max(version.date_start, slip.date_from), min(version.date_end or slip.date_to, slip.date_to)
+                wage = slip._hourly_wage(version) if hourly else version._get_contract_wage() or 0.0
+                if start > stop:
+                    continue
+                if parts and parts[-1][2] == wage and parts[-1][1] + timedelta(days=1) == start:
+                    parts[-1][1] = stop
+                else:
+                    parts.append([start, stop, wage])
+            basis[slip] = parts
+        return basis
+
+    def _flag_wage_change(self, before):
+        """Bandingkan dengan keadaan sebelum data karyawan diubah, lalu tandai slip yang gajinya jadi berbeda."""
+        for slip, parts in self._wage_basis().items():
+            if parts == before.get(slip) or not slip.line_ids:
+                continue
+            if slip.struct_id.use_worked_day_lines:
+                old, new = sum(slip.worked_days_line_ids.mapped('amount')), sum(vals['amount'] for vals in slip._compute_worked_days_vals())
+            elif slip.basic_wage:
+                old, new = (before.get(slip) or [[0, 0, 0.0]])[-1][2], (parts or [[0, 0, 0.0]])[-1][2]
+            else:
+                continue
+            gap = slip.currency_id.round(new - old)
+            if abs(gap) <= slip.currency_id.rounding * (len(slip.worked_days_line_ids) + 1):     # sekadar pembulatan per baris
+                slip._forget_change('wage')
+                continue
+            money = lambda value: formatLang(self.env, value, currency_obj=slip.currency_id)
+            slip._note_change('wage', self.env._('Data gaji karyawan berubah: gaji pokok periode ini sekarang %(new)s, sedangkan di slip %(old)s (selisih %(gap)s).',
+                                                 new=money(new), old=money(old), gap=('+' if gap > 0 else '') + money(gap)))
+
+    def _preview_replacement(self):
+        """Gaji bersih slip pengganti bila dikoreksi sekarang. Dihitung sungguhan lalu dibatalkan, supaya pajak dan iurannya ikut benar."""
+        self.ensure_one()
+        result = 0.0
+        try:
+            with self.env.cr.savepoint():
+                slip = self.with_context(tracking_disable=True, mail_create_nolog=True)
+                if slip.state == 'paid':
+                    slip._counted_attachments()._give_back(slip)
+                engine = slip._as_engine()
+                engine.copy({'refund_of_id': slip.id})
+                new = engine.copy({'refund_of_id': False})
+                new.action_compute_sheet()
+                result = new.net_wage
+                raise _Undo
+        except _Undo:
+            self.env.invalidate_all()
+        return result
 
     # ------------------------------------------------------------------ data helpers
     def _as_engine(self):
@@ -420,7 +529,7 @@ class HrPayslip(models.Model):
             slip._apply_extra_inputs()
             slip.line_ids = [Command.clear()] + [Command.create(v) for v in slip._get_payslip_lines(manual)]
             slip.basis_note = slip._get_basis_note()
-            slip.leave_modified = False
+            slip.write({'leave_modified': False, 'change_causes': False})
         return True
 
     def _apply_extra_inputs(self):
@@ -436,7 +545,8 @@ class HrPayslip(models.Model):
                 slip.action_compute_sheet()
             if not slip.employee_id.sudo().primary_bank_account_id and not self.env.context.get('skip_bank_check'):
                 pass  # hanya peringatan, tidak menghalangi
-            slip.write({'state': 'validated', 'number': slip.number or self.env['ir.sequence'].next_by_code('hr.payslip') or '/'})
+            slip.write({'state': 'validated', 'number': slip.number or self.env['ir.sequence'].next_by_code('hr.payslip') or '/',
+                        'leave_modified': bool(slip.change_causes)})    # disahkan tanpa dihitung ulang: tetap perlu dikoreksi
             slip._create_account_move()
         return True
 

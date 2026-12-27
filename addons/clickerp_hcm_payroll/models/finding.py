@@ -104,7 +104,11 @@ class HcmPayrollFinding(models.Model):
         twins = slip.search([('employee_id', '=', person.id), ('id', '!=', slip.id), ('struct_id', '=', slip.struct_id.id), ('state', '!=', 'cancel'), ('refund_of_id', '=', False),
                              ('date_from', '<=', slip.date_to), ('date_to', '>=', slip.date_from)])
         twins = twins.filtered(lambda t: not slip.search_count([('refund_of_id', '=', t.id), ('state', '!=', 'cancel')], limit=1))
-        if twins:
+        planned = slip.payslip_run_id.extra_reason
+        if twins and planned:       # sengaja dibuat, dan alasannya sudah ditulis saat pay run-nya dimulai
+            add('duplicate', 'warn', _('Slip tambahan untuk periode yang sama dengan %(slip)s: %(why)s.', slip=twins[0].display_name, why=planned), _('Gajinya terbayar dua kali bila ini keliru.'),
+                _('Pastikan memang harus dibayar terpisah.'), _('Slip lain'), twins[0])
+        elif twins and not all(twin.payslip_run_id.extra_reason for twin in twins):
             add('duplicate', 'block', _('Ada slip lain untuk periode yang sama: %s.', twins[0].display_name), _('Gajinya bisa terbayar dua kali.'), _('Batalkan salah satunya.'), _('Slip lain'), twins[0])
         if slip.line_ids and slip.net_wage < 0:
             add('negative', 'block', _('Gaji bersihnya minus: %s.', money(slip.net_wage)), _('Tidak bisa ditransfer.'), _('Kurangi potongannya, atau pindahkan sebagian ke bulan depan.'), _('Slip gaji'), slip)

@@ -782,9 +782,9 @@
   "files": {
    "addons/clickerp_hcm/models/onboarding.py": "ebe4b2cbaf65ab17",
    "addons/clickerp_hcm_recruit/models/applicant.py": "21fad7d6b466ca56",
-   "addons/clickerp_payroll/models/payslip_run.py": "6344c9fe336b0434",
+   "addons/clickerp_payroll/models/payslip_run.py": "10bd7140cf1936e2",
    "addons/clickerp_sign/models/request.py": "e72ae5594abefeb4",
-   "docs/modul/sdm.md": "2ab9e14e286577a6"
+   "docs/modul/sdm.md": "930d3d35bd162b8f"
   }
  },
  "E2E-L3-01": {
@@ -901,6 +901,7 @@
      "Setujui Order",
      "Kirim PO",
      "Akui",
+     "Ajukan Kenaikan",
      "Set ke Rancangan",
      "Cetak",
      "Batal",
@@ -1364,6 +1365,7 @@
      "Setujui Order",
      "Kirim PO",
      "Akui",
+     "Ajukan Kenaikan",
      "Set ke Rancangan",
      "Cetak",
      "Batal",
@@ -2196,8 +2198,8 @@
   "files": {
    "addons/clickerp_ownership/models/documents.py": "c35a2ffd0b8dafe0",
    "addons/clickerp_ownership/models/history.py": "124251bcc97ae9fe",
-   "addons/clickerp_payroll/models/payslip_run.py": "6344c9fe336b0434",
-   "docs/modul/sdm.md": "2ab9e14e286577a6"
+   "addons/clickerp_payroll/models/payslip_run.py": "10bd7140cf1936e2",
+   "docs/modul/sdm.md": "930d3d35bd162b8f"
   }
  },
  "E2E-L4-01": {
@@ -2348,6 +2350,7 @@
      "Setujui Order",
      "Kirim PO",
      "Akui",
+     "Ajukan Kenaikan",
      "Set ke Rancangan",
      "Cetak",
      "Batal",
@@ -3751,8 +3754,8 @@
    }
   },
   "files": {
-   "addons/clickerp_payroll/models/payslip_run.py": "6344c9fe336b0434",
-   "addons/clickerp_payroll/wizard/payslip_wizard.py": "23a5a7d423d50223"
+   "addons/clickerp_payroll/models/payslip_run.py": "10bd7140cf1936e2",
+   "addons/clickerp_payroll/wizard/payslip_wizard.py": "60ee303f3c616744"
   }
  },
  "HRG-L1-02": {
@@ -4043,11 +4046,12 @@
      "Jurnal Payroll"
     ]
    },
-   "hr.menu_hr_employee_payroll": {
-    "menu_path": "Karyawan ▸ Manajemen",
-    "route_url": "/odoo/employees",
+   "clickerp_payroll_policy.menu_thr_prepare": {
+    "menu_path": "Payroll ▸ Slip Gaji ▸ Siapkan THR",
+    "route_url": "/odoo/action-clickerp_payroll_policy.action_thr_wizard",
     "required_permissions": [
-     "hr.group_hr_user"
+     "clickerp_payroll.group_payroll_user",
+     "clickerp_roles.group_business_view"
     ],
     "visible_to_roles": [
      "clickerp_roles.role_hr",
@@ -4056,16 +4060,14 @@
     ],
     "implementation_status": "active",
     "key_actions": [
-     "Baru",
-     "Undang",
-     "Perjalanan",
-     "Rencana Peluncuran"
+     "Baru"
     ]
    }
   },
   "files": {
-   "addons/clickerp_payroll/models/salary_attachment.py": "3d54eb0a765ceeec",
-   "addons/clickerp_payroll_id/data/structure.xml": "4c26a638de592074"
+   "addons/clickerp_payroll/models/salary_attachment.py": "f295a45c48fb6057",
+   "addons/clickerp_payroll_policy/models/thr.py": "4894fc6b00958b77",
+   "addons/clickerp_payroll_policy/wizard/thr_wizard.py": "745feff803f48f6e"
   }
  },
  "HRG-L2-02": {
@@ -4256,8 +4258,8 @@
    }
   },
   "files": {
-   "addons/clickerp_payroll/models/payslip.py": "f3ccf7d90cf14ede",
-   "addons/clickerp_payroll/wizard/payslip_wizard.py": "23a5a7d423d50223"
+   "addons/clickerp_payroll/models/payslip.py": "b6aee8fae3f3ceb6",
+   "addons/clickerp_payroll/wizard/payslip_wizard.py": "60ee303f3c616744"
   }
  },
  "HRG-L2-05": {
@@ -4914,8 +4916,8 @@
    }
   },
   "files": {
-   "addons/clickerp_payroll/models/hr_leave.py": "a45e457f2555f92c",
-   "addons/clickerp_payroll/wizard/payslip_wizard.py": "23a5a7d423d50223"
+   "addons/clickerp_payroll/models/hr_leave.py": "fc40baee59f742ba",
+   "addons/clickerp_payroll/wizard/payslip_wizard.py": "60ee303f3c616744"
   }
  },
  "HRG-L3-02": {
@@ -4959,8 +4961,8 @@
    }
   },
   "files": {
-   "addons/clickerp_payroll/models/payslip_run.py": "6344c9fe336b0434",
-   "addons/clickerp_payroll/models/warning.py": "9451f239a3c8229e",
+   "addons/clickerp_payroll/models/payslip_run.py": "10bd7140cf1936e2",
+   "addons/clickerp_payroll/models/warning.py": "aa42a9b569275477",
    "addons/clickerp_payroll_id/__manifest__.py": "06441daf9608e6b3"
   }
  },
@@ -5087,7 +5089,7 @@
    }
   },
   "files": {
-   "addons/clickerp_hcm_payroll/models/finding.py": "e99aefc88bd865c3",
+   "addons/clickerp_hcm_payroll/models/finding.py": "e236c1178c8fc2c9",
    "addons/clickerp_hcm_payroll/models/payslip.py": "cfa30b27000cbc3f",
    "addons/clickerp_hcm_payroll/models/regulation.py": "c981be32bcf8a20a"
   }
@@ -5159,7 +5161,7 @@
   },
   "files": {
    "addons/clickerp_payroll/models/audit.py": "5ffaedc52468abca",
-   "addons/clickerp_payroll/views/report_views.xml": "f523581dc381ceb8"
+   "addons/clickerp_payroll/views/report_views.xml": "99c12f0740d2957e"
   }
  },
  "HRG-L4-02": {
@@ -6221,7 +6223,7 @@
   },
   "files": {
    "addons/clickerp_performance/models/adjustment.py": "8b488e0977196021",
-   "docs/modul/sdm.md": "2ab9e14e286577a6"
+   "docs/modul/sdm.md": "930d3d35bd162b8f"
   }
  },
  "MGT-L4-01": {
@@ -7050,6 +7052,7 @@
      "Setujui Order",
      "Kirim PO",
      "Akui",
+     "Ajukan Kenaikan",
      "Set ke Rancangan",
      "Cetak",
      "Batal",
@@ -7135,6 +7138,7 @@
      "Setujui Order",
      "Kirim PO",
      "Akui",
+     "Ajukan Kenaikan",
      "Set ke Rancangan",
      "Cetak",
      "Batal",
@@ -7259,6 +7263,7 @@
      "Setujui Order",
      "Kirim PO",
      "Akui",
+     "Ajukan Kenaikan",
      "Set ke Rancangan",
      "Cetak",
      "Batal",
@@ -8560,6 +8565,7 @@
      "Setujui Order",
      "Kirim PO",
      "Akui",
+     "Ajukan Kenaikan",
      "Set ke Rancangan",
      "Cetak",
      "Batal",
@@ -9158,7 +9164,7 @@
   },
   "files": {
    "addons/clickerp_pi_inquiry/models/crm_lead.py": "3d6bb863cc9b54b4",
-   "docs/tutorials/_audit/ACTUAL_MENU_MAP.md": "ca5f8e03cdedfb7a"
+   "docs/tutorials/_audit/ACTUAL_MENU_MAP.md": "812f6fd7259537ba"
   }
  }
 }

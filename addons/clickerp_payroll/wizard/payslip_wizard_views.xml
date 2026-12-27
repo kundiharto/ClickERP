@@ -6,13 +6,20 @@
         <field name="arch" type="xml">
             <form string="Pay Run Baru">
                 <div class="alert alert-warning" invisible="not warning_text"><field name="warning_text" nolabel="1"/></div>
+                <div class="alert alert-info" role="alert" invisible="not existing_note">
+                    <field name="existing_note" nolabel="1"/>
+                    <button name="action_open_existing" type="object" string="Buka Pay Run yang Ada" class="btn-link p-0" invisible="not existing_run_ids"/>
+                </div>
+                <field name="existing_run_ids" invisible="1"/><field name="missing_count" invisible="1"/>
                 <group>
                     <field name="employee_type_ids" widget="many2many_tags"/>
                     <field name="struct_id" options="{'no_create': True}"/>
                     <label for="date_start" string="Periode"/>
                     <div class="o_row"><field name="date_start" nolabel="1"/> <span>→</span> <field name="date_end" nolabel="1"/></div>
+                    <field name="extra_slips" invisible="not existing_note"/>
+                    <field name="extra_reason" invisible="not existing_note or not extra_slips" required="existing_note and extra_slips" placeholder="Misalnya bonus tahunan yang dibayar terpisah"/>
                 </group>
-                <footer><button name="action_create" string="Lanjutkan" type="object" class="btn-primary"/><button string="Batal" special="cancel"/></footer>
+                <footer><button name="action_create" string="Lanjutkan" type="object" class="btn-primary" invisible="existing_note and not missing_count and not extra_slips"/><button string="Batal" special="cancel"/></footer>
             </form>
         </field>
     </record>
@@ -48,8 +55,15 @@
         <field name="model">hr.payslip.correction.wizard</field>
         <field name="arch" type="xml">
             <form string="Koreksi Slip Gaji">
-                <p>Cuti disetujui setelah slip gaji divalidasi. Pilih cara mengoreksinya:</p>
-                <group><field name="payslip_ids" invisible="1"/><field name="scope" widget="radio"/></group>
+                <div class="alert alert-warning" role="alert" invisible="not change_note"><field name="change_note" nolabel="1"/></div>
+                <div class="alert alert-danger" role="alert" invisible="not preview_error"><field name="preview_error" nolabel="1"/></div>
+                <field name="payslip_ids" invisible="1"/><field name="currency_id" invisible="1"/><field name="flagged_count" invisible="1"/>
+                <group invisible="not net_now or preview_error"><field name="net_now"/><field name="net_new"/><field name="net_gap" decoration-success="net_gap &gt; 0" decoration-danger="net_gap &lt; 0"/></group>
+                <p>“Koreksi” membalik slip ini dan membuat slip penggantinya. Yang ditransfer hanya selisihnya.</p>
+                <group>
+                    <field name="scope" widget="radio" invisible="flagged_count &lt; 2"/>
+                    <field name="keep_reason" placeholder="Diisi hanya bila memilih Biarkan"/>
+                </group>
                 <footer>
                     <button name="action_correct" string="Koreksi" type="object" class="btn-primary"/>
                     <button name="action_revert" string="Hanya Balikkan" type="object"/>

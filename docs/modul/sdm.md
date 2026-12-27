@@ -122,6 +122,19 @@ Penyetuju memilih penggantinya saat mengajukan cuti; bila kosong, atasannya. Per
 
 Karyawan tanpa rekening tidak masuk file transfer dan slipnya tetap **Divalidasi**. Isi rekeningnya, lalu klik **Bayar** lagi. Bila **Sertakan yang Belum Memiliki Rekening** dicentang, namanya masuk file dengan nomor rekening kosong dan slipnya ditandai **Dibayar**.
 
+**Sebulan satu slip**
+
+- **Pay Run Baru** menyebut pay run yang sudah ada untuk periode itu dan tombol untuk membukanya. Hanya karyawan yang belum punya slip yang dibuatkan.
+- Memang perlu slip kedua? Centang **Tetap Buat Slip Tambahan** dan tulis alasannya. Alasannya tersimpan di pay run itu.
+
+**Slip yang perlu dikoreksi**
+
+- **Ditandai sendiri** bila cuti, gaji, atau penyesuaiannya berubah sesudah slip divalidasi. Slipnya menyebut apa yang berubah dan muncul di Dashboard Payroll pada **Slip Gaji Perlu Dikoreksi**.
+- **Perbarui Slip Gaji** menampilkan selisih gaji bersihnya sebelum Anda memutuskan. **Koreksi** membuat slip penggantinya; **Biarkan** meminta alasan, dan alasannya masuk Jejak Audit.
+- **Menaikkan jumlah penyesuaian berulang** tidak membuka lagi bulan yang sudah lewat. Berlaku mundur? Buat penyesuaian baru dengan tanggal mulainya.
+- **Mengubah gaji di data lama** berlaku mundur, jadi semua slip pada masa itu ditandai. Untuk kenaikan gaji, tambahkan tanggal berlaku baru.
+- **Penyesuaian yang dihapus** ikut hilang dari slip draf. Yang sudah dipakai slip tervalidasi tidak bisa dihapus; klik **Selesai** supaya tidak dipakai lagi.
+
 **Gaji yang dikoreksi**
 
 - **Yang ditransfer hanya jumlah bersihnya,** satu baris untuk satu orang. Slip lama belum dibayar: sebesar slip baru, dan slip lama ikut ditandai **Dibayar**. Sudah dibayar: selisihnya saja. Berlaku di File Transfer Bank dan **Buat Batch Pembayaran Gaji**.
@@ -142,7 +155,7 @@ Karyawan tanpa rekening tidak masuk file transfer dan slipnya tetap **Divalidasi
 - Aturan gaji tetap, persentase, atau rumus
 - Penyesuaian sekali atau berulang
 - Laporan
-- **Jejak Audit** di **Payroll ▸ Laporan ▸ Log**: perubahan gaji, PTKP, penyesuaian, isi slip yang diubah manual, dan tarif, lengkap dengan nilai lama, nilai baru, dan orangnya. Cari menurut nama karyawan atau saring menurut tanggal. Riwayat ikut hilang bila slip atau penyesuaiannya dihapus.
+- **Jejak Audit** di **Payroll ▸ Laporan ▸ Log**: perubahan gaji, PTKP, penyesuaian, isi slip yang diubah manual, dan tarif, lengkap dengan nilai lama, nilai baru, dan orangnya. Cari menurut nama karyawan atau saring menurut tanggal. Penyesuaian yang dihapus tetap tercatat di riwayat karyawannya.
 
 **Batasan saat ini**
 
@@ -197,8 +210,24 @@ Tidak ada yang berubah pada slip gaji sampai Anda mengklik **Berlakukan**. Pemas
 - Bawaannya, sandinya tanggal lahir. Yang datanya belum lengkap atau emailnya gagal disebutkan namanya.
 - Perlu server email keluar yang sudah diatur.
 
+**THR**
+
+**Letak:** Payroll ▸ Slip Gaji ▸ Siapkan THR · Payroll ▸ Konfigurasi ▸ Aturan THR
+
+1. Buka **Siapkan THR** dan isi tanggal hari rayanya.
+2. Periksa usulannya. Tiap karyawan tampil dengan masa kerja, upah sebulan, dan THR-nya. Yang belum berhak dan yang sudah punya ditandai.
+3. Ubah jumlahnya bila perlu, lalu klik **Buat THR**. THR ikut slip gaji bulan yang dipilih.
+
+- **Bawaannya mengikuti ketentuan pemerintah:** 12 bulan atau lebih mendapat satu bulan upah, 1 sampai 11 bulan mendapat bagiannya, dan dibayar paling lambat 7 hari sebelum hari raya.
+- **Semuanya bisa diatur** di **Aturan THR**: masa kerja, tunjangan yang ikut dihitung, kelipatan menurut lama bekerja, pembulatan, batas bayar, dan pengingatnya. Aturan yang lebih rendah dari ketentuan pemerintah disebutkan di sana.
+- **Tidak bisa dobel.** Menjalankannya dua kali, atau THR yang sudah diketik manual, tetap terhitung satu.
+- **Diingatkan tujuh hari kerja sebelum batas bayar,** selama masih ada yang belum dibuatkan. Tanggalnya diambil dari **Hari Libur Perusahaan**, atau diisi sendiri di **Aturan THR**.
+- **Yang baru keluar** tampil sebagai **Perlu diperiksa** dan tidak dicentang; Anda yang memutuskan.
+
 **Batasan saat ini**
 
+- THR dibayar bersama slip gaji. Bila akhir bulan melewati batas bayar, jendelanya memperingatkan dan slip itu harus dibayar lebih awal.
+- Pengingat THR, upah per jam, dan karyawan yang baru keluar baru diuji dengan data contoh.
 - Rumus yang sangat khusus tetap dibuat di **Aturan Gaji**. Tarif BPJS dan PPh 21 tetap di **Parameter Aturan**.
 - **Baru diuji dengan data contoh.** Minta konsultan memeriksa aturan lembur dan potongan sebelum dipakai menggaji sungguhan.
 - Pengiriman email belum dicoba lewat server email sungguhan.
@@ -302,7 +331,7 @@ Centang **Disetahunkan** hanya untuk orang yang baru menjadi atau berhenti menja
 - **Verifikasi tarif dan hasil hitungan sebelum dipakai untuk penggajian sungguhan.**
 - Slip bulan terakhir karyawan yang masuk atau keluar di tengah tahun masih menyetahunkan penghasilannya. Rekap menampilkan selisihnya; mintakan pendapat konsultan pajak.
 - Rekap pajak bukan formulir resmi, dan belum bisa diimpor langsung ke Coretax.
-- THR diisi manual; pesangon belum tersedia.
+- Pesangon belum tersedia. Jumlah THR disiapkan di [Kebijakan Penggajian](#kebijakan-penggajian).
 
 ## Penilaian kinerja
 

@@ -62,8 +62,8 @@ Slipnya terlanjur dihitung penuh. HR mencatat "potong bulan depan" di buku, lalu
 **Staf HR**
 
 1. Buka **Payroll ▸ Dashboard**, lalu klik **Slip Gaji Perlu Dikoreksi**.
-2. Buka slipnya. Riwayatnya menyebut cuti siapa yang disetujui terlambat.
-3. Klik **Perbarui Slip Gaji**. Pilih koreksi untuk slip ini saja, atau untuk semua slipnya yang terdampak.
+2. Buka slipnya. Kotak kuningnya menyebut apa yang berubah.
+3. Klik **Perbarui Slip Gaji**. Periksa **Selisih**, lalu pilih slip ini saja atau semua slip karyawan ini yang ditandai.
 4. Klik **Koreksi**. Sistem membuat pay run bernama **Koreksi** berisi dua slip: pembalikan slip lama dan slip baru yang benar.
 5. Buka pay run koreksi itu di **Payroll ▸ Slip Gaji ▸ Pay Run**. Bandingkan slip baru dengan yang lama, lalu klik **Minta Persetujuan**.
 
@@ -89,7 +89,8 @@ Slipnya terlanjur dihitung penuh. HR mencatat "potong bulan depan" di buku, lalu
 - **Kelebihan bayar tidak masuk berkas dan tetap Divalidasi** sampai uangnya kembali atau dipotong.
 - **Bonus dan potongan sekali jalan ikut pindah ke slip baru**, jadi tidak hilang dan tidak terhitung dua kali.
 - **Pay run koreksi mengikuti gerbang persetujuan** yang sama dengan pay run biasa.
-- **Biarkan** menghapus tandanya tanpa mengubah gaji. Pakai hanya untuk cuti yang memang tidak memengaruhi gaji.
+- **Biarkan** menghapus tandanya tanpa mengubah gaji. Alasannya wajib diisi dan masuk **Jejak Audit**.
+- **Bukan hanya cuti.** Gaji atau penyesuaian yang berubah setelah slip disahkan ditandai dengan cara yang sama.
 
 ## 6. Jebakan Umum & Rencana Darurat (Fallback)
 

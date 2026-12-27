@@ -1,4 +1,10 @@
+from contextlib import contextmanager
+
 from odoo import api, fields, models
+
+
+# Yang menentukan gaji berapa berlaku mulai kapan.
+WAGE_FIELDS = {'wage', 'hourly_wage', 'date_version', 'contract_date_start', 'contract_date_end', 'active', 'employee_id'}
 
 
 class HrVersion(models.Model):
@@ -41,6 +47,34 @@ class HrVersion(models.Model):
     def _get_salary_costs_factor(self):
         self.ensure_one()
         return {'monthly': 12.0, 'bi-weekly': 26.0, 'weekly': 52.0}.get(self.schedule_pay or 'monthly', 12.0)
+
+    # ---- slip yang sudah dibuat ikut diperiksa saat gajinya berubah
+    @contextmanager
+    def _watching_slips(self, employees):
+        """Slip yang gajinya jadi berbeda karena perubahan di dalamnya ditandai perlu dikoreksi. Berlaku siapa pun yang mengubahnya."""
+        slips = self.env['hr.payslip'].sudo().search([
+            ('employee_id', 'in', employees.ids), ('state', 'in', ('draft', 'validated', 'paid')), ('refund_of_id', '=', False)])._not_reversed() if employees.ids else self.env['hr.payslip']
+        before = slips._wage_basis()
+        yield
+        if slips:
+            slips.employee_id.invalidate_recordset(['version_ids'])
+            slips.employee_id.version_ids.invalidate_recordset(['date_start', 'date_end'])
+            slips._flag_wage_change(before)
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        with self._watching_slips(self.env['hr.employee'].sudo().browse(list({vals['employee_id'] for vals in vals_list if vals.get('employee_id')}))):
+            return super().create(vals_list)
+
+    def write(self, vals):
+        if not WAGE_FIELDS & set(vals):
+            return super().write(vals)
+        with self._watching_slips(self.sudo().employee_id | self.env['hr.employee'].sudo().browse(vals.get('employee_id') or [])):
+            return super().write(vals)
+
+    def unlink(self):
+        with self._watching_slips(self.sudo().employee_id):
+            return super().unlink()
 
     def _get_contract_wage_field(self):
         self.ensure_one()

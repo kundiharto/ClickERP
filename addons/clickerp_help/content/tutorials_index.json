@@ -6320,7 +6320,7 @@
      "FRIC-PAY-10"
     ]
    },
-   "searchable_text": "hrg l1 01 memulai pay run bulanan sampai slip gaji disahkan satu perusahaan harus selesai sebelum akhir bulan tanpa ada rekening kosong ganda atau kontrak yang terlewat dari periode sah baca peringatannya minta persetujuan lalu validasi hr ga finance ar ap tax payroll dashboard mulai clickerp id indonesia dikerjakan oleh staf dibantu direksi menyetujui dan manajer sdm dipakai saat setiap sudah karyawan berlaku hasil semua berstatus divalidasi siap ditransfer tanggal 28 24 orang dalam dua hari tidak menerima transfer karena rekeningnya baru diketahui ia bertanya kekurangan seperti itu tertulis di sejak pertama dibuat kolom peringatan 1 buka pilih desember 2026 2 dasar hitungan baris 3 cocokkan pokok bpjs pph bersihnya cukup dibaca jangan membuat untuk pastikan ini belum punya periksa struktur klik lanjutkan langsung terhitung betulkan datanya sumbernya hitung ulang 4 estafet ke sebutkan total neto bedanya dengan sebabnya 5 totalnya setujui 6 juga bisa melakukannya bila tersisa keuangan slipnya pembayaran lewat tombol bayar sama masih memuat hanya ditolak diminta aturannya menyala penyetuju memutuskan keluar tetap ikut walau diarsipkan menjelaskan penuh sebulan misalnya masuk gajinya berubah dihapus setelah membuka sendiri terjadi penyebab dilakukan administrator memvalidasi salah selesaikan memeriksa memerlukan tunggu keputusannya bank diisi mengajukan ganti kepegawaian saya tetapi lain pada pernah hapus draf jumlah seharusnya digaji"
+   "searchable_text": "hrg l1 01 memulai pay run bulanan sampai slip gaji disahkan satu perusahaan harus selesai sebelum akhir bulan tanpa ada rekening kosong ganda atau kontrak yang terlewat dari periode sah baca peringatannya minta persetujuan lalu validasi hr ga finance ar ap tax payroll dashboard mulai clickerp id indonesia dikerjakan oleh staf dibantu direksi menyetujui dan manajer sdm dipakai saat setiap sudah karyawan berlaku hasil semua berstatus divalidasi siap ditransfer tanggal 28 24 orang dalam dua hari tidak menerima transfer karena rekeningnya baru diketahui ia bertanya kekurangan seperti itu tertulis di sejak pertama dibuat kolom peringatan 1 buka pilih desember 2026 2 dasar hitungan baris 3 cocokkan pokok bpjs pph bersihnya cukup dibaca ini punya jadi perlu periksa struktur bila namanya disebut klik lanjutkan belum langsung terhitung betulkan datanya sumbernya hitung ulang 4 estafet ke sebutkan total neto bedanya dengan sebabnya 5 totalnya setujui 6 juga bisa melakukannya tersisa keuangan slipnya pembayaran lewat tombol bayar sama masih memuat hanya ditolak dilewati kedua tetap buat tambahan alasan diminta aturannya menyala penyetuju memutuskan keluar ikut walau diarsipkan menjelaskan penuh sebulan misalnya masuk gajinya berubah dihapus setelah membuka sendiri terjadi penyebab dilakukan administrator memvalidasi salah selesaikan memeriksa memerlukan tunggu keputusannya bank diisi mengajukan ganti kepegawaian saya tetapi lain pada per luar lama hapus draf untuk jumlah seharusnya digaji"
   },
   {
    "id": "HRG-L1-02",
@@ -6588,8 +6588,8 @@
   {
    "id": "HRG-L2-01",
    "title": "THR menjelang hari raya untuk semua karyawan",
-   "summary": "Hitung THR menurut masa kerja, masukkan ke slip lewat Penyesuaian Slip Gaji, dan bayar sebelum batas waktunya.",
-   "problem": "THR tiap orang berbeda menurut masa kerja, sehingga HR menghitungnya di luar sistem lalu mengetik satu per satu.",
+   "summary": "Periksa usulan THR menurut masa kerja, buat untuk semua orang sekaligus, dan bayar sebelum batas waktunya.",
+   "problem": "THR tiap orang berbeda menurut masa kerja, sehingga mudah salah hitung, dobel, atau terlambat dibayar.",
    "primary_role": "hr-ga",
    "related_roles": [
     "finance"
@@ -6599,7 +6599,8 @@
    "category": "variation",
    "modules": [
     "clickerp_payroll",
-    "clickerp_payroll_id"
+    "clickerp_payroll_id",
+    "clickerp_payroll_policy"
    ],
    "tags": [
     "THR",
@@ -6612,18 +6613,29 @@
     "clickerp_payroll.group_payroll_user"
    ],
    "status": "verified",
-   "feature_status": "partial",
+   "feature_status": "active",
    "availability": "ready",
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Daftar karyawan dengan tanggal bergabung yang berbeda-beda.",
    "last_verified_at": "2026-12-27",
    "menu_paths": [
-    "Karyawan ▸ Manajemen",
+    "Payroll ▸ Slip Gaji ▸ Siapkan THR",
     "Payroll ▸ Slip Gaji ▸ Penyesuaian Slip Gaji",
-    "Payroll ▸ Slip Gaji ▸ Pay Run"
+    "Payroll ▸ Slip Gaji ▸ Pay Run",
+    "Payroll ▸ Konfigurasi ▸ Aturan THR"
    ],
    "deep_links": [
+    {
+     "label": "Buka Siapkan THR",
+     "url": "/odoo/action-clickerp_payroll_policy.action_thr_wizard",
+     "required_permissions": [
+      "clickerp_payroll.group_payroll_user",
+      "clickerp_roles.group_business_view"
+     ],
+     "menu_xmlid": "clickerp_payroll_policy.menu_thr_prepare",
+     "action_xmlid": "clickerp_payroll_policy.action_thr_wizard"
+    },
     {
      "label": "Buka Penyesuaian Slip Gaji",
      "url": "/odoo/action-clickerp_payroll.action_attachment",
@@ -6643,27 +6655,18 @@
      ],
      "menu_xmlid": "clickerp_payroll.menu_payroll_runs",
      "action_xmlid": "clickerp_payroll.action_payslip_run"
-    },
-    {
-     "label": "Buka data karyawan",
-     "url": "/odoo/employees",
-     "required_permissions": [
-      "hr.group_hr_user"
-     ],
-     "menu_xmlid": "hr.menu_hr_employee_payroll",
-     "action_xmlid": "hr.open_view_employee_list_my"
     }
    ],
    "friction": {
-    "friction_level": "high_friction",
-    "current_step_count": 8,
-    "automation_potential": "full_with_permission",
+    "friction_level": "smooth",
+    "current_step_count": 7,
+    "automation_potential": "partial",
     "friction_refs": [
      "FRIC-THR-01",
      "FRIC-PAY-13"
     ]
    },
-   "searchable_text": "hrg l2 01 thr menjelang hari raya untuk semua karyawan tiap orang berbeda menurut masa kerja sehingga hr menghitungnya di luar sistem lalu mengetik satu per hitung masukkan ke slip lewat penyesuaian gaji dan bayar sebelum batas waktunya ga finance ar ap tax tunjangan manajemen payroll pay run clickerp id indonesia dikerjakan oleh staf dibantu direksi keuangan dipakai saat sebulan yang harus sudah ada tanggal bergabung setiap benar hasil akhir tampil sebagai baris tersendiri lengkap dengan pajaknya tinggal lima minggu tujuh tahun bekerja baru bulan kalau diberi sebagian kelebihan salah kekurangan 1 buka bandingkan dua 2 keduanya memakai aturan langkah 3 lihat pilihan tutup tanpa menyimpan bila hanya berlatih catat berhak jumlahnya 12 atau lebih upah sampai 11 jumlah dibagi dikali pastikan ini belum pernah dimasukkan 4 klik isi pilih mulai dalam pembayarannya ulangi 5 itu ulang periksa pph beberapa 6 minta persetujuan estafet sebutkan total secara terpisah dari 7 setujui manajer sdm 8 validasi wajib diterima paling lambat menjadi tidak tercampur pokok 21 ikut naik karena penghasilannya besar bpjs berubah sebab dihitung tetap bukan berulang sekali jadi terbawa berikutnya diisi peraturan perusahaan boleh memberi daripada minimum terjadi penyebab dilakukan nya sama perlu daftar centang orangnya menu tindakan muncul berada periode betulkan tanggalnya angka kali lipat satunya selesai jatuh gajian terlambat sebelumnya punya tepat hitungan uangnya"
+   "searchable_text": "hrg l2 01 thr menjelang hari raya untuk semua karyawan tiap orang berbeda menurut masa kerja sehingga mudah salah hitung dobel atau terlambat dibayar periksa usulan buat sekaligus dan bayar sebelum batas waktunya hr ga finance ar ap tax tunjangan payroll slip gaji siapkan penyesuaian pay run konfigurasi aturan clickerp id policy indonesia kebijakan penggajian dikerjakan oleh staf dibantu direksi keuangan dipakai saat sebulan yang harus sudah ada tanggal mulai kontrak setiap benar hasil akhir tampil sebagai baris tersendiri di lengkap dengan pajaknya tinggal lima minggu tujuh tahun bekerja baru bulan kalau diberi satu sebagian kelebihan kekurangan 1 buka lalu isi 2 bandingkan dua kerjanya mendapat 5 12 dari upah 3 ganti tanggalnya lihat usulannya ikut berubah klik batal bila hanya berlatih baca kolom keadaan catatan perlu diperiksa saja keluar datanya belum centang memang berhak ubah jumlah disesuaikan 4 itu ulang pph beberapa minta persetujuan estafet ke sebutkan total secara terpisah 6 setujui manajer sdm 7 validasi wajib diterima paling lambat mengikuti bawaannya lebih sampai 11 dibagi upahnya pokok ditambah tetap aturannya bisa diubah kelipatan pembulatan tidak punya termasuk diketik manual ditandai dilewati pengingat selama rayanya diketahui masih dibuatkan menjadi tercampur 21 naik karena penghasilannya besar bpjs sebab dihitung terjadi penyebab dilakukan lama tertulis kontraknya terlalu betulkan data lagi muncul slipnya sesudah periode draf ketik memeriksa hapus nya lewat peringatan bahwa jatuh awal pertengahan pilih sebelumnya tanpa keputusan sama jendela uangnya"
   },
   {
    "id": "HRG-L2-02",
@@ -6870,7 +6873,7 @@
      "FRIC-PAY-11"
     ]
    },
-   "searchable_text": "hrg l2 04 naik gaji di tengah bulan baru berlaku mulai tanggal 16 tetapi slip itu harus memuat dua tarif catat dengan berlakunya dan biarkan menghitung dalam satu hr ga manajer direksi finance ar ap tax kontrak prorata karyawan manajemen payroll pay run clickerp dikerjakan oleh sdm dibantu staf dipakai saat bukan 1 yang sudah ada surat keputusan kenaikan disetujui hasil akhir menurut hari kerjanya seorang teknisi bila angka lama ditimpa ia menerima untuk sebulan penuh ditunda ke depan kehilangan setengah kenaikannya buka lalu pilih 2 lihat kanan atas awal data sedang dibuka 3 klik tombol sampingnya kalender terbuka tutup kalendernya tanpa memilih hanya berlatih karyawannya samping barunya tab penggajian ubah dasar simpan estafet sebutkan nama sebelum disahkan 4 hitung ulang 5 baca hitungan slipnya isinya menyebut kedua jumlah kerja masing cocokkan keputusannya tidak setiap menyimpan angkanya sendiri jadi riwayat gajinya utuh pembaginya contoh rp 800 000 11 280 10 menjadi 028 571 bisa mengubah ditolak berubah pernah dilihat tetap terjadi penyebab dilakukan seluruh memakai diubah lewat kembalikan buat belum dihitung atau luar periksa tanggalnya terlambat sampai selisihnya masukkan berikutnya penyesuaian tulis asalnya deskripsi benar penjelasan tertulis tentang"
+   "searchable_text": "hrg l2 04 naik gaji di tengah bulan baru berlaku mulai tanggal 16 tetapi slip itu harus memuat dua tarif catat dengan berlakunya dan biarkan menghitung dalam satu hr ga manajer direksi finance ar ap tax kontrak prorata karyawan manajemen payroll pay run clickerp dikerjakan oleh sdm dibantu staf dipakai saat bukan 1 yang sudah ada surat keputusan kenaikan disetujui hasil akhir menurut hari kerjanya seorang teknisi bila angka lama ditimpa ia menerima untuk sebulan penuh ditunda ke depan kehilangan setengah kenaikannya buka lalu pilih 2 lihat kanan atas awal data sedang dibuka 3 klik tombol sampingnya kalender terbuka tutup kalendernya tanpa memilih hanya berlatih karyawannya samping barunya tab penggajian ubah dasar simpan estafet sebutkan nama sebelum disahkan 4 hitung ulang 5 baca hitungan slipnya isinya menyebut kedua jumlah kerja masing cocokkan keputusannya tidak setiap menyimpan angkanya sendiri jadi riwayat gajinya utuh pembaginya contoh rp 800 000 11 280 10 menjadi 028 571 bisa mengubah ditolak berubah ditandai muncul perlu dikoreksi lengkap selisihnya terjadi penyebab dilakukan seluruh memakai atau banyak ikut diubah lewat kembalikan buat tandanya hilang belum dihitung luar periksa tanggalnya terlambat sampai dashboard perbarui koreksi benar penjelasan tertulis tentang"
   },
   {
    "id": "HRG-L2-05",
@@ -7565,7 +7568,7 @@
      "FRIC-PAY-12"
     ]
    },
-   "searchable_text": "hrg l3 01 cuti baru disetujui setelah slip gaji disahkan tanpa yang terlambat dicatat membuat sudah salah bayar temukan karena cutinya koreksi lewat pay run tersendiri dan selisihnya dengan benar hr ga finance ar ap tax payroll pembalikan dashboard clickerp holidays peran tugasnya di alur ini staf menemukan terdampak mengoreksinya direksi menyetujui akuntan mentransfer atau menagih kelebihannya dipakai saat bulan itu hasil akhirnya tersimpan bersama lamanya uang diterima karyawan cocok mengambil satu hari atasannya tanggal gajian slipnya terlanjur dihitung penuh mencatat potong depan buku lalu lupa enam kemudian tidak ada tahu dipotong belum 1 pilih divalidasi 2 buat sama setujui 3 buka muncul perlu dikoreksi klik riwayatnya menyebut siapa perbarui untuk saja semua 4 sistem bernama berisi dua lama 5 bandingkan minta persetujuan estafet ke sebutkan nama 6 periksa 7 kembali validasi 8 kotak biru jumlah bersih setiap orang file transfer bank csv lagi berkasnya keuangan kirim bila kelebihan jumlahnya ia berkas diubah koreksinya dokumen jadi angka pernah dilihat tetap bisa dibuka masih draf ulang sendiri langkah atas hanya dibayar ditransfer sebesar ikut ditandai supaya kali masuk sampai uangnya bonus potongan sekali jalan pindah hilang terhitung mengikuti gerbang biasa biarkan menghapus tandanya mengubah pakai memang memengaruhi terjadi penyebab dilakukan disebut lebih besar daripada mode manual daftar centang berikutnya menu tindakan menandai diunggah tandai dalam terbuka setel ditolak jurnal punya akses gajinya tahap terakhir status memilih balikkan dibatalkan pengganti sebelum sering terulang batas penggajian umumkan dibuat tercatat bersihnya diberi sebab"
+   "searchable_text": "hrg l3 01 cuti baru disetujui setelah slip gaji disahkan tanpa yang terlambat dicatat membuat sudah salah bayar temukan karena cutinya koreksi lewat pay run tersendiri dan selisihnya dengan benar hr ga finance ar ap tax payroll pembalikan dashboard clickerp holidays peran tugasnya di alur ini staf menemukan terdampak mengoreksinya direksi menyetujui akuntan mentransfer atau menagih kelebihannya dipakai saat bulan itu hasil akhirnya tersimpan bersama lamanya uang diterima karyawan cocok mengambil satu hari atasannya tanggal gajian slipnya terlanjur dihitung penuh mencatat potong depan buku lalu lupa enam kemudian tidak ada tahu dipotong belum 1 pilih divalidasi 2 buat sama setujui 3 buka muncul perlu dikoreksi klik kotak kuningnya menyebut apa berubah perbarui periksa selisih saja semua ditandai 4 sistem bernama berisi dua lama 5 bandingkan minta persetujuan estafet ke sebutkan nama 6 7 kembali validasi 8 biru jumlah bersih setiap orang file transfer bank csv lagi untuk berkasnya keuangan kirim bila kelebihan jumlahnya ia berkas diubah koreksinya dokumen jadi angka pernah dilihat tetap bisa dibuka masih draf ulang sendiri langkah atas hanya dibayar ditransfer sebesar ikut supaya kali masuk sampai uangnya bonus potongan sekali jalan pindah hilang terhitung mengikuti gerbang biasa biarkan menghapus tandanya mengubah alasannya wajib diisi jejak audit bukan penyesuaian cara terjadi penyebab dilakukan disebut lebih besar daripada mode manual daftar centang berikutnya menu tindakan menandai diunggah tandai dalam terbuka setel ditolak jurnal punya akses gajinya pakai tahap terakhir status memilih balikkan dibatalkan pengganti sebelum sering terulang batas penggajian umumkan dibuat tercatat bersihnya diberi sebab"
   },
   {
    "id": "HRG-L3-02",
@@ -7940,7 +7943,7 @@
     "automation_potential": "none",
     "friction_refs": []
    },
-   "searchable_text": "hrg l4 01 periksa siapa mengubah data gaji lewat jejak audit angka slip berbeda dari bulan lalu dan tidak ada yang ingat komponen apa diubah oleh kapan temukan ptkp penyesuaian isi atau tarif beserta nilai lama barunya hr ga manajer direksi finance ar ap tax perubahan pemeriksaan payroll laporan log clickerp dikerjakan sdm dibantu keuangan untuk mencocokkan dengan uang dibayar dipakai saat sebelum disahkan harus sudah nama karyawan perkiraan tanggal perubahannya hasil akhir diketahui berubah berapa ke bersih seorang staf gudang naik mana tanpa catatan pemeriksaannya menjadi saling bertanya 1 buka 2 klik saringan baca kolom layar ini hanya bisa dibaca jadi aman berlatih ketik karyawannya di kotak pencarian tekan enter menyala rutin ikut tampil 3 kiri panah baru kanannya menyebut mengubahnya melihat datanya 4 bila semua hapus namanya pajak bpjs mengenai estafet keliru slipnya sebutkan nomor supaya pembayarannya ditahan sampai koreksinya selesai tercatat kontrak pay run serta setiap baris input hari kerja ditambah dihapus orang perhitungan sistem dicatat sebagai manual menekan hitung mengganti tetapi bukan perbuatan perlu diperiksa catatannya menunya membuka pribadi seperti ktp rekening terpisah akses terjadi penyebab dilakukan sejak 27 desember 2026 bandingkan sebelumnya penyesuaiannya daftar terhapus minta administrator memeriksa cadangan biasakan batalkan panjang sebagian ditampilkan bagian seluruh tarifnya berisi clickbot pembaruan aplikasi tugas terjadwal tanyakan kepada diperbarui orangnya jelas alasannya ditanyakan dibetulkan dihitung ulang dikoreksi"
+   "searchable_text": "hrg l4 01 periksa siapa mengubah data gaji lewat jejak audit angka slip berbeda dari bulan lalu dan tidak ada yang ingat komponen apa diubah oleh kapan temukan ptkp penyesuaian isi atau tarif beserta nilai lama barunya hr ga manajer direksi finance ar ap tax perubahan pemeriksaan payroll laporan log clickerp dikerjakan sdm dibantu keuangan untuk mencocokkan dengan uang dibayar dipakai saat sebelum disahkan harus sudah nama karyawan perkiraan tanggal perubahannya hasil akhir diketahui berubah berapa ke bersih seorang staf gudang naik mana tanpa catatan pemeriksaannya menjadi saling bertanya 1 buka 2 klik saringan baca kolom layar ini hanya bisa dibaca jadi aman berlatih ketik karyawannya di kotak pencarian tekan enter menyala rutin ikut tampil 3 kiri panah baru kanannya menyebut mengubahnya melihat datanya 4 bila semua hapus namanya pajak bpjs mengenai estafet keliru slipnya sebutkan nomor supaya pembayarannya ditahan sampai koreksinya selesai tercatat kontrak pay run serta setiap baris input hari kerja ditambah dihapus orang perhitungan sistem dicatat sebagai manual menekan hitung mengganti tetapi bukan perbuatan perlu diperiksa catatannya menunya membuka pribadi seperti ktp rekening terpisah akses terjadi penyebab dilakukan sejak 27 desember 2026 bandingkan sebelumnya daftar terhapus tetap minta administrator memeriksa cadangan biasakan batalkan panjang sebagian ditampilkan bagian seluruh tarifnya berisi clickbot pembaruan aplikasi tugas terjadwal tanyakan kepada diperbarui orangnya jelas alasannya ditanyakan dibetulkan dihitung ulang dikoreksi"
   },
   {
    "id": "HRG-L4-02",
@@ -8869,7 +8872,7 @@
      "FRIC-EMP-02"
     ]
    },
-   "searchable_text": "e2e l2 01 pelamar diterima sampai menerima gaji pertama data diketik ulang di tiap bagian lalu karyawan baru tidak punya akun atasan atau rekening saat gajian satu orang diikuti dari lamaran kontrak dan kerja gajinya ditransfer tahu apa yang harus diisi sebelum menyerahkan lintas peran hr ga it digital markom manajer direksi finance ar ap tax payroll perekrutan semua aplikasi manajemen pengaturan clickerp pengguna sign templat slip pay run persetujuan untuk ditinjau mulai recruitment hcm recruit roles terarah sdm terpadu integrasi modul tanda tangan elektronik tugasnya alur ini staf memproses melengkapi menjalankan administrator membuat memilih perannya menyetujui akuntan mengunggah berkas transfer ke bank memosting jurnal dipakai seorang hasil akhirnya ia bisa bekerja hari dengan jumlah benar teknisi tanggal 7 datanya sudah ada tetapi rekeningnya dicari slipnya terlanjur dibuat nol namanya ikut menunggu menghitung keuangan kedua pilih masih tahap wawancara ikuti langkah 1 6 bulan belum pernah akan menghasilkan ganda siapkan selesai undangan permintaan dikirim lewat email server tanpa keluar keduanya buka lamarannya geser penawaran isi jawabannya tab 2 klik terima sebagai nama kontak pribadi jabatan departemen terbawa daftar masuk terbuka 3 langsungnya kerjanya 4 penggajian status ptkp npwp bpjs cocokkan dasar penawarannya 5 ajukan aset perubahan berlaku setelah disetujui lain menu tiga titik formulir itu minta perjanjian pihak kirim estafet sampaikan melihat tombol undang karyawannya 8 akunnya centang kartu sesuai pekerjaannya pastikan pesan terkirim saja cukup 9 kerjakan 10 periode tiba struktur lanjutkan 11 periksa pokoknya pph 12 pengajuannya 13 totalnya setujui 14 kembali validasi bayar unduh banknya serahkan transfernya draf 15 unggah berkasnya posting mengisinya sekali hanya menentukan boleh dilihat seseorang tengah dihitung menurut harinya hitungannya memakai jadi salah langsung mengubah divalidasi penyusunnya memutuskan sendiri pembayaran supaya memeriksanya menjadi angka laporan terjadi penyebab dilakukan digeser lembar pewawancaranya mengirim lembarnya bernilai hitung kosong terpisah dashboard berikutnya muncul dibuatkan hapus sebelumnya dicontoh strukturnya isian wajib menolak memeriksa kata sandi jangan ditandatangani pertamanya berstatus dibayar diposting oleh"
+   "searchable_text": "e2e l2 01 pelamar diterima sampai menerima gaji pertama data diketik ulang di tiap bagian lalu karyawan baru tidak punya akun atasan atau rekening saat gajian satu orang diikuti dari lamaran kontrak dan kerja gajinya ditransfer tahu apa yang harus diisi sebelum menyerahkan lintas peran hr ga it digital markom manajer direksi finance ar ap tax payroll perekrutan semua aplikasi manajemen pengaturan clickerp pengguna sign templat slip pay run persetujuan untuk ditinjau mulai recruitment hcm recruit roles terarah sdm terpadu integrasi modul tanda tangan elektronik tugasnya alur ini staf memproses melengkapi menjalankan administrator membuat memilih perannya menyetujui akuntan mengunggah berkas transfer ke bank memosting jurnal dipakai seorang hasil akhirnya ia bisa bekerja hari dengan jumlah benar teknisi tanggal 7 datanya sudah ada tetapi rekeningnya dicari slipnya terlanjur dibuat nol namanya ikut menunggu menghitung keuangan kedua pilih masih tahap wawancara ikuti langkah 1 6 bulan barunya belum dilewati siapkan selesai undangan permintaan dikirim lewat email server tanpa keluar keduanya akan buka lamarannya geser penawaran isi jawabannya tab 2 klik terima sebagai nama kontak pribadi jabatan departemen terbawa daftar masuk terbuka 3 langsungnya kerjanya 4 penggajian status ptkp npwp bpjs cocokkan dasar penawarannya 5 ajukan aset perubahan berlaku setelah disetujui lain menu tiga titik formulir itu minta perjanjian pihak kirim estafet sampaikan melihat tombol undang karyawannya 8 akunnya centang kartu sesuai pekerjaannya pastikan pesan terkirim saja cukup 9 kerjakan 10 periode tiba struktur lanjutkan 11 periksa pokoknya pph 12 pengajuannya 13 totalnya setujui 14 kembali validasi bayar unduh banknya serahkan transfernya draf 15 unggah berkasnya posting mengisinya sekali hanya menentukan boleh dilihat seseorang tengah dihitung menurut harinya hitungannya memakai jadi salah langsung mengubah divalidasi penyusunnya memutuskan sendiri pembayaran supaya memeriksanya menjadi angka laporan terjadi penyebab dilakukan digeser lembar pewawancaranya mengirim lembarnya bernilai hitung kosong terpisah dashboard berikutnya muncul ganda per luar hapus satunya sebelumnya dicontoh strukturnya isian wajib pernah menolak memeriksa kata sandi jangan ditandatangani pertamanya berstatus dibayar diposting oleh"
   },
   {
    "id": "E2E-L3-01",
@@ -10298,6 +10301,12 @@
   "/odoo/action-clickerp_payroll_policy.action_overtime_mine": [
    "HRG-L2-02"
   ],
+  "/odoo/action-clickerp_payroll_policy.action_thr_policy": [
+   "HRG-L2-01"
+  ],
+  "/odoo/action-clickerp_payroll_policy.action_thr_wizard": [
+   "HRG-L2-01"
+  ],
   "/odoo/action-clickerp_performance.action_adjustment": [
    "MGT-L3-01",
    "MGT-L4-06"
@@ -10570,7 +10579,6 @@
   "/odoo/employees": [
    "E2E-L2-01",
    "E2E-L3-06",
-   "HRG-L2-01",
    "HRG-L2-04",
    "HRG-L2-05",
    "HRG-L3-02"
@@ -10771,6 +10779,8 @@
   "/odoo/action-clickerp_payroll.action_run_wizard": "hr.payslip.run.wizard",
   "/odoo/action-clickerp_payroll_policy.action_overtime_all": "hr.overtime.request",
   "/odoo/action-clickerp_payroll_policy.action_overtime_mine": "hr.overtime.request",
+  "/odoo/action-clickerp_payroll_policy.action_thr_policy": "hr.thr.policy",
+  "/odoo/action-clickerp_payroll_policy.action_thr_wizard": "hr.thr.wizard",
   "/odoo/action-clickerp_performance.action_adjustment": "clickerp.work.adjustment",
   "/odoo/action-clickerp_performance.action_page_my": "clickerp_performance",
   "/odoo/action-clickerp_performance.action_page_processes": "clickerp_performance",

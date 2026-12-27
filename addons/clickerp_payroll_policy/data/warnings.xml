@@ -14,4 +14,11 @@
         <field name="color_class">info</field>
         <field name="sequence">41</field>
     </record>
+    <record id="warning_thr_due" model="hr.payroll.warning">
+        <field name="name">THR Perlu Disiapkan</field>
+        <field name="description">Batas pembayarannya sudah dekat dan masih ada karyawan yang belum disiapkan THR-nya, atau tanggal hari rayanya belum diisi di Aturan THR.</field>
+        <field name="check_key">thr_due</field>
+        <field name="color_class">danger</field>
+        <field name="sequence">36</field>
+    </record>
 </odoo>

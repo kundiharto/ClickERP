@@ -72,7 +72,7 @@ Layar ini hanya bisa dibaca, jadi aman dipakai berlatih.
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
 | Perubahan baris slip lama tidak ada | Perubahan manual baru dicatat sejak 27 Desember 2026 | Bandingkan slipnya dengan bulan sebelumnya |
-| Slip atau penyesuaiannya tidak ada di daftar | Datanya dihapus, dan catatannya ikut terhapus | Minta Administrator memeriksa cadangan. Biasakan **Batalkan** atau **Selesai**, bukan hapus |
+| Slipnya tidak ada di daftar | Slipnya dihapus, dan catatannya ikut terhapus. Penyesuaian yang dihapus tetap tercatat dengan nama karyawannya | Minta Administrator memeriksa cadangan. Biasakan **Batalkan** atau **Selesai**, bukan hapus |
 | Tarif panjang hanya tampil sebagian | Yang ditampilkan hanya bagian yang berbeda | Klik **Buka** untuk melihat seluruh tarifnya |
 | Kolom **Oleh** berisi ClickBot | Perubahannya dari pembaruan aplikasi atau tugas terjadwal | Tanyakan kepada Administrator kapan aplikasi diperbarui |
 

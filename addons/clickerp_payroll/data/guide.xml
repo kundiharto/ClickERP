@@ -15,11 +15,26 @@ Sudah benar? Klik “Validasi” — slip dikunci dan jurnal dibuat.</field>
         <field name="highlight_buttons">action_compute_sheet,action_validate</field>
         <field name="reader_body">Angkanya belum final sampai slip dihitung dan divalidasi.</field>
     </record>
+    <record id="guide_payslip_changed" model="clickerp.guide.rule">
+        <field name="code">guide_payslip_changed</field>
+        <field name="model_id" search="[('model', '=', 'hr.payslip')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('leave_modified', '=', True)]</field>
+        <field name="level">action</field>
+        <field name="sequence">5</field>
+        <field name="title">Slip ini perlu diperbarui</field>
+        <field name="body">Cuti, gaji, atau penyesuaiannya berubah setelah slip disahkan, jadi jumlahnya tidak lagi cocok dengan data karyawan.</field>
+        <field name="steps">Klik “Perbarui Slip Gaji” untuk melihat selisihnya.
+Memang harus dibetulkan? Klik “Koreksi”. Yang ditransfer nanti hanya selisihnya.
+Tidak perlu dibetulkan? Tulis alasannya, lalu klik “Biarkan”.</field>
+        <field name="highlight_buttons">action_open_correction</field>
+        <field name="reader_body">Petugas payroll sedang memeriksa perubahan pada slip ini.</field>
+    </record>
     <record id="guide_payslip_validated" model="clickerp.guide.rule">
         <field name="code">guide_payslip_validated</field>
         <field name="model_id" search="[('model', '=', 'hr.payslip')]"/>
         <field name="scope">record</field>
-        <field name="domain">[('state', '=', 'validated')]</field>
+        <field name="domain">[('state', '=', 'validated'), ('leave_modified', '=', False)]</field>
         <field name="level">action</field>
         <field name="sequence">10</field>
         <field name="title">Slip tervalidasi — siap dibayar</field>
@@ -32,7 +47,7 @@ Banyak karyawan? Lebih mudah lewat Pay Run.</field>
         <field name="code">guide_payslip_paid</field>
         <field name="model_id" search="[('model', '=', 'hr.payslip')]"/>
         <field name="scope">record</field>
-        <field name="domain">[('state', '=', 'paid')]</field>
+        <field name="domain">[('state', '=', 'paid'), ('leave_modified', '=', False)]</field>
         <field name="level">success</field>
         <field name="sequence">10</field>
         <field name="title">Sudah dibayar</field>

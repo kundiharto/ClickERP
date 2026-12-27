@@ -23,11 +23,42 @@ class HrPayslipRunWizard(models.TransientModel):
     date_end = fields.Date('Akhir', required=True,
                            default=lambda s: (fields.Date.today().replace(day=1) + timedelta(days=32)).replace(day=1) - timedelta(days=1))
     struct_id = fields.Many2one('hr.payroll.structure', string='Struktur Gaji', required=True,
-                                default=lambda s: s.env['hr.payslip.run'].search([('struct_id', '!=', False), ('company_id', '=', s.env.company.id)], order='id desc', limit=1).struct_id)
+                                default=lambda s: s._default_struct())
     employee_type_ids = fields.Many2many('hr.employee.type', string='Tipe Karyawan',
                                          help='Kosong: semua tipe karyawan.')
     warning_text = fields.Text('Peringatan', compute='_compute_warning_text')
+    existing_run_ids = fields.Many2many('hr.payslip.run', compute='_compute_existing', string='Pay Run yang Sudah Ada')
+    existing_note = fields.Text(compute='_compute_existing')
+    missing_count = fields.Integer(compute='_compute_existing')
+    extra_slips = fields.Boolean('Tetap Buat Slip Tambahan', help='Semua karyawan dibuatkan slip lagi, juga yang sudah punya slip pada periode ini.')
+    extra_reason = fields.Char('Alasan')
 
+    def _default_struct(self):
+        """Struktur yang terakhir dipakai. Pay run lama bisa saja tidak mencatatnya, jadi slipnya juga dilihat."""
+        mine = [('struct_id', '!=', False), ('company_id', '=', self.env.company.id)]
+        return self.env['hr.payslip.run'].search(mine, order='id desc', limit=1).struct_id or self.env['hr.payslip'].search(
+            [*mine, ('struct_id.use_worked_day_lines', '=', True)], order='id desc', limit=1).struct_id
+
+    def _run_vals(self):
+        return {'company_id': self.env.company.id, 'date_start': self.date_start, 'date_end': self.date_end, 'struct_id': self.struct_id.id, 'employee_type_ids': [Command.set(self.employee_type_ids.ids)]}
+
+    @api.depends('date_start', 'date_end', 'struct_id', 'employee_type_ids')
+    def _compute_existing(self):
+        """Pay run lain yang sudah membuat gaji periode ini, dan berapa orang yang masih belum punya slip."""
+        for wizard in self:
+            wizard.existing_run_ids, wizard.existing_note, wizard.missing_count = False, False, 0
+            if not (wizard.date_start and wizard.date_end and wizard.struct_id) or wizard.date_start > wizard.date_end:
+                continue
+            missing, covering = self.env['hr.payslip.run'].new(wizard._run_vals())._sort_employees()
+            wizard.missing_count = len(missing)
+            if not covering:
+                continue
+            wizard.existing_run_ids = covering.payslip_run_id
+            names = ', '.join(f'“{run.name}”' for run in covering.payslip_run_id) or self.env._('slip di luar pay run')
+            note = self.env._('Gaji periode ini sudah dibuat di %(names)s untuk %(count)s karyawan.', names=names, count=len(covering.employee_id))
+            wizard.existing_note = note + ' ' + (self.env._('Yang dibuatkan slip sekarang hanya %s karyawan yang belum punya.', len(missing)) if missing else self.env._('Semua karyawan sudah punya slip.'))
+
+    @api.depends('date_start', 'date_end')
     def _compute_warning_text(self):
         for w in self:
             msgs = []
@@ -44,13 +75,23 @@ class HrPayslipRunWizard(models.TransientModel):
 
     def action_create(self):
         self.ensure_one()
+        reason = (self.extra_reason or '').strip() if self.extra_slips and self.existing_note else ''
+        if self.extra_slips and self.existing_note and not reason:
+            raise UserError(self.env._('Tulis dulu alasan membuat slip tambahan.'))
+        if self.existing_note and not self.missing_count and not reason:
+            raise UserError(self.env._('Semua karyawan sudah punya slip untuk periode ini. Buka pay run yang sudah ada.'))
         run = self.env['hr.payslip.run'].create({
-            'name': '%s - %s' % (self.struct_id.name, format_date(self.env, self.date_end, date_format='MMMM yyyy')),
-            'date_start': self.date_start, 'date_end': self.date_end, 'struct_id': self.struct_id.id,
-            'employee_type_ids': [Command.set(self.employee_type_ids.ids)],
-        })
+            **self._run_vals(), 'name': '%s - %s' % (self.struct_id.name, format_date(self.env, self.date_end, date_format='MMMM yyyy')), 'extra_reason': reason or False})
         run.action_generate_slips()
         return run.action_open_slips()
+
+    def action_open_existing(self):
+        self.ensure_one()
+        runs = self.existing_run_ids
+        action = {'type': 'ir.actions.act_window', 'name': self.env._('Pay Run'), 'res_model': 'hr.payslip.run'}
+        if len(runs) == 1:
+            return {**action, 'name': runs.name, 'res_id': runs.id, 'view_mode': 'form'}
+        return {**action, 'view_mode': 'list,form', 'domain': [('id', 'in', runs.ids)]}
 
 
 class HrPayslipPayWizard(models.TransientModel):
@@ -152,8 +193,40 @@ class HrPayslipCorrectionWizard(models.TransientModel):
 
     payslip_ids = fields.Many2many('hr.payslip', string='Slip Gaji')
     scope = fields.Selection(
-        [('this', 'Koreksi slip gaji ini saja'), ('all', 'Koreksi semua slip gaji terdampak')],
+        [('this', 'Slip gaji ini saja'), ('all', 'Semua slip karyawan ini yang ditandai')], string='Berlaku untuk',
         default='this', required=True)
+    change_note = fields.Text('Yang Berubah', compute='_compute_change')
+    flagged_count = fields.Integer(compute='_compute_change')
+    currency_id = fields.Many2one(related='payslip_ids.currency_id')
+    net_now = fields.Monetary('Gaji Bersih di Slip Ini', readonly=True)
+    net_new = fields.Monetary('Setelah Diperbarui', readonly=True)
+    net_gap = fields.Monetary('Selisih', readonly=True)
+    preview_error = fields.Char(readonly=True)
+    keep_reason = fields.Char('Alasan Dibiarkan', help='Wajib diisi bila slipnya dibiarkan apa adanya. Tersimpan di riwayat slip.')
+
+    @api.depends('payslip_ids')
+    def _compute_change(self):
+        for wizard in self:
+            slips = wizard.payslip_ids._origin
+            wizard.change_note = '\n'.join(filter(None, slips.mapped('change_note'))) or False
+            wizard.flagged_count = len(wizard._flagged(slips))
+
+    @api.model
+    def default_get(self, fields):
+        """Selisih bersihnya dihitung saat jendela dibuka, sebelum ada isian yang bisa hilang karena hitungannya dibatalkan lagi."""
+        values = super().default_get(fields)
+        slip = self.env['hr.payslip'].browse(self.env.context.get('default_payslip_ids') or [])
+        if 'net_new' in fields and len(slip) == 1 and slip.state in ('validated', 'paid'):
+            now = slip.net_wage
+            try:
+                new = slip._preview_replacement()
+                values.update(net_now=now, net_new=new, net_gap=new - now)
+            except UserError as error:
+                values['preview_error'] = str(error)
+        return values
+
+    def _flagged(self, slips):
+        return self.env['hr.payslip'].search([('employee_id', 'in', slips.employee_id.ids), ('leave_modified', '=', True)])
 
     def _correct(self, slips, revert_only):
         run_model = self.env['hr.payslip.run']
@@ -180,13 +253,13 @@ class HrPayslipCorrectionWizard(models.TransientModel):
             if not revert_only:
                 new = slip._as_engine().copy({'payslip_run_id': run.id, 'refund_of_id': False, 'name': False}).with_env(self.env)
                 new.action_compute_sheet()
-            slip.leave_modified = False
+            slip.write({'leave_modified': False, 'change_causes': False})
         return True
 
     def action_correct(self):
         slips = self.payslip_ids
         if self.scope == 'all':
-            slips = self.env['hr.payslip'].search([('employee_id', 'in', slips.employee_id.ids), ('leave_modified', '=', True)])
+            slips = self._flagged(slips)
         self._correct(slips, revert_only=False)
         return {'type': 'ir.actions.act_window_close'}
 
@@ -195,7 +268,13 @@ class HrPayslipCorrectionWizard(models.TransientModel):
         return {'type': 'ir.actions.act_window_close'}
 
     def action_keep(self):
-        self.payslip_ids.write({'leave_modified': False})
+        reason = (self.keep_reason or '').strip()
+        if not reason:
+            raise UserError(self.env._('Tulis dulu alasan slip ini dibiarkan. Alasannya tersimpan di riwayat slip.'))
+        slips = self._flagged(self.payslip_ids) if self.scope == 'all' else self.payslip_ids
+        for slip in slips:
+            slip._message_log(body=self.env._('Dibiarkan tanpa koreksi: %s', reason))
+        slips.write({'leave_modified': False, 'change_causes': False})
         return {'type': 'ir.actions.act_window_close'}
 
 

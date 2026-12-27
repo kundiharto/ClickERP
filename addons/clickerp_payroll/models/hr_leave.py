@@ -9,11 +9,9 @@ class HrLeave(models.Model):
             slips = self.env['hr.payslip'].sudo().search([
                 ('employee_id', '=', leave.employee_id.id), ('state', 'in', ('validated', 'paid')),
                 ('date_from', '<=', leave.date_to), ('date_to', '>=', leave.date_from),
-                ('refund_of_id', '=', False)])
+                ('refund_of_id', '=', False)])._not_reversed()
             if slips:
-                slips.write({'leave_modified': True})
-                for s in slips:
-                    s.message_post(body=self.env._('Cuti %(who)s telah disetujui setelah slip gaji ini divalidasi.', who=leave.employee_id.name))
+                slips._note_change('leave', self.env._('Cuti %(who)s telah disetujui setelah slip gaji ini divalidasi.', who=leave.employee_id.name))
 
     def _redraft_slips(self):
         for leave in self:

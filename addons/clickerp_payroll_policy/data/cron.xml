@@ -18,4 +18,13 @@
         <field name="interval_number">1</field>
         <field name="interval_type">days</field>
     </record>
+    <record id="ir_cron_thr_remind" model="ir.cron">
+        <field name="name">Payroll: ingatkan menyiapkan THR</field>
+        <field name="model_id" ref="model_hr_thr_policy"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_remind()</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
 </odoo>

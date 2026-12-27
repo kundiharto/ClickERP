@@ -111,4 +111,17 @@ Klik “Setujui” atau “Tolak”.</field>
         <field name="title">Tidak ada yang perlu diputuskan</field>
         <field name="body">Setiap pagi sistem mencatat yang terlambat dan yang tidak absen tanpa cuti, bila ada Kebijakan Penggajian yang berlaku. Barisnya hilang sendiri bila absensi atau cutinya dilengkapi. Yang sudah dipotong otomatis terlihat setelah penyaring “Belum Diputuskan” dilepas.</field>
     </record>
+    <record id="guide_thr_policy" model="clickerp.guide.rule">
+        <field name="code">guide_thr_policy</field>
+        <field name="model_id" search="[('model', '=', 'hr.thr.policy')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[]</field>
+        <field name="level">info</field>
+        <field name="title">Aturan ini dipakai saat THR disiapkan</field>
+        <field name="body">Nilai awalnya mengikuti ketentuan pemerintah. Mengubahnya tidak mengubah THR yang sudah dibuat.</field>
+        <field name="steps">Sesuaikan masa kerja, tunjangan yang ikut dihitung, dan kelipatannya.
+Pastikan tanggal hari raya berikutnya sudah ada, supaya pengingatnya jalan.
+Klik “Siapkan THR” untuk melihat usulan jumlah tiap karyawan.</field>
+        <field name="reader_body">Dipakai saat THR disiapkan. Yang bisa mengubahnya Administrator Payroll.</field>
+    </record>
 </odoo>

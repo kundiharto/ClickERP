@@ -76,15 +76,15 @@ Tutup kalendernya tanpa memilih tanggal bila hanya berlatih.
 - **Gaji lama tidak ditimpa.** Setiap tanggal berlaku menyimpan angkanya sendiri, jadi riwayat gajinya utuh.
 - **Pembaginya hari kerja, bukan tanggal kalender.** Contoh: Rp 4.800.000 untuk 11 hari kerja, lalu Rp 5.280.000 untuk 10 hari kerja, menjadi Rp 5.028.571.
 - **Hanya Manajer SDM yang bisa mengubah gaji.** Staf HR ditolak.
-- **Slip yang sudah disahkan tidak berubah sendiri.** Angka yang pernah dilihat karyawan tetap bisa dibuka.
+- **Slip yang sudah disahkan tidak berubah sendiri.** Slipnya ditandai dan muncul di **Slip Gaji Perlu Dikoreksi**, lengkap dengan gaji lama, gaji baru, dan selisihnya.
 
 ## 6. Jebakan Umum & Rencana Darurat (Fallback)
 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
-| Seluruh bulan memakai gaji baru | Angkanya diubah di data lama, bukan lewat **+** | Kembalikan angka lama, lalu buat tanggal berlaku baru |
+| Seluruh bulan memakai gaji baru, atau banyak slip lama ikut ditandai | Angkanya diubah di data lama, bukan lewat **+** | Kembalikan angka lama, lalu buat tanggal berlaku baru. Tandanya hilang sendiri |
 | **Dasar Hitungan** tidak menyebut dua gaji | Slipnya belum dihitung ulang, atau tanggal berlakunya di luar bulan itu | Periksa tanggalnya, lalu klik **Hitung Ulang Slip** |
-| Slip bulan itu sudah disahkan | Keputusannya terlambat sampai ke HR | Hitung selisihnya, lalu masukkan ke bulan berikutnya lewat **Penyesuaian Slip Gaji**. Tulis bulan asalnya di **Deskripsi Slip Gaji** |
+| Slip bulan itu sudah disahkan | Keputusannya terlambat sampai ke HR | Buka slipnya di **Payroll ▸ Dashboard ▸ Slip Gaji Perlu Dikoreksi**, klik **Perbarui Slip Gaji**, periksa selisihnya, lalu klik **Koreksi** |
 
 ## 7. Checklist Selesai dengan Benar
 

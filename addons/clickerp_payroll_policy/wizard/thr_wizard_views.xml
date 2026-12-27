@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_thr_wizard_form" model="ir.ui.view">
+        <field name="name">hr.thr.wizard.form</field>
+        <field name="model">hr.thr.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Siapkan THR">
+                <p class="text-muted">Isi tanggal hari rayanya, periksa usulannya, lalu klik “Buat THR”. Jumlahnya masih bisa diubah, dan baru dibayar lewat slip gaji.</p>
+                <div class="alert alert-warning" role="alert" invisible="not pay_note"><field name="pay_note" nolabel="1"/></div>
+                <group>
+                    <group><field name="holiday_date" options="{'numeric': true}"/><field name="date_start" required="1" options="{'numeric': true}"/></group>
+                    <group><field name="deadline" invisible="not deadline"/><field name="total"/><field name="company_id" invisible="1"/><field name="currency_id" invisible="1"/></group>
+                </group>
+                <div class="fw-bold mb-2" invisible="not holiday_date"><field name="summary" nolabel="1"/></div>
+                <field name="line_ids" invisible="not holiday_date">
+                    <list editable="bottom" create="0" delete="0" limit="200" decoration-muted="status in ('none', 'have')" decoration-warning="status == 'check'">
+                        <field name="included" width="60px" readonly="status == 'have'" force_save="1"/>
+                        <field name="employee_id" readonly="1" force_save="1"/>
+                        <field name="service" width="130px" readonly="1" force_save="1"/>
+                        <field name="base" width="140px" readonly="1" force_save="1"/>
+                        <field name="amount" width="140px" readonly="status == 'have'" force_save="1"/>
+                        <field name="status" widget="badge" width="125px" readonly="1" force_save="1" decoration-success="status == 'ok'" decoration-warning="status == 'check'" decoration-info="status == 'have'"/>
+                        <field name="note" readonly="1" force_save="1"/>
+                        <field name="date_join" readonly="1" force_save="1" optional="hide"/>
+                        <field name="currency_id" column_invisible="1"/>
+                    </list>
+                </field>
+                <footer><button name="action_create" type="object" string="Buat THR" class="btn-primary" invisible="not total"/><button string="Batal" special="cancel"/></footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_thr_wizard" model="ir.actions.act_window">
+        <field name="name">Siapkan THR</field><field name="res_model">hr.thr.wizard</field><field name="view_mode">form</field><field name="target">new</field>
+        <field name="context">{'dialog_size': 'extra-large'}</field>
+    </record>
+</odoo>

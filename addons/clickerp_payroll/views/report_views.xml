@@ -82,7 +82,7 @@
         <field name="arch" type="xml">
             <search>
                 <field name="payroll_employee" string="Karyawan"/><field name="author_id" string="Oleh"/><field name="body" string="Perubahan"/>
-                <filter name="values" string="Nilai yang Berubah" domain="['|', '|', '|', ('message_type', '=', 'tracking'), ('body', 'like', '→'), ('body', 'like', ' manual: '), ('body', 'like', 'Tarif ')]"/>
+                <filter name="values" string="Nilai yang Berubah" domain="['|', '|', '|', '|', ('body', 'like', 'Dibiarkan tanpa koreksi'), ('message_type', '=', 'tracking'), ('body', 'like', '→'), ('body', 'like', ' manual: '), ('body', 'like', 'Tarif ')]"/>
                 <separator/>
                 <filter name="employee" string="Data Karyawan" domain="[('model', 'in', ['hr.employee', 'hr.version'])]"/>
                 <filter name="payslip" string="Slip Gaji" domain="[('model', 'in', ['hr.payslip', 'hr.payslip.run'])]"/>

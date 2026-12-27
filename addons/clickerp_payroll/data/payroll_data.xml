@@ -105,7 +105,7 @@
         </record>
         <record id="warning_leave_modified" model="hr.payroll.warning">
             <field name="name">Slip Gaji Perlu Dikoreksi</field>
-            <field name="description">Cuti disetujui setelah slip gaji divalidasi.</field>
+            <field name="description">Cuti, gaji, atau penyesuaian berubah setelah slip gaji divalidasi.</field>
             <field name="check_key">leave_modified</field><field name="color_class">danger</field><field name="sequence">50</field>
         </record>
     </data>

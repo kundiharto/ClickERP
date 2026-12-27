@@ -61,6 +61,7 @@
                             <field name="employee_type_ids" widget="many2many_tags" readonly="state != 'draft'"/></group>
                         <group><field name="date_start" readonly="state != 'draft'"/><field name="date_end" readonly="state != 'draft'"/>
                             <field name="total_cost"/><field name="total_net"/><field name="company_id" groups="base.group_multi_company"/>
+                            <field name="extra_reason" invisible="not extra_reason"/>
                             <field name="currency_id" invisible="1"/></group>
                     </group>
                     <field name="slip_ids" readonly="state != 'draft'">

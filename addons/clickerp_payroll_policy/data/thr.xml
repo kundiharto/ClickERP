@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Nilai awalnya mengikuti ketentuan pemerintah. Perusahaan lain mendapat aturannya saat menunya dibuka pertama kali. -->
+    <record id="thr_policy_default" model="hr.thr.policy">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="base_rule_ids" eval="[(6, 0, [ref('clickerp_payroll_id.rule_id_tunj_tetap')])]"/>
+    </record>
+</odoo>

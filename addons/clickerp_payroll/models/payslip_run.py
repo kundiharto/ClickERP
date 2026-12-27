@@ -27,6 +27,8 @@ class HrPayslipRun(models.Model):
     total_net = fields.Monetary('Neto', compute='_compute_stats', store=True)
     warning_count = fields.Integer('Peringatan', compute='_compute_warning_count')
     paid_date = fields.Date('Tanggal Pembayaran', readonly=True)
+    extra_reason = fields.Char('Alasan Slip Tambahan', readonly=True, copy=False, tracking=True,
+                               help='Pay run ini sengaja membuat slip lagi untuk karyawan yang sudah punya slip pada periode yang sama.')
 
     @api.depends('slip_ids.state')
     def _compute_state(self):
@@ -54,19 +56,27 @@ class HrPayslipRun(models.Model):
 
     def _eligible_employees(self):
         """Karyawan dengan kontrak yang mencakup periode, kategori gaji punya struktur ini, dan belum punya slip.
-        Yang sudah diarsipkan ikut selama tanggal keluarnya diketahui dan gajinya belum dibuat di pay run lain. Kontrak yang tanpa akhir,
-        atau berakhir sesudah periode ini tanpa catatan keluar, tidak menunjukkan hari terakhirnya, jadi hanya muncul di peringatan dashboard."""
+        Yang gajinya sudah dibuat di pay run lain dilewati, kecuali pay run ini memang untuk slip tambahan.
+        Yang sudah diarsipkan ikut selama tanggal keluarnya diketahui. Kontrak yang tanpa akhir, atau berakhir sesudah periode ini
+        tanpa catatan keluar, tidak menunjukkan hari terakhirnya, jadi hanya muncul di peringatan dashboard."""
+        return self._sort_employees()[0]
+
+    def _sort_employees(self):
+        """(karyawan yang akan dibuatkan slip, slip lain yang membuat sisanya dilewati)"""
         self.ensure_one()
         employees = self.env['hr.employee'].sudo().with_context(active_test=False).search([('company_id', '=', self.company_id.id)])
         res = self.env['hr.employee']
         taken = self.slip_ids.employee_id
+        Slip = self.env['hr.payslip'].sudo()
+        existing = Slip._in_period(employees, self.date_start, self.date_end).grouped('employee_id')
+        covering, types = Slip, self.employee_type_ids._origin
         for emp in employees - taken:
             versions = emp._get_versions_with_contract_overlap_with_period(self.date_start, self.date_end)
             if not versions:
                 continue
             v = versions[-1]
             known = v.contract_date_end and (v.contract_date_end <= self.date_end or v.departure_id)
-            if not emp.active and (not known or emp._has_payslip(self.date_start, self.date_end)):
+            if not emp.active and not known:
                 continue
             st = v.structure_type_id
             if not st:
@@ -76,12 +86,17 @@ class HrPayslipRun(models.Model):
                     continue
             elif not st.default_struct_id:
                 continue
-            if self.employee_type_ids and v.employee_type_id not in self.employee_type_ids:
+            if types and v.employee_type_id not in types:
                 continue
             if self.struct_id and self.struct_id.employee_type_ids and v.employee_type_id not in self.struct_id.employee_type_ids:
                 continue
+            struct = self.struct_id or st.default_struct_id
+            others = existing.get(emp, Slip).filtered(lambda s: s._pays_same(struct))
+            if others and not self.extra_reason:
+                covering |= others
+                continue
             res |= emp
-        return res.with_context(active_test=True)
+        return res.with_context(active_test=True), covering.with_env(self.env)
 
     def action_generate_slips(self):
         for run in self:
