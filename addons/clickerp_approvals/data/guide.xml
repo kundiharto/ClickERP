@@ -59,7 +59,7 @@ Sedang berhalangan dan tombol “Delegasikan” tampil? Klik agar rekan memutusk
         <field name="level">warning</field>
         <field name="sequence">10</field>
         <field name="title">Ditolak</field>
-        <field name="body">Lihat alasan penolakan di catatan (chatter) di bawah.</field>
+        <field name="body">Lihat alasan penolakannya di Pesan, di tepi kanan formulir.</field>
         <field name="steps">Perbaiki sesuai alasan, lalu ajukan permintaan baru.</field>
     </record>
     <record id="guide_appr_screen" model="clickerp.guide.rule">

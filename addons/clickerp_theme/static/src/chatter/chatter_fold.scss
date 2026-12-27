@@ -1,0 +1,49 @@
+.o-mail-Form-chatter.o-aside:has(> .o-mail-Chatter[data-folded]) {
+    flex: 0 0 auto;
+    width: 52px;
+}
+
+.o-mail-Chatter[data-folded] {
+    > .o-mail-Chatter-top,
+    > .o-mail-Chatter-content {
+        display: none !important;
+    }
+}
+
+.clickerp_chatter_rail {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    height: 100%;
+    width: 100%;
+    padding: 14px 0;
+    border: 0;
+    border-left: 1px solid var(--border-color);
+    background: transparent;
+    color: var(--secondary-color, inherit);
+
+    &:hover,
+    &:focus-visible {
+        background: rgba(var(--primary-rgb), 0.07);
+        color: var(--primary);
+    }
+
+    .clickerp_rail_item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        font-size: 1.15rem;
+
+        .badge {
+            font-size: 0.68rem;
+        }
+    }
+
+    .clickerp_rail_label {
+        writing-mode: vertical-rl;
+        font-size: 0.8rem;
+        font-weight: 500;
+    }
+}
