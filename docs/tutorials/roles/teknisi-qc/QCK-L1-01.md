@@ -7,7 +7,7 @@ related_roles: [gudang, purchasing]
 department: "Teknik & Layanan"
 level: L1
 category: daily_ops
-modules: [clickerp_quality, stock]
+modules: [clickerp_quality, stock, clickerp_barcode_quality]
 menu_paths:
   - "Inventaris ▸ Operasi ▸ Transfer ▸ Penerimaan"
   - "Mutu ▸ Kontrol ▸ Pemeriksaan Mutu"
@@ -30,6 +30,7 @@ key_buttons: []
 evidence_files:
   - addons/clickerp_quality/models/integration.py
   - addons/clickerp_quality/models/quarantine.py
+  - addons/clickerp_barcode_quality/models/service.py
 ---
 
 ## 1. Kartu Identitas
@@ -71,6 +72,7 @@ Jangan mengklik **Lulus** atau **Gagal** pada pemeriksaan yang bukan milik latih
 
 - **Pemeriksaan wajib menahan Validasi** sampai hasilnya diisi. Pesannya menyebut pemeriksaan mana yang tertinggal.
 - **Unit yang gagal tidak terhitung siap jual.** Sisanya masuk stok seperti biasa, jadi satu unit rusak tidak menahan semuanya.
+- **Petugas yang memindai bisa mengisinya di Barcode.** Daftarnya terbuka sendiri saat **Validasi** diklik, dan aturannya sama. Caranya ada di [Terima kiriman pemasok dengan memindai barcode](/help/GDG-L1-01).
 - **Peringatan mutu dibuat sendiri** saat Anda mengklik **Gagal**.
 - **Hasil ukur di luar toleransi tidak bisa diluluskan**, dan uji yang meminta foto harus ada fotonya.
 - **Melepas barang dari karantina hanya oleh Manajer Mutu.** Begitu juga mengubah pemeriksaan wajib menjadi tidak wajib.

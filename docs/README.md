@@ -102,6 +102,7 @@
 | `clickerp_plm` | [Perubahan Teknik](modul/manufaktur-mutu.md#perubahan-teknik-plm) |
 | `clickerp_quality` | [Mutu](modul/manufaktur-mutu.md#mutu) |
 | `clickerp_barcode` | [Barcode](barcode.md) |
+| `clickerp_barcode_quality` | [Pemeriksaan Mutu di Barcode](barcode.md#pemeriksaan-mutu) |
 
 ## AI, analitik, dan fondasi
 

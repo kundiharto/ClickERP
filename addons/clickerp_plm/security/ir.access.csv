@@ -9,3 +9,5 @@ access_eco_user,eco.user,clickerp.eco,mrp.group_mrp_user,crud,
 access_eco_approval_user,eco.approval.user,clickerp.eco.approval,mrp.group_mrp_user,r,
 access_eco_change_user,eco.change.user,clickerp.eco.change,mrp.group_mrp_user,crud,
 access_eco_company,eco.company,clickerp.eco,,crud,"[('company_id', 'in', company_ids)]"
+access_eco_impact_user,eco.impact.user,clickerp.eco.impact,mrp.group_mrp_user,r,
+access_eco_impact_manager,eco.impact.manager,clickerp.eco.impact,mrp.group_mrp_manager,ru,

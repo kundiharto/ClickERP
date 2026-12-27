@@ -117,15 +117,17 @@ class MpsLine(models.Model):
         fc = [0.0] * len(periods)
         manual = [None] * len(periods)
         done = [0.0] * len(periods)
+        source = [''] * len(periods)
         for rec in self.forecast_ids:
             for i, (s, e) in enumerate(periods):
                 if s <= rec.date < e:
                     fc[i] += rec.forecast_qty
+                    source[i] = 'manual' if rec._typed() else source[i] or rec.forecast_source or ''
                     if rec.replenish_qty is not False and rec.replenish_set:
                         manual[i] = (manual[i] or 0.0) + rec.replenish_qty
                     done[i] += rec.done_qty
                     break
-        return fc, manual, done
+        return fc, manual, done, source
 
     @api.model
     def _levels(self, lines):
@@ -162,7 +164,7 @@ class MpsLine(models.Model):
         indirect = defaultdict(lambda: [0.0] * count)  # (produk, gudang) -> kebutuhan tidak langsung
         result = {}
         for line in ordered:
-            fc, manual, done = line._forecast_map(periods)
+            fc, manual, done, source = line._forecast_map(periods)
             actual, out_before, late_actual = line._moves_by_period(periods, incoming=False)
             supply, in_before, late_supply = line._moves_by_period(periods, incoming=True)
             mine = made[line.id]
@@ -188,7 +190,7 @@ class MpsLine(models.Model):
                 inv = end_inv
                 to_rep_eff.append(remaining)
                 rows.append({
-                    'start': s.isoformat(), 'forecast': fc[i], 'actual': actual[i], 'indirect': ind[i],
+                    'start': s.isoformat(), 'forecast': fc[i], 'source': source[i], 'actual': actual[i], 'indirect': ind[i],
                     'demand': demand, 'supply': arriving, 'draft': mine['draft'][i], 'owed': mine['owed'][i], 'late_actual': late_actual[i], 'late_supply': late_supply[i], 'start_inv': start_inv, 'suggested': suggested,
                     'manual': manual[i], 'to_replenish': chosen, 'done': already, 'remaining': remaining,
                     'end_inv': end_inv, 'short': end_inv < line.safety_stock - 1e-9,

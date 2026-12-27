@@ -28,8 +28,8 @@ Jangan menekan **Validasi** pada penerimaan yang bukan milik latihan Anda, karen
 3. Untuk barang bernomor seri, pindai nomor serinya setelah barangnya.
 4. Untuk barang yang banyak dan sama, ketuk barisnya, ketik jumlahnya, lalu klik **Simpan**.
 5. Cocokkan jumlahnya dengan surat jalan.
-6. Selesaikan pemeriksaan mutunya bila ada. Buka penerimaan yang sama di **Inventaris ▸ Operasi ▸ Transfer ▸ Penerimaan**, klik **Mutu Tertunda**, buka barisnya, lalu pilih **Lulus** atau **Gagal**.
-7. Kembali ke **Barcode** dan klik **Validasi**. Bila barangnya kurang, pilih **Buat backorder** supaya sisanya tetap ditunggu, atau **Tanpa backorder** bila sisanya tidak akan dikirim.
+6. Klik **Validasi**. Bila ada pemeriksaan mutu yang wajib, daftarnya langsung tampil di layar yang sama. Lakukan ujinya, lalu pilih **Lulus** atau **Gagal**, atau ketik hasil ukurnya lalu klik **Simpan**. Setelah semuanya terisi, validasinya berlanjut sendiri. Bila ada yang gagal, isi jumlah yang gagal, lalu klik **Masukkan Karantina**.
+7. Bila barangnya kurang, pilih **Buat backorder** supaya sisanya tetap ditunggu, atau **Tanpa backorder** bila sisanya tidak akan dikirim.
 
 > **Estafet ke Finance:** jumlah yang Anda terima menjadi pembanding tagihan pemasok. Tidak perlu mengirim catatan terpisah; Finance melihatnya di tagihannya.
 
@@ -38,14 +38,14 @@ Jangan menekan **Validasi** pada penerimaan yang bukan milik latihan Anda, karen
 - **Pindaian pertama mengganti jumlah rencana menjadi 1.** Yang tercatat adalah barang yang Anda pegang, bukan yang dipesan.
 - **Nomor seri yang sama tidak bisa dipindai dua kali** dalam satu penerimaan.
 - **Barang di luar pesanan diberi tanda peringatan**, karena bisa jadi salah kirim.
-- **Barang yang wajib diperiksa menahan Validasi** sampai pemeriksaannya diisi. Rinciannya ada di [Periksa alat datang sebelum masuk stok](/help/QCK-L1-01).
+- **Barang yang wajib diperiksa menahan Validasi** sampai pemeriksaannya diisi. Tombol **Isi Pemeriksaan** di atas layar juga membukanya kapan saja. Rinciannya ada di [Periksa alat datang sebelum masuk stok](/help/QCK-L1-01).
 
 ## 6. Jebakan Umum & Rencana Darurat (Fallback)
 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
 | "Kode … tidak dikenal", lalu tulisannya hilang | Barcodenya belum tercatat di produk | Klik **Produk** dan cari namanya. Setelah itu minta Pembelian mencatat barcodenya |
-| "Pemeriksaan mutu wajib yang belum dilakukan" | Pemeriksaannya diisi di layar lain, bukan di Barcode | Kerjakan langkah 6. Pindaian Anda tidak hilang |
+| Salah memilih **Lulus** atau **Gagal** | Terburu-buru | Selama belum divalidasi, klik **Pemeriksaan** di atas layar, lalu **Periksa Ulang** di barisnya |
 | "Nomor serial hanya boleh berjumlah 1" | Jumlahnya diketik untuk barang bernomor seri | Pindai nomor serinya satu per satu |
 | "Serial … sudah dipindai pada dokumen ini" | Barang yang sama terpindai dua kali | Lanjutkan ke barang berikutnya |
 | Penerimaannya tidak ada di daftar | Pesanannya belum dikonfirmasi | Minta Pembelian memeriksa pesanannya |

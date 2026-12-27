@@ -33,6 +33,8 @@ Dibuat pada gelombang 1 perbaikan audit (temuan I-03, C-02). Modul: `clickerp_ro
 | **Direktur atau Pemilik** | Membaca seluruh bisnis tanpa bisa mengubahnya: penjualan, pembelian, stok, produksi, tiket, laporan keuangan, harga beli dan laba, serta slip gaji semua orang. Data pribadi karyawan tetap di SDM. Juga memutuskan kebijakan SLA, profil KPI, dan koreksi kinerja; mengelola semua aturan Insights; memverifikasi data teknis produk; melihat, mengekspor, dan mengunci Laporan Penjualan; serta meminta tanda tangan lewat Sign |
 | **Administrator ClickERP** | Seluruh peran di atas + manajer Penjualan, Langganan, Pembelian, Akuntansi, Pemasaran, Persetujuan, Dokumen, Sign, Survei, **Penyetuju Harga** (versi penawaran komersial), dan **menu Pengaturan penuh** (`base.group_system`). Pengguna `admin` otomatis memilikinya. |
 
+Semua peran di atas sudah termasuk **mengajukan cuti dan mencatat absensi milik sendiri** (`group_employee_self`). Akun yang diimpor cukup diberi peran.
+
 ### Memilih peran
 
 Peran dipilih lewat kartu di Pengaturan ▸ Pengguna ▸ **Hak Akses**. Tiap kartu menyebut yang boleh dan yang tidak, dan satu orang boleh memegang beberapa peran; haknya digabung. Mengubah hak lain di halaman yang sama tidak melepas peran yang sudah dipilih. Isi kartunya ada di `clickerp_roles/data/role_cards.xml`; ubah bersama batasnya.

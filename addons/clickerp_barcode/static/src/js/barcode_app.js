@@ -458,6 +458,7 @@ export class BarcodeApp extends Component {
             } else if (res.redirect) {
                 this.openForm(res.redirect.model, res.redirect.id);
             }
+            return res;
         } finally {
             this.state.busy = false;
         }

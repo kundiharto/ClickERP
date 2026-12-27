@@ -3,7 +3,7 @@
 <img src="docs/assets/hero.svg" alt="ClickERP: ERP yang menunjukkan langkah berikutnya" width="100%">
 
 <img alt="Status: pengembangan aktif" src="https://img.shields.io/badge/Status-pengembangan%20aktif-6552c8?style=flat-square">
-<img alt="Modul: 90" src="https://img.shields.io/badge/Modul-90-6552c8?style=flat-square">
+<img alt="Modul: 91" src="https://img.shields.io/badge/Modul-91-6552c8?style=flat-square">
 <img alt="Tes otomatis: 1.800+" src="https://img.shields.io/badge/Tes%20otomatis-1.800%2B-1d7a5c?style=flat-square">
 <img alt="Bahasa: Indonesia" src="https://img.shields.io/badge/Bahasa-Indonesia-3a62c8?style=flat-square">
 <img alt="Lisensi: LGPL-3" src="https://img.shields.io/badge/Lisensi-LGPL--3-5f6377?style=flat-square">
@@ -22,6 +22,7 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 
 | Waktu | Yang baru |
 |:---|:---|
+| 27 Desember 2026, 18.25 WIB | **Mutu di layar pindai, dan ramalan dari penjualan.** Pemeriksaan diisi tanpa pindah halaman, jadwal induk terisi dari rata-rata penjualan, dan order yang terkena perubahan resep diputuskan dulu. [Panduan](docs/barcode.md#pemeriksaan-mutu) |
 | 27 Desember 2026, 17.46 WIB | **Servis dan mutu tanpa ketik ulang.** Perbaikan dibuat dari tiket dengan garansi yang terisi sendiri, laporan teknisi menjadi PDF, dan 20 unit berseri diuji dalam satu tabel. [Panduan](docs/modul/penjualan-layanan.md#perbaikan-dari-tiket) |
 | 27 Desember 2026, 15.53 WIB | **Tutup buku per bulan dan kendali yang lebih rapat.** Bulan yang sudah dilaporkan bisa dikunci, penawaran untuk pelanggan yang menunggak bisa ditahan, dan pembelian yang dipecah kecil ikut terjaring. [Panduan](docs/modul/keuangan.md#penutupan-tahun-buku) |
 | 27 Desember 2026, 15.40 WIB | **Tenggat memesan terlihat di jadwal induk.** Pratinjaunya menyebut kapan paling lambat memesan ke pemasok, dan menandai merah yang sudah lewat. [Panduan](docs/modul/manufaktur-mutu.md#jadwal-induk-produksi) |
@@ -31,7 +32,6 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 | 27 Desember 2026, 13.20 WIB | **Tampilan baru dengan sembilan grafik.** Ringkasan, Insights, dan Laporan Penjualan lebih tegas, dan kartu Ringkasan bisa Anda susun sendiri. [Panduan](docs/dashboard.md) |
 | 27 Desember 2026, 12.09 WIB | **PO pelanggan dicocokkan dengan penawaran.** Barang, jumlah, dan harga yang berbeda tampil sebelum pesanan dikonfirmasi. Garansi juga terlihat di tiket. [Panduan](docs/modul/penjualan-layanan.md#cocokkan-po-pelanggan) |
 | 27 Desember 2026, 10.36 WIB | **Rekonsiliasi untuk dolar dan transfer gabungan.** Satu transfer untuk banyak faktur dikenali sendiri, dan kurs tampil sebelum divalidasi. [Panduan](docs/modul/keuangan.md#rekonsiliasi-bank) |
-| 26 Desember 2026, 21.56 WIB | **Pelanggan menyetujui data pesanan.** Konfirmasi Order dikirim lewat WhatsApp, email, atau portal sebelum pesanan dikonfirmasi. [Panduan](docs/modul/penjualan-layanan.md#konfirmasi-order) |
 
 **[Lihat semua pembaruan →](CHANGELOG.md)**
 
@@ -89,7 +89,7 @@ Diambil dari [Tutorial ClickERP](https://kundiharto.github.io/ClickERP/); angka 
 
 ## Aplikasi
 
-90 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
+91 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
 
 <details open>
 <summary><b>💰&nbsp; Keuangan dan akuntansi</b> · 16 modul</summary>
@@ -203,7 +203,7 @@ Diambil dari [Tutorial ClickERP](https://kundiharto.github.io/ClickERP/); angka 
 </details>
 
 <details>
-<summary><b>🏭&nbsp; Manufaktur, gudang, dan mutu</b> · 9 modul</summary>
+<summary><b>🏭&nbsp; Manufaktur, gudang, dan mutu</b> · 10 modul</summary>
 <br>
 
 | Modul | Fungsi | Dokumen |
@@ -217,6 +217,7 @@ Diambil dari [Tutorial ClickERP](https://kundiharto.github.io/ClickERP/); angka 
 | **Retur dan Klaim**<br><sub><code>clickerp_return_claim</code></sub> | Retur pelanggan, nota kredit, dan klaim pemasok dalam satu kasus | [Baca](docs/modul/manufaktur-mutu.md#retur-dan-klaim-pemasok) |
 | **Kalibrasi Alat Standar**<br><sub><code>clickerp_calibration</code></sub> | Jadwal dan pengingat kalibrasi alat acuan milik sendiri | [Baca](docs/modul/manufaktur-mutu.md#kalibrasi-alat-standar) |
 | **Barcode**<br><sub><code>clickerp_barcode</code></sub> | Pemindaian operasi stok dan hitung stok | [Baca](docs/barcode.md) |
+| **Pemeriksaan Mutu di Barcode**<br><sub><code>clickerp_barcode_quality</code></sub> | Pemeriksaan mutu diisi di layar pindai | [Baca](docs/barcode.md#pemeriksaan-mutu) |
 
 [Panduan lengkap Manufaktur, gudang, dan mutu →](docs/modul/manufaktur-mutu.md)
 

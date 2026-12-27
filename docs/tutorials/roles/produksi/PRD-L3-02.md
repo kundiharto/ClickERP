@@ -1,7 +1,7 @@
 ---
 id: PRD-L3-02
 title: "Komponen diganti padahal order produksi lama masih berjalan"
-summary: "Ganti komponen lewat ECO supaya order baru memakai resep baru, sementara order yang sudah dibuka selesai dengan resep lamanya."
+summary: "Ganti komponen lewat ECO, lalu putuskan setiap order yang masih terbuka: lanjut dengan resep lama atau diperbarui."
 primary_role: produksi
 related_roles: [teknisi-qc, purchasing]
 department: "Teknik & Layanan"
@@ -23,14 +23,16 @@ required_permissions: [mrp.group_mrp_user, clickerp_quality.group_quality_user, 
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Produk rakitan yang punya resep dan satu order produksi yang belum selesai."
-last_verified_at: "2026-12-26"
-friction_level: high_friction
+last_verified_at: "2026-12-27"
+friction_level: moderate
 current_step_count: 7
 automation_potential: partial
-friction_refs: [FRIC-ECO-01, FRIC-ECO-02]
+friction_refs: [FRIC-ECO-02]
 key_buttons: ["Buat / Buka Revisi BoM", "Bandingkan Perubahan", "Tahap Berikutnya", "Terapkan Perubahan"]
 evidence_files:
   - addons/clickerp_plm/models/eco.py
+  - addons/clickerp_plm/models/impact.py
+  - addons/clickerp_plm/views/impact_views.xml
 ---
 
 ## 1. Kartu Identitas
@@ -73,18 +75,20 @@ Operator bingung karena bahan di meja berbeda dengan daftar terbaru. Pembelian j
 
 **Manajer Produksi**
 
-6. Sebelum menerapkan, buka **Order Produksi**. Catat order yang belum selesai untuk produk itu dan putuskan nasib masing-masing.
-7. Klik **Terapkan Perubahan**. Resep lama diarsipkan dan resep baru berlaku.
+6. Klik **Terapkan Perubahan**. Bila masih ada order terbuka yang terkena, jendela **Order Terdampak** tampil lebih dulu. Isi **Keputusan** tiap baris: **Lanjut resep lama** atau **Perbarui**. Untuk yang keputusannya sama, klik **Sisanya: Lanjut Resep Lama** atau **Sisanya: Perbarui**.
+7. Baca kolom **Yang Terjadi**, lalu klik **Terapkan Perubahan**. Resep lama diarsipkan dan resep baru berlaku.
 
-> **Estafet ke Supervisor:** sebutkan order mana yang diteruskan dengan komponen lama.
+> **Estafet ke Supervisor:** order yang sudah mulai tidak diubah. Bila Anda memilih **Perbarui**, penanggung jawabnya mendapat tugas untuk menyesuaikan bahan yang belum dipakai.
 
-> **Estafet ke Pembelian:** sebutkan komponen yang berhenti dipesan dan penggantinya.
+> **Estafet ke Pembelian:** pembelian komponen lama juga tidak diubah. Pembelinya mendapat tugas yang menyebut komponen lama dan penggantinya.
 
 ## 5. Aturan & Guardrail di Balik Layar
 
-- **Order yang sudah dibuka tetap memakai resep lama.** Isinya tidak berubah saat ECO diterapkan, supaya bahan yang sudah disiapkan tetap cocok.
+- **ECO tidak diterapkan selama masih ada order yang belum diputuskan.** Yang berjadwal pun menunggu, dan penanggung jawabnya mendapat aktivitas.
+- **Perbarui hanya mengganti bahan order yang belum mulai.** Order yang sudah mulai dan pembelian tidak pernah diubah sendiri.
+- **Setiap keputusan tercatat** di tab **Order Terdampak** beserta hasilnya, dan di riwayat ECO dengan nama pemutusnya. Hanya Manajer Produksi yang bisa memutuskan.
 - **Order baru langsung memakai resep baru.**
-- **Tidak ada tanda di order lama.** Sistem tidak menunjukkan order mana yang terdampak, jadi langkah 6 dikerjakan sendiri.
+- **Pengusul tidak menyetujui ECO-nya sendiri** selama ada penyetuju lain. Bila ia satu-satunya penyetuju, ia tetap bisa.
 - **ECO tidak bisa diterapkan sebelum semua persetujuan wajibnya selesai.** Hanya orang yang ditunjuk yang bisa menyetujui.
 - **Supervisor boleh mengusulkan ECO, tetapi resep revisinya dibuat Manajer Produksi.**
 
@@ -95,10 +99,11 @@ Operator bingung karena bahan di meja berbeda dengan daftar terbaru. Pembelian j
 | "Anda tidak termasuk penyetuju" | Persetujuannya ditunjuk ke orang lain | Hubungi nama yang tertera di aktivitas ECO |
 | Penyetuju yang ditunjuk ditolak karena tidak punya akses | Ia hanya berperan Direktur, tanpa hak Manufaktur | Minta Administrator memberi hak Manufaktur, atau tunjuk penyetuju teknik yang sudah memilikinya |
 | "ECO belum dapat diterapkan" | Tahap atau persetujuannya belum selesai | Lihat persetujuan yang masih tertunda di ECO itu |
-| Komponen lama habis sebelum order lama selesai | Order lama tetap meminta komponen lama | Batalkan yang belum mulai, lalu buat ulang supaya memakai resep baru |
+| Komponen lama habis sebelum order lama selesai | Ordernya diputuskan **Lanjut resep lama** | Batalkan yang belum mulai, lalu buat ulang supaya memakai resep baru |
+| Ada order baru setelah semuanya diputuskan | Daftarnya diperiksa lagi saat ECO diterapkan | Putuskan baris barunya di jendela yang tampil |
 
 ## 7. Checklist Selesai dengan Benar
 
 - [ ] Order baru memuat komponen pengganti.
-- [ ] Setiap order lama punya keputusan: diteruskan atau dibuat ulang.
-- [ ] Pembelian sudah berhenti memesan komponen lama.
+- [ ] Setiap baris di tab **Order Terdampak** punya hasil di **Yang Terjadi**.
+- [ ] Tugas untuk Pembelian dan pemegang order yang sudah mulai sudah diselesaikan.

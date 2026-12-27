@@ -37,6 +37,7 @@ Jangan mengklik **Lulus** atau **Gagal** pada pemeriksaan yang bukan milik latih
 
 - **Pemeriksaan wajib menahan Validasi** sampai hasilnya diisi. Pesannya menyebut pemeriksaan mana yang tertinggal.
 - **Unit yang gagal tidak terhitung siap jual.** Sisanya masuk stok seperti biasa, jadi satu unit rusak tidak menahan semuanya.
+- **Petugas yang memindai bisa mengisinya di Barcode.** Daftarnya terbuka sendiri saat **Validasi** diklik, dan aturannya sama. Caranya ada di [Terima kiriman pemasok dengan memindai barcode](/help/GDG-L1-01).
 - **Peringatan mutu dibuat sendiri** saat Anda mengklik **Gagal**.
 - **Hasil ukur di luar toleransi tidak bisa diluluskan**, dan uji yang meminta foto harus ada fotonya.
 - **Melepas barang dari karantina hanya oleh Manajer Mutu.** Begitu juga mengubah pemeriksaan wajib menjadi tidak wajib.

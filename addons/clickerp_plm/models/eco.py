@@ -66,9 +66,30 @@ class EcoApproval(models.Model):
             if not allowed and not user.has_group('mrp.group_mrp_manager'):
                 raise UserError(self.env._('Hanya Manajer Manufaktur yang boleh menyetujui "%s".', ap.name))
 
+    def _others(self):
+        """Penyetuju selain pengusulnya yang benar-benar bisa membuka ECO ini."""
+        self.ensure_one()
+        return self._approvers().filtered(lambda u: u.has_group('mrp.group_mrp_user')) - self._proposers()
+
+    def _proposers(self):
+        eco = self.eco_id.sudo()
+        return eco.create_uid | eco.user_id
+
+    def _check_not_own(self):
+        """Pengusul tidak menyetujui usulannya sendiri selama ada orang lain yang bisa. Bila ia satu-satunya, tetap boleh supaya tidak buntu."""
+        if self.env.su:
+            return
+        for ap in self.filtered(lambda a: a.approval_type != 'comment' and self.env.user in a._proposers()):
+            others = ap._others()
+            if others:
+                raise UserError(self.env._('Anda yang mengusulkan perubahan ini, jadi "%(n)s" diputuskan orang lain: %(u)s.',
+                                           n=ap.name, u=', '.join(others[:3].mapped('name'))))
+
     def _decide(self, status):
         """Satu-satunya jalan mengubah keputusan: pengguna hanya boleh membaca baris persetujuan."""
         self._check_allowed()
+        if status == 'approved':
+            self._check_not_own()
         self.sudo().write({'status': status, 'user_id': self.env.user.id, 'date': fields.Datetime.now()})
         self.eco_id._sync_approval_activities()
 
@@ -222,7 +243,7 @@ class Eco(models.Model):
             if eco.state in ('draft', 'progress'):
                 for approval in eco.approval_ids:
                     if approval.status == 'none' and approval.approval_type != 'comment' and approval.template_id.stage_id == eco.stage_id:
-                        waiting |= approval._approvers()
+                        waiting |= approval._others() or approval._approvers()
             current = eco.sudo().activity_ids.filtered(lambda a: a.activity_type_id == kind)
             told = current.user_id
             current.filtered(lambda a: a.user_id not in waiting).unlink()
@@ -240,6 +261,10 @@ class Eco(models.Model):
     def _clickerp_guide(self):
         """Pengusul yang tidak berhak mengubah BoM diberi langkah miliknya sendiri, bukan tombol revisi."""
         self.ensure_one()
+        if self.impact_undecided and self.can_decide:
+            return [{'code': 'guide_eco_impact', 'level': 'action', 'title': self.env._('%s order terdampak belum diputuskan', self.impact_undecided),
+                     'body': self.env._('Order ini masih memakai resep lama. ECO baru bisa diterapkan setelah semuanya diputuskan.'),
+                     'steps': [self.env._('Buka tab “Order Terdampak”.'), self.env._('Pilih “Lanjut resep lama” atau “Perbarui” untuk tiap order.')]}]
         if self.state != 'draft' or self.env['mrp.bom'].has_access('create'):
             return []
         return [{'code': 'guide_eco_draft_proposer', 'level': 'info', 'title': self.env._('Usulan perubahan tercatat'),
@@ -300,6 +325,7 @@ class Eco(models.Model):
                 elif oo[n] != on[n]:
                     vals.append({'kind': 'changed', 'object_type': 'operation', 'name': n, 'old_value': oo[n], 'new_value': on[n]})
             self.env['clickerp.eco.change'].create([{**v, 'eco_id': eco.id} for v in vals])
+        self._sync_impacts()
         return True
 
     # ---------- alur tahap ----------
@@ -320,6 +346,11 @@ class Eco(models.Model):
         for eco in self:
             if not eco.can_apply:
                 raise UserError(self.env._('ECO belum dapat diterapkan: pastikan di tahap akhir, revisi BoM ada, dan semua persetujuan wajib selesai.'))
+            eco._sync_impacts()
+            if eco.impact_undecided:
+                if len(self) > 1:
+                    raise UserError(self.env._('Putuskan dulu order yang terdampak pada %s.', eco.display_name))
+                return eco._impact_window()
             if eco.effectivity == 'date' and eco.effectivity_date and eco.effectivity_date > fields.Datetime.now() \
                     and not self.env.context.get('force_apply'):
                 eco.message_post(body=self.env._('Disetujui; akan diterapkan otomatis pada %s.', eco.effectivity_date))
@@ -334,19 +365,30 @@ class Eco(models.Model):
         new.write({'active': True})
         self.write({'state': 'done', 'date_applied': fields.Datetime.now()})
         self.message_post(body=self.env._('Diterapkan: BoM v%(n)s menggantikan v%(o)s.', n=new.version, o=old.version or 1))
+        self.impact_ids._carry_out()
 
     @api.model
     def _cron_apply_scheduled(self):
         due = self.search([('state', 'in', ('draft', 'progress')), ('effectivity', '=', 'date'),
                            ('effectivity_date', '<=', fields.Datetime.now())]).filtered('can_apply')
         for eco in due:
-            eco.with_context(force_apply=True)._do_apply()
+            eco._sync_impacts()
+            if eco.impact_undecided:
+                eco._ask_for_decision()
+                continue
+            try:
+                with self.env.cr.savepoint():
+                    eco.with_context(force_apply=True)._do_apply()
+            except UserError as error:
+                eco._ask_for_decision(str(error).rstrip('.'))
 
     def action_cancel(self):
         for eco in self:
             # sudo: supervisor boleh membatalkan ECO tetapi hanya membaca BoM. Yang disentuh hanya revisi milik ECO ini yang belum berlaku.
             revision = eco.new_bom_id.sudo()
             eco.write({'state': 'cancel', 'new_bom_id': False})
+            eco.sudo().impact_ids.unlink()
+            eco._sync_impact_activity()
             if revision and not revision.active and not self.env['mrp.production'].sudo().search_count([('bom_id', '=', revision.id)], limit=1):
                 revision.unlink()
 

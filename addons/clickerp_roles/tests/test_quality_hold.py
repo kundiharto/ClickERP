@@ -7,7 +7,7 @@ from odoo.tests.common import TransactionCase
 
 @tagged('post_install', '-at_install', 'clickerp_roles')
 class TestQualityHoldPaths(TransactionCase):
-    """Barang gagal pemeriksaan tetap tertahan lewat pemindai barcode dan rencana AI, yang tidak bisa menampilkan jendelanya."""
+    """Barang gagal pemeriksaan tetap tertahan lewat pemindai barcode, yang menampilkan karantinanya sendiri, dan rencana AI, yang tidak bisa menampilkan jendelanya."""
 
     def setUp(self):
         super().setUp()
@@ -22,10 +22,10 @@ class TestQualityHoldPaths(TransactionCase):
         self.picking.action_confirm()
         self.picking.quality_check_ids.do_fail()
 
-    def test_barcode_sends_the_user_to_the_form(self):
+    def test_barcode_asks_what_to_do_with_the_failed_goods(self):
         res = self.env['clickerp.barcode.service'].validate('stock.picking', self.picking.id)
-        self.assertEqual((res['status'], res['redirect']['id']), ('warning', self.picking.id))
-        self.assertIn('Barang Gagal Pemeriksaan', res['message'])
+        self.assertEqual((res['status'], res['quality'], res['failed']['titles']), ('warning', 'failed', 'Uji jalur'))
+        self.assertTrue(res['failed']['can_quarantine'])
         self.assertNotIn('clickerp.quality', res['message'], 'nama teknis tidak ditampilkan')
         self.assertNotEqual(self.picking.state, 'done')
 

@@ -5,29 +5,28 @@
 | **Dikerjakan oleh** | Administrator (tim IT) |
 | **Dibantu oleh** | Staf SDM (memastikan data karyawannya) |
 | **Dipakai saat** | Banyak akun dibuat sekaligus lewat impor, lalu ada yang tidak bisa mengajukan cuti atau absen |
-| **Yang harus sudah ada** | Akunnya aktif dan perannya sudah benar |
-| **Hasil akhir** | Setiap akun punya hak Cuti dan Absensi, dan terhubung ke satu data karyawan |
+| **Yang harus sudah ada** | Akunnya aktif |
+| **Hasil akhir** | Setiap akun punya peran dan terhubung ke satu data karyawan |
 
 ## 2. Skenario Lapangan
 
 Dua belas akun gudang diimpor hari Jumat. Semuanya bisa masuk, dan semua menu Inventaris tampil.
 
-Hari Senin, seorang di antaranya ingin mengajukan cuti. Menu **Cuti** tidak ada. Perannya sama persis dengan rekan lama yang menunya lengkap.
+Hari Senin, seorang di antaranya ingin mengajukan cuti. Pengajuannya tidak bisa dibuat, padahal perannya sama persis dengan rekan lama yang tidak pernah bermasalah.
 
 ## 3. Latihan Langsung di Data Sandbox 2026
 
 1. Buka **Pengaturan ▸ User & Perusahaan ▸ User** dan buka satu akun karyawan lama.
-2. Baca isian **Cuti** dan **Absensi** di hak aksesnya. Keduanya terisi.
+2. Baca **Peran ClickERP** di tab **Hak Akses**.
 3. Lihat apakah akun itu terhubung ke data karyawan. Jangan mengubah apa pun.
 
 ## 4. Langkah Penyelesaian & Titik Estafet
 
 1. Buka akun yang bermasalah di **User**.
-2. Pada hak aksesnya, isi **Cuti** dengan **Karyawan** dan **Absensi** dengan **Edit Absensi Sendiri**, lalu simpan.
-3. Periksa apakah akunnya sudah terhubung ke data karyawan. Bila data karyawannya sudah ada, hubungkan dari formulir karyawan itu.
-4. Bila memang belum ada, klik **Buat karyawan**.
-5. Minta orangnya keluar lalu masuk lagi, dan coba membuka **Cuti**.
-6. Ulangi untuk semua akun dari impor yang sama, bukan hanya yang melapor.
+2. Pastikan **Peran ClickERP** sudah dipilih. Setiap peran sudah termasuk hak mengajukan cuti dan mencatat absensi sendiri.
+3. Periksa apakah akunnya sudah terhubung ke data karyawan. Bila data karyawannya sudah ada, hubungkan dari formulir karyawan itu. Bila memang belum ada, klik **Buat karyawan**.
+4. Minta orangnya keluar lalu masuk lagi, dan coba mengajukan cuti.
+5. Periksa semua akun dari impor yang sama, bukan hanya yang melapor.
 
 > **Estafet ke Staf SDM:** kirim daftar akun yang baru dihubungkan. Ia melengkapi atasan, jadwal kerja, dan jatah cutinya. Tanpa jatah, sebagian jenis cuti tetap tidak bisa diajukan.
 
@@ -35,8 +34,8 @@ Hari Senin, seorang di antaranya ingin mengajukan cuti. Menu **Cuti** tidak ada.
 
 ## 5. Aturan & Guardrail di Balik Layar
 
-- **Peran tidak memuat hak Cuti.** Hak itu diberikan sebagai bawaan saat akun baru dibuat, terpisah dari perannya.
-- **Kolom peran di berkas impor menggantikan bawaannya.** Karena itu, akun yang diimpor bersama perannya kehilangan hak Cuti.
+- **Peran memuat hak cuti dan absensi milik sendiri.** Kolom peran di berkas impor sudah cukup; hak itu tidak perlu ditambahkan satu per satu.
+- **Haknya hanya untuk diri sendiri.** Menyetujui cuti atau melihat absensi orang lain tetap mengikuti peran dan jabatannya.
 - **Akun dan data karyawan adalah dua hal berbeda.** Cuti dan absensi dicatat atas nama data karyawan.
 - **Hanya Administrator yang bisa mengubah hak akses.**
 
@@ -44,16 +43,13 @@ Hari Senin, seorang di antaranya ingin mengajukan cuti. Menu **Cuti** tidak ada.
 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
-| Menu **Cuti** tidak ada | Hak **Cuti** kosong di akunnya | Isi dengan **Karyawan** |
-| **Ajukan Cuti** di **Kepegawaian Saya** ditolak | Hak **Cuti** kosong; layarnya terbuka untuk semua karyawan, pengajuannya tidak | Isi dengan **Karyawan** |
-| Menunya ada, tetapi nama karyawannya kosong | Akunnya belum terhubung ke data karyawan | Hubungkan dari formulir karyawannya |
+| "Anda tidak terhubung ke karyawan" saat membuka cuti | Akunnya belum terhubung ke data karyawan | Kerjakan langkah 3 |
+| Menu **Cuti** tidak ada | **Peran ClickERP** kosong, dan hak bawaannya hilang saat diimpor | Pilih perannya |
 | Seorang karyawan punya dua data | **Buat karyawan** diklik padahal datanya sudah ada | Arsipkan yang baru sebelum dipakai mencatat apa pun |
-| Akan mengimpor banyak akun lagi | Berkasnya memuat kolom peran | Impor tanpa kolom peran, lalu tambahkan perannya di ClickERP. Hak bawaannya tetap utuh |
 | Akun orang baru, hanya satu | Tidak perlu impor | Ikuti [Akun karyawan baru dengan peran yang pas](/help/ITM-L1-02) |
 
 ## 7. Checklist Selesai dengan Benar
 
-- [ ] Semua akun dari impor itu punya hak **Cuti** dan **Absensi**.
+- [ ] Semua akun dari impor itu punya **Peran ClickERP**.
 - [ ] Setiap akun terhubung ke tepat satu data karyawan.
-- [ ] Orangnya sudah berhasil membuka **Cuti** sendiri.
-- [ ] Berkas impor berikutnya tidak memuat kolom peran.
+- [ ] Orangnya sudah berhasil mengajukan cuti sendiri.

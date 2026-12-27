@@ -26,6 +26,7 @@ class TestPlm(TransactionCase):
             'bom_line_ids': [(0, 0, {'product_id': cls.a.id, 'product_qty': 2}), (0, 0, {'product_id': cls.b.id, 'product_qty': 1})],
             'operation_ids': [(0, 0, {'name': 'Rakit', 'workcenter_id': cls.wc.id, 'time_cycle_manual': 10})],
         })
+        env['clickerp.eco.stage'].search([]).approval_template_ids.user_ids = False       # penyetuju yang sudah diatur di datanya tidak ikut menentukan
         cls.eco = env['clickerp.eco'].create({'title': 'Ganti bahan', 'product_tmpl_id': cls.prod.product_tmpl_id.id, 'bom_id': cls.bom.id})
 
     def _to_final_stage(self, eco):

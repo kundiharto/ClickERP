@@ -239,6 +239,13 @@
     "url": "https://kundiharto.github.io/ClickERP/aplikasi/barcode/"
    }
   },
+  "clickerp_barcode_quality": {
+   "name": "Pemeriksaan Mutu di Barcode",
+   "chapter": {
+    "title": "Barcode",
+    "url": "https://kundiharto.github.io/ClickERP/aplikasi/barcode/"
+   }
+  },
   "clickerp_calibration": {
    "name": "Kalibrasi Alat Standar",
    "chapter": {
@@ -4053,7 +4060,8 @@
    "category": "daily_ops",
    "modules": [
     "stock",
-    "clickerp_barcode"
+    "clickerp_barcode",
+    "clickerp_barcode_quality"
    ],
    "tags": [
     "penerimaan",
@@ -4074,7 +4082,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Kartu Penerimaan di Barcode yang angka siapnya lebih dari nol.",
-   "last_verified_at": "2026-12-26",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Barcode",
     "Inventaris ▸ Operasi ▸ Transfer ▸ Penerimaan"
@@ -4091,15 +4099,14 @@
     }
    ],
    "friction": {
-    "friction_level": "moderate",
+    "friction_level": "smooth",
     "current_step_count": 7,
     "automation_potential": "partial",
     "friction_refs": [
-     "FRIC-SCAN-01",
      "FRIC-SCAN-02"
     ]
    },
-   "searchable_text": "gdg l1 01 terima kiriman pemasok dengan memindai barcode barang dihitung di kertas lalu diketik ulang dan tipe alat yang mirip sering tertukar pindai benar datang selesaikan pemeriksaan mutunya catat kekurangannya sebagai backorder gudang logistik purchasing sourcing penerimaan scan stok nomor seri inventaris operasi transfer stock clickerp dikerjakan oleh staf dibantu pembelian bila barangnya berbeda dari pesanan dipakai saat tiba harus sudah ada dikonfirmasi hasil akhir berstatus selesai bertambah sesuai tiga kardus ukur menjelang jam pulang petugas menghitungnya mengetiknya besok pagi dua caliper hanya beda satu huruf belakang salah stoknya baru ketahuan pelanggan menerima 1 buka kartu angka siap nya lebih nol 2 tanpa pemindai pun bisa ketik kode kolom bawah tekan enter jangan menekan validasi pada bukan milik latihan anda karena langsung penerimaannya juga lewat pilih daftar per setiap pindaian menambah unit 3 untuk bernomor serinya setelah 4 banyak sama ketuk barisnya jumlahnya klik simpan 5 cocokkan surat jalan 6 mutu tertunda lulus atau gagal 7 kembali ke kurang buat supaya sisanya tetap ditunggu tidak akan dikirim estafet finance jumlah menjadi pembanding tagihan perlu mengirim catatan terpisah melihatnya tagihannya pertama mengganti rencana tercatat adalah pegang dipesan dipindai kali dalam luar diberi tanda peringatan jadi kirim wajib diperiksa menahan sampai pemeriksaannya diisi rinciannya periksa sebelum masuk help qck terjadi penyebab dilakukan dikenal tulisannya hilang barcodenya belum produk cari namanya itu minta mencatat layar lain kerjakan langkah serial boleh berjumlah dokumen ini terpindai lanjutkan berikutnya pesanannya memeriksa ikut hapus baris tangan punya nomornya masih"
+   "searchable_text": "gdg l1 01 terima kiriman pemasok dengan memindai barcode barang dihitung di kertas lalu diketik ulang dan tipe alat yang mirip sering tertukar pindai benar datang selesaikan pemeriksaan mutunya catat kekurangannya sebagai backorder gudang logistik purchasing sourcing penerimaan scan stok nomor seri inventaris operasi transfer stock clickerp quality mutu dikerjakan oleh staf dibantu pembelian bila barangnya berbeda dari pesanan dipakai saat tiba harus sudah ada dikonfirmasi hasil akhir berstatus selesai bertambah sesuai tiga kardus ukur menjelang jam pulang petugas menghitungnya mengetiknya besok pagi dua caliper hanya beda satu huruf belakang salah stoknya baru ketahuan pelanggan menerima 1 buka kartu angka siap nya lebih nol 2 tanpa pemindai pun bisa ketik kode kolom bawah tekan enter jangan menekan validasi pada bukan milik latihan anda karena langsung penerimaannya juga lewat pilih daftar per setiap pindaian menambah unit 3 untuk bernomor serinya setelah 4 banyak sama ketuk barisnya jumlahnya klik simpan 5 cocokkan surat jalan 6 wajib daftarnya tampil layar lakukan ujinya lulus atau gagal ukurnya semuanya terisi validasinya berlanjut sendiri isi jumlah masukkan karantina 7 kurang buat supaya sisanya tetap ditunggu tidak akan dikirim estafet ke finance menjadi pembanding tagihan perlu mengirim catatan terpisah melihatnya tagihannya pertama mengganti rencana tercatat adalah pegang dipesan dipindai kali dalam luar diberi tanda peringatan jadi kirim diperiksa menahan sampai pemeriksaannya diisi tombol atas membukanya kapan saja rinciannya periksa sebelum masuk help qck terjadi penyebab dilakukan dikenal tulisannya hilang barcodenya belum produk cari namanya itu minta mencatat memilih terburu buru selama divalidasi serial boleh berjumlah dokumen ini terpindai lanjutkan berikutnya pesanannya memeriksa lain ikut hapus baris tangan punya nomornya masih"
   },
   {
    "id": "GDG-L2-01",
@@ -4153,14 +4160,12 @@
     }
    ],
    "friction": {
-    "friction_level": "moderate",
+    "friction_level": "smooth",
     "current_step_count": 5,
     "automation_potential": "partial",
-    "friction_refs": [
-     "FRIC-SCAN-01"
-    ]
+    "friction_refs": []
    },
-   "searchable_text": "gdg l2 01 barang datang sebagian sisanya menyusul minggu depan sepuluh alat dipesan enam yang dan tidak tercatat masih ditunggu terima hari ini biarkan sistem menyimpan sebagai penerimaan tersendiri tetap gudang logistik purchasing sourcing finance ar ap tax backorder sisa kurang kirim inventaris operasi transfer barcode stock clickerp dikerjakan oleh staf dibantu pembelian untuk memastikan kapan dipakai saat jumlah dari pesanan harus sudah ada berstatus siap hasil akhir masuk stok baru sopir bilang petugas menerima supaya cepat selesai mengira stoknya lengkap sales menjual empat unit belum menagih ke pemasok 1 buka lalu pilih 2 lihat kolom permintaan kuantitas di tab selisih keduanya menjadi jangan menekan validasi pada bukan milik latihan anda karena langsung bertambah hitung barangnya cocokkan dengan surat jalan penerimaannya ubah benar 3 klik jendela buat terbuka jumlahnya 4 bila akan dikirim hanya 5 catat nomor nomornya tertulis riwayat selesaikan estafet beri tahu berapa dijanjikan order pembeliannya menunjukkan diterima pembanding tagihan bagi adalah itu membuat memilih menghentikan penantian muncul lagi daftar lewat pemindai hasilnya sama pilihannya bernama tanpa caranya kiriman memindai help l1 pemeriksaan mutu wajib diisi dulu walaupun periksa sebelum qck terjadi penyebab dilakukan diubah jadi semuanya lanjutkan terlanjur hubungi retur atas salah terburu buru ulang atau ditagih tetapi ditemukan dicari lama cari bertahap mengirim sedikit ulangi langkah nya sesuai divalidasi lebih hitungan tangan punya sendiri menunggu tanggal janjinya"
+   "searchable_text": "gdg l2 01 barang datang sebagian sisanya menyusul minggu depan sepuluh alat dipesan enam yang dan tidak tercatat masih ditunggu terima hari ini biarkan sistem menyimpan sebagai penerimaan tersendiri tetap gudang logistik purchasing sourcing finance ar ap tax backorder sisa kurang kirim inventaris operasi transfer barcode stock clickerp dikerjakan oleh staf dibantu pembelian untuk memastikan kapan dipakai saat jumlah dari pesanan harus sudah ada berstatus siap hasil akhir masuk stok baru sopir bilang petugas menerima supaya cepat selesai mengira stoknya lengkap sales menjual empat unit belum menagih ke pemasok 1 buka lalu pilih 2 lihat kolom permintaan kuantitas di tab selisih keduanya menjadi jangan menekan validasi pada bukan milik latihan anda karena langsung bertambah hitung barangnya cocokkan dengan surat jalan penerimaannya ubah benar 3 klik jendela buat terbuka jumlahnya 4 bila akan dikirim hanya 5 catat nomor nomornya tertulis riwayat selesaikan estafet beri tahu berapa dijanjikan order pembeliannya menunjukkan diterima pembanding tagihan bagi adalah itu membuat memilih menghentikan penantian muncul lagi daftar lewat pemindai hasilnya sama pilihannya bernama tanpa caranya kiriman memindai help l1 pemeriksaan mutu wajib diisi dulu walaupun isiannya sendiri diklik periksa sebelum qck terjadi penyebab dilakukan diubah jadi semuanya lanjutkan terlanjur hubungi retur atas salah terburu buru ulang atau ditagih tetapi ditemukan dicari lama cari bertahap mengirim sedikit ulangi langkah nya sesuai divalidasi lebih hitungan tangan punya menunggu tanggal janjinya"
   },
   {
    "id": "GDG-L3-01",
@@ -4488,7 +4493,8 @@
    "category": "daily_ops",
    "modules": [
     "clickerp_quality",
-    "stock"
+    "stock",
+    "clickerp_barcode_quality"
    ],
    "tags": [
     "mutu",
@@ -4535,7 +4541,7 @@
     "automation_potential": "partial",
     "friction_refs": []
    },
-   "searchable_text": "qck l1 01 periksa alat datang sebelum masuk stok penerimaan tidak bisa divalidasi karena pemeriksaan mutu wajib belum diisi sementara barang sudah ditunggu sales isi hasil langsung dari penerimaannya dan pisahkan unit yang gagal ke karantina supaya terjual teknisi qc kalibrasi gudang logistik purchasing sourcing uji inventaris operasi transfer kontrol peringatan clickerp quality stock dikerjakan oleh atau staf memeriksa dibantu pembelian bila barangnya perlu diklaim pemasok dipakai saat harus ada berstatus siap akhir baik menunggu alatnya hari ini menekan validasi tetapi ditolak wajibnya tergoda seseorang mengklik lulus tanpa menyalakan seminggu kemudian pelanggan mengembalikannya layarnya mati 1 buka daftarnya menampilkan diperiksa 2 satu baris baca instruksinya jangan pada bukan milik latihan anda di lalu klik tertunda atas halamannya tampil tabel per ikuti cara mengukur 20 berseri help l3 02 lanjutkan langkah 4 lakukan ujinya tulis temuannya kolom catatan pemeriksa 3 ulangi sampai semua selesai kembali tab samakan kuantitas dengan jumlah benar 5 6 jendela terbuka masukkan 7 tombol lengkapi masalahnya selagi masih tangan juga terkumpul odoo action alert estafet kirim nomor mutunya foto kerusakannya segera dihubungi menahan hasilnya pesannya menyebut mana tertinggal terhitung jual sisanya seperti biasa jadi rusak semuanya dibuat sendiri ukur luar toleransi diluluskan meminta fotonya melepas hanya manajer begitu mengubah menjadi terjadi penyebab dilakukan terlewat selesaikan salah terburu buru pemeriksaannya ulang sepuluh mewakili sembilan tetap itu saja sedang untuk biarkan meluluskan ternyata pertama keliru minta melepasnya disimpan terpisah secara fisik diberi tanda setiap punya penjelasan"
+   "searchable_text": "qck l1 01 periksa alat datang sebelum masuk stok penerimaan tidak bisa divalidasi karena pemeriksaan mutu wajib belum diisi sementara barang sudah ditunggu sales isi hasil langsung dari penerimaannya dan pisahkan unit yang gagal ke karantina supaya terjual teknisi qc kalibrasi gudang logistik purchasing sourcing uji inventaris operasi transfer kontrol peringatan clickerp quality stock barcode di dikerjakan oleh atau staf memeriksa dibantu pembelian bila barangnya perlu diklaim pemasok dipakai saat harus ada berstatus siap akhir baik menunggu alatnya hari ini menekan validasi tetapi ditolak wajibnya tergoda seseorang mengklik lulus tanpa menyalakan seminggu kemudian pelanggan mengembalikannya layarnya mati 1 buka daftarnya menampilkan diperiksa 2 satu baris baca instruksinya jangan pada bukan milik latihan anda lalu klik tertunda atas halamannya tampil tabel per ikuti cara mengukur 20 berseri help l3 02 lanjutkan langkah 4 lakukan ujinya tulis temuannya kolom catatan pemeriksa 3 ulangi sampai semua selesai kembali tab samakan kuantitas dengan jumlah benar 5 6 jendela terbuka masukkan 7 tombol lengkapi masalahnya selagi masih tangan juga terkumpul odoo action alert estafet kirim nomor mutunya foto kerusakannya segera dihubungi menahan hasilnya pesannya menyebut mana tertinggal terhitung jual sisanya seperti biasa jadi rusak semuanya petugas memindai mengisinya sendiri diklik aturannya sama caranya terima kiriman gdg dibuat ukur luar toleransi diluluskan meminta fotonya melepas hanya manajer begitu mengubah menjadi terjadi penyebab dilakukan terlewat selesaikan salah terburu buru pemeriksaannya ulang sepuluh mewakili sembilan tetap itu saja sedang untuk biarkan meluluskan ternyata pertama keliru minta melepasnya disimpan terpisah secara fisik diberi tanda setiap punya penjelasan"
   },
   {
    "id": "QCK-L2-01",
@@ -5163,7 +5169,7 @@
   {
    "id": "PRD-L3-02",
    "title": "Komponen diganti padahal order produksi lama masih berjalan",
-   "summary": "Ganti komponen lewat ECO supaya order baru memakai resep baru, sementara order yang sudah dibuka selesai dengan resep lamanya.",
+   "summary": "Ganti komponen lewat ECO, lalu putuskan setiap order yang masih terbuka: lanjut dengan resep lama atau diperbarui.",
    "problem": "Sensor lama tidak diproduksi lagi; resep baru harus berlaku tanpa mengacaukan order yang sudah dibuka.",
    "primary_role": "produksi",
    "related_roles": [
@@ -5191,12 +5197,12 @@
     "purchase.group_purchase_user"
    ],
    "status": "verified",
-   "feature_status": "partial",
+   "feature_status": "active",
    "availability": "ready",
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Produk rakitan yang punya resep dan satu order produksi yang belum selesai.",
-   "last_verified_at": "2026-12-26",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Manufaktur ▸ Produk ▸ Perubahan Teknik (ECO)",
     "Manufaktur ▸ Operasi ▸ Order Produksi"
@@ -5224,15 +5230,14 @@
     }
    ],
    "friction": {
-    "friction_level": "high_friction",
+    "friction_level": "moderate",
     "current_step_count": 7,
     "automation_potential": "partial",
     "friction_refs": [
-     "FRIC-ECO-01",
      "FRIC-ECO-02"
     ]
    },
-   "searchable_text": "prd l3 02 komponen diganti padahal order produksi lama masih berjalan sensor tidak diproduksi lagi resep baru harus berlaku tanpa mengacaukan yang sudah dibuka ganti lewat eco supaya memakai sementara selesai dengan lamanya perakitan teknisi qc kalibrasi purchasing sourcing bom revisi manufaktur produk perubahan teknik operasi clickerp plm mrp peran tugasnya di alur ini manajer membuat merevisi dan menerapkannya penyetuju memeriksa perubahannya supervisor menyelesaikan staf pembelian menghentikan dipakai saat sebuah atau hasil akhirnya setiap punya keputusan pemasok resepnya langsung tiga operator bingung karena bahan meja berbeda daftar terbaru juga memesan 1 pilih rakitan buat satu kecil konfirmasi 2 untuk itu lalu komponennya 3 setelah diterapkan kedua bandingkan keduanya buka isi judul alasannya klik sekarang belum berubah kembali ke pastikan hanya dimaksud 4 tahap berikutnya sampai persetujuan estafet ia mendapat aktivitas meninjau lampirkan alasan teknis ujinya 5 nya periksa perbandingannya setujui 6 sebelum menerapkan catat putuskan nasib masing 7 terapkan diarsipkan sebutkan mana diteruskan berhenti dipesan penggantinya tetap isinya disiapkan cocok ada tanda sistem menunjukkan terdampak jadi langkah dikerjakan sendiri bisa semua wajibnya orang ditunjuk menyetujui boleh mengusulkan tetapi revisinya dibuat terjadi penyebab dilakukan anda termasuk persetujuannya lain hubungi nama tertera ditolak akses berperan direktur hak minta administrator memberi tunjuk memilikinya dapat lihat tertunda habis meminta batalkan mulai ulang memuat pengganti"
+   "searchable_text": "prd l3 02 komponen diganti padahal order produksi lama masih berjalan sensor tidak diproduksi lagi resep baru harus berlaku tanpa mengacaukan yang sudah dibuka ganti lewat eco lalu putuskan setiap terbuka lanjut dengan atau diperbarui perakitan teknisi qc kalibrasi purchasing sourcing bom revisi manufaktur produk perubahan teknik operasi clickerp plm mrp peran tugasnya di alur ini manajer membuat merevisi dan menerapkannya penyetuju memeriksa perubahannya supervisor menyelesaikan staf pembelian menghentikan dipakai saat sebuah hasil akhirnya memakai punya keputusan pemasok resepnya langsung tiga operator bingung karena bahan meja berbeda daftar terbaru juga memesan 1 pilih rakitan buat satu kecil konfirmasi 2 untuk itu komponennya 3 setelah diterapkan kedua bandingkan keduanya buka isi judul alasannya klik sekarang belum berubah kembali ke pastikan hanya dimaksud 4 tahap berikutnya sampai persetujuan estafet ia mendapat aktivitas meninjau lampirkan alasan teknis ujinya 5 nya periksa perbandingannya setujui 6 terapkan bila ada terkena jendela terdampak tampil lebih dulu tiap baris perbarui keputusannya sama sisanya 7 baca kolom terjadi diarsipkan mulai diubah anda memilih penanggung jawabnya tugas menyesuaikan pembelinya menyebut penggantinya selama diputuskan berjadwal pun menunggu mengganti pernah sendiri tercatat tab beserta hasilnya riwayat nama pemutusnya bisa memutuskan pengusul menyetujui lain satunya tetap sebelum semua wajibnya selesai orang ditunjuk boleh mengusulkan tetapi revisinya dibuat penyebab dilakukan termasuk persetujuannya hubungi tertera ditolak akses berperan direktur hak minta administrator memberi tunjuk memilikinya dapat lihat tertunda habis ordernya batalkan ulang supaya semuanya daftarnya diperiksa barunya memuat pengganti pemegang diselesaikan"
   },
   {
    "id": "PRD-L3-03",
@@ -5383,7 +5388,7 @@
     "automation_potential": "partial",
     "friction_refs": []
    },
-   "searchable_text": "prd l4 01 susun rencana produksi mingguan dari ramalan dan stok pengaman pembelian dibuat mendadak karena kebutuhan minggu depan tidak pernah dihitung isi per tinjau usulannya lalu buat order permintaan sebelum terlambat perakitan purchasing sourcing gudang logistik manajer direksi replenish mps manufaktur perencanaan jadwal induk konfigurasi produk gantt clickerp mrp planning penjadwalan peran tugasnya di alur ini mengatur mengisi membuat pasokannya staf memproses yang terbentuk membereskan transfer lewat tanggal penjualan memberi perkiraan dipakai saat awal hasil akhirnya beberapa ke sudah punya atau pesanan 30 paket uji air masuk hari senin harus dikirim jumat salah satu isinya habis pemasoknya butuh tiga sebenarnya tahu sejak bulan angkanya hanya ada percakapan sampai 1 buka dengan tampilan 2 pilih peramalan 20 untuk dua lagi lihat usulan akhir berubah 3 klik itu baca pratinjaunya batal bila ingin melihat bereskan bertanda tandanya membuka daftarnya jumlahnya ikut periode berjalan tetapi penerimaan ternyata tampak lebih banyak atur baru minimum jumlah minta baris 4 angka merah berarti stoknya bawah 5 semua periksa jenis pasokan tercentang adalah terdekat pesan paling lambat nya jatuh barang kekurangannya tertutup kiriman menyusul dicentang centang bisa menunggu 6 barangnya akan pada waktunya pemasok datangnya tertulis bawahnya cari lain kabari estafet pembeliannya masih draf nomor sumber sebut mana mendesak 7 kirim permintaannya terisi waktu mereka ubah jawabannya berbeda mengikutinya 8 produksinya memastikan menumpuk sama 9 kebutuhannya bertambah setelah ramalannya saja menawarkan tambahannya tanpa mengulang dipesan memakai besar antara nyata bukan keduanya mengurangi menambahnya sekali dibatalkan ditawarkan mundur kali tetap belum datang cepat tenggatnya ditambah digabung lama memajukan sendiri juga terdaftar persiapan bahannya disetujui pratinjau dibuka pembuatannya ditolak diisi orang menambah terjadi penyebab dilakukan produknya dibeli kosong mengisinya daftar bahan bom resepnya dulu tutup minggunya keliru riwayat nomornya batalkan dibutuhkan tagih memang perlu pengganti barisnya sisa terasa sesuai kenyataan membetulkannya dikejar tanda ditindaklanjuti"
+   "searchable_text": "prd l4 01 susun rencana produksi mingguan dari ramalan dan stok pengaman pembelian dibuat mendadak karena kebutuhan minggu depan tidak pernah dihitung isi per tinjau usulannya lalu buat order permintaan sebelum terlambat perakitan purchasing sourcing gudang logistik manajer direksi replenish mps manufaktur perencanaan jadwal induk konfigurasi produk gantt clickerp mrp planning penjadwalan peran tugasnya di alur ini mengatur mengisi membuat pasokannya staf memproses yang terbentuk membereskan transfer lewat tanggal penjualan memberi perkiraan dipakai saat awal hasil akhirnya beberapa ke sudah punya atau pesanan 30 paket uji air masuk hari senin harus dikirim jumat salah satu isinya habis pemasoknya butuh tiga sebenarnya tahu sejak bulan angkanya hanya ada percakapan sampai 1 buka dengan tampilan 2 pilih peramalan 20 untuk dua lagi lihat usulan akhir berubah 3 klik itu baca pratinjaunya batal bila ingin melihat bereskan bertanda tandanya membuka daftarnya jumlahnya ikut periode berjalan tetapi penerimaan ternyata tampak lebih banyak atur baru minimum jumlah berapa belakang dirata rata periksa setelah tanyakan apa akan berbeda misalnya proyek besar ketik baris 4 angka merah berarti stoknya bawah 5 semua jenis pasokan tercentang adalah terdekat pesan paling lambat nya jatuh barang kekurangannya tertutup kiriman menyusul dicentang centang bisa menunggu 6 barangnya pada waktunya pemasok datangnya tertulis bawahnya cari lain kabari estafet pembeliannya masih draf nomor sumber sebut mana mendesak 7 kirim permintaannya terisi waktu mereka ubah jawabannya mengikutinya 8 produksinya memastikan menumpuk sama 9 kebutuhannya bertambah ramalannya saja menawarkan tambahannya tanpa mengulang dipesan memakai antara nyata bukan keduanya mengurangi menambahnya sekali dibatalkan ditawarkan mundur kali tetap belum datang cepat tenggatnya ditambah digabung lama memajukan sendiri juga terdaftar persiapan bahannya disetujui pratinjau dibuka pembuatannya ditolak terkirim pelanggan dikurangi retur mengenal musim promosi anda ditimpa termasuk nol kotak bergaris putus berisi diisi ulang kapan menambah terjadi penyebab dilakukan produknya dibeli kosong minta mengisinya daftar bahan bom resepnya dulu orang tutup terlalu kecil berulang penjualannya sedang urungkan rentang minggunya keliru riwayat nomornya batalkan dibutuhkan tagih memang perlu pengganti barisnya sisa terasa sesuai kenyataan membetulkannya dikejar tanda ditindaklanjuti"
   },
   {
    "id": "ITM-L1-01",
@@ -5510,7 +5515,7 @@
      "FRIC-EMP-02"
     ]
    },
-   "searchable_text": "itm l1 02 akun karyawan baru dengan peran yang pas diberi hak administrator supaya cepat lalu orangnya bisa membuka data bukan urusannya undang dari karyawannya centang kartu sesuai pekerjaannya it digital markom hr ga pengguna akses undangan kata sandi manajemen pengaturan clickerp roles integrasi lintas modul dikerjakan oleh dibantu mendaftarkan dan atasan menyebutkan tugasnya dipakai saat mulai bekerja atau seseorang pindah bagian harus sudah ada beserta email kerjanya hasil akhir masuk hanya melihat menu untuk duduk di mejanya akunnya belum apa pun ia sementara enam bulan kemudian haknya masih sama gaji rekan rekannya mengubah sistem tidak ingat mengapa 1 buka klik satu staf 2 lihat kelompok tab lain tulisannya abu datang itu jangan orang latihan ini tanyakan kepada atasannya pekerjaan dilakukan pastikan benar dibuat langsung tertaut ke 3 4 misalnya gudang tiap menyebut boleh lainnya mengikuti sendiri 5 biarkan pilihan seperti adanya simpan 6 minta membuat sandinya estafet kabari bahwa aktif memeriksa penyetuju cuti pengeluarannya pada paket berisi saling cocok menambah izin per jabatan punya berbeda jalan pintas pemegangnya siapa termasuk dirinya diskon diberikan terpisah paketnya biaya laba menyetujui pengeluaran bawahan begitu dicatat sebagai perlu diisi sini terjadi penyebab undangannya sampai walau layar menulis dikirim server keluar disiapkan alamatnya salah mengirim baca pesan galatnya pakai ubah tindakan menggantinya pertama tetapi menunya hampir kosong dipilih kerjakan langkah absensi cutinya isi user mencakup dua cukup kedua kartunya pembelian digabung jadi batas satunya hilang merangkap tetap harga beli lama menempel ganti periksa tambahan status dikonfirmasi memakai menampilkan kolom"
+   "searchable_text": "itm l1 02 akun karyawan baru dengan peran yang pas diberi hak administrator supaya cepat lalu orangnya bisa membuka data bukan urusannya undang dari karyawannya centang kartu sesuai pekerjaannya it digital markom hr ga pengguna akses undangan kata sandi manajemen pengaturan clickerp roles integrasi lintas modul dikerjakan oleh dibantu mendaftarkan dan atasan menyebutkan tugasnya dipakai saat mulai bekerja atau seseorang pindah bagian harus sudah ada beserta email kerjanya hasil akhir masuk hanya melihat menu untuk duduk di mejanya akunnya belum apa pun ia sementara enam bulan kemudian haknya masih sama gaji rekan rekannya mengubah sistem tidak ingat mengapa 1 buka klik satu staf 2 lihat kelompok tab lain tulisannya abu datang itu jangan orang latihan ini tanyakan kepada atasannya pekerjaan dilakukan pastikan benar dibuat langsung tertaut ke 3 4 misalnya gudang tiap menyebut boleh lainnya mengikuti sendiri 5 biarkan pilihan seperti adanya simpan 6 minta membuat sandinya estafet kabari bahwa aktif memeriksa penyetuju cuti pengeluarannya pada paket berisi saling cocok menambah izin per jabatan punya berbeda setiap termasuk mengajukan mencatat absensi perlu ditambahkan jalan pintas pemegangnya siapa dirinya diskon diberikan terpisah paketnya biaya laba menyetujui pengeluaran bawahan begitu dicatat sebagai diisi sini terjadi penyebab undangannya sampai walau layar menulis dikirim server keluar disiapkan alamatnya salah mengirim baca pesan galatnya pakai ubah tindakan menggantinya pertama tetapi menunya hampir kosong dipilih kerjakan langkah cutinya isi user mencakup dua cukup kedua kartunya pembelian digabung jadi batas satunya hilang merangkap tetap harga beli lama menempel ganti periksa tambahan status dikonfirmasi memakai menampilkan kolom"
   },
   {
    "id": "ITM-L2-01",
@@ -5674,8 +5679,8 @@
   {
    "id": "ITM-L2-03",
    "title": "Akun hasil impor tidak bisa mengajukan cuti atau absen",
-   "summary": "Akun yang dibuat lewat impor bisa masuk, tetapi menu Cuti tidak ada. Lengkapi hak dasarnya dan hubungkan ke data karyawan.",
-   "problem": "Setelah impor pengguna, sebagian karyawan tidak menemukan menu Cuti padahal perannya sudah benar.",
+   "summary": "Akun hasil impor bisa masuk, tetapi cuti atau absensinya tidak bisa dipakai. Periksa perannya, lalu hubungkan ke data karyawan.",
+   "problem": "Setelah impor pengguna, sebagian karyawan tidak bisa mengajukan cuti padahal perannya sudah benar.",
    "primary_role": "it-markom",
    "related_roles": [
     "hr-ga"
@@ -5702,11 +5707,11 @@
     "base.group_system"
    ],
    "status": "verified",
-   "feature_status": "partial",
+   "feature_status": "active",
    "availability": "ready",
    "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": "Pengaturan ▸ User & Perusahaan ▸ User. Buka satu akun karyawan dan baca hak Cuti serta Absensi-nya sebagai pembanding.",
+   "sandbox_anchor": "Pengaturan ▸ User & Perusahaan ▸ User. Buka satu akun karyawan dan baca Peran ClickERP serta data karyawannya.",
    "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Pengaturan ▸ User & Perusahaan ▸ User"
@@ -5724,14 +5729,12 @@
     }
    ],
    "friction": {
-    "friction_level": "high_friction",
-    "current_step_count": 6,
+    "friction_level": "smooth",
+    "current_step_count": 5,
     "automation_potential": "partial",
-    "friction_refs": [
-     "FRIC-USR-01"
-    ]
+    "friction_refs": []
    },
-   "searchable_text": "itm l2 03 akun hasil impor tidak bisa mengajukan cuti atau absen setelah pengguna sebagian karyawan menemukan menu padahal perannya sudah benar yang dibuat lewat masuk tetapi ada lengkapi hak dasarnya dan hubungkan ke data it digital markom hr ga akses pengaturan user perusahaan clickerp roles holidays attendance peran integrasi lintas modul absensi dikerjakan oleh administrator tim dibantu staf sdm memastikan karyawannya dipakai saat banyak sekaligus lalu harus akunnya aktif akhir setiap punya terhubung satu dua belas gudang diimpor hari jumat semuanya semua inventaris tampil senin seorang di antaranya ingin sama persis dengan rekan lama menunya lengkap 1 buka 2 baca isian aksesnya keduanya terisi 3 lihat apakah itu jangan mengubah apa pun bermasalah pada isi edit sendiri simpan periksa bila dari formulir 4 memang belum klik buat 5 minta orangnya keluar lagi coba membuka 6 ulangi untuk bukan hanya melapor estafet kirim daftar baru dihubungkan ia melengkapi atasan jadwal kerja jatah cutinya tanpa jenis tetap diajukan beri tahu bahwa diperbaiki mencoba juga memuat diberikan sebagai bawaan terpisah kolom berkas menggantikan bawaannya karena bersama kehilangan adalah hal berbeda dicatat atas nama terjadi penyebab dilakukan kosong ajukan kepegawaian saya ditolak layarnya terbuka pengajuannya diklik datanya arsipkan sebelum mencatat akan mengimpor berkasnya tambahkan utuh orang perlu ikuti pas help l1 02 tepat berhasil berikutnya"
+   "searchable_text": "itm l2 03 akun hasil impor tidak bisa mengajukan cuti atau absen setelah pengguna sebagian karyawan padahal perannya sudah benar masuk tetapi absensinya dipakai periksa lalu hubungkan ke data it digital markom hr ga hak akses pengaturan user perusahaan clickerp roles holidays attendance peran integrasi lintas modul absensi dikerjakan oleh administrator tim dibantu staf sdm memastikan karyawannya saat banyak dibuat sekaligus lewat ada yang harus akunnya aktif akhir setiap punya dan terhubung satu dua belas gudang diimpor hari jumat semuanya semua menu inventaris tampil senin seorang di antaranya ingin pengajuannya sama persis dengan rekan lama pernah bermasalah 1 buka 2 baca tab 3 lihat apakah itu jangan mengubah apa pun pastikan dipilih termasuk mencatat sendiri bila dari formulir memang belum klik buat 4 minta orangnya keluar lagi coba 5 bukan hanya melapor estafet kirim daftar baru dihubungkan ia melengkapi atasan jadwal kerja jatah cutinya tanpa jenis tetap diajukan beri tahu bahwa diperbaiki mencoba juga memuat milik kolom berkas cukup perlu ditambahkan per haknya untuk diri menyetujui melihat orang lain mengikuti jabatannya adalah hal berbeda dicatat atas nama terjadi penyebab dilakukan anda membuka kerjakan langkah kosong bawaannya hilang pilih diklik datanya arsipkan sebelum ikuti pas help l1 02 tepat berhasil"
   },
   {
    "id": "ITM-L2-04",

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="clickerp_barcode_quality.App" t-inherit="clickerp_barcode.App" t-inherit-mode="extension">
+        <xpath expr="//button[hasclass('btn-success')][@t-on-click='() =&gt; this.validate()']" position="before">
+            <button t-if="this.state.doc.checks and this.state.doc.checks.length" class="btn me-1 cbc_quality_btn"
+                    t-att-class="this.state.doc.checks_pending ? 'btn-warning btn-lg' : this.state.doc.checks_failed ? 'btn-outline-danger' : 'btn-light'"
+                    t-att-disabled="this.state.busy" t-on-click="() => this.openQuality()">
+                <i class="oi" data-icon="fact_check"/> <t t-out="this.qualityLabel"/>
+            </button>
+        </xpath>
+        <xpath expr="//div[@t-if='this.state.backorder']" position="before">
+            <div t-if="this.state.qDlg" class="cbc_dlg_bg" t-on-click="(ev) => this.bgClose(ev, 'qDlg')">
+                <div class="cbc_dlg cbc_quality" role="dialog" aria-label="Pemeriksaan mutu">
+                    <h4>Pemeriksaan mutu</h4>
+                    <p t-if="this.state.doc.checks_pending" class="text-muted"><t t-out="this.state.doc.checks_pending"/> pemeriksaan wajib belum diisi.</p>
+                    <div t-if="this.state.qDlg.error" class="alert alert-warning py-2" role="alert" t-out="this.state.qDlg.error"/>
+                    <div t-foreach="this.state.doc.checks" t-as="c" t-key="c.id" class="cbc_check" t-att-class="{'cbc_check_pass': c.state === 'pass', 'cbc_check_fail': c.state === 'fail'}">
+                        <div class="d-flex justify-content-between gap-2">
+                            <div>
+                                <b t-out="c.title"/>
+                                <div class="small text-muted"><t t-out="c.product"/><t t-if="c.serial"> · <t t-out="c.serial"/></t><t t-if="!c.required"> · tidak wajib</t></div>
+                                <div t-if="c.hint" class="small" t-out="c.hint"/>
+                            </div>
+                            <div t-if="c.state !== 'none'" class="text-end">
+                                <span class="badge" t-att-class="c.state === 'pass' ? 'text-bg-success' : 'text-bg-danger'" t-out="c.state === 'pass' ? 'Lulus' : 'Gagal'"/>
+                                <div class="small text-muted" t-out="c.by"/>
+                            </div>
+                        </div>
+                        <div t-if="c.state === 'none' and this.state.doc.editable" class="cbc_check_do">
+                            <t t-if="c.type === 'measure'">
+                                <div class="input-group cbc_check_measure">
+                                    <input type="text" inputmode="decimal" class="form-control form-control-lg" placeholder="Hasil ukur" t-att-aria-label="'Hasil ukur ' + c.title"
+                                           t-att-value="this.checkValue(c)" t-on-input="(ev) => this.setCheckValue(c, ev)"/>
+                                    <span t-if="c.unit" class="input-group-text" t-out="c.unit"/>
+                                </div>
+                                <span t-if="c.limits" class="small text-muted">Batas <t t-out="c.limits"/></span>
+                                <button class="btn btn-primary btn-lg ms-auto" t-att-disabled="this.state.busy" t-on-click="() => this.fillCheck(c, 'measure')">Simpan</button>
+                            </t>
+                            <t t-else="">
+                                <label t-if="c.type === 'picture'" class="btn btn-light btn-lg mb-0">
+                                    <i class="oi" data-icon="photo_camera"/> <t t-out="this.state.qDlg.pictures[c.id] or c.picture ? 'Foto terpasang' : 'Ambil foto'"/>
+                                    <input type="file" accept="image/*" capture="environment" class="visually-hidden" t-on-change="(ev) => this.setCheckPicture(c, ev)"/>
+                                </label>
+                                <button class="btn btn-outline-danger btn-lg ms-auto" t-att-disabled="this.state.busy" t-on-click="() => this.fillCheck(c, 'fail')">Gagal</button>
+                                <button class="btn btn-success btn-lg" t-att-disabled="this.state.busy" t-on-click="() => this.fillCheck(c, 'pass')">Lulus</button>
+                            </t>
+                        </div>
+                        <div t-elif="this.state.doc.editable" class="cbc_check_do">
+                            <button class="btn btn-link btn-sm p-0" t-att-disabled="this.state.busy" t-on-click="() => this.fillCheck(c, 'reset')">Periksa Ulang</button>
+                        </div>
+                    </div>
+                    <div class="cbc_dlg_btns"><button class="btn btn-light ms-auto" t-on-click="() => this.closeQuality()">Kembali memindai</button></div>
+                </div>
+            </div>
+            <div t-if="this.state.failDlg" class="cbc_dlg_bg">
+                <div class="cbc_dlg cbc_quality" role="dialog" aria-label="Barang gagal pemeriksaan">
+                    <h4>Barang gagal pemeriksaan</h4>
+                    <p t-if="this.state.failDlg.can_quarantine">Gagal: <t t-out="this.state.failDlg.titles"/>. Isi jumlah yang gagal; jumlah itu masuk karantina dan sisanya diterima.</p>
+                    <p t-else="">Gagal: <t t-out="this.state.failDlg.titles"/>. Barang ini akan dikirim ke pelanggan, jadi tidak bisa masuk karantina. Ganti barangnya lalu periksa ulang.</p>
+                    <div t-if="this.state.failDlg.error" class="alert alert-warning py-2" role="alert" t-out="this.state.failDlg.error"/>
+                    <div t-foreach="this.state.failDlg.lines" t-as="l" t-key="l.id" class="cbc_check d-flex align-items-center gap-2">
+                        <div class="flex-grow-1"><b t-out="l.product"/><div t-if="l.lot" class="small text-muted" t-out="l.lot"/></div>
+                        <t t-if="this.state.failDlg.can_quarantine">
+                            <input type="text" inputmode="decimal" class="form-control form-control-lg text-end cbc_fail_qty" t-att-aria-label="'Jumlah gagal ' + l.product"
+                                   t-att-value="l.qty" t-on-input="(ev) => l.qty = ev.target.value"/>
+                            <span class="text-nowrap">dari <t t-out="this.fmt(l.max)"/> <t t-out="l.uom"/></span>
+                        </t>
+                    </div>
+                    <div t-if="this.state.failDlg.can_release" class="mt-3">
+                        <label class="form-label" for="cbc_reason">Alasan dilepas (Manajer Mutu)</label>
+                        <input id="cbc_reason" type="text" class="form-control" t-att-value="this.state.failDlg.reason" t-on-input="(ev) => this.state.failDlg.reason = ev.target.value"/>
+                    </div>
+                    <div class="cbc_dlg_btns">
+                        <button class="btn btn-light me-auto" t-on-click="() => this.reviewFailed()">Periksa ulang</button>
+                        <button t-if="this.state.failDlg.can_release" class="btn btn-outline-secondary" t-att-disabled="this.state.busy or !this.state.failDlg.reason.trim()" t-on-click="() => this.settleFailed('release')">Lepas Tetap Dipakai</button>
+                        <button t-if="this.state.failDlg.can_quarantine" class="btn btn-danger" t-att-disabled="this.state.busy" t-on-click="() => this.settleFailed('quarantine')">Masukkan Karantina</button>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </t>
+</templates>

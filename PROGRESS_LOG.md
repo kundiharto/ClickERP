@@ -455,3 +455,10 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 
 - **Prakiraan ✅** Nilai dan tanggal peluang diisi sekaligus dari penawarannya, dan yang tanggalnya lewat masuk ke Pekerjaan Saya.
 - **Pelajaran:** daftar gabungan yang diurutkan dengan nomor harus membandingkan jenisnya dulu. Nomor tugas berupa angka dan nomor dokumen berupa teks, sehingga Pekerjaan Saya bisa gagal dibuka.
+
+## 2026-12-27 — Empat celah prioritas tinggi, branch `feat/celah-prioritas-tinggi`
+
+- **Gudang dan mutu ✅** Pemeriksaan wajib diisi di layar pindai, sampai karantinanya.
+- **Produksi ✅** Order terdampak diputuskan sebelum ECO berlaku, dan ramalan jadwal induk diusulkan dari penjualan.
+- **Peran ✅** Hak cuti dan absensi milik sendiri ada di semua peran.
+- **Pelajaran:** `service or self.Service` salah untuk model layanan, karena recordset kosong bernilai salah. Pakai `is None`.

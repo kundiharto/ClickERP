@@ -69,13 +69,14 @@ Merencanakan, mengerjakan, dan mengawasi produksi. Untuk pemindaian stok, lihat 
 **Cara memakai**
 
 1. Daftarkan produk dan stok pengamannya.
-2. Isi ramalan per periode.
+2. Klik **Isi Usulan** untuk mengisi ramalan dari rata-rata penjualan, lalu ketik sendiri angka yang menurut Anda akan berbeda.
 3. Klik **Replenish Semua**, atau **Replenish** pada satu produk. Daftar pasokannya tampil lebih dulu; belum ada yang dibuat.
 4. Centang yang disetujui, lalu klik **Buat Pasokan**. Dari awal yang tercentang adalah periode terdekat dan yang harus dipesan sebelum periode berjalan berakhir.
 5. Salah buat? Buka **Riwayat Replenish**, pilih nomornya, lalu klik **Batalkan yang Belum Berjalan**. Jumlahnya kembali muncul di jadwal induk.
 
 **Kemampuan**
 
+- **Isi Usulan** merata-rata barang yang terkirim ke pelanggan, dikurangi retur, selama rentang yang Anda pilih. Angkanya ditinjau dulu, angka yang diketik orang tidak ditimpa, dan hasilnya bisa diurungkan
 - **Pesan Paling Lambat** di pratinjau, dihitung dari waktu kirim pemasok atau waktu produksi, dengan tanda merah bila sudah lewat. Ketepatannya bergantung pada waktu kirim yang diisi di produk
 - Order yang dibuat setelah tenggatnya memakai tanggal datang yang masuk akal: hari ini ditambah waktu kirim. **Stok akhir** tetap merah sampai barangnya datang
 - Pratinjau dengan jenis pasokan dan pemasoknya. Produk tanpa rute, daftar bahan, atau pemasok disebutkan dan tidak bisa dicentang
@@ -90,7 +91,7 @@ Merencanakan, mengerjakan, dan mengawasi produksi. Untuk pemindaian stok, lihat 
 
 **Batasan saat ini**
 
-- Ramalan diisi manual, belum dihitung dari penjualan lampau.
+- Usulan ramalan berupa rata-rata, jadi belum mengenal musim, promosi, atau pesanan besar yang tidak berulang.
 - Order produksi yang sudah dikerjakan dan permintaan pembelian yang sudah dikirim ke pemasok dibatalkan dari dokumennya, bukan dari Riwayat Replenish.
 
 ## Panel kontrol manufaktur
@@ -122,6 +123,17 @@ Merencanakan, mengerjakan, dan mengawasi produksi. Untuk pemindaian stok, lihat 
 2. Buat revisi BoM dan bandingkan perubahannya.
 3. Pindahkan ke tahap berikutnya dengan **Tahap Berikutnya** atau geser kartunya. Penyetujunya mendapat aktivitas.
 4. Setelah disetujui, terapkan sekarang atau sesuai jadwal.
+5. Bila masih ada order terbuka yang terkena, putuskan dulu satu per satu atau sekaligus: **Lanjut resep lama** atau **Perbarui**.
+
+**Order terdampak**
+
+| Order | Bila dipilih Perbarui |
+|---|---|
+| Produksi yang belum mulai | Bahan dan operasinya diganti mengikuti resep baru |
+| Produksi yang sudah mulai | Tidak diubah. Penanggung jawabnya mendapat tugas |
+| Pembelian komponen yang dihapus | Tidak diubah. Pembelinya mendapat tugas |
+
+Perubahan tidak diterapkan sebelum semuanya diputuskan, termasuk yang berjadwal. Keputusan, hasil, dan nama pemutusnya tersimpan di tab **Order Terdampak** dan riwayat ECO. Pengusul tidak bisa menyetujui ECO-nya sendiri selama ada penyetuju lain.
 
 Tahap yang punya persetujuan wajib tidak bisa dilewati. ECO yang dimundurkan, atau dibatalkan lalu dikembalikan ke draf, harus disetujui ulang. Bila penyetujunya tidak ditentukan di **Konfigurasi ▸ PLM**, semua Manajer Manufaktur dikabari dan satu keputusan sudah cukup.
 
@@ -130,6 +142,7 @@ Tahap yang punya persetujuan wajib tidak bisa dilewati. ECO yang dimundurkan, at
 - Revisi BoM berversi
 - Tahap dan persetujuan
 - Perbandingan komponen dan operasi
+- Daftar order produksi dan pembelian yang terkena perubahan
 
 **Batasan saat ini**
 
@@ -147,6 +160,8 @@ Tahap yang punya persetujuan wajib tidak bisa dilewati. ECO yang dimundurkan, at
 2. Pemeriksaan muncul otomatis; isi hasil ukur atau klik **Lulus** / **Gagal**.
 3. Ada yang gagal? Saat transfer divalidasi atau order produksi diselesaikan, isi jumlah yang gagal, lalu klik **Masukkan ke Karantina**. Sisanya masuk stok seperti biasa.
 4. Tindak lanjuti yang gagal lewat Peringatan Mutu.
+
+Petugas gudang bisa mengisi pemeriksaannya langsung di layar pindai. Lihat [Pemeriksaan mutu di Barcode](../barcode.md#pemeriksaan-mutu).
 
 **Barang yang gagal**
 

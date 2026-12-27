@@ -68,6 +68,7 @@ Jangan mengubah apa pun di akun orang lain dari latihan ini.
 ## 5. Aturan & Guardrail di Balik Layar
 
 - **Satu paket sudah berisi hak yang saling cocok.** Menambah izin satu per satu membuat orang di jabatan yang sama punya hak berbeda.
+- **Setiap peran sudah termasuk mengajukan cuti dan mencatat absensi sendiri.** Tidak perlu ditambahkan satu per satu.
 - **Administrator ClickERP bukan jalan pintas.** Pemegangnya bisa mengubah hak siapa pun, termasuk dirinya sendiri.
 - **Penyetuju Diskon diberikan per orang**, terpisah dari paketnya. Pemegangnya melihat biaya dan laba.
 - **Hak menyetujui pengeluaran bawahan datang sendiri** begitu seseorang dicatat sebagai atasan. Tidak perlu diisi di sini.

@@ -36,6 +36,7 @@ export const CLICKERP = {
   clickerp_wa_hub: ['WhatsApp', 'aplikasi/whatsapp'],
   clickerp_inquiry_chat: ['Inquiry dari pesan WhatsApp', 'aplikasi/whatsapp'],
   clickerp_barcode: ['Barcode', 'aplikasi/barcode'],
+  clickerp_barcode_quality: ['Pemeriksaan mutu di layar pindai', 'aplikasi/barcode'],
   clickerp_mrp_shopfloor: ['Shop Floor', 'aplikasi/shop-floor'],
   clickerp_mrp_planning: ['Jadwal produksi', 'aplikasi/perencanaan-produksi'],
   clickerp_mrp_mps: ['Jadwal induk produksi', 'aplikasi/perencanaan-produksi'],

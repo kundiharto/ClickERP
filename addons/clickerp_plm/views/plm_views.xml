@@ -57,6 +57,7 @@
                             <field name="effectivity_date" invisible="effectivity != 'date'"/>
                             <field name="date_applied"/>
                             <field name="approvals_pending"/>
+                            <field name="impact_undecided" string="Order Belum Diputuskan" invisible="not impact_undecided"/>
                             <field name="can_apply" invisible="1"/>
                             <field name="approvals_rejected" invisible="1"/>
                             <field name="company_id" groups="base.group_multi_company"/>
@@ -77,6 +78,24 @@
                             <field name="change_ids">
                                 <list create="0" delete="0" decoration-success="kind == 'added'" decoration-danger="kind == 'removed'" decoration-warning="kind == 'changed'">
                                     <field name="kind"/><field name="object_type"/><field name="name"/><field name="old_value"/><field name="new_value"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Order Terdampak" name="impact" invisible="not new_bom_id">
+                            <field name="can_decide" invisible="1"/>
+                            <div class="d-flex flex-wrap gap-2 mb-2">
+                                <button name="action_check_impact" type="object" string="Periksa Lagi" class="btn-secondary" invisible="state in ('done', 'cancel')"/>
+                                <button name="action_impact_keep" type="object" string="Sisanya: Lanjut Resep Lama" class="btn-secondary" invisible="not can_decide or not impact_undecided"/>
+                                <button name="action_impact_update" type="object" string="Sisanya: Perbarui" class="btn-secondary" invisible="not can_decide or not impact_undecided"/>
+                            </div>
+                            <p class="text-muted" invisible="impact_ids or state in ('done', 'cancel')">Tidak ada order terbuka yang memakai resep lama.</p>
+                            <field name="impact_ids" readonly="not can_decide" invisible="not impact_ids">
+                                <list create="0" delete="0" editable="bottom" decoration-warning="not decision">
+                                    <field name="kind"/><field name="label"/><field name="product_id"/><field name="quantity"/><field name="uom_id"/>
+                                    <field name="document_state"/><field name="started" column_invisible="1"/>
+                                    <field name="decision"/><field name="effect"/>
+                                    <field name="user_id" optional="hide"/><field name="date" optional="hide"/>
+                                    <button name="action_open_document" type="object" string="Buka" icon="open_in_new"/>
                                 </list>
                             </field>
                         </page>

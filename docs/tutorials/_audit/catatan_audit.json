@@ -3,7 +3,7 @@
  "partial_modules": {
   "clickerp_wa_hub": {"why": "Layarnya ada, tetapi baru diuji dengan server tiruan. Pengiriman, status, dan STOP lewat nomor WhatsApp nyata belum terbukti.", "evidence": ["docs/smart-whatsapp/README.md"]},
   "clickerp_wa_marketing": {"why": "Promosi, persetujuan, dan kirim otomatis baru diuji dengan server tiruan, belum dengan nomor WhatsApp nyata.", "evidence": ["docs/smart-whatsapp/README.md"]},
-  "clickerp_barcode": {"why": "Logika server diuji, tetapi menurut dokumennya layar pindai, kamera, dan pemindai fisik belum pernah dicoba.", "evidence": ["docs/barcode.md"]},
+  "clickerp_barcode": {"why": "Layar pindainya sudah dicoba dengan kode yang diketik; kamera dan pemindai fisik belum.", "evidence": ["docs/barcode.md"]},
   "clickerp_l10n_id_tax": {"why": "Tarif dan kode objek pajak belum divalidasi konsultan. Tidak ada pengiriman langsung ke Coretax; nomor faktur dan bukti potong diisi manual.", "evidence": ["docs/pajak-indonesia.md", "docs/KESENJANGAN.md"]}
  },
  "menus": {
@@ -16,13 +16,13 @@
   "clickerp_payroll.menu_payroll_run_new": {"status": "partial", "note": "Karyawan yang sudah diarsipkan ikut pay run bulan terakhirnya bila kontraknya punya tanggal akhir.", "evidence": ["addons/clickerp_payroll/models/payslip_run.py:58"]},
   "clickerp_payroll.menu_payroll_payslips": {"status": "partial", "note": "Karyawan belum punya menu untuk membuka slipnya sendiri.", "evidence": ["addons/clickerp_payroll/models/payslip.py:260", "addons/clickerp_payroll/views/menus.xml:21"]},
   "clickerp_payroll.menu_payroll_attachments": {"status": "partial", "note": "THR dan sisa kasbon tidak dihitung; jumlahnya diketik. Lembur dihitung lewat Kebijakan Penggajian bila diberlakukan.", "evidence": ["addons/clickerp_payroll/models/salary_attachment.py:48", "addons/clickerp_payroll/models/payslip.py:212"]},
-  "clickerp_plm.menu_eco": {"status": "partial", "note": "Perubahan diterapkan tanpa menampilkan order produksi terbuka yang masih memakai resep lama.", "evidence": ["addons/clickerp_plm/models/eco.py:330"]},
+  "clickerp_plm.menu_eco": {"note": "Order produksi dan pembelian yang masih terbuka diputuskan satu per satu sebelum perubahannya berlaku.", "evidence": ["addons/clickerp_plm/models/impact.py"]},
   "clickerp_field_service.menu_fsm_tasks": {"status": "partial", "note": "Produk dan nomor seri tidak terbawa dari tiket, dan tiketnya tidak ikut selesai.", "evidence": ["addons/clickerp_field_service/models/task.py:67", "addons/clickerp_field_service/models/task.py:267"]},
   "clickerp_pi_content.menu_pi_publication": {"status": "partial", "note": "Alamat halaman dicatat, tetapi isinya disalin manual ke website.", "evidence": ["addons/clickerp_pi_content/models/publication.py:105"]},
   "maintenance.menu_equipment_form": {"status": "partial", "note": "Tidak ada tanggal jatuh tempo kalibrasi atau pengingat sebelum jatuh tempo.", "evidence": ["odoo/addons/maintenance/models/maintenance.py:311"]},
   "clickerp_sale_control.menu_control": {"note": "Standar berlaku untuk penawaran draf dan terkirim; pesanan yang sudah dikonfirmasi tidak diperiksa ulang.", "evidence": ["addons/clickerp_sale_control/models/sale_order.py:145"]},
   "sale.menu_sale_order": {"note": "Setelah konfirmasi, harga di bawah batas dan termin yang lebih berisiko harus diajukan dulu.", "evidence": ["addons/clickerp_quotation/models/price_hold.py:156"]},
-  "clickerp_mrp_mps.menu_clickerp_mps": {"note": "\"Replenish Semua\" menampilkan pratinjau lebih dulu; hasilnya bernomor dan bisa dibatalkan selama belum berjalan.", "evidence": ["addons/clickerp_mrp_mps/static/src/preview.js", "addons/clickerp_mrp_mps/models/mps_run.py"]}
+  "clickerp_mrp_mps.menu_clickerp_mps": {"note": "\"Isi Usulan\" mengisi ramalan dari rata-rata penjualan. \"Replenish Semua\" menampilkan pratinjau lebih dulu; hasilnya bernomor dan bisa dibatalkan selama belum berjalan.", "evidence": ["addons/clickerp_mrp_mps/static/src/preview.js", "addons/clickerp_mrp_mps/models/mps_run.py"]}
  },
  "gaps": [
   {"name": "sales_marketing_report", "status": "active", "actual": "Ada sebagai `clickerp_sales_marketing_report` (Laporan Penjualan): dasbor eksekutif, laporan tim, scorecard sales, target, dan laporan terkunci. Komisi sales belum ada.", "evidence": ["addons/clickerp_sales_marketing_report/views/menus.xml"]},

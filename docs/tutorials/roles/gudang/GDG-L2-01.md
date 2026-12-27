@@ -21,10 +21,10 @@ visibility: role_restricted
 status: verified
 sandbox_anchor: "Penerimaan berstatus Siap dengan jumlah lebih dari satu unit."
 last_verified_at: "2026-12-27"
-friction_level: moderate
+friction_level: smooth
 current_step_count: 5
 automation_potential: partial
-friction_refs: [FRIC-SCAN-01]
+friction_refs: []
 key_buttons: []
 evidence_files:
   - addons/clickerp_barcode/static/src/js/barcode_app.js
@@ -69,7 +69,7 @@ Jangan menekan **Validasi** pada penerimaan yang bukan milik latihan Anda, karen
 - **Backorder adalah penerimaan tersendiri.** Saat sisanya datang, buka penerimaan itu, bukan membuat yang baru.
 - **Memilih Tidak Backorder menghentikan penantian.** Sisanya tidak akan muncul lagi di daftar Gudang.
 - **Lewat pemindai barcode hasilnya sama.** Pilihannya bernama **Buat backorder** dan **Tanpa backorder**. Caranya ada di [Terima kiriman pemasok dengan memindai barcode](/help/GDG-L1-01).
-- **Pemeriksaan mutu wajib tetap harus diisi dulu**, walaupun yang datang hanya sebagian. Caranya ada di [Periksa alat datang sebelum masuk stok](/help/QCK-L1-01).
+- **Pemeriksaan mutu wajib tetap harus diisi dulu**, walaupun yang datang hanya sebagian. Di Barcode, isiannya terbuka sendiri saat **Validasi** diklik. Caranya ada di [Periksa alat datang sebelum masuk stok](/help/QCK-L1-01).
 
 ## 6. Jebakan Umum & Rencana Darurat (Fallback)
 

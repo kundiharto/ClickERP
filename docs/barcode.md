@@ -48,10 +48,27 @@ AI: 00 SSCC (→ paket), 01/02 GTIN (→ produk atau kemasan; dicocokkan terhada
 ## 4. Label
 Laporan QWeb (kertas 62×34 mm per label, Code 128 lewat `/report/barcode`): Produk, Lokasi, Lot/Serial, dan Operasi (nomor operasi sebagai barcode agar bisa dipindai untuk membukanya). Dicetak dari layar "Cetak Label" (pilih jenis, cari, centang, Cetak) atau tombol cetak di layar operasi.
 
+## Pemeriksaan mutu
+
+`clickerp_barcode_quality` — Pemeriksaan mutu diisi di layar pindai, tanpa pindah ke Inventaris. Terpasang sendiri bila Barcode dan Mutu sama-sama ada.
+
+1. Pindai barangnya seperti biasa, lalu klik **Validasi**.
+2. Bila ada pemeriksaan wajib yang belum diisi, daftarnya tampil. Pilih **Lulus** atau **Gagal**, atau ketik hasil ukurnya lalu klik **Simpan**. Hasil di luar batas otomatis gagal.
+3. Setelah yang terakhir terisi, validasinya berlanjut sendiri.
+4. Ada yang gagal? Isi jumlahnya, lalu klik **Masukkan Karantina**. Sisanya masuk stok.
+
+- Tombol **Isi Pemeriksaan** di atas layar menunjukkan berapa yang belum diisi, dan bisa dibuka sebelum validasi.
+- Aturan karantina, pengiriman yang ditahan, dan **Lepas walau gagal** sama dengan di halaman Mutu. Yang terakhir tetap hanya untuk Manajer Mutu, dengan alasan.
+- Uji yang meminta foto bisa langsung memotret. Barang yang diuji per nomor seri tampil satu baris per nomor; untuk puluhan unit, tabel **Uji per Unit** di halaman Mutu lebih cepat.
+- Salah pilih? Klik **Periksa Ulang** di barisnya selama belum divalidasi.
+- Bagian ini sudah dijalankan di peramban ukuran tablet, dengan kode yang diketik. Pemindai sungguhan dan pengambilan foto belum dicoba.
+
 ## 5. Tes & status verifikasi
 Tag `clickerp_barcode` (lihat `tests/test_barcode.py`): GS1 (parser, digit pemeriksa, tanggal), resolusi semua jenis, penerimaan/pengiriman penuh, backorder & tanpa-backorder, lot/serial, paket, perintah, batch, konsumsi MO, hitung stok + terapkan, izin, isolasi perusahaan, log, laporan, rute JSON-RPC (daftar putih), bundel aset (SCSS terkompilasi, templat XML ada di bundel).
 
-**Belum diverifikasi — jujur:** perilaku UI Owl di peramban. Container tidak memiliki Chrome, jadi layar, penangkap keyboard-wedge, kamera, bunyi, dan dialog **belum pernah dijalankan**. Yang terbukti hanya: JS lolos pemeriksaan sintaks, templat & SCSS masuk bundel, dan seluruh logika server. Anggap UI sebagai *draf yang butuh uji manual*.
+**Sudah dijalankan di Chrome:** layar utama, daftar dan pencarian penerimaan, kode yang diketik, validasi, pemeriksaan mutu, dan karantina.
+
+**Belum diverifikasi:** pemindai sungguhan, kamera, bunyi, dan pemakaian di ponsel sungguhan.
 
 ### Checklist uji manual UI (peramban + pemindai/ponsel)
 1. Pasang modul; menu **Barcode** muncul untuk pengguna ber-grup; ikon "BC" hijau-tosca.

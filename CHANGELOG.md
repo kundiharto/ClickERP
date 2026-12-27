@@ -8,6 +8,9 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Baru**
 
+- `18.25 WIB` · **Pemeriksaan mutu diisi di layar pindai.** Saat **Validasi** diklik, pemeriksaan yang wajib langsung tampil di Barcode. Setelah terisi, validasinya berlanjut sendiri, dan barang yang gagal dikarantina dari situ juga. Belum dicoba dengan pemindai sungguhan. [Panduan](docs/barcode.md#pemeriksaan-mutu)
+- `18.25 WIB` · **Order yang terkena perubahan resep diputuskan dulu.** Sebelum ECO berlaku, order produksi dan pembelian yang masih terbuka tampil dalam satu daftar: lanjut dengan resep lama atau diperbarui. Yang sudah mulai tidak pernah diubah; pemegangnya mendapat tugas. Baru diuji dengan data contoh. [Panduan](docs/modul/manufaktur-mutu.md#perubahan-teknik-plm)
+- `18.25 WIB` · **Ramalan jadwal induk diusulkan dari penjualan.** Klik **Isi Usulan**, periksa rata-ratanya, lalu isi semua produk sekaligus. Angka yang Anda ketik tidak ditimpa, dan hasilnya bisa diurungkan. Musim dan promosi belum diperhitungkan. [Panduan](docs/modul/manufaktur-mutu.md#jadwal-induk-produksi)
 - `17.46 WIB` · **Perbaikan alat diminta langsung dari tiket.** Pelanggan, alat, nomor seri, keluhan, dan lampirannya ikut terbawa ke Gudang, dan garansinya mengikuti tanggal kirim. Hanya Manajer Layanan yang bisa mengubahnya, dengan alasan. Agen diberi tahu saat perbaikannya selesai. Baru diuji dengan data contoh. [Panduan](docs/modul/penjualan-layanan.md#perbaikan-dari-tiket)
 - `17.46 WIB` · **Uji banyak unit dalam satu tabel.** Pindai nomor serinya, ketik hasilnya, tekan Enter, lalu luluskan semua yang memenuhi batas sekaligus. Bisa juga hanya sebagian unit sebagai sampel. Titik kontrol lama tidak berubah sampai diatur. Belum dicoba dengan pemindai sungguhan. [Panduan](docs/modul/manufaktur-mutu.md#uji-per-nomor-seri)
 - `17.46 WIB` · **Kalibrasi alat standar diingatkan.** Alat acuan milik sendiri tampil di satu daftar beserta status kalibrasinya, dan petugasnya diingatkan sebelum waktunya. Memakai alat yang lewat jadwal memunculkan peringatan. [Panduan](docs/modul/manufaktur-mutu.md#kalibrasi-alat-standar)
@@ -38,6 +41,8 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Lebih baik**
 
+- `18.25 WIB` · **Semua peran bisa mengajukan cuti dan mencatat absensi sendiri.** Akun yang diimpor cukup diberi peran; haknya tidak perlu ditambahkan satu per satu. [Panduan](docs/IZIN_DAN_PERAN.md)
+- `18.25 WIB` · **Pengusul ECO tidak menyetujui usulannya sendiri** selama ada penyetuju lain. [Panduan](docs/modul/manufaktur-mutu.md#perubahan-teknik-plm)
 - `17.53 WIB` · **Prakiraan penjualan terisi dari penawaran.** Nilai dan tanggal peluang yang kosong diusulkan dari penawaran terakhirnya, lalu diisi dengan satu klik. Angka yang Anda isi sendiri tidak ditimpa, dan peluang yang tanggalnya lewat tampil di Pekerjaan Saya. [Panduan](docs/modul/penjualan-layanan.md#prakiraan-penjualan)
 - `17.53 WIB` · **Pekerjaan Saya tidak lagi gagal dibuka.** Sebelumnya halamannya bisa gagal bila ada tugas dan dokumen yang sama-sama tanpa tenggat. [Panduan](docs/kelola-kerja/README.md)
 - `17.46 WIB` · **Lembar kerja teknisi tinggal diketuk, dan laporannya PDF.** Isian angka, pilihan, dan tanggal diperiksa sebelum tugasnya selesai. Laporannya terlampir sendiri di tiket, dan agen mengirimnya lewat **Kirim Laporan Kerja**. Lembar kerja terkunci setelah tugasnya selesai. [Panduan](docs/modul/penjualan-layanan.md#layanan-lapangan)

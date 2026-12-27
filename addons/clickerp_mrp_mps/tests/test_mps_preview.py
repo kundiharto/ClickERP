@@ -13,6 +13,7 @@ class TestMpsPreview(TransactionCase):
         super().setUpClass()
         env = cls.env
         cls.Line = env['clickerp.mps.line']
+        cls.Line.search([]).active = False       # hanya jadwal buatan uji ini yang dihitung
         cls.wh = env['stock.warehouse'].search([('company_id', '=', env.company.id)], limit=1)
         manufacture = cls.wh.manufacture_pull_id.route_id
         manufacture.product_selectable = True

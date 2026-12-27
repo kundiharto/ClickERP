@@ -3,6 +3,7 @@ import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { standardActionServiceProps } from "@web/webclient/actions/action_plugin";
 import { ReplenishPreview } from "./preview";
+import { ForecastDialog } from "./forecast";
 
 const M = "clickerp.mps.line";
 const nf = new Intl.NumberFormat("id-ID", { maximumFractionDigits: 2 });
@@ -46,6 +47,12 @@ export class MasterSchedule extends Component {
             this.state.loading = false;
         }
     }
+    forecastValue(row) {
+        return row.forecast || row.source === "manual" ? this.fmt(row.forecast) : "";
+    }
+    forecastTitle(row) {
+        return { manual: "Diisi sendiri; tidak ditimpa usulan", average: "Usulan dari rata-rata penjualan; ketik untuk mengganti" }[row.source] || "";
+    }
     fail(e) {
         this.notification.add(e?.data?.message || e?.message || "Terjadi kesalahan.", { type: "danger" });
     }
@@ -69,7 +76,9 @@ export class MasterSchedule extends Component {
                 await this.orm.call(M, "mps_clear_manual", [[line.id], row.start]);
             } else {
                 const v = parseFloat(raw.replace(",", "."));
-                await this.orm.call(M, "mps_set", [[line.id], row.start, field, Number.isNaN(v) ? 0 : v]);
+                // peramalan yang dikosongkan boleh diisi usulan lagi; nol yang diketik tetap nol
+                const empty = field === "forecast_qty" && raw === "" ? null : 0;
+                await this.orm.call(M, "mps_set", [[line.id], row.start, field, Number.isNaN(v) ? empty : v]);
             }
             await this.load();
         } catch (e) {
@@ -99,6 +108,27 @@ export class MasterSchedule extends Component {
         } finally {
             this.state.busy = false;
         }
+    }
+    /** Usulan peramalan dari rata-rata penjualan; angka yang diketik orang tidak ditimpa. */
+    suggest() {
+        const range = { date_from: this.dateFrom, count: this.state.count, period: this.state.period };
+        this.dialog.add(ForecastDialog, {
+            period: this.state.period,
+            load: (history) => this.orm.call(M, "mps_forecast_preview", [], { ...range, history }),
+            submit: (ids, history) => this.orm.call(M, "mps_forecast_fill", [ids], { ...range, history }),
+            done: async (ids, result) => {
+                this.notification.add(`Peramalan ${result.products} produk terisi.`, {
+                    type: "success",
+                    autocloseDelay: 20000,      // sempat melihat hasilnya dulu sebelum memutuskan mengurungkan
+                    buttons: [{ name: "Urungkan", onClick: () => this.clearSuggested(ids, range) }],
+                });
+                await this.load();
+            },
+        });
+    }
+    async clearSuggested(ids, range) {
+        await this.orm.call(M, "mps_forecast_clear", [ids], range);
+        await this.load();
     }
     async replenished(run) {
         this.notification.add(`${run.name}: ${run.count} pasokan dibuat.`, {

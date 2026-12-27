@@ -25,12 +25,19 @@
         <field name="comment">Membaca penjualan, pembelian, stok, produksi, tiket, dan slip gaji tanpa bisa mengubahnya.</field>
     </record>
 
+    <!-- Dibawa setiap peran, supaya akun yang diimpor atau dibuat dengan kolom peran tetap bisa mengajukan cuti dan absen. -->
+    <record id="group_employee_self" model="res.groups">
+        <field name="name">Karyawan: cuti dan absensi milik sendiri</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user')), (4, ref('hr_holidays.group_hr_holidays_employee')), (4, ref('hr_attendance.group_hr_attendance_own'))]"/>
+        <field name="comment">Mengajukan cuti dan mencatat absen sendiri. Jam absen yang sudah tercatat tetap diubah lewat Koreksi Absensi.</field>
+    </record>
+
     <!-- Penjualan & Pemasaran -->
     <record id="role_sales" model="res.groups">
         <field name="name">Staf Penjualan &amp; Pemasaran</field>
         <field name="sequence">10</field>
         <field name="privilege_id" ref="privilege_roles"/>
-        <field name="implied_ids" eval="[(4, ref('base.group_user')), (4, ref('base.group_partner_manager')),
+        <field name="implied_ids" eval="[(4, ref('group_employee_self')), (4, ref('base.group_partner_manager')),
             (4, ref('sales_team.group_sale_salesman_all_leads')), (4, ref('clickerp_marketing_automation.group_marketing_automation_user')),
             (4, ref('mass_mailing.group_mass_mailing_user')), (4, ref('clickerp_sign.group_sign_user')),
             (4, ref('clickerp_appointment.group_appointment_user')), (4, ref('clickerp_subscriptions.group_subscription_user')),
@@ -66,7 +73,7 @@
         <field name="name">Staf Pembelian</field>
         <field name="sequence">20</field>
         <field name="privilege_id" ref="privilege_roles"/>
-        <field name="implied_ids" eval="[(4, ref('base.group_user')), (4, ref('base.group_partner_manager')),
+        <field name="implied_ids" eval="[(4, ref('group_employee_self')), (4, ref('base.group_partner_manager')),
             (4, ref('purchase.group_purchase_user')), (4, ref('clickerp_pi_core.group_pi_purchasing')),
             (3, ref('stock.group_stock_user')), (3, ref('clickerp_barcode.group_barcode_user'))]"/>
     </record>
@@ -74,7 +81,7 @@
         <field name="name">Staf Gudang</field>
         <field name="sequence">22</field>
         <field name="privilege_id" ref="privilege_roles"/>
-        <field name="implied_ids" eval="[(4, ref('base.group_user')), (4, ref('stock.group_stock_user')), (4, ref('clickerp_barcode.group_barcode_user'))]"/>
+        <field name="implied_ids" eval="[(4, ref('group_employee_self')), (4, ref('stock.group_stock_user')), (4, ref('clickerp_barcode.group_barcode_user'))]"/>
     </record>
     <record id="role_supply_manager" model="res.groups">
         <field name="name">Manajer Pembelian &amp; Gudang</field>
@@ -89,7 +96,7 @@
         <field name="name">Akuntan</field>
         <field name="sequence">30</field>
         <field name="privilege_id" ref="privilege_roles"/>
-        <field name="implied_ids" eval="[(4, ref('base.group_user')), (4, ref('base.group_partner_manager')),
+        <field name="implied_ids" eval="[(4, ref('group_employee_self')), (4, ref('base.group_partner_manager')),
             (4, ref('account.group_account_user')), (4, ref('base.group_allow_export')), (4, ref('clickerp_sign.group_sign_user')),
             (4, ref('clickerp_l10n_id_tax.group_tax_user')),
             (4, ref('clickerp_pi_core.group_pi_finance'))]"/>
@@ -108,7 +115,7 @@
         <field name="name">Supervisor Produksi</field>
         <field name="sequence">40</field>
         <field name="privilege_id" ref="privilege_roles"/>
-        <field name="implied_ids" eval="[(4, ref('base.group_user')), (4, ref('mrp.group_mrp_user')), (4, ref('stock.group_stock_user')),
+        <field name="implied_ids" eval="[(4, ref('group_employee_self')), (4, ref('mrp.group_mrp_user')), (4, ref('stock.group_stock_user')),
             (4, ref('clickerp_quality.group_quality_user')), (4, ref('clickerp_planning.group_planning_user')),
             (4, ref('clickerp_barcode.group_barcode_user'))]"/>
     </record>
@@ -125,7 +132,7 @@
         <field name="name">Staf SDM</field>
         <field name="sequence">50</field>
         <field name="privilege_id" ref="privilege_roles"/>
-        <field name="implied_ids" eval="[(4, ref('base.group_user')), (4, ref('hr.group_hr_user')), (4, ref('hr_holidays.group_hr_holidays_user')), (4, ref('hr_attendance.group_hr_attendance_user')),
+        <field name="implied_ids" eval="[(4, ref('group_employee_self')), (4, ref('hr.group_hr_user')), (4, ref('hr_holidays.group_hr_holidays_user')), (4, ref('hr_attendance.group_hr_attendance_user')),
             (4, ref('clickerp_payroll.group_payroll_user')), (4, ref('clickerp_appraisals.group_appraisal_user')),
             (4, ref('clickerp_performance.group_kpi_capacity')), (4, ref('clickerp_performance.group_kpi_calendars')),
             (4, ref('clickerp_planning.group_planning_user')), (4, ref('clickerp_sign.group_sign_user'))]"/>
@@ -147,7 +154,7 @@
         <field name="name">Direktur atau Pemilik</field>
         <field name="sequence">58</field>
         <field name="privilege_id" ref="privilege_roles"/>
-        <field name="implied_ids" eval="[(4, ref('clickerp_help.group_help_manager')), (4, ref('base.group_user')), (4, ref('clickerp_performance.group_kpi_org')), (4, ref('clickerp_performance.group_kpi_policies')),
+        <field name="implied_ids" eval="[(4, ref('clickerp_help.group_help_manager')), (4, ref('group_employee_self')), (4, ref('clickerp_performance.group_kpi_org')), (4, ref('clickerp_performance.group_kpi_policies')),
             (4, ref('clickerp_performance.group_kpi_adjustments')), (4, ref('clickerp_insights.group_insight_admin')),
             (4, ref('group_business_view')), (4, ref('account.group_account_readonly')), (4, ref('clickerp_pi_core.group_pi_cost')),
             (4, ref('clickerp_pi_measure.group_pi_self_verify')), (4, ref('clickerp_sign.group_sign_user')),
@@ -159,7 +166,7 @@
         <field name="name">Agen Layanan Pelanggan</field>
         <field name="sequence">60</field>
         <field name="privilege_id" ref="privilege_roles"/>
-        <field name="implied_ids" eval="[(4, ref('base.group_user')), (4, ref('base.group_partner_manager')),
+        <field name="implied_ids" eval="[(4, ref('group_employee_self')), (4, ref('base.group_partner_manager')),
             (4, ref('clickerp_helpdesk.group_helpdesk_user')), (4, ref('project.group_project_user')),
             (4, ref('clickerp_planning.group_planning_user')), (4, ref('clickerp_appointment.group_appointment_user')),
             (4, ref('clickerp_wa_hub.group_cs_summary'))]"/>

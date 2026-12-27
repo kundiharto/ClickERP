@@ -36,7 +36,7 @@ Jangan menekan **Validasi** pada penerimaan yang bukan milik latihan Anda, karen
 - **Backorder adalah penerimaan tersendiri.** Saat sisanya datang, buka penerimaan itu, bukan membuat yang baru.
 - **Memilih Tidak Backorder menghentikan penantian.** Sisanya tidak akan muncul lagi di daftar Gudang.
 - **Lewat pemindai barcode hasilnya sama.** Pilihannya bernama **Buat backorder** dan **Tanpa backorder**. Caranya ada di [Terima kiriman pemasok dengan memindai barcode](/help/GDG-L1-01).
-- **Pemeriksaan mutu wajib tetap harus diisi dulu**, walaupun yang datang hanya sebagian. Caranya ada di [Periksa alat datang sebelum masuk stok](/help/QCK-L1-01).
+- **Pemeriksaan mutu wajib tetap harus diisi dulu**, walaupun yang datang hanya sebagian. Di Barcode, isiannya terbuka sendiri saat **Validasi** diklik. Caranya ada di [Periksa alat datang sebelum masuk stok](/help/QCK-L1-01).
 
 ## 6. Jebakan Umum & Rencana Darurat (Fallback)
 

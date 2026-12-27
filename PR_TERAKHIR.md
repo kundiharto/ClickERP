@@ -1,3 +1,14 @@
+# PR_TERAKHIR — Mutu di layar pindai, order terdampak ECO, dan usulan ramalan
+
+- **Pemeriksaan mutu di Barcode (`clickerp_barcode_quality`, baru).** Terpasang sendiri bila Barcode dan Mutu ada. **Validasi** membuka pemeriksaan wajib yang belum diisi, lalu berlanjut sendiri. Karantina dan **Lepas walau gagal** memakai aturan yang sama dengan halaman Mutu.
+- **Order terdampak ECO (`clickerp_plm`).** Order produksi dan pembelian yang masih terbuka diputuskan sebelum perubahan berlaku, termasuk ECO berjadwal. Hanya order yang belum mulai yang diperbarui; yang lain mendapat tugas. ECO yang sudah diterapkan sebelumnya tidak berubah.
+- **Usulan ramalan (`clickerp_mrp_mps`).** **Isi Usulan** merata-rata barang yang terkirim dikurangi retur. Angka yang sudah ada dianggap diketik orang, jadi tidak ditimpa.
+- **Perubahan hak (`clickerp_roles`).** Semua peran memuat hak cuti dan absensi milik sendiri. Pengusul ECO tidak menyetujui usulannya sendiri selama ada penyetuju lain.
+- **Hasil tes:** 823 tes modul terkait dan peran dijalankan di database bersih. Dua yang gagal karena paket ini sudah diperbaiki dan lulus saat diulang. Lima lainnya hanya gagal di database itu dan lulus di salinan data simulasi: empat karena modul situs web, alamat, dan penjaga duplikat tidak terpasang atau mata uangnya dolar, dan satu tentang pecahan jam lembur yang juga gagal di versi sebelumnya. Di salinan data itu, satu tes tagihan gagal karena jurnalnya belum punya akun bawaan; tes itu lulus di database bersih.
+- **Dicoba di layar** di salinan data simulasi: penerimaan lima unit dengan dua gagal sampai karantina, dua ECO dengan order draf, terkonfirmasi, dan yang sudah mulai, serta 12 produk jadwal induk. Rata-rata tiga produk dicocokkan dengan hitungan terpisah dan sama. Dari situ ketahuan tombol **Urungkan** terlalu cepat hilang, dan sudah diperpanjang.
+- **Belum diuji:** pemindai dan kamera sungguhan, serta lebih dari satu perusahaan.
+- **Pemasangan:** cadangkan database, lalu `-i clickerp_barcode_quality -u clickerp_barcode,clickerp_plm,clickerp_mrp_mps,clickerp_roles,clickerp_help`, dan mulai ulang server.
+
 # PR_TERAKHIR — Prakiraan penjualan dari penawaran
 
 - **Isi dari Penawaran (`clickerp_pi_inquiry`)** di Prakiraan mengusulkan nilai dan Perkiraan Penutupan yang kosong, lalu mengisinya sekaligus. Nilainya dari penawaran terakhir yang dikirim, sebelum pajak; tanggalnya dari masa berlakunya.

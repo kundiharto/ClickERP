@@ -30,7 +30,7 @@ Penjualan sebenarnya sudah tahu sejak bulan lalu. Angkanya hanya ada di percakap
 **Manajer Produksi**
 
 2. Klik **Atur Produk** bila ada produk baru. Isi **Stok Pengaman**, dan **Minimum Replenish** bila pemasoknya punya jumlah minimum.
-3. Minta perkiraan permintaan dari Penjualan, lalu isi di baris **Peramalan** per minggu.
+3. Klik **Isi Usulan**. Pilih berapa minggu ke belakang yang dirata-rata, periksa angkanya, lalu klik **Isi … Produk**. Setelah itu tanyakan ke Penjualan apa yang akan berbeda, misalnya proyek besar, dan ketik angkanya di baris **Peramalan**.
 4. Baca **Stok akhir**. Angka merah berarti stoknya di bawah stok pengaman.
 5. Klik **Replenish Semua**. Di **Tinjau Sebelum Dibuat**, periksa jumlah, jenis pasokan, dan pemasoknya. Yang tercentang dari awal adalah periode terdekat dan semua yang **Pesan Paling Lambat**-nya jatuh di periode ini atau sudah lewat. Barang yang kekurangannya tertutup kiriman menyusul tidak dicentang; centang bila tidak bisa menunggu.
 6. Baca baris yang bertanda merah **lewat … hari**. Barangnya tidak akan sampai pada waktunya dengan pemasok itu, dan perkiraan datangnya tertulis di bawahnya. Cari pemasok lain, atau kabari Penjualan dengan tanggal itu. Lalu klik **Buat … Pasokan**.
@@ -55,7 +55,8 @@ Penjualan sebenarnya sudah tahu sejak bulan lalu. Angkanya hanya ada di percakap
 - **Isi paket dihitung sendiri** bila isinya juga terdaftar di jadwal induk. Yang tidak terdaftar tidak dihitung.
 - **Pesan Paling Lambat dihitung mundur** dari tanggal kebutuhan: waktu kirim pemasok yang akan dipakai, ditambah hari persiapan pembelian. Barang produksi memakai waktu produksi dan hari persiapan bahannya.
 - **Tidak ada yang dibuat sebelum pratinjaunya disetujui.** Bila angkanya berubah sejak pratinjau dibuka, pembuatannya ditolak.
-- **Ramalan diisi orang,** belum dihitung dari penjualan yang lalu.
+- **Usulan ramalan adalah rata-rata barang yang terkirim** ke pelanggan, dikurangi retur. Periode berjalan dikurangi yang sudah terkirim. Usulannya tidak mengenal musim, promosi, atau proyek besar.
+- **Angka yang Anda ketik tidak ditimpa usulan,** termasuk nol. Kotak bergaris putus-putus berisi usulan, dan bisa diisi ulang kapan saja.
 - **Hanya Manajer Produksi yang bisa menambah produk** ke jadwal induk.
 
 ## 6. Jebakan Umum & Rencana Darurat (Fallback)
@@ -65,6 +66,8 @@ Penjualan sebenarnya sudah tahu sejak bulan lalu. Angkanya hanya ada di percakap
 | "Belum ada pemasok pada produknya" | Produknya dibeli, tetapi pemasoknya kosong | Minta Pembelian mengisinya, lalu buka lagi pratinjaunya |
 | "Belum ada daftar bahan (BoM)" | Resepnya belum dibuat | Buat resepnya dulu |
 | "Angkanya sudah berubah sejak pratinjau dibuka" | Pasokannya baru saja dibuat orang lain | Tutup, lalu buka lagi pratinjaunya |
+| Usulannya terlalu besar atau terlalu kecil | Ada pesanan besar yang tidak berulang, atau penjualannya sedang berubah | Klik **Urungkan**, lalu pilih rentang yang lain. Bisa juga ketik angkanya sendiri |
+| Produknya tidak punya usulan | Belum ada yang terkirim pada rentang itu | Isi **Peramalan** sendiri |
 | Salah membuat pasokan | Jumlah atau minggunya keliru | Buka **Riwayat Replenish**, pilih nomornya, lalu klik **Batalkan yang Belum Berjalan** |
 | **Stok akhir** merah, tetapi tidak ada yang bisa dibuat | Pasokannya sudah dipesan, tetapi datangnya setelah dibutuhkan | Tagih pemasoknya, atau isi angka lebih besar di baris **Replenish** bila memang perlu pengganti |
 | Barisnya bertanda merah **lewat … hari** | Waktu kirim pemasoknya lebih lama dari sisa waktunya | Cari pemasok lain, atau kabari Penjualan hari itu juga |

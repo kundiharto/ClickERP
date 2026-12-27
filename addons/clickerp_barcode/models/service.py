@@ -808,11 +808,7 @@ class ClickerpBarcodeService(models.AbstractModel):
                 raise UserError(env._('MO sudah selesai.'))
             if not doc.qty_producing:
                 doc.qty_producing = doc.product_qty
-            res = doc.button_mark_done()
-            if isinstance(res, dict):
-                return self._res('warning', env._('MO butuh keputusan tambahan (mis. sisa/backorder); selesaikan di form MO.'),
-                                 redirect={'type': 'form', 'model': doc._name, 'id': doc.id}, data=self._data(doc))
-            return self._res('ok', env._('%s diselesaikan.', doc.name), done=True, data=self._data(doc))
+            return self._after_validate(doc, self.env['stock.picking'], doc.button_mark_done())
         picks = self._pickings(doc).filtered(lambda p: p.state not in ('done', 'cancel'))
         if not picks:
             raise UserError(env._('Tidak ada operasi yang dapat divalidasi.'))
@@ -825,6 +821,17 @@ class ClickerpBarcodeService(models.AbstractModel):
             raise UserError(env._('Pilihan backorder tidak dikenal.'))
         with env.cr.savepoint():
             res = picks.with_context(**ctx).button_validate()
+        return self._after_validate(doc, picks, res)
+
+    @api.model
+    def _after_validate(self, doc, picks, res):
+        """Hasil validasi untuk layar pindai. Modul lain menambahkan jendelanya sendiri di sini supaya petugas tidak perlu pindah layar."""
+        env = self.env
+        if doc._name == 'mrp.production':
+            if isinstance(res, dict):
+                return self._res('warning', env._('MO butuh keputusan tambahan (mis. sisa/backorder); selesaikan di form MO.'),
+                                 redirect={'type': 'form', 'model': doc._name, 'id': doc.id}, data=self._data(doc))
+            return self._res('ok', env._('%s diselesaikan.', doc.name), done=True, data=self._data(doc))
         if isinstance(res, dict):
             wiz = res.get('res_model')
             if wiz == 'stock.backorder.confirmation':

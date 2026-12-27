@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="clickerp_mrp_mps.ForecastDialog">
+        <Dialog title="'Isi Usulan Peramalan'" size="'lg'">
+            <div class="d-flex align-items-center gap-2 mb-2">
+                <label for="mps_history" class="mb-0">Rata-rata penjualan dari</label>
+                <select id="mps_history" class="form-select w-auto" t-att-disabled="this.state.busy" t-on-change="(ev) => this.setHistory(ev)">
+                    <option t-foreach="this.choices" t-as="c" t-key="c[0]" t-att-value="c[0]" t-att-selected="c[0] === this.state.history" t-out="c[1]"/>
+                </select>
+                <span>terakhir</span>
+            </div>
+            <p class="text-muted mb-3">Dihitung dari barang yang sudah terkirim ke pelanggan, dikurangi retur. Angka yang Anda ketik sendiri tidak ditimpa. Periode berjalan dikurangi yang sudah terkirim.</p>
+            <div t-if="this.state.error" class="alert alert-danger" role="alert" t-out="this.state.error"/>
+            <table class="table table-sm align-middle mps_preview">
+                <thead>
+                    <tr class="small text-muted"><th/><th>Produk</th><th class="text-end">Terkirim</th><th class="text-end">Usulan per <t t-out="this.unit"/></th><th>Diisi</th></tr>
+                </thead>
+                <tbody>
+                    <tr t-foreach="this.state.rows" t-as="row" t-key="row.line_id" t-att-class="{'text-muted': row.problem}">
+                        <td><input type="checkbox" class="form-check-input" t-att-aria-label="'Pilih ' + row.product" t-att-disabled="row.problem ? true : false" t-att-checked="row.pick" t-on-change="() => row.pick = !row.pick"/></td>
+                        <td><t t-out="row.product"/><div class="small text-muted" t-out="row.warehouse"/></td>
+                        <td class="text-end text-nowrap"><t t-out="this.fmt(row.sold)"/> <t t-out="row.uom"/><div t-if="row.periods" class="small text-muted">dalam <t t-out="row.periods"/> <t t-out="this.unit"/></div></td>
+                        <td class="text-end" t-out="this.fmt(row.average)"/>
+                        <td><t t-if="row.problem" t-out="row.problem"/><t t-else=""><t t-out="row.fill"/> <t t-out="this.unit"/><div t-if="row.kept" class="small text-muted"><t t-out="row.kept"/> diisi sendiri, tetap</div></t></td>
+                    </tr>
+                </tbody>
+            </table>
+            <t t-set-slot="footer">
+                <button type="button" class="btn btn-primary" t-att-disabled="this.state.busy or !this.picked.length" t-on-click="() => this.confirm()">Isi <t t-out="this.picked.length"/> Produk</button>
+                <button type="button" class="btn btn-secondary" t-on-click="() => this.props.close()">Batal</button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

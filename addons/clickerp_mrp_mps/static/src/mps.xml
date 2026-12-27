@@ -14,6 +14,7 @@
                 </div>
                 <button class="btn btn-sm btn-outline-secondary" t-on-click="this.history">Riwayat Replenish</button>
                 <button class="btn btn-sm btn-outline-secondary" t-on-click="this.configure">Atur Produk</button>
+                <button t-if="this.state.data and this.state.data.lines.length" class="btn btn-sm btn-outline-primary" t-on-click="() => this.suggest()">Isi Usulan</button>
                 <button class="btn btn-sm btn-primary" t-att-disabled="this.state.busy" t-on-click="() => this.replenish(null)">Replenish Semua</button>
             </div>
             <div class="mps_body">
@@ -41,7 +42,7 @@
                                         <div class="mt-1"><button class="btn btn-sm btn-outline-primary" t-att-disabled="this.state.busy" t-on-click="() => this.replenishLine(line)">Replenish</button></div>
                                     </td>
                                     <td class="mps_rowlabel">Peramalan</td>
-                                    <td t-foreach="line.rows" t-as="r" t-key="r.start" class="mps_edit"><input class="mps_input" t-att-value="r.forecast || ''" t-on-change="(ev) => this.save(line, r, 'forecast_qty', ev)"/></td>
+                                    <td t-foreach="line.rows" t-as="r" t-key="r.start" class="mps_edit"><input class="mps_input" t-att-class="{'mps_auto': r.source === 'average'}" t-att-value="this.forecastValue(r)" t-att-title="this.forecastTitle(r)" t-on-change="(ev) => this.save(line, r, 'forecast_qty', ev)"/></td>
                                 </tr>
                                 <tr><td class="mps_rowlabel">Permintaan aktual</td><td t-foreach="line.rows" t-as="r" t-key="r.start" class="text-end"><t t-out="this.fmt(r.actual)"/><button t-if="r.late_actual" type="button" class="btn btn-link mps_late" title="Buka pengiriman yang tanggalnya sudah lewat" t-on-click="() => this.openOverdue(line, false)"><t t-out="this.fmt(r.late_actual)"/> lewat tanggal</button></td></tr>
                                 <tr><td class="mps_rowlabel">Kebutuhan tidak langsung</td><td t-foreach="line.rows" t-as="r" t-key="r.start" class="text-end" t-out="this.fmt(r.indirect)"/></tr>
