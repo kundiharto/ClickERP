@@ -38,8 +38,11 @@ class DocumentsCentralization(models.Model):
         if not label:
             return folder
         Folder = self.env['clickerp.documents.folder'].sudo()
-        sub = Folder.search([('parent_id', '=', folder.id), ('name', '=', str(label))], limit=1)
-        return sub or Folder.create({'name': str(label), 'parent_id': folder.id, 'access_internal': 'inherit'})
+        # Hanya sub-folder buatan sistem, dan pemiliknya pemilik folder induk: pemilik folder bisa membaca seluruh isinya,
+        # jadi pengunggah pertama atau pembuat folder bernama sama tidak boleh menjadi pemiliknya.
+        sub = Folder.search([('parent_id', '=', folder.id), ('name', '=', str(label)), ('auto_created', '=', True)], limit=1)
+        return sub or Folder.create({'name': str(label), 'parent_id': folder.id, 'access_internal': 'inherit', 'auto_created': True,
+                                     'owner_id': folder.sudo().owner_id.id})
 
 
 class IrAttachment(models.Model):
@@ -70,7 +73,7 @@ class IrAttachment(models.Model):
                 'name': att.name, 'datas': base64.b64encode(att.raw or b'').decode(),
                 'folder_id': rule._target_folder(record).id,
                 'res_model': att.res_model, 'res_id': att.res_id,
-                'source_attachment_id': att.id, 'owner_id': att.create_uid.id or self.env.uid,
+                'follow_source': True, 'source_attachment_id': att.id, 'owner_id': att.create_uid.id or self.env.uid,
             })
 
     def unlink(self):

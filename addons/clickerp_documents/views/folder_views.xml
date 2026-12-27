@@ -33,9 +33,12 @@
                     </group>
                     <notebook>
                         <page string="Berbagi &amp; Akses" name="sharing">
+                            <p class="text-muted">Isi <b>Hanya untuk Peran</b> agar folder ini dan sub-foldernya hanya terbuka untuk peran itu. Orang lain bisa ditambahkan satu per satu di daftar bawah. Salinan lampiran transaksi selalu mengikuti izin data asalnya.</p>
                             <group>
                                 <group>
                                     <field name="access_internal"/>
+                                    <field name="group_ids" widget="many2many_tags" options="{'no_create': True}" placeholder="Kosong = ikut folder induk" invisible="access_internal == 'none' or section == 'drive'"/>
+                                    <field name="effective_group_ids" widget="many2many_tags" invisible="group_ids or not effective_group_ids"/>
                                     <field name="effective_internal"/>
                                     <field name="link_access"/>
                                     <field name="share_url" widget="CopyClipboardChar" invisible="not share_url"/>

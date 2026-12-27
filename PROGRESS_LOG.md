@@ -256,6 +256,13 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - **Migrasi:** satu kolom baru (`paid_with_id`), tanpa skrip.
 - **Pelajaran:** field hitung di jendela yang belum tersimpan menerima rekaman sementara; gabungannya dengan hasil pencarian terhitung dua kali, jadi pakai `_origin` dan uji lewat `Form`. Status penerimaan dihitung ulang saat ada pembuangan, jadi jangan dijadikan syarat.
 
+## 2026-12-27 — Salinan lampiran mengikuti izin data asalnya (FRIC-DOC-02), branch `fix/berkas-sdm`
+
+- **Salinan ✅** Dibaca, diubah, dan diunduh hanya oleh orang yang boleh membuka data asalnya. Pengunggah tidak mendapat hak tambahan, dan sub-folder otomatis tidak lagi menjadi miliknya.
+- **Folder ✅** Isian **Hanya untuk Peran**, turun ke sub-folder. Folder SDM, Keuangan, dan Legal dibatasi sejak awal. Pemilik, pembatas peran, dan tautan berbagi hanya diubah pemilik, editor bernama, atau Administrator Dokumen; tautan folder tidak menyertakan salinan lampiran.
+- **Migrasi:** salinan lama ditandai, termasuk yang ada di Sampah. Folder yang aksesnya sudah diatur sendiri tidak diubah.
+- **Pelajaran:** menyalin data berarti ikut menyalin izinnya. Kolom pemilik juga pintu akses: folder otomatis yang dimiliki pengunggah pertama membuka semua berkas berikutnya. Kolom hitung yang bisa dicari membuat satu aturan akses berlaku sama untuk pencarian, pembacaan langsung, dan unduhan.
+
 ## 2026-12-26 — PPN dobel kredit, rekening bank kosong, dan alamat proyek (FRIC-TAX-03, FRIC-BANK-05, FRIC-KTK-02), branch `fix/ppn-rekening-alamat`
 
 - **Kode ✅** `clickerp_l10n_id_tax` 20.0.0.3.0, `clickerp_payment_batch` 20.0.0.3.0, `clickerp_address` 20.0.0.2.0, `clickerp_order_confirm` 20.0.0.1.1, `clickerp_roles` 20.0.0.15.4. Tiga panduan ikut diperbarui.

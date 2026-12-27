@@ -36,7 +36,13 @@ class DocumentFolder(models.Model):
     is_drive_root = fields.Boolean('Akar Drive Saya', default=False, readonly=True)
     access_internal = fields.Selection(
         [('inherit', 'Ikuti Folder Induk')] + ACCESS, 'Akses Pengguna Internal', default='inherit', required=True)
-    effective_internal = fields.Selection(ACCESS, compute='_compute_effective_internal', store=True, recursive=True)
+    effective_internal = fields.Selection(ACCESS, string='Akses yang Berlaku', compute='_compute_effective_internal', store=True, recursive=True)
+    group_ids = fields.Many2many('res.groups', 'clickerp_doc_folder_group_rel', 'folder_id', 'group_id', string='Hanya untuk Peran',
+                                 help='Akses Pengguna Internal hanya berlaku bagi pemegang peran ini. Kosong = mengikuti folder induk, atau semua '
+                                      'pengguna internal. Orang di daftar Izin tetap bisa membuka.')
+    effective_group_ids = fields.Many2many('res.groups', 'clickerp_doc_folder_eff_group_rel', 'folder_id', 'group_id', compute='_compute_effective_group_ids',
+                                           store=True, recursive=True, string='Peran yang Berlaku')
+    auto_created = fields.Boolean('Dibuat Sentralisasi File', readonly=True, copy=False)
     link_access = fields.Selection([('none', 'Tidak Ada'), ('view', 'Penampil')], 'Akses Lewat Tautan',
                                    default='none', required=True)
     access_token = fields.Char(copy=False, default=lambda s: uuid.uuid4().hex, index=True)
@@ -76,6 +82,18 @@ class DocumentFolder(models.Model):
             else:
                 rec.effective_internal = rec.parent_id.effective_internal or 'view'
 
+    @api.depends('group_ids', 'parent_id.effective_group_ids')
+    def _compute_effective_group_ids(self):
+        for rec in self:
+            rec.effective_group_ids = rec.group_ids or rec.parent_id.effective_group_ids
+
+    def _internal_can_edit(self):
+        """Apakah pengguna saat ini boleh mengedit isi folder lewat akses internal. Pembatas peran tidak berlaku bagi Administrator Dokumen."""
+        self.ensure_one()
+        folder = self.sudo()
+        return folder.effective_internal == 'edit' and (
+            not folder.effective_group_ids or self.env.user.has_group('clickerp_documents.group_documents_manager') or bool(folder.effective_group_ids & self.env.user.all_group_ids))
+
     @api.depends('owner_id', 'parent_id.viewer_ids', 'parent_id.editor_ids', 'permission_ids.role',
                  'permission_ids.partner_id.user_ids')
     def _compute_users(self):
@@ -111,6 +129,8 @@ class DocumentFolder(models.Model):
     # ------------------------------------------------------------------ CRUD
     @api.model_create_multi
     def create(self, vals_list):
+        if not self.env.su:
+            vals_list = [{k: v for k, v in vals.items() if k != 'auto_created'} for vals in vals_list]
         for vals in vals_list:
             parent = self.browse(vals['parent_id']) if vals.get('parent_id') else self.browse()
             if parent and parent.section == 'drive' and not self.env.su:
@@ -118,7 +138,21 @@ class DocumentFolder(models.Model):
                     raise AccessError(self.env._('Anda tidak dapat membuat folder di Drive milik pengguna lain.'))
         return super().create(vals_list)
 
+    def _check_access_change(self, vals):
+        """Hak mengedit isi folder bukan hak mengubah siapa yang boleh membukanya: aturannya sama dengan daftar Izin."""
+        if self.env.su or self.env.user.has_group('clickerp_documents.group_documents_manager'):
+            return
+        if 'auto_created' in vals:
+            raise AccessError(self.env._('Tanda folder otomatis hanya diisi oleh sistem.'))
+        guarded = bool({'owner_id', 'access_internal', 'group_ids', 'link_access'} & set(vals))
+        for rec in self.filtered(lambda f: self.env.user not in f.editor_ids):
+            # Pemilik folder induk ikut membaca isinya, jadi memindahkan folder berisi salinan lampiran juga membuka aksesnya.
+            if guarded or ('parent_id' in vals and self.env['clickerp.documents.document'].sudo().with_context(active_test=False).search_count(
+                    [('folder_id', 'child_of', rec.id), ('follow_source', '=', True)], limit=1)):
+                raise AccessError(self.env._('Akses folder "%s" hanya bisa diubah oleh pemiliknya, editor di daftar Izin, atau Administrator Dokumen.', rec.name))
+
     def write(self, vals):
+        self._check_access_change(vals)
         if 'active' in vals:
             vals = dict(vals, trash_date=False if vals['active'] else fields.Datetime.now())
         if 'parent_id' in vals:
@@ -272,7 +306,7 @@ class DocumentFolder(models.Model):
                 continue
             vals = {}
             target = candidates.filtered(lambda f: f.id == item.get('folder_id'))
-            if target and (target.effective_internal == 'edit' or self.env.user in target.editor_ids):
+            if target and (target._internal_can_edit() or self.env.user in target.editor_ids):
                 vals['folder_id'] = target.id
             tag_ids = [tags[str(t).lower()].id for t in item.get('tags') or [] if str(t).lower() in tags]
             if tag_ids:

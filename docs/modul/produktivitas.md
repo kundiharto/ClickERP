@@ -22,7 +22,7 @@ Dokumen, tanda tangan, persetujuan, pengetahuan, dan jadwal tim di satu tempat.
 
 **Cara memakai**
 
-1. Susun folder dan tentukan siapa yang boleh membukanya.
+1. Susun folder dan tentukan siapa yang boleh membukanya di tab **Berbagi & Akses**. Isi **Hanya untuk Peran** agar folder dan sub-foldernya hanya terbuka untuk peran itu, atau tambahkan orang tertentu di **Izin**.
 2. Klik **Unggah**, atau **Unggah File** di daftar dokumen sebuah rekaman supaya berkasnya tertaut ke sana; berkas dapat dirapikan otomatis ke folder yang namanya disebut di nama berkas.
 3. Bagikan, kunci, atau minta berkas dari orang lain.
 
@@ -31,10 +31,15 @@ Dokumen, tanda tangan, persetujuan, pengetahuan, dan jadwal tim di satu tempat.
 - Versi, kunci, label, dan sampah
 - Tautan berbagi dan halaman portal
 - Gabung dan pisah PDF
-- Lampiran transaksi otomatis masuk ke folder (Sentralisasi File)
+- Lampiran transaksi otomatis masuk ke folder (Sentralisasi File). Salinannya hanya terbaca oleh orang yang boleh membuka data asalnya, atau yang ditambahkan di **Izin**
+- Akses folder hanya bisa diubah oleh pemiliknya, editor di daftar **Izin**, atau Administrator Dokumen. Tautan berbagi folder tidak menyertakan salinan lampiran
+- Sejak awal, folder SDM hanya untuk petugas SDM, Keuangan untuk bagian keuangan dan Direktur, dan Legal untuk Direktur
 
 **Batasan saat ini**
 
+- Lampiran yang dikirim lewat kotak pesan dan lampiran lama sebelum aturannya ada belum ikut tersalin ke folder.
+- Belum ada peran khusus bagian legal. Tambahkan orangnya di **Izin** folder Legal, atau perannya di **Hanya untuk Peran**.
+- Staf Pembelian membuka lampiran tagihan pemasok dari tagihannya, bukan dari folder Keuangan.
 - Area seret-lepas di daftar dokumen dan kata sandi pada tautan belum tersedia.
 
 ## Spreadsheet

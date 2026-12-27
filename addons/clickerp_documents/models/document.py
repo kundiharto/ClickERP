@@ -4,6 +4,7 @@ import uuid
 
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
+from odoo.fields import Domain
 
 from .folder import ACCESS
 
@@ -38,6 +39,9 @@ class Document(models.Model):
     res_model = fields.Char('Model Tertaut')
     res_id = fields.Many2oneReference('Rekaman Tertaut', model_field='res_model')
     linked_name = fields.Char(compute='_compute_linked_name')
+    follow_source = fields.Boolean('Ikut Izin Data Asal', readonly=True, index=True,
+                                   help='Salinan lampiran. Hanya terbaca oleh orang yang boleh membuka data asalnya atau yang ada di daftar Izin.')
+    source_readable = fields.Boolean('Data Asal Terbaca', compute='_compute_source_readable', search='_search_source_readable')
 
     # permintaan file
     request_to_id = fields.Many2one('res.users', 'Diminta Dari')
@@ -54,7 +58,7 @@ class Document(models.Model):
     # akses
     access_internal = fields.Selection([('inherit', 'Ikuti Folder')] + ACCESS, 'Akses Pengguna Internal',
                                        default='inherit', required=True)
-    effective_internal = fields.Selection(ACCESS, compute='_compute_effective_internal', store=True)
+    effective_internal = fields.Selection(ACCESS, string='Akses yang Berlaku', compute='_compute_effective_internal', store=True)
     link_access = fields.Selection([('none', 'Tidak Ada'), ('view', 'Penampil')], 'Akses Lewat Tautan',
                                    default='none', required=True)
     access_token = fields.Char(copy=False, default=lambda s: uuid.uuid4().hex, index=True)
@@ -112,12 +116,34 @@ class Document(models.Model):
             rec.effective_internal = rec.folder_id.effective_internal or 'view' \
                 if rec.access_internal == 'inherit' else rec.access_internal
 
+    @api.depends_context('uid')
+    @api.depends('res_model', 'res_id')
+    def _compute_source_readable(self):
+        """Memakai hak pengguna sendiri, juga saat dipanggil dari aturan akses yang berjalan sebagai sistem."""
+        self.source_readable = False
+        for model, docs in self.filtered('res_id').grouped('res_model').items():
+            if model in self.env and (Source := self.env(su=False)[model]).has_access('read'):
+                readable = set(Source.browse(docs.mapped('res_id')).exists()._filtered_access('read').ids)
+                for doc in docs:
+                    doc.source_readable = doc.res_id in readable
+
+    def _search_source_readable(self, operator, value):
+        if operator != 'in':
+            return NotImplemented
+        copies = self.sudo().with_context(active_test=False)._read_group([('follow_source', '=', True), ('res_id', '!=', False)], ['res_model'])
+        domains = []
+        for (model,) in copies:
+            if model in self.env and (Source := self.env(su=False)[model].with_context(active_test=False)).has_access('read'):
+                domains.append(Domain('res_model', '=', model) & Domain('res_id', 'in', Source._search([])))
+        return Domain.OR(domains)
+
     @api.depends('owner_id', 'folder_id.viewer_ids', 'folder_id.editor_ids', 'permission_ids.role',
-                 'permission_ids.partner_id.user_ids', 'access_internal')
+                 'permission_ids.partner_id.user_ids', 'access_internal', 'follow_source')
     def _compute_users(self):
         for rec in self:
-            editors = rec.owner_id | rec.folder_id.editor_ids
-            viewers = rec.owner_id | rec.folder_id.viewer_ids
+            owner = rec.owner_id if not rec.follow_source else rec.owner_id.browse()  # pernah mengunggah bukan izin membaca salinannya
+            editors = owner | rec.folder_id.editor_ids
+            viewers = owner | rec.folder_id.viewer_ids
             for perm in rec.permission_ids:
                 users = perm.partner_id.user_ids
                 viewers |= users
@@ -127,11 +153,14 @@ class Document(models.Model):
             rec.viewer_ids = viewers | editors
 
     @api.depends_context('uid')
-    @api.depends('editor_ids', 'effective_internal')
+    @api.depends('editor_ids', 'effective_internal', 'folder_id.effective_group_ids', 'follow_source')
     def _compute_can_edit(self):
         manager = self.env.user.has_group('clickerp_documents.group_documents_manager')
         for rec in self:
-            rec.can_edit = manager or rec.effective_internal == 'edit' or self.env.user in rec.editor_ids
+            groups = rec.folder_id.sudo().effective_group_ids
+            rec.can_edit = manager or self.env.user in rec.editor_ids or (
+                rec.effective_internal == 'edit' and (not groups or bool(groups & self.env.user.all_group_ids))
+                and (not rec.follow_source or rec.source_readable))
 
     @api.depends('link_access', 'access_token')
     def _compute_share_url(self):
@@ -169,7 +198,7 @@ class Document(models.Model):
         if not self.env.su and not self.env.user.has_group('clickerp_documents.group_documents_manager'):
             for folder in self.env['clickerp.documents.folder'].sudo().browse(
                     [v['folder_id'] for v in vals_list if v.get('folder_id')]):
-                if folder.effective_internal != 'edit' and self.env.user not in folder.editor_ids:
+                if not folder.with_env(self.env)._internal_can_edit() and self.env.user not in folder.editor_ids:
                     raise AccessError(self.env._('Anda tidak punya hak edit di folder "%s".', folder.name))
         for vals in vals_list:
             if vals.get('datas') and vals.get('type', 'binary') == 'binary' and not vals.get('name'):
@@ -187,6 +216,8 @@ class Document(models.Model):
     def write(self, vals):
         if 'active' in vals:
             vals = dict(vals, trash_date=False if vals['active'] else fields.Datetime.now())
+        if {'follow_source', 'res_model', 'res_id'} & set(vals) and not self.env.su and any(self.mapped('follow_source')):
+            raise AccessError(self.env._('Tautan salinan lampiran ke data asalnya tidak bisa diubah.'))
         locked_keys = {'name', 'datas', 'folder_id', 'url'} & set(vals)
         if locked_keys and not self.env.su:
             for rec in self:

@@ -1,11 +1,11 @@
 id,name,model_id,group_id/id,operation,domain
-access_folder_read,folder.read,clickerp.documents.folder,base.group_user,r,"['|', ('effective_internal', '!=', 'none'), ('viewer_ids', '=', user.id)]"
-access_folder_write,folder.write,clickerp.documents.folder,base.group_user,ud,"['|', ('effective_internal', '=', 'edit'), ('editor_ids', '=', user.id)]"
+access_folder_read,folder.read,clickerp.documents.folder,base.group_user,r,"['|', ('viewer_ids', '=', user.id), '&', ('effective_internal', '!=', 'none'), '|', ('effective_group_ids', '=', False), ('effective_group_ids', 'in', user.all_group_ids.ids)]"
+access_folder_write,folder.write,clickerp.documents.folder,base.group_user,ud,"['|', ('editor_ids', '=', user.id), '&', ('effective_internal', '=', 'edit'), '|', ('effective_group_ids', '=', False), ('effective_group_ids', 'in', user.all_group_ids.ids)]"
 access_folder_create,folder.create,clickerp.documents.folder,base.group_user,c,
 access_folder_portal,folder.portal,clickerp.documents.folder,base.group_portal,r,"[('viewer_ids', '=', user.id)]"
 access_folder_manager,folder.manager,clickerp.documents.folder,group_documents_manager,crud,
-access_doc_read,document.read,clickerp.documents.document,base.group_user,r,"['|', ('effective_internal', '!=', 'none'), ('viewer_ids', '=', user.id)]"
-access_doc_write,document.write,clickerp.documents.document,base.group_user,ud,"['|', ('effective_internal', '=', 'edit'), ('editor_ids', '=', user.id)]"
+access_doc_read,document.read,clickerp.documents.document,base.group_user,r,"['|', ('viewer_ids', '=', user.id), '&', '&', ('effective_internal', '!=', 'none'), '|', ('folder_id.effective_group_ids', '=', False), ('folder_id.effective_group_ids', 'in', user.all_group_ids.ids), '|', ('follow_source', '=', False), ('source_readable', '=', True)]"
+access_doc_write,document.write,clickerp.documents.document,base.group_user,ud,"['|', ('editor_ids', '=', user.id), '&', '&', ('effective_internal', '=', 'edit'), '|', ('folder_id.effective_group_ids', '=', False), ('folder_id.effective_group_ids', 'in', user.all_group_ids.ids), '|', ('follow_source', '=', False), ('source_readable', '=', True)]"
 access_doc_create,document.create,clickerp.documents.document,base.group_user,c,
 access_doc_portal,document.portal,clickerp.documents.document,base.group_portal,r,"[('viewer_ids', '=', user.id)]"
 access_doc_manager,document.manager,clickerp.documents.document,group_documents_manager,crud,

@@ -38,7 +38,7 @@ class DocumentsController(http.Controller):
         if folder:
             env = request.env(su=True)
             docs = env['clickerp.documents.document'].search([
-                ('folder_id', '=', folder.id), ('access_internal', '!=', 'none'), ('type', '!=', 'request')])
+                ('folder_id', '=', folder.id), ('access_internal', '!=', 'none'), ('type', '!=', 'request'), ('follow_source', '=', False)])
             rows = ''.join('<li><a href="/documents/share/%s/%s">%s</a></li>' % (
                 escape(token), d.id, escape(d.name)) for d in docs)
             body = '<html><head><meta charset="utf-8"><title>%s</title></head><body><h1>%s</h1><ul>%s</ul></body></html>' % (
@@ -53,7 +53,7 @@ class DocumentsController(http.Controller):
             raise NotFound()
         env = request.env(su=True)
         doc = env['clickerp.documents.document'].search([
-            ('id', '=', doc_id), ('folder_id', '=', folder.id), ('access_internal', '!=', 'none')], limit=1)
+            ('id', '=', doc_id), ('folder_id', '=', folder.id), ('access_internal', '!=', 'none'), ('follow_source', '=', False)], limit=1)
         if not doc:
             raise NotFound()
         return self._serve(doc)
@@ -61,7 +61,7 @@ class DocumentsController(http.Controller):
     @http.route('/documents/zip/<int:folder_id>', type='http', auth='user')
     def zip_folder(self, folder_id, **kw):
         folder = request.env['clickerp.documents.folder'].browse(folder_id).exists()
-        if not folder:
+        if not folder or not folder.has_access('read'):
             raise NotFound()
         docs = request.env['clickerp.documents.document'].search(
             [('folder_id', 'child_of', folder.id), ('type', '=', 'binary')])

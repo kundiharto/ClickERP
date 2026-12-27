@@ -1,3 +1,16 @@
+# PR_TERAKHIR — Salinan lampiran mengikuti izin data asalnya (`clickerp_documents`, `clickerp_roles`)
+
+Perbaikan keamanan. Lampiran karyawan, slip gaji, penilaian, dan transaksi disalin otomatis ke folder Dokumen, dan sebelumnya salinannya mengikuti izin folder, bukan izin data asalnya.
+
+- **Salinan lampiran** hanya terbaca oleh orang yang boleh membuka data asalnya, orang di daftar **Izin**, dan Administrator Dokumen. Berlaku untuk pencarian, pembacaan langsung, versi, unduhan, zip, dan duplikatnya.
+- **Mengunggah tidak memberi hak membaca.** Pengunggah pertama tidak lagi menjadi pemilik sub-folder otomatis.
+- **Hanya untuk Peran** membatasi folder beserta sub-foldernya. Sejak awal, SDM untuk petugas SDM, Keuangan untuk bagian keuangan dan Direktur, dan Legal untuk Direktur.
+- **Akses folder** (pemilik, akses, peran, tautan berbagi) hanya diubah oleh pemiliknya, editor di daftar Izin, atau Administrator Dokumen. Tautan berbagi folder tidak menyertakan salinan lampiran.
+- **Pembaruan:** salinan lama ikut ditandai, termasuk yang ada di Sampah. Folder yang aksesnya sudah Anda atur sendiri tidak diubah.
+- **Belum berubah:** lampiran lewat kotak pesan belum ikut tersalin, dan belum ada peran khusus bagian legal.
+- **Hasil tes:** 20 tes baru lulus. Dari 806 tes modul terkait, 51 gagal, dan semuanya juga gagal di `master` karena memakai database berisi data dan setelan simulasi.
+- **Dicoba di salinan data simulasi setahun:** untuk 12 jenis data, selain Administrator tidak ada akun yang membaca salinan melebihi data asalnya. Berkas lama yang tadinya terbaca akun penjualan dan gudang tertutup setelah pembaruan. Belum diuji di data perusahaan yang sebenarnya.
+
 # PR_TERAKHIR — SDM Terpadu, Gelombang 3 (`clickerp_hcm_growth`, `clickerp_hcm_recruit`, `clickerp_hcm_insight`, `clickerp_dashboard`, `clickerp_roles`)
 
 **Ada di cabang `feat/smart-hcm-integrated`. Belum digabung dan belum dipasang di server.**
