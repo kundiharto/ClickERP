@@ -374,3 +374,8 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - **Hasil tanda tangan ✅** Tanpa folder pilihan, hasilnya mengikuti izin data asalnya. Kontrak karyawan selalu tertutup.
 - **Jejak Audit ✅** Semua perubahan nilai yang memengaruhi gaji tampil, termasuk isi slip dan tarif yang diubah manual.
 - **Pelajaran:** data kontak terbaca hampir semua orang, jadi izinnya tidak boleh diwariskan ke perjanjiannya. Penanda "dikerjakan sistem" di context bisa dikirim dari luar bila berupa nilai biasa; pakai objek yang hanya ada di server. Riwayat perubahan nilai berjenis `tracking`, bukan `notification`.
+
+## 2026-12-27 — Tujuh panduan kendali, branch `docs/panduan-lanjutan`
+
+- **Panduan ✅** Penagihan bertingkat, tagihan tidak cocok, opname, standar termin dan DP, pelanggan menunggak, batas nilai pembelian, dan komisi sales. Terverifikasi: 104 dari 126 kasus.
+- **Pelajaran:** kasus kendali harus dicoba dengan akun yang ingin melewatinya, bukan hanya dengan penyetujunya. Daftar yang memuat perusahaan beserta narahubungnya membuat jumlah barisnya menyesatkan.

@@ -1,0 +1,56 @@
+## 1. Kartu Identitas
+
+| | |
+|---|---|
+| **Dihitung oleh** | Staf Gudang |
+| **Diterapkan oleh** | Manajer gudang yang menjadi Administrator Barcode, dan bukan penghitungnya |
+| **Dipakai saat** | Opname berkala, atau stok di rak berbeda dengan layar |
+| **Yang harus sudah ada** | Label lokasi dan barcode produk |
+| **Hasil akhir** | Stok sama dengan isi rak, dan setiap selisih punya penjelasan |
+
+## 2. Skenario Lapangan
+
+Rak berisi delapan unit, sistem mencatat sepuluh. Penghitungnya langsung mengubah angka menjadi delapan. Dua unit yang hilang tidak pernah ditanyakan, padahal ternyata sudah dikirim tanpa surat jalan.
+
+## 3. Latihan Langsung di Data Sandbox 2026
+
+1. Buka **Barcode**, lalu ketuk **Penyesuaian Inventaris**.
+2. Pindai atau ketik kode satu lokasi, lalu kode tiga produk di dalamnya.
+3. Ketuk salah satu baris untuk mengubah jumlahnya. Stok belum berubah.
+4. Bila tidak ada hitungan rekan lain di layar, ketuk **Buang** untuk mengakhiri latihan.
+
+## 4. Langkah Penyelesaian & Titik Estafet
+
+1. **Gudang:** selesaikan dulu penerimaan dan pengiriman yang barangnya sudah berpindah. Sepakati lokasi mana yang tidak disentuh selama dihitung.
+2. **Gudang:** buka **Barcode ▸ Penyesuaian Inventaris**, lalu pindai label lokasinya.
+3. **Gudang:** pindai setiap barang. Satu pindaian menambah satu. Untuk jumlah banyak, ketuk barisnya dan isi jumlahnya. Jangan menekan **Tampilkan jumlah sistem**, supaya hitungannya tidak mengikuti angka di layar.
+4. **Gudang:** catat nama penghitung dan lokasinya, lalu kabari manajer gudang. Jangan menerapkan hitungan sendiri.
+
+> **Estafet ke Manajer Gudang:** hitungannya tersimpan dan terlihat di layar yang sama. Sebutkan lokasi yang sudah selesai dan barang yang meragukan.
+
+5. **Manajer:** buka layar yang sama, lalu ketuk **Tampilkan jumlah sistem** untuk melihat selisihnya.
+6. **Manajer:** minta orang lain menghitung ulang barang yang selisih. Cari sebabnya di surat jalan, penerimaan, dan pemakaian produksi.
+7. **Manajer:** setelah sebabnya jelas, ketuk **Terapkan**.
+
+## 5. Aturan & Guardrail di Balik Layar
+
+- **Hitungan belum mengubah stok.** Stok berubah saat diterapkan, dan nilai persediaannya ikut berubah.
+- **Di Barcode, tombol Terapkan hanya untuk Administrator Barcode.** Staf Gudang hanya bisa menghitung.
+- **Terapkan mengenai semua hitungan yang tampil.** Pastikan tidak ada hitungan yang belum selesai.
+- **Barang yang tidak dipindai tidak dianggap nol.** Untuk rak kosong, barangnya tetap harus dimasukkan dan jumlahnya diisi 0.
+- **Riwayat stok mencatat siapa yang menerapkan, bukan siapa yang menghitung.** Karena itu nama penghitung dicatat sendiri.
+
+## 6. Jebakan Umum & Rencana Darurat (Fallback)
+
+| Yang terjadi | Penyebab | Yang dilakukan |
+|---|---|---|
+| "Ada konflik jumlah (stok berubah sejak dihitung)." | Ada barang keluar atau masuk sesudah dihitung | Hitung ulang barang itu dan isi lagi jumlahnya, lalu terapkan |
+| Hitungan rekan hilang | **Buang** menghapus semua hitungan yang tampil, termasuk milik orang lain | Hitung ulang. Untuk satu barang, ubah jumlah di barisnya, jangan pakai **Buang** |
+| Kode barang tidak dikenal | Barcode produknya belum terdaftar | Catat kodenya, dan minta datanya dilengkapi |
+| Selisih sudah diterapkan, lalu barangnya ditemukan | Barang tersimpan di lokasi lain | Hitung lagi kedua lokasi itu. Jangan menghapus riwayat lamanya |
+
+## 7. Checklist Selesai dengan Benar
+
+- [ ] Penghitung dan orang yang menerapkan adalah dua orang berbeda.
+- [ ] Setiap selisih sudah dihitung ulang dan punya sebab yang tertulis.
+- [ ] Tidak ada lagi hitungan tertunda di halaman awal Barcode.

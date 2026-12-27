@@ -1,3 +1,13 @@
+# PR_TERAKHIR — Tujuh panduan kendali di Pusat Panduan (`clickerp_help`)
+
+- **Panduan baru:** FIN-L4-02 (penagihan bertingkat), FIN-L4-03 (tagihan yang tidak cocok), GDG-L4-01 (opname gudang), MGT-L4-01 (standar termin dan DP), MGT-L4-02 (pelanggan menunggak minta penawaran), MGT-L4-04 (batas nilai pembelian), MGT-L4-08 (komisi sales). Terverifikasi: 104 dari 126 kasus.
+- **Katalog:** MGT-L4-08 pindah ke Siap ditulis, karena fitur komisinya sudah ada.
+- **Kode aplikasi** tidak berubah.
+- **Cara diperiksa:** alurnya dijalankan di salinan data simulasi dengan akun akuntan, sales, staf pembelian, staf gudang, manajer, dan Direksi. Layar yang dibuka di peramban: Tindak Lanjut dan laporannya, tagihan yang ditahan, Rekomendasi, Kendali Penjualan, hitung stok di Barcode, Inventaris Fisik, Komisi Bulanan, dan Skema Komisi.
+- **Hasil tes:** 20 tes Pusat Panduan dan 31 tes alat panduan lulus, 0 gagal. `validate`, `tinjau --ketat`, dan `periksa_readme.py` lulus.
+- **Belum diuji:** pengiriman pengingat lewat server email sungguhan, pemindaian dengan alat pindai, dan komisi dengan data nyata.
+- **Pemasangan:** `-u clickerp_help`, lalu mulai ulang server. Tidak ada migrasi.
+
 # PR_TERAKHIR — Lima perbaikan keuangan: uang muka, nomor Coretax, bank, dan biaya impor
 
 - **Uang muka (`clickerp_sale_control`).** Status di pesanan mengikuti faktur dan pembayaran. Persennya terisi saat menagih, dan faktur uang muka tidak lagi mewarisi termin pesanan. Pembelian diberi peringatan, atau ditahan bila pengaturannya dinyalakan.

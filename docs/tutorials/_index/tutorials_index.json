@@ -3150,7 +3150,7 @@
   {
    "id": "FIN-L4-02",
    "title": "Tagih piutang lewat jatuh tempo secara bertingkat",
-   "summary": "Tidak ada yang tahu pelanggan mana sudah diingatkan dan kapan harus diingatkan lagi.",
+   "summary": "Ingatkan pelanggan yang menunggak menurut tingkatnya, jadwalkan pengingat berikutnya, dan ketahui mana yang harus ditelepon.",
    "problem": "Tidak ada yang tahu pelanggan mana sudah diingatkan dan kapan harus diingatkan lagi.",
    "primary_role": "finance",
    "related_roles": [
@@ -3164,39 +3164,66 @@
     "clickerp_account_followup",
     "clickerp_account_reports"
    ],
-   "tags": [],
+   "tags": [
+    "piutang",
+    "penagihan",
+    "jatuh tempo",
+    "pengingat",
+    "menunggak"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_accountant",
-    "clickerp_roles.role_admin",
-    "clickerp_roles.role_director",
-    "clickerp_roles.role_finance_manager",
-    "clickerp_roles.role_hr_manager",
-    "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_sales",
-    "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply_manager"
+    "account.group_account_invoice"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "active",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Laporan Tindak Lanjut memuat pelanggan yang fakturnya lewat jatuh tempo, lengkap dengan tingkatnya.",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Pelanggan ▸ Tindak Lanjut",
-    "Keuangan & Akuntansi ▸ Laporan ▸ Laporan Partner ▸ Umur Piutang"
+    "Keuangan & Akuntansi ▸ Laporan ▸ Laporan Partner ▸ Laporan Tindak Lanjut"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "fin l4 02 tagih piutang lewat jatuh tempo secara bertingkat tidak ada yang tahu pelanggan mana sudah diingatkan dan kapan harus lagi finance ar ap tax sales b2b industri manajer direksi keuangan akuntansi tindak lanjut laporan partner umur clickerp account followup reports"
+   "deep_links": [
+    {
+     "label": "Buka Tindak Lanjut",
+     "url": "/odoo/action-clickerp_account_followup.action_partner_followup",
+     "required_permissions": [
+      "account.group_account_invoice",
+      "account.group_account_readonly"
+     ],
+     "menu_xmlid": "clickerp_account_followup.menu_followup_partners",
+     "action_xmlid": "clickerp_account_followup.action_partner_followup"
+    },
+    {
+     "label": "Buka Laporan Tindak Lanjut",
+     "url": "/odoo/action-clickerp_account_followup.action_report_followup",
+     "required_permissions": [
+      "account.group_account_invoice",
+      "account.group_account_readonly"
+     ],
+     "menu_xmlid": "clickerp_account_followup.menu_report_followup",
+     "action_xmlid": "clickerp_account_followup.action_report_followup"
+    }
+   ],
+   "friction": {
+    "friction_level": "moderate",
+    "current_step_count": 6,
+    "automation_potential": "full_with_permission",
+    "friction_refs": [
+     "FRIC-FUP-01",
+     "FRIC-FUP-02",
+     "FRIC-FUP-03"
+    ]
+   },
+   "searchable_text": "fin l4 02 tagih piutang lewat jatuh tempo secara bertingkat tidak ada yang tahu pelanggan mana sudah diingatkan dan kapan harus lagi ingatkan menunggak menurut tingkatnya jadwalkan pengingat berikutnya ketahui ditelepon finance ar ap tax sales b2b industri manajer direksi penagihan keuangan akuntansi tindak lanjut laporan partner clickerp account followup reports dikerjakan oleh akuntan atau petugas dibantu pemilik untuk tunggakan kunjung dibayar dipakai saat sekali seminggu pada hari sama pembayaran masuk dicatat email terisi hasil akhir setiap penunggak punya tingkat tanggal dua menagih lain tunggakannya lebih lama pernah dihubungi karena masing mengira ditangani rekannya 1 buka baca kolom terlambat 2 klik panah di depan satu nama melihat fakturnya 3 jangan menekan kirim berlatih kecuali emailnya alamat anda sendiri catat dulu membayar boleh ikut ditagih tentukan siapa didahulukan dari lamanya jumlahnya lalu itu pilih perusahaannya bukan narahubungnya 4 tab cari bagian faktur memastikan tagihannya benar 5 proses sistem mengirim sesuai mengisi 6 terakhir telepon isi dengan dijanjikan tulis janjinya riwayat estafet ke sebutkan jumlah menahan pesanan baru meminta uang muka mengikuti paling bawaannya tiga ramah setelah kedua 14 surat 30 ketiga juga membuat kegiatan dikirim kali tetap daftar sampai tanggalnya dijadwalkan ulang otomatis mati bawaan administrator menyalakannya pengaturan menyala langkah berjalan manual mengeluarkan pengiriman pakai selalu langsung bisa status tetapi sini terjadi penyebab dilakukan muncul 0 diproses dipilih adalah narahubung sana ini memiliki kontaknya kosong keuangannya ulangi masih tombol hanya pesan mengubah sedang dipersoalkan sengketa ubah menjadi sengketanya selesai sebelum janji"
   },
   {
    "id": "FIN-L4-03",
    "title": "Tahan pembayaran tagihan yang tidak cocok sampai ada pengecualian",
-   "summary": "Tagihan dengan harga lebih tinggi dari order tetap lolos dibayar.",
+   "summary": "Cari penyebab tagihan ditahan, betulkan sumbernya, dan minta pengecualian hanya bila memang harus dibayar.",
    "problem": "Tagihan dengan harga lebih tinggi dari order tetap lolos dibayar.",
    "primary_role": "finance",
    "related_roles": [
@@ -3210,34 +3237,58 @@
     "clickerp_purchase_match",
     "clickerp_approvals"
    ],
-   "tags": [],
+   "tags": [
+    "tagihan vendor",
+    "pencocokan",
+    "pembayaran ditahan",
+    "pengecualian",
+    "selisih harga"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_accountant",
-    "clickerp_roles.role_admin",
-    "clickerp_roles.role_director",
-    "clickerp_roles.role_finance_manager",
-    "clickerp_roles.role_hr_manager",
-    "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply",
-    "clickerp_roles.role_supply_manager"
+    "account.group_account_invoice"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "active",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Buat tagihan dari order pembelian yang barangnya sudah diterima, lalu naikkan harganya.",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan",
     "Persetujuan ▸ Manajer ▸ Persetujuan untuk Ditinjau"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "fin l4 03 tahan pembayaran tagihan yang tidak cocok sampai ada pengecualian dengan harga lebih tinggi dari order tetap lolos dibayar finance ar ap tax purchasing sourcing manajer direksi keuangan akuntansi vendor persetujuan untuk ditinjau clickerp purchase match approvals pencocokan"
+   "deep_links": [
+    {
+     "label": "Buka Tagihan",
+     "url": "/odoo/vendor-bills",
+     "required_permissions": [
+      "account.group_account_invoice",
+      "account.group_account_readonly"
+     ],
+     "menu_xmlid": "account.menu_action_move_in_invoice_type",
+     "action_xmlid": "account.action_move_in_invoice"
+    },
+    {
+     "label": "Buka Persetujuan untuk Ditinjau",
+     "url": "/odoo/action-clickerp_approvals.action_request_review",
+     "required_permissions": [
+      "base.group_user"
+     ],
+     "menu_xmlid": "clickerp_approvals.menu_review",
+     "action_xmlid": "clickerp_approvals.action_request_review"
+    }
+   ],
+   "friction": {
+    "friction_level": "smooth",
+    "current_step_count": 5,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-APV-06"
+    ]
+   },
+   "searchable_text": "fin l4 03 tahan pembayaran tagihan yang tidak cocok sampai ada pengecualian dengan harga lebih tinggi dari order tetap lolos dibayar cari penyebab ditahan betulkan sumbernya dan minta hanya bila memang harus finance ar ap tax purchasing sourcing manajer direksi vendor pencocokan selisih keuangan akuntansi persetujuan untuk ditinjau clickerp purchase match approvals dikerjakan oleh akuntan mencatat dibantu pembelian urusan gudang jumlah diputuskan penyetuju ditunjuk dipakai saat bertanda hasil akhir tagihannya atau pengecualiannya tercatat beserta alasannya menagih baru padahal ordernya memakai lama selisihnya kecil per unit jadi curiga setelah uangnya sulit diminta kembali 1 pilih barangnya sudah diterima belum ditagih lalu buat 2 naikkan harganya 10 konfirmasi pita muncul 3 kembalikan ke draft pitanya hilang buka baca di kuning tab melihat barisnya cocokkan asli salah ketik klik reset 4 vendornya keliru nota kredit pengganti lengkap tunggu penerimaannya dicatat tahanannya lepas sendiri 5 terisi tambahkan mengapa itu estafet permintaannya membuka memeriksa memutuskan disetujui tombol bayar bisa dicocokkan tiga lain boleh lewat menurut batas diatur administrator bawaannya 0 rendah juga berbeda berlaku isi diubah sesudah pembayarannya lagi perlu ulang pengaju menyetujui tanpa contohnya listrik sewa periksa seperti ini bukti terjadi dilakukan menunggu tanyakan kepada penyetujunya jangan membuat beberapa dipilih semuanya gagal satu antaranya keluarkan disebut pesannya sisanya menyebut barang dua kali dobel semua sebelum membatalkan dagangan dibuat memilih batalkan pembeliannya diketahui bukan dibetulkan setiap punya alasan dibaca orang"
   },
   {
    "id": "PUR-L1-01",
@@ -4079,7 +4130,7 @@
   {
    "id": "GDG-L4-01",
    "title": "Opname gudang: hitung dulu, selisihnya diterapkan orang lain",
-   "summary": "Penghitung langsung mengubah stok, sehingga selisihnya tidak pernah ditanyakan.",
+   "summary": "Hitung stok lewat Barcode tanpa melihat angka sistem, lalu selisihnya diperiksa dan diterapkan manajer gudang.",
    "problem": "Penghitung langsung mengubah stok, sehingga selisihnya tidak pernah ditanyakan.",
    "primary_role": "gudang",
    "related_roles": [
@@ -4093,34 +4144,60 @@
     "stock",
     "clickerp_barcode"
    ],
-   "tags": [],
+   "tags": [
+    "opname",
+    "hitung stok",
+    "selisih stok",
+    "penyesuaian",
+    "barcode"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_admin",
-    "clickerp_roles.role_director",
-    "clickerp_roles.role_finance_manager",
-    "clickerp_roles.role_hr_manager",
-    "clickerp_roles.role_production",
-    "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply_manager",
-    "clickerp_roles.role_warehouse"
+    "clickerp_barcode.group_barcode_user"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "active",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Hitung tiga produk di satu lokasi lewat Barcode, lalu buang hitungannya.",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
-    "Inventaris ▸ Operasi ▸ Penyesuaian ▸ Inventaris Fisik",
-    "Barcode"
+    "Barcode",
+    "Inventaris ▸ Operasi ▸ Penyesuaian ▸ Inventaris Fisik"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "gdg l4 01 opname gudang hitung dulu selisihnya diterapkan orang lain penghitung langsung mengubah stok sehingga tidak pernah ditanyakan logistik produksi perakitan manajer direksi inventaris operasi penyesuaian fisik barcode stock clickerp"
+   "deep_links": [
+    {
+     "label": "Buka Barcode",
+     "url": "/odoo/action-clickerp_barcode.action_barcode_app",
+     "required_permissions": [
+      "clickerp_barcode.group_barcode_user"
+     ],
+     "menu_xmlid": "clickerp_barcode.menu_barcode_root",
+     "action_xmlid": "clickerp_barcode.action_barcode_app"
+    },
+    {
+     "label": "Buka Inventaris Fisik",
+     "url": "/odoo/physical-inventory",
+     "required_permissions": [
+      "clickerp_roles.group_business_view",
+      "stock.group_stock_manager",
+      "stock.group_stock_user"
+     ],
+     "menu_xmlid": "stock.menu_action_inventory_tree",
+     "action_xmlid": "stock.action_view_inventory_tree"
+    }
+   ],
+   "friction": {
+    "friction_level": "high_friction",
+    "current_step_count": 7,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-INV-01",
+     "FRIC-INV-02"
+    ]
+   },
+   "searchable_text": "gdg l4 01 opname gudang hitung dulu selisihnya diterapkan orang lain penghitung langsung mengubah stok sehingga tidak pernah ditanyakan lewat barcode tanpa melihat angka sistem lalu diperiksa dan manajer logistik produksi perakitan direksi selisih penyesuaian inventaris operasi fisik stock clickerp dihitung oleh staf yang menjadi administrator bukan penghitungnya dipakai saat berkala atau di rak berbeda dengan layar harus sudah ada label lokasi produk hasil akhir sama isi setiap punya penjelasan berisi delapan unit mencatat sepuluh dua hilang padahal ternyata dikirim surat jalan 1 buka ketuk 2 pindai ketik kode satu tiga dalamnya 3 salah baris untuk jumlahnya belum berubah 4 bila hitungan rekan buang mengakhiri latihan selesaikan penerimaan pengiriman barangnya berpindah sepakati mana disentuh selama lokasinya barang pindaian menambah jumlah banyak barisnya jangan menekan tampilkan supaya hitungannya mengikuti catat nama kabari menerapkan sendiri estafet ke tersimpan terlihat sebutkan selesai meragukan 5 6 minta menghitung ulang cari sebabnya pemakaian 7 setelah jelas terapkan nilai persediaannya ikut tombol hanya bisa mengenai semua tampil pastikan dipindai dianggap nol kosong tetap dimasukkan diisi 0 riwayat siapa karena itu dicatat terjadi penyebab dilakukan konflik sejak keluar masuk sesudah lagi menghapus termasuk milik ubah pakai dikenal produknya terdaftar kodenya datanya dilengkapi ditemukan kedua lamanya adalah sebab tertulis tertunda halaman awal"
   },
   {
    "id": "GDG-L4-02",
@@ -7833,7 +7910,7 @@
   {
    "id": "MGT-L4-01",
    "title": "Atur standar termin, DP, dan siapa yang boleh menyetujui",
-   "summary": "Setiap sales memberi syarat pembayaran sendiri, sehingga risiko piutang tidak terkendali.",
+   "summary": "Tetapkan satu standar pembayaran untuk semua penawaran, lalu tentukan siapa yang memutuskan pengecualiannya.",
    "problem": "Setiap sales memberi syarat pembayaran sendiri, sehingga risiko piutang tidak terkendali.",
    "primary_role": "manajer-direksi",
    "related_roles": [
@@ -7847,39 +7924,67 @@
     "clickerp_sale_control",
     "clickerp_approvals"
    ],
-   "tags": [],
+   "tags": [
+    "termin",
+    "uang muka",
+    "DP",
+    "standar pembayaran",
+    "penyetuju"
+   ],
    "visibility": "management_only",
    "required_permissions": [
-    "clickerp_roles.role_accountant",
-    "clickerp_roles.role_admin",
-    "clickerp_roles.role_director",
-    "clickerp_roles.role_finance_manager",
-    "clickerp_roles.role_hr_manager",
-    "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_sales",
-    "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply_manager"
+    "clickerp_sale_control.group_terms_approver",
+    "sales_team.group_sale_manager"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "active",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Halaman Kendali Penjualan sudah berisi termin standar dan penyetujunya.",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Penjualan ▸ Konfigurasi ▸ Kendali Penjualan",
-    "Persetujuan ▸ Manajer ▸ Persetujuan untuk Ditinjau"
+    "Penjualan ▸ Order ▸ Pengajuan Syarat Khusus"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "mgt l4 01 atur standar termin dp dan siapa yang boleh menyetujui setiap sales memberi syarat pembayaran sendiri sehingga risiko piutang tidak terkendali manajer direksi finance ar ap tax b2b industri penjualan konfigurasi kendali persetujuan untuk ditinjau clickerp sale control approvals"
+   "deep_links": [
+    {
+     "label": "Buka Kendali Penjualan",
+     "url": "/odoo/action-clickerp_sale_control.action_control_current",
+     "required_permissions": [
+      "base.group_system",
+      "clickerp_sale_control.group_terms_approver",
+      "sales_team.group_sale_manager"
+     ],
+     "menu_xmlid": "clickerp_sale_control.menu_control",
+     "action_xmlid": "clickerp_sale_control.action_control_current"
+    },
+    {
+     "label": "Buka Pengajuan Syarat Khusus",
+     "url": "/odoo/action-clickerp_sale_control.action_exception",
+     "required_permissions": [
+      "clickerp_roles.group_business_view",
+      "clickerp_sale_control.group_terms_approver",
+      "sales_team.group_sale_salesman"
+     ],
+     "menu_xmlid": "clickerp_sale_control.menu_exception",
+     "action_xmlid": "clickerp_sale_control.action_exception"
+    }
+   ],
+   "friction": {
+    "friction_level": "moderate",
+    "current_step_count": 5,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-SO-11"
+    ]
+   },
+   "searchable_text": "mgt l4 01 atur standar termin dp dan siapa yang boleh menyetujui setiap sales memberi syarat pembayaran sendiri sehingga risiko piutang tidak terkendali tetapkan satu untuk semua penawaran lalu tentukan memutuskan pengecualiannya manajer direksi finance ar ap tax b2b industri uang muka penyetuju penjualan konfigurasi kendali order pengajuan khusus clickerp sale control approvals persetujuan diputuskan oleh atau dibantu keuangan tahu berapa lama sanggup ditunggu penyetujunya ditunjuk administrator atas keputusan dipakai saat awal pemakaian kali kebijakan berubah hasil akhir sesuai berjalan sisanya menunggu tempo 30 hari rekannya 90 kepada pelanggan mirip baru uangnya kunjung masuk 1 buka baca berlaku 2 dengan akun buat ganti terminnya menjadi lebih pesan muncul 3 kembalikan pesannya hilang sepakati pelunasan persen pengecualian tunjuk sedikitnya dua orang isi minta mengisi 4 syaratnya memang berbeda kontaknya di tab purchase tandai ini 5 beri barunya tanggal berlakunya estafet ke luar menampilkan ajukan menulis alasannya ditahan hanya longgar kecil jumlah bawah minimum pesanan ketat langsung jalan mengalahkan umum bisa mengubahnya draf mengikuti sudah dikirim tetap memakai perubahan tercatat riwayat halamannya nilai mengubah diisi produknya bukan halaman terjadi penyebab dilakukan dapat menunjuk dirinya menambahkannya banyak mendadak perlu standarnya saja diperketat sebelum putuskan pengajuannya bersama sama disetujui terlalu umumnya longgarkan layak alasan seorang diketahui kontak riwayatnya tulis tanggalnya catatan otomatis keduanya tugasnya punya tertulis"
   },
   {
    "id": "MGT-L4-02",
    "title": "Pelanggan masih menunggak tetapi minta penawaran baru",
-   "summary": "Pesanan baru dilepas ke pelanggan yang tagihan lamanya sudah lewat jatuh tempo.",
+   "summary": "Temukan penawaran untuk pelanggan yang menunggak, lalu wajibkan pelunasan atau uang muka sebelum pesanannya jalan.",
    "problem": "Pesanan baru dilepas ke pelanggan yang tagihan lamanya sudah lewat jatuh tempo.",
    "primary_role": "manajer-direksi",
    "related_roles": [
@@ -7894,34 +7999,73 @@
     "clickerp_sale_control",
     "clickerp_account_followup"
    ],
-   "tags": [],
+   "tags": [
+    "menunggak",
+    "penawaran",
+    "uang muka",
+    "piutang",
+    "pelunasan"
+   ],
    "visibility": "management_only",
    "required_permissions": [
-    "clickerp_roles.role_accountant",
-    "clickerp_roles.role_admin",
-    "clickerp_roles.role_director",
-    "clickerp_roles.role_finance_manager",
-    "clickerp_roles.role_hr_manager",
-    "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_sales",
-    "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply_manager"
+    "clickerp_sale_control.group_terms_approver",
+    "sales_team.group_sale_manager"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "partial",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Di Rekomendasi, pilih Tim saya lalu cari kata menunggak.",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Insights ▸ Rekomendasi",
+    "CRM ▸ Penjualan ▸ Pelanggan",
     "Penjualan ▸ Order ▸ Pengajuan Syarat Khusus"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "mgt l4 02 pelanggan masih menunggak tetapi minta penawaran baru pesanan dilepas ke yang tagihan lamanya sudah lewat jatuh tempo manajer direksi sales b2b industri finance ar ap tax insights rekomendasi penjualan order pengajuan syarat khusus clickerp roles sale control account followup peran integrasi lintas modul kendali tindak lanjut piutang"
+   "deep_links": [
+    {
+     "label": "Buka Rekomendasi",
+     "url": "/odoo/action-clickerp_insights.action_page_inbox",
+     "required_permissions": [
+      "base.group_user"
+     ],
+     "menu_xmlid": "clickerp_insights.menu_inbox",
+     "action_xmlid": "clickerp_insights.action_page_inbox"
+    },
+    {
+     "label": "Buka Pelanggan",
+     "url": "/odoo/action-base.action_partner_form",
+     "required_permissions": [
+      "clickerp_roles.group_business_view",
+      "sales_team.group_sale_manager",
+      "sales_team.group_sale_salesman"
+     ],
+     "menu_xmlid": "crm.res_partner_menu_customer",
+     "action_xmlid": "base.action_partner_form"
+    },
+    {
+     "label": "Buka Pengajuan Syarat Khusus",
+     "url": "/odoo/action-clickerp_sale_control.action_exception",
+     "required_permissions": [
+      "clickerp_roles.group_business_view",
+      "clickerp_sale_control.group_terms_approver",
+      "sales_team.group_sale_salesman"
+     ],
+     "menu_xmlid": "clickerp_sale_control.menu_exception",
+     "action_xmlid": "clickerp_sale_control.action_exception"
+    }
+   ],
+   "friction": {
+    "friction_level": "high_friction",
+    "current_step_count": 6,
+    "automation_potential": "full_with_permission",
+    "friction_refs": [
+     "FRIC-SO-12",
+     "FRIC-SO-11"
+    ]
+   },
+   "searchable_text": "mgt l4 02 pelanggan masih menunggak tetapi minta penawaran baru pesanan dilepas ke yang tagihan lamanya sudah lewat jatuh tempo temukan untuk lalu wajibkan pelunasan atau uang muka sebelum pesanannya jalan manajer direksi sales b2b industri finance ar ap tax piutang insights rekomendasi crm penjualan order pengajuan syarat khusus clickerp roles sale control account followup peran integrasi lintas modul kendali tindak lanjut diputuskan oleh menjadi penyetuju dibantu keuangan riwayat penagihannya dijalankan pemilik dipakai saat fakturnya meminta hasil akhir setelah tunggakannya lunas ada lama barang lagi senang dan langsung mengirimnya dua bulan kemudian berlipat karena faktur juga belum dibayar 1 buka klik tim saya ketik di kotak cari 2 satu dalamnya nomor jumlah tanyakan kepada apakah uangnya masuk dicatat dipersoalkan 3 putuskan syaratnya lunasi dulu penuh tetap seperti biasa alasannya 4 bila diperketat kontaknya tab purchase pilih termin kontan tandai dp ini isi standar 100 tulis catatan kontak 5 mengajukan lebih longgar baca menolak wajib mengisi keputusan 6 kembalikan mukanya umum estafet sampaikan penawarannya dikirim mudah menerima daripada tiba berhenti hanya mengingatkan membuat menunggu persetujuan adalah mengenai draf otomatis memakai terminnya tidak ikut berubah jadi bicarakan dengan salesnya melihat angka statusnya bukan jumlahnya bisa mengubah kelonggaran diajukan dari terjadi penyebab dilakukan rekomendasinya muncul padahal membayar pembayarannya mencatatnya periksa daftar milik kosong ditujukan diminta khususnya dikembalikan hapus tanda standarnya mendesak rumah sakit produksi barangnya penting tagihannya setujui itu saja memastikan memang barunya tertulis disampaikan telepon tanggal memeriksa"
   },
   {
    "id": "MGT-L4-03",
@@ -7972,7 +8116,7 @@
   {
    "id": "MGT-L4-04",
    "title": "Pembelian di atas batas nilai wajib disetujui dulu",
-   "summary": "Order pembelian besar terlanjur dikonfirmasi sebelum manajemen melihat nilainya.",
+   "summary": "Tentukan batas nilai order pembelian, tunjuk penyetujunya, lalu coba sebelum dipakai semua orang.",
    "problem": "Order pembelian besar terlanjur dikonfirmasi sebelum manajemen melihat nilainya.",
    "primary_role": "manajer-direksi",
    "related_roles": [
@@ -7987,34 +8131,69 @@
     "purchase",
     "clickerp_roles"
    ],
-   "tags": [],
+   "tags": [
+    "persetujuan pembelian",
+    "batas nilai",
+    "order pembelian",
+    "penyetuju"
+   ],
    "visibility": "management_only",
    "required_permissions": [
-    "clickerp_roles.role_admin",
-    "clickerp_roles.role_director",
-    "clickerp_roles.role_finance_manager",
-    "clickerp_roles.role_hr_manager",
-    "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply",
-    "clickerp_roles.role_supply_manager"
+    "base.group_user"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "partial",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Gerbang untuk Order Pembelian di Persetujuan ▸ Konfigurasi ▸ Gerbang Persetujuan.",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
-    "Persetujuan ▸ Konfigurasi ▸ Gerbang Persetujuan",
     "Persetujuan ▸ Konfigurasi ▸ Kategori Persetujuan",
-    "Pembelian ▸ Order ▸ Permintaan Penawaran"
+    "Persetujuan ▸ Konfigurasi ▸ Gerbang Persetujuan",
+    "Persetujuan ▸ Manajer ▸ Persetujuan untuk Ditinjau"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "mgt l4 04 pembelian di atas batas nilai wajib disetujui dulu order besar terlanjur dikonfirmasi sebelum manajemen melihat nilainya manajer direksi purchasing sourcing it digital markom persetujuan konfigurasi gerbang kategori permintaan penawaran clickerp approvals purchase roles peran integrasi lintas modul"
+   "deep_links": [
+    {
+     "label": "Buka Gerbang Persetujuan",
+     "url": "/odoo/action-clickerp_approvals.action_gate",
+     "required_permissions": [
+      "clickerp_approvals.group_approval_manager"
+     ],
+     "menu_xmlid": "clickerp_approvals.menu_gate",
+     "action_xmlid": "clickerp_approvals.action_gate"
+    },
+    {
+     "label": "Buka Kategori Persetujuan",
+     "url": "/odoo/action-clickerp_approvals.action_category",
+     "required_permissions": [
+      "clickerp_approvals.group_approval_manager"
+     ],
+     "menu_xmlid": "clickerp_approvals.menu_category",
+     "action_xmlid": "clickerp_approvals.action_category"
+    },
+    {
+     "label": "Buka Persetujuan untuk Ditinjau",
+     "url": "/odoo/action-clickerp_approvals.action_request_review",
+     "required_permissions": [
+      "base.group_user"
+     ],
+     "menu_xmlid": "clickerp_approvals.menu_review",
+     "action_xmlid": "clickerp_approvals.action_request_review"
+    }
+   ],
+   "friction": {
+    "friction_level": "high_friction",
+    "current_step_count": 6,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-PUR-04",
+     "FRIC-PUR-05",
+     "FRIC-APV-06",
+     "FRIC-APV-07"
+    ]
+   },
+   "searchable_text": "mgt l4 04 pembelian di atas batas nilai wajib disetujui dulu order besar terlanjur dikonfirmasi sebelum manajemen melihat nilainya tentukan tunjuk penyetujunya lalu coba dipakai semua orang manajer direksi purchasing sourcing it digital markom persetujuan penyetuju konfigurasi kategori gerbang untuk ditinjau clickerp approvals purchase roles peran integrasi lintas modul diputuskan oleh dipasang administrator dijalankan sebagai pengaju saat awal pemakaian atau batasnya sudah tidak sesuai dengan belanja sekarang hasil akhir bisa bernilai dikirim ke pemasok baru mendengarnya membatalkannya berarti kehilangan uang muka dan ada yang tahu siapa mengizinkan 1 akun staf buat tepat klik konfirmasi pesannya menyebut diperlukan 2 turunkan jumlahnya sampai bawah lagi lihat beberapa bulan terakhir pilih menangkap bukan hampir semuanya sedikitnya dua berapa harus setuju 3 buka tab approver isi orangnya minimum 4 baris kategorinya nominal nyalakan aktif 5 satu atasnya memakai 6 sebulan sekali periksa menurut pemasoknya hanya per estafet umumkan kena menampilkan minta melihatnya sama dibandingkan adalah total termasuk pajaknya pemeriksaannya terjadi tambahan barang sesudah itu dibuat supaya diperiksa mata asing dihitung rupiah lebih naik membatalkan persetujuannya perlu diajukan turun tetap sah menyetujui permintaannya sendiri walaupun namanya daftar diubah penyebab dilakukan permintaan menunggu berhari hari cuti penggantinya dari alihkan panduan pengalihan help l2 01 membuat menyetujuinya aturannya memang begitu lain memutuskannya terlalu rendah naikkan sering biasanya dibaca kapan menyimpan riwayat perubahan catat tanggal lama barunya keputusan berhenti dicoba tanpa masih"
   },
   {
    "id": "MGT-L4-05",
@@ -8155,7 +8334,7 @@
   {
    "id": "MGT-L4-08",
    "title": "Hitung komisi sales dari faktur yang sudah lunas",
-   "summary": "Komisi dihitung di lembar kerja terpisah dan diperdebatkan setiap akhir bulan.",
+   "summary": "Pasang skema komisi, periksa hitungan bulanannya, lalu minta orang lain menguncinya supaya masuk ke slip gaji.",
    "problem": "Komisi dihitung di lembar kerja terpisah dan diperdebatkan setiap akhir bulan.",
    "primary_role": "manajer-direksi",
    "related_roles": [
@@ -8167,35 +8346,73 @@
    "level": "L4",
    "category": "control_strategy",
    "modules": [
-    "sale",
-    "account"
+    "clickerp_hcm_commission",
+    "clickerp_payroll"
    ],
-   "tags": [],
+   "tags": [
+    "komisi",
+    "sales",
+    "faktur lunas",
+    "insentif",
+    "slip gaji"
+   ],
    "visibility": "management_only",
    "required_permissions": [
-    "clickerp_roles.role_accountant",
-    "clickerp_roles.role_admin",
-    "clickerp_roles.role_director",
-    "clickerp_roles.role_finance_manager",
-    "clickerp_roles.role_hr",
-    "clickerp_roles.role_hr_manager",
-    "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_sales",
-    "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply_manager"
+    "clickerp_payroll.group_payroll_manager"
    ],
-   "status": "planned",
-   "feature_status": "missing",
-   "availability": "gap_waiting_feature",
-   "review_state": null,
+   "status": "verified",
+   "feature_status": "active",
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
-   "menu_paths": [],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "mgt l4 08 hitung komisi sales dari faktur yang sudah lunas dihitung di lembar kerja terpisah dan diperdebatkan setiap akhir bulan manajer direksi b2b industri hr ga finance ar ap tax sale account penagihan"
+   "sandbox_anchor": "Belum ada skema komisi di data latihan. Buat satu skema untuk satu sales lebih dulu.",
+   "last_verified_at": "2026-12-27",
+   "menu_paths": [
+    "Payroll ▸ Konfigurasi ▸ Gaji ▸ Skema Komisi",
+    "Payroll ▸ Komisi ▸ Komisi Bulanan",
+    "Payroll ▸ Komisi ▸ Pembagian Komisi"
+   ],
+   "deep_links": [
+    {
+     "label": "Buka Komisi Bulanan",
+     "url": "/odoo/action-clickerp_hcm_commission.action_period",
+     "required_permissions": [
+      "clickerp_payroll.group_payroll_user",
+      "clickerp_roles.group_business_view"
+     ],
+     "menu_xmlid": "clickerp_hcm_commission.menu_period",
+     "action_xmlid": "clickerp_hcm_commission.action_period"
+    },
+    {
+     "label": "Buka Skema Komisi",
+     "url": "/odoo/action-clickerp_hcm_commission.action_plan",
+     "required_permissions": [
+      "clickerp_payroll.group_payroll_manager"
+     ],
+     "menu_xmlid": "clickerp_hcm_commission.menu_plan",
+     "action_xmlid": "clickerp_hcm_commission.action_plan"
+    },
+    {
+     "label": "Buka Pembagian Komisi",
+     "url": "/odoo/action-clickerp_hcm_commission.action_split",
+     "required_permissions": [
+      "clickerp_payroll.group_payroll_user",
+      "clickerp_roles.group_business_view"
+     ],
+     "menu_xmlid": "clickerp_hcm_commission.menu_split",
+     "action_xmlid": "clickerp_hcm_commission.action_split"
+    }
+   ],
+   "friction": {
+    "friction_level": "moderate",
+    "current_step_count": 7,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-COM-01",
+     "FRIC-COM-02"
+    ]
+   },
+   "searchable_text": "mgt l4 08 hitung komisi sales dari faktur yang sudah lunas dihitung di lembar kerja terpisah dan diperdebatkan setiap akhir bulan pasang skema periksa hitungan bulanannya lalu minta orang lain menguncinya supaya masuk ke slip gaji manajer direksi b2b industri hr ga finance ar ap tax insentif payroll konfigurasi bulanan pembagian clickerp hcm commission penjualan diputuskan oleh untuk tarif dasarnya disiapkan sdm diperiksa keuangan atau penyetuju bukan penyiapnya dipakai saat awal sebelum pay run hasil terkunci berikutnya daftar protes karena satu fakturnya terlewat belum dibayar ikut 1 buat dengan berlaku mulai tanggal 2 buka periode baca tab rincian 3 jangan mengunci latihan jumlahnya isi siapa memakainya cara bertingkat tarifnya tingkat pertama 0 ini cukup sekali bila dikerjakan beberapa sampai 100 sendiri setelah ada 4 pita atasnya itu menyebut penjualnya punya data karyawan 5 koreksi ditambahkan sebagai baris penyesuaian keterangannya 6 klik kirim estafet pemberitahuannya muncul kepegawaian saya bagian menunggu keputusan mencocokkan pembayarannya 7 setujui kunci tertulis hanya penuh uang muka cicilan menghasilkan angka tidak bisa diketik ulang perubahannya selalu berupa terlihat penyiap penerima harus bulannya berurutan sebelumnya dikunci salah retur ditarik kembali tanpa memotong pokok diubah akhirnya baru melihat komisinya fitur diuji contoh cocokkan hasilnya lama terjadi penyebab dilakukan seorang kosong akunnya terhubung skemanya namanya lengkapi dikirim masih perkiraan margin sedangkan modal barangnya pasti mengklik pastikan selesaikan dulu disebut pesannya membuka tetapi daftarnya isinya petugas penyetujunya memutuskan tambahkan kebijakan keterangan dijelaskan kepada salesnya periodenya berstatus dibuat"
   },
   {
    "id": "MGT-L4-09",
@@ -9522,15 +9739,20 @@
   }
  ],
  "route_to_tutorials": {
+  "/odoo/action-base.action_partner_form": [
+   "MGT-L4-02"
+  ],
   "/odoo/action-clickerp_account_followup.action_partner_followup": [
+   "FIN-L4-02"
+  ],
+  "/odoo/action-clickerp_account_followup.action_report_followup": [
    "FIN-L4-02"
   ],
   "/odoo/action-clickerp_account_reports.action_report_aged_payable": [
    "E2E-L4-01"
   ],
   "/odoo/action-clickerp_account_reports.action_report_aged_receivable": [
-   "E2E-L4-01",
-   "FIN-L4-02"
+   "E2E-L4-01"
   ],
   "/odoo/action-clickerp_account_reports.action_report_laba_rugi": [
    "E2E-L4-01"
@@ -9572,10 +9794,10 @@
   "/odoo/action-clickerp_approvals.action_request_review": [
    "E2E-L2-01",
    "E2E-L3-02",
+   "FIN-L4-03",
    "MGT-L1-01",
    "MGT-L2-01",
-   "FIN-L4-03",
-   "MGT-L4-01"
+   "MGT-L4-04"
   ],
   "/odoo/action-clickerp_bank_import.action_clickerp_bank_import": [
    "FIN-L1-02"
@@ -9634,10 +9856,15 @@
    "HRG-L4-02"
   ],
   "/odoo/action-clickerp_hcm_commission.action_period": [
-   "HRG-L3-06"
+   "HRG-L3-06",
+   "MGT-L4-08"
   ],
   "/odoo/action-clickerp_hcm_commission.action_plan": [
-   "HRG-L3-06"
+   "HRG-L3-06",
+   "MGT-L4-08"
+  ],
+  "/odoo/action-clickerp_hcm_commission.action_split": [
+   "MGT-L4-08"
   ],
   "/odoo/action-clickerp_hcm_growth.action_skill": [
    "HRG-L2-12"
@@ -9692,10 +9919,10 @@
   ],
   "/odoo/action-clickerp_insights.action_page_inbox": [
    "E2E-L3-03",
+   "MGT-L4-02",
    "PUR-L1-01",
    "SLB-L1-03",
    "SLB-L3-03",
-   "MGT-L4-02",
    "MGT-L4-07",
    "SLB-L4-01"
   ],
@@ -9971,9 +10198,10 @@
   ],
   "/odoo/action-clickerp_sale_control.action_exception": [
    "E2E-L3-01",
+   "MGT-L4-01",
+   "MGT-L4-02",
    "SLB-L2-02",
-   "SLB-L2-03",
-   "MGT-L4-02"
+   "SLB-L2-03"
   ],
   "/odoo/action-clickerp_sales_marketing_report.action_page_team": [
    "MGT-L4-03"
@@ -10116,8 +10344,7 @@
   "/odoo/purchase": [
    "PUR-L1-01",
    "PUR-L2-01",
-   "PUR-L2-03",
-   "MGT-L4-04"
+   "PUR-L2-03"
   ],
   "/odoo/purchase-orders": [
    "E2E-L3-01",
@@ -10182,7 +10409,9 @@
   ]
  },
  "route_targets": {
+  "/odoo/action-base.action_partner_form": "res.partner",
   "/odoo/action-clickerp_account_followup.action_partner_followup": "res.partner",
+  "/odoo/action-clickerp_account_followup.action_report_followup": "clickerp_account_reports.viewer",
   "/odoo/action-clickerp_account_reports.action_report_aged_payable": "clickerp_account_reports.viewer",
   "/odoo/action-clickerp_account_reports.action_report_aged_receivable": "clickerp_account_reports.viewer",
   "/odoo/action-clickerp_account_reports.action_report_laba_rugi": "clickerp_account_reports.viewer",
@@ -10216,6 +10445,7 @@
   "/odoo/action-clickerp_hcm.action_policy_setup": "hcm.policy",
   "/odoo/action-clickerp_hcm_commission.action_period": "hcm.commission.period",
   "/odoo/action-clickerp_hcm_commission.action_plan": "hcm.commission.plan",
+  "/odoo/action-clickerp_hcm_commission.action_split": "hcm.commission.split",
   "/odoo/action-clickerp_hcm_growth.action_skill": "hr.skill",
   "/odoo/action-clickerp_hcm_growth.action_training": "hcm.training",
   "/odoo/action-clickerp_hcm_growth.action_workload": "hcm.workload.signal",
