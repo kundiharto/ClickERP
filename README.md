@@ -3,7 +3,7 @@
 <img src="docs/assets/hero.svg" alt="ClickERP: ERP yang menunjukkan langkah berikutnya" width="100%">
 
 <img alt="Status: pengembangan aktif" src="https://img.shields.io/badge/Status-pengembangan%20aktif-6552c8?style=flat-square">
-<img alt="Modul: 92" src="https://img.shields.io/badge/Modul-92-6552c8?style=flat-square">
+<img alt="Modul: 93" src="https://img.shields.io/badge/Modul-93-6552c8?style=flat-square">
 <img alt="Tes otomatis: 1.800+" src="https://img.shields.io/badge/Tes%20otomatis-1.800%2B-1d7a5c?style=flat-square">
 <img alt="Bahasa: Indonesia" src="https://img.shields.io/badge/Bahasa-Indonesia-3a62c8?style=flat-square">
 <img alt="Lisensi: LGPL-3" src="https://img.shields.io/badge/Lisensi-LGPL--3-5f6377?style=flat-square">
@@ -22,6 +22,7 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 
 | Waktu | Yang baru |
 |:---|:---|
+| 28 Desember 2026, 04.38 WIB | **Alat pelanggan diingatkan sebelum jatuh tempo kalibrasi.** Daftarnya terisi dari pengiriman, penawarannya dibuat sekali klik, dan hasilnya terbit per nomor seri dengan penerbit orang kedua. [Panduan](docs/modul/penjualan-layanan.md#kalibrasi-alat-pelanggan) |
 | 28 Desember 2026, 03.11 WIB | **Pekerjaan harian yang lebih lancar.** Gudang meminta penawaran perbaikan langsung ke sales, PO yang sama ditahan walau tanda bacanya beda, dan lampiran lama bisa dikumpulkan ke foldernya. [Panduan](docs/modul/penjualan-layanan.md#perbaikan-dari-tiket) |
 | 28 Desember 2026, 03.00 WIB | **Karyawan baru siap digaji sebelum hari gajian.** Atasan, kontrak, gaji, dan rekeningnya diisi dari satu jendela, dan pay run menyebut siapa yang akan tertinggal. [Panduan](docs/modul/sdm.md#sdm-terpadu) |
 | 27 Desember 2026, 22.49 WIB | **Pekerjaan karyawan yang keluar tidak telantar.** Pelanggan, penawaran, faktur, dan persetujuannya berpindah ke penerusnya dari satu halaman, sisanya otomatis pada hari terakhir. [Panduan](docs/modul/sdm.md#sdm-terpadu) |
@@ -31,7 +32,6 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 | 27 Desember 2026, 19.37 WIB | **Permintaan dari situs langsung masuk CRM.** Formulir Hubungi Kami membuat peluang dengan penanggung jawabnya, dan perubahan lewat AI bisa ditelusuri dari log sampai dokumennya. [Panduan](docs/modul/penjualan-layanan.md#permintaan-dari-situs) |
 | 27 Desember 2026, 19.04 WIB | **Penagihan yang lebih terarah.** Penunggak terlama tampil paling atas, faktur yang dipersoalkan bisa ditunda, dan pengingat yang sama tidak terkirim dua kali. [Panduan](docs/modul/keuangan.md#tindak-lanjut-piutang) |
 | 27 Desember 2026, 18.25 WIB | **Mutu di layar pindai, dan ramalan dari penjualan.** Pemeriksaan diisi tanpa pindah halaman, jadwal induk terisi dari rata-rata penjualan, dan order yang terkena perubahan resep diputuskan dulu. [Panduan](docs/barcode.md#pemeriksaan-mutu) |
-| 27 Desember 2026, 17.46 WIB | **Servis dan mutu tanpa ketik ulang.** Perbaikan dibuat dari tiket dengan garansi yang terisi sendiri, laporan teknisi menjadi PDF, dan 20 unit berseri diuji dalam satu tabel. [Panduan](docs/modul/penjualan-layanan.md#perbaikan-dari-tiket) |
 
 **[Lihat semua pembaruan →](CHANGELOG.md)**
 
@@ -89,7 +89,7 @@ Diambil dari [Tutorial ClickERP](https://kundiharto.github.io/ClickERP/); angka 
 
 ## Aplikasi
 
-92 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
+93 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
 
 <details open>
 <summary><b>💰&nbsp; Keuangan dan akuntansi</b> · 16 modul</summary>
@@ -134,7 +134,7 @@ Diambil dari [Tutorial ClickERP](https://kundiharto.github.io/ClickERP/); angka 
 </details>
 
 <details>
-<summary><b>🤝&nbsp; Penjualan, pemasaran, dan layanan</b> · 19 modul</summary>
+<summary><b>🤝&nbsp; Penjualan, pemasaran, dan layanan</b> · 20 modul</summary>
 <br>
 
 | Modul | Fungsi | Dokumen |
@@ -156,6 +156,7 @@ Diambil dari [Tutorial ClickERP](https://kundiharto.github.io/ClickERP/); angka 
 | **Helpdesk**<br><sub><code>clickerp_helpdesk</code></sub> | Tiket, SLA, penugasan otomatis, dan portal | [Baca](docs/modul/penjualan-layanan.md#helpdesk) |
 | **Barang dan Garansi di Tiket**<br><sub><code>clickerp_helpdesk_stock</code></sub> | Barang, nomor seri, pesanan asal, dan sisa garansi terlihat di tiket | [Baca](docs/modul/penjualan-layanan.md#barang-dan-garansi) |
 | **Perbaikan dari Tiket**<br><sub><code>clickerp_helpdesk_repair</code></sub> | Order perbaikan dibuat dari tiket, garansinya terisi sendiri | [Baca](docs/modul/penjualan-layanan.md#perbaikan-dari-tiket) |
+| **Kalibrasi Alat Pelanggan**<br><sub><code>clickerp_customer_calibration</code></sub> | Pengingat jatuh tempo, penawaran sekali klik, dan hasil kalibrasi per nomor seri | [Baca](docs/modul/penjualan-layanan.md#kalibrasi-alat-pelanggan) |
 | **Layanan Lapangan**<br><sub><code>clickerp_field_service</code></sub> | Jadwal, material, lembar kerja, tanda tangan pelanggan | [Baca](docs/modul/penjualan-layanan.md#layanan-lapangan) |
 | **Janji Temu**<br><sub><code>clickerp_appointment</code></sub> | Halaman pemesanan dan pengingat | [Baca](docs/modul/penjualan-layanan.md#janji-temu) |
 

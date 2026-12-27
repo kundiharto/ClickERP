@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="guide_unit_offer" model="clickerp.guide.rule">
+        <field name="code">guide_unit_offer</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.customer.unit')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('step', 'in', ('late', 'soon')), ('id', '!=', False)]</field>
+        <field name="level">action</field>
+        <field name="sequence">10</field>
+        <field name="title">Waktunya menawarkan kalibrasi ulang</field>
+        <field name="body">Alat lain milik pelanggan ini yang waktunya berdekatan ikut dalam penawaran yang sama.</field>
+        <field name="steps">Hubungi pelanggan dulu.
+Klik “Buat Penawaran Kalibrasi”, lalu periksa drafnya.</field>
+        <field name="highlight_buttons">action_quote</field>
+    </record>
+    <record id="guide_unit_ordered" model="clickerp.guide.rule">
+        <field name="code">guide_unit_ordered</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.customer.unit')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('step', '=', 'ordered')]</field>
+        <field name="level">info</field>
+        <field name="sequence">10</field>
+        <field name="title">Kalibrasinya sudah dipesan</field>
+        <field name="body">Jatuh tempo berikutnya terhitung setelah hasil atau sertifikatnya dicatat.</field>
+    </record>
+    <record id="guide_unit_none" model="clickerp.guide.rule">
+        <field name="code">guide_unit_none</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.customer.unit')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('step', '=', 'none')]</field>
+        <field name="level">warning</field>
+        <field name="sequence">20</field>
+        <field name="title">Alat ini belum punya jatuh tempo</field>
+        <field name="body">Jarak kalibrasinya belum diatur, atau tanggal kirim dan kalibrasi terakhirnya belum ada.</field>
+        <field name="steps">Isi “Kalibrasi Terakhir”, atau “Jarak Khusus (bulan)” bila produknya belum diatur.</field>
+        <field name="highlight_fields">last_calibrated,own_months</field>
+    </record>
+    <record id="guide_result_draft" model="clickerp.guide.rule">
+        <field name="code">guide_result_draft</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.calibration.result')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'draft'), ('id', '!=', False)]</field>
+        <field name="level">action</field>
+        <field name="sequence">10</field>
+        <field name="title">Isi hasil ukur, lalu ajukan</field>
+        <field name="reader_title">Hasil ukurnya sedang diisi</field>
+        <field name="body">Koreksinya dihitung sendiri. Setelah diajukan, orang lain yang menerbitkannya.</field>
+        <field name="steps">Pilih alat standar yang dipakai.
+Isi “Pembacaan Alat” di setiap titik ukur.
+Klik “Ajukan”.</field>
+        <field name="highlight_buttons">action_submit</field>
+        <field name="highlight_fields">standard_ids</field>
+    </record>
+    <record id="guide_result_review" model="clickerp.guide.rule">
+        <field name="code">guide_result_review</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.calibration.result')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'review')]</field>
+        <field name="level">action</field>
+        <field name="sequence">10</field>
+        <field name="title">Periksa angkanya, lalu terbitkan</field>
+        <field name="reader_title">Hasilnya sedang diperiksa</field>
+        <field name="body">Setelah terbit, nomornya keluar, isinya terkunci, dan jatuh tempo alatnya bergeser.</field>
+        <field name="steps">Cocokkan nomor seri dan titik ukurnya.
+Klik “Terbitkan”. Bila ada yang salah, isi “Yang Perlu Diperbaiki” lalu klik “Kembalikan ke Teknisi”.</field>
+        <field name="highlight_buttons">action_issue</field>
+        <field name="actor_group_ids" eval="[(4, ref('clickerp_customer_calibration.group_issuer'))]"/>
+    </record>
+    <record id="guide_result_issued" model="clickerp.guide.rule">
+        <field name="code">guide_result_issued</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.calibration.result')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'issued')]</field>
+        <field name="level">success</field>
+        <field name="sequence">10</field>
+        <field name="title">Hasilnya sudah terbit dan terkunci</field>
+        <field name="body">Bila ada yang salah, buat penggantinya. Yang lama tetap tersimpan.</field>
+    </record>
+    <record id="guide_result_replaced" model="clickerp.guide.rule">
+        <field name="code">guide_result_replaced</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.calibration.result')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'replaced')]</field>
+        <field name="level">warning</field>
+        <field name="sequence">10</field>
+        <field name="title">Hasil ini sudah diganti</field>
+        <field name="body">Pakai hasil penggantinya. Yang ini disimpan sebagai riwayat.</field>
+    </record>
+    <record id="guide_recal_policy" model="clickerp.guide.rule">
+        <field name="code">guide_recal_policy</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.recal.policy')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('category_count', '=', 0)]</field>
+        <field name="level">action</field>
+        <field name="sequence">10</field>
+        <field name="title">Tentukan kategori yang dikalibrasi berkala</field>
+        <field name="reader_title">Belum ada kategori yang dikalibrasi berkala</field>
+        <field name="body">Selama belum ada, daftar Alat Pelanggan tetap kosong.</field>
+        <field name="steps">Klik “Atur Kategori”, lalu isi jarak bulannya. Kategori di bawahnya ikut.
+Kembali ke sini, lalu klik “Ambil dari Pengiriman”.
+Pilih “Jasa Kalibrasi Bawaan”.</field>
+        <field name="highlight_buttons">action_open_categories</field>
+        <field name="highlight_fields">service_product_id</field>
+    </record>
+    <record id="guide_recal_service" model="clickerp.guide.rule">
+        <field name="code">guide_recal_service</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.recal.policy')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('category_count', '&gt;', 0), ('service_product_id', '=', False)]</field>
+        <field name="level">warning</field>
+        <field name="sequence">20</field>
+        <field name="title">Jasa kalibrasinya belum dipilih</field>
+        <field name="body">Tanpa itu, sales tidak bisa membuat penawaran kalibrasi sekali klik.</field>
+        <field name="steps">Pilih “Jasa Kalibrasi Bawaan”.</field>
+        <field name="highlight_fields">service_product_id</field>
+    </record>
+    <record id="guide_recal_fetch" model="clickerp.guide.rule">
+        <field name="code">guide_recal_fetch</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.recal.policy')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('category_count', '&gt;', 0), ('unit_count', '=', 0)]</field>
+        <field name="level">action</field>
+        <field name="sequence">15</field>
+        <field name="title">Daftar alatnya belum terisi</field>
+        <field name="body">Pengiriman lama dibaca sekali, lalu yang baru ditambahkan setiap malam.</field>
+        <field name="steps">Klik “Ambil dari Pengiriman”.</field>
+        <field name="highlight_buttons">action_fetch</field>
+    </record>
+</odoo>

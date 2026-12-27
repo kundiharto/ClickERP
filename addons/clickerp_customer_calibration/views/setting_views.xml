@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_recal_policy_form" model="ir.ui.view">
+        <field name="name">clickerp.recal.policy.form</field>
+        <field name="model">clickerp.recal.policy</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0" duplicate="0">
+                <header>
+                    <button name="action_open_categories" type="object" string="Atur Kategori" class="btn-primary" invisible="category_count"/>
+                    <button name="action_open_categories" type="object" string="Atur Kategori" invisible="not category_count"/>
+                    <button name="action_fetch" type="object" string="Ambil dari Pengiriman" class="btn-primary" invisible="not category_count"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1>Kalibrasi Ulang</h1><field name="company_id" readonly="1" groups="base.group_multi_company"/></div>
+                    <group>
+                        <group string="Daftar alat" name="list">
+                            <field name="category_count"/>
+                            <field name="unit_count"/>
+                            <field name="history_months"/>
+                        </group>
+                        <group string="Pengingat" name="remind">
+                            <field name="remind"/>
+                            <field name="ahead_days" invisible="not remind"/>
+                            <field name="service_product_id" options="{'no_create': True}" placeholder="Pilih jasa kalibrasinya"/>
+                        </group>
+                        <group string="Laporan hasil" name="report">
+                            <field name="self_issue"/>
+                            <field name="accreditation" placeholder="Kosongkan bila belum terakreditasi"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_policy" model="ir.actions.server">
+        <field name="name">Kalibrasi Ulang</field>
+        <field name="model_id" ref="model_clickerp_recal_policy"/>
+        <field name="state">code</field>
+        <field name="code">action = model._open()</field>
+        <field name="group_ids" eval="[(4, ref('sales_team.group_sale_manager'))]"/>
+    </record>
+
+    <record id="view_recal_category_list" model="ir.ui.view">
+        <field name="name">product.category.recal.list</field>
+        <field name="model">product.category</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" multi_edit="1" create="0" delete="0" default_order="complete_name">
+                <field name="complete_name" string="Kategori" readonly="1"/>
+                <field name="recal_months" string="Setiap (bulan)" width="130px"/>
+                <field name="recal_skip" widget="boolean_toggle" width="150px"/>
+                <field name="recal_effective" width="130px"/>
+                <field name="product_count" string="Produk" width="90px"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_recal_categories" model="ir.actions.act_window">
+        <field name="name">Jarak Kalibrasi per Kategori</field>
+        <field name="res_model">product.category</field>
+        <field name="view_mode">list</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('view_recal_category_list')})]"/>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Belum ada kategori produk</p><p>Kategori dibuat di menu Kategori Produk.</p></field>
+    </record>
+</odoo>

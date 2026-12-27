@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_unit_sale" name="Alat Pelanggan" parent="sale.sale_order_menu" action="action_unit_sale" sequence="30" groups="sales_team.group_sale_salesman"/>
+    <menuitem id="menu_policy" name="Kalibrasi Ulang" parent="sale.menu_sale_config" action="action_policy" sequence="15" groups="sales_team.group_sale_manager"/>
+
+    <menuitem id="menu_helpdesk_calibration" name="Kalibrasi" parent="clickerp_helpdesk.menu_helpdesk_root" sequence="20"/>
+    <menuitem id="menu_unit_helpdesk" name="Alat Pelanggan" parent="menu_helpdesk_calibration" action="action_unit" sequence="10"/>
+    <menuitem id="menu_result_helpdesk" name="Hasil Kalibrasi" parent="menu_helpdesk_calibration" action="action_result" sequence="20"/>
+    <menuitem id="menu_template_helpdesk" name="Templat Titik Ukur" parent="clickerp_helpdesk.menu_config" action="action_template" sequence="60"/>
+
+    <menuitem id="menu_result_quality" name="Hasil Kalibrasi" parent="clickerp_quality.menu_quality_control" action="action_result" sequence="40" groups="clickerp_quality.group_quality_user"/>
+    <menuitem id="menu_template_quality" name="Templat Titik Ukur" parent="clickerp_quality.menu_quality_config" action="action_template" sequence="60"/>
+</odoo>

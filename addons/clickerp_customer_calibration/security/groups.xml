@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_issuer" model="res.groups">
+        <field name="name">Penerbit Hasil Kalibrasi</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">Memeriksa hasil ukur teknisi, lalu menerbitkannya dengan nomor. Dibawa Manajer Mutu dan Manajer Layanan.</field>
+    </record>
+    <record id="clickerp_quality.group_quality_manager" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('group_issuer'))]"/>
+    </record>
+    <record id="clickerp_helpdesk.group_helpdesk_manager" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('group_issuer'))]"/>
+    </record>
+</odoo>

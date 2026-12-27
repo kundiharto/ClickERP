@@ -260,6 +260,9 @@
     "url": "https://kundiharto.github.io/ClickERP/aplikasi/kurs/"
    }
   },
+  "clickerp_customer_calibration": {
+   "name": "Kalibrasi Alat Pelanggan"
+  },
   "clickerp_documents": {
    "name": "Dokumen",
    "chapter": {
@@ -727,13 +730,6 @@
    "chapter": {
     "title": "Manufaktur",
     "url": "https://kundiharto.github.io/ClickERP/aplikasi/manufaktur/"
-   }
-  },
-  "project": {
-   "name": "Project",
-   "chapter": {
-    "title": "Proyek dan daftar tugas",
-    "url": "https://kundiharto.github.io/ClickERP/aplikasi/proyek/"
    }
   },
   "purchase": {
@@ -1807,7 +1803,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Langganan ▸ Langganan. Saringan Dalam Proses sudah menyala dan berisi 41 kontrak kalibrasi berkala.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-28",
    "menu_paths": [
     "Langganan ▸ Langganan ▸ Langganan",
     "Langganan ▸ Langganan ▸ Penawaran"
@@ -1839,10 +1835,10 @@
     "current_step_count": 7,
     "automation_potential": "partial",
     "friction_refs": [
-     "FRIC-KAL-01"
+     "FRIC-SUB-03"
     ]
    },
-   "searchable_text": "slp l2 02 kontrak kalibrasi tahunan buat tagih dan perpanjang jasa berkala terlewat ditagih atau habis tanpa ada yang menawarkan perpanjangan sekali biarkan sistem menagih tiap periode lalu tawarkan sebelum pelanggan mencari penyedia lain sales proyek instansi finance ar ap tax teknisi qc langganan penawaran clickerp subscriptions sale dikerjakan oleh dibantu keuangan memantau pembayaran mengerjakan jasanya dipakai saat setuju memakai sama setiap bulan tahun harus sudah produk bertanda berulang plan penagihannya dibuat hasil akhir faktur terbit ditawarkan waktunya sebuah rumah sakit mengontrak untuk 40 alat pertama lancar karena semua orang ingat kedua memegangnya pindah tidak kontraknya jatuh ke pesaing sadar 1 buka baca kolom berikutnya mrr 2 satu tab tombol di atasnya 3 hapus saringan dalam proses cari berhenti alasan penutupan nya seperti biasa pilih bulanan pesanan hanya isi baris biaya bayar misalnya survei awal boleh ditulis tersendiri mulai bila berjalan hari ini konfirmasi setelah 4 memeriksa menerbitkan 5 jadwalkan aktivitas diri sendiri 60 berakhir dengan judul 6 tiba klik membuat baru dari 7 sesuaikan harganya itu dikirim ikut disalin tulis lagi memang ulang dikonfirmasi lama ditutup estafet beri tahu meminta nomor po termin khusus otomatis jadi permintaan tercatat tanggal tagihnya kirim daftar jadwal kunjungannya mengurus tagihan kerjanya tetap terpisah masuk memuat dimulai selesai dua kali belum tertagih sengaja sekarang menampilkan jumlahnya dulu masa jeda kecuali anda memilihnya lanjutkan menanyakannya penagihan sampai diperpanjang dijeda gagal ditandai pengecualian penjualnya mendapat pernah bisa dibatalkan gunakan tutup alasannya terjadi penyebab dilakukan muncul diklik padahal tunggu jadwalnya lebih memintanya banyak sekaligus juga dipilih keliru minta membatalkannya nota kredit pilihan hilang produknya berlangganan tambahkan barisnya tandanya diperbaiki data ditolak pertamanya kosong periksa menambah tengah perlu upsell sisa periodenya dihitung sebagian terisi benar harga terbaru lamanya berstatus"
+   "searchable_text": "slp l2 02 kontrak kalibrasi tahunan buat tagih dan perpanjang jasa berkala terlewat ditagih atau habis tanpa ada yang menawarkan perpanjangan sekali biarkan sistem menagih tiap periode lalu tawarkan sebelum pelanggan mencari penyedia lain sales proyek instansi finance ar ap tax teknisi qc langganan penawaran clickerp subscriptions sale dikerjakan oleh dibantu keuangan memantau pembayaran mengerjakan jasanya dipakai saat setuju memakai sama setiap bulan tahun harus sudah produk bertanda berulang plan penagihannya dibuat hasil akhir faktur terbit ditawarkan waktunya sebuah rumah sakit mengontrak untuk 40 alat pertama lancar karena semua orang ingat kedua memegangnya pindah tidak kontraknya jatuh ke pesaing sadar 1 buka baca kolom berikutnya mrr 2 satu tab tombol di atasnya 3 hapus saringan dalam proses cari berhenti alasan penutupan nya seperti biasa pilih bulanan pesanan hanya isi baris biaya bayar misalnya survei awal boleh ditulis tersendiri mulai bila berjalan hari ini konfirmasi setelah 4 memeriksa menerbitkan 5 jadwalkan aktivitas diri sendiri 60 berakhir dengan judul 6 tiba klik membuat baru dari 7 sesuaikan harganya itu dikirim ikut disalin tulis lagi memang ulang dikonfirmasi lama ditutup estafet beri tahu meminta nomor po termin khusus otomatis jadi permintaan tercatat tanggal tagihnya sebutkan jadwal kunjungannya daftar alatnya pada kontak mengurus tagihan tempo bergeser hasilnya dicatat masuk memuat dimulai selesai dua kali belum tertagih sengaja sekarang menampilkan jumlahnya dulu masa jeda kecuali anda memilihnya lanjutkan menanyakannya penagihan sampai diperpanjang dijeda gagal ditandai pengecualian penjualnya mendapat pernah bisa dibatalkan gunakan tutup alasannya terjadi penyebab dilakukan muncul diklik padahal tunggu jadwalnya lebih memintanya banyak sekaligus juga dipilih keliru minta membatalkannya nota kredit pilihan hilang produknya berlangganan tambahkan barisnya tandanya diperbaiki data ditolak pertamanya kosong periksa menambah tengah perlu upsell sisa periodenya dihitung sebagian terisi benar harga terbaru lamanya berstatus"
   },
   {
    "id": "SLP-L3-01",
@@ -2219,7 +2215,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Tiket latihan buatan sendiri, tanpa pelanggan, supaya tidak ada email yang terkirim.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-28",
    "menu_paths": [
     "Helpdesk ▸ Tiket ▸ Tiket Saya",
     "Helpdesk ▸ Tiket ▸ Semua Tiket"
@@ -2430,7 +2426,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Tiket mana pun yang sedang dikerjakan dan belum punya tugas lapangan. Buka saja, tidak perlu membuat tugasnya.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-28",
    "menu_paths": [
     "Helpdesk ▸ Tiket ▸ Tiket Saya",
     "Layanan Lapangan ▸ Tugas"
@@ -2643,7 +2639,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Tiket satu tahun dengan empat kebijakan SLA; pakai saringan SLA Gagal di Analisis Tiket.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-28",
    "menu_paths": [
     "Helpdesk ▸ Pelaporan ▸ Analisis Status SLA",
     "Helpdesk ▸ Pelaporan ▸ Analisis Tiket"
@@ -3530,7 +3526,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Permintaan Penawaran berstatus PPw Dikirim. Klik angka PPw Dikirim di atas daftar.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-28",
    "menu_paths": [
     "Pembelian ▸ Order ▸ Permintaan Penawaran",
     "Insights ▸ Rekomendasi"
@@ -4222,7 +4218,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Penerimaan yang belum divalidasi dan produknya wajib diperiksa.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-28",
    "menu_paths": [
     "Inventaris ▸ Operasi ▸ Transfer ▸ Penerimaan",
     "Mutu ▸ Kontrol ▸ Pemeriksaan Mutu",
@@ -4331,7 +4327,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Data latihan belum memuat nomor seri. Terima dan kirim satu produk berseri lebih dulu.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-28",
    "menu_paths": [
     "Barcode",
     "Inventaris ▸ Produk ▸ Nomor Seri / Lot"
@@ -4464,7 +4460,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Penerimaan dari pemasok luar negeri yang sudah divalidasi, setelah Biaya Impor diaktifkan.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-28",
    "menu_paths": [
     "Pembelian ▸ Order ▸ Penerimaan Perlu Biaya Impor",
     "Pembelian ▸ Order ▸ Biaya Impor"
@@ -4796,7 +4792,7 @@
   {
    "id": "QCK-L3-03",
    "title": "Buat laporan hasil kalibrasi per nomor seri untuk pelanggan",
-   "summary": "Isi hasil ukur satu tugas untuk satu nomor seri, lalu kirim laporan PDF yang isinya terkunci.",
+   "summary": "Buka surat jalannya, isi hasil ukur setiap alat, lalu terbitkan laporan bernomor yang isinya terkunci.",
    "problem": "Pelanggan minta sertifikat dengan nomor seri, titik ukur, koreksi, dan ketidakpastian untuk audit mereka.",
    "primary_role": "teknisi-qc",
    "related_roles": [
@@ -4807,69 +4803,77 @@
    "level": "L3",
    "category": "edge_case",
    "modules": [
-    "clickerp_field_service"
+    "clickerp_customer_calibration",
+    "stock",
+    "clickerp_helpdesk",
+    "clickerp_quality"
    ],
    "tags": [
     "kalibrasi",
     "laporan",
     "nomor seri",
     "ketidakpastian",
-    "titik ukur"
+    "titik ukur",
+    "koreksi"
    ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "project.group_project_user"
+    "clickerp_helpdesk.group_helpdesk_user",
+    "clickerp_quality.group_quality_user",
+    "sales_team.group_sale_salesman",
+    "clickerp_roles.group_business_view"
    ],
    "status": "verified",
    "feature_status": "partial",
    "availability": "ready",
    "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": "Belum ada templat kalibrasi di data latihan. Manajer Layanan membuatnya lebih dulu.",
-   "last_verified_at": "2026-12-27",
+   "sandbox_anchor": "Buka satu alat di Alat Pelanggan, lalu klik Isi Hasil Kalibrasi. Alat standarnya dijadwalkan lebih dulu di Mutu ▸ Kontrol ▸ Alat Standar.",
+   "last_verified_at": "2026-12-28",
    "menu_paths": [
-    "Layanan Lapangan ▸ Tugas",
-    "Layanan Lapangan ▸ Konfigurasi ▸ Templat Lembar Kerja",
-    "Layanan Lapangan ▸ Konfigurasi ▸ Proyek"
+    "Helpdesk ▸ Kalibrasi ▸ Hasil Kalibrasi",
+    "Helpdesk ▸ Kalibrasi ▸ Alat Pelanggan",
+    "Mutu ▸ Kontrol ▸ Hasil Kalibrasi",
+    "Mutu ▸ Kontrol ▸ Alat Standar"
    ],
    "deep_links": [
     {
-     "label": "Buka Tugas",
-     "url": "/odoo/action-clickerp_field_service.action_fsm_task",
+     "label": "Teknisi: Hasil Kalibrasi",
+     "url": "/odoo/action-clickerp_customer_calibration.action_result",
      "required_permissions": [
-      "project.group_project_user"
+      "clickerp_helpdesk.group_helpdesk_user",
+      "clickerp_roles.group_business_view"
      ],
-     "menu_xmlid": "clickerp_field_service.menu_fsm_root",
-     "action_xmlid": "clickerp_field_service.action_fsm_task"
+     "menu_xmlid": "clickerp_customer_calibration.menu_result_quality",
+     "action_xmlid": "clickerp_customer_calibration.action_result"
     },
     {
-     "label": "Buka Templat Lembar Kerja",
-     "url": "/odoo/action-clickerp_field_service.action_wtpl",
+     "label": "Penerbit: Hasil Kalibrasi",
+     "url": "/odoo/action-clickerp_customer_calibration.action_result",
      "required_permissions": [
-      "project.group_project_manager"
+      "clickerp_quality.group_quality_user"
      ],
-     "menu_xmlid": "clickerp_field_service.menu_fsm_wtpl",
-     "action_xmlid": "clickerp_field_service.action_wtpl"
+     "menu_xmlid": "clickerp_customer_calibration.menu_result_quality",
+     "action_xmlid": "clickerp_customer_calibration.action_result"
     },
     {
-     "label": "Buka Proyek",
-     "url": "/odoo/action-clickerp_field_service.action_fsm_project",
+     "label": "Buka Alat Pelanggan",
+     "url": "/odoo/action-clickerp_customer_calibration.action_unit",
      "required_permissions": [
-      "project.group_project_manager"
+      "clickerp_helpdesk.group_helpdesk_user",
+      "clickerp_roles.group_business_view"
      ],
-     "menu_xmlid": "clickerp_field_service.menu_fsm_projects",
-     "action_xmlid": "clickerp_field_service.action_fsm_project"
+     "menu_xmlid": "clickerp_customer_calibration.menu_unit_helpdesk",
+     "action_xmlid": "clickerp_customer_calibration.action_unit"
     }
    ],
    "friction": {
-    "friction_level": "moderate",
+    "friction_level": "smooth",
     "current_step_count": 6,
     "automation_potential": "partial",
-    "friction_refs": [
-     "FRIC-KAL-02"
-    ]
+    "friction_refs": []
    },
-   "searchable_text": "qck l3 03 buat laporan hasil kalibrasi per nomor seri untuk pelanggan minta sertifikat dengan titik ukur koreksi dan ketidakpastian audit mereka isi satu tugas lalu kirim pdf yang isinya terkunci teknisi qc admin sales cs b2b industri layanan lapangan konfigurasi templat lembar kerja proyek clickerp field service peran tugasnya di alur ini manajer menyiapkan isian kalibrasinya mengisi menyelesaikannya penjualan mengirim laporannya ke menjelaskan jenis dokumen diterima dipakai saat meminta setiap unit akhirnya tidak bisa diubah lagi hasilnya berjudul bukan dari laboratorium terakreditasi bila auditor mensyaratkan alatnya lampirkan aslinya membeli enam termometer akan diaudit minggu depan tersedia hanya berisi alat tanpa nama pemeriksanya 1 sebagai tiga 2 karangan 3 coba klik tandai selesai wajib masih kosong perhatikan pesannya persiapan sekali saja oleh buka suhu ruang standar centang pada harus ada memakai itu permintaan pastikan standarnya berlaku mutu kontrol lihat panduan jadwal help l4 01 tulis serinya judul pilih pelanggannya kerjanya isiannya muncul sendiri 4 orang lain membaca ulang angkanya sebelum diselesaikan 5 cetak estafet siap dikirim sebutkan jumlah unitnya supaya berkasnya dicocokkan 6 cocokkan surat jalan setelah selalu sama berarti diduplikat kembali dibuat tiket terlampir diketik otomatis stok atau dihitung sistem berasal perhitungan mengerjakan adalah akun akses templatnya terjadi penyebab dilakukan menu anda agen administrator menambahkan proyeknya disebut jangan nol melewatinya angka salah sudah baru bahwa lama diganti menolak diminta sertifikatnya tanggal pengukuran punya tahu dokumennya"
+   "searchable_text": "qck l3 03 buat laporan hasil kalibrasi per nomor seri untuk pelanggan minta sertifikat dengan titik ukur koreksi dan ketidakpastian audit mereka buka surat jalannya isi setiap alat lalu terbitkan bernomor yang isinya terkunci teknisi qc admin sales cs b2b industri helpdesk mutu kontrol standar clickerp customer calibration stock quality inventaris peran tugasnya di alur ini atau agen layanan mengisi mengajukannya manajer memeriksa angkanya menerbitkannya mengirim laporannya ke dipakai saat meminta unit akhirnya satu tidak bisa diubah lagi menyebut bahwa dokumen itu bukan laboratorium terakreditasi selama akreditasi perusahaan belum diisi bila auditor mensyaratkan kirim alatnya klik catat membeli enam termometer akan diaudit minggu depan tersedia hanya lembar kerja berisi tanpa nama pemeriksanya 1 pilih 2 karangan dua perhatikan terisi sendiri 3 kosongkan pembacaan ajukan baca pesannya persiapan sekali jenis oleh templat menu konfigurasi batasnya kategorinya ukurnya mengikuti terakhir produk sama ada permintaan menjadi sudah dikenal kondisi ruang banyak centang semuanya daftar ubah sekaligus ketik juga diminta koreksinya dihitung 4 estafet hasilnya muncul pekerjaan saya milik penerbit 5 cocokkan salah perlu diperbaiki kembalikan 6 dari riwayat pelanggannya cetak beberapa dicetak daftarnya mengukur menerbitkan kecuali diizinkan pengaturan ulang masa berlakunya mencakup tanggal pengukuran ditolak lihat panduan jadwal help l4 01 terbit pengganti lama tetap tersimpan disebut barunya adalah dikurangi berasal perhitungan angka nol harus dicentang kolom diukur membedakan berurutan tahun baru keluar diterbitkan jatuh tempo bergeser pesanan jasanya mendapat catatan terjadi penyebab dilakukan tombol jalan barangnya punya jarak stoknya siap penjualan mengatur pengajuan lengkap jangan melewatinya setelah diajukan lembarnya sedang diperiksa tarik kembali perbaiki luar batas disetel apa adanya tawarkan perbaikannya menolak jumlah dikirim cocok label orang kedua tahu dokumennya"
   },
   {
    "id": "QCK-L4-01",
@@ -4957,7 +4961,7 @@
   {
    "id": "QCK-L4-02",
    "title": "Ingatkan pelanggan sebelum kalibrasi tahunan alatnya jatuh tempo",
-   "summary": "Buat satu tugas kalibrasi ulang untuk setiap unit, supaya pelanggan dihubungi sebelum jatuh tempo.",
+   "summary": "Alat yang pernah dikirim terdaftar sendiri. Sales diingatkan sebelum jatuh tempo dan menawarkan kalibrasinya sekali klik.",
    "problem": "Alat yang terjual tahun lalu waktunya dikalibrasi ulang, tetapi tidak ada yang tahu unit mana dan milik siapa.",
    "primary_role": "teknisi-qc",
    "related_roles": [
@@ -4968,59 +4972,74 @@
    "level": "L4",
    "category": "control_strategy",
    "modules": [
-    "clickerp_field_service",
-    "project"
+    "clickerp_customer_calibration",
+    "sale",
+    "clickerp_helpdesk"
    ],
    "tags": [
     "kalibrasi ulang",
     "jatuh tempo",
     "pengingat",
-    "pelanggan"
+    "alat pelanggan",
+    "nomor seri",
+    "penawaran"
    ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "project.group_project_user"
+    "clickerp_helpdesk.group_helpdesk_user",
+    "clickerp_quality.group_quality_user",
+    "sales_team.group_sale_salesman",
+    "clickerp_roles.group_business_view"
    ],
    "status": "verified",
    "feature_status": "partial",
    "availability": "ready",
    "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": "Belum ada daftar unit pelanggan di data latihan. Buat satu tugas untuk mencobanya.",
-   "last_verified_at": "2026-12-27",
+   "sandbox_anchor": "Penjualan ▸ Order ▸ Alat Pelanggan. Daftarnya terisi setelah Manajer Penjualan mengatur jarak kalibrasi satu kategori.",
+   "last_verified_at": "2026-12-28",
    "menu_paths": [
-    "Layanan Lapangan ▸ Tugas",
-    "Layanan Lapangan ▸ Konfigurasi ▸ Proyek"
+    "Penjualan ▸ Order ▸ Alat Pelanggan",
+    "Penjualan ▸ Konfigurasi ▸ Kalibrasi Ulang",
+    "Helpdesk ▸ Kalibrasi ▸ Alat Pelanggan"
    ],
    "deep_links": [
     {
-     "label": "Buka Tugas",
-     "url": "/odoo/action-clickerp_field_service.action_fsm_task",
+     "label": "Sales: Alat Pelanggan",
+     "url": "/odoo/action-clickerp_customer_calibration.action_unit_sale",
      "required_permissions": [
-      "project.group_project_user"
+      "sales_team.group_sale_salesman"
      ],
-     "menu_xmlid": "clickerp_field_service.menu_fsm_root",
-     "action_xmlid": "clickerp_field_service.action_fsm_task"
+     "menu_xmlid": "clickerp_customer_calibration.menu_unit_sale",
+     "action_xmlid": "clickerp_customer_calibration.action_unit_sale"
     },
     {
-     "label": "Buka Proyek",
-     "url": "/odoo/action-clickerp_field_service.action_fsm_project",
+     "label": "Teknisi: Alat Pelanggan",
+     "url": "/odoo/action-clickerp_customer_calibration.action_unit",
      "required_permissions": [
-      "project.group_project_manager"
+      "clickerp_helpdesk.group_helpdesk_user",
+      "clickerp_roles.group_business_view"
      ],
-     "menu_xmlid": "clickerp_field_service.menu_fsm_projects",
-     "action_xmlid": "clickerp_field_service.action_fsm_project"
+     "menu_xmlid": "clickerp_customer_calibration.menu_unit_helpdesk",
+     "action_xmlid": "clickerp_customer_calibration.action_unit"
+    },
+    {
+     "label": "Manajer Penjualan: Kalibrasi Ulang",
+     "url": "/odoo/action-clickerp_customer_calibration.action_policy",
+     "required_permissions": [
+      "sales_team.group_sale_manager"
+     ],
+     "menu_xmlid": "clickerp_customer_calibration.menu_policy",
+     "action_xmlid": "clickerp_customer_calibration.action_policy"
     }
    ],
    "friction": {
-    "friction_level": "high_friction",
-    "current_step_count": 8,
-    "automation_potential": "full_with_permission",
-    "friction_refs": [
-     "FRIC-KAL-01"
-    ]
+    "friction_level": "smooth",
+    "current_step_count": 6,
+    "automation_potential": "partial",
+    "friction_refs": []
    },
-   "searchable_text": "qck l4 02 ingatkan pelanggan sebelum kalibrasi tahunan alatnya jatuh tempo alat yang terjual tahun lalu waktunya dikalibrasi ulang tetapi tidak ada tahu unit mana dan milik siapa buat satu tugas untuk setiap supaya dihubungi teknisi qc admin sales cs b2b industri pengingat layanan lapangan konfigurasi proyek clickerp field service project peran tugasnya di alur ini membuat manajer menyiapkan proyeknya memeriksa daftar bulan depan penjualan menghubungi penawaran kalibrasinya dipakai saat selesai atau dikirim perlu lagi hasil akhirnya punya tanggal petugas mengingatnya belum terisi sendiri dari pengiriman panduan memakai tetap oleh orang sebuah rumah sakit membeli empat ukur tahunannya mereka jasa lain 1 buka 2 isi batas waktu besok petugasnya anda 3 pekerjaan saya muncul kelompok tujuh hari ke cukup sekali mengalibrasi baru itu tulis nomor serinya judul pilih pelanggannya temponya masih sebenarnya 4 dengan akan ia harus akses 5 awal dalam tampilan kalender periksa jumlah estafet serahkan lengkap 6 hubungi gabungkan semua sama pesan 7 penawarannya bila setuju rutin tawarkan kontrak help slp l2 8 setelah tandai ulangi langkah sudah terlanjur susun daftarnya excel catatan impor kolomnya pindah terdekat tanggalnya mendekat otomatis sistem hanya mengingatkan kalau beberapa digabung salah satunya pasti terlewat seri diketik diambil stok cocokkan label selesainya berikutnya karena selalu diulang kampanye kurang cocok mengikuti kontak sehingga dihitung terjadi penyebab dilakukan keluar atas nama lama mengganti terbuka dua kali dikabarkan kelompokkan menurut terlalu panjang tercatat tanyakan batalkan gagal pada baris berbeda samakan namanya saja diketahui dicatat minta foto diserahkan habis"
+   "searchable_text": "qck l4 02 ingatkan pelanggan sebelum kalibrasi tahunan alatnya jatuh tempo alat yang terjual tahun lalu waktunya dikalibrasi ulang tetapi tidak ada tahu unit mana dan milik siapa pernah dikirim terdaftar sendiri sales diingatkan menawarkan kalibrasinya sekali klik teknisi qc admin cs b2b industri pengingat nomor seri penawaran penjualan order konfigurasi helpdesk clickerp customer calibration sale peran tugasnya di alur ini manajer menentukan apa berkala saja menghubungi membuat penawarannya atau agen layanan melengkapi mencatat hasilnya dipakai saat mendekati jadwal hasil akhirnya dihubungi berikutnya terhitung pesan terkirim ke sistem hanya mengingatkan salesnya sebuah rumah sakit membeli empat ukur tahunannya bulan mereka memakai jasa lain 1 buka hapus saringan perlu ditawarkan untuk melihat semua 2 satu baca tab ikut 3 buat periksa isinya batalkan kembali daftar daftarnya masih kosong kerjakan persiapan bawah lebih dulu dengan akun oleh atur kategori isi jarak bulannya misalnya 12 bawahnya centang aksesori larutan pengaturannya pilih bawaan ambil dari pengiriman dua terakhir langsung masuk setiap kali barisnya pekerjaan saya baris berapa pun jumlah hubungi tanyakan apakah sekaligus belum tercatat itu berdekatan dalam draf sama 4 harga jumlahnya kirim konfirmasi setelah setuju statusnya menjadi sudah dipesan estafet tampil 5 catat dikerjakan ikuti panduan help l3 03 laboratorium luar sertifikat berkasnya 6 sertifikatnya bergeser mau tunda hentikan tanggal alasannya diperbarui malam barang tanpa per diretur keluar bila diketahui bertanda retur dihitung selama boleh menyusul tempel beberapa dipisahkan koma dipecah muat barunya menu menampilkan anda semuanya batal kedaluwarsa lagi rekan bisa tawari pengingatnya dimatikan pengaturan begitu juga harinya bawaannya 60 hari terjadi penyebab dilakukan punya mengerjakan persiapannya kategorinya induknya pada produknya ditolak karena jasanya dipilih memilihnya jaraknya diatur tanggalnya khusus membawa dibeli tempat pengirimannya baru terakhirnya atas nama cocokkan label ditunda alasan sehingga temponya diselesaikan"
   },
   {
    "id": "PRD-L1-01",
@@ -5355,7 +5374,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Order produksi berstatus selesai yang produk jadinya masih ada di stok.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-28",
    "menu_paths": [
     "Manufaktur ▸ Operasi ▸ Order Pembongkaran",
     "Manufaktur ▸ Operasi ▸ Pembuangan"
@@ -6313,7 +6332,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Log berisi percakapan contoh. Setujui satu usulan kecil bila belum ada perubahan data.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-28",
    "menu_paths": [
     "AI ▸ Log Audit",
     "AI ▸ Usulan Tindakan",
@@ -6341,7 +6360,9 @@
       "clickerp_appraisals.group_appraisal_user",
       "clickerp_barcode.group_barcode_manager",
       "clickerp_barcode.group_barcode_user",
+      "clickerp_customer_calibration.group_issuer",
       "clickerp_help.group_help_manager",
+      "clickerp_helpdesk.group_helpdesk_manager",
       "clickerp_insights.group_insight_admin",
       "clickerp_insights.group_insight_org",
       "clickerp_insights.group_insight_rule",
@@ -6473,7 +6494,9 @@
       "clickerp_appraisals.group_appraisal_user",
       "clickerp_barcode.group_barcode_manager",
       "clickerp_barcode.group_barcode_user",
+      "clickerp_customer_calibration.group_issuer",
       "clickerp_help.group_help_manager",
+      "clickerp_helpdesk.group_helpdesk_manager",
       "clickerp_insights.group_insight_admin",
       "clickerp_insights.group_insight_org",
       "clickerp_insights.group_insight_rule",
@@ -6605,7 +6628,9 @@
       "clickerp_appraisals.group_appraisal_user",
       "clickerp_barcode.group_barcode_manager",
       "clickerp_barcode.group_barcode_user",
+      "clickerp_customer_calibration.group_issuer",
       "clickerp_help.group_help_manager",
+      "clickerp_helpdesk.group_helpdesk_manager",
       "clickerp_insights.group_insight_admin",
       "clickerp_insights.group_insight_org",
       "clickerp_insights.group_insight_rule",
@@ -6920,7 +6945,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Pengajuan berstatus Akan Disetujui di Cuti ▸ Manajemen ▸ Cuti.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-28",
    "menu_paths": [
     "Cuti ▸ Manajemen ▸ Cuti",
     "Cuti ▸ Overview"
@@ -10090,7 +10115,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Pengiriman alat kualitas air yang sudah selesai dan difakturkan, dengan barang yang dibeli lewat order pembelian.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-28",
    "menu_paths": [
     "Mutu ▸ Kontrol ▸ Peringatan Mutu",
     "Pembelian ▸ Order ▸ Klaim Pemasok",
@@ -10630,25 +10655,23 @@
   {
    "id": "E2E-L4-02",
    "title": "Kalibrasi tahunan alat pelanggan dari pengingat sampai faktur",
-   "summary": "Alat yang dijual tahun lalu waktunya dikalibrasi lagi. Pengingatnya otomatis, lalu berjalan dari penawaran, pengerjaan teknisi, sampai faktur.",
+   "summary": "Alat yang dijual tahun lalu waktunya dikalibrasi lagi. Sales diingatkan, menawarkannya sekali klik, lalu berjalan sampai hasilnya terbit dan jasanya tertagih.",
    "problem": "Kalibrasi ulang adalah pendapatan berulang, tetapi hari ini bergantung pada ingatan sales dan catatan terpisah.",
    "primary_role": "end-to-end",
    "related_roles": [
     "admin-sales-cs",
     "sales-b2b",
     "teknisi-qc",
-    "gudang",
     "finance"
    ],
    "department": "Lintas departemen",
    "level": "L4",
    "category": "end_to_end",
    "modules": [
-    "clickerp_marketing_automation",
+    "clickerp_customer_calibration",
     "sale",
     "clickerp_helpdesk",
-    "clickerp_field_service",
-    "repair",
+    "clickerp_quality",
     "account"
    ],
    "tags": [
@@ -10656,16 +10679,15 @@
     "pengingat tahunan",
     "jasa",
     "teknisi",
-    "lembar kerja",
+    "hasil kalibrasi",
+    "sertifikat",
     "pendapatan berulang"
    ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_marketing_automation.group_marketing_automation_user",
     "sales_team.group_sale_salesman",
     "clickerp_helpdesk.group_helpdesk_user",
-    "project.group_project_user",
-    "stock.group_stock_user",
+    "clickerp_quality.group_quality_user",
     "account.group_account_invoice",
     "clickerp_roles.group_business_view"
    ],
@@ -10674,26 +10696,35 @@
    "availability": "ready",
    "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": "Pesanan alat ukur berumur sekitar sebelas bulan, dan produk jasa kalibrasi yang sudah ada di daftar produk.",
+   "sandbox_anchor": "Penjualan ▸ Order ▸ Alat Pelanggan, setelah jarak kalibrasi kategorinya diatur. Produk jasa kalibrasi sudah ada di daftar produk.",
    "last_verified_at": "2026-12-28",
    "menu_paths": [
-    "Otomasi Pemasaran ▸ Kampanye",
+    "Penjualan ▸ Order ▸ Alat Pelanggan",
     "Penjualan ▸ Order ▸ Penawaran",
-    "Layanan Lapangan ▸ Rute Hari Ini",
-    "Perbaikan ▸ Order",
-    "Keuangan & Akuntansi ▸ Pelanggan ▸ Faktur",
-    "Helpdesk ▸ Tiket ▸ Tiket Saya",
-    "Layanan Lapangan ▸ Tugas"
+    "Helpdesk ▸ Kalibrasi ▸ Alat Pelanggan",
+    "Helpdesk ▸ Kalibrasi ▸ Hasil Kalibrasi",
+    "Mutu ▸ Kontrol ▸ Hasil Kalibrasi",
+    "Keuangan & Akuntansi ▸ Pelanggan ▸ Faktur"
    ],
    "deep_links": [
     {
-     "label": "Pemasaran: Kampanye",
-     "url": "/odoo/action-clickerp_marketing_automation.action_campaign",
+     "label": "Sales: Alat Pelanggan",
+     "url": "/odoo/action-clickerp_customer_calibration.action_unit_sale",
      "required_permissions": [
-      "clickerp_marketing_automation.group_marketing_automation_user"
+      "sales_team.group_sale_salesman"
      ],
-     "menu_xmlid": "clickerp_marketing_automation.menu_ma_campaign",
-     "action_xmlid": "clickerp_marketing_automation.action_campaign"
+     "menu_xmlid": "clickerp_customer_calibration.menu_unit_sale",
+     "action_xmlid": "clickerp_customer_calibration.action_unit_sale"
+    },
+    {
+     "label": "Teknisi: Alat Pelanggan",
+     "url": "/odoo/action-clickerp_customer_calibration.action_unit",
+     "required_permissions": [
+      "clickerp_helpdesk.group_helpdesk_user",
+      "clickerp_roles.group_business_view"
+     ],
+     "menu_xmlid": "clickerp_customer_calibration.menu_unit_helpdesk",
+     "action_xmlid": "clickerp_customer_calibration.action_unit"
     },
     {
      "label": "Sales: Penawaran",
@@ -10706,23 +10737,23 @@
      "action_xmlid": "sale.action_quotations_with_onboarding"
     },
     {
-     "label": "Teknisi: Rute Hari Ini",
-     "url": "/odoo/action-clickerp_field_service.action_fsm_route",
+     "label": "Teknisi: Hasil Kalibrasi",
+     "url": "/odoo/action-clickerp_customer_calibration.action_result",
      "required_permissions": [
-      "project.group_project_user"
+      "clickerp_helpdesk.group_helpdesk_user",
+      "clickerp_roles.group_business_view"
      ],
-     "menu_xmlid": "clickerp_field_service.menu_fsm_route",
-     "action_xmlid": "clickerp_field_service.action_fsm_route"
+     "menu_xmlid": "clickerp_customer_calibration.menu_result_quality",
+     "action_xmlid": "clickerp_customer_calibration.action_result"
     },
     {
-     "label": "Gudang: Perbaikan",
-     "url": "/odoo/repairs",
+     "label": "Penerbit: Hasil Kalibrasi",
+     "url": "/odoo/action-clickerp_customer_calibration.action_result",
      "required_permissions": [
-      "clickerp_roles.group_business_view",
-      "stock.group_stock_user"
+      "clickerp_quality.group_quality_user"
      ],
-     "menu_xmlid": "repair.repair_order_menu",
-     "action_xmlid": "repair.action_repair_order_tree"
+     "menu_xmlid": "clickerp_customer_calibration.menu_result_quality",
+     "action_xmlid": "clickerp_customer_calibration.action_result"
     },
     {
      "label": "Keuangan: Faktur",
@@ -10736,14 +10767,12 @@
     }
    ],
    "friction": {
-    "friction_level": "high_friction",
-    "current_step_count": 16,
+    "friction_level": "smooth",
+    "current_step_count": 11,
     "automation_potential": "partial",
-    "friction_refs": [
-     "FRIC-KAL-01"
-    ]
+    "friction_refs": []
    },
-   "searchable_text": "e2e l4 02 kalibrasi tahunan alat pelanggan dari pengingat sampai faktur ulang adalah pendapatan berulang tetapi hari ini bergantung pada ingatan sales dan catatan terpisah yang dijual tahun lalu waktunya dikalibrasi lagi pengingatnya otomatis berjalan penawaran pengerjaan teknisi lintas peran admin cs b2b industri qc gudang logistik finance ar ap tax jasa lembar kerja otomasi pemasaran kampanye penjualan order layanan lapangan rute perbaikan keuangan akuntansi helpdesk tiket saya tugas clickerp marketing automation sale field service repair account penagihan tugasnya di alur manajer membuat satu kali staf menawarkan mengonfirmasi pesanannya agen untuk memilih jadwalnya mengerjakan mengisi meminta tanda tangan akuntan menagih mencatat pembayaran dipakai saat mendekati setahun sejak dibeli hasil akhirnya alatnya terkalibrasi kerjanya ditandatangani jasanya tertagih sebuah laboratorium membeli bulan januari sertifikatnya habis tepat sebelum audit mereka menjualnya sudah lupa menghubungi penyedia lain lebih dulu mengingatkan seharusnya tiap hilang tanpa ada sadar buat daftarkan beberapa pesanan lama dengan peserta supaya tidak perlu menunggu pakai produk daftar siapkan akun punya hak biasa bisa dibuat oleh pekerjaan terjadwal server latihan terjadwalnya dimatikan aktivitasnya akan muncul sendiri sekali saja 1 klik baru pilih target pemicu tanggal 2 sebagai kolom tanggalnya isi jeda 335 saring hanya dikonfirmasi 3 tab aktivitas tambahkan berisi tawarkan tenggat tujuh 4 mulai ke nya lewat estafet pemilik sekitar sebulan genap 5 buka periksa apakah itu memang 6 hubungi tanyakan dikerjakan tempat atau dikirim 7 kirim konfirmasi setelah disetujui bila diaktifkan tombol tampil anda mengklik minta menyetujui datanya kirimkan nomor nama serinya 8 ketik seri tulis judul 9 10 belum diisi lengkapi 11 lokasi timer kerjakan kalibrasinya 12 kondisi dilakukan uji fungsinya 13 menandatangani layar tandai selesai laporan terlampir mendapat tiketnya masih terbuka 14 lampirkan tutup 15 16 bayar uangnya masuk bengkel ganti langkah selesaikan menjadi bukan pesan langsung memeriksa menghitung sertifikat sebenarnya tetap ditanyakan ditandai terisi bukti ditagih aslinya kedua jadi jangan milik stok kita mengubah jumlah terjadi penyebab pernah diingatkan dimulai barang membaca jenis menutup persempit saringan kampanyenya haknya orangnya merangkap administrator mencentang kartu juga orang salah usulan teknisinya diikuti diperiksa menggantinya seperti dua diklik batalkan difakturkan diterima retur pengirimannya dibuka divalidasi lamanya nota kredit lulus diperbaiki drafnya pelanggannya ditutup hasilnya fakturnya lunas"
+   "searchable_text": "e2e l4 02 kalibrasi tahunan alat pelanggan dari pengingat sampai faktur ulang adalah pendapatan berulang tetapi hari ini bergantung pada ingatan sales dan catatan terpisah yang dijual tahun lalu waktunya dikalibrasi lagi diingatkan menawarkannya sekali klik berjalan hasilnya terbit jasanya tertagih lintas peran admin cs b2b industri teknisi qc finance ar ap tax jasa hasil sertifikat penjualan order penawaran helpdesk mutu kontrol keuangan akuntansi clickerp customer calibration sale quality account penagihan tugasnya di alur manajer mengatur jarak per kategori saja staf menawarkan mengonfirmasi pesanannya mengirim atau agen layanan mengerjakan mencatat sertifikatnya menerbitkan dikerjakan sendiri akuntan menagih pembayaran dipakai saat mendekati jadwal kalibrasinya akhirnya alatnya terkalibrasi tersimpan nomor seri sebuah laboratorium membeli bulan januari habis tepat sebelum audit mereka menjualnya sudah lupa menghubungi penyedia lain lebih dulu mengingatkan seharusnya tiap hilang tanpa ada sadar pastikan persiapan panduan help qck supaya daftarnya terisi pengiriman lama pakai produk daftar siapkan dua akun untuk langkah penerbit mengukur tidak bisa 1 buka baris pekerjaan saya itu muncul 60 jatuh tempo 2 hubungi tanyakan apakah masih serinya tempat dikirim 3 buat milik berdekatan ikut ditawarkan 4 periksa harganya kirim konfirmasi setelah disetujui bila diaktifkan selesaikan minta estafet ke berstatus dipesan kabari pengerjaannya 5 isi standar pembacaannya 6 ajukan 7 angkanya terbitkan pesanan mendapat bahwa luar ganti catat tanggal berkasnya beberapa sekaligus 8 cetak laporan unduh 9 10 fakturnya 11 bayar uangnya masuk pengerjaan lokasi perlu tanda tangan membuat tugas teknisinya tiket seperti kunjungan lapangan ads l2 03 ukurnya tetap diisi pengingatnya bukan pesan langsung memeriksa satu ia dihubungi semua berikutnya bergeser dicatat dikonfirmasi batal kedaluwarsa mengubah jumlah ditagih terkirim produknya menurut terjadi penyebab dilakukan kosong belum diatur persiapannya padahal selesai temponya menunda anggaran baru tunda hentikan alasannya diterima lewat retur pengirimannya dibuka jangan divalidasi lamanya menunggu nota kredit keluar batas diperbaiki perbaikan drafnya pelanggannya setiap punya hanya lunas"
   }
  ],
  "route_to_tutorials": {
@@ -10835,7 +10864,24 @@
    "QCK-L4-01"
   ],
   "/odoo/action-clickerp_calibration.action_standard_equipment": [
+   "QCK-L3-03",
    "QCK-L4-01"
+  ],
+  "/odoo/action-clickerp_customer_calibration.action_policy": [
+   "QCK-L4-02"
+  ],
+  "/odoo/action-clickerp_customer_calibration.action_result": [
+   "E2E-L4-02",
+   "QCK-L3-03"
+  ],
+  "/odoo/action-clickerp_customer_calibration.action_unit": [
+   "E2E-L4-02",
+   "QCK-L3-03",
+   "QCK-L4-02"
+  ],
+  "/odoo/action-clickerp_customer_calibration.action_unit_sale": [
+   "E2E-L4-02",
+   "QCK-L4-02"
   ],
   "/odoo/action-clickerp_documents.action_central": [
    "ITM-L2-05"
@@ -10849,21 +10895,8 @@
   "/odoo/action-clickerp_documents.action_request_wizard": [
    "ITM-L2-05"
   ],
-  "/odoo/action-clickerp_field_service.action_fsm_project": [
-   "QCK-L3-03",
-   "QCK-L4-02"
-  ],
-  "/odoo/action-clickerp_field_service.action_fsm_route": [
-   "E2E-L4-02"
-  ],
   "/odoo/action-clickerp_field_service.action_fsm_task": [
-   "ADS-L2-03",
-   "E2E-L4-02",
-   "QCK-L3-03",
-   "QCK-L4-02"
-  ],
-  "/odoo/action-clickerp_field_service.action_wtpl": [
-   "QCK-L3-03"
+   "ADS-L2-03"
   ],
   "/odoo/action-clickerp_hcm.action_bank_change": [
    "HRG-L2-09"
@@ -10942,8 +10975,7 @@
   "/odoo/action-clickerp_helpdesk.action_ticket_mine": [
    "ADS-L1-03",
    "ADS-L2-03",
-   "ADS-L3-02",
-   "E2E-L4-02"
+   "ADS-L3-02"
   ],
   "/odoo/action-clickerp_helpdesk.action_ticket_sla": [
    "ADS-L4-01"
@@ -10987,7 +11019,6 @@
    "GDG-L4-02"
   ],
   "/odoo/action-clickerp_marketing_automation.action_campaign": [
-   "E2E-L4-02",
    "ITM-L4-01"
   ],
   "/odoo/action-clickerp_mcp.action_client": [
@@ -11417,8 +11448,7 @@
    "HRG-L2-13"
   ],
   "/odoo/repairs": [
-   "ADS-L3-02",
-   "E2E-L4-02"
+   "ADS-L3-02"
   ],
   "/odoo/sales": [
    "ADS-L1-01",
@@ -11500,14 +11530,15 @@
   "/odoo/action-clickerp_barcode.action_barcode_app": "clickerp_barcode.main",
   "/odoo/action-clickerp_calibration.action_calibration_rules": "maintenance.equipment.category",
   "/odoo/action-clickerp_calibration.action_standard_equipment": "maintenance.equipment",
+  "/odoo/action-clickerp_customer_calibration.action_policy": "clickerp.recal.policy",
+  "/odoo/action-clickerp_customer_calibration.action_result": "clickerp.calibration.result",
+  "/odoo/action-clickerp_customer_calibration.action_unit": "clickerp.customer.unit",
+  "/odoo/action-clickerp_customer_calibration.action_unit_sale": "clickerp.customer.unit",
   "/odoo/action-clickerp_documents.action_central": "clickerp.documents.central",
   "/odoo/action-clickerp_documents.action_document": "clickerp.documents.document",
   "/odoo/action-clickerp_documents.action_folder": "clickerp.documents.folder",
   "/odoo/action-clickerp_documents.action_request_wizard": "clickerp.documents.request.wizard",
-  "/odoo/action-clickerp_field_service.action_fsm_project": "project.project",
-  "/odoo/action-clickerp_field_service.action_fsm_route": "project.task",
   "/odoo/action-clickerp_field_service.action_fsm_task": "project.task",
-  "/odoo/action-clickerp_field_service.action_wtpl": "clickerp.fsm.worksheet.template",
   "/odoo/action-clickerp_hcm.action_bank_change": "hcm.bank.change",
   "/odoo/action-clickerp_hcm.action_document": "hcm.document",
   "/odoo/action-clickerp_hcm.action_handover": "hcm.asset.handover",

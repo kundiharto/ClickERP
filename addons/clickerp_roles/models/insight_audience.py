@@ -14,11 +14,11 @@ SOURCING = ('clickerp_pi_core.group_pi_purchasing', 'clickerp_pi_core.group_pi_p
 WHOLE = {
     'invoices_overdue': FINANCE + SALES_HEAD, 'payment_risk': FINANCE + SALES_HEAD, 'bills_due_soon': FINANCE,
     'cashflow_risk': ('account.group_account_user', 'account.group_account_readonly'), 'purchase_approval': PURCHASE + FINANCE,
-    'stale_quotations': SALES_ALL, 'stale_leads': SALES_ALL,
+    'stale_quotations': SALES_ALL, 'stale_leads': SALES_ALL, 'recal_due': SALES_ALL,
     'pi_quotation_expiring': SOURCING, 'pi_quotation_unapproved_supplier': SOURCING, 'pi_discovery_overdue': SOURCING,
 }
 # Di luar daftar di atas, grup ini tetap menerima ringkasan dokumennya sendiri.
-OWN = {'stale_quotations': 'sales_team.group_sale_salesman', 'stale_leads': 'sales_team.group_sale_salesman'}
+OWN = {'stale_quotations': 'sales_team.group_sale_salesman', 'stale_leads': 'sales_team.group_sale_salesman', 'recal_due': 'sales_team.group_sale_salesman'}
 
 
 class InsightRule(models.Model):

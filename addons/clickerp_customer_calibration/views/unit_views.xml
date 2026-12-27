@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_unit_list" model="ir.ui.view">
+        <field name="name">clickerp.customer.unit.list</field>
+        <field name="model">clickerp.customer.unit</field>
+        <field name="arch" type="xml">
+            <list editable="top" delete="0" open_form_view="1" decoration-muted="not active">
+                <header>
+                    <button name="action_quote" type="object" string="Buat Penawaran Kalibrasi" groups="sales_team.group_sale_salesman"/>
+                    <button name="action_results" type="object" string="Isi Hasil Kalibrasi" groups="clickerp_helpdesk.group_helpdesk_user,clickerp_quality.group_quality_user"/>
+                    <button name="%(action_certificate)d" type="action" string="Catat Sertifikat"/>
+                    <button name="%(action_unit_hold)d" type="action" string="Tunda atau Hentikan"/>
+                </header>
+                <field name="active" column_invisible="1"/>
+                <field name="partner_id" readonly="delivered_on" width="160px"/>
+                <field name="product_id" readonly="delivered_on" options="{'no_create': True}" width="185px"/>
+                <field name="serial" placeholder="Ketik atau tempel" width="140px"/>
+                <field name="qty" readonly="1" optional="show" width="75px"/>
+                <field name="delivered_on" optional="hide"/>
+                <field name="last_calibrated" optional="hide"/>
+                <field name="due_date" width="115px"/>
+                <field name="step" width="165px" widget="badge" decoration-danger="step == 'late'" decoration-warning="step == 'soon'" decoration-info="step in ('quoted', 'ordered')" decoration-success="step == 'ok'"/>
+                <field name="service_order_name" optional="hide"/>
+                <field name="user_id" widget="many2one_avatar_user" optional="show" width="60px"/>
+                <field name="order_name" optional="hide"/>
+                <field name="picking_name" optional="hide"/>
+                <field name="hold_reason" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_unit_form" model="ir.ui.view">
+        <field name="name">clickerp.customer.unit.form</field>
+        <field name="model">clickerp.customer.unit</field>
+        <field name="arch" type="xml">
+            <form delete="0" duplicate="0">
+                <header>
+                    <button name="action_quote" type="object" string="Buat Penawaran Kalibrasi" class="btn-primary" invisible="not id or step not in ('late', 'soon')" groups="sales_team.group_sale_salesman"/>
+                    <button name="action_quote" type="object" string="Buat Penawaran Kalibrasi" invisible="not id or step not in ('ok', 'none', 'paused')" groups="sales_team.group_sale_salesman"/>
+                    <button name="action_results" type="object" string="Isi Hasil Kalibrasi" invisible="not id or not active" groups="clickerp_helpdesk.group_helpdesk_user,clickerp_quality.group_quality_user"/>
+                    <button name="%(action_certificate)d" type="action" string="Catat Sertifikat" invisible="not id or not active" context="{'active_ids': [id]}"/>
+                    <button name="%(action_unit_hold)d" type="action" string="Tunda atau Hentikan" invisible="not id or not active or step in ('quoted', 'ordered')" context="{'active_ids': [id]}"/>
+                    <field name="step" widget="badge" decoration-danger="step == 'late'" decoration-warning="step == 'soon'" decoration-info="step in ('quoted', 'ordered')" decoration-success="step == 'ok'"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_offer" type="object" class="oe_stat_button" icon="description" invisible="not service_order_name" groups="sales_team.group_sale_salesman">
+                            <field name="service_order_name" readonly="1"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Tidak Diingatkan" bg_color="text-bg-secondary" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <field name="needs_offer" invisible="1"/>
+                    <field name="return_check" invisible="1"/>
+                    <div class="alert alert-warning" role="status" invisible="not return_check">Sebagian barang dari surat jalan <field name="picking_name" class="oe_inline" readonly="1"/> sudah diretur. Klik <b>Tunda atau Hentikan</b> pada nomor seri yang kembali.</div>
+                    <group>
+                        <field name="product_id" readonly="delivered_on" options="{'no_create': True}" placeholder="Pilih alatnya" colspan="2" class="fs-4 fw-bold"/>
+                    </group>
+                    <group>
+                        <group string="Alat" name="unit">
+                            <field name="partner_id" readonly="delivered_on"/>
+                            <field name="serial" placeholder="Boleh menyusul; beberapa nomor dipisahkan koma"/>
+                            <field name="qty" invisible="qty == 1"/>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                            <field name="delivered_on" invisible="not delivered_on"/>
+                            <field name="order_name" invisible="not order_name"/>
+                            <field name="picking_name" invisible="not picking_name"/>
+                        </group>
+                        <group string="Jadwal" name="due">
+                            <field name="last_calibrated"/>
+                            <field name="due_date"/>
+                            <field name="interval_months"/>
+                            <field name="own_months"/>
+                            <field name="pause_until" invisible="not pause_until"/>
+                            <field name="hold_reason" invisible="not hold_reason"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Ikut Ditawarkan" name="siblings" invisible="not needs_offer or not sibling_ids">
+                            <field name="sibling_ids" nolabel="1" readonly="1">
+                                <list no_open="1"><field name="product_id"/><field name="serial"/><field name="qty"/><field name="due_date"/></list>
+                            </field>
+                        </page>
+                        <page string="Riwayat Kalibrasi" name="results">
+                            <field name="result_ids" nolabel="1" readonly="1">
+                                <list><field name="date"/><field name="name"/><field name="kind"/><field name="provider" optional="show"/><field name="order_name" optional="show"/><field name="state" widget="badge" decoration-success="state == 'issued'" decoration-muted="state == 'replaced'"/></list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_unit_search" model="ir.ui.view">
+        <field name="name">clickerp.customer.unit.search</field>
+        <field name="model">clickerp.customer.unit</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="partner_id" operator="child_of"/>
+                <field name="serial"/>
+                <field name="product_id"/>
+                <field name="order_name" filter_domain="['|', ('order_name', 'ilike', self), ('picking_name', 'ilike', self)]" string="Pesanan atau Surat Jalan"/>
+                <filter name="needs_offer" string="Perlu Ditawarkan" domain="[('needs_offer', '=', True)]"/>
+                <filter name="ordered" string="Sudah Dipesan" domain="[('service_state', '=', 'sale')]"/>
+                <separator/>
+                <filter name="mine" string="Pelanggan Saya" domain="[('user_id', '=', uid)]"/>
+                <filter name="orphan" string="Tanpa Sales" domain="[('user_id', '=', False)]"/>
+                <separator/>
+                <filter name="no_serial" string="Belum Ada Nomor Seri" domain="[('serial', '=', False)]"/>
+                <filter name="return_check" string="Periksa Retur" domain="[('return_check', '=', True)]"/>
+                <separator/>
+                <filter name="due" string="Jatuh Tempo" date="due_date"/>
+                <separator/>
+                <filter name="inactive" string="Tidak Diingatkan" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="by_partner" string="Pelanggan" context="{'group_by': 'partner_id'}"/>
+                    <filter name="by_user" string="Sales" context="{'group_by': 'user_id'}"/>
+                    <filter name="by_month" string="Bulan Jatuh Tempo" context="{'group_by': 'due_date:month'}"/>
+                    <filter name="by_product" string="Alat" context="{'group_by': 'product_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_unit_sale" model="ir.actions.server">
+        <field name="name">Alat Pelanggan</field>
+        <field name="model_id" ref="model_clickerp_customer_unit"/>
+        <field name="state">code</field>
+        <field name="code">action = model._open_for_sales()</field>
+        <field name="group_ids" eval="[(4, ref('sales_team.group_sale_salesman'))]"/>
+    </record>
+    <record id="view_unit_kanban" model="ir.ui.view">
+        <field name="name">clickerp.customer.unit.kanban</field>
+        <field name="model">clickerp.customer.unit</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <templates>
+                    <t t-name="card">
+                        <field name="partner_id" class="fw-bold"/>
+                        <field name="product_id" class="small"/>
+                        <div t-if="record.serial.raw_value" class="small text-muted">Nomor seri <field name="serial"/></div>
+                        <div class="d-flex justify-content-between align-items-center mt-2">
+                            <span t-if="record.due_date.raw_value">Jatuh tempo <field name="due_date"/></span>
+                            <field name="step" widget="badge" decoration-danger="step == 'late'" decoration-warning="step == 'soon'" decoration-info="step in ('quoted', 'ordered')" decoration-success="step == 'ok'"/>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="action_unit" model="ir.actions.act_window">
+        <field name="name">Alat Pelanggan</field>
+        <field name="res_model">clickerp.customer.unit</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="context">{'search_default_needs_offer': 1}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Belum ada alat yang perlu ditawarkan</p>
+            <p>Daftar ini terisi sendiri dari pengiriman, untuk kategori yang punya jarak kalibrasi. Hapus saringan “Perlu Ditawarkan” untuk melihat semua alat.</p>
+            <p>Masih kosong? Manajer Penjualan mengaturnya di Penjualan › Konfigurasi › Kalibrasi Ulang.</p></field>
+    </record>
+</odoo>

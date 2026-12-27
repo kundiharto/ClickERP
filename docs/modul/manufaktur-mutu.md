@@ -209,6 +209,7 @@ Untuk kiriman berisi banyak unit yang masing-masing harus punya hasil sendiri.
 - Titik kontrol dan pemeriksaan punya isian **Alat Standar**. Alat yang lewat jadwal memunculkan peringatan saat dipakai menguji, dan keadaannya ikut tercatat di hasilnya. Ujinya tidak ditahan.
 - Kategori yang namanya memuat "alat standar", "alat ukur", "kalibrasi", atau "kalibrator" dinyalakan sendiri saat modulnya dipasang. Periksa daftarnya.
 - Tanggalnya diambil dari permintaan perawatan, bukan dari sertifikat. Cocokkan keduanya setiap kali alatnya kembali.
+- Alat milik pelanggan ada di daftar lain; lihat [Kalibrasi alat pelanggan](penjualan-layanan.md#kalibrasi-alat-pelanggan).
 
 ### Retur dan klaim pemasok
 

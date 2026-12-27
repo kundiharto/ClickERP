@@ -23,7 +23,7 @@ required_permissions: [mrp.group_mrp_user, stock.group_stock_user, clickerp_qual
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Order produksi berstatus selesai yang produk jadinya masih ada di stok."
-last_verified_at: "2026-12-27"
+last_verified_at: "2026-12-28"
 friction_level: smooth
 current_step_count: 5
 automation_potential: partial

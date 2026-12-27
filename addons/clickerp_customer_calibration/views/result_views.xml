@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_result_list" model="ir.ui.view">
+        <field name="name">clickerp.calibration.result.list</field>
+        <field name="model">clickerp.calibration.result</field>
+        <field name="arch" type="xml">
+            <list multi_edit="1" create="0">
+                <header>
+                    <button name="action_submit" type="object" string="Ajukan" groups="clickerp_helpdesk.group_helpdesk_user,clickerp_quality.group_quality_user"/>
+                    <button name="action_issue" type="object" string="Terbitkan" groups="clickerp_customer_calibration.group_issuer"/>
+                </header>
+                <field name="name" width="130px"/>
+                <field name="state" widget="badge" decoration-info="state == 'review'" decoration-success="state == 'issued'" decoration-muted="state == 'replaced'" width="100px"/>
+                <field name="date" width="90px" string="Tanggal"/>
+                <field name="partner_id" readonly="1" width="130px"/>
+                <field name="product_id" readonly="1" width="130px"/>
+                <field name="serial" width="100px"/>
+                <field name="standard_ids" widget="many2many_tags" options="{'no_create': True}" optional="show" width="140px"/>
+                <field name="environment" optional="show" width="110px"/>
+                <field name="technician_id" widget="many2one_avatar_user" optional="hide"/>
+                <field name="order_name" optional="hide"/>
+                <field name="verdict" widget="badge" invisible="verdict == 'open'" decoration-success="verdict == 'pass'" decoration-danger="verdict == 'fail'" width="110px"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_result_form" model="ir.ui.view">
+        <field name="name">clickerp.calibration.result.form</field>
+        <field name="model">clickerp.calibration.result</field>
+        <field name="arch" type="xml">
+            <form duplicate="0">
+                <header>
+                    <button name="action_submit" type="object" string="Ajukan" class="btn-primary" invisible="not id or state != 'draft'" groups="clickerp_helpdesk.group_helpdesk_user,clickerp_quality.group_quality_user"/>
+                    <button name="action_issue" type="object" string="Terbitkan" class="btn-primary" invisible="state != 'review'" groups="clickerp_customer_calibration.group_issuer"/>
+                    <button name="action_reject" type="object" string="Kembalikan ke Teknisi" invisible="state != 'review'" groups="clickerp_customer_calibration.group_issuer"/>
+                    <button name="action_recall" type="object" string="Tarik Kembali" invisible="state != 'review'" groups="clickerp_helpdesk.group_helpdesk_user,clickerp_quality.group_quality_user"/>
+                    <button name="%(action_report_result)d" type="action" string="Cetak Laporan" class="btn-primary" invisible="state != 'issued' or kind != 'own'"/>
+                    <button name="action_replace" type="object" string="Buat Pengganti" invisible="state != 'issued' or kind != 'own'" groups="clickerp_helpdesk.group_helpdesk_user,clickerp_quality.group_quality_user"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,review,issued"/>
+                </header>
+                <sheet>
+                    <field name="kind" invisible="1"/><field name="unit_id" invisible="1"/>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <div class="alert alert-warning" role="status" invisible="not standard_warning"><field name="standard_warning" nolabel="1"/></div>
+                    <group>
+                        <group string="Alat" name="unit">
+                            <field name="partner_id" readonly="state != 'draft' or unit_id"/>
+                            <field name="product_id" readonly="state != 'draft' or unit_id" options="{'no_create': True}"/>
+                            <field name="serial" readonly="state != 'draft'"/>
+                            <field name="order_name" invisible="not order_name"/>
+                            <field name="replaces_id" invisible="not replaces_id"/>
+                        </group>
+                        <group string="Pengukuran" name="how" invisible="kind != 'own'">
+                            <field name="date" readonly="state != 'draft'"/>
+                            <field name="standard_ids" widget="many2many_tags" readonly="state != 'draft'" options="{'no_create': True}" placeholder="Alat acuan yang dipakai"/>
+                            <field name="environment" readonly="state != 'draft'" placeholder="mis. 23 °C, 55% RH"/>
+                            <field name="method" readonly="state != 'draft'"/>
+                            <field name="technician_id" widget="many2one_avatar_user" readonly="state != 'draft'"/>
+                            <field name="issuer_id" widget="many2one_avatar_user" invisible="not issuer_id"/>
+                        </group>
+                        <group string="Sertifikat" name="outside" invisible="kind != 'external'">
+                            <field name="provider" readonly="1"/>
+                            <field name="date" readonly="1"/>
+                            <field name="file" filename="file_name" readonly="1"/>
+                            <field name="file_name" invisible="1"/>
+                        </group>
+                    </group>
+                    <group invisible="state != 'review' and not review_note">
+                        <field name="review_note" readonly="state != 'review'" placeholder="Isi bila hasilnya dikembalikan ke teknisi"/>
+                    </group>
+                    <notebook invisible="kind != 'own'">
+                        <page string="Titik Ukur" name="points">
+                            <field name="point_ids" nolabel="1" readonly="state != 'draft'">
+                                <list editable="bottom" decoration-danger="measured and tolerance and not passed">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name" placeholder="mis. Suhu"/>
+                                    <field name="unit" placeholder="°C" width="70px"/>
+                                    <field name="nominal"/>
+                                    <field name="standard_value" string="Standar"/>
+                                    <field name="reading" width="145px"/>
+                                    <field name="measured" width="75px"/>
+                                    <field name="correction"/>
+                                    <field name="uncertainty" string="Ketidakpastian" optional="show" width="125px"/>
+                                    <field name="tolerance" string="Batas (±)" optional="show"/>
+                                    <field name="passed" column_invisible="1"/>
+                                </list>
+                            </field>
+                            <group invisible="verdict == 'open'"><field name="verdict" widget="badge" decoration-success="verdict == 'pass'" decoration-danger="verdict == 'fail'"/></group>
+                        </page>
+                        <page string="Catatan" name="note"><field name="note" readonly="state != 'draft'" placeholder="Tercetak di laporan"/></page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_result_search" model="ir.ui.view">
+        <field name="name">clickerp.calibration.result.search</field>
+        <field name="model">clickerp.calibration.result</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/><field name="serial"/><field name="partner_id" operator="child_of"/><field name="product_id"/><field name="order_name"/>
+                <filter name="mine" string="Saya Ukur" domain="[('technician_id', '=', uid)]"/>
+                <separator/>
+                <filter name="open" string="Belum Terbit" domain="[('state', 'in', ('draft', 'review'))]"/>
+                <filter name="review" string="Menunggu Diterbitkan" domain="[('state', '=', 'review')]"/>
+                <separator/>
+                <filter name="fail" string="Di Luar Batas" domain="[('verdict', '=', 'fail')]"/>
+                <filter name="external" string="Laboratorium Luar" domain="[('kind', '=', 'external')]"/>
+                <separator/>
+                <filter name="date" string="Tanggal Kalibrasi" date="date"/>
+                <group><filter name="by_partner" string="Pelanggan" context="{'group_by': 'partner_id'}"/><filter name="by_state" string="Status" context="{'group_by': 'state'}"/></group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_result_kanban" model="ir.ui.view">
+        <field name="name">clickerp.calibration.result.kanban</field>
+        <field name="model">clickerp.calibration.result</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between">
+                            <field name="name" class="fw-bold"/>
+                            <field name="state" widget="badge" decoration-info="state == 'review'" decoration-success="state == 'issued'" decoration-muted="state == 'replaced'"/>
+                        </div>
+                        <field name="partner_id"/>
+                        <field name="product_id" class="small"/>
+                        <div t-if="record.serial.raw_value" class="small text-muted">Nomor seri <field name="serial"/></div>
+                        <div class="d-flex justify-content-between align-items-center mt-2">
+                            <field name="date"/>
+                            <field name="verdict" widget="badge" invisible="verdict == 'open'" decoration-success="verdict == 'pass'" decoration-danger="verdict == 'fail'"/>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="action_result" model="ir.actions.act_window">
+        <field name="name">Hasil Kalibrasi</field>
+        <field name="res_model">clickerp.calibration.result</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Belum ada hasil kalibrasi</p>
+            <p>Mulai dari Alat Pelanggan atau dari surat jalannya, lalu klik “Isi Hasil Kalibrasi”. Pelanggan, alat, dan nomor serinya terisi sendiri.</p></field>
+    </record>
+
+    <record id="view_template_form" model="ir.ui.view">
+        <field name="name">clickerp.calibration.template.form</field>
+        <field name="model">clickerp.calibration.template</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Diarsipkan" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <div class="oe_title"><h1><field name="name" placeholder="mis. Termometer 0–100 °C"/></h1></div>
+                    <group>
+                        <field name="category_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                        <field name="product_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                        <field name="method"/>
+                    </group>
+                    <field name="point_ids" nolabel="1">
+                        <list editable="bottom"><field name="sequence" widget="handle"/><field name="name" placeholder="mis. Suhu"/><field name="unit" placeholder="°C"/><field name="nominal"/><field name="tolerance"/></list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_template_list" model="ir.ui.view">
+        <field name="name">clickerp.calibration.template.list</field>
+        <field name="model">clickerp.calibration.template</field>
+        <field name="arch" type="xml">
+            <list><field name="name"/><field name="category_ids" widget="many2many_tags"/><field name="product_ids" widget="many2many_tags"/></list>
+        </field>
+    </record>
+    <record id="action_template" model="ir.actions.act_window">
+        <field name="name">Templat Titik Ukur</field>
+        <field name="res_model">clickerp.calibration.template</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Belum ada templat titik ukur</p>
+            <p>Templat mengisi titik ukur dan batasnya di setiap hasil baru. Tanpa templat, titik ukurnya mengikuti hasil terakhir untuk produk yang sama.</p></field>
+    </record>
+</odoo>

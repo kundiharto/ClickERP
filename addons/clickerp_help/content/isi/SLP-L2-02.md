@@ -32,7 +32,7 @@ Tahun kedua, sales yang memegangnya sudah pindah. Tidak ada yang menagih dan tid
 
 > **Estafet ke Keuangan:** beri tahu bila pelanggan meminta nomor PO di faktur atau termin khusus. Faktur kontrak terbit otomatis, jadi permintaan itu harus tercatat sebelum tanggal tagihnya.
 
-> **Estafet ke Teknisi Kalibrasi:** kirim daftar alat dan jadwal kunjungannya. Kontrak hanya mengurus tagihan; jadwal kerjanya tetap dibuat terpisah.
+> **Estafet ke Teknisi Kalibrasi:** sebutkan jadwal kunjungannya. Daftar alatnya ada di tombol **Alat** pada kontak pelanggan. Kontrak hanya mengurus tagihan; jatuh tempo tiap alat bergeser setelah hasilnya dicatat.
 
 ## 5. Aturan & Guardrail di Balik Layar
 

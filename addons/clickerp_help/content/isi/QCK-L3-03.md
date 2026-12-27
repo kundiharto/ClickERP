@@ -2,14 +2,13 @@
 
 | Peran | Tugasnya di alur ini |
 |---|---|
-| Manajer Layanan | Menyiapkan templat isian dan proyek kalibrasinya |
-| Teknisi | Mengisi hasil ukur per nomor seri dan menyelesaikannya |
-| Admin Penjualan | Mengirim laporannya ke pelanggan |
-| Sales | Menjelaskan jenis dokumen yang diterima pelanggan |
+| Teknisi atau Agen Layanan | Mengisi hasil ukur, lalu mengajukannya |
+| Manajer Mutu atau Manajer Layanan | Memeriksa angkanya dan menerbitkannya |
+| Sales | Mengirim laporannya ke pelanggan |
 
-**Dipakai saat** pelanggan meminta hasil kalibrasi untuk setiap unit. **Hasil akhirnya** satu laporan PDF per nomor seri yang isinya tidak bisa diubah lagi.
+**Dipakai saat** pelanggan meminta hasil kalibrasi untuk setiap unit. **Hasil akhirnya** satu laporan bernomor untuk satu nomor seri, dan isinya tidak bisa diubah lagi.
 
-> Hasilnya berjudul **Laporan Kerja Lapangan**, bukan sertifikat dari laboratorium terakreditasi. Bila auditor pelanggan mensyaratkan sertifikat terakreditasi, kirim alatnya ke laboratorium dan lampirkan sertifikat aslinya.
+> Laporannya menyebut bahwa dokumen itu bukan sertifikat laboratorium terakreditasi, selama nomor akreditasi perusahaan belum diisi. Bila auditor pelanggan mensyaratkan sertifikat terakreditasi, kirim alatnya ke laboratorium, lalu klik **Catat Sertifikat** di **Alat Pelanggan**.
 
 ## 2. Skenario Lapangan
 
@@ -17,52 +16,52 @@ Pelanggan membeli enam termometer dan akan diaudit minggu depan. Auditor meminta
 
 ## 3. Latihan Langsung di Data Sandbox 2026
 
-1. Sebagai Manajer Layanan, buat templat berisi tiga isian: nomor seri, koreksi, dan ketidakpastian.
-2. Buat satu tugas untuk satu nomor seri karangan, lalu isi hasilnya.
-3. Coba klik **Tandai Selesai** saat satu isian wajib masih kosong. Perhatikan pesannya.
+1. Buka **Helpdesk ▸ Kalibrasi ▸ Alat Pelanggan**, pilih satu alat, lalu klik **Isi Hasil Kalibrasi**.
+2. Isi nomor seri karangan, satu alat standar, dan dua titik ukur. Perhatikan **Koreksi** terisi sendiri.
+3. Kosongkan satu **Pembacaan Alat**, lalu klik **Ajukan**. Baca pesannya.
 
 ## 4. Langkah Penyelesaian & Titik Estafet
 
-**Persiapan sekali saja, oleh Manajer Layanan**
+**Persiapan sekali per jenis alat, oleh Manajer Mutu atau Manajer Layanan**
 
-- Buka **Layanan Lapangan ▸ Konfigurasi ▸ Templat Lembar Kerja**. Buat isian: nomor seri, suhu ruang, alat standar yang dipakai, lalu koreksi dan ketidakpastian untuk setiap titik ukur. Centang **Wajib** pada isian yang harus ada.
-- Buka **Layanan Lapangan ▸ Konfigurasi ▸ Proyek**. Buat proyek "Kalibrasi" yang memakai templat itu.
+- Buka **Templat Titik Ukur** di menu Konfigurasi Mutu atau Helpdesk. Isi titik ukur dan batasnya, lalu pilih kategorinya. Tanpa templat, titik ukurnya mengikuti hasil terakhir untuk produk yang sama.
 
 **Setiap ada permintaan**
 
-1. **Teknisi:** pastikan alat standarnya masih berlaku di **Mutu ▸ Kontrol ▸ Alat Standar**. Lihat [panduan jadwal alat standar](/help/QCK-L4-01).
-2. **Teknisi:** buka **Layanan Lapangan ▸ Tugas**, lalu buat satu tugas untuk satu nomor seri. Tulis nama alat dan nomor serinya di judul, lalu pilih proyek dan pelanggannya.
-3. **Teknisi:** isi lembar kerjanya. Isiannya muncul sendiri dari templat.
-4. **Teknisi:** minta orang lain membaca ulang angkanya sebelum diselesaikan.
-5. **Teknisi:** klik **Tandai Selesai**, lalu cetak **Laporan Kerja Lapangan**.
+1. **Teknisi:** buka surat jalannya atau **Alat Pelanggan**, lalu klik **Isi Hasil Kalibrasi**. Enam alat menjadi enam lembar, dengan nomor seri yang sudah dikenal terisi sendiri.
+2. **Teknisi:** pilih **Alat Standar** dan isi **Kondisi Ruang**. Untuk banyak lembar, centang semuanya di daftar, lalu ubah sekaligus.
+3. **Teknisi:** ketik **Pembacaan Alat** di setiap titik ukur, juga **Ketidakpastian** bila diminta. Koreksinya dihitung sendiri.
+4. **Teknisi:** klik **Ajukan**.
 
-> **Estafet ke Admin Penjualan:** laporan siap dikirim. Sebutkan jumlah unitnya, supaya jumlah berkasnya bisa dicocokkan.
+> **Estafet ke Manajer Mutu:** hasilnya muncul di **Pekerjaan Saya** milik penerbit.
 
-6. **Admin Penjualan:** cocokkan nomor seri di setiap PDF dengan surat jalan, lalu kirim ke pelanggan.
+5. **Manajer Mutu:** cocokkan nomor seri dan angkanya, lalu klik **Terbitkan**. Bila ada yang salah, isi **Yang Perlu Diperbaiki** dan klik **Kembalikan ke Teknisi**.
+6. **Sales:** buka hasilnya dari **Riwayat Kalibrasi** di alat pelanggannya, klik **Cetak Laporan**, lalu kirim. Beberapa hasil bisa dicetak sekaligus dari daftarnya.
 
 ## 5. Aturan & Guardrail di Balik Layar
 
-- **Tugas dengan isian wajib yang kosong tidak bisa diselesaikan.**
-- **Setelah selesai, lembar kerjanya terkunci.** Laporannya selalu sama dengan yang diterima pelanggan.
-- **Satu tugas untuk satu nomor seri.** Enam unit berarti enam tugas dan enam PDF. Tugas bisa diduplikat, dan isian hasilnya kembali kosong.
-- **Bila tugasnya dibuat dari tiket, laporannya terlampir sendiri di tiket itu.**
-- **Nomor seri diketik di lembar kerja.** Isian itu tidak dicocokkan otomatis dengan stok atau surat jalan.
-- **Koreksi dan ketidakpastian tidak dihitung oleh sistem.** Angkanya berasal dari perhitungan teknisi.
-- **Yang bisa mengerjakan** adalah akun dengan akses Layanan Lapangan. Templatnya hanya bisa diubah Manajer Layanan.
+- **Yang mengukur tidak bisa menerbitkan hasilnya sendiri,** kecuali diizinkan di pengaturan **Kalibrasi Ulang**.
+- **Alat standar yang masa berlakunya tidak mencakup tanggal pengukuran ditolak.** Lihat [panduan jadwal alat standar](/help/QCK-L4-01).
+- **Hasil yang sudah terbit terkunci.** Bila salah, klik **Buat Pengganti**. Yang lama tetap tersimpan dan disebut di laporan barunya.
+- **Koreksi adalah pembacaan standar dikurangi pembacaan alat.** Ketidakpastian tetap berasal dari perhitungan teknisi.
+- **Angka nol harus dicentang.** Kolom **Diukur** membedakan hasil nol dari yang belum diukur.
+- **Nomor laporannya berurutan per tahun,** dan baru keluar saat diterbitkan.
+- **Jatuh tempo alatnya bergeser saat hasilnya terbit,** dan pesanan jasanya mendapat catatan.
 
 ## 6. Jebakan Umum & Rencana Darurat (Fallback)
 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
-| Menu **Layanan Lapangan** tidak ada | Akun Anda bukan agen layanan | Minta Administrator menambahkan peran Agen Layanan Pelanggan |
-| Lembar kerja kosong tanpa isian | Proyeknya tidak memakai templat | Pilih proyek kalibrasi, atau minta Manajer Layanan mengisi templatnya |
-| Tugas tidak bisa diselesaikan | Ada isian wajib yang kosong | Isi yang disebut di pesannya. Jangan mengisi nol untuk melewatinya |
-| Angka salah setelah selesai | Lembar kerja sudah terkunci | Buat tugas baru untuk nomor seri itu dan tulis bahwa laporan lama diganti |
-| Pelanggan menolak laporannya | Yang diminta sertifikat terakreditasi | Kirim alatnya ke laboratorium terakreditasi, lalu lampirkan sertifikatnya |
+| Tombol **Isi Hasil Kalibrasi** tidak ada di surat jalan | Barangnya belum punya jarak kalibrasi, atau stoknya belum siap | Minta Manajer Penjualan mengatur kategorinya |
+| Pengajuan ditolak | Ada yang belum lengkap | Isi yang disebut di pesannya. Jangan mengisi nol untuk melewatinya |
+| Angkanya salah ketik setelah diajukan | Lembarnya sedang diperiksa | Klik **Tarik Kembali**, perbaiki, lalu ajukan lagi |
+| Angkanya salah setelah terbit | Isinya terkunci | Klik **Buat Pengganti** |
+| Hasilnya di luar batas | Alatnya perlu disetel atau diperbaiki | Tetap terbitkan apa adanya, lalu tawarkan perbaikannya |
+| Pelanggan menolak laporannya | Yang diminta sertifikat terakreditasi | Kirim ke laboratorium, lalu klik **Catat Sertifikat** |
 
 ## 7. Checklist Selesai dengan Benar
 
 - [ ] Jumlah laporan sama dengan jumlah nomor seri yang dikirim.
-- [ ] Alat standar yang dipakai masih berlaku pada tanggal pengukuran.
-- [ ] Setiap titik ukur punya koreksi dan ketidakpastian.
-- [ ] Pelanggan tahu bahwa dokumennya laporan kerja, bukan sertifikat terakreditasi.
+- [ ] Nomor seri di laporan cocok dengan label alatnya.
+- [ ] Hasilnya diterbitkan orang kedua.
+- [ ] Pelanggan tahu bila dokumennya bukan sertifikat terakreditasi.

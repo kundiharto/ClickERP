@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_units" model="ir.ui.view">
+        <field name="name">res.partner.form.customer.units</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_recal_units" type="object" class="oe_stat_button" icon="straighten" invisible="not recal_unit_count"
+                        groups="sales_team.group_sale_salesman,clickerp_helpdesk.group_helpdesk_user,clickerp_quality.group_quality_user">
+                    <field name="recal_unit_count" widget="statinfo" string="Alat"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_order_form_units" model="ir.ui.view">
+        <field name="name">sale.order.form.customer.units</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_recal_units" type="object" class="oe_stat_button" icon="straighten" invisible="not recal_unit_count" groups="sales_team.group_sale_salesman">
+                    <field name="recal_unit_count" widget="statinfo" string="Alat Dikalibrasi"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_picking_form_results" model="ir.ui.view">
+        <field name="name">stock.picking.form.calibration.results</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_cancel']" position="before">
+                <field name="recal_possible" invisible="1"/>
+                <button name="action_calibration_results" type="object" string="Isi Hasil Kalibrasi" invisible="not recal_possible" groups="clickerp_helpdesk.group_helpdesk_user,clickerp_quality.group_quality_user"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_product_form_recal" model="ir.ui.view">
+        <field name="name">product.template.form.recal</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="clickerp_quotation.view_product_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='quote_warranty_months']" position="after">
+                <field name="recal_months" invisible="not sale_ok or type == 'service'"/>
+                <field name="recal_skip" invisible="not sale_ok or type == 'service'"/>
+                <field name="recal_effective" invisible="not sale_ok or type == 'service'"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

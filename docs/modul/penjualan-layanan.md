@@ -18,6 +18,7 @@ Mengelola hubungan pelanggan setelah kontak pertama: langganan, kampanye, tiket,
 | [WhatsApp](#whatsapp) | Kirim penawaran dan faktur dari dokumennya, dengan status kembali ke sana. |
 | [Riwayat PJ](#riwayat-pj) | Siapa penanggung jawab pelanggan, sejak kapan, dan mengapa berganti. |
 | [Helpdesk](#helpdesk) | Tiket dukungan dengan target layanan (SLA), barang, dan garansinya. |
+| [Kalibrasi alat pelanggan](#kalibrasi-alat-pelanggan) | Alat yang pernah dikirim diingatkan, ditawarkan, dan dicatat hasil kalibrasinya. |
 | [Layanan lapangan](#layanan-lapangan) | Pekerjaan di lokasi pelanggan, dari jadwal sampai tagihan. |
 | [Janji temu](#janji-temu) | Halaman publik untuk memesan waktu bertemu. |
 
@@ -550,6 +551,38 @@ Bawaannya mati. Administrator menyalakannya di **Pengaturan ▸ CRM ▸ Ambil In
 - Cuti petugas belum diperhitungkan saat penugasan.
 - Tautan penilaian menampilkan formulir; nilai baru tersimpan setelah pelanggan menekan tombolnya.
 - Live chat dan pemisahan tiket belum tersedia.
+
+## Kalibrasi alat pelanggan
+
+`clickerp_customer_calibration` — Alat yang pernah dikirim terdaftar sendiri, ditawarkan sebelum jatuh tempo, dan hasil kalibrasinya terbit per nomor seri.
+
+**Letak:** Penjualan ▸ Order ▸ Alat Pelanggan · Helpdesk ▸ Kalibrasi · Mutu ▸ Kontrol ▸ Hasil Kalibrasi · Penjualan ▸ Konfigurasi ▸ Kalibrasi Ulang
+
+**Menyiapkan, sekali saja**
+
+1. Manajer Penjualan membuka **Kalibrasi Ulang**, mengklik **Atur Kategori**, lalu mengisi jarak bulannya. Kategori di bawahnya ikut, dan satu produk boleh berbeda.
+2. Pilih **Jasa Kalibrasi Bawaan**, lalu klik **Ambil dari Pengiriman**. Sesudah itu daftarnya diperbarui setiap malam.
+
+**Cara memakai**
+
+1. Sales diingatkan 60 hari sebelumnya di **Pekerjaan Saya**, satu baris untuk satu pelanggan. Klik **Buat Penawaran Kalibrasi**; semua alatnya yang waktunya berdekatan masuk ke satu draf.
+2. Setelah dikerjakan, teknisi mengklik **Isi Hasil Kalibrasi** dari alat atau surat jalannya. Titik ukur terisi dari templat, dan koreksinya dihitung.
+3. Manajer Mutu atau Manajer Layanan mengklik **Terbitkan**. Laporannya bernomor dan terkunci, dan jatuh tempo berikutnya bergeser.
+4. Dikerjakan laboratorium luar? Klik **Catat Sertifikat**, lalu isi nomor dan berkasnya. Beberapa alat bisa sekaligus.
+
+**Yang perlu diketahui**
+
+- Daftarnya kosong sampai jarak kalibrasi satu kategori diisi. Barang tanpa nomor seri tetap masuk, dan nomornya boleh menyusul.
+- Barang yang diretur keluar dari daftar. Penawaran yang batal atau kedaluwarsa membuat alatnya diingatkan lagi.
+- Yang mengukur tidak bisa menerbitkan hasilnya sendiri, dan alat standar yang masa berlakunya habis ditolak. Yang pertama bisa diubah di pengaturannya.
+- Laporannya menyebut bahwa dokumen itu bukan sertifikat laboratorium terakreditasi, sampai nomor akreditasi perusahaan diisi.
+- Staf Penjualan hanya menawari pelanggannya sendiri. Admin dan Manajer Penjualan bisa menawari semuanya.
+
+**Batasan saat ini**
+
+- Tidak ada pesan yang terkirim sendiri ke pelanggan.
+- Ketidakpastian pengukuran diketik teknisi, tidak dihitung.
+- Baru diuji dengan data contoh, belum dengan hasil ukur sungguhan.
 
 ## Layanan lapangan
 

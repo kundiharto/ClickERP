@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_unit_hold_form" model="ir.ui.view">
+        <field name="name">clickerp.customer.unit.hold.form</field>
+        <field name="model">clickerp.customer.unit.hold</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="unit_ids" widget="many2many_tags" readonly="1" force_save="1"/>
+                    <field name="choice" widget="radio" options="{'horizontal': true}"/>
+                    <field name="until" invisible="choice != 'pause'" required="choice == 'pause'"/>
+                    <field name="reason" placeholder="mis. anggaran pelanggan baru ada bulan depan"/>
+                </group>
+                <footer>
+                    <button name="action_apply" type="object" string="Simpan" class="btn-primary"/>
+                    <button special="cancel" string="Batal"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_unit_hold" model="ir.actions.act_window">
+        <field name="name">Tunda atau Hentikan Pengingat</field>
+        <field name="res_model">clickerp.customer.unit.hold</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="view_certificate_form" model="ir.ui.view">
+        <field name="name">clickerp.calibration.certificate.form</field>
+        <field name="model">clickerp.calibration.certificate</field>
+        <field name="arch" type="xml">
+            <form>
+                <p>Untuk alat yang dikalibrasi laboratorium luar. Hapus baris alat yang sertifikatnya belum terbit.</p>
+                <group>
+                    <field name="provider" placeholder="Nama laboratoriumnya"/>
+                    <field name="date"/>
+                </group>
+                <field name="line_ids" nolabel="1">
+                    <list editable="bottom" create="0">
+                        <field name="unit_id" readonly="1" force_save="1" options="{'no_open': True}"/>
+                        <field name="serial" width="150px"/>
+                        <field name="number" required="1" width="190px"/>
+                        <field name="file" filename="file_name" width="170px"/>
+                        <field name="file_name" column_invisible="1"/>
+                    </list>
+                </field>
+                <footer>
+                    <button name="action_save" type="object" string="Simpan Sertifikat" class="btn-primary"/>
+                    <button special="cancel" string="Batal"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_certificate" model="ir.actions.act_window">
+        <field name="name">Catat Sertifikat</field>
+        <field name="res_model">clickerp.calibration.certificate</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

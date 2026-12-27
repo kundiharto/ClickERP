@@ -23,11 +23,11 @@ required_permissions: [sales_team.group_sale_salesman, account.group_account_inv
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Langganan ▸ Langganan. Saringan Dalam Proses sudah menyala dan berisi 41 kontrak kalibrasi berkala."
-last_verified_at: "2026-12-27"
+last_verified_at: "2026-12-28"
 friction_level: moderate
 current_step_count: 7
 automation_potential: partial
-friction_refs: [FRIC-KAL-01]
+friction_refs: [FRIC-SUB-03]
 key_buttons: ["Konfirmasi"]
 evidence_files:
   - addons/clickerp_subscriptions/models/subscription.py
@@ -70,7 +70,7 @@ Tahun kedua, sales yang memegangnya sudah pindah. Tidak ada yang menagih dan tid
 
 > **Estafet ke Keuangan:** beri tahu bila pelanggan meminta nomor PO di faktur atau termin khusus. Faktur kontrak terbit otomatis, jadi permintaan itu harus tercatat sebelum tanggal tagihnya.
 
-> **Estafet ke Teknisi Kalibrasi:** kirim daftar alat dan jadwal kunjungannya. Kontrak hanya mengurus tagihan; jadwal kerjanya tetap dibuat terpisah.
+> **Estafet ke Teknisi Kalibrasi:** sebutkan jadwal kunjungannya. Daftar alatnya ada di tombol **Alat** pada kontak pelanggan. Kontrak hanya mengurus tagihan; jatuh tempo tiap alat bergeser setelah hasilnya dicatat.
 
 ## 5. Aturan & Guardrail di Balik Layar
 

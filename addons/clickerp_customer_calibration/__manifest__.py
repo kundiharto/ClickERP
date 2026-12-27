@@ -1,0 +1,26 @@
+{
+    'name': 'ClickERP — Kalibrasi Alat Pelanggan',
+    'summary': 'Alat yang pernah dikirim terdaftar sendiri, diingatkan sebelum jatuh tempo, ditawarkan sekali klik, dan hasil kalibrasinya terbit per nomor seri',
+    'description': 'Daftarnya diisi dari pengiriman, dengan atau tanpa nomor seri. Jarak kalibrasinya diatur per kategori atau per produk. '
+                   'Tidak ada pesan yang dikirim ke pelanggan tanpa diperiksa orang.',
+    'version': '20.0.0.1.0',
+    'category': 'Sales/Sales',
+    'author': 'ClickERP',
+    'license': 'LGPL-3',
+    'depends': ['clickerp_calibration', 'clickerp_helpdesk_stock', 'sale_stock'],
+    'data': [
+        'security/groups.xml',
+        'security/ir.access.csv',
+        'data/cron.xml',
+        'report/report.xml',
+        'wizard/wizard_views.xml',
+        'views/result_views.xml',
+        'views/unit_views.xml',
+        'views/setting_views.xml',
+        'views/link_views.xml',
+        'views/menus.xml',
+        'data/guide.xml',
+    ],
+    'installable': True,
+    'auto_install': True,
+}

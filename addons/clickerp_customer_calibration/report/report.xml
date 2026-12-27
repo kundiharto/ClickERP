@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_result" model="ir.actions.report">
+        <field name="name">Laporan Hasil Kalibrasi</field>
+        <field name="model">clickerp.calibration.result</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">clickerp_customer_calibration.report_result</field>
+        <field name="print_report_name">'Hasil Kalibrasi %s' % (object.name or '').replace('/', '-')</field>
+        <field name="binding_model_id" ref="model_clickerp_calibration_result"/>
+        <field name="binding_type">report</field>
+    </record>
+    <template id="report_result">
+        <t t-call="web.html_container">
+            <t t-foreach="docs.filtered(lambda r: r.kind == 'own')" t-as="o">
+                <t t-call="web.external_layout">
+                    <t t-set="accreditation" t-value="o._accreditation()"/>
+                    <div class="page">
+                        <h2>Laporan Hasil Kalibrasi</h2>
+                        <p><b t-out="o.name if o.state in ('issued', 'replaced') else 'DRAF, belum diterbitkan'"/>
+                            <t t-if="o.state == 'replaced'"> (sudah diganti)</t>
+                            <t t-if="o.replaces_id"> menggantikan <t t-out="o.replaces_id.name"/></t></p>
+                        <table class="table table-sm">
+                            <tr><td style="width:30%">Pelanggan</td><td t-out="o.partner_id.name"/></tr>
+                            <tr><td>Alat</td><td t-out="o.product_id.display_name"/></tr>
+                            <tr><td>Nomor Seri</td><td t-out="o.serial"/></tr>
+                            <tr><td>Tanggal Kalibrasi</td><td t-out="o.date" t-options="{'widget': 'date'}"/></tr>
+                            <tr t-if="o.environment"><td>Kondisi Ruang</td><td t-out="o.environment"/></tr>
+                            <tr t-if="o.method"><td>Metode</td><td t-out="o.method"/></tr>
+                            <tr><td>Alat Standar</td><td><div t-foreach="o.sudo().standard_ids" t-as="s"><t t-out="s.name"/><t t-if="s.serial_no">, nomor seri <t t-out="s.serial_no"/></t></div></td></tr>
+                        </table>
+                        <table class="table table-sm">
+                            <thead><tr><th>Besaran</th><th class="text-end">Titik Ukur</th><th class="text-end">Standar</th><th class="text-end">Alat</th><th class="text-end">Koreksi</th><th class="text-end">Ketidakpastian</th><th class="text-end">Batas</th></tr></thead>
+                            <tbody><tr t-foreach="o.point_ids" t-as="p">
+                                <td><t t-out="p.name"/><t t-if="p.unit"> (<t t-out="p.unit"/>)</t></td>
+                                <td class="text-end" t-out="o._number(p.nominal)"/><td class="text-end" t-out="o._number(p.standard_value)"/><td class="text-end" t-out="o._number(p.reading) if p.measured else ''"/>
+                                <td class="text-end" t-out="o._number(p.correction) if p.measured else ''"/><td class="text-end" t-out="'± ' + o._number(p.uncertainty) if p.uncertainty else '-'"/><td class="text-end" t-out="'± ' + o._number(p.tolerance) if p.tolerance else '-'"/>
+                            </tr></tbody>
+                        </table>
+                        <p>Koreksi adalah pembacaan standar dikurangi pembacaan alat.</p>
+                        <p t-if="o.verdict != 'open'"><b>Kesimpulan: </b><t t-out="'semua titik ukur yang punya batas berada di dalam batasnya' if o.verdict == 'pass' else 'ada titik ukur di luar batasnya'"/>.</p>
+                        <p t-if="o.note" style="white-space: pre-wrap" t-out="o.note"/>
+                        <table class="table table-borderless"><tr>
+                            <td>Diukur oleh<br/><b t-out="o.sudo().technician_id.name"/></td>
+                            <td t-if="o.issuer_id">Diterbitkan oleh<br/><b t-out="o.sudo().issuer_id.name"/><br/><span t-out="o.company_id._clickerp_local_day(o.issued_on)" t-options="{'widget': 'date'}"/></td>
+                        </tr></table>
+                        <p t-if="accreditation" class="small">Nomor akreditasi laboratorium: <t t-out="accreditation"/></p>
+                        <p t-else="" class="small">Dokumen ini bukan sertifikat dari laboratorium kalibrasi terakreditasi.</p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
