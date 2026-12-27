@@ -6,7 +6,7 @@ $ck-rail: 76px;
     position: fixed; top: 0; bottom: 0; left: 0; z-index: 1020;
     width: $ck-side; display: flex; flex-direction: column;
     background: var(--ck-sidebar); color: var(--ck-text);
-    border-right: 1px solid var(--ck-border);
+    border-right: 1px solid var(--ck-border); box-shadow: 4px 0 14px -6px var(--ck-low);
     transition: width .24s var(--ck-ease), transform .24s var(--ck-ease);
     font-size: 14.5px;
 
@@ -51,7 +51,7 @@ body.ck-sidebar-on .o_fullscreen_indication { left: 0; right: 0; width: auto; }
     transition: background-color .15s ease, color .15s ease;
     .ck-nav-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     &:hover { background: rgba(121, 101, 216, .08); color: var(--ck-text); }
-    &.ck-active { background: var(--ck-nav-active); color: var(--ck-primary-strong); font-weight: 600; }
+    &.ck-active { background: var(--ck-nav-active); box-shadow: var(--ck-shadow-in); color: var(--ck-primary-strong); font-weight: 600; }
 }
 .ck-badge { min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; background: var(--ck-primary-strong); color: var(--ck-surface); font-size: 12px; font-weight: 600; line-height: 22px; text-align: center; }
 .ck-rail {
@@ -64,7 +64,7 @@ body.ck-sidebar-on .o_fullscreen_indication { left: 0; right: 0; width: auto; }
     .ck-badge { position: absolute; top: 2px; right: 2px; min-width: 17px; height: 17px; line-height: 17px; font-size: 10px; padding: 0 4px; }
     .ck-side-foot { margin: 0 10px 12px; padding: 4px; }
 }
-.ck-side-foot { flex: none; margin: 0 12px 14px; padding: 6px; border-radius: var(--ck-radius); background: var(--ck-surface); border: 1px solid var(--ck-border); box-shadow: var(--ck-shadow); }
+.ck-side-foot { flex: none; margin: 0 12px 14px; padding: 6px; border-radius: var(--ck-radius); background: var(--ck-surface); border: 1px solid var(--ck-border); box-shadow: var(--ck-shadow-sm); }
 
 .ck-icon-btn {
     width: 34px; height: 34px; display: grid; place-items: center; flex: none; border: 0; border-radius: 10px; background: transparent; color: var(--ck-text-2);

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="clickerp_dashboard.VisualChart">
+        <div class="ck-visual" t-ref="this.root" role="group" t-att-aria-label="this.props.label"/>
+    </t>
+
+    <t t-name="clickerp_dashboard.VisualCard">
+        <Card title="this.props.meta.label" class="'ck-visual-card'" source="this.source" data="this.props.data" empty="!!this.props.data?.empty" busy="this.props.busy" skeleton="'chart'"
+              emptyIcon="this.props.meta.icon || 'chart-pie'" emptyText="this.emptyText" retry="this.props.retry">
+            <t t-set-slot="tools">
+                <select t-if="this.props.splits.length gt 1" class="ck-select" aria-label="Kelompokkan menurut" t-on-change="(ev) => this.props.select(ev.target.value)">
+                    <option t-foreach="this.props.splits" t-as="s" t-key="s.id" t-att-value="s.id" t-att-selected="s.id === this.props.selected" t-out="s.label"/>
+                </select>
+                <button t-if="this.ready" type="button" class="ck-icon-btn ck-table-btn" t-att-aria-pressed="this.state.table ? 'true' : 'false'" t-attf-aria-label="Lihat angka {{this.props.meta.label}}"
+                        data-tooltip="Lihat angkanya" t-on-click="() => this.state.table = !this.state.table"><LucideIcon name="this.state.table ? 'chart-column' : 'table'" size="15"/></button>
+            </t>
+            <p t-if="this.sub" class="ck-visual-sub" t-out="this.sub"/>
+            <div t-if="this.state.table" class="ck-table-wrap" tabindex="0">
+                <table>
+                    <thead><tr><th t-foreach="this.table[0]" t-as="cell" t-key="cell_index" t-out="cell"/></tr></thead>
+                    <tbody><tr t-foreach="this.table.slice(1)" t-as="row" t-key="row_index"><td t-foreach="row" t-as="cell" t-key="cell_index" t-out="cell"/></tr></tbody>
+                </table>
+            </div>
+            <t t-else="">
+                <div t-if="this.legend.length" class="ck-visual-legend">
+                    <span t-foreach="this.legend" t-as="item" t-key="item[0]"><i t-attf-style="background:var(--ck-chart-{{item[1]}})"/><t t-out="item[0]"/></span>
+                </div>
+                <div t-att-class="{ 'ck-well': this.visual.well }" class="ck-visual-hold">
+                    <VisualChart type="this.props.type" data="this.props.data" currency="this.props.currency" label="this.props.meta.label" open="this.props.open"/>
+                </div>
+                <div t-if="this.facts.length" class="ck-facts">
+                    <span t-foreach="this.facts" t-as="fact" t-key="fact[0]"><t t-out="fact[0]"/><b t-out="fact[1]"/></span>
+                    <span t-if="this.visual.heat" class="ck-heat" aria-hidden="true">Sepi<i t-foreach="[0, 1, 2, 3, 4]" t-as="n" t-key="n" t-attf-style="background:var(--ck-heat-{{n}})"/>Ramai</span>
+                </div>
+            </t>
+            <p t-if="this.props.data.note and this.props.type !== 'forecast'" class="ck-muted ck-note" t-out="this.props.data.note"/>
+        </Card>
+    </t>
+</templates>

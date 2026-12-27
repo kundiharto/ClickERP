@@ -3,9 +3,13 @@ import { browser } from "@web/core/browser/browser";
 import { deserializeDateTime } from "@web/core/l10n/dates";
 import { LucideIcon } from "@clickerp_theme/icons/icon";
 import { AreaChart } from "../charts/area_chart";
-import { Donut } from "../charts/donut";
 import { Sparkline } from "../charts/sparkline";
-import { compact, full, initials, percent, reducedMotion, tint } from "../format";
+import { VisualChart } from "../charts/visual_chart";
+import { VISUALS } from "../charts/visuals";
+import { canMove } from "../charts/motion";
+import { compact, full, initials, percent, tint } from "../format";
+
+const COUNT = 1000; // lama angka KPI menghitung naik
 
 /** Pil perubahan. good: "up" (naik = baik), "down" (turun = baik), atau null (netral, mis. pembelian). */
 export class ChangePill extends Component {
@@ -81,7 +85,7 @@ export class KpiCard extends Component {
 
     /** Hitung naik hanya saat pertama kali tampil; perubahan rentang waktu langsung memakai angka akhirnya. */
     count(target) {
-        if (this.counted || document.hidden || reducedMotion() || !target) {
+        if (this.counted || !canMove() || !target) {
             browser.cancelAnimationFrame(this.frame);
             this.counted = true;
             this.state.shown = target;
@@ -93,7 +97,7 @@ export class KpiCard extends Component {
             if (this.props.data?.status !== "ok") {
                 return; // tampilan diganti saat angka masih bergerak: data dikosongkan sampai jawaban baru tiba
             }
-            const p = Math.min(1, (now - started) / 700);
+            const p = Math.min(1, (now - started) / COUNT);
             const eased = 1 - Math.pow(1 - p, 3);
             this.state.shown = p === 1 ? target : this.props.data.kind === "money" ? target * eased : Math.round(target * eased);
             if (p < 1) {
@@ -105,7 +109,7 @@ export class KpiCard extends Component {
         this.timer = browser.setTimeout(() => {
             browser.cancelAnimationFrame(this.frame);
             this.state.shown = this.props.data?.value ?? target;
-        }, 1200);
+        }, COUNT + 500);
     }
 
     get value() {
@@ -114,6 +118,10 @@ export class KpiCard extends Component {
     }
     get fullValue() {
         return full(this.props.data.value, this.props.data.kind, this.props.currency);
+    }
+    get hasChange() {
+        const { data } = this.props;
+        return data?.status === "ok" && !data.alert && data.change !== null && data.change !== undefined;
     }
     get alertMoney() {
         const { data, currency } = this.props;
@@ -150,10 +158,51 @@ export class TrendCard extends Component {
     }
 }
 
-export class SplitCard extends Component {
-    static template = "clickerp_dashboard.SplitCard";
-    static components = { Card, Donut };
-    props = useProps({ data: t.any().optional(), splits: t.array(), selected: t.string(), currency: t.object(), busy: t.boolean(), select: t.function(), open: t.function(), retry: t.function() });
+/** Kartu bergambar: perkiraan, corong, peta, komposisi, dan lainnya. Isinya selalu bisa dibaca juga sebagai tabel. */
+export class VisualCard extends Component {
+    static template = "clickerp_dashboard.VisualCard";
+    static components = { Card, LucideIcon, VisualChart };
+    props = useProps({
+        type: t.string(),
+        meta: t.object(),
+        data: t.any().optional(),
+        period: t.any().optional(),
+        splits: t.array().optional(() => []),
+        selected: t.string().optional(""),
+        currency: t.object(),
+        busy: t.boolean(),
+        select: t.function().optional(() => () => {}),
+        open: t.function(),
+        retry: t.function(),
+    });
+
+    setup() {
+        this.state = proxy({ table: false });
+    }
+    get visual() {
+        return VISUALS[this.props.type];
+    }
+    get ready() {
+        return this.props.data?.status === "ok" && !this.props.data.empty;
+    }
+    get source() {
+        return this.props.meta.source || this.props.data?.source || "";
+    }
+    get emptyText() {
+        return this.props.data?.empty_text || (this.props.data?.current ? "Belum ada yang bisa dikelompokkan." : "Belum ada data pada rentang waktu ini.");
+    }
+    get sub() {
+        return this.visual.sub(this.props.data, this.props.period?.label || "");
+    }
+    get legend() {
+        return this.visual.legend?.(this.props.data) || [];
+    }
+    get facts() {
+        return this.visual.facts?.(this.props.data, this.props.currency) || [];
+    }
+    get table() {
+        return this.visual.table(this.props.data, this.props.currency);
+    }
 }
 
 export class ListCard extends Component {

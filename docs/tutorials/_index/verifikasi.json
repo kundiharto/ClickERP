@@ -6936,7 +6936,7 @@
    }
   },
   "files": {
-   "addons/clickerp_insights/static/src/workspace/workspace.js": "dfd54fb434f6539f",
+   "addons/clickerp_insights/static/src/workspace/workspace.js": "3abad4e96cc49b03",
    "addons/clickerp_roles/models/insight_setup.py": "82acdd1f3eb1fc6a"
   }
  },
@@ -7738,7 +7738,7 @@
   }
  },
  "SLB-L1-03": {
-  "verified_at": "2026-12-26",
+  "verified_at": "2026-12-27",
   "screens": {
    "clickerp_insights.menu_inbox": {
     "menu_path": "Insights ▸ Rekomendasi",
@@ -7820,7 +7820,7 @@
    }
   },
   "files": {
-   "addons/clickerp_insights/static/src/workspace/workspace.js": "dfd54fb434f6539f",
+   "addons/clickerp_insights/static/src/workspace/workspace.js": "3abad4e96cc49b03",
    "addons/clickerp_project/models/my_work.py": "bc2adf5e69d4d5d3",
    "addons/clickerp_roles/models/my_work_documents.py": "8fc2a065c0e8bc25"
   }

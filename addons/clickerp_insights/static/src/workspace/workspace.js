@@ -4,6 +4,7 @@ import { useService } from "@web/core/utils/hooks";
 import { standardActionServiceProps } from "@web/webclient/actions/action_plugin";
 import { AiChatDialog } from "@clickerp_ai/chat/ai_chat";
 import { LucideIcon } from "@clickerp_theme/icons/icon";
+import { useNeu } from "@clickerp_theme/theme/neu";
 import { runAction } from "../run_action";
 
 const TABS = [
@@ -33,6 +34,7 @@ export class InsightsWorkspace extends Component {
     props = useProps({ ...standardActionServiceProps });
 
     setup() {
+        useNeu();
         this.orm = useService("orm");
         this.action = useService("action");
         this.dialog = useService("dialog");

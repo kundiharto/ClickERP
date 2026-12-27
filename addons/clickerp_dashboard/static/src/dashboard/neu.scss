@@ -1,0 +1,28 @@
+// Gaya timbul: bagian yang tidak cukup diatur lewat token. Hanya berlaku di layar yang memanggil `useNeu()`.
+body.ck-neu-on {
+    background: var(--ck-bg);
+
+    // urutan warna grafiknya berbeda dari layar lain, jadi nama warnanya dipetakan ulang supaya tetap cocok dengan sebutannya
+    .ck-ink-mint { color: var(--ck-chart-2); }
+    .ck-ink-coral { color: var(--ck-chart-3); }
+    .ck-ink-blue { color: var(--ck-chart-4); }
+    .ck-ink-amber, .ck-ink-rose { color: var(--ck-chart-5); }
+
+    .ck-page { padding-top: 6px; }
+    .ck-card:not(.ck-kpi) { padding: 15px 17px; }
+    .ck-card h2 { font-size: 14.5px; }
+    .ck-kpi h2 { font-size: 12px; }
+    .ck-card-head { min-height: 30px; margin-bottom: 9px; }
+    .ck-visual-sub { margin-top: -8px; }
+
+    .ck-btn, .ck-search, .ck-segment button[aria-pressed="true"], .ck-dashboard .ck-select { box-shadow: var(--ck-shadow-sm); }
+    .ck-btn:active, .ck-arrange[aria-pressed="true"] { box-shadow: var(--ck-shadow-in); }
+    .ck-btn.ck-btn-wide { background: var(--ck-surface); box-shadow: var(--ck-shadow-sm); }
+    .ck-segment, .ck-segment.ck-views, .ck-arrange-bar { background: var(--ck-surface-2); box-shadow: var(--ck-shadow-in); }
+    .ck-segment.ck-views button[aria-pressed="true"] { background: var(--ck-surface); box-shadow: var(--ck-shadow-sm); }
+    .ck-tile.ck-tile-sm { width: 34px; height: 34px; }
+    .ck-table-wrap th { background: var(--ck-surface); }
+
+    .o_main_navbar { background: var(--ck-bg); --NavBar-entry-backgroundColor: transparent; }
+    &.ck-dash-on .o_main_navbar .o_menu_systray { box-shadow: var(--ck-shadow-sm); }
+}

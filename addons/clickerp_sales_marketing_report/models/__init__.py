@@ -10,3 +10,4 @@ from . import snapshot
 from . import export
 from . import page
 from . import ready
+from . import widgets

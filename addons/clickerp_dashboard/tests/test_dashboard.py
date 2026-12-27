@@ -23,7 +23,7 @@ class TestDashboard(TransactionCase):
         return self.Dash.with_user(user).get_data([c if isinstance(c, dict) else {'code': c} for c in codes], **kw)['widgets']
 
     def test_01_every_configured_widget_exists(self):
-        used = {c for v in service.VIEWS for k in ('kpis', 'lists', 'focus') for c in v[k]} | {'trend', 'split', 'activity'}
+        used = {c for v in service.VIEWS for k in ('kpis', 'charts', 'lists', 'focus') for c in v[k]} | {'trend', 'split', 'activity'}
         self.assertEqual(used - set(WIDGETS), set(), 'sudut pandang menyebut widget yang tidak terdaftar')
         for code, meta in WIDGETS.items():
             self.assertTrue(meta['label'] and meta['source'], f'{code} wajib punya judul dan keterangan sumber')

@@ -59,33 +59,4 @@
             </div>
         </div>
     </t>
-
-    <t t-name="clickerp_dashboard.Donut">
-        <div class="ck-donut" t-on-pointerleave="() => this.state.active = -1">
-            <div class="ck-donut-figure">
-                <svg viewBox="0 0 180 180" aria-hidden="true">
-                    <path t-foreach="this.slices" t-as="s" t-key="s.id" t-att-d="s.path" t-att-style="'fill:' + s.color" fill-rule="evenodd"
-                          t-att-class="{ 'ck-dim': this.state.active !== -1 and this.state.active !== s.i }"
-                          t-on-pointerenter="() => this.state.active = s.i" t-on-click="() => this.props.onSelect(s)"/>
-                </svg>
-                <div class="ck-donut-center">
-                    <span t-out="this.center.label"/>
-                    <b t-out="this.center.value"/>
-                    <small t-if="this.center.sub" t-out="this.center.sub"/>
-                </div>
-            </div>
-            <ul class="ck-legend">
-                <li t-foreach="this.slices" t-as="s" t-key="s.id">
-                    <button type="button" t-att-class="{ 'ck-active': this.state.active === s.i }" t-attf-title="{{s.label}}: {{s.full}}"
-                            t-on-pointerenter="() => this.state.active = s.i" t-on-focus="() => this.state.active = s.i" t-on-blur="() => this.state.active = -1"
-                            t-on-click="() => this.props.onSelect(s)">
-                        <span class="ck-key" t-att-style="'background:' + s.color"/>
-                        <span class="ck-legend-name" t-out="s.label"/>
-                        <span class="ck-legend-value" t-out="s.short"/>
-                        <b t-out="s.percent"/>
-                    </button>
-                </li>
-            </ul>
-        </div>
-    </t>
 </templates>

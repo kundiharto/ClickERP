@@ -61,30 +61,30 @@
     <t t-name="clickerp_dashboard.KpiCard">
         <article class="ck-card ck-kpi" t-att-class="{ 'ck-busy': this.props.busy and this.props.data }">
             <div class="ck-kpi-top">
+                <span t-attf-class="ck-tile ck-ink-{{this.props.meta.color}}"><LucideIcon name="this.props.meta.icon" size="15"/></span>
                 <h2 t-out="this.props.meta.label" t-att-data-tooltip="this.props.meta.source" data-tooltip-delay="250"/>
-                <span t-attf-class="ck-tile ck-{{this.props.meta.color}}"><LucideIcon name="this.props.meta.icon" size="21"/></span>
+                <ChangePill t-if="this.hasChange" value="this.props.data.change" good="this.props.data.good"/>
             </div>
             <div t-if="!this.props.data" class="ck-skeleton ck-skeleton-kpi" role="status" aria-label="Memuat"><i/><i/><i/></div>
             <t t-elif="this.props.data.status === 'ok'">
                 <button type="button" class="ck-kpi-value" t-att-title="this.fullValue" t-attf-aria-label="{{this.props.meta.label}}: {{this.fullValue}}. Buka rinciannya"
                         t-on-click="() => this.props.open(this.props.data.action)" t-out="this.value"/>
-                <div class="ck-kpi-meta">
-                    <t t-if="this.props.data.alert">
-                        <span t-attf-class="ck-pill ck-pill-{{this.props.data.alert_bad ? 'bad' : 'good'}}">
-                            <LucideIcon name="this.props.data.alert_bad ? 'clock' : 'circle-check'" size="12" stroke="2.4"/>
-                            <span t-out="this.props.data.alert"/>
-                        </span>
-                        <small t-if="this.alertMoney" t-out="this.alertMoney"/>
-                    </t>
-                    <t t-elif="this.props.data.change !== null and this.props.data.change !== undefined">
-                        <ChangePill value="this.props.data.change" good="this.props.data.good"/>
-                        <small t-out="this.props.data.caption"/>
-                    </t>
-                    <small t-elif="'change' in this.props.data" t-out="this.props.data.value ? 'Belum ada pembanding' : this.props.data.good ? 'Belum ada pada rentang ini' : 'Tidak ada saat ini'"/>
-                    <small t-else="" t-out="this.props.data.caption"/>
-                    <small t-if="this.props.data.note" class="ck-kpi-note" t-att-class="{ 'ck-bad': this.props.data.note_bad }" t-out="this.props.data.note"/>
+                <div class="ck-kpi-foot">
+                    <div class="ck-kpi-meta">
+                        <t t-if="this.props.data.alert">
+                            <span t-attf-class="ck-pill ck-pill-{{this.props.data.alert_bad ? 'bad' : 'good'}}">
+                                <LucideIcon name="this.props.data.alert_bad ? 'clock' : 'circle-check'" size="12" stroke="2.4"/>
+                                <span t-out="this.props.data.alert"/>
+                            </span>
+                            <small t-if="this.alertMoney" t-out="this.alertMoney"/>
+                        </t>
+                        <small t-elif="this.hasChange" t-out="this.props.data.caption"/>
+                        <small t-elif="'change' in this.props.data" t-out="this.props.data.value ? 'Belum ada pembanding' : this.props.data.good ? 'Belum ada pada rentang ini' : 'Tidak ada saat ini'"/>
+                        <small t-else="" t-out="this.props.data.caption"/>
+                        <small t-if="this.props.data.note" class="ck-kpi-note" t-att-class="{ 'ck-bad': this.props.data.note_bad }" t-out="this.props.data.note"/>
+                    </div>
+                    <Sparkline points="this.props.data.points" color="this.props.meta.color"/>
                 </div>
-                <Sparkline points="this.props.data.points" color="this.props.meta.color"/>
             </t>
             <div t-elif="this.props.data.status === 'error'" class="ck-kpi-state">
                 <span>Gagal dimuat</span>
@@ -128,21 +128,6 @@
             </div>
             <AreaChart t-else="" points="this.props.data.points" previous="this.props.data.prev_points" labels="this.props.data.labels" kind="this.props.data.kind"
                        currency="this.props.currency" name="this.props.data.label" showCurrent="this.state.current" showPrevious="this.state.previous"/>
-        </Card>
-    </t>
-
-    <t t-name="clickerp_dashboard.SplitCard">
-        <Card title="'Distribusi Bisnis'" data="this.props.data" empty="!!this.props.data?.empty" busy="this.props.busy" skeleton="'donut'" emptyIcon="'chart-pie'" retry="this.props.retry"
-              emptyText="this.props.data?.current ? 'Belum ada yang bisa dikelompokkan.' : 'Belum ada transaksi pada rentang waktu ini.'"
-              source="this.props.data?.source || ''">
-            <t t-set-slot="tools">
-                <select t-if="this.props.splits.length gt 1" class="ck-select" aria-label="Kelompokkan menurut" t-on-change="(ev) => this.props.select(ev.target.value)">
-                    <option t-foreach="this.props.splits" t-as="s" t-key="s.id" t-att-value="s.id" t-att-selected="s.id === this.props.selected" t-out="s.label"/>
-                </select>
-                <span t-elif="this.props.splits.length" class="ck-muted" t-out="this.props.splits[0].label"/>
-            </t>
-            <Donut items="this.props.data.items" total="this.props.data.total" kind="this.props.data.kind" currency="this.props.currency" onSelect="(s) => this.props.open(s.action)"/>
-            <p t-if="this.props.data.note" class="ck-muted ck-note" t-out="this.props.data.note"/>
         </Card>
     </t>
 
@@ -220,8 +205,8 @@
                         <p t-out="this.state.error"/>
                         <button type="button" class="ck-btn" t-on-click="this.loadLayout"><LucideIcon name="'refresh-cw'" size="15"/>Coba lagi</button>
                     </div>
-                    <div t-elif="!this.state.layout" class="ck-kpis" role="status" aria-label="Memuat dashboard">
-                        <div t-foreach="[1, 2, 3, 4, 5]" t-as="n" t-key="n" class="ck-card ck-kpi"><div class="ck-skeleton ck-skeleton-kpi"><i/><i/><i/></div></div>
+                    <div t-elif="!this.state.layout" class="ck-flow" role="status" aria-label="Memuat dashboard">
+                        <div t-foreach="[1, 2, 3, 4, 5]" t-as="n" t-key="n" class="ck-slot ck-slot-kpi" style="--ck-span:4"><div class="ck-card ck-kpi"><div class="ck-skeleton ck-skeleton-kpi"><i/><i/><i/></div></div></div>
                     </div>
                     <t t-else="">
                         <div class="ck-toolbar">
@@ -236,14 +221,16 @@
                                         <h3>Cara memakai dashboard</h3>
                                         <ol>
                                             <li>Pilih sudut pandang (mis. Penjualan atau Keuangan) dan rentang waktu di kanan atas.</li>
-                                            <li>Klik angka, potongan donat, atau nama untuk membuka dokumen sumbernya.</li>
+                                            <li>Klik angka, bagian grafik, atau nama untuk membuka dokumen sumbernya.</li>
                                             <li>Arahkan kursor ke judul KPI atau ikon “i” untuk melihat asal dan arti angkanya.</li>
                                             <li>Kerjakan dulu kartu “Perlu Perhatian” dan “Tenggat Terdekat”.</li>
+                                            <li>“Atur kartu” untuk memindahkan atau menyembunyikan kartu. Susunannya hanya berlaku untuk Anda.</li>
                                         </ol>
                                         <p>Anda hanya melihat data yang boleh Anda buka. Angka rekan dengan peran lain bisa berbeda.</p>
                                     </t>
                                 </Dropdown>
-                                <button type="button" class="ck-btn ck-btn-icon" aria-label="Muat ulang data" data-tooltip="Muat ulang data" t-att-class="{ 'ck-spin': this.state.busy }" t-on-click="this.loadAll"><LucideIcon name="'refresh-cw'" size="17"/></button>
+                                <button type="button" class="ck-btn ck-arrange" t-att-aria-pressed="this.state.arranging ? 'true' : 'false'" t-on-click="() => this.state.arranging = !this.state.arranging"><LucideIcon name="'layout-grid'" size="16"/><span t-out="this.state.arranging ? 'Selesai' : 'Atur kartu'"/></button>
+                                <button type="button" class="ck-btn ck-btn-icon" aria-label="Muat ulang data" data-tooltip="Muat ulang data" t-att-class="{ 'ck-spin': this.state.busy }" t-on-click="() => this.loadAll()"><LucideIcon name="'refresh-cw'" size="17"/></button>
                                 <Dropdown state="this.periodMenu" menuClass="'ck-menu'" position="'bottom-end'">
                                     <button type="button" class="ck-btn ck-period" aria-label="Rentang waktu">
                                         <span t-out="this.periodLabel"/><LucideIcon name="'calendar'" size="17"/>
@@ -261,25 +248,33 @@
                             </div>
                         </div>
 
-                        <div t-attf-class="ck-kpis ck-kpis-{{this.state.layout.kpis.length}}">
-                            <KpiCard t-foreach="this.state.layout.kpis" t-as="code" t-key="this.state.view + code" meta="this.state.layout.widgets[code]" data="this.state.data[code]"
-                                     currency="this.state.layout.currency" busy="this.state.busy" open.bind="this.open" retry="() => this.retry(code)"/>
+                        <div t-if="this.state.arranging" class="ck-arrange-bar" role="status">
+                            <span>Seret kartu untuk memindahkannya. Tersimpan untuk Anda saja.</span>
+                            <button t-foreach="this.state.layout.hidden" t-as="code" t-key="code" type="button" class="ck-btn ck-btn-sm" t-attf-aria-label="Tampilkan {{this.name(code)}}" t-on-click="() => this.reveal(code)">+ <t t-out="this.name(code)"/></button>
+                            <button t-if="this.state.layout.arranged" type="button" class="ck-btn ck-btn-sm ck-restore" t-on-click="this.restore">Susunan bawaan</button>
                         </div>
-                        <div class="ck-row ck-row-main" t-att-class="{ 'ck-single': !this.state.layout.series.length }">
-                            <TrendCard t-if="this.state.layout.series.length" data="this.state.data.trend" period="this.state.range" series="this.state.layout.series" selected="this.state.series"
-                                       currency="this.state.layout.currency" busy="this.state.busy" select.bind="this.setSeries" open.bind="this.open" retry="() => this.retry('trend')"/>
-                            <ActivityCard meta="this.state.layout.widgets.activity" data="this.state.data.activity" expanded="this.state.expanded" busy="this.state.busy"
-                                          openItem.bind="this.openItem" expand.bind="this.expand" retry="() => this.retry('activity')"/>
-                        </div>
-                        <div class="ck-row ck-row-3">
-                            <SplitCard t-if="this.state.layout.splits.length" data="this.state.data.split" splits="this.state.layout.splits" selected="this.state.split"
-                                       currency="this.state.layout.currency" busy="this.state.busy" select.bind="this.setSplit" open.bind="this.open" retry="() => this.retry('split')"/>
-                            <ListCard t-foreach="this.state.layout.lists" t-as="code" t-key="code" meta="this.state.layout.widgets[code]" data="this.state.data[code]"
-                                      currency="this.state.layout.currency" busy="this.state.busy" openItem.bind="this.openItem" open.bind="this.open" retry="() => this.retry(code)"/>
-                        </div>
-                        <div t-if="this.state.layout.focus.length" class="ck-row ck-row-3">
-                            <ListCard t-foreach="this.state.layout.focus" t-as="code" t-key="code" meta="this.state.layout.widgets[code]" data="this.state.data[code]"
-                                      currency="this.state.layout.currency" busy="this.state.busy" openItem.bind="this.openItem" open.bind="this.open" retry="() => this.retry(code)"/>
+                        <div class="ck-flow" t-att-class="{ 'ck-arranging': this.state.arranging }">
+                            <div t-foreach="this.state.layout.cards" t-as="code" t-key="this.state.view + code" t-attf-class="ck-slot ck-slot-{{this.kind(code)}}" t-attf-style="--ck-span:{{this.span(code)}}"
+                                 t-att-class="{ 'ck-dragged': this.state.dragged === code, 'ck-over': this.state.over === code and this.state.dragged !== code }"
+                                 t-att-draggable="this.state.arranging ? 'true' : 'false'" t-on-dragstart="(ev) => this.onDragStart(ev, code)" t-on-dragover="(ev) => this.onDragOver(ev, code)"
+                                 t-on-drop="(ev) => this.onDrop(ev, code)" t-on-dragend="this.onDragEnd">
+                                <div t-if="this.state.arranging" class="ck-slot-tools">
+                                    <button type="button" t-attf-aria-label="Majukan {{this.name(code)}}" t-att-disabled="code_first" t-on-click="() => this.shift(code, -1)"><LucideIcon name="'chevron-left'" size="14"/></button>
+                                    <button type="button" t-attf-aria-label="Mundurkan {{this.name(code)}}" t-att-disabled="code_last" t-on-click="() => this.shift(code, 1)"><LucideIcon name="'chevron-right'" size="14"/></button>
+                                    <button type="button" t-attf-aria-label="Sembunyikan {{this.name(code)}}" title="Sembunyikan kartu" t-on-click="() => this.hide(code)"><LucideIcon name="'x'" size="14"/></button>
+                                </div>
+                                <KpiCard t-if="this.kind(code) === 'kpi'" meta="this.state.layout.widgets[code]" data="this.state.data[code]"
+                                         currency="this.state.layout.currency" busy="this.state.busy" open.bind="this.open" retry="() => this.retry(code)"/>
+                                <TrendCard t-elif="code === 'trend'" data="this.state.data.trend" period="this.state.range" series="this.state.layout.series" selected="this.state.series"
+                                           currency="this.state.layout.currency" busy="this.state.busy" select.bind="this.setSeries" open.bind="this.open" retry="() => this.retry('trend')"/>
+                                <ActivityCard t-elif="code === 'activity'" meta="this.state.layout.widgets.activity" data="this.state.data.activity" expanded="this.state.expanded" busy="this.state.busy"
+                                              openItem.bind="this.openItem" expand.bind="this.expand" retry="() => this.retry('activity')"/>
+                                <VisualCard t-elif="this.kind(code) === 'visual'" type="code" meta="this.meta(code)" data="this.state.data[code]" period="this.state.range"
+                                            splits="code === 'split' ? this.state.layout.splits : []" selected="this.state.split" select.bind="this.setSplit"
+                                            currency="this.state.layout.currency" busy="this.state.busy" open.bind="this.open" retry="() => this.retry(code)"/>
+                                <ListCard t-else="" meta="this.state.layout.widgets[code]" data="this.state.data[code]"
+                                          currency="this.state.layout.currency" busy="this.state.busy" openItem.bind="this.openItem" open.bind="this.open" retry="() => this.retry(code)"/>
+                            </div>
                         </div>
                     </t>
                 </div>

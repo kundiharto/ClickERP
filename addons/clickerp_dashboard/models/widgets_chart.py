@@ -51,12 +51,34 @@ SPLITS = {
     'project': ('Tugas proyek saya', 'project.task', lambda env: [('user_ids', 'in', env.uid), ('is_closed', '=', False)], None, 'project_id', '__count', 'int', 'Tugas pribadi'),
     'activity_type': ('Tugas saya per jenis', 'mail.activity', lambda env: [('user_id', '=', env.uid)], None, 'activity_type_id', '__count', 'int', 'Lainnya'),
 }
-MAX_SLICES = 5
+MAX_SLICES = 5      # sesudah itu digabung sebagai Lainnya: warnanya hanya lima dan yang lebih kecil tidak terbaca
+DOMINANT = .7       # satu cabang di atas ini berarti pembagiannya belum bercerita apa-apa
 SPLIT_SOURCES = {
     'sale.report': 'Nilai pesanan penjualan terkonfirmasi sebelum pajak (Penjualan ▸ Pelaporan)',
     'account.invoice.report': 'Nilai faktur pelanggan terbit sebelum pajak (Keuangan ▸ Analisis Faktur)',
     'purchase.report': 'Nilai pesanan pembelian terkonfirmasi sebelum pajak (Pembelian ▸ Pelaporan)',
 }
+
+
+def roll_up(rows):
+    """[(kelompok, nilai)] → [(kelompok, nilai, id asal)]. Kategori yang terlalu banyak dinaikkan ke induknya: tingkat teratas,
+    atau satu tingkat di bawahnya bila hampir semuanya berada di satu cabang."""
+    plain = [(rec, value, rec.ids) for rec, value in rows]
+    if len(rows) <= MAX_SLICES or 'parent_path' not in rows[0][0]._fields:
+        return plain
+    total = sum(v for _r, v in rows if v > 0)
+    merged = plain
+    for depth in (1, 2):
+        found = {}
+        for rec, value in rows:
+            path = [int(i) for i in (rec.sudo().parent_path or '').split('/') if i]
+            top = path[min(depth, len(path)) - 1] if path else False
+            before = found.get(top, (0, []))
+            found[top] = (before[0] + value, [*before[1], *rec.ids])
+        merged = [(rows[0][0].browse(top or []), value, ids) for top, (value, ids) in found.items()]
+        if max(v for _r, v, _i in merged) <= DOMINANT * total:
+            break
+    return merged
 
 
 @widget('split', [], 'Distribusi Bisnis', 'Bagian tiap kelompok terhadap total pada rentang waktu yang dipilih.')
@@ -66,21 +88,25 @@ def split(env, ctx, by='team'):
     label, model, domain_fn, fname, group, measure, kind, blank = SPLITS[by]
     domain = [*domain_fn(env), *(ctx.current(model, fname) if fname else [])]
     rows = [(rec, value or 0) for rec, value in env[model]._read_group(domain, [group], [measure])]
+    rows = roll_up(rows) if rows else []
     positive = sorted((r for r in rows if r[1] > 0), key=lambda r: -r[1])
     negative = [r for r in rows if r[1] < 0]
-    total = sum(v for _r, v in positive)
+    total = sum(r[1] for r in positive)
     views = ('graph', 'pivot') if model.endswith('.report') else ('list', 'form')
     report = views[0] == 'graph'
     one = by_date(ctx, fname, measure) if report else None      # satu kelompok: perkembangannya per tanggal
-    every = report_by(group, measure, 'pie') if report else None  # semua kelompok: pembagian yang sama seperti donat
-    shown = positive if len(positive) <= MAX_SLICES else positive[:MAX_SLICES - 1]
+    every = report_by(group, measure, 'pie') if report else None  # semua kelompok: pembagian yang sama seperti kartunya
+    shown = positive[:MAX_SLICES]
     # nama kelompok (tim, kategori, dsb.) boleh dilihat lewat dokumen yang memang terbaca pengguna, sama seperti tampilan pivot Odoo
-    items = [{'id': rec.id or 0, 'label': rec.sudo().display_name or blank, 'value': v, 'share': round(v * 100.0 / total, 1),
-              'action': act_list(rec.sudo().display_name or blank, model, [*domain, (group, '=', rec.id)], views, one)} for rec, v in shown]
+    items = []
+    for rec, value, ids in shown:
+        name = (rec.sudo().name if 'parent_path' in rec._fields else rec.sudo().display_name) or blank
+        items.append({'id': rec.id or 0, 'label': name, 'value': value, 'share': round(value * 100.0 / total, 1),
+                      'action': act_list(name, model, [*domain, (group, 'in', ids) if ids else (group, '=', False)], views, one)})
     rest = positive[len(shown):]
     if rest:
-        value = sum(v for _r, v in rest)
-        ids = [r.id for r, _v in rest]
+        value = sum(r[1] for r in rest)
+        ids = [i for r in rest for i in r[2] or [False]]
         items.append({'id': -1, 'label': f'Lainnya ({len(rest)})', 'value': value, 'share': round(value * 100.0 / total, 1), 'other': True,
                       'action': act_list('Lainnya', model, list(Domain(domain) & Domain(group, 'in', ids)), views, every)})
     return {'by': by, 'label': label, 'kind': kind, 'total': total, 'items': items, 'empty': not items, 'current': fname is None,

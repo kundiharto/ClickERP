@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="clickerp_theme.ThemeButton">
+        <button type="button" class="o_nav_entry ck-theme-button" t-att-title="this.label" t-att-aria-label="this.label" t-on-click="() => this.toggle()"><LucideIcon name="this.dark ? 'sun' : 'moon'" size="18"/></button>
+    </t>
+</templates>

@@ -147,11 +147,11 @@ Isinya ditulis di [docs/tutorials](../tutorials/README.md).
 
 `clickerp_brand` — Identitas dan tampilan ClickERP (`clickerp_brand` dan `clickerp_theme`).
 
-**Letak:** Menu profil ▸ Tema gelap
+**Letak:** Tombol matahari atau bulan di bilah atas, atau menu profil ▸ Tema gelap
 
 **Cara memakai**
 
-1. Buka menu profil di kanan atas, lalu nyalakan atau matikan **Tema gelap**.
+1. Klik tombol bulan di bilah atas untuk tema gelap, dan matahari untuk kembali terang. Pilihannya diingat di peramban itu.
 2. Klik bilah **Pesan** di tepi kanan formulir untuk membuka percakapan, catatan, dan aktivitasnya. Klik panah ganda untuk melipatnya lagi.
 
 **Kemampuan**

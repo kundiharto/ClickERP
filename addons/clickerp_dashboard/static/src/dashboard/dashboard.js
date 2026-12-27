@@ -8,10 +8,15 @@ import { user } from "@web/core/user";
 import { useBus, useService } from "@web/core/utils/hooks";
 import { standardActionServiceProps } from "@web/webclient/actions/action_plugin";
 import { LucideIcon } from "@clickerp_theme/icons/icon";
-import { ActivityCard, KpiCard, ListCard, SplitCard, TrendCard } from "./cards";
+import { useNeu } from "@clickerp_theme/theme/neu";
+import { VISUALS } from "../charts/visuals";
+import { ActivityCard, KpiCard, ListCard, TrendCard, VisualCard } from "./cards";
 import { GlobalSearch } from "./global_search";
 
 const STORAGE = "clickerp.dashboard";
+// Lebar kartu, dari 20 bagian. Baris yang tidak penuh direntangkan, jadi tidak ada lubang kosong di susunan apa pun.
+const SPAN = { kpi: 4, forecast: 9, sales_target: 5, split: 6, funnel: 7, provinces: 13, order_calendar: 14, order_hours: 6, goods_flow: 8, team_scores: 6, trend: 13, activity: 7 };
+const FIRST = 4; // kartu yang langsung terlihat; sisanya diambil sesudahnya
 
 function rangeError(from, to) {
     if (!from || !to) {
@@ -26,13 +31,15 @@ function rangeError(from, to) {
 /** Dashboard utama. Server menentukan widget apa yang boleh tampil dan menghitung semua angka; komponen ini hanya menampilkan. */
 export class ClickDashboard extends Component {
     static template = "clickerp_dashboard.Dashboard";
-    static components = { ActivityCard, Dropdown, DropdownItem, GlobalSearch, KpiCard, ListCard, LucideIcon, SplitCard, TrendCard };
+    static components = { ActivityCard, Dropdown, DropdownItem, GlobalSearch, KpiCard, ListCard, LucideIcon, TrendCard, VisualCard };
     props = useProps({ ...standardActionServiceProps });
 
     setup() {
+        useNeu();
         this.orm = useService("orm");
         this.action = useService("action");
         this.ui = useService("ui");
+        this.notification = useService("notification");
         this.periodMenu = useDropdownState();
         let saved = {};
         try {
@@ -60,6 +67,9 @@ export class ClickDashboard extends Component {
             series: "",
             split: "",
             expanded: false,
+            arranging: false,
+            dragged: null,
+            over: null,
             hour: new Date().getHours() + new Date().getMinutes() / 60,
             navbar: !!document.querySelector(".o_main_navbar .o_navbar_breadcrumbs"),
         });
@@ -116,6 +126,7 @@ export class ClickDashboard extends Component {
                 return;
             }
             this.state.data = {};
+            this.state.arranging = false;
             this.state.layout = layout;
             this.state.view = layout.view;
             this.state.series = layout.series[0]?.id || "";
@@ -136,17 +147,25 @@ export class ClickDashboard extends Component {
         const { period, from, to } = this.state;
         return this.orm.silent.call("clickerp.dashboard", "get_data", [codes.map((c) => this.spec(c)), period, from || null, to || null]);
     }
-    /** Tiga permintaan terpisah supaya KPI muncul lebih dulu dan rekomendasi yang lebih berat tidak menahan yang lain. */
-    async loadAll() {
+    /** KPI dan kartu yang langsung terlihat lebih dulu, sisanya menyusul: layar terisi tanpa menunggu yang berat.
+     * `periodOnly`: rentang waktu diganti, jadi kartu yang angkanya tidak bergantung padanya tidak diambil ulang. */
+    async loadAll(periodOnly = false) {
         const request = ++this.request;
-        const { kpis, series, splits, lists, focus } = this.state.layout;
-        const middle = [...(series.length ? ["trend"] : []), ...(splits.length ? ["split"] : []), ...lists, "activity"];
+        const { cards, kpis, widgets } = this.state.layout;
+        const wanted = periodOnly === true ? cards.filter((c) => !widgets[c].fixed || this.state.data[c]?.status !== "ok") : cards;
+        const charts = wanted.filter((c) => !kpis.includes(c));
+        const rest = charts.slice(FIRST);
+        const half = Math.ceil(rest.length / 2);
+        const waves = [[wanted.filter((c) => kpis.includes(c)), charts.slice(0, FIRST)], [rest.slice(0, half), rest.slice(half)]];
         this.state.busy = true;
-        await Promise.all([kpis, middle, focus].filter((g) => g.length).map((g) => this.loadGroup(g, request)));
-        if (request === this.request) {
-            this.state.busy = false;
-            this.env.bus.trigger("CLICKERP:BADGES");
+        for (const wave of waves) {
+            await Promise.all(wave.filter((g) => g.length).map((g) => this.loadGroup(g, request)));
+            if (request !== this.request) {
+                return;
+            }
         }
+        this.state.busy = false;
+        this.env.bus.trigger("CLICKERP:BADGES");
     }
     async loadGroup(codes, request = this.request) {
         try {
@@ -194,7 +213,7 @@ export class ClickDashboard extends Component {
     setPeriod(period) {
         this.state.period = period;
         this.save();
-        this.loadAll();
+        this.loadAll(true);
     }
     applyCustom() {
         const { draftFrom, draftTo } = this.state;
@@ -216,6 +235,81 @@ export class ClickDashboard extends Component {
     expand() {
         this.state.expanded = !this.state.expanded;
         this.reload("activity");
+    }
+
+    // ---- susunan kartu, tersimpan untuk pengguna ini saja
+    kind(code) {
+        const { kpis } = this.state.layout;
+        return kpis.includes(code) ? "kpi" : code === "trend" || code === "activity" ? code : VISUALS[code] ? "visual" : "list";
+    }
+    span(code) {
+        return SPAN[this.kind(code)] || SPAN[code] || 6;
+    }
+    name(code) {
+        return { trend: "Kinerja Bisnis", split: "Komposisi" }[code] || this.state.layout.widgets[code].label;
+    }
+    /** Judul "Komposisi" lebih jelas daripada nama widgetnya. */
+    meta(code) {
+        return code === "split" ? { ...this.state.layout.widgets.split, label: this.name(code), source: this.state.data.split?.source || "" } : this.state.layout.widgets[code];
+    }
+    async arrange(cards, hidden = this.state.layout.hidden) {
+        Object.assign(this.state.layout, { cards, hidden, arranged: true });
+        try {
+            await this.orm.silent.call("clickerp.dashboard", "save_arrangement", [this.state.view, cards, hidden]);
+        } catch (e) {
+            this.notification.add(this.message(e), { type: "danger" });
+        }
+    }
+    move(code, target) {
+        const cards = this.state.layout.cards.filter((c) => c !== code);
+        cards.splice(this.state.layout.cards.indexOf(target), 0, code);
+        return this.arrange(cards);
+    }
+    shift(code, step) {
+        const { cards } = this.state.layout;
+        const target = cards[cards.indexOf(code) + step];
+        return target && this.move(code, target);
+    }
+    hide(code) {
+        return this.arrange(this.state.layout.cards.filter((c) => c !== code), [...this.state.layout.hidden, code]);
+    }
+    async reveal(code) {
+        const saved = this.arrange([...this.state.layout.cards, code], this.state.layout.hidden.filter((c) => c !== code));
+        if (!this.state.data[code]) {
+            await this.loadGroup([code]);
+        }
+        return saved;
+    }
+    async restore() {
+        try {
+            await this.orm.silent.call("clickerp.dashboard", "save_arrangement", [this.state.view]);
+            await this.loadLayout();
+        } catch (e) {
+            this.notification.add(this.message(e), { type: "danger" });
+        }
+    }
+    onDragStart(ev, code) {
+        ev.dataTransfer.effectAllowed = "move";
+        ev.dataTransfer.setData("text/plain", code);
+        this.state.dragged = code;
+    }
+    onDragOver(ev, code) {
+        if (this.state.dragged) {
+            ev.preventDefault();
+            this.state.over = code;
+        }
+    }
+    onDrop(ev, code) {
+        const { dragged } = this.state;
+        ev.preventDefault();
+        this.onDragEnd();
+        if (dragged && dragged !== code) {
+            this.move(dragged, code);
+        }
+    }
+    onDragEnd() {
+        this.state.dragged = null;
+        this.state.over = null;
     }
 
     // ---- telusur ke sumber

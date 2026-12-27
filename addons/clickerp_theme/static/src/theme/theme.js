@@ -1,4 +1,4 @@
-import { browser } from "@web/core/browser/browser";
+import { location } from "@web/core/browser/browser";
 import { cookie } from "@web/core/browser/cookie";
 import { registry } from "@web/core/registry";
 
@@ -9,7 +9,7 @@ export function isDark() {
 
 export function setTheme(scheme) {
     cookie.set("color_scheme", scheme === "dark" ? "dark" : "light");
-    browser.location.reload();
+    location.reload();
 }
 
 function themeItem() {

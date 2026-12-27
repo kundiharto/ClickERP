@@ -390,3 +390,9 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 
 - **Panduan ✅** Mutasi rekening dolar, potongan PPh dari pelanggan, tutup Masa PPN, dan biaya impor ke nilai stok. Terverifikasi: 108 dari 126 kasus.
 - **Pelajaran:** skrip yang mencatat dokumen di database yang sama tidak bisa dijalankan bersamaan, karena nomor urutnya saling mengunci. Tombol di formulir penerimaan bisa tersembunyi di balik **Selengkapnya**, jadi letaknya diperiksa di layar sebelum ditulis.
+
+## 2026-12-27 — Tampilan baru Ringkasan, Insights, dan Laporan Penjualan, branch `feat/tampilan-dashboard`
+
+- **Gaya ✅** Tiga layar dan sidebar memakai token gaya timbul; layar lain tetap.
+- **Grafik ✅** Sembilan kartu baru di Ringkasan, dihitung dengan hak pengguna dan bisa disusun sendiri.
+- **Pelajaran:** kategori produk yang banyak membuat pembagian jadi "Lainnya" semua, jadi kelompoknya dinaikkan ke induk sebelum digambar. Gerak yang dijalankan browser sendiri lebih ringan daripada menggambar ulang tiap saat, dan yang digambar ulang perlu mengukur dirinya supaya laptop lambat tidak tersendat.

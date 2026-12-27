@@ -5,16 +5,29 @@
         <p t-if="s.empty" class="ck-muted">Belum ada faktur dalam 12 bulan ini.</p>
         <t t-else="">
             <AreaChart points="s.points" previous="s.previous" labels="s.labels" kind="'money'" currency="this.currency" name="'Penjualan bersih'" showPrevious="s.show_previous"/>
-            <details class="sr-details">
-                <summary>Lihat angkanya</summary>
-                <div class="wp-table" tabindex="0" role="region" t-att-aria-label="s.title">
-                    <table>
-                        <thead><tr><th t-foreach="s.table.columns" t-as="col" t-key="col_index" scope="col" t-out="col"/></tr></thead>
-                        <tbody><tr t-foreach="s.table.rows" t-as="row" t-key="row_index"><td t-foreach="row" t-as="x" t-key="x_index" t-out="x"/></tr></tbody>
-                    </table>
-                </div>
-            </details>
+            <t t-call="clickerp_sales_marketing_report.Numbers"/>
         </t>
+    </t>
+
+    <t t-name="clickerp_sales_marketing_report.Funnel">
+        <t t-set="s" t-value="this.props.section"/>
+        <p t-if="s.empty" class="ck-muted">Belum ada penawaran yang dikirim pada periode ini.</p>
+        <t t-else="">
+            <VisualChart type="'funnel'" data="s.data" currency="this.currency" label="s.title"/>
+            <t t-call="clickerp_sales_marketing_report.Numbers"/>
+        </t>
+    </t>
+
+    <t t-name="clickerp_sales_marketing_report.Numbers">
+        <details class="sr-details">
+            <summary>Lihat angkanya</summary>
+            <div class="wp-table" tabindex="0" role="region" t-att-aria-label="s.title">
+                <table>
+                    <thead><tr><th t-foreach="s.table.columns" t-as="col" t-key="col_index" scope="col" t-out="col"/></tr></thead>
+                    <tbody><tr t-foreach="s.table.rows" t-as="row" t-key="row_index"><td t-foreach="row" t-as="x" t-key="x_index" t-out="x"/></tr></tbody>
+                </table>
+            </div>
+        </details>
     </t>
 
     <t t-name="clickerp_sales_marketing_report.Page">

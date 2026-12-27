@@ -53,14 +53,3 @@ export function niceScale(min, max, count = 5, integer = false) {
     }
     return { from, to, ticks };
 }
-
-/** Busur donat dari sudut a ke b (radian, 0 = atas, searah jarum jam). */
-export function arcPath(cx, cy, outer, inner, a, b) {
-    const at = (r, t) => `${round(cx + r * Math.sin(t))},${round(cy - r * Math.cos(t))}`;
-    if (b - a >= Math.PI * 2 - 1e-6) {
-        const ring = (r, sweep) => `M${at(r, 0)}A${r},${r} 0 1 ${sweep} ${at(r, Math.PI)}A${r},${r} 0 1 ${sweep} ${at(r, 0)}Z`;
-        return ring(outer, 1) + ring(inner, 0);
-    }
-    const large = b - a > Math.PI ? 1 : 0;
-    return `M${at(outer, a)}A${outer},${outer} 0 ${large} 1 ${at(outer, b)}L${at(inner, b)}A${inner},${inner} 0 ${large} 0 ${at(inner, a)}Z`;
-}

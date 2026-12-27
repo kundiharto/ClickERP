@@ -4,3 +4,14 @@
     .sr-renew { margin-left: 8px; padding: 0; border: 0; background: none; color: var(--ck-primary-strong); font-size: 12px; text-decoration: underline; cursor: pointer; }
     .sr-details { margin-top: 12px; summary { cursor: pointer; color: var(--ck-text-2); font-size: 13px; } }
 }
+
+// Gaya timbul: lekukan batang dan geraknya sekali saat dibuka.
+body.ck-neu-on .sr-page {
+    .wp-icon { box-shadow: var(--ck-shadow-sm); }
+    .wp-notice { border-radius: var(--ck-radius); box-shadow: var(--ck-shadow); }
+    .wp-track { background: var(--ck-track); box-shadow: var(--ck-shadow-in); }
+}
+@media (prefers-reduced-motion: no-preference) {
+    body.ck-neu-on .sr-page .wp-fill { transform-origin: left; animation: sr-grow 1.4s cubic-bezier(.2, .7, .2, 1) backwards; }
+}
+@keyframes sr-grow { from { transform: scaleX(0); } }

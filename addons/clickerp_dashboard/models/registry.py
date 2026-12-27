@@ -8,7 +8,9 @@ WIDGETS = {}
 
 
 def widget(code, requires, label, source, **meta):
-    """code: kode unik; requires: model yang wajib bisa dibaca; label: judul; source: kalimat sumber dan rumus angka."""
+    """code: kode unik; requires: model yang wajib bisa dibaca; label: judul; source: kalimat sumber dan rumus angka.
+    meta `when(env)`: syarat tambahan, misalnya grup tertentu. Kartu yang syaratnya tidak terpenuhi tidak ditampilkan.
+    meta `fixed`: angkanya tidak mengikuti rentang waktu, jadi tidak diambil ulang saat rentangnya diganti."""
     def deco(fn):
         WIDGETS[code] = {'code': code, 'requires': requires, 'label': label, 'source': source, 'fn': fn, **meta}
         return fn
@@ -21,7 +23,7 @@ def can_read(env, model):
 
 def usable(env, code):
     spec = WIDGETS.get(code)
-    return bool(spec) and all(can_read(env, m) for m in spec['requires'])
+    return bool(spec) and all(can_read(env, m) for m in spec['requires']) and (not spec.get('when') or spec['when'](env))
 
 
 def act_list(name, model, domain, views=('list', 'form'), context=None):

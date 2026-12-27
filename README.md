@@ -187,7 +187,7 @@ Desember 2026:
 
 | Modul | Fungsi | Dokumen |
 |:---|:---|:---:|
-| **Dashboard Utama**<br><sub><code>clickerp_dashboard</code></sub> | Ringkasan per peran dan sidebar aplikasi | [Baca](docs/dashboard.md) |
+| **Dashboard Utama**<br><sub><code>clickerp_dashboard</code></sub> | Ringkasan per peran dengan grafik, peta pengiriman, dan perkiraan pendapatan, yang kartunya bisa disusun sendiri | [Baca](docs/dashboard.md) |
 | **Asisten AI**<br><sub><code>clickerp_ai</code></sub> | Tanya data dan usulkan tindakan, multi-penyedia | [Baca](docs/penyedia-ai.md) |
 | **AI-Native**<br><sub><code>clickerp_ai_native</code></sub> | Anomali, prakiraan, dan agen berbatas risiko | [Baca](docs/ai-native.md) |
 | **Sambungan Aplikasi AI**<br><sub><code>clickerp_mcp</code></sub> | Pakai aplikasi AI Anda dengan data ClickERP, aman dan bisa dicabut | [Baca](docs/mcp.md) |

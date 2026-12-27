@@ -127,7 +127,7 @@
                 </ol>
             </section>
 
-            <section t-elif="s.type === 'component'" class="ck-card">
+            <section t-elif="s.type === 'component'" t-att-class="'ck-card' + (s.half ? ' wp-half' : '')">
                 <t t-call="clickerp_performance.Head"/>
                 <t t-component="this.constructor.sections[s.component]" section="s"/>
             </section>

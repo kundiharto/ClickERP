@@ -13,3 +13,4 @@ from . import dashboard
 from . import insight_rules
 from . import api_usage
 from . import setup
+from . import widgets

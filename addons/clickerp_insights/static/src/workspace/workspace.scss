@@ -34,7 +34,7 @@
 
     .ins-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; h2 { font-size: 14px; font-weight: 500; color: var(--ck-text-2); } }
     .ins-value { margin: 6px 0 2px; font-size: 25px; font-weight: 700; letter-spacing: -.02em; &.ins-none { font-size: 17px; font-weight: 500; color: var(--ck-text-2); } }
-    .ins-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; li { display: grid; grid-template-columns: minmax(120px, 28%) minmax(0, 1fr) minmax(110px, auto); gap: 4px 14px; align-items: center; > small { grid-column: 2 / -1; } } }
+    .ins-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; li { display: grid; grid-template-columns: minmax(120px, 28%) minmax(0, 1fr) 150px; gap: 4px 14px; align-items: center; > small { grid-column: 2 / -1; } } }
     .ins-track { display: block; height: 10px; border-radius: 6px; background: var(--ck-surface-2); overflow: hidden; i { display: block; height: 100%; border-radius: 6px; background: var(--ck-rose-ink); } &.ins-calm i { background: var(--ck-chart-1); } }
     .ins-end { text-align: right; color: var(--ck-text-2); b { color: var(--ck-text); } }
     .ins-table { overflow-x: auto; table { width: 100%; border-collapse: collapse; font-size: 13.5px; } th, td { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--ck-border); text-align: left; color: var(--ck-text); } th { color: var(--ck-text-2); font-weight: 600; white-space: nowrap; } th:nth-child(n+3), td:nth-child(n+3) { text-align: right; } }
@@ -103,3 +103,17 @@
     .ins-help { flex-basis: 100%; }
 }
 .o_field_insight_conditions, .o_field_insight_given { width: 100%; }
+
+// Gaya timbul: baris dan panel ikut token, yang diatur di sini hanya cekungan, tonjolan, dan gerak batang sekali saat dibuka.
+body.ck-neu-on .ins-page {
+    .ins-list { padding: 8px; }
+    .ins-row.ins-active { background: var(--ck-surface-2); box-shadow: var(--ck-shadow-in); }
+    .ins-track { background: var(--ck-track); box-shadow: var(--ck-shadow-in); }
+    .ins-drawer { background: var(--ck-bg); border-left: 0; box-shadow: var(--ck-shadow); }
+    .ins-do { box-shadow: var(--ck-shadow-in); }
+    .ins-form .o_input { box-shadow: var(--ck-shadow-in); }
+}
+@media (prefers-reduced-motion: no-preference) {
+    body.ck-neu-on .ins-track i { transform-origin: left; animation: ins-grow 1.4s cubic-bezier(.2, .7, .2, 1) backwards; }
+}
+@keyframes ins-grow { from { transform: scaleX(0); } }

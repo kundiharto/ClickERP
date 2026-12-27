@@ -8,6 +8,10 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Baru**
 
+- **Ringkasan, Insights, dan Laporan Penjualan tampil dengan gaya baru.** Kartunya timbul di atas latar abu, warnanya lebih tegas, dan grafiknya bergerak sekali saat dibuka. Di laptop yang tersendat geraknya dilewati. Formulir dan daftar tidak berubah. [Panduan](docs/dashboard.md)
+- **Sembilan grafik di Ringkasan.** Perkiraan pendapatan enam bulan, target tahunan, komposisi, perjalanan Inquiry sampai lunas, peta pengiriman per provinsi, pesanan setahun, jam ramai, alur barang, dan nilai tim. Tiap peran hanya melihat yang menjadi haknya. Perkiraannya mengikuti kecenderungan bulan lalu dan belum memperhitungkan musim. [Panduan](docs/dashboard.md#grafik)
+- **Susun Ringkasan sendiri.** Klik **Atur kartu** untuk menyeret atau menyembunyikan kartu. Susunannya hanya untuk Anda dan bisa dikembalikan. [Panduan](docs/dashboard.md#mengatur-kartu)
+- **Ganti tema sekali klik.** Tombol terang dan gelap kini ada di bilah atas. [Panduan](docs/modul/fondasi.md#merek-dan-tema)
 - **PO pelanggan dicocokkan dengan penawaran.** Lampirkan berkasnya atau tempel isinya; barang, jumlah, dan harga yang berbeda langsung tampil sebelum pesanan dikonfirmasi. Perbedaannya direvisi atau diterima dengan alasan, dan hasilnya tersimpan di riwayat penawaran. Belum dicoba dengan PO sungguhan. [Panduan](docs/modul/penjualan-layanan.md#cocokkan-po-pelanggan)
 - **Inquiry langsung dari WhatsApp.** Pilih percakapannya, centang pesan yang berisi permintaan, dan kontak beserta daftar barangnya terisi tanpa disalin. Pesan lain tidak tersimpan. Bawaannya mati, dan belum dicoba dengan percakapan sungguhan. [Panduan](docs/modul/penjualan-layanan.md#mengambil-inquiry-dari-whatsapp)
 - **Tiket mengenali barang dan garansinya.** Ketik nomor seri, atau pilih dari riwayat pengiriman, lalu pesanan asal dan sisa garansinya terisi. Agen Layanan tidak perlu lagi bertanya ke Penjualan dan Gudang, dan harga tetap tidak terlihat. Baru diuji dengan data contoh. [Panduan](docs/modul/penjualan-layanan.md#barang-dan-garansi)

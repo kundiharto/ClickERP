@@ -1,5 +1,5 @@
 import { expect, test } from "@odoo/hoot";
-import { animationFrame, waitFor } from "@odoo/hoot-dom";
+import { animationFrame, queryAll, waitFor, waitUntil } from "@odoo/hoot-dom";
 import { Component, xml } from "@odoo/owl";
 import { defineMailModels } from "@mail/../tests/mail_test_helpers";
 import { defineModels, getService, models, mountWithCleanup, onRpc } from "@web/../tests/web_test_helpers";
@@ -44,13 +44,13 @@ test("beranda tetap tampil sepulang dari layar penuh", async () => {
 });
 
 test("kartu tampil sebelum datanya datang", async () => {
-    const layout = { view: "all", views: [], kpis: ["uji"], series: [], splits: [], lists: [], focus: [], periods: [], scope: "", currency: {}, widgets: { uji: { title: "Uji", icon: "circle-help", source: "Uji" }, activity: { title: "Aktivitas" } } };
+    const layout = { view: "all", views: [], cards: ["uji"], hidden: [], arranged: false, kpis: ["uji"], series: [], splits: [], lists: [], focus: [], periods: [], scope: "", currency: {}, widgets: { uji: { label: "Uji", icon: "circle-help", source: "Uji", color: "violet" } } };
     onRpc("clickerp.dashboard", "get_layout", () => layout);
     onRpc("clickerp.dashboard", "get_data", () => new Promise(() => {}));
     onRpc("clickerp.dashboard", "get_badges", () => ({}));
     onRpc("clickerp.insight", "get_feed", () => ({ items: [], counts: {} }));
     await mountWithCleanup(WebClient);
     await getService("action").doAction("clickerp_dashboard");
-    await waitFor(".ck-row-main");
+    await waitUntil(() => queryAll(".ck-page .ck-kpi .ck-skeleton").length === 1); // sebelum susunannya datang ada lima kerangka
     expect(".ck-page .ck-kpi .ck-skeleton").toHaveCount(1);
 });

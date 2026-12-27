@@ -4,6 +4,8 @@ from . import widgets_kpi
 from . import widgets_chart
 from . import widgets_list
 from . import widgets_hr
+from . import widgets_visual
+from . import res_users_settings
 from . import activity_feed
 from . import dashboard
 from . import mail_message

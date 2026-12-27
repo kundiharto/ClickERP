@@ -1,6 +1,8 @@
 import { Component, useProps } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { AreaChart } from "@clickerp_dashboard/charts/area_chart";
+import { VisualChart } from "@clickerp_dashboard/charts/visual_chart";
+import { useNeu } from "@clickerp_theme/theme/neu";
 import { WorkPerformance } from "@clickerp_performance/perf/perf";
 
 const RUPIAH = { symbol: "Rp", position: "before", decimals: 0 };
@@ -13,10 +15,23 @@ export class SalesTrend extends Component {
     currency = RUPIAH;
 }
 
+/** Perjalanan penawaran sampai lunas: corong, dan tabel angkanya. */
+export class SalesFunnel extends Component {
+    static template = "clickerp_sales_marketing_report.Funnel";
+    static components = { VisualChart };
+    props = useProps({ section: Object });
+    currency = RUPIAH;
+}
+
 /** Layar Laporan Penjualan. Semua angka dan teks berasal dari server; komponen ini hanya memilih periode, cakupan, dan halaman. */
 export class SalesReport extends WorkPerformance {
     static template = "clickerp_sales_marketing_report.Page";
-    static sections = { trend: SalesTrend };
+    static sections = { trend: SalesTrend, funnel: SalesFunnel };
+
+    setup() {
+        super.setup();
+        useNeu();
+    }
 
     get service() {
         return "clickerp.sales.report.page";

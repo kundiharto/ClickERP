@@ -1,3 +1,17 @@
+# PR_TERAKHIR — Tampilan baru Ringkasan, Insights, dan Laporan Penjualan
+
+- **Gaya timbul (`clickerp_theme`).** Token baru untuk tiga layar itu dan sidebar, terang dan gelap. Formulir, daftar, dan layar lain tidak berubah. Tombol tema pindah ke bilah atas.
+- **Ringkasan (`clickerp_dashboard`).** Sembilan grafik baru, susunan kartu per peran, dan **Atur kartu** untuk menyeret atau menyembunyikannya. Donat Distribusi Bisnis diganti kartu Komposisi, yang menaikkan kategori kecil ke induknya.
+- **Kartu dari modul lain.** Nilai Tim dari `clickerp_performance` dan Target Tahun Ini dari `clickerp_sales_marketing_report`, dengan hak lihat yang sama seperti layar asalnya.
+- **Laporan Penjualan.** Perjalanan SQ digambar sebagai corong, dan angkanya tetap bisa dibaca sebagai tabel.
+- **Perkiraan pendapatan** dihitung dari kecenderungan bulan-bulan lalu, tanpa AI dan tanpa pengaruh musim.
+- **Data baru:** satu kolom di pengaturan pengguna untuk susunan kartunya.
+- **Hasil tes:** tes server `clickerp_dashboard`, `clickerp_insights`, `clickerp_performance`, `clickerp_sales_marketing_report`, dan `clickerp_theme` dijalankan di database kosong; yang semula gagal diperbaiki lalu lulus saat diulang. Tes layar Ringkasan dan tema baru lulus. Dua tes layar kotak pesan habis waktu, dan hasilnya sama pada kode sebelum perubahan ini.
+- **Dicoba di layar** di salinan data simulasi sebagai Administrator: ketiga layar dalam tema terang, Ringkasan dan Insights juga dalam tema gelap, sudut pandang Perusahaan, Gudang, dan Pimpinan SDM, lebar 1366, 1024, dan 390 piksel, menyeret, menyembunyikan, dan mengembalikan kartu. Hak tiap peran diperiksa lewat server.
+- **Belum diuji:** kelancaran gerak di laptop yang benar-benar lambat, dan ketepatan perkiraan pendapatan dengan data nyata.
+- **Batasan:** peta mengandalkan nama provinsi di alamat kirim. Susunan kartu lewat seret dibuat untuk laptop; di ponsel dipakai tombol panahnya.
+- **Pemasangan:** cadangkan database, lalu `-u clickerp_theme,clickerp_dashboard,clickerp_insights,clickerp_performance,clickerp_sales_marketing_report` dan mulai ulang server. Tidak ada migrasi.
+
 # PR_TERAKHIR — Empat panduan keuangan dan gudang di Pusat Panduan (`clickerp_help`)
 
 - **Panduan baru:** FIN-L3-02 (mutasi rekening dolar), FIN-L3-03 (pelanggan memotong PPh), FIN-L4-01 (tutup Masa PPN), GDG-L4-02 (biaya impor ke nilai stok). Terverifikasi: 108 dari 126 kasus. Peran Keuangan kini lengkap.
@@ -32,7 +46,6 @@
 - **Belum diuji:** OmniCRM yang sebenarnya, PO pelanggan sungguhan, dan pengiriman email klaim. Data simulasinya tidak memuat nomor seri, varian, maupun masa garansi, jadi ketiganya diuji dengan data contoh.
 - **Batasan:** termin dan alamat di PO masih dibaca orang. Foto dan berkas di WhatsApp dibuka di OmniCRM. Barang yang pernah diterima lebih dari sekali tanpa nomor seri, penerimaan asalnya dipilih sendiri.
 - **Pemasangan:** cadangkan database, lalu `-u clickerp_pi_inquiry,clickerp_pi_pricing,clickerp_smartfill,clickerp_quality,clickerp_theme,clickerp_approvals,clickerp_roles,clickerp_help` dan mulai ulang server. Empat modul baru ikut terpasang. Tidak ada migrasi.
-
 
 # PR_TERAKHIR — Tujuh panduan kendali di Pusat Panduan (`clickerp_help`)
 
@@ -1537,6 +1550,7 @@ Tidak ada browser di container. Belum diuji manual: render/interaksi `AddressInp
   - **Target Perbaikan:** Rute parser eksternal lewat `clickerp.ai.service`; pindahkan helper ke dedupe; verifikasi field mixin sign pada form kontak.
   - **Dependensi:** `Mandiri`
   - **Status Bukti:** `[NEEDS-RUNTIME-CHECK]`
+
 # PR_TERAKHIR — Product Intelligence Fase 5, Studio Kreatif (`clickerp_pi_creative`) — standar ZERO-FRICTION DATA ENTRY
 
 Detail modul: `docs/product-intelligence-creative.md`. **Belum di-commit.**

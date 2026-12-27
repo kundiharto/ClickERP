@@ -15,20 +15,23 @@ class TestTheme(HttpCase):
         self.assertIn('assets_web_dark', page.text)
 
     def test_02_both_bundles_compile_with_their_own_tokens(self):
-        for bundle, background in (('web.assets_web', '#f7f8fc'), ('web.assets_web_dark', '#13151f')):
+        for bundle, background in (('web.assets_web', ('#f7f8fc', '#e6e8ee')), ('web.assets_web_dark', ('#13151f', '#171a22'))):
             css = self.env['ir.qweb']._get_asset_bundle(bundle, css=True, js=False).css().raw.decode()
             self.assertNotIn('css_error_message', css, bundle)
-            values = re.findall(r'--ck-bg:\s*(#[0-9a-f]+)', css)
-            self.assertTrue(values, bundle)
-            self.assertEqual(values[-1], background, f'token terakhir yang berlaku di {bundle}')
+            found = re.findall(r'([^{}]*)\{[^{}]*--ck-bg:\s*(#[0-9a-f]+)', css)
+            plain = [value for selector, value in found if 'ck-neu-on' not in selector and 'login' not in selector]
+            embossed = [value for selector, value in found if 'ck-neu-on' in selector]
+            self.assertTrue(plain and embossed, bundle)
+            self.assertEqual((plain[-1], embossed[-1]), background, f'token terakhir yang berlaku di {bundle}: layar biasa, lalu layar bergaya timbul')
 
     def test_03_light_and_dark_define_the_same_colors(self):
         names = {}
-        for name in ('tokens', 'tokens_dark_values'):
+        for name in ('tokens', 'tokens_dark_values', 'tokens_neu', 'tokens_neu_dark'):
             with file_open(f'clickerp_theme/static/src/scss/{name}.scss') as f:
                 names[name] = set(re.findall(r'(--ck-[a-z0-9-]+):', f.read()))
         colors = {n for n in names['tokens'] if not re.search(r'radius|space|ease', n)}
         self.assertEqual(colors - names['tokens_dark_values'], set(), 'token warna tanpa pasangan gelap')
+        self.assertEqual({n for n in names['tokens_neu'] if not re.search(r'radius|shadow|highlight', n)} - names['tokens_neu_dark'], set(), 'token gaya timbul tanpa pasangan gelap')
 
     def test_04_login_pages_follow_the_theme(self):
         for url in ('/web/login', '/web/reset_password'):

@@ -1,5 +1,5 @@
 """Layanan dashboard utama. BACA-SAJA: menyusun tampilan menurut hak pengguna dan menjalankan widget yang terdaftar.
-Tidak menyimpan data apa pun dan tidak memakai sudo untuk membaca angka bisnis."""
+Yang disimpan hanya susunan kartu milik pengguna sendiri. Angka bisnis tidak pernah dibaca dengan sudo."""
 import logging
 
 from odoo import api, fields, models
@@ -12,41 +12,50 @@ from .widgets_chart import SERIES, SPLITS
 
 _logger = logging.getLogger(__name__)
 
-# Sudut pandang: (kode, label, grup yang membukanya, KPI menurut prioritas, seri grafik, donat, daftar baris tengah, daftar perhatian)
+# Sudut pandang: grup yang membukanya, KPI menurut prioritas, seri grafik, pembagian komposisi, daftar, dan daftar perhatian.
+# `charts` = urutan kartu sesudah KPI; daftar yang tidak disebut di situ menyusul di belakangnya. Pengguna boleh mengubah urutannya sendiri.
 SALES, FINANCE = 'sales_team.group_sale_salesman', ('account.group_account_invoice', 'account.group_account_readonly')
 VIEWS = [
     {'id': 'company', 'label': 'Perusahaan', 'groups': None,
      'kpis': ['kpi_revenue', 'kpi_new_customers', 'kpi_sales_orders', 'kpi_operations', 'kpi_tasks', 'kpi_purchase_value', 'kpi_employees'],
-     'series': ['revenue', 'sales', 'purchase', 'payment'], 'splits': ['team', 'category', 'source'],
-     'lists': ['top_products', 'top_customers', 'top_vendors'], 'focus': ['attention', 'deadlines', 'approvals', 'low_stock']},
+     'series': ['revenue', 'sales', 'purchase', 'payment'], 'splits': ['revenue_category', 'team', 'category', 'source'],
+     'lists': ['top_products', 'top_customers', 'top_vendors'], 'focus': ['attention', 'deadlines', 'approvals', 'low_stock'],
+     'charts': ['forecast', 'sales_target', 'split', 'funnel', 'provinces', 'order_calendar', 'order_hours', 'goods_flow', 'team_scores', 'attention', 'trend', 'activity']},
     {'id': 'sales', 'label': 'Penjualan', 'groups': [SALES],
      'kpis': ['kpi_sales_value', 'kpi_sales_orders', 'kpi_pipeline', 'kpi_new_customers', 'kpi_tasks'],
      'series': ['sales', 'revenue'], 'splits': ['category', 'team', 'source'],
-     'lists': ['top_products', 'top_customers'], 'focus': ['attention', 'deadlines', 'approvals']},
+     'lists': ['top_products', 'top_customers'], 'focus': ['attention', 'deadlines', 'approvals'],
+     'charts': ['funnel', 'provinces', 'trend', 'sales_target', 'forecast', 'split', 'attention', 'order_calendar', 'order_hours', 'activity']},
     {'id': 'finance', 'label': 'Keuangan', 'groups': FINANCE,
      'kpis': ['kpi_revenue', 'kpi_receivable', 'kpi_payable', 'kpi_net_payment', 'kpi_tasks'],
      'series': ['revenue', 'payment', 'purchase'], 'splits': ['revenue_category', 'purchase_category'],
-     'lists': ['debtors', 'creditors'], 'focus': ['attention', 'deadlines', 'approvals']},
+     'lists': ['debtors', 'creditors'], 'focus': ['attention', 'deadlines', 'approvals'],
+     'charts': ['forecast', 'sales_target', 'split', 'trend', 'attention', 'activity']},
     {'id': 'purchase', 'label': 'Pembelian', 'groups': ['purchase.group_purchase_user'],
      'kpis': ['kpi_purchase_value', 'kpi_purchase_orders', 'kpi_rfq_open', 'kpi_low_stock', 'kpi_tasks', 'kpi_operations_late'],
      'series': ['purchase'], 'splits': ['purchase_category'],
-     'lists': ['top_vendors', 'top_purchased'], 'focus': ['attention', 'low_stock', 'deadlines']},
+     'lists': ['top_vendors', 'top_purchased'], 'focus': ['attention', 'low_stock', 'deadlines'],
+     'charts': ['trend', 'split', 'goods_flow', 'attention', 'activity']},
     {'id': 'warehouse', 'label': 'Gudang', 'groups': ['stock.group_stock_user'],
      'kpis': ['kpi_operations', 'kpi_operations_done', 'kpi_operations_late', 'kpi_low_stock', 'kpi_tasks'],
      'series': ['transfer'], 'splits': ['operation_type'],
-     'lists': ['late_transfers', 'low_stock'], 'focus': ['attention', 'deadlines', 'approvals']},
+     'lists': ['late_transfers', 'low_stock'], 'focus': ['attention', 'deadlines', 'approvals'],
+     'charts': ['provinces', 'goods_flow', 'trend', 'split', 'attention', 'activity']},
     {'id': 'hr', 'label': 'SDM', 'groups': ['hr.group_hr_user'],
      'kpis': ['kpi_employees', 'kpi_leave_today', 'kpi_leave_requests', 'kpi_attendance_issues', 'kpi_overtime', 'kpi_approvals', 'kpi_tasks'],
      'series': ['leave'], 'splits': ['department'],
-     'lists': ['hr_expiring', 'hr_moves', 'leave_requests', 'upcoming_leaves'], 'focus': ['attention', 'leave_requests', 'hr_assets', 'deadlines', 'approvals']},
+     'lists': ['hr_expiring', 'hr_moves', 'leave_requests', 'upcoming_leaves'], 'focus': ['attention', 'leave_requests', 'hr_assets', 'deadlines', 'approvals'],
+     'charts': ['trend', 'split', 'team_scores', 'attention', 'activity']},
     {'id': 'people', 'label': 'Pimpinan SDM', 'groups': ['hr.group_hr_manager'], 'focus_count': 6,
      'kpis': ['kpi_employees', 'kpi_turnover', 'kpi_people_cost', 'kpi_overtime', 'kpi_attendance_issues'],
      'series': ['leave'], 'splits': ['department'],
-     'lists': ['hr_brief', 'hr_expiring'], 'focus': ['hr_load', 'hr_skill_risk', 'hr_pipeline', 'hr_scores', 'hr_training', 'hr_pulse']},
+     'lists': ['hr_brief', 'hr_expiring'], 'focus': ['hr_load', 'hr_skill_risk', 'hr_pipeline', 'hr_scores', 'hr_training', 'hr_pulse'],
+     'charts': ['team_scores', 'split', 'trend', 'activity']},
     {'id': 'me', 'label': 'Ruang Kerja Saya', 'groups': ['base.group_user'],
      'kpis': ['kpi_tasks', 'kpi_project_tasks', 'kpi_approvals', 'kpi_my_leaves'],
      'series': ['activity'], 'splits': ['activity_type', 'project'],
-     'lists': ['project_tasks', 'approvals'], 'focus': ['deadlines', 'attention']},
+     'lists': ['project_tasks', 'approvals'], 'focus': ['deadlines', 'attention'],
+     'charts': ['trend', 'activity', 'split', 'attention']},
 ]
 KPI_COUNT, LIST_COUNT, FOCUS_COUNT = 5, 2, 3
 MAX_WIDGETS = 20
@@ -97,17 +106,46 @@ class Dashboard(models.AbstractModel):
         splits = [{'id': s, 'label': SPLITS[s][0]} for s in chosen['splits'] if can_read(env, SPLITS[s][1])]
         lists = pick(chosen['lists'], LIST_COUNT)
         focus = pick([c for c in chosen['focus'] if c not in lists], chosen.get('focus_count', FOCUS_COUNT))
-        codes = [*pick(chosen['kpis'], KPI_COUNT), 'trend', 'activity', 'split', *lists, *focus]
+        kpis = pick(chosen['kpis'], KPI_COUNT)
+        ready = {'trend': bool(series), 'split': bool(splits)}
+        charts = [c for c in chosen['charts'] if ready.get(c, usable(env, c)) and (c not in chosen['focus'] or c in focus)]
+        codes = list(dict.fromkeys([*kpis, *charts, *lists, *focus]))
+        cards, hidden = self._arrange(chosen['id'], codes)
         currency = env.company.currency_id
         partial = chosen['id'] == 'sales' and not self._has(['sales_team.group_sale_salesman_all_leads'])
         return {
             'views': [{'id': v['id'], 'label': v['label']} for v in views], 'view': chosen['id'],
             'periods': [{'id': k, 'label': label} for k, label in PERIODS],
-            'kpis': pick(chosen['kpis'], KPI_COUNT), 'series': series, 'splits': splits, 'lists': lists, 'focus': focus,
-            'widgets': {c: {k: WIDGETS[c].get(k) for k in ('label', 'source', 'icon', 'color')} for c in codes},
+            'cards': cards, 'hidden': hidden, 'arranged': chosen['id'] in self._arrangements(), 'kpis': kpis, 'series': series, 'splits': splits, 'lists': lists, 'focus': focus,
+            'widgets': {c: {k: WIDGETS[c].get(k) for k in ('label', 'source', 'icon', 'color', 'fixed')} for c in codes},
             'currency': {'symbol': currency.symbol, 'position': currency.position, 'decimals': currency.decimal_places},
             'scope': 'Hanya dokumen yang Anda tangani' if partial else ', '.join(env.companies.mapped('name')) if len(env.companies) > 1 else '',
         }
+
+    # ------------------------------------------------------------------ susunan milik pengguna
+    def _arrangements(self):
+        return self.env.user.sudo().res_users_settings_ids.dashboard_cards or {}
+
+    def _arrange(self, view, codes):
+        """(kartu tampil, kartu disembunyikan). Kartu baru yang belum ada di susunan tersimpan muncul di belakang, bukan hilang diam-diam."""
+        saved = self._arrangements().get(view) or {}
+        hidden = [c for c in saved.get('hidden', []) if c in codes]
+        order = [c for c in saved.get('order', []) if c in codes and c not in hidden]
+        return [*order, *(c for c in codes if c not in order and c not in hidden)], hidden
+
+    @api.model
+    def save_arrangement(self, view, order=None, hidden=None):
+        """Simpan urutan dan kartu tersembunyi untuk pengguna ini saja. Tanpa `order`: kembali ke susunan bawaan."""
+        self._check_user()
+        if view not in {v['id'] for v in self._views()}:
+            raise UserError(self.env._('Sudut pandang tidak dikenal.'))
+        saved = dict(self._arrangements())
+        saved.pop(view, None)
+        if order is not None:
+            known = lambda codes: list(dict.fromkeys(c for c in codes or [] if c in WIDGETS))  # noqa: E731
+            saved[view] = {'order': known(order), 'hidden': known(hidden)}
+        self.env['res.users.settings']._find_or_create_for_user(self.env.user).sudo().dashboard_cards = saved
+        return True
 
     # ------------------------------------------------------------------ data
     @api.model

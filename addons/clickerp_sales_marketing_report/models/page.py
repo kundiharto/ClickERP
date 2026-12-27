@@ -246,9 +246,9 @@ class SalesReportPage(models.AbstractModel):
         now = {'type': 'bars', 'half': True, 'title': 'Kegiatan Periode Ini', 'hint': 'Dokumen yang terjadi pada periode ini, termasuk lanjutan dari bulan sebelumnya.', 'max': float(top), 'empty': '',
                'items': [{'label': r['label'], 'value': float(r['count']), 'display': group(r['count']), 'note': short_money(r['value']), 'tone': 'violet', 'action': link(report, r['metric']) if D(r['count']) else None} for r in tables['funnel']]}
         steps = tables['cohort_funnel']
-        first = max(D(steps[0]['count']), D(1))
-        follow = {'type': 'bars', 'half': True, 'title': 'Perjalanan SQ Periode Ini', 'hint': 'Penawaran yang sama diikuti sampai lunas, jadi tidak tercampur dokumen lama.', 'max': float(first), 'empty': '',
-                  'items': [{'label': r['label'], 'value': float(r['count']), 'display': group(r['count']), 'note': f"{percent(r['share'], 0)} · {short_money(r['value'])}" if r['share'] is not None else '', 'tone': 'mint'} for r in steps]}
+        follow = {'type': 'component', 'component': 'funnel', 'half': True, 'title': 'Perjalanan SQ Periode Ini', 'hint': 'Penawaran yang sama diikuti sampai lunas, jadi tidak tercampur dokumen lama.', 'empty': not D(steps[0]['count']),
+                  'data': {'steps': [{'label': r['label'], 'value': float(r['count']), 'note': short_money(r['value'])} for r in steps]},
+                  'table': {'columns': ['Tahap', 'Jumlah', 'Dari yang dikirim', 'Nilai'], 'rows': [[r['label'], group(r['count']), percent(r['share'], 0) if r['share'] is not None else present.EMPTY, rupiah(r['value'])] for r in steps]}}
         return [now, follow]
 
     def _aging_section(self, report):

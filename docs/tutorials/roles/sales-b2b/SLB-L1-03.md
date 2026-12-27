@@ -23,7 +23,7 @@ required_permissions: [base.group_user]
 visibility: all_internal
 status: verified
 sandbox_anchor: "Rekomendasi dengan bidang Penjualan. Pilih yang berbunyi belum menjawab atau berakhir."
-last_verified_at: "2026-12-26"
+last_verified_at: "2026-12-27"
 friction_level: smooth
 current_step_count: 6
 automation_potential: none

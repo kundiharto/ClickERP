@@ -6,3 +6,4 @@ from . import test_access
 from . import test_snapshot
 from . import test_export
 from . import test_ready
+from . import test_widget
