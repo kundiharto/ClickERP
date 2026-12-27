@@ -27,6 +27,14 @@ Kolom Gambar/PDF menyatakan dukungan yang **diaktifkan ClickERP** (mis. digitali
 - URL dasar dan model dapat diubah (proxy, Azure, server sendiri). Dari Docker, komputer Anda adalah `host.docker.internal` (bukan `localhost`).
 - Semua tetap melewati penyamaran data pribadi, batas pemakaian per jam, dan log audit (log mencatat penyedia dan model, tanpa kunci maupun isi percakapan). Tombol **Uji Koneksi** menguji nilai yang tampil di form sebelum disimpan.
 
+## Memeriksa perubahan lewat AI
+**AI ▸ Log Audit**, saringan **Perubahan data**. Klik satu baris untuk melihat apa yang dilakukan, nilai barunya, dan tombol **Buka Dokumen**.
+
+- Setiap orang membaca log miliknya; Administrator membaca semua log.
+- Administrator tidak bisa menyetujui atau menolak usulan orang lain, dan isi percakapannya tetap pribadi.
+- Rincian yang memuat data di luar hak baca Anda tidak ditampilkan. Yang disebut hanya jenis datanya dan siapa yang bisa ditanya.
+- Bila pemiliknya menghapus percakapannya, rincian usulannya ikut hilang. Baris log dan hasilnya tetap ada.
+
 ## Catatan jujur
 - Katalog (URL dasar dan nama model bawaan) berasal dari dokumentasi publik penyedia dan **belum diuji dengan kunci sungguhan** — hanya diuji dengan tiruan HTTP. Nama model berubah cepat; bila ada penolakan HTTP 404/400, ganti nama model di Pengaturan.
 - Kemampuan pemanggilan alat bervariasi antarmodel; model kecil/lokal bisa gagal memakai alat dengan benar. Agen berantai dan Studio paling andal dengan model kelas atas.

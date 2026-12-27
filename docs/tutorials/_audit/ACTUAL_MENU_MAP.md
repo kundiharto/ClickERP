@@ -4,7 +4,7 @@
 
 Dibaca dari registry menu, aksi, izin, dan tampilan pada server uji berisi semua modul, lalu dicocokkan dengan berkas sumbernya. Terlihat atau tidaknya sebuah menu diuji dengan satu pengguna contoh per paket peran pada pengaturan bawaan. Yang diperiksa adalah menu, izin, dan tombol; isi alurnya baru dijalankan untuk temuan P0 dan tiga artikel pilot.
 
-**799 menu yang membuka layar** dari 146 modul, 738 alamat berbeda: 633 `active`, 12 `partial`, 154 `disabled`.
+**799 menu yang membuka layar** dari 147 modul, 738 alamat berbeda: 633 `active`, 12 `partial`, 154 `disabled`.
 
 - `active`: tampil untuk sedikitnya satu peran pada pengaturan bawaan. `partial`: layarnya ada, tetapi sebagian fungsinya belum ada atau belum terbukti; alasannya di kolom Catatan.
 - `disabled`: menunya ada di kode, tetapi tertutup oleh opsi fitur, mode pengembang, atau diarsipkan.
@@ -44,6 +44,7 @@ Bekerja di layar modul lain atau di belakang layar.
 - `clickerp_smartfill`: ClickERP — Smart Fill (Zero-Friction Data Entry)
 - `clickerp_theme`: ClickERP — Tema
 - `clickerp_website`: ClickERP — Situs Web
+- `clickerp_website_crm`: ClickERP — Permintaan dari Situs
 
 ## Menu per aplikasi
 

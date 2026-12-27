@@ -7,7 +7,7 @@ related_roles: [manajer-direksi, sales-b2b]
 department: "Penjualan & Pemasaran"
 level: L4
 category: control_strategy
-modules: [website, link_tracker, crm]
+modules: [website, link_tracker, crm, clickerp_website_crm]
 menu_paths:
   - "Website ▸ Laporan ▸ Pengunjung"
   - "Email Marketing ▸ Konfigurasi ▸ Pelacak Link"
@@ -33,7 +33,9 @@ current_step_count: 7
 automation_potential: partial
 friction_refs: [FRIC-WEB-02]
 key_buttons: []
-evidence_files: []
+evidence_files:
+  - addons/clickerp_website_crm/models/website.py
+  - addons/clickerp_website_crm/models/crm_lead.py
 ---
 
 ## 1. Kartu Identitas
@@ -62,13 +64,14 @@ Tim konten menulis dua puluh artikel setahun. Saat rapat, tidak ada yang bisa me
 
 **Persiapan sekali saja**
 
-- **IT & Markom:** pastikan formulir di halaman Hubungi Kami membuat peluang. Buka penyunting situsnya, klik formulirnya, lalu ubah tindakannya menjadi **Buat Peluang**. Bila tindakannya mengirim email, permintaannya tidak pernah masuk ke CRM.
+- **IT & Markom:** tentukan penerima permintaannya di **Website ▸ Konfigurasi ▸ Pengaturan**, bagian **Permintaan dari Formulir Kontak**. Bila dikosongkan, permintaan masuk ke ketua tim penjualan pertama, atau ke Manajer Penjualan bila tidak ada ketua.
+- **IT & Markom:** halaman Hubungi Kami bawaan sudah membuat peluang. Bila halaman itu pernah Anda sunting, klik formulirnya di penyunting situs dan pastikan tindakannya **Buat Peluang**, bukan mengirim email.
 - **IT & Markom:** kirim satu formulir percobaan, lalu pastikan muncul di CRM.
 
 **Setiap minggu**
 
 1. **IT & Markom:** untuk setiap tautan yang dibagikan, buat tautan pendek di **Email Marketing ▸ Konfigurasi ▸ Pelacak Link**. Isi sumbernya, misalnya nama media sosial atau judul artikel.
-2. **Sales:** periksa peluang baru dari web. Peluang ini belum punya penanggung jawab, jadi pilih orangnya hari itu juga.
+2. **Sales:** periksa peluang baru dari web. Penanggung jawabnya sudah terisi. Bila orangnya kurang tepat, ganti hari itu juga.
 3. **Sales:** buka peluangnya dan klik **Page views** untuk melihat halaman yang dibaca sebelum mengisi formulir. Pakai itu untuk membuka percakapan.
 4. **Sales:** klik **Buat Inquiry** bila alatnya perlu dicek. Pilih kanal **Formulir web**.
 
@@ -84,6 +87,7 @@ Tim konten menulis dua puluh artikel setahun. Saat rapat, tidak ada yang bisa me
 
 ## 5. Aturan & Guardrail di Balik Layar
 
+- **Setiap permintaan dari formulir punya penanggung jawab,** walau penerimanya belum diatur.
 - **Riwayat halaman terhubung ke peluang** saat pengunjung mengisi formulir di peramban yang sama.
 - **Sumber ikut tercatat di peluang** bila tautannya diberi penanda sumber. Tanpa penanda, yang tercatat hanya bahwa asalnya dari situs.
 - **Pengunjung yang menelepon atau mengirim WhatsApp tidak terhubung** ke halaman yang dibacanya. Tanyakan langsung, lalu catat di Inquiry.
@@ -94,7 +98,8 @@ Tim konten menulis dua puluh artikel setahun. Saat rapat, tidak ada yang bisa me
 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
-| Formulir terkirim, tetapi tidak ada peluang | Formulirnya masih mengirim email | Ubah tindakannya menjadi **Buat Peluang** |
+| Formulir terkirim, tetapi tidak ada peluang | Halamannya pernah disunting dan formulirnya masih mengirim email | Ubah tindakannya menjadi **Buat Peluang** |
+| Semua permintaan masuk ke satu orang | Penerimanya belum diatur, jadi jatuh ke ketua tim | Isi **Permintaan dari Formulir Kontak** di pengaturan situs |
 | Tombol **Page views** tidak ada | Tidak ada halaman terlacak yang dibaca pengunjung itu | Periksa apakah halamannya dilacak |
 | Sumber kosong di hampir semua peluang | Tautannya dibagikan tanpa penanda | Mulai pakai **Pelacak Link** untuk tautan baru |
 | Angka kunjungan berbeda dengan Google Analytics | Cara menghitungnya berbeda | Pakai satu alat untuk membandingkan antarbulan |

@@ -1,4 +1,5 @@
 import json
+import re
 from datetime import timedelta
 
 from odoo import api, fields, models
@@ -11,6 +12,7 @@ MAX_STEPS = 8
 MAX_TOOLS_PER_STEP = 6
 MAX_HISTORY = 30
 MAX_CALLS_PER_HOUR = 60
+PROPOSAL_RE = re.compile(r'Usulan #(\d+) ')   # awal jawaban _proposal_message
 
 NOT_CONFIGURED = (
     'AI belum dikonfigurasi. Admin dapat memilih penyedia AI (Claude, GPT, Gemini, Mistral, dll.) dan mengisi kunci API di menu AI ▸ Pengaturan, '
@@ -224,6 +226,39 @@ class AiAction(models.Model):
             rows += Markup('<li><b>%s</b>%s %s</li>') % (verbs.get(command[0], command[0]), target, text)
         return Markup('<ul class="mb-0">%s</ul>') % rows
 
+    # ---- dibaca lewat log audit
+    def _targets(self):
+        """Dokumen yang disentuh usulan: daftar (model, id, nilai). Modul lain menambah langkahnya sendiri."""
+        self.ensure_one()
+        return [(self.model, self.res_ids or [], self.values)]
+
+    @api.model
+    def _values_readable(self, Model, values):
+        """Semua kolom di `values`, termasuk di baris bersarang, boleh dibaca pengguna `Model`."""
+        for name, value in (values.items() if isinstance(values, dict) else ()):
+            field = Model._fields.get(name)
+            if not field:
+                continue
+            if not Model.has_field_access(field, 'read'):
+                return False
+            if field.type in ('one2many', 'many2many') and isinstance(value, list):
+                Line = Model.env[field.comodel_name]
+                rows = [c[2] for c in value if isinstance(c, (list, tuple)) and len(c) > 2 and isinstance(c[2], dict)]
+                if rows and not (Line.has_access('read') and all(self._values_readable(Line, row) for row in rows)):
+                    return False
+        return True
+
+    def _hidden_from(self, env):
+        """Nama jenis dokumen yang isinya tidak boleh dibaca pengguna `env`; '' bila semuanya boleh."""
+        self.ensure_one()
+        for model, ids, values in self._targets():
+            if model not in env:
+                continue
+            Model = env[model]
+            if not (Model.has_access('read') and Model.browse(ids).exists().has_access('read') and self._values_readable(Model, values)):
+                return env['ir.model'].sudo()._get(model).name or model
+        return ''
+
     def _proposal_message(self):
         """Jawaban alat kepada AI setelah usulan dicatat."""
         self.ensure_one()
@@ -288,6 +323,75 @@ class AiLog(models.Model):
     tool = fields.Char('Alat')
     args = fields.Text('Argumen')
     result = fields.Text('Hasil')
+    proposal = fields.Char('Usulan', compute='_compute_detail')
+    detail_html = fields.Html('Yang dilakukan', compute='_compute_detail', sanitize=False)
+    can_open = fields.Boolean(compute='_compute_detail')
+
+    @api.depends('kind')
+    def _compute_display_name(self):
+        labels = dict(self._fields['kind']._description_selection(self.env))
+        for rec in self:
+            rec.display_name = labels.get(rec.kind) or self.env._('Log AI')
+
+    # ---- rincian usulan di balik baris log, sebatas hak baca pembacanya
+    @api.model
+    def _decision_kinds(self):
+        """Jenis log yang argumennya memuat nomor usulan."""
+        return ('action_approved', 'action_rejected', 'action_failed')
+
+    def _proposal_id(self):
+        self.ensure_one()
+        if self.kind == 'action_proposed':
+            found = PROPOSAL_RE.match(self.result or '')
+            return int(found[1]) if found else 0
+        if self.kind not in self._decision_kinds():
+            return 0
+        try:
+            return int(json.loads(self.args or '{}').get('id') or 0)
+        except (ValueError, TypeError, AttributeError):
+            return 0
+
+    def _proposal(self):
+        """Usulan di balik baris ini (sudo), atau kosong bila sudah dihapus."""
+        action = self.env['clickerp.ai.action'].sudo().browse(self._proposal_id() or []).exists()
+        return action.filtered(lambda a: a.conversation_id == self.sudo().conversation_id)
+
+    @api.depends('kind', 'args', 'result', 'conversation_id')
+    @api.depends_context('uid')
+    def _compute_detail(self):
+        from markupsafe import Markup
+        for rec in self:
+            rec.proposal, rec.detail_html, rec.can_open = False, False, False
+            if not rec._proposal_id():
+                continue
+            action = rec._proposal()
+            if not action:
+                rec.detail_html = Markup('<p>Rincian usulan ini sudah dihapus bersama percakapannya. Yang tersisa hanya baris log ini dan riwayat di dokumennya.</p>')
+                continue
+            hidden = action._hidden_from(self.env)
+            if hidden:
+                rec.detail_html = Markup('<p>Isinya tidak ditampilkan karena memuat data <b>%s</b> yang tidak boleh Anda baca. Tanyakan kepada <b>%s</b>.</p>') % (
+                    hidden, action.user_id.name)
+                continue
+            rec.proposal, rec.detail_html = action.summary, action._detail_html()
+            rec.can_open = bool(rec._documents(action))
+
+    def _documents(self, action):
+        """Dokumen yang disentuh, bila semuanya sejenis dan masih ada."""
+        targets = [(model, ids) for model, ids, _values in action._targets() if model in self.env]
+        if len({model for model, _ids in targets}) != 1:
+            return None
+        return self.env[targets[0][0]].browse(dict.fromkeys(i for _model, ids in targets for i in ids)).exists()
+
+    def action_open_document(self):
+        self.ensure_one()
+        records = self._documents(self._proposal()) if self.can_open else None
+        if not records:
+            raise UserError('Dokumennya tidak bisa dibuka dari sini.')
+        action = {'type': 'ir.actions.act_window', 'name': self.env['ir.model'].sudo()._get(records._name).name, 'res_model': records._name}
+        if len(records) == 1:
+            return {**action, 'view_mode': 'form', 'views': [(False, 'form')], 'res_id': records.id}
+        return {**action, 'view_mode': 'list,form', 'views': [(False, 'list'), (False, 'form')], 'domain': [('id', 'in', records.ids)]}
 
     @api.model
     def _record(self, conversation, kind, tool, args, result):

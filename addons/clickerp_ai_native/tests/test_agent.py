@@ -128,7 +128,8 @@ class TestAgent(TransactionCase):
         self.assertEqual(blocked.state, 'draft', 'pelanggan menunggak')
         action = self.env['clickerp.ai.action'].search([('policy_id', '=', policy.id), ('auto_run', '=', True)])
         self.assertEqual(action.state, 'done')
-        self.assertTrue(self.env['clickerp.ai.log'].search([('kind', '=', 'agent_auto')]))
+        log = self.env['clickerp.ai.log'].search([('kind', '=', 'agent_auto')], limit=1)
+        self.assertIn(small.name, log.detail_html, 'administrator melihat dokumen yang diubah agen')
         action.action_undo_plan()
         self.assertEqual(small.state, 'cancel')
 

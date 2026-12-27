@@ -474,3 +474,10 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - **Pekerjaan harian ✅** Kode barcode yang tidak dikenal bisa diminta didaftarkan, persetujuan punya tenggat, dan order di bawah MOQ diperingatkan.
 - **Pelayanan ✅** Respons Pertama tidak lagi dihitung dari catatan internal, dan pengirim penawaran diingatkan bila diskonnya belum diputuskan.
 - **Pelajaran:** pembeli tidak boleh mengubah produk, jadi permintaan mendaftarkan barcode harus dikirim ke orang yang izinnya cukup, bukan otomatis ke pembuat order.
+
+## 2026-12-27 — Permintaan dari situs, log AI, dan petunjuk Aturan, branch `docs/panduan-sisa`
+
+- **Situs ✅** Formulir kontak bawaan membuat peluang dengan penanggung jawabnya.
+- **AI ✅** Perubahan lewat AI bisa ditelusuri dari log sampai dokumennya, sebatas hak baca.
+- **Insights ✅** Yang belum memegang bidang diberi tahu sebelum mengisi aturan.
+- **Pelajaran:** halaman situs jangan diubah lewat tampilan turunan, karena bagian yang disentuh tidak bisa lagi disunting di editornya. Ubah isi halaman bawaannya setiap modul diperbarui, dan biarkan salinan yang sudah disunting.

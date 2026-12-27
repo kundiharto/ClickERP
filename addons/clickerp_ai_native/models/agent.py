@@ -88,10 +88,16 @@ class AiAction(models.Model):
             if s.get('model') in self.env and s.get('res_ids'):
                 names = ', '.join(self.env[s['model']].browse(s['res_ids']).exists().mapped('display_name')[:5])
             what = {'method': METHOD_LABELS.get(s.get('method'), 'Jalankan %s' % s.get('method')), 'write': 'Ubah data', 'create': 'Buat data baru'}.get(s.get('kind'), '?')
-            rows += Markup('<tr><td>%s</td><td><b>%s</b> pada <code>%s</code> %s</td><td>%s</td></tr>') % (
-                i, what, s.get('model'), names, s.get('reason') or '')
+            values = Markup('').join(Markup('<div>%s = <b>%s</b></div>') % (k, self._value_html(v)) for k, v in (s.get('values') or {}).items())
+            rows += Markup('<tr><td>%s</td><td><b>%s</b> pada <code>%s</code> %s%s</td><td>%s</td></tr>') % (
+                i, what, s.get('model'), names, values, s.get('reason') or '')
         return Markup('<p>Semua langkah dijalankan <b>berurutan dalam satu transaksi</b>: jika satu gagal, tidak ada yang berubah.</p>'
                       '<table class="table table-sm"><thead><tr><th>#</th><th>Tindakan</th><th>Alasan</th></tr></thead><tbody>%s</tbody></table>') % rows
+
+    def _targets(self):
+        if self.kind != 'plan':
+            return super()._targets()
+        return [(s.get('model'), s.get('res_ids') or [], s.get('values')) for s in self.steps or []]
 
     def _ui(self):
         res = super()._ui()
@@ -136,6 +142,10 @@ class AiLog(models.Model):
     _inherit = 'clickerp.ai.log'
 
     kind = fields.Selection(selection_add=[('agent_auto', 'Agen berjalan otomatis')], ondelete={'agent_auto': 'cascade'})
+
+    @api.model
+    def _decision_kinds(self):
+        return (*super()._decision_kinds(), 'agent_auto')
 
 
 class AiConversation(models.Model):
@@ -351,11 +361,11 @@ class AgentPolicy(models.Model):
         if not cands:
             return self._note('Tidak ada kandidat.')
         conv = self._agent_conversation()
-        self.env['clickerp.ai.action'].sudo().create({
+        action = self.env['clickerp.ai.action'].sudo().create({
             'conversation_id': conv.id, 'user_id': self.owner_id.id, 'kind': 'plan', 'model': 'paket', 'steps': done, 'policy_id': self.id,
             'auto_run': True, 'state': 'done' if done else 'failed', 'executed_at': fields.Datetime.now(),
             'summary': f'Agen otomatis “{self.name}”: {len(done)} langkah terlaksana, {failed} dilewati'[:500],
             'result': ('; '.join(results))[:480]})
         self.env['clickerp.ai.log'].with_context(log_user_id=self.service_user_id.id)._record(
-            conv, 'agent_auto', self.code, {'policy': self.id, 'steps': len(done), 'failed': failed}, '; '.join(results)[:300])
+            conv, 'agent_auto', self.code, {'id': action.id, 'policy': self.id, 'steps': len(done), 'failed': failed}, '; '.join(results)[:300])
         return self._note(f'{len(done)} langkah terlaksana, {failed} dilewati.')

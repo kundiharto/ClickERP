@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.form.clickerp.website.crm</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="website.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='website_info_settings']" position="inside">
+                <setting id="website_contact_setting" string="Permintaan dari Formulir Kontak" invisible="not website_id"
+                         help="Setiap permintaan menjadi peluang di CRM. Bila kosong, diterima ketua tim penjualan pertama, atau Manajer Penjualan bila tidak ada ketua.">
+                    <div class="content-group">
+                        <div class="row mt8">
+                            <label class="col-lg-5" for="website_contact_user_id" string="Salesperson"/>
+                            <field name="website_contact_user_id"/>
+                        </div>
+                        <div class="row mt8">
+                            <label class="col-lg-5" for="website_contact_team_id" string="Tim Penjualan"/>
+                            <field name="website_contact_team_id"/>
+                        </div>
+                    </div>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -8,6 +8,7 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Baru**
 
+- `19.37 WIB` · **Permintaan dari situs langsung masuk CRM.** Formulir Hubungi Kami kini membuat peluang dengan penanggung jawabnya, bukan mengirim email yang bisa terlewat. Penerimanya diatur di pengaturan situs. Halaman kontak yang pernah Anda sunting tidak diubah. [Panduan](docs/modul/penjualan-layanan.md#permintaan-dari-situs)
 - `19.04 WIB` · **Tunda penagihan satu faktur.** Faktur yang sedang dipersoalkan dilewati pengingat sampai tanggal yang Anda pilih, dan faktur lain milik pelanggan itu tetap ditagih. [Panduan](docs/modul/keuangan.md#tindak-lanjut-piutang)
 - `19.04 WIB` · **Minta kode didaftarkan dari layar pindai.** Kode yang tidak dikenal tetap terbaca, dan satu klik mengirim tugas ke orang yang bisa mendaftarkannya. Belum dicoba dengan pemindai sungguhan. [Panduan](docs/barcode.md)
 - `19.04 WIB` · **Peringatan pesanan di bawah minimal pemasok.** Order pembelian menyebut barang yang jumlahnya kurang dari MOQ di kutipan yang berlaku. Konfirmasinya tidak ditahan. [Panduan](docs/product-intelligence-sourcing.md)
@@ -44,6 +45,8 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Lebih baik**
 
+- `19.37 WIB` · **Perubahan lewat AI bisa ditelusuri sampai dokumennya.** Klik satu baris di **Log Audit** untuk melihat apa yang diubah dan nilai barunya. Data di luar hak baca Anda tidak ditampilkan. Paket usulan juga menampilkan nilai barunya sebelum disetujui. [Panduan](docs/penyedia-ai.md#memeriksa-perubahan-lewat-ai)
+- `19.37 WIB` · **Aturan Insights memberi tahu sejak awal bila belum bisa disimpan.** Peringatannya menyebut bidangnya dan siapa yang bisa menunjuk Anda. [Panduan](docs/insights/README.md#membuat-aturan-sendiri)
 - `19.04 WIB` · **Daftar penagihan menunjukkan siapa yang didahulukan.** Satu baris per pelanggan dengan lama terlambat, totalnya, dan pengingat terakhirnya. Pengingat yang dikirim sendiri kini dihitung, jadi pelanggan tidak ditagih dua kali untuk tingkat yang sama. [Panduan](docs/modul/keuangan.md#tindak-lanjut-piutang)
 - `19.04 WIB` · **Persetujuan tidak lagi tersembunyi di bawah.** Di Pekerjaan Saya, permintaan masuk ke Hari ini, lalu Terlambat setelah satu hari kerja. [Panduan](docs/kelola-kerja/README.md)
 - `19.04 WIB` · **Layar kirim mengingatkan diskon yang belum diputuskan,** supaya penawaran tidak terkirim dengan harga lama tanpa sengaja. [Panduan](docs/modul/penjualan-layanan.md)

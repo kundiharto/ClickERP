@@ -76,6 +76,29 @@ class InsightDomain(models.Model):
         user = self.env.user
         return self.env.su or user.has_group('clickerp_insights.group_insight_admin') or all(user in d.sudo().owner_ids or d.sudo().manager_group_ids & user.all_group_ids for d in self)
 
+    @api.model
+    def _administrators(self):
+        """Orang yang bisa menunjuk Pemilik Proses."""
+        group = self.env.ref('clickerp_insights.group_insight_admin')
+        return self.env['res.users'].sudo().search([('all_group_ids', 'in', group.id), ('share', '=', False)], order='name, id')
+
+    def _manage_notice(self):
+        """Apa yang kurang supaya pengguna ini boleh mengelola aturan di bidang ini, dan kepada siapa memintanya; '' bila sudah boleh.
+        Tanpa bidang: pengguna belum memegang bidang mana pun."""
+        if self._can_manage() if self else any(d._can_manage() for d in self.sudo(False).search([])):
+            return ''
+        names = self._administrators().mapped('name') or [self.env._('Administrator Insights')]
+        if len(names) > 3:
+            names = [*names[:2], self.env._('administrator lain')]
+        admins = names[0] if len(names) == 1 else ', '.join(names[:-1]) + (',' if len(names) > 2 else '') + self.env._(' atau ') + names[-1]
+        ask = self.env._('Minta %(admins)s menunjuk Anda di Insights ▸ Konfigurasi ▸ Bidang dan Pemilik Proses.', admins=admins)
+        if not self:
+            return self.env._('Anda belum menjadi Pemilik Proses di bidang mana pun, jadi aturan baru belum bisa Anda simpan. %s', ask)
+        held = [*self.sudo().owner_ids.mapped('name'), *self.sudo().manager_group_ids.mapped('name')]
+        if held:
+            return self.env._('Aturan bidang %(domain)s dikelola oleh %(held)s, jadi belum bisa Anda simpan. %(ask)s', domain=self.name, held=', '.join(held), ask=ask)
+        return self.env._('Bidang %(domain)s belum punya Pemilik Proses, jadi aturannya belum bisa Anda simpan. %(ask)s', domain=self.name, ask=ask)
+
 
 class InsightRule(models.Model):
     _name = 'clickerp.insight.rule'
@@ -89,6 +112,7 @@ class InsightRule(models.Model):
     kind = fields.Selection([('custom', 'Rule Studio'), ('code', 'Bawaan Program')], 'Jenis', default='custom', required=True, readonly=True, copy=False)
     state = fields.Selection([('draft', 'Draf'), ('active', 'Aktif'), ('paused', 'Dijeda'), ('retired', 'Dihentikan')], 'Status', default='draft', required=True, readonly=True, copy=False, tracking=True, index=True)
     domain_id = fields.Many2one('clickerp.insight.domain', 'Bidang', compute='_compute_domain_id', store=True, readonly=False, index=True, ondelete='restrict')
+    access_notice = fields.Text('Yang Masih Kurang', compute='_compute_access_notice')
     company_id = fields.Many2one('res.company', 'Perusahaan', help='Kosong berarti berlaku untuk semua perusahaan.')
 
     subject = fields.Selection('_subjects', 'Dokumen yang Diperiksa')
@@ -238,15 +262,32 @@ class InsightRule(models.Model):
         return f'{fact.label} {label} {value if value is not None else "…"}'
 
     # ------------------------------------------------------------------ penjagaan
+    @api.depends('domain_id')
+    @api.depends_context('uid')
+    def _compute_access_notice(self):
+        for rec in self:
+            rec.access_notice = rec.domain_id._manage_notice()
+
+    @api.model
+    def _check_new_domain(self, vals):
+        """Menolak sebelum disimpan, dengan pesan yang menyebut bidang dan siapa yang bisa membantu."""
+        Domain = self.env['clickerp.insight.domain']
+        subject = registry.SUBJECTS.get(vals.get('subject'))
+        domain = Domain._by_code(subject.domain).sudo(False) if subject else Domain.browse(vals.get('domain_id') or [])
+        if domain and not domain._can_manage():
+            raise AccessError(domain._manage_notice())
+
     def _check_rights(self):
         for rec in self:
             if not rec.domain_id._can_manage():
-                raise AccessError(self.env._('Anda hanya dapat mengelola aturan pada bidang yang Anda pegang. Bidang aturan ini: %s.', rec.domain_id.name or '-'))
+                raise AccessError(rec.domain_id._manage_notice())
 
     @api.model_create_multi
     def create(self, vals_list):
         if not is_system(self.env) and any(vals.get('kind', 'custom') != 'custom' or vals.get('state', 'draft') != 'draft' for vals in vals_list):
             raise AccessError(self.env._('Aturan baru selalu dimulai sebagai draf.'))
+        for vals in vals_list:
+            self._check_new_domain(vals)
         rules = super().create(vals_list)
         rules._check_rights()
         return rules

@@ -67,7 +67,7 @@ Satu masalah bisa memberi saran berbeda. Contohnya inquiry yang terhambat pencar
 
 Perubahan pada aturan aktif baru berlaku setelah diaktifkan lagi, dan menjadi versi baru. Versi lama bisa dipakai kembali dari tab **Riwayat Versi**. Terlalu banyak saran? Klik **Jeda**.
 
-Pengelola hanya bisa mengubah aturan di bidang yang dipegangnya. Pembagiannya diatur Administrator di **Insights ▸ Konfigurasi ▸ Bidang dan Pemilik Proses**.
+Pengelola hanya bisa mengubah aturan di bidang yang dipegangnya. Pembagiannya diatur Administrator di **Insights ▸ Konfigurasi ▸ Bidang dan Pemilik Proses**. Yang belum memegang bidangnya melihat peringatan di atas formulir sebelum mengisi apa pun, lengkap dengan nama orang yang bisa menunjuknya.
 
 ### Aturan bawaan
 

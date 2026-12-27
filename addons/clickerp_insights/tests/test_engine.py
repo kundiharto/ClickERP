@@ -129,6 +129,61 @@ class TestRules(InsightCase):
         self.assertEqual(self.env.ref(f'clickerp_insights.domain_{code}'), made)
         self.assertEqual(Domain._by_code(code), made)
 
+    def _only_admin(self):
+        """Nama yang disebut dibatasi tiga, jadi pengelola lain di database dikesampingkan."""
+        patcher = patch.object(type(self.env['clickerp.insight.domain']), '_administrators', lambda s: self.admin_all.sudo())
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def test_administrators_are_found(self):
+        found = self.env['clickerp.insight.domain']._administrators()
+        self.assertIn(self.admin_all, found)
+        self.assertNotIn(self.admin_rule, found)
+
+    def test_any_one_administrator_is_enough(self):
+        Domain = type(self.env['clickerp.insight.domain'])
+        people = self.sari | self.budi | self.admin_all
+        for found, said in ((people[:1], 'Minta Sari Uji menunjuk'), (people[:2], 'Minta Sari Uji atau Budi Uji menunjuk'), (people, 'Minta Sari Uji, Budi Uji, atau Dewi Admin menunjuk'),
+                            (people | self.admin_rule, 'Minta Sari Uji, Budi Uji, atau administrator lain menunjuk'), (people[:0], 'Minta Administrator Insights menunjuk')):
+            with self.subTest(said=said), patch.object(Domain, '_administrators', lambda s, found=found: found.sudo()):
+                self.assertIn(said, self.env['clickerp.insight.domain'].with_user(self.admin_rule)._by_code('finance').with_user(self.admin_rule)._manage_notice())
+
+    def test_told_before_filling_the_form(self):
+        """Pengelola yang belum memegang bidang tahu apa yang kurang, dan harus meminta kepada siapa, sebelum mengisi apa pun."""
+        domain = self.env['clickerp.insight.domain']._by_code('service')
+        domains = self.env['clickerp.insight.domain'].sudo().search([])
+        domains.write({'owner_ids': [(5,)], 'manager_group_ids': [(5,)]})
+        self._only_admin()
+        with Form(self.env['clickerp.insight.rule'].with_user(self.admin_rule)) as form:
+            self.assertIn('Pemilik Proses', form.access_notice)
+            self.assertIn(self.admin_all.name, form.access_notice)
+            form.subject = MODEL
+            self.assertIn(domain.name, form.access_notice)
+            self.assertIn('belum punya', form.access_notice)
+            domain.owner_ids = self.budi
+            form.subject = False
+            form.subject = MODEL
+            self.assertIn(self.budi.name, form.access_notice)
+            domain.owner_ids = self.admin_rule
+            form.subject = False
+            self.assertFalse(form.access_notice, 'ia sudah memegang satu bidang')
+            form.subject = MODEL
+            self.assertFalse(form.access_notice)
+            form.name = 'Aturan uji'
+
+    def test_administrator_sees_no_notice(self):
+        self.assertFalse(Form(self.env['clickerp.insight.rule'].with_user(self.admin_all)).access_notice)
+
+    def test_refusal_names_who_can_help(self):
+        domain = self.env['clickerp.insight.domain']._by_code('service')
+        domain.sudo().write({'owner_ids': [(5,)], 'manager_group_ids': [(5,)]})
+        self._only_admin()
+        with self.assertRaises(AccessError) as refused:
+            self._rule(user=self.admin_rule, activate=False)
+        self.assertIn(self.admin_all.name, str(refused.exception))
+        self.assertIn(domain.name, str(refused.exception))
+        self.assertIn('Bidang dan Pemilik Proses', str(refused.exception))
+
     def test_only_managers_of_the_domain(self):
         domain = self.env['clickerp.insight.domain']._by_code('service')
         domain.sudo().write({'owner_ids': [(5,)], 'manager_group_ids': [(5,)]})

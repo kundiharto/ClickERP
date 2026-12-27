@@ -7,6 +7,7 @@ Mengelola hubungan pelanggan setelah kontak pertama: langganan, kampanye, tiket,
 | Modul | Kegunaan |
 |---|---|
 | [Prakiraan penjualan](#prakiraan-penjualan) | Nilai dan tanggal peluang diisi sekaligus dari penawarannya. |
+| [Permintaan dari situs](#permintaan-dari-situs) | Formulir kontak di situs langsung menjadi peluang di CRM. |
 | [Penawaran](#penawaran) | Surat penawaran bermerek perusahaan dengan identitas salesperson. |
 | [Kendali Penjualan](#kendali-penjualan) | Termin, uang muka, dan minimum pesanan di luar standar menunggu persetujuan. |
 | [Konfirmasi Order](#konfirmasi-order) | Data pesanan dicocokkan dan disetujui pelanggan sebelum pesanan dikonfirmasi. |
@@ -43,6 +44,29 @@ Mengelola hubungan pelanggan setelah kontak pertama: langganan, kampanye, tiket,
 **Batasan saat ini**
 
 - Beberapa penawaran untuk satu peluang tidak dijumlahkan. Yang dipakai hanya yang terakhir, dan jumlahnya disebut di Catatan.
+
+## Permintaan dari situs
+
+`clickerp_website_crm` — Formulir di halaman Hubungi Kami langsung menjadi peluang di CRM, lengkap dengan penanggung jawabnya. Terpasang sendiri bila Situs Web dan CRM ada.
+
+**Letak:** Website ▸ Konfigurasi ▸ Pengaturan, bagian **Permintaan dari Formulir Kontak**
+
+**Cara memakai**
+
+1. Pilih **Salesperson** dan **Tim Penjualan** yang menerima permintaan. Boleh dikosongkan.
+2. Kirim satu formulir percobaan dari situs, lalu periksa peluangnya di CRM.
+
+**Aturannya**
+
+- Bila kosong, permintaan masuk ke ketua tim penjualan pertama, atau ke Manajer Penjualan bila tidak ada ketua.
+- Subjek menjadi judul peluang; nama, perusahaan, telepon, email, dan pesannya masuk ke kolomnya masing-masing.
+- Halaman kontak yang sudah pernah disunting tidak diubah. Bila formulirnya masih mengirim email, ganti tindakannya menjadi **Buat Peluang** di penyunting situs.
+- Ingin tetap menerima lewat email? Sunting formulirnya di penyunting situs; pilihan itu tidak ditimpa pembaruan.
+
+**Batasan saat ini**
+
+- Alamat email perusahaan tidak lagi menerima salinannya. Yang diberi tahu adalah penanggung jawabnya.
+- Berlaku untuk halaman kontak bawaan. Formulir lain yang dibuat sendiri mengikuti tindakan yang dipilih di penyuntingnya.
 
 ## Penawaran
 

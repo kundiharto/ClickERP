@@ -1,3 +1,14 @@
+# PR_TERAKHIR — Permintaan dari situs, log AI, dan petunjuk Aturan
+
+- **Formulir situs (`clickerp_website_crm`, baru).** Terpasang sendiri bila Situs Web dan CRM ada. Formulir Hubungi Kami bawaan membuat peluang dengan tim dan penanggung jawab. Penerimanya diatur di pengaturan situs. Halaman yang pernah disunting tidak diubah.
+- **Log Audit AI (`clickerp_ai`, `clickerp_ai_native`).** Baris log bisa dibuka: apa yang dilakukan, nilai barunya, dan dokumennya, sebatas hak baca pembacanya. Hak atas usulan orang lain tidak bertambah. Paket usulan kini menampilkan nilai barunya sebelum disetujui.
+- **Aturan Insights (`clickerp_insights`).** Peringatan di atas formulir menyebut bidang yang belum dipegang dan siapa yang bisa menunjuk.
+- **Perilaku yang berubah:** alamat email perusahaan tidak lagi menerima salinan permintaan dari situs.
+- **Hasil tes:** 326 tes modul terkait lulus di database bersih, digabung dengan rilis 19.04. Di salinan data simulasi, 24 tes lama di Insights, konektor AI, dan agen gagal karena isi datanya; kode sebelum perubahan ini gagal di tes yang sama.
+- **Dicoba di layar:** formulir kontak sampai peluangnya, peringatan Aturan, rincian log beserta tombolnya, pengaturan situs, serta halaman kontak yang disunting dan disimpan di penyunting situs lalu dikirim.
+- **Belum diuji:** situs yang sudah dipakai pelanggan sungguhan, dan pemberitahuan email ke penanggung jawab.
+- **Pemasangan:** `-i clickerp_website_crm -u clickerp_ai,clickerp_insights,clickerp_help`, lalu mulai ulang server.
+
 # PR_TERAKHIR — Penagihan yang lebih terarah dan lima perbaikan harian
 
 - **Penagihan (`clickerp_account_followup`).** Daftar Tindak Lanjut berisi satu baris per pelanggan, dari yang paling lama terlambat. **Kirim Pengingat** dihitung sebagai tingkatnya. **Tunda Penagihan** mengeluarkan satu faktur dari pengingat email, WhatsApp, dan Insights sampai tanggal tertentu; hanya Akuntan yang bisa, dengan alasan.

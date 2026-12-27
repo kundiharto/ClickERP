@@ -31,7 +31,7 @@ last_verified_at: "2026-12-27"
 friction_level: moderate
 current_step_count: 9
 automation_potential: none
-friction_refs: [FRIC-INS-01, FRIC-INS-02]
+friction_refs: [FRIC-INS-02]
 key_buttons: []
 evidence_files:
   - addons/clickerp_insights/models/rule.py
@@ -79,6 +79,7 @@ Seorang manajer ingin tahu setiap ada penawaran besar yang belum dijawab. Aturan
 
 ## 5. Aturan & Guardrail di Balik Layar
 
+- **Yang belum boleh menyimpan diberi tahu sejak awal.** Peringatannya menyebut bidangnya dan siapa yang bisa menunjuk Anda.
 - **Aturan tanpa syarat atau tanpa kasus uji tidak bisa diaktifkan.**
 - **Mencoba pada data nyata tidak mengirim apa pun.** Hanya menghitung dokumen yang memenuhi syarat.
 - **Perubahan pada aturan aktif belum berlaku** sampai diaktifkan lagi. Versi lama tetap berjalan sampai saat itu.
@@ -91,7 +92,7 @@ Seorang manajer ingin tahu setiap ada penawaran besar yang belum dijawab. Aturan
 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
-| Tombol **Baru** ada, tetapi menyimpan ditolak | Anda belum menjadi **Pemilik Proses** di bidang itu | Minta Direktur menunjuk Anda |
+| Muncul peringatan kuning di atas aturan baru | Anda belum menjadi **Pemilik Proses** di bidang itu | Hubungi salah satu orang yang disebut di peringatannya, sebelum mengisi aturan |
 | **Aktifkan** ditolak | Syaratnya kosong atau belum ada kasus uji | Lengkapi, lalu klik **Buat Contoh Uji** |
 | Tidak ada dokumen yang memenuhi syarat | Syaratnya terlalu ketat, atau memang belum terjadi | Longgarkan satu syarat, lalu coba lagi |
 | Terlalu banyak peringatan | Syaratnya longgar | Klik **Jeda** hari itu juga, lalu perketat |

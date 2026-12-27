@@ -32,12 +32,13 @@ visibility: admin_only
 status: verified
 sandbox_anchor: "Log berisi percakapan contoh. Setujui satu usulan kecil bila belum ada perubahan data."
 last_verified_at: "2026-12-27"
-friction_level: moderate
+friction_level: smooth
 current_step_count: 7
 automation_potential: partial
-friction_refs: [FRIC-AI-01]
+friction_refs: []
 key_buttons: []
 evidence_files:
+  - addons/clickerp_ai/models/ai_core.py
   - addons/clickerp_ai/views/ai_views.xml
   - addons/clickerp_ai_native/views/agent_views.xml
 ---
@@ -60,18 +61,18 @@ Sebuah pesanan terkonfirmasi, padahal salesnya merasa tidak pernah menekan tombo
 
 1. Masuk sebagai Administrator dan buka **AI ▸ Log Audit**.
 2. Pakai saringan **Perubahan data**. Bila kosong, minta satu orang mencoba menyetujui satu usulan kecil lebih dulu.
-3. Buka satu baris dan baca **Pengguna**, **Alat**, dan **Hasil**-nya.
+3. Klik satu baris. Baca **Yang dilakukan** dan **Hasil**, lalu klik **Buka Dokumen**.
 
 ## 4. Langkah Penyelesaian & Titik Estafet
 
 **Pemeriksaan bulanan oleh Administrator**
 
 1. Buka **AI ▸ Log Audit**, lalu pakai saringan **Perubahan data**. Kelompokkan menurut **Pengguna**.
-2. Periksa baris yang jumlahnya tidak biasa. Tampilkan kolom **Argumen** untuk melihat data yang diminta.
+2. Klik baris yang tidak biasa. **Yang dilakukan** menyebut dokumen dan nilai barunya, dan **Buka Dokumen** membawa Anda ke sana.
 3. Pakai saringan **Galat/ditolak**. Penolakan yang berulang biasanya berarti ada orang yang meminta di luar haknya.
 4. Cari jenis **Agen berjalan otomatis**. Bila ada, cocokkan dengan aturannya di **AI ▸ Kebijakan Agen**.
 
-> **Estafet ke pemilik usulan:** untuk baris yang meragukan, minta orangnya membuka **AI ▸ Usulan Tindakan** atau **AI ▸ Paket Tindakan** miliknya, lalu menjelaskan alasannya.
+> **Estafet ke pemilik usulan:** untuk baris yang meragukan, tanyakan alasannya. Usulannya ada di **AI ▸ Usulan Tindakan** atau **AI ▸ Paket Tindakan** milik orang itu.
 
 5. **Pemilik usulan:** bila hasilnya salah, klik **Batalkan Hasilnya** pada usulan itu, atau **Batalkan** pada paketnya. Lalu periksa dokumennya.
 
@@ -86,7 +87,8 @@ Sebuah pesanan terkonfirmasi, padahal salesnya merasa tidak pernah menekan tombo
 
 - **AI mengusulkan, orang yang menyetujui.** Usulan dijalankan dengan hak akses pemiliknya, jadi tidak bisa melebihi haknya.
 - **Setiap orang hanya melihat usulan dan log miliknya.** Administrator bisa membaca semua log.
-- **Administrator tidak bisa membuka atau menyetujui usulan orang lain.** Rincian usulannya harus ditunjukkan pemiliknya.
+- **Administrator membaca rincian usulan orang lain lewat log,** tetapi tidak bisa menyetujui, menolak, atau melihat percakapannya.
+- **Rincian mengikuti hak baca.** Usulan yang memuat data yang tidak boleh dibaca administrator hanya menyebut jenis datanya dan siapa yang bisa ditanya.
 - **Log tidak bisa dihapus siapa pun,** termasuk Administrator.
 - **Paket dijalankan sekaligus.** Bila satu langkah gagal, semuanya batal.
 - **Yang bisa dibatalkan terbatas** pada konfirmasi pesanan dan posting faktur. Perubahan lain diperbaiki di dokumennya.
@@ -96,11 +98,12 @@ Sebuah pesanan terkonfirmasi, padahal salesnya merasa tidak pernah menekan tombo
 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
-| Administrator melihat log, tetapi tidak menemukan usulannya | Usulan hanya tampil untuk pemiliknya | Minta pemiliknya membukanya bersama Anda |
+| Rincian di log tidak ditampilkan | Datanya di luar hak baca Anda | Tanyakan kepada orang yang disebut di sana |
+| Rincian di log sudah tidak ada | Pemiliknya menghapus percakapannya | Pakai **Hasil** di log dan riwayat dokumennya |
 | Hasil tidak bisa dibatalkan | Jenis perubahannya tidak didukung, atau dokumennya sudah dilanjutkan | Perbaiki di dokumennya dengan cara biasa |
 | Kebijakan otomatis ditolak saat disimpan | Akun layanannya kosong atau punya hak administrator | Buat akun khusus dengan hak seperlunya |
 | Banyak perubahan yang tidak dikenali | Ada kebijakan agen yang terlalu longgar | Ubah kebijakannya menjadi **Mati**, lalu periksa satu per satu |
-| Pemilik usulan sudah keluar | Akunnya diarsipkan | Pakai **Log Audit** dan riwayat dokumennya sebagai bukti |
+| Pemilik usulan sudah keluar | Akunnya diarsipkan | Buka barisnya di **Log Audit**; rinciannya tetap terbaca |
 
 ## 7. Checklist Selesai dengan Benar
 
