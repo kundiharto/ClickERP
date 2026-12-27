@@ -11,6 +11,7 @@
                 </group>
                 <group string="Biaya &amp; kurs">
                     <field name="fx_drift_pct"/>
+                    <field name="cost_rise_pct"/>
                     <field name="sod_min_amount"/>
                     <field name="default_ppn_pct"/>
                     <field name="default_pph22_pct"/>

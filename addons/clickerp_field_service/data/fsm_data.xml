@@ -3,14 +3,14 @@
     <record id="activity_fsm_finished" model="mail.activity.type">
         <field name="name">Pekerjaan lapangan selesai</field>
         <field name="summary">Kabari pelanggan, lalu tutup tiket</field>
-        <field name="icon">fa-check-square-o</field>
+        <field name="icon">check_circle</field>
         <field name="delay_count">0</field>
         <field name="res_model">clickerp.helpdesk.ticket</field>
     </record>
     <record id="activity_fsm_visit" model="mail.activity.type">
         <field name="name">Kunjungan lapangan</field>
         <field name="summary">Kunjungi pelanggan</field>
-        <field name="icon">fa-map-marker</field>
+        <field name="icon">location_on</field>
         <field name="delay_count">0</field>
         <field name="res_model">project.task</field>
     </record>

@@ -112,6 +112,14 @@ class DiscoveryRequest(models.Model):
                 rec.task_id.sudo().write({'user_ids': [(4, rec.owner_id.id or self.env.uid)]})
         return True
 
+    def action_new_candidate(self):
+        """Halaman produk baru berstatus Kandidat, namanya dari “Yang Dicari”. Setelah disimpan, produknya masuk ke daftar kandidat permintaan ini."""
+        self.ensure_one()
+        self._require_purchasing()
+        self._expect(OPEN, self.env._('Kandidat hanya ditambahkan selama pencariannya berjalan.'))
+        return {'type': 'ir.actions.act_window', 'name': self.env._('Kandidat Baru'), 'res_model': 'product.template', 'view_mode': 'form', 'views': [(False, 'form')],
+                'context': {'default_pi_state': 'candidate', 'default_name': self._first_line(self.requirement_summary)[:100], 'pi_discovery_id': self.id}}
+
     def action_candidates_found(self):
         self._require_purchasing()
         self._expect(('new', 'searching'), self.env._('Kandidat dicatat saat pencarian.'))
@@ -368,3 +376,18 @@ class DiscoveryOption(models.Model):
             others.filtered(lambda o: o.decision == 'selected').write({'decision': 'shortlisted'})
             rec.write({'decision': 'selected', 'reject_reason': False})
         return True
+
+
+class ProductTemplate(models.Model):
+    _inherit = 'product.template'
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        """Kandidat yang dibuat dari satu permintaan pencarian langsung menjadi pilihannya."""
+        products = super().create(vals_list)
+        discovery_id = self.env.context.get('pi_discovery_id')
+        discovery = self.env['pi.discovery.request'].browse(discovery_id).exists() if isinstance(discovery_id, int) else None
+        if discovery and discovery.state in OPEN and discovery.has_access('write'):
+            self.env['pi.discovery.option'].with_context(pi_discovery_id=False).create(
+                [{'discovery_id': discovery.id, 'product_tmpl_id': product.id} for product in products if product.pi_state == 'candidate'])
+        return products

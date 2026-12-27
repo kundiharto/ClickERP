@@ -68,7 +68,7 @@ Jangan klik **Kirim WA** pada kontak dengan nomor sungguhan.
 
 1. Buka order pembeliannya, ubah **Perkiraan Kedatangan**, lalu simpan. Jadwal penerimaan barang ikut berubah.
 
-> **Estafet ke Staf Penjualan:** dalam beberapa menit, sales pemilik pesanan yang menunggu barang itu mendapat saran di **Insights**. Anda tidak perlu mencari pesanannya.
+> **Estafet ke Staf Penjualan:** dalam beberapa menit, sales pemilik pesanan yang menunggu barang itu mendapat saran di **Insights**, dan manajernya juga. Anda tidak perlu mencari pesanannya.
 
 **Staf Penjualan**
 

@@ -31,6 +31,7 @@
                     </group>
                     <notebook>
                         <page string="Kandidat &amp; Perbandingan" name="options" groups="clickerp_pi_core.group_pi_cost">
+                            <button name="action_new_candidate" type="object" string="Buat Kandidat" class="btn-secondary mb-2" invisible="state not in ('new', 'searching', 'candidates_found', 'verifying')" groups="clickerp_pi_core.group_pi_purchasing"/>
                             <field name="option_ids" readonly="state not in ('new', 'searching', 'candidates_found', 'verifying')">
                                 <list editable="bottom" decoration-success="decision == 'selected'" decoration-muted="decision == 'rejected'">
                                     <field name="product_tmpl_id" context="{'default_pi_state': 'candidate'}"/>

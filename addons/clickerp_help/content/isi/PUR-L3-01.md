@@ -38,7 +38,7 @@ Satu di antaranya disetujui pelanggan minggu itu. Labanya hilang, dan tidak ada 
 
 **Akuntan**
 
-6. Periksa kurs dan biayanya, lalu klik **Setujui**.
+6. Periksa kurs dan biayanya, lalu klik **Setujui**. Bila biaya mendaratnya naik karena ongkos atau kurs, penawaran terbuka ikut ditandai.
 
 **Staf Pembelian**
 
@@ -69,7 +69,7 @@ Satu di antaranya disetujui pelanggan minggu itu. Labanya hilang, dan tidak ada 
 |---|---|---|
 | Kutipannya terkunci | Sudah diverifikasi | Klik **Buat Revisi** |
 | Analisis lama belum bertanda | Prosesnya berjalan di latar belakang | Tunggu beberapa menit, lalu segarkan halamannya |
-| Penawarannya tidak bertanda padahal modalnya naik | Yang naik kurs atau ongkos kirimnya, atau barangnya kini diambil dari pemasok lain yang tidak lebih mahal | Tanda ini hanya untuk harga di kutipan pemasok. Kabari sales-nya sendiri |
+| Penawarannya tidak bertanda padahal modalnya naik | Kenaikannya di bawah batas di **Pengaturan Sourcing**, analisis biaya barunya belum disetujui, atau barangnya kini diambil dari pemasok lain yang tidak lebih mahal | Periksa ketiganya. Harga yang diubah langsung di data produk tidak terbaca, jadi kabari sales-nya sendiri |
 | Pemasok membatalkan harganya, tanpa harga pengganti | Tidak ada angka untuk direvisi | Klik **Tarik** dan tulis alasannya |
 | Pelanggan menyetujui harga lama lebih dulu | Penawarannya masih berlaku | Hormati harganya, atau negosiasikan bersama Manajer Penjualan |
 

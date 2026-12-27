@@ -46,16 +46,24 @@ class TestOrderDelay(OperationCase):
         order, purchase = self.confirmed()
         self.postpone(purchase, 25)
         self.assertEqual((order.ready_date, order.ready_promise, order.ready_late_days), (self.day(25), self.day(10), 15))
-        self.assertEqual(self.who(CODE, order), self.sales)
-        row = self.mine(CODE, order, self.sales)
-        self.assertEqual((row.action_id.code, len(self.rows(CODE, order))), ('message', 1))
+        self.assertEqual(self.who(CODE, order), self.sales | self.head, 'sales dan manajernya')
+        row, boss = self.mine(CODE, order, self.sales), self.mine(CODE, order, self.head)
+        self.assertEqual((row.action_id.code, boss.action_id.code), ('message', 'open'))
         text = ' '.join(filter(None, [row.title, row.body, row.impact, row.guidance]))
         for shown in (self.day(10), self.day(25)):
             self.assertIn(str(shown.year), text)
             self.assertIn(self.Engine._display(type('F', (), {'type': 'date'})(), fields.Date.to_string(shown), order), text)
         self.sync()
         self.evaluate(CODE, order)
-        self.assertEqual(self.rows(CODE, order, live=False), row, 'tanggal yang sama tidak menambah saran')
+        self.assertEqual(self.rows(CODE, order, live=False), row | boss, 'tanggal yang sama tidak menambah saran')
+
+    def test_team_leader_hears_it_without_an_employee_structure(self):
+        leader = self.person('Pemimpin Tim Insight', 'role_sales_manager')
+        order, purchase = self.confirmed()
+        self.sales.employee_id.write({'parent_id': False, 'department_id': False})
+        order.sudo().team_id = self.env['crm.team'].sudo().create({'name': 'Tim Uji', 'user_id': leader.id})
+        self.postpone(purchase, 25)
+        self.assertLessEqual(self.sales | leader, self.evaluate(CODE, order).user_id)
 
     def test_vendor_and_buying_price_stay_hidden(self):
         order, purchase = self.confirmed()
@@ -71,9 +79,9 @@ class TestOrderDelay(OperationCase):
         self.postpone(purchase, 25)
         self.mine(CODE, order, self.sales).with_user(self.sales).ignore('Sudah ditelepon')
         self.sync()
-        self.assertFalse(self.evaluate(CODE, order))
+        self.assertEqual(self.who(CODE, order), self.head, 'yang mengabaikan hanya sales-nya')
         self.postpone(purchase, 40)
-        self.assertEqual(len(self.evaluate(CODE, order)), 1)
+        self.assertEqual(self.who(CODE, order), self.sales | self.head)
 
     def test_message_to_the_customer_settles_it(self):
         order, purchase = self.confirmed()
@@ -85,7 +93,7 @@ class TestOrderDelay(OperationCase):
         self.env['mail.notification'].sudo().create({'mail_message_id': message.id, 'res_partner_id': self.partner.id, 'notification_type': 'email', 'notification_status': 'sent'})
         self.assertFalse(self.evaluate(CODE, order))
         self.postpone(purchase, 40)
-        self.assertEqual(len(self.evaluate(CODE, order)), 1, 'mundur lagi sesudah dikabari')
+        self.assertEqual(self.who(CODE, order), self.sales | self.head, 'mundur lagi sesudah dikabari')
 
     def test_new_delivery_date_settles_it(self):
         order, purchase = self.confirmed()

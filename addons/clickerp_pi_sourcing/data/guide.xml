@@ -285,7 +285,8 @@ Ajukan dan setujui, lalu perbarui versi penawaran.</field>
         <field name="domain">[('state', '=', 'searching')]</field>
         <field name="title">Mencari — catat kandidat produk dan kutipannya</field>
         <field name="body">Setiap kandidat dibuat sebagai produk Kandidat (belum dapat dijual).</field>
-        <field name="steps">Di tab “Kandidat &amp; Perbandingan” tambahkan produk kandidat, kutipan, dan analisis biayanya.
+        <field name="steps">Produknya belum ada? Klik “Buat Kandidat”; namanya terisi dari “Yang Dicari”. Produk yang sudah ada tinggal dipilih di daftar.
+Tambahkan kutipan dan analisis biayanya.
 Klik “Kandidat Ditemukan”.</field>
         <field name="highlight_buttons">action_candidates_found</field>
     </record>

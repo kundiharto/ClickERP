@@ -2,13 +2,14 @@
 from odoo import api, fields, models
 from odoo.exceptions import AccessError
 
+from .quote_cost import THRESHOLD
 from .supplier_order import LEVEL_KEY, LEVELS, supplier_level
 
 KEYS = {
     'unapproved_supplier_order': LEVEL_KEY,
     'require_approved_supplier': 'clickerp_pi_sourcing.require_approved_supplier', 'fx_drift_pct': 'clickerp_pi_sourcing.fx_drift_pct',
     'sod_min_amount': 'clickerp_pi_sourcing.sod_min_amount', 'default_ppn_pct': 'clickerp_pi_sourcing.default_ppn_pct',
-    'default_pph22_pct': 'clickerp_pi_sourcing.default_pph22_pct'}
+    'default_pph22_pct': 'clickerp_pi_sourcing.default_pph22_pct', 'cost_rise_pct': THRESHOLD}
 ALLOWED = ('clickerp_pi_core.group_pi_governance_admin', 'clickerp_pi_core.group_pi_finance')
 
 
@@ -25,6 +26,8 @@ class SourcingSettings(models.TransientModel):
     fx_drift_pct = fields.Float(
         'Ambang selisih kurs (%)', help='Bila kurs di tabel ClickERP bergeser lebih dari angka ini dari kurs analisis yang disetujui, versi penawaran yang '
                                          'memakainya diminta revalidasi. 0 = tidak diperiksa. Ditetapkan Finance (DK-12).')
+    cost_rise_pct = fields.Float(
+        'Kabari sales bila modal naik lebih dari (%)', help='Berlaku untuk penawaran yang masih terbuka. 0 = setiap kenaikan. Sales hanya melihat nama barangnya, bukan angka modalnya.')
     sod_min_amount = fields.Float(
         'Batas nilai pemisahan Biaya ↔ Harga', help='Harga jual di atas atau sama dengan nilai ini: penyetuju biaya tidak boleh menyetujui harga versi yang sama. 0 = selalu berlaku.')
     default_ppn_pct = fields.Float('Tarif PPN impor usulan (%)', help='Hanya usulan awal pada komponen biaya; tetap berlabel asumsi sampai divalidasi Finance.')

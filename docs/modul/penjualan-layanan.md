@@ -96,21 +96,23 @@ Mengelola hubungan pelanggan setelah kontak pertama: langganan, kampanye, tiket,
 
 ### Barang mundur dan modal naik
 
-| Yang terjadi | Yang diterima sales pemiliknya |
+| Yang terjadi | Yang diterima |
 |---|---|
-| Barang pesanan baru tersedia sesudah jadwal kirimnya | Saran di **Insights** berisi tanggal lama, tanggal baru, dan nama barangnya, beserta draf pesan untuk pelanggan |
-| Pemasok menaikkan harga saat penawarannya masih terbuka | Pita kuning di penawaran dan saran untuk meninjau harganya |
+| Barang pesanan baru tersedia sesudah jadwal kirimnya | Sales pemiliknya mendapat saran di **Insights** berisi tanggal lama, tanggal baru, dan nama barangnya, beserta draf pesan untuk pelanggan. Atasannya ikut dikabari; bila atasannya belum diisi di data karyawan, pemimpin tim penjualannya |
+| Modal naik saat penawarannya masih terbuka: harga di kutipan pemasok, biaya mendarat, atau kurs | Sales pemiliknya melihat pita kuning di penawaran dan mendapat saran untuk meninjau harganya |
 
 - **Kolom Perkiraan Lengkap** di daftar pesanan menampilkan kapan semua barangnya tersedia: tanggal, **Siap**, atau **Belum dipesan**. Saringan **Barang Mundur** mengumpulkan yang melewati jadwal kirim dan yang belum datang padahal tanggalnya sudah lewat.
 - Satu saran untuk setiap perubahan. Tanggal yang mundur lagi, atau harga yang naik lagi, memunculkan saran baru.
 - Saran barang mundur selesai setelah pelanggan dikirimi pesan dari pesanan itu, atau **Janji Pengiriman** diperbarui. Pesannya tetap Anda yang mengirim.
 - Tanda modal naik hilang setelah harganya diubah atau **Harga Tetap** diklik. Pesanan yang sudah dikonfirmasi tidak ikut ditandai.
+- Bawaannya setiap kenaikan modal dikabarkan. Finance bisa menaikkan batasnya di **Pengaturan Sourcing**, misalnya hanya di atas 5%.
 - Harga beli, nama pemasok, dan besar kenaikannya tidak pernah ditampilkan ke sales.
 
 **Batasan saat ini**
 
 - Tanggalnya berasal dari **Perkiraan Kedatangan** di order pembelian. Bila tanggal itu sudah lewat dan barangnya belum tiba, daftarnya bertulis "belum datang". Sales baru dikabari setelah Pembelian mengisi tanggal barunya.
-- Modal naik hanya terbaca dari revisi kutipan pemasok di Sourcing. Kenaikan karena kurs, ongkos kirim, atau order tanpa kutipan belum terbaca.
+- Kenaikan ongkos kirim dan bea terbaca setelah analisis biaya barunya disetujui. Kenaikan kurs terbaca setelah melewati **Ambang selisih kurs**; bila ambangnya 0, kurs tidak diperiksa.
+- Harga beli yang diubah langsung di data produk, atau order tanpa kutipan, belum terbaca.
 - Kabar lewat telepon tidak terbaca. Ubah **Janji Pengiriman** atau abaikan sarannya.
 
 **Siapa salesperson-nya**

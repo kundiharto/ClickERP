@@ -488,3 +488,9 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - **Lapangan dan produksi ✅** Tugas lapangan langsung punya teknisi dan jadwal. Kerusakan alat dilaporkan dari kartu pekerjaan, tanpa permintaan ganda.
 - **Penjualan dan keuangan ✅** Sales dikabari saat pencarian produknya selesai. Tagihan bulan lalu diperingatkan sebelum dikonfirmasi.
 - **Pelajaran:** tes yang lulus belum membuktikan tombolnya bisa diklik. Menu yang terpotong dan pilihan alat yang tidak tampil baru ketahuan saat dicoba di layar.
+
+## 2026-12-27 — Paket ketiga prioritas sedang, branch `feat/prioritas-sedang-3`
+
+- **Pembelian ✅** Staf Pembelian mengusulkan produk baru sebagai Kandidat dari permintaan pencariannya. Persetujuannya tetap di orang lain.
+- **Penjualan ✅** Atasan sales ikut dikabari saat barang mundur. Modal yang naik karena ongkos atau kurs ikut menandai penawaran terbuka, dengan batas di pengaturan.
+- **Pelajaran:** dua sesi sempat mengerjakan paket yang sama. Periksa master dan sesi lain sebelum mulai, bukan hanya sebelum menggabungkan.

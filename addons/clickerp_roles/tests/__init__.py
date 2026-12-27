@@ -49,3 +49,4 @@ from . import test_employee_self
 from . import test_buyer_reorder
 from . import test_order_delay
 from . import test_quote_cost_alert
+from . import test_candidate_by_buyer

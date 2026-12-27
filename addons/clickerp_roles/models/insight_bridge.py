@@ -104,6 +104,14 @@ class InsightEngine(models.AbstractModel):
         return (super()._managers(user) | out).filtered(lambda u: u.active and not u.share) - user
 
     @api.model
+    def _people(self, record, kind):
+        """Pesanan yang barangnya mundur: bila atasan sales-nya belum diisi di data karyawan, pemimpin tim penjualannya yang dikabari."""
+        out = super()._people(record, kind)
+        if not out and record._name == 'sale.order' and kind == 'owner_manager' and record.sudo()._is_delayed():
+            out = record.sudo().team_id.user_id.filtered(lambda u: u.active and not u.share)
+        return out
+
+    @api.model
     def _away(self, user):
         """Sedang cuti yang sudah disetujui. Jenis dan alasannya tidak dibaca."""
         employees, now = self._employees(user), fields.Datetime.now()

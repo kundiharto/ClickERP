@@ -8,7 +8,7 @@ from odoo.addons.clickerp_insights.lib.guard import system
 
 _logger = logging.getLogger(__name__)
 DONE = 'clickerp_roles.insight_defaults'
-REVISED = {'po_late': 2, 'stock_reorder': 2}        # aturan bawaan yang penerima atau tindakannya diperbarui; hanya dipasang bila penggunanya belum pernah mengubahnya
+REVISED = {'po_late': 2, 'stock_reorder': 2, 'order_delayed': 2, 'quote_cost_raised': 2}        # aturan bawaan yang kalimat, penerima, atau tindakannya diperbarui; hanya dipasang bila penggunanya belum pernah mengubahnya
 IN = '2000-01-01'       # tanggal lampau untuk contoh "sudah lewat"
 FAR = '2999-01-01'
 
@@ -93,8 +93,8 @@ RULES = [
       '{name} untuk {customer} sudah berakhir', 'Penawaran senilai {total} berakhir {expires} dan belum disetujui.', 'Pelanggan tidak bisa menyetujui penawaran yang sudah berakhir.',
       [to('owner', 'Buat revisi dengan masa berlaku baru, atau tanyakan apakah masih dibutuhkan', 'workflow', 'message', 'open', workflow='action_quote_revise')], {'stage': 'sent', 'expires': IN}, {'stage': 'sent', 'expires': FAR},
       trigger='schedule', schedule_hours=24, max_per_user=5, expected='Revisinya mulai disusun, atau penawarannya dibatalkan.'),
-    r('quote_cost_raised', 'Harga beli naik saat penawaran masih terbuka', 'sale.order', when(('cost_raised', 'set')), 'warning',
-      'Tinjau harga {name} untuk {customer}', 'Harga beli {raised_items} naik sejak penawaran ini dibuat.', 'Pelanggan bisa menyetujui harga yang belum memperhitungkan kenaikan itu.',
+    r('quote_cost_raised', 'Modal naik saat penawaran masih terbuka', 'sale.order', when(('cost_raised', 'set')), 'warning',
+      'Tinjau harga {name} untuk {customer}', 'Modal {raised_items} naik sejak penawaran ini dibuat.', 'Pelanggan bisa menyetujui harga yang belum memperhitungkan kenaikan itu.',
       [to('owner', 'Tinjau harganya. Pilih “Harga Tetap” bila tidak perlu diubah', 'open', 'workflow', 'activity', workflow='action_pi_keep_price')],
       {'cost_raised': IN}, {}, expected='Harganya diperbarui, atau dipastikan tetap.'),
     r('quote_overdue_customer', 'Penawaran untuk pelanggan yang menunggak', 'sale.order', when(('overdue_amount', '>', 0)), 'warning',
@@ -183,7 +183,8 @@ RULES = [
       trigger='schedule', schedule_hours=12, max_per_user=5, expected='Pemasok memberi harga, atau permintaannya dibatalkan.'),
     r('order_delayed', 'Barang pesanan mundur dari jadwal', 'sale.order', when(('delay_days', '>=', 1)), 'warning',
       '{name}: barangnya mundur ke {arrival}', 'Jadwal kirimnya {promise}. Yang mundur: {late_items}.', 'Pelanggan masih menunggu barangnya di tanggal lama.',
-      [to('owner', 'Kabari pelanggan jadwal barunya, lalu ubah Janji Pengiriman di pesanannya', 'message', 'activity', 'open')],
+      [to('owner', 'Kabari pelanggan jadwal barunya, lalu ubah Janji Pengiriman di pesanannya', 'message', 'activity', 'open'),
+       to('owner_manager', 'Pastikan pelanggannya sudah dikabari jadwal barunya', 'open', 'activity')],
       {'delay_days': 5}, {'delay_days': 0}, expected='Pelanggan tahu jadwal barunya sebelum tanggal lama lewat.'),
     r('order_to_invoice', 'Pesanan siap ditagih', 'sale.order', when(('billable_days', '>=', 2)), 'warning',
       '{name} untuk {customer} belum difakturkan', 'Sudah boleh ditagih sejak {billable_days} lalu. Yang siap ditagih {uninvoiced} sebelum pajak, dari pesanan {order_total}.', 'Uang masuk mundur selama fakturnya belum dibuat.',
@@ -283,7 +284,7 @@ class InsightRule(models.Model):
                 continue
             rule = rules.search([('code', '=', spec['code']), ('state', '=', 'active')])
             if rule and len(rule.version_ids) == 1 and not rule.has_changes:
-                rule.audience_ids = [(5, 0, 0), *self._audience_vals(spec, actions)]
+                rule.write({'name': spec['name'], 'title': spec['title'], 'body': spec['body'], 'impact': spec['impact'], 'audience_ids': [(5, 0, 0), *self._audience_vals(spec, actions)]})
                 rule.action_activate()
             done.add(key)
         params.set_str(DONE, ','.join(sorted(done)))

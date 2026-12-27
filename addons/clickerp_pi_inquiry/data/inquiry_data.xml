@@ -18,7 +18,7 @@
         <record id="activity_discovery_result" model="mail.activity.type">
             <field name="name">Hasil pencarian produk</field>
             <field name="summary">Periksa hasil pencarian produk</field>
-            <field name="icon">fa-search</field>
+            <field name="icon">search</field>
             <field name="delay_count">0</field>
             <field name="res_model">pi.inquiry</field>
         </record>

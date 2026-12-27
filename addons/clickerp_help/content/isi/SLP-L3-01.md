@@ -33,7 +33,7 @@ Dua minggu kemudian sales lain menanyakan barang yang sama. Tidak ada yang tahu 
 **Staf Pembelian**
 
 4. Buka permintaannya, lalu klik **Mulai Cari**.
-5. Bila ada kandidat, catat di tab **Kandidat & Perbandingan**, lalu klik **Kandidat Ditemukan**. Teknisi memeriksa spesifikasinya sebelum permintaan diselesaikan.
+5. Bila ada kandidat, catat di tab **Kandidat & Perbandingan**; yang belum terdaftar dibuat dengan **Buat Kandidat**. Lalu klik **Kandidat Ditemukan**. Teknisi memeriksa spesifikasinya sebelum permintaan diselesaikan.
 6. Bila tidak ada, isi **Catatan Hasil** dengan sebabnya, lalu klik **Tidak Bisa Dipenuhi**.
 
 > **Estafet ke Sales Proyek:** penanggung jawab Inquiry mendapat satu aktivitas berisi hasilnya, baik produknya ditemukan maupun tidak.

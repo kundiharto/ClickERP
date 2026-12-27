@@ -251,6 +251,7 @@ Bekerja di layar modul lain atau di belakang layar.
 | Order ▸ Biaya Impor | `/odoo/action-clickerp_landed_cost.action_landed_cost` | active | Staf Pembelian, Manajer Pembelian & Gudang, Administrator ClickERP | Baru, Bukukan ke Stok, Isi dari Analisis Biaya, Batalkan Draf, Batalkan Pembagian | `odoo/addons/stock_landed_costs/views/stock_landed_cost_views.xml:123` | Judul aplikasi di bilah atas: Purchase. |
 | Order ▸ Penerimaan Perlu Biaya Impor | `/odoo/action-clickerp_landed_cost.action_receipts_need_cost` | active | Staf Pembelian, Manajer Pembelian & Gudang, Administrator ClickERP | Tandai sebagai To Do, Reservasi, Validasi, Cetak, Retur | `odoo/addons/stock/views/stock_picking_views.xml:66` | Judul aplikasi di bilah atas: Purchase. |
 | Order ▸ Klaim Pemasok | `/odoo/action-clickerp_return_claim.action_vendor_claims` | active | Staf Pembelian, Manajer Pembelian & Gudang, Administrator ClickERP | Baru, Lepas dari Karantina | `addons/clickerp_quality/views/quality_views.xml:260` | Judul aplikasi di bilah atas: Purchase. |
+| Order ▸ Perlu Dipesan Ulang | `/odoo/action-clickerp_roles.action_buyer_reorder` | active | Staf Pembelian, Manajer Pembelian & Gudang, Administrator ClickERP | Baru, Buat Permintaan Pembelian | `addons/clickerp_roles/views/buyer_reorder_views.xml:3` | Judul aplikasi di bilah atas: Purchase. |
 | Order ▸ Vendor | `/odoo/vendors` | active | Staf Pembelian, Manajer Pembelian & Gudang, Direktur atau Pemilik, +1 | Baru | `odoo/odoo/addons/base/views/res_partner_views.xml:13` | Judul aplikasi di bilah atas: Purchase. |
 | Order ▸ Permintaan Penawaran | `/odoo/purchase` | active | Staf Pembelian, Manajer Pembelian & Gudang, Direktur atau Pemilik, +1 | Baru, Minta Persetujuan, Kirim PPw, Terima, Konfirmasi Order | `odoo/addons/purchase/views/purchase_views.xml:618` | Judul aplikasi di bilah atas: Purchase. |
 | Order ▸ Order Pembelian | `/odoo/purchase-orders` | active | Staf Pembelian, Manajer Pembelian & Gudang, Direktur atau Pemilik, +1 | Baru, Minta Persetujuan, Kirim PPw, Terima, Konfirmasi Order | `odoo/addons/purchase/views/purchase_views.xml:663` | Judul aplikasi di bilah atas: Purchase. |
@@ -261,7 +262,6 @@ Bekerja di layar modul lain atau di belakang layar.
 | Konfigurasi ▸ Pengaturan | `/odoo/action-purchase.action_purchase_configuration` | active | Administrator ClickERP | Baru | `odoo/odoo/addons/base/views/res_config_settings_views.xml:4` | Judul aplikasi di bilah atas: Purchase. |
 | Produk ▸ Produk | `/odoo/purchase-products` | active | Staf Pembelian, Manajer Pembelian & Gudang, Direktur atau Pemilik, +1 | Baru, Verifikasi Teknis, Ajukan Tinjauan, Setujui Produk, Aktifkan Produk | `odoo/addons/account/views/product_view.xml:15` | Judul aplikasi di bilah atas: Purchase. |
 | Laporan ▸ Purchase | `/odoo/purchase-analysis` | active | Manajer Pembelian & Gudang, Direktur atau Pemilik, Administrator ClickERP | - | `odoo/addons/purchase/report/purchase_report_views.xml:109` | Judul aplikasi di bilah atas: Purchase. |
-| Order ▸ Perlu Dipesan Ulang | `/odoo/action-clickerp_roles.action_buyer_reorder` | active | Staf Pembelian, Manajer Pembelian & Gudang, Direktur atau Pemilik, +1 | Buat Permintaan Pembelian | `addons/clickerp_roles/views/buyer_reorder_views.xml:41` | - |
 
 ### Penjualan
 
@@ -301,9 +301,9 @@ Bekerja di layar modul lain atau di belakang layar.
 
 | Menu | Alamat | Status | Peran | Tombol utama | Sumber | Catatan |
 |---|---|---|---|---|---|---|
-| Usulan Tindakan | `/odoo/action-clickerp_ai.action_ai_action` | active | semua | Baru, Setujui & Jalankan, Tolak, Batalkan Hasilnya | `addons/clickerp_ai/views/ai_views.xml:40` | - |
-| Log Audit | `/odoo/action-clickerp_ai.action_ai_log` | active | semua | Baru | `addons/clickerp_ai/views/ai_views.xml:3` | - |
-| Pengaturan | `/odoo/action-clickerp_ai.action_ai_settings` | active | Administrator ClickERP | Baru, Simpan | `addons/clickerp_ai/views/ai_views.xml:98` | - |
+| Usulan Tindakan | `/odoo/action-clickerp_ai.action_ai_action` | active | semua | Baru, Setujui & Jalankan, Tolak, Batalkan Hasilnya | `addons/clickerp_ai/views/ai_views.xml:69` | - |
+| Log Audit | `/odoo/action-clickerp_ai.action_ai_log` | active | semua | Baru, Buka Dokumen | `addons/clickerp_ai/views/ai_views.xml:3` | - |
+| Pengaturan | `/odoo/action-clickerp_ai.action_ai_settings` | active | Administrator ClickERP | Baru, Simpan | `addons/clickerp_ai/views/ai_views.xml:127` | - |
 | Paket Tindakan | `/odoo/action-clickerp_ai_native.action_plans` | active | semua | Baru, Setujui & Jalankan, Tolak, Batalkan Hasilnya | `addons/clickerp_ai_native/views/agent_views.xml:55` | - |
 | Anomali | `/odoo/action-clickerp_ai_native.action_anomaly` | active | Manajer Penjualan, Manajer Pembelian & Gudang, Akuntan, +2 | Baru, Buka Rekaman, Tanya AI, Konfirmasi, Bukan Anomali | `addons/clickerp_ai_native/views/anomaly_views.xml:3` | - |
 | Kebijakan Agen | `/odoo/action-clickerp_ai_native.action_policy` | active | Manajer Penjualan, Manajer Pembelian & Gudang, Akuntan, +2 | Baru, Pratinjau Kandidat, Jalankan Sekarang | `addons/clickerp_ai_native/views/agent_views.xml:3` | - |
@@ -808,9 +808,9 @@ Bekerja di layar modul lain atau di belakang layar.
 | Inquiry ▸ Ruang Kerja Inquiry | `/odoo/action-clickerp_pi_inquiry.action_pi_workspace` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +6 | Baru, Cocokkan Produk, Penawaran Cepat, Hitung Ulang Harga, Terapkan Preset | `addons/clickerp_pi_inquiry/views/inquiry_views.xml:206` | - |
 | Inquiry ▸ Semua Inquiry | `/odoo/action-clickerp_pi_inquiry.action_pi_inquiry` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +6 | Baru, Cocokkan Produk, Penawaran Cepat, Hitung Ulang Harga, Terapkan Preset | `addons/clickerp_pi_inquiry/views/inquiry_views.xml:195` | - |
 | Inquiry ▸ Permintaan Tak Terpenuhi | `/odoo/action-clickerp_pi_inquiry.action_pi_unmet` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +6 | Baru, Cocokkan Produk, Usulan AI, Minta Discovery, Minta Revalidasi | `addons/clickerp_pi_inquiry/views/inquiry_views.xml:69` | - |
-| Sourcing ▸ Permintaan Discovery | `/odoo/action-clickerp_pi_sourcing.action_pi_discovery` | active | Staf Pembelian, Manajer Pembelian & Gudang, Akuntan, +2 | Baru, Mulai Cari, Kandidat Ditemukan, Mulai Verifikasi Teknis, Selesaikan | `addons/clickerp_pi_sourcing/views/discovery_views.xml:90` | - |
-| Sourcing ▸ Kutipan Pemasok | `/odoo/action-clickerp_pi_sourcing.action_pi_quotation` | active | Staf Pembelian, Manajer Pembelian & Gudang, Akuntan, +2 | Baru, Verifikasi, Buat Permintaan Pembelian, Ekstrak dengan AI, Analisis Biaya | `addons/clickerp_pi_sourcing/views/quotation_views.xml:80` | - |
-| Sourcing ▸ Harga Beli per Produk | `/odoo/action-clickerp_pi_sourcing.action_pi_quotation_line` | active | Staf Pembelian, Manajer Pembelian & Gudang, Akuntan, +2 | Baru | `addons/clickerp_pi_sourcing/views/quotation_views.xml:114` | - |
+| Sourcing ▸ Permintaan Discovery | `/odoo/action-clickerp_pi_sourcing.action_pi_discovery` | active | Staf Pembelian, Manajer Pembelian & Gudang, Akuntan, +2 | Baru, Mulai Cari, Kandidat Ditemukan, Mulai Verifikasi Teknis, Selesaikan | `addons/clickerp_pi_sourcing/views/discovery_views.xml:91` | - |
+| Sourcing ▸ Kutipan Pemasok | `/odoo/action-clickerp_pi_sourcing.action_pi_quotation` | active | Staf Pembelian, Manajer Pembelian & Gudang, Akuntan, +2 | Baru, Verifikasi, Ekstrak dengan AI, Buat Permintaan Pembelian, Buka Permintaan Pembelian | `addons/clickerp_pi_sourcing/views/quotation_views.xml:83` | - |
+| Sourcing ▸ Harga Beli per Produk | `/odoo/action-clickerp_pi_sourcing.action_pi_quotation_line` | active | Staf Pembelian, Manajer Pembelian & Gudang, Akuntan, +2 | Baru | `addons/clickerp_pi_sourcing/views/quotation_views.xml:117` | - |
 | Sourcing ▸ Analisis Biaya | `/odoo/action-clickerp_pi_sourcing.action_pi_cost` | active | Staf Pembelian, Manajer Pembelian & Gudang, Akuntan, +2 | Baru, Ajukan ke Finance, Buka Persetujuan, Pakai di Versi Penawaran, Buat Analisis Baru | `addons/clickerp_pi_sourcing/views/cost_views.xml:93` | - |
 | Sourcing ▸ Profil Pemasok | `/odoo/action-clickerp_pi_sourcing.action_pi_supplier` | active | Staf Pembelian, Manajer Pembelian & Gudang, Akuntan, +2 | Baru, Mulai Tinjauan, Buka Verifikasi, Ajukan Persetujuan, Buka Persetujuan | `addons/clickerp_pi_sourcing/views/supplier_views.xml:65` | - |
 | Sourcing ▸ Pengaturan Sourcing | `/odoo/action-clickerp_pi_sourcing.action_pi_sourcing_settings` | active | Akuntan, Manajer Keuangan, Administrator ClickERP | Baru | `addons/clickerp_pi_sourcing/views/settings_views.xml:3` | - |
@@ -1041,7 +1041,7 @@ Bekerja di layar modul lain atau di belakang layar.
 | Gamification Alat ▸ Penelusuran Karma | `/odoo/action-gamification.gamification_karma_tracking_action` | disabled | - | Baru | `odoo/addons/gamification/views/gamification_karma_tracking_views.xml:30` | Hanya tampil dalam mode pengembang. |
 | ClickERP ▸ Kebijakan SDM | `/odoo/action-clickerp_hcm.action_policy` | active | Administrator ClickERP | - | `addons/clickerp_roles/views/settings_menu.xml:19` | Aksi server: tujuannya ditentukan saat diklik. |
 | ClickERP ▸ Pengguna & Peran | `/odoo/users` | active | Administrator ClickERP | Baru, Mengirim Email undangan, Buat karyawan | `odoo/odoo/addons/base/views/res_users_views.xml:253` | - |
-| ClickERP ▸ AI | `/odoo/action-clickerp_ai.action_ai_settings` | active | Administrator ClickERP | Baru, Simpan | `addons/clickerp_ai/views/ai_views.xml:98` | - |
+| ClickERP ▸ AI | `/odoo/action-clickerp_ai.action_ai_settings` | active | Administrator ClickERP | Baru, Simpan | `addons/clickerp_ai/views/ai_views.xml:127` | - |
 | ClickERP ▸ Gerbang Persetujuan | `/odoo/action-clickerp_approvals.action_gate` | active | Administrator ClickERP | Baru | `addons/clickerp_approvals/views/category_views.xml:136` | - |
 | ClickERP ▸ Dokumen | `/odoo/action-clickerp_documents.action_settings` | active | Administrator ClickERP | Baru | `addons/clickerp_documents/views/folder_views.xml:127` | - |
 | ClickERP ▸ Sentralisasi File | `/odoo/action-clickerp_documents.action_central` | active | Administrator ClickERP | Baru | `addons/clickerp_documents/views/central_views.xml:3` | - |
@@ -1143,13 +1143,13 @@ Bukan menu: halaman publik, unduhan, dan titik akhir yang dipanggil layar.
 | `/clickerp_help/onboarding` | http | user | `addons/clickerp_help/controllers/main.py:54` |
 | `/clickerp_help/friction` | http | user | `addons/clickerp_help/controllers/main.py:58` |
 | `/clickerp_help/feedback` | http | user | `addons/clickerp_help/controllers/main.py:62` |
-| `/my/tickets/<int:ticket_id>/close` | http | user | `addons/clickerp_helpdesk/controllers/main.py:128` |
-| `/my/tickets/<int:ticket_id>/close` | http | user | `addons/clickerp_helpdesk/controllers/main.py:128` |
-| `/my/tickets/<int:ticket_id>/close` | http | user | `addons/clickerp_helpdesk/controllers/main.py:128` |
-| `/my/tickets/<int:ticket_id>/close` | http | user | `addons/clickerp_helpdesk/controllers/main.py:128` |
-| `/my/tickets/<int:ticket_id>/close` | http | user | `addons/clickerp_helpdesk/controllers/main.py:128` |
-| `/my/tickets/<int:ticket_id>/close` | http | user | `addons/clickerp_helpdesk/controllers/main.py:128` |
-| `/my/tickets/<int:ticket_id>/close` | http | user | `addons/clickerp_helpdesk/controllers/main.py:128` |
+| `/helpdesk/<int:team_id>` | http | public | `addons/clickerp_helpdesk/controllers/main.py:36` |
+| `/helpdesk/<int:team_id>/submit` | http | public | `addons/clickerp_helpdesk/controllers/main.py:50` |
+| `/helpdesk/rate/<string:token>/<int:score>` | http | public | `addons/clickerp_helpdesk/controllers/main.py:69` |
+| `/helpdesk/rate/<string:token>` | http | public | `addons/clickerp_helpdesk/controllers/main.py:82` |
+| `/my/tickets` | http | user | `addons/clickerp_helpdesk/controllers/main.py:96` |
+| `/my/tickets/<int:ticket_id>` | http | user | `addons/clickerp_helpdesk/controllers/main.py:102` |
+| `/my/tickets/<int:ticket_id>/reply` | http | user | `addons/clickerp_helpdesk/controllers/main.py:118` |
 | `/my/tickets/<int:ticket_id>/close` | http | user | `addons/clickerp_helpdesk/controllers/main.py:128` |
 | `/knowledge/share/<string:token>` | http | public | `addons/clickerp_knowledge/controllers/main.py:21` |
 | `/my/knowledge/<int:article_id>` | http | user | `addons/clickerp_knowledge/controllers/main.py:29` |

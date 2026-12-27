@@ -131,3 +131,80 @@ class TestQuoteCost(SourcingCommon):
         order = self.offer()
         self.revise(120.0)
         self.assertFalse(order.copy().order_line.pi_cost_raised_at)
+
+    # ------------------------------------------------------------------ batas dan sumber lain
+    def limit(self, percent):
+        self.env['ir.config_parameter'].sudo().set_str('clickerp_pi_sourcing.cost_rise_pct', str(percent))
+
+    def test_small_rises_stay_quiet_below_the_limit(self):
+        self.limit(10)
+        order = self.offer()
+        small = self.revise(109.0)
+        self.assertFalse(order.order_line.pi_cost_raised_at)
+        self.revise(125.0, quotation=small)
+        self.assertTrue(order.order_line.pi_cost_raised_at)
+
+    def test_every_rise_is_told_by_default(self):
+        order = self.offer()
+        self.revise(100.5)
+        self.assertTrue(order.order_line.pi_cost_raised_at)
+
+    def test_limit_is_a_finance_setting(self):
+        Settings = self.env['pi.sourcing.settings']
+        self.assertEqual(Settings.with_user(self.finance).default_get(['cost_rise_pct'])['cost_rise_pct'], 0)
+        Settings.with_user(self.finance).create({'cost_rise_pct': 7.5}).action_save()
+        self.assertEqual(Settings.with_user(self.finance).default_get(['cost_rise_pct'])['cost_rise_pct'], 7.5)
+        with self.assertRaises(AccessError):
+            Settings.with_user(self.buyer).create({'cost_rise_pct': 1.0}).action_save()
+
+    def landed(self, quotation=None, freight=200.0, fx=16000.0):
+        analysis = self.make_analysis(quotation=quotation or self.quotation, fx=fx)
+        self.add_component(analysis, kind='freight', basis='fixed', amount=freight, currency_id=self.fcy.id)
+        analysis.action_submit()
+        analysis.approval_request_id.with_user(self.finance).action_approve()
+        self.process_events()
+        return analysis
+
+    def test_dearer_landed_cost_is_told(self):
+        order = self.offer()
+        self.landed()
+        self.assertFalse(order.order_line.pi_cost_raised_at, 'analisis pertama belum punya pembanding')
+        self.landed(freight=150.0)
+        self.assertFalse(order.order_line.pi_cost_raised_at, 'lebih murah')
+        self.landed(freight=400.0)
+        self.assertTrue(order.order_line.pi_cost_raised_at)
+
+    def test_one_rise_is_told_once(self):
+        """Harga kutipan naik sudah dikabarkan; analisis biaya atas kutipan yang sama tidak mengabarkannya lagi."""
+        order = self.offer()
+        self.landed()
+        revision = self.revise(120.0)
+        order.with_user(self.seller).action_pi_keep_price()
+        self.landed(quotation=revision)
+        self.assertFalse(order.order_line.pi_cost_raised_at)
+
+    def test_landed_cost_of_a_vendor_not_in_use(self):
+        self.landed()
+        self.make_quotation(partner=self.supplier2, product=self.product, price=40.0, verify=True)
+        order = self.offer()
+        self.landed(freight=900.0)
+        self.assertFalse(order.order_line.pi_cost_raised_at)
+
+    def drift(self, rate):
+        self.env['ir.config_parameter'].sudo().set_str('clickerp_pi_sourcing.fx_drift_pct', '5')
+        analysis = self.env['pi.cost.analysis'].with_user(self.buyer).create({'quotation_line_id': self.quotation.line_ids.id, 'fx_mode': 'odoo', 'fx_date': self.today})
+        analysis.action_submit()
+        analysis.approval_request_id.with_user(self.finance).action_approve()
+        order = self.offer()
+        self.env['res.currency.rate'].create({'currency_id': self.fcy.id, 'name': self.today - timedelta(days=1), 'inverse_company_rate': rate, 'company_id': self.company.id})
+        self.env.invalidate_all()
+        self.env['pi.cost.analysis']._cron_check_fx_drift()
+        self.process_events()
+        self.assertTrue(analysis.fx_drift_flagged)
+        return order
+
+    def test_rate_going_up_is_told(self):
+        self.assertTrue(self.drift(17600.0).order_line.pi_cost_raised_at)
+
+    def test_rate_going_down_is_not(self):
+        self.assertFalse(self.drift(14400.0).order_line.pi_cost_raised_at)

@@ -364,6 +364,8 @@ class CostAnalysis(models.Model):
                 self.env['clickerp.domain.event']._emit(
                     'pi.cost.changed', rec, {'reason': self.env._('Kurs bergeser %.2f%% dari asumsi', rec.fx_drift_pct)},
                     key=f'pi.cost.changed:{rec.id}:fx')
+                if rec.fx_drift_pct > 0:
+                    rec._emit_landed_raised(rec.fx_drift_pct, 'kurs')
 
 
 class CostComponent(models.Model):

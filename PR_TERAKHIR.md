@@ -1,3 +1,18 @@
+# PR_TERAKHIR — Dari pemasok sampai sales, bagian kedua
+
+Melengkapi rilis 21.23 (kutipan jadi permintaan pembelian, daftar pesan ulang, kabar barang mundur, dan tanda modal naik).
+
+- **Kandidat Produk (`clickerp_pi_core`, `clickerp_pi_sourcing`).** Staf Pembelian boleh membuat produk berstatus Kandidat, dan mengubah buatannya sendiri selama belum diajukan. **Buat Kandidat** di permintaan pencarian mengisi namanya dan memasukkannya ke daftar perbandingan.
+- **Barang mundur (`clickerp_roles`).** Atasan sales ikut dikabari. Bila atasannya belum diisi di data karyawan, pemimpin tim penjualannya yang dikabari.
+- **Modal naik (`clickerp_pi_sourcing`).** Selain revisi kutipan, analisis biaya baru yang lebih mahal dan kurs yang melewati ambangnya ikut menandai penawaran terbuka. Satu kenaikan dikabarkan sekali. Pengaturan baru: **Kabari sales bila modal naik lebih dari (%)**, bawaannya 0.
+- **Draf dari kutipan lama** dinilai menurut hari ini, bukan tanggal dibuatnya.
+- **Hak akses yang berubah:** hanya hak membuat Kandidat untuk Staf Pembelian. Menyetujui, mengaktifkan, dan membuat produk aktif tetap seperti semula.
+- **Hasil tes:** Lebih dari 900 tes modul yang berubah dan yang terkait dijalankan di database baru. Yang tersisa gagal hanya tiga, dan ketiganya sudah dikenal karena butuh modul atau data yang tidak ada di sana. Di salinan data simulasi, 26 tes kandidat dan kabar ke sales lulus.
+- **Dicoba di layar** dengan salinan data simulasi: pencarian sampai kandidatnya sebagai Staf Pembelian, serta penawaran dan pesanan sebagai Staf Penjualan.
+- **Belum diuji:** pengiriman email dan WhatsApp sungguhan, kurs otomatis di keadaan nyata, dan lebih dari satu perusahaan di layar.
+- **Setelah dipasang:** isi **Ambang selisih kurs** di Pengaturan Sourcing bila kenaikan kurs ingin ikut dikabarkan. Selama nilainya 0, kurs tidak diperiksa.
+- **Pemasangan:** cadangkan database, lalu `-u clickerp_pi_core,clickerp_pi_sourcing,clickerp_field_service,clickerp_helpdesk_repair,clickerp_roles,clickerp_help`, dan mulai ulang server.
+
 # PR_TERAKHIR — Perubahan sampai ke orang yang tepat
 
 - **Planning (`clickerp_planning`).** Shift terbit yang jam, orang, atau perannya berubah ditandai, dan **Kabarkan Perubahan** mengirim email hanya ke yang terdampak, termasuk orang yang digantikan. Shift yang jatuh pada cuti disebut sebelum terbit dan bisa dijadikan shift terbuka. Pengulangan menyebut tanggal yang dilewati.

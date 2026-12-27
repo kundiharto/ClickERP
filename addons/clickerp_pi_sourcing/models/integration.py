@@ -56,10 +56,11 @@ class PurchaseOrder(models.Model):
         return self._pi_expiry_notes() + [note.rstrip('.') for note in self._pi_moq_notes()]
 
     def _pi_expiry_notes(self):
-        """Barang yang pernah dikutip pemasok ini, tetapi tidak punya kutipan yang berlaku pada tanggal pesanan."""
+        """Barang yang pernah dikutip pemasok ini, tetapi tidak punya kutipan yang masih berlaku. Draf lama dinilai menurut hari ini, bukan tanggal dibuatnya."""
         self.ensure_one()
         Line = self.env['pi.supplier.quotation.line'].sudo()
-        at = self.date_order or self.env.cr.now()
+        now = self.env.cr.now()
+        at = max(self.date_order or now, self.date_approve or now)
         notes = []
         for line in self.order_line.filtered('product_id'):
             template = line.product_id.product_tmpl_id._origin
@@ -68,5 +69,5 @@ class PurchaseOrder(models.Model):
             if not quotes:
                 continue
             if not any(q.quotation_id.valid_from <= at < q.quotation_id.valid_until and q.quotation_id.state not in ('superseded', 'withdrawn') for q in quotes):
-                notes.append(self.env._('%s tidak punya kutipan %s yang berlaku pada tanggal pesanan', template.display_name, self.partner_id.display_name))
+                notes.append(self.env._('%s tidak punya kutipan %s yang masih berlaku', template.display_name, self.partner_id.display_name))
         return notes

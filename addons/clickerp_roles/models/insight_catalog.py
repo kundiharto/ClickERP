@@ -264,9 +264,9 @@ add_fact('sale.order', 'options', 'Produk pelengkap yang belum ditawarkan', 'num
          detail=lambda r: ', '.join(missing_options(r)[:5].mapped('name')))
 add_fact('sale.order', 'reply_days', 'Balasan WhatsApp menunggu (hari)', 'days', compute=each(lambda r: days_since(r, waiting_reply(r).replied_at)), reads=(waiting_reply,), source=lambda r: waiting_reply(r),
          detail=lambda r: waiting_reply(r).reply_summary or '')
-add_fact('sale.order', 'cost_raised', 'Harga beli naik sejak', 'date', renews=True, compute=each(lambda r: None if (days_left(r) or 0) < 0 else local_day(r, max(r._pi_raised_lines().mapped('pi_cost_raised_at'), default=None))),
-         help='Dari revisi kutipan pemasok yang terverifikasi, selama sales belum mengubah harganya atau memilih “Harga Tetap”. Kosong bila penawarannya sudah berakhir.')
-add_fact('sale.order', 'raised_items', 'Produk yang harga belinya naik', 'text', compute=each(lambda r: r._pi_raised_names() or None))
+add_fact('sale.order', 'cost_raised', 'Modal naik sejak', 'date', renews=True, compute=each(lambda r: None if (days_left(r) or 0) < 0 else local_day(r, max(r._pi_raised_lines().mapped('pi_cost_raised_at'), default=None))),
+         help='Dari revisi kutipan pemasok, analisis biaya baru, atau kurs yang naik, selama sales belum mengubah harganya atau memilih “Harga Tetap”. Kosong bila penawarannya sudah berakhir.')
+add_fact('sale.order', 'raised_items', 'Produk yang modalnya naik', 'text', compute=each(lambda r: r._pi_raised_names() or None))
 add_fact('sale.order', 'anomaly', 'Temuan diskon janggal', 'number', compute=each(lambda r: len(open_anomalies(r))), reads=(open_anomalies,), source=lambda r: open_anomalies(r)[:1],
          detail=lambda r: (open_anomalies(r)[:1].explanation or '')[:200])
 

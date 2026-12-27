@@ -140,10 +140,14 @@ class ProductTemplate(models.Model):
         holders = self.env['res.users'].sudo().search(
             [('all_group_ids', 'in', group.id), ('share', '=', False), ('id', '>', 2)], limit=5)
         names = ', '.join(holders.mapped('name')) or self.env._('(belum ada yang ditunjuk; hubungi administrator sistem)')
+        if self.has_access('create'):
+            raise AccessError(self.env._(
+                'Anda belum diizinkan membuat produk lewat jalur biasa. Usulkan produk baru lewat menu Kandidat Produk, '
+                'atau minta orang yang berwenang: %(names)s. Izin ini diatur pada grup "PI — Boleh Membuat Produk Jalur Biasa".',
+                names=names))
         raise AccessError(self.env._(
-            'Anda belum diizinkan membuat produk lewat jalur biasa. Usulkan produk baru lewat menu Kandidat Produk, '
-            'atau minta orang yang berwenang: %(names)s. Izin ini diatur pada grup "PI — Boleh Membuat Produk Jalur Biasa".',
-            names=names))
+            'Anda belum diizinkan membuat produk. Minta Staf Pembelian mengusulkannya sebagai kandidat, atau minta orang yang berwenang: %(names)s. '
+            'Izin ini diatur pada grup "PI — Boleh Membuat Produk Jalur Biasa".', names=names))
 
     def write(self, vals):
         if not is_internal(self.env):
