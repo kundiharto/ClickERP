@@ -1,0 +1,108 @@
+---
+id: ITM-L4-03
+title: "Lihat halaman web mana yang berujung permintaan"
+summary: "Hubungkan kunjungan situs dengan peluang di CRM, supaya terlihat artikel mana yang mendatangkan permintaan."
+primary_role: it-markom
+related_roles: [manajer-direksi, sales-b2b]
+department: "Penjualan & Pemasaran"
+level: L4
+category: control_strategy
+modules: [website, link_tracker, crm]
+menu_paths:
+  - "Website ▸ Laporan ▸ Pengunjung"
+  - "Email Marketing ▸ Konfigurasi ▸ Pelacak Link"
+  - "CRM ▸ Penjualan ▸ Pipeline Saya"
+deep_links:
+  - label: "Buka Pengunjung"
+    url: "/odoo/visitors"
+    required_permissions: [base.group_user_regular]
+  - label: "Buka Pelacak Link"
+    url: "/odoo/action-link_tracker.link_tracker_action"
+    required_permissions: [mass_mailing.group_mass_mailing_user]
+  - label: "Buka Pipeline Saya"
+    url: "/odoo/crm"
+    required_permissions: [clickerp_roles.group_business_view, sales_team.group_sale_manager, sales_team.group_sale_salesman]
+tags: [website, pengunjung, sumber, peluang, kata kunci]
+required_permissions: [sales_team.group_sale_salesman]
+visibility: role_restricted
+status: verified
+sandbox_anchor: "Situs latihan hampir belum dikunjungi. Kirim satu formulir percobaan sendiri."
+last_verified_at: "2026-12-27"
+friction_level: moderate
+current_step_count: 7
+automation_potential: partial
+friction_refs: [FRIC-WEB-02]
+key_buttons: []
+evidence_files: []
+---
+
+## 1. Kartu Identitas
+
+| Peran | Tugasnya di alur ini |
+|---|---|
+| IT & Markom | Menandai tautan, membaca kunjungan, dan membuat rekap bulanan |
+| Sales | Menindaklanjuti permintaan dari web dan membuat Inquiry-nya |
+| Manajer | Memutuskan artikel apa yang diteruskan |
+
+**Dipakai saat** tim ingin tahu halaman mana yang mendatangkan permintaan. **Hasil akhirnya** daftar halaman dan sumber yang berujung peluang.
+
+> Panduan ini hanya berlaku untuk situs yang dibuat di menu **Website**. Kata kunci mesin pencari belum tersambung ke ClickERP. Kata kunci dilihat di Google Search Console, lalu dicocokkan sendiri dengan halamannya.
+
+## 2. Skenario Lapangan
+
+Tim konten menulis dua puluh artikel setahun. Saat rapat, tidak ada yang bisa menunjukkan artikel mana yang menghasilkan penawaran. Akhirnya topik berikutnya dipilih berdasarkan selera.
+
+## 3. Latihan Langsung di Data Sandbox 2026
+
+1. Buka **Website ▸ Laporan ▸ Pengunjung**. Data latihan hampir kosong karena situsnya belum dipakai.
+2. Buka situs latihan dari jendela penyamaran, kunjungi dua halaman, lalu segarkan daftar pengunjungnya.
+3. Baca kolom halaman terakhir, jumlah halaman yang dikunjungi, dan jumlah lead atau peluangnya.
+
+## 4. Langkah Penyelesaian & Titik Estafet
+
+**Persiapan sekali saja**
+
+- **IT & Markom:** pastikan formulir di halaman Hubungi Kami membuat peluang. Buka penyunting situsnya, klik formulirnya, lalu ubah tindakannya menjadi **Buat Peluang**. Bila tindakannya mengirim email, permintaannya tidak pernah masuk ke CRM.
+- **IT & Markom:** kirim satu formulir percobaan, lalu pastikan muncul di CRM.
+
+**Setiap minggu**
+
+1. **IT & Markom:** untuk setiap tautan yang dibagikan, buat tautan pendek di **Email Marketing ▸ Konfigurasi ▸ Pelacak Link**. Isi sumbernya, misalnya nama media sosial atau judul artikel.
+2. **Sales:** periksa peluang baru dari web. Peluang ini belum punya penanggung jawab, jadi pilih orangnya hari itu juga.
+3. **Sales:** buka peluangnya dan klik **Page views** untuk melihat halaman yang dibaca sebelum mengisi formulir. Pakai itu untuk membuka percakapan.
+4. **Sales:** klik **Buat Inquiry** bila alatnya perlu dicek. Pilih kanal **Formulir web**.
+
+> **Estafet ke IT & Markom:** beri tahu permintaan mana yang serius dan mana yang iklan, supaya rekapnya tidak menyesatkan.
+
+**Setiap bulan**
+
+5. **IT & Markom:** buka **Website ▸ Laporan ▸ Pengunjung** dan catat halaman yang dibaca pengunjung yang menjadi peluang.
+6. **IT & Markom:** buka peluang bulan itu dan kelompokkan menurut sumbernya. Bandingkan jumlah peluang, bukan jumlah kunjungan.
+7. **IT & Markom:** ambil kata kunci setiap halaman dari Google Search Console, lalu letakkan di samping jumlah peluangnya.
+
+> **Estafet ke Manajer:** serahkan tiga halaman terbaik dan tiga halaman yang ramai tetapi tidak menghasilkan permintaan.
+
+## 5. Aturan & Guardrail di Balik Layar
+
+- **Riwayat halaman terhubung ke peluang** saat pengunjung mengisi formulir di peramban yang sama.
+- **Sumber ikut tercatat di peluang** bila tautannya diberi penanda sumber. Tanpa penanda, yang tercatat hanya bahwa asalnya dari situs.
+- **Pengunjung yang menelepon atau mengirim WhatsApp tidak terhubung** ke halaman yang dibacanya. Tanyakan langsung, lalu catat di Inquiry.
+- **Halaman harus dilacak** supaya muncul di riwayat. Pengaturannya ada di halaman itu.
+- **Riwayat kunjungan adalah data pribadi.** Pakai untuk melayani, dan jangan membacakannya kepada pelanggan.
+
+## 6. Jebakan Umum & Rencana Darurat (Fallback)
+
+| Yang terjadi | Penyebab | Yang dilakukan |
+|---|---|---|
+| Formulir terkirim, tetapi tidak ada peluang | Formulirnya masih mengirim email | Ubah tindakannya menjadi **Buat Peluang** |
+| Tombol **Page views** tidak ada | Tidak ada halaman terlacak yang dibaca pengunjung itu | Periksa apakah halamannya dilacak |
+| Sumber kosong di hampir semua peluang | Tautannya dibagikan tanpa penanda | Mulai pakai **Pelacak Link** untuk tautan baru |
+| Angka kunjungan berbeda dengan Google Analytics | Cara menghitungnya berbeda | Pakai satu alat untuk membandingkan antarbulan |
+| Situs utama tidak dibuat di ClickERP | Kunjungannya tidak tercatat di sini | Pakai Google Analytics, dan minta Sales memilih kanal **Formulir web** di Inquiry |
+
+## 7. Checklist Selesai dengan Benar
+
+- [ ] Formulir percobaan masuk ke CRM sebagai peluang.
+- [ ] Setiap peluang dari web punya penanggung jawab.
+- [ ] Rekap bulanan memuat jumlah peluang per halaman, bukan hanya kunjungan.
+- [ ] Kata kunci diambil dari Search Console dan diberi keterangan tanggalnya.

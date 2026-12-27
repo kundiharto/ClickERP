@@ -98,7 +98,7 @@ Bagian yang dipakai bersama oleh seluruh aplikasi. Asisten AI dibahas di [Penyed
 
 **Batasan**
 
-- Seratus empat dari 126 kasus sudah ditulis lengkap: paling sedikit satu kasus harian dan satu kasus khusus untuk setiap peran, kesembilan rantai lintas peran, dan variasi pekerjaan untuk semua peran. Dari 28 kasus kendali (L4), tujuh belas belum ditulis. Enam kasus menunggu fitur yang belum ada.
+- Semua 126 kasus sudah ditulis. Enam di antaranya memakai jalan sementara karena fiturnya belum ada: sewa alat, laporan kalibrasi per nomor seri, kalibrasi ulang alat pelanggan, kunjungan web yang berujung permintaan, pesangon, dan pencatatan pesaing. Batasnya ditulis di awal setiap panduan.
 - Tautan ke layar yang dibuka di tab baru masih bisa memunculkan jendela konfirmasi berbahasa Inggris untuk beberapa layar. Klik biasa langsung membukanya.
 - Laporan dari pengguna belum bisa diberi status atau dibalas dari aplikasi.
 

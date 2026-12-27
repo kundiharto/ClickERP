@@ -5033,6 +5033,69 @@
    "addons/clickerp_payroll_id/__manifest__.py": "06441daf9608e6b3"
   }
  },
+ "HRG-L3-03": {
+  "verified_at": "2026-12-27",
+  "screens": {
+   "account.menu_action_move_in_invoice_type": {
+    "menu_path": "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan",
+    "route_url": "/odoo/vendor-bills",
+    "required_permissions": [
+     "account.group_account_invoice",
+     "account.group_account_readonly"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Rekam",
+     "Konfirmasi",
+     "Kirim",
+     "Cetak",
+     "Kirim WA",
+     "Bayar",
+     "Cetak Transaksi",
+     "Batalkan Transaksi",
+     "Pratinjau",
+     "Balikkan Entri",
+     "Nota Kredit",
+     "Batalkan Entry",
+     "Batal",
+     "Reset ke Draft",
+     "Kunci",
+     "Minta Pembatalan",
+     "Muat Ulang Data",
+     "Bagi ke Nilai Stok",
+     "Digitalisasi Dokumen"
+    ]
+   },
+   "clickerp_payroll_id.menu_tax_recap": {
+    "menu_path": "Payroll ▸ Laporan ▸ Rekap Pajak Tahunan",
+    "route_url": "/odoo/action-clickerp_payroll_id.action_tax_recap",
+    "required_permissions": [
+     "clickerp_payroll.group_payroll_manager"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Unduh Excel",
+     "Hitung Ulang"
+    ]
+   }
+  },
+  "files": {
+   "addons/clickerp_payroll_id/models/tax_recap.py": "715cb45c74d0abdf",
+   "addons/clickerp_payroll_id/views/tax_recap_views.xml": "70bf83d97402bd3f"
+  }
+ },
  "HRG-L3-04": {
   "verified_at": "2026-12-27",
   "screens": {
@@ -6087,6 +6150,700 @@
    "addons/clickerp_studio/models/studio_automation.py": "5183a8304c399edb"
   }
  },
+ "ITM-L4-01": {
+  "verified_at": "2026-12-27",
+  "screens": {
+   "clickerp_marketing_automation.menu_ma_campaign": {
+    "menu_path": "Otomasi Pemasaran ▸ Kampanye",
+    "route_url": "/odoo/action-clickerp_marketing_automation.action_campaign",
+    "required_permissions": [
+     "clickerp_marketing_automation.group_marketing_automation_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Mulai",
+     "Hentikan",
+     "Tes",
+     "Daftarkan Peserta",
+     "Muat Templat",
+     "Tanya AI",
+     "Alur Kerja",
+     "Aktifkan Kirim WhatsApp",
+     "Setujui Promosi",
+     "Kembali ke Uji Coba",
+     "Jejak"
+    ]
+   },
+   "clickerp_wa_marketing.menu_wa_approval": {
+    "menu_path": "WhatsApp ▸ Persetujuan Promosi",
+    "route_url": "/odoo/action-clickerp_wa_marketing.action_wa_approval",
+    "required_permissions": [
+     "clickerp_wa_hub.group_wa_manager"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Setujui Promosi",
+     "Kembalikan ke Uji Coba"
+    ]
+   },
+   "clickerp_wa_marketing.menu_wa_auto_control": {
+    "menu_path": "WhatsApp ▸ Kendali Kirim Otomatis",
+    "route_url": "/odoo/action-clickerp_wa_marketing.action_wa_auto_control",
+    "required_permissions": [
+     "clickerp_wa_hub.group_wa_manager"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": []
+   }
+  },
+  "files": {
+   "addons/clickerp_wa_marketing/models/campaign.py": "089c0874e7b238af",
+   "addons/clickerp_wa_marketing/models/templates.py": "5f7bec1d2cabaf78",
+   "addons/clickerp_wa_marketing/views/campaign_views.xml": "18754093b30f4542"
+  }
+ },
+ "ITM-L4-02": {
+  "verified_at": "2026-12-27",
+  "screens": {
+   "clickerp_ai.menu_ai_actions": {
+    "menu_path": "AI ▸ Usulan Tindakan",
+    "route_url": "/odoo/action-clickerp_ai.action_ai_action",
+    "required_permissions": [
+     "account.group_account_basic",
+     "account.group_account_invoice",
+     "account.group_account_manager",
+     "account.group_account_readonly",
+     "account.group_account_user",
+     "analytic.group_analytic_accounting",
+     "base.default_user_group",
+     "base.group_erp_manager",
+     "base.group_partner_manager",
+     "base.group_system",
+     "base.group_user",
+     "clickerp_address.group_address_admin",
+     "clickerp_appraisals.group_appraisal_manager",
+     "clickerp_appraisals.group_appraisal_user",
+     "clickerp_barcode.group_barcode_manager",
+     "clickerp_barcode.group_barcode_user",
+     "clickerp_help.group_help_manager",
+     "clickerp_insights.group_insight_admin",
+     "clickerp_insights.group_insight_org",
+     "clickerp_insights.group_insight_rule",
+     "clickerp_l10n_id_tax.group_tax_manager",
+     "clickerp_l10n_id_tax.group_tax_user",
+     "clickerp_marketing_automation.group_marketing_automation_manager",
+     "clickerp_marketing_automation.group_marketing_automation_user",
+     "clickerp_mcp.group_mcp_user",
+     "clickerp_partner_dedupe.group_partner_dedupe_manager",
+     "clickerp_payroll.group_payroll_manager",
+     "clickerp_payroll.group_payroll_user",
+     "clickerp_performance.group_kpi_adjustments",
+     "clickerp_performance.group_kpi_admin",
+     "clickerp_performance.group_kpi_calendars",
+     "clickerp_performance.group_kpi_capacity",
+     "clickerp_performance.group_kpi_org",
+     "clickerp_performance.group_kpi_policies",
+     "clickerp_performance.group_kpi_reviews",
+     "clickerp_performance.group_kpi_targets",
+     "clickerp_performance.group_kpi_team",
+     "clickerp_pi_content.group_pi_content_manager",
+     "clickerp_pi_core.group_pi_content",
+     "clickerp_pi_core.group_pi_cost",
+     "clickerp_pi_core.group_pi_create_product",
+     "clickerp_pi_core.group_pi_creative",
+     "clickerp_pi_core.group_pi_finance",
+     "clickerp_pi_core.group_pi_governance_admin",
+     "clickerp_pi_core.group_pi_override_approver",
+     "clickerp_pi_core.group_pi_pricing_approver",
+     "clickerp_pi_core.group_pi_product_admin",
+     "clickerp_pi_core.group_pi_purchasing",
+     "clickerp_pi_core.group_pi_sales",
+     "clickerp_pi_core.group_pi_technical",
+     "clickerp_pi_core.group_pi_user",
+     "clickerp_pi_creative.group_pi_creative_manager",
+     "clickerp_pi_measure.group_pi_self_verify",
+     "clickerp_pi_pricing.group_discount_approver",
+     "clickerp_product_dedupe.group_product_dedupe_manager",
+     "clickerp_quality.group_quality_manager",
+     "clickerp_quality.group_quality_user",
+     "clickerp_quotation.group_pick_salesperson",
+     "clickerp_roles.group_business_view",
+     "clickerp_roles.group_employee_self",
+     "clickerp_roles.group_expense_supervisor",
+     "clickerp_roles.group_sale_edit_all",
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_admin",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_hr",
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_production",
+     "clickerp_roles.role_production_manager",
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_service",
+     "clickerp_roles.role_service_manager",
+     "clickerp_roles.role_supply",
+     "clickerp_roles.role_supply_manager",
+     "clickerp_roles.role_warehouse",
+     "clickerp_sale_control.group_terms_approver",
+     "clickerp_sales_marketing_report.group_admin",
+     "clickerp_sales_marketing_report.group_export",
+     "clickerp_sales_marketing_report.group_lock",
+     "clickerp_sales_marketing_report.group_org",
+     "clickerp_sales_marketing_report.group_self",
+     "clickerp_sales_marketing_report.group_targets",
+     "clickerp_smartfill.group_smartfill_manager",
+     "clickerp_subscriptions.group_subscription_manager",
+     "clickerp_subscriptions.group_subscription_user",
+     "clickerp_wa_hub.group_cs_summary",
+     "clickerp_wa_hub.group_wa_delete_dispatch_log",
+     "clickerp_wa_hub.group_wa_manager",
+     "hr.group_hr_manager",
+     "hr.group_hr_user",
+     "hr_attendance.group_hr_attendance_manager",
+     "hr_attendance.group_hr_attendance_own",
+     "hr_attendance.group_hr_attendance_user",
+     "hr_expense.group_hr_expense_manager",
+     "hr_expense.group_hr_expense_team_approver",
+     "hr_expense.group_hr_expense_user",
+     "hr_holidays.group_hr_holidays_employee",
+     "hr_holidays.group_hr_holidays_manager",
+     "hr_holidays.group_hr_holidays_responsible",
+     "hr_holidays.group_hr_holidays_user",
+     "hr_recruitment.group_hr_recruitment_interviewer",
+     "hr_recruitment.group_hr_recruitment_manager",
+     "hr_recruitment.group_hr_recruitment_user",
+     "mail.group_mail_canned_response_admin",
+     "maintenance.group_equipment_manager",
+     "mass_mailing.group_mass_mailing_user",
+     "mrp.group_mrp_manager",
+     "mrp.group_mrp_user",
+     "product.group_product_manager",
+     "project.group_project_manager",
+     "project.group_project_user",
+     "purchase.group_purchase_manager",
+     "purchase.group_purchase_user",
+     "sales_team.group_sale_manager",
+     "sales_team.group_sale_salesman",
+     "sales_team.group_sale_salesman_all_leads",
+     "spreadsheet_dashboard.group_dashboard_manager",
+     "stock.group_stock_manager",
+     "stock.group_stock_user",
+     "website.group_website_designer",
+     "website.group_website_restricted_editor"
+    ],
+    "visible_to_roles": [
+     "base.group_user",
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_supply",
+     "clickerp_roles.role_warehouse",
+     "clickerp_roles.role_supply_manager",
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_production",
+     "clickerp_roles.role_production_manager",
+     "clickerp_roles.role_hr",
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_service",
+     "clickerp_roles.role_service_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Setujui & Jalankan",
+     "Tolak",
+     "Batalkan Hasilnya"
+    ]
+   },
+   "clickerp_ai.menu_ai_log": {
+    "menu_path": "AI ▸ Log Audit",
+    "route_url": "/odoo/action-clickerp_ai.action_ai_log",
+    "required_permissions": [
+     "account.group_account_basic",
+     "account.group_account_invoice",
+     "account.group_account_manager",
+     "account.group_account_readonly",
+     "account.group_account_user",
+     "analytic.group_analytic_accounting",
+     "base.default_user_group",
+     "base.group_erp_manager",
+     "base.group_partner_manager",
+     "base.group_system",
+     "base.group_user",
+     "clickerp_address.group_address_admin",
+     "clickerp_appraisals.group_appraisal_manager",
+     "clickerp_appraisals.group_appraisal_user",
+     "clickerp_barcode.group_barcode_manager",
+     "clickerp_barcode.group_barcode_user",
+     "clickerp_help.group_help_manager",
+     "clickerp_insights.group_insight_admin",
+     "clickerp_insights.group_insight_org",
+     "clickerp_insights.group_insight_rule",
+     "clickerp_l10n_id_tax.group_tax_manager",
+     "clickerp_l10n_id_tax.group_tax_user",
+     "clickerp_marketing_automation.group_marketing_automation_manager",
+     "clickerp_marketing_automation.group_marketing_automation_user",
+     "clickerp_mcp.group_mcp_user",
+     "clickerp_partner_dedupe.group_partner_dedupe_manager",
+     "clickerp_payroll.group_payroll_manager",
+     "clickerp_payroll.group_payroll_user",
+     "clickerp_performance.group_kpi_adjustments",
+     "clickerp_performance.group_kpi_admin",
+     "clickerp_performance.group_kpi_calendars",
+     "clickerp_performance.group_kpi_capacity",
+     "clickerp_performance.group_kpi_org",
+     "clickerp_performance.group_kpi_policies",
+     "clickerp_performance.group_kpi_reviews",
+     "clickerp_performance.group_kpi_targets",
+     "clickerp_performance.group_kpi_team",
+     "clickerp_pi_content.group_pi_content_manager",
+     "clickerp_pi_core.group_pi_content",
+     "clickerp_pi_core.group_pi_cost",
+     "clickerp_pi_core.group_pi_create_product",
+     "clickerp_pi_core.group_pi_creative",
+     "clickerp_pi_core.group_pi_finance",
+     "clickerp_pi_core.group_pi_governance_admin",
+     "clickerp_pi_core.group_pi_override_approver",
+     "clickerp_pi_core.group_pi_pricing_approver",
+     "clickerp_pi_core.group_pi_product_admin",
+     "clickerp_pi_core.group_pi_purchasing",
+     "clickerp_pi_core.group_pi_sales",
+     "clickerp_pi_core.group_pi_technical",
+     "clickerp_pi_core.group_pi_user",
+     "clickerp_pi_creative.group_pi_creative_manager",
+     "clickerp_pi_measure.group_pi_self_verify",
+     "clickerp_pi_pricing.group_discount_approver",
+     "clickerp_product_dedupe.group_product_dedupe_manager",
+     "clickerp_quality.group_quality_manager",
+     "clickerp_quality.group_quality_user",
+     "clickerp_quotation.group_pick_salesperson",
+     "clickerp_roles.group_business_view",
+     "clickerp_roles.group_employee_self",
+     "clickerp_roles.group_expense_supervisor",
+     "clickerp_roles.group_sale_edit_all",
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_admin",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_hr",
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_production",
+     "clickerp_roles.role_production_manager",
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_service",
+     "clickerp_roles.role_service_manager",
+     "clickerp_roles.role_supply",
+     "clickerp_roles.role_supply_manager",
+     "clickerp_roles.role_warehouse",
+     "clickerp_sale_control.group_terms_approver",
+     "clickerp_sales_marketing_report.group_admin",
+     "clickerp_sales_marketing_report.group_export",
+     "clickerp_sales_marketing_report.group_lock",
+     "clickerp_sales_marketing_report.group_org",
+     "clickerp_sales_marketing_report.group_self",
+     "clickerp_sales_marketing_report.group_targets",
+     "clickerp_smartfill.group_smartfill_manager",
+     "clickerp_subscriptions.group_subscription_manager",
+     "clickerp_subscriptions.group_subscription_user",
+     "clickerp_wa_hub.group_cs_summary",
+     "clickerp_wa_hub.group_wa_delete_dispatch_log",
+     "clickerp_wa_hub.group_wa_manager",
+     "hr.group_hr_manager",
+     "hr.group_hr_user",
+     "hr_attendance.group_hr_attendance_manager",
+     "hr_attendance.group_hr_attendance_own",
+     "hr_attendance.group_hr_attendance_user",
+     "hr_expense.group_hr_expense_manager",
+     "hr_expense.group_hr_expense_team_approver",
+     "hr_expense.group_hr_expense_user",
+     "hr_holidays.group_hr_holidays_employee",
+     "hr_holidays.group_hr_holidays_manager",
+     "hr_holidays.group_hr_holidays_responsible",
+     "hr_holidays.group_hr_holidays_user",
+     "hr_recruitment.group_hr_recruitment_interviewer",
+     "hr_recruitment.group_hr_recruitment_manager",
+     "hr_recruitment.group_hr_recruitment_user",
+     "mail.group_mail_canned_response_admin",
+     "maintenance.group_equipment_manager",
+     "mass_mailing.group_mass_mailing_user",
+     "mrp.group_mrp_manager",
+     "mrp.group_mrp_user",
+     "product.group_product_manager",
+     "project.group_project_manager",
+     "project.group_project_user",
+     "purchase.group_purchase_manager",
+     "purchase.group_purchase_user",
+     "sales_team.group_sale_manager",
+     "sales_team.group_sale_salesman",
+     "sales_team.group_sale_salesman_all_leads",
+     "spreadsheet_dashboard.group_dashboard_manager",
+     "stock.group_stock_manager",
+     "stock.group_stock_user",
+     "website.group_website_designer",
+     "website.group_website_restricted_editor"
+    ],
+    "visible_to_roles": [
+     "base.group_user",
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_supply",
+     "clickerp_roles.role_warehouse",
+     "clickerp_roles.role_supply_manager",
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_production",
+     "clickerp_roles.role_production_manager",
+     "clickerp_roles.role_hr",
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_service",
+     "clickerp_roles.role_service_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru"
+    ]
+   },
+   "clickerp_ai_native.menu_plans": {
+    "menu_path": "AI ▸ Paket Tindakan",
+    "route_url": "/odoo/action-clickerp_ai_native.action_plans",
+    "required_permissions": [
+     "account.group_account_basic",
+     "account.group_account_invoice",
+     "account.group_account_manager",
+     "account.group_account_readonly",
+     "account.group_account_user",
+     "analytic.group_analytic_accounting",
+     "base.default_user_group",
+     "base.group_erp_manager",
+     "base.group_partner_manager",
+     "base.group_system",
+     "base.group_user",
+     "clickerp_address.group_address_admin",
+     "clickerp_appraisals.group_appraisal_manager",
+     "clickerp_appraisals.group_appraisal_user",
+     "clickerp_barcode.group_barcode_manager",
+     "clickerp_barcode.group_barcode_user",
+     "clickerp_help.group_help_manager",
+     "clickerp_insights.group_insight_admin",
+     "clickerp_insights.group_insight_org",
+     "clickerp_insights.group_insight_rule",
+     "clickerp_l10n_id_tax.group_tax_manager",
+     "clickerp_l10n_id_tax.group_tax_user",
+     "clickerp_marketing_automation.group_marketing_automation_manager",
+     "clickerp_marketing_automation.group_marketing_automation_user",
+     "clickerp_mcp.group_mcp_user",
+     "clickerp_partner_dedupe.group_partner_dedupe_manager",
+     "clickerp_payroll.group_payroll_manager",
+     "clickerp_payroll.group_payroll_user",
+     "clickerp_performance.group_kpi_adjustments",
+     "clickerp_performance.group_kpi_admin",
+     "clickerp_performance.group_kpi_calendars",
+     "clickerp_performance.group_kpi_capacity",
+     "clickerp_performance.group_kpi_org",
+     "clickerp_performance.group_kpi_policies",
+     "clickerp_performance.group_kpi_reviews",
+     "clickerp_performance.group_kpi_targets",
+     "clickerp_performance.group_kpi_team",
+     "clickerp_pi_content.group_pi_content_manager",
+     "clickerp_pi_core.group_pi_content",
+     "clickerp_pi_core.group_pi_cost",
+     "clickerp_pi_core.group_pi_create_product",
+     "clickerp_pi_core.group_pi_creative",
+     "clickerp_pi_core.group_pi_finance",
+     "clickerp_pi_core.group_pi_governance_admin",
+     "clickerp_pi_core.group_pi_override_approver",
+     "clickerp_pi_core.group_pi_pricing_approver",
+     "clickerp_pi_core.group_pi_product_admin",
+     "clickerp_pi_core.group_pi_purchasing",
+     "clickerp_pi_core.group_pi_sales",
+     "clickerp_pi_core.group_pi_technical",
+     "clickerp_pi_core.group_pi_user",
+     "clickerp_pi_creative.group_pi_creative_manager",
+     "clickerp_pi_measure.group_pi_self_verify",
+     "clickerp_pi_pricing.group_discount_approver",
+     "clickerp_product_dedupe.group_product_dedupe_manager",
+     "clickerp_quality.group_quality_manager",
+     "clickerp_quality.group_quality_user",
+     "clickerp_quotation.group_pick_salesperson",
+     "clickerp_roles.group_business_view",
+     "clickerp_roles.group_employee_self",
+     "clickerp_roles.group_expense_supervisor",
+     "clickerp_roles.group_sale_edit_all",
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_admin",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_hr",
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_production",
+     "clickerp_roles.role_production_manager",
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_service",
+     "clickerp_roles.role_service_manager",
+     "clickerp_roles.role_supply",
+     "clickerp_roles.role_supply_manager",
+     "clickerp_roles.role_warehouse",
+     "clickerp_sale_control.group_terms_approver",
+     "clickerp_sales_marketing_report.group_admin",
+     "clickerp_sales_marketing_report.group_export",
+     "clickerp_sales_marketing_report.group_lock",
+     "clickerp_sales_marketing_report.group_org",
+     "clickerp_sales_marketing_report.group_self",
+     "clickerp_sales_marketing_report.group_targets",
+     "clickerp_smartfill.group_smartfill_manager",
+     "clickerp_subscriptions.group_subscription_manager",
+     "clickerp_subscriptions.group_subscription_user",
+     "clickerp_wa_hub.group_cs_summary",
+     "clickerp_wa_hub.group_wa_delete_dispatch_log",
+     "clickerp_wa_hub.group_wa_manager",
+     "hr.group_hr_manager",
+     "hr.group_hr_user",
+     "hr_attendance.group_hr_attendance_manager",
+     "hr_attendance.group_hr_attendance_own",
+     "hr_attendance.group_hr_attendance_user",
+     "hr_expense.group_hr_expense_manager",
+     "hr_expense.group_hr_expense_team_approver",
+     "hr_expense.group_hr_expense_user",
+     "hr_holidays.group_hr_holidays_employee",
+     "hr_holidays.group_hr_holidays_manager",
+     "hr_holidays.group_hr_holidays_responsible",
+     "hr_holidays.group_hr_holidays_user",
+     "hr_recruitment.group_hr_recruitment_interviewer",
+     "hr_recruitment.group_hr_recruitment_manager",
+     "hr_recruitment.group_hr_recruitment_user",
+     "mail.group_mail_canned_response_admin",
+     "maintenance.group_equipment_manager",
+     "mass_mailing.group_mass_mailing_user",
+     "mrp.group_mrp_manager",
+     "mrp.group_mrp_user",
+     "product.group_product_manager",
+     "project.group_project_manager",
+     "project.group_project_user",
+     "purchase.group_purchase_manager",
+     "purchase.group_purchase_user",
+     "sales_team.group_sale_manager",
+     "sales_team.group_sale_salesman",
+     "sales_team.group_sale_salesman_all_leads",
+     "spreadsheet_dashboard.group_dashboard_manager",
+     "stock.group_stock_manager",
+     "stock.group_stock_user",
+     "website.group_website_designer",
+     "website.group_website_restricted_editor"
+    ],
+    "visible_to_roles": [
+     "base.group_user",
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_supply",
+     "clickerp_roles.role_warehouse",
+     "clickerp_roles.role_supply_manager",
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_production",
+     "clickerp_roles.role_production_manager",
+     "clickerp_roles.role_hr",
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_service",
+     "clickerp_roles.role_service_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Setujui & Jalankan",
+     "Tolak",
+     "Batalkan Hasilnya"
+    ]
+   },
+   "clickerp_ai_native.menu_policy": {
+    "menu_path": "AI ▸ Kebijakan Agen",
+    "route_url": "/odoo/action-clickerp_ai_native.action_policy",
+    "required_permissions": [
+     "clickerp_ai_native.group_analyst"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_supply_manager",
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Pratinjau Kandidat",
+     "Jalankan Sekarang"
+    ]
+   }
+  },
+  "files": {
+   "addons/clickerp_ai/views/ai_views.xml": "accf853b9744678f",
+   "addons/clickerp_ai_native/views/agent_views.xml": "5930cd60dbe7f6ba"
+  }
+ },
+ "ITM-L4-03": {
+  "verified_at": "2026-12-27",
+  "screens": {
+   "crm.crm_menu_config": {
+    "menu_path": "CRM ▸ Konfigurasi",
+    "route_url": "/odoo/crm",
+    "required_permissions": [
+     "sales_team.group_sale_manager"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Penawaran Baru",
+     "Berhasil",
+     "Konversi Menjadi Peluang",
+     "Enrich",
+     "Pulihkan",
+     "Gagal",
+     "Buat Inquiry",
+     "Penawaran Cepat",
+     "Mark Hilang",
+     "Email",
+     "SMS"
+    ]
+   },
+   "crm.menu_crm_opportunities": {
+    "menu_path": "CRM ▸ Penjualan ▸ Pipeline Saya",
+    "route_url": "/odoo/crm",
+    "required_permissions": [
+     "clickerp_roles.group_business_view",
+     "sales_team.group_sale_manager",
+     "sales_team.group_sale_salesman"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Penawaran Baru",
+     "Berhasil",
+     "Konversi Menjadi Peluang",
+     "Enrich",
+     "Pulihkan",
+     "Gagal",
+     "Buat Inquiry",
+     "Penawaran Cepat",
+     "Mark Hilang",
+     "Email",
+     "SMS"
+    ]
+   },
+   "link_tracker.link_tracker_menu_main": {
+    "menu_path": "Pelacak Link ▸ Pelacak Link",
+    "route_url": "/odoo/action-link_tracker.link_tracker_action",
+    "required_permissions": [
+     "base.group_no_one"
+    ],
+    "visible_to_roles": [],
+    "implementation_status": "disabled",
+    "key_actions": [
+     "Baru",
+     "Download QR Code",
+     "Kunjungi Halaman"
+    ]
+   },
+   "mass_mailing.link_tracker_menu_mass_mailing": {
+    "menu_path": "Email Marketing ▸ Konfigurasi ▸ Pelacak Link",
+    "route_url": "/odoo/action-link_tracker.link_tracker_action",
+    "required_permissions": [
+     "mass_mailing.group_mass_mailing_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Download QR Code",
+     "Kunjungi Halaman"
+    ]
+   },
+   "mass_mailing_sms.link_tracker_menu": {
+    "menu_path": "SMS Marketing ▸ Konfigurasi ▸ Pelacak Link",
+    "route_url": "/odoo/action-link_tracker.link_tracker_action",
+    "required_permissions": [
+     "mass_mailing.group_mass_mailing_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Download QR Code",
+     "Kunjungi Halaman"
+    ]
+   },
+   "website.website_visitor_menu": {
+    "menu_path": "Website ▸ Laporan ▸ Pengunjung",
+    "route_url": "/odoo/visitors",
+    "required_permissions": [
+     "base.group_user_regular"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Kirim Email",
+     "Kirim SMS"
+    ]
+   }
+  },
+  "files": {}
+ },
  "MGT-L1-01": {
   "verified_at": "2026-12-27",
   "screens": {
@@ -6448,6 +7205,107 @@
    "addons/clickerp_sale_control/views/exception_views.xml": "d71b1dd8ed363cb3"
   }
  },
+ "MGT-L4-03": {
+  "verified_at": "2026-12-27",
+  "screens": {
+   "clickerp_sales_marketing_report.menu_report": {
+    "menu_path": "Laporan Penjualan ▸ Laporan Terkunci",
+    "route_url": "/odoo/action-clickerp_sales_marketing_report.action_report",
+    "required_permissions": [
+     "clickerp_sales_marketing_report.group_org"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Minta Persetujuan",
+     "Kunci Sekarang",
+     "Buka Laporan",
+     "Minta Tanda Tangan",
+     "Buat Revisi"
+    ]
+   },
+   "clickerp_sales_marketing_report.menu_target": {
+    "menu_path": "Laporan Penjualan ▸ Target",
+    "route_url": "/odoo/action-clickerp_sales_marketing_report.action_target",
+    "required_permissions": [
+     "clickerp_sales_marketing_report.group_self"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Isi dari Hasil Periode Lalu",
+     "Salin dari Periode Lalu"
+    ]
+   },
+   "clickerp_sales_marketing_report.menu_team": {
+    "menu_path": "Laporan Penjualan ▸ Laporan Tim",
+    "route_url": "/odoo/action-clickerp_sales_marketing_report.action_page_team",
+    "required_permissions": [
+     "clickerp_sales_marketing_report.group_self"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Kembali",
+     "Perbarui",
+     "PDF",
+     "XLSX",
+     "CSV",
+     "Kunci Periode",
+     "Buat Revisi",
+     "Coba lagi"
+    ]
+   },
+   "clickerp_sales_marketing_report.menu_user": {
+    "menu_path": "Laporan Penjualan ▸ Scorecard Sales",
+    "route_url": "/odoo/action-clickerp_sales_marketing_report.action_page_user",
+    "required_permissions": [
+     "clickerp_sales_marketing_report.group_self"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Kembali",
+     "Perbarui",
+     "PDF",
+     "XLSX",
+     "CSV",
+     "Kunci Periode",
+     "Buat Revisi",
+     "Coba lagi"
+    ]
+   }
+  },
+  "files": {
+   "addons/clickerp_sales_marketing_report/models/page.py": "5dc41490be5bbcf6",
+   "addons/clickerp_sales_marketing_report/models/snapshot.py": "6d8afb40d7e0cf28",
+   "addons/clickerp_sales_marketing_report/models/target.py": "0cbe13410718e004"
+  }
+ },
  "MGT-L4-04": {
   "verified_at": "2026-12-27",
   "screens": {
@@ -6539,6 +7397,285 @@
    "addons/clickerp_roles/models/purchase_raise.py": "0a0a1d4db15478eb"
   }
  },
+ "MGT-L4-05": {
+  "verified_at": "2026-12-27",
+  "screens": {
+   "clickerp_performance.menu_org_processes": {
+    "menu_path": "Kinerja ▸ Organisasi ▸ Analisis Proses",
+    "route_url": "/odoo/action-clickerp_performance.action_page_processes",
+    "required_permissions": [
+     "clickerp_performance.group_kpi_org"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Cara menghitung",
+     "Kembali",
+     "Coba lagi"
+    ]
+   },
+   "clickerp_performance.menu_team_radar": {
+    "menu_path": "Kinerja ▸ Tim ▸ Peta Hambatan",
+    "route_url": "/odoo/action-clickerp_performance.action_page_radar",
+    "required_permissions": [
+     "clickerp_performance.group_kpi_org",
+     "clickerp_performance.group_kpi_team"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Cara menghitung",
+     "Kembali",
+     "Coba lagi"
+    ]
+   },
+   "clickerp_performance.menu_team_workload": {
+    "menu_path": "Kinerja ▸ Tim ▸ Beban Kerja",
+    "route_url": "/odoo/action-clickerp_performance.action_page_workload",
+    "required_permissions": [
+     "clickerp_performance.group_kpi_org",
+     "clickerp_performance.group_kpi_team"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Cara menghitung",
+     "Kembali",
+     "Coba lagi"
+    ]
+   },
+   "clickerp_performance.menu_work_sla": {
+    "menu_path": "Kinerja ▸ Pekerjaan ▸ Penjelajah SLA",
+    "route_url": "/odoo/action-clickerp_performance.action_instance",
+    "required_permissions": [
+     "base.group_user"
+    ],
+    "visible_to_roles": [
+     "base.group_user",
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_supply",
+     "clickerp_roles.role_warehouse",
+     "clickerp_roles.role_supply_manager",
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_production",
+     "clickerp_roles.role_production_manager",
+     "clickerp_roles.role_hr",
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_service",
+     "clickerp_roles.role_service_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Lihat Garis Waktu",
+     "Buka Dokumen",
+     "Alihkan / Delegasikan",
+     "Ajukan Klarifikasi"
+    ]
+   }
+  },
+  "files": {
+   "addons/clickerp_performance/models/dashboard.py": "46f65a95dc9f805d"
+  }
+ },
+ "MGT-L4-06": {
+  "verified_at": "2026-12-27",
+  "screens": {
+   "clickerp_performance.menu_config_period": {
+    "menu_path": "Kinerja ▸ Konfigurasi ▸ Periode",
+    "route_url": "/odoo/action-clickerp_performance.action_period",
+    "required_permissions": [
+     "clickerp_performance.group_kpi_policies",
+     "clickerp_performance.group_kpi_reviews"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Kunci Periode",
+     "Hitung Ulang"
+    ]
+   },
+   "clickerp_performance.menu_work_adjustment": {
+    "menu_path": "Kinerja ▸ Pekerjaan ▸ Klarifikasi dan Koreksi",
+    "route_url": "/odoo/action-clickerp_performance.action_adjustment",
+    "required_permissions": [
+     "base.group_user"
+    ],
+    "visible_to_roles": [
+     "base.group_user",
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_supply",
+     "clickerp_roles.role_warehouse",
+     "clickerp_roles.role_supply_manager",
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_production",
+     "clickerp_roles.role_production_manager",
+     "clickerp_roles.role_hr",
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_service",
+     "clickerp_roles.role_service_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Setujui",
+     "Tolak"
+    ]
+   },
+   "clickerp_performance.menu_work_history": {
+    "menu_path": "Kinerja ▸ Pekerjaan ▸ Riwayat Hasil",
+    "route_url": "/odoo/action-clickerp_performance.action_snapshot",
+    "required_permissions": [
+     "base.group_user"
+    ],
+    "visible_to_roles": [
+     "base.group_user",
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_supply",
+     "clickerp_roles.role_warehouse",
+     "clickerp_roles.role_supply_manager",
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_production",
+     "clickerp_roles.role_production_manager",
+     "clickerp_roles.role_hr",
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_service",
+     "clickerp_roles.role_service_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Ajukan Koreksi"
+    ]
+   }
+  },
+  "files": {
+   "addons/clickerp_performance/models/adjustment.py": "8b488e0977196021",
+   "addons/clickerp_performance/models/scorecard.py": "ca60eafd3cf2853b",
+   "addons/clickerp_performance/views/kpi_views.xml": "4523aacff1632a3f"
+  }
+ },
+ "MGT-L4-07": {
+  "verified_at": "2026-12-27",
+  "screens": {
+   "clickerp_insights.menu_domains": {
+    "menu_path": "Insights ▸ Konfigurasi ▸ Bidang dan Pemilik Proses",
+    "route_url": "/odoo/action-clickerp_insights.action_insight_domain",
+    "required_permissions": [
+     "clickerp_insights.group_insight_admin"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru"
+    ]
+   },
+   "clickerp_insights.menu_inbox": {
+    "menu_path": "Insights ▸ Rekomendasi",
+    "route_url": "/odoo/action-clickerp_insights.action_page_inbox",
+    "required_permissions": [
+     "base.group_user"
+    ],
+    "visible_to_roles": [
+     "base.group_user",
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_supply",
+     "clickerp_roles.role_warehouse",
+     "clickerp_roles.role_supply_manager",
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_production",
+     "clickerp_roles.role_production_manager",
+     "clickerp_roles.role_hr",
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_service",
+     "clickerp_roles.role_service_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Sebelumnya",
+     "Berikutnya",
+     "Batal",
+     "Tutup",
+     "Buka daftarnya",
+     "Tunda",
+     "Abaikan",
+     "Tanya AI",
+     "hari",
+     "Jelaskan dengan AI",
+     "Atur aturan",
+     "Hapus saringan",
+     "Coba lagi"
+    ]
+   },
+   "clickerp_insights.menu_rules": {
+    "menu_path": "Insights ▸ Aturan",
+    "route_url": "/odoo/action-clickerp_insights.action_insight_rule",
+    "required_permissions": [
+     "clickerp_insights.group_insight_rule"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Aktifkan",
+     "Buat Contoh Uji",
+     "Jalankan Uji",
+     "Coba pada Data Nyata",
+     "Jeda",
+     "Hentikan"
+    ]
+   }
+  },
+  "files": {
+   "addons/clickerp_insights/models/rule.py": "1e3bb64f8027d91d",
+   "addons/clickerp_insights/views/config_views.xml": "c07f7aa422844c3d",
+   "addons/clickerp_insights/views/rule_views.xml": "b3094ffd0a1ac17c"
+  }
+ },
  "MGT-L4-08": {
   "verified_at": "2026-12-27",
   "screens": {
@@ -6600,6 +7737,131 @@
   "files": {
    "addons/clickerp_hcm_commission/models/period.py": "43c29fe297247b58",
    "addons/clickerp_hcm_commission/views/period_views.xml": "b45690fc5325ffe2"
+  }
+ },
+ "MGT-L4-09": {
+  "verified_at": "2026-12-27",
+  "screens": {
+   "clickerp_pi_inquiry.menu_pi_inquiry_all": {
+    "menu_path": "Produk Intelijen ▸ Inquiry ▸ Semua Inquiry",
+    "route_url": "/odoo/action-clickerp_pi_inquiry.action_pi_inquiry",
+    "required_permissions": [
+     "clickerp_pi_core.group_pi_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_supply",
+     "clickerp_roles.role_supply_manager",
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Cocokkan Produk",
+     "Penawaran Cepat",
+     "Hitung Ulang Harga",
+     "Terapkan Preset",
+     "Simpan sebagai Preset",
+     "Bagikan Hasil",
+     "Tandai Kalah",
+     "Permintaan Kreatif",
+     "Batalkan",
+     "Buka Kembali",
+     "Ambil dari WhatsApp"
+    ]
+   },
+   "clickerp_sales_marketing_report.menu_team": {
+    "menu_path": "Laporan Penjualan ▸ Laporan Tim",
+    "route_url": "/odoo/action-clickerp_sales_marketing_report.action_page_team",
+    "required_permissions": [
+     "clickerp_sales_marketing_report.group_self"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Kembali",
+     "Perbarui",
+     "PDF",
+     "XLSX",
+     "CSV",
+     "Kunci Periode",
+     "Buat Revisi",
+     "Coba lagi"
+    ]
+   },
+   "crm.crm_menu_config": {
+    "menu_path": "CRM ▸ Konfigurasi",
+    "route_url": "/odoo/crm",
+    "required_permissions": [
+     "sales_team.group_sale_manager"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Penawaran Baru",
+     "Berhasil",
+     "Konversi Menjadi Peluang",
+     "Enrich",
+     "Pulihkan",
+     "Gagal",
+     "Buat Inquiry",
+     "Penawaran Cepat",
+     "Mark Hilang",
+     "Email",
+     "SMS"
+    ]
+   },
+   "crm.menu_crm_opportunities": {
+    "menu_path": "CRM ▸ Penjualan ▸ Pipeline Saya",
+    "route_url": "/odoo/crm",
+    "required_permissions": [
+     "clickerp_roles.group_business_view",
+     "sales_team.group_sale_manager",
+     "sales_team.group_sale_salesman"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Penawaran Baru",
+     "Berhasil",
+     "Konversi Menjadi Peluang",
+     "Enrich",
+     "Pulihkan",
+     "Gagal",
+     "Buat Inquiry",
+     "Penawaran Cepat",
+     "Mark Hilang",
+     "Email",
+     "SMS"
+    ]
+   }
+  },
+  "files": {
+   "addons/clickerp_quotation/models/discount_wizard.py": "fab4f312753737e0",
+   "addons/clickerp_quotation/views/discount_views.xml": "ac339309188af017",
+   "addons/clickerp_sales_marketing_report/models/page.py": "5dc41490be5bbcf6"
   }
  },
  "PRD-L1-01": {
@@ -7840,6 +9102,90 @@
    "addons/clickerp_quality/views/unit_views.xml": "aadbc0f8b1057e98"
   }
  },
+ "QCK-L3-03": {
+  "verified_at": "2026-12-27",
+  "screens": {
+   "clickerp_field_service.menu_fsm_projects": {
+    "menu_path": "Layanan Lapangan ▸ Konfigurasi ▸ Proyek",
+    "route_url": "/odoo/action-clickerp_field_service.action_fsm_project",
+    "required_permissions": [
+     "project.group_project_manager"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_service_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru"
+    ]
+   },
+   "clickerp_field_service.menu_fsm_root": {
+    "menu_path": "Layanan Lapangan",
+    "route_url": "/odoo/action-clickerp_field_service.action_fsm_task",
+    "required_permissions": [
+     "project.group_project_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_service",
+     "clickerp_roles.role_service_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Mulai Timer",
+     "Hentikan Timer",
+     "Navigasi",
+     "Tandai Selesai",
+     "Buat Pesanan/Faktur",
+     "Jadwalkan di Planning"
+    ]
+   },
+   "clickerp_field_service.menu_fsm_tasks": {
+    "menu_path": "Layanan Lapangan ▸ Tugas",
+    "route_url": "/odoo/action-clickerp_field_service.action_fsm_task",
+    "required_permissions": [
+     "project.group_project_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_service",
+     "clickerp_roles.role_service_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "partial",
+    "key_actions": [
+     "Baru",
+     "Mulai Timer",
+     "Hentikan Timer",
+     "Navigasi",
+     "Tandai Selesai",
+     "Buat Pesanan/Faktur",
+     "Jadwalkan di Planning"
+    ]
+   },
+   "clickerp_field_service.menu_fsm_wtpl": {
+    "menu_path": "Layanan Lapangan ▸ Konfigurasi ▸ Templat Lembar Kerja",
+    "route_url": "/odoo/action-clickerp_field_service.action_wtpl",
+    "required_permissions": [
+     "project.group_project_manager"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_service_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru"
+    ]
+   }
+  },
+  "files": {
+   "addons/clickerp_field_service/models/task.py": "fca7379c1bb7986d",
+   "addons/clickerp_field_service/models/worksheet.py": "56d5955cfb12063a",
+   "addons/clickerp_field_service/views/task_views.xml": "1f3857cf9f481273"
+  }
+ },
  "QCK-L4-01": {
   "verified_at": "2026-12-27",
   "screens": {
@@ -7935,6 +9281,75 @@
    "addons/clickerp_calibration/views/equipment_views.xml": "a3def20918bf5e38",
    "addons/clickerp_hcm/models/asset.py": "2335b2b8cf1c7926",
    "addons/clickerp_hcm/views/asset_views.xml": "305cefa87040800e"
+  }
+ },
+ "QCK-L4-02": {
+  "verified_at": "2026-12-27",
+  "screens": {
+   "clickerp_field_service.menu_fsm_projects": {
+    "menu_path": "Layanan Lapangan ▸ Konfigurasi ▸ Proyek",
+    "route_url": "/odoo/action-clickerp_field_service.action_fsm_project",
+    "required_permissions": [
+     "project.group_project_manager"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_service_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru"
+    ]
+   },
+   "clickerp_field_service.menu_fsm_root": {
+    "menu_path": "Layanan Lapangan",
+    "route_url": "/odoo/action-clickerp_field_service.action_fsm_task",
+    "required_permissions": [
+     "project.group_project_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_service",
+     "clickerp_roles.role_service_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Mulai Timer",
+     "Hentikan Timer",
+     "Navigasi",
+     "Tandai Selesai",
+     "Buat Pesanan/Faktur",
+     "Jadwalkan di Planning"
+    ]
+   },
+   "clickerp_field_service.menu_fsm_tasks": {
+    "menu_path": "Layanan Lapangan ▸ Tugas",
+    "route_url": "/odoo/action-clickerp_field_service.action_fsm_task",
+    "required_permissions": [
+     "project.group_project_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_service",
+     "clickerp_roles.role_service_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "partial",
+    "key_actions": [
+     "Baru",
+     "Mulai Timer",
+     "Hentikan Timer",
+     "Navigasi",
+     "Tandai Selesai",
+     "Buat Pesanan/Faktur",
+     "Jadwalkan di Planning"
+    ]
+   }
+  },
+  "files": {
+   "addons/clickerp_field_service/models/task.py": "fca7379c1bb7986d",
+   "addons/clickerp_field_service/views/task_views.xml": "1f3857cf9f481273",
+   "addons/clickerp_project/models/my_work.py": "de1aa69fb904a805"
   }
  },
  "SLB-L1-01": {
@@ -9175,6 +10590,89 @@
   "files": {
    "addons/clickerp_pi_inquiry/models/inquiry.py": "8f900ca7aa94dfc1",
    "addons/clickerp_pi_sourcing/models/discovery.py": "7333af7fb4032cf3"
+  }
+ },
+ "SLP-L3-02": {
+  "verified_at": "2026-12-27",
+  "screens": {
+   "account.menu_action_move_out_invoice_type": {
+    "menu_path": "Keuangan & Akuntansi ▸ Pelanggan ▸ Faktur",
+    "route_url": "/odoo/customer-invoices",
+    "required_permissions": [
+     "account.group_account_invoice",
+     "account.group_account_readonly"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Rekam",
+     "Konfirmasi",
+     "Kirim",
+     "Cetak",
+     "Kirim WA",
+     "Bayar",
+     "Cetak Transaksi",
+     "Batalkan Transaksi",
+     "Pratinjau",
+     "Balikkan Entri",
+     "Nota Kredit",
+     "Batalkan Entry",
+     "Batal",
+     "Reset ke Draft",
+     "Kunci",
+     "Minta Pembatalan",
+     "Muat Ulang Data",
+     "Bagi ke Nilai Stok",
+     "Digitalisasi Dokumen"
+    ]
+   },
+   "sale.menu_sale_quotations": {
+    "menu_path": "Penjualan ▸ Order ▸ Penawaran",
+    "route_url": "/odoo/sales",
+    "required_permissions": [
+     "clickerp_roles.group_business_view",
+     "sales_team.group_sale_salesman"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_sales",
+     "clickerp_roles.role_sales_admin",
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Cetak Transaksi",
+     "Batalkan Transaksi",
+     "Buat Faktur",
+     "Kirim",
+     "Kirim Faktur PRO FORMA",
+     "Pelanggan Setuju",
+     "Perlu Direvisi",
+     "Kirim Konfirmasi Order",
+     "Kirim Ulang Konfirmasi",
+     "Minta Penagihan",
+     "Lewati Konfirmasi Order",
+     "Konfirmasi",
+     "Kirim WA",
+     "Ajukan Persetujuan",
+     "Ajukan Termin",
+     "Ajukan Diskon",
+     "Buat Revisi",
+     "Cocokkan PO",
+     "Batalkan Revisi"
+    ]
+   }
+  },
+  "files": {
+   "addons/clickerp_quotation/models/sale_order.py": "bcf93e9e632add26"
   }
  },
  "SLP-L4-01": {

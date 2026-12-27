@@ -1,3 +1,14 @@
+# PR_TERAKHIR — Dua belas panduan terakhir
+
+- **Pusat Panduan (`clickerp_help`)** kini memuat semua 126 kasus. Yang baru: SLP-L3-02, QCK-L3-03, QCK-L4-02, ITM-L4-01 sampai 03, HRG-L3-03, MGT-L4-03, 05, 06, 07, dan 09.
+- **Enam kasus memakai jalan sementara** karena fiturnya belum ada: sewa alat, laporan kalibrasi per nomor seri, kalibrasi ulang alat pelanggan, kunjungan web, pesangon, dan pencatatan pesaing. Batasnya ditulis di awal panduannya, dan statusnya di daftar menjadi `partial`.
+- **Dua judul diganti** supaya sesuai dengan hasilnya: QCK-L3-03 menyebut laporan, bukan sertifikat, dan ITM-L4-03 menyebut halaman web, bukan kata kunci.
+- **Tidak ada perubahan kode atau data.** Hanya isi panduan, daftar kasus, dan catatan.
+- **Hasil tes:** 20 tes `clickerp_help` dan 44 tes alat panduan lulus. Validasi, peninjauan, dan pemeriksaan README bersih.
+- **Dicoba** di salinan data simulasi memakai hak tiap peran; layar utamanya dicocokkan di browser.
+- **Belum diuji:** promo ke nomor WhatsApp sungguhan, dan Lokasi Penyimpanan untuk sewa belum dicoba sampai selesai di layar. Aturan pesangon dan pajaknya perlu diperiksa konsultan.
+- **Pemasangan:** `-u clickerp_help`, lalu mulai ulang server.
+
 # PR_TERAKHIR — Mutu di layar pindai, order terdampak ECO, dan usulan ramalan
 
 - **Pemeriksaan mutu di Barcode (`clickerp_barcode_quality`, baru).** Terpasang sendiri bila Barcode dan Mutu ada. **Validasi** membuka pemeriksaan wajib yang belum diisi, lalu berlanjut sendiri. Karantina dan **Lepas walau gagal** memakai aturan yang sama dengan halaman Mutu.

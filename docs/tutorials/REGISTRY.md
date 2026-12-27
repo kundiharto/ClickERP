@@ -36,13 +36,8 @@ Sumber daftar kasus untuk Pusat Panduan. Satu baris satu kasus; isi lengkapnya d
 | `SLP-L2-01` | Cari alat menurut rentang ukur saat merek tidak disebut | QCK, PUR | variation | `clickerp_pi_capability`, `clickerp_pi_inquiry` | `clickerp_pi_capability.menu_capability_search`, `clickerp_pi_inquiry.menu_pi_workspace` | partial | verified | role_restricted | Instansi hanya menulis spesifikasi, misalnya 0-10 bar, tanpa merek atau tipe. |
 | `SLP-L2-02` | Kontrak kalibrasi tahunan: buat, tagih, dan perpanjang | FIN, QCK | variation | `clickerp_subscriptions`, `sale` | `clickerp_subscriptions.menu_sub_all` | active | verified | role_restricted | Kontrak jasa berkala terlewat ditagih atau habis tanpa ada yang menawarkan perpanjangan. |
 | `SLP-L3-01` | Alat belum ada di daftar produk: Minta Discovery | PUR, QCK | edge_case | `clickerp_pi_inquiry`, `clickerp_pi_sourcing` | `clickerp_pi_inquiry.menu_pi_workspace`, `clickerp_pi_sourcing.menu_pi_discovery` | active | verified | role_restricted | Sales menanyakan barang langka lewat chat dan tidak tahu siapa yang sedang mencarinya. |
+| `SLP-L3-02` | Sewa alat ukur per hari dengan deposit dan jadwal kembali | GDG, QCK, FIN | edge_case | `sale`, `stock`, `account` | `sale.menu_sale_quotations`, `account.menu_action_move_out_invoice_type` | partial | verified | role_restricted | Alat sewaan terlambat kembali dan bentrok dengan jadwal penyewa berikutnya. |
 | `SLP-L4-01` | Prakiraan nilai proyek dari peluang yang belum diputuskan | MGT | control_strategy | `crm` | `crm.crm_menu_forecast`, `crm.menu_crm_opportunities` | active | verified | role_restricted | Proyek besar jatuh di bulan yang sama, tetapi tanggal keputusannya tidak pernah diperbarui sehingga prakiraan meleset. |
-
-### Menunggu fitur
-
-| Kode | Judul | Peran terkait | Kategori | Modul | Menu | Fitur | Tutorial | Akses | Masalah lapangan |
-|---|---|---|---|---|---|---|---|---|---|
-| `SLP-L3-02` | Sewa alat ukur per hari dengan deposit dan jadwal kembali | GDG, QCK, FIN | edge_case | `sale`, `stock` | - | missing | planned | role_restricted | Alat sewaan terlambat kembali dan bentrok dengan jadwal penyewa berikutnya. |
 
 ## Admin Sales & CS
 
@@ -117,14 +112,9 @@ Sumber daftar kasus untuk Pusat Panduan. Satu baris satu kasus; isi lengkapnya d
 | `QCK-L2-01` | Siapkan titik pemeriksaan untuk kategori alat ukur tertentu | GDG, PRD | variation | `clickerp_quality` | `clickerp_quality.menu_quality_point` | active | verified | role_restricted | Tidak semua barang perlu diuji; alat ukur butuh uji ukur bertoleransi, sedangkan aksesori cukup dilihat. |
 | `QCK-L3-01` | Barang impor gagal uji saat diterima: tahan, catat, minta tindakan | GDG, PUR | edge_case | `clickerp_quality`, `stock` | `clickerp_quality.menu_quality_check`, `clickerp_quality.menu_quality_alert`, `stock.in_picking` | partial | verified | role_restricted | Hasil ukur di luar toleransi, tetapi barang tidak boleh tercampur dengan stok siap jual. |
 | `QCK-L3-02` | Satu penerimaan berisi 20 unit berseri dan tiap unit harus diukur | GDG | edge_case | `clickerp_quality`, `stock` | `clickerp_quality.menu_quality_check`, `stock.in_picking` | active | verified | role_restricted | Hasil ukur harus bisa ditelusuri per nomor seri, bukan satu angka untuk seluruh kiriman. |
+| `QCK-L3-03` | Buat laporan hasil kalibrasi per nomor seri untuk pelanggan | ADS, SLB | edge_case | `clickerp_field_service` | `clickerp_field_service.menu_fsm_tasks`, `clickerp_field_service.menu_fsm_wtpl`, `clickerp_field_service.menu_fsm_projects` | partial | verified | role_restricted | Pelanggan minta sertifikat dengan nomor seri, titik ukur, koreksi, dan ketidakpastian untuk audit mereka. |
 | `QCK-L4-01` | Jadwalkan kalibrasi ulang alat standar milik sendiri | PRD, GDG | control_strategy | `clickerp_calibration`, `maintenance` | `clickerp_calibration.menu_standard_equipment`, `clickerp_calibration.menu_calibration_rules`, `maintenance.menu_equipment_form`, `maintenance.menu_m_request_form` | active | verified | all_internal | Alat standar yang lewat jadwal kalibrasi membuat semua hasil uji diragukan. |
-
-### Menunggu fitur
-
-| Kode | Judul | Peran terkait | Kategori | Modul | Menu | Fitur | Tutorial | Akses | Masalah lapangan |
-|---|---|---|---|---|---|---|---|---|---|
-| `QCK-L3-03` | Buat sertifikat hasil kalibrasi per nomor seri untuk pelanggan | ADS, SLB | edge_case | `clickerp_quality`, `clickerp_pi_dossier` | - | missing | planned | role_restricted | Pelanggan minta sertifikat dengan nomor seri, titik ukur, koreksi, dan ketidakpastian untuk audit mereka. |
-| `QCK-L4-02` | Ingatkan pelanggan sebelum kalibrasi tahunan alatnya jatuh tempo | ADS, SLB | control_strategy | `clickerp_marketing_automation`, `stock` | - | missing | planned | role_restricted | Alat yang terjual tahun lalu waktunya dikalibrasi ulang, tetapi tidak ada yang tahu unit mana dan milik siapa. |
+| `QCK-L4-02` | Ingatkan pelanggan sebelum kalibrasi tahunan alatnya jatuh tempo | ADS, SLB | control_strategy | `clickerp_field_service`, `project` | `clickerp_field_service.menu_fsm_tasks`, `clickerp_field_service.menu_fsm_projects` | partial | verified | role_restricted | Alat yang terjual tahun lalu waktunya dikalibrasi ulang, tetapi tidak ada yang tahu unit mana dan milik siapa. |
 
 ## Produksi & Perakitan
 
@@ -155,14 +145,9 @@ Sumber daftar kasus untuk Pusat Panduan. Satu baris satu kasus; isi lengkapnya d
 | `ITM-L3-01` | Satu alat tercatat sebagai dua produk | GDG, PUR | edge_case | `clickerp_product_dedupe` | `clickerp_product_dedupe.menu_products`, `clickerp_product_dedupe.menu_logs` | active | verified | admin_only | Stok terlihat habis padahal tersimpan di produk kembar dengan ejaan berbeda. |
 | `ITM-L3-02` | Halaman produk rusak atau memuat spesifikasi lama | QCK, PUR | edge_case | `clickerp_pi_content`, `clickerp_pi_dossier` | `clickerp_pi_content.menu_pi_product_website`, `clickerp_pi_content.menu_pi_link_check`, `clickerp_pi_content.menu_pi_publication`, `clickerp_pi_dossier.menu_pi_spec_impact` | active | verified | role_restricted | Pelanggan membuka tautan mati atau membaca spesifikasi yang sudah direvisi. |
 | `ITM-L3-03` | Mencabut akses karyawan pada hari terakhirnya | HRG, MGT | edge_case | `hr`, `clickerp_mcp`, `clickerp_studio` | `base.menu_action_res_users`, `clickerp_mcp.menu_connections`, `clickerp_studio.menu_studio_automations` | partial | verified | admin_only | Orangnya sudah keluar, tetapi akun, aplikasi AI, dan otomasi atas namanya belum tentu berhenti. |
-| `ITM-L4-01` | Promo WhatsApp: uji coba, persetujuan orang kedua, lalu kirim | SLB, MGT | control_strategy | `clickerp_wa_marketing`, `clickerp_marketing_automation` | `clickerp_marketing_automation.menu_ma_campaign`, `clickerp_wa_marketing.menu_wa_approval`, `clickerp_wa_marketing.menu_wa_auto_control` | active | planned | admin_only | Salah kirim promo ke ribuan kontak bisa membuat nomor diblokir dan pelanggan kesal. |
-| `ITM-L4-02` | Memeriksa perubahan data yang diusulkan asisten AI | MGT | control_strategy | `clickerp_ai`, `clickerp_ai_native` | `clickerp_ai.menu_ai_log`, `clickerp_ai.menu_ai_actions`, `clickerp_ai.menu_ai_settings` | active | planned | admin_only | Manajemen bertanya data apa yang pernah diubah lewat AI dan siapa yang menyetujuinya. |
-
-### Menunggu fitur
-
-| Kode | Judul | Peran terkait | Kategori | Modul | Menu | Fitur | Tutorial | Akses | Masalah lapangan |
-|---|---|---|---|---|---|---|---|---|---|
-| `ITM-L4-03` | Lihat kata kunci dan kunjungan web yang berujung inquiry | MGT, SLB | control_strategy | `clickerp_pi_analytics`, `clickerp_pi_content` | - | missing | planned | role_restricted | Tim konten tidak tahu artikel mana yang benar-benar mendatangkan permintaan dari mesin pencari. |
+| `ITM-L4-01` | Promo WhatsApp: uji coba, persetujuan orang kedua, lalu kirim | SLB, MGT | control_strategy | `clickerp_wa_marketing`, `clickerp_marketing_automation` | `clickerp_marketing_automation.menu_ma_campaign`, `clickerp_wa_marketing.menu_wa_approval`, `clickerp_wa_marketing.menu_wa_auto_control` | active | verified | admin_only | Salah kirim promo ke ribuan kontak bisa membuat nomor diblokir dan pelanggan kesal. |
+| `ITM-L4-02` | Memeriksa perubahan data yang diusulkan asisten AI | MGT | control_strategy | `clickerp_ai`, `clickerp_ai_native` | `clickerp_ai.menu_ai_log`, `clickerp_ai.menu_ai_actions`, `clickerp_ai.menu_ai_settings` | active | verified | admin_only | Manajemen bertanya data apa yang pernah diubah lewat AI dan siapa yang menyetujuinya. |
+| `ITM-L4-03` | Lihat halaman web mana yang berujung permintaan | MGT, SLB | control_strategy | `website`, `link_tracker`, `crm` | `website.website_visitor_menu`, `crm.menu_crm_opportunities` | partial | verified | role_restricted | Tim konten tidak tahu artikel mana yang benar-benar mendatangkan permintaan dari mesin pencari. |
 
 ## HR & GA
 
@@ -190,17 +175,12 @@ Sumber daftar kasus untuk Pusat Panduan. Satu baris satu kasus; isi lengkapnya d
 | `HRG-L2-13` | Pelamar dinilai dengan kriteria yang sama sampai masuk kerja | MGT, ITM | variation | `clickerp_hcm_recruit`, `clickerp_hcm` | `hr_recruitment.menu_crm_case_categ_all_app`, `clickerp_hcm_recruit.menu_scorecard` | active | verified | role_restricted | Tiap pewawancara menilai dengan ukuran sendiri, dan alasannya tidak tersimpan. |
 | `HRG-L3-01` | Cuti baru disetujui setelah slip gaji disahkan | FIN | edge_case | `clickerp_payroll`, `hr_holidays` | `clickerp_payroll.menu_payroll_dashboard`, `clickerp_payroll.menu_payroll_payslips` | active | verified | role_restricted | Cuti tanpa gaji yang terlambat dicatat membuat slip yang sudah disahkan salah bayar. |
 | `HRG-L3-02` | Gaji terakhir karyawan yang keluar di tengah bulan | FIN, ITM | edge_case | `hr`, `clickerp_payroll`, `clickerp_payroll_id` | `hr.menu_hr_employee_payroll`, `clickerp_payroll.menu_payroll_run_new` | partial | verified | role_restricted | Karyawan keluar tanggal 10, akunnya diarsipkan esok harinya, sementara gaji 7 hari kerjanya masih harus masuk pay run akhir bulan. |
+| `HRG-L3-03` | Pesangon dan bukti potong pajak karyawan yang berhenti | FIN | edge_case | `clickerp_payroll_id`, `account` | `clickerp_payroll_id.menu_tax_recap`, `account.menu_action_move_in_invoice_type` | partial | verified | role_restricted | Karyawan yang berhenti menagih uang pisah dan bukti potong 1721-A1, dan keduanya masih dibuat di luar sistem. |
 | `HRG-L3-04` | Karyawan keluar dengan pekerjaan, aset, dan akun yang beres | ITM, MGT | edge_case | `clickerp_hcm`, `clickerp_ownership` | `clickerp_hcm.menu_offboarding`, `clickerp_hcm.menu_handover` | active | verified | role_restricted | Orangnya sudah keluar, tetapi pekerjaannya tetap atas namanya dan laptopnya belum ada yang menagih. |
 | `HRG-L3-05` | Gaji yang janggal tertahan sebelum sempat dibayar | FIN, MGT | edge_case | `clickerp_hcm_payroll`, `clickerp_payroll` | `clickerp_payroll.menu_payroll_runs`, `clickerp_hcm_payroll.menu_finding`, `clickerp_hcm_payroll.menu_tariff` | active | verified | role_restricted | Rekening baru diganti atau tarifnya masih lama, dan baru ketahuan setelah gajinya terkirim. |
 | `HRG-L3-06` | Komisi penjualan dihitung dari uang yang sudah diterima | FIN, SLB | control_strategy | `clickerp_hcm_commission`, `clickerp_payroll` | `clickerp_hcm_commission.menu_period`, `clickerp_hcm_commission.menu_plan` | active | verified | role_restricted | Komisi dibayar saat pesanan masuk, lalu pelanggannya tidak membayar atau barangnya diretur. |
 | `HRG-L4-01` | Periksa siapa mengubah data gaji lewat Jejak Audit | MGT, FIN | control_strategy | `clickerp_payroll` | `clickerp_payroll.menu_audit_trail` | active | verified | management_only | Angka slip berbeda dari bulan lalu dan tidak ada yang ingat komponen apa yang diubah, oleh siapa, dan kapan. |
 | `HRG-L4-02` | Aturan SDM yang mengikuti kebiasaan tiap perusahaan | MGT, ITM | control_strategy | `clickerp_hcm`, `clickerp_hcm_time` | `clickerp_hcm.menu_policy_setup`, `clickerp_hcm.menu_policy` | active | verified | role_restricted | Dua perusahaan dalam satu grup punya aturan berbeda soal siapa boleh melihat data pribadi dan menyetujui rekening. |
-
-### Menunggu fitur
-
-| Kode | Judul | Peran terkait | Kategori | Modul | Menu | Fitur | Tutorial | Akses | Masalah lapangan |
-|---|---|---|---|---|---|---|---|---|---|
-| `HRG-L3-03` | Pesangon dan bukti potong pajak karyawan yang berhenti | FIN | edge_case | `clickerp_payroll_id` | - | missing | planned | role_restricted | Karyawan yang berhenti menagih uang pisah dan bukti potong 1721-A1, dan keduanya masih dibuat di luar sistem. |
 
 ## Manajer & Direksi
 
@@ -213,18 +193,13 @@ Sumber daftar kasus untuk Pusat Panduan. Satu baris satu kasus; isi lengkapnya d
 | `MGT-L3-01` | Karyawan keberatan karena pekerjaannya dihitung terlambat | HRG | edge_case | `clickerp_performance` | `clickerp_performance.menu_my`, `clickerp_performance.menu_work_adjustment` | active | verified | all_internal | Pekerjaan lewat target karena menunggu pemasok, tetapi nilai karyawannya yang turun. |
 | `MGT-L4-01` | Atur standar termin, DP, dan siapa yang boleh menyetujui | FIN, SLB | control_strategy | `clickerp_sale_control`, `clickerp_approvals` | `clickerp_sale_control.menu_control`, `clickerp_sale_control.menu_exception` | active | verified | management_only | Setiap sales memberi syarat pembayaran sendiri, sehingga risiko piutang tidak terkendali. |
 | `MGT-L4-02` | Pelanggan masih menunggak tetapi minta penawaran baru | SLB, FIN | control_strategy | `clickerp_roles`, `clickerp_sale_control`, `clickerp_account_followup` | `clickerp_insights.menu_inbox`, `crm.res_partner_menu_customer`, `clickerp_sale_control.menu_exception` | partial | verified | management_only | Pesanan baru dilepas ke pelanggan yang tagihan lamanya sudah lewat jatuh tempo. |
-| `MGT-L4-03` | Target, scorecard, dan kunci laporan penjualan bulanan | SLB, SLP | control_strategy | `clickerp_sales_marketing_report` | `clickerp_sales_marketing_report.menu_target`, `clickerp_sales_marketing_report.menu_team`, `clickerp_sales_marketing_report.menu_user`, `clickerp_sales_marketing_report.menu_report` | active | planned | management_only | Angka bulan lalu berubah saat rapat karena laporannya tidak pernah dikunci. |
+| `MGT-L4-03` | Target, scorecard, dan kunci laporan penjualan bulanan | SLB, SLP | control_strategy | `clickerp_sales_marketing_report` | `clickerp_sales_marketing_report.menu_target`, `clickerp_sales_marketing_report.menu_team`, `clickerp_sales_marketing_report.menu_user`, `clickerp_sales_marketing_report.menu_report` | active | verified | management_only | Angka bulan lalu berubah saat rapat karena laporannya tidak pernah dikunci. |
 | `MGT-L4-04` | Pembelian di atas batas nilai wajib disetujui dulu | PUR, ITM | control_strategy | `clickerp_approvals`, `purchase`, `clickerp_roles` | `clickerp_approvals.menu_gate`, `clickerp_approvals.menu_category`, `clickerp_approvals.menu_review` | partial | verified | management_only | Order pembelian besar terlanjur dikonfirmasi sebelum manajemen melihat nilainya. |
-| `MGT-L4-05` | Mencari bagian mana yang membuat pesanan tersendat | HRG, PUR, SLB | control_strategy | `clickerp_performance` | `clickerp_performance.menu_team_radar`, `clickerp_performance.menu_org_processes`, `clickerp_performance.menu_team_workload` | active | planned | management_only | Semua merasa sibuk, tetapi tidak jelas apakah masalahnya beban, proses, atau menunggu pihak lain. |
-| `MGT-L4-06` | Mengunci nilai kinerja bulanan supaya tidak berubah lagi | HRG | control_strategy | `clickerp_performance`, `clickerp_appraisals` | `clickerp_performance.menu_config_period`, `clickerp_performance.menu_work_adjustment` | active | planned | management_only | Nilai yang dipakai untuk bonus masih bisa bergeser karena koreksi datang setelah dibahas. |
-| `MGT-L4-07` | Membuat aturan peringatan sendiri dan mengujinya dulu | ITM, HRG | control_strategy | `clickerp_insights` | `clickerp_insights.menu_rules`, `clickerp_insights.menu_inbox` | active | planned | role_restricted | Manajer ingin diingatkan pada kondisi khusus timnya, tetapi takut aturannya membanjiri orang dengan pesan. |
+| `MGT-L4-05` | Mencari bagian mana yang membuat pesanan tersendat | HRG, PUR, SLB | control_strategy | `clickerp_performance` | `clickerp_performance.menu_team_radar`, `clickerp_performance.menu_org_processes`, `clickerp_performance.menu_team_workload` | active | verified | management_only | Semua merasa sibuk, tetapi tidak jelas apakah masalahnya beban, proses, atau menunggu pihak lain. |
+| `MGT-L4-06` | Mengunci nilai kinerja bulanan supaya tidak berubah lagi | HRG | control_strategy | `clickerp_performance`, `clickerp_appraisals` | `clickerp_performance.menu_config_period`, `clickerp_performance.menu_work_adjustment` | active | verified | management_only | Nilai yang dipakai untuk bonus masih bisa bergeser karena koreksi datang setelah dibahas. |
+| `MGT-L4-07` | Membuat aturan peringatan sendiri dan mengujinya dulu | ITM, HRG | control_strategy | `clickerp_insights` | `clickerp_insights.menu_rules`, `clickerp_insights.menu_inbox` | active | verified | role_restricted | Manajer ingin diingatkan pada kondisi khusus timnya, tetapi takut aturannya membanjiri orang dengan pesan. |
 | `MGT-L4-08` | Hitung komisi sales dari faktur yang sudah lunas | SLB, HRG, FIN | control_strategy | `clickerp_hcm_commission`, `clickerp_payroll` | `clickerp_hcm_commission.menu_plan`, `clickerp_hcm_commission.menu_period`, `clickerp_hcm_commission.menu_split` | active | verified | management_only | Komisi dihitung di lembar kerja terpisah dan diperdebatkan setiap akhir bulan. |
-
-### Menunggu fitur
-
-| Kode | Judul | Peran terkait | Kategori | Modul | Menu | Fitur | Tutorial | Akses | Masalah lapangan |
-|---|---|---|---|---|---|---|---|---|---|
-| `MGT-L4-09` | Catat pesaing yang memenangkan penawaran kita | SLB, SLP | control_strategy | `crm`, `sale`, `clickerp_sales_marketing_report` | - | missing | planned | management_only | Penawaran kalah berulang kali, tetapi tidak diketahui kalah dari siapa dan karena harga atau waktu. |
+| `MGT-L4-09` | Catat pesaing yang memenangkan penawaran kita | SLB, SLP | control_strategy | `crm`, `sale`, `clickerp_quotation`, `clickerp_sales_marketing_report` | `clickerp_sales_marketing_report.menu_team`, `crm.menu_crm_opportunities` | partial | verified | management_only | Penawaran kalah berulang kali, tetapi tidak diketahui kalah dari siapa dan karena harga atau waktu. |
 
 ## Lintas Peran
 

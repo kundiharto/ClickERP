@@ -701,6 +701,13 @@
     "url": "https://kundiharto.github.io/ClickERP/aplikasi/perekrutan/"
    }
   },
+  "link_tracker": {
+   "name": "Pelacak Link",
+   "chapter": {
+    "title": "Website dan pelacak tautan",
+    "url": "https://kundiharto.github.io/ClickERP/aplikasi/website/"
+   }
+  },
   "maintenance": {
    "name": "Maintenance",
    "chapter": {
@@ -713,6 +720,13 @@
    "chapter": {
     "title": "Manufaktur",
     "url": "https://kundiharto.github.io/ClickERP/aplikasi/manufaktur/"
+   }
+  },
+  "project": {
+   "name": "Project",
+   "chapter": {
+    "title": "Proyek dan daftar tugas",
+    "url": "https://kundiharto.github.io/ClickERP/aplikasi/proyek/"
    }
   },
   "purchase": {
@@ -744,6 +758,13 @@
    "chapter": {
     "title": "Inventaris",
     "url": "https://kundiharto.github.io/ClickERP/aplikasi/inventaris/"
+   }
+  },
+  "website": {
+   "name": "Website",
+   "chapter": {
+    "title": "Website dan pelacak tautan",
+    "url": "https://kundiharto.github.io/ClickERP/aplikasi/website/"
    }
   }
  },
@@ -1897,7 +1918,7 @@
   {
    "id": "SLP-L3-02",
    "title": "Sewa alat ukur per hari dengan deposit dan jadwal kembali",
-   "summary": "Alat sewaan terlambat kembali dan bentrok dengan jadwal penyewa berikutnya.",
+   "summary": "Sewakan alat dengan penawaran dan dua perpindahan stok, supaya tanggal kembalinya terlihat dan depositnya tidak dihitung sebagai penjualan.",
    "problem": "Alat sewaan terlambat kembali dan bentrok dengan jadwal penyewa berikutnya.",
    "primary_role": "sales-proyek",
    "related_roles": [
@@ -1910,33 +1931,61 @@
    "category": "edge_case",
    "modules": [
     "sale",
-    "stock"
+    "stock",
+    "account"
    ],
-   "tags": [],
+   "tags": [
+    "sewa",
+    "deposit",
+    "jadwal kembali",
+    "stok"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_accountant",
-    "clickerp_roles.role_finance_manager",
-    "clickerp_roles.role_production",
-    "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_sales",
-    "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service",
-    "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply_manager",
-    "clickerp_roles.role_warehouse"
+    "sales_team.group_sale_salesman"
    ],
-   "status": "planned",
-   "feature_status": "missing",
-   "availability": "gap_waiting_feature",
-   "review_state": null,
+   "status": "verified",
+   "feature_status": "partial",
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
-   "menu_paths": [],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "slp l3 02 sewa alat ukur per hari dengan deposit dan jadwal kembali sewaan terlambat bentrok penyewa berikutnya sales proyek instansi gudang logistik teknisi qc kalibrasi finance ar ap tax sale stock inventaris"
+   "sandbox_anchor": "Belum ada alat sewa di data latihan. Buat jasa dan lokasinya lebih dulu.",
+   "last_verified_at": "2026-12-27",
+   "menu_paths": [
+    "Penjualan ▸ Order ▸ Penawaran",
+    "Keuangan & Akuntansi ▸ Pelanggan ▸ Faktur"
+   ],
+   "deep_links": [
+    {
+     "label": "Buka Penawaran",
+     "url": "/odoo/sales",
+     "required_permissions": [
+      "clickerp_roles.group_business_view",
+      "sales_team.group_sale_salesman"
+     ],
+     "menu_xmlid": "sale.menu_sale_quotations",
+     "action_xmlid": "sale.action_quotations_with_onboarding"
+    },
+    {
+     "label": "Buka Faktur",
+     "url": "/odoo/customer-invoices",
+     "required_permissions": [
+      "account.group_account_invoice",
+      "account.group_account_readonly"
+     ],
+     "menu_xmlid": "account.menu_action_move_out_invoice_type",
+     "action_xmlid": "account.action_move_out_invoice"
+    }
+   ],
+   "friction": {
+    "friction_level": "high_friction",
+    "current_step_count": 8,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-RNT-01"
+    ]
+   },
+   "searchable_text": "slp l3 02 sewa alat ukur per hari dengan deposit dan jadwal kembali sewaan terlambat bentrok penyewa berikutnya sewakan penawaran dua perpindahan stok supaya tanggal kembalinya terlihat depositnya tidak dihitung sebagai penjualan sales proyek instansi gudang logistik teknisi qc kalibrasi finance ar ap tax order keuangan akuntansi pelanggan faktur sale stock account inventaris penagihan peran tugasnya di alur ini membuat memeriksa tanggalnya menagih alatnya mengeluarkan menerimanya sebelum berangkat sesudah mengembalikan setelah diperiksa dipakai saat ingin menyewa bukan membelinya hasil akhirnya tepat waktu sewanya tertagih dikembalikan clickerp belum punya modul panduan memakai biasa ada kalender harus anda periksa sendiri sebuah kontraktor ketebalan selama lima tiga padahal sudah dijanjikan ke lain juga terlanjur dicatat 1 data latihan kerjakan dulu persiapan sekali saja bagian 4 2 buat untuk satu jasa 5 3 keluar lalu coba kedua yang bertabrakan lihat prakiraan stoknya menjadi minus administrator menyalakan lokasi penyimpanan konfigurasi pengaturan tanpa menu antar satuan kena pajak akun titipan dipilih manajer internal bernama disewa luar utama disewakan dibuat produk tersendiri terpisah dari unit dijual setiap buka forecasted pada diminta bila hasilnya nol atau isi sejumlah tulis nomor seri denda catatannya disetujui klik konfirmasi fakturnya estafet beri tahu pesanan nama surat jalan operasi transfer pertama kebalikannya terjadwal keduanya itu foto lampirkan memvalidasinya diserahkan 6 hubungi sehari diperpanjang tambah harinya minta menggeser 7 validasi kirim pemeriksaan jumlah 8 nota kredit hanya baris catat pengembaliannya kerusakan ditagih jangan dipotong diam adalah utang kepada karena akunnya ikut menaikkan bersamaan ditahan tetap bisa dikonfirmasi walau masih dipinjam milik perusahaan nilainya persediaan tetapi boleh pembeli pengingat otomatis lewat pagi alurnya baru dicoba contoh mulailah semuanya terjadi penyebab dilakukan dinyalakan menyalakannya sama tawarkan pengganti mengonfirmasi geser kabari masuk memperbaiki jasanya mengoreksi rusak simpan fotonya perbaikan tagih sesuai perjanjian mana pun tercatat"
   },
   {
    "id": "SLP-L4-01",
@@ -4776,8 +4825,8 @@
   },
   {
    "id": "QCK-L3-03",
-   "title": "Buat sertifikat hasil kalibrasi per nomor seri untuk pelanggan",
-   "summary": "Pelanggan minta sertifikat dengan nomor seri, titik ukur, koreksi, dan ketidakpastian untuk audit mereka.",
+   "title": "Buat laporan hasil kalibrasi per nomor seri untuk pelanggan",
+   "summary": "Isi hasil ukur satu tugas untuk satu nomor seri, lalu kirim laporan PDF yang isinya terkunci.",
    "problem": "Pelanggan minta sertifikat dengan nomor seri, titik ukur, koreksi, dan ketidakpastian untuk audit mereka.",
    "primary_role": "teknisi-qc",
    "related_roles": [
@@ -4788,31 +4837,69 @@
    "level": "L3",
    "category": "edge_case",
    "modules": [
-    "clickerp_quality",
-    "clickerp_pi_dossier"
+    "clickerp_field_service"
    ],
-   "tags": [],
+   "tags": [
+    "kalibrasi",
+    "laporan",
+    "nomor seri",
+    "ketidakpastian",
+    "titik ukur"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_production",
-    "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_sales",
-    "clickerp_roles.role_sales_admin",
-    "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service",
-    "clickerp_roles.role_service_manager"
+    "project.group_project_user"
    ],
-   "status": "planned",
-   "feature_status": "missing",
-   "availability": "gap_waiting_feature",
-   "review_state": null,
+   "status": "verified",
+   "feature_status": "partial",
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
-   "menu_paths": [],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "qck l3 03 buat sertifikat hasil kalibrasi per nomor seri untuk pelanggan minta dengan titik ukur koreksi dan ketidakpastian audit mereka teknisi qc admin sales cs b2b industri clickerp quality pi dossier mutu product intelligence 360"
+   "sandbox_anchor": "Belum ada templat kalibrasi di data latihan. Manajer Layanan membuatnya lebih dulu.",
+   "last_verified_at": "2026-12-27",
+   "menu_paths": [
+    "Layanan Lapangan ▸ Tugas",
+    "Layanan Lapangan ▸ Konfigurasi ▸ Templat Lembar Kerja",
+    "Layanan Lapangan ▸ Konfigurasi ▸ Proyek"
+   ],
+   "deep_links": [
+    {
+     "label": "Buka Tugas",
+     "url": "/odoo/action-clickerp_field_service.action_fsm_task",
+     "required_permissions": [
+      "project.group_project_user"
+     ],
+     "menu_xmlid": "clickerp_field_service.menu_fsm_root",
+     "action_xmlid": "clickerp_field_service.action_fsm_task"
+    },
+    {
+     "label": "Buka Templat Lembar Kerja",
+     "url": "/odoo/action-clickerp_field_service.action_wtpl",
+     "required_permissions": [
+      "project.group_project_manager"
+     ],
+     "menu_xmlid": "clickerp_field_service.menu_fsm_wtpl",
+     "action_xmlid": "clickerp_field_service.action_wtpl"
+    },
+    {
+     "label": "Buka Proyek",
+     "url": "/odoo/action-clickerp_field_service.action_fsm_project",
+     "required_permissions": [
+      "project.group_project_manager"
+     ],
+     "menu_xmlid": "clickerp_field_service.menu_fsm_projects",
+     "action_xmlid": "clickerp_field_service.action_fsm_project"
+    }
+   ],
+   "friction": {
+    "friction_level": "moderate",
+    "current_step_count": 6,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-KAL-02"
+    ]
+   },
+   "searchable_text": "qck l3 03 buat laporan hasil kalibrasi per nomor seri untuk pelanggan minta sertifikat dengan titik ukur koreksi dan ketidakpastian audit mereka isi satu tugas lalu kirim pdf yang isinya terkunci teknisi qc admin sales cs b2b industri layanan lapangan konfigurasi templat lembar kerja proyek clickerp field service peran tugasnya di alur ini manajer menyiapkan isian kalibrasinya mengisi menyelesaikannya penjualan mengirim laporannya ke menjelaskan jenis dokumen diterima dipakai saat meminta setiap unit akhirnya tidak bisa diubah lagi hasilnya berjudul bukan dari laboratorium terakreditasi bila auditor mensyaratkan alatnya lampirkan aslinya membeli enam termometer akan diaudit minggu depan tersedia hanya berisi alat tanpa nama pemeriksanya 1 sebagai tiga 2 karangan 3 coba klik tandai selesai wajib masih kosong perhatikan pesannya persiapan sekali saja oleh buka suhu ruang standar centang pada harus ada memakai itu permintaan pastikan standarnya berlaku mutu kontrol lihat panduan jadwal help l4 01 tulis serinya judul pilih pelanggannya kerjanya isiannya muncul sendiri 4 orang lain membaca ulang angkanya sebelum diselesaikan 5 cetak estafet siap dikirim sebutkan jumlah unitnya supaya berkasnya dicocokkan 6 cocokkan surat jalan setelah selalu sama berarti diduplikat kembali dibuat tiket terlampir diketik otomatis stok atau dihitung sistem berasal perhitungan mengerjakan adalah akun akses templatnya terjadi penyebab dilakukan menu anda agen administrator menambahkan proyeknya disebut jangan nol melewatinya angka salah sudah baru bahwa lama diganti menolak diminta sertifikatnya tanggal pengukuran punya tahu dokumennya"
   },
   {
    "id": "QCK-L4-01",
@@ -4900,7 +4987,7 @@
   {
    "id": "QCK-L4-02",
    "title": "Ingatkan pelanggan sebelum kalibrasi tahunan alatnya jatuh tempo",
-   "summary": "Alat yang terjual tahun lalu waktunya dikalibrasi ulang, tetapi tidak ada yang tahu unit mana dan milik siapa.",
+   "summary": "Buat satu tugas kalibrasi ulang untuk setiap unit, supaya pelanggan dihubungi sebelum jatuh tempo.",
    "problem": "Alat yang terjual tahun lalu waktunya dikalibrasi ulang, tetapi tidak ada yang tahu unit mana dan milik siapa.",
    "primary_role": "teknisi-qc",
    "related_roles": [
@@ -4911,31 +4998,59 @@
    "level": "L4",
    "category": "control_strategy",
    "modules": [
-    "clickerp_marketing_automation",
-    "stock"
+    "clickerp_field_service",
+    "project"
    ],
-   "tags": [],
+   "tags": [
+    "kalibrasi ulang",
+    "jatuh tempo",
+    "pengingat",
+    "pelanggan"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_production",
-    "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_sales",
-    "clickerp_roles.role_sales_admin",
-    "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service",
-    "clickerp_roles.role_service_manager"
+    "project.group_project_user"
    ],
-   "status": "planned",
-   "feature_status": "missing",
-   "availability": "gap_waiting_feature",
-   "review_state": null,
+   "status": "verified",
+   "feature_status": "partial",
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
-   "menu_paths": [],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "qck l4 02 ingatkan pelanggan sebelum kalibrasi tahunan alatnya jatuh tempo alat yang terjual tahun lalu waktunya dikalibrasi ulang tetapi tidak ada tahu unit mana dan milik siapa teknisi qc admin sales cs b2b industri clickerp marketing automation stock otomasi pemasaran inventaris"
+   "sandbox_anchor": "Belum ada daftar unit pelanggan di data latihan. Buat satu tugas untuk mencobanya.",
+   "last_verified_at": "2026-12-27",
+   "menu_paths": [
+    "Layanan Lapangan ▸ Tugas",
+    "Layanan Lapangan ▸ Konfigurasi ▸ Proyek"
+   ],
+   "deep_links": [
+    {
+     "label": "Buka Tugas",
+     "url": "/odoo/action-clickerp_field_service.action_fsm_task",
+     "required_permissions": [
+      "project.group_project_user"
+     ],
+     "menu_xmlid": "clickerp_field_service.menu_fsm_root",
+     "action_xmlid": "clickerp_field_service.action_fsm_task"
+    },
+    {
+     "label": "Buka Proyek",
+     "url": "/odoo/action-clickerp_field_service.action_fsm_project",
+     "required_permissions": [
+      "project.group_project_manager"
+     ],
+     "menu_xmlid": "clickerp_field_service.menu_fsm_projects",
+     "action_xmlid": "clickerp_field_service.action_fsm_project"
+    }
+   ],
+   "friction": {
+    "friction_level": "high_friction",
+    "current_step_count": 8,
+    "automation_potential": "full_with_permission",
+    "friction_refs": [
+     "FRIC-KAL-01"
+    ]
+   },
+   "searchable_text": "qck l4 02 ingatkan pelanggan sebelum kalibrasi tahunan alatnya jatuh tempo alat yang terjual tahun lalu waktunya dikalibrasi ulang tetapi tidak ada tahu unit mana dan milik siapa buat satu tugas untuk setiap supaya dihubungi teknisi qc admin sales cs b2b industri pengingat layanan lapangan konfigurasi proyek clickerp field service project peran tugasnya di alur ini membuat manajer menyiapkan proyeknya memeriksa daftar bulan depan penjualan menghubungi penawaran kalibrasinya dipakai saat selesai atau dikirim perlu lagi hasil akhirnya punya tanggal petugas mengingatnya belum terisi sendiri dari pengiriman panduan memakai tetap oleh orang sebuah rumah sakit membeli empat ukur tahunannya mereka jasa lain 1 buka 2 isi batas waktu besok petugasnya anda 3 pekerjaan saya muncul kelompok tujuh hari ke cukup sekali mengalibrasi baru itu tulis nomor serinya judul pilih pelanggannya temponya masih sebenarnya 4 dengan akan ia harus akses 5 awal dalam tampilan kalender periksa jumlah estafet serahkan lengkap 6 hubungi gabungkan semua sama pesan 7 penawarannya bila setuju rutin tawarkan kontrak help slp l2 8 setelah tandai ulangi langkah sudah terlanjur susun daftarnya excel catatan impor kolomnya pindah terdekat tanggalnya mendekat otomatis sistem hanya mengingatkan kalau beberapa digabung salah satunya pasti terlewat seri diketik diambil stok cocokkan label selesainya berikutnya karena selalu diulang kampanye kurang cocok mengikuti kontak sehingga dihitung terjadi penyebab dilakukan keluar atas nama lama mengganti terbuka dua kali dikabarkan kelompokkan menurut terlalu panjang tercatat tanyakan batalkan gagal pada baris berbeda samakan namanya saja diketahui dicatat minta foto diserahkan habis"
   },
   {
    "id": "PRD-L1-01",
@@ -6133,7 +6248,7 @@
   {
    "id": "ITM-L4-01",
    "title": "Promo WhatsApp: uji coba, persetujuan orang kedua, lalu kirim",
-   "summary": "Salah kirim promo ke ribuan kontak bisa membuat nomor diblokir dan pelanggan kesal.",
+   "summary": "Siapkan promo dalam mode Uji Coba, minta orang kedua menyetujuinya, lalu kirim bertahap.",
    "problem": "Salah kirim promo ke ribuan kontak bisa membuat nomor diblokir dan pelanggan kesal.",
    "primary_role": "it-markom",
    "related_roles": [
@@ -6147,39 +6262,70 @@
     "clickerp_wa_marketing",
     "clickerp_marketing_automation"
    ],
-   "tags": [],
+   "tags": [
+    "promo",
+    "whatsapp",
+    "kampanye",
+    "persetujuan",
+    "uji coba"
+   ],
    "visibility": "admin_only",
    "required_permissions": [
-    "clickerp_roles.role_admin",
-    "clickerp_roles.role_director",
-    "clickerp_roles.role_finance_manager",
-    "clickerp_roles.role_hr_manager",
-    "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_sales",
-    "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply_manager"
+    "clickerp_wa_hub.group_wa_manager"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "active",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Belum ada kampanye di data latihan. Muat templat Promosi untuk mencobanya.",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Otomasi Pemasaran ▸ Kampanye",
     "WhatsApp ▸ Persetujuan Promosi",
     "WhatsApp ▸ Kendali Kirim Otomatis"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "itm l4 01 promo whatsapp uji coba persetujuan orang kedua lalu kirim salah ke ribuan kontak bisa membuat nomor diblokir dan pelanggan kesal it digital markom sales b2b industri manajer direksi otomasi pemasaran kampanye promosi kendali otomatis clickerp wa marketing automation di"
+   "deep_links": [
+    {
+     "label": "Buka Kampanye",
+     "url": "/odoo/action-clickerp_marketing_automation.action_campaign",
+     "required_permissions": [
+      "clickerp_marketing_automation.group_marketing_automation_user"
+     ],
+     "menu_xmlid": "clickerp_marketing_automation.menu_ma_campaign",
+     "action_xmlid": "clickerp_marketing_automation.action_campaign"
+    },
+    {
+     "label": "Buka Persetujuan Promosi",
+     "url": "/odoo/action-clickerp_wa_marketing.action_wa_approval",
+     "required_permissions": [
+      "clickerp_wa_hub.group_wa_manager"
+     ],
+     "menu_xmlid": "clickerp_wa_marketing.menu_wa_approval",
+     "action_xmlid": "clickerp_wa_marketing.action_wa_approval"
+    },
+    {
+     "label": "Buka Kendali Kirim Otomatis",
+     "url": "/odoo/action-clickerp_wa_marketing.action_wa_auto_control",
+     "required_permissions": [
+      "clickerp_wa_hub.group_wa_manager"
+     ],
+     "menu_xmlid": "clickerp_wa_marketing.menu_wa_auto_control",
+     "action_xmlid": "clickerp_wa_marketing.action_wa_auto_control"
+    }
+   ],
+   "friction": {
+    "friction_level": "smooth",
+    "current_step_count": 8,
+    "automation_potential": "partial",
+    "friction_refs": []
+   },
+   "searchable_text": "itm l4 01 promo whatsapp uji coba persetujuan orang kedua lalu kirim salah ke ribuan kontak bisa membuat nomor diblokir dan pelanggan kesal siapkan dalam mode minta menyetujuinya bertahap it digital markom sales b2b industri manajer direksi kampanye otomasi pemasaran promosi kendali otomatis clickerp wa marketing automation di peran tugasnya alur ini menyusun mengujinya menjalankannya pengelola lain memeriksa isi penerima menyetujui menjawab balasan yang masuk menentukan tujuan siapa tidak boleh dikirimi dipakai saat akan dikirim banyak sekaligus hasil akhirnya terkirim benar setelah diperiksa penolakannya sudah dicoba data latihan pengiriman sungguhan belum pernah pertama sebaiknya untuk sedikit akhir tahun seluruh termasuk pemasok sedang mengajukan keluhan puluhan memblokir nomornya besoknya penjualan itu mengirim pesan 1 buka klik muat templat pilih 2 ubah pesannya saringan penerimanya baca kotak kuning menyebut kekurangannya 3 biarkan kampanyenya nyalakan pengirimannya daftar syarat terpenuhi persempit keluarkan karyawan punya cocokkan jumlahnya dengan perkiraan anda ganti bagian tulis nama perusahaan masa berlaku cara berhenti menerima 4 jalankan ada keluar periksa beberapa peserta mereka terima 5 penanggung jawab aktifkan bila kurang sistem menyebutkannya satu per estafet kini berstatus menunggu muncul sampaikan jumlah tanggal kirimnya 6 pengirimnya setujui atau kembalikan 7 mulai hari selesainya karena dibagi 8 jam pantau hentikan beri tahu promonya sebelum supaya langsung dijawab semua dari diaktifkan hanya mengaktifkannya jawabnya diganti kembali disetujui pengecualiannya tunjuk pemeriksaannya nyata mengubah pengirim membatalkan harus diminta lagi batas harian lewat biasa sisanya berikutnya lima kegagalan beruntun menghentikan tanda sambungannya bermasalah berisiko massal walau batasnya dipatuhi terjadi penyebab dilakukan pengaktifan ditolak sambungan omnicrm tersambung pasangan akunnya selesaikan dulu izin memberi pada khusus bukan layanan isinya saringannya terlalu luas antrean dibatalkan tetapi ditarik melapor kabari kanal akal memuat tulisan tertinggal"
   },
   {
    "id": "ITM-L4-02",
    "title": "Memeriksa perubahan data yang diusulkan asisten AI",
-   "summary": "Manajemen bertanya data apa yang pernah diubah lewat AI dan siapa yang menyetujuinya.",
+   "summary": "Baca data apa saja yang berubah lewat AI, siapa yang menyetujuinya, dan batalkan yang salah.",
    "problem": "Manajemen bertanya data apa yang pernah diubah lewat AI dan siapa yang menyetujuinya.",
    "primary_role": "it-markom",
    "related_roles": [
@@ -6192,38 +6338,451 @@
     "clickerp_ai",
     "clickerp_ai_native"
    ],
-   "tags": [],
+   "tags": [
+    "ai",
+    "log audit",
+    "usulan",
+    "persetujuan",
+    "agen"
+   ],
    "visibility": "admin_only",
    "required_permissions": [
-    "clickerp_roles.role_admin",
-    "clickerp_roles.role_director",
-    "clickerp_roles.role_finance_manager",
-    "clickerp_roles.role_hr_manager",
-    "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply_manager"
+    "base.group_system"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "active",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Log berisi percakapan contoh. Setujui satu usulan kecil bila belum ada perubahan data.",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "AI ▸ Log Audit",
     "AI ▸ Usulan Tindakan",
-    "AI ▸ Pengaturan"
+    "AI ▸ Paket Tindakan",
+    "AI ▸ Kebijakan Agen"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "itm l4 02 memeriksa perubahan data yang diusulkan asisten ai manajemen bertanya apa pernah diubah lewat dan siapa menyetujuinya it digital markom manajer direksi log audit usulan tindakan pengaturan clickerp native inti analitik prakiraan agen"
+   "deep_links": [
+    {
+     "label": "Buka Log Audit",
+     "url": "/odoo/action-clickerp_ai.action_ai_log",
+     "required_permissions": [
+      "account.group_account_basic",
+      "account.group_account_invoice",
+      "account.group_account_manager",
+      "account.group_account_readonly",
+      "account.group_account_user",
+      "analytic.group_analytic_accounting",
+      "base.default_user_group",
+      "base.group_erp_manager",
+      "base.group_partner_manager",
+      "base.group_system",
+      "base.group_user",
+      "clickerp_address.group_address_admin",
+      "clickerp_appraisals.group_appraisal_manager",
+      "clickerp_appraisals.group_appraisal_user",
+      "clickerp_barcode.group_barcode_manager",
+      "clickerp_barcode.group_barcode_user",
+      "clickerp_help.group_help_manager",
+      "clickerp_insights.group_insight_admin",
+      "clickerp_insights.group_insight_org",
+      "clickerp_insights.group_insight_rule",
+      "clickerp_l10n_id_tax.group_tax_manager",
+      "clickerp_l10n_id_tax.group_tax_user",
+      "clickerp_marketing_automation.group_marketing_automation_manager",
+      "clickerp_marketing_automation.group_marketing_automation_user",
+      "clickerp_mcp.group_mcp_user",
+      "clickerp_partner_dedupe.group_partner_dedupe_manager",
+      "clickerp_payroll.group_payroll_manager",
+      "clickerp_payroll.group_payroll_user",
+      "clickerp_performance.group_kpi_adjustments",
+      "clickerp_performance.group_kpi_admin",
+      "clickerp_performance.group_kpi_calendars",
+      "clickerp_performance.group_kpi_capacity",
+      "clickerp_performance.group_kpi_org",
+      "clickerp_performance.group_kpi_policies",
+      "clickerp_performance.group_kpi_reviews",
+      "clickerp_performance.group_kpi_targets",
+      "clickerp_performance.group_kpi_team",
+      "clickerp_pi_content.group_pi_content_manager",
+      "clickerp_pi_core.group_pi_content",
+      "clickerp_pi_core.group_pi_cost",
+      "clickerp_pi_core.group_pi_create_product",
+      "clickerp_pi_core.group_pi_creative",
+      "clickerp_pi_core.group_pi_finance",
+      "clickerp_pi_core.group_pi_governance_admin",
+      "clickerp_pi_core.group_pi_override_approver",
+      "clickerp_pi_core.group_pi_pricing_approver",
+      "clickerp_pi_core.group_pi_product_admin",
+      "clickerp_pi_core.group_pi_purchasing",
+      "clickerp_pi_core.group_pi_sales",
+      "clickerp_pi_core.group_pi_technical",
+      "clickerp_pi_core.group_pi_user",
+      "clickerp_pi_creative.group_pi_creative_manager",
+      "clickerp_pi_measure.group_pi_self_verify",
+      "clickerp_pi_pricing.group_discount_approver",
+      "clickerp_product_dedupe.group_product_dedupe_manager",
+      "clickerp_quality.group_quality_manager",
+      "clickerp_quality.group_quality_user",
+      "clickerp_quotation.group_pick_salesperson",
+      "clickerp_roles.group_business_view",
+      "clickerp_roles.group_employee_self",
+      "clickerp_roles.group_expense_supervisor",
+      "clickerp_roles.group_sale_edit_all",
+      "clickerp_roles.role_accountant",
+      "clickerp_roles.role_admin",
+      "clickerp_roles.role_director",
+      "clickerp_roles.role_finance_manager",
+      "clickerp_roles.role_hr",
+      "clickerp_roles.role_hr_manager",
+      "clickerp_roles.role_production",
+      "clickerp_roles.role_production_manager",
+      "clickerp_roles.role_sales",
+      "clickerp_roles.role_sales_admin",
+      "clickerp_roles.role_sales_manager",
+      "clickerp_roles.role_service",
+      "clickerp_roles.role_service_manager",
+      "clickerp_roles.role_supply",
+      "clickerp_roles.role_supply_manager",
+      "clickerp_roles.role_warehouse",
+      "clickerp_sale_control.group_terms_approver",
+      "clickerp_sales_marketing_report.group_admin",
+      "clickerp_sales_marketing_report.group_export",
+      "clickerp_sales_marketing_report.group_lock",
+      "clickerp_sales_marketing_report.group_org",
+      "clickerp_sales_marketing_report.group_self",
+      "clickerp_sales_marketing_report.group_targets",
+      "clickerp_smartfill.group_smartfill_manager",
+      "clickerp_subscriptions.group_subscription_manager",
+      "clickerp_subscriptions.group_subscription_user",
+      "clickerp_wa_hub.group_cs_summary",
+      "clickerp_wa_hub.group_wa_delete_dispatch_log",
+      "clickerp_wa_hub.group_wa_manager",
+      "hr.group_hr_manager",
+      "hr.group_hr_user",
+      "hr_attendance.group_hr_attendance_manager",
+      "hr_attendance.group_hr_attendance_own",
+      "hr_attendance.group_hr_attendance_user",
+      "hr_expense.group_hr_expense_manager",
+      "hr_expense.group_hr_expense_team_approver",
+      "hr_expense.group_hr_expense_user",
+      "hr_holidays.group_hr_holidays_employee",
+      "hr_holidays.group_hr_holidays_manager",
+      "hr_holidays.group_hr_holidays_responsible",
+      "hr_holidays.group_hr_holidays_user",
+      "hr_recruitment.group_hr_recruitment_interviewer",
+      "hr_recruitment.group_hr_recruitment_manager",
+      "hr_recruitment.group_hr_recruitment_user",
+      "mail.group_mail_canned_response_admin",
+      "maintenance.group_equipment_manager",
+      "mass_mailing.group_mass_mailing_user",
+      "mrp.group_mrp_manager",
+      "mrp.group_mrp_user",
+      "product.group_product_manager",
+      "project.group_project_manager",
+      "project.group_project_user",
+      "purchase.group_purchase_manager",
+      "purchase.group_purchase_user",
+      "sales_team.group_sale_manager",
+      "sales_team.group_sale_salesman",
+      "sales_team.group_sale_salesman_all_leads",
+      "spreadsheet_dashboard.group_dashboard_manager",
+      "stock.group_stock_manager",
+      "stock.group_stock_user",
+      "website.group_website_designer",
+      "website.group_website_restricted_editor"
+     ],
+     "menu_xmlid": "clickerp_ai.menu_ai_log",
+     "action_xmlid": "clickerp_ai.action_ai_log"
+    },
+    {
+     "label": "Buka Usulan Tindakan",
+     "url": "/odoo/action-clickerp_ai.action_ai_action",
+     "required_permissions": [
+      "account.group_account_basic",
+      "account.group_account_invoice",
+      "account.group_account_manager",
+      "account.group_account_readonly",
+      "account.group_account_user",
+      "analytic.group_analytic_accounting",
+      "base.default_user_group",
+      "base.group_erp_manager",
+      "base.group_partner_manager",
+      "base.group_system",
+      "base.group_user",
+      "clickerp_address.group_address_admin",
+      "clickerp_appraisals.group_appraisal_manager",
+      "clickerp_appraisals.group_appraisal_user",
+      "clickerp_barcode.group_barcode_manager",
+      "clickerp_barcode.group_barcode_user",
+      "clickerp_help.group_help_manager",
+      "clickerp_insights.group_insight_admin",
+      "clickerp_insights.group_insight_org",
+      "clickerp_insights.group_insight_rule",
+      "clickerp_l10n_id_tax.group_tax_manager",
+      "clickerp_l10n_id_tax.group_tax_user",
+      "clickerp_marketing_automation.group_marketing_automation_manager",
+      "clickerp_marketing_automation.group_marketing_automation_user",
+      "clickerp_mcp.group_mcp_user",
+      "clickerp_partner_dedupe.group_partner_dedupe_manager",
+      "clickerp_payroll.group_payroll_manager",
+      "clickerp_payroll.group_payroll_user",
+      "clickerp_performance.group_kpi_adjustments",
+      "clickerp_performance.group_kpi_admin",
+      "clickerp_performance.group_kpi_calendars",
+      "clickerp_performance.group_kpi_capacity",
+      "clickerp_performance.group_kpi_org",
+      "clickerp_performance.group_kpi_policies",
+      "clickerp_performance.group_kpi_reviews",
+      "clickerp_performance.group_kpi_targets",
+      "clickerp_performance.group_kpi_team",
+      "clickerp_pi_content.group_pi_content_manager",
+      "clickerp_pi_core.group_pi_content",
+      "clickerp_pi_core.group_pi_cost",
+      "clickerp_pi_core.group_pi_create_product",
+      "clickerp_pi_core.group_pi_creative",
+      "clickerp_pi_core.group_pi_finance",
+      "clickerp_pi_core.group_pi_governance_admin",
+      "clickerp_pi_core.group_pi_override_approver",
+      "clickerp_pi_core.group_pi_pricing_approver",
+      "clickerp_pi_core.group_pi_product_admin",
+      "clickerp_pi_core.group_pi_purchasing",
+      "clickerp_pi_core.group_pi_sales",
+      "clickerp_pi_core.group_pi_technical",
+      "clickerp_pi_core.group_pi_user",
+      "clickerp_pi_creative.group_pi_creative_manager",
+      "clickerp_pi_measure.group_pi_self_verify",
+      "clickerp_pi_pricing.group_discount_approver",
+      "clickerp_product_dedupe.group_product_dedupe_manager",
+      "clickerp_quality.group_quality_manager",
+      "clickerp_quality.group_quality_user",
+      "clickerp_quotation.group_pick_salesperson",
+      "clickerp_roles.group_business_view",
+      "clickerp_roles.group_employee_self",
+      "clickerp_roles.group_expense_supervisor",
+      "clickerp_roles.group_sale_edit_all",
+      "clickerp_roles.role_accountant",
+      "clickerp_roles.role_admin",
+      "clickerp_roles.role_director",
+      "clickerp_roles.role_finance_manager",
+      "clickerp_roles.role_hr",
+      "clickerp_roles.role_hr_manager",
+      "clickerp_roles.role_production",
+      "clickerp_roles.role_production_manager",
+      "clickerp_roles.role_sales",
+      "clickerp_roles.role_sales_admin",
+      "clickerp_roles.role_sales_manager",
+      "clickerp_roles.role_service",
+      "clickerp_roles.role_service_manager",
+      "clickerp_roles.role_supply",
+      "clickerp_roles.role_supply_manager",
+      "clickerp_roles.role_warehouse",
+      "clickerp_sale_control.group_terms_approver",
+      "clickerp_sales_marketing_report.group_admin",
+      "clickerp_sales_marketing_report.group_export",
+      "clickerp_sales_marketing_report.group_lock",
+      "clickerp_sales_marketing_report.group_org",
+      "clickerp_sales_marketing_report.group_self",
+      "clickerp_sales_marketing_report.group_targets",
+      "clickerp_smartfill.group_smartfill_manager",
+      "clickerp_subscriptions.group_subscription_manager",
+      "clickerp_subscriptions.group_subscription_user",
+      "clickerp_wa_hub.group_cs_summary",
+      "clickerp_wa_hub.group_wa_delete_dispatch_log",
+      "clickerp_wa_hub.group_wa_manager",
+      "hr.group_hr_manager",
+      "hr.group_hr_user",
+      "hr_attendance.group_hr_attendance_manager",
+      "hr_attendance.group_hr_attendance_own",
+      "hr_attendance.group_hr_attendance_user",
+      "hr_expense.group_hr_expense_manager",
+      "hr_expense.group_hr_expense_team_approver",
+      "hr_expense.group_hr_expense_user",
+      "hr_holidays.group_hr_holidays_employee",
+      "hr_holidays.group_hr_holidays_manager",
+      "hr_holidays.group_hr_holidays_responsible",
+      "hr_holidays.group_hr_holidays_user",
+      "hr_recruitment.group_hr_recruitment_interviewer",
+      "hr_recruitment.group_hr_recruitment_manager",
+      "hr_recruitment.group_hr_recruitment_user",
+      "mail.group_mail_canned_response_admin",
+      "maintenance.group_equipment_manager",
+      "mass_mailing.group_mass_mailing_user",
+      "mrp.group_mrp_manager",
+      "mrp.group_mrp_user",
+      "product.group_product_manager",
+      "project.group_project_manager",
+      "project.group_project_user",
+      "purchase.group_purchase_manager",
+      "purchase.group_purchase_user",
+      "sales_team.group_sale_manager",
+      "sales_team.group_sale_salesman",
+      "sales_team.group_sale_salesman_all_leads",
+      "spreadsheet_dashboard.group_dashboard_manager",
+      "stock.group_stock_manager",
+      "stock.group_stock_user",
+      "website.group_website_designer",
+      "website.group_website_restricted_editor"
+     ],
+     "menu_xmlid": "clickerp_ai.menu_ai_actions",
+     "action_xmlid": "clickerp_ai.action_ai_action"
+    },
+    {
+     "label": "Buka Paket Tindakan",
+     "url": "/odoo/action-clickerp_ai_native.action_plans",
+     "required_permissions": [
+      "account.group_account_basic",
+      "account.group_account_invoice",
+      "account.group_account_manager",
+      "account.group_account_readonly",
+      "account.group_account_user",
+      "analytic.group_analytic_accounting",
+      "base.default_user_group",
+      "base.group_erp_manager",
+      "base.group_partner_manager",
+      "base.group_system",
+      "base.group_user",
+      "clickerp_address.group_address_admin",
+      "clickerp_appraisals.group_appraisal_manager",
+      "clickerp_appraisals.group_appraisal_user",
+      "clickerp_barcode.group_barcode_manager",
+      "clickerp_barcode.group_barcode_user",
+      "clickerp_help.group_help_manager",
+      "clickerp_insights.group_insight_admin",
+      "clickerp_insights.group_insight_org",
+      "clickerp_insights.group_insight_rule",
+      "clickerp_l10n_id_tax.group_tax_manager",
+      "clickerp_l10n_id_tax.group_tax_user",
+      "clickerp_marketing_automation.group_marketing_automation_manager",
+      "clickerp_marketing_automation.group_marketing_automation_user",
+      "clickerp_mcp.group_mcp_user",
+      "clickerp_partner_dedupe.group_partner_dedupe_manager",
+      "clickerp_payroll.group_payroll_manager",
+      "clickerp_payroll.group_payroll_user",
+      "clickerp_performance.group_kpi_adjustments",
+      "clickerp_performance.group_kpi_admin",
+      "clickerp_performance.group_kpi_calendars",
+      "clickerp_performance.group_kpi_capacity",
+      "clickerp_performance.group_kpi_org",
+      "clickerp_performance.group_kpi_policies",
+      "clickerp_performance.group_kpi_reviews",
+      "clickerp_performance.group_kpi_targets",
+      "clickerp_performance.group_kpi_team",
+      "clickerp_pi_content.group_pi_content_manager",
+      "clickerp_pi_core.group_pi_content",
+      "clickerp_pi_core.group_pi_cost",
+      "clickerp_pi_core.group_pi_create_product",
+      "clickerp_pi_core.group_pi_creative",
+      "clickerp_pi_core.group_pi_finance",
+      "clickerp_pi_core.group_pi_governance_admin",
+      "clickerp_pi_core.group_pi_override_approver",
+      "clickerp_pi_core.group_pi_pricing_approver",
+      "clickerp_pi_core.group_pi_product_admin",
+      "clickerp_pi_core.group_pi_purchasing",
+      "clickerp_pi_core.group_pi_sales",
+      "clickerp_pi_core.group_pi_technical",
+      "clickerp_pi_core.group_pi_user",
+      "clickerp_pi_creative.group_pi_creative_manager",
+      "clickerp_pi_measure.group_pi_self_verify",
+      "clickerp_pi_pricing.group_discount_approver",
+      "clickerp_product_dedupe.group_product_dedupe_manager",
+      "clickerp_quality.group_quality_manager",
+      "clickerp_quality.group_quality_user",
+      "clickerp_quotation.group_pick_salesperson",
+      "clickerp_roles.group_business_view",
+      "clickerp_roles.group_employee_self",
+      "clickerp_roles.group_expense_supervisor",
+      "clickerp_roles.group_sale_edit_all",
+      "clickerp_roles.role_accountant",
+      "clickerp_roles.role_admin",
+      "clickerp_roles.role_director",
+      "clickerp_roles.role_finance_manager",
+      "clickerp_roles.role_hr",
+      "clickerp_roles.role_hr_manager",
+      "clickerp_roles.role_production",
+      "clickerp_roles.role_production_manager",
+      "clickerp_roles.role_sales",
+      "clickerp_roles.role_sales_admin",
+      "clickerp_roles.role_sales_manager",
+      "clickerp_roles.role_service",
+      "clickerp_roles.role_service_manager",
+      "clickerp_roles.role_supply",
+      "clickerp_roles.role_supply_manager",
+      "clickerp_roles.role_warehouse",
+      "clickerp_sale_control.group_terms_approver",
+      "clickerp_sales_marketing_report.group_admin",
+      "clickerp_sales_marketing_report.group_export",
+      "clickerp_sales_marketing_report.group_lock",
+      "clickerp_sales_marketing_report.group_org",
+      "clickerp_sales_marketing_report.group_self",
+      "clickerp_sales_marketing_report.group_targets",
+      "clickerp_smartfill.group_smartfill_manager",
+      "clickerp_subscriptions.group_subscription_manager",
+      "clickerp_subscriptions.group_subscription_user",
+      "clickerp_wa_hub.group_cs_summary",
+      "clickerp_wa_hub.group_wa_delete_dispatch_log",
+      "clickerp_wa_hub.group_wa_manager",
+      "hr.group_hr_manager",
+      "hr.group_hr_user",
+      "hr_attendance.group_hr_attendance_manager",
+      "hr_attendance.group_hr_attendance_own",
+      "hr_attendance.group_hr_attendance_user",
+      "hr_expense.group_hr_expense_manager",
+      "hr_expense.group_hr_expense_team_approver",
+      "hr_expense.group_hr_expense_user",
+      "hr_holidays.group_hr_holidays_employee",
+      "hr_holidays.group_hr_holidays_manager",
+      "hr_holidays.group_hr_holidays_responsible",
+      "hr_holidays.group_hr_holidays_user",
+      "hr_recruitment.group_hr_recruitment_interviewer",
+      "hr_recruitment.group_hr_recruitment_manager",
+      "hr_recruitment.group_hr_recruitment_user",
+      "mail.group_mail_canned_response_admin",
+      "maintenance.group_equipment_manager",
+      "mass_mailing.group_mass_mailing_user",
+      "mrp.group_mrp_manager",
+      "mrp.group_mrp_user",
+      "product.group_product_manager",
+      "project.group_project_manager",
+      "project.group_project_user",
+      "purchase.group_purchase_manager",
+      "purchase.group_purchase_user",
+      "sales_team.group_sale_manager",
+      "sales_team.group_sale_salesman",
+      "sales_team.group_sale_salesman_all_leads",
+      "spreadsheet_dashboard.group_dashboard_manager",
+      "stock.group_stock_manager",
+      "stock.group_stock_user",
+      "website.group_website_designer",
+      "website.group_website_restricted_editor"
+     ],
+     "menu_xmlid": "clickerp_ai_native.menu_plans",
+     "action_xmlid": "clickerp_ai_native.action_plans"
+    },
+    {
+     "label": "Buka Kebijakan Agen",
+     "url": "/odoo/action-clickerp_ai_native.action_policy",
+     "required_permissions": [
+      "clickerp_ai_native.group_analyst"
+     ],
+     "menu_xmlid": "clickerp_ai_native.menu_policy",
+     "action_xmlid": "clickerp_ai_native.action_policy"
+    }
+   ],
+   "friction": {
+    "friction_level": "moderate",
+    "current_step_count": 7,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-AI-01"
+    ]
+   },
+   "searchable_text": "itm l4 02 memeriksa perubahan data yang diusulkan asisten ai manajemen bertanya apa pernah diubah lewat dan siapa menyetujuinya baca saja berubah batalkan salah it digital markom manajer direksi log audit usulan persetujuan agen tindakan paket kebijakan clickerp native inti analitik prakiraan peran tugasnya di alur ini administrator membatasi melapor pemilik menyetujui menolak atau membatalkan usulannya sendiri menentukan pekerjaan boleh dipakai saat setiap bulan sebagai pemeriksaan rutin hasil akhirnya daftar beserta orang bertanggung jawab atasnya sebuah pesanan terkonfirmasi padahal salesnya merasa tidak menekan tombolnya ternyata ia satu berisi lima tanpa membaca isinya 1 masuk buka 2 pakai saringan bila kosong minta mencoba kecil lebih dulu 3 baris pengguna alat nya bulanan oleh lalu kelompokkan menurut periksa jumlahnya biasa tampilkan kolom argumen untuk melihat diminta galat ditolak penolakan berulang biasanya berarti ada meminta luar haknya 4 cari jenis berjalan otomatis cocokkan dengan aturannya estafet ke meragukan orangnya membuka miliknya menjelaskan alasannya 5 hasilnya klik pada itu paketnya dokumennya sampaikan jumlah dibatalkan belum bisa dijelaskan kebiasaan semua 6 isi sebelum mengklik setujui jalankan atas 7 tolak ragu kerjakan mengusulkan dijalankan hak akses pemiliknya jadi melebihi hanya lain rincian harus ditunjukkan dihapus pun termasuk sekaligus langkah gagal semuanya batal terbatas konfirmasi posting faktur diperbaiki dinyalakan sembarangan perlu saklar umum akun layanan khusus bukan serta batas nominal per hari terjadi penyebab dilakukan tetapi menemukan tampil membukanya bersama anda perubahannya didukung sudah dilanjutkan perbaiki cara disimpan layanannya punya buat seperlunya banyak dikenali terlalu longgar ubah kebijakannya menjadi mati keluar akunnya diarsipkan riwayat bukti penanggung ditanyakan menyala masih dibutuhkan batasnya wajar"
   },
   {
    "id": "ITM-L4-03",
-   "title": "Lihat kata kunci dan kunjungan web yang berujung inquiry",
-   "summary": "Tim konten tidak tahu artikel mana yang benar-benar mendatangkan permintaan dari mesin pencari.",
+   "title": "Lihat halaman web mana yang berujung permintaan",
+   "summary": "Hubungkan kunjungan situs dengan peluang di CRM, supaya terlihat artikel mana yang mendatangkan permintaan.",
    "problem": "Tim konten tidak tahu artikel mana yang benar-benar mendatangkan permintaan dari mesin pencari.",
    "primary_role": "it-markom",
    "related_roles": [
@@ -6234,33 +6793,73 @@
    "level": "L4",
    "category": "control_strategy",
    "modules": [
-    "clickerp_pi_analytics",
-    "clickerp_pi_content"
+    "website",
+    "link_tracker",
+    "crm"
    ],
-   "tags": [],
+   "tags": [
+    "website",
+    "pengunjung",
+    "sumber",
+    "peluang",
+    "kata kunci"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_admin",
-    "clickerp_roles.role_director",
-    "clickerp_roles.role_finance_manager",
-    "clickerp_roles.role_hr_manager",
-    "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_sales",
-    "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply_manager"
+    "sales_team.group_sale_salesman"
    ],
-   "status": "planned",
-   "feature_status": "missing",
-   "availability": "gap_waiting_feature",
-   "review_state": null,
+   "status": "verified",
+   "feature_status": "partial",
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
-   "menu_paths": [],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "itm l4 03 lihat kata kunci dan kunjungan web yang berujung inquiry tim konten tidak tahu artikel mana benar mendatangkan permintaan dari mesin pencari it digital markom manajer direksi sales b2b industri clickerp pi analytics content product intelligence analitik kehadiran"
+   "sandbox_anchor": "Situs latihan hampir belum dikunjungi. Kirim satu formulir percobaan sendiri.",
+   "last_verified_at": "2026-12-27",
+   "menu_paths": [
+    "Website ▸ Laporan ▸ Pengunjung",
+    "Email Marketing ▸ Konfigurasi ▸ Pelacak Link",
+    "CRM ▸ Penjualan ▸ Pipeline Saya"
+   ],
+   "deep_links": [
+    {
+     "label": "Buka Pengunjung",
+     "url": "/odoo/visitors",
+     "required_permissions": [
+      "base.group_user_regular"
+     ],
+     "menu_xmlid": "website.website_visitor_menu",
+     "action_xmlid": "website.website_visitors_action"
+    },
+    {
+     "label": "Buka Pelacak Link",
+     "url": "/odoo/action-link_tracker.link_tracker_action",
+     "required_permissions": [
+      "mass_mailing.group_mass_mailing_user"
+     ],
+     "menu_xmlid": "mass_mailing.link_tracker_menu_mass_mailing",
+     "action_xmlid": "link_tracker.link_tracker_action"
+    },
+    {
+     "label": "Buka Pipeline Saya",
+     "url": "/odoo/crm",
+     "required_permissions": [
+      "clickerp_roles.group_business_view",
+      "sales_team.group_sale_manager",
+      "sales_team.group_sale_salesman"
+     ],
+     "menu_xmlid": "crm.menu_crm_opportunities",
+     "action_xmlid": "crm.crm_lead_action_pipeline"
+    }
+   ],
+   "friction": {
+    "friction_level": "moderate",
+    "current_step_count": 7,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-WEB-02"
+    ]
+   },
+   "searchable_text": "itm l4 03 lihat halaman web mana yang berujung permintaan tim konten tidak tahu artikel benar mendatangkan dari mesin pencari hubungkan kunjungan situs dengan peluang di crm supaya terlihat it digital markom manajer direksi sales b2b industri website pengunjung sumber kata kunci laporan email marketing konfigurasi pelacak link penjualan pipeline saya tracker peran tugasnya alur ini menandai tautan membaca dan membuat rekap bulanan menindaklanjuti inquiry nya memutuskan apa diteruskan dipakai saat ingin hasil akhirnya daftar panduan hanya berlaku untuk dibuat menu belum tersambung ke clickerp dilihat google search console lalu dicocokkan sendiri halamannya menulis dua puluh setahun rapat ada bisa menunjukkan menghasilkan penawaran topik berikutnya dipilih berdasarkan selera 1 buka data latihan hampir kosong karena situsnya 2 jendela penyamaran kunjungi segarkan pengunjungnya 3 baca kolom terakhir jumlah dikunjungi lead atau peluangnya persiapan sekali saja pastikan formulir hubungi kami penyunting klik formulirnya ubah tindakannya menjadi buat bila mengirim permintaannya pernah masuk kirim satu percobaan muncul setiap minggu dibagikan pendek isi sumbernya misalnya nama media sosial judul periksa baru punya penanggung jawab jadi pilih orangnya hari itu juga page views melihat dibaca sebelum mengisi pakai membuka percakapan 4 alatnya perlu dicek kanal estafet beri serius iklan rekapnya menyesatkan bulan 5 catat 6 kelompokkan menurut bandingkan bukan 7 ambil letakkan samping serahkan tiga terbaik ramai tetapi riwayat terhubung peramban sama ikut tercatat tautannya diberi penanda tanpa bahwa asalnya menelepon whatsapp dibacanya tanyakan langsung harus dilacak pengaturannya adalah pribadi melayani jangan membacakannya kepada pelanggan terjadi penyebab dilakukan terkirim masih tombol terlacak apakah semua mulai angka berbeda analytics cara menghitungnya alat membandingkan antarbulan utama kunjungannya sini minta memilih sebagai memuat per diambil keterangan tanggalnya"
   },
   {
    "id": "HRG-L1-01",
@@ -7648,7 +8247,7 @@
   {
    "id": "HRG-L3-03",
    "title": "Pesangon dan bukti potong pajak karyawan yang berhenti",
-   "summary": "Karyawan yang berhenti menagih uang pisah dan bukti potong 1721-A1, dan keduanya masih dibuat di luar sistem.",
+   "summary": "Selesaikan slip terakhir, siapkan rekap pajaknya untuk bukti potong, lalu catat pesangonnya terpisah.",
    "problem": "Karyawan yang berhenti menagih uang pisah dan bukti potong 1721-A1, dan keduanya masih dibuat di luar sistem.",
    "primary_role": "hr-ga",
    "related_roles": [
@@ -7658,27 +8257,60 @@
    "level": "L3",
    "category": "edge_case",
    "modules": [
-    "clickerp_payroll_id"
+    "clickerp_payroll_id",
+    "account"
    ],
-   "tags": [],
+   "tags": [
+    "pesangon",
+    "bukti potong",
+    "pajak",
+    "karyawan keluar"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_accountant",
-    "clickerp_roles.role_finance_manager",
-    "clickerp_roles.role_hr",
-    "clickerp_roles.role_hr_manager"
+    "clickerp_payroll.group_payroll_manager"
    ],
-   "status": "planned",
-   "feature_status": "missing",
-   "availability": "gap_waiting_feature",
-   "review_state": null,
+   "status": "verified",
+   "feature_status": "partial",
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
-   "menu_paths": [],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "hrg l3 03 pesangon dan bukti potong pajak karyawan yang berhenti menagih uang pisah 1721 a1 keduanya masih dibuat di luar sistem hr ga finance ar ap tax clickerp payroll id indonesia"
+   "sandbox_anchor": "Rekap 2026 memuat karyawan yang berhenti di tengah tahun.",
+   "last_verified_at": "2026-12-27",
+   "menu_paths": [
+    "Payroll ▸ Laporan ▸ Rekap Pajak Tahunan",
+    "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan"
+   ],
+   "deep_links": [
+    {
+     "label": "Buka Rekap Pajak Tahunan",
+     "url": "/odoo/action-clickerp_payroll_id.action_tax_recap",
+     "required_permissions": [
+      "clickerp_payroll.group_payroll_manager"
+     ],
+     "menu_xmlid": "clickerp_payroll_id.menu_tax_recap",
+     "action_xmlid": "clickerp_payroll_id.action_tax_recap"
+    },
+    {
+     "label": "Buka Tagihan",
+     "url": "/odoo/vendor-bills",
+     "required_permissions": [
+      "account.group_account_invoice",
+      "account.group_account_readonly"
+     ],
+     "menu_xmlid": "account.menu_action_move_in_invoice_type",
+     "action_xmlid": "account.action_move_in_invoice"
+    }
+   ],
+   "friction": {
+    "friction_level": "high_friction",
+    "current_step_count": 8,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-SEV-01"
+    ]
+   },
+   "searchable_text": "hrg l3 03 pesangon dan bukti potong pajak karyawan yang berhenti menagih uang pisah 1721 a1 keduanya masih dibuat di luar sistem selesaikan slip terakhir siapkan rekap pajaknya untuk lalu catat pesangonnya terpisah hr ga finance ar ap tax keluar payroll laporan tahunan keuangan akuntansi vendor tagihan clickerp id account indonesia penagihan peran tugasnya alur ini manajer sdm menyelesaikan membuat menghitung memeriksa membayar dipakai saat sudah haknya hasil akhirnya dibayar diserahkan tercatat tersedia formulir belum dihitung coretax seorang teknisi pada bulan mei maret tahun berikutnya ia meminta slipnya tersebar lima berkas pisahnya dulu ditransfer tanpa catatan 1 buka buat 2026 2 cari sampai nya bukan itu tengah 3 baca kolom perlu diperiksa barisnya klik unduh excel keluarnya panduan help 02 termasuk tanggal aset kasbon pastikan semua divalidasi atau draf tidak ikut baru pilih tahunnya simpan bila rekapnya ada hitung ulang 4 baris sebelum melanjutkan terutama selisih potongan 5 menurut perjanjian kerja peraturan perusahaan alasan berhentinya perhitungannya data estafet ke kirim perhitungan bisa membuka sendiri 6 gajinya dengan menyalin angka dari punya aturan tersendiri 7 sebagai atas nama isi satu beban minus dipotong akun utang bayar sisanya 8 serahkan rincian salinannya mengambil angkanya diketik resmi diimpor jangan dimasukkan bonus gaji akan seperti biasa hasilnya salah seolah bekerja akhir karena selisihnya wajib masuk mungkin penghasilan tempat sebelumnya mengingatkan hal tarif berubah minta konsultan ketenagakerjaan kasus pertama terjadi penyebab dilakukan validasi memotong terlalu banyak bulanan lebih besar daripada setahun menentukan pengembaliannya kepada setelah dikoreksi bandingkan betulkan potongnya melihat menunya hanya lewat jalur aman isinya pribadi mempertanyakan jumlah dasar dijelaskan tunjukkan masa pasal dibereskan diterima karyawannya"
   },
   {
    "id": "HRG-L3-04",
@@ -8367,7 +8999,7 @@
   {
    "id": "MGT-L4-03",
    "title": "Target, scorecard, dan kunci laporan penjualan bulanan",
-   "summary": "Angka bulan lalu berubah saat rapat karena laporannya tidak pernah dikunci.",
+   "summary": "Isi target bulan depan, bereskan data bulan lalu, lalu kunci laporannya supaya angkanya tidak berubah saat rapat.",
    "problem": "Angka bulan lalu berubah saat rapat karena laporannya tidak pernah dikunci.",
    "primary_role": "manajer-direksi",
    "related_roles": [
@@ -8380,35 +9012,77 @@
    "modules": [
     "clickerp_sales_marketing_report"
    ],
-   "tags": [],
+   "tags": [
+    "target",
+    "scorecard",
+    "laporan penjualan",
+    "kunci",
+    "revisi"
+   ],
    "visibility": "management_only",
    "required_permissions": [
-    "clickerp_roles.role_admin",
-    "clickerp_roles.role_director",
-    "clickerp_roles.role_finance_manager",
-    "clickerp_roles.role_hr_manager",
-    "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_sales",
-    "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply_manager"
+    "clickerp_sales_marketing_report.group_org"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "active",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Laporan Januari sampai November 2026 sudah terkunci.",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Laporan Penjualan ▸ Target",
     "Laporan Penjualan ▸ Laporan Tim",
     "Laporan Penjualan ▸ Scorecard Sales",
     "Laporan Penjualan ▸ Laporan Terkunci"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "mgt l4 03 target scorecard dan kunci laporan penjualan bulanan angka bulan lalu berubah saat rapat karena laporannya tidak pernah dikunci manajer direksi sales b2b industri proyek instansi tim terkunci clickerp marketing report pemasaran"
+   "deep_links": [
+    {
+     "label": "Buka Target",
+     "url": "/odoo/action-clickerp_sales_marketing_report.action_target",
+     "required_permissions": [
+      "clickerp_sales_marketing_report.group_self"
+     ],
+     "menu_xmlid": "clickerp_sales_marketing_report.menu_target",
+     "action_xmlid": "clickerp_sales_marketing_report.action_target"
+    },
+    {
+     "label": "Buka Laporan Tim",
+     "url": "/odoo/action-clickerp_sales_marketing_report.action_page_team",
+     "required_permissions": [
+      "clickerp_sales_marketing_report.group_self"
+     ],
+     "menu_xmlid": "clickerp_sales_marketing_report.menu_team",
+     "action_xmlid": "clickerp_sales_marketing_report.action_page_team"
+    },
+    {
+     "label": "Buka Scorecard Sales",
+     "url": "/odoo/action-clickerp_sales_marketing_report.action_page_user",
+     "required_permissions": [
+      "clickerp_sales_marketing_report.group_self"
+     ],
+     "menu_xmlid": "clickerp_sales_marketing_report.menu_user",
+     "action_xmlid": "clickerp_sales_marketing_report.action_page_user"
+    },
+    {
+     "label": "Buka Laporan Terkunci",
+     "url": "/odoo/action-clickerp_sales_marketing_report.action_report",
+     "required_permissions": [
+      "clickerp_sales_marketing_report.group_org"
+     ],
+     "menu_xmlid": "clickerp_sales_marketing_report.menu_report",
+     "action_xmlid": "clickerp_sales_marketing_report.action_report"
+    }
+   ],
+   "friction": {
+    "friction_level": "moderate",
+    "current_step_count": 7,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-TGT-01"
+    ]
+   },
+   "searchable_text": "mgt l4 03 target scorecard dan kunci laporan penjualan bulanan angka bulan lalu berubah saat rapat karena laporannya tidak pernah dikunci isi depan bereskan data supaya angkanya manajer direksi sales b2b industri proyek instansi revisi tim terkunci clickerp marketing report pemasaran peran tugasnya di alur ini direktur menetapkan mengunci menyetujui menyiapkan membahas dengan membaca sendiri memperbaiki datanya sebelum dipakai akhir hari pertama berikutnya hasil akhirnya baru sudah terisi lagi dibacakan dua kali dalam sebulan berbeda ada faktur yang dibatalkan antaranya habis untuk berdebat mana benar 1 buka berjalan baca pencapaian 2 sebelumnya 3 satu bandingkan sama dimulai klik salin dari periode ganti ke menjadi ubah bila targetnya naik pakai saringan belum lengkap lengkapi atau punya pastikan bobotnya berjumlah 100 estafet siap dibaca membandingkannya tiga terakhir disampaikan laporkan janggal itu bukan setelah 4 perbaiki dokumen sumbernya misalnya salah penjual penawaran kalah ditutup 5 sampai bagian termasuk piutang alasan diperbaiki sebutkan hal masih diperdebatkan 6 sekarang mulai memakai 7 kesalahan buat alasannya versi lama tetap tersimpan hanya bisa berakhir bertanda sementara merevisi orang hak umumnya wajib beralasan diberi nomor sehingga perubahan dilacak salinan menimpa skor dibatasi capaian ukuran dihitung paling banyak 120 jadi besar menutupi lain ditahan dinilai kurang 60 nol laba kotor tampil berhak melihat modal rinciannya panduan help slb 01 terjadi penyebab dilakukan masuk diganti hapus ribuan persen terlalu kecil satuan lewat jangan diubah demi kosong cukup tombol ditolak akun anda minta siapkan daftar memang gunanya putuskan perlu dicatat semua bobot setiap"
   },
   {
    "id": "MGT-L4-04",
@@ -8493,7 +9167,7 @@
   {
    "id": "MGT-L4-05",
    "title": "Mencari bagian mana yang membuat pesanan tersendat",
-   "summary": "Semua merasa sibuk, tetapi tidak jelas apakah masalahnya beban, proses, atau menunggu pihak lain.",
+   "summary": "Temukan apakah pesanan terlambat karena beban, persetujuan, pihak luar, atau serah terima, lalu perbaiki satu penyebabnya.",
    "problem": "Semua merasa sibuk, tetapi tidak jelas apakah masalahnya beban, proses, atau menunggu pihak lain.",
    "primary_role": "manajer-direksi",
    "related_roles": [
@@ -8507,41 +9181,81 @@
    "modules": [
     "clickerp_performance"
    ],
-   "tags": [],
+   "tags": [
+    "hambatan",
+    "beban kerja",
+    "proses",
+    "terlambat"
+   ],
    "visibility": "management_only",
    "required_permissions": [
-    "clickerp_roles.role_admin",
-    "clickerp_roles.role_director",
-    "clickerp_roles.role_finance_manager",
-    "clickerp_roles.role_hr",
-    "clickerp_roles.role_hr_manager",
-    "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_sales",
-    "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply",
-    "clickerp_roles.role_supply_manager"
+    "clickerp_performance.group_kpi_org"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "active",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Semua bulan 2026 punya data proses. Pakai bulan yang sudah berakhir.",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Kinerja ▸ Tim ▸ Peta Hambatan",
     "Kinerja ▸ Organisasi ▸ Analisis Proses",
-    "Kinerja ▸ Tim ▸ Beban Kerja"
+    "Kinerja ▸ Tim ▸ Beban Kerja",
+    "Kinerja ▸ Pekerjaan ▸ Penjelajah SLA"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "mgt l4 05 mencari bagian mana yang membuat pesanan tersendat semua merasa sibuk tetapi tidak jelas apakah masalahnya beban proses atau menunggu pihak lain manajer direksi hr ga purchasing sourcing sales b2b industri kinerja tim peta hambatan organisasi analisis kerja clickerp performance"
+   "deep_links": [
+    {
+     "label": "Buka Peta Hambatan",
+     "url": "/odoo/action-clickerp_performance.action_page_radar",
+     "required_permissions": [
+      "clickerp_performance.group_kpi_org",
+      "clickerp_performance.group_kpi_team"
+     ],
+     "menu_xmlid": "clickerp_performance.menu_team_radar",
+     "action_xmlid": "clickerp_performance.action_page_radar"
+    },
+    {
+     "label": "Buka Analisis Proses",
+     "url": "/odoo/action-clickerp_performance.action_page_processes",
+     "required_permissions": [
+      "clickerp_performance.group_kpi_org"
+     ],
+     "menu_xmlid": "clickerp_performance.menu_org_processes",
+     "action_xmlid": "clickerp_performance.action_page_processes"
+    },
+    {
+     "label": "Buka Beban Kerja",
+     "url": "/odoo/action-clickerp_performance.action_page_workload",
+     "required_permissions": [
+      "clickerp_performance.group_kpi_org",
+      "clickerp_performance.group_kpi_team"
+     ],
+     "menu_xmlid": "clickerp_performance.menu_team_workload",
+     "action_xmlid": "clickerp_performance.action_page_workload"
+    },
+    {
+     "label": "Buka Penjelajah SLA",
+     "url": "/odoo/action-clickerp_performance.action_instance",
+     "required_permissions": [
+      "base.group_user"
+     ],
+     "menu_xmlid": "clickerp_performance.menu_work_sla",
+     "action_xmlid": "clickerp_performance.action_instance"
+    }
+   ],
+   "friction": {
+    "friction_level": "smooth",
+    "current_step_count": 7,
+    "automation_potential": "none",
+    "friction_refs": []
+   },
+   "searchable_text": "mgt l4 05 mencari bagian mana yang membuat pesanan tersendat semua merasa sibuk tetapi tidak jelas apakah masalahnya beban proses atau menunggu pihak lain temukan terlambat karena persetujuan luar serah terima lalu perbaiki satu penyebabnya manajer direksi hr ga purchasing sourcing sales b2b industri hambatan kerja kinerja tim peta organisasi analisis pekerjaan penjelajah sla clickerp performance dipakai oleh direktur dan sdm dibahas bersama kepala prosesnya saat sering setiap bukan hasil akhir penyebab utama perbaikan orang memimpinnya pelanggan hampir minggu menyalahkan pembelian pemasok gudang menambah lembur ada memeriksa di waktunya habis 1 buka baca sebelum melihat nama orangnya 2 cari padahal pelaksananya jarang 3 klik beberapa dokumennya pilih periode bulan sudah berakhir lebih adil daripada berjalan catat terbesar pengerjaan berlebih antarbagian rincian bandingkan pelaksana dengan bila hanya pada 4 periksa masih longgar belum 5 kembali ke lima pastikan ceritanya sama grafiknya 6 tindakan sesuai pertama dampingi cara kerjanya pindahkan bicarakan waktu tunggu tunjuk penyetuju pengganti tinjau lagi batas nilainya sepakati siapa menerima apa kapan estafet sampaikan contoh dokumen tanggal pemeriksaan ulang jangan memulai dari 7 sebulan kemudian layar berubah tepat dipisahkan menurut memegangnya dikerjakan sendiri sistem dibebankan itu dua kolom bisa sangat berbeda kelompok menyebut alasannya data cukup berarti boleh disimpulkan membuka semuanya adalah ditutup untuk memuat seluruh perusahaan hasilnya bergantung pencatatan diselesaikan terlihat walau barangnya dikirim terjadi dilakukan masuk pekerjaannya banyak tercatat pakai panjang buruk sekaligus betulkan kebiasaan mencatatnya dulu menolak datanya hal khusus minta mereka mengajukan klarifikasi angkanya setelah diperbaiki layarnya dihitung hitung besar tercampur per dibuktikan membaca dijalankan penanggung jawab ditetapkan"
   },
   {
    "id": "MGT-L4-06",
    "title": "Mengunci nilai kinerja bulanan supaya tidak berubah lagi",
-   "summary": "Nilai yang dipakai untuk bonus masih bisa bergeser karena koreksi datang setelah dibahas.",
+   "summary": "Putuskan semua klarifikasi, kunci bulannya, dan pakai koreksi bernomor bila ada yang salah sesudahnya.",
    "problem": "Nilai yang dipakai untuk bonus masih bisa bergeser karena koreksi datang setelah dibahas.",
    "primary_role": "manajer-direksi",
    "related_roles": [
@@ -8554,38 +9268,70 @@
     "clickerp_performance",
     "clickerp_appraisals"
    ],
-   "tags": [],
+   "tags": [
+    "kinerja",
+    "kunci periode",
+    "koreksi",
+    "bonus"
+   ],
    "visibility": "management_only",
    "required_permissions": [
-    "clickerp_roles.role_admin",
-    "clickerp_roles.role_director",
-    "clickerp_roles.role_finance_manager",
-    "clickerp_roles.role_hr",
-    "clickerp_roles.role_hr_manager",
-    "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply_manager"
+    "clickerp_performance.group_kpi_org"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "active",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Bulan yang sudah berakhir di 2026 bisa dibuka di Periode dan Riwayat Hasil.",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Kinerja ▸ Konfigurasi ▸ Periode",
-    "Kinerja ▸ Pekerjaan ▸ Klarifikasi dan Koreksi"
+    "Kinerja ▸ Pekerjaan ▸ Klarifikasi dan Koreksi",
+    "Kinerja ▸ Pekerjaan ▸ Riwayat Hasil"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "mgt l4 06 mengunci nilai kinerja bulanan supaya tidak berubah lagi yang dipakai untuk bonus masih bisa bergeser karena koreksi datang setelah dibahas manajer direksi hr ga konfigurasi periode pekerjaan klarifikasi dan clickerp performance appraisals kerja appraisal penilaian"
+   "deep_links": [
+    {
+     "label": "Buka Periode",
+     "url": "/odoo/action-clickerp_performance.action_period",
+     "required_permissions": [
+      "clickerp_performance.group_kpi_policies",
+      "clickerp_performance.group_kpi_reviews"
+     ],
+     "menu_xmlid": "clickerp_performance.menu_config_period",
+     "action_xmlid": "clickerp_performance.action_period"
+    },
+    {
+     "label": "Buka Klarifikasi dan Koreksi",
+     "url": "/odoo/action-clickerp_performance.action_adjustment",
+     "required_permissions": [
+      "base.group_user"
+     ],
+     "menu_xmlid": "clickerp_performance.menu_work_adjustment",
+     "action_xmlid": "clickerp_performance.action_adjustment"
+    },
+    {
+     "label": "Buka Riwayat Hasil",
+     "url": "/odoo/action-clickerp_performance.action_snapshot",
+     "required_permissions": [
+      "base.group_user"
+     ],
+     "menu_xmlid": "clickerp_performance.menu_work_history",
+     "action_xmlid": "clickerp_performance.action_snapshot"
+    }
+   ],
+   "friction": {
+    "friction_level": "smooth",
+    "current_step_count": 8,
+    "automation_potential": "partial",
+    "friction_refs": []
+   },
+   "searchable_text": "mgt l4 06 mengunci nilai kinerja bulanan supaya tidak berubah lagi yang dipakai untuk bonus masih bisa bergeser karena koreksi datang setelah dibahas putuskan semua klarifikasi kunci bulannya dan pakai bernomor bila ada salah sesudahnya manajer direksi hr ga periode konfigurasi pekerjaan riwayat hasil clickerp performance appraisals kerja appraisal penilaian peran tugasnya di alur ini direktur memutuskan sdm membereskan penghalangnya karyawan atasannya mengajukan sebelum dikunci saat bulan sudah berakhir nilainya akan atau akhirnya itu tetap setiap perubahan terlihat dengan 82 dibayarkan menjadi 76 belakangan karyawannya merasa dirugikan menunjukkan dulu 1 buka baca status 2 berjalan coba alasan penolakannya 3 melihat terkunci pada tanggal umumkan batas waktu misalnya tiga hari ajukan adil dinilai caranya panduan dihitung terlambat help l3 01 alasannya lalu klik setujui tolak sampai menunggu 4 hitung ulang estafet ke diputuskan sampaikan banyak dibanding sebelumnya 5 harus dibereskan perlu diketahui pertama menghalangi kedua hanya pemberitahuan 6 centang saya memeriksa hasilnya sekarang 7 kesalahan 8 beserta bukan pengajunya belum administrator menyiapkan tetapi penguncian dalamnya dikoreksi satu per adalah pengaju koreksinya sendiri membuat baru revisi lama terjadi penyebab dilakukan tunggu berikutnya keputusan semuanya ditolak dari hak minta siap dibayar klarifikasinya diumumkan selisih bonusnya sama revisinya"
   },
   {
    "id": "MGT-L4-07",
    "title": "Membuat aturan peringatan sendiri dan mengujinya dulu",
-   "summary": "Manajer ingin diingatkan pada kondisi khusus timnya, tetapi takut aturannya membanjiri orang dengan pesan.",
+   "summary": "Duplikat aturan yang mirip, uji pada data nyata tanpa mengirim apa pun, baru nyalakan.",
    "problem": "Manajer ingin diingatkan pada kondisi khusus timnya, tetapi takut aturannya membanjiri orang dengan pesan.",
    "primary_role": "manajer-direksi",
    "related_roles": [
@@ -8598,33 +9344,67 @@
    "modules": [
     "clickerp_insights"
    ],
-   "tags": [],
+   "tags": [
+    "insights",
+    "aturan",
+    "peringatan",
+    "uji"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_admin",
-    "clickerp_roles.role_director",
-    "clickerp_roles.role_finance_manager",
-    "clickerp_roles.role_hr",
-    "clickerp_roles.role_hr_manager",
-    "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply_manager"
+    "clickerp_insights.group_insight_rule"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "active",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Aturan bawaan di Insights bisa diduplikat untuk latihan.",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Insights ▸ Aturan",
-    "Insights ▸ Rekomendasi"
+    "Insights ▸ Rekomendasi",
+    "Insights ▸ Konfigurasi ▸ Bidang dan Pemilik Proses"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "mgt l4 07 membuat aturan peringatan sendiri dan mengujinya dulu manajer ingin diingatkan pada kondisi khusus timnya tetapi takut aturannya membanjiri orang dengan pesan direksi it digital markom hr ga insights rekomendasi clickerp"
+   "deep_links": [
+    {
+     "label": "Buka Aturan",
+     "url": "/odoo/action-clickerp_insights.action_insight_rule",
+     "required_permissions": [
+      "clickerp_insights.group_insight_rule"
+     ],
+     "menu_xmlid": "clickerp_insights.menu_rules",
+     "action_xmlid": "clickerp_insights.action_insight_rule"
+    },
+    {
+     "label": "Buka Rekomendasi",
+     "url": "/odoo/action-clickerp_insights.action_page_inbox",
+     "required_permissions": [
+      "base.group_user"
+     ],
+     "menu_xmlid": "clickerp_insights.menu_inbox",
+     "action_xmlid": "clickerp_insights.action_page_inbox"
+    },
+    {
+     "label": "Buka Bidang dan Pemilik Proses",
+     "url": "/odoo/action-clickerp_insights.action_insight_domain",
+     "required_permissions": [
+      "clickerp_insights.group_insight_admin"
+     ],
+     "menu_xmlid": "clickerp_insights.menu_domains",
+     "action_xmlid": "clickerp_insights.action_insight_domain"
+    }
+   ],
+   "friction": {
+    "friction_level": "moderate",
+    "current_step_count": 9,
+    "automation_potential": "none",
+    "friction_refs": [
+     "FRIC-INS-01",
+     "FRIC-INS-02"
+    ]
+   },
+   "searchable_text": "mgt l4 07 membuat aturan peringatan sendiri dan mengujinya dulu manajer ingin diingatkan pada kondisi khusus timnya tetapi takut aturannya membanjiri orang dengan pesan duplikat yang mirip uji data nyata tanpa mengirim apa pun baru nyalakan direksi it digital markom hr ga insights rekomendasi konfigurasi bidang pemilik proses clickerp peran tugasnya di alur ini menulis syarat menyalakan direktur atau administrator menunjuk setiap penerima menindaklanjuti mengabaikan rekomendasinya dipakai saat ada kejadian selalu terlambat diketahui hasil akhirnya satu mengingatkan tepat lain seorang tahu penawaran besar belum dijawab pertamanya tidak diuji pagi itu sales menerima puluhan besoknya semua berhenti membacanya 1 masuk sebagai buka 2 pilih kebutuhan anda lalu salinannya mulai draf 3 klik buat contoh coba baca jumlah hasilnya mengaktifkannya isi bidangnya cukup sekali wajib sebelum bisa estafet ke sekarang untuk paling lebih aman daripada dari kosong tab ketat misalnya nilai sudah lewat beberapa hari 4 kalimat tulis terjadi harus dilakukan bukan hanya angkanya 5 tindakan menyelesaikannya 6 jalankan kasus ujinya lulus 7 bila sanggup dikerjakan seminggu perketat syaratnya 8 periksa waktu batas aktifkan kabari bahwa artinya diharapkan muncul 9 dua minggu kemudian tanyakan berapa berguna banyak diabaikan jeda perbaiki diaktifkan mencoba menghitung dokumen memenuhi perubahan aktif berlaku sampai lagi versi lama tetap berjalan bawaan supaya 10 per 24 jam setelah selesai diam 30 tersimpan riwayat pakai kembali pernah dihapus dihentikan peringatannya dijelaskan berubah penyebab tombol menyimpan ditolak menjadi minta lengkapi terlalu memang longgarkan longgar juga terasa ulang mengubah penerimanya diberi menyala tanggal menilai apakah"
   },
   {
    "id": "MGT-L4-08",
@@ -8712,7 +9492,7 @@
   {
    "id": "MGT-L4-09",
    "title": "Catat pesaing yang memenangkan penawaran kita",
-   "summary": "Penawaran kalah berulang kali, tetapi tidak diketahui kalah dari siapa dan karena harga atau waktu.",
+   "summary": "Catat alasan kalah dan nama pesaing, lalu baca polanya setiap bulan di Laporan Tim.",
    "problem": "Penawaran kalah berulang kali, tetapi tidak diketahui kalah dari siapa dan karena harga atau waktu.",
    "primary_role": "manajer-direksi",
    "related_roles": [
@@ -8725,32 +9505,71 @@
    "modules": [
     "crm",
     "sale",
+    "clickerp_quotation",
     "clickerp_sales_marketing_report"
    ],
-   "tags": [],
+   "tags": [
+    "pesaing",
+    "alasan kalah",
+    "win rate",
+    "penawaran"
+   ],
    "visibility": "management_only",
    "required_permissions": [
-    "clickerp_roles.role_admin",
-    "clickerp_roles.role_director",
-    "clickerp_roles.role_finance_manager",
-    "clickerp_roles.role_hr_manager",
-    "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_sales",
-    "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply_manager"
+    "clickerp_sales_marketing_report.group_self"
    ],
-   "status": "planned",
-   "feature_status": "missing",
-   "availability": "gap_waiting_feature",
-   "review_state": null,
+   "status": "verified",
+   "feature_status": "partial",
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
-   "menu_paths": [],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "mgt l4 09 catat pesaing yang memenangkan penawaran kita kalah berulang kali tetapi tidak diketahui dari siapa dan karena harga atau waktu manajer direksi sales b2b industri proyek instansi crm sale clickerp marketing report laporan penjualan pemasaran"
+   "sandbox_anchor": "Bagian Alasan Kalah di Laporan Tim berisi contoh alasan dan jumlah yang tidak dicatat.",
+   "last_verified_at": "2026-12-27",
+   "menu_paths": [
+    "Laporan Penjualan ▸ Laporan Tim",
+    "CRM ▸ Penjualan ▸ Pipeline Saya",
+    "Produk Intelijen ▸ Inquiry ▸ Semua Inquiry"
+   ],
+   "deep_links": [
+    {
+     "label": "Buka Laporan Tim",
+     "url": "/odoo/action-clickerp_sales_marketing_report.action_page_team",
+     "required_permissions": [
+      "clickerp_sales_marketing_report.group_self"
+     ],
+     "menu_xmlid": "clickerp_sales_marketing_report.menu_team",
+     "action_xmlid": "clickerp_sales_marketing_report.action_page_team"
+    },
+    {
+     "label": "Buka Pipeline Saya",
+     "url": "/odoo/crm",
+     "required_permissions": [
+      "clickerp_roles.group_business_view",
+      "sales_team.group_sale_manager",
+      "sales_team.group_sale_salesman"
+     ],
+     "menu_xmlid": "crm.menu_crm_opportunities",
+     "action_xmlid": "crm.crm_lead_action_pipeline"
+    },
+    {
+     "label": "Buka Semua Inquiry",
+     "url": "/odoo/action-clickerp_pi_inquiry.action_pi_inquiry",
+     "required_permissions": [
+      "clickerp_pi_core.group_pi_user"
+     ],
+     "menu_xmlid": "clickerp_pi_inquiry.menu_pi_inquiry_all",
+     "action_xmlid": "clickerp_pi_inquiry.action_pi_inquiry"
+    }
+   ],
+   "friction": {
+    "friction_level": "moderate",
+    "current_step_count": 7,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-CRM-01"
+    ]
+   },
+   "searchable_text": "mgt l4 09 catat pesaing yang memenangkan penawaran kita kalah berulang kali tetapi tidak diketahui dari siapa dan karena harga atau waktu alasan nama lalu baca polanya setiap bulan di laporan tim manajer direksi sales b2b industri proyek instansi win rate penjualan crm pipeline saya produk intelijen inquiry semua sale clickerp quotation marketing report pemasaran peran tugasnya alur ini mencatat merapikan daftar memeriksa kelengkapannya direktur membaca memutuskan tindakannya dipakai saat pelanggan menyebut hasil akhirnya kekalahan punya sering muncul belum ada namanya diketik dua tempat mengajukan diskon catatan peluang gagal hanya pertama tiga untuk rumah sakit dalam sebulan menjawab harganya kemahalan setelah ditelusuri antaranya stok bisa mengirim besok 1 buka cari bagian 2 bandingkan jumlah dicatat dengan lainnya itu ukuran kelengkapan datanya 3 satu klik lihat pilihan alasannya buang keluar tanpa menyimpan penawarannya ajukan pilih menyamai isi referensi tulis ejaan sama tanyakan hal ke dipilih apa menentukan hari juga selagi masih ingat peluangnya tutup kirimnya 4 tandai sebagai 5 bila berasal nya keduanya saling menutup estafet sudah tercatat ditutup jumat 6 rapikan konfigurasi arsipkan artinya supaya terbagi 7 pengajuan disebut bawah judulnya keputusan masuk akal pada tawar ulang pemasok tentukan khusus kirim siapkan barang diminta spesifikasi pengganti ditambahkan kabar perbaiki tindak lanjutnya bukan mengambil lebih dulu kosong tertulis diskonnya ikut dihitung dibaca per menandai membatalkan batalkan sendiri berlaku informasi cerita jangan meminta dokumen milik terjadi penyebab dilakukan sebagian besar dibiarkan kedaluwarsa lama memilih paling mudah pesaingnya tahu pasti berbeda bebas sepakati ejaannya knowledge terbuka terpisah ternyata jadi membeli terlanjur saringan pulihkan ditulis mengecil dibanding diambil"
   },
   {
    "id": "E2E-L2-01",
@@ -10061,6 +10880,12 @@
   "/odoo/action-clickerp_ai.action_ai_settings": [
    "ITM-L4-02"
   ],
+  "/odoo/action-clickerp_ai_native.action_plans": [
+   "ITM-L4-02"
+  ],
+  "/odoo/action-clickerp_ai_native.action_policy": [
+   "ITM-L4-02"
+  ],
   "/odoo/action-clickerp_appointment.action_booking": [
    "ADS-L2-02"
   ],
@@ -10124,12 +10949,21 @@
   "/odoo/action-clickerp_documents.action_request_wizard": [
    "ITM-L2-05"
   ],
+  "/odoo/action-clickerp_field_service.action_fsm_project": [
+   "QCK-L3-03",
+   "QCK-L4-02"
+  ],
   "/odoo/action-clickerp_field_service.action_fsm_route": [
    "E2E-L4-02"
   ],
   "/odoo/action-clickerp_field_service.action_fsm_task": [
    "ADS-L2-03",
-   "E2E-L4-02"
+   "E2E-L4-02",
+   "QCK-L3-03",
+   "QCK-L4-02"
+  ],
+  "/odoo/action-clickerp_field_service.action_wtpl": [
+   "QCK-L3-03"
   ],
   "/odoo/action-clickerp_hcm.action_bank_change": [
    "HRG-L2-09"
@@ -10212,17 +11046,20 @@
   "/odoo/action-clickerp_helpdesk.action_ticket_sla": [
    "ADS-L4-01"
   ],
+  "/odoo/action-clickerp_insights.action_insight_domain": [
+   "MGT-L4-07"
+  ],
   "/odoo/action-clickerp_insights.action_insight_rule": [
    "MGT-L4-07"
   ],
   "/odoo/action-clickerp_insights.action_page_inbox": [
    "E2E-L3-03",
    "MGT-L4-02",
+   "MGT-L4-07",
    "PUR-L1-01",
    "SLB-L1-03",
    "SLB-L3-03",
-   "SLB-L4-01",
-   "MGT-L4-07"
+   "SLB-L4-01"
   ],
   "/odoo/action-clickerp_l10n_id_tax.action_number_import": [
    "FIN-L4-01"
@@ -10314,6 +11151,9 @@
    "HRG-L1-01",
    "HRG-L3-02"
   ],
+  "/odoo/action-clickerp_payroll_id.action_tax_recap": [
+   "HRG-L3-03"
+  ],
   "/odoo/action-clickerp_payroll_policy.action_overtime_all": [
    "HRG-L2-02"
   ],
@@ -10330,6 +11170,9 @@
    "MGT-L3-01",
    "MGT-L4-06"
   ],
+  "/odoo/action-clickerp_performance.action_instance": [
+   "MGT-L4-05"
+  ],
   "/odoo/action-clickerp_performance.action_page_my": [
    "MGT-L3-01"
   ],
@@ -10343,6 +11186,9 @@
    "MGT-L4-05"
   ],
   "/odoo/action-clickerp_performance.action_period": [
+   "MGT-L4-06"
+  ],
+  "/odoo/action-clickerp_performance.action_snapshot": [
    "MGT-L4-06"
   ],
   "/odoo/action-clickerp_pi_analytics.action_pi_analytics_demand": [
@@ -10420,6 +11266,7 @@
    "ITM-L3-02"
   ],
   "/odoo/action-clickerp_pi_inquiry.action_pi_inquiry": [
+   "MGT-L4-09",
    "SLB-L1-01"
   ],
   "/odoo/action-clickerp_pi_inquiry.action_pi_unmet": [
@@ -10515,11 +11362,12 @@
    "SLB-L2-03"
   ],
   "/odoo/action-clickerp_sales_marketing_report.action_page_team": [
-   "MGT-L4-03"
+   "MGT-L4-03",
+   "MGT-L4-09"
   ],
   "/odoo/action-clickerp_sales_marketing_report.action_page_user": [
-   "SLB-L4-01",
-   "MGT-L4-03"
+   "MGT-L4-03",
+   "SLB-L4-01"
   ],
   "/odoo/action-clickerp_sales_marketing_report.action_report": [
    "MGT-L4-03"
@@ -10558,6 +11406,9 @@
   "/odoo/action-crm.crm_opportunity_report_action": [
    "E2E-L3-06"
   ],
+  "/odoo/action-link_tracker.link_tracker_action": [
+   "ITM-L4-03"
+  ],
   "/odoo/action-stock.method_action_picking_tree_incoming": [
    "E2E-L3-03",
    "E2E-L3-04",
@@ -10582,6 +11433,8 @@
    "E2E-L3-06"
   ],
   "/odoo/crm": [
+   "ITM-L4-03",
+   "MGT-L4-09",
    "SLP-L4-01"
   ],
   "/odoo/customer-credit-notes": [
@@ -10590,7 +11443,8 @@
   "/odoo/customer-invoices": [
    "E2E-L3-01",
    "E2E-L3-06",
-   "E2E-L4-02"
+   "E2E-L4-02",
+   "SLP-L3-02"
   ],
   "/odoo/customer-payments": [
    "E2E-L3-01"
@@ -10683,7 +11537,8 @@
    "SLB-L2-03",
    "SLB-L2-04",
    "SLB-L3-01",
-   "SLB-L4-01"
+   "SLB-L4-01",
+   "SLP-L3-02"
   ],
   "/odoo/time-off-approval": [
    "HRG-L1-02"
@@ -10709,13 +11564,17 @@
    "FIN-L2-02",
    "FIN-L2-03",
    "FIN-L3-01",
-   "FIN-L4-03"
+   "FIN-L4-03",
+   "HRG-L3-03"
   ],
   "/odoo/vendor-payments": [
    "FIN-L2-03"
   ],
   "/odoo/vendor-refunds": [
    "E2E-L3-04"
+  ],
+  "/odoo/visitors": [
+   "ITM-L4-03"
   ]
  },
  "route_targets": {
@@ -10730,6 +11589,8 @@
   "/odoo/action-clickerp_ai.action_ai_action": "clickerp.ai.action",
   "/odoo/action-clickerp_ai.action_ai_log": "clickerp.ai.log",
   "/odoo/action-clickerp_ai.action_ai_settings": "res.config.settings",
+  "/odoo/action-clickerp_ai_native.action_plans": "clickerp.ai.action",
+  "/odoo/action-clickerp_ai_native.action_policy": "clickerp.agent.policy",
   "/odoo/action-clickerp_appointment.action_booking": "clickerp.appointment.booking",
   "/odoo/action-clickerp_appointment.action_type": "clickerp.appointment.type",
   "/odoo/action-clickerp_appraisals.action_appraisal": "hr.appraisal",
@@ -10747,8 +11608,10 @@
   "/odoo/action-clickerp_documents.action_document": "clickerp.documents.document",
   "/odoo/action-clickerp_documents.action_folder": "clickerp.documents.folder",
   "/odoo/action-clickerp_documents.action_request_wizard": "clickerp.documents.request.wizard",
+  "/odoo/action-clickerp_field_service.action_fsm_project": "project.project",
   "/odoo/action-clickerp_field_service.action_fsm_route": "project.task",
   "/odoo/action-clickerp_field_service.action_fsm_task": "project.task",
+  "/odoo/action-clickerp_field_service.action_wtpl": "clickerp.fsm.worksheet.template",
   "/odoo/action-clickerp_hcm.action_bank_change": "hcm.bank.change",
   "/odoo/action-clickerp_hcm.action_document": "hcm.document",
   "/odoo/action-clickerp_hcm.action_handover": "hcm.asset.handover",
@@ -10773,6 +11636,7 @@
   "/odoo/action-clickerp_helpdesk.action_ticket_analysis": "clickerp.helpdesk.ticket",
   "/odoo/action-clickerp_helpdesk.action_ticket_mine": "clickerp.helpdesk.ticket",
   "/odoo/action-clickerp_helpdesk.action_ticket_sla": "clickerp.helpdesk.ticket.sla",
+  "/odoo/action-clickerp_insights.action_insight_domain": "clickerp.insight.domain",
   "/odoo/action-clickerp_insights.action_insight_rule": "clickerp.insight.rule",
   "/odoo/action-clickerp_insights.action_page_inbox": "clickerp_insights.workspace",
   "/odoo/action-clickerp_l10n_id_tax.action_number_import": "clickerp.tax.number.import",
@@ -10799,16 +11663,19 @@
   "/odoo/action-clickerp_payroll.action_payslip": "hr.payslip",
   "/odoo/action-clickerp_payroll.action_payslip_run": "hr.payslip.run",
   "/odoo/action-clickerp_payroll.action_run_wizard": "hr.payslip.run.wizard",
+  "/odoo/action-clickerp_payroll_id.action_tax_recap": "hr.payroll.tax.recap",
   "/odoo/action-clickerp_payroll_policy.action_overtime_all": "hr.overtime.request",
   "/odoo/action-clickerp_payroll_policy.action_overtime_mine": "hr.overtime.request",
   "/odoo/action-clickerp_payroll_policy.action_thr_policy": "hr.thr.policy",
   "/odoo/action-clickerp_payroll_policy.action_thr_wizard": "hr.thr.wizard",
   "/odoo/action-clickerp_performance.action_adjustment": "clickerp.work.adjustment",
+  "/odoo/action-clickerp_performance.action_instance": "clickerp.sla.instance",
   "/odoo/action-clickerp_performance.action_page_my": "clickerp_performance",
   "/odoo/action-clickerp_performance.action_page_processes": "clickerp_performance",
   "/odoo/action-clickerp_performance.action_page_radar": "clickerp_performance",
   "/odoo/action-clickerp_performance.action_page_workload": "clickerp_performance",
   "/odoo/action-clickerp_performance.action_period": "clickerp.kpi.period",
+  "/odoo/action-clickerp_performance.action_snapshot": "clickerp.kpi.snapshot",
   "/odoo/action-clickerp_pi_analytics.action_pi_analytics_demand": "clickerp_pi_analytics",
   "/odoo/action-clickerp_pi_capability.action_capability": "pi.product.capability",
   "/odoo/action-clickerp_pi_capability.action_capability_search": "pi.capability.search",
@@ -10867,6 +11734,7 @@
   "/odoo/action-clickerp_wa_marketing.action_wa_auto_control": "clickerp.wa.auto.control",
   "/odoo/action-crm.crm_lead_action_forecast": "crm.lead",
   "/odoo/action-crm.crm_opportunity_report_action": "crm.lead",
+  "/odoo/action-link_tracker.link_tracker_action": "link.tracker",
   "/odoo/action-stock.method_action_picking_tree_incoming": "stock.picking",
   "/odoo/action-stock.method_action_picking_tree_outgoing": "stock.picking",
   "/odoo/action-stock.stock_scrapped_moves_action": "stock.move",
@@ -10897,6 +11765,7 @@
   "/odoo/users": "res.users",
   "/odoo/vendor-bills": "account.move",
   "/odoo/vendor-payments": "account.payment",
-  "/odoo/vendor-refunds": "account.move"
+  "/odoo/vendor-refunds": "account.move",
+  "/odoo/visitors": "website.visitor"
  }
 }

@@ -462,3 +462,8 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - **Produksi ✅** Order terdampak diputuskan sebelum ECO berlaku, dan ramalan jadwal induk diusulkan dari penjualan.
 - **Peran ✅** Hak cuti dan absensi milik sendiri ada di semua peran.
 - **Pelajaran:** `service or self.Service` salah untuk model layanan, karena recordset kosong bernilai salah. Pakai `is None`.
+
+## 2026-12-27 — Dua belas panduan terakhir, branch `docs/panduan-sisa`
+
+- **Pusat Panduan ✅** Semua 126 kasus sudah ditulis. Enam di antaranya memakai jalan sementara dan menyebut batasnya.
+- **Pelajaran:** kasus yang fiturnya belum ada tetap bisa berguna bila jalan sementaranya dicoba dulu dengan hak tiap peran, dan judulnya tidak menjanjikan lebih dari hasilnya.
