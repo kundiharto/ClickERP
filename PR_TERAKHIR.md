@@ -1,3 +1,15 @@
+# PR_TERAKHIR — Variasi pekerjaan proyek, teknisi, produksi, IT, dan manajer di Pusat Panduan (`docs/tutorials`, `clickerp_help`)
+
+Sepuluh kasus baru untuk pekerjaan yang sering ditemui tetapi tidak persis sama setiap kali. Delapan puluh delapan dari 126 kasus kini tertulis.
+
+- **Isi.** Proyek (SLP-L2-01 dan 02), Teknisi (QCK-L2-01), Produksi (PRD-L2-01), IT dan Markom (ITM-L2-01 sampai 05), dan Manajer (MGT-L2-01).
+- **Tidak ada perubahan kode.** Hanya artikel, indeks, dan dokumen.
+- **Belum ditulis:** 38 kasus, sebagian besar kasus kendali (L4) dan sebagian variasi SDM.
+- **Hasil tes:** 20 tes server di `clickerp_help` di salinan data simulasi 2026, 0 gagal. Alat panduan 31 tes; `validate`, `tinjau --ketat`, dan `periksa_readme.py` lulus.
+- **Dicoba:** alur utama setiap kasus dijalankan di salinan data simulasi 2026 dengan akun peran yang bersangkutan, lewat fungsi yang sama dengan tombolnya. Shop Floor dan Perincian komponen juga dibuka di layar.
+- **Belum diuji:** aplikasi AI sungguhan, website sungguhan, dan pelacakan nomor seri pada produksi nyata, karena data simulasi belum memakainya. Sebagian jalan cadangan di tabel Jebakan Umum juga belum dicoba. Isinya belum dibaca orang yang mengerjakannya sehari-hari.
+- **Pemasangan:** cadangkan database, lalu `-u clickerp_help` dan mulai ulang server. Tidak ada migrasi. Bila daftar peluang dipasang, salin ulang `_friction/` lalu jalankan `build-index`.
+
 # PR_TERAKHIR — Salinan lampiran mengikuti izin data asalnya (`clickerp_documents`, `clickerp_roles`)
 
 Perbaikan keamanan. Lampiran karyawan, slip gaji, penilaian, dan transaksi disalin otomatis ke folder Dokumen, dan sebelumnya salinannya mengikuti izin folder, bukan izin data asalnya.

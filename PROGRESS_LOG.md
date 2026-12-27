@@ -256,6 +256,13 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - **Migrasi:** satu kolom baru (`paid_with_id`), tanpa skrip.
 - **Pelajaran:** field hitung di jendela yang belum tersimpan menerima rekaman sementara; gabungannya dengan hasil pencarian terhitung dua kali, jadi pakai `_origin` dan uji lewat `Form`. Status penerimaan dihitung ulang saat ada pembuangan, jadi jangan dijadikan syarat.
 
+## 2026-12-27 — Variasi pekerjaan proyek, teknisi, produksi, IT, dan manajer, branch `docs/panduan-variasi-2`
+
+- **Isi ✅** 10 kasus: SLP-L2-01 dan 02, QCK-L2-01, PRD-L2-01, ITM-L2-01 sampai 05, dan MGT-L2-01. Alur utamanya dijalankan di salinan data simulasi 2026 dengan akun perannya.
+- **Belum:** 38 kasus, sebagian besar kasus kendali (L4) dan milik SDM, serta pemeriksaan isi oleh orang yang mengerjakannya sehari-hari.
+- **Migrasi:** tidak ada.
+- **Pelajaran:** `key_buttons` hanya boleh memuat tombol yang terekam di peta layar; tombol di jendela kecil cukup disebut di isi artikel. Tulis tabel Jebakan Umum setelah pesan galatnya benar-benar dimunculkan, karena satu pesan bisa punya dua sebab.
+
 ## 2026-12-27 — Salinan lampiran mengikuti izin data asalnya (FRIC-DOC-02), branch `fix/berkas-sdm`
 
 - **Salinan ✅** Dibaca, diubah, dan diunduh hanya oleh orang yang boleh membuka data asalnya. Pengunggah tidak mendapat hak tambahan, dan sub-folder otomatis tidak lagi menjadi miliknya.

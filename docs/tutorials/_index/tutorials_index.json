@@ -1593,7 +1593,7 @@
   {
    "id": "SLP-L2-01",
    "title": "Cari alat menurut rentang ukur saat merek tidak disebut",
-   "summary": "Instansi hanya menulis spesifikasi, misalnya 0-10 bar, tanpa merek atau tipe.",
+   "summary": "Instansi hanya menulis rentang ukur, tanpa merek. Cari alat yang mencakup rentang itu walau satuannya berbeda dengan datasheet.",
    "problem": "Instansi hanya menulis spesifikasi, misalnya 0-10 bar, tanpa merek atau tipe.",
    "primary_role": "sales-proyek",
    "related_roles": [
@@ -1607,37 +1607,75 @@
     "clickerp_pi_capability",
     "clickerp_pi_inquiry"
    ],
-   "tags": [],
+   "tags": [
+    "rentang ukur",
+    "spesifikasi",
+    "tanpa merek",
+    "satuan",
+    "bar",
+    "psi",
+    "instansi",
+    "pengadaan"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_production",
-    "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_sales",
-    "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service",
-    "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply",
-    "clickerp_roles.role_supply_manager"
+    "clickerp_pi_core.group_pi_user"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "partial",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Produk ▸ Cari Alat Menurut Kemampuan. Data sandbox belum berisi kemampuan produk, jadi isi dulu satu alat bersama Staf Pembelian sebelum mencari.",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Produk Intelijen ▸ Produk ▸ Cari Alat Menurut Kemampuan",
+    "Produk Intelijen ▸ Produk ▸ Kemampuan Produk",
     "Produk Intelijen ▸ Inquiry ▸ Ruang Kerja Inquiry"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "slp l2 01 cari alat menurut rentang ukur saat merek tidak disebut instansi hanya menulis spesifikasi misalnya 0 10 bar tanpa atau tipe sales proyek teknisi qc kalibrasi purchasing sourcing produk intelijen kemampuan inquiry ruang kerja clickerp pi capability product intelligence"
+   "deep_links": [
+    {
+     "label": "Buka Cari Alat Menurut Kemampuan",
+     "url": "/odoo/action-clickerp_pi_capability.action_capability_search",
+     "required_permissions": [
+      "clickerp_pi_core.group_pi_user"
+     ],
+     "menu_xmlid": "clickerp_pi_capability.menu_capability_search",
+     "action_xmlid": "clickerp_pi_capability.action_capability_search"
+    },
+    {
+     "label": "Buka Kemampuan Produk",
+     "url": "/odoo/action-clickerp_pi_capability.action_capability",
+     "required_permissions": [
+      "clickerp_pi_core.group_pi_user"
+     ],
+     "menu_xmlid": "clickerp_pi_capability.menu_capability",
+     "action_xmlid": "clickerp_pi_capability.action_capability"
+    },
+    {
+     "label": "Buka Ruang Kerja Inquiry",
+     "url": "/odoo/action-clickerp_pi_inquiry.action_pi_workspace",
+     "required_permissions": [
+      "clickerp_pi_core.group_pi_user"
+     ],
+     "menu_xmlid": "clickerp_pi_inquiry.menu_pi_workspace",
+     "action_xmlid": "clickerp_pi_inquiry.action_pi_workspace"
+    }
+   ],
+   "friction": {
+    "friction_level": "moderate",
+    "current_step_count": 7,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-CAP-01"
+    ]
+   },
+   "searchable_text": "slp l2 01 cari alat menurut rentang ukur saat merek tidak disebut instansi hanya menulis spesifikasi misalnya 0 10 bar tanpa atau tipe yang mencakup itu walau satuannya berbeda dengan datasheet sales proyek teknisi qc kalibrasi purchasing sourcing satuan psi pengadaan produk intelijen kemampuan inquiry ruang kerja clickerp pi capability product intelligence dikerjakan oleh dibantu staf pembelian mengisi dan verifikator teknis mengesahkannya dipakai permintaan berisi manometer 010 harus sudah ada alatnya diisi di hasil akhir daftar pendek benar diminta panitia tekanan sampai akurasi 1 cocok 0150 anda mencari menemukan apa pun padahal gudang buka daftarnya masih kosong data latihan wajar 2 minta membuka satu menambah baris lalu menyimpannya 3 pilih 150 tadi ikut muncul baca spesifikasinya pisahkan diukur simpan kalimat aslinya isi dari persis seperti perlu mengubahnya ke 4 biarkan kecocokan pada seluruh klik 5 kolom status verifikasinya ikon untuk melihat 6 penawaran resmi centang terverifikasi sekali lagi 7 masukkan lanjutkan biasa estafet bila tahu tetapi sebutkan nama produknya ia mengklik siapkan angkanya draf belum diperiksa siapa verifikasi sebelum masuk berkas disamakan sistem sebaliknya berarti seluruhnya 06 beririsan ingin mendekati disaring menampilkannya membandingkannya tanda perkiraan dasarnya absolut relatif pastikan dulu terjadi penyebab dilakukan rentangnya memang tersedia kosongkan tetap jenis semua angka keduanya hilang dicentang disahkan memeriksanya pesan memilih suhu akurasinya kurang bandingkan sendiri tulis penyimpangannya pernah dijual ikuti discovery help l3 asli tersimpan dibandingkan"
   },
   {
    "id": "SLP-L2-02",
    "title": "Kontrak kalibrasi tahunan: buat, tagih, dan perpanjang",
-   "summary": "Kontrak jasa berkala terlewat ditagih atau habis tanpa ada yang menawarkan perpanjangan.",
+   "summary": "Buat kontrak sekali, biarkan sistem menagih tiap periode, lalu tawarkan perpanjangan sebelum pelanggan mencari penyedia lain.",
    "problem": "Kontrak jasa berkala terlewat ditagih atau habis tanpa ada yang menawarkan perpanjangan.",
    "primary_role": "sales-proyek",
    "related_roles": [
@@ -1651,31 +1689,64 @@
     "clickerp_subscriptions",
     "sale"
    ],
-   "tags": [],
+   "tags": [
+    "kontrak",
+    "langganan",
+    "kalibrasi tahunan",
+    "perpanjang",
+    "tagih berkala",
+    "jasa"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_accountant",
-    "clickerp_roles.role_finance_manager",
-    "clickerp_roles.role_production",
-    "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_sales",
-    "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service",
-    "clickerp_roles.role_service_manager"
+    "sales_team.group_sale_salesman",
+    "account.group_account_invoice",
+    "clickerp_quality.group_quality_user"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "active",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Langganan ▸ Langganan. Saringan Dalam Proses sudah menyala dan berisi 41 kontrak kalibrasi berkala.",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
-    "Langganan ▸ Langganan ▸ Langganan"
+    "Langganan ▸ Langganan ▸ Langganan",
+    "Langganan ▸ Langganan ▸ Penawaran"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "slp l2 02 kontrak kalibrasi tahunan buat tagih dan perpanjang jasa berkala terlewat ditagih atau habis tanpa ada yang menawarkan perpanjangan sales proyek instansi finance ar ap tax teknisi qc langganan clickerp subscriptions sale"
+   "deep_links": [
+    {
+     "label": "Buka Langganan",
+     "url": "/odoo/action-clickerp_subscriptions.action_subscription_all",
+     "required_permissions": [
+      "clickerp_roles.group_business_view",
+      "sales_team.group_sale_salesman"
+     ],
+     "menu_xmlid": "clickerp_subscriptions.menu_sub_all",
+     "action_xmlid": "clickerp_subscriptions.action_subscription_all"
+    },
+    {
+     "label": "Buka Penawaran Langganan",
+     "url": "/odoo/action-clickerp_subscriptions.action_subscription_quotes",
+     "required_permissions": [
+      "clickerp_roles.group_business_view",
+      "sales_team.group_sale_salesman"
+     ],
+     "menu_xmlid": "clickerp_subscriptions.menu_sub_quotes",
+     "action_xmlid": "clickerp_subscriptions.action_subscription_quotes"
+    }
+   ],
+   "friction": {
+    "friction_level": "high_friction",
+    "current_step_count": 7,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-SUB-01",
+     "FRIC-SUB-02",
+     "FRIC-KAL-01"
+    ]
+   },
+   "searchable_text": "slp l2 02 kontrak kalibrasi tahunan buat tagih dan perpanjang jasa berkala terlewat ditagih atau habis tanpa ada yang menawarkan perpanjangan sekali biarkan sistem menagih tiap periode lalu tawarkan sebelum pelanggan mencari penyedia lain sales proyek instansi finance ar ap tax teknisi qc langganan penawaran clickerp subscriptions sale dikerjakan oleh dibantu keuangan memantau pembayaran mengerjakan jasanya dipakai saat setuju memakai sama setiap bulan tahun harus sudah produk bertanda berulang plan penagihannya dibuat hasil akhir faktur terbit ditawarkan waktunya sebuah rumah sakit mengontrak untuk 40 alat pertama lancar karena semua orang ingat kedua memegangnya pindah tidak kontraknya jatuh ke pesaing sadar 1 buka baca kolom berikutnya mrr 2 satu tab tombol di atasnya 3 hapus saringan dalam proses cari berhenti alasan penutupan nya jangan mengklik sekarang berlatih seperti biasa pilih bulanan pesanan hanya isi baris biaya bayar misalnya survei awal boleh ditulis tersendiri mulai bila berjalan hari ini konfirmasi setelah 4 memeriksa menerbitkan 5 jadwalkan aktivitas diri sendiri 60 berakhir dengan judul 6 tiba klik membuat baru dari 7 sesuaikan harganya itu dikirim dikonfirmasi lama ditutup estafet beri tahu meminta nomor po termin khusus otomatis jadi permintaan tercatat tanggal tagihnya kirim daftar jadwal kunjungannya mengurus tagihan kerjanya tetap terpisah masuk memuat dimulai selesai dua kali penagihan sampai diperpanjang dijeda gagal ditandai pengecualian penjualnya mendapat pernah bisa dibatalkan gunakan tutup alasannya terjadi penyebab dilakukan depan diklik padahal minta membatalkannya nota kredit banyak sekaligus lanjutkan selama ikut bergeser administrator menyesuaikan tertagih lagi menyalin ditolak belum tunggu pertamanya kosong periksa menambah tengah perlu ulang upsell sisa periodenya dihitung sebagian terisi benar lamanya berstatus"
   },
   {
    "id": "SLP-L3-01",
@@ -4144,7 +4215,7 @@
   {
    "id": "QCK-L2-01",
    "title": "Siapkan titik pemeriksaan untuk kategori alat ukur tertentu",
-   "summary": "Tidak semua barang perlu diuji; alat ukur butuh uji ukur bertoleransi, sedangkan aksesori cukup dilihat.",
+   "summary": "Buat uji ukur bertoleransi untuk satu jenis alat, dan pastikan setiap kategorinya terpilih agar tidak ada barang yang lolos tanpa diperiksa.",
    "problem": "Tidak semua barang perlu diuji; alat ukur butuh uji ukur bertoleransi, sedangkan aksesori cukup dilihat.",
    "primary_role": "teknisi-qc",
    "related_roles": [
@@ -4157,29 +4228,64 @@
    "modules": [
     "clickerp_quality"
    ],
-   "tags": [],
+   "tags": [
+    "titik kontrol",
+    "toleransi",
+    "kategori",
+    "uji ukur",
+    "mutu",
+    "penerimaan"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_production",
-    "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_service",
-    "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply_manager",
-    "clickerp_roles.role_warehouse"
+    "clickerp_quality.group_quality_manager",
+    "clickerp_quality.group_quality_user",
+    "stock.group_stock_user"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "active",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Mutu ▸ Konfigurasi ▸ Titik Kontrol. Ada dua titik lulus atau gagal: pemeriksaan fisik saat penerimaan dan uji fungsi sebelum kirim.",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
-    "Mutu ▸ Konfigurasi ▸ Titik Kontrol"
+    "Mutu ▸ Konfigurasi ▸ Titik Kontrol",
+    "Mutu ▸ Kontrol ▸ Pemeriksaan Mutu"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "qck l2 01 siapkan titik pemeriksaan untuk kategori alat ukur tertentu tidak semua barang perlu diuji butuh uji bertoleransi sedangkan aksesori cukup dilihat teknisi qc kalibrasi gudang logistik produksi perakitan mutu konfigurasi kontrol clickerp quality"
+   "deep_links": [
+    {
+     "label": "Buka Titik Kontrol",
+     "url": "/odoo/action-clickerp_quality.action_quality_point",
+     "required_permissions": [
+      "clickerp_quality.group_quality_manager"
+     ],
+     "menu_xmlid": "clickerp_quality.menu_quality_point",
+     "action_xmlid": "clickerp_quality.action_quality_point"
+    },
+    {
+     "label": "Buka Pemeriksaan Mutu",
+     "url": "/odoo/action-clickerp_quality.action_quality_check",
+     "required_permissions": [
+      "clickerp_quality.group_quality_user",
+      "clickerp_roles.group_business_view",
+      "mrp.group_mrp_user",
+      "stock.group_stock_user"
+     ],
+     "menu_xmlid": "clickerp_quality.menu_quality_check",
+     "action_xmlid": "clickerp_quality.action_quality_check"
+    }
+   ],
+   "friction": {
+    "friction_level": "high_friction",
+    "current_step_count": 7,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-QC-03",
+     "FRIC-QC-02"
+    ]
+   },
+   "searchable_text": "qck l2 01 siapkan titik pemeriksaan untuk kategori alat ukur tertentu tidak semua barang perlu diuji butuh uji bertoleransi sedangkan aksesori cukup dilihat buat satu jenis dan pastikan setiap kategorinya terpilih agar ada yang lolos tanpa diperiksa teknisi qc kalibrasi gudang logistik produksi perakitan kontrol toleransi mutu penerimaan konfigurasi clickerp quality dikerjakan oleh manajer dibantu menjalankan ujinya menerima barangnya dipakai saat diukur lain harus sudah nilai acuan dari datasheet serta pembandingnya hasil akhir itu tertahan sampai ukurnya masuk pressure gauge datang bersama lima puluh kabel kabelnya dihitung tetapi nya dibandingkan dengan hanya menanyakan lulus atau gagal mengklik setelah melihat bentuknya sebulan kemudian pelanggan mengembalikan pembacaannya meleset 1 buka lalu fisik kelengkapan nomor seri 2 baca daftar produk ditulis per 3 bandingkan fungsi sebelum kirim perhatikan tipe operasi stok jangan mengubahnya klik baru beri judul menyebut misalnya tekanan 10 bar pilih pengukuran isi batas bawah atas satuan memeriksa order pengiriman 4 tambahkan dimaksud termasuk di bawahnya 5 biarkan wajib tercentang tulis cara mengujinya petunjuk 6 peringatan formulirnya bila tertulis ini berlaku belum 7 coba sungguhan berikutnya pemeriksaannya muncul estafet ke tahu mana berapa toleransinya ia mengisi konfirmasi kabari bahwa akan supaya jadwal kirimnya memperhitungkan waktu luar bisa diluluskan menandainya menahan transfernya tombol validasi menyebutkan dilakukan induk mencakup memilih otomatis digital transfer ikut disiapkan titiknya dibuat berubah membuat mengerjakan terjadi penyebab alatnya produknya berada anak dipilih kontrolnya periksa terlanjur baut kosong jadi pernah batasnya ditolak lebih besar daripada angkanya bukan selisihnya 20 unit dalam ikuti berisi berseri tiap help l3 02 impor diterima tahan catat minta tindakan berasal anaknya tampil memunculkan"
   },
   {
    "id": "QCK-L3-01",
@@ -4540,7 +4646,7 @@
   {
    "id": "PRD-L2-01",
    "title": "Catat nomor seri sensor dan unit jadi saat merakit",
-   "summary": "Bila sensor bermasalah, tim harus tahu unit mana yang memakainya.",
+   "summary": "Pastikan nomor seri sensor yang terpasang sama dengan yang tercatat, supaya unit yang memakai sensor bermasalah bisa ditemukan.",
    "problem": "Bila sensor bermasalah, tim harus tahu unit mana yang memakainya.",
    "primary_role": "produksi",
    "related_roles": [
@@ -4554,29 +4660,63 @@
     "clickerp_mrp_shopfloor",
     "stock"
    ],
-   "tags": [],
+   "tags": [
+    "nomor seri",
+    "sensor",
+    "rakit",
+    "telusur",
+    "shop floor",
+    "komponen"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_production",
-    "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_service",
-    "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply_manager",
-    "clickerp_roles.role_warehouse"
+    "mrp.group_mrp_user",
+    "clickerp_quality.group_quality_user",
+    "stock.group_stock_user"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "partial",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Manufaktur ▸ Operasi ▸ Order Produksi. Buka satu order yang sudah selesai dan baca tab Komponen. Sensor di data latihan belum dilacak per nomor seri.",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
-    "Manufaktur ▸ Operasi ▸ Shop Floor"
+    "Manufaktur ▸ Operasi ▸ Shop Floor",
+    "Manufaktur ▸ Operasi ▸ Order Produksi"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "prd l2 01 catat nomor seri sensor dan unit jadi saat merakit bila bermasalah tim harus tahu mana yang memakainya produksi perakitan teknisi qc kalibrasi gudang logistik manufaktur operasi shop floor clickerp mrp shopfloor stock inventaris"
+   "deep_links": [
+    {
+     "label": "Buka Shop Floor",
+     "url": "/odoo/action-clickerp_mrp_shopfloor.action_clickerp_shopfloor",
+     "required_permissions": [
+      "mrp.group_mrp_user"
+     ],
+     "menu_xmlid": "clickerp_mrp_shopfloor.menu_clickerp_shopfloor",
+     "action_xmlid": "clickerp_mrp_shopfloor.action_clickerp_shopfloor"
+    },
+    {
+     "label": "Buka Order Produksi",
+     "url": "/odoo/manufacturing",
+     "required_permissions": [
+      "clickerp_roles.group_business_view",
+      "mrp.group_mrp_manager",
+      "mrp.group_mrp_user"
+     ],
+     "menu_xmlid": "mrp.menu_mrp_production_action",
+     "action_xmlid": "mrp.mrp_production_action"
+    }
+   ],
+   "friction": {
+    "friction_level": "high_friction",
+    "current_step_count": 7,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-SHF-01",
+     "FRIC-SHF-04"
+    ]
+   },
+   "searchable_text": "prd l2 01 catat nomor seri sensor dan unit jadi saat merakit bila bermasalah tim harus tahu mana yang memakainya pastikan terpasang sama dengan tercatat supaya memakai bisa ditemukan produksi perakitan teknisi qc kalibrasi gudang logistik rakit telusur shop floor komponen manufaktur operasi order clickerp mrp shopfloor stock inventaris dikerjakan oleh supervisor dibantu menyerahkan sensornya menguji unitnya dipakai panel atau punya sudah ada pelacakan menyala serta jadinya dilacak per hasil akhir setiap berapa pabrik mengumumkan satu itu di salah dari dua belas terkirim nomornya benar anda menghubungi pelanggan tidak membongkar kota 1 buka lalu selesai 2 baca tab itulah tempat pelacakannya 3 lihat kartunya jangan mengklik lot berlatih produksinya klik perincian pada baris dipesankan sistem ambil cocokkan labelnya perlu dicatat terpakai sendiri ditutup 4 lain lagi ganti barisnya simpan jumlahnya tetap 5 kerjakan perakitannya seperti biasa 6 registrasi tulis untuk 7 tempel label sebelum pindah meja tutup estafet minta sesuai bukan sembarang tipe ke serahkan ujinya menyebut memesankan begitu stoknya tersedia dipotong menambah mengganti gunakan hanya belum boleh sekali ditolak tanpa membuatkan urut tentu terjadi penyebab dilakukan padahal hapus pesan telah ditetapkan kembalikan dikenal muncul ketik baru dibuat peringatan pilih tetapi periksa sebelumnya kolom produknya administrator menyalakan mengatur ingin ini diumumkan ikuti lacak alat masuk kapan dikirim siapa lewat serinya help gdg l3 02 berjumlah ditempel asing daftar"
   },
   {
    "id": "PRD-L3-01",
@@ -4988,7 +5128,7 @@
   {
    "id": "ITM-L2-01",
    "title": "Buat katalog berharga tanpa memakai harga yang sudah kedaluwarsa",
-   "summary": "Harga di brosur sering tertinggal, lalu pelanggan menagih harga lama.",
+   "summary": "Susun katalog dari harga yang masih berlaku. Bila satu harga berakhir, katalognya pensiun sendiri dan harus disusun ulang.",
    "problem": "Harga di brosur sering tertinggal, lalu pelanggan menagih harga lama.",
    "primary_role": "it-markom",
    "related_roles": [
@@ -5003,40 +5143,71 @@
     "clickerp_pi_creative",
     "clickerp_pi_core"
    ],
-   "tags": [],
+   "tags": [
+    "katalog",
+    "brosur",
+    "daftar harga",
+    "kedaluwarsa",
+    "rilis",
+    "harga"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_admin",
-    "clickerp_roles.role_director",
-    "clickerp_roles.role_finance_manager",
-    "clickerp_roles.role_hr_manager",
-    "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_sales",
-    "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply",
-    "clickerp_roles.role_supply_manager"
+    "clickerp_pi_core.group_pi_user"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "active",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Kreatif ▸ Katalog & Brosur masih kosong. Buat satu katalog latihan berisi dua produk, klik Susun, dan jangan dirilis.",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Produk Intelijen ▸ Kreatif ▸ Katalog & Brosur",
     "Produk Intelijen ▸ Kreatif ▸ Pustaka Aset",
     "Produk Intelijen ▸ Kreatif ▸ Papan Permintaan Kreatif"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "itm l2 01 buat katalog berharga tanpa memakai harga yang sudah kedaluwarsa di brosur sering tertinggal lalu pelanggan menagih lama it digital markom purchasing sourcing sales b2b industri manajer direksi produk intelijen kreatif pustaka aset papan permintaan clickerp pi creative core product intelligence studio komunikasi pemasaran inti"
+   "deep_links": [
+    {
+     "label": "Buka Katalog & Brosur",
+     "url": "/odoo/action-clickerp_pi_creative.action_pi_catalog",
+     "required_permissions": [
+      "clickerp_pi_core.group_pi_user"
+     ],
+     "menu_xmlid": "clickerp_pi_creative.menu_pi_catalog",
+     "action_xmlid": "clickerp_pi_creative.action_pi_catalog"
+    },
+    {
+     "label": "Buka Pustaka Aset",
+     "url": "/odoo/action-clickerp_pi_creative.action_pi_asset",
+     "required_permissions": [
+      "clickerp_pi_core.group_pi_user"
+     ],
+     "menu_xmlid": "clickerp_pi_creative.menu_pi_asset",
+     "action_xmlid": "clickerp_pi_creative.action_pi_asset"
+    },
+    {
+     "label": "Buka Papan Permintaan Kreatif",
+     "url": "/odoo/action-clickerp_pi_creative.action_pi_creative_request",
+     "required_permissions": [
+      "clickerp_pi_core.group_pi_user"
+     ],
+     "menu_xmlid": "clickerp_pi_creative.menu_pi_creative_request",
+     "action_xmlid": "clickerp_pi_creative.action_pi_creative_request"
+    }
+   ],
+   "friction": {
+    "friction_level": "smooth",
+    "current_step_count": 7,
+    "automation_potential": "partial",
+    "friction_refs": []
+   },
+   "searchable_text": "itm l2 01 buat katalog berharga tanpa memakai harga yang sudah kedaluwarsa di brosur sering tertinggal lalu pelanggan menagih lama susun dari masih berlaku bila satu berakhir katalognya pensiun sendiri dan harus disusun ulang it digital markom purchasing sourcing sales b2b industri manajer direksi daftar rilis produk intelijen kreatif pustaka aset papan permintaan clickerp pi creative core product intelligence studio komunikasi pemasaran inti dikerjakan oleh tim dibantu staf pembelian memperbarui menyetujui merilis dipakai saat meminta atau memuat jual ada produknya disetujui harganya punya versi penawaran aktif hasil akhir dirilis dengan tanggal jelas bulan beredar whatsapp mengirim fotonya sana padahal pemasok menaikkan dua minggu tidak salah desainnya masalahnya tahu itu 1 buka klik baru beri judul latihan centang 2 pilih tiga baca isi mana termuat mengapa lain dikecualikan 3 sampai mengikuti paling cepat biarkan jenis selalu dipilih alasan pada selesaikan dulu memang 4 berkas pdf sebagai untuk tata letak bawaan 5 asetnya ajukan persetujuan 6 setelah minta mengklik 7 bagikan berkasnya bersama estafet ke kirim karena belum ia sekali lagi memeriksa bukan orang membuat bisa menyetujuinya menyimpan ketikan diambil memensiunkan hal sama terjadi diganti ditarik ikut spesifikasi berubah sejak akan menahannya terkunci tempat penyebab dilakukan semua diblokir alasannya per dikirim ditolak pesannya perbaiki tiba dipensiunkan kembali draf nya berlakunya pendek hampir keluarkan diperbarui terkirim kabari hari juga unduh sebelum tombolnya tersusun jangan luar penting statusnya terbaca pesan pengirimannya digantikan"
   },
   {
    "id": "ITM-L2-02",
    "title": "Terbitkan artikel produk lalu catat alamat halamannya",
-   "summary": "Artikel sudah disetujui, tetapi tim harus memindahkannya ke website dan memastikan catatannya cocok.",
+   "summary": "Artikel sudah disetujui. Pindahkan ke website, lalu catat alamat halamannya supaya sistem bisa memantau tautannya.",
    "problem": "Artikel sudah disetujui, tetapi tim harus memindahkannya ke website dan memastikan catatannya cocok.",
    "primary_role": "it-markom",
    "related_roles": [
@@ -5049,37 +5220,74 @@
    "modules": [
     "clickerp_pi_content"
    ],
-   "tags": [],
+   "tags": [
+    "artikel",
+    "website",
+    "terbit",
+    "seo",
+    "url",
+    "publikasi",
+    "konten"
+   ],
    "visibility": "role_restricted",
    "required_permissions": [
-    "clickerp_roles.role_admin",
-    "clickerp_roles.role_production",
-    "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_sales",
-    "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service",
-    "clickerp_roles.role_service_manager"
+    "clickerp_pi_core.group_pi_user"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "partial",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Kehadiran Digital ▸ Publikasi. Ada satu artikel yang masih Terjadwal dan 94 yang sudah terbit di dua situs simulasi.",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Produk Intelijen ▸ Konten ▸ Kalender Konten",
     "Produk Intelijen ▸ Konten ▸ Konten",
     "Produk Intelijen ▸ Kehadiran Digital ▸ Publikasi"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "itm l2 02 terbitkan artikel produk lalu catat alamat halamannya sudah disetujui tetapi tim harus memindahkannya ke website dan memastikan catatannya cocok it digital markom teknisi qc kalibrasi sales b2b industri intelijen konten kalender kehadiran publikasi clickerp pi content product intelligence"
+   "deep_links": [
+    {
+     "label": "Buka Kalender Konten",
+     "url": "/odoo/action-clickerp_pi_content.action_pi_content_calendar",
+     "required_permissions": [
+      "clickerp_pi_core.group_pi_user"
+     ],
+     "menu_xmlid": "clickerp_pi_content.menu_pi_content_calendar",
+     "action_xmlid": "clickerp_pi_content.action_pi_content_calendar"
+    },
+    {
+     "label": "Buka Konten",
+     "url": "/odoo/action-clickerp_pi_content.action_pi_content",
+     "required_permissions": [
+      "clickerp_pi_core.group_pi_user"
+     ],
+     "menu_xmlid": "clickerp_pi_content.menu_pi_content_all",
+     "action_xmlid": "clickerp_pi_content.action_pi_content"
+    },
+    {
+     "label": "Buka Publikasi",
+     "url": "/odoo/action-clickerp_pi_content.action_pi_publication",
+     "required_permissions": [
+      "clickerp_pi_core.group_pi_user"
+     ],
+     "menu_xmlid": "clickerp_pi_content.menu_pi_publication",
+     "action_xmlid": "clickerp_pi_content.action_pi_publication"
+    }
+   ],
+   "friction": {
+    "friction_level": "high_friction",
+    "current_step_count": 8,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-WEB-01"
+    ]
+   },
+   "searchable_text": "itm l2 02 terbitkan artikel produk lalu catat alamat halamannya sudah disetujui tetapi tim harus memindahkannya ke website dan memastikan catatannya cocok pindahkan supaya sistem bisa memantau tautannya it digital markom teknisi qc kalibrasi sales b2b industri terbit seo url publikasi konten intelijen kalender kehadiran clickerp pi content product intelligence dikerjakan oleh dibantu isinya benar memakai dipakai saat siap tayang di yang ada versi akun untuk masuk hasil akhir alamatnya tercatat cara merawat tachometer sejak selasa hari jumat bertanya mana ternyata artikelnya tidak mencatatnya mengira itu belum jadi tahu rusak dua bulan kemudian 1 buka cari satu berstatus terjadwal 2 kontennya bandingkan judul isi data versinya 3 baca serta pemeriksaan jangan mencatat berlatih pastikan tujuan terisi klik jadwalkan salin juga deskripsi slug mengubah kalimatnya 4 tayangkan jendela penyamaran pengunjung membacanya 5 kembali 6 tempel lengkapnya 7 periksa sekarang membuka 8 bila websitenya lebih dari ulangi tiap estafet spesifikasinya berubah sebelum menolak pencatatannya minta ia angka baru anda menulis berikutnya kirim setelah statusnya bukan mengirim menyalin menayangkannya tetap pekerjaan sumbernya diperiksa ulang dicatat diblokir spesifikasi atau harga berakhir membuat ditolak berada situs dipilih tautan lain halaman lama digantikan otomatis sama sebelumnya ditutup pernah dihapus riwayatnya dipertahankan terjadi penyebab dilakukan meminta kolomnya masih kosong dulu karena sumber harganya berganti buat perbaiki ajukan lagi turunkan bagian berbeda salah publikasinya status pindah terhapus lihat memuat help l3 diedit langsung samakan membaca diturunkan produknya ditarik terbuka tanpa dengan peramban berhasil menerima"
   },
   {
    "id": "ITM-L2-03",
    "title": "Akun hasil impor tidak bisa mengajukan cuti atau absen",
-   "summary": "Setelah impor pengguna, sebagian karyawan tidak menemukan menu Cuti padahal perannya sudah benar.",
+   "summary": "Akun yang dibuat lewat impor bisa masuk, tetapi menu Cuti tidak ada. Lengkapi hak dasarnya dan hubungkan ke data karyawan.",
    "problem": "Setelah impor pengguna, sebagian karyawan tidak menemukan menu Cuti padahal perannya sudah benar.",
    "primary_role": "it-markom",
    "related_roles": [
@@ -5093,31 +5301,55 @@
     "hr_holidays",
     "hr_attendance"
    ],
-   "tags": [],
+   "tags": [
+    "impor",
+    "pengguna",
+    "cuti",
+    "absen",
+    "akun",
+    "hak akses",
+    "karyawan"
+   ],
    "visibility": "admin_only",
    "required_permissions": [
-    "clickerp_roles.role_admin",
-    "clickerp_roles.role_hr",
-    "clickerp_roles.role_hr_manager"
+    "base.group_system"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "partial",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Pengaturan ▸ User & Perusahaan ▸ User. Buka satu akun karyawan dan baca hak Cuti serta Absensi-nya sebagai pembanding.",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Pengaturan ▸ User & Perusahaan ▸ User"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "itm l2 03 akun hasil impor tidak bisa mengajukan cuti atau absen setelah pengguna sebagian karyawan menemukan menu padahal perannya sudah benar it digital markom hr ga pengaturan user perusahaan clickerp roles holidays attendance peran integrasi lintas modul absensi"
+   "deep_links": [
+    {
+     "label": "Buka User",
+     "url": "/odoo/users",
+     "required_permissions": [
+      "base.group_erp_manager",
+      "base.group_system"
+     ],
+     "menu_xmlid": "base.menu_action_res_users",
+     "action_xmlid": "base.action_res_users"
+    }
+   ],
+   "friction": {
+    "friction_level": "high_friction",
+    "current_step_count": 6,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-USR-01"
+    ]
+   },
+   "searchable_text": "itm l2 03 akun hasil impor tidak bisa mengajukan cuti atau absen setelah pengguna sebagian karyawan menemukan menu padahal perannya sudah benar yang dibuat lewat masuk tetapi ada lengkapi hak dasarnya dan hubungkan ke data it digital markom hr ga akses pengaturan user perusahaan clickerp roles holidays attendance peran integrasi lintas modul absensi dikerjakan oleh administrator tim dibantu staf sdm memastikan karyawannya dipakai saat banyak sekaligus lalu harus akunnya aktif akhir setiap punya terhubung satu dua belas gudang diimpor hari jumat semuanya semua inventaris tampil senin seorang di antaranya ingin sama persis dengan rekan lama menunya lengkap 1 buka 2 baca isian aksesnya keduanya terisi 3 lihat apakah itu jangan mengubah apa pun bermasalah pada isi edit sendiri simpan periksa bila dari formulir 4 memang belum klik buat 5 minta orangnya keluar lagi coba membuka 6 ulangi untuk bukan hanya melapor estafet kirim daftar baru dihubungkan ia melengkapi atasan jadwal kerja jatah cutinya tanpa jenis tetap diajukan beri tahu bahwa diperbaiki mencoba juga memuat diberikan sebagai bawaan terpisah kolom berkas menggantikan bawaannya karena bersama kehilangan adalah hal berbeda dicatat atas nama terjadi penyebab dilakukan kosong ajukan kepegawaian saya ditolak layarnya terbuka pengajuannya diklik datanya arsipkan sebelum mencatat akan mengimpor berkasnya tambahkan utuh orang perlu ikuti pas help l1 02 tepat berhasil berikutnya"
   },
   {
    "id": "ITM-L2-04",
    "title": "Menyambungkan aplikasi AI luar dengan data yang dibatasi",
-   "summary": "Karyawan ingin memakai aplikasi AI sendiri, tetapi perusahaan perlu membatasi data yang dibacanya.",
+   "summary": "Karyawan ingin memakai aplikasi AI sendiri. Nyalakan sambungannya, batasi bidang datanya, dan cabut dalam satu klik.",
    "problem": "Karyawan ingin memakai aplikasi AI sendiri, tetapi perusahaan perlu membatasi data yang dibacanya.",
    "primary_role": "it-markom",
    "related_roles": [
@@ -5129,38 +5361,72 @@
    "modules": [
     "clickerp_mcp"
    ],
-   "tags": [],
+   "tags": [
+    "ai",
+    "sambungan",
+    "kunci",
+    "batas data",
+    "cabut akses",
+    "keamanan"
+   ],
    "visibility": "admin_only",
    "required_permissions": [
-    "clickerp_roles.role_admin",
-    "clickerp_roles.role_director",
-    "clickerp_roles.role_finance_manager",
-    "clickerp_roles.role_hr_manager",
-    "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply_manager"
+    "base.group_system"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "active",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "AI ▸ Pengaturan Sambungan. Sambungannya masih mati. Baca pilihannya tanpa menyalakannya.",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "AI ▸ Pengaturan Sambungan",
     "AI ▸ Aplikasi Tersambung",
     "AI ▸ Aplikasi Terdaftar"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "itm l2 04 menyambungkan aplikasi ai luar dengan data yang dibatasi karyawan ingin memakai sendiri tetapi perusahaan perlu membatasi dibacanya it digital markom manajer direksi pengaturan sambungan tersambung terdaftar clickerp mcp"
+   "deep_links": [
+    {
+     "label": "Buka Pengaturan Sambungan",
+     "url": "/odoo/action-clickerp_mcp.action_mcp_settings",
+     "required_permissions": [
+      "base.group_system"
+     ],
+     "menu_xmlid": "clickerp_mcp.menu_settings",
+     "action_xmlid": "clickerp_mcp.action_mcp_settings"
+    },
+    {
+     "label": "Buka Aplikasi Tersambung",
+     "url": "/odoo/action-clickerp_mcp.action_connection",
+     "required_permissions": [
+      "base.group_system",
+      "clickerp_mcp.group_mcp_user"
+     ],
+     "menu_xmlid": "clickerp_mcp.menu_connections",
+     "action_xmlid": "clickerp_mcp.action_connection"
+    },
+    {
+     "label": "Buka Aplikasi Terdaftar",
+     "url": "/odoo/action-clickerp_mcp.action_client",
+     "required_permissions": [
+      "base.group_system"
+     ],
+     "menu_xmlid": "clickerp_mcp.menu_clients",
+     "action_xmlid": "clickerp_mcp.action_client"
+    }
+   ],
+   "friction": {
+    "friction_level": "smooth",
+    "current_step_count": 7,
+    "automation_potential": "partial",
+    "friction_refs": []
+   },
+   "searchable_text": "itm l2 04 menyambungkan aplikasi ai luar dengan data yang dibatasi karyawan ingin memakai sendiri tetapi perusahaan perlu membatasi dibacanya nyalakan sambungannya batasi bidang datanya dan cabut dalam satu klik it digital markom manajer direksi sambungan kunci batas akses keamanan pengaturan tersambung terdaftar clickerp mcp dikerjakan oleh administrator tim dibantu direktur menyetujui kebijakannya aplikasinya dipakai saat bertanya tentang lewat miliknya harus sudah ada alamat berawalan https persetujuan apa boleh keluar hasil akhir hanya membaca dipilih bisa dicabut kapan saja seorang sales mengunduh daftar pelanggan ke excel lalu mengunggahnya supaya berkas itu kini berada di tidak ditarik resmi lebih aman seperlunya hak orang setiap permintaannya tercatat 1 buka perhatikan bahwa mati 2 baca per menit hari serta pilihan bagian tingkat lanjut 3 daftarnya kosong tutup tanpa menyimpan pun sepakati dulu mana dibaca isi centang simpan beri pengguna kepada memerlukannya formulir akunnya 4 minta membuka mengklik sambungkan 5 ia memilih sesedikit mungkin mengisi berlaku buat 6 menyalin pengaturannya juga karena kuncinya tampil sekali saya salin 7 setelah seminggu riwayat periksa ditanyakan estafet jelaskan jawaban dicocokkan sebelum dikirim dibagikan laporkan siapa dibuka berakhirnya pemiliknya tetap tertutup walau berhak cakupannya diperluas usulan bukan perubahan bila diizinkan mengusulkan baru berubah orangnya alamatnya wajib kecuali untuk komputer sama berkali kali ditolak dijeda diberi tahu terjadi penyebab dilakukan pesan belum dinyalakan masih mendapat izin punya tambahkan haknya akun http pasang hilang ponsel atau laptopnya lain banyak ulang karyawannya ikuti mencabut pada terakhirnya help l3 03 tanggal riwayatnya diperiksa"
   },
   {
    "id": "ITM-L2-05",
    "title": "Lampiran faktur dan karyawan terkumpul sendiri di folder",
-   "summary": "Berkas tersebar di tiap transaksi dan harus dicari satu per satu saat pemeriksaan.",
+   "summary": "Lampiran faktur, pesanan, dan karyawan bisa masuk sendiri ke folder yang tepat. Salinannya hanya terbuka untuk orang yang boleh melihat data asalnya.",
    "problem": "Berkas tersebar di tiap transaksi dan harus dicari satu per satu saat pemeriksaan.",
    "primary_role": "it-markom",
    "related_roles": [
@@ -5173,30 +5439,78 @@
    "modules": [
     "clickerp_documents"
    ],
-   "tags": [],
+   "tags": [
+    "lampiran",
+    "folder",
+    "arsip",
+    "dokumen",
+    "pemeriksaan",
+    "izin"
+   ],
    "visibility": "admin_only",
    "required_permissions": [
-    "clickerp_roles.role_accountant",
-    "clickerp_roles.role_admin",
-    "clickerp_roles.role_finance_manager",
-    "clickerp_roles.role_hr",
-    "clickerp_roles.role_hr_manager"
+    "clickerp_documents.group_documents_manager"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "partial",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Dokumen ▸ Konfigurasi ▸ Sentralisasi File. Ada dua belas aturan. Folder Layanan Pelanggan sudah berisi lampiran tugas lapangan.",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Dokumen ▸ Konfigurasi ▸ Sentralisasi File",
     "Dokumen ▸ Dokumen",
+    "Dokumen ▸ Konfigurasi ▸ Folder",
     "Dokumen ▸ Minta File"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "itm l2 05 lampiran faktur dan karyawan terkumpul sendiri di folder berkas tersebar tiap transaksi harus dicari satu per saat pemeriksaan it digital markom finance ar ap tax hr ga dokumen konfigurasi sentralisasi file minta clickerp documents"
+   "deep_links": [
+    {
+     "label": "Buka Sentralisasi File",
+     "url": "/odoo/action-clickerp_documents.action_central",
+     "required_permissions": [
+      "clickerp_documents.group_documents_manager"
+     ],
+     "menu_xmlid": "clickerp_documents.menu_central",
+     "action_xmlid": "clickerp_documents.action_central"
+    },
+    {
+     "label": "Buka Dokumen",
+     "url": "/odoo/action-clickerp_documents.action_document",
+     "required_permissions": [
+      "base.group_user"
+     ],
+     "menu_xmlid": "clickerp_documents.menu_documents_root",
+     "action_xmlid": "clickerp_documents.action_document"
+    },
+    {
+     "label": "Buka Folder",
+     "url": "/odoo/action-clickerp_documents.action_folder",
+     "required_permissions": [
+      "base.group_user"
+     ],
+     "menu_xmlid": "clickerp_documents.menu_folder",
+     "action_xmlid": "clickerp_documents.action_folder"
+    },
+    {
+     "label": "Buka Minta File",
+     "url": "/odoo/action-clickerp_documents.action_request_wizard",
+     "required_permissions": [
+      "base.group_user"
+     ],
+     "menu_xmlid": "clickerp_documents.menu_request",
+     "action_xmlid": "clickerp_documents.action_request_wizard"
+    }
+   ],
+   "friction": {
+    "friction_level": "smooth",
+    "current_step_count": 6,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-DOC-03"
+    ]
+   },
+   "searchable_text": "itm l2 05 lampiran faktur dan karyawan terkumpul sendiri di folder berkas tersebar tiap transaksi harus dicari satu per saat pemeriksaan pesanan bisa masuk ke yang tepat salinannya hanya terbuka untuk orang boleh melihat data asalnya it digital markom finance ar ap tax hr ga arsip dokumen izin konfigurasi sentralisasi file minta clickerp documents dikerjakan oleh administrator tim dibantu keuangan sdm menentukan siapa membuka foldernya dipakai sudah ada daftar berhak setiap hasil akhir baru tersalin benar auditor meminta semua pemasok bulan maret berkasnya tetapi menempel 180 tagihan berbeda dua menghabiskan hari mengunduhnya 1 buka baca tujuan aturan 2 lalu layanan pelanggan lihat dari tugas mana 3 pilih tab berbagi akses jangan mengubahnya berlatih periksa arsipkan tidak pada legal ketiganya dibatasi lewat peran isi kolom sama lain luar itu misalnya atau staf tambahkan namanya beserta tanggal kedaluwarsa 4 coba dengan unggah ikon penjepit kertas sebuah cari tujuannya 5 seseorang mencarinya terlihat 6 belum gunakan mengunggahnya estafet kirim saja mereka konfirmasi tertulis orangnya bukan salinan mengikuti slip gaji juga apa pun pengecualiannya diunggah langsung karena batasi sebelum diubah pemiliknya editor subfolder induknya kecuali diatur jurnal dibuat otomatis disalin aturannya ikut menghapus transaksinya memindahkan sampah jenis punya terjadi penyebab dilakukan lampirannya muncul dikirim pesan log catatan lama manual ia butuhkan perannya termasuk perbaiki masih lagi akun sementara lupa dicabut perlu seminggu menambahkan izinnya dicoba percobaan tahu pemilik menyetujui"
   },
   {
    "id": "ITM-L3-01",
@@ -7111,7 +7425,7 @@
   {
    "id": "MGT-L2-01",
    "title": "Penyetuju cuti panjang: alihkan keputusan ke rekan",
-   "summary": "Penyetuju sedang berhalangan, sementara pembelian mendesak menunggu keputusannya.",
+   "summary": "Penyetuju akan cuti dua minggu. Alihkan setiap permintaan yang menunggu ke rekan setara, dengan alasan yang tercatat.",
    "problem": "Penyetuju sedang berhalangan, sementara pembelian mendesak menunggu keputusannya.",
    "primary_role": "manajer-direksi",
    "related_roles": [
@@ -7124,33 +7438,48 @@
    "modules": [
     "clickerp_approvals"
    ],
-   "tags": [],
+   "tags": [
+    "cuti",
+    "pengganti",
+    "delegasi",
+    "penyetuju",
+    "persetujuan",
+    "mendesak"
+   ],
    "visibility": "all_internal",
    "required_permissions": [
-    "clickerp_roles.role_accountant",
-    "clickerp_roles.role_admin",
-    "clickerp_roles.role_director",
-    "clickerp_roles.role_finance_manager",
-    "clickerp_roles.role_hr_manager",
-    "clickerp_roles.role_production_manager",
-    "clickerp_roles.role_sales_manager",
-    "clickerp_roles.role_service_manager",
-    "clickerp_roles.role_supply",
-    "clickerp_roles.role_supply_manager"
+    "base.group_user"
    ],
-   "status": "planned",
+   "status": "verified",
    "feature_status": "active",
-   "availability": "planned",
-   "review_state": null,
+   "availability": "ready",
+   "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": null,
-   "last_verified_at": null,
+   "sandbox_anchor": "Persetujuan ▸ Manajer ▸ Persetujuan untuk Ditinjau. Buka satu permintaan yang menunggu dan baca daftar penyetujunya.",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Persetujuan ▸ Manajer ▸ Persetujuan untuk Ditinjau"
    ],
-   "deep_links": [],
-   "friction": {},
-   "searchable_text": "mgt l2 01 penyetuju cuti panjang alihkan keputusan ke rekan sedang berhalangan sementara pembelian mendesak menunggu keputusannya manajer direksi purchasing sourcing finance ar ap tax persetujuan untuk ditinjau clickerp approvals"
+   "deep_links": [
+    {
+     "label": "Buka Persetujuan untuk Ditinjau",
+     "url": "/odoo/action-clickerp_approvals.action_request_review",
+     "required_permissions": [
+      "base.group_user"
+     ],
+     "menu_xmlid": "clickerp_approvals.menu_review",
+     "action_xmlid": "clickerp_approvals.action_request_review"
+    }
+   ],
+   "friction": {
+    "friction_level": "moderate",
+    "current_step_count": 6,
+    "automation_potential": "partial",
+    "friction_refs": [
+     "FRIC-APV-05"
+    ]
+   },
+   "searchable_text": "mgt l2 01 penyetuju cuti panjang alihkan keputusan ke rekan sedang berhalangan sementara pembelian mendesak menunggu keputusannya akan dua minggu setiap permintaan yang setara dengan alasan tercatat manajer direksi purchasing sourcing finance ar ap tax pengganti delegasi persetujuan untuk ditinjau clickerp approvals dikerjakan oleh atau direktur dibantu menggantikan dan administrator membuka izinnya di kategori dipakai saat anda sakit bepergian tanpa bisa aplikasi harus sudah ada persetujuannya mengizinkan pengalihan hasil akhir tidak orang berangkat umrah pada hari ketiga suku cadang masuk staf menelepon berkali kali akhirnya barang dipesan nanti disusulkan kendalinya hilang justru paling dibutuhkan 1 buka 2 satu baca daftar penyetujunya sebagian punya lebih dari jadi salah satunya memutuskan 3 periksa apakah tombol delegasikan tampil bila kategorinya belum seminggu sebelum minta mencentang boleh didelegasikan biasa putuskan sendiri sebanyak mungkin dialihkan sebaiknya hanya sisanya lalu klik 4 pilih memahami urusannya tulis misalnya 518 januari 5 ulangi lain berlaku bukan masa 6 datang selama pergi menambahkan itu sebagai melepasnya setelah kembali estafet ceritakan ketahui terutama batas harga pemasok perlu diwaspadai permintaannya langsung muncul miliknya keuangan beri tahu siapa supaya tempat melepas lagi menyetujui nama tetap baris menulis mewakili alasannya riwayat pengaju menjadi sistem memeriksa jabatan memilih berwenang adalah tanggung jawab terjadi penyebab dilakukan giliran baru tambahkan dipilih ditolak ia pengajunya terlanjur ponsel sana namanya mirip mengklik benar karyawan diputuskan lihat pengajuan mulainya help hrg l1 02 milik kosong tanggal tambahan dilepas"
   },
   {
    "id": "MGT-L3-01",
@@ -8967,8 +9296,8 @@
    "E2E-L2-01",
    "E2E-L3-02",
    "MGT-L1-01",
-   "FIN-L4-03",
    "MGT-L2-01",
+   "FIN-L4-03",
    "MGT-L4-01"
   ],
   "/odoo/action-clickerp_bank_import.action_clickerp_bank_import": [
@@ -8988,6 +9317,9 @@
    "ITM-L2-05"
   ],
   "/odoo/action-clickerp_documents.action_document": [
+   "ITM-L2-05"
+  ],
+  "/odoo/action-clickerp_documents.action_folder": [
    "ITM-L2-05"
   ],
   "/odoo/action-clickerp_documents.action_request_wizard": [
@@ -9106,8 +9438,8 @@
    "ITM-L2-04"
   ],
   "/odoo/action-clickerp_mcp.action_connection": [
-   "ITM-L3-03",
-   "ITM-L2-04"
+   "ITM-L2-04",
+   "ITM-L3-03"
   ],
   "/odoo/action-clickerp_mcp.action_mcp_settings": [
    "ITM-L2-04"
@@ -9126,8 +9458,8 @@
   ],
   "/odoo/action-clickerp_mrp_shopfloor.action_clickerp_shopfloor": [
    "PRD-L1-01",
-   "PRD-L3-01",
-   "PRD-L2-01"
+   "PRD-L2-01",
+   "PRD-L3-01"
   ],
   "/odoo/action-clickerp_ownership.action_ownership_history": [
    "E2E-L3-06"
@@ -9186,6 +9518,9 @@
   "/odoo/action-clickerp_pi_analytics.action_pi_analytics_demand": [
    "E2E-L3-05"
   ],
+  "/odoo/action-clickerp_pi_capability.action_capability": [
+   "SLP-L2-01"
+  ],
   "/odoo/action-clickerp_pi_capability.action_capability_search": [
    "SLP-L2-01"
   ],
@@ -9206,8 +9541,8 @@
    "ITM-L3-02"
   ],
   "/odoo/action-clickerp_pi_content.action_pi_publication": [
-   "ITM-L3-02",
-   "ITM-L2-02"
+   "ITM-L2-02",
+   "ITM-L3-02"
   ],
   "/odoo/action-clickerp_pi_content.action_pi_publication_queue": [
    "E2E-L3-05"
@@ -9265,8 +9600,8 @@
    "E2E-L3-05",
    "SLB-L1-01",
    "SLB-L1-02",
-   "SLP-L3-01",
-   "SLP-L2-01"
+   "SLP-L2-01",
+   "SLP-L3-01"
   ],
   "/odoo/action-clickerp_pi_sourcing.action_pi_cost": [
    "E2E-L3-02",
@@ -9321,6 +9656,7 @@
   "/odoo/action-clickerp_quality.action_quality_check": [
    "GDG-L3-01",
    "QCK-L1-01",
+   "QCK-L2-01",
    "QCK-L3-01",
    "QCK-L3-02"
   ],
@@ -9367,6 +9703,9 @@
    "ITM-L3-03"
   ],
   "/odoo/action-clickerp_subscriptions.action_subscription_all": [
+   "SLP-L2-02"
+  ],
+  "/odoo/action-clickerp_subscriptions.action_subscription_quotes": [
    "SLP-L2-02"
   ],
   "/odoo/action-clickerp_wa_hub.action_wa_delegation": [
@@ -9455,6 +9794,7 @@
   ],
   "/odoo/manufacturing": [
    "PRD-L1-01",
+   "PRD-L2-01",
    "PRD-L3-02"
   ],
   "/odoo/orders": [
@@ -9525,8 +9865,8 @@
    "E2E-L2-01",
    "E2E-L3-06",
    "ITM-L1-02",
-   "ITM-L3-03",
-   "ITM-L2-03"
+   "ITM-L2-03",
+   "ITM-L3-03"
   ],
   "/odoo/vendor-bills": [
    "E2E-L3-03",
@@ -9568,6 +9908,7 @@
   "/odoo/action-clickerp_barcode.action_barcode_app": "clickerp_barcode.main",
   "/odoo/action-clickerp_documents.action_central": "clickerp.documents.central",
   "/odoo/action-clickerp_documents.action_document": "clickerp.documents.document",
+  "/odoo/action-clickerp_documents.action_folder": "clickerp.documents.folder",
   "/odoo/action-clickerp_documents.action_request_wizard": "clickerp.documents.request.wizard",
   "/odoo/action-clickerp_field_service.action_fsm_route": "project.task",
   "/odoo/action-clickerp_field_service.action_fsm_task": "project.task",
@@ -9623,6 +9964,7 @@
   "/odoo/action-clickerp_performance.action_page_workload": "clickerp_performance",
   "/odoo/action-clickerp_performance.action_period": "clickerp.kpi.period",
   "/odoo/action-clickerp_pi_analytics.action_pi_analytics_demand": "clickerp_pi_analytics",
+  "/odoo/action-clickerp_pi_capability.action_capability": "pi.product.capability",
   "/odoo/action-clickerp_pi_capability.action_capability_search": "pi.capability.search",
   "/odoo/action-clickerp_pi_content.action_pi_content": "pi.content",
   "/odoo/action-clickerp_pi_content.action_pi_content_calendar": "pi.content",
@@ -9672,6 +10014,7 @@
   "/odoo/action-clickerp_sign.action_template": "clickerp.sign.template",
   "/odoo/action-clickerp_studio.action_studio_automation": "clickerp.studio.automation",
   "/odoo/action-clickerp_subscriptions.action_subscription_all": "sale.order",
+  "/odoo/action-clickerp_subscriptions.action_subscription_quotes": "sale.order",
   "/odoo/action-clickerp_wa_hub.action_wa_delegation": "clickerp.wa.inbox.permission",
   "/odoo/action-clickerp_wa_marketing.action_wa_approval": "marketing.campaign",
   "/odoo/action-clickerp_wa_marketing.action_wa_auto_control": "clickerp.wa.auto.control",
