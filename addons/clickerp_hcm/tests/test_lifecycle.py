@@ -64,7 +64,7 @@ class TestLifecycle(HcmCase):
         onboarding = person.sudo().hcm_onboarding_ids
         self.assertEqual((len(onboarding), person.hcm_state), (1, 'onboarding'))
         self.assertEqual(self.env['hcm.onboarding']._ensure(person), onboarding)
-        self.assertEqual(onboarding.line_ids.mapped('code'), ['identity', 'position', 'contract', 'account', 'schedule', 'asset', 'activities', 'tutorial', 'intro'])
+        self.assertEqual(onboarding.line_ids.mapped('code'), ['identity', 'position', 'contract', 'payroll', 'account', 'schedule', 'asset', 'activities', 'tutorial', 'intro'])
         self.assertIn('Pendatang Uji', onboarding.intro_text)
         self.policy.onboarding_auto = False
         self.assertFalse(self.newcomer(name='Tanpa Daftar').sudo().hcm_onboarding_ids)
@@ -88,6 +88,11 @@ class TestLifecycle(HcmCase):
         person.sudo().employee_type_id = self.env.ref('clickerp_hcm.employee_type_pkwtt')
         for code in ('identity', 'position', 'contract', 'account', 'schedule'):
             self.assertEqual(line[code].state, 'done', code)
+        person.sudo().wage = 5000000
+        if not person.sudo().work_contact_id:
+            person.sudo()._create_work_contacts()
+        bank = self.env['res.partner.bank'].create({'account_number': '1234567890', 'partner_id': person.sudo().work_contact_id.id, 'allow_out_payment': True})
+        person.sudo().with_context(hcm_bank_approved=True).bank_account_ids = [(6, 0, bank.ids)]
         for code in ('asset', 'activities', 'tutorial'):
             line[code].action_done()
         line['intro'].skip_reason = 'Sudah dikenal tim'

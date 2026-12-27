@@ -22,6 +22,7 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 
 | Waktu | Yang baru |
 |:---|:---|
+| 28 Desember 2026, 03.00 WIB | **Karyawan baru siap digaji sebelum hari gajian.** Atasan, kontrak, gaji, dan rekeningnya diisi dari satu jendela, dan pay run menyebut siapa yang akan tertinggal. [Panduan](docs/modul/sdm.md#sdm-terpadu) |
 | 27 Desember 2026, 22.49 WIB | **Pekerjaan karyawan yang keluar tidak telantar.** Pelanggan, penawaran, faktur, dan persetujuannya berpindah ke penerusnya dari satu halaman, sisanya otomatis pada hari terakhir. [Panduan](docs/modul/sdm.md#sdm-terpadu) |
 | 27 Desember 2026, 22.03 WIB | **Pembelian mengusulkan produk baru sendiri.** Kandidatnya dibuat dari permintaan pencarian, manajer ikut dikabari saat barang mundur, dan modal yang naik karena kurs atau ongkos ikut terbaca. [Panduan](docs/product-intelligence-sourcing.md) |
 | 27 Desember 2026, 21.23 WIB | **Dari pemasok sampai sales tanpa ketik ulang.** Kutipan langsung menjadi permintaan pembelian, dan sales dikabari saat barangnya mundur atau harga belinya naik. [Panduan](docs/modul/penjualan-layanan.md#barang-mundur-dan-modal-naik) |
@@ -31,7 +32,6 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 | 27 Desember 2026, 18.25 WIB | **Mutu di layar pindai, dan ramalan dari penjualan.** Pemeriksaan diisi tanpa pindah halaman, jadwal induk terisi dari rata-rata penjualan, dan order yang terkena perubahan resep diputuskan dulu. [Panduan](docs/barcode.md#pemeriksaan-mutu) |
 | 27 Desember 2026, 17.46 WIB | **Servis dan mutu tanpa ketik ulang.** Perbaikan dibuat dari tiket dengan garansi yang terisi sendiri, laporan teknisi menjadi PDF, dan 20 unit berseri diuji dalam satu tabel. [Panduan](docs/modul/penjualan-layanan.md#perbaikan-dari-tiket) |
 | 27 Desember 2026, 15.53 WIB | **Tutup buku per bulan dan kendali yang lebih rapat.** Bulan yang sudah dilaporkan bisa dikunci, penawaran untuk pelanggan yang menunggak bisa ditahan, dan pembelian yang dipecah kecil ikut terjaring. [Panduan](docs/modul/keuangan.md#penutupan-tahun-buku) |
-| 27 Desember 2026, 15.40 WIB | **Tenggat memesan terlihat di jadwal induk.** Pratinjaunya menyebut kapan paling lambat memesan ke pemasok, dan menandai merah yang sudah lewat. [Panduan](docs/modul/manufaktur-mutu.md#jadwal-induk-produksi) |
 
 **[Lihat semua pembaruan →](CHANGELOG.md)**
 

@@ -35,7 +35,7 @@ Lembar yang belum dikirim tidak terlihat oleh pewawancara lain.
 - **Pewawancara tidak melihat gaji** yang ditawarkan.
 - **Tidak ada yang ditolak otomatis,** berapa pun nilainya.
 - **Diklik dua kali** tetap menghasilkan satu karyawan.
-- **Belum ikut penggajian** sampai tanggal kontraknya diisi.
+- **Kontraknya mulai pada tanggal yang disetujui pelamar**, dan atasannya diisi dari kepala departemen. Yang masih kosong disebut di data karyawannya.
 
 ## 6. Jebakan Umum & Rencana Darurat (Fallback)
 
@@ -49,4 +49,4 @@ Lembar yang belum dikirim tidak terlihat oleh pewawancara lain.
 
 - [ ] Semua pewawancara sudah mengirim lembarnya.
 - [ ] Karyawan barunya punya daftar langkah masuk kerja.
-- [ ] Tanggal kontraknya sudah diisi sebelum gajian pertama.
+- [ ] Peringatan **Belum siap digaji** di datanya sudah hilang sebelum gajian pertama.

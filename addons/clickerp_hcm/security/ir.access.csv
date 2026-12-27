@@ -28,3 +28,4 @@ rule_onboarding_company,Masuk kerja multi-perusahaan,hcm.onboarding,,crud,"[('co
 rule_onboarding_line_company,Langkah masuk kerja multi-perusahaan,hcm.onboarding.line,,crud,"[('company_id', 'in', [False] + company_ids)]"
 rule_offboarding_company,Keluar kerja multi-perusahaan,hcm.offboarding,,crud,"[('company_id', 'in', [False] + company_ids)]"
 rule_impact_company,Dampak multi-perusahaan,hcm.offboarding.impact,,crud,"[('company_id', 'in', [False] + company_ids)]"
+access_pay_setup_hr,Siapkan penggajian bagian SDM,hcm.pay.setup,hr.group_hr_user,cru,"[('create_uid', '=', user.id)]"

@@ -3,10 +3,10 @@ from datetime import timedelta
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
-CODES = [('identity', 'Identitas'), ('position', 'Jabatan'), ('contract', 'Kontrak'), ('account', 'Akun'), ('schedule', 'Jam Kerja'), ('asset', 'Aset'),
+CODES = [('identity', 'Identitas'), ('position', 'Jabatan'), ('contract', 'Kontrak'), ('payroll', 'Penggajian'), ('account', 'Akun'), ('schedule', 'Jam Kerja'), ('asset', 'Aset'),
          ('activities', 'Kegiatan'), ('tutorial', 'Panduan'), ('intro', 'Perkenalan'), ('confirm', 'Konfirmasi'), ('custom', 'Langkah Sendiri')]
 # Langkah yang selesai bila datanya memang sudah ada. Yang lain ditandai orang yang mengerjakannya.
-AUTOMATIC = {'identity', 'position', 'contract', 'account', 'schedule'}
+AUTOMATIC = {'identity', 'position', 'contract', 'payroll', 'account', 'schedule'}
 WHO = [('hr', 'Bagian SDM'), ('manager', 'Atasan'), ('employee', 'Karyawan')]
 
 
@@ -31,6 +31,7 @@ class HcmOnboardingStep(models.Model):
         rows = [('identity', _('Lengkapi identitas'), 'hr', True, _('NIK, tanggal lahir, dan telepon pribadi.')),
                 ('position', _('Tetapkan jabatan dan atasan'), 'hr', True, _('Departemen, jabatan, dan atasannya.')),
                 ('contract', _('Isi kontrak'), 'hr', True, _('Jenis perjanjian dan tanggal mulai; tanggal akhir untuk PKWT.')),
+                ('payroll', _('Siapkan penggajian'), 'hr', False, _('Gaji, nomor pajak, dan rekeningnya, supaya gaji pertamanya tidak tertinggal.')),
                 ('account', _('Siapkan akun masuk'), 'hr', True, _('Hubungkan atau buat akun, lalu pilih perannya.')),
                 ('schedule', _('Tentukan jam kerja'), 'hr', True, _('Jadwal ini dipakai absensi dan cuti.')),
                 ('asset', _('Serahkan aset kerja'), 'hr', False, _('Laptop, ponsel, kunci, atau alat kerja lain.')),
@@ -119,7 +120,11 @@ class HcmOnboarding(models.Model):
         return True
 
     def action_cancel(self):
-        self.filtered(lambda r: r.state == 'open').sudo().state = 'cancelled'
+        for record in self.filtered(lambda r: r.state == 'open').sudo():
+            person, record.state = record.employee_id, 'cancelled'
+            if person.contract_date_start and person.contract_date_start > self.env['hcm.reminder']._today(record.company_id):
+                person.write({'contract_date_start': False, 'contract_date_end': False, 'trial_date_end': False})
+                record.message_post(body=self.env._('Belum mulai bekerja, jadi tanggal kontraknya dikosongkan supaya tidak ikut digaji. Arsipkan karyawannya bila memang batal bergabung.'))
         return True
 
     def action_reopen(self):
@@ -166,12 +171,13 @@ class HcmOnboardingLine(models.Model):
             'identity': lambda: [(person.identification_id, _('NIK')), (person.birthday, _('tanggal lahir')), (person.private_phone or person.mobile_phone, _('nomor telepon'))],
             'position': lambda: [(person.department_id, _('departemen')), (person.job_id, _('jabatan')), (person.parent_id or person.child_ids, _('atasan'))],
             'contract': lambda: [(person.contract_date_start, _('tanggal mulai')), (person.employee_type_id, _('jenis perjanjian')), (kind != 'pkwt' or person.contract_date_end, _('tanggal akhir PKWT'))],
-            'account': lambda: [(person.user_id, _('akun masuk'))],
+            'payroll': lambda: [(False, label) for code, label in person._hcm_pay_gaps().items() if code not in ('manager', 'contract')],
+            'account': lambda: [(person.user_id, _('akun masuk (sudah diminta ke %s)', asked.user_id.name) if (asked := person.activity_ids.filtered(lambda a: a.technical_usage == 'hcm_account')[:1]) else _('akun masuk'))],
             'schedule': lambda: [(person.resource_calendar_id, _('jam kerja'))]}[self.code]()
 
     @api.depends('done_date', 'skip_reason', 'code', 'employee_id.identification_id', 'employee_id.birthday', 'employee_id.private_phone', 'employee_id.mobile_phone', 'employee_id.department_id',
                  'employee_id.job_id', 'employee_id.parent_id', 'employee_id.contract_date_start', 'employee_id.contract_date_end', 'employee_id.employee_type_id', 'employee_id.user_id',
-                 'employee_id.resource_calendar_id', 'employee_id.hcm_handover_ids')
+                 'employee_id.resource_calendar_id', 'employee_id.hcm_handover_ids', 'employee_id.hcm_pay_missing', 'employee_id.activity_ids')
     def _compute_state(self):
         for line in self:
             line.missing = False
@@ -206,6 +212,10 @@ class HcmOnboardingLine(models.Model):
         """Membuka layar tempat langkah ini dikerjakan."""
         self.ensure_one()
         person = self.employee_id
+        if self.code == 'payroll':
+            return person.action_hcm_pay_setup()
+        if self.code == 'account' and not person.user_id and not self.env.user.has_group('base.group_erp_manager'):
+            return person._hcm_ask_account()
         if self.code == 'asset':
             return {'type': 'ir.actions.act_window', 'name': self.env._('Serahkan Aset'), 'res_model': 'hcm.asset.handover', 'view_mode': 'form', 'target': 'new',
                     'views': [(False, 'form')], 'context': {'default_employee_id': person.id}}

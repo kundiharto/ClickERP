@@ -67,7 +67,7 @@
                             </group>
                         </page>
                         <page string="Masuk Kerja" name="onboarding">
-                            <group><group><field name="onboarding_auto"/></group><group><field name="onboarding_days"/></group></group>
+                            <group><group><field name="onboarding_auto"/><field name="account_user_id"/></group><group name="onboarding_right"><field name="onboarding_days"/><field name="pay_remind"/><field name="pay_remind_days" invisible="not pay_remind"/></group></group>
                             <field name="onboarding_step_ids">
                                 <list editable="bottom">
                                     <field name="sequence" widget="handle"/><field name="name"/><field name="code" optional="hide"/><field name="responsible"/><field name="mandatory"/>
@@ -131,7 +131,7 @@
                 <div name="step_onboarding" invisible="setup_step != 'onboarding'">
                     <h3>Apa saja yang dikerjakan saat karyawan baru masuk?</h3>
                     <p class="text-muted">Daftar ini dibuat untuk setiap karyawan baru. Tambah, hapus, atau batasi langkah untuk departemen tertentu.</p>
-                    <group><field name="onboarding_auto"/><field name="onboarding_days"/></group>
+                    <group><field name="onboarding_auto"/><field name="onboarding_days"/><field name="account_user_id"/><field name="pay_remind"/><field name="pay_remind_days" invisible="not pay_remind"/></group>
                     <field name="onboarding_step_ids">
                         <list editable="bottom"><field name="sequence" widget="handle"/><field name="name"/><field name="responsible"/><field name="mandatory"/><field name="department_ids" widget="many2many_tags" options="{'no_create': True}"/></list>
                     </field>

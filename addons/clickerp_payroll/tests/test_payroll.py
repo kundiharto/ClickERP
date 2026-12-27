@@ -2,7 +2,7 @@ from datetime import date, datetime
 
 from odoo import Command
 from odoo.exceptions import UserError
-from odoo.tests import tagged
+from odoo.tests import new_test_user, tagged
 from odoo.tests.common import TransactionCase
 
 
@@ -54,6 +54,20 @@ class TestPayroll(PayrollCommon):
         slip = self._slip(self._emp(start=date(2037, 1, 16)))
         # Januari 2037: 22 hari kerja; mulai 16 Jan (Jumat) → 11 hari kerja
         self.assertAlmostEqual(self._line(slip, 'BASIC'), 8000000 * 11 / 22, places=2)
+
+    def test_hr_reopens_a_slip_while_its_entry_is_a_draft(self):
+        """Petugas gaji tidak membaca jurnal, tetapi tombol yang tampil baginya harus bekerja."""
+        self._accounts()
+        officer = new_test_user(self.env, 'petugas_draf', groups='clickerp_payroll.group_payroll_manager,hr.group_hr_manager')
+        slip = self._slip(self._emp())
+        slip.action_validate()
+        self.assertTrue(slip.move_id)
+        slip.with_user(officer).action_payslip_draft()
+        self.assertEqual((slip.state, bool(slip.move_id)), ('draft', False))
+        slip.action_validate()
+        slip.move_id.state = 'posted'
+        with self.assertRaisesRegex(UserError, 'Perbarui Slip Gaji'):
+            slip.with_user(officer).action_payslip_draft()
 
     def test_no_contract_blocks_compute(self):
         emp = self._emp(start=date(2040, 1, 1))

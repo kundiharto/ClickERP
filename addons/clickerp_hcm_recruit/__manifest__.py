@@ -3,7 +3,7 @@
     'summary': 'Tahap lamaran yang terjaga, lembar wawancara yang sama untuk semua pelamar, dan pelamar yang diterima langsung menjadi karyawan',
     'description': 'Menambah lembar wawancara berisi kriteria yang sama, penawaran, dan penerimaan satu klik pada perekrutan yang sudah ada. Karyawannya dibuat di data karyawan yang sama, '
                    'langkah masuk kerjanya langsung terbuka, dan gajinya belum aktif. Tidak ada pelamar yang ditolak otomatis.',
-    'version': '20.0.0.1.0',
+    'version': '20.0.0.2.0',
     'category': 'Human Resources',
     'author': 'ClickERP',
     'license': 'LGPL-3',

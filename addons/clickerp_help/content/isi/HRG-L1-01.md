@@ -26,7 +26,7 @@ Cukup dibaca. Bulan ini sudah punya pay run, jadi tidak perlu yang baru.
 
 **Staf HR**
 
-1. Buka **Payroll ▸ Slip Gaji ▸ Mulai Pay Run**. Periksa **Struktur Gaji** dan **Periode**. Bila bulan itu sudah punya pay run, namanya disebut; klik **Buka Pay Run yang Ada**.
+1. Buka **Payroll ▸ Slip Gaji ▸ Mulai Pay Run**. Periksa **Struktur Gaji** dan **Periode**. Bila bulan itu sudah punya pay run, namanya disebut; klik **Buka Pay Run yang Ada**. Bila ada yang disebut belum siap digaji, klik **Lihat dan Lengkapi**.
 2. Klik **Lanjutkan**. Slip karyawan yang belum punya langsung terhitung.
 3. Baca kolom **Peringatan** dan **Dasar Hitungan**. Betulkan datanya di sumbernya, lalu klik **Hitung Ulang Slip**.
 4. Klik **Minta Persetujuan**.
@@ -56,6 +56,7 @@ Cukup dibaca. Bulan ini sudah punya pay run, jadi tidak perlu yang baru.
 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
+| Seorang karyawan baru tidak dibuatkan slip | Tanggal mulai kontrak atau kategori gajinya kosong | Klik **Lihat dan Lengkapi** di jendela Pay Run Baru sebelum melanjutkan |
 | “Hanya Administrator Payroll yang bisa memvalidasi…” | Masih ada peringatan di salah satu slip | Selesaikan peringatannya, atau minta Manajer SDM memeriksa lalu memvalidasi |
 | “…memerlukan persetujuan…” | Penyetuju belum memutuskan | Klik **Minta Persetujuan**, lalu tunggu keputusannya |
 | “Rekening bank karyawan belum diisi” | Rekening gajinya kosong | Karyawan mengajukan lewat **Ganti Rekening Gaji** di Kepegawaian Saya. Slipnya tetap bisa disahkan, tetapi belum bisa ditransfer |

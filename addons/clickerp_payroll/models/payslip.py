@@ -554,21 +554,23 @@ class HrPayslip(models.Model):
         for slip in self:
             if slip.state == 'paid':
                 raise UserError(self.env._('Slip gaji yang sudah dibayar tidak bisa dibatalkan. Tandai belum dibayar dahulu.'))
-            if slip.move_id and slip.move_id.state == 'posted':
-                raise UserError(self.env._('Entri jurnal sudah diposting. Batalkan entri tersebut terlebih dahulu.'))
-            if slip.move_id:
-                slip.move_id.unlink()
+            slip._drop_draft_entry()
             slip.state = 'cancel'
 
     def action_payslip_draft(self):
         for slip in self:
             if slip.state == 'paid':
                 raise UserError(self.env._('Tandai belum dibayar terlebih dahulu.'))
-            if slip.move_id and slip.move_id.state == 'posted':
-                raise UserError(self.env._('Entri jurnal sudah diposting; batalkan dahulu.'))
-            if slip.move_id:
-                slip.move_id.unlink()
+            slip._drop_draft_entry()
             slip.state = 'draft'
+
+    def _drop_draft_entry(self):
+        """Petugas gaji tidak membaca jurnal, jadi statusnya diperiksa di belakang layar."""
+        self.ensure_one()
+        move = self.sudo().move_id
+        if move.state == 'posted':
+            raise UserError(self.env._('Jurnal gaji %s sudah diposting Keuangan. Pakai Perbarui Slip Gaji untuk membuat koreksinya, atau minta Keuangan mengembalikan jurnalnya ke draf.', self.employee_id.name))
+        move.unlink()
 
     def action_payslip_done(self):
         """Bayar: tandai dibayar pada tanggal tertentu."""

@@ -20,7 +20,7 @@ Setelah lembarnya terkirim, pindahkan ke tahap Penawaran.</field>
         <field name="domain">[('hcm_state', '=', 'offering'), ('employee_id', '=', False)]</field>
         <field name="level">action</field>
         <field name="title">Isi penawaran dan jawabannya</field>
-        <field name="body">Karyawan dan langkah masuk kerjanya dibuat sekali klik. Gajinya belum aktif sampai kontraknya diisi.</field>
+        <field name="body">Karyawan dan langkah masuk kerjanya dibuat sekali klik. Kontraknya mulai pada tanggal mulai yang Anda isi.</field>
         <field name="steps">Buka tab “Wawancara dan Penawaran”, lalu isi gaji, tanggal mulai, dan jawabannya.
 Klik “Terima sebagai Karyawan”.</field>
         <field name="highlight_buttons">create_employee_from_applicant</field>

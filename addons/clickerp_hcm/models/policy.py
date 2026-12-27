@@ -219,6 +219,7 @@ class HcmPolicy(models.Model):
             (_('Pengingat masa berlaku'), _('%s hari sebelumnya', self.reminder_days)),
             (_('Masa percobaan'), _('%(months)s bulan, ditinjau hari ke-%(days)s', months=self.probation_months, days=self.probation_days or '-') if self.probation_months else _('tidak dipakai')),
             (_('Masuk kerja'), _('%(steps)s langkah, target %(days)s hari', steps=len(self.onboarding_step_ids), days=self.onboarding_days)),
+            (_('Data gaji karyawan baru'), _('diingatkan %s hari sebelum mulai', self.pay_remind_days) if self.pay_remind else _('tidak diingatkan')),
             (_('Aset belum kembali'), label('asset_rule')), (_('Pekerjaan yang ditinggalkan'), label('impact_rule'))]
 
     @api.depends('setup_step')

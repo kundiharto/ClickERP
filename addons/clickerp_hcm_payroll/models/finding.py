@@ -110,6 +110,8 @@ class HcmPayrollFinding(models.Model):
                 _('Pastikan memang harus dibayar terpisah.'), _('Slip lain'), twins[0])
         elif twins and not all(twin.payslip_run_id.extra_reason for twin in twins):
             add('duplicate', 'block', _('Ada slip lain untuk periode yang sama: %s.', twins[0].display_name), _('Gajinya bisa terbayar dua kali.'), _('Batalkan salah satunya.'), _('Slip lain'), twins[0])
+        if not slip.version_id.sudo()._get_contract_wage():
+            add('wage_empty', 'warn', _('Gaji pokoknya nol.'), _('Yang dibayar hanya tunjangan atau komisinya.'), _('Isi gajinya lewat Lengkapi di data karyawannya, lalu hitung ulang slipnya.'), _('Data karyawan'), person)
         if slip.line_ids and slip.net_wage < 0:
             add('negative', 'block', _('Gaji bersihnya minus: %s.', money(slip.net_wage)), _('Tidak bisa ditransfer.'), _('Kurangi potongannya, atau pindahkan sebagian ke bulan depan.'), _('Slip gaji'), slip)
 

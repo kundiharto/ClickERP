@@ -89,6 +89,10 @@ class TestFinding(PayCase):
         self.assertIn('bank_recent', codes)
         self.assertNotIn('bank_pending', codes)
 
+    def test_zero_wage_must_be_explained(self):
+        self.assertNotIn('wage_empty', self._codes(self._slip()))
+        self.assertIn('wage_empty', self._codes(self._slip(self._employee('Gaji Nol', wage=0))))
+
     def test_pending_overtime(self):
         self._overtime(date(2025, 6, 4), approve=False).action_submit()
         self.assertIn('overtime_pending', self._codes(self._slip()))

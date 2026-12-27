@@ -4,6 +4,15 @@
 
 Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak dicatat di sini; rinciannya ada di [riwayat commit](https://github.com/kundiharto/ClickERP/commits/master). Jam ditulis dalam WIB dan diambil dari commit-nya.
 
+## 28 Desember 2026
+
+**Baru**
+
+- `03.00 WIB` · **Karyawan baru siap digaji sebelum hari gajian.** Yang masih kosong disebut di atas datanya, lalu atasan, kontrak, gaji, dan rekeningnya diisi dari satu jendela. HR diingatkan seminggu sebelum ia mulai bekerja. Baru diuji dengan data contoh. [Panduan](docs/modul/sdm.md#sdm-terpadu)
+- `03.00 WIB` · **Tanggal kontrak mengikuti lamarannya.** Pelamar yang diterima langsung punya atasan dan tanggal mulai kontrak, jadi ikut digaji sejak hari pertamanya. Bisa dimatikan di Kebijakan SDM. [Panduan](docs/modul/sdm.md#perekrutan-terarah)
+- `03.00 WIB` · **Pay run menyebut siapa yang tertinggal.** Sebelum dihitung, jendelanya menyebut yang tidak dibuatkan slip, yang slipnya akan nol, dan yang belum punya rekening. [Panduan](docs/modul/sdm.md#payroll)
+- `03.00 WIB` · **Akun karyawan baru diminta sekali klik.** Permintaannya menjadi tugas administrator, dan undangan yang gagal terkirim kini dikatakan gagal. [Panduan](docs/modul/sdm.md#sdm-terpadu)
+
 ## 27 Desember 2026
 
 **Baru**

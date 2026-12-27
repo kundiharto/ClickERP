@@ -49,7 +49,7 @@ Daftar di kertas tidak menolong, karena tidak ada yang tahu langkah mana yang su
 ## 3. Latihan Langsung di Data Sandbox 2026
 
 1. Buka **Karyawan ▸ Masuk dan Keluar ▸ Masuk Kerja**. Daftarnya langsung berisi yang masih berjalan.
-2. Klik satu baris. Lihat kolom **Yang Belum** di tiap langkah: isinya menyebut data yang masih kurang.
+2. Klik satu baris. Lihat kolom **Yang Belum Ada** di tiap langkah: isinya menyebut data yang masih kurang.
 
 Latihan ini hanya membaca. Jangan mengklik **Batalkan**, karena daftarnya berhenti untuk semua orang.
 
@@ -61,24 +61,32 @@ Latihan ini hanya membaca. Jangan mengklik **Batalkan**, karena daftarnya berhen
 4. Isi datanya, lalu kembali. Langkahnya selesai sendiri bila datanya sudah lengkap. Langkah yang tidak bisa diperiksa dari data ditandai lewat **Tandai Selesai**.
 5. Setelah tidak ada lagi yang **Belum**, klik **Selesaikan**.
 
+> **Estafet ke Administrator:** di langkah **Siapkan akun masuk**, tombol **Kerjakan** mengirim permintaan akun ke tugasnya. Email kerja karyawannya harus sudah terisi.
+
 > **Estafet ke Atasan:** tab **Naskah Perkenalan** berisi kalimat perkenalan yang bisa disalin ke grup kerja. Isinya hanya nama, jabatan, dan departemen, tanpa data pribadi.
 
 ## 5. Aturan & Guardrail di Balik Layar
 
 - **Langkah wajib tidak bisa dilewati.** Yang tidak wajib bisa, asalkan kolom **Alasan Dilewati** diisi.
 - **Langkahnya bisa berbeda** untuk tiap departemen dan jabatan. Pengaturannya di **Karyawan ▸ Konfigurasi ▸ Kebijakan SDM**, tab **Masuk Kerja**.
+- **Siapkan penggajian** membuka satu jendela untuk atasan, kontrak, gaji, dan rekening. Bagian gajinya diteruskan ke Manajer SDM.
+- **Yang belum siap digaji diingatkan** seminggu sebelum hari pertamanya. Tugasnya hilang sendiri begitu lengkap.
 - **Target selesainya** dihitung dari tanggal mulai, mengikuti pengaturan yang sama.
 
 ## 6. Jebakan Umum & Rencana Darurat (Fallback)
 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
-| Langkahnya tetap **Belum** padahal sudah diisi | Ada data lain yang masih kurang | Baca kolom **Yang Belum** |
+| Langkahnya tetap **Belum** padahal sudah diisi | Ada data lain yang masih kurang | Baca kolom **Yang Belum Ada** |
 | Daftarnya tidak terbentuk | Pembuatan otomatis dimatikan di Kebijakan SDM | Buka karyawannya, klik ikon titik tiga di sebelah namanya, lalu pilih **Buat Daftar Masuk Kerja** |
-| Orangnya batal bergabung | Tidak ada yang perlu dilanjutkan | Klik **Batalkan**, lalu arsipkan karyawannya |
+| Akunnya belum jadi | Permintaannya belum dikerjakan | Kolom **Yang Belum Ada** menyebut siapa yang diminta. Tanyakan kepadanya |
+| **Isi kontrak** menunggu jenis perjanjian | Isian itu hanya terbuka untuk Manajer SDM | Minta Manajer SDM mengisinya lewat **Siapkan penggajian** |
+| Karyawan dibayar tunai dan tidak punya rekening | Langkah **Siapkan penggajian** menunggu rekening | Isi **Alasan Dilewati**, lalu lewati langkahnya |
+| Orangnya batal bergabung | Tidak ada yang perlu dilanjutkan | Klik **Batalkan**, lalu arsipkan karyawannya. Bila hari pertamanya belum tiba, tanggal kontraknya ikut dikosongkan |
 
 ## 7. Checklist Selesai dengan Benar
 
 - [ ] Semua langkah wajib berstatus selesai.
 - [ ] Setiap langkah yang dilewati punya alasan.
+- [ ] Peringatan **Belum siap digaji** sudah tidak ada di data karyawannya.
 - [ ] Karyawannya bisa masuk dengan akunnya sendiri.

@@ -248,6 +248,13 @@ class HrEmployee(models.Model):
             return super().action_new_departure()
         return {**self.action_hcm_offboarding(), 'views': [(False, 'form')]}
 
+    def _hcm_department_head(self):
+        """Kepala departemennya, atau kepala departemen di atasnya bila ia sendiri yang memimpin."""
+        department = self.sudo().department_id
+        while department and (not department.manager_id.active or department.manager_id == self):
+            department = department.parent_id
+        return department.manager_id.sudo(self.env.su)
+
     def _hcm_superior(self, without=None, with_account=False):
         """Atasan terdekat yang masih bekerja. `without`: yang ikut keluar bersamaan."""
         self.ensure_one()
@@ -277,4 +284,5 @@ class MailActivity(models.Model):
     _inherit = 'mail.activity'
 
     technical_usage = fields.Selection(selection_add=[('hcm_probation', 'Tinjauan Masa Percobaan'), ('hcm_document', 'Masa Berlaku Dokumen'), ('hcm_asset', 'Pengembalian Aset'),
-                                                      ('hcm_onboarding', 'Masuk Kerja'), ('hcm_bank', 'Perubahan Rekening')])
+                                                      ('hcm_onboarding', 'Masuk Kerja'), ('hcm_bank', 'Perubahan Rekening'), ('hcm_pay', 'Data Gaji'),
+                                                      ('hcm_account', 'Permintaan Akun')])

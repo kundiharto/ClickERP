@@ -97,12 +97,18 @@ class HrApplicant(models.Model):
         if self.employee_id != employee:
             self.employee_id = employee
         salary = self.sudo().salary_proposed
-        employee.sudo().version_id.wage = salary       # tanggal kontraknya sengaja kosong: belum ikut penggajian sampai kontraknya diisi
+        employee.sudo().version_id.wage = salary
+        policy = self.env['hcm.policy']._for(employee.company_id)
+        vals = {'parent_id': employee._hcm_department_head().id}
+        if policy.hire_contract:
+            vals['contract_date_start'] = self.hcm_start_date       # tanggal yang sudah disetujui pelamar
+        employee.write(vals)
         start = max(self.hcm_start_date, fields.Date.context_today(self))
         onboarding = self.env['hcm.onboarding']._ensure(employee)
-        days = self.env['hcm.policy']._for(employee.company_id).onboarding_days
-        onboarding.write({'date_start': start, 'date_due': start + timedelta(days=days)})
-        onboarding.message_post(body=_('Dari lamaran %(who)s. Mulai bekerja %(day)s. Isi tanggal kontraknya supaya ikut penggajian.', who=self.partner_name, day=start.strftime('%d/%m/%Y')))
+        onboarding.write({'date_start': start, 'date_due': start + timedelta(days=policy.onboarding_days)})
+        missing = employee.hcm_pay_missing
+        onboarding.message_post(body=_('Dari lamaran %(who)s. Mulai bekerja %(day)s.', who=self.partner_name, day=self.hcm_start_date.strftime('%d/%m/%Y'))
+                                + (' ' + _('Sebelum gaji pertamanya, lengkapi: %s.', missing) if missing else ''))
         return {'type': 'ir.actions.act_window', 'name': _('Masuk Kerja'), 'res_model': 'hcm.onboarding', 'res_id': onboarding.id, 'view_mode': 'form'}
 
     def action_hcm_read_cv(self):

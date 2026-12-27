@@ -61,10 +61,13 @@ class HcmMySpace(models.AbstractModel):
         wanted = {'private_phone': _('nomor HP'), 'private_email': _('email pribadi'), 'emergency_contact': _('kontak darurat'), 'emergency_phone': _('nomor kontak darurat')}
         missing = [label for name, label in wanted.items() if not employee[name]]
         waiting = self.env['hcm.bank.change'].sudo().search_count([('employee_id', '=', employee.id), ('state', '=', 'pending_verification')], limit=1)
+        no_bank = not employee.primary_bank_account_id and not waiting
+        if no_bank:
+            missing.append(_('rekening gaji'))
         return {'title': _('Data Diri'), 'icon': 'badge', 'status': 'incomplete' if missing else 'available', 'note': _('Belum diisi: %s.', ', '.join(missing)) if missing else False,
                 'facts': [{'label': _('Mulai bekerja'), 'value': self._day(employee.hcm_join_date) or _('belum dicatat')}, {'label': _('Masa kerja'), 'value': employee.hcm_tenure or '-'}],
                 'buttons': [{'label': _('Perbarui Data Diri'), 'action': {**self.env['res.users'].action_get(), 'res_id': self.env.uid}, 'primary': bool(missing)},
-                            {'label': _('Pengajuan Rekening Diproses') if waiting else _('Ganti Rekening Gaji'),
+                            {'label': _('Pengajuan Rekening Diproses') if waiting else _('Isi Rekening Gaji') if no_bank else _('Ganti Rekening Gaji'),
                              'action': self._open(_('Rekening Gaji'), 'hcm.bank.change', [('employee_id', '=', employee.id)] if waiting else None, context={'default_employee_id': employee.id})}]}
 
     def _section_payslip(self, employee):

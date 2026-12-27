@@ -113,6 +113,14 @@ class TestBankTransfer(TransactionCase):
         self.assertEqual(self._amounts(wizard), [('Ani', '7000000.00')])
         self.assertEqual((slip.state, run.state), ('paid', 'paid'), 'slip asalnya ikut selesai, jadi tidak bisa dibayar lagi')
 
+    def test_the_replacement_slip_has_a_name(self):
+        slip = self._slip('Ani', 8000000)
+        run = self._correct(slip, 7000000)
+        new = run.slip_ids.filtered(lambda s: not s.refund_of_id)
+        self.assertEqual(new.name, f'Koreksi: {slip.name}')
+        again = self._correct(new, 6000000).slip_ids.filtered(lambda s: not s.refund_of_id) - new
+        self.assertEqual(again.name, new.name, 'awalannya tidak bertumpuk')
+
     def test_correction_of_a_paid_slip_transfers_the_difference(self):
         slip = self._slip('Ani', 8000000)
         self._pay(slip)

@@ -42,6 +42,17 @@ Buka **Karyawan ▸ Konfigurasi ▸ Panduan Pengaturan**. Anda dipandu satu lang
 
 Satu layar untuk absensi, saldo cuti, lembur, slip gaji, dokumen, barang kantor, dan kegiatan milik sendiri, lengkap dengan tombol pengajuannya. Atasan juga melihat apa yang menunggu keputusannya. Data yang belum ada ditulis belum ada, bukan nol.
 
+**Karyawan baru sampai siap digaji**
+
+Yang masih kosong disebut di atas data karyawannya. Klik **Lengkapi**: atasan, kontrak, gaji, pajak, dan rekeningnya diisi dari satu jendela.
+
+- **Atasannya diusulkan** dari kepala departemen, dan tanggal kontraknya dari tanggal mulai kerja.
+- **Staf SDM tidak melihat gajinya.** Bagian itu menjadi tugas Manajer SDM saat jendelanya disimpan.
+- **Diingatkan seminggu sebelum mulai bekerja.** Tugasnya hilang sendiri begitu lengkap. Jumlah harinya diatur di Kebijakan SDM, dan pengingatnya bisa dimatikan.
+- **Akunnya diminta dari langkah Siapkan akun masuk.** Permintaannya masuk ke tugas administrator. Penerimanya diatur di **Kebijakan SDM**, tab **Masuk Kerja**.
+- **Batal bergabung?** Klik **Batalkan** di daftar masuk kerjanya. Bila hari pertamanya belum tiba, tanggal kontraknya dikosongkan supaya tidak ikut digaji.
+- Semua yang belum siap ada di saringan **Belum Siap Digaji** pada daftar Karyawan.
+
 **Data pribadi**
 
 - NIK, NPWP, nomor BPJS, alamat, HP, dan email pribadi tampil tersamar. Klik ikon mata untuk membukanya; siapa, kapan, dan alasannya tercatat di **Jejak Akses**, termasuk saat diekspor.
@@ -126,6 +137,8 @@ Penyetuju memilih penggantinya saat mengajukan cuti; bila kosong, atasannya. Per
 2. Mulai pay run untuk satu periode; slip dihitung dari jadwal kerja, libur, dan cuti.
 3. Tinjau, validasi, lalu klik **Bayar**. Mode **Manual** hanya mencatat pembayaran; mode **File Transfer Bank (CSV)** juga membuat daftar rekening dan jumlahnya.
 
+**Pay Run Baru** menyebut siapa yang tidak akan dibuatkan slip, yang slipnya akan nol, dan yang belum punya rekening pada periode itu. Klik **Lihat dan Lengkapi** untuk membereskannya sebelum dihitung.
+
 Karyawan tanpa rekening tidak masuk file transfer dan slipnya tetap **Divalidasi**. Isi rekeningnya, lalu klik **Bayar** lagi. Bila **Sertakan yang Belum Memiliki Rekening** dicentang, namanya masuk file dengan nomor rekening kosong dan slipnya ditandai **Dibayar**.
 
 **Sebulan satu slip**
@@ -147,6 +160,7 @@ Karyawan tanpa rekening tidak masuk file transfer dan slipnya tetap **Divalidasi
 - **Kelebihan bayar tidak masuk file.** Nama dan jumlahnya disebutkan, dan slipnya tetap **Divalidasi**. Uangnya sudah kembali? Klik **Bayar** dengan mode **Manual**. Dipotong dari gaji berikutnya? Centang slip koreksi dan slip bulan itu di daftar **Slip Gaji**, lalu pilih **Bayar** di menu **Tindakan**.
 - **Jendela Bayar menyebut jumlah bersihnya** sebelum Anda membayar.
 - **Bonus dan potongan sekali jalan** ikut dihitung lagi di slip baru.
+- **Setel ke Draf** bisa dipakai selama jurnalnya belum diposting Keuangan.
 - **Tandai Belum Dibayar** membuka lagi semua slip dalam transfer yang sama.
 
 **Keluar atau naik gaji di tengah bulan**
@@ -256,6 +270,7 @@ Cara menggajian tidak berubah sampai **Gaji Diperiksa Orang Lain Sebelum Dikunci
 
 - Slip ganda, gaji minus, dan gaji bersih yang berubah jauh dari bulan lalu
 - Rekening kosong, baru diganti, atau masih menunggu persetujuan
+- Gaji pokok yang masih nol
 - Lembur dan cuti yang belum diputuskan, serta karyawan tanpa absensi
 - Tarif pajak dan BPJS yang belum diperiksa Manajer Keuangan
 - Barang kantor atau kasbon karyawan yang keluar
@@ -444,7 +459,8 @@ Belajar langkah demi langkah: [tutorial Kinerja kerja](https://kundiharto.github
 4. Klik **Terima sebagai Karyawan**. Data karyawan dan langkah masuk kerjanya langsung dibuat.
 
 - **Diklik dua kali?** Karyawannya tetap satu, dan riwayat lamarannya tetap ada.
-- **Belum digaji dan belum punya akses.** Karyawan baru ikut penggajian setelah tanggal kontraknya diisi, dan akunnya dibuat lewat langkah masuk kerja.
+- **Kontraknya mulai sesuai lamaran.** Tanggal **Mulai Bekerja** menjadi tanggal mulai kontrak, dan atasannya diisi dari kepala departemen. Ingin mengisi tanggalnya sendiri? Matikan **Kontrak Mulai Sesuai Lamaran** di Kebijakan SDM.
+- **Belum punya akses.** Akunnya dibuat lewat langkah masuk kerja.
 - **Tidak ada yang ditolak otomatis,** berapa pun nilainya.
 - **Pelamar yang mundur** dibedakan dari yang ditolak lewat pilihan di alasan penolakan.
 

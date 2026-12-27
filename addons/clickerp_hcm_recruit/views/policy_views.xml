@@ -9,7 +9,7 @@
             <xpath expr="//page[@name='offboarding']" position="before">
                 <page string="Perekrutan" name="recruit">
                     <group>
-                        <group><field name="recruit_min_cards"/></group>
+                        <group><field name="recruit_min_cards"/><field name="hire_contract"/></group>
                         <group><field name="ai_assist"/></group>
                     </group>
                     <p class="text-muted">Bantuan AI hanya menyusun draf dan tidak pernah memutuskan. Nama, kontak, dan nomor identitas dibuang sebelum dikirim ke penyedia AI perusahaan Anda.</p>

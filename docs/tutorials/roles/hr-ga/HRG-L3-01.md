@@ -25,10 +25,10 @@ visibility: role_restricted
 status: verified
 sandbox_anchor: "Slip yang sudah divalidasi, lalu satu cuti tanpa gaji di bulan yang sama yang baru disetujui sekarang."
 last_verified_at: "2026-12-27"
-friction_level: high_friction
+friction_level: smooth
 current_step_count: 8
 automation_potential: partial
-friction_refs: [FRIC-PAY-09, FRIC-PAY-12]
+friction_refs: []
 key_buttons: ["Perbarui Slip Gaji", "Validasi", "Bayar"]
 evidence_files:
   - addons/clickerp_payroll/wizard/payslip_wizard.py
@@ -98,7 +98,7 @@ Slipnya terlanjur dihitung penuh. HR mencatat "potong bulan depan" di buku, lalu
 |---|---|---|
 | Karyawan disebut kelebihan bayar | Slip lamanya sudah dibayar lebih besar daripada slip baru | Uangnya kembali: klik **Bayar** lagi dengan mode **Manual**. Dipotong bulan depan: di daftar **Slip Gaji**, centang slip koreksinya dan slip bulan berikutnya, lalu pilih **Bayar** di menu **Tindakan** |
 | Salah menandai **Dibayar** | Berkasnya belum jadi diunggah | Klik **Tandai Belum Dibayar**. Semua slip dalam transfer yang sama ikut terbuka |
-| **Setel ke Draf** ditolak karena jurnal | HR tidak punya akses ke jurnal gajinya | Pakai **Perbarui Slip Gaji** |
+| **Setel ke Draf** ditolak karena jurnal | Jurnalnya sudah diposting Keuangan | Pakai **Perbarui Slip Gaji** |
 | Slipnya tidak muncul di dashboard | Cutinya belum disetujui sampai tahap terakhir | Periksa status cutinya |
 | Salah memilih **Hanya Balikkan** | Slip lama dibatalkan tanpa pengganti | Buat slip baru untuk karyawan itu di pay run yang sama, lalu periksa sebelum divalidasi |
 | Sering terulang | Cuti disetujui setelah batas penggajian | Umumkan tanggal terakhir persetujuan cuti sebelum pay run dibuat |

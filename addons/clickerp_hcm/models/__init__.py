@@ -12,3 +12,4 @@ from . import offboarding
 from . import departure
 from . import my_space
 from . import users
+from . import pay_ready

@@ -22,6 +22,12 @@
                     <button name="action_hcm_offboarding" type="object" string="Serah Terima Susulan" class="btn btn-link p-0 ms-auto" invisible="active"/>
                 </div>
             </xpath>
+            <xpath expr="//notebook" position="before">
+                <div class="alert alert-warning d-flex flex-wrap align-items-center gap-2 mb-3" role="alert" groups="hr.group_hr_user" invisible="not id or not hcm_pay_missing">
+                    <span><b>Belum siap digaji.</b> Yang masih kosong: <field name="hcm_pay_missing" class="oe_inline" readonly="1"/>.</span>
+                    <button name="action_hcm_pay_setup" type="object" string="Lengkapi" class="btn btn-sm btn-primary ms-auto"/>
+                </div>
+            </xpath>
             <xpath expr="//field[@name='contract_date_end']/ancestor::div[@name='contract_dates']" position="after">
                 <field name="trial_date_end" string="Akhir Masa Percobaan" invisible="not contract_date_start"/>
             </xpath>
@@ -53,6 +59,7 @@
         <field name="arch" type="xml">
             <xpath expr="//filter[@name='inactive']" position="before">
                 <filter name="hcm_new" string="Masuk Kerja" domain="[('hcm_state', 'in', ['candidate', 'onboarding'])]" groups="hr.group_hr_user"/>
+                <filter name="hcm_pay_unready" string="Belum Siap Digaji" domain="[('hcm_pay_ready', '=', False)]" groups="hr.group_hr_user"/>
                 <filter name="hcm_probation" string="Masa Percobaan" domain="[('hcm_state', '=', 'probation')]" groups="hr.group_hr_user"/>
                 <filter name="hcm_notice" string="Akan Keluar" domain="[('hcm_state', '=', 'notice')]" groups="hr.group_hr_user"/>
                 <separator/>

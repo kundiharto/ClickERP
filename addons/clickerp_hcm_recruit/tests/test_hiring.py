@@ -19,7 +19,8 @@ class TestHiring(HcmCase):
         cls.applied, cls.interview, cls.offer, cls.hired = (ref(f'hr_recruitment.stage_job{n}') for n in (0, 2, 4, 5))
         for stage, kind in ((cls.applied, 'applied'), (cls.interview, 'interview'), (cls.offer, 'offering'), (cls.hired, 'hired')):
             stage.write({'hcm_kind': kind, 'template_id': False})
-        cls.dept = cls.env['hr.department'].create({'name': 'Teknik Uji', 'company_id': cls.company.id})
+        cls.head = cls.boss
+        cls.dept = cls.env['hr.department'].create({'name': 'Teknik Uji', 'company_id': cls.company.id, 'manager_id': cls.head.id})
         cls.job = cls.env['hr.job'].create({'name': 'Teknisi Uji', 'company_id': cls.company.id, 'department_id': cls.dept.id, 'no_of_recruitment': 2,
                                             'hcm_criterion_ids': [(0, 0, {'name': 'Membaca gambar', 'weight': 3}), (0, 0, {'name': 'Komunikasi', 'weight': 1})]})
         cls.applicant = cls.env['hr.applicant'].create({'partner_name': 'Pelamar Uji', 'job_id': cls.job.id, 'company_id': cls.company.id, 'department_id': cls.dept.id, 'email_from': 'pelamar@contoh.test',
@@ -84,7 +85,9 @@ class TestHiring(HcmCase):
         onboarding = self.env['hcm.onboarding'].search([('employee_id', '=', employee.id)])
         self.assertEqual((action['res_model'], action['res_id'], len(onboarding)), ('hcm.onboarding', onboarding.id, 1))
         self.assertEqual((employee.job_id, employee.department_id, employee.sudo().version_id.wage), (self.job, self.dept, 6000000))
-        self.assertFalse(employee.contract_date_start)           # belum ikut penggajian
+        self.assertEqual(employee.contract_date_start, self.applicant.hcm_start_date)
+        self.assertEqual(employee.hcm_state, 'candidate')        # belum mulai, jadi belum ikut penggajian bulan ini
+        self.assertEqual(employee.parent_id, self.head)
         self.assertFalse(employee.user_id)                       # belum punya akses
         self.assertEqual(onboarding.date_start, self.applicant.hcm_start_date)
         self.assertEqual((self.applicant.hcm_state, self.job.no_of_recruitment), ('hired', before - 1))
@@ -93,6 +96,20 @@ class TestHiring(HcmCase):
         self.assertEqual(self.job.no_of_recruitment, before - 1)
         with self.assertRaises(UserError):
             self.applicant.stage_id = self.interview
+
+    def test_hire_after_the_first_day_keeps_the_agreed_date(self):
+        self._ready()
+        self.applicant.hcm_start_date = fields.Date.today() - timedelta(days=5)
+        self.applicant.with_user(self.recruiter).create_employee_from_applicant()
+        employee = self.applicant.employee_id
+        self.assertEqual(employee.contract_date_start, self.applicant.hcm_start_date)
+        self.assertEqual(employee.version_id.date_start, self.applicant.hcm_start_date, 'hari kerjanya terbayar sejak hari pertama')
+
+    def test_contract_date_can_stay_empty(self):
+        self.policy.hire_contract = False
+        self._ready()
+        self.applicant.with_user(self.recruiter).create_employee_from_applicant()
+        self.assertFalse(self.applicant.employee_id.contract_date_start)
 
     def test_hire_needs_an_answer(self):
         self._ready()

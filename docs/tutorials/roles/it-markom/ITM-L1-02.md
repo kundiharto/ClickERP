@@ -21,10 +21,10 @@ visibility: admin_only
 status: verified
 sandbox_anchor: "Daftar Pengguna & Peran. Buka satu akun staf dan baca Peran ClickERP-nya."
 last_verified_at: "2026-12-27"
-friction_level: moderate
+friction_level: smooth
 current_step_count: 6
-automation_potential: partial
-friction_refs: [FRIC-EMP-02]
+automation_potential: none
+friction_refs: []
 key_buttons: []
 evidence_files:
   - addons/clickerp_roles/views/settings_menu.xml
@@ -57,7 +57,7 @@ Jangan mengubah apa pun di akun orang lain dari latihan ini.
 ## 4. Langkah Penyelesaian & Titik Estafet
 
 1. Tanyakan kepada atasannya, pekerjaan apa yang dilakukan orang ini di sistem.
-2. Buka karyawannya di **Karyawan ▸ Manajemen**. Pastikan email kerjanya benar, lalu klik **Undang**. Akunnya dibuat dan langsung tertaut ke data karyawan itu.
+2. Buka karyawannya dari tugas **Buatkan akun**, atau dari **Karyawan ▸ Manajemen**. Pastikan email kerjanya benar, lalu klik **Undang**. Akunnya dibuat dan langsung tertaut ke data karyawan itu.
 3. Buka **Pengaturan ▸ ClickERP ▸ Pengguna & Peran**, lalu klik akun yang baru.
 4. Di **Peran ClickERP**, centang kartu yang sesuai pekerjaannya, misalnya **Staf Gudang**. Tiap kartu menyebut apa yang boleh dan apa yang tidak. Hak lainnya mengikuti sendiri.
 5. Biarkan pilihan lain seperti adanya, lalu simpan.
@@ -69,6 +69,7 @@ Jangan mengubah apa pun di akun orang lain dari latihan ini.
 
 - **Satu paket sudah berisi hak yang saling cocok.** Menambah izin satu per satu membuat orang di jabatan yang sama punya hak berbeda.
 - **Setiap peran sudah termasuk mengajukan cuti dan mencatat absensi sendiri.** Tidak perlu ditambahkan satu per satu.
+- **Permintaan akun datang sebagai tugas** dari HR, lengkap dengan email dan jabatannya. Tugasnya hilang sendiri begitu akunnya jadi.
 - **Administrator ClickERP bukan jalan pintas.** Pemegangnya bisa mengubah hak siapa pun, termasuk dirinya sendiri.
 - **Penyetuju Diskon diberikan per orang**, terpisah dari paketnya. Pemegangnya melihat biaya dan laba.
 - **Hak menyetujui pengeluaran bawahan datang sendiri** begitu seseorang dicatat sebagai atasan. Tidak perlu diisi di sini.
@@ -77,7 +78,7 @@ Jangan mengubah apa pun di akun orang lain dari latihan ini.
 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
-| Undangannya tidak sampai walau layar menulis sudah dikirim | Server email keluar belum disiapkan, atau alamatnya salah | Buka akunnya, klik **Mengirim Email undangan**, dan baca pesan galatnya. Sementara itu, pakai **Ubah Sandi** di menu tindakan, lalu minta orangnya menggantinya saat pertama masuk |
+| **Undangan belum terkirim** | Server email keluar belum disiapkan, atau menolak | Akunnya sudah jadi. Perbaiki pengaturan emailnya dari tautan di pesan itu, lalu kirim ulang. Sementara itu, pakai **Ubah Sandi** di menu tindakan, lalu minta orangnya menggantinya saat pertama masuk |
 | Karyawan bisa masuk, tetapi menunya hampir kosong | **Peran ClickERP** belum dipilih | Kerjakan langkah 4 |
 | Absensi atau cutinya tidak bisa dipakai | Akunnya dibuat terpisah dan belum tertaut ke data karyawan | Isi **User** di tab **Pengaturan** pada data karyawannya |
 | Pekerjaannya mencakup dua bagian | Satu peran tidak cukup | Centang kedua kartunya, misalnya **Staf Pembelian** dan **Staf Gudang**. Haknya digabung, jadi batas salah satunya bisa hilang: gudang yang merangkap pembelian tetap melihat harga beli |

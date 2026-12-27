@@ -688,6 +688,25 @@
      "Kembali ke Draft"
     ]
    },
+   "clickerp_hcm.menu_onboarding": {
+    "menu_path": "Karyawan ▸ Masuk dan Keluar ▸ Masuk Kerja",
+    "route_url": "/odoo/action-clickerp_hcm.action_onboarding",
+    "required_permissions": [
+     "hr.group_hr_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_hr",
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Selesaikan",
+     "Batalkan",
+     "Buka Lagi"
+    ]
+   },
    "clickerp_payroll.menu_payroll_runs": {
     "menu_path": "Payroll ▸ Slip Gaji ▸ Pay Run",
     "route_url": "/odoo/action-clickerp_payroll.action_payslip_run",
@@ -804,11 +823,11 @@
    }
   },
   "files": {
-   "addons/clickerp_hcm/models/onboarding.py": "ebe4b2cbaf65ab17",
-   "addons/clickerp_hcm_recruit/models/applicant.py": "21fad7d6b466ca56",
+   "addons/clickerp_hcm/models/onboarding.py": "cde227982a8aea17",
+   "addons/clickerp_hcm_recruit/models/applicant.py": "2ebf6c17205ce47f",
    "addons/clickerp_payroll/models/payslip_run.py": "10bd7140cf1936e2",
    "addons/clickerp_sign/models/request.py": "e72ae5594abefeb4",
-   "docs/modul/sdm.md": "8aae1d421a6688bd"
+   "docs/modul/sdm.md": "3df48f0d03f15a60"
   }
  },
  "E2E-L3-01": {
@@ -2109,7 +2128,7 @@
    "addons/clickerp_ownership/models/history.py": "124251bcc97ae9fe",
    "addons/clickerp_payroll/models/payslip_run.py": "10bd7140cf1936e2",
    "addons/clickerp_roles/models/hcm_bridge.py": "14c9c9d21b0def44",
-   "docs/modul/sdm.md": "8aae1d421a6688bd"
+   "docs/modul/sdm.md": "3df48f0d03f15a60"
   }
  },
  "E2E-L4-01": {
@@ -3695,7 +3714,7 @@
   },
   "files": {
    "addons/clickerp_payroll/models/payslip_run.py": "10bd7140cf1936e2",
-   "addons/clickerp_payroll/wizard/payslip_wizard.py": "60ee303f3c616744"
+   "addons/clickerp_payroll/wizard/payslip_wizard.py": "a16d00c1e7f94e1d"
   }
  },
  "HRG-L1-02": {
@@ -3866,8 +3885,8 @@
    }
   },
   "files": {
-   "addons/clickerp_hcm/models/onboarding.py": "ebe4b2cbaf65ab17",
-   "addons/clickerp_hcm/models/policy.py": "d57c2dc229c8e72e"
+   "addons/clickerp_hcm/models/onboarding.py": "cde227982a8aea17",
+   "addons/clickerp_hcm/models/policy.py": "e28215f07cf58e21"
   }
  },
  "HRG-L1-05": {
@@ -4214,8 +4233,8 @@
    }
   },
   "files": {
-   "addons/clickerp_payroll/models/payslip.py": "b6aee8fae3f3ceb6",
-   "addons/clickerp_payroll/wizard/payslip_wizard.py": "60ee303f3c616744"
+   "addons/clickerp_payroll/models/payslip.py": "06d396eb3530eae2",
+   "addons/clickerp_payroll/wizard/payslip_wizard.py": "a16d00c1e7f94e1d"
   }
  },
  "HRG-L2-05": {
@@ -4812,7 +4831,7 @@
    }
   },
   "files": {
-   "addons/clickerp_hcm_recruit/models/applicant.py": "21fad7d6b466ca56",
+   "addons/clickerp_hcm_recruit/models/applicant.py": "2ebf6c17205ce47f",
    "addons/clickerp_hcm_recruit/models/scorecard.py": "e21388ce9ad86540"
   }
  },
@@ -4873,7 +4892,7 @@
   },
   "files": {
    "addons/clickerp_payroll/models/hr_leave.py": "fc40baee59f742ba",
-   "addons/clickerp_payroll/wizard/payslip_wizard.py": "60ee303f3c616744"
+   "addons/clickerp_payroll/wizard/payslip_wizard.py": "a16d00c1e7f94e1d"
   }
  },
  "HRG-L3-02": {
@@ -5109,7 +5128,7 @@
    }
   },
   "files": {
-   "addons/clickerp_hcm_payroll/models/finding.py": "e236c1178c8fc2c9",
+   "addons/clickerp_hcm_payroll/models/finding.py": "8b7cb586df40c126",
    "addons/clickerp_hcm_payroll/models/payslip.py": "cfa30b27000cbc3f",
    "addons/clickerp_hcm_payroll/models/regulation.py": "c981be32bcf8a20a"
   }
@@ -5214,8 +5233,8 @@
    }
   },
   "files": {
-   "addons/clickerp_hcm/models/policy.py": "d57c2dc229c8e72e",
-   "addons/clickerp_hcm/views/policy_views.xml": "3b19f63d9a2588b6",
+   "addons/clickerp_hcm/models/policy.py": "e28215f07cf58e21",
+   "addons/clickerp_hcm/views/policy_views.xml": "f972fa89e8cff8f5",
    "addons/clickerp_hcm_time/views/policy_views.xml": "9e11361d3cc07bbd"
   }
  },
@@ -6942,7 +6961,7 @@
   },
   "files": {
    "addons/clickerp_performance/models/adjustment.py": "8b488e0977196021",
-   "docs/modul/sdm.md": "8aae1d421a6688bd"
+   "docs/modul/sdm.md": "3df48f0d03f15a60"
   }
  },
  "MGT-L4-01": {

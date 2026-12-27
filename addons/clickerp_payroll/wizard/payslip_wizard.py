@@ -251,7 +251,8 @@ class HrPayslipCorrectionWizard(models.TransientModel):
             refund.payslip_run_id = run
             refund.action_validate()
             if not revert_only:
-                new = slip._as_engine().copy({'payslip_run_id': run.id, 'refund_of_id': False, 'name': False}).with_env(self.env)
+                prefix = self.env._('Koreksi: %s', '')
+                new = slip._as_engine().copy({'payslip_run_id': run.id, 'refund_of_id': False, 'name': prefix + (slip.name or '').removeprefix(prefix)}).with_env(self.env)
                 new.action_compute_sheet()
             slip.write({'leave_modified': False, 'change_causes': False})
         return True

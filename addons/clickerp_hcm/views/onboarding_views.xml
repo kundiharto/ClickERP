@@ -23,7 +23,7 @@
                                 <list editable="bottom" decoration-muted="state != 'pending'">
                                     <field name="sequence" widget="handle"/><field name="code" column_invisible="1"/><field name="automatic" column_invisible="1"/><field name="mandatory" column_invisible="1"/>
                                     <field name="name" width="220px"/><field name="guidance" optional="hide"/><field name="responsible" width="130px"/><field name="missing"/>
-                                    <field name="skip_reason" readonly="mandatory or automatic" optional="show"/>
+                                    <field name="skip_reason" readonly="mandatory" optional="show"/>
                                     <field name="state" widget="badge" decoration-success="state == 'done'" decoration-warning="state == 'pending'"/>
                                     <button name="action_open" type="object" string="Kerjakan" invisible="state != 'pending' or code in ('intro', 'confirm', 'custom')"/>
                                     <button name="action_done" type="object" string="Tandai Selesai" invisible="state != 'pending' or automatic"/>

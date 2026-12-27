@@ -3,7 +3,7 @@
     'summary': 'Kebijakan SDM, data pribadi bersandi, dokumen dan masa berlaku, serah terima aset, serta alur masuk dan keluar karyawan',
     'description': 'Melengkapi data karyawan yang sudah ada, tanpa membuat master baru. Setiap perusahaan mengatur aturannya sendiri di satu menu, '
                    'dan bisa dipandu langkah demi langkah.',
-    'version': '20.0.0.2.0',
+    'version': '20.0.0.3.0',
     'category': 'Human Resources',
     'author': 'ClickERP',
     'license': 'LGPL-3',
@@ -20,6 +20,7 @@
         'views/asset_views.xml',
         'views/onboarding_views.xml',
         'views/offboarding_views.xml',
+        'views/pay_ready_views.xml',
         'views/employee_views.xml',
         'views/menus.xml',
         'data/guide.xml',
