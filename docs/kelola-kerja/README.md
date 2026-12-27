@@ -110,7 +110,7 @@ flowchart LR
 ## Batasan saat ini
 
 - Dokumen yang tidak disentuh lebih dari 90 hari tidak tampil di Pekerjaan Saya, supaya draf yang ditinggalkan tidak memenuhi daftar.
-- Pengiriman barang, produksi, lead, pelamar, dan pengajuan cuti belum tampil sendiri di Pekerjaan Saya.
+- Pengiriman barang, produksi, pelamar, dan pengajuan cuti belum tampil sendiri di Pekerjaan Saya. Peluang hanya tampil bila lewat Perkiraan Penutupan.
 - Tugas ditutup saat Pekerjaan Saya atau daftar tugas dokumennya dibuka, atau paling lama 30 menit setelah dokumennya tuntas.
 - Bila pengukurannya dinyalakan, tugas dengan beberapa pelaksana dihitung ke satu orang.
 - Batas per tahap menghitung tugas yang tampil di papan, jadi angkanya mengikuti saringan.

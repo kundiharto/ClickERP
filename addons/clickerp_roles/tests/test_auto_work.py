@@ -91,6 +91,28 @@ class TestAutoDocuments(AutoCase):
         self.env.invalidate_all()
         self.assertNotIn(('sale.order', self.order.id), self.rows(self.sales))
 
+    def test_undated_task_and_document_can_share_the_page(self):
+        """Tugas dan dokumen sama-sama tanpa tenggat: urutannya tidak boleh membuat halaman gagal."""
+        self.env['project.task'].create([{'name': f'Tanpa tenggat {n}', 'user_ids': [(6, 0, self.sales.ids)]} for n in range(3)])
+        self.env.flush_all()
+        self.env.cr.execute("UPDATE clickerp_sla_instance SET due_at = NULL WHERE res_model = 'sale.order' AND res_id = %s", (self.order.id,))
+        self.env.invalidate_all()
+        self.assertIn(('sale.order', self.order.id), self.rows(self.sales))
+
+    def test_overdue_opportunities_are_one_row(self):
+        today = fields.Date.context_today(self.env['crm.lead'])
+        leads = self.env['crm.lead'].create([
+            {'name': f'Proyek {n}', 'type': 'opportunity', 'user_id': self.sales.id, 'date_deadline': today - timedelta(days=n)} for n in (0, 3, 9)])
+        self.env['crm.lead'].create({'name': 'Milik lain', 'type': 'opportunity', 'user_id': self.supply.id, 'date_deadline': today - timedelta(days=5)})
+        row = self.rows(self.sales)[('crm.lead', False)]
+        self.assertEqual((row['title'], row['bucket'], row['date_label']), ('2 peluang lewat Perkiraan Penutupan', 'late', 'Lewat 9 hari'))
+        self.assertEqual(self.env['crm.lead'].search(row['action']['domain']), leads[1] | leads[2])
+        leads[1].date_deadline = today + timedelta(days=5)
+        row = self.rows(self.sales)[('crm.lead', leads[2].id)]
+        self.assertIn('Proyek 9', row['title'], 'satu peluang langsung dibuka')
+        leads[2].action_set_lost()
+        self.assertFalse([key for key in self.rows(self.sales) if key[0] == 'crm.lead'])
+
     def test_every_listed_document_is_measured(self):
         for model, (owner, domain, _label, _step) in DOCUMENTS.items():
             with self.subTest(model=model):

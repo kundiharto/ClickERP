@@ -87,7 +87,8 @@ class MyWork(models.AbstractModel):
         items = self._tasks() + self._activities()
         taken = {item.pop('about', None) or (item['model'], item['res_id']) for item in items}
         items += self._approvals() + self._documents(taken)
-        items.sort(key=lambda i: (order.index(i['bucket']), i['date'] or '9999', i['kind'] != 'approval', -i['priority'], i['id']))
+        # Nomor tugas berupa angka, nomor dokumen berupa teks: jenisnya dibandingkan lebih dulu supaya keduanya tidak pernah diadu.
+        items.sort(key=lambda i: (order.index(i['bucket']), i['date'] or '9999', i['kind'] != 'approval', -i['priority'], i['kind'], i['id']))
         return {'buckets': [{'code': code, 'label': label} for code, label in BUCKETS], 'items': items, 'limited': any(sum(i['kind'] == kind for i in items) >= LIMIT for kind in ('document', 'task', 'activity', 'approval'))}
 
     # ------------------------------------------------------------------ aksi cepat

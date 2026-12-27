@@ -38,6 +38,8 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Lebih baik**
 
+- `17.53 WIB` · **Prakiraan penjualan terisi dari penawaran.** Nilai dan tanggal peluang yang kosong diusulkan dari penawaran terakhirnya, lalu diisi dengan satu klik. Angka yang Anda isi sendiri tidak ditimpa, dan peluang yang tanggalnya lewat tampil di Pekerjaan Saya. [Panduan](docs/modul/penjualan-layanan.md#prakiraan-penjualan)
+- `17.53 WIB` · **Pekerjaan Saya tidak lagi gagal dibuka.** Sebelumnya halamannya bisa gagal bila ada tugas dan dokumen yang sama-sama tanpa tenggat. [Panduan](docs/kelola-kerja/README.md)
 - `17.46 WIB` · **Lembar kerja teknisi tinggal diketuk, dan laporannya PDF.** Isian angka, pilihan, dan tanggal diperiksa sebelum tugasnya selesai. Laporannya terlampir sendiri di tiket, dan agen mengirimnya lewat **Kirim Laporan Kerja**. Lembar kerja terkunci setelah tugasnya selesai. [Panduan](docs/modul/penjualan-layanan.md#layanan-lapangan)
 - `17.46 WIB` · **Lamanya tiket yang terlambat kini tercatat.** Dulu jamnya nol, sehingga rata-ratanya terlihat terlalu bagus. Tiket yang dibatalkan juga tidak lagi dihitung berhasil, jadi angka SLA lama bisa sedikit turun. [Panduan](docs/modul/penjualan-layanan.md#helpdesk)
 - `16.48 WIB` · **Order yang digabung tidak lagi dinilai dua kali.** Order yang sudah disebut di permintaan yang disetujui tidak menahan order berikutnya, dan saat nilai order dinaikkan, penyetuju melihat order lain yang ikut dijumlahkan. [Panduan](docs/modul/produktivitas.md#persetujuan)

@@ -450,3 +450,8 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - **Perbaikan dan lapangan ✅** Order perbaikan dibuat dari tiket dengan garansinya, dan laporan teknisi menjadi PDF di tiket.
 - **Mutu ✅** Hasil per nomor seri dalam satu tabel, dan kalibrasi alat standar diingatkan.
 - **Pelajaran:** kolom yang dipakai widget buatan sendiri dianggap hanya-baca oleh layar kecuali ditulis `readonly: false`, jadi isiannya hilang tanpa pesan. Tes server tidak menangkapnya; layarnya harus dicoba.
+
+## 2026-12-27 — Prakiraan dari penawaran, branch `fix/prakiraan-peluang`
+
+- **Prakiraan ✅** Nilai dan tanggal peluang diisi sekaligus dari penawarannya, dan yang tanggalnya lewat masuk ke Pekerjaan Saya.
+- **Pelajaran:** daftar gabungan yang diurutkan dengan nomor harus membandingkan jenisnya dulu. Nomor tugas berupa angka dan nomor dokumen berupa teks, sehingga Pekerjaan Saya bisa gagal dibuka.

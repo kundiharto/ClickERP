@@ -6,6 +6,7 @@ Mengelola hubungan pelanggan setelah kontak pertama: langganan, kampanye, tiket,
 
 | Modul | Kegunaan |
 |---|---|
+| [Prakiraan penjualan](#prakiraan-penjualan) | Nilai dan tanggal peluang diisi sekaligus dari penawarannya. |
 | [Penawaran](#penawaran) | Surat penawaran bermerek perusahaan dengan identitas salesperson. |
 | [Kendali Penjualan](#kendali-penjualan) | Termin, uang muka, dan minimum pesanan di luar standar menunggu persetujuan. |
 | [Konfirmasi Order](#konfirmasi-order) | Data pesanan dicocokkan dan disetujui pelanggan sebelum pesanan dikonfirmasi. |
@@ -18,6 +19,30 @@ Mengelola hubungan pelanggan setelah kontak pertama: langganan, kampanye, tiket,
 | [Helpdesk](#helpdesk) | Tiket dukungan dengan target layanan (SLA), barang, dan garansinya. |
 | [Layanan lapangan](#layanan-lapangan) | Pekerjaan di lokasi pelanggan, dari jadwal sampai tagihan. |
 | [Janji temu](#janji-temu) | Halaman publik untuk memesan waktu bertemu. |
+
+## Prakiraan penjualan
+
+`clickerp_pi_inquiry` — Nilai dan Perkiraan Penutupan peluang diusulkan dari penawarannya, lalu diisi sekaligus.
+
+**Letak:** CRM ▸ Laporan ▸ Prakiraan, tombol **Isi dari Penawaran**
+
+**Cara memakai**
+
+1. Klik **Isi dari Penawaran**. Yang tampil adalah peluang di layar yang nilai atau tanggalnya kosong, atau tanggalnya sudah lewat.
+2. Ubah yang tidak cocok. Untuk tender, ganti tanggalnya dengan perkiraan pengumuman pemenang.
+3. Klik **Isi Peluang**.
+
+**Aturannya**
+
+- Nilainya dari penawaran terakhir yang dikirim, sebelum pajak. Tanggalnya dari masa berlaku penawaran itu.
+- Angka yang diisi orang tidak ditimpa. Hasil isian dari sini diusulkan lagi bila penawarannya direvisi.
+- Penawaran yang lewat masa berlaku tidak memberi tanggal, dan mata uang tanpa kurs tidak memberi nilai. Alasannya tertulis di kolom Catatan.
+- Peluang yang lewat Perkiraan Penutupan tampil sebagai satu baris di **Pekerjaan Saya** milik salesnya.
+- Peluang yang sudah berhasil tanpa tanggal tidak tampil di Prakiraan. Datanya tidak diubah.
+
+**Batasan saat ini**
+
+- Beberapa penawaran untuk satu peluang tidak dijumlahkan. Yang dipakai hanya yang terakhir, dan jumlahnya disebut di Catatan.
 
 ## Penawaran
 

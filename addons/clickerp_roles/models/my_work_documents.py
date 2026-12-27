@@ -47,7 +47,23 @@ class MyWork(models.AbstractModel):
                     continue
                 out.append(self._item('document', f'{model}-{record.id}', self._document_title(record), self._as_day(state.get('deadline')) or due.get(record.id),
                                       sub=self._next_step(record, step), chip='', origin=label if model != 'account.move' or record.is_sale_document(include_receipts=True) else 'Tagihan', model=model, res_id=record.id))
-        return out
+        return out + self._overdue_leads(taken)
+
+    def _overdue_leads(self, taken):
+        """Peluang yang lewat Perkiraan Penutupan hilang dari Prakiraan. Satu baris untuk semuanya, supaya daftarnya tidak penuh."""
+        Lead = self.env['crm.lead']
+        if not Lead.has_access('read'):
+            return []
+        domain = [('user_id', '=', self.env.uid), ('type', '=', 'opportunity'), ('won_status', '=', 'pending'), ('date_deadline', '<', fields.Date.context_today(self))]
+        count, oldest = Lead._read_group(domain, [], ['__count', 'date_deadline:min'])[0]
+        step = 'Perbarui Perkiraan Penutupan, atau tandai kalah'
+        if count == 1:
+            lead = Lead.search(domain)
+            return [] if ('crm.lead', lead.id) in taken else [
+                self._item('document', f'crm.lead-{lead.id}', self._document_title(lead), oldest, sub=step, origin='Peluang', model='crm.lead', res_id=lead.id)]
+        return [self._item('document', 'crm.lead-overdue', f'{count} peluang lewat Perkiraan Penutupan', oldest, sub=step, origin='Peluang', model='crm.lead', res_id=False, action={
+            'type': 'ir.actions.act_window', 'name': 'Lewat Perkiraan Penutupan', 'res_model': 'crm.lead', 'domain': domain,
+            'views': [(self.env.ref('clickerp_pi_inquiry.view_crm_lead_overdue_list').id, 'list'), (False, 'form')]})] if count else []
 
     def _measured(self, records):
         """Dokumen yang sedang menunggu pihak lain, dan target selesainya bila sudah diukur."""

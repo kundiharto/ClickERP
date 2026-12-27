@@ -24,3 +24,5 @@ access_pi_inquiry_match_product_admin,pi.inquiry.match.product_admin,pi.inquiry.
 access_pi_inquiry_match_company,pi.inquiry.match.company,pi.inquiry.match,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
 access_pi_quick_quote_sales,pi.quick.quote.sales,pi.quick.quote,clickerp_pi_core.group_pi_sales,crud,
 access_pi_quick_quote_line_sales,pi.quick.quote.line.sales,pi.quick.quote.line,clickerp_pi_core.group_pi_sales,crud,
+access_crm_forecast_suggest_sales,crm.forecast.suggest.sales,crm.forecast.suggest,sales_team.group_sale_salesman,crud,
+access_crm_forecast_suggest_line_sales,crm.forecast.suggest.line.sales,crm.forecast.suggest.line,sales_team.group_sale_salesman,crud,

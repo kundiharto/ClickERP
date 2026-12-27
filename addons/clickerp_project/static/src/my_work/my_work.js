@@ -77,7 +77,7 @@ export class MyWork extends Component {
     }
 
     open(item) {
-        return this.action.doAction({ type: "ir.actions.act_window", res_model: item.model, res_id: item.res_id, views: [[false, "form"]] });
+        return this.action.doAction(item.action || { type: "ir.actions.act_window", res_model: item.model, res_id: item.res_id, views: [[false, "form"]] });
     }
 
     /** Satu pekerjaan diproses pada satu waktu, supaya klik ganda tidak menandai dua kali. */

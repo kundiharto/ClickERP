@@ -945,7 +945,7 @@
     "automation_potential": "none",
     "friction_refs": []
    },
-   "searchable_text": "slb l1 03 mulai hari dari penawaran yang harus ditindaklanjuti belum dijawab atau hampir berakhir terlupa karena hanya diingat di kepala buka dua halaman setiap pagi rekomendasi untuk menunggu jawaban pekerjaan saya anda selesaikan sales b2b industri manajer direksi follow up tindak lanjut insights clickerp project roles proyek tugas peran integrasi lintas modul dikerjakan oleh staf penjualan dibantu atasan bila pelanggannya sulit dihubungi dipakai saat memulai sebelum membuka pesan masuk sudah ada atas nama hasil akhir mendesak direvisi ditunda dengan sengaja tiga minggu lalu mengirim besar bilang akan mengabari tidak kabar itu hilang ia tertimbun puluhan baru teringat masa berlakunya habis dan pelanggan membeli tempat lain 1 pilih bidang 2 klik satu kalimat berbunyi menjawab panel alasannya terbuka kanan cukup dibaca jangan email latihan ini paling salah satunya baca sebaiknya dilakukan mengapa penting 3 tindakannya terisi beserta pdf penawarannya dokumen misalnya buat revisi 4 minta waktu tunda 7 14 5 kelompok terlambat dulu 6 pada masih draf kerjakan memeriksa mengirimnya estafet ke bantuan perlu didekati orang isi terkirim daftarnya mengikuti begitu diproses barisnya sendiri dicentang menyebut syarat selesainya bagian dianggap selesai disentuh lebih 90 tampil dihitung sebagai menghubungi tulisannya tetap konfirmasi sampai emailnya dikirim terjadi penyebab memuat tindakan lihat akun dipasangkan omnicrm nomor whatsapp disiapkan pakai pengelola memasangkan pengiriman tagihan juga mencakup semua banyak terlalu lama pihak luar inquiry nya melewati target hubungi tandai kalah memang jadi bertanda tinggi kosong sisanya diberi tanggal"
+   "searchable_text": "slb l1 03 mulai hari dari penawaran yang harus ditindaklanjuti belum dijawab atau hampir berakhir terlupa karena hanya diingat di kepala buka dua halaman setiap pagi rekomendasi untuk menunggu jawaban pekerjaan saya anda selesaikan sales b2b industri manajer direksi follow up tindak lanjut insights clickerp project roles proyek tugas peran integrasi lintas modul dikerjakan oleh staf penjualan dibantu atasan bila pelanggannya sulit dihubungi dipakai saat memulai sebelum membuka pesan masuk sudah ada atas nama hasil akhir mendesak direvisi ditunda dengan sengaja tiga minggu lalu mengirim besar bilang akan mengabari tidak kabar itu hilang ia tertimbun puluhan baru teringat masa berlakunya habis dan pelanggan membeli tempat lain 1 pilih bidang 2 klik satu kalimat berbunyi menjawab panel alasannya terbuka kanan cukup dibaca jangan email latihan ini paling salah satunya baca sebaiknya dilakukan mengapa penting 3 tindakannya terisi beserta pdf penawarannya dokumen misalnya buat revisi 4 minta waktu tunda 7 14 5 kelompok terlambat dulu 6 pada masih draf kerjakan memeriksa mengirimnya estafet ke bantuan perlu didekati orang isi terkirim daftarnya mengikuti begitu diproses barisnya sendiri dicentang menyebut syarat selesainya bagian dianggap selesai disentuh lebih 90 tampil peluang lewat perkiraan penutupan sebagai baris perbarui tanggalnya tandai kalah dihitung menghubungi tulisannya tetap konfirmasi sampai emailnya dikirim terjadi penyebab memuat tindakan lihat akun dipasangkan omnicrm nomor whatsapp disiapkan pakai pengelola memasangkan pengiriman tagihan juga mencakup semua banyak terlalu lama pihak luar inquiry nya melewati target hubungi memang jadi bertanda tinggi kosong sisanya diberi tanggal"
   },
   {
    "id": "SLB-L2-01",
@@ -1934,7 +1934,7 @@
   {
    "id": "SLP-L4-01",
    "title": "Prakiraan nilai proyek dari peluang yang belum diputuskan",
-   "summary": "Isi nilai, peluang menang, dan tanggal keputusan setiap proyek supaya prakiraan per bulan bisa dipercaya.",
+   "summary": "Isi nilai dan tanggal dari penawaran sekaligus, lalu koreksi tanggal proyek tender supaya prakiraan per bulan bisa dipercaya.",
    "problem": "Proyek besar jatuh di bulan yang sama, tetapi tanggal keputusannya tidak pernah diperbarui sehingga prakiraan meleset.",
    "primary_role": "sales-proyek",
    "related_roles": [
@@ -1992,14 +1992,12 @@
     }
    ],
    "friction": {
-    "friction_level": "high_friction",
-    "current_step_count": 7,
-    "automation_potential": "partial",
-    "friction_refs": [
-     "FRIC-CRM-02"
-    ]
+    "friction_level": "smooth",
+    "current_step_count": 2,
+    "automation_potential": "none",
+    "friction_refs": []
    },
-   "searchable_text": "slp l4 01 prakiraan nilai proyek dari peluang yang belum diputuskan besar jatuh di bulan sama tetapi tanggal keputusannya tidak pernah diperbarui sehingga meleset isi menang dan keputusan setiap supaya per bisa dipercaya sales instansi manajer direksi tender pipeline crm laporan penjualan saya peran tugasnya alur ini mengisi membaca seluruh tim menanyakan janggal dipakai saat rapat mingguan atau menyusun rencana kas hasil akhirnya perkiraan tanggalnya masih masuk akal lima diperkirakan selesai november menyiapkan pembelian barang impor berdasarkan angka itu panitia ternyata mengundurkan tiga pengumuman ke tahun anggaran berikutnya sudah tahu sejak dua minggu sebelumnya diubah 1 buka punya berkumpul kolom ada 2 satu penutupan depan lalu simpan 3 kembali kartunya pindah latihan mengubah data lakukan server mulai karena sana mana pun peluangnya pendapatan dengan penawaran terakhir sebelum pajak periksa probabilitas ganti bila anda alasan jelas misalnya lolos evaluasi teknis 4 pemenang tanda tangan kontrak bukan 5 saringan terlambat perbarui tandai kalah estafet sebut berpindah sebabnya 6 hapus atas adalah dikalikan menangnya 7 beberapa tanyakan dasar memakainya untuk 500 juta 40 dihitung 200 awal sistem riwayat serupa setelah mengubahnya dimulai berjalan tampil sampai merevisi juga terjadi penyebab dilakukan kartu menampilkan nol terakhirnya hilang lewat cari diketahui jadwal keluar paling lambat tulis dasarnya catatan permintaannya dicatat kali gabungkan nilainya terbuka"
+   "searchable_text": "slp l4 01 prakiraan nilai proyek dari peluang yang belum diputuskan besar jatuh di bulan sama tetapi tanggal keputusannya tidak pernah diperbarui sehingga meleset isi dan penawaran sekaligus lalu koreksi tender supaya per bisa dipercaya sales instansi manajer direksi pipeline crm laporan penjualan saya peran tugasnya alur ini mengisi mengoreksi membaca seluruh tim menanyakan janggal dipakai saat rapat mingguan atau menyusun rencana kas hasil akhirnya perkiraan tanggalnya masih masuk akal lima diperkirakan selesai november menyiapkan pembelian barang impor berdasarkan angka itu panitia ternyata mengundurkan tiga pengumuman ke tahun anggaran berikutnya sudah tahu sejak dua minggu sebelumnya diubah 1 buka punya berkumpul kolom ada 2 klik ubah penutupan satu baris depan 3 kartu kartunya pindah bulannya masing latihan mengubah data lakukan server kosong diusulkan terakhir setiap untuk ganti dengan pemenang tanda tangan kontrak usulannya hanya masa berlaku pada penawarannya lewat jadi 4 ingin diisi dihapus dulu 5 probabilitas peluangnya bila anda alasan jelas misalnya lolos evaluasi teknis 6 muncul pekerjaan kerjakan perbarui tandai kalah estafet sebut berpindah sebabnya 7 hapus saringan atas adalah dikalikan menangnya 8 beberapa tanyakan dasar sebelum memakainya pendapatan 500 juta 40 dihitung 200 awal sistem riwayat serupa setelah mengubahnya dimulai berjalan tampil sampai orang ditimpa direvisi dikirim draf batal berhasil tanpa berisi terbuka terjadi penyebab dilakukan menampilkan nol catatan kurs mata uang minta finance kursnya ketik nilainya dalam rupiah hilang cari terlambat diketahui jadwal keluar paling lambat tulis dasarnya permintaannya dicatat kali gabungkan"
   },
   {
    "id": "ADS-L1-01",
@@ -8041,7 +8039,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Permintaan berstatus Terkirim di Persetujuan untuk Ditinjau. Kosong bila Anda bukan penyetujunya.",
-   "last_verified_at": "2026-12-26",
+   "last_verified_at": "2026-12-27",
    "menu_paths": [
     "Pekerjaan Saya",
     "Persetujuan ▸ Manajer ▸ Persetujuan untuk Ditinjau"

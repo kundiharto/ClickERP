@@ -1,3 +1,15 @@
+# PR_TERAKHIR — Prakiraan penjualan dari penawaran
+
+- **Isi dari Penawaran (`clickerp_pi_inquiry`)** di Prakiraan mengusulkan nilai dan Perkiraan Penutupan yang kosong, lalu mengisinya sekaligus. Nilainya dari penawaran terakhir yang dikirim, sebelum pajak; tanggalnya dari masa berlakunya.
+- **Angka yang diisi orang** tidak ditimpa. Yang dulu diisi dari penawaran diusulkan lagi bila penawarannya direvisi. Peluang yang diubah orang lain saat layarnya terbuka dilewati dan disebutkan.
+- **Prakiraan** tidak lagi menampilkan peluang yang sudah berhasil tanpa tanggal, supaya kolom Tidak Ada hanya berisi yang masih terbuka.
+- **Pekerjaan Saya (`clickerp_roles`, `clickerp_project`)** menampilkan peluang yang tanggalnya lewat sebagai satu baris. Halamannya juga tidak lagi gagal bila ada tugas dan dokumen yang sama-sama tanpa tenggat.
+- **Data baru:** dua kolom di peluang dan satu dialog. Tidak ada migrasi, dan tidak ada peluang yang berubah sebelum pengguna mengklik.
+- **Hasil tes:** 154 tes lulus setelah digabung dengan rilis servis dan kalibrasi: 16 tes prakiraan, tes `clickerp_pi_inquiry`, `clickerp_project`, dan `clickerp_help`, serta tes panduan dan Pekerjaan Saya di `clickerp_roles` lulus di database bersih. 18 di antaranya baru.
+- **Dicoba di layar** sebagai Penjualan di salinan data simulasi. Untuk seluruh tim, 675 dari 735 peluang terisi sekaligus; 129 masih tanpa tanggal karena penawarannya sudah lewat masa berlaku.
+- **Belum diuji:** lebih dari satu perusahaan.
+- **Pemasangan:** `-u clickerp_pi_inquiry,clickerp_project,clickerp_roles,clickerp_help`, lalu mulai ulang server.
+
 # PR_TERAKHIR — Servis, uji per unit, dan kalibrasi alat standar
 
 - **Target tiket (`clickerp_helpdesk`).** Target yang terlewat tetap Gagal, tetapi waktu dan jam selesainya dicatat. Tahap pembatalan punya hasil sendiri, **Tiket Dibatalkan**. Hasil target hanya ditulis sistem. Migrasinya melengkapi catatan lama; yang waktunya tidak bisa dipastikan dibiarkan kosong.

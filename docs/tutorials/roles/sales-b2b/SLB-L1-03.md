@@ -75,6 +75,7 @@ Cukup dibaca. Jangan mengirim email dari latihan ini.
 - **Daftarnya mengikuti dokumen.** Begitu penawarannya diproses, barisnya hilang sendiri. Tidak ada yang perlu dicentang.
 - **Setiap rekomendasi menyebut syarat selesainya** di bagian **Dianggap selesai bila**.
 - **Dokumen yang tidak disentuh lebih dari 90 hari** tidak tampil di Pekerjaan Saya.
+- **Peluang yang lewat Perkiraan Penutupan** tampil sebagai satu baris di Pekerjaan Saya. Klik **Kerjakan**, lalu perbarui tanggalnya atau tandai kalah.
 - **Membuka email belum dihitung sebagai menghubungi.** Tulisannya tetap "menunggu konfirmasi" sampai emailnya dikirim.
 
 ## 6. Jebakan Umum & Rencana Darurat (Fallback)
