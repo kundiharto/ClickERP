@@ -162,7 +162,7 @@ class MrpWorkorder(models.Model):
             'id': m.id, 'product': m.product_id.display_name, 'qty': m.product_uom_qty, 'uom': m.uom_id.name,
             'picked': m.quantity if m.picked else 0.0, 'tracking': m.has_tracking or '',
             'lots': m.move_line_ids.lot_id.mapped('name'),
-            'recorded': [{'lot': l.lot_id.name, 'qty': m._sf_sum(l)} for l in m._sf_recorded_lines()],
+            'recorded': [{'lot': lot.name, 'qty': m._sf_sum(lines)} for lot, lines in m._sf_recorded_lines().grouped('lot_id').items()],
             'reserved': (m.move_line_ids - m._sf_recorded_lines()).lot_id.mapped('name'),
             'need': m._sf_need(), 'open': max(m._sf_need() - m._sf_sum(m._sf_recorded_lines()), 0),
         } for m in moves.filtered(lambda m: m.state != 'cancel')]
@@ -235,14 +235,6 @@ class MrpWorkorder(models.Model):
             'Rute %(wo)s diubah dari Shop Floor: %(old)s → %(new)s', wo=self.name, old=old, new=wc.name))
         return self.id
 
-    def _sf_get_lot(self, product, name):
-        Lot = self.env['stock.lot']
-        name = (name or '').strip()
-        if not name:
-            raise UserError(self.env._('Nomor lot/serial kosong.'))
-        lot = Lot.search([('name', '=', name), ('product_id', '=', product.id), ('company_id', 'in', (self.company_id.id, False))], limit=1)
-        return lot or Lot.create({'name': name, 'product_id': product.id, 'company_id': self.company_id.id})
-
     def _sf_tracked_move(self, move_id):
         self.ensure_one()
         self._sf_check_open()
@@ -253,17 +245,27 @@ class MrpWorkorder(models.Model):
             raise UserError(self.env._('Komponen ini tidak dilacak per lot/serial.'))
         return move
 
-    def sf_register_component(self, move_id, lot_name, qty):
-        """Catat nomor yang benar-benar dipasang. Nomor itu menggantikan yang dipesankan, dan jumlahnya ditetapkan, bukan ditambahkan."""
+    def _sf_may_create_number(self):
+        """Nomor komponen baru: Manajer Produksi, atau siapa pun bila tipe operasinya mengizinkan nomor baru untuk komponen."""
+        return self.env.user.has_group('mrp.group_mrp_manager') or self.production_id.picking_type_id.use_create_components_lots
+
+    def sf_register_component(self, move_id, lot_name, qty, reason=''):
+        """Catat nomor yang benar-benar dipasang. Nomor itu menggantikan yang dipesankan, dan jumlahnya ditetapkan, bukan ditambahkan.
+
+        Nomor yang tidak ada di stok tidak dicatat: hasilnya memuat `rejected`, nomor tersedia yang mirip, dan apakah pengguna ini boleh membuatnya
+        dengan menulis `reason`.
+        """
         move = self._sf_tracked_move(move_id)
+        name, reason = (lot_name or '').strip(), (reason or '').strip()
+        if not name:
+            raise UserError(self.env._('Nomor lot/serial kosong.'))
         if move.has_tracking == 'serial' and qty != 1:
             raise UserError(self.env._('Nomor serial hanya boleh berjumlah 1.'))
         if qty <= 0:
             raise UserError(self.env._('Jumlah harus lebih dari nol.'))
-        lot = self._sf_get_lot(move.product_id, lot_name)
-        source = move._sf_source(lot)
+        lot = self.env['stock.lot'].search([('name', '=', name), ('product_id', '=', move.product_id.id), ('company_id', 'in', (self.company_id.id, False))], limit=1)
         recorded = move._sf_recorded_lines()
-        own = recorded.filtered(lambda l: l.lot_id == lot)
+        own = recorded.filtered(lambda l: lot and l.lot_id == lot)
         others = move._sf_sum(recorded - own)
         need = move._sf_need()
         if move.uom_id.compare(others + qty, need) > 0:
@@ -271,23 +273,24 @@ class MrpWorkorder(models.Model):
                 '%(p)s hanya perlu %(need)g %(uom)s dan sudah tercatat %(have)g: %(lots)s. Bila ada yang keliru, lepas dulu nomornya. '
                 'Bila memang memakai lebih banyak, pakai Tambah Komponen.',
                 p=move.product_id.display_name, need=need, uom=move.uom_id.name, have=others, lots=', '.join((recorded - own).lot_id.mapped('name')) or '-'))
+        if own and not move.uom_id.compare(move._sf_sum(own), qty):
+            return {'warning': ''}    # sudah tercatat persis begini
+        objection, creatable = move._sf_objection(name, lot, qty)
+        may = creatable and self._sf_may_create_number()
+        if objection and not (may and reason):
+            return {'rejected': objection, 'similar': move._sf_similar(name), 'can_create': bool(may), 'ask_manager': creatable and not may}
+        unnumbered = not objection and move.product_id.is_storable and not (lot and move._sf_quants(lot))
         before = move.move_line_ids.lot_id
-        line = own[:1] or move.move_line_ids.filtered(lambda l: l.lot_id == lot)[:1]
-        (own - line).unlink()
-        if line:
-            line.write({'quantity': move.uom_id._compute_quantity(qty, line.uom_id, round=False), 'picked': True, 'sf_recorded': True})
-        else:
-            self.env['stock.move.line'].create({
-                'move_id': move.id, 'product_id': move.product_id.id, 'lot_id': lot.id, 'quantity': qty, 'uom_id': move.uom_id.id,
-                'picked': True, 'sf_recorded': True, 'location_id': (source.location_id or move.location_id).id, 'location_dest_id': move.location_dest_id.id,
-                'package_id': source.package_id.id, 'owner_id': source.owner_id.id, 'company_id': move.company_id.id,
-            })
+        lot = lot or lot.create({'name': name, 'product_id': move.product_id.id, 'company_id': self.company_id.id})
+        move._sf_record(lot, qty)
         move._sf_align()
-        if not own:
-            gone = ', '.join((before - move.move_line_ids.lot_id).mapped('name'))
-            self.production_id.message_post(body=self.env._('%(p)s: nomor %(lot)s dicatat, menggantikan %(old)s.', p=move.product_id.display_name, lot=lot.name, old=gone) if gone
-                                            else self.env._('%(p)s: nomor %(lot)s dicatat.', p=move.product_id.display_name, lot=lot.name))
-        warning = '' if source else self.env._('Nomor %s tidak ada di stok. Cocokkan dengan labelnya; bila keliru, lepas lalu catat lagi.', lot.name)
+        gone = ', '.join((before - move.move_line_ids.lot_id).mapped('name'))
+        body = self.env._('%(p)s: nomor %(lot)s dicatat, menggantikan %(old)s.', p=move.product_id.display_name, lot=name, old=gone) if gone \
+            else self.env._('%(p)s: nomor %(lot)s dicatat.', p=move.product_id.display_name, lot=name)
+        if objection:
+            body += ' ' + self.env._('%(why)s Tetap dicatat dengan alasan: %(reason)s', why=objection, reason=reason)
+        self.production_id.message_post(body=body)
+        warning = self.env._('Nomor %s baru pertama kali tercatat dan diambil dari stok yang belum bernomor. Cocokkan sekali lagi dengan labelnya.', name) if unnumbered else ''
         return {'warning': warning}
 
     def sf_release_component(self, move_id, lot_name):

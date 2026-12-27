@@ -27,7 +27,7 @@ last_verified_at: "2026-12-27"
 friction_level: moderate
 current_step_count: 7
 automation_potential: partial
-friction_refs: [FRIC-SHF-01, FRIC-SHF-02]
+friction_refs: [FRIC-SHF-02]
 key_buttons: []
 evidence_files:
   - addons/clickerp_mrp_shopfloor/static/src/shopfloor.js
@@ -83,7 +83,7 @@ Jangan menekan **Mulai** pada order yang bukan milik latihan Anda, karena waktun
 |---|---|---|
 | Ordernya tidak tampil | Bahannya belum lengkap, jadi tersaring oleh **MO Siap** | Matikan saringannya. Bila benar kurang, hubungi Gudang |
 | "Masih ada langkah wajib yang belum selesai/sesuai" | Ada uji atau foto yang terlewat | Buka langkah yang disebut dalam pesannya |
-| Pesan "tidak ada di stok" saat mencatat nomor komponen | Salah ketik, atau barangnya belum diterima. Nomornya tetap tercatat sebagai nomor baru | Pindai nomornya, jangan diketik. Bila keliru, klik **Catat Lot**, **Lepas**, lalu catat yang benar |
+| Nomor komponen ditolak: "tidak ada di stok" | Salah ketik, atau barangnya belum diterima di gudang. Belum ada yang tercatat | Pilih nomor mirip yang ditawarkan, atau pindai ulang labelnya. Bila labelnya memang begitu, minta Gudang mencatat penerimaannya |
 | Mesin atau alat rusak di tengah kerja | Perlu perbaikan | Klik **Opsi**, lalu **Minta Perawatan**. Tulis nama alatnya di keterangan. Pakai **Blokir** bila tempat kerjanya tidak bisa dipakai |
 | Hasilnya cacat | Bahan atau perakitannya bermasalah | Klik **Opsi**, lalu **Buat Peringatan Mutu** |
 | Lupa menekan **Jeda** | Waktunya terus berjalan | Klik **Jeda** sekarang, lalu beri tahu supervisor supaya jamnya dibetulkan |

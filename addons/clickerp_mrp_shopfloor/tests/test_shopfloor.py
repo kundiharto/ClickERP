@@ -174,6 +174,8 @@ class TestShopFloor(TransactionCase):
         mo.action_confirm()
         move = mo.move_raw_ids.filtered(lambda m: m.product_id == tracked)
         wo = mo.workorder_ids
+        kayu9 = self.env['stock.lot'].create({'name': 'KAYU-9', 'product_id': tracked.id})
+        self.env['stock.quant']._update_available_quantity(tracked, move.location_id, 1, lot_id=kayu9)
         wo.sf_register_component(move.id, 'KAYU-9', 1)
         self.assertEqual(move.move_line_ids.lot_id.name, 'KAYU-9')
         self.assertEqual(wo._sf_components()[-1]['lots'] or wo._sf_components()[0]['lots'], ['KAYU-9'])

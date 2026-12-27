@@ -38,6 +38,7 @@ Bila nomornya tercatat benar, Anda menghubungi satu pelanggan. Bila tidak, Anda 
 
 - **Sistem memesankan satu sensor per unit** begitu stoknya tersedia. Nomor itulah yang dipotong saat produksi ditutup.
 - **Catat Lot mengganti, bukan menambah.** Nomor yang Anda catat menggantikan nomor yang dipesankan, dan mencatat nomor yang sama dua kali tidak mengubah jumlahnya.
+- **Hanya nomor yang ada di stok yang diterima.** Pengecualiannya dicatat Manajer Produksi dengan alasan, dan alasannya tertulis di order.
 - **Kelebihan ditolak.** Bila kebutuhannya sudah lengkap, lepas dulu nomor yang keliru.
 - **Setiap nomor yang dicatat atau dilepas tertulis** di catatan order produksinya.
 - **Satu nomor seri hanya boleh dipakai sekali.** Sensor yang sudah terpasang di unit lain ditolak.
@@ -49,7 +50,10 @@ Bila nomornya tercatat benar, Anda menghubungi satu pelanggan. Bila tidak, Anda 
 |---|---|---|
 | Nomor yang dicatat ternyata keliru | Salah ambil atau salah pindai | Klik **Catat Lot**, klik **Lepas** di samping nomornya, lalu catat yang benar |
 | Pesan "hanya perlu … dan sudah tercatat …" | Kebutuhannya sudah lengkap | Lepas nomor yang tidak dipasang. Bila memang memakai lebih banyak, buka **Opsi ▸ Tambah Komponen** |
-| Pesan "tidak ada di stok" | Salah ketik, atau sensornya belum diterima di gudang. Nomornya tetap tercatat | Cocokkan dengan labelnya. Bila keliru, klik **Lepas** lalu catat lagi |
+| Nomor ditolak: "tidak ada di stok" | Salah ketik, atau sensornya belum diterima di gudang | Pilih nomor mirip yang ditawarkan, atau pindai ulang. Bila labelnya memang begitu, minta Gudang mencatat penerimaannya, atau minta Manajer Produksi mencatatnya dengan alasan lewat **Tetap Catat** |
+| Nomor ditolak: "ada di" lokasi lain | Sensornya masih tercatat di gudang lain | Minta Gudang memindahkannya dulu, atau pasang sensor lain |
+| Nomor ditolak: "sudah dicatat terpasang di" atau "sudah keluar dari stok" | Nomor itu dipakai order lain atau sudah dikirim | Baca labelnya sekali lagi. Bila benar, periksa order yang disebut |
+| Pesan "baru pertama kali tercatat" | Stok lama diterima sebelum pelacakan nomor seri menyala | Cocokkan sekali lagi dengan labelnya. Bila keliru, klik **Lepas** |
 | Muncul **Peringatan Konsumsi** saat produksi ditutup | Jumlah sensor berbeda dari kebutuhan, misalnya ditambah lewat **Perincian** | Bila memang terpakai, klik **Konfirmasi**. Bila tidak, klik **Buang** dan perbaiki barisnya di **Perincian** |
 | Pesan "Nomor seri telah ditetapkan" | Nomor itu sudah tercatat di unit lain | Baca labelnya sekali lagi. Bila benar, periksa unit sebelumnya |
 | Kolom nomor seri tidak ada | Pelacakannya belum menyala, atau produknya belum dilacak | Minta Administrator menyalakan **Nomor Seri & Lot**, dan Gudang mengatur produknya |

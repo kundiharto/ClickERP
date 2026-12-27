@@ -492,7 +492,7 @@ export class ShopFloor extends Component {
     }
     openForm(kind, ctx = {}) {
         this.state.menuFor = null;
-        const base = { kind, q: "", results: [], product: null, qty: "1", name: "", wc: "", duration: "", lots: "", lot: "", ...ctx };
+        const base = { kind, q: "", results: [], product: null, qty: "1", name: "", wc: "", duration: "", lots: "", lot: "", rejected: "", similar: [], canCreate: false, askManager: false, reason: "", ...ctx };
         if (kind === "addwo") {
             base.wc = String(ctx.mo.workcenter_default || (this.state.workcenters[0] && this.state.workcenters[0].id) || "");
             base.duration = "60";
@@ -521,6 +521,8 @@ export class ShopFloor extends Component {
     }
     pickLot(fm, name) {
         fm.lot = name;
+        fm.rejected = "";
+        fm.reason = "";
     }
     async releaseLot(fm, name) {
         if ((await this.call("sf_release_component", fm.card.id, [fm.comp.id, name])) !== null) {
@@ -545,7 +547,7 @@ export class ShopFloor extends Component {
         this.state.fm.product = p;
         this.state.fm.results = [];
     }
-    async submitForm() {
+    async submitForm(withReason = false) {
         const fm = this.state.fm;
         const qty = parseFloat(String(fm.qty).replace(",", "."));
         let res = null;
@@ -563,7 +565,14 @@ export class ShopFloor extends Component {
             const names = fm.lots.split(/[\n,;]+/).map((x) => x.trim()).filter(Boolean);
             res = await this.call("sf_register_lots", fm.mo.id, [names], "mrp.production");
         } else if (fm.kind === "complot") {
-            res = await this.call("sf_register_component", fm.card.id, [fm.comp.id, fm.lot, fm.comp.tracking === "serial" ? 1 : qty || 0]);
+            res = await this.call("sf_register_component", fm.card.id, [
+                fm.comp.id, fm.lot, fm.comp.tracking === "serial" ? 1 : qty || 0, withReason ? fm.reason : "",
+            ]);
+            if (res && res.rejected) {
+                // jendelanya tetap terbuka supaya nomornya bisa langsung dibetulkan
+                Object.assign(fm, { rejected: res.rejected, similar: res.similar, canCreate: res.can_create, askManager: res.ask_manager });
+                return;
+            }
             if (res && res.warning) {
                 this.state.fm = null;
                 this.notification.add(res.warning, { type: "warning", sticky: true });

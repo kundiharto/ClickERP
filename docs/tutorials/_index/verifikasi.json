@@ -1570,7 +1570,7 @@
   "files": {
    "addons/clickerp_helpdesk/models/ticket.py": "689de1a2c2e0dbd0",
    "addons/clickerp_quality/models/quarantine.py": "1b987782dbe141ab",
-   "docs/modul/manufaktur-mutu.md": "2263bbf948e8f4c7"
+   "docs/modul/manufaktur-mutu.md": "29552385f69f9373"
   }
  },
  "E2E-L3-05": {
@@ -3217,7 +3217,7 @@
   },
   "files": {
    "addons/clickerp_quality/models/quarantine.py": "1b987782dbe141ab",
-   "docs/modul/manufaktur-mutu.md": "2263bbf948e8f4c7"
+   "docs/modul/manufaktur-mutu.md": "29552385f69f9373"
   }
  },
  "GDG-L3-02": {
@@ -3242,7 +3242,7 @@
   },
   "files": {
    "addons/clickerp_barcode/__manifest__.py": "2661b94a9cc31f45",
-   "docs/modul/manufaktur-mutu.md": "2263bbf948e8f4c7"
+   "docs/modul/manufaktur-mutu.md": "29552385f69f9373"
   }
  },
  "HRG-L1-02": {
@@ -5167,9 +5167,9 @@
    }
   },
   "files": {
-   "addons/clickerp_mrp_shopfloor/models/workorder.py": "b4d5ce9fe5dfb9f3",
-   "addons/clickerp_mrp_shopfloor/static/src/shopfloor.js": "6b77af58854043e7",
-   "addons/clickerp_mrp_shopfloor/static/src/shopfloor.xml": "c4403a51454c3fe7"
+   "addons/clickerp_mrp_shopfloor/models/workorder.py": "eb1c97ad79a926dd",
+   "addons/clickerp_mrp_shopfloor/static/src/shopfloor.js": "b14b6af25076caef",
+   "addons/clickerp_mrp_shopfloor/static/src/shopfloor.xml": "f553545101e85eb4"
   }
  },
  "PRD-L2-01": {
@@ -5243,9 +5243,9 @@
    }
   },
   "files": {
-   "addons/clickerp_mrp_shopfloor/models/component.py": "b4a77188bdfa9166",
-   "addons/clickerp_mrp_shopfloor/models/workorder.py": "b4d5ce9fe5dfb9f3",
-   "addons/clickerp_mrp_shopfloor/static/src/shopfloor.xml": "c4403a51454c3fe7"
+   "addons/clickerp_mrp_shopfloor/models/component.py": "a8c2b8afecf81de9",
+   "addons/clickerp_mrp_shopfloor/models/workorder.py": "eb1c97ad79a926dd",
+   "addons/clickerp_mrp_shopfloor/static/src/shopfloor.xml": "f553545101e85eb4"
   }
  },
  "PRD-L3-01": {
@@ -5339,8 +5339,8 @@
    }
   },
   "files": {
-   "addons/clickerp_mrp_shopfloor/models/workorder.py": "b4d5ce9fe5dfb9f3",
-   "addons/clickerp_mrp_shopfloor/static/src/shopfloor.xml": "c4403a51454c3fe7"
+   "addons/clickerp_mrp_shopfloor/models/workorder.py": "eb1c97ad79a926dd",
+   "addons/clickerp_mrp_shopfloor/static/src/shopfloor.xml": "f553545101e85eb4"
   }
  },
  "PRD-L3-02": {
@@ -5472,7 +5472,7 @@
    }
   },
   "files": {
-   "docs/modul/manufaktur-mutu.md": "2263bbf948e8f4c7"
+   "docs/modul/manufaktur-mutu.md": "29552385f69f9373"
   }
  },
  "PUR-L1-01": {

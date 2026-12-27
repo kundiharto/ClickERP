@@ -1,3 +1,16 @@
+# PR_TERAKHIR — Nomor komponen yang tidak ada di stok ditolak (`clickerp_mrp_shopfloor`)
+
+- **Ditolak sebelum tercatat:** nomor yang tidak dikenal, yang ada di gudang lain, yang sudah keluar dari stok, yang terpasang di order lain, dan lot yang sisanya kurang. Pesannya menyebut sebabnya.
+- **Nomor mirip** yang tersedia ditawarkan dan tinggal diklik. O dan 0, juga I, L, dan 1, dianggap sama.
+- **Tetap Catat** hanya untuk Manajer Produksi, dengan alasan yang tertulis di order. Pengaturan nomor baru untuk komponen di tipe operasi membukanya untuk semua operator.
+- **Stok lama tanpa nomor** tetap bisa dinomori saat dipasang, dengan peringatan.
+- **Lot di dua rak** kini diambil dari keduanya, bukan membuat satu rak minus.
+- **Hasil tes:** 9 tes baru. Bersama tes lama Shop Floor, panel produksi, mutu, Pusat Panduan, dan standar panduan: 115 lulus, 0 gagal, di salinan data simulasi. `validate`, `tinjau --ketat`, dan `periksa_readme.py` lulus.
+- **Dicoba di layar** di salinan data simulasi dengan produk contoh: sebagai Supervisor Produksi (salah ketik, nomor mirip, nomor milik order lain) dan sebagai Manajer Produksi (mencatat dengan alasan).
+- **Belum diuji:** produksi nyata dan alat pemindai sungguhan.
+- **Batasan:** pemeriksaan ini hanya di Shop Floor. Dua operator yang mencatat nomor yang sama pada detik yang sama masih bisa lolos sampai produksi ditutup.
+- **Pemasangan:** cadangkan database, lalu `-u clickerp_mrp_shopfloor,clickerp_help` dan mulai ulang server. Tidak ada migrasi.
+
 # PR_TERAKHIR — Catat Lot memotong tepat sebanyak yang dipasang (`clickerp_mrp_shopfloor`)
 
 - **Mengganti, bukan menambah.** Nomor yang dicatat operator menggantikan nomor yang dipesankan. Mencatat nomor yang sama berulang kali tidak mengubah jumlahnya.

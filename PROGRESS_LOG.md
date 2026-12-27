@@ -256,6 +256,15 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - **Migrasi:** satu kolom baru (`paid_with_id`), tanpa skrip.
 - **Pelajaran:** field hitung di jendela yang belum tersimpan menerima rekaman sementara; gabungannya dengan hasil pencarian terhitung dua kali, jadi pakai `_origin` dan uji lewat `Form`. Status penerimaan dihitung ulang saat ada pembuangan, jadi jangan dijadikan syarat.
 
+## 2026-12-27 — Nomor komponen yang tidak ada di stok ditolak, branch `fix/nomor-komponen`
+
+- `clickerp_mrp_shopfloor` 20.0.0.3.0: `_sf_objection` memeriksa nomor sebelum dicatat. `sf_register_component` mengembalikan `rejected`, `similar`, `can_create`, dan `ask_manager`; tidak ada yang ditulis bila ditolak.
+- Pengecualian memakai alasan: Manajer Produksi, atau siapa pun bila `use_create_components_lots` menyala di tipe operasinya. Nomor yang masih di gudang lain, sudah keluar, atau terpasang di order lain tidak punya pengecualian.
+- Stok tanpa nomor yang diterima sebelum pelacakan menyala tetap bisa dinomori saat dipasang.
+- `_sf_record` membagi satu lot ke semua rak tempatnya tersimpan. Sebelumnya semuanya diambil dari satu rak, dan rak itu bisa menjadi minus.
+- **Migrasi:** tidak ada.
+- **Pelajaran:** kembalikan penolakan sebagai data, bukan galat, bila layarnya perlu menawarkan jalan keluar.
+
 ## 2026-12-27 — Catat Lot mengganti nomor yang dipesankan, branch `fix/catat-lot-sensor`
 
 - `clickerp_mrp_shopfloor` 20.0.0.2.0: `models/component.py` menambah `sf_recorded` di `stock.move.line` (nomor dicatat operator) dan `_sf_align` di `stock.move`. `sf_register_component` menetapkan jumlah, bukan menambah; `sf_release_component` melepas nomor yang keliru.

@@ -295,10 +295,23 @@
                                 <label class="small text-muted">Jumlah seluruhnya dari lot ini</label>
                                 <input type="number" step="any" class="form-control mb-3" t-model.proxy="fm.qty"/>
                             </t>
+                            <div class="alert alert-danger p-2 mb-3 sf_rejected" role="alert" t-if="fm.rejected">
+                                <div><t t-out="fm.rejected"/> Belum ada yang dicatat.</div>
+                                <div class="mt-2" t-if="fm.similar.length">
+                                    <div class="small">Mungkin maksudnya:</div>
+                                    <button t-foreach="fm.similar" t-as="name" t-key="name" class="btn btn-sm btn-light me-1 mt-1" t-on-click="() => this.pickLot(fm, name)" t-out="name"/>
+                                </div>
+                                <t t-if="fm.canCreate">
+                                    <label class="small mt-2" for="sf_reason">Labelnya memang begitu? Tulis alasannya; akan tercatat di order ini.</label>
+                                    <input id="sf_reason" class="form-control form-control-sm bg-white text-dark border px-2" placeholder="Misalnya: penerimaannya belum dicatat gudang" t-model.proxy="fm.reason"/>
+                                    <button class="btn btn-sm btn-outline-danger mt-2" t-att-disabled="this.state.busy or !fm.reason.trim()" t-on-click="() => this.submitForm(true)">Tetap Catat</button>
+                                </t>
+                                <div class="small mt-2" t-elif="fm.askManager">Bila labelnya memang begitu, minta Gudang mencatat penerimaannya atau minta Manajer Produksi mencatatkannya.</div>
+                            </div>
                         </t>
                         <div class="small mb-3" t-else="">Kebutuhannya sudah lengkap. Bila ada nomor yang keliru, klik <b>Lepas</b> lalu catat yang benar.</div>
                     </t>
-                    <div class="sf_dlg_foot"><button class="btn btn-light" t-on-click="this.closeForm" t-out="this.formClosed ? 'Tutup' : 'Batal'"/><button t-if="!this.formClosed" class="btn btn-primary" t-att-disabled="this.state.busy" t-on-click="this.submitForm">Simpan</button></div>
+                    <div class="sf_dlg_foot"><button class="btn btn-light" t-on-click="this.closeForm" t-out="this.formClosed ? 'Tutup' : 'Batal'"/><button t-if="!this.formClosed" class="btn btn-primary" t-att-disabled="this.state.busy" t-on-click="() => this.submitForm()">Simpan</button></div>
                 </div>
             </div>
 
