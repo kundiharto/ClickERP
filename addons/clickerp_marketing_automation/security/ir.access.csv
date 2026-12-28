@@ -8,3 +8,4 @@ access_ma_wizard_test,ma.wizard.test,marketing.campaign.test.wizard,group_market
 access_ma_wizard_enroll,ma.wizard.enroll,marketing.campaign.enroll.wizard,group_marketing_automation_user,crud,
 access_ma_wizard_template,ma.wizard.template,marketing.campaign.template.wizard,group_marketing_automation_user,crud,
 access_ma_wizard_ai,ma.wizard.ai,marketing.campaign.ai.wizard,group_marketing_automation_user,crud,
+access_ma_participant_company,ma.participant.company,marketing.participant,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"

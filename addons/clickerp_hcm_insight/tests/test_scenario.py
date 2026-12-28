@@ -1,7 +1,7 @@
 from datetime import date, timedelta
 
 from odoo import fields
-from odoo.exceptions import UserError
+from odoo.exceptions import AccessError, UserError
 from odoo.tests import new_test_user, tagged
 
 from odoo.addons.clickerp_hcm.tests.common import HcmCase
@@ -88,3 +88,12 @@ class TestScenario(HcmCase):
         plan = self.plan({'kind': 'move', 'employee_id': self.team[1].id, 'target_department_id': self.south.id})
         self.assertEqual(plan.data_state, 'incomplete')
         self.assertIn('1 orang', plan.missing)
+
+    def test_lines_of_another_company_are_hidden(self):
+        """Rincian simulasi menyebut orang dan biayanya, jadi mengikuti perusahaan simulasinya."""
+        theirs = self.plan({'kind': 'leave', 'employee_id': self.team[0].id}).line_ids
+        ours = self.env['hcm.scenario'].create({'name': 'Milik Kami', 'line_ids': [(0, 0, {'kind': 'add', 'count': 1})]}).line_ids
+        Line = self.env['hcm.scenario.line'].with_user(self.hr_manager)
+        self.assertEqual(Line.search([('id', 'in', (ours | theirs).ids)]), ours)
+        with self.assertRaises(AccessError):
+            Line.browse(theirs.id).read(['cost'])

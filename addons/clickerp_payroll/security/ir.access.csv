@@ -34,3 +34,6 @@ access_wiz_adj_user,hr.salary.attachment.wizard user,hr.salary.attachment.wizard
 rule_payslip_company,Slip gaji multi-perusahaan,hr.payslip,,crud,"[('company_id', 'in', company_ids)]"
 rule_payslip_run_company,Pay run multi-perusahaan,hr.payslip.run,,crud,"[('company_id', 'in', company_ids)]"
 rule_attachment_company,Penyesuaian multi-perusahaan,hr.salary.attachment,,crud,"[('company_id', 'in', company_ids)]"
+rule_payslip_line_company,Baris slip multi-perusahaan,hr.payslip.line,,crud,"[('company_id', 'in', company_ids)]"
+rule_payslip_wd_company,Hari kerja slip multi-perusahaan,hr.payslip.worked.days,,crud,"[('company_id', 'in', company_ids)]"
+rule_payslip_input_company,Input slip multi-perusahaan,hr.payslip.input,,crud,"[('company_id', 'in', company_ids)]"

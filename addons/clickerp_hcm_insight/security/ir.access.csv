@@ -13,3 +13,4 @@ rule_pulse_company,Survei multi-perusahaan,hcm.pulse,,crud,"[('company_id', 'in'
 rule_result_company,Hasil survei multi-perusahaan,hcm.pulse.result,,crud,"[('company_id', 'in', company_ids)]"
 rule_scenario_company,Simulasi multi-perusahaan,hcm.scenario,,crud,"[('company_id', 'in', company_ids)]"
 rule_brief_company,Lima hal multi-perusahaan,hcm.brief.item,,crud,"[('company_id', 'in', company_ids)]"
+rule_scenario_line_company,Perubahan simulasi multi-perusahaan,hcm.scenario.line,,crud,"[('company_id', 'in', company_ids)]"

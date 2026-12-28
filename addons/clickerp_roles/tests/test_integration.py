@@ -26,21 +26,20 @@ def scripted(payload):
 class TestCompanyIsolation(TransactionCase):
 
     def test_01_every_clickerp_model_with_company_has_company_rule(self):
-        """Audit C-02: tidak boleh ada model ClickERP ber-company_id tanpa aturan perusahaan."""
+        """Audit C-02: tidak boleh ada model ClickERP ber-company_id tanpa aturan perusahaan, apa pun awalan namanya."""
         Access = self.env['ir.access'].sudo()
         missing = []
         for name, model in self.env.registry.items():
-            ours = name.startswith('clickerp.') or name in COMPANY_RULE_MODELS
-            if not ours or model._transient or model._abstract or 'company_id' not in model._fields:
+            # Modul pembuatnya yang menentukan, bukan nama modelnya: `account.asset` dan `hr.payslip.line` juga milik ClickERP.
+            if not (model._original_module or '').startswith('clickerp_') or model._transient or model._abstract or 'company_id' not in model._fields:
                 continue
-            model_id = self.env['ir.model']._get_id(name)
-            access = Access.search([('model_id', '=', model_id)])
-            if access and all(rule.domain == "[(0, '=', 1)]" for rule in access):
+            access = Access.search([('model_id', '=', self.env['ir.model']._get_id(name))])
+            if all(rule.domain == "[(0, '=', 1)]" for rule in access.filtered('group_id')):
                 continue    # tabel sistem yang tidak terbaca siapa pun
-            rules = access.filtered(lambda rule: 'company_id' in (rule.domain or ''))
-            if not rules:
+            # Hanya baris tanpa grup yang membatasi; domain pada baris bergrup bisa dilonggarkan grup lain.
+            if not access.filtered(lambda rule: not rule.group_id and 'r' in rule.operation and 'company_id' in (rule.domain or '')):
                 missing.append(name)
-        self.assertEqual(missing, [], 'model ber-company_id tanpa aturan perusahaan: %s' % missing)
+        self.assertEqual(sorted(missing), [], 'model ber-company_id tanpa aturan perusahaan: %s' % sorted(missing))
         for name in COMPANY_RULE_MODELS:
             self.assertIn(name, self.env, name)
 

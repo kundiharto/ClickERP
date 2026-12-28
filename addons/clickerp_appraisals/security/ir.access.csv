@@ -21,3 +21,4 @@ access_wizard_campaign_user,appraisal.campaign.user,hr.appraisal.campaign,base.g
 access_wizard_feedback,appraisal.feedback.wizard,hr.appraisal.feedback.wizard,base.group_user,crud,
 access_wizard_goal_assign,appraisal.goal.assign,hr.appraisal.goal.assign,base.group_user,crud,
 access_wizard_settings,appraisal.settings,hr.appraisal.settings,group_appraisal_user,crud,
+access_template_company,appraisal.template.company,hr.appraisal.template,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"

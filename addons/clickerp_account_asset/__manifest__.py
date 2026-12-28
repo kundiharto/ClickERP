@@ -1,7 +1,7 @@
 {
     'name': 'ClickERP — Aset Tetap dan Penyusutan',
     'summary': 'Aset tetap/tidak lancar, model penyusutan (garis lurus, menurun, menurun lalu garis lurus), papan penyusutan, penjualan/pelepasan',
-    'version': '20.0.0.1.0',
+    'version': '20.0.0.1.1',
     'category': 'Accounting/Accounting',
     'author': 'ClickERP',
     'license': 'LGPL-3',
