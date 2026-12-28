@@ -20,7 +20,7 @@ required_permissions: [clickerp_barcode.group_barcode_user]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Kartu Penerimaan di Barcode yang angka siapnya lebih dari nol."
-last_verified_at: "2026-12-27"
+last_verified_at: "2026-12-28"
 friction_level: smooth
 current_step_count: 7
 automation_potential: partial

@@ -35,6 +35,7 @@ perintah `O-CMD.*` → GS1 (bila opsi aktif & lolos uji bentuk) → barcode prod
 - **Validasi:** `button_validate`; bila Odoo meminta backorder → status `backorder` lalu UI menawarkan *Buat backorder* / *Tanpa backorder* (`validate(..., backorder='create'|'no')`). Wizard lain → dialihkan ke form operasi.
 - **Batch/Wave:** batch diperlakukan sebagai kumpulan operasi; pindaian dialokasikan ke move yang belum terpenuhi lintas operasi.
 - **MO:** pindai komponen → `quantity` + `picked` pada move bahan baku (bukan komponen MO = ditolak); "Selesaikan MO" memanggil `button_mark_done` (wizard tambahan → alihkan ke form MO).
+- **Nama penghitung:** setiap hitungan mencatat petugas dan waktunya, dan namanya terbawa ke riwayat stok setelah diterapkan. **Buang** hanya menghapus hitungan sendiri; manajer bisa menghapus semuanya.
 - **Hitung stok:** pindai lokasi, lalu produk (+lot) → `inventory_quantity` (+1 per pindai; mulai dari 0). Mengubah jumlah per baris bebas bagi Pengguna; **menerapkan** menjadi penyesuaian inventaris hanya Administrator Barcode. Di Inventaris Fisik dan laporan stok aturannya sama: staf mengisi hitungan, Administrator Inventaris yang menerapkannya. **Tempel daftar:** satu kode per baris, boleh diikuti jumlah (maks. 1.000 baris); baris yang gagal dilaporkan dan tetap di kotak bersama lokasinya.
 
 ### GS1-128 (opsional per perusahaan: Perusahaan ▸ "Urai GS1-128 saat memindai")

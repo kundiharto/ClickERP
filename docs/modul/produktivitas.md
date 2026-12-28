@@ -98,8 +98,8 @@ Dokumen, tanda tangan, persetujuan, pengetahuan, dan jadwal tim di satu tempat.
 **Cara memakai**
 
 1. Pilih kategori, isi data, lalu klik **Kirim**.
-2. Penyetuju membuka daftar tinjauan, lalu **Setujui** atau **Tolak**.
-3. Berhalangan? Klik **Delegasikan** dan pilih rekan. Nama Anda tetap tercatat.
+2. Penyetuju membuka daftar tinjauan, lalu **Setujui** atau **Tolak**. Saat menolak, ia memilih atau menulis alasannya. Alasan itu dikirim ke pemohon, dan tampil di permintaan serta riwayat dokumennya.
+3. Berhalangan beberapa hari? Tunjuk rekan di **Persetujuan Saya ▸ Pengganti Penyetuju**, atau pilih di formulir cuti. Permintaan diteruskan selama tanggal itu, lalu kembali sendiri. Untuk satu permintaan saja, klik **Delegasikan**. Nama Anda tetap tercatat.
    Bila pengajunya sendiri penyetuju, permintaannya beralih ke atasannya menurut data karyawan. Atasan yang akunnya tidak aktif dilewati ke atasan berikutnya. Bila tidak punya atasan, ia memutuskan sendiri dan riwayatnya mencatat itu.
    Penyetuju yang akunnya sudah nonaktif juga digantikan atasannya, termasuk pada permintaan yang sedang menunggu. Bila tidak ada penggantinya, permintaan baru ditolak dengan nama yang harus diganti.
    Kategori yang mewajibkan persetujuan atasan menolak pengiriman bila atasan pengajunya belum diisi. Pimpinan yang memang tidak punya atasan tetap bisa mengirim.
@@ -119,6 +119,7 @@ Dokumen, tanda tangan, persetujuan, pengetahuan, dan jadwal tim di satu tempat.
 - Setelah dikirim, isi dan baris produknya terkunci. Untuk memperbaikinya, klik **Batalkan**, lalu **Kembali ke Draft**, dan kirim lagi
 - Setelah dikirim, daftar penyetuju hanya berubah lewat **Delegasikan**. Pada permintaan dari transaksi, isi dan daftarnya selalu mengikuti transaksinya
 - Permintaan penawaran pembelian dibuat otomatis
+- Perubahan batas gerbang, status aktifnya, dan daftar penyetuju tercatat di riwayat **Kategori Persetujuan** beserta pengubahnya, dan para penyetujunya dikabari
 
 **Batasan saat ini**
 

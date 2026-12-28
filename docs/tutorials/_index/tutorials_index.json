@@ -310,7 +310,11 @@
    }
   },
   "clickerp_customer_calibration": {
-   "name": "Kalibrasi Alat Pelanggan"
+   "name": "Kalibrasi Alat Pelanggan",
+   "chapter": {
+    "title": "Mutu",
+    "url": "https://kundiharto.github.io/ClickERP/aplikasi/mutu/"
+   }
   },
   "clickerp_documents": {
    "name": "Dokumen",
@@ -1659,7 +1663,7 @@
     "automation_potential": "none",
     "friction_refs": []
    },
-   "searchable_text": "slb l3 03 impor mundur sales harus mengabari pelanggan lebih dulu tanggal datang diubah pembelian tetapi baru tahu setelah jadwal kirim lewat begitu barang pemilik pesanan mendapat saran berisi lama dan kabari lalu ubah janji kirimnya b2b industri purchasing sourcing gudang logistik indent terlambat kabar penjualan order insights rekomendasi sale stock purchase clickerp roles and warehouse management peran integrasi lintas modul tugasnya di alur ini staf mengubah menyesuaikan dipakai saat pemasok memundurkan pengiriman yang sudah dijanjikan ke hasil akhirnya sebelum lamanya memberi bahwa kapalnya lima minggu pembeliannya melanjutkan pekerjaan lain tidak menelepon pada hari jawabannya dicari itu 1 buka lihat kolom perkiraan lengkap merah lambat dari 2 saring dengan untuk melihat semuanya 3 satu klik ikon grafik baris barangnya rinciannya jangan wa kontak nomor sungguhan kedatangan simpan penerimaan ikut berubah estafet dalam beberapa menit menunggu manajernya juga anda perlu mencari pesanannya pilih menyebut barunya tertulis sana tentukan akan janjikan beri jarak pemeriksaan mutu 4 pesan whatsapp atau email drafnya sesuaikan tanggalnya tawarkan sebagian bila ada 5 dokumen batas waktu surat jalan mengikuti jadwalnya belum minta menyesuaikannya terbuka karena harga beli tetap terlihat setiap perubahan lagi sarannya muncul walau pertama abaikan hilang sendiri dikirimi diperbarui stok dibagikan menurut urutan kebutuhannya didahulukan jadi bisa nama tampil baik maupun draf pesannya kesepakatan memutuskan terjadi penyebab dilakukan bertanya menanyakan dikabari telepon masih terbaca sistem bertulis datangnya mengisi tanyakan menjanjikan dipesan dikonfirmasi apakah perkiraannya penerimaannya dijadwal ulang tersendiri memeriksa membatalkan ikuti dibatalkan dp dibayar help fin 04 tersedia menjawab dicatat memegang sama"
+   "searchable_text": "slb l3 03 impor mundur sales harus mengabari pelanggan lebih dulu tanggal datang diubah pembelian tetapi baru tahu setelah jadwal kirim lewat begitu barang pemilik pesanan mendapat saran berisi lama dan kabari lalu ubah janji kirimnya b2b industri purchasing sourcing gudang logistik indent terlambat kabar penjualan order insights rekomendasi sale stock purchase clickerp roles and warehouse management peran integrasi lintas modul tugasnya di alur ini staf mengubah menyesuaikan dipakai saat pemasok memundurkan pengiriman yang sudah dijanjikan ke hasil akhirnya sebelum lamanya memberi bahwa kapalnya lima minggu pembeliannya melanjutkan pekerjaan lain tidak menelepon pada hari jawabannya dicari itu 1 buka lihat kolom perkiraan lengkap merah lambat dari 2 saring dengan untuk melihat semuanya 3 satu klik ikon grafik baris barangnya rinciannya jangan wa kontak nomor sungguhan kedatangan simpan penerimaan ikut berubah estafet dalam beberapa menit menunggu manajernya juga anda perlu mencari pesanannya pilih menyebut barunya tertulis sana tentukan akan janjikan beri jarak pemeriksaan mutu 4 pesan whatsapp atau email drafnya sesuaikan tanggalnya tawarkan sebagian bila ada 5 dokumen batas waktu surat jalan mengikuti jadwalnya belum minta menyesuaikannya terbuka karena harga beli tetap terlihat setiap perubahan lagi sarannya muncul walau pertama abaikan hilang sendiri dikirimi diperbarui stok dibagikan menurut urutan kebutuhannya didahulukan jadi bisa nama tampil baik maupun draf pesannya kesepakatan memutuskan terjadi penyebab dilakukan bertanya menanyakan dikabari telepon masih terbaca sistem bertulis datangnya mengisi tanyakan menjanjikan dipesan punya pasokan barisnya diproses padahal mendesak perkiraannya penerimaannya dijadwal ulang tersendiri memeriksa membatalkan ikuti dibatalkan dp dibayar help fin 04 tersedia menjawab dicatat memegang sama"
   },
   {
    "id": "SLB-L3-04",
@@ -4993,7 +4997,7 @@
      "FRIC-CLS-02"
     ]
    },
-   "searchable_text": "fin l4 04 tutup tahun buku tanpa ada yang tertinggal di draf laporan tahunan sudah dikirim ke direksi dan pajak berubah karena masih dokumen lama diposting periksa sepuluh hal sekaligus bereskan merah lalu kunci tahunnya supaya angkanya tidak lagi finance ar ap tax manajer hr ga entri penutup akhir laba ditahan keuangan akuntansi tinjauan penutupan clickerp account closing asset deferred aset tetap penyusutan pendapatan beban ditangguhkan dikerjakan oleh akuntan menyiapkan dibantu mengesahkan mengunci dipakai saat januari setelah bulan desember harus mutasi bank stok tagihan beres hasil bukunya terkunci labanya berpindah setahun seminggu kemudian seseorang memposting bertanggal november tahu angka mana benar spt diisi 1 buka baru pilih berjalan klik tinjau 2 baca daftar pemeriksaannya bertanda galat dibereskan peringatan cukup ditinjau 3 berhenti situ meninjau mengubah pembukuan selesaikan dulu help e2e 01 semua tiga paling sering posting atau hapus belum lihat l2 biaya dibayar muka 05 4 juga peringatannya misalnya piutang utang sangat ulang sampai galatnya habis estafet dari sini hanya administrator bisa melanjutkan 5 validasi buat entrinya 31 6 itu akun ditahannya sendiri langkah ini terlupa 7 cetak neraca rugi simpan ditolak selama menahan menolak terlambat datang dicatat berikutnya kembali tersedia untuk jejaknya tersimpan pakai bila laporannya memang dikoreksi koreksi fiskal dihitung serahkan konsultan anda terjadi penyebab dilakukan tombol tampak peran bukan tampil sebagai penutupnya auditor meminta dikunci ditemukan belakangan mengklik mencatat koreksinya opname opnamenya sebelum nilainya ikut masuk pemeriksaan berstatus final"
+   "searchable_text": "fin l4 04 tutup tahun buku tanpa ada yang tertinggal di draf laporan tahunan sudah dikirim ke direksi dan pajak berubah karena masih dokumen lama diposting periksa sepuluh hal sekaligus bereskan merah lalu kunci tahunnya supaya angkanya tidak lagi finance ar ap tax manajer hr ga entri penutup akhir laba ditahan keuangan akuntansi tinjauan penutupan clickerp account closing asset deferred aset tetap penyusutan pendapatan beban ditangguhkan dikerjakan oleh akuntan menyiapkan dibantu mengesahkan mengunci dipakai saat januari setelah bulan desember harus mutasi bank stok tagihan beres hasil bukunya terkunci labanya berpindah setahun seminggu kemudian seseorang memposting bertanggal november tahu angka mana benar spt diisi 1 buka baru pilih berjalan klik tinjau 2 baca daftar pemeriksaannya bertanda galat dibereskan peringatan cukup ditinjau 3 berhenti situ meninjau mengubah pembukuan selesaikan dulu help e2e 01 semua tiga paling sering posting atau hapus belum lihat l2 biaya dibayar muka 05 4 juga peringatannya misalnya piutang utang sangat ulang sampai galatnya habis estafet dari sini hanya administrator bisa melanjutkan 5 validasi buat entrinya 31 6 itu akun ditahannya sendiri langkah ini terlupa 7 cetak neraca rugi simpan ditolak selama menahan menolak terlambat datang dicatat berikutnya kembali tersedia untuk jejaknya tersimpan pakai bila laporannya memang dikoreksi koreksi fiskal dihitung serahkan konsultan anda terjadi penyebab dilakukan tombol tampak peran bukan lain tampil sebagai penutupnya auditor meminta dikunci ditemukan belakangan mengklik mencatat koreksinya opname opnamenya sebelum nilainya ikut masuk pemeriksaan berstatus final"
   },
   {
    "id": "FIN-L4-05",
@@ -5330,7 +5334,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Sourcing ▸ Harga Beli per Produk. Cari produk yang punya lebih dari satu Jumlah Minimal.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-28",
    "menu_paths": [
     "Produk Intelijen ▸ Sourcing ▸ Kutipan Pemasok",
     "Produk Intelijen ▸ Sourcing ▸ Harga Beli per Produk",
@@ -5480,7 +5484,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Sourcing ▸ Permintaan Discovery. Buka satu yang sudah selesai dan baca tab Kandidat & Perbandingan.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-28",
    "menu_paths": [
     "Produk Intelijen ▸ Sourcing ▸ Permintaan Discovery",
     "Pembelian ▸ Order ▸ Permintaan Penawaran"
@@ -5834,7 +5838,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Kartu Penerimaan di Barcode yang angka siapnya lebih dari nol.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-28",
    "menu_paths": [
     "Barcode",
     "Inventaris ▸ Operasi ▸ Transfer ▸ Penerimaan"
@@ -5967,7 +5971,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Penerimaan berstatus Siap dengan jumlah lebih dari satu unit.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-28",
    "menu_paths": [
     "Inventaris ▸ Operasi ▸ Transfer ▸ Penerimaan",
     "Barcode"
@@ -6472,7 +6476,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Hitung tiga produk di satu lokasi lewat Barcode, lalu buang hitungannya.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-28",
    "menu_paths": [
     "Barcode",
     "Inventaris ▸ Operasi ▸ Penyesuaian ▸ Inventaris Fisik"
@@ -6507,7 +6511,7 @@
      "FRIC-INV-02"
     ]
    },
-   "searchable_text": "gdg l4 01 opname gudang hitung dulu selisihnya diterapkan orang lain penghitung langsung mengubah stok sehingga tidak pernah ditanyakan lewat barcode tanpa melihat angka sistem lalu diperiksa dan manajer logistik produksi perakitan direksi selisih penyesuaian inventaris operasi fisik stock clickerp dihitung oleh staf bukan penghitungnya dipakai saat berkala atau di rak berbeda dengan layar yang harus sudah ada label lokasi produk hasil akhir sama isi setiap punya penjelasan berisi delapan unit mencatat sepuluh menjadi dua hilang padahal ternyata dikirim surat jalan 1 buka ketuk 2 pindai ketik kode satu tiga dalamnya 3 salah baris untuk jumlahnya belum berubah 4 bila hitungan rekan buang mengakhiri latihan selesaikan penerimaan pengiriman barangnya berpindah sepakati mana disentuh selama lokasinya barang pindaian menambah jumlah banyak barisnya jangan menekan tampilkan supaya hitungannya mengikuti catat nama kabari estafet ke tersimpan terlihat sebutkan selesai meragukan 5 6 minta menghitung ulang cari sebabnya pemakaian 7 setelah jelas terapkan nilai persediaannya ikut hanya bisa menerapkan tombolnya administrator peran memiliki keduanya ditandai menunggu tanda itu penjelasannya tetap sendiri mengenai semua tampil pastikan dipindai dianggap nol kosong dimasukkan diisi 0 riwayat siapa karena dicatat terjadi penyebab dilakukan konflik sejak keluar masuk sesudah lagi menghapus termasuk milik ubah pakai dikenal produknya terdaftar klik didaftarkan lanjutkan berikutnya ditemukan kedua lamanya adalah sebab tertulis tertunda halaman awal"
+   "searchable_text": "gdg l4 01 opname gudang hitung dulu selisihnya diterapkan orang lain penghitung langsung mengubah stok sehingga tidak pernah ditanyakan lewat barcode tanpa melihat angka sistem lalu diperiksa dan manajer logistik produksi perakitan direksi selisih penyesuaian inventaris operasi fisik stock clickerp dihitung oleh staf bukan penghitungnya dipakai saat berkala atau di rak berbeda dengan layar yang harus sudah ada label lokasi produk hasil akhir sama isi setiap punya penjelasan berisi delapan unit mencatat sepuluh menjadi dua hilang padahal ternyata dikirim surat jalan 1 buka ketuk 2 pindai ketik kode satu tiga dalamnya 3 salah baris untuk jumlahnya belum berubah 4 buang mengakhiri latihan hitungan rekan ikut terhapus selesaikan penerimaan pengiriman barangnya berpindah sepakati mana disentuh selama lokasinya barang pindaian menambah jumlah banyak barisnya jangan menekan tampilkan supaya hitungannya mengikuti kabari nama anda tertulis estafet ke tersimpan terlihat sebutkan selesai meragukan 5 6 minta menghitung ulang cari sebabnya pemakaian 7 setelah jelas terapkan nilai persediaannya hanya bisa menerapkan tombolnya administrator peran memiliki keduanya ditandai menunggu tanda itu penjelasannya tetap sendiri mengenai semua tampil pastikan dipindai dianggap nol kosong dimasukkan diisi 0 tercatat terbawa riwayat nyalakan kolom laporan pergerakan bila diperbaiki adalah terakhir menghapus semuanya terjadi penyebab dilakukan konflik sejak keluar masuk sesudah lagi mengetuk baginya ubah pakai dikenal produknya terdaftar klik didaftarkan lanjutkan berikutnya ditemukan kedua lamanya sebab tertunda halaman awal"
   },
   {
    "id": "GDG-L4-02",
@@ -7533,7 +7537,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Produk rakitan yang punya resep dan satu order produksi yang belum selesai.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-28",
    "menu_paths": [
     "Manufaktur ▸ Produk ▸ Perubahan Teknik (ECO)",
     "Manufaktur ▸ Operasi ▸ Order Produksi"
@@ -7568,7 +7572,7 @@
      "FRIC-ECO-02"
     ]
    },
-   "searchable_text": "prd l3 02 komponen diganti padahal order produksi lama masih berjalan sensor tidak diproduksi lagi resep baru harus berlaku tanpa mengacaukan yang sudah dibuka ganti lewat eco lalu putuskan setiap terbuka lanjut dengan atau diperbarui perakitan teknisi qc kalibrasi purchasing sourcing bom revisi manufaktur produk perubahan teknik operasi clickerp plm mrp peran tugasnya di alur ini manajer membuat merevisi dan menerapkannya penyetuju memeriksa perubahannya supervisor menyelesaikan staf pembelian menghentikan dipakai saat sebuah hasil akhirnya memakai punya keputusan pemasok resepnya langsung tiga operator bingung karena bahan meja berbeda daftar terbaru juga memesan 1 pilih rakitan buat satu kecil konfirmasi 2 untuk itu komponennya 3 setelah diterapkan kedua bandingkan keduanya buka isi judul alasannya klik sekarang belum berubah kembali ke pastikan hanya dimaksud 4 tahap berikutnya sampai persetujuan estafet ia mendapat aktivitas meninjau lampirkan alasan teknis ujinya 5 nya periksa perbandingannya setujui 6 terapkan bila ada terkena jendela terdampak tampil lebih dulu tiap baris perbarui keputusannya sama sisanya 7 baca kolom terjadi diarsipkan mulai diubah anda memilih penanggung jawabnya tugas menyesuaikan pembelinya menyebut penggantinya selama diputuskan berjadwal pun menunggu mengganti pernah sendiri tercatat tab beserta hasilnya riwayat nama pemutusnya bisa memutuskan pengusul menyetujui lain satunya tetap sebelum semua wajibnya selesai orang ditunjuk boleh mengusulkan tetapi revisinya dibuat penyebab dilakukan termasuk persetujuannya hubungi tertera ditolak akses berperan direktur hak minta administrator memberi tunjuk memilikinya dapat lihat tertunda habis ordernya batalkan ulang supaya semuanya daftarnya diperiksa barunya memuat pengganti pemegang diselesaikan"
+   "searchable_text": "prd l3 02 komponen diganti padahal order produksi lama masih berjalan sensor tidak diproduksi lagi resep baru harus berlaku tanpa mengacaukan yang sudah dibuka ganti lewat eco lalu putuskan setiap terbuka lanjut dengan atau diperbarui perakitan teknisi qc kalibrasi purchasing sourcing bom revisi manufaktur produk perubahan teknik operasi clickerp plm mrp peran tugasnya di alur ini manajer membuat merevisi dan menerapkannya penyetuju memeriksa perubahannya supervisor menyelesaikan staf pembelian menghentikan dipakai saat sebuah hasil akhirnya memakai punya keputusan pemasok resepnya langsung tiga operator bingung karena bahan meja berbeda daftar terbaru juga memesan 1 pilih rakitan buat satu kecil konfirmasi 2 untuk itu komponennya 3 setelah diterapkan kedua bandingkan keduanya buka isi judul alasannya klik sekarang belum berubah kembali ke pastikan hanya dimaksud 4 tahap berikutnya sampai persetujuan estafet ia mendapat aktivitas meninjau lampirkan alasan teknis ujinya 5 nya periksa perbandingannya setujui 6 terapkan bila ada terkena jendela terdampak tampil lebih dulu tiap baris perbarui keputusannya sama sisanya 7 baca kolom terjadi diarsipkan mulai diubah anda memilih penanggung jawabnya tugas menyesuaikan pembelinya menyebut penggantinya selama diputuskan berjadwal pun menunggu mengganti pernah sendiri tercatat tab beserta hasilnya riwayat nama pemutusnya bisa memutuskan pengusul menyetujui lain satunya tetap sebelum semua wajibnya selesai orang ditunjuk boleh mengusulkan tetapi revisinya dibuat penyebab dilakukan termasuk persetujuannya hubungi tertera menampilkan peringatan bahwa penyetujunya hak perannya minta administrator memberi konfigurasi dapat lihat tertunda habis ordernya batalkan ulang supaya semuanya daftarnya diperiksa barunya memuat pengganti pemegang diselesaikan"
   },
   {
    "id": "PRD-L3-03",
@@ -12425,7 +12429,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Permintaan berstatus Terkirim di Persetujuan untuk Ditinjau. Kosong bila Anda bukan penyetujunya.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-28",
    "menu_paths": [
     "Pekerjaan Saya",
     "Persetujuan ▸ Manajer ▸ Persetujuan untuk Ditinjau"
@@ -12456,12 +12460,12 @@
     "automation_potential": "partial",
     "friction_refs": []
    },
-   "searchable_text": "mgt l1 01 memutuskan persetujuan yang menunggu setiap pagi order dan pembayaran tertahan karena penyetuju tidak tahu ada permintaan menunggunya buka satu halaman periksa dokumen di balik permintaannya lalu setujui atau tolak dengan alasan manajer direksi purchasing sourcing finance ar ap tax hr ga putuskan delegasi atasan pekerjaan saya untuk ditinjau clickerp project approvals proyek tugas dikerjakan oleh ditunjuk sebagai dibantu pengaju bila dokumennya kurang jelas dipakai saat memulai hari sekali lagi sebelum pulang harus sudah dikirim kepada anda hasil akhir semalaman pembelian izin besar kemarin siang tetapi direkturnya mengira belum masuk pemasok mengirim barang dikonfirmasi dua hilang hanya membuka halamannya 1 pilih tab 2 klik pada salah baris rekaman melihat cukup sampai sana langsung berlaku angkanya menunjukkan berapa paling atas 3 isinya pihaknya nilainya alasannya 4 kembali ke 5 menolak tulis pengajuan diskon isi catatan keputusan dulu lain pesan tepi kanan kirim estafet setelah disetujui melanjutkan sendiri tombol konfirmasi baru bisa penolakan seluruh walaupun setuju orang keluar naik atasannya itu muncul daftar tertulis riwayat diputuskan ia juga penyetujunya riwayatnya menandainya berubah perlu lama terbawa nilai tampil kelompok ini lewat kerja sejak giliran barisnya pindah terlambat sabtu minggu dihitung libur nasional masih cuti sini manajemen terjadi penyebab dilakukan bertanda padahal lihat lebih dari terlanjur tarik menyetujui kabar segera hubungi pengajunya selama berjalan akan berhalangan beberapa tetap nama delegasikan pengganti tombolnya kategori mengizinkan bilang kosong tiba minta approver punya ditindaklanjuti bernilai dibuka bukan dibaca judulnya"
+   "searchable_text": "mgt l1 01 memutuskan persetujuan yang menunggu setiap pagi order dan pembayaran tertahan karena penyetuju tidak tahu ada permintaan menunggunya buka satu halaman periksa dokumen di balik permintaannya lalu setujui atau tolak dengan alasan manajer direksi purchasing sourcing finance ar ap tax hr ga putuskan delegasi atasan pekerjaan saya untuk ditinjau clickerp project approvals proyek tugas dikerjakan oleh ditunjuk sebagai dibantu pengaju bila dokumennya kurang jelas dipakai saat memulai hari sekali lagi sebelum pulang harus sudah dikirim kepada anda hasil akhir semalaman pembelian izin besar kemarin siang tetapi direkturnya mengira belum masuk pemasok mengirim barang dikonfirmasi dua hilang hanya membuka halamannya 1 pilih tab 2 klik pada salah baris rekaman melihat cukup sampai sana langsung berlaku angkanya menunjukkan berapa paling atas 3 isinya pihaknya nilainya alasannya 4 kembali ke 5 menolak tulis jendela tampil pengajuan diskon syarat khusus isi catatan keputusan dulu estafet setelah disetujui melanjutkan sendiri tombol konfirmasi baru bisa penolakan seluruh walaupun lain setuju tanpa tersimpan tertulis orang keluar naik atasannya itu muncul daftar riwayat diputuskan ia juga penyetujunya riwayatnya menandainya berubah perlu lama terbawa nilai kelompok ini lewat kerja sejak giliran barisnya pindah terlambat sabtu minggu dihitung libur nasional masih cuti sini manajemen terjadi penyebab dilakukan bertanda padahal lihat lebih dari terlanjur tarik menyetujui kabar segera hubungi pengajunya selama berjalan akan berhalangan beberapa tetap nama delegasikan pengganti tombolnya kategori mengizinkan bilang kosong tiba minta approver punya ditindaklanjuti bernilai dibuka bukan dibaca judulnya"
   },
   {
    "id": "MGT-L2-01",
    "title": "Penyetuju cuti panjang: alihkan keputusan ke rekan",
-   "summary": "Penyetuju akan cuti dua minggu. Alihkan setiap permintaan yang menunggu ke rekan setara, dengan alasan yang tercatat.",
+   "summary": "Penyetuju akan cuti dua minggu. Tunjuk satu pengganti untuk seluruh masa cutinya, dan keputusannya kembali sendiri sesudahnya.",
    "problem": "Penyetuju sedang berhalangan, sementara pembelian mendesak menunggu keputusannya.",
    "primary_role": "manajer-direksi",
    "related_roles": [
@@ -12491,12 +12495,22 @@
    "availability": "ready",
    "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": "Persetujuan ▸ Manajer ▸ Persetujuan untuk Ditinjau. Buka satu permintaan yang menunggu dan baca daftar penyetujunya.",
-   "last_verified_at": "2026-12-27",
+   "sandbox_anchor": "Persetujuan ▸ Persetujuan Saya ▸ Pengganti Penyetuju. Buka formulirnya, lalu tutup tanpa menyimpan.",
+   "last_verified_at": "2026-12-28",
    "menu_paths": [
+    "Persetujuan ▸ Persetujuan Saya ▸ Pengganti Penyetuju",
     "Persetujuan ▸ Manajer ▸ Persetujuan untuk Ditinjau"
    ],
    "deep_links": [
+    {
+     "label": "Tunjuk Pengganti Penyetuju",
+     "url": "/odoo/action-clickerp_approvals.action_delegation",
+     "required_permissions": [
+      "base.group_user"
+     ],
+     "menu_xmlid": "clickerp_approvals.menu_delegation",
+     "action_xmlid": "clickerp_approvals.action_delegation"
+    },
     {
      "label": "Buka Persetujuan untuk Ditinjau",
      "url": "/odoo/action-clickerp_approvals.action_request_review",
@@ -12509,13 +12523,13 @@
    ],
    "friction": {
     "friction_level": "moderate",
-    "current_step_count": 6,
+    "current_step_count": 5,
     "automation_potential": "partial",
     "friction_refs": [
      "FRIC-APV-05"
     ]
    },
-   "searchable_text": "mgt l2 01 penyetuju cuti panjang alihkan keputusan ke rekan sedang berhalangan sementara pembelian mendesak menunggu keputusannya akan dua minggu setiap permintaan yang setara dengan alasan tercatat manajer direksi purchasing sourcing finance ar ap tax pengganti delegasi persetujuan untuk ditinjau clickerp approvals dikerjakan oleh atau direktur dibantu menggantikan dan administrator membuka izinnya di kategori dipakai saat anda sakit bepergian tanpa bisa aplikasi harus sudah ada persetujuannya mengizinkan pengalihan hasil akhir tidak orang berangkat umrah pada hari ketiga suku cadang masuk staf menelepon berkali kali akhirnya barang dipesan nanti disusulkan kendalinya hilang justru paling dibutuhkan 1 buka 2 satu baca daftar penyetujunya sebagian punya lebih dari jadi salah satunya memutuskan 3 periksa apakah tombol delegasikan tampil bila kategorinya belum seminggu sebelum minta mencentang boleh didelegasikan biasa putuskan sendiri sebanyak mungkin dialihkan sebaiknya hanya sisanya lalu klik 4 pilih memahami urusannya tulis misalnya 518 januari 5 ulangi lain berlaku bukan masa 6 datang selama pergi menambahkan itu sebagai melepasnya setelah kembali estafet ceritakan ketahui terutama batas harga pemasok perlu diwaspadai permintaannya langsung muncul miliknya keuangan beri tahu siapa supaya tempat melepas lagi menyetujui nama tetap baris menulis mewakili alasannya riwayat pengaju menjadi sistem memeriksa jabatan memilih berwenang adalah tanggung jawab terjadi penyebab dilakukan giliran baru tambahkan dipilih ditolak ia pengajunya terlanjur ponsel sana namanya mirip mengklik benar karyawan diputuskan lihat pengajuan mulainya help hrg l1 02 milik kosong tanggal tambahan dilepas"
+   "searchable_text": "mgt l2 01 penyetuju cuti panjang alihkan keputusan ke rekan sedang berhalangan sementara pembelian mendesak menunggu keputusannya akan dua minggu tunjuk satu pengganti untuk seluruh masa cutinya dan kembali sendiri sesudahnya manajer direksi purchasing sourcing finance ar ap tax delegasi persetujuan saya ditinjau clickerp approvals dikerjakan oleh atau direktur yang dibantu menggantikan dipakai saat anda sakit bepergian tanpa bisa membuka aplikasi harus sudah ada nama setara tanggal pergi hasil akhir tidak permintaan orang berangkat umrah pada hari ketiga suku cadang masuk staf menelepon berkali kali akhirnya barang dipesan nanti disusulkan kendalinya hilang justru paling dibutuhkan 1 buka 2 klik baru lihat isiannya berlaku alasan 3 tutup menyimpan putuskan sebanyak mungkin sebelum bila mengajukan pilih di formulir dikosongkan atasan penggantian mulai setelah disetujui pengajuan misalnya dinas luar isi lalu simpan 4 saja permintaannya delegasikan tombolnya hanya kategori mengizinkan 5 pulang lebih cepat penggantiannya batalkan estafet ceritakan ketahui terutama batas harga pemasok perlu diwaspadai selama itu muncul miliknya keuangan beri tahu siapa memutuskan supaya tempat salah masanya datang diteruskan tanggalnya lewat mendapat hak akses tambahan ia seharusnya tertentu tetap orangnya administrator mematikan diganti kategorinya tercatat baris menulis mewakili alasannya riwayat pengaju menjadi boleh menyetujui sistem memeriksa jabatan memilih berwenang adalah tanggung jawab terjadi penyebab dilakukan belum periksa statusnya tetapi penggantinya terpasang dipilih punya digantikan baca buat ditolak pengajunya lain langsung terlanjur menunjuk dari ponsel juga mengisinya namanya mirip benar urusannya karyawan bukan diputuskan mulainya help hrg l1 02 milik kosong berstatus terjadwal dengan selesai"
   },
   {
    "id": "MGT-L3-01",
@@ -12617,7 +12631,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Halaman Kendali Penjualan sudah berisi termin standar dan penyetujunya.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-28",
    "menu_paths": [
     "Penjualan ▸ Konfigurasi ▸ Kendali Penjualan",
     "Penjualan ▸ Order ▸ Pengajuan Syarat Khusus"
@@ -12654,7 +12668,7 @@
      "FRIC-SO-11"
     ]
    },
-   "searchable_text": "mgt l4 01 atur standar termin dp dan siapa yang boleh menyetujui setiap sales memberi syarat pembayaran sendiri sehingga risiko piutang tidak terkendali tetapkan satu untuk semua penawaran lalu tentukan memutuskan pengecualiannya manajer direksi finance ar ap tax b2b industri uang muka penyetuju penjualan konfigurasi kendali order pengajuan khusus clickerp sale control approvals persetujuan diputuskan oleh atau dibantu keuangan tahu berapa lama sanggup ditunggu penyetujunya ditunjuk administrator atas keputusan dipakai saat awal pemakaian kali kebijakan berubah hasil akhir sesuai berjalan sisanya menunggu tempo 30 hari rekannya 90 kepada pelanggan mirip baru uangnya kunjung masuk 1 buka baca berlaku 2 dengan akun buat ganti terminnya menjadi lebih pesan muncul 3 kembalikan pesannya hilang sepakati pelunasan persen pengecualian tunjuk sedikitnya dua orang isi minta mengisi 4 syaratnya memang berbeda kontaknya di tab purchase tandai ini 5 beri barunya tanggal berlakunya estafet ke luar menampilkan ajukan menulis alasannya ditahan hanya longgar kecil jumlah bawah minimum pesanan ketat langsung jalan mengalahkan umum bisa mengubahnya draf mengikuti sudah dikirim tetap memakai perubahan tercatat riwayat halamannya nilai mengubah diisi produknya bukan halaman terjadi penyebab dilakukan dapat menunjuk dirinya menambahkannya banyak mendadak perlu standarnya saja diperketat sebelum putuskan pengajuannya bersama sama disetujui terlalu umumnya longgarkan layak alasan seorang diketahui kontak riwayatnya tulis tanggalnya catatan otomatis keduanya tugasnya punya tertulis"
+   "searchable_text": "mgt l4 01 atur standar termin dp dan siapa yang boleh menyetujui setiap sales memberi syarat pembayaran sendiri sehingga risiko piutang tidak terkendali tetapkan satu untuk semua penawaran lalu tentukan memutuskan pengecualiannya manajer direksi finance ar ap tax b2b industri uang muka penyetuju penjualan konfigurasi kendali order pengajuan khusus clickerp sale control approvals persetujuan diputuskan oleh atau dibantu keuangan tahu berapa lama sanggup ditunggu penyetujunya ditunjuk administrator atas keputusan dipakai saat awal pemakaian kali kebijakan berubah hasil akhir sesuai berjalan sisanya menunggu tempo 30 hari rekannya 90 kepada pelanggan mirip baru uangnya kunjung masuk 1 buka baca berlaku 2 dengan akun buat ganti terminnya menjadi lebih pesan muncul 3 kembalikan pesannya hilang sepakati pelunasan persen pengecualian tunjuk sedikitnya dua orang isi minta mengisi 4 syaratnya memang berbeda kontaknya di tab purchase tandai ini 5 beri barunya tanggal berlakunya estafet ke luar menampilkan ajukan menulis alasannya ditahan hanya longgar kecil jumlah bawah minimum pesanan ketat langsung jalan mengalahkan umum bisa mengubahnya draf mengikuti sudah dikirim tetap memakai perubahan tercatat riwayat halamannya nilai mengubah diisi produknya bukan halaman terjadi penyebab dilakukan dapat menunjuk dirinya menambahkannya banyak mendadak perlu standarnya saja diperketat sebelum putuskan pengajuannya bersama sama disetujui terlalu umumnya longgarkan layak alasan seorang diketahui kontak mencatat pengubahnya tetapi lihat tanyakan tulis catatan otomatis keduanya tugasnya punya tertulis"
   },
   {
    "id": "MGT-L4-02",
@@ -12692,7 +12706,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Di Rekomendasi, pilih Tim saya lalu cari kata menunggak.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-28",
    "menu_paths": [
     "Insights ▸ Rekomendasi",
     "CRM ▸ Penjualan ▸ Pelanggan",
@@ -12864,7 +12878,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Gerbang untuk Order Pembelian di Persetujuan ▸ Konfigurasi ▸ Gerbang Persetujuan.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-28",
    "menu_paths": [
     "Persetujuan ▸ Konfigurasi ▸ Kategori Persetujuan",
     "Persetujuan ▸ Konfigurasi ▸ Gerbang Persetujuan",
@@ -12908,7 +12922,7 @@
      "FRIC-APV-07"
     ]
    },
-   "searchable_text": "mgt l4 04 pembelian di atas batas nilai wajib disetujui dulu order besar terlanjur dikonfirmasi sebelum manajemen melihat nilainya tentukan tunjuk penyetujunya lalu coba dipakai semua orang manajer direksi purchasing sourcing it digital markom persetujuan penyetuju konfigurasi kategori gerbang untuk ditinjau clickerp approvals purchase roles peran integrasi lintas modul diputuskan oleh dipasang administrator dijalankan sebagai pengaju saat awal pemakaian atau batasnya sudah tidak sesuai dengan belanja sekarang hasil akhir bisa bernilai dikirim ke pemasok baru mendengarnya membatalkannya berarti kehilangan uang muka dan ada yang tahu siapa mengizinkan 1 akun staf buat tepat klik konfirmasi pesannya menyebut diperlukan 2 turunkan jumlahnya sampai bawah lagi 3 naikkan itu simpan menawarkan ajukan kenaikan tutup buang perubahannya lihat beberapa bulan terakhir pilih menangkap bukan hampir semuanya sedikitnya dua berapa harus setuju buka tab approver isi orangnya minimum 4 baris kategorinya nominal gabungkan hari misalnya nyalakan aktif 5 satu atasnya memakai juga kecil sama 6 sebulan sekali periksa apakah jumlah harinya masih estafet umumkan kena menampilkan minta melihatnya dibandingkan adalah total termasuk pajaknya dijumlahkan bila diisi dalam rentang dinilai bersama permintaannya lainnya 0 per dilihat kali berlaku sendiri disebut permintaan lain dinaikkan sesudah ordernya dihitung tetap setelah melewati ditolak disimpan mengajukannya lewat pada tertingginya barang dalamnya boleh disesuaikan jadi baca alasannya menyetujui ikut digabung sana mata asing rupiah lebih naik membatalkan persetujuannya perlu diajukan turun sah walaupun namanya daftar hanya diubah terjadi penyebab dilakukan menunggu berhari cuti penggantinya dari alihkan menurut panduan pengalihan help l2 01 membuat menyetujuinya aturannya memang begitu memutuskannya tiba keterangan kuning menaikkan harga barunya belum mengklik terlalu rendah panjang perpendek sering biasanya dibaca kapan menyimpan riwayat perubahan catat tanggal lama keputusan berhenti dicoba tanpa kedua"
+   "searchable_text": "mgt l4 04 pembelian di atas batas nilai wajib disetujui dulu order besar terlanjur dikonfirmasi sebelum manajemen melihat nilainya tentukan tunjuk penyetujunya lalu coba dipakai semua orang manajer direksi purchasing sourcing it digital markom persetujuan penyetuju konfigurasi kategori gerbang untuk ditinjau clickerp approvals purchase roles peran integrasi lintas modul diputuskan oleh dipasang administrator dijalankan sebagai pengaju saat awal pemakaian atau batasnya sudah tidak sesuai dengan belanja sekarang hasil akhir bisa bernilai dikirim ke pemasok baru mendengarnya membatalkannya berarti kehilangan uang muka dan ada yang tahu siapa mengizinkan 1 akun staf buat tepat klik konfirmasi pesannya menyebut diperlukan 2 turunkan jumlahnya sampai bawah lagi 3 naikkan itu simpan menawarkan ajukan kenaikan tutup buang perubahannya lihat beberapa bulan terakhir pilih menangkap bukan hampir semuanya sedikitnya dua berapa harus setuju buka tab approver isi orangnya minimum 4 baris kategorinya nominal gabungkan hari misalnya nyalakan aktif 5 satu atasnya memakai juga kecil sama 6 sebulan sekali periksa apakah jumlah harinya masih estafet umumkan kena menampilkan minta melihatnya dibandingkan adalah total termasuk pajaknya dijumlahkan bila diisi dalam rentang dinilai bersama permintaannya lainnya 0 per dilihat kali berlaku sendiri disebut permintaan lain dinaikkan sesudah ordernya dihitung tetap setelah melewati ditolak disimpan mengajukannya lewat pada tertingginya barang dalamnya boleh disesuaikan jadi baca alasannya menyetujui ikut digabung sana mata asing rupiah lebih naik membatalkan persetujuannya perlu diajukan turun sah walaupun namanya daftar hanya diubah lama pengubahnya tercatat riwayat para dikabari terjadi penyebab dilakukan menunggu berhari cuti penggantinya dari alihkan menurut panduan pengalihan help l2 01 membuat menyetujuinya aturannya memang begitu memutuskannya tiba keterangan kuning menaikkan harga barunya belum mengklik terlalu rendah panjang perpendek sering biasanya dibaca kapan riwayatnya perubahan 28 desember 2026 berhenti dicoba tanpa kedua"
   },
   {
    "id": "MGT-L4-05",
@@ -13589,6 +13603,7 @@
     "Penjualan ▸ Order ▸ Penawaran",
     "Penjualan ▸ Order ▸ Pengajuan Syarat Khusus",
     "Penjualan ▸ Order ▸ Order",
+    "Pembelian ▸ Order ▸ Kebutuhan Pesanan",
     "Pembelian ▸ Order ▸ Order Pembelian",
     "Inventaris ▸ Overview",
     "Keuangan & Akuntansi ▸ Pelanggan ▸ Faktur",
@@ -13625,6 +13640,16 @@
      ],
      "menu_xmlid": "sale.menu_sale_order",
      "action_xmlid": "sale.action_orders"
+    },
+    {
+     "label": "Pembelian: Kebutuhan Pesanan",
+     "url": "/odoo/action-clickerp_order_supply.action_supply_need",
+     "required_permissions": [
+      "purchase.group_purchase_user",
+      "clickerp_roles.role_director"
+     ],
+     "menu_xmlid": "clickerp_order_supply.menu_supply_need",
+     "action_xmlid": "clickerp_order_supply.action_supply_need"
     },
     {
      "label": "Pembelian: Order Pembelian",
@@ -13675,7 +13700,7 @@
     "automation_potential": "none",
     "friction_refs": []
    },
-   "searchable_text": "e2e l3 01 ready indent syarat khusus po impor kirim parsial pelunasan sebagian barang siap dan diimpor tiap bagian memegang jadwal tagihan berbeda satu pesanan berisi ikuti khususnya uang muka dua kali sampai faktur akhirnya lunas lintas peran sales b2b industri manajer direksi purchasing sourcing gudang logistik finance ar ap tax dp backorder penjualan order penawaran pengajuan pembelian inventaris overview keuangan akuntansi pelanggan pembayaran clickerp quotation sale control stock purchase account kendali and warehouse management penagihan tugasnya di alur ini staf menyusun meminta menagih mengabari penyetuju memutuskan tempo atau luar batas akuntan memosting mencatat memesan ke pemasok mengirim dalam tahap menerima dipakai saat yang ada harus hasil pengiriman sisanya semua tertaut sebuah pabrik alat rak lain perlu sebulan dari mereka minta 60 hari bersedia membayar menjanjikan tanggal untuk semuanya menunggu kabar lengkap tidak tahu mana sudah ditagih buat bertanda pilih termin lebih panjang biasanya supaya muncul siapkan akun 1 susun penawarannya status mengikuti stok bila cukup beserta jumlah harinya belum ganti teksnya hanya memberi waktu 2 pita permintaan persetujuan klik ajukan tulis alasannya estafet pengajuannya masuk bisa dikirim dikonfirmasi 3 baca alasan nilai temponya lalu setujui tolak 4 setelah setuju konfirmasi diaktifkan tombol itu baru tampil anda mengklik menyetujui datanya 5 pastikan pilihannya persentase persennya terisi drafnya mukanya masih draf 6 buka periksa jumlahnya uangnya bayar menjadi diterima pembayarannya dicocokkan kabari sebut nomor nama nya karena membuka 7 indentnya isi sumber dengan riwayat peringatan atas 8 sesuaikan perkiraan kedatangan janji 9 validasi 10 jendela berangkat punya sendiri 11 datang mutunya penerimaannya barangnya langsung dipesankan sisa 12 pemberitahuan otomatis pesanannya berubah 13 biasa dikurangkan 14 pelunasannya tertahan diputuskan menolak mendahului keputusan ikut tertagih dihitung konfirmasinya diisi didahulukan jatuh perusahaan menahan pengaturan menyala ditolak jalan keluarnya pesan tanpa sama selalu berikutnya jadi jangan menguranginya lagi tangan menjaga kiriman memilih berarti dianggap batal mundur dikabarkan lewat insights melewati kirimnya kolom daftar menampilkan tanggalnya nilainya sebelum terjadi penyebab dilakukan ditransfer tetapi statusnya fakturnya mencocokkannya rekonsiliasi tertulis lama pun ketik lamanya misalnya 45 mengisi pemasoknya jendelanya ditutup terburu buru beri dipegang namanya biru pemegangnya admin membuat harga beli lihat ikon pada baris membatalkan impornya berjalan hubungi mengubah mungkin disetujui dipesan menyebut kedua berstatus selesai seluruh"
+   "searchable_text": "e2e l3 01 ready indent syarat khusus po impor kirim parsial pelunasan sebagian barang siap dan diimpor tiap bagian memegang jadwal tagihan berbeda satu pesanan berisi ikuti khususnya uang muka dua kali sampai faktur akhirnya lunas lintas peran sales b2b industri manajer direksi purchasing sourcing gudang logistik finance ar ap tax dp backorder penjualan order penawaran pengajuan pembelian kebutuhan inventaris overview keuangan akuntansi pelanggan pembayaran clickerp quotation sale control stock purchase account kendali and warehouse management penagihan tugasnya di alur ini staf menyusun meminta menagih mengabari penyetuju memutuskan tempo atau luar batas akuntan memosting mencatat memesan ke pemasok mengirim dalam tahap menerima dipakai saat yang ada harus hasil pengiriman sisanya semua tertaut sebuah pabrik alat rak lain perlu sebulan dari mereka minta 60 hari bersedia membayar menjanjikan tanggal untuk semuanya menunggu kabar lengkap tidak tahu mana sudah ditagih buat bertanda pilih termin lebih panjang biasanya supaya muncul siapkan akun 1 susun penawarannya status mengikuti stok bila cukup beserta jumlah harinya belum ganti teksnya hanya memberi waktu 2 pita permintaan persetujuan klik ajukan tulis alasannya estafet pengajuannya masuk bisa dikirim dikonfirmasi 3 baca alasan nilai temponya lalu setujui tolak 4 setelah setuju konfirmasi diaktifkan tombol itu baru tampil anda mengklik menyetujui datanya 5 pastikan pilihannya persentase persennya terisi drafnya mukanya masih draf 6 buka periksa jumlahnya uangnya bayar menjadi diterima pembayarannya dicocokkan kabari sebut nomor pesanannya barangnya 7 centang indentnya sendiri peringatan atas 8 sesuaikan perkiraan kedatangan dengan janji 9 validasi 10 jendela berangkat punya 11 datang mutunya penerimaannya langsung dipesankan sisa 12 pemberitahuan otomatis berubah 13 biasa dikurangkan 14 pelunasannya tertahan diputuskan menolak mendahului keputusan ikut tertagih dihitung konfirmasinya diisi didahulukan jatuh perusahaan menahan pengaturan menyala ditolak jalan keluarnya pesan tanpa sama selalu berikutnya jadi jangan menguranginya lagi tangan menjaga kiriman memilih berarti dianggap batal mundur dikabarkan lewat insights melewati kirimnya kolom daftar menampilkan tanggalnya nilainya sebelum terjadi penyebab dilakukan ditransfer tetapi statusnya fakturnya mencocokkannya rekonsiliasi tertulis lama pun ketik lamanya misalnya 45 mengisi pemasoknya jendelanya ditutup terburu buru beri dipegang namanya biru pemegangnya admin membuat membuka harga beli lihat pasokan pada baris membatalkan impornya berjalan hubungi mengubah mungkin disetujui dipesan menyebut sumber kedua berstatus selesai seluruh"
   },
   {
    "id": "E2E-L3-02",
@@ -14053,7 +14078,7 @@
      "FRIC-RET-02"
     ]
    },
-   "searchable_text": "e2e l3 04 alat cacat kembali dari pelanggan retur nota kredit lalu klaim pemasok barang sudah tetapi dan ke terlupa karena dibuat terpisah rusak ikuti pemeriksaan karantina sampai mengakui klaimnya lintas peran admin sales cs gudang logistik teknisi qc kalibrasi finance ar ap tax purchasing sourcing garansi mutu kontrol peringatan pembelian order inventaris operasi transfer penerimaan keuangan akuntansi vendor pengembalian helpdesk tiket semua clickerp return claim stock quality account purchase penagihan tugasnya di alur ini agen layanan mencatat keluhan mengabari selesai staf menerima memeriksanya mengajukan jawaban manajer melepas mengirimnya akuntan membuat memosting dipakai saat yang dikirim ternyata hasil akhirnya uang tidak pernah masuk stok jual mengurangi tagihannya laboratorium mengembalikan satu layarnya mati menerimanya menaruhnya rak sebulan kemudian masih ditagih penuh cacatnya hampir terkirim lain batas lewat tiap bagian mengira mengurusnya pilih pengiriman kategori kualitas air difakturkan hanya otomatis meminta unit saja supaya terlihat bahwa kreditnya mengikuti jumlah untuk penerimaannya bisa ditelusuri 1 buat isi nomor seri atau klik tulis gejalanya buka kasus estafet sebut kasusnya bekerja halaman itu langkahnya 2 cocokkan bermasalah returnya terbuka dengan belum divalidasi 3 mutunya temuannya catatan gagal 4 validasi jendela masukkan barangnya diterima jadi boleh 5 jumlahnya konfirmasi 6 bila uangnya dikembalikan bayar dipotongkan faktur lunas 7 email periksa isinya kirim perlu menunggu langkah 8 setelah menjawab disetujui ditolak setuju balik 9 lepas alasannya misalnya 10 pada hari sama pemeriksaannya keluar 11 tanggal sesuai dokumen tiketnya bertanda 12 kabari tutup diam menjadi menahannya melepasnya alasan bermasalahnya tombol memuat seluruh pakai pembatalan dilepas dulu sebelum diretur karantinanya tercatat bukan sehingga mengambil utama lihat kardusnya dibuka help gdg 01 memvalidasi apa pun sendiri setiap menyiapkan dokumennya ada lagi dua kali keduanya lama menahan terjadi penyebab dilakukan luar diatur wajib diperiksa jangan langsung transfernya tertahan hasilnya dicatat pemeriksanya berperan supervisor produksi menekan bercampur baik jeda antara terlalu lakukan berurutan beri tanda haknya ikut minta asalnya kosong lebih sekali tanpa tagihan pemasoknya diposting posting ganti mengirim pengganti tetap pesanan baru penggantinya menolak bukti kurang biarkan memutuskan diperbaiki dibuang tersedia dibayar ditutup dikabari"
+   "searchable_text": "e2e l3 04 alat cacat kembali dari pelanggan retur nota kredit lalu klaim pemasok barang sudah tetapi dan ke terlupa karena dibuat terpisah rusak ikuti pemeriksaan karantina sampai mengakui klaimnya lintas peran admin sales cs gudang logistik teknisi qc kalibrasi finance ar ap tax purchasing sourcing garansi mutu kontrol peringatan pembelian order inventaris operasi transfer penerimaan keuangan akuntansi vendor pengembalian helpdesk tiket semua clickerp return claim stock quality account purchase penagihan tugasnya di alur ini agen layanan mencatat keluhan mengabari selesai staf menerima memeriksanya mengajukan jawaban manajer melepas mengirimnya akuntan membuat memosting dipakai saat yang dikirim ternyata hasil akhirnya uang tidak pernah masuk stok jual mengurangi tagihannya laboratorium mengembalikan satu layarnya mati menerimanya menaruhnya rak sebulan kemudian masih ditagih penuh cacatnya hampir terkirim lain batas lewat tiap bagian mengira mengurusnya pilih pengiriman kategori kualitas air difakturkan hanya otomatis meminta unit saja supaya terlihat bahwa kreditnya mengikuti jumlah untuk penerimaannya bisa ditelusuri 1 buat isi nomor seri atau klik tulis gejalanya buka kasus estafet sebut kasusnya bekerja halaman itu langkahnya 2 cocokkan bermasalah returnya terbuka dengan belum divalidasi 3 mutunya temuannya catatan gagal 4 validasi jendela masukkan barangnya diterima jadi boleh 5 jumlahnya konfirmasi 6 bila uangnya dikembalikan bayar dipotongkan faktur lunas 7 email periksa isinya kirim perlu menunggu langkah 8 setelah menjawab disetujui ditolak setuju balik 9 terpilih dilepas dulu 10 pemeriksaannya diminta keluar 11 tanggal sesuai dokumen tiketnya bertanda 12 kabari tutup diam menjadi menahannya melepasnya alasan bermasalahnya tombol memuat seluruh pakai pembatalan mengambil dikarantina lebih kurang sisanya diambil mengenali utama lihat kardusnya dibuka help gdg 01 memvalidasi apa pun sendiri setiap menyiapkan dokumennya ada lagi bukan dua kali keduanya lama menahan terjadi penyebab dilakukan luar diatur wajib diperiksa jangan langsung transfernya tertahan hasilnya dicatat pemeriksanya berperan supervisor produksi menekan batalkan selama baik dugaan awalnya keliru minta mengklik lepas menulis alasannya asalnya kosong sekali tanpa tagihan pemasoknya diposting posting ganti mengirim pengganti tetap pesanan baru penggantinya menolak bukti biarkan memutuskan diperbaiki dibuang sama tersedia dibayar ditutup dikabari"
   },
   {
    "id": "E2E-L3-05",
@@ -14741,6 +14766,9 @@
   "/odoo/action-clickerp_approvals.action_category": [
    "MGT-L4-04"
   ],
+  "/odoo/action-clickerp_approvals.action_delegation": [
+   "MGT-L2-01"
+  ],
   "/odoo/action-clickerp_approvals.action_gate": [
    "MGT-L4-04"
   ],
@@ -15002,6 +15030,9 @@
   ],
   "/odoo/action-clickerp_order_confirm.action_confirmation": [
    "SLB-L1-04"
+  ],
+  "/odoo/action-clickerp_order_supply.action_supply_need": [
+   "E2E-L3-01"
   ],
   "/odoo/action-clickerp_ownership.action_ownership_history": [
    "E2E-L3-06"
@@ -15623,6 +15654,7 @@
   "/odoo/action-clickerp_appraisals.action_campaign": "hr.appraisal.campaign",
   "/odoo/action-clickerp_appraisals.action_template": "hr.appraisal.template",
   "/odoo/action-clickerp_approvals.action_category": "clickerp.approval.category",
+  "/odoo/action-clickerp_approvals.action_delegation": "clickerp.approval.delegation",
   "/odoo/action-clickerp_approvals.action_gate": "clickerp.approval.gate",
   "/odoo/action-clickerp_approvals.action_request_review": "clickerp.approval.request",
   "/odoo/action-clickerp_bank_import.action_clickerp_bank_duplicate": "clickerp.bank.duplicate",
@@ -15693,6 +15725,7 @@
   "/odoo/action-clickerp_mrp_planning.action_clickerp_planning": "clickerp_planning",
   "/odoo/action-clickerp_mrp_shopfloor.action_clickerp_shopfloor": "clickerp_shopfloor",
   "/odoo/action-clickerp_order_confirm.action_confirmation": "clickerp.order.confirmation",
+  "/odoo/action-clickerp_order_supply.action_supply_need": "clickerp.supply.need",
   "/odoo/action-clickerp_ownership.action_ownership_history": "clickerp.ownership.history",
   "/odoo/action-clickerp_partner_dedupe.action_candidates": "partner.duplicate.candidate",
   "/odoo/action-clickerp_partner_dedupe.action_merge_logs": "partner.merge.log",

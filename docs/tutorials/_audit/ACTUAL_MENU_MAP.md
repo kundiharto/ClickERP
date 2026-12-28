@@ -4,7 +4,7 @@
 
 Dibaca dari registry menu, aksi, izin, dan tampilan pada server uji berisi semua modul, lalu dicocokkan dengan berkas sumbernya. Terlihat atau tidaknya sebuah menu diuji dengan satu pengguna contoh per paket peran pada pengaturan bawaan. Yang diperiksa adalah menu, izin, dan tombol; isi alurnya baru dijalankan untuk temuan P0 dan tiga artikel pilot.
 
-**813 menu yang membuka layar** dari 149 modul, 749 alamat berbeda: 646 `active`, 12 `partial`, 155 `disabled`.
+**817 menu yang membuka layar** dari 150 modul, 753 alamat berbeda: 650 `active`, 12 `partial`, 155 `disabled`.
 
 - `active`: tampil untuk sedikitnya satu peran pada pengaturan bawaan. `partial`: layarnya ada, tetapi sebagian fungsinya belum ada atau belum terbukti; alasannya di kolom Catatan.
 - `disabled`: menunya ada di kode, tetapi tertutup oleh opsi fitur, mode pengembang, atau diarsipkan.
@@ -257,9 +257,12 @@ Bekerja di layar modul lain atau di belakang layar.
 | Order ▸ Penerimaan Perlu Biaya Impor | `/odoo/action-clickerp_landed_cost.action_receipts_need_cost` | active | Staf Pembelian, Manajer Pembelian & Gudang, Administrator ClickERP | Tandai sebagai To Do, Reservasi, Validasi, Cetak, Retur | `odoo/addons/stock/views/stock_picking_views.xml:66` | Judul aplikasi di bilah atas: Purchase. |
 | Order ▸ Klaim Pemasok | `/odoo/action-clickerp_return_claim.action_vendor_claims` | active | Staf Pembelian, Manajer Pembelian & Gudang, Administrator ClickERP | Baru, Lepas dari Karantina | `addons/clickerp_quality/views/quality_views.xml:260` | Judul aplikasi di bilah atas: Purchase. |
 | Order ▸ Perlu Dipesan Ulang | `/odoo/action-clickerp_roles.action_buyer_reorder` | active | Staf Pembelian, Manajer Pembelian & Gudang, Administrator ClickERP | Baru, Buat Permintaan Pembelian | `addons/clickerp_roles/views/buyer_reorder_views.xml:3` | Judul aplikasi di bilah atas: Purchase. |
+| Order ▸ Kebutuhan Pesanan | `/odoo/action-clickerp_order_supply.action_supply_need` | active | Staf Pembelian, Manajer Pembelian & Gudang, Direktur atau Pemilik, +1 | Baru, Buat Permintaan Pembelian | `addons/clickerp_order_supply/views/need_views.xml:3` | Judul aplikasi di bilah atas: Purchase. |
+| Order ▸ Stok Sudah Ada | `/odoo/action-clickerp_order_supply.action_supply_release` | active | Staf Pembelian, Manajer Pembelian & Gudang, Direktur atau Pemilik, +1 | Baru, Ambil dari Stok | `addons/clickerp_order_supply/views/need_views.xml:50` | Judul aplikasi di bilah atas: Purchase. |
 | Order ▸ Vendor | `/odoo/vendors` | active | Staf Pembelian, Manajer Pembelian & Gudang, Direktur atau Pemilik, +1 | Baru | `odoo/odoo/addons/base/views/res_partner_views.xml:13` | Judul aplikasi di bilah atas: Purchase. |
-| Order ▸ Permintaan Penawaran | `/odoo/purchase` | active | Staf Pembelian, Manajer Pembelian & Gudang, Direktur atau Pemilik, +1 | Baru, Minta Persetujuan, Kirim PPw, Terima, Konfirmasi Order | `odoo/addons/purchase/views/purchase_views.xml:618` | Judul aplikasi di bilah atas: Purchase. |
-| Order ▸ Order Pembelian | `/odoo/purchase-orders` | active | Staf Pembelian, Manajer Pembelian & Gudang, Direktur atau Pemilik, +1 | Baru, Minta Persetujuan, Kirim PPw, Terima, Konfirmasi Order | `odoo/addons/purchase/views/purchase_views.xml:663` | Judul aplikasi di bilah atas: Purchase. |
+| Order ▸ Permintaan Penawaran | `/odoo/purchase` | active | Staf Pembelian, Manajer Pembelian & Gudang, Direktur atau Pemilik, +1 | Baru, Minta Persetujuan, Kirim PPw, Terima, Atur Alokasi | `odoo/addons/purchase/views/purchase_views.xml:618` | Judul aplikasi di bilah atas: Purchase. |
+| Order ▸ Order Pembelian | `/odoo/purchase-orders` | active | Staf Pembelian, Manajer Pembelian & Gudang, Direktur atau Pemilik, +1 | Baru, Minta Persetujuan, Kirim PPw, Terima, Atur Alokasi | `odoo/addons/purchase/views/purchase_views.xml:663` | Judul aplikasi di bilah atas: Purchase. |
+| Konfigurasi ▸ Kaitkan PO Berjalan | `/odoo/action-clickerp_order_supply.server_supply_backfill` | active | Administrator ClickERP | - | `addons/clickerp_order_supply/views/settings_views.xml:57` | Aksi server: tujuannya ditentukan saat diklik. Judul aplikasi di bilah atas: Purchase. |
 | Konfigurasi ▸ Daftar Harga Vendor | `/odoo/action-product.product_supplierinfo_type_action` | active | Manajer Pembelian & Gudang, Administrator ClickERP | Baru | `odoo/addons/product/views/product_supplierinfo_views.xml:106` | Judul aplikasi di bilah atas: Purchase. |
 | Konfigurasi ▸ Produk ▸ Atribut | `/odoo/attributes` | disabled | - | Baru | `odoo/addons/product/views/product_attribute_views.xml:3` | Tidak tampil untuk peran mana pun pada pengaturan bawaan; menunggu opsi fitur atau grup khusus. Judul aplikasi di bilah atas: Purchase. |
 | Konfigurasi ▸ Produk ▸ Kategori | `/odoo/product-categories` | active | Manajer Pembelian & Gudang, Administrator ClickERP | Baru, Peraturan Penyimpanan | `odoo/addons/product/views/product_category_views.xml:37` | Judul aplikasi di bilah atas: Purchase. |
@@ -273,6 +276,7 @@ Bekerja di layar modul lain atau di belakang layar.
 | Menu | Alamat | Status | Peran | Tombol utama | Sumber | Catatan |
 |---|---|---|---|---|---|---|
 | Order ▸ Alat Pelanggan | `/odoo/action-clickerp_customer_calibration.action_unit_sale` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +1 | - | `addons/clickerp_customer_calibration/views/menus.xml:3` | Aksi server: tujuannya ditentukan saat diklik. Judul aplikasi di bilah atas: Sales. |
+| Order ▸ Barang Pesanan | `/odoo/action-clickerp_order_supply.action_order_line_supply` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +2 | Baru | `addons/clickerp_order_supply/views/sale_views.xml:16` | Judul aplikasi di bilah atas: Sales. |
 | Order ▸ Penawaran | `/odoo/sales` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +2 | Baru, Cetak Transaksi, Batalkan Transaksi, Buat Faktur, Kirim | `odoo/addons/sale/views/sale_order_views.xml:1199` | Judul aplikasi di bilah atas: Sales. |
 | Order ▸ Order | `/odoo/orders` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +2 | Baru, Cetak Transaksi, Batalkan Transaksi, Buat Faktur, Kirim | `odoo/addons/sale/views/sale_order_views.xml:1199` | Judul aplikasi di bilah atas: Sales. Setelah konfirmasi, harga di bawah batas dan termin yang lebih berisiko harus diajukan dulu. |
 | Order ▸ Layanan & Material | `/odoo/action-sale.action_service_material` | disabled | - | Baru | `odoo/addons/sale/views/account_analytic_line_views.xml:27` | Tidak tampil untuk peran mana pun pada pengaturan bawaan; menunggu opsi fitur atau grup khusus. Judul aplikasi di bilah atas: Sales. |
@@ -464,8 +468,8 @@ Bekerja di layar modul lain atau di belakang layar.
 | Konfigurasi ▸ Operasi | `/odoo/action-mrp.mrp_routing_action` | active | Manajer Produksi, Administrator ClickERP | Baru | `odoo/addons/mrp/views/mrp_routing_views.xml:5` | - |
 | Konfigurasi ▸ Pengaturan | `/odoo/action-mrp.action_mrp_configuration` | active | Administrator ClickERP | Baru | `odoo/odoo/addons/base/views/res_config_settings_views.xml:4` | - |
 | Konfigurasi ▸ Produk Jadwal Induk | `/odoo/action-clickerp_mrp_mps.action_mps_line` | active | Manajer Produksi, Administrator ClickERP | Baru | `addons/clickerp_mrp_mps/views/mps_views.xml:3` | - |
-| Konfigurasi ▸ PLM ▸ Tipe ECO | `/odoo/action-clickerp_plm.action_eco_type` | active | Manajer Produksi, Administrator ClickERP | Baru | `addons/clickerp_plm/views/plm_views.xml:129` | - |
-| Konfigurasi ▸ PLM ▸ Tahap dan Persetujuan ECO | `/odoo/action-clickerp_plm.action_eco_stage` | active | Manajer Produksi, Administrator ClickERP | Baru | `addons/clickerp_plm/views/plm_views.xml:133` | - |
+| Konfigurasi ▸ PLM ▸ Tipe ECO | `/odoo/action-clickerp_plm.action_eco_type` | active | Manajer Produksi, Administrator ClickERP | Baru | `addons/clickerp_plm/views/plm_views.xml:133` | - |
+| Konfigurasi ▸ PLM ▸ Tahap dan Persetujuan ECO | `/odoo/action-clickerp_plm.action_eco_stage` | active | Manajer Produksi, Administrator ClickERP | Baru | `addons/clickerp_plm/views/plm_views.xml:137` | - |
 
 ### Mutu
 
@@ -555,14 +559,14 @@ Bekerja di layar modul lain atau di belakang layar.
 
 | Menu | Alamat | Status | Peran | Tombol utama | Sumber | Catatan |
 |---|---|---|---|---|---|---|
-| Persetujuan | `/odoo/action-clickerp_approvals.action_category_dashboard` | active | semua | Baru | `addons/clickerp_approvals/views/category_views.xml:95` | - |
-| Persetujuan Saya ▸ Permintaan Saya | `/odoo/action-clickerp_approvals.action_request_mine` | active | semua | Baru, Buka Rekaman, Kirim, Setujui, Tolak | `addons/clickerp_approvals/views/request_views.xml:139` | - |
+| Persetujuan | `/odoo/action-clickerp_approvals.action_category_dashboard` | active | semua | Baru | `addons/clickerp_approvals/views/category_views.xml:96` | - |
+| Persetujuan Saya ▸ Permintaan Saya | `/odoo/action-clickerp_approvals.action_request_mine` | active | semua | Baru, Buka Rekaman, Kirim, Setujui, Tolak | `addons/clickerp_approvals/views/request_views.xml:160` | - |
 | Persetujuan Saya ▸ Pengganti Penyetuju | `/odoo/action-clickerp_approvals.action_delegation` | active | semua | Baru, Batalkan | `addons/clickerp_approvals/views/delegation_views.xml:33` | - |
-| Manajer ▸ Persetujuan untuk Ditinjau | `/odoo/action-clickerp_approvals.action_request_review` | active | semua | Baru, Buka Rekaman, Kirim, Setujui, Tolak | `addons/clickerp_approvals/views/request_views.xml:139` | - |
-| Manajer ▸ Semua Persetujuan | `/odoo/action-clickerp_approvals.action_request_all` | active | Administrator ClickERP | Baru, Buka Rekaman, Kirim, Setujui, Tolak | `addons/clickerp_approvals/views/request_views.xml:139` | - |
-| Pelaporan ▸ Analisis | `/odoo/action-clickerp_approvals.action_request_report` | active | Administrator ClickERP | Buka Rekaman, Kirim, Setujui, Tolak, Delegasikan | `addons/clickerp_approvals/views/request_views.xml:28` | - |
-| Konfigurasi ▸ Kategori Persetujuan | `/odoo/action-clickerp_approvals.action_category` | active | Administrator ClickERP | Baru | `addons/clickerp_approvals/views/category_views.xml:80` | - |
-| Konfigurasi ▸ Gerbang Persetujuan | `/odoo/action-clickerp_approvals.action_gate` | partial | Administrator ClickERP | Baru | `addons/clickerp_approvals/views/category_views.xml:136` | Semua gerbang mati bawaan. |
+| Manajer ▸ Persetujuan untuk Ditinjau | `/odoo/action-clickerp_approvals.action_request_review` | active | semua | Baru, Buka Rekaman, Kirim, Setujui, Tolak | `addons/clickerp_approvals/views/request_views.xml:160` | - |
+| Manajer ▸ Semua Persetujuan | `/odoo/action-clickerp_approvals.action_request_all` | active | Administrator ClickERP | Baru, Buka Rekaman, Kirim, Setujui, Tolak | `addons/clickerp_approvals/views/request_views.xml:160` | - |
+| Pelaporan ▸ Analisis | `/odoo/action-clickerp_approvals.action_request_report` | active | Administrator ClickERP | Buka Rekaman, Kirim, Setujui, Tolak, Delegasikan | `addons/clickerp_approvals/views/request_views.xml:46` | - |
+| Konfigurasi ▸ Kategori Persetujuan | `/odoo/action-clickerp_approvals.action_category` | active | Administrator ClickERP | Baru | `addons/clickerp_approvals/views/category_views.xml:81` | - |
+| Konfigurasi ▸ Gerbang Persetujuan | `/odoo/action-clickerp_approvals.action_gate` | partial | Administrator ClickERP | Baru | `addons/clickerp_approvals/views/category_views.xml:137` | Semua gerbang mati bawaan. |
 
 ### Dokumen
 
@@ -1055,7 +1059,7 @@ Bekerja di layar modul lain atau di belakang layar.
 | ClickERP ▸ Uang Masuk & Pengembalian | `/odoo/action-clickerp_money_control.action_setup_open` | active | Administrator ClickERP | - | `addons/clickerp_roles/views/settings_menu.xml:20` | Aksi server: tujuannya ditentukan saat diklik. |
 | ClickERP ▸ Pengguna & Peran | `/odoo/users` | active | Administrator ClickERP | Baru, Mengirim Email undangan, Buat karyawan | `odoo/odoo/addons/base/views/res_users_views.xml:253` | - |
 | ClickERP ▸ AI | `/odoo/action-clickerp_ai.action_ai_settings` | active | Administrator ClickERP | Baru, Simpan | `addons/clickerp_ai/views/ai_views.xml:127` | - |
-| ClickERP ▸ Gerbang Persetujuan | `/odoo/action-clickerp_approvals.action_gate` | active | Administrator ClickERP | Baru | `addons/clickerp_approvals/views/category_views.xml:136` | - |
+| ClickERP ▸ Gerbang Persetujuan | `/odoo/action-clickerp_approvals.action_gate` | active | Administrator ClickERP | Baru | `addons/clickerp_approvals/views/category_views.xml:137` | - |
 | ClickERP ▸ Dokumen | `/odoo/action-clickerp_documents.action_settings` | active | Administrator ClickERP | Baru | `addons/clickerp_documents/views/folder_views.xml:127` | - |
 | ClickERP ▸ Sentralisasi File | `/odoo/action-clickerp_documents.action_central` | active | Administrator ClickERP | Baru | `addons/clickerp_documents/views/central_views.xml:3` | - |
 | ClickERP ▸ Planning | `/odoo/action-clickerp_planning.action_settings` | active | Administrator ClickERP | Baru | `addons/clickerp_planning/views/config_views.xml:40` | - |

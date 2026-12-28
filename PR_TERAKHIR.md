@@ -1,3 +1,32 @@
+# PR_TERAKHIR — Pasokan Pesanan, tahap 1
+
+- **Modul baru `clickerp_order_supply`.** Memakai kaitan stok bawaan antara penerimaan dan pengiriman (`move_dest_ids`); tidak ada tabel kaitan, gerakan stok, atau jurnal sendiri. Rancangannya di [docs/rancangan/pasokan-pesanan.md](docs/rancangan/pasokan-pesanan.md).
+- **Sales:** kolom **Pasokan** di pesanan dan halaman **Barang Pesanan**. Kolomnya hanya ditulis sistem.
+- **Pembelian:** **Kebutuhan Pesanan**, **Stok Sudah Ada**, kolom **Untuk Pesanan**, dan tombol **Atur Alokasi** di PO.
+- **Pengaman:** membatalkan PO, penerimaan, atau sisanya tidak membatalkan pengiriman pelanggan. Jumlah pesanan atau PO yang berubah melepas lalu mengaitkan ulang, juga setelah barangnya datang atau terkirim sebagian.
+- **Hak akses yang berubah:** alokasi hanya untuk Pembelian. Gudang dan Direktur melihat saja; sales ditolak. Gudang bisa diizinkan lewat pengaturan.
+- **Hasil tes:** 1.232 dari 1.233 tes modul ini, `clickerp_roles`, dan modul yang bersinggungan lulus di database baru. Yang gagal `test_11_old_payment_does_not_confirm`, karena database ujinya tanpa metode pembayaran. Di salinan data simulasi, nilai stok dan jurnal sama persis sebelum dan sesudah 138 kaitan dibuat.
+- **Dicoba di layar** dengan salinan data simulasi dan akun Staf Penjualan, Staf Pembelian, Staf Gudang, Direktur, dan Administrator, termasuk lebar layar ponsel.
+- **Tinjauan terpisah** menemukan empat masalah kritis dan tujuh penting. Semuanya diperbaiki, masing-masing dengan tes di `tests/test_review.py`.
+- **Dua pembeli yang mengklik bersamaan** diuji dengan dua koneksi: hanya satu PO terbentuk.
+- **Belum diuji:** data nyata di luar simulasi.
+- **Pemasangan:** cadangkan database, lalu `-i clickerp_order_supply -u clickerp_help`, mulai ulang server, dan jalankan **Kaitkan PO Berjalan** sekali.
+
+# PR_TERAKHIR — Tujuh celah kendali
+
+- **Tutup buku (`clickerp_account_closing`).** Penguncian tahunan mengulang pemeriksaannya. Entri penutup atau entri lain yang masih draf menahannya. Tanpa entri penutup, jendela konfirmasi tampil lebih dulu.
+- **Persetujuan (`clickerp_approvals`).** **Tolak** membuka jendela alasan. Pengajuan diskon, harga, dan syarat khusus tetap memakai **Catatan Keputusan**-nya. Perubahan gerbang dan daftar penyetuju dicatat di riwayat **Kategori Persetujuan**, dan para penyetujunya dikabari.
+- **Kendali penjualan (`clickerp_sale_control`).** Perubahan termin dan DP standar pelanggan masuk riwayat kontaknya.
+- **Perubahan resep (`clickerp_plm`).** Pilihan penyetuju hanya berisi orang yang bisa membuka ECO. Peringatan tampil bila semua yang ditunjuk kehilangan haknya.
+- **Hitung stok (`clickerp_barcode`).** Penghitung dan waktunya tercatat di barisnya, dan namanya di riwayat stok. Staf hanya bisa membuang hitungannya sendiri; manajer gudang dan Administrator Barcode bisa semuanya.
+- **Retur (`clickerp_return_claim`).** **Retur ke Pemasok** mengambil barang yang dikarantina saat kembali dari pelanggan. Kekurangannya diambil dari stok.
+- **Perilaku yang berubah:** `action_refuse` tanpa alasan membuka jendela dan tidak menolak. Kode yang memanggilnya perlu mengirim alasan.
+- **Hak akses tidak berubah,** kecuali pembatasan **Buang** di atas.
+- **Hasil tes:** 1.457 dari 1.459 tes lulus setelah digabung dengan master terbaru. Dua yang gagal sudah ada sebelumnya: `test_reminder_when_nobody_answers` (hanya gagal antara 00.00 dan 07.00 WIB) dan `test_11_old_payment_does_not_confirm` (database uji tanpa metode pembayaran). Belum dicoba dengan data nyata di luar simulasi.
+- **Dicoba di layar** dengan salinan data simulasi: penolakan, gerbang, tutup buku, tahap ECO, hitung stok, dan retur ke pemasok, masing-masing dengan akun perannya.
+- **Belum diuji:** pemindai barcode sungguhan, dan pengiriman kabar lewat email.
+- **Pemasangan:** cadangkan database, lalu `-u clickerp_account_closing,clickerp_approvals,clickerp_barcode,clickerp_plm,clickerp_return_claim,clickerp_roles,clickerp_sale_control,clickerp_help`, dan mulai ulang server.
+
 # PR_TERAKHIR — Perbaikan harian
 
 - **Perbaikan alat (`clickerp_helpdesk_repair`).** Tombol **Minta Penawaran** untuk yang tidak berhak menjual. Drafnya masuk ke sales pelanggan; bila belum ada, ke Admin Penjualan. Sebelum disetujui, isinya mengikuti perbaikan. Sesudahnya pesanan dibiarkan, dan sales mendapat aktivitas berisi selisihnya.

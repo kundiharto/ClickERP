@@ -122,8 +122,8 @@ Dari mutasi bank sampai penutupan tahun buku. Semua menu berada di aplikasi **Pe
 
 1. Klik **Baru**, lalu **Tinjau** agar sistem memeriksa hal yang sering terlewat.
 2. Perbaiki temuan, lalu klik **Periksa Ulang**.
-3. Klik **Validasi**, lalu **Buat Entri Penutup** bila dipakai.
-4. Klik **Kunci Tahun Buku**.
+3. Klik **Validasi**. Bila memakai entri penutup, klik **Buat Entri Penutup** lalu posting.
+4. Klik **Kunci Tahun Buku**. Pemeriksaannya diulang, dan tahun tidak terkunci selama entri penutup atau entri lain di tahun itu masih draf. Tanpa entri penutup, jendelanya menyebut hal itu dulu dan pilihannya tercatat di riwayat.
 
 **Menutup bulan**
 

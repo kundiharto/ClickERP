@@ -3,9 +3,9 @@
 | | |
 |---|---|
 | **Dikerjakan oleh** | Manajer atau Direktur yang akan berhalangan |
-| **Dibantu oleh** | Rekan yang menggantikan, dan Administrator (membuka izinnya di kategori) |
+| **Dibantu oleh** | Rekan yang menggantikan |
 | **Dipakai saat** | Anda akan cuti, sakit, atau bepergian tanpa bisa membuka aplikasi |
-| **Yang harus sudah ada** | Kategori persetujuannya mengizinkan pengalihan |
+| **Yang harus sudah ada** | Nama rekan yang setara dan tanggal Anda pergi |
 | **Hasil akhir** | Tidak ada permintaan yang menunggu orang yang sedang tidak ada |
 
 ## 2. Skenario Lapangan
@@ -16,26 +16,27 @@ Staf Pembelian menelepon berkali-kali. Akhirnya barang dipesan tanpa persetujuan
 
 ## 3. Latihan Langsung di Data Sandbox 2026
 
-1. Buka **Persetujuan ▸ Manajer ▸ Persetujuan untuk Ditinjau**.
-2. Buka satu permintaan dan baca daftar penyetujunya. Sebagian permintaan punya lebih dari satu, jadi salah satunya bisa memutuskan.
-3. Periksa apakah tombol **Delegasikan** tampil. Bila tidak, kategorinya belum mengizinkan pengalihan.
+1. Buka **Persetujuan ▸ Persetujuan Saya ▸ Pengganti Penyetuju**.
+2. Klik **Baru** dan lihat isiannya: **Pengganti**, **Berlaku**, dan **Alasan**.
+3. Tutup tanpa menyimpan.
 
 ## 4. Langkah Penyelesaian & Titik Estafet
 
-1. Seminggu sebelum berangkat, minta Administrator mencentang **Boleh Didelegasikan** pada kategori yang biasa Anda putuskan.
-2. Buka **Persetujuan untuk Ditinjau** dan putuskan sendiri sebanyak mungkin. Yang dialihkan sebaiknya hanya sisanya.
-3. Buka permintaan yang belum bisa Anda putuskan, lalu klik **Delegasikan**.
-4. Pilih **Pengganti** yang setara dan memahami urusannya, lalu tulis **Alasan**, misalnya "Cuti 5–18 Januari".
-5. Ulangi untuk permintaan lain. Pengalihan berlaku untuk satu permintaan, bukan untuk satu masa cuti.
-6. Untuk permintaan yang datang selama Anda pergi, minta Administrator menambahkan rekan itu sebagai penyetuju di kategorinya, lalu melepasnya setelah Anda kembali.
+1. Buka **Persetujuan untuk Ditinjau** dan putuskan sendiri sebanyak mungkin sebelum berangkat.
+2. **Bila Anda mengajukan cuti:** pilih rekan setara di **Pengganti Persetujuan** pada formulir cutinya. Bila dikosongkan, atasan Anda yang menggantikan. Penggantian mulai sendiri setelah cutinya disetujui.
+3. **Bila pergi tanpa pengajuan cuti,** misalnya dinas luar: buka **Pengganti Penyetuju**, klik **Baru**, pilih **Pengganti**, isi tanggal **Berlaku** dan **Alasan**, lalu simpan.
+4. Untuk satu permintaan saja, buka permintaannya lalu klik **Delegasikan**. Tombolnya hanya ada pada kategori yang mengizinkan.
+5. Pulang lebih cepat? Buka penggantiannya, lalu klik **Batalkan**.
 
-> **Estafet ke rekan pengganti:** ceritakan yang sudah Anda ketahui, terutama batas harga dan pemasok yang perlu diwaspadai. Permintaannya langsung muncul di **Persetujuan untuk Ditinjau** miliknya.
+> **Estafet ke rekan pengganti:** ceritakan yang sudah Anda ketahui, terutama batas harga dan pemasok yang perlu diwaspadai. Selama masa itu, permintaannya muncul di **Persetujuan untuk Ditinjau** miliknya.
 
 > **Estafet ke Staf Pembelian dan Keuangan:** beri tahu siapa yang memutuskan selama Anda pergi, supaya tidak ada yang menunggu di tempat yang salah.
 
 ## 5. Aturan & Guardrail di Balik Layar
 
-- **Anda melepas keputusannya.** Setelah dialihkan, Anda tidak bisa lagi menyetujui permintaan itu.
+- **Berlaku untuk seluruh masanya.** Permintaan yang sudah menunggu dan yang baru datang diteruskan ke pengganti, lalu kembali ke Anda setelah tanggalnya lewat.
+- **Pengganti tidak mendapat hak akses tambahan.** Ia hanya memutuskan permintaan yang seharusnya menunggu Anda.
+- **Kategori tertentu bisa tetap menunggu orangnya.** Administrator mematikan **Diganti Saat Berhalangan** di kategorinya.
 - **Nama Anda tetap tercatat.** Baris penyetuju menulis pengganti itu mewakili siapa, dan alasannya masuk ke riwayat.
 - **Pengaju tidak bisa menjadi pengganti.** Orang tidak boleh menyetujui permintaannya sendiri.
 - **Sistem tidak memeriksa jabatan pengganti.** Memilih orang yang berwenang adalah tanggung jawab Anda.
@@ -44,16 +45,16 @@ Staf Pembelian menelepon berkali-kali. Akhirnya barang dipesan tanpa persetujuan
 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
-| Tombol **Delegasikan** tidak ada | Kategorinya belum mengizinkan pengalihan, atau keputusannya bukan giliran Anda | Minta Administrator mencentang **Boleh Didelegasikan** |
-| Permintaan baru tetap masuk ke Anda | Pengalihan hanya berlaku untuk satu permintaan | Tambahkan rekan Anda di kategorinya selama Anda pergi |
+| Permintaan tetap menunggu Anda | Cutinya belum disetujui, tanggalnya belum mulai, atau kategorinya harus menunggu orangnya | Periksa statusnya di **Pengganti Penyetuju** |
+| Cuti disetujui, tetapi penggantinya tidak terpasang | Orang yang dipilih tidak punya akses, atau ia sendiri sedang digantikan | Baca alasannya di riwayat pengajuan cuti, lalu buat sendiri di **Pengganti Penyetuju** |
 | Rekan yang dipilih ditolak | Ia pengajunya, atau sudah menjadi penyetuju permintaan itu | Pilih orang lain. Bila ia sudah menjadi penyetuju, ia bisa langsung memutuskan |
-| Sudah terlanjur berangkat | Tidak ada yang dialihkan | Buka ClickERP dari ponsel dan alihkan dari sana |
-| Salah memilih pengganti | Namanya mirip | Minta orang itu mengklik **Delegasikan** ke orang yang benar |
+| Sudah terlanjur berangkat | Belum menunjuk pengganti | Buka **Pengganti Penyetuju** dari ponsel. Manajer Persetujuan juga bisa mengisinya untuk Anda |
+| Salah memilih pengganti | Namanya mirip | Klik **Batalkan** di penggantian itu, lalu buat yang benar |
 | Urusannya cuti karyawan, bukan pembelian | Cuti diputuskan di aplikasi Cuti | Lihat [Memutuskan pengajuan cuti sebelum hari mulainya](/help/HRG-L1-02) |
 
 ## 7. Checklist Selesai dengan Benar
 
 - [ ] **Persetujuan untuk Ditinjau** milik Anda kosong sebelum berangkat.
-- [ ] Setiap pengalihan punya alasan dan tanggal.
+- [ ] Penggantiannya berstatus **Terjadwal** atau **Berlaku** dengan tanggal yang benar.
 - [ ] Pembelian dan Keuangan tahu siapa yang memutuskan.
-- [ ] Setelah kembali, penyetuju tambahan di kategorinya sudah dilepas.
+- [ ] Setelah kembali, penggantiannya berstatus **Selesai**.

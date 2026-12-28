@@ -79,6 +79,7 @@ Labanya berubah, dan tidak ada yang tahu angka mana yang benar saat SPT Tahunan 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
 | Tombol **Validasi** tidak tampak | Peran Anda bukan Administrator Akuntansi | Serahkan ke Manajer Keuangan |
+| **Kunci Tahun Buku** ditolak | Entri penutup atau entri lain di tahun itu masih draf | Posting atau hapus entrinya, lalu kunci lagi |
 | Laba tahun lalu masih tampil sebagai laba berjalan | Entri penutupnya masih draf | Buka entrinya dan posting |
 | Auditor meminta koreksi setelah dikunci | Ada yang ditemukan belakangan | Manajer Keuangan mengklik **Buka Kembali**, mencatat koreksinya, lalu mengunci lagi |
 | Stok akhir tahun belum dihitung | Opname terlambat | Selesaikan opnamenya sebelum **Validasi**, karena nilainya ikut masuk laporan |

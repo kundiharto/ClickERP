@@ -27,7 +27,7 @@ required_permissions: [base.group_user]
 visibility: management_only
 status: verified
 sandbox_anchor: "Gerbang untuk Order Pembelian di Persetujuan ▸ Konfigurasi ▸ Gerbang Persetujuan."
-last_verified_at: "2026-12-27"
+last_verified_at: "2026-12-28"
 friction_level: high_friction
 current_step_count: 6
 automation_potential: partial
@@ -80,7 +80,7 @@ Order bernilai besar sudah dikirim ke pemasok saat Direksi baru mendengarnya. Me
 - **Mata uang asing dihitung ke rupiah lebih dulu.**
 - **Nilai yang naik sebelum dikonfirmasi membatalkan persetujuannya.** Order itu perlu diajukan lagi. Nilai yang turun tetap sah.
 - **Pengaju tidak bisa menyetujui permintaannya sendiri**, walaupun namanya ada di daftar penyetuju.
-- **Batas dan penyetujunya hanya bisa diubah Administrator.**
+- **Batas dan penyetujunya hanya bisa diubah Administrator.** Nilai lama, nilai baru, dan pengubahnya tercatat di riwayat **Kategori Persetujuan**, dan para penyetujunya dikabari.
 
 ## 6. Jebakan Umum & Rencana Darurat (Fallback)
 
@@ -91,7 +91,7 @@ Order bernilai besar sudah dikirim ke pemasok saat Direksi baru mendengarnya. Me
 | Order kecil tiba-tiba perlu persetujuan | Digabung dengan order lain ke pemasok yang sama | Baca keterangan kuning di ordernya; order lainnya disebut di sana |
 | Pembelian tidak bisa menaikkan harga order yang sudah dikonfirmasi | Nilai barunya belum disetujui | Pembelian mengklik **Ajukan Kenaikan**. Order diubah setelah disetujui |
 | Hampir semua order perlu persetujuan | Batasnya terlalu rendah, atau jumlah harinya terlalu panjang | Naikkan batasnya atau perpendek harinya. Persetujuan yang terlalu sering biasanya tidak dibaca lagi |
-| Tidak ada yang tahu kapan batasnya diubah | Gerbang tidak menyimpan riwayat perubahan | Catat tanggal, nilai lama, dan nilai barunya di keputusan Direksi |
+| Tidak ada yang tahu kapan batasnya diubah | Riwayatnya ada di kategorinya, bukan di daftar gerbang | Buka **Kategori Persetujuan** yang dipakai gerbang itu, lalu baca riwayatnya. Perubahan sebelum 28 Desember 2026 tidak tercatat |
 
 ## 7. Checklist Selesai dengan Benar
 

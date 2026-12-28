@@ -23,7 +23,7 @@ required_permissions: [mrp.group_mrp_user, clickerp_quality.group_quality_user, 
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Produk rakitan yang punya resep dan satu order produksi yang belum selesai."
-last_verified_at: "2026-12-27"
+last_verified_at: "2026-12-28"
 friction_level: moderate
 current_step_count: 7
 automation_potential: partial
@@ -97,7 +97,7 @@ Operator bingung karena bahan di meja berbeda dengan daftar terbaru. Pembelian j
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
 | "Anda tidak termasuk penyetuju" | Persetujuannya ditunjuk ke orang lain | Hubungi nama yang tertera di aktivitas ECO |
-| Penyetuju yang ditunjuk ditolak karena tidak punya akses | Ia hanya berperan Direktur, tanpa hak Manufaktur | Minta Administrator memberi hak Manufaktur, atau tunjuk penyetuju teknik yang sudah memilikinya |
+| ECO menampilkan peringatan bahwa penyetujunya tidak punya hak Manufaktur | Perannya berubah setelah ia ditunjuk | Minta Administrator memberi hak Manufaktur, atau ganti penyetujunya di **Konfigurasi ▸ PLM** sebelum ECO sampai di tahap itu |
 | "ECO belum dapat diterapkan" | Tahap atau persetujuannya belum selesai | Lihat persetujuan yang masih tertunda di ECO itu |
 | Komponen lama habis sebelum order lama selesai | Ordernya diputuskan **Lanjut resep lama** | Batalkan yang belum mulai, lalu buat ulang supaya memakai resep baru |
 | Ada order baru setelah semuanya diputuskan | Daftarnya diperiksa lagi saat ECO diterapkan | Putuskan baris barunya di jendela yang tampil |

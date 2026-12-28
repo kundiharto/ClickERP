@@ -27,13 +27,14 @@ Cukup sampai di sana. **Setujui** dan **Tolak** langsung berlaku pada dokumennya
 2. Klik **Putuskan** pada baris paling atas.
 3. Klik **Buka Rekaman** dan periksa isinya: pihaknya, nilainya, dan alasannya.
 4. Kembali ke permintaannya, lalu klik **Setujui** atau **Tolak**.
-5. Bila menolak, tulis alasannya. Pada pengajuan diskon, isi **Catatan Keputusan** dulu. Pada permintaan lain, buka **Pesan** di tepi kanan halamannya, lalu klik **Kirim pesan**.
+5. Bila menolak, pilih atau tulis alasannya di jendela yang tampil, lalu klik **Tolak**. Pada pengajuan diskon dan syarat khusus, isi **Catatan Keputusan** dulu.
 
 > **Estafet ke Pengaju:** setelah disetujui, pengaju melanjutkan dokumennya sendiri. Pada order pembelian, tombol **Konfirmasi Order** baru bisa dipakai setelah keputusan Anda.
 
 ## 5. Aturan & Guardrail di Balik Layar
 
 - **Satu penolakan menolak seluruh permintaan**, walaupun penyetuju lain sudah setuju.
+- **Penolakan tanpa alasan tidak tersimpan.** Alasannya dikirim ke pengaju dan tertulis di atas permintaannya.
 - **Permintaan yang menunggu orang yang sudah keluar naik ke atasannya.** Karena itu permintaan orang lain bisa muncul di daftar Anda, dengan alasannya tertulis di riwayat.
 - **Permintaan Anda sendiri diputuskan atasan Anda** bila ia juga penyetujunya. Bila tidak ada, Anda memutuskan sendiri dan riwayatnya menandainya.
 - **Isi dokumen yang berubah setelah disetujui perlu disetujui lagi.** Persetujuan lama tidak terbawa ke nilai yang baru.

@@ -138,7 +138,7 @@ Merencanakan, mengerjakan, dan mengawasi produksi. Untuk pemindaian stok, lihat 
 
 Perubahan tidak diterapkan sebelum semuanya diputuskan, termasuk yang berjadwal. Keputusan, hasil, dan nama pemutusnya tersimpan di tab **Order Terdampak** dan riwayat ECO. Pengusul tidak bisa menyetujui ECO-nya sendiri selama ada penyetuju lain.
 
-Tahap yang punya persetujuan wajib tidak bisa dilewati. ECO yang dimundurkan, atau dibatalkan lalu dikembalikan ke draf, harus disetujui ulang. Bila penyetujunya tidak ditentukan di **Konfigurasi ▸ PLM**, semua Manajer Manufaktur dikabari dan satu keputusan sudah cukup.
+Tahap yang punya persetujuan wajib tidak bisa dilewati. ECO yang dimundurkan, atau dibatalkan lalu dikembalikan ke draf, harus disetujui ulang. Bila penyetujunya tidak ditentukan di **Konfigurasi ▸ PLM**, semua Manajer Manufaktur dikabari dan satu keputusan sudah cukup. Yang bisa dipilih hanya orang yang punya hak membuka ECO. Bila haknya dicabut kemudian, ECO menyebutkannya sejak masih draf.
 
 **Kemampuan**
 
@@ -178,7 +178,7 @@ Berlaku untuk pemeriksaan yang ditandai **Wajib**. Pemeriksaan yang tidak wajib 
 
 - **Lepas walau gagal** hanya bisa dilakukan Manajer Mutu, dan alasannya wajib ditulis. Barang yang sudah di karantina dilepas dari Peringatan Mutu lewat **Lepas dari Karantina**.
 - **Lokasi karantina** dibuat sendiri untuk tiap gudang saat pertama kali dipakai. Lokasi lain bisa dipilih di pengaturan gudang, asalkan di luar gudang itu. Lokasi karantina buatan sendiri yang berada di dalam stok tetap terhitung siap jual, jadi pindahkan isinya.
-- **Mengembalikan ke pemasok:** buka penerimaannya, klik **Retur**, isi jumlahnya, lalu validasi. Yang di karantina diambil lebih dulu, sisanya dari stok. Tidak perlu dilepas dulu.
+- **Mengembalikan ke pemasok:** buka penerimaannya, klik **Retur**, isi jumlahnya, lalu validasi. Yang di karantina diambil lebih dulu, sisanya dari stok. Tidak perlu dilepas dulu. Untuk barang yang masuk karantina saat kembali dari pelanggan, klik **Retur ke Pemasok** di halaman **Klaim** kasusnya.
 - **Membuangnya:** buka penerimaan atau order produksinya, klik tanda titik tiga di samping nomornya, lalu pilih **Pembuangan**. Aturannya sama. Jumlah yang keluar tercatat di Peringatan Mutu.
 
 ### Uji per nomor seri
@@ -240,5 +240,5 @@ Kasusnya menemukan sendiri pengiriman ke pelanggan dan penerimaan dari pemasokny
 **Batasan saat ini**
 
 - Sampel ditentukan dengan persentase. Tabel sampling baku dan SPC belum tersedia.
-- Karantina hanya dikenali dari dokumen tempat barangnya gagal. Barang yang dikarantina saat kembali dari pelanggan harus dilepas dulu sebelum diretur lewat penerimaan dari pemasok; langkahnya ada di [kasus alat cacat](../tutorials/end-to-end/E2E-L3-04.md). **Pembuangan** yang dibuat dari menu Inventaris mengambil dari stok utama.
+- Karantina hanya dikenali dari dokumen tempat barangnya gagal. Untuk barang yang dikarantina saat kembali dari pelanggan, tombol **Retur** di penerimaan pemasok mengambil dari stok utama; pakai **Retur ke Pemasok** di kasusnya, seperti di [kasus alat cacat](../tutorials/end-to-end/E2E-L3-04.md). **Pembuangan** yang dibuat dari menu Inventaris mengambil dari stok utama.
 - Produk sampingan produksi tidak ikut dikarantina.

@@ -501,3 +501,16 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - **Keuangan dan dokumen ✅** Order yang sudah ditagih penuh menunjuk tagihannya, dan lampiran lama bisa dikumpulkan.
 - **Kinerja dan akun ✅** Klarifikasi punya pemberitahuan, dan pesan undangan yang gagal menyebut cara menyalin tautannya.
 - **Pelajaran:** coba alurnya sampai akhir dengan peran yang mengerjakannya. Membuat penawarannya berhasil, tetapi menyelesaikan perbaikannya ternyata ditolak karena hak di dokumen lain. Pastikan juga modul yang diuji memang terpasang; tes modul yang tidak terpasang dilewati tanpa pesan.
+
+## 2026-12-28 — Tujuh celah kendali, branch `feat/tujuh-celah`
+
+- **Keuangan dan persetujuan ✅** Tahun buku tidak terkunci selama entri penutupnya draf. Penolakan beralasan, dan perubahan aturan persetujuan serta termin pelanggan tercatat.
+- **Gudang dan produksi ✅** Penghitung stok tercatat, barang karantina dari pelanggan langsung bisa diretur ke pemasok, dan penyetuju ECO dipilih dari yang berhak.
+- **Pelajaran:** cocokkan daftar perbaikan dengan kode sebelum menyarankannya; satu dari delapan butir ternyata sudah dibuat. Saringan `domain` pada kolom many2many ikut berlaku saat data dibaca, jadi pilihan yang tidak lagi memenuhi saringan hilang dari daftar. Untuk menyaring pilihan saja, tulis `domain` di tampilannya.
+
+## 2026-12-28 — Pasokan Pesanan tahap 1, branch `feat/pasokan-pesanan`
+
+- **Status per barang ✅** Dihitung bersama perkiraan barang lengkap yang sudah ada, dari stok yang disisihkan, PO, dan perkiraan stok.
+- **Kebutuhan Pesanan dan kaitan otomatis ✅** Kaitannya terbentuk sejak PO masih draf, supaya barang yang sama tidak dipesan dua kali.
+- **Berikutnya:** tahap 2, packing list untuk Pembelian.
+- **Pelajaran:** coba fitur bawaan sampai pembatalannya sebelum dipakai. Alokasi bawaan ikut membatalkan pengiriman pelanggan saat PO-nya dibatalkan. Pelepasan alokasi bawaan juga mengubah jumlah kiriman setelah barang datang sebagian, jadi modul ini melepasnya sendiri. Uji juga dengan cache kosong: pesan untuk daftar yang sudah basi baru terlihat saat dicoba dengan dua koneksi.

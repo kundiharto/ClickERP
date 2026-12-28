@@ -1,0 +1,11 @@
+id,name,model_id,group_id/id,operation,domain
+access_supply_need_buyer,supply.need.buyer,clickerp.supply.need,purchase.group_purchase_user,r,
+access_supply_need_director,supply.need.director,clickerp.supply.need,clickerp_roles.role_director,r,
+access_supply_need_company,supply.need.company,clickerp.supply.need,,crud,"[('company_id', 'in', company_ids)]"
+access_supply_release_buyer,supply.release.buyer,clickerp.supply.release,purchase.group_purchase_user,r,
+access_supply_release_director,supply.release.director,clickerp.supply.release,clickerp_roles.role_director,r,
+access_supply_release_company,supply.release.company,clickerp.supply.release,,crud,"[('company_id', 'in', company_ids)]"
+access_supply_vendor,supply.vendor,clickerp.supply.vendor,purchase.group_purchase_user,crud,"[('create_uid', '=', user.id)]"
+access_supply_vendor_line,supply.vendor.line,clickerp.supply.vendor.line,purchase.group_purchase_user,crud,"[('create_uid', '=', user.id)]"
+access_supply_backfill,supply.backfill,clickerp.supply.backfill,clickerp_roles.role_admin,crud,"[('create_uid', '=', user.id)]"
+access_supply_backfill_line,supply.backfill.line,clickerp.supply.backfill.line,clickerp_roles.role_admin,crud,"[('create_uid', '=', user.id)]"

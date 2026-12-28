@@ -28,7 +28,7 @@ required_permissions: [clickerp_sale_control.group_terms_approver, sales_team.gr
 visibility: management_only
 status: verified
 sandbox_anchor: "Di Rekomendasi, pilih Tim saya lalu cari kata menunggak."
-last_verified_at: "2026-12-27"
+last_verified_at: "2026-12-28"
 friction_level: moderate
 current_step_count: 5
 automation_potential: full_with_permission

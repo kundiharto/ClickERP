@@ -11,6 +11,7 @@ Mengelola hubungan pelanggan setelah kontak pertama: langganan, kampanye, tiket,
 | [Penawaran](#penawaran) | Surat penawaran bermerek perusahaan dengan identitas salesperson. |
 | [Kendali Penjualan](#kendali-penjualan) | Termin, uang muka, dan minimum pesanan di luar standar menunggu persetujuan. |
 | [Konfirmasi Order](#konfirmasi-order) | Data pesanan dicocokkan dan disetujui pelanggan sebelum pesanan dikonfirmasi. |
+| [Pasokan Pesanan](#pasokan-pesanan) | Status tiap barang di pesanan, dan PO yang dibuat langsung dari kebutuhannya. |
 | [Cocokkan PO](#cocokkan-po-pelanggan) | PO pelanggan dibandingkan dengan penawaran sebelum pesanan dikonfirmasi. |
 | [Laporan Penjualan](#laporan-penjualan) | Target, hasil per sales, dan laporan bulanan dari dokumen yang sudah ada. |
 | [Langganan](#langganan) | Penjualan berulang dengan penagihan otomatis. |
@@ -102,7 +103,7 @@ Mengelola hubungan pelanggan setelah kontak pertama: langganan, kampanye, tiket,
 | Barang pesanan baru tersedia sesudah jadwal kirimnya | Sales pemiliknya mendapat saran di **Insights** berisi tanggal lama, tanggal baru, dan nama barangnya, beserta draf pesan untuk pelanggan. Atasannya ikut dikabari; bila atasannya belum diisi di data karyawan, pemimpin tim penjualannya |
 | Modal naik saat penawarannya masih terbuka: harga di kutipan pemasok, biaya mendarat, atau kurs | Sales pemiliknya melihat pita kuning di penawaran dan mendapat saran untuk meninjau harganya |
 
-- **Kolom Perkiraan Lengkap** di daftar pesanan menampilkan kapan semua barangnya tersedia: tanggal, **Siap**, atau **Belum dipesan**. Saringan **Barang Mundur** mengumpulkan yang melewati jadwal kirim dan yang belum datang padahal tanggalnya sudah lewat.
+- **Kolom Perkiraan Lengkap** di daftar pesanan menampilkan kapan semua barangnya tersedia: tanggal, **Siap**, **Disiapkan Pembelian**, atau **Belum dipesan**. Saringan **Barang Mundur** mengumpulkan yang melewati jadwal kirim dan yang belum datang padahal tanggalnya sudah lewat.
 - Satu saran untuk setiap perubahan. Tanggal yang mundur lagi, atau harga yang naik lagi, memunculkan saran baru.
 - Saran barang mundur selesai setelah pelanggan dikirimi pesan dari pesanan itu, atau **Janji Pengiriman** diperbarui. Pesannya tetap Anda yang mengirim.
 - Tanda modal naik hilang setelah harganya diubah atau **Harga Tetap** diklik. Pesanan yang sudah dikonfirmasi tidak ikut ditandai.
@@ -238,7 +239,7 @@ Penawaran baru langsung terisi termin dan DP standar, jadi penawaran biasa tidak
 - Termin seperti "30% sekarang, sisanya 60 hari" dibaca sebagai DP 30%.
 - Minimum dihitung per varian. Satuan jual dikonversi, dan baris dengan produk yang sama dijumlahkan.
 - Pemeriksaan berlaku untuk penawaran dari formulir, Inquiry, impor, dan AI. Pelanggan yang mengurangi produk opsional di portal juga tidak dapat menyetujui jumlah di bawah minimum.
-- Setelah ada penyetuju, hanya mereka yang dapat mengubah termin dan DP standar pelanggan.
+- Setelah ada penyetuju, hanya mereka yang dapat mengubah termin dan DP standar pelanggan. Nilai lama, nilai baru, dan pengubahnya tercatat di riwayat kontaknya.
 - Penawaran yang sudah terkirim tidak dinilai ulang ketika standarnya berubah.
 - Penahan karena tunggakan lepas sendiri begitu tagihannya dibayar, dan pengajuan yang masih menunggu ikut ditutup. Pembayaran yang belum dipasangkan ke faktur sudah dihitung.
 - Sales hanya melihat bahwa pelanggannya menunggak. Nilainya tampil untuk penyetuju.
@@ -315,6 +316,68 @@ Ekspedisi yang disetujui pelanggan tampil di pengiriman dan surat jalan. Gudang 
 - Tautan portal baru ikut terkirim setelah ClickERP punya alamat publik. Sebelum itu, pesannya tetap lengkap tanpa tautan.
 - Belum dicoba dengan nomor WhatsApp dan server email sungguhan.
 - Pesanan yang dikonfirmasi sistem, misalnya dari langganan atau toko online, tidak ditahan.
+
+## Pasokan Pesanan
+
+`clickerp_order_supply` — Status tiap barang di pesanan pelanggan, dan PO yang dibuat langsung dari kebutuhannya.
+
+**Letak:** Penjualan ▸ Order ▸ Barang Pesanan · Pembelian ▸ Order ▸ Kebutuhan Pesanan · Pembelian ▸ Order ▸ Stok Sudah Ada · Pembelian ▸ Konfigurasi ▸ Kaitkan PO Berjalan
+
+**Yang dilihat sales**
+
+Kolom **Pasokan** di pesanan menyebut keadaan setiap barang, misalnya "4 siap, 6 dipesan · tiba 8 Jan".
+
+| Status | Artinya |
+|---|---|
+| Belum diproses | Belum ada stok maupun PO |
+| Disiapkan Pembelian | PO-nya masih draf atau menunggu persetujuan |
+| Dipesan | PO sudah dikonfirmasi |
+| Menunggu stok masuk | Cukup dari barang yang akan datang, tetapi belum disisihkan untuk pesanan ini |
+| Diproduksi | Dibuat sendiri |
+| Siap dikirim | Sudah ada di gudang untuk pesanan ini |
+| Terkirim | Sudah keluar. Bila sisanya tidak dikirim, tertulis misalnya "6 dari 10 terkirim" |
+
+**Cara memakai (Pembelian)**
+
+1. Buka **Kebutuhan Pesanan** dan centang barangnya.
+2. Klik **Buat Permintaan Pembelian**. Sistem membuat satu draf per pemasok, dan barang yang sama digabung menjadi satu baris. Barang tanpa pemasok ditanyakan dulu.
+3. Periksa draf itu, lalu konfirmasi seperti biasa. Kolom **Untuk Pesanan** menyebut pesanan yang dilayani tiap barisnya.
+4. Pembagiannya perlu diubah? Klik **Atur Alokasi** di PO.
+5. Buka **Stok Sudah Ada** untuk pesanan yang masih menunggu PO, padahal stok lain sudah cukup. Klik **Ambil dari Stok** supaya bisa dikirim sekarang.
+
+**Setelah dipasang, sekali saja:** Administrator membuka **Kaitkan PO Berjalan**, memeriksa usulannya, lalu mengklik **Kaitkan**. Usulannya berasal dari PO yang barangnya belum datang dan menyebut nomor pesanan.
+
+**Yang perlu diketahui**
+
+- PO yang diketik sendiri ikut terkait sejak draf, asal nomor pesanannya ada di **Dokumen Sumber**. Beberapa nomor dipisahkan dengan koma.
+- Bila barangnya kurang atau datang sebagian, kiriman bertanda mendesak didahulukan, lalu yang jadwal kirimnya terdekat.
+- PO yang dibatalkan tidak membatalkan pengiriman pelanggan. Barangnya kembali ke **Kebutuhan Pesanan**. Bila PO-nya sudah dikonfirmasi, pembelinya juga mendapat tugas untuk memesan ulang.
+- Mengubah jumlah pesanan atau PO menyesuaikan pembagiannya. Pesanan yang batal melepaskan barangnya menjadi stok biasa, dan pembelinya dikabari.
+- PO hanya terkait ke pesanan yang dikirim dari gudang tujuannya.
+- Nama pemasok, nomor PO, dan harga beli tidak tampil ke sales. Harga jual tidak tampil di daftar Pembelian.
+
+| Peran | Status per barang | Kebutuhan Pesanan | Atur Alokasi |
+|---|---|---|---|
+| Staf, Admin, dan Manajer Penjualan | Lihat | – | – |
+| Staf Pembelian, Manajer Pembelian & Gudang | – | Kerjakan | Kerjakan |
+| Staf Gudang | Lihat, di pesanannya | – | Lihat |
+| Direktur | Lihat | Lihat | Lihat |
+
+**Pengaturan** di Pembelian ▸ Konfigurasi ▸ Pengaturan, bagian **Pasokan Pesanan**
+
+| Pengaturan | Bawaan |
+|---|---|
+| Kaitkan PO dengan Pesanan di Dokumen Sumber | Menyala |
+| Kaitkan ke Pesanan yang Menunggu, untuk PO tanpa Dokumen Sumber | Mati |
+| Lepaskan Kaitan Bila Stok Sudah Cukup | Mati |
+| Gudang Mengatur Alokasi | Mati |
+
+**Batasan saat ini**
+
+- Belum ada packing list, jadi barang yang sudah berangkat dari pemasok masih bertulis **Dipesan**.
+- Barang yang dikirim langsung dari pemasok ke pelanggan belum punya status pasokan.
+- Perubahan stok di luar pesanan dan PO terbaca paling lambat satu jam.
+- Baru diuji dengan data simulasi.
 
 ## Cocokkan PO pelanggan
 

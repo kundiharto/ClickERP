@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="purchase_order_form_supply" model="ir.ui.view">
+        <field name="name">purchase.order.form.supply</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase_stock.purchase_order_view_form_inherit"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_view_picking']" position="after">
+                <button name="action_supply_allocate" type="object" string="Atur Alokasi" groups="purchase.group_purchase_user"
+                        invisible="is_shipped or state != 'purchase' or incoming_picking_count == 0" help="Membagi barang yang akan datang ke pesanan pelanggan."/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='product_qty']" position="after">
+                <field name="supply_for" optional="show" width="170px"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

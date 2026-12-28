@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_supply" model="ir.ui.view">
+        <field name="name">sale.order.form.supply</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale_stock.view_order_form_inherit_sale_stock"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='order_line']/list//widget[@name='qty_at_date_widget']" position="after">
+                <field name="supply_state" column_invisible="1"/>
+                <field name="supply_text" optional="show" width="190px" column_invisible="parent.state != 'sale'"
+                       decoration-danger="supply_state == 'open'" decoration-success="supply_state in ('ready', 'done')" decoration-muted="supply_state == 'done'"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_order_line_supply_list" model="ir.ui.view">
+        <field name="name">sale.order.line.list.supply</field>
+        <field name="model">sale.order.line</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0" default_order="order_id desc, sequence, id" action="action_supply_open_order" type="object">
+                <field name="order_id" string="Pesanan"/>
+                <field name="order_partner_id" string="Pelanggan"/>
+                <field name="product_id" string="Produk"/>
+                <field name="product_uom_qty" string="Jumlah"/>
+                <field name="product_uom_id" string="Satuan" optional="show"/>
+                <field name="supply_state" column_invisible="1"/>
+                <field name="supply_text" string="Pasokan" width="260px" decoration-danger="supply_state == 'open'" decoration-success="supply_state == 'ready'"/>
+                <field name="supply_date" optional="hide" decoration-danger="supply_date and supply_date &lt; current_date"/>
+                <field name="salesman_id" string="Sales" optional="show" widget="many2one_avatar_user"/>
+            </list>
+        </field>
+    </record>
+    <!-- di ponsel: statusnya langsung terbaca tanpa menggeser kolom -->
+    <record id="view_order_line_supply_kanban" model="ir.ui.view">
+        <field name="name">sale.order.line.kanban.supply</field>
+        <field name="model">sale.order.line</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <kanban create="0" edit="0" delete="0" action="action_supply_open_order" type="object">
+                <field name="supply_state"/>
+                <templates>
+                    <t t-name="card">
+                        <field name="product_id" class="fw-bold"/>
+                        <div><field name="product_uom_qty"/> <field name="product_uom_id"/> · <field name="order_id"/></div>
+                        <field name="order_partner_id" class="text-muted"/>
+                        <field name="supply_text" class="mt-1 fw-bold" decoration-danger="supply_state == 'open'" decoration-success="supply_state == 'ready'"/>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="view_order_line_supply_search" model="ir.ui.view">
+        <field name="name">sale.order.line.search.supply</field>
+        <field name="model">sale.order.line</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="order_id" string="Pesanan"/>
+                <field name="order_partner_id" string="Pelanggan" operator="child_of"/>
+                <field name="product_id" string="Produk"/>
+                <field name="salesman_id" string="Sales"/>
+                <filter name="mine" string="Pesanan Saya" domain="[('salesman_id', '=', uid)]"/>
+                <separator/>
+                <filter name="open" string="Belum Diproses" domain="[('supply_state', '=', 'open')]"/>
+                <filter name="preparing" string="Disiapkan Pembelian" domain="[('supply_state', '=', 'preparing')]"/>
+                <filter name="coming" string="Sudah Dipesan atau Diproduksi" domain="[('supply_state', 'in', ('incoming', 'ordered', 'making'))]"/>
+                <filter name="ready" string="Siap Dikirim" domain="[('supply_state', '=', 'ready')]"/>
+                <separator/>
+                <filter name="overdue" string="Lewat Perkiraan Tiba" domain="[('supply_date', '&lt;', 'today')]"/>
+                <group>
+                    <filter name="by_order" string="Pesanan" context="{'group_by': 'order_id'}"/>
+                    <filter name="by_state" string="Status Pasokan" context="{'group_by': 'supply_state'}"/>
+                    <filter name="by_product" string="Produk" context="{'group_by': 'product_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_order_line_supply" model="ir.actions.act_window">
+        <field name="name">Barang Pesanan</field>
+        <field name="res_model">sale.order.line</field>
+        <field name="view_mode">list,kanban</field>
+        <field name="mobile_view_mode">kanban</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('view_order_line_supply_list')}), (0, 0, {'view_mode': 'kanban', 'view_id': ref('view_order_line_supply_kanban')})]"/>
+        <field name="search_view_id" ref="view_order_line_supply_search"/>
+        <field name="domain">[('supply_state', 'not in', (False, 'done'))]</field>
+        <field name="context">{'search_default_mine': 1}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Tidak ada barang yang menunggu dikirim</p><p>Setelah pesanan dikonfirmasi, tiap barangnya tampil di sini beserta statusnya, dari belum diproses sampai siap dikirim. Hapus saringan “Pesanan Saya” untuk melihat pesanan sales lain.</p></field>
+    </record>
+    <menuitem id="menu_order_line_supply" name="Barang Pesanan" parent="sale.sale_order_menu" action="action_order_line_supply" sequence="25" groups="sales_team.group_sale_salesman,clickerp_roles.role_director"/>
+</odoo>

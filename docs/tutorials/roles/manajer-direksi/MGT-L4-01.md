@@ -23,7 +23,7 @@ required_permissions: [clickerp_sale_control.group_terms_approver, sales_team.gr
 visibility: management_only
 status: verified
 sandbox_anchor: "Halaman Kendali Penjualan sudah berisi termin standar dan penyetujunya."
-last_verified_at: "2026-12-27"
+last_verified_at: "2026-12-28"
 friction_level: moderate
 current_step_count: 5
 automation_potential: partial
@@ -79,7 +79,7 @@ Satu sales memberi tempo 30 hari, rekannya memberi 90 hari kepada pelanggan yang
 | "Hanya Administrator yang dapat menunjuk penyetuju." | Penyetuju tidak boleh menunjuk dirinya atau rekannya | Minta Administrator menambahkannya |
 | Banyak penawaran draf mendadak perlu persetujuan | Standarnya baru saja diperketat | Beri tahu sales sebelum mengubahnya, lalu putuskan pengajuannya bersama-sama |
 | Semua pengajuan disetujui | Standarnya terlalu ketat untuk pelanggan umumnya | Longgarkan standarnya, atau isi standar khusus untuk pelanggan yang memang layak |
-| Alasan standar khusus seorang pelanggan tidak diketahui | Perubahan di kontak tidak masuk ke riwayatnya | Tulis alasan dan tanggalnya di catatan kontak saat mengubahnya |
+| Alasan standar khusus seorang pelanggan tidak diketahui | Riwayat kontak mencatat nilai dan pengubahnya, tetapi bukan alasannya | Lihat siapa yang mengubah di riwayat kontak, lalu tanyakan. Saat mengubah sendiri, tulis alasannya di catatan kontak |
 
 ## 7. Checklist Selesai dengan Benar
 

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_supply_need_list" model="ir.ui.view">
+        <field name="name">clickerp.supply.need.list</field>
+        <field name="model">clickerp.supply.need</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0" decoration-danger="need_date and need_date &lt; now">
+                <header>
+                    <button name="action_create_rfq" type="object" string="Buat Permintaan Pembelian" class="btn-primary" groups="purchase.group_purchase_user" help="Membuat satu draf per pemasok. Barang yang sama digabung menjadi satu baris."/>
+                </header>
+                <field name="product_id"/>
+                <field name="qty" string="Kurang" decoration-bf="1"/>
+                <field name="uom_id" optional="show"/>
+                <field name="order_name" width="190px"/>
+                <field name="partner_name" optional="show"/>
+                <field name="need_date" options="{'show_time': False}"/>
+                <field name="vendor_id"/>
+                <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+                <button name="action_create_rfq" type="object" string="Buat Permintaan" class="btn-link" groups="purchase.group_purchase_user"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_supply_need_search" model="ir.ui.view">
+        <field name="name">clickerp.supply.need.search</field>
+        <field name="model">clickerp.supply.need</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="product_id"/>
+                <field name="order_name"/>
+                <field name="partner_name"/>
+                <field name="vendor_id"/>
+                <filter name="week" string="Dikirim 7 Hari Lagi" domain="[('need_date', '&lt;=', 'today +7d')]"/>
+                <filter name="no_vendor" string="Belum Punya Pemasok" domain="[('vendor_id', '=', False)]"/>
+                <group>
+                    <filter name="by_vendor" string="Pemasok" context="{'group_by': 'vendor_id'}"/>
+                    <filter name="by_product" string="Produk" context="{'group_by': 'product_id'}"/>
+                    <filter name="by_order" string="Pesanan" context="{'group_by': 'order_name'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_supply_need" model="ir.actions.act_window">
+        <field name="name">Kebutuhan Pesanan</field>
+        <field name="res_model">clickerp.supply.need</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Semua barang pesanan sudah diproses</p><p>Barang muncul di sini setelah pesanan pelanggan dikonfirmasi, bila stok dan barang yang akan datang belum cukup. Centang barangnya, lalu klik “Buat Permintaan Pembelian”.</p></field>
+    </record>
+    <menuitem id="menu_supply_need" name="Kebutuhan Pesanan" parent="purchase.menu_procurement_management" action="action_supply_need" sequence="7" groups="purchase.group_purchase_user,clickerp_roles.role_director"/>
+
+    <record id="view_supply_release_list" model="ir.ui.view">
+        <field name="name">clickerp.supply.release.list</field>
+        <field name="model">clickerp.supply.release</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <header>
+                    <button name="action_take_from_stock" type="object" string="Ambil dari Stok" class="btn-primary" groups="purchase.group_purchase_user" help="Pesanannya memakai stok yang ada sekarang. Barang dari PO nanti menjadi stok biasa."/>
+                </header>
+                <field name="product_id"/>
+                <field name="qty" string="Dibutuhkan" decoration-bf="1"/>
+                <field name="uom_id" optional="show"/>
+                <field name="order_name" width="190px"/>
+                <field name="partner_name" optional="show"/>
+                <field name="need_date" options="{'show_time': False}"/>
+                <field name="purchase_name"/>
+                <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+                <button name="action_take_from_stock" type="object" string="Ambil dari Stok" class="btn-link" groups="purchase.group_purchase_user"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_supply_release" model="ir.actions.act_window">
+        <field name="name">Stok Sudah Ada</field>
+        <field name="res_model">clickerp.supply.release</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Tidak ada pesanan yang bisa dipenuhi lebih cepat</p><p>Pesanan muncul di sini bila masih menunggu PO, padahal stok lain sudah cukup untuknya. Klik “Ambil dari Stok” supaya bisa dikirim sekarang.</p></field>
+    </record>
+    <menuitem id="menu_supply_release" name="Stok Sudah Ada" parent="purchase.menu_procurement_management" action="action_supply_release" sequence="9" groups="purchase.group_purchase_user,clickerp_roles.role_director"/>
+
+    <record id="view_supply_vendor_form" model="ir.ui.view">
+        <field name="name">clickerp.supply.vendor.form</field>
+        <field name="model">clickerp.supply.vendor</field>
+        <field name="arch" type="xml">
+            <form string="Pilih Pemasok">
+                <p class="text-muted">Barang ini belum punya pemasok di data produknya. Pilihan Anda dipakai untuk permintaan ini saja.</p>
+                <field name="line_ids" nolabel="1">
+                    <list editable="bottom" create="0" delete="0">
+                        <field name="product_id" force_save="1"/>
+                        <field name="qty"/>
+                        <field name="vendor_id" required="1" context="{'res_partner_search_mode': 'supplier'}" options="{'no_create': True}"/>
+                    </list>
+                </field>
+                <footer>
+                    <button name="action_apply" type="object" string="Buat Permintaan Pembelian" class="btn-primary" data-hotkey="q"/>
+                    <button string="Batal" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -17,14 +17,14 @@ Rak berisi delapan unit, sistem mencatat sepuluh. Penghitungnya langsung menguba
 1. Buka **Barcode**, lalu ketuk **Penyesuaian Inventaris**.
 2. Pindai atau ketik kode satu lokasi, lalu kode tiga produk di dalamnya.
 3. Ketuk salah satu baris untuk mengubah jumlahnya. Stok belum berubah.
-4. Bila tidak ada hitungan rekan lain di layar, ketuk **Buang** untuk mengakhiri latihan.
+4. Ketuk **Buang** untuk mengakhiri latihan. Hitungan rekan tidak ikut terhapus.
 
 ## 4. Langkah Penyelesaian & Titik Estafet
 
 1. **Gudang:** selesaikan dulu penerimaan dan pengiriman yang barangnya sudah berpindah. Sepakati lokasi mana yang tidak disentuh selama dihitung.
 2. **Gudang:** buka **Barcode ▸ Penyesuaian Inventaris**, lalu pindai label lokasinya.
 3. **Gudang:** pindai setiap barang. Satu pindaian menambah satu. Untuk jumlah banyak, ketuk barisnya dan isi jumlahnya. Jangan menekan **Tampilkan jumlah sistem**, supaya hitungannya tidak mengikuti angka di layar.
-4. **Gudang:** catat nama penghitung dan lokasinya, lalu kabari manajer gudang.
+4. **Gudang:** kabari manajer gudang. Nama Anda sudah tertulis di setiap baris hitungan.
 
 > **Estafet ke Manajer Gudang:** hitungannya tersimpan dan terlihat di layar yang sama. Sebutkan lokasi yang sudah selesai dan barang yang meragukan.
 
@@ -39,14 +39,15 @@ Rak berisi delapan unit, sistem mencatat sepuluh. Penghitungnya langsung menguba
 - **Manajer yang ikut menghitung tetap bisa menerapkan hitungannya sendiri.** Minta orang lain yang menghitung.
 - **Terapkan mengenai semua hitungan yang tampil.** Pastikan tidak ada hitungan yang belum selesai.
 - **Barang yang tidak dipindai tidak dianggap nol.** Untuk rak kosong, barangnya tetap harus dimasukkan dan jumlahnya diisi 0.
-- **Riwayat stok mencatat siapa yang menerapkan, bukan siapa yang menghitung.** Karena itu nama penghitung dicatat sendiri.
+- **Nama penghitung tercatat di setiap baris** dan terbawa ke riwayat stok. Nyalakan kolom **Dihitung Oleh** di **Inventaris ▸ Laporan ▸ Riwayat Pergerakan**. Bila hitungannya diperbaiki orang lain, nama yang tercatat adalah yang terakhir.
+- **Buang hanya menghapus hitungan sendiri.** Manajer gudang bisa menghapus semuanya.
 
 ## 6. Jebakan Umum & Rencana Darurat (Fallback)
 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
 | "Ada konflik jumlah (stok berubah sejak dihitung)." | Ada barang keluar atau masuk sesudah dihitung | Hitung ulang barang itu dan isi lagi jumlahnya, lalu terapkan |
-| Hitungan rekan hilang | **Buang** menghapus semua hitungan yang tampil, termasuk milik orang lain | Hitung ulang. Untuk satu barang, ubah jumlah di barisnya, jangan pakai **Buang** |
+| Hitungan rekan hilang | Manajer mengetuk **Buang**, yang baginya menghapus semua hitungan | Hitung ulang. Untuk satu barang, ubah jumlah di barisnya, jangan pakai **Buang** |
 | "Jumlah stok hanya berubah setelah hitungannya diterapkan manajer gudang." | Staf mengubah jumlah stok langsung | Isi hitungannya di Barcode, lalu kabari manajer |
 | Kode barang tidak dikenal | Barcode produknya belum terdaftar | Klik **Minta Didaftarkan** di layar pindai, lalu lanjutkan ke barang berikutnya |
 | Selisih sudah diterapkan, lalu barangnya ditemukan | Barang tersimpan di lokasi lain | Hitung lagi kedua lokasi itu. Jangan menghapus riwayat lamanya |
