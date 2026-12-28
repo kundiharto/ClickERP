@@ -9,6 +9,7 @@ access_log_user,log.user,clickerp.subscription.log,sales_team.group_sale_salesma
 access_log_manager,log.manager,clickerp.subscription.log,group_subscription_manager,crud,
 access_company_clickerp_subscription_plan,clickerp.subscription.plan.company,clickerp.subscription.plan,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
 access_company_clickerp_subscription_log,clickerp.subscription.log.company,clickerp.subscription.log,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_subscription_plan_price_company,subscription.plan.price.company,clickerp.subscription.plan.price,,crud,"['|', ('plan_id.company_id', '=', False), ('plan_id.company_id', 'in', company_ids)]"
 access_wizard_user,wizard.user,clickerp.subscription.close.wizard,sales_team.group_sale_salesman,crud,
 access_invoice_wizard_user,invoice.wizard.user,clickerp.subscription.invoice.wizard,sales_team.group_sale_salesman,crud,
 access_resume_wizard_user,resume.wizard.user,clickerp.subscription.resume.wizard,sales_team.group_sale_salesman,crud,

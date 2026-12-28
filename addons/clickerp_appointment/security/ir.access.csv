@@ -13,3 +13,6 @@ access_answer_user,answer.user,clickerp.appointment.answer,group_appointment_use
 access_answer_manager,answer.manager,clickerp.appointment.answer,group_appointment_manager,crud,
 access_company_clickerp_appointment_booking,clickerp.appointment.booking.company,clickerp.appointment.booking,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
 access_company_clickerp_appointment_type,clickerp.appointment.type.company,clickerp.appointment.type,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_appointment_question_company,appointment.question.company,clickerp.appointment.question,,crud,"['|', ('type_id.company_id', '=', False), ('type_id.company_id', 'in', company_ids)]"
+access_appointment_slot_company,appointment.slot.company,clickerp.appointment.slot,,crud,"['|', ('type_id.company_id', '=', False), ('type_id.company_id', 'in', company_ids)]"
+access_appointment_answer_company,appointment.answer.company,clickerp.appointment.answer,,crud,"['|', ('booking_id.company_id', '=', False), ('booking_id.company_id', 'in', company_ids)]"

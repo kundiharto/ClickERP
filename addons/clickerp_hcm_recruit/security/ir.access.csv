@@ -7,3 +7,5 @@ access_card_line_own,Nilai kriteria sendiri,hcm.interview.scorecard.line,hr_recr
 access_card_line_user,Nilai kriteria yang terkirim,hcm.interview.scorecard.line,hr_recruitment.group_hr_recruitment_user,r,"['|', ('scorecard_id.user_id', '=', user.id), ('scorecard_id.state', '=', 'submitted')]"
 access_ai_draft,Draf AI milik sendiri,hcm.ai.draft,hr_recruitment.group_hr_recruitment_user,crud,"[('create_uid', '=', user.id)]"
 rule_card_company,Lembar wawancara multi-perusahaan,hcm.interview.scorecard,,crud,"[('company_id', 'in', [*company_ids, False])]"
+rule_interview_scorecard_line_company,Nilai wawancara multi-perusahaan,hcm.interview.scorecard.line,,crud,"['|', ('scorecard_id.company_id', '=', False), ('scorecard_id.company_id', 'in', company_ids)]"
+rule_recruit_criterion_company,Kriteria lowongan multi-perusahaan,hcm.recruit.criterion,,crud,"['|', ('job_id.company_id', '=', False), ('job_id.company_id', 'in', company_ids)]"

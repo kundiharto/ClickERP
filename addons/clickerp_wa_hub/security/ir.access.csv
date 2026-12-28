@@ -24,6 +24,8 @@ access_wa_link_manager,wa.link.manager,clickerp.wa.trackable.link,group_wa_manag
 access_wa_link_event_manager,wa.link.event.manager,clickerp.wa.link.event,group_wa_manager,r,
 access_document_summary_cs,document.summary.cs,clickerp.document.summary,group_cs_summary,r,
 access_document_summary_company,document.summary.company,clickerp.document.summary,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_wa_trackable_link_company,wa.trackable.link.company,clickerp.wa.trackable.link,,crud,"[('dispatch_id.company_id', 'in', company_ids)]"
+access_wa_link_event_company,wa.link.event.company,clickerp.wa.link.event,,crud,"[('link_id.dispatch_id.company_id', 'in', company_ids)]"
 access_wa_composer_user,wa.composer.user,clickerp.wa.composer,base.group_user,cru,"[('create_uid', '=', user.id)]"
 access_wa_history_user,wa.history.user,clickerp.wa.history,base.group_user,cr,"[('create_uid', '=', user.id)]"
 access_wa_history_line_user,wa.history.line.user,clickerp.wa.history.line,base.group_user,cr,"[('create_uid', '=', user.id)]"

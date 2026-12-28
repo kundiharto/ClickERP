@@ -27,3 +27,5 @@ rule_split_company,Pembagian komisi multi-perusahaan,hcm.commission.split,,crud,
 rule_period_company,Komisi multi-perusahaan,hcm.commission.period,,crud,"[('company_id', 'in', company_ids)]"
 rule_entry_company,Rincian komisi multi-perusahaan,hcm.commission.entry,,crud,"[('company_id', 'in', company_ids)]"
 rule_statement_company,Komisi karyawan multi-perusahaan,hcm.commission.statement,,crud,"[('company_id', 'in', company_ids)]"
+rule_commission_split_line_company,Bagian komisi multi-perusahaan,hcm.commission.split.line,,crud,"[('split_id.company_id', 'in', company_ids)]"
+rule_commission_tier_company,Tingkat komisi multi-perusahaan,hcm.commission.tier,,crud,"[('plan_id.company_id', 'in', company_ids)]"

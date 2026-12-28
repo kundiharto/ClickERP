@@ -3,7 +3,7 @@
     'summary': 'Survei karyawan tanpa nama, simulasi perubahan tim, dan lima hal terpenting tiap minggu',
     'description': 'Survei yang jawabannya tidak bisa ditelusuri ke orangnya dan hanya tampil bila penjawabnya cukup banyak, simulasi perubahan tim yang tidak menyentuh data asli, '
                    'serta lima hal SDM yang paling perlu diperhatikan tiap minggu lengkap dengan bukti dan penanggung jawabnya.',
-    'version': '20.0.0.1.0',
+    'version': '20.0.0.1.1',
     'category': 'Human Resources',
     'author': 'ClickERP',
     'license': 'LGPL-3',

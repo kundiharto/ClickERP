@@ -3,3 +3,5 @@ access_clickerp_mrp_step_user,clickerp.mrp.step.user,clickerp.mrp.step,mrp.group
 access_clickerp_mrp_step_manager,clickerp.mrp.step.manager,clickerp.mrp.step,mrp.group_mrp_manager,crud,
 access_clickerp_mrp_step_result_user,clickerp.mrp.step.result.user,clickerp.mrp.step.result,mrp.group_mrp_user,crud,
 access_clickerp_mrp_step_copy,clickerp.mrp.step.copy.manager,clickerp.mrp.step.copy,mrp.group_mrp_manager,crud,
+access_mrp_step_company,mrp.step.company,clickerp.mrp.step,,crud,"['|', ('operation_id.company_id', '=', False), ('operation_id.company_id', 'in', company_ids)]"
+access_mrp_step_result_company,mrp.step.result.company,clickerp.mrp.step.result,,crud,"[('workorder_id.company_id', 'in', company_ids)]"

@@ -4,7 +4,7 @@
     'description': 'Satu menu untuk mengatur bagaimana absensi menjadi gaji. Bisa berbeda per departemen, jabatan, atau orang, punya tanggal berlaku, dan bisa dicoba '
                    'pada data sungguhan sebelum dipakai. Pengajuan lembur disetujui atasan dan slip gaji dikirim sebagai PDF bersandi. '
                    'PENTING: minta konsultan memeriksa aturannya sebelum dipakai untuk penggajian sungguhan.',
-    'version': '20.0.0.2.0',
+    'version': '20.0.0.2.1',
     'category': 'Human Resources/Payroll',
     'author': 'ClickERP',
     'license': 'LGPL-3',

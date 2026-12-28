@@ -13,6 +13,7 @@ access_result_sales,calibration.result.sales,clickerp.calibration.result,sales_t
 access_result_helpdesk,calibration.result.helpdesk,clickerp.calibration.result,clickerp_helpdesk.group_helpdesk_user,crud,
 access_result_quality,calibration.result.quality,clickerp.calibration.result,clickerp_quality.group_quality_user,crud,
 access_result_company,calibration.result.company,clickerp.calibration.result,,crud,"[('company_id', 'in', company_ids)]"
+access_calibration_point_company,calibration.point.company,clickerp.calibration.point,,crud,"[('result_id.company_id', 'in', company_ids)]"
 access_point_sales,calibration.point.sales,clickerp.calibration.point,sales_team.group_sale_salesman,r,
 access_point_helpdesk,calibration.point.helpdesk,clickerp.calibration.point,clickerp_helpdesk.group_helpdesk_user,crud,
 access_point_quality,calibration.point.quality,clickerp.calibration.point,clickerp_quality.group_quality_user,crud,

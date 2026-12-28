@@ -16,3 +16,5 @@ access_overtime_acting,Lembur yang diputuskan mewakili,hr.overtime.request,base.
 rule_import_company,Impor multi-perusahaan,hcm.attendance.import,,crud,"[('company_id', 'in', company_ids)]"
 rule_correction_company,Koreksi multi-perusahaan,hcm.attendance.correction,,crud,"[('company_id', 'in', company_ids)]"
 rule_issue_company,Masalah absensi multi-perusahaan,hcm.attendance.issue,,crud,"[('company_id', 'in', company_ids)]"
+rule_attendance_import_line_company,Baris impor multi-perusahaan,hcm.attendance.import.line,,crud,"[('import_id.company_id', 'in', company_ids)]"
+rule_work_area_company,Area kerja multi-perusahaan,hcm.work.area,,crud,"[('policy_id.company_id', 'in', company_ids)]"

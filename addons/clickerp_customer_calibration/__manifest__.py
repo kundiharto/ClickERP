@@ -3,7 +3,7 @@
     'summary': 'Alat yang pernah dikirim terdaftar sendiri, diingatkan sebelum jatuh tempo, ditawarkan sekali klik, dan hasil kalibrasinya terbit per nomor seri',
     'description': 'Daftarnya diisi dari pengiriman, dengan atau tanpa nomor seri. Jarak kalibrasinya diatur per kategori atau per produk. '
                    'Tidak ada pesan yang dikirim ke pelanggan tanpa diperiksa orang.',
-    'version': '20.0.0.1.0',
+    'version': '20.0.0.1.1',
     'category': 'Sales/Sales',
     'author': 'ClickERP',
     'license': 'LGPL-3',

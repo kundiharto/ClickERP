@@ -3,3 +3,5 @@ access_product_pair_mgr,product.pair.mgr,product.duplicate.pair,group_product_de
 access_category_pair_mgr,category.pair.mgr,product.category.duplicate.pair,group_product_dedupe_manager,r,
 access_merge_log_mgr,merge.log.mgr,clickerp.merge.log,group_product_dedupe_manager,r,
 access_merge_wizard_mgr,merge.wizard.mgr,clickerp.merge.wizard,group_product_dedupe_manager,cru,
+access_product_duplicate_pair_company,product.duplicate.pair.company,product.duplicate.pair,,crud,"['|', ('a_id.company_id', '=', False), ('a_id.company_id', 'parent_of', company_ids), '|', ('b_id.company_id', '=', False), ('b_id.company_id', 'parent_of', company_ids)]"
+access_product_category_duplicate_pair_company,product.category.duplicate.pair.company,product.category.duplicate.pair,,crud,"['|', ('a_id.company_id', '=', False), ('a_id.company_id', 'parent_of', company_ids), '|', ('b_id.company_id', '=', False), ('b_id.company_id', 'parent_of', company_ids)]"

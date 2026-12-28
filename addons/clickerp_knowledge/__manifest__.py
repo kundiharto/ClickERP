@@ -2,7 +2,7 @@
     'name': 'ClickERP — Knowledge',
     'summary': 'Basis pengetahuan: artikel bersarang, hak akses per artikel, favorit, templat, riwayat versi, properti, berbagi web',
     'description': 'Setara aplikasi Knowledge Odoo 20 (Enterprise), dibangun dari nol di atas mail dan editor Html Community.',
-    'version': '20.0.0.1.0',
+    'version': '20.0.0.1.1',
     'category': 'Productivity/Knowledge',
     'author': 'ClickERP',
     'license': 'LGPL-3',

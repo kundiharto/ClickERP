@@ -19,3 +19,7 @@ access_log_manager,sign.log.manager,clickerp.sign.log,group_sign_manager,r,
 access_wiz_user,sign.wizard.user,clickerp.sign.send.wizard,group_sign_user,crud,
 access_wizline_user,sign.wizard.line.user,clickerp.sign.send.wizard.line,group_sign_user,crud,
 access_company_clickerp_sign_template,clickerp.sign.template.company,clickerp.sign.template,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_sign_item_company,sign.item.company,clickerp.sign.item,,crud,"['|', ('template_id.company_id', '=', False), ('template_id.company_id', 'in', company_ids)]"
+access_sign_signer_company,sign.signer.company,clickerp.sign.signer,,crud,"['|', ('request_id.company_id', '=', False), ('request_id.company_id', 'in', company_ids)]"
+access_sign_value_company,sign.value.company,clickerp.sign.value,,crud,"['|', ('signer_id.request_id.company_id', '=', False), ('signer_id.request_id.company_id', 'in', company_ids)]"
+access_sign_log_company,sign.log.company,clickerp.sign.log,,crud,"['|', ('request_id.company_id', '=', False), ('request_id.company_id', 'in', company_ids)]"

@@ -4,6 +4,8 @@ access_ma_activity_user,ma.activity.user,marketing.activity,group_marketing_auto
 access_ma_participant_user,ma.participant.user,marketing.participant,group_marketing_automation_user,crud,
 access_ma_trace_user,ma.trace.user,marketing.trace,group_marketing_automation_user,crud,
 access_ma_campaign_company,ma.campaign.company,marketing.campaign,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_marketing_activity_company,marketing.activity.company,marketing.activity,,crud,"['|', ('campaign_id.company_id', '=', False), ('campaign_id.company_id', 'in', company_ids)]"
+access_marketing_trace_company,marketing.trace.company,marketing.trace,,crud,"['|', ('activity_id.campaign_id.company_id', '=', False), ('activity_id.campaign_id.company_id', 'in', company_ids)]"
 access_ma_wizard_test,ma.wizard.test,marketing.campaign.test.wizard,group_marketing_automation_user,crud,
 access_ma_wizard_enroll,ma.wizard.enroll,marketing.campaign.enroll.wizard,group_marketing_automation_user,crud,
 access_ma_wizard_template,ma.wizard.template,marketing.campaign.template.wizard,group_marketing_automation_user,crud,

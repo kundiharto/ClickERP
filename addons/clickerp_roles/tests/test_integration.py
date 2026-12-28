@@ -1,11 +1,16 @@
+import base64
 import json
+import re
 from unittest.mock import patch
 
+from odoo.exceptions import AccessError
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
 
 from odoo.addons.clickerp_ai.models.ai_core import AiConversation
 from odoo.addons.clickerp_ai.models.ai_provider import ScriptedProvider
+
+from .test_wave2 import make_pdf
 
 # model yang wajib punya aturan perusahaan global (temuan audit C-02)
 COMPANY_RULE_MODELS = [
@@ -15,6 +20,9 @@ COMPANY_RULE_MODELS = [
     'clickerp.quality.point', 'clickerp.quality.team', 'clickerp.sign.template', 'clickerp.barcode.scan.log',
     'account.batch.payment',
 ]
+
+# Induk yang bukan pemilik baris: satu pengguna atau kontak bisa dipakai banyak perusahaan, jadi tidak menentukan perusahaan barisnya.
+PEOPLE_MODELS = ('res.users', 'res.partner')
 
 
 def scripted(payload):
@@ -65,6 +73,121 @@ class TestCompanyIsolation(TransactionCase):
         self.assertEqual(seen('clickerp.helpdesk.team', (team_a | team_b).ids), set(team_a.ids))
         self.assertEqual(seen('clickerp.planning.template', (t_a | t_b).ids), set(t_a.ids))
         self.assertEqual(seen('clickerp.quality.team', (q_a | q_b).ids), set(q_a.ids))
+
+    def test_03_lines_without_company_follow_their_parent(self):
+        """Baris tanpa company_id tetap bisa dicari langsung (API, ekspor), jadi pembatasnya harus lewat perusahaan induknya."""
+        rules = self.env['ir.access'].sudo().search([]).grouped(lambda rule: rule.model_id.model)
+        restrictions = {name: [rule.domain or '' for rule in access if not rule.group_id and 'r' in rule.operation] for name, access in rules.items()}
+        by_company = {name for name, domains in restrictions.items() if any('company_id' in domain for domain in domains)}
+        missing = {}
+        found = True
+        while found:    # berulang, karena baris dari baris (nilai per penanda tangan) baru ketahuan setelah induknya
+            found = {}
+            for name, model in self.env.registry.items():
+                if name in by_company or not (model._original_module or '').startswith('clickerp_') or model._transient or model._abstract or 'company_id' in model._fields:
+                    continue
+                if all(rule.domain == "[(0, '=', 1)]" for rule in rules.get(name, []) if rule.group_id):
+                    continue    # tabel sistem yang tidak terbaca siapa pun
+                parents = sorted(field.name for field in self.env[name]._fields.values()
+                                 if field.type == 'many2one' and field.store and (field.required or field.ondelete == 'cascade')
+                                 and field.comodel_name in by_company and field.comodel_name not in PEOPLE_MODELS)
+                if parents:
+                    found[name] = parents
+            missing.update(found)
+            by_company |= set(found)
+        self.assertEqual(missing, {}, 'baris tanpa pembatas perusahaan, beserta induknya: %s' % missing)
+        # Pembatas baris harus berlaku untuk semua operasi: membaca, menambah, mengubah, dan menghapus.
+        partial = [rule.model_id.model for access in rules.values() for rule in access
+                   if not rule.group_id and re.search(r"'\w+_id\.[\w.]*company_id'", rule.domain or '') and rule.operation != 'crud'
+                   and (self.env.registry[rule.model_id.model]._original_module or '').startswith('clickerp_')]
+        self.assertEqual(partial, [], 'pembatas lewat induk yang tidak mencakup semua operasi')
+
+    def _sensitive_lines(self, company):
+        """Satu baris dari tiap model paling peka, milik `company`."""
+        env = self.env(context=dict(self.env.context, allowed_company_ids=company.ids))
+        name = company.name
+        partner = env['res.partner'].create({'name': 'Kontak %s' % name, 'email': 'kontak@example.com'})
+        employee = env['hr.employee'].create({'name': 'Karyawan %s' % name, 'company_id': company.id})
+        journal = env['account.journal'].create({'name': 'Penjualan %s' % name, 'code': 'ISO', 'type': 'sale', 'company_id': company.id})
+        invoice = env['account.move'].create({'move_type': 'out_invoice', 'journal_id': journal.id, 'partner_id': partner.id})
+        split = env['hcm.commission.split'].create({'invoice_id': invoice.id, 'line_ids': [(0, 0, {'employee_id': employee.id, 'percent': 100})]})
+        skill_type = env['hr.skill.type'].create({
+            'name': 'Keahlian %s' % name, 'skill_ids': [(0, 0, {'name': 'Mengelas'})], 'skill_level_ids': [(0, 0, {'name': 'Mahir', 'level_progress': 100, 'default_level': True})]})
+        appraisal = env['hr.appraisal'].create({'employee_id': employee.id, 'date_close': '2031-01-31'})
+        attendance = env['hcm.attendance.import'].create({'company_id': company.id, 'file': base64.b64encode(b'NIK,Waktu\nK1,2031-01-01 08:00\n').decode()})
+        policy = env['hr.payroll.policy'].create({
+            'name': 'Kebijakan %s' % name, 'company_id': company.id, 'date_from': '2031-01-01',
+            'allowance_ids': [(0, 0, {'name': 'Uang Makan', 'amount': 25000, 'rate_ids': [(0, 0, {'employee_id': employee.id, 'amount': 40000})]})]})
+        document = env['clickerp.documents.document'].create({
+            'name': 'rahasia.txt', 'company_id': company.id, 'folder_id': env['clickerp.documents.folder'].create({'name': 'Map %s' % name, 'company_id': company.id}).id})
+        role = env['clickerp.sign.role'].create({'name': 'Pihak %s' % name})
+        request = env['clickerp.sign.request'].create({
+            'name': 'Kontrak %s' % name, 'company_id': company.id,
+            'template_id': env['clickerp.sign.template'].create({'name': 'Templat %s' % name, 'datas': make_pdf(), 'company_id': company.id}).id})
+        approval = env['clickerp.approval.request'].create({
+            'company_id': company.id, 'request_owner_id': env.user.id,
+            'category_id': env['clickerp.approval.category'].create({'name': 'Jenis %s' % name, 'company_id': company.id}).id})
+        company.clickerp_month_closing = True
+        closing = env['clickerp.closing'].create({'company_id': company.id, 'kind': 'month', 'date_from': '2031-01-01', 'date_to': '2031-01-31'})
+        campaign = env['marketing.campaign'].create({'name': 'Kampanye %s' % name, 'company_id': company.id, 'model_id': env['ir.model']._get_id('res.partner')})
+        activity = env['marketing.activity'].create({'name': 'Email %s' % name, 'campaign_id': campaign.id})
+        participant = env['marketing.participant'].create({'campaign_id': campaign.id, 'res_id': partner.id})
+        signer = env['clickerp.sign.signer'].create({'request_id': request.id, 'role_id': role.id, 'partner_id': partner.id})
+        return {
+            'hcm.commission.split.line': split.line_ids,
+            'hr.appraisal.skill': env['hr.appraisal.skill'].create({'appraisal_id': appraisal.id, 'skill_id': skill_type.skill_ids.id}),
+            'hcm.attendance.import.line': env['hcm.attendance.import.line'].create({'import_id': attendance.id, 'employee_id': employee.id}),
+            'hr.payroll.policy.allowance.rate': policy.allowance_ids.rate_ids,
+            'clickerp.documents.permission': env['clickerp.documents.permission'].create([
+                {'document_id': document.id, 'partner_id': partner.id}, {'folder_id': document.folder_id.id, 'partner_id': partner.id}]),
+            'clickerp.documents.version': env['clickerp.documents.version'].create({'document_id': document.id}),
+            'clickerp.spreadsheet.revision': env['clickerp.spreadsheet.revision'].create({'document_id': document.id, 'revision_id': 'r1', 'message': '{}'}),
+            'clickerp.sign.signer': signer,
+            'clickerp.sign.log': request._log('created', signer),
+            'clickerp.approval.product.line': env['clickerp.approval.product.line'].create({'request_id': approval.id, 'description': 'Laptop'}),
+            'clickerp.closing.check': env['clickerp.closing.check'].create({'closing_id': closing.id, 'name': 'Rekonsiliasi bank', 'state': 'ok'}),
+            'marketing.activity': activity,
+            'marketing.trace': env['marketing.trace'].create({'activity_id': activity.id, 'participant_id': participant.id, 'schedule_date': '2031-01-31 08:00:00'}),
+        }
+
+    def _reader(self, model_names):
+        """Pengguna satu perusahaan yang memegang semua grup pembaca model ini, supaya hanya pembatas perusahaan yang bisa menahannya."""
+        access = self.env['ir.access'].sudo().search([('model_id.model', 'in', list(model_names)), ('group_id', '!=', False)])
+        company = self.env.company
+        return self.env['res.users'].with_context(no_reset_password=True).create({
+            'name': 'Pembaca', 'login': 'iso_pembaca', 'company_id': company.id, 'company_ids': [(6, 0, company.ids)], 'group_ids': [(6, 0, access.group_id.ids)]})
+
+    def test_04_sensitive_lines_of_another_company_are_hidden(self):
+        ours = self._sensitive_lines(self.env.company)
+        theirs = self._sensitive_lines(self.env['res.company'].create({'name': 'Perusahaan B'}))
+        user = self._reader(ours)
+        self.env.flush_all()
+        self.env.invalidate_all()
+        for name, mine in ours.items():
+            with self.subTest(model=name):
+                Model = self.env[name].with_user(user)
+                self.assertEqual(Model.search([('id', 'in', (mine | theirs[name]).ids)]), mine.with_user(user))
+                for line_id in theirs[name].ids:
+                    with self.assertRaises(AccessError):
+                        Model.browse(line_id).read(['create_date'])
+
+    def test_05_lines_of_shared_parents_stay_visible(self):
+        """Induk tanpa perusahaan berarti dipakai bersama, jadi barisnya tetap terbaca."""
+        folder = self.env['clickerp.documents.folder'].create({'name': 'Map Bersama', 'company_id': False})
+        document = self.env['clickerp.documents.document'].create({'name': 'bersama.txt', 'folder_id': folder.id, 'company_id': False})
+        campaign = self.env['marketing.campaign'].create({'name': 'Kampanye Bersama', 'company_id': False, 'model_id': self.env['ir.model']._get_id('res.partner')})
+        shared = [
+            self.env['clickerp.documents.version'].create({'document_id': document.id}),
+            self.env['clickerp.documents.permission'].create({'document_id': document.id, 'partner_id': self.env.user.partner_id.id}),
+            self.env['clickerp.spreadsheet.revision'].create({'document_id': document.id, 'revision_id': 'r1', 'message': '{}'}),
+            self.env['marketing.activity'].create({'name': 'Email Bersama', 'campaign_id': campaign.id}),
+        ]
+        self.assertFalse(document.company_id or campaign.company_id)
+        user = self._reader([line._name for line in shared])
+        self.env.flush_all()
+        for line in shared:
+            with self.subTest(model=line._name):
+                self.assertEqual(self.env[line._name].with_user(user).search([('id', '=', line.id)]), line)
 
 
 @tagged('post_install', '-at_install', 'clickerp_roles')
