@@ -22,6 +22,7 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 
 | Waktu | Yang baru |
 |:---|:---|
+| 28 Desember 2026, 13.08 WIB | **Uang masuk dan pengembalian dana dalam satu layar.** Dua belas angka yang bisa disaring dan diklik, tenggat pengembalian, dan pola yang perlu ditanyakan. [Panduan](docs/modul/keuangan.md#uang-masuk-dan-pengembalian) |
 | 28 Desember 2026, 11.43 WIB | **Nomor dokumen bisa diklik.** Dari surat jalan, faktur, atau pembayaran, satu klik membuka dokumen asalnya, dan nomor dari luar tetap terkunci sebagai teks. [Panduan](docs/modul/fondasi.md#tautan-dokumen) |
 | 28 Desember 2026, 09.21 WIB | **Status barang pesanan yang jelas.** Sales melihat tiap barang sudah sampai mana, dan Pembelian membuat PO langsung dari kebutuhan pesanan. [Panduan](docs/modul/penjualan-layanan.md#pasokan-pesanan) |
 | 28 Desember 2026, 09.21 WIB | **Kendali tutup buku, persetujuan, dan gudang.** Entri penutup yang masih draf menahan penguncian tahun, penolakan selalu beralasan, dan setiap hitungan stok menyebut penghitungnya. [Panduan](docs/modul/keuangan.md#penutupan-tahun-buku) |
@@ -31,7 +32,6 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 | 28 Desember 2026, 07.11 WIB | **Uang masuk bisa ditelusuri sampai ke banknya.** Impor mutasi menyimpan rekening pengirim dan baris aslinya, setiap berkas tercatat, dan impor bersamaan tidak menggandakan mutasi. [Panduan](docs/modul/keuangan.md#impor-mutasi-bank) |
 | 28 Desember 2026, 06.54 WIB | **Dua puluh panduan baru, dari aset tetap sampai server mati.** Tutup tahun, lapor PPh, kontrak yang habis, surat peringatan, dan permintaan auditor kini ada langkahnya. Kontak ganda juga bisa digabung dari daftarnya. [Panduan](docs/modul/fondasi.md) |
 | 28 Desember 2026, 05.50 WIB | **Pengiriman dan uang muka yang lebih aman.** Gudang melihat ekspedisi dan uang muka yang belum masuk, uang pesanan yang batal sampai ke Keuangan, kelebihan bayar tersimpan sekali klik, dan sepuluh panduan baru. [Panduan](docs/modul/penjualan-layanan.md#kendali-penjualan) |
-| 28 Desember 2026, 04.38 WIB | **Alat pelanggan diingatkan sebelum jatuh tempo kalibrasi.** Daftarnya terisi dari pengiriman, penawarannya dibuat sekali klik, dan hasilnya terbit per nomor seri dengan penerbit orang kedua. [Panduan](docs/modul/penjualan-layanan.md#kalibrasi-alat-pelanggan) |
 
 **[Lihat semua pembaruan →](CHANGELOG.md)**
 

@@ -24,7 +24,7 @@ ACTIONS = [
     ('rule_changed', 'Aturan persetujuan diubah'),
     ('refund_paying', 'Mulai dibayar'), ('refund_paid', 'Dibayar'), ('refund_failed', 'Pembayaran gagal'), ('refund_matched', 'Cocok dengan mutasi bank'), ('refund_mismatch', 'Selisih dengan mutasi bank'),
     ('refund_unmatched', 'Pencocokan dibatalkan'), ('refund_received', 'Diterima pelanggan'), ('refund_not_received', 'Belum diterima pelanggan'), ('outside_request', 'Uang keluar di luar pengajuan'),
-    ('bank_return', 'Dikembalikan lewat bank pengirim')]
+    ('bank_return', 'Dikembalikan lewat bank pengirim'), ('refund_late', 'Lewat tenggat')]
 
 
 def _digest(previous, payload):

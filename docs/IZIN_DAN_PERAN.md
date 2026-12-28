@@ -66,6 +66,7 @@ Hak membaca dokumen belum berarti menerima ringkasan seluruh perusahaan di Insig
 |---|---|
 | Invoice lewat jatuh tempo, risiko telat bayar | Penagihan dan Akuntansi, Manajer Penjualan, Direktur atau Pemilik |
 | Tagihan vendor jatuh tempo | Penagihan dan Akuntansi, Direktur atau Pemilik |
+| Pengembalian dana lewat tenggat atau berbeda dengan mutasi bank | Akuntansi, Direktur atau Pemilik |
 | Prakiraan saldo kas (juga lewat Asisten AI) | Akuntansi, Direktur atau Pemilik |
 | Penawaran dan prospek yang terdiam | Manajer dan Admin Penjualan, Direktur atau Pemilik. Staf Penjualan hanya menerima miliknya sendiri |
 | Order pembelian menunggu persetujuan | Pembelian, Penagihan dan Akuntansi, Direktur atau Pemilik |
@@ -120,7 +121,7 @@ Product Intelligence menambah grup **PI — …** (Penjualan, Purchasing, Verifi
 
 **Kinerja Kerja** (`clickerp_performance`): setiap karyawan hanya melihat datanya sendiri. Atasan otomatis melihat bawahan langsung dan tidak langsung serta mengatur kapasitas timnya, dan kehilangan hak itu saat tidak lagi menjadi atasan; jangan mengisi grupnya manual. Staf SDM mengelola kapasitas dan kalender. Manajer SDM melihat seluruh perusahaan, menyetujui target, memutuskan koreksi, dan mengelola penilaian. Kebijakan dan penguncian periode ada pada Direktur atau Pemilik dan Administrator ClickERP. **Tidak ada yang bisa memutuskan koreksi untuk dirinya sendiri.** Tabel izinnya ada di [work-performance.md](work-performance.md#9-izin).
 
-**Pemeriksa Rekening** dan **Pelaksana Bayar** (`clickerp_money_control`) ditunjuk per orang, bukan lewat paket peran. Yang pertama menerima bukti rekening tujuan di pengajuan pengembalian dana; yang kedua mentransfer dan mencatat buktinya. Orang yang mengajukan, membuatkan, atau memeriksa rekening sebuah pengajuan tidak bisa menyetujuinya, dan penyetujunya tidak bisa membayarnya, termasuk administrator.
+**Pemeriksa Rekening** dan **Pelaksana Bayar** (`clickerp_money_control`) ditunjuk per orang, bukan lewat paket peran. Yang pertama menerima bukti rekening tujuan di pengajuan pengembalian dana; yang kedua mentransfer dan mencatat buktinya. Orang yang mengajukan, membuatkan, atau memeriksa rekening sebuah pengajuan tidak bisa menyetujuinya, dan penyetujunya tidak bisa membayarnya, termasuk administrator. **Ringkasan** Uang Masuk & Pengembalian terbuka untuk Akuntan, Manajer Keuangan, dan Direktur atau Pemilik; bagian polanya hanya untuk dua yang terakhir.
 
 **SDM Terpadu dan modul turunannya** (`clickerp_hcm`, `clickerp_hcm_time`, `clickerp_hcm_payroll`, `clickerp_hcm_commission`, `clickerp_hcm_growth`, `clickerp_hcm_recruit`, `clickerp_hcm_insight`) tidak menambah kelompok peran baru. Haknya mengikuti peran yang ada dan bisa digeser di **Karyawan ▸ Konfigurasi ▸ Kebijakan SDM**:
 

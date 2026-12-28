@@ -7,6 +7,7 @@ from unittest.mock import patch
 from PIL import Image
 
 from odoo.tests.common import new_test_user
+from odoo.tools.binary import BinaryBytes
 
 from .common import MoneyCommon
 
@@ -146,3 +147,51 @@ class ApprovalCommon(RefundCommon):
             note.invoice_line_ids.price_unit = amount
         note.action_post()
         return note
+
+
+class PaymentCommon(ApprovalCommon):
+    """Ditambah dua Pelaksana Bayar."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        finance = 'base.group_user,base.group_partner_manager,account.group_account_user'
+        cls.payer = new_test_user(cls.env, 'dana_pelaksana', finance + ',clickerp_money_control.group_money_payer')
+        cls.payer2 = new_test_user(cls.env, 'dana_pelaksana2', finance + ',clickerp_money_control.group_money_payer')
+        cls.ref = 0
+
+    # ------------------------------------------------------------------ bahan
+    def _approved(self, move=None, amount=None, **values):
+        request = self._review(move, **values)
+        if amount:
+            request.with_user(self.staff).approved_amount = amount
+        self._ask(request).with_user(self.boss).action_approve()
+        return request
+
+    def _start(self, request, user=None):
+        action = request.with_user(user or self.payer).action_pay()
+        return self.env['clickerp.refund.confirm'].with_user(user or self.payer).browse(action['res_id'])
+
+    def _confirm(self, wizard, ref=None, proof=None, **values):
+        type(self).ref += 1
+        wizard.write({'bank_date': self.today, 'bank_reference': ref or f'TRX{self.ref:06d}', 'proof_name': 'bukti.png', 'proof': BinaryBytes(proof or picture((9, self.ref % 250, wizard.id % 250))), **values})
+        return wizard.action_confirm()
+
+    def _paid(self, *args, **kwargs):
+        request = self._approved(*args, **kwargs)
+        self._confirm(self._start(request))
+        return request
+
+    def _payment(self, request):
+        return request.sudo().disbursement_ids.filtered(lambda d: d.phase != 'failed').payment_id
+
+    def _bank_out(self, request, amount=None, account='1112223334'):
+        """Mutasi keluar yang dicocokkan dengan pembayaran pengajuan ini."""
+        payment = self._payment(request)
+        line = self._in(-(amount or payment.amount), f'TRF {request.name}', day=self.today, account_number=account)
+        out = payment.move_id.line_ids.filtered(lambda aml: aml.account_id == payment.outstanding_account_id)
+        line.with_user(self.staff).clickerp_reconcile([{'aml_id': out.id}])
+        return line
+
+    def _open(self, move):
+        return sum(move.line_ids.filtered(lambda aml: aml.account_id.account_type in ('asset_receivable', 'liability_payable')).mapped('amount_residual'))

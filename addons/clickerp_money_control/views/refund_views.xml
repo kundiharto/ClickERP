@@ -13,6 +13,7 @@
                 <field name="fund_state" widget="badge" width="190px" decoration-success="fund_state == 'ready'" decoration-warning="fund_state != 'ready'" invisible="state in ('rejected', 'cancelled', 'paid')"/>
                 <field name="outcome" widget="badge" width="190px" decoration-success="outcome == 'done'" decoration-warning="outcome == 'waiting'" decoration-danger="outcome == 'mismatch'"/>
                 <field name="risk" widget="badge" width="90px" decoration-danger="risk == 'high'" decoration-warning="risk == 'medium'" decoration-success="risk == 'low'"/>
+                <field name="due_date" widget="remaining_days" optional="show" invisible="not due_date or state in ('paid', 'rejected', 'cancelled')"/>
                 <field name="user_id" widget="many2one_avatar_user" width="150px" optional="show"/>
                 <field name="company_id" groups="base.group_multi_company" optional="hide"/>
             </list>
@@ -87,6 +88,7 @@
                             <field name="risk_note" readonly="1" invisible="not risk_note"/>
                             <field name="missing_text" invisible="not missing_text"/>
                             <field name="submitted_at" invisible="not submitted_at"/>
+                            <field name="due_date" widget="remaining_days" invisible="not due_date or state in ('paid', 'rejected', 'cancelled')"/>
                             <field name="verified_at" invisible="not verified_at"/>
                             <field name="approved_at" invisible="not approved_at"/>
                             <field name="paid_at" invisible="not paid_at"/>
@@ -141,6 +143,7 @@
                 <filter name="done" string="Selesai" domain="[('outcome', '=', 'done')]"/>
                 <separator/>
                 <filter name="mine" string="Tugas Saya" domain="[('user_id', '=', uid)]"/>
+                <filter name="late" string="Lewat Tenggat" domain="[('due_date', '&lt;', 'today'), ('state', 'in', ('submitted', 'review', 'revise', 'approval', 'approved', 'paying'))]"/>
                 <filter name="risky" string="Risiko Tinggi" domain="[('risk', '=', 'high')]"/>
                 <filter name="unlinked" string="Uangnya Belum Ketemu" domain="[('source_move_id', '=', False)]"/>
                 <separator/>

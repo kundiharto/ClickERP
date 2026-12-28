@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_summary" model="ir.actions.client">
+        <field name="name">Ringkasan</field>
+        <field name="tag">clickerp_money_summary</field>
+    </record>
+</odoo>

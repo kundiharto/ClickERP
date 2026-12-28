@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="clickerp_money_control.Amounts">
+        <div t-foreach="card.amounts.slice(0, 3)" t-as="row" t-key="row.currency" class="mc-amount" t-out="row.text"/>
+        <small t-if="card.amounts.length > 3" class="text-muted">dan <t t-out="card.amounts.length - 3"/> mata uang lain</small>
+    </t>
+
+    <t t-name="clickerp_money_control.Summary">
+        <div class="mc-page" t-att-data-period="this.state.data ? this.state.data.filters.period : ''">
+            <t t-set="d" t-value="this.state.data"/>
+            <header class="mc-head">
+                <div><h1>Ringkasan Uang Masuk &amp; Pengembalian</h1><p t-if="d" class="text-muted mb-0" t-out="d.period_label"/></div>
+                <span t-if="this.state.loading" class="spinner-border spinner-border-sm text-muted" role="status" aria-label="Memuat"/>
+            </header>
+            <div t-if="this.state.error" class="alert alert-warning d-flex justify-content-between align-items-center" role="alert"><span t-out="this.state.error"/><button class="btn btn-secondary btn-sm" t-on-click="() => this.load()">Coba Lagi</button></div>
+            <t t-if="d">
+                <div class="mc-filters">
+                    <t t-foreach="this.fields" t-as="field" t-key="field.name">
+                        <div t-if="field.name === 'partner'" class="mc-field mc-partner"><span t-out="field.label"/><RecordSelector resModel="'res.partner'" resId="this.state.filters.partner || false" update="(id) => this.set('partner', id)" placeholder="'Semua'"/></div>
+                        <label t-elif="field.rows" class="mc-field"><span t-out="field.label"/>
+                            <select class="form-select form-select-sm" t-att-name="field.name" t-on-change="(ev) => this.change(ev)">
+                                <option t-foreach="field.rows" t-as="row" t-key="row[0]" t-att-value="row[0]" t-att-selected="this.chosen(field.name, row[0])" t-out="row[1]"/>
+                            </select>
+                        </label>
+                        <label t-else="" class="mc-field"><span t-out="field.label"/><input type="date" class="form-control form-control-sm" t-att-name="field.name" t-att-value="this.state.filters[field.name]" t-on-change="(ev) => this.change(ev)"/></label>
+                    </t>
+                    <button t-if="this.filtered" class="btn btn-link btn-sm mc-clear" t-on-click="() => this.clear()">Hapus saringan</button>
+                </div>
+
+                <section t-foreach="d.sections" t-as="section" t-key="section.title">
+                    <h2 t-out="section.title"/>
+                    <div class="mc-cards">
+                        <button t-foreach="section.cards" t-as="card" t-key="card.code" type="button" t-att-class="'mc-card mc-' + (card.count ? card.tone : 'none')" t-att-data-code="card.code" t-on-click="() => this.open(card.action)">
+                            <span class="mc-title" t-out="card.title"/>
+                            <span class="mc-count" t-out="card.count.toLocaleString('id-ID')"/>
+                            <t t-call="clickerp_money_control.Amounts" card="card"/>
+                            <small class="text-muted" t-out="card.note"/>
+                        </button>
+                    </div>
+                </section>
+
+                <div class="mc-columns">
+                    <section class="mc-panel">
+                        <h2>Penyebab pengembalian</h2>
+                        <p t-if="!d.causes.length" class="text-muted">Belum ada pengajuan di periode ini.</p>
+                        <button t-foreach="d.causes" t-as="row" t-key="row.label" type="button" class="mc-row" t-on-click="() => this.open(row.action)">
+                            <span t-out="row.label"/><span class="mc-track"><i t-att-style="this.width(row.count)"/></span><b t-out="row.count"/>
+                        </button>
+                        <p t-if="d.speed.count" class="text-muted mt-3 mb-0">Dari diajukan sampai dibayar: separuhnya selesai dalam <b><t t-if="d.speed.days >= 1"><t t-out="d.speed.days.toLocaleString('id-ID')"/> hari</t><t t-else="">kurang dari sehari</t></b>, dari <t t-out="d.speed.count"/> pengembalian.</p>
+                    </section>
+                    <section t-if="d.sees_patterns" class="mc-panel">
+                        <h2>Pola yang perlu ditanyakan</h2>
+                        <p class="text-muted">Dibaca dari 180 hari terakhir. Pola bukan bukti kesalahan; buka daftarnya dan tanyakan dulu.</p>
+                        <p t-if="!d.patterns.length" class="mb-0">Tidak ada pola yang menonjol.</p>
+                        <button t-foreach="d.patterns" t-as="row" t-key="row.code" type="button" class="mc-row mc-pattern" t-on-click="() => this.open(row.action)">
+                            <span><b t-out="row.title"/><small class="d-block text-muted" t-out="row.reason"/></span><b t-out="row.count"/>
+                        </button>
+                    </section>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>

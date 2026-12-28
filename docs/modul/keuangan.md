@@ -293,7 +293,7 @@ Pilih fakturnya, lalu klik **Lunasi, sisanya kredit** yang diikuti nama pelangga
 
 `clickerp_money_control` — Uang masuk yang tidak selesai lewat pencocokan biasa punya penanggung jawab, tenggat, kandidat pemilik, dan jejak yang bisa diperiksa. Pengajuan dari pelanggan ada di [Portal pengembalian dana](#portal-pengembalian-dana).
 
-**Letak:** Penagihan ▸ Uang Masuk & Pengembalian ▸ Dana Belum Dikenal · Kelebihan Bayar · Jejak Kejadian · Pengaturan
+**Letak:** Penagihan ▸ Uang Masuk & Pengembalian ▸ Ringkasan · Dana Belum Dikenal · Kelebihan Bayar · Jejak Kejadian · Pengaturan
 
 **Persiapan (Manajer Keuangan)**
 
@@ -327,6 +327,14 @@ Data yang bertentangan menurunkan tingkatnya dan selalu ditampilkan, misalnya re
 - **Pindahkan untuk Tutup Buku** memindahkan uang yang belum dikenal ke liabilitas, supaya tidak tampil sebagai aset negatif. Kasusnya tetap terbuka, dan setelah pemiliknya ketemu jurnalnya bertanggal hari itu.
 - **Uang masuk tanpa faktur yang dijadikan pendapatan** wajib diberi alasan di kolom Label. Aturan rekonsiliasi, misalnya bunga bank, tidak ditanya.
 - **Jejak Kejadian** mencatat setiap keputusan: siapa, kapan, dan dasarnya. Catatannya tidak bisa diubah dari aplikasi. Klik **Periksa Keutuhan** untuk memastikan tidak ada yang diubah dari database.
+
+**Membaca Ringkasan**
+
+- Buka **Ringkasan** untuk melihat uang masuk, yang belum dikenal, kelebihan bayar, dan pengembalian dana dalam satu layar. Klik angkanya untuk membuka daftar yang dihitung.
+- Saring menurut periode, perusahaan, rekening, pelanggan, mata uang, petugas, jenis, atau status. Saringan yang hanya punya satu pilihan tidak ditampilkan.
+- Mata uang yang berbeda tidak pernah dijumlahkan.
+- **Penyebab pengembalian** menunjukkan jenis yang paling sering diajukan dan lamanya sampai dibayar.
+- **Pola yang perlu ditanyakan** tampil untuk Manajer Keuangan dan Direktur: satu rekening untuk beberapa pelanggan, rekening milik karyawan, pengembalian berulang, dan nominal tepat di bawah batas persetujuan. Pola bukan bukti kesalahan.
 
 **Yang bisa dilihat siapa**
 
@@ -396,6 +404,8 @@ Portalnya tertutup sejak awal, dan hanya pelanggan yang diundang yang bisa masuk
 
 **Pengembalian di luar pengajuan** dicatat di menu **Di Luar Pengajuan**, termasuk lewat gateway. Di Pengaturan, Manajer Keuangan bisa membiarkannya atau menolaknya. Uang yang sudah keluar menurut mutasi bank tetap bisa dibukukan, supaya pembukuannya benar.
 
+**Tenggat pengembalian** dihitung sejak pengajuannya masuk, bawaannya 14 hari. Bila lewat, penanggung jawabnya diingatkan sekali, lalu atasannya bila setengah tenggat lagi berlalu. Ubah lamanya di Pengaturan, atau isi 0 untuk mematikannya. Perubahannya berlaku untuk pengajuan berikutnya.
+
 **Berkas yang diminta mengikuti risikonya**
 
 | Risiko | Contohnya | Yang diminta |
@@ -425,6 +435,7 @@ Portalnya tertutup sejak awal, dan hanya pelanggan yang diundang yang bisa masuk
 - Pesanan batal belum punya tombol langsung ke pengajuan; buatkan lewat **Buatkan untuk Pelanggan** setelah nota kreditnya terbit.
 - Bukti yang sama dikenali dari isi berkasnya. Foto ulang atas bukti yang sama tidak dikenali, karena itu nomor referensinya juga diperiksa.
 - Kode verifikasi baru lewat email, belum WhatsApp.
+- Pengajuan yang masuk sebelum tenggatnya tersedia tidak punya tenggat, jadi tidak ikut terhitung lewat tenggat.
 - Pembayaran yang belum cocok dengan mutasi bank belum bisa diajukan, termasuk pembayaran lewat gateway.
 - Barang yang sudah dikirim tanpa retur belum diperingatkan di pengajuannya.
 - Satu pengajuan untuk satu uang. Dua kelebihan bayar berarti dua pengajuan.

@@ -67,6 +67,21 @@ class TestMoneyControlRoles(TransactionCase):
         self.assertEqual([visible(u, 'menu_refund_type') for u in (manager, self.accountant)], [True, False])
         self.assertEqual([visible(u, 'menu_refund_rule') for u in (manager, self.accountant)], [True, False])
 
+    def test_summary_follows_the_role(self):
+        """Keuangan dan pimpinan membuka Ringkasan; polanya hanya untuk yang tidak mengerjakan pengajuannya."""
+        menus = lambda user: self.env['ir.ui.menu'].with_user(user)._visible_menu_ids()      # noqa: E731
+        summary, manager = self.env.ref('clickerp_money_control.menu_summary').id, self._user('role_finance_manager')
+        self.assertEqual([summary in menus(u) for u in (manager, self.director, self.accountant, self.sales)], [True, True, True, False])
+        page = lambda user: self.env['clickerp.money.summary'].with_user(user).get_page({'period': 'all'})       # noqa: E731
+        self.assertEqual([page(u)['sees_patterns'] for u in (manager, self.director, self.accountant)], [True, True, False])
+        self.assertEqual(sum(len(section['cards']) for section in page(self.director)['sections']), 12)
+        with self.assertRaises(AccessError):
+            page(self.sales)
+        Rule = self.env['clickerp.insight.rule']
+        self.assertTrue(Rule.search([('code', '=', 'money_refund_attention')]), 'barisnya bisa diatur di Pengaturan Insights')
+        admin = self._user('role_sales_admin')
+        self.assertEqual([Rule.with_user(u)._summary_scope('money_refund_attention') is not None for u in (self.accountant, self.director, self.sales, admin)], [True, True, False, False])
+
     def test_refund_follows_the_role(self):
         """Akuntan mengundang dan memeriksa, Direktur hanya membaca, sales tidak melihat apa pun, dan portal tetap tertutup sampai Manajer Keuangan membukanya."""
         key = 'v1:' + base64.b64encode(b'r' * 32).decode()

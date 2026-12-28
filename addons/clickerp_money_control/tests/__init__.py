@@ -10,3 +10,4 @@ from . import test_refund_verify
 from . import test_refund_approval
 from . import test_refund_staff
 from . import test_refund_payment
+from . import test_summary

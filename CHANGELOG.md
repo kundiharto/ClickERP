@@ -8,6 +8,9 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Baru**
 
+- `13.08 WIB` · **Uang masuk dan pengembalian dana terbaca dalam satu layar.** Ringkasan menampilkan dua belas angka yang bisa disaring, dan setiap angka membuka daftarnya. Penyebab pengembalian dan lamanya sampai dibayar ikut tampil. [Panduan](docs/modul/keuangan.md#uang-masuk-dan-pengembalian)
+- `13.08 WIB` · **Pengembalian dana punya tenggat.** Bawaannya 14 hari. Penanggung jawabnya diingatkan bila lewat, lalu atasannya. Lamanya diubah di Pengaturan. [Panduan](docs/modul/keuangan.md#portal-pengembalian-dana)
+- `13.08 WIB` · **Pola pengembalian yang janggal ditunjukkan ke pimpinan.** Misalnya satu rekening untuk beberapa pelanggan, atau nominal tepat di bawah batas persetujuan. [Panduan](docs/modul/keuangan.md#uang-masuk-dan-pengembalian)
 - `12.19 WIB` · **Pengembalian dana dibayar dan dicocokkan dari pengajuannya.** Pelaksana Bayar melihat rekening dan berita transfernya, lalu mengunggah bukti. Pengajuannya selesai sendiri setelah cocok dengan mutasi bank, dan yang berbeda ditandai selisih. Administrator menunjuk pelaksananya dulu. [Panduan](docs/modul/keuangan.md#portal-pengembalian-dana)
 - `12.19 WIB` · **Satu pengajuan tidak bisa dibayar dua kali.** Hanya satu orang yang bisa membayarnya, dan bukti atau nomor referensi yang sudah dipakai ditolak. [Panduan](docs/modul/keuangan.md#portal-pengembalian-dana)
 - `12.19 WIB` · **Uang yang keluar ke pelanggan di luar pengajuan tercatat.** Manajer Keuangan bisa mengubahnya menjadi ditolak di Pengaturan. [Panduan](docs/modul/keuangan.md#portal-pengembalian-dana)

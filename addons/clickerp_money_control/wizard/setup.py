@@ -9,7 +9,7 @@ from ..models.crypt import box
 MANAGER = 'account.group_account_manager'
 NAMES = ('money_case_days', 'money_deadline_days', 'money_duplicate_days', 'money_user_id', 'money_unidentified_account_id', 'money_deposit_account_id', 'money_anchor_email',
          'money_portal_state', 'money_refund_limit', 'money_contact_hours', 'money_otp_minutes', 'money_otp_tries', 'money_otp_hour', 'money_otp_day', 'money_evidence_days',
-         'money_checker_may_approve', 'money_approval_days', 'money_refund_policy', 'money_origin_only', 'money_match_days')
+         'money_checker_may_approve', 'money_approval_days', 'money_refund_policy', 'money_origin_only', 'money_match_days', 'money_refund_days')
 
 
 class MoneySetup(models.TransientModel):
@@ -44,6 +44,7 @@ class MoneySetup(models.TransientModel):
                                            help='Pembayaran keluar ke pelanggan yang tidak berasal dari pengajuan. Uang yang sudah keluar menurut mutasi bank tetap bisa dibukukan, dan selalu dicatat selain di pilihan pertama.')
     money_origin_only = fields.Boolean('Salah transfer hanya ke rekening asal', help='Berlaku bila bank menyebut rekening pengirimnya.')
     money_match_days = fields.Integer('Ingatkan mutasi keluar setelah (hari)', help='Pengembalian yang sudah dibayar tetapi belum terlihat di mutasi bank. 0 = tidak diingatkan.')
+    money_refund_days = fields.Integer('Tenggat pengembalian (hari)', help='Dari diajukan sampai dibayar. Lewat dari ini penanggung jawabnya diingatkan, lalu atasannya. 0 = tanpa tenggat.')
     checks_html = fields.Html('Kesiapan', compute='_compute_checks_html', sanitize=False)
 
     @api.model
