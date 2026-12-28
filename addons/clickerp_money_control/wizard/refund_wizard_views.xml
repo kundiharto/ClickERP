@@ -44,4 +44,70 @@
             </form>
         </field>
     </record>
+    <record id="view_refund_new_form" model="ir.ui.view">
+        <field name="name">clickerp.refund.new.form</field>
+        <field name="model">clickerp.refund.new</field>
+        <field name="arch" type="xml">
+            <form string="Buatkan Pengajuan">
+                <field name="company_id" invisible="1"/><field name="source_ids" invisible="1"/><field name="kind" invisible="1"/><field name="currency_id" invisible="1"/>
+                <p class="text-muted">Untuk pelanggan yang tidak memakai portal. Rekan lain memastikan pelanggannya sebelum pengajuan ini ditinjau, dan Anda tidak bisa menyetujuinya.</p>
+                <group>
+                    <field name="partner_id" required="1" options="{'no_create': True}"/>
+                    <field name="source_move_id" options="{'no_create': True, 'no_open': True}" invisible="not partner_id" placeholder="Kosongkan bila transfernya belum ditemukan"/>
+                    <field name="source_text" invisible="not source_text"/>
+                    <field name="type_id" required="1" options="{'no_create': True, 'no_open': True}" invisible="not partner_id"/>
+                    <field name="transfer_date" invisible="not partner_id or source_move_id" required="partner_id and not source_move_id"/>
+                    <field name="amount" invisible="not partner_id" required="partner_id and not source_move_id"/>
+                    <field name="reason" required="1" invisible="not partner_id"/>
+                    <field name="new_account" invisible="not source_move_id"/>
+                </group>
+                <group invisible="not partner_id or source_move_id and not new_account">
+                    <field name="bank"/><field name="number"/><field name="holder"/><field name="dest_reason" invisible="not source_move_id"/>
+                </group>
+                <footer><button name="action_confirm" type="object" string="Ajukan" class="btn-primary" data-hotkey="q"/><button string="Tidak Jadi" special="cancel" data-hotkey="x"/></footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_refund_new" model="ir.actions.act_window">
+        <field name="name">Buatkan Pengajuan</field>
+        <field name="res_model">clickerp.refund.new</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+    <record id="view_refund_manual_form" model="ir.ui.view">
+        <field name="name">clickerp.refund.manual.form</field>
+        <field name="model">clickerp.refund.manual</field>
+        <field name="arch" type="xml">
+            <form string="Pastikan Pelanggannya">
+                <p class="text-muted">Hubungi pelanggan lewat nomor yang sudah lama tercatat, bukan nomor yang baru diberikan. Pastikan nominal dan rekening tujuannya.</p>
+                <group><field name="note" required="1" placeholder="Misalnya ditelepon ke nomor kantornya, bicara dengan siapa"/></group>
+                <footer><button name="action_confirm" type="object" string="Sudah Saya Pastikan" class="btn-primary" data-hotkey="q"/><button string="Tidak Jadi" special="cancel" data-hotkey="x"/></footer>
+            </form>
+        </field>
+    </record>
+    <record id="view_refund_upload_form" model="ir.ui.view">
+        <field name="name">clickerp.refund.upload.form</field>
+        <field name="model">clickerp.refund.upload</field>
+        <field name="arch" type="xml">
+            <form string="Tambah Berkas">
+                <group><field name="kind" required="1"/><field name="name" invisible="1"/><field name="content" filename="name" required="1"/></group>
+                <p class="text-muted">PDF, JPG, atau PNG. Berkasnya disimpan bersandi, dan diperiksa rekan lain.</p>
+                <footer><button name="action_confirm" type="object" string="Simpan" class="btn-primary" data-hotkey="q"/><button string="Tidak Jadi" special="cancel" data-hotkey="x"/></footer>
+            </form>
+        </field>
+    </record>
+    <record id="view_refund_approvers_form" model="ir.ui.view">
+        <field name="name">clickerp.refund.approvers.form</field>
+        <field name="model">clickerp.refund.approvers</field>
+        <field name="arch" type="xml">
+            <form string="Penyetuju">
+                <field name="extra" invisible="1"/>
+                <p class="text-muted">Orang yang mengajukan, membuatkan, atau memeriksa rekeningnya tidak bisa menyetujui pengajuan yang sama. Pilih sedikitnya satu orang di luar mereka.</p>
+                <group><field name="mode" widget="radio" invisible="extra"/></group>
+                <p class="text-muted" invisible="not extra">Aturan tambahan: semua orang di bawah ini wajib menyetujui.</p>
+                <field name="line_ids"><list editable="bottom"><field name="sequence" widget="handle"/><field name="user_id" widget="many2one_avatar_user" options="{'no_create': True}"/></list></field>
+                <footer><button name="action_confirm" type="object" string="Simpan" class="btn-primary" data-hotkey="q"/><button string="Tidak Jadi" special="cancel" data-hotkey="x"/></footer>
+            </form>
+        </field>
+    </record>
 </odoo>

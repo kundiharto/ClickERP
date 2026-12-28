@@ -343,16 +343,18 @@ Data yang bertentangan menurunkan tingkatnya dan selalu ditampilkan, misalnya re
 
 `clickerp_money_control` — Pelanggan mengajukan pengembalian dana sendiri: kelebihan bayar, bayar dua kali, pesanan batal, uang muka, deposit, atau salah transfer. Keuangan menerima pengajuan yang identitasnya sudah diverifikasi dan uangnya sudah ditelusuri.
 
-**Masih uji coba.** Portalnya tertutup sejak awal, dan hanya pelanggan yang diundang yang bisa masuk. Persetujuan dan pembayarannya belum ada di sistem.
+**Masih uji coba.** Portalnya tertutup sejak awal, dan hanya pelanggan yang diundang yang bisa masuk. Persetujuannya sudah ada di sistem; pembayarannya belum.
 
-**Letak:** Penagihan ▸ Uang Masuk & Pengembalian ▸ Pengajuan Pengembalian · Kontak Portal · Jenis Pengembalian · Pengaturan
+**Letak:** Penagihan ▸ Uang Masuk & Pengembalian ▸ Pengajuan Pengembalian · Kontak Portal · Aturan Persetujuan · Jenis Pengembalian · Pengaturan
 
 **Persiapan**
 
-1. Pengelola server mengisi `MONEY_ENCRYPTION_KEY` di `.env` mengikuti contoh di `.env.example`, lalu menyalakan ulang server. Simpan salinan kuncinya di tempat lain: tanpa kunci itu, nomor rekening dan berkas yang tersimpan tidak bisa dibaca lagi. Bila servernya berada di belakang proxy, nyalakan juga `proxy_mode`.
+1. Pengelola server mengisi `MONEY_ENCRYPTION_KEY` di `.env` mengikuti contoh di `.env.example`, lalu menjalankan `docker-compose up -d web`; menyalakan ulang server saja tidak cukup. Simpan salinan kuncinya di tempat lain: tanpa kunci itu, nomor rekening dan berkas yang tersimpan tidak bisa dibaca lagi. Bila servernya berada di belakang proxy, nyalakan juga `proxy_mode`.
 2. Administrator memasang server email keluar dan mengisi email perusahaan.
 3. Manajer Keuangan membuka **Pengaturan**, memilih **Uji coba** di Portal Pengembalian, lalu mengeklik **Simpan Pengaturan**. Bila ada yang kurang, layarnya menyebutkan apa.
-4. Akuntan membuka **Kontak Portal**, mengeklik **Undang Pelanggan**, dan memilih orangnya. Orang itu mendapat akun portal lewat email.
+4. Manajer Keuangan membuka **Aturan Persetujuan** dan mengeklik **Isi Penyetuju** di setiap baris. Baris merah belum punya penyetuju, jadi pengajuannya belum bisa disetujui.
+5. Administrator memberi kelompok **Pemeriksa Rekening** kepada orang yang ditunjuk, di Pengaturan ▸ Pengguna.
+6. Akuntan membuka **Kontak Portal**, mengeklik **Undang Pelanggan**, dan memilih orangnya. Orang itu mendapat akun portal lewat email.
 
 **Yang dilakukan pelanggan**
 
@@ -365,7 +367,20 @@ Data yang bertentangan menurunkan tingkatnya dan selalu ditampilkan, misalnya re
 1. Buka pengajuannya dari Pekerjaan Saya. Panduan di atasnya menyebut langkah berikutnya.
 2. Salah transfer? Klik **Hubungkan Uangnya** dan bandingkan dengan bukti transfernya, lalu lanjutkan di kasusnya lewat **Konfirmasi Pemilik**.
 3. Ada berkas? Klik **Buka**, lalu **Terima** atau **Tolak**. Ada yang kurang? Klik **Minta Dilengkapi**.
-4. Tidak bisa diproses? Klik **Tolak**. Alasan internal dan pesan untuk pelanggan ditulis terpisah.
+4. Sudah beres? Kurangi **Akan Dikembalikan** bila hanya sebagian, lalu klik **Minta Persetujuan**.
+5. Tidak bisa diproses? Klik **Tolak**. Alasan internal dan pesan untuk pelanggan ditulis terpisah.
+
+**Pelanggan tidak memakai portal?** Klik **Buatkan untuk Pelanggan** di daftar pengajuan. Rekan lain menghubungi pelanggannya, lalu mengeklik **Pastikan Pelanggannya**.
+
+**Persetujuan**
+
+- **Aturan dibaca dari atas.** Baris pertama yang cocok menentukan penyetujunya, dan baris bertanda **Tambahan** menambah penyetuju. Tidak ada baris yang cocok berarti uangnya tidak bisa dikembalikan. Isi awalnya: sampai Rp5 juta, sampai Rp50 juta, di atasnya, dan tambahan untuk risiko tinggi. Semuanya bisa diubah.
+- **Penyetuju memutuskan dari satu layar:** uang yang diterima di bank, sisanya, rekening tujuan, risiko beserta sebabnya, dan siapa yang menyiapkannya.
+- **Yang menyiapkan tidak bisa menyetujui.** Itu berlaku untuk yang meminta persetujuan, yang membuatkan pengajuan, dan pemeriksa rekeningnya, juga bila ia administrator. Setujui paksa tidak tersedia. Bila orangnya terbatas, nyalakan **Pemeriksa rekening boleh menyetujui** di Pengaturan.
+- **Uangnya dipesan saat persetujuan diminta.** Faktur dan nota kreditnya dihitung sebagai uang yang sama, jadi tidak bisa dijanjikan dua kali.
+- **Isinya terkunci.** Mengubah nominal, walaupun turun, berarti persetujuannya diminta lagi. Klik **Tarik Kembali** untuk mengubahnya.
+- **Penyetuju menolak?** Pengajuannya kembali ke Keuangan, bukan langsung ke pelanggan.
+- **Penyetuju terlambat** diingatkan setelah dua hari, lalu permintaannya diteruskan ke atasannya setelah empat hari.
 
 **Berkas yang diminta mengikuti risikonya**
 
@@ -381,7 +396,7 @@ Data yang bertentangan menurunkan tingkatnya dan selalu ditampilkan, misalnya re
 - **Pelanggan mengganti email?** Alamat lama diberi tahu, dan alamat baru baru bisa dibenarkan setelah masa tunggu, oleh orang yang berbeda dari yang menggantinya.
 - **Nomor rekening dan berkas** bersandi di server. Setiap pembukaannya tercatat di Jejak Kejadian, dan isi berkasnya dihapus setelah masa simpannya lewat.
 - **Uang yang sama tidak bisa diajukan dua kali** selama pengajuan pertamanya berjalan.
-- **Bisa Dikembalikan** dihitung dari pembukuan. Pernyataan dan bukti transfer dari pelanggan tidak menaikkan angkanya.
+- **Bisa Dikembalikan** adalah yang terkecil antara sisa di pembukuan dan uang yang terbukti masuk ke bank. Pernyataan dan bukti transfer dari pelanggan tidak menaikkan angkanya.
 - **Asisten AI** tidak bisa membaca pengajuan, kontak portal, dan berkasnya.
 
 **Yang bisa dilihat siapa**
@@ -392,9 +407,10 @@ Data yang bertentangan menurunkan tingkatnya dan selalu ditampilkan, misalnya re
 
 **Batasan saat ini**
 
-- Persetujuan, pencairan, dan bukti bayarnya belum ada. Pembayaran tetap lewat alur yang biasa berlaku di perusahaan Anda.
+- Pencairan dan bukti bayarnya belum ada. Pembayaran tetap lewat alur yang biasa berlaku di perusahaan Anda, oleh orang yang bukan penyetujunya.
 - Kode verifikasi baru lewat email, belum WhatsApp.
-- Pengajuan hanya dibuat pelanggan dari portalnya; petugas belum bisa membuatkannya.
+- Pembayaran yang belum cocok dengan mutasi bank belum bisa diajukan, termasuk pembayaran lewat gateway.
+- Barang yang sudah dikirim tanpa retur belum diperingatkan di pengajuannya.
 - Satu pengajuan untuk satu uang. Dua kelebihan bayar berarti dua pengajuan.
 - Berkas dari pelanggan belum dipindai antivirus. PDF berisi skrip atau lampiran ditolak, dan foto ditulis ulang.
 - Masa simpan KTP bawaannya 90 hari. Pastikan ke penasihat hukum Anda sebelum portalnya dipakai sungguhan.

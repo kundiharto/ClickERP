@@ -167,7 +167,7 @@ Semua diterima? Statusnya berubah sendiri menjadi Ditinjau.</field>
         <field name="model_id" ref="model_clickerp_refund_request"/>
         <field name="scope">record</field>
         <field name="sequence">3</field>
-        <field name="domain">[('state', '=', 'review'), ('source_kind', '=', 'invoice'), ('source_move_id.move_type', '=', 'out_invoice')]</field>
+        <field name="domain">[('state', '=', 'review'), ('source_kind', '=', 'invoice'), ('source_move_id.move_type', '=', 'out_invoice'), ('source_move_id.reversal_move_ids', '=', False)]</field>
         <field name="level">warning</field>
         <field name="title">Buat nota kreditnya dulu</field>
         <field name="body">Uangnya baru bisa dikembalikan setelah nota kredit untuk faktur ini diterbitkan.</field>
@@ -182,14 +182,61 @@ Buat nota kredit sesuai yang dibatalkan.</field>
         <field name="model_id" ref="model_clickerp_refund_request"/>
         <field name="scope">record</field>
         <field name="sequence">6</field>
-        <field name="domain">[('state', '=', 'review')]</field>
-        <field name="level">info</field>
-        <field name="title">Pengajuan ini siap ditinjau</field>
-        <field name="body">Persetujuan dan pembayaran lewat sistem belum tersedia. Jangan membayar di luar alur yang biasa berlaku di perusahaan Anda.</field>
-        <field name="steps">Pastikan “Bisa Dikembalikan” cukup.
-Tidak bisa diproses? Klik “Tolak” dan tulis pesannya.</field>
+        <field name="domain">[('state', '=', 'review'), '|', '|', ('source_kind', '!=', 'invoice'), ('source_move_id.move_type', '!=', 'out_invoice'), ('source_move_id.reversal_move_ids', '!=', False)]</field>
+        <field name="level">action</field>
+        <field name="title">Siap dimintakan persetujuan</field>
+        <field name="body">Uangnya dipesan begitu persetujuan diminta, jadi tidak bisa dijanjikan ke pengajuan lain.</field>
+        <field name="steps">Pastikan “Dananya” sudah Dana Tersedia.
+Hanya sebagian yang dikembalikan? Kurangi “Akan Dikembalikan”.
+Klik “Minta Persetujuan”. Anda tidak bisa menyetujuinya sendiri.</field>
+        <field name="highlight_buttons">action_request_approval</field>
         <field name="actor_group_ids" eval="[(6, 0, [ref('account.group_account_user')])]"/>
-        <field name="reader_title">Keuangan sedang memeriksa pengajuan ini</field>
+        <field name="reader_title">Keuangan sedang mengerjakan pengajuan ini</field>
+    </record>
+    <record id="guide_refund_manual" model="clickerp.guide.rule">
+        <field name="code">guide_refund_manual</field>
+        <field name="model_id" ref="model_clickerp_refund_request"/>
+        <field name="scope">record</field>
+        <field name="sequence">2</field>
+        <field name="domain">[('state', '=', 'submitted'), ('staff_id', '!=', False), ('manual_by_id', '=', False)]</field>
+        <field name="level">action</field>
+        <field name="title">Pastikan pelanggannya memang meminta ini</field>
+        <field name="body">Pengajuan ini dibuatkan petugas, jadi pelanggannya belum memasukkan kode verifikasi.</field>
+        <field name="steps">Hubungi pelanggan lewat nomor yang sudah lama tercatat.
+Klik “Pastikan Pelanggannya” dan tulis caranya. Yang membuatkan pengajuan tidak bisa melakukannya.</field>
+        <field name="highlight_buttons">action_manual_verify</field>
+        <field name="actor_group_ids" eval="[(6, 0, [ref('account.group_account_user')])]"/>
+        <field name="reader_title">Keuangan sedang mengerjakan pengajuan ini</field>
+    </record>
+    <record id="guide_refund_approval" model="clickerp.guide.rule">
+        <field name="code">guide_refund_approval</field>
+        <field name="model_id" ref="model_clickerp_refund_request"/>
+        <field name="scope">record</field>
+        <field name="sequence">8</field>
+        <field name="domain">[('state', '=', 'approval')]</field>
+        <field name="level">info</field>
+        <field name="title">Menunggu keputusan penyetuju</field>
+        <field name="body">Nominal, rekening, dan uangnya terkunci. Penyetuju yang terlambat diingatkan sendiri.</field>
+        <field name="steps">Klik “Persetujuan” untuk melihat siapa yang ditunggu.
+Ada yang keliru? Klik “Tarik Kembali”.</field>
+        <field name="highlight_buttons">action_withdraw_approval</field>
+        <field name="actor_group_ids" eval="[(6, 0, [ref('account.group_account_user')])]"/>
+        <field name="reader_title">Keuangan sedang mengerjakan pengajuan ini</field>
+    </record>
+    <record id="guide_refund_approved" model="clickerp.guide.rule">
+        <field name="code">guide_refund_approved</field>
+        <field name="model_id" ref="model_clickerp_refund_request"/>
+        <field name="scope">record</field>
+        <field name="sequence">9</field>
+        <field name="domain">[('state', '=', 'approved')]</field>
+        <field name="level">info</field>
+        <field name="title">Disetujui, uangnya sudah dipesan</field>
+        <field name="body">Pembayaran dari layar ini belum tersedia. Bayar lewat alur yang biasa berlaku di perusahaan Anda, oleh orang yang bukan penyetujunya.</field>
+        <field name="steps">Klik “Lihat Nomor” untuk rekening lengkapnya; pembukaannya tercatat.
+Batal dibayar? Klik “Tarik Kembali”.</field>
+        <field name="highlight_buttons">action_show_account</field>
+        <field name="actor_group_ids" eval="[(6, 0, [ref('account.group_account_user')])]"/>
+        <field name="reader_title">Keuangan sedang mengerjakan pengajuan ini</field>
     </record>
     <record id="guide_refund_wait" model="clickerp.guide.rule">
         <field name="code">guide_refund_wait</field>

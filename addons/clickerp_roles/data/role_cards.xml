@@ -33,12 +33,12 @@
     </record>
     <record id="role_accountant" model="res.groups">
         <field name="role_area">Keuangan</field>
-        <field name="role_allow">Mencatat faktur, tagihan, pembayaran, bank, pajak, dan membaca laporan keuangan. Mencari pemilik uang masuk yang belum dikenal. Memeriksa pengajuan pengembalian dana dari pelanggan. Mengirim Konfirmasi Order ke pelanggan.</field>
+        <field name="role_allow">Mencatat faktur, tagihan, pembayaran, bank, pajak, dan membaca laporan keuangan. Mencari pemilik uang masuk yang belum dikenal. Memeriksa pengajuan pengembalian dana dari pelanggan dan meminta persetujuannya. Mengirim Konfirmasi Order ke pelanggan.</field>
         <field name="role_deny">Mengubah bagan akun dan pengaturan pembukuan. Melihat gaji per orang.</field>
     </record>
     <record id="role_finance_manager" model="res.groups">
         <field name="role_area">Keuangan</field>
-        <field name="role_allow">Semua pekerjaan Akuntan, ditambah pengaturan akun, pajak, uang masuk, dan tutup buku.</field>
+        <field name="role_allow">Semua pekerjaan Akuntan, ditambah pengaturan akun, pajak, uang masuk, penyetuju pengembalian dana, dan tutup buku.</field>
         <field name="role_deny">Melihat gaji per orang. Mengubah pengaturan sistem.</field>
     </record>
     <record id="role_production" model="res.groups">

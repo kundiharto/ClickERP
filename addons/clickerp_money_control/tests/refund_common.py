@@ -34,6 +34,7 @@ class RefundCommon(MoneyCommon):
         cls.andal.write({'name': 'PT Andalan Uji Coba', 'email': 'dana@andalan.example'})       # pembuat akun uji mengganti keduanya
         cls.bintang.write({'name': 'CV Bintang Percontohan', 'email': 'kas@bintang.example'})
         cls.company.email = 'keuangan@perusahaan.example'
+        cls.checker = new_test_user(cls.env, 'dana_pemeriksa', 'base.group_user,base.group_partner_manager,account.group_account_user,clickerp_money_control.group_money_verifier')
 
     def setUp(self):
         super().setUp()

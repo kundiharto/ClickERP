@@ -21,11 +21,12 @@ from .refund_evidence import KINDS
 from .refund_type import SOURCES
 from .statement_line import FINANCE
 
-STATES = [('draft', 'Draf Pelanggan'), ('submitted', 'Periksa Berkas'), ('review', 'Ditinjau'), ('revise', 'Menunggu Pelanggan'), ('rejected', 'Ditolak'), ('cancelled', 'Dibatalkan')]
+STATES = [('draft', 'Draf Pelanggan'), ('submitted', 'Periksa Berkas'), ('review', 'Ditinjau'), ('revise', 'Menunggu Pelanggan'), ('approval', 'Menunggu Persetujuan'), ('approved', 'Disetujui'), ('rejected', 'Ditolak'), ('cancelled', 'Dibatalkan')]
 RISKS = [('low', 'Rendah'), ('medium', 'Sedang'), ('high', 'Tinggi')]
 FUNDS = [('waiting', 'Menunggu Dana Terbukti'), ('found', 'Ditemukan, Belum Dibukukan'), ('note', 'Menunggu Nota Kredit'), ('short', 'Sisanya Kurang'), ('ready', 'Dana Tersedia')]
 FILES_BY_RISK = {'low': (), 'medium': ('account',), 'high': ('account', 'identity')}
-LIVE = "state IN ('submitted', 'review', 'revise')"
+LIVE_STATES = ('submitted', 'review', 'revise', 'approval', 'approved')
+LIVE = f'state IN {LIVE_STATES}'
 DRAFT_DAYS = 7
 NEW_CONTACT_DAYS = 30
 
@@ -52,7 +53,11 @@ class RefundRequest(models.Model):
     name = fields.Char('Nomor', required=True, readonly=True, default='/', copy=False)
     token = fields.Char(readonly=True, copy=False, index=True, groups=NO_ACCESS)
     company_id = fields.Many2one('res.company', 'Perusahaan', required=True, readonly=True, ondelete='restrict', index=True)
-    contact_id = fields.Many2one('clickerp.refund.contact', 'Kontak Portal', required=True, readonly=True, ondelete='restrict')
+    contact_id = fields.Many2one('clickerp.refund.contact', 'Kontak Portal', readonly=True, ondelete='restrict')
+    known_name = fields.Char('Nama yang Dikenal', readonly=True, help='Nama pelanggan saat diundang. Dibandingkan dengan nama pemilik rekening tujuan.')
+    staff_id = fields.Many2one('res.users', 'Dibuatkan Oleh', readonly=True, help='Petugas yang mengisi pengajuan ini untuk pelanggan.')
+    manual_by_id = fields.Many2one('res.users', 'Diverifikasi Oleh', readonly=True)
+    manual_note = fields.Char('Cara Memastikan', readonly=True)
     requester_id = fields.Many2one('res.partner', 'Pengaju', required=True, readonly=True, ondelete='restrict')
     partner_id = fields.Many2one('res.partner', 'Pelanggan', required=True, readonly=True, ondelete='restrict', index=True)
     type_id = fields.Many2one('clickerp.refund.type', 'Jenis', required=True, readonly=True, ondelete='restrict', tracking=True)
@@ -66,6 +71,7 @@ class RefundRequest(models.Model):
     available_amount = fields.Monetary('Bisa Dikembalikan', compute='_compute_fund', compute_sudo=True, help='Sisa uangnya di pembukuan sekarang. Pernyataan pelanggan tidak pernah menaikkan angka ini.')
     currency_id = fields.Many2one('res.currency', 'Mata Uang', required=True, readonly=True)
     requested_amount = fields.Monetary('Diminta', required=True, readonly=True, tracking=True)
+    approved_amount = fields.Monetary('Akan Dikembalikan', tracking=True, help='Bisa dikurangi sebelum persetujuannya diminta. Sesudahnya terkunci.')
     reason = fields.Text('Alasan Pelanggan', readonly=True)
     transfer_date = fields.Date('Tanggal Transfer', readonly=True)
     transfer_journal_id = fields.Many2one('account.journal', 'Rekening yang Dituju', readonly=True)
@@ -91,6 +97,8 @@ class RefundRequest(models.Model):
 
     _token = models.UniqueIndex('(token)')
     _amount = models.Constraint('CHECK (requested_amount > 0)', 'Nominalnya harus lebih dari nol.')
+    _approved = models.Constraint('CHECK (approved_amount > 0 AND approved_amount <= requested_amount)', 'Yang dikembalikan harus lebih dari nol dan tidak melebihi yang diminta.')
+    _identity = models.Constraint('CHECK (contact_id IS NOT NULL OR staff_id IS NOT NULL)', 'Pengajuan harus berasal dari pelanggan atau petugas.')
     _source_once = models.UniqueIndex(f'(source_move_id) WHERE source_move_id IS NOT NULL AND {LIVE}', 'Uang ini sudah punya pengajuan yang berjalan.')
     _transfer_once = models.UniqueIndex(f'(company_id, partner_id, transfer_date, requested_amount) WHERE source_move_id IS NULL AND {LIVE}', 'Transfer ini sudah punya pengajuan yang berjalan.')
 
@@ -105,8 +113,12 @@ class RefundRequest(models.Model):
 
     def write(self, vals):
         own = {name for name in vals if name in self._fields and self._fields[name]._module == 'clickerp_money_control'}
-        if not self.env.su and own - {'user_id'}:
+        if not self.env.su and own - {'user_id', 'approved_amount'}:
             raise UserError(self.env._('Isi dan status pengajuan hanya berubah lewat tombolnya.'))
+        if not self.env.su and 'approved_amount' in vals:
+            self._need_finance('review')
+            for request in self:
+                request._event('amount_changed', f"{request._money(request.approved_amount)} → {request._money(vals['approved_amount'])}", before=request.approved_amount, after=vals['approved_amount'])
         before = {request.id: request.user_id for request in self} if not self.env.su and 'user_id' in vals else {}
         result = super().write(vals)
         for request in self.filtered(lambda r: r.id in before and r.user_id != before[r.id]):
@@ -139,16 +151,17 @@ class RefundRequest(models.Model):
         lines = move.line_ids.filtered(lambda aml: aml.partner_id.commercial_partner_id == partner and aml.parent_state == 'posted' and aml.amount_residual < 0 and (aml.account_id.account_type == 'asset_receivable' or aml.account_id == deposit))
         return abs(sum(lines.mapped('amount_residual_currency'))) if len(lines.currency_id) == 1 else 0.0
 
-    @api.depends('source_move_id.line_ids.amount_residual', 'source_kind', 'requested_amount', 'fund_case_id.reclass_move_id.line_ids.amount_residual', 'fund_case_id.state')
+    @api.depends('source_move_id.line_ids.amount_residual', 'source_move_id.reversal_move_ids.line_ids.amount_residual', 'source_move_id.reversal_move_ids.state', 'source_kind', 'approved_amount',
+                 'payout_move_id', 'fund_case_id.reclass_move_id.line_ids.amount_residual', 'fund_case_id.state')
     def _compute_fund(self):
         for request in self:
-            move, case = request.source_move_id, request.fund_case_id
-            request.available_amount = sum(self._open_credit(doc, request.partner_id) for doc in move | case.reclass_move_id)
-            if request.currency_id.compare_amounts(request.available_amount, request.requested_amount) >= 0:
+            move, case, payout = request.source_move_id, request.fund_case_id, request.payout_move_id or request._payout_move()
+            request.available_amount = self._limit(payout, request.partner_id, request) if payout else 0.0
+            if payout and request.currency_id.compare_amounts(request.available_amount, request.approved_amount) >= 0:
                 request.fund_state = 'ready'
             elif not move:
                 request.fund_state = 'waiting'
-            elif request.source_kind == 'invoice' and move.move_type == 'out_invoice':
+            elif request.source_kind == 'invoice' and move.move_type == 'out_invoice' and not payout:
                 request.fund_state = 'note'
             else:
                 request.fund_state = 'found' if case and not case._booked() else 'short'
@@ -162,7 +175,7 @@ class RefundRequest(models.Model):
                            request.reason, request.dest_print, request.dest_holder, request.dest_bank])
 
     @api.model
-    def _portal_save(self, contact, values, draft=None):
+    def _portal_save(self, contact, values, draft=None, staff=None):
         """Buat draf, atau perbarui draf yang sama. Setiap perubahan menggugurkan kode yang sudah dikirim."""
         self, contact = self.sudo(), contact.sudo()
         if draft:
@@ -197,9 +210,9 @@ class RefundRequest(models.Model):
                 raise UserError(_('Isi tanggal transfernya. Tanggalnya tidak boleh di masa depan.'))
         journal = contact._bank_journals().filtered(lambda j: j.id == number('journal')) if refund_type.ask_account else self.env['account.journal']
         vals = {
-            'company_id': company.id, 'contact_id': contact.id, 'requester_id': contact.partner_id.id, 'partner_id': contact.commercial_partner_id.id, 'type_id': refund_type.id,
-            'source_kind': kind, 'source_move_id': source['move'].id if source else False, 'currency_id': currency.id, 'requested_amount': amount, 'reason': text('reason', 2000),
-            'transfer_date': day, 'transfer_journal_id': journal.id}
+            'company_id': company.id, 'contact_id': contact._origin.id, 'known_name': contact.known_name, 'requester_id': contact.partner_id.id, 'partner_id': contact.commercial_partner_id.id, 'type_id': refund_type.id,
+            'source_kind': kind, 'source_move_id': source['move'].id if source else False, 'currency_id': currency.id, 'requested_amount': amount, 'approved_amount': amount, 'reason': text('reason', 2000),
+            'transfer_date': day, 'transfer_journal_id': journal.id, 'staff_id': staff.id if staff else False}
         account = self._portal_account(contact, source, values, text)
         if draft:
             draft.write(vals)
@@ -239,18 +252,20 @@ class RefundRequest(models.Model):
         for request in self.sudo():
             _, contact, high, medium = self.env._, request.contact_id, [], []
             company_amount = request.currency_id._convert(request.requested_amount, request.company_id.currency_id, request.company_id, fields.Date.context_today(self))
-            known = {plain_name(name) for name in (contact.known_name, request._sender_name()) if name}
+            known = {plain_name(name) for name in (request.known_name, request._sender_name()) if name}
             if request.type_id.high_risk:
                 high.append(_('Jenis pengajuan ini selalu diperiksa identitasnya'))
             if plain_name(request.dest_holder) not in known and not request.dest_origin:
-                high.append(_('Pemilik rekening tujuan (%(holder)s) bukan %(name)s', holder=request.dest_holder, name=contact.known_name))
+                high.append(_('Pemilik rekening tujuan (%(holder)s) bukan %(name)s', holder=request.dest_holder, name=request.known_name))
             if contact.replaced and contact.confirmed_at and contact.confirmed_at > fields.Datetime.now() - timedelta(days=NEW_CONTACT_DAYS):
                 high.append(_('Alamat penerima kodenya baru diganti'))
-            if self.env['clickerp.refund.contact'].sudo().search_count([('partner_id', '=', contact.partner_id.id), ('company_id', '=', request.company_id.id), ('state', '=', 'waiting')], limit=1):
+            if self.env['clickerp.refund.contact'].sudo().search_count([('partner_id', '=', request.requester_id.id), ('company_id', '=', request.company_id.id), ('state', '=', 'waiting')], limit=1):
                 high.append(_('Email pelanggan baru diganti dan belum dibenarkan'))
             others = [('id', '!=', request.id), ('company_id', '=', request.company_id.id), ('partner_id', '!=', request.partner_id.id), ('state', 'not in', ('draft', 'cancelled'))]
             if request.dest_sealed and (same := self.sudo().search([*others, ('dest_print', 'in', prints(request._account_number(), 'account'))], limit=1)):
                 high.append(_('Rekening tujuannya juga dipakai pelanggan lain di %s', same.name))
+            if request.dest_sealed and (employee := self._employee_of(request._account_number())):
+                high.append(_('Rekening tujuannya milik karyawan: %s', employee.name))
             if not request.source_move_id and (same := self.sudo().search([*others, ('transfer_date', '=', request.transfer_date), ('requested_amount', '=', request.requested_amount)], limit=1)):
                 high.append(_('Transfer dengan tanggal dan nominal yang sama diajukan pelanggan lain di %s', same.name))
             if not request.dest_origin:
@@ -261,9 +276,15 @@ class RefundRequest(models.Model):
             if (request.risk, request.risk_note) != (risk, note):
                 request.write({'risk': risk, 'risk_note': note})
 
+    @api.model
+    def _employee_of(self, number):
+        """Karyawan pemilik rekening ini, bila ada. Pengembalian ke rekening karyawan selalu diperiksa sebagai risiko tinggi."""
+        accounts = self.env['res.partner.bank'].sudo().search([('sanitized_account_number', '=', number)])
+        return self.env['hr.employee'].sudo().search([('bank_account_ids', 'in', accounts.ids)], limit=1) if accounts else self.env['hr.employee']
+
     def _sender_name(self):
         """Nama pengirim menurut bank, bila uangnya sudah ketemu."""
-        return self.contact_id._bank_lines(self.source_move_id)[:1].partner_name
+        return self.env['clickerp.refund.contact']._bank_lines(self.source_move_id)[:1].partner_name if self.source_move_id else False
 
     def _missing_files(self):
         """Jenis berkas yang masih harus diunggah pelanggan. Yang ditolak dihitung belum ada."""
@@ -281,7 +302,7 @@ class RefundRequest(models.Model):
     def _add_file(self, kind, name, content):
         self.ensure_one()
         request = self.sudo()
-        request._lock('draft', 'revise')
+        request._lock(*(('submitted', 'review', 'revise') if request.staff_id else ('draft', 'revise')))
         return self.env['clickerp.refund.evidence'].sudo()._store(request, kind, name, content)
 
     # ------------------------------------------------------------------ kode dan pengiriman
@@ -293,7 +314,7 @@ class RefundRequest(models.Model):
     def _twin(self):
         """Pengajuan lain yang masih berjalan untuk uang yang sama."""
         self.ensure_one()
-        live = [('id', '!=', self.id), ('state', 'in', ('submitted', 'review', 'revise'))]
+        live = [('id', '!=', self.id), ('state', 'in', LIVE_STATES)]
         same = [('source_move_id', '=', self.source_move_id.id)] if self.source_move_id else [
             ('source_move_id', '=', False), ('company_id', '=', self.company_id.id), ('partner_id', '=', self.partner_id.id), ('transfer_date', '=', self.transfer_date), ('requested_amount', '=', self.requested_amount)]
         return self.sudo().search(live + same, limit=1)
@@ -309,12 +330,21 @@ class RefundRequest(models.Model):
         request._assess()
         if request._missing_files():
             return _('Masih kurang: %s.', request.missing_text)
-        if twin := request._twin():
-            return _('Uang ini sudah Anda ajukan di %s. Lihat pengajuan itu untuk perkembangannya.', twin.name)
-        if request.source_move_id and request.currency_id.compare_amounts(request.requested_amount, request._offered()) > 0:
-            return _('Sisa uangnya berubah sejak draf ini dibuat. Klik “Ubah” untuk memperbarui nominalnya.')
-        if problem := self.env['clickerp.refund.challenge'].sudo()._check(request, code):
+        if problem := request._blocked() or self.env['clickerp.refund.challenge'].sudo()._check(request, code):
             return problem
+        return request._enter()
+
+    def _blocked(self):
+        """→ '' bila uangnya masih bisa diajukan, atau penjelasannya."""
+        if twin := self._twin():
+            return self.env._('Uang ini sudah diajukan di %s. Lihat pengajuan itu untuk perkembangannya.', twin.name)
+        if self.source_move_id and self.currency_id.compare_amounts(self.requested_amount, self._offered()) > 0:
+            return self.env._('Sisa uangnya berubah sejak draf ini dibuat. Klik “Ubah” untuk memperbarui nominalnya.')
+        return ''
+
+    def _enter(self):
+        """Masuk ke antrean Keuangan. → '' atau penjelasan bila uangnya baru saja diajukan di tempat lain."""
+        request, _ = self.sudo(), self.env._
         try:
             with mute_logger('odoo.sql_db'), self.env.cr.savepoint():
                 # Penugasannya diberitahukan lewat Pekerjaan Saya, jadi tidak perlu email kedua.
@@ -323,7 +353,7 @@ class RefundRequest(models.Model):
         except UniqueViolation:
             return _('Uang ini baru saja diajukan dari halaman lain. Buka daftar pengajuan untuk melihatnya.')
         request._event('refund_submitted', f'{request.type_id.name} · {request._amount_text()}', amount=request.requested_amount, currency=request.currency_id.name, risk=request.risk,
-                       reasons=request.risk_note or '', account=f'•••• {request.dest_last4}', origin=request.dest_origin)
+                       reasons=request.risk_note or '', account=f'•••• {request.dest_last4}', origin=request.dest_origin, staff=request.staff_id.login or '')
         request._advance()
         request._tell_staff(_('Periksa pengajuan %s', request.name))
         request._tell_customer(_('Pengajuan Anda sudah kami terima.'))
@@ -331,13 +361,22 @@ class RefundRequest(models.Model):
 
     def _offered(self):
         """Batas nominal yang berlaku sekarang untuk uang ini."""
-        return next((item['amount'] for item in self.contact_id._sources() if item['move'] == self.source_move_id), 0.0)
+        return next((item['amount'] for item in self._as_contact()._sources() if item['move'] == self.source_move_id), 0.0)
+
+    def _as_contact(self):
+        """Kontak pengajunya. Untuk pengajuan yang dibuatkan petugas, kontak sementara yang tidak disimpan."""
+        self.ensure_one()
+        return self.contact_id or self._guest(self.requester_id, self.company_id)
+
+    @api.model
+    def _guest(self, partner, company):
+        return self.env['clickerp.refund.contact'].sudo().new({'partner_id': partner.id, 'company_id': company.id, 'known_name': partner.commercial_partner_id.name, 'state': 'active'})
 
     def _advance(self):
         """Semua berkas wajib sudah diterima petugas, atau memang tidak ada yang diminta: pengajuannya siap ditinjau."""
         for request in self.sudo().filtered(lambda r: r.state in ('submitted', 'review')):
             pending = request.evidence_ids.filtered(lambda e: e.state == 'new')
-            ready = not pending and not request._missing_files()
+            ready = not pending and not request._missing_files() and bool(request.contact_id or request.manual_by_id)
             if ready and request.state == 'submitted':
                 request.write({'state': 'review', 'verified_at': fields.Datetime.now()})
                 request._event('refund_verified', self.env._('Identitas dan berkasnya beres'))
@@ -360,7 +399,7 @@ class RefundRequest(models.Model):
     def _portal_cancel(self):
         self.ensure_one()
         request = self.sudo()
-        request._lock('draft', 'submitted', 'review', 'revise')
+        request._lock('draft', *LIVE_STATES)
         request._close('cancelled', 'refund_cancelled', self.env._('Dibatalkan pelanggan'))
 
     def _close(self, state, action, summary):
@@ -386,6 +425,8 @@ class RefundRequest(models.Model):
 
     def _tell_customer(self, message):
         self.ensure_one()
+        if not self.contact_id:
+            return      # dibuatkan petugas: belum ada alamat yang dipastikan miliknya
         env = self.env(user=SUPERUSER_ID) if self.env.user.share else self.env      # di obrolan internal, kabar ini bukan tulisan pelanggannya
         env.ref('clickerp_money_control.mail_template_request').clickerp_send(self.with_env(env), self.contact_id.email, email_from=self.company_id.email_formatted or None, message=message, url=f'{self.get_base_url()}/my/pengembalian/{self.token}')
 
@@ -430,6 +471,24 @@ class RefundRequest(models.Model):
         self._need_finance('submitted', 'review', 'revise')
         return self._reply('message')
 
+    def action_manual_verify(self):
+        self._need_finance('submitted', 'revise')
+        if not self.staff_id or self.manual_by_id:
+            raise UserError(self.env._('Pengajuan ini tidak menunggu verifikasi manual.'))
+        if self.staff_id == self.env.user:
+            raise UserError(self.env._('Anda yang membuatkan pengajuan ini, jadi pelanggannya dipastikan rekan lain.'))
+        return self._window('clickerp.refund.manual', self.env._('Pastikan Pelanggannya'))
+
+    def action_upload(self):
+        self._need_finance('submitted', 'review', 'revise')
+        if not self.staff_id:
+            raise UserError(self.env._('Berkas pengajuan ini diunggah pelanggan dari portalnya. Klik “Minta Dilengkapi”.'))
+        return self._window('clickerp.refund.upload', self.env._('Tambah Berkas'), kind=next(iter(self._missing_files()), 'other'))
+
+    def _window(self, model, title, **values):
+        wizard = self.env[model].create({'request_id': self.id, **values})
+        return {'type': 'ir.actions.act_window', 'name': title, 'res_model': model, 'res_id': wizard.id, 'view_mode': 'form', 'views': [(False, 'form')], 'target': 'new'}
+
     def action_link(self):
         """Hubungkan pengajuan salah transfer dengan uangnya di mutasi bank."""
         self._need_finance('submitted', 'review', 'revise')
@@ -451,7 +510,7 @@ class RefundRequest(models.Model):
     def _portal_state(self):
         self.ensure_one()
         _ = self.env._
-        return {'draft': (_('Belum dikirim'), 'secondary'), 'submitted': (_('Berkas diperiksa'), 'info'), 'review': (_('Ditinjau'), 'info'), 'revise': (_('Perlu dilengkapi'), 'warning'),
+        return {'draft': (_('Belum dikirim'), 'secondary'), 'submitted': (_('Berkas diperiksa'), 'info'), 'review': (_('Ditinjau'), 'info'), 'revise': (_('Perlu dilengkapi'), 'warning'), 'approval': (_('Ditinjau'), 'info'), 'approved': (_('Disetujui'), 'success'),
                 'rejected': (_('Ditolak'), 'danger'), 'cancelled': (_('Dibatalkan'), 'secondary')}[self.state]
 
     def _timeline(self):
@@ -462,7 +521,8 @@ class RefundRequest(models.Model):
                  (_('Identitas dan berkas diperiksa'), request.verified_at, 'done' if request.verified_at else 'now' if request.submitted_at else 'next')]
         if request.state in ('rejected', 'cancelled'):
             return [step for step in steps if step[2] == 'done'] + [(_('Ditolak') if request.state == 'rejected' else _('Dibatalkan'), request.closed_at, 'stop')]
-        return steps + [(_('Ditinjau Keuangan'), False, 'now' if request.verified_at else 'next'), (_('Dana dikirim'), False, 'next')]
+        agreed = bool(request.approved_at)
+        return steps + [(_('Ditinjau Keuangan'), request.approved_at, 'done' if agreed else 'now' if request.verified_at else 'next'), (_('Dana dikirim'), False, 'now' if agreed else 'next')]
 
     @api.model
     def _cron_purge(self):

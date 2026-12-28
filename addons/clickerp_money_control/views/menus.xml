@@ -12,5 +12,6 @@
     <menuitem id="menu_money_event" name="Jejak Kejadian" parent="menu_money_root" action="action_money_event" sequence="80"
               groups="account.group_account_readonly"/>
     <menuitem id="menu_refund_type" name="Jenis Pengembalian" parent="menu_money_root" action="action_refund_type" sequence="85" groups="account.group_account_manager"/>
+    <menuitem id="menu_refund_rule" name="Aturan Persetujuan" parent="menu_money_root" action="action_refund_rule" sequence="84" groups="account.group_account_manager"/>
     <menuitem id="menu_setup" name="Pengaturan" parent="menu_money_root" action="action_setup_open" sequence="90" groups="account.group_account_manager"/>
 </odoo>

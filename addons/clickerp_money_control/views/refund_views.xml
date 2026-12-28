@@ -5,10 +5,11 @@
         <field name="model">clickerp.refund.request</field>
         <field name="arch" type="xml">
             <list create="0" delete="0" decoration-muted="state in ('draft', 'rejected', 'cancelled')" sample="1">
+                <header><button name="%(clickerp_money_control.action_refund_new)d" type="action" string="Buatkan untuk Pelanggan" display="always" groups="account.group_account_user"/></header>
                 <field name="currency_id" column_invisible="1"/>
-                <field name="name"/><field name="submitted_at" widget="date" string="Diajukan"/><field name="partner_id"/><field name="type_id"/>
-                <field name="requested_amount" width="150px"/>
-                <field name="state" widget="badge" width="150px" decoration-info="state == 'review'" decoration-warning="state in ('submitted', 'revise')" decoration-danger="state == 'rejected'"/>
+                <field name="name"/><field name="submitted_at" widget="date" string="Diajukan" width="90px"/><field name="partner_id" width="200px"/><field name="type_id"/>
+                <field name="approved_amount" width="150px"/><field name="requested_amount" optional="hide"/>
+                <field name="state" widget="badge" width="150px" decoration-info="state in ('review', 'approval')" decoration-warning="state in ('submitted', 'revise')" decoration-success="state == 'approved'" decoration-danger="state == 'rejected'"/>
                 <field name="fund_state" widget="badge" width="190px" decoration-success="fund_state == 'ready'" decoration-warning="fund_state != 'ready'" invisible="state in ('rejected', 'cancelled')"/>
                 <field name="risk" widget="badge" width="90px" decoration-danger="risk == 'high'" decoration-warning="risk == 'medium'" decoration-success="risk == 'low'"/>
                 <field name="user_id" widget="many2one_avatar_user" width="150px" optional="show"/>
@@ -23,19 +24,32 @@
             <form create="0" delete="0" string="Pengajuan Pengembalian">
                 <header>
                     <button name="action_link" type="object" string="Hubungkan Uangnya" class="btn-primary" groups="account.group_account_user" invisible="source_move_id or state not in ('submitted', 'review', 'revise')"/>
-                    <button name="action_revise" type="object" string="Minta Dilengkapi" groups="account.group_account_user" invisible="state not in ('submitted', 'review')"/>
-                    <button name="action_message" type="object" string="Kirim Pesan" groups="account.group_account_user" invisible="state not in ('submitted', 'review', 'revise')"/>
+                    <button name="action_manual_verify" type="object" string="Pastikan Pelanggannya" class="btn-primary" groups="account.group_account_user" invisible="not staff_id or manual_by_id or state != 'submitted'"/>
+                    <button name="action_request_approval" type="object" string="Minta Persetujuan" class="btn-primary" groups="account.group_account_user" invisible="state != 'review'"/>
+                    <button name="action_withdraw_approval" type="object" string="Tarik Kembali" groups="account.group_account_user" invisible="state not in ('approval', 'approved')" confirm="Persetujuannya gugur dan harus diminta lagi dari awal. Lanjutkan?"/>
+                    <button name="action_upload" type="object" string="Tambah Berkas" groups="account.group_account_user" invisible="not staff_id or state not in ('submitted', 'review')"/>
+                    <button name="action_revise" type="object" string="Minta Dilengkapi" groups="account.group_account_user" invisible="staff_id or state not in ('submitted', 'review')"/>
+                    <button name="action_message" type="object" string="Kirim Pesan" groups="account.group_account_user" invisible="staff_id or state not in ('submitted', 'review', 'revise')"/>
                     <button name="action_reject" type="object" string="Tolak" groups="account.group_account_user" invisible="state not in ('submitted', 'review', 'revise')"/>
-                    <field name="state" widget="badge" class="ms-auto fs-6" decoration-info="state == 'review'" decoration-warning="state in ('submitted', 'revise')" decoration-danger="state == 'rejected'"/>
+                    <field name="state" widget="badge" class="ms-auto fs-6" decoration-info="state in ('review', 'approval')" decoration-warning="state in ('submitted', 'revise')" decoration-success="state == 'approved'" decoration-danger="state == 'rejected'"/>
                 </header>
+                <div class="alert alert-warning" role="alert" invisible="not approval_note or state == 'review'"><field name="approval_note" nolabel="1"/></div>
                 <sheet>
-                    <field name="currency_id" invisible="1"/><field name="company_id" invisible="1"/><field name="source_kind" invisible="1"/>
+                    <field name="currency_id" invisible="1"/><field name="company_id" invisible="1"/><field name="source_kind" invisible="1"/><field name="staff_id" invisible="1"/><field name="manual_by_id" invisible="1"/>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_approval" type="object" class="oe_stat_button" icon="check_circle" invisible="approval_status == 'none'">
+                            <div class="o_field_widget o_stat_info"><span class="o_stat_value"><field name="approval_status" nolabel="1"/></span><span class="o_stat_text">Persetujuan</span></div>
+                        </button>
+                    </div>
                     <div class="oe_title"><h1><field name="requested_amount" readonly="1"/></h1><div class="text-muted"><field name="name" readonly="1" class="oe_inline"/> · <field name="type_id" readonly="1" options="{'no_open': True}" class="oe_inline"/></div></div>
                     <group>
                         <group string="Dari Pelanggan">
                             <field name="partner_id" readonly="1"/>
                             <field name="requester_id" readonly="1" invisible="requester_id == partner_id"/>
                             <field name="reason" readonly="1"/>
+                            <field name="staff_id" string="Dibuatkan Oleh" readonly="1" widget="many2one_avatar_user" invisible="not staff_id"/>
+                            <field name="manual_by_id" string="Dipastikan Oleh" readonly="1" widget="many2one_avatar_user" invisible="not manual_by_id"/>
+                            <field name="manual_note" readonly="1" invisible="not manual_note"/>
                             <field name="transfer_date" readonly="1" invisible="not transfer_date"/>
                             <field name="transfer_journal_id" readonly="1" options="{'no_open': True}" invisible="not transfer_journal_id"/>
                             <field name="user_id" widget="many2one_avatar_user" readonly="state in ('rejected', 'cancelled')"/>
@@ -43,6 +57,8 @@
                         <group string="Uangnya">
                             <field name="fund_state" widget="badge" decoration-success="fund_state == 'ready'" decoration-warning="fund_state != 'ready'"/>
                             <field name="available_amount"/>
+                            <field name="approved_amount" readonly="state != 'review'"/>
+                            <field name="warning_text" class="text-warning" invisible="not warning_text or state in ('rejected', 'cancelled')"/>
                             <label for="source_move_id" invisible="not source_move_id"/>
                             <div class="d-flex gap-2 align-items-baseline" invisible="not source_move_id"><field name="source_move_id" readonly="1" options="{'no_open': True}"/><button name="action_open_source" type="object" string="Buka" class="btn-link p-0"/></div>
                             <label for="fund_case_id" invisible="not fund_case_id"/>
@@ -64,6 +80,7 @@
                             <field name="missing_text" invisible="not missing_text"/>
                             <field name="submitted_at" invisible="not submitted_at"/>
                             <field name="verified_at" invisible="not verified_at"/>
+                            <field name="approved_at" invisible="not approved_at"/>
                         </group>
                     </group>
                     <field name="evidence_ids" readonly="1" invisible="not evidence_ids">
@@ -92,10 +109,12 @@
         <field name="arch" type="xml">
             <search>
                 <field name="name"/><field name="partner_id"/><field name="type_id"/>
-                <filter name="live" string="Berjalan" domain="[('state', 'in', ('submitted', 'review', 'revise'))]"/>
+                <filter name="live" string="Berjalan" domain="[('state', 'in', ('submitted', 'review', 'revise', 'approval', 'approved'))]"/>
                 <filter name="files" string="Periksa Berkas" domain="[('state', '=', 'submitted')]"/>
                 <filter name="review" string="Ditinjau" domain="[('state', '=', 'review')]"/>
                 <filter name="revise" string="Menunggu Pelanggan" domain="[('state', '=', 'revise')]"/>
+                <filter name="approval" string="Menunggu Persetujuan" domain="[('state', '=', 'approval')]"/>
+                <filter name="approved" string="Disetujui" domain="[('state', '=', 'approved')]"/>
                 <separator/>
                 <filter name="mine" string="Tugas Saya" domain="[('user_id', '=', uid)]"/>
                 <filter name="risky" string="Risiko Tinggi" domain="[('risk', '=', 'high')]"/>
@@ -114,7 +133,7 @@
         <field name="context">{'search_default_live': 1}</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">Belum ada pengajuan dari pelanggan</p>
-            <p>Pelanggan mengajukan dari portalnya. Undang mereka di menu Kontak Portal, setelah portalnya dibuka di Pengaturan.</p>
+            <p>Pelanggan mengajukan dari portalnya; undang mereka di menu Kontak Portal. Pelanggan tidak memakai portal? Klik “Buatkan untuk Pelanggan”.</p>
         </field>
     </record>
 
@@ -201,5 +220,28 @@
         <field name="res_model">clickerp.refund.type</field>
         <field name="view_mode">list</field>
         <field name="context">{'active_test': False}</field>
+    </record>
+
+    <record id="view_refund_rule_list" model="ir.ui.view">
+        <field name="name">clickerp.refund.rule.list</field>
+        <field name="model">clickerp.refund.rule</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" decoration-danger="approver_names == 'Belum diisi'">
+                <field name="currency_id" column_invisible="1"/>
+                <field name="sequence" widget="handle"/><field name="name"/><field name="extra" width="90px"/><field name="max_amount" width="150px"/><field name="risk" width="110px"/><field name="type_id" optional="show"/><field name="new_account" optional="hide"/>
+                <field name="category_id" optional="hide"/><field name="approver_names"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/><field name="active" widget="boolean_toggle"/>
+                <button name="action_open_approvers" type="object" string="Isi Penyetuju" icon="group"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_refund_rule" model="ir.actions.act_window">
+        <field name="name">Aturan Persetujuan</field>
+        <field name="res_model">clickerp.refund.rule</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada aturan, jadi tidak ada yang bisa disetujui</p>
+            <p>Aturan dibaca dari atas. Baris pertama yang cocok menentukan penyetujunya, dan baris bertanda Tambahan menambah penyetuju.</p>
+        </field>
     </record>
 </odoo>

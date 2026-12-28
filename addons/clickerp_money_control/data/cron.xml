@@ -30,4 +30,14 @@
         <field name="interval_type">days</field>
         <field name="nextcall" eval="(DateTime.now() + timedelta(days=1)).strftime('%Y-%m-%d 19:00:00')"/>
     </record>
+    <record id="cron_watch" model="ir.cron">
+        <field name="name">Pengembalian dana: ingatkan penyetuju dan jaga uangnya</field>
+        <field name="model_id" ref="model_clickerp_refund_request"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_watch()</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="nextcall" eval="(DateTime.now() + timedelta(days=1)).strftime('%Y-%m-%d 00:30:00')"/>
+    </record>
 </odoo>

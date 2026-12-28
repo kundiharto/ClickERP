@@ -17,8 +17,11 @@ ACTIONS = [
     ('contact_scope', 'Jangkauan kontak diubah'), ('otp_sent', 'Kode verifikasi dikirim'), ('otp_unsent', 'Kode verifikasi gagal dikirim'), ('otp_failed', 'Kode verifikasi salah'),
     ('otp_locked', 'Kode verifikasi terkunci'), ('refund_submitted', 'Pengajuan dikirim'), ('refund_verified', 'Identitas dan berkas beres'), ('refund_completed', 'Pengajuan dilengkapi'),
     ('refund_revise', 'Diminta dilengkapi'), ('refund_message', 'Pesan ke pelanggan'), ('refund_linked', 'Uangnya dihubungkan'), ('refund_rejected', 'Pengajuan ditolak'),
-    ('refund_cancelled', 'Pengajuan dibatalkan'), ('account_opened', 'Nomor rekening dibuka'), ('evidence_opened', 'Berkas dibuka'), ('evidence_accepted', 'Berkas diterima'),
-    ('evidence_refused', 'Berkas ditolak'), ('evidence_purged', 'Isi berkas dihapus')]
+    ('refund_cancelled', 'Pengajuan dibatalkan'), ('account_opened', 'Nomor rekening dibuka'), ('evidence_added', 'Berkas ditambahkan petugas'), ('evidence_opened', 'Berkas dibuka'), ('evidence_accepted', 'Berkas diterima'),
+    ('evidence_refused', 'Berkas ditolak'), ('evidence_purged', 'Isi berkas dihapus'),
+    ('refund_created', 'Pengajuan dibuatkan petugas'), ('manual_verified', 'Pelanggan dipastikan petugas'), ('amount_changed', 'Nominal diubah'), ('approval_requested', 'Persetujuan diminta'),
+    ('approval_granted', 'Disetujui'), ('approval_refused', 'Ditolak penyetuju'), ('approval_withdrawn', 'Persetujuan ditarik'), ('approval_escalated', 'Diteruskan ke atasan penyetuju'),
+    ('rule_changed', 'Aturan persetujuan diubah')]
 
 
 def _digest(previous, payload):

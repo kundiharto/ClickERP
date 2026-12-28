@@ -153,7 +153,7 @@ class TestRefundRequest(RefundCommon):
         self._files(request, 'transfer', 'account', 'identity')
         self.assertFalse(self._send(request))
         self.assertEqual((request.state, request.verified_at), ('submitted', False))
-        files = request.evidence_ids.with_user(self.staff)
+        files = request.evidence_ids.with_user(self.checker)
         files[0].action_accept()
         self.assertEqual(request.state, 'submitted')
         files[1:].action_accept()

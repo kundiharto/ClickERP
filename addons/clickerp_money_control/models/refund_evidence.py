@@ -17,6 +17,7 @@ from odoo.tools.pdf import PdfReader
 from .crypt import box
 from .statement_line import FINANCE
 
+VERIFIER = 'clickerp_money_control.group_money_verifier'
 KINDS = [('transfer', 'Bukti transfer'), ('account', 'Bukti pemilik rekening'), ('identity', 'Identitas (KTP, SIM, atau NPWP)'), ('other', 'Berkas pendukung')]
 PDF_BYTES, PHOTO_BYTES = 5 * 1024 * 1024, 15 * 1024 * 1024      # foto ponsel diperkecil sebelum disimpan
 PIXELS, SIDE, NODES, FILES = 50_000_000, 2400, 20_000, 12
@@ -126,8 +127,8 @@ class RefundEvidence(models.Model):
         kept, mimetype = self._inspect(content)
         digest = hashlib.sha256(content).hexdigest()
         old = request.evidence_ids.filtered(lambda e: e.kind == kind and e.kind != 'other')
-        if request.state == 'draft':
-            old.unlink()
+        if request.state == 'draft' or request.staff_id:
+            old.filtered(lambda e: e.state == 'new').unlink()
         if len(request.evidence_ids) >= FILES:
             raise UserError(self.env._('Berkasnya sudah terlalu banyak. Hubungi kami bila masih ada yang perlu dikirim.'))
         if kind == 'transfer' and self.search_count([('company_id', '=', request.company_id.id), ('kind', '=', 'transfer'), ('sha256', '=', digest), ('state', '!=', 'refused')], limit=1):
@@ -181,6 +182,11 @@ class RefundEvidence(models.Model):
         return True
 
     def action_accept(self):
+        """Menerima bukti rekening berarti membenarkan rekening tujuannya, jadi hanya untuk orang yang ditunjuk."""
+        if any(evidence.kind == 'account' for evidence in self) and not self.env.user.has_group(VERIFIER):
+            raise AccessError(self.env._('Bukti rekening diperiksa Pemeriksa Rekening. Minta administrator menunjuknya di data pengguna.'))
+        if self.env.user in self.sudo().request_id.staff_id:
+            raise UserError(self.env._('Anda yang membuatkan pengajuan ini, jadi berkasnya diperiksa rekan lain.'))
         return self._judge('accepted', 'evidence_accepted')
 
     def action_refuse(self):

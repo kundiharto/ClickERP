@@ -15,7 +15,8 @@
                         <group string="Portal Pengembalian"><field name="currency_id" invisible="1"/><field name="money_portal_state" widget="radio"/><field name="money_refund_limit"/><field name="money_evidence_days"/></group>
                         <group string="Kode Verifikasi"><field name="money_otp_minutes"/><field name="money_otp_tries"/><field name="money_otp_hour"/><field name="money_otp_day"/><field name="money_contact_hours"/></group>
                     </group>
-                    <p class="text-muted" invisible="money_portal_state == 'closed'">Persetujuan dan pembayarannya belum ada di sistem. Selama uji coba, undang hanya pelanggan yang tahu ini percobaan.</p>
+                    <group string="Persetujuan"><group><field name="money_checker_may_approve"/><field name="money_approval_days"/></group></group>
+                    <p class="text-muted" invisible="money_portal_state == 'closed'">Pembayarannya belum ada di sistem. Selama uji coba, undang hanya pelanggan yang tahu ini percobaan.</p>
                     <group string="Jejak Kejadian"><field name="money_anchor_email" placeholder="nama@contoh.com"/></group>
                     <div class="o_horizontal_separator mt-4 mb-3 text-uppercase fw-bolder small">Kesiapan</div>
                     <field name="checks_html" nolabel="1" readonly="1"/>

@@ -8,7 +8,8 @@ from ..models.crypt import box
 
 MANAGER = 'account.group_account_manager'
 NAMES = ('money_case_days', 'money_deadline_days', 'money_duplicate_days', 'money_user_id', 'money_unidentified_account_id', 'money_deposit_account_id', 'money_anchor_email',
-         'money_portal_state', 'money_refund_limit', 'money_contact_hours', 'money_otp_minutes', 'money_otp_tries', 'money_otp_hour', 'money_otp_day', 'money_evidence_days')
+         'money_portal_state', 'money_refund_limit', 'money_contact_hours', 'money_otp_minutes', 'money_otp_tries', 'money_otp_hour', 'money_otp_day', 'money_evidence_days',
+         'money_checker_may_approve', 'money_approval_days')
 
 
 class MoneySetup(models.TransientModel):
@@ -36,6 +37,8 @@ class MoneySetup(models.TransientModel):
     money_otp_tries = fields.Integer('Batas salah kode', help='Lewat dari ini, kodenya terkunci 60 menit.')
     money_otp_hour = fields.Integer('Kiriman kode per jam')
     money_otp_day = fields.Integer('Kiriman kode per hari')
+    money_checker_may_approve = fields.Boolean('Pemeriksa rekening boleh menyetujui', help='Nyalakan bila orangnya terbatas. Yang mengajukan tetap tidak bisa menyetujui, siapa pun orangnya.')
+    money_approval_days = fields.Integer('Ingatkan penyetuju setelah (hari)', help='Lewat dua kali lipatnya, permintaannya diteruskan ke atasan penyetuju. 0 = tidak diingatkan.')
     checks_html = fields.Html('Kesiapan', compute='_compute_checks_html', sanitize=False)
 
     @api.model
@@ -53,7 +56,10 @@ class MoneySetup(models.TransientModel):
         names = lambda journals: ', '.join(journals.mapped('name'))      # noqa: E731
         numberless = banks.filtered(lambda journal: not journal.bank_account_id)
         direct = banks.filtered(lambda journal: not journal.outbound_payment_method_line_ids.payment_account_id)
-        now, later, portal = _('sekarang'), _('saat pencairan'), _('sebelum portal dibuka')
+        now, later, portal, approval = _('sekarang'), _('saat pencairan'), _('sebelum portal dibuka'), _('sebelum menyetujui pengembalian')
+        rules = self.env['clickerp.refund.rule'].sudo().search([('company_id', 'in', (False, company.id))])
+        vacant = rules.filtered(lambda rule: not rule.category_id.approver_ids and not rule.category_id.manager_approval)
+        checkers = self.env['res.users'].sudo().search_count([('all_group_ids', 'in', self.env.ref('clickerp_money_control.group_money_verifier').id), ('company_ids', 'in', company.id), ('share', '=', False)], limit=1)
         mail = self.env['ir.mail_server'].sudo().search_count([], limit=1) or config.get('smtp_server') not in (None, False, '', 'localhost')
         return [
             (bool(banks) and not banks.filtered(lambda journal: not journal.suspense_account_id), _('Setiap rekening punya akun penampung'), _('Isi Akun Penampung di Konfigurasi ▸ Jurnal'), now),
@@ -64,6 +70,10 @@ class MoneySetup(models.TransientModel):
             (bool(banks) and not direct, _('Pembayaran keluar punya akun perantara'), _('Isi di Konfigurasi ▸ Jurnal ▸ Pembayaran Keluar: %s', names(direct)), later),
             ('downpayment_account_id' not in company._fields or bool(company.downpayment_account_id), _('Akun uang muka penjualan dipilih'),
              _('Isi di Pengaturan Akuntansi. Bila kosong, faktur uang muka masuk ke pendapatan'), later),
+            (bool(rules) and not vacant, _('Setiap aturan persetujuan punya penyetuju'), _('Isi di Aturan Persetujuan: %s', ', '.join(vacant.mapped('name')) or _('belum ada aturan')), approval),
+            (bool(rules.filtered(lambda rule: not rule.extra and not rule.max_amount and not rule.type_id and not rule.risk and not rule.new_account)), _('Semua nominal punya aturan'),
+             _('Tambah aturan tanpa batas nominal, jenis, dan risiko'), approval),
+            (bool(checkers), _('Pemeriksa rekening ditunjuk'), _('Beri kelompok Pemeriksa Rekening di Pengaturan ▸ Pengguna. Dibutuhkan bila rekening tujuannya berbeda atau nominalnya di atas batas'), approval),
             (box.ready(), _('Kunci sandi terpasang'), _('Minta pengelola server mengisi MONEY_ENCRYPTION_KEY. Tanpa kunci, portalnya tetap tertutup'), portal),
             (bool(mail), _('Server email terpasang'), _('Isi di Pengaturan ▸ Teknis ▸ Server Email Keluar. Kode verifikasi dikirim lewat email'), portal),
             (bool(company.email_formatted), _('Email perusahaan terisi'), _('Isi di data perusahaan. Dipakai sebagai pengirim kode'), portal),

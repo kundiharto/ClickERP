@@ -1,5 +1,5 @@
 from odoo import api, fields, models
-from odoo.exceptions import AccessError, UserError
+from odoo.exceptions import AccessError, LockError, UserError
 
 STATES = [('new', 'Baru'), ('pending', 'Terkirim'), ('approved', 'Disetujui'),
           ('refused', 'Ditolak'), ('cancel', 'Dibatalkan')]
@@ -301,13 +301,13 @@ class ApprovalRequest(models.Model):
             self.message_post(body=self.env._('Permintaan ditolak. Alasan: %s', self.refuse_reason) if self.refuse_reason else self.env._('Permintaan ditolak.'),
                               partner_ids=(self.request_owner_id - self.env.user).partner_id.ids, message_type='comment', subtype_xmlid='mail.mt_note')
 
-    def _supersede(self):
-        """Tutup permintaan yang isinya sudah berubah karena diganti permintaan baru."""
+    def _supersede(self, note=None):
+        """Tutup permintaan yang tidak berlaku lagi, biasanya karena isinya berubah dan diganti permintaan baru."""
         for rec in self.sudo():
             rec.approver_ids.write({'status': 'cancel'})
             rec._clear_activities()
             rec.state = 'cancel'
-            rec.message_post(body=self.env._('Digantikan permintaan baru karena isi transaksinya berubah.'))
+            rec.message_post(body=note or self.env._('Digantikan permintaan baru karena isi transaksinya berubah.'))
 
     def _linked_record(self):
         self.ensure_one()
@@ -349,17 +349,28 @@ class ApprovalRequest(models.Model):
         self._check_ready()
         self._check_approvers()
         self._note_own_decision()
+        self.mapped('approval_minimum')     # hanya dihitung selagi Baru; permintaan yang dibuat dan dikirim sekaligus belum sempat dihitung
         for rec in self.sudo():
             rec.approver_ids.write({'status': 'new'})
             rec.state = 'pending'
             rec._ask_next()
         return True
 
+    def _lock_decision(self):
+        """Dua penyetuju yang menekan tombol bersamaan diproses bergantian. Tanpa ini keduanya merasa masih menunggu yang lain."""
+        try:
+            self.sudo().lock_for_update()
+        except LockError as error:
+            raise UserError(self.env._('Permintaan ini sedang diputuskan orang lain. Muat ulang halamannya, lalu coba lagi.')) from error
+        self.invalidate_recordset(['state'])
+        self.approver_ids.invalidate_recordset(['status'])
+
     def _my_lines(self, status):
         self.ensure_one()
         return self.approver_ids.filtered(lambda a: a.user_id == self.env.user and a.status in status)
 
     def action_approve(self):
+        self._lock_decision()
         for rec in self:
             if rec.state != 'pending':
                 raise UserError(self.env._('Permintaan tidak sedang menunggu persetujuan.'))
@@ -384,6 +395,7 @@ class ApprovalRequest(models.Model):
             if len(self) > 1:
                 raise UserError(self.env._('Tulis alasan penolakannya, atau tolak satu per satu.'))
             return self.env['clickerp.approval.refuse'].create({'request_id': self.id})._open()
+        self._lock_decision()
         for rec in self:
             rec.sudo().refuse_reason = reason or rec._linked_record().decision_note
             rec._my_lines(['pending']).sudo().write({'status': 'refused'})
@@ -439,6 +451,7 @@ class ApprovalRequest(models.Model):
     def action_force_approve(self):
         if not self.env.user.has_group('clickerp_approvals.group_approval_user'):
             raise AccessError(self.env._('Hanya petugas persetujuan yang dapat memaksa persetujuan.'))
+        self._lock_decision()
         for rec in self:
             if rec.state != 'pending':
                 raise UserError(self.env._('Hanya permintaan berstatus Terkirim yang dapat disetujui paksa.'))

@@ -22,11 +22,14 @@ class ResCompany(models.Model):
     money_otp_day = fields.Integer('Kiriman Kode per Hari', default=10)
     money_evidence_days = fields.Integer('Masa Simpan Berkas (hari)', default=90)
 
+    money_checker_may_approve = fields.Boolean('Pemeriksa Rekening Boleh Menyetujui')
+    money_approval_days = fields.Integer('Ingatkan Penyetuju Setelah (hari)', default=2)
+
     # Longgar boleh, tetapi tidak sampai kodenya bisa ditebak atau alamat baru langsung dipercaya.
     _money_otp = models.Constraint('CHECK (money_otp_minutes BETWEEN 3 AND 30 AND money_otp_tries BETWEEN 3 AND 10 AND money_otp_hour BETWEEN 1 AND 20 AND money_otp_day BETWEEN 1 AND 50)',
                                    'Kode berlaku 3–30 menit, batas salah 3–10 kali, kiriman 1–20 per jam dan 1–50 per hari.')
-    _money_keep = models.Constraint('CHECK (money_contact_hours BETWEEN 24 AND 720 AND money_evidence_days BETWEEN 1 AND 3650 AND money_refund_limit >= 0)',
-                                    'Masa tunggu alamat baru 24–720 jam, masa simpan berkas 1–3650 hari, dan batas nominal tidak boleh negatif.')
+    _money_keep = models.Constraint('CHECK (money_contact_hours BETWEEN 24 AND 720 AND money_evidence_days BETWEEN 1 AND 3650 AND money_refund_limit >= 0 AND money_approval_days BETWEEN 0 AND 60)',
+                                    'Masa tunggu alamat baru 24–720 jam, masa simpan berkas 1–3650 hari, batas nominal tidak negatif, dan pengingat penyetuju 0–60 hari.')
 
     @api.constrains('money_case_days', 'money_deadline_days', 'money_duplicate_days')
     def _check_money_days(self):

@@ -4,7 +4,7 @@ from datetime import timedelta
 from unittest.mock import patch
 
 from odoo import fields
-from odoo.exceptions import AccessError
+from odoo.exceptions import AccessError, UserError
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
 
@@ -61,6 +61,7 @@ class TestMoneyControlRoles(TransactionCase):
         self.assertEqual([visible(u, 'menu_refund_request') for u in (self.accountant, self.director, self.sales)], [True, True, False])
         self.assertEqual([visible(u, 'menu_refund_contact') for u in (self.accountant, self.director, self.sales)], [True, False, False])
         self.assertEqual([visible(u, 'menu_refund_type') for u in (manager, self.accountant)], [True, False])
+        self.assertEqual([visible(u, 'menu_refund_rule') for u in (manager, self.accountant)], [True, False])
 
     def test_refund_follows_the_role(self):
         """Akuntan mengundang dan memeriksa, Direktur hanya membaca, sales tidak melihat apa pun, dan portal tetap tertutup sampai Manajer Keuangan membukanya."""
@@ -86,3 +87,26 @@ class TestMoneyControlRoles(TransactionCase):
             with self.assertRaises(AccessError):
                 refund.with_user(self.director).action_show_account()
             self.assertIn('998877665', refund.with_user(self.accountant).action_show_account()['params']['message'])
+
+    def test_refund_is_decided_by_the_director(self):
+        """Dengan paket peran sebenarnya: Akuntan membuatkan, rekannya memastikan pelanggan, Manajer Keuangan memilih penyetuju, dan Direktur memutuskan dari Persetujuan."""
+        manager, second = self._user('role_finance_manager'), self.accountant.copy({'login': 'mc_akuntan_dua', 'email': 'dua@example.com'})
+        with patch.dict(os.environ, {'MONEY_ENCRYPTION_KEY': 'v1:' + base64.b64encode(b'r' * 32).decode()}):
+            case = self.env['clickerp.fund.case'].browse(self.line.with_user(self.accountant).action_money_case()['res_id']).with_user(self.accountant)
+            self._run(case.action_owner(), self.accountant, partner_id=self.customer.id, basis='proof', note='FT-1', treatment='credit').action_confirm()
+            rule = self.env.ref('clickerp_money_control.refund_rule_small').with_user(manager)
+            self._run(rule.action_open_approvers(), manager, line_ids=[(5, 0, 0), (0, 0, {'user_id': self.director.id})]).action_confirm()
+            wizard = self.env['clickerp.refund.new'].with_user(self.accountant).create({'partner_id': self.customer.id})
+            wizard.write({'source_move_id': self.line.move_id.id, 'type_id': self.env.ref('clickerp_money_control.refund_type_overpaid').id, 'reason': 'Lebih bayar'})
+            refund = self.env['clickerp.refund.request'].browse(wizard.action_confirm()['res_id'])
+            self._run(refund.with_user(second).action_manual_verify(), second, note='Ditelepon ke nomor lama').action_confirm()
+            refund.with_user(self.accountant).action_request_approval()
+            approval = refund.sudo()._approval_requests()[:1]
+            self.assertEqual(approval.approver_ids.user_id, self.director)
+            for person in (self.accountant, second, manager):
+                with self.assertRaises(UserError):
+                    approval.with_user(person).action_approve()
+            self.assertTrue(approval.with_user(self.director).read(['reason', 'amount']))
+            approval.with_user(self.director).action_approve()
+            self.assertEqual(refund.state, 'approved')
+            self.assertFalse(self.env['clickerp.money.event']._verify(self.env.company))

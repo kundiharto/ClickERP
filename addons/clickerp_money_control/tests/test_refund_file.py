@@ -94,7 +94,7 @@ class TestRefundFile(RefundCommon):
         self.request._add_file('identity', '3174010101010001 Budi.pdf', PDF)
         self._files(self.request, 'transfer', 'account')
         self._send(self.request)
-        self.request.evidence_ids.with_user(self.staff).action_accept()
+        self.request.evidence_ids.with_user(self.checker).action_accept()
         self.request.evidence_ids[:1].with_user(self.staff).action_open()
         self.request.with_user(self.staff).action_show_account()
         self.request._portal_cancel()

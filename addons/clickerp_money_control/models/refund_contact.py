@@ -7,6 +7,7 @@ from odoo.exceptions import AccessError, UserError
 from odoo.tools import email_normalize
 
 from .crypt import box
+from .refund_request import LIVE_STATES
 from .statement_line import FINANCE
 
 INVOICES = 30           # faktur terbayar terbaru yang ditawarkan
@@ -104,16 +105,17 @@ class RefundContact(models.Model):
         items = []
         for move in credits.move_id:
             note = move.move_type == 'out_refund'
-            if not note and not self._bank_lines(move) and not move.origin_payment_id:
-                continue        # jurnal manual bukan bukti uang masuk
+            limit = min((ceiling for _doc, ceiling in Request._limits(move, partner)), default=0.0)
+            if limit <= 0:
+                continue        # jurnal manual, pembayaran yang belum ada di bank, atau nota kredit atas faktur yang belum dibayar
             kind = 'invoice' if note else 'deposit' if deposit in credits.filtered(lambda aml, move=move: aml.move_id == move).account_id else 'credit'
             title = self.env._('Nota kredit %s', move.name) if note else self.env._('Deposit') if kind == 'deposit' else self.env._('Uang yang belum dipakai')
-            items.append({'move': move, 'kind': kind, 'amount': Request._open_credit(move, partner), 'title': title})
+            items.append({'move': move, 'kind': kind, 'amount': limit, 'title': title})
         for move in Move.search([('commercial_partner_id', '=', partner.id), ('company_id', '=', company.id), ('move_type', '=', 'out_invoice'), ('state', '=', 'posted'),
                                  ('payment_state', 'in', ('paid', 'in_payment', 'partial'))], order='invoice_date desc, id desc', limit=INVOICES):
             title = self.env._('Faktur %s', move.name) + (f' · {move.invoice_origin}' if move.invoice_origin else '')
             items.append({'move': move, 'kind': 'invoice', 'amount': move.amount_total - move.amount_residual, 'title': title})
-        live = {request.source_move_id: request for request in Request.search([('source_move_id', 'in', [item['move'].id for item in items]), ('state', 'in', ('submitted', 'review', 'revise'))])}
+        live = {request.source_move_id: request for request in Request.search([('source_move_id', 'in', [item['move'].id for item in items]), ('state', 'in', LIVE_STATES)])}
         visible = contact._requests()
         for item in items:
             request = live.get(item['move'])

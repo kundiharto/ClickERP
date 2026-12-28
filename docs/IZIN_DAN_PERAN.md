@@ -22,8 +22,8 @@ Dibuat pada gelombang 1 perbaikan audit (temuan I-03, C-02). Modul: `clickerp_ro
 | **Staf Pembelian** | Pembelian (pengguna), PI Purchasing, tagihan pemasok, pembuatan kontak. Tanpa Inventori dan Barcode: tidak bisa memvalidasi barang datang |
 | **Staf Gudang** | Inventori (pengguna) dan Barcode. Tanpa harga beli, nilai stok, dan tagihan pemasok |
 | **Manajer Pembelian & Gudang** | Staf Pembelian + Staf Gudang + manajer Pembelian, Inventori, dan Barcode |
-| **Akuntan** | Akuntansi penuh (laporan, bank, aset, anggaran, ...), ekspor data, Sign, pembuatan kontak, dan menarik order pembelian ke tagihan lewat **Isi Otomatis** (membaca order; tidak bisa membuat atau menghapusnya). Mencari pemilik uang masuk yang belum dikenal, serta mengundang pelanggan ke portal dan memeriksa pengajuan pengembalian dananya |
-| **Manajer Keuangan** | Akuntan + manajer Akuntansi (bagan akun, jurnal, tutup buku), Pajak Indonesia, dan pengaturan Uang Masuk & Pengembalian |
+| **Akuntan** | Akuntansi penuh (laporan, bank, aset, anggaran, ...), ekspor data, Sign, pembuatan kontak, dan menarik order pembelian ke tagihan lewat **Isi Otomatis** (membaca order; tidak bisa membuat atau menghapusnya). Mencari pemilik uang masuk yang belum dikenal, serta mengundang pelanggan ke portal dan memeriksa pengajuan pengembalian dananya sampai meminta persetujuan |
+| **Manajer Keuangan** | Akuntan + manajer Akuntansi (bagan akun, jurnal, tutup buku), Pajak Indonesia, dan pengaturan Uang Masuk & Pengembalian, termasuk penyetuju pengembalian dana |
 | **Supervisor Produksi** | Manufaktur, Inventori, Mutu (petugas), Planning (pengguna). Memindahkan bahan di dalam gudang, tanpa memvalidasi barang datang dan keluar |
 | **Manajer Produksi** | Supervisor + manajer Manufaktur, Inventori, Mutu |
 | **Staf SDM** | Karyawan (officer), Cuti (officer), Payroll (petugas, termasuk memulai Pay Run), Appraisal (petugas), Planning, Sign. Tanpa Perekrutan dan Absensi |
@@ -119,6 +119,8 @@ Product Intelligence menambah grup **PI — …** (Penjualan, Purchasing, Verifi
 **Riwayat PJ** (`clickerp_ownership`) tidak menambah grup. Koreksi pencatat pertama dan sumber lead hanya untuk **Manajer Penjualan**, dengan alasan wajib.
 
 **Kinerja Kerja** (`clickerp_performance`): setiap karyawan hanya melihat datanya sendiri. Atasan otomatis melihat bawahan langsung dan tidak langsung serta mengatur kapasitas timnya, dan kehilangan hak itu saat tidak lagi menjadi atasan; jangan mengisi grupnya manual. Staf SDM mengelola kapasitas dan kalender. Manajer SDM melihat seluruh perusahaan, menyetujui target, memutuskan koreksi, dan mengelola penilaian. Kebijakan dan penguncian periode ada pada Direktur atau Pemilik dan Administrator ClickERP. **Tidak ada yang bisa memutuskan koreksi untuk dirinya sendiri.** Tabel izinnya ada di [work-performance.md](work-performance.md#9-izin).
+
+**Pemeriksa Rekening** (`clickerp_money_control`) ditunjuk per orang, bukan lewat paket peran: ia menerima bukti rekening tujuan di pengajuan pengembalian dana. Orang yang mengajukan, membuatkan, atau memeriksa rekening sebuah pengajuan tidak bisa menyetujuinya, termasuk administrator.
 
 **SDM Terpadu dan modul turunannya** (`clickerp_hcm`, `clickerp_hcm_time`, `clickerp_hcm_payroll`, `clickerp_hcm_commission`, `clickerp_hcm_growth`, `clickerp_hcm_recruit`, `clickerp_hcm_insight`) tidak menambah kelompok peran baru. Haknya mengikuti peran yang ada dan bisa digeser di **Karyawan ▸ Konfigurasi ▸ Kebijakan SDM**:
 

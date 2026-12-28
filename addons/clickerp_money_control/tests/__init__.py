@@ -7,3 +7,5 @@ from . import test_refund_file
 from . import test_refund_portal
 from . import test_refund_request
 from . import test_refund_verify
+from . import test_refund_approval
+from . import test_refund_staff

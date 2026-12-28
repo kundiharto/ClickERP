@@ -8,6 +8,9 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Baru**
 
+- `11.09 WIB` · **Pengembalian dana disetujui orang yang tidak ikut menyiapkannya.** Penyetujunya mengikuti nominal dan risiko, dan memutuskan dari satu layar. Pengaju, pembuat, dan pemeriksa rekeningnya tidak bisa menyetujui, termasuk administrator. Manajer Keuangan mengisi penyetujunya dulu di Aturan Persetujuan. [Panduan](docs/modul/keuangan.md#portal-pengembalian-dana)
+- `11.09 WIB` · **Uang yang sama tidak bisa dijanjikan dua kali.** Nilainya dipesan saat persetujuan diminta, dan faktur beserta nota kreditnya dihitung sebagai satu uang. [Panduan](docs/modul/keuangan.md#portal-pengembalian-dana)
+- `11.09 WIB` · **Pengajuan bisa dibuatkan untuk pelanggan tanpa portal.** Rekan lain memastikan pelanggannya dulu. Pembayarannya belum tersedia di layar ini. [Panduan](docs/modul/keuangan.md#portal-pengembalian-dana)
 - `10.33 WIB` · **Data mengikuti perusahaan yang sedang aktif.** Bila Anda mengelola lebih dari satu perusahaan, aset, pinjaman, rincian slip gaji, versi dokumen, dan rincian lainnya tampil sesuai perusahaan yang dipilih di kanan atas. Templat, folder, dan kampanye tanpa perusahaan tetap dipakai bersama. Untuk satu perusahaan, tidak ada yang berubah. [Panduan](docs/IZIN_DAN_PERAN.md)
 - `10.13 WIB` · **Pelanggan bisa mengajukan pengembalian dana dari ponselnya (uji coba).** Ia memilih uangnya, menulis alasan, lalu mengirimnya dengan kode dari email. Portalnya tertutup sejak awal, dan persetujuan serta pembayarannya belum ada di sistem. [Panduan](docs/modul/keuangan.md#portal-pengembalian-dana)
 - `10.13 WIB` · **Salah transfer diajukan tanpa nomor pesanan.** Keuangan menghubungkannya dengan mutasi bank yang sebenarnya, dan pernyataan pelanggan tidak pernah dianggap bukti uang masuk. [Panduan](docs/modul/keuangan.md#portal-pengembalian-dana)

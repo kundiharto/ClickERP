@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="approval_category_small" model="clickerp.approval.category">
+        <field name="name">Pengembalian Dana — Nominal Kecil</field>
+        <field name="description">Satu penyetuju keuangan. Diatur di Aturan Persetujuan.</field>
+        <field name="sequence">200</field>
+        <field name="company_id" eval="False"/>
+        <field name="is_refund" eval="True"/>
+        <field name="has_amount">optional</field><field name="has_reference">optional</field><field name="has_partner">optional</field>
+        <field name="approval_minimum">1</field>
+        <field name="sequential" eval="False"/>
+    </record>
+    <record id="approval_category_medium" model="clickerp.approval.category">
+        <field name="name">Pengembalian Dana — Nominal Menengah</field>
+        <field name="description">Manajer Keuangan.</field>
+        <field name="sequence">210</field>
+        <field name="company_id" eval="False"/>
+        <field name="is_refund" eval="True"/>
+        <field name="has_amount">optional</field><field name="has_reference">optional</field><field name="has_partner">optional</field>
+        <field name="approval_minimum">1</field>
+        <field name="sequential" eval="False"/>
+    </record>
+    <record id="approval_category_large" model="clickerp.approval.category">
+        <field name="name">Pengembalian Dana — Nominal Besar</field>
+        <field name="description">Manajer Keuangan, lalu Direktur. Semuanya harus menyetujui.</field>
+        <field name="sequence">220</field>
+        <field name="company_id" eval="False"/>
+        <field name="is_refund" eval="True"/>
+        <field name="has_amount">optional</field><field name="has_reference">optional</field><field name="has_partner">optional</field>
+        <field name="approval_minimum">2</field>
+        <field name="sequential" eval="True"/>
+    </record>
+    <record id="approval_category_risky" model="clickerp.approval.category">
+        <field name="name">Pengembalian Dana — Risiko Tinggi</field>
+        <field name="description">Penyetuju tambahan untuk pengajuan berisiko tinggi.</field>
+        <field name="sequence">230</field>
+        <field name="company_id" eval="False"/>
+        <field name="is_refund" eval="True"/>
+        <field name="has_amount">optional</field><field name="has_reference">optional</field><field name="has_partner">optional</field>
+        <field name="approval_minimum">1</field>
+        <field name="sequential" eval="False"/>
+    </record>
+    <record id="refund_rule_small" model="clickerp.refund.rule">
+        <field name="name">Nominal kecil</field>
+        <field name="sequence">10</field>
+        <field name="category_id" ref="approval_category_small"/>
+        <field name="max_amount">5000000</field>
+    </record>
+    <record id="refund_rule_medium" model="clickerp.refund.rule">
+        <field name="name">Nominal menengah</field>
+        <field name="sequence">20</field>
+        <field name="category_id" ref="approval_category_medium"/>
+        <field name="max_amount">50000000</field>
+    </record>
+    <record id="refund_rule_large" model="clickerp.refund.rule">
+        <field name="name">Nominal besar</field>
+        <field name="sequence">30</field>
+        <field name="category_id" ref="approval_category_large"/>
+        <field name="max_amount">0</field>
+    </record>
+    <record id="refund_rule_risky" model="clickerp.refund.rule">
+        <field name="name">Risiko tinggi</field>
+        <field name="sequence">90</field>
+        <field name="category_id" ref="approval_category_risky"/>
+        <field name="max_amount">0</field>
+        <field name="risk">high</field>
+        <field name="extra" eval="True"/>
+    </record>
+</odoo>

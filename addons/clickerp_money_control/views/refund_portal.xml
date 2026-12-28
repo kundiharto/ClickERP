@@ -184,7 +184,7 @@
                     <form t-if="own and refund.state == 'revise' and not missing" method="post" t-attf-action="#{home}/#{refund.token}/lengkapi" class="mt-3">
                         <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/><button type="submit" class="btn btn-primary">Kirim Kembali</button>
                     </form>
-                    <div t-if="own and refund.state in ('draft', 'submitted', 'review', 'revise')" class="d-flex gap-3 mt-3">
+                    <div t-if="own and refund.state in ('draft', 'submitted', 'review', 'revise', 'approval', 'approved')" class="d-flex gap-3 mt-3">
                         <a t-if="refund.state == 'draft'" t-attf-href="#{home}/#{refund.token}/ubah">Ubah</a>
                         <form method="post" t-attf-action="#{home}/#{refund.token}/batal" onsubmit="return confirm('Batalkan pengajuan ini?')"><input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/><button type="submit" class="btn btn-link text-danger p-0">Batalkan pengajuan</button></form>
                     </div>
@@ -197,7 +197,7 @@
                             <span t-if="step[1]" class="small text-muted fw-normal" t-out="step[1]" t-options="{'widget': 'datetime', 'format': 'dd/MM/yyyy HH.mm'}"/>
                         </li>
                     </ul>
-                    <p t-if="refund.company_id.money_portal_state == 'trial'" class="small text-muted">Layanan ini masih diuji coba. Pengajuan Anda diperiksa, dan pembayarannya diatur langsung oleh petugas kami.</p>
+                    <p t-if="refund.company_id.money_portal_state == 'trial'" class="small text-muted">Layanan ini masih diuji coba. Pembayarannya masih diatur langsung oleh petugas kami.</p>
                 </div>
             </div>
         </t>

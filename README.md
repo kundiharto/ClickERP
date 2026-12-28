@@ -107,7 +107,7 @@ Diambil dari [Tutorial ClickERP](https://kundiharto.github.io/ClickERP/); angka 
 | **Pinjaman**<br><sub><code>clickerp_account_loan</code></sub> | Jadwal angsuran dan jurnal otomatis | [Baca](docs/modul/keuangan.md#pinjaman) |
 | **Impor Mutasi Bank**<br><sub><code>clickerp_bank_import</code></sub> | CAMT.053, CSV, XLSX, OFX, dan QIF | [Baca](docs/modul/keuangan.md#impor-mutasi-bank) |
 | **Rekonsiliasi Bank**<br><sub><code>clickerp_bank_reconcile</code></sub> | Pencocokan bank dengan faktur, termasuk mata uang asing dan transfer gabungan | [Baca](docs/modul/keuangan.md#rekonsiliasi-bank) |
-| **Uang Masuk & Pengembalian**<br><sub><code>clickerp_money_control</code></sub> | Pemilik uang masuk yang belum dikenal, bayar ganda, dan portal pengembalian dana (uji coba) | [Baca](docs/modul/keuangan.md#uang-masuk-dan-pengembalian) |
+| **Uang Masuk & Pengembalian**<br><sub><code>clickerp_money_control</code></sub> | Pemilik uang masuk yang belum dikenal, bayar ganda, serta pengajuan dan persetujuan pengembalian dana (uji coba) | [Baca](docs/modul/keuangan.md#uang-masuk-dan-pengembalian) |
 | **Biaya Impor ke Nilai Stok**<br><sub><code>clickerp_landed_cost</code></sub> | Ongkos kirim dan bea masuk dibagi ke nilai barang yang diterima | [Baca](docs/modul/keuangan.md#biaya-impor-ke-nilai-stok) |
 | **Pembayaran Batch**<br><sub><code>clickerp_payment_batch</code></sub> | Pembayaran berkelompok dan berkas untuk bank | [Baca](docs/modul/keuangan.md#pembayaran-batch) |
 | **Pencocokan Tagihan Vendor**<br><sub><code>clickerp_purchase_match</code></sub> | Tagihan dibandingkan dengan order dan barang diterima | [Baca](docs/modul/keuangan.md#pencocokan-tagihan-vendor) |
