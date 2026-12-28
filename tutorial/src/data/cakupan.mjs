@@ -151,7 +151,7 @@ export const PENDUKUNG = Object.fromEntries([
   ...P('aplikasi/email-dan-sms', 'mass_mailing_crm mass_mailing_crm_sms mass_mailing_sale mass_mailing_sale_sms mass_mailing_themes sms website_mass_mailing website_mass_mailing_sms website_sms'),
   ...P('aplikasi/website', 'google_recaptcha html_builder http_routing social_media theme_default utm web_unsplash website_links website_mail'),
   ...P('aplikasi/survei', 'survey_crm'),
-  ...P('aplikasi/karyawan', 'hr_skills_survey project_hr_skills'),
+  ...P('aplikasi/karyawan', 'clickerp_vault hr_skills_survey project_hr_skills'),
   ...P('aplikasi/perekrutan', 'hr_recruitment_skills hr_recruitment_sms website_hr_recruitment'),
   ...P('aplikasi/absensi-dan-cuti', 'hr_calendar hr_holidays_attendance'),
   ...P('aplikasi/payroll', 'hr_work_entry'),
