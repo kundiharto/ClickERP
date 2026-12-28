@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="refund_type_cancel_full" model="clickerp.refund.type">
+        <field name="name">Pembatalan seluruh pesanan</field>
+        <field name="source">invoice</field>
+        <field name="hint">Untuk pesanan yang dibatalkan seluruhnya.</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="refund_type_cancel_part" model="clickerp.refund.type">
+        <field name="name">Pembatalan sebagian pesanan</field>
+        <field name="source">invoice</field>
+        <field name="hint">Tulis barang atau jasa yang dibatalkan.</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="refund_type_partial" model="clickerp.refund.type">
+        <field name="name">Pengembalian sebagian</field>
+        <field name="source">invoice</field>
+        <field name="hint">Misalnya barang diretur atau ada kekurangan.</field>
+        <field name="sequence">30</field>
+    </record>
+    <record id="refund_type_down_payment" model="clickerp.refund.type">
+        <field name="name">Pengembalian uang muka</field>
+        <field name="source">invoice</field>
+        <field name="hint">Untuk uang muka pesanan yang tidak dilanjutkan.</field>
+        <field name="sequence">40</field>
+    </record>
+    <record id="refund_type_overpaid" model="clickerp.refund.type">
+        <field name="name">Kelebihan bayar</field>
+        <field name="source">credit</field>
+        <field name="sequence">50</field>
+    </record>
+    <record id="refund_type_duplicate" model="clickerp.refund.type">
+        <field name="name">Bayar dua kali</field>
+        <field name="source">credit</field>
+        <field name="sequence">60</field>
+    </record>
+    <record id="refund_type_deposit" model="clickerp.refund.type">
+        <field name="name">Pengembalian deposit</field>
+        <field name="source">deposit</field>
+        <field name="sequence">70</field>
+    </record>
+    <record id="refund_type_wrong_transfer" model="clickerp.refund.type">
+        <field name="name">Salah transfer</field>
+        <field name="source">none</field>
+        <field name="hint">Uangnya tidak dimaksudkan untuk kami.</field>
+        <field name="need_proof" eval="True"/>
+        <field name="high_risk" eval="True"/>
+        <field name="sequence">80</field>
+    </record>
+    <record id="refund_type_wrong_account" model="clickerp.refund.type">
+        <field name="name">Transfer ke rekening yang salah</field>
+        <field name="source">none</field>
+        <field name="hint">Uangnya untuk kami, tetapi masuk ke rekening lain.</field>
+        <field name="need_proof" eval="True"/>
+        <field name="ask_account" eval="True"/>
+        <field name="high_risk" eval="True"/>
+        <field name="sequence">90</field>
+    </record>
+    <record id="refund_type_other" model="clickerp.refund.type">
+        <field name="name">Lainnya</field>
+        <field name="source">none</field>
+        <field name="hint">Ceritakan keadaannya.</field>
+        <field name="need_proof" eval="True"/>
+        <field name="high_risk" eval="True"/>
+        <field name="sequence">100</field>
+    </record>
+</odoo>

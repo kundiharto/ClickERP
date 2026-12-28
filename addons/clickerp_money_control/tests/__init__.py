@@ -3,3 +3,7 @@ from . import test_fund_case
 from . import test_booking
 from . import test_event
 from . import test_access
+from . import test_refund_file
+from . import test_refund_portal
+from . import test_refund_request
+from . import test_refund_verify

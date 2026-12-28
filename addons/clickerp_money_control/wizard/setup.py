@@ -1,10 +1,14 @@
 from markupsafe import Markup
 
 from odoo import api, fields, models
-from odoo.exceptions import AccessError
+from odoo.exceptions import AccessError, UserError
+from odoo.tools import config
+
+from ..models.crypt import box
 
 MANAGER = 'account.group_account_manager'
-NAMES = ('money_case_days', 'money_deadline_days', 'money_duplicate_days', 'money_user_id', 'money_unidentified_account_id', 'money_deposit_account_id', 'money_anchor_email')
+NAMES = ('money_case_days', 'money_deadline_days', 'money_duplicate_days', 'money_user_id', 'money_unidentified_account_id', 'money_deposit_account_id', 'money_anchor_email',
+         'money_portal_state', 'money_refund_limit', 'money_contact_hours', 'money_otp_minutes', 'money_otp_tries', 'money_otp_hour', 'money_otp_day', 'money_evidence_days')
 
 
 class MoneySetup(models.TransientModel):
@@ -23,6 +27,15 @@ class MoneySetup(models.TransientModel):
     money_deposit_account_id = fields.Many2one('account.account', 'Akun titipan yang harus dikembalikan', domain="[('account_type', '=', 'liability_payable')]",
                                                help='Untuk salah transfer yang tidak terkait penjualan. Berjenis Utang, supaya bisa dibayarkan kembali.')
     money_anchor_email = fields.Char('Kirim hash harian ke', help='Alamat di luar sistem ini. Kalau suatu saat jejaknya diubah dari database, perbedaannya ketahuan. Kosong = tidak dikirim.')
+    currency_id = fields.Many2one(related='company_id.currency_id')
+    money_portal_state = fields.Selection([('closed', 'Tertutup'), ('trial', 'Uji coba')], 'Portal pengembalian', help='Uji coba: hanya pelanggan yang diundang di Kontak Portal yang bisa mengajukan.')
+    money_refund_limit = fields.Monetary('Tanpa bukti rekening sampai', help='Di atas nominal ini, pelanggan mengunggah bukti pemilik rekening walaupun uangnya kembali ke rekening asal.')
+    money_evidence_days = fields.Integer('Simpan berkas selama (hari)', help='Dihitung sejak pengajuan ditutup. Sesudahnya isi KTP dan bukti rekening dihapus; catatan pemeriksaannya tetap.')
+    money_contact_hours = fields.Integer('Masa tunggu alamat baru (jam)', help='Pelanggan yang mengganti email menunggu selama ini sebelum alamat barunya bisa dibenarkan.')
+    money_otp_minutes = fields.Integer('Kode berlaku (menit)')
+    money_otp_tries = fields.Integer('Batas salah kode', help='Lewat dari ini, kodenya terkunci 60 menit.')
+    money_otp_hour = fields.Integer('Kiriman kode per jam')
+    money_otp_day = fields.Integer('Kiriman kode per hari')
     checks_html = fields.Html('Kesiapan', compute='_compute_checks_html', sanitize=False)
 
     @api.model
@@ -40,7 +53,8 @@ class MoneySetup(models.TransientModel):
         names = lambda journals: ', '.join(journals.mapped('name'))      # noqa: E731
         numberless = banks.filtered(lambda journal: not journal.bank_account_id)
         direct = banks.filtered(lambda journal: not journal.outbound_payment_method_line_ids.payment_account_id)
-        now, later = _('sekarang'), _('saat pencairan')
+        now, later, portal = _('sekarang'), _('saat pencairan'), _('sebelum portal dibuka')
+        mail = self.env['ir.mail_server'].sudo().search_count([], limit=1) or config.get('smtp_server') not in (None, False, '', 'localhost')
         return [
             (bool(banks) and not banks.filtered(lambda journal: not journal.suspense_account_id), _('Setiap rekening punya akun penampung'), _('Isi Akun Penampung di Konfigurasi ▸ Jurnal'), now),
             (bool(banks) and not numberless, _('Nomor rekening bank sendiri terisi'), _('Isi di Konfigurasi ▸ Jurnal: %s. Tanpa ini, rekening Anda bisa terbaca sebagai pengirim', names(numberless)), now),
@@ -50,6 +64,9 @@ class MoneySetup(models.TransientModel):
             (bool(banks) and not direct, _('Pembayaran keluar punya akun perantara'), _('Isi di Konfigurasi ▸ Jurnal ▸ Pembayaran Keluar: %s', names(direct)), later),
             ('downpayment_account_id' not in company._fields or bool(company.downpayment_account_id), _('Akun uang muka penjualan dipilih'),
              _('Isi di Pengaturan Akuntansi. Bila kosong, faktur uang muka masuk ke pendapatan'), later),
+            (box.ready(), _('Kunci sandi terpasang'), _('Minta pengelola server mengisi MONEY_ENCRYPTION_KEY. Tanpa kunci, portalnya tetap tertutup'), portal),
+            (bool(mail), _('Server email terpasang'), _('Isi di Pengaturan ▸ Teknis ▸ Server Email Keluar. Kode verifikasi dikirim lewat email'), portal),
+            (bool(company.email_formatted), _('Email perusahaan terisi'), _('Isi di data perusahaan. Dipakai sebagai pengirim kode'), portal),
         ]
 
     @api.depends('company_id')
@@ -73,6 +90,10 @@ class MoneySetup(models.TransientModel):
         if company not in self.env.companies:
             raise AccessError(self.env._('Perusahaan ini tidak sedang Anda buka.'))
         company = company.sudo()
+        if self.money_portal_state != 'closed' and company.money_portal_state == 'closed':
+            missing = [title for done, title, _step, when in self._checks() if not done and when == self.env._('sebelum portal dibuka')]
+            if missing:
+                raise UserError(self.env._('Portal belum bisa dibuka. Yang belum beres: %s. Langkahnya ada di bagian Kesiapan.', ', '.join(missing)))
         show = lambda value: value.display_name if isinstance(value, models.BaseModel) else value      # noqa: E731
         before = {name: show(company[name]) for name in NAMES}
         company.write({name: self[name].id if self._fields[name].type == 'many2one' else self[name] for name in NAMES})

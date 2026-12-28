@@ -130,4 +130,111 @@ Sudah jelas? Klik “Sengketa Selesai”.</field>
         <field name="title">Selesai</field>
         <field name="body">Uangnya sudah dibukukan ke tujuannya. Bila pencocokannya dibatalkan, kasus ini terbuka lagi.</field>
     </record>
+    <record id="guide_refund_link" model="clickerp.guide.rule">
+        <field name="code">guide_refund_link</field>
+        <field name="model_id" ref="model_clickerp_refund_request"/>
+        <field name="scope">record</field>
+        <field name="sequence">5</field>
+        <field name="domain">[('source_move_id', '=', False), ('state', 'in', ('submitted', 'review'))]</field>
+        <field name="level">action</field>
+        <field name="title">Cari dulu uangnya di mutasi bank</field>
+        <field name="body">Pernyataan dan bukti transfer dari pelanggan belum membuktikan uangnya masuk.</field>
+        <field name="steps">Klik “Hubungkan Uangnya”.
+Cocokkan nomor referensinya dengan bukti transfer.
+Lanjutkan di kasusnya: “Konfirmasi Pemilik”.</field>
+        <field name="highlight_buttons">action_link</field>
+        <field name="actor_group_ids" eval="[(6, 0, [ref('account.group_account_user')])]"/>
+        <field name="reader_title">Keuangan sedang memeriksa pengajuan ini</field>
+    </record>
+    <record id="guide_refund_files" model="clickerp.guide.rule">
+        <field name="code">guide_refund_files</field>
+        <field name="model_id" ref="model_clickerp_refund_request"/>
+        <field name="scope">record</field>
+        <field name="sequence">4</field>
+        <field name="domain">[('state', '=', 'submitted'), ('source_move_id', '!=', False)]</field>
+        <field name="level">action</field>
+        <field name="title">Periksa berkas pelanggan</field>
+        <field name="body">Nama di identitas dan bukti rekening harus sama dengan pemilik rekening tujuan.</field>
+        <field name="steps">Klik “Buka” pada berkasnya, lalu “Terima” atau “Tolak”.
+Ada yang ditolak? Klik “Minta Dilengkapi”.
+Semua diterima? Statusnya berubah sendiri menjadi Ditinjau.</field>
+        <field name="highlight_buttons">action_revise</field>
+        <field name="actor_group_ids" eval="[(6, 0, [ref('account.group_account_user')])]"/>
+        <field name="reader_title">Keuangan sedang memeriksa pengajuan ini</field>
+    </record>
+    <record id="guide_refund_note" model="clickerp.guide.rule">
+        <field name="code">guide_refund_note</field>
+        <field name="model_id" ref="model_clickerp_refund_request"/>
+        <field name="scope">record</field>
+        <field name="sequence">3</field>
+        <field name="domain">[('state', '=', 'review'), ('source_kind', '=', 'invoice'), ('source_move_id.move_type', '=', 'out_invoice')]</field>
+        <field name="level">warning</field>
+        <field name="title">Buat nota kreditnya dulu</field>
+        <field name="body">Uangnya baru bisa dikembalikan setelah nota kredit untuk faktur ini diterbitkan.</field>
+        <field name="steps">Klik “Buka” di Dokumen Uangnya.
+Buat nota kredit sesuai yang dibatalkan.</field>
+        <field name="highlight_buttons">action_open_source</field>
+        <field name="actor_group_ids" eval="[(6, 0, [ref('account.group_account_user')])]"/>
+        <field name="reader_title">Keuangan sedang memeriksa pengajuan ini</field>
+    </record>
+    <record id="guide_refund_review" model="clickerp.guide.rule">
+        <field name="code">guide_refund_review</field>
+        <field name="model_id" ref="model_clickerp_refund_request"/>
+        <field name="scope">record</field>
+        <field name="sequence">6</field>
+        <field name="domain">[('state', '=', 'review')]</field>
+        <field name="level">info</field>
+        <field name="title">Pengajuan ini siap ditinjau</field>
+        <field name="body">Persetujuan dan pembayaran lewat sistem belum tersedia. Jangan membayar di luar alur yang biasa berlaku di perusahaan Anda.</field>
+        <field name="steps">Pastikan “Bisa Dikembalikan” cukup.
+Tidak bisa diproses? Klik “Tolak” dan tulis pesannya.</field>
+        <field name="actor_group_ids" eval="[(6, 0, [ref('account.group_account_user')])]"/>
+        <field name="reader_title">Keuangan sedang memeriksa pengajuan ini</field>
+    </record>
+    <record id="guide_refund_wait" model="clickerp.guide.rule">
+        <field name="code">guide_refund_wait</field>
+        <field name="model_id" ref="model_clickerp_refund_request"/>
+        <field name="scope">record</field>
+        <field name="sequence">7</field>
+        <field name="domain">[('state', '=', 'revise')]</field>
+        <field name="level">info</field>
+        <field name="title">Menunggu pelanggan melengkapi</field>
+        <field name="body">Anda mendapat tugas baru setelah pelanggan mengirimnya kembali.</field>
+        <field name="steps">Terlalu lama? Klik “Kirim Pesan”.</field>
+        <field name="highlight_buttons">action_message</field>
+        <field name="actor_group_ids" eval="[(6, 0, [ref('account.group_account_user')])]"/>
+        <field name="reader_title">Keuangan sedang memeriksa pengajuan ini</field>
+    </record>
+    <record id="guide_refund_contact" model="clickerp.guide.rule">
+        <field name="code">guide_refund_contact</field>
+        <field name="model_id" ref="model_clickerp_refund_contact"/>
+        <field name="scope">record</field>
+        <field name="sequence">1</field>
+        <field name="domain">[('state', '=', 'waiting')]</field>
+        <field name="level">warning</field>
+        <field name="title">Pastikan pelanggannya memang mengganti alamat</field>
+        <field name="body">Orang yang mencuri akun portal biasanya mengganti emailnya dulu, supaya kodenya sampai ke dia.</field>
+        <field name="steps">Telepon pelanggan ke nomor yang sudah lama Anda pakai.
+Benar? Klik “Benarkan”. Yang mengganti alamatnya tidak bisa membenarkannya sendiri.
+Bukan dia? Klik “Cabut”, lalu minta ia mengganti kata sandi portalnya.</field>
+        <field name="highlight_buttons">action_confirm</field>
+        <field name="actor_group_ids" eval="[(6, 0, [ref('account.group_account_user')])]"/>
+        <field name="reader_title">Dikerjakan Keuangan</field>
+    </record>
+    <record id="guide_refund_evidence" model="clickerp.guide.rule">
+        <field name="code">guide_refund_evidence</field>
+        <field name="model_id" ref="model_clickerp_refund_evidence"/>
+        <field name="scope">record</field>
+        <field name="sequence">1</field>
+        <field name="domain">[('state', '=', 'new'), ('purged_at', '=', False)]</field>
+        <field name="level">action</field>
+        <field name="title">Periksa isi berkas ini</field>
+        <field name="body">Bandingkan namanya dengan pemilik rekening tujuan di pengajuannya. Setiap pembukaan tercatat.</field>
+        <field name="steps">Klik “Buka”.
+Terbaca dan sesuai? Klik “Terima”.
+Buram atau beda orang? Klik “Tolak”, lalu “Minta Dilengkapi” di pengajuannya.</field>
+        <field name="highlight_buttons">action_open</field>
+        <field name="actor_group_ids" eval="[(6, 0, [ref('account.group_account_user')])]"/>
+        <field name="reader_title">Dikerjakan Keuangan</field>
+    </record>
 </odoo>

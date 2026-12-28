@@ -20,4 +20,14 @@
         <field name="interval_type">days</field>
         <field name="nextcall" eval="(DateTime.now() + timedelta(days=1)).strftime('%Y-%m-%d 18:00:00')"/>
     </record>
+    <record id="cron_purge" model="ir.cron">
+        <field name="name">Pengembalian dana: hapus draf dan berkas lama</field>
+        <field name="model_id" ref="model_clickerp_refund_request"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_purge()</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="nextcall" eval="(DateTime.now() + timedelta(days=1)).strftime('%Y-%m-%d 19:00:00')"/>
+    </record>
 </odoo>

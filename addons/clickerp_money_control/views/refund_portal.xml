@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="portal_entry_refund" model="portal.entry">
+        <field name="name">Pengembalian Dana</field>
+        <field name="description">Ajukan pengembalian dan lihat perkembangannya</field>
+        <field name="url">/my/pengembalian</field>
+        <field name="sequence">25</field>
+        <field name="is_config_card" eval="True"/>
+    </record>
+
+    <template id="refund_breadcrumb" inherit_id="portal.portal_breadcrumbs" priority="40">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li t-if="page_name == 'refund'" t-attf-class="breadcrumb-item #{'' if refund else 'active'}"><a t-if="refund" t-att-href="home">Pengembalian Dana</a><t t-else="">Pengembalian Dana</t></li>
+            <li t-if="page_name == 'refund' and refund" class="breadcrumb-item active" t-out="refund.name"/>
+        </xpath>
+    </template>
+
+    <template id="refund_flash">
+        <div t-if="flash.get('text')" t-attf-class="alert #{'alert-success' if flash.get('good') else 'alert-warning'}" role="status" style="white-space: pre-line" t-out="flash['text']"/>
+    </template>
+
+    <template id="refund_state">
+        <t t-set="shown" t-value="refund._portal_state()"/><span t-attf-class="badge rounded-pill text-bg-#{shown[1]}" t-out="shown[0]"/>
+    </template>
+
+    <template id="refund_no_access" name="Pengembalian Dana: belum diundang">
+        <t t-call="portal.portal_layout">
+            <h1 class="h3">Pengembalian Dana</h1>
+            <p>Akun ini belum bisa mengajukan pengembalian dana. Silakan hubungi orang yang biasa melayani Anda di perusahaan kami; pengajuan dibuka lewat undangan.</p>
+        </t>
+    </template>
+
+    <template id="refund_list" name="Pengembalian Dana: daftar">
+        <t t-call="portal.portal_layout">
+            <t t-call="clickerp_money_control.refund_flash"/>
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <h1 class="h3 mb-0">Pengembalian Dana</h1>
+                <a class="btn btn-primary" t-attf-href="#{home}/baru">Ajukan Pengembalian</a>
+            </div>
+            <p t-if="not requests">Belum ada pengajuan. Klik “Ajukan Pengembalian”, lalu pilih uangnya.</p>
+            <div t-else="" class="list-group">
+                <a t-foreach="requests" t-as="refund" t-attf-href="#{home}/#{refund.token}" class="list-group-item list-group-item-action">
+                    <div class="d-flex flex-wrap justify-content-between gap-2">
+                        <span><b t-out="refund.name"/> · <t t-out="refund.type_id.name"/><t t-if="refund.requester_id != me"> · <t t-out="refund.requester_id.name"/></t></span>
+                        <span><t t-out="refund._amount_text()"/> <t t-call="clickerp_money_control.refund_state"/></span>
+                    </div>
+                </a>
+            </div>
+        </t>
+    </template>
+
+    <template id="refund_choose" name="Pengembalian Dana: pilih uangnya">
+        <t t-call="portal.portal_layout">
+            <t t-call="clickerp_money_control.refund_flash"/>
+            <h1 class="h3">Uang yang mana?</h1>
+            <p class="text-muted">Pilih uang yang ingin dikembalikan. Isian berikutnya kami lengkapi dari pilihan Anda.</p>
+            <t t-foreach="groups" t-as="group">
+                <h2 t-if="len(groups) > 1" class="h5 mt-4" t-out="group[0].company_id.name"/>
+                <div class="list-group mb-3">
+                    <t t-foreach="group[1]" t-as="item">
+                        <div t-if="item['busy']" class="list-group-item text-muted">
+                            <t t-call="clickerp_money_control.refund_source"/><div class="small" t-out="item['busy']"/>
+                        </div>
+                        <a t-else="" t-attf-href="#{home}/baru?sumber=#{item['move'].id}" class="list-group-item list-group-item-action"><t t-call="clickerp_money_control.refund_source"/></a>
+                    </t>
+                    <a t-attf-href="#{home}/baru?sumber=lain&amp;kontak=#{group[0].id}" class="list-group-item list-group-item-action"><b>Transfer saya tidak ada di daftar</b><div class="small text-muted">Misalnya salah transfer, atau uangnya masuk ke rekening yang salah.</div></a>
+                </div>
+            </t>
+            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+        </t>
+    </template>
+
+    <template id="refund_source">
+        <div class="d-flex flex-wrap justify-content-between gap-2"><span><t t-out="item['title']"/> <span class="small text-muted" t-out="item['date'].strftime('%d/%m/%Y')"/></span>
+            <b t-out="item['amount']" t-options="{'widget': 'monetary', 'display_currency': item['currency']}"/></div>
+    </template>
+
+    <template id="refund_form" name="Pengembalian Dana: isi">
+        <t t-call="portal.portal_layout">
+            <t t-call="clickerp_money_control.refund_flash"/>
+            <h1 class="h3">Ajukan Pengembalian</h1>
+            <div t-if="source" class="border rounded p-3 mb-3"><t t-set="item" t-value="source"/><t t-call="clickerp_money_control.refund_source"/></div>
+            <form id="refund_form" method="post" t-attf-action="#{home}/simpan" class="col-lg-8">
+                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                <input type="hidden" name="contact" t-att-value="contact.id"/>
+                <input t-if="source" type="hidden" name="source" t-att-value="source['move'].id"/>
+                <input t-if="draft" type="hidden" name="token" t-att-value="draft.token"/>
+                <div class="mb-3">
+                    <label class="form-label" for="type">Jenis</label>
+                    <select id="type" name="type" class="form-select" required="1">
+                        <t t-set="chosen" t-value="values.get('type') or (str(types[:1].id))"/>
+                        <option t-foreach="types" t-as="kind" t-att-value="kind.id" t-att-selected="str(kind.id) == chosen or None" t-out="kind.name + (' — ' + kind.hint if kind.hint else '')"/>
+                    </select>
+                </div>
+                <div t-if="not source" class="mb-3">
+                    <label class="form-label" for="date">Tanggal transfer</label>
+                    <input id="date" type="date" name="date" class="form-control" required="1" t-att-max="today" t-att-value="values.get('date')"/>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="amount">Nominal (<t t-out="(source['currency'] if source else contact.company_id.currency_id).name"/>)</label>
+                    <input id="amount" name="amount" class="form-control" required="1" inputmode="decimal" autocomplete="off" placeholder="Misalnya 250.000" t-att-value="values.get('amount')"/>
+                </div>
+                <div t-if="journals" class="mb-3">
+                    <label class="form-label" for="journal">Masuk ke rekening kami yang mana? <span class="text-muted">(bila tahu)</span></label>
+                    <select id="journal" name="journal" class="form-select"><option value="">Tidak tahu</option>
+                        <option t-foreach="journals" t-as="journal" t-att-value="journal.id" t-att-selected="str(journal.id) == values.get('journal') or None" t-out="journal.name"/></select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="reason">Alasan</label>
+                    <textarea id="reason" name="reason" class="form-control" rows="3" maxlength="2000" required="1" t-out="values.get('reason') or ''"/>
+                </div>
+                <fieldset class="mb-3">
+                    <legend class="h5">Dikembalikan ke</legend>
+                    <t t-if="origin">
+                        <div class="form-check"><input class="form-check-input" type="radio" name="dest" id="dest_origin" value="origin" t-att-checked="values.get('dest') != 'new' or None"/>
+                            <label class="form-check-label" for="dest_origin">Rekening asal yang berakhiran <b t-out="origin['number'][-4:]"/></label></div>
+                        <div class="form-check mb-2"><input class="form-check-input" type="radio" name="dest" id="dest_new" value="new" t-att-checked="values.get('dest') == 'new' or None"/>
+                            <label class="form-check-label" for="dest_new">Rekening lain <span class="text-muted">(perlu bukti pemilik rekening)</span></label></div>
+                    </t>
+                    <input t-else="" type="hidden" name="dest" value="new"/>
+                    <t t-set="account_fields">
+                        <div class="mb-2"><label class="form-label" for="bank">Nama bank</label><input id="bank" name="bank" class="form-control" maxlength="120" t-att-required="not origin or None" t-att-value="values.get('bank')"/></div>
+                        <div class="mb-2"><label class="form-label" for="number">Nomor rekening</label><input id="number" name="number" class="form-control" inputmode="numeric" autocomplete="off" maxlength="40" t-att-required="not origin or None"/></div>
+                        <div class="mb-2"><label class="form-label" for="holder">Atas nama</label><input id="holder" name="holder" class="form-control" maxlength="120" t-att-required="not origin or None" t-att-value="values.get('holder') or contact.known_name"/></div>
+                        <div t-if="origin" class="mb-2"><label class="form-label" for="dest_reason">Alasan memakai rekening lain</label><input id="dest_reason" name="dest_reason" class="form-control" maxlength="300" t-att-value="values.get('dest_reason')"/></div>
+                    </t>
+                    <details t-if="origin" class="ms-4" t-att-open="values.get('dest') == 'new' or None"><summary>Isi rekening lain</summary><div class="mt-2"><t t-out="account_fields"/></div></details>
+                    <t t-else="" t-out="account_fields"/>
+                </fieldset>
+                <button type="submit" class="btn btn-primary">Lanjut</button>
+                <a class="btn btn-link" t-att-href="home + '/' + draft.token if draft else home + '/baru'">Kembali</a>
+            </form>
+        </t>
+    </template>
+
+    <template id="refund_page" name="Pengembalian Dana: pengajuan">
+        <t t-call="portal.portal_layout">
+            <t t-call="clickerp_money_control.refund_flash"/>
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-3"><h1 class="h3 mb-0" t-out="refund.name"/><t t-call="clickerp_money_control.refund_state"/></div>
+            <div t-if="refund.customer_message" class="alert alert-info"><b>Pesan dari kami</b><div style="white-space: pre-line" t-out="refund.customer_message"/></div>
+            <div class="row">
+                <div class="col-lg-7 mb-4">
+                    <dl class="row mb-0">
+                        <dt class="col-5">Jenis</dt><dd class="col-7" t-out="refund.type_id.name"/>
+                        <dt class="col-5">Nominal</dt><dd class="col-7" t-out="refund._amount_text()"/>
+                        <t t-if="refund.transfer_date"><dt class="col-5">Tanggal transfer</dt><dd class="col-7" t-out="refund.transfer_date.strftime('%d/%m/%Y')"/></t>
+                        <dt class="col-5">Dikembalikan ke</dt><dd class="col-7"><t t-out="refund.dest_bank or ('Rekening asal' if refund.dest_origin else '')"/> berakhiran <t t-out="refund.dest_last4"/></dd>
+                        <dt class="col-5">Alasan</dt><dd class="col-7" style="white-space: pre-line" t-out="refund.reason"/>
+                    </dl>
+                    <t t-if="own and refund.state in ('draft', 'revise')">
+                        <t t-if="missing or refund.evidence_ids">
+                            <h2 class="h5 mt-4">Berkas</h2>
+                            <p class="small text-muted">PDF, JPG, atau PNG. Berkas Anda disimpan bersandi, hanya dibuka petugas Keuangan, dan isinya dihapus <t t-out="refund.company_id.money_evidence_days"/> hari setelah pengajuan ditutup.</p>
+                            <div t-foreach="refund.evidence_ids.filtered(lambda e: e.state != 'refused')" t-as="evidence" class="mb-2">✓ <t t-out="labels[evidence.kind]"/>: <t t-out="evidence.name"/></div>
+                            <form t-if="missing" method="post" enctype="multipart/form-data" t-attf-action="#{home}/#{refund.token}/berkas" class="border rounded p-3 mb-2">
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                <div t-foreach="missing" t-as="kind" class="mb-3">
+                                    <label class="form-label mb-1" t-attf-for="file_#{kind}" t-out="labels[kind]"/>
+                                    <p t-if="kind == 'account'" class="small text-muted mb-1">Halaman depan buku tabungan atau tangkapan layar yang memuat nama dan nomor rekening. Saldonya boleh ditutup.</p>
+                                    <p t-if="kind == 'identity'" class="small text-muted mb-1">Cukup salah satu. Tulis “untuk pengembalian dana” di atas fotonya bila Anda mau.</p>
+                                    <input type="file" t-attf-name="file_#{kind}" t-attf-id="file_#{kind}" class="form-control" accept="application/pdf,image/jpeg,image/png"/>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Unggah</button>
+                            </form>
+                        </t>
+                    </t>
+                    <div t-if="own and refund.state == 'draft' and not missing" id="kode" class="border rounded p-3 mt-4">
+                        <h2 class="h5">Kirim pengajuan</h2>
+                        <form t-if="not code_sent" method="post" t-attf-action="#{home}/#{refund.token}/kode">
+                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                            <p>Kami kirim kode 6 angka ke <b t-out="refund.contact_id._masked()"/> untuk memastikan ini memang Anda.</p>
+                            <button type="submit" class="btn btn-primary">Kirim Kode</button>
+                        </form>
+                        <t t-else="">
+                            <form method="post" t-attf-action="#{home}/#{refund.token}/kirim">
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                <label class="form-label" for="code">Kode 6 angka dari email <t t-out="refund.contact_id._masked()"/></label>
+                                <div class="d-flex flex-wrap gap-2"><input id="code" name="code" class="form-control w-auto" inputmode="numeric" autocomplete="one-time-code" maxlength="8" required="1" autofocus="1"/>
+                                    <button type="submit" class="btn btn-primary">Kirim Pengajuan</button></div>
+                            </form>
+                            <form method="post" t-attf-action="#{home}/#{refund.token}/kode" class="mt-2"><input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/><button type="submit" class="btn btn-link p-0">Kirim ulang kodenya</button></form>
+                        </t>
+                    </div>
+                    <form t-if="own and refund.state == 'revise' and not missing" method="post" t-attf-action="#{home}/#{refund.token}/lengkapi" class="mt-3">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/><button type="submit" class="btn btn-primary">Kirim Kembali</button>
+                    </form>
+                    <div t-if="own and refund.state in ('draft', 'submitted', 'review', 'revise')" class="d-flex gap-3 mt-3">
+                        <a t-if="refund.state == 'draft'" t-attf-href="#{home}/#{refund.token}/ubah">Ubah</a>
+                        <form method="post" t-attf-action="#{home}/#{refund.token}/batal" onsubmit="return confirm('Batalkan pengajuan ini?')"><input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/><button type="submit" class="btn btn-link text-danger p-0">Batalkan pengajuan</button></form>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <h2 class="h5">Perkembangan</h2>
+                    <ul class="list-unstyled">
+                        <li t-foreach="steps" t-as="step" t-attf-class="mb-2 #{'text-muted' if step[2] == 'next' else 'fw-bold' if step[2] in ('now', 'stop') else ''}">
+                            <t t-out="{'done': '✓', 'now': '●', 'next': '○', 'stop': '✕'}[step[2]]"/> <t t-out="step[0]"/>
+                            <span t-if="step[1]" class="small text-muted fw-normal" t-out="step[1]" t-options="{'widget': 'datetime', 'format': 'dd/MM/yyyy HH.mm'}"/>
+                        </li>
+                    </ul>
+                    <p t-if="refund.company_id.money_portal_state == 'trial'" class="small text-muted">Layanan ini masih diuji coba. Pengajuan Anda diperiksa, dan pembayarannya diatur langsung oleh petugas kami.</p>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

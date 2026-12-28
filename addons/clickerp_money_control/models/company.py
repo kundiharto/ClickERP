@@ -13,6 +13,21 @@ class ResCompany(models.Model):
     money_deposit_account_id = fields.Many2one('account.account', 'Akun Titipan yang Harus Dikembalikan')
     money_anchor_email = fields.Char('Email Penyimpan Hash')
 
+    money_portal_state = fields.Selection([('closed', 'Tertutup'), ('trial', 'Uji coba')], 'Portal Pengembalian', default='closed', required=True)
+    money_refund_limit = fields.Monetary('Batas Tanpa Bukti Rekening', default=5_000_000)
+    money_contact_hours = fields.Integer('Masa Tunggu Alamat Baru (jam)', default=72)
+    money_otp_minutes = fields.Integer('Masa Berlaku Kode (menit)', default=10)
+    money_otp_tries = fields.Integer('Batas Salah Kode', default=5)
+    money_otp_hour = fields.Integer('Kiriman Kode per Jam', default=5)
+    money_otp_day = fields.Integer('Kiriman Kode per Hari', default=10)
+    money_evidence_days = fields.Integer('Masa Simpan Berkas (hari)', default=90)
+
+    # Longgar boleh, tetapi tidak sampai kodenya bisa ditebak atau alamat baru langsung dipercaya.
+    _money_otp = models.Constraint('CHECK (money_otp_minutes BETWEEN 3 AND 30 AND money_otp_tries BETWEEN 3 AND 10 AND money_otp_hour BETWEEN 1 AND 20 AND money_otp_day BETWEEN 1 AND 50)',
+                                   'Kode berlaku 3–30 menit, batas salah 3–10 kali, kiriman 1–20 per jam dan 1–50 per hari.')
+    _money_keep = models.Constraint('CHECK (money_contact_hours BETWEEN 24 AND 720 AND money_evidence_days BETWEEN 1 AND 3650 AND money_refund_limit >= 0)',
+                                    'Masa tunggu alamat baru 24–720 jam, masa simpan berkas 1–3650 hari, dan batas nominal tidak boleh negatif.')
+
     @api.constrains('money_case_days', 'money_deadline_days', 'money_duplicate_days')
     def _check_money_days(self):
         if any(not 0 <= days <= 365 for company in self for days in (company.money_case_days, company.money_deadline_days, company.money_duplicate_days)):

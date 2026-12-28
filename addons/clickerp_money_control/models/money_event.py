@@ -12,7 +12,13 @@ ACTIONS = [
     ('case_opened', 'Kasus dibuka'), ('assigned', 'Penanggung jawab atau tenggat diubah'), ('investigating', 'Mulai diselidiki'), ('asked', 'Ditanyakan'),
     ('answered', 'Dijawab'), ('owner_confirmed', 'Pemilik dikonfirmasi'), ('owner_cleared', 'Pemilik dibatalkan'), ('matched', 'Dicocokkan dari kasus'),
     ('booked', 'Dibukukan'), ('parked', 'Dipindahkan ke dana belum teridentifikasi'), ('disputed', 'Disengketakan'), ('dispute_ended', 'Sengketa selesai'),
-    ('income_without_invoice', 'Dicatat sebagai pendapatan tanpa faktur'), ('line_deleted', 'Mutasi dihapus'), ('setup', 'Pengaturan diubah')]
+    ('income_without_invoice', 'Dicatat sebagai pendapatan tanpa faktur'), ('line_deleted', 'Mutasi dihapus'), ('setup', 'Pengaturan diubah'),
+    ('contact_added', 'Kontak portal diundang'), ('contact_waiting', 'Alamat baru menunggu dibenarkan'), ('contact_confirmed', 'Alamat baru dibenarkan'), ('contact_revoked', 'Kontak portal dicabut'),
+    ('contact_scope', 'Jangkauan kontak diubah'), ('otp_sent', 'Kode verifikasi dikirim'), ('otp_unsent', 'Kode verifikasi gagal dikirim'), ('otp_failed', 'Kode verifikasi salah'),
+    ('otp_locked', 'Kode verifikasi terkunci'), ('refund_submitted', 'Pengajuan dikirim'), ('refund_verified', 'Identitas dan berkas beres'), ('refund_completed', 'Pengajuan dilengkapi'),
+    ('refund_revise', 'Diminta dilengkapi'), ('refund_message', 'Pesan ke pelanggan'), ('refund_linked', 'Uangnya dihubungkan'), ('refund_rejected', 'Pengajuan ditolak'),
+    ('refund_cancelled', 'Pengajuan dibatalkan'), ('account_opened', 'Nomor rekening dibuka'), ('evidence_opened', 'Berkas dibuka'), ('evidence_accepted', 'Berkas diterima'),
+    ('evidence_refused', 'Berkas ditolak'), ('evidence_purged', 'Isi berkas dihapus')]
 
 
 def _digest(previous, payload):

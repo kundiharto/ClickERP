@@ -10,3 +10,19 @@ access_fund_owner_finance,clickerp.fund.owner.finance,clickerp.fund.owner,accoun
 access_fund_note_finance,clickerp.fund.note.finance,clickerp.fund.note,account.group_account_user,cru,"[('create_uid', '=', user.id)]"
 access_fund_answer_user,clickerp.fund.answer.user,clickerp.fund.answer,base.group_user,cru,"[('create_uid', '=', user.id)]"
 access_money_setup_manager,clickerp.money.setup.manager,clickerp.money.setup,account.group_account_manager,crud,"[('create_uid', '=', user.id)]"
+access_refund_type_readonly,clickerp.refund.type.readonly,clickerp.refund.type,account.group_account_readonly,r,
+access_refund_type_manager,clickerp.refund.type.manager,clickerp.refund.type,account.group_account_manager,crud,
+access_refund_type_company,clickerp.refund.type.company,clickerp.refund.type,,crud,"[('company_id', 'in', company_ids + [False])]"
+access_refund_contact_readonly,clickerp.refund.contact.readonly,clickerp.refund.contact,account.group_account_readonly,r,
+access_refund_contact_finance,clickerp.refund.contact.finance,clickerp.refund.contact,account.group_account_user,ru,
+access_refund_contact_company,clickerp.refund.contact.company,clickerp.refund.contact,,crud,"[('company_id', 'in', company_ids)]"
+access_refund_request_readonly,clickerp.refund.request.readonly,clickerp.refund.request,account.group_account_readonly,r,
+access_refund_request_finance,clickerp.refund.request.finance,clickerp.refund.request,account.group_account_user,ru,
+access_refund_request_company,clickerp.refund.request.company,clickerp.refund.request,,crud,"[('company_id', 'in', company_ids)]"
+access_refund_evidence_readonly,clickerp.refund.evidence.readonly,clickerp.refund.evidence,account.group_account_readonly,r,
+access_refund_evidence_company,clickerp.refund.evidence.company,clickerp.refund.evidence,,crud,"[('company_id', 'in', company_ids)]"
+access_refund_challenge_nobody,clickerp.refund.challenge.nobody,clickerp.refund.challenge,base.group_system,r,"[(0, '=', 1)]"
+access_refund_throttle_nobody,clickerp.refund.throttle.nobody,clickerp.refund.throttle,base.group_system,r,"[(0, '=', 1)]"
+access_refund_invite_finance,clickerp.refund.invite.finance,clickerp.refund.invite,account.group_account_user,cru,"[('create_uid', '=', user.id)]"
+access_refund_reply_finance,clickerp.refund.reply.finance,clickerp.refund.reply,account.group_account_user,cru,"[('create_uid', '=', user.id)]"
+access_refund_link_finance,clickerp.refund.link.finance,clickerp.refund.link,account.group_account_user,cru,"[('create_uid', '=', user.id)]"

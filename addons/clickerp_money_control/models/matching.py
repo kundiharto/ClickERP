@@ -51,7 +51,7 @@ class AccountBankStatementLine(models.Model):
             return self.env['res.partner']
         lines = self.search([('id', '!=', self.id), ('company_id', '=', self.company_id.id), ('partner_name', '=ilike', escape_psql(name)), ('amount', '>', 0), ('is_reconciled', '=', True)],
                             order='date desc, id desc', limit=20)
-        return self.env['res.partner'].union(*(line._money_owner() for line in lines))
+        return self.env['res.partner'].union([line._money_owner() for line in lines])
 
     # ------------------------------------------------------------------ kandidat
     def _money_candidates(self):
@@ -60,7 +60,7 @@ class AccountBankStatementLine(models.Model):
         senders, past = self._money_senders(), self._money_past_names()
         AML = self.env['account.move.line']
         items = AML.browse([item['id'] for item in self.clickerp_suggest()])
-        owners = self.env['res.partner'].union(*senders, past)
+        owners = self.env['res.partner'].union([*senders, past])
         if owners:
             items |= AML.search(self._clickerp_dom([('partner_id', 'child_of', owners.ids), ('account_id.account_type', '=', 'asset_receivable'), ('amount_residual', '>', 0)]),
                                 order='date_maturity, date, id', limit=20)

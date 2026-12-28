@@ -1,0 +1,97 @@
+import base64
+import io
+import os
+import re
+from unittest.mock import patch
+
+from PIL import Image
+
+from odoo.tests.common import new_test_user
+
+from .common import MoneyCommon
+
+KEY = 'v1:' + base64.b64encode(b'u' * 32).decode()
+PDF = b'%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 200 200]>>endobj\n' \
+      b'xref\n0 4\n0000000000 65535 f \n0000000009 00000 n \n0000000052 00000 n \n0000000101 00000 n \ntrailer<</Size 4/Root 1 0 R>>\nstartxref\n167\n%%EOF\n'
+
+
+def picture(color=(20, 90, 200), kind='PNG'):
+    out = io.BytesIO()
+    Image.new('RGB', (40, 30), color).save(out, kind)
+    return out.getvalue()
+
+
+class RefundCommon(MoneyCommon):
+    """Portal dalam masa uji coba, dua pelanggan yang sudah diundang, dan kotak masuk untuk kode OTP."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.company.write({'money_portal_state': 'trial', 'money_refund_limit': 5_000_000})
+        cls.Request, cls.Contact = cls.env['clickerp.refund.request'], cls.env['clickerp.refund.contact']
+        cls.portal_a = new_test_user(cls.env, 'portal_andal', 'base.group_portal', partner_id=cls.andal.id, password='portal_andal')
+        cls.portal_b = new_test_user(cls.env, 'portal_bintang', 'base.group_portal', partner_id=cls.bintang.id, password='portal_bintang')
+        cls.andal.write({'name': 'PT Andalan Uji Coba', 'email': 'dana@andalan.example'})       # pembuat akun uji mengganti keduanya
+        cls.bintang.write({'name': 'CV Bintang Percontohan', 'email': 'kas@bintang.example'})
+        cls.company.email = 'keuangan@perusahaan.example'
+
+    def setUp(self):
+        super().setUp()
+        self.set_key(KEY)
+        self.startRegistry()
+        self.inbox = []
+
+        def deliver(server, message, *args, **kwargs):
+            self.inbox.append(message)
+            return message['Message-Id']
+        for name, new in (('send_email', deliver), ('_connect__', lambda *args, **kwargs: None)):
+            patcher = patch.object(type(self.env['ir.mail_server']), name, new)
+            patcher.start()
+            self.addCleanup(patcher.stop)
+        self.contact_a, self.contact_b = self.Contact.with_user(self.staff)._invite(self.andal), self.Contact.with_user(self.staff)._invite(self.bintang)
+
+    def startRegistry(self):
+        """Penghitung batas laju memakai transaksi sendiri; dalam tes ia harus ikut transaksi tesnya."""
+        if not type(self)._registry_patched:
+            context = self.registry_test_mode()
+            context.__enter__()
+            self.addCleanup(context.__exit__, None, None, None)
+
+    def set_key(self, value):
+        patcher = patch.dict(os.environ, {'MONEY_ENCRYPTION_KEY': value})
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    # ------------------------------------------------------------------ bahan
+    def _type(self, code):
+        return self.env.ref(f'clickerp_money_control.refund_type_{code}')
+
+    def _credit(self, partner, amount=250_000, account='1112223334', name=None, label='LEBIH BAYAR'):
+        """Uang masuk yang disimpan sebagai kredit pelanggan."""
+        line = self._in(amount, label, account_number=account, partner_name=name or partner.name)
+        self._owner(self._case(line), partner, treatment='credit')
+        return line.move_id
+
+    def _draft(self, contact, move=None, **values):
+        user = self.portal_a if contact == self.contact_a else self.portal_b
+        base = {'type': self._type('overpaid').id, 'source': move.id, 'amount': '', 'reason': 'Kami membayar lebih'} if move else {
+            'type': self._type('wrong_transfer').id, 'amount': '750.000', 'reason': 'Salah kirim', 'date': str(self.today), 'dest': 'new', 'bank': 'Bank Uji', 'number': '5556667778',
+            'holder': contact.partner_id.name, 'dest_reason': 'Rekening pengirimnya'}
+        return self.Request.with_user(user)._portal_save(contact.with_user(user), {**base, **values})
+
+    def _code(self, request, ip='10.0.0.1'):
+        """Minta kode, lalu baca dari email yang benar-benar dikirim."""
+        self.env.cr.execute("UPDATE clickerp_refund_challenge SET create_date = create_date - interval '2 minutes'")     # lewati jeda antar kiriman
+        self.env.invalidate_all()
+        self.inbox.clear()
+        problem = request._send_code(ip)
+        self.assertFalse(problem)
+        return re.search(r'\b(\d{6})\b', self.inbox[-1].get_body(('plain', 'html')).get_content())[1]
+
+    def _send(self, request):
+        return request._submit(self._code(request), '10.0.0.1')
+
+    def _files(self, request, *kinds):
+        colors = {'transfer': (1, 2, 3), 'account': (4, 5, 6), 'identity': (7, 8, 9)}
+        for kind in kinds:
+            request._add_file(kind, f'{kind}.png', picture((*colors[kind][:2], request.id % 250)))

@@ -11,6 +11,11 @@
                         <group string="Kasus"><field name="company_id" invisible="1"/><field name="money_case_days"/><field name="money_deadline_days"/><field name="money_duplicate_days"/><field name="money_user_id" options="{'no_create': True}"/></group>
                         <group string="Akun"><field name="money_deposit_account_id" options="{'no_quick_create': True}"/><field name="money_unidentified_account_id" options="{'no_quick_create': True}"/></group>
                     </group>
+                    <group>
+                        <group string="Portal Pengembalian"><field name="currency_id" invisible="1"/><field name="money_portal_state" widget="radio"/><field name="money_refund_limit"/><field name="money_evidence_days"/></group>
+                        <group string="Kode Verifikasi"><field name="money_otp_minutes"/><field name="money_otp_tries"/><field name="money_otp_hour"/><field name="money_otp_day"/><field name="money_contact_hours"/></group>
+                    </group>
+                    <p class="text-muted" invisible="money_portal_state == 'closed'">Persetujuan dan pembayarannya belum ada di sistem. Selama uji coba, undang hanya pelanggan yang tahu ini percobaan.</p>
                     <group string="Jejak Kejadian"><field name="money_anchor_email" placeholder="nama@contoh.com"/></group>
                     <div class="o_horizontal_separator mt-4 mb-3 text-uppercase fw-bolder small">Kesiapan</div>
                     <field name="checks_html" nolabel="1" readonly="1"/>

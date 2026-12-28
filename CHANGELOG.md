@@ -8,6 +8,9 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Baru**
 
+- `10.13 WIB` · **Pelanggan bisa mengajukan pengembalian dana dari ponselnya (uji coba).** Ia memilih uangnya, menulis alasan, lalu mengirimnya dengan kode dari email. Portalnya tertutup sejak awal, dan persetujuan serta pembayarannya belum ada di sistem. [Panduan](docs/modul/keuangan.md#portal-pengembalian-dana)
+- `10.13 WIB` · **Salah transfer diajukan tanpa nomor pesanan.** Keuangan menghubungkannya dengan mutasi bank yang sebenarnya, dan pernyataan pelanggan tidak pernah dianggap bukti uang masuk. [Panduan](docs/modul/keuangan.md#portal-pengembalian-dana)
+- `10.13 WIB` · **Nomor rekening dan KTP pelanggan bersandi.** Pembukaannya tercatat, dan isi berkasnya dihapus setelah masa simpannya lewat. Perlu kunci `MONEY_ENCRYPTION_KEY` di server. [Panduan](docs/modul/keuangan.md#portal-pengembalian-dana)
 - `09.21 WIB` · **Sales melihat keadaan tiap barang di pesanannya.** Kolom **Pasokan** menyebut yang belum diproses, sudah dipesan beserta tanggal tibanya, dan siap dikirim. Pemasok dan harga beli tidak tampil. [Panduan](docs/modul/penjualan-layanan.md#pasokan-pesanan)
 - `09.21 WIB` · **PO dibuat langsung dari kebutuhan pesanan.** Pembelian mencentang barangnya, lalu mendapat satu draf per pemasok yang sudah terkait ke pesanannya. [Panduan](docs/modul/penjualan-layanan.md#pasokan-pesanan)
 - `09.21 WIB` · **PO yang batal tidak lagi membatalkan pengiriman pelanggan.** Barangnya kembali ke **Kebutuhan Pesanan**, dan pembelinya mendapat tugas untuk memesan ulang. [Panduan](docs/modul/penjualan-layanan.md#pasokan-pesanan)

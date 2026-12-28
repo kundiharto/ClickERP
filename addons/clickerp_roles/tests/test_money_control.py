@@ -1,6 +1,10 @@
+import base64
+import os
 from datetime import timedelta
+from unittest.mock import patch
 
 from odoo import fields
+from odoo.exceptions import AccessError
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
 
@@ -54,3 +58,31 @@ class TestMoneyControlRoles(TransactionCase):
         manager = self._user('role_finance_manager')
         self.assertEqual([visible(u, 'menu_fund_case') for u in (self.accountant, self.director, self.sales)], [True, True, False])
         self.assertEqual([visible(u, 'menu_setup') for u in (manager, self.accountant)], [True, False])
+        self.assertEqual([visible(u, 'menu_refund_request') for u in (self.accountant, self.director, self.sales)], [True, True, False])
+        self.assertEqual([visible(u, 'menu_refund_contact') for u in (self.accountant, self.director, self.sales)], [True, False, False])
+        self.assertEqual([visible(u, 'menu_refund_type') for u in (manager, self.accountant)], [True, False])
+
+    def test_refund_follows_the_role(self):
+        """Akuntan mengundang dan memeriksa, Direktur hanya membaca, sales tidak melihat apa pun, dan portal tetap tertutup sampai Manajer Keuangan membukanya."""
+        key = 'v1:' + base64.b64encode(b'r' * 32).decode()
+        with patch.dict(os.environ, {'MONEY_ENCRYPTION_KEY': key}):
+            self.customer.write({'email': 'pemilik.uang@example.com', 'is_company': False})
+            Contact = self.env['clickerp.refund.contact']
+            for user in (self.sales, self.director):
+                with self.assertRaises(AccessError):
+                    Contact.with_user(user)._invite(self.customer)
+            self.env['clickerp.refund.invite'].with_user(self.accountant).create({'partner_id': self.customer.id}).action_confirm()
+            portal = self.customer.user_ids
+            self.assertTrue(portal._is_portal())
+            self.assertFalse(Contact._for_user(portal), 'portalnya masih tertutup')
+            self.env.company.money_portal_state = 'trial'
+            contact = Contact._for_user(portal)
+            refund = self.env['clickerp.refund.request'].with_user(portal)._portal_save(contact, {
+                'type': str(self.env.ref('clickerp_money_control.refund_type_wrong_transfer').id), 'amount': '1.500.000', 'date': str(self.today), 'reason': 'Salah kirim', 'dest': 'new', 'bank': 'Bank',
+                'number': '998877665', 'holder': self.customer.name})
+            self.assertTrue(refund.with_user(self.director).read(['state', 'dest_last4', 'risk']))
+            for user in (self.sales, self._user('role_hr_manager')):
+                self.assertFalse(self.env['clickerp.refund.request'].with_user(user).has_access('read'))
+            with self.assertRaises(AccessError):
+                refund.with_user(self.director).action_show_account()
+            self.assertIn('998877665', refund.with_user(self.accountant).action_show_account()['params']['message'])
