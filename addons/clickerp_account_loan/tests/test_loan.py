@@ -103,6 +103,17 @@ class TestLoan(TransactionCase):
         with self.assertRaises(UserError):
             loan.action_draft()                                   # ada angsuran yang sudah diposting
 
+    def test_reset_to_draft_keeps_the_audit_trail(self):
+        """Selama riwayat jurnal tidak boleh dihapus, entri yang pernah diposting dibatalkan dan pinjamannya tetap bisa disusun ulang."""
+        self.env.company.restrictive_audit_trail = True
+        loan = self._loan(date=date(2041, 1, 1), duration=3)
+        loan.action_confirm()
+        before = self.env['account.move'].search([('loan_id', '=', loan.id)])
+        loan.action_draft()
+        self.assertEqual(set(before.exists().mapped('state')) - {'cancel'}, set())
+        loan.action_confirm()
+        self.assertEqual((loan.state, len(loan.line_ids.move_id & before)), ('running', 0))
+
     def test_guards(self):
         with self.assertRaises(ValidationError):
             self._loan(amount=0)

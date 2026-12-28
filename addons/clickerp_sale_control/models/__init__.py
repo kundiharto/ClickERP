@@ -1,4 +1,5 @@
 from . import control
+from . import credit
 from . import partner
 from . import product
 from . import exception

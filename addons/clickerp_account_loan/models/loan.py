@@ -134,7 +134,11 @@ class AccountLoan(models.Model):
             mutations.move_id.loan_id = False
             moves -= mutations.move_id
             moves.filtered(lambda m: m.state == 'posted').button_draft()
-            moves.unlink()
+            kept = moves.filtered(lambda m: m.posted_before and m.company_id.restrictive_audit_trail)     # jejak auditnya menyala: dibatalkan, tidak dihapus
+            kept.button_cancel()
+            l.line_ids.filtered(lambda line: line.move_id in kept).move_id = False
+            kept.loan_id = False
+            (moves - kept).unlink()
             l.line_ids.write({'waiting': False, 'booked_before': False, 'reminded': False})
             l._installments_settled()
             l.state = 'draft'

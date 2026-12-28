@@ -939,6 +939,7 @@
     "implementation_status": "active",
     "key_actions": [
      "Baru",
+     "Minta Persetujuan",
      "Konfirmasi",
      "Tolak",
      "Reset ke Draft",
@@ -966,6 +967,7 @@
     "implementation_status": "active",
     "key_actions": [
      "Baru",
+     "Minta Persetujuan",
      "Rekam",
      "Konfirmasi",
      "Kirim",
@@ -983,8 +985,7 @@
      "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
-     "Muat Ulang Data",
-     "Bagi ke Nilai Stok"
+     "Muat Ulang Data"
     ]
    },
    "clickerp_order_supply.menu_supply_need": {
@@ -1169,8 +1170,8 @@
    "addons/clickerp_order_supply/models/need.py": "d2dbb60b1bcdd67b",
    "addons/clickerp_quotation/models/stock_status.py": "fc496a2863764e02",
    "addons/clickerp_sale_control/models/down_payment.py": "e89bb3e7da23d4ca",
-   "addons/clickerp_sale_control/models/exception.py": "5b0f3c830ef3cc4d",
-   "docs/modul/penjualan-layanan.md": "c1675e251648f41b"
+   "addons/clickerp_sale_control/models/exception.py": "6d5e3c295f15ad13",
+   "docs/modul/penjualan-layanan.md": "55921d741477f4e4"
   }
  },
  "E2E-L3-02": {
@@ -1438,6 +1439,7 @@
     "implementation_status": "active",
     "key_actions": [
      "Baru",
+     "Minta Persetujuan",
      "Rekam",
      "Konfirmasi",
      "Kirim",
@@ -1455,8 +1457,7 @@
      "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
-     "Muat Ulang Data",
-     "Bagi ke Nilai Stok"
+     "Muat Ulang Data"
     ]
    },
    "clickerp_insights.menu_inbox": {
@@ -1619,7 +1620,7 @@
    "addons/clickerp_currency_rate/__manifest__.py": "123234f725a9c19b",
    "addons/clickerp_insights/models/insight_rules.py": "5258958173da86fb",
    "addons/clickerp_roles/models/sale_supply.py": "5bf81c448a7b52eb",
-   "docs/modul/penjualan-layanan.md": "c1675e251648f41b"
+   "docs/modul/penjualan-layanan.md": "55921d741477f4e4"
   }
  },
  "E2E-L3-04": {
@@ -1642,6 +1643,7 @@
     "implementation_status": "active",
     "key_actions": [
      "Baru",
+     "Minta Persetujuan",
      "Rekam",
      "Konfirmasi",
      "Kirim",
@@ -1659,8 +1661,7 @@
      "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
-     "Muat Ulang Data",
-     "Bagi ke Nilai Stok"
+     "Muat Ulang Data"
     ]
    },
    "account.menu_action_move_out_refund_type": {
@@ -1680,6 +1681,7 @@
     "implementation_status": "active",
     "key_actions": [
      "Baru",
+     "Minta Persetujuan",
      "Rekam",
      "Konfirmasi",
      "Kirim",
@@ -1697,8 +1699,7 @@
      "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
-     "Muat Ulang Data",
-     "Bagi ke Nilai Stok"
+     "Muat Ulang Data"
     ]
    },
    "clickerp_quality.menu_quality_alert": {
@@ -2271,6 +2272,7 @@
     "implementation_status": "active",
     "key_actions": [
      "Baru",
+     "Minta Persetujuan",
      "Rekam",
      "Konfirmasi",
      "Kirim",
@@ -2288,8 +2290,7 @@
      "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
-     "Muat Ulang Data",
-     "Bagi ke Nilai Stok"
+     "Muat Ulang Data"
     ]
    },
    "clickerp_account_closing.menu_closing": {
@@ -2549,6 +2550,7 @@
     "implementation_status": "active",
     "key_actions": [
      "Baru",
+     "Minta Persetujuan",
      "Rekam",
      "Konfirmasi",
      "Kirim",
@@ -2566,8 +2568,7 @@
      "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
-     "Muat Ulang Data",
-     "Bagi ke Nilai Stok"
+     "Muat Ulang Data"
     ]
    },
    "clickerp_customer_calibration.menu_result_helpdesk": {
@@ -2696,7 +2697,7 @@
    "addons/clickerp_customer_calibration/models/my_work.py": "2790ebf36b4250dd",
    "addons/clickerp_customer_calibration/models/result.py": "5b5ad5345ad50c08",
    "addons/clickerp_customer_calibration/models/unit.py": "61214d54da534a9d",
-   "docs/modul/penjualan-layanan.md": "c1675e251648f41b"
+   "docs/modul/penjualan-layanan.md": "55921d741477f4e4"
   }
  },
  "FIN-L1-01": {
@@ -2719,6 +2720,7 @@
     "implementation_status": "active",
     "key_actions": [
      "Baru",
+     "Minta Persetujuan",
      "Rekam",
      "Konfirmasi",
      "Kirim",
@@ -2736,8 +2738,7 @@
      "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
-     "Muat Ulang Data",
-     "Bagi ke Nilai Stok"
+     "Muat Ulang Data"
     ]
    }
   },
@@ -2904,6 +2905,7 @@
     "implementation_status": "active",
     "key_actions": [
      "Baru",
+     "Minta Persetujuan",
      "Rekam",
      "Konfirmasi",
      "Kirim",
@@ -2921,8 +2923,7 @@
      "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
-     "Muat Ulang Data",
-     "Bagi ke Nilai Stok"
+     "Muat Ulang Data"
     ]
    },
    "clickerp_l10n_id_tax.menu_number_import": {
@@ -3114,7 +3115,7 @@
   },
   "files": {
    "addons/clickerp_petty_cash/models/journal.py": "b81b5090b036ec6f",
-   "docs/modul/keuangan.md": "c411554084b1e07d"
+   "docs/modul/keuangan.md": "817a895157a74e30"
   }
  },
  "FIN-L2-01": {
@@ -3137,6 +3138,7 @@
     "implementation_status": "active",
     "key_actions": [
      "Baru",
+     "Minta Persetujuan",
      "Rekam",
      "Konfirmasi",
      "Kirim",
@@ -3154,8 +3156,7 @@
      "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
-     "Muat Ulang Data",
-     "Bagi ke Nilai Stok"
+     "Muat Ulang Data"
     ]
    },
    "clickerp_l10n_id_tax.menu_tax_vat_line": {
@@ -3228,6 +3229,7 @@
     "implementation_status": "active",
     "key_actions": [
      "Baru",
+     "Minta Persetujuan",
      "Rekam",
      "Konfirmasi",
      "Kirim",
@@ -3245,8 +3247,7 @@
      "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
-     "Muat Ulang Data",
-     "Bagi ke Nilai Stok"
+     "Muat Ulang Data"
     ]
    },
    "clickerp_l10n_id_tax.menu_tax_withholding": {
@@ -3298,6 +3299,7 @@
     "implementation_status": "active",
     "key_actions": [
      "Baru",
+     "Minta Persetujuan",
      "Konfirmasi",
      "Tolak",
      "Reset ke Draft",
@@ -3325,6 +3327,7 @@
     "implementation_status": "active",
     "key_actions": [
      "Baru",
+     "Minta Persetujuan",
      "Rekam",
      "Konfirmasi",
      "Kirim",
@@ -3342,8 +3345,7 @@
      "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
-     "Muat Ulang Data",
-     "Bagi ke Nilai Stok"
+     "Muat Ulang Data"
     ]
    },
    "clickerp_payment_batch.menu_batch_payment_outbound": {
@@ -3372,7 +3374,7 @@
    }
   },
   "files": {
-   "addons/clickerp_payment_batch/models/batch_payment.py": "ae055dfe1269047d",
+   "addons/clickerp_payment_batch/models/batch_payment.py": "4cc8e79ce346a5ec",
    "addons/clickerp_payment_batch/models/batch_reset.py": "49da8f164eb97fb2"
   }
  },
@@ -3414,6 +3416,7 @@
     "implementation_status": "active",
     "key_actions": [
      "Baru",
+     "Minta Persetujuan",
      "Rekam",
      "Konfirmasi",
      "Kirim",
@@ -3431,8 +3434,7 @@
      "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
-     "Muat Ulang Data",
-     "Bagi ke Nilai Stok"
+     "Muat Ulang Data"
     ]
    },
    "clickerp_account_asset.menu_account_asset": {
@@ -3502,6 +3504,7 @@
     "implementation_status": "active",
     "key_actions": [
      "Baru",
+     "Minta Persetujuan",
      "Rekam",
      "Konfirmasi",
      "Kirim",
@@ -3519,8 +3522,7 @@
      "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
-     "Muat Ulang Data",
-     "Bagi ke Nilai Stok"
+     "Muat Ulang Data"
     ]
    },
    "clickerp_account_deferred.menu_report_deferred_expense": {
@@ -3570,6 +3572,7 @@
     "implementation_status": "active",
     "key_actions": [
      "Baru",
+     "Minta Persetujuan",
      "Rekam",
      "Konfirmasi",
      "Kirim",
@@ -3587,8 +3590,7 @@
      "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
-     "Muat Ulang Data",
-     "Bagi ke Nilai Stok"
+     "Muat Ulang Data"
     ]
    },
    "clickerp_l10n_id_tax.menu_tax_vat_period": {
@@ -3671,6 +3673,7 @@
     "implementation_status": "active",
     "key_actions": [
      "Baru",
+     "Minta Persetujuan",
      "Konfirmasi",
      "Tolak",
      "Reset ke Draft",
@@ -3698,6 +3701,7 @@
     "implementation_status": "active",
     "key_actions": [
      "Baru",
+     "Minta Persetujuan",
      "Rekam",
      "Konfirmasi",
      "Kirim",
@@ -3715,8 +3719,7 @@
      "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
-     "Muat Ulang Data",
-     "Bagi ke Nilai Stok"
+     "Muat Ulang Data"
     ]
    }
   },
@@ -3744,6 +3747,7 @@
     "implementation_status": "active",
     "key_actions": [
      "Baru",
+     "Minta Persetujuan",
      "Rekam",
      "Konfirmasi",
      "Kirim",
@@ -3761,8 +3765,7 @@
      "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
-     "Muat Ulang Data",
-     "Bagi ke Nilai Stok"
+     "Muat Ulang Data"
     ]
    }
   },
@@ -3846,7 +3849,7 @@
    }
   },
   "files": {
-   "addons/clickerp_account_loan/models/loan.py": "21d69ba8400db5f0"
+   "addons/clickerp_account_loan/models/loan.py": "78310e4658889059"
   }
  },
  "FIN-L3-01": {
@@ -3869,6 +3872,7 @@
     "implementation_status": "active",
     "key_actions": [
      "Baru",
+     "Minta Persetujuan",
      "Rekam",
      "Konfirmasi",
      "Kirim",
@@ -3886,8 +3890,7 @@
      "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
-     "Muat Ulang Data",
-     "Bagi ke Nilai Stok"
+     "Muat Ulang Data"
     ]
    }
   },
@@ -4014,6 +4017,7 @@
     "implementation_status": "active",
     "key_actions": [
      "Baru",
+     "Minta Persetujuan",
      "Rekam",
      "Konfirmasi",
      "Kirim",
@@ -4031,8 +4035,7 @@
      "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
-     "Muat Ulang Data",
-     "Bagi ke Nilai Stok"
+     "Muat Ulang Data"
     ]
    },
    "account.menu_action_move_out_refund_type": {
@@ -4052,6 +4055,7 @@
     "implementation_status": "active",
     "key_actions": [
      "Baru",
+     "Minta Persetujuan",
      "Rekam",
      "Konfirmasi",
      "Kirim",
@@ -4069,8 +4073,7 @@
      "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
-     "Muat Ulang Data",
-     "Bagi ke Nilai Stok"
+     "Muat Ulang Data"
     ]
    },
    "sale.menu_sale_order": {
@@ -4138,6 +4141,7 @@
     "implementation_status": "active",
     "key_actions": [
      "Baru",
+     "Minta Persetujuan",
      "Rekam",
      "Konfirmasi",
      "Kirim",
@@ -4155,8 +4159,7 @@
      "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
-     "Muat Ulang Data",
-     "Bagi ke Nilai Stok"
+     "Muat Ulang Data"
     ]
    },
    "clickerp_bank_reconcile.menu_clickerp_bank_matching": {
@@ -4214,6 +4217,7 @@
     "implementation_status": "active",
     "key_actions": [
      "Baru",
+     "Minta Persetujuan",
      "Rekam",
      "Konfirmasi",
      "Kirim",
@@ -4231,8 +4235,7 @@
      "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
-     "Muat Ulang Data",
-     "Bagi ke Nilai Stok"
+     "Muat Ulang Data"
     ]
    },
    "clickerp_account_reports.menu_report_aged_receivable": {
@@ -4283,6 +4286,7 @@
     "implementation_status": "active",
     "key_actions": [
      "Baru",
+     "Minta Persetujuan",
      "Rekam",
      "Konfirmasi",
      "Kirim",
@@ -4300,8 +4304,7 @@
      "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
-     "Muat Ulang Data",
-     "Bagi ke Nilai Stok"
+     "Muat Ulang Data"
     ]
    },
    "clickerp_l10n_id_tax.menu_tax_fp_change": {
@@ -4572,6 +4575,7 @@
     "implementation_status": "active",
     "key_actions": [
      "Baru",
+     "Minta Persetujuan",
      "Rekam",
      "Konfirmasi",
      "Kirim",
@@ -4589,8 +4593,7 @@
      "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
-     "Muat Ulang Data",
-     "Bagi ke Nilai Stok"
+     "Muat Ulang Data"
     ]
    },
    "clickerp_approvals.menu_review": {
@@ -4635,7 +4638,7 @@
   },
   "files": {
    "addons/clickerp_purchase_match/models/account_move.py": "025d3a1ba4db9321",
-   "addons/clickerp_roles/models/purchase_match.py": "5118b170478ee4bf"
+   "addons/clickerp_roles/models/purchase_match.py": "d346feb5e8f51459"
   }
  },
  "FIN-L4-04": {
@@ -5226,7 +5229,7 @@
    }
   },
   "files": {
-   "docs/modul/penjualan-layanan.md": "c1675e251648f41b"
+   "docs/modul/penjualan-layanan.md": "55921d741477f4e4"
   }
  },
  "GDG-L3-05": {
@@ -6102,7 +6105,7 @@
   }
  },
  "HRG-L2-04": {
-  "verified_at": "2026-12-27",
+  "verified_at": "2026-12-28",
   "screens": {
    "clickerp_payroll.menu_payroll_runs": {
     "menu_path": "Payroll ▸ Slip Gaji ▸ Pay Run",
@@ -6158,7 +6161,7 @@
    }
   },
   "files": {
-   "addons/clickerp_payroll/models/payslip.py": "06d396eb3530eae2",
+   "addons/clickerp_payroll/models/payslip.py": "05d331e718922560",
    "addons/clickerp_payroll/wizard/payslip_wizard.py": "a16d00c1e7f94e1d"
   }
  },
@@ -7138,6 +7141,7 @@
     "implementation_status": "active",
     "key_actions": [
      "Baru",
+     "Minta Persetujuan",
      "Rekam",
      "Konfirmasi",
      "Kirim",
@@ -7155,8 +7159,7 @@
      "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
-     "Muat Ulang Data",
-     "Bagi ke Nilai Stok"
+     "Muat Ulang Data"
     ]
    },
    "clickerp_payroll_id.menu_tax_recap": {
@@ -7886,7 +7889,7 @@
    }
   },
   "files": {
-   "docs/modul/produktivitas.md": "a0f25303154d0fc2"
+   "docs/modul/produktivitas.md": "a29bcd5c961ac732"
   }
  },
  "ITM-L1-04": {
@@ -7980,7 +7983,7 @@
    }
   },
   "files": {
-   "docs/modul/produktivitas.md": "a0f25303154d0fc2"
+   "docs/modul/produktivitas.md": "a29bcd5c961ac732"
   }
  },
  "ITM-L1-05": {
@@ -8746,7 +8749,7 @@
    }
   },
   "files": {
-   "docs/modul/penjualan-layanan.md": "c1675e251648f41b"
+   "docs/modul/penjualan-layanan.md": "55921d741477f4e4"
   }
  },
  "ITM-L2-08": {
@@ -8985,7 +8988,7 @@
    }
   },
   "files": {
-   "docs/modul/penjualan-layanan.md": "c1675e251648f41b"
+   "docs/modul/penjualan-layanan.md": "55921d741477f4e4"
   }
  },
  "ITM-L2-09": {
@@ -9347,7 +9350,7 @@
   },
   "files": {
    "addons/clickerp_login_security/models/policy.py": "fb98bf563668450c",
-   "addons/clickerp_roles/__manifest__.py": "fd200bab27f48b60"
+   "addons/clickerp_roles/__manifest__.py": "7966710fbf9dad9e"
   }
  },
  "ITM-L3-06": {
@@ -10583,7 +10586,7 @@
   },
   "files": {
    "addons/clickerp_sale_control/models/partner.py": "87f3c019dbbab4bf",
-   "addons/clickerp_sale_control/views/exception_views.xml": "d71b1dd8ed363cb3"
+   "addons/clickerp_sale_control/views/exception_views.xml": "244789b72dff234f"
   }
  },
  "MGT-L4-03": {
@@ -10773,9 +10776,9 @@
    }
   },
   "files": {
-   "addons/clickerp_approvals/models/gate.py": "a4947fc231888c7e",
-   "addons/clickerp_approvals/views/category_views.xml": "5334796a042cd642",
-   "addons/clickerp_roles/models/purchase_raise.py": "0a0a1d4db15478eb"
+   "addons/clickerp_approvals/models/gate.py": "8469aa4e45fc4e15",
+   "addons/clickerp_approvals/views/category_views.xml": "855cdab36ba5c52c",
+   "addons/clickerp_roles/models/purchase_raise.py": "f85e76356c029cbb"
   }
  },
  "MGT-L4-05": {
@@ -13604,8 +13607,8 @@
   },
   "files": {
    "addons/clickerp_sale_control/models/control.py": "c0aa9a14c2a0b15e",
-   "addons/clickerp_sale_control/models/exception.py": "5b0f3c830ef3cc4d",
-   "addons/clickerp_sale_control/models/sale_order.py": "a05b3da3080857a4"
+   "addons/clickerp_sale_control/models/exception.py": "6d5e3c295f15ad13",
+   "addons/clickerp_sale_control/models/sale_order.py": "d9e5730235e7d727"
   }
  },
  "SLB-L2-03": {
@@ -13675,9 +13678,9 @@
    }
   },
   "files": {
-   "addons/clickerp_sale_control/models/exception.py": "5b0f3c830ef3cc4d",
+   "addons/clickerp_sale_control/models/exception.py": "6d5e3c295f15ad13",
    "addons/clickerp_sale_control/models/product.py": "3c115b8864f52684",
-   "addons/clickerp_sale_control/models/sale_order.py": "a05b3da3080857a4"
+   "addons/clickerp_sale_control/models/sale_order.py": "d9e5730235e7d727"
   }
  },
  "SLB-L2-04": {
@@ -13868,7 +13871,7 @@
   },
   "files": {
    "addons/clickerp_quotation/models/price_hold.py": "cbe45f7b93559e68",
-   "addons/clickerp_sale_control/models/sale_order.py": "a05b3da3080857a4"
+   "addons/clickerp_sale_control/models/sale_order.py": "d9e5730235e7d727"
   }
  },
  "SLB-L3-03": {
@@ -13994,7 +13997,7 @@
   },
   "files": {
    "addons/clickerp_roles/models/sale_supply.py": "5bf81c448a7b52eb",
-   "docs/modul/penjualan-layanan.md": "c1675e251648f41b"
+   "docs/modul/penjualan-layanan.md": "55921d741477f4e4"
   }
  },
  "SLB-L3-04": {
@@ -14526,6 +14529,7 @@
     "implementation_status": "active",
     "key_actions": [
      "Baru",
+     "Minta Persetujuan",
      "Rekam",
      "Konfirmasi",
      "Kirim",
@@ -14543,8 +14547,7 @@
      "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
-     "Muat Ulang Data",
-     "Bagi ke Nilai Stok"
+     "Muat Ulang Data"
     ]
    },
    "sale.menu_sale_quotations": {
@@ -14687,7 +14690,7 @@
    "addons/clickerp_pi_inquiry/wizard/forecast_suggest.py": "dd686ba2d42823b5",
    "addons/clickerp_pi_inquiry/wizard/forecast_suggest_views.xml": "88722a0f24a8d6c8",
    "addons/clickerp_roles/models/my_work_documents.py": "70406a0952994216",
-   "docs/tutorials/_audit/ACTUAL_MENU_MAP.md": "f53bbf4dac0e8cbc"
+   "docs/tutorials/_audit/ACTUAL_MENU_MAP.md": "6904c5e60b22d76b"
   }
  }
 }

@@ -31,6 +31,7 @@
 | `clickerp_money_control` | [Uang Masuk & Pengembalian](modul/keuangan.md#uang-masuk-dan-pengembalian) · [portal pengembalian](modul/keuangan.md#portal-pengembalian-dana) |
 | `clickerp_landed_cost` | [Biaya Impor ke Nilai Stok](modul/keuangan.md#biaya-impor-ke-nilai-stok) |
 | `clickerp_payment_batch` | [Pembayaran Batch](modul/keuangan.md#pembayaran-batch) |
+| `clickerp_finance_control` | [Kendali Keuangan](modul/keuangan.md#kendali-keuangan) |
 | `clickerp_purchase_match` | [Pencocokan Tagihan Vendor](modul/keuangan.md#pencocokan-tagihan-vendor) |
 | `clickerp_currency_rate` | [Kurs Otomatis](modul/keuangan.md#kurs-otomatis) |
 | `clickerp_invoice_ai` | [Digitalisasi Faktur](modul/keuangan.md#digitalisasi-faktur) |

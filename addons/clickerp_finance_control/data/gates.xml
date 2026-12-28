@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Mati sampai administrator menyalakannya di Kendali Keuangan -->
+    <record id="gate_payment" model="clickerp.approval.gate">
+        <field name="model_id" ref="account.model_account_payment"/><field name="category_id" ref="clickerp_roles.category_transaction"/>
+        <field name="amount_field">amount</field><field name="min_amount">0</field><field name="active" eval="False"/>
+    </record>
+    <record id="gate_entry" model="clickerp.approval.gate">
+        <field name="model_id" ref="account.model_account_move"/><field name="scope">entry</field><field name="category_id" ref="clickerp_roles.category_transaction"/>
+        <field name="amount_field">amount_total</field><field name="min_amount">0</field><field name="active" eval="False"/>
+    </record>
+    <record id="gate_credit_note" model="clickerp.approval.gate">
+        <field name="model_id" ref="account.model_account_move"/><field name="scope">credit_note</field><field name="category_id" ref="clickerp_roles.category_transaction"/>
+        <field name="amount_field">amount_total</field><field name="min_amount">0</field><field name="active" eval="False"/>
+    </record>
+</odoo>

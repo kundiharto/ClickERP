@@ -82,13 +82,13 @@ class SaleOrder(models.Model):
                 if product.sudo().sale_moq > 0 and product.uom_id.compare(qty, product.sudo().sale_moq) < 0]
 
     def _control_issues(self, approvals=None, term=None):
-        """Yang masih perlu persetujuan: {'terms': {...} | None, 'moq': [...], 'overdue': hari | None, 'open': bool}. `approvals`: persetujuan yang ikut diperhitungkan.
+        """Yang masih perlu persetujuan: {'terms': {...} | None, 'moq': [...], 'overdue': hari | None, 'credit': bool, 'open': bool}. `approvals`: persetujuan yang ikut diperhitungkan.
         `term`: menilai termin yang diminta, bukan termin yang sedang dipakai."""
         self.ensure_one()
         if approvals is None:
             approvals = self.sudo().exception_ids.filtered(lambda e: e.state == 'approved')
         if self._quote_from_finished_work():
-            return {'terms': None, 'moq': [], 'overdue': None, 'open': False}
+            return {'terms': None, 'moq': [], 'overdue': None, 'credit': False, 'open': False}
         terms, texts, overdue = None, [], None
         if self.partner_id:
             days, dp = self._control_terms(term)
@@ -100,16 +100,19 @@ class SaleOrder(models.Model):
                     texts.append(self.env._('DP %(a)s, standarnya %(b)s', a=_pct(dp), b=_pct(standard['dp'])))
             terms = {'days': days, 'dp': dp, 'standard': standard, 'texts': texts}
         moq = [row for row in self._control_moq() if not any(e._covers_moq(self, row[0], row[2]) for e in approvals)]
-        # Pesanan yang sudah dikonfirmasi tidak ditahan karena tunggakan; yang ditahan penawaran berikutnya.
+        # Pesanan yang sudah dikonfirmasi tidak ditahan karena tunggakan atau batas kredit; yang ditahan penawaran berikutnya.
         company, Control = self.company_id or self.env.company, self.env['clickerp.sale.control']
         if self.state != 'sale' and not any(e._covers_overdue(self) for e in approvals) and Control._overdue(self.partner_id, company):
             overdue = Control._for(company).overdue_days
-        return {'terms': terms, 'moq': moq, 'overdue': overdue, 'open': bool(texts or moq or overdue is not None)}
+        credit = self.state != 'sale' and not any(e._covers_credit(self) for e in approvals) and Control._over_credit(self)
+        return {'terms': terms, 'moq': moq, 'overdue': overdue, 'credit': credit, 'open': bool(texts or moq or overdue is not None or credit)}
 
     def _control_texts(self, issues):
         texts = list((issues['terms'] or {}).get('texts') or [])
         if issues['overdue'] is not None:   # nilainya hanya untuk penyetuju
             texts.append(self.env._('pelanggan punya tagihan yang lewat jatuh tempo lebih dari %s hari', issues['overdue']))
+        if issues['credit']:
+            texts.append(self.env._('piutang pelanggan melewati batas kreditnya'))
         return texts + [self.env._('%(p)s minimum %(m)s %(u)s, diminta %(q)s %(u)s', p=product.display_name, m=_qty(minimum), q=_qty(qty), u=product.uom_id.name)
                         for product, minimum, qty in issues['moq']]
 
@@ -123,7 +126,7 @@ class SaleOrder(models.Model):
         text = '; '.join(self._control_texts(issues))
         if self.sudo().exception_pending:
             return self.env._('Menunggu persetujuan: %s.', text)
-        if issues['overdue'] is not None and not issues['moq'] and not (issues['terms'] or {}).get('texts'):   # mengubah isi penawaran tidak menolong
+        if (issues['overdue'] is not None or issues['credit']) and not issues['moq'] and not (issues['terms'] or {}).get('texts'):   # yang menolong pembayaran pelanggan
             return self.env._('Perlu persetujuan: %s. Penawaran dapat dikirim setelah tagihannya dibayar, atau klik “Ajukan Persetujuan”.', text)
         return self.env._('Perlu persetujuan: %s. Klik “Ajukan Persetujuan”, atau sesuaikan isinya, sebelum penawaran dikirim atau dikonfirmasi.', text)
 

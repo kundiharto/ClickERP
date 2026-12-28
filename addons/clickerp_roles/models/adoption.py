@@ -9,7 +9,7 @@ from odoo.exceptions import UserError
 # --------------------------------------------------------------------------- persetujuan transaksi
 class PurchaseOrder(models.Model):
     _name = 'purchase.order'
-    _inherit = ['purchase.order', 'clickerp.approval.mixin']
+    _inherit = ['purchase.order', 'clickerp.approval.window']
 
     def _approval_applicable(self):
         return self.state in ('draft', 'sent', 'to approve')
@@ -43,7 +43,8 @@ class BatchPayment(models.Model):
 
     def _approval_items(self):
         # Penerima beserta rekeningnya: mengganti rekening tujuan sesudah disetujui sama berbahayanya dengan menaikkan nilainya.
-        return {f'{payment.partner_id.id}:{payment.partner_bank_id.id or 0}': ' '.join(filter(None, [
+        # Pembayarannya ikut dikenali, supaya satu persetujuan tidak dipakai lagi untuk pembayaran lain ke penerima yang sama.
+        return {f'{payment.id}:{payment.partner_id.id}:{payment.partner_bank_id.id or 0}:{payment.partner_bank_id.sanitized_account_number or ""}': ' '.join(filter(None, [
             payment.partner_id.display_name, payment.partner_bank_id.account_number])) for payment in self.payment_ids}
 
     def action_request_approval(self):
@@ -219,6 +220,9 @@ class PayslipRunPayment(models.Model):
         return journal or self.env['account.journal'].sudo().search(
             [('type', '=', 'bank'), ('company_id', '=', self.company_id.id if 'company_id' in self._fields else self.env.company.id)], limit=1)
 
+    def _post_salary_payment(self, payment):
+        payment.action_post()
+
     def action_create_payment_batch(self):
         """Buat pembayaran keluar per slip yang divalidasi lalu kumpulkan dalam satu batch pembayaran (file bank)."""
         self.ensure_one()
@@ -249,7 +253,7 @@ class PayslipRunPayment(models.Model):
                 'payment_type': 'outbound', 'partner_type': 'supplier', 'partner_id': slip.employee_id.sudo().work_contact_id.id,
                 'amount': net, 'journal_id': journal.id, 'payment_method_line_id': method.id,
                 'memo': self.env._('Gaji %(who)s %(p)s', who=slip.employee_id.name, p=slip.date_to), 'date': fields.Date.context_today(self)})
-            payment.action_post()
+            self._post_salary_payment(payment)
             members.sudo().payment_id = payment
             payments |= payment
         batch = self.env['account.batch.payment'].sudo().create({

@@ -21,9 +21,12 @@ class AccountPayment(models.Model):
 
     batch_payment_id = fields.Many2one('account.batch.payment', 'Pembayaran Batch', copy=False, index='btree_not_null', ondelete='set null')
 
+    def _can_join_batch(self):
+        return self.state in ('paid', 'reconciled') and not self.is_matched
+
     def action_clickerp_create_batch(self):
         """Dari daftar Pembayaran: Tindakan ‣ Buat pembayaran batch."""
-        pays = self.filtered(lambda p: p.state in ('paid', 'reconciled') and not p.is_matched and not p.batch_payment_id)
+        pays = self.filtered(lambda p: not p.batch_payment_id and p._can_join_batch())
         if not pays:
             raise UserError('Pilih pembayaran yang sudah diposting, belum dicocokkan dengan transaksi bank, dan belum masuk batch.')
         if len(set(pays.mapped('journal_id'))) > 1 or len(set(pays.mapped('payment_type'))) > 1 or len(set(pays.mapped('payment_method_line_id'))) > 1:

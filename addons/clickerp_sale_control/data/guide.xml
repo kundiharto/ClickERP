@@ -21,7 +21,7 @@
         <field name="title">Penawaran ini perlu persetujuan</field>
         <field name="body">Draf tetap tersimpan, tetapi belum dapat dikirim atau dikonfirmasi.</field>
         <field name="steps">Klik “Ajukan Persetujuan” dan tulis alasannya.
-Bila sebabnya termin, DP, atau jumlah, sesuaikan isinya. Bila sebabnya tunggakan, minta pelanggan melunasinya.</field>
+Bila sebabnya termin, DP, atau jumlah, sesuaikan isinya. Bila sebabnya tunggakan atau batas kredit, minta pelanggan membayar tagihannya.</field>
         <field name="highlight_buttons">action_request_exception</field>
         <field name="actor_group_ids" eval="[(6, 0, [ref('sales_team.group_sale_salesman')])]"/>
     </record>

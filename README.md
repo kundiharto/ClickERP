@@ -3,7 +3,7 @@
 <img src="docs/assets/hero.svg" alt="ClickERP: ERP yang menunjukkan langkah berikutnya" width="100%">
 
 <img alt="Status: pengembangan aktif" src="https://img.shields.io/badge/Status-pengembangan%20aktif-6552c8?style=flat-square">
-<img alt="Modul: 102" src="https://img.shields.io/badge/Modul-102-6552c8?style=flat-square">
+<img alt="Modul: 103" src="https://img.shields.io/badge/Modul-103-6552c8?style=flat-square">
 <img alt="Tes otomatis: 1.800+" src="https://img.shields.io/badge/Tes%20otomatis-1.800%2B-1d7a5c?style=flat-square">
 <img alt="Bahasa: Indonesia" src="https://img.shields.io/badge/Bahasa-Indonesia-3a62c8?style=flat-square">
 <img alt="Lisensi: LGPL-3" src="https://img.shields.io/badge/Lisensi-LGPL--3-5f6377?style=flat-square">
@@ -22,6 +22,7 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 
 | Waktu | Yang baru |
 |:---|:---|
+| 28 Desember 2026, 23.38 WIB | **Uang keluar, jurnal manual, dan batas kredit terkendali.** Yang mencapai batas menunggu persetujuan orang lain, dan riwayat jurnalnya bisa dikunci. Bawaannya mati dan diatur di satu halaman. [Panduan](docs/modul/keuangan.md#kendali-keuangan) |
 | 28 Desember 2026, 21.21 WIB | **Prakiraan arus kas 13 minggu ke depan.** Saldo tiap minggu dari piutang, utang, gaji, pajak, dan angsuran, dengan pengingat sebelum turun di bawah batas aman. [Panduan](docs/modul/keuangan.md#prakiraan-arus-kas) |
 | 28 Desember 2026, 20.58 WIB | **Packing list untuk beberapa PO.** Isi kiriman, resi, dan perkiraan tibanya dicatat sekali, terbaca di pesanan pelanggan, lalu diterima Gudang sekaligus. [Panduan](docs/modul/penjualan-layanan.md#pasokan-pesanan) |
 | 28 Desember 2026, 20.00 WIB | **Panduan kerja sehari-hari, kini bergambar dan bisa dibaca di situs.** 157 kasus dicari menurut masalah atau peran, dengan isi yang sama seperti di aplikasi. [Buka panduannya](https://kundiharto.github.io/ClickERP/panduan/) |
@@ -31,7 +32,6 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 | 28 Desember 2026, 16.15 WIB | **Nomor seri dicatat pada saat yang Anda pilih.** Saat dikirim, sejak diterima, atau diatur per operasi. Stok lama tidak perlu dihitung ulang. [Panduan](docs/modul/manufaktur-mutu.md#nomor-seri) |
 | 28 Desember 2026, 14.27 WIB | **Data dicadangkan sendiri tiap malam.** Hasilnya dibaca ulang, pemulihannya diuji tiap bulan, dan administrator diperingatkan bila terlewat. [Panduan](docs/modul/fondasi.md#pencadangan) |
 | 28 Desember 2026, 13.36 WIB | **Kas kecil punya layarnya sendiri.** Pengeluaran dicatat beserta bonnya, laci dihitung, dan selisihnya diputuskan orang lain. Faktur yang Faktur Pajaknya sudah terbit juga tidak bisa ditarik diam-diam. [Panduan](docs/modul/keuangan.md#kas-kecil) |
-| 28 Desember 2026, 13.08 WIB | **Uang masuk dan pengembalian dana dalam satu layar.** Dua belas angka yang bisa disaring dan diklik, tenggat pengembalian, dan pola yang perlu ditanyakan. [Panduan](docs/modul/keuangan.md#uang-masuk-dan-pengembalian) |
 
 **[Lihat semua pembaruan →](CHANGELOG.md)**
 
@@ -89,10 +89,10 @@ Diambil dari [Tutorial ClickERP](https://kundiharto.github.io/ClickERP/); angka 
 
 ## Aplikasi
 
-102 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
+103 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
 
 <details open>
-<summary><b>💰&nbsp; Keuangan dan akuntansi</b> · 19 modul</summary>
+<summary><b>💰&nbsp; Keuangan dan akuntansi</b> · 20 modul</summary>
 <br>
 
 | Modul | Fungsi | Dokumen |
@@ -112,6 +112,7 @@ Diambil dari [Tutorial ClickERP](https://kundiharto.github.io/ClickERP/); angka 
 | **Uang Masuk & Pengembalian**<br><sub><code>clickerp_money_control</code></sub> | Pemilik uang masuk yang belum dikenal, bayar ganda, serta pengembalian dana dari pengajuan sampai cocok dengan mutasi bank | [Baca](docs/modul/keuangan.md#uang-masuk-dan-pengembalian) |
 | **Biaya Impor ke Nilai Stok**<br><sub><code>clickerp_landed_cost</code></sub> | Ongkos kirim dan bea masuk dibagi ke nilai barang yang diterima | [Baca](docs/modul/keuangan.md#biaya-impor-ke-nilai-stok) |
 | **Pembayaran Batch**<br><sub><code>clickerp_payment_batch</code></sub> | Pembayaran berkelompok dan berkas untuk bank | [Baca](docs/modul/keuangan.md#pembayaran-batch) |
+| **Kendali Keuangan**<br><sub><code>clickerp_finance_control</code></sub> | Persetujuan pembayaran keluar, jurnal manual, dan nota kredit, serta jejak audit, dalam satu halaman | [Baca](docs/modul/keuangan.md#kendali-keuangan) |
 | **Pencocokan Tagihan Vendor**<br><sub><code>clickerp_purchase_match</code></sub> | Tagihan dibandingkan dengan order dan barang diterima | [Baca](docs/modul/keuangan.md#pencocokan-tagihan-vendor) |
 | **Kurs Otomatis**<br><sub><code>clickerp_currency_rate</code></sub> | Kurs harian Bank Indonesia masuk sendiri ke tabel kurs | [Baca](docs/modul/keuangan.md#kurs-otomatis) |
 | **Digitalisasi Faktur**<br><sub><code>clickerp_invoice_ai</code></sub> | Tagihan vendor dari PDF atau gambar menjadi draf | [Baca](docs/modul/keuangan.md#digitalisasi-faktur) |
@@ -144,7 +145,7 @@ Diambil dari [Tutorial ClickERP](https://kundiharto.github.io/ClickERP/); angka 
 |:---|:---|:---:|
 | **Penawaran**<br><sub><code>clickerp_quotation</code></sub> | Surat penawaran bermerek perusahaan dengan identitas dan templat pesan salesperson, dikirim beserta brosur produk, status stok yang mengikuti stok sebenarnya, pengajuan diskon, dan riwayat revisi | [Baca](docs/modul/penjualan-layanan.md#penawaran) |
 | **Permintaan dari Situs**<br><sub><code>clickerp_website_crm</code></sub> | Formulir kontak di situs langsung menjadi peluang di CRM dengan penanggung jawabnya | [Baca](docs/modul/penjualan-layanan.md#permintaan-dari-situs) |
-| **Kendali Penjualan**<br><sub><code>clickerp_sale_control</code></sub> | Termin, uang muka, dan minimum pesanan di luar standar menunggu persetujuan | [Baca](docs/modul/penjualan-layanan.md#kendali-penjualan) |
+| **Kendali Penjualan**<br><sub><code>clickerp_sale_control</code></sub> | Termin, uang muka, minimum pesanan, tunggakan, dan batas kredit di luar standar menunggu persetujuan | [Baca](docs/modul/penjualan-layanan.md#kendali-penjualan) |
 | **Konfirmasi Order**<br><sub><code>clickerp_order_confirm</code></sub> | Data pesanan dicocokkan dan disetujui pelanggan sebelum pesanan dikonfirmasi, lewat WhatsApp, email, atau portal | [Baca](docs/modul/penjualan-layanan.md#konfirmasi-order) |
 | **Pasokan Pesanan**<br><sub><code>clickerp_order_supply</code></sub> | Status tiap barang di pesanan, PO dari kebutuhan pesanan, dan packing list yang memuat beberapa PO | [Baca](docs/modul/penjualan-layanan.md#pasokan-pesanan) |
 | **Cocokkan PO**<br><sub><code>clickerp_po_match</code></sub> | PO pelanggan dibandingkan dengan penawaran per baris, dan selisihnya diputuskan sebelum pesanan dikonfirmasi | [Baca](docs/modul/penjualan-layanan.md#cocokkan-po-pelanggan) |

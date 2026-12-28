@@ -63,7 +63,7 @@ Pada transfer ke-22, dua angka tertukar. Uangnya masuk ke rekening orang lain, d
 ## 4. Langkah Penyelesaian & Titik Estafet
 
 1. Buka **Vendor ▸ Tagihan**, lalu pilih tagihan yang akan dibayar.
-2. Klik **Bayar**. Pilih bank dan metode pembayaran yang sama untuk semuanya.
+2. Klik **Bayar**. Pilih bank dan metode pembayaran yang sama untuk semuanya. Bila perusahaan menyalakan **Kendali Keuangan**, pembayaran yang mencapai batas langsung menjadi satu batch yang menunggu persetujuan; lanjutkan dari langkah 5.
 3. Buka **Vendor ▸ Pembayaran** dan centang pembayaran yang baru dibuat.
 4. Klik **Tindakan**, lalu **Buat pembayaran batch**.
 5. Periksa daftarnya: nama pemasok, nomor rekening, dan jumlah.

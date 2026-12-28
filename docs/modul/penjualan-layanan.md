@@ -228,7 +228,7 @@ Satu penawaran dapat direvisi berkali-kali tanpa membuat penawaran baru. Nomorny
 
 ## Kendali Penjualan
 
-`clickerp_sale_control` — Termin, uang muka, dan minimum pesanan di luar standar menunggu persetujuan.
+`clickerp_sale_control` — Termin, uang muka, minimum pesanan, tunggakan, dan batas kredit di luar standar menunggu persetujuan.
 
 **Letak:** Penjualan ▸ Konfigurasi ▸ Kendali Penjualan · Penjualan ▸ Pesanan ▸ Pengajuan Syarat Khusus
 
@@ -239,6 +239,7 @@ Satu penawaran dapat direvisi berkali-kali tanpa membuat penawaran baru. Nomorny
 3. Pelanggan yang perlakuannya berbeda: penyetuju mengisi termin dan DP-nya di kontak, tab **Sales & Purchase**.
 4. Produk yang punya minimum: isi **Minimum Pesanan** di produk, tab **Penjualan**, dalam satuan dasarnya.
 5. Bila pelanggan yang menunggak perlu ditahan, nyalakan **Tahan penawarannya** di **Kendali Penjualan**, lalu isi batas hari dan nilainya. Bawaannya mati.
+6. Bila piutang pelanggan perlu dibatasi, pilih **Beri peringatan** atau **Tahan sampai disetujui** di bagian **Batas Kredit**. **Batas Kredit Umum** berlaku untuk pelanggan tanpa batas sendiri; batas khusus diisi di kontak, tab **Penagihan**. `0` berarti tidak dibatasi.
 
 **Cara memakai**
 
@@ -250,8 +251,9 @@ Penawaran baru langsung terisi termin dan DP standar, jadi penawaran biasa tidak
 | DP lebih kecil dari standar | DP 10%, padahal standarnya 20% |
 | Jumlah di bawah minimum | Diminta 12, minimumnya 24 |
 | Pelanggan menunggak, bila penahannya dinyalakan | Tagihan Rp 40 juta lewat jatuh tempo 45 hari, batasnya 30 hari dan Rp 10 juta |
+| Piutang melewati batas kredit, bila penahannya dipilih | Batas Rp 100 juta, piutang Rp 90 juta, penawaran ini menambah Rp 20 juta |
 
-1. Klik **Ajukan Persetujuan**, tulis alasannya, lalu klik **Ajukan**. Satu pengajuan mencakup termin, DP, minimum, dan tunggakan sekaligus.
+1. Klik **Ajukan Persetujuan**, tulis alasannya, lalu klik **Ajukan**. Satu pengajuan mencakup termin, DP, minimum, tunggakan, dan batas kredit sekaligus.
 2. Penyetuju melihat yang diminta, standarnya, dan piutang pelanggan, lalu klik **Setujui** atau **Tolak**.
 3. Setelah disetujui, penawaran dapat dikirim seperti biasa.
 4. Termin pesanan yang sudah dikonfirmasi: klik **Ajukan Termin**, pilih termin barunya, lalu tulis alasannya. Termin berganti sendiri setelah disetujui. Termin yang lebih aman bisa langsung diganti.
@@ -266,8 +268,11 @@ Penawaran baru langsung terisi termin dan DP standar, jadi penawaran biasa tidak
 - Pemeriksaan berlaku untuk penawaran dari formulir, Inquiry, impor, dan AI. Pelanggan yang mengurangi produk opsional di portal juga tidak dapat menyetujui jumlah di bawah minimum.
 - Setelah ada penyetuju, hanya mereka yang dapat mengubah termin dan DP standar pelanggan. Nilai lama, nilai baru, dan pengubahnya tercatat di riwayat kontaknya.
 - Penawaran yang sudah terkirim tidak dinilai ulang ketika standarnya berubah.
-- Penahan karena tunggakan lepas sendiri begitu tagihannya dibayar, dan pengajuan yang masih menunggu ikut ditutup. Pembayaran yang belum dipasangkan ke faktur sudah dihitung.
-- Sales hanya melihat bahwa pelanggannya menunggak. Nilainya tampil untuk penyetuju.
+- Batas kredit menghitung piutang yang belum dibayar, pesanan yang belum ditagih, dan bagian penawaran ini yang tidak dibayar di muka. Penawaran dengan DP 100% tidak ditahan. Termin tunai tanpa DP tetap dihitung, karena fakturnya piutang sampai dibayar.
+- Uang muka pesanan yang sudah dikonfirmasi tidak bisa diturunkan selama piutang pelanggannya melewati batas.
+- Selama batas kredit menahan penawaran, yang boleh mengubah batas pelanggan hanya penyetuju, Manajer Keuangan, dan Administrator. Perubahannya tercatat di riwayat kontak.
+- Penahan karena tunggakan atau batas kredit lepas sendiri begitu tagihannya dibayar, dan pengajuan yang masih menunggu ikut ditutup. Pembayaran yang belum dipasangkan ke faktur sudah dihitung.
+- Sales hanya melihat bahwa pelanggannya menunggak atau melewati batas. Nilainya tampil untuk penyetuju dan Keuangan.
 
 **Status uang muka**
 
@@ -285,6 +290,7 @@ Tombol **Batal** menyebut uang yang sudah diterima, lalu sales memilih: dikembal
 
 **Batasan saat ini**
 
+- Batas kredit diperiksa sebelum penawaran dikirim atau dikonfirmasi, bukan saat barangnya dikirim.
 - Selama **Termin Standar** kosong, pelanggan tanpa termin sendiri belum diperiksa termin dan DP-nya.
 - Uang muka yang belum diterima tidak menahan konfirmasi pesanan oleh sales. Yang dapat ditahan adalah order pembelian dan pengirimannya.
 - Layar Barcode belum menampilkan peringatan uang mukanya. Penahannya tetap berlaku di sana.

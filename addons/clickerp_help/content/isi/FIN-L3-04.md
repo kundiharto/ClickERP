@@ -33,7 +33,7 @@ Dua bulan kemudian pelanggan menagih uangnya. Tidak ada nota kredit, dan PPN-nya
 
 **Akuntan**
 
-4. Buka pesanannya dari **Pekerjaan Saya**, lalu klik **Buat Nota Kredit**. Periksa drafnya, lalu klik **Konfirmasi**.
+4. Buka pesanannya dari **Pekerjaan Saya**, lalu klik **Buat Nota Kredit**. Periksa drafnya, lalu klik **Konfirmasi**. Bila yang tampil **Minta Persetujuan**, klik itu dulu dan tunggu keputusannya.
 5. Selesaikan uangnya menurut pilihan sales:
    - **Dikembalikan:** transfer uangnya. Di nota kreditnya, klik **Bayar**, pilih rekeningnya, lalu klik **Buat Pembayaran**.
    - **Dipakai untuk pesanan lain:** buka faktur pesanan barunya. Di bagian kredit yang belum lunas, klik **Tambah** pada nota kredit itu.

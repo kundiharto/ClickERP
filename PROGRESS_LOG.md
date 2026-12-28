@@ -550,3 +550,10 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - **Status "Dalam pengiriman" ✅** Barang yang sudah berangkat dijanjikan ke pesanan lebih dulu daripada sisa PO.
 - **Jebakan inti:** `batch_id` dilepas saat satu penerimaan divalidasi sendirian; menulis tanggal gerakan ikut menulis tanggal di PO; menggabungkan gerakan mengambil tanggal terawal; mengubah jumlah PO menghitung ulang harganya, dan gerakan yang harganya berbeda tidak digabung.
 - **Pelajaran:** latih pemasangan di salinan yang seumur dengan kodenya. Salinan yang diambil setelah rilis sesi lain gagal dimuat oleh kode yang belum memuat rilis itu.
+
+## 2026-12-28 — Kendali uang (`clickerp_finance_control`), branch `feat/kendali-uang`
+
+- **Yang diperiksa harus jurnal akhirnya.** Versi pertama membandingkan nilai di pembayaran, padahal baris jurnalnya bisa diubah sendiri. Penjaga dipindah ke perubahan status menjadi Diposting.
+- **Kolom `readonly` hanya berlaku di layar.** Lewat API semuanya bisa ditulis, jadi kolom sistem ditolak untuk selain sistem, dan tautan ke dokumen lain hanya dipercaya bila berlaku dua arah.
+- **Jebakan inti:** jendela Bayar membuat jurnalnya sebelum pembayaran dikonfirmasi; menolak pembayaran meninggalkan draf jurnalnya; membatalkan pembayaran menghapus jurnal yang pernah diposting, dan itu ditolak jejak audit terbatas; `res.partner.credit` tidak segar sendiri dalam satu transaksi.
+- **Pelajaran:** layar varian produk memakai tampilan produk induk, tetapi tidak mewarisi metodenya. Kini ada tes yang memeriksa semua tombol di layar itu.

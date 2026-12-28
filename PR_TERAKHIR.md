@@ -1,3 +1,17 @@
+# PR_TERAKHIR — Kendali uang
+
+- **Modul baru `clickerp_finance_control`:** satu halaman untuk persetujuan pembayaran keluar, jurnal manual, nota kredit, dan jejak audit. Nilainya disimpan di Gerbang Persetujuan dan di perusahaan, jadi tidak ada pengaturan ganda. Bawaannya mati.
+- **Penjaganya di titik posting,** bukan di tombol. Pembayaran, jurnalnya, dan status yang ditulis langsung lewat API melewati pemeriksaan yang sama, dan jurnal pembayaran dicocokkan dengan nilai yang disetujui.
+- **Jurnal manual** dikenali dari asal isinya: disimpan langsung dari formulir, impor, program lain, atau usulan AI. Jurnal yang dibuat fitur aplikasi lewat tombol atau penjadwal tidak ditahan.
+- **`clickerp_approvals`:** satu transaksi bisa punya beberapa gerbang (`scope`), cabang mengikuti induknya, dan subjek permintaan bisa ditentukan dokumennya.
+- **`clickerp_roles`:** penggabungan order yang dipecah menjadi mixin `clickerp.approval.window` dan dipakai juga oleh pembayaran. Persetujuan batch kini terikat ke pembayaran di dalamnya.
+- **`clickerp_sale_control`:** batas kredit memakai kolom dan hitungan bawaan di kontak, dengan pilihan tidak diperiksa, memperingatkan, atau menahan.
+- **Ikut diperbaiki:** 25 tombol dan kotak tempel di layar varian produk yang galat; mengembalikan pinjaman, slip gaji, dan pembayaran ke draf saat jejak audit terbatas menyala.
+- **Hasil tes:** 1.640 tes lulus dalam dua lajur, mencakup modul ini (69 tes) dan `clickerp_roles` seluruhnya; lajur keuangan dijalankan dengan jejak audit terbatas menyala.
+- **Dicoba di layar** dengan salinan data server: menyalakan kendali, membayar satu dan beberapa tagihan, menyetujui, mengonfirmasi, jurnal manual, dan penawaran yang melewati batas kredit. Pemasangannya dilatih di salinan itu; jumlah datanya sama. Semua modul juga dipasang dari nol.
+- **Tinjauan terpisah, dua putaran:** 8 jalan memutar yang kritis dan 17 masalah lain ditemukan. Yang nyata diperbaiki beserta tesnya. Point of Sale tidak dipasang, jadi belum didukung dan tertulis di batasannya.
+- **Pemasangan:** cadangkan database, lalu `-i clickerp_finance_control -u clickerp_approvals,clickerp_payment_batch,clickerp_roles,clickerp_sale_control,clickerp_account_loan,clickerp_payroll,clickerp_pi_core,clickerp_help`, dan mulai ulang server. Nyalakan kendalinya setelah penyetujunya dipastikan.
+
 # PR_TERAKHIR — Packing list Pembelian (Pasokan Pesanan, tahap 2)
 
 - **`clickerp_order_supply`:** packing list memakai `stock.picking.batch`. Isinya penerimaan PO yang dipecah sebanyak yang dikirim; tidak ada catatan stok kedua. Rancangannya di [docs/rancangan/pasokan-pesanan.md](docs/rancangan/pasokan-pesanan.md).

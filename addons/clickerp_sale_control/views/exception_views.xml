@@ -45,6 +45,9 @@
                         </group>
                         <group string="Piutang Pelanggan" groups="clickerp_sale_control.group_terms_approver">
                             <field name="partner_due"/><field name="partner_overdue" decoration-danger="partner_overdue &gt; 0"/>
+                            <field name="credit_needed" invisible="1"/>
+                            <field name="partner_credit_limit" invisible="not partner_credit_limit"/>
+                            <field name="partner_credit_used" invisible="not partner_credit_limit" decoration-danger="credit_needed"/>
                         </group>
                     </group>
                     <field name="line_ids" invisible="not line_ids">

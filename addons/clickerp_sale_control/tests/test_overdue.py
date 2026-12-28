@@ -79,7 +79,7 @@ class TestOverdueHold(test_control.TestSaleControl):
         self.pay(move)
         self.assertEqual(request.state, 'invalidated')
         self.assertEqual(request.sudo().approval_request_id.state, 'cancel')
-        self.assertIn('sudah dibayar', self.order.message_ids[0].body)
+        self.assertIn('sudah membayar', self.order.message_ids[0].body)
 
     def test_55_partial_payment_closes_when_sent(self):
         move = self.invoice(5 * M, 60)

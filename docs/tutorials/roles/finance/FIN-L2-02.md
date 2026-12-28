@@ -63,7 +63,7 @@ Akhir bulan baru ketahuan bahwa PPh-nya tidak dipotong. Perusahaan tetap wajib m
 2. Di baris jasa, pilih **Objek Pajak PPh** yang sesuai, misalnya jasa teknik atau jasa perawatan dan perbaikan.
 3. Periksa NPWP atau NIK pemasoknya di kontak.
 4. Klik **Rekam**. Bukti potongnya dibuat sebagai draf, dan sisa tagihannya berkurang sebesar potongan.
-5. Klik **Bayar**. Jumlah yang ditawarkan sudah jumlah setelah dipotong.
+5. Klik **Bayar**. Jumlah yang ditawarkan sudah jumlah setelah dipotong. Bila nilainya mencapai batas di **Kendali Keuangan**, pembayarannya menunggu persetujuan dulu, lalu Anda klik **Konfirmasi** setelah uangnya ditransfer.
 6. Buka **Bukti Potong PPh**, periksa isinya, lalu klik **Terbitkan**.
 7. Isi **Nomor Bukti Potong Coretax** setelah dilaporkan. Klik **Cetak PDF**, lalu kirim ke pemasok.
 

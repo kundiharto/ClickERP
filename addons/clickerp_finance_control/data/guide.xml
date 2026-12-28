@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="guide_control_no_approver" model="clickerp.guide.rule">
+        <field name="code">guide_control_no_approver</field>
+        <field name="model_id" ref="model_clickerp_finance_control"/>
+        <field name="scope">record</field>
+        <field name="domain">[('approver_ids', '=', False)]</field>
+        <field name="level">action</field>
+        <field name="title">Mulai dari penyetujunya</field>
+        <field name="body">Kendali ini baru menolong bila yang membayar dan yang menyetujui adalah orang yang berbeda.</field>
+        <field name="steps">Klik “Atur Penyetuju”, lalu tambahkan minimal dua orang supaya tetap jalan saat salah satunya berhalangan.
+Klik “Nyalakan yang Disarankan”.
+Ubah batasnya sesuai kebiasaan perusahaan.</field>
+        <field name="highlight_buttons">action_open_approvers</field>
+        <field name="actor_group_ids" eval="[(6, 0, [ref('base.group_system')])]"/>
+    </record>
+    <record id="guide_payment_waiting" model="clickerp.guide.rule">
+        <field name="code">guide_payment_waiting</field>
+        <field name="model_id" ref="account.model_account_payment"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'draft'), ('approval_line_ids', '!=', False)]</field>
+        <field name="level">info</field>
+        <field name="title">Pembayaran ini belum tercatat keluar</field>
+        <field name="body">Tagihannya dilunasi sendiri begitu pembayaran ini dikonfirmasi. Bila tidak jadi, klik “Batal” supaya tagihannya bisa dibayar lagi.</field>
+    </record>
+    <record id="guide_bill_payment_waiting" model="clickerp.guide.rule">
+        <field name="code">guide_bill_payment_waiting</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="scope">record</field>
+        <field name="sequence">1</field>
+        <field name="domain">[('move_type', 'in', ('in_invoice', 'in_receipt', 'out_refund')), ('state', '=', 'posted'), ('payment_state', 'in', ('not_paid', 'partial')), ('matched_payment_ids', 'any', [('state', '=', 'draft'), ('approval_move_ids', '!=', False)])]</field>
+        <field name="level">info</field>
+        <field name="title">Pembayarannya sudah dibuat dan belum selesai</field>
+        <field name="body">Tagihan ini lunas sendiri setelah pembayarannya disetujui dan dikonfirmasi.</field>
+        <field name="steps">Klik “Pembayaran” di atas untuk melihat statusnya.</field>
+    </record>
+</odoo>

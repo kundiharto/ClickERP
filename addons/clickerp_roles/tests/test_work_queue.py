@@ -27,7 +27,7 @@ class TestWorkQueue(TransactionCase):
                 self.assertEqual(len(arch.xpath("//header/button[@name='action_request_approval']")), 1)
                 self.assertEqual(len(arch.xpath("//div[@name='button_box']/button[@name='action_view_approval']")), 1)
         bill = etree.fromstring(self.env['account.move'].get_view(view_type='form')['arch'])
-        self.assertEqual(len(bill.xpath("//button[@name='action_request_approval']")), 1, 'faktur sudah punya tombolnya sendiri')
+        self.assertEqual(len(bill.xpath("//button[@name='action_request_approval'][not(ancestor::header)]")), 1, 'faktur sudah punya tombolnya sendiri')
 
     def test_button_only_while_it_matters(self):
         order = self.env['purchase.order'].create({'partner_id': self.env['res.partner'].create({'name': 'Vendor Antrean'}).id, 'order_line': [

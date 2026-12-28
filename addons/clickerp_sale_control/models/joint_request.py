@@ -107,6 +107,8 @@ class SaleException(models.Model):
         rows = [self.env._('Syarat khusus: %s', dict(self._fields['state']._description_selection(self.env)).get(self.state)), self.summary, self.env._('Alasan: %s', self.reason_note)]
         if self.env.user.has_group(APPROVER):
             rows.append(self.env._('Piutang belum lunas: %(due)s, lewat jatuh tempo: %(late)s', due=money(self.partner_due), late=money(self.partner_overdue)))
+            if self.credit_needed:
+                rows.append(self.env._('Batas kredit: %(limit)s, terpakai dengan penawaran ini: %(used)s', limit=money(self.partner_credit_limit), used=money(self.partner_credit_used)))
         return '\n'.join(filter(None, rows))
 
     @api.model

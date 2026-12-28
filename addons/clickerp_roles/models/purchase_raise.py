@@ -49,11 +49,6 @@ class PurchaseOrder(models.Model):
             return {}
         return {order: order.sudo()._approval_content() for order in self if order.state == 'purchase' and order._approval_gate()}
 
-    def _approval_covers(self, content):
-        """Salah satu persetujuan order ini sudah mencakup `content`."""
-        return any(request.state == 'approved' and request.record_snapshot and not self._approval_diff(request.record_snapshot, content)
-                   for request in self._approval_requests())
-
     def _approval_check_raise(self, before):
         _ = self.env._
         for order, old in before.items():

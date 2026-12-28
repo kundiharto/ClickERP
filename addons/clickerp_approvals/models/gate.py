@@ -27,6 +27,7 @@ class ApprovalGate(models.Model):
     name = fields.Char(compute='_compute_name', store=True)
     model_id = fields.Many2one('ir.model', 'Transaksi', required=True, ondelete='cascade',
                                help='Transaksi yang aksi kuncinya diblokir sampai disetujui (mis. Konfirmasi Pembelian).')
+    scope = fields.Selection([], 'Bagian', readonly=True, help='Terisi bila satu transaksi punya beberapa gerbang, misalnya jurnal manual dan nota kredit.')
     category_id = fields.Many2one('clickerp.approval.category', 'Kategori Persetujuan', required=True)
     min_amount = fields.Float('Nominal Minimum', help='Persetujuan wajib bila nominal rekaman ≥ nilai ini, dalam mata uang perusahaan. '
                                                      'Mata uang asing dikonversi dulu; tanpa kurs selalu wajib. 0 = selalu wajib.')
@@ -34,12 +35,13 @@ class ApprovalGate(models.Model):
     active = fields.Boolean('Aktif', default=False, help='Dimatikan secara bawaan; aktifkan setelah approver kategori diisi.')
     company_id = fields.Many2one('res.company', default=lambda s: s.env.company)
 
-    _unique_model = models.Constraint('unique(model_id, company_id)', 'Transaksi ini sudah punya gerbang untuk perusahaan tersebut.')
+    _unique_scope = models.UniqueIndex("(model_id, company_id, COALESCE(scope, ''))", 'Transaksi ini sudah punya gerbang untuk perusahaan tersebut.')
 
-    @api.depends('model_id')
+    @api.depends('model_id', 'scope')
     def _compute_name(self):
+        labels = dict(self._fields['scope']._description_selection(self.env))
         for rec in self:
-            rec.name = rec.model_id.name or ''
+            rec.name = labels.get(rec.scope) or rec.model_id.name or ''
 
     # ------------------------------------------------------------------ riwayat, dicatat di kategorinya
     def _history_fields(self):
@@ -60,7 +62,7 @@ class ApprovalGate(models.Model):
     def create(self, vals_list):
         gates = super().create(vals_list)
         for gate, values in gates._history_snapshot().items():
-            gate.category_id._post_history([self.env._('Gerbang “%s” dibuat', gate.model_id.name)] + [f'{gate._fields[name].string}: {value}' for name, value in values.items() if name != 'category_id'])
+            gate.category_id._post_history([self.env._('Gerbang “%s” dibuat', gate.name)] + [f'{gate._fields[name].string}: {value}' for name, value in values.items() if name != 'category_id'])
         return gates
 
     def write(self, vals):
@@ -70,12 +72,12 @@ class ApprovalGate(models.Model):
             category, old = before[gate]
             changes = [f'{gate._fields[name].string}: {old[name]} → {value}' for name, value in values.items() if value != old[name]]
             if changes:
-                (category | gate.category_id)._post_history([self.env._('Gerbang “%s” diubah', gate.model_id.name), *changes])
+                (category | gate.category_id)._post_history([self.env._('Gerbang “%s” diubah', gate.name), *changes])
         return result
 
     def unlink(self):
         for gate in self.sudo():
-            gate.category_id._post_history([self.env._('Gerbang “%s” dihapus', gate.model_id.name)])
+            gate.category_id._post_history([self.env._('Gerbang “%s” dihapus', gate.name)])
         return super().unlink()
 
     @api.constrains('model_id', 'amount_field')
@@ -212,11 +214,17 @@ class ApprovalMixin(models.AbstractModel):
                 <div class="alert alert-warning" role="alert" invisible="not approval_note"><field name="approval_note" nolabel="1"/></div>"""))
         return arch, view
 
+    def _approval_scope(self):
+        """Bagian gerbang yang menjaga dokumen ini, untuk model yang punya lebih dari satu gerbang."""
+        return False
+
     def _approval_gate(self):
         self.ensure_one()
-        return self.env['clickerp.approval.gate'].sudo().search([
-            ('model_id.model', '=', self._name), ('active', '=', True),
-            '|', ('company_id', '=', False), ('company_id', '=', self.company_id.id if 'company_id' in self._fields else self.env.company.id)], limit=1)
+        company = (self.company_id if 'company_id' in self._fields else self.env.company).sudo()
+        gates = self.env['clickerp.approval.gate'].sudo().search([
+            ('model_id.model', '=', self._name), ('scope', '=', self._approval_scope()), ('active', '=', True), ('company_id', 'in', [*company.parent_ids.ids, False])])
+        # Cabang mengikuti perusahaan induknya; yang terdekat menang
+        return gates.sorted(lambda gate: len(gate.company_id.parent_ids), reverse=True)[:1]
 
     def _approval_date(self):
         """Tanggal kurs untuk menilai transaksi mata uang asing."""
@@ -286,11 +294,15 @@ class ApprovalMixin(models.AbstractModel):
         request = self._approval_send(gate, self.sudo()._approval_content(), self._approval_amount(gate), reason)
         return {'type': 'ir.actions.act_window', 'res_model': request._name, 'res_id': request.id, 'view_mode': 'form'}
 
+    def _approval_title(self):
+        """Subjek yang dibaca penyetuju di daftarnya."""
+        return '%s — %s' % (self._description or self._name, self.display_name)
+
     def _approval_send(self, gate, content, amount, reason=False):
         """Buat dan kirim permintaan untuk `content`, yaitu isi yang dinilai penyetuju."""
         self.ensure_one()
         cat = gate.category_id
-        vals = {'category_id': cat.id, 'name': '%s — %s' % (self._description or self._name, self.display_name),
+        vals = {'category_id': cat.id, 'name': self._approval_title(),
                 'request_owner_id': self.env.uid, 'res_model': self._name, 'res_id': self.id}
         if cat.has_amount != 'no':
             vals['amount'] = amount

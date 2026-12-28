@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_finance_control_form" model="ir.ui.view">
+        <field name="name">clickerp.finance.control.form</field>
+        <field name="model">clickerp.finance.control</field>
+        <field name="arch" type="xml">
+            <form string="Kendali Keuangan" create="0" delete="0" duplicate="0">
+                <header>
+                    <field name="can_edit" invisible="1"/><field name="all_off" invisible="1"/>
+                    <button name="action_suggested" type="object" string="Nyalakan yang Disarankan" class="btn-primary" invisible="not can_edit or not all_off or not approver_ids"
+                            confirm="Pembayaran satuan mulai Rp10 juta, semua batch keluar, jurnal manual mulai Rp10 juta, dan nota kredit mulai Rp5 juta perlu disetujui dulu. Riwayat jurnal juga tidak bisa dihapus. Batasnya bisa diubah sesudahnya. Lanjutkan?"/>
+                    <button name="action_open_approvers" type="object" string="Atur Penyetuju" class="btn-primary" invisible="not can_edit or approver_ids"/>
+                    <button name="action_open_approvers" type="object" string="Atur Penyetuju" invisible="not can_edit or not approver_ids"/>
+                </header>
+                <sheet>
+                    <field name="currency_id" invisible="1"/><field name="category_id" invisible="1"/>
+                    <div class="oe_title">
+                        <h1><field name="company_id" readonly="1" options="{'no_open': True}"/></h1>
+                        <p class="text-muted">Yang mencapai batas disimpan sebagai draf dan baru berlaku setelah disetujui orang lain. Yang di bawah batas berjalan seperti biasa.</p>
+                    </div>
+                    <group>
+                        <group string="1. Uang keluar">
+                            <field name="payment_on" string="Pembayaran satuan" widget="boolean_toggle" readonly="not can_edit"/>
+                            <field name="payment_min" string="Mulai dari" readonly="not can_edit" invisible="not payment_on"/>
+                            <label for="payment_days" string="Gabungkan ke penerima sama" invisible="not payment_on"/>
+                            <div invisible="not payment_on"><field name="payment_days" class="oe_inline" readonly="not can_edit"/> hari</div>
+                            <field name="batch_on" string="Pembayaran batch" widget="boolean_toggle" readonly="not can_edit"/>
+                            <field name="batch_min" string="Mulai dari" readonly="not can_edit" invisible="not batch_on"/>
+                        </group>
+                        <group string="2. Pembukuan">
+                            <field name="entry_on" string="Jurnal manual" widget="boolean_toggle" readonly="not can_edit"/>
+                            <field name="entry_min" string="Mulai dari" readonly="not can_edit" invisible="not entry_on"/>
+                            <field name="credit_on" string="Nota kredit pelanggan" widget="boolean_toggle" readonly="not can_edit"/>
+                            <field name="credit_min" string="Mulai dari" readonly="not can_edit" invisible="not credit_on"/>
+                        </group>
+                        <group string="3. Penyetuju">
+                            <field name="approver_ids" widget="many2many_tags_avatar" readonly="1" placeholder="Belum diisi"/>
+                            <div colspan="2" class="text-muted">Orang yang sama juga menyetujui pembelian dan gaji yang memakai kategori ini. Pemohon tidak menyetujui permintaannya sendiri.</div>
+                        </group>
+                        <group string="4. Jejak audit">
+                            <field name="audit_on" string="Riwayat tidak bisa dihapus" widget="boolean_toggle" readonly="not can_edit"/>
+                            <div colspan="2" class="text-muted">Jurnal yang pernah diposting hanya bisa dibatalkan, dan catatan perubahannya tetap ada. Nyalakan sebelum data sebenarnya dipakai.</div>
+                        </group>
+                        <group string="5. Batas kredit pelanggan">
+                            <field name="credit_mode" string="Bila terlampaui"/>
+                            <div colspan="2"><button name="action_open_credit" type="object" string="Atur di Kendali Penjualan" class="btn-link ps-0" icon="east"/></div>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_finance_control" model="ir.actions.server">
+        <field name="name">Kendali Keuangan</field>
+        <field name="model_id" ref="model_clickerp_finance_control"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_current()</field>
+    </record>
+    <menuitem id="menu_finance_control" name="Kendali Keuangan" parent="account.menu_finance_configuration" action="action_finance_control" sequence="2"
+              groups="account.group_account_manager,base.group_system"/>
+
+    <!-- Dokumen pembayaran ikut tampil di Audit Trail -->
+    <record id="account.action_account_audit_trail_report" model="ir.actions.act_window">
+        <field name="domain">[('message_type', 'in', ('notification', 'tracking')), ('model', 'in', ('account.move', 'account.payment', 'account.account', 'account.tax', 'res.partner', 'res.company'))]</field>
+    </record>
+    <record id="view_message_audit_log_search" model="ir.ui.view">
+        <field name="name">mail.message.search.audit.payment</field>
+        <field name="model">mail.message</field>
+        <field name="inherit_id" ref="account.view_message_tree_audit_log_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='account_move']" position="after">
+                <filter string="Pembayaran" name="account_payment" domain="[('model', '=', 'account.payment')]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -570,7 +570,11 @@ class HrPayslip(models.Model):
         move = self.sudo().move_id
         if move.state == 'posted':
             raise UserError(self.env._('Jurnal gaji %s sudah diposting Keuangan. Pakai Perbarui Slip Gaji untuk membuat koreksinya, atau minta Keuangan mengembalikan jurnalnya ke draf.', self.employee_id.name))
-        move.unlink()
+        if move.posted_before and move.company_id.restrictive_audit_trail:     # jejak auditnya menyala: dibatalkan, tidak dihapus
+            self.sudo().move_id = False
+            move.button_cancel()
+        else:
+            move.unlink()
 
     def action_payslip_done(self):
         """Bayar: tandai dibayar pada tanggal tertentu."""

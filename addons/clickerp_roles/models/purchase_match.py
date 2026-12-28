@@ -44,6 +44,8 @@ class AccountMove(models.Model):
 
     def _approval_state(self):
         state = super()._approval_state()
+        if self._approval_scope():     # jurnal manual dan nota kredit punya gerbangnya sendiri
+            return state
         move = self.sudo()
         return 'none' if state == 'approved' and move.match_approved_key != move._match_key() else state
 
@@ -65,6 +67,8 @@ class AccountMove(models.Model):
 
     def action_request_approval(self):
         self.ensure_one()
+        if self._approval_scope():
+            return super().action_request_approval()
         if not self.sudo().match_hold:
             raise UserError(self.env._('Pembayaran tagihan ini tidak ditahan, jadi tidak perlu pengecualian.'))
         gate = self._approval_gate()
@@ -89,7 +93,7 @@ class AccountMove(models.Model):
 
     def _clickerp_on_approval(self, request, state):
         move = self.sudo()
-        if state == 'approved' and request.category_id == move._approval_gate().category_id:
+        if state == 'approved' and not move._approval_scope() and request.category_id == move._approval_gate().category_id:
             request._check_match_approver()
             if move.match_requested_key != move._match_key():
                 raise UserError(self.env._('Isi tagihan %s berubah sejak diajukan. Tolak permintaan ini, lalu minta diajukan ulang.', move.name))
@@ -101,10 +105,10 @@ class ApprovalRequest(models.Model):
     _inherit = 'clickerp.approval.request'
 
     def _check_match_approver(self):
-        """Pengecualian pencocokan tagihan tidak boleh diputuskan oleh pengajunya, juga lewat setujui paksa."""
+        """Pengecualian pencocokan tagihan, jurnal manual, dan nota kredit tidak boleh diputuskan oleh pengajunya, juga lewat setujui paksa."""
         for request in self.sudo().filtered(lambda r: r.res_model == 'account.move'):
             if self.env.user in request.request_owner_id | request.create_uid:
-                raise UserError(self.env._('Pengecualian tagihan tidak bisa disetujui oleh pengajunya sendiri. Minta penyetuju lain memeriksanya.'))
+                raise UserError(self.env._('Permintaan ini tidak bisa disetujui oleh pengajunya sendiri. Minta penyetuju lain memeriksanya.'))
 
     def action_approve(self):
         self._check_match_approver()

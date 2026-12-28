@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_finance_control_admin,finance.control.admin,clickerp.finance.control,base.group_system,ru,
+access_finance_control_finance,finance.control.finance,clickerp.finance.control,account.group_account_manager,r,
+access_finance_control_company,finance.control.company,clickerp.finance.control,,crud,"[('company_id', 'in', company_ids)]"

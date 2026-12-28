@@ -23,6 +23,7 @@ Dari mutasi bank sampai penutupan tahun buku. Semua menu berada di aplikasi **Pe
 | [Portal pengembalian dana](#portal-pengembalian-dana) | Pengajuan, persetujuan, sampai pembayaran dan pencocokannya dengan mutasi bank. |
 | [Biaya impor ke nilai stok](#biaya-impor-ke-nilai-stok) | Membagi ongkos kirim, bea masuk, dan biaya lokal ke nilai barang yang diterima. |
 | [Pembayaran batch](#pembayaran-batch) | Mengelompokkan pembayaran dan membuat berkas untuk bank. |
+| [Kendali Keuangan](#kendali-keuangan) | Persetujuan pembayaran keluar, jurnal manual, dan nota kredit, serta jejak audit, dalam satu halaman. |
 | [Pencocokan tagihan vendor](#pencocokan-tagihan-vendor) | Membandingkan tagihan dengan order dan barang yang diterima, lalu menandai atau menahan pembayarannya. |
 | [Kurs otomatis](#kurs-otomatis) | Mengisi tabel kurs setiap hari dari sumber resmi dan memberi tahu bila gagal. |
 | [Digitalisasi faktur](#digitalisasi-faktur) | Membaca tagihan vendor dari PDF atau gambar menjadi draf tagihan. |
@@ -594,6 +595,60 @@ Portalnya tertutup sejak awal, dan hanya pelanggan yang diundang yang bisa masuk
 - Sistem tidak tahu apa yang sudah diproses bank. Pernyataan bahwa berkasnya belum diproses tetap harus diperiksa orang.
 - Batch valuta asing yang dibayar dari rekening rupiah belum bisa dicocokkan dengan mutasinya.
 - Templat khusus per bank (BCA, Mandiri, BNI, BRI) belum tersedia.
+
+## Kendali Keuangan
+
+`clickerp_finance_control` — Uang keluar dan pembukuan yang bernilai besar baru berlaku setelah disetujui orang lain.
+
+**Letak:** Penagihan ▸ Konfigurasi ▸ Kendali Keuangan
+
+**Yang perlu disiapkan (Administrator)**
+
+1. Klik **Atur Penyetuju**, lalu tambahkan minimal dua orang supaya tetap jalan saat salah satunya berhalangan.
+2. Klik **Nyalakan yang Disarankan**, atau nyalakan satu per satu. Bawaannya mati.
+3. Ubah batasnya sesuai kebiasaan perusahaan. `0` berarti semua nilai perlu disetujui.
+
+| Pilihan | Yang ditahan | Batas yang disarankan |
+|---|---|---|
+| **Pembayaran satuan** | Pembayaran keluar, dari tagihan maupun dibuat langsung | Rp 10 juta |
+| **Gabungkan ke penerima sama** | Beberapa pembayaran kecil ke penerima yang sama dalam sekian hari dinilai sebagai satu | 1 hari |
+| **Pembayaran batch** | Batch keluar sebelum dikirim ke bank | Semua |
+| **Jurnal manual** | Jurnal yang diketik, disalin, atau diimpor orang | Rp 10 juta |
+| **Nota kredit pelanggan** | Nota kredit sebelum dikonfirmasi | Rp 5 juta |
+| **Riwayat tidak bisa dihapus** | Jurnal yang pernah diposting hanya bisa dibatalkan, dan catatan perubahannya tidak bisa dihilangkan | Menyala sebelum data sebenarnya dipakai |
+
+**Membayar tagihan yang mencapai batas**
+
+1. Bayar tagihannya seperti biasa. Pembayarannya tersimpan sebagai draf dan permintaannya terkirim sendiri.
+2. Penyetuju melihat dibayar dari mana, penerima, rekening tujuan, dan tagihannya, lalu memutuskan.
+3. Setelah disetujui, pembayar diingatkan di **Pekerjaan Saya**. Lakukan transfernya, lalu klik **Konfirmasi**. Tagihannya lunas saat itu juga.
+
+Membayar beberapa tagihan sekaligus dari bank yang sama menghasilkan satu batch dengan satu persetujuan, bila **Pembayaran batch** juga menyala.
+
+**Aturannya**
+
+- Pemohon tidak bisa menyetujui permintaannya sendiri, juga lewat persetujuan paksa.
+- Persetujuan pembayaran gugur bila nilainya naik, atau penerima, rekening tujuan, atau tagihannya berganti. Untuk jurnal, perubahan nilai, akun, mitra, atau jadwal pengulangannya menggugurkannya.
+- Nomor rekening ikut dicocokkan. Bila nomor di kontak penerima diganti sesudah disetujui, pembayaran dan berkas banknya ditolak.
+- Pembayaran yang sudah tercatat keluar terkunci nilai, penerima, dan rekeningnya. Kembalikan ke draf dulu bila ada yang salah.
+- Jurnal pembayaran harus sama dengan nilai pembayarannya. Bila jurnalnya diubah sendiri, pembayarannya tidak bisa dikonfirmasi.
+- Persetujuan satu batch hanya berlaku untuk pembayaran yang ada di dalamnya saat disetujui.
+- Sisa faktur yang dihapus lewat selisih pembayaran dihitung seperti nota kredit. Memindahkan akun atau periode sekaligus dihitung seperti jurnal manual.
+- Cabang mengikuti pengaturan perusahaan induknya, kecuali punya pengaturan sendiri.
+- Tagihan yang pembayarannya masih menunggu tidak bisa dibayar lagi. Bila sisanya berkurang di tengah jalan, pembayarannya ditolak supaya tidak dobel.
+- Yang sudah disetujui lewat jalurnya sendiri tidak diminta dua kali, juga saat masuk batch: pengembalian dana, kasbon, gaji yang pay run-nya disetujui, dan biaya yang sudah dibayar kartu perusahaan.
+- Jurnal buatan aplikasi, misalnya penyusutan, gaji, pajak, dan persediaan, tidak ditahan. Bila nilainya diubah tangan, jurnal itu ikut diperiksa.
+- Salinan jurnal berulang mengikuti persetujuan jurnal pertamanya.
+- Setiap perubahan pengaturan tercatat: siapa, kapan, dari berapa menjadi berapa.
+
+**Batasan saat ini**
+
+- Yang dijaga adalah pencatatannya. Transfer yang dilakukan langsung di internet banking baru terlihat saat mutasinya diimpor.
+- Transaksi yang dicatat dari mutasi bank tidak ditahan, juga bila mutasinya diketik sendiri. Mutasi yang diketik tidak akan cocok dengan rekening koran, jadi periksa saldonya saat rekonsiliasi.
+- Kasir (Point of Sale) belum didukung. Bila modul itu dipasang, nota kredit dari sesi kasir yang mencapai batas akan menahan penutupan sesinya.
+- Membalik jurnal lewat tombol **Balik Entri** tidak ditahan; jurnal asal dan pembaliknya tetap terlihat.
+- Draf jurnal yang ditulis sebelum modul ini dipasang dianggap buatan aplikasi.
+- **Faktur baru setelah dibalik** langsung memposting nota kreditnya. Bila nilainya mencapai batas, pakai **Balik** biasa, lalu ajukan dari nota kreditnya.
 
 ## Pencocokan tagihan vendor
 

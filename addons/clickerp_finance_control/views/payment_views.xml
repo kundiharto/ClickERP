@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_payment_form_control" model="ir.ui.view">
+        <field name="name">account.payment.form.finance.control</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_post']" position="attributes">
+                <attribute name="invisible" add="(approval_needed and approval_status != 'approved')" separator=" or "/>
+            </xpath>
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-info mb-2" role="alert" invisible="not approval_wait"><field name="approval_wait" nolabel="1"/></div>
+            </xpath>
+            <xpath expr="//sheet/group" position="after">
+                <field name="approval_line_ids" invisible="not approval_line_ids" readonly="1">
+                    <list create="0" delete="0" edit="0">
+                        <field name="move_id" string="Tagihan yang Dilunasi"/><field name="date_maturity" string="Jatuh Tempo"/>
+                    </list>
+                </field>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_payment_search_control" model="ir.ui.view">
+        <field name="name">account.payment.search.finance.control</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <separator/>
+                <filter string="Draf untuk Tagihan" name="waiting_bills" domain="[('state', '=', 'draft'), ('approval_line_ids', '!=', False)]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -9,7 +9,7 @@
                     <field name="can_edit_approvers" invisible="1"/><field name="can_edit_standard" invisible="1"/>
                     <div class="oe_title">
                         <h1><field name="company_id" readonly="1" options="{'no_open': True}"/></h1>
-                        <p class="text-muted">Penawaran yang pelunasannya lebih lama, DP-nya lebih kecil, jumlahnya di bawah minimum, atau pelanggannya menunggak ditahan sampai disetujui.</p>
+                        <p class="text-muted">Penawaran yang pelunasannya lebih lama, DP-nya lebih kecil, jumlahnya di bawah minimum, pelanggannya menunggak, atau piutangnya melewati batas ditahan sampai disetujui.</p>
                     </div>
                     <group>
                         <group string="Siapa yang Menyetujui">
@@ -25,6 +25,11 @@
                             <field name="overdue_hold" string="Tahan penawarannya" widget="boolean_toggle" readonly="not can_edit_standard"/>
                             <field name="overdue_days" readonly="not can_edit_standard" invisible="not overdue_hold"/>
                             <field name="overdue_amount" readonly="not can_edit_standard" invisible="not overdue_hold"/>
+                        </group>
+                        <group string="Batas Kredit">
+                            <field name="credit_mode" widget="radio" readonly="not can_edit_standard"/>
+                            <field name="credit_default" readonly="not can_edit_standard" invisible="credit_mode == 'off'"/>
+                            <div colspan="2" class="text-muted" invisible="credit_mode == 'off'">Batas khusus diisi di kontak pelanggan, tab Penagihan. 0 berarti tidak dibatasi.</div>
                         </group>
                     </group>
                     <p class="text-muted">Standar umum dipakai untuk pelanggan yang belum punya standar sendiri. Standar khusus diisi di kontak pelanggan,

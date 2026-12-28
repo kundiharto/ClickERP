@@ -8,6 +8,10 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Baru**
 
+- `23.38 WIB` · **Uang keluar yang besar menunggu persetujuan orang lain.** Pembayaran yang mencapai batas tersimpan sebagai draf dan permintaannya terkirim sendiri. Beberapa tagihan sekaligus cukup satu keputusan. Batasnya diatur di **Kendali Keuangan**, dan bawaannya mati. [Panduan](docs/modul/keuangan.md#kendali-keuangan)
+- `23.38 WIB` · **Jurnal manual dan nota kredit bisa diwajibkan disetujui dulu.** Penyusutan, gaji, dan jurnal lain buatan aplikasi tidak ikut tertahan. [Panduan](docs/modul/keuangan.md#kendali-keuangan)
+- `23.38 WIB` · **Riwayat jurnal bisa dikunci supaya tidak dapat dihapus.** Satu sakelar di halaman yang sama, dan perubahan dokumen pembayaran kini ikut tercatat di Audit Trail. [Panduan](docs/modul/keuangan.md#kendali-keuangan)
+- `23.38 WIB` · **Batas kredit pelanggan bisa menahan penawaran.** Pilih hanya memperingatkan atau menahan sampai disetujui. Sales melihat bahwa batasnya terlewati, tanpa nilainya. [Panduan](docs/modul/penjualan-layanan.md#kendali-penjualan)
 - `21.21 WIB` · **Prakiraan Arus Kas menunjukkan apakah uangnya cukup sampai 13 minggu ke depan.** Piutang mengikuti kebiasaan bayar tiap pelanggan, dan gaji, pajak, angsuran, serta pengeluaran rutin sudah ikut. Manajer Keuangan diingatkan sebelum saldonya turun di bawah batas aman. [Panduan](docs/modul/keuangan.md#prakiraan-arus-kas)
 - `20.58 WIB` · **Satu packing list memuat barang dari beberapa PO.** Pembelian mencatat yang dikirim beserta resi dan perkiraan tibanya, sales langsung melihat barangnya dalam pengiriman, dan Gudang menerima semuanya sekaligus. [Panduan](docs/modul/penjualan-layanan.md#pasokan-pesanan)
 - `20.00 WIB` · **Panduan kerja sehari-hari bisa dibaca di situs tutorial.** 157 kasus dari Pusat Panduan, dicari menurut masalah, peran, atau jenisnya. [Buka panduannya](https://kundiharto.github.io/ClickERP/panduan/)
@@ -114,6 +118,8 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Lebih baik**
 
+- `23.38 WIB` · **Tombol dan kotak tempel di layar varian produk berfungsi lagi.** Sebelumnya menempel spesifikasi dan membuka tombol siklus produk dari varian berakhir galat; dari produk induknya tidak.
+- `23.38 WIB` · **Pinjaman, slip gaji, dan pembayaran bisa dikembalikan ke draf saat riwayat jurnal dikunci.** Jurnalnya dibatalkan, bukan dihapus.
 - `20.58 WIB` · **Memindai satu dokumen tidak lagi menerima dokumen lain dalam batch yang sama.** Di aplikasi Barcode, yang belum dipindai sama sekali kini tetap menunggu. [Panduan](docs/barcode.md)
 - `20.51 WIB` · **Administrator tidak lagi melihat halaman 403 setelah masuk.** Itu terjadi bila ClickERP dibuka dari alamat yang berbeda dengan yang tersimpan, misalnya alamat jaringan kantor. [Panduan](docs/modul/fondasi.md#keamanan-masuk)
 - `17.26 WIB` · **Lead ganda yang sudah punya Inquiry bisa digabung.** Inquiry-nya ikut pindah ke lead yang tersisa. Sebelumnya penggabungannya selalu gagal. [Panduan](docs/product-intelligence-inti-inquiry.md)

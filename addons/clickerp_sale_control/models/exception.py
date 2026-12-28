@@ -39,10 +39,15 @@ class SaleException(models.Model):
     new_term_id = fields.Many2one('account.payment.term', 'Termin Baru', readonly=True, ondelete='restrict')
     dp_percent = fields.Float('DP Diminta', readonly=True)
     overdue_needed = fields.Boolean('Tunggakan', readonly=True, help='Pelanggan menunggak melewati batas di Kendali Penjualan saat pengajuan dibuat.')
+    credit_needed = fields.Boolean('Batas Kredit', readonly=True, help='Piutang pelanggan beserta penawaran ini melewati batas kreditnya saat pengajuan dibuat.')
     line_ids = fields.One2many('clickerp.sale.exception.line', 'exception_id', 'Di Bawah Minimum', readonly=True)
     company_currency_id = fields.Many2one(related='company_id.currency_id', string='Mata Uang Perusahaan')
     partner_due = fields.Monetary('Piutang Belum Lunas', readonly=True, currency_field='company_currency_id', groups=APPROVER, help='Saat pengajuan dibuat.')
     partner_overdue = fields.Monetary('Sudah Lewat Jatuh Tempo', readonly=True, currency_field='company_currency_id', groups=APPROVER, help='Saat pengajuan dibuat.')
+    partner_credit_limit = fields.Monetary('Batas Kredit Pelanggan', readonly=True, currency_field='company_currency_id', groups=APPROVER, help='Saat pengajuan dibuat.')
+    partner_credit_used = fields.Monetary('Terpakai dengan Penawaran Ini', readonly=True, currency_field='company_currency_id', groups=APPROVER,
+                                          help='Piutang, pesanan yang belum ditagih, dan bagian penawaran ini yang tidak dibayar di muka, saat pengajuan dibuat.')
+    partner_credit_added = fields.Monetary('Tambahan Piutang', readonly=True, currency_field='company_currency_id', groups=APPROVER, help='Bagian penawaran ini yang tidak dibayar di muka, saat pengajuan dibuat.')
     reason_note = fields.Text('Alasan Pemohon', readonly=True)
     state = fields.Selection(STATES, 'Status', default='pending', required=True, readonly=True, index=True, tracking=True)
     decision_note = fields.Text('Catatan Keputusan')
@@ -93,7 +98,7 @@ class SaleException(models.Model):
         confirmed = order.state == 'sale'
         if confirmed and not term:
             raise UserError(self.env._('Pilih termin yang diminta pelanggan.'))
-        issues = {**order._control_issues(term=term), 'moq': [], 'overdue': None} if confirmed else order._control_issues()
+        issues = {**order._control_issues(term=term), 'moq': [], 'overdue': None, 'credit': False} if confirmed else order._control_issues()
         if confirmed and not order._riskier_terms(order._control_terms(), term):
             raise UserError(self.env._('Termin ini tidak perlu persetujuan. Ubah langsung di pesanan.'))
         if not confirmed and not issues['open']:
@@ -104,10 +109,12 @@ class SaleException(models.Model):
         terms = issues['terms'] or {}
         standard = terms.get('standard') or {}
         due, overdue = self._receivable(order)
+        limit, used = self.env['clickerp.sale.control']._credit_position(order)
         request = internal(self.sudo()).create({
             'order_id': order.id, 'company_id': order.company_id.id, 'currency_id': order.currency_id.id, 'partner_id': order.partner_id.id,
             'submitter_id': self.env.uid, 'amount_total': order.amount_total, 'summary': '\n'.join(order._control_texts(issues)), 'reason_note': reason,
-            'terms_needed': bool(terms.get('texts')), 'overdue_needed': issues['overdue'] is not None, 'standard_term': standard['term'].name if standard else False, 'standard_days': standard.get('days', 0),
+            'terms_needed': bool(terms.get('texts')), 'overdue_needed': issues['overdue'] is not None, 'credit_needed': issues['credit'],
+            'partner_credit_limit': limit, 'partner_credit_used': used, 'partner_credit_added': self.env['clickerp.sale.control']._credit_added(order), 'standard_term': standard['term'].name if standard else False, 'standard_days': standard.get('days', 0),
             'standard_dp': standard.get('dp', 0.0), 'term_name': (term if confirmed else order.payment_term_id).name or self.env._('Tunai'), 'term_days': terms.get('days', 0),
             'after_confirm': confirmed, 'new_term_id': term.id if confirmed else False, 'dp_percent': terms.get('dp', 0.0), 'partner_due': due, 'partner_overdue': overdue, 'line_ids': [(0, 0, {
                 'product_id': product.id, 'minimum': minimum, 'qty': qty}) for product, minimum, qty in issues['moq']]})
@@ -133,6 +140,11 @@ class SaleException(models.Model):
         self.ensure_one()
         return self.overdue_needed and self._same_deal(order)
 
+    def _covers_credit(self, order):
+        self.ensure_one()
+        added = self.env['clickerp.sale.control']._credit_added(order)
+        return self.credit_needed and self._same_deal(order) and self.company_id.currency_id.compare_amounts(added, self.sudo().partner_credit_added) <= 0
+
     def _covers_moq(self, order, product, qty):
         self.ensure_one()
         row = self.line_ids.filtered(lambda l: l.product_id == product)
@@ -154,6 +166,8 @@ class SaleException(models.Model):
         if self.terms_needed and needed['terms'] and needed['terms']['texts'] and not self._covers_terms(order, needed['terms']['days'], needed['terms']['dp']):
             return True
         if any(product in self.line_ids.product_id and not self._covers_moq(order, product, qty) for product, _minimum, qty in needed['moq']):
+            return True
+        if needed['credit'] and self.credit_needed and not self._covers_credit(order):
             return True
         if self.state != 'pending':
             return False
@@ -220,7 +234,8 @@ class SaleException(models.Model):
         self.env['pi.decision']._log('commercial_exception', self, state, self.env._('Syarat khusus %(n)s %(s)s', n=self.display_name, s=label),
                                      reason=self.decision_note, approval=request, user=actor, evidence={
                                          'term_days': self.term_days, 'dp': self.dp_percent, 'standard_days': self.standard_days, 'standard_dp': self.standard_dp,
-                                         'amount_total': self.amount_total, 'overdue': self.overdue_needed and self.partner_overdue, 'moq': [{'product': l.product_id.id, 'minimum': l.minimum, 'qty': l.qty} for l in self.line_ids]})
+                                         'amount_total': self.amount_total, 'overdue': self.overdue_needed and self.partner_overdue,
+                                         'credit': self.credit_needed, 'moq': [{'product': l.product_id.id, 'minimum': l.minimum, 'qty': l.qty} for l in self.line_ids]})
 
     # ------------------------------------------------------------------ tombol
     def decide(self, decision, note=None):
