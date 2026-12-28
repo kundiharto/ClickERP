@@ -388,6 +388,17 @@ Yang tertahan: tombol Bayar, pembayaran beberapa tagihan sekaligus, pemakaian pe
 
 Pengaju tidak bisa menyetujui pengecualiannya sendiri, juga lewat setujui paksa. Pengecualian gugur bila baris tagihan diubah atau persetujuannya dibatalkan. Tagihan di bawah **Nominal Minimum** pada gerbang persetujuannya tidak ditahan (bawaan 0, jadi semua ditahan).
 
+**Uang muka ke vendor**
+
+1. Catat tagihan uang mukanya dengan akun **Uang Muka**, lalu konfirmasi.
+2. Tagihan berikutnya dari vendor yang sama menampilkan kotak kuning berisi uang muka yang belum dipotong. Klik **Potong**.
+
+- Baris potongannya memakai akun, PPN, dan objek PPh yang sama, jadi pajaknya tidak dihitung dua kali.
+- Potongan yang diketik sendiri, potongan dari order pembelian, dan nota kredit ikut diperhitungkan. Uang muka yang sama tidak bisa dipotong melebihi sisanya.
+- Kotaknya hanya mengingatkan dan tidak menahan konfirmasi, karena uang mukanya bisa untuk pesanan lain.
+- Akunnya terisi dari bagan akun Indonesia, dan bisa diganti di Pengaturan ▸ Purchase ▸ Penagihan ▸ **Uang Muka ke Vendor**.
+- Uang muka dalam mata uang yang berbeda dari tagihannya hanya disebutkan, dan harus dipotong sendiri.
+
 **Aturan perbandingan**
 
 - **Jumlah:** seluruh tagihan untuk baris order itu, dikurangi nota kredit, tidak boleh melebihi barang diterima setelah retur. Tagihan sebagian tetap cocok. Bila dua tagihan memperebutkan barang yang sama, yang sudah dibayar didahulukan, lalu yang lebih dulu dibuat.

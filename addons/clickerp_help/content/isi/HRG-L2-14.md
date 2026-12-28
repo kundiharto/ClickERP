@@ -35,7 +35,7 @@ Ia tetap masuk kerja selama tiga minggu tanpa kontrak yang berlaku.
 ## 5. Aturan & Guardrail di Balik Layar
 
 - **Versi lama tidak hilang.** Klik tanggalnya di kanan atas untuk melihat kontrak, jabatan, dan gaji sebelumnya.
-- **Tanpa Penerima Pengingat, pengingatnya jatuh ke penanggung jawab SDM di data karyawannya.** Bila keduanya kosong, tidak ada yang diingatkan.
+- **Tanpa Penerima Pengingat, pengingatnya ke penanggung jawab SDM di data karyawannya.** Bila akunnya tidak aktif, pengingatnya ke Manajer SDM. **Yang Sekarang Menerima** di layar yang sama menyebutkan orangnya.
 - **Pengingatnya satu kegiatan yang diperbarui,** bukan menumpuk tiga kali.
 - **Batas lama PKWT dan uang kompensasinya diatur undang-undang.** Batas tahunnya bisa diisi di **Kebijakan SDM**. Pastikan hitungannya dengan penasihat ketenagakerjaan.
 
@@ -43,7 +43,7 @@ Ia tetap masuk kerja selama tiga minggu tanpa kontrak yang berlaku.
 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
-| Tidak pernah ada pengingat | Penerimanya kosong, atau tanggal akhirnya belum diisi | Isi keduanya. Lihat langkah 1 |
+| Tidak pernah ada pengingat | Tanggal akhir kontraknya belum diisi, atau pengingatnya masuk ke orang lain | Isi tanggalnya, lalu baca **Yang Sekarang Menerima** di **Kebijakan SDM** |
 | Kontraknya diubah langsung tanpa versi baru | Tanggal lamanya tertimpa | Kembalikan tanggal lamanya, lalu buat versi baru dengan **+** |
 | Kontraknya sudah lewat | Terlambat diputuskan | Jangan memundurkan tanggal surat. Hubungi penasihat ketenagakerjaan sebelum membuat kontrak baru |
 | Perpanjangan dan kenaikan gaji di tengah bulan | Gajinya perlu dibagi | Ikuti [naik gaji di tengah bulan](/help/HRG-L2-04) |

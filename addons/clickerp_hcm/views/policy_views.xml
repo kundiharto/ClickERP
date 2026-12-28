@@ -54,6 +54,7 @@
                                 <group string="Pengingat" name="reminder">
                                     <field name="reminder_days"/>
                                     <field name="reminder_user_id" widget="many2one_avatar_user" placeholder="Penanggung jawab SDM karyawannya"/>
+                                    <field name="reminder_now"/>
                                 </group>
                                 <group string="Masa Percobaan dan Kontrak" name="contract">
                                     <field name="probation_months"/>
@@ -124,6 +125,7 @@
                     <group>
                         <field name="reminder_days"/>
                         <field name="reminder_user_id" widget="many2one_avatar_user" placeholder="Penanggung jawab SDM karyawannya"/>
+                        <field name="reminder_now"/>
                         <field name="probation_months"/>
                         <field name="probation_days" invisible="not probation_months"/>
                     </group>

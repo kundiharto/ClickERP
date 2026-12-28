@@ -26,6 +26,13 @@
                         </div>
                     </div>
                 </setting>
+                <setting id="clickerp_vendor_dp" string="Uang Muka ke Vendor" company_dependent="1"
+                         help="Uang muka yang belum dipotong tampil di tagihan vendor itu berikutnya, dan dipotong dengan satu klik.">
+                    <div class="content-group mt-2">
+                        <label for="vendor_dp_account_id" class="me-2"/>
+                        <field name="vendor_dp_account_id"/>
+                    </div>
+                </setting>
             </xpath>
         </field>
     </record>

@@ -53,7 +53,8 @@ class HcmPolicy(models.Model):
     # Dokumen, kontrak, masa percobaan
     reminder_days = fields.Char('Ingatkan Sebelum Habis (hari)', default='60, 30, 7', required=True, tracking=True, help='Berlaku untuk dokumen dan kontrak. Pisahkan dengan koma.')
     reminder_user_id = fields.Many2one('res.users', 'Penerima Pengingat', domain="[('share', '=', False)]", tracking=True,
-                                       help='Kosong berarti penanggung jawab SDM yang tertulis di data karyawannya.')
+                                       help='Kosong berarti penanggung jawab SDM yang tertulis di data karyawannya. Bila akunnya tidak aktif, pengingatnya ke Manajer SDM.')
+    reminder_now = fields.Char('Yang Sekarang Menerima', compute='_compute_reminder_now', compute_sudo=True)
     probation_months = fields.Integer('Lama Masa Percobaan (bulan)', default=3, required=True, tracking=True, help='Dipakai mengisi akhir masa percobaan karyawan tetap baru. 0 berarti tanpa masa percobaan.')
     probation_days = fields.Char('Tinjau Masa Percobaan Hari ke-', default='30, 60, 90', tracking=True, help='Atasan diingatkan pada hari-hari ini sejak mulai bekerja.')
     pkwt_max_years = fields.Integer('Batas Lama Kontrak PKWT (tahun)', default=5, required=True, tracking=True, help='Termasuk perpanjangannya. Hanya peringatan, tidak menghalangi.')
@@ -134,6 +135,28 @@ class HcmPolicy(models.Model):
         """Pengingat kontrak bawaan memakai ambang terjauh yang sama, supaya tidak ada dua angka yang berbeda."""
         for policy in self:
             policy.company_id.sudo().contract_expiration_notice_period = max(day_list(policy.reminder_days))
+
+    # ------------------------------------------------------------------ penerima pengingat
+    @staticmethod
+    def _can_be_told(user):
+        return bool(user and user.active and not user.share and not user._is_superuser())
+
+    def _hr_managers(self):
+        """Manajer SDM perusahaan ini. Administrator sistem ditaruh terakhir, karena haknya ikut tanpa memegang pekerjaannya."""
+        self.ensure_one()
+        users = self.env.ref('hr.group_hr_manager').sudo().all_user_ids.filtered(lambda u: self._can_be_told(u) and self.company_id in u.company_ids)
+        return users.sorted(lambda u: (u.has_group('base.group_system'), u.id))
+
+    @api.depends('reminder_user_id', 'company_id')
+    def _compute_reminder_now(self):
+        for policy in self:
+            backup = policy._hr_managers()[:1]
+            if policy._can_be_told(policy.reminder_user_id):
+                policy.reminder_now = policy.reminder_user_id.name
+            elif backup:
+                policy.reminder_now = self.env._('Penanggung jawab SDM di data karyawan. Bila akunnya tidak aktif: %s', backup.name)
+            else:
+                policy.reminder_now = self.env._('Penanggung jawab SDM di data karyawan. Belum ada Manajer SDM sebagai cadangan')
 
     # ------------------------------------------------------------------ dipakai modul lain
     @api.model

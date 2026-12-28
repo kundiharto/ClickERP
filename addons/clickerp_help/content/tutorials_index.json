@@ -3242,7 +3242,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Pajak Indonesia ▸ Faktur Pajak. Baca kolom Kredit dan Catatan/Masalah tanpa mengubah apa pun.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-28",
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan",
     "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Faktur Pajak",
@@ -3324,7 +3324,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Pajak Indonesia ▸ Bukti Potong PPh. Buka satu bukti yang sudah diterbitkan dan telusuri tagihannya.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-28",
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan",
     "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Bukti Potong PPh"
@@ -3671,13 +3671,13 @@
    ],
    "friction": {
     "friction_level": "moderate",
-    "current_step_count": 6,
+    "current_step_count": 5,
     "automation_potential": "partial",
     "friction_refs": [
      "FRIC-TAX-07"
     ]
    },
-   "searchable_text": "fin l2 06 menagih instansi atau bumn yang memungut ppn sendiri fakturnya tidak akan dibayar sehingga piutangnya tersisa selamanya atur sekali di kontak pelanggan supaya memakai kode transaksi benar dan nya ikut ditagih finance ar ap tax sales proyek admin cs pemungut wapu bendahara 02 03 keuangan akuntansi faktur pajak indonesia masa account clickerp l10n id penagihan dikerjakan oleh staf membuat dibantu memastikan status pelanggannya dipakai saat pemerintah badan lain harus sudah ada kepastian tertulis dari bahwa mereka jenisnya hasil akhir tagihannya tanpa pajaknya berkode rumah sakit daerah membayar tagihan karena menyetor itu pembukuan tampak kurang bayar setiap bulan bagian sisa pernah ditolak kodenya salah 1 buka satu perusahaan cari posisi fiskal tab purchase lalu 2 lihat pilihannya tinggalkan menyimpan tanyakan ke apakah sebagai apa perusahaannya isi dengan 3 juga keduanya wajib diisi mengubah 4 buat barisnya berganti menjadi versi totalnya 5 periksa transaksinya sebelum mengklik konfirmasi 6 pembayarannya masuk cocokkan nilai langsung lunas estafet petugas minta bukti setor simpan bersama tampil kolom dipungut pada mengikuti dua isian penawaran dibuat kontaknya diatur berubah difakturkan batas daftar peraturan bisa pastikan konsultan anda terjadi penyebab dilakukan masih menulis 04 hanya betulkan diposting total termasuk setelah pilih lagi draf ganti penuh ternyata bukan nilainya bawah jangan diterima kelebihan lewat nota kredit piutang sebesar terlanjur lama terbitkan ulang sama diminta"
+   "searchable_text": "fin l2 06 menagih instansi atau bumn yang memungut ppn sendiri fakturnya tidak akan dibayar sehingga piutangnya tersisa selamanya atur sekali di kontak pelanggan supaya memakai kode transaksi benar dan nya ikut ditagih finance ar ap tax sales proyek admin cs pemungut wapu bendahara 02 03 keuangan akuntansi faktur pajak indonesia masa account clickerp l10n id penagihan dikerjakan oleh staf membuat dibantu memastikan status pelanggannya dipakai saat pemerintah badan lain harus sudah ada kepastian tertulis dari bahwa mereka jenisnya hasil akhir tagihannya tanpa pajaknya berkode rumah sakit daerah membayar tagihan karena menyetor itu pembukuan tampak kurang bayar setiap bulan bagian sisa pernah ditolak kodenya salah 1 buka satu perusahaan cari posisi fiskal tab purchase lalu 2 lihat pilihannya tinggalkan menyimpan tanyakan ke apakah sebagai apa perusahaannya isi dengan 3 buat barisnya berganti menjadi versi totalnya 4 bila muncul kotak kuning belum sesuai klik pilihan diingat kontaknya jadi berikutnya langsung setelah konfirmasi 5 pembayarannya masuk cocokkan nilai lunas estafet petugas minta bukti setor simpan bersama tampil kolom dipungut pada mengikuti selama keduanya sejalan kuningnya menahan terlanjur dikonfirmasi masih bisa dibetulkan tombol sama dibuat penawaran sebelum diatur berubah periksa difakturkan batas daftar peraturan pastikan konsultan anda terjadi penyebab dilakukan lama ganti dulu coretax terbitkan ulang total termasuk pilih lagi draf penuh ternyata bukan nilainya bawah jangan diterima kelebihan betulkan lewat nota kredit piutang sebesar diminta"
   },
   {
    "id": "FIN-L2-07",
@@ -3693,7 +3693,7 @@
    "category": "variation",
    "modules": [
     "account",
-    "purchase"
+    "clickerp_purchase_match"
    ],
    "tags": [
     "dp pemasok",
@@ -3742,13 +3742,13 @@
    ],
    "friction": {
     "friction_level": "moderate",
-    "current_step_count": 6,
+    "current_step_count": 5,
     "automation_potential": "partial",
     "friction_refs": [
      "FRIC-DP-04"
     ]
    },
-   "searchable_text": "fin l2 07 bayar dp ke pemasok lalu potongkan dari tagihan akhirnya sudah ditransfer tetapi tetap dibayar penuh uang muka tidak tercecer tercatat saat mengurangi akhir finance ar ap tax purchasing sourcing down payment indent pelunasan faktur keuangan akuntansi vendor pembayaran account purchase penagihan dikerjakan oleh akuntan dibantu staf pembelian yang meminta dan mengirim dokumennya dipakai sebelum barang dikirim harus ada order dikonfirmasi permintaan hasil hanya menyisakan benar belum untuk alat diindent uangnya hari itu juga dua bulan kemudian barangnya datang beserta orang mentransfer sedang cuti tagihannya 1 buka cari dikaitkan 2 satu lunas sama bila menganggur tampil tulisan debet di bawah totalnya tanyakan apakah nya disertai pajak jawabannya menentukan jalurnya tanpa baru pilih jenis kirim pemasoknya jumlahnya tulis nomor pembeliannya memo klik konfirmasi 3 catat tambah pada sisanya berkurang dengan 4 fakturnya sebagai baris akun ppn sesuai pajaknya 5 tambahkan bernilai minus sebesar seperti langkah menjadi sisa 6 estafet kabari bahwa tanggalnya supaya mulai memproses bukan biaya stok nilainya duduk sampai ditagih dikreditkan karena minusnya wajib memakai kali mengaitkan langsung bisa dilakukan peran cara atas terjadi penyebab buat menghasilkan nilai nol diterima wajar salah jalur pembayarannya berbeda atau lain periksa total selisih isi pesanannya dibatalkan setelah gagal memenuhi minta pengembalian masuknya nama cocokkan tertulis lama masih"
+   "searchable_text": "fin l2 07 bayar dp ke pemasok lalu potongkan dari tagihan akhirnya sudah ditransfer tetapi tetap dibayar penuh uang muka tidak tercecer tercatat saat mengurangi akhir finance ar ap tax purchasing sourcing down payment indent pelunasan faktur keuangan akuntansi vendor pembayaran account clickerp purchase match penagihan pencocokan dikerjakan oleh akuntan dibantu staf pembelian yang meminta dan mengirim dokumennya dipakai sebelum barang dikirim harus ada order dikonfirmasi permintaan hasil hanya menyisakan benar belum untuk alat diindent uangnya hari itu juga dua bulan kemudian barangnya datang beserta orang mentransfer sedang cuti tagihannya 1 buka cari dikaitkan 2 satu lunas sama berfaktur tampil di kotak kuning tanpa debet bawah totalnya tanyakan apakah nya disertai pajak jawabannya menentukan jalurnya baru pilih jenis kirim pemasoknya jumlahnya tulis nomor pembeliannya memo klik konfirmasi 3 catat tambah pada sisanya berkurang dengan 4 fakturnya sebagai baris akun ppn sesuai pajaknya 5 atasnya menampilkan dipotong potong potongannya terisi sendiri menjadi sisa estafet kabari bahwa tanggalnya supaya mulai memproses bukan biaya stok nilainya duduk sampai ditagih pph dihitung kali memakai jadi memuat lebih besar sebagian berikutnya kuningnya mengingatkan punya beberapa pesanan bisa lain anda memutuskan menyebut dulu dikembalikan draf dihapus terjadi penyebab dilakukan buat menghasilkan nilai nol diterima wajar salah jalur atas pembayarannya berbeda atau periksa muncul mukanya diatur pengaturan dalam mata otomatis tambahkan minusnya pesanannya dibatalkan setelah gagal memenuhi minta pengembalian masuknya nama cocokkan tertulis lama masih menganggur"
   },
   {
    "id": "FIN-L2-08",
@@ -4262,7 +4262,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Masa PPN Desember 2026 yang masih draf.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-28",
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Masa PPN",
     "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Faktur Pajak"
@@ -8778,7 +8778,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Daftar berstatus Berjalan di Karyawan ▸ Masuk dan Keluar ▸ Masuk Kerja.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-28",
    "menu_paths": [
     "Karyawan ▸ Masuk dan Keluar ▸ Masuk Kerja"
    ],
@@ -9609,7 +9609,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Dokumen berstatus Segera Habis di Karyawan ▸ Berkas dan Aset ▸ Dokumen.",
-   "last_verified_at": "2026-12-26",
+   "last_verified_at": "2026-12-28",
    "menu_paths": [
     "Karyawan ▸ Berkas dan Aset ▸ Dokumen"
    ],
@@ -9910,7 +9910,7 @@
      "FRIC-REM-01"
     ]
    },
-   "searchable_text": "hrg l2 14 kontrak kerja hampir habis perpanjang angkat tetap atau akhiri kontraknya sudah orangnya bekerja dan tidak ada yang menyadarinya sampai masalah putuskan sebelum tanggalnya lewat lalu catat perpanjangannya sebagai versi baru supaya riwayatnya utuh hr ga manajer direksi pkwt karyawan masa percobaan pengingat manajemen konfigurasi kebijakan sdm clickerp hcm terpadu dikerjakan oleh staf dibantu atasan karyawannya menilai mengusulkan dipakai saat muncul dua bulan harus tanggal mulai akhir terisi di data hasil barunya berlaku tanpa jeda proses keluarnya dimulai tepat waktu seorang teknisi atasannya mengira mengurus menunggu kabar dari ia masuk selama tiga minggu 1 buka pilih satu orang tab penggajian lihat kapan 2 kanan atas formulirnya itu datanya tombol sebelahnya membuat jangan diklik latihan sekali awal membuka dokumen mengisi penerima bawaannya mengingatkan 60 30 7 hari pengingatnya datang tanyakan ke diperpanjang diangkat diakhiri estafet beri batas menjawab paling lambat 3 klik 4 ubah gajinya juga bila memang naik 5 langkahnya sama tetapi kosongkan akhirnya sesuaikan jenis perjanjiannya 6 keluar help l3 04 buat surat ikuti tanda tangan jarak jauh 05 lama hilang untuk melihat jabatan gaji sebelumnya jatuh penanggung jawab keduanya kosong diingatkan kegiatan diperbarui bukan menumpuk kali uang kompensasinya diatur undang tahunnya bisa diisi pastikan hitungannya dengan penasihat ketenagakerjaan terjadi penyebab dilakukan pernah penerimanya belum isi langkah diubah langsung lamanya tertimpa kembalikan terlambat diputuskan memundurkan hubungi perpanjangan kenaikan tengah perlu dibagi antara masih dilihat ditandatangani tersimpan"
+   "searchable_text": "hrg l2 14 kontrak kerja hampir habis perpanjang angkat tetap atau akhiri kontraknya sudah orangnya bekerja dan tidak ada yang menyadarinya sampai masalah putuskan sebelum tanggalnya lewat lalu catat perpanjangannya sebagai versi baru supaya riwayatnya utuh hr ga manajer direksi pkwt karyawan masa percobaan pengingat manajemen konfigurasi kebijakan sdm clickerp hcm terpadu dikerjakan oleh staf dibantu atasan karyawannya menilai mengusulkan dipakai saat muncul dua bulan harus tanggal mulai akhir terisi di data hasil barunya berlaku tanpa jeda proses keluarnya dimulai tepat waktu seorang teknisi atasannya mengira mengurus menunggu kabar dari ia masuk selama tiga minggu 1 buka pilih satu orang tab penggajian lihat kapan 2 kanan atas formulirnya itu datanya tombol sebelahnya membuat jangan diklik latihan sekali awal membuka dokumen mengisi penerima bawaannya mengingatkan 60 30 7 hari pengingatnya datang tanyakan ke diperpanjang diangkat diakhiri estafet beri batas menjawab paling lambat 3 klik 4 ubah gajinya juga bila memang naik 5 langkahnya sama tetapi kosongkan akhirnya sesuaikan jenis perjanjiannya 6 keluar help l3 04 buat surat ikuti tanda tangan jarak jauh 05 lama hilang untuk melihat jabatan gaji sebelumnya penanggung jawab akunnya aktif sekarang menerima layar menyebutkan kegiatan diperbarui bukan menumpuk kali uang kompensasinya diatur undang tahunnya bisa diisi pastikan hitungannya dengan penasihat ketenagakerjaan terjadi penyebab dilakukan pernah belum lain isi baca diubah langsung lamanya tertimpa kembalikan terlambat diputuskan memundurkan hubungi perpanjangan kenaikan tengah perlu dibagi antara masih dilihat ditandatangani tersimpan"
   },
   {
    "id": "HRG-L2-15",
@@ -10617,7 +10617,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Kebijakan perusahaan aktif di Karyawan ▸ Konfigurasi ▸ Kebijakan SDM.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-28",
    "menu_paths": [
     "Karyawan ▸ Konfigurasi ▸ Panduan Pengaturan",
     "Karyawan ▸ Konfigurasi ▸ Kebijakan SDM"

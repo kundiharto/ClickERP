@@ -23,16 +23,16 @@ Di pembukuan, faktur itu tampak kurang bayar. Setiap bulan bagian penagihan mena
 
 1. Tanyakan ke pelanggan: apakah mereka memungut PPN, dan sebagai apa? Bendahara pemerintah memakai kode **02**, BUMN dan pemungut lain memakai kode **03**.
 2. Buka kontak perusahaannya. Di tab **Sales & Purchase**, isi **Posisi Fiskal** dengan **Pemungut PPN**.
-3. Di tab **Penagihan**, isi juga **Kode Transaksi Faktur** dengan 02 atau 03. **Keduanya wajib diisi**, karena yang satu tidak mengubah yang lain.
-4. Buat fakturnya. Pajak di barisnya berganti menjadi versi pemungut, dan totalnya tanpa PPN.
-5. Periksa kode transaksinya di faktur sebelum mengklik **Konfirmasi**.
-6. Saat pembayarannya masuk, cocokkan dengan nilai tanpa PPN itu. Fakturnya langsung lunas.
+3. Buat fakturnya. Pajak di barisnya berganti menjadi versi pemungut, dan totalnya tanpa PPN.
+4. Bila muncul kotak kuning **Kode Faktur Pajaknya belum sesuai**, klik **Instansi Pemerintah (02)** atau **BUMN atau Pemungut Lain (03)**. Pilihan itu diingat di kontaknya, jadi faktur berikutnya langsung benar. Setelah itu klik **Konfirmasi**.
+5. Saat pembayarannya masuk, cocokkan dengan nilai tanpa PPN itu. Fakturnya langsung lunas.
 
 > **Estafet ke petugas pajak:** minta bukti setor PPN dari pelanggan dan simpan bersama fakturnya, karena PPN itu tampil di kolom **PPN Dipungut Pemungut** pada Masa PPN.
 
 ## 5. Aturan & Guardrail di Balik Layar
 
-- **Pajaknya mengikuti Posisi Fiskal, kodenya mengikuti kontak.** Karena itu ada dua isian.
+- **Pajaknya mengikuti Posisi Fiskal, kodenya mengikuti kontak.** Kotak kuning muncul selama keduanya belum sejalan.
+- **Kotak kuningnya tidak menahan konfirmasi.** Faktur yang terlanjur dikonfirmasi masih bisa dibetulkan dengan tombol yang sama, selama Faktur Pajaknya belum dibuat.
 - **Penawaran yang sudah dibuat sebelum kontaknya diatur tidak berubah sendiri.** Periksa pajaknya sebelum difakturkan.
 - **Batas nilai dan daftar pemungut diatur peraturan pajak dan bisa berubah.** Pastikan dengan konsultan pajak Anda sebelum memakai kode 02 atau 03.
 
@@ -40,7 +40,7 @@ Di pembukuan, faktur itu tampak kurang bayar. Setiap bulan bagian penagihan mena
 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
-| Faktur masih menulis kode 04 | Yang diisi hanya Posisi Fiskal | Isi **Kode Transaksi Faktur** di kontaknya, lalu betulkan kodenya di faktur sebelum diposting |
+| Tombol 02 dan 03 ditolak | Faktur Pajaknya sudah dibuat dengan kode lama | Ganti dulu di Coretax, lalu terbitkan ulang fakturnya |
 | Total fakturnya masih termasuk PPN | Kontaknya diatur setelah fakturnya dibuat | Pilih lagi pelanggannya di faktur draf, atau ganti pajak di barisnya |
 | Pelanggan membayar penuh dengan PPN | Ternyata bukan pemungut, atau nilainya di bawah batas | Jangan diterima sebagai kelebihan. Betulkan fakturnya lewat nota kredit |
 | Sisa piutang sebesar PPN sudah terlanjur ada | Faktur lama ditagih dengan PPN | Buat nota kredit, lalu terbitkan ulang dengan kode yang benar |

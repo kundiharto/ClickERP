@@ -19,6 +19,34 @@
                     <field name="match_issues" nolabel="1" readonly="1" invisible="not match_issues"/>
                 </div>
             </xpath>
+            <xpath expr="//sheet" position="before">
+                <div name="vendor_dp_alert" role="alert" class="alert alert-warning m-0" invisible="not vendor_dp_line_ids and not vendor_dp_note">
+                    <div invisible="not vendor_dp_line_ids">
+                        <strong>Uang muka ke vendor ini belum dipotong. </strong>
+                        <span invisible="state != 'draft'">Bila untuk tagihan ini, klik “Potong”. Bila untuk pesanan lain, biarkan.</span>
+                        <span invisible="state == 'draft'">Bila untuk tagihan ini, kembalikan ke draf dulu, lalu potong sebelum membayar.</span>
+                    </div>
+                    <field name="vendor_dp_line_ids" nolabel="1" readonly="1" invisible="not vendor_dp_line_ids">
+                        <kanban create="0" delete="0" can_open="0">
+                            <field name="currency_id"/>
+                            <templates>
+                                <t t-name="card" class="flex-row align-items-center justify-content-between gap-3">
+                                    <div>
+                                        <field name="move_id" class="fw-bold"/>
+                                        <div class="text-muted"><field name="date"/> · <field name="name"/></div>
+                                    </div>
+                                    <div class="text-end text-nowrap">
+                                        <field name="vendor_dp_left" widget="monetary" class="d-block fw-bold"/>
+                                        <button name="action_vendor_dp_deduct" type="object" string="Potong" class="btn btn-primary btn-sm mt-1" groups="account.group_account_invoice"
+                                                context="{'vendor_dp_bill_id': parent.id}" invisible="parent.state != 'draft'"/>
+                                    </div>
+                                </t>
+                            </templates>
+                        </kanban>
+                    </field>
+                    <field name="vendor_dp_note" nolabel="1" readonly="1" invisible="not vendor_dp_note"/>
+                </div>
+            </xpath>
             <xpath expr="//div[@name='button_box']" position="inside">
                 <button name="action_match_open_orders" type="object" class="oe_stat_button" icon="edit_square"
                         groups="!purchase.group_purchase_user"

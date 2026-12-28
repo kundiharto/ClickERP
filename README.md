@@ -22,6 +22,7 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 
 | Waktu | Yang baru |
 |:---|:---|
+| 28 Desember 2026, 08.16 WIB | **Uang muka, pajak, dan kontrak yang tidak terlewat.** Uang muka ke pemasok dipotong sekali klik, kode Faktur Pajak pemungut PPN diperiksa di fakturnya, dan pengingat kontrak selalu sampai ke orang yang aktif. [Panduan](docs/modul/keuangan.md#pencocokan-tagihan-vendor) |
 | 28 Desember 2026, 07.11 WIB | **Uang masuk bisa ditelusuri sampai ke banknya.** Impor mutasi menyimpan rekening pengirim dan baris aslinya, setiap berkas tercatat, dan impor bersamaan tidak menggandakan mutasi. [Panduan](docs/modul/keuangan.md#impor-mutasi-bank) |
 | 28 Desember 2026, 06.54 WIB | **Dua puluh panduan baru, dari aset tetap sampai server mati.** Tutup tahun, lapor PPh, kontrak yang habis, surat peringatan, dan permintaan auditor kini ada langkahnya. Kontak ganda juga bisa digabung dari daftarnya. [Panduan](docs/modul/fondasi.md) |
 | 28 Desember 2026, 05.50 WIB | **Pengiriman dan uang muka yang lebih aman.** Gudang melihat ekspedisi dan uang muka yang belum masuk, uang pesanan yang batal sampai ke Keuangan, kelebihan bayar tersimpan sekali klik, dan sepuluh panduan baru. [Panduan](docs/modul/penjualan-layanan.md#kendali-penjualan) |
@@ -31,7 +32,6 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 | 27 Desember 2026, 22.49 WIB | **Pekerjaan karyawan yang keluar tidak telantar.** Pelanggan, penawaran, faktur, dan persetujuannya berpindah ke penerusnya dari satu halaman, sisanya otomatis pada hari terakhir. [Panduan](docs/modul/sdm.md#sdm-terpadu) |
 | 27 Desember 2026, 22.03 WIB | **Pembelian mengusulkan produk baru sendiri.** Kandidatnya dibuat dari permintaan pencarian, manajer ikut dikabari saat barang mundur, dan modal yang naik karena kurs atau ongkos ikut terbaca. [Panduan](docs/product-intelligence-sourcing.md) |
 | 27 Desember 2026, 21.23 WIB | **Dari pemasok sampai sales tanpa ketik ulang.** Kutipan langsung menjadi permintaan pembelian, dan sales dikabari saat barangnya mundur atau harga belinya naik. [Panduan](docs/modul/penjualan-layanan.md#barang-mundur-dan-modal-naik) |
-| 27 Desember 2026, 20.12 WIB | **Perubahan sampai ke orang yang tepat.** Shift yang berubah dikabarkan ke orangnya, teknisi dan sales mendapat aktivitasnya, dan jadwal yang bentrok terlihat sebelum disimpan. [Panduan](docs/modul/produktivitas.md#planning) |
 
 **[Lihat semua pembaruan →](CHANGELOG.md)**
 

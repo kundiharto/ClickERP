@@ -876,7 +876,7 @@
    "addons/clickerp_hcm_recruit/models/applicant.py": "2ebf6c17205ce47f",
    "addons/clickerp_payroll/models/payslip_run.py": "10bd7140cf1936e2",
    "addons/clickerp_sign/models/request.py": "e72ae5594abefeb4",
-   "docs/modul/sdm.md": "249c75822b381297"
+   "docs/modul/sdm.md": "50213d6b94f6f0da"
   }
  },
  "E2E-L3-01": {
@@ -2177,7 +2177,7 @@
    "addons/clickerp_ownership/models/history.py": "124251bcc97ae9fe",
    "addons/clickerp_payroll/models/payslip_run.py": "10bd7140cf1936e2",
    "addons/clickerp_roles/models/hcm_bridge.py": "14c9c9d21b0def44",
-   "docs/modul/sdm.md": "249c75822b381297"
+   "docs/modul/sdm.md": "50213d6b94f6f0da"
   }
  },
  "E2E-L4-01": {
@@ -2715,7 +2715,7 @@
    }
   },
   "files": {
-   "addons/clickerp_bank_import/views/bank_import_views.xml": "2a1de4faeab231aa",
+   "addons/clickerp_bank_import/views/bank_import_views.xml": "3bc25855ae13bd91",
    "addons/clickerp_bank_reconcile/models/bank_rec.py": "3ab4dbf08887115c",
    "addons/clickerp_bank_reconcile/static/src/matching.js": "fd0fe423e87607a6"
   }
@@ -2902,7 +2902,7 @@
   "files": {
    "addons/clickerp_l10n_id_tax/models/number_import.py": "dc58721e9b34d081",
    "addons/clickerp_sale_control/models/down_payment.py": "652cfbf47fbcd9e1",
-   "docs/pajak-indonesia.md": "8cfbe8c0f8f5ee58"
+   "docs/pajak-indonesia.md": "dd021c4571c7d7a1"
   }
  },
  "FIN-L1-05": {
@@ -2950,7 +2950,7 @@
   }
  },
  "FIN-L2-01": {
-  "verified_at": "2026-12-27",
+  "verified_at": "2026-12-28",
   "screens": {
    "account.menu_action_move_in_invoice_type": {
     "menu_path": "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan",
@@ -3031,12 +3031,12 @@
    }
   },
   "files": {
-   "addons/clickerp_l10n_id_tax/models/account_move.py": "0c20df2e73faeb51",
+   "addons/clickerp_l10n_id_tax/models/account_move.py": "816e1ea351f59f21",
    "addons/clickerp_l10n_id_tax/models/vat_period.py": "c68c68f66109e264"
   }
  },
  "FIN-L2-02": {
-  "verified_at": "2026-12-27",
+  "verified_at": "2026-12-28",
   "screens": {
    "account.menu_action_move_in_invoice_type": {
     "menu_path": "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan",
@@ -3097,7 +3097,7 @@
    }
   },
   "files": {
-   "addons/clickerp_l10n_id_tax/models/account_move.py": "0c20df2e73faeb51",
+   "addons/clickerp_l10n_id_tax/models/account_move.py": "816e1ea351f59f21",
    "addons/clickerp_l10n_id_tax/models/tax_object.py": "9dcd4233430ea140",
    "addons/clickerp_l10n_id_tax/models/withholding.py": "b4491461c037d853"
   }
@@ -3461,7 +3461,7 @@
    }
   },
   "files": {
-   "addons/clickerp_l10n_id_tax/models/res_partner.py": "00bf9aa84e915464"
+   "addons/clickerp_l10n_id_tax/models/account_move.py": "816e1ea351f59f21"
   }
  },
  "FIN-L2-07": {
@@ -3532,7 +3532,7 @@
    }
   },
   "files": {
-   "addons/clickerp_l10n_id_tax/models/account_move.py": "0c20df2e73faeb51"
+   "addons/clickerp_purchase_match/models/down_payment.py": "b6c8830642ccf4db"
   }
  },
  "FIN-L2-08": {
@@ -3839,7 +3839,7 @@
   "files": {
    "addons/clickerp_roles/models/cancelled_money.py": "7bba8c187393d3b5",
    "addons/clickerp_sale_control/models/cancel.py": "d72084a45af818a5",
-   "docs/pajak-indonesia.md": "8cfbe8c0f8f5ee58"
+   "docs/pajak-indonesia.md": "dd021c4571c7d7a1"
   }
  },
  "FIN-L3-05": {
@@ -4019,7 +4019,7 @@
   }
  },
  "FIN-L4-01": {
-  "verified_at": "2026-12-27",
+  "verified_at": "2026-12-28",
   "screens": {
    "clickerp_l10n_id_tax.menu_number_import": {
     "menu_path": "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Impor Nomor Coretax",
@@ -4065,7 +4065,7 @@
    }
   },
   "files": {
-   "addons/clickerp_l10n_id_tax/models/account_move.py": "0c20df2e73faeb51",
+   "addons/clickerp_l10n_id_tax/models/account_move.py": "816e1ea351f59f21",
    "addons/clickerp_l10n_id_tax/models/number_import.py": "dc58721e9b34d081",
    "addons/clickerp_l10n_id_tax/models/vat_period.py": "c68c68f66109e264",
    "addons/clickerp_l10n_id_tax/views/tax_views.xml": "d24f66d95eb88916",
@@ -4918,7 +4918,7 @@
   }
  },
  "HRG-L1-04": {
-  "verified_at": "2026-12-27",
+  "verified_at": "2026-12-28",
   "screens": {
    "clickerp_hcm.menu_onboarding": {
     "menu_path": "Karyawan ▸ Masuk dan Keluar ▸ Masuk Kerja",
@@ -4942,7 +4942,7 @@
   },
   "files": {
    "addons/clickerp_hcm/models/onboarding.py": "cde227982a8aea17",
-   "addons/clickerp_hcm/models/policy.py": "e28215f07cf58e21"
+   "addons/clickerp_hcm/models/policy.py": "9c519c18a36e7273"
   }
  },
  "HRG-L1-05": {
@@ -5718,7 +5718,7 @@
   }
  },
  "HRG-L2-10": {
-  "verified_at": "2026-12-26",
+  "verified_at": "2026-12-28",
   "screens": {
    "clickerp_hcm.menu_document": {
     "menu_path": "Karyawan ▸ Berkas dan Aset ▸ Dokumen",
@@ -5741,7 +5741,7 @@
   },
   "files": {
    "addons/clickerp_hcm/models/document.py": "f9fcc924ff094857",
-   "addons/clickerp_hcm/models/reminder.py": "2e5cf4b3913cab34"
+   "addons/clickerp_hcm/models/reminder.py": "d3edb6e12ea850f9"
   }
  },
  "HRG-L2-11": {
@@ -5979,8 +5979,8 @@
    }
   },
   "files": {
-   "addons/clickerp_hcm/models/policy.py": "e28215f07cf58e21",
-   "addons/clickerp_hcm/models/reminder.py": "2e5cf4b3913cab34"
+   "addons/clickerp_hcm/models/policy.py": "9c519c18a36e7273",
+   "addons/clickerp_hcm/models/reminder.py": "d3edb6e12ea850f9"
   }
  },
  "HRG-L2-15": {
@@ -6030,7 +6030,7 @@
   },
   "files": {
    "addons/clickerp_hcm_time/models/leave.py": "7c8e70acf11f52f4",
-   "docs/modul/sdm.md": "249c75822b381297"
+   "docs/modul/sdm.md": "50213d6b94f6f0da"
   }
  },
  "HRG-L2-16": {
@@ -6472,7 +6472,7 @@
   }
  },
  "HRG-L4-02": {
-  "verified_at": "2026-12-27",
+  "verified_at": "2026-12-28",
   "screens": {
    "clickerp_hcm.menu_policy": {
     "menu_path": "Karyawan ▸ Konfigurasi ▸ Kebijakan SDM",
@@ -6501,8 +6501,8 @@
    }
   },
   "files": {
-   "addons/clickerp_hcm/models/policy.py": "e28215f07cf58e21",
-   "addons/clickerp_hcm/views/policy_views.xml": "f972fa89e8cff8f5",
+   "addons/clickerp_hcm/models/policy.py": "9c519c18a36e7273",
+   "addons/clickerp_hcm/views/policy_views.xml": "3dab1b98bba2f0fa",
    "addons/clickerp_hcm_time/views/policy_views.xml": "9e11361d3cc07bbd"
   }
  },
@@ -8529,7 +8529,7 @@
   },
   "files": {
    "addons/clickerp_performance/models/adjustment.py": "3184bc1af94e49be",
-   "docs/modul/sdm.md": "249c75822b381297"
+   "docs/modul/sdm.md": "50213d6b94f6f0da"
   }
  },
  "MGT-L4-01": {
@@ -12713,7 +12713,7 @@
    "addons/clickerp_pi_inquiry/wizard/forecast_suggest.py": "dd686ba2d42823b5",
    "addons/clickerp_pi_inquiry/wizard/forecast_suggest_views.xml": "88722a0f24a8d6c8",
    "addons/clickerp_roles/models/my_work_documents.py": "b71b96614a383456",
-   "docs/tutorials/_audit/ACTUAL_MENU_MAP.md": "9fa127b4d10cad8e"
+   "docs/tutorials/_audit/ACTUAL_MENU_MAP.md": "d153de9611b245ad"
   }
  }
 }

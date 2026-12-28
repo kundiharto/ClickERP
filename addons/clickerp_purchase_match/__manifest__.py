@@ -1,7 +1,7 @@
 {
     'name': 'ClickERP — Pencocokan Tagihan Vendor',
-    'summary': 'Pencocokan 3 arah: tagihan vendor dibandingkan dengan order pembelian dan barang yang diterima; tandai atau tahan pembayarannya',
-    'version': '20.0.0.2.0',
+    'summary': 'Pencocokan 3 arah: tagihan vendor dibandingkan dengan order pembelian dan barang yang diterima; tandai atau tahan pembayarannya, dan potong uang mukanya',
+    'version': '20.0.0.3.0',
     'category': 'Accounting/Accounting',
     'author': 'ClickERP',
     'license': 'LGPL-3',

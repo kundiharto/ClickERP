@@ -53,6 +53,12 @@ Yang masih kosong disebut di atas data karyawannya. Klik **Lengkapi**: atasan, k
 - **Batal bergabung?** Klik **Batalkan** di daftar masuk kerjanya. Bila hari pertamanya belum tiba, tanggal kontraknya dikosongkan supaya tidak ikut digaji.
 - Semua yang belum siap ada di saringan **Belum Siap Digaji** pada daftar Karyawan.
 
+**Pengingat kontrak dan dokumen**
+
+- Dikirim 60, 30, dan 7 hari sebelum habis. Harinya diatur di **Kebijakan SDM**, tab **Dokumen dan Kontrak**.
+- Penerimanya **Penerima Pengingat**. Bila kosong, penanggung jawab SDM di data karyawannya. Bila akunnya tidak aktif atau akun sistem, Manajer SDM.
+- **Yang Sekarang Menerima** di layar yang sama menyebutkan orangnya.
+
 **Data pribadi**
 
 - NIK, NPWP, nomor BPJS, alamat, HP, dan email pribadi tampil tersamar. Klik ikon mata untuk membukanya; siapa, kapan, dan alasannya tercatat di **Jejak Akses**, termasuk saat diekspor.

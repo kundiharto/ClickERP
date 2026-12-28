@@ -31,8 +31,11 @@ class HcmReminder(models.Model):
 
     @api.model
     def _receiver(self, employee, policy):
-        user = policy.reminder_user_id or employee.sudo().hr_responsible_id
-        return user if user and user.active and not user.share else self.env['res.users']
+        """Orang pertama yang benar-benar bisa membacanya. Akun yang tidak aktif dilewati, jadi pengingatnya tidak hilang."""
+        for user in (policy.reminder_user_id, employee.sudo().hr_responsible_id):
+            if policy._can_be_told(user):
+                return user
+        return policy._hr_managers()[:1]
 
     @api.model
     def _threshold(self, days_left, thresholds):
@@ -48,7 +51,10 @@ class HcmReminder(models.Model):
             return False
         open_one = record.sudo().activity_ids.filtered(lambda a: a.technical_usage == usage)[:1]
         if open_one:
-            open_one.write({'summary': summary, 'date_deadline': deadline})
+            vals = {'summary': summary, 'date_deadline': deadline}
+            if not self.env['hcm.policy']._can_be_told(open_one.user_id):
+                vals['user_id'] = user.id       # pengingat bawaan bisa terbit atas nama akun sistem
+            open_one.write(vals)
         else:
             record.sudo().activity_schedule('mail.mail_activity_data_todo', user_id=user.id, summary=summary, date_deadline=deadline, technical_usage=usage)
         return True

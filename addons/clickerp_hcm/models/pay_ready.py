@@ -254,7 +254,7 @@ class HcmPaySetup(models.TransientModel):
         if not MANAGER_GAPS & gaps.keys() or self.env.user.has_group(MANAGER):
             return False
         person, policy = self.employee_id.sudo(), self.env['hcm.policy']._for(self.company_id)
-        managers = self.env.ref(MANAGER).sudo().all_user_ids.filtered(lambda u: u.active and not u.share and not u._is_superuser() and self.company_id in u.company_ids).sorted('id')
+        managers = policy._hr_managers()
         user = ((policy.reminder_user_id | person.hr_responsible_id) & managers | managers)[:1]
         if user:
             person._hcm_pay_task(user)

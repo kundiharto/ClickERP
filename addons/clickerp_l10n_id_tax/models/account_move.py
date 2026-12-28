@@ -4,6 +4,9 @@ from odoo.exceptions import UserError, ValidationError
 from .res_partner import digits
 
 
+COLLECTOR_CODES = ('02', '03')     # Instansi pemerintah, pemungut lain
+
+
 class AccountMoveLine(models.Model):
     _inherit = 'account.move.line'
 
@@ -41,6 +44,27 @@ class AccountMove(models.Model):
     clickerp_credit_reason = fields.Char('Alasan Tidak Dikreditkan', copy=False)
     clickerp_withholding_ids = fields.One2many('clickerp.tax.withholding', 'move_id', 'Bukti Potong')
     clickerp_withholding_count = fields.Integer(compute='_compute_clickerp_withholding_count')
+    clickerp_collector_code = fields.Boolean('Kode Pemungut Belum Sesuai', compute='_compute_clickerp_collector_code')
+
+    @api.depends('move_type', 'state', 'l10n_id_kode_transaksi', 'invoice_line_ids.tax_ids')
+    def _compute_clickerp_collector_code(self):
+        """PPN-nya dipungut pelanggan, tetapi kode transaksinya bukan kode pemungut."""
+        for m in self:
+            kinds = m.invoice_line_ids.tax_ids.flatten_taxes_hierarchy().mapped('clickerp_ppn_kind')
+            m.clickerp_collector_code = m.move_type == 'out_invoice' and m.state != 'cancel' and 'collected' in kinds and m.l10n_id_kode_transaksi not in COLLECTOR_CODES
+
+    def action_set_collector_code(self):
+        """Betulkan kode di faktur ini, dan ingat di pelanggannya supaya faktur berikutnya langsung benar."""
+        self.ensure_one()
+        code = self.env.context.get('collector_code')
+        if code not in COLLECTOR_CODES:
+            raise UserError(self.env._('Pilih kode 02 atau 03.'))
+        if self.clickerp_fp_number or self.l10n_id_coretax_document:
+            raise UserError(self.env._('Faktur Pajaknya sudah dibuat dengan kode %s. Ganti dulu di Coretax, lalu terbitkan ulang fakturnya.', self.l10n_id_kode_transaksi or '-'))
+        self.l10n_id_kode_transaksi = code
+        customer = self.commercial_partner_id
+        if customer.l10n_id_kode_transaksi != code and customer.has_access('write'):
+            customer.l10n_id_kode_transaksi = code
 
     @api.depends('clickerp_withholding_ids.state')
     def _compute_clickerp_withholding_count(self):

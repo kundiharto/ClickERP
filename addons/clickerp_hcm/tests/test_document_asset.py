@@ -4,7 +4,7 @@ from freezegun import freeze_time
 from psycopg2 import IntegrityError
 
 from odoo.exceptions import AccessError, UserError
-from odoo.tests import tagged
+from odoo.tests import new_test_user, tagged
 from odoo.tools import mute_logger
 from odoo.tools.binary import BinaryBytes
 
@@ -56,6 +56,46 @@ class TestDocument(HcmCase):
         radar._cron_radar()
         self.assertFalse(document.activity_ids, 'yang sudah ditutup tidak dibuka lagi pada ambang yang sama')
         self.assertEqual(self.env['hcm.reminder'].search_count([('key', '=like', f'document:{document.id}:%')]), 2)
+
+    def _only_managers(self, users):
+        """Database yang sudah dipakai punya Manajer SDM lain."""
+        (self.policy._hr_managers() - users - self.env.user).active = False
+
+    def _contract_task(self):
+        self.env['hcm.reminder']._cron_radar()
+        return self.staff.activity_ids.filtered(lambda a: a.technical_usage == 'hr_expiring_contract')
+
+    def test_without_a_receiver_the_hr_manager_is_told(self):
+        """Data hasil impor tertulis atas nama akun sistem, yang tidak dibaca siapa pun. Pengingatnya tidak boleh hilang diam-diam."""
+        self._only_managers(self.hr_manager)
+        self.staff.write({'contract_date_end': self.today() + timedelta(days=20), 'hr_responsible_id': self.env.ref('base.user_root').id})
+        self.assertEqual(self._contract_task().user_id, self.hr_manager)
+        self.assertIn(self.hr_manager.name, self.policy.reminder_now)
+
+    def test_a_reminder_left_with_the_system_account_moves(self):
+        """Pengingat bawaan bisa lebih dulu terbit atas nama akun sistem; pemiliknya harus ikut dibetulkan."""
+        self._only_managers(self.hr_manager)
+        root = self.env.ref('base.user_root')
+        self.staff.write({'contract_date_end': self.today() + timedelta(days=20), 'hr_responsible_id': root.id})
+        self.staff.activity_schedule('mail.mail_activity_data_todo', user_id=root.id, summary='Bawaan', technical_usage='hr_expiring_contract')
+        task = self._contract_task()
+        self.assertEqual((len(task), task.user_id), (1, self.hr_manager))
+
+    def test_a_closed_account_is_skipped(self):
+        """Penerimanya sudah keluar: lanjut ke penanggung jawab, lalu ke Manajer SDM."""
+        self._only_managers(self.hr_manager)
+        self.staff.write({'contract_date_end': self.today() + timedelta(days=20), 'hr_responsible_id': self.hr_user.id})
+        self.policy.reminder_user_id = self.other_user
+        self.other_user.active = False
+        self.assertEqual(self._contract_task().user_id, self.hr_user)
+        self.assertNotIn(self.other_user.name, self.policy.reminder_now)
+
+    def test_the_hr_manager_comes_before_the_administrator(self):
+        admin = new_test_user(self.env, 'hcm_admin', groups='base.group_user,base.group_system,hr.group_hr_manager')
+        self._only_managers(admin | self.hr_manager)
+        self.assertEqual(self.policy._hr_managers()[:1], self.hr_manager)
+        self.policy.reminder_user_id = self.hr_user
+        self.assertIn(self.hr_user.name, self.policy.reminder_now)
 
     def test_own_threshold_per_type(self):
         self.env.ref('clickerp_hcm.doctype_certificate').reminder_days = '10'

@@ -8,6 +8,9 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Baru**
 
+- `08.16 WIB` · **Uang muka ke pemasok dipotong sekali klik.** Yang belum dipotong tampil di tagihan pemasok itu berikutnya. PPN dan PPh-nya tidak dihitung dua kali, dan sisanya tidak bisa dipotong berlebih. Uang muka dalam mata uang lain masih dipotong sendiri. [Panduan](docs/modul/keuangan.md#pencocokan-tagihan-vendor)
+- `08.16 WIB` · **Kode Faktur Pajak untuk pemungut PPN diperiksa di fakturnya.** Bila kodenya belum 02 atau 03, pilih salah satu dari kotak kuning. Kontaknya ikut diingat untuk faktur berikutnya. [Panduan](docs/pajak-indonesia.md)
+- `08.16 WIB` · **Pengingat kontrak tidak lagi hilang.** Bila penerimanya akun sistem atau sudah tidak aktif, pengingatnya sampai ke Manajer SDM. Kebijakan SDM menyebutkan siapa yang sekarang menerima. [Panduan](docs/modul/sdm.md#sdm-terpadu)
 - `07.11 WIB` · **Uang masuk bisa ditelusuri sampai ke banknya.** Impor mutasi menyimpan nomor rekening pengirim, referensi bank, tanggal valuta, dan baris aslinya. Riwayat Impor Mutasi mencatat setiap berkas beserta pengimpornya. Mutasi yang diimpor sebelumnya tidak punya data ini. [Panduan](docs/modul/keuangan.md#impor-mutasi-bank)
 - `07.11 WIB` · **Impor bersamaan tidak menggandakan mutasi.** Bila dua orang mengimpor berkas yang sama pada saat yang sama, hanya satu yang masuk. [Panduan](docs/modul/keuangan.md#impor-mutasi-bank)
 - `07.11 WIB` · **Persetujuan Pembayaran Batch berlaku untuk semua batch keluar.** Batch diperiksa saat divalidasi, dengan atau tanpa berkas bank, dan hanya terlihat di perusahaannya sendiri. [Panduan](docs/modul/keuangan.md#pembayaran-batch)
