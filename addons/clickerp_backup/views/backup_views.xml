@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_backup_run_list" model="ir.ui.view">
+        <field name="name">clickerp.backup.run.list</field>
+        <field name="model">clickerp.backup.run</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0" decoration-danger="state == 'failed'">
+                <field name="requested"/><field name="kind"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'" decoration-danger="state == 'failed'" decoration-info="state in ('requested', 'running')"/>
+                <field name="error"/><field name="size"/><field name="minutes"/><field name="file_count"/>
+                <field name="new_file_count" optional="hide"/><field name="table_count" optional="hide"/>
+                <field name="damaged_count" optional="hide"/><field name="missing_count" optional="hide"/>
+                <field name="second_place" optional="show"/><field name="name" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_backup_policy_form" model="ir.ui.view">
+        <field name="name">clickerp.backup.policy.form</field>
+        <field name="model">clickerp.backup.policy</field>
+        <field name="arch" type="xml">
+            <form string="Pencadangan" create="0" delete="0" duplicate="0">
+                <header>
+                    <button name="action_backup_now" string="Cadangkan Sekarang" type="object" class="btn-primary" invisible="busy"/>
+                    <button name="action_test_restore" string="Uji Pemulihan" type="object" invisible="busy or not last_backup"
+                            confirm="Cadangan terbaru dipulihkan ke database percobaan, lalu percobaannya dibuang. Data yang dipakai tidak tersentuh, tetapi server bisa melambat beberapa menit. Lanjutkan?"/>
+                </header>
+                <div role="alert" class="alert alert-info m-0" invisible="not busy">Sedang dikerjakan. Muat ulang halaman ini untuk melihat hasilnya.</div>
+                <div role="alert" class="alert alert-danger m-0" invisible="health not in ('never', 'late', 'service', 'off') or (busy and health == 'never')"><field name="health_note" nolabel="1" readonly="1"/></div>
+                <div role="alert" class="alert alert-warning m-0" invisible="health != 'warning'"><field name="health_note" nolabel="1" readonly="1"/></div>
+                <div role="alert" class="alert alert-info m-0" invisible="second_place != 'off' or health not in ('ok', 'warning')">Cadangannya baru ada di komputer server. Bila komputer itu rusak atau hilang, cadangannya ikut hilang. Cara memasang tempat kedua ada di petunjuk pemasangan, bagian Mencadangkan dan memulihkan.</div>
+                <sheet>
+                    <div class="oe_title"><h1><field name="health" readonly="1"/></h1></div>
+                    <group>
+                        <group string="Keadaan Sekarang">
+                            <field name="last_backup" placeholder="Belum ada"/><field name="last_size"/><field name="last_test" placeholder="Belum pernah"/>
+                            <field name="second_place"/><field name="free_space"/>
+                        </group>
+                        <group string="Jadwal">
+                            <field name="enabled"/>
+                            <field name="hour" widget="float_time" options="{'numeric': true}" invisible="not enabled"/>
+                            <field name="tz" invisible="not enabled"/>
+                            <field name="test_monthly" invisible="not enabled"/>
+                            <field name="warn_days" invisible="not enabled"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Berapa yang Disimpan"><field name="keep_daily"/><field name="keep_weekly"/><field name="keep_monthly"/></group>
+                        <group string="Yang Tidak Ikut Dicadangkan">
+                            <div colspan="2">Kunci sandi data pribadi dan rekening di berkas <strong>.env</strong> server. Tanpa kunci itu, data yang bersandi di cadangan tidak bisa dibaca. Simpan salinannya di tempat terpisah dari cadangannya.</div>
+                        </group>
+                    </group>
+                    <notebook><page string="Riwayat" name="runs"><field name="run_ids" readonly="1"/></page></notebook>
+                    <field name="busy" invisible="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_backup" model="ir.actions.act_window">
+        <field name="name">Pencadangan</field>
+        <field name="path">pencadangan</field>
+        <field name="res_model">clickerp.backup.policy</field>
+        <field name="view_mode">form</field>
+        <field name="res_id" ref="policy"/>
+    </record>
+    <menuitem id="menu_backup" name="Pencadangan" parent="base.menu_administration" action="action_backup" sequence="6" groups="base.group_system"/>
+</odoo>

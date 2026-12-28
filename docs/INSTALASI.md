@@ -65,32 +65,70 @@ Selain fungsi, ada tes yang menegakkan panduan pengguna, isian cepat, ikon modul
 
 ## Mencadangkan dan memulihkan
 
-Yang dicadangkan ada dua: database dan berkas lampiran. Jalankan keduanya berurutan, sebaiknya saat tidak ada yang bekerja. Simpan hasilnya juga di luar komputer server.
+Database dan lampirannya dicadangkan tiap malam oleh layanan `cadangan`. Nyalakan sekali, dan ia menyala lagi sendiri setelah Docker dijalankan ulang:
 
 ```bash
-T=$(date +%Y%m%d-%H%M)
-docker-compose exec -T db pg_dump -U odoo -Fc clickerp > clickerp-$T-db.dump
-docker-compose run --rm --no-deps -T --entrypoint tar web -C /var/lib/odoo -czf - . > clickerp-$T-berkas.tar.gz
+docker-compose up -d cadangan
 ```
 
-Periksa bahwa cadangannya terbaca. Angkanya harus lebih dari nol:
+Hasilnya ada di folder `ClickERP-Cadangan` di folder pengguna yang menjalankannya. Jadwal, berapa lama disimpan, riwayat, dan tombol **Cadangkan Sekarang** ada di **Pengaturan ▸ Pencadangan**.
+
+Setiap cadangan dibaca ulang dari awal sampai akhir sebelum dicatat berhasil. Sebulan sekali, cadangan terbaru dipulihkan ke database percobaan, isinya dicocokkan, lalu percobaannya dibuang.
+
+### Tempat kedua
+
+Cadangan di komputer yang sama hilang bersama komputernya. Tambahkan dua baris ini ke `.env`, dengan alamat folder Anda sendiri:
+
+```
+BACKUP_DIR=/alamat/folder/cadangan
+BACKUP_COPY_DIR=/alamat/disk/kedua
+```
+
+Beri tanda di folder kedua, lalu jalankan ulang layanannya. Tanpa tanda itu foldernya tidak ditulisi, supaya disk luar yang tercabut ketahuan:
 
 ```bash
-docker-compose exec -T db pg_restore -l < clickerp-$T-db.dump | grep -c "TABLE DATA"
-tar -tzf clickerp-$T-berkas.tar.gz | wc -l
+touch /alamat/disk/kedua/.clickerp-cadangan
+docker-compose up -d cadangan
 ```
 
-Uji pemulihannya ke database percobaan, **jangan ke database yang dipakai**. Baris terakhir mematikan email dan tugas terjadwal, supaya salinannya tidak mengirim apa pun:
+Folder itu harus bisa dibaca Docker. Di Mac dengan Colima, bawaannya hanya folder pengguna; disk luar perlu ditambahkan di pengaturan Colima.
+
+**Isi cadangannya tidak bersandi dan memuat gaji serta data pelanggan.** Simpan di disk yang bersandi, dan jangan di folder yang dibagikan.
+
+**Berkas `.env` tidak ikut dicadangkan.** Kunci `HCM_ENCRYPTION_KEY` dan `MONEY_ENCRYPTION_KEY` di dalamnya diperlukan untuk membaca data pribadi dan rekening yang bersandi. Simpan salinannya di tempat lain.
+
+### Memulihkan
+
+Lihat cadangan yang ada, lalu pakai namanya di perintah berikutnya:
 
 ```bash
-docker-compose exec -T db createdb -U odoo clickerp_coba
-docker-compose exec -T db pg_restore -U odoo --no-owner -d clickerp_coba < clickerp-$T-db.dump
-docker-compose exec -T db psql -U odoo -d clickerp_coba -c "update ir_cron set active=false" -c "update ir_mail_server set active=false"
+docker-compose exec cadangan sh /cadangkan.sh daftar
 ```
 
-Berkas lampirannya ada di folder `filestore/clickerp` di dalam arsipnya. Untuk membuka database percobaan lengkap dengan lampirannya, salin folder itu menjadi `filestore/clickerp_coba`.
+Pulihkan ke database percobaan dulu, **jangan ke database yang dipakai**. Baris terakhir mematikan email dan tugas terjadwal, supaya salinannya tidak mengirim apa pun:
 
-Aplikasi tidak mencadangkan dirinya sendiri. Jadwalkan perintah pertama di komputer servernya.
+```bash
+N=clickerp-20261228-0100
+docker-compose exec db createdb -U odoo clickerp_coba
+docker-compose exec cadangan pg_restore --no-owner -d clickerp_coba /cadangan/harian/$N.dump
+docker-compose exec db psql -U odoo -d clickerp_coba -c "update ir_cron set active=false" -c "update ir_mail_server set active=false"
+```
+
+Lampirannya ada di folder `berkas` di tempat cadangan. Salin isinya ke folder `filestore/clickerp_coba` di volume `clickerp-data`:
+
+```bash
+docker-compose run --rm --no-deps -T -v "$HOME/ClickERP-Cadangan/berkas:/berkas:ro" --user root --entrypoint sh web \
+  -c 'mkdir -p /var/lib/odoo/filestore/clickerp_coba && cp -r /berkas/. /var/lib/odoo/filestore/clickerp_coba/ && chown -R odoo /var/lib/odoo/filestore/clickerp_coba'
+```
+
+### Tanpa aplikasi
+
+Bila aplikasinya tidak bisa dibuka, cadangan tetap bisa dibuat dan diuji dari komputer server:
+
+```bash
+docker-compose exec cadangan sh /cadangkan.sh sekali
+docker-compose exec cadangan sh /cadangkan.sh uji
+```
 
 ## Memperbarui inti
 
@@ -98,4 +136,4 @@ Inti ERP adalah Odoo 20.0 Community dan tidak disunting langsung; semua perubaha
 
 ## Menuju produksi
 
-Siapkan konfigurasi tersendiri: proxy HTTPS, pencadangan terjadwal beserta uji pemulihannya, dan server tanpa mode `--dev`.
+Siapkan konfigurasi tersendiri: proxy HTTPS, tempat kedua untuk cadangan, dan server tanpa mode `--dev`.

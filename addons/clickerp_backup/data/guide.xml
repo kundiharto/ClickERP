@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Panduan pengguna (standar: docs/STANDAR_PANDUAN_PENGGUNA.md) -->
+    <record id="guide_backup_run_failed" model="clickerp.guide.rule">
+        <field name="code">guide_backup_run_failed</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.backup.run')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'failed')]</field>
+        <field name="level">warning</field>
+        <field name="title">Yang ini gagal</field>
+        <field name="body">Sebabnya tertulis di Keterangan. Pencadangan yang gagal dicoba lagi sejam kemudian.</field>
+        <field name="steps">Betulkan sebabnya, lalu klik “Cadangkan Sekarang” di Pengaturan ▸ Pencadangan.</field>
+    </record>
+    <record id="guide_backup_run_done" model="clickerp.guide.rule">
+        <field name="code">guide_backup_run_done</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.backup.run')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'done')]</field>
+        <field name="level">success</field>
+        <field name="title">Berhasil</field>
+        <field name="body">Hasilnya sudah dibaca ulang dari awal sampai akhir sebelum dicatat berhasil.</field>
+    </record>
+</odoo>

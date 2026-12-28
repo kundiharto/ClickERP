@@ -16,38 +16,48 @@ Data enam bulan harus dimasukkan ulang dari kertas dan ingatan.
 
 ## 3. Latihan Langsung di Data Sandbox 2026
 
-Tidak ada tombolnya di aplikasi. Latihannya adalah langkah 5: pulihkan cadangan terakhir ke database percobaan, **bukan** ke database yang dipakai.
+1. Buka **Pengaturan ▸ Pencadangan**. Baca keadaannya, cadangan terakhir, dan sisa ruang disknya.
+2. Buka tab **Riwayat**, lalu cari baris **Uji pemulihan** yang terakhir. Cukup dibaca.
 
 ## 4. Langkah Penyelesaian & Titik Estafet
 
-1. Tanyakan ke pimpinan: berapa jam data yang boleh hilang? Untuk kebanyakan perusahaan, satu malam sekali sudah cukup.
-2. **Cadangkan dua hal sekaligus:** database dan berkas lampirannya. Salah satunya saja tidak cukup. Perintahnya ada di petunjuk pemasangan, bagian **Mencadangkan dan memulihkan**.
-3. Jadwalkan tiap malam, dengan nama yang memuat tanggal dan jam.
-4. Salin ke tempat kedua yang terpisah, misalnya disk luar yang dicabut atau penyimpanan awan milik perusahaan. Kunci dengan kata sandi, karena isinya termasuk gaji.
-5. **Sebulan sekali, coba pulihkan** ke database percobaan. Buka, lalu cocokkan jumlah faktur dan nilai stoknya. Catat berapa lama pemulihannya.
-6. Hapus yang sudah lama dengan pola tetap, misalnya simpan tujuh harian, empat mingguan, dan dua belas bulanan. Periksa sisa ruang disknya.
-7. Simpan petunjuk pemulihan di luar server, dan pastikan orang kedua bisa menjalankannya.
+**Sehari-hari tidak ada yang perlu dikerjakan.** Bila cadangannya terlambat atau gagal, administrator melihat kartunya di Insights. Klik kartu itu, lalu baca sebabnya.
 
-> **Estafet ke pimpinan:** laporkan tiap bulan: tanggal cadangan terakhir, tanggal uji pemulihan, dan lamanya.
+**Sekali saja, saat memulai:**
+
+- Tanyakan ke pimpinan berapa jam data yang boleh hilang. Untuk kebanyakan perusahaan, satu malam sekali sudah cukup.
+- Atur jam dan berapa cadangan yang disimpan di **Pengaturan ▸ Pencadangan**, lalu klik **Cadangkan Sekarang**.
+- Pasang **tempat kedua** di luar komputer server. Caranya ada di petunjuk pemasangan, bagian **Mencadangkan dan memulihkan**.
+- Simpan salinan kunci sandi di berkas `.env` terpisah dari cadangannya.
+
+**Sebelum pekerjaan besar,** misalnya impor ribuan data atau pembaruan aplikasi, klik **Cadangkan Sekarang** dan tunggu hasilnya.
+
+> **Estafet ke orang kedua:** minta satu rekan memulihkan cadangan ke database percobaan dengan mengikuti petunjuknya, tanpa dibantu. Catat berapa lama.
+
+> **Estafet ke pimpinan:** laporkan tiap bulan: cadangan terakhir, uji pemulihan terakhir, dan keadaan tempat kedua. Ketiganya ada di satu layar.
 
 ## 5. Aturan & Guardrail di Balik Layar
 
-- **Aplikasi tidak mencadangkan dirinya sendiri.** Bila belum dijadwalkan, berarti belum ada.
-- **Cadangan yang belum pernah dipulihkan belum bisa dipercaya.**
-- **Database percobaan bisa mengirim email sungguhan.** Matikan server email dan tugas terjadwalnya sebelum dibuka.
-- **Kunci sandi data pribadi disimpan terpisah.** Tanpa kunci itu, data pribadi di cadangan tidak bisa dibaca.
+- **Cadangan baru dicatat berhasil setelah dibaca ulang seluruhnya.** Yang setengah jadi tidak pernah masuk daftar.
+- **Uji pemulihan tidak menyentuh data yang dipakai.** Cadangannya dibuka di database percobaan, jumlah isinya dicocokkan, lalu percobaannya dibuang.
+- **Lampiran disimpan sekali saja,** jadi cadangan harian tidak menggandakan foto dan PDF yang sama.
+- **Yang lama dihapus sendiri** menurut jumlah harian, mingguan, dan bulanan. Semua yang dua hari terakhir selalu disimpan. Cadangan yang Anda buat sendiri di folder yang sama tidak disentuh.
+- **Disk luar yang tercabut dilaporkan,** bukan diam-diam ditulis ke komputer yang sama.
+- **Isi cadangannya tidak bersandi.** Simpan di disk yang bersandi, karena isinya termasuk gaji.
 
 ## 6. Jebakan Umum & Rencana Darurat (Fallback)
 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
-| Disknya penuh, dan cadangannya berhenti diam-diam | Yang lama tidak dihapus | Terapkan langkah 6, dan minta pemberitahuan bila gagal |
-| Lampirannya hilang setelah dipulihkan | Hanya databasenya yang dicadangkan | Cadangkan keduanya pada waktu yang sama |
+| Keadaannya **Layanan tidak berjalan** | Layanannya belum dinyalakan, atau Docker baru dipasang ulang | Jalankan `docker-compose up -d cadangan` di komputer server |
+| Gagal karena ruang disk | Disknya hampir penuh | Kosongkan disknya, atau kurangi jumlah yang disimpan. Pencadangan dicoba lagi sejam kemudian |
+| Tempat kedua **Tidak tersambung** | Disk luarnya tercabut, atau tandanya belum dibuat | Sambungkan, lalu klik **Cadangkan Sekarang** |
+| Ada **Lampiran Rusak** | Berkasnya rusak di disk server | Cari di cadangan lama, dan periksa kesehatan disknya |
 | Data terhapus tidak sengaja, tetapi servernya baik | Hanya satu dokumen | Pulihkan ke database percobaan, lalu salin yang hilang saja |
-| Orang yang tahu caranya sedang cuti | Hanya satu orang | Kerjakan langkah 7 |
+| Aplikasinya tidak bisa dibuka | Server bermasalah | Cadangan tetap bisa dibuat dan diuji dari komputer server. Lihat bagian **Tanpa aplikasi** di petunjuk pemasangan |
 
 ## 7. Checklist Selesai dengan Benar
 
-- [ ] Cadangan tadi malam ada di dua tempat.
-- [ ] Uji pemulihan terakhir kurang dari sebulan yang lalu.
-- [ ] Ada dua orang yang bisa memulihkannya.
+- [ ] Keadaannya **Berjalan baik**.
+- [ ] Tempat kedua **Tersimpan**, dan letaknya bukan di komputer server.
+- [ ] Ada dua orang yang pernah memulihkannya sendiri.

@@ -8,6 +8,9 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Baru**
 
+- `14.27 WIB` · **Data dicadangkan sendiri tiap malam.** Database dan lampirannya dibaca ulang seluruhnya sebelum dicatat berhasil, dan yang lama dirapikan. Layanannya dinyalakan sekali di komputer server. [Panduan](docs/modul/fondasi.md#pencadangan)
+- `14.27 WIB` · **Pemulihannya diuji tiap bulan.** Cadangan terbaru dibuka di database percobaan, isinya dicocokkan, lalu percobaannya dibuang. [Panduan](docs/modul/fondasi.md#pencadangan)
+- `14.27 WIB` · **Administrator diperingatkan bila cadangannya terlewat.** Kartunya muncul di Insights beserta sebabnya. Tempat kedua di luar komputer server tetap dipasang sendiri. [Panduan](docs/INSTALASI.md#tempat-kedua)
 - `13.36 WIB` · **Kas kecil dicatat di satu layar.** Isi keperluan, jumlah, dan foto bonnya; jurnalnya dibuat sendiri dan saldonya langsung berubah. Isi ulangnya ditawarkan sebagai pasangan saat penarikannya muncul di mutasi bank. [Panduan](docs/modul/keuangan.md#kas-kecil)
 - `13.36 WIB` · **Laci kas dihitung, dan selisihnya diputuskan orang lain.** Bila tidak ada Manajer Keuangan lain, yang menghitung memutuskannya sendiri. Batas selisih dan penyetujunya bisa diatur. [Panduan](docs/modul/keuangan.md#kas-kecil)
 - `13.36 WIB` · **Bayar tunai langsung mengurangi kas.** Berlaku untuk pembayaran baru dengan jurnal kas, dan bisa dimatikan di **Atur Laci**. [Panduan](docs/modul/keuangan.md#kas-kecil)

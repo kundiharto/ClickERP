@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="policy" model="clickerp.backup.policy"/>
+    <record id="cron_backup" model="ir.cron">
+        <field name="name">Pencadangan: minta yang sudah waktunya</field>
+        <field name="model_id" ref="model_clickerp_backup_policy"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_backup()</field>
+        <field name="interval_number">10</field>
+        <field name="interval_type">minutes</field>
+    </record>
+</odoo>

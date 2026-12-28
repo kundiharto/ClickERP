@@ -231,6 +231,7 @@ PAUSED = ('task_late', 'task_unowned', 'task_blocked')
 
 # Nama dan bidang aturan bawaan program. Kode yang tidak ada di sini tetap terdaftar dengan nama dari kodenya.
 CODE_RULES = {
+    'backup_attention': ('Pencadangan data tidak aman', 'system'),
     'purchase_approval': ('Pembelian menunggu persetujuan', 'purchase'), 'invoices_overdue': ('Faktur lewat jatuh tempo', 'finance'), 'bills_due_soon': ('Tagihan segera jatuh tempo', 'finance'), 'slow_stock': ('Stok lambat bergerak', 'operation'),
     'stale_quotations': ('Penawaran belum dijawab', 'sales'), 'stale_leads': ('Prospek belum disentuh', 'sales'), 'anomalies_open': ('Temuan janggal belum diperiksa', 'finance'), 'cashflow_risk': ('Risiko arus kas', 'finance'),
     'stockout_risk': ('Risiko kehabisan stok', 'operation'), 'payment_risk': ('Risiko pembayaran pelanggan', 'finance'), 'agent_plans_waiting': ('Usulan AI menunggu keputusan', 'system'), 'subs_exception': ('Langganan bermasalah', 'sales'),

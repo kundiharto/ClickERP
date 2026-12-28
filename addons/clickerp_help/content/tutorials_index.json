@@ -260,6 +260,9 @@
     "url": "https://kundiharto.github.io/ClickERP/aplikasi/persetujuan/"
    }
   },
+  "clickerp_backup": {
+   "name": "Pencadangan"
+  },
   "clickerp_bank_import": {
    "name": "Impor Mutasi Bank",
    "chapter": {
@@ -8747,7 +8750,7 @@
      "FRIC-IMP-01"
     ]
    },
-   "searchable_text": "itm l2 09 memasukkan data awal dari excel tanpa membuat ganda seribu kontak diunggah sekaligus dan ternyata kolom telepon emailnya tertukar produk karyawan masuk setelah diuji dengan sedikit baris lebih dulu it digital markom admin sales cs finance ar ap tax hr ga impor migrasi csv unggah saldo penjualan base clickerp partner dedupe anti duplikat 4 lapis lookup maps dikerjakan oleh administrator dibantu pemilik datanya keuangan atau sdm dipakai saat mulai memakai aplikasi menerima daftar sistem lain yang harus sudah ada file dibersihkan cadangan hasil akhir lengkap salinan pelanggan lama langsung setengahnya di kini setiap besar tercatat dua tiga kali membereskannya butuh berminggu minggu 1 buka klik ikon roda gigi lalu template untuk mengunduh contohnya 2 isi karangan tes tidak menyimpan apa pun keluar selesai minta server mencadangkan lihat pencadangan help l4 04 unduh layar salin anda ke kolomnya satu 3 bersihkan hapus kembar samakan penulisan nama pastikan nomor serta npwp berubah menjadi angka seperti 8 12e 11 estafet mereka memeriksa puluh acak sebelum sepuluh cocokkan tiap 5 bila pesan merah kesepuluh periksa per 6 baru sisanya paling banyak sekitar sekali jalan 7 urutannya harga dimasukkan bersama akuntan l3 gabungkan masih hanya mendapat hak ekspor juga sebaiknya lewat orang supaya mengunggah sama mirip ditahan sampai alasannya memang berbeda semuanya jelas keliru misalnya berisi huruf tetap diterima karena itu memperbarui beserta id nya terjadi penyebab dilakukan menyebut nilai ditemukan kategori provinsinya belum buat penulisannya nol depan hilang mengubahnya ubah teks mengetik semua hentikan pulihkan transaksi produknya ribuan satuan jumlah diperiksa pemiliknya disimpan tanggalnya"
+   "searchable_text": "itm l2 09 memasukkan data awal dari excel tanpa membuat ganda seribu kontak diunggah sekaligus dan ternyata kolom telepon emailnya tertukar produk karyawan masuk setelah diuji dengan sedikit baris lebih dulu it digital markom admin sales cs finance ar ap tax hr ga impor migrasi csv unggah saldo penjualan base clickerp partner dedupe anti duplikat 4 lapis lookup maps dikerjakan oleh administrator dibantu pemilik datanya keuangan atau sdm dipakai saat mulai memakai aplikasi menerima daftar sistem lain yang harus sudah ada file dibersihkan cadangan hasil akhir lengkap salinan pelanggan lama langsung setengahnya di kini setiap besar tercatat dua tiga kali membereskannya butuh berminggu minggu 1 buka klik ikon roda gigi lalu template untuk mengunduh contohnya 2 isi karangan tes tidak menyimpan apa pun keluar selesai cadangkan sekarang pengaturan pencadangan tunggu sampai berhasil lihat help l4 04 unduh layar salin anda ke kolomnya satu 3 bersihkan hapus kembar samakan penulisan nama pastikan nomor serta npwp berubah menjadi angka seperti 8 12e 11 estafet minta mereka memeriksa puluh acak sebelum sepuluh cocokkan tiap 5 bila pesan merah kesepuluh periksa per 6 baru sisanya paling banyak sekitar sekali jalan 7 urutannya harga dimasukkan bersama akuntan l3 gabungkan masih hanya mendapat hak ekspor juga sebaiknya lewat orang supaya mengunggah sama mirip ditahan alasannya memang berbeda semuanya jelas keliru misalnya berisi huruf tetap diterima karena itu memperbarui beserta id nya terjadi penyebab dilakukan menyebut nilai ditemukan kategori provinsinya belum buat penulisannya nol depan hilang mengubahnya ubah teks mengetik semua hentikan pulihkan transaksi produknya ribuan satuan jumlah diperiksa pemiliknya disimpan tanggalnya"
   },
   {
    "id": "ITM-L3-01",
@@ -9815,7 +9818,7 @@
   {
    "id": "ITM-L4-04",
    "title": "Mencadangkan data dan membuktikan cadangannya bisa dipulihkan",
-   "summary": "Cadangan otomatis tiap malam, satu salinan di luar kantor, dan satu kali uji pemulihan tiap bulan.",
+   "summary": "Cadangan dan uji pemulihannya berjalan sendiri. Tugas Anda memastikan salinan keduanya ada, dan ada orang yang bisa memulihkan.",
    "problem": "Cadangannya ada di komputer yang sama, dan hilang bersama komputernya.",
    "primary_role": "it-markom",
    "related_roles": [
@@ -9826,7 +9829,7 @@
    "level": "L4",
    "category": "control_strategy",
    "modules": [
-    "base"
+    "clickerp_backup"
    ],
    "tags": [
     "cadangan",
@@ -9848,28 +9851,28 @@
    "sandbox_anchor": null,
    "last_verified_at": "2026-12-28",
    "menu_paths": [
-    "Pengaturan ▸ Pengaturan Umum"
+    "Pengaturan ▸ Pencadangan"
    ],
    "deep_links": [
     {
-     "label": "Buka Pengaturan Umum",
-     "url": "/odoo/settings",
+     "label": "Buka Pencadangan",
+     "url": "/odoo/pencadangan",
      "required_permissions": [
       "base.group_system"
      ],
-     "menu_xmlid": "base_setup.menu_config",
-     "action_xmlid": "base_setup.action_general_configuration"
+     "menu_xmlid": "clickerp_backup.menu_backup",
+     "action_xmlid": "clickerp_backup.action_backup"
     }
    ],
    "friction": {
-    "friction_level": "moderate",
-    "current_step_count": 7,
-    "automation_potential": "partial",
+    "friction_level": "smooth",
+    "current_step_count": 1,
+    "automation_potential": "full_with_permission",
     "friction_refs": [
      "FRIC-BAK-01"
     ]
    },
-   "searchable_text": "itm l4 04 mencadangkan data dan membuktikan cadangannya bisa dipulihkan ada di komputer yang sama hilang bersama komputernya cadangan otomatis tiap malam satu salinan luar kantor kali uji pemulihan bulan it digital markom manajer direksi finance ar ap tax backup restore bencana server rusak pengaturan umum base dikerjakan oleh pengelola dibantu pimpinan menentukan berapa jam boleh dipakai saat sejak hari pertama lalu setiap harus sudah tempat penyimpanan kedua hasil akhir dikembalikan dalam hitungan itu pernah dibuktikan jumat folder sebelah enam dimasukkan ulang dari kertas ingatan tidak tombolnya aplikasi latihannya adalah langkah 5 pulihkan terakhir ke database percobaan bukan 1 tanyakan untuk kebanyakan perusahaan sekali cukup 2 cadangkan dua hal sekaligus berkas lampirannya salah satunya saja perintahnya petunjuk pemasangan bagian memulihkan 3 jadwalkan dengan nama memuat tanggal 4 salin terpisah misalnya disk dicabut atau awan milik kunci kata sandi karena isinya termasuk gaji sebulan coba buka cocokkan jumlah faktur nilai stoknya catat lama pemulihannya 6 hapus pola tetap simpan tujuh harian empat mingguan belas bulanan periksa sisa ruang disknya 7 pastikan orang menjalankannya estafet laporkan lamanya dirinya sendiri bila belum dijadwalkan berarti dipercaya mengirim email sungguhan matikan tugas terjadwalnya sebelum dibuka pribadi disimpan tanpa dibaca terjadi penyebab dilakukan penuh berhenti diam dihapus terapkan minta pemberitahuan gagal setelah hanya databasenya dicadangkan keduanya pada waktu terhapus sengaja tetapi servernya baik dokumen tahu caranya sedang cuti kerjakan tadi kurang memulihkannya"
+   "searchable_text": "itm l4 04 mencadangkan data dan membuktikan cadangannya bisa dipulihkan ada di komputer yang sama hilang bersama komputernya cadangan uji pemulihannya berjalan sendiri tugas anda memastikan salinan keduanya orang memulihkan it digital markom manajer direksi finance ar ap tax backup pemulihan restore bencana server rusak pengaturan pencadangan clickerp dikerjakan oleh pengelola dibantu pimpinan menentukan berapa jam boleh dipakai saat sejak hari pertama lalu setiap malam harus sudah tempat penyimpanan kedua luar hasil akhir dikembalikan dalam hitungan itu pernah dibuktikan jumat folder sebelah enam bulan dimasukkan ulang dari kertas ingatan 1 buka baca keadaannya terakhir sisa ruang disknya 2 tab riwayat cari baris cukup dibaca sehari tidak perlu bila terlambat atau gagal administrator melihat kartunya insights klik kartu sebabnya sekali saja memulai tanyakan ke untuk kebanyakan perusahaan satu atur disimpan cadangkan sekarang pasang caranya petunjuk pemasangan bagian simpan kunci sandi berkas env terpisah sebelum pekerjaan besar misalnya impor ribuan pembaruan aplikasi tunggu hasilnya estafet minta rekan database percobaan dengan mengikuti petunjuknya tanpa catat lama laporkan tiap keadaan ketiganya layar baru dicatat berhasil setelah seluruhnya setengah jadi masuk daftar menyentuh dibuka jumlah isinya dicocokkan percobaannya dibuang lampiran harian menggandakan foto pdf dihapus menurut mingguan bulanan semua dua selalu buat disentuh disk tercabut dilaporkan bukan diam ditulis isi bersandi karena termasuk gaji terjadi penyebab dilakukan layanan layanannya belum dinyalakan docker dipasang jalankan compose up d hampir penuh kosongkan kurangi dicoba lagi sejam kemudian tersambung luarnya tandanya dibuat sambungkan berkasnya periksa kesehatan terhapus sengaja tetapi servernya baik hanya dokumen pulihkan salin aplikasinya bermasalah tetap diuji lihat tersimpan letaknya memulihkannya"
   },
   {
    "id": "HRG-L1-01",
@@ -15533,6 +15536,9 @@
    "MGT-L1-01",
    "SLB-L1-03"
   ],
+  "/odoo/pencadangan": [
+   "ITM-L4-04"
+  ],
   "/odoo/physical-inventory": [
    "E2E-L4-01",
    "GDG-L4-01"
@@ -15592,9 +15598,6 @@
    "SLB-L3-01",
    "SLB-L4-01",
    "SLP-L3-02"
-  ],
-  "/odoo/settings": [
-   "ITM-L4-04"
   ],
   "/odoo/time-off-approval": [
    "HRG-L1-02",
@@ -15872,6 +15875,7 @@
   "/odoo/manufacturing": "mrp.production",
   "/odoo/orders": "sale.order",
   "/odoo/pekerjaan-saya": "clickerp_my_work",
+  "/odoo/pencadangan": "clickerp.backup.policy",
   "/odoo/physical-inventory": "stock.quant",
   "/odoo/pricelists": "product.pricelist",
   "/odoo/products": "product.template",
@@ -15883,7 +15887,6 @@
   "/odoo/repairs": "repair.order",
   "/odoo/ringkasan": "clickerp_dashboard",
   "/odoo/sales": "sale.order",
-  "/odoo/settings": "res.config.settings",
   "/odoo/time-off-approval": "hr.leave",
   "/odoo/time-off-overview": "hr.leave.report.calendar",
   "/odoo/unbuild-orders": "mrp.unbuild",

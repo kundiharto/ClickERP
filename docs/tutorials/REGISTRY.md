@@ -187,7 +187,7 @@ Sumber daftar kasus untuk Pusat Panduan. Satu baris satu kasus; isi lengkapnya d
 | `ITM-L4-01` | Promo WhatsApp: uji coba, persetujuan orang kedua, lalu kirim | SLB, MGT | control_strategy | `clickerp_wa_marketing`, `clickerp_marketing_automation` | `clickerp_marketing_automation.menu_ma_campaign`, `clickerp_wa_marketing.menu_wa_approval`, `clickerp_wa_marketing.menu_wa_auto_control` | active | verified | admin_only | Salah kirim promo ke ribuan kontak bisa membuat nomor diblokir dan pelanggan kesal. |
 | `ITM-L4-02` | Memeriksa perubahan data yang diusulkan asisten AI | MGT | control_strategy | `clickerp_ai`, `clickerp_ai_native` | `clickerp_ai.menu_ai_log`, `clickerp_ai.menu_ai_actions`, `clickerp_ai.menu_ai_settings` | active | verified | admin_only | Manajemen bertanya data apa yang pernah diubah lewat AI dan siapa yang menyetujuinya. |
 | `ITM-L4-03` | Lihat halaman web mana yang berujung permintaan | MGT, SLB | control_strategy | `website`, `link_tracker`, `crm`, `clickerp_website_crm` | `website.website_visitor_menu`, `crm.menu_crm_opportunities` | partial | verified | role_restricted | Tim konten tidak tahu artikel mana yang benar-benar mendatangkan permintaan dari mesin pencari. |
-| `ITM-L4-04` | Mencadangkan data dan membuktikan cadangannya bisa dipulihkan | MGT, FIN | control_strategy | `base` | `base_setup.menu_config` | active | verified | admin_only | Cadangannya ada di komputer yang sama, dan hilang bersama komputernya. |
+| `ITM-L4-04` | Mencadangkan data dan membuktikan cadangannya bisa dipulihkan | MGT, FIN | control_strategy | `clickerp_backup` | `clickerp_backup.menu_backup` | active | verified | admin_only | Cadangannya ada di komputer yang sama, dan hilang bersama komputernya. |
 
 ## HR & GA
 

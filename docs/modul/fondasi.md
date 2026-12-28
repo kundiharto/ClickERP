@@ -14,6 +14,7 @@ Bagian yang dipakai bersama oleh seluruh aplikasi. Asisten AI dibahas di [Penyed
 | [Isian cepat](#isian-cepat) | Mengurangi ketikan: tempel, seret, atau terapkan preset. |
 | [Peran dan integrasi](#peran-dan-integrasi) | Satu peran mengaktifkan seluruh hak yang dibutuhkan suatu jabatan. |
 | [Pustaka sandi](#pustaka-sandi) | Sandi data pribadi yang dipakai bersama modul lain. |
+| [Pencadangan](#pencadangan) | Mencadangkan data tiap malam, menguji pemulihannya, dan memperingatkan bila terlewat. |
 | [Merek dan tema](#merek-dan-tema) | Identitas dan tampilan ClickERP (`clickerp_brand` dan `clickerp_theme`). |
 
 ## Rekomendasi proaktif
@@ -184,6 +185,24 @@ Isinya ditulis di [docs/tutorials](../tutorials/README.md).
 
 - **Kunci setiap bidang berbeda:** `HCM_ENCRYPTION_KEY` untuk data karyawan dan `MONEY_ENCRYPTION_KEY` untuk data pelanggan di portal. Keduanya diisi di `.env`, tidak pernah di database.
 - **Mengganti kunci:** tulis kunci baru di depan, misalnya `v2:…,v1:…`. Data baru memakai kunci pertama, dan data lama tetap terbaca selama kunci lamanya masih ada di belakangnya.
+
+## Pencadangan
+
+`clickerp_backup` — Data dicadangkan tiap malam dan dibuktikan bisa dipulihkan, tanpa ada yang harus mengingatnya.
+
+**Letak:** Pengaturan ▸ Pencadangan (administrator)
+
+**Yang berjalan sendiri**
+
+- Database dan lampirannya dicadangkan pada jam yang diatur. Bila servernya mati pada jam itu, pencadangannya menyusul.
+- Setiap cadangan dibaca ulang seluruhnya sebelum dicatat berhasil.
+- Sebulan sekali, cadangan terbaru dipulihkan ke database percobaan dan jumlah isinya dicocokkan.
+- Yang lama dirapikan: bawaannya tujuh harian, empat mingguan, dan enam bulanan. Semua cadangan dua hari terakhir selalu disimpan, termasuk yang Anda buat sendiri sebelum pekerjaan besar.
+- Administrator mendapat kartu di Insights bila cadangannya terlambat, gagal, atau layanannya tidak berjalan.
+
+**Yang tetap Anda kerjakan:** memasang tempat kedua di luar komputer server, dan menyimpan salinan kunci sandi di `.env`. Caranya di [petunjuk pemasangan](../INSTALASI.md#mencadangkan-dan-memulihkan).
+
+**Batasannya:** isi cadangannya tidak bersandi. Kartu peringatannya hanya terlihat di dalam aplikasi, jadi server yang mati total tidak bisa memberi tahu siapa pun.
 
 ## Merek dan tema
 

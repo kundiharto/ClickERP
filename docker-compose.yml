@@ -39,6 +39,24 @@ services:
     volumes:
       - clickerp-data:/var/lib/odoo
       - ./addons:/mnt/clickerp-addons
+  # Pencadangan harian. Jadwalnya diatur di Pengaturan ▸ Pencadangan; petunjuknya di docs/INSTALASI.md#mencadangkan-dan-memulihkan.
+  cadangan:
+    image: postgres:16-alpine          # harus sama dengan versi databasenya
+    depends_on: [db]
+    restart: unless-stopped
+    cpus: 1
+    environment:
+      PGHOST: db
+      PGUSER: odoo
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      BACKUP_SECOND: ${BACKUP_COPY_DIR:+/kedua}
+    volumes:
+      - clickerp-data:/data:ro
+      - ./tools/cadangkan.sh:/cadangkan.sh:ro
+      - ${BACKUP_DIR:-${HOME}/ClickERP-Cadangan}:/cadangan
+      - ${BACKUP_COPY_DIR:-/dev/null}:/kedua
+    entrypoint: ["sh", "/cadangkan.sh"]
+    command: ["layani"]
 volumes:
   clickerp-db:
   clickerp-data:

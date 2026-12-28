@@ -21,7 +21,7 @@ Kini setiap pelanggan besar tercatat dua atau tiga kali, dan membereskannya butu
 
 ## 4. Langkah Penyelesaian & Titik Estafet
 
-1. **Minta administrator server mencadangkan datanya dulu.** Lihat [pencadangan](/help/ITM-L4-04).
+1. **Cadangkan datanya dulu:** klik **Cadangkan Sekarang** di **Pengaturan ▸ Pencadangan**, lalu tunggu sampai berhasil. Lihat [pencadangan](/help/ITM-L4-04).
 2. Unduh contohnya dari layar **Impor**. Salin data Anda ke kolomnya, satu baris satu data.
 3. **Bersihkan di Excel:** hapus baris kembar, samakan penulisan nama, dan pastikan nomor telepon serta NPWP tidak berubah menjadi angka seperti 8,12E+11.
 

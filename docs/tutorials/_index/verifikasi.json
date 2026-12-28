@@ -5544,7 +5544,7 @@
   },
   "files": {
    "addons/clickerp_planning/models/planning.py": "28ce0ee704e657ba",
-   "addons/clickerp_roles/models/insight_setup.py": "e3366eb949a30d50"
+   "addons/clickerp_roles/models/insight_setup.py": "0a480f8f76d9bbae"
   }
  },
  "HRG-L1-03": {
@@ -9235,7 +9235,7 @@
    }
   },
   "files": {
-   "addons/clickerp_roles/__manifest__.py": "47140f7cdc34fcc8"
+   "addons/clickerp_roles/__manifest__.py": "20e2a12cfe2e0dcd"
   }
  },
  "ITM-L3-06": {
@@ -9340,7 +9340,7 @@
    }
   },
   "files": {
-   "docs/INSTALASI.md": "ef513ec432fb1559"
+   "docs/INSTALASI.md": "da7b32721607eba6"
   }
  },
  "ITM-L4-01": {
@@ -10057,9 +10057,9 @@
  "ITM-L4-04": {
   "verified_at": "2026-12-28",
   "screens": {
-   "base_setup.menu_config": {
-    "menu_path": "Pengaturan ▸ Pengaturan Umum",
-    "route_url": "/odoo/settings",
+   "clickerp_backup.menu_backup": {
+    "menu_path": "Pengaturan ▸ Pencadangan",
+    "route_url": "/odoo/pencadangan",
     "required_permissions": [
      "base.group_system"
     ],
@@ -10068,12 +10068,15 @@
     ],
     "implementation_status": "active",
     "key_actions": [
-     "Baru"
+     "Baru",
+     "Cadangkan Sekarang",
+     "Uji Pemulihan"
     ]
    }
   },
   "files": {
-   "docs/INSTALASI.md": "ef513ec432fb1559"
+   "addons/clickerp_backup/models/backup.py": "a266954d5b6e05f9",
+   "docs/INSTALASI.md": "da7b32721607eba6"
   }
  },
  "MGT-L1-01": {
@@ -11292,7 +11295,7 @@
   },
   "files": {
    "addons/clickerp_account_reports/__manifest__.py": "2f1fe67694fbd7e1",
-   "addons/clickerp_roles/__manifest__.py": "47140f7cdc34fcc8"
+   "addons/clickerp_roles/__manifest__.py": "20e2a12cfe2e0dcd"
   }
  },
  "PRD-L1-01": {
@@ -11892,7 +11895,7 @@
   },
   "files": {
    "addons/clickerp_insights/static/src/workspace/workspace.js": "3abad4e96cc49b03",
-   "addons/clickerp_roles/models/insight_setup.py": "e3366eb949a30d50"
+   "addons/clickerp_roles/models/insight_setup.py": "0a480f8f76d9bbae"
   }
  },
  "PUR-L1-02": {
@@ -14560,7 +14563,7 @@
    "addons/clickerp_pi_inquiry/wizard/forecast_suggest.py": "dd686ba2d42823b5",
    "addons/clickerp_pi_inquiry/wizard/forecast_suggest_views.xml": "88722a0f24a8d6c8",
    "addons/clickerp_roles/models/my_work_documents.py": "b71b96614a383456",
-   "docs/tutorials/_audit/ACTUAL_MENU_MAP.md": "8e2a300d03bbc121"
+   "docs/tutorials/_audit/ACTUAL_MENU_MAP.md": "00b0ee4afa179812"
   }
  }
 }
