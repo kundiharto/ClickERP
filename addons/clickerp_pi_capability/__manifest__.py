@@ -4,7 +4,7 @@
     'description': 'Fase P0 katalog instrumen teknis: kemampuan ukur, uji, dan analisis per produk; varian mewarisi, mengganti, atau meniadakan '
                    'kemampuan serinya; baris siap isi menurut kategori; tempel tabel dari datasheet; verifikasi dua orang yang luwes; '
                    'dan pencarian rentang yang menyamakan satuan tanpa mencampur basis.',
-    'version': '20.0.0.1.1',
+    'version': '20.0.0.1.2',
     'category': 'Sales/Product Intelligence',
     'author': 'ClickERP',
     'license': 'LGPL-3',

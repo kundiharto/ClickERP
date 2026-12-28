@@ -94,5 +94,6 @@ access_coaching_note_all,coaching_note.all,clickerp.coaching.note,base.group_use
 access_coaching_note_team,coaching_note.team,clickerp.coaching.note,group_kpi_team,crud,"[('employee_id', 'in', user.work_team_employee_ids.ids)]"
 access_coaching_note_rev,coaching_note.rev,clickerp.coaching.note,group_kpi_reviews,crud,
 access_coaching_note_company,coaching_note.company,clickerp.coaching.note,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_kpi_quality_line_company,kpi.quality.line.company,clickerp.kpi.quality.line,,crud,"['|', ('version_id.company_id', '=', False), ('version_id.company_id', 'in', company_ids)]"
 access_work_reassign_all,work_reassign.all,clickerp.work.reassign,base.group_user,crud,"[('create_uid', '=', user.id)]"
 access_kpi_period_lock_pol,kpi_period_lock.pol,clickerp.kpi.period.lock,group_kpi_policies,crud,

@@ -29,3 +29,8 @@ rule_exception_company,Kehadiran multi-perusahaan,hr.attendance.exception,,crud,
 rule_overtime_company,Lembur multi-perusahaan,hr.overtime.request,,crud,"[('company_id', 'in', company_ids)]"
 rule_policy_day_company,Rincian kehadiran multi-perusahaan,hr.payslip.policy.day,,crud,"[('company_id', 'in', company_ids)]"
 rule_thr_policy_company,Aturan THR multi-perusahaan,hr.thr.policy,,crud,"[('company_id', 'in', company_ids)]"
+rule_payroll_policy_allowance_company,Uang harian multi-perusahaan,hr.payroll.policy.allowance,,crud,"[('policy_id.company_id', 'in', company_ids)]"
+rule_payroll_policy_allowance_rate_company,Tarif khusus karyawan multi-perusahaan,hr.payroll.policy.allowance.rate,,crud,"[('allowance_id.policy_id.company_id', 'in', company_ids)]"
+rule_payroll_policy_late_tier_company,Potongan berjenjang multi-perusahaan,hr.payroll.policy.late.tier,,crud,"[('policy_id.company_id', 'in', company_ids)]"
+rule_payroll_policy_overtime_tier_company,Tingkat lembur multi-perusahaan,hr.payroll.policy.overtime.tier,,crud,"[('policy_id.company_id', 'in', company_ids)]"
+rule_thr_policy_tier_company,Kelipatan THR multi-perusahaan,hr.thr.policy.tier,,crud,"[('policy_id.company_id', 'in', company_ids)]"

@@ -7,6 +7,7 @@ access_appraisal_skill_officer,appraisal.skill.officer,hr.appraisal.skill,group_
 access_goal_employee,appraisal.goal.employee,hr.appraisal.goal,base.group_user,crud,"['|', '|', ('employee_id.user_id', '=', user.id), ('manager_id.user_id', '=', user.id), ('employee_id.parent_id.user_id', '=', user.id)]"
 access_goal_officer,appraisal.goal.officer,hr.appraisal.goal,group_appraisal_user,crud,
 access_goal_company,appraisal.goal.company,hr.appraisal.goal,,crud,"[('company_id', 'in', company_ids)]"
+access_appraisal_skill_company,appraisal.skill.company,hr.appraisal.skill,,crud,"[('appraisal_id.company_id', 'in', company_ids)]"
 access_goal_tag_user,appraisal.goal.tag.user,hr.appraisal.goal.tag,base.group_user,r,
 access_goal_tag_officer,appraisal.goal.tag.officer,hr.appraisal.goal.tag,group_appraisal_user,crud,
 access_goal_tag_employee_create,appraisal.goal.tag.create,hr.appraisal.goal.tag,base.group_user,c,

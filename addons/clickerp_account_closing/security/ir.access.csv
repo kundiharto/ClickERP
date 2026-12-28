@@ -4,6 +4,7 @@ access_closing_ro,clickerp.closing readonly,clickerp.closing,account.group_accou
 access_closing_check_manager,clickerp.closing.check manager,clickerp.closing.check,account.group_account_manager,crud,
 access_closing_check_ro,clickerp.closing.check readonly,clickerp.closing.check,account.group_account_readonly,r,
 access_company_clickerp_closing,clickerp.closing.company,clickerp.closing,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_closing_check_company,closing.check.company,clickerp.closing.check,,crud,"['|', ('closing_id.company_id', '=', False), ('closing_id.company_id', 'in', company_ids)]"
 access_closing_accountant,clickerp.closing akuntan bulanan,clickerp.closing,account.group_account_user,cru,"[('kind', '=', 'month')]"
 access_closing_check_accountant,clickerp.closing.check akuntan bulanan,clickerp.closing.check,account.group_account_user,crud,"[('closing_id.kind', '=', 'month')]"
 access_closing_lock_manager,clickerp.closing.lock manager,clickerp.closing.lock,account.group_account_manager,crud,

@@ -8,6 +8,7 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Baru**
 
+- `10.33 WIB` · **Data mengikuti perusahaan yang sedang aktif.** Bila Anda mengelola lebih dari satu perusahaan, aset, pinjaman, rincian slip gaji, versi dokumen, dan rincian lainnya tampil sesuai perusahaan yang dipilih di kanan atas. Templat, folder, dan kampanye tanpa perusahaan tetap dipakai bersama. Untuk satu perusahaan, tidak ada yang berubah. [Panduan](docs/IZIN_DAN_PERAN.md)
 - `09.21 WIB` · **Sales melihat keadaan tiap barang di pesanannya.** Kolom **Pasokan** menyebut yang belum diproses, sudah dipesan beserta tanggal tibanya, dan siap dikirim. Pemasok dan harga beli tidak tampil. [Panduan](docs/modul/penjualan-layanan.md#pasokan-pesanan)
 - `09.21 WIB` · **PO dibuat langsung dari kebutuhan pesanan.** Pembelian mencentang barangnya, lalu mendapat satu draf per pemasok yang sudah terkait ke pesanannya. [Panduan](docs/modul/penjualan-layanan.md#pasokan-pesanan)
 - `09.21 WIB` · **PO yang batal tidak lagi membatalkan pengiriman pelanggan.** Barangnya kembali ke **Kebutuhan Pesanan**, dan pembelinya mendapat tugas untuk memesan ulang. [Panduan](docs/modul/penjualan-layanan.md#pasokan-pesanan)

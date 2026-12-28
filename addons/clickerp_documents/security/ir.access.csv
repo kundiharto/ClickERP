@@ -24,3 +24,6 @@ access_pdf_wizard,pdf.wizard,clickerp.documents.pdf.wizard,base.group_user,crud,
 access_req_wizard,request.wizard,clickerp.documents.request.wizard,base.group_user,crud,
 access_action_wizard,action.wizard,clickerp.documents.action.wizard,base.group_user,crud,
 access_company_clickerp_documents_folder,clickerp.documents.folder.company,clickerp.documents.folder,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_documents_central_company,documents.central.company,clickerp.documents.central,,crud,"['|', ('folder_id.company_id', '=', False), ('folder_id.company_id', 'in', company_ids)]"
+access_documents_version_company,documents.version.company,clickerp.documents.version,,crud,"['|', ('document_id.company_id', '=', False), ('document_id.company_id', 'in', company_ids)]"
+access_documents_permission_company,documents.permission.company,clickerp.documents.permission,,crud,"['|', '&', ('folder_id', '!=', False), '|', ('folder_id.company_id', '=', False), ('folder_id.company_id', 'in', company_ids), '&', ('document_id', '!=', False), '|', ('document_id.company_id', '=', False), ('document_id.company_id', 'in', company_ids)]"

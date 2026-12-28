@@ -2,7 +2,7 @@
     'name': 'ClickERP — Spreadsheet',
     'summary': 'Editor spreadsheet di Dokumen: data ClickERP (pivot/list), templat, bantuan AI, edit bersama waktu nyata',
     'description': 'Setara Documents Spreadsheet Odoo 20 (Enterprise). Memakai mesin spreadsheet LGPL bawaan Community; editor, penyisipan data, templat, AI, dan kolaborasi dibangun dari nol.',
-    'version': '20.0.0.1.0',
+    'version': '20.0.0.1.1',
     'category': 'Productivity/Documents',
     'author': 'ClickERP',
     'license': 'LGPL-3',

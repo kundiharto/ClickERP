@@ -22,3 +22,7 @@ access_insight_action_read,Baca tindakan,clickerp.insight.action,group_insight_r
 access_insight_action_admin,Kelola tindakan,clickerp.insight.action,group_insight_admin,ru,
 access_insight_transition_admin,Perpindahan tahap,clickerp.insight.transition,group_insight_admin,r,
 access_insight_transition_company,Perpindahan tahap per perusahaan,clickerp.insight.transition,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_insight_audience_company,insight.audience.company,clickerp.insight.audience,,crud,"['|', ('rule_id.company_id', '=', False), ('rule_id.company_id', 'in', company_ids)]"
+access_insight_rule_test_company,insight.rule.test.company,clickerp.insight.rule.test,,crud,"['|', ('rule_id.company_id', '=', False), ('rule_id.company_id', 'in', company_ids)]"
+access_insight_rule_version_company,insight.rule.version.company,clickerp.insight.rule.version,,crud,"['|', ('rule_id.company_id', '=', False), ('rule_id.company_id', 'in', company_ids)]"
+access_insight_log_company,insight.log.company,clickerp.insight.log,,crud,"['|', ('insight_id.company_id', '=', False), ('insight_id.company_id', 'in', company_ids)]"

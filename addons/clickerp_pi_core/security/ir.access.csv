@@ -39,6 +39,7 @@ access_pi_decision_user,pi.decision.user,pi.decision,group_pi_user,r,
 access_pi_decision_company,pi.decision.company,pi.decision,,crud,"[('company_id', 'in', company_ids)]"
 access_clickerp_domain_event_governance_admin,clickerp.domain.event.governance_admin,clickerp.domain.event,group_pi_governance_admin,ru,
 access_clickerp_domain_event_company,clickerp.domain.event.company,clickerp.domain.event,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_domain_event_handled_company,domain.event.handled.company,clickerp.domain.event.handled,,crud,"['|', ('event_id.company_id', '=', False), ('event_id.company_id', 'in', company_ids)]"
 access_clickerp_domain_event_handled_governance_admin,clickerp.domain.event.handled.governance_admin,clickerp.domain.event.handled,group_pi_governance_admin,r,
 access_pi_validity_renew_user,pi.validity.renew.user,pi.validity.renew,group_pi_purchasing,crud,
 access_pi_validity_renew_admin,pi.validity.renew.admin,pi.validity.renew,group_pi_product_admin,crud,

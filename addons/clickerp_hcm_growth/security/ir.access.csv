@@ -29,3 +29,5 @@ rule_manpower_company,Tambahan orang multi-perusahaan,hcm.manpower.request,,crud
 rule_note_company,Penghargaan dan peringatan multi-perusahaan,hcm.employee.note,,crud,"[('company_id', 'in', company_ids)]"
 rule_training_company,Pelatihan multi-perusahaan,hcm.training,,crud,"[('company_id', 'in', company_ids)]"
 rule_member_company,Peserta multi-perusahaan,hcm.training.member,,crud,"[('company_id', 'in', company_ids)]"
+rule_review_indicator_company,Indikator multi-perusahaan,hcm.review.indicator,,crud,"['|', ('template_id.company_id', '=', False), ('template_id.company_id', 'in', company_ids)]"
+rule_training_step_company,Materi pelatihan multi-perusahaan,hcm.training.step,,crud,"[('training_id.company_id', 'in', company_ids)]"
