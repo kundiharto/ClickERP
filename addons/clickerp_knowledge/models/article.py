@@ -5,6 +5,7 @@ from odoo.exceptions import AccessError, UserError
 
 PERMS = [('none', 'Tanpa Akses'), ('read', 'Bisa Membaca'), ('write', 'Bisa Mengedit')]
 INTERNAL = [('inherit', 'Ikuti Artikel Induk'), ('write', 'Bisa Mengedit'), ('read', 'Bisa Membaca'), ('none', 'Hanya Anggota')]
+ACCESS = [('write', 'Bisa Mengedit'), ('read', 'Bisa Membaca'), ('none', 'Hanya Anggota')]
 VERSION_GAP_SECONDS = 300
 TRASH_DAYS = 30
 
@@ -26,6 +27,8 @@ class KnowledgeArticle(models.Model):
     trashed = fields.Boolean('Di Sampah', default=False, copy=False, index=True)
     trash_date = fields.Datetime(copy=False, readonly=True)
     is_template = fields.Boolean('Templat', default=False)
+    sop_template = fields.Boolean('Templat prosedur (SOP)', help='Artikel yang dibuat dari templat ini langsung "Bisa Membaca" bagi yang lain, supaya '
+                                                                 'prosedurnya tidak berubah tanpa sepengetahuan pemiliknya. Pemiliknya tetap bisa mengubah isi dan aksesnya.')
     parent_id = fields.Many2one('clickerp.knowledge.article', 'Artikel Induk', ondelete='restrict', index=True)
     parent_path = fields.Char(index=True)
     child_ids = fields.One2many('clickerp.knowledge.article', 'parent_id', 'Artikel Anak')
@@ -35,8 +38,9 @@ class KnowledgeArticle(models.Model):
 
     # akses
     internal_permission = fields.Selection(INTERNAL, 'Akses Umum (Pengguna Internal)', default='inherit', required=True, tracking=True)
-    effective_internal = fields.Selection([('write', 'Bisa Mengedit'), ('read', 'Bisa Membaca'), ('none', 'Hanya Anggota')],
-                                          compute='_compute_effective_internal', store=True, recursive=True)
+    # Pengaturan perusahaan disalin saat artikel dibuat, jadi menggantinya tidak mengubah artikel yang sudah ada. Kosong (artikel lama) = Bisa Mengedit.
+    root_access = fields.Selection(ACCESS, 'Akses Tanpa Artikel Induk', readonly=True, copy=False)
+    effective_internal = fields.Selection(ACCESS, compute='_compute_effective_internal', store=True, recursive=True)
     member_ids = fields.One2many('clickerp.knowledge.member', 'article_id', 'Anggota')
     viewer_ids = fields.Many2many('res.users', 'clickerp_kn_viewer_rel', 'article_id', 'user_id', compute='_compute_users',
                                   store=True, recursive=True, string='Pengguna dengan Akses')
@@ -67,13 +71,13 @@ class KnowledgeArticle(models.Model):
         for rec in self:
             rec.child_count = len(rec.child_ids)
 
-    @api.depends('internal_permission', 'parent_id.effective_internal')
+    @api.depends('internal_permission', 'parent_id.effective_internal', 'root_access')
     def _compute_effective_internal(self):
         for rec in self:
             if rec.internal_permission != 'inherit':
                 rec.effective_internal = rec.internal_permission
             else:
-                rec.effective_internal = rec.parent_id.effective_internal or 'write'
+                rec.effective_internal = rec.parent_id.effective_internal or rec.root_access or 'write'
 
     @api.depends('owner_id', 'parent_id.viewer_ids', 'parent_id.editor_ids', 'parent_id.denied_ids',
                  'member_ids.permission', 'member_ids.partner_id.user_ids')
@@ -146,6 +150,8 @@ class KnowledgeArticle(models.Model):
             parent = self.browse(vals['parent_id']) if vals.get('parent_id') else self.browse()
             if parent and not self.env.su and parent.user_permission != 'write':
                 raise AccessError(self.env._('Anda tidak punya hak edit pada artikel induk "%s".', parent.name))
+            company = self.env['res.company'].browse(vals['company_id']) if vals.get('company_id') else self.env.company
+            vals['root_access'] = company.sudo().knowledge_access
         return super().create(vals_list)
 
     def write(self, vals):
@@ -228,8 +234,12 @@ class KnowledgeArticle(models.Model):
         self.ensure_one()
         if not self.is_template:
             raise UserError(self.env._('Artikel ini bukan templat.'))
-        new = self.copy({'is_template': False, 'owner_id': self.env.uid, 'internal_permission': 'write',
-                         'parent_id': self.env.context.get('default_parent_id') or False})
+        parent = self.browse(self.env.context.get('default_parent_id') or False)
+        if parent:     # di bawah artikel tertutup atau yang hanya bisa dibaca, templat tidak boleh membukanya lebih lebar
+            access = 'read' if self.sop_template and parent.effective_internal == 'write' else 'inherit'
+        else:
+            access = 'read' if self.sop_template else self.env.company.sudo().knowledge_access
+        new = self.copy({'is_template': False, 'sop_template': False, 'owner_id': self.env.uid, 'internal_permission': access, 'parent_id': parent.id})
         return {'type': 'ir.actions.act_window', 'res_model': self._name, 'res_id': new.id, 'view_mode': 'form'}
 
     def action_open_children(self):

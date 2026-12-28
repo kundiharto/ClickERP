@@ -390,11 +390,13 @@ Kolom **Pasokan** di pesanan menyebut keadaan setiap barang, misalnya "4 siap, 6
 1. Di penawarannya, klik **Cocokkan PO**. Lampirkan berkas PO (Excel, CSV, atau PDF berteks), atau tempel isinya, lalu klik **Baca PO**.
 2. Periksa **Perbedaan** di bagian atas: barang, jumlah, atau harga yang tidak sama dengan penawaran. Barang yang tidak dikenali dipilih di kolom **Baris Penawaran**.
 3. Semuanya sama? Klik **Simpan, PO Sesuai**. Nomor PO dan berkasnya masuk ke penawaran.
-4. Ada perbedaan? Klik **Buat Revisi**, atau tulis alasannya lalu klik **Terima Perbedaan**.
+4. Ada perbedaan? Klik **Revisi, Isi dari PO**, periksa **Lihat Perubahan**, lalu kirim ulang. Bila kesepakatannya tidak berubah, tulis alasannya lalu klik **Terima Perbedaan**.
 
 **Aturannya**
 
-- Yang dibandingkan adalah penawaran yang terakhir dikirim ke pelanggan. Isinya tidak pernah diubah oleh hasil bacaan PO.
+- Yang dibandingkan adalah penawaran yang terakhir dikirim ke pelanggan. Isinya baru berubah bila Anda memilih merevisinya.
+- **Revisi, Isi dari PO** menyalin jumlah dan harga yang jelas saja. Angka yang tidak terbaca, satuan yang tidak sejenis, barang tanpa pasangan, dan harga yang sudah termasuk pajak dibiarkan, lalu disebutkan.
+- Harga dari PO tetap diperiksa. Yang di bawah batas harga atau jumlah minimum ditahan saat revisinya dikirim.
 - Harga satuan dibandingkan sesudah diskon dan sebelum PPN. Satuan yang sejenis disamakan dulu, jadi 2 lusin sama dengan 24 unit.
 - Hasil yang sudah disimpan tidak dapat diubah, dan tercatat di riwayat penawaran.
 - PO hasil pindai tidak terbaca. Klik **Ketik Sendiri**, lalu isi jumlah dan harganya.
@@ -403,6 +405,7 @@ Kolom **Pasokan** di pesanan menyebut keadaan setiap barang, misalnya "4 siap, 6
 
 - Belum dicoba dengan PO pelanggan sungguhan. Bentuk tabel yang tidak lazim mungkin perlu dipasangkan sendiri.
 - Termin, alamat kirim, dan tanggal minta di PO masih dibaca orang.
+- Harga dari PO ditulis sebagai harga bersih, jadi kolom diskon di baris itu menjadi nol.
 
 ## Laporan Penjualan
 
@@ -414,7 +417,7 @@ Kolom **Pasokan** di pesanan menyebut keadaan setiap barang, misalnya "4 siap, 6
 
 1. Buka **Laporan Tim** atau **Scorecard Sales**. Angkanya langsung terisi dari penawaran, pesanan, faktur, dan pembayaran.
 2. Klik angka di tabel **Semua Metrik** untuk melihat dokumen pembentuknya.
-3. Isi **Target**: pilih salesnya, lalu isi angkanya. Metrik dan bobotnya sudah disusun menurut perannya. Bulan berikutnya cukup **Salin dari Periode Lalu**.
+3. Isi **Target**: pilih salesnya, lalu isi angkanya. Metrik dan bobotnya sudah disusun menurut perannya. Bulan berikutnya cukup **Salin dari Periode Lalu**; tujuannya sudah bulan depan bila bulan ini sudah punya target.
 4. Setelah bulannya berakhir, buka **Laporan Tim**, pilih bulannya, lalu klik **Kunci Periode**. Angkanya tersimpan permanen dan mendapat nomor.
 5. Klik **Minta Tanda Tangan** di laporan terkunci bila perlu disahkan Manajer dan Direktur.
 
@@ -422,6 +425,7 @@ Kolom **Pasokan** di pesanan menyebut keadaan setiap barang, misalnya "4 siap, 6
 
 - Dibandingkan dengan target, periode lalu, dan tahun lalu
 - Dasbor Eksekutif menampilkan hal yang perlu diputuskan beserta langkahnya
+- Mulai tanggal 25, Manajer Penjualan melihat pengingat di **Pekerjaan Saya** selama target bulan depan masih kosong. Tanggalnya diatur di **Pengaturan Laporan**
 - Sales melihat hasilnya sendiri, ketua tim dan atasan melihat timnya, dan pimpinan melihat semuanya
 - Laba kotor hanya tampil bagi yang berhak melihat biaya
 - PDF, XLSX, dan CSV memakai rumus yang sama dengan layar, dihitung saat diunduh
@@ -454,6 +458,8 @@ Rumus, aturan skor, dan izin: [Laporan Penjualan & Pemasaran](../laporan-penjual
 **Kemampuan**
 
 - Penagihan dan penutupan otomatis
+- Kontrak yang hampir berakhir muncul di **Pekerjaan Saya** milik salesnya, bawaannya 60 hari sebelumnya, lalu hilang setelah penawaran perpanjangannya dibuat. Yang tidak punya sales tampil di Manajer Penjualan. Pelanggan tidak dikirimi apa pun
+- Jumlah hari dan masa kontraknya diatur di **Langganan ▸ Konfigurasi ▸ Pengaturan**. Kontrak yang ditagih bulanan diingatkan setahun sekali
 - Kontrak yang dijadwalkan berhenti tidak ditagih untuk periode sesudahnya
 - Perpanjangan membawa jasa berulang saja; biaya sekali bayar ditinggalkan dan disebutkan di catatan pesanan
 - Alasan berhenti berlangganan
@@ -526,6 +532,7 @@ Pengingat Faktur mendaftarkan faktur tepat 3 hari sebelum jatuh tempo, sejak kam
 
 - Hak kirim diperiksa dari dokumen, izin nomor, dan cakupan nomor
 - STOP dua tingkat: promosi saja, atau semua pesan
+- Permintaan lisan dicatat siapa pun lewat **Catat Permintaan Berhenti** di kontaknya. Promosi berhenti ke nomor itu; penawaran dan tagihan tetap jalan. Hanya pengelola WhatsApp yang bisa mencabutnya
 - Tautan aman yang menghitung kapan pelanggan membukanya
 - CS Ringkasan Terbatas untuk melihat status tagihan tanpa membuka dokumennya
 - Dokumen lain yang punya kontak bisa ditambah admin di **Konfigurasi ▸ Mode Kirim per Dokumen ▸ Baru**, tanpa kode
@@ -593,6 +600,7 @@ Bawaannya mati. Administrator menyalakannya di **Pengaturan ▸ CRM ▸ Ambil In
 - Target yang terlewat tetap **Gagal**, tetapi jam selesainya ikut dicatat, jadi rata-rata di **Analisis Status SLA** tidak lagi terlihat terlalu bagus. Target yang belum tercapai tidak ikut dirata-rata.
 - Tiket yang masuk tahap pembatalan ditulis **Tiket Dibatalkan**, bukan berhasil. Tahapnya ditandai di **Helpdesk ▸ Konfigurasi ▸ Tahap**.
 - Hasilnya hanya ditulis sistem. Agen dan manajer bisa membacanya, tidak bisa mengubahnya.
+- **Analisis Tiket** menampilkan jumlah tiket, persentase SLA gagal, dan rata-rata jamnya sejak dibuka. Favorit **Penyebab Terlambat** langsung membaginya menurut tipe tiket dan tim. Tiket yang belum selesai atau tidak punya target tidak ikut rata-ratanya.
 
 ### Barang dan garansi
 

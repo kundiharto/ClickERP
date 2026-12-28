@@ -12,6 +12,8 @@ Modul: `addons/clickerp_partner_dedupe` (Odoo 20 Community, LGPL-3). Bergantung 
 | 3 Duplicate Radar | Widget Owl `partner_dedupe_radar` di form kontak & lead; kartu kandidat + 3 aksi + "Cari di Maps" | `static/src/radar/` |
 | 4 Hygiene + Safe Merge | `partner.duplicate.candidate` + cron harian berbatch; `partner.safe.merge.wizard`; jejak `partner.merge.log` | `models/duplicate_candidate.py`, `wizard/` |
 
+**Tes impor kontak** juga menyebut nomor baris Excel yang telepon, email, NPWP, atau NIK-nya keliru (`models/import_check.py`). Kotaknya kuning dan tidak menahan impor; kolom kosong dan nomor luar negeri dilewati.
+
 Satu service yang sama dipakai form kontak (`web_save`), lead (`crm.lead._dedupe_payload`), impor CSV/Excel (konteks `import_file`) dan staging/webhook/WhatsApp (`evaluate_incoming_partner`).
 
 ### Keputusan penting (adaptasi Odoo 20)

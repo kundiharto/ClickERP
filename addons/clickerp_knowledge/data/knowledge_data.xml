@@ -5,7 +5,7 @@
         <field name="body"><![CDATA[<h2>Notulen Rapat</h2><p><b>Tanggal:</b> </p><p><b>Peserta:</b> </p><h3>Agenda</h3><ol><li><br></li></ol><h3>Keputusan</h3><ul><li><br></li></ul><h3>Tindak Lanjut</h3><ul><li>[Penanggung jawab] — [tugas] — [tenggat]</li></ul>]]></field>
     </record>
     <record id="template_sop" model="clickerp.knowledge.article">
-        <field name="name">Prosedur Operasional Standar (SOP)</field><field name="icon">📋</field><field name="is_template" eval="True"/><field name="internal_permission">write</field>
+        <field name="name">Prosedur Operasional Standar (SOP)</field><field name="icon">📋</field><field name="is_template" eval="True"/><field name="internal_permission">write</field><field name="sop_template" eval="True"/>
         <field name="body"><![CDATA[<h2>SOP: [nama prosedur]</h2><p><b>Tujuan:</b> </p><p><b>Ruang lingkup:</b> </p><h3>Langkah-langkah</h3><ol><li><br></li></ol><h3>Penanggung jawab</h3><p><br></p><h3>Dokumen terkait</h3><ul><li><br></li></ul>]]></field>
     </record>
     <record id="template_onboarding" model="clickerp.knowledge.article">

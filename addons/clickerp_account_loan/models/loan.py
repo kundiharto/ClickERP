@@ -34,7 +34,7 @@ class AccountLoan(models.Model):
 
     _zf_ui_tier = {'name': 'primary', 'amount': 'primary', 'interest_rate': 'primary', 'duration': 'primary', 'partner_id': 'primary',
                    'date': 'primary', 'method': 'secondary', 'journal_id': 'secondary', 'loan_account_id': 'secondary',
-                   'interest_account_id': 'secondary', 'payment_account_id': 'secondary'}
+                   'interest_account_id': 'secondary', 'payment_account_id': 'secondary', 'disbursement_before': 'advanced'}
     _zf_required_on_stage = {'confirm': ['loan_account_id', 'interest_account_id', 'payment_account_id']}
     _zf_derived = {'loan_account_id': 'pinjaman terakhir', 'interest_account_id': 'pinjaman terakhir', 'payment_account_id': 'pinjaman terakhir'}
     _zf_preset_fields = ['method', 'duration', 'journal_id', 'loan_account_id', 'interest_account_id', 'payment_account_id']
@@ -99,18 +99,14 @@ class AccountLoan(models.Model):
             l.line_ids = [Command.clear()] + [Command.create({**r, 'sequence': i}) for i, r in enumerate(rows, 1)]
 
     def action_confirm(self):
-        """Validasi: buat entri pencairan (posted) dan entri angsuran (draf, otomatis diposting pada jatuh tempo oleh cron)."""
+        """Validasi: catat pencairannya (lihat `disbursement.py`) dan buat entri angsuran (draf, otomatis diposting pada jatuh tempo oleh cron)."""
         for l in self:
             if l.state != 'draft':
                 raise UserError('Hanya pinjaman Draf yang bisa divalidasi.')
             l.zf_check_stage('confirm')
             if not l.line_ids:
                 l.action_compute()
-            disb = self.env['account.move'].create({
-                'move_type': 'entry', 'journal_id': l.journal_id.id, 'date': l.date, 'ref': f'Pencairan {l.name}', 'loan_id': l.id,
-                'line_ids': [Command.create({'account_id': l.payment_account_id.id, 'debit': l.amount, 'credit': 0.0, 'name': f'Pencairan {l.name}', 'partner_id': l.partner_id.id}),
-                             Command.create({'account_id': l.loan_account_id.id, 'debit': 0.0, 'credit': l.amount, 'name': f'Pencairan {l.name}', 'partner_id': l.partner_id.id})]})
-            disb.action_post()
+            l._disburse_on_confirm()
             for line in l.line_ids:
                 line.move_id = l.env['account.move'].create({
                     'move_type': 'entry', 'journal_id': l.journal_id.id, 'date': line.date, 'ref': f'Angsuran {line.sequence}/{l.duration} {l.name}', 'loan_id': l.id,
@@ -136,6 +132,10 @@ class AccountLoan(models.Model):
             moves = l.line_ids.move_id | self.env['account.move'].search([('loan_id', '=', l.id)])
             if any(m.state == 'posted' and m.ref and m.ref.startswith('Angsuran') for m in moves):
                 raise UserError('Ada angsuran yang sudah diposting; pinjaman tidak bisa disetel ke Draf.')
+            mutations = moves.statement_line_id   # mutasi bank bukan milik pinjaman: dilepas, tidak dihapus
+            mutations.action_undo_reconciliation()
+            mutations.move_id.loan_id = False
+            moves -= mutations.move_id
             moves.filtered(lambda m: m.state == 'posted').button_draft()
             moves.unlink()
             l.state = 'draft'

@@ -8,7 +8,8 @@
                 <header>
                     <button name="action_read" type="object" string="Baca PO" class="btn-primary" invisible="state != 'draft' or line_ids"/>
                     <button name="action_match" type="object" string="Simpan, PO Sesuai" class="btn-primary" invisible="state != 'draft' or not line_ids or difference_count"/>
-                    <button name="action_revise" type="object" string="Buat Revisi" class="btn-primary" invisible="state != 'draft' or not difference_count or order_state != 'sent'"/>
+                    <button name="action_revise_fill" type="object" string="Revisi, Isi dari PO" class="btn-primary" invisible="state != 'draft' or not difference_count or order_state != 'sent'"/>
+                    <button name="action_revise" type="object" string="Revisi, Isi Sendiri" invisible="state != 'draft' or not difference_count or order_state != 'sent'"/>
                     <button name="action_accept" type="object" string="Terima Perbedaan" invisible="state != 'draft' or not difference_count"/>
                     <button name="action_read" type="object" string="Baca Ulang" invisible="state != 'draft' or not line_ids or (not po_file and not po_text)" confirm="Isi PO di bawah akan diganti dengan hasil bacaan baru. Lanjutkan?"/>
                     <button name="action_type" type="object" string="Ketik Sendiri" invisible="state != 'draft' or line_ids"/>

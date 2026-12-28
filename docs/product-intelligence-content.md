@@ -10,7 +10,7 @@ Konten tentang produk ditulis, ditinjau, dan dicatat terbit di website perusahaa
 1. **Manajer Konten** mendaftarkan website (nama + alamat dasar).
 2. **Tim Konten** membuat ide (tombol Baru, atau *Ide Konten* dari aplikasi, FAQ yang ditinjau, relasi produk, dan artikel pengetahuan).
 3. *Mulai Menulis* → kerangka dari spesifikasi **terverifikasi** → *Ajukan* → Manajer Konten (bukan penulis/pengaju) menyetujui. Versi yang disetujui tidak dapat diubah.
-4. *Jadwalkan* → tayangkan halaman secara manual → isi URL → *Catat Terbit*.
+4. *Jadwalkan* → *Salin Paket Terbit* (judul, isi, dan data SEO versi yang disetujui) → tempel dan tayangkan di website → cocokkan URL yang diusulkan → *Catat Terbit*. Halamannya dibuka sekali untuk mencocokkan judul; bila gagal, muncul peringatan yang bisa dilewati dan ikut tercatat.
 5. Bila spesifikasi, harga, aset, atau status produk berubah → konten **Perlu Diperbarui**, halaman tayang **Usang** (atau **Diminta Ditarik** bila harga yang dikutip berakhir/ditarik) → *Buat Versi Baru* → *Terbitkan Versi Terbaru*.
 
 ### Kapan publikasi ditolak
@@ -73,7 +73,7 @@ Pada 2026-12-22 semua layar modul ini dibuka di peramban dan tampil tanpa galat 
 | 3 | Konten ▸ Ide Konten: pilih produk → Cari Ide → centang → Buat Konten | ide dari aplikasi/FAQ/artikel; konten berstatus Ide dengan banner "Ide baru…" |
 | 4 | Konten: Mulai Menulis → Buka Isi → tulis → Ajukan | tab Fakta Produk; kerangka berisi spesifikasi terverifikasi; status Ditinjau |
 | 5 | Sebagai Manajer Konten: Persetujuan → Setujui | konten Disetujui; penulis tidak dapat menyetujui sendiri |
-| 6 | Pilih Website Tujuan → Jadwalkan → Buka Publikasi → isi URL → Catat Terbit | status Terbit |
+| 6 | Pilih Website Tujuan → Jadwalkan → Salin Paket Terbit → Buka Publikasi → cocokkan URL → Catat Terbit | status Terbit |
 | 7 | Product 360° ▸ Digital dan Pemasaran; form produk | semua website + URL, versi, status; tombol Website dan Konten |
 | 8 | Ubah spesifikasi produk, tunggu antrean peristiwa (≤ 5 menit) | konten Perlu Diperbarui (banner), publikasi Usang, tombol Terbitkan Versi Terbaru |
 | 9 | Coba Catat Terbit setelah sumber berubah | pemberitahuan merah "Publikasi ditolak" |

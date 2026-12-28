@@ -1,24 +1,22 @@
 """Versi isi konten. Tak dapat diubah setelah disetujui; menyimpan revisi spesifikasi dan versi penawaran yang diperiksa."""
 import hashlib
 import json
-import re
-import unicodedata
+
+from lxml import html
+from markupsafe import Markup
 
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
+from odoo.tools import html2plaintext
 
 from odoo.addons.clickerp_pi_core.models.util import internal, is_internal
 
 from .content import CONTENT, SCOPE_OPEN
+from .website import slugify
 
 VERSION_STATES = [('draft', 'Draf'), ('in_review', 'Ditinjau'), ('approved', 'Disetujui'), ('rejected', 'Ditolak'), ('superseded', 'Digantikan')]
 SYSTEM_FIELDS = {'state', 'version_no', 'submitter_id', 'approval_request_id', 'approved_by', 'approved_at', 'spec_snapshot_json', 'content_hash'}
 EDITABLE_FIELDS = {'title', 'body', 'seo_title', 'seo_description', 'seo_slug', 'offer_version_ids', 'content_id'}
-
-
-def slugify(text):
-    text = unicodedata.normalize('NFKD', text or '').encode('ascii', 'ignore').decode()
-    return re.sub(r'[^a-z0-9]+', '-', text.lower()).strip('-')[:80]
 
 
 class ContentVersion(models.Model):
@@ -109,6 +107,36 @@ class ContentVersion(models.Model):
         self.ensure_one()
         payload = [self.title, str(self.body or ''), self.seo_title, self.seo_description, self.seo_slug, sorted(self.sudo().offer_version_ids.ids)]
         return hashlib.sha256(json.dumps(payload, default=str).encode()).hexdigest()
+
+    # ------------------------------------------------------------------ paket terbit
+    def action_copy_package(self):
+        """Judul, isi, dan data SEO sekaligus ke papan klip. Hanya isi yang persis disetujui dan sumbernya masih berlaku,
+        supaya yang ditempel di website sama dengan yang nanti dicatat terbit."""
+        self.ensure_one()
+        if self.state != 'approved':
+            raise UserError(self.env._('Versi %s sudah digantikan versi yang lebih baru. Buka kontennya, lalu salin dari sana.', self.version_no)
+                            if self.state == 'superseded' else
+                            self.env._('Versi %s belum disetujui, jadi belum boleh disalin ke website. Tunggu keputusannya di Persetujuan.', self.version_no))
+        version = self.sudo()
+        problems = self.env['pi.content.sources'].problems(version)
+        if version._hash() != version.content_hash:
+            problems.insert(0, self.env._('Isi versi berbeda dari yang disetujui.'))
+        if problems:
+            raise UserError(self.env._('Belum bisa disalin karena sumbernya berubah. Klik "Buat Versi Baru" di konten, perbaiki, lalu ajukan lagi.\n%s', '\n'.join(problems)))
+        seo = [(self.env._('Judul SEO'), self.seo_title or self.title or ''), (self.env._('Deskripsi SEO'), self.seo_description or ''), ('Slug', self.seo_slug or '')]
+        body = str(self.body or '')
+        # gambar dari ClickERP tidak bisa dibuka pengunjung website, jadi harus diunggah lagi di sana
+        images = sum(not (src or '').startswith(('http://', 'https://')) for src in html.fromstring(f'<div>{body}</div>').xpath('.//img/@src'))
+        message = self.env._('Tempel di editor website. Data SEO ada di bagian bawah: pindahkan ke kolomnya, lalu hapus dari isi halaman.')
+        if images:
+            message += ' ' + self.env._('Isinya memuat %s gambar yang harus Anda unggah sendiri di website.', images)
+        return {'type': 'ir.actions.client', 'tag': 'clickerp_copy_package', 'params': {
+            'html': str(Markup('<h1>%s</h1>%s<hr><p><strong>%s</strong></p><ul>%s</ul>') % (
+                self.title or '', self.body or Markup(''), self.env._('Data SEO: pindahkan ke kolomnya, lalu hapus bagian ini'),
+                Markup('').join(Markup('<li>%s: %s</li>') % row for row in seo))),
+            'text': '\n\n'.join([f'{label.upper()}\n{value}' for label, value in [(self.env._('Judul'), self.title or ''), *seo]]
+                                + [self.env._('Isi').upper() + '\n' + html2plaintext(body)]),
+            'message': message}}
 
     # ------------------------------------------------------------------ alur
     def action_submit(self):

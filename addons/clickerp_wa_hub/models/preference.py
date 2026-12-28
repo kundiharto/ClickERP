@@ -20,6 +20,7 @@ class WaContactPreference(models.Model):
     transactional_opt_out = fields.Boolean('Jangan Hubungi Sama Sekali', tracking=True, help='Memblokir semua pesan dari ClickERP ke nomor ini.')
     opt_out_source = fields.Selection(SOURCES, 'Sumber', tracking=True, default='staff')
     opt_out_at = fields.Datetime('Berubah Pada', readonly=True)
+    opt_out_user_id = fields.Many2one('res.users', 'Diubah Oleh', readonly=True, ondelete='set null', help='Orang yang mencatat atau mencabut larangannya. Kosong bila datang dari pelanggan lewat OmniCRM.')
     last_inbound_at = fields.Datetime('Pesan Terakhir Pelanggan', readonly=True)
     window_expires_at = fields.Datetime('Jendela 24 Jam Berakhir', readonly=True)
     human_handover_active = fields.Boolean('Ditangani Staf di OmniCRM', readonly=True)
@@ -36,8 +37,10 @@ class WaContactPreference(models.Model):
     def write(self, vals):
         if 'phone_e164' in vals:
             vals = dict(vals, phone_e164=self._clean(vals['phone_e164']))
-        if {'marketing_opt_out', 'transactional_opt_out'} & set(vals) and 'opt_out_at' not in vals:
-            vals = dict(vals, opt_out_at=fields.Datetime.now(), opt_out_source=vals.get('opt_out_source') or 'staff')
+        if {'marketing_opt_out', 'transactional_opt_out'} & set(vals):
+            if 'opt_out_at' not in vals:
+                vals = dict(vals, opt_out_at=fields.Datetime.now(), opt_out_source=vals.get('opt_out_source') or 'staff')
+            vals = dict(vals, opt_out_user_id=self.env.uid if vals.get('opt_out_source') == 'staff' else False)
         return super().write(vals)
 
     @api.model

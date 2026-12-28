@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_picking_form_replacement" model="ir.ui.view">
+        <field name="name">stock.picking.form.replacement</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <!-- Retur dari pelanggan diganti dengan mengirim; retur ke pemasok diganti dengan menerima. -->
+            <xpath expr="//button[@name='action_exchange']" position="attributes">
+                <attribute name="string">Kirim Pengganti</attribute>
+                <attribute name="invisible">show_return or state not in ('assigned', 'done') or picking_type_code == 'outgoing'</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_exchange']" position="after">
+                <button name="action_exchange" string="Terima Pengganti" type="object" groups="base.group_user"
+                        invisible="show_return or state not in ('assigned', 'done') or picking_type_code != 'outgoing'"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

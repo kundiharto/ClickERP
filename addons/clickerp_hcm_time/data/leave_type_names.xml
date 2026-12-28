@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Dijalankan setiap pembaruan: hanya mengisi nama yang masih berbahasa Inggris -->
+    <function model="hr.work.entry.type" name="_hcm_indonesian_names"/>
+</odoo>

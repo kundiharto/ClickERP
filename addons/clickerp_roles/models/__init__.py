@@ -1,4 +1,5 @@
 from . import adoption
+from . import sign_employee_document
 from . import insight_rules
 from . import bridges
 from . import settings

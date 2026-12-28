@@ -32,10 +32,10 @@ visibility: role_restricted
 status: verified
 sandbox_anchor: "Tagihan pemasok untuk barang yang dipakai sendiri, bukan untuk dijual."
 last_verified_at: "2026-12-28"
-friction_level: moderate
+friction_level: smooth
 current_step_count: 8
 automation_potential: partial
-friction_refs: [FRIC-AST-01]
+friction_refs: []
 key_buttons: ["Konfirmasi", "Hitung Penyusutan", "Posting Penyusutan Jatuh Tempo", "Jual / Lepas"]
 evidence_files:
   - addons/clickerp_account_asset/models/account_asset.py
@@ -66,10 +66,10 @@ Berhenti sebelum mengklik **Buat Aset** bila tidak ingin menambah data.
 
 ## 4. Langkah Penyelesaian & Titik Estafet
 
-1. **Siapkan sekali saja:** Manajer Keuangan membuat **Model Penyusutan** untuk tiap golongan, misalnya kendaraan dan peralatan kantor. Isinya metode, masa manfaat, akun penyusutan, akun beban, dan jurnalnya.
+1. **Periksa sekali saja:** Manajer Keuangan membuka **Model Penyusutan**. Tiga belas golongan umum sudah tersedia beserta akunnya. Pastikan masa manfaatnya ke konsultan pajak, lalu arsipkan yang tidak dipakai.
 2. Catat dan posting tagihannya seperti biasa. Pilih akun aset tetap di barisnya, bukan akun biaya.
 3. Buka **Item Jurnal**, cari nomor tagihannya, centang baris asetnya, lalu klik **Tindakan ▸ Buat Aset**. Aset barunya berstatus draf.
-4. Pilih **Model Penyusutan**, periksa nilai dan tanggal mulainya, lalu klik **Hitung Penyusutan** untuk melihat jadwalnya.
+4. **Model Penyusutan** sudah terpilih dari akunnya. Periksa nilai dan tanggal mulainya, lalu klik **Hitung Penyusutan** untuk melihat jadwalnya.
 5. Klik **Konfirmasi**.
 6. Penyusutan yang jatuh tempo diposting sendiri tiap hari. Tiap akhir bulan, periksa apakah ada yang tertinggal, lalu klik **Posting Penyusutan Jatuh Tempo**.
 7. **Dijual:** buat dan posting faktur penjualannya dengan akun aset tetap di barisnya. Buka asetnya, klik **Jual / Lepas**, pilih jual, lalu pilih fakturnya.
@@ -80,6 +80,8 @@ Berhenti sebelum mengklik **Buat Aset** bila tidak ingin menambah data.
 ## 5. Aturan & Guardrail di Balik Layar
 
 - **Aset tidak bisa dikonfirmasi tanpa akun dan jurnal.** Model Penyusutan mengisinya sekaligus.
+- **Model yang sudah Anda ubah atau hapus tidak dikembalikan** saat aplikasinya diperbarui.
+- **Tanah, software, dan alat berat besar tidak punya model bawaan.** Buat sendiri bila perlu.
 - **Penyusutan yang belum diposting menahan penutupan tahun.** Lihat [tutup tahun buku](/help/FIN-L4-04).
 - **Sisa nilainya dihitung sendiri saat dilepas.** Selisihnya dengan harga jual menjadi untung atau rugi.
 - **Penyusutan menurut pajak bisa berbeda dengan pembukuan.** Panduan ini hanya mencakup pembukuan. Tanyakan golongan dan tarif pajaknya ke konsultan pajak Anda.
@@ -88,7 +90,7 @@ Berhenti sebelum mengklik **Buat Aset** bila tidak ingin menambah data.
 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
-| Konfirmasi ditolak karena akun kosong | Model Penyusutan belum dipilih atau belum dibuat | Pilih modelnya, atau isi akun penyusutan, akun beban, dan jurnalnya sendiri |
+| Konfirmasi ditolak karena akun kosong | Akun di tagihannya belum punya model | Pilih model lain, atau isi akun penyusutan, akun beban, dan jurnalnya sendiri |
 | Pembeliannya sudah terlanjur masuk biaya | Akun di baris tagihannya keliru | Minta akuntan memindahkannya dengan entri jurnal, lalu buat asetnya |
 | Faktur penjualan aset tidak bisa dipilih saat menjual | Baris fakturnya memakai akun pendapatan | Kembalikan fakturnya ke draf, ganti akunnya ke akun aset, lalu posting lagi |
 | Aset berhenti dipakai sementara | Misalnya sedang direnovasi | Klik **Jeda**, lalu **Lanjutkan Penyusutan** saat dipakai lagi |

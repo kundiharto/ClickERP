@@ -3,6 +3,7 @@ from . import identity
 from . import inbox
 from . import binding
 from . import preference
+from . import partner
 from . import template
 from . import adapter
 from . import access

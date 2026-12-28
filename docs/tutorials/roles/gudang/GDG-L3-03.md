@@ -24,10 +24,10 @@ visibility: role_restricted
 status: verified
 sandbox_anchor: "Penerimaan berstatus Siap yang punya order pembelian."
 last_verified_at: "2026-12-28"
-friction_level: moderate
+friction_level: smooth
 current_step_count: 6
 automation_potential: partial
-friction_refs: [FRIC-RCV-01]
+friction_refs: []
 key_buttons: []
 evidence_files:
   - addons/clickerp_quality/models/integration.py
@@ -63,7 +63,7 @@ Jangan menekan **Validasi** pada penerimaan yang bukan milik latihan Anda.
 **Staf Gudang**
 
 1. Hitung dan cocokkan kode produknya sebelum membuka layar. Pisahkan yang tidak sesuai, beri tanda, lalu foto beserta surat jalannya.
-2. Terima hanya yang sesuai pesanan. **Kuantitas** tidak boleh lebih besar dari **Permintaan**. Bila sebagian barangnya salah, isi jumlah yang benar saja, klik **Validasi**, lalu pilih **Buat Backorder**.
+2. Isi jumlah yang datang, lalu klik **Validasi**. Bila melebihi pesanan, jendelanya bertanya: pilih **Terima Sesuai Pesanan**. **Terima Semuanya** hanya bila sudah disepakati, dengan alasannya. Bila sebagian barangnya salah, isi jumlah yang benar saja, klik **Validasi**, lalu pilih **Buat Backorder**.
 
 > **Estafet ke Pembelian:** kirim nomor penerimaan, foto, dan jumlah yang dipisahkan. Barangnya tidak dicatat di sistem sampai ada keputusan.
 
@@ -81,6 +81,8 @@ Jangan menekan **Validasi** pada penerimaan yang bukan milik latihan Anda.
 
 ## 5. Aturan & Guardrail di Balik Layar
 
+- **Pembelian ikut tahu.** **Terima Semuanya** membuat tugas untuk pembelinya, dan **Terima Sesuai Pesanan** menulis catatan di ordernya. Pertanyaan yang sama muncul di aplikasi Barcode.
+- **Toleransinya bisa diatur** di **Pengaturan ▸ Pembelian**. Bawaannya nol persen.
 - **Tagihan mengikuti jumlah yang diterima.** Kelebihan yang ikut divalidasi akan ikut ditawarkan di tagihannya.
 - **Mengubah order pembelian ikut mengubah penerimaannya.** Karena itu Gudang tidak perlu menambah barang sendiri di penerimaan.
 - **Pemeriksaan mutu wajib tetap menahan Validasi,** juga untuk barang yang ditambahkan belakangan.
@@ -89,9 +91,10 @@ Jangan menekan **Validasi** pada penerimaan yang bukan milik latihan Anda.
 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
-| Kelebihannya terlanjur divalidasi | Jumlahnya disamakan dengan yang datang | Buka penerimaannya, klik **Retur**, isi hanya kelebihannya, lalu klik **Tandai sebagai To Do**. Pilih **Hapus baris** bila ditanya soal jumlah nol. Klik **Validasi** saat barangnya keluar |
+| Kelebihannya terlanjur divalidasi | Jumlahnya disamakan dengan yang datang | Buka penerimaannya, klik **Retur**, isi hanya kelebihannya, lalu klik **Tandai sebagai To Do**. Klik **Validasi** saat barangnya keluar |
 | Barang yang salah terlanjur masuk sebagai barang yang benar | Kodenya tidak dicocokkan | Klik **Retur** untuk jumlah yang salah, lalu beri tahu Pembelian hari itu juga |
 | Tagihan pemasok menagih kelebihannya | Pemasok menagih sesuai yang dikirim | Minta Keuangan menahan pembayarannya sampai pemasok membetulkan tagihannya |
+| Diminta memilih sendiri nomor yang ditolak | Barangnya memakai nomor lot atau seri | Hapus nomor yang tidak diterima di penerimaannya, lalu klik **Validasi** lagi |
 | Barangnya rusak, bukan salah | Kerusakan punya alurnya sendiri | Ikuti [alat rusak saat kardusnya dibuka](/help/GDG-L3-01) |
 | Pemasok tidak pernah menjemput | Barang titipan menumpuk | Beri batas tanggal tertulis, dan simpan terpisah dengan label |
 

@@ -11,6 +11,10 @@
                 <button name="action_clickerp_read_receipt" string="Baca Struk" type="object" invisible="not clickerp_can_read"/>
             </xpath>
             <xpath expr="//sheet" position="before">
+                <field name="clickerp_prefill" invisible="1"/>
+                <div class="alert alert-info mb-0" role="status" invisible="not clickerp_prefill_hint">
+                    Terisi otomatis: <field name="clickerp_prefill_hint" class="fw-bold"/>. Ubah bila berbeda dari struknya.
+                </div>
                 <div class="alert alert-info mb-0" role="status" invisible="not clickerp_receipt_check">
                     Cocokkan dengan struk sebelum mengajukan: <field name="clickerp_receipt_check" class="fw-bold"/>
                 </div>

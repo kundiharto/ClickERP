@@ -22,7 +22,7 @@ Bulan pertama gajinya terpotong. Pelanggannya mengirim pertanyaan ke emailnya, d
 ## 4. Langkah Penyelesaian & Titik Estafet
 
 1. Karyawan mengajukan dari **Kepegawaian Saya**, atau SDM membuatkannya. Pilih **Cuti Hamil Ibu** untuk melahirkan, atau **Sakit** untuk sakit panjang.
-2. Isi seluruh rentang tanggalnya sekaligus, lalu lampirkan surat dokternya.
+2. Isi seluruh rentang tanggalnya sekaligus, lalu lampirkan surat dokternya. Bila suratnya menyusul, aplikasi yang mengingatkan.
 3. Isi **Pengganti Persetujuan** di pengajuannya bila orangnya juga menyetujui pekerjaan orang lain. Untuk itu ada [panduan mengalihkan keputusan](/help/MGT-L2-01).
 4. SDM memeriksa jenis dan tanggalnya, lalu menyetujui. Cuti melahirkan cukup disetujui SDM. Sakit juga menunggu atasannya.
 
@@ -43,7 +43,7 @@ Bulan pertama gajinya terpotong. Pelanggannya mengirim pertanyaan ke emailnya, d
 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
-| Banyak jenis cuti yang asing atau berbahasa Inggris | Daftarnya masih memuat jenis bawaan yang tidak dipakai | Pilih menurut nama di langkah 1. Minta Manajer SDM mengarsipkan yang tidak dipakai |
+| Masih ada jenis cuti yang tidak dipakai perusahaan | Hanya jenis penggajian, misalnya lembur, yang disembunyikan sendiri | Manajer SDM membuka **Kebijakan SDM ▸ Cuti ▸ Atur Jenis Cuti yang Bisa Diajukan**, lalu mematikan **Muncul di Ajukan Cuti** |
 | Melahirkan lebih cepat dari perkiraan | Pengajuannya belum dibuat | Ajukan setelahnya dengan tanggal yang benar, lalu lampirkan suratnya |
 | Slip gajinya sudah dikunci | Cutinya terlambat disetujui | Ikuti [cuti disetujui setelah slip disahkan](/help/HRG-L3-01) |
 | Sakitnya berubah menjadi berbulan-bulan | Awalnya hanya tiga hari | Buat pengajuan lanjutan dengan surat baru, jangan mengubah yang sudah disetujui |

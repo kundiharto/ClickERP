@@ -47,6 +47,8 @@
                             <field name="code"/>
                             <field name="model_id" readonly="state != 'draft'" options="{'no_create': True}"/>
                             <field name="applied_model_id" invisible="1"/>
+                            <field name="model_is_suggested" invisible="1"/>
+                            <div class="text-muted" colspan="2" invisible="state != 'draft' or not model_is_suggested">Masa manfaat dari model ini usulan umum. Pastikan ke konsultan pajak.</div>
                         </group>
                         <group string="Nilai Saat Ini">
                             <field name="salvage_value" readonly="state != 'draft'"/>
@@ -109,6 +111,8 @@
                 <filter name="open" string="Berjalan" domain="[('state', '=', 'open')]"/>
                 <filter name="paused" string="Ditahan" domain="[('state', '=', 'paused')]"/>
                 <filter name="close" string="Ditutup" domain="[('state', '=', 'close')]"/>
+                <separator/>
+                <filter name="archived" string="Diarsipkan" domain="[('active', '=', False)]"/>
                 <group>
                     <filter name="g_state" string="Status" context="{'group_by': 'state'}"/>
                     <filter name="g_account" string="Akun Aset" context="{'group_by': 'account_asset_id'}"/>
@@ -138,7 +142,7 @@
         <field name="view_mode">list,form,pivot</field>
         <field name="domain">[('state', '!=', 'model')]</field>
         <field name="context">{'default_state': 'draft', 'search_default_open': 1}</field>
-        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Belum ada aset</p><p>Aset dibuat manual, dari item jurnal ("Buat Aset"), atau otomatis dari tagihan vendor pada akun yang diatur "Buat Aset".</p></field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Belum ada aset</p><p>Aset dibuat manual, dari item jurnal ("Buat Aset"; akun dan masa manfaatnya terisi dari Model Penyusutan akun itu), atau otomatis dari tagihan vendor pada akun yang diatur "Buat Aset".</p></field>
     </record>
 
     <!-- Model Penyusutan -->
@@ -146,7 +150,8 @@
         <field name="name">account.asset.model.list</field>
         <field name="model">account.asset</field>
         <field name="arch" type="xml">
-            <list><field name="name"/><field name="method"/><field name="method_number"/><field name="method_period"/><field name="account_asset_id"/><field name="journal_id"/></list>
+            <list><field name="name"/><field name="method"/><field name="method_number"/><field name="method_period"/><field name="account_asset_id"/><field name="journal_id"/>
+                <field name="is_suggested" optional="show"/><field name="active" column_invisible="1"/></list>
         </field>
     </record>
     <record id="view_account_asset_model_form" model="ir.ui.view">
@@ -154,7 +159,14 @@
         <field name="model">account.asset</field>
         <field name="arch" type="xml">
             <form>
+                <div class="alert alert-info mb-0" role="status" invisible="not is_suggested">
+                    Masa manfaat model ini usulan umum menurut kelompok harta di aturan pajak. Pastikan ke konsultan pajak, lalu ubah atau arsipkan bila perusahaan Anda memakai yang lain.
+                    Yang sudah Anda ubah tidak ditimpa saat aplikasi diperbarui.
+                </div>
                 <sheet>
+                    <widget name="web_ribbon" title="Diarsipkan" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <field name="is_suggested" invisible="1"/>
                     <field name="state" invisible="1"/>
                     <div class="oe_title"><label for="name" string="Nama Model Penyusutan"/><h1><field name="name"/></h1></div>
                     <group>

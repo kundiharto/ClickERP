@@ -31,11 +31,11 @@ required_permissions: [clickerp_pi_core.group_pi_user]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Publikasi berstatus terbit. Jangan klik Periksa Sekarang pada alamat website sungguhan saat latihan."
-last_verified_at: "2026-12-26"
-friction_level: moderate
+last_verified_at: "2026-12-28"
+friction_level: smooth
 current_step_count: 8
 automation_potential: partial
-friction_refs: [FRIC-WEB-01]
+friction_refs: []
 key_buttons: ["Periksa Sekarang", "Minta Ditarik", "Sudah Ditarik", "Tandai Sudah Diperiksa", "Terbitkan Versi Terbaru"]
 evidence_files:
   - addons/clickerp_pi_content/models/publication.py
@@ -80,7 +80,7 @@ Halaman lain masih hidup, tetapi ketelitiannya memakai angka lama. Pelanggan mem
 > **Estafet ke Teknisi:** bila angkanya diragukan, minta kepastian sebelum menulis ulang.
 
 5. Buka kontennya, klik **Buat Versi Baru**, perbarui isinya, lalu klik **Ajukan**.
-6. Setelah disetujui, perbarui halaman di website. Buka publikasinya, lalu klik **Terbitkan Versi Terbaru**.
+6. Setelah disetujui, klik **Salin Paket Terbit** dan perbarui halaman di website. Buka publikasinya, lalu klik **Terbitkan Versi Terbaru**.
 7. Kembali ke daftar dampak, lalu klik **Tandai Sudah Diperiksa**.
 
 **Bila halamannya harus turun**

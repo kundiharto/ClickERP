@@ -10,7 +10,7 @@
         <field name="sequence">10</field>
         <field name="title">Aset masih draf</field>
         <field name="body">Penyusutan belum berjalan.</field>
-        <field name="steps">Isi nilai perolehan, tanggal, dan metode.
+        <field name="steps">Isi nilai perolehan, tanggal, dan Akun Aset. Model Penyusutan yang cocok terpilih sendiri; periksa durasinya.
 Klik “Konfirmasi” — jadwal penyusutan dibuat.</field>
         <field name="highlight_buttons">validate</field>
     </record>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_gap_list" model="ir.ui.view">
+        <field name="name">hcm.commission.gap.list</field>
+        <field name="model">hcm.commission.gap</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="seller" width="170px"/><field name="reason" width="230px"/><field name="invoice_count" string="Faktur" width="90px" sum="Total"/><field name="invoice_refs" optional="hide"/>
+                <field name="user_id" column_invisible="1"/><field name="period_state" column_invisible="1"/>
+                <button name="action_complete" type="object" string="Lengkapi" class="btn-link"/>
+                <button name="action_invoices" type="object" string="Lihat Faktur" class="btn-link" invisible="reason == 'no_seller'"/>
+                <button name="action_exempt" type="object" string="Tidak Berkomisi" class="btn-link" invisible="not user_id or period_state != 'draft'" groups="hr.group_hr_manager,clickerp_payroll.group_payroll_manager"/>
+            </list>
+        </field>
+    </record>
+</odoo>

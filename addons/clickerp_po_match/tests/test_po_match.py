@@ -109,6 +109,102 @@ class TestPoMatch(RevisionCommon):
         with self.assertRaisesRegex(UserError, 'Kirim penawarannya dulu'):
             self.start()
 
+    def revise_with(self, *rows, **vals):
+        match = self.start()
+        match.write({'po_number': 'PO-3', 'po_text': self.paste(*rows)})
+        match.action_read()
+        if vals:
+            match.line_ids[0].write(vals)
+        return match, match.action_revise_fill()
+
+    def test_fill_from_po(self):
+        """Angka yang sudah terbaca tidak diketik ulang. Yang tidak berpasangan tidak disentuh, tetapi disebutkan."""
+        match, action = self.revise_with(('Mesin Uji Revisi', 5, 'unit', 19 * M, 95 * M), ('Tangga lipat', 1, 'unit', 5 * M, 5 * M))
+        machine, cable = self.order.order_line
+        self.assertEqual((match.state, self.order.state, self.order.quote_revision), ('revise', 'draft', 1))
+        self.assertEqual((machine.product_uom_qty, machine.price_unit, machine.discount), (5, 19 * M, 0))
+        self.assertEqual((cable.product_uom_qty, cable.price_unit), (10, 1 * M), 'baris yang tidak ada di PO tidak disentuh')
+        self.assertEqual(len(self.order.order_line), 2, 'barang yang tidak ditawarkan tidak ditambahkan')
+        self.assertEqual((action['params']['type'], action['params']['next']['res_id']), ('warning', self.order.id), 'penawarannya langsung terbuka')
+        for text in (action['params']['message'], str(self.order.message_ids[0].body)):
+            self.assertIn('Tangga lipat', text)
+            self.assertIn('Kabel Uji Revisi', text)
+        self.assertEqual(self.order.message_ids[0].author_id, self.seller.partner_id)
+        self.send()
+        self.assertEqual(self.order.state, 'sent', 'harga di atas batas langsung dapat dikirim')
+
+    def test_fill_keeps_the_price_that_is_already_right(self):
+        self.order.with_user(self.seller).action_quote_revise()
+        self.order.order_line[0].sudo().write({'discount': 10})
+        self.send()
+        # harga daftar yang berubah sesudah penawaran tidak boleh ikut masuk saat jumlahnya diisi
+        self.product.list_price = 25 * M
+        _match, action = self.revise_with(('Mesin Uji Revisi', 4, 'unit', 18 * M, 72 * M), ('Kabel Uji Revisi', 10, 'pcs', 1 * M, 10 * M))
+        self.assertEqual((self.order.order_line[0].product_uom_qty, self.order.order_line[0].price_unit, self.order.order_line[0].discount), (4, 20 * M, 10))
+        self.assertEqual(action['params']['type'], 'success')
+
+    def test_fill_below_the_limit_is_still_held(self):
+        """Mengisi dari PO bukan jalan pintas: harga di bawah batas tetap ditahan saat dikirim."""
+        self.revise_with(('Mesin Uji Revisi', 2, 'unit', 5 * M, 10 * M), ('Kabel Uji Revisi', 10, 'pcs', 1 * M, 10 * M))
+        self.assertEqual(self.order.order_line[0].price_unit, 5 * M)
+        order = self.order.with_user(self.seller)
+        self.assertIn('Harga di bawah batas', order._quote_hold_message())
+        for send in (order.action_quotation_send, order.action_quotation_sent, order.action_confirm):
+            with self.assertRaisesRegex(UserError, 'Harga di bawah batas'):
+                send()
+        self.assertFalse(self.order.order_line.sudo().pi_price_override_id)
+
+    def test_fill_below_the_minimum_order_is_still_held(self):
+        if 'sale_moq' not in self.env['product.template']._fields:
+            self.skipTest('Kendali Penjualan tidak terpasang')
+        self.product.sudo().sale_moq = 2
+        self.revise_with(('Mesin Uji Revisi', 1, 'unit', 20 * M, 20 * M), ('Kabel Uji Revisi', 10, 'pcs', 1 * M, 10 * M))
+        with self.assertRaisesRegex(UserError, 'minimum'):
+            self.order.with_user(self.seller).action_quotation_sent()
+
+    def test_fill_adds_up_split_deliveries_and_units(self):
+        self.revise_with(('Kabel Uji Revisi', 2, 'lusin', 10.8 * M, 21.6 * M), ('Kabel Uji Revisi', 6, 'pcs', 0.9 * M, 5.4 * M), ('Mesin Uji Revisi', 2, 'unit', 20 * M, 40 * M))
+        cable = self.order.order_line[1]
+        self.assertEqual((cable.product_uom_qty, cable.product_uom_id), (30, self.extra.uom_id))
+        self.assertAlmostEqual(cable.price_unit, 0.9 * M, places=2)
+
+    def test_fill_leaves_doubtful_numbers_to_people(self):
+        """Harga kosong, harga yang berbeda antarbaris, dan satuan yang tidak bisa dibandingkan tidak ditebak."""
+        _match, action = self.revise_with(('Kabel Uji Revisi', 4, 'pcs', 0.9 * M, 3.6 * M), ('Kabel Uji Revisi', 4, 'pcs', 0.8 * M, 3.2 * M), ('Mesin Uji Revisi', 3, 'unit', '', ''))
+        machine, cable = self.order.order_line
+        self.assertEqual((cable.product_uom_qty, cable.price_unit), (8, 1 * M), 'jumlahnya jelas, harganya tidak')
+        self.assertEqual((machine.product_uom_qty, machine.price_unit), (3, 20 * M))
+        self.assertEqual(action['params']['type'], 'warning')
+
+    def test_fill_skips_unknown_units(self):
+        self.revise_with(('Mesin Uji Revisi', 5, 'unit', 19 * M, 95 * M), ('Kabel Uji Revisi', 10, 'pcs', 1 * M, 10 * M), uom_text='kg')
+        self.assertEqual((self.order.order_line[0].product_uom_qty, self.order.order_line[0].price_unit), (2, 20 * M))
+
+    def test_fill_skips_a_price_that_does_not_add_up(self):
+        """Harga kotor dengan potongan per baris: harga satuannya bukan harga yang disepakati."""
+        self.revise_with(('Mesin Uji Revisi', 3, 'unit', 22 * M, 60 * M), ('Kabel Uji Revisi', 10, 'pcs', 1 * M, 10 * M))
+        self.assertEqual((self.order.order_line[0].product_uom_qty, self.order.order_line[0].price_unit), (3, 20 * M))
+
+    def test_fill_does_not_take_a_price_that_includes_tax(self):
+        """PO yang menulis harga termasuk PPN bukan permintaan menaikkan harga."""
+        self.order.with_user(self.seller).action_quote_revise()
+        self.order.order_line[0].sudo().tax_ids = self.env['account.tax'].create({'name': 'PPN Uji 11%', 'amount': 11, 'company_id': self.order.company_id.id})
+        self.send()
+        _match, action = self.revise_with(('Mesin Uji Revisi', 3, 'unit', 22.2 * M, 66.6 * M), ('Kabel Uji Revisi', 10, 'pcs', 1 * M, 10 * M))
+        self.assertEqual((self.order.order_line[0].product_uom_qty, self.order.order_line[0].price_unit), (3, 20 * M))
+        self.assertIn('termasuk pajak', action['params']['message'])
+
+    def test_only_sent_quotations_and_their_owner(self):
+        match = self.start()
+        match.write({'po_number': 'PO-4', 'po_text': self.paste(('Mesin Uji Revisi', 5, 'unit', 19 * M, 95 * M))})
+        match.action_read()
+        with self.assertRaises(AccessError):
+            match.with_user(self.other).action_revise_fill()
+        self.order.with_user(self.seller).action_confirm()
+        with self.assertRaisesRegex(UserError, 'sudah dikonfirmasi'):
+            match.action_revise_fill()
+        self.assertEqual(self.order.order_line[0].product_uom_qty, 2)
+
     def test_type_by_hand(self):
         match = self.start()
         with self.assertRaisesRegex(UserError, 'tempel isinya'):

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_policy_form" model="ir.ui.view">
+        <field name="name">clickerp.subscription.policy.form</field>
+        <field name="model">clickerp.subscription.policy</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0" duplicate="0">
+                <sheet>
+                    <div class="oe_title"><h1>Pengaturan Langganan</h1><field name="company_id" readonly="1" groups="base.group_multi_company"/></div>
+                    <group>
+                        <group string="Pengingat perpanjangan" name="remind">
+                            <field name="remind"/>
+                            <field name="ahead_days" invisible="not remind"/>
+                            <field name="term_months"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_policy" model="ir.actions.server">
+        <field name="name">Pengaturan Langganan</field>
+        <field name="model_id" ref="model_clickerp_subscription_policy"/>
+        <field name="state">code</field>
+        <field name="code">action = model._open()</field>
+        <field name="group_ids" eval="[(4, ref('group_subscription_manager'))]"/>
+    </record>
+</odoo>

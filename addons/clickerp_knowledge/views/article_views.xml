@@ -43,6 +43,7 @@
                         <group>
                             <field name="owner_id" readonly="not can_edit"/>
                             <field name="user_permission"/>
+                            <field name="sop_template" invisible="not is_template" readonly="not can_edit"/>
                         </group>
                     </group>
                     <field name="body" widget="html" readonly="not can_edit" placeholder="Tulis di sini… ketik / untuk perintah editor"/>

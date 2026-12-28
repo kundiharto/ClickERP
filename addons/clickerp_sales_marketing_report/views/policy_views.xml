@@ -17,6 +17,9 @@
                             <field name="manager_id" widget="many2one_avatar_user" options="{'no_create': True}"/>
                             <field name="director_id" widget="many2one_avatar_user" options="{'no_create': True}"/>
                         </group>
+                        <group string="Target">
+                            <field name="target_remind_day"/>
+                        </group>
                         <group string="Cross-sell">
                             <field name="accessory_category_ids" widget="many2many_tags" options="{'no_create': True}" placeholder="Pilih kategori aksesori"/>
                             <field name="calibration_category_ids" widget="many2many_tags" options="{'no_create': True}" placeholder="Pilih kategori jasa kalibrasi"/>

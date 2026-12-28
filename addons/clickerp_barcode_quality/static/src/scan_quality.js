@@ -163,6 +163,8 @@ patch(BarcodeApp.prototype, {
         this.qualityStop(res, dlg.backorder);
         if (res.status === "backorder") {
             this.state.backorder = true;
+        } else if (res.action) {
+            await this.openWindow(res.action);
         } else if (res.redirect) {
             this.openForm(res.redirect.model, res.redirect.id);
         }

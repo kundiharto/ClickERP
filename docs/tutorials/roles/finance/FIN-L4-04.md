@@ -20,10 +20,10 @@ visibility: role_restricted
 status: verified
 sandbox_anchor: "Penutupan untuk tahun berjalan. Hasil periksanya tampil setelah mengklik Tinjau."
 last_verified_at: "2026-12-28"
-friction_level: moderate
+friction_level: smooth
 current_step_count: 7
 automation_potential: partial
-friction_refs: [FRIC-CLS-02]
+friction_refs: []
 key_buttons: ["Tinjau", "Periksa Ulang", "Validasi", "Buat Entri Penutup", "Kunci Tahun Buku", "Buka Kembali"]
 evidence_files:
   - addons/clickerp_account_closing/models/closing.py

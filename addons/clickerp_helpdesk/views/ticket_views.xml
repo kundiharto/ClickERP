@@ -112,6 +112,7 @@
                 <filter name="archived" string="Diarsipkan" domain="[('active', '=', False)]"/>
                 <group>
                     <filter name="g_team" string="Tim" context="{'group_by': 'team_id'}"/>
+                    <filter name="g_type" string="Tipe Tiket" context="{'group_by': 'ticket_type_id'}"/>
                     <filter name="g_stage" string="Tahap" context="{'group_by': 'stage_id'}"/>
                     <filter name="g_user" string="Penanggung Jawab" context="{'group_by': 'user_id'}"/>
                     <filter name="g_priority" string="Prioritas" context="{'group_by': 'priority'}"/>
@@ -125,7 +126,7 @@
         <field name="name">clickerp.helpdesk.ticket.pivot</field>
         <field name="model">clickerp.helpdesk.ticket</field>
         <field name="arch" type="xml">
-<pivot><field name="team_id" type="row"/><field name="stage_id" type="col"/><field name="hours_to_close" type="measure"/><field name="hours_to_first_response" type="measure"/></pivot></field>
+<pivot display_quantity="1"><field name="team_id" type="row"/><field name="sla_failed_rate" type="measure"/><field name="hours_to_close" type="measure" string="Rata-rata Jam hingga Ditutup"/><field name="hours_to_first_response" type="measure" string="Rata-rata Jam hingga Respons Pertama"/></pivot></field>
     </record>
     <record id="view_ticket_graph" model="ir.ui.view">
         <field name="name">clickerp.helpdesk.ticket.graph</field>
@@ -154,6 +155,17 @@
         <field name="search_view_id" ref="view_ticket_search"/>
         <field name="context">{'search_default_g_team': 1}</field>
     </record>
+    <!-- Favorit bersama: saringan, kelompok, dan ukurannya terpasang sekali klik. Yang diubah atau diarsipkan pengguna tidak ditimpa saat modul diperbarui. -->
+    <data noupdate="1">
+    <record id="filter_ticket_late_causes" model="ir.filters">
+        <field name="name">Penyebab Terlambat</field>
+        <field name="model_id">clickerp.helpdesk.ticket</field>
+        <field name="user_ids" eval="False"/>
+        <field name="action_id" ref="action_ticket_analysis"/>
+        <field name="domain">[('sla_failed', '=', True)]</field>
+        <field name="context">{'group_by': ['ticket_type_id', 'team_id'], 'pivot_measures': ['__count', 'hours_to_close', 'hours_to_first_response'], 'pivot_column_groupby': []}</field>
+    </record>
+    </data>
     <record id="view_ticket_rating_list" model="ir.ui.view">
         <field name="name">clickerp.helpdesk.ticket.rating.list</field>
         <field name="model">clickerp.helpdesk.ticket</field>

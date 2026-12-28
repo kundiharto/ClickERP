@@ -19,12 +19,13 @@ class AccountMove(models.Model):
         acc = line.account_id
         qty = int(line.quantity) if acc.multiple_assets_per_line and line.quantity and line.quantity > 1 else 1
         Asset = self.env['account.asset']
+        model = Asset._model_for(acc, line.company_id)
         for _i in range(qty):
             vals = {'name': line.name or line.move_id.name, 'original_value': line.balance / qty, 'acquisition_date': line.move_id.invoice_date or line.move_id.date,
                     'account_asset_id': acc.id, 'company_id': line.company_id.id, 'original_move_line_ids': [(4, line.id)],
                     'analytic_distribution': line.analytic_distribution or False}
-            if acc.asset_model_id:
-                vals.update(Asset._model_vals(acc.asset_model_id), model_id=acc.asset_model_id.id)
+            if model:
+                vals = Asset._with_model(vals, model)
             asset = Asset.create(vals)
             if acc.create_asset == 'validate':
                 asset.validate()

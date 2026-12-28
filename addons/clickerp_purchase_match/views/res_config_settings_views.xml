@@ -26,6 +26,14 @@
                         </div>
                     </div>
                 </setting>
+                <setting id="clickerp_over_receipt" string="Penerimaan Melebihi Pesanan" company_dependent="1"
+                         help="Bila yang datang lebih banyak dari order, Staf Gudang memilih: terima sesuai pesanan, atau terima semuanya dengan alasan. Pembelinya diberi tahu.">
+                    <div class="d-flex align-items-baseline gap-2 mt-2">
+                        <label for="receipt_qty_tolerance" class="text-nowrap"/>
+                        <field name="receipt_qty_tolerance" class="oe_inline"/>
+                    </div>
+                    <div class="text-muted">0 = setiap kelebihan ditanyakan.</div>
+                </setting>
                 <setting id="clickerp_vendor_dp" string="Uang Muka ke Vendor" company_dependent="1"
                          help="Uang muka yang belum dipotong tampil di tagihan vendor itu berikutnya, dan dipotong dengan satu klik.">
                     <div class="content-group mt-2">

@@ -26,8 +26,8 @@ Tahun kedua, sales yang memegangnya sudah pindah. Tidak ada yang menagih dan tid
 2. Isi baris jasanya. Biaya sekali bayar, misalnya survei awal, boleh ditulis di baris tersendiri.
 3. Isi **Mulai** di tab **Langganan** bila kontraknya tidak berjalan hari ini, lalu konfirmasi setelah pelanggan setuju.
 4. Biarkan sistem menagih. Setiap hari sistem memeriksa **Faktur Berikutnya** dan menerbitkan faktur yang sudah waktunya.
-5. Jadwalkan aktivitas untuk diri sendiri 60 hari sebelum periode berakhir, dengan judul "Tawarkan perpanjangan".
-6. Saat waktunya tiba, buka kontraknya dan klik **Perpanjang**. Sistem membuat penawaran baru dari isi yang sama.
+5. Tunggu pengingatnya. Mulai 60 hari sebelum **Masa Kontrak Berakhir**, kontraknya muncul di **Pekerjaan Saya**.
+6. Buka kontraknya dari sana, lalu klik **Perpanjang**. Sistem membuat penawaran baru dari isi yang sama.
 7. Sesuaikan harganya sebelum penawaran itu dikirim. Biaya sekali bayar tidak ikut disalin; tulis lagi hanya bila memang dikerjakan ulang. Setelah dikonfirmasi, kontrak lama ditutup sendiri.
 
 > **Estafet ke Keuangan:** beri tahu bila pelanggan meminta nomor PO di faktur atau termin khusus. Faktur kontrak terbit otomatis, jadi permintaan itu harus tercatat sebelum tanggal tagihnya.
@@ -40,6 +40,9 @@ Tahun kedua, sales yang memegangnya sudah pindah. Tidak ada yang menagih dan tid
 - **Perpanjangan dimulai saat kontrak lama selesai**, jadi tidak ada periode yang ditagih dua kali.
 - **Periode yang belum dimulai tidak tertagih tanpa sengaja.** **Tagih Sekarang** menampilkan periode dan jumlahnya dulu.
 - **Masa jeda tidak ditagih, kecuali Anda memilihnya.** Bila ada periode yang terlewat, **Lanjutkan** menanyakannya sekali.
+- **Pengingatnya hilang setelah penawaran perpanjangannya dibuat,** dan muncul lagi bila penawaran itu batal. Pelanggan tidak dikirimi apa pun.
+- **Kontrak tanpa sales tetap terlihat** di Pekerjaan Saya milik Manajer Penjualan.
+- **Kontrak bulanan diingatkan setahun sekali,** dihitung dari tanggal mulainya. Jumlah harinya dan masa kontraknya diatur di **Langganan ▸ Konfigurasi ▸ Pengaturan**.
 - **Kontrak tidak berakhir sendiri.** Penagihan berjalan sampai kontraknya diperpanjang, dijeda, atau ditutup.
 - **Yang gagal ditagih ditandai Pengecualian.** Penagihannya berhenti dan penjualnya mendapat aktivitas.
 - **Kontrak yang pernah ditagih tidak bisa dibatalkan.** Gunakan **Tutup Langganan** dan pilih alasannya.

@@ -6,7 +6,7 @@ from markupsafe import Markup
 
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
-from odoo.tools import html_escape
+from odoo.tools import SQL, html_escape
 from odoo.tools.sql import escape_psql
 
 from odoo.addons.clickerp_ai.models.ai_core import NOT_CONFIGURED
@@ -51,12 +51,14 @@ class HelpdeskTicket(models.Model):
     close_date = fields.Datetime('Ditutup Pada', copy=False)
     assign_date = fields.Datetime('Ditugaskan Pada', copy=False)
     first_response_date = fields.Datetime('Respons Pertama', copy=False)
-    hours_to_close = fields.Float('Jam hingga Ditutup', compute='_compute_hours', store=True)
-    hours_to_first_response = fields.Float('Jam hingga Respons Pertama', compute='_compute_hours', store=True)
+    hours_to_close = fields.Float('Jam hingga Ditutup', compute='_compute_hours', store=True, aggregator='avg')
+    hours_to_first_response = fields.Float('Jam hingga Respons Pertama', compute='_compute_hours', store=True, aggregator='avg')
 
     sla_ids = fields.One2many('clickerp.helpdesk.ticket.sla', 'ticket_id', 'SLA')
     sla_deadline = fields.Datetime('Tenggat SLA', compute='_compute_sla', store=True)
     sla_failed = fields.Boolean('SLA Gagal', compute='_compute_sla', store=True)
+    sla_failed_rate = fields.Float('SLA Gagal (%)', compute='_compute_sla_failed_rate', compute_sql='_compute_sql_sla_failed_rate', compute_sudo=True, aggregator='avg', digits=(5, 1),
+                                   help='Bagian tiket yang melewati target, dihitung dari tiket yang punya target SLA. Tiket tanpa target tidak ikut dihitung.')
 
     rating_token = fields.Char(copy=False, default=lambda s: secrets.token_urlsafe(16), index=True)
     rating_score = fields.Selection(RATINGS, 'Rating', copy=False, tracking=True)
@@ -104,6 +106,23 @@ class HelpdeskTicket(models.Model):
             ongoing = rec.sla_ids.filtered(lambda s: s.status == 'ongoing' and s.deadline)
             rec.sla_deadline = min(ongoing.mapped('deadline')) if ongoing else False
             rec.sla_failed = any(s.status == 'failed' for s in rec.sla_ids)
+
+    @api.depends('sla_failed')
+    def _compute_sla_failed_rate(self):
+        for rec in self:
+            rec.sla_failed_rate = 100.0 if rec.sla_failed else 0.0
+
+    def _compute_sql_sla_failed_rate(self, table):
+        """Kosong bagi tiket tanpa target atau yang dibatalkan, supaya rata-ratanya menjadi persentase dari tiket yang memang diukur."""
+        return SQL('(CASE WHEN %s THEN 100.0 WHEN EXISTS (SELECT 1 FROM clickerp_helpdesk_ticket_sla target WHERE target.ticket_id = %s AND target.status != %s) THEN 0.0 END)',
+                   table.sla_failed, table.id, 'cancelled')
+
+    def _read_group_select(self, table, aggregate_spec):
+        """Tiket yang belum ditutup atau belum direspons tidak ikut rata-rata; nol di sana berarti belum ada waktunya."""
+        dates = {'hours_to_close:avg': 'close_date', 'hours_to_first_response:avg': 'first_response_date'}
+        if aggregate_spec in dates:
+            return SQL('AVG(%s) FILTER (WHERE %s IS NOT NULL)', table[aggregate_spec.split(':')[0]], table[dates[aggregate_spec]])
+        return super()._read_group_select(table, aggregate_spec)
 
     @api.depends('rating_score')
     def _compute_rating_value(self):

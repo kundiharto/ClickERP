@@ -302,19 +302,23 @@ class SalesTargetCopy(models.TransientModel):
     _name = 'clickerp.sales.target.copy'
     _description = 'Salin Target'
 
-    from_year = fields.Integer('Dari Tahun', required=True, default=lambda s: s._last()[0])
-    from_month = fields.Selection(MONTHS, 'Dari Bulan', default=lambda s: s._last()[1])
-    to_year = fields.Integer('Ke Tahun', required=True, default=lambda s: fields.Date.context_today(s).year)
-    to_month = fields.Selection(MONTHS, 'Ke Bulan', default=lambda s: str(fields.Date.context_today(s).month))
+    from_year = fields.Integer('Dari Tahun', required=True, default=lambda s: s._window()[0].year)
+    from_month = fields.Selection(MONTHS, 'Dari Bulan', default=lambda s: str(s._window()[0].number))
+    to_year = fields.Integer('Ke Tahun', required=True, default=lambda s: s._window()[1].year)
+    to_month = fields.Selection(MONTHS, 'Ke Bulan', default=lambda s: str(s._window()[1].number))
     increase_pct = fields.Float('Ubah Angka (%)', digits=(6, 2), help='10 = naik 10%, -5 = turun 5%. Persentase dan rata-rata tidak ikut berubah.')
 
     @api.model
-    def _last(self):
-        """Periode bertarget terakhir sebelum bulan ini."""
-        today = fields.Date.context_today(self)
-        last = self.env['clickerp.sales.target'].search([('company_id', '=', self.env.company.id), ('is_active', '=', True), ('month', '!=', False), ('period_start', '<', today.replace(day=1))], order='period_start desc', limit=1)
-        before = Period.containing(today).previous()
-        return (last.year, last.month) if last else (before.year, str(before.number))
+    def _window(self):
+        """(asal, tujuan). Bulan ini diisi dari periode bertarget terakhir; bila bulan ini sudah punya target, yang disiapkan bulan depan."""
+        Target, access = self.env['clickerp.sales.target'], self.env['clickerp.sales.report.access']
+        this = Period.containing(fields.Date.context_today(self))
+        monthly = [('company_id', '=', self.env.company.id), ('is_active', '=', True), ('month', '!=', False)]
+        # Hanya target yang memang dikelola orang ini: target ketua tim sendiri bukan tanda timnya sudah diisi.
+        if Target.search([*monthly, ('period_start', '=', this.start)]).filtered(lambda t: access._manages_target(t.scope_type, t.team_id.id, t.user_id.id)):
+            return this, Period.containing(this.end)
+        last = Target.search([*monthly, ('period_start', '<', this.start)], order='period_start desc', limit=1)
+        return last._period() if last else this.previous(), this
 
     def action_copy(self):
         self.ensure_one()

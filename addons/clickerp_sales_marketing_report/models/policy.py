@@ -31,9 +31,13 @@ class SalesReportPolicy(models.Model):
     manager_id = fields.Many2one('res.users', 'Penanda Tangan: Manajer', domain="[('share', '=', False)]", tracking=True)
     director_id = fields.Many2one('res.users', 'Penanda Tangan: Direktur', domain="[('share', '=', False)]", tracking=True)
 
+    target_remind_day = fields.Integer('Ingatkan Target Mulai Tanggal', default=25, tracking=True,
+                                       help='Mulai tanggal ini, Manajer Penjualan melihat pengingat di Pekerjaan Saya selama target bulan depan masih kosong. 0 berarti tidak diingatkan.')
+
     _company_unique = models.Constraint('unique(company_id)', 'Pengaturan untuk perusahaan ini sudah ada.')
     _ranges = models.Constraint('CHECK(score_cap BETWEEN 100 AND 300 AND min_coverage BETWEEN 1 AND 100 AND retention_months BETWEEN 1 AND 36 AND churn_factor BETWEEN 1 AND 10)',
                                 'Nilai pengaturan di luar batas: pencapaian 100–300%, bobot 1–100%, retensi 1–36 bulan, risiko 1–10 kali.')
+    _remind_day = models.Constraint('CHECK(target_remind_day BETWEEN 0 AND 31)', 'Tanggal pengingat target harus 1–31, atau 0 untuk mematikannya.')
 
     @api.depends('number_format', 'company_code')
     def _compute_number_example(self):

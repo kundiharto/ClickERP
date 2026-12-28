@@ -82,6 +82,7 @@ Dokumen, tanda tangan, persetujuan, pengetahuan, dan jadwal tim di satu tempat.
 - Kode OTP lewat email
 - Jejak audit berantai hash
 - **Hasilnya mengikuti izin data asalnya.** Tanpa memilih folder, perjanjian pelanggan hanya terbaca orang yang boleh membuka pesanannya. Kontrak yang dikirim dari data karyawan masuk folder SDM dan hanya terbaca petugas SDM. Yang dikirim dari Kontak, atau langsung dari Sign, hanya terbaca pengirimnya dan Administrator Sign. Folder yang Anda pilih sendiri memakai izin folder itu, kecuali untuk kontrak karyawan.
+- **Hasil dari data karyawan tersimpan sendiri** di Dokumen karyawannya bila templatnya punya **Jenis Dokumen Karyawan**. Tanggal habisnya diisi pengirim lewat satu tugas.
 - Banyak dokumen sekaligus. Centang barisnya di daftar penawaran, kontak, karyawan, atau tugas, lalu **Tindakan ▸ Minta Tanda Tangan**. Tiap dokumen mendapat permintaannya sendiri.
 
 **Batasan saat ini**
@@ -143,12 +144,15 @@ Dokumen, tanda tangan, persetujuan, pengetahuan, dan jadwal tim di satu tempat.
 **Kemampuan**
 
 - Hak akses per artikel
+- Artikel dari templat SOP hanya bisa diubah pemilik dan anggota yang ditunjuk; karyawan lain membaca saja
+- Akses bawaan artikel baru diatur administrator di **Knowledge ▸ Pengaturan**
 - Riwayat versi
 - Favorit, templat, dan berbagi web
 
 **Batasan saat ini**
 
 - Pencarian masih berdasarkan kata pada judul dan isi.
+- SOP yang dibuat sebelum 28 Desember 2026 tidak berubah sendiri. Pemiliknya mengganti **Akses Umum** menjadi **Bisa Membaca**.
 
 ## Planning
 

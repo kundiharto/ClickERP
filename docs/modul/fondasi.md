@@ -219,6 +219,7 @@ Isinya ditulis di [docs/tutorials](../tutorials/README.md).
 
 - Warna, huruf, dan ikon yang seragam
 - Halaman masuk bertema
+- Channel di **Diskusi** yang bisa dibaca semua orang ditandai **Terbuka untuk semua karyawan**. Saat membuat channel, pilih siapa yang boleh bergabung. Channel lama tidak diubah
 - Kotak pesan yang terlipat menampilkan jumlah pesan, aktivitas, dan lampiran. Angka aktivitasnya merah bila ada yang terlambat. Catatan otomatis dari sistem tidak ikut dihitung.
 - Pilihan buka atau lipat diingat per jenis dokumen. Tiket pelanggan terbuka sejak awal, dan tautan dari notifikasi selalu membuka pesannya.
 - [Design system](../dashboard.md)

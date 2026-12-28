@@ -230,6 +230,7 @@ Kasusnya menemukan sendiri pengiriman ke pelanggan dan penerimaan dari pemasokny
 - Setiap tombol menyiapkan dokumen dengan jumlah kasusnya. Tidak ada yang divalidasi, diposting, atau dikirim sendiri. Dokumen yang sudah ada dibuka, bukan dibuat dua kali.
 - Klaim yang belum dijawab setelah 7 hari muncul di Insights bagian Pembelian. Harinya diubah di **Pengaturan ▸ Pembelian ▸ Klaim Pemasok**.
 - Nota kredit pelanggan tidak menunggu jawaban pemasok.
+- **Retur sebagian:** isi jumlah yang kembali saja. Barang yang jumlahnya nol dibuang sendiri, dan **Kirim Pengganti** hanya memuat barang yang kembali.
 
 **Kemampuan**
 

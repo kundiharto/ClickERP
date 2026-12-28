@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_over_receipt_stock,over.receipt.stock,clickerp.over.receipt,stock.group_stock_user,crud,
+access_over_receipt_line_stock,over.receipt.line.stock,clickerp.over.receipt.line,stock.group_stock_user,crud,

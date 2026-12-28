@@ -48,6 +48,10 @@
                             <field name="team_leave_percent" invisible="team_leave_rule == 'off'"/>
                             <field name="team_leave_min" invisible="team_leave_rule == 'off'"/>
                         </group>
+                        <group string="Pengajuan" name="request">
+                            <field name="leave_document_days"/>
+                            <button name="action_leave_types" type="object" string="Atur Jenis Cuti yang Bisa Diajukan" class="btn-secondary" colspan="2"/>
+                        </group>
                         <group string="Cuti Bersama" name="joint"><field name="joint_leave_rule" widget="radio"/></group>
                     </group>
                 </page>

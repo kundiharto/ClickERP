@@ -893,6 +893,10 @@ class ClickerpBarcodeService(models.AbstractModel):
             if wiz == 'stock.backorder.confirmation':
                 return self._res('backorder', env._('Sebagian barang belum lengkap. Buat backorder untuk sisanya?'),
                                  data=self._data(doc))
+            if res.get('target') == 'new':
+                # Jendela pertanyaan dibuka di atas layar pindai. Kalimatnya boleh dititipkan modul pemiliknya lewat `scan_message`.
+                return self._res('warning', (res.get('context') or {}).get('scan_message') or env._('Jawab dulu pertanyaannya: %s.', res.get('name') or '?'),
+                                 action=res, data=self._data(doc))
             return self._res('warning', env._('Validasi butuh langkah tambahan (%s); selesaikan di form operasi.', res.get('name') or '?'),
                              redirect={'type': 'form', 'model': picks[:1]._name, 'id': picks[:1].id}, data=self._data(doc))
         doc.invalidate_recordset()

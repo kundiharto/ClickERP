@@ -1,12 +1,19 @@
 """Registri website (Data Architecture §4.16). Hanya website yang terdaftar di sini yang boleh dicatat URL-nya dan diperiksa tautannya."""
 import ipaddress
-from urllib.parse import urlsplit
+import re
+import unicodedata
+from urllib.parse import quote, urlsplit
 
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
 
 CMS_TYPES = [('manual', 'Manual / lainnya'), ('wordpress', 'WordPress'), ('odoo_website', 'Website ClickERP'), ('other', 'Platform lain')]
 BLOCKED_SUFFIXES = ('.local', '.localhost', '.internal', '.lan', '.home', '.intranet', '.arpa')
+
+
+def slugify(text, limit=80):
+    text = unicodedata.normalize('NFKD', text or '').encode('ascii', 'ignore').decode()
+    return re.sub(r'[^a-z0-9]+', '-', text.lower()).strip('-')[:limit]
 
 
 def normalize_host(host):
@@ -66,6 +73,8 @@ class Website(models.Model):
     name = fields.Char('Nama Website', required=True, help='Nama yang dikenal tim, mis. "Situs Utama" atau "Toko Alat Ukur".')
     base_url = fields.Char('Alamat Dasar', required=True,
                            help='Mis. https://www.contoh.co.id. Semua URL publikasi harus berada di domain ini, dan hanya domain ini yang diperiksa tautannya.')
+    article_path = fields.Char('Folder Artikel', help='Bagian alamat sebelum slug, mis. "artikel" untuk https://www.contoh.co.id/artikel/cara-kerja. '
+                                                      'Dipakai saat mengusulkan alamat halaman. Kosong = slug langsung setelah alamat dasar.')
     host = fields.Char('Domain', compute='_compute_host', store=True, index=True)
     cms_type = fields.Selection(CMS_TYPES, 'Platform', default='manual', required=True,
                                 help='Informasi saja. Pada tahap ini URL dicatat manual; belum ada pengiriman otomatis ke platform mana pun.')
@@ -126,6 +135,17 @@ class Website(models.Model):
             return self.env._('URL "%(u)s" bukan bagian dari website %(w)s (domain %(d)s). Pilih website yang sesuai atau perbaiki URL.',
                               u=url, w=self.name, d=self.host)
         return False
+
+    def _suggest_url(self, slug):
+        """Usulan alamat halaman dari alamat dasar, folder artikel, dan slug (False bila belum bisa disusun)."""
+        self.ensure_one()
+        parsed = split_url(self.base_url)
+        slug = '/'.join(filter(None, (slugify(part, None) for part in (slug or '').split('/'))))
+        if not parsed or not slug:
+            return False
+        parts = [p.strip('/ ') for p in (parsed[3].path, quote(self.article_path or '', safe="/-._~"), slug)]
+        url = '%s://%s/%s' % (parsed[0], parsed[3].netloc, '/'.join(filter(None, parts)))
+        return False if self._url_problem(url) else url
 
     @api.model
     def _match_url(self, url):

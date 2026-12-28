@@ -31,6 +31,7 @@
                         <group string="Website">
                             <field name="base_url" placeholder="https://www.contoh.co.id"/>
                             <field name="host"/>
+                            <field name="article_path" placeholder="mis. artikel"/>
                             <field name="cms_type"/>
                             <field name="language"/>
                         </group>

@@ -32,7 +32,7 @@ perintah `O-CMD.*` → GS1 (bila opsi aktif & lolos uji bentuk) → barcode prod
 - **Lot/serial:** produk berlot meminta nomor (status `need_lot`; konteks menyimpan produk). Nomor yang ada → `lot_id`; nomor baru pada tipe operasi `use_create_lots` → `lot_name` (lot dibuat saat validasi oleh Odoo). Serial ganda pada dokumen yang sama ditolak. Pengiriman dengan lot tak dikenal ditolak.
 - **Lokasi:** penerimaan → tujuan; pengiriman → sumber; transfer internal → pindai pertama sumber, kedua tujuan. Lokasi di luar jangkauan operasi ditolak. Chip konteks di UI bisa dihapus.
 - **Paket:** paket berisi stok pada pengiriman/internal → seluruh isinya ditambahkan (`package_id` & `result_package_id`); paket kosong/baru → menjadi paket tujuan bagi baris terpindai; barcode tipe paket + tombol/`O-CMD.PACK` → "Masukkan ke paket" (`action_put_in_pack`).
-- **Validasi:** `button_validate`; bila Odoo meminta backorder → status `backorder` lalu UI menawarkan *Buat backorder* / *Tanpa backorder* (`validate(..., backorder='create'|'no')`). Wizard lain → dialihkan ke form operasi.
+- **Validasi:** `button_validate`; bila Odoo meminta backorder → status `backorder` lalu UI menawarkan *Buat backorder* / *Tanpa backorder* (`validate(..., backorder='create'|'no')`). Jendela pertanyaan lain (mis. jumlah melebihi pesanan) dibuka di atas layar pindai; kalimatnya bisa dititipkan modul pemiliknya lewat `scan_message` di konteks aksinya.
 - **Batch/Wave:** batch diperlakukan sebagai kumpulan operasi; pindaian dialokasikan ke move yang belum terpenuhi lintas operasi.
 - **MO:** pindai komponen → `quantity` + `picked` pada move bahan baku (bukan komponen MO = ditolak); "Selesaikan MO" memanggil `button_mark_done` (wizard tambahan → alihkan ke form MO).
 - **Nama penghitung:** setiap hitungan mencatat petugas dan waktunya, dan namanya terbawa ke riwayat stok setelah diterapkan. **Buang** hanya menghapus hitungan sendiri; manajer bisa menghapus semuanya.
@@ -54,7 +54,7 @@ Laporan QWeb (kertas 62×34 mm per label, Code 128 lewat `/report/barcode`): Pro
 
 `clickerp_barcode_quality` — Pemeriksaan mutu diisi di layar pindai, tanpa pindah ke Inventaris. Terpasang sendiri bila Barcode dan Mutu sama-sama ada.
 
-1. Pindai barangnya seperti biasa, lalu klik **Validasi**.
+1. Pindai barangnya seperti biasa, lalu klik **Validasi**. Pertanyaan yang muncul, misalnya jumlah melebihi pesanan, dijawab di atas layar pindai.
 2. Bila ada pemeriksaan wajib yang belum diisi, daftarnya tampil. Pilih **Lulus** atau **Gagal**, atau ketik hasil ukurnya lalu klik **Simpan**. Hasil di luar batas otomatis gagal.
 3. Setelah yang terakhir terisi, validasinya berlanjut sendiri.
 4. Ada yang gagal? Isi jumlahnya, lalu klik **Masukkan Karantina**. Sisanya masuk stok.

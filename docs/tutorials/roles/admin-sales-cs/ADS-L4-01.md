@@ -24,10 +24,10 @@ visibility: role_restricted
 status: verified
 sandbox_anchor: "Tiket satu tahun dengan empat kebijakan SLA; pakai saringan SLA Gagal di Analisis Tiket."
 last_verified_at: "2026-12-28"
-friction_level: high_friction
+friction_level: smooth
 current_step_count: 8
 automation_potential: partial
-friction_refs: [FRIC-SLA-02]
+friction_refs: []
 key_buttons: []
 evidence_files:
   - addons/clickerp_helpdesk/models/sla.py
@@ -53,8 +53,8 @@ Setelah dipilah, yang terlambat kebanyakan keluhan alat rusak. Agen menjawab dal
 
 ## 3. Latihan Langsung di Data Sandbox 2026
 
-1. Buka **Helpdesk ▸ Pelaporan ▸ Analisis Tiket**, lalu pasang saringan **SLA Gagal**.
-2. Pecah datanya menurut **Tipe Tiket** seperti di langkah 3.
+1. Buka **Helpdesk ▸ Pelaporan ▸ Analisis Tiket**. Baca jumlah tiket dan **SLA Gagal (%)** tiap tim.
+2. Pilih favorit **Penyebab Terlambat** di kotak pencarian.
 3. Cari jenis yang jumlahnya paling banyak, lalu buka beberapa tiketnya.
 
 Membaca analisis tidak mengubah data.
@@ -65,9 +65,9 @@ Membaca analisis tidak mengubah data.
 
 1. Buka **Helpdesk ▸ Pelaporan ▸ Analisis Status SLA**. Klik **Pengukuran**, lalu centang **Hitung** dan **Jam hingga Tercapai**. Bandingkan kolom **Berhasil** dan **Gagal**: seberapa banyak, dan seberapa lama.
 2. Klik **Layanan Pelanggan**, lalu pilih **Kebijakan** untuk melihat target mana yang paling sering gagal.
-3. Buka **Analisis Tiket**, pasang saringan **SLA Gagal**, dan centang **Hitung** lagi. Klik nama timnya, lalu pilih **Kelompok Kustom ▸ Tipe Tiket**.
+3. Buka **Analisis Tiket**, lalu pilih favorit **Penyebab Terlambat**. Tiket yang gagal langsung terbagi menurut **Tipe Tiket** dan tim.
 4. Ulangi dengan **Penanggung Jawab**, **Prioritas**, dan **Bulan**. Cari satu kelompok yang jauh lebih banyak dari yang lain.
-5. Bandingkan **Jam hingga Respons Pertama** dengan **Jam hingga Ditutup**. Angkanya jumlah semua tiket, jadi bagi dulu dengan jumlah tiketnya. Respons dihitung dari balasan ke pelanggan, bukan dari **Log catatan**. Respons cepat tetapi lama ditutup berarti hambatannya di pengerjaan, bukan di agen.
+5. Bandingkan **Jam hingga Respons Pertama** dengan **Jam hingga Ditutup**. Keduanya rata-rata, dan tiket yang belum direspons atau belum ditutup tidak ikut. Respons dihitung dari balasan ke pelanggan, bukan dari **Log catatan**. Respons cepat tetapi lama ditutup berarti hambatannya di pengerjaan, bukan di agen.
 6. Klik angkanya untuk membuka daftar tiketnya. Baca lima sampai sepuluh tiket, lalu catat apa yang ditunggu.
 
 > **Estafet ke Agen Layanan dan Teknisi:** kirim daftar tiketnya dan tanyakan apa yang ditunggu, bukan siapa yang salah.
@@ -79,6 +79,7 @@ Membaca analisis tidak mengubah data.
 
 - **Satu tiket bisa punya beberapa target.** Tiket mendesak juga terkena target prioritas di bawahnya, jadi jumlah di Analisis Status SLA lebih besar daripada jumlah tiketnya.
 - **Tiket yang terlambat ikut dihitung lamanya.** **Jam hingga Tercapai** adalah rata-rata, dan target yang belum tercapai tidak ikut.
+- **SLA Gagal (%)** dihitung dari tiket yang punya target. Tiket tanpa target tidak ikut membagi.
 - **Tiket yang dibatalkan punya kelompok sendiri**, jadi tidak menaikkan jumlah yang berhasil.
 - **Tenggat memakai jam kerja**, sedangkan **Jam hingga Ditutup** dan **Jam hingga Tercapai** memakai jam kalender. Keduanya tidak bisa dibandingkan langsung.
 - **Waktu menunggu pelanggan ikut dihitung.** Baca isi tiketnya sebelum menyimpulkan timnya lambat.
@@ -89,7 +90,7 @@ Membaca analisis tidak mengubah data.
 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
-| Jamnya puluhan ribu | Di **Analisis Tiket** angkanya jumlah, bukan rata-rata | Tampilkan **Hitung**, lalu bagi |
+| Rata-rata jam hingga ditutup terlihat terlalu pendek | Tiket yang dibatalkan atau digabung ikut dihitung karena punya tanggal tutup | Saring tiket yang benar-benar selesai |
 | Semua jenis tiket sama banyaknya | **Tipe Tiket** diisi asal | Minta agen mengisinya dengan benar sebulan, baru dianalisis lagi |
 | Satu orang paling banyak gagal | Bisa jadi ia memegang tiket paling banyak atau paling sulit | Bandingkan dengan jumlah semua tiketnya, tanpa saringan |
 | Targetnya selalu gagal untuk semua orang | Targetnya tidak sesuai kemampuan | Bahas dengan Manajer. Ubah target setelah sebabnya diketahui, bukan supaya angkanya bagus |

@@ -24,10 +24,10 @@ visibility: role_restricted
 status: verified
 sandbox_anchor: "Channel umum yang sudah Anda ikuti."
 last_verified_at: "2026-12-28"
-friction_level: moderate
+friction_level: smooth
 current_step_count: 6
 automation_potential: partial
-friction_refs: [FRIC-CHN-01]
+friction_refs: []
 key_buttons: ["Baru", "Gabung", "Keluar"]
 evidence_files:
   - docs/modul/produktivitas.md
@@ -56,7 +56,7 @@ Tiga minggu kemudian Keuangan menanyakan siapa yang menyetujui. Orangnya sudah g
 ## 4. Langkah Penyelesaian & Titik Estafet
 
 1. **Tentang satu dokumen? Tulis di dokumennya.** Klik **Log catatan**, lalu sebut orangnya dengan **@nama**. Riwayatnya ikut dokumen itu.
-2. **Tentang satu topik tim? Pakai channel.** Buka **Diskusi**, lalu pilih atau buat channel dengan nama yang jelas.
+2. **Tentang satu topik tim? Pakai channel.** Buka **Diskusi**, lalu pilih atau buat channel dengan nama yang jelas. Saat membuatnya, pilih siapa yang boleh bergabung: **Semua karyawan**, **Hanya yang diundang**, atau **Grup tertentu**.
 3. **Urusan dua orang? Pakai pesan pribadi.** Bila ada keputusan, pindahkan ke dokumennya.
 4. **Minta sesuatu? Jangan lewat pesan.** Buat aktivitas atau tugas, supaya punya tenggat dan tidak hilang.
 5. **Persetujuan harga, termin, dan pembelian** selalu lewat tombol persetujuan di dokumennya, tidak pernah lewat obrolan.
@@ -67,7 +67,8 @@ Tiga minggu kemudian Keuangan menanyakan siapa yang menyetujui. Orangnya sudah g
 ## 5. Aturan & Guardrail di Balik Layar
 
 - **Log catatan** hanya dibaca tim. **Kirim pesan** di dokumen bisa sampai ke pelanggan. Periksa tombolnya sebelum mengetik.
-- **Channel bisa dibaca siapa pun di perusahaan,** kecuali dibatasi untuk kelompok tertentu. Nama channel seperti "management" tidak membuatnya rahasia.
+- **Channel bertanda "Terbuka untuk semua karyawan" bisa dibaca siapa pun di perusahaan.** Nama seperti "management" tidak membuatnya rahasia.
+- **Channel lama tidak berubah sendiri.** Untuk hal yang tertutup, buat yang baru dengan **Hanya yang diundang**. Letaknya di bagian percakapan grup, dan administrator sistem tetap bisa membukanya.
 - **Gaji, data pribadi, dan kata sandi tidak ditulis di obrolan mana pun.**
 - **Yang menyebut nama Anda** masuk ke kotak pesan Anda.
 

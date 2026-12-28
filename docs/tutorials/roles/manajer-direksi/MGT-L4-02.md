@@ -29,10 +29,10 @@ visibility: management_only
 status: verified
 sandbox_anchor: "Di Rekomendasi, pilih Tim saya lalu cari kata menunggak."
 last_verified_at: "2026-12-28"
-friction_level: moderate
+friction_level: smooth
 current_step_count: 5
 automation_potential: full_with_permission
-friction_refs: [FRIC-SO-11]
+friction_refs: []
 key_buttons: []
 evidence_files:
   - addons/clickerp_sale_control/models/partner.py

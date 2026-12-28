@@ -1,0 +1,29 @@
+# Kalimat panel absen inti yang di terjemahan bawaannya masih kosong. Templatnya diterjemahkan di static/src/attendance_menu.
+msgid ""
+msgstr ""
+"Project-Id-Version: ClickERP\n"
+"Language: id\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: clickerp_hcm_time
+#. odoo-javascript
+#: code:addons/hr_attendance/static/src/components/attendance_menu/attendance_menu.js:0
+msgid ""
+"Unable to get a valid location. Do you want to proceed with your check-in/"
+"out anyway?"
+msgstr "Lokasi Anda tidak terbaca. Tetap catat absennya tanpa lokasi?"
+
+#. module: clickerp_hcm_time
+#. odoo-javascript
+#: code:addons/hr_attendance/static/src/components/attendance_menu/attendance_menu.js:0
+msgid "Attendance saved, but the display could not be refreshed."
+msgstr "Absennya tersimpan, tetapi tampilannya belum diperbarui. Muat ulang halaman ini."
+
+#. module: clickerp_hcm_time
+#. odoo-javascript
+#: code:addons/hr_attendance/static/src/components/attendance_menu/attendance_menu.js:0
+msgid "Could not update this attendance."
+msgstr "Absen ini belum bisa diubah. Coba lagi, atau buat Koreksi Absensi."

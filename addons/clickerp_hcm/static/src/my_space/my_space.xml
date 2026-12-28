@@ -32,7 +32,7 @@
                                 <span t-else="" t-out="r.name"/>
                                 <div t-if="r.sub" class="small text-muted" t-out="r.sub"/>
                             </div>
-                            <span t-if="r.badge" class="badge" t-att-class="'text-bg-' + (r.tone || 'light')" t-out="r.badge"/>
+                            <span t-if="r.badge" class="badge flex-shrink-0" t-att-class="'text-bg-' + (r.tone || 'light')" t-out="r.badge"/>
                         </div>
                         <p t-if="s.note" class="small mb-0" t-att-class="s.status === 'error' ? 'text-danger' : 'text-muted'" t-out="s.note"/>
                         <div t-if="s.buttons.length" class="d-flex flex-wrap gap-2 mt-auto pt-2">

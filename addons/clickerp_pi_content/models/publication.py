@@ -1,11 +1,13 @@
 """Publikasi: catatan bahwa satu versi konten tayang di satu website pada satu URL (dicatat manual pada tahap ini)."""
 import json
+import time
 
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 
 from odoo.addons.clickerp_pi_core.models.util import internal, is_internal
 
+from . import linkcheck
 from .content import CONTENT
 from .link_target import CHECK_FIELDS
 
@@ -38,12 +40,28 @@ class Publication(models.Model):
     block_reason = fields.Text('Alasan Tertahan / Usang', readonly=True, copy=False)
     company_id = fields.Many2one('res.company', 'Perusahaan', related='website_id.company_id', store=True)
 
+    suggested_url = fields.Char('Usulan Alamat', compute='_compute_suggested_url')
+    is_suggestion = fields.Boolean(compute='_compute_suggested_url')
+
     _unique_url = models.Constraint('unique(content_version_id, website_id, url)', 'Publikasi versi ini pada URL tersebut sudah tercatat.')
 
     @api.depends('content_id.title', 'website_id.name')
     def _compute_display_name(self):
         for rec in self:
             rec.display_name = '%s @ %s' % (rec.content_id.title or '', rec.website_id.name or '')
+
+    @api.depends('url', 'state', 'website_id.base_url', 'website_id.article_path', 'content_version_id.seo_slug')
+    def _compute_suggested_url(self):
+        for rec in self:
+            rec.suggested_url = rec.website_id._suggest_url(rec.content_version_id.seo_slug) if rec.website_id else False
+            rec.is_suggestion = rec.state == 'scheduled' and rec.url and rec.url == rec.suggested_url
+
+    @api.onchange('website_id', 'content_version_id')
+    def _onchange_suggest_url(self):
+        """Isi usulan bila alamatnya kosong, masih usulan lama, atau bukan milik website yang baru dipilih; alamat yang ditulis orang tetap."""
+        if self.website_id and self.state == 'scheduled' and (
+                not self.url or self.url == self._origin.suggested_url or self.website_id._url_problem(self.url)):
+            self.url = self.suggested_url
 
     @api.constrains('content_version_id', 'website_id', 'state')
     def _check_single(self):
@@ -93,8 +111,10 @@ class Publication(models.Model):
         """Publikasi yang masih terjadwal dengan versi lama dialihkan ke `version` (belum pernah tayang). Mengembalikan yang dialihkan."""
         old = self.filtered(lambda p: p.state == 'scheduled' and p.content_version_id != version)[:1]
         if old:
-            internal(old.sudo()).write({'content_version_id': version.id, 'block_reason': False,
-                                        'planned_date': planned_date or old.planned_date})
+            values = {'content_version_id': version.id, 'block_reason': False, 'planned_date': planned_date or old.planned_date}
+            if not old.url or old.is_suggestion:
+                values['url'] = old.website_id._suggest_url(version.seo_slug)
+            internal(old.sudo()).write(values)
         return old
 
     def _ensure_team(self):
@@ -102,12 +122,22 @@ class Publication(models.Model):
         if not (self.env.su or self.env.user.has_group(CONTENT)):
             raise AccessError(self.env._('Hanya tim Konten & Web yang dapat melakukan ini.'))
 
+    def action_copy_package(self):
+        self.ensure_one()
+        return self.content_version_id.action_copy_package()
+
     def action_publish(self):
         """Catat bahwa halaman sudah tayang. Sumber diperiksa ulang lebih dulu; bila tidak sah, publikasi DITOLAK
-        (status tetap Terjadwal) dan konten ditandai "Perlu Diperbarui"."""
+        (status tetap Terjadwal) dan konten ditandai "Perlu Diperbarui". Setelah itu halamannya dibuka: bila tidak terbuka
+        atau judulnya lain, orangnya diminta memastikan sebelum dicatat."""
+        return self._publish()
+
+    def _publish(self, accepted=None):
+        """`accepted`: {id publikasi: peringatan} yang sudah dibaca dan tetap ingin dicatat; halamannya tidak dibuka lagi."""
         self._ensure_team()
         sources = self.env['pi.content.sources']
-        refused = []
+        refused, doubts = [], {}
+        deadline = time.monotonic() + linkcheck.PAGE_TIMEOUT
         for rec in self:
             if rec.state != 'scheduled':
                 raise UserError(self.env._('Hanya publikasi Terjadwal yang dapat dicatat terbit.'))
@@ -127,6 +157,11 @@ class Publication(models.Model):
                 content._mark_update_needed(problems)
                 refused += problems
                 continue
+            if accepted is None and rec.website_id.check_links:
+                doubt = self.env['pi.link.checker']._page_problem(rec.url, rec.website_id.sudo(), [version.title, version.seo_title], deadline)
+                if doubt:
+                    doubts[rec.id] = doubt
+                    continue
             previous = content.publication_ids.filtered(lambda p, r=rec: p.website_id == r.website_id and p != r and p.state in LIVE)
             if previous:
                 internal(previous).write({'state': 'unpublished', 'block_reason': self.env._('Digantikan versi %s.', version.version_no)})
@@ -141,8 +176,14 @@ class Publication(models.Model):
             content.message_post(body=self.env._('Terbit di %(w)s: %(u)s', w=rec.website_id.name, u=rec.url))
             self.env['clickerp.domain.event']._emit('pi.content.published', content, {'publication': rec.id},
                                                     key=f'pi.content.published:{rec.id}')
+            if accepted and accepted.get(rec.id):
+                rec.message_post(body=self.env._('Dicatat terbit walau pemeriksaan halamannya memberi peringatan: %s', accepted[rec.id]))
         if refused:
             return self.env['pi.content']._refusal(refused)
+        if doubts:
+            wizard = self.env['pi.publication.confirm'].create({'doubts': doubts})
+            return {'type': 'ir.actions.act_window', 'name': self.env._('Halaman Belum Bisa Dipastikan'), 'res_model': wizard._name,
+                    'res_id': wizard.id, 'view_mode': 'form', 'target': 'new'}
         return True
 
     def _map_products(self):

@@ -203,6 +203,12 @@ class Content(models.Model):
             raise UserError(self.env._('Belum ada isi. Klik "Mulai Menulis".'))
         return {'type': 'ir.actions.act_window', 'res_model': 'pi.content.version', 'res_id': version.id, 'view_mode': 'form'}
 
+    def action_copy_package(self):
+        self.ensure_one()
+        if not self.approved_version_id:
+            raise UserError(self.env._('Belum ada versi yang disetujui. Paket terbit bisa disalin setelah kontennya disetujui.'))
+        return self.approved_version_id.action_copy_package()
+
     def action_submit(self):
         self._ensure_team()
         self._expect(('drafting',))
@@ -231,7 +237,7 @@ class Content(models.Model):
                     continue
                 if not live.filtered(lambda p: p.content_version_id == version):
                     Publication.create({'content_version_id': version.id, 'website_id': website.id, 'planned_date': rec.planned_date,
-                                        'url': live[:1].url or False})
+                                        'url': live[:1].url or website._suggest_url(version.seo_slug)})
             if not rec.publication_ids.filtered(lambda p: p.state == 'scheduled'):
                 raise UserError(self.env._('Semua website tujuan sudah memuat versi ini. Tambahkan website lain bila perlu.'))
             rec._set_state('scheduled')
@@ -255,8 +261,11 @@ class Content(models.Model):
 
     def action_open_publications(self):
         self.ensure_one()
-        return {'type': 'ir.actions.act_window', 'name': self.env._('Publikasi: %s', self.title), 'res_model': 'pi.publication',
-                'view_mode': 'list,form', 'domain': [('content_id', '=', self.id)]}
+        action = {'type': 'ir.actions.act_window', 'name': self.env._('Publikasi: %s', self.title), 'res_model': 'pi.publication',
+                  'view_mode': 'list,form', 'domain': [('content_id', '=', self.id)]}
+        if len(self.publication_ids) == 1:     # satu website: langsung ke halamannya, tanpa lewat daftar
+            action.update(view_mode='form', res_id=self.publication_ids.id)
+        return action
 
     def action_open_versions(self):
         self.ensure_one()

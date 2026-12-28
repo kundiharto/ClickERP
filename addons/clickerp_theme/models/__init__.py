@@ -1,1 +1,1 @@
-from . import ir_http
+from . import discuss_channel, ir_http

@@ -7,8 +7,7 @@ from odoo.tests import Form, tagged
 from odoo.addons.clickerp_sales_marketing_report.tests.common import SalesReportCommon
 
 
-@tagged('post_install', '-at_install')
-class TestCommission(SalesReportCommon):
+class CommissionCase(SalesReportCommon):
     """Tarif 2% sampai 1.000, sesudahnya 5%. Periode yang diuji Juni 2026."""
 
     @classmethod
@@ -51,6 +50,10 @@ class TestCommission(SalesReportCommon):
 
     def sum(self, period, employee=None, kind='earned'):
         return sum(period.entry_ids.filtered(lambda e: e.employee_id == (employee or self.employee) and e.entry_type == kind).mapped('amount'))
+
+
+@tagged('post_install', '-at_install')
+class TestCommission(CommissionCase):
 
     # ------------------------------------------------------------------ dasar
     def test_new_month_from_the_form(self):
@@ -295,4 +298,6 @@ class TestCommission(SalesReportCommon):
 
     def test_seller_without_employee_is_named(self):
         self.full(user=self.leader)
-        self.assertIn('INV', self.period().unassigned)
+        gap = self.period().gap_ids
+        self.assertEqual((gap.user_id, gap.reason), (self.leader, 'no_employee'))
+        self.assertIn('INV', gap.invoice_refs)

@@ -26,7 +26,7 @@ Setahun kemudian bank meminta laporan keuangan. Utangnya masih tertulis penuh, p
 2. Pilih metodenya. **Anuitas** berarti angsurannya tetap. **Pokok Tetap** berarti angsurannya makin kecil.
 3. Periksa akun utang, akun bunga, dan akun pembayarannya. Untuk akun pembayaran, pakai **Dana Dalam Perjalanan**, supaya bisa dicocokkan dengan mutasi bank.
 4. Klik **Hitung**, lalu bandingkan dengan jadwal dari bank. Bila cocok, klik **Validasi**.
-5. **Catat pencairannya.** Layar Pinjaman tidak melakukannya. Buka **Rekonsiliasi**, pilih mutasi uang masuk dari bank itu, lalu bukukan ke akun utang yang sama.
+5. **Cocokkan pencairannya.** Uangnya sudah dibukukan saat **Validasi**, jadi di **Rekonsiliasi** cocokkan mutasinya dengan **Dana Dalam Perjalanan**. Bila muncul kotak kuning **Pencairan belum dicatat**, klik **Cocokkan** di sana.
 6. Tiap bulan angsurannya diposting sendiri pada tanggalnya. Setelah mutasinya diimpor, cocokkan dengan **Dana Dalam Perjalanan** di **Rekonsiliasi**.
 7. Setelah lunas, klik **Tutup**.
 
@@ -34,6 +34,8 @@ Setahun kemudian bank meminta laporan keuangan. Utangnya masih tertulis penuh, p
 
 ## 5. Aturan & Guardrail di Balik Layar
 
+- **Uang masuknya dicatat satu kali.** Bila akun pembayarannya rekening bank yang memakai mutasi, **Validasi** menunggu mutasinya. Jangan membukukannya lagi lewat entri jurnal.
+- **Yang ditawarkan hanya mutasi yang jumlahnya pas.** Bila bank memotong provisi, bukukan utangnya penuh dan potongannya ke biaya di **Rekonsiliasi**.
 - **Hanya bunganya yang menjadi biaya.** Pokoknya mengurangi utang.
 - **Angsuran yang belum jatuh tempo tetap draf** sampai tanggalnya.
 - **Pinjaman tidak bisa ditutup** selama masih ada angsuran yang belum diposting.
@@ -44,7 +46,9 @@ Setahun kemudian bank meminta laporan keuangan. Utangnya masih tertulis penuh, p
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
 | Total angsurannya beda dengan jadwal bank | Metode atau tanggal mulainya berbeda | Ubah selagi masih draf, lalu klik **Hitung** lagi |
-| Utangnya minus di neraca | Pencairannya belum dicatat | Kerjakan langkah 5 |
+| Utangnya minus di neraca | Pencairannya belum dicatat | Pakai saringan **Pencairan Belum Dicatat**, lalu kerjakan langkah 5 |
+| Utangnya dua kali lipat | Mutasinya dibukukan ke akun utang, padahal **Validasi** sudah mencatatnya | Batalkan pencocokan mutasinya, lalu cocokkan dengan **Dana Dalam Perjalanan** |
+| Pinjaman lama bertanda **Pencairan belum dicatat** | Uangnya sudah ada di saldo awal | Klik **Sudah Dicatat Sebelumnya** |
 | Dilunasi lebih awal | Masih ada angsuran draf | Hapus entri draf yang tersisa, catat pelunasan dan dendanya dengan entri jurnal, lalu klik **Tutup** |
 | Bunganya mengambang dan berubah di tengah jalan | Jadwalnya hanya untuk satu bunga | Tutup yang lama sampai bulan perubahan, lalu buat pinjaman baru sebesar sisa pokoknya |
 

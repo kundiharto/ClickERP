@@ -40,12 +40,16 @@ class HcmPolicy(models.Model):
     carry_days = fields.Float('Sisa Cuti yang Dibawa (hari)', default=0, required=True, tracking=True, help='Paling banyak sekian hari dari sisa tahun lalu. 0 berarti sisa cuti hangus.')
     carry_month = fields.Selection(MONTHS, 'Sisa Cuti Berlaku Sampai Akhir', default='3', required=True, tracking=True)
     annual_auto = fields.Boolean('Beri Hak Cuti Otomatis', tracking=True, help='Diperiksa setiap hari: karyawan yang sudah berhak langsung mendapat hak cutinya untuk tahun berjalan.')
+    leave_document_days = fields.Integer('Batas Menyusulkan Berkas Cuti (hari)', default=3, required=True, tracking=True,
+                                         help='Untuk jenis cuti yang mewajibkan berkas, misalnya surat dokter. Dihitung dari hari pertama cutinya. Karyawan diingatkan sejak mengajukan; setelah batas ini, yang belum lengkap juga tampil di Pekerjaan Saya bagian SDM.')
     joint_leave_rule = fields.Selection([('holiday', 'Libur, tidak memotong cuti'), ('deduct', 'Libur, memotong cuti tahunan'), ('work', 'Tetap masuk')], 'Cuti Bersama', default='holiday', required=True, tracking=True)
 
     _time_numbers = models.Constraint(
         'CHECK(correction_days >= 1 AND day_cutoff >= 0 AND day_cutoff < 12 AND punch_gap BETWEEN 0 AND 120 AND open_hours BETWEEN 1 AND 48 AND late_repeat_count >= 0 AND late_repeat_days >= 1 '
         'AND team_leave_percent BETWEEN 1 AND 100 AND team_leave_min >= 1 AND annual_days >= 0 AND annual_after_months >= 0 AND carry_days >= 0)',
         'Periksa angka absensi dan cuti: tidak boleh negatif, pergantian hari sebelum jam 12, dan persentase antara 1 dan 100.')
+
+    _document_days = models.Constraint('CHECK(leave_document_days BETWEEN 0 AND 90)', 'Batas menyusulkan berkas cuti antara 0 dan 90 hari.')
 
     @api.constrains('location_mode', 'area_rule', 'area_ids')
     def _check_area(self):
@@ -65,7 +69,18 @@ class HcmPolicy(models.Model):
         res = super().write(vals)
         if 'location_mode' in vals:
             self._sync_location()
+        if 'leave_document_days' in vals:
+            for policy in self:
+                self.env['hr.leave'].sudo()._hcm_follow_documents(policy.company_id)
         return res
+
+    def action_leave_types(self):
+        """Semua jenis untuk negara perusahaan ini, termasuk yang sedang disembunyikan: di sinilah menyalakannya lagi."""
+        self.ensure_one()
+        Type, country = self.env['hr.work.entry.type'], self.company_id.country_id
+        own = country if country and Type.search_count([('country_id', '=', country.id)], limit=1) else country.browse()       # sama dengan pilihan yang ditawarkan saat mengajukan
+        return {'type': 'ir.actions.act_window', 'name': self.env._('Jenis Cuti'), 'res_model': Type._name, 'views': [(self.env.ref('clickerp_hcm_time.view_leave_type_list').id, 'list'), (False, 'form')],
+                'search_view_id': (self.env.ref('hr_work_entry.hr_work_entry_type_view_search').id, 'search'), 'domain': [('country_id', '=', own.id)], 'context': {'default_count_as': 'absence', 'default_country_id': own.id}}
 
     def _guess_annual_type(self):
         country = self.company_id.country_id
@@ -93,6 +108,7 @@ class HcmPolicy(models.Model):
             (_('Lokasi saat absen'), label('location_mode')),
             (_('Cuti tahunan'), quota + (_(', diberikan otomatis') if self.annual_auto else '')),
             (_('Sisa cuti'), _('dibawa paling banyak %(days)g hari sampai akhir %(month)s', days=self.carry_days, month=label('carry_month')) if self.carry_days else _('hangus di akhir tahun')),
+            (_('Berkas cuti'), _('disusulkan paling lambat %s hari', self.leave_document_days)),
             (_('Cuti bersama'), label('joint_leave_rule')), (_('Pengganti penyetuju'), label('substitute_mode')),
             (_('Cuti bersamaan'), label('team_leave_rule') + ('' if self.team_leave_rule == 'off' else _(' di atas %s%%', self.team_leave_percent)))]
 

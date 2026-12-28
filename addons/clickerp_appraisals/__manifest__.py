@@ -2,7 +2,7 @@
     'name': 'ClickERP — Appraisal (Penilaian Kinerja)',
     'summary': 'Penilaian kinerja: siklus otomatis, kampanye, umpan balik karyawan & manajer, keterampilan, sasaran, 360° via Survey, analisis',
     'description': 'Setara aplikasi Appraisals Odoo 20 (Enterprise), dibangun dari nol di atas hr, hr_skills, calendar, dan survey Community.',
-    'version': '20.0.0.1.1',
+    'version': '20.0.0.2.0',
     'category': 'Human Resources/Appraisals',
     'author': 'ClickERP',
     'license': 'LGPL-3',

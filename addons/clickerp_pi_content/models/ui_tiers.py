@@ -3,7 +3,7 @@ advanced jarang disentuh. Wajib saat draf maksimal 5; syarat lain baru berlaku p
 UI_TIERS = {
     'pi.content': {'primary': ['title', 'type', 'product_ids'], 'secondary': ['website_ids', 'planned_date', 'owner_id', 'keywords'],
                    'advanced': ['asset_ids', 'article_ids', 'due_date', 'company_id']},
-    'pi.website': {'primary': ['name', 'base_url'], 'secondary': ['cms_type', 'owner_id', 'check_links'], 'advanced': ['language', 'company_id']},
+    'pi.website': {'primary': ['name', 'base_url'], 'secondary': ['cms_type', 'owner_id', 'check_links'], 'advanced': ['article_path', 'language', 'company_id']},
     'pi.product.website': {'primary': ['product_tmpl_id', 'website_id', 'url'], 'secondary': ['intent'], 'advanced': ['slug', 'note']},
     'pi.publication': {'primary': ['content_version_id', 'website_id', 'url'], 'secondary': ['planned_date'], 'advanced': []},
 }

@@ -32,7 +32,9 @@ class HcmCommissionPeriod(models.Model):
     statement_ids = fields.One2many('hcm.commission.statement', 'period_id', 'Per Karyawan', readonly=True)
     total = fields.Monetary('Total Komisi', compute='_compute_total', store=True)
     held_count = fields.Integer('Menunggu Keuangan', compute='_compute_held_count')
-    unassigned = fields.Text('Belum Terhitung', readonly=True, copy=False)
+    gap_ids = fields.One2many('hcm.commission.gap', 'period_id', 'Belum Berkomisi', readonly=True)
+    gap_count = fields.Integer('Faktur Belum Berkomisi', compute='_compute_gap_count')
+    unassigned = fields.Text('Belum Terhitung', readonly=True, copy=False)       # keterangan periode yang dihitung sebelum ada `gap_ids`
     computed_at = fields.Datetime('Dihitung Pada', readonly=True, copy=False)
     prepared_by_id = fields.Many2one('res.users', 'Disiapkan Oleh', readonly=True, copy=False)
     approver_ids = fields.Many2many('res.users', 'hcm_commission_period_approver_rel', string='Penyetuju', readonly=True, copy=False)
@@ -66,6 +68,11 @@ class HcmCommissionPeriod(models.Model):
     def _compute_held_count(self):
         for period in self:
             period.held_count = len(period.entry_ids.filtered(lambda e: e.cost_status in HELD))
+
+    @api.depends('gap_ids.invoice_count')
+    def _compute_gap_count(self):
+        for period in self:
+            period.gap_count = len(period.sudo().gap_ids.invoice_ids)
 
     @api.depends_context('uid')
     @api.depends('state', 'prepared_by_id')
@@ -137,7 +144,7 @@ class HcmCommissionPeriod(models.Model):
             facts.load_margins(min(inv.date for inv in sold))
         splits = {s.invoice_id.id: [(l.employee_id, D(l.percent)) for l in s.line_ids] for s in self.env['hcm.commission.split'].search([('invoice_id', 'in', [inv.id for inv in sold])])}
         sellers = {user.id: self._seller(user, company) for user in self.env['res.users'].browse({inv.user_id for inv in sold if inv.user_id})}
-        found, orphans = {}, []
+        found, gaps, exempt = {}, defaultdict(list), set(policy.commission_exempt_user_ids.ids)
         for inv in sold:
             seller = sellers.get(inv.user_id)
             people = splits.get(inv.id) or ([(seller, D(100))] if seller else [])
@@ -162,7 +169,11 @@ class HcmCommissionPeriod(models.Model):
                                                         'snapshot': {'plan': plan._snapshot(), 'invoice': {'number': inv.name, 'net': str(inv.net), 'total': str(inv.total), 'cash_share': str(share), 'paid': str(inv.paid_date),
                                                                                                           'value': None if value is None else str(value), 'new_customer': is_new}}}
             if not matched:
-                orphans.append(inv.name)
+                for employee, _percent in people or [(self.env['hr.employee'], 0)]:
+                    user = employee.sudo().user_id.id if inv.id in splits else inv.user_id
+                    if not user or user not in exempt:
+                        reason = ('no_seller' if not user else 'no_employee') if not employee else 'mismatch' if plans.filtered(lambda p, e=employee: p._names(e)) else 'no_plan'
+                        gaps[user or False, employee.id, reason].append(inv.id)
         found = {key: vals for key, vals in found.items() if key not in taken}
         self._collect_returns(facts, found, taken)
         mine = {(e.source_invoice_id.id, e.employee_id.id, e.entry_type): e for e in self.entry_ids if e.source_invoice_id}
@@ -175,8 +186,9 @@ class HcmCommissionPeriod(models.Model):
                 entry.write(vals)
             else:
                 Entry.create({**vals, 'period_id': self.id, 'source_invoice_id': invoice, 'employee_id': employee, 'entry_type': kind})
-        shown = ', '.join(orphans[:10]) + (_(' dan %s lainnya', len(orphans) - 10) if len(orphans) > 10 else '')
-        self.unassigned = _('Lunas, tetapi penjualnya belum punya data karyawan atau skema: %s', shown) if orphans else False
+        self.gap_ids.unlink()
+        self.env['hcm.commission.gap'].create([{'period_id': self.id, 'user_id': user, 'employee_id': employee, 'reason': reason, 'invoice_ids': [(6, 0, ids)]} for (user, employee, reason), ids in gaps.items()])
+        self.unassigned = False
 
     def _collect_returns(self, facts, found, taken):
         """Retur setelah faktur lunas menarik kembali komisinya sebanding nilainya. Faktur yang lunasnya batal menarik semuanya."""
@@ -294,6 +306,7 @@ class HcmCommissionPeriod(models.Model):
             period.sudo().statement_ids._to_payroll()
             period.sudo().write({'state': 'locked', 'approved_by_id': self.env.uid, 'approved_at': fields.Datetime.now()})
             period.sudo().activity_unlink(['mail.mail_activity_data_todo'])
+        self.env.transaction.invalidate_ormcache()      # penerimanya kini punya “Komisi per Karyawan”
         return True
 
     @api.model

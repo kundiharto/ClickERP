@@ -207,7 +207,7 @@ export class BarcodeApp extends Component {
 
     // ------------------------------------------------------------ pemindai
     onKey(ev) {
-        if (this.state.pasteDlg || ev.ctrlKey || ev.metaKey || ev.altKey) {
+        if (this.state.pasteDlg || this.windowOpen || ev.ctrlKey || ev.metaKey || ev.altKey) {
             return;
         }
         const tag = ev.target?.tagName;
@@ -259,7 +259,7 @@ export class BarcodeApp extends Component {
         }
     }
     async handleCode(code) {
-        if (this.state.busy) {
+        if (this.state.busy || this.windowOpen) {
             return;
         }
         this.state.busy = true;
@@ -312,6 +312,8 @@ export class BarcodeApp extends Component {
         this.feedback(res);
         if (res.status === "backorder") {
             s.backorder = true;
+        } else if (res.action) {
+            return this.openWindow(res.action);
         }
     }
     async homeScan(code) {
@@ -427,6 +429,22 @@ export class BarcodeApp extends Component {
         this.rememberLocations(doc);
         this.state.fb = { status: "", message: "", n: this.state.fb.n };
     }
+    /** Pertanyaan validasi dijawab di atas layar pindai. Selama terbuka, ketikan milik jendelanya, bukan barang yang dipindai. */
+    async openWindow(action) {
+        this.windowOpen = true;
+        const release = () => {
+            this.windowOpen = false;
+            if (this.state.screen === "op" && this.state.doc) {
+                return this.refreshDoc();
+            }
+        };
+        try {
+            await this.action.doAction(action, { onClose: release });
+        } catch (error) {
+            this.windowOpen = false;
+            throw error;
+        }
+    }
     openForm(model, id) {
         this.stopCamera();
         this.action.doAction({ type: "ir.actions.act_window", res_model: model, res_id: id, views: [[false, "form"]], target: "current" });
@@ -467,6 +485,8 @@ export class BarcodeApp extends Component {
             this.feedback(res);
             if (res.status === "backorder") {
                 this.state.backorder = true;
+            } else if (res.action) {
+                this.openWindow(res.action);
             } else if (res.redirect) {
                 this.openForm(res.redirect.model, res.redirect.id);
             }

@@ -6,3 +6,5 @@ from . import entry
 from . import engine
 from . import finding
 from . import my_space
+from . import gap
+from . import total

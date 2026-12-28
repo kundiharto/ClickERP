@@ -11,4 +11,5 @@
     <menuitem id="menu_config" name="Konfigurasi" parent="menu_root" sequence="90" groups="group_subscription_manager"/>
     <menuitem id="menu_plan" name="Plan Berulang" parent="menu_config" action="action_plan" sequence="10"/>
     <menuitem id="menu_reason" name="Alasan Penutupan" parent="menu_config" action="action_reason" sequence="20"/>
+    <menuitem id="menu_policy" name="Pengaturan" parent="menu_config" action="action_policy" sequence="30"/>
 </odoo>

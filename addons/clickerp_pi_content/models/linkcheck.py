@@ -4,12 +4,15 @@ Pertahanan berlapis, diulang untuk setiap pengalihan:
 1. hanya http/https, port bawaan, tanpa nama pengguna, dan domain harus sama dengan website terdaftar;
 2. nama di-resolve sekali; bila SALAH SATU alamatnya bukan alamat publik (privat, loopback, link-local, CGNAT, multicast, dst.) → ditolak;
 3. sambungan dibuat ke alamat yang sudah diperiksa itu (bukan resolve ulang, menutup DNS rebinding), dengan verifikasi sertifikat memakai nama domain;
-4. proxy lingkungan tidak dipakai, isi halaman tidak pernah diunduh, header dibatasi `http.client`, dan ada batas waktu total.
+4. proxy lingkungan tidak dipakai, kredensial tidak dikirim, header dibatasi `http.client`, dan ada batas waktu total. Isi halaman tidak diunduh,
+   kecuali saat "Catat Terbit" (`_page_problem`): hanya https, paling banyak PAGE_BYTES, dan hanya untuk membaca judulnya.
 
-`_resolve` dan `_fetch` adalah satu-satunya pintu ke jaringan; tes menggantinya sehingga tidak ada permintaan sungguhan."""
+`_resolve`, `_fetch`, dan `_fetch_page` adalah satu-satunya pintu ke jaringan; tes menggantinya sehingga tidak ada permintaan sungguhan."""
 import http.client
 import ipaddress
 import logging
+import queue
+import re
 import socket
 import ssl
 import threading
@@ -17,7 +20,11 @@ import time
 from datetime import timedelta
 from urllib.parse import quote, urljoin
 
+from lxml import etree, html
+
 from odoo import api, models
+
+from odoo.addons.clickerp_smartfill.lib.identifiers import plain_text
 
 from .website import split_url
 
@@ -25,6 +32,8 @@ _logger = logging.getLogger(__name__)
 
 SOCKET_TIMEOUT = 8
 TOTAL_TIMEOUT = 15
+PAGE_TIMEOUT = 8            # "Catat Terbit" ditunggu orang di layar, termasuk pencarian nama domainnya
+PAGE_BYTES = 512 * 1024
 MAX_REDIRECTS = 3
 RECHECK_HOURS = 24
 USER_AGENT = 'ClickERP-LinkChecker/1.0'
@@ -47,6 +56,46 @@ def is_public_address(text):
         if inner:
             return is_public_address(str(inner))
     return address.is_global and not (address.is_multicast or address.is_reserved or address.is_unspecified)
+
+
+class LinkRefused(Exception):
+    """Alamat tidak dihubungi. `kind`: 'hard' = pasti salah, 'soft' = mungkin gangguan sesaat."""
+
+    def __init__(self, kind, message):
+        super().__init__(message)
+        self.kind, self.message = kind, message
+
+
+def _within(deadline, function, *args):
+    """Jalankan `function` di benang terpisah dan tinggalkan bila lewat batas: pencarian nama domain tidak punya batas waktu sendiri,
+    dan di server tanpa internet bisa menggantung lama."""
+    box = queue.SimpleQueue()
+
+    def run():
+        try:
+            box.put((function(*args), None))
+        except Exception as error:  # noqa: BLE001 - diteruskan ke pemanggil
+            box.put((None, error))
+    threading.Thread(target=run, daemon=True).start()
+    try:
+        result, error = box.get(timeout=max(0, deadline - time.monotonic()))
+    except queue.Empty:
+        raise TimeoutError from None
+    if error:
+        raise error
+    return result
+
+
+def page_titles(content, content_type):
+    """Judul yang tertulis di halaman: <title>, og:title, dan judul besar."""
+    charset = re.search(r'charset=["\']?([\w-]+)', content_type or '', re.IGNORECASE)
+    encoding = charset.group(1) if charset else None if b'charset' in content[:4096] else 'utf-8'
+    try:
+        tree = html.document_fromstring(content, parser=html.HTMLParser(encoding=encoding))
+    except (etree.LxmlError, ValueError, LookupError):
+        return []
+    found = [*tree.xpath('//title/text()'), *tree.xpath('//meta[@property="og:title"]/@content'), *(h.text_content() for h in tree.xpath('//h1'))]
+    return [title for title in (' '.join(t.split()) for t in found) if title]
 
 
 class _PinnedHTTPConnection(http.client.HTTPConnection):
@@ -76,8 +125,15 @@ class LinkChecker(models.AbstractModel):
 
     def _fetch(self, method, scheme, host, port, address, target):
         """Satu permintaan tanpa mengikuti pengalihan dan tanpa membaca isi. Mengembalikan (status, Location)."""
+        return self._request(method, scheme, host, port, address, target, SOCKET_TIMEOUT, TOTAL_TIMEOUT)[:2]
+
+    def _fetch_page(self, host, port, address, target):
+        """Awal isi satu halaman https tanpa mengikuti pengalihan. Mengembalikan (status, Location, jenis isi, isi)."""
+        return self._request('GET', 'https', host, port, address, target, PAGE_TIMEOUT, PAGE_TIMEOUT, PAGE_BYTES)
+
+    def _request(self, method, scheme, host, port, address, target, timeout, total, limit=0):
         cls = _PinnedHTTPSConnection if scheme == 'https' else _PinnedHTTPConnection
-        connection = cls(host, port, address, timeout=SOCKET_TIMEOUT)
+        connection = cls(host, port, address, timeout=timeout)
         holder = {}
 
         def abort():
@@ -87,19 +143,35 @@ class LinkChecker(models.AbstractModel):
                     sock.shutdown(socket.SHUT_RDWR)
                 except OSError:
                     pass
-        timer = threading.Timer(TOTAL_TIMEOUT, abort)
+        timer = threading.Timer(total, abort)
         timer.start()
         try:
             connection.connect()
             holder['sock'] = connection.sock
             connection.request(method, target, headers={'User-Agent': USER_AGENT, 'Accept': '*/*', 'Connection': 'close'})
             response = connection.getresponse()
-            return response.status, response.getheader('Location')
+            return response.status, response.getheader('Location'), response.getheader('Content-Type') or '', response.read(limit) if limit else b''
         finally:
             timer.cancel()
             connection.close()
 
     # ------------------------------------------------------------------ logika
+    def _locate(self, url, website, resolve):
+        """(skema, host, port, alamat IP yang sudah diperiksa, target) untuk satu langkah, atau LinkRefused tanpa menghubungi siapa pun."""
+        if website._url_problem(url):
+            raise LinkRefused('hard', self.env._('Alamat di luar domain terdaftar (tidak dihubungi): %s', url))
+        scheme, host, port, parts = split_url(url)
+        try:
+            addresses = resolve(host, port)
+        except (OSError, UnicodeError):
+            raise LinkRefused('soft', self.env._('Nama domain tidak ditemukan.')) from None
+        if not addresses or not all(is_public_address(a) for a in addresses):
+            raise LinkRefused('hard', self.env._('Domain mengarah ke alamat jaringan internal; permintaan tidak dikirim.'))
+        target = quote(parts.path or '/', safe="/%:@!$&'()*+,;=-._~")
+        if parts.query:
+            target += '?' + quote(parts.query, safe="/%:@!$&'()*+,;=-._~?")
+        return scheme, host, port, addresses[0], target
+
     def _check(self, url, website):
         """{'status', 'kind': ok|soft|hard|skip, 'error', 'duration_ms'}"""
         started = time.monotonic()
@@ -109,23 +181,14 @@ class LinkChecker(models.AbstractModel):
 
         current = url
         for _hop in range(MAX_REDIRECTS + 1):
-            problem = website._url_problem(current)
-            if problem:
-                return result('hard', error=self.env._('Alamat di luar domain terdaftar (tidak dihubungi): %s', current))
-            scheme, host, port, parts = split_url(current)
             try:
-                addresses = self._resolve(host, port)
-            except (OSError, UnicodeError):
-                return result('soft', error=self.env._('Nama domain tidak ditemukan.'))
-            if not addresses or not all(is_public_address(a) for a in addresses):
-                return result('hard', error=self.env._('Domain mengarah ke alamat jaringan internal; permintaan tidak dikirim.'))
-            target = quote(parts.path or '/', safe="/%:@!$&'()*+,;=-._~")
-            if parts.query:
-                target += '?' + quote(parts.query, safe="/%:@!$&'()*+,;=-._~?")
+                step = self._locate(current, website, self._resolve)
+            except LinkRefused as refused:
+                return result(refused.kind, error=refused.message)
             try:
-                status, location = self._fetch('HEAD', scheme, host, port, addresses[0], target)
+                status, location = self._fetch('HEAD', *step)
                 if status in (405, 501):
-                    status, location = self._fetch('GET', scheme, host, port, addresses[0], target)
+                    status, location = self._fetch('GET', *step)
             except ssl.SSLError:
                 return result('soft', error=self.env._('Sertifikat keamanan (HTTPS) website bermasalah.'))
             except (OSError, http.client.HTTPException, ValueError):
@@ -143,6 +206,35 @@ class LinkChecker(models.AbstractModel):
                 return result('hard', status, self.env._('Halaman tidak ditemukan (HTTP %s).', status))
             return result('soft', status, self.env._('Website menjawab HTTP %s.', status))
         return result('hard', error=self.env._('Terlalu banyak pengalihan.'))
+
+    def _page_problem(self, url, website, titles, deadline):
+        """Mengapa halaman ini belum pasti memuat konten berjudul salah satu dari `titles`; False bila terbuka dan judulnya cocok."""
+        current = url
+        for _hop in range(MAX_REDIRECTS + 1):
+            if (split_url(current) or ('',))[0] == 'http':
+                return self.env._('Alamatnya tidak memakai https, jadi halamannya tidak diperiksa.')
+            try:
+                _scheme, *step = self._locate(current, website, lambda *args: _within(deadline, self._resolve, *args))
+                status, location, content_type, content = _within(deadline, self._fetch_page, *step)
+            except LinkRefused as refused:
+                return refused.message
+            except ssl.SSLError:
+                return self.env._('Sertifikat keamanan (HTTPS) website bermasalah.')
+            except (OSError, http.client.HTTPException, ValueError):
+                return self.env._('Website tidak menjawab, atau server ini tidak punya sambungan internet.')
+            if status in (301, 302, 303, 307, 308) and location:
+                current = urljoin(current, location)
+                continue
+            if status != 200:
+                return self.env._('Halaman belum bisa dibuka (HTTP %s).', status)
+            found = page_titles(content, content_type)
+            if not found:
+                return self.env._('Judul halamannya tidak terbaca.')
+            wanted = [plain_text(title) for title in titles if plain_text(title)]
+            if any(f' {title} ' in f' {plain_text(text)} ' for title in wanted for text in found):
+                return False
+            return self.env._('Judul halamannya "%(found)s", bukan "%(wanted)s".', found=found[0][:120], wanted=next(filter(None, titles), ''))
+        return self.env._('Terlalu banyak pengalihan.')
 
     def _check_target(self, record):
         record.ensure_one()

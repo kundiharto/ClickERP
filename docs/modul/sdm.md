@@ -106,6 +106,10 @@ Barang yang belum kembali menahan penyelesaian berkasnya, bukan penutupan akunny
 
 Berkas yang sama boleh diunggah lagi: yang sudah ada dilewati. Absen yang dicatat orang tidak ditimpa, dan hari yang sudah masuk slip gaji tidak berubah.
 
+**Absen dari Kepegawaian Saya**
+
+Kartu **Absensi** punya tombol **Absen Masuk** dan **Absen Keluar**, bila perusahaannya mengizinkan absen dari aplikasi. Lokasi dan foto mengikuti aturan yang sama dengan bilah atas. Bila sudah absen dari kios, tombolnya tidak membalik absen itu.
+
 **Koreksi dan masalah absensi**
 
 - Karyawan mengajukan jam yang benar, atasannya memutuskan, dan absensinya dibetulkan sendiri. Jam sebelumnya tetap tersimpan.
@@ -123,6 +127,8 @@ Nama, jabatan, dan jamnya terbaca dari jarak satu meter, apa pun warna situs web
 - Tempel daftar libur dari surat keputusannya di **Isi Hari Libur**. Cuti bersama bisa menjadi libur, memotong cuti tahunan, atau tetap masuk.
 - Hak cuti tahunan dan sisa tahun lalu diberikan sekali klik atau otomatis. Satu orang tidak mungkin mendapat dua kali.
 - Penyetuju diberi tahu bila terlalu banyak anggota tim yang cuti pada hari yang sama.
+- **Ajukan Cuti** hanya menawarkan jenis yang memang cuti, dan yang paling sering dipakai tampil lebih dulu. Jenis penggajian seperti lembur disembunyikan. Pilihannya diatur di **Kebijakan SDM ▸ Cuti ▸ Atur Jenis Cuti yang Bisa Diajukan**.
+- Berkas yang wajib, misalnya surat dokter, boleh menyusul. Karyawan diingatkan di **Pekerjaan Saya**, dan bagian SDM setelah batas harinya lewat (bawaan 3 hari). Kalimatnya tidak menyebut jenis cutinya.
 
 **Pengganti selama cuti**
 
@@ -133,6 +139,7 @@ Penyetuju memilih penggantinya saat mengajukan cuti; bila kosong, atasannya. Per
 - Lokasi datang dari perangkat karyawan, jadi bisa dipalsukan. Pakai sebagai petunjuk, bukan bukti tunggal.
 - Belum tersambung langsung ke mesin absen; datanya lewat CSV.
 - Belum dicoba dengan berkas dari mesin sungguhan. Coba satu hari dulu, lalu bandingkan.
+- Jenis cuti yang ditambahkan belakangan selalu tampil sampai Manajer SDM mematikannya.
 - Daftar libur nasional tidak terisi sendiri, karena keputusannya terbit setiap tahun.
 
 ## Payroll
@@ -322,6 +329,8 @@ Cara menggajian tidak berubah sampai **Gaji Diperiksa Orang Lain Sebelum Dikunci
 - **Dikerjakan beberapa orang?** Isi **Pembagian Komisi** pada fakturnya. Tanpa itu, komisinya penuh untuk penjual di faktur.
 - **Barang diretur setelah komisinya dibayar?** Komisinya ditarik kembali di bulan berikutnya, sebanding nilainya. Bila hasilnya minus, sisanya dibawa ke bulan depan dan tidak memotong gaji pokok.
 - **Modal barang belum pasti?** Komisinya ditahan sampai Manajer Keuangan memastikannya, bukan dihitung nol.
+- **Ada faktur lunas yang belum berkomisi?** Pita di Komisi Bulanan menulis penjual dan sebabnya. **Lengkapi** membuka data yang kurang, dan **Tidak Berkomisi** menandai penjualnya untuk seterusnya.
+- **Direksi hanya melihat totalnya, dan hanya bila ditunjuk** di Kebijakan SDM. Layar **Total Komisi** berisi bulan, jumlah, dan status, tanpa nama.
 - **Satu faktur tidak bisa dibayar dua kali** untuk orang yang sama.
 - Penerima komisi melihat rinciannya sendiri di Kepegawaian Saya setelah dikunci, dan tidak bisa menyetujuinya.
 
@@ -329,6 +338,7 @@ Cara menggajian tidak berubah sampai **Gaji Diperiksa Orang Lain Sebelum Dikunci
 
 - Komisi diakui saat faktur lunas penuh. Uang muka dan cicilan belum menghasilkan komisi.
 - Skema yang sudah dipakai tidak bisa diubah; akhiri, lalu buat yang baru.
+- Bila penerima komisi bulan itu hanya satu orang, totalnya sama dengan komisi orang tersebut.
 - Baru diuji dengan data contoh.
 
 ## Payroll Indonesia
@@ -372,13 +382,14 @@ Centang **Disetahunkan** hanya untuk orang yang baru menjadi atau berhenti menja
 
 **Cara memakai**
 
-1. Atur templat dan jadwalnya, atau luncurkan kampanye untuk banyak karyawan.
+1. Atur templat dan jadwalnya, atau luncurkan kampanye untuk banyak karyawan. **Jadwalkan & Kabari** langsung mengabari karyawan dan memberi tugas ke penilainya.
 2. Karyawan dan manajer mengisi umpan balik; isinya tersembunyi sampai dibagikan.
 3. Bahas hasilnya, lalu klik **Tandai Selesai**.
 
 **Kemampuan**
 
 - Beberapa penilai
+- Atasan yang tidak punya akun digantikan atasannya. Karyawan tanpa atasan dinilai **Penilai Pengganti** yang dipilih di jendelanya
 - Keterampilan dan sasaran
 - Umpan balik 360° lewat survei
 

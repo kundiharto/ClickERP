@@ -24,10 +24,10 @@ visibility: role_restricted
 status: verified
 sandbox_anchor: "Produk rakitan yang punya resep dan satu order produksi yang belum selesai."
 last_verified_at: "2026-12-28"
-friction_level: moderate
+friction_level: smooth
 current_step_count: 7
 automation_potential: partial
-friction_refs: [FRIC-ECO-02]
+friction_refs: []
 key_buttons: ["Buat / Buka Revisi BoM", "Bandingkan Perubahan", "Tahap Berikutnya", "Terapkan Perubahan"]
 evidence_files:
   - addons/clickerp_plm/models/eco.py

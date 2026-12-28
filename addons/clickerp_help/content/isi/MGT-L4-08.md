@@ -23,7 +23,7 @@ Komisi dihitung di lembar kerja dari daftar penjualan. Sales protes karena satu 
 1. **Manajer SDM:** buka **Payroll ▸ Konfigurasi ▸ Gaji ▸ Skema Komisi**. Isi siapa yang memakainya, **Dihitung dari**, **Cara Bertingkat**, dan tarifnya. Tingkat pertama mulai dari 0. Ini cukup sekali.
 2. **Manajer SDM:** bila satu faktur dikerjakan beberapa orang, isi **Pembagian Komisi** sampai jumlahnya 100%.
 3. **Manajer SDM:** buka **Payroll ▸ Komisi ▸ Komisi Bulanan**. Periode bulan lalu disiapkan sendiri setelah ada skema.
-4. **Manajer SDM:** baca pita di atasnya. Pita itu menyebut faktur lunas yang penjualnya belum punya data karyawan atau skema.
+4. **Manajer SDM:** baca pita di atasnya: satu baris per penjual beserta sebabnya. Klik **Lengkapi** untuk membuka data yang kurang, atau **Tidak Berkomisi** bila ia memang tidak mendapat komisi. Lalu klik **Hitung Ulang**.
 5. **Manajer SDM:** periksa tab **Rincian**. Koreksi ditambahkan sebagai baris penyesuaian dengan keterangannya.
 6. **Manajer SDM:** klik **Kirim untuk Diperiksa**.
 
@@ -40,16 +40,18 @@ Komisi dihitung di lembar kerja dari daftar penjualan. Sales protes karena satu 
 - **Retur setelah komisi dibayar ditarik kembali** di bulan berikutnya, tanpa memotong gaji pokok.
 - **Skema yang sudah dipakai tidak bisa diubah.** Isi tanggal akhirnya, lalu buat skema baru.
 - **Sales hanya melihat komisinya sendiri**, setelah dikunci.
+- **Direksi tidak melihat komisi sejak awal.** Bila ditunjuk di **Kebijakan SDM ▸ Komisi**, yang terbuka hanya **Total Komisi** per bulan, tanpa nama. Bila penerimanya satu orang, totalnya sama dengan komisi orang itu.
 - **Fitur ini baru diuji dengan data contoh.** Untuk bulan pertama, cocokkan hasilnya dengan hitungan lama.
 
 ## 6. Jebakan Umum & Rencana Darurat (Fallback)
 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
-| Komisi seorang sales kosong | Akunnya belum terhubung ke data karyawan, atau skemanya tidak menyebut namanya | Lengkapi, lalu klik **Hitung Ulang** |
+| Komisi seorang sales kosong | Sebabnya tertulis di pita | Klik **Lengkapi** di barisnya, lalu **Hitung Ulang** |
+| **Tidak Berkomisi** terlanjur diklik | Salah baris | Cabut namanya di **Kebijakan SDM ▸ Komisi ▸ Penjual Tanpa Komisi** |
 | Tidak bisa dikirim karena dasarnya masih perkiraan | Komisi dari margin, sedangkan modal barangnya belum pasti | Manajer Keuangan mengklik **Pastikan** di tab **Rincian** |
 | "Selesaikan dulu Komisi ..." | Bulan sebelumnya belum dikunci | Selesaikan bulan yang disebut di pesannya |
-| Direksi membuka Komisi Bulanan, tetapi daftarnya kosong | Isinya hanya terlihat oleh petugas payroll, Manajer Keuangan, dan penyetujunya | Bila Direksi ikut memutuskan, tambahkan namanya di Kebijakan SDM. Komisinya terlihat setelah dikirim untuk diperiksa |
+| Direksi tidak punya menu Komisi | Bawaannya tertutup | Untuk totalnya saja, isi **Peran yang Membaca Total Komisi** di Kebijakan SDM. Bila ikut memutuskan, tambahkan namanya sebagai penyetuju |
 
 ## 7. Checklist Selesai dengan Benar
 

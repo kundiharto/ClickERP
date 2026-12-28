@@ -3,12 +3,12 @@
     'summary': 'Target, laporan bulanan tim, scorecard sales, dan dasbor eksekutif yang dihitung langsung dari dokumen penjualan',
     'description': 'Membaca penawaran, pesanan, pengiriman, faktur, dan pembayaran yang sudah ada. Tidak ada transaksi yang diisi ulang dan tidak ada data contoh. '
                    'Modul ini hanya menyimpan target, kebijakan, dan laporan yang dikunci. Semua angka deterministik dan tidak memerlukan AI. Panduan: docs/laporan-penjualan.md.',
-    'version': '20.0.0.5.1',
+    'version': '20.0.0.6.0',
     'category': 'Sales/Sales',
     'author': 'ClickERP',
     'license': 'LGPL-3',
     'depends': ['sale_management', 'sale_crm', 'sale_stock', 'sale_margin', 'sale_purchase', 'sale_loyalty', 'stock_account', 'hr', 'mail', 'clickerp_guide', 'clickerp_theme', 'clickerp_dashboard',
-                'clickerp_performance', 'clickerp_pi_core', 'clickerp_pi_inquiry', 'clickerp_pi_pricing', 'clickerp_partner_dedupe', 'clickerp_ownership', 'clickerp_quotation'],
+                'clickerp_performance', 'clickerp_pi_core', 'clickerp_pi_inquiry', 'clickerp_pi_pricing', 'clickerp_partner_dedupe', 'clickerp_ownership', 'clickerp_quotation', 'clickerp_project'],
     'data': [
         'security/groups.xml',
         'security/ir.access.csv',

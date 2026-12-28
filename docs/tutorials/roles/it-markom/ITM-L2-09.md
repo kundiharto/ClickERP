@@ -24,10 +24,10 @@ visibility: admin_only
 status: verified
 sandbox_anchor: null
 last_verified_at: "2026-12-28"
-friction_level: moderate
+friction_level: smooth
 current_step_count: 8
 automation_potential: partial
-friction_refs: [FRIC-IMP-01]
+friction_refs: []
 key_buttons: ["Baru"]
 evidence_files:
   - docs/partner-dedupe-and-places.md
@@ -63,7 +63,7 @@ Kini setiap pelanggan besar tercatat dua atau tiga kali, dan membereskannya butu
 > **Estafet ke pemilik datanya:** minta mereka memeriksa dua puluh baris acak sebelum diunggah.
 
 4. Unggah **sepuluh baris dulu**. Cocokkan tiap kolom, lalu klik **Tes**.
-5. Bila tidak ada pesan merah, klik **Impor**. Buka kesepuluh datanya dan periksa satu per satu.
+5. Baca kotak kuningnya: baris yang telepon, email, NPWP, atau NIK-nya keliru disebut nomornya. Betulkan di Excel, lalu **Tes** lagi. Bila tidak ada pesan merah, klik **Impor**. Buka kesepuluh datanya dan periksa satu per satu.
 6. Baru unggah sisanya, paling banyak sekitar seribu baris sekali jalan.
 7. Urutannya: kontak, produk, daftar harga, lalu karyawan. Saldo awal **dimasukkan paling akhir**, bersama akuntan.
 8. Buka [daftar kontak ganda](/help/ITM-L3-04), lalu gabungkan yang masih kembar.
@@ -72,7 +72,7 @@ Kini setiap pelanggan besar tercatat dua atau tiga kali, dan membereskannya butu
 
 - **Hanya administrator yang mendapat hak ekspor.** Impor juga sebaiknya lewat satu orang, supaya tidak ada yang mengunggah file yang sama.
 - **Kontak yang mirip ditahan sampai ada alasannya.** Isi kolom alasannya hanya bila memang orang yang berbeda.
-- **Tes tidak memeriksa semuanya.** Nomor telepon yang jelas keliru, misalnya berisi huruf, tetap diterima. Karena itu periksa di Excel.
+- **Tes hanya memeriksa bentuknya.** Nomor yang benar bentuknya tetapi sudah tidak aktif tetap lolos. Kotak kuning juga tidak menahan impor, jadi bacalah sebelum lanjut.
 - **Untuk memperbarui data yang sudah ada,** ekspor dulu beserta kolom ID-nya. Tanpa ID, aplikasi membuat data baru.
 
 ## 6. Jebakan Umum & Rencana Darurat (Fallback)

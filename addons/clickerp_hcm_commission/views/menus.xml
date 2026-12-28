@@ -2,6 +2,7 @@
 <odoo>
     <menuitem id="menu_commission" name="Komisi" parent="clickerp_payroll.menu_payroll_root" sequence="12"/>
     <menuitem id="menu_period" name="Komisi Bulanan" parent="menu_commission" action="action_period" sequence="1"/>
+    <menuitem id="menu_total" name="Total Komisi" parent="menu_commission" action="action_total" sequence="1"/>
     <menuitem id="menu_statement" name="Komisi per Karyawan" parent="menu_commission" action="action_statement" sequence="2"/>
     <menuitem id="menu_split" name="Pembagian Komisi" parent="menu_commission" action="action_split" sequence="3"/>
     <menuitem id="menu_plan" name="Skema Komisi" parent="clickerp_payroll.menu_config_salary" action="action_plan" sequence="7"/>

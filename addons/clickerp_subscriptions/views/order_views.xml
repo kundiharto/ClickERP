@@ -60,6 +60,7 @@
                             <field name="sub_origin_id"/>
                             <field name="sub_start_date"/>
                             <field name="sub_next_invoice_date"/>
+                            <field name="sub_term_end" invisible="not sub_term_end"/>
                             <field name="sub_pause_date" invisible="sub_state != 'paused'"/>
                             <field name="sub_close_date"/>
                             <field name="sub_close_reason_id"/>
@@ -86,6 +87,8 @@
                 <field name="plan_id"/>
                 <field name="sub_start_date"/>
                 <field name="sub_next_invoice_date"/>
+                <field name="sub_term_end" optional="show"/>
+                <field name="user_id" widget="many2one_avatar_user" optional="show"/>
                 <field name="sub_mrr" sum="MRR"/>
                 <field name="sub_arr" sum="ARR"/>
                 <field name="sub_state" widget="badge" decoration-success="sub_state == 'progress'" decoration-warning="sub_state == 'paused'" decoration-danger="sub_state == 'churn'"/>
@@ -100,6 +103,7 @@
             <search>
                 <field name="name"/><field name="partner_id"/><field name="plan_id"/>
                 <filter name="progress" string="Dalam Proses" domain="[('sub_state', '=', 'progress')]"/>
+                <filter name="term_due" string="Hampir Berakhir" domain="[('sub_term_due', '=', True)]"/>
                 <filter name="churn" string="Berhenti" domain="[('sub_state', '=', 'churn')]"/>
                 <filter name="exception" string="Pengecualian" domain="[('sub_exception', '=', True)]"/>
                 <group>

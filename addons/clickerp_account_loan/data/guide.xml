@@ -11,14 +11,31 @@
         <field name="title">Pinjaman masih draf</field>
         <field name="body">Jadwal angsuran dibuat dari data pinjaman.</field>
         <field name="steps">Isi pokok, bunga, dan tenor.
-Klik “Hitung”, periksa jadwalnya, lalu “Validasi”.</field>
+Klik “Hitung”, periksa jadwalnya, lalu “Validasi”.
+Pinjaman lama yang uangnya sudah ada di pembukuan? Centang “Pencairan Sudah Dicatat” dulu.</field>
         <field name="highlight_buttons">action_compute,action_confirm</field>
+    </record>
+    <record id="guide_loan_disbursement" model="clickerp.guide.rule">
+        <field name="code">guide_loan_disbursement</field>
+        <field name="model_id" search="[('model', '=', 'account.loan')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('disbursement_pending', '=', True)]</field>
+        <field name="level">warning</field>
+        <field name="sequence">5</field>
+        <field name="title">Pencairan belum dicatat</field>
+        <field name="body">Uang pinjaman yang masuk belum dibukukan ke akun utangnya. Begitu dibukukan, tanda ini hilang sendiri.</field>
+        <field name="steps">Mutasi yang jumlahnya sama tampil di kotak kuning: klik “Cocokkan”.
+Belum tampil? Impor mutasi banknya dulu.
+Uangnya tidak lewat mutasi bank? Klik “Catat Tanpa Mutasi”.
+Pinjaman lama yang uangnya sudah ada di pembukuan? Klik “Sudah Dicatat Sebelumnya”.</field>
+        <!-- Tanpa sorotan: menyorot “Catat Tanpa Mutasi” menggiring ke pencatatan ganda selagi mutasinya bisa dicocokkan. -->
+        <field name="highlight_buttons" eval="False"/>
     </record>
     <record id="guide_loan_running" model="clickerp.guide.rule">
         <field name="code">guide_loan_running</field>
         <field name="model_id" search="[('model', '=', 'account.loan')]"/>
         <field name="scope">record</field>
-        <field name="domain">[('state', '=', 'running')]</field>
+        <field name="domain">[('state', '=', 'running'), ('disbursement_pending', '=', False)]</field>
         <field name="level">success</field>
         <field name="sequence">10</field>
         <field name="title">Pinjaman berjalan</field>

@@ -1,1 +1,1 @@
-from . import test_theme
+from . import test_channel_access, test_theme

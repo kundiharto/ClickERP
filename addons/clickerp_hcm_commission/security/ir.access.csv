@@ -22,6 +22,12 @@ access_statement_payroll,Komisi karyawan petugas gaji,hcm.commission.statement,c
 access_statement_finance,Komisi karyawan Keuangan,hcm.commission.statement,account.group_account_manager,r,
 access_statement_approver,Komisi karyawan penyetuju,hcm.commission.statement,base.group_user,r,"[('period_id.approver_ids', 'in', user.ids)]"
 access_statement_self,Komisi sendiri,hcm.commission.statement,base.group_user,r,"[('employee_id.user_id', '=', user.id), ('period_id.state', '=', 'locked')]"
+access_gap_payroll,Faktur belum berkomisi petugas gaji,hcm.commission.gap,clickerp_payroll.group_payroll_user,r,
+access_gap_finance,Faktur belum berkomisi Keuangan,hcm.commission.gap,account.group_account_manager,r,
+access_gap_approver,Faktur belum berkomisi penyetuju,hcm.commission.gap,base.group_user,r,"[('period_id.approver_ids', 'in', user.ids)]"
+access_total_reader,Total komisi yang ditunjuk di Kebijakan SDM,hcm.commission.total,base.group_user,r,"[('may_read', '=', True)]"
+rule_gap_company,Faktur belum berkomisi multi-perusahaan,hcm.commission.gap,,crud,"[('company_id', 'in', company_ids)]"
+rule_total_company,Total komisi multi-perusahaan,hcm.commission.total,,crud,"[('company_id', 'in', company_ids)]"
 rule_plan_company,Skema komisi multi-perusahaan,hcm.commission.plan,,crud,"[('company_id', 'in', company_ids)]"
 rule_split_company,Pembagian komisi multi-perusahaan,hcm.commission.split,,crud,"[('company_id', 'in', company_ids)]"
 rule_period_company,Komisi multi-perusahaan,hcm.commission.period,,crud,"[('company_id', 'in', company_ids)]"

@@ -27,11 +27,11 @@ required_permissions: [clickerp_appraisals.group_appraisal_user]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Departemen Sales & Business Development dengan sembilan karyawan."
-last_verified_at: "2026-12-27"
-friction_level: moderate
-current_step_count: 7
+last_verified_at: "2026-12-28"
+friction_level: smooth
+current_step_count: 6
 automation_potential: partial
-friction_refs: [FRIC-APR-01]
+friction_refs: []
 key_buttons: ["Konfirmasi", "Tandai Selesai", "Jadwalkan Rapat"]
 evidence_files:
   - addons/clickerp_appraisals/wizard/wizard.py
@@ -64,23 +64,25 @@ Klik **Batal** bila hanya berlatih.
 **Staf HR**
 
 1. Buka **Appraisal ▸ Luncurkan Kampanye**. Pilih karyawan departemennya di **Karyawan**.
-2. Baca kotak kuning. Isi dulu atasan setiap nama yang disebut di data karyawannya.
-3. Periksa **Templat Appraisal** dan **Tanggal Appraisal**, lalu klik **Jadwalkan**.
-4. Di daftar yang terbuka, pilih tampilan daftar, centang semuanya, lalu pilih **Konfirmasi** di menu **Tindakan**.
+2. Periksa **Templat Appraisal** dan **Tanggal Appraisal**. Bila **Penilai Pengganti** muncul, ada yang belum punya atasan dengan akun; pilih siapa yang menilainya.
+3. Klik **Jadwalkan & Kabari**.
 
 > **Estafet ke karyawan dan atasannya:** keduanya menerima pesan, dan atasan mendapat tugas dengan tenggat tanggal penilaian.
 
 **Karyawan**
 
-5. Buka penilaiannya dari **Kepegawaian Saya**. Isi **Umpan Balik Karyawan**, lalu nyalakan **Bagikan ke Penilai**.
+4. Buka penilaiannya dari **Kepegawaian Saya**. Isi **Umpan Balik Karyawan**, lalu nyalakan **Bagikan ke Penilai**.
 
 **Atasan**
 
-6. Isi **Umpan Balik Manajer** dan **Rating Akhir**, lalu nyalakan **Bagikan ke Karyawan**.
-7. Bicarakan hasilnya dengan orangnya, lalu klik **Tandai Selesai**.
+5. Isi **Umpan Balik Manajer** dan **Rating Akhir**, lalu nyalakan **Bagikan ke Karyawan**.
+6. Bicarakan hasilnya dengan orangnya, lalu klik **Tandai Selesai**.
 
 ## 5. Aturan & Guardrail di Balik Layar
 
+- **Yang menilai adalah atasan langsung.** Bila ia tidak punya akun, atasannya yang menilai, dan jendelanya menyebutkan hal itu.
+- **Penilai yang ikut dinilai digantikan atasannya.** Bila tidak punya atasan, ia menilai dirinya sendiri.
+- **Jadwalkan** tanpa mengabari tetap tersedia dan menyimpannya sebagai draf.
 - **Isian karyawan tersembunyi dari penilai** sampai ia membagikannya sendiri.
 - **Karyawan tidak bisa mengisi ratingnya sendiri.**
 - **Penilaian yang selesai terkunci.** Petugas bisa membukanya lagi lewat **Buka Kembali**.
@@ -90,7 +92,7 @@ Klik **Batal** bila hanya berlatih.
 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
-| “… tidak punya manajer.” | Atasannya kosong di data karyawan | Isi atasannya sebelum mengklik **Jadwalkan** |
+| “Belum ada penilainya: …” | Tidak punya atasan dengan akun, dan **Penilai Pengganti** kosong | Pilih penggantinya, atau keluarkan nama itu dari **Karyawan**. Belum ada yang dibuat atau dikabari |
 | Penilai melihat umpan balik karyawan kosong | Belum dibagikan | Minta karyawannya menyalakan **Bagikan ke Penilai** |
 | “Hanya appraisal berstatus Draft yang bisa dikonfirmasi.” | Sebagian sudah dikonfirmasi | Abaikan. Yang masih draf tetap diproses |
 | “Appraisal sudah selesai dan terkunci…” | Ada yang perlu dibetulkan setelah selesai | Klik **Buka Kembali**, betulkan, lalu selesaikan lagi |

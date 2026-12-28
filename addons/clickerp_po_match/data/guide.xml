@@ -7,7 +7,7 @@
         <field name="domain">[('state', '=', 'draft'), ('line_ids', '=', False)]</field>
         <field name="level">info</field>
         <field name="title">Masukkan PO dari pelanggan</field>
-        <field name="body">Excel, CSV, dan PDF berteks dibaca otomatis. Isi penawaran tidak berubah.</field>
+        <field name="body">Excel, CSV, dan PDF berteks dibaca otomatis. Penawarannya baru berubah bila Anda memilih merevisinya.</field>
         <field name="steps">Lampirkan “Berkas PO”, atau tempel isinya.
 Klik “Baca PO”.
 PO hasil pindai? Klik “Ketik Sendiri”, lalu isi jumlah dan harganya.</field>
@@ -21,6 +21,6 @@ PO hasil pindai? Klik “Ketik Sendiri”, lalu isi jumlah dan harganya.</field>
         <field name="title">Ada barang PO yang belum dikenali</field>
         <field name="body">Namanya terlalu berbeda dari penawaran, atau memang tidak ditawarkan.</field>
         <field name="steps">Pilih barangnya di kolom “Baris Penawaran”.
-Bila memang tidak ditawarkan, biarkan kosong.</field>
+Bila memang tidak ditawarkan, biarkan kosong. “Revisi, Isi dari PO” tidak menambahkannya ke penawaran.</field>
     </record>
 </odoo>

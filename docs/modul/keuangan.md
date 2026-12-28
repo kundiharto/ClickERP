@@ -77,20 +77,22 @@ Dari mutasi bank sampai penutupan tahun buku. Semua menu berada di aplikasi **Pe
 
 **Cara memakai**
 
-1. Buat aset, atau mulai dari model penyusutan agar isiannya terisi.
+1. Di **Item Jurnal**, centang baris tagihannya, lalu pilih **Tindakan ▸ Buat Aset**. Modelnya terpilih dari akunnya.
 2. Klik **Hitung Penyusutan** untuk melihat papan penyusutan.
 3. Klik **Konfirmasi**; entri diposting sesuai jadwal.
 4. Saat aset dilepas, klik **Jual / Lepas**.
 
 **Kemampuan**
 
+- Tiga belas **Model Penyusutan** bawaan untuk bagan akun Indonesia, lengkap dengan akunnya. Yang sudah diubah atau dihapus tidak dikembalikan
 - Garis lurus, saldo menurun, dan menurun lalu garis lurus
 - Jeda, lanjutkan, dan ubah penyusutan
 - Posting otomatis entri yang jatuh tempo
 
 **Batasan saat ini**
 
-- Penyusutan fiskal perlu diverifikasi terhadap aturan pajak yang berlaku.
+- Masa manfaat di model bawaan adalah usulan umum. Pastikan ke konsultan pajak sebelum dipakai.
+- Tanah, software, dan alat berat besar tidak dibuatkan model.
 
 ## Anggaran analitik
 
@@ -203,11 +205,13 @@ Bawaannya mati. Administrator menyalakan **Tutup Bulan** di **Pengaturan ▸ Pen
 
 1. Isi data pinjaman, atau terapkan preset.
 2. Klik **Hitung** untuk membuat jadwal angsuran.
-3. Klik **Validasi**. Bila lunas lebih awal, klik **Tutup**.
+3. Klik **Validasi**. Bila muncul **Pencairan belum dicatat**, klik **Cocokkan** pada mutasi bank yang ditawarkan.
+4. Bila lunas lebih awal, klik **Tutup**.
 
 **Kemampuan**
 
 - Anuitas dan pokok tetap
+- Uang pencairan dicatat satu kali. Rekening yang memakai mutasi menunggu mutasinya; kas dan akun lain dibukukan saat **Validasi**. Pinjaman lama ditandai **Sudah Dicatat Sebelumnya**
 - Posting angsuran jatuh tempo
 - Preset isian
 
@@ -567,6 +571,10 @@ Yang tertahan: tombol Bayar, pembayaran beberapa tagihan sekaligus, pemakaian pe
 
 Pengaju tidak bisa menyetujui pengecualiannya sendiri, juga lewat setujui paksa. Pengecualian gugur bila baris tagihan diubah atau persetujuannya dibatalkan. Tagihan di bawah **Nominal Minimum** pada gerbang persetujuannya tidak ditahan (bawaan 0, jadi semua ditahan).
 
+**Barang datang melebihi pesanan**
+
+Saat penerimaan divalidasi, Gudang memilih **Terima Sesuai Pesanan** atau **Terima Semuanya** dengan alasan. Pilihan kedua membuat tugas untuk pembelinya. Toleransinya diatur di **Pengaturan ▸ Pembelian ▸ Penerimaan Melebihi Pesanan**, bawaannya 0 persen. Berlaku juga di aplikasi Barcode. Penerimaan tanpa order dan retur tidak diperiksa.
+
 **Uang muka ke vendor**
 
 1. Catat tagihan uang mukanya dengan akun **Uang Muka**, lalu konfirmasi.
@@ -678,6 +686,7 @@ Kurs masuk ke tabel yang sama dengan kurs manual. Faktur, tagihan, analisis biay
 
 **Kemampuan**
 
+- Tanpa AI pun, kategori dan **Dibayar oleh** mengikuti pengeluaran terakhir Anda, dan tanggalnya diambil dari foto. Totalnya diketik sendiri
 - Mengisi deskripsi, tanggal, total, mata uang, dan kategori. Vendor diisi hanya bila sudah ada di Kontak
 - Isian yang sudah diketik tidak ditimpa; perbedaannya ditulis di atas formulir
 - Total yang tidak terbaca, tanggal setelah hari ini, struk lama, dan kurs yang belum ada diberi tahu, bukan ditebak
@@ -689,6 +698,7 @@ Kurs masuk ke tabel yang sama dengan kurs manual. Faktur, tagihan, analisis biay
 - Foto membutuhkan [penyedia AI](../penyedia-ai.md) yang mendukung gambar. Struk PDF yang berteks bisa dibaca penyedia mana pun, dan sebagian terbaca tanpa AI.
 - Baru diuji dengan jawaban AI tiruan. Ketepatannya pada struk sungguhan belum diukur, jadi hasilnya selalu perlu dicocokkan.
 - Foto HEIC dari iPhone belum bisa dibaca. Pakai JPG.
+- Foto dari aplikasi pesan biasanya sudah kehilangan tanggalnya.
 - Struk yang memuat beberapa kategori tetap menjadi satu pengeluaran. Pakai **Pisahkan** untuk membaginya.
 
 **Uji manual**

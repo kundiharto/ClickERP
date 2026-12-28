@@ -23,11 +23,11 @@ required_permissions: [base.group_user]
 visibility: all_internal
 status: verified
 sandbox_anchor: "Foto struk apa pun milik Anda. Simpan sebagai draf, lalu hapus."
-last_verified_at: "2026-12-26"
-friction_level: moderate
+last_verified_at: "2026-12-28"
+friction_level: smooth
 current_step_count: 5
 automation_potential: full_with_permission
-friction_refs: [FRIC-EXP-01]
+friction_refs: []
 key_buttons: ["Ajukan", "Reset"]
 evidence_files:
   - addons/clickerp_expense_ai/models/hr_expense.py
@@ -59,9 +59,9 @@ Dua struk hilang dan uangnya tidak diganti. Finance pun baru tahu ada biaya perj
 ## 4. Langkah Penyelesaian & Titik Estafet
 
 1. Buka **Pengeluaran ▸ Pengeluaran Saya**, lalu klik **Unggah**. Beberapa foto boleh dipilih sekaligus; setiap foto menjadi satu draf.
-2. Buka drafnya. Isi **Deskripsi**, misalnya "Bensin kunjungan servis", lalu pilih kategorinya di **Produk**.
-3. Isi **Total** dan tanggal sesuai struk.
-4. Di **Dibayar oleh**, pilih **Karyawan** bila memakai uang Anda sendiri, atau **Kartu Perusahaan** bila memakai kartu perusahaan.
+2. Buka drafnya. Isi **Deskripsi**, misalnya "Bensin kunjungan servis", lalu periksa kategorinya. Isinya mengikuti pengeluaran terakhir Anda.
+3. Isi **Total** sesuai struk. Tanggalnya sudah diambil dari foto; betulkan bila berbeda.
+4. Periksa **Dibayar oleh**: **Karyawan** bila memakai uang Anda sendiri, atau **Kartu Perusahaan** bila memakai kartu perusahaan.
 5. Klik **Ajukan**. Nama atasan yang akan memutuskan tampil di dokumennya.
 
 > **Estafet ke Atasan, lalu Finance:** atasan menemukannya di **Pengeluaran untuk Diproses**. Setelah disetujui, Finance mengganti uangnya. Anda bisa memantaunya di angka **Menunggu Reimbursement** di atas daftar.
@@ -71,7 +71,8 @@ Dua struk hilang dan uangnya tidak diganti. Finance pun baru tahu ada biaya perj
 - **Foto struk ikut tersimpan di pengeluarannya**, jadi Finance tidak perlu memintanya lagi.
 - **Deskripsi, kategori, dan total wajib diisi** sebelum bisa diajukan.
 - **Dibayar oleh menentukan siapa yang menerima uang.** Bila salah pilih, Anda bisa tidak menerima penggantian.
-- **Isian diketik sendiri.** Pembacaan struk otomatis hanya ada bila administrator menyalakannya, dan hasilnya tetap harus diperiksa.
+- **Kotak biru menyebut isian yang terisi sendiri.** Yang Anda ketik tidak ditimpa.
+- **Totalnya diketik sendiri.** Pembacaan struk otomatis hanya ada bila administrator menyalakannya, dan hasilnya tetap harus diperiksa.
 
 ## 6. Jebakan Umum & Rencana Darurat (Fallback)
 
@@ -81,6 +82,7 @@ Dua struk hilang dan uangnya tidak diganti. Finance pun baru tahu ada biaya perj
 | Jumlahnya salah, tetapi sudah diajukan | Terlanjur diklik | Klik **Reset**, perbaiki, lalu ajukan lagi |
 | Satu struk berisi dua jenis biaya | Misalnya hotel beserta makannya | Klik **Pisahkan** |
 | Struknya hilang | Tidak langsung difoto | Tanyakan Finance bukti pengganti yang diterima sebelum mengajukan |
+| Tanggalnya hari ini, bukan tanggal struk | Foto dari aplikasi pesan sudah kehilangan tanggalnya | Isi tanggalnya sendiri, atau foto langsung dari kamera |
 | Lama tidak diputuskan | Atasan belum membukanya | Lihat nama atasan di dokumennya, lalu ingatkan |
 
 ## 7. Checklist Selesai dengan Benar

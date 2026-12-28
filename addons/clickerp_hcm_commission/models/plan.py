@@ -51,9 +51,12 @@ class HcmCommissionPlan(models.Model):
             raise UserError(self.env._('Skema ini sudah dipakai di komisi yang terkunci. Isi tanggal akhirnya, lalu buat skema baru dari salinannya.'))
         return super().write(vals)
 
+    def _names(self, employee):
+        return employee in self.employee_ids or bool(employee.job_id) and employee.job_id in self.job_ids
+
     def _covers(self, employee, day, is_new):
         self.ensure_one()
-        return (self.date_from <= day and (not self.date_to or day <= self.date_to) and (employee in self.employee_ids or employee.job_id and employee.job_id in self.job_ids)
+        return (self.date_from <= day and (not self.date_to or day <= self.date_to) and self._names(employee)
                 and (self.kind in ('sales', 'support') or (self.kind == 'hunter') == is_new))
 
     def _pick(self, employee, day, is_new):

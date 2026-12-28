@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="clickerp_theme.NewChannelDialog">
+        <Dialog size="'md'" title="'Channel Baru'" contentClass="'clickerp_new_channel'">
+            <div t-on-keydown="this.onKeydown">
+                <label class="form-label" for="clickerp_channel_name">Nama channel</label>
+                <input id="clickerp_channel_name" type="text" class="form-control" t-ref="this.nameRef" t-model.proxy="this.state.name"/>
+                <div class="form-check mt-2">
+                    <input id="clickerp_channel_readonly" type="checkbox" class="form-check-input" t-model.proxy="this.state.readonly"/>
+                    <label for="clickerp_channel_readonly" class="form-check-label">Hanya admin channel yang bisa menulis</label>
+                </div>
+                <div class="mt-3 mb-1 fw-bold">Siapa yang boleh bergabung?</div>
+                <div class="text-muted small mb-2">Channel langsung dibuat begitu Anda memilih.</div>
+                <div class="list-group">
+                    <button type="button" class="list-group-item list-group-item-action" data-join="employees" t-att-disabled="this.state.busy" t-on-click="() => this.create('employees')">
+                        <b>Semua karyawan</b>
+                        <div class="small text-muted">Siapa pun di perusahaan bisa mencari, membuka, dan membaca isinya.</div>
+                    </button>
+                    <button type="button" class="list-group-item list-group-item-action" data-join="invited" t-att-disabled="this.state.busy or this.state.readonly" t-on-click="() => this.create('invited')">
+                        <b>Hanya yang diundang</b>
+                        <div t-if="this.state.readonly" class="small text-muted">Tidak tersedia bila hanya admin yang bisa menulis.</div>
+                        <div t-else="" class="small text-muted">Orang lain tidak bisa menemukan atau membacanya. Setelah channel terbuka, klik "Undang Orang".</div>
+                    </button>
+                    <button t-if="!this.state.picking" type="button" class="list-group-item list-group-item-action" data-join="group" t-att-disabled="this.state.busy" t-on-click="this.pickGroup">
+                        <b>Grup tertentu…</b>
+                        <div class="small text-muted">Hanya orang di grup yang Anda pilih yang bisa membukanya.</div>
+                    </button>
+                    <div t-else="" class="list-group-item">
+                        <label class="fw-bold" for="clickerp_channel_group">Grup tertentu</label>
+                        <div t-if="this.state.groups and !this.state.groups.length" class="small text-muted">Anda belum masuk grup mana pun. Pilih "Hanya yang diundang", lalu undang orangnya.</div>
+                        <div t-elif="this.state.groups" class="d-flex gap-2 mt-1">
+                            <select id="clickerp_channel_group" class="form-select" t-model.proxy="this.state.group">
+                                <option value="">Pilih grup</option>
+                                <option t-foreach="this.state.groups" t-as="group" t-key="group.id" t-att-value="group.id"><t t-out="group.name"/> (<t t-out="group.count"/> orang)</option>
+                            </select>
+                            <button type="button" class="btn btn-primary text-nowrap" data-join="group_confirm" t-att-disabled="this.state.busy" t-on-click="() => this.create('group')">Buat Channel</button>
+                        </div>
+                    </div>
+                </div>
+                <div t-if="this.state.hint" class="text-danger mt-2" role="alert" t-out="this.state.hint"/>
+            </div>
+            <t t-set-slot="footer">
+                <button type="button" class="btn btn-secondary" t-on-click="() => this.props.close()">Batal</button>
+            </t>
+        </Dialog>
+    </t>
+
+    <t t-name="clickerp_theme.OpenChannelTag">
+        <span t-if="this.text" class="clickerp_open_channel badge rounded-pill flex-shrink-0 align-self-center mx-2 my-1" t-out="this.text"
+              title="Siapa pun di perusahaan bisa mencari, membuka, dan membaca isinya. Untuk hal rahasia, buat channel yang hanya bisa dibuka orang yang diundang."/>
+    </t>
+
+    <t t-inherit="mail.DiscussContent" t-inherit-mode="extension">
+        <!-- Barisnya sendiri: di dalam kepala percakapan, kalimat ini menimpa nama channel begitu daftar anggotanya terbuka. -->
+        <xpath expr="//div[hasclass('o-mail-DiscussContent-header')]" position="after">
+            <OpenChannelTag t-if="this.thread" channel="this.thread.channel"/>
+        </xpath>
+    </t>
+
+    <t t-inherit="mail.ChatWindow" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o-mail-ChatWindow-header')]" position="after">
+            <OpenChannelTag t-if="!this.props.chatWindow.folded or this.ui.isSmall" channel="this.channel"/>
+        </xpath>
+    </t>
+</templates>

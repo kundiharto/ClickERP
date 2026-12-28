@@ -16,6 +16,14 @@
                         Untuk foto, pilih penyedia yang mendukung gambar di Pengaturan AI.
                     </div>
                 </setting>
+                <setting id="clickerp_receipt_photo" string="Tanggal dari Foto Struk" company_dependent="1"
+                         help="Tanggal pengeluaran diisi dari tanggal foto diambil. Dikerjakan di server ini, tanpa AI.">
+                    <div class="d-flex align-items-baseline gap-2 mt-2">
+                        <label for="clickerp_receipt_photo_days" class="text-nowrap"/>
+                        <field name="clickerp_receipt_photo_days" class="oe_inline"/>
+                    </div>
+                    <div class="text-muted">0 = tanggal foto tidak dipakai.</div>
+                </setting>
             </xpath>
         </field>
     </record>

@@ -387,7 +387,7 @@
         <field name="name">clickerp.wa.contact.preference.list</field>
         <field name="model">clickerp.wa.contact.preference</field>
         <field name="arch" type="xml">
-            <list><field name="phone_e164"/><field name="marketing_opt_out"/><field name="transactional_opt_out"/><field name="opt_out_source"/><field name="opt_out_at"/><field name="window_expires_at" optional="hide"/></list>
+            <list><field name="phone_e164"/><field name="marketing_opt_out"/><field name="transactional_opt_out"/><field name="opt_out_source"/><field name="opt_out_user_id" optional="show"/><field name="opt_out_at"/><field name="window_expires_at" optional="hide"/></list>
         </field>
     </record>
     <record id="view_wa_preference_form" model="ir.ui.view">
@@ -397,7 +397,7 @@
             <form>
                 <sheet><group>
                     <group><field name="phone_e164"/><field name="marketing_opt_out"/><field name="transactional_opt_out"/></group>
-                    <group><field name="opt_out_source"/><field name="opt_out_at"/><field name="last_inbound_at"/><field name="window_expires_at"/><field name="human_handover_active"/></group>
+                    <group><field name="opt_out_source"/><field name="opt_out_user_id"/><field name="opt_out_at"/><field name="last_inbound_at"/><field name="window_expires_at"/><field name="human_handover_active"/></group>
                 </group></sheet>
                 <chatter/>
             </form>

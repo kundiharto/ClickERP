@@ -271,7 +271,7 @@ Klik “Coba Lagi”</field>
         <field name="level">info</field>
         <field name="sequence">10</field>
         <field name="title">Belum ada permintaan STOP</field>
-        <field name="body">Catat pelanggan yang tidak mau dihubungi. Permintaan lewat WhatsApp masuk sendiri.</field>
+        <field name="body">Permintaan lewat WhatsApp masuk sendiri. Permintaan lisan dicatat siapa pun lewat “Catat Permintaan Berhenti” di bawah nomor teleponnya.</field>
         <field name="steps">Klik “Baru”, isi nomornya
 Pilih “Berhenti Promosi” atau “Jangan Hubungi Sama Sekali”</field>
     </record>

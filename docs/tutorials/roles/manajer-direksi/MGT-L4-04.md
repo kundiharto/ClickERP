@@ -28,10 +28,10 @@ visibility: management_only
 status: verified
 sandbox_anchor: "Gerbang untuk Order Pembelian di Persetujuan ▸ Konfigurasi ▸ Gerbang Persetujuan."
 last_verified_at: "2026-12-28"
-friction_level: high_friction
+friction_level: smooth
 current_step_count: 6
 automation_potential: partial
-friction_refs: [FRIC-APV-06, FRIC-APV-07]
+friction_refs: []
 key_buttons: []
 evidence_files:
   - addons/clickerp_approvals/models/gate.py

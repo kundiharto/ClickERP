@@ -9,12 +9,15 @@
                     <field name="employee_ids" widget="many2many_tags"/>
                     <field name="manager_mode" widget="radio" groups="clickerp_appraisals.group_appraisal_manager"/>
                     <field name="manager_id" invisible="manager_mode != 'other'" required="manager_mode == 'other'"/>
+                    <field name="needs_substitute" invisible="1"/>
+                    <field name="substitute_id" invisible="not needs_substitute" options="{'no_create': True}" placeholder="Menilai yang tidak punya atasan"/>
                     <field name="template_id"/>
                     <field name="date_close"/>
                 </group>
                 <div class="alert alert-warning" role="alert" invisible="not warning"><field name="warning" readonly="1" nolabel="1"/></div>
                 <footer>
-                    <button name="action_schedule" type="object" string="Jadwalkan" class="btn-primary"/>
+                    <button name="action_schedule_notify" type="object" string="Jadwalkan &amp; Kabari" class="btn-primary" title="Langsung dikonfirmasi. Karyawan dikabari dan penilainya mendapat tugas."/>
+                    <button name="action_schedule" type="object" string="Jadwalkan" class="btn-secondary" title="Disimpan sebagai draf. Belum ada yang dikabari."/>
                     <button string="Batal" special="cancel"/>
                 </footer>
             </form>

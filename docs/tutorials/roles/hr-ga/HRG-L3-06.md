@@ -24,7 +24,7 @@ required_permissions: [clickerp_payroll.group_payroll_user]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Skema di Payroll ▸ Konfigurasi ▸ Gaji ▸ Skema Komisi, dan faktur yang sudah lunas."
-last_verified_at: "2026-12-27"
+last_verified_at: "2026-12-28"
 friction_level: smooth
 current_step_count: 5
 automation_potential: none
@@ -78,12 +78,12 @@ Komisi dibayar begitu pesanan masuk. Dua bulan kemudian pelanggannya tidak memba
 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
-| Komisi seorang sales tidak muncul | Belum ada skema atau data karyawannya | Baca kotak **Belum Terhitung**, lengkapi, lalu klik **Hitung Ulang** |
+| Komisi seorang sales tidak muncul | Belum ada skema atau data karyawannya | Baca pita di atasnya, klik **Lengkapi** di barisnya, lalu klik **Hitung Ulang** |
 | Komisi masih tertahan | Modal barangnya masih perkiraan | Minta Manajer Keuangan memastikannya |
 | Satu faktur dikerjakan dua orang | Belum ada pembagiannya | Isi **Pembagian Komisi** sampai 100%, lalu hitung ulang |
 
 ## 7. Checklist Selesai dengan Benar
 
 - [ ] Status bulannya **Terkunci**.
-- [ ] Tidak ada faktur yang tertinggal di kotak **Belum Terhitung** tanpa alasan.
+- [ ] Tidak ada faktur yang tertinggal di pita **Komisi Bulanan** tanpa alasan.
 - [ ] Komisi tampil di slip gaji karyawannya.

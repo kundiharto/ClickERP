@@ -31,11 +31,11 @@ required_permissions: [clickerp_sales_marketing_report.group_org]
 visibility: management_only
 status: verified
 sandbox_anchor: "Laporan Januari sampai November 2026 sudah terkunci."
-last_verified_at: "2026-12-27"
-friction_level: moderate
+last_verified_at: "2026-12-28"
+friction_level: smooth
 current_step_count: 7
 automation_potential: partial
-friction_refs: [FRIC-TGT-01]
+friction_refs: []
 key_buttons: []
 evidence_files:
   - addons/clickerp_sales_marketing_report/models/target.py
@@ -67,7 +67,7 @@ Laporan penjualan bulan lalu dibacakan dua kali dalam sebulan, dan angkanya berb
 
 **Sebelum bulan baru dimulai**
 
-1. **Manajer Penjualan:** buka **Laporan Penjualan ▸ Target**, lalu klik **Salin dari Periode Lalu**. Ganti **Ke Bulan** menjadi bulan depan. Isi **Ubah Angka (%)** bila targetnya naik.
+1. **Manajer Penjualan:** mulai tanggal 25, klik pengingat target di **Pekerjaan Saya**, atau **Salin dari Periode Lalu** di **Laporan Penjualan ▸ Target**. Tujuannya sudah bulan depan bila bulan ini sudah punya target. Isi **Ubah Angka (%)** bila targetnya naik, lalu klik **Salin**.
 2. **Manajer Penjualan:** pakai saringan **Belum Lengkap**. Lengkapi sales atau tim yang belum punya target, dan pastikan bobotnya berjumlah 100%.
 
 > **Estafet ke Direktur:** targetnya siap dibaca. Direktur membandingkannya dengan hasil tiga bulan terakhir sebelum disampaikan ke sales.
@@ -89,6 +89,7 @@ Laporan penjualan bulan lalu dibacakan dua kali dalam sebulan, dan angkanya berb
 - **Yang mengunci dan merevisi** hanya orang dengan hak mengunci laporan, umumnya Direktur. Manajer Penjualan tidak bisa.
 - **Revisi wajib beralasan** dan diberi nomor, sehingga perubahan angkanya bisa dilacak.
 - **Salinan target tidak menimpa** target yang sudah ada.
+- **Pengingatnya berhenti begitu ada satu target bulan depan.** Karena itu periksa saringan **Belum Lengkap** setelah menyalin. Tanggal mulainya diatur di Pengaturan Laporan.
 - **Skor dibatasi.** Capaian satu ukuran dihitung paling banyak 120%, jadi satu angka besar tidak menutupi yang lain.
 - **Skor ditahan** bila ukuran yang bisa dinilai kurang dari 60% bobotnya. Target nol tidak dinilai.
 - **Laba kotor hanya tampil** untuk yang berhak melihat modal.
@@ -98,7 +99,7 @@ Laporan penjualan bulan lalu dibacakan dua kali dalam sebulan, dan angkanya berb
 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
-| Hasil salinan masuk ke bulan berjalan | **Ke Bulan** tidak diganti | Hapus salinan yang salah, lalu salin lagi dengan bulan yang benar |
+| Hasil salinan masuk ke bulan berjalan | Bulan ini belum punya target, jadi itu yang diusulkan | Hapus salinan yang salah, lalu salin lagi dengan bulan yang benar |
 | Capaian ribuan persen | Targetnya terlalu kecil atau salah satuan | Perbaiki target bulan berikutnya. Target bulan yang sudah lewat jangan diubah demi skor |
 | Skor sales kosong | Targetnya belum ada atau bobotnya belum cukup | Lengkapi targetnya |
 | Tombol **Buat Revisi** ditolak | Akun Anda tidak punya hak mengunci | Minta Direktur, dan siapkan alasannya |

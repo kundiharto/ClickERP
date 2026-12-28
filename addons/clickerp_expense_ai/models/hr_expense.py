@@ -182,11 +182,12 @@ class HrExpense(models.Model):
             vendor, _similar = self.env['account.move']._clickerp_find_partner({'vendor_name': merchant, 'vendor_tax_id': data.get('vendor_tax_id')})
             if vendor:
                 fill('vendor_id', vendor.id, by='lookup')
-        if not self.product_id and data.get('category'):
+        auto_name = self._clickerp_auto_name()
+        if (not self.product_id or self._clickerp_is_prefilled('product_id')) and data.get('category'):
             product = self._clickerp_receipt_categories().get(data['category'])
             if product:
                 fill('product_id', product.id)
-        if not self.name:
+        if not self.name or (auto_name and (data.get('summary') or merchant)):
             summary = str(data.get('summary') or '').strip()[:120]
             vals['name'] = ' · '.join(filter(None, [summary, merchant])) or 'Struk tanpa nama toko'
 
@@ -194,7 +195,7 @@ class HrExpense(models.Model):
         if day and day > today:
             notes.append(f'Tanggal di struk terbaca {format_date(self.env, day)}, yaitu setelah hari ini. Tanggal tidak diubah.')
         elif day:
-            if self.date and self.date not in (today, fields.Date.to_date(self.create_date)):       # bawaan = hari unggah
+            if self.date and self.date not in (today, fields.Date.to_date(self.create_date)) and not self._clickerp_is_prefilled('date'):       # bawaan = hari unggah
                 if self.date != day:
                     notes.append(f'Tanggal di struk: {format_date(self.env, day)}. Isian Anda tidak diubah.')
             else:
@@ -205,6 +206,8 @@ class HrExpense(models.Model):
             notes.append('Tanggal tidak terbaca.')
 
         self._clickerp_apply_total(data, fill, notes)
+        if self.clickerp_prefill:     # yang terbaca dari struk bukan lagi isian awal
+            vals['clickerp_prefill'] = json.dumps({name: value for name, value in json.loads(self.clickerp_prefill).items() if name not in vals})
         self.write(vals)
         self.clickerp_receipt_info = json.dumps({name: dict(got, value=self._clickerp_plain_value(name)) for name, got in info.items()}, default=str)
         if not self.product_id:

@@ -1,6 +1,7 @@
 """PO pelanggan dibandingkan dengan versi penawaran yang mereka pegang.
 
-Modul ini hanya membaca penawaran. Yang ditulis ke pesanan cuma nomor PO, setelah orang memutuskan hasilnya."""
+Isi penawaran baru berubah bila orang memilih “Revisi, Isi dari PO”: jumlah dan harganya disalin ke draf revisi dengan hak orang itu sendiri,
+jadi batas harga, diskon, dan syarat khusus tetap memeriksanya saat revisinya dikirim."""
 from markupsafe import Markup
 
 from odoo import Command, api, fields, models
@@ -15,6 +16,10 @@ from ..lib.reader import read_rows, read_text, similarity
 WRITE_DENIED_MODELS.update({'clickerp.po.match', 'clickerp.po.match.line'})
 STATES = [('draft', 'Sedang Diperiksa'), ('match', 'Sesuai'), ('accepted', 'Beda, Diterima'), ('revise', 'Beda, Direvisi')]
 ENOUGH = 0.5       # di bawah ini barang tidak dipasangkan otomatis
+
+
+def _number(value):
+    return f'{value:.4f}'.rstrip('0').rstrip('.')
 
 
 class PoMatch(models.Model):
@@ -112,7 +117,6 @@ class PoMatch(models.Model):
         """[(baris PO atau None, nama, kolom, isi penawaran, isi PO)]"""
         self.ensure_one()
         money = lambda value: formatLang(self.env, value, currency_obj=self.currency_id)
-        number = lambda value: f'{value:.4f}'.rstrip('0').rstrip('.')
         out, seen = [], self.env['clickerp.quotation.version.line']
         for quote in self.line_ids.quote_line_id:
             rows = self.line_ids.filtered(lambda l: l.quote_line_id == quote)
@@ -125,15 +129,15 @@ class PoMatch(models.Model):
                 continue
             total = sum(qty for qty, _price, _unit in readings)
             if abs(total - quote.qty) > 1e-4:
-                out.append((rows[0], quote._short_name(), self.env._('Jumlah'), f'{number(quote.qty)} {quote.uom_name or ""}'.strip(), number(total)))
+                out.append((rows[0], quote._short_name(), self.env._('Jumlah'), f'{_number(quote.qty)} {quote.uom_name or ""}'.strip(), _number(total)))
             for row, (_qty, price, unit) in zip(rows, readings):
                 if not unit and not quote._same_price(price, row):
                     out.append((row, quote._short_name(), self.env._('Harga satuan'), money(quote._net_price()), money(price)))
         for row in self.line_ids.filtered(lambda l: not l.quote_line_id):
-            out.append((row, row.name, self.env._('Barang'), self.env._('tidak ada di penawaran'), number(row.qty)))
+            out.append((row, row.name, self.env._('Barang'), self.env._('tidak ada di penawaran'), _number(row.qty)))
         for quote in self._quote_lines() - seen:
             if not quote._optional():
-                out.append((None, quote._short_name(), self.env._('Barang'), number(quote.qty), self.env._('tidak ada di PO')))
+                out.append((None, quote._short_name(), self.env._('Barang'), _number(quote.qty), self.env._('tidak ada di PO')))
         version = self.version_id
         if not out and self.po_total and not any(abs(self.po_total - v) <= 1 for v in (version.amount_total, version.amount_untaxed)):
             out.append((None, self.env._('Total'), self.env._('Total'), money(version.amount_total), money(self.po_total)))   # barisnya sama, totalnya tidak
@@ -171,7 +175,7 @@ class PoMatch(models.Model):
 
     def action_match(self):
         if self.difference_count:
-            raise UserError(self.env._('Masih ada perbedaan. Pilih “Buat Revisi”, atau terima dengan alasan.'))
+            raise UserError(self.env._('Masih ada perbedaan. Pilih “Revisi, Isi dari PO”, atau terima dengan alasan.'))
         self._finish('match')
         return self._open_order()
 
@@ -182,12 +186,60 @@ class PoMatch(models.Model):
         return self._open_order()
 
     def action_revise(self):
+        """Revisi tanpa mengubah isinya; angka barunya diketik sendiri di penawaran."""
         order = self.order_id
         if order.state != 'sent':
             raise UserError(self.env._('Pesanan ini sudah dikonfirmasi, jadi penawarannya tidak bisa direvisi. Terima dengan alasan, atau minta PO baru ke pelanggan.'))
         self._finish('revise')
         order.action_quote_revise()
         return self._open_order()
+
+    def action_revise_fill(self):
+        """Revisi yang jumlah dan harganya langsung mengikuti PO. Yang tidak jelas dibiarkan dan disebutkan, bukan ditebak."""
+        opened = self.action_revise()
+        filled, left = self._fill_order()
+        rows = lambda title, texts: Markup('<p>%s</p><ul>%s</ul>') % (title, Markup('').join(Markup('<li>%s</li>') % text for text in texts)) if texts else Markup('')
+        self.order_id.message_post(subtype_xmlid='mail.mt_note', body=rows(self.env._('Diisi dari PO %s:', self.po_number), filled) + rows(self.env._('Tidak diisi, periksa sendiri:'), left))
+        message = ' '.join(filter(None, (self.env._('%s baris diisi dari PO.', len(filled)) if filled else self.env._('Tidak ada baris yang bisa diisi dari PO.'),
+                                         left and self.env._('Periksa sendiri: %s.', '; '.join(left)))))
+        return {'type': 'ir.actions.client', 'tag': 'display_notification', 'params': {
+            'type': 'warning' if left or not filled else 'success', 'sticky': bool(left), 'message': message, 'next': opened}}
+
+    def _fill_order(self):
+        """Salin PO ke draf revisi → (uraian yang diisi, uraian yang dibiarkan)."""
+        self.ensure_one()
+        money = lambda value: formatLang(self.env, value, currency_obj=self.currency_id)
+        filled, left = [], [self.env._('%s tidak ada di penawaran', row.name) for row in self.line_ids if not row.quote_line_id]
+        for quote in self._quote_lines():
+            rows, name = self.line_ids.filtered(lambda l: l.quote_line_id == quote), quote._short_name()
+            if not rows:
+                if not quote._optional():
+                    left.append(self.env._('%s tidak ada di PO', name))
+                continue
+            line = self.order_id.order_line.filtered(lambda l: l.id == quote.source_id)
+            qty, price, problems = rows._wanted()
+            if not line or not line._quote_price_checked():     # paket, hadiah promo, ongkos kirim: jumlah dan harganya diatur di tempat lain
+                qty = price = None
+                problems = [self.env._('harganya diatur di luar baris ini')] if any(row.difference != self.env._('sama') for row in rows) else []
+            if price is not None and line._price_with_tax(quote._net_price(), price):
+                price, problems = None, [*problems, self.env._('harganya sama, tetapi PO menulisnya termasuk pajak')]
+            vals, texts = {}, []
+            if qty is not None:
+                # Harga dan diskonnya ikut ditulis, supaya harga yang sudah disepakati tidak dihitung ulang dari daftar harga.
+                vals = {'product_uom_qty': qty, 'price_unit': line.price_unit, 'discount': line.discount}
+                texts.append(self.env._('jumlah %(a)s → %(b)s', a=_number(quote.qty), b=_number(qty)))
+            if price is not None:
+                vals.update(price_unit=price, discount=0.0)
+                texts.append(self.env._('harga %(a)s → %(b)s', a=money(quote._net_price()), b=money(price)))
+            if vals:
+                try:
+                    with self.env.cr.savepoint():
+                        line.write(vals)
+                    filled.append(f'{name}: {", ".join(texts)}')
+                except UserError as error:      # aturan lain menolak angkanya; revisinya tetap dibuat dan alasannya terbaca
+                    problems.append(str(error))
+            left += [f'{name}: {text}' for text in problems]
+        return filled, left
 
     def _open_order(self):
         return {'type': 'ir.actions.act_window', 'res_model': 'sale.order', 'res_id': self.order_id.id, 'view_mode': 'form', 'views': [(False, 'form')]}
@@ -241,6 +293,35 @@ class PoMatchLine(models.Model):
             return self.qty, self.price, self.uom_text
         return theirs._compute_quantity(self.qty, ours, round=False), theirs._compute_price(self.price, ours), ''
 
+    def _wanted(self):
+        """Baris PO untuk satu baris penawaran → (jumlah, harga, masalah). `None` = sudah sama, atau tidak cukup jelas untuk diisikan."""
+        quote, readings, problems = self.quote_line_id, [row._in_quote_unit() for row in self], []
+        if any(unit for _qty, _price, unit in readings):
+            return None, None, [self.env._('satuannya berbeda (%s)', ', '.join(sorted({unit for _q, _p, unit in readings if unit})))]
+        qty = price = None
+        if not all(row.qty > 0 for row in self):
+            problems.append(self.env._('jumlahnya tidak terbaca'))
+        else:
+            total = sum(q for q, _p, _u in readings)
+            uom = self.env['sale.order.line'].browse(quote.source_id).product_uom_id
+            qty = uom.round(total) if abs(total - quote.qty) > 1e-4 else None
+        asked = {round(p, 2) for row, (_q, p, _u) in zip(self, readings) if not quote._same_price(p, row)}
+        if not asked:
+            return qty, None, problems
+        if not all(row.price > 0 for row in self):
+            problems.append(self.env._('harganya tidak terbaca'))
+        elif any(row._odd_amount() for row in self):
+            problems.append(self.env._('jumlah × harga di PO tidak sama dengan jumlah harganya'))
+        elif len({round(p, 2) for _q, p, _u in readings}) > 1:
+            problems.append(self.env._('harganya berbeda antarbaris PO'))
+        else:
+            price = readings[0][1]
+        return qty, price, problems
+
+    def _odd_amount(self):
+        """Jumlah harganya memuat potongan atau pajak, jadi harga satuannya belum tentu harga yang disepakati."""
+        return bool(self.amount) and abs(self.qty * self.price - self.amount) > max(1.0, abs(self.amount) * 1e-6)
+
     def _check_open(self):
         if not self.env.su and self.match_id.filtered(lambda m: m.state != 'draft'):
             raise UserError(self.env._('Hasil pencocokan yang sudah disimpan tidak dapat diubah.'))
@@ -258,6 +339,15 @@ class PoMatchLine(models.Model):
     @api.ondelete(at_uninstall=False)
     def _unlink_only_draft(self):
         self._check_open()
+
+
+class SaleOrderLine(models.Model):
+    _inherit = 'sale.order.line'
+
+    def _price_with_tax(self, price, shown):
+        """`shown` adalah `price` ditambah pajak baris ini."""
+        taxed = self.tax_ids.compute_all(price, currency=self.currency_id, quantity=1.0, product=self.product_id, partner=self.order_id.partner_id)['total_included']
+        return bool(self.tax_ids) and abs(taxed - shown) <= max(1.0, abs(taxed) * 1e-5)
 
 
 class QuotationVersionLine(models.Model):

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Dibuka dari Kebijakan SDM, tab Cuti. Prioritasnya 99 supaya daftar bawaan tetap yang utama. -->
+    <record id="view_leave_type_list" model="ir.ui.view">
+        <field name="name">hr.work.entry.type.list.hcm</field>
+        <field name="model">hr.work.entry.type</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="not time_off_selectable">
+                <field name="name" string="Jenis"/>
+                <field name="count_as" string="Dihitung Sebagai" widget="badge" decoration-info="count_as == 'absence'"/>
+                <field name="time_off_selectable" string="Muncul di Ajukan Cuti" widget="boolean_toggle"/>
+                <field name="support_document" string="Wajib Berkas" widget="boolean_toggle"/>
+                <field name="requires_allocation" string="Memakai Jatah" optional="show"/>
+                <field name="code" string="Kode" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_leave_type_list_core" model="ir.ui.view">
+        <field name="name">hr.work.entry.type.list.selectable</field>
+        <field name="model">hr.work.entry.type</field>
+        <field name="inherit_id" ref="hr_holidays.view_work_entry_type_normal_tree"/>
+        <field name="arch" type="xml">
+            <field name="time_off_selectable" position="attributes"><attribute name="string">Muncul di Ajukan Cuti</attribute><attribute name="optional">show</attribute><attribute name="widget">boolean_toggle</attribute></field>
+        </field>
+    </record>
+    <record id="view_leave_type_form" model="ir.ui.view">
+        <field name="name">hr.work.entry.type.form.selectable</field>
+        <field name="model">hr.work.entry.type</field>
+        <field name="inherit_id" ref="hr_holidays.hr_work_entry_type_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//label[@for='time_off_selectable']" position="attributes"><attribute name="string">Muncul di Ajukan Cuti</attribute></xpath>
+        </field>
+    </record>
+    <record id="view_leave_type_search" model="ir.ui.view">
+        <field name="name">hr.work.entry.type.search.selectable</field>
+        <field name="model">hr.work.entry.type</field>
+        <field name="inherit_id" ref="hr_work_entry.hr_work_entry_type_view_search"/>
+        <field name="arch" type="xml">
+            <filter name="absence_time" position="after">
+                <separator/>
+                <filter name="hcm_shown" string="Muncul di Ajukan Cuti" domain="[('time_off_selectable', '=', True)]"/>
+                <filter name="hcm_hidden" string="Disembunyikan dari Ajukan Cuti" domain="[('time_off_selectable', '=', False)]"/>
+            </filter>
+        </field>
+    </record>
+</odoo>

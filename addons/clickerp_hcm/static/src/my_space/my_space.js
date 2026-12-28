@@ -1,6 +1,6 @@
 import { Component, onWillStart, proxy, useProps } from "@odoo/owl";
 import { registry } from "@web/core/registry";
-import { useService } from "@web/core/utils/hooks";
+import { useBus, useService } from "@web/core/utils/hooks";
 import { standardActionServiceProps } from "@web/webclient/actions/action_plugin";
 
 const MODEL = "hcm.my.space";
@@ -14,6 +14,8 @@ export class MySpace extends Component {
         this.orm = useService("orm");
         this.action = useService("action");
         this.state = proxy({ data: null, error: "", busy: false });
+        // Modul lain mengubah datanya di luar layar ini (mis. absen dari bilah atas): kartunya ikut berubah tanpa Muat Ulang.
+        useBus(this.env.bus, "HCM:RELOAD", () => this.load());
         onWillStart(() => this.load());
     }
 
@@ -30,6 +32,9 @@ export class MySpace extends Component {
     }
 
     run(button) {
+        if (button.event) {
+            return this.env.bus.trigger(button.event, button.detail || {});
+        }
         if (button.method) {
             return this.load(button.method, button.args || []);
         }

@@ -39,7 +39,8 @@ Klik “Konfirmasi”.</field>
         <field name="title">Langganan berjalan</field>
         <field name="body">Faktur dibuat otomatis tiap periode.</field>
         <field name="steps">Biarkan sistem menagih. “Tagih Sekarang” hanya untuk faktur yang diminta lebih cepat.
-Pelanggan menambah produk? Klik “Upsell”. Mau memperpanjang? Klik “Perpanjang”.</field>
+Pelanggan menambah produk? Klik “Upsell”. Mau memperpanjang? Klik “Perpanjang”.
+Kontraknya muncul di Pekerjaan Saya sebelum “Masa Kontrak Berakhir”.</field>
         <field name="highlight_buttons">action_invoice_now</field>
     </record>
     <record id="guide_sub_paused" model="clickerp.guide.rule">

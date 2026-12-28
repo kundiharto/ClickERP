@@ -236,7 +236,7 @@ class SignRequest(models.Model):
             record = self.env[self.res_model].sudo().browse(self.res_id).exists()
             if record and hasattr(record, 'message_post'):
                 record.message_post(body=self.env._('Dokumen "%s" selesai ditandatangani.', self.name),
-                                    attachment_ids=attachments.ids)
+                                    attachment_ids=[] if self._result_is_secret() else attachments.ids)
             if record and hasattr(record, '_clickerp_on_signed'):
                 record._clickerp_on_signed(self)
 
@@ -246,9 +246,13 @@ class SignRequest(models.Model):
         self.ensure_one()
         record = self.sudo()._linked_record()
         closed = record._clickerp_sign_folder() if hasattr(record, '_clickerp_sign_folder') else self.env['clickerp.documents.folder']
-        source = self if record is None or not getattr(record, '_clickerp_sign_follow', True) else record
+        source = self if record is None or not getattr(record, '_clickerp_sign_follow', True) or self._result_is_secret() else record
         return {'folder_id': (self.folder_id or closed or self.env.ref('clickerp_documents.folder_inbox')).id,
-                'follow_source': bool(closed) or not self.folder_id, 'res_model': source._name, 'res_id': source.id}
+                'follow_source': bool(closed) or not self.folder_id or self._result_is_secret(), 'res_model': source._name, 'res_id': source.id}
+
+    def _result_is_secret(self):
+        """Benar bila isinya tidak boleh ikut terbaca semua orang yang bisa membuka data asalnya. Modul lain yang menentukannya; bawaannya tidak ada."""
+        return False
 
     def _linked_record(self):
         self.ensure_one()

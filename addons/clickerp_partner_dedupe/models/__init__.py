@@ -7,3 +7,4 @@ from . import merge_log
 from . import place_service
 from . import settings
 from . import res_users
+from . import import_check

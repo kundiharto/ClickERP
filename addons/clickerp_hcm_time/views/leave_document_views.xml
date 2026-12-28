@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_leave_document_alert" model="ir.ui.view">
+        <field name="name">hr.leave.form.hcm.document</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='support_document_alert']" position="before">
+                <field name="hcm_document_missing" invisible="1"/>
+                <field name="attachment_is_visible" invisible="1"/>
+                <div class="alert alert-warning d-flex align-items-center flex-wrap gap-2 mt-2" role="alert" name="hcm_document_alert" invisible="not id or not hcm_document_missing or not attachment_is_visible">
+                    <span class="flex-grow-1">Berkas pendukung cuti ini belum dilampirkan. Paling lambat <field name="hcm_document_due" class="oe_inline" nolabel="1"/>.</span>
+                    <button name="action_hcm_attach_document" type="object" string="Lampirkan Berkas" class="btn-primary"/>
+                    <button name="action_hcm_waive_document" type="object" string="Berkas Tidak Diperlukan" class="btn-secondary" groups="hr_holidays.group_hr_holidays_user"/>
+                </div>
+            </xpath>
+            <!-- Pemberitahuan bawaan cukup sebelum disimpan; sesudahnya digantikan yang punya tombol -->
+            <xpath expr="//div[@name='support_document_alert']" position="attributes"><attribute name="invisible">id or state in ['validate', 'refuse', 'cancel'] or not work_entry_type_support_document</attribute></xpath>
+        </field>
+    </record>
+    <record id="view_leave_document_form" model="ir.ui.view">
+        <field name="name">hcm.leave.document.form</field>
+        <field name="model">hcm.leave.document</field>
+        <field name="arch" type="xml">
+            <form string="Lampirkan Berkas">
+                <field name="leave_id" invisible="1"/><field name="file_name" invisible="1"/>
+                <group><field name="file" filename="file_name"/></group>
+                <footer><button name="action_save" type="object" string="Simpan" class="btn-primary"/><button string="Batal" special="cancel"/></footer>
+            </form>
+        </field>
+    </record>
+</odoo>

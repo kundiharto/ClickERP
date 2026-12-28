@@ -91,6 +91,8 @@ Ringkasan lama milik yang bukan penerimanya ditutup dan dikosongkan saat pembaru
 
 Staf Penjualan, Staf Gudang, Agen Layanan, SDM, dan karyawan biasa tidak termasuk keduanya. Gudang tetap bisa menerima, mengirim, meretur, dan menghitung barang; nilainya dihitung server dari harga aslinya. Perhitungan batas harga, Ajukan Diskon, pemilihan pemasok, dan tarif tetap pengeluaran tetap memakai angka aslinya di server. Kode baru yang membaca field ini atas nama pengguna harus memakai `sudo()` dan tidak mengirim angkanya ke layar.
 
+**Permintaan berhenti dihubungi** lewat WhatsApp boleh dicatat semua pengguna internal yang bisa membuka kontaknya, satu nomor sekali klik, dan nama pencatatnya tersimpan. Mencabut atau menaikkannya menjadi "Jangan Hubungi Sama Sekali" tetap hanya pengelola WhatsApp.
+
 **Tagih Sekarang** (Langganan) membuat **dan memposting** faktur siklus berikutnya dari isi kontrak, sama seperti penagihan otomatis. Periode yang belum dimulai selalu ditanyakan dulu. Penjualan boleh melakukannya tanpa hak membuat faktur bebas. Buka Kembali, Tandai Pembayaran Gagal, dan Konfigurasi Plan hanya untuk Pengelola Langganan (Administrator ClickERP).
 
 **Pencarian data perusahaan di layanan luar** mati secara bawaan. Bila dinyalakan di Pengaturan ▸ Pengaturan Umum ▸ *Cari Data Perusahaan di Layanan Luar*, nama dan nomor pajak yang diketik di kontak dikirim ke layanan di luar ClickERP.

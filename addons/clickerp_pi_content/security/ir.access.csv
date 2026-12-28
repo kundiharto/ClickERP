@@ -21,3 +21,4 @@ access_pi_content_url_wizard_content,pi.content.url.wizard.content,pi.content.ur
 access_pi_content_url_line_content,pi.content.url.line.content,pi.content.url.line,clickerp_pi_core.group_pi_content,crud,
 access_pi_content_idea_wizard_content,pi.content.idea.wizard.content,pi.content.idea.wizard,clickerp_pi_core.group_pi_content,crud,
 access_pi_content_idea_line_content,pi.content.idea.line.content,pi.content.idea.line,clickerp_pi_core.group_pi_content,crud,
+access_pi_publication_confirm_content,pi.publication.confirm.content,pi.publication.confirm,clickerp_pi_core.group_pi_content,crud,

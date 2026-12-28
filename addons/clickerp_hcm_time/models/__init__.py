@@ -7,5 +7,7 @@ from . import issue
 from . import holiday
 from . import entitlement
 from . import leave
+from . import leave_type
+from . import leave_document
 from . import delegation
 from . import my_space

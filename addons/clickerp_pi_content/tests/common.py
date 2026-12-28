@@ -30,6 +30,9 @@ class ContentCommon(CreativeCommon):
         self.dns = {}                # host -> daftar alamat
         self.responses = {}          # url -> (status, location) | Exception
         self.requests = []           # (metode, url, alamat)
+        self.pages = {}              # url -> (status, location, jenis isi, isi) | Exception; bawaan: halaman yang memuat judul semua konten yang disetujui
+        self.page_requests = []
+        self.titles = []
         checker = self.env.registry['pi.link.checker']
 
         def resolve(_self, host, port):
@@ -46,14 +49,27 @@ class ContentCommon(CreativeCommon):
                 raise value
             return value
 
+        def fetch_page(_self, host, port, address, target):
+            url = f'https://{host}{target}'
+            self.page_requests.append((url, address))
+            value = self.pages.get(url) or self.html(*self.titles)
+            if isinstance(value, Exception):
+                raise value
+            return value
+
         def forbidden(*_a, **_k):
             raise AssertionError('Tes tidak boleh membuat sambungan jaringan sungguhan')
         for patcher in (patch.object(checker, '_resolve', resolve), patch.object(checker, '_fetch', fetch),
+                        patch.object(checker, '_fetch_page', fetch_page),
                         patch.object(socket, 'getaddrinfo', forbidden)):
             patcher.start()
             self.addCleanup(patcher.stop)
 
     # --- pembantu
+    @staticmethod
+    def html(*titles, status=200):
+        return status, None, 'text/html; charset=utf-8', ('<html><body>%s</body></html>' % ''.join(f'<h1>{t}</h1>' for t in titles)).encode()
+
     def content(self, products, title='Cara kerja anemometer', user=None, **vals):
         return self.env['pi.content'].with_user(user or self.writer).create(
             {'title': title, 'product_ids': [(6, 0, products.ids)], 'website_ids': [(6, 0, self.site.ids)], **vals})
@@ -69,6 +85,7 @@ class ContentCommon(CreativeCommon):
         version.write(vals)
         version.action_submit()
         version.approval_request_id.with_user(approver or self.editor).action_approve()
+        self.titles.append(version.title)
         return version
 
     def publish(self, content, url='https://www.contoh-uji.co.id/artikel/anemometer', **approve):

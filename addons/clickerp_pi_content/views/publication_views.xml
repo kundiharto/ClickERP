@@ -21,8 +21,8 @@
         <field name="arch" type="xml">
             <form>
                 <header>
-                    <button name="action_publish" type="object" string="Catat Terbit" class="oe_highlight" invisible="state != 'scheduled'" groups="clickerp_pi_core.group_pi_content"
-                            confirm="Pastikan halamannya sudah tayang di website. Sumber diperiksa ulang sebelum dicatat."/>
+                    <button name="action_copy_package" type="object" string="Salin Paket Terbit" invisible="state != 'scheduled'" groups="clickerp_pi_core.group_pi_content"/>
+                    <button name="action_publish" type="object" string="Catat Terbit" class="oe_highlight" invisible="state != 'scheduled'" groups="clickerp_pi_core.group_pi_content"/>
                     <button name="action_recheck" type="object" string="Periksa Sekarang" invisible="not url or state in ('scheduled', 'unpublished')" groups="clickerp_pi_core.group_pi_content"/>
                     <button name="action_publish_latest" type="object" string="Terbitkan Versi Terbaru" class="oe_highlight" invisible="state != 'stale'" groups="clickerp_pi_core.group_pi_content"/>
                     <button name="action_request_unpublish" type="object" string="Minta Ditarik" invisible="state not in ('published', 'stale', 'broken')" groups="clickerp_pi_core.group_pi_content"
@@ -40,6 +40,9 @@
                             <field name="content_version_id" readonly="state != 'scheduled'"/>
                             <field name="website_id" readonly="state != 'scheduled'"/>
                             <field name="url" widget="url" readonly="state == 'unpublished'" placeholder="https://www.contoh.co.id/artikel/..."/>
+                            <field name="is_suggestion" invisible="1"/>
+                            <div class="text-muted small" colspan="2" invisible="not is_suggestion">Diusulkan dari alamat website dan slug. Cocokkan dengan alamat halaman yang sebenarnya sebelum klik "Catat Terbit".</div>
+                            <field name="suggested_url" widget="CopyClipboardChar" invisible="state != 'scheduled' or url or not suggested_url"/>
                             <field name="planned_date"/>
                             <field name="product_ids" widget="many2many_tags" readonly="1"/>
                         </group>

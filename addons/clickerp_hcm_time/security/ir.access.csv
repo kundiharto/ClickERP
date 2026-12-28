@@ -13,6 +13,7 @@ access_holiday_load,Isi hari libur,hcm.holiday.load,hr.group_hr_manager,crud,
 access_holiday_load_line,Hari libur terbaca,hcm.holiday.load.line,hr.group_hr_manager,crud,
 access_leave_acting,Cuti yang diputuskan mewakili,hr.leave,base.group_user,ru,"[('hcm_acting', '=', True), ('employee_id.user_id', '!=', user.id)]"
 access_overtime_acting,Lembur yang diputuskan mewakili,hr.overtime.request,base.group_user,ru,"[('hcm_acting', '=', True), ('employee_id.user_id', '!=', user.id)]"
+access_leave_document,Lampirkan berkas cuti,hcm.leave.document,base.group_user,crud,"[('create_uid', '=', user.id)]"
 rule_import_company,Impor multi-perusahaan,hcm.attendance.import,,crud,"[('company_id', 'in', company_ids)]"
 rule_correction_company,Koreksi multi-perusahaan,hcm.attendance.correction,,crud,"[('company_id', 'in', company_ids)]"
 rule_issue_company,Masalah absensi multi-perusahaan,hcm.attendance.issue,,crud,"[('company_id', 'in', company_ids)]"

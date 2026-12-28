@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!-- Istilahnya sama dengan kios dan Kepegawaian Saya: “Absen Masuk” dan “Absen Keluar” -->
+    <t t-inherit="hr_attendance.attendance_menu" t-inherit-mode="extension">
+        <xpath expr="//div[@name='attendance_menu_header']//small[@t-if='this.state.attendances.length']" position="replace"><small t-if="this.state.attendances.length">Selamat datang kembali,</small></xpath>
+        <xpath expr="//div[@name='attendance_menu_header']//small[@t-else='']" position="replace"><small t-else="">Selamat datang,</small></xpath>
+        <xpath expr="//span[hasclass('text-truncate')]/t[@t-else='']" position="replace"><t t-else="">sekarang</t></xpath>
+        <xpath expr="//label[normalize-space(.)='Check In']" position="replace"><label class="small fw-semibold text-muted mb-1">Masuk</label></xpath>
+        <xpath expr="//label[normalize-space(.)='Check Out']" position="replace"><label class="small fw-semibold text-muted mb-1">Keluar</label></xpath>
+        <xpath expr="//t[@t-if='attendanceReviewDetails.checkOut']/following-sibling::t[1]" position="replace"><t t-else="">belum</t></xpath>
+        <xpath expr="//label[normalize-space(.)='Break']" position="replace"><label class="small fw-semibold text-muted mb-1">Istirahat</label></xpath>
+        <xpath expr="//t[@t-if='attendanceReviewDetails.breakDurationLabel']/following-sibling::t[1]" position="replace"><t t-else="">Tanpa istirahat</t></xpath>
+        <xpath expr="//div[hasclass('o_wrap_btn_sign_out')]/button/span[@t-if='!this.state.checkedIn']" position="replace"><span t-if="!this.state.checkedIn">Absen Masuk</span></xpath>
+        <xpath expr="//div[hasclass('o_wrap_btn_sign_out')]/button/span[@t-else='']" position="replace"><span t-else="">Absen Keluar</span></xpath>
+        <xpath expr="//div[@name='attendance_totals']/div[1]/span" position="replace"><span class="small text-muted">Jam kerja</span></xpath>
+        <xpath expr="//div[@name='attendance_totals']/div[2]" position="replace">
+            <div t-if="this.state.breakManagementEnabled and attendanceTotals.breakDisplay" class="small text-muted">Istirahat: <t t-out="attendanceTotals.breakDisplay"/></div>
+        </xpath>
+    </t>
+    <t t-inherit="hr_attendance.AttendanceInlineForm" t-inherit-mode="extension">
+        <xpath expr="//label[normalize-space(.)='Check In']" position="replace"><label class="small fw-semibold text-muted mb-1">Masuk</label></xpath>
+        <xpath expr="//label[normalize-space(.)='Check Out']" position="replace"><label class="small fw-semibold text-muted mb-1">Keluar</label></xpath>
+        <xpath expr="//label[normalize-space(.)='Break']" position="replace"><label class="small fw-semibold text-muted mb-1">Istirahat</label></xpath>
+    </t>
+</templates>

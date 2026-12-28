@@ -24,10 +24,10 @@ visibility: role_restricted
 status: verified
 sandbox_anchor: "Hitung tiga produk di satu lokasi lewat Barcode, lalu buang hitungannya."
 last_verified_at: "2026-12-28"
-friction_level: high_friction
+friction_level: smooth
 current_step_count: 7
 automation_potential: partial
-friction_refs: [FRIC-INV-02]
+friction_refs: []
 key_buttons: []
 evidence_files:
   - addons/clickerp_barcode/models/service.py

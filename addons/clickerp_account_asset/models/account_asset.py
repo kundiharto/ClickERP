@@ -86,18 +86,22 @@ class AccountAsset(models.Model):
                      'account_depreciation_id', 'account_depreciation_expense_id', 'journal_id', 'analytic_distribution']
             defaults = self.default_get(names)
             previous = self.applied_model_id or self._origin.model_id
-            for f in names:
-                value = self[f]
-                untouched = not value or (previous and value == previous[f]) or (
-                    f in defaults and self._fields[f].convert_to_cache(defaults[f], self) == self._fields[f].convert_to_cache(value, self))
-                if untouched:
-                    self[f] = m[f]
+            untouched = [f for f in names if not self[f] or (previous and self[f] == previous[f]) or (
+                f in defaults and self._fields[f].convert_to_cache(defaults[f], self) == self._fields[f].convert_to_cache(self[f], self))]
+            if not {'method_number', 'method_period'} <= set(untouched):   # "7 tahun" yang diketik orang tidak boleh menjadi "7 bulan"
+                untouched = [f for f in untouched if f not in ('method_number', 'method_period')]
+            for f in untouched:
+                self[f] = m[f]
             self.applied_model_id = m
 
     def _model_vals(self, model):
         return {f: (model[f].id if model._fields[f].type == 'many2one' else model[f]) for f in (
             'method', 'method_number', 'method_period', 'method_progress_factor', 'prorata_computation_type', 'account_asset_id',
             'account_depreciation_id', 'account_depreciation_expense_id', 'journal_id', 'analytic_distribution')}
+
+    def _with_model(self, vals, model):
+        """Isian model di atas isian baris tagihannya. Analitik milik barisnya tetap dipakai."""
+        return {**vals, **self._model_vals(model), 'model_id': model.id, 'analytic_distribution': vals.get('analytic_distribution') or model.analytic_distribution or False}
 
     # ------------------------------------------------------------------ papan penyusutan
     def _periods_months(self):
@@ -266,14 +270,15 @@ class AccountAsset(models.Model):
     # ------------------------------------------------------------------ pembuatan dari item jurnal
     @api.model
     def clickerp_create_from_lines(self, lines, model=None, validate=False):
-        """Buat aset (satu per baris) dari item jurnal bertipe debit."""
+        """Buat aset (satu per baris) dari item jurnal bertipe debit. Tanpa `model`, dipilih dari akun barisnya."""
         assets = self
         for line in lines:
             vals = {'name': line.name or line.move_id.name, 'original_value': line.debit - line.credit, 'acquisition_date': line.move_id.date,
                     'account_asset_id': line.account_id.id, 'company_id': line.company_id.id,
                     'original_move_line_ids': [Command.set(line.ids)], 'analytic_distribution': line.analytic_distribution or False}
-            if model:
-                vals.update(self._model_vals(model), model_id=model.id)
+            used = model or self._model_for(line.account_id, line.company_id)
+            if used:
+                vals = self._with_model(vals, used)
             asset = self.create(vals)
             assets |= asset
             if validate:

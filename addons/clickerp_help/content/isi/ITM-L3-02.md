@@ -35,7 +35,7 @@ Halaman lain masih hidup, tetapi ketelitiannya memakai angka lama. Pelanggan mem
 > **Estafet ke Teknisi:** bila angkanya diragukan, minta kepastian sebelum menulis ulang.
 
 5. Buka kontennya, klik **Buat Versi Baru**, perbarui isinya, lalu klik **Ajukan**.
-6. Setelah disetujui, perbarui halaman di website. Buka publikasinya, lalu klik **Terbitkan Versi Terbaru**.
+6. Setelah disetujui, klik **Salin Paket Terbit** dan perbarui halaman di website. Buka publikasinya, lalu klik **Terbitkan Versi Terbaru**.
 7. Kembali ke daftar dampak, lalu klik **Tandai Sudah Diperiksa**.
 
 **Bila halamannya harus turun**

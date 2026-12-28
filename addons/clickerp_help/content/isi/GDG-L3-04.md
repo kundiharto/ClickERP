@@ -34,9 +34,9 @@ Gudang mengirim alat A begitu saja tanpa mencatat apa pun. Di sistem alat A hany
 
 2. Buka pengiriman aslinya, lalu klik **Retur**.
 3. Isi **Permintaan** hanya untuk barang di surat jalan yang belum benar-benar diterima pelanggan. **Kembalikan Semua** mengisi semuanya sekaligus.
-4. Klik **Tandai sebagai To Do**. Bila muncul peringatan jumlah nol, klik **Hapus baris** supaya barang yang memang benar tidak ikut diretur.
+4. Klik **Tandai sebagai To Do**. Barang yang jumlahnya nol dibuang sendiri dari returnya.
 5. Klik **Validasi** setelah barang yang keliru sampai dan Anda cocokkan. Kembalikan barang itu ke raknya.
-6. Klik **Exchange**. Pengiriman penggantinya terbentuk dengan barang dan jumlah yang sama. Ambil barang yang benar, cocokkan kodenya, lalu klik **Validasi**.
+6. Klik **Kirim Pengganti**. Pengiriman penggantinya hanya memuat barang yang kembali. Ambil barang yang benar, cocokkan kodenya, lalu klik **Validasi**.
 7. Cetak surat jalannya, lalu kirim.
 
 > **Estafet ke Admin Penjualan:** kirim nomor surat jalan pengganti dan resinya.
@@ -46,16 +46,16 @@ Gudang mengirim alat A begitu saja tanpa mencatat apa pun. Di sistem alat A hany
 - **Yang diretur adalah barang di surat jalan, bukan barang yang keliru.** Sistem mengira barang itulah yang keluar, jadi returnya mengembalikan catatannya. Barang yang keliru tidak pernah tercatat keluar.
 - **Pesanannya tetap satu.** Retur dan penggantinya terhubung ke pesanan yang sama, jadi jumlah terkirimnya kembali utuh.
 - **Fakturnya tidak perlu diubah** selama barang yang benar akhirnya dikirim.
-- **Pengganti boleh dikirim lebih dulu.** **Exchange** sudah tampil sejak returnya ditandai, sebelum barangnya kembali.
+- **Pengganti boleh dikirim lebih dulu.** **Kirim Pengganti** sudah tampil sejak returnya ditandai, sebelum barangnya kembali.
 
 ## 6. Jebakan Umum & Rencana Darurat (Fallback)
 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
-| Penggantinya memuat barang berjumlah nol | Baris yang tidak diretur dipertahankan | Hapus baris itu di pengiriman penggantinya, lalu klik **Validasi** lagi |
-| **Exchange** tidak ada | Returnya masih draf | Klik **Tandai sebagai To Do** dulu |
+| “Belum ada barang yang kembali di retur ini.” | Semua jumlahnya masih nol | Isi jumlah yang kembali, atau klik **Kembalikan Semua** |
+| **Kirim Pengganti** tidak ada | Returnya masih draf | Klik **Tandai sebagai To Do** dulu |
 | Pelanggan mau menyimpan barang yang keliru | Ternyata cocok juga | Tetap buat returnya, lalu minta sales membuat pesanan untuk barang itu |
-| Pelanggan tidak jadi membeli | Terlanjur kecewa | Selesaikan returnya tanpa **Exchange**, lalu minta Keuangan membuat nota kredit |
+| Pelanggan tidak jadi membeli | Terlanjur kecewa | Selesaikan returnya tanpa **Kirim Pengganti**, lalu minta Keuangan membuat nota kredit |
 | Barang yang keliru tidak pernah kembali | Hilang atau ditahan | Laporkan ke atasan, dan catat kekurangannya saat opname |
 | Nomor serinya sudah tercatat atas nama pelanggan | Barangnya berseri | Pilih nomor seri yang sama saat meretur |
 

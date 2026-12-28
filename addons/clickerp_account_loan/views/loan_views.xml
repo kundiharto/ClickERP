@@ -5,6 +5,7 @@
         <field name="model">account.loan</field>
         <field name="arch" type="xml">
             <list><field name="name"/><field name="date"/><field name="amount" sum="Total"/><field name="interest_rate"/><field name="duration"/><field name="outstanding" sum="Total"/>
+                <field name="disbursement_note" optional="show" decoration-warning="1"/>
                 <field name="state" widget="badge" decoration-info="state == 'draft'" decoration-success="state == 'running'"/></list>
         </field>
     </record>
@@ -24,6 +25,35 @@
                     <field name="zf_meta" invisible="1"/>
                     <field name="state" widget="statusbar"/>
                 </header>
+                <field name="disbursement_pending" invisible="1"/>
+                <div class="alert alert-warning mb-0" role="alert" invisible="not disbursement_pending">
+                    <div><field name="disbursement_note" class="fw-bold" nolabel="1"/>. Bukukan uang yang masuk ke akun utangnya, supaya sisa utang di neraca benar.</div>
+                    <field name="disbursement_mutation_ids" nolabel="1" readonly="1" invisible="not disbursement_mutation_ids">
+                        <kanban create="0" delete="0" can_open="0">
+                            <field name="currency_id"/>
+                            <templates>
+                                <t t-name="card" class="flex-row align-items-center justify-content-between gap-3">
+                                    <div>
+                                        <field name="payment_ref" class="fw-bold"/>
+                                        <div class="text-muted"><field name="date"/> · <field name="journal_id"/></div>
+                                    </div>
+                                    <div class="text-end text-nowrap">
+                                        <field name="amount" widget="monetary" class="d-block fw-bold"/>
+                                        <button name="action_book_loan_disbursement" type="object" string="Cocokkan" class="btn btn-primary btn-sm mt-1" context="{'loan_id': parent.id}"
+                                                groups="account.group_account_user"/>
+                                    </div>
+                                </t>
+                            </templates>
+                        </kanban>
+                    </field>
+                    <div invisible="disbursement_mutation_ids">Belum ada mutasi bank yang jumlahnya sama. Impor mutasinya; bila bank memotong provisi, bukukan utangnya penuh di Rekonsiliasi.</div>
+                    <div class="mt-2">
+                        <button name="action_open_bank_matching" type="object" string="Buka Rekonsiliasi" class="btn btn-secondary btn-sm me-1" groups="account.group_account_user" invisible="disbursement_mutation_ids"/>
+                        <button name="action_book_disbursement" type="object" string="Catat Tanpa Mutasi" class="btn btn-secondary btn-sm me-1" groups="account.group_account_user"
+                                confirm="Uangnya dibukukan ke akun bank atau kas pinjaman ini. Jangan dipakai bila mutasi banknya akan diimpor, karena uangnya tercatat dua kali."/>
+                        <button name="action_disbursement_before" type="object" string="Sudah Dicatat Sebelumnya" class="btn btn-secondary btn-sm" groups="account.group_account_user"/>
+                    </div>
+                </div>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
                         <button name="action_view_moves" type="object" class="oe_stat_button" icon="menu" invisible="move_count == 0">
@@ -45,6 +75,7 @@
                             <field name="loan_account_id" readonly="state != 'draft'"/>
                             <field name="interest_account_id" readonly="state != 'draft'"/>
                             <field name="payment_account_id" readonly="state != 'draft'"/>
+                            <field name="disbursement_before" readonly="state not in ('draft', 'running')" invisible="state != 'draft' and not disbursement_before"/>
                             <field name="company_id" groups="base.group_multi_company" readonly="1"/>
                         </group>
                     </group>
@@ -62,6 +93,16 @@
                 </sheet>
                 <chatter/>
             </form>
+        </field>
+    </record>
+    <record id="view_loan_search" model="ir.ui.view">
+        <field name="name">account.loan.search</field>
+        <field name="model">account.loan</field>
+        <field name="arch" type="xml">
+            <search><field name="name"/><field name="partner_id"/>
+                <filter name="running" string="Berjalan" domain="[('state', '=', 'running')]"/>
+                <filter name="disbursement_pending" string="Pencairan Belum Dicatat" domain="[('disbursement_pending', '=', True)]"/>
+                <group><filter name="by_state" string="Status" context="{'group_by': 'state'}"/><filter name="by_partner" string="Pemberi Pinjaman" context="{'group_by': 'partner_id'}"/></group></search>
         </field>
     </record>
     <record id="action_loan" model="ir.actions.act_window">

@@ -22,7 +22,11 @@
                 <sheet>
                     <field name="can_approve" invisible="1"/><field name="currency_id" invisible="1"/>
                     <div class="alert alert-warning" role="alert" invisible="not held_count or state != 'draft'"><field name="held_count" class="oe_inline"/> komisi memakai dasar perkiraan atau belum ada. Manajer Keuangan memastikannya di tab Rincian.</div>
-                    <div class="alert alert-info" role="alert" invisible="not unassigned"><field name="unassigned" nolabel="1"/></div>
+                    <div class="alert alert-info" role="alert" name="gaps" invisible="not gap_count">
+                        <div class="mb-2"><field name="gap_count" class="oe_inline"/> faktur sudah lunas tetapi belum menghasilkan komisi. Lengkapi datanya lalu klik “Hitung Ulang”, atau tandai penjual yang memang tidak berkomisi.</div>
+                        <field name="gap_ids" nolabel="1" readonly="1"/>
+                    </div>
+                    <div class="alert alert-info" role="alert" invisible="not unassigned or gap_count"><field name="unassigned" nolabel="1"/></div>
                     <group>
                         <group><field name="date_from" readonly="state != 'draft' or id" widget="date" options="{'min_precision': 'months'}"/><field name="pay_date" readonly="state != 'draft'"/><field name="company_id" groups="base.group_multi_company" readonly="id"/></group>
                         <group><field name="total"/><field name="computed_at"/><field name="prepared_by_id" invisible="not prepared_by_id"/><field name="approved_by_id" invisible="not approved_by_id"/></group>
@@ -52,7 +56,7 @@
         <field name="name">Komisi</field>
         <field name="res_model">hcm.commission.period</field>
         <field name="view_mode">list,form</field>
-        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Belum ada komisi</p><p>Setelah skema komisi diisi, komisi bulan lalu disiapkan sendiri.</p></field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Belum ada komisi</p><p>Setelah skema komisi diisi, komisi bulan lalu disiapkan sendiri. Isinya hanya terbaca petugas gaji, Manajer Keuangan, dan penyetujunya.</p></field>
     </record>
     <record id="view_entry_list" model="ir.ui.view">
         <field name="name">hcm.commission.entry.list</field>

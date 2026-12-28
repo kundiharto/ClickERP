@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Dijalankan saat dipasang dan setiap pembaruan. Perusahaan yang bagan akunnya dimuat belakangan ditangani saat bagannya dimuat. -->
+    <function model="account.asset" name="_create_default_models"/>
+</odoo>

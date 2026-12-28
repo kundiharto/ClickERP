@@ -26,8 +26,7 @@ def photo(size=(60, 90), orientation=None, fmt='JPEG'):
     return out.getvalue()
 
 
-@tagged('post_install', '-at_install', 'clickerp_expense_ai')
-class TestReceipt(TransactionCase):
+class ReceiptCase(TransactionCase):
 
     @classmethod
     def setUpClass(cls):
@@ -68,6 +67,10 @@ class TestReceipt(TransactionCase):
         with patch(PROVIDER, return_value=provider):
             expense.action_clickerp_read_receipt()
         return provider
+
+
+@tagged('post_install', '-at_install', 'clickerp_expense_ai')
+class TestReceipt(ReceiptCase):
 
     def test_employee_gets_a_filled_draft(self):
         expense = self._expense()

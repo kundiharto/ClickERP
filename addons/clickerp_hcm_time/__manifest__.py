@@ -1,9 +1,9 @@
 {
     'name': 'ClickERP — Waktu Kerja',
-    'summary': 'Impor mesin absen, koreksi absensi, area absen, libur nasional, hak cuti tahunan, dan pengganti saat cuti',
+    'summary': 'Impor mesin absen, koreksi absensi, area absen, libur nasional, hak cuti tahunan, berkas cuti yang ditagih sendiri, dan pengganti saat cuti',
     'description': 'Melengkapi Absensi dan Cuti yang sudah ada: data mesin absen masuk lewat berkas CSV yang diperiksa baris demi baris, karyawan mengajukan koreksi '
                    'yang diputuskan atasannya, dan persetujuan berpindah ke pengganti selama penyetujunya cuti. Semua aturannya diatur di Kebijakan SDM.',
-    'version': '20.0.0.2.0',
+    'version': '20.0.0.3.0',
     'category': 'Human Resources',
     'author': 'ClickERP',
     'license': 'LGPL-3',
@@ -18,12 +18,17 @@
         'views/attendance_views.xml',
         'views/leave_views.xml',
         'views/kiosk_views.xml',
+        'views/leave_type_views.xml',
+        'views/leave_document_views.xml',
+        'data/leave_type_names.xml',
         'wizard/holiday_views.xml',
         'views/menus.xml',
         'data/guide.xml',
     ],
     'assets': {
         'hr_attendance.assets_public_attendance': ['clickerp_hcm_time/static/src/kiosk/*'],
+        'web.assets_backend': ['clickerp_hcm_time/static/src/attendance_menu/*'],
     },
+    'post_init_hook': 'post_init_hook',
     'installable': True,
 }

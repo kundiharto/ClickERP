@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="discuss_channel_view_form_join" model="ir.ui.view">
+        <field name="name">discuss.channel.form.clickerp.join</field>
+        <field name="model">discuss.channel</field>
+        <field name="inherit_id" ref="mail.discuss_channel_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='is_readonly']" position="after">
+                <field name="join_policy" invisible="not id or not join_policy"/>
+                <field name="join_choice" widget="radio" invisible="id" required="not id"/>
+                <field name="group_public_id" string="Grup" invisible="id or join_choice != 'group'" required="not id and join_choice == 'group'"
+                       options="{'no_create': True, 'no_open': True}"/>
+                <div colspan="2" class="text-muted small" invisible="id or join_choice != 'invited'">Orang lain tidak bisa menemukan atau membacanya. Undang orangnya di tab Anggota, atau lewat "Undang Orang" di percakapannya.</div>
+            </xpath>
+            <xpath expr="//page[@name='privacy']" position="attributes">
+                <attribute name="invisible">channel_type != 'channel' or (not id and join_choice != 'employees')</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

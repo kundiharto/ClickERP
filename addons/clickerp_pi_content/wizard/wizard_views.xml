@@ -31,6 +31,21 @@
         </field>
     </record>
 
+    <record id="view_pi_publication_confirm" model="ir.ui.view">
+        <field name="name">pi.publication.confirm.form</field>
+        <field name="model">pi.publication.confirm</field>
+        <field name="arch" type="xml">
+            <form string="Halaman Belum Bisa Dipastikan">
+                <div class="alert alert-warning" role="alert"><field name="note" readonly="1" nolabel="1"/></div>
+                <p class="text-muted">Buka halamannya di peramban. Bila sudah tayang dan isinya benar, klik "Tetap Catat Terbit"; peringatan ini ikut tercatat. Bila belum, klik "Perbaiki Dulu", lalu betulkan halaman atau "URL"-nya.</p>
+                <footer>
+                    <button string="Perbaiki Dulu" special="cancel" class="btn-primary"/>
+                    <button name="action_confirm" type="object" string="Tetap Catat Terbit" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
     <record id="view_pi_content_idea_wizard" model="ir.ui.view">
         <field name="name">pi.content.idea.wizard.form</field>
         <field name="model">pi.content.idea.wizard</field>

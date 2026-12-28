@@ -13,3 +13,6 @@ access_subscription_plan_price_company,subscription.plan.price.company,clickerp.
 access_wizard_user,wizard.user,clickerp.subscription.close.wizard,sales_team.group_sale_salesman,crud,
 access_invoice_wizard_user,invoice.wizard.user,clickerp.subscription.invoice.wizard,sales_team.group_sale_salesman,crud,
 access_resume_wizard_user,resume.wizard.user,clickerp.subscription.resume.wizard,sales_team.group_sale_salesman,crud,
+access_policy_user,policy.user,clickerp.subscription.policy,sales_team.group_sale_salesman,r,
+access_policy_manager,policy.manager,clickerp.subscription.policy,group_subscription_manager,ru,
+access_policy_company,policy.company,clickerp.subscription.policy,,crud,"[('company_id', 'in', company_ids)]"

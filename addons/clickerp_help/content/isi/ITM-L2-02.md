@@ -23,13 +23,10 @@ Ternyata artikelnya sudah tayang di website, tetapi tidak ada yang mencatatnya. 
 ## 4. Langkah Penyelesaian & Titik Estafet
 
 1. Buka kontennya dan pastikan **Website Tujuan** terisi, lalu klik **Jadwalkan**.
-2. Buka versi yang disetujui, lalu salin **Judul Terbit** dan **Isi** ke website.
-3. Salin juga **Judul SEO**, **Deskripsi SEO**, dan **Slug**. Jangan mengubah kalimatnya di website.
-4. Tayangkan halamannya, lalu buka alamatnya di jendela penyamaran untuk memastikan pengunjung bisa membacanya.
-5. Kembali ke kontennya dan klik **Buka Publikasi**.
-6. Tempel alamat lengkapnya di **URL**, lalu klik **Catat Terbit**.
-7. Klik **Periksa Sekarang** untuk memastikan ClickERP bisa membuka halamannya.
-8. Bila websitenya lebih dari satu, ulangi untuk tiap publikasi.
+2. Klik **Salin Paket Terbit**. Judul, isi, dan data SEO tersalin sekaligus. Tempel di editor website, pindahkan data SEO ke kolomnya, lalu hapus dari isi halaman.
+3. Tayangkan halamannya, lalu buka alamatnya di jendela penyamaran untuk memastikan pengunjung bisa membacanya.
+4. Klik **Buka Publikasi** dan cocokkan **URL**-nya. Alamatnya sudah diusulkan; betulkan bila berbeda.
+5. Klik **Catat Terbit**. ClickERP membuka halamannya dan mencocokkan judulnya. Bila websitenya lebih dari satu, ulangi untuk tiap publikasi.
 
 > **Estafet ke Teknisi QC:** bila spesifikasinya berubah sebelum terbit, sistem menolak pencatatannya. Minta ia memastikan angka yang baru sebelum Anda menulis versi berikutnya.
 
@@ -37,7 +34,9 @@ Ternyata artikelnya sudah tayang di website, tetapi tidak ada yang mencatatnya. 
 
 ## 5. Aturan & Guardrail di Balik Layar
 
-- **ClickERP tidak mengirim artikel ke website.** Menyalin dan menayangkannya tetap pekerjaan Anda.
+- **ClickERP tidak mengirim artikel ke website.** Menempel dan menayangkannya tetap pekerjaan Anda. Gambarnya diunggah sendiri.
+- **Hanya versi yang disetujui yang bisa disalin.**
+- **Pemeriksaan halamannya tidak menahan pekerjaan.** Bila halamannya belum bisa dibuka atau judulnya berbeda, pilih **Perbaiki Dulu** atau **Tetap Catat Terbit**. Peringatannya ikut tercatat.
 - **Sumbernya diperiksa ulang saat dicatat.** Produk yang diblokir, spesifikasi yang berubah, atau harga yang berakhir membuat pencatatannya ditolak.
 - **Alamatnya harus berada di situs yang dipilih.** Tautan ke situs lain ditolak.
 - **Halaman lama digantikan otomatis.** Saat versi baru dicatat di website yang sama, publikasi sebelumnya ditutup.
@@ -47,7 +46,8 @@ Ternyata artikelnya sudah tayang di website, tetapi tidak ada yang mencatatnya. 
 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
-| **Catat Terbit** meminta URL | Kolomnya masih kosong | Tayangkan dulu halamannya, lalu tempel alamatnya |
+| **Halaman Belum Bisa Dipastikan** muncul, padahal halamannya benar | Halamannya di balik login, memakai http, atau judulnya dibuat skrip | Periksa sendiri, lalu klik **Tetap Catat Terbit** |
+| Alamat usulannya salah | Artikel di website Anda berada di folder tertentu | Isi **Folder Artikel** di pengaturan websitenya |
 | Publikasi ditolak karena sumber berubah | Spesifikasi atau harganya berganti setelah disetujui | Klik **Buat Versi Baru**, perbaiki, lalu ajukan lagi. Turunkan dulu halamannya bila sudah tayang |
 | Alamatnya bukan bagian dari website | Situs yang dipilih berbeda, atau salah tempel | Periksa **Website** di publikasinya |
 | Status halamannya **Tautan Rusak** | Halamannya pindah atau terhapus | Perbaiki alamatnya. Lihat [Halaman produk rusak atau memuat spesifikasi lama](/help/ITM-L3-02) |

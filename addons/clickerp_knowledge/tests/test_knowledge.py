@@ -162,6 +162,83 @@ class TestKnowledge(Common):
 
 
 @tagged('post_install', '-at_install', 'clickerp_knowledge')
+class TestNewArticleAccess(Common):
+
+    def _from(self, template, **context):
+        action = template.with_user(self.u1).with_context(**context).action_use_template()
+        self._flush()
+        return self.env[A].browse(action['res_id'])
+
+    def _refused(self, art, user=None):
+        with self.assertRaises(AccessError):
+            art.with_user(user or self.u2).write({'body': '<p>diam-diam diganti</p>'})
+
+    def test_sop_article_is_read_only_for_others(self):
+        art = self._from(self.env.ref('clickerp_knowledge.template_sop'))
+        self.assertEqual((art.effective_internal, art.owner_id), ('read', self.u1))
+        self.assertIn(art, self.env[A].with_user(self.u2).search([]))
+        self.assertEqual(art.with_user(self.u2).user_permission, 'read')
+        self._refused(art)
+        art.with_user(self.u1).write({'body': '<p>langkah baru</p>'})
+        self.assertIn('langkah baru', art.body)
+        art.with_user(self.u1).internal_permission = 'write'     # pemiliknya boleh membuka lagi
+        self._flush()
+        art.with_user(self.u2).write({'name': 'boleh'})
+
+    def test_mark_on_the_template_decides_not_its_name(self):
+        template = self._art(name='Cara Kerja Gudang', is_template=True)
+        self.assertEqual(self._from(template).effective_internal, 'write')
+        template.sop_template = True
+        art = self._from(template)
+        self.assertEqual(art.effective_internal, 'read')
+        self.assertFalse(art.sop_template, 'penandanya milik templat, tidak ikut ke artikelnya')
+        self.assertTrue(self.env[A].browse(art.with_user(self.u1).action_add_to_templates()['res_id']).is_template)
+        sop = self.env.ref('clickerp_knowledge.template_sop')
+        sop.sop_template = False
+        self.assertEqual(self._from(sop).effective_internal, 'write')
+
+    def test_sop_under_a_closed_article_stays_closed(self):
+        closed = self._art(name='Ruang Tertutup', internal_permission='none')
+        self._flush()
+        art = self._from(self.env.ref('clickerp_knowledge.template_sop'), default_parent_id=closed.id)
+        self.assertEqual((art.parent_id, art.effective_internal), (closed, 'none'))
+        self.assertNotIn(art, self.env[A].with_user(self.u2).search([]))
+        opened = self._art(name='Ruang Terbuka')
+        self.assertEqual(self._from(self.env.ref('clickerp_knowledge.template_sop'), default_parent_id=opened.id).effective_internal, 'read')
+
+    def test_company_default_for_new_top_level_articles(self):
+        old = self._art(name='Sudah ada')
+        self._flush()
+        self.assertEqual(self.env.company.knowledge_access, 'write')
+        self.env['res.config.settings'].create({'knowledge_access': 'read'}).execute()
+        self.assertEqual(self.env.company.knowledge_access, 'read')
+        old.invalidate_recordset()
+        self.assertEqual(old.effective_internal, 'write', 'artikel yang sudah ada tidak berubah')
+        art = self._art(name='Baru')
+        self._flush()
+        self._refused(art)
+        self.assertEqual(self._from(self.env.ref('clickerp_knowledge.template_meeting')).effective_internal, 'read')
+        self.assertEqual(self._art(name='Sengaja dibuka', internal_permission='write').effective_internal, 'write')
+        self.env.company.knowledge_access = 'none'
+        self.assertEqual(self._art(name='Catatan sendiri').category, 'private')
+
+    def test_child_follows_its_parent_not_the_company_default(self):
+        self.env.company.knowledge_access = 'read'
+        closed = self._art(name='Induk', internal_permission='none')
+        child = self._art(name='Anak', parent_id=closed.id)
+        self.assertEqual(child.effective_internal, 'none')
+        loose = self._art(name='Lepas')
+        loose.parent_id = closed
+        self.assertEqual(loose.effective_internal, 'none', 'artikel yang dipindahkan mengikuti induk barunya')
+        loose.parent_id = False
+        self.assertEqual(loose.effective_internal, 'read')
+
+    def test_only_administrators_change_the_default(self):
+        with self.assertRaises(AccessError):
+            self.env['res.config.settings'].with_user(self.u1).create({'knowledge_access': 'none'})
+
+
+@tagged('post_install', '-at_install', 'clickerp_knowledge')
 class TestKnowledgeHttp(Common, HttpCase):
 
     def test_share_to_web(self):

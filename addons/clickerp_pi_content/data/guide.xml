@@ -68,11 +68,12 @@ Klik “Jadwalkan”.</field>
         <field name="scope">record</field>
         <field name="level">action</field>
         <field name="domain">[('state', '=', 'scheduled')]</field>
-        <field name="title">Terjadwal — tayangkan halaman lalu catat URL-nya</field>
+        <field name="title">Terjadwal — tayangkan halaman lalu catat terbit</field>
         <field name="body">Sistem belum mengirim otomatis ke website; halaman ditayangkan manual.</field>
-        <field name="steps">Klik “Buka Publikasi”.
-Isi "URL" lalu klik “Catat Terbit”.</field>
-        <field name="highlight_buttons">action_open_publications</field>
+        <field name="steps">Klik “Salin Paket Terbit”, lalu tempel dan tayangkan di website.
+Klik “Buka Publikasi”.
+Cocokkan "URL" yang diusulkan, lalu klik “Catat Terbit”.</field>
+        <field name="highlight_buttons">action_copy_package,action_open_publications</field>
     </record>
     <record id="guide_content_published" model="clickerp.guide.rule">
         <field name="code">guide_content_published</field>
@@ -175,9 +176,9 @@ Klik “Ajukan”.</field>
         <field name="level">action</field>
         <field name="domain">[('state', '=', 'scheduled')]</field>
         <field name="title">Tayangkan halamannya, lalu catat URL</field>
-        <field name="body">Bila sumber sudah berubah, publikasi ditolak dan konten ditandai “Perlu Diperbarui”.</field>
-        <field name="steps">Tayangkan halaman di website.
-Isi "URL".
+        <field name="body">Halamannya dibuka dan judulnya dicocokkan saat dicatat. Bila sumber sudah berubah, publikasi ditolak dan konten ditandai “Perlu Diperbarui”.</field>
+        <field name="steps">Klik “Salin Paket Terbit”, lalu tempel dan tayangkan di website.
+Cocokkan "URL" yang diusulkan dengan alamat halamannya.
 Klik “Catat Terbit”.</field>
         <field name="highlight_buttons">action_publish</field>
         <field name="highlight_fields">url</field>

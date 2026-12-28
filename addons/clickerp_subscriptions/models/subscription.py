@@ -352,7 +352,7 @@ class SaleOrder(models.Model):
         for rec in self:
             if rec.sub_state not in ('progress', 'paused'):
                 raise UserError(self.env._('Hanya langganan Dalam Proses atau Dijeda yang dapat ditutup.'))
-            if not rec.sub_invoice_ids:
+            if not rec.sudo().sub_invoice_ids:      # fakturnya sering atas nama petugas penagihan, jadi tidak terbaca oleh salesnya
                 raise UserError(self.env._('Langganan harus sudah ditagih sebelum ditutup; langganan yang belum ditagih dapat dibatalkan.'))
             if not reason:
                 raise UserError(self.env._('Pilih alasan penutupan.'))
@@ -404,7 +404,7 @@ class SaleOrder(models.Model):
 
     def action_sub_cancel_unbilled(self):
         for rec in self:
-            if rec.sub_invoice_ids:
+            if rec.sudo().sub_invoice_ids:
                 raise UserError(self.env._('Langganan yang sudah ditagih tidak dapat dibatalkan; gunakan Tutup.'))
             rec.write({'sub_state': 'closed', 'sub_next_invoice_date': False})
             rec._action_cancel()
@@ -448,7 +448,7 @@ class SaleOrder(models.Model):
     # ------------------------------------------------------------------ perpanjangan dan upsell
     def action_sub_renew(self):
         self.ensure_one()
-        if self.sub_state not in ('progress', 'paused') or not self.sub_invoice_ids:
+        if self.sub_state not in ('progress', 'paused') or not self.sudo().sub_invoice_ids:
             raise UserError(self.env._('Perpanjangan memerlukan langganan Dalam Proses yang sudah ditagih.'))
         new = self.with_context(sub_renewal=True).copy({'sub_kind': 'renewal', 'sub_origin_id': self.id, 'sub_state': 'draft', 'plan_id': self.plan_id.id}).with_context(sub_renewal=False)
         body = self.env._('Penawaran perpanjangan dari %s.', self.name)
@@ -482,7 +482,7 @@ class SaleOrder(models.Model):
 
     def action_sub_upsell(self):
         self.ensure_one()
-        if self.sub_state != 'progress' or not self.sub_invoice_ids:
+        if self.sub_state != 'progress' or not self.sudo().sub_invoice_ids:
             raise UserError(self.env._('Pesanan langganan harus sudah ditagih sebelum dapat di-upsell.'))
         new = self.env['sale.order'].create({
             'partner_id': self.partner_id.id, 'plan_id': self.plan_id.id, 'sub_kind': 'upsell', 'sub_origin_id': self.id,

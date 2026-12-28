@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sign_template_form_hcm" model="ir.ui.view">
+        <field name="name">clickerp.sign.template.form.hcm</field>
+        <field name="model">clickerp.sign.template</field>
+        <field name="inherit_id" ref="clickerp_sign.view_template_form"/>
+        <field name="arch" type="xml">
+            <field name="available_model" position="after"><field name="hcm_document_type_id" options="{'no_create': True}" placeholder="Tidak disimpan"/></field>
+        </field>
+    </record>
+</odoo>

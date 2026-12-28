@@ -16,7 +16,12 @@
                         <group string="Perhitungan" name="engine">
                             <field name="commission_auto"/>
                             <field name="commission_new_days"/>
+                            <field name="commission_exempt_user_ids" widget="many2many_tags" options="{'no_create': True}" placeholder="Belum ada"/>
                             <button name="action_commission_plans" type="object" string="Isi Skema Komisi" class="btn-secondary" colspan="2"/>
+                        </group>
+                        <group string="Siapa yang Membaca Total Sebulan" name="total">
+                            <field name="commission_total_group_ids" widget="many2many_tags" options="{'no_create': True}" placeholder="Tidak ada"/>
+                            <field name="commission_total_user_ids" widget="many2many_tags" options="{'no_create': True}"/>
                         </group>
                     </group>
                 </page>
