@@ -6,6 +6,7 @@ from . import manufacturer
 from . import validity
 from . import documents
 from . import product
+from . import product_variant
 from . import offer
 from . import policy
 from . import service

@@ -1,3 +1,5 @@
+from lxml import etree
+
 from odoo.exceptions import AccessError
 from odoo.tests import tagged
 
@@ -55,3 +57,21 @@ class TestDossierSmartFill(DossierCommon):
         res = self.env['clickerp.smartfill.service'].parse_text('pi.product.specs', TEXT)
         with self.assertRaises(AccessError):
             product.with_user(self.sales).smartfill_apply('pi.product.specs', {'rows': res['rows']})
+
+    def test_paste_on_a_variant(self):
+        """Layar varian menampilkan kotak tempel yang sama. Hasilnya masuk ke produknya, karena spesifikasi berlaku untuk semua varian."""
+        product = self.make_air_product()
+        variant = product.product_variant_id.with_user(self.buyer)
+        self.assertIn('pi.product.specs', variant.get_view(view_type='form')['arch'])
+        res = self.env['clickerp.smartfill.service'].with_user(self.buyer).parse_text('pi.product.specs', TEXT)
+        out = variant.smartfill_apply('pi.product.specs', {'rows': res['rows'], 'source_text': TEXT})
+        self.assertEqual(out['created'], 2)
+        self.assertEqual(self.env['pi.product.spec'].search_count([('product_tmpl_id', '=', product.id)]), 2)
+
+    def test_every_button_on_the_variant_screen_works(self):
+        """Layar varian mewarisi tampilan produk, jadi tombolnya harus ada di kedua model."""
+        for view_type in ('form', 'list', 'kanban'):
+            arch = etree.fromstring(self.env['product.product'].get_view(view_type=view_type)['arch'])
+            buttons = {button.get('name') for button in arch.xpath("//button[@type='object'][not(ancestor::field)]")}
+            missing = {name for name in buttons if not hasattr(type(self.env['product.product']), name)}
+            self.assertFalse(missing, view_type)
