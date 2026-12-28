@@ -3,7 +3,7 @@
 <img src="docs/assets/hero.svg" alt="ClickERP: ERP yang menunjukkan langkah berikutnya" width="100%">
 
 <img alt="Status: pengembangan aktif" src="https://img.shields.io/badge/Status-pengembangan%20aktif-6552c8?style=flat-square">
-<img alt="Modul: 99" src="https://img.shields.io/badge/Modul-99-6552c8?style=flat-square">
+<img alt="Modul: 100" src="https://img.shields.io/badge/Modul-100-6552c8?style=flat-square">
 <img alt="Tes otomatis: 1.800+" src="https://img.shields.io/badge/Tes%20otomatis-1.800%2B-1d7a5c?style=flat-square">
 <img alt="Bahasa: Indonesia" src="https://img.shields.io/badge/Bahasa-Indonesia-3a62c8?style=flat-square">
 <img alt="Lisensi: LGPL-3" src="https://img.shields.io/badge/Lisensi-LGPL--3-5f6377?style=flat-square">
@@ -22,6 +22,7 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 
 | Waktu | Yang baru |
 |:---|:---|
+| 28 Desember 2026, 16.15 WIB | **Nomor seri dicatat pada saat yang Anda pilih.** Saat dikirim, sejak diterima, atau diatur per operasi. Stok lama tidak perlu dihitung ulang. [Panduan](docs/modul/manufaktur-mutu.md#nomor-seri) |
 | 28 Desember 2026, 14.27 WIB | **Data dicadangkan sendiri tiap malam.** Hasilnya dibaca ulang, pemulihannya diuji tiap bulan, dan administrator diperingatkan bila terlewat. [Panduan](docs/modul/fondasi.md#pencadangan) |
 | 28 Desember 2026, 13.36 WIB | **Kas kecil punya layarnya sendiri.** Pengeluaran dicatat beserta bonnya, laci dihitung, dan selisihnya diputuskan orang lain. Faktur yang Faktur Pajaknya sudah terbit juga tidak bisa ditarik diam-diam. [Panduan](docs/modul/keuangan.md#kas-kecil) |
 | 28 Desember 2026, 13.08 WIB | **Uang masuk dan pengembalian dana dalam satu layar.** Dua belas angka yang bisa disaring dan diklik, tenggat pengembalian, dan pola yang perlu ditanyakan. [Panduan](docs/modul/keuangan.md#uang-masuk-dan-pengembalian) |
@@ -31,7 +32,6 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 | 28 Desember 2026, 09.10 WIB | **Dua puluh dua panduan lagi, dari kas kecil sampai uji pemulihan cadangan.** Termasuk pinjaman, anggaran, lowongan, setoran BPJS, kenaikan harga, dan rapat. Totalnya kini 178 kasus. [Panduan](docs/modul/fondasi.md) |
 | 28 Desember 2026, 08.54 WIB | **Uang masuk yang belum dikenal punya penanggung jawab.** Kandidat pemiliknya ditampilkan beserta alasannya, sales bisa ditanya dari kasusnya, dan setiap keputusan tercatat. [Panduan](docs/modul/keuangan.md#uang-masuk-dan-pengembalian) |
 | 28 Desember 2026, 08.16 WIB | **Uang muka, pajak, dan kontrak yang tidak terlewat.** Uang muka ke pemasok dipotong sekali klik, kode Faktur Pajak pemungut PPN diperiksa di fakturnya, dan pengingat kontrak selalu sampai ke orang yang aktif. [Panduan](docs/modul/keuangan.md#pencocokan-tagihan-vendor) |
-| 28 Desember 2026, 07.11 WIB | **Uang masuk bisa ditelusuri sampai ke banknya.** Impor mutasi menyimpan rekening pengirim dan baris aslinya, setiap berkas tercatat, dan impor bersamaan tidak menggandakan mutasi. [Panduan](docs/modul/keuangan.md#impor-mutasi-bank) |
 
 **[Lihat semua pembaruan →](CHANGELOG.md)**
 
@@ -89,7 +89,7 @@ Diambil dari [Tutorial ClickERP](https://kundiharto.github.io/ClickERP/); angka 
 
 ## Aplikasi
 
-99 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
+100 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
 
 <details open>
 <summary><b>💰&nbsp; Keuangan dan akuntansi</b> · 18 modul</summary>
@@ -208,7 +208,7 @@ Diambil dari [Tutorial ClickERP](https://kundiharto.github.io/ClickERP/); angka 
 </details>
 
 <details>
-<summary><b>🏭&nbsp; Manufaktur, gudang, dan mutu</b> · 10 modul</summary>
+<summary><b>🏭&nbsp; Manufaktur, gudang, dan mutu</b> · 11 modul</summary>
 <br>
 
 | Modul | Fungsi | Dokumen |
@@ -223,6 +223,7 @@ Diambil dari [Tutorial ClickERP](https://kundiharto.github.io/ClickERP/); angka 
 | **Kalibrasi Alat Standar**<br><sub><code>clickerp_calibration</code></sub> | Jadwal dan pengingat kalibrasi alat acuan milik sendiri | [Baca](docs/modul/manufaktur-mutu.md#kalibrasi-alat-standar) |
 | **Barcode**<br><sub><code>clickerp_barcode</code></sub> | Pemindaian operasi stok dan hitung stok | [Baca](docs/barcode.md) |
 | **Pemeriksaan Mutu di Barcode**<br><sub><code>clickerp_barcode_quality</code></sub> | Pemeriksaan mutu diisi di layar pindai | [Baca](docs/barcode.md#pemeriksaan-mutu) |
+| **Nomor Seri**<br><sub><code>clickerp_serial</code></sub> | Memilih kapan nomor seri diminta, dan untuk barang apa | [Baca](docs/modul/manufaktur-mutu.md#nomor-seri) |
 
 [Panduan lengkap Manufaktur, gudang, dan mutu →](docs/modul/manufaktur-mutu.md)
 

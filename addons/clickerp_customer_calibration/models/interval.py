@@ -29,7 +29,7 @@ class ProductCategory(models.Model):
 
     def write(self, vals):
         # Manajer Penjualan hanya mengatur jarak kalibrasinya; nama, induk, dan akun tetap milik pengelola produk.
-        if not self.env.su and set(vals) - RULES and not self.env.user.has_group('product.group_product_manager'):
+        if not self.env.su and set(vals) - RULES - {'serial_rule'} and not self.env.user.has_group('product.group_product_manager'):    # serial_rule dijaga modulnya sendiri
             raise AccessError(self.env._('Anda hanya dapat mengubah jarak kalibrasi ulang pada kategori produk.'))
         return super().write(vals)
 

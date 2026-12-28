@@ -1,0 +1,10 @@
+id,name,model_id,group_id/id,operation,domain
+access_serial_policy_user,serial.policy.user,clickerp.serial.policy,stock.group_stock_user,r,
+access_serial_policy_manager,serial.policy.manager,clickerp.serial.policy,stock.group_stock_manager,ru,
+access_serial_policy_company,serial.policy.company,clickerp.serial.policy,,crud,"[('company_id', 'in', company_ids)]"
+access_serial_stage_user,serial.stage.user,clickerp.serial.stage,stock.group_stock_user,r,
+access_serial_stage_manager,serial.stage.manager,clickerp.serial.stage,stock.group_stock_manager,ru,
+access_serial_stage_company,serial.stage.company,clickerp.serial.stage,,crud,"[('company_id', 'in', company_ids)]"
+access_serial_entry,serial.entry,clickerp.serial.entry,stock.group_stock_user,crud,"[('create_uid', '=', user.id)]"
+access_serial_entry_line,serial.entry.line,clickerp.serial.entry.line,stock.group_stock_user,crud,"[('create_uid', '=', user.id)]"
+access_serial_category,serial.category,product.category,stock.group_stock_manager,ru,

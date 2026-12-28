@@ -8,6 +8,10 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Baru**
 
+- `16.15 WIB` · **Nomor seri dicatat pada saat yang Anda pilih.** Pilihannya per operasi: tidak diminta, ditawarkan, diminta kecuali ada alasan, atau wajib. Barangnya ditandai per kategori. Bawaannya mati sampai Manajer Gudang mengklik **Mulai**. [Panduan](docs/modul/manufaktur-mutu.md#nomor-seri)
+- `16.15 WIB` · **Stok lama tidak perlu dihitung ulang.** Nomornya diisi saat barangnya diproses, sekali untuk seluruh pengiriman, dengan memindai atau menempel. Nilai persediaannya tidak berubah. [Panduan](docs/modul/manufaktur-mutu.md#nomor-seri)
+- `16.15 WIB` · **Satu nomor hanya ada di satu tempat.** Nomor yang sudah dikirim atau sedang diambil orang lain ditolak dengan menyebut dokumennya. Barang tanpa nomor dicatat alasannya dan tampil di laporan. [Panduan](docs/modul/manufaktur-mutu.md#nomor-seri)
+- `16.15 WIB` · **Tiket mengenali nomor yang diketik di Alat Pelanggan.** Pelanggan dan tanggal kirimnya terisi, juga untuk alat lama yang dikirim sebelum nomornya dilacak. [Panduan](docs/modul/manufaktur-mutu.md#nomor-seri)
 - `14.27 WIB` · **Data dicadangkan sendiri tiap malam.** Database dan lampirannya dibaca ulang seluruhnya sebelum dicatat berhasil, dan yang lama dirapikan. Layanannya dinyalakan sekali di komputer server. [Panduan](docs/modul/fondasi.md#pencadangan)
 - `14.27 WIB` · **Pemulihannya diuji tiap bulan.** Cadangan terbaru dibuka di database percobaan, isinya dicocokkan, lalu percobaannya dibuang. [Panduan](docs/modul/fondasi.md#pencadangan)
 - `14.27 WIB` · **Administrator diperingatkan bila cadangannya terlewat.** Kartunya muncul di Insights beserta sebabnya. Tempat kedua di luar komputer server tetap dipasang sendiri. [Panduan](docs/INSTALASI.md#tempat-kedua)

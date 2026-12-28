@@ -106,6 +106,7 @@
 | `clickerp_quality` | [Mutu](modul/manufaktur-mutu.md#mutu) |
 | `clickerp_barcode` | [Barcode](barcode.md) |
 | `clickerp_barcode_quality` | [Pemeriksaan Mutu di Barcode](barcode.md#pemeriksaan-mutu) |
+| `clickerp_serial` | [Nomor Seri](modul/manufaktur-mutu.md#nomor-seri) |
 
 ## AI, analitik, dan fondasi
 

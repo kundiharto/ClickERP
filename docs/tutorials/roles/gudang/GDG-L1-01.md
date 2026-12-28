@@ -60,7 +60,7 @@ Jangan menekan **Validasi** pada penerimaan yang bukan milik latihan Anda, karen
 
 1. Buka **Barcode**, lalu pindai nomor penerimaannya. Bisa juga lewat kartu penerimaan, lalu pilih dari daftar.
 2. Pindai barang satu per satu. Setiap pindaian menambah satu unit.
-3. Untuk barang bernomor seri, pindai nomor serinya setelah barangnya.
+3. Bila layarnya meminta nomor seri, pindai nomornya setelah barangnya.
 4. Untuk barang yang banyak dan sama, ketuk barisnya, ketik jumlahnya, lalu klik **Simpan**.
 5. Cocokkan jumlahnya dengan surat jalan.
 6. Klik **Validasi**. Bila ada pemeriksaan mutu yang wajib, daftarnya langsung tampil di layar yang sama. Lakukan ujinya, lalu pilih **Lulus** atau **Gagal**, atau ketik hasil ukurnya lalu klik **Simpan**. Setelah semuanya terisi, validasinya berlanjut sendiri. Bila ada yang gagal, isi jumlah yang gagal, lalu klik **Masukkan Karantina**.
@@ -90,5 +90,5 @@ Jangan menekan **Validasi** pada penerimaan yang bukan milik latihan Anda, karen
 ## 7. Checklist Selesai dengan Benar
 
 - [ ] Jumlah setiap barang sama dengan yang dihitung di tangan, bukan hanya surat jalan.
-- [ ] Setiap barang bernomor seri punya nomornya.
+- [ ] Setiap barang yang diminta nomor serinya sudah punya nomor.
 - [ ] Penerimaan berstatus **Selesai**, dan kekurangannya punya backorder bila masih akan dikirim.

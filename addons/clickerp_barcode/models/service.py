@@ -568,6 +568,15 @@ class ClickerpBarcodeService(models.AbstractModel):
             lambda p: bool(p.tracking))
 
     @api.model
+    def _asks_lot(self, doc, product):
+        types = doc.picking_type_id if doc._name == 'mrp.production' else self._pickings(doc).picking_type_id
+        return any(kind.use_create_lots or kind.use_existing_lots for kind in types)
+
+    @api.model
+    def _count_asks_lot(self, product, location):
+        return bool(product.tracking)
+
+    @api.model
     def _lot_creation_allowed(self, doc):
         picks = self._pickings(doc)
         return bool(picks) and all(p.picking_type_id.use_create_lots for p in picks)
@@ -632,6 +641,8 @@ class ClickerpBarcodeService(models.AbstractModel):
         lines = pmoves.move_line_ids
         code = self._code(doc)
         tracking = product.tracking or 'none'
+        if not (lot or lot_name) and not self._asks_lot(doc, product):
+            tracking = 'none'       # jenis operasinya tidak meminta nomor
         if doc._name == 'mrp.production' and not pmoves:
             raise UserError(env._('"%s" bukan komponen MO ini.', product.display_name))
         if tracking != 'none' and not (lot or lot_name):
@@ -1045,13 +1056,14 @@ class ClickerpBarcodeService(models.AbstractModel):
             return self._res('unknown', env._('Kode "%s" tidak dikenal.', code), ctx=ctx, kind=kind)
         if product.type != 'consu' or not product.is_storable:
             raise UserError(env._('"%s" bukan produk yang dilacak stoknya.', product.display_name))
-        if product.tracking and not lot_name:
+        place = env['stock.location'].browse(int(ctx['location_id'])) if ctx.get('location_id') else self._default_count_location()
+        if not lot_name and self._count_asks_lot(product, place):
             ctx['product_id'] = product.id
             return self._res('need_lot', env._('Pindai nomor %s untuk "%s".',
                              'serial' if product.tracking == 'serial' else 'lot', product.display_name), ctx=ctx, kind='product')
         ctx.pop('product_id', None)
         qty *= times
-        if product.tracking == 'serial':
+        if product.tracking == 'serial' and lot_name:
             if times != 1:
                 raise UserError(env._('Serial "%s" hanya bisa dihitung satu kali.', lot_name))
             qty = 1.0
@@ -1069,7 +1081,7 @@ class ClickerpBarcodeService(models.AbstractModel):
         quant = Quant.search([('product_id', '=', product.id), ('location_id', '=', loc.id), ('lot_id', '=', lot.id or False),
                               ('package_id', '=', False), ('company_id', '=', env.company.id)], limit=1)
         if quant:
-            if product.tracking == 'serial' and quant.inventory_quantity_set and quant.inventory_quantity >= 1:
+            if product.tracking == 'serial' and lot and quant.inventory_quantity_set and quant.inventory_quantity >= 1:
                 raise UserError(env._('Serial "%s" sudah dihitung.', lot.name))
             quant.inventory_quantity = (quant.inventory_quantity if quant.inventory_quantity_set else 0.0) + qty
             quant.inventory_quantity_set = True

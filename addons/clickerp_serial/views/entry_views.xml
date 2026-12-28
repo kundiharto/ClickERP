@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_serial_entry_form" model="ir.ui.view">
+        <field name="name">clickerp.serial.entry.form</field>
+        <field name="model">clickerp.serial.entry</field>
+        <field name="arch" type="xml">
+            <form string="Isi Nomor Seri">
+                <field name="then_validate" invisible="1"/>
+                <field name="may_skip" invisible="1"/>
+                <field name="offered" invisible="1"/>
+                <field name="many" invisible="1"/>
+                <field name="suggested" invisible="1"/>
+                <p class="text-muted">Pindai satu per satu, atau tempel sekaligus. Satu nomor per baris.</p>
+                <div class="alert alert-info" role="status" invisible="not suggested">Sebagian nomor dipilihkan dari stok. Cocokkan dengan barangnya, dan ganti bila berbeda.</div>
+                <field name="line_ids" nolabel="1">
+                    <list editable="bottom" create="0" delete="0">
+                        <field name="mode" column_invisible="1"/>
+                        <field name="picking_name" column_invisible="not parent.many"/>
+                        <field name="product_id" string="Barang" readonly="1" force_save="1" options="{'no_open': True}"/>
+                        <field name="needed" width="70px"/>
+                        <field name="serials" width="260px" default_focus="1"/>
+                        <field name="left" width="70px" decoration-danger="left &gt; 0" decoration-success="left == 0"/>
+                        <field name="skip" width="190px" column_invisible="not parent.may_skip" readonly="mode != 'reason'"/>
+                        <field name="note" width="170px" column_invisible="not parent.may_skip" readonly="not skip" required="skip == 'other'"/>
+                    </list>
+                </field>
+                <p class="text-muted mt-2" invisible="not offered">Yang tidak diisi dicatat sebagai dilewati.</p>
+                <footer>
+                    <button name="action_confirm" type="object" string="Simpan dan Validasi" class="btn-primary" invisible="not then_validate" data-hotkey="q"/>
+                    <button name="action_save" type="object" string="Simpan" class="btn-primary" invisible="then_validate" data-hotkey="q"/>
+                    <button name="action_save" type="object" string="Simpan Dulu" class="btn-secondary" invisible="not then_validate"/>
+                    <button special="cancel" string="Batal" class="btn-secondary" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -520,3 +520,13 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - **Nomor yang bisa diklik ✅** Satu penelusur untuk semua kolom teks, bukan kolom relasi baru di tiap modul.
 - **Formulir untuk semua peran ✅** Setiap jenis dokumen dibuka dengan setiap peran, dan empat yang gagal diperbaiki.
 - **Pelajaran:** tautan membawa orang ke layar yang sebelumnya tidak pernah mereka buka, jadi periksa juga layar tujuannya. Galat yang diperbaiki bisa membuka data yang tadinya tertutup hanya karena galat itu; harga jual hampir terlihat oleh Gudang.
+
+## 2026-12-28 — Nomor seri (`clickerp_serial`), branch `feat/nomor-seri`
+
+- Mesin lot dan seri bawaan dipakai ulang. Stok tanpa nomor ditambal mesin stok saat unitnya keluar dengan nomor (`stock.move.line._action_done`), jadi stok awal tidak perlu diberi nomor.
+- `tracking` di baris stok dan `product_tracking` di produksi menjadi computed: kosong bila nomornya tidak diminta di operasi itu. Dengan begitu `product.tracking` boleh menyala untuk semua perusahaan.
+- `use_create_lots` dan `use_existing_lots` hanya dinyalakan, tidak pernah dimatikan, supaya barang bernomor lot tidak terganggu.
+- Nomor yang disisihkan mesin untuk dokumen lain ditukar, bukan dilepas. `_do_unreserve` menghapus isian baris lain dan tidak berjalan untuk gerakan yang sebagian sudah diambil.
+- Perbaikan dan bongkar bawaan selalu menuntut nomor. Dipakai penanda `serial_placeholder` yang dihapus lagi dari stok.
+- Diatur per perusahaan: kapan nomornya diminta. Berlaku untuk semua perusahaan: barang apa yang dilacak.
+

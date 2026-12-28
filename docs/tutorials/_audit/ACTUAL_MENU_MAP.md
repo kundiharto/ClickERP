@@ -4,7 +4,7 @@
 
 Dibaca dari registry menu, aksi, izin, dan tampilan pada server uji berisi semua modul, lalu dicocokkan dengan berkas sumbernya. Terlihat atau tidaknya sebuah menu diuji dengan satu pengguna contoh per paket peran pada pengaturan bawaan. Yang diperiksa adalah menu, izin, dan tombol; isi alurnya baru dijalankan untuk temuan P0 dan tiga artikel pilot.
 
-**826 menu yang membuka layar** dari 154 modul, 762 alamat berbeda: 659 `active`, 12 `partial`, 155 `disabled`.
+**828 menu yang membuka layar** dari 155 modul, 764 alamat berbeda: 661 `active`, 12 `partial`, 155 `disabled`.
 
 - `active`: tampil untuk sedikitnya satu peran pada pengaturan bawaan. `partial`: layarnya ada, tetapi sebagian fungsinya belum ada atau belum terbukti; alasannya di kolom Catatan.
 - `disabled`: menunya ada di kode, tetapi tertutup oleh opsi fitur, mode pengembang, atau diarsipkan.
@@ -235,6 +235,7 @@ Bekerja di layar modul lain atau di belakang layar.
 | Operasi ▸ Pengadaan ▸ Referensi | `/odoo/action-stock.action_stock_reference` | disabled | - | Baru | `odoo/addons/stock/views/stock_reference_views.xml:32` | Hanya tampil dalam mode pengembang. |
 | Operasi ▸ Pekerjaan ▸ Transfer Batch | `/odoo/batch-transfers` | disabled | - | Baru, Konfirmasi, Validasi, Reservasi, Cetak | `odoo/addons/stock/views/stock_picking_batch_views.xml:99` | Tidak tampil untuk peran mana pun pada pengaturan bawaan; menunggu opsi fitur atau grup khusus. |
 | Operasi ▸ Pengadaan: jalankan penjadwal | `/odoo/action-stock.ir_cron_scheduler_action_ir_actions_server` | disabled | - | - | `odoo/addons/stock/views/stock_rule_views.xml:119` | Aksi server: tujuannya ditentukan saat diklik. Hanya tampil dalam mode pengembang. |
+| Konfigurasi ▸ Nomor Seri | `/odoo/action-clickerp_serial.action_serial_policy` | active | Manajer Pembelian & Gudang, Manajer Produksi, Administrator ClickERP | - | `addons/clickerp_serial/views/policy_views.xml:59` | Aksi server: tujuannya ditentukan saat diklik. |
 | Konfigurasi ▸ Manajemen Gudang ▸ Peraturan Penyimpanan | `/odoo/action-stock.action_putaway_tree` | disabled | - | Baru | `odoo/addons/stock/views/product_strategy_views.xml:3` | Tidak tampil untuk peran mana pun pada pengaturan bawaan; menunggu opsi fitur atau grup khusus. |
 | Konfigurasi ▸ Manajemen Gudang ▸ Gudang | `/odoo/action-stock.action_warehouse_form` | active | Manajer Pembelian & Gudang, Manajer Produksi, Administrator ClickERP | Baru, Rute, Lokasi | `odoo/addons/stock/views/stock_warehouse_views.xml:89` | - |
 | Konfigurasi ▸ Manajemen Gudang ▸ Tipe operasi | `/odoo/action-stock.action_picking_type_list` | active | Manajer Pembelian & Gudang, Manajer Produksi, Administrator ClickERP | Baru | `odoo/addons/stock/views/stock_picking_type_views.xml:58` | - |
@@ -251,6 +252,7 @@ Bekerja di layar modul lain atau di belakang layar.
 | Produk ▸ Nomor Seri / Lot | `/odoo/lots` | disabled | - | Baru | `odoo/addons/stock/views/stock_lot_views.xml:75` | Tidak tampil untuk peran mana pun pada pengaturan bawaan; menunggu opsi fitur atau grup khusus. |
 | Produk ▸ Produk | `/odoo/action-stock.product_template_action_product` | active | Staf Gudang, Manajer Pembelian & Gudang, Supervisor Produksi, +3 | Baru, Verifikasi Teknis, Ajukan Tinjauan, Setujui Produk, Aktifkan Produk | `odoo/addons/product/views/product_template_views.xml:132` | - |
 | Produk ▸ Kemasan | `/odoo/action-stock.action_package_view` | disabled | - | Baru, Bongkar, Transfer Kemasan | `odoo/addons/stock/views/stock_package_views.xml:80` | Tidak tampil untuk peran mana pun pada pengaturan bawaan; menunggu opsi fitur atau grup khusus. |
+| Laporan ▸ Barang Tanpa Nomor Seri | `/odoo/action-clickerp_serial.action_serial_skipped` | active | Manajer Pembelian & Gudang, Manajer Produksi, Direktur atau Pemilik, +1 | Baru | `addons/clickerp_serial/views/picking_views.xml:21` | - |
 | Laporan ▸ Stok per Lokasi | `/odoo/stock-locations` | disabled | - | - | `odoo/addons/stock/views/stock_quant_views.xml:363` | Aksi server: tujuannya ditentukan saat diklik. Tidak tampil untuk peran mana pun pada pengaturan bawaan; menunggu opsi fitur atau grup khusus. |
 | Laporan ▸ Riwayat Pergerakan | `/odoo/moves-history` | active | Manajer Pembelian & Gudang, Manajer Produksi, Direktur atau Pemilik, +1 | Baru | `odoo/addons/stock/views/stock_move_line_views.xml:3` | - |
 | Laporan ▸ Analisis Pergerakan | `/odoo/moves-analysis` | active | Manajer Pembelian & Gudang, Manajer Produksi, Direktur atau Pemilik, +1 | Baru | `odoo/addons/stock/views/stock_move_views.xml:31` | - |

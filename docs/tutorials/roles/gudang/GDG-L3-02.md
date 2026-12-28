@@ -28,6 +28,7 @@ friction_refs: []
 evidence_files:
   - docs/modul/manufaktur-mutu.md
   - addons/clickerp_barcode/__manifest__.py
+  - addons/clickerp_serial/models/policy.py
 ---
 
 ## 1. Kartu Identitas
@@ -47,8 +48,8 @@ Petugas membuka surat jalan satu per satu. Setengah hari habis, dan jawabannya t
 
 ## 3. Latihan Langsung di Data Sandbox 2026
 
-1. Pastikan administrator sudah menyalakan **Nomor Lot & Seri** di pengaturan Inventaris. Tanpa itu, menunya tidak tampil.
-2. Terima satu unit produk yang dilacak dengan nomor seri, isi nomornya, lalu kirim ke pelanggan contoh.
+1. Pastikan Manajer Gudang sudah memulainya di **Inventaris ▸ Konfigurasi ▸ Nomor Seri**. Tanpa itu, menunya tidak tampil.
+2. Kirim satu unit alat yang dilacak ke pelanggan contoh, lalu isi nomornya saat memvalidasi.
 3. Cari lagi nomor itu dengan langkah di bawah.
 
 ## 4. Langkah Penyelesaian & Titik Estafet
@@ -63,8 +64,8 @@ Petugas membuka surat jalan satu per satu. Setengah hari habis, dan jawabannya t
 
 ## 5. Aturan & Guardrail di Balik Layar
 
-- **Riwayatnya hanya selengkap pencatatannya.** Barang yang diterima tanpa nomor seri tidak bisa ditelusuri lagi.
-- **Pelacakan diatur per produk.** Produk yang tidak dilacak tidak akan meminta nomor seri saat diterima.
+- **Riwayatnya hanya selengkap pencatatannya.** Bila nomornya baru dicatat saat dikirim, unit itu tidak bisa ditelusuri ke penerimaan dan pemasoknya.
+- **Perusahaan yang memilih kapan nomornya diminta.** Aturannya per kategori barang dan per operasi. Barang yang tidak dilacak tidak pernah ditanya.
 - **Aplikasi Barcode mengenali nomor seri, tetapi tidak menampilkan riwayatnya.** Pakai untuk memastikan nomor itu terdaftar, lalu lanjutkan di menu Nomor Seri / Lot.
 - **Harga beli tidak tampil untuk Staf Gudang.** Tanggal dan nomor dokumennya sudah cukup untuk menelusuri.
 

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_category_form_serial" model="ir.ui.view">
+        <field name="name">product.category.form.serial</field>
+        <field name="model">product.category</field>
+        <field name="inherit_id" ref="product.product_category_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='parent_id']" position="after">
+                <field name="serial_rule"/>
+                <field name="serial_effective" invisible="serial_rule != 'inherit' or not serial_effective"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_product_form_serial" model="ir.ui.view">
+        <field name="name">product.template.form.serial</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='group_lots_and_weight']" position="inside">
+                <field name="serial_rule" invisible="not is_storable"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

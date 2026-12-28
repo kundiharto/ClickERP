@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_picking_form_serial" model="ir.ui.view">
+        <field name="name">stock.picking.form.serial</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="after">
+                <field name="serial_missing" invisible="1"/>
+                <field name="serial_asked" invisible="1"/>
+                <div class="alert alert-info mb-0 d-flex align-items-center gap-2 flex-wrap" role="status" invisible="not serial_asked or state != 'assigned'">
+                    <span invisible="not serial_missing"><field name="serial_missing" readonly="1" class="fw-bold oe_inline"/> unit belum bernomor seri.</span>
+                    <span invisible="serial_missing">Nomor serinya sudah terisi.</span>
+                    <button name="action_serial_entry" type="object" string="Isi Nomor Seri" class="btn-link p-0" groups="stock.group_stock_user" invisible="not serial_missing"/>
+                    <button name="action_serial_entry" type="object" string="Periksa atau Ganti" class="btn-link p-0" groups="stock.group_stock_user" invisible="serial_missing"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_serial_skipped_list" model="ir.ui.view">
+        <field name="name">stock.move.line.list.serial.skipped</field>
+        <field name="model">stock.move.line</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0" default_order="date desc">
+                <field name="date"/>
+                <field name="reference" string="Dokumen"/>
+                <field name="picking_partner_id" string="Pelanggan" optional="show"/>
+                <field name="product_id"/>
+                <field name="quantity_product_uom" string="Jumlah" sum="Jumlah"/>
+                <field name="serial_skip"/>
+                <field name="serial_note"/>
+                <field name="serial_skip_user_id" widget="many2one_avatar_user"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_serial_skipped_search" model="ir.ui.view">
+        <field name="name">stock.move.line.search.serial.skipped</field>
+        <field name="model">stock.move.line</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="product_id"/>
+                <field name="reference"/>
+                <field name="serial_skip_user_id"/>
+                <filter name="by_reason" string="Alasan" context="{'group_by': 'serial_skip'}"/>
+                <filter name="by_product" string="Produk" context="{'group_by': 'product_id'}"/>
+                <filter name="by_user" string="Petugas" context="{'group_by': 'serial_skip_user_id'}"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_serial_skipped" model="ir.actions.act_window">
+        <field name="name">Barang Tanpa Nomor Seri</field>
+        <field name="res_model">stock.move.line</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_serial_skipped_list"/>
+        <field name="search_view_id" ref="view_serial_skipped_search"/>
+        <field name="domain">[('serial_skip', '!=', False), ('state', '=', 'done')]</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Semua barang yang keluar sudah bernomor</p><p>Barang yang dilewati saat dikirim tampil di sini beserta alasannya.</p></field>
+    </record>
+    <menuitem id="menu_serial_skipped" name="Barang Tanpa Nomor Seri" parent="stock.menu_warehouse_report" action="action_serial_skipped" sequence="160" groups="stock.group_production_lot"/>
+</odoo>

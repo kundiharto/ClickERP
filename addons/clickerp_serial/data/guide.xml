@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="guide_serial_choose" model="clickerp.guide.rule">
+        <field name="code">guide_serial_choose</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.serial.policy')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('running', '=', False)]</field>
+        <field name="level">action</field>
+        <field name="title">Nomor seri belum diminta di mana pun</field>
+        <field name="body">Stok lama tidak perlu dihitung ulang. Nomornya dicatat saat barangnya diproses.</field>
+        <field name="steps">Klik “Pilih Barang”, lalu tandai kategori alat yang bernomor seri.
+Pilih kapan nomornya diminta. Paling ringan: “Saat Dikirim Saja”.
+Klik “Mulai”.</field>
+        <field name="highlight_buttons">action_start</field>
+    </record>
+    <record id="guide_serial_running" model="clickerp.guide.rule">
+        <field name="code">guide_serial_running</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.serial.policy')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('running', '=', True)]</field>
+        <field name="level">success</field>
+        <field name="title">Nomor seri sedang diminta</field>
+        <field name="body">Perubahan di tabel langsung berlaku. Barang yang dilewati tampil di Inventaris ▸ Laporan ▸ Barang Tanpa Nomor Seri.</field>
+    </record>
+</odoo>

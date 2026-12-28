@@ -1758,7 +1758,7 @@
    "addons/clickerp_helpdesk/models/ticket.py": "9c2d06aff63beff9",
    "addons/clickerp_quality/models/quarantine.py": "417f41552ab4da7c",
    "addons/clickerp_return_claim/models/alert.py": "aee98276f7a7a691",
-   "docs/modul/manufaktur-mutu.md": "486929a669891328"
+   "docs/modul/manufaktur-mutu.md": "24a35e370f8c5fc8"
   }
  },
  "E2E-L3-05": {
@@ -4786,7 +4786,7 @@
    }
   },
   "files": {
-   "addons/clickerp_barcode/models/service.py": "25030e4621723854",
+   "addons/clickerp_barcode/models/service.py": "c1d5d2a1db3edc83",
    "addons/clickerp_barcode/static/src/js/barcode_app.js": "0fa5f75ff599e8be",
    "addons/clickerp_barcode_quality/models/service.py": "9f443c1da79d73b2",
    "addons/clickerp_barcode_quality/static/src/scan_quality.xml": "538ee056077eda02"
@@ -5078,7 +5078,7 @@
   "files": {
    "addons/clickerp_quality/models/quarantine.py": "417f41552ab4da7c",
    "addons/clickerp_return_claim/models/alert.py": "aee98276f7a7a691",
-   "docs/modul/manufaktur-mutu.md": "486929a669891328"
+   "docs/modul/manufaktur-mutu.md": "24a35e370f8c5fc8"
   }
  },
  "GDG-L3-02": {
@@ -5102,8 +5102,9 @@
    }
   },
   "files": {
-   "addons/clickerp_barcode/__manifest__.py": "529bc8ee5dc0577e",
-   "docs/modul/manufaktur-mutu.md": "486929a669891328"
+   "addons/clickerp_barcode/__manifest__.py": "8e54a6d29b4eeacc",
+   "addons/clickerp_serial/models/policy.py": "bd286143a3e1e7c2",
+   "docs/modul/manufaktur-mutu.md": "24a35e370f8c5fc8"
   }
  },
  "GDG-L3-03": {
@@ -5346,7 +5347,7 @@
    }
   },
   "files": {
-   "addons/clickerp_barcode/models/service.py": "25030e4621723854",
+   "addons/clickerp_barcode/models/service.py": "c1d5d2a1db3edc83",
    "addons/clickerp_barcode/models/stock_quant.py": "af189d03dd2020cc",
    "addons/clickerp_barcode/static/src/xml/barcode_app.xml": "a84e23a3cd740851"
   }
@@ -11735,7 +11736,7 @@
    }
   },
   "files": {
-   "docs/modul/manufaktur-mutu.md": "486929a669891328"
+   "docs/modul/manufaktur-mutu.md": "24a35e370f8c5fc8"
   }
  },
  "PRD-L4-01": {
@@ -14563,7 +14564,7 @@
    "addons/clickerp_pi_inquiry/wizard/forecast_suggest.py": "dd686ba2d42823b5",
    "addons/clickerp_pi_inquiry/wizard/forecast_suggest_views.xml": "88722a0f24a8d6c8",
    "addons/clickerp_roles/models/my_work_documents.py": "b71b96614a383456",
-   "docs/tutorials/_audit/ACTUAL_MENU_MAP.md": "00b0ee4afa179812"
+   "docs/tutorials/_audit/ACTUAL_MENU_MAP.md": "e05fdbcb4b25588a"
   }
  }
 }

@@ -12,6 +12,7 @@ Merencanakan, mengerjakan, dan mengawasi produksi. Untuk pemindaian stok, lihat 
 | [Panel kontrol manufaktur](#panel-kontrol-manufaktur) | Keadaan produksi dalam satu layar. |
 | [Perubahan teknik (PLM)](#perubahan-teknik-plm) | Mengubah BoM lewat perubahan teknik (ECO) yang disetujui. |
 | [Mutu](#mutu) | Pemeriksaan mutu saat penerimaan dan produksi. |
+| [Nomor seri](#nomor-seri) | Memilih kapan nomor seri diminta, dan untuk barang apa. |
 
 ## Shop Floor
 
@@ -242,3 +243,50 @@ Kasusnya menemukan sendiri pengiriman ke pelanggan dan penerimaan dari pemasokny
 - Sampel ditentukan dengan persentase. Tabel sampling baku dan SPC belum tersedia.
 - Karantina hanya dikenali dari dokumen tempat barangnya gagal. Untuk barang yang dikarantina saat kembali dari pelanggan, tombol **Retur** di penerimaan pemasok mengambil dari stok utama; pakai **Retur ke Pemasok** di kasusnya, seperti di [kasus alat cacat](../tutorials/end-to-end/E2E-L3-04.md). **Pembuangan** yang dibuat dari menu Inventaris mengambil dari stok utama.
 - Produk sampingan produksi tidak ikut dikarantina.
+
+## Nomor seri
+
+`clickerp_serial` — Mencatat nomor seri tiap alat, pada saat yang dipilih perusahaan.
+
+**Letak:** Inventaris ▸ Konfigurasi ▸ Nomor Seri
+
+Bawaannya mati. Selama belum dimulai, tidak ada yang berubah di gudang.
+
+**Memulai**
+
+1. Klik **Pilih Barang**, lalu tandai kategori alat sebagai **Dilacak**. Kategori di bawahnya ikut. Aksesori bisa ditandai **Tidak dilacak**.
+2. Pilih kapan nomornya diminta: **Saat Dikirim Saja**, **Sejak Diterima**, atau atur sendiri di tabelnya.
+3. Klik **Mulai**.
+
+| Pilihan per operasi | Artinya |
+|---|---|
+| **Tidak diminta** | Tidak ada pertanyaan |
+| **Ditawarkan** | Jendelanya muncul, dan boleh dilewati |
+| **Diminta, boleh dilewati dengan alasan** | Yang tanpa nomor diberi alasan |
+| **Wajib** | Tidak bisa selesai tanpa nomor |
+
+**Di gudang**
+
+1. Klik **Validasi** seperti biasa. Bila ada barang yang belum bernomor, jendela **Isi Nomor Seri** terbuka.
+2. Pindai atau tempel nomornya, satu per baris. Nomor yang sudah terisi dipilihkan dari stok; cocokkan dengan barangnya, dan ganti bila berbeda.
+3. Klik **Simpan dan Validasi**.
+
+Salah ketik? Selama belum divalidasi, klik **Periksa atau Ganti** di atas pengirimannya.
+
+Di layar **Barcode**, pindai barangnya, lalu nomornya. Bila memang tidak ada, klik **Tidak Ada Nomor**.
+
+**Yang perlu diketahui**
+
+- Stok lama tidak perlu dihitung ulang. Nomornya dicatat saat barangnya diproses, dan nilai persediaannya tidak berubah.
+- Begitu dimulai, dokumen yang belum selesai ikut diminta nomornya. Jumlahnya tampil sebelum Anda mengklik **Mulai**.
+- Bila nomornya baru dicatat saat dikirim, unit itu tidak bisa ditelusuri ke penerimaan dan pemasoknya.
+- Nomor yang sudah dikirim tidak bisa dipakai lagi untuk barang yang sama, kecuali barangnya sudah kembali.
+- **Hentikan** membuat aplikasi berhenti meminta nomor. Yang sudah tercatat tidak hilang.
+- Barang yang dilewati tampil di **Inventaris ▸ Laporan ▸ Barang Tanpa Nomor Seri**, beserta alasan dan petugasnya.
+- Tiket layanan menemukan pelanggan dan garansi dari nomor serinya, termasuk nomor yang diketik di Alat Pelanggan.
+
+**Batasan saat ini**
+
+- Untuk produksi dan perbaikan, pilihannya hanya **Tidak diminta** atau **Wajib**.
+- Nomor lot dan tanggal kedaluwarsa belum diatur dari menu ini.
+- Pilihan barangnya berlaku untuk semua perusahaan. Kapan nomornya diminta diatur per perusahaan.

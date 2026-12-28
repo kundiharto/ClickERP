@@ -1,3 +1,17 @@
+# PR_TERAKHIR — Nomor seri
+
+- **Modul baru `clickerp_serial`.** Nomor, telusur, dan nilai persediaannya memakai mesin stok bawaan. Rancangannya di [docs/rancangan/nomor-seri.md](docs/rancangan/nomor-seri.md).
+- **Bawaannya mati.** Setelah dipasang tidak ada yang berubah sampai Manajer Gudang mengklik **Mulai**. Setelah itu dokumen yang belum selesai ikut diminta nomornya.
+- **Kapan diminta** diatur per jenis operasi, dan **barang apa** per kategori atau produk. Keduanya bisa diubah kapan saja.
+- **Penukaran nomor:** bila petugas mengambil unit yang disisihkan mesin untuk dokumen lain, keduanya bertukar nomor. Jumlah dan isian dokumen lain tidak berubah.
+- **Yang ikut disesuaikan:** produksi tidak lagi membuat nomor karangan untuk barang yang nomornya tidak diminta; perbaikan, pembuangan, bongkar, dan hitung stok tidak tertahan.
+- **`clickerp_barcode`:** nomor hanya diminta bila jenis operasinya meminta. **`clickerp_customer_calibration`:** tiket juga mencari nomor di Alat Pelanggan.
+- **Hasil tes:** 1.485 tes di dua database bersih lulus, mencakup `clickerp_roles` seluruhnya dan modul gudang, mutu, produksi, perbaikan, penjualan, serta layanan.
+- **Dicoba di layar** dengan salinan data server dan akun Manajer Gudang serta Staf Gudang: pengaturan, memulai, mengisi nomor di pengiriman, dan memindai dengan ukuran layar ponsel. Pemasangannya juga dilatih di salinan itu; jumlah datanya tidak berubah.
+- **Tinjauan terpisah** dua putaran menemukan enam masalah kritis dan enam belas penting. Semuanya diperbaiki, masing-masing dengan tes di `tests/test_review.py`.
+- **Belum diuji:** pemindai fisik dan data nyata di luar simulasi.
+- **Pemasangan:** cadangkan database, lalu `-i clickerp_serial -u clickerp_barcode,clickerp_customer_calibration,clickerp_help`, dan mulai ulang server.
+
 # PR_TERAKHIR — Tautan dokumen
 
 - **Modul baru `clickerp_doc_links`.** Nomor di kolom teks dicocokkan persis dengan 29 jenis dokumen saat ditampilkan, lalu disaring dengan hak pembacanya. Tidak ada data yang diubah.

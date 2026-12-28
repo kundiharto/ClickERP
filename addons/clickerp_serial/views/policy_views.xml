@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_serial_policy_form" model="ir.ui.view">
+        <field name="name">clickerp.serial.policy.form</field>
+        <field name="model">clickerp.serial.policy</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0" duplicate="0">
+                <header>
+                    <button name="action_start" type="object" string="Mulai" class="btn-primary" invisible="running" groups="stock.group_stock_manager"
+                            confirm="Barang yang Anda pilih akan ditandai dilacak, dan dokumen yang belum selesai ikut diminta nomornya. Lanjutkan?"/>
+                    <button name="action_stop" type="object" string="Hentikan" invisible="not running" groups="stock.group_stock_manager"
+                            confirm="Aplikasi berhenti meminta nomor. Nomor yang sudah tercatat tetap tersimpan. Lanjutkan?"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_products" type="object" class="oe_stat_button" icon="inventory_2">
+                            <field name="product_count" widget="statinfo" string="Barang Dilacak"/>
+                        </button>
+                        <button name="%(stock.action_production_lot_form)d" type="action" class="oe_stat_button" icon="barcode" context="{}">
+                            <field name="numbered_count" widget="statinfo" string="Nomor Tercatat"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Berjalan" bg_color="text-bg-success" invisible="not running"/>
+                    <div class="oe_title"><h1>Nomor Seri</h1></div>
+                    <field name="running" invisible="1"/>
+                    <h2>1. Barang yang dilacak</h2>
+                    <p class="text-muted">Ditentukan per kategori, dan berlaku juga untuk kategori di bawahnya. Tiap produk boleh berbeda.</p>
+                    <button name="action_open_categories" type="object" string="Pilih Barang" class="btn-secondary mb-3" icon="sell"/>
+                    <h2>2. Kapan nomornya diminta</h2>
+                    <p class="text-muted">Pilih susunan siap pakai, atau atur sendiri di tabelnya. Bisa diubah kapan saja.</p>
+                    <div class="d-flex flex-wrap gap-2 mb-2" groups="stock.group_stock_manager">
+                        <button name="action_preset_shipping" type="object" string="Saat Dikirim Saja" class="btn-secondary"/>
+                        <button name="action_preset_receiving" type="object" string="Sejak Diterima" class="btn-secondary"/>
+                    </div>
+                    <field name="stage_ids" nolabel="1">
+                        <list editable="bottom" create="0" delete="0">
+                            <field name="code" column_invisible="1"/>
+                            <field name="picking_type_id" string="Saat" options="{'no_open': True}"/>
+                            <field name="mode" widget="selection"/>
+                        </list>
+                    </field>
+                    <div class="alert alert-info mt-3" role="status" invisible="not waiting_count">
+                        <field name="waiting_count" class="fw-bold" readonly="1"/> baris barang di dokumen yang belum selesai <span invisible="running">akan ikut</span><span invisible="not running">sedang</span> diminta nomornya.
+                    </div>
+                    <field name="company_id" invisible="1"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_serial_policy" model="ir.actions.server">
+        <field name="name">Nomor Seri</field>
+        <field name="model_id" ref="model_clickerp_serial_policy"/>
+        <field name="state">code</field>
+        <field name="code">action = model._open()</field>
+        <field name="group_ids" eval="[(4, ref('stock.group_stock_manager'))]"/>
+    </record>
+    <menuitem id="menu_serial_policy" name="Nomor Seri" parent="stock.menu_stock_config_settings" action="action_serial_policy" sequence="2" groups="stock.group_stock_manager"/>
+
+    <record id="view_serial_categories" model="ir.ui.view">
+        <field name="name">product.category.list.serial</field>
+        <field name="model">product.category</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" multi_edit="1" create="0" delete="0" default_order="complete_name">
+                <field name="complete_name" string="Kategori" readonly="1"/>
+                <field name="serial_rule" width="220px"/>
+                <field name="serial_effective" width="140px" widget="badge" decoration-success="serial_effective == 'serial'" decoration-muted="serial_effective == 'none'"/>
+                <field name="product_count" string="Produk" width="90px"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_serial_category_search" model="ir.ui.view">
+        <field name="name">product.category.search.serial</field>
+        <field name="model">product.category</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="complete_name" string="Kategori"/>
+                <filter name="main" string="Kategori Utama" domain="[('parent_id.parent_id', '=', False)]"/>
+                <filter name="decided" string="Sudah Dipilih" domain="[('serial_rule', '!=', 'inherit')]"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_serial_categories" model="ir.actions.act_window">
+        <field name="name">Barang yang Dilacak</field>
+        <field name="res_model">product.category</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_serial_categories"/>
+        <field name="search_view_id" ref="view_serial_category_search"/>
+        <field name="context">{'search_default_main': 1}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Belum ada kategori yang berisi barang</p></field>
+    </record>
+</odoo>
